@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T02:17:22Z",
- "generatedBy": "preview-index.yml run 52208003734",
+ "generatedAt": "2026-12-28T02:36:11Z",
+ "generatedBy": "preview-index.yml run 52210565901",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,14 +30,138 @@
  },
  "prs": [
   {
+   "number": 21124,
+   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "07e5d756297c30c06c2631ff0832f57ef8f776a8",
+   "branch": "claude/ten-pages-fermi-kron-g0novz",
+   "updatedAt": "2026-12-28T02:32:05Z",
+   "createdAt": "2026-12-28T01:43:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b9188ad72bc112b97a08004bdc4421ed280e4ddc",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-28T02:31:53Z",
+   "createdAt": "2026-12-27T14:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "138491d293a404f075627d024563da26e473e9f7",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-28T02:31:38Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 21144,
+   "title": "references(qou-m8gh): repoint duplicate citation keys, split georgi1979",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9970982c48a80ea5868b9c32531211125933b699",
+   "branch": "claude/cite-repoint-split-2026-12-28",
+   "updatedAt": "2026-12-28T02:28:53Z",
+   "createdAt": "2026-12-28T02:17:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21146,
+   "title": "One symmetry between a colour and an isospin strand leaves one coupling",
+   "stage": "ready",
+   "labels": [],
+   "head": "ce34cbec283622e70e2aa8a7988c38e326e9ab75",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T02:27:55Z",
+   "createdAt": "2026-12-28T02:27:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
    "number": 21143,
    "title": "Call the muon relation the alternative CAL 2 pin on the proton page",
-   "stage": "draft",
+   "stage": "ready",
    "labels": [],
    "head": "33b3a10eff4ff92ea187cabd2e04b6dc19dbd201",
    "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-28T02:16:20Z",
+   "updatedAt": "2026-12-28T02:24:49Z",
    "createdAt": "2026-12-28T02:16:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "845508ca136ad60fb1d419dd98af8b1b07016dce",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-28T02:24:25Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21140,
+   "title": "One Lean theorem stating every item for nine pages: q-Laplacian, triad signs over commutative rings, shell collapse, Baer-*",
+   "stage": "draft",
+   "labels": [],
+   "head": "8da87baea1b4d848433f2ade0f3deb32cf3fee1f",
+   "branch": "claude/nine-pages-q-laplacian-g0novz",
+   "updatedAt": "2026-12-28T02:19:35Z",
+   "createdAt": "2026-12-28T02:15:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21118,
+   "title": "The derived atom lies on 3A+Z strands",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "6da8c824355134923fc3103068fbb921995b6ac3",
+   "branch": "claude/derived-atom-strands",
+   "updatedAt": "2026-12-28T02:18:02Z",
+   "createdAt": "2026-12-28T01:21:44Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -76,18 +200,6 @@
    }
   },
   {
-   "number": 21140,
-   "title": "One Lean theorem stating every item for nine pages: q-Laplacian, triad signs over commutative rings, shell collapse, Baer-*",
-   "stage": "draft",
-   "labels": [],
-   "head": "7717cbd337e7becb394df5082e0f08ec2c457668",
-   "branch": "claude/nine-pages-q-laplacian-g0novz",
-   "updatedAt": "2026-12-28T02:15:03Z",
-   "createdAt": "2026-12-28T02:15:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21139,
    "title": "Remove the conjecture that 2/(3\u03c0) is a sum of knot volumes",
    "stage": "merge",
@@ -120,23 +232,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   }
-  },
-  {
-   "number": 21137,
-   "title": "Prove Lukac's Lemma 4.1 and Theorem 7.2 and Habiro's Proposition 6.5 in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0d1edfb371163f5b164445d041ad2fccc50774cb",
-   "branch": "claude/cited-results-habiro-definitions",
-   "updatedAt": "2026-12-28T02:13:35Z",
-   "createdAt": "2026-12-28T02:13:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
    }
   },
   {
@@ -187,21 +282,6 @@
    }
   },
   {
-   "number": 21133,
-   "title": "Write the mass tower with the symmetric q-dilogarithm in every text",
-   "stage": "ready",
-   "labels": [],
-   "head": "f5ee323b21daeca93e2fe17bf74f93b7ee683706",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T02:03:46Z",
-   "createdAt": "2026-12-28T01:59:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
    "number": 21129,
    "title": "Register 4 bibliography entries for dangling Lean -- Ref: keys (qou-m8gh)",
    "stage": "merge",
@@ -231,40 +311,6 @@
    "thread": {}
   },
   {
-   "number": 20840,
-   "title": "alpha: move the remaining Form B producers to Form C",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9a724048bf1e62e2b55bcaa34e49b9ca2a72878e",
-   "branch": "claude/project-thread-h70ah0",
-   "updatedAt": "2026-12-28T02:01:30Z",
-   "createdAt": "2026-12-27T15:19:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
-   }
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "967b8e5704f67085ec716652e476d7317da6cbbc",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-28T01:59:27Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   }
-  },
-  {
    "number": 21130,
    "title": "One Lean theorem stating every item for nine pages (advection, triads, network principles, viscosity, quantum pressure)",
    "stage": "draft",
@@ -292,52 +338,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
    }
-  },
-  {
-   "number": 21108,
-   "title": "One Lean theorem stating every item for ten pages (max-plus degree, q-exponential, hook block, Fano lifts, type E algebras)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fdb852097bec7903ff57071ab0812032632cb900",
-   "branch": "claude/ten-pages-g0novz",
-   "updatedAt": "2026-12-28T01:55:04Z",
-   "createdAt": "2026-12-28T01:10:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 19850,
-   "title": "Probe: surface-share attribution on the derived bulk stack (qou-k0za)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "19db8d0c8f02b884eaa8c942e074283127e81343",
-   "branch": "claude/project-thread-562le5",
-   "updatedAt": "2026-12-28T01:53:57Z",
-   "createdAt": "2026-12-26T12:24:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWN5K7AQwGmkCJqtCN86SkS"
-   }
-  },
-  {
-   "number": 21124,
-   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
-   "stage": "draft",
-   "labels": [],
-   "head": "07e5d756297c30c06c2631ff0832f57ef8f776a8",
-   "branch": "claude/ten-pages-fermi-kron-g0novz",
-   "updatedAt": "2026-12-28T01:43:23Z",
-   "createdAt": "2026-12-28T01:43:21Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21091,
@@ -380,38 +380,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
    }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "b283a3a288391cc0471f175d9e6e2367b4f8ff85",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T01:22:25Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   }
-  },
-  {
-   "number": 21118,
-   "title": "The derived atom lies on 3A+Z strands",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "9ff2d5451e3b0c39f99e2ae571be1debc472dde1",
-   "branch": "claude/derived-atom-strands",
-   "updatedAt": "2026-12-28T01:22:03Z",
-   "createdAt": "2026-12-28T01:21:44Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21115,
@@ -483,23 +451,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PRkctqhpxLtkwexu37SZD"
-   }
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "001b2c232076f104be0227d93b9e59f1c80f724c",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-28T00:31:25Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
   },
   {
