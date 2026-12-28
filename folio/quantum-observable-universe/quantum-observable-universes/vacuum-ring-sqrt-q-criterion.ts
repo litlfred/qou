@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:vacuum-ring-sqrt-q-criterion",
   title: "When the aether ring contains a square root of $q$",
   lean: {
-    ref: "qou:QOU.Observations.VacuumRingSqrtQCriterion.vacuum_ring_sqrt_q",
+    ref: "qou:QOU.Observations.VacuumRingSqrtQCriterion.vacuum_ring_root_criterion",
     validation: "leanok",
   },
   uses: ["def:aether-parameter", "cor:vacuum-ring"],
