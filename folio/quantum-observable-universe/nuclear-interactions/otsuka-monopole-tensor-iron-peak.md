@@ -4,7 +4,7 @@ $$
   \;:=\;
   (2l)\,n_> \;-\; (2l + 2)\,n_<,
 $$
-and for nucleon count $A \in R$ and cleared ground-state isospin excess $I_{\mathrm{abs}} = 2T \in R$ define the cleared Wigner isospin Casimir $\mathcal{C}_4(I_{\mathrm{abs}}) := I_{\mathrm{abs}}^2 + 2 I_{\mathrm{abs}}$ together with the cleared isoscalar ($T = 0$ quasideuteron) and isovector ($T = 1$) pair counts $N_8^{(T=0)}(A, I_{\mathrm{abs}}) := A(A + 2) - \mathcal{C}_4(I_{\mathrm{abs}})$ and $N_8^{(T=1)}(A, I_{\mathrm{abs}}) := 3A(A - 2) + \mathcal{C}_4(I_{\mathrm{abs}})$ ([Wigner supermultiplet symmetry](#conj:wigner-su4-from-spin-isospin); [four-row Jucys--Murphy Wigner cusp](#prop:jucys-murphy-four-row-wigner-cusp)):
+and for nucleon count $A \in R$ and cleared ground-state isospin excess $I_{\mathrm{abs}} = 2T \in R$ define the cleared Wigner isospin Casimir $\mathcal{C}_4(I_{\mathrm{abs}}) := I_{\mathrm{abs}}^2 + 2 I_{\mathrm{abs}}$ together with the cleared isoscalar ($T = 0$ quasideuteron) and isovector ($T = 1$) pair counts $N_8^{(T=0)}(A, I_{\mathrm{abs}}) := A(A + 2) - \mathcal{C}_4(I_{\mathrm{abs}})$ and $N_8^{(T=1)}(A, I_{\mathrm{abs}}) := 3A(A - 2) + \mathcal{C}_4(I_{\mathrm{abs}})$ ([Wigner supermultiplet symmetry](#prop:spin-isospin-group-in-su4); [four-row Jucys--Murphy Wigner cusp](#prop:jucys-murphy-four-row-wigner-cusp)):
 
 1. (Empty-shell, $s$-wave, and $LS$-spin-saturation vanishing versus $jj$-magic peaking.) *For every $l, n_s, h_>, h_< \in R$,*
    $$

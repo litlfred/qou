@@ -605,8 +605,8 @@ theorem sl2_mod5_minus_id_is_single_commutator
 
 /-- Pre-transcription Stage-`T2` pair of predicates separating `D10` (half-integer central
 spinor sign `-1` vs `SO(3)`-factored `+1`) from `D11` (supermultiplet row cap `4` vs single-fibre
-row cap `2`), together with caller-supplied cleared capacity parameters `(eGate, e0, logInvW)`
-mirroring `WignerSU4FromSpinIsospin`'s non-vacuity contract over `[CommRing R]`. -/
+row cap `2`), together with caller-supplied cleared capacity parameters `(eGate, e0, logInvW)` over
+`[CommRing R]`. -/
 structure SpinorAndSupermultipletModel (R : Type*) where
   halfSpinCentralSign : ℤ
   youngRowCap : ℕ

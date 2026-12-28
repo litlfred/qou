@@ -9,7 +9,7 @@ export default proposition({
   title:
     "Pre-fibre Otsuka monopole tensor spin-saturation cancellation, $2 \\times 2$ doublet matrix factorisation, and cleared Wigner $T = 0$ quasideuteron pair decomposition across $A = 17\\dots 56$",
   uses: [
-    "conj:wigner-su4-from-spin-isospin",
+    "prop:spin-isospin-group-in-su4",
     "prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
     "prop:jucys-murphy-four-row-wigner-cusp",
   ],
