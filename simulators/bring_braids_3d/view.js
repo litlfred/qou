@@ -158,6 +158,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       where: "tile",
       simple: false,
       dom: true,
+      outline: false,
       num: false,
       only: false,
       spin: false,
@@ -204,6 +205,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     // ---------- the plane: which copies of the pentagons to draw, seen from (view matrix, permutation)
     const all = B.tiles(6.3).sort((a, b) => a.d - b.d);
     const view = { V: B.I3, G: B.id5 };
+    globalThis.__bringOutline = () => outlinePaths();
     // for each pentagon of Bring's surface, the copy nearest the start view, as a matrix from its own coordinates
     const homeM = [],
       allCopies = all.map((t) => B.settle(t.raw, t.g));
@@ -619,6 +621,66 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       return paths;
     }
     // ---------- the closed walk of a 3-strand word on the dessin (hurwitz-dart-walk-and-chevalley-weil-a5, item 2)
+    // ---------- one copy of Bring's surface on the plane: the 24 bright tiles, and the sides where it is cut open.
+    // Each side on the rim of the copy is glued to the one other rim side that is the same edge of Bring's surface
+    // (the same two corners); the two sides of a glued pair get one colour and one dash pattern.
+    let outlineCache = null;
+    function outlinePaths() {
+      if (outlineCache) return outlineCache;
+      const lift = (v) => {
+          const k = 1 / Math.sqrt(-B.lor(v, v));
+          return v.map((x) => x * k);
+        },
+        geo = (a, b, t) => {
+          const d = Math.acosh(Math.max(1, -B.lor(a, b))),
+            s = Math.sinh(d) || 1;
+          return a.map((x, i) => (Math.sinh((1 - t) * d) * x + Math.sinh(t * d) * b[i]) / s);
+        },
+        near = (a, b) => -B.lor(a, b) < 1 + 1e-6,
+        F = B.cornerId,
+        ends = (p, k) => [B.ap(homeM[p], B.corner(k)), B.ap(homeM[p], B.corner((k + 1) % 5))],
+        sides = [];
+      for (let p = 0; p < 24; p++)
+        for (let k = 0; k < 5; k++) {
+          const [a, b] = ends(p, k);
+          let inner = false;
+          for (let q = 0; q < 24 && !inner; q++)
+            for (let j = 0; j < 5 && !inner; j++)
+              if (q !== p) {
+                const [c, d] = ends(q, j);
+                inner = (near(a, c) && near(b, d)) || (near(a, d) && near(b, c));
+              }
+          if (!inner) sides.push({ p, k, e: [F[p][k], F[p][(k + 1) % 5]].sort((x, y) => x - y).join(",") });
+        }
+      const pairs = [...new Set(sides.map((x) => x.e))],
+        HUE = [COL.red, COL.blue, COL.orange, COL.green, COL.purple, [0.0, 0.6, 0.6], [0.85, 0.2, 0.6], [0.5, 0.35, 0.15], [0.3, 0.3, 0.3]],
+        paths = [];
+      for (const { p, k, e } of sides) {
+        const i = pairs.indexOf(e),
+          col = HUE[i % HUE.length],
+          dash = Math.floor(i / HUE.length) % 4, // 0 solid, 1 long dashes, 2 short dashes, 3 dots
+          a = B.corner(k),
+          b = B.corner((k + 1) % 5),
+          T = homeM[p],
+          n = [1, 3, 5, 8][dash],
+          seg = dash === 0 ? [[0, 1]] : [...Array(n)].map((_, j) => [j / n, (j + (dash === 3 ? 0.35 : 0.6)) / n]);
+        for (const [t0, t1] of seg) {
+          const l = [],
+            r = [],
+            cc = [];
+          for (let j = 0; j <= 12; j++) {
+            const x = geo(a, b, t0 + ((t1 - t0) * j) / 12),
+              at = (u) => B.ap(T, lift([x[0] * (1 - u), x[1] * (1 - u), x[2]]));
+            l.push(at(0.0));
+            r.push(at(0.07));
+            cc.push(col);
+          }
+          paths.push({ l, r, col: cc });
+        }
+      }
+      return (outlineCache = { paths, nSides: sides.length, nPairs: pairs.length, sides });
+    }
+    const withOutline = (paths) => (S.outline ? [...paths, ...outlinePaths().paths] : paths);
     function dessinPaths(w) {
       const D = globalThis.BringDessin,
         legs = D.legs(w, dartTable);
@@ -687,7 +749,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       drop(ribs.braid);
       ribs.braid = null;
       if (S.dict === "fcc") {
-        ribs.braid = ribbon(fccPaths());
+        ribs.braid = ribbon(withOutline(fccPaths()));
         return { fcc: true };
       }
       const w = word();
@@ -695,7 +757,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       if (S.where === "dessin") {
         const g = w.given || w,
           d = dessinPaths(g);
-        if (d) ribs.braid = ribbon(d.paths);
+        ribs.braid = d || S.outline ? ribbon(withOutline(d ? d.paths : [])) : null;
         return { dessin: true, legs: d && d.legs, strands: g.strands };
       }
       // Across one tile: draw the word as given, so the strand a Markov move takes away keeps its cap and cup
@@ -943,7 +1005,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         }
         paths.unshift({ l, r: q, col });
       }
-      ribs.braid = ribbon(paths);
+      ribs.braid = ribbon(withOutline(paths));
       return { w, comp, cols: st.n };
     }
     // ---------- numbers 1 to 12
@@ -1547,6 +1609,11 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       press("tSimple", S.simple);
       refresh();
     };
+    $("tOutline").onclick = () => {
+      S.outline = !S.outline;
+      press("tOutline", S.outline);
+      refresh();
+    };
     $("tDom").onclick = () => {
       S.dom = !S.dom;
       press("tDom", S.dom);
@@ -1610,7 +1677,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           n = Number(q[k]);
         if (k in q && n >= +el.min && n <= +el.max) S[k] = n;
       }
-      for (const k of ["num", "only", "ghost", "guide", "simple", "dom"]) if (k in q) S[k] = q[k] === "1";
+      for (const k of ["num", "only", "ghost", "guide", "simple", "dom", "outline"]) if (k in q) S[k] = q[k] === "1";
       setSurf(SURF.some((s) => s.id === q.surface) ? q.surface : S.surf);
       const nums = (s, n) => {
         const m = String(s ?? "")
@@ -1644,6 +1711,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     press("tGuide", S.guide);
     press("tSimple", S.simple);
     press("tDom", S.dom);
+    press("tOutline", S.outline);
     mode(S.mode);
     requestAnimationFrame(frame);
     return { S, getParams, refresh, setSurf, draw, cam, zoom, turn, move, home, view, word };
