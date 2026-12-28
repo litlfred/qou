@@ -3,8 +3,9 @@
 title: Prove the type-B folding premise TypeBFoldingCpt (Lusztig 2003)
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-28T11:44:20Z
-updated_at: 2026-12-28T11:44:20Z
+updated_at: 2026-12-28T12:02:20Z
 parent: qou-5vkl
 ---
 
@@ -12,3 +13,11 @@ QOU.BraidsAndKnots.TypeBFoldingCpt (lusztig2003) is the open Prop premise with t
 
 ## 2026-12-28 11:44Z claimed
 Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).
+
+
+
+## 2026-12-28 12:02Z: done on a local branch (owner card pending)
+TypeBFoldingCpt now has an instance, TypeBFold.instTypeBFoldingCpt: the type A_{n−1} Hecke algebra with T_i² = h T_i + 1, for any n, any h and any nonzero commutative ring. So the seven users hold without the assumption.
+The general part, over any commutative ring and any Coxeter system with unequal parameters, is in three new modules under HeckeTemperleyLieb: GenericHeckeAlgebra, GenericHeckeBasis (the T_w basis, when conjugate simple reflections have equal parameters) and DiagramFold.
+Not proved: that the fixed subgroup of S_n is Coxeter of type B with Lusztig's weights. That stays a citation, and the C, P, T reading stays a conjecture. Next: prove the type-B statement.
+All checks pass. Close this bean when the PR merges.
