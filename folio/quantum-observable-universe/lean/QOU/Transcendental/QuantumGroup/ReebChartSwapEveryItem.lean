@@ -1,3 +1,4 @@
+import QOU.QuantumGroup.ChartRowWeights
 import QOU.Transcendental.QuantumGroup.ReebChartSwapCircle
 
 /-!
@@ -23,7 +24,10 @@ algebra in which `αδ` becomes a unit, `ρ_θ` multiplies the coordinate `Z = (
 `φ_t` multiplies it by `e^{-it}`; if `α` and `δ` become units, then `Z = γ α⁻¹`. The chart swaps, the
 Reeb flow and the torus are the same subgroup. Over any commutative ring, for a subgroup `U` of the
 units, the rotations and the translations by elements of `U` agree if and only if every element of `U`
-is the square of an element of `U`; over `ℤ` this fails for `U = {1, −1}`. -/
+is the square of an element of `U`; over `ℤ` this fails for `U = {1, −1}`. In a
+`ℤ`-grading in which the rows `(α, β)` and `(γ, δ)` are homogeneous of weights `m` and `n`, `n = −m`
+and `γ α⁻¹` has weight `−2 m`. For real `t`, the left translation by `diag (e^{t/2}, e^{-t/2})` is
+`Z ↦ e^{-t} Z`, and it is in the torus only for `t = 0`. -/
 theorem reeb_chart_swap_every_item (q : ℂˣ) :
     ((∀ x : OqSU2 ℂ q, x ∈ sphere q ↔ x ∈ F q 0) ∧
       sphere (R := ℂ) q = Algebra.adjoin ℂ {α q * β q, β q * γ q, γ q * δ q}) ∧
@@ -52,11 +56,21 @@ theorem reeb_chart_swap_every_item (q : ℂˣ) :
       (chartSwap q phase).range = (reebFlow q phase half).range) ∧
     (∀ {R : Type*} [CommRing R] (p : Rˣ) (U : Subgroup Rˣ),
       U.map (chartRot (R := R) p) = U.map (leftTorus p) ↔ ∀ u ∈ U, ∃ t ∈ U, t ^ 2 = u) ∧
-    ∀ p : ℤˣ, (⊤ : Subgroup ℤˣ).map (chartRot p) ≠ (⊤ : Subgroup ℤˣ).map (leftTorus p) := by
+    (∀ p : ℤˣ, (⊤ : Subgroup ℤˣ).map (chartRot p) ≠ (⊤ : Subgroup ℤˣ).map (leftTorus p)) ∧
+    (∀ {R : Type*} [CommRing R] (p : Rˣ) {B σ : Type*} [Ring B] [Nontrivial B] [Algebra R B]
+      [SetLike σ B] [AddSubgroupClass σ B] (𝒜 : ℤ → σ) [GradedRing 𝒜],
+      algebraMap R B p ∈ 𝒜 0 → ∀ (ι : OqSU2 R p →ₐ[R] B) {m n : ℤ}, ι (α p) ∈ 𝒜 m →
+        ι (β p) ∈ 𝒜 m → ι (γ p) ∈ 𝒜 n → ι (δ p) ∈ 𝒜 n →
+        n = -m ∧ ∀ a : Bˣ, ι (α p) = a → ι (γ p) * ((a⁻¹ : Bˣ) : B) ∈ 𝒜 (-2 * m)) ∧
+    ∀ (t : ℝ) (s : ℂˣ), (s : ℂ) = Real.exp (t / 2) →
+      leftTorus q s (gd q) = (Real.exp (-t) : ℂ) • gd (R := ℂ) q ∧
+      leftTorus q s (ad q) = ad (R := ℂ) q ∧ (leftTorus q s ∈ torus q phase ↔ t = 0) := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := reeb_circle_eq_chart_circle q
   refine ⟨⟨fun x => mem_sphere_iff q, rfl⟩, ⟨h1, h2⟩, fun θ => ?_, fun t x => ?_, h4,
     fun ι e he t => ?_, fun ι a d ha hd => chart_eq q ι a d ha hd, h5,
-    fun p U => map_chartRot_eq_map_leftTorus_iff p U, map_chartRot_ne_int⟩
+    fun p U => map_chartRot_eq_map_leftTorus_iff p U, map_chartRot_ne_int,
+    fun p _ _ _ _ _ _ _ 𝒜 _ hρ ι _ _ ha hb hc hd =>
+      QOU.QuantumGroup.ChartRowWeights.row_weights p 𝒜 hρ ι ha hb hc hd, fun t s hs => ?_⟩
   · obtain ⟨k1, k2, k3, k4, k5⟩ := h3 θ
     exact ⟨⟨_, ⟨k1, k3, k4⟩, fun f hf => k5 f hf.1 hf.2.1 hf.2.2⟩, k1, k3, k4, k2⟩
   · have e : phase (Multiplicative.ofAdd (t / 2)) =
@@ -67,5 +81,20 @@ theorem reeb_chart_swap_every_item (q : ℂˣ) :
     exact leftTorus_coe q _ x
   · refine ⟨(chartRot_chart q ι _ e he).2, ?_⟩
     rw [h4]; exact (chartRot_chart q ι _ e he).2
+  · have hv : (((s⁻¹ ^ 2 : ℂˣ)) : ℂ) = Real.exp (-t) := by
+      rw [Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, hs, ← Complex.ofReal_inv,
+        ← Complex.ofReal_pow, ← Real.exp_neg, ← Real.exp_nat_mul]
+      congr 2; push_cast; ring
+    refine ⟨?_, ?_, ⟨fun h => ?_, fun h => ?_⟩⟩
+    · rw [leftTorus_eq_chartRot, chartRot_gd, hv]
+    · rw [leftTorus_eq_chartRot, chartRot_ad]
+    · rw [← h5.1] at h
+      obtain ⟨θ, e⟩ := h
+      have e2 : phase θ = s⁻¹ ^ 2 := chartRot_injective q (e.trans (leftTorus_eq_chartRot q s))
+      have e3 := (h1 (s⁻¹ ^ 2)).1 ⟨θ, e2⟩
+      rw [hv, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le, Real.exp_eq_one_iff] at e3
+      linarith
+    · have : s = 1 := Units.ext (by rw [hs, h]; simp)
+      rw [this, map_one]; exact one_mem _
 
 end QOU.Transcendental.QuantumGroup.ReebChartSwapCircle

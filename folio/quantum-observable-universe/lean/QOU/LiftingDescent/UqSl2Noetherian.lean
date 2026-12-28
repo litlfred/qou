@@ -144,4 +144,10 @@ theorem isNoetherianRing_op [IsNoetherianRing R] : IsNoetherianRing (Uq q c)ᵐ�
 
 end
 
+/-- **Every item of the page**: over a commutative Noetherian ring, for every unit `q` and every `c`,
+the algebra `U_{q,c}` is left Noetherian and right Noetherian. -/
+theorem noetherian_every_item {R : Type*} [CommRing R] [IsNoetherianRing R] (q : Rˣ) (c : R) :
+    IsNoetherianRing (Uq q c) ∧ IsNoetherianRing (Uq q c)ᵐᵒᵖ :=
+  ⟨isNoetherianRing q c, isNoetherianRing_op q c⟩
+
 end QOU.UqSl2

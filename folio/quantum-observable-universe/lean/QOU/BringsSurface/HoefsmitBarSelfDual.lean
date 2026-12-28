@@ -825,4 +825,41 @@ theorem cell211_bar_equivariant (σ : R →+* R) (q u2 u3 : Rˣ)
   · exact bar_gen211_1 σ q u2 hu2 hσ y
   · exact bar_gen211_2 σ q u3 hu3 hσ y
 
+/-- **Every item of the page.** On each cell of `H₄(q)` of dimension greater than one, `(2,2)`, `(3,1)`
+and `(2,1,1)`, the coefficient bar intertwines the action of a word `w` with that of `bar w`. On the
+first basis vector `e` of the figure-eight cell, `*(σ₁ e) = q⁻¹ e` and `σ₁ (* e) = q e`, so for
+`q² ≠ 1` the coefficient bar does not commute with the braid action. -/
+theorem bar_braid_every_item (σ : R →+* R) (q u2 : Rˣ)
+    (hu2 : (u2 : R) = (q : R) ^ 2 + 1) (hσ : σ (q : R) = ((q⁻¹ : Rˣ) : R)) :
+    (∀ (w : FreeGroup (Fin 3)) (x : Fin 2 → R),
+      (fun k => σ (rho22 q u2 hu2 w x k)) =
+        rho22 q u2 hu2 (braidBar w) (fun k => σ (x k))) ∧
+    (∀ (u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 + (q : R) ^ 2 + 1) (w : FreeGroup (Fin 3))
+      (x : Fin 3 → R),
+      (fun k => σ (rho31 q u2 u3 hu2 hu3 w x k)) =
+          rho31 q u2 u3 hu2 hu3 (braidBar w) (fun k => σ (x k)) ∧
+        (fun k => σ (rho211 q u2 u3 hu2 hu3 w x k)) =
+          rho211 q u2 u3 hu2 hu3 (braidBar w) (fun k => σ (x k))) ∧
+    ((fun k => σ (rho22 q u2 hu2 (FreeGroup.of 0) ![1, 0] k)) = ((q⁻¹ : Rˣ) : R) • ![1, 0] ∧
+      rho22 q u2 hu2 (FreeGroup.of 0) (fun k => σ ((![1, 0] : Fin 2 → R) k)) = (q : R) • ![1, 0]) ∧
+    ((q : R) ^ 2 ≠ 1 →
+      ¬ ∀ (w : FreeGroup (Fin 3)) (x : Fin 2 → R),
+        (fun k => σ (rho22 q u2 hu2 w x k)) = rho22 q u2 hu2 w (fun k => σ (x k))) := by
+  have he : ∀ x : Fin 2 → R, rho22 q u2 hu2 (FreeGroup.of 0) x = gen22_0 q x := fun x => by
+    rw [rho22, FreeGroup.lift_apply_of]; rfl
+  have h1 : (fun k => σ (rho22 q u2 hu2 (FreeGroup.of 0) ![1, 0] k)) =
+      ((q⁻¹ : Rˣ) : R) • ![1, 0] := by
+    rw [he]; funext k; fin_cases k <;> simp [gen22_0, hσ]
+  have h2 : rho22 q u2 hu2 (FreeGroup.of 0) (fun k => σ ((![1, 0] : Fin 2 → R) k)) =
+      (q : R) • ![1, 0] := by
+    rw [he]; funext k; fin_cases k <;> simp [gen22_0]
+  refine ⟨figure_8_bar_equivariant σ q u2 hu2 hσ, fun u3 hu3 w x =>
+    ⟨cell31_bar_equivariant σ q u2 u3 hu2 hu3 hσ w x,
+      cell211_bar_equivariant σ q u2 u3 hu2 hu3 hσ w x⟩, ⟨h1, h2⟩, fun hq h => hq ?_⟩
+  have e := congrFun ((h1.symm.trans (h _ _)).trans h2) 0
+  have e' : ((q⁻¹ : Rˣ) : R) = q := by simpa using e
+  have hqq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  rw [e'] at hqq
+  rw [pow_two, hqq]
+
 end QOU.BringsSurface.HoefsmitBarSelfDual

@@ -14,6 +14,7 @@ export default proposition({
   cites: ["wenzl1988", "orellana1998", "crampe-poulain-dandecy2020"],
   tags: ["appendix", "standard-model", "color", "hecke", "markov-trace"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "colour_point_every_item moved to lean/BraidKnotOctonion/ColourPointEveryItem.lean and now also states that every Markov trace at z_N is the normalised weighted trace of the Jimbo action. Issue #21250." },
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.SchurWeyl.colour_point_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21250." },
     {
       kind: "status",

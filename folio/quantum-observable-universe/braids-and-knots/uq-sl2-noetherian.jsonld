@@ -24,7 +24,7 @@
     "noetherian",
     "g-algebra"
   ],
-  "leanRef": "qou:QOU.UqSl2.isNoetherianRing",
+  "leanRef": "qou:QOU.UqSl2.noetherian_every_item",
   "text": "uq-sl2-noetherian.md",
   "provenance": "authored"
 }

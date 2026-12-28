@@ -33,7 +33,7 @@
   "defines": [
     "interacting-quantum-partition-function"
   ],
-  "leanRef": "qou:QOU.Information.InteractingQuantumPressure.interactingZ_step",
+  "leanRef": "qou:QOU.Information.InteractingQuantumPressure.pressure_every_item",
   "text": "interacting-quantum-pressure.md",
   "provenance": "authored"
 }

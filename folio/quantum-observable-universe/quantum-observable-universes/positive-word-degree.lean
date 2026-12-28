@@ -3,6 +3,10 @@ import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.ComputeDegree
+import HeckeTemperleyLieb.OcneanuTraceAnyRing
+import HeckeTemperleyLieb.MarkovTraceUnique
+import Mathlib.FieldTheory.RatFunc.Degree
+import Mathlib.Tactic.Module
 
 /-!
 # QOU.LeastAction.PositiveWordDegree — `prop:positive-word-degree`
@@ -296,5 +300,173 @@ theorem trace_degree (w : List (Fin 2)) :
     simp only at hge
     rw [(hfacts i hi).2] at hge
     omega
+
+/-! ### The scaled data are the Markov trace on the Hecke tower -/
+
+section Trace
+
+open QOU.SchurWeyl QOU.SchurWeyl.HeckeCoset QOU.SchurWeyl.HeckeInclusion
+
+/-- The six products `1, a, b, ba, ab, aba`. -/
+def six {H : Type*} [Ring H] (a b : H) : Fin 6 → H
+  | 0 => 1 | 1 => a | 2 => b | 3 => b * a | 4 => a * b | 5 => a * b * a
+
+/-- One step of the scaled data is multiplication by `q` times the generator. -/
+theorem step_eval {R H : Type*} [CommRing R] [Ring H] [Algebra R H] (q : R) (g : Fin 2 → H)
+    (hg : ∀ s, q • (g s * g s) = (q ^ 2 - 1) • g s + q • 1) (hb : g 0 * g 1 * g 0 = g 1 * g 0 * g 1)
+    (s : Fin 2) (v : Fin 6 → ℤ[X]) :
+    ∑ j, aeval q (step s v j) • six (g 0) (g 1) j =
+      q • ((∑ i, aeval q (v i) • six (g 0) (g 1) i) * g s) := by
+  have h0 := hg 0
+  have h1 := hg 1
+  have e : ∀ x y : H, ∀ s, q • (x * g s * g s) = (q ^ 2 - 1) • (x * g s) + q • x := fun x _ s => by
+    rw [mul_assoc, ← mul_smul_comm, hg, mul_add, mul_smul_comm, mul_smul_comm, mul_one]
+  fin_cases s
+  · have k3 := e (g 1) 1 0
+    have k5 := e (g 0 * g 1) 1 0
+    simp only [Fin.sum_univ_six, step, gen, six, add_mul, smul_mul_assoc, smul_add, one_mul,
+      Fin.zero_eta, Fin.isValue, map_zero, map_add, map_mul,
+      map_sub, map_pow, map_one, aeval_X, smul_comm q, h0, k3, k5]
+    module
+  · have k4 := e (g 0) 1 1
+    have k5 : q • (g 0 * g 1 * g 0 * g 1) = (q ^ 2 - 1) • (g 0 * g 1 * g 0) + q • (g 1 * g 0) := by
+      rw [hb]; exact e (g 1 * g 0) 1 1
+    simp only [Fin.sum_univ_six, step, gen, six, add_mul, smul_mul_assoc, smul_add, one_mul,
+      Fin.mk_one, Fin.isValue, map_zero, map_add, map_mul,
+      map_sub, map_pow, map_one, aeval_X, smul_comm q, h1, k4, k5, ← hb]
+    module
+
+/-- `nf w` are the coefficients of `q ^ ℓ` times the product of the reversed word. -/
+theorem nf_eval {R H : Type*} [CommRing R] [Ring H] [Algebra R H] (q : R) (g : Fin 2 → H)
+    (hg : ∀ s, q • (g s * g s) = (q ^ 2 - 1) • g s + q • 1) (hb : g 0 * g 1 * g 0 = g 1 * g 0 * g 1)
+    (w : List (Fin 2)) :
+    ∑ j, aeval q (nf w j) • six (g 0) (g 1) j = q ^ w.length • (w.reverse.map g).prod := by
+  induction w with
+  | nil => simp [nf, six, Pi.single_apply]
+  | cons s w ih =>
+    rw [nf, step_eval q g hg hb, ih, smul_mul_assoc, smul_smul, List.length_cons, pow_succ',
+      List.reverse_cons, List.map_append, List.prod_append]
+    simp
+
+variable {R : Type*} [CommRing R] {q qi z : R}
+
+/-- `tau` is `q (q² + 1)²` times the Markov trace of the six products. -/
+theorem tau_eval (hq : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) (T : MarkovTraceFamily R q qi z)
+    (u : Fin 6) :
+    q * (q ^ 2 + 1) ^ 2 * T.tr 2 (six (Hecke.σ R q qi 2 0) (Hecke.σ R q qi 2 1) u)
+      = aeval q (tau u) := by
+  have a1 : heckeIncl R q qi 1 (Hecke.σ R q qi 1 0) = Hecke.σ R q qi 2 0 := heckeIncl_σ R q qi 1 0
+  have ta : T.tr 2 (Hecke.σ R q qi 2 0) = z := by
+    rw [← a1, T.tr_incl]; exact T.param_eq
+  have tb : T.tr 2 (Hecke.σ R q qi 2 1) = z := by
+    have h := T.tr_markov 1 1
+    rw [map_one, one_mul, T.tr_one, mul_one] at h
+    exact h
+  have tab : T.tr 2 (Hecke.σ R q qi 2 0 * Hecke.σ R q qi 2 1) = z * z := by
+    have h := T.tr_markov 1 (Hecke.σ R q qi 1 0)
+    rw [a1, show T.tr 1 (Hecke.σ R q qi 1 0) = z from T.param_eq] at h
+    exact h
+  have tba : T.tr 2 (Hecke.σ R q qi 2 1 * Hecke.σ R q qi 2 0) = z * z := by
+    rw [T.tr_cyclic, tab]
+  have taba : T.tr 2 (Hecke.σ R q qi 2 0 * Hecke.σ R q qi 2 1 * Hecke.σ R q qi 2 0) =
+      (q - qi) * (z * z) + z := by
+    rw [T.tr_cyclic, ← mul_assoc, Hecke.σ_quadratic, hq, one_smul, add_mul, smul_mul_assoc, one_mul,
+      map_add, map_smul, tab, tb, smul_eq_mul]
+  have t1 := T.tr_one 2
+  fin_cases u
+  · simp only [six, tau, t1, map_add, map_mul, map_pow, aeval_X,
+      map_ofNat]
+    ring
+  · simp only [six, tau, ta, map_add, map_pow, aeval_X]
+    linear_combination q * (q ^ 2 + 1) * hz
+  · simp only [six, tau, tb, map_add, map_pow, aeval_X]
+    linear_combination q * (q ^ 2 + 1) * hz
+  · simp only [six, tau, tba, map_pow, aeval_X]
+    linear_combination q * (z * (q ^ 2 + 1) + q ^ 3) * hz
+  · simp only [six, tau, tab, map_pow, aeval_X]
+    linear_combination q * (z * (q ^ 2 + 1) + q ^ 3) * hz
+  · simp only [six, tau, taba, map_add, map_pow, aeval_X]
+    linear_combination (q * (q - qi) * (z * (q ^ 2 + 1) + q ^ 3) + q * (q ^ 2 + 1)) * hz
+      - q ^ 6 * hq
+
+/-- The scaled trace of the product of a word is the value at `q` of one integer polynomial. -/
+theorem trace_eval (hq : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) (T : MarkovTraceFamily R q qi z)
+    (w : List (Fin 2)) :
+    q ^ (w.length + 1) * (q ^ 2 + 1) ^ 2 * T.tr 2 ((w.map (Hecke.σ R q qi 2)).prod)
+      = aeval q (∑ u, nf w.reverse u * tau u) := by
+  have hg : ∀ s, q • (Hecke.σ R q qi 2 s * Hecke.σ R q qi 2 s) =
+      (q ^ 2 - 1) • Hecke.σ R q qi 2 s + q • 1 := fun s => by
+    rw [Hecke.σ_quadratic, hq, one_smul, smul_add, smul_smul]
+    congr 2; linear_combination -hq
+  have h := congrArg (T.tr 2) (nf_eval q (Hecke.σ R q qi 2) hg (Hecke.σ_braid R q qi 2 0 (by decide))
+    w.reverse)
+  rw [map_sum, map_smul, List.reverse_reverse, List.length_reverse, smul_eq_mul] at h
+  rw [map_sum, pow_succ]
+  rw [show q ^ w.length * q * (q ^ 2 + 1) ^ 2 * T.tr 2 ((w.map (Hecke.σ R q qi 2)).prod) =
+    q * (q ^ 2 + 1) ^ 2 * (q ^ w.length * T.tr 2 ((w.map (Hecke.σ R q qi 2)).prod)) by ring, ← h,
+    Finset.mul_sum]
+  refine Finset.sum_congr rfl fun u _ => ?_
+  rw [map_smul, smul_eq_mul, map_mul, ← tau_eval hq hz T u]
+  ring
+
+/-- The value at `x = f X` of an integer polynomial, through rational polynomials. -/
+theorem aeval_int {K : Type*} [CommRing K] (f : ℚ[X] →+* K) {x : K} (hx : f X = x) (P : ℤ[X]) :
+    aeval x P = f (P.map (Int.castRingHom ℚ)) := by
+  subst hx
+  have h : (aeval (R := ℤ) (f X) : ℤ[X] →ₐ[ℤ] K).toRingHom = f.comp (mapRingHom (Int.castRingHom ℚ)) :=
+    Polynomial.ringHom_ext (by simp) (by simp)
+  exact RingHom.congr_fun h P
+
+/-- **Every item of the page.** For every positive word `w` in the two generators of the three-strand
+Hecke algebra there is one integer polynomial `P`, with positive leading coefficient and degree
+`2 ℓ + 5`, such that over every commutative ring, for `z (q² + 1) = q³` and every Markov trace with
+parameter `z`, `q^{ℓ+1} (q² + 1)² tr (T_w) = P(q)`. Such a trace exists. Over the rational functions in
+`q`, the trace of `T_w` has degree `ℓ`, the length of the word. -/
+theorem positive_word_every_item (w : List (Fin 2)) :
+    (∃ P : ℤ[X], 0 < P.leadingCoeff ∧ P.natDegree = 2 * w.length + 5 ∧
+      ∀ {R : Type*} [CommRing R] {q qi z : R}, q * qi = 1 → z * (q ^ 2 + 1) = q ^ 3 →
+        Nonempty (MarkovTraceFamily R q qi z) ∧ ∀ T : MarkovTraceFamily R q qi z,
+          q ^ (w.length + 1) * (q ^ 2 + 1) ^ 2 * T.tr 2 ((w.map (Hecke.σ R q qi 2)).prod)
+            = aeval q P) ∧
+    ∀ T : MarkovTraceFamily (RatFunc ℚ) RatFunc.X RatFunc.X⁻¹
+        (RatFunc.X ^ 3 / (RatFunc.X ^ 2 + 1)),
+      (T.tr 2 ((w.map (Hecke.σ (RatFunc ℚ) RatFunc.X RatFunc.X⁻¹ 2)).prod)).intDegree
+        = w.length := by
+  obtain ⟨hP, hd⟩ := trace_degree w.reverse
+  rw [List.length_reverse] at hd
+  refine ⟨⟨_, hP, hd, fun hq hz => ⟨⟨QOU.SchurWeyl.OcneanuTraceAnyRing.ocneanuTraceFamily _ _ _⟩, fun T => trace_eval hq hz T w⟩⟩,
+    fun T => ?_⟩
+  set P : ℤ[X] := ∑ u, nf w.reverse u * tau u
+  have hi : Function.Injective (algebraMap ℚ[X] (RatFunc ℚ)) := RatFunc.algebraMap_injective ℚ
+  have hX : (RatFunc.X : RatFunc ℚ) ≠ 0 := RatFunc.X_ne_zero
+  have hs : (RatFunc.X : RatFunc ℚ) ^ 2 + 1 = algebraMap ℚ[X] _ (X ^ 2 + C 1) := by simp
+  have hsd : (X ^ 2 + C 1 : ℚ[X]).natDegree = 2 := natDegree_X_pow_add_C
+  have hs0 : (X ^ 2 + C 1 : ℚ[X]) ≠ 0 := X_pow_add_C_ne_zero (by norm_num) 1
+  have h1 : (RatFunc.X : RatFunc ℚ) ^ 2 + 1 ≠ 0 := by
+    rw [hs]; exact fun h => hs0 (hi (h.trans (map_zero _).symm))
+  have h := (trace_eval (mul_inv_cancel₀ hX) (div_mul_cancel₀ _ h1) T w).trans
+    (aeval_int (algebraMap ℚ[X] (RatFunc ℚ)) RatFunc.algebraMap_X P)
+  have hPd : (P.map (Int.castRingHom ℚ)).natDegree = 2 * w.length + 5 := by
+    rw [natDegree_map_eq_of_injective (RingHom.injective_int _), hd]
+  have hP0 : P.map (Int.castRingHom ℚ) ≠ 0 := fun h => by simp [h] at hPd
+  set t := T.tr 2 ((w.map (Hecke.σ (RatFunc ℚ) RatFunc.X RatFunc.X⁻¹ 2)).prod)
+  have ht : t ≠ 0 := fun h0 => by
+    rw [h0, mul_zero] at h
+    exact hP0 (hi (h.symm.trans (map_zero _).symm))
+  have hpow : ∀ (x : RatFunc ℚ), x ≠ 0 → ∀ n : ℕ, (x ^ n).intDegree = n * x.intDegree := by
+    intro x hx n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [pow_succ, RatFunc.intDegree_mul (pow_ne_zero n hx) hx, ih]; push_cast; ring
+  have e := congrArg RatFunc.intDegree h
+  rw [RatFunc.intDegree_polynomial, hPd,
+    RatFunc.intDegree_mul (mul_ne_zero (pow_ne_zero _ hX) (pow_ne_zero _ h1)) ht,
+    RatFunc.intDegree_mul (pow_ne_zero _ hX) (pow_ne_zero _ h1), hpow _ hX, hpow _ h1,
+    RatFunc.intDegree_X, hs, RatFunc.intDegree_polynomial, hsd] at e
+  push_cast at e
+  linarith
+
+end Trace
 
 end QOU.LeastAction.PositiveWordDegree

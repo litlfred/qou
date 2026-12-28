@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qou-canonical-action"
   ],
-  "leanRef": "qou:QOU.CanonicalAction.proportional_iff",
+  "leanRef": "qou:QOU.CanonicalAction.action_scale_every_item",
   "leanVerified": true,
   "text": "qou-canonical-action-scale-proof.md",
   "provenance": "authored"

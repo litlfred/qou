@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-uq-sl2-noetherian"
   ],
+  "leanRef": "qou:QOU.UqSl2.noetherian_every_item",
   "text": "uq-sl2-noetherian-proof.md",
   "provenance": "authored"
 }

@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-positive-word-degree",
     "papers/quantum-observable-universe/blocks/lem-degree-max-plus-homomorphism"
   ],
+  "leanRef": "qou:QOU.LeastAction.PositiveWordDegree.positive_word_every_item",
   "text": "positive-word-degree-proof.md",
   "provenance": "authored"
 }

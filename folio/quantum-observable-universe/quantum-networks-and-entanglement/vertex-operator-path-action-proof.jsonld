@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-vertex-operator",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.bratteli_edge_weights",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.path_action_every_item",
   "text": "vertex-operator-path-action-proof.md",
   "provenance": "authored"
 }

@@ -10,10 +10,11 @@ export default proposition({
   title: "A product of two Hecke crossings is cubic, not Hecke",
   uses: ["prop:sm-colour-homfly-level-three"],
   lean: {
-    ref: "qou:QOU.HeckeTemperleyLieb.ProductCrossing.prod_crossing_cubic",
+    ref: "qou:QOU.HeckeTemperleyLieb.ProductCrossing.product_crossing_every_item",
   },
   tags: ["appendix", "standard-model", "color", "hecke"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.HeckeTemperleyLieb.ProductCrossing.product_crossing_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21252." },
     {
       kind: "status",
       date: "2026-12-13",
