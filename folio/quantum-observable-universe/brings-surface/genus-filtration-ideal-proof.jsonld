@@ -27,6 +27,7 @@
     "hecke-algebra",
     "ideal"
   ],
+  "leanRef": "qou:QOU.Archimedean.genus_filtration_every_item",
   "text": "genus-filtration-ideal-proof.md",
   "provenance": "authored"
 }

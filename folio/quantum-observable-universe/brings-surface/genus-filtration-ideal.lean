@@ -2,6 +2,9 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Data.Int.Basic
 import Mathlib.Data.Nat.Basic
+import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.Tactic.IntervalCases
+import MathlibExt.LinearAlgebra.BlockSpan
 
 
 /-!
@@ -12,7 +15,7 @@ number at least the 5 Hecke irreps (a count, not a spanning
 statement: the evaluation matrix has rank at most 4, see
 `rem:torus-evaluation-block-rank`), so g = 4 is taken as given; the Chebyshev degree of the
 Hecke coefficient a_p equals the Seifert genus (p-1)/2.  For
-p ≥ 11 the leading term generates the obstruction ideal I_4 = (u^5).
+p ≥ 11 the leading term u^{(p-1)/2} lies in the ideal I_4 = (u^5).
 
 ## The derivation chain (non-circular):
 1. SU_q(2) braiding → H_2(q) ⊕ H_3(q) (5 irreps)
@@ -22,7 +25,7 @@ p ≥ 11 the leading term generates the obstruction ideal I_4 = (u^5).
 4. Therefore g = 4 is the least genus passing the count
 5. Chebyshev: deg_u a_p = (p-1)/2 = Seifert genus
 6. At g = 4: a_9 saturates (deg 4), a_11 overflows (deg 5)
-7. Ideal I_4 = (u^5) kills T_{2,p} for all p ≥ 11
+7. For p ≥ 11 the coefficient a_p has a nonzero part in the ideal I_4 = (u^5)
 
 LaTeX label: `prop:genus-filtration-ideal`
 
@@ -330,7 +333,8 @@ theorem genus_filtration_obstruction (p : ℕ) (hp : Odd p) (hp3 : 3 ≤ p) :
 
 
 /-- All primes p ≥ 11 are obstructed at the completeness-determined
-    genus g = 4.  Their Hecke coefficients lie in I_4 = (u^5). -/
+    genus g = 4.  Their Hecke coefficients have a nonzero part in I_4 = (u^5),
+    but are not in I_4 (`genus_filtration_every_item`). -/
 -- Ref: [leitner2026] §6/genus-filtration-ideal
 theorem all_large_primes_obstructed (p : ℕ) (hp : 11 ≤ p) :
     ¬ ((p - 1) / 2 ≤ 4) := by omega
@@ -339,6 +343,113 @@ theorem all_large_primes_obstructed (p : ℕ) (hp : 11 ≤ p) :
 -- Ref: [leitner2026] §6/genus-filtration-ideal
 example : ¬ ((11 - 1) / 2 ≤ 4) := all_large_primes_obstructed 11 (by omega)
 example : ¬ ((13 - 1) / 2 ≤ 4) := all_large_primes_obstructed 13 (by omega)
+
+/-- For odd `n` the Hecke coefficient is a polynomial in `u = s²`. -/
+theorem heckePoly_even_part (m : ℕ) : ∃ A B : Polynomial ℤ,
+    heckePoly (2 * m + 1) = Polynomial.expand ℤ 2 A ∧
+      heckePoly (2 * m + 2) = Polynomial.X * Polynomial.expand ℤ 2 B := by
+  induction m with
+  | zero => exact ⟨1, 1, by simp [heckePoly], by simp [heckePoly]⟩
+  | succ m ih =>
+    obtain ⟨A, B, hA, hB⟩ := ih
+    have h3 : heckePoly (2 * (m + 1) + 1) = Polynomial.expand ℤ 2 (Polynomial.X * B + A) := by
+      show Polynomial.X * heckePoly (2 * m + 2) + heckePoly (2 * m + 1) = _
+      rw [hA, hB, map_add, map_mul, Polynomial.expand_X]
+      ring
+    refine ⟨_, Polynomial.X * B + A + B, h3, ?_⟩
+    show Polynomial.X * heckePoly (2 * (m + 1) + 1) + heckePoly (2 * m + 2) = _
+    rw [h3, hB, map_add _ (Polynomial.X * B + A) B]
+    ring
+
+/-- **`prop:genus-filtration-ideal`, every item.** (1) Among the coprime pairs `r < s` with
+`r ∈ {2, 3}`, six torus knots have genus at most `4`, at least the five irreducibles of
+`H_2(q) ⊕ H_3(q)`, and at most four have genus at most `g` for `g < 4`. (2) Over a nonzero commutative
+ring the six evaluations, four in the two `H_2(q)` columns and two in the three `H_3(q)` columns, lie
+in the span of `2 + 2` vectors and do not span. (3) For odd `p ≥ 3` the Hecke coefficient is `A(s²)`
+with `A` monic of degree `(p - 1)/2`, the Seifert genus, and constant term `1`; so `A` is not in the
+ideal `(u⁵)`, and the part of `A` in `(u⁵)` is not zero exactly if the genus exceeds `4`, that is, if
+`p ≥ 11`. -/
+theorem genus_filtration_every_item :
+    ((∀ r s : ℕ, (r = 2 ∨ r = 3) → r < s → r.Coprime s →
+        (torusEmbeddable r s 4 ↔
+          (r, s) ∈ ({(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)} : Finset (ℕ × ℕ)))) ∧
+      heckeIrreps 2 + heckeIrreps 3
+        ≤ ({(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)} : Finset (ℕ × ℕ)).card ∧
+      (∀ g r s : ℕ, g < 4 → (r = 2 ∨ r = 3) → r < s → r.Coprime s → torusEmbeddable r s g →
+        (r, s) ∈ ({(2, 3), (2, 5), (2, 7), (3, 4)} : Finset (ℕ × ℕ))) ∧
+      ({(2, 3), (2, 5), (2, 7), (3, 4)} : Finset (ℕ × ℕ)).card < heckeIrreps 2 + heckeIrreps 3) ∧
+    (∀ {R : Type*} [CommRing R] [Nontrivial R] (v : Fin 4 → Fin 2 → R) (w : Fin 2 → Fin 3 → R),
+      (∃ e : Fin (2 + 2) → (Fin 2 → R) × (Fin 3 → R),
+        Submodule.span R (Set.range (fun i => ((v i, 0) : (Fin 2 → R) × (Fin 3 → R))) ∪
+          Set.range fun j => ((0, w j) : (Fin 2 → R) × (Fin 3 → R)))
+            ≤ Submodule.span R (Set.range e)) ∧
+      Submodule.span R (Set.range (fun i => ((v i, 0) : (Fin 2 → R) × (Fin 3 → R))) ∪
+        Set.range fun j => ((0, w j) : (Fin 2 → R) × (Fin 3 → R))) ≠ ⊤) ∧
+    ∀ p : ℕ, Odd p → 3 ≤ p → ∃ A : Polynomial ℤ,
+      heckePoly p = Polynomial.expand ℤ 2 A ∧ A.Monic ∧ A.natDegree = (p - 1) / 2 ∧ A.coeff 0 = 1 ∧
+      A ∉ Ideal.span {(Polynomial.X : Polynomial ℤ) ^ 5} ∧
+      (∃ low high : Polynomial ℤ, A = low + high ∧ low.degree < 5 ∧
+        high ∈ Ideal.span {(Polynomial.X : Polynomial ℤ) ^ 5}) ∧
+      (∀ low high : Polynomial ℤ, A = low + high → low.degree < 5 →
+        high ∈ Ideal.span {(Polynomial.X : Polynomial ℤ) ^ 5} → (high ≠ 0 ↔ 4 < (p - 1) / 2)) ∧
+      (4 < (p - 1) / 2 ↔ 11 ≤ p) := by
+  refine ⟨⟨?_, by decide, ?_, by decide⟩, fun v w =>
+    ⟨MathlibExt.BlockSpan.span_blocks_le v w,
+      MathlibExt.BlockSpan.span_blocks_ne_top (by norm_num) v w⟩, ?_⟩
+  · rintro r s (rfl | rfl) hrs hc
+    · refine ⟨fun h => ?_, fun h => ?_⟩
+      · have hs : s ≤ 9 := by unfold torusEmbeddable at h; omega
+        interval_cases s <;> revert hc <;> decide
+      · simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at h
+        unfold torusEmbeddable; omega
+    · refine ⟨fun h => ?_, fun h => ?_⟩
+      · have hs : s ≤ 5 := by unfold torusEmbeddable at h; omega
+        interval_cases s <;> revert hc <;> decide
+      · simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at h
+        unfold torusEmbeddable; omega
+  · rintro g r s hg (rfl | rfl) hrs hc h
+    · have hs : s ≤ 7 := by unfold torusEmbeddable at h; omega
+      interval_cases s <;> revert hc <;> decide
+    · have hs : s ≤ 4 := by unfold torusEmbeddable at h; omega
+      interval_cases s <;> revert hc <;> decide
+  · rintro p ⟨m, rfl⟩ _
+    obtain ⟨A, -, hA, -⟩ := heckePoly_even_part m
+    have hmon : A.Monic := by
+      have h := (heckePoly_monic_natDegree (2 * m)).1
+      rw [hA] at h
+      exact (Polynomial.monic_expand_iff (by norm_num)).1 h
+    have hdeg : A.natDegree = m := by
+      have h := heckePoly_natDegree (2 * m)
+      rw [hA, Polynomial.natDegree_expand] at h
+      omega
+    have h0 : A.coeff 0 = 1 := by
+      have h := heckePoly_coeff_zero_odd m
+      rw [hA] at h
+      rwa [← Polynomial.coeff_expand_mul (p := 2) (by norm_num) A 0]
+    have hm : (2 * m + 1 - 1) / 2 = m := by omega
+    refine ⟨A, hA, hmon, by omega, h0, fun h => ?_, ?_, fun low high hs hl hh => ?_, by omega⟩
+    · obtain ⟨B, rfl⟩ := Ideal.mem_span_singleton.1 h
+      simp at h0
+    · have hX : ((Polynomial.X : Polynomial ℤ) ^ 5).Monic := Polynomial.monic_X_pow 5
+      refine ⟨A %ₘ Polynomial.X ^ 5, Polynomial.X ^ 5 * (A /ₘ Polynomial.X ^ 5),
+        (Polynomial.modByMonic_add_div A hX).symm, ?_, Ideal.mem_span_singleton.2 ⟨_, rfl⟩⟩
+      have h := Polynomial.degree_modByMonic_lt A hX
+      rwa [Polynomial.degree_X_pow] at h
+    · rw [hm]
+      refine ⟨fun h => ?_, fun h hz => ?_⟩
+      · obtain ⟨B, rfl⟩ := Ideal.mem_span_singleton.1 hh
+        have hB : B ≠ 0 := by rintro rfl; exact h (mul_zero _)
+        by_contra hlt
+        have hc : (low + Polynomial.X ^ 5 * B).coeff (B.natDegree + 5) = 0 := by
+          rw [← hs]
+          exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
+        rw [Polynomial.coeff_add, Polynomial.coeff_X_pow_mul, Polynomial.coeff_eq_zero_of_degree_lt
+          (hl.trans_le (by exact_mod_cast Nat.le_add_left 5 _)), zero_add] at hc
+        exact hB (Polynomial.leadingCoeff_eq_zero.1 hc)
+      · rw [hz, add_zero] at hs
+        rw [← hs] at hl
+        have h5 : A.natDegree < 5 := (Polynomial.natDegree_lt_iff_degree_lt hmon.ne_zero).2 (by exact_mod_cast hl)
+        omega
 
 end
 

@@ -12,7 +12,7 @@ Content block `prop:hecke-markov-transition`. The file adds three facts to `heck
 * `kernel p s` is the transition kernel of the operator `K = p₊ + p₋ s` on a set `X` with a permutation `s`: stay with weight `p₊`, move
   from `x` to `s x` with weight `p₋`. Its entries are non-negative and its rows sum to `1`, over every ordered commutative ring in which
   `q² + 1` is a unit.
-* The operators `K₁`, `K₂` of two different involutions with `s₁ s₂ s₁ = s₂ s₁ s₂` do not satisfy the braid relation if `q ≠ 0`.
+* The operators `K₁`, `K₂` of two different involutions with `s₁ s₂ s₁ = s₂ s₁ s₂` do not satisfy the braid relation.
 * `h z² + z` and `z³` are different polynomials in `z`.
 -/
 
@@ -60,7 +60,7 @@ end Kernel
    sum `1`, and `σ = q e₊ - q⁻¹ e₋`.
 2. `p₊ + p₋ = 1`. For a permutation `s` of a finite set, the operator `K = p₊ + p₋ s` has a kernel with row sums `1`. Over an ordered ring
    the entries are non-negative. For involutions `s`, `t` with `s t s = t s t` the difference `K_s K_t K_s - K_t K_s K_t` is
-   `p₊² p₋ (s - t)`, and over an ordered domain the operators do not satisfy the braid relation if `s ≠ t`.
+   `p₊² p₋ (s - t)`, and if `R ≠ 0` the operators do not satisfy the braid relation if `s ≠ t`.
 3. A Markov trace satisfies `tr(x σ_n) = z tr(x)` for `x` in the algebra of the first `n` strands.
 4. A word in which no generator repeats has trace `z^ℓ`. The word `σ₁ σ₂ σ₁` has trace `h z² + z`, and `h X² + X ≠ X³` as
    polynomials. -/

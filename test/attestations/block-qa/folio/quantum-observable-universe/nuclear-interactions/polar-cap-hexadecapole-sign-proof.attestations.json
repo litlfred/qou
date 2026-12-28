@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/polar-cap-hexadecapole-sign-proof",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/polar-cap-hexadecapole-sign-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5ba330881b86",
+          "ts": "fafe1606b7f7",
+          "lean": "df3c7b93cf68",
+          "lean_statement": "12966be87db4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

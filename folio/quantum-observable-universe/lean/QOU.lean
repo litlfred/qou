@@ -4478,6 +4478,7 @@ import QOU.MassTheory.Backing.ReebPnMagnitudeCriticality
 import QOU.MassTheory.Backing.Sl2ProlongationRecurrence
 import QOU.MassTheory.Backing.StaircaseCornerHook
 import QOU.MassTheory.Backing.ToroidalHarmonicsDeltaLambda
+import QOU.MassTheory.Backing.TwoPointKernelStationary
 import QOU.MassTheory.Backing.VhatPairCommutationTrace
 import QOU.MassTheory.Backing.WedderburnAsNoncommFourier
 import QOU.MassTheory.Backing.WedderburnWeightCanonical
@@ -5324,6 +5325,7 @@ import QOU.Nuclear.FccAlphaClusterSimplicialAndDimensionlessRatiosN44N47F4
 import QOU.Nuclear.FccGamowTellerSelection
 import QOU.Nuclear.FccLatticeOtsukaAndTwoSidedBeta4
 import QOU.Nuclear.FccLayerOscillatorCount
+import QOU.Nuclear.FccNearestNeighbourCells
 import QOU.Nuclear.FccOctahedralCavities
 import QOU.Nuclear.FccOctahedralMoves
 import QOU.Nuclear.FccUpTetrahedraCounting
@@ -5402,6 +5404,7 @@ import QOU.Nuclear.IsospinStabilizerG5
 import QOU.Nuclear.JetTowerBlindToDecay
 import QOU.Nuclear.JimboEveryN
 import QOU.Nuclear.JimboEveryNMinPoly
+import QOU.Nuclear.JimboHighestWeight
 import QOU.Nuclear.JucysMurphyFourRowWigner
 import QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice
 import QOU.Nuclear.KirchhoffTellegenLightBinding
@@ -5523,6 +5526,7 @@ import QOU.Nuclear.FccUpTetrahedraEveryItem
 import QOU.Nuclear.FilledLevelIsospinEnergy
 import QOU.Nuclear.FiveTwoStokesIndexEveryItem
 import QOU.Nuclear.JimboEveryNEveryItem
+import QOU.Nuclear.LevelFillingEveryItem
 import QOU.Nuclear.PairBlockingWigner
 import QOU.Nuclear.OctahedralWeightRules
 import QOU.Nuclear.OctahedronCosetClasses
@@ -5614,6 +5618,7 @@ import QOU.Nuclear.SRigidityPrune
 import QOU.Nuclear.SShellDiracCasimirShell
 import QOU.Nuclear.SaddleOffsetBarGrade
 import QOU.Nuclear.ParityOffset
+import QOU.Nuclear.PolarCapEveryItem
 import QOU.Nuclear.SaturatingPairSum
 import QOU.Nuclear.ScoredSplitExcludesCorrections
 import QOU.Nuclear.SecondOrderGPMTCabledAlphaAndCarbon12
@@ -5701,6 +5706,7 @@ import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
 import QOU.Nuclear.TwoRowRootsAndAugmentation
 import QOU.Nuclear.TwoRowSpinDuality
 import QOU.Nuclear.TwoWeightPairSumEveryItem
+import QOU.Nuclear.TwoWeightSu4Casimir
 import QOU.Nuclear.TypeBHiggsPoleSplit
 import QOU.Nuclear.UDeformFamilyPruning
 import QOU.Nuclear.URungCasoratianAndH4Leakage
@@ -13612,6 +13618,9 @@ import QOU.Transcendental.MathlibExt.SaddleExpansion.TaylorBound
 import QOU.Transcendental.MathlibExt.SaddleExpansion.VerticalSegment
 import QOU.Transcendental.MathlibExt.ScaledGroup
 import QOU.Transcendental.MathlibExt.SchlafliBessel
+import QOU.Transcendental.MathlibExt.SequenceTransform.HasSumOfWindow
+import QOU.Transcendental.MathlibExt.SequenceTransform.TendstoWindow
+import QOU.Transcendental.MathlibExt.SequenceTransform.UnitaryOfOrthonormal
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge.IsSerreFibrationPiRangeEqKer
 import QOU.Transcendental.MathlibExt.SiegelBump
@@ -14341,6 +14350,7 @@ import QOU.Transcendental.Nuclear.PressureRadiusGrowth.RadiusMono
 import QOU.Transcendental.Nuclear.PretzelRemainderFromPtolemy
 import QOU.Transcendental.Nuclear.ProjectorBridgeOrdering
 import QOU.Transcendental.Nuclear.QHankelOrthogonalityAndInversionReal
+import QOU.Transcendental.Nuclear.QHankelUnitary
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.DeficitArcsin
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.HalfDeficitQPos
@@ -16801,6 +16811,7 @@ import QOU.LiftingDescent.ChenSignatureStatements
 import QOU.LiftingDescent.GluingEveryItem
 import HeckeTemperleyLieb.FlagStatements
 import HeckeTemperleyLieb.GradedHecke
+import HeckeTemperleyLieb.HeckeAnyRing
 import HeckeTemperleyLieb.HeckeNoScalarEveryItem
 import HeckeTemperleyLieb.KirillovOstrikTypeDStatement
 import HeckeTemperleyLieb.TLComoduleMaps
@@ -16870,6 +16881,7 @@ import BraidKnotOctonion.ForceCarrierEveryItem
 import BraidKnotOctonion.SpinTensorParity
 import BraidKnotOctonion.FourierEveryItem
 import BraidKnotOctonion.HeckeContentCasimir
+import BraidKnotOctonion.HoefsmitEveryItem
 import BraidKnotOctonion.HookContentTelescopeEveryItem
 import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
@@ -16918,6 +16930,8 @@ import MathlibExt.GroupTheory.SymmetricSignCharacter
 import MathlibExt.GoldenRing.Quartet
 import MathlibExt.GroupTheory.DihedralTranslationInversion
 import MathlibExt.EllipticCurve.DescartesBarDuality
+import MathlibExt.EllipticCurve.DescartesReflectionCubic
+import MathlibExt.LinearAlgebra.BlockSpan
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierSummable
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierConstant
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel

@@ -5,5 +5,5 @@ export default proof({
   of: "prop:polar-cap-hexadecapole-sign",
   title: "Proof: The hexadecapole moment of a double polar cap changes sign at $\\cos^2\\theta = 3/7$",
   uses: ["prop:polar-cap-hexadecapole-sign"],
-  lean: { ref: "qou:QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha.kramers_polar_cap_p4_sign_transition" },
+  lean: { ref: "qou:QOU.Nuclear.PolarCap.polar_cap_every_item" },
 });

@@ -236,6 +236,22 @@
         "reviewed_at": "2026-12-18T14:40:44.880737Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "lean-direct exit 0 on q-zero-complex-extension.lean; q_zero_complex_extension axioms [propext, Classical.choice, Quot.sound]. For q:ℂ with 1<‖q‖ it proves q and q^2+1 units (the md's non-degeneracy condition and the z=q^3/(q^2+1) denominator), the Hecke quadratic in H2A ℂ (q-q^-1), the bar homomorphism H2(q)→H2(q^-1) sending σ to the inverse generator and involutive, symmetric Frobenius pairing tr_M(xy), and H3A trace stabilisation along iotaAlg — the instantiation the md statement and prf describe ('constructed over an arbitrary CommRing ... instantiating at R=ℂ transfers verbatim'). The prf gives the |q^2+1| >= |q|^2-1 > 0 step that Lean's complex_q_sq_add_one_ne_zero checks. Note: authorNote caveat of 2026-11-29 (Lean proves only complex_q_is_unit) is out of date; the Lean now covers the rank-2 specialisation."
+      },
+      {
+        "field_hash": {
+          "md": "331f00d31832",
+          "ts": "0c1caab680cf",
+          "lean": "73211f3f7ef8",
+          "lean_statement": "e4c38654c4ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [

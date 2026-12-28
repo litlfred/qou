@@ -1,4 +1,6 @@
 import HeckeTemperleyLieb.HeckeH2AlgebraInstance
+import HeckeTemperleyLieb.HeckeAnyRing
+import HeckeTemperleyLieb.GenericParameter
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.Complex.Basic
 
@@ -109,5 +111,33 @@ theorem q_zero_complex_extension (q : ℂ) (hq : 1 < ‖q‖) :
     unfold frobeniusPairingC
     rw [mul_comm]
   · exact H2A.trace3_iotaAlg_stabilizes (markovParamC q)
+
+/-- For `|q| > 1` no power `q^m`, `m ≠ 0`, is `1`, so every `1 - q^m` is a unit. This is the
+    condition under which the Hecke algebras are split semisimple. -/
+theorem complex_q_generic (q : ℂ) (hq : 1 < ‖q‖) :
+    QOU.SchurWeyl.GenericParameter.GenericUnits q := by
+  intro m hm
+  have hu := complex_q_is_unit q hq
+  rw [QOU.SchurWeyl.GenericParameter.rzpow_eq_units hu, isUnit_iff_ne_zero, sub_ne_zero]
+  intro h
+  have h2 : ‖q‖ ^ m = 1 := by
+    rw [← norm_zpow, ← hu.unit_spec, ← Units.val_zpow_eq_zpow_val, ← h, norm_one]
+  exact hm (zpow_right_injective₀ (by linarith) hq.ne' (h2.trans (zpow_zero _).symm))
+
+/-- **`prop:q-zero-complex-extension`, every item.** The identities of the Hecke algebra
+    (`HeckeAnyRing.Identities`: quadratic relation, bar involution, Markov trace and Frobenius
+    pairing, for every number of strands and every Markov parameter) hold over every commutative
+    ring and every unit `q`. If `q` is a complex number with `|q| > 1`, then `q` and `q² + 1` are
+    units, `1 - q^m` is a unit for every `m ≠ 0`, and the identities hold at `q`. -/
+theorem q_zero_complex_extension_every_item :
+    (∀ {K : Type} [CommRing K] {q qi : K} (hqi : q * qi = 1),
+      HeckeTemperleyLieb.HeckeAnyRing.Identities hqi) ∧
+    ∀ q : ℂ, 1 < ‖q‖ → IsUnit q ∧ IsUnit (q ^ 2 + 1) ∧
+      QOU.SchurWeyl.GenericParameter.GenericUnits q ∧
+      ∃ hqi : q * q⁻¹ = 1, HeckeTemperleyLieb.HeckeAnyRing.Identities hqi :=
+  ⟨fun hqi => HeckeTemperleyLieb.HeckeAnyRing.hecke_any_ring hqi, fun q hq =>
+    ⟨complex_q_is_unit q hq, isUnit_iff_ne_zero.mpr (complex_q_sq_add_one_ne_zero q hq),
+      complex_q_generic q hq, mul_inv_cancel₀ (complex_q_ne_zero q hq),
+      HeckeTemperleyLieb.HeckeAnyRing.hecke_any_ring _⟩⟩
 
 end QOU.BraidKnot.QZeroComplexExtension
