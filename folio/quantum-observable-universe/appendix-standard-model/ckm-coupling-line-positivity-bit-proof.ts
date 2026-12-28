@@ -9,7 +9,7 @@ export default proof({
     "rem:ckm-coupling-line-stabiliser",
   ],
   lean: {
-    ref: "qou:QOU.StandardModel.CkmCouplingLinePositivity.marks_one_line",
+    ref: "qou:QOU.Transcendental.StandardModel.CkmCouplingLine.ckm_positivity_bit_every_item",
     validation: "leanok",
   },
 });

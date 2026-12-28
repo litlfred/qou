@@ -5,5 +5,5 @@ export default proof({
   title: "Proof that the lepton connectors share one conjugator",
   of: "prop:lepton-connector-monodromy",
   uses: ["prop:lepton-connector-monodromy"],
-  lean: { ref: "qou:QOU.Observations.TauConnectorMonodromy.connector_conj" },
+  lean: { ref: "qou:QOU.Observations.TauConnectorMonodromy.lepton_connector_every_item" },
 });
