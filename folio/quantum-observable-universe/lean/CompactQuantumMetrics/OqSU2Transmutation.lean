@@ -183,7 +183,7 @@ theorem legP_corep (f : A →ₗ[R] A →ₗ[R] R) (hC : Corep C) (hD : Corep D)
   exact Finset.sum_comm
 
 /-- The spanning elements: for a family `e` in a module and a corepresentation `G` on its indices. -/
-theorem tmul_eq_sum {M : Type*} [AddCommGroup M] [Module R M] (e : ι → M) (hC : Corep C)
+theorem tmul_eq_sum {M : Type*} [AddCommMonoid M] [Module R M] (e : ι → M) (hC : Corep C)
     (hD : Corep D) (j : ι) (k l : κ) :
     e j ⊗ₜ[R] D k l = ∑ i, ∑ m, r (C i j) (S (D k m)) •
       (∑ p, ∑ n, r (C p i) (D m n) • (e p ⊗ₜ[R] D n l) : M ⊗[R] A) := by
@@ -201,7 +201,7 @@ theorem tmul_eq_sum {M : Type*} [AddCommGroup M] [Module R M] (e : ι → M) (hC
         simp only [Finset.smul_sum, smul_smul]
 
 /-- A linear map on `O_q(SU(2))` is determined by its values on the entries of corepresentations. -/
-theorem ext_corep {N : Type*} [AddCommGroup N] [Module R N] {f g : A →ₗ[R] N}
+theorem ext_corep {N : Type*} [AddCommMonoid N] [Module R N] {f g : A →ₗ[R] N}
     (h : ∀ (n : ℕ) (D : (Fin n → Fin 2) → (Fin n → Fin 2) → A), Corep D → ∀ k l, f (D k l) = g (D k l)) :
     f = g := by
   ext x
@@ -213,7 +213,7 @@ theorem ext_corep {N : Type*} [AddCommGroup N] [Module R N] {f g : A →ₗ[R] N
   exact h _ _ (isCorep_tpow t.1) _ _
 
 /-- Two linear maps on `M ⊗ A` agree on `e_j ⊗ A` if they agree on the spanning elements. -/
-theorem ext_family {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+theorem ext_family {M N : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
     {f g : M ⊗[R] A →ₗ[R] N} (e : ι → M) (hC : Corep C)
     (h : ∀ (n : ℕ) (D : (Fin n → Fin 2) → (Fin n → Fin 2) → A), Corep D → ∀ j k l,
       f (∑ p, ∑ m, r (C p j) (D k m) • (e p ⊗ₜ[R] D m l)) =
