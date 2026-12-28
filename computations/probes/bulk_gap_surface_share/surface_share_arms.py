@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Surface-share attribution (PREREGISTRATION.md in this directory): a copy of
-../bulk_terms_site_geometry/bulk_arms.py run at 30 digits. With NOSHARE=k every TFCG edge takes the share for k cells
+../bulk_terms_site_geometry/bulk_arms.py run at 50 digits. With NOSHARE=k every TFCG edge takes the share for k cells
 (arm U4: NOSHARE=4). Usage: [NOSHARE=4] surface_share_arms.py F1. Output arm-F1.json / arm-F14.json here.
 
 Original docstring follows. Bulk terms on the site-sum geometry: arms B0, B1, B2, B12 and diagnostic G3 (PREREGISTRATION.md).
@@ -25,7 +25,7 @@ from collections import defaultdict
 from pathlib import Path
 
 
-HERE = Path("/home/user/qou/computations/probes/bulk_terms_site_geometry")
+HERE = Path(__file__).resolve().parents[1] / "bulk_terms_site_geometry"
 COMP = HERE.parents[1]
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
@@ -81,7 +81,8 @@ def _site_ec(z, a):
     return v + e_x(z, a) if USE_EX else v
 
 
-src = PROD.read_text(encoding="utf-8").replace("WORK_DPS = 110","WORK_DPS = 30")
+# 50 digits: the producer iterates its Lipkin-Nogami solver to a 1e-40 fixed point, out of reach at 30.
+src = PROD.read_text(encoding="utf-8").replace("WORK_DPS = 110","WORK_DPS = 50")
 import os
 if os.environ.get("NOSHARE"):
     _a="tfcg_shares[comp[\"edge_nt\"][e] + comp[\"edge_no\"][e]]"

@@ -1,13 +1,14 @@
 # Results: surface-share attribution on the derived bulk stack (qou-k0za)
 
 Preregistration: [`PREREGISTRATION.md`](PREREGISTRATION.md), pushed in 75c63bde3e before the run. Script:
-[`surface_share_arms.py`](surface_share_arms.py) (a 30-digit copy of `../bulk_terms_site_geometry/bulk_arms.py`).
+[`surface_share_arms.py`](surface_share_arms.py) (a 50-digit copy of `../bulk_terms_site_geometry/bulk_arms.py`).
+All six arms were re-run on 2026-12-27, after the production pairing solver moved to its fixed point (#19636).
 Outputs `arm-F1.json` (base), `arm-F14.json` (U4). Diagnostic only; nothing wired, nothing fitted.
 
 | Arm | a_vol | a_surf | Binding median | A ≤ 16 | Q_α 1051 | Q_β 1009 | Bulk residual (A, A^(2/3), (N−Z)²/A), rms | Signed ΔB A 57–150 / 151–208 / > 208 |
 |---|---|---|---|---|---|---|---|---|
-| F1 (base, 30 digits) | 15.341 | 16.981 | 2.12 % | 4.77 % | 46.1 % | 17.9 % | −0.292, +2.267, +0.975; 2.12 | +21.9 / +23.6 / +26.8 |
-| U4 (bulk share everywhere) | 15.226 | 17.891 | 1.44 % | 4.77 % | 65.7 % | 17.9 % | −0.409, +1.372, +0.976; 2.10 | −9.4 / −24.3 / −32.7 |
+| F1 (base, 50 digits) | 15.341 | 16.981 | 2.12 % | 4.77 % | 46.1 % | 18.1 % | −0.292, +2.267, +0.975; 2.12 | +21.9 / +23.6 / +26.8 |
+| U4 (bulk share everywhere) | 15.226 | 17.891 | 1.44 % | 4.77 % | 65.7 % | 18.1 % | −0.409, +1.372, +0.976; 2.10 | −9.4 / −24.3 / −32.7 |
 
 **Predictions:**
 - **P1 fails, narrowly.** a_surf rises by 0.91 MeV, just under the window of 1 to 4.
@@ -30,10 +31,10 @@ Outputs `arm-F1.json` (base), `arm-F14.json` (U4). Diagnostic only; nothing wire
 
 | Arm | a_vol | a_surf | Binding | A ≤ 16 | Q_α | Q_β | A^(2/3) residual | Signed ΔB 57–150 / 151–208 / > 208 |
 |---|---|---|---|---|---|---|---|---|
-| F1 | 15.341 | 16.981 | 2.12 % | 4.77 % | 46.1 % | 17.9 % | +2.27 | +21.9 / +23.6 / +26.8 |
-| M (min cap) | 15.098 | 21.464 | 11.43 % | 12.25 % | 111.1 % | 17.9 % | −2.14 | −104 / −160 / −193 |
-| UM (U4 + M) | 14.984 | 22.374 | 14.93 % | 12.25 % | 129.0 % | 17.9 % | −3.03 | −137 / −209 / −254 |
-| X (no octahedral weight) | 14.760 | 15.926 | 2.55 % | 2.08 % | 85.5 % | 17.8 % | +3.30 | −15.4 / −45.8 / −65.3 |
+| F1 | 15.341 | 16.981 | 2.12 % | 4.77 % | 46.1 % | 18.1 % | +2.27 | +21.9 / +23.6 / +26.8 |
+| M (min cap) | 15.098 | 21.464 | 11.43 % | 12.25 % | 111.1 % | 18.1 % | −2.14 | −104 / −160 / −193 |
+| UM (U4 + M) | 14.984 | 22.374 | 14.93 % | 12.25 % | 129.0 % | 18.1 % | −3.03 | −137 / −209 / −254 |
+| X (no octahedral weight) | 14.760 | 15.926 | 2.55 % | 2.08 % | 85.5 % | 18.0 % | +3.30 | −15.4 / −45.8 / −65.3 |
 
 **Predictions:**
 - **PM1 holds:** a_surf +4.48, residual −2.14.
@@ -50,9 +51,9 @@ is 3.30.
 
 | Arm | a_vol | a_surf | Binding | A ≤ 16 | Q_α | Q_β | A^(2/3) residual | Signed ΔB 57–150 / 151–208 / > 208 |
 |---|---|---|---|---|---|---|---|---|
-| production (C0) | 14.760 | 15.927 | 0.556 % | 1.98 % | 18.4 % | 9.63 % | — | +1.9 / +16.2 / +30.1 |
-| F1 | 15.341 | 16.981 | 2.12 % | 4.77 % | 46.1 % | 17.9 % | +2.27 | +21.9 / +23.6 / +26.8 |
-| **H** | 15.307 | 17.502 | **0.531 %** | 3.07 % | 54.2 % | 17.8 % | +1.75 | **+7.1 / +2.0 / −0.1** |
+| production (C0) | 14.760 | 15.927 | 0.557 % | 1.98 % | 17.9 % | 9.72 % | — | +2.0 / +16.2 / +30.2 |
+| F1 | 15.341 | 16.981 | 2.12 % | 4.77 % | 46.1 % | 18.1 % | +2.27 | +21.9 / +23.6 / +26.8 |
+| **H** | 15.307 | 17.502 | **0.531 %** | 3.07 % | 54.2 % | 18.0 % | +1.75 | **+7.1 / +2.0 / −0.1** |
 
 **Predictions:**
 - **PH1 fails.** The residual is +1.75, inside the geometric-mean-to-min interval but outside the predicted
@@ -62,9 +63,9 @@ is 3.30.
 
 **Reading:**
 - On the derived stack, the pooled-port cap is the first arm whose binding median beats production's (0.531 % against
-  0.556 %). It does so with no compensating weak Coulomb: the heavy overbinding of production (+16 to +30 MeV) falls
+  0.557 %). It does so with no compensating weak Coulomb: the heavy overbinding of production (+16 to +30 MeV) falls
   to within 7 MeV in every heavy band.
-- It does not fix the decays. Q_α is 54 % against production's 18 %, and Q_β is 17.8 % against 9.6 %. The level is
+- It does not fix the decays. Q_α is 54 % against production's 18 %, and Q_β is 18.0 % against 9.7 %. The level is
   right, but the slope over four nucleons is not, and the symmetry term is still about 1 MeV too soft
   ((N−Z)²/A residual +0.98).
 - **Status.** The harmonic mean is a Reading (pooled ports), picked knowing it lies inside the interval. It is not
