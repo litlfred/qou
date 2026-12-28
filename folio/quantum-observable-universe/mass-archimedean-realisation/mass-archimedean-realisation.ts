@@ -248,7 +248,6 @@ export default chapter({
         "q-product-zeros-not-cusps",
         "q-product-zeros-not-cusps-proof",
         "faddeev-function-decay-phase",
-        "phi-q-wkb-greens-function",
         "degree-two-baryon-weight",
         "borromean-bloch-group-element",
         "borromean-bloch-group-element-significance",

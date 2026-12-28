@@ -68,17 +68,6 @@
         "rem:crystal-basis-resolves-mass-tower-open-problems-context"
       ]
     },
-    "conj:double-magic-delta-i-bound": {
-      "derived": [
-        "tbl:double-magic-delta-i-bound-table1-data",
-        "tbl:double-magic-delta-i-bound-table2-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:double-magic-delta-i-bound-table1-data",
-        "tbl:double-magic-delta-i-bound-table2-data"
-      ]
-    },
     "conj:e-hartree-categorical-derivation": {
       "derived": [
         "tbl:e-hartree-categorical-derivation-table10-data",
