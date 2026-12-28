@@ -13,6 +13,7 @@ Partner cases, with mass parameter m and coupling x:
   54:  a partner in (3,2,2,-1/3),              y_t = x^2 v_R / sqrt(m^2 + x^2 v_R^2);
   311: a partner in (3,1,1,2/3),               y_t as for the 54;
   45:  partners in (3,2,2,-1/3) and (3,1,1,2/3), y_t = 2 x^2 m v_R / (m^2 + x^2 v_R^2), the solution with m >= x v_R.
+  45-: the same with m <= x v_R; not run here, used by higgs_pair_bottom_tau_probe.py.
 The 54 and the 45 are complete SO(10) multiplets in the main table, so they drop out of the relative one-loop running.
 A second table lets only a part of the 45 be light, each part with its own matching.
 
@@ -58,7 +59,8 @@ def delta_top(case, ratio, y):
     if case == "311":
         h = x**4 / y**2
         return -3 * y**4 / (16 * pi2) * (2 - h.log()), h.sqrt()
-    m = x**2 / y * (1 + (1 - 1 / ratio**2).sqrt())
+    root = (1 - 1 / ratio**2).sqrt()
+    m = x**2 / y * (1 - root if case == "45-" else 1 + root)
     h = m**2 + x**2
     log_m, log_h = (m**2).log(), h.log()
     bracket = (y**4 * (arb(17) / 6 - log_h) + 2 * x**2 * (m**2 * (log_m - 1) - h * (log_h - 1))

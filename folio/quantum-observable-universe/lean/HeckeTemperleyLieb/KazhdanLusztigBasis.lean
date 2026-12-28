@@ -6,9 +6,9 @@ import Mathlib.Tactic
 /-!
 # QOU.Mathlib.KazhdanLusztigBasis — what a Kazhdan–Lusztig basis IS
 
-Bean `qou-gmfz`. `QOU/BraidKnot/KazhdanLusztigClassicalLimit.lean` states the
+Bean `qou-gmfz`. A retired class `KazhdanLusztigClassicalLimit` stated the
 conjecture that the KLR canonical basis flattens to the Kazhdan–Lusztig basis
-of `ℤ[Sₙ]`, but its class carries
+of `ℤ[Sₙ]`, but it carried
 
     KLBasisElt : Type u
 
@@ -134,7 +134,7 @@ theorem basis_injective [Nontrivial R] (K : KLBasis W R M B) :
 
     A module carrying a KL basis indexed by a nonempty `W` is nontrivial. So
     `KLBasisElt := PUnit` — the value the retired `canonical` instance used to
-    discharge `conj:kazhdan-lusztig-classical-limit` — cannot inhabit this
+    discharge the retired classical-limit conjecture — cannot inhabit this
     structure, and a downstream class that requires a `KLBasis` is stating a
     constraint rather than a signature anything satisfies. -/
 theorem nontrivial_of_klBasis [Nontrivial R] [Nonempty W]

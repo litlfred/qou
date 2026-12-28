@@ -42,7 +42,7 @@ provides a concrete Lean handle for downstream usage.
 
 -- Ref: [leitner2026] prop:crystal-basis-resolves-mass-tower-open-problems
 -- Ref: [leitner2026] conj:shell-correction-term-seven
--- Ref: [leitner2026] conj:kazhdan-lusztig-classical-limit
+-- Ref: [leitner2026] prop:lusztig-canonical-basis-q-eq-1
 -- Ref: [leitner2026] prop:archimedean-functor-uniqueness
 -- Ref: [leitner2026] AGENTS.md §7b "Symmetric-crystal techniques"
 -- Ref: [borel1974], [bloch2000], [suslin1991]
@@ -96,7 +96,7 @@ it needs a crystal structure, which Mathlib lacks. Recorded in bean
     `Real.*`. It was previously typed `ℝ → ℝ`, which mislabelled a
     substrate-side operation as archimedean; `CommRing` is the §7c
     class for the intended instance `ℤ[q, q⁻¹]`. -/
--- Ref: [leitner2026] conj:kazhdan-lusztig-classical-limit
+-- Ref: [leitner2026] prop:lusztig-canonical-basis-q-eq-1
 def KLClassicalLimit {R : Type*} [CommRing R] (f : R → R) : R := f 1
 
 /-- Trivial property of the classical-limit functor: applied to
