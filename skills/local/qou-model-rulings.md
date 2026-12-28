@@ -25,6 +25,12 @@ same day: *"That was already decided. Why did it get changed back to the wrong f
   defined. The five neutral vertex words are one B₃ class, but writing another of them
   inside γ changes the photon (same traces, different determinant); keep `σ₀σ₁⁻¹`.
   Lean `QOU/StandardModel/PhotonClass.lean`.
+- **The photon is defined without the Hecke algebra, and the formula above is its form on
+  a chart** (owner, 2026-12-28): `def:photon` is a natural operator on three copies of a
+  particle, `M₀₀·1 + M₁₀·σ₀ + M₀₁·σ₁⁻¹ + M₁₁·σ₀σ₁⁻¹` with weights generating the unit ideal,
+  up to a unit and braid conjugation. `def:photon-chart` is γ(φ), the form to calculate with;
+  the fourth term is unchanged. The written forms of all particles are in the section
+  "Operators on a chart". Lean `QOU/StandardModel/PhotonNatural.lean`, `OperatorChart.lean`.
 - **This is a ruling, not a working assumption.** It was first recorded on
   2026-11-18 as "a working assumption, not a ruling to edit def:photon"; that
   classification was the recording agent's, and it is why the wrong form kept
