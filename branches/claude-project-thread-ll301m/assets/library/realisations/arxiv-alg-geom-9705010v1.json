@@ -18,17 +18,22 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 3,
+   "files": 4,
    "places": [
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/eda683c56fef9e55c52c4172e6c9c485f4b43a41/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/eda683c56fef9e55c52c4172e6c9c485f4b43a41/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/eda683c56fef9e55c52c4172e6c9c485f4b43a41/folio/quantum-observable-universe/lean/QOU/Core"
     }
    ]
   }

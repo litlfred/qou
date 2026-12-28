@@ -88,11 +88,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <li><em>The determinant of a sum of two steps is the product of two areas:</em></li>
 </ol>
 <pre><code class="language-math math-display">  \det\bigl(ab^{\mathsf T} + a'b'^{\mathsf T}\bigr) \;=\; \operatorname{vol}(a, a')\,\operatorname{vol}(b, b') .</code></pre>
-<p><em>In particular a single step has determinant <code class="language-math math-inline">0</code>.</em>
+<p><em>In particular a single step has determinant <code class="language-math math-inline">0</code>. Conversely, a passage of determinant <code class="language-math math-inline">0</code> with a weight that is a unit is a single step.</em>
 3. <em>Every matrix of weights is a sum of two steps.</em>
 4. <em>On the <a href="../../../../../en/quantum-observable-universe/#prop:photon-chart-coordinates">chart of the photon</a>, the weights <code class="language-math math-inline">M_\varphi</code> are those of a single step exactly when</em></p>
 <pre><code class="language-math math-display">  \varphi_{01} \;=\; (\varphi_0 - h\varphi_{01})\,\varphi_1 .</code></pre>
-<p>So the determinant measures how far a passage is from happening in one ordered step. Its zero set is the quadric <code class="language-math math-inline">M_{00}M_{11} = M_{10}M_{01}</code> in the space of passages. The <a href="../../../../../en/quantum-observable-universe/#def:wave-step">ordered wave steps</a> are the points of this quadric on the chart.</p>
+<p><em>Equivalently, <code class="language-math math-inline">\varphi = (f + hfg,\; g,\; fg)</code> for some <code class="language-math math-inline">f, g \in R</code>.</em></p>
+<p>Over a field the passages of determinant <code class="language-math math-inline">0</code> are therefore exactly the single steps: they form the quadric <code class="language-math math-inline">M_{00}M_{11} = M_{10}M_{01}</code> in the space of passages. Over a ring, away from the chart, the determinant can vanish for a passage that is not a single step. An example over <code class="language-math math-inline">\mathbb{Z}[\sqrt{-5}]</code> is <code class="language-math math-inline">M_{00} = 2</code>, <code class="language-math math-inline">M_{01} = 1 + \sqrt{-5}</code>, <code class="language-math math-inline">M_{10} = 1 - \sqrt{-5}</code>, <code class="language-math math-inline">M_{11} = 3</code>, because <code class="language-math math-inline">2</code> is irreducible there and divides neither <code class="language-math math-inline">M_{01}</code> nor <code class="language-math math-inline">M_{10}</code>. On the chart, item 4 holds over every ring, and the single steps on it are the <a href="../../../../../en/quantum-observable-universe/#def:wave-step">ordered wave steps</a> <code class="language-math math-inline">S(f, g)</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

@@ -1243,32 +1243,32 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 16,
-     "href": "https://github.com/litlfred/qou/tree/92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/eda683c56fef9e55c52c4172e6c9c485f4b43a41/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/eda683c56fef9e55c52c4172e6c9c485f4b43a41/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/eda683c56fef9e55c52c4172e6c9c485f4b43a41/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/eda683c56fef9e55c52c4172e6c9c485f4b43a41/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/eda683c56fef9e55c52c4172e6c9c485f4b43a41/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/eda683c56fef9e55c52c4172e6c9c485f4b43a41/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }
