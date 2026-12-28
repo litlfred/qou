@@ -6,7 +6,7 @@ export default proposition({
   title: "The Seiberg–Witten period is an algebraic residue sum",
   cites: ["donagi1997", "forster1981", "ahlfors1979"],
   uses: [
-    "conj:mi-sw-abelianisation",
+    "prop:mi-sw-abelianisation",
     "rem:brings-smoothness",
   ],
   proofs: ["prf:sw-period-residue-sum"],

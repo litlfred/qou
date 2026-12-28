@@ -1093,6 +1093,7 @@ import MathlibExt.BringHodgeSplitting
 import MathlibExt.BringMirrorCohomology
 import MathlibExt.BringCycleBasis
 import MathlibExt.CategoricalPolyJets
+import MathlibExt.CategoryTheory.EigenobjectSkyscraper
 import MathlibExt.CategoryTheory.Monoidal.InternalEnd
 import MathlibExt.CategoryTheory.Monoidal.TwistedCommAlgebra
 import MathlibExt.CauchyBinet
@@ -1286,6 +1287,7 @@ import MathlibExt.PlaneCrossRatio
 import MathlibExt.PlaneFiveTerm
 import MathlibExt.PlaneLines
 import MathlibExt.PlaneTorus
+import MathlibExt.RingTheory.Coalgebra.CovariantMultiplicity
 import MathlibExt.RetractEndomorphisms
 import MathlibExt.ReversibleGates.Basic
 import MathlibExt.ReversibleGates.Edges
@@ -7758,6 +7760,8 @@ import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.Bridges.Periods.ZetaPeriodConjecture
 import QOU.Transcendental.Bridges.Periods.MZVPeriodConjecture
+import QOU.Transcendental.BringsSurface.CartanAbelianisation
+import QOU.Transcendental.BringsSurface.CartanExpKernel
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
