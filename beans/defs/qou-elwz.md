@@ -17,22 +17,19 @@ Pages: brings-surface/colour-ratio-branch-point, mass-endomorphism/borromean-mar
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at 899b6db599f2, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at 2376bba3ef); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
-Read at 899b6db599f2, the four pages and the two changed sentences against `frobenius_dual_every_item`. The theorem compiles here and
-uses only `propext`, `Classical.choice`, `Quot.sound`.
+Read at 2376bba3ef, the four pages against their theorems. All four theorems compile here and use only `propext`,
+`Classical.choice`, `Quot.sound`. No open clause.
 
-Agree: the three parts of the existence remark, the reading of coefficients, the inverse of `e^-`, and the coefficient table, which I
-also recomputed from the multiplication rules. The closures named on the context page are right: the Hopf link, `T(2,4)`, and the
-trefoil in `B_2`. The decimals 0.6912, 0.2300 and 3.0 are right. The changed sentences on `frobenius-gram-matrix` and
-`knot-operator-bring-action` are right.
+`colour-ratio-branch-point`: the exact argument is right. I recomputed the sextic of `varpi^2` from the six branch points, the
+positive form in `s = y^2` (the quadratic part has discriminant -50176/625) and the resultant of `f(y)` and `y^6 f(1/y)`, which is
+not zero. `varpi` is not real and not of modulus 1, so the normalised squared trace is not real and the matrix is loxodromic.
+`borromean-markov-trace-closed-form-remarks`: the fourth condition is needed for the argument and is right; the general clause of the
+theorem has the mixed term `[h]y [h]chi`. I recomputed the expansion to `h^8`.
+`hecke-baer-star-generic-corollary`: Lean has any domain's fraction ring and an anti-involution `S` given by its properties, as on
+the page. `yekutieli-lifting-condition-cases`: the theorem covers the proposition on groups; the gerbe case is cited to its own page.
 
-One clause:
-
-1. `frobenius-dual-h3` says that the unique dual is `sum c_i (G^(-1))_ij b_j`. The theorem has existence and uniqueness, not the
-   formula. Add it: `/mnt/project-files/second-readings/frobenius-dual-formula.lean` compiles, for any `J` with `J G = 1`.
-
-Small, no signature waits on it: the context page says "non-degenerate" for the pairing on the quotient without the condition of the
-linked remark, that `(q^4+1)(q^4+q^2+1)` is not a zero divisor. Add "for real q" or the condition.
+This text replaces a copy of the reading of qou-elwx that stood here since the bean was made; that reading was never about these pages.

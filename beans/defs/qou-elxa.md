@@ -17,22 +17,22 @@ Pages: mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions, mass-endom
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at 899b6db599f2, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-28 at 2376bba3ef, one clause open); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
-Read at 899b6db599f2, the four pages and the two changed sentences against `frobenius_dual_every_item`. The theorem compiles here and
-uses only `propext`, `Classical.choice`, `Quot.sound`.
+Read at 2376bba3ef, the pages against `per_block_extensions_every_item` and `u_coordinate_every_item`. Both theorems compile here and
+use only `propext`, `Classical.choice`, `Quot.sound`. The statements on the pages agree with them.
 
-Agree: the three parts of the existence remark, the reading of coefficients, the inverse of `e^-`, and the coefficient table, which I
-also recomputed from the multiplication rules. The closures named on the context page are right: the Hopf link, `T(2,4)`, and the
-trefoil in `B_2`. The decimals 0.6912, 0.2300 and 3.0 are right. The changed sentences on `frobenius-gram-matrix` and
-`knot-operator-bring-action` are right.
+Both corrections are right. The old closed form and the coefficient -41/9 belong to the grouped word; the new numerator and -23/9 agree
+with the catalogue page `qbeta-delta-tau-surrogate-taylor-coefficients` and with my own expansion. The recursion belongs to
+`sqrt(q)/(1+q)`, and `q^3/(q^2+1)` has linear coefficient 1.
 
 One clause:
 
-1. `frobenius-dual-h3` says that the unique dual is `sum c_i (G^(-1))_ij b_j`. The theorem has existence and uniqueness, not the
-   formula. Add it: `/mnt/project-files/second-readings/frobenius-dual-formula.lean` compiles, for any `J` with `J G = 1`.
+1. `mass-habiro-plancherel/qbeta-z-recursion-to-ck-recursion-bridge-proof` still has the confusion that Extension 5 corrects. It says
+   that the recursion comes from `z(q) = sqrt(q)/(1+q)`, and then, in point 2 of "Bridge to closure", that "the Markov parameter z(q)"
+   of the canonical weights is its source. The canonical weights belong to `q^3/(q^2+1)`, so this recursion is not input to them.
+   Correct point 2, or say there that the recursion is not the one of the canonical parameter.
 
-Small, no signature waits on it: the context page says "non-degenerate" for the pairing on the quotient without the condition of the
-linked remark, that `(q^4+1)(q^4+q^2+1)` is not a zero divisor. Add "for real q" or the condition.
+This text replaces a copy of the reading of qou-elwx that stood here since the bean was made; that reading was never about these pages.
