@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-universal-braid-branching",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
+  "leanRef": "qou:QOU.LinkCarrier.ThreeStrandTable.universal_braid_every_item",
   "text": "universal-braid-branching-proof.md",
   "provenance": "authored"
 }

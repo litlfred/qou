@@ -17370,6 +17370,11 @@ import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MarkovLocality
 import BraidKnotOctonion.MassStatesEveryItem
+import HeckeTemperleyLieb.CrossingChain
+import BraidKnotOctonion.HeckeExtremalBlocks
+import QOU.Transcendental.MassTheory.WedderburnFunctionalEveryItem
+import QOU.BraidsAndKnots.ThreeStrandTableEveryItem
+import QOU.BraidsAndKnots.NsiKernelEveryItem
 import MathlibExt.QRationals
 import QOU.BraidsAndKnots.UnlinkingByCrossingChanges
 import HeckeTemperleyLieb.MeanderArcs

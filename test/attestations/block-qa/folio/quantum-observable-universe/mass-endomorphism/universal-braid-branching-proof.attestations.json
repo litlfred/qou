@@ -579,6 +579,24 @@
         "reviewed_sha": "e8e0f7afb04ef6a42439ea72fdbde5a8407ba33e",
         "evidence": "Reads aloud cleanly."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "61143784933b",
+          "ts": "3a2fe5aee97b",
+          "lean": "f7329ad1750b",
+          "lean_statement": "c23ede8d0c6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "57444c7dc4ca671e46b0a87519a6d1075a173f64",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

@@ -20,7 +20,7 @@
   "cites": [
     "references/geckpfeiffer2000"
   ],
-  "leanRef": "qou:QOU.WedderburnMass.Crossing.three_invariant_readouts",
+  "leanRef": "qou:QOU.WedderburnFunctional.wedderburn_functional_every_item",
   "text": "wedderburn-mass-formula.md",
   "leanSource": "wedderburn-mass-formula.lean",
   "provenance": "authored"

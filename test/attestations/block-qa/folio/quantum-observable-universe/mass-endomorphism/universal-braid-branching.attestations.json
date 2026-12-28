@@ -92,6 +92,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Lean proves the Young-lattice induction but takes the branching rule chi(lambda) = sum over one-cell removals as hypothesis h_rec, i.e. the Hecke restriction theorem the proof uses; the base-character table from the Hoefsmit seminormal form is not derived (only tr M^3 = t^3-3t from an assumed SL2 Cayley-Hamilton)."
+      },
+      {
+        "field_hash": {
+          "md": "d94aa85c72e6",
+          "ts": "6a694b4884ce",
+          "lean": "a9e6c434dd23",
+          "lean_statement": "b7dc802e8fff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "57444c7dc4ca671e46b0a87519a6d1075a173f64",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "milnor-amalgamated-flow": [

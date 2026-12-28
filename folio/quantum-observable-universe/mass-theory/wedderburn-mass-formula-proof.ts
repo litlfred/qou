@@ -3,7 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:wedderburn-mass-formula",
   title: "Proof of Three-invariant Wedderburn functional of a transfer chain",
-  uses: ["thm:wedderburn-mass-formula"],
+  uses: ["thm:wedderburn-mass-formula", "prop:hoefsmit-seminormal-form"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal-check names: \"Formal check: `extra_partitions_of_four_le` (the partition facts; the block–partition correspondence is cited).\"" },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal-check names: \"Formal check: `qInt3_mul_h`, `hecke_sq`, `weights_relation`, `wedderburnFunctional_eq`.\"" },
@@ -19,5 +19,5 @@ export default proof({
       body: "The nuclide-table cross-check has no certifying witness: atom-mass-complete-wedderburn.witness.json is not in computations/ and needs to be regenerated.",
     },
   ],
-  citedSteps: [{ cite: "geckpfeiffer2000", locator: "Ch. 7–8" }],
+  lean: { ref: "qou:QOU.WedderburnFunctional.wedderburn_functional_every_item" },
 });

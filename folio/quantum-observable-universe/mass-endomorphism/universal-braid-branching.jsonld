@@ -29,7 +29,7 @@
     "chebyshev",
     "convergence"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.ThreeStrandCharacters.universal_braid_character",
+  "leanRef": "qou:QOU.LinkCarrier.ThreeStrandTable.universal_braid_every_item",
   "text": "universal-braid-branching.md",
   "leanSource": "universal-braid-branching.lean",
   "provenance": "authored"
