@@ -2,7 +2,7 @@
 # qou-2ilf
 $schema: bean/1.0.0
 title: Prove cited result arxiv-math-0612655v1#theorem:1 (butruille2010) in Lean
-status: in-progress
+status: completed
 type: task
 tags:
     - cited-result
@@ -20,8 +20,8 @@ Declarations: `QOU.Eightfold.ButruilleNK.ButruilleThm1`
 Statement as extracted (may be garbled by PDF extraction): Nearly Kahler, 6-dimensional, Riemannian homogeneous mani-
 
 ## Done when
-- [ ] A theorem with no `sorry` or axiom states the result, over a commutative ring where the result allows it (owner rule 2026-12-23), and carries `Cited result: arxiv-math-0612655v1#theorem:1` in its doc comment.
-- [ ] `cited-result-audit.py` reports it as **proved**.
+- [x] A theorem with no `sorry` or axiom states the result, over a commutative ring where the result allows it (owner rule 2026-12-23), and carries `Cited result: arxiv-math-0612655v1#theorem:1` in its doc comment.
+- [x] `cited-result-audit.py` reports it as **proved**.
 
 No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.
 
@@ -136,3 +136,5 @@ Then Myers-Steenrod for X.
 - The proof does not need Myers-Steenrod. The infinitesimal automorphisms of the unit frame at a point of X form a Lie algebra of finite dimension (`InvariantFrames`, `exists_algebra`). It is a nearly Kähler pair, and `IsNearlyKahlerPair.classification` gives isotropy of dimension 0, 1, 2, 3, 4 or 8.
 - The Lie algebra of each model acts in the same way (`exists_model_algebra`). Equal pairs give germs of homotheties that extend to domains of a uniform size, so X is a finite quotient of the model (`isFiniteQuotientOf_of_algebra`).
 - Reading of the source: strict nearly Kähler, and homogeneous under automorphisms of the nearly Kähler structure (errata (a) and (b) in `ButruilleHomogeneousNearlyKahler.lean`).
+
+2026-12-28 (19): PR #21267 is merged (DR-3616). `cited-result-audit.py` lists `arxiv-math-0612655v1#theorem:1` as proved. Done.
