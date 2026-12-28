@@ -20,8 +20,8 @@ adjacency `A = 4 I − Δ`, where `Δ = lapM` is the Laplacian of `BringDiscrete
 * **Simple top eigenvalue** (`eigen_four_const`). Every eigenvector for `μ = 4` is constant.
   This means `Γ` is connected.
 * **Ramanujan** (`ramanujan`). Every nontrivial eigenvalue satisfies `μ² ≤ 9 < 12 = (2r)²`,
-  where `r > 0` and `r² = q`. So `Γ` is a Ramanujan graph in the sense of Lubotzky–Phillips–Sarnak
-  (Combinatorica 8 (1988) 261–277), with `q + 1 = 4`.
+  where `r > 0` and `r² = k`. So `Γ` is a Ramanujan graph in the sense of Lubotzky–Phillips–Sarnak
+  (Combinatorica 8 (1988) 261–277), with `k + 1 = 4`.
 * **Riemann hypothesis for each Ihara factor** (`ihara_factor_rh`, `ihara_rh`). For real `μ`
   with `μ² < 12`, every complex root of `1 − μ u + 3 u²` has `|u|² = 1/3`. Combining this with
   `ramanujan`, every factor that a nontrivial eigenvalue contributes has its zeros on the circle
@@ -262,7 +262,7 @@ theorem eigen_four_const (h : toR A *ᵥ v = (4 : ℝ) • v) (i j : Fin 30) :
   linarith
 
 /-- **Ramanujan.** Every eigenvalue of `A` on a zero-sum eigenvector satisfies `μ² ≤ 9`, and
-`9 < 12 = (2r)²`, where `r > 0` and `r² = q = 4 − 1`. -/
+`9 < 12 = (2r)²`, where `r > 0` and `r² = k = 4 − 1`. -/
 theorem ramanujan (h : toR A *ᵥ v = μ • v) (hv : v ≠ 0)
     (hsum : ∑ j, v j = 0) : μ ^ 2 ≤ 9 ∧ (9 : ℝ) < 12 := by
   refine ⟨?_, by norm_num⟩
