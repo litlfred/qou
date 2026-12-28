@@ -13,7 +13,7 @@ export default conjecture({
   computation: {
     script: "computations/standard_model/lamb_derived_chain_probe.py",
     witness: "computations/standard_model/lamb-derived-chain.witness.json",
-    engine: "python+mpmath",
+    engine: "python",
     status: "verified",
   },
   tags: ["lamb-shift", "hydrogen", "radiative-shifts", "real-states"],
