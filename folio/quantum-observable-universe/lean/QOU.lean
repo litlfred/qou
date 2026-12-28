@@ -16747,6 +16747,7 @@ import HeckeTemperleyLieb.TLModularStatements
 import MathlibExt.IharaBass.EulerStatements
 import MathlibExt.QuantumTensorSquare.EveryItem
 import QCalculus.HabiroCyclotomicStatements
+import QCalculus.MultiplicativeFormalGroupLogarithm
 import QCalculus.QuantumIntegerZeros
 import QCalculus.SteinbergFactorisation
 import MathlibExt.RibbonScaledTwist
