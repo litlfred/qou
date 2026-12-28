@@ -4322,6 +4322,7 @@ import QOU.InformationTheory.JetHorizon
 import QOU.InformationTheory.JetHorizonScaffold
 import QOU.InformationTheory.JetHorizonTransfer
 import QOU.InformationTheory.JonesTractableOrders
+import QOU.InformationTheory.JonesTractableOrdersSets
 import QOU.InformationTheory.MagnitudeAxisBoundary
 import QOU.InformationTheory.MagnitudeTraceCommutator
 import QOU.InformationTheory.ObstructionGenericity
