@@ -8,7 +8,7 @@ priority: normal
 tags:
     - implicit-rules
 created_at: 2026-12-27T04:35:00Z
-updated_at: 2026-12-27T11:20:00Z
+updated_at: 2026-12-28T01:31:03Z
 parent: qou-imr0
 targets:
     - 'def:quantum-observable-universe'
@@ -31,3 +31,5 @@ Thread "Drain the exposition backlog lane": Lean proof of positivity on every st
 2026-12-27, result (branch claude/positive-trace-real-q, waiting for the owner's card): **reality is equivalent to a strictly positive Markov trace; positivity is a choice.** `prop:positive-trace-real-parameter`, Lean `positive_trace_and_real_parameter` over commutative rings (reals an Archimedean ordered ring, e.g. R in C), no sorry. (1) A trace positive on every number of strands makes q real or q^(2k) = 1, k >= 3, and then some p != 0 on k - 1 strands has tr(p*p) = 0. (2) A strictly positive trace exists exactly when q is real, so strictness excludes the roots of unity. (3) Positivity does not follow from the postulates: `thm:universe-with-given-loop-value` over C gives a model of rigidity, Haar integration, observability and volume for every nonzero q. (4) The sign of q, and q against 1/q, stay open; the value of q0 is untouched. Literature: Jones, Index for subfactors, Invent. Math. 72 (1983), the necessity half; checked against `jones1983` in references.bib, original text not reachable from here.
 
 2026-12-27, merged in PR 20538 (owner's card, 10:41Z). Closed by the third clause of "Done when": both the value of q0 (a fit) and its being real (strict positivity of the trace) are recorded as choices in row F35. An equation that fixes the value stays unknown.
+
+- 2026-12-28T01:31Z: the sign of q0 is not a separate premise (PR #21054, merged 01:30Z; issue #21051; owner tap "Add proof and wording"). prop:sign-of-q-from-lepton-relation, Lean T2SignOfQ.sign_of_q: braid words, the normaliser of F_Bor and the coupling do not distinguish q from -q, up to the sign of a word; the lepton relation with m_mu/m_e > Vol(4_1) forces q0 > 0. It rests on the lepton relation, a conjecture (F33). Open: q0 > 1 rather than q0 < 1, and the value.
