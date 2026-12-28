@@ -5,6 +5,7 @@ import QOU.Transcendental.MathlibExt.DoubleCylinderHomology
 # DoubleCylinderCovering: `TopCat.act`
 
 * `TopCat.act`: an endomorphism of a space, as a function.
+* `map_congr`
 * `cyl_map`
 * `inr_map`
 * `map_cyl_apply`
@@ -20,6 +21,13 @@ abbrev TopCat.act {X : TopCat.{u}} (e : End X) (x : X) : X := e.asHom x
 namespace TopCat.doubleCylinder
 
 variable {X Y V X' Y' V' : TopCat.{u}} {f : X ⟶ Y} {g : X ⟶ V} {f' : X' ⟶ Y'} {g' : X' ⟶ V'}
+
+/-- The map of double mapping cylinders depends only on its three components. -/
+theorem map_congr {a a' : X ⟶ X'} {b b' : Y ⟶ Y'} {c c' : V ⟶ V'} (ha : a = a') (hb : b = b')
+    (hc : c = c') {h : a ≫ f' = f ≫ b} {h' : a ≫ g' = g ≫ c} {k : a' ≫ f' = f ≫ b'}
+    {k' : a' ≫ g' = g ≫ c'} : map a b c h h' = map a' b' c' k k' := by
+  subst ha hb hc
+  rfl
 
 section
 

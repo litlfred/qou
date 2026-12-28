@@ -20,13 +20,6 @@ variable {X Y V X' Y' V' : TopCat.{u}} {f : X ⟶ Y} {g : X ⟶ V} {f' : X' ⟶ 
 variable {G : Type v} [Group G] (ρX : G →* End X) (ρY : G →* End Y) (ρV : G →* End V)
   (hf : ∀ s, (ρX s).asHom ≫ f = f ≫ (ρY s).asHom) (hg : ∀ s, (ρX s).asHom ≫ g = g ≫ (ρV s).asHom)
 
-/-- The map of double mapping cylinders depends only on its three components. -/
-theorem map_congr {a a' : X ⟶ X'} {b b' : Y ⟶ Y'} {c c' : V ⟶ V'} (ha : a = a') (hb : b = b')
-    (hc : c = c') {h : a ≫ f' = f ≫ b} {h' : a ≫ g' = g ≫ c} {k : a' ≫ f' = f ≫ b'}
-    {k' : a' ≫ g' = g ≫ c'} : map a b c h h' = map a' b' c' k k' := by
-  subst ha hb hc
-  rfl
-
 /-- The action of `G` on the double mapping cylinder. -/
 noncomputable def deck : G →* End (doubleCylinder f g) where
   toFun s := .of (map (ρX s).asHom (ρY s).asHom (ρV s).asHom (hf s) (hg s))
