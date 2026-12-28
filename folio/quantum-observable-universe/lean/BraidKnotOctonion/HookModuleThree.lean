@@ -175,7 +175,7 @@ theorem smul_comm' (a : K) (h : QOU.Hecke.IwahoriHecke K q 2) (v : cellModule K 
 
 theorem σ_zero_vec (a b : K) : σ K q 2 0 • vec K q a b = vec K q (q * a - b) (-b) := by
   rw [vec, vec, smul_add, smul_comm' K q a, smul_comm' K q b, σ_zero_z,
-    σ_zero_σ_one_z, smul_smul, sub_smul, neg_smul, mul_comm q a, smul_sub, smul_neg]
+    σ_zero_σ_one_z, smul_smul, sub_smul (q * a) b (z K q), neg_smul b (σ K q 2 1 • z K q), mul_comm q a, smul_sub, smul_neg]
   abel
 
 theorem σ_one_vec (a b : K) :

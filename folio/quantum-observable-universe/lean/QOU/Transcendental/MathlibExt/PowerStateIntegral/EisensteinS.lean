@@ -93,7 +93,6 @@ theorem eisenstein_S {τ : ℂ} (hτ : 0 < τ.im) :
   have pi0 : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   have I0 := I_ne_zero
   have m := congrArg (fun x => 4 * τ / (Real.pi * I) * x) E'
-  dsimp only at m
   have a1 : 4 * τ / (Real.pi * I) * (-(6 * Real.pi * I * L' / τ ^ 2)) = -(24 * L' / τ) := by field_simp; ring
   have a2 : 4 * τ / (Real.pi * I) * (3 / (2 * τ) + Real.pi * I / 4 * (1 - 1 / τ ^ 2) - 6 * Real.pi * I * L) =
       6 / (Real.pi * I) + (τ - 1 / τ) - 24 * τ * L := by field_simp; ring

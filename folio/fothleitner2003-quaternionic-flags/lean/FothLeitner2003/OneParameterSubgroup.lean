@@ -48,9 +48,9 @@ lemma translate {X : GroupLieAlgebra J G} {c : ℝ → G} {s : Set ℝ}
   intro t ht
   have h := (mdiff_mul_left (J := J) g (c t)).hasMFDerivAt.comp_hasMFDerivWithinAt t (hc t ht)
   refine h.congr_mfderiv ?_
-  refine ContinuousLinearMap.ext fun a => ?_
-  change mfderiv J J (g * ·) (c t) ((a : ℝ) • mulInvariantVectorField X (c t)) =
-    (a : ℝ) • mulInvariantVectorField X (g * c t)
+  refine ContinuousLinearMap.ext fun (a : ℝ) => ?_
+  change mfderiv J J (g * ·) (c t) (a • mulInvariantVectorField X (c t)) =
+    a • mulInvariantVectorField X (g * c t)
   rw [map_smul, mfderiv_mul_left_invariant]
 
 variable [CompleteSpace E] [BoundarylessManifold J G] [T2Space G]

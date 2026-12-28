@@ -288,7 +288,6 @@ noncomputable def slEnh (d : ℕ) : Enhanced Qs (Fin (d + 1)) :=
 theorem slEnh_br (d : ℕ) (x x' y y' : Fin (d + 1)) : (slEnh d).br.1 (single (x, x') 1) (y, y') = rz sq d y y' x x' := by
   refine (congrArg (fun f : Op Qs (Fin (d + 1) × Fin (d + 1)) => f (single (x, x') 1) (y, y'))
     (twBr_val (jonesEnh (d + 1) sU) (flipU (gg d)) 1 1)).trans ?_
-  dsimp only
   rw [Units.val_one, one_smul, jonesEnh_br, flipU_tensor, rz_gauge]
 
 /-- An operator on `V ⊗ V` in the basis of the `v_i ⊗ v_j`. -/

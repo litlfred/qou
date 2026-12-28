@@ -48,7 +48,9 @@ theorem actionField_eq_zero [ConnectedSpace M] {x : M} {a : V}
         ((chartAt E6 x).open_source.mem_nhds (mem_chart_source E6 x)))).mono ?_
       rintro y ⟨k1, k2, k3⟩
       filter_upwards [((chartAt E6 x).tendsto_symm k3).eventually k1, k2] with u m1 m2
-      rw [hF, field_chartAct hact m2.1 m2.2.2, m1, map_zero]; rfl
+      rw [hF, field_chartAct hact m2.1 m2.2.2, m1]
+      exact (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (chartAt E6 x) ((chartAt E6 x).symm u) :
+        E6 →L[ℝ] E6).map_zero
     have z1 : F (chartAt E6 x x) = 0 := tendsto_nhds_unique_of_frequently_eq
       (hF2.continuousAt.tendsto.comp c1) (tendsto_const_nhds (x := (0 : E6)))
       (hfr.mono fun y hy => hy.self_of_nhds)

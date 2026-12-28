@@ -67,7 +67,7 @@ theorem exists_enorm_le {β : Type*} [Fintype β] (b : Module.Basis β ℝ (Herm
         NNReal.coe_le_coe.1 (by push_cast; exact h₂)).trans
         (Finset.sum_le_sum fun x hx => mul_le_mul_left ?_ _)
     exact (Finset.single_le_sum (f := fun x : Fin n → β => ∏ i, ‖(c (x i)).comp S‖₊)
-      (fun _ _ => zero_le _) hx).trans (hM (mem_image_of_mem N hg))
+      (fun _ _ => zero_le) hx).trans (hM (mem_image_of_mem N hg))
   rw [← Finset.mul_sum] at h₃
   simp only [enorm_eq_nnnorm]
   exact_mod_cast h₃

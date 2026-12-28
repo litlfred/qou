@@ -33,7 +33,7 @@ theorem localizationMap_eq :
 
 variable {A K L B}
 
-theorem mem_extended {I : FractionalIdeal A⁰ K} {x : L} (hx : x ∈ extendedHomₐ A K L B I)
+theorem mem_extended {I : FractionalIdeal A⁰ K} {x : L} (hx : x ∈ extendedHom L B I)
     {C : L → Prop} (h0 : C 0) (hadd : ∀ x y, C x → C y → C (x + y))
     (hsmul : ∀ (b : B) x, C x → C (b • x)) (hgen : ∀ c ∈ I, C (algebraMap K L c)) : C x := by
   change x ∈ extended L _ I at hx
@@ -45,13 +45,13 @@ theorem mem_extended {I : FractionalIdeal A⁰ K} {x : L} (hx : x ∈ extendedHo
   exact hgen c hc
 
 theorem extended_mul_inv {I : FractionalIdeal A⁰ K} (hI : I ≠ 0) :
-    extendedHomₐ A K L B I * extendedHomₐ A K L B I⁻¹ = 1 := by
+    extendedHom L B I * extendedHom L B I⁻¹ = 1 := by
   rw [← map_mul, mul_inv_cancel₀ hI, map_one]
 
 /-- **Traces into a fractional ideal.** `Tr(J) ⊆ I ↔ J ⊆ I B · 𝔇⁻¹`. -/
 theorem trace_mem_iff {I : FractionalIdeal A⁰ K} (hI : I ≠ 0) (J : FractionalIdeal B⁰ L) :
     (∀ y ∈ J, Algebra.trace K L y ∈ I) ↔
-      J ≤ extendedHomₐ A K L B I * dual A K (1 : FractionalIdeal B⁰ L) := by
+      J ≤ extendedHom L B I * dual A K (1 : FractionalIdeal B⁰ L) := by
   have hI' : I⁻¹ ≠ 0 := inv_ne_zero hI
   have hmemI : ∀ x : K, x ∈ I ↔ ∀ c ∈ I⁻¹, c * x ∈ (1 : FractionalIdeal A⁰ K) := fun x => by
     conv_lhs => rw [← inv_inv I]
@@ -66,9 +66,9 @@ theorem trace_mem_iff {I : FractionalIdeal A⁰ K} (hI : I ≠ 0) (J : Fractiona
   constructor
   · intro h y hy
     -- `I⁻¹ B · J ⊆ 𝔇⁻¹`
-    have key : extendedHomₐ A K L B I⁻¹ * J ≤ dual A K (1 : FractionalIdeal B⁰ L) := by
+    have key : extendedHom L B I⁻¹ * J ≤ dual A K (1 : FractionalIdeal B⁰ L) := by
       intro z hz
-      replace hz : z ∈ extendedHomₐ A K L B I⁻¹ * J := hz
+      replace hz : z ∈ extendedHom L B I⁻¹ * J := hz
       show z ∈ dual A K (1 : FractionalIdeal B⁰ L)
       rw [mem_dual h1]
       intro a ha
@@ -90,7 +90,7 @@ theorem trace_mem_iff {I : FractionalIdeal A⁰ K} (hI : I ≠ 0) (J : Fractiona
           have := Submodule.smul_mem (J : Submodule B L) b hj
           rwa [Algebra.smul_def, mul_comm] at this
         exact (hmemI _).1 (h _ hjb) c hc
-    have e := mul_le_mul_right key (extendedHomₐ A K L B I)
+    have e := mul_le_mul_right key (extendedHom L B I)
     rw [← mul_assoc, extended_mul_inv hI, one_mul] at e
     exact e hy
   · intro h y hy
@@ -99,13 +99,13 @@ theorem trace_mem_iff {I : FractionalIdeal A⁰ K} (hI : I ≠ 0) (J : Fractiona
     intro c hc
     rw [← htr]
     have hz : algebraMap K L c * y ∈ dual A K (1 : FractionalIdeal B⁰ L) := by
-      have h1 : algebraMap K L c * y ∈ extendedHomₐ A K L B I⁻¹ *
-          (extendedHomₐ A K L B I * dual A K (1 : FractionalIdeal B⁰ L)) := by
+      have h1 : algebraMap K L c * y ∈ extendedHom L B I⁻¹ *
+          (extendedHom L B I * dual A K (1 : FractionalIdeal B⁰ L)) := by
         refine mul_mem_mul ?_ (h hy)
         change _ ∈ extended L _ I⁻¹
         rw [mem_extended_iff, ← localizationMap_eq A K L B]
         exact Submodule.subset_span ⟨c, hc, rfl⟩
-      rwa [← mul_assoc, mul_comm (extendedHomₐ A K L B I⁻¹), extended_mul_inv hI, one_mul] at h1
+      rwa [← mul_assoc, mul_comm (extendedHom L B I⁻¹), extended_mul_inv hI, one_mul] at h1
     have := (mem_dual h1).1 hz 1 (one_mem_one _)
     rw [Algebra.traceForm_apply, mul_one, ← hone] at this
     exact this
@@ -124,7 +124,7 @@ theorem differentIdeal_ne_bot' : differentIdeal A B ≠ ⊥ := by
 /-- `I(conorm D + 𝔇) = I(D) B · 𝔇⁻¹`. -/
 theorem chartIdeal_conorm_add_diff (D : HeightOneSpectrum A →₀ ℤ) [Module.Finite A B] :
     chartIdeal (K := L) (conorm (B := B) D + divOfIdeal (differentIdeal A B)) =
-      extendedHomₐ A K L B (chartIdeal (K := K) D) * dual A K (1 : FractionalIdeal B⁰ L) := by
+      extendedHom L B (chartIdeal (K := K) D) * dual A K (1 : FractionalIdeal B⁰ L) := by
   rw [chartIdeal_add, extended_chartIdeal K L, chartIdeal_divOfIdeal (differentIdeal_ne_bot' A K L B),
     coeIdeal_differentIdeal A K L B, inv_inv]
 

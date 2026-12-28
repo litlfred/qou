@@ -39,7 +39,7 @@ theorem part_d (q : Q) (z : ((chains k).obj (copies Q K)).X (n + 1)) :
   rintro ⟨q', x⟩
   change part q n (((chains k).obj (copies Q K)).d (n + 1) n (single _)) =
     ((chains k).obj K).d (n + 1) n (part q (n + 1) (single _))
-  rw [chains_d_single, map_sum]
+  rw [chains_d_single (K := copies Q K) (q', x), map_sum]
   simp only [map_zsmul]
   by_cases h : q' = q
   · subst h
@@ -56,7 +56,7 @@ theorem part_map (f : K ⟶ L) (q : Q) (z : ((chains k).obj (copies Q K)).X n) :
   rintro ⟨q', x⟩
   change part q n (((chains k).map (copies.map Q f)).f n (single _)) =
     ((chains k).map f).f n (part q n (single _))
-  rw [chains_map_single]
+  rw [chains_map_single (copies.map Q f) (q', x)]
   by_cases h : q' = q
   · subst h
     rw [part_single_self, chains_map_single]

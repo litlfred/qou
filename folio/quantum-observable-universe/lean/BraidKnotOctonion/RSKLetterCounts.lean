@@ -36,7 +36,8 @@ theorem row_le_pEntry {i j : ℕ} (h : (i, j) ∈ pShape w) : i ≤ pEntry w i j
 theorem sum_cells_pEntry {M : Type*} [AddCommMonoid M] (g : ℕ → M) :
     ∑ c ∈ (pShape w).cells, g (pEntry w c.1 c.2) = (w.map g).sum := by
   have h := congrArg (fun s : Multiset ℕ => (s.map g).sum) (cells_map_pEntry w)
-  simpa only [Multiset.map_map, Multiset.map_coe, Multiset.sum_coe] using h
+  simp only [Multiset.map_map, Multiset.map_coe, Multiset.sum_coe] at h
+  exact h
 
 theorem sum_entries : ∑ c ∈ (pShape w).cells, pEntry w c.1 c.2 = w.sum := by
   simpa using sum_cells_pEntry w id
@@ -75,7 +76,7 @@ theorem sum_count (k : ℕ) :
 theorem sum_count_le (k : ℕ) :
     ∑ i ∈ range k, w.count i ≤ ∑ i ∈ range k, (pShape w).rowLen i := by
   rw [sum_count, sum_rowLen]
-  exact card_le_card (monotone_filter_right _ fun c h => h) |>.trans (card_le_card fun c hc => by
+  exact card_le_card (fun c hc => by
     obtain ⟨h1, h2⟩ := mem_filter.mp hc
     exact mem_filter.mpr ⟨h1, (row_le_pEntry w ((YoungDiagram.mem_cells c).mp h1)).trans_lt h2⟩)
 

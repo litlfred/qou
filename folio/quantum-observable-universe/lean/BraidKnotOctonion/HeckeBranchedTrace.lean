@@ -49,11 +49,11 @@ theorem trace_comp_eq_sum_blocks (inc : ∀ i, E i →ₗ[R] V) (proj : ∀ i, V
       have := congrArg (fun f : V →ₗ[R] V => f v) hsum
       simpa using this.symm
     conv_lhs => rw [hv]
-    simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, map_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← LinearMap.comp_apply D (inc i), hD i, LinearMap.comp_apply]
-  rw [h, map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
+    refine (map_sum (X ∘ₗ D) _ _).trans ((Finset.sum_congr rfl fun i _ => ?_).trans
+      (LinearMap.sum_apply _ _ _).symm)
+    exact congrArg X (LinearMap.congr_fun (hD i) (proj i v))
+  rw [h]
+  refine (map_sum (LinearMap.trace R V) _ _).trans (Finset.sum_congr rfl fun i _ => ?_)
   rw [trace_comp_comm']
 
 end LinearMap
@@ -119,13 +119,14 @@ theorem sum_incB_projB :
     ∑ pp, incB q hq hq2 m m' nu pp ∘ₗ projB q hq hq2 m m' nu pp = LinearMap.id := by
   refine LinearMap.ext fun v => ?_
   obtain ⟨w, rfl⟩ := (phi q hq hq2 m m' nu).surjective v
-  simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, incB, projB,
-    LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, LinearMap.id_apply,
-    LinearMap.coe_single, LinearMap.coe_proj, Function.eval]
-  rw [← LinearEquiv.coe_toLinearMap,
-    ← map_sum ((phi q hq hq2 m m' nu).toLinearMap :
-      _ →ₗ[K] (StandardYoungTableau (partitionShape nu) → K))]
-  congr 1
+  have h1 : ∀ pp, (incB q hq hq2 m m' nu pp ∘ₗ projB q hq hq2 m m' nu pp) (phi q hq hq2 m m' nu w) =
+      (phi q hq hq2 m m' nu).toLinearMap (Pi.single pp.1 (Pi.single pp.2 (w pp.1 pp.2))) := fun pp => by
+    simp only [LinearMap.comp_apply, incB, projB, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+      LinearMap.coe_single, LinearMap.proj_apply]
+  refine ((LinearMap.sum_apply _ _ _).trans (Finset.sum_congr rfl fun pp _ => h1 pp)).trans ?_
+  refine (map_sum ((phi q hq hq2 m m' nu).toLinearMap :
+      _ →ₗ[K] (StandardYoungTableau (partitionShape nu) → K)) _ _).symm.trans ?_
+  refine congrArg (phi q hq hq2 m m' nu) ?_
   funext μ μ'
   rw [Finset.sum_apply, Finset.sum_apply, Fintype.sum_prod_type, Finset.sum_eq_single μ]
   · rw [Finset.sum_eq_single μ']

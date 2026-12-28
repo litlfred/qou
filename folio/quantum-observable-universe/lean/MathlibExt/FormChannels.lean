@@ -85,7 +85,8 @@ theorem exists_dual_basis (b : Basis (Fin n) R M) (e : M ⊗[R] M →ₗ[R] R) (
   have hi : Function.Injective T := OrzechProperty.injective_of_surjective_endomorphism _ hs
   refine ⟨b.map (LinearEquiv.ofBijective T ⟨hi, hs⟩), fun i j => ?_⟩
   have h2 : b.repr (S (T (b j))) i = b.repr (b j) i := by rw [hi (h1 (T (b j)))]
-  rw [Basis.map_apply, LinearEquiv.ofBijective_apply]
+  rw [Basis.map_apply]
+  change e (b i ⊗ₜ T (b j)) = _
   simp only [hT, map_sum, map_smul, hS, Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.smul_apply, Basis.repr_self,
     Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h2
   simp only [hT, tmul_sum, map_sum, tmul_smul, map_smul, smul_eq_mul]

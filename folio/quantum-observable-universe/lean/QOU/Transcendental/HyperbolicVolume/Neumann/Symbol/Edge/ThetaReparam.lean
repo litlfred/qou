@@ -61,7 +61,7 @@ theorem integral_theta_reparam {u v : ℝ} (hu : 0 < u) (hv : 0 < v) : (∀ t �
     simp only [theta, G, e2 hf ef, e2 hg eg, ef t ht', eg t ht', Complex.real_smul]
     ring
   have e3 : ∫ t in (0 : ℝ)..1, τ' t • (G ∘ τ) t = ∫ t in τ 0..τ 1, G t :=
-    intervalIntegral.integral_comp_smul_deriv' (by rwa [uIcc_of_le zero_le_one]) (by rwa [uIcc_of_le zero_le_one])
+    intervalIntegral.integral_deriv_smul_comp' (by rwa [uIcc_of_le zero_le_one]) (by rwa [uIcc_of_le zero_le_one])
       (hG.mono (by rw [uIcc_of_le zero_le_one]; exact image_subset_iff.2 hτm))
   have t0 : τ 0 = 0 := by simp [τ, edgeProj]
   have t1 : τ 1 = 1 := by simp [τ, edgeProj, hv.ne']

@@ -153,16 +153,21 @@ theorem sp_comm_skew (hg : Commute g.1 μ)
     have := hf.eq
     rw [tens] at this
     rw [← this, mul_assoc, mul_assoc, hi, mul_one]
+  have smul' : ∀ a b c : Op R (Strand ι (n + 1)), (a - b) * c = a * c - b * c := fun a b c => sub_mul a b c
+  have msub' : ∀ a b : Op R (Strand ι (n + 1)), sp (a - b) = sp a - sp b := fun a b => map_sub sp a b
   have h2 : f * up A = up A * lst g.1 * f * lst (g⁻¹).1 + up H * lst x * f * lst (g⁻¹).1 -
       f * up H * lst x * lst (g⁻¹).1 := by
     have := hf'.eq
     rw [skew, ← hA, ← hH, mul_add, add_mul] at this
     have h3 : f * up A = f * (up A * lst g.1) * lst (g⁻¹).1 := by
       rw [mul_assoc, mul_assoc, hgi, mul_one]
-    rw [h3, eq_sub_of_add_eq this]
-    simp only [sub_mul, add_mul, mul_assoc]
+    have h4 : f * (up A * lst g.1) =
+        up A * lst g.1 * f + up H * lst x * f - f * (up H * lst x) := by
+      rw [← this]; exact (add_sub_cancel_right (f * (up A * lst g.1)) (f * (up H * lst x))).symm
+    rw [h3, h4]
+    simp only [smul', add_mul, mul_assoc]
   rw [Commute, SemiconjBy, ← sp_mul_up, mul_assoc, ← (up_comm_lst _ _).eq, ← mul_assoc, h2, h1]
-  simp only [sub_mul, add_mul, map_sub, map_add, mul_assoc]
+  simp only [smul', add_mul, msub', map_add, mul_assoc]
   rw [sp_up_mul, sp_up_mul, sp_up_mul, sp_lst_comm, sp_lst_comm _ x, sp_lst_comm _ h.1]
   simp only [mul_assoc, ← map_mul]
   have e1 : (g⁻¹).1 * (μ * g.1) = μ := by rw [← hg.eq, ← mul_assoc, Units.inv_mul, one_mul]
@@ -170,7 +175,8 @@ theorem sp_comm_skew (hg : Commute g.1 μ)
     have := congrArg ((h⁻¹).1 * ·) hx
     simp only [mul_assoc] at this
     rw [this, ← mul_assoc, Units.inv_mul, one_mul]
-  rw [e1, e2, add_sub_cancel_right]
+  rw [e1, e2]
+  exact add_sub_cancel_right (A * sp (f * lst μ)) (H * sp (f * lst ((g⁻¹).1 * (μ * x))))
 
 theorem openTr_comm (hg : Commute g.1 μ) (hμ : Commute h.1 μ)
     (hx : x * (g⁻¹).1 * μ * h.1 = h.1 * (g⁻¹).1 * μ * x) (n : ℕ) : ∀ f : Op R (Strand ι (n + 1)),
@@ -293,7 +299,7 @@ theorem rep_twist (n : ℕ) (b : BraidGroup n) :
           ← hz]
         group }
   have htop : T = ⊤ := by
-    rw [eq_top_iff, ← PresentedGroup.closure_range_of, Subgroup.closure_le]
+    refine eq_top_iff.2 ((PresentedGroup.closure_range_of _).symm.le.trans ((Subgroup.closure_le _).2 ?_))
     rintro _ ⟨i, rfl⟩
     change S'.rep n (σ i) = z (c ^ writhe n (σ i)) * (Q * S.rep n (σ i) * Q⁻¹)
     rw [writhe_σ, zpow_one, ← mul_assoc, ← mul_assoc, eq_mul_inv_iff_mul_eq, Enhanced.rep, Enhanced.rep,

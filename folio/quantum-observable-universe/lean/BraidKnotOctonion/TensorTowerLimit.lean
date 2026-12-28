@@ -73,8 +73,9 @@ theorem strandBraid_castSucc_snoc (q qi : R) {m : ℕ} (a : Fin m) (c : Fin (m +
 theorem braidEnd_castSucc_append (q qi : R) {m : ℕ} (a : Fin m) (x : Tensor R d (m + 1)) :
     braidEnd (d := d) q qi a.castSucc (append v₀ m x) = append v₀ m (braidEnd q qi a x) := by
   funext c
-  rw [append_apply, braidEnd, braidEnd, endOf_apply, endOf_apply,
-    ← (Fin.snocEquiv fun _ : Fin (m + 2) => Fin d).sum_comp, Fintype.sum_prod_type,
+  refine (endOf_apply (strandBraid q qi a.castSucc) (append v₀ m x) c).trans (Eq.trans ?_
+    (congrArg (· * v₀ (c (Fin.last _))) (endOf_apply (strandBraid q qi a) x fun k => c k.castSucc)).symm)
+  rw [← (Fin.snocEquiv fun _ : Fin (m + 2) => Fin d).sum_comp, Fintype.sum_prod_type,
     Finset.sum_mul, Finset.sum_eq_single (c (Fin.last _))]
   · refine Finset.sum_congr rfl fun b _ => ?_
     show strandBraid (d := d) q qi a.castSucc c (Fin.snoc b (c (Fin.last _)))
@@ -108,7 +109,8 @@ theorem append_injective (hv : ∀ r : R, r • v₀ = 0 → r = 0) (m : ℕ) :
   refine (injective_iff_map_eq_zero _).mpr fun x hx => funext fun b => hv _ (funext fun y => ?_)
   have h := congrFun hx (Fin.snoc b y)
   rw [append_apply] at h
-  simpa only [Fin.snoc_castSucc, Fin.snoc_last] using h
+  simp only [Fin.snoc_castSucc, Fin.snoc_last] at h
+  exact h
 
 /-- `V` has no nonzero vector fixed by `K`, when `q - 1` is a unit. -/
 theorem eq_zero_of_cartan_fixed {q qi : R} (hqi : q * qi = 1) (h1 : IsUnit (q - 1))

@@ -365,14 +365,21 @@ theorem fifty {w : k} (hw : 10 * w = 1) : algebraMap k (Chart k) (w ^ 2 * 2) * 5
   rw [map_mul, map_one] at this
   rw [← this]; congr 1
 
+/-- If `mᵢ dⱼ = mⱼ dᵢ` for all `i` and `a ∑ cᵢ mᵢ = 1`, then `dⱼ = mⱼ (a ∑ cᵢ dᵢ)`. -/
+theorem eq_smul_of_smul_comm {ι A N : Type*} [Fintype ι] [CommRing A] [AddCommGroup N] [Module A N]
+    {m c : ι → A} {d : ι → N} {a b : A} {j : ι} (hm : ∀ i, m i • d j = m j • d i)
+    (hc : ∑ i, c i * m i = b) (ha : a * b = 1) : d j = m j • a • ∑ i, c i • d i := by
+  have h : m j • ∑ i, c i • d i = b • d j := by
+    rw [← hc, Finset.smul_sum, Finset.sum_smul]
+    exact Finset.sum_congr rfl fun i _ => by rw [smul_comm, ← hm, mul_smul]
+  rw [smul_comm, h, ← mul_smul, ha, one_smul]
+
 /-- The differential of a coordinate is its minor times the generator. -/
 theorem d_cx {w : k} (hw : 10 * w = 1) (j : Fin 4) :
     KaehlerDifferential.D k (Chart k) (cx k j) = minor k j • gen k w := by
-  rw [gen, smul_smul, mul_comm (minor k j), ← smul_smul, Finset.smul_sum]
-  simp only [smul_smul, mul_comm (minor k j)]
-  simp only [mul_smul, ← minor_smul (KaehlerDifferential.D k (Chart k)) _ j]
-  simp only [← mul_smul, ← Finset.sum_smul]
-  rw [sum_coef, fifty hw, one_smul]
+  exact eq_smul_of_smul_comm (m := minor k) (c := coef k)
+    (d := fun i => KaehlerDifferential.D k (Chart k) (cx k i))
+    (fun i => minor_smul (KaehlerDifferential.D k (Chart k)) i j) (sum_coef k) (fifty hw)
 
 /-- The minors as a linear form on the differentials. -/
 theorem form_gen {w : k} (hw : 10 * w = 1) :

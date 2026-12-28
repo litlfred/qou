@@ -66,28 +66,30 @@ noncomputable def Rule.rel (s : Rule X k) (u v : FreeMonoid X) : MonoidAlgebra k
 /-- The reduction at `u W v`: it sends the word `u W v` to `u f v` and fixes every other word. -/
 noncomputable def Rule.red (s : Rule X k) (u v : FreeMonoid X) :
     Module.End k (MonoidAlgebra k (FreeMonoid X)) :=
-  LinearMap.id - (Finsupp.lapply (u * s.W * v)).smulRight (s.rel u v)
+  LinearMap.id - (Finsupp.lapply (u * s.W * v) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv k).toLinearMap).smulRight (s.rel u v)
 
 variable (S : Set (Rule X k))
 
 /-- The reductions by the rules in `S`. -/
-def basicReductions : Set (Module.End k (MonoidAlgebra k (FreeMonoid X))) :=
+noncomputable def basicReductions : Set (Module.End k (MonoidAlgebra k (FreeMonoid X))) :=
   {r | ∃ s ∈ S, ∃ u v, r = s.red u v}
 
 /-- Compositions of reductions. -/
-def reductions : Submonoid (Module.End k (MonoidAlgebra k (FreeMonoid X))) :=
+noncomputable def reductions : Submonoid (Module.End k (MonoidAlgebra k (FreeMonoid X))) :=
   Submonoid.closure (basicReductions S)
 
 /-- The irreducible elements: no word `u W v` occurs in them. -/
-def irreducible : Submodule k (MonoidAlgebra k (FreeMonoid X)) where
-  carrier := {a | ∀ s ∈ S, ∀ u v, a (u * s.W * v) = 0}
+noncomputable def irreducible : Submodule k (MonoidAlgebra k (FreeMonoid X)) where
+  carrier := {a | ∀ s ∈ S, ∀ u v, a.coeff (u * s.W * v) = 0}
   zero_mem' := fun _ _ _ _ => rfl
   add_mem' := fun {a b} ha hb s hs u v => by
-    rw [Finsupp.add_apply, ha s hs, hb s hs, add_zero]
-  smul_mem' := fun c a ha s hs u v => by rw [Finsupp.smul_apply, ha s hs, smul_zero]
+    rw [MonoidAlgebra.coeff_add, Finsupp.add_apply, ha s hs, hb s hs, add_zero]
+  smul_mem' := fun c a ha s hs u v => by
+    rw [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, ha s hs, smul_zero]
 
 /-- The successive results of a sequence of reductions. -/
-def iter (r : ℕ → Module.End k (MonoidAlgebra k (FreeMonoid X)))
+noncomputable def iter (r : ℕ → Module.End k (MonoidAlgebra k (FreeMonoid X)))
     (a : MonoidAlgebra k (FreeMonoid X)) : ℕ → MonoidAlgebra k (FreeMonoid X)
   | 0 => a
   | n + 1 => r n (iter r a n)
@@ -120,7 +122,7 @@ def Resolvable : Prop :=
 variable (lt : FreeMonoid X → FreeMonoid X → Prop)
 
 /-- The span of the elements `u (W - f) v` with `u W v` smaller than `D`. -/
-def below (D : FreeMonoid X) : Submodule k (MonoidAlgebra k (FreeMonoid X)) :=
+noncomputable def below (D : FreeMonoid X) : Submodule k (MonoidAlgebra k (FreeMonoid X)) :=
   Submodule.span k {x | ∃ s ∈ S, ∃ u v, lt (u * s.W * v) D ∧ x = s.rel u v}
 
 /-- (a') Every ambiguity is resolvable relative to the order. -/
@@ -131,9 +133,9 @@ def ResolvableRel : Prop :=
     word k A * s.f * word k C - t.f ∈ below S lt (A * s.W * C))
 
 /-- The combinations of words smaller than `D`. -/
-def smaller (k : Type*) [CommRing k] (D : FreeMonoid X) :
+noncomputable def smaller (k : Type*) [CommRing k] (D : FreeMonoid X) :
     Submodule k (MonoidAlgebra k (FreeMonoid X)) :=
-  Finsupp.supported k k {w | lt w D}
+  MonoidAlgebra.supported k k {w | lt w D}
 
 /-- The order is a semigroup partial order with the descending chain condition, compatible with
 `S`. -/
@@ -145,9 +147,9 @@ structure Compatible : Prop where
 
 /-! ### Words and single reductions -/
 
-theorem word_self (w : FreeMonoid X) : word k w w = 1 := Finsupp.single_eq_same
+theorem word_self (w : FreeMonoid X) : (word k w).coeff w = 1 := Finsupp.single_eq_same
 
-theorem word_ne {w w' : FreeMonoid X} (h : w ≠ w') : word k w w' = 0 := by
+theorem word_ne {w w' : FreeMonoid X} (h : w ≠ w') : (word k w).coeff w' = 0 := by
   rw [word, MonoidAlgebra.of_apply]
   exact Finsupp.single_eq_of_ne (by first | exact h | exact h.symm)
 
@@ -158,7 +160,7 @@ theorem word_one : word k (1 : FreeMonoid X) = 1 := map_one _
 /-- To prove something linear for all elements it is enough to prove it for words. -/
 theorem mem_of_words (P : Submodule k (MonoidAlgebra k (FreeMonoid X))) (h : ∀ w, word k w ∈ P)
     (a : MonoidAlgebra k (FreeMonoid X)) : a ∈ P := by
-  induction a using Finsupp.induction_linear with
+  induction a using MonoidAlgebra.induction_linear with
   | zero => exact P.zero_mem
   | add a b ha hb => exact P.add_mem ha hb
   | single w c =>
@@ -166,15 +168,15 @@ theorem mem_of_words (P : Submodule k (MonoidAlgebra k (FreeMonoid X))) (h : ∀
     rwa [word, MonoidAlgebra.of_apply, MonoidAlgebra.smul_single, smul_eq_mul, mul_one] at this
 
 theorem mem_smaller {D : FreeMonoid X} {a : MonoidAlgebra k (FreeMonoid X)} :
-    a ∈ smaller lt k D ↔ ∀ w, a w ≠ 0 → lt w D := by
-  rw [smaller, Finsupp.mem_supported]
+    a ∈ smaller lt k D ↔ ∀ w, a.coeff w ≠ 0 → lt w D := by
+  rw [smaller, MonoidAlgebra.mem_supported]
   exact ⟨fun h w hw => h (Finsupp.mem_support_iff.2 hw),
       fun h w hw => h w (Finsupp.mem_support_iff.1 hw)⟩
 
 /-- A submodule that contains the words below `D` contains their combinations. -/
 theorem smaller_le {D : FreeMonoid X} (P : Submodule k (MonoidAlgebra k (FreeMonoid X)))
     (h : ∀ w, lt w D → word k w ∈ P) : smaller lt k D ≤ P := by
-  rw [smaller, Finsupp.supported_eq_span_single, Submodule.span_le]
+  rw [smaller, MonoidAlgebra.supported_eq_span_single, Submodule.span_le]
   rintro _ ⟨w, hw, rfl⟩
   exact h w hw
 
@@ -182,7 +184,7 @@ theorem word_mem_smaller {w D : FreeMonoid X} (h : lt w D) : word k w ∈ smalle
   Finsupp.single_mem_supported k _ h
 
 theorem red_apply (s : Rule X k) (u v : FreeMonoid X) (a : MonoidAlgebra k (FreeMonoid X)) :
-    s.red u v a = a - a (u * s.W * v) • s.rel u v := rfl
+    s.red u v a = a - a.coeff (u * s.W * v) • s.rel u v := rfl
 
 theorem rel_eq (s : Rule X k) (u v : FreeMonoid X) :
     s.rel u v = word k (u * s.W * v) - word k u * s.f * word k v := by
@@ -244,7 +246,7 @@ theorem value_mem {s : Rule X k} (hs : s ∈ S) (u v : FreeMonoid X) :
   h.mul_smaller (h.value s hs) u v
 
 theorem value_coeff {s : Rule X k} (hs : s ∈ S) (u v : FreeMonoid X) :
-    (word k u * s.f * word k v) (u * s.W * v) = 0 := by
+    (word k u * s.f * word k v).coeff (u * s.W * v) = 0 := by
   by_contra hne
   exact h.irrefl _ ((mem_smaller lt).1 (h.value_mem hs u v) _ hne)
 
@@ -279,7 +281,7 @@ theorem reduce_smaller {D : FreeMonoid X} {r : Module.End k (MonoidAlgebra k (Fr
     obtain ⟨s, hs, u, v, rfl⟩ := hr
     intro a ha
     rw [red_apply, sub_sub_cancel]
-    by_cases h0 : a (u * s.W * v) = 0
+    by_cases h0 : a.coeff (u * s.W * v) = 0
     · rw [h0, zero_smul, sub_zero]
       exact ⟨ha, Submodule.zero_mem _⟩
     · have hlt : lt (u * s.W * v) D := (mem_smaller lt).1 ha _ h0
@@ -509,8 +511,8 @@ theorem rel_null {s : Rule X k} (hs : s ∈ S) (u v : FreeMonoid X) (hu :
     ReductionUnique S (s.rel u v)) :
     s.rel u v ∈ h.null := by
   have h0 : s.red u v (s.rel u v) = 0 := by
-    have hc : (s.rel u v) (u * s.W * v) = 1 := by
-      rw [rel_eq, Finsupp.sub_apply, word_self, h.value_coeff hs, sub_zero]
+    have hc : (s.rel u v).coeff (u * s.W * v) = 1 := by
+      rw [rel_eq, MonoidAlgebra.coeff_sub, Finsupp.sub_apply, word_self, h.value_coeff hs, sub_zero]
     rw [red_apply, hc, one_smul, sub_self]
   have := form_iff hu (red_mem hs u v) (by rw [h0]; exact Submodule.zero_mem _)
   rwa [h0] at this
@@ -846,9 +848,9 @@ def IrreducibleWord (S : Set (Rule X k)) (w : FreeMonoid X) : Prop :=
   ∀ s ∈ S, ∀ u v, w ≠ u * s.W * v
 
 theorem irreducible_eq_supported (S : Set (Rule X k)) :
-    irreducible S = Finsupp.supported k k {w | IrreducibleWord S w} := by
+    irreducible S = MonoidAlgebra.supported k k {w | IrreducibleWord S w} := by
   ext a
-  rw [Finsupp.mem_supported]
+  rw [MonoidAlgebra.mem_supported]
   constructor
   · rintro ha w hw s hs u v rfl
     exact Finsupp.mem_support_iff.1 hw (ha s hs u v)
@@ -864,14 +866,14 @@ noncomputable def irreducibleEquiv (h : Compatible S lt) (ha : Resolvable S) :
     { toFun := toQuotient S
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-    (((diamond_lemma S lt h).out 0 3).1 ha)
+    (((diamond_lemma S lt h).out 1 4).1 ha)
 
 /-- If the ambiguities are resolvable, the irreducible words are a basis of the quotient algebra. -/
 noncomputable def irreducibleBasis (h : Compatible S lt) (ha : Resolvable S) :
     Module.Basis {w // IrreducibleWord S w} k (ruleIdeal S).ringCon.Quotient :=
   Module.Basis.ofRepr ((irreducibleEquiv h ha).symm.trans
     ((LinearEquiv.ofEq _ _ (irreducible_eq_supported S)).trans
-      (Finsupp.supportedEquivFinsupp {w | IrreducibleWord S w})))
+      (MonoidAlgebra.supportedEquivFinsupp {w | IrreducibleWord S w})))
 
 theorem irreducibleBasis_apply (h : Compatible S lt) (ha : Resolvable S) (w :
     {w // IrreducibleWord S w}) :
@@ -885,7 +887,7 @@ theorem irreducibleBasis_apply (h : Compatible S lt) (ha : Resolvable S) (w :
   change (LinearEquiv.trans _ _) _ = _
   rw [hq, LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
   ext v
-  change word k (w : FreeMonoid X) v = Finsupp.single w 1 v
+  change (word k (w : FreeMonoid X)).coeff v = Finsupp.single w 1 v
   by_cases hv : v = w
   · rw [hv, word_self, Finsupp.single_eq_same]
   · rw [word_ne fun e => hv (Subtype.ext e.symm), Finsupp.single_eq_of_ne hv]

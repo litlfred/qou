@@ -34,6 +34,13 @@ theorem evalEval_colourCubicPoly (z x : R) :
     (colourCubicPoly R).evalEval z x = ColourCubicHomogeneous.colourCubic x z := by
   simp [colourCubicPoly, ColourCubicHomogeneous.colourCubic, evalEval]
 
+/-- The colour cubic at an element of an `R[z]`-algebra. -/
+theorem aeval_colourCubicPoly {A : Type*} [CommRing A] [Algebra R[X] A] (x : A) :
+    aeval x (colourCubicPoly R) = x ^ 3 + (algebraMap R[X] A X + 1) * x ^ 2 +
+      (algebraMap R[X] A X ^ 2 + algebraMap R[X] A X + 1) * x +
+      (algebraMap R[X] A X ^ 3 + algebraMap R[X] A X ^ 2 + algebraMap R[X] A X + 1) := by
+  simp [colourCubicPoly, ColourCubicHomogeneous.colourCubic]
+
 /-- **The first jet of `X` on the colour curve.**
 `(3X² + 2(z+1)X + z²+z+1) X⁽¹⁾ = -(X² + (2z+1)X + 3z²+2z+1)`. -/
 -- Ref: [leitner2026] brings-surface/mi-sw-abelianisation
@@ -48,7 +55,7 @@ theorem colourCubicPoly_first_jet
   set z := PlaneCurve.z (colourCubicPoly R)
   have hF : x ^ 3 + (z + 1) * x ^ 2 + (z ^ 2 + z + 1) * x + (z ^ 3 + z ^ 2 + z + 1) = 0 := by
     have h := PlaneCurve.aeval_x_self (colourCubicPoly R)
-    simpa [colourCubicPoly, ColourCubicHomogeneous.colourCubic, x, z, PlaneCurve.z] using h
+    exact (aeval_colourCubicPoly R x).symm.trans h
   have h := congrArg δ hF
   simp only [map_add, δ.leibniz, δ.leibniz_pow, map_zero, δ.map_one_eq_zero, smul_eq_mul,
     nsmul_eq_mul, show δ z = 1 from hδ] at h

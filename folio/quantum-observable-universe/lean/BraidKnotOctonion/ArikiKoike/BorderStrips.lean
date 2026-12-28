@@ -1,5 +1,6 @@
 import BraidKnotOctonion.ArikiKoike.SkewResidues
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting
+import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 
 /-!
 # The connected components of a skew shape

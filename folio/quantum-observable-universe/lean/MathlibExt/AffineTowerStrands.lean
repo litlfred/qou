@@ -137,42 +137,42 @@ theorem close_smul {X Y : C} (r : R) (f : X ⊗ E ⟶ Y ⊗ E) : S.close (r • 
 
 /-- **The tower of strands.** -/
 noncomputable def tower : AffineTower R (fun n => End (U E n)) where
-  ι n := 
-    { toFun := fun f => (f ▷ E : U E n ⊗ E ⟶ U E n ⊗ E)
-      map_one' := id_whiskerRight _ _
-      map_mul' := fun f g => comp_whiskerRight g f E
-      map_zero' := MonoidalPreadditive.zero_whiskerRight
-      map_add' := fun f g => MonoidalPreadditive.add_whiskerRight f g
+  ι n :=
+    { toFun := fun f => End.of (f.asHom ▷ E : U E n ⊗ E ⟶ U E n ⊗ E)
+      map_one' := End.ext (id_whiskerRight _ _)
+      map_mul' := fun f g => End.ext (comp_whiskerRight g.asHom f.asHom E)
+      map_zero' := End.ext MonoidalPreadditive.zero_whiskerRight
+      map_add' := fun f g => End.ext (MonoidalPreadditive.add_whiskerRight f.asHom g.asHom)
       commutes' := fun r => by
+        refine End.ext ?_
         change (r • 𝟙 (U E n)) ▷ E = r • 𝟙 (U E n ⊗ E)
         rw [MonoidalLinear.smul_whiskerRight, id_whiskerRight] }
-  X n := ⟨(S.tu n).hom, (S.tu n).inv, (S.tu n).inv_hom_id, (S.tu n).hom_inv_id⟩
-  σ n := S.cr n
+  X n := ⟨End.of (S.tu n).hom, End.of (S.tu n).inv, End.ext (S.tu n).inv_hom_id,
+    End.ext (S.tu n).hom_inv_id⟩
+  σ n := End.of (S.cr n)
   z := S.z
   tr n :=
-    { toFun := fun f => S.close f
-      map_add' := fun f g => S.close_add f g
-      map_smul' := fun r f => S.close_smul r f }
+    { toFun := fun f => End.of (S.close f.asHom)
+      map_add' := fun f g => End.ext (S.close_add f.asHom g.asHom)
+      map_smul' := fun r f => End.ext (S.close_smul r f.asHom) }
   θ := S.θ
-  X_comm n u := (whisker_exchange u S.a.hom).symm
-  σ_comm n u := (S.crX_ι u).symm
-  σ_sq n := S.crX_sq (U E n)
-  X_succ n := S.tu_succ n
-  braid n := S.crX_braid (U E n)
-  tr_bimod n u x v := by
-    have h := S.close_bimod v x u
-    exact h
-  tr_σ n := S.close_crX (U E n)
+  X_comm n u := End.ext (whisker_exchange u.asHom S.a.hom).symm
+  σ_comm n u := End.ext (S.crX_ι u.asHom).symm
+  σ_sq n := End.ext (S.crX_sq (U E n))
+  X_succ n := End.ext (S.tu_succ n)
+  braid n := End.ext (S.crX_braid (U E n))
+  tr_bimod n u x v := End.ext (S.close_bimod v.asHom x.asHom u.asHom)
+  tr_σ n := End.ext (S.close_crX (U E n))
   tr_conj n x := by
-    have h := S.close_conj x
+    have h := S.close_conj x.asHom
     have e : S.crX (U E n) + S.z • 𝟙 _ =
         (α_ (U E n) E E).hom ≫ U E n ◁ S.p.inv ≫ (α_ (U E n) E E).inv := by
       rw [S.p_inv]
       simp only [MonoidalPreadditive.whiskerLeft_add, MonoidalLinear.whiskerLeft_smul,
         Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul]
       simp [crX]
-    refine Eq.trans (congrArg S.close (?_ : _ = _)) h
-    refine (congrArg (fun f : (U E n ⊗ E) ⊗ E ⟶ (U E n ⊗ E) ⊗ E => f ≫ x ▷ E ≫ S.crX (U E n)) e).trans ?_
+    refine End.ext (Eq.trans (congrArg S.close (?_ : _ = _)) h)
+    refine (congrArg (fun f : (U E n ⊗ E) ⊗ E ⟶ (U E n ⊗ E) ⊗ E => f ≫ x.asHom ▷ E ≫ S.crX (U E n)) e).trans ?_
     simp [crX]
 
 end Strand

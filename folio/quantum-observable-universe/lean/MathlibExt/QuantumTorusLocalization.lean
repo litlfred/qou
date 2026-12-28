@@ -114,10 +114,14 @@ abbrev fractionAction (A : Type*) [CommRing A] [MulSemiringAction Ldeg A] :
       map_mul' := fun x y => by
         refine RingEquiv.toRingHom_injective (IsLocalization.ringHom_ext (nonZeroDivisors A) ?_)
         ext a
-        simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-          RingEquiv.coe_toRingHom, MulEquiv.toMonoidHom_eq_coe, map_mul]
-        erw [RingHom.comp_apply, RingHom.comp_apply]
-        simp only [IsFractionRing.ringEquivOfRingEquiv_algebraMap]
+        change IsFractionRing.ringEquivOfRingEquiv (MulSemiringAction.toRingEquiv Ldeg A (x * y))
+            (algebraMap A (FractionRing A) a) =
+          IsFractionRing.ringEquivOfRingEquiv (MulSemiringAction.toRingEquiv Ldeg A x)
+            (IsFractionRing.ringEquivOfRingEquiv (MulSemiringAction.toRingEquiv Ldeg A y)
+              (algebraMap A (FractionRing A) a))
+        rw [IsFractionRing.ringEquivOfRingEquiv_algebraMap,
+          IsFractionRing.ringEquivOfRingEquiv_algebraMap,
+          IsFractionRing.ringEquivOfRingEquiv_algebraMap]
         exact congrArg _ (mul_smul x y a) }
 
 /-- The action on the fraction ring extends the action on `A`. -/

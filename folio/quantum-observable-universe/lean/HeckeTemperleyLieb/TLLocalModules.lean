@@ -378,7 +378,7 @@ theorem exists_isModuleList
       i % 2 = j % 2 ∧ ∃ d, i * (i + 2) = j * (j + 2) + 4 * d ∧ 1 ≤ d ∧ d ≤ k + 1) :
     letI := braidedCategory (T := T) (hε := hε) hq hδ hι
     letI := (repCat H hε hμ hs hs1 R).monObj
-    ∃ M : V → Mod_ (TLMonObj T hε) B, Nonempty (M v ≅ Mod_.regular B) ∧
+    ∃ M : V → Mod (TLMonObj T hε) B, Nonempty (M v ≅ Mod.regular B) ∧
       (∀ c, L c → IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega)) (M c).X
         fun l => t c l) ∧ IsModuleList K M L :=
   exists_isModuleList_of_isUnit H hε hμ hs hs1 hU hq hδ hι h0 hz hℓ R hc hsep t ht0 hr L z hv hzv hB ht1 hX hL

@@ -38,7 +38,7 @@ theorem mapEnd_intertwine {ι : Type*} [Fintype ι] [DecidableEq ι] {Y S T : Mo
 theorem raise_map (q qi : A) (i j : Fin r) : ∀ (n : ℕ) (v : Tensor A r n) (a : Fin n → Fin r),
     raiseEnd (φ q) (φ qi) n i j (fun b => φ (v b)) a = φ (raiseEnd q qi n i j v a)
   | 0, v, a => by
-      rw [raiseEnd, raiseEnd, endOf_apply, endOf_apply]
+      refine (endOf_apply _ _ _).trans (Eq.trans ?_ (congrArg φ (endOf_apply _ _ _).symm))
       simp only [raiseOp, siteOp, Finset.univ_eq_empty, Finset.sum_empty]
       rw [Finset.sum_eq_zero fun b _ => zero_mul _, Finset.sum_eq_zero fun b _ => zero_mul _, map_zero]
   | n + 1, v, a => by
@@ -52,7 +52,7 @@ theorem raise_map (q qi : A) (i j : Fin r) : ∀ (n : ℕ) (v : Tensor A r n) (a
 theorem lower_map (q qi : A) (i j : Fin r) : ∀ (n : ℕ) (v : Tensor A r n) (a : Fin n → Fin r),
     lowerEnd (φ q) (φ qi) n i j (fun b => φ (v b)) a = φ (lowerEnd q qi n i j v a)
   | 0, v, a => by
-      rw [lowerEnd, lowerEnd, endOf_apply, endOf_apply]
+      refine (endOf_apply _ _ _).trans (Eq.trans ?_ (congrArg φ (endOf_apply _ _ _).symm))
       simp only [lowerOp, siteOp, Finset.univ_eq_empty, Finset.sum_empty]
       rw [Finset.sum_eq_zero fun b _ => zero_mul _, Finset.sum_eq_zero fun b _ => zero_mul _, map_zero]
   | n + 1, v, a => by

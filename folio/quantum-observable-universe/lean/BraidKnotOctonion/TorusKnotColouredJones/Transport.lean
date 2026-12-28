@@ -3,6 +3,9 @@ import BraidKnotOctonion.ColouredJonesClosedBraid
 import BraidKnotOctonion.TorusKnotColouredJones.BraidFullTwist
 import BraidKnotOctonion.TorusKnotColouredJones.FullTwist
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The braid operators in the basis of words
 

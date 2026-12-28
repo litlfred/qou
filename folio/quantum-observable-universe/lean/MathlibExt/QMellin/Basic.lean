@@ -138,7 +138,9 @@ theorem induction {P : QDiff R q → Prop} (h1 : P 1) (hadd : ∀ a b, P a → P
     | mul v w hv hw => intro b hb; rw [map_mul, mul_assoc]; exact hv _ (hw _ hb)
     | add v w hv hw => intro b hb; rw [map_add, add_mul]; exact hadd _ _ (hv _ hb) (hw _ hb)
   obtain ⟨w, rfl⟩ := RingQuot.mkAlgHom_surjective R (Rel R q) a
-  simpa using key w 1 h1
+  have h := key w 1 h1
+  rw [mul_one] at h
+  exact h
 
 end QDiff
 
@@ -172,7 +174,7 @@ variable {q : R}
   /-- It commutes with the equivariant structures. -/
   comm : ∀ m, hom.hom (M.x m) = N.x (hom.hom m)
 
-@[simps id_hom comp_hom] instance : Category (EqMod.{u, v} q) where
+@[simps id_hom comp_hom] noncomputable instance : Category (EqMod.{u, v} q) where
   Hom := Hom
   id M := ⟨𝟙 _, fun _ => rfl⟩
   comp f g := ⟨f.hom ≫ g.hom, fun m => by simp [f.comm, g.comm]⟩
@@ -182,7 +184,7 @@ variable {q : R}
   Hom.ext (ModuleCat.hom_ext (LinearMap.ext h))
 
 /-- A linear bijection that commutes with the equivariant structures is an isomorphism. -/
-def mkIso {M N : EqMod.{u, v} q} (e : M.carrier ≃ₗ[R[X]] N.carrier)
+noncomputable def mkIso {M N : EqMod.{u, v} q} (e : M.carrier ≃ₗ[R[X]] N.carrier)
     (h : ∀ m, e (M.x m) = N.x (e m)) : M ≅ N where
   hom := ⟨ModuleCat.ofHom e.toLinearMap, h⟩
   inv := ⟨ModuleCat.ofHom e.symm.toLinearMap, fun m => e.injective (by simp [h])⟩
@@ -429,7 +431,7 @@ theorem line_iso_iff [IsDomain R] (q a b : Rˣ) : Nonempty (line q a ≅ line q 
   have hgf : ∀ p, g (f p) = p := fun p =>
     congrArg (fun k : line q a ⟶ line q a => k.hom.hom p) e.hom_inv_id
   have hu : IsUnit (f 1) := by
-    refine isUnit_of_mul_eq_one _ (g 1) ?_
+    refine IsUnit.of_mul_eq_one (g 1) ?_
     rw [← hg, mul_one, hgf]
   obtain ⟨u, hu', h1⟩ := Polynomial.isUnit_iff.1 hu
   have hc : f (C (a : R) * unshift q 1) = C (b : R) * unshift q (f 1) := e.hom.comm (1 : R[X])
