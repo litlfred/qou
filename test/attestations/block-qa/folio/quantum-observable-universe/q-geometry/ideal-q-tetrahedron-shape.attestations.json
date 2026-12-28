@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "5fda90e9ec1d49936353e5486dc6b44f28944f39",
         "evidence": "ideal_q_tetrahedron states items 1-3 one conjunct each (im>0, norm, trace; the three arg=arctan and the sum pi; q z_q, inverse of the conjugate, angles exchanged). The acute range and the cotangent ratio are read off from arctan of positive numbers. Narrative proof follows the Lean steps."
+      },
+      {
+        "field_hash": {
+          "md": "52d1905da4a7",
+          "ts": "2a1cf8663d69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e25577af54ec422979888ac61a4135124fb371f9",
+        "evidence": "ideal_q_tetrahedron states items 1-3 one conjunct each (im>0, norm, trace; the three arg=arctan and the sum pi; q z_q, inverse of the conjugate, angles exchanged). The acute range and the cotangent ratio are read off from arctan of positive numbers. Re-read after s was written as the square root of 1 + q + 1/q on both sides; lean-direct exit 0."
       }
     ]
   }
