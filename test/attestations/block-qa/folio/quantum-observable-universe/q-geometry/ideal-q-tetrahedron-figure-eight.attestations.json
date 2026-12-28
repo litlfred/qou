@@ -27,7 +27,9 @@
       {
         "field_hash": {
           "md": "ddda20d35849",
-          "ts": "e78a5a03bc2a"
+          "ts": "e78a5a03bc2a",
+          "lean": "ad5b9a5ec3f6",
+          "lean_statement": "0596a32585e5"
         },
         "result": "pass",
         "reviewer": {
@@ -35,7 +37,7 @@
           "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "eaa051693b7fb8ae38586600d2146c655db28268",
+        "reviewed_tree": "cc26562eaaa84bd73d1fbb608f94212d5152b70a",
         "evidence": "Both clauses of figure_eight_only_at_one as before. The norm argument is now eq_one_of_norms over an ordered commutative ring; the narrative proof states the same factorisations with cleared denominators. lean-direct exit 0; axioms propext, Classical.choice, Quot.sound."
       }
     ]
