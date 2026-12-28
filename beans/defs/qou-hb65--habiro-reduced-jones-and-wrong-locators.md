@@ -20,3 +20,5 @@ Seven Lean files cite Habiro 2008 "Theorem 3.1" (one "Theorem 4.2") for the cycl
 - [ ] claim record and tag; audit shows no claim "theorem 3.1" or "theorem 4.2" of this paper
 
 2026-12-27: Proposition 6.5 (`jonesV_congr`) and formula (6.5) (`reduced_expansion`) are proved in `BraidKnotOctonion/HabiroReducedJones.lean`; nine references corrected; audit: proposition 6.5 proved, no claim 3.1 or 4.2 left. Local commit 4830ea689b, same PR as qou-lk41.
+
+2026-12-28: PR #21137, head 0d1edfb371 (DR-3407), handed to the merge steward.

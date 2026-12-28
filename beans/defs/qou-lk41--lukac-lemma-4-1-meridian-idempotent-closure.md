@@ -19,3 +19,5 @@ Lemma 4.1: Gamma(Q_lambda) = c_lambda Q_lambda, where Q_lambda is the closure in
 - [ ] claim record and tag; the audit shows the claim as proved
 
 2026-12-27: Lemma 4.1 is proved (`lukac_idempotent_meridian`, `BraidKnotOctonion/OS/LukacIdempotent.lean`; axioms propext, Classical.choice, Quot.sound), with Theorem 7.2, on local branch claude/cited-results-habiro-definitions, commit 4830ea689b. Audit: proved. Ratchets running, own PR after an owner card.
+
+2026-12-28: PR #21137, head 0d1edfb371 (DR-3407), handed to the merge steward.
