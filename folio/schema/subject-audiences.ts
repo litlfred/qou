@@ -120,6 +120,7 @@ export const QOU_CHAPTER_SUBJECT_AUDIENCES: Readonly<Record<string, readonly Can
   "eightfold-way": ["mathematician", "physicist"],
   "mass-endomorphism": ["mathematician"],
   "climax-volume-mass": ["mathematician"],
+  "information": ["mathematician"],
   "mass-theory": ["mathematician", "physicist"],
   "nuclear-interactions": ["physicist", "mathematician"],
   "gravity-spacetime": ["physicist", "mathematician"],

@@ -10,7 +10,6 @@ export default proposition({
   },
   proofs: ["prf:skein-transseries-grade-and-counting-decision-barrier"],
   uses: [
-    "prop:bounded-width-trace-cost",
     "prop:jvw-tractable-orders",
     "def:computational-horizon",
     "thm:geometry-of-incompleteness",

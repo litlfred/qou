@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "Observable subcategory $\\mathrm{Bun}^{\\circ}(\\mathbb{P}(V))$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-bundle-category",
     "papers/quantum-observable-universe/blocks/def-jet-horizon",
     "papers/quantum-observable-universe/blocks/def-observation"
   ],

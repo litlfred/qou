@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Transseries grade separation on length-filtered skein systems, logical independence of the Toda transfer in a propositional model, and independence of Kummer specializations",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bounded-width-trace-cost",
     "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders",
     "papers/quantum-observable-universe/blocks/def-computational-horizon",
     "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",

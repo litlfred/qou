@@ -11,7 +11,6 @@ export default proposition({
   proofs: ["prf:cocenter-trace-and-outer-derivation-wall"],
   uses: [
     "prop:block-rigidity",
-    "prop:bounded-width-trace-cost",
   ],
   cites: [
     "weibel1994",

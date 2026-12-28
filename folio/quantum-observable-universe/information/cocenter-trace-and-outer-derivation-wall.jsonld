@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Hochschild cocenter factorisation of cyclic traces, conjugation quantifier blindness, and the outer-derivation decision criterion",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-block-rigidity",
-    "papers/quantum-observable-universe/blocks/prop-bounded-width-trace-cost"
+    "papers/quantum-observable-universe/blocks/prop-block-rigidity"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-cocenter-trace-and-outer-derivation-wall"

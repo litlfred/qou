@@ -1,0 +1,3 @@
+An observer reads the lowest floor $A_0$ of the :refterm[brane]{#brane} tower $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$. Data on the higher floors can be present where $A_0$ shows nothing. This section makes that situation precise, and the rest of the chapter is about how it arises.
+
+The section consists of two definitions. A [jet horizon](#def:jet-horizon) is a closed subset of codimension one on which every continuous section of $A_0$ vanishes. It is local: it describes one chart. The [observable subcategory](#def:observable-subcategory) is the global counterpart. It keeps the bundles over the projective line whose degree-$0$ algebra is not zero, so what it leaves out is what an observer cannot see at all.

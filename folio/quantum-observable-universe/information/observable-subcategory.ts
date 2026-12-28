@@ -12,7 +12,6 @@ export default definition({
     validation: "leanok",
   },
   uses: [
-    "rem:bundle-category",
     "def:jet-horizon",
     "def:observation",
   ],

@@ -1,0 +1,5 @@
+The previous section asked what can be known. This one asks how much can be stored in a region and how much can be sent along a line. Both answers are read from the :refterm[Markov trace]{#markov-trace}, because the trace is all that an observer receives.
+
+The [entropy](#def:quantum-entropy) of a region is the temperature derivative of the free energy of its knot states, taken at the [quantum temperature](#def:quantum-temperature) $T_q = \hbar_q$. Temperature is already an energy, so the [Boltzmann constant](#def:boltzmann-constant) is set to one, and a remark explains the choice.
+
+A [one-dimensional channel](#def:one-dim-qou-channel) is a braid carried along a line and read out by its trace. The definition works over any commutative ring $R$. The section's proved result is that [channels placed side by side form a commutative monoid](#prop:parallel-fibre-noninteraction), with the empty channel as identity. That the traces multiply is the definition of side-by-side placement, not a consequence. A closing remark bounds the capacity of a channel by the :refterm[operational entropy]{#operational-entropy} of its crossings. It is an interpretation, not a theorem.

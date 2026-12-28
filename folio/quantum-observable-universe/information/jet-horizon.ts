@@ -11,5 +11,5 @@ export default definition({
   lean: { ref: "qou:QOU.JetHorizon",
     validation: "leanok",
   },
-  uses: ["rem:jet-planck-steps"],
+  uses: [],
 });

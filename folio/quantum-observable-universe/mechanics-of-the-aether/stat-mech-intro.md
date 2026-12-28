@@ -2,4 +2,4 @@ The statistical mechanics of the QOU is read here as the mechanism by which cont
 
 The thermodynamic limit $\beta \to \infty$ ($q \to 1$) coincides with the :refterm[classical limit]{#classical-limit-functor}. Infinitely many discrete operations average into smooth Reeb flow, as infinitely many molecular collisions average into thermodynamic equilibrium. Corrections to the continuous approximation are $O(1/\beta) = O(\hbar_q)$. In this reading, quantum-gravitational effects would be finite-size corrections to the thermodynamic limit of time.
 
-This section derives the partition function, entropy, and free energy of the Reeb dynamics. These quantities establish the statistical mechanical framework underlying :refterm[information-theoretic time]{#information-theoretic-time}.
+The temperature defined below, and the [entropy](#def:quantum-entropy) that belongs to it, are the statistical mechanical framework underlying :refterm[information-theoretic time]{#information-theoretic-time}.

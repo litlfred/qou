@@ -15,7 +15,6 @@
   "title": "Proof of transseries grade separation, logical independence of the Toda transfer, and independence of Kummer specializations",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-transseries-grade-and-counting-decision-barrier",
-    "papers/quantum-observable-universe/blocks/prop-bounded-width-trace-cost",
     "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders",
     "papers/quantum-observable-universe/blocks/prop-cocenter-trace-and-outer-derivation-wall"
   ],
