@@ -208,8 +208,11 @@ Let A = Ω₁₂ and A* = Ω₂₃ act on the depth-n highest-weight space H_n.
    So A is diagonalisable at both endpoints. Its eigenvectors are the L_i, they depend
    holomorphically on t through the Riesz projectors, and no explicit construction is needed. The
    same holds for A* and the R_j.
-3. **Leonard pair at both endpoints.** Wherever the q-Racah form holds, A* acts tridiagonally in the
-   L-basis. The products of its off-diagonal entries do not depend on the basis, and they equal the
+3. **Leonard pair at both endpoints (OPEN: rests on the q-Racah form, which is not yet proved at
+   every depth).** *If* the q-Racah form holds, A* acts tridiagonally in the L-basis, because the
+   three-term recurrence of the polynomials is that matrix. A proof of tridiagonality that does not
+   use the form would come from the Askey–Wilson relations of (Ω₁₂, Ω₂₃) in U_q(sl₂)^{⊗3}, or from a
+   q-Wigner–Eckart argument. Neither is done. The products of its off-diagonal entries do not depend on the basis, and they equal the
    q-Racah recurrence products A_k C_{k+1}:
    - A_k = (1−αb^{k+1})(1−αβb^{k+1})(1−βδb^{k+1})(1−γb^{k+1}) / ((1−αβb^{2k+1})(1−αβb^{2k+2}));
    - C_k = b(1−b^k)(1−βb^k)(γ−αβb^k)(δ−αb^k) / ((1−αβb^{2k})(1−αβb^{2k+1})).
@@ -225,7 +228,7 @@ Let A = Ω₁₂ and A* = Ω₂₃ act on the depth-n highest-weight space H_n.
    C_{j,0} ≠ 0, so the normalisation N = D_r C D_c is invertible at t = q^n and t = q^{−1}, at every
    depth.
 
-### Remaining citation: the q-Racah form itself
+### Remaining step: the q-Racah form itself (OPEN)
 
 Both N(t) and the q-Racah matrix are rational in t. At t = q^ℓ for integer ℓ ≥ n, the depth-n
 highest-weight space is that of V_ℓ^{⊗3}, compatibly with Ω₁₂ and Ω₂₃. There the normalised matrix
