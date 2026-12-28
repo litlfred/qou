@@ -163,6 +163,8 @@ theorem mirror_not_mem_W_universal {R : Type*} [CommRing R] [Nontrivial R] {A : 
   simp only [map_mul, map_add, map_sub, map_smul, map_one, fa, fb] at e'
   exact QOU.HeckeH3Model.mirror_not_mem_W h c₁ c₂ c₃ e'
 
+universe u v
+
 /-- **Trace readouts of a photon are blind to its conjugation gauge**, every item of
 `prop:photon-gauge-blind-readout`.
 (1) Conjugation by the half twist `Δ` sends the photon with vertex `σ₀σ₁⁻¹` to the one with crossing
@@ -170,7 +172,7 @@ weights exchanged and vertex `σ₁σ₀⁻¹`; if `A` is `H₃(R, q)`, the univ
 and `R` is nontrivial, `σ₁σ₀⁻¹` is not in `W`.
 (2) A trace takes one value on `σ₀` and `σ₁`, one value on the four neutral vertices, does not see the
 exchange of the crossing weights, and does not see which of the four vertices the photon has. -/
-theorem photon_gauge_blind.{u, v} {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
+theorem photon_gauge_blind {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
     {h : R} {a b : A} (H : HeckeH3Rel h a b) :
     (((delta H : Aˣ) : A) = a * b * a ∧
       (∀ c : Colour R, (delta H : A) * photon a H.unitB c * ((delta H)⁻¹ : Aˣ)
