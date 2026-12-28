@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T03:41:36Z",
- "generatedBy": "preview-index.yml run 52218575921",
+ "generatedAt": "2026-12-28T03:43:33Z",
+ "generatedBy": "preview-index.yml run 52218749601",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -185,23 +185,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21152,
-   "title": "Butruille Proposition 2.5: the nearly K\u00e4hler structure on S\u00b3 \u00d7 S\u00b3 is unique",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "52863e971fc5c88c5cb8983e5b11d18964f3a29e",
-   "branch": "claude/project-thread-e5cdx0-nk21",
-   "updatedAt": "2026-12-28T03:07:56Z",
-   "createdAt": "2026-12-28T03:07:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
    }
   },
   {
