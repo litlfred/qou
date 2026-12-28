@@ -1,4 +1,4 @@
-Let $q$ be a real number with $q > 0$, and let $[n]_q = \sum_{k=0}^{n-1} q^{\,n-1-2k}$ (the sum of Definition \ref{def:q-step} with the index reflected, $i = n-1-k$) be the :refterm[symmetric $q$-integer]{#symmetric-q-integer} of Definition \ref{def:q-step}, for $n \in \mathbb{N}$ (so $[0]_q = 0$). Exponents are integers.
+Let $q$ be a unit of an ordered commutative ring with $q > 0$, for example a positive real number, and let $[n]_q = \sum_{k=0}^{n-1} q^{\,n-1-2k}$ (the sum of Definition \ref{def:q-step} with the index reflected, $i = n-1-k$) be the :refterm[symmetric $q$-integer]{#symmetric-q-integer} of Definition \ref{def:q-step}, for $n \in \mathbb{N}$ (so $[0]_q = 0$). Exponents are integers.
 
 1. $n \le [n]_q$ for every $n \in \mathbb{N}$.
 2. If moreover $q \ge 1$, then $[n]_q \le n\, q^{\,n-1}$ for every $n \in \mathbb{N}$.

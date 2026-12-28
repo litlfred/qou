@@ -5,5 +5,5 @@ export default proof({
   of: "prop:reeb-lattice-symbol",
   title: "Proof: The symbol of the dilation lattice and the q-shell capacity",
   uses: ["prop:reeb-lattice-symbol"],
-  lean: { ref: "qou:QOU.FluidDynamics.ReebSpectralTransform.symbol_eq" },
+  lean: { ref: "qou:QOU.FluidDynamics.ValenceShellCapacity.reeb_lattice_symbol" },
 });

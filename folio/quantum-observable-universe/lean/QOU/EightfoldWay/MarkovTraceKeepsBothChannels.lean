@@ -117,4 +117,26 @@ theorem trSign_add_trSym {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (z : 
   rw [inverse_two hq h2]
   linear_combination ((Ring.inverse (q ^ 2 + 1))) * h1 + (1) * hA
 
+/-- **The Markov trace keeps both channels**, every item of `prop:markov-trace-keeps-both-channels`,
+over a commutative ring in which `q` and `q² + 1` are units. `trSign q z` and `trSym q z` are the values
+of the trace with `tr 1 = 1`, `tr σ = z` on `p₋` and `p₊`. -/
+theorem markov_trace_keeps_both_channels {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    (∀ z, trSign q z + trSym q z = 1) ∧
+    (∀ z, (trSign q z = 0 ↔ z = q) ∧ (trSym q z = 0 ↔ z = -Ring.inverse q)) ∧
+    trSign q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) = q ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 2) ∧
+    trSym q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) =
+      (q ^ 4 + q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2) ∧
+    (q ^ 4 + q ^ 2 + 1 ≠ 0 → trSign q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ≠ 0 ∧
+      trSym q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ≠ 0) := by
+  have hs := zD_trace_sign hq h2
+  have hy := zD_trace_sym hq h2
+  have hi : IsUnit (Ring.inverse ((q ^ 2 + 1) ^ 2)) := (h2.pow 2).ringInverse
+  refine ⟨trSign_add_trSym hq h2, fun z => ⟨trace_sign_eq_zero_iff hq h2 z,
+    trace_sym_eq_zero_iff hq h2 z⟩, hs, hy, fun h4 => ⟨fun h => h4 ?_, fun h => h4 ?_⟩⟩
+  · have h0 : q ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 2) = 0 := hs.symm.trans h
+    have h1 : (1 : K) = 0 :=
+      ((hq.pow 2).mul hi).mul_left_cancel ((mul_one _).trans (h0.trans (mul_zero _).symm))
+    rw [← mul_one (q ^ 4 + q ^ 2 + 1), h1, mul_zero]
+  · exact hi.mul_right_cancel ((hy.symm.trans h).trans (zero_mul _).symm)
+
 end QOU.EightfoldWay.MarkovTraceKeepsBothChannels
