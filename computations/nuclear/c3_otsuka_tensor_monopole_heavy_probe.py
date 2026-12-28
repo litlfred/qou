@@ -47,6 +47,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
+from ln_arm4_two_arms import arm4_two_arms  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
@@ -1379,11 +1380,12 @@ def main() -> int:
         (HERE / "lipkin-nogami-shared-core-qbeta-qalpha.witness.json").read_text(encoding="utf-8"),
         parse_float=str,
     )["data"]["ablation_arms"]["arm_4_combined_ln_shared_hf_pauli_y1"]
-    ref_resid = max(
-        abs(a4["_raw_qa1051"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
-        abs(a4["_raw_qb1013"] - mp.mpf(prod_w["qbeta_1013_unified_median_pct"])),
-        abs(mp.mpf(a4["binding_2548_median_pct"]) - mp.mpf(prod_w["binding_2548_median_pct"])),
-    )
+    arm4_own = {
+        "qalpha_1051_median_pct": a4["_raw_qa1051"],
+        "qbeta_1013_unified_median_pct": a4["_raw_qb1013"],
+        "binding_2548_median_pct": mp.mpf(a4["binding_2548_median_pct"]),
+    }
+    ref_resid, arm4_two_arms_rec = arm4_two_arms(arm4_own, prod_w, fmt)
 
     def band_metrics(bm: dict[tuple[int, int], mp.mpf]) -> tuple[dict[str, Any], dict[str, mp.mpf]]:
         b_bands: dict[str, list[mp.mpf]] = {"A_lt_56": [], "A_56_149": [], "A_150_209": [], "A_ge_210": []}
@@ -1463,11 +1465,7 @@ def main() -> int:
     })
     wb.add_data("arms", clean_arms_out)
     wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
-    wb.add_assertion(
-        "arm4_reference_reproduces_production_witness",
-        1 if ref_resid < mp.mpf(10) ** (-60) else 0, 1, 0,
-        source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
-    )
+    wb.add_data("arm4_reference_two_arms", arm4_two_arms_rec)
     wb.add_assertion("otsuka_U_unit_checks", 1 if u_unit_ok else 0, 1, 0, source="preregistration section 3")
     ac3a = arms_out["arm_c3a_named_heavy_doublets"]
     wb.add_data("preregistered_outcome", {

@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-selberg-zeta-formal"
   ],
+  "leanRef": "qou:QOU.BringSelbergZetaFormal.bring_selberg_zeta_formal",
   "text": "bring-selberg-zeta-formal-proof.md",
   "provenance": "authored"
 }

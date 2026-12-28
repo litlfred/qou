@@ -208,7 +208,7 @@ its prefix and points here.
 | `conj:q-beta-radius-of-convergence-gate` | gate built on the fitted `c_3`, moved to the bin | `5e77d774212` (PR 20431) | `git show 5e77d774212^:<path>` |
 | `prop:q-beta-q-eq-one-shadow-gate` | same | `5e77d774212` (PR 20431) | same |
 | `rem:q-beta-direction-sanity-gate` | same | `5e77d774212` (PR 20431) | same |
-| `conj:qdifference-kernel-prolongation-symbol` | refuted by `prop:binding-terms-not-prolonged-periods` and moved to the bin on owner card 2026-12-27 ("Replace it, merge when checks pass"); five producer docstrings re-pointed here the same day | `12a3938530` (PR 20769) | fsh-guts `retired-blocks/qdifference-kernel-prolongation-symbol` |
+| `conj:qdifference-kernel-prolongation-symbol` | retired after `prop:binding-terms-not-prolonged-periods` proved the binding terms satisfy no constant-coefficient recurrence; the class had no instance. Five docstrings reworded 2026-12-27 (bean `qou-rlqb`) | `12a3938530` (PR 20769) | fsh-guts `retired-blocks/qdifference-kernel-prolongation-symbol`, or `git show 12a3938530^:<path>` |
 | `prop:geom-universality` (block `conj:geom-universality`) | retired with the other Geom(K) conjectures on owner card 2026-12-27 ("Replace it, merge when checks pass"): the mass is the braid trace with no geometric factor (`prop:braid-trace-never-zero`); three producer docstrings and one Lean comment re-pointed here the same day | `60348f5693` (PR 20903) | fsh-guts `retired-blocks/geom-invariant` |
 | `conj:y-to-yukawa-eigenvalue` | never a block; the name appears only in the docstrings of `QOU/StandardModel/F11PremiseAYukawaAndElectronScaleBridge.lean`, which carries the premise as an explicit hypothesis | — | read the Lean file |
 

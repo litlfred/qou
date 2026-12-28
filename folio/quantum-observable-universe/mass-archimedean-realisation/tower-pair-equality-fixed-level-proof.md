@@ -19,7 +19,7 @@ generator $\sigma_j$ does not occur in $\sigma_i$, so the Markov property
 peels it off as a factor $z$, and $\mathrm{tr}_M(\sigma_i) = z$ supplies the
 other. This holds whether or not $i$ and $j$ are adjacent, so every pair in
 $\mathcal{P}_n$ carries the same weight. Hypothesis (I) says that the rest
-of the pair term is $\Phi_q(|\hat V_i^{(n)} \hat V_j^{(n)}|)$; the proof
+of the pair term is $-\mathrm{Li}_2^q(-|\hat V_i^{(n)} \hat V_j^{(n)}|)$; the proof
 uses this as given and does not derive it.
 
 *Each unordered pair once.* By
@@ -34,8 +34,8 @@ from (I) and adding gives
 $$
   \mathrm{pairs}_n
   \;=\;
-  z^2 \sum_{(i, j) \in \mathcal{P}_n}
-    \Phi_q\!\bigl(\bigl|\hat V_i^{(n)} \hat V_j^{(n)}\bigr|\bigr).
+  -z^2 \sum_{(i, j) \in \mathcal{P}_n}
+    \mathrm{Li}_2^q\!\bigl(-\bigl|\hat V_i^{(n)} \hat V_j^{(n)}\bigr|\bigr).
 $$
 
 Each step is an equality: the decomposition of the trace, the Markov

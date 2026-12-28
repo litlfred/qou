@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T18:30:10.881272+00:00",
-  "commitSha": "3c937c8b93c0db9ad48c43ef8c050fd1f1fccadc",
+  "computedAt": "2026-12-28T01:53:39.834264+00:00",
+  "commitSha": "25116fa9c8a1bcaff3880da8c9939e994c740a29",
   "assertions": [
     {
       "name": "no_declared_producer_reaches_a_contradicting_pin_literal",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2290,
+  "durationMs": 3068,
   "computation": "q0-hardcoded-pin-audit",
   "scriptFile": "q0_hardcoded_pin_audit.py",
-  "scriptHash": "1fc1f052aa54",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "b21526d95b14",
+  "scriptCommitSha": "af99f7885d6771de71c1f0c2f6a62997de24d9f8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -29,7 +29,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -47,28 +47,34 @@
   "description": "Producers hardcoding a q₀ pin literal, split three ways: CONTRADICTS (declared anchor disagrees with a literal the producer actually reaches — the only defect class), UNDECLARED (no manifest entry, so Q0_ANCHOR_MISSING; migration scope qou-1c4y), and PROSE_ONLY (literal appears only in a comment/docstring — frequently a note recording a FIX, which a raw grep misreads as a finding).",
   "data": {
     "counts": {
-      "files_mentioning_literal": 434,
+      "files_mentioning_literal": 435,
       "prose_only": 194,
-      "undeclared": 160,
-      "consistent_or_unreached": 80,
+      "audit_self": 14,
+      "undeclared": 148,
+      "consistent_or_unreached": 79,
       "contradicts": 0
     },
     "contradicts": [],
-    "undeclared": [
-      "computations/alpha/alpha_em_pslq_uniqueness.py",
-      "computations/alpha_em_germ_viability_probe.py",
-      "computations/alpha_em_rt_phase3b_exact_vertex_moments.py",
+    "audit_self": [
       "computations/audits/he4_witness_convention_attribution_probe.py",
       "computations/audits/inherited_q0_pin_audit.py",
+      "computations/audits/muon_pin_A_residual_surface_audit.py",
+      "computations/audits/muon_pin_migration_stage1_inventory.py",
       "computations/audits/muon_pin_witness_census.py",
       "computations/audits/overlong_float_literal_audit.py",
       "computations/audits/producer_baked_pin_audit.py",
+      "computations/audits/q0_consistency_audit.py",
       "computations/audits/q0_cross_layer_fallback_scan.py",
       "computations/audits/q0_hardcoded_pin_audit.py",
       "computations/audits/qbeta_multiblock_order_audit.py",
       "computations/audits/retired_pin_live_code_audit.py",
       "computations/audits/short_decimal_padding_audit.py",
-      "computations/audits/wedderburn_beta3_vs_hA2_discrimination.py",
+      "computations/audits/wedderburn_beta3_vs_hA2_discrimination.py"
+    ],
+    "undeclared": [
+      "computations/alpha/alpha_em_pslq_uniqueness.py",
+      "computations/alpha_em_germ_viability_probe.py",
+      "computations/alpha_em_rt_phase3b_exact_vertex_moments.py",
       "computations/bar_pairing_binding_observable.py",
       "computations/eightfold_way/gmo_middle_orders_root_sl2_probe.py",
       "computations/flavour_strange_strand/murphy_octet_probe.py",
@@ -137,7 +143,6 @@
       "computations/probes/hydrogen_spectral_algebra/hydrogen_qed_baseline_probe.py",
       "computations/probes/hydrogen_spectral_algebra/hydrogen_spectral_algebra_probe.py",
       "computations/probes/large_a_trace_structure_probe.py",
-      "computations/probes/lepton_charge_channel/lepton_charge_channel_two_vertex_probe.py",
       "computations/probes/light_nuclei_a2_a3/deuteron_closed_form_probe.py",
       "computations/probes/magnetic_moment_definition/rank_projected_moment_probe.py",
       "computations/probes/mass_error_decomposition/mass_error_decomposition_probe.py",

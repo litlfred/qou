@@ -27,7 +27,7 @@
     "symmetric-braiding",
     "closed-chains"
   ],
-  "leanRef": "qou:QOU.Chronology.not_closedChainAt_tick",
+  "leanRef": "qou:QOU.Chronology.crossing_application_chains",
   "sorryFree": true,
   "text": "crossing-application-chains.md",
   "provenance": "authored"

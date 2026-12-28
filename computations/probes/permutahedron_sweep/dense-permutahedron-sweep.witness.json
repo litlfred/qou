@@ -1,6 +1,7 @@
 {
     "schema": "qou-witness/v1",
     "computation": "dense-permutahedron-sweep",
+    "scriptFile": "crates/gs-basis/examples/dense_permutahedron_bench.rs",
     "engine": "rust gs-basis",
     "scriptFile": "crates/gs-basis/examples/dense_permutahedron_bench.rs",
     "commitSha": "1c94239a652c119441bdb8495963165f2f007d3b",
