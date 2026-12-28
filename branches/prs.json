@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T06:21:28Z",
- "generatedBy": "preview-index.yml run 52238511641",
+ "generatedAt": "2026-12-28T06:23:50Z",
+ "generatedBy": "preview-index.yml run 52238703468",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,21 +30,124 @@
  },
  "prs": [
   {
-   "number": 21207,
-   "title": "Gauge action and the pull: none at quadratic order, area law on A\u2084* at strong coupling",
+   "number": 21201,
+   "title": "Define time and interaction before transcription, and the recursive uncertainty Lean and note",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "0d91d3569a4fd27fe722fb2a446352781582c3fd",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2026-12-28T06:23:40Z",
+   "createdAt": "2026-12-28T05:21:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgH57bm24BRmzWjXhnoEY1K1"
+   }
+  },
+  {
+   "number": 21219,
+   "title": "Eight pages: one Lean theorem that states every item (q-heat equation, fibre functors, singlet criterion, tubes, strand count, Hecke at two, hypercharge sign, closure order)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c6e1c62a944d09be2e20819e7b604fdcf4abb8bc",
+   "branch": "claude/eight-pages-fibre-functors-tubes-g0novz",
+   "updatedAt": "2026-12-28T06:23:13Z",
+   "createdAt": "2026-12-28T05:54:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21212,
+   "title": "Seven pages: one Lean theorem that states every item (sorting energy, ribbon functional, bar-involution, shunt, Bring cohomology and Laplacian, Levi datum)",
+   "stage": "draft",
+   "labels": [],
+   "head": "093e4e0f3b8265db1d75a63f8c39fadc9b7d6107",
+   "branch": "claude/seven-pages-sorting-bring-g0novz",
+   "updatedAt": "2026-12-28T06:23:12Z",
+   "createdAt": "2026-12-28T05:42:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21181,
+   "title": "Five proof sketches replaced by proofs (Langlands, abelianisation, spectral Sobolev)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "8e0f3ebed8959a9e752db7c806d9443a0b653066",
-   "branch": "claude/project-thread-pi1a44",
-   "updatedAt": "2026-12-28T06:21:15Z",
-   "createdAt": "2026-12-28T05:33:52Z",
+   "head": "0a4221fa9dc54b613879318574ebdf18ca685116",
+   "branch": "claude/langlands-sketches",
+   "updatedAt": "2026-12-28T06:22:19Z",
+   "createdAt": "2026-12-28T04:34:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21218,
+   "title": "Settle the last ten proof sketches: five proved, five kept with a reason",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7d7dccd07c4f11c1d29567b5b198cf3f0d7680c8",
+   "branch": "claude/last-sketches",
+   "updatedAt": "2026-12-28T06:22:18Z",
+   "createdAt": "2026-12-28T05:53:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c7ef5734b8044cd76ffb517c200b312cdb9d3573",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T06:21:54Z",
+   "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgH4Wy2edUnMGRipu9N2f4Hi"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
+  },
+  {
+   "number": 21230,
+   "title": "owner-rulings: five helpers and a final-build merge pause for the Lean v4.35 port",
+   "stage": "ready",
+   "labels": [],
+   "head": "2eaa3cc7db6ec4e3503e20247c7f84d5d6bfebf5",
+   "branch": "claude/project-thread-v96dcp",
+   "updatedAt": "2026-12-28T06:21:53Z",
+   "createdAt": "2026-12-28T06:21:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU6Yy5JYPqETyfPbKQ78JJq"
+   }
+  },
+  {
+   "number": 21229,
+   "title": "Prove the unique Habiro expansion of the q-heat kernel (qou-8ex3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "b87480e931f7a36c5a3a5f240e01b339c375f5fd",
+   "branch": "claude/habiro-heat-kernel-expansion",
+   "updatedAt": "2026-12-28T06:21:50Z",
+   "createdAt": "2026-12-28T06:21:24Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21221,
@@ -59,21 +162,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c7ef5734b8044cd76ffb517c200b312cdb9d3573",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T06:21:05Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
   },
   {
@@ -130,37 +218,6 @@
    }
   },
   {
-   "number": 21201,
-   "title": "Define time and interaction before transcription, and the recursive uncertainty Lean and note",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "0d91d3569a4fd27fe722fb2a446352781582c3fd",
-   "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2026-12-28T06:17:13Z",
-   "createdAt": "2026-12-28T05:21:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgH57bm24BRmzWjXhnoEY1K1"
-   }
-  },
-  {
-   "number": 21181,
-   "title": "Five proof sketches replaced by proofs (Langlands, abelianisation, spectral Sobolev)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0a4221fa9dc54b613879318574ebdf18ca685116",
-   "branch": "claude/langlands-sketches",
-   "updatedAt": "2026-12-28T06:16:23Z",
-   "createdAt": "2026-12-28T04:34:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20776,
    "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
    "stage": "ready",
@@ -190,36 +247,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 21219,
-   "title": "Eight pages: one Lean theorem that states every item (q-heat equation, fibre functors, singlet criterion, tubes, strand count, Hecke at two, hypercharge sign, closure order)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c6e1c62a944d09be2e20819e7b604fdcf4abb8bc",
-   "branch": "claude/eight-pages-fibre-functors-tubes-g0novz",
-   "updatedAt": "2026-12-28T06:11:28Z",
-   "createdAt": "2026-12-28T05:54:11Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21212,
-   "title": "Seven pages: one Lean theorem that states every item (sorting energy, ribbon functional, bar-involution, shunt, Bring cohomology and Laplacian, Levi datum)",
-   "stage": "draft",
-   "labels": [],
-   "head": "093e4e0f3b8265db1d75a63f8c39fadc9b7d6107",
-   "branch": "claude/seven-pages-sorting-bring-g0novz",
-   "updatedAt": "2026-12-28T06:11:27Z",
-   "createdAt": "2026-12-28T05:42:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
@@ -287,33 +314,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21218,
-   "title": "Settle the last ten proof sketches: five proved, five kept with a reason",
-   "stage": "ready",
-   "labels": [],
-   "head": "7e06e4d3c5a04f22b659f13218a37b5290a17f83",
-   "branch": "claude/last-sketches",
-   "updatedAt": "2026-12-28T05:53:49Z",
-   "createdAt": "2026-12-28T05:53:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21216,
-   "title": "Prove one positivity bit marks the CKM coupling line (qou-juqp)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "4b6596cbde4bb8116a0a1d8520dd3375a80a8b09",
-   "branch": "claude/ckm-coupling-line-positivity",
-   "updatedAt": "2026-12-28T05:53:47Z",
-   "createdAt": "2026-12-28T05:53:25Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21191,
