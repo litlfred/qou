@@ -18,7 +18,7 @@ Pages: mass-theory/wedderburn-mass-formula, mass-endomorphism/universal-braid-br
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading (read 2026-12-28 at 1451c55af05b, two clauses open); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 05f794d870b8); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -37,3 +37,8 @@ compile here, and each uses only `propext`, `Classical.choice`, `Quot.sound`.
 
 Small, no signature waits on these: in `wedderburn-mass-formula`, "some difference" can be "for some m >= 0"; and (2,1) is
 called extremal for n = 3, while the extremal blocks are (n) and (1^n).
+
+Settled at 05f794d870b8, no open clause. I read the difference from 1451c55af05b in the texts. `Phi_1` now asks that every
+`tau_z(X_(i))` is nonzero; the Wedderburn proof says "two characters" and "`q` and `-q^(-1)` are roots", with the factorisation;
+the kernel proof says "for 0 < q < 1"; the small points are done. The Lean files of these three pages did not change, and the
+other changes are those of qou-elwp at aad44e933a4b, which this head contains.
