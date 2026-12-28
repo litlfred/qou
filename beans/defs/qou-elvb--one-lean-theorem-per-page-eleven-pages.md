@@ -2,7 +2,7 @@
 # qou-elvb
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: eleven pages (channel weights, live blocks, period weights, q-integer growth, Reeb symbol, Bring strands)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -16,7 +16,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Pages colour-
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.
-- [ ] Second reading (signed 2026-12-28 at 898a7c906a, on two clauses); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 898a7c906a, on two clauses); owner card; merged, PR #21154.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
