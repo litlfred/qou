@@ -370,7 +370,7 @@ theorem norm_smul_lin {p : C3} {l α : ℂ} (h : l * α = 1) {n n' : ℝ}
 theorem lin_self (g : SU 3) (p : C3) : dotProduct (lin g p) (star (lin g p)) = dotProduct p (star p) := by
   rw [star_lin, dot_lin]
 
-theorem lin'_self (p : C3) : dotProduct (lin' g p) (star (lin' g p)) = dotProduct p (star p) := by
+theorem lin'_self (g : SU 3) (p : C3) : dotProduct (lin' g p) (star (lin' g p)) = dotProduct p (star p) := by
   have h : lin' g p = star (lin g (star p)) := by rw [star_lin, star_star]
   rw [h, star_star, dotProduct_comm, lin_self, star_star, dotProduct_comm]
 
