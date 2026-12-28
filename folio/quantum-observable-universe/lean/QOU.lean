@@ -16994,3 +16994,7 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.PeakLe
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.PochLe
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.SaddleValue
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.Quad
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.AxisScale
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.CritDefs
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.ImagAxis
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.RealAxis
