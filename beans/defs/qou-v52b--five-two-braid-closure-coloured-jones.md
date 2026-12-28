@@ -4,7 +4,7 @@ title: 'Coloured Jones polynomials of the braid closure of 5_2, so that 5_2 is a
 status: in-progress
 type: task
 created_at: 2026-12-28T20:57:56Z
-updated_at: 2026-12-28T21:14:16Z
+updated_at: 2026-12-28T21:41:15Z
 parent: qou-rtxm
 ---
 
@@ -17,3 +17,5 @@ Plan (not checked in Lean). The state sum of the word is tr((K x K) hookE(R^-1) 
 Then add a constructor `fiveTwo` to `VolumeSum`. Session: https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-28: done in Lean on branch claude/five-two-closed-braid (666d3c2cd6, on top of PR 21415). rCheck_mul_rotL_pow (slide relation), normValue_word52, colouredJones_fiveTwo (every commutative ring, every unit), volume_conjecture_fiveTwoBraid, constructor fiveTwo of VolumeSum. New block thm:coloured-jones-five-two-braid. Waits for checks and the owner's card. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-28 21:40Z: owner chose to add it to PR 21415; pushed there (head 666d3c2cd6). Complete this bean when 21415 merges.
