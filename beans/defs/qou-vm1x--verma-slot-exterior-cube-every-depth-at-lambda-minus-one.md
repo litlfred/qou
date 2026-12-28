@@ -48,3 +48,8 @@ Next routes:
 - Next: test whether a Sears transformation (q-Racah version, Koekoek–Lesky–Swarttouw §14.2) carries k to (1 − n)/2 − k.
 - 2026-12-28 later: the recoupling matrix is a q-Racah ₄φ₃ in base q², with α = β = b^{−λ−1}, γ = b^{−n−1} and δ = b^{n−1−2λ}. This was checked exactly at n = 4 and 5.
 - Two Sears transformations prove the matrix reflection (i, j, λ) ↦ (n − i, n − j, n − 1 − λ). With orthogonality and Jacobi's identity this gives λ = −1, and every integer λ ≤ −1, at every depth, subject to two gaps: (a) a citation or proof of the q-6j identification, with its normalisations nonzero at t = q^n and t = q^{−1}; (b) the written orthogonality. See the audit on PR 20405.
+- 2026-12-28 22:5xZ: proof chain complete at λ = −1 for every depth (audit on PR 20405, head dc604e6a60).
+  - The Askey–Wilson relations for (Ω₁₂, Ω₂₃) are proved by an exact PBW computation in U_q(sl₂)^{⊗3}. They give tridiagonality, and a recurrence equal to the q-Racah recurrence as identities in q, t, q^{2j} and q^{2n}.
+  - Sears ×2 gives the reflection; Berenstein–Zwicknagl at λ = n then transfers to λ = −1.
+  - Remaining: an independent check of the computer-algebra step (second implementation or Lean); endpoint checks for the other integers λ ≤ −1.
+  - A math PR waits on Carl's card.
