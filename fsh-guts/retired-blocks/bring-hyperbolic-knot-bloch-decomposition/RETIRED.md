@@ -1,0 +1,15 @@
+# Retired to the Recycle Bin: retired-blocks/bring-hyperbolic-knot-bloch-decomposition
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-28 | `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.jsonld` | 1d0fc7453b5 | Would make 1/pi a period, contrary to the expectation of Kontsevich and Zagier 2001; no other result uses it | Remove it, merge when checks pass | kept |
+| 2026-12-28 | `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.lean` | 1d0fc7453b5 | Would make 1/pi a period, contrary to the expectation of Kontsevich and Zagier 2001; no other result uses it | Remove it, merge when checks pass | kept |
+| 2026-12-28 | `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.md` | 1d0fc7453b5 | Would make 1/pi a period, contrary to the expectation of Kontsevich and Zagier 2001; no other result uses it | Remove it, merge when checks pass | kept |
+| 2026-12-28 | `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts` | 1d0fc7453b5 | Would make 1/pi a period, contrary to the expectation of Kontsevich and Zagier 2001; no other result uses it | Remove it, merge when checks pass | kept |
+| 2026-12-28 | `folio/quantum-observable-universe/predicted-spectra/intro-archimedean-hartree-crystal.jsonld` | 1d0fc7453b5 | Would make 1/pi a period, contrary to the expectation of Kontsevich and Zagier 2001; no other result uses it | Remove it, merge when checks pass | kept |
+| 2026-12-28 | `folio/quantum-observable-universe/predicted-spectra/intro-archimedean-hartree-crystal.md` | 1d0fc7453b5 | Would make 1/pi a period, contrary to the expectation of Kontsevich and Zagier 2001; no other result uses it | Remove it, merge when checks pass | kept |
+| 2026-12-28 | `folio/quantum-observable-universe/predicted-spectra/intro-archimedean-hartree-crystal.ts` | 1d0fc7453b5 | Would make 1/pi a period, contrary to the expectation of Kontsevich and Zagier 2001; no other result uses it | Remove it, merge when checks pass | kept |
+| 2026-12-28 | `test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.attestations.json` | 1d0fc7453b5 | Would make 1/pi a period, contrary to the expectation of Kontsevich and Zagier 2001; no other result uses it | Remove it, merge when checks pass | kept |
+| 2026-12-28 | `test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/intro-archimedean-hartree-crystal.attestations.json` | 1d0fc7453b5 | Would make 1/pi a period, contrary to the expectation of Kontsevich and Zagier 2001; no other result uses it | Remove it, merge when checks pass | kept |
