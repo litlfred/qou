@@ -1379,6 +1379,13 @@ theorem not_isCycloProduct_of_witness (P : ℤ[X]) (d : ℕ) {p : ℕ} [Fact p.P
 
 /-! ## Part 3 — the cleared tails and their certificates -/
 
+/-- In this part `X` is the variable of `ℤ[X]`, and numeral coefficients and exponents are read as
+`ℤ[X]` and `ℕ` at once.  The terms are the same as without this rule; it spares Lean a pass over
+all pending numerals for each numeral, which makes the long explicit polynomials below slow. -/
+local macro_rules
+  | `(X ^ $n:num) => `(HPow.hPow (X : ℤ[X]) ($n : ℕ))
+  | `($c:num * X ^ $n:num) => `(HMul.hMul ($c : ℤ[X]) (HPow.hPow (X : ℤ[X]) ($n : ℕ)))
+
 set_option maxHeartbeats 4000000 in
 /-- The cleared tail `P_4 = q^2·D(4)` as an integer polynomial (degree 4). -/
 noncomputable def P4 : ℤ[X] :=

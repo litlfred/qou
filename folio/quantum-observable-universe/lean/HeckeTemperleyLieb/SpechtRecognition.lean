@@ -196,7 +196,7 @@ lemma act_kap_specht {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ)
     (x : SpechtSubmodule (k := R) μ) :
     act (spechtRepAt h) (kap (colFn h t)) x =
       coef R t (act (spechtRepAt h) (kap (colFn h t)) x) • poly R t := by
-  suffices H : ∃ a : R, act (spechtRepAt h) (kap (colFn h t)) x = a • poly R t by
+  suffices H : ∃ a : R, act (spechtRepAt (k := R) h) (kap (colFn h t)) x = a • poly R t by
     obtain ⟨a, ha⟩ := H
     rw [ha, map_smul, coef_poly, smul_eq_mul, mul_one]
   subst h
@@ -207,10 +207,10 @@ lemma act_kap_specht {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ)
   rw [act_kap, SpechtIrreducible.kapL_apply, Submodule.coe_sum]
   refine Finset.sum_subtype _ (fun π => ?_) (fun π : Perm (Fin (nOf μ)) =>
     (Perm.sign π : ℤ) • Mtab.rep μ π (x : Mtab (k := R) μ))
-  rw [Finset.mem_filter, ← inv_mem_iff (x := π), mem_colStab, funext_iff]
+  rw [Finset.mem_filter, ← inv_mem_iff (H := colStab t) (x := π), mem_colStab, funext_iff]
   simp only [Finset.mem_univ, true_and, arrow_smul_apply]
   refine forall_congr' fun i => ?_
-  show colPattern t (π i) = colPattern t i ↔ colPattern t ((π⁻¹).symm i) = _
+  change colPattern t (π i) = colPattern t i ↔ colPattern t (π i) = colPattern t i
   rfl
 
 lemma ord_dvd (f : Fin n → ℕ) : ord f ∣ n.factorial := by
@@ -294,21 +294,22 @@ commutative rings. -/
 theorem exists_scalar {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ) :
     ∃ c : ℤ, c ∣ (n.factorial : ℤ) ^ 2 ∧ ∀ (R : Type) [CommRing R]
       (x : SpechtSubmodule (k := R) μ),
-      act (spechtRepAt h) (zen (colFn h t)) x = (c : R) • x := by
+      act (spechtRepAt (k := R) h) (zen (colFn h t)) x = (c : R) • x := by
   obtain ⟨c, hc⟩ := exists_scalar_int h t
   have key : ∀ (R : Type) [CommRing R] (x : SpechtSubmodule (k := R) μ),
-      act (spechtRepAt h) (zen (colFn h t)) x = (c : R) • x := by
+      act (spechtRepAt (k := R) h) (zen (colFn h t)) x = (c : R) • x := by
     intro R _ x
-    have h0 : act (spechtRepAt h) (zen (colFn h t)) (poly R t) = (c : R) • poly R t := by
+    have h0 : act (spechtRepAt (k := R) h) (zen (colFn h t)) (poly R t) = (c : R) • poly R t := by
       refine Subtype.ext ?_
       rw [← mapRing_act h _ (poly ℤ t) (poly R t) (SpechtBaseChange.mapRing_polytabloid _ t), hc]
       show SpechtBaseChange.mapRing (Int.castRingHom R) (c • polytabloid (k := ℤ) t) =
         (c : R) • polytabloid (k := R) t
       rw [SpechtBaseChange.mapRing_smul, SpechtBaseChange.mapRing_polytabloid, eq_intCast]
-    refine LinearMap.congr_fun (specht_hom_ext h t (φ := act (spechtRepAt h) (zen (colFn h t)))
+    refine LinearMap.congr_fun (specht_hom_ext h t (φ := (act (spechtRepAt (k := R) h) (zen (colFn h t)) :
+      Module.End R (SpechtSubmodule (k := R) μ)))
       (ψ := (c : R) • LinearMap.id) fun g => ?_) x
     have := map_act (n := n) (ρ := spechtRepAt (k := R) h) (σ := spechtRepAt (k := R) h)
-      (act (spechtRepAt h) (zen (colFn h t))) (fun g v => by
+      (act (spechtRepAt (k := R) h) (zen (colFn h t))) (fun g v => by
         have e := congrArg (fun a => act (spechtRepAt (k := R) h) a v)
           (single_mul_zen (colFn h t) g 1)
         simp only [map_mul, Module.End.mul_apply, act_single, one_smul] at e
@@ -318,10 +319,10 @@ theorem exists_scalar {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ) :
   refine ⟨c, ?_, key⟩
   -- the trace over `ℚ`
   have htr := congrArg (LinearMap.trace ℚ (SpechtSubmodule (k := ℚ) μ))
-    (show act (spechtRepAt h) (zen (colFn h t)) = (c : ℚ) • LinearMap.id from
+    (show act (spechtRepAt (k := ℚ) h) (zen (colFn h t)) = (c : ℚ) • LinearMap.id from
       LinearMap.ext (key ℚ))
   have hkap : act (spechtRepAt (k := ℚ) h) (kap (colFn h t)) =
-      (coef ℚ t ∘ₗ act (spechtRepAt h) (kap (colFn h t))).smulRight (poly ℚ t) :=
+      (coef ℚ t ∘ₗ act (spechtRepAt (k := ℚ) h) (kap (colFn h t))).smulRight (poly ℚ t) :=
     LinearMap.ext (act_kap_specht h t)
   have hk : LinearMap.trace ℚ _ (act (spechtRepAt (k := ℚ) h) (kap (colFn h t))) =
       ord (colFn h t) := by
@@ -355,28 +356,28 @@ theorem eq_zero_of_act_specht (a : MonoidAlgebra ℤ (Perm (Fin n)))
     (h : ∀ (ν : YoungDiagram) (hν : nOf ν = n), act (spechtRepAt (k := ℚ) hν) a = 0) : a = 0 := by
   let ρ := Representation.leftRegular ℚ (Perm (Fin n))
   have hreg : ∀ b : MonoidAlgebra ℤ (Perm (Fin n)), ∀ g,
-      (act ρ b (Finsupp.single 1 1) : Perm (Fin n) →₀ ℚ) g = (b g : ℚ) := by
+      (act ρ b (MonoidAlgebra.single 1 1)).coeff g = (b.coeff g : ℚ) := by
     intro b g
     induction b using MonoidAlgebra.induction_linear with
     | zero => rw [map_zero]; simp
     | add b c hb hc =>
-      rw [map_add, LinearMap.add_apply, Finsupp.add_apply, hb, hc]
+      rw [map_add, LinearMap.add_apply, MonoidAlgebra.coeff_add, Finsupp.add_apply, hb, hc,
+        MonoidAlgebra.coeff_add, Finsupp.add_apply]
       exact (Int.cast_add _ _).symm
     | single x m =>
       rw [act_single]
-      show (m • Representation.ofMulAction ℚ (Perm (Fin n)) (Perm (Fin n)) x
-        (Finsupp.single 1 1)) g = _
-      rw [Representation.ofMulAction_single, smul_eq_mul, mul_one, Finsupp.smul_single,
-        zsmul_eq_mul, mul_one]
-      show _ = ((Finsupp.single x m : Perm (Fin n) →₀ ℤ) g : ℚ)
+      change (m • Representation.ofMulAction ℚ (Perm (Fin n)) (Perm (Fin n)) x
+        (MonoidAlgebra.single 1 1)).coeff g = _
+      rw [Representation.ofMulAction_single, smul_eq_mul, mul_one, MonoidAlgebra.smul_single,
+        zsmul_eq_mul, mul_one, MonoidAlgebra.coeff_single, MonoidAlgebra.coeff_single]
       rw [Finsupp.single_apply, Finsupp.single_apply]
       split_ifs <;> simp
   by_contra ha
-  have hne : act ρ a (Finsupp.single 1 1) ≠ 0 := by
+  have hne : act ρ a (MonoidAlgebra.single 1 1) ≠ 0 := by
     intro h0
-    refine ha (Finsupp.ext fun g => ?_)
+    refine ha (MonoidAlgebra.coeff_injective (Finsupp.ext fun g => ?_))
     have := hreg a g
-    rw [h0, Finsupp.zero_apply] at this
+    rw [h0, MonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
     exact Int.cast_eq_zero.1 this.symm
   obtain ⟨ν, hν, θ, hθ, hv⟩ := exists_specht_quotient ρ hne
   exact hv (by rw [map_act θ hθ, h ν hν, LinearMap.zero_apply])
@@ -513,7 +514,8 @@ theorem exists_hom_of_signVec (hR : IsUnit (n.factorial : R))
     refine Fintype.sum_equiv (Equiv.mulLeft g⁻¹) _ _ fun s => ?_
     rw [Equiv.coe_mulLeft, mul_inv_rev, inv_inv, ← Module.End.mul_apply, ← map_mul,
       ← Module.End.mul_apply (β g), ← map_mul, mul_inv_cancel_left]
-  let L : SpechtSubmodule (k := R) μ →ₗ[R] R := coef R t ∘ₗ act (spechtRepAt h) (kap f)
+  let L : SpechtSubmodule (k := R) μ →ₗ[R] R := coef R t ∘ₗ
+    (act (spechtRepAt (k := R) h) (kap f) : Module.End R (SpechtSubmodule (k := R) μ))
   have hL : ∀ x, act (spechtRepAt h) (kap f) x = L x • poly R t := act_kap_specht h t
   let ψ : SpechtSubmodule (k := R) μ →ₗ[R] V := avg (spechtRepAt h) ρ (L.smulRight v)
   have hψ : ∀ x, ψ x = ∑ g : Perm (Fin n), L (spechtRepAt h g⁻¹ x) • ρ g v := by

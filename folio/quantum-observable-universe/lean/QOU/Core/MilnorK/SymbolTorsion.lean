@@ -37,6 +37,16 @@ theorem torsion_of_rep {K L : Type*} [Field K] [CharZero K] [Field L] [Algebra K
   obtain ⟨N, hN, hNx⟩ := kernel_finite L _ e
   exact ⟨2 * N, by omega, by rw [mul_nsmul]; exact hNx⟩
 
+/-- `torsion_of_rep` with "`L` is a field" given as a property of the ring `L` -/
+private theorem torsion_of_rep_isField {K L : Type*} [Field K] [CharZero K] [CommRing L] (hL : IsField L)
+    [Algebra K L] [Algebra.FiniteType K L] (ρ : β.group →* SL2 L) (g h : β.group) (hcomm : g * h = h * g)
+    (hg : (ρ g).c = 0) (hh : (ρ h).c = 0) (x y : K) (hx : algebraMap K L x = (ρ g).a)
+    (hy : algebraMap K L y = (ρ h).a) :
+    ∃ (hx0 : x ≠ 0) (hy0 : y ≠ 0), ∃ N : ℕ, 0 < N ∧ N • sym2 (Units.mk0 x hx0) (Units.mk0 y hy0) = 0 := by
+  letI : Field L := hL.toField
+  haveI : Module.Finite K L := finite_of_finite_type_of_isJacobsonRing K L
+  exact torsion_of_rep β ρ g h hcomm hg hh x y hx hy
+
 /-- a minimal prime over the kernel of an algebra map is the preimage of a prime of the target -/
 private theorem exists_prime_comap_of_ker {k S T : Type*} [CommRing k] [CommRing S] [CommRing T]
     [Algebra k S] [Algebra k T] (f : S →ₐ[k] T) (I P : Ideal S) (hI : ∀ x, x ∈ I ↔ f x = 0)
@@ -105,14 +115,12 @@ theorem symbol_torsion_alg (hcomm : PresentedGroup.mk β.rels lw * PresentedGrou
     rw [localizationAlgebraMap_def]
     exact RingHom.finiteType_localizationPreserves (algebraMap A D) (nonZeroDivisors A) K Loc hAD
   obtain ⟨Mx, hMx⟩ := Ideal.exists_maximal Loc
-  letI : Field (Loc ⧸ Mx) := Ideal.Quotient.field Mx
-  letI : Algebra K (Loc ⧸ Mx) := ((Ideal.Quotient.mk Mx).comp (algebraMap K Loc)).toAlgebra
-  haveI : Algebra.FiniteType K (Loc ⧸ Mx) := (RingHom.FiniteType.of_surjective _ Ideal.Quotient.mk_surjective).comp hKL
-  haveI : Module.Finite K (Loc ⧸ Mx) := finite_of_finite_type_of_isJacobsonRing K (Loc ⧸ Mx)
+  have hfld : IsField (Loc ⧸ Mx) := (Ideal.Quotient.maximal_ideal_iff_isField_quotient Mx).1 hMx
+  letI algL : Algebra K (Loc ⧸ Mx) := Ideal.Quotient.algebra K
+  haveI finL : Algebra.FiniteType K (Loc ⧸ Mx) := (RingHom.FiniteType.of_surjective _ Ideal.Quotient.mk_surjective).comp hKL
   haveI : CharZero K := charZero_of_injective_ringHom (R := 𝕜)
     (f := (algebraMap A K).comp (algebraMap 𝕜 A)) (RingHom.injective _)
-  let L := Loc ⧸ Mx
-  let ψ : R →+* L := (Ideal.Quotient.mk Mx).comp ((algebraMap D Loc).comp (Ideal.Quotient.mk Q))
+  let ψ : R →+* (Loc ⧸ Mx) := (Ideal.Quotient.mk Mx).comp ((algebraMap D Loc).comp (Ideal.Quotient.mk Q))
   let g := PresentedGroup.mk β.rels lw
   let h := PresentedGroup.mk β.rels mw
   have hm : ∀ x ∈ ({(U 𝕜 lw).c, (U 𝕜 mw).c} : Set (B0 𝕜 (n := n))),
@@ -120,18 +128,21 @@ theorem symbol_torsion_alg (hcomm : PresentedGroup.mk β.rels lw * PresentedGrou
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span (Or.inr hx))
   have hg : ψ (ρU 𝕜 β lw mw g).c = 0 := by rw [ρU_mk, SL2.map_c, hm _ (Or.inl rfl), map_zero]
   have hh : ψ (ρU 𝕜 β lw mw h).c = 0 := by rw [ρU_mk, SL2.map_c, hm _ (Or.inr rfl), map_zero]
-  -- the square `A → K → L` equals `A → D → L`
-  have sq : ∀ a : A, algebraMap K L (algebraMap A K a) = Ideal.Quotient.mk Mx (algebraMap D Loc (φ a)) := by
+  let aL : K →+* Loc ⧸ Mx := (Ideal.Quotient.mk Mx).comp (algebraMap K Loc)
+  -- the square `A → K → (Loc ⧸ Mx)` equals `A → D → (Loc ⧸ Mx)`
+  have sq : ∀ a : A, aL (algebraMap A K a) = Ideal.Quotient.mk Mx (algebraMap D Loc (φ a)) := by
     intro a
     change Ideal.Quotient.mk Mx (algebraMap K Loc (algebraMap A K a)) = _
     rw [localizationAlgebraMap_def, IsLocalization.map_eq]; rfl
-  have ev : ∀ i : Fin 2, algebraMap K L (algebraMap A K (Ideal.Quotient.mk P (X i))) =
+  have ev : ∀ i : Fin 2, aL (algebraMap A K (Ideal.Quotient.mk P (X i))) =
       ψ (![(ρU 𝕜 β lw mw g).a, (ρU 𝕜 β lw mw h).a] i) := by
     intro i
     rw [sq]
     change Ideal.Quotient.mk Mx (algebraMap D Loc (Ideal.Quotient.mk Q (eig 𝕜 β lw mw (X i)))) = _
     rw [eig, aeval_X]; rfl
-  obtain ⟨h0, h1, N, hN, hNx⟩ := @torsion_of_rep n β K L _ _ (Ideal.Quotient.field Mx) _ _
-    ((@SL2.map R _ L (Ideal.Quotient.field Mx).toCommRing ψ).comp (ρU 𝕜 β lw mw)) g h hcomm hg hh _ _ (ev 0) (ev 1)
+  let ρ' : β.group →* SL2 (Loc ⧸ Mx) :=
+    (@SL2.map (RU 𝕜 β lw mw) _ (Loc ⧸ Mx) _ ψ).comp (ρU 𝕜 β lw mw)
+  obtain ⟨h0, h1, N, hN, hNx⟩ := @torsion_of_rep_isField n β K (Loc ⧸ Mx) _ _ _ hfld algL finL
+    ρ' g h hcomm hg hh _ _ (ev 0) (ev 1)
   exact ⟨_, _, rfl, rfl, N, hN, hNx⟩
 end QOU.Core.MilnorK
