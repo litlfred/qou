@@ -128,4 +128,11 @@ theorem colouredJones_fiveTwo (d : ℕ) (r : Rˣ) :
   congr 1
   rw [← inv_pow, Units.val_pow_eq_pow_val, ← pow_mul]
 
+/-- **The closed braid `σ₁³σ₂σ₁⁻¹σ₂` has the coloured Jones polynomials of the mirror image of the diagram `twistKnot 2` of `5₂`.** The state sum of the
+diagram is `[N] J_N(q²)`, and the coloured Jones polynomial of the braid is `J_N(r⁻⁴)`, over every commutative ring and at every unit `r`. -/
+theorem fiveTwo_braid_diagram :
+    (∀ m : ℕ, cj (twistKnot 2) m = qintOf (T 1) (T (-1)) (m + 1) * coloredJones52 ((T 1 : ℤ[T;T⁻¹]) ^ 2) (m + 1)) ∧
+    ∀ {R : Type*} [CommRing R] (d : ℕ) (r : Rˣ), colouredJones (d + 1) r ⟨2, fiveTwoBraid⟩ = coloredJones52 (((r⁻¹ : Rˣ) : R) ^ 4) (d + 1) :=
+  ⟨cj_fiveTwo, fun d r => colouredJones_fiveTwo d r⟩
+
 end QOU.Mass.QuantumSl2.FigureEightClosure
