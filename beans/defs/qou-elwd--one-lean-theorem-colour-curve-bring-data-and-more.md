@@ -18,4 +18,6 @@ Pages: color-elliptic (both elliptic curves for every parameter, not values at t
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.
+Issue: https://github.com/litlfred/qou/issues/21263. Head 3b80f336e7 (147 pages), all gates passed 2026-12-28.
+
 - [ ] Second reading; owner card; merged.
