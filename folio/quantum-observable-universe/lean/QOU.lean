@@ -3450,7 +3450,6 @@ import QOU.Core.Cech.Contraction
 import QOU.Core.Cech.DominantCover
 import QOU.Core.Cech.EdgeSubdivComplex
 import QOU.Core.Cech.EdgeSubdivMaps
-import QOU.Core.Cech.Genus4DegreeLinear
 import QOU.Core.Cech.Genus4GaussBonnet
 import QOU.Core.Cech.Genus4TriSurface
 import QOU.Core.Cech.OpenCocycleAlgebra
