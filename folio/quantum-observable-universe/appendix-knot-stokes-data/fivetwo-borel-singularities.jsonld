@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-fivetwo-stokes-connection",
     "papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular",
-    "papers/quantum-observable-universe/blocks/thm-figure-eight-borel-all-singularities"
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-borel-all-singularities",
+    "papers/quantum-observable-universe/blocks/prop-five-two-volume-constant"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-fivetwo-borel-singularities"

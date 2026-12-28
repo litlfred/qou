@@ -839,6 +839,7 @@ import HeckeTemperleyLieb.DiagramFixedSubgroup
 import HeckeTemperleyLieb.DiagramFold
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.DominoPatternCount
+import HeckeTemperleyLieb.ExchangeStatisticsAtOne
 import HeckeTemperleyLieb.ExplicitCentralIdempotentHecke
 import HeckeTemperleyLieb.ExteriorSquareSpechtHooks
 import HeckeTemperleyLieb.Fig8ClassCount
@@ -11328,6 +11329,7 @@ import QOU.Transcendental.MassTheory.VolumeTriple.Irrational
 import QOU.Transcendental.MassTheory.VolumeTriple.LinIndep
 import QOU.Transcendental.MassTheory.VolumeTriple.Transcendental
 import QOU.Transcendental.MassTheory.VolumeTriple.VolFiveTwoBlochEq
+import QOU.Transcendental.MassTheory.VolumeTriple.VolFiveTwoBlochEqVol
 import QOU.Transcendental.MassTheory.WStdSuperExponentialReal
 import QOU.Transcendental.MassTheory.WindingSectorsFigureEight
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
@@ -17845,4 +17847,5 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.LeadLimit
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdAxis
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdLead
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdSecond
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.VolumeExpo
 import QOU.Transcendental.QCalculus.FiveTwoResurgence
