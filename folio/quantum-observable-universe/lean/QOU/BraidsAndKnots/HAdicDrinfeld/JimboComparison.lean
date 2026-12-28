@@ -3,6 +3,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.LieCasimir
 import QOU.BraidsAndKnots.AssociatorLaws.StrandHecke
 import QOU.BraidsAndKnots.HAdicDrinfeld.BraidCharacters
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The braids of the h-adic Drinfeld category are given by Jimbo's R-matrix
 
@@ -209,7 +212,7 @@ theorem coord_cross : ∀ (n : ℕ) (i : Fin n) (x : strandV X (n + 1)),
 noncomputable def coordEnd (n : ℕ) :
     End (strandPow (C := Plain D U) X n) →ₐ[k] Module.End k (TensorSpace k d n) :=
   ((coordEquiv b n).conjAlgEquiv k).toAlgHom.comp
-    { toFun := fun φ => (Hom.f φ : strandV X n →ₗ[k] strandV X n)
+    { toFun := fun φ => (Hom.f φ.asHom : strandV X n →ₗ[k] strandV X n)
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
@@ -217,10 +220,10 @@ noncomputable def coordEnd (n : ℕ) :
       commutes' := fun _ => rfl }
 
 theorem coordEnd_apply (n : ℕ) (φ : End (strandPow (C := Plain D U) X n)) (f : TensorSpace k d n) :
-    coordEnd b n φ f = coordEquiv b n (Hom.f φ ((coordEquiv b n).symm f)) := rfl
+    coordEnd b n φ f = coordEquiv b n (Hom.f φ.asHom ((coordEquiv b n).symm f)) := rfl
 
 theorem coordEnd_cross (n : ℕ) (i : Fin n) :
-    coordEnd b (n + 1) (cross (C := Plain D U) X n i).hom = jimboAdj k 1 d (n + 1) i := by
+    coordEnd b (n + 1) (End.of (cross (C := Plain D U) X n i).hom) = jimboAdj k 1 d (n + 1) i := by
   refine LinearMap.ext fun f => ?_
   rw [coordEnd_apply]
   exact (coord_cross b n i _).trans (by rw [LinearEquiv.apply_symm_apply])
@@ -253,7 +256,8 @@ theorem exists_conj_jimbo {l m : k}
     (ht : pairAction X X D.t = l • (TensorProduct.comm k X.V X.V).toLinearMap + m • 1) (n : ℕ) :
     ∃ U : (Module.End k (TensorSpace k d (n + 1)))ˣ,
       (U : Module.End k (TensorSpace k d (n + 1))) - 1 ∈ multiples _ P.c ∧ ∀ i : Fin n,
-        (eval (-(P.c * m)) 0 P.E • coordEnd b (n + 1) (deformedCross (deformation P) X n i).hom) * U =
+        (eval (-(P.c * m)) 0 P.E • coordEnd b (n + 1)
+          (End.of (deformedCross (deformation P) X n i).hom)) * U =
           U * jimboAdj k (qUnit P l) d (n + 1) i := by
   refine QOU.KZ.AssociatorLaws.exists_conj_drinfeld P.hE P.assoc (infBraiding P.U) P.hc (X := X)
     (l := l) (m := m) ?_ (coordEnd b (n + 1)) (isBraidFamily_jimboAdj d n (qUnit P l))
@@ -309,10 +313,10 @@ noncomputable def drinfeldBraid (n : ℕ) :
 set_option smartUnfolding false in
 theorem drinfeldBraid_σ (n : ℕ) (i : Fin n) : ((drinfeldBraid P b n (σ i) : _ˣ) :
     Module.End k (TensorSpace k d (n + 1))) =
-      coordEnd b (n + 1) (deformedCross (deformation P) X n i).hom := by
+      coordEnd b (n + 1) (End.of (deformedCross (deformation P) X n i).hom) := by
   have h := braidAut_σ (C := QOU.KZ.AssociatorLaws.Deformed (deformation P)) X i
   exact congrArg (fun a : Aut (strandPow (C := QOU.KZ.AssociatorLaws.Deformed (deformation P)) X
-    (n + 1)) => coordEnd b (n + 1) a.hom) h
+    (n + 1)) => coordEnd b (n + 1) (End.of a.asIso.hom)) h
 
 /-- **The Drinfeld–Kohno comparison for the braid group.** One invertible map `U ≡ 1` modulo `c`
 carries the braid group action of the Drinfeld category on `X^{⊗(n+1)}`, rescaled by
@@ -350,6 +354,8 @@ end BraidGroup
 /-! ## 5. The general linear Lie algebra -/
 
 section GeneralLinear
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 variable {k V : Type u} [CommRing k] [Algebra ℚ k] [AddCommGroup V] [Module k V] [Module.Free k V]
   [Module.Finite k V] [Algebra ℚ (UniversalEnvelopingAlgebra k (Module.End k V))]
