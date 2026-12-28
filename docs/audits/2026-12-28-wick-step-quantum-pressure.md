@@ -233,3 +233,27 @@ condition on the 2-connection. Not formalised: the smooth integral, the subdivis
 additivity of the balloon value under subdividing a tetrahedron (Yekutieli §8), which is what
 gives part (2) content beyond one cell. That additivity is also the natural place for the 2–3
 Pachner move of §8.3.
+
+### 10.1 Additivity under splitting an edge, and the photon as the loop
+
+`balloon_split` (Lean, no `sorry`): split edge 23 of a tetrahedron at a new vertex. The balloon value
+of the whole (outer faces 023 and 123 taken as products of the halves) equals the product of the
+two pieces' values. The internal face cancels because each value is central. `split_face_flat`: the
+composite outer face is fake-flat. Iterating gives additivity over any subdivision built from edge
+splits (k levels of triangles). Not covered: the 2–3 and 1–4 Pachner moves.
+
+Owner, 2026-12-28: level 0 is a pentagon with 5×4 facets; the centre 5 facets carry the initial data
+φ₀, φ₁ of the photon; φ₀₁ sits on the tetrahedron and drives the 3D iteration through Yekutieli; the
+photon is the boundary loop whose holonomy is the observed mass (other observables use their own
+sector loops).
+
+Derived (exact, `computations/probes/photon_flip_leftover/check.py`, 2-dim irrep of H₃(q)): the
+photon γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ commutes with σ₀ iff φ₁ = φ₀₁ = 0, and with σ₁ iff
+φ₀ = φ₀₁ = 0. So with γ as the loop B and a spoke generator as h₀, the flipped-fan leftover
+[h₀, B] (`fan_leftover_eq_one_iff`) vanishes only when φ₀₁ = 0: the φ₀₁ term is always a source of
+leftover, whichever spoke is used. Not yet in Lean.
+
+Choices, not derived: that the 20 level-0 facets are read as the photon's initial data with the
+centre 5 for φ₀, φ₁; that φ₀₁ is the face datum h of the tetrahedron; that the photon is the loop B
+for mass. The Lean results hold for any crossed module and any face data, so they do not select
+these readings.

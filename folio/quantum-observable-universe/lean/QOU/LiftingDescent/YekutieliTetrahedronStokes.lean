@@ -23,13 +23,14 @@ four faces outward. The **balloon value** is the ordered product of the four fac
 * `shared_face_cancels` — when two balloons are glued along a face, that face enters once in each
   orientation and cancels, up to the Peiffer twist by its own boundary: the 3-dimensional form of
   the orientation flip of `RibbonFlipStokes.fan_stokes`.
+* `balloon_split` — the balloon value is additive when an edge is split: the whole equals the
+  product of the two pieces, the internal face cancelling (`split_face_flat`: the composite outer
+  face is fake-flat). Iterated, this is additivity over any subdivision by edge splits.
 * `balloon_ne_one_example` — the balloon value need not be `1`: the flip does not make the
   3-curvature vanish. `γ = 0` is a condition on the 2-connection, not a consequence of gluing.
 
-What this does NOT contain: the smooth multiplicative integral, the limit over subdivisions, or
-additivity of the balloon value under subdividing a tetrahedron (Yekutieli §8). On one cell the
-discrete `∫γ` is the balloon value by definition, so part (2) has content only through that
-additivity, which is not formalised here.
+What this does NOT contain: the smooth multiplicative integral and the limit over subdivisions
+(Yekutieli §§2–8), nor subdivisions that are not edge splits (the 2–3 and 1–4 Pachner moves).
 
 -- Ref: [yekutieli2015] https://arxiv.org/abs/1007.1250 — Thm 0.6.1, Thm 8.6.6, eq. (0.4.1).
 -- Ref: [leitner2026] docs/audits/2026-12-28-wick-step-quantum-pressure.md §10
@@ -81,6 +82,33 @@ theorem balloon_central (T : FlatTet C) : balloon T ∈ Subgroup.center H :=
 boundary of `h`, times the rest of the second. -/
 theorem shared_face_cancels (h X Y : H) : (h * X) * (h⁻¹ * Y) = C.Ψ (C.Φ h) X * Y := by
   rw [C.peiffer]; group
+
+/-! ## Additivity under splitting an edge
+
+Split edge `23` of `0123` at a new vertex `4`. The two pieces are `T₁ = (0,1,2,4)` and
+`T₂ = (0,1,4,3)`. They share edge `01` and the internal face `014`, which `T₁` carries as its face
+`041` and `T₂` as its face `014`, with opposite orientation. The outer faces `023` and `123` of the
+whole are the products of the two halves. -/
+
+/-- **The balloon value is additive under splitting an edge.** The ordered product of the four outer
+faces of the whole (with `023 = 024·043` and `123 = 124·143`) equals the product of the two pieces'
+balloon values. The internal face cancels because the pieces' balloon values are central. -/
+theorem balloon_split (T₁ T₂ : FlatTet C) (h01 : T₁.g01 = T₂.g01)
+    (hface : T₁.h031 = T₂.h012⁻¹) :
+    T₁.h012 * (T₁.h023 * T₂.h023) * T₂.h031 * (C.Ψ T₁.g01 (T₁.h123 * T₂.h123))⁻¹
+      = balloon T₁ * balloon T₂ := by
+  have hc := Subgroup.mem_center_iff.mp (balloon_central T₂) (C.Ψ T₁.g01 T₁.h123)⁻¹
+  have e : balloon T₁ * balloon T₂ =
+      T₁.h012 * T₁.h023 * T₁.h031 * (balloon T₂ * (C.Ψ T₁.g01 T₁.h123)⁻¹) := by
+    rw [← hc]; simp only [balloon]; group
+  rw [e, hface]
+  simp only [balloon, map_mul, h01]
+  group
+
+/-- The composite outer face `023 = 024·043` is fake-flat when the halves share edge `04`. -/
+theorem split_face_flat (T₁ T₂ : FlatTet C) (h04 : T₁.g03 = T₂.g02) :
+    C.Φ (T₁.h023 * T₂.h023) = T₁.g02 * (T₁.g23 * T₂.g23) * T₂.g03⁻¹ := by
+  rw [map_mul, T₁.flat023, T₂.flat023, h04]; group
 
 /-- The crossed module with trivial feedback and trivial twisting on an abelian group. -/
 def trivialCM : CrossedModule (Multiplicative ℤ) (Multiplicative ℤ) where
