@@ -159,14 +159,31 @@ same parameters but compared the wrong variable: the intrinsic depth-5 factor is
 s = t^{−2} that it produced, 65536s⁴ − 108800s³ − 4112s² − 425s + 1, which vanishes at both exceptional
 roots t ≈ 0.767 and t ≈ 20.857.
 
-**What remains for every depth.** Identity (1) is now the following statement about terminating,
-balanced ₄φ₃ series in base b. The series with upper parameters
-(b^{j−n}, b^{2λ−n−j+1}, b^{i−n}, b^{2λ−n−i+1}) and lower parameters (b^{λ−n+1}, b^{3λ−2n+2}, b^{−n}) equals,
-up to a factor depending on i alone times a factor depending on j alone, the series with upper parameters
-(b^{−j}, b^{j−1−2λ}, b^{−i}, b^{i−1−2λ}) and lower parameters (b^{−λ}, b^{n−1−3λ}, b^{−n}). Both series
-are balanced. The natural tools are Sears' transformation (Gasper–Rahman (2.10.4)) and reversing the
-order of a terminating sum. Composing them should give this identity, but I have not yet carried
-that out; it is the one step left.
+**Identity (1) follows from two Sears transformations.** Write S(i, j; λ) for the normalised entry
+N_{j,i} above. Apply Sears' transformation of a terminating balanced ₄φ₃ (Gasper–Rahman (2.10.4)) twice.
+1. Terminate at b^{−j}, take a = b^{j−1−2λ} and d = b^{−n}. The upper parameters become
+   (b^{−j}, b^{j−1−2λ}, b^{i−n}, b^{2λ−n−i+1}).
+2. Terminate at the new parameter b^{i−n}, with N = n − i (a nonnegative integer), a = b^{2λ−n−i+1} and
+   d = b^{−n}.
+
+The result is exactly the reflected series S(n − i, n − j; n − 1 − λ). The chain was found by searching
+over Sears and reversal moves (`integral_weights/sears_chain_search.py`); the parameter bookkeeping is
+exact linear algebra on the exponents. The prefactor of step 1 depends only on (j, λ, n) and that of
+step 2 only on (i, λ, n), so the two series agree up to rescaling rows and columns, which is (1). At
+λ = −1 every q-Pochhammer factor in both prefactors is nonzero: their exponents avoid 0 for
+0 ≤ i, j ≤ n.
+
+**Gaps that remain before this is a proof at every depth.**
+- (a) The identification of C with the q-Racah ₄φ₃ was checked exactly at n = 4 and 5, not proved. It
+  should be the known q-6j for Verma or positive-series modules (Groenevelt's q-section, or
+  Kirillov–Reshetikhin), and it needs a citation or a derivation. That citation must also give the
+  row and column normalisations explicitly, so that they can be seen to be nonzero at t = q^n and
+  t = q^{−1} for every n. Here they were checked only for n ≤ 8.
+- (b) The orthogonality C⁻¹ ≐ Cᵀ (fact 2) is standard 6j orthogonality, but it needs writing out with
+  the Shapovalov form.
+
+Granting (a) and (b): BZ at λ = n, the reflection, and Jacobi together give (V), and indeed Λ³ = 0 at
+every integer weight λ ≤ −1, at every depth.
 Tracked in bean `qou-vm1x`.
 
 ## Status
