@@ -4,12 +4,13 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.SumTiles
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgeElements
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.FiniteVertex
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.IdealPointOf
-import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexStabilizer
 
 /-!
-# The vertices, edges and faces of an ideal triangulation
+# The vertices, edges and faces of glued ideal simplices
 
-Archimedean step: T3 exists_vertexSystem
+The simplices can be flat or have any orientation. Only the stabilizers of the vertices must not be trivial.
+
+Archimedean step: T3 exists_vertexSystem_of_stabilizers
 -/
 
 set_option autoImplicit false
@@ -26,13 +27,15 @@ attribute [local instance] mobiusAction
 
 variable {n : ℕ} {G : Gluing n} {Γ : Subgroup SL2C}
 
-/-- **The vertices, edges and faces of an ideal triangulation.** Let the ideal vertices `U i a` of tetrahedra with the cross ratios `Z` be glued across the
-faces by elements of a group that acts freely with a fundamental domain. If the absolute values of the cross ratios multiply to `1` around the edges, then
-the vertices, edges and faces are developed with the group, and every orbit of vertices has a finite representative with a nontrivial stabilizer. -/
-theorem exists_vertexSystem (h : G.WellFormed) [Countable Γ] {D : Set (Fin 3 → ℝ)} (hD : IsFundamentalDomain Γ D hypVolume)
+/-- **The vertices, edges and faces of glued ideal simplices.** Let the ideal vertices `U i a` of simplices with the cross ratios `Z` be glued across the
+faces by elements of a group that acts freely with a fundamental domain, and let the stabilizers of the vertices be nontrivial. If the absolute values of
+the cross ratios multiply to `1` around the edges, then the vertices, edges and faces are developed with the group, and every orbit of vertices has a
+finite representative with a nontrivial stabilizer. The cross ratios can be any complex numbers. -/
+theorem exists_vertexSystem_of_stabilizers (h : G.WellFormed) [Countable Γ] {D : Set (Fin 3 → ℝ)} (hD : IsFundamentalDomain Γ D hypVolume)
     (hfree : ∀ γ : Γ, ∀ p ∈ upperHalfSpace, γ • p = p → γ = 1) {ψ : Γ →* SL2} (hψ : ∀ γ, toSL2C (ψ γ) = γ) {U : Fin n → Fin 4 → Fin 2 → ℂ}
     (h0 : ∀ i a b, a ≠ b → br (U i a) (U i b) ≠ 0) {γ : Fin n → Fin 4 → Γ} {e : Fin n → Fin 4 → Fin 4 → ℂ}
-    (hγ : ∀ i k a, a ≠ k → act (γ i k : SL2C) (U i a) = e i k a • U (G.partner i k).1 (G.perm i k a)) {Z : Fin n × Fin 3 → ℂ} (hZ : ∀ x, 0 < (Z x).im)
+    (hγ : ∀ i k a, a ≠ k → act (γ i k : SL2C) (U i a) = e i k a • U (G.partner i k).1 (G.perm i k a))
+    (hstab : ∀ i a, ∃ δ : Γ, δ ≠ 1 ∧ ∃ c : ℂ, act (δ : SL2C) (U i a) = c • U i a) {Z : Fin n × Fin 3 → ℂ}
     (hz : ∀ i, ∀ σ : Perm (Fin 4), Perm.sign σ = 1 → Z (edgeKey (edgeFlag (i, σ))) * (br (U i (σ 1)) (U i (σ 2)) * br (U i (σ 0)) (U i (σ 3))) =
       br (U i (σ 1)) (U i (σ 3)) * br (U i (σ 0)) (U i (σ 2)))
     (hs : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → edgeSum G (fun x => Real.log ‖Z x‖) φ = 0) :
@@ -49,9 +52,6 @@ theorem exists_vertexSystem (h : G.WellFormed) [Countable Γ] {D : Set (Fin 3 �
   have he : ∀ i k a, a ≠ k → e i k a ≠ 0 := fun i k a ha h1 => hact0 (γ i k) (hU i a) (by rw [hγ i k a ha, h1, zero_smul])
   have hψ' : ∀ (δ : Γ) {u : Fin 2 → ℂ}, u ≠ 0 → smulB (ψ δ) (idealOf u) = idealOf (act (δ : SL2C) u) := fun δ u hu => by rw [smulB_idealOf _ hu, hψ]
   have hne3 : ∀ k : Fin 4, ∃ a b c : Fin 4, a ≠ k ∧ b ≠ k ∧ c ≠ k ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c := by decide
-  -- the stabilizers
-  have hstab : ∀ i a, ∃ δ : Γ, δ ≠ 1 ∧ ∃ c : ℂ, act (δ : SL2C) (U i a) = c • U i a :=
-    exists_vertex_stabilizer h h0 hγ fun i σ hσ => ⟨_, hZ _, hz i σ hσ⟩
   have hfin : ∀ i a, ∃ g : Γ, act (g : SL2C) (U i a) 1 ≠ 0 := fun i a => by
     obtain ⟨b, c, -, hb, hc, -, hbc, -⟩ := hne3 a
     exact exists_moved_vertex hD hfree (h0 i a b hb.symm) (h0 i a c hc.symm) (h0 i b c hbc) (hstab i b) (hstab i c)
@@ -77,7 +77,10 @@ theorem exists_vertexSystem (h : G.WellFormed) [Countable Γ] {D : Set (Fin 3 �
   obtain ⟨g', g0', g1', g3'⟩ := exists_face_elements h hpair
   obtain ⟨g, g0, g2, g3⟩ := exists_edge_elements h hfree (X := U) h0 (γ := γ) (fun i k a ha => ⟨e i k a, fun j => congrFun (hγ i k a ha) j⟩) hs fun i σ hσ => by
     have ne : ∀ {a b : Fin 4}, a ≠ b → ‖br (U i (σ a)) (U i (σ b))‖ ≠ 0 := fun hab => norm_ne_zero_iff.2 (h0 i _ _ (σ.injective.ne hab))
-    have hZ0 : ‖Z (edgeKey (edgeFlag (i, σ)))‖ ≠ 0 := norm_ne_zero_iff.2 fun e => by have := hZ (edgeKey (edgeFlag (i, σ))); rw [e] at this; simp at this
+    have hZ0 : ‖Z (edgeKey (edgeFlag (i, σ)))‖ ≠ 0 := norm_ne_zero_iff.2 fun e => by
+      have := hz i σ hσ
+      rw [e, zero_mul] at this
+      exact mul_ne_zero (norm_ne_zero_iff.1 (ne (by decide : (1 : Fin 4) ≠ 3))) (norm_ne_zero_iff.1 (ne (by decide : (0 : Fin 4) ≠ 2))) this.symm
     have := congrArg (fun w => Real.log ‖w‖) (hz i σ hσ)
     simp only [norm_mul] at this
     rw [Real.log_mul hZ0 (mul_ne_zero (ne (by decide)) (ne (by decide))), Real.log_mul (ne (by decide)) (ne (by decide)),
