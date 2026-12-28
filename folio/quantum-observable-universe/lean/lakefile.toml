@@ -74,6 +74,15 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
 
+# General results that extend Mathlib, kept as a separate Lake package inside
+# the fork litlfred/mathlib4 (epic qou-tcvs). The old module paths here are
+# import shims. `lean`-direct needs scripts/lean-mathlib-contrib-direct.sh.
+[[require]]
+name = "mathlibContrib"
+git = "https://github.com/litlfred/mathlib4"
+rev = "dd271f97dc8fda6bd86dcf83a2c1f37d85e2576a"
+subDir = "MathlibContrib"
+
 # Cross-paper dependency: Gröbner–Shirshov basis engine
 # (provides HeckeGS types for crossing energy / categorical mass)
 [[require]]
