@@ -187,7 +187,7 @@ theorem drinfeld_eq_zero (p : ℕ) {x : FreeAlgebra k (Gen p)} (hx : jimboRep t 
     funext l
     have h2 := congrArg (fun y => TraceDual.tr (powBasis ℚ N (p + 2)) (brauerRep t N p (w' l) * y)) h1
     simpa only [Finset.mul_sum, map_sum, mul_smul_comm, map_smul, ← map_mul, hd, smul_eq_mul, mul_ite,
-      mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true, map_zero] using h2
+      mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true, map_zero, Pi.zero_apply] using h2
   -- a functional that detects the cups
   obtain ⟨i, l, hil⟩ := exists_coeff N
     (cups_ne_zero (n := p + j) t ht hN (by omega) (p + 1) (by omega))

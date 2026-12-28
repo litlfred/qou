@@ -46,8 +46,8 @@ theorem analyticAt_vecRep {N : ℕ} {q q' : ℂ → ℂ} {d : ℂ → Fin N → 
   have c0 (a : ℂ) : AnalyticAt ℂ (fun _ : ℂ => a) κ₀ := analyticAt_const
   induction x using FreeAlgebra.induction with
   | grade0 r => simpa only [AlgHom.commutes, AlgEquiv.commutes] using analyticAt_const
-  | add x y hx hy => simpa only [map_add] using hx.add hy
-  | mul x y hx hy => simpa only [map_mul] using hx.mul hy
+  | add x y hx hy => simp only [map_add]; exact hx.add hy
+  | mul x y hx hy => simp only [map_mul]; exact hx.mul hy
   | grade1 i =>
     rcases i with i | i
     · simp only [vecRep_t]

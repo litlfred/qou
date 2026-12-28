@@ -2,6 +2,9 @@ import QOU.MassTheory.BondCubicTL6
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The 2-defect `TL₆` module is the Hecke block `(4,2)`
 
