@@ -16067,7 +16067,11 @@ import QOU.Transcendental.LayeredGluing.WordBundle
 import QOU.Transcendental.LayeredGluing.WordClosedBraid
 import QOU.Transcendental.LayeredGluing.WordBraidAxis
 import QOU.Transcendental.LayeredGluing.EightEleven
-import QOU.Transcendental.LayeredGluing.WhiteheadOctahedron
+import QOU.Transcendental.LayeredGluing.Whitehead.Complement
+import QOU.Transcendental.LayeredGluing.Whitehead.Shape
+import QOU.Transcendental.LayeredGluing.Whitehead.Critical
+import QOU.Transcendental.LayeredGluing.Whitehead.Volume
+import QOU.Transcendental.LayeredGluing.Whitehead.Jones
 import QOU.Transcendental.LayeredGluing.FoldedComplement
 import QOU.Transcendental.LayeredGluing.FoldedLink
 import QOU.Transcendental.LayeredGluing.FoldedThick

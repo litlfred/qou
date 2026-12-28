@@ -77,13 +77,15 @@ abbrev Filled : Type := PresentedGroup filledRels
 theorem braid : (σ 0 : BraidGroup 2) * σ 1 * σ 0 = σ 1 * σ 0 * σ 1 := braid_rel
 
 /-- The images of the two generators. -/
-def img : Fin 2 → BraidGroup 2 := ![σ 1 * σ 0, (σ 1)⁻¹]
+def img : Fin 2 → BraidGroup 2
+  | 0 => σ 1 * σ 0
+  | 1 => (σ 1)⁻¹
 
 theorem img_mer : mer (img 0) (img 1) = σ 0 * (σ 1)⁻¹ := by simp [mer, img]
 
 theorem img_fill : img 0 = img 1 * img 0 * img 0 * img 1 := by
   have h := braid
-  simp only [img, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [img]
   calc σ 1 * σ 0 = σ 1 * σ 0 * σ 1 * (σ 1)⁻¹ := by group
     _ = σ 0 * σ 1 * σ 0 * (σ 1)⁻¹ := by rw [h]
     _ = (σ 1)⁻¹ * (σ 1 * σ 0) * (σ 1 * σ 0) * (σ 1)⁻¹ := by group
@@ -115,7 +117,9 @@ theorem filled_fill : (PresentedGroup.of 0 : Filled) =
   rwa [map_mul, map_inv, map_mer, map_lon] at this
 
 /-- The images of `σ₀` and `σ₁` in the filled group. -/
-def back : Fin 2 → Filled := ![PresentedGroup.of 1 * PresentedGroup.of 0, (PresentedGroup.of 1)⁻¹]
+def back : Fin 2 → Filled
+  | 0 => PresentedGroup.of 1 * PresentedGroup.of 0
+  | 1 => (PresentedGroup.of 1)⁻¹
 
 theorem back_rels : ∀ r ∈ braidRelators 2, FreeGroup.lift back r = 1 := by
   rintro r (⟨i, j, hij, -⟩ | ⟨i, hi, rfl⟩)
@@ -123,7 +127,7 @@ theorem back_rels : ∀ r ∈ braidRelators 2, FreeGroup.lift back r = 1 := by
   · obtain rfl : i = 0 := by ext; simp; omega
     have h := filled_fill
     have e : (⟨((0 : Fin 2) : ℕ) + 1, hi⟩ : Fin 2) = 1 := rfl
-    simp only [e, map_mul, map_inv, FreeGroup.lift_apply_of, back, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp only [e, map_mul, map_inv, FreeGroup.lift_apply_of, back]
     rw [mul_inv_eq_one]
     generalize (PresentedGroup.of 0 : Filled) = a at h ⊢
     generalize (PresentedGroup.of 1 : Filled) = b at h ⊢

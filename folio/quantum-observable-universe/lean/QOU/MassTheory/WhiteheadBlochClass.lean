@@ -12,7 +12,7 @@ when `ζ² = −1` and `2` is a unit:
 
 No `⊗ ℚ` is needed, because `ζ` is a root of unity of order dividing `4`. That the
 link complement is four tetrahedra of shape `i` round one axis is proved in
-`QOU.Transcendental.LayeredGluing.WhiteheadOctahedron`.
+`QOU.Transcendental.LayeredGluing.Whitehead`: `whitehead_complement`, `whitehead_shape`.
 
 Pre-Archimedean: no `ℝ`, `ℂ`, limit or regulator.
 
