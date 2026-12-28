@@ -11,7 +11,7 @@ export default proof({
   ],
   cites: ["magnus-peluso1969"],
   lean: {
-    ref: "qou:QOU.StandardModel.BalancedWritheNeutralState.balanced_writhe_neutral_state_package",
+    ref: "qou:QOU.BraidKnotOctonion.NeutralBraidStates.balanced_writhe_neutral_every_item",
     validation: "leanok",
   },
 });
