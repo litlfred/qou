@@ -3,6 +3,7 @@ import BraidKnotOctonion.A5VoltageMapChi
 import BraidKnotOctonion.AlternantDiagram
 import BraidKnotOctonion.AngleStructureUniqueness
 import BraidKnotOctonion.AntisymmetriserFullTwist
+import BraidKnotOctonion.AssemblyProjector
 import BraidKnotOctonion.ArikiKoike.Basis
 import BraidKnotOctonion.ArikiKoike.Characters
 import BraidKnotOctonion.ArikiKoike.SkewDeltaFormula
@@ -680,6 +681,7 @@ import BraidKnotOctonion.Topology.PL.Seifert.SheetIndex
 import BraidKnotOctonion.Topology.PL.Seifert.Sheets
 import BraidKnotOctonion.Topology.PL.Seifert.Shelling
 import BraidKnotOctonion.Topology.PL.Seifert.AnnulusSurface
+import BraidKnotOctonion.Topology.PL.Seifert.FirstHomology
 import BraidKnotOctonion.Topology.PL.Seifert.StackedCircles
 import BraidKnotOctonion.Topology.PL.Seifert.Strip
 import BraidKnotOctonion.Topology.PL.Seifert.Surface
@@ -16795,6 +16797,7 @@ import QOU.EightfoldWay.MurphyOctetMiddleOrdersEveryItem
 import CompactQuantumMetrics.HaarInvarianceStatement
 import QCalculus.QIntegerAlexanderTorus
 import QOU.Core.DiracPowerExpansion
+import QOU.Core.ParameterOrdered
 import MathlibExt.Electrical.ElectricalBraidStatements
 import MathlibExt.Electrical.OhmEveryItem
 import CompactQuantumMetrics.BringCanonicalRing.Statement
@@ -16829,14 +16832,19 @@ import HeckeTemperleyLieb.SignLineBar
 import HeckeTemperleyLieb.TLRectFibreFusionEveryItem
 import HeckeTemperleyLieb.VertexOperatorPathAction
 import BraidKnotOctonion.BraidMassTrace
+import BraidKnotOctonion.BringCover
+import BraidKnotOctonion.BringEulerEveryItem
 import BraidKnotOctonion.BringSmoothRing
 import BraidKnotOctonion.BringThetaOrbits
 import BraidKnotOctonion.CartanUniverse
 import BraidKnotOctonion.ChebyshevDegreeGenus
+import BraidKnotOctonion.ColourCurveEveryItem
+import BraidKnotOctonion.ColourCurveGenus
 import BraidKnotOctonion.ColourPointEveryItem
 import BraidKnotOctonion.ColourRelabelEveryItem
 import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
+import BraidKnotOctonion.ElectronShellSurface
 import BraidKnotOctonion.FourierEveryItem
 import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
@@ -16850,6 +16858,7 @@ import BraidKnotOctonion.QuantumTraceWeakCounit
 import BraidKnotOctonion.QuinticBringWeight
 import BraidKnotOctonion.SlNFramingEveryItem
 import BraidKnotOctonion.TransferCommutesEveryItem
+import BraidKnotOctonion.VacuumRingModule
 import MathlibExt.CategoricalTime
 import MathlibExt.ExteriorSquareRank
 import MathlibExt.InvariantQuadraticFormZeroSum
