@@ -17,3 +17,5 @@ Thread "Prove cited information and knot results in Lean" (R5-N7).
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.
 - [ ] Second reading; owner card; merged.
+
+Issue: https://github.com/litlfred/qou/issues/21262
