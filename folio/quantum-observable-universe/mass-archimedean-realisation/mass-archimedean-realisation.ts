@@ -543,6 +543,7 @@ export default chapter({
         "jones-markov-weights-unique",
         "jones-markov-weights-unique-proof",
         "alpha-k-derivation-procedure",
+        "alpha-k-derivation-procedure-proof",
         "markov-prefactor-resummation",
         "markov-prefactor-resummation-proof",
         "chi-lambda-w0-sign-weighting",
@@ -597,8 +598,8 @@ export default chapter({
         "wenzl-bridge-ribbon-trace",
         "wenzl-bridge-ribbon-trace-proof",
         "wenzl-bridge-applicability-qou",
-        "operator-valued-magnitude-budget",
         "wenzl-bridge-applicability-qou-proof",
+        "operator-valued-magnitude-budget",
       ],
     }),
     section({

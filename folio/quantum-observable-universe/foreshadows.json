@@ -123,7 +123,7 @@
         "rem:mass-endomorphism-tower-phi-q-history"
       ]
     },
-    "conj:mass-tower-coefficient-stratification": {
+    "prop:mass-tower-coefficient-stratification": {
       "derived": [
         "tbl:mass-tower-coefficient-stratification-table1-data"
       ],
