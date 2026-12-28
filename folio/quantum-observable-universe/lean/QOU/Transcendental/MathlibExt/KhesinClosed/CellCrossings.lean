@@ -38,7 +38,7 @@ theorem windingNo_cell {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
       (fun t => k (e₄ t))) (fun s => G (ring 0 1 s)) 1 =
         ((σ * (mSum μ G e₁ X₁ + mSum μ G e₂ X₂ - mSum μ G e₃ X₃ - mSum μ G e₄ X₄) : ℤ) : ℝ) := by
   have hGd : ∀ w ∈ Metric.ball (0 : ℂ) 1, MDifferentiableAt 𝓘(ℝ, ℂ) I G w := fun w hw =>
-    (hG1.contMDiffAt (Metric.isOpen_ball.mem_nhds hw)).mdifferentiableAt le_rfl
+    (hG1.contMDiffAt (Metric.isOpen_ball.mem_nhds hw)).mdifferentiableAt one_ne_zero
   obtain ⟨r₁, s₁⟩ := hr e₁ (by simp)
   obtain ⟨r₂, s₂⟩ := hr e₂ (by simp)
   obtain ⟨r₃, s₃⟩ := hr e₃ (by simp)

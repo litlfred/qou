@@ -104,7 +104,7 @@ theorem Moves.join {V V₂ W : Set M} {τ ρ : ℝ → M → M} (hV₂ : IsOpen 
     set N := {x ∈ V₂ | ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc 0 L, ρ s x = b t}
     have n3 : ν (V ∩ τ 1 ⁻¹' toMeasurable ν N) = 0 := by
       refine le_antisymm ((h3 1 ⟨zero_le_one, le_rfl⟩ _ (measurableSet_toMeasurable ν N)).trans ?_)
-        (zero_le _)
+        zero_le
       rw [measure_toMeasurable, n2, mul_zero]
     refine measure_mono_null ?_ (measure_union_null n1 n3)
     rintro x ⟨hx, s, hs, t, ht, e⟩

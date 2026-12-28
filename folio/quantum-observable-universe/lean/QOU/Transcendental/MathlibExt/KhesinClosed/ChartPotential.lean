@@ -100,6 +100,7 @@ theorem exists_chart_potential {μ : ThreeForm I M} {ξ : Field I M} {α : OneFo
   · have h1 := (chartDensity_eq hk μ x₀ (hx.mem z)).trans (congrArg (· * _) ((by
       rw [← hD, ← hD, ← hD]; rfl : _ = _).trans (det3_columns (fderiv ℝ Ψ z : R3 →ₗ[ℝ] R3))))
     rw [hc, smul_smul, h1]
+    rfl
   · rw [pullCov_dot, hD, ← coeff_inChart hk hx]
     simp only [A, Ψ, ContinuousLinearEquiv.symm_apply_apply]
     rfl

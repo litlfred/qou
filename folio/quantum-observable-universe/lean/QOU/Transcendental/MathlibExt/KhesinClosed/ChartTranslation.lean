@@ -77,7 +77,7 @@ theorem exists_translation (hI : ∀ x : M, extChartAt I x x ∈ interior (range
       rw [h3]
       linarith [le_max_right (dist (e x) (e x₀) + δ) (dist (e y) (e x₀) + δ)]
     have h3 := (convex_closedBall (e x₀) r').add_smul_sub_mem h1 h2 hs
-    simpa using h3
+    rwa [add_sub_cancel_left] at h3
   set V := e.source ∩ e ⁻¹' Metric.ball (e x) δ
   have hVo : IsOpen V := hec.isOpen_inter_preimage hes Metric.isOpen_ball
   have hVK : ∀ z ∈ V, ∀ s ∈ Icc (0 : ℝ) 1, e z + s • v ∈ K := fun z hz => hin _ hz.2

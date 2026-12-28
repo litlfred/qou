@@ -38,7 +38,8 @@ noncomputable instance (f : Γ →* Aˣ) : MulAction Γ (ConePt f) where
     exact Subtype.ext ((action A).one_act _ (Subtype.prop (show cone A from x)))
   mul_smul g h x := by
     change actPt (f (g * h)) x = actPt (f g) (actPt (f h) x)
-    rw [map_mul, actPt_mul]
+    rw [map_mul]
+    exact actPt_mul _ _ _
 
 instance (f : Γ →* Aˣ) : Nonempty (ConePt f) := ⟨(⟨1, one_mem_squares⟩ : cone A)⟩
 
@@ -55,7 +56,7 @@ theorem classMap_straight (hA : Convex ℝ (squares A)) (f : Γ →* Aˣ) {V : T
     refine Eq.trans ?_ (classMap_map (k := ℚ) (V := W) (W := ConePt f) hS hG univ_sublistClosed (fun _ _ _ => trivial)
       (MonoidHom.id Γ) y hy (fun _ _ => trivial) hc hS' (fun i _ => acyc_univ i) h₀ trivial z).symm
     refine classMap_congr _ _ (funext fun l => ?_) _ _ _ _ _
-    exact congrArg (listIntegral hA p (invForm β)) (by rw [List.map_map]; rfl)
+    exact congrArg (listIntegral hA p (invForm β)) (List.map_id (α := cone A) (l.map y)).symm
   exact (h V x hx T hT hG hT' h₀).trans (h Γ (orbitPt f) (orbitPt_smul f) univ univ_sublistClosed (fun _ _ _ => trivial)
     (fun i _ => acyc_univ i) trivial).symm
 

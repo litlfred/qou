@@ -113,7 +113,7 @@ theorem strip_unique {b : ℂ} (hb : 0 < b.re) (hbi : 0 < b.im) {A B μ ν : ℂ
       exact ⟨n0, fun n hn => by rw [dist_eq_norm]; exact hYY _ (c1 n) (c2 n) (hn0 n (le_of_lt hn))⟩
     have tc : Tendsto c atTop (𝓝 (A w)) := by
       have h2 : Tendsto (fun n => A w / A (u n)) atTop (𝓝 (A w)) := by
-        simpa [Pi.div_def] using (tendsto_const_nhds (x := A w)).div tA one_ne_zero
+        simpa only [div_one] using! (tendsto_const_nhds (x := A w)).div tA one_ne_zero
       refine h2.congr' ((tA.eventually_ne one_ne_zero).mono fun n hn => ?_)
       rw [div_eq_iff hn]; exact c4 n
     have h3 : Tendsto (fun n => c n * B (u n)) atTop (𝓝 (A w)) := by simpa using tc.mul tB

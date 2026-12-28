@@ -73,8 +73,8 @@ theorem smooth_step {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {f :
     fun z hz => by filter_upwards [hS.mem_nhds hz] with y hy using f1 y hy
   have e2 : ∀ z ∉ closure V, f' =ᶠ[𝓝 z] f := fun z hz => by
     filter_upwards [isClosed_closure.isOpen_compl.mem_nhds hz] with y hy using f2 y hy
-  have hθ : ContDiff ℝ 1 θ := (contMDiff_iff_contDiff.1 θ.contMDiff).of_le (by simp)
-  have hu' : ContDiff ℝ 1 u := (contMDiff_iff_contDiff.1 u.contMDiff).of_le (by simp)
+  have hθ : ContDiff ℝ 1 θ := contMDiff_iff_contDiff.1 θ.contMDiff
+  have hu' : ContDiff ℝ 1 u := contMDiff_iff_contDiff.1 u.contMDiff
   refine ⟨f', continuous_iff_continuousAt.2 fun z => ?_, fun z => ?_, fun z hz => ?_⟩
   · by_cases hz : z ∈ f ⁻¹' k.source
     · refine ContinuousAt.congr ?_ (e1 z hz).symm
