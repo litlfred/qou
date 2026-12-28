@@ -41,6 +41,38 @@
         "reviewed_at": "2026-12-14T21:14:51.905Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only change (line 21): 'cited, not proved here' became 'cited' for the block decomposition of the Markov trace; 'Lean statement pending' moved to .ts. The weighted form remains a cited input outside items 1-4, which QOU.LiveBlocksAudible.radical_iff_live_blocks_vanish (lean/QOU/Confinement/LiveBlocksAudible.lean) proves unchanged. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "12408651900c",
+          "ts": "eb90c1b80441",
+          "lean": "d5782a6bc212",
+          "lean_statement": "a2b23b3295b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "ce8e8e559187",
+          "ts": "eb90c1b80441",
+          "lean": "1954476a03e4",
+          "lean_statement": "42ffc2edb61f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ebf2434ffa0080b929b8350254efd342a35977aa",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147, after the second reading): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-substantive": [
