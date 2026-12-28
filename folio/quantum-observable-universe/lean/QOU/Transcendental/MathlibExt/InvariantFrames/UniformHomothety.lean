@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.InvariantFrames.TensorInvariants
 import QOU.Transcendental.MathlibExt.InvariantFrames.Transition
 import QOU.Transcendental.MathlibExt.InvariantFrames.UniformBaseMap
 import QOU.Transcendental.MathlibExt.LocalIsometryJetForm
@@ -55,25 +56,6 @@ theorem Geometry.exists_uniform_homothety [FiniteDimensional ℝ E] (G : Geometr
   have idi : (ContinuousLinearMap.id ℝ E).IsInvertible := ⟨ContinuousLinearEquiv.refl ℝ E, rfl⟩
   have h₀ : ((x₀, ContinuousLinearMap.id ℝ E) : E × (E →L[ℝ] E)) ∈ frames T := ⟨hx₀, idi⟩
   obtain ⟨V₀, hV₀, H⟩ := G.exists_uniform_base_map hom h₀ hq.diff hq.zero hq.sect hΘ hΘL mc hU
-  -- the tensors in a frame are invariant
-  have met (v w : E) : (fun u : E × (E →L[ℝ] E) => g u.1 (u.2 v) (u.2 w)) ∈ invariants T g J := by
-    refine ⟨fun u hu => ?_, fun σ u hσ _ => hσ.self_of_nhds.2.2.2.1 _ _⟩
-    have h1 : ContDiffAt ℝ ∞ (fun u : E × (E →L[ℝ] E) => g u.1) u :=
-      (G.metric.contDiffAt (G.isOpen.mem_nhds hu.1)).comp u contDiffAt_fst
-    exact ((h1.clm_apply (contDiffAt_snd.clm_apply contDiffAt_const)).clm_apply
-      (contDiffAt_snd.clm_apply contDiffAt_const)).contDiffWithinAt
-  have cpx (v w : E) : (fun u : E × (E →L[ℝ] E) => g u.1 (J u.1 (u.2 v)) (u.2 w)) ∈
-      invariants T g J := by
-    refine ⟨fun u hu => ?_, fun σ u hσ _ => ?_⟩
-    · have h1 : ContDiffAt ℝ ∞ (fun u : E × (E →L[ℝ] E) => g u.1) u :=
-        (G.metric.contDiffAt (G.isOpen.mem_nhds hu.1)).comp u contDiffAt_fst
-      have h2 : ContDiffAt ℝ ∞ (fun u : E × (E →L[ℝ] E) => J u.1) u :=
-        (G.endo.contDiffAt (G.isOpen.mem_nhds hu.1)).comp u contDiffAt_fst
-      exact ((h1.clm_apply (h2.clm_apply (contDiffAt_snd.clm_apply contDiffAt_const))).clm_apply
-        (contDiffAt_snd.clm_apply contDiffAt_const)).contDiffWithinAt
-    · obtain ⟨-, -, -, h1, h2⟩ := hσ.self_of_nhds
-      change g (σ u.1) (J (σ u.1) (fderiv ℝ σ u.1 (u.2 v))) (fderiv ℝ σ u.1 (u.2 w)) = _
-      rw [← h2, h1]
   have cs : Tendsto s (𝓝 y₀) (𝓝 0) := by
     have := hq.sect.self_of_nhds.1.continuousAt.tendsto
     rwa [hq.zero] at this
@@ -97,22 +79,10 @@ theorem Geometry.exists_uniform_homothety [FiniteDimensional ℝ E] (G : Geometr
     · obtain ⟨v, rfl⟩ := sur v
       obtain ⟨w, rfl⟩ := sur w
       rw [k4, k4, z4, ← hUg]
-      exact k2 _ (met (U v) (U w))
+      exact (G.tensor_invariants k1 k2).2.1 (U v) (U w)
     · obtain ⟨v, rfl⟩ := sur v
       rw [z5, k4, k4, hUJ, map_smul]
-      congr 1
-      by_contra hne
-      have h1 := G.pos _ k1.1 _ (sub_ne_zero.mpr hne)
-      obtain ⟨e', he'⟩ := k1.2
-      obtain ⟨w, hw⟩ : ∃ w, (F z).2 w = (F z).2 (J x₀ (U v)) - J (F z).1 ((F z).2 (U v)) :=
-        ⟨e'.symm _, by rw [← he']; exact e'.apply_symm_apply _⟩
-      have h2 : g (F z).1 ((F z).2 (J x₀ (U v)) - J (F z).1 ((F z).2 (U v))) ((F z).2 w) = 0 := by
-        have h3 := k2 _ (met (J x₀ (U v)) w)
-        have h4 := k2 _ (cpx (U v) w)
-        rw [map_sub, ContinuousLinearMap.sub_apply, h3, h4]
-        exact sub_self _
-      rw [hw] at h2
-      exact h1.ne' h2
+      exact congrArg (r • ·) ((G.tensor_invariants k1 k2).2.2 (J x₀) (fun v => rfl) (U v)).symm
   obtain ⟨F₀, hF₀, hF₀'⟩ := H y₀ (hV hyV).1 _ idi fun _ _ => rfl
   have hf₀ := good hF₀'
   refine ⟨V, hVo, hyV, ⟨_, hf₀⟩, fun y₁ hy₁ f hf h1 => ?_⟩

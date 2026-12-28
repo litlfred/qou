@@ -1,114 +1,84 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import QOU.Transcendental.MathlibExt.ExpConjMem
+import QOU.Transcendental.MathlibExt.LogDerivMaurerCartan
 
 /-!
-# The logarithmic derivative of the exponential map lies in the Lie algebra
+# The logarithmic derivative of the exponential has values in the Lie algebra
 
-Let `𝔸` be a real Banach algebra, let `𝔤` be a closed subspace, and let `a` and `k` be elements such
-that `exp(s a) k exp(-s a)` lies in `𝔤` for each real `s`. Then the derivative of `exp` at `a` in the
-direction `k` is `θ · exp(a)` with `θ` in `𝔤` (`fderiv_exp_mul_exp_neg_mem`).
+Let `S` be a Lie algebra of elements of a finite-dimensional algebra. For `a` and `h` in `S` the
+element `exp(-a) (D exp)(a) h` is in `S` (`logDeriv_exp_mem`).
 
-Let `Z(s)` be the derivative of `exp` at `s a` in the direction `s k`, times `exp(-s a)`. Then
-`Z'(s) = exp(s a) k exp(-s a)`, by the symmetry of the second derivative of
-`(s, e) ↦ exp(s (a + e k))`. So `Z(1)` lies in `𝔤`.
-
-Archimedean step: T3 `MathlibExt.fderiv_exp_mul_exp_neg_mem`
+Archimedean step: T3 `MathlibExt.logDeriv_exp_mem`
 -/
 
 namespace MathlibExt
 
-open NormedSpace
+open NormedSpace Filter Topology
 
-variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸]
+variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸]
 
-/-- **The logarithmic derivative of the exponential map lies in the Lie algebra.** -/
-theorem fderiv_exp_mul_exp_neg_mem {𝔤 : Submodule ℝ 𝔸} (h𝔤 : IsClosed (𝔤 : Set 𝔸)) {a k : 𝔸}
-    (hk : ∀ s : ℝ, exp ℝ (s • a) * k * exp ℝ (-(s • a)) ∈ 𝔤) :
-    fderiv ℝ (exp ℝ) a k * exp ℝ (-a) ∈ 𝔤 := by
-  have sm : ContDiff ℝ 2 (exp ℝ : 𝔸 → 𝔸) := by
-    have h : AnalyticOnNhd ℝ (exp ℝ : 𝔸 → 𝔸) Set.univ := fun x _ => exp_analytic (𝕂 := ℝ) x
-    exact h.contDiff
-  let L (p : ℝ × ℝ) : 𝔸 := p.1 • (a + p.2 • k)
-  let F (p : ℝ × ℝ) : 𝔸 := exp ℝ (L p)
-  have hL : ContDiff ℝ 2 L := contDiff_fst.smul (contDiff_const.add (contDiff_snd.smul contDiff_const))
-  have hF : ContDiff ℝ 2 F := sm.comp hL
-  have dF (p : ℝ × ℝ) : HasFDerivAt F (fderiv ℝ F p) p :=
-    (hF.differentiable one_le_two p).hasFDerivAt
-  have ddF (p : ℝ × ℝ) : HasFDerivAt (fderiv ℝ F) (fderiv ℝ (fderiv ℝ F) p) p :=
-    ((hF.fderiv_right (m := 1) le_rfl).differentiable le_rfl p).hasFDerivAt
-  -- the derivative in the first variable
-  have h1 (p : ℝ × ℝ) : fderiv ℝ F p (1, 0) = F p * (a + p.2 • k) := by
-    have k1 : HasDerivAt (fun s : ℝ => F (s, p.2)) (fderiv ℝ F p (1, 0)) p.1 :=
-      HasFDerivAt.comp_hasDerivAt (x := p.1) (f := fun s : ℝ => (s, p.2)) (dF p)
-        ((hasDerivAt_id p.1).prodMk (hasDerivAt_const _ _))
-    exact k1.unique (hasDerivAt_exp_smul_const (𝕂 := ℝ) (a + p.2 • k) p.1)
-  let W (s : ℝ) : 𝔸 := fderiv ℝ F (s, 0) (0, 1)
-  have hW (s : ℝ) : HasDerivAt W (W s * a + exp ℝ (s • a) * k) s := by
-    have k1 : HasDerivAt W (fderiv ℝ (fderiv ℝ F) (s, 0) (1, 0) (0, 1)) s := by
-      have k2 : HasDerivAt (fun s : ℝ => fderiv ℝ F (s, 0)) (fderiv ℝ (fderiv ℝ F) (s, 0) (1, 0)) s :=
-        HasFDerivAt.comp_hasDerivAt (x := s) (f := fun s : ℝ => (s, (0 : ℝ))) (ddF (s, 0))
-          ((hasDerivAt_id s).prodMk (hasDerivAt_const _ _))
-      simpa using k2.clm_apply (hasDerivAt_const s ((0, 1) : ℝ × ℝ))
-    have k3 : HasDerivAt (fun e : ℝ => fderiv ℝ F (s, e) (1, 0))
-        (fderiv ℝ (fderiv ℝ F) (s, 0) (0, 1) (1, 0)) 0 := by
-      have k2 : HasDerivAt (fun e : ℝ => fderiv ℝ F (s, e)) (fderiv ℝ (fderiv ℝ F) (s, 0) (0, 1)) 0 :=
-        HasFDerivAt.comp_hasDerivAt (x := (0 : ℝ)) (f := fun e : ℝ => (s, e)) (ddF (s, 0))
-          (HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) _) (hasDerivAt_id (0 : ℝ)))
-      simpa using k2.clm_apply (hasDerivAt_const 0 ((1, 0) : ℝ × ℝ))
-    have k4 : HasDerivAt (fun e : ℝ => F (s, e) * (a + e • k)) (W s * a + exp ℝ (s • a) * k) 0 := by
-      have k5 : HasDerivAt (fun e : ℝ => F (s, e)) (W s) 0 :=
-        HasFDerivAt.comp_hasDerivAt (x := (0 : ℝ)) (f := fun e : ℝ => (s, e)) (dF (s, 0))
-          (HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) _) (hasDerivAt_id (0 : ℝ)))
-      have k6 : HasDerivAt (fun e : ℝ => a + e • k) k 0 := by
-        simpa using ((hasDerivAt_id (0 : ℝ)).smul_const k).const_add a
-      simpa [F, L] using k5.mul k6
-    have k7 : fderiv ℝ (fderiv ℝ F) (s, 0) (1, 0) (0, 1) =
-        fderiv ℝ (fderiv ℝ F) (s, 0) (0, 1) (1, 0) :=
-      ((hF.contDiffAt (x := (s, 0))).isSymmSndFDerivAt (by simp)).eq _ _
-    simp only [h1] at k3
-    rw [k3.unique k4] at k7
-    rwa [k7] at k1
-  let Z (s : ℝ) : 𝔸 := W s * exp ℝ (-(s • a))
-  have hZ (s : ℝ) : HasDerivAt Z (exp ℝ (s • a) * k * exp ℝ (-(s • a))) s := by
-    have k1 : HasDerivAt (fun s : ℝ => exp ℝ (-(s • a))) (-a * exp ℝ (-(s • a))) s := by
-      simpa only [smul_neg] using hasDerivAt_exp_smul_const' (𝕂 := ℝ) (-a) s
-    refine ((hW s).mul k1).congr_deriv ?_
-    noncomm_ring
-  have hZ0 : Z 0 = 0 := by
-    have k5 : HasDerivAt (fun e : ℝ => F (0, e)) (W 0) 0 :=
-      HasFDerivAt.comp_hasDerivAt (x := (0 : ℝ)) (f := fun e : ℝ => ((0 : ℝ), e)) (dF (0, 0))
-        (HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) _) (hasDerivAt_id (0 : ℝ)))
-    have k6 : (fun e : ℝ => F (0, e)) = fun _ => exp ℝ (0 : 𝔸) := funext fun e => by simp [F, L]
-    rw [k6] at k5
-    simp only [Z, k5.unique (hasDerivAt_const _ _), zero_mul]
-  have hZ1 : Z 1 = fderiv ℝ (exp ℝ) a k * exp ℝ (-a) := by
-    have k5 : HasDerivAt (fun e : ℝ => F (1, e)) (W 1) 0 :=
-      HasFDerivAt.comp_hasDerivAt (x := (0 : ℝ)) (f := fun e : ℝ => ((1 : ℝ), e)) (dF (1, 0))
-        (HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) _) (hasDerivAt_id (0 : ℝ)))
-    have k6 : HasDerivAt (fun e : ℝ => a + e • k) k 0 := by
-      simpa using ((hasDerivAt_id (0 : ℝ)).smul_const k).const_add a
-    have k7 : HasFDerivAt (exp ℝ : 𝔸 → 𝔸) (fderiv ℝ (exp ℝ) a) (a + (0 : ℝ) • k) := by
-      rw [zero_smul, add_zero]
-      exact (sm.differentiable one_le_two a).hasFDerivAt
-    have k8 := k7.comp_hasDerivAt (0 : ℝ) k6
-    have k9 : (fun e : ℝ => F (1, e)) = exp ℝ ∘ fun e : ℝ => a + e • k :=
-      funext fun e => by simp [F, L]
-    rw [k9] at k5
-    simp only [Z, k5.unique k8, one_smul]
-  haveI := h𝔤
-  let q : 𝔸 →L[ℝ] 𝔸 ⧸ 𝔤 := 𝔤.mkQ.mkContinuous 1 fun x => by
-    simpa using Submodule.Quotient.norm_mk_le 𝔤 x
-  have hq : ∀ s, HasDerivAt (fun s => q (Z s)) 0 s := fun s => by
-    have := (q.hasFDerivAt (x := Z s)).comp_hasDerivAt s (hZ s)
-    rwa [show q (exp ℝ (s • a) * k * exp ℝ (-(s • a))) = 0 from
-      (Submodule.Quotient.mk_eq_zero 𝔤).mpr (hk s)] at this
-  have hc := is_const_of_deriv_eq_zero (fun s => (hq s).differentiableAt) (fun s => (hq s).deriv) 1 0
-  rw [← hZ1]
-  refine (Submodule.Quotient.mk_eq_zero 𝔤).mp (hc.trans ?_)
-  rw [hZ0, map_zero]
+/-- **The logarithmic derivative of the exponential has values in the Lie algebra.** For a linear
+form `l` that vanishes on `S`, the function `t ↦ l (exp(-t a) exp(t (a + s h)))` has a derivative of
+order `o(s)`, by `exp_conj_mem`. -/
+theorem logDeriv_exp_mem [FiniteDimensional ℝ 𝔸] {S : Submodule ℝ 𝔸}
+    (hS : ∀ a ∈ S, ∀ b ∈ S, a * b - b * a ∈ S) {a h : 𝔸} (ha : a ∈ S) (hh : h ∈ S) :
+    logDeriv (exp ℝ) (fun a => exp ℝ (-a)) a h ∈ S := by
+  haveI := FiniteDimensional.complete ℝ 𝔸
+  by_contra hne
+  obtain ⟨l₀, h1, h2⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hne inferInstance
+  refine h1 ?_
+  let l : 𝔸 →L[ℝ] ℝ := LinearMap.toContinuousLinearMap l₀
+  have hl (x : 𝔸) (hx : x ∈ S) : l x = 0 :=
+    (Submodule.mem_bot ℝ).mp (h2 ▸ Submodule.mem_map_of_mem hx)
+  have ce : Continuous (exp ℝ : 𝔸 → 𝔸) := exp_continuous
+  -- the derivative in `t`
+  let f (s t : ℝ) : ℝ := l (exp ℝ (-(t • a)) * exp ℝ (t • (a + s • h)))
+  have df (s t : ℝ) : HasDerivAt (f s)
+      (s * l (exp ℝ (-(t • a)) * h * exp ℝ (t • (a + s • h)))) t := by
+    have d1 : HasDerivAt (fun t : ℝ => exp ℝ (-(t • a))) (-(exp ℝ (-(t • a)) * a)) t := by
+      have := hasDerivAt_exp_smul_const (𝕂 := ℝ) (-a) t
+      simpa only [smul_neg, mul_neg] using this
+    refine (l.hasFDerivAt.comp_hasDerivAt t
+      (d1.mul (hasDerivAt_exp_smul_const' (a + s • h) t))).congr_deriv ?_
+    refine Eq.trans ?_ (l.map_smul s _)
+    refine congrArg l ?_
+    simp only [mul_add, add_mul, neg_mul, mul_smul_comm, smul_mul_assoc, mul_assoc]
+    abel
+  have bound (ε : ℝ) (hε : 0 < ε) : ‖l (logDeriv (exp ℝ) (fun a => exp ℝ (-a)) a h)‖ ≤ ε := by
+    have small : ∀ᶠ s : ℝ in 𝓝 0, ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        ‖l (exp ℝ (-(t • a)) * h * exp ℝ (t • (a + s • h)))‖ < ε := by
+      refine isCompact_Icc.eventually_forall_of_forall_eventually fun t _ => ?_
+      have c : Continuous fun p : ℝ × ℝ =>
+          ‖l (exp ℝ (-(p.2 • a)) * h * exp ℝ (p.2 • (a + p.1 • h)))‖ :=
+        (l.continuous.comp (((ce.comp (continuous_snd.smul continuous_const).neg).mul
+          continuous_const).mul (ce.comp (continuous_snd.smul
+            (continuous_const.add (continuous_fst.smul continuous_const)))))).norm
+      refine c.tendsto (0, t) (gt_mem_nhds ?_)
+      simp only [zero_smul, add_zero]
+      rw [hl _ (exp_conj_mem (fun x hx => hS x hx a ha) hh t), norm_zero]
+      exact hε
+    have d2 : HasDerivAt (fun s => f s 1) (l (logDeriv (exp ℝ) (fun a => exp ℝ (-a)) a h)) 0 := by
+      have k1 : HasDerivAt (fun s : ℝ => a + s • h) h 0 := by
+        simpa using ((hasDerivAt_id (0 : ℝ)).smul_const h).const_add a
+      have k2 : HasFDerivAt (exp ℝ) (fderiv ℝ (exp ℝ) a) (a + (0 : ℝ) • h) := by
+        rw [zero_smul, add_zero]
+        exact (exp_analytic (𝕂 := ℝ) a).differentiableAt.hasFDerivAt
+      have k3 := l.hasFDerivAt.comp_hasDerivAt (0 : ℝ)
+        ((k2.comp_hasDerivAt (0 : ℝ) k1).const_mul (exp ℝ (-a)))
+      refine k3.congr_of_eventuallyEq (Eventually.of_forall fun s => ?_)
+      simp only [f, one_smul, Function.comp_apply]
+    refine d2.le_of_lip' hε.le ?_
+    filter_upwards [small] with s hs
+    have k1 := norm_image_sub_le_of_norm_deriv_le_segment_01' (f := f s) (C := ε * ‖s‖)
+      (fun t _ => (df s t).hasDerivWithinAt) fun t ht => by
+        rw [norm_mul, mul_comm]
+        exact mul_le_mul_of_nonneg_right (hs t ⟨ht.1, ht.2.le⟩).le (norm_nonneg _)
+    have k2 : f 0 1 = f s 0 := by
+      simp only [f, zero_smul, add_zero, neg_zero, exp_zero, one_mul, one_smul]
+      rw [← exp_add_of_commute (Commute.refl a).neg_left, neg_add_cancel, exp_zero]
+    rwa [sub_zero, k2]
+  exact norm_eq_zero.mp (le_antisymm (le_of_forall_pos_le_add fun ε hε => by
+    rw [zero_add]; exact bound ε hε) (norm_nonneg _))
 
 end MathlibExt
