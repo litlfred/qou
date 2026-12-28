@@ -6326,6 +6326,7 @@ import QOU.StandardModel.LinkingChargeFromCharacter
 import QOU.StandardModel.FramedLinkingCharge
 import QOU.StandardModel.SymmetricPureBraidCharge
 import QOU.StandardModel.RungPositivityCompat
+import QOU.StandardModel.ChannelCharacter
 import QOU.StandardModel.CkmMirrorWeightLines
 import QOU.StandardModel.CkmVacuumMirrorDeck
 import QOU.StandardModel.CliffordTraces

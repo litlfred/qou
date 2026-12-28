@@ -149,3 +149,16 @@ sorry; Mathlib only).
   channel adds up under stacking, which is derived. On the full fibre it does not. The last premise is restated as
   "the C₅ charge is read through the Λ²V channel". The map ⟨−s⁻¹⟩ → ℤ/5 (the u of the bridge) stays free unless the
   positivity bit is adopted.
+
+## 11. Update 2026-12-28: the charge-reading premise is named
+
+Owner tap 2026-12-28 21:19:07Z, "Keep it as a named premise". Lean: `QOU/StandardModel/ChannelCharacter.lean` (no
+sorry; Mathlib only).
+- `character_forces_one_channel`: the closed rung reads f(k) = A·x^k + B·y^k over the two Hecke channels. If
+  f(0)·f(2) = f(1)², then A·B·(x − y)² = 0. For generic q both weights are nonzero, so the full trace does not add up
+  under stacking.
+- `one_channel_character`: each channel alone does add up.
+- The premise, now named in `conj:ckm-three-plus-one-lines`: *the C₅ charge of a closed link is read on the summand of
+  the strand pair that is isomorphic to the unit object (the antisymmetric channel of axiom 5), not on its full trace.*
+- What would settle it: a definitional clause to that effect, or, as a no-go, a proof that every admissible charge is a
+  function of the full Markov trace. Nothing on main does either. No definition changes.
