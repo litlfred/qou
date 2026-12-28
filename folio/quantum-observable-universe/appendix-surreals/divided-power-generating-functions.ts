@@ -13,12 +13,13 @@ export default theorem({
     "generating-functions",
   ],
   lean: {
-    ref: "qou:DividedPowers.divided_power_generating_functions",
+    ref: "qou:MathlibExt.DividedPowerSeries.generating_functions_every_item",
     validation: "leanok",
   },
   uses: ["thm:divided-power-exp-log"],
   cites: ["berthelot1974"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: MathlibExt.DividedPowerSeries.generating_functions_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21257." },
     {
       kind: "note",
       date: "2026-11-29",

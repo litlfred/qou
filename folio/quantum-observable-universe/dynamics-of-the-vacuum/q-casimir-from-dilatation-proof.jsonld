@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-casimir-from-dilatation"
   ],
+  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneWZ.casimir_dilatation_every_item",
   "text": "q-casimir-from-dilatation-proof.md",
   "provenance": "authored"
 }

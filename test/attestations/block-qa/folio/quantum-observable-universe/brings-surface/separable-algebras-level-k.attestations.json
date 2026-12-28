@@ -52,6 +52,22 @@
         "reviewed_tree": "9ba24f8a16e97e674e0f925d7e936195549f2308",
         "evidence": "Statement and proof compared with comm_separable_six, comm_separable_eight, typeD, kirillovOstrik_list_of_twist, kirillovOstrik_icosahedral_level",
         "notes": "Compared by the author of the text; not an independent review"
+      },
+      {
+        "field_hash": {
+          "md": "36e2f8a40d78",
+          "ts": "b4f48344b3d2",
+          "lean": "6fb49770bb66",
+          "lean_statement": "30e10dc31cb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "24a86a9ac6959afbf758b44ecde82f4c69aef4d7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

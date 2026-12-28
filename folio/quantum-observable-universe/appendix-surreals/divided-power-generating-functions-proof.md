@@ -8,4 +8,4 @@ Two axioms of a divided-power structure do the work: $\gamma_i(a)\,\gamma_j(a) =
 
 (4) By [the divided-power exponential](#thm:divided-power-exp-log), $1 - \exp_\gamma(-aX) = F_c$ with $c_0 = 0$ and $c_j = (-1)^{j+1}$ for $j \ge 1$. By (1), $F_b F_c = F_{b \star c}$, and the hypothesis says $(b \star c)_n = [n = 1]$, so $F_{b \star c} = \gamma_1(a) X = aX$.
 
-Over a $\mathbb{Q}$-algebra, $n!\,\gamma_n(a) = a^n$ gives $\gamma_n(a) = a^n/n!$, which is the exponential form of each statement. In (2) and (3), the differential equation with its constant term determines the series uniquely over $\mathbb{Q}$, so it equals the stated exponential.
+Over a $\mathbb{Q}$-algebra, $n!\,\gamma_n(a) = a^n$ gives $\gamma_n(a) = a^n/n!$, which is the exponential form of each statement. In (2) and (3), the differential equation with its constant term determines the series uniquely over $\mathbb{Q}$, so it equals the stated exponential. In (4), multiply the Bernoulli series $\sum_n B'_n t^n/n! = t/(1 - e^{-t})$ by $1 - e^{-t}$ and compare the coefficients of $t^n$. After multiplication by $n!$ this is the recursion for $b_n = B'_n$.

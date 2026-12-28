@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
     "papers/quantum-observable-universe/blocks/ex-reeb-decomposition"
   ],
+  "leanRef": "qou:QOU.QuantumGeometry.q_codifferential_every_item",
   "text": "q-codifferential-formula-prop-proof.md",
   "provenance": "authored"
 }

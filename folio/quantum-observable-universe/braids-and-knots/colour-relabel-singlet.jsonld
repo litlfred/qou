@@ -21,7 +21,7 @@
     "quantum-group",
     "braid-group"
   ],
-  "leanRef": "qou:QOU.Braiding.ColourRelabel.swap01_eps_proportional_iff",
+  "leanRef": "qou:QOU.Braiding.ColourRelabel.relabel_singlet_every_item",
   "text": "colour-relabel-singlet.md",
   "provenance": "authored"
 }

@@ -26,7 +26,7 @@
     "adjoint",
     "webster"
   ],
-  "leanRef": "qou:QOU.QuantumGeometry.q_codifferential_formula",
+  "leanRef": "qou:QOU.QuantumGeometry.q_codifferential_every_item",
   "text": "q-codifferential-formula-prop.md",
   "leanSource": "q-codifferential-formula-prop.lean",
   "provenance": "authored"
