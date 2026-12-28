@@ -12,7 +12,8 @@ then `1 = ε(1 - a c) ≤ C ‖1 - a c‖ → 0`.
 
 Archimedean step: T3 card_mem_spectrum
 
--- Ref: [banica1998-quantum-subfactors] Theorem 6.1; [kyed2008-l2-betti-coamenable] Theorem 4.4
+-- Ref: [banica1998-quantum-subfactors] Theorem 6.1
+-- Ref: [kyed2008-l2-betti-coamenable] Theorem 4.4
 -/
 
 set_option autoImplicit false

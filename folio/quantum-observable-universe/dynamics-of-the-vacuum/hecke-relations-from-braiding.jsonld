@@ -27,7 +27,7 @@
     "vacuum-ring",
     "photon"
   ],
-  "leanRef": "qou:QOU.StandardModel.HeckeRelationsFromBraiding.heckeH3Rel_of_braiding",
+  "leanRef": "qou:QOU.StandardModel.HeckeRelationsFromBraiding.hecke_relations_from_braiding",
   "text": "hecke-relations-from-braiding.md",
   "provenance": "authored"
 }

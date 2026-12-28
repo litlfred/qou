@@ -10,7 +10,7 @@ power has an exponent that is quadratic in `ν`, times the sign of the crossing,
 the weights of the `n` closed strands leave `r^{-2(ν-1)(w+n)}`, where `w` is the sum of the signs. For a braid whose closure
 is a knot, `w + n` is even, so the sum over closed paths is in `PolS r` (`nF_mem`).
 
--- Ref: [habiro2008] Theorem 3.1
+-- Ref: [habiro2008] Section 6.2, formula (6.5)
 -/
 
 namespace MathlibExt.HabiroKnot

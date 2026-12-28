@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T18:30:08.302950+00:00",
-  "commitSha": "3c937c8b93c0db9ad48c43ef8c050fd1f1fccadc",
+  "computedAt": "2026-12-28T01:53:36.384637+00:00",
+  "commitSha": "25116fa9c8a1bcaff3880da8c9939e994c740a29",
   "assertions": [
     {
       "name": "no_q0_flip",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "q0-anchor-consistency-audit",
   "scriptFile": "q0_anchor_consistency_audit.py",
   "scriptHash": "e7ef14f0a293",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptCommitSha": "10b43a45bba66d67534e6a7c3daa78e0c06150dd",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -45,7 +45,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -63,17 +63,17 @@
   "description": "Flip-flop detector: enforces that each witness's q0Value matches the canonical pin for its q0Anchor (muon vs proton). Q0_FLIP is a CI-failing anchor/value disagreement. Anchor recording landed in PR #4020. Q0_INDEPENDENT records a producer that never reads q₀ at all — a positive, producer-declared statement, distinct from Q0_AMBIGUOUS (depends on q₀, pin undetermined) and from Q0_ANCHOR_MISSING (nothing recorded). Q0_ANCHOR_UNRECOGNISED is an anchor label that maps to no pin, so NO comparison was made — also CI-failing, because 'could not check' is not green, but not a flip and counted apart from one.",
   "data": {
     "counts": {
-      "Q0_OK": 3148,
+      "Q0_OK": 3145,
       "Q0_AMBIGUOUS": 20,
       "Q0_AMBIGUOUS_NO_REASON": 7,
       "Q0_INDEPENDENT": 851,
       "Q0_INDEPENDENT_NO_REASON": 6,
       "Q0_COMPARISON": 66,
       "Q0_COMPARISON_NO_REASON": 0,
-      "Q0_COMPARISON_NO_VALUES": 11,
-      "Q0_ANCHOR_MISSING": 802,
-      "Q0_VALUE_MISSING": 146,
-      "Q0_AUDIT_EXEMPT": 105,
+      "Q0_COMPARISON_NO_VALUES": 14,
+      "Q0_ANCHOR_MISSING": 798,
+      "Q0_VALUE_MISSING": 155,
+      "Q0_AUDIT_EXEMPT": 103,
       "Q0_PARSE_ERROR": 0,
       "Q0_ANCHOR_UNRECOGNISED": 0,
       "Q0_FLIP": 0
@@ -559,10 +559,6 @@
         },
         {
           "witness": "delta-lambda-feed-analysis.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "delta-lambda-q-sweep-2row.witness.json",
           "detail": ""
         },
         {
@@ -1846,14 +1842,6 @@
           "detail": ""
         },
         {
-          "witness": "ksel2id-sw-identification.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "ksel2id-u1-promotion.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "laplace-higher-remainder.witness.json",
           "detail": ""
         },
@@ -1923,10 +1911,6 @@
         },
         {
           "witness": "probe-d-cocasimir-barparity.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "probe-mup-dressing-attribution.witness.json",
           "detail": ""
         },
         {
@@ -2174,15 +2158,15 @@
           "detail": ""
         },
         {
+          "witness": "qanalog-of-twelve.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "prototype-gs-nf-shell-binding.witness.json",
           "detail": ""
         },
         {
           "witness": "psl27-irrep-verification.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "q-beta-complex-q-test1-phasea-v2.witness.json",
           "detail": ""
         },
         {
@@ -4945,6 +4929,10 @@
         },
         {
           "witness": "delta-lambda-multi-atom-crosscheck.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "delta-lambda-q-sweep-2row.witness.json",
           "detail": ""
         },
         {
@@ -7744,6 +7732,10 @@
           "detail": ""
         },
         {
+          "witness": "alpha-arm-spread-vs-recoil.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "alpha-assault-speed.witness.json",
           "detail": ""
         },
@@ -8277,30 +8269,6 @@
         },
         {
           "witness": "wall.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "bond-motion-cells.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "bond-motion-contact.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "bond-motion-medium.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "bond-motion-pairing.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "bond-motion-score.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "bond-motion-share.witness.json",
           "detail": ""
         },
         {
@@ -9936,6 +9904,10 @@
           "detail": ""
         },
         {
+          "witness": "horizon-corpus-area.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "huygens-tautochrone-abel-catalan-probe.witness.json",
           "detail": ""
         },
@@ -10805,10 +10777,6 @@
         },
         {
           "witness": "pair-term-connected-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "pair-word-two-nucleon-states.witness.json",
           "detail": ""
         },
         {
@@ -12437,6 +12405,10 @@
         },
         {
           "witness": "q-beta-c3-wenzl-decomposition.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "q-beta-complex-q-test1-phasea-v2.witness.json",
           "detail": ""
         },
         {
@@ -19802,10 +19774,6 @@
           "detail": ""
         },
         {
-          "witness": "e0-calibration-audit.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "molecular-trefoil-scan.witness.json",
           "detail": ""
         },
@@ -19879,10 +19847,6 @@
         },
         {
           "witness": "trm5-zcubed-live-producer-audit.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "q0-consistency-audit.witness.json",
           "detail": ""
         },
         {
@@ -20096,7 +20060,43 @@
           "detail": "anchor=proton"
         },
         {
+          "witness": "beta-light-shell-deformed.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
+          "witness": "beta-light-shell-full-levels-a1.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
+          "witness": "beta-light-shell-full-levels-h.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
+          "witness": "beta-light-shell-full-levels-v.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
+          "witness": "beta-light-shell-full-levels-w.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
+          "witness": "beta-light-shell-full-levels.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
+          "witness": "beta-light-shell-levels.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
           "witness": "beta-log-coordinates.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
+          "witness": "beta-species-pairing.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
+          "witness": "beta-species-shell-hw.witness.json",
           "detail": "anchor=proton"
         },
         {
@@ -20704,6 +20704,14 @@
       ],
       "Q0_COMPARISON_NO_VALUES": [
         {
+          "witness": "ksel2id-sw-identification.witness.json",
+          "detail": "anchor=comparison without a q0Values mapping of at least two {anchor: value} entries — the claim is that two or more pins were read, so the values read are what make it checkable"
+        },
+        {
+          "witness": "ksel2id-u1-promotion.witness.json",
+          "detail": "anchor=comparison without a q0Values mapping of at least two {anchor: value} entries — the claim is that two or more pins were read, so the values read are what make it checkable"
+        },
+        {
           "witness": "np-splitting-qbeta-legendre-coulomb.witness.json",
           "detail": "anchor=comparison without a q0Values mapping of at least two {anchor: value} entries — the claim is that two or more pins were read, so the values read are what make it checkable"
         },
@@ -20729,6 +20737,10 @@
         },
         {
           "witness": "nucleon-split-gibbs-energy.witness.json",
+          "detail": "anchor=comparison without a q0Values mapping of at least two {anchor: value} entries — the claim is that two or more pins were read, so the values read are what make it checkable"
+        },
+        {
+          "witness": "probe-mup-dressing-attribution.witness.json",
           "detail": "anchor=comparison without a q0Values mapping of at least two {anchor: value} entries — the claim is that two or more pins were read, so the values read are what make it checkable"
         },
         {

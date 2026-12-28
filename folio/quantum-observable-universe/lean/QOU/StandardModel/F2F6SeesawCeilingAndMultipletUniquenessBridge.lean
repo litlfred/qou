@@ -98,7 +98,7 @@ algebraic derivation gaps of Open F-Table rows **`F2`** and **`F6`**:
     Concrete `ℤ` non-vacuity witness certifying every integer certificate and strict ordering.
 
 -- Ref: [machacek-vaughn1983] M. E. Machacek & M. T. Vaughn, Nucl. Phys. B 222 (1983) 83–103.
--- Ref: [mohapatra-senjanovic1975] R. N. Mohapatra & G. Senjanović, Phys. Rev. D 12 (1975) 1502.
+-- Ref: [senjanovic-mohapatra1975] R. N. Mohapatra & G. Senjanović, Phys. Rev. D 12 (1975) 1502.
 -- Ref: [pati-salam1974] J. C. Pati & A. Salam, Phys. Rev. D 10 (1974) 275.
 -- Ref: [veltman1977] M. J. G. Veltman, Nucl. Phys. B 123 (1977) 89 (custodial ρ parameter).
 -- Ref: [witten1982] E. Witten, Phys. Lett. B 117 (1982) 324 (global SU(2) anomaly).

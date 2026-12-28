@@ -5,5 +5,5 @@ export default proof({
   of: "prop:pair-approach-riccati-law",
   title: "Proof: The approach phase of a vortex pair is an exact Riccati flow",
   uses: ["prop:pair-approach-riccati-law"],
-  lean: { ref: "qou:QOU.FluidDynamics.PairPhase1.Om_closed_form" },
+  lean: { ref: "qou:QOU.FluidDynamics.PairPhase1.pair_approach_riccati_law" },
 });

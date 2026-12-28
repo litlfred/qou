@@ -401,7 +401,7 @@ for which `q⁻²` generates a Laurent polynomial ring, in particular transcende
 The proof finds the Burau representation at `t = q⁻²`, twisted by `q^{writhe}`, inside
 `V^{⊗3}`; the Burau representation of `B₃` is faithful because its `t = -1`
 specialisation `B₃ → SL(2, ℤ)` has kernel `⟨Δ⁴⟩` and `Δ⁴ ↦ t⁶`. -/
--- Ref: [kassel-turaev2008] Kassel–Turaev, *Braid Groups*, Ch. 3
+-- Ref: [kassel2008] Kassel–Turaev, *Braid Groups*, Ch. 3
 theorem descartes_braid_structure_faithful {R : Type*} [CommRing R] {q qinv : R}
     (hq : q * qinv = 1) :
     ((braidGen1 q qinv).comp ((braidGen2 q qinv).comp (braidGen1 q qinv)) =
