@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - strangler
 created_at: 2026-12-28T03:50:00Z
-updated_at: 2026-12-28T03:52:00Z
+updated_at: 2026-12-28T05:20:00Z
 parent: qou-tcvs
 ---
 
@@ -31,3 +31,8 @@ Done when: each of the 17 lives under `QOU/` (or `QOU/Transcendental/`) with str
 - Held 10, tested with MarkovKronBlock: into QOU/Electrical = pre-transcription crossing (0 -> 3); into QOU/Transcendental/Electrical = transcendental-per-theorem crossing (0 -> 4). No destination is free.
 - Causes: MarkovKron x3 carry a genuine conditional expectation `E : A →ₗ[k] B` (unbundling it would be a strangler dodge). TetFlipWindow, CartanMaxwell, ConstructiveStrata, ElectricalCollisionSaddle use Matrix as subject matter. FacetSqrt3Flip / FacetStellarCotan are T4 only via [Field]/field_simp but carry ~320 inverses and division in their defs (ring-first restatement = ~1,200-line rewrite). TopologicalFoldingRebound: Field + LinearMap.
 - Owner card raised in thread "Drain stability beans, slice 4 of 5" on how to proceed.
+
+## 2026-12-28 05:20Z (slice 4): A+B
+- FacetSqrt3Flip restated over a commutative ring (quotients as `Ring.inverse`, `p, n, m` units) and moved to `QOU/Electrical/`; strangler-ratchet-diff vs 350d13a2e1 clean on all 16 ratchets. PR #21168, commits a830398af4, c546b2a364.
+- FacetStellarCotan: ring-first restatement in progress (the `grind` ring solver discharges the cleared identities).
+- The other eight are held in bean qou-en18 with the reason for each.
