@@ -7,7 +7,7 @@ priority: high
 tags:
     - coordinate-free
 created_at: 2026-12-28T20:57:59Z
-updated_at: 2026-12-28T21:36:34Z
+updated_at: 2026-12-28T22:03:21Z
 parent: qou-x2v3
 ---
 
@@ -19,3 +19,10 @@ Evidence: `docs/audits/2026-12-28-coordinate-free-networks-analysis.md`.
 
 
 2026-12-28: all 100 definitions with a hit were read (docs/audits/chart-in-definition-verdicts.json, PR #21410): 59 sound, 11 charts, 12 restate, 18 depend on a choice. List: python3 scripts/chart-in-definition-audit.py --list. Next: owner cards in small groups, first the 18 that depend on a choice. A further chart from PR #21403: the finite part at t = 1 of the regular-representation generating function depends on the coordinate.
+
+
+2026-12-28 grouping of the 18:
+- Card posted (qou-kvok): lp-stable, stable-atom, unstable-atom. Word or closed braid?
+- Same question, wait for that answer: confined-particle, demand-profile, lepton-number-categorical, q-energy, beta-decay-skein, breit-wheeler-pair-production.
+- Nucleon order: atomic-braid, canonical-braid-interface-composition, typed-garside-element, derived-mass-formula-light-isotopes. Already ruled 2026-12-19 (no ordering may be chosen; search for a canonical one), 2026-12-24 (say the order is assumed) and 2026-12-27 (rearrange and minimise again). No new card on the order itself; the pages need wording that follows those rulings.
+- Basis or section choice: curvature-rank, quaternionic-spectral-resolvents, frobenius-dual-h3, gs-quotient-ideals-I8-I9, brings-coordinate-ring. To be examined next.
