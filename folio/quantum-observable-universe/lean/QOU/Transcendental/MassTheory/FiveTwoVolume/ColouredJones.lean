@@ -41,7 +41,7 @@ theorem volume_conjecture_fiveTwo_diagram :
         obtain ⟨k, rfl | rfl⟩ := n.eq_nat_or_neg
         · exact this k
         · rw [zpow_neg, ← inv_zpow, zpow_natCast, Units.val_pow_eq_pow_val, show ((qU⁻¹ : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) = T (-1) from rfl, T_pow, mul_neg_one]
-      rw [e]; congr 1; simp
+      rw [e]; congr 1
   have hJ : ∀ m : ℕ, cj (twistKnot 2) m = qintOf (T 1) (T (-1)) (m + 1) * coloredJones52 ((T 1 : ℤ[T;T⁻¹]) ^ 2) (m + 1) := fun m => by
     have h := eval_cj_fiveTwo (qU) m
     rw [hid] at h

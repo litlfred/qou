@@ -81,7 +81,9 @@ theorem fiveTwo_growth : ∃ C : ℝ, 0 < C ∧ Tendsto (fun N : ℕ => ‖color
       rw [← sub_div, Real.norm_eq_abs, abs_div, abs_of_pos hp]
       refine div_le_div_of_nonneg_right (((abs_norm_sub_norm_le _ _).trans (le_of_eq ?_)).trans (hφ N hN.ne').1) hp.le
       rw [sub_sub_cancel_left, norm_neg]
-    simpa using h3.add tendsto_norm_strange
+    have h4 := h3.add tendsto_norm_strange
+    rw [zero_add] at h4
+    exact h4.congr fun N => sub_add_cancel _ _
   -- the error term
   have hE : Tendsto (fun N : ℕ => 2 * N ^ 5 * kashaev N / (N ^ 2 * Real.exp (N * v) * P N)) atTop (𝓝 0) := by
     have a := ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 3).comp (tendsto_natCast_atTop_atTop.const_mul_atTop (sub_pos.2 hwv))).const_mul
@@ -100,8 +102,7 @@ theorem fiveTwo_growth : ∃ C : ℝ, 0 < C ∧ Tendsto (fun N : ℕ => ‖color
       have hk : kashaev N ≤ Real.exp 4 * P N * Real.exp (N * w) := by
         rcases le_or_gt (kashaev N) 0 with h | h
         · exact h.trans (by positivity)
-        · rw [← Real.log_le_iff_le_exp h] at *
-          have e : Real.exp 4 * P N * Real.exp (N * w) = Real.exp (4 + 3 / 2 * Real.log N + N * w) := by
+        · have e : Real.exp 4 * P N * Real.exp (N * w) = Real.exp (4 + 3 / 2 * Real.log N + N * w) := by
             simp only [P]; rw [Real.rpow_def_of_pos hN0, ← Real.exp_add, ← Real.exp_add, mul_comm (Real.log N)]
           rw [e, ← Real.log_le_iff_le_exp h]
           have := (b N hN).2
