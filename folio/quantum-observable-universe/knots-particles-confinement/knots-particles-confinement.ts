@@ -130,7 +130,8 @@ export default chapter({
         "linking-operations",
         "knot-particle-generation-table-data",
         "knot-operator-energy-consumers",
-        "orbital-fourier-decomposition",
+        "circle-modes-miss-atomic-shells",
+        "circle-modes-miss-atomic-shells-proof",
       ],
       subsections: [
         section({

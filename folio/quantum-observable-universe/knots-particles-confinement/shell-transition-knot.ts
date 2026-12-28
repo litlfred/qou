@@ -28,5 +28,5 @@ export default conjecture({
   lean: { ref: "qou:QOU.Core.ShellTransitionKnot",
     validation: "not_checked",
   },
-  uses: ["conj:orbital-fourier-decomposition"],
+  uses: ["def:borromean-baryon"],
 });
