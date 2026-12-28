@@ -12,7 +12,7 @@
   ],
   "label": "rem:perpetual-obstruction-depth-omega",
   "kind": "remark",
-  "title": "The perpetual obstruction as a single surreal grade",
+  "title": "The perpetual obstruction is not a single surreal grade",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-motivic-perpetual-obstruction-euler",
     "papers/quantum-observable-universe/blocks/def-surreal-blowup-calculus",
@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/rem-tangent-tower-evaluation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-motivic-perpetual-obstruction-euler",
+  "leanRef": "qou:MathlibExt.HahnOmega.depth_omega_every_item",
   "text": "perpetual-obstruction-depth-omega.md",
   "provenance": "authored"
 }
