@@ -3,8 +3,9 @@
 title: 'GAP: from least categorical action to the q-ILP, folding and non-abelian Stokes, for the pairing of two particles'
 status: todo
 type: task
+priority: normal
 created_at: 2026-12-28T17:50:44Z
-updated_at: 2026-12-28T17:50:44Z
+updated_at: 2026-12-28T17:55:31Z
 ---
 
 Tracks what the pairing page (`sec:vacuum-pairing`, dynamics-of-the-vacuum) and the observation chapter (`chap:photon-observation`) leave underived. Owner 2026-12-28 16:40Z, verbatim: "to we have folding <--> q-ILP <--> non-abelian Stokes/yekutieli fully derived from minimizing categorical action, cap, cup, transcription and R matrix formulation for a photon/particle interaction? for a particle/particle interfation?"
@@ -19,3 +20,5 @@ Open:
 7. The relation between the braiding Dirac operator and the categorical Dirac operator of the Lagrangian is not decided.
 
 Next honest step: item 1, a proof that among non-trivial three-strand braids with zero pairwise linking the Borromean core has least action 4 (hand proof exists, Lean in progress).
+
+2026-12-28: item 1 partly closed. linkingFree_action and core_action (LinkingFreeLeastAction.lean, sorry-free, in the project folder, not in the repo) prove action >= 4 for non-trivial pure three-strand braids with zero pairwise linking, with equality at the core. Still open in item 1: longer words also reach 4, so action alone does not select the core, and zero linking is an input. Pairing page and chapter: draft PR 21360, issue 21359.
