@@ -1,178 +1,83 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Analysis.Normed.Group.Basic
-
+import HeckeTemperleyLieb.MarkovTraceUnique
+import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
-# QOU.Braiding.hecke_mass_trace — Mass via the Markov trace
+# The mass of a braid cycle is the Markov trace of its Hecke mass element
 
-The categorical mass equals the Frobenius norm of the Markov trace
-of the Hecke mass element:
+`A` is a quotient `π : H_{n+1}(R, q) → A` of the Hecke algebra on which the Markov trace descends to a
+form `φ`, for instance the quotient by the radical of the trace. `Δ : A → A ⊗ A` is a map of right
+`A`-modules, and `Ψ = (φ ⊗ id) ∘ Δ` is the mass integrand. The mass of `ρ` in `A` is `φ (Ψ ρ)`.
 
-  m(ϱ_β) = ‖tr_M(Φ_mass(β))‖_F
+* `integrand_apply`: `Ψ ρ = Ψ 1 * ρ`.
+* `hecke_mass_trace`: with any `u` over `Ψ 1`, the mass of the image of `x` is `tr (u * x)`. A splitting
+  of the element `u * x` splits the trace. If `Ψ = id`, the mass is `tr x`.
+* `exists_comul`: a pair of families with `∑ φ (b i) • b' i = 1`, such as dual bases of a nondegenerate
+  form, gives such a `Δ` with `Ψ = id`.
 
-Moreover, the topological decomposition (descended + transient)
-descends to H_n(q) via the linearity of tr_M.
-
-**Two-tier split.** Per the audit
-[`docs/audits/2026-05-03-pre-archimedean-proof-audit.md`](../../../docs/audits/2026-05-03-pre-archimedean-proof-audit.md)
-§1 Step 19, the previous version typed every trace component as
-`ℝ` and used the Archimedean `|·|`.  But `tr_M : H_n(R, q) → R`
-maps into the Laurent ring; the Frobenius norm is `R`-valued, not
-`ℝ`-valued.  We split into:
-
-  - `Pre`  — formal Markov trace data over an abstract field `R`,
-    Frobenius norm `‖·‖_F` valued in `R`.
-  - `Arch` — the Archimedean realisation `R = ℝ` with `|·|`, the
-    Kashaev/dilog bridge `Vol(K)/ℏ²`, and the explicit positivity
-    hypotheses on `vol, ℏ`.
-
-LaTeX label: `conj:hecke-mass-trace`
+LaTeX label: `prop:hecke-mass-trace`
 
 ## References
-
-- [leitner2026] §4/hecke-mass-trace
-- [jones1987] https://doi.org/10.2307/1971403
-- [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
+- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987) 335–388, §5.
+- Ref: [kock2004] J. Kock, Frobenius Algebras and 2D Topological Quantum Field Theories, 2004, §2.3.
 -/
 
-namespace QOU.Braiding
+set_option autoImplicit false
 
-/-! ## §1.  Pre-Archimedean tier (formal `R`-valued trace) -/
+namespace QOU.Braiding.HeckeMassTrace
 
-namespace Pre
+open TensorProduct QOU.SchurWeyl QOU.SchurWeyl.HeckeCoset
 
-universe u
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- Pre-Arch data for the Markov trace computation of mass.
+/-- The mass integrand `Ψ = (φ ⊗ id) ∘ Δ`. -/
+def integrand (φ : A →ₗ[R] R) (Δ : A →ₗ[R] A ⊗[R] A) : A →ₗ[R] A :=
+  (TensorProduct.lid R A).toLinearMap ∘ₗ φ.rTensor A ∘ₗ Δ
 
-    Polymorphic in the ground field `R`.  Encodes the fibre-functor
-    image: the categorical trace becomes the Markov trace, and the
-    mass integrand becomes the Hecke mass element.  The Frobenius
-    norm of `tr_M(Φ_mass)` (computed in `R`, not `ℝ`) equals the
-    categorical mass. -/
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-structure MarkovMassData (R : Type u) [Field R] where
-  /-- The Markov trace of the mass element: `tr_M(Φ_mass(β))`. -/
-  markovTrace : R
-  /-- The Markov trace of the descended component: `tr_M(Φ^desc)`. -/
-  descendedTrace : R
-  /-- The Markov trace of the transient component: `tr_M(Φ^trans)`. -/
-  transientTrace : R
-  /-- Linearity of `tr_M`:
-      `tr_M(Φ_mass) = tr_M(Φ^desc) + tr_M(Φ^trans)`. -/
-  trace_decomposition :
-    markovTrace = descendedTrace + transientTrace
+theorem lid_rTensor_mul (φ : A →ₗ[R] R) (t : A ⊗[R] A) (y : A) :
+    TensorProduct.lid R A (φ.rTensor A (t * (1 ⊗ₜ y))) =
+      TensorProduct.lid R A (φ.rTensor A t) * y := by
+  induction t using TensorProduct.induction_on with
+  | zero => simp
+  | tmul a b => simp
+  | add s t hs ht => rw [add_mul, map_add, map_add, hs, ht, map_add, map_add, add_mul]
 
-/-- **Pre-Arch mass via the Markov trace.**
+/-- The mass integrand is left multiplication by its value at `1`. -/
+theorem integrand_apply (φ : A →ₗ[R] R) (Δ : A →ₗ[R] A ⊗[R] A)
+    (hΔ : ∀ x y, Δ (x * y) = Δ x * (1 ⊗ₜ y)) (x : A) :
+    integrand φ Δ x = integrand φ Δ 1 * x := by
+  have h := lid_rTensor_mul φ (Δ 1) x
+  rw [← hΔ, one_mul] at h
+  exact h
 
-    The categorical mass-squared equals the Frobenius pairing of
-    `tr_M(Φ_mass)` with itself, valued in `R`.  Caller supplies
-    the Frobenius pairing. -/
--- Ref: [leitner2026] §4/hecke-mass-trace
-def categoricalMassSquaredFromMarkov {R : Type u} [Field R]
-    (frobeniusPairing : R → R → R)
-    (d : MarkovMassData R) : R :=
-  frobeniusPairing d.markovTrace d.markovTrace
+/-- **The mass is the Markov trace of the Hecke mass element**, as an identity in `R`. -/
+-- Ref: [leitner2026] mass-theory/hecke-mass-trace.md
+theorem hecke_mass_trace {q qi z : R} (M : MarkovTraceFamily R q qi z) (n : ℕ)
+    (π : Hecke R q qi n →ₐ[R] A) (hπ : Function.Surjective π) (φ : A →ₗ[R] R)
+    (hφ : ∀ x, φ (π x) = M.tr n x) (Δ : A →ₗ[R] A ⊗[R] A)
+    (hΔ : ∀ x y, Δ (x * y) = Δ x * (1 ⊗ₜ y)) :
+    (∃ u, π u = integrand φ Δ 1) ∧
+    (∀ u, π u = integrand φ Δ 1 →
+      (∀ x, φ (integrand φ Δ (π x)) = M.tr n (u * x)) ∧
+      ∀ (x desc : Hecke R q qi n) (N : ℕ) (trans : Fin N → Hecke R q qi n),
+        u * x = desc + ∑ i, trans i →
+          φ (integrand φ Δ (π x)) = M.tr n desc + ∑ i, M.tr n (trans i)) ∧
+    ((∀ a, integrand φ Δ a = a) → ∀ x, φ (integrand φ Δ (π x)) = M.tr n x) := by
+  have key : ∀ u, π u = integrand φ Δ 1 → ∀ x, φ (integrand φ Δ (π x)) = M.tr n (u * x) :=
+    fun u hu x => by rw [integrand_apply φ Δ hΔ, ← hu, ← map_mul, hφ]
+  refine ⟨hπ _, fun u hu => ⟨key u hu, fun x desc N trans h => ?_⟩, fun h x => by rw [h, hφ]⟩
+  rw [key u hu, h, map_add, map_sum]
 
-end Pre
+/-- Families `b`, `b'` with `∑ φ (b i) • b' i = 1` give a comultiplication `x ↦ ∑ b i ⊗ b' i * x` of
+right modules whose mass integrand is the identity. -/
+theorem exists_comul {κ : Type*} [Fintype κ] (φ : A →ₗ[R] R) (b b' : κ → A)
+    (h : ∑ i, φ (b i) • b' i = 1) :
+    ∃ Δ : A →ₗ[R] A ⊗[R] A, (∀ x, Δ x = ∑ i, b i ⊗ₜ (b' i * x)) ∧
+      (∀ x y, Δ (x * y) = Δ x * (1 ⊗ₜ y)) ∧ ∀ x, integrand φ Δ x = x := by
+  refine ⟨∑ i, (TensorProduct.mk R A A (b i)) ∘ₗ LinearMap.mulLeft R (b' i), fun x => by simp,
+    fun x y => by simp [Finset.sum_mul, mul_assoc], fun x => ?_⟩
+  have e : integrand φ (∑ i, (TensorProduct.mk R A A (b i)) ∘ₗ LinearMap.mulLeft R (b' i)) x =
+      ∑ i, φ (b i) • (b' i * x) := by simp [integrand]
+  rw [e]
+  simp only [← smul_mul_assoc, ← Finset.sum_mul, h, one_mul]
 
-/-! ## §2.  Archimedean tier (post-τ realisation) -/
-
-namespace Arch
-
-/-! ## Mass via the Markov trace of the Hecke mass element -/
-
-/-- Data for the Markov trace computation of mass.
-
-    Encodes the fibre-functor image: the categorical trace becomes
-    the Markov trace, and the mass integrand becomes the Hecke mass
-    element.  The norm of tr_M(Φ_mass) equals the categorical mass.
-
-    Per `QOU.GroundRingAnnotations`, this is the Archimedean
-    realisation; the pre-Arch declaration lives in `Pre` above. -/
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-structure MarkovMassData where
-  /-- The Markov trace of the mass element: tr_M(Φ_mass(β)). -/
-  markovTrace : ℝ
-  /-- The Markov trace of the descended component: tr_M(Φ^desc). -/
-  descendedTrace : ℝ
-  /-- The Markov trace of the transient component: tr_M(Φ^trans). -/
-  transientTrace : ℝ
-  /-- Linearity of tr_M: tr_M(Φ_mass) = tr_M(Φ^desc) + tr_M(Φ^trans). -/
-  trace_decomposition : markovTrace = descendedTrace + transientTrace
-
-/-- **Trace-side mass** for `conj:hecke-mass-trace`.
-
-    This is the absolute value of the Markov trace of the Hecke mass
-    element, |tr_M(Φ_mass(β))|. The conjecture is that it equals the
-    categorical mass m(ϱ_β). This definition does not prove that; it names
-    the trace side. The theorems below are statements about this quantity.
-
-    The heuristic argument for the conjecture:
-    1. The fibre functor τ is exact and monoidal
-    2. τ sends the categorical trace to the Markov trace (Jones)
-    3. τ sends the mass integrand to the Hecke mass element (Schur–Weyl)
-    4. The norm over ℝ is the absolute value (step 4 of the sketch
-       `rem:hecke-mass-trace-sketch`; asserted, not proved) -/
--- Ref: [leitner2026] §4/hecke-mass-trace
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-noncomputable def categoricalMassFromMarkov (d : MarkovMassData) : ℝ :=
-  |d.markovTrace|
-
-/-- The mass decomposes via the triangle inequality. -/
--- Ref: [leitner2026] §4/hecke-mass-trace
-theorem mass_markov_upper_bound (d : MarkovMassData) :
-    categoricalMassFromMarkov d ≤
-    |d.descendedTrace| + |d.transientTrace| := by
-  unfold categoricalMassFromMarkov
-  rw [d.trace_decomposition]
-  exact abs_add_le d.descendedTrace d.transientTrace
-
-/-- Exact decomposition when both trace components are non-negative
-    (as guaranteed in the archimedean realisation, where trace values
-    are norms of holonomies and quantum dilogarithms). -/
--- Ref: [leitner2026] §4/hecke-mass-trace
--- Ref: [kassel1995] Ch. X (Hecke algebras and Markov trace)
---      — Kassel, "Quantum Groups," Springer GTM 155, 1995.
---      DOI: 10.1007/978-1-4612-0783-2
-theorem mass_markov_exact (d : MarkovMassData)
-    (h_desc : 0 ≤ d.descendedTrace)
-    (h_trans : 0 ≤ d.transientTrace) :
-    categoricalMassFromMarkov d =
-    |d.descendedTrace| + |d.transientTrace| := by
-  unfold categoricalMassFromMarkov
-  rw [d.trace_decomposition,
-      abs_of_nonneg (add_nonneg h_desc h_trans),
-      abs_of_nonneg h_desc,
-      abs_of_nonneg h_trans]
-
-/-- Compatibility with the archimedean mass formula:
-    |tr_M(Φ_mass)| = Vol(K) / ℏ_q² when the Markov trace evaluates
-    to the hyperbolic volume divided by the quantum Planck constant
-    squared.
-
-    The equality with the volume is a hypothesis here. It is not a
-    property of the terms of the dilogarithm tower
-    (`prop:short-smoothings-volume-zero`). -/
--- Ref: [leitner2026] §4/hecke-mass-trace
-theorem mass_markov_archimedean
-    (d : MarkovMassData)
-    (vol : ℝ) (hvol : 0 < vol)
-    (ℏ : ℝ) (hℏ : 0 < ℏ)
-    (h_eval : d.markovTrace = vol / ℏ ^ 2) :
-    categoricalMassFromMarkov d = vol / ℏ ^ 2 := by
-  unfold categoricalMassFromMarkov
-  rw [h_eval, abs_of_pos (div_pos hvol (pow_pos hℏ 2))]
-
-end Arch
-
-end QOU.Braiding
+end QOU.Braiding.HeckeMassTrace

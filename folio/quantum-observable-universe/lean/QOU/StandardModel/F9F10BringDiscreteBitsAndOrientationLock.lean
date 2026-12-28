@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `F9` & `F10` Bring-Curve Discrete Bits, Global Positivity & Unified `N32` Orientation Lock
@@ -59,34 +60,6 @@ compression in **`F9` (CKM ribbon-framing bit $k \in \{+1, 0, -1\}$)** and
 set_option autoImplicit false
 
 namespace QOU.StandardModel.F9F10BringDiscreteBitsAndOrientationLock
-
-/-! ## §0. Constructive Ordered-Ring Helpers -/
-
-section Helpers
-
-variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {v vi : R} (hv : v * vi = 1) (hv1 : 1 < v) : 0 < vi := by
-  have hvpos : 0 < v := lt_trans zero_lt_one hv1
-  rcases le_or_gt vi 0 with hle | hpos
-  · have h1 : v * vi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hvpos) hle
-    rw [hv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {v vi : R} (hv : v * vi = 1) (hv1 : 1 < v) : vi < 1 := by
-  have hvpos : 0 < v := lt_trans zero_lt_one hv1
-  have hmul : v * (1 - vi) = v - 1 := by
-    calc
-      v * (1 - vi) = v - v * vi := by ring
-      _ = v - 1 := by rw [hv]
-  rcases le_or_gt (1 - vi) 0 with hle | hpos
-  · have h1 : v * (1 - vi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hvpos) hle
-    rw [hmul] at h1
-    linarith
-  · linarith
-
-end Helpers
 
 /-! ## §1. Pure `[CommRing R]` Cleared Identities for `F9` & `F10` -/
 
@@ -308,8 +281,8 @@ theorem f9_framing_global_positivity_uniquely_selects_k_plus_one
     (ad_0 * cu - au * cd < ad_p * cu - au * cd) := by
   intro h q2
   have hvpos : 0 < v := lt_trans zero_lt_one hv1
-  have hvipos : 0 < vi := inv_pos_of_gt_one hv hv1
-  have hvilt1 : vi < 1 := inv_lt_one_of_gt_one hv hv1
+  have hvipos : 0 < vi := UnitGtOneDichotomy.pos_of_one_lt hv hv1
+  have hvilt1 : vi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hv hv1
   have hv2pos : 0 < v ^ 2 := by
     have : v ^ 2 = v * v := by ring
     rw [this]; exact mul_pos hvpos hvpos
@@ -416,8 +389,8 @@ theorem f9_n32_deck_ckm_enhancement_and_jarlskog_sign
     have hp := mul_pos h32 hf1
     linarith [hids.2.2]
   have hvpos : 0 < v := lt_trans zero_lt_one hv1
-  have hvipos : 0 < vi := inv_pos_of_gt_one hv hv1
-  have hvilt1 : vi < 1 := inv_lt_one_of_gt_one hv hv1
+  have hvipos : 0 < vi := UnitGtOneDichotomy.pos_of_one_lt hv hv1
+  have hvilt1 : vi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hv hv1
   have hhpos : 0 < h := by
     dsimp only [h]
     have : v ^ 2 - vi ^ 2 = (v - vi) * (v + vi) := by ring

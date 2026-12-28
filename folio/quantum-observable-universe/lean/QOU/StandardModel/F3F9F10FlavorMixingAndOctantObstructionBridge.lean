@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 set_option autoImplicit false
 
@@ -98,22 +99,6 @@ namespace QOU.StandardModel.F3F9F10FlavorMixingAndOctantObstructionBridge
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_unit_pos_lt_one {x xi : R} (hx : x * xi = 1) (hx1 : 1 < x) :
-    0 < xi ∧ xi < 1 ∧ 0 < x - xi := by
-  have hx_pos : 0 < x := lt_trans zero_lt_one hx1
-  have hxi_pos : 0 < xi := by
-    rcases lt_or_ge 0 xi with hpos | hle
-    · exact hpos
-    · exfalso
-      have hmul : x * xi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hx_pos) hle
-      rw [hx] at hmul
-      exact not_lt_of_ge hmul zero_lt_one
-  have h1mxi : 0 < 1 - xi := by
-    have hmul : 0 < (x - 1) * xi := mul_pos (sub_pos.mpr hx1) hxi_pos
-    have hid : (x - 1) * xi = 1 - xi := by linear_combination hx
-    linarith
-  exact ⟨hxi_pos, by linarith, by linarith⟩
 
 private lemma sq_pos_of_ne_zero {x : R} (hx : x ≠ 0) : 0 < x ^ 2 := by
   rcases lt_or_gt_of_ne hx with hlt | hgt
@@ -254,7 +239,7 @@ theorem f3_unnormalized_trace_obstruction_and_state_selector
     (16 * dP - 16 * h ^ 2 = 64 ∧ rInv < 16) ∧
     (0 < 16 * q3 q qi) := by
   intro h dP r0 rMul
-  obtain ⟨_, _, hh_pos⟩ := inv_unit_pos_lt_one hq hq1
+  obtain ⟨_, _, hh_pos⟩ := UnitGtOneDichotomy.bounds_of_one_lt hq hq1
   have hh2 : 0 < h ^ 2 := pow_pos hh_pos 2
   have hh4 : 0 < h ^ 4 := pow_pos hh_pos 4
   have hdP_eq : dP = 4 + h ^ 2 := by

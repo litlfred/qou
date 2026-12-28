@@ -9,7 +9,7 @@ For any plane curve `P(X, z) = 0`, in particular the colour cubic
 the branch points `∂P/∂X = 0`, the Cartan connection `X dz · H`
 prolonged by the classical jets `X⁽ᵏ⁾ = dᵏX/dzᵏ` has the multiplicative integral
 `exp ((∮ X dz) E₀)`: the jet levels `k ≥ 1` do not contribute. This is Step 4 of
-`conj:mi-sw-abelianisation` along a path, granted the Cartan hypothesis, which is not derived.
+`prop:mi-sw-abelianisation` along a path, granted the Cartan hypothesis, which is not derived.
 
 Archimedean step: T3 tendsto_orderedProd_spectral
 

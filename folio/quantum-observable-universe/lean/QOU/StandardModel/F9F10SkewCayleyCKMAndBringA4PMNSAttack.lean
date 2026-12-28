@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # F-Table Deep Frontier Attack #9 — `F9` (Skew-Cayley CKM Texture) & `F10` (Bring-`A₄` PMNS Projector Algebra & Charged-Lepton-Corrected TBM Sum Rules)
@@ -72,32 +73,6 @@ Pure Stage-T2 constructive ring-first formalization (`[CommRing R]` and `[CommRi
 set_option autoImplicit false
 
 namespace QOU.StandardModel.F9F10SkewCayleyCKMAndBringA4PMNSAttack
-
-/-! ## §0. Constructive Helpers -/
-
-section Helpers
-
-variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma h_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < q - qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hq2 : 0 < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq1 (by decide : 2 ≠ 0))
-  have hmul : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hinv
-  rcases le_or_gt (q - qi) 0 with hle | hpos
-  · have h1 : q * (q - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hmul] at h1
-    exact False.elim (not_lt_of_ge h1 hq2)
-  · exact hpos
-
-end Helpers
 
 /-! ## §1. Attack on `F9` — Cleared `3×3` Real & Complex Skew-Cayley Unitarity & `det = 1` -/
 
@@ -264,8 +239,8 @@ theorem f9_parameter_compression_and_jarlskog_scaling
   have hqinv : q * qi = 1 := by show v ^ 2 * vi ^ 2 = 1; linear_combination (v * vi + 1) * hvinv
   have hq1 : 1 < q := one_lt_pow₀ hv1 (by decide : 2 ≠ 0)
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hqinv hq1
-  have hhpos : 0 < h := h_pos_of_gt_one hqinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hqinv hq1
+  have hhpos : 0 < h := UnitGtOneDichotomy.sub_pos_of_one_lt hqinv hq1
   have hq2pos : 0 < q2 := add_pos hqpos hqipos
   have hq3pos : 0 < q3 := add_pos (add_pos (sq_pos_of_pos hqpos) zero_lt_one) (sq_pos_of_pos hqipos)
   have hq23_au : q2 * q3 * a_u = h := by
@@ -508,7 +483,7 @@ theorem f9_f10_honest_residual_gap_certificate
   intro h
   have hqinv : v ^ 2 * vi ^ 2 = 1 := by linear_combination (v * vi + 1) * hvinv
   have hq1 : 1 < v ^ 2 := one_lt_pow₀ hv1 (by decide : 2 ≠ 0)
-  have hhpos : 0 < h := h_pos_of_gt_one hqinv hq1
+  have hhpos : 0 < h := UnitGtOneDichotomy.sub_pos_of_one_lt hqinv hq1
   have hrib_eq : v * h - h = (v - 1) * h := by ring
   have hrib_pos : 0 < v * h - h := by rw [hrib_eq]; exact mul_pos (sub_pos.mpr hv1) hhpos
   have h1z23 : 0 < 1 - z23_sq := sub_pos.mpr hz23
@@ -560,7 +535,7 @@ theorem f9_f10_deep_frontier_attack_master_certificate
     (1 < 4 * c5 ∧ 3 * c5 < 1 ∧ 0 < 8 * (2 - (3 + (v ^ 2 - vi ^ 2) ^ 2) * (v ^ 2 - vi ^ 2))) := by
   have hqinv : v ^ 2 * vi ^ 2 = 1 := by linear_combination (v * vi + 1) * hvinv
   have hq1 : 1 < v ^ 2 := one_lt_pow₀ hv1 (by decide : 2 ≠ 0)
-  have hh_nn : 0 ≤ v ^ 2 - vi ^ 2 := le_of_lt (h_pos_of_gt_one hqinv hq1)
+  have hh_nn : 0 ≤ v ^ 2 - vi ^ 2 := le_of_lt (UnitGtOneDichotomy.sub_pos_of_one_lt hqinv hq1)
   have hF9 := f9_parameter_compression_and_jarlskog_scaling hvinv hv1 hau hcu hcd had
   have hTBM := f10_bring_a4_subgroup_and_cleared_tbm_orthogonality hs2 hs3
   have hSum := f10_tm1_tm2_and_charged_lepton_tbm_sum_rules hs13_pos hs13_lt1 htm1 htm2 hcl12 hcl23

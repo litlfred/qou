@@ -115,8 +115,68 @@ theorem rank_bound_of_functor {δ : ℂ} (T : TLCat ℂ δ ⥤ ModuleCat.{0} ℂ
     (Fintype.card ι : ℝ) ^ 2 ≤ Complex.normSq δ :=
   card_sq_le_normSq_loop (form_of_functor T b).1 (form_of_functor T b).2.2 h
 
+section OfForm
+
+variable {ι : Type} [Fintype ι] [DecidableEq ι] [Inhabited ι] {E X : ι → ι → K}
+
+/-- The standard basis of the image of one strand under the functor of a form. -/
+noncomputable def stdBasis (h1 : ∀ u b, ∑ a, E u a * X a b = if u = b then 1 else 0)
+    (h2 : ∀ a w, ∑ b, X a b * E b w = if a = w then 1 else 0) (hδ : ∑ a, ∑ b, X a b * E a b = δ) :
+    Module.Basis ι K ((formFunctor h1 h2 hδ).obj (obj δ 1)) :=
+  (Pi.basisFun K (Fin 1 → ι)).reindex (Equiv.funUnique (Fin 1) ι)
+
+theorem stdBasis_apply (h1 : ∀ u b, ∑ a, E u a * X a b = if u = b then 1 else 0)
+    (h2 : ∀ a w, ∑ b, X a b * E b w = if a = w then 1 else 0) (hδ : ∑ a, ∑ b, X a b * E a b = δ) (a : ι) (x : Fin 1 → ι) :
+    (show (Fin 1 → ι) → K from stdBasis h1 h2 hδ a) x = if x 0 = a then 1 else 0 := by
+  have e : (Equiv.funUnique (Fin 1) ι).symm a = fun _ => a := rfl
+  refine (congrFun (Module.Basis.reindex_apply (Pi.basisFun K (Fin 1 → ι)) (Equiv.funUnique (Fin 1) ι) a) x).trans ?_
+  rw [Pi.basisFun_apply, e, Pi.single_apply]
+  exact if_congr ⟨fun h => congrFun h 0, fun h => funext fun i => by rw [Subsingleton.elim i 0]; exact h⟩ rfl rfl
+
+/-- **The functor of a form has this form and this coform**, read through its tensor structure in the standard basis:
+`F(∩)(e_a ⊗ e_c) = E a c` and `F(∪)(1) = ∑ X a c • e_a ⊗ e_c`. -/
+theorem formOf_formFunctor (h1 : ∀ u b, ∑ a, E u a * X a b = if u = b then 1 else 0)
+    (h2 : ∀ a w, ∑ b, X a b * E b w = if a = w then 1 else 0) (hδ : ∑ a, ∑ b, X a b * E a b = δ) (a c : ι) :
+    formOf (formFunctor h1 h2 hδ) (stdBasis h1 h2 hδ) a c = E a c ∧
+      coformOf (formFunctor h1 h2 hδ) (stdBasis h1 h2 hδ) a c = X a c := by
+  let B := stdBasis h1 h2 hδ
+  have hw : ∀ (a c : ι) (x : Fin 2 → ι), wordTensor K ι 1 1 (B a ⊗ₜ B c) x = if x 0 = a ∧ x 1 = c then 1 else 0 := fun a c x => by
+    refine (wordTensor_tmul (a := 1) (b := 1) _ _ x).trans ?_
+    refine (congrArg₂ (· * ·) (stdBasis_apply h1 h2 hδ a _) (stdBasis_apply h1 h2 hδ c _)).trans ?_
+    change (if x 0 = a then (1 : K) else 0) * (if x 1 = c then 1 else 0) = _
+    split_ifs <;> simp_all
+  constructor
+  · change ((formFunctor h1 h2 hδ).map (dg (TLRect.Cap 0))).hom (wordTensor K ι 1 1 (B a ⊗ₜ B c)) ![] = E a c
+    refine (TLRectFibre.apply_eq_sum ((formFunctor h1 h2 hδ).map (dg (TLRect.Cap 0))).hom _ ![]).trans ?_
+    refine (Fintype.sum_eq_single (![a, c] : Fin 2 → ι) fun y hy => ?_).trans ?_
+    · refine (congrArg (_ * ·) ((hw a c y).trans (if_neg fun h => hy ?_))).trans (mul_zero _)
+      funext i; fin_cases i <;> simp [h.1, h.2]
+    · refine (congrArg₂ (· * ·) (formFunctor_cap_cup h1 h2 hδ a c).1 ((hw a c _).trans (if_pos ⟨rfl, rfl⟩))).trans (mul_one _)
+  · have h : (wordTensor K ι 1 1).symm (((formFunctor h1 h2 hδ).map (dg (TLRect.Cup 0))).hom (wordUnit K ι 1))
+        = ∑ a, ∑ c, X a c • (B a ⊗ₜ[K] B c) := by
+      rw [LinearEquiv.symm_apply_eq]
+      funext x
+      have hx : x = ![x 0, x 1] := by funext i; fin_cases i <;> rfl
+      have l : ((formFunctor h1 h2 hδ).map (dg (TLRect.Cup 0))).hom (wordUnit K ι 1) x = X (x 0) (x 1) := by
+        refine (TLRectFibre.apply_eq_sum ((formFunctor h1 h2 hδ).map (dg (TLRect.Cup 0))).hom _ x).trans ?_
+        refine (Fintype.sum_eq_single (![] : Fin 0 → ι) fun y hy => absurd (Subsingleton.elim y _) hy).trans ?_
+        rw [hx]
+        exact (congrArg (· * (1 : K)) (formFunctor_cap_cup h1 h2 hδ (x 0) (x 1)).2).trans (mul_one _)
+      refine l.trans ?_
+      simp only [map_sum, map_smul]
+      rw [Finset.sum_apply]
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      refine Eq.symm (((Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun c _ => congrArg (X a c * ·) (hw a c x))).trans ?_)
+      simp [ite_and]
+    change (B.tensorProduct B).repr ((wordTensor K ι 1 1).symm
+      (((formFunctor h1 h2 hδ).map (dg (TLRect.Cup 0))).hom (wordUnit K ι 1))) (a, c) = X a c
+    rw [h]
+    simp [Finsupp.single_apply]
+
+end OfForm
+
 /-- **Every item of `prop:fibre-functors-from-forms`.** (1) An invertible form `E` with inverse `X` and `Tr(X Eᵀ) = δ` gives a linear
-monoidal functor that sends one strand to the free module on the letters, the cap to `E` and the cup to `X`. (2) Every rank `n + 3`
+monoidal functor that sends one strand to a free module with a basis in which its form is `E` and its coform is `X`. (2) Every rank `n + 3`
 occurs, over every commutative ring and for every `δ`. (3) Every rank `n + 2` occurs with a faithful functor if
 `q² + (δ - n) q + 1 = 0` has a solution; over `ℂ` it always has one, and over `ℝ` it has one for `δ ≤ n - 2`, which holds for
 `δ = -(q + q⁻¹)` with `q > 0`. (4) Let `T` be a linear monoidal functor and `b` a basis of the image of one strand. The values of `T` on
@@ -126,10 +186,8 @@ theorem fibre_functors_from_forms_every_item :
     (∀ {K : Type u} [CommRing K] {δ : K} {ι : Type} [Fintype ι] [DecidableEq ι] [Inhabited ι] {E X : ι → ι → K},
       (∀ u b, ∑ a, E u a * X a b = if u = b then 1 else 0) → (∀ a w, ∑ b, X a b * E b w = if a = w then 1 else 0) →
       ∑ a, ∑ b, X a b * E a b = δ →
-      ∃ F : TLCat K δ ⥤ ModuleCat.{u} K, Nonempty F.Monoidal ∧ F.Additive ∧ F.Linear K ∧
-        ∃ e : ∀ n, F.obj (obj δ n) ≃ₗ[K] ((Fin n → ι) → K),
-          (∀ v, e 0 ((F.map (dg (TLRect.Cap 0))).hom v) ![] = ∑ a, ∑ b, E a b * e 2 v ![a, b]) ∧
-          ∀ v a b, e 2 ((F.map (dg (TLRect.Cup 0))).hom v) ![a, b] = X a b * e 0 v ![]) ∧
+      ∃ (F : TLCat K δ ⥤ ModuleCat.{u} K) (_ : F.Monoidal), F.Additive ∧ F.Linear K ∧
+        ∃ b : Module.Basis ι K (F.obj (obj δ 1)), ∀ a c, formOf F b a c = E a c ∧ coformOf F b a c = X a c) ∧
     (∀ {K : Type u} [CommRing K] (δ : K) (n : ℕ), ∃ F : TLCat K δ ⥤ ModuleCat.{u} K, Nonempty F.Monoidal ∧ F.Additive ∧ F.Linear K ∧
       Nonempty (Module.Basis (Fin (n + 3)) K (F.obj (obj δ 1)))) ∧
     ((∀ {K : Type u} [CommRing K] {q δ : K} (n : ℕ), q ^ 2 + (δ - n) * q + 1 = 0 →
@@ -148,19 +206,13 @@ theorem fibre_functors_from_forms_every_item :
     ∀ {δ : ℂ} (T : TLCat ℂ δ ⥤ ModuleCat.{0} ℂ) [T.Monoidal] [T.Linear ℂ] {ι : Type} [Fintype ι] [DecidableEq ι]
       (b : Module.Basis ι ℂ (T.obj (obj δ 1))) (ε : ℂ), (∀ a c, coformOf T b a c = ε * star (formOf T b a c)) →
       (Fintype.card ι : ℝ) ^ 2 ≤ Complex.normSq δ := by
-  refine ⟨fun h1 h2 hδ => ⟨formFunctor h1 h2 hδ, ⟨inferInstance⟩, inferInstance, inferInstance, fun n => LinearEquiv.refl _ _,
-      fun v => ?_, fun v a b => ?_⟩, fun δ n => exists_fibre_three_le δ n,
+  refine ⟨fun h1 h2 hδ => ⟨formFunctor h1 h2 hδ, inferInstance, inferInstance, inferInstance, stdBasis h1 h2 hδ,
+      formOf_formFunctor h1 h2 hδ⟩, fun δ n => exists_fibre_three_le δ n,
     ⟨fun n h => exists_fibre_of_root n h, exists_fibre_complex, fun h => exists_fibre_real h, fun q n hq => ?_⟩,
     fun T _ _ _ _ _ b => form_of_functor T b, fun T _ _ _ _ _ b ε h => rank_bound_of_functor T b ε h⟩
-  · refine (TLRectFibre.apply_eq_sum ((formFunctor h1 h2 hδ).map (dg (TLRect.Cap 0))).hom v ![]).trans ?_
-    rw [← (finTwoArrowEquiv _).symm.sum_comp, Fintype.sum_prod_type]
-    exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => congrArg (· * v ![a, b]) (formFunctor_cap_cup h1 h2 hδ a b).1
-  · refine (TLRectFibre.apply_eq_sum ((formFunctor h1 h2 hδ).map (dg (TLRect.Cup 0))).hom v ![a, b]).trans ?_
-    refine (Fintype.sum_eq_single (![] : Fin 0 → _) fun y hy => absurd (Subsingleton.elim y _) hy).trans ?_
-    exact congrArg (· * v ![]) (formFunctor_cap_cup h1 h2 hδ a b).2
-  · have h1 : 0 ≤ q⁻¹ * (q - 1) ^ 2 := mul_nonneg (inv_nonneg.2 hq.le) (sq_nonneg _)
-    have h2 : q⁻¹ * (q - 1) ^ 2 = q + q⁻¹ - 2 := by linear_combination (q - 2) * mul_inv_cancel₀ hq.ne'
-    have h3 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+  have h1 : 0 ≤ q⁻¹ * (q - 1) ^ 2 := mul_nonneg (inv_nonneg.2 hq.le) (sq_nonneg _)
+  have h2 : q⁻¹ * (q - 1) ^ 2 = q + q⁻¹ - 2 := by linear_combination (q - 2) * mul_inv_cancel₀ hq.ne'
+  have h3 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  linarith
 
 end QOU.HeckeTemperleyLieb.FormFibre

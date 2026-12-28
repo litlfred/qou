@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "6e9390e6879f4f4089a1a8820c86eb5209bcab10",
         "evidence": "Read the Lean theorem named by lean.ref against the statement and the narrative proof. One theorem states every numbered item of the block with the same hypotheses, over a commutative ring where the page says so; the narrative proof follows the same steps. Compiled with exit 0, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "712382db6008",
+          "ts": "1d9161909cff",
+          "lean": "8ce20320db92",
+          "lean_statement": "e0a92370bff1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "de71260396c7f947a37388af46df1aa3ac134f1a",
+        "evidence": "fibre_functors_from_forms_every_item: item 1 now gives a monoidal functor and a basis of the image of one strand in which its form is E and its coform is X (formOf, coformOf, read through the tensor structure); items 2 to 4 as before; the narrative proof gives the same steps."
       }
     ]
   }

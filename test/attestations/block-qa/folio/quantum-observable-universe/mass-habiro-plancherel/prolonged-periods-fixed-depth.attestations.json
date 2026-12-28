@@ -324,6 +324,23 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0c32c9b61d9c",
+          "ts": "b64f556b9745",
+          "lean": "bb936c3dbbec",
+          "lean_statement": "5be49a983a5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0f908ce4199b33ed1c950d95e5e401236b169400",
+        "evidence": "prolonged_periods_fixed_depth: Cayley-Hamilton recurrence of depth at most the rank.",
+        "notes": "Refreshes a verdict that was stale because the text changed. Only the text of one link changed. Written by the author of the text change, not an independent reading."
       }
     ],
     "proof-rater-strategy-clarity": [

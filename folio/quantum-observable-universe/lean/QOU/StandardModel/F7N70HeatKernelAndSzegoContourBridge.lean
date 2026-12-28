@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `F7` & `N70` — 2-Loop Bloch–Schwinger Heat-Kernel Propagator Difference & Bring Reeb-Twisted Schwarz–Szegő / Selberg-Zeta Contour Bridge
@@ -59,25 +60,6 @@ open Finset
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hmul : q * (1 - qi) = q - 1 := by
-    calc q * (1 - qi) = q - q * qi := by ring
-      _ = q - 1 := by rw [hinv]
-  rcases le_or_gt (1 - qi) 0 with hle | hpos
-  · have h1 : q * (1 - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hmul] at h1
-    linarith
-  · linarith
 
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
@@ -374,8 +356,8 @@ theorem f7_heat_kernel_propagator_positivity_and_schur_normalization
     (0 < 216 * (1 - qi ^ 2) ∧
       216 * (1 - qi ^ 2) < 216 * (1 - qi ^ 2) + 27 * (1 - qi ^ 4) + 8 * (1 - qi ^ 6)) ∧
     (8 * pi_R * c_2 = H_1L * Delta_B3 ∧ 2 * r * (q + qi) = 4 * pi_R * H_1L ∧ 0 < c_2) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hqi2_pos : 0 < qi ^ 2 := by
     have : qi ^ 2 = qi * qi := by ring
     rw [this]; exact mul_pos hqipos hqipos
@@ -446,7 +428,7 @@ theorem n70_analytic_convergence_radius_and_f2_even_ceiling_lock
       bringSelbergDetDeriv ((q - qi) * q ^ n) 1 < 0 ∧
       1 < F_n) := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqilt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqilt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hhpos : 0 < q - qi := by linarith
   have hpow_mono : ∀ {a b : ℕ}, a ≤ b → q ^ a ≤ q ^ b := fun {a b} hab =>
     pow_le_pow_right₀ (le_of_lt hq1) hab
@@ -527,7 +509,7 @@ theorem f7_n70_honest_analytic_residual_boundary
     (kap1 ≠ kap2 → kap1 * Delta ≠ kap2 * Delta) ∧
     (c1 ≠ c2 → 1 - c1 * (q - qi) * q ^ n ≠ 1 - c2 * (q - qi) * q ^ n) := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqilt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqilt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hhpos : 0 < q - qi := by linarith
   have hlam : 0 < (q - qi) * q ^ n := mul_pos hhpos (pow_pos hqpos n)
   refine ⟨?_, ?_⟩
