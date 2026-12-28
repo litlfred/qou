@@ -27,3 +27,5 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 - Not on GitHub yet. Patch: project files hecke-premises/hecke-premises.patch.
 - On approval: copy WenzlSchurElementInstances.lean and lusztig-canonical-basis-q-eq-1.{lean,md,ts} of main to fsh-guts with --no-remove, owner-rulings row, issue, PR.
 - Same kind, still open: MathlibExt.PNeqNpEquivalence.WenzlCriterion (its predicate is free too).
+
+## 2026-12-28 afternoon UTC: approved by the owner; PR 21282 ready, checks green on 0b3dbf42b21, handed to the merge manager. Close this bean when it merges.

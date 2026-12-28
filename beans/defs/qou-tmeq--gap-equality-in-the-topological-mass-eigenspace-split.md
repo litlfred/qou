@@ -57,3 +57,5 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 
 ## 2026-12-28 09:10Z
 Settled, pending the owner's tap. The conjecture is false for the mass: a transient cycle of nonzero mass changes the mass but none of the traces, and the brane tower contains such a cycle. For the trace value the equality is true, on the full tower and for an algebra of any rank. The replacement theorem is proved in Lean, has been reviewed independently twice, and passes the merge checks. Two owner cards are open in 'Prove Bloch group and Borel regulator results'; nothing is pushed until they are answered.
+
+## 2026-12-28 afternoon UTC: approved by the owner; PR 21282 ready, checks green on 0b3dbf42b21, handed to the merge manager. Close this bean when it merges.
