@@ -58,6 +58,5 @@
     "scriptHash": "de17984444d2",
     "scriptCommitSha": "a1d1bd6d766a28a318e6ec2b7ac86308da54e401",
     "runtime": "seconds, exact deterministic (no RNG)"
-  },
-  "scriptFile": "qcollatz_divergence_probe.py"
+  }
 }

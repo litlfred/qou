@@ -43,6 +43,5 @@
   "constant_power": false
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "symbolic q and the test value q = 3/2 only; never evaluates at the aether modulus q0",
- "scriptFile": "racah_sg_check.py"
+ "q0AnchorReason": "symbolic q and the test value q = 3/2 only; never evaluates at the aether modulus q0"
 }
