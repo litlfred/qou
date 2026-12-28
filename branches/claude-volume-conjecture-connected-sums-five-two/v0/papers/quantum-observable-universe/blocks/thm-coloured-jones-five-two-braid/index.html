@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:coloured-jones-five-two-braid</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-coloured-jones-five-two-braid",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:coloured-jones-five-two-braid",
+  "kind": "theorem",
+  "title": "The coloured Jones polynomials of a closed braid for the knot 5_2",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots"
+  ],
+  "tags": [
+    "coloured-jones",
+    "five-two",
+    "braid-closure",
+    "twist-knots"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.FigureEightClosure.fiveTwo_braid_diagram",
+  "text": "coloured-jones-five-two-braid.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-coloured-jones-five-two-braid/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:coloured-jones-five-two-braid</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-coloured-jones-five-two-braid</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:coloured-jones-five-two-braid">en/quantum-observable-universe/#thm:coloured-jones-five-two-braid</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.11.11</span> <strong>The coloured Jones polynomials of a closed braid for the knot 5_2.</strong> <em>Let <code class="language-math math-inline">J_N(q) \in \mathbb{Z}[q^{\pm 1}]</code> be the coloured Jones polynomial of <a href="../../../../../en/quantum-observable-universe/#thm:coloured-jones-twist-knots">the diagram of the twist knot <code class="language-math math-inline">5_2</code></a> in the <code class="language-math math-inline">N</code>-dimensional
+representation, with value <code class="language-math math-inline">1</code> at the unknot. The coloured Jones polynomial of the closed braid</em></p>
+<pre><code class="language-math math-display">\widehat{\beta}, \qquad \beta = \sigma_1^3\, \sigma_2\, \sigma_1^{-1}\, \sigma_2,</code></pre>
+<p><em>is <code class="language-math math-inline">J_N(q^{-1})</code> for every <code class="language-math math-inline">N \ge 1</code>. This holds over every commutative ring and at every unit <code class="language-math math-inline">q^{1/4}</code>.</em></p>
+<p>The closure of <code class="language-math math-inline">\beta</code> is the knot <code class="language-math math-inline">5_2</code> in one of its two mirror images, and the twist knot diagram shows the other one. The value at <code class="language-math math-inline">q^{-1}</code> is the value of the mirror
+image. The theorem compares the polynomials by a computation. It does not use that the two knots are the same.</p>
+<p><strong>Proof.</strong> The idea is to close one strand of the braid, and then to turn the picture by a quarter turn until only a clasp and four crossings in a row are left.</p>
+<p>Let <code class="language-math math-inline">V</code> be the representation of dimension <code class="language-math math-inline">N = m + 1</code>, let <code class="language-math math-inline">\check R</code> be the action of a crossing on <code class="language-math math-inline">V \otimes V</code>, and let <code class="language-math math-inline">\theta</code> be the factor of a curl. For an operator <code class="language-math math-inline">Z</code> on <code class="language-math math-inline">V \otimes V</code> let
+<code class="language-math math-inline">\operatorname{rot} Z</code> be its quarter turn: one input is bent up to an output, and one output is bent down to an input. Then <code class="language-math math-inline">\operatorname{rot} \check R = \check R^{-1}</code> and
+<code class="language-math math-inline">\operatorname{rot}\operatorname{rot} \check R^k = \check R^k</code>. Put <code class="language-math math-inline">X = \operatorname{rot}(\check R^2)</code> and <code class="language-math math-inline">\bar X = \operatorname{rot}(\check R^{-2})</code>. These are the two clasps. Work first where <code class="language-math math-inline">q</code> is generic.</p>
+<p><em>Step 1: close the third strand.</em> The braid is conjugate to <code class="language-math math-inline">\sigma_2 \sigma_1^{-1} \sigma_2 \sigma_1^3</code>. Only the two letters <code class="language-math math-inline">\sigma_2</code> touch the third strand. When it is closed, the first three letters
+become an operator on two strands, the hook. A quarter turn of the hook is <code class="language-math math-inline">\pm \bar X \check R</code>. So the state sum is</p>
+<pre><code class="language-math math-display">(-1)^m \operatorname{tr}\bigl((K \otimes K)\, \check R\, \rho\, \bar X\bigr), \qquad \rho = \operatorname{rot}(\check R^3),</code></pre>
+<p>where <code class="language-math math-inline">K</code> is the weight that makes the closure invariant.</p>
+<p><em>Step 2: slide a crossing through a cup.</em> For every <code class="language-math math-inline">k \ge 1</code></p>
+<pre><code class="language-math math-display">\check R \cdot \operatorname{rot}(\check R^{k+1}) \;=\; (-1)^m \theta^{-1} \operatorname{rot}\bigl(\check R^{-1} \operatorname{rot}(\check R^k)\bigr).</code></pre>
+<p>To see this, draw <code class="language-math math-inline">\operatorname{rot}(\check R^{k+1})</code> as <code class="language-math math-inline">k + 1</code> crossings with a cup below. The crossing next to the cup turns into its inverse on the other side of the cup. The other <code class="language-math math-inline">k</code> crossings now lie between
+<code class="language-math math-inline">\check R</code> and <code class="language-math math-inline">\check R^{-1}</code> on the last two of three strands. By the braid relation they slide to the first two strands. The crossing that is left at the cup is a curl, and it gives the
+factor <code class="language-math math-inline">(-1)^m\theta^{-1}</code>.</p>
+<p><em>Step 3: turn back.</em> By step 2 with <code class="language-math math-inline">k = 2</code>, <code class="language-math math-inline">\check R \rho</code> is <code class="language-math math-inline">(-1)^m\theta^{-1} \operatorname{rot}(\check R^{-1} X)</code>. Move this quarter turn to the other factor of the trace, where it turns <code class="language-math math-inline">\bar X</code> into
+<code class="language-math math-inline">\check R^{-2}</code>. This leaves the trace of <code class="language-math math-inline">\check R^{-1} X \check R^{-2}</code>. The two clasps differ by one crossing, <code class="language-math math-inline">X = (-1)^m \theta^{-1} \check R^{-1} \bar X</code>, and <code class="language-math math-inline">\bar X</code> commutes with <code class="language-math math-inline">\check R</code>. So the state sum is</p>
+<pre><code class="language-math math-display">(-1)^m\, \theta^{-2} \operatorname{tr}\bigl((K \otimes K)\, \bar X\, \check R^{-4}\bigr).</code></pre>
+<p><em>Step 4: compare.</em> The state sum of the diagram of <code class="language-math math-inline">5_2</code> is the same expression with <code class="language-math math-inline">X \check R^4</code> in place of <code class="language-math math-inline">\bar X \check R^{-4}</code>, by the proof of <a href="../../../../../en/quantum-observable-universe/#thm:coloured-jones-twist-knots">the formula for twist knots</a>.
+On each irreducible summand of <code class="language-math math-inline">V \otimes V</code> these operators are numbers, and <code class="language-math math-inline">\bar X \check R^{-4}</code> at <code class="language-math math-inline">q</code> is the number of <code class="language-math math-inline">X \check R^4</code> at <code class="language-math math-inline">q^{-1}</code>. The writhe of the braid is <code class="language-math math-inline">4</code> and the writhe of the diagram is
+<code class="language-math math-inline">-6</code>, and together with <code class="language-math math-inline">\theta^{-2}</code> the framing factors agree. So the two normalised polynomials agree for generic <code class="language-math math-inline">q</code>, up to <code class="language-math math-inline">q \mapsto q^{-1}</code>. Both have integer coefficients, so they agree at every unit of every
+commutative ring. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:coloured-jones-five-two-braid</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The coloured Jones polynomials of a closed braid for the knot 5_2</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots</dd>
+<dt>tags</dt><dd><ul><li>coloured-jones</li><li>five-two</li><li>braid-closure</li><li>twist-knots</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.QuantumSl2.FigureEightClosure.fiveTwo_braid_diagram</dd>
+<dt>text</dt><dd>coloured-jones-five-two-braid.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

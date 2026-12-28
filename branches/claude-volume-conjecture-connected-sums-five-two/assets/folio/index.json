@@ -42305,6 +42305,16 @@
           "size": "4.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/FiveTwoBraid.lean",
+          "bytes": 8330,
+          "size": "8.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/FiveTwoClosure.lean",
+          "bytes": 12948,
+          "size": "12.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/FlagCell.lean",
           "bytes": 17707,
           "size": "17.3 KB"
@@ -45828,6 +45838,11 @@
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/RossoJonesTwoRow.lean",
           "bytes": 4143,
           "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/RotatedCrossing.lean",
+          "bytes": 10938,
+          "size": "10.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/RoundedWaterfillExchange.lean",
@@ -67411,7 +67426,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1121070,
+          "bytes": 1121133,
           "size": "1.1 MB"
         },
         {
@@ -103621,8 +103636,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/ConnectedSumVolume/ConnectedSums.lean",
-          "bytes": 4806,
-          "size": "4.7 KB"
+          "bytes": 5067,
+          "size": "4.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/ConnectedSumVolume/GrowthRate.lean",
@@ -103631,8 +103646,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/ConnectedSumVolume/VolumeSums.lean",
-          "bytes": 1915,
-          "size": "1.9 KB"
+          "bytes": 2154,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/ContentVarianceLeadingConstant.lean",
@@ -104048,6 +104063,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoAngleSum.lean",
           "bytes": 2134,
           "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoBraidVolume.lean",
+          "bytes": 2503,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoNinthPower.lean",
@@ -136916,8 +136936,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoVolume/ColouredJones.lean",
-          "bytes": 4623,
-          "size": "4.5 KB"
+          "bytes": 2792,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoVolume/Contour.lean",
@@ -204426,18 +204446,33 @@
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/coloured-jones-connected-sum-volume.jsonld",
-          "bytes": 1255,
-          "size": "1.2 KB"
+          "bytes": 1418,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/coloured-jones-connected-sum-volume.md",
-          "bytes": 3314,
-          "size": "3.2 KB"
+          "bytes": 3758,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/coloured-jones-connected-sum-volume.ts",
-          "bytes": 1541,
-          "size": "1.5 KB"
+          "bytes": 1620,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid.jsonld",
+          "bytes": 801,
+          "size": "801 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid.md",
+          "bytes": 3873,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid.ts",
+          "bytes": 988,
+          "size": "988 B"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/conj-atom-braid-exterior-algebra.jsonld",
@@ -208516,7 +208551,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/mass-archimedean-realisation.ts",
-          "bytes": 34771,
+          "bytes": 34812,
           "size": "34.0 KB"
         },
         {
@@ -212456,8 +212491,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-five-two.ts",
-          "bytes": 1365,
-          "size": "1.3 KB"
+          "bytes": 1442,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/wedderburn-as-noncomm-fourier-context.jsonld",

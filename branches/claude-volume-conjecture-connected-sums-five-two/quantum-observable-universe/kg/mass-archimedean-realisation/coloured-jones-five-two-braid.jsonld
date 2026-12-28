@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-coloured-jones-five-two-braid",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:coloured-jones-five-two-braid",
+  "kind": "theorem",
+  "title": "The coloured Jones polynomials of a closed braid for the knot 5_2",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots"
+  ],
+  "tags": [
+    "coloured-jones",
+    "five-two",
+    "braid-closure",
+    "twist-knots"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.FigureEightClosure.fiveTwo_braid_diagram",
+  "text": "coloured-jones-five-two-braid.md",
+  "provenance": "authored"
+}

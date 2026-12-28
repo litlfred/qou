@@ -148,32 +148,32 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/666d3c2cd6ab8b6564a68ddaf41b3ff29583e350/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     },
     {
      "path": "folio/quantum-observable-universe/lifting-and-descent",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/666d3c2cd6ab8b6564a68ddaf41b3ff29583e350/folio/quantum-observable-universe/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/666d3c2cd6ab8b6564a68ddaf41b3ff29583e350/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
+     "href": "https://github.com/litlfred/qou/tree/666d3c2cd6ab8b6564a68ddaf41b3ff29583e350/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core/Cech",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lean/QOU/Core/Cech"
+     "href": "https://github.com/litlfred/qou/tree/666d3c2cd6ab8b6564a68ddaf41b3ff29583e350/folio/quantum-observable-universe/lean/QOU/Core/Cech"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/666d3c2cd6ab8b6564a68ddaf41b3ff29583e350/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
     }
    ]
   }

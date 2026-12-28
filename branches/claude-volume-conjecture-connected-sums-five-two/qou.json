@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8",
-  "sourceCommitSha": "c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8",
-  "sourceTree": "f9131eeec25947c9ce2739d678e2bb75cb07102b",
-  "sourceCommitAt": "2026-12-28T20:44:06Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
+  "sourceCommitSha": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
+  "sourceTree": "84b4762be15314aa4bba889b95e85d6a27059de6",
+  "sourceCommitAt": "2026-12-28T21:13:33Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5264,
+    "QaAttestation": 5265,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -27624,6 +27624,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid (folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/complex-mass-constituent-functional",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/mass-archimedean-realisation/complex-mass-constituent-functional",
@@ -54384,7 +54393,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 58894,
+      "fileCount": 58901,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54615,7 +54624,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5264,
+      "fileCount": 5265,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54789,7 +54798,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 31746,
+      "fileCount": 31750,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -70647,8 +70656,8 @@
   ],
   "staging": {
     "branch": "claude/volume-conjecture-connected-sums-five-two",
-    "sha": "c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8",
+    "sha": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
     "pr": "claude/volume-conjecture-connected-sums-five-two",
-    "run": "52384603145"
+    "run": "52391475454"
   }
 }
