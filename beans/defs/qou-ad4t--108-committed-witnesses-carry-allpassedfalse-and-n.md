@@ -584,3 +584,9 @@ Slice 1 takes the 14 reds outside the claimed folders: computations/{alpha_em, h
   2. meson binding_cut_entropy `overshoot_band_lower_edge`: hardcoded 1.6878, but min ratio is now -0.0351 (W2 born-deuteron weighting went negative). A1 `no_derived_weighting_reaches_ame` computes 1, because W2 E0*S_vN is below B_AME by being negative.
   3. phase2 m_e Hecke `approach_C_path_a_lands_at_minus_m_e`: path_a ratio 0.9855 against 1835.15 (-9.99e8 ppb). The witness `finding` text ("hits to ~470 ppb") is stale; the placeholder values it relied on have changed.
   4. dn2m stage20 mw24/mw98: the producer reads `QOU_DN2M_S8_DIR`, default `/tmp/s19`, so it cannot be reproduced from the repo. The inputs need committing or pinning.
+
+### 2026-12-28 diagnosis of the four value-changing reds
+1. alpha_em period_qdeformation V3: the live y_λ gives r(q) = y_[2]/y_[1,1] = q^2 + 1 + q^-2 (convention D), so r = 15 has roots 2 ± sqrt3, i.e. 0.2679 and 3.7321. The docstring's q15 = 0.62556 comes from the old (convention C) y_λ. The root window [3, 4] and the range check (0.6, 0.65) disagree with each other and with D. Its "matches NO candidate" conclusion needs recomputing at q15 = 2 - sqrt3.
+2. meson binding_cut_entropy: W2 reads cost_t_lambda from computations/deuteron-real-sdp.witness.json, which now has t_(5,1) = -0.0539 (and float64 values). The docstring premise "all four support characters positive (addendum 17)" no longer holds, so W2 is not a probability vector and its S_vN = -0.0187 means nothing. Both reds (A1 and A4) come from that.
+3. phase2 m_e Hecke approach C: path_a ratio 0.9855 against 1835.15. The "~470 ppb" finding rested on placeholder M_p, M_e values that have since changed.
+4. dn2m stage20 mw24/mw98: inputs come from /tmp/s19 (QOU_DN2M_S8_DIR) and cannot be reproduced.
