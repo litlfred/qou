@@ -24,11 +24,9 @@ def eul (q : ℂ) (m : ℕ) : ℂ := (-1) ^ m * q ^ (m * (m + 1) / 2) / qPochFin
 /-- The Lambert term `q^{j+1}/(1 − q^{j+1})`. -/
 def lamb (q : ℂ) (j : ℕ) : ℂ := q ^ (j + 1) / (1 - q ^ (j + 1))
 
-/-- `∑ k a_k x^k`, the Euler derivative of `A(x) = ∑ a_k x^k`. -/
-def gD (q x : ℂ) : ℂ := ∑' k : ℕ, (k : ℂ) * (gCoef q k * x ^ k)
-
-/-- The loss factor `16 e^{2Z/y}/y³` in the bounds of the `q`-series for `|q| ≤ e^{−y}`, `Z = π²/6`. -/
-def serK (y : ℝ) : ℝ := 16 * Real.exp ((∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ 2) / y) ^ 2 / y ^ 3
+/-- The loss factor `16 e^{4/y}/y³` in the bounds of the `q`-series for `|q| ≤ e^{−y}`. The `2` in the
+exponent is a bound for `∑ 1/n²`. -/
+def serK (y : ℝ) : ℝ := 16 * Real.exp (2 / y) ^ 2 / y ^ 3
 
 /-- A function of `(ζ, b)`, analytic for `Re b > 0`, that extends the state integral of the figure-eight
 knot. There is exactly one (`Complex.Faddeev.exists_state_extension`). -/

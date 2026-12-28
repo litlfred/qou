@@ -19,8 +19,8 @@ open QOU.QCalculus.GaroufalidisWheelerSlash QOU.QCalculus.GaroufalidisWheelerFig
 
 /-- A power of the loss factor is at most `e^{C/y}`. -/
 theorem serK_exp : ∃ C : ℝ, 0 < C ∧ ∀ y : ℝ, 0 < y → y ≤ 1 → 13 * (1 + serK y) ^ 3 / y ≤ Real.exp (C / y) := by
-  obtain ⟨Z, hZ⟩ : ∃ Z, Z = ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ 2 := ⟨_, rfl⟩
-  have Z0 : 0 ≤ Z := hZ ▸ tsum_nonneg fun n => by positivity
+  obtain ⟨Z, hZ⟩ : ∃ Z : ℝ, Z = 2 := ⟨_, rfl⟩
+  have Z0 : 0 ≤ Z := by rw [hZ]; norm_num
   refine ⟨13 + 3 * (102 + (2 * Z + 1)) + 1, by positivity, fun y y0 y1 => ?_⟩
   have cst : ∀ c : ℝ, 0 ≤ c → c ≤ Real.exp (c / y) := fun c hc => by
     have : c ≤ c / y := le_div_self hc y0 y1
@@ -32,7 +32,7 @@ theorem serK_exp : ∃ C : ℝ, 0 < C ∧ ∀ y : ℝ, 0 < y → y ≤ 1 → 13 
   have E1 : 1 ≤ Real.exp ((2 * Z + 1) / y) := Real.one_le_exp (by positivity)
   have k : 1 + serK y ≤ 102 * Real.exp ((2 * Z + 1) / y) := by
     have e : serK y = 16 * Real.exp (2 * Z / y) * (1 / y ^ 3) := by
-      rw [serK, ← hZ, ← Real.exp_nat_mul]; push_cast; ring_nf
+      rw [serK, hZ, ← Real.exp_nat_mul]; push_cast; ring_nf
     have : serK y ≤ 16 * Real.exp (2 * Z / y) * (6 * Real.exp (1 / y)) := by rw [e]; gcongr
     have e2 : Real.exp ((2 * Z + 1) / y) = Real.exp (2 * Z / y) * Real.exp (1 / y) := by
       rw [← Real.exp_add]; ring_nf

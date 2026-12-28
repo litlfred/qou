@@ -14486,7 +14486,6 @@ import QOU.Transcendental.QCalculus.FigureEightResurgence.RealJump
 import QOU.Transcendental.QCalculus.FigureEightResurgence.RealSeriesLe
 import QOU.Transcendental.QCalculus.FigureEightResurgence.RightPointwise
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SaddlePointwise
-import QOU.Transcendental.QCalculus.FigureEightResurgence.SaddleWindow
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SaddleZero
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SecJump
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SecLEq

@@ -21,7 +21,8 @@ open QOU.QCalculus.GaroufalidisWheelerSlash QOU.QCalculus.GaroufalidisWheelerFig
 
 /-- The two series at `x = q^{n+1}`, for real `0 < q < 1`. -/
 theorem real_series_le {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (n : ℕ) :
-    ‖gA q ((q : ℂ) ^ (n + 1))‖ ≤ 2 ^ n ∧ ‖gD q ((q : ℂ) ^ (n + 1))‖ ≤ 2 ^ n / (1 - q) ^ 2 := by
+    ‖gA q ((q : ℂ) ^ (n + 1))‖ ≤ 2 ^ n ∧
+      ‖∑' k : ℕ, (k : ℂ) * (gCoef q k * ((q : ℂ) ^ (n + 1)) ^ k)‖ ≤ 2 ^ n / (1 - q) ^ 2 := by
   have nq : ‖(q : ℂ)‖ = q := by rw [norm_real, Real.norm_of_nonneg h0.le]
   have hq : ‖(q : ℂ)‖ < 1 := by rwa [nq]
   have hp : ∀ m, qPochFin (q : ℂ) q m = QOU.Core.QGammaTower.qPoch (q : ℂ) m := fun m =>

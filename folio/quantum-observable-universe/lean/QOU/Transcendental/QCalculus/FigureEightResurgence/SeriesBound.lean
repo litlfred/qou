@@ -23,10 +23,10 @@ theorem series_bound {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) {q x : ℂ} (hq0 : q
     (hq : ‖q‖ ≤ Real.exp (-y)) (hx : ‖x‖ ≤ 1) :
     ‖gA q x - 1‖ ≤ ‖q‖ * serK y ∧ ‖gB q x‖ ≤ ‖q‖ * serK y ∧ ‖E1 q - 1‖ ≤ ‖q‖ * serK y := by
   set ρ := Real.exp (-y) with hρ
-  set E := Real.exp ((∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ 2) / y) with hE
+  set E := Real.exp (2 / y) with hE
   have hK : serK y = 16 * E ^ 2 / y ^ 3 := rfl
   have r0 : 0 < ρ := Real.exp_pos _
-  have hE1 : 1 ≤ E := Real.one_le_exp (div_nonneg (tsum_nonneg fun n => by positivity) hy.le)
+  have hE1 : 1 ≤ E := Real.one_le_exp (by positivity)
   have n0 := norm_nonneg q
   have gap : (1 - ρ)⁻¹ ≤ 2 / y ∧ ρ < 1 := by
     have h2 := Real.add_one_le_exp y
@@ -43,8 +43,13 @@ theorem series_bound {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) {q x : ℂ} (hq0 : q
     have h2 := pow_le_of_le_one n0 hq1.le (Nat.succ_ne_zero j)
     rw [Nat.succ_eq_add_one] at h2
     linarith
+  have z2 : ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ 2 ≤ 2 := by
+    have h := (hasSum_nat_add_iff' 1).2 hasSum_zeta_two
+    simp only [Finset.sum_range_one, Nat.cast_zero, Nat.cast_add, Nat.cast_one] at h
+    rw [h.tsum_eq]
+    nlinarith [Real.pi_gt_three, Real.pi_lt_d2]
   have hP : ∀ k, ‖(qPochFin q q k)⁻¹‖ ≤ E := fun k => by
-    refine le_trans ?_ (inv_pochFin_le hy k)
+    refine le_trans ?_ ((inv_pochFin_le hy k).trans (Real.exp_le_exp.2 (div_le_div_of_nonneg_right z2 hy.le)))
     rw [norm_inv]
     refine inv_anti₀ (Finset.prod_pos fun i _ => sub_pos.2 (pow_lt_one₀ r0.le r1 (Nat.succ_ne_zero i))) ?_
     unfold qPochFin

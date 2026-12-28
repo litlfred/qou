@@ -22,7 +22,7 @@ open QOU.QCalculus.GaroufalidisWheelerSlash QOU.QCalculus.GaroufalidisWheelerFig
 
 /-- **The symmetric point `x = 1`**: `B(1) + E₁ A(1)/2 = A(1)/2 + 3 ∑ k a_k`. -/
 theorem gB_one {q : ℂ} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) :
-    gB q 1 + E1 q / 2 * gA q 1 = gA q 1 / 2 + 3 * gD q 1 := by
+    gB q 1 + E1 q / 2 * gA q 1 = gA q 1 / 2 + 3 * ∑' k : ℕ, (k : ℂ) * (gCoef q k * 1 ^ k) := by
   have s1 := summable_eul hq
   let P : ℂ := ∑' m : ℕ, eul q m * (q ^ 0) ^ m
   let S : ℕ → ℂ := fun k => ∑ j ∈ Finset.range k, lamb q j
@@ -141,7 +141,7 @@ theorem gB_one {q : ℂ} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) :
     exact tsum_congr fun k => by rw [hh k]; ring
   have hE : E1 q = 1 - 4 * T := rfl
   rw [key] at k1
-  simp only [gB, gA, gD, one_pow, mul_one, hE]
+  simp only [gB, gA, one_pow, mul_one, hE]
   linear_combination -2 * k1
 
 end QOU.QCalculus.FigureEightResurgence

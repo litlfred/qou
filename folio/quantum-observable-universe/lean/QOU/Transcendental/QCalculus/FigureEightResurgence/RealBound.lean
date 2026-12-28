@@ -22,6 +22,7 @@ open QOU.QCalculus.GaroufalidisWheelerSlash QOU.QCalculus.GaroufalidisWheelerFig
 /-- Bounds at the symmetric point for real `0 < q < 1`. -/
 theorem real_bound {q : ℝ} (h0 : 0 < q) (h1 : q < 1) :
     ‖gA q 1‖ ≤ 4 ∧ ‖gB q 1 + E1 q / 2 * gA q 1‖ ≤ 17 / (1 - q) ^ 2 := by
+  let gD : ℂ → ℂ → ℂ := fun q x => ∑' k : ℕ, (k : ℂ) * (gCoef q k * x ^ k)
   have nq : ‖(q : ℂ)‖ = q := by rw [norm_real, Real.norm_of_nonneg h0.le]
   have hq : ‖(q : ℂ)‖ < 1 := by rwa [nq]
   have hq0 : (q : ℂ) ≠ 0 := by exact_mod_cast h0.ne'

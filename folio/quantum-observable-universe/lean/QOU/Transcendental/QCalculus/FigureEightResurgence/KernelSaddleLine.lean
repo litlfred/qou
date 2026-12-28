@@ -1,5 +1,4 @@
 import QOU.Transcendental.QCalculus.FigureEightResurgence.NormKernelLe
-import QOU.Transcendental.QCalculus.FigureEightResurgence.SaddleWindow
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SaddlePointwise
 import QOU.Transcendental.QCalculus.FigureEightResurgence.IntegralTwoThirds
 
@@ -28,7 +27,20 @@ theorem kernel_saddle_line {b : ℝ} (hb : 0 < b) (hb1 : b ≤ 1) (y : ℝ) {w :
       2 * Real.exp (-(volR / b ^ 2)) * Real.exp (-(|y| / 15)) := by
   have hτ : 0 < b ^ 2 := by positivity
   have hτ1 : b ^ 2 ≤ 1 := pow_le_one₀ hb.le hb1
-  obtain ⟨m, hm0, hm1, hm2, hm3⟩ := saddle_window hb hb1 y
+  -- a window `0 < s ≤ m` on which `ωs` stays small, for `ω = 2by`: take `m = 1` or `m = 1/|ω|`
+  obtain ⟨m, hm0, hm1, hm2, hm3⟩ : ∃ m : ℝ, 0 < m ∧ m ≤ 1 ∧ |2 * b * y| * m ≤ 1 ∧
+      b ^ 2 * (2 * |y| - 1) ≤ (2 * b * y) ^ 2 * m := by
+    have hωy : |2 * b * y| = 2 * b * |y| := by rw [abs_mul, abs_of_pos (by positivity)]
+    have hω2 : (2 * b * y) ^ 2 = |2 * b * y| ^ 2 := (sq_abs _).symm
+    rcases le_total |2 * b * y| 1 with h | h
+    · refine ⟨1, one_pos, le_rfl, by linarith, ?_⟩
+      rw [mul_one, hω2, hωy, show (2 * b * |y|) ^ 2 = b ^ 2 * (4 * |y| ^ 2) by ring]
+      exact mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg (2 * |y| - 1 / 2)]) (sq_nonneg b)
+    · have h0 : 0 < |2 * b * y| := by linarith
+      refine ⟨|2 * b * y|⁻¹, by positivity, inv_le_one_of_one_le₀ h, (mul_inv_cancel₀ h0.ne').le, ?_⟩
+      rw [hω2, sq |2 * b * y|, mul_assoc, mul_inv_cancel₀ h0.ne', mul_one, hωy]
+      have : b * (b * |y|) ≤ 1 * (b * |y|) := by gcongr
+      nlinarith [sq_nonneg b]
   generalize 2 * b * y = ω at *
   obtain ⟨i1, v1⟩ := integral_two_thirds
   obtain ⟨c, hc⟩ : ∃ c, c = ω ^ 2 / (30 * b ^ 2) := ⟨_, rfl⟩
