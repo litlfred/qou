@@ -1,7 +1,7 @@
 ---
 # qou-085a
 title: 'covariance_kernel_conjecture: general k open; proved k<=8 in Lean'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -75,3 +75,34 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-28 06:32Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).
+
+## 2026-12-28: no sign change for 3 <= k <= 90; still open, claim released (session_01Qmmkt9PdEQ9PEGgumienYD)
+Question asked: a uniform proof, or else the k where the sign changes. Result: neither exists yet. No proof was found, and no sign change occurs up to k = 90 (earlier checks stopped at k = 40).
+- Sum over all partitions of k, weights (f^lambda/sqrt(k!))^3, sign-split A (omega_3 > 0) and B (omega_3 < 0). Double precision: every term is a product of fewer than 2k^2 rounded factors and the sums have one sign each, so the relative error of A and of B is below 1e-6. A/B lies in [0.538, 0.662] for 6 <= k <= 90, and in [0.574, 0.623] from k = 17 on, so the sign is certain by a wide margin. This is evidence, not a formal proof; the Lean range is unchanged (k <= 20).
+- The mean of omega_3 under the weight (f^lambda)^3 is close to -0.1 k^(3/2): between -0.089 and -0.101 times k^(3/2) for 30 <= k <= 90, with a slow oscillation. So the sign does not look like a small-k effect, and a sign change at larger k is not suggested by the data.
+- Read the two routes proposed for this pass against the record. Tilting the Plancherel measure by an increasing function of f is excluded (not_forall_tiltedSum_nonpos, k = 18). The one-step version of the Kerov transition argument needs sum_c p_c^2 (c^2 - (k-1)) <= 0 at every diagram of size k-1; this fails for a square with its corner box removed (exact value 8/27 = 0.296 at (3,3,2), growing with the side). Only an averaged version could hold.
+- Next real step is unchanged: qou-tvok, the explicit edge-term constant.
+
+Program:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+static double iv[200],ifac[200];static int lam[200];static int K;static double P,N,S3;static long cnt;
+static void rec(int i,int rem,double F,long cs){
+ if(!rem){double f=F; /* f/k! */ double t=f*f*f; double w=cs-(double)K*(K-1)/2; cnt++; S3+=t; if(w>0)P+=t*w; else N-=t*w; return;}
+ int m=i?lam[i-1]:rem; if(m>rem)m=rem;
+ for(int a=m;a>=1;a--){double G=F*ifac[a]; for(int j=0;j<i;j++)G*=(double)(lam[j]-a+i-j)*iv[lam[j]+i-j];
+  long s=0; /* sum_{c=-i}^{a-1-i} c^2 */ long u=a-1-i,v=i; 
+  #define SQ(x) ((x)*((x)+1)*(2*(x)+1)/6)
+  s = (u>=0)?SQ(u)+SQ(v):SQ(v)-SQ(-u-1);
+  lam[i]=a; rec(i+1,rem-a,G,cs+s);}
+}
+int main(int c,char**v){int a=atoi(v[1]),b=atoi(v[2]),st=atoi(v[3]);
+ for(K=a;K<=b;K+=st){double sc=exp(lgamma(K+1)/K/2); /* scale each cell so f~1 */
+  iv[0]=0;ifac[0]=1;for(int i=1;i<200;i++){iv[i]=1.0/i;}
+  for(int i=1;i<200;i++)ifac[i]=ifac[i-1]/i*sc; /* a cells -> sc^a */
+  P=N=S3=0;cnt=0;rec(0,K,1.0,0);
+  printf("%d %ld A/B=%.6f mean/k^1.5=%.6f mean/k=%.5f\n",K,cnt,P/N,(P-N)/S3/pow(K,1.5),(P-N)/S3/K);fflush(stdout);} }
+```
