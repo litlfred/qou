@@ -1,6 +1,6 @@
 # Published theorems that Lean assumes as hypotheses
 
-Bean `qou-fpjy`. Measured on `ee1e0eb219` (2026-12-28) with [`scripts/lean-external-input-inventory.py`](../../scripts/lean-external-input-inventory.py), which defines the states and the limits of the textual match. Rerun it for current figures.
+Bean `qou-fpjy`. Measured on `4259a89bb5` (2026-12-28) with [`scripts/lean-external-input-inventory.py`](../../scripts/lean-external-input-inventory.py), which defines the states and the limits of the textual match. Rerun it for current figures.
 
 `#print axioms` does not show a cited theorem that is carried as a `Prop` hypothesis, so a result conditional on the literature prints the same axioms as an unconditional one. The script lists these hypotheses and what assumes them.
 
@@ -8,11 +8,11 @@ Bean `qou-fpjy`. Measured on `ee1e0eb219` (2026-12-28) with [`scripts/lean-exter
 
 - 46 hypotheses name the exact cited result. The script finds 44 of them concluded somewhere in the corpus. The other two are `JohanssonLemma39`, which is proved under a statement that writes the definition out, and `KhesinTheorem25`, which fails as stated for some choice of the linking number and is proved in corrected form.
 - "Concluded" can mean a special case or a reduction, for example `DeligneGoncharovBound`, which is proved in weight one only: read the concluding theorem before writing "proved". The rows with a note say so where it was read.
-- 70 further classes and structures name a source but not the result, and 44 of them are assumed by some declaration. 20 of these 44 are open for the script. They need reading: some state a cited theorem and need the `Cited result:` link, others are a defined notion or a conjecture of this paper.
-- 5 of the 20 open ones are assumed by a declaration that a content block names.
+- 65 further classes and structures name a source but not the result, and 43 of them are assumed by some declaration. 18 of these 43 are open for the script. They need reading: some state a cited theorem and need the `Cited result:` link, others are a defined notion or a conjecture of this paper.
+- 5 of the 18 open ones are assumed by a declaration that a content block names.
 - Every citation key resolves to a reference record or a library entry.
 
-The state of a row comes from the script, except where a note names the theorem that was read. Rows of the earlier version that are missing here belong to hypotheses that no longer exist in Lean or no longer meet the script's definition. A row marked "retired" is kept to say what replaced the hypothesis.
+The state of a row comes from the script, except where a note names the theorem that was read. Rows of the earlier version that are missing here belong to hypotheses that no longer exist in Lean or no longer meet the script's definition. A row marked "retired" or "removed" is kept to say what replaced the hypothesis.
 
 ## Linked hypotheses
 
@@ -74,10 +74,10 @@ The state of a row comes from the script, except where a note names the theorem 
 | `QOU.AlgebraicSubstrate.IsTannakaKreinDual` | [deligne1990], [tannaka1939] | concluded | 1 | none |
 | `QOU.AlgebraicSubstrate.IsWeilZeta` | [milne2013], [rosen2002], [weil1948] | concluded | 31 | none |
 | `QOU.AlgebraicSubstrate.WignerAxiom` | [wigner1960] | open | 3 | none |
-| `QOU.AppendixSurreals.ArchimedeanIsStandardPart` | [robinson1966] | open | 2 | none |
-| `QOU.AppendixSurreals.HahnSubstrate` | [ehrlich2012] | open | 2 | none |
-| `QOU.AppendixSurreals.KashaevSurreal` | [kashaev1997] | open | 2 | none |
-| `QOU.AppendixSurreals.OnPModularHecke` | [conway1976] | open | 2 | none |
+| `QOU.AppendixSurreals.ArchimedeanIsStandardPart` | robinson1966 | removed 2026-12-28; the claim behind it is false near `q = 1`: `QOU.StandardPartOfUniverse.standard_part_of_universe` | 0 | `prop:standard-part-of-universe` |
+| `QOU.AppendixSurreals.HahnSubstrate` | [ehrlich2012] | proved 2026-12-28 for the surreal numbers and every transcendental jet: `QOU.AppendixSurreals.hahnSubstrate_surreal` | 2 | none |
+| `QOU.AppendixSurreals.KashaevSurreal` | [kashaev1997] | open in general (the volume conjecture); proved 2026-12-28 for the expansion of the figure-eight knot: `QOU.AppendixSurreals.kashaevSurreal_figureEight` | 2 | none |
+| `QOU.AppendixSurreals.OnPModularHecke` | [conway1976] | refuted 2026-12-28 for every family with one cell on one strand: `QOU.AppendixSurreals.not_onPModularHecke_of_card_one` | 2 | none |
 | `QOU.Archimedean.BlochSuslinUniqueness` | [bloch2000], [suslin1991] | concluded | 1 | none |
 | `QOU.Archimedean.BringZeroModeBlochClass` | [suslin1991] | open | 1 | conj:em-coupling-bring-zero-mode, prf:em-coupling-bring-zero-mode-sketch |
 | `QOU.Archimedean.CrystalBasisCorrespondence` | [brundankleshchev2009], [lecouvey2007] | open | 1 | conj:crystal-basis-resolves-mass-tower-open-problems |
