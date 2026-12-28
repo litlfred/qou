@@ -23,6 +23,7 @@
     "example",
     "pairing"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SU2PeterWeyl.frobenius_pairing_every_item",
   "text": "frobenius-pairing-su2.md",
   "provenance": "authored"
 }
