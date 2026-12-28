@@ -87,4 +87,34 @@ theorem pn_trace_average (tr : Hecke K q qi n →ₗ[K] K) (i : Fin n)
 
 end Hecke
 
+
+open QOU.SchurWeyl
+
+/-- **`lem:pn-crossing-trace-average`, every item.** In `H_n(q)` with `q * qi = 1`:
+`σ_k − (q − qi)` is the two-sided inverse of `σ_k`; where `2` is invertible, the mixed element
+`m` with `2 m = σ_k + σ_k⁻¹` is unique and equals `⅟2 (σ_k + σ_k⁻¹) = σ_k − ⅟2 (q − qi)`; and for
+every linear functional `tr` and all `β, β'` twice the value at `m` is the sum of the values at
+`σ_k` and at `σ_k⁻¹`. -/
+theorem pn_crossing_every_item {K : Type*} [CommRing K] (q qi : K) (n : ℕ) (hq : q * qi = 1)
+    (i : Fin n) :
+    (Hecke.σ K q qi n i * σinv q qi n i = 1 ∧ σinv q qi n i * Hecke.σ K q qi n i = 1) ∧
+    (∀ [Invertible (2 : K)] (m : Hecke K q qi n),
+      ((2 : K) • m = Hecke.σ K q qi n i + σinv q qi n i ↔
+        m = ⅟(2 : K) • (Hecke.σ K q qi n i + σinv q qi n i)) ∧
+      ⅟(2 : K) • (Hecke.σ K q qi n i + σinv q qi n i) =
+        Hecke.σ K q qi n i - (⅟(2 : K) * (q - qi)) • (1 : Hecke K q qi n)) ∧
+    ∀ (tr : Hecke K q qi n →ₗ[K] K) (m β β' : Hecke K q qi n),
+      (2 : K) • m = Hecke.σ K q qi n i + σinv q qi n i →
+      2 * tr (β * m * β') =
+        tr (β * Hecke.σ K q qi n i * β') + tr (β * σinv q qi n i * β') := by
+  refine ⟨⟨σ_mul_σinv q qi n hq i, σinv_mul_σ q qi n hq i⟩, ?_,
+    fun tr m β β' hm => pn_trace_average q qi n tr i m β β' hm⟩
+  intro _ m
+  refine ⟨⟨fun h => ?_, fun h => ?_⟩, ?_⟩
+  · rw [← h, smul_smul, invOf_mul_self, one_smul]
+  · rw [h, smul_smul, mul_invOf_self, one_smul]
+  · rw [← mixed_two_smul, smul_smul, invOf_mul_self, one_smul]
+
+
+
 end QOU.Confinement.PnCrossing

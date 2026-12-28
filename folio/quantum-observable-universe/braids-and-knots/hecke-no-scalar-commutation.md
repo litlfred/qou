@@ -10,4 +10,4 @@ $$
 
 *Distant generators commute: $\sigma_i\sigma_j = \sigma_j\sigma_i$ for $|i - j| \geq 2$, so for them the relation holds with $\mu = 1$.*
 
-The condition $q^4 + q^2 + 1 \neq 0$ says that $q^2$ is not a primitive cube root of unity. It holds for every $q > 0$ in an ordered ring and for every $q$ that is not a root of unity.
+The condition $q^4 + q^2 + 1 \neq 0$ says that $q^2$ is not a root of $x^2 + x + 1$; in an integral domain with $3 \neq 0$ these roots are the primitive cube roots of unity. It holds for every $q > 0$ in an ordered ring and for every $q$ that is not a root of unity.

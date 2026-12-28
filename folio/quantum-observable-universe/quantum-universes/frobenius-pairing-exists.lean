@@ -114,6 +114,8 @@ open TensorProduct
 
 namespace QOU.FrobeniusPairing
 
+universe u v
+
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
 /-- The Frobenius pairing `a ↦ (b ↦ ∫(a b))`, as a map `A → A^∨`. -/
@@ -147,7 +149,7 @@ open CategoryTheory MonoidalCategory in
 /-- **Every item of the page.** In every quantum universe the pairing `μ ≫ ∫_A` and some coevaluation
 `𝟙 → A ⊗ A` satisfy the two snake identities. For an algebra over a commutative ring with a form `ε`
 and a copairing satisfying both snake identities, `a ↦ ε (a · _)` is a bijection onto the dual. -/
-theorem frobenius_pairing_every_item.{u, v} :
+theorem frobenius_pairing_every_item :
     (∀ {k : Type*} [CommRing k] (qu : QOU.QuantumUniverse.{u, v} k),
       letI := qu.catInst
       letI := qu.monInst

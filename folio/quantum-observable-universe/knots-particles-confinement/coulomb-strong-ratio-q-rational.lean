@@ -87,4 +87,28 @@ theorem coulomb_strong_ratio_positive_closure {R : Type*} [CommRing R] (q qi n :
     (n * (q - qi)) * (q ^ 2 + 1) = (n * (q + qi)) * (q ^ 2 - 1) := by
   linear_combination (-2 * n * q) * hq
 
+/-- **`prop:coulomb-strong-ratio-q-rational`, every item.** For every real `q > 0`,
+`tanh(ln q) = (q − q⁻¹)/(q + q⁻¹) = (q² − 1)/(q² + 1)`. On a positive braid closure, `n₋ = 0` and
+`n₊ ≥ 1`, the antisymmetric part `½(n₊ + n₋)(q − q⁻¹)` over the symmetric part
+`½(n₊ − n₋)(q + q⁻¹)` of the crossing energy has the same value; and the cancellation, cleared of
+denominators, holds over every commutative ring with `q q⁻¹ = 1`. -/
+theorem coulomb_strong_ratio_every_item :
+    (∀ q : ℝ, 0 < q →
+      Real.tanh (Real.log q) = (q - q⁻¹) / (q + q⁻¹) ∧
+      (q - q⁻¹) / (q + q⁻¹) = (q ^ 2 - 1) / (q ^ 2 + 1) ∧
+      ∀ np nm : ℕ, nm = 0 → 1 ≤ np →
+        (1 / 2 * ((np : ℝ) + nm) * (q - q⁻¹)) / (1 / 2 * ((np : ℝ) - nm) * (q + q⁻¹)) =
+          (q ^ 2 - 1) / (q ^ 2 + 1)) ∧
+    ∀ {R : Type*} [CommRing R] (q qi n : R), q * qi = 1 →
+      (n * (q - qi)) * (q ^ 2 + 1) = (n * (q + qi)) * (q ^ 2 - 1) := by
+  refine ⟨fun q hq => ⟨tanh_log_eq_qDiffOverSum q hq,
+    qDiffOverSum_eq_qSqDiff_over_qSqSum q hq.ne', fun np nm h0 h1 => ?_⟩,
+    fun q qi n h => coulomb_strong_ratio_positive_closure q qi n h⟩
+  subst h0
+  have hn : (1 / 2 * (np : ℝ)) ≠ 0 := by
+    have : (0 : ℝ) < np := by exact_mod_cast h1
+    positivity
+  rw [Nat.cast_zero, add_zero, sub_zero, mul_div_mul_left _ _ hn]
+  exact qDiffOverSum_eq_qSqDiff_over_qSqSum q hq.ne'
+
 end QOU.Braiding

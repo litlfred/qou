@@ -7,3 +7,5 @@ $$
 against the hypothesis. So no scalar $\mu$ exists.
 
 For distant generators the commutation $\sigma_i\sigma_j = \sigma_j\sigma_i$ is one of the defining relations of the Hecke algebra.
+
+*The condition on $q$.* Put $x = q^2$, so that $q^4 + q^2 + 1 = x^2 + x + 1$. Since $x^3 - 1 = (x - 1)(x^2 + x + 1)$, a root of $x^2 + x + 1$ satisfies $x^3 = 1$, and it is not $1$ when $3 \neq 0$; conversely, in an integral domain a primitive cube root of unity makes the second factor vanish. For $q > 0$ in an ordered ring the sum $q^4 + q^2 + 1$ is positive. If $q^4 + q^2 + 1 = 0$ then $q^6 = 1$, so the condition holds for every $q$ that is not a root of unity.

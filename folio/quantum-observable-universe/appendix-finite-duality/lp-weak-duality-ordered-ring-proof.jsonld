@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lp-weak-duality-ordered-ring"
   ],
+  "leanRef": "qou:QOU.Optimization.lp_weak_duality_every_item",
   "text": "lp-weak-duality-ordered-ring-proof.md",
   "provenance": "authored"
 }

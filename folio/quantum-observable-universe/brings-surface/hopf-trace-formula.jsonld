@@ -21,7 +21,7 @@
     "homology",
     "linear-algebra"
   ],
-  "leanRef": "qou:QOU.Core.HopfTrace.ChainEnd.hopf_trace",
+  "leanRef": "qou:QOU.Core.HopfTrace.hopf_trace_every_item",
   "text": "hopf-trace-formula.md",
   "provenance": "authored"
 }

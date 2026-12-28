@@ -536,8 +536,9 @@ theorem content_ladder_every_item :
 /-- `4 [1/2]_q [3/2]_q + 1 - 4 = (s² - 1)⁴ / (s⁴ - 1)²` with `q = s²`, cleared of the denominator. -/
 theorem knLevel_two_formula {F : Type*} [CommRing F] (s : F) (hs : IsUnit s)
     (hd : IsUnit (s ^ 4 - 1)) : (knLevel s 2 - 4) * (s ^ 4 - 1) ^ 2 = (s ^ 2 - 1) ^ 4 := by
-  unfold knLevel qHalfInt
-  simp only [show (2 : ℕ) - 1 = 1 from rfl, show (2 : ℕ) + 1 = 3 from rfl, pow_one]
+  have e : knLevel s 2 = 4 * ((s ^ 1 - Ring.inverse s ^ 1) * Ring.inverse (s ^ 2 - Ring.inverse s ^ 2)) *
+      ((s ^ 3 - Ring.inverse s ^ 3) * Ring.inverse (s ^ 2 - Ring.inverse s ^ 2)) + 1 := rfl
+  rw [e, pow_one, pow_one]
   have hsi := Ring.mul_inverse_cancel s hs
   set si := Ring.inverse s
   clear_value si

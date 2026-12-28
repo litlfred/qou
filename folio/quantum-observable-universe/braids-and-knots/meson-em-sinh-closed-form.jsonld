@@ -24,7 +24,7 @@
     "closed-form",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.meson_EM_closed_form",
+  "leanRef": "qou:QOU.BraidKnot.meson_EM_every_item",
   "text": "meson-em-sinh-closed-form.md",
   "leanSource": "meson-em-sinh-closed-form.lean",
   "provenance": "authored"

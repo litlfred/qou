@@ -4,13 +4,14 @@ export default proposition({
   label: "prop:hecke-no-scalar-commutation",
   title: "Adjacent Hecke generators satisfy no scalar commutation relation",
   lean: {
-    ref: "qou:HeckeTemperleyLieb.HeckeNoScalarCommutation.no_scalar_commutation",
+    ref: "qou:HeckeTemperleyLieb.HeckeNoScalarCommutation.no_scalar_commutation_every_item",
     validation: "not_checked",
   },
   uses: ["prop:hecke-satisfies-blitvic-hypothesis", "thm:markov-trace-ring-level"],
   cites: ["blitvic2012-clt"],
   proofs: ["prf:hecke-no-scalar-commutation"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: HeckeTemperleyLieb.HeckeNoScalarCommutation.no_scalar_commutation_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21254." },
     {
       kind: "status",
       date: "2026-12-11",

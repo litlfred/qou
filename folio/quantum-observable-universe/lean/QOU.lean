@@ -16777,6 +16777,7 @@ import MathlibExt.FibredGerbe.ClassUnique
 import QOU.LiftingDescent.ChenSignatureStatements
 import HeckeTemperleyLieb.FlagStatements
 import HeckeTemperleyLieb.GradedHecke
+import HeckeTemperleyLieb.HeckeNoScalarEveryItem
 import HeckeTemperleyLieb.KirillovOstrikTypeDStatement
 import HeckeTemperleyLieb.TLComoduleMaps
 import MathlibExt.HabiroKnot.ColourSum
@@ -16827,3 +16828,4 @@ import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.Relabelling
 import QOU.Transcendental.Nuclear.FiveTwoCollisionExact.EveryItem
 import QOU.Transcendental.Nuclear.FiveTwoTransport.EveryItem
 import QOU.Transcendental.BraidKnotOctonion.FigureEightTriangulation.EveryItem
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.EveryItem

@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-genus-from-hecke-completeness"
   ],
+  "leanRef": "qou:QOU.Archimedean.genus_from_hecke_every_item",
   "text": "genus-from-hecke-completeness-proof.md",
   "provenance": "authored"
 }
