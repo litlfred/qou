@@ -26,7 +26,7 @@
     "invariant-derivation",
     "logarithm"
   ],
-  "leanRef": "qou:FormalGroups.pair_conv_deltaOne",
+  "leanRef": "qou:FormalGroups.gm_primitive_distribution",
   "text": "gm-primitive-distribution.md",
   "provenance": "authored"
 }

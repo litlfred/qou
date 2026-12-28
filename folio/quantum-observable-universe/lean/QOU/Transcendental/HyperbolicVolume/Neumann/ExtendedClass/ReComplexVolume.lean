@@ -21,7 +21,7 @@ variable {n : ℕ} {G : Gluing n} {h : G.WellFormed} {ι : Type*} [Fintype ι] {
 theorem Surgery.re_complexVolume (M : Surgery B) {V : ℂ} (hV : IsComplexVolume M.Γ V) : V.re = M.vol := by
   obtain ⟨p, q, hc⟩ := M.exists_integral_solution ⟨V, hV, rfl⟩
   obtain ⟨C, hC⟩ := exists_sum_rogQuad h
-  obtain ⟨E, X, k, rfl, hX⟩ := M.exists_labelData hV
+  obtain ⟨E, X, k, rfl, hX, -⟩ := M.exists_labelData hV
   obtain ⟨N, h1, h2, h3⟩ := E.exists_branch M.mem.1
   rw [hC] at hX
   obtain ⟨j, hj⟩ := E.value M.mem.1 B.basis M.mem.2 hc M.filling h1 hX

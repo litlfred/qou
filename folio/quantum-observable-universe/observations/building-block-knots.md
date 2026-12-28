@@ -14,7 +14,7 @@ Throughout Tables 1, 3, and 5, $J(q)$ denotes the unknot-normalized Jones polyno
 
 See [Table 1](#tbl:building-block-knots-table1-data).
 
-Torus knots have $\mathrm{Vol} = 0$. Their mass arises entirely from crossing energy at $q \neq 1$.
+Torus knots have $\mathrm{Vol} = 0$, so their mass has no volume term. It is still not zero at $q = 1$ ([the mass is not a multiple of $q - 1$](#prop:mass-not-multiple-of-q-minus-one)).
 
 **Table 2: Derived knots**
 

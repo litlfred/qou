@@ -35,6 +35,13 @@ the handle element ω=G⁻¹𝟙", stated explicitly.
 `-- Ref:` interface-knot-markov-z.md (β_K=β_K^vac·⋈_K); Ram IMRN 1997 (tr_M=Σy_λχ^λ);
 Geck–Pfeiffer 2000 (symmetrizing trace / Schur elements).
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import json
 import math
 import os
