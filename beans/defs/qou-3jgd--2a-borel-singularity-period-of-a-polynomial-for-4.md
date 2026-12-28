@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-30T01:05:37Z
-updated_at: 2026-12-28T05:33:38Z
+updated_at: 2026-12-28T05:35:43Z
 parent: c7vs
 ---
 
@@ -57,3 +57,8 @@ Working on the three open steps: continuation up to the gap, singularity, Stokes
 PR #21151 opened and handed to the merge thread at head e42159ab53 (owner card 2026-12-28 03:07Z). Lean figureEight_borel_singularity, paper thm:figure-eight-borel-singularity. Close when merged.
 
 Merged as PR #21151 (2026-12-28). Evidence: QOU.QCalculus.FigureEightResurgence.figureEight_borel_singularity, standard axioms only; paper thm:figure-eight-borel-singularity; audit note section 6. Not covered: further singularities, GGM Conjecture 10 in full, 5_2.
+
+
+
+## 2026-12-28 05:36Z: litlfred/qou#21151 merged
+The first Borel singularity of the figure-eight knot and its Stokes constant 3 are proved in full in Lean. Closed.
