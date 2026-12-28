@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T07:34:20Z",
- "generatedBy": "preview-index.yml run 52248790273",
+ "generatedAt": "2026-12-28T07:36:31Z",
+ "generatedBy": "preview-index.yml run 52248992381",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,23 @@
  },
  "prs": [
   {
+   "number": 21234,
+   "title": "Twenty-two pages: one Lean theorem states every item (three batches)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "85ede44eb3d10bb43472c9a833ad9021df1a00e5",
+   "branch": "claude/twenty-two-pages-one-theorem-each-g0novz",
+   "updatedAt": "2026-12-28T07:35:25Z",
+   "createdAt": "2026-12-28T06:40:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
    "number": 21246,
    "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
    "stage": "draft",
@@ -38,7 +55,7 @@
    ],
    "head": "bac73722536583a5b958420b0d80650eb90bc358",
    "branch": "claude/pair-coordinates-20261228",
-   "updatedAt": "2026-12-28T07:33:40Z",
+   "updatedAt": "2026-12-28T07:34:54Z",
    "createdAt": "2026-12-28T07:18:13Z",
    "author": "litlfred",
    "thread": {}
@@ -52,7 +69,7 @@
    ],
    "head": "17519ab3f4a34e0437ae673235ad5d7beb7e97c2",
    "branch": "claude/time-step-counts-20261228",
-   "updatedAt": "2026-12-28T07:33:39Z",
+   "updatedAt": "2026-12-28T07:34:53Z",
    "createdAt": "2026-12-28T07:18:12Z",
    "author": "litlfred",
    "thread": {}
@@ -66,7 +83,7 @@
    ],
    "head": "70859c4a8e9f296b7c258363262315fd608d58fe",
    "branch": "claude/time-loop-shadow-20261228",
-   "updatedAt": "2026-12-28T07:33:38Z",
+   "updatedAt": "2026-12-28T07:34:52Z",
    "createdAt": "2026-12-28T07:18:10Z",
    "author": "litlfred",
    "thread": {}
@@ -80,7 +97,7 @@
    ],
    "head": "d27809c83b6fd0d734319917cb52bf50259cbd0e",
    "branch": "claude/project-thread-woydgz",
-   "updatedAt": "2026-12-28T07:33:38Z",
+   "updatedAt": "2026-12-28T07:34:51Z",
    "createdAt": "2026-12-28T07:18:09Z",
    "author": "litlfred",
    "thread": {}
@@ -98,21 +115,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
-   "number": 21234,
-   "title": "Twenty-two pages: one Lean theorem states every item (three batches)",
-   "stage": "draft",
-   "labels": [],
-   "head": "85ede44eb3d10bb43472c9a833ad9021df1a00e5",
-   "branch": "claude/twenty-two-pages-one-theorem-each-g0novz",
-   "updatedAt": "2026-12-28T07:23:59Z",
-   "createdAt": "2026-12-28T06:40:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
@@ -150,23 +152,6 @@
    }
   },
   {
-   "number": 21192,
-   "title": "One Lean theorem for every item on seven pages: Lagrangian duality, linear programming, cascade termination",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d2b7032eb2dd0207c57eab304b2a1e3fab279586",
-   "branch": "claude/seven-pages-finite-duality-g0novz",
-   "updatedAt": "2026-12-28T07:13:14Z",
-   "createdAt": "2026-12-28T05:03:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21238,
    "title": "The colour-free projector as the source of the exchange symmetry",
    "stage": "draft",
@@ -197,36 +182,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21221,
-   "title": "The mass of a braid is its closed trace",
-   "stage": "ready",
-   "labels": [],
-   "head": "120756c75715945df46868a58bb197fff3129277",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T06:53:57Z",
-   "createdAt": "2026-12-28T06:04:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 21241,
-   "title": "Say the a-function does not force the Delta_lambda concentration (qou-71ma)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "79b22c456c9ce44f2b994801b09c4f06343ce61b",
-   "branch": "claude/a-function-degree-blindness",
-   "updatedAt": "2026-12-28T06:52:25Z",
-   "createdAt": "2026-12-28T06:51:56Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21233,
