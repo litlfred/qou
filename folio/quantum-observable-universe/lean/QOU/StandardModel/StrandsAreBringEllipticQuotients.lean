@@ -92,4 +92,41 @@ theorem alt0_invariants (y : Fin 5 → ℚ) (hsum : ∑ j, y j = 0)
   simp [Fin.sum_univ_five] at hsum
   funext j; fin_cases j <;> simp [u] <;> linarith
 
+/-- **The strands as Bring's elliptic quotients**, every item of
+`prop:strands-are-bring-elliptic-quotients`, for charges in any commutative ring `R`: conjugation
+permutes the stabilisers as `S₅` permutes the strands; `u_i` is fixed by `Alt(i)` and negated by the odd
+elements of `Stab(i)`; a traceless vector fixed by `Alt(0)` is a multiple of `u₀`. No division is
+needed. -/
+theorem strands_are_elliptic_quotients {R : Type*} [CommRing R] :
+    (∀ (g h : Perm (Fin 5)) (i : Fin 5),
+      (h ∈ stab i ↔ g * h * g⁻¹ ∈ stab (g i)) ∧ (h ∈ alt i ↔ g * h * g⁻¹ ∈ alt (g i))) ∧
+    (∀ i, (∀ g ∈ alt i, twist g (fun j => ((u i j : ℤ) : R)) = fun j => ((u i j : ℤ) : R)) ∧
+      ∀ g ∈ stab i, Perm.sign g = -1 →
+        twist g (fun j => ((u i j : ℤ) : R)) = -fun j => ((u i j : ℤ) : R)) ∧
+    ∀ y : Fin 5 → R, ∑ j, y j = 0 → (∀ g ∈ alt 0, twist g y = y) →
+      ∃ c : R, y = fun j => c * ((u 0 j : ℤ) : R) := by
+  have cast : ∀ (g : Perm (Fin 5)) (v : Fin 5 → ℤ),
+      twist g (fun j => ((v j : ℤ) : R)) = fun j => ((twistZ g v j : ℤ) : R) := fun g v => by
+    funext j; simp [twist, twistZ]
+  refine ⟨fun g h i => ⟨stab_conj g h i, alt_conj g h i⟩, fun i => ⟨fun g hg => ?_,
+    fun g hg hs => ?_⟩, fun y hsum hy => ⟨-(y 1), ?_⟩⟩
+  · rw [cast, u_fixed_by_alt i g hg]
+  · rw [cast, u_flipped_by_odd_stab i g hg hs]; funext j; simp
+  · have h1 := hy (swap 1 2 * swap 2 3) (by decide)
+    have h2 := hy (swap 2 3 * swap 3 4) (by decide)
+    have s1 : ((Perm.sign (swap (1 : Fin 5) 2 * swap 2 3) : ℤˣ) : ℤ) = 1 := by decide
+    have s2 : ((Perm.sign (swap (2 : Fin 5) 3 * swap 3 4) : ℤˣ) : ℤ) = 1 := by decide
+    have e1 := congrFun h1 1; have e2 := congrFun h1 2; have f2 := congrFun h2 2
+    simp only [twist, s1, s2, Int.cast_one, one_mul] at e1 e2 f2
+    have a1 : ((swap (1 : Fin 5) 2 * swap 2 3 : Perm (Fin 5))⁻¹) 1 = 3 := by decide
+    have a2 : ((swap (1 : Fin 5) 2 * swap 2 3 : Perm (Fin 5))⁻¹) 2 = 1 := by decide
+    have b2 : ((swap (2 : Fin 5) 3 * swap 3 4 : Perm (Fin 5))⁻¹) 2 = 4 := by decide
+    rw [a1] at e1; rw [a2] at e2; rw [b2] at f2
+    rw [Fin.sum_univ_five] at hsum
+    funext j; fin_cases j <;> simp [u]
+    · linear_combination hsum - e1 + e2 - f2 + e2
+    · exact e2.symm
+    · exact e1
+    · exact f2.trans e2.symm
+
 end QOU.StandardModel.StrandQuotients
