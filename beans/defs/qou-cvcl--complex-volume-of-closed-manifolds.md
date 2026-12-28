@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T23:43:05Z
-updated_at: 2026-12-28T00:47:03Z
+updated_at: 2026-12-28T01:07:54Z
 parent: qou-rtxm
 ---
 
@@ -24,3 +24,5 @@ The theorem is proved in Lean for compact M, the block covers every hyperbolic 3
 
 ## 2026-12-28 00:47Z
 The complex volume formula is proved in Lean for every finite-volume hyperbolic 3-manifold, compact or cusped. It is in litlfred/qou#21086, which waits on the owner's card. Close this bean when that PR merges.
+
+2026-12-28 01:06Z: litlfred approved the merge of litlfred/qou#21086 (head 3915a4d777); handed to the merge thread.
