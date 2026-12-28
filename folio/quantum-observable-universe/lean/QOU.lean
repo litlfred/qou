@@ -1294,6 +1294,7 @@ import MathlibExt.ReversibleGates.Parity
 import MathlibExt.ReversibleGates.Statements
 import MathlibExt.ReversibleGates.Constants
 import MathlibExt.SingleLinkHolonomy
+import MathlibExt.StaticEnergyQuadraticAction
 import MathlibExt.SingularBaseChange
 import MathlibExt.FiniteGeneratingSubset
 import MathlibExt.HalfSimplex
@@ -6051,6 +6052,7 @@ import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
 import QOU.StandardModel.CubicalNeighbourhoods
 import QOU.StandardModel.CubicalPlaquetteWords
+import QOU.StandardModel.AStarAreaLaw
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 import QOU.StandardModel.DebyePhononT3DulongPetitAndZPEBridge
@@ -7953,6 +7955,8 @@ import QOU.Transcendental.Confinement.SU3TraceMoments
 import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
+import QOU.Transcendental.Confinement.SU3AStarAreaLaw
+import QOU.Transcendental.Confinement.SU3AStarAreaLawExplicit
 import QOU.Transcendental.Confinement.SU3WilsonRatio
 import QOU.Transcendental.Confinement.SecondMomentPositive
 import QOU.Transcendental.Confinement.TorusChargeExact
