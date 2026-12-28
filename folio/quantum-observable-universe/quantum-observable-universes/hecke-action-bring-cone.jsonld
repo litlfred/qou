@@ -28,7 +28,7 @@
     "demazure-lusztig",
     "coordinate-ring"
   ],
-  "leanRef": "qou:QOU.BringsSurface.DemazureLusztig.T_bringIdeal",
+  "leanRef": "qou:QOU.BringsSurface.DemazureLusztig.hecke_action_bring_cone",
   "text": "hecke-action-bring-cone.md",
   "provenance": "authored"
 }

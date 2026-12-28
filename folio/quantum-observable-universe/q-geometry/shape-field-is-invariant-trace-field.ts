@@ -3,12 +3,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:shape-field-is-invariant-trace-field",
   title: "The shapes of an ideal triangulation generate the invariant trace field",
-  lean: { ref: "qou:InvariantTraceField.Triangulation.shapeField_eq_traceField" },
+  lean: { ref: "qou:MathlibExt.InvariantTraceField.shape_field_is_invariant_trace_field" },
   proofs: ["prf:shape-field-is-invariant-trace-field"],
   uses: [],
   cites: ["neumann-reid"],
   tags: ["shape-field", "invariant-trace-field", "ideal-triangulation", "cross-ratio", "figure-eight-knot", "five-two"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: MathlibExt.InvariantTraceField.shape_field_is_invariant_trace_field. Axioms propext, Classical.choice, Quot.sound at most. Issue #21174." },
     {
       kind: "status",
       date: "2026-12-27",

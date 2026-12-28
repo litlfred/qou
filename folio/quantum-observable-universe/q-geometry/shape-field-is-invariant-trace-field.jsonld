@@ -27,7 +27,7 @@
     "figure-eight-knot",
     "five-two"
   ],
-  "leanRef": "qou:InvariantTraceField.Triangulation.shapeField_eq_traceField",
+  "leanRef": "qou:MathlibExt.InvariantTraceField.shape_field_is_invariant_trace_field",
   "text": "shape-field-is-invariant-trace-field.md",
   "provenance": "authored"
 }

@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Form C Quantum-Dilogarithm Second Difference & Two-Loop Cubic Ordered-Ring Bounds (`[CommRing R]`)
@@ -129,17 +130,9 @@ private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0
   · have hpos : 0 < a * x := mul_pos ha hx
     linarith
 
-lemma qi_pos_of_one_lt {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) : 0 < qi := by
-  rcases lt_trichotomy qi 0 with h | h | h
-  · have hneg : q * qi < 0 := mul_neg_of_pos_of_neg (by linarith) h
-    linarith
-  · rw [h, mul_zero] at hq
-    linarith
-  · exact h
-
 lemma qIntBalRec_nonneg {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) (n : ℕ) :
     0 ≤ qIntBalRec q qi n := by
-  have hqi : 0 < qi := qi_pos_of_one_lt hq1 hq
+  have hqi : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
   induction n using Nat.strongRecOn with
   | ind n ih =>
     match n with
@@ -154,7 +147,7 @@ lemma qIntBalRec_nonneg {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) (n : ℕ) :
 
 lemma qIntBalRec_ge_one {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) {n : ℕ} (hn : 1 ≤ n) :
     1 ≤ qIntBalRec q qi n := by
-  have hqi : 0 < qi := qi_pos_of_one_lt hq1 hq
+  have hqi : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
   match n with
   | 0 => omega
   | 1 => simp [qIntBalRec]
@@ -167,7 +160,7 @@ lemma qIntBalRec_ge_one {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) {n : ℕ} (hn
 
 lemma qIntBalRec_ge_three_hsq {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) :
     ∀ n : ℕ, 3 ≤ n → (q - qi) ^ 2 + 3 ≤ qIntBalRec q qi n := by
-  have hqi : 0 < qi := qi_pos_of_one_lt hq1 hq
+  have hqi : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
   have hqi_lt_one : qi < 1 := by
     by_contra h
     push_neg at h
