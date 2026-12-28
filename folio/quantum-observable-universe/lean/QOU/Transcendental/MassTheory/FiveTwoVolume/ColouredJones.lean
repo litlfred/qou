@@ -1,5 +1,4 @@
-import BraidKnotOctonion.FigureEightKashaev
-import QOU.MassTheory.TwistKnotColouredJonesExamples
+import BraidKnotOctonion.FiveTwoBraid
 import QOU.Transcendental.MassTheory.FiveTwoVolume.VolumeConjecture
 
 /-!
@@ -26,39 +25,13 @@ theorem volume_conjecture_fiveTwo_diagram :
       (∃ C : ℝ, 0 < C ∧ Tendsto (fun m : ℕ => ‖eval₂ (Int.castRingHom ℂ) (a m) (J m)‖ /
         (((m + 1 : ℕ) : ℝ) ^ (3 / 2 : ℝ) * Real.exp ((m + 1 : ℕ) * (VOL_5_2 / (2 * Real.pi))))) atTop (𝓝 C)) ∧
       Tendsto (fun m : ℕ => 2 * Real.pi / (m + 1 : ℕ) * Real.log ‖eval₂ (Int.castRingHom ℂ) (a m) (J m)‖) atTop (𝓝 VOL_5_2) := by
-  have hne : ∀ m : ℕ, (qintOf (T 1) (T (-1)) (m + 1) : ℤ[T;T⁻¹]) ≠ 0 := fun m h => by
-    have := qdim_eq_dbl m
-    rw [h, map_zero] at this
-    exact MathlibExt.KashaevJones.qdim_ne_zero (m + 1) this
-  have hid : ∀ P : ℤ[T;T⁻¹], eval₂ (Int.castRingHom ℤ[T;T⁻¹]) qU P = P := fun P => by
-    induction P using LaurentPolynomial.induction_on' with
-    | add p q hp hq => rw [map_add, hp, hq]
-    | C_mul_T n b =>
-      rw [map_mul, eval₂_C, eval₂_T]
-      have e : ((qU ^ n : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) = T n := by
-        have : ∀ k : ℕ, ((qU ^ (k : ℤ) : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) = T k := fun k => by
-          rw [zpow_natCast, Units.val_pow_eq_pow_val, show (qU : ℤ[T;T⁻¹]) = T 1 from rfl, T_pow, mul_one]
-        obtain ⟨k, rfl | rfl⟩ := n.eq_nat_or_neg
-        · exact this k
-        · rw [zpow_neg, ← inv_zpow, zpow_natCast, Units.val_pow_eq_pow_val, show ((qU⁻¹ : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) = T (-1) from rfl, T_pow, mul_neg_one]
-      rw [e]; congr 1
-  have hJ : ∀ m : ℕ, cj (twistKnot 2) m = qintOf (T 1) (T (-1)) (m + 1) * coloredJones52 ((T 1 : ℤ[T;T⁻¹]) ^ 2) (m + 1) := fun m => by
-    have h := eval_cj_fiveTwo (qU) m
-    rw [hid] at h
-    rw [h, coloredJones52_eq_sum]
-    have hi : Ring.inverse ((qU : ℤ[T;T⁻¹]) ^ 2) = ((qU⁻¹ : ℤ[T;T⁻¹]ˣ) : ℤ[T;T⁻¹]) ^ 2 := by
-      rw [← Units.val_pow_eq_pow_val, Ring.inverse_unit, ← Units.val_pow_eq_pow_val, inv_pow]
-    change _ = _ * ∑ n ∈ range (m + 1), ((qU : ℤ[T;T⁻¹]) ^ 2) ^ n * masbaumU ((qU : ℤ[T;T⁻¹]) ^ 2) n *
-      ∏ j ∈ range n, ((1 - ((qU : ℤ[T;T⁻¹]) ^ 2) ^ (m + 1) * ((qU : ℤ[T;T⁻¹]) ^ 2) ^ (j + 1)) *
-        (1 - Ring.inverse ((qU : ℤ[T;T⁻¹]) ^ 2) ^ (m + 1) * ((qU : ℤ[T;T⁻¹]) ^ 2) ^ (j + 1)))
-    rw [hi]; rfl
-  refine ⟨fun m => ⟨_, hJ m, fun P hP => mul_left_cancel₀ (hne m) (hP.symm.trans (hJ m))⟩, fun J h a ha => ?_⟩
+  refine ⟨fun m => ⟨_, cj_fiveTwo m, fun P hP => mul_left_cancel₀ (qintOf_T_ne_zero m) (hP.symm.trans (cj_fiveTwo m))⟩, fun J h a ha => ?_⟩
   suffices key : ∀ m, eval₂ (Int.castRingHom ℂ) (a m) (J m) = coloredJones52 (cexp (2 * Real.pi * I / (m + 1 : ℕ))) (m + 1) by
     obtain ⟨C, hC, hg⟩ := fiveTwo_growth
     simp only [key]
     exact ⟨⟨C, hC, hg.comp (tendsto_add_atTop_nat 1)⟩, volume_conjecture_fiveTwo.comp (tendsto_add_atTop_nat 1)⟩
   intro m
-  have e : J m = coloredJones52 ((T 1 : ℤ[T;T⁻¹]) ^ 2) (m + 1) := mul_left_cancel₀ (hne m) ((h m).symm.trans (hJ m))
+  have e : J m = coloredJones52 ((T 1 : ℤ[T;T⁻¹]) ^ 2) (m + 1) := mul_left_cancel₀ (qintOf_T_ne_zero m) ((h m).symm.trans (cj_fiveTwo m))
   have hu : IsUnit ((T 1 : ℤ[T;T⁻¹]) ^ 2) := (qU ^ 2).isUnit
   have ea : ((a m : ℂˣ) : ℂ) ^ 2 = cexp (2 * Real.pi * I / (m + 1 : ℕ)) := by
     rw [ha, ← exp_nat_mul]; congr 1; push_cast; ring
