@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:photon-seen-by-some-reading",
   title: "Only the empty photon is missed by every reading",
   tags: ["photon", "observation", "pairing", "hecke-algebra", "trace"],
-  lean: { ref: "qou:QOU.PhotonReading.unread_iff", validation: "not_checked" },
+  lean: { ref: "qou:MathlibExt.HeckePlaneReading.unread_iff", validation: "not_checked" },
   uses: ["def:photon", "rem:hecke-algebra-from-braiding"],
   proofs: ["prf:photon-seen-by-some-reading"],
 });
