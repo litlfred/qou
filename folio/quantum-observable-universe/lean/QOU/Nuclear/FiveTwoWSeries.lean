@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Tactic
 import QOU.Nuclear.TetIndexTriality
+import Mathlib.RingTheory.LaurentSeries
 
 /-!
 # QOU.QBeta.FiveTwoWSeries — the 5₂ q-series `H⁺_{k,m}` and their q-difference equation
@@ -256,5 +257,233 @@ theorem H_rec (k : ℕ) (hk : k ≤ 2) (m j : ℤ) :
     exact sum_congr rfl (fun n _ => comb_succ k hk m j n)
   rw [sum_sub_distrib, sum_add_distrib, sum_sub_distrib, ← mul_sum, ← mul_sum] at key
   linarith
+section EveryItem
+
+/-- The coefficients of `q^k/(1 - q^k)`. -/
+theorem coeff_X_pow_mul_ui {k : ℕ} (hk : 0 < k) (j : ℕ) :
+    coeff j (X ^ k * ui k) = if k ∣ j ∧ j ≠ 0 then 1 else 0 := by
+  have hA : (1 - X ^ k) * (mk fun j => if k ∣ j ∧ j ≠ 0 then (1 : ℤ) else 0) = X ^ k := by
+    ext i
+    rw [sub_mul, one_mul, map_sub, coeff_X_pow_mul', coeff_X_pow]
+    simp only [coeff_mk]
+    rcases lt_trichotomy i k with h | h | h
+    · have h1 : ¬ (k ∣ i ∧ i ≠ 0) := fun ⟨hd, h0⟩ =>
+        absurd (Nat.le_of_dvd (Nat.pos_of_ne_zero h0) hd) (by omega)
+      rw [if_neg h1, if_neg (show ¬ k ≤ i by omega), if_neg (show ¬ i = k by omega), sub_zero]
+    · subst h
+      simp [hk.ne']
+    · have : (k ∣ i ∧ i ≠ 0) ↔ (k ∣ i - k ∧ i - k ≠ 0) := by
+        rw [Nat.dvd_sub_iff_left h.le (dvd_refl k)]
+        constructor
+        · rintro ⟨a, _⟩; exact ⟨a, by omega⟩
+        · rintro ⟨a, _⟩; exact ⟨a, by omega⟩
+      rw [if_pos h.le, if_neg (show ¬ i = k by omega)]
+      simp only [this, sub_self]
+  have : X ^ k * ui k = mk fun j => if k ∣ j ∧ j ≠ 0 then (1 : ℤ) else 0 := by
+    calc _ = ((1 - X ^ k) * ui k) * (mk fun j => if k ∣ j ∧ j ≠ 0 then (1 : ℤ) else 0) := by
+          nth_rewrite 1 [← hA]; ring
+      _ = _ := by rw [ui_mul hk, one_mul]
+  rw [this, coeff_mk]
+
+/-- The coefficients of `q^k/(1 - q^k)²`. -/
+theorem coeff_X_pow_mul_ui_sq {k : ℕ} (hk : 0 < k) (j : ℕ) :
+    coeff j (X ^ k * ui k ^ 2) = if k ∣ j then ((j / k : ℕ) : ℤ) else 0 := by
+  have hA : (1 - X ^ k) * (mk fun j => if k ∣ j then ((j / k : ℕ) : ℤ) else 0) = X ^ k * ui k := by
+    ext i
+    rw [sub_mul, one_mul, map_sub, coeff_X_pow_mul', coeff_X_pow_mul_ui hk]
+    simp only [coeff_mk]
+    by_cases h : k ≤ i
+    · rw [if_pos h]
+      by_cases hd : k ∣ i
+      · obtain ⟨c, rfl⟩ := hd
+        have hc : 1 ≤ c := by
+          rcases Nat.eq_zero_or_pos c with rfl | h'
+          · omega
+          · exact h'
+        obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le' hc
+        have e : k * (c + 1) - k = k * c := by rw [Nat.mul_succ]; omega
+        rw [e, if_pos (Dvd.intro _ rfl), if_pos (Dvd.intro _ rfl), if_pos ⟨Dvd.intro _ rfl,
+          (Nat.mul_pos hk (Nat.succ_pos c)).ne'⟩, Nat.mul_div_cancel_left _ hk,
+          Nat.mul_div_cancel_left _ hk]
+        push_cast; ring
+      · have h1 : ¬ k ∣ i - k := by rwa [Nat.dvd_sub_iff_left h (dvd_refl k)]
+        rw [if_neg hd, if_neg h1, if_neg (fun x : k ∣ i ∧ i ≠ 0 => hd x.1), sub_zero]
+    · rw [if_neg h]
+      by_cases hd : k ∣ i
+      · have : i = 0 := by
+          by_contra h0
+          exact h (Nat.le_of_dvd (Nat.pos_of_ne_zero h0) hd)
+        subst this; simp
+      · rw [if_neg hd, if_neg (fun x : k ∣ i ∧ i ≠ 0 => hd x.1), sub_zero]
+  have : X ^ k * ui k ^ 2 = mk fun j => if k ∣ j then ((j / k : ℕ) : ℤ) else 0 := by
+    calc _ = ((1 - X ^ k) * ui k) * (mk fun j => if k ∣ j then ((j / k : ℕ) : ℤ) else 0) := by
+          rw [mul_right_comm, hA]; ring
+      _ = _ := by rw [ui_mul hk, one_mul]
+  rw [this, coeff_mk]
+
+/-- The step in `n` of one summand `q^{s(n+1)}/(1 - q^s)`. -/
+theorem summand_step {s : ℕ} (hs : 0 < s) (n : ℕ) :
+    X ^ (s * (n + 1)) * ui s - X ^ (s * (n + 1 + 1)) * ui s = X ^ (s * (n + 1)) := by
+  have : X ^ (s * (n + 1)) * ui s - X ^ (s * (n + 1 + 1)) * ui s =
+      X ^ (s * (n + 1)) * ((1 - X ^ s) * ui s) := by
+    rw [show s * (n + 1 + 1) = s * (n + 1) + s by ring, pow_add]; ring
+  rw [this, ui_mul hs, mul_one]
+
+/-- **`E_1^{(n)} = Σ_{s ≥ 1} q^{s(n+1)}/(1 - q^s)`**, coefficient by coefficient: only `s ≤ j`
+reaches the power `q^j`. -/
+theorem coeff_E1 (n j : ℕ) :
+    coeff j (E1 n) = ∑ s ∈ Finset.Icc 1 j, coeff j (X ^ (s * (n + 1)) * ui s) := by
+  induction n with
+  | zero =>
+    simp only [E1, coeff_mk, zero_add, mul_one]
+    rw [Finset.sum_congr rfl fun s hs => coeff_X_pow_mul_ui (Finset.mem_Icc.mp hs).1 j,
+      Finset.sum_boole]
+    congr 2
+    ext s
+    simp only [Nat.mem_divisors, Finset.mem_filter, Finset.mem_Icc]
+    constructor
+    · rintro ⟨a, b⟩
+      exact ⟨⟨Nat.pos_of_dvd_of_pos a (Nat.pos_of_ne_zero b),
+        Nat.le_of_dvd (Nat.pos_of_ne_zero b) a⟩, a, b⟩
+    · exact fun h => h.2
+  | succ n ih =>
+    have key : ∑ s ∈ Finset.Icc 1 j, coeff j (X ^ (s * (n + 1)) * ui s) -
+        ∑ s ∈ Finset.Icc 1 j, coeff j (X ^ (s * (n + 1 + 1)) * ui s) =
+        coeff j (X ^ (n + 1) * ui (n + 1)) := by
+      rw [← Finset.sum_sub_distrib, coeff_X_pow_mul_ui (Nat.succ_pos n)]
+      rw [Finset.sum_congr rfl fun s hs => by
+        rw [← map_sub, summand_step (Finset.mem_Icc.mp hs).1, coeff_X_pow]]
+      by_cases h : (n + 1) ∣ j ∧ j ≠ 0
+      · rw [if_pos h]
+        obtain ⟨⟨c, rfl⟩, h0⟩ := h
+        have hc : 0 < c := Nat.pos_of_ne_zero fun h => h0 (by rw [h, mul_zero])
+        rw [Finset.sum_eq_single c]
+        · rw [if_pos (mul_comm _ _)]
+        · intro b _ hb
+          rw [if_neg]
+          intro e
+          exact hb (Nat.eq_of_mul_eq_mul_right (Nat.succ_pos n) (by rw [← e, mul_comm]))
+        · intro hn
+          exact absurd (Finset.mem_Icc.mpr ⟨hc, Nat.le_mul_of_pos_left _ (Nat.succ_pos n)⟩) hn
+      · rw [if_neg h]
+        refine Finset.sum_eq_zero fun s hs => if_neg fun e => h ⟨⟨s, by rw [e, mul_comm]⟩, ?_⟩
+        have := Finset.mem_Icc.mp hs
+        omega
+    simp only [E1, map_sub]
+    rw [ih, ← key]; ring
+
+/-- **`E_2^{(n)} = Σ_{s ≥ 1} s q^{s(n+1)}/(1 - q^s)`**, coefficient by coefficient. -/
+theorem coeff_E2n (n j : ℕ) :
+    coeff j (E2n n) = ∑ s ∈ Finset.Icc 1 j, (s : ℤ) * coeff j (X ^ (s * (n + 1)) * ui s) := by
+  induction n with
+  | zero =>
+    simp only [E2n, coeff_mk, zero_add, mul_one]
+    have e : ∑ s ∈ Finset.Icc 1 j, (s : ℤ) * coeff j (X ^ s * ui s) =
+        ∑ s ∈ Finset.Icc 1 j, if s ∣ j ∧ j ≠ 0 then (s : ℤ) else 0 :=
+      Finset.sum_congr rfl fun s hs => by
+        rw [coeff_X_pow_mul_ui (Finset.mem_Icc.mp hs).1 j, mul_ite, mul_one, mul_zero]
+    rw [e, ← Finset.sum_filter, Nat.cast_sum]
+    refine Finset.sum_congr ?_ fun _ _ => rfl
+    ext s
+    simp only [Nat.mem_divisors, Finset.mem_filter, Finset.mem_Icc]
+    constructor
+    · rintro ⟨a, b⟩
+      exact ⟨⟨Nat.pos_of_dvd_of_pos a (Nat.pos_of_ne_zero b),
+        Nat.le_of_dvd (Nat.pos_of_ne_zero b) a⟩, a, b⟩
+    · exact fun h => h.2
+  | succ n ih =>
+    have key : ∑ s ∈ Finset.Icc 1 j, (s : ℤ) * coeff j (X ^ (s * (n + 1)) * ui s) -
+        ∑ s ∈ Finset.Icc 1 j, (s : ℤ) * coeff j (X ^ (s * (n + 1 + 1)) * ui s) =
+        coeff j (X ^ (n + 1) * ui (n + 1) ^ 2) := by
+      rw [← Finset.sum_sub_distrib, coeff_X_pow_mul_ui_sq (Nat.succ_pos n)]
+      rw [Finset.sum_congr rfl fun s hs => by
+        rw [← mul_sub, ← map_sub, summand_step (Finset.mem_Icc.mp hs).1, coeff_X_pow]]
+      by_cases h : (n + 1) ∣ j
+      · rw [if_pos h]
+        obtain ⟨c, rfl⟩ := h
+        rw [Nat.mul_div_cancel_left _ (Nat.succ_pos n)]
+        rcases Nat.eq_zero_or_pos c with rfl | hc
+        · simp
+        · rw [Finset.sum_eq_single c]
+          · rw [if_pos (mul_comm _ _), mul_one]
+          · intro b _ hb
+            rw [if_neg, mul_zero]
+            intro e
+            exact hb (Nat.eq_of_mul_eq_mul_right (Nat.succ_pos n) (by rw [← e, mul_comm]))
+          · intro hn
+            exact absurd (Finset.mem_Icc.mpr ⟨hc, Nat.le_mul_of_pos_left _ (Nat.succ_pos n)⟩) hn
+      · rw [if_neg h]
+        exact Finset.sum_eq_zero fun s _ => by
+          rw [if_neg fun e => h ⟨s, by rw [e, mul_comm]⟩, mul_zero]
+    simp only [E2n, map_sub]
+    rw [ih, ← key]; ring
+
+/-- A lower bound for the exponent of every term of the `n`-sum. -/
+theorem eP_ge (m : ℤ) (n : ℕ) : -(m ^ 2) ≤ eP m n := by
+  unfold eP
+  nlinarith [sq_nonneg (2 * (n : ℤ) + m), sq_nonneg m, Int.natCast_nonneg n]
+
+/-- The coefficients of `y_m` vanish below `-m²`. -/
+theorem Hc_neg (k : ℕ) (m j : ℤ) (hj : j < -(m ^ 2)) : Hc k m j = 0 :=
+  Finset.sum_eq_zero fun n _ => by
+    unfold tH; exact cz_neg _ (by have := eP_ge m n; omega)
+
+/-- `y_m` as a Laurent series over `ℤ`. -/
+noncomputable def yL (k : ℕ) (m : ℤ) : LaurentSeries ℤ :=
+  HahnSeries.ofSuppBddBelow (Hc k m)
+    ⟨-(m ^ 2), fun j hj => not_lt.mp fun h => hj (Hc_neg k m j h)⟩
+
+/-- **Every item of the proposition on the three `5₂` series.** The series `E_1^{(n)}` and
+`E_2^{(n)}` are the stated sums, `iqp n` is the inverse of `(q)_n`, the coefficient of `q^j` in `y_m`
+is the sum over `n` of the coefficients of the stated terms, all but finitely many of which are zero,
+`y_m` is a Laurent series over `ℤ`, and the recursion holds for every integer `m`. -/
+theorem series_every_item :
+    (∀ s : ℕ, 0 < s → (1 - X ^ s) * ui s = 1) ∧
+    (∀ n j : ℕ, coeff j (E1 n) = ∑ s ∈ Finset.Icc 1 j, coeff j (X ^ (s * (n + 1)) * ui s) ∧
+      (∀ s, j < s → coeff j (X ^ (s * (n + 1)) * ui s) = 0) ∧
+      coeff j (E2n n) = ∑ s ∈ Finset.Icc 1 j, (s : ℤ) * coeff j (X ^ (s * (n + 1)) * ui s)) ∧
+    Eis2 = 1 - 24 * E2n 0 ∧
+    (∀ n m, L n m = ((1 + 2 * n + m : ℤ) : PowerSeries ℤ) - 3 * E1 n ∧ P 0 n m = 1 ∧
+      P 1 n m = L n m ∧ P 2 n m = 6 * L n m ^ 2 - 18 * E2n n - Eis2) ∧
+    (∀ n, (∏ i ∈ range n, (1 - X ^ (i + 1))) * iqp n = 1) ∧
+    (∀ (k : ℕ) (m j : ℤ) (N : ℕ), cutH m j ≤ N →
+      (yL k m).coeff j = ∑ n ∈ range N,
+        cz (iqp n ^ 3 * P k n m) (j - ((n : ℤ) * (n + 1) + n * m)) ∧
+      ∀ n, N ≤ n → cz (iqp n ^ 3 * P k n m) (j - ((n : ℤ) * (n + 1) + n * m)) = 0) ∧
+    ∀ k ≤ 2, ∀ m : ℤ,
+      yL k m - 3 * yL k (m + 1) + (3 - HahnSeries.single (2 + m) 1) * yL k (m + 2) -
+        yL k (m + 3) = 0 := by
+  refine ⟨fun s hs => ui_mul hs, fun n j => ⟨coeff_E1 n j, fun s hs => ?_, coeff_E2n n j⟩, rfl,
+    fun n m => ⟨rfl, rfl, rfl, rfl⟩, fun n => ?_,
+    fun k m j N hN => ⟨Hc_sum k m j N hN, fun n hn => tH_far k m j n (hN.trans hn)⟩,
+    fun k hk m => ?_⟩
+  · rw [coeff_X_pow_mul', if_neg]
+    have : s ≤ s * (n + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos n)
+    omega
+  · have e : ∏ i ∈ range n, (1 - X ^ (i + 1)) = qp n := by
+      induction n with
+      | zero => rfl
+      | succ n ih => rw [Finset.prod_range_succ, ih]; rfl
+    rw [e, qp_mul_iqp]
+  · ext j
+    have h := H_rec k hk m j
+    have e3 : ∀ y : LaurentSeries ℤ, (3 * y).coeff j = 3 * y.coeff j := fun y => by
+      rw [show (3 : LaurentSeries ℤ) * y = y + y + y by ring, HahnSeries.coeff_add,
+        HahnSeries.coeff_add]
+      ring
+    have es : (HahnSeries.single (2 + m) (1 : ℤ) * yL k (m + 2)).coeff j =
+        Hc k (m + 2) (j - 2 - m) := by
+      have := HahnSeries.coeff_single_mul_add (r := (1 : ℤ)) (x := yL k (m + 2))
+        (a := j - 2 - m) (b := 2 + m)
+      rw [show j - 2 - m + (2 + m) = j by ring, one_mul] at this
+      exact this
+    rw [sub_mul]
+    simp only [HahnSeries.coeff_sub, HahnSeries.coeff_add, e3, es, HahnSeries.coeff_zero]
+    change Hc k m j - 3 * Hc k (m + 1) j + (3 * Hc k (m + 2) j - Hc k (m + 2) (j - 2 - m)) -
+      Hc k (m + 3) j = 0
+    linear_combination h
+
+end EveryItem
+
 
 end QOU.QBeta.FiveTwoWSeries

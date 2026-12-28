@@ -5960,6 +5960,7 @@ import QOU.QuantumObservableUniverses.HilbertSeriesSymmetricPowers
 import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
 import QOU.QuantumObservableUniverses.HqMarkovTowerPremises
 import QOU.QuantumObservableUniverses.HqTfRecip
+import QOU.QuantumObservableUniverses.VertexOperatorPathAction
 import QOU.RealAlgebraic.Definable
 import QOU.RealAlgebraic.SignFamilies
 import QOU.RealAlgebraic.SignMatching
@@ -16778,6 +16779,7 @@ import HeckeTemperleyLieb.TLComoduleMaps
 import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
+import QOU.EightfoldWay.MurphyOctetMiddleOrdersEveryItem
 import CompactQuantumMetrics.HaarInvarianceStatement
 import QCalculus.QIntegerAlexanderTorus
 import QOU.Core.DiracPowerExpansion
@@ -16813,6 +16815,8 @@ import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
 import MathlibExt.InvariantQuadraticFormZeroSum
+import MathlibExt.QuantumDecuplet
 import MathlibExt.VolumeCharge
 import QOU.Transcendental.Core.BetaDictionary
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.Relabelling
+import QOU.Transcendental.Nuclear.FiveTwoCollisionExact.EveryItem

@@ -5,5 +5,5 @@ export default proof({
   of: "prop:fivetwo-series-recursion",
   title: "Proof: The third-order recursion of the $5_2$ series, for every integer index",
   uses: ["prop:fivetwo-series-recursion"],
-  lean: { ref: "qou:QOU.QBeta.FiveTwoWSeries.H_rec" },
+  lean: { ref: "qou:QOU.QBeta.FiveTwoWSeries.series_every_item" },
 });

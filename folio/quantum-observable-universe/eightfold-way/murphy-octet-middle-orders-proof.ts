@@ -5,5 +5,5 @@ export default proof({
   of: "prop:murphy-octet-middle-orders",
   title: "Proof of the Murphy-operator signs in the other flavour orders",
   uses: ["prop:murphy-octet-middle-orders"],
-  lean: { ref: "qou:QOU.EightfoldWay.MurphyOctetMiddleOrders.gmo_lock_fails_USD" },
+  lean: { ref: "qou:QOU.EightfoldWay.MurphyOctetMiddleOrders.murphy_orders_every_item" },
 });
