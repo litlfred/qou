@@ -8,7 +8,7 @@ tags:
     - lean-formalisation
     - library
 created_at: 2026-12-22T23:50:00Z
-updated_at: 2026-12-28T14:36:00Z
+updated_at: 2026-12-28T16:38:20Z
 parent: qou-pcit
 ---
 
@@ -65,3 +65,8 @@ Still open:
 
 ## 2026-12-28 14:36Z claimed
 Claimed by 'Complete the mass theory results, I–P' (session_01Qmmkt4y4ks9fy9jda4aR4p), which takes over from the stale 12-23 claim: Riera–Rodríguez Theorems 1 and 3 and the missing part of Theorem 2. For Theorem 1 it is already proved that j is an algebraic integer at quadratic points, so a point with j = −25/2 is not quadratic.
+
+
+
+## 2026-12-28 16:38Z
+Proved; waits for the owner's card in 'Complete the mass theory results, I–P'.

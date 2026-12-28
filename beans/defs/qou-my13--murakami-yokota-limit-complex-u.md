@@ -1,13 +1,13 @@
 ---
 # qou-my13
 title: 'Cited result in Lean: Murakami-Yokota limit for the figure-eight knot at complex u near 0 (real and imaginary part non-zero)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - cited-results
 created_at: 2026-12-27T19:55:00Z
-updated_at: 2026-12-28T00:05:00Z
+updated_at: 2026-12-28T16:38:20Z
 parent: qou-sfms
 ---
 
@@ -31,3 +31,8 @@ A Lean proof needs three things:
 Each is a sizeable Mathlib-level development. Together they are weeks of work, not a drain item. Nothing on main uses this case: the paper uses u = 0 and real u, both proved.
 
 Not attempted: a counterexample. Murakami and Yokota's argument for this region is the standard saddle-point one, and nothing found here suggests it fails.
+
+
+
+## 2026-12-28 16:38Z claimed
+Claimed by 'Complete the mass theory results, I–P' (session_01Qmmkt4y4ks9fy9jda4aR4p). The limit for complex u near 0 with nonzero real part is proved in Lean; imaginary u is in progress.
