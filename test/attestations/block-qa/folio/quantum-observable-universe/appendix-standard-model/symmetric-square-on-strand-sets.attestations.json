@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/symmetric-square-on-strand-sets",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/symmetric-square-on-strand-sets"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a45e49d31dbb",
+          "ts": "47aaead9ed6e",
+          "lean": "937c091eb379",
+          "lean_statement": "38e15b38e5e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "4b4377886b859837b7362fcf8e3807b6f73cdbf0",
+        "evidence": "Independent reviewer compared statement, narrative proof and Lean item by item: items 1-4 agree; charge 1 - n(s) - n(t) for bilinear forms in both; same argument in each step (square has charge 2, then y wedge x* applied to a zero).",
+        "notes": "Lean fixes only the charge part of the action and is more general; non-vacuity shown for operators. The identification with the 54 is prose."
+      }
+    ]
+  }
+}
