@@ -32,7 +32,8 @@ open QOU.StandardModel.CkmCouplingLinePositivity
    are in the same clause.
 3. For `ζ = exp (2 π i / 5)` the traces are real, `ζ + ζ⁴ = 2 cos (2 π / 5) = φ - 1 = 1 / φ` with
    `φ = 2 cos (π / 5)`, and this trace is positive while the other is not. So the marked line for the
-   positive sign is the one with `t e = 1`, on which `c^t` acts by `ζ`. -/
+   positive sign is the one with `t e = 1`, on which `c^t` acts by `ζ`, and for the negative sign it acts
+   by `ζ⁻¹`; the imaginary part of `ζ` is positive and that of `ζ⁻¹` is negative. -/
 theorem ckm_positivity_bit_every_item :
     (∀ {K S : Type} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [CommRing S] (i : K →+* S),
       Function.Injective i → ∀ ζ : S, ζ ^ 5 = 1 → 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0 →
@@ -63,7 +64,8 @@ theorem ckm_positivity_bit_every_item :
       0 < 2 * Real.cos (2 * Real.pi / 5) ∧ 0 < 2 * Real.cos (Real.pi / 5) ∧
       2 * Real.cos (2 * Real.pi / 5) = 2 * Real.cos (Real.pi / 5) - 1 ∧
       2 * Real.cos (2 * Real.pi / 5) = 1 / (2 * Real.cos (Real.pi / 5)) ∧
-      ∀ t e : ZMod 5, t * e = 1 → (ζ ^ e.val) ^ t.val = ζ := by
+      (0 < ζ.im ∧ (ζ⁻¹).im < 0) ∧
+      ∀ t e : ZMod 5, (t * e = 1 → (ζ ^ e.val) ^ t.val = ζ) ∧ (t * e = -1 → (ζ ^ e.val) ^ t.val = ζ⁻¹) := by
   refine ⟨fun i hi ζ h5 hs a b ha hb => traces_in_ordered_ring i hi ζ h5 hs a b ha hb,
     fun ζ h5 => ⟨trace_swap ζ h5, pow_charge ζ h5⟩, line_data, exp (2 * Real.pi * I / 5), rfl, ?_⟩
   have hp : IsPrimitiveRoot (exp (2 * Real.pi * I / 5)) 5 := by
@@ -97,10 +99,18 @@ theorem ckm_positivity_bit_every_item :
   have hpa : 0 < Real.cos (2 * Real.pi / 5) :=
     Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
   have hpb : 0 < Real.cos (Real.pi / 5) := Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
-  refine ⟨h5, hs, ha, hb, by linarith, by linarith, by linarith, ?_, fun t e hte => ?_⟩
+  have hsin : 0 < Real.sin (2 * Real.pi / 5) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  have hexp : exp (2 * Real.pi * I / 5) = exp (((2 * Real.pi / 5 : ℝ) : ℂ) * I) := by congr 1; push_cast; ring
+  refine ⟨h5, hs, ha, hb, by linarith, by linarith, by linarith, ?_, ⟨?_, ?_⟩, fun t e => ⟨fun hte => ?_, fun hte => ?_⟩⟩
   · rw [eq_div_iff (by linarith)]
     linarith
+  · rw [hexp, exp_ofReal_mul_I_im]; exact hsin
+  · rw [hexp, ← exp_neg, ← neg_mul, ← ofReal_neg, exp_ofReal_mul_I_im, Real.sin_neg]; linarith
   · rw [pow_charge _ h5, hte]
     exact pow_one _
+  · rw [pow_charge _ h5, hte]
+    refine eq_inv_of_mul_eq_one_left ?_
+    rw [← pow_succ]
+    exact h5
 
 end QOU.Transcendental.StandardModel.CkmCouplingLine

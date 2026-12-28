@@ -3,7 +3,7 @@ Number the five strands by $\mathbb{Z}/5$ so that the face rotation $c$ of [the 
 **Proposition.**
 
 1. The traces satisfy $a + b = -1$ and $ab = -1$, and the Galois map $\zeta \mapsto \zeta^2$ exchanges them. So exactly one of the two classes $\{\pm 1\}$, $\{\pm 2\}$ has positive trace, and positivity of the trace is not Galois invariant.
-2. Take $j$ in the class of positive trace (the *positivity bit*), with the sign of its imaginary part fixed by the orientation of $B$ (the *orientation bit*). Then the labelled weak strands and these two bits mark exactly one of the four lines. For $\zeta = e^{2\pi i/5}$ it is the line on which $g$ acts by $\zeta$ itself.
+2. Take $j$ in the class of positive trace (the *positivity bit*), with the sign of its imaginary part fixed by the orientation of $B$ (the *orientation bit*). Then the labelled weak strands and these two bits mark exactly one of the four lines. For $\zeta = e^{2\pi i/5}$ and the orientation with positive imaginary part it is the line on which $g$ acts by $\zeta$ itself; for the other orientation it is the line on which $g$ acts by $\zeta^{-1}$.
 3. Swapping the labels $u, d$ and reversing the orientation together fix the marked line. Each of them alone sends it to the line of charge $-e$.
 4. Dropping any one of the three data leaves two lines. No Galois-invariant rule marks a line: replacing $j$ by $2j$ moves the line, and the exponents $j, 2j, 4j, 3j$ reach all four lines.
 

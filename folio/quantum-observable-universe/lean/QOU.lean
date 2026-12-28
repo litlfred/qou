@@ -17839,6 +17839,8 @@ import BraidKnotOctonion.ThreeStrandGramSpectrum
 import BraidKnotOctonion.ThreeStrandGramTower
 import BraidKnotOctonion.ThreeStrandStarForm
 import BraidKnotOctonion.FrobeniusDualThreeStrand
+import QCalculus.RegularRepresentationDimension
+import QOU.Transcendental.BringsSurface.RegularRepresentationDimension
 import BraidKnotOctonion.MonotoneMarkovProduct
 import MathlibExt.GroupAlgebraCharacterInversion
 import MathlibExt.BlockSchurLemmas
