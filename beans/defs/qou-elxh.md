@@ -17,7 +17,7 @@ Pages: descent-involution-su2, descent-eigenspaces-su2, descent-lemma-su2, jet-p
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (signed 2026-12-28 at ea816f14097c); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at ea816f14097c, also valid at be3281c41969); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -42,3 +42,6 @@ and is not in the theorem; I read it as exposition.
 
 Suggestion, not a clause: add to `eigenspaces_every_item` that a map `E` as in its last item exists, so that the item is visibly not
 vacuous. The map given by the formula is one.
+
+Also valid at be3281c41969: `eigenspaces_every_item` has one new item, that a linear map with the two properties of the torus average
+exists. Nothing else in that statement changed, no page of this bean changed, and the theorem compiles here on the standard axioms.

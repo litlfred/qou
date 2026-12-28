@@ -17,4 +17,23 @@ Pages: frobenius-pairing-su2, frobenius-relation-su2.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading; owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at be3281c41969); owner card (wording changes); merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at be3281c41969, the two pages against their theorems. Both compile here and use only `propext`, `Classical.choice`,
+`Quot.sound`. No open clause.
+
+`frobenius-pairing-su2` (`frobenius_pairing_every_item`): the unit quaternions map bijectively onto `SU(2)`, the normalised Haar measure
+is unique, the pairing is non-degenerate, the coefficients are orthogonal with `1/(2j+1)` and are a basis, `conj D` goes to the
+coordinate functional over `2j+1`, the image is the span of the coordinate functionals, and the snake sum is finite for each `f`. The
+three spin one half values agree. The two corrections are right: the image is not the full dual, and the coevaluation is an infinite sum.
+The sentence on the deformation is not in the theorem. I compared it with `prop:quantum-peter-weyl`, which it now links: the quantum
+dimension and the weight by the row index `m` agree.
+`frobenius-relation-su2` (`frobenius_relation_every_item`): the dual comultiplication and its uniqueness, integration over the diagonal,
+the relation on both sides, `Delta(1)` not an element of `A (x) A`, the difference from the group comultiplication, and the element for
+a finite group. The factor `|G|` is right for the mean value.
+
+Suggestions, not clauses: state that `quat` is a homeomorphism onto `SU(2)`, so that Haar measure on the unit quaternions is visibly the
+one of `SU(2)` (it follows, because the entries are continuous and the sphere is compact); and take `R` and `X` in any universe in the
+finite-group item, where they are now in `Type`.
