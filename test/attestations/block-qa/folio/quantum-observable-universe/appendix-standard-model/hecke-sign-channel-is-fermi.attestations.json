@@ -75,6 +75,22 @@
         },
         "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
         "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
+      },
+      {
+        "field_hash": {
+          "md": "626b375ba927",
+          "ts": "ed5c3ec70aa4",
+          "lean": "eb0dc7665584",
+          "lean_statement": "d58d9f0845e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6df10069feb338387b3b34587f0adf33a24297c4",
+        "evidence": "The page's five items agree with hecke_sign_channel_is_fermi; the mirror statement now needs only that q is a unit, as on the page."
       }
     ]
   }
