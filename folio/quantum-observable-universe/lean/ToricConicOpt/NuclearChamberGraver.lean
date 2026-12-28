@@ -2568,7 +2568,7 @@ def cIdx (j : Fin 73) : List (Fin 56) := chamberIdx.getD j.val []
 def OffArr (c : Fin 6 → ℤ) : Prop := ∀ k, dot c (gS k) ≠ 0
 
 instance (c : Fin 6 → ℤ) : Decidable (OffArr c) :=
-  inferInstanceAs (Decidable (∀ k : Fin 56, dot c (gS k) ≠ 0))
+  decidable_of_iff (∀ k : Fin 56, dot c (gS k) ≠ 0) Iff.rfl
 
 theorem cc_offArr : ∀ j, OffArr (cc j) := by decide +kernel
 

@@ -37,6 +37,16 @@ theorem torsion_of_rep {K L : Type*} [Field K] [CharZero K] [Field L] [Algebra K
   obtain ⟨N, hN, hNx⟩ := kernel_finite L _ e
   exact ⟨2 * N, by omega, by rw [mul_nsmul]; exact hNx⟩
 
+/-- a minimal prime over the kernel of an algebra map is the preimage of a prime of the target -/
+private theorem exists_prime_comap_of_ker {k S T : Type*} [CommRing k] [CommRing S] [CommRing T]
+    [Algebra k S] [Algebra k T] (f : S →ₐ[k] T) (I P : Ideal S) (hI : ∀ x, x ∈ I ↔ f x = 0)
+    (hP : P ∈ I.minimalPrimes) : ∃ Q : Ideal T, Q.IsPrime ∧ Q.comap f.toRingHom = P := by
+  have hk : I = (⊥ : Ideal T).comap f.toRingHom := by
+    ext x; rw [hI, Ideal.mem_comap, Ideal.mem_bot]; rfl
+  rw [hk] at hP
+  obtain ⟨Q, hQ, -, hQc⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes (I := ⊥) f.toRingHom P hP
+  exact ⟨Q, hQ, hQc⟩
+
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 4000000 in
 /-- **Proposition 3.2 of Li–Wang, algebraic form**: let `λ, μ` be commuting elements of the knot group
@@ -52,21 +62,23 @@ theorem symbol_torsion_alg (hcomm : PresentedGroup.mk β.rels lw * PresentedGrou
       (m : FractionRing (MvPolynomial (Fin 2) 𝕜 ⧸ P)) = algebraMap _ _ (Ideal.Quotient.mk P (X 1)) ∧
       ∃ N : ℕ, 0 < N ∧ N • sym2 l m = 0 := by
   haveI hPp : P.IsPrime := hP.1.1
-  set R := RU 𝕜 β lw mw
-  set ε : MvPolynomial (Fin 2) 𝕜 →+* R := (eig 𝕜 β lw mw).toRingHom
-  obtain ⟨Q, hQ, -, hQc⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes (I := ⊥) ε P hP
+  let R := RU 𝕜 β lw mw
+  let ε : MvPolynomial (Fin 2) 𝕜 →+* R := (eig 𝕜 β lw mw).toRingHom
+  have hI : ∀ x, x ∈ RingHom.ker (eig 𝕜 β lw mw) ↔ eig 𝕜 β lw mw x = 0 := fun x => RingHom.mem_ker
+  obtain ⟨Q, hQ, hQc⟩ := @exists_prime_comap_of_ker 𝕜 (MvPolynomial (Fin 2) 𝕜) (RU 𝕜 β lw mw) _ _ _ _ _
+    (eig 𝕜 β lw mw) (RingHom.ker (eig 𝕜 β lw mw)) P hI hP
   haveI := hQ
   haveI : IsDomain (R ⧸ Q) := Ideal.Quotient.isDomain Q
-  set A := MvPolynomial (Fin 2) 𝕜 ⧸ P
-  set D := R ⧸ Q
-  set K := FractionRing A
+  let A := MvPolynomial (Fin 2) 𝕜 ⧸ P
+  let D := R ⧸ Q
+  let K := FractionRing A
   have hle : P ≤ Q.comap ε := hQc.ge
   let φ : A →+* D := Ideal.quotientMap Q ε hle
   have hφ : Function.Injective φ := Ideal.quotientMap_injective' hQc.le
   letI : Algebra A D := φ.toAlgebra
   -- the localization of `D` at the nonzero elements of `A`
-  set M := Algebra.algebraMapSubmonoid D (nonZeroDivisors A)
-  set Loc := Localization M
+  let M := Algebra.algebraMapSubmonoid D (nonZeroDivisors A)
+  let Loc := Localization M
   have hM : M ≤ nonZeroDivisors D := by
     rintro _ ⟨s, hs, rfl⟩
     exact mem_nonZeroDivisors_of_ne_zero fun h => nonZeroDivisors.ne_zero hs (hφ (h.trans (map_zero φ).symm))
@@ -99,10 +111,10 @@ theorem symbol_torsion_alg (hcomm : PresentedGroup.mk β.rels lw * PresentedGrou
   haveI : Module.Finite K (Loc ⧸ Mx) := finite_of_finite_type_of_isJacobsonRing K (Loc ⧸ Mx)
   haveI : CharZero K := charZero_of_injective_ringHom (R := 𝕜)
     (f := (algebraMap A K).comp (algebraMap 𝕜 A)) (RingHom.injective _)
-  set L := Loc ⧸ Mx
+  let L := Loc ⧸ Mx
   let ψ : R →+* L := (Ideal.Quotient.mk Mx).comp ((algebraMap D Loc).comp (Ideal.Quotient.mk Q))
-  set g := PresentedGroup.mk β.rels lw
-  set h := PresentedGroup.mk β.rels mw
+  let g := PresentedGroup.mk β.rels lw
+  let h := PresentedGroup.mk β.rels mw
   have hm : ∀ x ∈ ({(U 𝕜 lw).c, (U 𝕜 mw).c} : Set (B0 𝕜 (n := n))),
       Ideal.Quotient.mk (relIdeal 𝕜 β lw mw) x = 0 := fun x hx =>
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span (Or.inr hx))

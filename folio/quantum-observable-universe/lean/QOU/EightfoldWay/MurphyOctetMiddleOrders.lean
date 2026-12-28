@@ -37,6 +37,20 @@ namespace QOU.EightfoldWay.MurphyOctetMiddleOrders
 
 open QOU.EightfoldWay.MurphyOctetQDeformedGmo
 
+/-! ### Values of `Fin` literals, so that `dsimp` evaluates the table entries -/
+
+private theorem val3_0 : ((0 : Fin 3) : ℕ) = 0 := rfl
+private theorem val3_1 : ((1 : Fin 3) : ℕ) = 1 := rfl
+private theorem val3_2 : ((2 : Fin 3) : ℕ) = 2 := rfl
+private theorem val6_0 : ((0 : Fin 6) : ℕ) = 0 := rfl
+private theorem val6_1 : ((1 : Fin 6) : ℕ) = 1 := rfl
+private theorem val6_2 : ((2 : Fin 6) : ℕ) = 2 := rfl
+private theorem val6_3 : ((3 : Fin 6) : ℕ) = 3 := rfl
+private theorem val6_4 : ((4 : Fin 6) : ℕ) = 4 := rfl
+private theorem val6_5 : ((5 : Fin 6) : ℕ) = 5 := rfl
+
+attribute [local simp] val3_0 val3_1 val3_2 val6_0 val6_1 val6_2 val6_3 val6_4 val6_5
+
 section Generic
 
 variable {R : Type*} [CommRing R]

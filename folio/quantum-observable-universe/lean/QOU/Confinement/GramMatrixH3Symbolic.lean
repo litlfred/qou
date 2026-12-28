@@ -460,15 +460,54 @@ noncomputable def gramScaledEntry (u : ℝ) : Fin 6 → Fin 6 → ℝ
 noncomputable def gramScaled (u : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   Matrix.of (gramScaledEntry u)
 
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 8000 in
+/-- Determinant of a `6 × 6` matrix unchanged by swapping the indices `1 ↔ 2` and `3 ↔ 4`:
+the two antisymmetric directions split off, leaving a `4 × 4` determinant. -/
+private theorem det_six_of_swap_symm {R : Type*} [CommRing R]
+    (a b c d e f g h k l m n p r s t v w : R) :
+    (!![a, b, b, c, c, d;
+        e, f, g, h, h, k;
+        e, g, f, h, h, k;
+        l, m, m, n, p, r;
+        l, m, m, p, n, r;
+        s, t, t, v, v, w] : Matrix (Fin 6) (Fin 6) R).det =
+      (f - g) * (n - p) *
+        (a * ((f + g) * ((n + p) * w - 2 * v * r) - 2 * h * (2 * m * w - 2 * t * r)
+            + k * (4 * m * v - 2 * t * (n + p)))
+          - 2 * b * (e * ((n + p) * w - 2 * v * r) - 2 * h * (l * w - s * r)
+            + k * (2 * l * v - s * (n + p)))
+          + 2 * c * (e * (2 * m * w - 2 * t * r) - (f + g) * (l * w - s * r)
+            + k * (2 * l * t - 2 * s * m))
+          - d * (e * (4 * m * v - 2 * t * (n + p)) - (f + g) * (2 * l * v - s * (n + p))
+            + 2 * h * (2 * l * t - 2 * s * m))) := by
+  rw [Matrix.det_fin_six]
+  simp only [Matrix.of_apply, Matrix.cons_val]
+  ring
+
 set_option maxHeartbeats 40000000 in
 set_option maxRecDepth 8000 in
-/-- Determinant of the polynomial scaled Gram matrix, by direct
-    `det_fin_six` expansion + `ring` (no division — all entries polynomial). -/
+/-- Determinant of the polynomial scaled Gram matrix, by splitting
+    off the two swap-antisymmetric directions, then `ring` (no division — all entries polynomial). -/
 theorem gramScaled_det (u : ℝ) :
     (gramScaled u).det =
       -((u-1)*(u+1)*(u^3+u-1)^5*(u^3+u^2+1)^5*(u^6-u^5+u^4-u^3+2*u^2-u+1)*(u^6+u^5+2*u^4+u^3+u^2+u+1))*u^8 := by
-  rw [gramScaled, Matrix.det_fin_six]
-  simp only [Matrix.of_apply, gramScaledEntry]
+  have hM : gramScaled u = !![gramScaledEntry u 0 0, gramScaledEntry u 0 1, gramScaledEntry u 0 1,
+        gramScaledEntry u 0 3, gramScaledEntry u 0 3, gramScaledEntry u 0 5;
+      gramScaledEntry u 1 0, gramScaledEntry u 1 1, gramScaledEntry u 1 2,
+        gramScaledEntry u 1 3, gramScaledEntry u 1 3, gramScaledEntry u 1 5;
+      gramScaledEntry u 1 0, gramScaledEntry u 1 2, gramScaledEntry u 1 1,
+        gramScaledEntry u 1 3, gramScaledEntry u 1 3, gramScaledEntry u 1 5;
+      gramScaledEntry u 3 0, gramScaledEntry u 3 1, gramScaledEntry u 3 1,
+        gramScaledEntry u 3 3, gramScaledEntry u 3 4, gramScaledEntry u 3 5;
+      gramScaledEntry u 3 0, gramScaledEntry u 3 1, gramScaledEntry u 3 1,
+        gramScaledEntry u 3 4, gramScaledEntry u 3 3, gramScaledEntry u 3 5;
+      gramScaledEntry u 5 0, gramScaledEntry u 5 1, gramScaledEntry u 5 1,
+        gramScaledEntry u 5 3, gramScaledEntry u 5 3, gramScaledEntry u 5 5] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  rw [hM, det_six_of_swap_symm]
+  simp only [gramScaledEntry]
   ring
 
 set_option maxHeartbeats 40000000 in
