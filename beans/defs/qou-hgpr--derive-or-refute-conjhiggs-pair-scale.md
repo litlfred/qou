@@ -12,7 +12,7 @@ tags:
     - weinberg-angle
     - higgs
 created_at: 2026-12-28T04:55:00Z
-updated_at: 2026-12-28T06:55:00Z
+updated_at: 2026-12-28T19:58:00Z
 parent: qou-8lxd
 targets:
     - 'conj:higgs-pair-scale'
@@ -26,8 +26,11 @@ Proved around it: prop:higgs-pair-on-strand-sets, prop:swap-pair-flat-direction.
 
 - Which reading the Higgs field follows: a set of strands, or a strand with its dual.
 - SO(10) and its breaking by a field in the 210. PR 21238 derives the exchange symmetry from this field (prop:colour-free-projector); the field itself is assumed. Whether it is the absolute minimum of a potential is open.
-- Why the pair is a boson, and how the top mass arises without a bidoublet.
-- Corrections to the self-coupling at M_R.
+- Why the pair is a boson.
+- The heavy partner of the top quark. The top mass is possible without a bidoublet, not predicted (PR 21312, rem:higgs-pair-fermion-masses). The bottom and tau masses fix x/y_t, about 1.33 for the 54 and 1.02 for the 45, as inputs (PR 21339).
+- 45 or 54. The strands alone select the 45 (prop:symmetric-square-on-strand-sets), but with one mass and one coupling it fails the bottom and tau masses; one more condensate in a coupling repairs it with a free size (PR 21376, approved, waits for the Lean 4.35 port).
+
+The one-loop corrections to the self-coupling at M_R are in rem:higgs-pair-scale-comparison; the ratio x/y_t in them is free. Paused by the owner 2026-12-28 19:53Z ("Merge, then stop here").
 
 ## Done when
 
