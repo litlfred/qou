@@ -34,8 +34,9 @@ structure IsAlgebraMap {M : Type} [TopologicalSpace M] [ChartedSpace E6 M] (S : 
 
 /-- **A common Lie algebra of infinitesimal automorphisms gives a finite quotient.** Let `𝔤` be a
 Lie algebra of elements of an algebra, with maps to the algebras of the unit frames of the
-homogeneous manifolds `Y` and `X`. The projection to the tangent space of `Y` is onto, and the projection for
-`X` is its composition with a homothety `U`. If `Y` is compact and simply connected, then `X` is a
+homogeneous manifolds `Y` and `X`. The projection to the tangent space of `Y` is onto, and the
+projection for
+`X` is its composition with a homothety `U`. If `Y` is compact and simply connected, `X` is a
 finite quotient of `Y`, up to homothety. -/
 theorem isFiniteQuotientOf_of_algebra {X Y : NKManifold6} [SimplyConnectedSpace Y.M]
     [CompactSpace Y.M] (hX : X.IsHomogeneous) (hY : Y.IsHomogeneous) {o : Y.M} {x : X.M}
