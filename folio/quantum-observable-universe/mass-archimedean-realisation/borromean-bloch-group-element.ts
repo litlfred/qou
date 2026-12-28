@@ -13,6 +13,7 @@ export default conjecture({
     "rem:vol-as-motivic-period",
     "def:binding-scale-catalan",
     "thm:dilogarithm-archimedean-limit",
+    "thm:complex-volume-finite-volume",
   ],
   cites: [
     "neumann2004",

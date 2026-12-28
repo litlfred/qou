@@ -31,9 +31,11 @@ Item 5 holds because $\kappa(\operatorname{Im}u)^2 \ge 0$. $\square$
 
 Near the complete structure, the deformed complex volume
 $\mathrm{Vol}(u) + i\,\mathrm{CS}(u)$ of the figure-eight :refterm[knot]{#knot}, with $u$ the logarithm of the
-meridian holonomy, has the Neumann–Zagier expansion \cite{neumann-zagier1985}; the parametrised
-volume conjecture for $4_1$ near $u = 0$ is a theorem of Murakami and Yokota, recorded in
-\cite{murakami2006} (see also \cite{murakami2004}). Writing the longitude function as $v(u) = \tau u + O(u^3)$, with $u$ the
+meridian holonomy, has the Neumann–Zagier expansion \cite{neumann-zagier1985}. The parametrised
+volume conjecture for $4_1$ near $u = 0$ is stated as a theorem of Murakami and Yokota
+\cite{murakami2004}, recorded in \cite{murakami2006}. As printed it is false: every neighbourhood of
+$0$ contains a purely imaginary $u$, not in $\pi i\mathbb{Q}$, at which the limit does not exist. The limit
+does exist at $u = 0$ and at small real $u$; for $u$ with non-zero real and imaginary parts it is open. Writing the longitude function as $v(u) = \tau u + O(u^3)$, with $u$ the
 logarithm of the meridian holonomy and $v$ the logarithm of the longitude :refterm[eigenvalue]{#eigenvalue} (in this
 convention the cusp shape $2\sqrt{-3}$ appears as $\tau = -i\sqrt3$), the Neumann–Zagier relation
 $a_2 = -\tau/4$ makes the leading coefficient of the complex volume $\kappa i$ with

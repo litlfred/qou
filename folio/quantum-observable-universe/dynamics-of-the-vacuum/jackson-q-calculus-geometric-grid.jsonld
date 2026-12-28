@@ -29,7 +29,7 @@
     "q-difference",
     "leibniz-rule"
   ],
-  "leanRef": "qou:QOU.MathlibInfra.ThomaeJacksonCalculus.qIntegral_fwd_qDeriv_fwd",
+  "leanRef": "qou:QOU.MathlibInfra.ThomaeJacksonCalculus.jackson_calculus_geometric_grid",
   "text": "jackson-q-calculus-geometric-grid.md",
   "provenance": "authored"
 }

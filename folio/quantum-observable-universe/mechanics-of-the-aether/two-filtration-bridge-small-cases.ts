@@ -9,8 +9,8 @@ export default remark({
     ref: "qou:QOU.AlgebraicSubstrate.TwoFiltrationBridgeSmallCases.bridge_small_cases",
     validation: "leanok",
   },
-  uses: ["prop:b1-torus-knot-rows-theorem", "prop:figure-eight-chern-simons-zero"],
-  cites: ["thurston1978", "neumann2004"],
+  uses: ["prop:b1-torus-knot-rows-theorem", "prop:figure-eight-chern-simons-zero", "thm:complex-volume-finite-volume"],
+  cites: ["thurston1978"],
   computation: {
     engine: "python",
     script: "computations/two_filtration_bridge_small_cases.py",
