@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-28T21:36:35Z
-updated_at: 2026-12-28T21:46:46Z
+updated_at: 2026-12-28T22:00:40Z
 parent: qou-x2v3
 ---
 
@@ -13,3 +13,6 @@ Exact sympy check, 2026-12-28. With h = q - 1/q and T(1,0) = [[h,1],[1,0]], the 
 
 
 2026-12-28: owner tap "Correct page, Lean and table". Done in PR #21410 (commit 73904fe80d): page, both Lean copies, table; crossing_pow, sigma_pow and cCoeff_eq_chebyshev proved. The pages that cite the label use only the pair (c, d), not the false formulas. Close when the PR merges.
+
+
+2026-12-28: crossing_pow became crossingStep_iterate (no matrix), commit 7384e03801.
