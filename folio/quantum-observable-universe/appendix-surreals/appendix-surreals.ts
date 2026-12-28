@@ -67,6 +67,8 @@ export default chapter({
             "b1-soft-sharpness-theorem-proof",
             "single-valued-polylog-sign",
             "single-valued-polylog-sign-proof",
+            "depth-n-polylog-limit",
+            "depth-n-polylog-limit-proof",
             "b1-figure-8-row-theorem",
             "b1-figure-8-row-theorem-proof",
             "b1-figure-8-row-depth-reading",
