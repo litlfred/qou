@@ -41,9 +41,7 @@ remark.
 
 KVC is used throughout as an explicit hypothesis. Every downstream
 result that depends on it is conditional on KVC — and only on KVC
-restricted to the knots involved: a bridge statement of the form
-$\Phi_q(V_S) = \rho_q \cdot \mathrm{Vol}(K_S)$ depends only on KVC
-for $K_S$. Such a result becomes unconditional for a knot family
+restricted to the knots involved. Such a result becomes unconditional for a knot family
 (figure-eight, torus, etc.) exactly where KVC is actually proved.
 
 The conjecture itself remains open at the level of $\pi_0$ —
@@ -56,15 +54,14 @@ hyperbolic volume of $S^3 \setminus K$ is the image of a class in
 the Bloch group $\mathcal{B}(\mathbb{C})$ under the Borel/Beilinson
 regulator $r_\infty$, and the colored Jones polynomial at
 $q = \exp(2\pi i / N)$ is the $q$-deformed avatar of that class
-[`zagier1986`, `neumann-zagier1985`]. The QOU recasting frames
-$\tau_{\mathrm{arch}} = \pi_\infty \circ \tau$ as the archimedean
-realisation functor on the algebraic data $\Phi_q(\lvert V_S\rvert)$
-— a class in the quantum Bloch group
-([quantum Bloch group](#def:quantum-bloch-group)) — landing in
-$\mathbb{R}$ as the hyperbolic volume of the corresponding
-Φ$_q$-piece. KVC, in this presentation, is the assertion that the
-$q$-deformed regulator agrees with the classical one in the Kashaev
-limit.
+[`zagier1986`, `neumann-zagier1985`]. KVC, in this presentation, is
+the assertion that the $q$-deformed regulator agrees with the
+classical one in the Kashaev limit. The terms of the mass tower are
+not defined as such regulator values: they are $q$-dilogarithms at
+real arguments. For one or two letters of a braid word they are
+[not multiples of the volume of the smoothed link](#prop:short-smoothings-volume-zero),
+if the argument is not zero and lies in the range of convergence
+given there.
 
 **Two published neighbours of the statement**
 
