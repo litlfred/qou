@@ -83,3 +83,21 @@ Inputs: #20087 (merged; any trace that is 1 on each colour order gives 6 on V³ 
 - **Class D, functions of the image in S₃** (equivalently, of the cycle type, i.e. of the number of components c of the closure). V maps to a 3-cycle (c = 1) and V³ to the identity (c = 3). This class can separate them, but it does not select a value. ⌈c/2⌉, (c+1)/2 and |χ_(2,1)| at q = 1 (−1 on a 3-cycle, 2 on the identity) all give 1 and 2,, while c itself gives 1 and 3 and the sign character gives 1 and 1. These were found by looking at the targets, so none is adopted. A derivation in class D needs a principle fixed in advance that picks one function of the permutation. Of these, only |χ_(2,1)(w)|_{q=1} comes from the trace, being the classical value of the one block the Markov trace hears. That fits ProtonTraceNoGo (a constant can be read only at q = 1), but it is still a post-hoc candidate.
 So classes A–C are ruled out. Among the classes tested, only D can separate the two words, and choosing within D would be a new premise. Rules outside these four classes are not excluded. The slope integer stays open, and the S₃ candidates are recorded as found by looking.
 Cross-reference: the guessed κ = χ_reg(π_β) of `proton-identity-integer-12.md` §8 (restored and labelled guesswork by open #20215) is also a class D rule. It gives 6 on V³ and 0 on the muon connector, i.e. it reproduces the colour count of #20087, not the slope integer.
+
+## The slope integer from the closure and its bundles (2026-12-28)
+Owner, 2026-12-28 20:55Z: "They should take on all of them". [Preregistration](../../computations/probes/proton_slope_integer/PREREGISTRATION.md), [probe](../../computations/probes/proton_slope_integer/probe.py), [output](../../computations/probes/proton_slope_integer/probe.out.txt) (SnapPy, floating point, compared with integers only).
+
+| rule | muon V² (4₁) | proton V³ (Borromean) | tau σ₀⁶σ₁⁻¹ | H1, H2 |
+|---|---|---|---|---|
+| R1 half the cusps of the braid-axis bundle, (c+1)/2 | 1 | 2 | 1.5 | 2, 2 |
+| R2 half the first Betti number of the fibre | 1 | 2 | 2.5 | 4, 4 |
+| R3 volume of the closure / Vol(4₁) | 1 | 3.610 | 0 (not hyperbolic) | 7.815, 6.393 |
+| R4 half the canonical tetrahedra | 1 | 4 | — | 11, 8 |
+| R5 three-strand bundle / punctured-torus bundle, of the letter V | 2 | 2 | | |
+
+- R3 and R4 fail. The proton's own link has volume 3.61·Vol(4₁), not 2.
+- R1 and R2 give 1 and 2, but both were found by looking, and they are not whole numbers on the tau. R2 is k − 1 for the homogeneous word V^k, the formula in the number of letters that #19859 called a fit. Neither follows from the premises, so neither is adopted. They disagree on the hyperon words (2 against 4), which would separate them once a hyperon mass law exists.
+- The muon needs V² for any invariant of a closure, but the connector V for the count rule G. So no single choice of muon object serves both factors of the slope. This is a further obstruction to deriving v·G as one rule.
+- R5 recomputes the reading behind the law. The 2 is exactly Vol(bundle of V over the three-punctured disk)/Vol(bundle of V over the punctured torus). These are the two surfaces of Birman–Hilden (B₃ is the mapping class group of both, and the torus is the double cover of the disk branched at the three punctures). **Lead, not adopted:** the proton uses the disk, where the three strands are separate cusps, and the muon uses the branched torus. If the three distinct colours of #20087 were what makes the proton's strands separate cusps, the 2 would be derived. Nothing in the paper yet says that colour turns a branch point into a cusp.
+
+The slope integer stays open.
