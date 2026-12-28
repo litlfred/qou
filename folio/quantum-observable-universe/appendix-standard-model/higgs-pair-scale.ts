@@ -10,6 +10,7 @@ export default conjecture({
   uses: [
     "prop:higgs-pair-on-strand-sets",
     "prop:swap-pair-flat-direction",
+    "prop:colour-free-projector",
     "prop:left-right-one-coupling",
     "conj:majorana-condensate-scale",
     "def:higgs-bidoublet-vacuum",
@@ -18,6 +19,12 @@ export default conjecture({
   tracking: ["qou-hgpr"],
   tags: ["electroweak", "left-right", "higgs", "weinberg-angle", "open-problem"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-28",
+      body:
+        "Owner card tap 2026-12-28 05:54Z, option 'Yes, open a draft PR' (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg5QGa16pNZMYTkKmMgUnXLp): the assumed exchange symmetry is replaced by SO(10) broken by the colour-free condensate.",
+    },
     {
       kind: "status",
       date: "2026-12-28",
