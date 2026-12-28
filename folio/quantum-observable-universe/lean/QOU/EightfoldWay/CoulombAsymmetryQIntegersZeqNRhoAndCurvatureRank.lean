@@ -52,7 +52,7 @@ Epic `qou-8lxd`:
      `ρ_struct + A - [A]_q` form without open Lemma L-1), isolating `ZeqNRhoCorrectionPremise`
      (`0` instances, `selected = "none"`).
 
-3. **Bean `qou-fq4l` — `conj:unified-curvature-rank-mass-formula` Stage-`T2` `[CommRing R]`
+3. **Bean `qou-fq4l` — `prop:unified-curvature-rank-mass-formula` Stage-`T2` `[CommRing R]`
    Stratum Partition, Chiral/Non-Chiral Split, Plancherel Collapse, and Two-Premise Independence:**
    - Uplifts the curvature-rank stratum functional and 7-term low/Term-6/Term-7 partition
      (`k ∈ {0,1,2}` + `k = 3` + `k ≥ 4`) to pure Stage-`T2` `[CommRing R]` (`0` `Real.log`).
@@ -688,7 +688,7 @@ class ZeqNRhoCorrectionPremise (R : Type*) [CommRing R] where
   /-- Finite-`q` anomaly law holds on every `Z = N = k` carrier. -/
   zeqN_anomaly_holds : ∀ k : ℕ, SatisfiesZeqNRhoAnomalyLaw (modelOfHalfA k)
 
-/-! ## Section 3: `qou-fq4l` — `conj:unified-curvature-rank-mass-formula` over `[CommRing R]` -/
+/-! ## Section 3: `qou-fq4l` — `prop:unified-curvature-rank-mass-formula` over `[CommRing R]` -/
 
 /-- Ring-first Wedderburn stratum datum over `[CommRing R]` (`0` `ℝ`, `0` `Real.log`):
 `blockId` names the partition `λ`, `isChiral` records the signed-content chirality predicate
@@ -911,7 +911,7 @@ theorem unit_alpha_collapses_depth_dependence {R : Type*} [CommRing R]
   exact ⟨hm1, hm1.trans hm2.symm⟩
 
 /-- **Theorem (`curvature_rank_two_open_premises_nonvacuous_and_independent`, Bean `qou-fq4l`).**
-Both open premises of `conj:unified-curvature-rank-mass-formula` are non-vacuous and mutually
+Both open premises of `prop:unified-curvature-rank-mass-formula` are non-vacuous and mutually
 independent over `ℤ`:
 1. Under non-uniform stratum prefactors `α_k = k + 1`, two natural `n = 6` partition-depth
    candidates — hook-excess depth `d_row(λ) = 6 - λ₁` versus Frobenius rank `r_F(λ)` — yield
@@ -935,7 +935,7 @@ theorem curvature_rank_two_open_premises_nonvacuous_and_independent :
       ringCurvatureRankMass depth_row alphas_alt [b0] 6 := by
   decide
 
-/-- Zero-instance premise carrier for Bean `qou-fq4l` (`conj:unified-curvature-rank-mass-formula`,
+/-- Zero-instance premise carrier for Bean `qou-fq4l` (`prop:unified-curvature-rank-mass-formula`,
 `selected = "none"`): isolates `(1)` a well-defined GB-filtration central-idempotent depth
 map `idempotentDepth` on partitions `λ ⊢ n` and `(2)` a first-principles derived stratum
 weight sequence `derivedAlpha` (`0` fitted parameters). -/

@@ -33,7 +33,7 @@ other. `isModularFamily_of_isPrimitiveRoot` is the case of a domain in which `-A
 `2 (k + 2)`-th root of unity.
 
 -- Ref: [turaev1994] Turaev, Quantum Invariants of Knots and 3-Manifolds, de Gruyter 1994, II.1.4, XII
--- Ref: [reshetikhin-turaev1991] Reshetikhin–Turaev, Invent. Math. 103 (1991)
+-- Ref: [reshetikhin1991] Reshetikhin–Turaev, Invent. Math. 103 (1991)
 -/
 
 namespace QOU.HeckeTemperleyLieb.TLGluedBraided

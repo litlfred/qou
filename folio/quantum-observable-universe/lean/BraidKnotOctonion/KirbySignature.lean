@@ -30,7 +30,7 @@ Scope: the identification of `posIndex` with the number of positive entries of a
 
 -- Ref: [sylvester1852] J. J. Sylvester, Phil. Mag. 4 (1852) 138–142, https://doi.org/10.1080/14786445208647087
 -- Ref: [lam2005] T. Y. Lam, Introduction to Quadratic Forms over Fields, AMS GSM 67, 2005, Ch. II
--- Ref: [reshetikhinturaev1991] N. Reshetikhin, V. Turaev, Invent. Math. 103 (1991) 547–597, https://doi.org/10.1007/BF01239527
+-- Ref: [reshetikhin1991] N. Reshetikhin, V. Turaev, Invent. Math. 103 (1991) 547–597, https://doi.org/10.1007/BF01239527
 -/
 
 set_option linter.unusedSectionVars false
