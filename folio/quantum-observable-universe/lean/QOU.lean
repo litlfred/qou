@@ -17940,6 +17940,7 @@ import BraidKnotOctonion.SlNFramingEveryItem
 import BraidKnotOctonion.TransferCommutesEveryItem
 import BraidKnotOctonion.VacuumRingModule
 import BraidKnotOctonion.TorusEvaluationRanks
+import BraidKnotOctonion.BorromeanNormaliser
 import QOU.VariationalBicomplex.ObservabilityDualityEveryItem
 import BraidKnotOctonion.FrobeniusPairingHypotheses
 import BraidKnotOctonion.TrefoilOperatorAlgebra
