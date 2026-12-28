@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-torus-link-t2n-genus",
     "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
-  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus_every_item",
   "leanVerified": true,
   "text": "torus-link-t2n-genus-proof.md",
   "provenance": "authored"

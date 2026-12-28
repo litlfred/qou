@@ -31,7 +31,7 @@
     "pure-braid",
     "burau"
   ],
-  "leanRef": "qou:QOU.StandardModel.BalancedWritheNeutralState.balanced_writhe_neutral_state_package",
+  "leanRef": "qou:QOU.BraidKnotOctonion.NeutralBraidStates.balanced_writhe_neutral_every_item",
   "text": "balanced-writhe-neutral-state-low-strands.md",
   "leanSource": "balanced-writhe-neutral-state-low-strands.lean",
   "provenance": "authored"

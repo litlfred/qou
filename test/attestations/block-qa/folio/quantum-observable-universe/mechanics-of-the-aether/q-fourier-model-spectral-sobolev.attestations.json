@@ -58,6 +58,22 @@
         "reviewed_tree": "0f908ce4199b33ed1c950d95e5e401236b169400",
         "evidence": "q_fourier_model_spectral_sobolev: growth of [k]_q^2, summability of (1+[k]_q^2)^-1, finite Cauchy-Schwarz.",
         "notes": "Refreshes a verdict that was stale because the text changed. Only the pointer to the former conjecture was removed and part (c) relabelled (b). As recorded on 2026-12-15, self-adjointness, the spectrum, multiplicities and compactness are proved in the narrative only. Written by the author of the text change, not an independent reading."
+      },
+      {
+        "field_hash": {
+          "md": "fc8ec93839a4",
+          "ts": "999c88bdd002",
+          "lean": "c34fe4dd2393",
+          "lean_statement": "c7931b36ed9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "73f9e8eab41b210209bbbbcaf91180591910cb9a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

@@ -6,5 +6,6 @@ $$
   \mathrm{tr}(\sigma^{k+2}x) \;=\; h\,\mathrm{tr}(\sigma^{k+1}x) + \mathrm{tr}(\sigma^k x).
 $$
 3. *The generation step.* The twist sends the pair $(\mathrm{tr}(\sigma x), \mathrm{tr}(x))$ to $(\mathrm{tr}(\sigma^3 x), \mathrm{tr}(\sigma^2 x)) = \bigl((h^2+1)\,\mathrm{tr}(\sigma x) + h\,\mathrm{tr}(x),\; h\,\mathrm{tr}(\sigma x) + \mathrm{tr}(x)\bigr)$. Its matrix has trace $h^2 + 2 = q^2 + q^{-2}$ and determinant $1$.
+4. *The ratio of generations.* Put $a_k = \mathrm{tr}(\sigma^{2k}x)$. Then $a_{k+2} = (q^2 + q^{-2})\,a_{k+1} - a_k$. If $K$ is an Archimedean ordered ring, $q > 1$ and the $q^2$ component $a_1 - q^{-2}a_0$ is not zero, then $a_k \neq 0$ for all large $k$ and $a_{k+1}/a_k$ tends to $q^2$.
 
 So every $K$-linear additive trace weight evaluated along the generation family, for instance the two-row Markov trace, which is linear by construction, obeys a linear recurrence whose roots are $q^2$ and $q^{-2}$. Over an ordered field with $q > 1$, the ratio of consecutive generations tends to $q^2$ whenever the $q^2$ component is nonzero. A per-generation factor much larger than $q^2$ cannot come from such a weight with one value of $q$ for all generations. A trace through a representation in which $\sigma$ satisfies another quadratic relation, such as the Burau representation, obeys the analogous recurrence with that relation's eigenvalues.

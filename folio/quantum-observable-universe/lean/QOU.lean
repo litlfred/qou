@@ -470,6 +470,7 @@ import BraidKnotOctonion.Topology.PL.ConnectedSum.TriangleHost
 import BraidKnotOctonion.Topology.PL.CornerAlgebra
 import BraidKnotOctonion.Topology.PL.CornerPolygon
 import BraidKnotOctonion.Topology.PL.FanDrop
+import BraidKnotOctonion.Topology.PL.FlatSplit
 import BraidKnotOctonion.Topology.PL.GenBraid.Basic
 import BraidKnotOctonion.Topology.PL.GenBraid.BraidedLevel
 import BraidKnotOctonion.Topology.PL.GenBraid.Closure
@@ -2717,6 +2718,7 @@ import QOU.BraidsAndKnots.GenBraid.Tile
 import QOU.BraidsAndKnots.GenBraid.TorusLinkGenus
 import QOU.BraidsAndKnots.GenBraid.TripStates
 import QOU.BraidsAndKnots.GenBraid.TwistKnotGenus
+import QOU.BraidsAndKnots.GenBraid.TwoStrandTorusTable
 import QOU.BraidsAndKnots.GenBraid.WordCross
 import QOU.BraidsAndKnots.GenBraid.WordList
 import QOU.BraidsAndKnots.GenBraid.WordPic
@@ -16719,6 +16721,7 @@ import QOU.MassTheory.StaircaseShellWeight
 import QOU.MassTheory.TraceLinearNotAdditive
 import QOU.MassTheory.ThirdLepton
 import QOU.MassTheory.ContentSplit
+import QOU.MassTheory.GenerationTwistRatio
 import QOU.MassTheory.StratifiedMass
 import QOU.MassTheory.TailPrefactor
 import QOU.Transcendental.HyperbolicVolume.Turning.Adjacent
@@ -16842,6 +16845,7 @@ import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MarkovLocality
 import BraidKnotOctonion.MurphyRestrictedOrders
 import BraidKnotOctonion.MurphySimpleEveryItem
+import BraidKnotOctonion.NeutralBraidStates
 import BraidKnotOctonion.QuantumPlaneDilatationEveryItem
 import BraidKnotOctonion.QuantumPlaneWZEveryItem
 import BraidKnotOctonion.QuantumTraceWeakCounit
@@ -16862,3 +16866,8 @@ import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.EveryItem
 import MathlibExt.RingTheory.DividedPowers.GeneratingFunctionsEveryItem
 import MathlibExt.CategoryTheory.Linear.RegularOfSplit
 import MathlibExt.RingTheory.Coalgebra.CovariantEveryItem
+import QOU.Transcendental.MathlibExt.DiagonalOperator.SelfAdjoint
+import QOU.Transcendental.MathlibExt.DiagonalOperator.Spectrum
+import QOU.Transcendental.MathlibExt.DiagonalOperator.CompactResolvent
+import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel
+import QOU.Transcendental.MathlibExt.DiagonalOperator.Sobolev
