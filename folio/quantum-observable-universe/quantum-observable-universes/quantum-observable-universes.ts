@@ -24,6 +24,8 @@ export default chapter({
         "qou-definition-intro",
         "quantum-observable-universes-chapter-thread",
         "quantum-observable-universe",
+        "objects-with-duals",
+        "objects-with-duals-proof",
         "observability-duality-degree-one-remark",
         "braiding-induced-ordering",
         "braiding-induced-ordering-proof",

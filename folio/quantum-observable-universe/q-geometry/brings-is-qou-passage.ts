@@ -11,13 +11,15 @@ export default remark({
   uses: [
     "prop:brings-is-qou",
     "def:quantum-observable-universe",
+    "prop:objects-with-duals",
     "thm:qu-to-qou",
     "prop:yekutieli-lifting",
     "prop:tangent-torsor-lifting",
     "prop:jet-prolongation",
   ],
-  cites: ["woronowicz1987-twisted-su2"],
+  cites: ["woronowicz1987-twisted-su2", "majid1995"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "The Hopf–Haar object is the braided form of O_q(SU(2)) and the category is that of all comodules, rigid only on finitely generated projective fibres (owner card 2026-12-28 01:07Z, \"Limit rigidity to finite objects\"; bean qou-z3rb). The remark took A = O_q(SU(2)) with its ordinary product in a rigid Rep(SU_q(2)); no such model exists (prop:objects-with-duals)." },
     { kind: "status", date: "2026-12-23", body: "Owner, 2026-12-23, card \"Restate the lifting proposition so that every part is proved?\": \"Split it into two theorems\". The gerbe hypothesis is stated for given central extensions, not for the brane tower. The brane tower supplies no central extension: the kernel of $TG \\to G$ is $\\mathrm{Lie}(G)$ with the adjoint action, and the extension splits (`prop:tangent-torsor-lifting`; bean qou-plof)." },
     {
       kind: "status",

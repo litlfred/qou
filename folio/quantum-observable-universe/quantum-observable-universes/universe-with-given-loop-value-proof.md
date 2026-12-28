@@ -14,7 +14,7 @@ $$
 $$
 So $\cap \circ \theta_2 = a^3 \cdot a^3 \cdot (-a^{-3})^2\,\cap = \cap = \theta_0 \circ \cap$. The cup is treated in the same way.
 
-**Step 2: the structure on the pairs.** All operations on $\mathcal{T} \boxtimes \mathcal{D}$ are given on the morphisms $f \boxtimes g$ and extended linearly. This is possible because the operations of $\mathcal{T}$ and of $\mathcal{D}$ are linear in each morphism. An identity between the operations is checked on the morphisms $f \boxtimes g$, and there it is the pair of the two identities in $\mathcal{T}$ and in $\mathcal{D}$. So $\mathcal{T} \boxtimes \mathcal{D}$ is a balanced braided $R$-linear monoidal category in which every object has duals.
+**Step 2: the structure on the pairs.** All operations on $\mathcal{T} \boxtimes \mathcal{D}$ are given on the morphisms $f \boxtimes g$ and extended linearly. This is possible because the operations of $\mathcal{T}$ and of $\mathcal{D}$ are linear in each morphism. An identity between the operations is checked on the morphisms $f \boxtimes g$, and there it is the pair of the two identities in $\mathcal{T}$ and in $\mathcal{D}$. So $\mathcal{T} \boxtimes \mathcal{D}$ is a balanced braided $R$-linear monoidal category in which $(n, X)$ has duals whenever $X$ has them.
 
 **Step 3: the functor to the modules.** Let $\rho$ be the functor from $\mathcal{T}$ to the $R$-modules in which the diagrams act by the [cup and the cap on $R^2$](#prop:temperley-lieb-comodule-maps) with $q = a^2$. Put
 $$
@@ -29,6 +29,8 @@ $$
 The linear maps $\tau(X) \to \tau(Y)$ form an $R$-module $N$. *Claim: if elements $n_D$ of an $R$-module $N$ satisfy $\sum_D \rho(D)_{xy}\,n_D = 0$ for all $x$ and $y$, then all $n_D$ are zero.* For $N = R$ this says that the matrices $\rho(D)$ are linearly independent, and this is [known](#prop:temperley-lieb-comodule-maps) over every commutative ring. The general case follows by a change of the ring. Let $R' = R \oplus N$ be the commutative ring in which the product of two elements of $N$ is zero. The unit $q$ of $R$ is a unit of $R'$, and the matrices $\rho(D)$ over $R'$ are the images of those over $R$. The relation says that the elements $n_D \in R'$ are the coefficients of a linear relation between these matrices over $R'$. So they are zero. This proves the claim.
 
 By the claim $\tau(g_D) = 0$ for all $D$. Since $\tau$ is faithful, $g_D = 0$ for all $D$. So the morphism is zero.
+
+*Rigidity.* Suppose that the fibre $P(n, X)$ is finitely generated and projective. The module $\rho(n)$ is free of rank $2^n \ge 1$, so $\tau(X)$ is a direct summand of $P(n, X)$ and is finitely generated and projective too. By rigidity of $Q$ the object $X$ has duals, and then so has $(n, X)$ by Step 2.
 
 **Step 4: kernels.** Let $i$ be an isomorphism in $\mathcal{T}$, and let $g$ be a morphism in $\mathcal{D}$. Consider a morphism $t = \sum_D D \boxtimes k_D$ into the source of $i \boxtimes g$. Then
 $$

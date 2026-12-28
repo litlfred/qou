@@ -1,4 +1,4 @@
-Existence is shown by the finite model of the statement, in which the axioms of a [quantum observable universe](#def:quantum-observable-universe) can be checked by hand: each one reduces to a computation with weights in $\mathbb{Z} \times \mathbb{Z}$. The quantum-group triple of the second remark is then compared with the axioms; it satisfies them on every finite piece, but not as a whole, and the comparison says where.
+Existence is shown by the finite model of the statement, in which the axioms of a [quantum observable universe](#def:quantum-observable-universe) can be checked by hand: each one reduces to a computation with weights in $\mathbb{Z} \times \mathbb{Z}$. The quantum-group candidate of the second remark is then compared with the axioms.
 
 **A finite witness**
 
@@ -10,16 +10,17 @@ With $q$ as in the statement, take for $\mathbf{C}$ the category of finite free 
 
 The placement of $U$ on the null directions $\pm(1,1)$, where $B$ vanishes, is what lets the matrix algebra carry an involutive antipode compatible with the braiding, while the pairing $B\bigl((1,0),(2,2)\bigr) = 2$ keeps the adjoint object braiding non-trivially with $V$. The four conditions this witness verifies are the ones the statement names; measurability is the subject of the first remark: if the adjoint object is realised as the adjoint bundle of a principal bundle, its Chern classes are those of the bundle, which vanish when $c_1 = c_2 = 0$ ([axiom 3](#lem:qou-exists-axiom-3)).
 
-**The quantum-group triple of the second remark**
+**The quantum-group candidate of the second remark**
 
-The second remark names $\mathbf{C} = \mathrm{Rep}(U_q(\mathfrak{sl}_2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$ and the forgetful functor $\tau$ \cite{chari1994guide, kassel1995}. Each axiom has a counterpart here:
+The second remark names the comodules of $\mathcal{O}_q(\mathrm{SU}(2))$ with the forgetful functor $\tau$ \cite{chari1994guide, kassel1995}, and as $A$ the braided form of $\mathcal{O}_q(\mathrm{SU}(2))$. Each axiom has a counterpart here:
 
+- *Rigidity.* A comodule whose underlying module is finitely generated and projective has left and right duals, built from the antipode and its inverse. The object $A$ is the direct sum over all spins of the blocks $\mathrm{End}(V_\lambda)^{\vee}$ \cite{woronowicz1988}. It has infinite rank, so it [admits no coevaluation](#prop:objects-with-duals), and the rigidity condition does not ask for one. Each finite truncation has duals.
 - *Haar integration.* By [axiom 1](#lem:qou-exists-axiom-1), the Haar state is faithful for real $q$ and gives a self-dual pairing on every finite truncation, over any commutative ring in which every $q^k - 1$, $k > 0$, is a unit.
 - *Observability.* By [axiom 2](#lem:qou-exists-axiom-2), the spin-1 module $V_1$ of $U_q(\mathfrak{sl}_2)$, which is the adjoint module of $\mathfrak{sl}_2$ at $q = 1$, has no non-zero invariant vector when $q + q^{-1}$ is not a zero divisor. The lemma is about that module; the adjoint coaction of $\mathcal{O}_q(\mathrm{SU}(2))$ on itself does have invariants, the class functions.
 - *Measurability.* By [axiom 3](#lem:qou-exists-axiom-3), if the realisation of the adjoint object is the adjoint bundle of the given principal bundle, then its Chern classes are those of the bundle, which vanish by the hypothesis $c_1 = c_2 = 0$.
 - *Volume constraint.* By [axiom 4](#lem:qou-exists-axiom-4), the $q$-determinant identifies the antisymmetric square of the standard representation with the unit. Chirality needs $q^2 \neq 1$, which excludes $q = \pm 1$.
 
-The obstruction is rigidity. $\mathcal{O}_q(\mathrm{SU}(2))$ is the direct sum over all spins of the blocks $\mathrm{End}(V_\lambda)^{\vee}$ \cite{woronowicz1988}, so it has infinite rank and admits no coevaluation. Each finite truncation is rigid and carries a non-degenerate Haar pairing, which is why the definition phrases the Haar condition on truncations; but $A$ itself is an ind-object of $\mathbf{C}$, not a dualisable object. So the quantum-group triple satisfies the axioms truncation by truncation, as the remark says, and the existence claim rests on the finite witness above.
+The product needs care. The adjoint coaction makes $\mathcal{O}_q(\mathrm{SU}(2))$ an object of the category, but the ordinary product is in general not a map of comodules for it. Majid's transmuted product is one \cite{majid1995}. The Haar functional and the comultiplication are the same for both products, and the Haar pairing of the list above is that of the ordinary product. So the list does not prove that the candidate is a model, and the existence claim rests on the finite witness above.
 
 **Non-uniqueness (background, not part of the statement)**
 
