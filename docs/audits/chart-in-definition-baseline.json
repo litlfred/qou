@@ -1,0 +1,330 @@
+{
+ "def:Q-value-transition": {
+  "chart": 3,
+  "normal-form": 1
+ },
+ "def:algebraic-filter-classification": {
+  "basis": 2
+ },
+ "def:annular-particle-label": {
+  "basis": 1,
+  "chart": 2
+ },
+ "def:atom-word": {
+  "basis": 1,
+  "normal-form": 1
+ },
+ "def:atomic-braid": {
+  "order": 2
+ },
+ "def:atomic-mass-gb-nf": {
+  "basis": 1,
+  "normal-form": 1
+ },
+ "def:beta-decay-skein": {
+  "normal-form": 1
+ },
+ "def:big-bang-state": {
+  "chart": 1
+ },
+ "def:borromean-quark": {
+  "chart": 2
+ },
+ "def:braid-twist-flip": {
+  "matrix": 2
+ },
+ "def:breit-wheeler-pair-production": {
+  "basis": 1
+ },
+ "def:briggs-klein-chart": {
+  "chart": 4
+ },
+ "def:brings-coordinate-ring": {
+  "chart": 3
+ },
+ "def:brings-surface": {
+  "chart": 1
+ },
+ "def:bundle-initial-conditions": {
+  "chart": 1
+ },
+ "def:canonical-braid-interface-composition": {
+  "order": 4
+ },
+ "def:categorical-bra-ket": {
+  "matrix": 1
+ },
+ "def:categorical-hamiltonian": {
+  "chart": 6
+ },
+ "def:categorical-meson": {
+  "normal-form": 1
+ },
+ "def:categorical-mordell-weil": {
+  "chart": 1
+ },
+ "def:categorical-transfer-matrix": {
+  "matrix": 2
+ },
+ "def:chebyshev-torus-coefficients": {
+  "matrix": 2
+ },
+ "def:cmb-boundary-datum": {
+  "chart": 1
+ },
+ "def:color-sector-coords": {
+  "chart": 1
+ },
+ "def:color-tube-coordinates": {
+  "chart": 3
+ },
+ "def:color-tube-fibers": {
+  "chart": 3
+ },
+ "def:colour-tube-casimir-monodromy": {
+  "matrix": 1
+ },
+ "def:confined-particle": {
+  "normal-form": 3,
+  "order": 1
+ },
+ "def:confinement-ilp": {
+  "basis": 1
+ },
+ "def:confinement-level": {
+  "normal-form": 2
+ },
+ "def:contact-affine-chart": {
+  "chart": 5
+ },
+ "def:coulomb-charge": {
+  "chart": 1
+ },
+ "def:cs-gram-determinant-ratio": {
+  "basis": 3,
+  "matrix": 10
+ },
+ "def:curvature-rank": {
+  "basis": 1,
+  "normal-form": 1
+ },
+ "def:demand-profile": {
+  "normal-form": 1
+ },
+ "def:depth-one-transseries": {
+  "order": 3
+ },
+ "def:dequantised-action": {
+  "basis": 3
+ },
+ "def:derived-mass-formula-light-isotopes": {
+  "matrix": 1
+ },
+ "def:dominant-blocks": {
+  "basis": 1
+ },
+ "def:electrical-network": {
+  "chart": 1,
+  "matrix": 4
+ },
+ "def:electron-knot": {
+  "basis": 1
+ },
+ "def:feynman-trace-collapse": {
+  "matrix": 1
+ },
+ "def:filtered-dynamical-slice": {
+  "chart": 1
+ },
+ "def:flavoured-quantum-observable-universe": {
+  "basis": 1,
+  "matrix": 7
+ },
+ "def:four-strand-octet-operators": {
+  "basis": 1,
+  "matrix": 1
+ },
+ "def:frobenius-dual-h3": {
+  "basis": 1,
+  "matrix": 2
+ },
+ "def:frobenius-pairing": {
+  "chart": 1,
+  "matrix": 1
+ },
+ "def:fundamental-object": {
+  "matrix": 1
+ },
+ "def:gibbs-weight": {
+  "basis": 1
+ },
+ "def:gluon": {
+  "basis": 1
+ },
+ "def:gs-quotient-ideals-I8-I9": {
+  "normal-form": 4
+ },
+ "def:hadron-half-life": {
+  "matrix": 1
+ },
+ "def:hecke-normal-form": {
+  "basis": 2,
+  "normal-form": 3,
+  "order": 2
+ },
+ "def:hyperbolic-coordinate-o": {
+  "chart": 7
+ },
+ "def:hyperelliptic-quintic": {
+  "chart": 1
+ },
+ "def:information-theoretic-time": {
+  "order": 4
+ },
+ "def:iterated-confinement-layer": {
+  "matrix": 1
+ },
+ "def:jet-horizon": {
+  "chart": 1
+ },
+ "def:jet-stratified-reduction": {
+  "basis": 7,
+  "normal-form": 8
+ },
+ "def:knot-operator-energy": {
+  "order": 1
+ },
+ "def:kz-connection-sl2": {
+  "basis": 1
+ },
+ "def:lepton-number-categorical": {
+  "normal-form": 2
+ },
+ "def:local-cohomology-group": {
+  "chart": 1
+ },
+ "def:local-shadow-ordering": {
+  "order": 2
+ },
+ "def:lp-duality-hypothesis-class": {
+  "matrix": 1
+ },
+ "def:lp-stable": {
+  "matrix": 1
+ },
+ "def:markov-axiom-recursive-ascent": {
+  "normal-form": 1
+ },
+ "def:mass-identity": {
+  "matrix": 1
+ },
+ "def:mass-tower-colour-fidelity": {
+  "chart": 10,
+  "matrix": 1
+ },
+ "def:mass-tower-su-q2-valued": {
+  "basis": 1
+ },
+ "def:maximal-ideal-defect": {
+  "chart": 1
+ },
+ "def:molecular-braid": {
+  "normal-form": 1
+ },
+ "def:molecular-hopf-chain": {
+  "matrix": 2
+ },
+ "def:neutrino-knot": {
+  "matrix": 1
+ },
+ "def:neutron-proton-mass-splitting": {
+  "basis": 1,
+  "matrix": 1
+ },
+ "def:nucleon-elements-gamma-gamma-base": {
+  "matrix": 1
+ },
+ "def:observation": {
+  "basis": 1
+ },
+ "def:octonion-algebra": {
+  "basis": 2
+ },
+ "def:photon": {
+  "basis": 1,
+  "normal-form": 2
+ },
+ "def:photon-pair-transfer": {
+  "basis": 1,
+  "matrix": 3
+ },
+ "def:q-dimension-layer": {
+  "chart": 1
+ },
+ "def:q-energy": {
+  "chart": 3
+ },
+ "def:q-momentum": {
+  "normal-form": 1
+ },
+ "def:qns-unit-layers": {
+  "chart": 2
+ },
+ "def:quantum-gauge-group": {
+  "chart": 2
+ },
+ "def:quantum-universe": {
+  "chart": 1,
+  "order": 1
+ },
+ "def:quaternionic-spectral-resolvents": {
+  "basis": 2
+ },
+ "def:reeb-thermal-circle": {
+  "matrix": 1
+ },
+ "def:schwinger-measure-unit": {
+  "chart": 1,
+  "matrix": 1
+ },
+ "def:sector-labelled-mass": {
+  "matrix": 1
+ },
+ "def:skein-binding-lagrangian": {
+  "chart": 2
+ },
+ "def:special-singular-frame-field": {
+  "chart": 2
+ },
+ "def:stable-atom": {
+  "basis": 1,
+  "matrix": 1,
+  "normal-form": 1
+ },
+ "def:standard-part-functor": {
+  "basis": 1,
+  "matrix": 2
+ },
+ "def:su2-basis": {
+  "basis": 3,
+  "matrix": 1
+ },
+ "def:tau-decay-q-value": {
+  "normal-form": 1
+ },
+ "def:transfer-matrix-operator": {
+  "matrix": 3
+ },
+ "def:typed-garside-element": {
+  "normal-form": 1,
+  "order": 2
+ },
+ "def:unstable-atom": {
+  "chart": 2,
+  "matrix": 1,
+  "normal-form": 1
+ },
+ "def:virtual-subword": {
+  "normal-form": 2
+ }
+}

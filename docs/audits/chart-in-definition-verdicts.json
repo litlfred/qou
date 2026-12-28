@@ -1,0 +1,730 @@
+{
+ "def:Q-value-transition": {
+  "counts": {
+   "chart": 3,
+   "normal-form": 1
+  },
+  "reason": "a difference of traces; \"chart\" names a unit system for comparison",
+  "verdict": "sound"
+ },
+ "def:algebraic-filter-classification": {
+  "counts": {
+   "basis": 2
+  },
+  "reason": "a condition on a harmonic form, stated in a basis that it does not use",
+  "verdict": "restate"
+ },
+ "def:annular-particle-label": {
+  "counts": {
+   "basis": 1,
+   "chart": 2
+  },
+  "reason": "a class in the annular skein; the basis is a comment",
+  "verdict": "sound"
+ },
+ "def:atom-word": {
+  "counts": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "reason": "the image of a braid word; the basis is a comment",
+  "verdict": "sound"
+ },
+ "def:atomic-braid": {
+  "counts": {
+   "order": 2
+  },
+  "reason": "uses an order of the nucleons chosen by a minimum, which can be attained twice",
+  "verdict": "depends"
+ },
+ "def:atomic-mass-gb-nf": {
+  "counts": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "reason": "the trace of the normal form is the trace of the element",
+  "verdict": "restate"
+ },
+ "def:beta-decay-skein": {
+  "counts": {
+   "normal-form": 1
+  },
+  "reason": "inserts a braid at one crossing of a normal form",
+  "verdict": "depends"
+ },
+ "def:big-bang-state": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "a condition on sections over an open set; the chart is not used",
+  "verdict": "sound"
+ },
+ "def:borromean-quark": {
+  "counts": {
+   "chart": 2
+  },
+  "reason": "the coordinates only label the tubes",
+  "verdict": "sound"
+ },
+ "def:braid-twist-flip": {
+  "counts": {
+   "matrix": 2
+  },
+  "reason": "two transpositions; the matrices write them out",
+  "verdict": "sound"
+ },
+ "def:breit-wheeler-pair-production": {
+  "counts": {
+   "basis": 1
+  },
+  "reason": "the lepton channel is one coefficient in the standard basis, and a photon is only a conjugacy class",
+  "verdict": "depends"
+ },
+ "def:briggs-klein-chart": {
+  "counts": {
+   "chart": 4
+  },
+  "reason": "the object is a chart and is named as one",
+  "verdict": "chart"
+ },
+ "def:brings-coordinate-ring": {
+  "counts": {
+   "chart": 3
+  },
+  "reason": "the relations use an order of the five coordinates",
+  "verdict": "depends"
+ },
+ "def:brings-surface": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "the equations are the object",
+  "verdict": "sound"
+ },
+ "def:bundle-initial-conditions": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "a formal sum of points; the chart only holds a reference point",
+  "verdict": "sound"
+ },
+ "def:canonical-braid-interface-composition": {
+  "counts": {
+   "order": 4
+  },
+  "reason": "uses the order protons first; the page says that other orders give other counts",
+  "verdict": "depends"
+ },
+ "def:categorical-bra-ket": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "defined by morphisms; the word names a matrix element",
+  "verdict": "sound"
+ },
+ "def:categorical-hamiltonian": {
+  "counts": {
+   "chart": 6
+  },
+  "reason": "defined by a Legendre transform; \"chart\" names unit systems",
+  "verdict": "sound"
+ },
+ "def:categorical-meson": {
+  "counts": {
+   "normal-form": 1
+  },
+  "reason": "the image of a coevaluation; the normal form is a comment",
+  "verdict": "sound"
+ },
+ "def:categorical-mordell-weil": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "the word names the coordinate ring",
+  "verdict": "sound"
+ },
+ "def:categorical-transfer-matrix": {
+  "counts": {
+   "matrix": 2
+  },
+  "reason": "a class of endomorphisms; only the name says matrix",
+  "verdict": "sound"
+ },
+ "def:chebyshev-torus-coefficients": {
+  "counts": {
+   "matrix": 2
+  },
+  "reason": "the coefficients of a power of sigma, written through a matrix; the displayed formulas also fail from the second power on",
+  "verdict": "restate"
+ },
+ "def:cmb-boundary-datum": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "sections over an open set; the chart is not used",
+  "verdict": "sound"
+ },
+ "def:color-sector-coords": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "the object is a set of coordinates and is named as one",
+  "verdict": "chart"
+ },
+ "def:color-tube-coordinates": {
+  "counts": {
+   "chart": 3
+  },
+  "reason": "the object is a set of coordinates and is named as one",
+  "verdict": "chart"
+ },
+ "def:color-tube-fibers": {
+  "counts": {
+   "chart": 3
+  },
+  "reason": "the fibres are defined by the surface; coordinates only label them",
+  "verdict": "sound"
+ },
+ "def:colour-tube-casimir-monodromy": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "the monodromy is a class; the matrix writes it out",
+  "verdict": "sound"
+ },
+ "def:confined-particle": {
+  "counts": {
+   "normal-form": 3,
+   "order": 1
+  },
+  "reason": "equality and indecomposability are read on the least normal form of the class",
+  "verdict": "depends"
+ },
+ "def:confinement-ilp": {
+  "counts": {
+   "basis": 1
+  },
+  "reason": "the page says that no basis is used",
+  "verdict": "sound"
+ },
+ "def:confinement-level": {
+  "counts": {
+   "normal-form": 2
+  },
+  "reason": "a condition on an element, written on its normal form",
+  "verdict": "restate"
+ },
+ "def:contact-affine-chart": {
+  "counts": {
+   "chart": 5
+  },
+  "reason": "the object is a chart and is named as one",
+  "verdict": "chart"
+ },
+ "def:coulomb-charge": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "half the exponent sum of the braid",
+  "verdict": "sound"
+ },
+ "def:cs-gram-determinant-ratio": {
+  "counts": {
+   "basis": 3,
+   "matrix": 10
+  },
+  "reason": "the page proves that the ratio does not depend on the basis",
+  "verdict": "sound"
+ },
+ "def:curvature-rank": {
+  "counts": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "reason": "uses the section that lifts the standard basis; another section gives another curvature",
+  "verdict": "depends"
+ },
+ "def:demand-profile": {
+  "counts": {
+   "normal-form": 1
+  },
+  "reason": "signs of coefficients in the normal form",
+  "verdict": "depends"
+ },
+ "def:depth-one-transseries": {
+  "counts": {
+   "order": 3
+  },
+  "reason": "the lexicographic order is part of the object",
+  "verdict": "sound"
+ },
+ "def:dequantised-action": {
+  "counts": {
+   "basis": 3
+  },
+  "reason": "the degree of a trace; the basis is needed only for the notion of positive",
+  "verdict": "restate"
+ },
+ "def:derived-mass-formula-light-isotopes": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "its sums run along the chain of nucleons, so they use the order",
+  "verdict": "depends"
+ },
+ "def:dominant-blocks": {
+  "counts": {
+   "basis": 1
+  },
+  "reason": "defined by cell modules and their forms; the basis is only cited",
+  "verdict": "sound"
+ },
+ "def:electrical-network": {
+  "counts": {
+   "chart": 1,
+   "matrix": 4
+  },
+  "reason": "resistance is a relation between potentials and currents; the page grounds a vertex and inverts a matrix",
+  "verdict": "restate"
+ },
+ "def:electron-knot": {
+  "counts": {
+   "basis": 1
+  },
+  "reason": "a braid word; its basis element is a comment",
+  "verdict": "sound"
+ },
+ "def:feynman-trace-collapse": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "a trace, which no basis changes",
+  "verdict": "sound"
+ },
+ "def:filtered-dynamical-slice": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "the page says that no clock coordinate enters",
+  "verdict": "sound"
+ },
+ "def:flavoured-quantum-observable-universe": {
+  "counts": {
+   "basis": 1,
+   "matrix": 7
+  },
+  "reason": "matrices and a basis occur only in checks of the axioms",
+  "verdict": "sound"
+ },
+ "def:four-strand-octet-operators": {
+  "counts": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "reason": "eigenvectors for the Jucys-Murphy elements; matrix units describe them",
+  "verdict": "sound"
+ },
+ "def:frobenius-dual-h3": {
+  "counts": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "reason": "pairs with each basis element to give a coordinate, so another basis gives another dual",
+  "verdict": "depends"
+ },
+ "def:frobenius-pairing": {
+  "counts": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "reason": "a composite of morphisms; the words occur in an example",
+  "verdict": "sound"
+ },
+ "def:fundamental-object": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "a morphism with snake identities; the word names the determinant",
+  "verdict": "sound"
+ },
+ "def:gibbs-weight": {
+  "counts": {
+   "basis": 1
+  },
+  "reason": "weights of the lines on which K acts",
+  "verdict": "sound"
+ },
+ "def:gluon": {
+  "counts": {
+   "basis": 1
+  },
+  "reason": "a kernel; the weight basis is a comment",
+  "verdict": "sound"
+ },
+ "def:gs-quotient-ideals-I8-I9": {
+  "counts": {
+   "normal-form": 4
+  },
+  "reason": "absorption rules on the words of a normal form",
+  "verdict": "depends"
+ },
+ "def:hadron-half-life": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "the word names the nuclear matrix element, an input",
+  "verdict": "sound"
+ },
+ "def:hecke-normal-form": {
+  "counts": {
+   "basis": 2,
+   "normal-form": 3,
+   "order": 2
+  },
+  "reason": "the normal form is the object defined, for a stated ordering",
+  "verdict": "chart"
+ },
+ "def:hyperbolic-coordinate-o": {
+  "counts": {
+   "chart": 7
+  },
+  "reason": "the object is a coordinate and is named as one",
+  "verdict": "chart"
+ },
+ "def:hyperelliptic-quintic": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "the equation is the object",
+  "verdict": "sound"
+ },
+ "def:information-theoretic-time": {
+  "counts": {
+   "order": 4
+  },
+  "reason": "the order comes from the braiding and is part of the object",
+  "verdict": "sound"
+ },
+ "def:iterated-confinement-layer": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "the integer matrix is input data",
+  "verdict": "sound"
+ },
+ "def:jet-horizon": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "an ideal of sections; the chart is not used",
+  "verdict": "sound"
+ },
+ "def:jet-stratified-reduction": {
+  "counts": {
+   "basis": 7,
+   "normal-form": 8
+  },
+  "reason": "an algorithm on rewriting systems: computation after transcription",
+  "verdict": "chart"
+ },
+ "def:knot-operator-energy": {
+  "counts": {
+   "order": 1
+  },
+  "reason": "the ordering is that of the energies",
+  "verdict": "sound"
+ },
+ "def:kz-connection-sl2": {
+  "counts": {
+   "basis": 1
+  },
+  "reason": "the Casimir element does not depend on the basis that writes it",
+  "verdict": "sound"
+ },
+ "def:lepton-number-categorical": {
+  "counts": {
+   "normal-form": 2
+  },
+  "reason": "counts the steps of a chosen sequence of crossing changes on a normal form",
+  "verdict": "depends"
+ },
+ "def:local-cohomology-group": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "the word is a passing mention",
+  "verdict": "sound"
+ },
+ "def:local-shadow-ordering": {
+  "counts": {
+   "order": 2
+  },
+  "reason": "the order is the object",
+  "verdict": "sound"
+ },
+ "def:lp-duality-hypothesis-class": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "the Gram matrix is input data of the programme",
+  "verdict": "sound"
+ },
+ "def:lp-stable": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "signs of coordinates in the normal-form basis",
+  "verdict": "depends"
+ },
+ "def:markov-axiom-recursive-ascent": {
+  "counts": {
+   "normal-form": 1
+  },
+  "reason": "an algorithm that evaluates the trace: computation after transcription",
+  "verdict": "chart"
+ },
+ "def:mass-identity": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "a composite of morphisms; the R-matrix is an example",
+  "verdict": "sound"
+ },
+ "def:mass-tower-colour-fidelity": {
+  "counts": {
+   "chart": 10,
+   "matrix": 1
+  },
+  "reason": "\"chart\" names this mass function; it is a class function of the braid",
+  "verdict": "sound"
+ },
+ "def:mass-tower-su-q2-valued": {
+  "counts": {
+   "basis": 1
+  },
+  "reason": "the basis is the set of classes of simple modules",
+  "verdict": "sound"
+ },
+ "def:maximal-ideal-defect": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "the word is a passing mention",
+  "verdict": "sound"
+ },
+ "def:molecular-braid": {
+  "counts": {
+   "normal-form": 1
+  },
+  "reason": "the normal form of a product is the product",
+  "verdict": "restate"
+ },
+ "def:molecular-hopf-chain": {
+  "counts": {
+   "matrix": 2
+  },
+  "reason": "linking numbers of labelled components",
+  "verdict": "sound"
+ },
+ "def:neutrino-knot": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "the word names the R-matrix",
+  "verdict": "sound"
+ },
+ "def:neutron-proton-mass-splitting": {
+  "counts": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "reason": "traces on weight spaces; the basis vectors only span the weight lines",
+  "verdict": "sound"
+ },
+ "def:nucleon-elements-gamma-gamma-base": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "an element; the matrices are its representation on a weight space",
+  "verdict": "sound"
+ },
+ "def:observation": {
+  "counts": {
+   "basis": 1
+  },
+  "reason": "a finitely generated submodule, written as a span of basis elements",
+  "verdict": "restate"
+ },
+ "def:octonion-algebra": {
+  "counts": {
+   "basis": 2
+  },
+  "reason": "the page says that no choice of basis is canonical",
+  "verdict": "sound"
+ },
+ "def:photon": {
+  "counts": {
+   "basis": 1,
+   "normal-form": 2
+  },
+  "reason": "a conjugacy class with a named representative; the basis is a comment",
+  "verdict": "sound"
+ },
+ "def:photon-pair-transfer": {
+  "counts": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "reason": "the object is the matrix of multiplication by X on a stated basis",
+  "verdict": "chart"
+ },
+ "def:q-dimension-layer": {
+  "counts": {
+   "chart": 1
+  },
+  "reason": "one factor for each partition; no choice is made",
+  "verdict": "sound"
+ },
+ "def:q-energy": {
+  "counts": {
+   "chart": 3
+  },
+  "reason": "uses the exponent sum and the number of strands of a chosen braid for the knot",
+  "verdict": "depends"
+ },
+ "def:q-momentum": {
+  "counts": {
+   "normal-form": 1
+  },
+  "reason": "the exponent sum is a class function; no normal form is needed, only a braid on the least number of strands",
+  "verdict": "restate"
+ },
+ "def:qns-unit-layers": {
+  "counts": {
+   "chart": 2
+  },
+  "reason": "the object is a choice of units and is named as one",
+  "verdict": "chart"
+ },
+ "def:quantum-gauge-group": {
+  "counts": {
+   "chart": 2
+  },
+  "reason": "the words name the coordinate ring and coend",
+  "verdict": "sound"
+ },
+ "def:quantum-universe": {
+  "counts": {
+   "chart": 1,
+   "order": 1
+  },
+  "reason": "the order comes from the braiding; the other word names a coordinate algebra",
+  "verdict": "sound"
+ },
+ "def:quaternionic-spectral-resolvents": {
+  "counts": {
+   "basis": 2
+  },
+  "reason": "uses the order of the five coordinates, a root of unity and a quaternion basis",
+  "verdict": "depends"
+ },
+ "def:reeb-thermal-circle": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "a grading; the matrix generators are an example",
+  "verdict": "sound"
+ },
+ "def:schwinger-measure-unit": {
+  "counts": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "reason": "a scale-invariant measure; the logarithmic coordinate is a comment",
+  "verdict": "sound"
+ },
+ "def:sector-labelled-mass": {
+  "counts": {
+   "matrix": 1
+  },
+  "reason": "traces on weight sectors",
+  "verdict": "sound"
+ },
+ "def:skein-binding-lagrangian": {
+  "counts": {
+   "chart": 2
+  },
+  "reason": "a ring element, displayed by its value in one unit system",
+  "verdict": "restate"
+ },
+ "def:special-singular-frame-field": {
+  "counts": {
+   "chart": 2
+  },
+  "reason": "local coordinates state a condition that does not depend on them",
+  "verdict": "sound"
+ },
+ "def:stable-atom": {
+  "counts": {
+   "basis": 1,
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "reason": "signs of coordinates in the normal-form basis",
+  "verdict": "depends"
+ },
+ "def:standard-part-functor": {
+  "counts": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "reason": "reduction modulo the infinitesimals, written entry by entry in a basis",
+  "verdict": "restate"
+ },
+ "def:su2-basis": {
+  "counts": {
+   "basis": 3,
+   "matrix": 1
+  },
+  "reason": "the object is a basis and is named as one",
+  "verdict": "chart"
+ },
+ "def:tau-decay-q-value": {
+  "counts": {
+   "normal-form": 1
+  },
+  "reason": "a difference of class functions; the normal form is a comment",
+  "verdict": "sound"
+ },
+ "def:transfer-matrix-operator": {
+  "counts": {
+   "matrix": 3
+  },
+  "reason": "multiplication by c sigma + d on the two-strand algebra, written as a matrix",
+  "verdict": "restate"
+ },
+ "def:typed-garside-element": {
+  "counts": {
+   "normal-form": 1,
+   "order": 2
+  },
+  "reason": "uses the order of the nucleons",
+  "verdict": "depends"
+ },
+ "def:unstable-atom": {
+  "counts": {
+   "chart": 2,
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "reason": "signs of coordinates in the normal-form basis",
+  "verdict": "depends"
+ },
+ "def:virtual-subword": {
+  "counts": {
+   "normal-form": 2
+  },
+  "reason": "equal in normal form means equal in the group",
+  "verdict": "restate"
+ }
+}
