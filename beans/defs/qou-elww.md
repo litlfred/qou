@@ -18,7 +18,7 @@ Pages: appendix-standard-model/ckm-coupling-line-positivity-bit, particles-defin
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading (read 2026-12-28 at e391620a377e, two clauses open); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 899b6db599f2); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -43,3 +43,8 @@ Two clauses:
 
 Small, no signature waits on it: in part 2 of `braid-trace-never-zero` the page says "nontrivial ring" and Lean has a commutative one.
 Write "nontrivial commutative ring".
+
+Settled at 899b6db599f2, no open clause. I read the difference from e391620a377e. The two proof blocks of the topological mass name
+the right theorems. Item 2 of `ckm-coupling-line-positivity-bit` names the orientation, and the theorem has the signs of the imaginary
+parts and the action by `zeta^(-1)` for the other orientation. It compiles here on the standard axioms only. The word "commutative" is
+added in `braid-trace-never-zero`.
