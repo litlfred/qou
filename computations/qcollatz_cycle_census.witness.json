@@ -46,5 +46,6 @@
     "scriptHash": "19c4b66167b6",
     "scriptCommitSha": "fd056d8023ed0090ccbe268aa672f1082650e330",
     "runtime": "~2 min single-core for period<=18; exact arithmetic, deterministic (no RNG)."
-  }
+  },
+  "scriptFile": "qcollatz_cycle_census.py"
 }

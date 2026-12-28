@@ -222,5 +222,6 @@
  "profile_123_found": false,
  "prediction_confirmed": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact character theory of S5 on the Bring curve; reads no q0"
+ "q0AnchorReason": "exact character theory of S5 on the Bring curve; reads no q0",
+ "scriptFile": "bring_quotient_ramification.py"
 }
