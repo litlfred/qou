@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.StateAxis.KernelUpper
 import QOU.Transcendental.MathlibExt.StateAxis.KernelLower
 import QOU.Transcendental.MathlibExt.StateAxis.DiagBound
-import QOU.Transcendental.MathlibExt.StateAxis.AxisRoot
+import MathlibExt.ImaginarySquareRoot
 import QOU.Transcendental.MathlibExt.StateHeight.PowKernelLineLe
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 

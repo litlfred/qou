@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.Defs
-import QOU.Transcendental.MathlibExt.StateAxis.AxisRoot
+import MathlibExt.ImaginarySquareRoot
 
 /-!
 # The normalising factor on the imaginary axis

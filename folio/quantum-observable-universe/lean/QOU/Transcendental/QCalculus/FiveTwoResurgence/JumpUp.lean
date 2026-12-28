@@ -4,7 +4,7 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.MatrixNear
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ImagRest
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.Rates
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.Absorb
-import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpNum
+import QCalculus.FiveTwoJumpBound
 
 /-!
 # The jump on the positive imaginary axis
@@ -75,6 +75,6 @@ theorem jump_up {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → ℂ →
     have k := norm_sub_le (3 * st G 0 b) (st G 1 b)
     rw [norm_mul, Complex.norm_ofNat] at k
     gcongr
-  exact jump_num t0 K0 (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (Real.exp_pos _) (Real.exp_pos _) q1 q2 q3 m3 m2 n6 tri
+  exact QCalculus.FiveTwoStokesQSeries.jump_num t0 K0 (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (Real.exp_pos _) (Real.exp_pos _) q1 q2 q3 m3 m2 n6 tri
 
 end QOU.QCalculus.FiveTwoResurgence

@@ -17213,7 +17213,7 @@ import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
 import QOU.Transcendental.MathlibExt.StateAxis.AxisLineLe
-import QOU.Transcendental.MathlibExt.StateAxis.AxisRoot
+import MathlibExt.ImaginarySquareRoot
 import QOU.Transcendental.MathlibExt.StateAxis.Defs
 import QOU.Transcendental.MathlibExt.StateAxis.DiagBound
 import QOU.Transcendental.MathlibExt.StateAxis.DilogArg
@@ -17289,7 +17289,7 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.AxisJump
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.AxisPoints
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.FiveTwoSectors
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpDown
-import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpNum
+import QCalculus.FiveTwoJumpBound
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpReal
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpUp
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.LeftHalf

@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.StateAxis.AxisRoot
+import MathlibExt.ImaginarySquareRoot
 
 /-!
 # The inverse of b on the imaginary axis

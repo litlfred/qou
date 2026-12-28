@@ -1,17 +1,19 @@
-import Mathlib.Analysis.Complex.Basic
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import Mathlib.Data.Complex.Basic
+import Mathlib.Tactic
 
 /-!
-# The square root of it
+# The square roots of a purely imaginary number
 
-One step towards the state integral with `φ_b^{A+D}` for `b²` on the imaginary axis.
-
-Archimedean step: T3 axis_root
+A complex number whose square is `it` with `t > 0` lies on the diagonal: it is `β(1 + i)` with `2β² = t`.
 -/
 
 set_option autoImplicit false
 
 namespace Complex.StateAxis
-
 
 /-- A number `b` with `b² = it`, `t > 0`, is `β(1 + i)` with `2β² = t`. -/
 theorem axis_root {t : ℝ} (ht : 0 < t) {b : ℂ} (hb : b ^ 2 = t * I) :

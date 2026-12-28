@@ -2,7 +2,7 @@ import QOU.Transcendental.MathlibExt.StateAxis.BentLeft
 import QOU.Transcendental.MathlibExt.StateAxis.BentRight
 import QOU.Transcendental.MathlibExt.StateAxis.KernelLower
 import QOU.Transcendental.MathlibExt.StateAxis.KernelUpper
-import QOU.Transcendental.MathlibExt.StateAxis.AxisRoot
+import MathlibExt.ImaginarySquareRoot
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 /-!

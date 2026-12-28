@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.StateAxis.AxisRoot
+import MathlibExt.ImaginarySquareRoot
 import QOU.Transcendental.QCalculus.FigureEightResurgence.NormEEq
 
 /-!

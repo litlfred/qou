@@ -1,21 +1,23 @@
-import Mathlib.Analysis.Complex.Basic
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import Mathlib.Tactic
 
 /-!
-# The estimate behind the jumps
+# The numerical part of the jump estimate for `5₂`
 
-One step towards the Borel transform of the state integral of the knot `5₂`.
-
-Archimedean step: T3 jump_num
+An inequality between numbers of an ordered commutative ring. It is used for the size of the jump of the Borel sums
+(`QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpUp`), where the `xᵢ` are norms of state integrals and `E₁`, `E₂`
+exponential factors.
 -/
 
-set_option autoImplicit false
+namespace QCalculus.FiveTwoStokesQSeries
 
-namespace QOU.QCalculus.FiveTwoResurgence
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-open Complex Set Filter Topology
-
-/-- The estimate behind the jumps, with real numbers. -/
-theorem jump_num {t K M N B x₁ x₂ x₃ q Q E₁ E₂ D X : ℝ} (ht : 0 < t) (K0 : 0 ≤ K) (h₁ : 0 ≤ x₁) (h₂ : 0 ≤ x₂) (h₃ : 0 ≤ x₃)
+/-- **The numerical part of the jump estimate**, over an ordered commutative ring. -/
+theorem jump_num {t K M N B x₁ x₂ x₃ q Q E₁ E₂ D X : R} (ht : 0 < t) (K0 : 0 ≤ K) (h₁ : 0 ≤ x₁) (h₂ : 0 ≤ x₂) (h₃ : 0 ≤ x₃)
     (e₁ : 0 < E₁) (e₂ : 0 < E₂) (q1 : q ≤ Q) (q2 : E₁ * Q = E₂) (q3 : Q ≤ B * t ^ 10 * D)
     (m₁ : t ^ 10 * (x₁ * E₁) ≤ M) (m₂ : t ^ 10 * (x₂ * E₂) ≤ M) (m₃ : t ^ 10 * (x₃ * E₂) ≤ N)
     (tri : X ≤ (3 + K) * x₁ + K * q * x₂ + K * q * (3 * x₂ + x₃)) :
@@ -39,4 +41,4 @@ theorem jump_num {t K M N B x₁ x₂ x₃ q Q E₁ E₂ D X : ℝ} (ht : 0 < t)
   calc _ ≤ ((3 + K) * M + K * M + K * (3 * M + N)) * (B * t ^ 10 * D) := by gcongr
     _ = _ := by ring
 
-end QOU.QCalculus.FiveTwoResurgence
+end QCalculus.FiveTwoStokesQSeries

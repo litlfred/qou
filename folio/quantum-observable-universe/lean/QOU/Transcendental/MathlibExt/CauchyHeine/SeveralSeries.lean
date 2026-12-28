@@ -29,7 +29,6 @@ theorem borel_eq_sum_series {r A a a₁ : ℝ} {κ : ℂ} {L U D G Φ₀ : ℂ �
     (hj : ∀ t ∈ Ioc 0 (r / 2), ∃ v : ι → ℂ, (∀ j, HasSum (fun n => p j n * (Real.exp (-(ω / t)) : ℂ) ^ n) (v j)) ∧
       L (t * I) - U (t * I) = ∑ j, v j * (exp (I * c j * (t : ℂ)⁻¹) * F j (t * (((σ j : ℤ) : ℂ) * I)))) :
     ∃ (b : ℕ → ℂ) (B : ℂ → ℂ), IsBorelSum r A a a₁ ω κ L Φ₀ σ p c Φ b B := by
-  classical
   obtain ⟨b, B, asy, dB, sB, h⟩ := borel_eq_sum_slit S haA ha₁ hκ h₀ (ι := ι × ℕ) (F := fun j => F j.1) (Φ := fun j => Φ j.1)
     (σ := fun j => σ j.1) (p := fun j => p j.1 j.2) (c := fun j => c j.1 + (ω * j.2 : ℝ) * I) (fun j => hΦ j.1) (fun j => dF j.1)
     (fun j => hF j.1)

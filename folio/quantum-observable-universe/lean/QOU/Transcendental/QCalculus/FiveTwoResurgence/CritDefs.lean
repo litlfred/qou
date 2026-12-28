@@ -38,10 +38,10 @@ structure IsCrit (z : ℂ) (p c : ℝ) : Prop where
   /-- the height of the third saddle -/
   hc : c = 3 / Real.pi * Real.log p
 
-/-- The exponent of the state integral of the mirror image: `st G' 0 b ≈ e^{expo z/b²}`. For `5₂` it is the complex conjugate. -/
+/-- The exponent of the state integral of the mirror image: `st G' 0 b e^{−expo z/b²}` is bounded for real `b`. For `5₂` it is the complex conjugate. -/
 def expo (z : ℂ) : ℂ := action 1 2 0 z - (Real.pi / 8 : ℝ) * I
 
-/-- The exponent at the third saddle: `st G (−1) b ≈ e^{i thirdExpo c/b²}`. -/
+/-- The exponent at the third saddle: `st G (−1) b e^{−i thirdExpo c/b²}` has an asymptotic power series. -/
 def thirdExpo (c : ℝ) : ℝ := upper 2 (-1) (-1 + c * I) - Real.pi / 4
 
 /-- The function on the left half plane that belongs to an integral with exponent `w`: `st G m (√(−τ)) e^{w/τ}`. -/

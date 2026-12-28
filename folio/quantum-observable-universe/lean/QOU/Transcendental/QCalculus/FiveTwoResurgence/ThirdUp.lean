@@ -5,7 +5,7 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.ImagAxis
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ImagRest
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.Rates
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.Absorb
-import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpNum
+import QCalculus.FiveTwoJumpBound
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdDefs
 
 /-!
@@ -90,7 +90,7 @@ theorem third_up {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → ℂ �
     have t2 : ‖(s.a02 + s.a12) * st G' 0 b‖ ≤ (3 + 2 * K) * ‖st G' 0 b‖ := by rw [norm_mul]; gcongr
     refine norm_add₃_le.trans ?_
     linarith
-  refine jump_num t0 (by positivity) (by positivity) (norm_nonneg _) le_rfl (Real.exp_pos _) (Real.exp_pos _) q1 q2 q3 ?_ (m1.trans (by linarith))
+  refine QCalculus.FiveTwoStokesQSeries.jump_num t0 (by positivity) (by positivity) (norm_nonneg _) le_rfl (Real.exp_pos _) (Real.exp_pos _) q1 q2 q3 ?_ (m1.trans (by linarith))
     (by rw [zero_mul, mul_zero]) tri
   rw [add_mul, mul_add]
   exact add_le_add m3 m0
