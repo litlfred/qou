@@ -5,7 +5,7 @@ import QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ExistsEquiv
 
 The overview is in `QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler`.
 
-Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantNK.endo_chart`
+Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantHermitian.endo_chart`
 -/
 
 namespace QOU.Eightfold.ButruilleNK
@@ -13,10 +13,10 @@ namespace QOU.Eightfold.ButruilleNK
 open scoped Manifold ContDiff Topology
 open Filter
 
-namespace InvariantNK
+namespace InvariantHermitian
 
 variable {G M : Type} [Group G] [TopologicalSpace M] [MulAction G M] {C : ChartedAction G M}
-  (D : InvariantNK C)
+  (D : InvariantHermitian C)
 
 /-- The almost complex structure in the chart at `x`. -/
 theorem endo_chart (x : C.Space) {u : E6} (hu : u ∈ C.φ.target) (v : E6) :
@@ -36,6 +36,6 @@ theorem endo_chart (x : C.Space) {u : E6} (hu : u ∈ C.φ.target) (v : E6) :
   rw [← h2, ← he, ContinuousLinearMap.inverse_equiv]
   exact (e.symm_apply_apply _).symm
 
-end InvariantNK
+end InvariantHermitian
 
 end QOU.Eightfold.ButruilleNK

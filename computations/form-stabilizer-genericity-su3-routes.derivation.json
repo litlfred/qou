@@ -1,0 +1,47 @@
+{
+  "target": "The G₂ 3-form on ℝ⁷ has an open GL(7)-orbit; the Cayley 4-form on ℝ⁸ has a GL(8)-orbit of codimension 27, and no 4-form on ℝ⁸ has an open orbit",
+  "target_value": "49 − 14 = 35 = C(7,3); 64 − 21 = 43 = 70 − 27; 64 < 70 = C(8,4)",
+  "target_tolerance": 0.0,
+  "description": "Chain for the integer dimension counts the producer checks. Scope-(b) for the specific claim that a generic or tetraplectic 4-form on an 8-manifold degenerates to a Spin(7) structure (bean qou-8p1f). Not excluded: imposing a Cayley form by hand, the lower link G₂ → SU(3) via S⁶ = G₂/SU(3), tetraplectic geometry in general, and routes that do not go through generic-form stabilisers. That G₂ and Spin(7) are the full GL-stabilisers of the 3-form and the Cayley form is cited, not computed.",
+  "steps": [
+    {
+      "name": "Orbit dimension",
+      "operation": "For a form φ ∈ Λᵏ(ℝⁿ)* with stabiliser H ⊂ GL(n), the orbit GL(n)·φ is a submanifold of dimension n² − dim H; it is open iff n² − dim H = C(n, k).",
+      "inputs": [],
+      "output_name": "orbit_dim",
+      "output_value": "dim GL(n)·φ = n² − dim Stab(φ)",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "Stabilisers",
+      "operation": "The GL(7)-stabiliser of the associative 3-form is G₂ (dim 14) and the GL(8)-stabiliser of the Cayley 4-form is Spin(7) (dim 21).",
+      "inputs": ["orbit_dim"],
+      "output_name": "stabilisers",
+      "output_value": "dim G₂ = 14, dim Spin(7) = 21",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "bryant1987"
+    },
+    {
+      "name": "Counts",
+      "operation": "G₂: 49 − 14 = 35 = C(7,3), so the orbit is open (generic 3-forms in dimension 7, cf. Hitchin 2000 §7.1). Spin(7): 64 − 21 = 43 against C(8,4) = 70, codimension 27. Since dim GL(8) = 64 < 70, no 4-form on ℝ⁸ has an open orbit.",
+      "inputs": ["stabilisers"],
+      "output_name": "counts",
+      "output_value": "G₂ open; Spin(7) codim 27; no generic 4-form on ℝ⁸",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "hitchin2000"
+    },
+    {
+      "name": "Exact checks",
+      "operation": "Checks G2_orbit_is_open, Spin7_orbit_not_open, Spin7_codim_27, no_4form_on_R8_can_be_generic with exact integer binomials; all pass.",
+      "inputs": ["counts"],
+      "output_name": "checked",
+      "output_value": "all_checks_pass = true",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/form_stabilizer_genericity_su3_routes.py; witness form-stabilizer-genericity-su3-routes.witness.json"
+    }
+  ]
+}
