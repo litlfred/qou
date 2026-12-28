@@ -17,4 +17,30 @@ Pages: valuation-ring-finite-surreals, fundamental-object-su2, chern-character-d
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading; owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-28 at 1aa69728059a, four clauses open); owner card (wording changes); merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at 1aa69728059a, the five pages against their theorems. All five theorems compile here and use only `propext`,
+`Classical.choice`, `Quot.sound`.
+
+Agree, no open clause: `valuation-ring-finite-surreals` (the correction is right: the positive infinitesimals already form a proper class)
+and `fundamental-object-su2`.
+
+Four clauses:
+
+1. `chern-character-dimension-factorisation`: "pairwise orthogonal central idempotents p_lambda" with `[p_lambda] = [id_{V_lambda}]`. In
+   the endomorphism algebra of an object that contains `V_lambda` with multiplicity `n`, the central idempotent of the block has class
+   `n [id_{V_lambda}]`. The theorem proves the equation for an idempotent that splits through one copy of `V_lambda`. Say that, or say
+   that the `p_lambda` are the central idempotents of `End` of the sum of the `V_lambda`, each taken once.
+2. The same page, last sentence: `ev[id_{V_j}] = 2j + 1`. It depends on the pivotal structure: `Rep(SU(2))` has a second one, through
+   the central element `-1`, with dimensions `(-1)^{2j} (2j + 1)`. Name the standard one. The theorem has only the linear trace of the
+   identity of `C^{m+1}`; add that the categorical trace for the standard structure is the linear trace, or link the result.
+3. `positive-dagger-su2`: "The invariant inner products exist because SU(2) is compact". The whole page now rests on this, and it is
+   neither in the theorem nor cited. Prove it (averaging over the group) or cite it.
+4. `hyperbolic-knot-shape-field-degrees`: the text agrees. In the Lean file the header and the comment on the last item say that the
+   shapes of `7_2` solve the edge equations and both cusp equations, but the item states only the edge equations. Add the two cusp
+   equations; `hyperbolic_knot_shape_fields` has them.
+
+Suggestions, not clauses: `fundamental_object_every_item` and `positive_dagger_every_item` take `R : Type`, where `Type*` would be
+general; and the tensor item of the dagger takes `g` from a module to itself, although `dag_tens` proves it for every `g`.

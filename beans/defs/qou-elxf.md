@@ -17,7 +17,7 @@ Pages: hochschild-homology-low-degrees.
 
 ## Done when
 - [ ] The page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at b2a157e00b1c, one clause open); owner card (wording change: the twisted bimodule is 1_A_nu); merged.
+- [ ] Second reading (signed 2026-12-28 at 1aa69728059a); owner card (wording change: the twisted bimodule is 1_A_nu); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -40,3 +40,7 @@ One clause:
 Outside this bean: `def:hochschild-homology` says that the Hochschild complex computes `Tor` over `A^e` for every algebra over a
 commutative ring. The usual theorem (Loday, Proposition 1.1.13) assumes that `A` is projective over `R`. Degree zero, and degree one for
 commutative `A`, do not need it. That page should state the condition.
+
+Settled at 1aa69728059a. The page says "Hecke algebras H_n(q)", with a link to the definition, which is what the theorem proves; the Lean
+files did not change. `def:hochschild-homology` now assumes `A` flat over `R` for the complex to compute `Tor`, and projective for `HH^2`
+as `Ext` to classify deformations; both conditions are right.
