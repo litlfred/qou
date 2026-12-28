@@ -1,0 +1,19 @@
+---
+# qou-elvv
+$schema: bean/1.0.0
+title: "One Lean theorem stating every item: eleven pages (d_q squared, stability, bond angle, Casimir limit, gap order, chart, full twist, q-dimension ladder, Ohm, Todd, figure-eight triangulation)"
+status: in-progress
+type: task
+priority: normal
+tags:
+    - cited-result
+    - stabilization
+created_at: 2026-12-28T09:12:44Z
+updated_at: 2026-12-28T09:12:44Z
+---
+
+Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21253.
+
+## Done when
+- [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.
+- [ ] Second reading; owner card; merged.
