@@ -8,7 +8,7 @@ tags:
     - close-candidate
     - reorg-2026-10-04
 created_at: 2026-08-02T09:42:56Z
-updated_at: 2026-12-28T06:22:19Z
+updated_at: 2026-12-28T06:52:59Z
 parent: 08a2
 ---
 
@@ -23,3 +23,14 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-28 06:22Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).
+
+
+
+# qou-71ma (2026-12-28)
+
+Owner card 06:39:09Z "Correct wording, add remark, close". PR 21241, issue 21240.
+Answered NO (Lean on main, DeltaLambdaJetOrderDegreeSelection.lean). Bean can CLOSE when the PR merges.
+Open residue (not a bean yet): coinvariant vs concentrated Euler characteristic for every n.
+
+## 2026-12-28 06:53Z
+The answer is no. It is already proved on main in DeltaLambdaJetOrderDegreeSelection.lean, and qou-18r3 is an alias. The owner chose 'Correct wording, add remark, close'. litlfred/qou#21241 corrects the Δ_λ proposition and adds rem:a-function-degree-blindness. Close this bean when that PR merges. The leftover question is split off into its own bean.
