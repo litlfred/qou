@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elww",
+  "dcterms:title": "One Lean theorem per page: CKM positivity bit, lepton connector, Clausen pentagon, braid trace never zero, one-body binding series, topological mass",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T20:00:00Z",
+  "dcterms:modified": "2026-12-28T20:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elww.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21388\n\nPages: appendix-standard-model/ckm-coupling-line-positivity-bit, particles-defined/lepton-connector-monodromy, appendix-formalisation-notes/cl2-pentagon-unit-circle, mass-endomorphism/braid-trace-never-zero, mass-habiro-plancherel/binding-series-one-body-order, mass-endomorphism/topological-mass.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged."
+}

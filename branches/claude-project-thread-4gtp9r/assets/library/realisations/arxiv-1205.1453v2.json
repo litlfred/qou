@@ -52,12 +52,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c90a2bf4adf19e8cac1823269723c5f3e117ca63/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/877907e3999283a6536e5d82503b05d5605bce6c/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QBorelLaplace",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c90a2bf4adf19e8cac1823269723c5f3e117ca63/folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QBorelLaplace"
+     "href": "https://github.com/litlfred/qou/tree/877907e3999283a6536e5d82503b05d5605bce6c/folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QBorelLaplace"
     }
    ]
   }

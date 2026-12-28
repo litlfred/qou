@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/c90a2bf4adf19e8cac1823269723c5f3e117ca63",
-  "sourceCommitSha": "c90a2bf4adf19e8cac1823269723c5f3e117ca63",
-  "sourceTree": "0129a4970870668e2323a203e348b77e88b42953",
-  "sourceCommitAt": "2026-12-28T17:51:24Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/877907e3999283a6536e5d82503b05d5605bce6c",
+  "sourceCommitSha": "877907e3999283a6536e5d82503b05d5605bce6c",
+  "sourceTree": "0cdf2022f92854dc13763368faedbc0dd90f5b87",
+  "sourceCommitAt": "2026-12-28T18:42:22Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5256,
+    "QaAttestation": 5261,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -12828,6 +12828,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities-proof (folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities (folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-constants-from-index",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-constants-from-index",
@@ -23094,6 +23112,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/information-theory/site-count-power-law (folio/quantum-observable-universe/information-theory/site-count-power-law), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/site-count-power-law.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof (folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -37758,6 +37785,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/jvw-tractable-orders-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mechanics-of-the-aether/jvw-tractable-orders-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mechanics-of-the-aether/jvw-tractable-orders-proof (folio/quantum-observable-universe/mechanics-of-the-aether/jvw-tractable-orders-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/jvw-tractable-orders-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/jvw-tractable-orders",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/mechanics-of-the-aether/jvw-tractable-orders",
@@ -46119,6 +46155,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/photon-observation/joined-photon-representative",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/photon-observation/joined-photon-representative",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/photon-observation/joined-photon-representative (folio/quantum-observable-universe/photon-observation/joined-photon-representative), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/photon-observation/joined-photon-representative.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/photon-observation/photon-observation-four-terms",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/photon-observation/photon-observation-four-terms",
@@ -54312,7 +54357,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 58246,
+      "fileCount": 58716,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54344,7 +54389,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 3069,
+      "fileCount": 3070,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -54508,7 +54553,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 2099,
+      "fileCount": 2100,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
@@ -54543,7 +54588,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5256,
+      "fileCount": 5261,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54717,7 +54762,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 31098,
+      "fileCount": 31561,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -70575,8 +70620,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-4gtp9r",
-    "sha": "c90a2bf4adf19e8cac1823269723c5f3e117ca63",
+    "sha": "877907e3999283a6536e5d82503b05d5605bce6c",
     "pr": "claude/project-thread-4gtp9r",
-    "run": "52351855785"
+    "run": "52360974810"
   }
 }

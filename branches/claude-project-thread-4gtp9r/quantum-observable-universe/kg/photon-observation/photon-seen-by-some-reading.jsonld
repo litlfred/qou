@@ -27,7 +27,7 @@
     "hecke-algebra",
     "trace"
   ],
-  "leanRef": "qou:QOU.PhotonReading.unread_iff",
+  "leanRef": "qou:MathlibExt.HeckePlaneReading.unread_iff",
   "text": "photon-seen-by-some-reading.md",
   "provenance": "authored"
 }
