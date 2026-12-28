@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T17:00:42Z",
- "generatedBy": "preview-index.yml run 52342444186",
+ "generatedAt": "2026-12-28T17:03:05Z",
+ "generatedBy": "preview-index.yml run 52342717375",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,66 @@
   }
  },
  "prs": [
+  {
+   "number": 21338,
+   "title": "Lean: braid words walk on triangulated surfaces; closing the proton strip gives Bring's surface",
+   "stage": "draft",
+   "labels": [],
+   "head": "71c138c6393cd7d70d8da6db3795908f571a8af2",
+   "branch": "claude/project-thread-he1xi8",
+   "updatedAt": "2026-12-28T17:02:33Z",
+   "createdAt": "2026-12-28T17:02:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "stage": "draft",
+   "labels": [],
+   "head": "8bb0d1ac78b8aa1e650ef388c82ce4915cfad4a4",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T17:02:27Z",
+   "createdAt": "2026-12-28T13:10:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
+   "number": 21295,
+   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f01e9717c6a1d1baad0aac498cf2685b855c532f",
+   "branch": "claude/lean435-endo-categories-2026-12-28",
+   "updatedAt": "2026-12-28T17:01:38Z",
+   "createdAt": "2026-12-28T13:25:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
+  {
+   "number": 21335,
+   "title": "Leading coefficient at the real saddle point of 5\u2082",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "bc087c3ce802f942a5cf4914a09108009ccc773a",
+   "branch": "claude/five-two-third-coefficient-2026-12-28",
+   "updatedAt": "2026-12-28T17:00:40Z",
+   "createdAt": "2026-12-28T17:00:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
   {
    "number": 21320,
    "title": "Sixteen pages: one Lean theorem for every item",
@@ -59,21 +119,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
-   }
-  },
-  {
-   "number": 21295,
-   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
-   "stage": "draft",
-   "labels": [],
-   "head": "4c3f0c46f57f8b818162622fd1e66cb03bd1bac3",
-   "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T16:57:54Z",
-   "createdAt": "2026-12-28T13:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
    }
   },
   {
@@ -268,21 +313,6 @@
    }
   },
   {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
-   "stage": "draft",
-   "labels": [],
-   "head": "13786bf4d45f4f20d431de6f5513140c15d82f38",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T16:26:31Z",
-   "createdAt": "2026-12-28T13:10:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
-   }
-  },
-  {
    "number": 21275,
    "title": "One Lean theorem for every item on 147 pages",
    "stage": "merge",
@@ -315,20 +345,6 @@
    }
   },
   {
-   "number": 21323,
-   "title": "Bring's curve is triangulated by 24 vertices, 90 edges and 60 triangles",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e2d4e817c3d81f3a4e016162027b05d05d48c11a",
-   "branch": "claude/bring-triangulation",
-   "updatedAt": "2026-12-28T16:20:12Z",
-   "createdAt": "2026-12-28T16:19:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21312,
    "title": "Correct the mixing-angle range for the Higgs pair, and test the top quark",
    "stage": "merge",
@@ -358,24 +374,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
-   }
-  },
-  {
-   "number": 21315,
-   "title": "Remove the Z = N binding correction and keep its proved part",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "066ddf8cdd9b1cddab84ff494f02fe43472ba10e",
-   "branch": "claude/remove-z-eq-n-correction",
-   "updatedAt": "2026-12-28T16:05:27Z",
-   "createdAt": "2026-12-28T16:05:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    }
   },
   {
