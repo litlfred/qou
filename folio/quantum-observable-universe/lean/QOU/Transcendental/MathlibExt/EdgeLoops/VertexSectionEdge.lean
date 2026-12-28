@@ -40,7 +40,6 @@ theorem vertexSection_edge {b : FundamentalGroupoid Z} (W₀ : ∀ v : K _⦋0�
   have h₁ : vert x j = vert (K.map θ.op x) 1 := (vert_map θ x 1).symm
   rw [← cancel_mono (eqToHom (fg_congr (congrArg (fun v => φ (vertexPoint v)) h₁)))]
   refine Eq.trans ?_ e
-  simp only [edgeClass, Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
-  rfl
+  exact comp_eqToHom_regroup _ _ _ _ _ _ _ _
 
 end SSet

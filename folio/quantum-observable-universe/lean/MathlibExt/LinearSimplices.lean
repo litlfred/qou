@@ -1,4 +1,4 @@
-import Mathlib.AlgebraicTopology.TopologicalSimplex
+import MathlibExt.TopologicalSimplexMaps
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Convex.Combination
@@ -25,8 +25,8 @@ namespace MathlibExt.LinearSimplices
 
 open SimplexCategory NNReal Simplicial Set
 
-/-- The standard topological `p`-simplex. -/
-abbrev Δ (p : ℕ) := SimplexCategory.toTop.obj ⦋p⦌
+/-- The standard topological `p`-simplex, in coordinates. -/
+abbrev Δ (p : ℕ) := (⦋p⦌ : SimplexCategory).toTopObj
 
 theorem sum_coord {p : ℕ} (x : Δ p) : ∑ j : Fin (p + 1), x.1 j = 1 := x.2
 
@@ -72,7 +72,7 @@ theorem toTopMap_eq_lin {m p : ℕ} (φ : ⦋m⦌ ⟶ ⦋p⦌) (t : Δ m) :
   apply Subtype.ext; funext j
   simp only [coe_toTopMap, lin_apply, vert, Pi.single_apply, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_filter]
-  exact Finset.sum_congr rfl fun a _ => by simp only [eq_comm]
+  exact Finset.sum_congr rfl fun a _ => by simp only [eq_comm]; rfl
 
 /-- The barycentre of `m + 1` points of `Δ^p`. -/
 def baryΔ (m : ℕ) {p : ℕ} (w : Fin (m + 1) → Δ p) : Δ p :=
@@ -102,7 +102,6 @@ theorem emb_lin {m p : ℕ} (w : Fin (m + 1) → Δ p) (t : Δ m) :
     emb (lin w t) = ∑ i, (t.1 i : ℝ) • emb (w i) := by
   funext j
   simp [emb, lin_apply, Finset.sum_apply]
-  rfl
 
 theorem emb_lin_mem_convexHull {m p : ℕ} (w : Fin (m + 1) → Δ p) (t : Δ m) :
     emb (lin w t) ∈ convexHull ℝ (range (emb ∘ w)) := by

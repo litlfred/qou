@@ -148,7 +148,7 @@ theorem exists_pos_foldAngle {n : ℕ} {w : Fin (n + 1) → Bool} {R : Type*} [C
       have := hpos i hi 0; have := hpos i hi 1; have := hpos i hi 2
       constructor <;> linarith
     have hfix : finRotate (n + 1) 0 ≠ 0 := fun e => by
-      have h1 := finRotate_apply (n := n) 0
+      have h1 := finRotate_apply (n := n + 1) 0
       rw [e, zero_add] at h1
       have h2 := k.2
       rcases n with _ | n
