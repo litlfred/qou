@@ -216,7 +216,12 @@ def main() -> int:
         "prop:rho-k-h3a-refinement",
         "prop:categorical-mass-markov",
     ])
-    out = _save_silent_witness(w)
+    # bean qou-6irj: the sweep's only pin is its last point, Q_MP (proton);
+    # the payload-first resolver cannot read a float, so declare it here.
+    from q_parameter import Q_50_DIGIT_STR  # noqa: PLC0415
+    out = _save_silent_witness(w, extra={
+        "q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR,
+        "q0AnchorReason": "q sweep 1.001 to q0; the only pin evaluated is the proton q0 (Q_MP)"})
     print(f"\n  Witness: {out}")
     return 0
 

@@ -1,6 +1,7 @@
 {
   "computedAt": "2026-05-02T06:08:27.540143+00:00",
   "computation": "p2-5-symbolic-q-audit",
+  "scriptFile": "computations/audits/p2_5_symbolic_q_audit.py",
   "auditOnly": "docs/audits/2026-05-02-p2-5-symbolic-q-audit.md",
   "purpose": "P2.5 audit: triage every Python script in computations/ as compliant / mpmath-only / partial / early-substitution / no-q-dependence. Emits the prioritised refactor target list (top-20 by witness-JSON visibility).",
   "narrative_block": "audit §3·E + workplan P2.5",

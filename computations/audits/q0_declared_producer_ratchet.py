@@ -47,8 +47,11 @@ BASELINE = COMP / "q0-undeclared-producers-baseline.json"
 SKIP = {"_deprecated", "fsh-guts", "__pycache__", "node_modules"}
 
 _WRITES = re.compile(r"WitnessBuilder\(|wrap_legacy\(|atomic_write_json\(")
-# a literal `q0Anchor` key, or the comparison helper that writes one
-_STAMP = re.compile(r"""["']q0Anchor["']|\bq0_comparison\(""")
+# a literal `q0Anchor` key, or a helper that writes one: q0_comparison()
+# for a cross-anchor probe, q0_stamped() for a hand-rolled payload (proton or
+# independent, qou_substrate.witness). q0_stamped was invisible to this regex
+# until 2026-12-27 and 46 self-stamped producers were reported NEW.
+_STAMP = re.compile(r"""["']q0Anchor["']|\bq0_comparison\(|\bq0_stamped\(""")
 
 
 def writes_witness(src: str) -> bool:

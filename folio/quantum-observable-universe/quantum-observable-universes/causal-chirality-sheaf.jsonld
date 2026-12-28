@@ -25,7 +25,7 @@
     "sheaf",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.roots_isJoinSheaf",
+  "leanRef": "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.causal_chirality_sheaf",
   "text": "causal-chirality-sheaf.md",
   "provenance": "authored"
 }
