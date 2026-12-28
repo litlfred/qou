@@ -18,4 +18,4 @@ Pages: mass-archimedean-realisation/y-lambda-cyclotomic-factorization; mass-arch
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading; merged (owner approved on a card 2026-12-28 16:15Z; PR 21320).
