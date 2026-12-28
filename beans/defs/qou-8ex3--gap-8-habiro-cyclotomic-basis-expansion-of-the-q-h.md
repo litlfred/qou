@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-28T02:25:44Z
-updated_at: 2026-12-28T05:54:36Z
+updated_at: 2026-12-28T06:22:19Z
 parent: qou-avtq
 ---
 
@@ -46,3 +46,16 @@ Scope: GAP-8: Habiro / cyclotomic-basis expansion of the q-heat kernel — expan
 
 ## 2026-12-28 05:54Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).
+
+
+
+# qou-8ex3 (2026-12-28)
+
+Owner card 06:09:34Z "Open it, merge when checks pass". PR 21229, issue 21228.
+prop:q-heat-kernel-habiro-expansion + Lean QOU/QBeta/HabiroDigitExpansion.lean: unique (q;q)_n expansion
+(deg c_n <= n) of every element of Habiro's completion over any nontrivial commutative ring; q a unit;
+every power of mu_lambda(q) and exp(-s mu_lambda) (coefficientwise in s^[k]) expand uniquely.
+Bean can CLOSE when the PR merges. The 3D index (library/) is a q=0 series, not a Habiro element.
+
+## 2026-12-28 06:22Z
+The owner chose 'Open it, merge when checks pass'. litlfred/qou#21229 proves three things in Lean, sorry-free, over any nontrivial commutative ring: the unique expansion Σ c_n (q;q)_n with deg c_n ≤ n; q is a unit in the completion; and every power of μ_λ, so the heat kernel coefficient by coefficient in s^[k], expands uniquely. Close this bean when the PR merges.

@@ -1,15 +1,14 @@
 ---
 # qou-71ma
-$schema: bean/1.0.0
 title: 'GAP (qou-nmpr next obstruction): can the a-function = GS jet-order valuation be promoted from grade-VALUE to single-degree SELECTION (graded Springer/coinvariant structure forced by drivers)?'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - close-candidate
     - reorg-2026-10-04
 created_at: 2026-08-02T09:42:56Z
-updated_at: 2026-11-29T10:24:24Z
+updated_at: 2026-12-28T06:22:19Z
 parent: 08a2
 ---
 
@@ -19,3 +18,8 @@ parent: 08a2
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-28 06:22Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).
