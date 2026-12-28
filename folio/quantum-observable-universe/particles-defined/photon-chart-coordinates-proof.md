@@ -1,0 +1,7 @@
+Replacing $\sigma_1$ by $\sigma_1^{-1} + h$ moves part of the weight of the second crossing onto "nothing happens". That one substitution gives the first two items; the third is the half twist, which turns the three strands around and so exchanges the two crossings.
+
+**Item 1.** Substitute in $\gamma(\varphi) = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. The term $\varphi_1\sigma_1$ becomes $\varphi_1\sigma_1^{-1} + h\varphi_1\mathbf{1}$, and the other terms are already terms of a passage. Collecting the four weights gives $M_\varphi$.
+
+**Item 2.** Compare the four entries of $M = m\,M_\varphi$. Three of them read $M_{01} = m\varphi_1$, $M_{10} = m\varphi_0$ and $M_{11} = m\varphi_{01}$. Since $m$ is a unit, they have exactly one solution, $\varphi = m^{-1}(M_{10}, M_{01}, M_{11})$. The fourth reads $M_{00} = m + hm\varphi_1 = m + hM_{01}$, which is the definition of $m$, so it holds.
+
+**Item 3.** Let $D = \sigma_0\sigma_1\sigma_0$. The braid relation $\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1$ gives $D\sigma_0 = \sigma_1 D$ and $D\sigma_1 = \sigma_0 D$. So conjugation by $D$ exchanges $\sigma_0$ and $\sigma_1$ and fixes $\mathbf{1}$, and it takes $\mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1$ to $\mathbf{1} + \varphi_1\sigma_0 + \varphi_0\sigma_1$. The braid relation holds in every braided category, so no relation between $\sigma$ and $\sigma^{-1}$ is used. $\square$

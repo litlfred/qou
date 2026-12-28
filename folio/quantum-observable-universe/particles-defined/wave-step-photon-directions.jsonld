@@ -15,7 +15,8 @@
   "title": "The ordered wave steps span the photon directions, and the vertex enters at second order",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-wave-step",
-    "papers/quantum-observable-universe/blocks/def-photon"
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-photon-chart"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-wave-step-photon-directions"

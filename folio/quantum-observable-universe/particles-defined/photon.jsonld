@@ -12,7 +12,10 @@
   ],
   "label": "def:photon",
   "kind": "definition",
-  "title": "Photon (braid class of a four-term Hecke element with chiral vertex)",
+  "title": "Photon (natural operator of a passing pair, up to scale and braid conjugation)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-copies-operator"
+  ],
   "tags": [
     "photon",
     "hecke-algebra",
@@ -22,10 +25,10 @@
   ],
   "defines": [
     "photon",
-    "bare-photon",
-    "colour-weights"
+    "photon-passage",
+    "bare-photon"
   ],
-  "leanRef": "qou:QOU.StandardModel.PhotonClass.photonClass",
+  "leanRef": "qou:QOU.StandardModel.PhotonNatural.Photon",
   "text": "photon.md",
   "provenance": "authored"
 }

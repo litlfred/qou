@@ -11,6 +11,6 @@ $$
   \qquad \text{for every word } w \in \{\mathbf{1}, \sigma_1^{\pm 1}, \dots, \sigma_{n-1}^{\pm 1}\}.
 $$
 
-*It also covers a [photon](#def:photon) $\gamma(\varphi) = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1} \in H_3(q)$. Its support words are $\mathbf{1}, \sigma_0, \sigma_1, \sigma_0\sigma_1^{-1}$. They close to the three-component unlink, the two-component unlink (twice) and the unknot, so every support word of a photon has volume $0$. The degree-one element above is not a photon, because it has no vertex term. On one strand pair with all $\epsilon_i = +1$ and $c_0 = 1$ it is the photon's specialisation $\varphi_{01} = 0$.*
+*It also covers a [photon](#def:photon) $\gamma(\varphi) = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1} \in H_3(q)$. Its support words are $\mathbf{1}, \sigma_0, \sigma_1, \sigma_0\sigma_1^{-1}$. They close to the three-component unlink, the two-component unlink (twice) and the unknot, so every support word of a photon has volume $0$. The degree-one element above has no vertex term. On one strand pair with all $\epsilon_i = +1$ and $c_0 = 1$ it is the photon's specialisation $\varphi_{01} = 0$.*
 
 *The volume is a function on braid words. It [does not extend to a linear map](#lem:hyperbolic-volume-not-linear) on $H_n(q)$ for $n \ge 3$, so the statement does not give a volume of the element $\gamma$ itself.*

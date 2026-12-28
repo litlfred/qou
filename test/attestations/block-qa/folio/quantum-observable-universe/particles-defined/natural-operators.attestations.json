@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/natural-operators",
+    "path": "folio/quantum-observable-universe/particles-defined/natural-operators"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a15b2ee29fec",
+          "ts": "1228c1d434b3",
+          "lean": "0c246a222562",
+          "lean_statement": "45225e091ba4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "9763e32821dad455226ea77b40bc4816b6733725",
+        "evidence": "Three items matched to the three conjuncts of natural_operators: item 1 is the clause for BraidGroup (n+1) on n+2 copies (monodromyN), item 2 naturality of mixed, item 3 mixed_functor with compare F X as the structure map. The proof follows braid_natural (induction on the word) and mixed_functor. Compiles, no sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The reviewer is the agent that wrote the text and the Lean, not an independent one."
+      }
+    ]
+  }
+}
