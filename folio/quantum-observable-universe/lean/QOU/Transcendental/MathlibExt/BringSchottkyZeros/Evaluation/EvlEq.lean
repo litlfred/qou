@@ -31,21 +31,15 @@ def convS : Subring (PowerSeries ℤ) where
   zero_mem' := ⟨_, by simpa using ev_int 0⟩
   neg_mem' := fun {f} ⟨_, h⟩ => ⟨_, by simpa using (ev_int 0).sub h⟩
 
-/-- The sum of a convergent series at a point of the disc. -/
-theorem tsum_eq_of_ev {z : ℂ} (hz : ‖z‖ < 1) {f : PowerSeries ℤ} {F : ℂ → ℂ} (h : Ev f F) :
-    ∑' n, ((coeff n f : ℤ) : ℂ) * z ^ n = F z := (h z hz).tsum_eq
-
 /-- Evaluation at a point of the disc. -/
 def evl (z : ℂ) (hz : ‖z‖ < 1) : convS →+* ℂ where
   toFun f := ∑' n, ((coeff n f.1 : ℤ) : ℂ) * z ^ n
-  map_one' := by simpa using tsum_eq_of_ev hz (ev_int 1)
+  map_one' := by simpa using (ev_int 1 z hz).tsum_eq
   map_zero' := by simp
   map_mul' := fun ⟨f, F, h⟩ ⟨g, G, h'⟩ => by
-    simp only [Subring.coe_mul, tsum_eq_of_ev hz h, tsum_eq_of_ev hz h',
-      tsum_eq_of_ev hz (h.mul h')]
+    simp only [Subring.coe_mul, (h z hz).tsum_eq, (h' z hz).tsum_eq, (h.mul h' z hz).tsum_eq]
   map_add' := fun ⟨f, F, h⟩ ⟨g, G, h'⟩ => by
-    simp only [Subring.coe_add, tsum_eq_of_ev hz h, tsum_eq_of_ev hz h',
-      tsum_eq_of_ev hz (h.add h')]
+    simp only [Subring.coe_add, (h z hz).tsum_eq, (h' z hz).tsum_eq, (h.add h' z hz).tsum_eq]
 
 theorem evl_eq {z : ℂ} (hz : ‖z‖ < 1) {f : PowerSeries ℤ} {F : ℂ → ℂ} (h : Ev f F) :
     evl z hz ⟨f, F, h⟩ = F z := (h z hz).tsum_eq
