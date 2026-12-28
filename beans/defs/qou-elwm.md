@@ -19,3 +19,15 @@ Pages: mass-archimedean-realisation/y-lambda-cyclotomic-factorization; mass-arch
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
 - [ ] Second reading; merged (owner approved on a card 2026-12-28 16:15Z; PR 21320).
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at ecda55b328: the 16 page texts with their proofs, the 16 theorems named by `lean.ref`, the main definitions, the section introduction and the remark on handedness. 572 Lean files were set up from the commit; 571 compile, one does not. The other 15 theorems depend only on propext, Classical.choice and Quot.sound. **Not signed as a whole: clause 1 blocks the merge, clause 2 corrects a false sentence.**
+
+1. **y-lambda-cyclotomic-factorization does not compile.** `YLambdaCyclotomicEveryItem.lean`, line 44: `eq_twoRow_of_rowLen_two` does not exist. The name is `eq_twoRow_of_rowLen_two_eq_zero`. With this one change the file compiles here and the theorem has the three standard axioms.
+2. **hecke-burau-cusp-elliptic-monodromy, the paragraph after item 3, is false as written.** (It was on the page before this change.) In the Legendre family `y² = x(x-1)(x-λ)` a loop of `λ` around `0` or `1` moves two branch points around each other by a full turn, so its monodromy is the square of a transvection: `[[1,2],[0,1]]` and `[[1,0],[-2,1]]`. I checked both numerically from the periods `K(λ)`, `iK(1-λ)`. The matrices of item 3 belong to the half turns that exchange two neighbouring roots of `y² = (x-a)(x-b)(x-c)`. Correct the sentence, the same sentence in the proof, and the header of `HeckeBurauCusp.lean`. The items and the title stay true.
+3. **y-lambda-cyclotomic-factorization, last sentence.** `P_λ/Φ₈ⁿ` need not be in lowest terms: `Φ₂(X⁴) = Φ₈`, so `Φ₈` divides `P_λ` when `λ₁ - λ₂` is odd (for `n = 1`, `y = 1`). Write "in this form the denominator depends only on n".
+4. **wigner-coefficient-from-channel-split, proof, "Four equal rows".** The values of `ψ` over all positions need not generate a finitely generated group. Fix the positions first; the operators do not move them. In the paragraph on the state with rows `(m+T, m+T, m, m)` the letter `z` is the surplus of nucleons up, but on the page `z` is the coordination number; use another letter.
+5. **tate-curve-cusp, item 3 (wording).** "q is a uniformiser of Δ" is not the usual meaning. The theorem gives "Δ is q times a unit of ℤ[[q]]".
+
+Signed as they stand: mass-categorical-descent, mixed-cable-recoupling-defect, conj-psd-trace-orthogonality (the four polynomials and their signs recomputed), mass-states-classification, markov-block-measure, bond-sum-trace-isospin, bonded-tree-trace, isospin-zero-pairs-exchange-count, lowering-inverse-opposite-weights, separated-support-count, two-row-content-spin-casimir, chiral-holonomy-charge-symmetry with its remark. The cited sources were not opened. Lean for clauses 2 and 3 (squares of the transvections; `Φ₂(X⁴) = Φ₈`; the divisibility): `second-readings/legendre-squares-and-phi8.lean`.
