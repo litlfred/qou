@@ -7959,6 +7959,7 @@ import QOU.Transcendental.FluidDynamics.FrozenVortex.ParticlesDistinct
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionExists
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionUnique
 import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexLines
+import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexTheorem
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.NonemptyQTurbulenceCascadeModel
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.QTurbulenceSpectrum
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain
