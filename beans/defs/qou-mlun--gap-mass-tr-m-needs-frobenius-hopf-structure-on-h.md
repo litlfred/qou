@@ -1,7 +1,7 @@
 ---
 # qou-mlun
 title: 'GAP: mass = |tr_M| needs Frobenius-Hopf structure on H_n/rad'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-04T07:53:54Z
@@ -57,3 +57,6 @@ litlfred/qou#21221 (which also answers qou-xapv) is with the merge thread. Its f
 
 ## 2026-12-28 07:45Z (session_01Qmmkt9PdEQ9PEGgumienYD)
 litlfred/qou#21221 is merged: `thm:mass-is-closed-trace`, `thm:mass-of-a-closed-braid`, `prop:markov-trace-weak-counit`, each with proof and Lean. litlfred/qou#21248 (issue #21239, owner tap 06:40Z) makes the single-level mass of `prop:categorical-mass-markov` the Markov trace itself, without the absolute value; ready, waiting to merge.
+
+## 2026-12-28 08:20Z closed (session_01Qmmkt9PdEQ9PEGgumienYD)
+litlfred/qou#21221 and litlfred/qou#21248 are merged; the question of this bean is answered. The follow-on, prop:topological-mass-cat-eigenspace still equating the mass with |tr(alpha)|, goes on its own card to the owner.
