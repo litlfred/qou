@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-lr-tensor-character-bridge",
     "papers/quantum-observable-universe/blocks/prop-chirality-self-pairing-values",
-    "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula"
+    "papers/quantum-observable-universe/blocks/prop-unified-curvature-rank-mass-formula"
   ],
   "cites": [
     "references/frobenius1898",
