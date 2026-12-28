@@ -33,8 +33,7 @@ Combined with `prop:wenzl-bridge-jimbo-model` (`wenzl_bridge_jimbo_model`, whose
 Markov trace family at Wenzl's parameter `wenzlZR q d`) the uniqueness clause gives: if
 `θ δ⁻¹ = wenzlZR q d`, the ribbon trace of `A` is the Jimbo trace and hence Wenzl's trace.
 
-What this does not say: that the QOU aether's fundamental object satisfies these hypotheses with
-`θ δ⁻¹ = q³/(q²+1)`.  That is what `conj:wenzl-bridge-applicability-qou` keeps open.
+For the fundamental object of a quantum observable universe see `prop:wenzl-bridge-applicability-qou`.
 
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987) 335–388, §5 (Markov trace via the
 --   conditional expectation of a tower).

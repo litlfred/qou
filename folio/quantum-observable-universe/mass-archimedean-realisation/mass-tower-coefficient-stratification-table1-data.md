@@ -1,4 +1,4 @@
-| Bethe--Weizsäcker term | Stratum $\Lambda_k$ | Forced prefactor $\alpha_k$ | Reference |
+| Bethe--Weizsäcker term | Stratum $\Lambda_k$ | Quantity attached to the stratum | Reference |
 |---|---|---|---|
 | $\lambda_V$ (volume) | $\Lambda_0 = \{(n)\}$ | trivial-block Markov trace | [Term 1 / descended](#prop:unified-curvature-rank-mass-formula) |
 | $\lambda_S$ (surface) | $\Lambda_1 = \{(n{-}1, 1)\}$ | hook-stratum log-character | [Term 2 / single-gen tower](#prop:unified-curvature-rank-mass-formula) |

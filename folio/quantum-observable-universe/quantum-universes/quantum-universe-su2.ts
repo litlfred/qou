@@ -15,6 +15,12 @@ export default example({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-28",
+      body:
+        "Supersedes the 2026-09-15 note (owner card 2026-12-28 05:25:45Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgFij4krhTkf63Xnby8Q8863, option \"Fix the note, close the bean\"; bean qou-w14g). Axiom 1 asks only for a well-founded order on braid words, which prop:braiding-induced-ordering gives for any braiding, the flip included, so the example at q = 1 meets all four axioms, as item (v) says; prf:quantum-universe-exists and its Lean QOU.QuantumUniverse.exists_with_nontrivial use the flip too. Non-symmetry matters only on states. No Lean witness with a non-symmetric braiding is built; the owner chose not to pursue one here.",
+    },
+    {
+      kind: "status",
       date: "2026-11-28",
       body:
         "Resolved qou-zq1r Lean braiding item in quantum-universe-su2.lean: added `su2RMatrix`, `su2Flip`, `su2RMatrix_hecke_quadratic`, `su2RMatrix_not_symmetric`, `su2Braid_yang_baxter`, and `SU2BraidedUniverseFamily` over `[CommRing R]` (`0 sorry`), formalising the q ≠ 1 non-symmetric R-matrix braiding of item (v) and its symmetric flip limit at q = 1.",

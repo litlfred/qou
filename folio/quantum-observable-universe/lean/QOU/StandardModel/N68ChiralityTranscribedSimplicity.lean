@@ -318,4 +318,39 @@ theorem n68_jet_counterexample (R : Type*) [CommRing R] [Nontrivial R] (q qi : R
     simp [jetTranscription]
   exact ⟨hne, heq, fun hinj => hne (hinj heq)⟩
 
+/-! ## Every item in one statement -/
+
+open CategoryTheory MonoidalCategory in
+/-- **The transcription of the endomorphisms of the fundamental object**, every item of
+`prop:fundamental-object-simple-observable-quotient`. (1) `c_q ≠ c_q⁻¹` exactly when `q - q⁻¹ ≠ 0`, and at `q = ±1` they
+agree. For a transcription `T` with the four properties and `c_q ≠ c_q⁻¹`: (2) `T` is given by a surjective ring homomorphism
+`χ` onto the scalars, (3) `x` and `y` are indistinguishable by a readout exactly when `χ x = χ y`, and (4) every element of `E`
+is a scalar exactly when `T` is injective. (5) A monoidal functor that is injective on the endomorphisms of `X ⊗ X` is
+injective on those of `X`, for `X` with one snake identity. (6) The dual numbers have a transcription that is not injective. -/
+theorem fundamental_object_simple_observable_quotient {R : Type*} [CommRing R] [NoZeroDivisors R] {q qi : R}
+    (hq : q * qi = 1) {E : Type*} [Ring E] [Algebra R E] {C : Type*} [Category C] [MonoidalCategory C]
+    {D : Type*} [Category D] [MonoidalCategory D] {S : Type*} [CommRing S] [Nontrivial S] (s si : S) :
+    ((djBraiding (R := R) q qi ≠ djBraidingInv q qi ↔ q - qi ≠ 0) ∧
+      (q = 1 ∨ q = -1 → djBraiding (R := R) q qi = djBraidingInv q qi)) ∧
+    (∀ T : EndTranscription R E q qi, djBraiding (R := R) q qi ≠ djBraidingInv q qi →
+      ∃ χ : E →+* R, Function.Surjective χ ∧ (∀ x, T.t x = scalarEnd2 (χ x)) ∧
+        (∀ (ρ : FibEnd2 R → R) (d : R), (∀ r : R, ρ (scalarEnd2 r) = r * d) → d ≠ 0 →
+          ∀ x y : E, (∀ w : E, ρ (T.t (w * x)) = ρ (T.t (w * y))) ↔ χ x = χ y) ∧
+        ((∀ x : E, ∃ r : R, x = algebraMap R E r) ↔ Function.Injective T.t)) ∧
+    (∀ (F : C ⥤ D) [F.Monoidal] (X : C) (η : 𝟙_ C ⟶ X ⊗ X) (ε : X ⊗ X ⟶ 𝟙_ C),
+      X ◁ η ≫ (α_ X X X).inv ≫ ε ▷ X = (ρ_ X).hom ≫ (λ_ X).inv →
+      (∀ a b : X ⊗ X ⟶ X ⊗ X, F.map a = F.map b → a = b) → ∀ f g : X ⟶ X, F.map f = F.map g → f = g) ∧
+    ∃ T : EndTranscription S (DualNumber S) s si, (∀ x, T.t x = scalarEnd2 (TrivSqZeroExt.fst x)) ∧
+      (DualNumber.eps : DualNumber S) ≠ 0 ∧ T.t DualNumber.eps = T.t 0 := by
+  refine ⟨⟨dj_chirality_iff q qi, fun h => ?_⟩, fun T hc => ⟨transcriptionCharacter T hq hc,
+    transcriptionCharacter_surjective T hq hc, transcription_eq_scalar_character T hq hc,
+    fun ρ d hρ hd x y => observational_quotient_is_scalar T hq hc ρ d hρ hd x y, n68_iff_transcription_faithful T hq hc⟩,
+    fun F _ X η ε hs hf f g h => faithful_on_end_of_faithful_on_end_tensor F X η ε hs hf h,
+    jetTranscription S s si, fun _ => rfl, (n68_jet_counterexample S s si).1, (n68_jet_counterexample S s si).2.1⟩
+  have h1 : qi = q := by
+    rcases h with rfl | rfl
+    · rwa [one_mul] at hq
+    · linear_combination -hq
+  rw [h1]; exact dj_symmetric_point_not_chiral q
+
 end QOU.StandardModel
