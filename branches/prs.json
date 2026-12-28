@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T00:34:11Z",
- "generatedBy": "preview-index.yml run 52195694511",
+ "generatedAt": "2026-12-28T00:40:43Z",
+ "generatedBy": "preview-index.yml run 52196478189",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,38 @@
   }
  },
  "prs": [
+  {
+   "number": 21095,
+   "title": "Probe: Lorenz (modular) knots, Markov-trace Jones vs hyperbolic volume (Bring tiling route)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b9717d22e72c9a9866fc0d514302310e244df729",
+   "branch": "claude/project-thread-f4zssc",
+   "updatedAt": "2026-12-28T00:36:58Z",
+   "createdAt": "2026-12-28T00:36:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PRkctqhpxLtkwexu37SZD"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8e8a6474e334fca06a3b73f3450c000feb548094",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-28T00:34:56Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
   {
    "number": 20804,
    "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
@@ -90,23 +122,6 @@
    "createdAt": "2026-12-27T23:24:22Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d04902528c812e9c606c067abe135992a5942de1",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-28T00:16:57Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   }
   },
   {
    "number": 20814,
@@ -180,23 +195,6 @@
    "branch": "claude/bring-lattice-ranks",
    "updatedAt": "2026-12-28T00:03:50Z",
    "createdAt": "2026-12-27T23:44:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
-   "number": 21089,
-   "title": "Fix the site publish job: keep generated dataset descriptions outside library/",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "926e0e0b51d1b784b27e092ff45034c41e44e0af",
-   "branch": "claude/dataset-schemas-outside-library",
-   "updatedAt": "2026-12-28T00:03:49Z",
-   "createdAt": "2026-12-28T00:03:44Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -292,23 +290,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 21052,
-   "title": "One Lean theorem stating every item for five algebra pages",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a9b33f86b59e358100d3b6db4a773c75b13cd2d6",
-   "branch": "claude/five-algebra-pages-g0novz",
-   "updatedAt": "2026-12-27T23:46:41Z",
-   "createdAt": "2026-12-27T22:46:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {

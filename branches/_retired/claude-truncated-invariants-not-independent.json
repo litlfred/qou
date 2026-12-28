@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-truncated-invariants-not-independent",
+  "branch": "claude/truncated-invariants-not-independent",
+  "pr": 21068,
+  "prClosedAt": "2026-12-27T23:39:33Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T00:35:32Z",
+    "commit": "dd208e01a429ab58ac79f74dda83995b53e4caf3",
+    "base": "673c2cb3aefd1f291c43e78f6d44a068304b890e",
+    "builder": "agent"
+  }
+}
