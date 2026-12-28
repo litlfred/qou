@@ -62,7 +62,11 @@ no fitted parameter besides $\alpha$.*
 and $(1^n)$, through $\Phi_2$ and $\Phi_3$, together with the Markov-trace
 readout $\Phi_1$. For $n = 3$ the extremal blocks $(3)$, $(2,1)$, $(1^3)$ are
 all the Wedderburn blocks of $H_3(q)$
-([three-parameter decomposition](#prop:three-parameters-wedderburn)).
-For every $n \ge 4$ the blocks $(n)$, $(n-1,1)$, $(1^n)$ are not all of them: $(n-2, 2)$ and $(n-2, 1, 1)$ are further
-partitions of $n$, hence further blocks of the split semisimple $H_n(q)$ at
-generic $q$ \cite[Ch. 7–8]{geckpfeiffer2000}.*
+([three-parameter decomposition](#prop:three-parameters-wedderburn)), of sizes $1$, $2$ and $1$.
+At generic $q$ the algebra $H_n(q)$ is a product of matrix algebras, one for each partition of $n$
+\cite[Ch. 7–8]{geckpfeiffer2000}. For every $n \ge 4$ the blocks $(n)$, $(n-1,1)$, $(1^n)$ are not all of them:
+$(n-2, 2)$ and $(n-2, 1, 1)$ are further partitions of $n$, hence further blocks. Here $q$ is generic when
+$q$ and all $1 - q^m$, $m \neq 0$, are units of $R$ and, for any two partitions $\lambda \neq \mu$ of $n$, some difference
+$\sum_{c \in \lambda} q^{2m\,\mathrm{ct}(c)} - \sum_{c \in \mu} q^{2m\,\mathrm{ct}(c)}$ is a unit, where the content
+$\mathrm{ct}(c)$ of a box is its column minus its row. Over a field of characteristic $0$ this says that $q \neq 0$ is
+not a root of unity.*

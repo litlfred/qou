@@ -54,4 +54,6 @@ $$
   = (2 - [3])\,([3]^2 - 4[3] + 1),
 $$
 
-since $t^2 - 3 = [3]^2 - 4[3] + 1$. The two values are the Chebyshev traces $\mathrm{tr}(M^2)$ and $\mathrm{tr}(M^3)$ of a $2 \times 2$ matrix with $\det M = 1$ and $\mathrm{tr}(M) = t$. Finally, the identity braid has character $a = 1, 2, 1$ on the three shapes. These are the entries of the table. $\square$
+since $t^2 - 3 = [3]^2 - 4[3] + 1$. The two values are the Chebyshev traces $\mathrm{tr}(M^2)$ and $\mathrm{tr}(M^3)$ of a $2 \times 2$ matrix with $\det M = 1$ and $\mathrm{tr}(M) = t$. Finally, the identity braid has character $a = 1, 2, 1$ on the three shapes. These are the entries of the table.
+
+*Components.* The closure of a braid has one component for each cycle of the permutation of its strands. The permutation of $\sigma_1\sigma_2^{-1}$ is a cycle of length $3$. Its square is again a cycle of length $3$, so the closure of $(\sigma_1\sigma_2^{-1})^2$ is a knot. Its cube is the identity, so the closure of $(\sigma_1\sigma_2^{-1})^3$ has three components, as has the closure of the identity braid. $\square$

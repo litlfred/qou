@@ -41,8 +41,10 @@ $$
 
 So the kernel has a simple pole at $r = \hbar_q$ (for $q < 1$ the pole sits at
 $r = \lvert \hbar_q \rvert$, the same argument applying to the factor
-$r + \hbar_q$). The pole is simple, so the kernel changes sign across it: it
-is positive for $r > \lvert \hbar_q \rvert$ and negative inside. The
+$r + \hbar_q$). The pole is simple, so the kernel changes sign across it. The
+product of the kernel with $[2]_q$ is $[2]_q^2 / (r^2 - \hbar_q^2)$, which has the sign of
+$r - \lvert \hbar_q \rvert$ because $r \geq 0$. For $q > 0$, where $[2]_q > 0$, the kernel is
+positive for $r > \lvert \hbar_q \rvert$ and negative inside; for $q < 0$ the two signs are exchanged. The
 singularity is a divergence of the absolute value, which is what "hard" means
 in the statement; it is not by itself an infinite potential wall on both
 sides. $\square$

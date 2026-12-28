@@ -9,4 +9,4 @@ $$
   - \hbar_q^{2}}.
 $$
 
-*Then the categorical mass of $\varrho$ inherits this kernel, and the kernel has a hard singularity (a simple pole) at $\lvert \varrho(s) - \varrho(t) \rvert = \lvert \hbar_q \rvert$.*
+*Then the categorical mass of $\varrho$ inherits this kernel, and the kernel has a hard singularity (a simple pole) at $r = \lvert \varrho(s) - \varrho(t) \rvert = \lvert \hbar_q \rvert$: its absolute value passes every bound as $r \to \lvert \hbar_q \rvert$, and its product with $r - \lvert \hbar_q \rvert$ is $[2]_q / (r + \lvert \hbar_q \rvert)$, which is not zero at $r = \lvert \hbar_q \rvert$. For $r > \lvert \hbar_q \rvert$ the kernel has the sign of $[2]_q$, and for $r < \lvert \hbar_q \rvert$ the opposite sign.*
