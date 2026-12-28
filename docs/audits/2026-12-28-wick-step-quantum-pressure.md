@@ -172,3 +172,37 @@ the fold chain, and a proof (or a counterexample on the 40-state set).
    q-ILP is the image of the composite under this map, and a solver is the walk in the target.
 5. **What is not yet categorical:** feasibility (the character sign test at q₀) is a predicate
    on states, not a morphism; and the folding reading of the end point (gap 2).
+
+## 9. The ribbon walk, non-abelian Stokes, and why the neighbour walk failed
+
+Owner, 2026-12-28: "you walk the edges of the lightning not as edges but as a ribbon twist
+meeting at the center"; "flipping each time, .. gets to non-abelian stokes"; "explore avenues
+for failure: constraints, braid words, scales".
+
+**Non-abelian Stokes.** Discrete version: Arefeva (1980), Bralić (1980), lattice gauge
+plaquette ordering; Yekutieli, *Nonabelian Multiplicative Integration on Surfaces* (2015). The
+corpus already proves it on Bring's surface (`bring_yekutieli_nonabelian_stokes`) and the
+telescoping lemma (`NonabelianStokesTrace.gaugeHol_closed`). New in
+`QOU/FluidDynamics/RibbonFlipStokes.lean` (no `sorry`):
+
+| theorem | content |
+|---|---|
+| `fan_stokes` | cells of a closed fan, each spoke used once in each orientation: ordered product = conjugate of the boundary holonomy |
+| `noflip_fails` | without the flip (spoke used twice the same way) Stokes fails; S₃ example |
+| `ruleQ_writhe_even` | an even fold chain has writhe 0 |
+| `ruleQ_pure_iff` | (σ₀σ₁⁻¹)^m is a pure braid iff 3 ∣ m |
+
+So the orientation flip at each fold (`QTetFoldRibbon.fold_orientation`) is exactly the
+condition that makes the interior spokes cancel. What survives is a conjugacy class of the
+boundary holonomy, so only class functions (traces) of the two boundary braid words are walk
+invariants. This supports "the two words set the problem" at the level of traces.
+
+**Does it close `WalkFoldingAgreement`?** No. Stokes says the cell product depends only on the
+boundary, for any interior. It does not say which interior state has the least cost. It does
+suggest a definition: folded = hinge orientations alternate. With that definition the claim
+"minimiser ⇔ folded" is still open.
+
+**Avenues of the neighbour-walk failure** (probe `qilp_lnat_convexity/RESULTS_avenues.md`,
+preregistered): the cause is scale. The Chebyshev rows admit only pure strand blocks (k ∈ 3ℤ).
+Unit steps always leave the feasible set; pure-braid steps V^{±3} give 0 false local minima
+(against 14). Braid-word changes were not tested.
