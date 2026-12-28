@@ -171,6 +171,8 @@ theorem ι_lie (B : Module.Basis A k L) (x y : L) :
     rw [ι_basis, ι_basis, h]
     rfl
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- The canonical map as a homomorphism of Lie algebras. -/
 noncomputable def ιLie (B : Module.Basis A k L) : L →ₗ⁅k⁆ U B :=
   { ι B with
@@ -180,7 +182,7 @@ noncomputable def ιLie (B : Module.Basis A k L) : L →ₗ⁅k⁆ U B :=
 associative algebra extends uniquely to `U B`. -/
 theorem U_universal (B : Module.Basis A k L) {S : Type*} [Ring S] [Algebra k S] (f : L →ₗ⁅k⁆ S) :
     ∃! F : U B →ₐ[k] S, ∀ x, F (ιLie B x) = f x := by
-  let G : Poly A k →ₐ[k] S := MonoidAlgebra.lift k (FreeMonoid A) S (FreeMonoid.lift fun a => f (B a))
+  let G : Poly A k →ₐ[k] S := MonoidAlgebra.lift k S (FreeMonoid A) (FreeMonoid.lift fun a => f (B a))
   have hw : ∀ a, G (word [a]) = f (B a) := fun a => by simp [G, word]
   have hlin : ∀ x : L, G (lin (B.repr x)) = f x := fun x => by
     induction x using basis_induction B with
@@ -203,7 +205,7 @@ theorem U_universal (B : Module.Basis A k L) {S : Type*} [Ring S] [Algebra k S] 
   refine AlgHom.ext fun y => ?_
   obtain ⟨g, rfl⟩ := mkU_surjective B y
   refine AlgHom.congr_fun (φ₁ := F.comp (mkU B)) (φ₂ := G)
-    (MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun a => ?_)) g
+    (MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun a => ?_) (Subsingleton.elim _ _)) g
   have h1 : F (mkU B (word [a])) = f (B a) := by rw [← ι_basis]; exact hF _
   exact h1.trans (hw a).symm
 
@@ -239,8 +241,9 @@ theorem linearIndependent_monomial (B : Module.Basis A k L) :
     show nfL _ (word w.1) = _
     rw [nfL_word, nf_sorted _ w.2]
   rw [this]
-  exact (Finsupp.linearIndependent_single_one k (FreeMonoid A)).comp
-    (fun w : Sorted A => FreeMonoid.ofList w.1) fun a b h => Subtype.ext h
+  exact ((Finsupp.linearIndependent_single_one k (FreeMonoid A)).comp
+    (fun w : Sorted A => FreeMonoid.ofList w.1) fun a b h => Subtype.ext h).map'
+    (MonoidAlgebra.coeffLinearEquiv k).symm.toLinearMap (LinearEquiv.ker _)
 
 /-- Every monomial is a combination of non-decreasing ones. -/
 theorem monomial_mem_span (B : Module.Basis A k L) (w : List A) :
@@ -275,11 +278,13 @@ theorem span_monomial (B : Module.Basis A k L) :
     ⊤ ≤ Submodule.span k (Set.range fun w : Sorted A => monomial B w.1) := by
   intro x _
   obtain ⟨f, rfl⟩ := mkU_surjective B x
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => exact zero_mem _
   | add f g hf hg => rw [map_add]; exact add_mem (hf trivial) (hg trivial)
   | single w c =>
-    have : (Finsupp.single w c : Poly A k) = c • word w.toList := (Finsupp.smul_single_one w c).symm
+    have : (MonoidAlgebra.single w c : Poly A k) = c • word w.toList := by
+      refine Eq.trans ?_ (MonoidAlgebra.smul_single c w (1 : k)).symm
+      rw [smul_eq_mul, mul_one]
     rw [this, map_smul]
     have h := Submodule.smul_mem _ c (monomial_mem_span B w.toList)
     rwa [monomial_eq] at h

@@ -6,6 +6,8 @@ import MathlibExt.SplitBicommutant
 import Mathlib.RingTheory.Nakayama
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Quantum Schur–Weyl duality over a commutative ring
 

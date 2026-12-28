@@ -445,6 +445,12 @@ theorem card_standard_three {a b c : Nat.Partition 3} (ha : a.parts = {3}) (hb :
   have h2 := h 2
   have h3 := h 3
   simp [Nat.choose] at h1 h2 h3
+  have k1 : Fintype.card (StandardYoungTableau (partitionShape a)) = 1 := h1
+  have k2 : Fintype.card (StandardYoungTableau (partitionShape a)) * 4 +
+      Fintype.card (StandardYoungTableau (partitionShape b)) * 2 = 8 := h2
+  have k3 : Fintype.card (StandardYoungTableau (partitionShape a)) * 10 +
+      Fintype.card (StandardYoungTableau (partitionShape b)) * 8 +
+      Fintype.card (StandardYoungTableau (partitionShape c)) = 27 := h3
   omega
 
 end Three

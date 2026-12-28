@@ -82,7 +82,8 @@ theorem ev_neg (N : ℤ) (f : R[T;T⁻¹]) : ev v (-N) f = ev v N (invert f) := 
 noncomputable def wt (m : ℤ) : R := if m = 0 then -Ring.inverse 2 else ((v ^ m : Rˣ) : R) * Ring.inverse (1 - ((v ^ m : Rˣ) : R))
 
 /-- The regularised sum over the colours `N ≥ 1`. -/
-noncomputable def reg : R[T;T⁻¹] →ₗ[R] R := Finsupp.linearCombination R (wt v)
+noncomputable def reg : R[T;T⁻¹] →ₗ[R] R :=
+  Finsupp.linearCombination R (wt v) ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 theorem reg_C_mul_T (a : R) (m : ℤ) : reg v (C a * T m) = a * wt v m := by
   rw [← single_eq_C_mul_T]
@@ -133,13 +134,13 @@ theorem Generic.reg_eq_zero (h : Generic v) {f : R[T;T⁻¹]} (hf : invert f = f
   h.two.mul_left_cancel (by rw [h.two_mul_reg hf, h0, neg_zero, mul_zero])
 
 /-- **Invariance under the shift**: `∑_{N ≥ 1} f(N + 1) = ∑_{N ≥ 1} f(N) - f(1)` for `f` without constant term. -/
-theorem Generic.reg_shift (h : Generic v) (f : R[T;T⁻¹]) (h0 : f 0 = 0) : reg v (shift v 1 f) = reg v f - ev v 1 f := by
-  have key : ∀ f : R[T;T⁻¹], reg v (shift v 1 f) = reg v f - ev v 1 f + f 0 := fun f => by
+theorem Generic.reg_shift (h : Generic v) (f : R[T;T⁻¹]) (h0 : f.coeff 0 = 0) : reg v (shift v 1 f) = reg v f - ev v 1 f := by
+  have key : ∀ f : R[T;T⁻¹], reg v (shift v 1 f) = reg v f - ev v 1 f + f.coeff 0 := fun f => by
     induction f using LaurentPolynomial.induction_on' with
-    | add p q hp hq => rw [map_add, map_add, map_add, map_add, hp, hq, Finsupp.add_apply]; ring
+    | add p q hp hq => rw [map_add, map_add, map_add, map_add, hp, hq, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; ring
     | C_mul_T m a =>
       rw [map_mul (shift v 1), shift_C, shift_T, ← mul_assoc, ← map_mul, reg_C_mul_T, reg_C_mul_T, map_mul, ev_C, ev_T, one_mul,
-        ← single_eq_C_mul_T, Finsupp.single_apply]
+        ← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
       split_ifs with hm
       · subst hm; simp
       · linear_combination -a * h.wt_mul hm

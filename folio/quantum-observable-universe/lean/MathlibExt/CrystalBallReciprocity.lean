@@ -698,7 +698,10 @@ theorem contactPolytope_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d
   rw [hfin.coe_toFinset] at h
   obtain ⟨g, σ, hg, hσ, h⟩ := h
   refine ⟨g, σ, hg, hσ, ?_, h⟩
-  try simp only [height_zero_iff, Set.setOf_eq_eq_singleton, Set.ncard_singleton]
+  haveI : NoZeroSMulDivisors ℤ M := ⟨fun {c x} hc => by
+    have h1 : c • e x = 0 := by rw [← map_zsmul, hc, map_zero]
+    exact (smul_eq_zero.1 h1).imp_right fun h2 => e.injective (h2.trans e.map_zero.symm)⟩
+  simp only [height_zero_iff, Set.setOf_eq_eq_singleton, Set.ncard_singleton]
 
 /-- **Coordination numbers in low dimension** ([conway-sloane1997], after Theorem 2.6): for a
 lattice of dimension `d + 1 ≤ 4` spanned by its minimal vectors, the number of points within `r`
