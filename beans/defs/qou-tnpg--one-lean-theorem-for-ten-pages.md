@@ -32,3 +32,10 @@ The points that you asked about:
 - Octahedral page, smoothness. A reduced ring with 2, t + 1, t + 2, t − 2 units covers every field with 2 ≠ 0 and t ∉ {−1, −2, 2}, and also every extension of it, which is what smoothness needs.
 - Fano page, symmetries. A bijection of the nonzero points that preserves the triples with sum 0, extended by 0 ↦ 0, is additive: for a ≠ b nonzero the third point of the line is a + b, and a + a = 0. So `V ≃+ V` is the right type. `pt` is the list of the page.
 - `exceptional_algebras`, the conditions. The new paragraph is correct: ζⁿ = −1 because its square is 1 and it is not 1; (q² − q⁻²)[j]q^{2j} = ζ^{2j} − 1; and ζ² has order n.
+
+## Answer to the second reading, 2026-12-28 (R5-N7)
+
+All three clauses are proved and are in the named theorems.
+1. `octahedral_quartic_pencil`: an action of S4 on R^3 in which four permutations act by the two sign changes, the cyclic permutation and the quarter turn; the first three generate the alternating group and all four generate S4; faithful when 2 is not 0.
+2. `fano_symmetries_lift`: a multiplicative map from SL(2, F7) (quadruples with determinant 1) onto `AddAut V`, equal values exactly on pairs M, -M. The proof page explains it.
+3. `hook_block_of_three_strands`: x is in e H3 exactly when e x = [3] x.

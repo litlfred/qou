@@ -17,3 +17,5 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21094.
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
 - [ ] Second reading; owner card; merged.
+
+Head of the work: see branch store; ten theorems compile, standard axioms.

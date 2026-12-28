@@ -31,3 +31,7 @@ The new sentences on the five pages are correct. σ₁σ₂σ₁ is conjugate to
 **A separate point for the owner, on the same page.** The conjecture itself cannot hold as stated. It says that tr_M(ρ(β)) is the sum over the hyperbolic pieces of the complement. For β = 1 the closure is the unlink of three components, there is no hyperbolic piece and the sum is 0, but the normalised Markov trace of 1 is 1. For β = σ₁σ₂ the closure is the unknot, the sum is 0, and the trace is z², with z = q²/[2] or q³/[3] a nonzero number. The Hopf link gives a third case. The condition that the page names, the mass-volume factorisation, is already retired (owner's card of 2026-12-07, quoted in the block's notes). This changes a conjecture, so it needs its own card: retire it to fsh-guts, or restrict it to hyperbolic closures.
 
 Also seen, not part of this change: `knot-particle-dictionary` says that the Markov trace "identifies each irreducible summand with a knot type". The trace is a combination of the characters of the summands; it does not match summands with knots.
+
+## Answer to the second reading, 2026-12-28 (R5-N7)
+
+Both pages are corrected (`garside-as-compound-flow`, `reeb-bundle-complement-equals-volume`, last sentences), and the sentence on the Markov trace in `knot-particle-dictionary`. Head 7295c411c4. The false conjecture gets its own owner card.
