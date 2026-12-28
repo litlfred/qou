@@ -82,7 +82,7 @@ theorem ev_neg (N : ℤ) (f : R[T;T⁻¹]) : ev v (-N) f = ev v N (invert f) := 
 noncomputable def wt (m : ℤ) : R := if m = 0 then -Ring.inverse 2 else ((v ^ m : Rˣ) : R) * Ring.inverse (1 - ((v ^ m : Rˣ) : R))
 
 /-- The regularised sum over the colours `N ≥ 1`. -/
-noncomputable def reg : R[T;T⁻¹] →ₗ[R] R := 
+noncomputable def reg : R[T;T⁻¹] →ₗ[R] R :=
   Finsupp.linearCombination R (wt v) ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 theorem reg_C_mul_T (a : R) (m : ℤ) : reg v (C a * T m) = a * wt v m := by
