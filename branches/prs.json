@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T02:12:50Z",
- "generatedBy": "preview-index.yml run 52207615609",
+ "generatedAt": "2026-12-28T02:15:03Z",
+ "generatedBy": "preview-index.yml run 52207775219",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,37 +30,37 @@
  },
  "prs": [
   {
-   "number": 19854,
-   "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
+   "number": 21128,
+   "title": "Row F35: q\u2080 > 1 follows from the lepton and proton relations",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "b299110dac3646856c2004d90e49ee4b858a1cf9",
-   "branch": "claude/project-thread-6y4fbw",
-   "updatedAt": "2026-12-28T02:12:36Z",
-   "createdAt": "2026-12-26T12:28:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9zU5au7xcvGupEUnKLxcSe"
-   }
-  },
-  {
-   "number": 21136,
-   "title": "lake-cache-refresh: free runner disk before the build",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ee1908363494a291f1349aa350a32cac23148aad",
-   "branch": "claude/project-thread-b5ouqy",
-   "updatedAt": "2026-12-28T02:09:13Z",
-   "createdAt": "2026-12-28T02:09:04Z",
+   "head": "c8861b488e0a9cc996c362ccce2aa57c7cb3068c",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-28T02:14:46Z",
+   "createdAt": "2026-12-28T01:50:36Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyDxRyy1w45icFfNFC"
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 21137,
+   "title": "Prove Lukac's Lemma 4.1 and Theorem 7.2 and Habiro's Proposition 6.5 in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0d1edfb371163f5b164445d041ad2fccc50774cb",
+   "branch": "claude/cited-results-habiro-definitions",
+   "updatedAt": "2026-12-28T02:13:35Z",
+   "createdAt": "2026-12-28T02:13:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
    }
   },
   {
@@ -76,21 +76,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   }
-  },
-  {
-   "number": 21128,
-   "title": "Row F35: q\u2080 > 1 follows from the lepton and proton relations",
-   "stage": "ready",
-   "labels": [],
-   "head": "c8861b488e0a9cc996c362ccce2aa57c7cb3068c",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T02:07:36Z",
-   "createdAt": "2026-12-28T01:50:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
    }
   },
   {
@@ -267,23 +252,6 @@
    }
   },
   {
-   "number": 21127,
-   "title": "Correct hypothesis (H1) in the Stokes singular count comments",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0f2e5433ad381ad1930adde452326eb83e672478",
-   "branch": "claude/cited-results-stokes-h1",
-   "updatedAt": "2026-12-28T01:46:15Z",
-   "createdAt": "2026-12-28T01:46:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
-   }
-  },
-  {
    "number": 21124,
    "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
    "stage": "draft",
@@ -294,35 +262,6 @@
    "createdAt": "2026-12-28T01:43:21Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21122,
-   "title": "Notes: sector tilings, special values of q, and FCC",
-   "stage": "ready",
-   "labels": [],
-   "head": "4e27a3d2b2fcbbe968ff901f247cf4efbe234e92",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-28T01:43:23Z",
-   "createdAt": "2026-12-28T01:31:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21105,
-   "title": "One Lean theorem stating every item for seven pages (even twist, electrical braid relation, Bring canonical ring, knot eigenbasis)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1727f29b88b01214b07da2b05cd0ef12f1d583e0",
-   "branch": "claude/seven-pages-g0novz",
-   "updatedAt": "2026-12-28T01:41:43Z",
-   "createdAt": "2026-12-28T01:10:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
   },
   {
    "number": 21091,
