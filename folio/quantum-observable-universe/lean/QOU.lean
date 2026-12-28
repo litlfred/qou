@@ -16984,7 +16984,6 @@ import QOU.BraidsAndKnots.VacuumRingNoetherianRank
 import QOU.BraidsAndKnots.WeakVertexJonesMarkov
 import QOU.BraidsAndKnots.algebraic_quantum_volume_specialization
 import QOU.BraidsAndKnots.demazure_fiber_markov_trace
-import QOU.BraidsAndKnots.hecke_mass_trace
 import QOU.BraidsAndKnots.hoefsmit_seminormal_form
 import QOU.BraidsAndKnots.wedderburn_bratteli_recursion
 import QOU.BraidsAndKnots.wenzl_qmn_synergy
