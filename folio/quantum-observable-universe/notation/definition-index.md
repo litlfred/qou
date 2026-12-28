@@ -2403,7 +2403,7 @@
 | [ex:birthday-grading-aether](#ex:birthday-grading-aether) | Birthday of the aether deformation parameters $c_q$, $\hbar_q$, $d_H(q)$ at $q = 1 + \varepsilon$ | Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations | — |
 | [ex:braid-group-su2](#ex:braid-group-su2) | Braid group action on $\mathbb{C}^2 \otimes \mathbb{C}^2$ | Ch 7 | — |
 | [ex:brane-boundary-su2](#ex:brane-boundary-su2) | Brane boundary for $\mathrm{SU}(2)$ | Ch 6 | — |
-| [ex:recursive-brane-tower-su2](#ex:recursive-brane-tower-su2) | Brane tower for $\mathrm{SU}(2)$ | Ch 6 | — |
+| [ex:recursive-brane-tower-su2](#ex:recursive-brane-tower-su2) | Brane tower for $\mathrm{SU}(2)$ | Ch 6 | [`QOU.BraidKnot.SU2PeterWeyl.brane_tower_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.BraneTowerSU2/QOU.BraidKnot.SU2PeterWeyl.brane_tower_every_item) |
 | [ex:archimedean-yekutieli](#ex:archimedean-yekutieli) | Bring's surface and $q$-flatness obstructions | Ch 10 | — |
 | [ex:brings-surface-concrete](#ex:brings-surface-concrete) | Bring's surface as a concrete genus-4 curve | Ch 10 | — |
 | [ex:brings-surface](#ex:brings-surface) | Bring's surface unit circle bundle | Ch 10 | — |
