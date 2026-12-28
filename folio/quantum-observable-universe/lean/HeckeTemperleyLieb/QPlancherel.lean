@@ -37,7 +37,7 @@ conjectural input.
   https://doi.org/10.1007/s00440-010-0331-6
 - [kerov1996] S. Kerov, *A q-analog of the hook walk algorithm*,
   Algebra i Analiz 8 (1996).
-- [biane2001] P. Biane, *Approximate factorization and concentration
+- [biane2000] P. Biane, *Approximate factorization and concentration
   for characters of symmetric groups*, IMRN 2001, no. 4, 179-192.
 -/
 

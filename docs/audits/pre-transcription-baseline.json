@@ -922,6 +922,18 @@
   "QOU/Confinement/QBetaSharedTraceRule.lean": {
    "stage": 4
   },
+  "QOU/Confinement/QuadraticDescentLie.lean": {
+   "stage": 4
+  },
+  "QOU/Confinement/RankGroupLieCompactSO.lean": {
+   "stage": 4
+  },
+  "QOU/Confinement/RankGroupLieCompactSOOdd.lean": {
+   "stage": 4
+  },
+  "QOU/Confinement/RankGroupLieCompactSp.lean": {
+   "stage": 4
+  },
   "QOU/Confinement/RightHandedSingletChannel.lean": {
    "stage": 4
   },
@@ -1155,6 +1167,9 @@
   },
   "QOU/Core/GrothendieckPeriodDownstreamConjectures.lean": {
    "stage": 4
+  },
+  "QOU/Core/GroupAlgebraObservableUniverse.lean": {
+   "stage": 3
   },
   "QOU/Core/GroupAlgebraQuantumUniverse.lean": {
    "stage": 3
@@ -2884,6 +2899,9 @@
   "QOU/MathlibExt/CurveZeta/Schmidt.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/DerivationLocalization.lean": {
+   "stage": 3
+  },
   "QOU/MathlibExt/EndComodule.lean": {
    "stage": 3
   },
@@ -3038,6 +3056,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/BringThetaOrbits.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTritangentComplete.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/BringTritangentPlanes.lean": {
@@ -4328,6 +4349,9 @@
    "stage": 4
   },
   "QOU/StandardModel/TwoPhotonIndependence.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/WilsonAxisExchange.lean": {
    "stage": 3
   },
   "QOU/StandardModel/su2_emergence_dagger_unitarity.lean": {

@@ -12,6 +12,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `F7` Two-Loop Fine-Structure Coefficient `δ` & `N70` Bring's Surface `Σ₄` Selberg-Zeta Contact Selection Bridge
@@ -81,7 +82,7 @@ selection):
 
 -- Ref: [bring1786] E. S. Bring (1786); F. Klein (1884), Bring's genus-4 S_5 algebraic curve.
 -- Ref: [schwinger1951] J. Schwinger, Phys. Rev. 82 (1951) 664–679.
--- Ref: [faddeev-kashaev1994] L. D. Faddeev & R. M. Kashaev, Mod. Phys. Lett. A 9 (1994) 427–434.
+-- Ref: [faddeev_kashaev1994] L. D. Faddeev & R. M. Kashaev, Mod. Phys. Lett. A 9 (1994) 427–434.
 -- Ref: [codata2022] E. Tiesinga et al., CODATA 2022 Recommended Values (NIST / RMP 2024).
 -/
 
@@ -96,25 +97,6 @@ open Finset
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hmul : q * (1 - qi) = q - 1 := by
-    calc q * (1 - qi) = q - q * qi := by ring
-      _ = q - 1 := by rw [hinv]
-  rcases le_or_gt (1 - qi) 0 with hle | hpos
-  · have h1 : q * (1 - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hmul] at h1
-    linarith
-  · linarith
 
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
@@ -350,8 +332,8 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 private lemma laurentPow_strictMono {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q)
     {n1 n2 : ℤ} (h : n1 < n2) : laurentPow q qi n1 < laurentPow q qi n2 := by
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hq hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   cases n1 with
   | ofNat k1 =>
       cases n2 with
@@ -396,8 +378,8 @@ theorem bring_genus4_betti_heat_kernel_uniqueness
         (-bringSelbergDetGenusDeriv m2 (1 - qi ^ 2) 1) * bringSelbergDetGenus m1 (1 - qi ^ 2) 1 →
       m1 = m2) := by
   have h4pi2 : 0 < 4 * piR ^ 2 := mul_pos (by norm_num) (pow_pos hpi 2)
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hq hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hqi2_pos : 0 < qi ^ 2 := pow_pos hqi0 2
   have hqi2_lt1 : qi ^ 2 < 1 := pow_lt_one_of_pos_lt_one hqi0 hqi1 (by decide)
   have hlam_pos : 0 < 1 - qi ^ 2 := sub_pos.mpr hqi2_lt1
@@ -476,8 +458,8 @@ theorem n70_minus_one_rung_unique_monomial_fugacity_and_power_trap
       (qi ^ 2 < bringDenomZ q qi (-2) ∧ bringDenomZ q qi (-2) < qi ∧
        ∀ p : ℕ, bringDenomZ q qi (-2) ≠ qi ^ p)) := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hq hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hhpos : 0 < q - qi := by linarith
   have hanti : ∀ n1 n2 : ℤ, n1 < n2 → bringDenomZ q qi n2 < bringDenomZ q qi n1 := by
     intro n1 n2 hlt
@@ -596,8 +578,8 @@ theorem n70_rational_contact_coupling_exclusion
       (p1 * (d2 : ℤ) < p2 * (d1 : ℤ) ↔
         (d1 : R) * bringDenomRat q qi p2 d2 n < (d2 : R) * bringDenomRat q qi p1 d1 n)) := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hq hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hhpos : 0 < q - qi := by linarith
   have hlam_pos : 0 < 1 - qi ^ 2 := sub_pos.mpr (pow_lt_one_of_pos_lt_one hqi0 hqi1 (by decide))
   have hlp_pos : ∀ n : ℤ, 0 < laurentPow q qi n := by

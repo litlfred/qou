@@ -12,9 +12,12 @@
   ],
   "label": "rem:braiding-induced-ordering-interpretation",
   "kind": "remark",
-  "title": "Crossing direction, Reeb flow, parity and time reversal",
+  "title": "The arrow, the clock, parity and time reversal",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
+    "papers/quantum-observable-universe/blocks/lem-crossing-application-chains",
+    "papers/quantum-observable-universe/blocks/lem-full-turn-reversal",
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
     "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
     "papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror",
     "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity",

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jones-lim2023",
+  "type": "article",
+  "title": "An index for quantum cellular automata on fusion spin chains",
+  "author": [
+    {
+      "family": "Jones",
+      "given": "Corey"
+    },
+    {
+      "family": "Lim",
+      "given": "Junhwi"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2309.10961",
+  "note": "arXiv:2309.10961 (2023); title and authors checked against the arXiv record 2026-12-27, which carries no journal reference."
+}

@@ -26,7 +26,8 @@ universe u v
 
     LaTeX: `\label{def:higher-forms}` -/
 structure HigherForms (C : Type u) [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] where
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    [CategoryTheory.Limits.HasZeroMorphisms C] where
   /-- The underlying Frobenius–Hopf object `A`. -/
   frobHopf : @FrobeniusHopfData C _ _ _
   /-- The degree-`k` form object `Ωᵏ(A)` in `C`. -/
@@ -35,6 +36,12 @@ structure HigherForms (C : Type u) [CategoryTheory.Category.{v} C]
   degree_zero : formObj 0 = frobHopf.obj
   /-- The differential `d : Ωᵏ(A) → Ωᵏ⁺¹(A)`. -/
   d : (k : ℕ) → formObj k ⟶ formObj (k + 1)
+  /-- **Closure** (`d² = 0`): the composite `d_{k+1} ∘ d_k = 0`.
+      This is the defining property of a cochain complex.  The docstring
+      above already stated `d² = 0`, but only the content-block copy
+      (`quantum-universes/higher-forms.lean`) carried it as a field; merged
+      here 2026-12-27 (owner card 2026-12-27, one definition per name). -/
+  d_squared_zero : ∀ (k : ℕ), d k ≫ d (k + 1) = 0
 
 /-- **Involutive structure** (†-structure / *-structure) on a monoidal category.
 
@@ -124,8 +131,13 @@ structure SpinLabels where
   /-- The spin label `j`, represented as twice the spin (so `j = 0, 1, 2, 3, ...`
       corresponds to spin `0, 1/2, 1, 3/2, ...`). -/
   twice_j : ℕ
-  /-- The categorical dimension of `V_j` is `2j + 1 = twice_j + 1`. -/
-  cat_dim : ℕ := twice_j + 1
+
+/-- The categorical dimension of `V_j` is `2j + 1 = twice_j + 1`.
+
+    A function of the label, not a field: as a field with a default value
+    an instance could set it to anything, so `j ↦ cat_dim j` was not
+    injective and the dimension did not determine the label. -/
+def SpinLabels.cat_dim (j : SpinLabels) : ℕ := j.twice_j + 1
 
 /-- The fundamental object has spin `1/2` and dimension `2`. -/
 theorem fundamental_dim : { twice_j := 1 : SpinLabels }.cat_dim = 2 := by rfl

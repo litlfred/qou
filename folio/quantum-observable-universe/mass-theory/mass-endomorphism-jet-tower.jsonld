@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-bloch-group"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-mass-endomorphism",
+  "interprets": "papers/quantum-observable-universe/blocks/def-hecke-mass-element",
   "tags": [
     "mass-tower",
     "jet-stratification",

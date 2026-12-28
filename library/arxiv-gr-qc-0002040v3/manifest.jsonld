@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-gr-qc-0002040v3",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-gr-qc-0002040v3",
+  "contains": [
+    "library/arxiv-gr-qc-0002040v3/sections/sec-front-matter",
+    "library/arxiv-gr-qc-0002040v3/sections/sec-000"
+  ],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "meta": {
+    "doc_id": "arxiv-gr-qc-0002040v3",
+    "title_source": "slug",
+    "source_file": "kaul-majumdar-2000-logarithmic-correction.pdf",
+    "source_sha256": "7bd5aefd1cb3ff427a2ed17c630edc0fe2a153deba87002130de42f11fcd77db",
+    "pages": 4,
+    "arxiv": {
+      "id": "gr-qc/0002040",
+      "version": "3",
+      "primary_class": null,
+      "stamp_date": "14 Jun 2000"
+    },
+    "doi": null,
+    "document_class": null,
+    "extractor_validated": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

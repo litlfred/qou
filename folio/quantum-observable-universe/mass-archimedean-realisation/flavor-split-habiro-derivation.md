@@ -52,4 +52,4 @@ In the $\alpha_{\mathrm{EM}}$ case, the $\mathcal{O}(\alpha^{2})$ residual $(1 -
 
 In the alternating channel the generator acts by its sign eigenvalue $-q^{-1}$, so the crossing-reversed two-vertex insertion $\sigma_i^{-2}$ evaluates to $(-q^{-1})^{-2} = q^{2}$, and the exact expansion $q^{2} = 1 + h\,q$ plays the role that $q^{-2} = 1 - h\,q^{-1}$ plays in the photon singlet channel. Weighted by the alternating quantum dimension $1/[4]_q!$ and combined with the crossing energy, this is identified with the multiplicative refinement displayed above, identifying the $\approx 1.76 \times 10^{-6}$ residual as the weak-force analog of the Schwinger $(1 - h^{2}\alpha)$ term.
 
-The exact categorical polynomial for the $H_4$ alternating projection — the step that would turn the refinement factor from an order-of-magnitude bracket into a closed form — remains open.
+The exact categorical polynomial for the $H_4$ alternating projection, the step that would turn the refinement factor from an order-of-magnitude bracket into a closed form, remains open.

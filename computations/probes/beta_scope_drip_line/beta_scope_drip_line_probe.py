@@ -7,6 +7,7 @@ import qou_substrate.precision as _P
 _P.set_compute_dps()
 import composite_beta_error_split_probe as P
 from qou_substrate.witness import atomic_write_json, q0_stamped
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
 ame = json.load(open(os.path.join(COMPD, "data/ame2020.json")), parse_float=str)
@@ -64,6 +65,6 @@ out = dict(n=n, counts=dict(U=len(U), F1=sum(t["F1"] for t in T), F2=sum(t["F2"]
            asym_ge_0_3_enrichment_rest=mp.nstr(c4, 4) if c4 is not None else None, n_asym_ge_0_3_rest=sum(1 for t in R if t["a"] >= mpf("0.3")))
 out["C3_holds"] = bool(abs(mpf(out["median_signed_e_rest"])) < abs(mpf(out["median_signed_e_all"])) - 2 and abs(mpf(out["spearman_e_asym_rest"])) < abs(mpf(out["spearman_e_asym_all"])))
 out["C4_holds"] = bool(c4 is not None and c4 < mpf("1.3")) if c4 is not None else None
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 atomic_write_json(os.path.join(HERE, "beta-scope-drip-line.witness.json"),
     q0_stamped(dict(description="Diagnostic: AME-flag and drip-line scope sets for the beta table; nothing wired.", allPassed=True, checks=dict(n=n == 1009), data=out), "proton"))

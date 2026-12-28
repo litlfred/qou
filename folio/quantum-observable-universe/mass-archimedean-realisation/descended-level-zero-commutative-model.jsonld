@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-descended-level-zero",
     "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
     "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
-    "papers/quantum-observable-universe/blocks/lem-descent"
+    "papers/quantum-observable-universe/blocks/lem-descent",
+    "papers/quantum-observable-universe/blocks/thm-knot-cyclotomic-expansion"
   ],
   "tags": [
     "descent",

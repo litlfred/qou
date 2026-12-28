@@ -61,15 +61,13 @@ The double beta decay of a strangelet interaction produces:
   smoothing.
 * **Two neutrinos** (or antineutrinos), one per smoothing.
 * **Endpoint energy** $\sim 2q^{-1} \approx 1.80$ Skein
-  units, or approximately $2.3$ MeV in physical units
-  (scaling by $m_p c^2 / (V_B/\hbar_q^2)$).
+  units. The size of a Skein unit in MeV is not fixed here.
 * **Angular correlation** between the two electrons set by the
   Skein polynomial at the intermediate ($4_1$) vertex: the
   figure-eight's amphichirality ($4_1 = 4_1^{\sigma}$) means
   the correlation is **symmetric under parity**.
 
-The $2.3$ MeV endpoint and the $s^4 \approx 10^{-4}$
-suppression place this in the regime of **rare, low-energy
+The $s^4 \approx 10^{-4}$ suppression makes these **rare
 :refterm[electron]{#electron-knot} pair events**, detectable in underground
 experiments designed for double beta decay searches
 (GERDA, MAJORANA, nEXO, LEGEND).  The distinctive prediction:

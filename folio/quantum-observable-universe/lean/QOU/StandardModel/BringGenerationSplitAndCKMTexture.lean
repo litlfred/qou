@@ -64,7 +64,7 @@ AGENTS.md §7c, zero `ℝ`, zero empirical literals, zero `sorry`, standard axio
 ## References
 - [fulton1991] W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer (1991), §2.3.
 - [jarlskog1985] C. Jarlskog, *Phys. Rev. Lett.* 55 (1985) 1039.
-- [rolfsen1976] D. Rolfsen, *Knots and Links*, Publish or Perish (1976), §8.E Theorem 2.
+- [rolfsen] D. Rolfsen, *Knots and Links*, Publish or Perish (1976), §8.E Theorem 2.
 - [leitner2026] QOU Appendix Standard Model (`sm-open-problems`, `sm-params-ckm`, `sm-params-lepton-masses`).
 -/
 

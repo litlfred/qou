@@ -1,0 +1,45 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ring2001",
+  "type": "article-journal",
+  "title": "The time-dependent relativistic mean-field theory and the random phase approximation",
+  "author": [
+    {
+      "family": "Ring",
+      "given": "P."
+    },
+    {
+      "family": "Ma",
+      "given": "Zhong-yu"
+    },
+    {
+      "family": "Van Giai",
+      "given": "Nguyen"
+    },
+    {
+      "family": "Vretenar",
+      "given": "D."
+    },
+    {
+      "family": "Wandelt",
+      "given": "A."
+    },
+    {
+      "family": "Cao",
+      "given": "Li-gang"
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "volume": "694",
+  "page": "249-268",
+  "DOI": "10.1016/S0375-9474(01)00986-1",
+  "URL": "https://doi.org/10.1016/S0375-9474(01)00986-1",
+  "note": "verified 2026-12-27 on the arXiv API record nucl-th/0106061 (title, six authors, journal reference Nucl. Phys. A694 (2001) 249-268, DOI)."
+}

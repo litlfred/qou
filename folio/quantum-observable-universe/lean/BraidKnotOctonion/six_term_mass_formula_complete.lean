@@ -10,8 +10,8 @@ The `.md` states that the categorical mass of a vortex `ϱ` is the sum of six
 
 ```
   𝔪(ϱ) = |tr_M(T_w)|                                            (Term 1)
-       + Σ_{i=0}^{n-2} Φ_q(|V̂_i^full|)                          (Term 2)
-       + z² Σ_{i<j} Φ_q(|V̂_i^full V̂_j^full|)                    (Term 3)
+       - Σ_{i=0}^{n-2} Li₂^q(-|V̂_i^full|)                       (Term 2)
+       - z² Σ_{i<j} Li₂^q(-|V̂_i^full V̂_j^full|)                 (Term 3)
        + m_e · τ(C_{dim_q})                                     (Term 4)
        + a_K · 𝒞_K                                              (Term 5)
        + Σ_{ℓ≥2} Res_{q=ζ_ℓ}[·] / (q₀ − ζ_ℓ)                    (Term 6)
@@ -29,7 +29,7 @@ the projection is not the interesting part; the interesting part is what is
 left when you do.
 
 **None of the six terms is encoded.** Nothing in this file mentions the Markov
-trace, `Φ_q`, the `V̂_i^full`, `z`, `m_e`, `τ(C_{dim_q})`, `a_K`, `𝒞_K`, or a
+trace, `Li₂^q`, the `V̂_i^full`, `z`, `m_e`, `τ(C_{dim_q})`, `a_K`, `𝒞_K`, or a
 cyclotomic residue. With the terms opaque, `cat_mass = term1 + ⋯ + term6` is
 not the six-term mass formula — it is the statement that some element is a sum
 of six elements, which is the *definition* of a six-way additive split and
@@ -59,8 +59,8 @@ refutable at free data.
 | term | `.md` content | what encoding it needs |
 |---|---|---|
 | 1 | `\|tr_M(T_w)\|` | the Markov trace on the canonical Hecke normal form |
-| 2 | `Σ_i Φ_q(\|V̂_i^full\|)` | `Φ_q` (Faddeev) and the full vertex operators |
-| 3 | `z² Σ_{i<j} Φ_q(\|V̂_i V̂_j\|)` | the same, plus the Markov parameter `z` |
+| 2 | `-Σ_i Li₂^q(-\|V̂_i^full\|)` | the symmetric q-dilogarithm `Li₂^q` and the full vertex operators |
+| 3 | `-z² Σ_{i<j} Li₂^q(-\|V̂_i V̂_j\|)` | the same, plus the Markov parameter `z` |
 | 4 | `m_e · τ(C_{dim_q})` | the fibre functor `τ` on the `dim_q` Casimir |
 | 5 | `a_K · 𝒞_K` | the chirality coefficient and knot invariant |
 | 6 | `Σ_{ℓ≥2} Res_{q=ζ_ℓ}[·]/(q₀−ζ_ℓ)` | the cyclotomic pole expansion |
@@ -108,7 +108,7 @@ not asserted**.
 
 Read the module docstring before using it: with `t₁ … t₆` opaque this states
 only that `m` is their sum, and the six terms the `.md` names (`|tr_M(T_w)|`,
-`Σ Φ_q(|V̂_i|)`, …) are **not encoded anywhere in this file**. A caller who has
+`-Σ Li₂^q(-|V̂_i|)`, …) are **not encoded anywhere in this file**. A caller who has
 actually constructed the six terms supplies them here; what they get is the
 additive bookkeeping, not the manuscript's derivation. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/six-term-mass-formula-complete.md

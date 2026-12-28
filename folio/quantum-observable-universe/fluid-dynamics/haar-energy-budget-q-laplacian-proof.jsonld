@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-haar-energy-budget-q-laplacian",
     "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-positive"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.HaarBudgetFull.haarState_budget_full",
+  "leanRef": "qou:QOU.FluidDynamics.HaarBudgetFull.haar_energy_budget",
   "text": "haar-energy-budget-q-laplacian-proof.md",
   "provenance": "authored"
 }

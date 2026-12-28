@@ -2,7 +2,7 @@
 
 **Archimedean realisation and trace commutativity**
 
-Two independently defined binding traces — the exact active-partition factorization $B_{\mathrm{sym}}$ and the factorised log-trace chain proxy $B_{\mathrm{qCLT}}$, which is Conditional on the factorised-log-sum ansatz and is not a central limit theorem — must land on the *same* macroscopic observable, and the standard-part map is what guarantees it. Here $\mathcal{F}_{Arch}$ denotes the **object-level standard-part map** $\mathrm{st} \colon \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}$ — a surjective ring homomorphism — applied to the real-valued binding traces; it is the underlying evaluation of the categorical standard-part *functor* $\mathrm{St}$ ([the standard-part functor](#def:standard-part-functor)), not a functor in its own right. It transforms algebraic traces into physical macroscopic observables, so that the evaluation of nuclear binding traces rigorously commutes as the scale $A \to \infty$. The payoff is already concrete in the tritium / helium-3 splitting: both routes agree that the $n$–$n$ bond of tritium binds more tightly than the $p$–$p$ bond of helium-3.
+Two independently defined binding traces — the exact active-partition factorization $B_{\mathrm{sym}}$ and the factorised log-trace chain proxy $B_{\mathrm{qCLT}}$, which is conditional on the factorised-log-sum ansatz and is not a central limit theorem — must land on the *same* macroscopic observable, and the standard-part map is what guarantees it. Here $\mathcal{F}_{Arch}$ denotes the **object-level standard-part map** $\mathrm{st} \colon \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}$ — a surjective ring homomorphism — applied to the real-valued binding traces; it is the underlying evaluation of the categorical standard-part *functor* $\mathrm{St}$ ([the standard-part functor](#def:standard-part-functor)), not a functor in its own right. It transforms algebraic traces into physical macroscopic observables, so that the evaluation of nuclear binding traces commutes as the scale $A \to \infty$. The payoff is concrete in the tritium / helium-3 splitting: both routes agree that the $n$–$n$ bond of tritium binds more tightly than the $p$–$p$ bond of helium-3.
 
 ```mermaid
 flowchart TD
@@ -63,6 +63,5 @@ is instead reproduced by the shell-closure specialization $B = 2\,\mathfrak{m}_e
 A\,\mathrm{Vol}(L6a4)$ with $\mathrm{Vol}(L6a4) = 8G$ the Borromean residue; the
 per-knot trace forms undershoot the heavier $^6\mathrm{Li}$ and $^7\mathrm{Li}$ by
 $\approx 1.6\times$, marking where the single-trace estimate gives way to shell
-structure. The side-by-side evaluation through this one canonical trace — now
-spanning $^2\mathrm{H}$ through $^7\mathrm{Li}$ — has been carried out
-numerically.
+structure. This one canonical trace is evaluated numerically, side by side, from
+$^2\mathrm{H}$ through $^7\mathrm{Li}$.

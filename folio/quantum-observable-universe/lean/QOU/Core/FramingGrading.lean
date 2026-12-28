@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import MathlibExt.QStep
 
 /-!
 # Framing, twist and the chiral step as one grading (generic ring, no order, no numerics)
@@ -26,6 +27,8 @@ ordering is used.  The twist identity holds in any commutative group (the units 
 -/
 
 namespace QOU.Core.FramingGrading
+
+open QStep (qIntSym)
 
 /-- Content sum of the two-row diagram with rows `a` and `b`. -/
 def contentSum (a b : ℕ) : ℤ :=
@@ -109,16 +112,13 @@ theorem trace_inv (q : Rˣ) :
   have h : (q : R) * (ι q) = 1 := q.mul_inv
   linear_combination ((q : R) - ι q) * h
 
-/-- Quantum integer `[n] = Σ_{i<n} qⁱ (q⁻¹)^(n-1-i)`, the Laurent form of `(qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-def qint (q : Rˣ) (n : ℕ) : R := ∑ i ∈ Finset.range n, (q : R) ^ i * (ι q) ^ (n - 1 - i)
-
 /-- the cleared-denominator definition: `[n]·(q − q⁻¹) = qⁿ − q⁻ⁿ`. -/
-theorem qint_mul_sub (q : Rˣ) (n : ℕ) : qint q n * ((q : R) - ι q) = (q : R) ^ n - (ι q) ^ n := by
-  unfold qint; exact geom_sum₂_mul _ _ n
+theorem qint_mul_sub (q : Rˣ) (n : ℕ) : qIntSym (q : R) (ι q) n * ((q : R) - ι q) = (q : R) ^ n - (ι q) ^ n := by
+  unfold qIntSym; exact geom_sum₂_mul _ _ n
 
 /-- `[n]` is bar-even. -/
-theorem qint_bar (q : Rˣ) (n : ℕ) : qint q⁻¹ n = qint q n := by
-  unfold qint
+theorem qint_bar (q : Rˣ) (n : ℕ) : qIntSym ((q⁻¹ : Rˣ) : R) (ι (q⁻¹)) n = qIntSym (q : R) (ι q) n := by
+  unfold qIntSym
   rw [inv_inv, ← Finset.sum_range_reflect]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hi : i < n := Finset.mem_range.mp hi
@@ -127,9 +127,9 @@ theorem qint_bar (q : Rˣ) (n : ℕ) : qint q⁻¹ n = qint q n := by
 /-- Jackson ball moment at `p = q²`: `(1−p³)/(1−p⁵) = q⁻²·[3]/[5]`, cleared:
 `(1−p³)·[5]·q² = (1−p⁵)·[3]`. -/
 theorem jackson_ratio (q : Rˣ) :
-    (1 - ((q : R) ^ 2) ^ 3) * qint q 5 * (q : R) ^ 2 = (1 - ((q : R) ^ 2) ^ 5) * qint q 3 := by
+    (1 - ((q : R) ^ 2) ^ 3) * qIntSym (q : R) (ι q) 5 * (q : R) ^ 2 = (1 - ((q : R) ^ 2) ^ 5) * qIntSym (q : R) (ι q) 3 := by
   have h : (q : R) * (ι q) = 1 := q.mul_inv
-  unfold qint
+  unfold qIntSym
   simp only [Finset.sum_range_succ, Finset.sum_range_zero]
   norm_num
   linear_combination (-(q : R) ^ 8 * (ι q) ^ 2 - (q : R) ^ 7 * (ι q) ^ 3 - (q : R) ^ 7 * (ι q)

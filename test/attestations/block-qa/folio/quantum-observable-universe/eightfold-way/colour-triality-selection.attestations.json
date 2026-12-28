@@ -22,6 +22,38 @@
         "reviewed_at": "2026-12-26T13:52:55.947013Z",
         "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
         "evidence": "Compiled lean/QOU/EightfoldWay/TrialitySelectionRule.lean (rc=0); #print axioms neutral_iff_decomposition, identification_invisible_to_selection_rule = propext, Classical.choice, Quot.sound. triality a b = (a:ZMod 3)-(b:ZMod 3) (:108) and Neutral = triality = 0 (:115), as defined in the .md. Item 2 = lean.ref :277 (Neutral a b iff exists m n n', a=m+3n and b=m+3n'). Item 1 = neutral_iff_mod :123, triality_add :130, neutral_add :135. Item 3 = single_quark_not_neutral, diquark_not_neutral, four_quark_not_neutral, tetraquark_neutral, pentaquark_neutral (:153-166, decide). Item 4 = trialityWeighted_eq_zero_iff :201 and identification_invisible_to_selection_rule :212. The SU(3)-singlet equivalence is stated in the .md as cited (fulton-harris1991) and not formalised, so nothing is hidden. The proof gives the construction for the converse (m=a, n'=(b-a)/3) and the reason 2 is a unit mod 3."
+      },
+      {
+        "field_hash": {
+          "md": "a3f5d7f0286d",
+          "ts": "f29ecf71f94b",
+          "lean": "8ef3cabeea42",
+          "lean_statement": "c407548daa16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
+        "evidence": "The four items are unchanged and match TrialitySelectionRule. Only the sentence on the singlet criterion changed: it links prop:singlet-criterion (exists_specialUnitary_invariant_iff with N = 3) in place of a citation."
+      },
+      {
+        "field_hash": {
+          "md": "a3f5d7f0286d",
+          "ts": "31810fc96eb9",
+          "lean": "62a1a2efd93f",
+          "lean_statement": "77e827e700fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "89af11ab449ff4cbb24a8304e5cd226571e8f957",
+        "evidence": "Read page, proof page and Lean statement side by side on 2026-12-28: the theorem named by lean.ref states every numbered item under the hypotheses of the page, and the narrative proof follows the same steps as the lemmas it combines"
       }
     ]
   }

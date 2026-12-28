@@ -16,12 +16,13 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-descended-level-zero",
     "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
-    "papers/quantum-observable-universe/blocks/rem-descended-level-zero-commutative-model"
+    "papers/quantum-observable-universe/blocks/rem-descended-level-zero-commutative-model",
+    "papers/quantum-observable-universe/blocks/thm-knot-cyclotomic-expansion"
   ],
   "cites": [
     "references/habiro2008"
   ],
-  "leanRef": "qou:QOU.Descent.HabiroTransient.even_regular_sum_eq_zero",
+  "leanRef": "qou:QOU.Descent.HabiroTransient.habiro_transients",
   "text": "descended-level-zero-proof.md",
   "provenance": "authored"
 }

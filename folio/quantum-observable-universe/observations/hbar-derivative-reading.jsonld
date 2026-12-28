@@ -12,9 +12,10 @@
   ],
   "label": "conj:hbar-derivative-reading",
   "kind": "conjecture",
-  "title": "The hbar-derivative of the stripped log-mass reads as Vol over hbar squared",
+  "title": "The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation"
+    "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation",
+    "papers/quantum-observable-universe/blocks/prop-log-mass-slope-not-volume"
   ],
   "tags": [
     "mass-theory",

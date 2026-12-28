@@ -24,6 +24,22 @@
         "reviewed_tree": "47e0355d9486ea36e12db0d114d695aecf826c33",
         "evidence": "Lean mass_equality_rigidity has both items, for any absolute value in an ordered additive group (IsAbs) and any finite family of pieces, from the equality on all combinations a x + b y. The Hecke example is hecke_two_equality_fails and hecke_two_strict, on h - 2T = -(T + T^-1). The narrative uses the same pair reduction and the same cancelling combination.",
         "notes": "Review by the authoring agent, 2026-12-27, not an independent one."
+      },
+      {
+        "field_hash": {
+          "md": "c9bf38b453d1",
+          "ts": "b74b2cfe4f7c",
+          "lean": "b94b4a6b5796",
+          "lean_statement": "05495310bfa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "81bf583e6731f8f9396874bd2c8624abbca80f35",
+        "notes": "Reviewed with the replacement of conj:topological-mass by prop:topological-mass: statement, narrative proof and Lean agree, and the edited sentences hold."
       }
     ]
   }

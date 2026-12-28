@@ -170,4 +170,20 @@ theorem coarse_kernel_not_closed :
   refine ⟨by decide, ?_, ?_⟩ <;>
     simp [tau, ind, indWord, shuffle, shiftBy, wt, cartanAInf, sgn]
 
+/-- **The page in one statement.** For graded characters `χ` of `M` and `ψ` of `N`: if `M` lies in
+the cemetery group, so do both induction products, and the observation functor vanishes on them.
+On the `A∞` quiver, `M = L(ab) ⊕ L(ba)⟨1⟩` with `b = 0`, `a = 1`, `c = 2` has `τ(M) = 0` but
+`τ(M ∘ L(c)) = 2`, so `M` is not in the cemetery group and `τ(M) = 0` does not suffice. -/
+theorem cemetery_group_every_item :
+    (∀ χ ψ : Char ι, Cemetery χ → Cemetery (ind c χ ψ) ∧ Cemetery (ind c ψ χ) ∧
+      tau (ind c χ ψ) = 0 ∧ tau (ind c ψ χ) = 0) ∧
+    (tau ([([1, 0], 0), ([0, 1], 1)] : Char ℤ) = 0 ∧
+      tau (ind cartanAInf [([1, 0], 0), ([0, 1], 1)] [([2], 0)]) = 2 ∧
+      ¬ Cemetery ([([1, 0], 0), ([0, 1], 1)] : Char ℤ)) := by
+  refine ⟨fun χ ψ h => ?_, coarse_kernel_not_closed.1, coarse_kernel_not_closed.2.1, fun h => ?_⟩
+  · have := cemetery_ind c χ ψ h
+    exact ⟨this.1, this.2, tau_eq_zero_of_cemetery _ this.1, tau_eq_zero_of_cemetery _ this.2⟩
+  · have := h [1, 0]
+    revert this; decide
+
 end QOU.BraidsAndKnots.CemeteryGroupInduction

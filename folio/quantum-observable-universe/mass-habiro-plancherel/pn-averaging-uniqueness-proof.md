@@ -1,6 +1,6 @@
 The idea is that the [bar involution](#def:bar-involution) $q \mapsto q^{-1}$ acts very simply on the two ingredients of $\sigma_c$. The Hecke parameter $h$ changes sign, and the Markov parameter $z$ is shifted by exactly $-h$. So the failure of $\sigma_c = z - c\,h$ to be bar-invariant is a multiple of $h$, and the coefficient of $h$ is the criterion. The uniform choice $c = \tfrac12$ is the one that splits the shift $-h$ evenly between $q$ and $q^{-1}$.
 
-*Both sides are defined.* Since $q \neq 0$, $q^{-1}$ exists and $h$ is defined at $q$ and at $q^{-1}$. Since $q^{-2} + 1 = q^{-2}(q^2 + 1)$, the hypothesis $q^2 + 1 \neq 0$ also gives $q^{-2} + 1 \neq 0$, so $z$ is defined at $q^{-1}$ as well.
+*Both sides are defined.* Since $q$ is invertible, $h$ is defined at $q$ and at $q^{-1}$. Since $q^{-2} + 1 = q^{-2}(q^2 + 1)$ is a product of invertible elements, it is invertible, so $z$ is defined at $q^{-1}$ as well.
 
 *Step 1: $\overline{h} = -h$.* Directly from the definition, $h(q^{-1}) = q^{-1} - q = -h(q)$.
 
@@ -24,6 +24,6 @@ $$
 $$
 The left side vanishes exactly when $(c + \overline{c} - 1)\,h = 0$, which is the stated equivalence.
 
-*Step 4: constant coefficients.* If $c$ is constant then $\overline{c} = c$, and the criterion reads $(2c - 1)\,h = 0$. In a field, a product is zero only if one factor is. So with $h \neq 0$ one obtains $2c = 1$. When $2$ is invertible this means $c = \tfrac12$. Conversely, $c = \tfrac12$ makes the bracket vanish, so $z - h/2$ is bar-invariant for every admissible $q$. If $2 = 0$ in $R$, the equation $2c = 1$ has no solution, and no constant coefficient gives a bar-invariant averaging.
+*Step 4: constant coefficients.* If $c$ is constant then $\overline{c} = c$, and the criterion reads $(2c - 1)\,h = 0$. If $h$ is not a zero divisor, one obtains $2c = 1$; over a field this is the case $h \neq 0$. When $2$ is invertible this means $c = \tfrac12$. Conversely, $c = \tfrac12$ makes the bracket vanish, so $z - h/2$ is bar-invariant for every admissible $q$. If $2 = 0$ in a nonzero ring $R$, the equation $2c = 1$ has no solution, and when $h$ is not a zero divisor no constant coefficient gives a bar-invariant averaging.
 
 The criterion constrains only the combination $c + \overline{c}$. A $q$-dependent coefficient such as $c = \tfrac12 + g$ with $\overline{g} = -g$ passes as well. So uniqueness holds only within the constant coefficients, as stated. ∎

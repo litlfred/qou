@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "prop:quantum-peter-weyl",
     "prop:quantum-peter-weyl-casimir",
-    "conj:q-spectral-sobolev",
+    "prop:covariant-laplacian-multiplicity",
     "prop:kelvin-dispersion-derivation",
   ],
 });

@@ -75,7 +75,7 @@ muon/electron ratio is made outside the proofs, in
 
 -- Ref: [gray1990] N. Gray, D. J. Broadhurst, W. Grafe, K. Schilcher, Z. Phys. C 48 (1990) 673
 -- Ref: [bekavac2007] S. Bekavac, A. Grozin, D. Seidel, M. Steinhauser, JHEP 10 (2007) 006
--- Ref: [dglz2009] T. Dimofte, S. Gukov, J. Lenells, D. Zagier, CNTP 3 (2009) 363–443
+-- Ref: [dimofte-gukov-lenells-zagier-2009] T. Dimofte, S. Gukov, J. Lenells, D. Zagier, CNTP 3 (2009) 363–443
 -/
 
 namespace QOU.MassTheory.MuonProtonGapTriangulationAndRadiativeBridge
@@ -100,19 +100,6 @@ private lemma eq_of_mul_eq_mul_left_pos {R : Type*} [CommRing R] [LinearOrder R]
     linarith
   · exact heq
   · have hm : c * b < c * a := mul_lt_mul_of_pos_left hgt hc
-    linarith
-
-/-- Strict monotonicity of the square map on positive ring elements. -/
-private lemma lt_of_sq_lt_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (h : a ^ 2 < b ^ 2) : a < b := by
-  have hsum : 0 < b + a := by linarith
-  have hfac : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  have hprod : 0 < (b - a) * (b + a) := by linarith
-  rcases lt_trichotomy a b with hlt | heq | hgt
-  · exact hlt
-  · subst heq
-    linarith
-  · have hneg : (b - a) * (b + a) < 0 := mul_neg_of_neg_of_pos (by linarith) hsum
     linarith
 
 /-- Strict positivity of `x ^ 2` for positive `x`. -/
@@ -290,7 +277,7 @@ theorem dglz_higher_loop_parity_and_double_sided_spectral_gap
         rw [hr, hb4_sq]
         norm_num
       exact lt_of_mul_lt_mul_left_pos (by norm_num) hm
-    exact lt_of_sq_lt_pos (by norm_num) (by linarith) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by linarith) hsq
   have hb4_hi : 10000 * b_4 < (108 : R) := by
     have hsq : (10000 * b_4) ^ 2 < (108 : R) ^ 2 := by
       have hm : (10203667200 : R) * (10000 * b_4) ^ 2 < 10203667200 * 108 ^ 2 := by
@@ -299,7 +286,7 @@ theorem dglz_higher_loop_parity_and_double_sided_spectral_gap
         rw [hl, hb4_sq]
         norm_num
       exact lt_of_mul_lt_mul_left_pos (by norm_num) hm
-    exact lt_of_sq_lt_pos (by linarith) (by norm_num) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
   have hb6_lo : (864 : R) < 100000 * b_6 := by
     have hsq : (864 : R) ^ 2 < (100000 * b_6) ^ 2 := by
       have hm : (161993420467200 : R) * 864 ^ 2 < 161993420467200 * (100000 * b_6) ^ 2 := by
@@ -309,7 +296,7 @@ theorem dglz_higher_loop_parity_and_double_sided_spectral_gap
         rw [hr, hb6_sq]
         norm_num
       exact lt_of_mul_lt_mul_left_pos (by norm_num) hm
-    exact lt_of_sq_lt_pos (by norm_num) (by linarith) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by linarith) hsq
   have hb6_hi : 100000 * b_6 < (865 : R) := by
     have hsq : (100000 * b_6) ^ 2 < (865 : R) ^ 2 := by
       have hm : (161993420467200 : R) * (100000 * b_6) ^ 2 < 161993420467200 * 865 ^ 2 := by
@@ -319,7 +306,7 @@ theorem dglz_higher_loop_parity_and_double_sided_spectral_gap
         rw [hl, hb6_sq]
         norm_num
       exact lt_of_mul_lt_mul_left_pos (by norm_num) hm
-    exact lt_of_sq_lt_pos (by linarith) (by norm_num) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
   have hhb2_lo : (99 : R) ^ 2 < (1000 * hb) ^ 2 := sq_lt_sq_of_pos_lt (by norm_num) hhb_lo
   have hhb4_lo : (99 : R) ^ 4 < (1000 * hb) ^ 4 := pow4_lt_pow4_of_pos_lt (by norm_num) hhb_lo
   have hhb4_hi : (1000 * hb) ^ 4 < (100 : R) ^ 4 := pow4_lt_pow4_of_pos_lt (by linarith) hhb_hi

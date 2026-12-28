@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-observation",
     "papers/speculative-open-problems/blocks/def-q-flat-connection"
   ],
+  "leanRef": "qou:QOU.LocalQ.germ_commutator_q_curvature",
   "text": "germ-commutator-q-curvature-proof.md",
   "provenance": "authored"
 }

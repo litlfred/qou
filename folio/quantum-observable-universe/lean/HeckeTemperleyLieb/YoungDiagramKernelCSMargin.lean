@@ -5,8 +5,10 @@ import Mathlib.Tactic.Ring
 /-!
 # QOU.BraidsAndKnots.YoungDiagramKernelCSMargin — the airtight Cauchy–Schwarz core of the M₁>0 route
 
-The first odd hook-power moment `M₁ = Cov_Planch(Σ_□ h, Σ_□ c²)` is the sole open input of the Δ_λ
-super-exponential growth bound (`YoungDiagramKernel.lean`, bean `qou-k5r5`). The **Cauchy–Schwarz
+The first odd hook-power moment `M₁ = Cov_Planch(Σ_□ h, Σ_□ c²)` is an input of the Δ_λ
+super-exponential growth bound (`YoungDiagramKernel.lean`, bean `qou-k5r5`). Its positivity for every
+`n ≥ 3` is proved, by an exact formula and without this margin, in
+`BraidKnotOctonion/FirstOddMomentPositive.lean`; this file records the independent route. The **Cauchy–Schwarz
 reduction** (PR #5896, `docs/audits/2026-08-28-covariance-kernel-M1-cauchy-schwarz-margin-reduction.md`)
 splits `M₁ = P − N` with
 

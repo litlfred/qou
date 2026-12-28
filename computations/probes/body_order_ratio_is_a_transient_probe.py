@@ -71,6 +71,13 @@ probe removes the one quantity that looked like an exception.
 mpmath at 50 dps from the vendored AME table; no float64 arithmetic.  `float()`
 appears only in f-strings and in ratio reporting.
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from math import comb
 from pathlib import Path

@@ -72,6 +72,14 @@ def vertex_is_exceptional_divisor (D : DivisorSupport) (Φ : VertexAction D) : P
   -- trivial on A₀: the base-algebra projection is unchanged by the action
   (∀ v : D.V, D.toBase (Φ.act v) = D.toBase v)
 
+/-- **Carrier of `conj:vertex-is-exceptional-divisor`** (§3b-cond item 1).
+
+    The conjecture, as a hypothesis a downstream result can bind: the vertex
+    action `Φ` is supported on the divisor `𝒮_p` and trivial on `A₀`. It has no
+    instance; it is an open input, not a proved fact. -/
+class VertexIsExceptionalDivisor (D : DivisorSupport) (Φ : VertexAction D) : Prop where
+  holds : vertex_is_exceptional_divisor D Φ
+
 /-- **Skein resolution confined to the Reeb bundle.**
 
     Every Skein resolution `L₊ - L₋ = (q - q⁻¹) L₀` is evaluated within

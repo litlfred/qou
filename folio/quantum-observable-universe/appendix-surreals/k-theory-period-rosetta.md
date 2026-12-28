@@ -3,7 +3,7 @@ The graded-Mikusiński depth filtration ([GS-depth $\leftrightarrow$ Goncharov p
 | Depth $n$ | Status | Reason |
 |---|---|---|
 | 1 | **theorem** | $K_1(F) = F^\times$; Dirichlet regulator + Baker–Wüstholz on $\log$-linear independence |
-| 2 | **theorem (essentially)** | Bloch–Suslin (Suslin 1986, Goncharov 1995): $D$ realises $K_3^{\mathrm{ind}}$ regulator; injectivity after rationalisation. Small open details about generation. |
+| 2 | **theorem** | [$D$ is the regulator on $K_3^{\mathrm{ind}}$ up to a nonzero factor](#thm:borel-regulator-bloch-wigner); injective after rationalisation, and an isomorphism onto $\mathbb{R}^{r_2}$ after tensoring with $\mathbb{R}$ |
 | 3 | **mostly conjectural** | $K_5^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ has known Borel-rank; whether Goncharov regulator generates $\mathcal{P}_3 / \mathcal{P}_2$ is Beilinson's conjecture |
 | $\geq 4$ | **fully conjectural** | Beilinson's conjectures on motivic cohomology |
 
@@ -34,10 +34,10 @@ For a Bring-embeddable knot $K$ with shape parameter $z_K$, the field of definit
 | $\mathrm{Cl}_3(2\pi/5)$, $S_3(2\pi/5)$ | $K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q}$ | open ([Geometric realisation of $\mathrm{Cl}_3(2\pi/5)$ as a Bring-natural depth-3 invariant](#rem:cl3-zeta5-geometric-realization)) |
 | $\zeta(3)$ | $K_5^{\mathrm{ind}}(\mathbb{Q}) \otimes \mathbb{Q}$ | Borel regulator on $\mathbb{Q}$ |
 
-K-theory is introduced to provide the standard period-theoretic language. The two languages (Goncharov-Hopf-algebra vs Beilinson-K-theory) are fully equivalent modulo Beilinson's conjectures. The Hopf-algebra language is cleaner for structural relations between grouplikes. The K-theory language is cleaner for citing external results.
+The two languages (Goncharov-Hopf-algebra vs Beilinson-K-theory) are fully equivalent modulo Beilinson's conjectures. The Hopf-algebra language is cleaner for structural relations between grouplikes. The K-theory language is cleaner for citing external results.
 
 What the correspondence requires, in K-theoretic language:
 1. **Inclusion target**: $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$. Identify $G^{(n)}$ with a subspace of $K_{2n-1}^{\mathrm{ind}}(\mathbb{Q}(z_K)) \otimes \mathbb{Q}$ so that $\tau_{\mathrm{arch}}$ is the Beilinson regulator. The content is this identification.
 2. **Sharpness target**: The image generates $\mathcal{P}_n / \mathcal{P}_{n-1}$. Borel's theorem (1977) proves $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ has known explicit rank for $n \geq 2$. Beilinson's conjecture asserts this image generates $\mathcal{P}_n / \mathcal{P}_{n-1}$.
 
-The K-theoretic language partially reduces the correspondence's discharge. Borel pins down dimensions; Beilinson remains the open piece.
+In K-theoretic language the correspondence is partly reduced: Borel fixes the dimensions, and Beilinson's conjecture is the open piece.

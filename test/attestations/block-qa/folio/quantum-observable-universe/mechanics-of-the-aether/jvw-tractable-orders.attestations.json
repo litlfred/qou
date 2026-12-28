@@ -22,6 +22,38 @@
         "reviewed_at": "2026-12-09T23:26:54.892Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.Information.JonesTractable.jvw_tractable_orders (QOU/InformationTheory/JonesTractableOrders.lean:112, sorry-free in CyclotomicField 12 Q): primitive root orders 1, 2, 4, 4, 3, 3 of {1, -1, i, -i, omega, omega^-1}, absence of primitive 6th roots among them, and 4 does not divide 6; repaired sentence-initial symbol and completed t = q^{+-2} step in jvw-tractable-orders-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "b243b574e687",
+          "ts": "e27b3cf33b9d",
+          "lean": "5d2ed8c624ec",
+          "lean_statement": "30747bec57b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "448fdd71794b0347665329f8e21aee158d9b2805",
+        "evidence": "The theorem named in lean.ref states each item of the page (eight points, both order sets); the narrative proof and the Lean proof use the same steps: order divides 4 or 6, and the order of a square root."
+      },
+      {
+        "field_hash": {
+          "md": "31dd992fea61",
+          "ts": "e27b3cf33b9d",
+          "lean": "5d2ed8c624ec",
+          "lean_statement": "30747bec57b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "f625d79a4e49616c693c7630d365744ffa6b032e",
+        "evidence": "The theorem named in lean.ref states each item of the page that the page proves; the hardness statements are citations."
       }
     ]
   }

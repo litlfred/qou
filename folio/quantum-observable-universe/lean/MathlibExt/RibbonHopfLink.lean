@@ -25,7 +25,7 @@ the monodromy (double braiding), `sR X Y = trR (β_{X,Y} ≫ β_{Y,X})`. This fi
 This is the step that computes Hopf-link invariants from twists and fusion rules (bean `hkmt`).
 
 -- Ref: [turaev1994] Turaev, Quantum Invariants of Knots and 3-Manifolds, de Gruyter 1994, Ch. I §1
--- Ref: [bakalov-kirillov2001] Bakalov–Kirillov, Lectures on Tensor Categories and Modular
+-- Ref: [bakalovkirillov2001] Bakalov–Kirillov, Lectures on Tensor Categories and Modular
 --   Functors, AMS 2001, Thm. 3.1.19
 -/
 

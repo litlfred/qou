@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.HeckeSymmetricAlgebra
 import BraidKnotOctonion.MolienSymmetrisingTrace
+import HeckeTemperleyLieb.SchurElementQFactorialProduct
 
 /-!
 # QOU.SchurWeyl.HeckeSchurElements — `τ = Σ_λ χ_λ / c_λ`
@@ -81,6 +82,17 @@ theorem molienWeight_ne_zero (Q : F) (hQ0 : Q ≠ 0) (hgen : ∀ k : ℤ, k ≠ 
 theorem schurElt_ne_zero (Q : F) (hQ0 : Q ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1)
     (μ : YoungDiagram) : schurElt Q μ ≠ 0 :=
   inv_ne_zero (molienWeight_ne_zero Q hQ0 hgen μ)
+
+/-- For `Q ≠ 0, 1` the Schur element is the division-free `Q^{-n(μ)} ∏_x [h(x)]_Q`, which makes sense
+over every commutative ring. -/
+theorem schurElt_eq_schurLaurent (Q : Fˣ) (hQ : (Q : F) ≠ 1) (μ : YoungDiagram) :
+    schurElt (Q : F) μ = QOU.Hecke.SchurElementQFactorialProduct.schurLaurent Q μ := by
+  rw [schurElt_eq, QOU.Hecke.SchurElementQFactorialProduct.schurLaurent,
+    QOU.Hecke.SchurElementQFactorialProduct.schurHookProd, div_eq_inv_mul, Units.val_inv_eq_inv_val,
+    inv_pow]
+  refine congrArg _ (Finset.prod_congr rfl fun x _ => ?_)
+  rw [div_eq_iff (sub_ne_zero.mpr hQ.symm)]
+  exact (geom_sum_mul_neg _ _).symm
 
 end Generic
 

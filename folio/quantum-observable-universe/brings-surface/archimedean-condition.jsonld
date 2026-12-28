@@ -14,7 +14,8 @@
   "kind": "definition",
   "title": "Descartes condition",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-qu-to-qou"
+    "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
+    "papers/quantum-observable-universe/blocks/thm-riemann-surface-euler-characteristic"
   ],
   "tags": [
     "archimedean-universe",

@@ -21,8 +21,7 @@
     "papers/quantum-observable-universe/blocks/lem-topological-mass-cat-transient"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-topological-mass-categorical",
-    "papers/quantum-observable-universe/blocks/prf-topological-mass"
+    "papers/quantum-observable-universe/blocks/prf-topological-mass-categorical"
   ],
   "tags": [
     "mass",

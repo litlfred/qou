@@ -31,7 +31,7 @@
     "hecke-algebra",
     "aether-parameter"
   ],
-  "leanRef": "qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.discrete_abel_kato_boundary_telescoping",
+  "leanRef": "qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.adiabatic_boundary_observational_uncertainty",
   "text": "adiabatic-boundary-observational-uncertainty.md",
   "provenance": "authored"
 }

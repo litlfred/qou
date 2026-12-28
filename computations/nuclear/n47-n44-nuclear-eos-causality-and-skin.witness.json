@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:57:09.320591+00:00",
-  "commitSha": "99f8a23a7e6e3a9ee53880b81be46a2431b5a911",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T12:26:20.863326+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "sympy_exact_all_stage_t2_hvh_causality_skyrme_and_skin_identities",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 149,
+  "durationMs": 11,
   "computation": "n47-n44-nuclear-eos-causality-and-skin",
   "scriptFile": "n47_n44_nuclear_eos_causality_and_skin_probe.py",
   "scriptHash": "49ad4ea54857",
@@ -82,7 +82,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

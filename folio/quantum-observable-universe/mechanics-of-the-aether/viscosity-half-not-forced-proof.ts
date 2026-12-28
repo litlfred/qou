@@ -5,5 +5,5 @@ export default proof({
   of: "prop:viscosity-half-not-forced",
   title: "Proof: Conditions that do not single out the value of the viscosity",
   uses: ["prop:viscosity-half-not-forced"],
-  lean: { ref: "qou:QOU.FluidDynamics.ViscosityRoutes.nu_eq_zero_of_stable_on_unbounded_ladder" },
+  lean: { ref: "qou:QOU.FluidDynamics.ViscosityRoutes.viscosity_half_not_forced" },
 });

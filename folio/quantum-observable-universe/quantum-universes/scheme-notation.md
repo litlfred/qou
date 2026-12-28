@@ -1,7 +1,7 @@
 Every construction in this paper is formulated once over an
-arbitrary commutative ring $R$ and specialises to any base — a
+arbitrary commutative ring $R$ and specialises to any base. A
 reader working over $\mathbb{Z}_p$, $\mathbb{F}_p$, or
-$\mathbb{C}$ reads the same axioms and the same proofs, only the
+$\mathbb{C}$ reads the same axioms and the same proofs; only the
 ground ring changes. To keep that substitution visible, all
 algebraic groups and projective spaces are written with their
 base ring $R$ explicit:
@@ -16,5 +16,5 @@ base ring $R$ explicit:
 When the base ring is clear from context,
 $\mathrm{SU}_2$ abbreviates $\mathrm{SU}_2(R)$ and $\mathbb{P}^1$
 abbreviates $\mathbb{P}^1(R)$.  The category-theoretic definitions of
-this chapter and the next — the :refterm[quantum universe]{#quantum-universe} and the quantum
-observable universe — are stated at this level of generality.
+this chapter and the next, the :refterm[quantum universe]{#quantum-universe} and the quantum
+observable universe, are stated at this level of generality.

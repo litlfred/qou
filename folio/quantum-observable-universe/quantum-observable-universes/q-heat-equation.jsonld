@@ -28,6 +28,5 @@
   ],
   "leanRef": "qou:QOU.QHeatEquation",
   "text": "q-heat-equation.md",
-  "leanSource": "q-heat-equation.lean",
   "provenance": "authored"
 }

@@ -71,3 +71,37 @@ Probe `computations/probes/eightfold_e1_e2_e6/e6_twist_mirror_e1_diquark_probe.p
 `Λ²V ≅ V*` (the antisymmetric two-quark channel is the antiquark) forces `N = 3`: an isomorphism equates quantum dimensions, `[N][N-1]/[2] = [N]` gives `[N-1] = [2]`, and `[n]_q` is strictly increasing in `n` for `q > 1` (`[n+1] = q[n] + q^(-n) > [n]`). Conversely at `N = 3` the isomorphism holds up to the determinant twist (`Λ^(N-1)V ≅ V* ⊗ det` in Rep `U_q(gl_N)`; Kazhdan-Wenzl, not held in `library/`, cited by name only). This replaces "why N = 3" with "why is the diquark channel the antiquark", which the braid side might reach through the crossing-reversal antiparticle and the `-q^{-1}` Fermi channel of the bond word (`BondWordFermiChannel`). It is a restatement, not a derivation; the minimal-`N` reading ("smallest `N` whose fundamental is not self-dual", with PR 12550's self-duality forcing `N = 2` for the weak doublet) would be a selection rule and is not adopted. No Lean was written for this round; the one inequality used is elementary and the probe checks it exactly.
 
 Next steps (judgement): (1) test on the braid side whether the 2-strand `-q^{-1}` channel of a quark strand matches the mirrored single strand under the corpus trace (a falsifiable `Λ²V ≅ V*` check), preregistered first; (2) formalise P-E1b in Lean over an ordered field; (3) E8 and E9 from the census, not started.
+
+## Round 3 (2026-12-27): braid-side test of Λ²V ≅ V*, preregistration (committed before the probe exists)
+
+Context: P-E1b is now Lean (`QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree`, PR #20654): equal quantum dimensions of `Λ²V` and `V*` force `N = 3`. Equal dimensions are necessary, not sufficient. This round tests the isomorphism itself on the braid side, through invariants a dimension count cannot see.
+
+Set-up (exact, `Fraction`, no measured input). Jimbo's `Ř` on `C^N ⊗ C^N` with eigenvalues `q, −q⁻¹` (the corpus Hecke normalisation, `σ` = positive crossing). `p₋ = (Ř − q)/(−q⁻¹ − q)` projects onto the `−q⁻¹` (diquark) channel `W = Λ²V`. The cable of `σ₁` with colour `W` on both strands is `σ₂σ₁σ₃σ₂` on four strands. Quantum trace `qtr` with the diagonal weight `K` that makes `qtr₂(Ř)/[N]` the curl (the probe asserts that `K` is the Markov one by checking `J_V(unknot) = 1` from both `σ₁` and `σ₁⁻¹`). Unframed coloured invariant of the closure of `σ₁ⁿ`:
+
+    J_W(T(2,n)) = θ_W^{−n} · qtr(Ř_{WW}ⁿ (p₋⊗p₋)) / dim_q W,   θ_W = qtr(Ř_{WW}(p₋⊗p₋)) / dim_q W,
+
+and the same with `V` on two strands. If `Λ²V ≅ V*` as braided objects up to an invertible scalar twist (`Λ^{N−1}V ≅ V* ⊗ det`, and `det` only shifts framing), then `J_{Λ²V}(K) = J_{V*}(K) = J_V(K reversed) = J_V(K)`, the last because torus knots are invertible.
+
+Predictions, at `q = 11/10` and `q = 7/5`, knots `T(2,3)` and `T(2,5)`:
+
+- P-E1c (consistency): `J_V(unknot) = 1` from `σ₁` and from `σ₁⁻¹` for `N = 2, 3, 4`; `J_{Λ²V}(unknot) = 1` likewise.
+- P-E1d (the test): `J_{Λ²V}(T(2,n)) = J_V(T(2,n))` holds at `N = 3` and fails at `N = 2` (where `Λ²V` is one-dimensional and `J = 1`) and at `N = 4`.
+- P-E1e (orientation, not crossing reversal): at `N = 3`, `J_{Λ²V}(T(2,3))(q) ≠ J_V(T(2,3))(q⁻¹)`. So the antiquark colouring is the orientation reversal of the quark colouring and not its mirror. If this held with equality the "antiparticle = crossing reversal" marker would be enough on its own; the prediction is that it is not, and the dual weights of the 2026-12-07 ruling are needed.
+
+What a pass shows (scope stated in advance): the diquark channel of the braid R-matrix behaves as the antiquark exactly at `N = 3` on these invariants. It does not derive `N = 3`: the test takes `N` as input. A failure of P-E1d at `N = 3` would be a scope-(a) negative for this reading of E1.
+
+## Round 3 results (exact, run 2026-12-27 after the preregistration commit 5713aba0aa5)
+
+Probe `computations/probes/eightfold_e1_e2_e6/e1_diquark_antiquark_braid_probe.py`, output beside it. All three predictions held. The Markov weight was selected by the curl test, not assumed: `K = diag(q^{N−1−2i})`.
+
+| prediction | result |
+|---|---|
+| P-E1c | `J_V(unknot) = J_{Λ²V}(unknot) = 1` from `σ₁` and `σ₁⁻¹`, all `N`, both `q` |
+| P-E1d | `J_{Λ²V} = J_V` on `T(2,3)` and `T(2,5)` at `N = 3` (e.g. `q = 11/10`, trefoil: both `2607688810000/3138428376721`); at `N = 2` `J_{Λ²V} = 1 ≠ J_V`; at `N = 4` they differ |
+| P-E1e | at `N = 3`, `J_{Λ²V}(T(2,3))(q) ≠ J_V(T(2,3))(q⁻¹)` (`q = 7/5`: `4296750625/13841287201` against `−9300395951/244140625`) |
+
+### What this means (scope)
+
+- On these invariants the diquark channel of the corpus R-matrix behaves as the antiquark at `N = 3` and only there among `N = 2, 3, 4`. So the restatement of E1 ("why is `Λ²V` the antiquark") is consistent on the braid side, not only in dimension count.
+- The antiquark colouring is the **orientation reversal** of the quark colouring, not its mirror (P-E1e). Crossing reversal alone does not produce the antiquark; the dual weights of the 2026-12-07 antiparticle ruling are needed. This agrees with that ruling and adds a computed check of it.
+- E1 is **not** closed. The test takes `N` as input; it confirms that `N = 3` is where `Λ²V ≅ V*` holds, but does not derive from the braid axioms why the diquark channel must be the antiquark. Two knots and two values of `q` are evidence, not a proof of the isomorphism; the isomorphism itself at `N = 3` is the classical `Λ²V ≅ V* ⊗ det` (cited by name in Round 2).
