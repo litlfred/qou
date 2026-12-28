@@ -41,3 +41,9 @@ One place for the open q-ILP work on particle interactions. Before this bean, th
 
 ## Done when
 Every open box above is either proved, refuted with its scope, or put to the owner as a decision.
+
+## 2026-12-28 lightning-walk results (PR 21166, fb3502c84f)
+- Local descent on the reading-3 q-ILP is NOT exact: 716/780 midpoint-convexity violations, 14 false local minima (probe qilp_lnat_convexity). Feasible set = {3,6}^3 x M.
+- Elimination IS exact, proved: min_sigma (Bellman, min-plus), min_product, partitionFn_sigma (WickStepPressure.lean). Solver need = interface-table DP, not local search.
+- Boundary from two braid words: values vs currents are different problems unless a Dirichlet-to-Neumann map is chosen (owner choice, open).
+- Open: walk end point = tetrahedral folding (class WalkFoldingAgreement, no instance). Still open: where pressure enters the cost (owner choice).
