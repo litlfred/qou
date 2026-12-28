@@ -122,6 +122,8 @@ export default chapter({
         "delta-lambda-dt-index-unification",
         "delta-lambda-dt-index-unification-proof",
         "a-function-degree-blindness",
+        "fake-degree-euler-not-concentrated",
+        "fake-degree-euler-not-concentrated-proof",
       ],
     }),
     section({
@@ -237,7 +239,11 @@ export default chapter({
         "knot-cyclotomic-expansion",
         "knot-cyclotomic-expansion-proof",
         "coloured-jones-borromean-rings",
+        "ladder-recursion-from-q-difference",
+        "ladder-recursion-from-q-difference-proof",
         "q-beta-c-k-recursion-from-habiro-q-difference",
+        "ladder-kernel-constraints",
+        "ladder-kernel-constraints-proof",
       ],
     }),
     section({

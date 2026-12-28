@@ -11,7 +11,7 @@ manifold `SU(3)/U(1)²`, each with its invariant strict nearly Kähler structure
 
 `butruilleThm1_iff`: for these models, Theorem 1 is equivalent to its classification clause. The
 uniqueness of the invariant structure is proved for each of the four models. The classification
-clause itself is not proved here.
+clause is proved in `ButruilleClassification`.
 
 ## References
 

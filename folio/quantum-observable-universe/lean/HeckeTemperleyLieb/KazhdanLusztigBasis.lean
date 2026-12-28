@@ -24,22 +24,11 @@ anything.
 
 ## What this is, and deliberately is not
 
-It is a **specification**, not a construction. `KLBasis` records the defining
-properties; nothing here builds one, and nothing here asserts one exists.
-
-That is the honest shape and not a shortcut. Existence of the KL basis is the
-Kazhdan–Lusztig theorem, and proving it needs the Iwahori–Hecke algebra of a
-Coxeter system, its `T`-basis, the bar involution `q ↦ q⁻¹`,
-`T_w ↦ (T_{w⁻¹})⁻¹`, and the degree-bounded unitriangularity that pins the
-`P_{v,w}`. **Mathlib has none of it** — checked against this tree's olean set on
-2026-08-25: `Mathlib.GroupTheory.Coxeter.{Basic, Inversion, Length, Matrix}`
-exist, and there is no Hecke algebra and no Kazhdan–Lusztig anything. Writing a
-construction here would mean inventing that machinery, and inventing it in order
-to discharge a conjecture stated in terms of it is the same move the bean was
-opened to undo.
-
-So: state the specification, prove what follows from it, and let the conjecture
-say it is conjectural.
+It is a **specification**, not a construction: `KLBasis` records the defining
+properties. The Kazhdan–Lusztig basis of the Hecke algebra of `S_{n+1}` is
+constructed, over `k[q, q⁻¹]` for every commutative ring `k`, in
+`BraidKnotOctonion.KazhdanLusztigBasisSn` (`klBasis`), with its uniqueness
+(`existsUnique_kl`).
 
 ## What the specification buys — the anti-`PUnit` theorem
 
