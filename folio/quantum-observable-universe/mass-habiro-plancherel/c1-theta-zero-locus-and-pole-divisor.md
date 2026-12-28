@@ -31,7 +31,7 @@ Let $t_1,t_2\in\mathbb{C}^{\times}$ be the conjugate roots ($t_2=\overline{t_1}$
    \qquad
    y_{\infty,\pm}(z) \;=\; \frac{H_{\pm T}(z^{-1})}{\theta_p(\pm z/T)}
    $$
-   are meromorphic on $0<\lVert z\rVert<1$ and $\mathbb{C}^{*}$, respectively, and solve $Ly=0$ on $0<\lVert z\rVert<p^{-2}$ and $\mathbb{C}^{*}$ off the denominator zero orbits. Their $2\times 2$ fundamental Casoratian matrices $Y_0(z)$ and $Y_\infty(z)$ have non-identically-vanishing determinants, and the connection matrix $P(z)=Y_0(z)^{-1}Y_\infty(z)$ is meromorphic and $p$-elliptic, $P(pz)=P(z)$.
+   are meromorphic on $0<\lVert z\rVert<1$ and $\mathbb{C}^{*}$, respectively, and solve $Ly=0$ on $0<\lVert z\rVert<p^{-2}$ and $\mathbb{C}^{*}$ off the denominator zero orbits. Their $2\times 2$ fundamental Casoratian matrices $Y_0(z)$ and $Y_\infty(z)$ have non-identically-vanishing determinants, and the connection matrix $P(z)=Y_0(z)^{-1}Y_\infty(z)$ is meromorphic on $0<\lVert z\rVert<p^{-1}$ and $p$-elliptic: $P(pz)=P(z)$ for $0<\lVert z\rVert<p^{-2}$.
 5. **Complete pole divisor and theta factorisation of $P$.** Every pole of the first column of $P$ on $0<\lVert z\rVert<p^{-1}$ (and hence by $p$-ellipticity on $\mathbb{C}^{*}$) lies in $(-p^{\mathbb{Z}})\cup(-T\cdot p^{\mathbb{Z}})$, and every pole of the second column lies in $(-p^{\mathbb{Z}})\cup(+T\cdot p^{\mathbb{Z}})$; the common locus $-p^{\mathbb{Z}}$ arises from the shared numerator $\theta_p(z)$ of the $0$-side characters. More precisely, there exist nonzero constants $c_{0,0},c_{1,0}\in\mathbb{C}^{\times}$ such that
    $$
    P(z) \;=\;
@@ -43,7 +43,7 @@ Let $t_1,t_2\in\mathbb{C}^{\times}$ be the conjugate roots ($t_2=\overline{t_1}$
    \end{pmatrix}.
    $$
    The right-hand side is meromorphic on $\mathbb{C}^{*}$ and invariant under $z \mapsto pz$, so it continues $P$ to $\mathbb{C}^{*}$. Every point of the two orbits is a pole of the corresponding column.
-6. **Closed-form connection cross-ratio of elliptic order $2$.** Setting $\alpha=t_2/T$ (so $\lvert\alpha\rvert=q^{3/4}$ and $\overline{\alpha}=t_1/T$), the basis-invariant cross-ratio $\chi(z)=(P_{0,0}P_{1,1})/(P_{0,1}P_{1,0})$ satisfies
+6. **Closed-form connection cross-ratio of elliptic order $2$.** Setting $\alpha=t_2/T$ (so $\lvert\alpha\rvert=q^{3/4}$ and $\overline{\alpha}=t_1/T$), the cross-ratio $\chi(z)=(P_{0,0}P_{1,1})/(P_{0,1}P_{1,0})$ satisfies
    $$
    \chi(z) \;=\; \frac{\theta_p(z/\alpha)\,\theta_p(-z/\overline{\alpha})}{\theta_p(-z/\alpha)\,\theta_p(z/\overline{\alpha})},
    $$
