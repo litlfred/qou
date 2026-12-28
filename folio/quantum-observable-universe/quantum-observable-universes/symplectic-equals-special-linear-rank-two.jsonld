@@ -25,7 +25,7 @@
     "lie-algebras",
     "symplectic"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.inSp2_iff_inSl2",
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.symplectic_eq_special_linear",
   "text": "symplectic-equals-special-linear-rank-two.md",
   "provenance": "authored"
 }

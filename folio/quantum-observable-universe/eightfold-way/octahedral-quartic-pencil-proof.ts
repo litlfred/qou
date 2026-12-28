@@ -5,5 +5,5 @@ export default proof({
   of: "prop:octahedral-quartic-pencil",
   title: "Proof for the quartics with the symmetry of the cube",
   uses: ["prop:octahedral-quartic-pencil"],
-  lean: { ref: "qou:QOU.EightfoldWay.OctahedralQuartics.no_stable_pair" },
+  lean: { ref: "qou:QOU.EightfoldWay.OctahedralQuartics.octahedral_quartic_pencil" },
 });

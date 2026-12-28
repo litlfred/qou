@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "da8c88c547c7eee1a0b0f638af445147d285760c",
         "evidence": "Read after the change: quartic_two and quartic_neg_two give the two factorisations, singular_neg_one the point (1:1:1); the rest is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "a22d65642c1b",
+          "ts": "08b97700f973",
+          "lean": "7f99d6d2bd7c",
+          "lean_statement": "d7575ffb1792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "afa7e86563f441743e9c2c48bd57a48b975267b7",
+        "evidence": "Every item of the statement compared with the conjuncts of the single Lean theorem now named by lean.ref (bean qou-tnpg); compiled, axioms propext, Classical.choice, Quot.sound only."
       }
     ]
   }

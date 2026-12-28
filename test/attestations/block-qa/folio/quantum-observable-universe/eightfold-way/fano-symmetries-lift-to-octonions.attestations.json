@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "da8c88c547c7eee1a0b0f638af445147d285760c",
         "evidence": "Read after the second reader's advice: the count of automorphisms now needs 2 != 0, as sg_inj does; the last paragraph is a consequence of no_section and of the simplicity of PSL(2,7), stated as such; the rest is unchanged and matches the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "53aec51ad789",
+          "ts": "20d76947d05c",
+          "lean": "09f69994238a",
+          "lean_statement": "09d0c30fd77d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "afa7e86563f441743e9c2c48bd57a48b975267b7",
+        "evidence": "Every item of the statement compared with the conjuncts of the single Lean theorem now named by lean.ref (bean qou-tnpg); compiled, axioms propext, Classical.choice, Quot.sound only."
       }
     ]
   }
