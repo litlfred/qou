@@ -27,7 +27,7 @@
     "electron",
     "trace"
   ],
-  "leanRef": "qou:QOU.ElectronReading.electron_reading_statement",
+  "leanRef": "qou:MathlibExt.MarkovTraceReading.electron_reading_statement",
   "text": "electron-photon-reading.md",
   "provenance": "authored"
 }

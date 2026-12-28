@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/cff710590025ffa970e43f00d93c7ac9f1749cdf",
-  "sourceCommitSha": "cff710590025ffa970e43f00d93c7ac9f1749cdf",
-  "sourceTree": "da1e957371f656f7a71f818ccbc8474d33a16d9a",
-  "sourceCommitAt": "2026-12-28T18:03:41Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/0b37000c197b466557c39ecb792ce6edcb2e9a2f",
+  "sourceCommitSha": "0b37000c197b466557c39ecb792ce6edcb2e9a2f",
+  "sourceTree": "34e43e7a19eb3191f840eae16d2b10294e6113ac",
+  "sourceCommitAt": "2026-12-28T18:21:37Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5266,
+    "QaAttestation": 5267,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -46209,6 +46209,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/photon-observation/joined-photon-representative",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/photon-observation/joined-photon-representative",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/photon-observation/joined-photon-representative (folio/quantum-observable-universe/photon-observation/joined-photon-representative), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/photon-observation/joined-photon-representative.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/photon-observation/photon-observation-four-terms",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/photon-observation/photon-observation-four-terms",
@@ -54402,7 +54411,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 58352,
+      "fileCount": 58353,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54633,7 +54642,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5266,
+      "fileCount": 5267,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54807,7 +54816,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 31101,
+      "fileCount": 31102,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -70665,8 +70674,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-dhqf0z",
-    "sha": "cff710590025ffa970e43f00d93c7ac9f1749cdf",
+    "sha": "0b37000c197b466557c39ecb792ce6edcb2e9a2f",
     "pr": "claude/project-thread-dhqf0z",
-    "run": "52354021988"
+    "run": "52357113760"
   }
 }

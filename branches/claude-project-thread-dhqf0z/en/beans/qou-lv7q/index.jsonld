@@ -8,9 +8,10 @@
   "dcterms:identifier": "qou-lv7q",
   "dcterms:title": "State the universe with a given loop value for models with an invariant Haar integral in Lean",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-28T17:50:00Z",
-  "dcterms:modified": "2026-12-28T17:50:00Z",
+  "dcterms:modified": "2026-12-28T19:22:24Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lv7q--loop-value-universe-with-invariant-integral.md"
   },
-  "dcterms:description": "Found by qou-d8mv. thm:universe-with-given-loop-value speaks of models in the sense of def:quantum-observable-universe, whose Hopf-Haar object has an invariant integral (Lean: `QOU.Core.FunctorialModels.QOUModel`). Its Lean theorem `universe_with_given_loop_value_items` is about the older structure `QOU.QuantumObservableUniverse` with a Frobenius form, and `rational_example` starts from the M_2(Q) model. Prove the theorem for `QOUModel`, with the example started from `GroupAlgebraObservableUniverse.exists_qouModel` over Q. The argument for the transfer of the integral is Step 6 of the proof page. Changing the lean.ref is a math PR and needs an owner card."
+  "dcterms:description": "Found by qou-d8mv. thm:universe-with-given-loop-value speaks of models in the sense of def:quantum-observable-universe, whose Hopf-Haar object has an invariant integral (Lean: `QOU.Core.FunctorialModels.QOUModel`). Its Lean theorem `universe_with_given_loop_value_items` is about the older structure `QOU.QuantumObservableUniverse` with a Frobenius form, and `rational_example` starts from the M_2(Q) model. Prove the theorem for `QOUModel`, with the example started from `GroupAlgebraObservableUniverse.exists_qouModel` over Q. The argument for the transfer of the integral is Step 6 of the proof page. Changing the lean.ref is a math PR and needs an owner card.\n\n\n\n## 2026-12-28 19:22Z claimed\nClaimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD)."
 }
