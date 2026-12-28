@@ -189,7 +189,7 @@ include hσ in
 theorem fix_of_pow {i : ℕ} (hi : 0 < i) (hip : i < p) {μ : curvePoints k E}
     (h : σ ^ i • μ = μ) : σ • μ = μ := by
   have hc : Nat.Coprime i p := (Nat.coprime_of_lt_prime (by omega) hip hp.out).symm
-  obtain ⟨b, hb⟩ := Nat.exists_mul_emod_eq_one_of_coprime hc hp.out.one_lt
+  obtain ⟨b, -, hb⟩ := Nat.exists_mul_mod_eq_one_of_coprime hc hp.out.one_lt
   have h1 : (σ ^ i) ^ b = σ := by
     rw [← pow_mul, ← pow_mod_orderOf, hσ, hb, pow_one]
   have h2 := (stabilizer (E ≃ₐ[k] E) μ).pow_mem h b

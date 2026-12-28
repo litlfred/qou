@@ -176,8 +176,10 @@ theorem exists_aut (hg : genus k E = 3) (h : IsQuartic k t x y) {x' y' : E}
     obtain ⟨-, -, -, -, -, h4⟩ := canonical hg' (isQuartic_rebase h)
     refine (eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) (quarticPoly_monic _ _)
       (minpoly.dvd _ _ hq) ?_).symm
-    rw [quarticPoly_natDegree, ← h4, ← IntermediateField.adjoin.finrank hint, htop,
-      IntermediateField.finrank_top']
+    rw [quarticPoly_natDegree, ← h4]
+    exact (((congrArg (fun S : IntermediateField (RatFunc k) (Rebase k E x) =>
+      Module.finrank (RatFunc k) S) htop).trans IntermediateField.finrank_top').symm.trans
+        (IntermediateField.adjoin.finrank hint)).le
   haveI : Fact (Transcendental k x) := ⟨h.trans⟩
   haveI : Fact (Transcendental k x') := ⟨h'.trans⟩
   obtain ⟨pb, hpb, hm⟩ := key h
