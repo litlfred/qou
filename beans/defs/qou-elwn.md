@@ -18,4 +18,27 @@ Pages whose Lean reference named one part only: nuclear-interactions/vertex-word
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (read 2026-12-28 at 33b67a2e93, three clauses open); owner card; merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at 33b67a2e93: the 29 pages (statement, proof, note of today) against the theorem that each page names. The texts and
+Lean files at e10551b7a2 (PR 21327) differ from these only by the corrections of qou-elwm.
+All 29 theorems compile here, and each uses only `propext`, `Classical.choice`, `Quot.sound`.
+
+26 pages are signed as they stand. Three need a small change:
+
+1. `q-beta-eigenphase-hecke-obstruction`, proof of item 1. With `alpha = (z - 1) h / 2`, the bounds `z - 1 >= q - 2` and
+   `h >= 1` give `alpha >= (q - 2)/2`, not `alpha >= q - 2`. Write `(q - 2)/2`. The conclusion (unbounded) stays.
+2. `order-of-magnitude-screen`, item 6. The counterexample `t = 1`, `x = -19/2` needs a half, and Lean states it over the
+   rationals only, while the page is about any linearly ordered commutative ring and the proof says that no item needs a
+   division. With `t = 2`, `lambda = 10`, `x = -19` it holds in every such ring: `|x| = 19 <= 20`, `2 <= 190`, and
+   `|x - t| = 21 > 20`. Change the item, its proof and the last clause of the Lean theorem.
+3. `color-pair-s5-factorization`, item 3. The page says "a finite group", Lean asks for a commutative one. The written
+   proof does not use commutativity. The general statement compiles; use it in the Lean theorem.
+
+Lean proofs for 2 and 3 (`screen_counterexample`, `divisible_to_finite`, standard axioms) are in the project file
+`second-readings/screen-counterexample-and-divisible.lean`.
+
+Optional: item 1 of the q-beta page, "then this is impossible: no such pair exists", can be one phrase; item 6 of the
+Dirac page defines `T_q` twice; in part 5 of the octet proof the targets `p, h, k` are 16 times the masses.

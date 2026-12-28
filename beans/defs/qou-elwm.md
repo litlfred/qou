@@ -18,7 +18,7 @@ Pages: mass-archimedean-realisation/y-lambda-cyclotomic-factorization; mass-arch
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading; merged (owner approved on a card 2026-12-28 16:15Z; PR 21320).
+- [ ] Second reading (signed 2026-12-28 at 13363ebf5b); merged (owner approved on a card 2026-12-28 16:15Z; PR 21320).
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -31,3 +31,11 @@ Read at ecda55b328: the 16 page texts with their proofs, the 16 theorems named b
 5. **tate-curve-cusp, item 3 (wording).** "q is a uniformiser of Δ" is not the usual meaning. The theorem gives "Δ is q times a unit of ℤ[[q]]".
 
 Signed as they stand: mass-categorical-descent, mixed-cable-recoupling-defect, conj-psd-trace-orthogonality (the four polynomials and their signs recomputed), mass-states-classification, markov-block-measure, bond-sum-trace-isospin, bonded-tree-trace, isospin-zero-pairs-exchange-count, lowering-inverse-opposite-weights, separated-support-count, two-row-content-spin-casimir, chiral-holonomy-charge-symmetry with its remark. The cited sources were not opened. Lean for clauses 2 and 3 (squares of the transvections; `Φ₂(X⁴) = Φ₈`; the divisibility): `second-readings/legendre-squares-and-phi8.lean`.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Settled at 13363ebf5b, no open clause. I read the difference from ecda55b328 in the texts and the Lean files. All five
+clauses of my first note are done: the name of the two-row lemma, the Legendre sentence (page, proof and Lean header),
+the y-lambda sentence, the Wigner proof (positions fixed first, letter `d`), and item 3 of the Tate page.
+`YLambdaCyclotomicEveryItem.lean` compiles here with the current lemma name, on the standard axioms only. The other
+Lean change is a comment.
