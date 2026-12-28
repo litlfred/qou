@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jv66",
+  "dcterms:title": "Add a paper audit and a drain-only ratchet for coordinates in definitions and statements",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-28T20:58:00Z",
+  "dcterms:modified": "2026-12-28T21:36:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-x2v3/",
+    "dcterms:identifier": "qou-x2v3",
+    "dcterms:title": "Epic: coordinate-free definitions, charts only for computation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jv66--add-a-paper-audit-and-a-drain-only-ratchet-for-coo.md"
+  },
+  "dcterms:description": "No check covers the pages: `matrix-use-ratchet.py` and `pre-transcription-audit.py` read Lean only, and `vacuum-aether-axiom-audit.py` sorts pages by axioms, not by dependence on a basis.\n\nDesign:\n- read labelled definitions first, statements second, proofs last;\n- flag basis, matrix, determinant, normal form, ordering, ground vertex, chart, coordinate;\n- skip a page declared as a chart, with a written reason;\n- keep a baseline per page that may only shrink; a new page starts at zero;\n- add a selftest with known positives and negatives, since this is a word matcher;\n- warn first, and make it strict in `scripts/lean-qa.py` once the sorting task has reviewed the exceptions.\n\nReuse the reader in `vacuum-aether-axiom-audit.py` if it fits. Never raise a baseline. Follow `skills/local/strangler-guard.md`.\n\nEvidence: `docs/audits/2026-12-28-coordinate-free-networks-analysis.md`.\n\n\n2026-12-28: built as scripts/chart-in-definition-audit.py (selftest, baseline, verdict file), a warning row in scripts/lean-qa.py; PR #21410. Reads definitions only. Left: statements and proofs, and making it strict once the 12 restatements are done."
+}

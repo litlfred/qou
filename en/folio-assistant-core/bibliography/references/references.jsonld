@@ -47548,6 +47548,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/0906.0384"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/vertigan2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The computational complexity of Tutte invariants for planar graphs",
+      "dcterms:creator": [
+        "Vertigan, Dirk"
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "SIAM Journal on Computing",
+      "bibo:volume": "35",
+      "bibo:issue": "3",
+      "bibo:pages": "690-712",
+      "bibo:doi": "10.1137/S0097539704446797"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/vertse1998",
       "@type": [
         "fabio:Work",

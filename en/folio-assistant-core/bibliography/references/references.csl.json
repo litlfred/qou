@@ -78127,6 +78127,29 @@
     "URL": "https://arxiv.org/abs/0906.0384"
   },
   {
+    "id": "vertigan2005",
+    "type": "article-journal",
+    "title": "The computational complexity of Tutte invariants for planar graphs",
+    "author": [
+      {
+        "family": "Vertigan",
+        "given": "Dirk"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "container-title": "SIAM Journal on Computing",
+    "volume": 35,
+    "issue": 3,
+    "page": "690-712",
+    "DOI": "10.1137/S0097539704446797"
+  },
+  {
     "id": "vertse1998",
     "type": "article",
     "title": "Shell corrections for finite depth potentials: Particle continuum effects",

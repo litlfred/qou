@@ -87,19 +87,6 @@
     "text": "For all k ∈Z, 1 ≤m ≤t −1 and 1 ≤n ≤s −1, we have χ(n,m) s,t (k) = χ(s−n,t−m) s,t (k).",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-2304.07001v3/lemma-3-1.png",
-    "page": 13,
-    "width": 1002,
-    "height": 384,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   },
   {
@@ -136,19 +123,6 @@
     "text": "Let s and t be coprime positive integers and D(s, t) be the set given by (1.21). Then the integers in the set S = {±(nt ± ms) : (n, m) ∈D(s, t)} are distinct and thus |S| = 2(s −1)(t −1). 14 S. CREW, V. FANTINI, A. GOSWAMI, R. OSBURN, AND C. WHEELER,",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-2304.07001v3/lemma-3-2.png",
-    "page": 6,
-    "width": 1003,
-    "height": 266,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   },
   {
@@ -368,27 +342,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

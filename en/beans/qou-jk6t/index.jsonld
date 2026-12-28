@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jk6t",
+  "dcterms:title": "Ideal q-tetrahedron: shape, mirror image, six per edge, and the figure-eight complement",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-28T21:50:51Z",
+  "dcterms:modified": "2026-12-28T21:50:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rp3g/",
+    "dcterms:identifier": "qou-rp3g",
+    "dcterms:title": "EPIC [Q-Drain-6]: Archimedean / C1 Stokes Multipliers, theta_K Channel & Hyperbolic Volume Bridges"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jk6t--ideal-q-tetrahedron-shape-mirror-image-six-per-edg.md"
+  },
+  "dcterms:description": "Issue #21428. Owner cards 2026-12-28: 'Prove it, draft PR'; 'Add it to the PR'. Pages in q-geometry: ideal-q-tetrahedron, -shape, -six-cells, -figure-eight, figure-eight-meridian-q. Lean: QOU.Core.QTetrahedronShape, QOU.Core.FigureEightStretchedPair, QOU.Transcendental.HyperbolicVolume.QTetrahedron. Not claimed: that the scaling factor q is the q of the braid algebra. Session https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
+}

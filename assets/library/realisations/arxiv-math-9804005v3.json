@@ -37,19 +37,6 @@
     "text": "Let F be a noetherian connected ﬁltration on A and let ˜A := ReesFA.",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-math-9804005v3/theorem-6-2.png",
-    "page": 31,
-    "width": 805,
-    "height": 312,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
  ],
@@ -771,7 +758,7 @@
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

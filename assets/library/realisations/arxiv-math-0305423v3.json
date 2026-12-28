@@ -37,19 +37,6 @@
     "text": "For n >= 2 and all real x_0, under the Plancherel measure on the partitions of n, the distribution function of (n-1)/sqrt(2) * chi^lambda(12)/dim(lambda) at x_0 differs from the standard normal one by at most 40.1 n^{-1/4}.",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-math-0305423v3/theorem-1-2.png",
-    "page": 3,
-    "width": 805,
-    "height": 358,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
  ],

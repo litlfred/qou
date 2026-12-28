@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/QEhrhartSegment.lean",
-      "line": 118
-     },
-     "package": "qou",
-     "module": "QOU.MassTheory.QEhrhartSegment",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element",
-     "description": {
-      "layer": "L2",
-      "text": "**Kim–Song Prop. 2.2 for the one-element poset.** The order polytope is `[0, 1]`, and the\nformula gives `E(x) = 1 + q x`; this equals Chapoton's segment polynomial for `a = 0, c = 1`.\n\nProved in part. Missing: posets with more than one element."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.OrderPolytopeQEhrhart.kimSong",
      "keyword": "theorem",
      "status": "proved",
@@ -46,6 +27,25 @@
       "text": "**Kim and Song, Proposition 2.2.** If `E([n])` is the weighted count of the lattice points of\nthe `n`-fold order polytope for every `n`, then\n`[m]! E = Σ_π q^(maj π) ∏ᵢ ([i - des π] + q^(i - des π) x)`."
      },
      "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/QEhrhartSegment.lean",
+      "line": 118
+     },
+     "package": "qou",
+     "module": "QOU.MassTheory.QEhrhartSegment",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element",
+     "description": {
+      "layer": "L2",
+      "text": "**Kim–Song Prop. 2.2 for the one-element poset.** The order polytope is `[0, 1]`, and the\nformula gives `E(x) = 1 + q x`; this equals Chapoton's segment polynomial for `a = 0, c = 1`.\n\nProved in part. Missing: posets with more than one element."
+     },
+     "usedBy": []
     }
    ],
    "pages": "4-7",
@@ -54,19 +54,6 @@
     "text": "Let P be a poset on {1, 2, . . . , m}. Suppose that P is naturally",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1704.05621v2/proposition-2-2.png",
-    "page": 3,
-    "width": 805,
-    "height": 324,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
  ],
@@ -136,14 +123,14 @@
     "pages": "4-7",
     "lean": [
      {
-      "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element"
-     },
-     {
       "name": "MathlibExt.OrderPolytopeQEhrhart.kimSong",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.OrderPolytopeQEhrhart/MathlibExt.OrderPolytopeQEhrhart.kimSong"
+     },
+     {
+      "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element"
      }
     ]
    },
@@ -155,14 +142,14 @@
     "pages": "4-7",
     "lean": [
      {
-      "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element"
-     },
-     {
       "name": "MathlibExt.OrderPolytopeQEhrhart.kimSong",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.OrderPolytopeQEhrhart/MathlibExt.OrderPolytopeQEhrhart.kimSong"
+     },
+     {
+      "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element"
      }
     ]
    },

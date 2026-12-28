@@ -181,19 +181,6 @@
     "text": "The dimension of the Lie algebra eD does not exceed the number of positive",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1103.3475v3/lemma-5-1.png",
-    "page": 12,
-    "width": 1033,
-    "height": 325,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   },
   {
@@ -313,44 +300,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Electrical.RNetwork.isResponse_star_iff_triangle",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/StarTriangleResponse.lean",
-      "line": 152
-     },
-     "package": "qou",
-     "module": "MathlibExt.Electrical.StarTriangleResponse",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.StarTriangleResponse/MathlibExt.Electrical.RNetwork.isResponse_star_iff_triangle",
-     "description": {
-      "layer": "L2",
-      "text": "**The star–triangle move keeps the response matrix of the whole network.**"
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.Electrical.RNetwork.isResponse_triangle_iff_star",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/StarTriangleResponse.lean",
-      "line": 165
-     },
-     "package": "qou",
-     "module": "MathlibExt.Electrical.StarTriangleResponse",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.StarTriangleResponse/MathlibExt.Electrical.RNetwork.isResponse_triangle_iff_star",
-     "description": {
-      "layer": "L2",
-      "text": "**Star–triangle move, from the triangle.** Let `A, B, C` and `P = AB + AC + BC` be units with\ninverses `A', B', C', P'`. Switching the triangle for the star with conductances `P/A, P/B, P/C`\ndoes not change the response matrix of the whole network. Together with\n`isResponse_star_iff_triangle` this is the cited statement."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.Electrical.Cited.kennellyYDelta",
      "keyword": "def",
      "status": "stated",
@@ -423,6 +372,44 @@
       "text": "**Lam–Pylyavskyy Prop. 2.2: Y→Δ undoes Δ→Y.**\n\nProved in part. Missing: invariance of the response matrix of the network."
      },
      "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.RNetwork.isResponse_star_iff_triangle",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/StarTriangleResponse.lean",
+      "line": 152
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.StarTriangleResponse",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.StarTriangleResponse/MathlibExt.Electrical.RNetwork.isResponse_star_iff_triangle",
+     "description": {
+      "layer": "L2",
+      "text": "**The star–triangle move keeps the response matrix of the whole network.**"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.RNetwork.isResponse_triangle_iff_star",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/StarTriangleResponse.lean",
+      "line": 165
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.StarTriangleResponse",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.StarTriangleResponse/MathlibExt.Electrical.RNetwork.isResponse_triangle_iff_star",
+     "description": {
+      "layer": "L2",
+      "text": "**Star–triangle move, from the triangle.** Let `A, B, C` and `P = AB + AC + BC` be units with\ninverses `A', B', C', P'`. Switching the triangle for the star with conductances `P/A, P/B, P/C`\ndoes not change the response matrix of the whole network. Together with\n`isResponse_star_iff_triangle` this is the cited statement."
+     },
+     "usedBy": []
     }
    ],
    "name": "Y − ∆ transformation",
@@ -470,19 +457,6 @@
     "text": "The sets E(w) are disjoint and cover the whole (EL2n)≥0. Each of the",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1103.3475v3/proposition-4-2.png",
-    "page": 7,
-    "width": 1033,
-    "height": 320,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   },
   {
@@ -530,25 +504,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Transcendental.Electrical.proposition_5_7_analytic",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical/ElectricalExpTypeB.lean",
-      "line": 25
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.Electrical.ElectricalExpTypeB",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.Electrical.ElectricalExpTypeB/QOU.Transcendental.Electrical.proposition_5_7_analytic",
-     "description": {
-      "layer": "L2",
-      "text": "**Lam–Pylyavskyy, Proposition 5.7** (`τ = 1`) and **Remark 5.1** (any `τ`), for the exponential\nseries. For the generators of type `B₂` on `𝕜²` the hypothesis is `TypeB.gl2_relations`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.Electrical.TypeB.typeB_move",
      "keyword": "theorem",
      "status": "proved",
@@ -562,6 +517,25 @@
      "description": {
       "layer": "L2",
       "text": "**Lam–Pylyavskyy, Proposition 5.7 and Remark 5.1**: the star-triangle move of type `B`, over any\ncommutative ring."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Transcendental.Electrical.proposition_5_7_analytic",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical/ElectricalExpTypeB.lean",
+      "line": 25
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.Electrical.ElectricalExpTypeB",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Electrical.ElectricalExpTypeB/QOU.Transcendental.Electrical.proposition_5_7_analytic",
+     "description": {
+      "layer": "L2",
+      "text": "**Lam–Pylyavskyy, Proposition 5.7** (`τ = 1`) and **Remark 5.1** (any `τ`), for the exponential\nseries. For the generators of type `B₂` on `𝕜²` the hypothesis is `TypeB.gl2_relations`."
      },
      "usedBy": []
     }
@@ -620,19 +594,6 @@
     "text": "There is a one-parameter deformation which connects the relation Theorem",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1103.3475v3/remark-4-1.png",
-    "page": 6,
-    "width": 1033,
-    "height": 526,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   },
   {
@@ -680,19 +641,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Transcendental.Electrical.theorem_4_1_analytic",
+     "name": "MathlibExt.Electrical.Cited.electrical_braid_kks",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical/ElectricalExpReal.lean",
-      "line": 27
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 176
      },
      "package": "qou",
-     "module": "QOU.Transcendental.Electrical.ElectricalExpReal",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.Electrical.ElectricalExpReal/QOU.Transcendental.Electrical.theorem_4_1_analytic",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.electrical_braid_kks",
      "description": {
       "layer": "L2",
-      "text": "**Lam–Pylyavskyy, Theorem 4.1** (`t = 1`) and **Remark 4.1** (`t ≠ 0`) for the exponential\nseries in a normed algebra. The generators are not assumed to be nilpotent."
+      "text": "**Lam–Pylyavskyy Thm 4.1(3), written through the KKS map.** The corpus `electrical_braid`\n(nilpotent realisation `e² = f² = 0`, `efe = e`, `fef = f`) with its parameters read off `kksR`:\n`u_e(a) u_f(b) u_e(c) = u_f(R₃) u_e(R₂) u_f(R₁)`, `R = kksR (a,b,c)`.\n\nProved in part. Missing: relations 1 and 2, and the general group EL_2n."
      },
      "usedBy": []
     },
@@ -718,25 +679,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Electrical.Cited.electrical_braid_kks",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 176
-     },
-     "package": "qou",
-     "module": "MathlibExt.Electrical.CitedStarTriangle",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.electrical_braid_kks",
-     "description": {
-      "layer": "L2",
-      "text": "**Lam–Pylyavskyy Thm 4.1(3), written through the KKS map.** The corpus `electrical_braid`\n(nilpotent realisation `e² = f² = 0`, `efe = e`, `fef = f`) with its parameters read off `kksR`:\n`u_e(a) u_f(b) u_e(c) = u_f(R₃) u_e(R₂) u_f(R₁)`, `R = kksR (a,b,c)`.\n\nProved in part. Missing: relations 1 and 2, and the general group EL_2n."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.Electrical.ExpBraid.symplectic_theorem_4_1",
      "keyword": "theorem",
      "status": "proved",
@@ -750,6 +692,25 @@
      "description": {
       "layer": "L2",
       "text": "**Lam–Pylyavskyy, Theorem 4.1**, for the generators of the symplectic group, over any\ncommutative ring."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Transcendental.Electrical.theorem_4_1_analytic",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical/ElectricalExpReal.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.Electrical.ElectricalExpReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Electrical.ElectricalExpReal/QOU.Transcendental.Electrical.theorem_4_1_analytic",
+     "description": {
+      "layer": "L2",
+      "text": "**Lam–Pylyavskyy, Theorem 4.1** (`t = 1`) and **Remark 4.1** (`t ≠ 0`) for the exponential\nseries in a normed algebra. The generators are not assumed to be nilpotent."
      },
      "usedBy": []
     }
@@ -918,16 +879,6 @@
     "block": "prop-sec-004-02",
     "lean": [
      {
-      "name": "MathlibExt.Electrical.RNetwork.isResponse_star_iff_triangle",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.StarTriangleResponse/MathlibExt.Electrical.RNetwork.isResponse_star_iff_triangle"
-     },
-     {
-      "name": "MathlibExt.Electrical.RNetwork.isResponse_triangle_iff_star",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.StarTriangleResponse/MathlibExt.Electrical.RNetwork.isResponse_triangle_iff_star"
-     },
-     {
       "name": "MathlibExt.Electrical.Cited.kennellyYDelta",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennellyYDelta"
@@ -946,6 +897,16 @@
       "name": "MathlibExt.Electrical.Cited.kennelly_YDelta_DeltaY",
       "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennelly_YDelta_DeltaY"
+     },
+     {
+      "name": "MathlibExt.Electrical.RNetwork.isResponse_star_iff_triangle",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.StarTriangleResponse/MathlibExt.Electrical.RNetwork.isResponse_star_iff_triangle"
+     },
+     {
+      "name": "MathlibExt.Electrical.RNetwork.isResponse_triangle_iff_star",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.StarTriangleResponse/MathlibExt.Electrical.RNetwork.isResponse_triangle_iff_star"
      }
     ]
    },
@@ -988,9 +949,9 @@
     "block": "thm-sec-006-01",
     "lean": [
      {
-      "name": "QOU.Transcendental.Electrical.theorem_4_1_analytic",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.Electrical.ElectricalExpReal/QOU.Transcendental.Electrical.theorem_4_1_analytic"
+      "name": "MathlibExt.Electrical.Cited.electrical_braid_kks",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.electrical_braid_kks"
      },
      {
       "name": "MathlibExt.Electrical.ExpBraid.SerreFamily.braid",
@@ -998,14 +959,14 @@
       "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalExpBraid/MathlibExt.Electrical.ExpBraid.SerreFamily.braid"
      },
      {
-      "name": "MathlibExt.Electrical.Cited.electrical_braid_kks",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.electrical_braid_kks"
-     },
-     {
       "name": "MathlibExt.Electrical.ExpBraid.symplectic_theorem_4_1",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalSymplectic/MathlibExt.Electrical.ExpBraid.symplectic_theorem_4_1"
+     },
+     {
+      "name": "QOU.Transcendental.Electrical.theorem_4_1_analytic",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.Electrical.ElectricalExpReal/QOU.Transcendental.Electrical.theorem_4_1_analytic"
      }
     ]
    },
@@ -1243,32 +1204,32 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 16,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

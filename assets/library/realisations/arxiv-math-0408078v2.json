@@ -90,19 +90,6 @@
     "text": "Let w be any index vector. Then Aw = det \u0012 h∗ ⊣ h ⊣ \u0013 w ∈C satisﬁes ¯ϕ(Aw) = cwAw, and hence also ϕ(Aw) = cwAw, for some cw ∈Λ.",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-math-0408078v2/theorem-3-1.png",
-    "page": 16,
-    "width": 868,
-    "height": 461,
-    "truncated": false,
-    "context": [
-     5,
-     1
-    ],
-    "marked": true
    }
   },
   {
@@ -138,19 +125,6 @@
     "text": "The element Qλ,µ ∈C deﬁned above is an eigenvector of the meridian map ϕ, with eigenvalue sλ,µ.",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-math-0408078v2/theorem-3-4.png",
-    "page": 20,
-    "width": 867,
-    "height": 433,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   },
   {
@@ -186,19 +160,6 @@
     "text": "The basis elements Qλ,µ of C have the property that the prod- uct of any two is an integer linear combination of basis elements with non- negative coeﬃcients.",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-math-0408078v2/theorem-3-5.png",
-    "page": 23,
-    "width": 868,
-    "height": 272,
-    "truncated": false,
-    "context": [
-     5,
-     1
-    ],
-    "marked": true
    }
   }
  ],
@@ -341,17 +302,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/particles-defined",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/particles-defined"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/particles-defined"
     }
    ]
   }

@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/references/nist-cccbdb-r22",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "NIST CCCBDB Release 22: experimental vibrational frequencies (extract)",
+      "dcterms:source": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/nist-cccbdb-r22/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/nist-cccbdb-r22"
+    }
+  ]
+}

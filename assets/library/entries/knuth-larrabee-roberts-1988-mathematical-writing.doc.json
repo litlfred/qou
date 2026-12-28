@@ -1,0 +1,3354 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "knuth-larrabee-roberts-1988-mathematical-writing",
+  "title": "Mathematical Writing",
+  "variant": "pdf",
+  "pages": 119,
+  "tocSource": "inferred",
+  "tocMethod": "contents",
+  "toc": [
+    {
+      "level": 1,
+      "title": "§. Minicourse on technical writing",
+      "number": null,
+      "page": 3,
+      "pageLabel": "1",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-000-minicourse-on-technical-writing"
+    },
+    {
+      "level": 1,
+      "title": "§. An exercise on technical writing",
+      "number": null,
+      "page": 9,
+      "pageLabel": "7",
+      "confidence": 0.9,
+      "evidence": [
+        "contents",
+        "body",
+        "style"
+      ],
+      "source": "inferred",
+      "section": "sec-001-an-exercise-on-technical-writing"
+    },
+    {
+      "level": 1,
+      "title": "§. An answer to the exercise",
+      "number": null,
+      "page": 10,
+      "pageLabel": "8",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-002-an-answer-to-the-exercise"
+    },
+    {
+      "level": 1,
+      "title": "§. Comments on student answers (1)",
+      "number": null,
+      "page": 11,
+      "pageLabel": "9",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-003-comments-on-student-answers-1"
+    },
+    {
+      "level": 1,
+      "title": "§. Comments on student answers (2)",
+      "number": null,
+      "page": 13,
+      "pageLabel": "11",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-004-comments-on-student-answers-2"
+    },
+    {
+      "level": 1,
+      "title": "§. Preparing books for publication (1)",
+      "number": null,
+      "page": 16,
+      "pageLabel": "14",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-005-preparing-books-for-publication-1"
+    },
+    {
+      "level": 1,
+      "title": "§. Preparing books for publication (2)",
+      "number": null,
+      "page": 17,
+      "pageLabel": "15",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-006-preparing-books-for-publication-2"
+    },
+    {
+      "level": 1,
+      "title": "§. Preparing books for publication (3)",
+      "number": null,
+      "page": 20,
+      "pageLabel": "18",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-007-preparing-books-for-publication-3"
+    },
+    {
+      "level": 1,
+      "title": "§. Handy reference books",
+      "number": null,
+      "page": 21,
+      "pageLabel": "19",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-008-handy-reference-books"
+    },
+    {
+      "level": 1,
+      "title": "§. Presenting algorithms",
+      "number": null,
+      "page": 22,
+      "pageLabel": "20",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-009-presenting-algorithms"
+    },
+    {
+      "level": 1,
+      "title": "§. Literate Programming (1)",
+      "number": null,
+      "page": 24,
+      "pageLabel": "22",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-010-literate-programming-1"
+    },
+    {
+      "level": 1,
+      "title": "§. Literate Programming (2)",
+      "number": null,
+      "page": 28,
+      "pageLabel": "26",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-011-literate-programming-2"
+    },
+    {
+      "level": 1,
+      "title": "§. User manuals",
+      "number": null,
+      "page": 30,
+      "pageLabel": "28",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-012-user-manuals"
+    },
+    {
+      "level": 1,
+      "title": "§. Galley proofs",
+      "number": null,
+      "page": 32,
+      "pageLabel": "30",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-013-galley-proofs"
+    },
+    {
+      "level": 1,
+      "title": "§. Refereeing (1)",
+      "number": null,
+      "page": 33,
+      "pageLabel": "31",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-014-refereeing-1"
+    },
+    {
+      "level": 1,
+      "title": "§. Refereeing (2)",
+      "number": null,
+      "page": 36,
+      "pageLabel": "34",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-015-refereeing-2"
+    },
+    {
+      "level": 1,
+      "title": "§. Hints for Referees",
+      "number": null,
+      "page": 38,
+      "pageLabel": "36",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-016-hints-for-referees"
+    },
+    {
+      "level": 1,
+      "title": "§. Illustrations (1)",
+      "number": null,
+      "page": 39,
+      "pageLabel": "37",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-017-illustrations-1"
+    },
+    {
+      "level": 1,
+      "title": "§. Illustrations (2)",
+      "number": null,
+      "page": 42,
+      "pageLabel": "40",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-018-illustrations-2"
+    },
+    {
+      "level": 1,
+      "title": "§. Homework: Subscripts and superscripts",
+      "number": null,
+      "page": 42,
+      "pageLabel": "40",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-019-homework-subscripts-and-superscripts"
+    },
+    {
+      "level": 1,
+      "title": "§. Homework: Solutions",
+      "number": null,
+      "page": 45,
+      "pageLabel": "43",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-020-homework-solutions"
+    },
+    {
+      "level": 1,
+      "title": "§. Quotations",
+      "number": null,
+      "page": 49,
+      "pageLabel": "47",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-021-quotations"
+    },
+    {
+      "level": 1,
+      "title": "§. Scientiﬁc American Saga (1)",
+      "number": null,
+      "page": 51,
+      "pageLabel": "49",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-022-scientiﬁc-american-saga-1"
+    },
+    {
+      "level": 1,
+      "title": "§. Scientiﬁc American Saga (2)",
+      "number": null,
+      "page": 53,
+      "pageLabel": "51",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-023-scientiﬁc-american-saga-2"
+    },
+    {
+      "level": 1,
+      "title": "§. Examples of good style",
+      "number": null,
+      "page": 56,
+      "pageLabel": "54",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-024-examples-of-good-style"
+    },
+    {
+      "level": 1,
+      "title": "§. Mary-Claire van Leunen on ‘hopefully’",
+      "number": null,
+      "page": 59,
+      "pageLabel": "57",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-025-mary-claire-van-leunen-on-hopefully"
+    },
+    {
+      "level": 1,
+      "title": "§. Herb Wilf on Mathematical Writing",
+      "number": null,
+      "page": 61,
+      "pageLabel": "59",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-026-herb-wilf-on-mathematical-writing"
+    },
+    {
+      "level": 1,
+      "title": "§. Wilf’s ﬁrst extreme",
+      "number": null,
+      "page": 63,
+      "pageLabel": "61",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-027-wilfs-ﬁrst-extreme"
+    },
+    {
+      "level": 1,
+      "title": "§. Wilf’s other extreme",
+      "number": null,
+      "page": 64,
+      "pageLabel": "62",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-028-wilfs-other-extreme"
+    },
+    {
+      "level": 1,
+      "title": "§. JeﬀUllman on Getting Rich",
+      "number": null,
+      "page": 68,
+      "pageLabel": "66",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-029-jeﬀullman-on-getting-rich"
+    },
+    {
+      "level": 1,
+      "title": "§. Leslie Lamport on Writing Papers",
+      "number": null,
+      "page": 71,
+      "pageLabel": "69",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-030-leslie-lamport-on-writing-papers"
+    },
+    {
+      "level": 1,
+      "title": "§. Lamport’s handout on unnecessary prose",
+      "number": null,
+      "page": 73,
+      "pageLabel": "71",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-031-lamports-handout-on-unnecessary-prose"
+    },
+    {
+      "level": 1,
+      "title": "§. Lamport’s handout on styles of proof",
+      "number": null,
+      "page": 74,
+      "pageLabel": "72",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-032-lamports-handout-on-styles-of-proof"
+    },
+    {
+      "level": 1,
+      "title": "§. Nils Nilsson on Art and Writing",
+      "number": null,
+      "page": 75,
+      "pageLabel": "73",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-033-nils-nilsson-on-art-and-writing"
+    },
+    {
+      "level": 1,
+      "title": "§. Mary-Claire van Leunen on Calisthenics (1)",
+      "number": null,
+      "page": 79,
+      "pageLabel": "77",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-034-mary-claire-van-leunen-on-calisthenics-1"
+    },
+    {
+      "level": 1,
+      "title": "§. Mary-Claire’s handout on Composition Exercises",
+      "number": null,
+      "page": 83,
+      "pageLabel": "81",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-035-mary-claires-handout-on-composition-exercises"
+    },
+    {
+      "level": 1,
+      "title": "§. Comments on student work",
+      "number": null,
+      "page": 91,
+      "pageLabel": "89",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-036-comments-on-student-work"
+    },
+    {
+      "level": 1,
+      "title": "§. Mary-Claire van Leunen on Which vs. That",
+      "number": null,
+      "page": 95,
+      "pageLabel": "93",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-037-mary-claire-van-leunen-on-which-vs-that"
+    },
+    {
+      "level": 1,
+      "title": "§. Mary-Claire van Leunen on Calisthenics (2)",
+      "number": null,
+      "page": 100,
+      "pageLabel": "98",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-038-mary-claire-van-leunen-on-calisthenics-2"
+    },
+    {
+      "level": 1,
+      "title": "§. Computer aids to writing",
+      "number": null,
+      "page": 102,
+      "pageLabel": "100",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-039-computer-aids-to-writing"
+    },
+    {
+      "level": 1,
+      "title": "§. Rosalie Stemer on Copy Editing",
+      "number": null,
+      "page": 104,
+      "pageLabel": "102",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-040-rosalie-stemer-on-copy-editing"
+    },
+    {
+      "level": 1,
+      "title": "§. Paul Halmos on Mathematical Writing",
+      "number": null,
+      "page": 108,
+      "pageLabel": "106",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-041-paul-halmos-on-mathematical-writing"
+    },
+    {
+      "level": 1,
+      "title": "§. Final truths",
+      "number": null,
+      "page": 114,
+      "pageLabel": "112",
+      "confidence": 0.75,
+      "evidence": [
+        "contents",
+        "body"
+      ],
+      "source": "inferred",
+      "section": "sec-042-final-truths"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": "1",
+      "words": 1419,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "herb wilf",
+          "heading": false
+        },
+        {
+          "term": "lectures",
+          "heading": false
+        },
+        {
+          "term": "mary-claire van",
+          "heading": false
+        },
+        {
+          "term": "van leunen",
+          "heading": false
+        },
+        {
+          "term": "lamport handout",
+          "heading": false
+        },
+        {
+          "term": "nils nilsson",
+          "heading": false
+        },
+        {
+          "term": "leslie lamport",
+          "heading": false
+        },
+        {
+          "term": "rosalie stemer",
+          "heading": false
+        }
+      ],
+      "extract": "Mathematical Writing by Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts This report is based on a course of the same name given at Stanford University during autumn quarter, 1987. Here’s the catalog description: CS 209. Mathematical Writing—Issues of technical writing and the ef- fective presentation of mathematics and computer science. Preparation of theses, papers, books, and “literate” computer programs. A",
+      "extractCut": true,
+      "blocks": [
+        "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-front-matter"
+      ]
+    },
+    {
+      "id": "sec-000-minicourse-on-technical-writing",
+      "number": null,
+      "title": "§. Minicourse on technical writing",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 9,
+      "labelStart": "1",
+      "labelEnd": "7",
+      "words": 2283,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "technical writing",
+          "heading": true
+        },
+        {
+          "term": "minicourse",
+          "heading": true
+        },
+        {
+          "term": "quotation marks",
+          "heading": false
+        },
+        {
+          "term": "don say",
+          "heading": false
+        },
+        {
+          "term": "textbook method",
+          "heading": false
+        },
+        {
+          "term": "internal sorting",
+          "heading": false
+        },
+        {
+          "term": "ﬁrst sentence",
+          "heading": false
+        },
+        {
+          "term": "aren necessary",
+          "heading": false
+        }
+      ],
+      "extract": "Notes on Technical Writing Stanford’s library card catalog refers to more than 100 books about technical writing, including such titles as The Art of Technical Writing, The Craft of Technical Writing, The Teaching of Technical Writing. There is even a journal devoted to the subject, the IEEE Transactions on Professional Communication, published since 1958. The American Chemical Society, the American Institute of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-an-exercise-on-technical-writing",
+      "number": null,
+      "title": "§. An exercise on technical writing",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 10,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 405,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "nonnegative integers",
+          "heading": false
+        },
+        {
+          "term": "technical writing",
+          "heading": true
+        },
+        {
+          "term": "exercise",
+          "heading": true
+        },
+        {
+          "term": "denotes",
+          "heading": false
+        },
+        {
+          "term": "term paper",
+          "heading": false
+        }
+      ],
+      "extract": "An Exercise on Technical Writing In the following excerpt from a term paper, N denotes the nonnegative integers, N n denotes the set of n-tuples of nonnegative integers, and An = {(a1, . . . , an) ∈N n | a1 ≥· · · ≥an}. If C, P ⊂N n, then L(C, P) is deﬁned to be {c + p1 + · · · + pm | c ∈C, m ≥0, and pj ∈P for 1 ≤j ≤m}. We want to prove that L(C, P) ⊆An implies C, P ⊆An. The following proof, directly quoted from a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-an-answer-to-the-exercise",
+      "number": null,
+      "title": "§. An answer to the exercise",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 11,
+      "labelStart": "8",
+      "labelEnd": "9",
+      "words": 518,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "some element",
+          "heading": false
+        },
+        {
+          "term": "exercise",
+          "heading": true
+        },
+        {
+          "term": "vector",
+          "heading": false
+        },
+        {
+          "term": "answer",
+          "heading": true
+        },
+        {
+          "term": "nonempty",
+          "heading": false
+        },
+        {
+          "term": "contradiction",
+          "heading": false
+        },
+        {
+          "term": "contains some",
+          "heading": false
+        },
+        {
+          "term": "hypothesis",
+          "heading": false
+        }
+      ],
+      "extract": "An Answer Here is one way to complete the exercise in the previous section. (But please try to work it yourself before reading this.) Note that a few clauses have been inserted to help keep the reader synchronized with the current goals and subgoals and strategies of the proof. Furthermore the notation (b1, . . . , bn) is used instead of (p1, . . . , pn), in the second paragraph below, to avoid confusion with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-comments-on-student-answers-1",
+      "number": null,
+      "title": "§. Comments on student answers (1)",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 13,
+      "labelStart": "9",
+      "labelEnd": "11",
+      "words": 922,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "student answers",
+          "heading": true
+        },
+        {
+          "term": "hereafter known",
+          "heading": false
+        },
+        {
+          "term": "formulas",
+          "heading": false
+        },
+        {
+          "term": "comments",
+          "heading": true
+        },
+        {
+          "term": "dots",
+          "heading": false
+        },
+        {
+          "term": "present tense",
+          "heading": false
+        },
+        {
+          "term": "bibliography",
+          "heading": false
+        },
+        {
+          "term": "knuth",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, October 7 [notes by TLL] Our ﬁrst serious business involved examining “the worst abusers of the ‘Don’t use symbols in titles’ rule.” Professor Knuth (hereafter known as Knuth) displayed a paper by Gauss that had a long displayed formula in the title. He showed us a bibliography he’s preparing that references not only that paper but another with even more symbols in the title. (Such titles make",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-comments-on-student-answers-2",
+      "number": null,
+      "title": "§. Comments on student answers (2)",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 16,
+      "labelStart": "11",
+      "labelEnd": "14",
+      "words": 1354,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "student answers",
+          "heading": true
+        },
+        {
+          "term": "nested parentheses",
+          "heading": false
+        },
+        {
+          "term": "line breaks",
+          "heading": false
+        },
+        {
+          "term": "comments",
+          "heading": true
+        },
+        {
+          "term": "don say",
+          "heading": false
+        },
+        {
+          "term": "colon",
+          "heading": false
+        },
+        {
+          "term": "box",
+          "heading": false
+        },
+        {
+          "term": "formula",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, October 9 [notes by TLL] “I’m thinking about running a contest for the best Pascal program that is also a sonnet,” was the one of the ﬁrst sentences out of Don’s mouth on the topic of the exact deﬁnition of “Mathematical Writing.” He admitted that such a contest was “probably not the right topic for this course.” However, a program (presumably even an iambic pentameter program) is among the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-preparing-books-for-publication-1",
+      "number": null,
+      "title": "§. Preparing books for publication (1)",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 17,
+      "labelStart": "14",
+      "labelEnd": "15",
+      "words": 572,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "copy editor",
+          "heading": false
+        },
+        {
+          "term": "exclamation points",
+          "heading": false
+        },
+        {
+          "term": "don said",
+          "heading": false
+        },
+        {
+          "term": "least ﬁve",
+          "heading": false
+        },
+        {
+          "term": "designer",
+          "heading": false
+        },
+        {
+          "term": "oren",
+          "heading": false
+        },
+        {
+          "term": "receiving",
+          "heading": false
+        },
+        {
+          "term": "speed",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, October 12 [notes by TLL] Don opened class by saying that up until now he has been criticizing our writing; now he will show us what he does to his own. Perhaps apropos showing us his own writing he quoted Dijkstra: “A good teacher will teach his students the importance of style and how to develop their own style—not how to mimic his.” First he showed us a letter from Bob Floyd. The letter",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-preparing-books-for-publication-2",
+      "number": null,
+      "title": "§. Preparing books for publication (2)",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 20,
+      "labelStart": "15",
+      "labelEnd": "18",
+      "words": 1461,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "preparing books",
+          "heading": true
+        },
+        {
+          "term": "minus sign",
+          "heading": false
+        },
+        {
+          "term": "values ﬁll",
+          "heading": false
+        },
+        {
+          "term": "displayed formula",
+          "heading": false
+        },
+        {
+          "term": "general rule",
+          "heading": false
+        },
+        {
+          "term": "page numbers",
+          "heading": false
+        },
+        {
+          "term": "concrete maths",
+          "heading": false
+        },
+        {
+          "term": "publication",
+          "heading": true
+        }
+      ],
+      "extract": "programs that were improved by scrapping everything after six months and starting from scratch. He said that this exact approach was used at Burroughs on their Algol compiler in 1960 and the result was what Don considers to be one of the best computer programs he has ever seen. On the limits of the usefulness of rewriting, he did say, “Any writing can be improved. But eventually you have to put something out the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-preparing-books-for-publication-3",
+      "number": null,
+      "title": "§. Preparing books for publication (3)",
+      "level": 1,
+      "pageStart": 20,
+      "pageEnd": 21,
+      "labelStart": "18",
+      "labelEnd": "19",
+      "words": 421,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "equals sign",
+          "heading": false
+        },
+        {
+          "term": "variable names",
+          "heading": false
+        },
+        {
+          "term": "embedded",
+          "heading": false
+        },
+        {
+          "term": "formula",
+          "heading": false
+        },
+        {
+          "term": "graﬃti",
+          "heading": false
+        },
+        {
+          "term": "placement",
+          "heading": false
+        },
+        {
+          "term": "semicolons",
+          "heading": false
+        },
+        {
+          "term": "preparing",
+          "heading": true
+        }
+      ],
+      "extract": "suggested Z x=a x=−∞ f(x) dx but Don pooh-poohed this. He said that major writing projects each have their own style; you get to understand the style that’s appropriate as you write more and more of the book, just as novelists learn about the characters they are creating as they develop a story. In Concrete Mathematics he is learning how to use the idea of “graﬃti in the margin” as he writes more. One nice",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-handy-reference-books",
+      "number": null,
+      "title": "§. Handy reference books",
+      "level": 1,
+      "pageStart": 21,
+      "pageEnd": 22,
+      "labelStart": "19",
+      "labelEnd": "20",
+      "words": 471,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "reference books",
+          "heading": true
+        },
+        {
+          "term": "oed",
+          "heading": false
+        },
+        {
+          "term": "exercises",
+          "heading": false
+        },
+        {
+          "term": "usage notes",
+          "heading": false
+        },
+        {
+          "term": "handy",
+          "heading": true
+        },
+        {
+          "term": "dictionary",
+          "heading": false
+        },
+        {
+          "term": "law",
+          "heading": false
+        },
+        {
+          "term": "edition",
+          "heading": false
+        }
+      ],
+      "extract": "typesetting systems is to over-use the form of fraction with a horizontal bar \u0000 1+x y \u0001 rather than a slash \u0000(1 + x)/y \u0001 . The stacked form can lead to tiny little numbers— especially when they are used in exponents. One of the most common changes that mathematical copy editors make is to slash a mathematician’s fractions. (They even know that they have to add parentheses when they do this.) Exercises are some of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-presenting-algorithms",
+      "number": null,
+      "title": "§. Presenting algorithms",
+      "level": 1,
+      "pageStart": 22,
+      "pageEnd": 24,
+      "labelStart": "20",
+      "labelEnd": "22",
+      "words": 1086,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "presenting algorithms",
+          "heading": true
+        },
+        {
+          "term": "don says",
+          "heading": false
+        },
+        {
+          "term": "programming pearls",
+          "heading": false
+        },
+        {
+          "term": "computer programming",
+          "heading": false
+        },
+        {
+          "term": "literate programming",
+          "heading": false
+        },
+        {
+          "term": "personal style",
+          "heading": false
+        },
+        {
+          "term": "computer program",
+          "heading": false
+        },
+        {
+          "term": "don said",
+          "heading": false
+        }
+      ],
+      "extract": "boggling’ are explained.) 5. Webster’s New Word Speller Divider. Don said that people who don’t spell well ﬁnd this book to be quite useful. [I saw no indication that he actually uses it, though.] 6. Roget’s Thesaurus. This book is a synonym dictionary. Don says that he owns two, one for home and one for his Stanford oﬃce, and he uses them in many diﬀerent ways: when he knows that a word exists but has forgotten it;",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-literate-programming-1",
+      "number": null,
+      "title": "§. Literate Programming (1)",
+      "level": 1,
+      "pageStart": 24,
+      "pageEnd": 28,
+      "labelStart": "22",
+      "labelEnd": "26",
+      "words": 1974,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "literate programming",
+          "heading": true
+        },
+        {
+          "term": "web programs",
+          "heading": false
+        },
+        {
+          "term": "pascal program",
+          "heading": false
+        },
+        {
+          "term": "behind web",
+          "heading": false
+        },
+        {
+          "term": "user manuals",
+          "heading": false
+        },
+        {
+          "term": "don thinks",
+          "heading": false
+        },
+        {
+          "term": "don says",
+          "heading": false
+        },
+        {
+          "term": "don told",
+          "heading": false
+        }
+      ],
+      "extract": "principles lead naturally to programs made up of modules that begin with text (informal explanation) and ﬁnish with Pascal (formal explanation). The WEB system allows a programmer to keep one source ﬁle that can produce either a typesetting ﬁle or a programming language source ﬁle, depending on the transforming program used. Monday’s ﬁnal topic was the “blight on the industry”: user manuals. Don would like us to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-literate-programming-2",
+      "number": null,
+      "title": "§. Literate Programming (2)",
+      "level": 1,
+      "pageStart": 28,
+      "pageEnd": 30,
+      "labelStart": "26",
+      "labelEnd": "28",
+      "words": 1036,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "literate programming",
+          "heading": true
+        },
+        {
+          "term": "don commented",
+          "heading": false
+        },
+        {
+          "term": "program running",
+          "heading": false
+        },
+        {
+          "term": "error handling",
+          "heading": false
+        },
+        {
+          "term": "triangle inequality",
+          "heading": false
+        },
+        {
+          "term": "web",
+          "heading": false
+        },
+        {
+          "term": "string type",
+          "heading": false
+        },
+        {
+          "term": "module",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, October 23 [notes by PMR] One of the chief aspects of WEB is to encourage better programming, not just better expo- sition of programs. For example, many people say that about 25% of any piece of software should be devoted to error handling and user guidance. But this will typically mean that a subroutine might have 15 lines of ‘what to do if the data is faulty’ followed by one or two lines of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-user-manuals",
+      "number": null,
+      "title": "§. User manuals",
+      "level": 1,
+      "pageStart": 30,
+      "pageEnd": 32,
+      "labelStart": "28",
+      "labelEnd": "30",
+      "words": 1174,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "user manuals",
+          "heading": true
+        },
+        {
+          "term": "don said",
+          "heading": false
+        },
+        {
+          "term": "don wife",
+          "heading": false
+        },
+        {
+          "term": "enter",
+          "heading": false
+        },
+        {
+          "term": "control key",
+          "heading": false
+        },
+        {
+          "term": "solution",
+          "heading": false
+        },
+        {
+          "term": "program",
+          "heading": false
+        },
+        {
+          "term": "message",
+          "heading": false
+        }
+      ],
+      "extract": "as a kind of Truth in Naming. Verbs are for procedures, not data. The last student had written a program to handle graph structures based on encounters between the characters in novels. He too had made the ”quote mistake”. The student gave a nice characterization of the input and output of the program, using the typewriter font to illustrate data as it appears in a ﬁle. This student also showed a bit of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-galley-proofs",
+      "number": null,
+      "title": "§. Galley proofs",
+      "level": 1,
+      "pageStart": 32,
+      "pageEnd": 33,
+      "labelStart": "30",
+      "labelEnd": "31",
+      "words": 557,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "galley proofs",
+          "heading": true
+        },
+        {
+          "term": "copy editor",
+          "heading": false
+        },
+        {
+          "term": "extra comment",
+          "heading": false
+        },
+        {
+          "term": "printer",
+          "heading": false
+        },
+        {
+          "term": "don",
+          "heading": false
+        },
+        {
+          "term": "message",
+          "heading": false
+        },
+        {
+          "term": "publishers",
+          "heading": false
+        },
+        {
+          "term": "wrong",
+          "heading": false
+        }
+      ],
+      "extract": "the main ﬂaw was that the user was expected to realize that ‘up’ meant, in eﬀect, ‘go to the previous message’; and ‘down’, ‘go to the next message’. To those unfamiliar with full-screen editors, this mightn’t be obvious. There was a nice use of icons to describe scrolling up, down, left, or right though. One obscurity was the advice THIS IS VISIBLE HERE BUT NOT HERE Don declared that he didn’t know what this was",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-refereeing-1",
+      "number": null,
+      "title": "§. Refereeing (1)",
+      "level": 1,
+      "pageStart": 33,
+      "pageEnd": 36,
+      "labelStart": "31",
+      "labelEnd": "34",
+      "words": 1789,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "refereeing",
+          "heading": true
+        },
+        {
+          "term": "don himself",
+          "heading": false
+        },
+        {
+          "term": "don said",
+          "heading": false
+        },
+        {
+          "term": "referees",
+          "heading": false
+        },
+        {
+          "term": "don urged",
+          "heading": false
+        },
+        {
+          "term": "toilet paper",
+          "heading": false
+        },
+        {
+          "term": "don pointed",
+          "heading": false
+        },
+        {
+          "term": "don confessed",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, October 30 [notes by PMR] Today Don spoke about the refereeing process. A paper submitted to an academic journal is usually passed to one or more referees by the editor of the journal. Each referee is intended to be an expert in the relevant ﬁeld, and thus in a position to tell the editor whether or not the paper merits publication. Don pointed out that many of us will one day ﬁnd our papers",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-refereeing-2",
+      "number": null,
+      "title": "§. Refereeing (2)",
+      "level": 1,
+      "pageStart": 36,
+      "pageEnd": 38,
+      "labelStart": "34",
+      "labelEnd": "36",
+      "words": 782,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "referee reports",
+          "heading": false
+        },
+        {
+          "term": "refereeing",
+          "heading": true
+        },
+        {
+          "term": "journal paper",
+          "heading": false
+        },
+        {
+          "term": "pointed out",
+          "heading": false
+        },
+        {
+          "term": "optimal",
+          "heading": false
+        },
+        {
+          "term": "none",
+          "heading": false
+        },
+        {
+          "term": "hidden",
+          "heading": false
+        },
+        {
+          "term": "number theory",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, November 2 [notes by TLL] Today’s handout, “Hints for Referees” by D. Knuth (see §below), could have been subtitled “Ask and ye shall receive.” Last Friday Don mentioned in class that he could ﬁnd no copy of this document, but when he returned to his oﬃce immediately after class he found it sitting on his desk. (To be truthful, he thinks this copy has gone through a few revisions since it left",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-hints-for-referees",
+      "number": null,
+      "title": "§. Hints for Referees",
+      "level": 1,
+      "pageStart": 38,
+      "pageEnd": 39,
+      "labelStart": "36",
+      "labelEnd": "37",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-017-illustrations-1",
+      "number": null,
+      "title": "§. Illustrations (1)",
+      "level": 1,
+      "pageStart": 39,
+      "pageEnd": 41,
+      "labelStart": "37",
+      "labelEnd": null,
+      "words": 1242,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "illustrations",
+          "heading": true
+        },
+        {
+          "term": "don confessed",
+          "heading": false
+        },
+        {
+          "term": "don told",
+          "heading": false
+        },
+        {
+          "term": "grimms fairy",
+          "heading": false
+        },
+        {
+          "term": "fairy tales",
+          "heading": false
+        },
+        {
+          "term": "jon",
+          "heading": false
+        },
+        {
+          "term": "web",
+          "heading": false
+        },
+        {
+          "term": "chart",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, November 4 [notes by PMR] Today, Don said, we are going to talk about the use of pictures and illustrations in math- ematical writing, and about the problem of “getting across the feeling of complicated algorithms.” But ﬁrst, by popular demand, Don showed us his ﬁrst publication. This was a description of a system of weights and measures known as the Potrzebie System, which appeared in the pages",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-illustrations-2",
+      "number": null,
+      "title": "§. Illustrations (2)",
+      "level": 1,
+      "pageStart": 41,
+      "pageEnd": 42,
+      "labelStart": null,
+      "labelEnd": "40",
+      "words": 315,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "boxes",
+          "heading": false
+        },
+        {
+          "term": "states",
+          "heading": false
+        },
+        {
+          "term": "illustrations",
+          "heading": true
+        },
+        {
+          "term": "diagram",
+          "heading": false
+        },
+        {
+          "term": "features",
+          "heading": false
+        },
+        {
+          "term": "algorithms",
+          "heading": false
+        },
+        {
+          "term": "correspond",
+          "heading": false
+        },
+        {
+          "term": "traditional",
+          "heading": false
+        }
+      ],
+      "extract": "Information by Tufte. He also recommended How to Lie with Statistics by Huﬀ, which advises (for example) that if you would impress your populace with the dazzling success of the Five-Year Plan in increasing wheat production by 17%, then draw two sacks, the ﬁrst 6 cm and the second 7 cm tall. The perceived increase, of course, corresponds to the apparent volumes of the sacks, and 73 is 58% larger than 63. . . . Don",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-homework-subscripts-and-superscripts",
+      "number": null,
+      "title": "§. Homework: Subscripts and superscripts",
+      "level": 1,
+      "pageStart": 42,
+      "pageEnd": 45,
+      "labelStart": "40",
+      "labelEnd": "43",
+      "words": 1293,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "homework assignment",
+          "heading": false
+        },
+        {
+          "term": "continuum hypothesis",
+          "heading": false
+        },
+        {
+          "term": "sierpi nski",
+          "heading": false
+        },
+        {
+          "term": "superscripts",
+          "heading": true
+        },
+        {
+          "term": "subscripted superscripts",
+          "heading": false
+        },
+        {
+          "term": "subscripts",
+          "heading": true
+        },
+        {
+          "term": "gillman simpliﬁcation",
+          "heading": false
+        },
+        {
+          "term": "real numbers",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, November 6 [notes by TLL] We spent the ﬁrst half of class examining the solutions to a homework assignment (see § below). Don says that the solutions were surprisingly good (see §). One of the proofs described in that section contains illustrations in four colors. Don says that color can be used eﬀectively in talks, but usually not in papers (for that matter, Leslie Lamport says that proofs",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-homework-solutions",
+      "number": null,
+      "title": "§. Homework: Solutions",
+      "level": 1,
+      "pageStart": 45,
+      "pageEnd": 49,
+      "labelStart": "43",
+      "labelEnd": "47",
+      "words": 1704,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ordered pair",
+          "heading": false
+        },
+        {
+          "term": "real sequence",
+          "heading": false
+        },
+        {
+          "term": "sierpi nski",
+          "heading": false
+        },
+        {
+          "term": "inﬁnite subset",
+          "heading": false
+        },
+        {
+          "term": "ﬁrst ordered",
+          "heading": false
+        },
+        {
+          "term": "integer sequence",
+          "heading": false
+        },
+        {
+          "term": "homework",
+          "heading": true
+        },
+        {
+          "term": "countable",
+          "heading": false
+        }
+      ],
+      "extract": "Solutions to the Homework Assignment Most students pleased the instructor by handling this assignment rather well. Either you already knew a lot about writing, or you have learned something this quarter; in any case the exercise seems to have been good practice. Several answers or excerpts from answers are attached. First is Solution A, an unexpur- gated draft that was written by your instructor before handing out",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-quotations",
+      "number": null,
+      "title": "§. Quotations",
+      "level": 1,
+      "pageStart": 49,
+      "pageEnd": 51,
+      "labelStart": "47",
+      "labelEnd": "49",
+      "words": 1048,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "quotations",
+          "heading": true
+        },
+        {
+          "term": "said don",
+          "heading": false
+        },
+        {
+          "term": "track down",
+          "heading": false
+        },
+        {
+          "term": "alphabet",
+          "heading": false
+        },
+        {
+          "term": "bartlett",
+          "heading": false
+        },
+        {
+          "term": "secret",
+          "heading": false
+        },
+        {
+          "term": "est",
+          "heading": false
+        },
+        {
+          "term": "preface",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, November 9 [notes by PMR] Quotation . . . a writer expresses himself in quoting words that have been used before because they give his meaning better than he can give it himself, or because they are beautiful or witty, or because he expects them to touch a chord of association in his readers, or because he wishes to show that he is learned and well-read. Quotation due to the last motive is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-scientiﬁc-american-saga-1",
+      "number": null,
+      "title": "§. Scientiﬁc American Saga (1)",
+      "level": 1,
+      "pageStart": 51,
+      "pageEnd": 53,
+      "labelStart": "49",
+      "labelEnd": "51",
+      "words": 996,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "american saga",
+          "heading": true
+        },
+        {
+          "term": "scientiﬁc american",
+          "heading": true
+        },
+        {
+          "term": "cover letter",
+          "heading": false
+        },
+        {
+          "term": "don received",
+          "heading": false
+        },
+        {
+          "term": "eight cents",
+          "heading": false
+        },
+        {
+          "term": "don told",
+          "heading": false
+        },
+        {
+          "term": "don found",
+          "heading": false
+        },
+        {
+          "term": "scientific american",
+          "heading": false
+        }
+      ],
+      "extract": "sentiment). The God-in-details aphorism remains an orphan to this day. Don has found another quote that so well expresses his philosophy on the subject of error that he is having it carved in slate by English stonecutters, to occupy pride of place in his garden: The road to wisdom? Well it’s plain and simple to express: err and err and err again but less and less and less. Mention was also made of indexes for books.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-023-scientiﬁc-american-saga-2",
+      "number": null,
+      "title": "§. Scientiﬁc American Saga (2)",
+      "level": 1,
+      "pageStart": 53,
+      "pageEnd": 56,
+      "labelStart": "51",
+      "labelEnd": "54",
+      "words": 1813,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "american saga",
+          "heading": true
+        },
+        {
+          "term": "scientiﬁc american",
+          "heading": true
+        },
+        {
+          "term": "martin gardner",
+          "heading": false
+        },
+        {
+          "term": "don wrote",
+          "heading": false
+        },
+        {
+          "term": "scientific american",
+          "heading": false
+        },
+        {
+          "term": "copy editor",
+          "heading": false
+        },
+        {
+          "term": "binary search",
+          "heading": false
+        },
+        {
+          "term": "some straightforward",
+          "heading": false
+        }
+      ],
+      "extract": "exposition had not been clear enough.) The next letter we saw was the cover letter for the, now re-edited, manuscript that Don sent back to Dennis Flanagan. He mentioned his extensive re-editing, stated that he appreciated some aspects of the editing more than some others, and asked to see the galley proofs; he said viewing the proofs was especially important since there is “so much technical material that is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-examples-of-good-style",
+      "number": null,
+      "title": "§. Examples of good style",
+      "level": 1,
+      "pageStart": 56,
+      "pageEnd": 59,
+      "labelStart": "54",
+      "labelEnd": "57",
+      "words": 1624,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "don handed",
+          "heading": false
+        },
+        {
+          "term": "don said",
+          "heading": false
+        },
+        {
+          "term": "don wrote",
+          "heading": false
+        },
+        {
+          "term": "don knows",
+          "heading": false
+        },
+        {
+          "term": "don says",
+          "heading": false
+        },
+        {
+          "term": "handed out",
+          "heading": false
+        },
+        {
+          "term": "leslie lamport",
+          "heading": false
+        },
+        {
+          "term": "editor corner",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, November 16 [notes by TLL] After a brief (but charming) musical prelude, Don demonstrated to us that we are not alone in being concerned with the mechanics of writing. He showed us four small publications that touched on some of the humorous aspects of written rhetoric. We brieﬂy viewed a Russell Baker column entitled “Block That That Cursor”; a “Peanuts” comic strip with a punch line concerning",
+      "extractCut": true
+    },
+    {
+      "id": "sec-025-mary-claire-van-leunen-on-hopefully",
+      "number": null,
+      "title": "§. Mary-Claire van Leunen on ‘hopefully’",
+      "level": 1,
+      "pageStart": 59,
+      "pageEnd": 61,
+      "labelStart": "57",
+      "labelEnd": "59",
+      "words": 8,
+      "summary": null,
+      "keywords": [],
+      "extract": "57] [58 §. MARY-CLAIRE VAN LEUNEN ON ‘HOPEFULLY’]",
+      "extractCut": false
+    },
+    {
+      "id": "sec-026-herb-wilf-on-mathematical-writing",
+      "number": null,
+      "title": "§. Herb Wilf on Mathematical Writing",
+      "level": 1,
+      "pageStart": 61,
+      "pageEnd": 63,
+      "labelStart": "59",
+      "labelEnd": "61",
+      "words": 965,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "herb wilf",
+          "heading": true
+        },
+        {
+          "term": "mathematical writing",
+          "heading": true
+        },
+        {
+          "term": "half page",
+          "heading": false
+        },
+        {
+          "term": "feels",
+          "heading": false
+        },
+        {
+          "term": "journal",
+          "heading": false
+        },
+        {
+          "term": "preface",
+          "heading": false
+        },
+        {
+          "term": "self",
+          "heading": false
+        },
+        {
+          "term": "ﬁeld",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, October 28 [notes by TLL] Class opened as Don introduced today’s guest speaker: Professor Herbert Wilf. Professor Wilf is on the faculty at the University of Pennsylvania but is spending his sabbatical year at Stanford. As Wilf took the dais he pronounced this “a marvelous course.” (“Taken earlier in my career it would have saved me and the world a lot of grief—mostly me.”) The course topic is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-027-wilfs-ﬁrst-extreme",
+      "number": null,
+      "title": "§. Wilf’s ﬁrst extreme",
+      "level": 1,
+      "pageStart": 63,
+      "pageEnd": 64,
+      "labelStart": "61",
+      "labelEnd": "62",
+      "words": 5,
+      "summary": null,
+      "keywords": [],
+      "extract": "61] §. From MathWorld [62",
+      "extractCut": false
+    },
+    {
+      "id": "sec-028-wilfs-other-extreme",
+      "number": null,
+      "title": "§. Wilf’s other extreme",
+      "level": 1,
+      "pageStart": 64,
+      "pageEnd": 68,
+      "labelStart": "62",
+      "labelEnd": "66",
+      "words": 15,
+      "summary": null,
+      "keywords": [],
+      "extract": "[§. WILF’S OTHER EXTREME 63] [64 §. WILF’S OTHER EXTREME] [§. WILF’S OTHER EXTREME 65]",
+      "extractCut": false
+    },
+    {
+      "id": "sec-029-jeﬀullman-on-getting-rich",
+      "number": null,
+      "title": "§. JeﬀUllman on Getting Rich",
+      "level": 1,
+      "pageStart": 68,
+      "pageEnd": 71,
+      "labelStart": "66",
+      "labelEnd": "69",
+      "words": 1596,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "getting rich",
+          "heading": true
+        },
+        {
+          "term": "jeff ullman",
+          "heading": false
+        },
+        {
+          "term": "samuel johnson",
+          "heading": false
+        },
+        {
+          "term": "jeﬀ",
+          "heading": false
+        },
+        {
+          "term": "publisher costs",
+          "heading": false
+        },
+        {
+          "term": "spend pages",
+          "heading": false
+        },
+        {
+          "term": "ﬁve years",
+          "heading": false
+        },
+        {
+          "term": "too weird",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, November 18 [notes by PMR] “No man but a blockhead ever wrote except for money.” — Samuel Johnson, quoted in Boswell’s Life of Samuel Johnson April 5th, 1776 Today we got an entirely diﬀerent perspective on the whole ball of wax. Don began his fortnight’s sabbatical by turning the stage over to one of Computer Science’s most proliﬁc authors: Professor JeﬀUllman. A large crowd had gathered to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-030-leslie-lamport-on-writing-papers",
+      "number": null,
+      "title": "§. Leslie Lamport on Writing Papers",
+      "level": 1,
+      "pageStart": 71,
+      "pageEnd": 73,
+      "labelStart": "69",
+      "labelEnd": "71",
+      "words": 1184,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "leslie lamport",
+          "heading": true
+        },
+        {
+          "term": "writing papers",
+          "heading": true
+        },
+        {
+          "term": "leslie told",
+          "heading": false
+        },
+        {
+          "term": "leslie asks",
+          "heading": false
+        },
+        {
+          "term": "leslie said",
+          "heading": false
+        },
+        {
+          "term": "conference papers",
+          "heading": false
+        },
+        {
+          "term": "publish paper",
+          "heading": false
+        },
+        {
+          "term": "bad reason",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, November 20 [notes by TLL] Today’s special guest lecturer was Leslie Lamport of DECSRC. Leslie, sporting a Mama’s Barbeque T-shirt (“WALK IN — PIG OUT”), took the stage and gave us a very active lecture. (He clearly believes in one of his own maxims: “You’ve got to be excited about what you are doing.”) The ﬁrst thing Leslie told us was that he would restrict his advice to the writing of papers",
+      "extractCut": true
+    },
+    {
+      "id": "sec-031-lamports-handout-on-unnecessary-prose",
+      "number": null,
+      "title": "§. Lamport’s handout on unnecessary prose",
+      "level": 1,
+      "pageStart": 73,
+      "pageEnd": 74,
+      "labelStart": "71",
+      "labelEnd": "72",
+      "words": 202,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ﬁrst sentence",
+          "heading": false
+        },
+        {
+          "term": "eliot",
+          "heading": false
+        },
+        {
+          "term": "handout",
+          "heading": true
+        },
+        {
+          "term": "lamport",
+          "heading": true
+        },
+        {
+          "term": "leslie",
+          "heading": false
+        }
+      ],
+      "extract": "and to represent an author’s best eﬀort. He was pleased with some of the ﬁrst sentences from his own work and less pleased with others, but he was ecstatic about some of the ﬁrst sentences he read us by T. S. Eliot or Allen Ginsberg. Thus it might be a good idea to ask ourselves: “What would T. S. have written, if he were writing this paper?” What characterizes a good ﬁrst sentence? Leslie says to “avoid passive",
+      "extractCut": true
+    },
+    {
+      "id": "sec-032-lamports-handout-on-styles-of-proof",
+      "number": null,
+      "title": "§. Lamport’s handout on styles of proof",
+      "level": 1,
+      "pageStart": 74,
+      "pageEnd": 75,
+      "labelStart": "72",
+      "labelEnd": "73",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-033-nils-nilsson-on-art-and-writing",
+      "number": null,
+      "title": "§. Nils Nilsson on Art and Writing",
+      "level": 1,
+      "pageStart": 75,
+      "pageEnd": 79,
+      "labelStart": "73",
+      "labelEnd": "77",
+      "words": 1877,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "nils nilsson",
+          "heading": true
+        },
+        {
+          "term": "nils said",
+          "heading": false
+        },
+        {
+          "term": "art",
+          "heading": true
+        },
+        {
+          "term": "writing",
+          "heading": true
+        },
+        {
+          "term": "old material",
+          "heading": false
+        },
+        {
+          "term": "rewrite",
+          "heading": false
+        },
+        {
+          "term": "artistic",
+          "heading": false
+        },
+        {
+          "term": "urge",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, November 23 [notes by PMR] Nils Nilsson, latest in our line-up of megastar guest speakers, spoke on the subject of “Art and Writing.” He began by showing us two photographs: Edward Weston’s print of a snail-shell (strangely reminiscent of a human form), and Ansel Adams’s “Aspens in New Mexico.” Having thus set the artistic mood, Nils went on to talk about what this has to do with writing. Novels",
+      "extractCut": true
+    },
+    {
+      "id": "sec-034-mary-claire-van-leunen-on-calisthenics-1",
+      "number": null,
+      "title": "§. Mary-Claire van Leunen on Calisthenics (1)",
+      "level": 1,
+      "pageStart": 79,
+      "pageEnd": 83,
+      "labelStart": "77",
+      "labelEnd": "81",
+      "words": 2139,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mary-claire van",
+          "heading": true
+        },
+        {
+          "term": "van leunen",
+          "heading": true
+        },
+        {
+          "term": "she says",
+          "heading": false
+        },
+        {
+          "term": "she asks",
+          "heading": false
+        },
+        {
+          "term": "she told",
+          "heading": false
+        },
+        {
+          "term": "she said",
+          "heading": false
+        },
+        {
+          "term": "periodic sentences",
+          "heading": false
+        },
+        {
+          "term": "calisthenics",
+          "heading": true
+        }
+      ],
+      "extract": "who, if he had been in charge of decorating the Sistine Chapel, would have said: “That is a good fresco, Michelangelo, but I want a better fresco, and I want it by tomorrow morning.” — Dave Barry §. Excerpts from class, November 25 [notes by TLL] Don opened class by introducing guest lecturer Mary-Claire van Leunen and by giving us the title of her talk: “Calisthenics.” Mary-Claire opened her talk by telling us a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-035-mary-claires-handout-on-composition-exercises",
+      "number": null,
+      "title": "§. Mary-Claire’s handout on Composition Exercises",
+      "level": 1,
+      "pageStart": 83,
+      "pageEnd": 91,
+      "labelStart": "81",
+      "labelEnd": "89",
+      "words": 50,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "composition exercises",
+          "heading": true
+        },
+        {
+          "term": "mary-claire handout",
+          "heading": true
+        }
+      ],
+      "extract": "81] [82 §. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES] [§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES 83] [84 §. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES] [§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES 85] [86 §. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES] [§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES 87] [88 §. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES]",
+      "extractCut": false
+    },
+    {
+      "id": "sec-036-comments-on-student-work",
+      "number": null,
+      "title": "§. Comments on student work",
+      "level": 1,
+      "pageStart": 91,
+      "pageEnd": 95,
+      "labelStart": "89",
+      "labelEnd": "93",
+      "words": 2139,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "student work",
+          "heading": true
+        },
+        {
+          "term": "wicked whiches",
+          "heading": false
+        },
+        {
+          "term": "bad news",
+          "heading": false
+        },
+        {
+          "term": "contour integration",
+          "heading": false
+        },
+        {
+          "term": "comments",
+          "heading": true
+        },
+        {
+          "term": "graph theory",
+          "heading": false
+        },
+        {
+          "term": "complexities",
+          "heading": false
+        },
+        {
+          "term": "don",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, November 30 [notes by PMR] During the whole of a dull, dark, and soundless day in the autumn of the year, when the clouds hung oppressively low in the heavens, I had been passing alone, on horseback, through a singularly dreary tract of country; and at length found myself, as the shades of evening drew on, within view of the melancholy Terman Engineering building. — E. A. Poe (amended) Don, like",
+      "extractCut": true
+    },
+    {
+      "id": "sec-037-mary-claire-van-leunen-on-which-vs-that",
+      "number": null,
+      "title": "§. Mary-Claire van Leunen on Which vs. That",
+      "level": 1,
+      "pageStart": 95,
+      "pageEnd": 100,
+      "labelStart": "93",
+      "labelEnd": "98",
+      "words": 2400,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mary-claire van",
+          "heading": true
+        },
+        {
+          "term": "van leunen",
+          "heading": true
+        },
+        {
+          "term": "strunk white",
+          "heading": false
+        },
+        {
+          "term": "relative pronoun",
+          "heading": false
+        },
+        {
+          "term": "english speakers",
+          "heading": false
+        },
+        {
+          "term": "fowler published",
+          "heading": false
+        },
+        {
+          "term": "written english",
+          "heading": false
+        },
+        {
+          "term": "non-referential whiches",
+          "heading": false
+        }
+      ],
+      "extract": "We certainly need a space here: “. . . using 4.3(below) we derive . . . ”. Some authors have a disconcerting habit of using a lemma or theorem that is not proved until later on in the book. This can leave the reader wondering whether someone hasn’t pulled a fast one on him (essentially by using a result to prove that same result). So make it quite clear to the reader that your proof structures do respect the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-038-mary-claire-van-leunen-on-calisthenics-2",
+      "number": null,
+      "title": "§. Mary-Claire van Leunen on Calisthenics (2)",
+      "level": 1,
+      "pageStart": 100,
+      "pageEnd": 102,
+      "labelStart": "98",
+      "labelEnd": "100",
+      "words": 1032,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mary-claire van",
+          "heading": true
+        },
+        {
+          "term": "she reminded",
+          "heading": false
+        },
+        {
+          "term": "she said",
+          "heading": false
+        },
+        {
+          "term": "van leunen",
+          "heading": true
+        },
+        {
+          "term": "she showed",
+          "heading": false
+        },
+        {
+          "term": "lanham book",
+          "heading": false
+        },
+        {
+          "term": "calisthenics",
+          "heading": true
+        },
+        {
+          "term": "took some",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, December 2 (continued) [notes by TLL] During the ﬁnal moments of class, Mary-Claire ﬁnally got to those intriguing books. They were worth waiting for. First, she reminded us of “Franklin’s Exercise” from her previous lecture. She read us a passage from The Autobiography of Benjamin Franklin where Franklin mentions it: A question was once, somehow or other, started between Collins and me, of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-039-computer-aids-to-writing",
+      "number": null,
+      "title": "§. Computer aids to writing",
+      "level": 1,
+      "pageStart": 102,
+      "pageEnd": 104,
+      "labelStart": "100",
+      "labelEnd": "102",
+      "words": 1139,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "grade level",
+          "heading": false
+        },
+        {
+          "term": "computer aids",
+          "heading": true
+        },
+        {
+          "term": "average number",
+          "heading": false
+        },
+        {
+          "term": "said don",
+          "heading": false
+        },
+        {
+          "term": "don recalled",
+          "heading": false
+        },
+        {
+          "term": "church",
+          "heading": false
+        },
+        {
+          "term": "writing",
+          "heading": true
+        },
+        {
+          "term": "ﬁrst day",
+          "heading": false
+        }
+      ],
+      "extract": "isn’t totally crazy—and that the exercises that she did give us are worth doing. §. Excerpts from class, December 4 [notes by PMR] “All the oﬃcer patients in the ward were forced to censor letters written by all the enlisted-men patients, who were kept in residence in wards of their own. It was a monotonous job, and Yossarian was disappointed to learn that the lives of enlisted men were only slightly more",
+      "extractCut": true
+    },
+    {
+      "id": "sec-040-rosalie-stemer-on-copy-editing",
+      "number": null,
+      "title": "§. Rosalie Stemer on Copy Editing",
+      "level": 1,
+      "pageStart": 104,
+      "pageEnd": 108,
+      "labelStart": "102",
+      "labelEnd": "106",
+      "words": 1977,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rosalie stemer",
+          "heading": true
+        },
+        {
+          "term": "copy editing",
+          "heading": true
+        },
+        {
+          "term": "rosalie said",
+          "heading": false
+        },
+        {
+          "term": "rosalie wasn",
+          "heading": false
+        },
+        {
+          "term": "hit him",
+          "heading": false
+        },
+        {
+          "term": "she said",
+          "heading": false
+        },
+        {
+          "term": "eye",
+          "heading": false
+        },
+        {
+          "term": "diction",
+          "heading": false
+        }
+      ],
+      "extract": "Twain didn’t think much of adjectives either. A companion program called diction operates on diﬀerent lines. It has an internal dic- tionary of 450 words and phrases that it deems ‘questionable’ and ﬂags them, inviting the writer to ﬁnd an alternative way to express himself. For example, diction doesn’t like the word ‘gratuitous’, and ﬂags its use as an error. Neither does it like the phrases ‘num- ber of’ or ‘due",
+      "extractCut": true
+    },
+    {
+      "id": "sec-041-paul-halmos-on-mathematical-writing",
+      "number": null,
+      "title": "§. Paul Halmos on Mathematical Writing",
+      "level": 1,
+      "pageStart": 108,
+      "pageEnd": 114,
+      "labelStart": "106",
+      "labelEnd": "112",
+      "words": 2712,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "paul halmos",
+          "heading": true
+        },
+        {
+          "term": "paul said",
+          "heading": false
+        },
+        {
+          "term": "paul says",
+          "heading": false
+        },
+        {
+          "term": "paul response",
+          "heading": false
+        },
+        {
+          "term": "mathematical writing",
+          "heading": true
+        },
+        {
+          "term": "don say",
+          "heading": false
+        },
+        {
+          "term": "passive voice",
+          "heading": false
+        },
+        {
+          "term": "don know",
+          "heading": false
+        }
+      ],
+      "extract": "Excerpts from class, December 9 [notes by TLL] Don started class by introducing Paul Halmos. Paul is a distinguished author, a professor of mathematics at the University of Santa Clara, and a spicy and entertaining lecturer. As Don said, “He brings our program of guest speakers to a triumphant conclusion.” Paul started his lecture by wondering why we had called him here. “I don’t have anything new to say,” he said.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-042-final-truths",
+      "number": null,
+      "title": "§. Final truths",
+      "level": 1,
+      "pageStart": 114,
+      "pageEnd": 119,
+      "labelStart": "112",
+      "labelEnd": null,
+      "words": 2415,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "final truths",
+          "heading": true
+        },
+        {
+          "term": "bob said",
+          "heading": false
+        },
+        {
+          "term": "bob floyd",
+          "heading": false
+        },
+        {
+          "term": "don said",
+          "heading": false
+        },
+        {
+          "term": "mies",
+          "heading": false
+        },
+        {
+          "term": "don says",
+          "heading": false
+        },
+        {
+          "term": "mary-claire said",
+          "heading": false
+        },
+        {
+          "term": "ﬁnal comma",
+          "heading": false
+        }
+      ],
+      "extract": "of an exposition is rarely a straight line.” Branches and alternative threads must be woven together. Paul says he spends most of his writing time working on organization of the material. He suggests that we look at Roget’s Thesaurus, an encyclopedia, a do-it-yourself article, and a good textbook, for increasingly complex examples of non-linearly-organized presentations. “Do organize,” and “Do not distract.” Except",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 0,
+        "items": []
+      },
+      "found_not_listed": {
+        "count": 0,
+        "items": []
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "don said",
+      "heading": false
+    },
+    {
+      "term": "don book",
+      "heading": false
+    },
+    {
+      "term": "don say",
+      "heading": false
+    },
+    {
+      "term": "don paper",
+      "heading": false
+    },
+    {
+      "term": "don says",
+      "heading": false
+    },
+    {
+      "term": "don like",
+      "heading": false
+    },
+    {
+      "term": "don told",
+      "heading": false
+    },
+    {
+      "term": "don get",
+      "heading": false
+    },
+    {
+      "term": "don think",
+      "heading": false
+    },
+    {
+      "term": "don found",
+      "heading": false
+    },
+    {
+      "term": "asked don",
+      "heading": false
+    },
+    {
+      "term": "don showed",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": "1",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": "7",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 10,
+      "label": "8",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 11,
+      "label": "9",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": "11",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": "14",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 17,
+      "label": "15",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 19,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 20,
+      "label": "18",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 21,
+      "label": "19",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 22,
+      "label": "20",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 23,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 24,
+      "label": "22",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 25,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 26,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 27,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 28,
+      "label": "26",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 29,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 30,
+      "label": "28",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 31,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 32,
+      "label": "30",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 33,
+      "label": "31",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 34,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 35,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 36,
+      "label": "34",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 37,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 38,
+      "label": "36",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 39,
+      "label": "37",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 40,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 41,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 42,
+      "label": "40",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 43,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 44,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 45,
+      "label": "43",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 46,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 47,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 48,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 49,
+      "label": "47",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 50,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 51,
+      "label": "49",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 52,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 53,
+      "label": "51",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 54,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 55,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 56,
+      "label": "54",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 57,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 58,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 59,
+      "label": "57",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 60,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 61,
+      "label": "59",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 62,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 63,
+      "label": "61",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 64,
+      "label": "62",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 65,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 66,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 67,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 68,
+      "label": "66",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 69,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 70,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 71,
+      "label": "69",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 72,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 73,
+      "label": "71",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 74,
+      "label": "72",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 75,
+      "label": "73",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 76,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 77,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 78,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 79,
+      "label": "77",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 80,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 81,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 82,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 83,
+      "label": "81",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 84,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 85,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 86,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 87,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 88,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 89,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 90,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 91,
+      "label": "89",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 92,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 93,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 94,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 95,
+      "label": "93",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 96,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 97,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 98,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 99,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 100,
+      "label": "98",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 101,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 102,
+      "label": "100",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 103,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 104,
+      "label": "102",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 105,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 106,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 107,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 108,
+      "label": "106",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 109,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 110,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 111,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 112,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 113,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 114,
+      "label": "112",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 115,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 116,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 117,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 118,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 119,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 43,
+      "note": "inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 44,
+      "note": "one level"
+    },
+    {
+      "kind": "figures",
+      "state": "none"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 44 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/folio-assistant-sci",
+    "branch": "main",
+    "dir": "library/knuth-larrabee-roberts-1988-mathematical-writing"
+  }
+}

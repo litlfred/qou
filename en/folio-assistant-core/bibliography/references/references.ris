@@ -37224,6 +37224,20 @@ UR  - https://arxiv.org/abs/0906.0384
 ER  - 
 
 TY  - JOUR
+ID  - vertigan2005
+AU  - Vertigan, Dirk
+TI  - The computational complexity of Tutte invariants for planar graphs
+T2  - SIAM Journal on Computing
+PY  - 2005
+DA  - 2005
+VL  - 35
+IS  - 3
+SP  - 690
+EP  - 712
+DO  - 10.1137/S0097539704446797
+ER  - 
+
+TY  - JOUR
 ID  - vertse1998
 AU  - Vertse, T.
 AU  - Kruppa, A. T.

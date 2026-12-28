@@ -9,8 +9,14 @@
   "dcterms:title": "Give def:stable-atom, def:unstable-atom and def:lp-stable a basis-independent form",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-28T18:56:56Z",
-  "dcterms:modified": "2026-12-28T18:56:56Z",
+  "dcterms:modified": "2026-12-28T20:58:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-x2v3/",
+    "dcterms:identifier": "qou-x2v3",
+    "dcterms:title": "Epic: coordinate-free definitions, charts only for computation"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kvok--give-defstable-atom-defunstable-atom-and-deflp-sta.md"
   },

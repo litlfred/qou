@@ -37,19 +37,6 @@
     "text": "Let S_n be a sequence with uniform bounds on cumulants with parameters (D_n, N_n, A) (Definition 28) and let Y_n = S_n / sqrt(Var(S_n)). Then d_Kol(Y_n, N(0,1)) <= (76.36 A^3 / sigma~_n^3) sqrt(D_n / N_n), where sigma~_n^2 = Var(S_n)/(N_n D_n) (so sigma~_n^2 <= 2A^2). Remark 31 refines this to d_Kol <= 27.55 ((A/sigma~_n)^3 + A/sigma~_n) sqrt(D_n/N_n).",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1705.10485v2/corollary-30.png",
-    "page": 28,
-    "width": 1003,
-    "height": 306,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
  ],
@@ -98,12 +85,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltFMN"
     }
    ]
   }

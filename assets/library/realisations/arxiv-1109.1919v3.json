@@ -193,19 +193,6 @@
     "text": "Let G be a cosimplicial crossed groupoid. The gauge transfor- mations form an equivalence relation on the set Desc(G). We call this relation gauge equivalence. Actually Desc(G) has a lot more struc- ture; see Remark 3.5.",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1109.1919v3/proposition-1-7.png",
-    "page": 4,
-    "width": 805,
-    "height": 842,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   },
   {
@@ -267,19 +254,6 @@
     "text": "A crossed groupoid is better known as a strict 2-groupoid, or a crossed module over a groupoid, or a 2-truncated crossed complex; see [Bw]. When Ob(G) is a singleton then G is just a crossed module (or a crossed group). More on this in Remark 3.3. Deﬁnition 1.4. Suppose H = (H1, H2, AdH1↷H2, D) is another crossed groupoid. A morphism of crossed groupoids Φ : G →H is a pair of morphisms of groupoid",
     "truncated": true,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1109.1919v3/remark-1-3.png",
-    "page": 2,
-    "width": 805,
-    "height": 384,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   },
   {
@@ -317,19 +291,6 @@
     "text": "Let Φ : G →H be a weak equivalence between cosim- plicial crossed groupoids. Then the function Desc(Φ) : Desc(G) →Desc(H) is bijective. The various notions involved are recalled or deﬁned in Section 1. The theorem is repeated as Theorem 2.4 in Section 2, and proved there. Connections with other papers, and several remarks, are in Section 3.",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1109.1919v3/theorem-0-1.png",
-    "page": 1,
-    "width": 1013,
-    "height": 778,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
  ],
@@ -432,22 +393,22 @@
     {
      "path": "folio/quantum-observable-universe/lifting-and-descent",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     },
     {
      "path": "folio/quantum-observable-universe/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/notation"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/notation"
     }
    ]
   }

@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_gauge_invariance",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/GaugeInvariance.lean",
-      "line": 24
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.GaugeInvariance",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.GaugeInvariance/QOU.FluidDynamics.KhesinHelicityR3.helicity_gauge_invariance",
-     "description": {
-      "layer": "L2",
-      "text": "**Gauge invariance of helicity.** For a compactly supported field `ξ` on `ℝ³` and any two `C¹`\npotentials `A`, `A'` of `ξ`, `H(ξ, A) = H(ξ, A')`. This is the clause of Khesin's Def. 2.1 that\nthe helicity is independent of the choice of primitive.\n\nProved in part. Missing: manifolds other than R^3."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.HelicityManifold.existsUnique_helicity",
      "keyword": "theorem",
      "status": "proved",
@@ -46,6 +27,25 @@
       "text": "**The helicity does not depend on the potential** (Khesin, Definition 2.1): a field that has a\npotential has exactly one helicity."
      },
      "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_gauge_invariance",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/GaugeInvariance.lean",
+      "line": 24
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.GaugeInvariance",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.GaugeInvariance/QOU.FluidDynamics.KhesinHelicityR3.helicity_gauge_invariance",
+     "description": {
+      "layer": "L2",
+      "text": "**Gauge invariance of helicity.** For a compactly supported field `ξ` on `ℝ³` and any two `C¹`\npotentials `A`, `A'` of `ξ`, `H(ξ, A) = H(ξ, A')`. This is the clause of Khesin's Def. 2.1 that\nthe helicity is independent of the choice of primitive.\n\nProved in part. Missing: manifolds other than R^3."
+     },
+     "usedBy": []
     }
    ]
   },
@@ -58,20 +58,16 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22",
-     "keyword": "theorem",
-     "status": "partial",
+     "name": "MathlibExt.KhesinHelicityInvariance.VF",
+     "keyword": "abbrev",
+     "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean",
-      "line": 55
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
+      "line": 82
      },
      "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3/QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22",
-     "description": {
-      "layer": "L2",
-      "text": "**Khesin Thm. 2.2 on `ℝ³`**: for a volume-preserving `C²` diffeomorphism `φ` and a compactly\nsupported field `ξ = curl A`, the helicity of `φ_* ξ`, computed with *any* `C¹` potential, equals\nthe helicity of `ξ`. The transported potential `(φ⁻¹)^* A` is a `C¹` potential of `φ_* ξ` with the\nsame helicity (`khesinTheorem22_of_gauge`), and the helicity does not depend on the potential\n(`helicity_gauge_invariance`).\n\nProved in part. Missing: manifolds other than R^3."
-     },
+     "module": "MathlibExt.KhesinHelicityInvariance",
+     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.VF",
      "usedBy": [
       {
        "label": "rem:helicity-physical",
@@ -86,47 +82,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean",
-      "line": 26
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
-     "description": {
-      "layer": "L2",
-      "text": "**Helicity is invariant under volume-preserving diffeomorphisms**, with the potential\ntransported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both\nsides are Bochner integrals, related by the change-of-variables formula).\n\nProved in part. Missing: manifolds other than R^3."
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
+     "name": "MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/OfGauge.lean",
-      "line": 29
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
+      "line": 164
      },
      "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
+     "module": "MathlibExt.KhesinHelicityInvariance",
+     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
      "description": {
       "layer": "L2",
-      "text": "**Khesin Thm. 2.2 on `ℝ³`**: for a volume-preserving `C²` diffeomorphism `φ` and a compactly\nsupported field `ξ = curl A`, the helicity of `φ_* ξ`, computed with *any* `C¹` potential, equals\nthe helicity of `ξ`."
+      "text": "**Theorem 2.2** (Khesin, after Arnold): helicity is invariant under volume-preserving"
      },
      "usedBy": [
       {
@@ -170,16 +138,20 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.KhesinHelicityInvariance.VF",
-     "keyword": "abbrev",
-     "status": "stated",
+     "name": "QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22",
+     "keyword": "theorem",
+     "status": "partial",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
-      "line": 82
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean",
+      "line": 55
      },
      "package": "qou",
-     "module": "MathlibExt.KhesinHelicityInvariance",
-     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.VF",
+     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3/QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22",
+     "description": {
+      "layer": "L2",
+      "text": "**Khesin Thm. 2.2 on `ℝ³`**: for a volume-preserving `C²` diffeomorphism `φ` and a compactly\nsupported field `ξ = curl A`, the helicity of `φ_* ξ`, computed with *any* `C¹` potential, equals\nthe helicity of `ξ`. The transported potential `(φ⁻¹)^* A` is a `C¹` potential of `φ_* ξ` with the\nsame helicity (`khesinTheorem22_of_gauge`), and the helicity does not depend on the potential\n(`helicity_gauge_invariance`).\n\nProved in part. Missing: manifolds other than R^3."
+     },
      "usedBy": [
       {
        "label": "rem:helicity-physical",
@@ -194,19 +166,47 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
+     "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
-      "line": 164
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/OfGauge.lean",
+      "line": 29
      },
      "package": "qou",
-     "module": "MathlibExt.KhesinHelicityInvariance",
-     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
+     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
      "description": {
       "layer": "L2",
-      "text": "**Theorem 2.2** (Khesin, after Arnold): helicity is invariant under volume-preserving"
+      "text": "**Khesin Thm. 2.2 on `ℝ³`**: for a volume-preserving `C²` diffeomorphism `φ` and a compactly\nsupported field `ξ = curl A`, the helicity of `φ_* ξ`, computed with *any* `C¹` potential, equals\nthe helicity of `ξ`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean",
+      "line": 26
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+     "description": {
+      "layer": "L2",
+      "text": "**Helicity is invariant under volume-preserving diffeomorphisms**, with the potential\ntransported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both\nsides are Bochner integrals, related by the change-of-variables formula).\n\nProved in part. Missing: manifolds other than R^3."
      },
      "usedBy": [
       {
@@ -333,26 +333,6 @@
     "block": "thm-sec-001-01",
     "lean": [
      {
-      "name": "QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3/QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22"
-     },
-     {
-      "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot"
-     },
-     {
-      "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22"
-     },
-     {
-      "name": "MathlibExt.HelicityManifold.khesin_theorem_2_2",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.HelicityManifold.KhesinTheorem22/MathlibExt.HelicityManifold.khesin_theorem_2_2"
-     },
-     {
       "name": "MathlibExt.KhesinHelicityInvariance.VF",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.VF"
@@ -361,6 +341,26 @@
       "name": "MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22"
+     },
+     {
+      "name": "MathlibExt.HelicityManifold.khesin_theorem_2_2",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.HelicityManifold.KhesinTheorem22/MathlibExt.HelicityManifold.khesin_theorem_2_2"
+     },
+     {
+      "name": "QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3/QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22"
+     },
+     {
+      "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22"
+     },
+     {
+      "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot"
      }
     ]
    },
@@ -495,22 +495,22 @@
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/fluid-dynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5416eeb99efa7d4ba9be589b978440bd84c13a8f/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }
