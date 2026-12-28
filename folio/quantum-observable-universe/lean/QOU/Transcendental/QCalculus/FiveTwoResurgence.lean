@@ -19,7 +19,7 @@ turns each term of the difference into one singular point.
 
 The chain: `ImagAxis` … `StateConj` (the relations between the integrals), `RealAxis` … `CrudeJets` (their size), `Rates` … `AxisJump` (the
 jumps), `FiveTwoSectors` … `BorelMinus` (the complex saddle points), `ThirdDefs` … `BorelThird` (the real one), `LeadLimit`, `LeadCoeff` and
-`ThirdSecond` … `ThirdLead` (the leading coefficients), `FiveTwoBorel` (the theorem).
+`ThirdSecond` … `ThirdLead` (the leading coefficients), `VolumeExpo` (the volume), `FiveTwoBorel` (the theorem).
 
 This file shows that the hypotheses of the theorem can be satisfied.
 

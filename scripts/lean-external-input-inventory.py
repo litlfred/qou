@@ -358,7 +358,8 @@ def build(linked_only: bool = False, files: dict[str, str] | None = None, ts: di
         if d.kw in ("theorem", "lemma", "instance", "def", "abbrev"):
             head = next(iter(tokens(d.concl)), None)
             for k in (meant(head, d) if head else set()):
-                if (k[1].rsplit(".", 1)[-1] == head.rsplit(".", 1)[-1]) and k not in assumed and not re.search(r"[↔∧∨¬=]", d.concl):
+                # A `=` or a connective means the conclusion is not the carrier itself; the arrow `=>` of a `fun` argument is neither.
+                if (k[1].rsplit(".", 1)[-1] == head.rsplit(".", 1)[-1]) and k not in assumed and not re.search(r"[↔∧∨¬]|=(?!>)", d.concl):
                     concluded[k].append({"name": full(d), "file": d.file, "line": d.line, "conditional": bool(assumed)})
         for k in assumed:
             users[k].append({"name": full(d), "keyword": d.kw, "file": d.file, "line": d.line,

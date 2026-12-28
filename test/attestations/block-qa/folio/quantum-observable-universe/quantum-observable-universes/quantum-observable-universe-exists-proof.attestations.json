@@ -750,51 +750,31 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "ebc63ef2c33b",
-          "ts": "ba146bad8194",
-          "lean": "569fae8a3c9b",
-          "lean_statement": "06d8db68f02f"
+          "md": "5f286aa303b6",
+          "ts": "27e849cf1e9a"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:independent-reviewer-ab121d28",
           "version": "v1"
         },
-        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "b5651fe0f291af676913dd05a1c655aa56255d08",
+        "notes": "Hypotheses (R commutative Noetherian, q a unit, q^2 != 1) and conclusion (the four conditions and two-strand chirality) match exists_instance; the proof explains each condition as unitQOU and unitQOU_twoStrandChiral prove it."
       },
       {
         "field_hash": {
-          "md": "ebc63ef2c33b",
-          "ts": "ba146bad8194",
-          "lean": "c6ab10d42dd3",
-          "lean_statement": "b4cb10daf6d0"
+          "md": "5558cedc37b2",
+          "ts": "c9b1890d80fe"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:independent-reviewer-ab121d28",
           "version": "v1"
         },
-        "reviewed_tree": "d371ac60ee9c49e1d911c78310f216fefe29188f",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
-      },
-      {
-        "field_hash": {
-          "md": "ebc63ef2c33b",
-          "ts": "ba146bad8194",
-          "lean": "c6ab10d42dd3",
-          "lean_statement": "b4cb10daf6d0"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "3577e1ec9183d8512dd3d52537120be26f685bac",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "10d0ff2093aeb2fe503177e87ade0b2a1369d6b4",
+        "notes": "Independent reading of the statement, proof, notes and intro against exists_qouModel in QOU/Core/GroupAlgebraObservableUniverse.lean. First pass asked for the non-zero adjoint object, the perfect pairing and its coevaluation, a corrected non-uniqueness paragraph and an author note on universe-with-given-loop-value; second pass: no faults remain."
       }
     ]
   }
