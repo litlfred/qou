@@ -1,87 +1,87 @@
 {
- "$schema": "decision-record/1.0.0",
- "id": "DR-3608",
- "status": "decided",
- "kind": "change-set",
- "title": "Draft pull request with the Whitehead octahedron proof",
- "decides": "Open a draft pull request with the octahedron proof?",
- "statement": "Open a draft pull request with the Lean proof that the Whitehead link complement is one regular ideal octahedron; Lean only, no paper passage.",
- "topics": [
-  "decision-cards",
-  "lean"
- ],
- "participants": [
-  {
-   "id": "github:litlfred",
-   "name": "Carl",
-   "kind": "person",
-   "role": "decider"
-  },
-  {
-   "id": "agent:torus-knot-tilings-thread",
-   "name": "Torus knot tilings thread agent",
-   "kind": "agent",
-   "role": "recommender"
-  }
- ],
- "options": [
-  {
-   "label": "Draft PR, Lean only",
-   "chosen": true
-  },
-  {
-   "label": "Draft PR with a paper passage",
-   "chosen": false
-  },
-  {
-   "label": "Keep it in the project folder",
-   "chosen": false
-  }
- ],
- "authority": "own-tap",
- "sources": [
-  {
-   "kind": "card",
-   "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQWTwc2H4AzJjpLYvCbDJFo"
-  }
- ],
- "effects": [],
- "decidedAt": "2026-12-28",
- "raisedAt": "2026-12-28",
- "history": [
-  {
-   "at": "2026-12-28",
-   "transition": "decide",
-   "by": "github:litlfred",
-   "task": "Process_DecisionLog#Task_Decide"
-  }
- ],
- "summary": "Draft pull request with the Whitehead octahedron proof",
- "createdAt": "2026-12-28",
- "priority": "high",
- "origin": "human",
- "tags": {
-  "roles": [
-   "adjudicator",
-   "reviewer"
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3608",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open and merge the model S³ × S³ of Butruille's Theorem 1",
+  "decides": "Open and merge the model S³ × S³?",
+  "statement": "The Lean proof that S³ × S³ is a homogeneous strict nearly Kähler 6-manifold of SU(2) × SU(2) is opened as a pull request and merged.",
+  "topics": [
+    "decision-cards",
+    "lean"
   ],
-  "processes": [
-   "Process_DecisionLog"
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:mass-theory-i-p-thread",
+      "name": "Mass theory I–P thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
   ],
-  "tasks": [],
-  "identities": [
-   {
-    "provider": "github",
-    "id": "litlfred",
-    "displayName": "Carl"
-   },
-   {
-    "provider": "agent",
-    "id": "torus-knot-tilings-thread",
-    "displayName": "Torus knot tilings thread agent"
-   }
+  "options": [
+    {
+      "label": "Open and merge it",
+      "chosen": true
+    },
+    {
+      "label": "Open as draft only",
+      "chosen": false
+    },
+    {
+      "label": "Wait for uniqueness",
+      "chosen": false
+    }
   ],
-  "references": [],
-  "artefacts": []
- }
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgADdx5scvKmSwJTfxDKQhdE"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge the model S³ × S³ of Butruille's Theorem 1",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "mass-theory-i-p-thread",
+        "displayName": "Mass theory I–P thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }

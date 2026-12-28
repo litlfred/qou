@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wilf-zeilberger-1992",
+  "type": "article-journal",
+  "title": "An algorithmic proof theory for hypergeometric (ordinary and \"q\") multisum/integral identities",
+  "author": [
+    {
+      "family": "Wilf",
+      "given": "Herbert S."
+    },
+    {
+      "family": "Zeilberger",
+      "given": "Doron"
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "volume": "108",
+  "issue": "2",
+  "page": "575-634",
+  "URL": "https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/multiwz.html",
+  "note": "verified 2026-12-27 on the mathdoc geodesic record IM_1992__108_2_144006 (authors, volume, issue, pages 575-634, year) and Zeilberger's Rutgers page (full title). No DOI was checked, so none is given."
+}

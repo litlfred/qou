@@ -1,0 +1,47 @@
+{
+  "target": "No odd-dimensional summand of V^{⊗n}, dim V = 2, passes the Sym² gate; in particular the native 3 = Sym²(V) fails it (Sym²(3) = 5 + 1), while the SU(3) fundamental passes (Sym²(3) = 6)",
+  "target_value": "FS(spin j) = (−1)^{2j}; singlet ∈ Sym²(W) iff dim W odd; Sym²(spin 1) = spin 2 ⊕ spin 0",
+  "target_tolerance": 0.0,
+  "description": "Chain for the corrected statement the producer checks with exact integer weight multisets (checks C1–C6). Scope-(b) only for odd-dimensional summands: even-dimensional SU(2) irreps are symplectic and do pass the gate, they are just the wrong dimension for a triplet. The producer's docstring still carries the superseded paragraph 'no summand of any tensor power can pass the gate'; its own 2026-08-07 correction and the witness's superseded_claim field retract it, and this chain follows the correction (beans qou-8p1i, qou-8p1x). Not claimed: that no 3-dimensional fibre exists elsewhere in the framework.",
+  "steps": [
+    {
+      "name": "Singlet in W ⊗ W and its symmetry type",
+      "operation": "W ⊗ W contains the trivial representation iff W ≅ W*; when it does, the invariant bilinear form is symmetric (Frobenius–Schur indicator +1, singlet in Sym²W) or antisymmetric (indicator −1, singlet in Λ²W).",
+      "inputs": ["Schur"],
+      "output_name": "fs_split",
+      "output_value": "singlet ∈ Sym²W ⇔ W self-dual with FS(W) = +1",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "frobenius-schur1906"
+    },
+    {
+      "name": "SU(2) parity",
+      "operation": "Every SU(2) irrep is self-dual (weights symmetric under negation), and the spin-j irrep of dimension d = 2j + 1 has FS = (−1)^{2j} = (−1)^{d−1}: symmetric for odd d, antisymmetric for even d. Every summand of V^{⊗n} with dim V = 2 is such an irrep.",
+      "inputs": ["fs_split"],
+      "output_name": "su2_parity",
+      "output_value": "odd d: gate fails; even d: gate passes",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "serre1977"
+    },
+    {
+      "name": "The native triplet and the SU(3) contrast",
+      "operation": "V ⊗ V = Sym²V ⊕ Λ²V = 3 ⊕ 1, and Sym²(spin 1) = spin 2 ⊕ spin 0 = 5 ⊕ 1, so the native 3 fails. The SU(3) fundamental has a weight multiset not symmetric under negation, so it is not self-dual, 3 ⊗ 3 = 6 ⊕ 3̄ has no singlet, and Sym²(3) = 6 passes.",
+      "inputs": ["su2_parity"],
+      "output_name": "triplets",
+      "output_value": "SU(2) adjoint fails; SU(3) fundamental passes",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "Exact checks C1–C6",
+      "operation": "Weight-multiset checks: V ⊗ V = 3 + 1; Sym²(3) has a singlet; Sym²(V) has none and Λ²(V) is the singlet; SU(2) irreps self-dual for spins 1/2..6; SU(3) fundamental not self-dual and 3 ⊗ 3 has no zero weight; singlet in Sym² exactly for odd d, d = 2..9. All pass.",
+      "inputs": ["triplets"],
+      "output_name": "checked",
+      "output_value": "all_checks_pass = true",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/state_space_natural_three_sym2_gate.py; witness state-space-natural-three-sym2-gate.witness.json"
+    }
+  ]
+}

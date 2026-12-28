@@ -38,9 +38,9 @@ of `ℚ·i√3`. The error terms are closed forms in `ℚ(√−3)`, not free re
 is divergent (Gevrey-1), so a numerical bound still needs optimal truncation; that step is not
 in this file.
 
--- Ref: [andersen-kashaev2011] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
+-- Ref: [andersen-kashaev2014] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
 -- Ref: [garoufalidis-kashaev2021] S. Garoufalidis, R. Kashaev, Resurgence of Faddeev's quantum dilogarithm, arXiv:2008.12465.
--- Ref: [faddeev-kashaev1994] L. D. Faddeev, R. M. Kashaev, Quantum dilogarithm, Mod. Phys. Lett. A 9 (1994).
+-- Ref: [faddeev_kashaev1994] L. D. Faddeev, R. M. Kashaev, Quantum dilogarithm, Mod. Phys. Lett. A 9 (1994).
 -/
 
 namespace QOU.Core.FourOneShapeDilogJet

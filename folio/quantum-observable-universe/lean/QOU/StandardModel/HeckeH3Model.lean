@@ -33,6 +33,7 @@
 import QOU.StandardModel.PhotonTangent
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.LinearAlgebra.Prod
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Span.Basic
@@ -281,6 +282,49 @@ theorem ba_bv_independent_mod_F1 {c₁ c₂ d₀ d₁ d₂ d₃ : R}
   · linear_combination e5
 
 end Model
+
+/-! ### The two-dimensional block
+
+`σ₀`, `σ₁` on `R²`, with `p = q⁻¹`. They satisfy the Hecke and braid relations, and here also
+`(σ₀σ₁)² + σ₀σ₁ + 1 = 0`. `QOU.BraidsAndKnots.ThreeStrandRings` works from these relations. -/
+
+namespace Block
+variable {k : Type*} [CommRing k] (q p : k)
+
+def s0 : Module.End k (k × k) :=
+  ((q • LinearMap.fst k k k + LinearMap.snd k k k).prod (-p • LinearMap.snd k k k))
+def s1 : Module.End k (k × k) :=
+  ((-p • LinearMap.fst k k k).prod (LinearMap.fst k k k + q • LinearMap.snd k k k))
+
+theorem hecke (hq : q * p = 1) : s0 q p * s0 q p = (q - p) • s0 q p + 1 ∧
+    s1 q p * s1 q p = (q - p) • s1 q p + 1 := by
+  constructor <;> ext <;> simp [s0, s1] <;> first | ring1 | linear_combination hq
+theorem braid (hq : q * p = 1) : s0 q p * s1 q p * s0 q p = s1 q p * s0 q p * s1 q p := by
+  ext <;> simp [s0, s1] <;>
+    first
+      | ring1
+      | linear_combination hq
+      | linear_combination (-1 : k) * hq
+      | linear_combination (q + p) * hq
+      | linear_combination (-(q + p)) * hq
+theorem coxeter (hq : q * p = 1) :
+    s0 q p * s1 q p * (s0 q p * s1 q p) + s0 q p * s1 q p + 1 = 0 := by
+  ext <;> simp [s0, s1] <;>
+    first
+      | ring1
+      | linear_combination hq
+      | linear_combination (-1 : k) * hq
+      | linear_combination (q * p - 3) * hq
+      | linear_combination (q * p - 1) * hq
+      | linear_combination (q * p - 2) * hq
+      | linear_combination q * hq
+      | linear_combination (-q) * hq
+      | linear_combination p * hq
+      | linear_combination (-p) * hq
+      | linear_combination (2 * p) * hq
+      | linear_combination (2 * q) * hq
+      | linear_combination (-2 * q) * hq
+end Block
 
 end QOU.HeckeH3Model
 

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "crex-2022",
+  "type": "article-journal",
+  "title": "Precision determination of the neutral weak form factor of ⁴⁸Ca",
+  "author": [
+    {
+      "family": "Adhikari",
+      "given": "D."
+    },
+    {
+      "literal": "others (CREX Collaboration)"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "volume": "129",
+  "page": "042501",
+  "DOI": "10.1103/PhysRevLett.129.042501",
+  "URL": "https://doi.org/10.1103/PhysRevLett.129.042501",
+  "arxiv": "2205.11593",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:2205.11593 (title, first author of 102, DOI). Volume and article number are as on the Lean site; they match the DOI."
+}

@@ -193,6 +193,22 @@
         },
         "reviewed_tree": "41eb00d43eb89bbd400baa19d2cdb77e64c752cf",
         "notes": "Narrative follows MathlibExt.ReebResidue: weight decomposition, res_unique, id_ne_res, observerTrace_eq, coeff_unitForm_neg_one"
+      },
+      {
+        "field_hash": {
+          "md": "6fa84c7aa921",
+          "ts": "760a5f3b2cc9",
+          "lean": "1cca5b8a6e51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:time-cleanup-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-28T07:10:42.818474Z",
+        "reviewed_sha": "b68813026dd846d3a210d2620ba032884530f6cc",
+        "notes": "Re-read after the time-loop rewording. The Lean statement is unchanged and the numbered claims are the text of the previous passing review; the diff touches only the names of the circle ('loop step' for 'charge step' in the closing remark)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -389,7 +405,7 @@
         "reviewed_at": "2026-07-07T14:26:55.005215Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "Proof is content-free (self-assuming projection / P -> P).",
-        "evidence": "topological-charge-quantization.lean:180-181 \u2014 Res_xi \u226b \u03a6 = \u03a6 := h_reeb_residue",
+        "evidence": "topological-charge-quantization.lean:180-181 — Res_xi ≫ Φ = Φ := h_reeb_residue",
         "severity": "major"
       },
       {

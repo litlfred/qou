@@ -20,6 +20,21 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-28",
+      body:
+        "The first column of $S^+(q)$ is now proved to all orders to give Stokes constants in the analytic sense: " +
+        "[the theorem on all singularities](#thm:figure-eight-borel-all-singularities) (bean qou-b5s2).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-28",
+      body:
+        "The entry $S^+(0)_{\\sigma_1\\sigma_2} = 3$ is now also proved as a Stokes constant in the analytic sense: " +
+        "[the theorem on the Borel transform](#thm:figure-eight-borel-singularity) (bean qou-3jgd). " +
+        "The identification of the higher coefficients of $S^\\pm(q)$ with Stokes constants stays cited.",
+    },
+    {
+      kind: "status",
       date: "2026-12-23",
       body:
         "**Extended to all orders in $q$.** `lean.ref` is now " +

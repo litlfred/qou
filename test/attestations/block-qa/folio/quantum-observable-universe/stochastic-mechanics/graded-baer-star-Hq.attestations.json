@@ -91,6 +91,22 @@
           "id": "agent:independent-review-a0b76a6c",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "056982b0a60f",
+          "ts": "7f807caeef14",
+          "lean": "e667b2f03c58",
+          "lean_statement": "13f4d21954a2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "628cb924a30c6c32f849b5b690be2ae07b398724",
+        "evidence": "The named theorem states every part for the Jackson depth filtration, its *-subalgebras and the bar-type involution, over any commutative domain; compiled in this checkout; standard axioms (issue #21134)"
       }
     ],
     "proof-statement-integrity": [

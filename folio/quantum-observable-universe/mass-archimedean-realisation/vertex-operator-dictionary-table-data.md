@@ -5,7 +5,7 @@
 | Formal variable $z$ | Affine coordinate $z = v_1/v_2$ on the standard chart ($v_2 \neq 0$) of $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$; coordinate ring $\mathbb{C}[z]$ | [vertex operator](#def:vertex-operator) |
 | Vertex operator $Y(a, z)$ | $R$-matrix insertion at $z \in \mathcal{S}_p$ | [R-matrix braiding](#rem:r-matrix-braiding) |
 | Modes $a_m$ | Operators $x \mapsto E_n(a\,\sigma_n^{m}\,\iota(x))$ on $H_n$, through the conditional expectation of the Markov trace | [vertex operator](#def:vertex-operator) |
-| $L_0$ (conformal weight operator) | Reeb charge: zero-mode of $\xi_q$ | [Reeb bundle](#def:reeb-bundle) |
+| $L_0$ (conformal weight operator) | Reeb weight: zero-mode of $\xi_q$ | [Reeb bundle](#def:reeb-bundle) |
 | $L_{-1}$ (translation) | Inclusion $\iota\colon H_n \to H_{n+1}$ (add a strand) | [vertex operator](#def:vertex-operator) |
 | Vacuum $\lvert 0 \rangle$ | Unknot $1 \in H_0$ | identity of the ground ring |
 | OPE singularity $(z - w)^{-n}$ | Strand collision on $\mathcal{S}_p$; Skein resolution | [vertex operator](#def:vertex-operator) |

@@ -46,7 +46,7 @@ tower already carries the algebraic content of P1, derived and not posited:
 Ring-first: a commutative ring `K` with `q t = 1`; no field, no division, no `exp`. The
 Jones–Wenzl statements take the corpus genericity hypothesis `JWSpec`. No measured value enters.
 
--- Ref: [jones1983]; [goodman-delaharpe-jones1989]; [kassel-turaev2008]; [artin1925]
+-- Ref: [jones1983]; [goodman-delaharpe-jones1989]; [kassel2008]; [artin1925]
 -/
 
 namespace QOU.MassTheory.BridgeAP1FromAether

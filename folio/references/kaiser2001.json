@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kaiser2001",
+  "type": "article",
+  "title": "Isospin breaking in neutron β-decay and SU(3) violation in semi-leptonic hyperon decays",
+  "author": [
+    {
+      "family": "Kaiser",
+      "given": "N."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "64",
+  "page": "028201",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "number": "arXiv:nucl-th/0105043",
+  "URL": "https://arxiv.org/abs/nucl-th/0105043",
+  "DOI": "10.1103/PhysRevC.64.028201",
+  "note": "ACCESS: ingested into library/arxiv-nucl-th-0105043v1/ on 2026-12-27 (arXiv assumed 1991-2003 licence). Cited for the isospin-breaking vector charge δg_V ≈ −4·10⁻⁵."
+}
