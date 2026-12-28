@@ -24,8 +24,8 @@ condition**:
 For the Iwahori–Hecke algebra `H_n(q)` in its `T_w` basis that
 determinant is `[n]_q!` (up to a unit) — the Schur-element / Poincaré
 identity.  Supplying that value (which needs the `n!`-dim `T_w` basis,
-brick `qou-lrz1`) is the only remaining step to discharge
-`WenzlCriterion`; the packaging + the `nondegenerate ⇒ semisimple`
+brick `qou-lrz1`) would give Wenzl's criterion by this route
+(it is proved in `BraidKnotOctonion.HeckeSemisimpleCriterion`); the packaging + the `nondegenerate ⇒ semisimple`
 direction are proven here, sorry-free.
 -/
 

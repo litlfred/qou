@@ -20,8 +20,8 @@ is exactly the Schur-element / Gram-determinant computation
 Iwahori–Hecke construction (track 2, beans `qou-w8hn` … `qou-8irr`)
 must still supply.  Everything else — genericity ⇔ `[n]_q! ≠ 0` (B1)
 and nondegenerate-trace-form ⇒ semisimple (B3d) — is already proven
-sorry-free.  This is the crispest possible statement of what
-"discharge `WenzlCriterion`" now requires.
+sorry-free.  The criterion for `H_n(q)` itself is proved by another route, in
+`BraidKnotOctonion.HeckeSemisimpleCriterion`.
 -/
 
 namespace QOU.MathlibExt

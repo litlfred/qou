@@ -29,8 +29,8 @@ Proof (assembled from the `TraceNilpotent` core):
 
 This discharges the *abstract* half of the criterion.  Instantiating it
 at the Iwahori–Hecke algebra with its Markov trace, and identifying
-nondegeneracy with `[n]_q! ≠ 0` (bricks `qou-t2ot`/`qou-8irr`), turns
-the cited `WenzlCriterion` class into a theorem.
+nondegeneracy with `[n]_q! ≠ 0` (bricks `qou-t2ot`/`qou-8irr`), gives
+Wenzl's criterion by this route.
 -/
 
 namespace MathlibExt
