@@ -31,3 +31,5 @@ Signed on three clauses:
 3. **Chart swaps and the Reeb flow.** The paragraph "Orientation and dilations" is not in the theorem. The weights are proved in `QOU/Core/QuantumTorusWeights.lean`; that the real dilation is not in the torus for `t ≠ 0` I did not find proved. `reeb-orientation-dilations.lean` has both, for `O_q(SL₂)` itself. Add them.
 
 The files are in the project folder `second-readings/`, with the same three axioms.
+
+**Three clauses settled, read at 4275a0c0fa.** (1) The Bring page and its proof now ask `c_ij = c_ji`, and the theorem uses the general form, all even power sums and the bound for the absolute value. This change of statement still has to be named on the owner's card. (2) `colour_point_every_item` states the level trace and its radical. (3) `reeb_chart_swap_every_item` has the weights and the dilations. Compiled here; axioms propext, Classical.choice, Quot.sound.

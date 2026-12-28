@@ -31,3 +31,5 @@ Signed on one clause:
 Also correct one sentence on the page about the theta characteristics: the Scope note says that Lean checks the orbits of maps induced by one 5-cycle and one transposition; the theorem is now about the action of all of `S₅`.
 
 The file is in the project folder `second-readings/`.
+
+**Clause settled, read at 4275a0c0fa.** `symmetric_optimum_every_item` now has the group of order 4, the relation between the edge and the tetrahedron equations, and the bijection from `R³` to `A`. The Scope sentence about the theta characteristics now speaks of the action of all of `S₅`. Compiled here; axioms propext, Classical.choice, Quot.sound.
