@@ -18,9 +18,8 @@ so nothing here touches it.
 * **(i) `isSemisimpleRing_H4A`** — transfer of `IsSemisimpleRing` along the
   explicit rank-4 Wedderburn isomorphism `wedderburn₄` of
   `HeckeH4Wedderburn`, with the matrix factors supplied by
-  `MatrixSemisimpleGeneral`, over any commutative semisimple ring — the rank-4 semisimplicity statement
-  the cited `WenzlCriterion` / `SchurElementCriterion` classes carry, now
-  *proved* rather than cited at this rank (mirrors `HeckeH3Semisimple`).
+  `MatrixSemisimpleGeneral`, over any commutative semisimple ring — the rank-4 case of the
+  Geck–Pfeiffer semisimplicity criterion (mirrors `HeckeH3Semisimple`).
 * **(ii) `exists_pairing_ne_zero₄`** — the trace-nondegeneracy half of the
   Wenzl hypothesis pair at the 3→4 rung: whenever the five per-block
   Markov weights are not zero divisors, every nonzero `y ∈ H₄(q)` pairs nontrivially

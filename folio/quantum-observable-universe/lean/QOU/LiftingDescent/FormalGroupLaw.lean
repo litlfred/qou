@@ -147,7 +147,10 @@ variable (R ι) in
 `F = (F_j(X, Y))_{j ∈ ι}` with zero constant terms, `F(X, 0) = X`, `F(0, Y) = Y`, and
 `F(F(X, Y), Z) = F(X, F(Y, Z))`.
 
-Cited result: leitner2005-thesis#definition:4.1.1 (part; missing: 4.1.1.3–4.1.1.5, morphisms, evaluation at the identity, inverse) -/
+Cited result: leitner2005-thesis#definition:4.1.1. Commutativity (4.1.1.2) is `IsComm`, a morphism
+(4.1.1.3) is `Leitner2005.Thesis.DistHom.IsFormalHom`, evaluation at the identity (4.1.1.4) is
+`constantCoeff`, and `existsUnique_inverse` proves that there is exactly one inverse (4.1.1.5, with
+the condition corrected as in `Leitner2005.Thesis.IsInverse`). -/
 structure FormalGroupLaw where
   F : ι → MvPowerSeries (Fin 2 × ι) R
   noConst : NoConst F

@@ -118,6 +118,22 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Ref resolves to library `QOU.Torsion.mass_decomposition_categorical` (lean/QOU/Torsion/mass_decomposition_categorical.lean:51). Its context class carries `mass_decomposes : Prop`, `decomposition_active : mass_decomposes` and `impl_… : mass_decomposes → mass = Σ_{n<N} mass_level n`, so it is self-assuming with a free-Prop carrier. It also states a different decomposition (a sum over tower levels) from the theorem's ‖tr_desc‖ + Σᵢ‖tr_trans(ϱ,pᵢ)‖. The sibling `.lean` proves only the triangle inequality, and equality under non-negativity hypotheses. prf:topological-mass says itself that it gives only an upper bound, and that equality is \"open\". prf:topological-mass-categorical cites lem:topological-mass-cat-eigenspace as an additive split ‖tr τα‖ + ‖tr(α−τα)‖, but that lemma states the Pythagorean m² = a² + b² and stresses \"not additively\". So the proof contradicts the lemma it cites. Its transient step uses the false \"disjoint supports ⇒ norm of sum = sum of norms\". The statement also says the orthogonal splitting makes the mass \"decompose additively\", which is the same error (Pythagoras gives √(a²+b²))"
+      },
+      {
+        "field_hash": {
+          "md": "5d2b335f531a",
+          "ts": "401c122cd8ab",
+          "lean": "2a2ffa6faff2",
+          "lean_statement": "9a8c94565f6c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "81bf583e6731f8f9396874bd2c8624abbca80f35",
+        "notes": "Reviewed with the replacement of conj:topological-mass by prop:topological-mass: statement, narrative proof and Lean agree, and the edited sentences hold."
       }
     ],
     "proof-statement-integrity": [

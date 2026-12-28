@@ -36,7 +36,7 @@ This Lean file follows the Polylogarithm pattern:
 
 Ref: [frobenius1898] Über die Charaktere der symmetrischen Gruppe
 Ref: [macdonald1995] Symmetric Functions and Hall Polynomials, I.7
-Ref: conj:depth-stratified-frobenius-reciprocity.md
+Ref: fsh-guts/retired-blocks/depth-stratified-frobenius-reciprocity (retired page)
 -/
 
 import Mathlib.Data.Real.Basic
