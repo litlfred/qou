@@ -133,7 +133,7 @@ $\chi^{(2,1)}(\mathrm{id}) = d_{(2,1)} = 2$.
 $h^2$ term: $\chi^{(2,1)}(\beta_{\mathrm{Bor}}) = 2 - 3h^4 - h^6$.
 
 Combining: write $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda$
-and take the $h^2$ coefficient. It is
+and take the $h^2$ coefficient. The weights are even in $h$, so it is
 
 $$
   \sum_\lambda \bigl[h^2\bigr] y_\lambda \cdot \chi^\lambda\big|_{h=0}
@@ -147,7 +147,7 @@ and it vanishes by Fact 3.
 
 **Conditions for $h^2 = 0$ in general.**
 
-The argument needs three conditions on $\beta \in B_n$:
+The argument needs three conditions on $\beta \in B_n$ and one on the weights:
 
 1. **Pure braid**: $\pi(\beta) = \mathrm{id} \in S_n$
    (so $\chi^\lambda(\beta)|_{q=1} = d_\lambda$ for all $\lambda$).
@@ -156,6 +156,9 @@ The argument needs three conditions on $\beta \in B_n$:
 3. **No $h^2$ term in the multi-dimensional characters**:
    $[h^2]\chi^\lambda(\beta) = 0$ for every $\lambda$ with
    $y_\lambda|_{h=0} \neq 0$ and $d_\lambda > 1$.
+4. **No linear term in the weights**: $[h]y_\lambda = 0$ for every $\lambda$,
+   as here, where the weights are even in $h$. Otherwise the terms
+   $[h]y_\lambda \cdot [h]\chi^\lambda(\beta)$ also contribute.
 
 Conditions 1 and 2 alone do not suffice, even at $H_3$. The pure,
 writhe-zero braid $\sigma_1^2 \sigma_2^{-2}$ has
