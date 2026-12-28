@@ -29,7 +29,7 @@
     "farkas-lemma",
     "lp-dual"
   ],
-  "leanRef": "qou:QOU.Optimization.lp_strong_duality_uncond",
+  "leanRef": "qou:QOU.Optimization.lp_strong_duality_items",
   "text": "lp-strong-duality.md",
   "provenance": "authored"
 }

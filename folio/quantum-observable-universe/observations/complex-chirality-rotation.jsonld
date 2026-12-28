@@ -29,7 +29,7 @@
     "mirror",
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.Observations.MirrorConjugation.eval_invert_unit_circle",
+  "leanRef": "qou:QOU.Observations.MirrorConjugation.mirror_conjugation_every_item",
   "text": "complex-chirality-rotation.md",
   "leanSource": "complex-chirality-rotation.lean",
   "provenance": "authored"

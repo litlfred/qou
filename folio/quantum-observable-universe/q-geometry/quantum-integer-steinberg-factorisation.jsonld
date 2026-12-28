@@ -23,7 +23,7 @@
     "weyl-character",
     "quantum-integer"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.u_steinberg",
+  "leanRef": "qou:QCalculus.SteinbergFactorisation.steinberg_factorisation_every_item",
   "text": "quantum-integer-steinberg-factorisation.md",
   "provenance": "authored"
 }
