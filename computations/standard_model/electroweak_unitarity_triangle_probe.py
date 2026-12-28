@@ -386,7 +386,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # ── 1. Zero-fit Bring-Schwinger alpha_EM(0; q_0), N_v(q_0), M_W(q_0), M_Z(q_0) ──
     h_hab = q2 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
-    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    # Form-B alpha cubic (comparison arm only): alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em_form_b = _solve_real_cubic_closed_form(
         (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
@@ -396,7 +396,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     alpha_em_bloch = _solve_real_cubic_closed_form(
         -c3_bloch, -h_hab, -t_em, one, two / t_em
     )
-    a2pi = alpha_em_form_b / (two * pi)
+    # Form C alpha (owner tap "Move them all to Form C", 2026-12-27): the shared solver; the
+    # Bloch-B3 cubic above is the same equation, kept as an independent cross-check.
+    from alpha_em_form_c import alpha_form_c
+    alpha_em = alpha_form_c(q0)
+    if abs(alpha_em - alpha_em_bloch) > mp.mpf(10) ** (-(mp.dps - 10)):
+        raise AssertionError("Form C solver and Bloch-B3 cubic disagree")
+    a2pi = alpha_em / (two * pi)
 
     t_ew = q0 * (q2 / two) * q4 * q6 * q8 + one / pi
     # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
@@ -416,13 +422,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     c2_w_os = one / (r_zw ** 2)
     s2_w_os = one - c2_w_os
 
-    mw_over_mp_l0 = mp.sqrt(pi * alpha_em_form_b / s2_w_os) * n_v
+    mw_over_mp_l0 = mp.sqrt(pi * alpha_em / s2_w_os) * n_v
     mz_over_mp_l0 = mw_over_mp_l0 * r_zw
     drho_yt1 = three / (mp.mpf(32) * (pi ** 2))
-    dr_weak_1l = (alpha_em_form_b / (four * pi * s2_w_os)) * (
+    dr_weak_1l = (alpha_em / (four * pi * s2_w_os)) * (
         ((seven - four * s2_w_os) / two) * mp.log(c2_w_os) + six
     )
-    dr_vp_l0 = (alpha_em_form_b / (three * pi)) * (
+    dr_vp_l0 = (alpha_em / (three * pi)) * (
         (mp.log((mz_over_mp_l0 * r_pe) ** 2) - five / three)
         + (mp.log((mz_over_mp_l0 * m_p_cal_mev / m_mu_qou_mev) ** 2) - five / three)
         + (mp.mpf(14) / three) * (mp.log(mz_over_mp_l0 ** 2) - five / three)
@@ -625,7 +631,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     def _be_roberts_mev(z_int: int) -> mp.mpf:
         if z_int <= 0:
             return zero
-        return c_tf_roberts * (alpha_em_form_b ** 2) * m_e_mev * (mp.mpf(z_int) ** (seven / three))
+        return c_tf_roberts * (alpha_em ** 2) * m_e_mev * (mp.mpf(z_int) ** (seven / three))
 
     ame_raw = json.loads((_ROOT / "computations" / "data" / "ame2020.json").read_text(encoding="utf-8"))
     ame_entries = ame_raw["entries"] if isinstance(ame_raw, dict) and "entries" in ame_raw else ame_raw
@@ -669,7 +675,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     s2_os_rel_pct = ((s2_w_os - pdg_s2_onshell) / pdg_s2_onshell) * hundred
 
     # QOU-derived internal alpha_EM^-1(M_Z(q_0); q_0) (zero empirical M_Z or alpha_EM(M_Z) input!)
-    inv_aem_0_qou = one / alpha_em_form_b
+    inv_aem_0_qou = one / alpha_em
     d_inva_vp_qou = (two / (three * pi)) * (
         mp.log(mz_over_mp_l2 * r_pe)
         + mp.log(mz_over_mp_l2 * m_p_cal_mev / m_mu_qou_mev)
@@ -831,7 +837,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "m_e_MeV": fmt(m_e_mev, 25),
             "m_p_calibrated_MeV": fmt(m_p_cal_mev, OUT_DPS),
             "m_pi_charged_MeV": M_PI_CHARGED_STR,
-            "alpha_em_inv_0_form_b_85dps": fmt(inv_aem_0_qou, OUT_DPS),
+            "alpha_em_inv_0_form_c_85dps": fmt(inv_aem_0_qou, OUT_DPS),
+            "alpha_em_inv_0_form_b_85dps": fmt(one / alpha_em_form_b, OUT_DPS),
             "alpha_em_inv_0_bloch_b3_85dps": fmt(one / alpha_em_bloch, OUT_DPS),
             "alpha_em_inv_MZ_qou_85dps": fmt(inv_aem_mz_qou, OUT_DPS),
             "N_v_bring_schwinger_85dps": fmt(n_v, OUT_DPS),

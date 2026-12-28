@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T16:16:10.339885+00:00",
-  "commitSha": "2460d7bc841cd1eac64b1df2c4b6a214444b8de3",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T14:23:03.969656+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "jqd_creutz_area_isolation_and_q_pressure_identities",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 7,
   "computation": "wilson-arealaw-multilevel-tau",
   "scriptFile": "wilson_arealaw_multilevel_tau_probe.py",
   "scriptHash": "175318c939e9",
-  "scriptCommitSha": "2460d7bc841cd1eac64b1df2c4b6a214444b8de3",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -66,15 +66,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
