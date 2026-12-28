@@ -75,7 +75,7 @@ theorem card_twoRow_diag (n : ℕ) :
     have e0 : ν₁.1.rowLen 0 = ν₂.1.rowLen 0 := by (try simp only at e); omega
     apply Subtype.ext
     rw [eq_twoRow_of_rowLen_two_eq_zero ν₁.1 h₁, eq_twoRow_of_rowLen_two_eq_zero ν₂.1 h₂]
-    simp only at e
+    (try simp only at e)
     simp only [e0, e]
   · intro k hk
     simp only [Finset.mem_range] at hk

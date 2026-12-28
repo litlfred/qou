@@ -60,6 +60,10 @@ theorem qNumber_pos {q : ℝ} {n : ℕ} (hq : 0 < q) (hn : 0 < n) :
         linarith
       · linarith
 
+/- Lean 4.35 port: `BraneBoundary` carries a `Type*` field, whose universe is no
+longer generalised automatically; it is pinned as `vTM` in `TopologicalMassDecomposition`. -/
+universe uTM vTM
+
 /-- **A total that is the sum of a baseline and of exceptional contributions**, as a hypothesis on free
     reals. It is not a statement on the mass of `def:mass-identity`: how that mass splits along the tower,
     and why traces do not compute it, is `prop:topological-mass`.

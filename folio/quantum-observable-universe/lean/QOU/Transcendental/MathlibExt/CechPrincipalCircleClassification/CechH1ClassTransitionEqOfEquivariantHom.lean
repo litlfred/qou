@@ -88,7 +88,7 @@ theorem cechH1Class_transition_eq_of_equivariantHom
         ((contPresheaf X G).map a.op (g p) *
           (pullOneCocycle 𝒰₂.obj σ₂.r σ₂.f (toOneCocycle (transition Q s₂))).ev p q a b)
         baseQ := by
-    rw [Q.isMulAction.mul_smul, Q.isMulAction.mul_smul]
+    rw [Q.ismul_smul, Q.ismul_smul]
     -- Simplify `b^* (g q) • baseQ`:
     have hgq : Q.torsor.action.smul (op T) ((contPresheaf X G).map b.op (g q)) baseQ =
         φV T (P.carrier.map (b ≫ σ₁.f q).op (s₁ q.1)) := by
