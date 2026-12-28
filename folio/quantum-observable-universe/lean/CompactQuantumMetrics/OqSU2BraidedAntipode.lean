@@ -245,4 +245,104 @@ theorem bmul_antipode_right (hC : Corep C) (i j : ι) :
     ∑ k, bmul s (C i k ⊗ₜ bS s (C k j)) = if i = j then 1 else 0 := by
   simp only [bS_eq hC, bmul_bS' hC]
 
+section Product
+
+theorem sum_ups₁ {α β γ δ₁ ε ζ M : Type*} [AddCommMonoid M] [Fintype α] [Fintype β] [Fintype γ] [Fintype δ₁] [Fintype ε] [Fintype ζ]
+    (F : α → β → γ → δ₁ → ε → ζ → M) :
+    ∑ x, ∑ y, ∑ p, ∑ q, ∑ w, ∑ z, F x y p q w z =
+      ∑ x, ∑ z, ∑ w, ∑ p, ∑ q, ∑ y, F x y p q w z := by
+  simp only [← Fintype.sum_prod_type']
+  exact Fintype.sum_equiv ⟨fun x => (x.1, x.2.2.2.2.2, x.2.2.2.2.1, x.2.2.1, x.2.2.2.1, x.2.1),
+    fun x => (x.1, x.2.2.2.2.2, x.2.2.2.1, x.2.2.2.2.1, x.2.2.1, x.2.1), fun _ => rfl, fun _ => rfl⟩ _ _ fun _ => rfl
+
+theorem sum_ups₂ {α β γ δ₁ ε M : Type*} [AddCommMonoid M] [Fintype α] [Fintype β] [Fintype γ] [Fintype δ₁] [Fintype ε]
+    (F : α → β → γ → δ₁ → ε → M) :
+    ∑ x, ∑ z, ∑ w, ∑ p, ∑ q, F x z w p q =
+      ∑ q, ∑ x, ∑ z, ∑ w, ∑ p, F x z w p q := by
+  simp only [← Fintype.sum_prod_type']
+  exact Fintype.sum_equiv ⟨fun x => (x.2.2.2.2, x.1, x.2.1, x.2.2.1, x.2.2.2.1),
+    fun x => (x.2.1, x.2.2.1, x.2.2.2.1, x.2.2.2.2, x.1), fun _ => rfl, fun _ => rfl⟩ _ _ fun _ => rfl
+
+theorem sum_ups₃ {α β γ δ₁ M : Type*} [AddCommMonoid M] [Fintype α] [Fintype β] [Fintype γ] [Fintype δ₁]
+    (F : α → β → γ → δ₁ → M) :
+    ∑ q, ∑ z, ∑ w, ∑ p, F q z w p =
+      ∑ p, ∑ q, ∑ w, ∑ z, F q z w p := by
+  simp only [← Fintype.sum_prod_type']
+  exact Fintype.sum_equiv ⟨fun x => (x.2.2.2, x.1, x.2.2.1, x.2.1),
+    fun x => (x.2.1, x.2.2.2, x.2.2.1, x.1), fun _ => rfl, fun _ => rfl⟩ _ _ fun _ => rfl
+
+variable {κ : Type*} [Fintype κ] [DecidableEq κ] {D : κ → κ → OqSU2 R (s ^ 2)}
+
+/-- Drinfeld's functional moves past a coefficient under `r(·, S(y))`. -/
+theorem ups'_move (hC : Corep C) (hD : Corep D) (i c : ι) (k l : κ) :
+    ∑ x, ups' C x c * r (C i x) (S (D k l)) = ∑ x, ups' C i x * r (S (C x c)) (D k l) := by
+  have h := congrArg (fun a => r a (S (D k l))) (ups'_comm hC i c)
+  simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul] at h
+  rw [h]
+  exact Finset.sum_congr rfl fun x _ => congrArg _
+    (r_antipode_antipode (C := fun i j => S (C j i)) (isCorep_antipode hC) hD c x k l)
+
+/-- `r(a, S(b₁)) S(..)`: the two coefficients of `C` and `D` in the second argument change places. -/
+theorem ups'_exchange (hC : Corep C) (hD : Corep D) (i j : ι) (q l : κ) :
+    ∑ x, ∑ z, ∑ w, r (S (D q z)) (C x w) * r (C i x) (S (C w j * D z l)) =
+      ∑ z, ∑ w, r (S (D z l)) (C w j) * ∑ p, r (C i p) (S (D q z)) * ups' C p w := by
+  have h : ∀ x, ∑ z, ∑ w, r (S (D q z)) (C x w) • S (C w j * D z l) =
+      ∑ z, ∑ w, r (S (D z l)) (C w j) • S (D q z * C x w) := fun x => by
+    simp only [antipode_mul]
+    exact exchange_antipode (C := fun i j => S (D j i)) (D := C) (isCorep_antipode hD) hC l q x j
+  calc _ = ∑ x, r (C i x) (∑ z, ∑ w, r (S (D q z)) (C x w) • S (C w j * D z l)) := by
+        simp only [map_sum, map_smul, smul_eq_mul]
+    _ = ∑ x, ∑ z, ∑ w, r (S (D z l)) (C w j) * ∑ p, r (C i p) (S (D q z)) * r (C p x) (S (C x w)) :=
+        Finset.sum_congr rfl fun x _ => by
+          rw [h x]; simp only [map_sum, map_smul, smul_eq_mul, antipode_mul, r_mul_right hC]
+    _ = ∑ z, ∑ w, ∑ x, r (S (D z l)) (C w j) * ∑ p, r (C i p) (S (D q z)) * r (C p x) (S (C x w)) :=
+        (sum_rot₃ fun z w x => r (S (D z l)) (C w j) * ∑ p, r (C i p) (S (D q z)) * r (C p x) (S (C x w))).symm
+    _ = _ := by
+        refine Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun w _ => ?_
+        rw [← Finset.mul_sum, Finset.sum_comm]
+        simp only [ups', Finset.mul_sum]
+
+/-- `υ'(a b) = υ'(a₁) υ'(b₁) r(S(a₂), b₂) r(S(b₃), a₃)`, on matrix coefficients. -/
+theorem ups'_mul (hC : Corep C) (hD : Corep D) (i j : ι) (k l : κ) :
+    ups' (fun x y : ι × κ => C x.1 y.1 * D x.2 y.2) (i, k) (j, l) =
+      ∑ p, ∑ q, (ups' C i p * ups' D k q) * ∑ w, ∑ z, r (S (C p w)) (D q z) * r (S (D z l)) (C w j) := by
+  have hE := isCorep_antipode hC
+  have hF := isCorep_antipode hD
+  have h1 : ∀ x y, r (C i x * D k y) (S (C x j * D y l)) =
+      ∑ p, ∑ q, (∑ w, r (C i p) (S (C w j)) * r (D k q) (S (C x w))) *
+        ∑ z, r (C p x) (S (D z l)) * r (D q y) (S (D y z)) := fun x y => by
+    rw [antipode_mul, r_mul_right (isCorep_mul hC hD) (i, k) (x, y), Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
+    rw [r_mul_left hE _ _ j x, r_mul_left hF _ _ l y]
+  have h2 : ∀ x z w, ∑ p, r (C i p) (S (C w j)) * r (C p x) (S (D z l)) = r (C i x) (S (C w j * D z l)) :=
+    fun x z w => by rw [antipode_mul, r_mul_right hC]
+  calc _ = ∑ x, ∑ y, ∑ p, ∑ q, ∑ w, ∑ z, (r (C i p) (S (C w j)) * r (D k q) (S (C x w))) *
+          (r (C p x) (S (D z l)) * r (D q y) (S (D y z))) := by
+        simp only [← Finset.sum_mul_sum, ← h1]; rw [ups', Fintype.sum_prod_type]
+    _ = ∑ x, ∑ z, ∑ w, ∑ p, ∑ q, ∑ y, (r (C i p) (S (C w j)) * r (D k q) (S (C x w))) *
+          (r (C p x) (S (D z l)) * r (D q y) (S (D y z))) := sum_ups₁ _
+    _ = ∑ x, ∑ z, ∑ w, ∑ p, (r (C i p) (S (C w j)) * r (C p x) (S (D z l))) *
+          ∑ q, ups' D q z * r (D k q) (S (C x w)) := by
+        refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun w _ =>
+          Finset.sum_congr rfl fun p _ => ?_
+        simp only [ups', Finset.mul_sum, Finset.sum_mul]
+        exact Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun y _ => by ring
+    _ = ∑ x, ∑ z, ∑ w, ∑ p, ∑ q, (r (C i p) (S (C w j)) * r (C p x) (S (D z l))) *
+          (ups' D k q * r (S (D q z)) (C x w)) := by simp only [ups'_move hD hC, Finset.mul_sum]
+    _ = ∑ q, ∑ x, ∑ z, ∑ w, ∑ p, (r (C i p) (S (C w j)) * r (C p x) (S (D z l))) *
+          (ups' D k q * r (S (D q z)) (C x w)) := sum_ups₂ _
+    _ = ∑ q, ups' D k q * ∑ x, ∑ z, ∑ w, r (S (D q z)) (C x w) * r (C i x) (S (C w j * D z l)) := by
+        simp only [← h2, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun z _ =>
+          Finset.sum_congr rfl fun w _ => Finset.sum_congr rfl fun p _ => by ring
+    _ = ∑ q, ∑ z, ∑ w, ∑ p, (ups' C i p * ups' D k q) * (r (S (C p w)) (D q z) * r (S (D z l)) (C w j)) := by
+        simp only [ups'_exchange hC hD, mul_comm (r (C i _) _) (ups' C _ _), ups'_move hC hD, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun w _ =>
+          Finset.sum_congr rfl fun p _ => by ring
+    _ = ∑ p, ∑ q, ∑ w, ∑ z, (ups' C i p * ups' D k q) * (r (S (C p w)) (D q z) * r (S (D z l)) (C w j)) :=
+        sum_ups₃ _
+    _ = _ := by simp only [Finset.mul_sum]
+
+end Product
+
 end QOU.AlgebraicSubstrate.OqSU2.Transmutation
