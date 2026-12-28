@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-circle-modes-miss-atomic-shells",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:circle-modes-miss-atomic-shells",
+  "kind": "proof",
+  "title": "Proof that Fourier modes along a knot do not count the shells of an atom",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-circle-modes-miss-atomic-shells"
+  ],
+  "leanRef": "qou:MathlibExt.CircleModeCount.circle_modes_miss_shells",
+  "leanVerified": true,
+  "text": "circle-modes-miss-atomic-shells-proof.md",
+  "provenance": "authored"
+}

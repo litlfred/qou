@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lei1",
+  "dcterms:title": "Prove Kuniba–Okado–Yamada Theorem 5 (Γ = Φ) beyond type A2, starting with C2",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T16:54:52Z",
+  "dcterms:modified": "2026-12-28T20:02:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lei1--prove-kunibaokadoyamada-theorem-5-%CE%B3-%CF%86-beyond-typ.md"
+  },
+  "dcterms:description": "Split from qou-w2k8 (PR 21332). koy_gamma_eq_phi proves arXiv 1302.6298v3 Theorem 5 in type A2 only. Prove it for C2 next, and then for every type the theorem covers, as generally as possible, over a commutative ring.\n\n## 2026-12-28 16:55Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).\n\n\n\n## 2026-12-28 20:02Z\nTheorem 5 is proved for every type in the paper (A to G), over a commutative ring, in litlfred/qou#21393. The owner approved it, and it lands after the Lean 4.35 port. Close this bean only when the PR merges."
+}
