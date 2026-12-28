@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.Circles
+import QOU.Transcendental.MathlibExt.Rado.Circles
 
 /-!
 # Cutting a round circle into arcs at marked points
@@ -267,7 +267,6 @@ even marks are the given turns, the odd marks are the midpoints. -/
 theorem exists_marks (M : Finset ℝ) (hM : ∀ u ∈ M, 0 ≤ u ∧ u < 1) (h3 : 3 ≤ M.card) :
     ∃ (T : ℕ → ℝ) (n : ℕ), 6 ≤ n ∧ n % 2 = 0 ∧ (∀ k < n, T k < T (k + 1)) ∧
       T n = T 0 + 1 ∧ ∀ u ∈ M, ∃ a ≤ n, a % 2 = 0 ∧ T a = u := by
-  classical
   set r := M.card with hr
   have hr0 : 0 < r := by omega
   set f := M.orderEmbOfFin rfl

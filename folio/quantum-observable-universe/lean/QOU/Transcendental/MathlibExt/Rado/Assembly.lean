@@ -1,8 +1,8 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.Glue
-import MathlibExt.Rado.Fan
+import QOU.Transcendental.MathlibExt.Rado.Glue
+import QOU.Transcendental.MathlibExt.Rado.Fan
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
@@ -76,8 +76,6 @@ namespace CellStructure
 
 attribute [instance] fintypeS fintypeF
 
-open scoped Classical
-
 variable {X : Type} [TopologicalSpace X] (C : CellStructure X)
 
 theorem norm_cis (θ : ℝ) : ‖cis θ‖ = 1 := Complex.norm_exp_ofReal_mul_I θ
@@ -144,6 +142,8 @@ theorem ι_injective (f : C.F) : Function.Injective (C.ι f) := by
   · exact congrArg some (cis_injOn hm (mem_univ i) (mem_univ j) (C.Φ_inj f (hc _) (hc _) h))
 
 /-! ### The vertex set and the pushforward of fan coordinates -/
+
+variable [DecidableEq X]
 
 /-- All cone vertices. -/
 noncomputable def verts : Finset X := Finset.univ.biUnion fun f => Finset.univ.image (C.ι f)
@@ -514,18 +514,22 @@ theorem exists_of_mem_realization {x : C.V → ℝ} (hx : x ∈ realization C.K)
 
 variable [Nonempty X]
 
+/-- The cells that reach the coordinates `x` all give the same point. -/
+theorem exists_G (x : C.V → ℝ) :
+    ∃ y, ∀ f z, ‖z‖ ≤ 1 → C.push f (Fan.ψ (C.m f) z) = x → C.Φ f z = y := by
+  by_cases h : ∃ f z, ‖z‖ ≤ 1 ∧ C.push f (Fan.ψ (C.m f) z) = x
+  · obtain ⟨f, z, hz, rfl⟩ := h
+    exact ⟨C.Φ f z, fun g w hw he => C.Φ_eq_of_push_eq hw hz he⟩
+  · obtain ⟨y⟩ := ‹Nonempty X›
+    exact ⟨y, fun f z hz he => absurd ⟨f, z, hz, he⟩ h⟩
+
 /-- The map from the realization: on the cone of a cell, the cell map. -/
 noncomputable def G (x : C.V → ℝ) : X :=
-  if h : ∃ f z, ‖z‖ ≤ 1 ∧ C.push f (Fan.ψ (C.m f) z) = x then
-    C.Φ h.choose h.choose_spec.choose
-  else Classical.arbitrary X
+  (C.exists_G x).choose
 
 theorem G_push (f : C.F) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     C.G (C.push f (Fan.ψ (C.m f) z)) = C.Φ f z := by
-  have h : ∃ f' z', ‖z'‖ ≤ 1 ∧ C.push f' (Fan.ψ (C.m f') z') = C.push f (Fan.ψ (C.m f) z) :=
-    ⟨f, z, hz, rfl⟩
-  rw [G, dif_pos h]
-  exact C.Φ_eq_of_push_eq h.choose_spec.choose_spec.1 hz h.choose_spec.choose_spec.2
+  exact ((C.exists_G _).choose_spec f z hz rfl).symm
 
 theorem continuousOn_G {s : Finset C.V} (hs : s ∈ C.K) : ContinuousOn C.G (simplex s) := by
   obtain ⟨f, t, ht, rfl⟩ := C.mem_K.1 hs

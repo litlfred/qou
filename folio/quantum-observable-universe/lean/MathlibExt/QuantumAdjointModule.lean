@@ -123,16 +123,16 @@ lemma sum_cf (x : VV n A) : x = ∑ a, ∑ b, cf a b x • eb a b := by
 variable (q : Aˣ)
 
 lemma E_eb (i : Fin n) (a b : Fin (n + 1)) : (vecVecDual n q).E i (eb a b)
-    = (if a = i.succ then (((kap q i b)⁻¹ : Aˣ) : A) • eb i.castSucc b else 0)
+    = (if a = i.succ then (((vecKap q i b)⁻¹ : Aˣ) : A) • eb i.castSucc b else 0)
         - (if b = i.castSucc then (q : A) • eb a i.succ else 0) := tensor_E_basis q i a b
 
 lemma F_eb (i : Fin n) (a b : Fin (n + 1)) : (vecVecDual n q).F i (eb a b)
     = (if a = i.castSucc then eb i.succ b else 0)
-        - (if b = i.succ then ((((kap q i a)⁻¹ * q⁻¹ : Aˣ) : A)) • eb a i.castSucc else 0) :=
+        - (if b = i.succ then ((((vecKap q i a)⁻¹ * q⁻¹ : Aˣ) : A)) • eb a i.castSucc else 0) :=
   tensor_F_basis q i a b
 
 lemma cf_E (i : Fin n) (a b : Fin (n + 1)) : cf a b ∘ₗ (vecVecDual n q).E i
-    = (if a = i.castSucc then (((kap q i b)⁻¹ : Aˣ) : A) • cf i.succ b else 0)
+    = (if a = i.castSucc then (((vecKap q i b)⁻¹ : Aˣ) : A) • cf i.succ b else 0)
         - (if b = i.succ then (q : A) • cf a i.castSucc else 0) := by
   refine hom_ext fun c d => ?_
   rw [LinearMap.comp_apply, E_eb, LinearMap.sub_apply, map_sub]
@@ -145,7 +145,7 @@ lemma cf_E (i : Fin n) (a b : Fin (n + 1)) : cf a b ∘ₗ (vecVecDual n q).E i
 
 lemma cf_F (i : Fin n) (a b : Fin (n + 1)) : cf a b ∘ₗ (vecVecDual n q).F i
     = (if a = i.succ then cf i.castSucc b else 0)
-        - (if b = i.castSucc then (((kap q i a)⁻¹ * q⁻¹ : Aˣ) : A) • cf a i.succ else 0) := by
+        - (if b = i.castSucc then (((vecKap q i a)⁻¹ * q⁻¹ : Aˣ) : A) • cf a i.succ else 0) := by
   refine hom_ext fun c d => ?_
   rw [LinearMap.comp_apply, F_eb, LinearMap.sub_apply, map_sub]
   simp only [eq_comm (a := a) (b := i.succ), eq_comm (a := b) (b := i.castSucc)]
@@ -155,15 +155,15 @@ lemma cf_F (i : Fin n) (a b : Fin (n + 1)) : cf a b ∘ₗ (vecVecDual n q).F i
   · by_cases h1 : d = i.succ <;> by_cases h2 : i.castSucc = b <;> by_cases h3 : c = a <;>
       simp [h1, h2, h3, cf_eb]
 
-lemma kap_castSucc (i : Fin n) : kap q i i.castSucc = q := by simp [kap, vwt]
+lemma kap_castSucc (i : Fin n) : vecKap q i i.castSucc = q := by simp [vecKap, vwt]
 
-lemma kap_succ (i : Fin n) : kap q i i.succ = q⁻¹ := by simp [kap, vwt]
+lemma kap_succ (i : Fin n) : vecKap q i i.succ = q⁻¹ := by simp [vecKap, vwt]
 
 lemma kap_of_ne (i : Fin n) {b : Fin (n + 1)} (h1 : b ≠ i.castSucc) (h2 : b ≠ i.succ) :
-    kap q i b = 1 := by
+    vecKap q i b = 1 := by
   have h1' : (b : ℕ) ≠ i := fun h => h1 (Fin.ext h)
   have h2' : (b : ℕ) ≠ i + 1 := fun h => h2 (Fin.ext h)
-  rw [kap, vwt, if_neg h1', if_neg h2', sub_zero, zpow_zero]
+  rw [vecKap, vwt, if_neg h1', if_neg h2', sub_zero, zpow_zero]
 
 lemma cs_ne_su (i : Fin n) : i.castSucc ≠ i.succ := (clt _).ne
 
@@ -301,10 +301,10 @@ lemma EE_eb {i j : Fin n} (hij : j.castSucc = i.succ) (c d : Fin (n + 1)) :
       kap_of_ne q i hps.symm (hij ▸ hrs.symm), inv_one, Units.val_one, one_smul, sub_zero]
     module
   have h1 : (vecVecDual n q).E i ((vecVecDual n q).E j (eb c d))
-      = (if c = j.succ then (((kap q j d)⁻¹ : Aˣ) : A) • ((((kap q i d)⁻¹ : Aˣ) : A) • eb i.castSucc d
+      = (if c = j.succ then (((vecKap q j d)⁻¹ : Aˣ) : A) • ((((vecKap q i d)⁻¹ : Aˣ) : A) • eb i.castSucc d
           - if d = i.castSucc then (q : A) • eb j.castSucc j.castSucc else 0) else 0)
         - (if d = j.castSucc ∧ c = j.castSucc then
-            (q : A) • (((kap q i j.succ)⁻¹ : Aˣ) : A) • eb i.castSucc j.succ else 0) := by
+            (q : A) • (((vecKap q i j.succ)⁻¹ : Aˣ) : A) • eb i.castSucc j.succ else 0) := by
     rw [E_eb, map_sub]
     congr 1
     · split_ifs with h2 h3
@@ -319,7 +319,7 @@ lemma EE_eb {i j : Fin n} (hij : j.castSucc = i.succ) (c d : Fin (n + 1)) :
       · rw [if_neg h2, if_neg fun h => h2 h.1, map_zero]
   rw [h1, map_sub, map_sub]
   have h0 : (vecVecDual n q).E i ((vecVecDual n q).E j (if d = j.castSucc ∧ c = j.castSucc then
-      (q : A) • (((kap q i j.succ)⁻¹ : Aˣ) : A) • eb i.castSucc j.succ else 0)) = 0 := by
+      (q : A) • (((vecKap q i j.succ)⁻¹ : Aˣ) : A) • eb i.castSucc j.succ else 0)) = 0 := by
     split_ifs
     · rw [map_smul, map_smul, map_smul, map_smul, hP, smul_zero, smul_zero]
     · rw [map_zero, map_zero]
@@ -445,7 +445,7 @@ theorem qtr_F (i : Fin n) (x : VV n A) : qtr q ((vecVecDual n q).F i x) = 0 := b
 /-- `cup` is killed by `E_i`. -/
 theorem E_cup (i : Fin n) : (vecVecDual n q).E i (cup n A) = 0 := by
   rw [cup, map_sum, Finset.sum_congr rfl fun a _ => E_eb q i a a, Finset.sum_sub_distrib,
-    Finset.sum_ite_eq' Finset.univ i.succ (fun a => (((kap q i a)⁻¹ : Aˣ) : A) • eb i.castSucc a),
+    Finset.sum_ite_eq' Finset.univ i.succ (fun a => (((vecKap q i a)⁻¹ : Aˣ) : A) • eb i.castSucc a),
     Finset.sum_ite_eq' Finset.univ i.castSucc (fun a => (q : A) • eb a i.succ),
     if_pos (Finset.mem_univ _), if_pos (Finset.mem_univ _), kap_succ, inv_inv, sub_self]
 
@@ -454,7 +454,7 @@ theorem F_cup (i : Fin n) : (vecVecDual n q).F i (cup n A) = 0 := by
   rw [cup, map_sum, Finset.sum_congr rfl fun a _ => F_eb q i a a, Finset.sum_sub_distrib,
     Finset.sum_ite_eq' Finset.univ i.castSucc (fun a => eb i.succ a),
     Finset.sum_ite_eq' Finset.univ i.succ
-      (fun a => (((kap q i a)⁻¹ * q⁻¹ : Aˣ) : A) • eb a i.castSucc),
+      (fun a => (((vecKap q i a)⁻¹ * q⁻¹ : Aˣ) : A) • eb a i.castSucc),
     if_pos (Finset.mem_univ _), if_pos (Finset.mem_univ _), kap_succ, inv_inv, mul_inv_cancel,
     Units.val_one, one_smul, sub_self]
 

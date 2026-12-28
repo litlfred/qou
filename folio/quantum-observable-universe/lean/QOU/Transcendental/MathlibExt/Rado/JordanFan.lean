@@ -1,8 +1,8 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.Fan
-import MathlibExt.Rado.ConvexDisc
+import QOU.Transcendental.MathlibExt.Rado.Fan
+import QOU.Transcendental.MathlibExt.Rado.ConvexDisc
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
@@ -64,12 +64,12 @@ variable {C : Set Plane} {m : ℕ}
 /-- The chosen homeomorphism of the closed disc onto the Jordan region. -/
 noncomputable def discRegionHomeo (hC : IsJordanCurve C) (φ : sphere (0 : ℂ) 1 ≃ₜ C) :
     closedBall (0 : ℂ) 1 ≃ₜ ↥(C ∪ inside C) :=
-  Classical.choose (exists_disc_homeomorph hC φ)
+  (exists_disc_homeomorph hC φ).choose
 
 theorem discRegionHomeo_sphere (hC : IsJordanCurve C) (φ : sphere (0 : ℂ) 1 ≃ₜ C) (z : ℂ)
     (hz : z ∈ sphere (0 : ℂ) 1) :
     (discRegionHomeo hC φ ⟨z, sphere_subset_closedBall hz⟩ : Plane) = φ ⟨z, hz⟩ :=
-  Classical.choose_spec (exists_disc_homeomorph hC φ) z hz
+  (exists_disc_homeomorph hC φ).choose_spec z hz
 
 /-- The fan triangulation of a closed Jordan region, coning an interior point to the `m ≥ 3`
 boundary points `φ (exp (2πik/m · i))`. -/

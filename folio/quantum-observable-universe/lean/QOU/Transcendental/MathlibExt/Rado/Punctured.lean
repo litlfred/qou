@@ -1,4 +1,4 @@
-import MathlibExt.Rado.Triangulation
+import QOU.Transcendental.MathlibExt.Rado.Triangulation
 import Mathlib.Analysis.Convex.Star
 
 /-!

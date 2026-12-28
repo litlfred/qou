@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.ChartCells
+import QOU.Transcendental.MathlibExt.Rado.ChartCells
 
 /-!
 # A chart cell, back on the surface

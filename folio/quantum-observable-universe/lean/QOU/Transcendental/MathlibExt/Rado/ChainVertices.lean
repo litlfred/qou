@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.ChainOrder
+import QOU.Transcendental.MathlibExt.Rado.ChainOrder
 
 /-!
 # Paths from vertex sequences, and the inside of a round circle

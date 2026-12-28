@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.Crosscut
+import QOU.Transcendental.MathlibExt.Rado.Crosscut
 
 /-!
 # Cutting a Jordan domain along finitely many arcs

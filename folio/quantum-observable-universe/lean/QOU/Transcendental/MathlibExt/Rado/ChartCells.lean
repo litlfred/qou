@@ -1,8 +1,8 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.ChartRuns
-import MathlibExt.Rado.ChainOrder
+import QOU.Transcendental.MathlibExt.Rado.ChartRuns
+import QOU.Transcendental.MathlibExt.Rado.ChainOrder
 
 /-!
 # The cells of one disc
@@ -19,7 +19,7 @@ No axiom, no `sorry`.
 
 namespace MathlibExt.Rado
 
-open Set Metric Complex Arcs Schoenflies Classical
+open Set Metric Complex Arcs Schoenflies
 
 namespace Segs
 

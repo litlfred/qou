@@ -1,4 +1,4 @@
-import MathlibExt.Rado.Punctured
+import QOU.Transcendental.MathlibExt.Rado.Punctured
 import MathlibExt.RegularQuotient
 import QOU.Transcendental.RadoBridge.InterOpenLocPath
 import Mathlib.Analysis.Convex.Contractible

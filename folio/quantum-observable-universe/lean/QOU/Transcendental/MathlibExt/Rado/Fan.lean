@@ -1,4 +1,4 @@
-import MathlibExt.Rado.Triangulation
+import QOU.Transcendental.MathlibExt.Rado.Triangulation
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.Normed.Group.AddCircle
 

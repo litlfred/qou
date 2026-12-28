@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.FaceCells
+import QOU.Transcendental.MathlibExt.Rado.FaceCells
 
 /-!
 # The cell structure of a good cover
@@ -69,14 +69,13 @@ theorem interior_γ_eq_empty (i : ι) : interior (d i).γ = ∅ := by
 
 include hfin in
 theorem dense_compl_Γ : Dense (Γ d)ᶜ := by
-  classical
   haveI := Fintype.ofFinite ι
   have h : ∀ s : Finset ι, Dense (⋂ i ∈ s, (d i).γᶜ) := by
     intro s
-    induction s using Finset.induction_on with
+    induction s using Finset.cons_induction with
     | empty => simp
-    | insert a s _ ih =>
-      rw [Finset.set_biInter_insert]
+    | cons a s _ ih =>
+      simp only [Finset.mem_cons, iInter_iInter_eq_or_left]
       exact (interior_eq_empty_iff_dense_compl.1 (interior_γ_eq_empty d hfin a)).inter_of_isOpen_left
         ih (d a).isCompact_γ.isClosed.isOpen_compl
   have := h Finset.univ
@@ -87,7 +86,6 @@ include hfin in
 /-- **The cell structure of a good cover.** -/
 theorem exists_cellStructure (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).E)
     (hcov : ⋃ i, (d i).E = univ) : Nonempty (CellStructure X) := by
-  classical
   haveI := Fintype.ofFinite ι
   -- the cells of every disc
   have hcells := fun m => chart_cells d hfin m (fun j hj => hnot j m hj)
@@ -110,10 +108,12 @@ theorem exists_cellStructure (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).
   have hdiscs := fun f : 𝒰 => (hcycF f).exists_disc (sys d hfin (mF f))
   choose Ψ hΨ using hdiscs
   have h0 : (0 : ℂ) ∈ closedBall (0 : ℂ) 1 := mem_closedBall_self zero_le_one
-  let Φ : 𝒰 → ℂ → X := fun f w =>
-    if h : w ∈ closedBall (0 : ℂ) 1 then g d (mF f) (Ψ f ⟨w, h⟩) else g d (mF f) (Ψ f ⟨0, h0⟩)
-  have hΦ : ∀ f w (h : w ∈ closedBall (0 : ℂ) 1), Φ f w = g d (mF f) (Ψ f ⟨w, h⟩) :=
-    fun f w h => dif_pos h
+  have hΦex : ∀ (f : 𝒰) (w : ℂ),
+      ∃ y, ∀ h : w ∈ closedBall (0 : ℂ) 1, y = g d (mF f) (Ψ f ⟨w, h⟩) := fun f w => by
+    by_cases h : w ∈ closedBall (0 : ℂ) 1
+    · exact ⟨g d (mF f) (Ψ f ⟨w, h⟩), fun _ => rfl⟩
+    · exact ⟨g d (mF f) (Ψ f ⟨0, h0⟩), fun h' => absurd h' h⟩
+  choose Φ hΦ using hΦex
   have hΨsub : ∀ f (w : closedBall (0 : ℂ) 1), (Ψ f w : Plane) ∈
       closedBall (cplx (d (mF f)).c) (d (mF f)).ρ := fun f w =>
     inside_union_subset d hfin _ (hcycF f) (hinF f) (union_comm _ _ ▸ (Ψ f w).2)

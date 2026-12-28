@@ -86,6 +86,8 @@ theorem exists_isFundamentalDomain_SLZ [MeasurableSpace (SLR n)] [BorelSpace (SL
     have := (stdB n).toBasis.linearIndependent.map' (SLR.toEnd g).toLinearMap
       (LinearMap.ker_eq_bot.mpr hinj)
     convert this using 1
+    funext i
+    simp
   -- the real endomorphism of an integral one
   set W := WithLp.linearEquiv 2 ℝ (Fin n → ℝ)
   let realMap (e : (Fin n → ℤ) →ₗ[ℤ] Fin n → ℤ) : E →ₗ[ℝ] E :=
@@ -152,7 +154,8 @@ theorem exists_isFundamentalDomain_SLZ [MeasurableSpace (SLR n)] [BorelSpace (SL
     obtain ⟨γ, hγ, hγx⟩ := mkSLR e he
     refine ⟨γ, hγ, ?_⟩
     change IsSiegel (ip _) t u fun i => SLR.toEnd (g * γ) (stdB n i)
-    convert hS using 2 with i
+    convert hS using 2
+    rename_i i
     change SLR.toEnd g (SLR.toEnd γ (stdB n i)) = _
     rw [hγx, hsum (realMap e (stdB n i)), map_sum]
     refine Finset.sum_congr rfl fun j _ => ?_

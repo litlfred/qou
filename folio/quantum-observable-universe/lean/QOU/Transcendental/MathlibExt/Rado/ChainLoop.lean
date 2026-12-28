@@ -1,9 +1,9 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.Chains
-import MathlibExt.Rado.Assembly
-import MathlibExt.Rado.JordanFan
+import QOU.Transcendental.MathlibExt.Rado.Chains
+import QOU.Transcendental.MathlibExt.Rado.Assembly
+import QOU.Transcendental.MathlibExt.Rado.JordanFan
 
 /-!
 # The boundary loop of a cycle of arcs
