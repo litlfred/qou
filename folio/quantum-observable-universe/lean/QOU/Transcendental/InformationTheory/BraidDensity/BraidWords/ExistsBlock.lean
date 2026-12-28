@@ -32,7 +32,7 @@ theorem exists_block {n : ℕ} (c : V) {g : EuclideanSpace ℂ (P B.toData n c) 
   have hGc : G c = g := Function.update_self _ _ _
   have hGd : ∀ d, d ≠ c → G d = 1 := fun d hd => Function.update_of_ne hd _ _
   obtain ⟨u1, u2⟩ := Unitary.mem_iff.1 hg
-  refine ⟨Unitary.mem_iff.2 ⟨funext fun d => ?_, funext fun d => ?_⟩, fun d => ?_⟩
+  refine ⟨(Unitary.mem_iff (R := Lev B.toData n)).2 ⟨funext fun d => ?_, funext fun d => ?_⟩, fun d => ?_⟩
   · show star (G d) * G d = 1
     by_cases hd : d = c
     · subst hd; rw [hGc]; exact u1
@@ -41,7 +41,7 @@ theorem exists_block {n : ℕ} (c : V) {g : EuclideanSpace ℂ (P B.toData n c) 
     by_cases hd : d = c
     · subst hd; rw [hGc]; exact u2
     · rw [hGd d hd, star_one, one_mul]
-  · show LinearMap.det (G d).toLinearMap = 1
+  · refine (LinearMap.det_conj (G d).toLinearMap (WithLp.linearEquiv 2 ℂ (P B.toData n d → ℂ))).trans ?_
     by_cases hd : d = c
     · subst hd; rw [hGc]; exact hdet
     · rw [hGd d hd]; exact LinearMap.det_id

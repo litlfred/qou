@@ -37,14 +37,14 @@ theorem laplace_complex_phase {g : ℝ → ℂ} {a b y₀ c K : ℝ} {κ A : ℂ
       exact Complex.continuous_exp.comp_continuousOn
         (continuousOn_const.mul (hG.sub continuousOn_const))
     refine measurable_of_restrict_of_restrict_compl (measurableSet_Icc (a := a) (b := b)) ?_ ?_
-    · have : (Icc a b).restrict (f N) =
-          (Icc a b).restrict fun y => exp (N * (g y - g y₀)) * F N y := by
+    · have : (Icc a b).domRestrict (f N) =
+          (Icc a b).domRestrict fun y => exp (N * (g y - g y₀)) * F N y := by
         funext y; simp [hg]
       rw [this]; exact (continuousOn_iff_continuous_restrict.1 hc1).measurable
-    · have : (Icc a b)ᶜ.restrict (f N) = fun _ => (0 : ℂ) := by
+    · have : (Icc a b)ᶜ.domRestrict (f N) = fun _ => (0 : ℂ) := by
         funext y
         have := y.2
-        simp only [hg, restrict_apply]
+        simp only [hg, domRestrict_apply]
         exact indicator_of_notMem this _
       rw [this]; exact measurable_const
   have h1 : ∀ᶠ N : ℕ in atTop, (√N : ℂ) * ∫ y in a..b, exp (N * (g y - g y₀)) * F N y =

@@ -124,6 +124,7 @@ theorem integral_closed_box [T2Space M] [MeasurableSpace M] [BorelSpace M] {μ :
         ((hci ht 2).mul (((hci hbc 0).mul (hci hac 1)).sub ((hci hbc 1).mul (hci hac 0))))))
     refine hP.congr fun u hu => ?_
     change ρ (e.symm u) * β (e.symm u) (ξ (e.symm u)) - θ (e.symm u) (w (e.symm u)) = _
+    beta_reduce
     rw [← wedge_field_coord hw (hsub hu), form_field β ξ (hsub hu), form_field θ w (hsub hu)]
     simp only [dVec_eq hα (hsub hu), Fin.sum_univ_three]
     linear_combination -(ρ (e.symm u) * (coeffVec β x₀ u 0 * coord ξ x₀ u 0 +
