@@ -1,4 +1,4 @@
-import BraidKnotOctonion.TrefoilOperatorAlgebra
+import BraidKnotOctonion.TrefoilOperatorUnitary
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
@@ -10,33 +10,6 @@ Archimedean step: T1 trefoil_operators_every_item (the entries are values of the
 namespace QOU.Transcendental.TrefoilOperators
 
 open QOU.BraidKnot.TrefoilOperators Complex
-
-/-- `f` preserves the hermitian product. -/
-def IsUnitary (f : Module.End ℂ (Fin 2 → ℂ)) : Prop := ∀ v w, ∑ i, star (f v i) * f w i = ∑ i, star (v i) * w i
-
-theorem dg_unitary {a b : ℂ} (ha : star a * a = 1) (hb : star b * b = 1) : IsUnitary (dg a b) := fun v w => by
-  simp only [Fin.sum_univ_two, dg_apply, Matrix.cons_val_zero, Matrix.cons_val_one, star_mul']
-  linear_combination (star (v 0) * w 0) * ha + (star (v 1) * w 1) * hb
-
-theorem ad_unitary {a b : ℂ} (ha : star a * a = 1) (hb : star b * b = 1) : IsUnitary (ad a b) := fun v w => by
-  simp only [Fin.sum_univ_two, ad_apply, Matrix.cons_val_zero, Matrix.cons_val_one, star_mul']
-  linear_combination (star (v 1) * w 1) * ha + (star (v 0) * w 0) * hb
-
-/-- The eigenvalues of a diagonal endomorphism are its entries. -/
-theorem eigen_dg (a b x : ℂ) : (∃ v : Fin 2 → ℂ, v ≠ 0 ∧ dg a b v = x • v) ↔ x = a ∨ x = b := by
-  simp only [dg_apply]
-  constructor
-  · rintro ⟨v, hv, h⟩
-    have h0 := congrFun h 0
-    have h1 := congrFun h 1
-    simp at h0 h1
-    by_cases v0 : v 0 = 0
-    · refine Or.inr (h1.resolve_right fun v1 => hv (funext fun i => ?_)).symm
-      fin_cases i <;> simp [v0, v1]
-    · exact Or.inl (h0.resolve_right v0).symm
-  · rintro (rfl | rfl)
-    · exact ⟨![1, 0], fun h => by simpa using congrFun h 0, by ext i; fin_cases i <;> simp⟩
-    · exact ⟨![0, 1], fun h => by simpa using congrFun h 1, by ext i; fin_cases i <;> simp⟩
 
 /-- **Every item of the page.** The relations hold over every commutative ring with a unit `ζ` such that `ζ⁶ = -1`; there `α`, `s₁`, `s₂`
 have the entries `ζ²`, `ζ⁻²` on the diagonal, and `ζ³`, `ζ³` and `ζ⁷`, `ζ⁻¹` off the diagonal. In the complex numbers `ζ = e^{iπ/6}`:

@@ -2455,7 +2455,7 @@
 | [ex:hydrogen-partition-function](#ex:hydrogen-partition-function) | Partition function for monatomic hydrogen | Ch 31 | — |
 | [ex:qou-motivic-galois-instance-per-cell](#ex:qou-motivic-galois-instance-per-cell) | Per-cell $\mathrm{Frob}_p$ data for the QOU instance | Ch 11 | — |
 | [ex:per-nucleon-channel-decomposition](#ex:per-nucleon-channel-decomposition) | Per-nucleon channel data for proton and neutron | Ch 25 | — |
-| [ex:positive-dagger-su2](#ex:positive-dagger-su2) | Positive-definite dagger in $\mathrm{SU}(2)$ | Ch 2 | [`QOU.BraidKnot.PositiveDaggerSU2.positive_dagger_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.PositiveDaggerSU2/QOU.BraidKnot.PositiveDaggerSU2.positive_dagger_every_item) |
+| [ex:positive-dagger-su2](#ex:positive-dagger-su2) | Positive-definite dagger in $\mathrm{SU}(2)$ | Ch 2 | [`QOU.BraidKnot.PositiveDaggerSU2.positive_dagger_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem/QOU.BraidKnot.PositiveDaggerSU2.positive_dagger_every_item) |
 | [ex:projective-line-su2](#ex:projective-line-su2) | Projective line for $\mathrm{SU}(2)$ | Ch 4 | [`QOU.Examples.su2ProjectiveLine`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.ProjectiveLineSu2/QOU.Examples.su2ProjectiveLine) |
 | [ex:nucleon-hecke-element-examples](#ex:nucleon-hecke-element-examples) | Proton and neutron Hecke elements | Ch 20 | — |
 | [ex:quantum-characteristic-classes-su2](#ex:quantum-characteristic-classes-su2) | Quantum characteristic classes for $\mathrm{SU}(2)$ | Ch 6 | — |

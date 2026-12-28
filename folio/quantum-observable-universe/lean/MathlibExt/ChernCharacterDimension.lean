@@ -4,6 +4,7 @@ import MathlibExt.SL2UnitaryIrreducible
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.GroupTheory.FreeAbelianGroup
 import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Coevaluation
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.LinearAlgebra.Basis.Basic
 
@@ -21,7 +22,10 @@ import Mathlib.LinearAlgebra.Basis.Basic
   coordinates of `[f]` are the traces of `f` on the spaces `Hom(V λ, X)`, so the independence holds
   over every commutative ring. The set of labels need not be finite.
 * `SU(2)`: the binary forms `V(m)` have only scalar intertwiners, and none between different `m`;
-  `V(2j)` has dimension `2j + 1`.
+  `V(2j)` has dimension `2j + 1`. The trace of `f` is the closed diagram
+  `ℂ → V ⊗ V* → V ⊗ V* → ℂ` of the coevaluation, `f ⊗ id` and the evaluation, that is the categorical trace of the
+  standard pivotal structure `V → V**`. The central element `−1` acts on `V(m)` by `(−1)^m`, and the pivotal structure
+  that is changed by it gives `(−1)^m (m + 1)`.
 
 `chern_dimension_every_item` states all of it.
 -/
@@ -253,6 +257,32 @@ theorem su2_schur (m n : ℕ) (T : (Fin (m + 1) → ℂ) →ₗ[ℂ] (Fin (n + 1
       rw [Module.End.mem_eigenspace_iff] at this
       exact congrFun this i
 
+/-- The element `−1` of `SL₂`. -/
+def minusOne : SL2 ℂ := ⟨-1, 0, 0, -1, by norm_num⟩
+
+/-- `−1` acts on `V(m)` by `(−1)^m`. -/
+theorem repV_minusOne (m : ℕ) : SL2.repV m minusOne = ((-1 : ℂ) ^ m) • LinearMap.id :=
+  LinearMap.ext fun c => SL2.form_injective m <| by
+    rw [SL2.form_repV]
+    funext z
+    rw [SL2.subst_apply, SL2.form_apply, LinearMap.smul_apply, LinearMap.id_apply, map_smul, Pi.smul_apply, SL2.form_apply,
+      smul_eq_mul, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have h : (-1 : ℂ) ^ m = (-1) ^ (m - i.val) * (-1) ^ i.val := by
+      rw [← pow_add, Nat.sub_add_cancel (Nat.lt_succ_iff.1 i.2)]
+    simp only [minusOne, zero_mul, add_zero, zero_add, mul_pow, h]
+    ring
+
+/-- The closed diagram of `f`: coevaluation, `f ⊗ id`, evaluation. -/
+noncomputable def loopTr (m : ℕ) (f : (Fin (m + 1) → ℂ) →ₗ[ℂ] (Fin (m + 1) → ℂ)) : ℂ :=
+  contractRight ℂ _ (f.rTensor _ (coevaluation ℂ (Fin (m + 1) → ℂ) 1))
+
+theorem loopTr_eq (m : ℕ) (f : (Fin (m + 1) → ℂ) →ₗ[ℂ] (Fin (m + 1) → ℂ)) : loopTr m f = LinearMap.trace ℂ _ f := by
+  let b := Module.Basis.ofVectorSpace ℂ (Fin (m + 1) → ℂ)
+  rw [loopTr, coevaluation_apply_one, LinearMap.trace_eq_matrix_trace ℂ b]
+  simp only [map_sum, LinearMap.rTensor_tmul, contractRight_apply, Module.Basis.coord_apply]
+  exact Finset.sum_congr rfl fun i _ => (LinearMap.toMatrix_apply b b f i i).symm
+
 /-- **The categorical dimension factors through the Chern character, every item.** -/
 theorem chern_dimension_every_item (R : Type r) [CommRing R] :
     -- the factorisation
@@ -275,8 +305,11 @@ theorem chern_dimension_every_item (R : Type r) [CommRing R] :
     (∀ (m n : ℕ) (T : (Fin (m + 1) → ℂ) →ₗ[ℂ] (Fin (n + 1) → ℂ)),
       (∀ g ∈ SL2.unitary ℂ, ∀ x, T (SL2.repV m g x) = SL2.repV n g (T x)) →
       (m ≠ n → T = 0) ∧ (∀ e : m = n, ∃ c : ℂ, ∀ x i, T x (Fin.cast (by rw [e]) i) = c * x i)) ∧
-    (∀ m : ℕ, LinearMap.trace ℂ (Fin (m + 1) → ℂ) LinearMap.id = m + 1) := by
-  refine ⟨?_, ?_, su2_schur, fun m => by simp⟩
+    (∀ m : ℕ, (∀ f, loopTr m f = LinearMap.trace ℂ (Fin (m + 1) → ℂ) f) ∧ loopTr m LinearMap.id = m + 1 ∧
+      SL2.repV m minusOne = ((-1 : ℂ) ^ m) • LinearMap.id ∧
+      loopTr m (SL2.repV m minusOne) = (-1) ^ m * (m + 1)) := by
+  refine ⟨?_, ?_, su2_schur, fun m => ⟨loopTr_eq m, by rw [loopTr_eq]; simp, repV_minusOne m, by
+    rw [loopTr_eq, repV_minusOne, map_smul]; simp⟩⟩
   · intro C _ _ _ _ _ _ _ _ _ φ
     let τ : ∀ X : C, (X ⟶ X) →ₗ[R] R := fun X => φ.toLinearMap ∘ₗ
       { toFun := qTrRight

@@ -17955,6 +17955,9 @@ import QOU.VariationalBicomplex.ObservabilityDualityEveryItem
 import BraidKnotOctonion.FrobeniusPairingHypotheses
 import BraidKnotOctonion.TrefoilOperatorAlgebra
 import QOU.Transcendental.TrefoilOperators
+import QOU.Transcendental.MathlibExt.UnitarianTrick
+import BraidKnotOctonion.TrefoilOperatorUnitary
+import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem
 import BraidKnotOctonion.QuantumCasimirHighestWeight
 import BraidKnotOctonion.VirtualSubwordEntanglement
 import BraidKnotOctonion.BorromeanJonesValue

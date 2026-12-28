@@ -9,6 +9,7 @@ export default example({
   cites: ["hilbert1890"],
   tags: ["su2", "fundamental-object", "self-dual", "vacuum-algebra"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-elxg. The theorem holds in every universe." },
     { kind: "status", date: "2026-12-28", body: "Bean qou-elxg. Lean: BraidKnotOctonion/FundamentalObjectSU2.lean, over every commutative ring; the irreducibility of the symmetric powers is over the complex numbers, for the group SU(2)." },
   ],
 });

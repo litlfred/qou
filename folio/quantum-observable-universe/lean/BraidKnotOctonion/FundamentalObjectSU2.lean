@@ -293,8 +293,8 @@ theorem snake_right (v : Fin 2 → R) :
   ext i; fin_cases i <;> simp [e]
 
 /-- **The fundamental object of `SU(2)`, every item.** -/
-theorem fundamental_object_every_item :
-    (∀ (R : Type) [CommRing R],
+theorem fundamental_object_every_item.{u} :
+    (∀ (R : Type u) [CommRing R],
       -- the values of `ε`
       (vol (e R 0 ⊗ₜ[R] e R 1) = 1 ∧ vol (e R 1 ⊗ₜ[R] e R 0) = -1 ∧
         vol (e R 0 ⊗ₜ[R] e R 0) = 0 ∧ vol (e R 1 ⊗ₜ[R] e R 1) = 0) ∧
