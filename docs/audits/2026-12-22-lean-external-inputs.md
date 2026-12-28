@@ -68,10 +68,10 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.AlgebraicSubstrate.IsTannakaKreinDual` | deligne1990, tannaka1939 | concluded | 1 | none |
 | `QOU.AlgebraicSubstrate.IsWeilZeta` | milne2013, rosen2002, weil1948 | concluded | 30 | `thm:hasse-weil-bound` |
 | `QOU.AlgebraicSubstrate.WignerAxiom` | wigner1960 | open | 3 | none |
-| `QOU.AppendixSurreals.ArchimedeanIsStandardPart` | robinson1966 | open | 2 | none |
-| `QOU.AppendixSurreals.HahnSubstrate` | ehrlich2012 | open | 2 | none |
-| `QOU.AppendixSurreals.KashaevSurreal` | kashaev1997 | open | 2 | none |
-| `QOU.AppendixSurreals.OnPModularHecke` | conway1976 | open | 2 | none |
+| `QOU.AppendixSurreals.ArchimedeanIsStandardPart` | robinson1966 | removed 2026-12-28; the claim behind it is false near `q = 1`: `QOU.StandardPartOfUniverse.standard_part_of_universe` | 0 | `prop:standard-part-of-universe` |
+| `QOU.AppendixSurreals.HahnSubstrate` | ehrlich2012 | proved 2026-12-28 for the surreal numbers and every transcendental jet: `QOU.AppendixSurreals.hahnSubstrate_surreal` | 2 | `prop:surreal-power-series` |
+| `QOU.AppendixSurreals.KashaevSurreal` | kashaev1997 | open in general (the volume conjecture); proved 2026-12-28 for the expansion of the figure-eight knot: `QOU.AppendixSurreals.kashaevSurreal_figureEight` | 2 | `conj:kashaev-volume-conjecture` |
+| `QOU.AppendixSurreals.OnPModularHecke` | conway1976 | refuted 2026-12-28 for every family with one cell on one strand: `QOU.AppendixSurreals.not_onPModularHecke_of_card_one` | 2 | `prop:infinitesimal-relaxations-collapse` |
 | `QOU.Archimedean.BWQIndependence` | borel1974 | open | 1 | none |
 | `QOU.Archimedean.BlochSuslinUniqueness` | bloch2000, suslin1991 | concluded | 1 | `conj:archimedean-functor-uniqueness` |
 | `QOU.Archimedean.BringZeroModeBlochClass` | suslin1991 | concluded | 1 | `conj:em-coupling-bring-zero-mode`, `prf:em-coupling-bring-zero-mode-sketch` |

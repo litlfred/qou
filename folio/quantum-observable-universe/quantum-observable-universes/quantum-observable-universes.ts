@@ -412,6 +412,8 @@ export default chapter({
         "van-den-bergh-duality-oq-su2-proof",
         "reeb-epsilon",
         "reeb-epsilon-remark",
+        "reeb-derivation-weights",
+        "reeb-derivation-weights-proof",
         "q-from-epsilon",
         "q-from-epsilon-remark",
         "adelic-reeb-restricted-product",

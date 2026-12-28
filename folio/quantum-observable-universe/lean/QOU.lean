@@ -5827,8 +5827,10 @@ import QOU.Observations.ShellCapacitySelfSquare
 import QOU.Observations.ShellClosureNfTermCount
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem
+import QOU.Observations.StandardPartOfUniverse
 import QOU.Observations.StaticLatticeReduction
 import QOU.Observations.SubstrateParameterLocality
+import QOU.Observations.SurrealCriteria
 import QOU.Observations.SurrealRelaxations
 import QOU.Observations.TableauBirthdayGrading
 import QOU.Observations.TauConnectorMonodromy
@@ -14794,6 +14796,7 @@ import QOU.Transcendental.Observations.SpectralMeasure.NormCfcSq
 import QOU.Transcendental.Observations.SpectralMeasure.TendstoAtom
 import QOU.Transcendental.Observations.StarPlaquetteCoulomb
 import QOU.Transcendental.Observations.StaticStarGreen
+import QOU.Transcendental.Observations.SurrealAsymptoticSeries
 import QOU.Transcendental.Observations.UehlingContactIntegral
 import QOU.Transcendental.Observations.collatz_three_forms
 import QOU.Transcendental.Observations.collatz_three_forms.ClassicalLimitIsCritical
