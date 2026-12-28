@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwc",
+  "dcterms:title": "One Lean theorem stating every item: neutral braid states on two and three strands, torus link genus table, generation twist trace, q-Fourier model spectrum",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T11:07:20Z",
+  "dcterms:modified": "2026-12-28T11:07:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwc--one-lean-theorem-neutral-braid-states-and-more.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7).\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.\n- [ ] Second reading; owner card; merged.\n\nIssue: https://github.com/litlfred/qou/issues/21262"
+}

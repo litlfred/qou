@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dlx3",
+  "dcterms:title": "Prove the dilogarithm and Yekutieli premises: Cl₂ pentagon, complex Li₂ summability, BlowupYekutieli",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-28T11:26:10Z",
+  "dcterms:modified": "2026-12-28T11:26:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dlx3--prove-the-dilogarithm-and-yekutieli-premises-cl-pe.md"
+  },
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), open Prop premises:\n- QOU.Archimedean.DeeperFillers.Cl_2_PentagonIdentity (zagier1986), 2 users.\n- QOU.Archimedean.UpstreamAdditions.ComplexLiTwoSummable (zagier1986).\n- QOU.AlgebraicSubstrate.BlowupYekutieli (yekutieli2010), 4 users.\nProve each in Lean as generally as possible and discharge it in its users, or correct the statement.\n\n## 2026-12-28 11:26Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo)."
+}

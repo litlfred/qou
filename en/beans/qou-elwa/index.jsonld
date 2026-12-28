@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwa",
+  "dcterms:title": "One Lean theorem stating every item: ten pages (Laplace and Fourier transforms, heat series, Markov moves, photon ideal, Stokes area, Hoefsmit amplitude, torus Alexander, Bratteli walk, U(2))",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T10:28:20Z",
+  "dcterms:modified": "2026-12-28T10:28:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwa--one-lean-theorem-ten-more-pages.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue #21258.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.\n- [ ] Second reading; owner card; merged.\n\nThe same head adds the four clauses of the second readings of qou-elvx, qou-elvy and qou-elvz."
+}

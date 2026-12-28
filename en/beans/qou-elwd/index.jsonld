@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwd",
+  "dcterms:title": "One Lean theorem for every item: colour curve of Bring's surface, Bring data, vacuum ring and more",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T11:25:13Z",
+  "dcterms:modified": "2026-12-28T11:25:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwd--one-lean-theorem-colour-curve-bring-data-and-more.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7).\n\nPages: color-elliptic (both elliptic curves for every parameter, not values at two points); brings-is-qou and brings-euler-characteristic (the genus of the curve and the singular homology of the surface, not numbers); two-component-seifert-orbital-and-spin-stats (the surface of the closed braid); vacuum-ring (module and bilinear composition); substrate-parameter-exists and assembly-projector-exists (commutative rings).\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.\n- [ ] Second reading; owner card; merged."
+}
