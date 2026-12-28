@@ -1,0 +1,3 @@
+The left side is the pair produced by $P$ and $Q$, by [item 2](#prop:pair-carries-product) of the previous proposition. The empty cup $\mathrm{coev}_X$ is the pair produced by $\mathrm{id}_X$ and $\mathrm{id}_X$. By item 3 of the same proposition, two pairs are equal exactly when their products are equal. The product of the first is $P \circ Q$ and the product of the second is $\mathrm{id}_X$, so the two sides of the statement say the same thing.
+
+The partner has no freedom left. Once $P$ is on the strand and the pair is to stay empty, any process on the partner is the dual of some $Q$, and that $Q$ has to undo $P$.

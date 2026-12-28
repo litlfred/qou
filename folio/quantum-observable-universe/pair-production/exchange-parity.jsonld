@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-exchange-parity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exchange-parity",
+  "kind": "proposition",
+  "title": "Odd exchanges multiply, even exchanges do not",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-pairing",
+    "papers/quantum-observable-universe/blocks/def-categorical-interaction",
+    "papers/quantum-observable-universe/blocks/def-categorical-pair-production",
+    "papers/quantum-observable-universe/blocks/prop-pair-carries-product"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-exchange-parity"
+  ],
+  "cites": [
+    "references/joyal1993",
+    "references/turaev1994"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pair-production",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.PairProduction.exchange_statement",
+  "text": "exchange-parity.md",
+  "provenance": "authored"
+}

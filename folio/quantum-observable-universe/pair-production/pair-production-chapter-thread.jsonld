@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-pair-production-chapter-thread",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pair-production-chapter-thread",
+  "kind": "prose",
+  "title": "The thread of this chapter",
+  "cites": [
+    "references/breit-wheeler1934"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pair-production",
+    "pre-transcription"
+  ],
+  "text": "pair-production-chapter-thread.md",
+  "provenance": "authored"
+}

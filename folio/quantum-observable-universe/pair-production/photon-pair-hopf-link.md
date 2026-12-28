@@ -1,0 +1,5 @@
+The electron word is conjugate to $\sigma_0^2\sigma_1$, and the two special pairs of [the statement on photon words](#prop:photon-pair-words) are conjugate to $\sigma_0^2\sigma_1^{-1}$. In both words the third strand meets the others in one crossing. Such a strand closes to a single curl, which a Markov move removes, and $\sigma_0^2$ on two strands is left. Its closure is the positive Hopf link. So the two pairs have the electron's link.
+
+They do not have its framing. The curl is positive in the electron and negative in the pair, and a removed curl leaves one turn on the strand. The electron and the pair therefore differ by two turns of one component. Whether a produced particle is identified by its link or by its framed link is a choice.
+
+In the product of two photons with weights $\varphi$ and $\psi$ the two words appear with total weight $\varphi_0\psi_{01} + \varphi_{01}\psi_0$. This weight depends on writing each photon in its four words, and the next proposition gives a number that does not.

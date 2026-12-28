@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pair-total-charge",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pair-total-charge",
+  "kind": "proposition",
+  "title": "A pair from the vacuum has total charge zero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-pair-production"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pair-total-charge"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pair-production",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.PairProduction.charge_statement",
+  "text": "pair-total-charge.md",
+  "provenance": "authored"
+}

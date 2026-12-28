@@ -1,0 +1,7 @@
+The category fixes the form of a pair, its partner and its total charge. It does not fix the following.
+
+1. **The particle.** [The construction](#def:categorical-pair-production) works for every object with a dual. That it yields electrons is the choice of three strands and of the word $\sigma_0\sigma_1\sigma_0$.
+2. **The relative position of the photons.** A photon is defined [up to conjugation](#def:photon). Conjugating both processes by one isomorphism changes a pair only by a change of frame on its two legs. Conjugating one of them alone changes the product.
+3. **The number of photons.** The pair $\Pi(P, \mathrm{id}_X) = \ulcorner P \urcorner$ is active whenever $P$ is [not a number](#prop:pair-inactive), so one photon alone is not excluded. In physics, energy and momentum exclude it. The category here has no momentum.
+4. **The energy.** Nothing above says how much energy the photons need. That electron and positron have the same mass uses the [antiparticle mass readout](#def:antiparticle-mass-readout).
+5. **The selection.** The fewest crossings do not select the electron: $\ulcorner \sigma_0 \urcorner$ is an active pair with one crossing, and the electron's link needs three. By [item 4 of the reading](#prop:electron-reads-photon-pair) the word $\sigma_0^2\sigma_1^{-1}$ has a negative trace on the two-dimensional block when $q > 1$, so as a single word it is not [confined](#def:confined-particle), while the electron word has trace zero. A condition on the closed strand is needed, and it is an input.

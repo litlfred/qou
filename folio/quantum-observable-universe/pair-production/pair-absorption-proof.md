@@ -1,0 +1,3 @@
+By [the product statement](#prop:pair-carries-product) the pair is a cup with $P \circ Q$ on the strand. Put $S$ after it on the same strand and close with the cap. This is a cup, the process $S \circ P \circ Q$ and a cap, which is the definition of the trace of $S \circ P \circ Q$.
+
+For the second statement, the closed strand carries $Q$, $P$ and $S$ in this order and has no beginning. The trace of a ribbon category is cyclic, $\operatorname{tr}(f \circ g) = \operatorname{tr}(g \circ f)$: a process slides over the cup and the cap and arrives at the other end. The twist in the cap is what makes this work when the strand passes from one side of its partner to the other. Move $Q$ across once to get the first equality. Move $S$ across once to get the other.

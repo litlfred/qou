@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-photon-pair-words",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:photon-pair-words",
+  "kind": "proof",
+  "title": "Proof of the statement on photon words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-pair-words"
+  ],
+  "text": "photon-pair-words-proof.md",
+  "provenance": "authored"
+}

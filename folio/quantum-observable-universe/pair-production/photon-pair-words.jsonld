@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-pair-words",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-pair-words",
+  "kind": "proposition",
+  "title": "No pair of photon words is the electron word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-electron-knot"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-pair-words"
+  ],
+  "tags": [
+    "pair-production",
+    "photon",
+    "electron",
+    "braid-group"
+  ],
+  "leanRef": "qou:MathlibExt.ThreeStrandPairs.photon_pair_words",
+  "text": "photon-pair-words.md",
+  "provenance": "authored"
+}

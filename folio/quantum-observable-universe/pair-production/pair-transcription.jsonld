@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pair-transcription",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pair-transcription",
+  "kind": "proposition",
+  "title": "Transcription of a pair",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pair-carries-product"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pair-transcription"
+  ],
+  "tags": [
+    "category-theory",
+    "pair-production",
+    "transcription"
+  ],
+  "leanRef": "qou:MathlibExt.PairProduction.map_pairOf",
+  "text": "pair-transcription.md",
+  "provenance": "authored"
+}

@@ -154,6 +154,7 @@ export default paper({
       partSummary: "Opens with definitions of the photon, hadron, electron, neutron and the rest, then explains the Standard Model and the eightfold way for a reader with only a passing acquaintance with them; nuclei, molecules and organic chemistry follow, and gravity, fluids, stochastic mechanics, information and measurement close it.",
     }), // Particles: every particle definition with a plain-words paragraph (owner tap 2026-12-18)
     chapterRef({ dir: "photon-observation" }), // Observation: the pairing of a particle with a photon (owner card 2026-12-28 17:26Z)
+    chapterRef({ dir: "pair-production" }), // Two photons make a particle pair (owner 2026-12-28)
     chapterRef({ dir: "sm-forces-and-charges" }), // SM guide 1: forces, gauge groups, charges, handedness (owner 2026-12-18)
     chapterRef({ dir: "sm-qed" }), // SM guide 2: light and charge, QED
     chapterRef({ dir: "sm-qcd" }), // SM guide 3: colour, gluons, confinement, QCD

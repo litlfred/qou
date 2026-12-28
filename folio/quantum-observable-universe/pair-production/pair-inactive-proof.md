@@ -1,0 +1,3 @@
+Bending is linear, because $P \mapsto P \otimes \mathrm{id}_{X^{*}}$ is. So $r\,\mathrm{coev}_X$ is the bent process of $r\,\mathrm{id}_X$. The pair $\Pi(P, Q)$ is the bent process of $P \circ Q$ by [the product statement](#prop:pair-carries-product). Bending is [injective](#prop:bent-process-bijection), so the two bent processes are equal exactly when $P \circ Q = r\,\mathrm{id}_X$.
+
+A strand with its own partner and no process on it is an *inactive* pair: it is the cup, and a cap closes it again with nothing recorded. The statement says that two processes make an active pair as soon as their product is not a number. The size of either process alone does not matter.

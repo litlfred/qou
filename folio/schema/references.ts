@@ -4950,6 +4950,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rothe2012" },
   { id: "ring-schuck1980" },
   { id: "peskin-schroeder1995" },
+  { id: "breit-wheeler1934" },
   { id: "serre-tate1968" },
   { id: "steinitz1910" },
   { id: "sikivie1980" },

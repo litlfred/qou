@@ -1,0 +1,3 @@
+By [the product statement](#prop:pair-carries-product), $\Pi(P, Q)$ is the cup followed by $(P \circ Q) \otimes \mathrm{id}_{X^{*}}$. A functor preserves composition, so $F$ sends it to $F(\mathrm{coev}_X)$ followed by $F\bigl((P \circ Q) \otimes \mathrm{id}_{X^{*}}\bigr)$. The isomorphism $\delta$ is natural. It therefore carries the last map to $F(P \circ Q) \otimes \mathrm{id}_{F(X^{*})}$, acting after $\delta$. Functoriality once more gives $F(P \circ Q) = F(P) \circ F(Q)$.
+
+In finite-dimensional vector spaces, $F(X)$ has a basis $e_i$ with dual basis $e^i$, and the transcribed cup is $\sum_i e_i \otimes e^i$. The pair is then $\sum_{i, j} (PQ)_{ji}\, e_j \otimes e^i$: the matrix product $PQ$ written as a vector.

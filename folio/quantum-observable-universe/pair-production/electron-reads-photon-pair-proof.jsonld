@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-electron-reads-photon-pair",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:electron-reads-photon-pair",
+  "kind": "proof",
+  "title": "Proof of the electron's reading",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-electron-reads-photon-pair"
+  ],
+  "text": "electron-reads-photon-pair-proof.md",
+  "provenance": "authored"
+}
