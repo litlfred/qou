@@ -159,6 +159,8 @@ Closed loops help, and the tetrahedron is best. Near q = 1 the differences are s
 
 **Open:** the strength of the source, the length of an edge against the distance between nucleons, and what opposes the pull (§5.7).
 
+**Checked against PR 21207 (28 December).** `StaticEnergyQuadraticAction.static_pair_le` bounds the energy of two opposite static charges, for a gauge action quadratic in the field, by a constant that does not depend on their distance. So that order gives no pull that grows with distance. No step here uses such a pull: the pressure pull is proportional to G(x, y), which is at most G(x, x) and falls off with distance for q ≠ 1 real, and the other pulls act at contacts. The theorem gives neither the sign nor the strength of a pull that falls off, so those stay open.
+
 ### 5.7 The program chooses the arrangement, and what opposes the pull
 
 *Computed before the ruling that nucleon graphs lie on Bring's surface; §5.8 says what survives.*
