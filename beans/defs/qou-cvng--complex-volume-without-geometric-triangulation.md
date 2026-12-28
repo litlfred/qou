@@ -1,10 +1,11 @@
 ---
 # qou-cvng
-title: 'Complex volume = Rogers dilogarithm for cusped manifolds without a geometric ideal triangulation'
+title: Complex volume = Rogers dilogarithm for cusped manifolds without a geometric ideal triangulation
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-27T22:21:53Z
-updated_at: 2026-12-28T00:45:59Z
+updated_at: 2026-12-28T00:47:02Z
 parent: qou-rtxm
 ---
 
@@ -13,3 +14,8 @@ thm:complex-volume-rogers is proved for manifolds glued from geometric ideal tet
 2026-12-27: claimed by the part-1 thread, issue #21048, with the plan. The geometric tiling is used in three places only: sum_wint_tiling, exists_vertexSystem, Surgery.re_complexVolume.
 
 2026-12-28: PR 21086 now holds one theorem for all manifolds of finite volume (thm:complex-volume-finite-volume), head 3915a4d777. Waiting for the owner's card.
+
+
+
+## 2026-12-28 00:47Z
+The complex volume formula is proved in Lean for every finite-volume hyperbolic 3-manifold, compact or cusped. It is in litlfred/qou#21086, which waits on the owner's card. Close this bean when that PR merges.

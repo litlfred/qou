@@ -1,13 +1,13 @@
 ---
 # qou-3jgd
 title: '2A: Borel singularity = period of A-polynomial for 4_1'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-30T01:05:37Z
-updated_at: 2026-12-27T21:47:34Z
+updated_at: 2026-12-28T00:47:03Z
 parent: c7vs
 ---
 
@@ -43,3 +43,8 @@ Still open, kept on this bean:
 - the Stokes constant 3.
 
 Details are in §4 and §5 of docs/audits/2026-12-07-41-borel-singularity-derivation.md. Claim released.
+
+
+
+## 2026-12-28 00:47Z claimed
+Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE) for the three open steps.
