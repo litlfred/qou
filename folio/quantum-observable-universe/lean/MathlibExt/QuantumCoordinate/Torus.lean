@@ -7,7 +7,7 @@ import MathlibExt.QuantumCoordinate.PBWBasis
 
 * `Kt`: the product `K_ν = ∏ K_i^{ν_i}` for `ν ∈ ℤ^I`; `T_KU`: `T_i(K_ν) = K_{s_i ν}`;
 * `mon_wt`, `PP_wt`: the PBW monomial with the data `n₁, n₂, …` of the word `i₁ i₂ …` has the weight `−∑ n_k s_{i₁} ⋯ s_{i_{k−1}}(α_{i_k})`;
-* `coord_wt`: a vector of weight `−β` has non-zero coordinates only at the PBW monomials of weight `−β`. This uses that the form of `C` is
+* `coord_basis`: in a basis of weight vectors, a vector of weight `−β` has non-zero coordinates only at the basis vectors of weight `−β`. This uses that the form of `C` is
   definite and that `q^m − q^n` is a unit for `m ≠ n`.
 
 *Ring.* `K` is a commutative ring and `q` a unit of `K` such that `q − q⁻¹` and the quantum integers `[n]`, `n ≥ 1`, are units (`Gen q`). No
@@ -202,10 +202,10 @@ theorem HasWt.pow {μ : I → ℤ} {x : U} (h : HasWt C q μ x) (n : ℕ) : HasW
   | zero => rw [zero_smul, pow_zero]; exact .one
   | succ n ih => rw [succ_nsmul, pow_succ]; exact ih.mul h
 
-variable (hC : Laced C) (G : Gen q) (H : PosDef C)
+variable (G : Gen q) (H : PosDef C)
 include H
 
-theorem PP_wt {x : List (I × ℕ)} (h : Weyl.Red C (x.map Prod.fst)) : HasWt C q (Lusztig.wtl C x) (Lusztig.PP hC G.good x) := fun ν => by
+theorem PP_wt (hC : Laced C) {x : List (I × ℕ)} (h : Weyl.Red C (x.map Prod.fst)) : HasWt C q (Lusztig.wtl C x) (Lusztig.PP hC G.good x) := fun ν => by
   refine Lusztig.ι_injective (rr C q) hC ?_
   have h1 := KU_ι (rr C q) ν (Lusztig.PP hC G.good x)
   have h2 : (KU C q (rr C q) ν : UqG C q (rr C q)) * _ = _ := mon_wt hC G.good x ν
@@ -213,16 +213,15 @@ theorem PP_wt {x : List (I × ℕ)} (h : Weyl.Red C (x.map Prod.fst)) : HasWt C 
   rw [map_smul, Lusztig.ι_PP hC G.good H h]
   exact ((Units.mul_left_inj _).1 h1).symm
 
-/-- A vector of weight `β` has coordinates only at the PBW monomials of weight `β`. -/
-theorem coord_wt {w : List I} (hw : Weyl.Long C w) {β : I → ℤ} {x : U} (hx : HasWt C q β x) (a : Lusztig.Lab w) (ha : Lusztig.wtl C a.1 ≠ β) :
-    (ppBasis hC G H hw).repr x a = 0 := by
-  set b := ppBasis hC G H hw
-  set ν := Lusztig.wtl C a.1 - β with hν
-  have h1 : ∀ y, b.repr (wop C q ν y) a = ((q ^ (-(ν ⬝[C] Lusztig.wtl C a.1)) : Kˣ) : K) * b.repr y a := by
+include G in
+/-- In a basis of weight vectors a vector of weight `β` has coordinates only at the basis vectors of weight `β`. -/
+theorem coord_basis {J : Type*} [DecidableEq J] {m : J → I → ℤ} (b : Module.Basis J K U) (hb : ∀ a, HasWt C q (m a) (b a)) {β : I → ℤ} {x : U}
+    (hx : HasWt C q β x) (a : J) (ha : m a ≠ β) : b.repr x a = 0 := by
+  set ν := m a - β with hν
+  have h1 : ∀ y, b.repr (wop C q ν y) a = ((q ^ (-(ν ⬝[C] m a)) : Kˣ) : K) * b.repr y a := by
     refine LinearMap.congr_fun (b.ext (f₁ := (Finsupp.lapply a) ∘ₗ b.repr.toLinearMap ∘ₗ (wop C q ν).toLinearMap)
-      (f₂ := ((q ^ (-(ν ⬝[C] Lusztig.wtl C a.1)) : Kˣ) : K) • ((Finsupp.lapply a) ∘ₗ b.repr.toLinearMap)) fun c => ?_)
-    have h2 := PP_wt hC G H (x := c.1) (by rw [c.2]; exact hw.1) ν
-    rw [← ppBasis_apply hC G H hw c] at h2
+      (f₂ := ((q ^ (-(ν ⬝[C] m a)) : Kˣ) : K) • ((Finsupp.lapply a) ∘ₗ b.repr.toLinearMap)) fun c => ?_)
+    have h2 := hb c ν
     change b.repr (wop C q ν (b c)) a = _ * b.repr (b c) a
     rw [h2, map_smul, Module.Basis.repr_self, Finsupp.smul_apply, smul_eq_mul]
     by_cases hc : c = a
@@ -231,7 +230,7 @@ theorem coord_wt {w : List I} (hw : Weyl.Long C w) {β : I → ℤ} {x : U} (hx 
   have h2 := h1 x
   rw [hx ν, map_smul, Finsupp.smul_apply, smul_eq_mul, ← sub_eq_zero, ← sub_mul] at h2
   have h3 : 0 < ν ⬝[C] ν := H ν (sub_ne_zero.2 ha)
-  have h4 : ν ⬝[C] ν = ν ⬝[C] Lusztig.wtl C a.1 - ν ⬝[C] β := by rw [← map_sub]
+  have h4 : ν ⬝[C] ν = ν ⬝[C] m a - ν ⬝[C] β := by rw [← map_sub]
   exact (IsUnit.mul_right_eq_zero (G.sub_pz (by omega))).1 h2
 
 end MathlibExt.QuantumCoordinate

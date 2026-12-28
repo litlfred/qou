@@ -7,7 +7,7 @@ import MathlibExt.PBWCrystal.SaitoADE
 
 `koy_typeA`, …, `koy_typeF`: for each Cartan matrix `A_n`, `B_n`, `C_n`, `D_n`, `E_6`, `E_7`, `E_8`, `F_4` and any two reduced words of the longest element,
 there is exactly one normalised intertwiner `Φ` of the two Fock representations, and its matrix is the transition matrix of the two PBW
-bases (`Koy`). Each is an instance of `existsUnique_phi` and `gamma_eq_phi`; the definiteness of the forms is known.
+bases (`Koy`). Each is an instance of `existsUnique_phi` and `gamma_eq_phi`; the definiteness of the forms is known. Type `G₂` is in `GammaPhiG2`.
 
 -- Ref: [kuniba-okado-yamada2013] Thm 5
 -/
@@ -30,8 +30,7 @@ def Koy {I : Type*} [Fintype I] [DecidableEq I] {C : SymmCartan I} (hC : Laced C
 
 theorem koy {I : Type*} [Fintype I] [DecidableEq I] {C : SymmCartan I} (hC : Laced C) (G : Gen q) (H : PosDef C) : Koy hC G H := by
   intro w w' hw hw'
-  refine ⟨phi hC G H hw hw', fun Ψ => ⟨fun h => isPhi_unique hC G H hw h (isPhi_phi hC G H hw hw'), ?_⟩, gamma_eq_phi hC G H hw hw' (isPhi_phi hC G H hw hw')⟩
-  rintro rfl; exact isPhi_phi hC G H hw hw'
+  exact exists_phi hC G H hw hw'
 
 variable (G : Gen q)
 
