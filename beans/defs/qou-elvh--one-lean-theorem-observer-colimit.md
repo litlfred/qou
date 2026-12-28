@@ -35,3 +35,9 @@ What I checked for the rest:
 - **Adiabatic boundary, items 1 to 3.** In item 2 the Lean index `N - r` is cut off at 0 for `r > N`. This adds no hypothesis, because the condition at 0 is assumed already.
 - **Gap collapse, items 1, 2 and 4**, and the double braiding: as on the page.
 - Small: the docstring of the adiabatic theorem says `prop:`, and the label is `thm:adiabatic-boundary-observational-uncertainty`.
+
+**Clauses settled, read at c8ce389d86.** All three clauses are met, so the signature holds at this head without a condition. The changed files and the sidecar compile, and the five theorems use only `propext`, `Classical.choice`, `Quot.sound`.
+
+1. Nucleon: the third clause of `nucleon_q_tensor_element` is the step from three quarks to the block. The ten relations of `BlockCoeff` are the right ones for `c i j x = p i (x (w j))`. I compiled a proof that a copy `w` of `V` in a module, with a module map `p` to `V`, satisfies all ten (`blockCoeff_of_module`, not in the PR). So the hypothesis is not empty, and the module form follows.
+2. Gap collapse: the limit of all matrix entries is a clause of the theorem, for every filter along which `s` tends to 1. The new sentences of the proof agree with the coefficients in Lean, with `q = s²`. One suggestion on wording: the next sentence begins "Its content is seen on the double braiding", and "Its" now reads as the limit. "The content of the clause is seen" would be clear.
+3. Adiabatic boundary: the quadratic relations, the braid relation and the absence of a common eigenvector are clauses of the theorem. The label is corrected.
