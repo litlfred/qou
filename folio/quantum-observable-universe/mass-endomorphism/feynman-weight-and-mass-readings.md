@@ -14,14 +14,14 @@ $$
 
 the quantum dimension of the matching $\mathrm{SU}_q(2)$ irreducible divided by that of $V^{\otimes n}$. This matches the Schur–Weyl picture: $V^{\otimes n}$ splits into $V_\lambda \otimes S_\lambda$, with $V_\lambda$ nonzero only for shapes with at most two rows.
 
-**Reading inside a quantum observable universe.** Take $(\mathbf{C}, A, \tau)$ a [quantum observable universe](#def:quantum-observable-universe) with $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ and $V$ the fundamental representation, and let $\varrho \colon \mathbf{1} \to A$ be a closed cycle with braid representative $\beta \in B_n$. By [categorical mass as Markov trace](#prop:categorical-mass-markov), the single-level categorical mass is the absolute value of the Markov trace of $\rho(\beta)$, read on the quotient by the radical of the trace pairing, so with [the Feynman–Markov identity](#prop:feynman-categorical-trace)
+**Reading inside a quantum observable universe.** Take $(\mathbf{C}, A, \tau)$ a [quantum observable universe](#def:quantum-observable-universe) with $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ and $V$ the fundamental representation, and let $\varrho \colon \mathbf{1} \to A$ be a closed cycle with braid representative $\beta \in B_n$. By [categorical mass as Markov trace](#prop:categorical-mass-markov), the single-level categorical mass is the Markov trace of $\rho(\beta)$, read on the quotient by the radical of the trace pairing, so with [the Feynman–Markov identity](#prop:feynman-categorical-trace)
 
 $$
   \mathfrak{m}(\varrho)\big|_{\text{single level}}
-  = \bigl|\mathrm{tr}_M\bigl(\rho(\beta)\bigr)\bigr|
-  = \bigl|\mathcal{A}_{\mathrm{eig}}\bigl(\rho(\beta)\bigr)\bigr| .
+  = \mathrm{tr}_M\bigl(\rho(\beta)\bigr)
+  = \mathcal{A}_{\mathrm{eig}}\bigl(\rho(\beta)\bigr) .
 $$
 
-The absolute value is needed, since $\mathrm{tr}_M(\rho(\beta))$ can be negative.
+At a real $q$ this number can be negative; a comparison with a measured mass uses its absolute value.
 
 **Status.** Neither reading is formalised. The Lean behind [the Markov identification](#lem:feynman-markov-identification) and [the Feynman–Markov identity](#prop:feynman-categorical-trace) covers the trace identity, the vanishing of the three-row weights and the inverse-generator rule. It does not cover the quantum-dimension form of the weights, the setting in $\mathrm{Rep}(\mathrm{SU}_q(2))$, or the mass reading, which is why they are kept here.

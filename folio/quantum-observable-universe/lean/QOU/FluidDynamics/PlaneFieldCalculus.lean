@@ -140,4 +140,50 @@ theorem dform_smul_plane (f : A) (ξ V W : Fin 3 → A) (h1 : dot ξ ξ = 1) (hV
     ring
   rw [key, h2]
 
+/-! ## Every item of the proposition in one statement -/
+
+omit D in
+/-- A component of `C` in the plane orthogonal to a unit vector `ξ` does not pair with an area element of that plane. -/
+theorem dot_cross_plane {ξ v w : Fin 3 → A} (h1 : dot ξ ξ = 1) (hv : dot ξ v = 0) (hw : dot ξ w = 0) (C : Fin 3 → A) :
+    dot C (cross v w) = dot ξ C * dot ξ (cross v w) := by
+  simp only [dot_cross]
+  simp only [dot] at h1 hv hw ⊢
+  linear_combination (-(C 0 * (v 1 * w 2 - v 2 * w 1) + C 1 * (v 2 * w 0 - v 0 * w 2) + C 2 * (v 0 * w 1 - v 1 * w 0))) * h1
+    + ((ξ 1 * C 2 - ξ 2 * C 1) * v 0 + (ξ 2 * C 0 - ξ 0 * C 2) * v 1 + (ξ 0 * C 1 - ξ 1 * C 0) * v 2) * hw
+    - ((ξ 1 * C 2 - ξ 2 * C 1) * w 0 + (ξ 2 * C 0 - ξ 0 * C 2) * w 1 + (ξ 0 * C 1 - ξ 1 * C 0) * w 2) * hv
+
+/-- **Every item of `prop:core-levi-form`.** (a) and (b) are the two pointwise identities, over a commutative ring. (c), (d), (e) are
+the three identities of vector calculus, over a commutative ring with three derivations. The Levi datum of the plane field orthogonal
+to a unit field `ξ`: `(fξ) ∧ d(fξ) = f² (ξ · curl ξ) vol`, its restriction to the plane is `f (ξ · curl ξ)` times the area form, and
+`(fξ) · curl (fξ) = f² (ξ · curl ξ)`. At a point `ev` where `f` is not zero, with values in a ring without zero divisors, the
+three-form is not zero exactly when `ξ · curl ξ` is not. The two examples: a shear field `(s, c, 0)` with `∂₃ s = c`, `∂₃ c = -s`
+has `ξ · curl ξ = s² + c²`, and a constant field has `ξ · curl ξ = 0`. -/
+theorem core_levi_form_every_item :
+    (∀ (f : A) (ξ C v w : Fin 3 → A), dot ξ ξ = 1 → dot ξ v = 0 → dot ξ w = 0 →
+      f * dot C (cross v w) = f * dot ξ C * dot ξ (cross v w)) ∧
+    (∀ (f : A) (ξ C g : Fin 3 → A), dot (f • ξ) (f • C + cross g ξ) = f ^ 2 * dot ξ C) ∧
+    (∀ α V W : Fin 3 → A, dform D α V W = dot (curl D α) (cross V W)) ∧
+    (∀ α U V W : Fin 3 → A, wedgeD D α U V W = dot α (curl D α) * dot U (cross V W)) ∧
+    (∀ (h : A) (α : Fin 3 → A), curl D (h • α) = h • curl D α + cross (grad D h) α) ∧
+    (∀ (f : A) (ξ U V W : Fin 3 → A), wedgeD D (f • ξ) U V W = f ^ 2 * dot ξ (curl D ξ) * dot U (cross V W) ∧
+      dot (f • ξ) (curl D (f • ξ)) = f ^ 2 * dot ξ (curl D ξ) ∧
+      (dot ξ ξ = 1 → dot ξ V = 0 → dot ξ W = 0 → dform D (f • ξ) V W = f * dot ξ (curl D ξ) * dot ξ (cross V W)) ∧
+      ∀ {K : Type*} [CommRing K] [NoZeroDivisors K] (ev : A →+* K), ev f ≠ 0 → ev (dot U (cross V W)) = 1 →
+        (ev (wedgeD D (f • ξ) U V W) ≠ 0 ↔ ev (dot ξ (curl D ξ)) ≠ 0)) ∧
+    (∀ s c : A, D 2 s = c → D 2 c = -s → dot ![s, c, 0] (curl D ![s, c, 0]) = s ^ 2 + c ^ 2) ∧
+    ∀ ξ : Fin 3 → A, (∀ i j, D i (ξ j) = 0) → dot ξ (curl D ξ) = 0 := by
+  refine ⟨fun f ξ C v w h1 hv hw => by rw [dot_cross_plane h1 hv hw C, mul_assoc], fun f ξ C g => ?_, dform_eq_curl D, wedge_dform D,
+    curl_smul D, fun f ξ U V W => ⟨wedge_dform_smul D f ξ U V W, dot_curl_smul D f ξ, dform_smul_plane D f ξ V W,
+      fun ev hf hv => ?_⟩, fun s c h1 h2 => ?_, fun ξ h => ?_⟩
+  · change f * ξ 0 * (f * C 0 + (g 1 * ξ 2 - g 2 * ξ 1)) + f * ξ 1 * (f * C 1 + (g 2 * ξ 0 - g 0 * ξ 2))
+      + f * ξ 2 * (f * C 2 + (g 0 * ξ 1 - g 1 * ξ 0)) = f ^ 2 * (ξ 0 * C 0 + ξ 1 * C 1 + ξ 2 * C 2)
+    ring
+  · rw [wedge_dform_smul, map_mul, hv, mul_one, map_mul, map_pow]
+    exact ⟨fun h k => h (by rw [k, mul_zero]), fun h => mul_ne_zero (pow_ne_zero 2 hf) h⟩
+  · rw [dot_curl]
+    simp [h1, h2]
+    ring
+  · rw [dot_curl]
+    simp [h]
+
 end QOU.FluidDynamics.PlaneField
