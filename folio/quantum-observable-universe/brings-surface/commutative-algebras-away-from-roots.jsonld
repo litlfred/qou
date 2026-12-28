@@ -29,7 +29,7 @@
     "temperley-lieb",
     "generic-q"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.isIso_one_generic",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.commutative_algebras_away_from_roots",
   "text": "commutative-algebras-away-from-roots.md",
   "provenance": "authored"
 }

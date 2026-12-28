@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T19:06:10.771423+00:00",
-  "commitSha": "abafcfd2c7c0de67c01cfd5c02c27622f41246de",
+  "computedAt": "2026-12-28T01:53:39.834264+00:00",
+  "commitSha": "25116fa9c8a1bcaff3880da8c9939e994c740a29",
   "assertions": [
     {
       "name": "no_declared_producer_reaches_a_contradicting_pin_literal",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1944,
+  "durationMs": 3068,
   "computation": "q0-hardcoded-pin-audit",
   "scriptFile": "q0_hardcoded_pin_audit.py",
   "scriptHash": "b21526d95b14",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptCommitSha": "af99f7885d6771de71c1f0c2f6a62997de24d9f8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -47,11 +47,11 @@
   "description": "Producers hardcoding a q₀ pin literal, split three ways: CONTRADICTS (declared anchor disagrees with a literal the producer actually reaches — the only defect class), UNDECLARED (no manifest entry, so Q0_ANCHOR_MISSING; migration scope qou-1c4y), and PROSE_ONLY (literal appears only in a comment/docstring — frequently a note recording a FIX, which a raw grep misreads as a finding).",
   "data": {
     "counts": {
-      "files_mentioning_literal": 434,
+      "files_mentioning_literal": 435,
       "prose_only": 194,
       "audit_self": 14,
       "undeclared": 148,
-      "consistent_or_unreached": 78,
+      "consistent_or_unreached": 79,
       "contradicts": 0
     },
     "contradicts": [],

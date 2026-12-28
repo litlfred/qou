@@ -9,8 +9,8 @@ export default proposition({
     ref: "qou:QOU.AppendixSurreals.B1TorusKnotRowsTheorem.b1_torus_knot_rows",
     validation: "leanok",
   },
-  uses: ["prop:torus-links-not-hyperbolic", "thm:complex-volume-rogers", "thm:torus-knot-kashaev-invariants"],
-  cites: ["kashaev-tirkkonen2014", "neumann2004", "dubois-kashaev2007"],
+  uses: ["prop:torus-links-not-hyperbolic", "thm:complex-volume-finite-volume", "thm:torus-knot-kashaev-invariants"],
+  cites: ["kashaev-tirkkonen2014", "dubois-kashaev2007"],
   authorNotes: [
     { kind: "status", date: "2026-12-27", body: "The growth of the Kashaev invariants is no longer a hypothesis (bean qou-tjcj): Lean uses the coloured Jones polynomials of the closed torus braid at q = exp(2 pi i/N) and `torus_knot_kashaev`. Only the Chern--Simons values remain a cited hypothesis (`cs_eq`). The sign of the phases was corrected from (-1)^((N-1)k) to (-1)^k, the form in which the expansion is proved, with k running over 0 < k < 2pq." },
     { kind: "status", date: "2026-12-23", body: "The volume is no longer a hypothesis: Lean now uses the volume of the link z^p = w^q and the proof that it is 0 (prop:torus-links-not-hyperbolic, issue #18411). The Chern--Simons values and the Kashaev growth remain cited hypotheses." },
