@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T00:48:31Z",
- "generatedBy": "preview-index.yml run 52197369271",
+ "generatedAt": "2026-12-28T01:02:41Z",
+ "generatedBy": "preview-index.yml run 52199162331",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,85 @@
   }
  },
  "prs": [
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "475b02ed872cb09d69a56c51da32dfa0e32fba1f",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-28T01:01:09Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21054,
+   "title": "Row F35: the sign of q\u2080 follows from the lepton relation",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2ca2dadfdd83c5f982c09a9218630b92a0a7ae1c",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-28T00:55:11Z",
+   "createdAt": "2026-12-27T22:48:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 21097,
+   "title": "Annex re-audit: withdraw the unresolved-Lean-ref flag (qou-mba8)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6a83fc0a81b56ebe6941cb4495df24fd1d1ec529",
+   "branch": "claude/project-thread-7h87pd",
+   "updatedAt": "2026-12-28T00:50:35Z",
+   "createdAt": "2026-12-28T00:50:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20860,
+   "title": "Register row F38: list every reading tested against the even bond split",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6c06054de6c3c4118fe844e283e6f11797182179",
+   "branch": "claude/6ldx-f38-evidence-17983880156195",
+   "updatedAt": "2026-12-28T00:50:16Z",
+   "createdAt": "2026-12-27T16:14:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 19861,
+   "title": "\u03b2\u207b Q residual anatomy + species-split pairing test (scope a negative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "91ea52c1b4765a940496d9557dc71cc87ecc5a32",
+   "branch": "claude/project-thread-mymhjg",
+   "updatedAt": "2026-12-28T00:49:07Z",
+   "createdAt": "2026-12-26T12:32:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu2K4fBxnF91JWiVq53BDbuL"
+   }
+  },
   {
    "number": 19854,
    "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
@@ -134,23 +213,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
-   }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "46a6f36838ac5292dfacbd87ff554a92bc941e67",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T00:30:52Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
    }
   },
   {
@@ -275,20 +337,6 @@
    }
   },
   {
-   "number": 20860,
-   "title": "Register row F38: list every reading tested against the even bond split",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "759f5032ed35dabf4c10e2a3e11ebe90007a2d49",
-   "branch": "claude/6ldx-f38-evidence-17983880156195",
-   "updatedAt": "2026-12-27T23:41:23Z",
-   "createdAt": "2026-12-27T16:14:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21079,
    "title": "shell_sign_test: mpmath shell solver instead of float64",
    "stage": "ready",
@@ -348,23 +396,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
-   }
-  },
-  {
-   "number": 21054,
-   "title": "Row F35: the sign of q\u2080 follows from the lepton relation",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fa5a5608373c2507e9cbf3a9064cb1e3e8bfb294",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T23:06:05Z",
-   "createdAt": "2026-12-27T22:48:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
    }
   },
   {
@@ -1023,29 +1054,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
-   }
-  },
-  {
-   "number": 19861,
-   "title": "\u03b2\u207b Q residual anatomy + species-split pairing test (scope a negative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "435bdb4f09a2d3b8528b762d737e21ea32253b44",
-   "branch": "claude/project-thread-mymhjg",
-   "updatedAt": "2026-12-27T11:03:33Z",
-   "createdAt": "2026-12-26T12:32:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu2K4fBxnF91JWiVq53BDbuL"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
