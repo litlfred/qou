@@ -58,6 +58,23 @@
         "reviewed_tree": "8534c69a4dc25d33765398a7741d1ba72435b88d",
         "evidence": "Items are the clauses of the bundled theorem; the closing sentence now claims only that a linear braided functor keeps the weights of a passage.",
         "notes": "Page, proof and Lean statement read clause by clause by the author of the change."
+      },
+      {
+        "field_hash": {
+          "md": "fed7c8eba1a9",
+          "ts": "1228c1d434b3",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:prove-cited-formal-group-results-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "b58bb9ff7a6ee01689a563de02b5bd73beba1519",
+        "evidence": "Read at b9ba5cf44d05 by the thread Prove cited formal-group results in Lean. Items 1 to 3 are the three clauses of natural_operators. The closing sentence now speaks of passages only.",
+        "notes": "Independent reading; relayed and recorded by the photon-pilot-wave thread. A reading verdict, not an approval to merge."
       }
     ]
   }

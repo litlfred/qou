@@ -58,6 +58,23 @@
         "reviewed_tree": "8534c69a4dc25d33765398a7741d1ba72435b88d",
         "evidence": "All items are clauses of OperatorChart.photon_steps, with the converse for a unit weight (PhotonVolume.exists_step) and the form (f + h f g, g, f g). The counterexample over Z[sqrt -5] is prose with its reason and is not in Lean.",
         "notes": "Page, proof and Lean statement read clause by clause by the author of the change."
+      },
+      {
+        "field_hash": {
+          "md": "56a06669bd44",
+          "ts": "7712b6f7a646",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:prove-cited-formal-group-results-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "b58bb9ff7a6ee01689a563de02b5bd73beba1519",
+        "evidence": "Read at b9ba5cf44d05 by the thread Prove cited formal-group results in Lean. All items, the converse for a unit weight and the form (f + hfg, g, fg) are in photon_steps. The example over Z[√−5] is prose only, and I checked it by hand.",
+        "notes": "Independent reading; relayed and recorded by the photon-pilot-wave thread. A reading verdict, not an approval to merge."
       }
     ]
   }

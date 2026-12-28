@@ -58,6 +58,23 @@
         "reviewed_tree": "8534c69a4dc25d33765398a7741d1ba72435b88d",
         "evidence": "Items 1 to 4 are the four clauses of OperatorChart.photon_chart. Item 4: PhotonScale.ce_mul_comm (trace), ce_conj, ce_passage, photon_scale; the Lean covers any invertible u, as the page does.",
         "notes": "Page, proof and Lean statement read clause by clause by the author of the change."
+      },
+      {
+        "field_hash": {
+          "md": "c463b2d96eb9",
+          "ts": "1ce356148cf4",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:prove-cited-formal-group-results-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "b58bb9ff7a6ee01689a563de02b5bd73beba1519",
+        "evidence": "Read at b9ba5cf44d05 by the thread Prove cited formal-group results in Lean. Items 1 to 4 are the four clauses of photon_chart, with the half twist written out in item 3. In item 4, r = 1 follows because the coefficient is 1 on the chart. I followed the trace argument by hand.",
+        "notes": "Independent reading; relayed and recorded by the photon-pilot-wave thread. A reading verdict, not an approval to merge."
       }
     ]
   }

@@ -58,6 +58,23 @@
         "reviewed_tree": "8534c69a4dc25d33765398a7741d1ba72435b88d",
         "evidence": "Items 1 to 4 are the clauses of OperatorChart.photon_volume, with the shear as flipChange h of determinant 1 and the quotient form as volume_smul_add. The reading as a form on projective space is stated after the items as their consequence.",
         "notes": "Page, proof and Lean statement read clause by clause by the author of the change."
+      },
+      {
+        "field_hash": {
+          "md": "3912b767f5a3",
+          "ts": "378c86ae100e",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:prove-cited-formal-group-results-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "b58bb9ff7a6ee01689a563de02b5bd73beba1519",
+        "evidence": "Read at b9ba5cf44d05 by the thread Prove cited formal-group results in Lean. All items, the shear of determinant 1 and the quotient by det² are in photon_volume. The words 'volume form' and 'tangent vector' are the page's reading of these identities, and the page explains them.",
+        "notes": "Independent reading; relayed and recorded by the photon-pilot-wave thread. A reading verdict, not an approval to merge."
       }
     ]
   }
