@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T20:18:07Z",
+  "prov:generatedAtTime": "2026-12-28T20:20:29Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-ll301m/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-ll301m/_build-record.json"
+      },
+      "slug": "claude-project-thread-ll301m",
+      "branch": "claude/project-thread-ll301m",
+      "commit": "92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd",
+      "builtAt": "2026-12-28T20:17:16Z",
+      "newPages": 36,
+      "pr": 21378,
+      "title": "Define the photon as a natural operator, with chart forms in one section"
+    },
     {
       "@id": "./claude-borromean-least-action-2026-12-28/",
       "@type": [

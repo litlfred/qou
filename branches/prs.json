@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T20:18:07Z",
- "generatedBy": "preview-index.yml run 52377220633",
+ "generatedAt": "2026-12-28T20:20:29Z",
+ "generatedBy": "preview-index.yml run 52377303803",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-ll301m": {
+   "commit": "92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd",
+   "builtAt": "2026-12-28T20:17:16Z",
+   "newPages": 36
+  },
   "claude-borromean-least-action-2026-12-28": {
    "commit": "04294e3f2f01f4fe9950d0ade791036344b98cab",
    "builtAt": "2026-12-28T19:44:52Z",
@@ -55,6 +60,21 @@
  },
  "prs": [
   {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "28c398d5a5c52b018c962ed869f694399b24f11e",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T20:19:50Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
    "number": 21338,
    "title": "Lean: braid words walk on triangulated surfaces; closing the proton strip gives Bring's surface",
    "stage": "ready",
@@ -93,7 +113,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
-   }
+   },
+   "preview": "claude-project-thread-ll301m"
   },
   {
    "number": 21380,
@@ -207,18 +228,6 @@
    }
   },
   {
-   "number": 21387,
-   "title": "Re-run five stale witnesses so the site can republish",
-   "stage": "ready",
-   "labels": [],
-   "head": "3796bac84d1e42537a71502e976246250a8e5665",
-   "branch": "claude/refresh-stale-witnesses-1228",
-   "updatedAt": "2026-12-28T19:53:30Z",
-   "createdAt": "2026-12-28T19:51:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21384,
    "title": "Super time: the square of the q-deformed Dirac operator under a third relation",
    "stage": "ready",
@@ -231,21 +240,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "28c398d5a5c52b018c962ed869f694399b24f11e",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T19:43:34Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
   },
   {
