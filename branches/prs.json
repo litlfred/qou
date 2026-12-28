@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T06:48:04Z",
- "generatedBy": "preview-index.yml run 52242154284",
+ "generatedAt": "2026-12-28T06:59:31Z",
+ "generatedBy": "preview-index.yml run 52243804270",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,13 +30,28 @@
  },
  "prs": [
   {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ff6e50861c73f3789ed140a0cd7b13801fb0313f",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T06:59:20Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
    "number": 21238,
    "title": "The colour-free projector as the source of the exchange symmetry",
    "stage": "draft",
    "labels": [],
    "head": "46c3061e9e1aeff6b5d3fd22072ae9ad1f051e60",
    "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T06:47:11Z",
+   "updatedAt": "2026-12-28T06:56:28Z",
    "createdAt": "2026-12-28T06:47:11Z",
    "author": "litlfred",
    "thread": {
@@ -45,15 +60,62 @@
    }
   },
   {
+   "number": 21219,
+   "title": "Eight pages: one Lean theorem that states every item (q-heat equation, fibre functors, singlet criterion, tubes, strand count, Hecke at two, hypercharge sign, closure order)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c6e1c62a944d09be2e20819e7b604fdcf4abb8bc",
+   "branch": "claude/eight-pages-fibre-functors-tubes-g0novz",
+   "updatedAt": "2026-12-28T06:54:27Z",
+   "createdAt": "2026-12-28T05:54:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21221,
+   "title": "The mass of a braid is its closed trace",
+   "stage": "ready",
+   "labels": [],
+   "head": "120756c75715945df46868a58bb197fff3129277",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T06:53:57Z",
+   "createdAt": "2026-12-28T06:04:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21241,
+   "title": "Say the a-function does not force the Delta_lambda concentration (qou-71ma)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "79b22c456c9ce44f2b994801b09c4f06343ce61b",
+   "branch": "claude/a-function-degree-blindness",
+   "updatedAt": "2026-12-28T06:52:25Z",
+   "createdAt": "2026-12-28T06:51:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21233,
    "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
    "stage": "draft",
    "labels": [
     "preview"
    ],
-   "head": "192c56bee844dd01fc245425b7e95d4ab2acb9a4",
+   "head": "1289022e21f70d9d57508c1dd9945e2adc115151",
    "branch": "claude/project-thread-3gjr5m",
-   "updatedAt": "2026-12-28T06:46:47Z",
+   "updatedAt": "2026-12-28T06:50:02Z",
    "createdAt": "2026-12-28T06:35:31Z",
    "author": "litlfred",
    "thread": {
@@ -146,21 +208,6 @@
    }
   },
   {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "65d004b32edc9de39889a50c9bd4931818e47ed4",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T06:38:11Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
    "number": 21196,
    "title": "One Lean theorem for every item on five pages: invariant trace field, figure-eight Wronskian, diquark commutant",
    "stage": "merge",
@@ -175,21 +222,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21221,
-   "title": "The mass of a braid is its closed trace",
-   "stage": "ready",
-   "labels": [],
-   "head": "2287b55762174c6d88eb799b64a42dd70d47e16b",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T06:30:48Z",
-   "createdAt": "2026-12-28T06:04:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
    }
   },
   {
@@ -219,21 +251,6 @@
    "createdAt": "2026-12-28T04:34:31Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21219,
-   "title": "Eight pages: one Lean theorem that states every item (q-heat equation, fibre functors, singlet criterion, tubes, strand count, Hecke at two, hypercharge sign, closure order)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c6e1c62a944d09be2e20819e7b604fdcf4abb8bc",
-   "branch": "claude/eight-pages-fibre-functors-tubes-g0novz",
-   "updatedAt": "2026-12-28T06:23:13Z",
-   "createdAt": "2026-12-28T05:54:11Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
   },
   {
    "number": 21230,
