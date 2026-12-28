@@ -1107,6 +1107,7 @@ import MathlibExt.BrickTiling
 import MathlibExt.BringHodgeSplitting
 import MathlibExt.BringMirrorCohomology
 import MathlibExt.BringCycleBasis
+import MathlibExt.BringPlaneFaceCentres
 import MathlibExt.CategoricalPolyJets
 import MathlibExt.CategoryTheory.EigenobjectSkyscraper
 import MathlibExt.CategoryTheory.Monoidal.InternalEnd
@@ -16203,6 +16204,7 @@ import MathlibExt.BringSchottkyCoefficients.RelationB
 import MathlibExt.BringSchottkyCoefficients.RelationC
 import MathlibExt.BringSchottkyHalfPlane
 import MathlibExt.BringSchottkyPolynomial
+import MathlibExt.BringTessellationCentres
 import MathlibExt.KleinLinInjective
 import MathlibExt.FormChannels
 import MathlibExt.NormalizerQuotient
