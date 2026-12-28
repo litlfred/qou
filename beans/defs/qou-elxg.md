@@ -17,7 +17,7 @@ Pages: valuation-ring-finite-surreals, fundamental-object-su2, chern-character-d
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at 1aa69728059a, four clauses open); owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-28 at ea38864cc264, one clause open); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -44,3 +44,17 @@ Four clauses:
 
 Suggestions, not clauses: `fundamental_object_every_item` and `positive_dagger_every_item` take `R : Type`, where `Type*` would be
 general; and the tensor item of the dagger takes `g` from a module to itself, although `dag_tens` proves it for every `g`.
+
+Read at ea38864cc264, the difference from 1aa69728059a. The changed theorems compile here on `propext`, `Classical.choice`, `Quot.sound`.
+Clauses 1 to 4 and both suggestions are settled: the idempotents split through one copy; the standard pivotal structure is named, with
+its closed diagram equal to the linear trace; invariant inner products are proved for every continuous representation of a compact group
+on `C^n`; the two cusp equations of `7_2` are in the last item.
+
+One clause, on new sentences of `chern-character-dimension-factorisation` that the theorem does not state:
+
+5. "These projections are pairwise orthogonal central idempotents of its endomorphism algebra". True, since that algebra is `R^Lambda`,
+   but not an item. Add it (from `scalar` and `orth`). "The other pivotal structure" says that there are exactly two. That is also true,
+   but neither proved nor cited. "A second pivotal structure" is enough.
+
+`trefoil-operator-algebra` (bean qou-elxe): three lemmas moved to `TrefoilOperatorUnitary.lean` over general rings. The statement of
+`trefoil_operators_every_item` is unchanged and it compiles, so the signature on qou-elxe stands at this head for that page.
