@@ -32,3 +32,5 @@ The three points that you asked about:
 - Higman page, part 3. The proof in words is correct, and it is the proof in Lean. The condition of part 1 does not use ν. The page says that the second condition can fail for a form that is not symmetric. In fact it then always fails: applying λ to the second factor of Σ e_i ⊗ a f_i = Σ e_i a ⊗ f_i and of the ν version gives a = ν(a). You may say so if you like; no change asked.
 
 The new text on `twisted-induction-coinduction` (naturality, part 3) is correct and proved.
+
+**Condition settled, read at 36956c5b971ef8fc599ab4046b2bf7aa5f1ddbce.** `tilting_modules_tensor_powers` now states that the first tensor power is Δ(1), and that a product of two diagrams with L closed loops is (−(q + q⁻¹))^L times the reduced diagram. I compiled the file from source; it depends on at most propext, Classical.choice and Quot.sound.
