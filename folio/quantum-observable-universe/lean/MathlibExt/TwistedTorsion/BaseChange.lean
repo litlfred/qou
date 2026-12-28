@@ -1,4 +1,5 @@
 import MathlibExt.TwistedTorsion.AdjointDuality
+import Mathlib.LinearAlgebra.Charpoly.BaseChange
 
 /-!
 # Change of rings for the reduced determinant of a closed braid
@@ -20,6 +21,7 @@ set_option autoImplicit false
 namespace TwistedTorsion
 
 open ClosedBraid
+open scoped TensorProduct
 
 variable {R S A A' : Type*} [CommRing R] [CommRing S] [AddCommGroup A] [Module R A] [AddCommGroup A'] [Module S A']
   {f : R →+* S} {n : ℕ}
@@ -65,21 +67,30 @@ theorem twistedBurau_along {X : Fin (n + 1) → (Module.End R A)ˣ} {X' : Fin (n
 
 section Det
 
-variable {κ : Type*} [Fintype κ] [DecidableEq κ] (b : Module.Basis κ R A) (b' : Module.Basis κ S A')
+variable {κ : Type*} [Fintype κ] (b : Module.Basis κ R A) (b' : Module.Basis κ S A')
 
 /-- **The determinant along a change of rings.** -/
 theorem det_along (hj : ∀ i, j (b i) = b' i) {F : A →ₗ[R] A} {F' : A' →ₗ[S] A'} (h : ∀ a, F' (j a) = j (F a)) :
     LinearMap.det F' = f (LinearMap.det F) := by
-  have hr : ∀ a i, b'.repr (j a) i = f (b.repr a i) := fun a i => by
+  have := Module.Free.of_basis b
+  have := Module.Finite.of_basis b
+  letI := f.toAlgebra
+  let e : S ⊗[R] A ≃ₗ[S] A' := (b.baseChange S).equiv b' (Equiv.refl κ)
+  have he : ∀ a, e (1 ⊗ₜ a) = j a := fun a => by
     conv_lhs => rw [← b.sum_repr a]
-    simp only [map_sum, map_smulₛₗ, hj, Module.Basis.repr_self, Finsupp.coe_finset_sum, Finsupp.coe_smul,
-      Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-    simp [Finsupp.single_apply]
-  rw [← LinearMap.det_toMatrix b, ← LinearMap.det_toMatrix b', RingHom.map_det]
-  congr 1
-  ext i k
-  simp only [LinearMap.toMatrix_apply, RingHom.mapMatrix_apply, Matrix.map_apply]
-  rw [← hj, h, hr]
+    conv_rhs => rw [← b.sum_repr a]
+    rw [TensorProduct.tmul_sum, map_sum, map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have h1 : (1 : S) ⊗ₜ[R] (b.repr a i • b i) = f (b.repr a i) • b.baseChange S i := by
+      rw [Module.Basis.baseChange_apply, TensorProduct.tmul_smul, TensorProduct.smul_tmul', TensorProduct.smul_tmul']
+      congr 1
+    rw [h1, map_smul, Module.Basis.equiv_apply, Equiv.refl_apply, map_smulₛₗ, hj]
+  have hF : F' = (e : S ⊗[R] A →ₗ[S] A') ∘ₗ F.baseChange S ∘ₗ (e.symm : A' →ₗ[S] S ⊗[R] A) := b'.ext fun i => by
+    have h1 : e.symm (b' i) = 1 ⊗ₜ b i := e.injective (by rw [e.apply_symm_apply, he, hj])
+    show F' (b' i) = e (F.baseChange S (e.symm (b' i)))
+    rw [h1, LinearMap.baseChange_tmul, he, ← h, hj]
+  rw [hF, LinearMap.det_conj, LinearMap.det_baseChange]
+  rfl
 
 theorem det_one_sub_along (hj : ∀ i, j (b i) = b' i) {X : (Module.End R A)ˣ} {X' : (Module.End S A')ˣ}
     (h : Along j X X') :
@@ -94,7 +105,7 @@ def tuples (j : A →ₛₗ[f] A') (m : ℕ) : (Fin m → A) →ₛₗ[f] Fin m 
   map_add' _ _ := funext fun _ => map_add j _ _
   map_smul' _ _ := funext fun _ => map_smulₛₗ j _ _
 
-omit [Fintype κ] [DecidableEq κ] in
+omit [Fintype κ] in
 theorem tuples_basis (hj : ∀ i, j (b i) = b' i) (m : ℕ) (p : (_ : Fin m) × κ) :
     tuples j m (Pi.basis (fun _ => b) p) = Pi.basis (fun _ => b') p := by
   obtain ⟨l, i⟩ := p

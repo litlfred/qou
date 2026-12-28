@@ -64,7 +64,7 @@ theorem Along.total : ∀ {m : ℕ} {X : Fin m → (Module.End R A)ˣ} {X' : Fin
   | m + 1, X, X', h => fun a => by
     rw [total_succ, total_succ, mul_smul, mul_smul, h 0, Along.total fun k => h k.succ]
 
-variable {κ : Type*} [Fintype κ] [DecidableEq κ] (b : Module.Basis κ R A) (b' : Module.Basis κ S A')
+variable {κ : Type*} [Fintype κ] (b : Module.Basis κ R A) (b' : Module.Basis κ S A')
   {X X' : Fin (n + 1) → (Module.End R A)ˣ} {Y Y' : Fin (n + 1) → (Module.End S A')ˣ}
 
 theorem dualityIdentity_along [Nontrivial S] (hj : ∀ i, j (b i) = b' i) (h : ∀ k, Along j (X k) (Y k))
@@ -210,7 +210,7 @@ theorem formUp_flip_surjective {κ : Type*} [Fintype κ] [DecidableEq κ] (b : M
   simp only [map_smul, formUp_tmul, hd]
   simp
 
-variable {κ : Type*} [Fintype κ] [DecidableEq κ] (b : Module.Basis κ R A) {S' : Type*} [CommRing S'] [Algebra R S']
+variable {κ : Type*} [Fintype κ] (b : Module.Basis κ R A) {S' : Type*} [CommRing S'] [Algebra R S']
   (g : S →ₐ[R] S') {c : Sˣ} {c' : S'ˣ} (hc : Units.map (g : S →* S') c = c') {X X' : Fin (n + 1) → (Module.End R A)ˣ}
   (w : Word n)
 
