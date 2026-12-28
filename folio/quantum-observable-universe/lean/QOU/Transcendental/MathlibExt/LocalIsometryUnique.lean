@@ -46,7 +46,7 @@ theorem homothety_eq_of_frequently [FiniteDimensional ℝ E] (hC : 0 < C)
     exact (mul_pos hc (hpos v hne)).ne h1
   let L : E ≃L[ℝ] E := (LinearEquiv.ofInjectiveEndo _ inj).toContinuousLinearEquiv
   have hL : HasStrictFDerivAt F' (L : E →L[ℝ] E) a := by
-    have h1 := hF'.hasStrictFDerivAt one_le_two
+    have h1 := hF'.hasStrictFDerivAt two_ne_zero
     exact h1
   let φ := hL.toOpenPartialHomeomorph F'
   have ha : a ∈ φ.source := hL.mem_toOpenPartialHomeomorph_source
@@ -80,7 +80,7 @@ theorem homothety_eq_of_frequently [FiniteDimensional ℝ E] (hC : 0 < C)
       hht.eventually (hF'.eventually (by simp))] with u k1 k2 k3 k4 k5 v w
     have d1 : fderiv ℝ F u =
         (fderiv ℝ F' ((φ.symm ∘ F) u)).comp (fderiv ℝ (φ.symm ∘ F) u) := by
-      rw [← fderiv_comp u (k5.differentiableAt one_le_two) (k4.differentiableAt one_le_two)]
+      rw [← fderiv_comp u (k5.differentiableAt two_ne_zero) (k4.differentiableAt two_ne_zero)]
       exact (Filter.EventuallyEq.fderiv_eq (k1 : F' ∘ (φ.symm ∘ F) =ᶠ[𝓝 u] F)).symm
     have e1 := k2 v w
     have e2 := k3 (fderiv ℝ (φ.symm ∘ F) u v) (fderiv ℝ (φ.symm ∘ F) u w)
