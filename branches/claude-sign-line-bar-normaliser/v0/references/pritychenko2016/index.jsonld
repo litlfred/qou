@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/pritychenko2016",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Tables of E2 transition probabilities from the first 2⁺ states in even-even nuclei",
+  "dcterms:creator": [
+    "Pritychenko, B.",
+    "Birch, M.",
+    "Singh, B.",
+    "Horoi, M."
+  ],
+  "dcterms:issued": "2016",
+  "dcterms:isPartOf": "Atomic Data and Nuclear Data Tables",
+  "bibo:volume": "107",
+  "bibo:pages": "1",
+  "bibo:doi": "10.1016/j.adt.2015.10.001",
+  "dcterms:identifier": "https://doi.org/10.1016/j.adt.2015.10.001"
+}

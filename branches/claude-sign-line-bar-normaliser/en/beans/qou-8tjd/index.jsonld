@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8tjd",
+  "dcterms:title": "Compare the coinvariant and the concentrated Euler characteristics of Δ_λ for every n",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-28T06:52:59Z",
+  "dcterms:modified": "2026-12-28T06:52:59Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8tjd--compare-the-coinvariant-and-the-concentrated-euler.md"
+  },
+  "dcterms:description": "Split from qou-71ma (PR 21241). The a-function cannot select a degree. What remains open is how the Euler characteristic of the coinvariant (graded Springer) grading compares with that of the concentrated grading, with V_λ in degree n(λ), for every n.\n\n## 2026-12-28 06:53Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw)."
+}

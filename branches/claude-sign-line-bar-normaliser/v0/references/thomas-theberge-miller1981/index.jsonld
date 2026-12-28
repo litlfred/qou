@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/thomas-theberge-miller1981",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Cloudy bag model of the nucleon",
+  "dcterms:creator": [
+    "Thomas, A. W.",
+    "Théberge, S.",
+    "Miller, Gerald A."
+  ],
+  "dcterms:issued": "1981",
+  "dcterms:isPartOf": "Physical Review D",
+  "bibo:volume": "24",
+  "bibo:issue": "1",
+  "bibo:pages": "216-229",
+  "bibo:doi": "10.1103/PhysRevD.24.216",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.24.216"
+}

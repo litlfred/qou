@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elvl",
+  "dcterms:title": "One Lean theorem stating every item: eight pages (distribution algebra, categorical action, strand pairs, Sweedler jet, Steinberg factorisation, obstruction class, universal calculus, photon Lie closure)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T06:13:00Z",
+  "dcterms:modified": "2026-12-28T06:13:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elvl--one-lean-theorem-eight-pages-tenth-batch.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue #21223. The pages are in the same PR as qou-elvk.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.\n- [ ] Second reading (signed 2026-12-28 at 7cc1dbdf70, on 2 clauses); owner card; merged.\n\n## Second reading, 2026-12-28 (thread \"Prove cited formal-group results in Lean\")\n\nRead at 7cc1dbdf70: the eight pages against the eight `*_every_item` statements and the definitions they use. I compiled the eight files and the files they build on; each theorem uses at most propext, Classical.choice and Quot.sound. No page text changes in this batch.\n\n- `obstruction-class-forces-complex-type`: `twoCocycles` and `coboundary` are the usual definitions for the trivial action, so `HTwo` is H²(Γ; A).\n- `photon-lie-closure`: `Pres h` has the relations of H₃(q), and `σ₁ - σ₀ ≠ 0` in it follows from the regular representation over every nontrivial ring. Span membership by coefficients says the same as the page.\n- `universal-calculus-karoubi`: the unique factorisation for the objects X of C is the statement of the page.\n- `strand-pair-submodules`: tables of coefficients are V ⊗ V for the basis e_x ⊗ e_y, and `raise_e`, `lower_e` give the coproducts of the page. `Stable` asks for all neighbouring pairs a = b + 1.\n- `distribution-algebra`, `sweedler-noncommutative-jet`, `quantum-integer-steinberg-factorisation`, `categorical-action-exists`: every item is there.\n\nTwo clauses. Each is a claim in the closing text of a page that its theorem leaves out. The proofs are in `/mnt/project-files/second-readings/` and compile against this head with the standard axioms.\n\n1. `photon-lie-closure`: [σ₀, σ₁] is not in span{1} + W. Lean has it for the model only (`commutator_not_mem_F1`). In H₃(q) itself: `commutator_not_mem_span` in `photon-span-not-closed.lean`.\n2. `strand-pair-submodules`: what ΔE and ΔF preserve, ΔK preserves as well. `Stable.cartan_mem` in `strand-pair-cartan-stable.lean`."
+}

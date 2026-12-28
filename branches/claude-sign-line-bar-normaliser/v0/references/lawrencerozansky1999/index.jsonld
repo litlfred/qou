@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/lawrencerozansky1999",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Witten-Reshetikhin-Turaev invariants of Seifert manifolds",
+  "dcterms:creator": [
+    "Lawrence, Ruth",
+    "Rozansky, Lev"
+  ],
+  "dcterms:issued": "1999",
+  "dcterms:isPartOf": "Communications in Mathematical Physics",
+  "bibo:volume": "205",
+  "bibo:pages": "287-314"
+}
