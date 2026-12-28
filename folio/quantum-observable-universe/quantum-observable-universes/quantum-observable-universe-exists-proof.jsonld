@@ -19,14 +19,16 @@
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1",
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-2",
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",
-    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-4"
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-4",
+    "papers/quantum-observable-universe/blocks/prop-objects-with-duals"
   ],
   "cites": [
     "references/woronowicz1987",
     "references/woronowicz1988",
     "references/reshetikhin1991",
     "references/kassel1995",
-    "references/chari1994guide"
+    "references/chari1994guide",
+    "references/majid1995"
   ],
   "text": "quantum-observable-universe-exists-proof.md",
   "provenance": "authored"
