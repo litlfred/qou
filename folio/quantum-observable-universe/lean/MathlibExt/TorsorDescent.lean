@@ -74,7 +74,7 @@ noncomputable def transition : TorsCocycle U A where
     simp only [← types_comp_apply, ← Functor.map_comp, ← op_comp]
   ev_trans i j k _ a b c := by
     symm; apply torsorQuot_eq
-    rw [P.isMulAction.mul_smul, torsorQuot_spec, torsorQuot_spec]
+    rw [P.ismul_smul, torsorQuot_spec, torsorQuot_spec]
 
 theorem transition_spec (i j : I) {V : C} (a : V ⟶ U i) (b : V ⟶ U j) :
     act (op V) ((transition P s).ev i j a b) (P.carrier.map b.op (s j)) =
@@ -97,7 +97,7 @@ noncomputable def descentMap {T : C} (p : P.carrier.obj (op T)) :
         torsorQuot P (P.carrier.map a.op (s i)) (P.carrier.map h.op p) *
           (transition P s).ev i j a b := by
       apply torsorQuot_eq
-      rw [P.isMulAction.mul_smul, transition_spec, torsorQuot_spec]
+      rw [P.ismul_smul, transition_spec, torsorQuot_spec]
     rw [hj, mul_inv_rev, mul_inv_cancel_left]
 
 theorem descentMap_val {T : C} (p : P.carrier.obj (op T)) (i : I) {V : C} (h : V ⟶ T)
@@ -120,7 +120,7 @@ theorem descentMap_smul {T : C} (c : A.obj (op T)) (p : P.carrier.obj (op T)) :
   refine TwistedSection.ext ?_; funext i V h a
   rw [twistedAction_val, descentMap_val, descentMap_val, ← mul_inv_rev, inv_inj]
   apply torsorQuot_eq
-  rw [P.isMulAction.mul_smul, torsorQuot_spec, P.torsor.action.map_smul]
+  rw [P.ismul_smul, torsorQuot_spec, P.torsor.action.map_smul]
 
 variable (hU : ∀ T : C, Sieve.ofObjects U T ∈ J T)
 include hU
@@ -146,7 +146,7 @@ theorem descentFamily_indep {T : C} (x : TwistedSection (transition P s) T) {V :
     (h : V ⟶ T) (i j : I) (a : V ⟶ U i) (b : V ⟶ U j) :
     act (op V) (x.val i h a)⁻¹ (P.carrier.map a.op (s i)) =
       act (op V) (x.val j h b)⁻¹ (P.carrier.map b.op (s j)) := by
-  rw [← transition_spec P s i j a b, ← P.isMulAction.mul_smul, x.val_twist i j h a b,
+  rw [← transition_spec P s i j a b, ← P.ismul_smul, x.val_twist i j h a b,
     mul_inv_rev, inv_mul_cancel_right]
 
 omit hU in
