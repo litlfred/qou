@@ -95,3 +95,7 @@ Plan for the two open cases (not proved yet):
 - Still missing for Theorem 1: the automorphism group is a Lie group (Myers-Steenrod), coverings, and the four model manifolds with their structures.
 
 2026-12-28 (10): the first manifold step is on main: PR #21102 (DR-3607). Still missing for Theorem 1: Myers-Steenrod, coverings, the four model manifolds.
+
+2026-12-28 (11): the model S³ × S³, on branch claude/project-thread-e5cdx0-nk20 (owner tap 2026-12-28 01:42Z). The owner is asked on one card whether to open and merge it.
+- SU(2) × SU(2) with its invariant strict nearly Kähler structure is a `HomogeneousModel (SU 2 × SU 2) ⊥` (ButruilleModelS3S3). The step from invariant data at a point to the manifold is general (InvariantNearlyKahler): each other model needs one chart, an invariant coframe and the algebra at the point.
+- Still missing for Theorem 1: uniqueness on S³ × S³ (Prop. 2.5), S⁶, CP³, the flag manifold, Myers-Steenrod, coverings.
