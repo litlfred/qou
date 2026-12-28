@@ -93,7 +93,7 @@ noncomputable instance : AddCommGroup (V3 A) :=
 
 /-- The action on `V ⊗ V ⊗ V`. -/
 noncomputable abbrev act3 (q : Aˣ) : QWt q (cartanA 2) (fun _ => 1) (Module.End A (V3 A)) :=
-  tens (tens (vec 2 q) (vec 2 q)) (vec 2 q)
+  tensPair (tensPair (vec 2 q) (vec 2 q)) (vec 2 q)
 
 /-- The crossing of the first two strands. -/
 noncomputable def sig1 (q : Aˣ) : Module.End A (V3 A) := TensorProduct.map (sig 2 q) LinearMap.id

@@ -6,5 +6,5 @@ export default definition({
   tags: ["quark", "strange", "generation"],
   defines: ["strange-quark"],
   lean: { ref: "qou:QOU.StandardModel.Particles.strangeQuark", validation: "not_checked" },
-  uses: ["def:quark"],
+  uses: ["def:quark", "def:nuclear-isospin"],
 });

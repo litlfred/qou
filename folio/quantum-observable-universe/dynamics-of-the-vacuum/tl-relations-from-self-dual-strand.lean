@@ -70,4 +70,12 @@ theorem e₂_e₁_e₂ : e₂ ev coev ≫ e₁ ev coev ≫ e₂ ev coev = e₂ e
     _ = (α_ V V V).hom ≫ V ◁ ev ≫ V ◁ coev ≫ (α_ V V V).inv := by
       rw [key, Category.id_comp]
 
+include snake₁ snake₂ in
+/-- **The Temperley–Lieb relations of a self-dual strand**, all three together. -/
+theorem tl_relations :
+    e ev coev ≫ e ev coev = ev ≫ (coev ≫ ev) ≫ coev ∧
+      e₁ ev coev ≫ e₂ ev coev ≫ e₁ ev coev = e₁ ev coev ∧
+      e₂ ev coev ≫ e₁ ev coev ≫ e₂ ev coev = e₂ ev coev :=
+  ⟨e_sq ev coev, e₁_e₂_e₁ ev coev snake₁ snake₂, e₂_e₁_e₂ ev coev snake₁ snake₂⟩
+
 end QOU.DynamicsOfTheVacuum.TLStrand

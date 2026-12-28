@@ -9,4 +9,5 @@ export default proof({
   },
   uses: ["prop:removable-curls-force-a-disc", "def:braid-closure"],
   cites: ["przytycki1999"],
+  citedSteps: [{ cite: "przytycki1999" }],
 });

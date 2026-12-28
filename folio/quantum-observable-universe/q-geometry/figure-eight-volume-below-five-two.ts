@@ -13,6 +13,8 @@ export default proposition({
     "thm:rivin-concavity-one-tetrahedron",
     "lem:five-two-angles-exceed-two-ninths-pi",
     "prop:figure-eight-ideal-triangulation",
+    "thm:figure-eight-complement",
+    "thm:five-two-complement",
   ],
   cites: ["rivin1994", "thurston1978", "riley1972", "ratcliffe"],
   authorNotes: [
@@ -32,7 +34,7 @@ export default proposition({
       kind: "status",
       date: "2026-12-27",
       body:
-        "The earlier notes that call Poincaré's polyhedron theorem a hypothesis are out of date: `QOU.Archimedean.IdealPoincareGlobalStep.idealPoincarePolyhedron` proves it for every placed gluing of ideal tetrahedra that satisfies the edge and cusp conditions. The volumes therefore hold with no hypothesis: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_figureEight_proved` and `QOU.Archimedean.KnotComplementPoincare.quotientVolume_fiveTwo_proved` (standard three axioms). Still cited: the identification of the quotient with the knot complement.",
+        "The earlier notes that call Poincaré's polyhedron theorem a hypothesis are out of date: `QOU.Archimedean.IdealPoincareGlobalStep.idealPoincarePolyhedron` proves it for every placed gluing of ideal tetrahedra that satisfies the edge and cusp conditions. The volumes therefore hold with no hypothesis: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_figureEight_proved` and `QOU.Archimedean.KnotComplementPoincare.quotientVolume_fiveTwo_proved` (standard three axioms). The identification of the quotients with the knot complements is proved too (`thm:figure-eight-complement`, `thm:five-two-complement`).",
     },
   ],
 });

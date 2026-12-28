@@ -21,7 +21,9 @@ open Real Filter Topology QOU.Knot.FigureEightVolume QOU.Knot.WhiteheadInner
 
 /-- **van der Veen, Lemma 4 and the main theorem for one belt.** For every `a ∈ ℤ` and `c + d ≥ 1`,
 `J_N(W_{a,1,c,d})(e^{2πi/N}) = E' N^{3/2} exp((Vol + i CS) N/(2π)) (1 + o(1))` with the constant
-`E' = constOne a c d ≠ 0`. -/
+`E' = constOne a c d ≠ 0`.
+
+Cited result: arxiv-math-0611181v2#theorem:1 -/
 theorem main_theorem_one_belt (a : ℤ) {c d : ℕ} (hcd : 1 ≤ c + d) :
     Tendsto (fun N : ℕ => chainJones (rootPoint N) N a 1 c d
         / ((((N : ℝ) ^ (3 / 2 : ℝ) : ℝ) : ℂ) * lead N a c d))
