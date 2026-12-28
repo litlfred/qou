@@ -11,13 +11,13 @@
       {
         "field_hash": {
           "md": "2a6a1512c3c1",
-          "ts": "dc16fa4849b3"
+          "ts": "6bfd460ca025"
         },
         "result": "pass",
-        "evidence": "Against su2_su2_in_su4, over every domain with an involution, which includes C with conjugation. Item 1 is conjuncts 1 and 2: the Kronecker product of two members of SU(2) lies in SU(4), and it respects products. Item 2 is conjunct 3: for members of SU(2) the product is 1 exactly for (1,1) and (-1,-1). Item 3 is conjunct 4: an element of SU(4) that is no Kronecker product; the witness is the permutation matrix of the three-cycle on the page. The sentence that U acts on the fourth exterior power by det U is standard linear algebra in the discussion, not in Lean and not claimed as an item.",
+        "evidence": "Against su2_su2_in_su4, for linear maps over every domain with an involution, which includes C with conjugation. SU is the set of linear maps of determinant one that preserve the standard hermitian form; kron f g acts with f on the first label and g on the second, which is A tensor B on functions of (s,t). Item 1 is conjuncts 1 and 2: kron maps SU(2) x SU(2) to SU(4) and respects products. Item 2 is conjunct 3: for members of SU(2) the product is 1 exactly for (1,1) and (-1,-1). Item 3 is conjunct 4: an element of SU(4) that is no such product; the witness is the three-cycle on the page. The sentence that U acts on the fourth exterior power by det U is standard linear algebra in the discussion, not in Lean and not claimed as an item.",
         "notes": "The author's own reading, not an independent one.",
-        "reviewed_at": "2026-12-28T20:50:17.000Z",
-        "reviewed_sha": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+        "reviewed_at": "2026-12-28T21:04:58.000Z",
+        "reviewed_sha": "9d7e4e6b0e5448287109bca63217e9bac65a3064",
         "reviewer": {
           "kind": "agent",
           "id": "agent:author-session",
@@ -29,13 +29,13 @@
       {
         "field_hash": {
           "md": "2a6a1512c3c1",
-          "ts": "dc16fa4849b3"
+          "ts": "6bfd460ca025"
         },
         "result": "pass",
-        "evidence": "Against su2_su2_in_su4, over every domain with an involution, which includes C with conjugation. Item 1 is conjuncts 1 and 2: the Kronecker product of two members of SU(2) lies in SU(4), and it respects products. Item 2 is conjunct 3: for members of SU(2) the product is 1 exactly for (1,1) and (-1,-1). Item 3 is conjunct 4: an element of SU(4) that is no Kronecker product; the witness is the permutation matrix of the three-cycle on the page. The sentence that U acts on the fourth exterior power by det U is standard linear algebra in the discussion, not in Lean and not claimed as an item.",
+        "evidence": "Against su2_su2_in_su4, for linear maps over every domain with an involution, which includes C with conjugation. SU is the set of linear maps of determinant one that preserve the standard hermitian form; kron f g acts with f on the first label and g on the second, which is A tensor B on functions of (s,t). Item 1 is conjuncts 1 and 2: kron maps SU(2) x SU(2) to SU(4) and respects products. Item 2 is conjunct 3: for members of SU(2) the product is 1 exactly for (1,1) and (-1,-1). Item 3 is conjunct 4: an element of SU(4) that is no such product; the witness is the three-cycle on the page. The sentence that U acts on the fourth exterior power by det U is standard linear algebra in the discussion, not in Lean and not claimed as an item.",
         "notes": "The author's own reading, not an independent one.",
-        "reviewed_at": "2026-12-28T20:50:17.000Z",
-        "reviewed_sha": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+        "reviewed_at": "2026-12-28T21:04:58.000Z",
+        "reviewed_sha": "9d7e4e6b0e5448287109bca63217e9bac65a3064",
         "reviewer": {
           "kind": "agent",
           "id": "agent:author-session",
