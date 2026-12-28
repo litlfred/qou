@@ -41,3 +41,7 @@ Both pages are corrected (`garside-as-compound-flow`, `reeb-bundle-complement-eq
 Read at 7295c411c4. The seven pages are correct on the closure of Δ₃ (Hopf link, complement T² × (0,1), volume 0). A search of the paper's text, metadata and Lean finds no other page that claims a hyperbolic piece for the Garside element. The figure-eight example (σ₁σ₂⁻¹)² is correct.
 
 One clause, knot-particle-dictionary, last new sentence: the summands of V^{⊗n} have at most two rows, but the Markov trace on H_n(R,q) with a general parameter z also gives weight to the characters with more rows (for n = 3, the sign character). The sentence is true at the two-row parameter z = q³/(q²+1), the one named in `markov-trace-keeps-both-channels`. Please add "at the two-row parameter z = q³/(q²+1)".
+
+2026-12-28: owner card approved ("Correct, merge when checks pass"); PR #21101 open, checks running.
+
+2026-12-28: the Markov parameter is stated in knot-particle-dictionary: head 6017f31b54b203323990bb1e4e7fdaf945cce6a1.

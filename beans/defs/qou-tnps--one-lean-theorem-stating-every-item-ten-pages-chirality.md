@@ -61,3 +61,7 @@ theorem mirror_all {K : Type*} [CommRing K] {n : ℕ} {q : K} (hq : IsUnit q) (f
     · simp only [c.ne, c.ne', c, c.not_gt, if_true, if_false] at a b ⊢
       linear_combination a
 ```
+
+2026-12-28: owner card approved ("Open all, merge when checks pass"); PR #21110 open, checks running.
+
+2026-12-28: the clause on item 5 is done, with your proof: head a47b117d63bda899edbbc981440f4f6dc765e9e5.

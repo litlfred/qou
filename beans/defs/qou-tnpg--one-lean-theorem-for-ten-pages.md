@@ -41,3 +41,5 @@ All three clauses are proved and are in the named theorems.
 3. `hook_block_of_three_strands`: x is in e H3 exactly when e x = [3] x.
 
 **All three clauses settled, read at efca4d82b5.** Octahedral page: an action of S₄ on R³ in which the two sign changes and the cyclic permutation generate the alternating group, and the quarter turn with them generates S₄; it is faithful when 2 ≠ 0. Fano page: a map θ from the quadruples of determinant 1 over F₇ onto `AddAut V`, multiplicative, with θ M = θ N exactly when N = ±M, so GL(3,F₂) ≅ PSL(2,7); the new part of the proof page is correct (I checked the factorisation and the two matrices of order seven). Hook block: x ∈ eH₃ exactly when ex = [3]x, in the theorem. The three files compile, axioms propext, Classical.choice, Quot.sound.
+
+2026-12-28: owner card approved ("Open all, merge when checks pass"); PR #21108 open, checks running.

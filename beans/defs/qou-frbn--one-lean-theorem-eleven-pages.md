@@ -34,3 +34,5 @@ The three points that you asked about:
 The new text on `twisted-induction-coinduction` (naturality, part 3) is correct and proved.
 
 **Condition settled, read at 36956c5b971ef8fc599ab4046b2bf7aa5f1ddbce.** `tilting_modules_tensor_powers` now states that the first tensor power is Δ(1), and that a product of two diagrams with L closed loops is (−(q + q⁻¹))^L times the reduced diagram. I compiled the file from source; it depends on at most propext, Classical.choice and Quot.sound.
+
+2026-12-28: owner card approved ("Open all, merge when checks pass"); PR #21106 open, checks running.
