@@ -17974,6 +17974,7 @@ import QOU.Transcendental.BringsSurface.ExistsBringSchottky
 import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.DeformationIff
 import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.SimplicialSumEq
 import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.SurgeryChernSimons
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.CommuteDensity
 import QOU.Transcendental.MathlibExt.ChernSimonsForm.CubedManifold
 import QOU.Transcendental.MathlibExt.ChernSimonsForm.FderivDensity
 import QOU.Transcendental.MathlibExt.ChernSimonsForm.FderivFlux
@@ -18011,9 +18012,14 @@ import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.ChernSimons.SumDilog
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.ChernSimonsSZero
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.EventuallyHasDerivAt
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.EventuallyShapes
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.HasDerivAt
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.HasDerivAtClosedForm
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.HasDerivAtDilog
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.IsFlatSection
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.IsShapes
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.IsShapesOfReal
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.TendstoAbelian
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.Theorem
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.TotalIntegralEq
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.TotalIntegralSub
 import QOU.Transcendental.MathlibExt.StrictOfLocallyInjective
