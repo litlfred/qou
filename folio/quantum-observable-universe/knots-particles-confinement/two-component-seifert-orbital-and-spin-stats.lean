@@ -223,11 +223,11 @@ theorem two_component_seifert_every_item {R : Type*} [CommRing R] (q : Rˣ) (v�
             seifertGenus (closureLink (word u)) = seifertGenus (closureLink (word v)) + 1)) ∧
         ((v.length = u.length + 2 ∨ u.length = v.length + 2) →
           (-1 : ℤ) ^ seifertGenus (closureLink (word v)) = -(-1) ^ seifertGenus (closureLink (word u)))) ∧
-    (Matrix.det (photonElectronTransferMatrix q) = -1 ∧
-      Matrix.trace (photonElectronTransferMatrix q) = (q : R) - ((q⁻¹ : Rˣ) : R) ∧
+    ((photonElectronTransferMatrix q).det = -1 ∧
+      (photonElectronTransferMatrix q).trace = (q : R) - ((q⁻¹ : Rˣ) : R) ∧
       ((q : R) - ((q⁻¹ : Rˣ) : R)) ^ 2 + 4 = ((q : R) + ((q⁻¹ : Rˣ) : R)) ^ 2 ∧
-      (photonElectronTransferMatrix q - (q : R) • (1 : Matrix (Fin 2) (Fin 2) R)) *
-          (photonElectronTransferMatrix q + ((q⁻¹ : Rˣ) : R) • (1 : Matrix (Fin 2) (Fin 2) R)) = 0 ∧
+      (photonElectronTransferMatrix q - (q : R) • 1) *
+          (photonElectronTransferMatrix q + ((q⁻¹ : Rˣ) : R) • 1) = 0 ∧
       shellAmplitude q v₀ (k + 2) =
         ((q : R) - ((q⁻¹ : Rˣ) : R)) * shellAmplitude q v₀ (k + 1) + shellAmplitude q v₀ k) ∧
     ((∀ (mMatter : ℕ) (bosonSpins : List ℕ) {twoJ : ℕ},
