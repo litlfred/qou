@@ -5076,6 +5076,7 @@ import QOU.MassTheory.VolTHe3RadialHandle
 import QOU.MassTheory.WStdSuperExponential
 import QOU.MassTheory.WedderburnMassFormulaCoefficients
 import QOU.MassTheory.WeierstrassProjection
+import QOU.BringsSurface.HiddenLoops
 import QOU.MassTheory.XbotBottomEdgeLemmas
 import QOU.MassTheory.YLambdaNormalizationSign
 import QOU.MassTheory.YangMillsVacuumFlat
@@ -17059,6 +17060,11 @@ import QOU.Transcendental.LayeredGluing.WordBundle
 import QOU.Transcendental.LayeredGluing.WordClosedBraid
 import QOU.Transcendental.LayeredGluing.WordBraidAxis
 import QOU.Transcendental.LayeredGluing.EightEleven
+import QOU.Transcendental.AetherVolume.Inv
+import QOU.Transcendental.AetherVolume.RealShape
+import QOU.Transcendental.AetherVolume.LoopValue
+import QOU.Transcendental.AetherVolume.NotVacuum
+import QOU.Transcendental.AetherVolume.RegularShape
 import QOU.Transcendental.LayeredGluing.FoldedComplement
 import QOU.Transcendental.LayeredGluing.FoldedLink
 import QOU.Transcendental.LayeredGluing.FoldedThick

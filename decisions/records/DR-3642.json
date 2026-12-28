@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3642",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Separate draft for the hidden-coordinate loops and the aether ring volume",
+  "decides": "Add the two new Lean files to a draft pull request?",
+  "statement": "Open a separate draft pull request with the Lean files on the loops of the hidden coordinates and on the volume and the aether ring; Lean only.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:torus-knot-tilings-thread",
+      "name": "Torus knot tilings thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add to the open draft",
+      "chosen": false
+    },
+    {
+      "label": "Separate draft",
+      "chosen": true
+    },
+    {
+      "label": "Not yet",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgN4CBRVLNVWq3HVexERzQKm"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Separate draft for the hidden-coordinate loops and the aether ring volume",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "torus-knot-tilings-thread",
+        "displayName": "Torus knot tilings thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
