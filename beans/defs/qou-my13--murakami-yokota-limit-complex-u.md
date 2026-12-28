@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-results
 created_at: 2026-12-27T19:55:00Z
-updated_at: 2026-12-28T16:38:20Z
+updated_at: 2026-12-28T17:00:00Z
 parent: qou-sfms
 ---
 
@@ -36,3 +36,10 @@ Not attempted: a counterexample. Murakami and Yokota's argument for this region 
 
 ## 2026-12-28 16:38Z claimed
 Claimed by 'Complete the mass theory results, I–P' (session_01Qmmkt4y4ks9fy9jda4aR4p). The limit for complex u near 0 with nonzero real part is proved in Lean; imaginary u is in progress.
+
+## 2026-12-28 17:00Z proved, checks running
+session_01Qmmkt4y4ks9fy9jda4aR4p, branch claude/project-thread-e5cdx0-nk29 (local; the owner card for the PR follows the checks). `murakami_yokota` in `MurakamiYokota/Complex.lean`, axioms propext, Classical.choice, Quot.sound:
+- Re u != 0, u near 0: the limit exists and is S(u)/(u + 2 pi i) for Re u > 0, S(-u)/(u + 2 pi i) for Re u < 0.
+- u imaginary, outside pi i Q: the limit exists exactly when log dist(N * 2 pi i/(u + 2 pi i), Z) = o(N).
+The assessment of 00:05Z is out of date: the contour machinery is already in `FigureEightGrowth/`, and a rectangle with one side through the complex saddle point is enough.
+Still missing from the printed theorem: that S(u) is the SL(2, C) Chern-Simons invariant in the sense of Kirk and Klassen.

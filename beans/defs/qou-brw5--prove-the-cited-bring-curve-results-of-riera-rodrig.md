@@ -8,7 +8,7 @@ tags:
     - lean-formalisation
     - library
 created_at: 2026-12-22T23:50:00Z
-updated_at: 2026-12-28T16:38:20Z
+updated_at: 2026-12-28T17:00:00Z
 parent: qou-pcit
 ---
 
@@ -70,3 +70,7 @@ Claimed by 'Complete the mass theory results, I–P' (session_01Qmmkt4y4ks9fy9jd
 
 ## 2026-12-28 16:38Z
 Proved; waits for the owner's card in 'Complete the mass theory results, I–P'.
+
+## 2026-12-28 17:00Z
+litlfred/qou#21326 is with the merge manager (session_01Qmmkt4y4ks9fy9jda4aR4p). It proves Propositions 3.8 and 3.9 completely, and the main parts of Theorems 1-3: j is an algebraic integer at quadratic points; j(tau) and j(N tau) determine tau modulo Gamma_0(N); the Schottky relation has exactly one zero modulo Gamma_0(5), with j(tau_0) = -5*29^3/2^5 and j(5 tau_0) = -25/2 (the source prints them in the opposite order).
+Still missing: that the period matrix of Bring's curve has these values (it needs the Jacobian as a quotient by the period lattice, as does Proposition 4.6), and the index-4 subgroup with the square-root form in Theorem 3.
