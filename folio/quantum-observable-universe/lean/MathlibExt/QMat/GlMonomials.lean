@@ -1,11 +1,12 @@
 import Mathlib.Algebra.BigOperators.Fin
 import MathlibExt.QMat.GlCommute
 import MathlibExt.QMat.MonomialBasis
+import MathlibExt.QStepBasic
 
 /-!
 # The generators of `U_q(𝔤𝔩)` on the ordered monomials
 
-`qInt q q⁻¹ n = [n] = q^{n−1} + q^{n−3} + ⋯ + q^{1−n}`. Let `a = (i < i')` be a pair of neighbouring
+`qIntSym q q⁻¹ n = [n] = q^{n−1} + q^{n−3} + ⋯ + q^{1−n}`. Let `a = (i < i')` be a pair of neighbouring
 rows and `X^m` the ordered monomial with exponents `m j i`. Then
 
 * `rowOp_e_mon`: `E_a X^m = Σ_j [m_{i'j}] Π_{j' > j} q^{m_{ij'} − m_{i'j'}} X^{m + ε_ij − ε_{i'j}}`;
@@ -23,19 +24,9 @@ set_option autoImplicit false
 
 namespace QMat
 
+open QStep (qIntSym qIntSym_zero qIntSym_succ)
+
 variable {R : Type*} [CommRing R] {q qi : R} {I J : Type*} [LinearOrder I] [LinearOrder J]
-
-/-- The quantum integer `[n]`. -/
-def qInt (q qi : R) (n : ℕ) : R := ∑ k ∈ Finset.range n, q ^ k * qi ^ (n - 1 - k)
-
-theorem qInt_zero : qInt q qi 0 = 0 := rfl
-
-theorem qInt_succ (n : ℕ) : qInt q qi (n + 1) = q * qInt q qi n + qi ^ n := by
-  rw [qInt, Finset.sum_range_succ', qInt, Finset.mul_sum, pow_zero, one_mul]
-  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun k hk => ?_) rfl
-  have := Finset.mem_range.1 hk
-  rw [show n + 1 - 1 - (k + 1) = n - 1 - k by omega, pow_succ']
-  ring
 
 /-! ### Powers of one entry -/
 
@@ -69,31 +60,31 @@ theorem rowOp_f_pow_ne {a : Adj I} {l : I} (h : l ≠ a.1.1) (j : J) : ∀ n : �
 /-- (5.29) -/
 theorem rowOp_e_pow (a : Adj I) (j : J) : ∀ n : ℕ,
     rowOp R J hq (.e a) (X R q qi a.1.2 j ^ n) =
-      qInt q qi n • (X R q qi a.1.1 j * X R q qi a.1.2 j ^ (n - 1))
-  | 0 => by rw [pow_zero, qInt_zero, zero_smul]; exact rowOp_one hq (.e a)
+      qIntSym q qi n • (X R q qi a.1.1 j * X R q qi a.1.2 j ^ (n - 1))
+  | 0 => by rw [pow_zero, qIntSym_zero, zero_smul]; exact rowOp_one hq (.e a)
   | n + 1 => by
     have hw : wt q qi a.1.2 a = qi := by rw [wt, if_neg a.2.1.ne', if_pos rfl]
     rw [pow_succ', rowOp_e_mul, rowOp_e_X, if_pos rfl, rowOp_e_pow a j n, gH_rowOp,
       AlgHom.toLinearMap_apply, scale_X_pow, hw, mul_smul_comm, mul_smul_comm, ← mul_assoc,
-      X_col hq a.2.1, smul_mul_assoc, smul_smul, qInt_succ, add_smul, add_comm, mul_comm q,
+      X_col hq a.2.1, smul_mul_assoc, smul_smul, qIntSym_succ, add_smul, add_comm, mul_comm q,
       Nat.add_sub_cancel]
     cases n with
-    | zero => simp only [qInt_zero, zero_mul, zero_smul]
+    | zero => simp only [qIntSym_zero, zero_mul, zero_smul]
     | succ n => rw [Nat.add_sub_cancel, mul_assoc, ← pow_succ']
 
 /-- (5.30) -/
 theorem rowOp_f_pow (a : Adj I) (j : J) : ∀ n : ℕ,
     rowOp R J hq (.f a) (X R q qi a.1.1 j ^ n) =
-      qInt q qi n • (X R q qi a.1.1 j ^ (n - 1) * X R q qi a.1.2 j)
-  | 0 => by rw [pow_zero, qInt_zero, zero_smul]; exact rowOp_one hq (.f a)
+      qIntSym q qi n • (X R q qi a.1.1 j ^ (n - 1) * X R q qi a.1.2 j)
+  | 0 => by rw [pow_zero, qIntSym_zero, zero_smul]; exact rowOp_one hq (.f a)
   | n + 1 => by
     have hw : wt qi q a.1.1 a = qi := by rw [wt, if_pos rfl]
     rw [pow_succ, rowOp_f_mul, rowOp_f_X, if_pos rfl, rowOp_f_pow a j n, gH'_rowOp,
       AlgHom.toLinearMap_apply, scale_X_pow, hw, smul_mul_assoc, smul_mul_assoc, mul_assoc,
-      X_col hq a.2.1, mul_smul_comm, smul_smul, qInt_succ, add_smul, mul_comm q,
+      X_col hq a.2.1, mul_smul_comm, smul_smul, qIntSym_succ, add_smul, mul_comm q,
       Nat.add_sub_cancel]
     cases n with
-    | zero => simp only [qInt_zero, zero_mul, zero_smul]
+    | zero => simp only [qIntSym_zero, zero_mul, zero_smul]
     | succ n => rw [Nat.add_sub_cancel, ← mul_assoc, ← pow_succ]
 
 /-- (5.28) -/
@@ -175,7 +166,7 @@ theorem mv_of_ne {i i' l : I} (h : l ≠ i) (h' : l ≠ i') (m : I → ℕ) : mv
 /-- `E_a` on an ordered monomial of one column. -/
 theorem rowOp_e_lp (a : Adj I) (j : J) (m : I → ℕ) : ∀ L : List I, L.Pairwise (· < ·) →
     a.1.1 ∈ L → a.1.2 ∈ L → rowOp R J hq (.e a) (lp R q qi j L m) =
-      qInt q qi (m a.1.2) • lp R q qi j L (mv a.1.1 a.1.2 m)
+      qIntSym q qi (m a.1.2) • lp R q qi j L (mv a.1.1 a.1.2 m)
   | [], _, h, _ => absurd h List.not_mem_nil
   | l :: L, hL, h1, h2 => by
     have hn := a.2.1.ne'
@@ -205,7 +196,7 @@ theorem rowOp_e_lp (a : Adj I) (j : J) (m : I → ℕ) : ∀ L : List I, L.Pairw
 /-- `F_a` on an ordered monomial of one column. -/
 theorem rowOp_f_lp (a : Adj I) (j : J) (m : I → ℕ) : ∀ L : List I, L.Pairwise (· < ·) →
     a.1.1 ∈ L → a.1.2 ∈ L → rowOp R J hq (.f a) (lp R q qi j L m) =
-      qInt q qi (m a.1.1) • lp R q qi j L (mv a.1.2 a.1.1 m)
+      qIntSym q qi (m a.1.1) • lp R q qi j L (mv a.1.2 a.1.1 m)
   | [], _, h, _ => absurd h List.not_mem_nil
   | l :: L, hL, h1, h2 => by
     have hn := a.2.1.ne'
@@ -302,7 +293,7 @@ theorem cp_scale (a : Adj I) {L : List I} (hL : L.Pairwise (· < ·)) (h1 : a.1.
 theorem rowOp_e_cp (a : Adj I) {L : List I} (hL : L.Pairwise (· < ·)) (h1 : a.1.1 ∈ L)
     (h2 : a.1.2 ∈ L) (m : J → I → ℕ) : ∀ M : List J, M.Pairwise (· < ·) →
     rowOp R J hq (.e a) (cp R q qi L M m) = (M.map fun j =>
-      (qInt q qi (m j a.1.2) *
+      (qIntSym q qi (m j a.1.2) *
         ((M.filter (j < ·)).map fun j' => q ^ m j' a.1.1 * qi ^ m j' a.1.2).prod) •
         cp R q qi L M (Function.update m j (mv a.1.1 a.1.2 (m j)))).sum
   | [], _ => by rw [cp, List.map_nil, List.prod_nil]; exact rowOp_one hq (.e a)
@@ -329,7 +320,7 @@ theorem rowOp_e_cp (a : Adj I) {L : List I} (hL : L.Pairwise (· < ·)) (h1 : a.
 theorem rowOp_f_cp (a : Adj I) {L : List I} (hL : L.Pairwise (· < ·)) (h1 : a.1.1 ∈ L)
     (h2 : a.1.2 ∈ L) (m : J → I → ℕ) : ∀ M : List J, M.Pairwise (· < ·) →
     rowOp R J hq (.f a) (cp R q qi L M m) = (M.map fun j =>
-      (qInt q qi (m j a.1.1) *
+      (qIntSym q qi (m j a.1.1) *
         ((M.filter (· < j)).map fun j' => qi ^ m j' a.1.1 * q ^ m j' a.1.2).prod) •
         cp R q qi L M (Function.update m j (mv a.1.2 a.1.1 (m j)))).sum
   | [], _ => by rw [cp, List.map_nil, List.prod_nil]; exact rowOp_one hq (.f a)

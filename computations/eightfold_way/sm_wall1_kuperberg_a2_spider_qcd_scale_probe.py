@@ -135,9 +135,10 @@ def _derived_scales_from_cal_eqpi(qv: mp.mpf, m_e_mev: mp.mpf, m_pi_mev: mp.mpf)
 
     h_hab = d2 / (eight * pi)
     t_em = qv * _qbal_mp(9, qv) * _qbal_mp(10, qv) + two / (three * pi)
-    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    # Form-C alpha cubic (owner tap "Move them all to Form C", 2026-12-27): the Form-B coefficient
+    # h^2 H minus c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi), q^-2 = (1 - hbar_q)^2.
     alpha_em = _solve_cubic_cardano_mp(
-        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab - h_hab * (mp.zeta(3) - mp.polylog(3, (1 - hb) ** 2)) / (8 * mp.pi), -h_hab, -t_em, one, two / t_em
     )
     t_ew = qv * (d2 / two) * _qbal_mp(4, qv) * _qbal_mp(6, qv) * _qbal_mp(8, qv) + one / pi
     # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)

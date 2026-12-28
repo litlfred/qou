@@ -17,7 +17,7 @@ def main():
     hbar_c = (P.codata("Planck constant").value / (2 * mp.pi) * P.codata("speed of light in vacuum").value
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
     res = {}
     for arm, a in (("P", mp.mpf(0)), ("Y", lam / 2)):
         rows = []

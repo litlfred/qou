@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hain1994",
+  "type": "chapter",
+  "title": "Classical Polylogarithms",
+  "author": [
+    {
+      "family": "Hain",
+      "given": "Richard M."
+    }
+  ],
+  "container-title": "Motives (Seattle, WA, 1991), Part 2",
+  "collection-title": "Proceedings of Symposia in Pure Mathematics",
+  "volume": "55",
+  "publisher": "American Mathematical Society",
+  "page": "3-42",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/alg-geom/9202022",
+  "note": "arXiv:alg-geom/9202022v2, read 2026-12-27. Section 3: single-valued versions of the polylogarithms by Ramakrishnan, Zagier and Goncharov; formula (8) is Goncharov's trilogarithm; \"In general, there seems to be no canonical way to go from the multivalued polylogarithm to a single valued function.\" Volume and page data not checked against Crossref."
+}

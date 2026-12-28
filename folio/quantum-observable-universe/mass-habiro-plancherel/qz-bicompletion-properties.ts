@@ -19,7 +19,6 @@ export default remark({
     "def:z-habiro-ring",
     "def:hecke-mass-element",
     "conj:brane-tower-z-habiro",
-    "conj:quantum-dilogarithm-stratified",
     "def:motivic-base-ring",
   ],
 });

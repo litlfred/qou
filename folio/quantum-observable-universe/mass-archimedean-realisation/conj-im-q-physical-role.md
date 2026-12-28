@@ -132,7 +132,7 @@ element has an archimedean image at all.
 
 **Candidate (ii) — phase coordinate dual to $\mathrm{Cal}_q$**
 
-$\mathrm{Cal}_q$ ($m_\mu/m_e = 206.7682830$) gives **one real equation** on
+The muon pin for $\mathrm{Cal}_q$ ($m_\mu/m_e = 206.7682830$), an alternative to the proton pin that is [on hold](#def:three-calibration-discipline), gives **one real equation** on
 two real unknowns ($\mathrm{Re}(q), \mathrm{Im}(q)$). The solution
 set is an **Apollonius circle** in the complex q-plane (center
 $\approx 1.010$, radius $\approx 0.100$ per the formal derivation).
@@ -149,8 +149,8 @@ $y \cdot (\text{branch})$ with every branch empty on
 $\mathrm{Re}\,q > 1/2$, and the Apollonius circle above lies entirely in
 that half-plane: its centre is $1.0099145$ and its radius $0.1000641$, so
 its leftmost point is $0.9098504$ — closed forms $1/(1-k^2)$, $k/(1-k^2)$ and
-$1/(1+k)$ with $k^2 = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, reproduced exactly; **no $q_0$ enters**: $\mathrm{Cal}_q$ is the equation that
-*defines* $q_0$, so neither the anchor question nor the CODATA \cite{codata2022} vintage reaches
+$1/(1+k)$ with $k^2 = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, reproduced exactly; **no $q_0$ enters**: the muon relation is the equation that
+*defines* $q_0$ under this pin, so neither the anchor question nor the CODATA \cite{codata2022} vintage reaches
 these three numbers. Only the two real intersections survive,
 and the circle's arc coordinate is not a live degree of freedom. The
 surviving question is the fibre one: whether $\mathrm{Im}(q)$ parametrises
