@@ -19,7 +19,7 @@
     "markov-trace",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.MTower.SuqStates.multiplicative_state_forced",
+  "leanRef": "qou:QOU.BraidKnot.MassStates.mass_states_every_item",
   "text": "mass-states-classification.md",
   "provenance": "authored"
 }
