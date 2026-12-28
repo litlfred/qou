@@ -1,3 +1,7 @@
-On $H_3$ itself the Gram matrix is degenerate: $\det G = 0$ identically, the $(1^3)$ block being the radical of the Markov trace. Non-degeneracy therefore holds on $H_3/\mathrm{rad} \cong \mathrm{TL}_3$ and not on $H_3$.
+Work over any commutative ring in which $q$ is a unit, and let $v = (-q^3, q^2, q^2, -q, -q, 1)$ be the coordinates of the $q$-antisymmetriser in the NF basis $1, \sigma_0, \sigma_1, L_+, L_-, e^-$.
 
-The dual exists and is unique by non-degeneracy of $G$ on that quotient: the pairing $\langle K^\vee, b_j \rangle_F = \sum_{i,k} c_i (G^{-1})_{ik} G_{kj} = \sum_i c_i \delta_{ij} = c_j$ follows from $G^{-1} G = I$.
+1. If $\det G$ is a unit, every state has exactly one Frobenius dual.
+2. At a Markov parameter with $(q^2+1)z = q^3$, a state $K = \sum_i c_i b_i$ that has a dual satisfies $\sum_j v_j c_j = 0$. In particular no single basis element $b_k$ has a dual, over any nonzero ring.
+3. If in addition $(q^4+1)(q^4+q^2+1)$ is a unit, as it is for every real $q \neq 0$, the condition $\sum_j v_j c_j = 0$ is also sufficient. Two duals of the same state differ by a multiple of the antisymmetriser, and every such multiple can be added. The dual is therefore one element of the quotient $H_3(q)/\mathrm{rad} \cong \mathrm{TL}_3(q)$.
+
+*Why.* Part 1 is linear algebra: the equations for the coordinates of $K^\vee$ form a linear system with matrix $G$. For part 2, the antisymmetriser pairs to zero with every element of $H_3(q)$ ([Gram matrix](#prop:frobenius-gram-matrix)). Pairing it with $K^\vee$ gives $\sum_j v_j c_j$, so this sum is $0$. For $K = b_k$ the sum is $v_k$, which is $\pm$ a power of $q$, a unit. For part 3, the leading minor $\det G_5$ is then a unit, so the first five equations have exactly one solution with last coordinate $0$. The condition on $c$ gives the sixth equation, because $v_6 = 1$. If two duals are given, subtract the multiple of $v$ that makes their last coordinates equal; the other five then agree as well.
