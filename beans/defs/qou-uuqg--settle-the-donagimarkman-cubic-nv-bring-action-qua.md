@@ -3,8 +3,9 @@
 title: Settle the Donagi–Markman cubic, NV Bring action, quantum-volume specialisation and categorical linking premises
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-28T16:02:55Z
-updated_at: 2026-12-28T16:02:55Z
+updated_at: 2026-12-28T16:45:30Z
 parent: qou-5vkl
 ---
 
@@ -17,3 +18,12 @@ For each, decide whether it is a published result or a conjecture of this paper.
 
 ## 2026-12-28 16:03Z claimed
 Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).
+
+
+
+## 2026-12-28 16:45Z: settled on claude/four-premises (bundle in /mnt/project-files/work/four-premises/; owner card pending)
+- NVBringAction becomes a theorem on trace-fixing actions. It does not single out S5.
+- CategoricalLinkingOperation becomes a proposition.
+- The Donagi–Markman criterion is proved.
+- The uniform Jones constant is refuted.
+The prefactor 120 stays open under qou-5lib.
