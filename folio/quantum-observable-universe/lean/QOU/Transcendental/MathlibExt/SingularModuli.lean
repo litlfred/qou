@@ -23,7 +23,7 @@ half-plane that satisfies a quadratic equation over `ℤ`: `isIntegral_jInv`.
   (`IntMob.exists_isMob_fixed`). There the product vanishes, so `j(τ)` is a root of a polynomial
   whose leading coefficient is a unit.
 
-`no_quadratic` applies this to the value `-25/2`.
+`no_quadratic` is the consequence for points at which `j` is rational and not an integer.
 
 Source: D. A. Cox, *Primes of the form x² + ny²*, §11.
 
