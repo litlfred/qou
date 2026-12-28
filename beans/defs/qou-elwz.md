@@ -17,7 +17,7 @@ Pages: brings-surface/colour-ratio-branch-point, mass-endomorphism/borromean-mar
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (signed 2026-12-28 at 2376bba3ef); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at 484fa39c33af); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -33,3 +33,5 @@ theorem has the mixed term `[h]y [h]chi`. I recomputed the expansion to `h^8`.
 the page. `yekutieli-lifting-condition-cases`: the theorem covers the proposition on groups; the gerbe case is cited to its own page.
 
 This text replaces a copy of the reading of qou-elwx that stood here since the bean was made; that reading was never about these pages.
+
+The signature also holds at 484fa39c33af (head of PR 21403): no page or Lean file of this bean changed since 2376bba3ef.

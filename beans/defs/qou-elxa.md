@@ -17,7 +17,7 @@ Pages: mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions, mass-endom
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at 2376bba3ef, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at 484fa39c33af); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -36,3 +36,8 @@ One clause:
    Correct point 2, or say there that the recursion is not the one of the canonical parameter.
 
 This text replaces a copy of the reading of qou-elwx that stood here since the bean was made; that reading was never about these pages.
+
+Settled at 484fa39c33af (head of PR 21403), no open clause. The difference from 2376bba3ef is one page,
+`qbeta-z-recursion-to-ck-recursion-bridge-proof`, and its review records. Point 2 now separates the function of the recursion from
+`q^3/(q^2+1)`, and the references to Extensions 4 and 5 go to the right page. I checked that the `a_n` are not the coefficients of the
+canonical weights: at order 2 they give -1/16, and `y_(3)` has 1/2. No Lean file changed.
