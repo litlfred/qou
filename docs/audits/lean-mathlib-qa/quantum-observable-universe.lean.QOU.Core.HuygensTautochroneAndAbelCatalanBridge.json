@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/HuygensTautochroneAndAbelCatalanBridge.lean",
+  "verdicts": {
+    "succ_mul_catalan_eq_centralBinom": {
+      "hash": "ca65757748f1",
+      "reuse": {
+        "result": "yes",
+        "route": "succ_mul_catalan_eq_centralBinom (Mathlib/Combinatorics/Enumerative/Catalan.lean:127)",
+        "evidence": "Local statement (n + 1) * catalan n = n.centralBinom is character-for-character the Mathlib theorem at the pinned rev f897ebc; the local proof re-derives it from catalan_eq_centralBinom_div.",
+        "checked": "read"
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Already in Mathlib core with the same name and statement; nothing to upstream."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-28"
+    }
+  }
+}
