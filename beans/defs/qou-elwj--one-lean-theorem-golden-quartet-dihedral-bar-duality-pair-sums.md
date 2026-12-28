@@ -18,4 +18,17 @@ Pages: golden-quartet-galois; moduli-symmetry-d4; bar-t-duality-substrate; two-w
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at c648136afd, on 4 clauses); owner card; merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at c648136afd: the five page texts with their proofs, the five theorems named by `lean.ref`, and the main definitions they use. The changed files and everything they import were compiled here without errors (oleans reused only for byte-identical files, all sources equal the commit). Each theorem depends only on propext, Classical.choice and Quot.sound.
+
+The numbered items and displayed formulas of all five pages are proved as the pages state them. Signed on four clauses:
+
+1. **Golden quartet and dihedral symmetry, the author notes.** The paragraph "Over other rings" is `golden_quartet_symmetry`, and the paragraph "In a commutative group" is `dihedral_translation_inversion`. The named theorems do not have them, but the notes say that one theorem states every item. Name the two theorems in the notes. The older notes that say the orbits and the faithfulness are not formalised are out of date.
+2. **Bar duality.** The last paragraph says that the reflection of the parameter does not preserve the cubic. `descartes-reflection-cubic.lean` proves it, for a commutative ring with `4 ≠ 0`, with the symmetry in `X` and `z`. Add it, or name it in the note.
+3. **Two-weight pair sum.** The text after the formula says that `C` is the quadratic Casimir of `SU(4)`, and checks the deuteron state. The theorem takes `C` as a definition. `two-weight-su4-casimir.lean` proves that four times `Σ E_ab E_ba - (1/4)(Σ E_aa)²` acts by `16n - n² + 8X` (`su4_casimir`), from an identity for any number of labels (`casimir_gl`), and proves the deuteron check over every ring in which 4 is a unit (`deuteron`). Add them.
+4. **q-Hankel inversion.** The last paragraph is about real numbers: the limits, the two formulas with convergent series, and the extension to a unitary self-inverse operator on the square-summable sequences. The theorem has only the finite form. `q-hankel-unitary-real.lean` proves all of it (`q_hankel_unitary`), with the series `Σ_s h(k,s) c(s)` convergent for every square-summable `c`. It belongs under `QOU/Transcendental/`. Its positive limit `e` of `E_n` is not identified there with the product `(Q;Q)_∞`; write `e`, or prove that step too. The last sentence, on the classical Hankel transform, needs a citation.
+
+The files are in the project folder `second-readings/`, with the same three axioms.

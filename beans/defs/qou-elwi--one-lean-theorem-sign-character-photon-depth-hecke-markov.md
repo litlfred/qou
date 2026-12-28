@@ -18,4 +18,18 @@ Pages: pontryagin-dual-coxeter-character; hecke-markov-transition; macdonald-hoo
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at c648136afd, on 3 clauses); owner card; merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at c648136afd: the five page texts with their proofs, the five theorems named by `lean.ref`, and the main definitions they use. The changed files and everything they import were compiled here without errors (oleans reused only for byte-identical files, all sources equal the commit). Each theorem depends only on propext, Classical.choice and Quot.sound.
+
+Signed as they stand: the sign character of `S_n`, and the hook-content telescope.
+
+Signed on three clauses:
+
+1. **Hecke-Markov, the proof.** Item (ii) of the proof says that the stationary law of `K_i` is the uniform measure on `S_n`. A single `K_i` has many stationary laws: every measure that is invariant under `s_i`. Write that the uniform measure is stationary for every `K_i`, and that a Mallows measure with `Q ≠ 1` is not. Also, the docstring of `hecke_markov_transition_every_item` says that the braid relation fails "over an ordered domain", and the header of the file says "if `q ≠ 0`". The theorem has it over every non-zero ring; correct both.
+2. **Up-tetrahedra.** The paragraph after item (b) says that the `t(v)` and their mirror images are all the tetrahedra of nearest neighbours, and that `A` nucleons form at most `2A` of them. The theorem has the bound for each orientation, but not that there are no other tetrahedra. `fcc-nearest-neighbour-cells.lean` proves both (`cells_every_item`). Add it.
+3. **Casimir polynomial.** The last paragraph says that `p_k` projects on the part of highest weight `n - 2k`, and that `C` is a polynomial in `J` with coefficients in `R`. The theorem has neither. `casimir-highest-weight.lean` proves both (`highest_weight_every_item`): `p_k` is the identity on everything that `E, F, K, K⁻¹` generate from a highest weight vector of weight `n - 2k`, and `0` on the others. Add it.
+
+The files are in the project folder `second-readings/`, with the same three axioms.

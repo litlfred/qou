@@ -35,3 +35,5 @@ Signed on one clause:
 Two remarks, not clauses. The old author notes of 2026-12-07 and 2026-11-28 on the page still speak of six points; the new note above them corrects this. Two more pages cite only [jaeger1990] for the hardness (`p-vs-np-open-problems` and `pnp-toda-valiant-counting-barriers`); they speak of the Jones polynomial in general and name no point and no alternating links, so I ask for no change there.
 
 This corrects a cited fact, so it needs the owner's card.
+
+**Clause settled, read at 672e753517.** The page says "at every other non-zero algebraic `t`". This is the only change to the texts and the Lean files since e67502bb3a, so the signature holds for this head, with no open clause.
