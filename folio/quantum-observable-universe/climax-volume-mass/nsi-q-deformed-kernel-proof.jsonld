@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-nsi-q-deformed-kernel"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.NsiKernel.nsi_kernel_every_item",
   "text": "nsi-q-deformed-kernel-proof.md",
   "provenance": "authored"
 }

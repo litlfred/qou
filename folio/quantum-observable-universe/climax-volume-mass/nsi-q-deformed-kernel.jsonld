@@ -25,7 +25,7 @@
     "q-hodge-star",
     "quantum-exclusion"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.nsi_q_deformed_kernel",
+  "leanRef": "qou:QOU.BraidsAndKnots.NsiKernel.nsi_kernel_every_item",
   "text": "nsi-q-deformed-kernel.md",
   "provenance": "authored"
 }

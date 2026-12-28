@@ -543,6 +543,24 @@
         "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
         "evidence": "Full read (4 steps + assembly + provenance note). \"no more and no fewer\" (Step 3) states exact completeness, which is the claim being made, so it is content rather than flourish. The closing provenance note about the absent witness is honest scope reporting - verified: computations/atom-mass-complete-wedderburn.witness.json is indeed absent from the tree."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4049c0f16c87",
+          "ts": "51aa8c3da397",
+          "lean": "fab49345a867",
+          "lean_statement": "a7749e110702"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "57444c7dc4ca671e46b0a87519a6d1075a173f64",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }
