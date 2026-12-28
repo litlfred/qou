@@ -27,6 +27,7 @@
     "self-dual",
     "vacuum-algebra"
   ],
+  "leanRef": "qou:QOU.BraidKnot.FundamentalObjectSU2.fundamental_object_every_item",
   "text": "fundamental-object-su2.md",
   "provenance": "authored"
 }
