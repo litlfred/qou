@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bound-state-needs-negative-weight"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.LatticeBondNoGo.bound_weight_negative",
+  "leanRef": "qou:QOU.FluidDynamics.BoundKnotWeightLinear.bound_state_needs_negative_weight",
   "text": "bound-state-needs-negative-weight-proof.md",
   "provenance": "authored"
 }

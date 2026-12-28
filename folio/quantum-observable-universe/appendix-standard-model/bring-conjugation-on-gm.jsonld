@@ -22,7 +22,7 @@
     "standard-model",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.StandardModel.BringConjGm.conj_eq_inv_of_normSq_one",
+  "leanRef": "qou:QOU.StandardModel.BringConjGm.bring_conjugation_on_gm",
   "text": "bring-conjugation-on-gm.md",
   "provenance": "authored"
 }
