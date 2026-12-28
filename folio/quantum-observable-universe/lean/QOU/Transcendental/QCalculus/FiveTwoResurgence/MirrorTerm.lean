@@ -42,7 +42,7 @@ theorem mirror_term {p : ℝ} (hp : p ^ 3 = p + 1) (p1 : 1 < p) {y : ℝ} (y0 : 
   calc _ ≤ Real.exp (-(y * m) ^ 2 / y) * Real.exp (-y) ^ m * Real.exp ((reLi 0 - reLi (-(y * m))) / y) ^ 3 := by gcongr
     _ = Real.exp ((-(y * m) ^ 2 + 3 * (reLi 0 - reLi (-(y * m)))) / y) * Real.exp (-y) ^ m := by
         rw [mul_right_comm, ← Real.exp_nat_mul, ← Real.exp_add]; congr 2; push_cast; ring
-    _ ≤ _ := by
-        gcongr; exact peak_le hp p1 (mul_nonneg y0.le (Nat.cast_nonneg m))
+    _ ≤ _ := mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 (div_le_div_of_nonneg_right
+        (peak_le hp p1 (mul_nonneg y0.le (Nat.cast_nonneg m))) y0.le)) (by positivity)
 
 end QOU.QCalculus.FiveTwoResurgence

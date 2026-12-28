@@ -11010,6 +11010,7 @@ import QOU.Transcendental.MathlibExt.StateHeight.ShiftInvLe
 import QOU.Transcendental.MathlibExt.StateHeight.TanLe
 import QOU.Transcendental.MathlibExt.StateHeight.ActionConj
 import QOU.Transcendental.MathlibExt.StateHeight.CritAngle
+import QOU.Transcendental.MathlibExt.StateHeight.ReActionNeg
 import QOU.Transcendental.MathlibExt.StripRecursionN.Defs
 import QOU.Transcendental.MathlibExt.StripRecursionN.ExistsExtension
 import QOU.Transcendental.MathlibExt.StripRecursionN.GoodWiden
@@ -16966,6 +16967,10 @@ import QOU.Transcendental.MathlibExt.StateAxis.CritTails
 import QOU.Transcendental.MathlibExt.StateAxis.ReLogLe
 import QOU.Transcendental.MathlibExt.StateAxis.SaddleNegOne
 import QOU.Transcendental.MathlibExt.StateAxis.SlopeEq
+import QOU.Transcendental.MathlibExt.StateAxis.DilogLe
+import QOU.Transcendental.MathlibExt.StateAxis.MirrorRate
+import QOU.Transcendental.MathlibExt.StateAxis.RateSum
+import QOU.Transcendental.MathlibExt.StateAxis.SaddleRate
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CrudeJet
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CrudeJets
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CrudeLam
@@ -16988,3 +16993,4 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.MirrorTerm
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.PeakLe
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.PochLe
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.SaddleValue
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.Quad
