@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-04T07:53:54Z
-updated_at: 2026-12-28T05:17:38Z
+updated_at: 2026-12-28T06:31:50Z
 parent: qou-mfx1
 ---
 
@@ -49,3 +49,8 @@ Still open: prop:categorical-mass-markov defines the single-level mass with a mo
 PR 21221 (issue #21220) carries the three results. Lean now: MathlibExt/FreeFiniteDual.lean, BraidKnotOctonion/BraidMassTrace.lean (BraidKnotOctonion.BraidMassTrace.mass_of_closed_braid).
 The change "single-level mass = trace, no absolute value" is written and reviewed, and is on the owner's card. Open it only after a tap and after PR 21221 merges.
 Follow-on, not in either PR: prop:topological-mass-cat-eigenspace says "by the mass identity, m = |tr(alpha)|", against def:mass-identity (no trace, no absolute value). Restate it for the number |tr(alpha)|.
+
+
+
+## 2026-12-28 06:32Z
+litlfred/qou#21221 (which also answers qou-xapv) is with the merge thread. Its follow-up, that the single-level mass carries no absolute value, is on the owner's card. Close this bean and qou-xapv when that PR merges.
