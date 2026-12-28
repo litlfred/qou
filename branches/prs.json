@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T01:33:31Z",
- "generatedBy": "preview-index.yml run 52202714291",
+ "generatedAt": "2026-12-28T01:43:10Z",
+ "generatedBy": "preview-index.yml run 52204057679",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,18 +30,76 @@
  },
  "prs": [
   {
+   "number": 21105,
+   "title": "One Lean theorem stating every item for seven pages (even twist, electrical braid relation, Bring canonical ring, knot eigenbasis)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1727f29b88b01214b07da2b05cd0ef12f1d583e0",
+   "branch": "claude/seven-pages-g0novz",
+   "updatedAt": "2026-12-28T01:41:43Z",
+   "createdAt": "2026-12-28T01:10:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
    "number": 21091,
    "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
    "stage": "ready",
    "labels": [],
-   "head": "c4d89089dc0e42dd2eeac246cf18ef2d1d9206a4",
+   "head": "31cb841b3d81a54a30f1c5ca68f8acc4274e428d",
    "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-28T01:33:16Z",
+   "updatedAt": "2026-12-28T01:41:19Z",
    "createdAt": "2026-12-28T00:04:54Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
+  {
+   "number": 20860,
+   "title": "Register row F38: list every reading tested against the even bond split",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1f889c23e6782fbb9146eb5dbe1b1f1a3516c6a4",
+   "branch": "claude/6ldx-f38-evidence-17983880156195",
+   "updatedAt": "2026-12-28T01:40:13Z",
+   "createdAt": "2026-12-27T16:14:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21114,
+   "title": "Retire the false Reeb-bundle volume conjecture to fsh-guts",
+   "stage": "draft",
+   "labels": [],
+   "head": "ae2cb3fb5080be143bac245d0bd409f6aad2ede2",
+   "branch": "claude/retire-reeb-volume-g0novz",
+   "updatedAt": "2026-12-28T01:38:09Z",
+   "createdAt": "2026-12-28T01:17:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21112,
+   "title": "Prove that the Whitehead link complement is one regular ideal octahedron",
+   "stage": "draft",
+   "labels": [],
+   "head": "6983b84900e24fdd88500a5c0a5a66608b70ca0e",
+   "branch": "claude/project-thread-fe0777",
+   "updatedAt": "2026-12-28T01:36:40Z",
+   "createdAt": "2026-12-28T01:15:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
    }
   },
   {
@@ -84,21 +142,6 @@
    "createdAt": "2026-12-28T01:10:32Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21112,
-   "title": "Prove that the Whitehead link complement is one regular ideal octahedron",
-   "stage": "draft",
-   "labels": [],
-   "head": "fdabe6b24f26dd48c263681585bc6a46b92470a8",
-   "branch": "claude/project-thread-fe0777",
-   "updatedAt": "2026-12-28T01:28:07Z",
-   "createdAt": "2026-12-28T01:15:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
-   }
   },
   {
    "number": 21101,
@@ -189,18 +232,6 @@
    "branch": "claude/project-thread-7slu9k",
    "updatedAt": "2026-12-28T01:18:35Z",
    "createdAt": "2026-12-28T01:18:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21114,
-   "title": "Retire the false Reeb-bundle volume conjecture to fsh-guts",
-   "stage": "draft",
-   "labels": [],
-   "head": "267cdc69c50e2ded13993011fe387bfdaad3ab9e",
-   "branch": "claude/retire-reeb-volume-g0novz",
-   "updatedAt": "2026-12-28T01:17:53Z",
-   "createdAt": "2026-12-28T01:17:52Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -325,18 +356,6 @@
    "thread": {}
   },
   {
-   "number": 21105,
-   "title": "One Lean theorem stating every item for seven pages (even twist, electrical braid relation, Bring canonical ring, knot eigenbasis)",
-   "stage": "draft",
-   "labels": [],
-   "head": "1727f29b88b01214b07da2b05cd0ef12f1d583e0",
-   "branch": "claude/seven-pages-g0novz",
-   "updatedAt": "2026-12-28T01:10:02Z",
-   "createdAt": "2026-12-28T01:10:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20787,
    "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
    "stage": "merge",
@@ -378,20 +397,6 @@
    "branch": "claude/project-thread-7h87pd",
    "updatedAt": "2026-12-28T00:50:35Z",
    "createdAt": "2026-12-28T00:50:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20860,
-   "title": "Register row F38: list every reading tested against the even bond split",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6c06054de6c3c4118fe844e283e6f11797182179",
-   "branch": "claude/6ldx-f38-evidence-17983880156195",
-   "updatedAt": "2026-12-28T00:50:16Z",
-   "createdAt": "2026-12-27T16:14:32Z",
    "author": "litlfred",
    "thread": {}
   },
