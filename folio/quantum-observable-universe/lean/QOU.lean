@@ -1075,6 +1075,7 @@ import MathlibExt.BringHodgeSplitting
 import MathlibExt.BringMirrorCohomology
 import MathlibExt.BringCycleBasis
 import MathlibExt.CategoricalPolyJets
+import MathlibExt.CategoryTheory.EigenobjectSkyscraper
 import MathlibExt.CategoryTheory.Monoidal.InternalEnd
 import MathlibExt.CategoryTheory.Monoidal.TwistedCommAlgebra
 import MathlibExt.CauchyBinet
