@@ -41,6 +41,22 @@
         "reviewed_at": "2026-12-11T15:39:15.825Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md vs lean/QOU/StandardModel/PhotonAugmentationStatement.lean photon_augmentation_jet_statement: both generator identities (trivial and sign), span{x : x^2 = c x, c unit} <= any two-sided ideal containing the squares (gives I <= I^2), photon augmentation 1 + q phi0 + q phi1 + phi01. ker eps = (sigma_i - q) is argued in the proof (T_w = q^l(w) mod the ideal), not in Lean. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "be6891df2a42",
+          "ts": "f3459dc38168",
+          "lean": "310a0a2a268a",
+          "lean_statement": "80a12d1f0676"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "100f8a1a8139759970c130f8759f068a8a67004b",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

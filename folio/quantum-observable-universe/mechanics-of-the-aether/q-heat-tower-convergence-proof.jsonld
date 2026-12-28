@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-heat-tower-convergence"
   ],
+  "leanRef": "qou:QOU.Core.HeckeTowerRates.heat_series_every_item",
   "text": "q-heat-tower-convergence-proof.md",
   "provenance": "authored"
 }

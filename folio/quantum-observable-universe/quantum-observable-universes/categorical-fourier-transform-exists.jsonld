@@ -26,7 +26,7 @@
     "existence",
     "fourier"
   ],
-  "leanRef": "qou:QOU.Core.MomentTransformUnique.fourier_exists",
+  "leanRef": "qou:QOU.Core.LaplaceProductObstruction.fourier_every_item",
   "text": "categorical-fourier-transform-exists.md",
   "provenance": "authored"
 }

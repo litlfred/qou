@@ -19,7 +19,7 @@
   "cites": [
     "references/mathlib2020"
   ],
-  "leanRef": "qou:QOU.Core.QStepIdentities.BratteliProcess.tl_bratteli_walk_statement",
+  "leanRef": "qou:QOU.Core.QStepIdentities.BratteliProcess.tl_bratteli_every_item",
   "text": "tl-bratteli-walk-proof.md",
   "provenance": "authored"
 }

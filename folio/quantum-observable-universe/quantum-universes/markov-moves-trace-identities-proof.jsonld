@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/thm-categorical-trace-properties",
     "papers/quantum-observable-universe/blocks/prop-vacuum-monoid"
   ],
+  "leanRef": "qou:QOU.PreTranscription.T0BraidClosureMarkov.markov_moves_every_item",
   "text": "markov-moves-trace-identities-proof.md",
   "provenance": "authored"
 }
