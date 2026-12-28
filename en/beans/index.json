@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1522,
+      "count": 1535,
       "unit": "open beans"
     }
   },
@@ -22077,7 +22077,7 @@
     {
       "id": "qou-56m5",
       "title": "Replace the WenzlCriterion premise with isSemisimpleRing_hecke_iff_schur",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
@@ -25279,7 +25279,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:55Z",
-      "updatedAt": "2026-12-28T07:55:38Z",
+      "updatedAt": "2026-12-28T16:33:00Z",
       "preview": "constants._solve_q_proton_f64 solves m_p/m_e = 2(Vol41/hbar^2)F_Bor - 12; 12 called fitted in partition-sum-proton-residual.md. Vol41/hbar^2 is postulated (CAL-2 def). AGENTS vs ACCURACY disagree on what CAL-2 is (owner card). Reports B, E.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n2026-12-04: no derivation of 2, [3]_q!/q^3 or -12 (readings/ru",
       "file": "beans/defs/qou-694w--gap-q0-proton-pin-carries-factor-2-f-bor-normalisa.md",
       "page": "qou-694w/"
@@ -26956,14 +26956,14 @@
     {
       "id": "qou-6v7u",
       "title": "Prove Khesin's helicity results on closed 3-manifolds (helicity03mmj definition 2.1, theorem 2.2)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T13:41:11Z",
-      "updatedAt": "2026-12-28T14:36:00Z",
+      "updatedAt": "2026-12-28T17:25:00Z",
       "preview": "The cited-results audit lists these as proved in Lean only on ℝ³ (KhesinTheorem22 is concluded there). Extend definition 2.1 and theorem 2.2 to closed 3-manifolds, as generally as possible, building on KhesinClosed (qou-uw6v, PR 20814), and leave theorem 2.5 to qou-uw6v.\n\n## 2026-12-28 13:42Z claimed\nClaimed by session_01Qmmkt4y4ks9fy9jda4aR4p, which the coordinator assigned to the partly-proved c",
       "file": "beans/defs/qou-6v7u--prove-khesins-helicity-results-on-closed-3-manifol.md",
       "page": "qou-6v7u/"
@@ -40324,14 +40324,14 @@
     {
       "id": "qou-b5h9",
       "title": "8_11 Kashaev volume conjecture: pure KVC question (the triton role was ruled out 2026-09-05)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-r9ih",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-25T19:18:13Z",
-      "updatedAt": "2026-12-27T18:25:06Z",
+      "updatedAt": "2026-12-28T19:02:38Z",
       "preview": "## ANSWERED 2026-08-25 — partly. See docs/audits/2026-08-25-is-8-11-kvc-attackable.md\n\nNUMERICALLY YES, today. Colored Jones DOES exist in the repo - kashaev_link_statesum.py\n(planar state sum + tensor network) is general over any PD code at roots of unity, and it\nreproduces fig-8's closed form exactly and runs on 8_11. Cost is N^6 and 8_11 is only\n~1.8x Whitehead at equal N (treewidth-bounded 2-b",
       "file": "beans/defs/qou-b5h9--open-8-11-triton-knot-id-kvc-is-not-in-murakami-33.md",
       "page": "qou-b5h9/"
@@ -40384,14 +40384,14 @@
     {
       "id": "qou-b5s2",
       "title": "First Borel singularity of 5_2, and the further singularities of 4_1, in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T05:34:55Z",
-      "updatedAt": "2026-12-28T16:20:27Z",
+      "updatedAt": "2026-12-28T18:53:09Z",
       "preview": "Follow-on to qou-3jgd (PR #21151). Done: figureEight_borel_singularity, the first singularity of 4_1 with Stokes constant 3. Open: (1) the further singularities of 4_1 and their constants (coefficients of S^+-(q), GGM Conjecture 10); (2) the same theorem for 5_2. Reusable: Complex.CauchyHeine.exists_borel_singularity, Complex.HalfStrip.eq_broken, Complex.CuspGrowth.norm_le_of_axes. Known in the li",
       "file": "beans/defs/qou-b5s2--first-borel-singularity-of-5-2-and-further-singularities-of-4-1.md",
       "page": "qou-b5s2/"
@@ -42518,6 +42518,21 @@
       "page": "qou-bqt0/"
     },
     {
+      "id": "qou-br16",
+      "title": "Prove conj:bond-least-reading: among joined 16-crossing words the bond reads least",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-imr0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:35:28Z",
+      "updatedAt": "2026-12-28T17:35:28Z",
+      "preview": "conj:bond-least-reading, for 1 < q < 3/2.\n\nEvidence (exact, no floating point in the comparison): the words with 6 + 6 + 4 crossings, each nucleon one of the four unlinked nontrivial six-letter words, every pair of strands unlinked, the first nucleon at the first three places, up to exchanging commuting letters: 1824 words. Colour reading in the rank five model of def:colourless-pair-reading as a ",
+      "file": "beans/defs/qou-br16--among-joined-16-crossing-words-the-bond-reads-least.md",
+      "page": "qou-br16/"
+    },
+    {
       "id": "qou-br36",
       "title": "Bring's curve, Proposition 3.6 in full: the differential and the function on the function field",
       "status": "completed",
@@ -42722,7 +42737,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T23:50:00Z",
-      "updatedAt": "2026-12-28T14:36:00Z",
+      "updatedAt": "2026-12-28T17:40:00Z",
       "preview": "The library links of these results pointed at unrelated theorems (qou-ld71). Prove them: pjm-v154-n1-p09-s Theorems 1, 2, 3; s40879-023-00706-0 Theorems 2.12 and 3.4, Propositions 3.3, 3.9, 4.6.\n\n## Done when\n\nEach is proved in Lean on main with its library entry linked, or its `Cited result:` line says which part is missing and why.\n\nClaimed 2026-12-22 by thread \"Prove cited descent and Bring res",
       "file": "beans/defs/qou-brw5--prove-the-cited-bring-curve-results-of-riera-rodrig.md",
       "page": "qou-brw5/"
@@ -42771,6 +42786,21 @@
       "preview": "lean.ref is QOU.QExtDeriv.existsUnique_dq with pi_V idempotent as a hypothesis. Strengthen: prove pi_V o pi_V = pi_V for pi_V = Theta_A wedge iota_xi from iota_xi^2 = 0, graded Leibniz for iota_xi and Theta_A(xi) = 1, then instantiate existsUnique_dq so the block prop:categorical-q-ext-deriv-unique needs no idempotency hypothesis in the de Rham case.\n\n2026-12-15 (thread 'Strengthen seven QOU-chapt",
       "file": "beans/defs/qou-bs4b--strengthen-lean-categorical-q-ext-deriv-unique-pro.md",
       "page": "qou-bs4b/"
+    },
+    {
+      "id": "qou-bs8c",
+      "title": "GAP: from least categorical action to the q-ILP, folding and non-abelian Stokes, for the pairing of two particles",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:50:44Z",
+      "updatedAt": "2026-12-28T19:06:27Z",
+      "preview": "Tracks what the pairing page (`sec:vacuum-pairing`, dynamics-of-the-vacuum) and the observation chapter (`chap:photon-observation`) leave underived. Owner 2026-12-28 16:40Z, verbatim: \"to we have folding <--> q-ILP <--> non-abelian Stokes/yekutieli fully derived from minimizing categorical action, cap, cup, transcription and R matrix formulation for a photon/particle interaction? for a particle/pa",
+      "file": "beans/defs/qou-bs8c--gap-from-least-categorical-action-to-the-q-ilp-fol.md",
+      "page": "qou-bs8c/"
     },
     {
       "id": "qou-bs8k",
@@ -47975,6 +48005,21 @@
       "page": "qou-d8m1/"
     },
     {
+      "id": "qou-d8mv",
+      "title": "Fix the semisimplicity hypothesis 'q not a root of unity' to 'q^(2k) − 1 a unit' across the Hecke files",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:00:35Z",
+      "updatedAt": "2026-12-28T17:00:35Z",
+      "preview": "Found by qou-56m5 (PR 21313). quantum-observable-universe-exists.lean takes 'q is not a root of unity' as enough for semisimplicity over a ring; over a ring, q^(2k) − 1 must be a unit. Five Lean files carry outdated comments: SkeinObservationBridge, QIntegerFactorial, HeckeH3Characters, HeckeH3BlockRep and HeckeH3Wedderburn. Check every statement, not just the comments, against isSemisimpleRing_he",
+      "file": "beans/defs/qou-d8mv--fix-the-semisimplicity-hypothesis-q-not-a-root-of.md",
+      "page": "qou-d8mv/"
+    },
+    {
       "id": "qou-d8up",
       "title": "Remark interpreting 1104115581.pdf at rem:alpha-em-categorical-trace",
       "status": "completed",
@@ -51478,7 +51523,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T21:56:34Z",
+      "updatedAt": "2026-12-28T17:40:00Z",
       "preview": "**109 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 56 are in the companion papers.\n\nBlocks that cite it: `prop:skew-poisson-integration`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the r",
       "file": "beans/defs/qou-ecfh--link-proposition-6-2-13-of-leitner2005-to-the-lean.md",
       "page": "qou-ecfh/"
@@ -52849,6 +52894,66 @@
       "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21321\n\nPages whose Lean reference named one part only: nuclear-interactions/vertex-words-carry-no-strand-sign, nuclear-interactions/strand-merges-of-bond-words, nuclear-interactions/reversal-forces-bar-invariant-factor, nuclear-interactions/no-positive-basis-for-bond-letter, nuclear-int",
       "file": "beans/defs/qou-elwn.md",
       "page": "qou-elwn/"
+    },
+    {
+      "id": "qou-elwo",
+      "title": "One Lean theorem for every item: 19 pages, from the two-ended bond share to the selection rule",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T16:38:00Z",
+      "updatedAt": "2026-12-28T16:38:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21324\n\nPages whose Lean reference named one part only: observations/two-ended-share-half, nuclear-interactions/uniform-ball-against-separated-charges, nuclear-interactions/tower-trace-weights-quantum-dimensions, nuclear-interactions/lowering-operator-pivotal-weight, nuclear-interactions",
+      "file": "beans/defs/qou-elwo.md",
+      "page": "qou-elwo/"
+    },
+    {
+      "id": "qou-elwp",
+      "title": "Prove the parts that pages leave open: Stern-Brocot words, crossing changes, variance factor, Young lattice pressure",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:15:00Z",
+      "updatedAt": "2026-12-28T17:15:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21345\n\nPages: appendix-surreals/stern-brocot-lawvere-cuts, brings-surface/crossing-changes-on-two-strand-ladder, mass-endomorphism/sequential-capture-variance-factor, mechanics-of-the-aether/tower-quantum-pressure, nuclear-interactions/inductive-gb-reduction, quantum-universes/universal",
+      "file": "beans/defs/qou-elwp.md",
+      "page": "qou-elwp/"
+    },
+    {
+      "id": "qou-elwq",
+      "title": "Prove the open parts of three pages: Wedderburn functional, universal braid characters, q-deformed kernel",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:58:00Z",
+      "updatedAt": "2026-12-28T17:58:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21361\n\nPages: mass-theory/wedderburn-mass-formula, mass-endomorphism/universal-braid-branching, climax-volume-mass/nsi-q-deformed-kernel.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading (signed 2026-12-28 at 05f794d870b8); owner card",
+      "file": "beans/defs/qou-elwq.md",
+      "page": "qou-elwq/"
+    },
+    {
+      "id": "qou-elwr",
+      "title": "Prove the order and the character table of the symmetry group of Bring's surface",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T18:10:00Z",
+      "updatedAt": "2026-12-28T18:10:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21366\n\nPages: brings-surface/bring-symmetry-character-table, mass-endomorphism/markov-trace-product, mass-theory/tmli-constituent-composite-agreement, mass-endomorphism/frobenius-gram-matrix, mass-endomorphism/markov-gram-star-positive.\n\n## Done when\n- [ ] Each page has one Lean theorem",
+      "file": "beans/defs/qou-elwr.md",
+      "page": "qou-elwr/"
     },
     {
       "id": "qou-em1j",
@@ -63250,7 +63355,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-28T16:22:40Z",
+      "updatedAt": "2026-12-28T19:02:50Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -69303,6 +69408,21 @@
       "page": "qou-jmwy/"
     },
     {
+      "id": "qou-jn16",
+      "title": "Two particles: derive the condition that the pair is joined",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-imr0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:35:28Z",
+      "updatedAt": "2026-12-28T17:35:28Z",
+      "preview": "rem:joined-pair-is-assumed. Counting crossings alone leaves two nucleons side by side (12, prop:side-by-side-least); a joined neutral pair needs at least 16 (thm:joined-nucleons-sixteen). So the q-ILP does not select the bond unless the pair is required to be joined. That is a stated assumption (litlfred's card, 2026-12-28 17:26Z).\n\nTried: a price per crossing makes side by side win by more; the c",
+      "file": "beans/defs/qou-jn16--two-particles-derive-the-joining-condition.md",
+      "page": "qou-jn16/"
+    },
+    {
       "id": "qou-jn4w",
       "title": "GAP: no shell term in production binding (residual ~ -0.6 MeV per unit distance to magic)",
       "status": "in-progress",
@@ -73408,6 +73528,21 @@
       "page": "qou-kvgn/"
     },
     {
+      "id": "qou-kvok",
+      "title": "Give def:stable-atom, def:unstable-atom and def:lp-stable a basis-independent form",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T18:56:56Z",
+      "updatedAt": "2026-12-28T18:56:56Z",
+      "preview": "Each asks that the coordinates of G·x be non-negative in the normal-form basis of the Hecke algebra: x pairs non-negatively with every basis element. Another basis can give a different answer. Open: name a natural family of operators to pair with, so the condition is stated for any particle of the braided category, or say the basis is a choice. Found while surveying chart-only definitions (owner 2",
+      "file": "beans/defs/qou-kvok--give-defstable-atom-defunstable-atom-and-deflp-sta.md",
+      "page": "qou-kvok/"
+    },
+    {
       "id": "qou-kvs7",
       "title": "a-K LP residuals: He-4 chi-cache producer at 50 dps, and the LP re-pose on the two-row quotient",
       "status": "in-progress",
@@ -75051,6 +75186,21 @@
       "page": "qou-ledr/"
     },
     {
+      "id": "qou-lei1",
+      "title": "Prove Kuniba–Okado–Yamada Theorem 5 (Γ = Φ) beyond type A2, starting with C2",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T16:54:52Z",
+      "updatedAt": "2026-12-28T16:54:52Z",
+      "preview": "Split from qou-w2k8 (PR 21332). koy_gamma_eq_phi proves arXiv 1302.6298v3 Theorem 5 in type A2 only. Prove it for C2 next, and then for every type the theorem covers, as generally as possible, over a commutative ring.\n\n## 2026-12-28 16:55Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).",
+      "file": "beans/defs/qou-lei1--prove-kunibaokadoyamada-theorem-5-γ-φ-beyond-typ.md",
+      "page": "qou-lei1/"
+    },
+    {
       "id": "qou-lenm",
       "title": "Vertex-average rule on strong and EM vertices",
       "status": "todo",
@@ -75229,6 +75379,21 @@
       "preview": "Eliminate all semantic Lean gaps across the 741 wired provable blocks (312 tiny <=30L scalar/projection stubs, 78 ContextClass wrappers where Mathlib provides native structures, 16 OpaquePropField carriers) plus the 5 conjectures missing `lean.ref`, verified via `lean-verify.sh` / `lean-direct-cone.sh -B`, `lean-vacuity-axiom-audit.ts`, and blind 3-way Round-Trip Auditing (`RT-1`, `RT-2`, `RT-3`).",
       "file": "beans/defs/qou-lg99--epic-corpus-wide-semantic-lean-gap-elimination-351-f.md",
       "page": "qou-lg99/"
+    },
+    {
+      "id": "qou-lgej",
+      "title": "Refresh docs/audits/2026-12-22-lean-external-inputs.md from the current inventory script",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T18:54:20Z",
+      "updatedAt": "2026-12-28T19:02:38Z",
+      "preview": "About twenty results that the table lists as open are now concluded by theorems on main. The script parse fix from qou-w2k8 (PR 21332) also moves several more. Rerun scripts/lean-external-input-inventory.py on main and regenerate the table. This is a docs chore, so it needs no owner card.\n\n## 2026-12-28 18:54Z claimed\nClaimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeL",
+      "file": "beans/defs/qou-lgej--refresh-docsaudits2026-12-22-lean-external-inputsm.md",
+      "page": "qou-lgej/"
     },
     {
       "id": "qou-lgex",
@@ -76633,6 +76798,21 @@
       "preview": "",
       "file": "beans/defs/qou-lv5t--session-vndn-execution-tranche-a2-rank-4-a1-induct.md",
       "page": "qou-lv5t/"
+    },
+    {
+      "id": "qou-lv7q",
+      "title": "State the universe with a given loop value for models with an invariant Haar integral in Lean",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:50:00Z",
+      "updatedAt": "2026-12-28T17:50:00Z",
+      "preview": "Found by qou-d8mv. thm:universe-with-given-loop-value speaks of models in the sense of def:quantum-observable-universe, whose Hopf-Haar object has an invariant integral (Lean: `QOU.Core.FunctorialModels.QOUModel`). Its Lean theorem `universe_with_given_loop_value_items` is about the older structure `QOU.QuantumObservableUniverse` with a Frobenius form, and `rational_example` starts from the M_2(Q)",
+      "file": "beans/defs/qou-lv7q--loop-value-universe-with-invariant-integral.md",
+      "page": "qou-lv7q/"
     },
     {
       "id": "qou-lvpi",
@@ -80628,14 +80808,14 @@
     {
       "id": "qou-my13",
       "title": "Cited result in Lean: Murakami-Yokota limit for the figure-eight knot at complex u near 0 (real and imaginary part non-zero)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-sfms",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-27T19:55:00Z",
-      "updatedAt": "2026-12-28T00:05:00Z",
+      "updatedAt": "2026-12-28T17:40:00Z",
       "preview": "Claim `arxiv-1102.3530v1#theorem:1.2`, the part left open by `murakami_yokota_corrected` (bean qou-my12, PR 20951).\n\nProved: false as printed for some purely imaginary u; the limit for u = 0; the modulus for real u. Open: u with non-zero real and imaginary part. The exponent on the contour is then complex, so the proof needs a steepest descent path instead of the real growth function used for Theo",
       "file": "beans/defs/qou-my13--murakami-yokota-limit-complex-u.md",
       "page": "qou-my13/"
@@ -101193,6 +101373,21 @@
       "page": "qou-st2v/"
     },
     {
+      "id": "qou-st7m",
+      "title": "Super time: the q-deformed operator, the price of a crossing, more strands (rem:super-time-open)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "b9cj",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:35:00Z",
+      "updatedAt": "2026-12-28T18:14:00Z",
+      "preview": "Issue #21355. Owner card 2026-12-28 17:13Z, \"Definition, results and Lean\".\n\nProved (branch claude/project-thread-xf5u5g): D² = Casimir + 1 for sl2 with the constant forced; the generator of a meeting is the anticommutator of two Dirac symbols; action = crossings − 2 for three-strand words in σ0, σ1⁻¹ with at least two inverse letters; a price per crossing gives the order \"crossings, then action\";",
+      "file": "beans/defs/qou-st7m--super-time-open-steps.md",
+      "page": "qou-st7m/"
+    },
+    {
       "id": "qou-stk5",
       "title": "The 5_2 and 4_1 Stokes matrix identities to all orders in q",
       "status": "completed",
@@ -108835,12 +109030,12 @@
       "title": "Settle the Donagi–Markman cubic, NV Bring action, quantum-volume specialisation and categorical linking premises",
       "status": "in-progress",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T16:02:55Z",
-      "updatedAt": "2026-12-28T16:02:55Z",
+      "updatedAt": "2026-12-28T16:54:52Z",
       "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are open:\n- QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition (donagi-markman1994, donagi1997): 2 users.\n- QOU.Observations.NVBringAction (bring1786).\n- QOU.BraidKnot.AlgebraicQuantumVolumeSpecialization (jones1987).\n- QOU.BraidsAndKnots.CategoricalLinkingOperation (kassel1995): 1 user.\nFor e",
       "file": "beans/defs/qou-uuqg--settle-the-donagimarkman-cubic-nv-bring-action-qua.md",
       "page": "qou-uuqg/"
@@ -112520,6 +112715,21 @@
       "preview": "",
       "file": "beans/defs/qou-w2d7--eigenbasis-structural-lemmasqajson-agent-judgement.md",
       "page": "qou-w2d7/"
+    },
+    {
+      "id": "qou-w2k8",
+      "title": "Reconcile and finish three exactly-cited premises that the inventory still lists as open (KOYGammaEqPhi, McSpiritRolenCor16, ButruilleThm1)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T16:45:30Z",
+      "updatedAt": "2026-12-28T16:54:51Z",
+      "preview": "scripts/lean-external-input-inventory.py on main (2026-12-28) still lists these as open, although their beans (qou-9edb, qou-dewl, qou-2ilf) are completed or stale:\n- MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi (arXiv 1302.6298v3, Thm 5).\n- QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16 (arXiv 2505.00799v2, Cor 1.6).\n- QOU.Eightfold.ButruilleNK.ButruilleThm1 (arXiv math/0612",
+      "file": "beans/defs/qou-w2k8--reconcile-and-finish-three-exactly-cited-premises.md",
+      "page": "qou-w2k8/"
     },
     {
       "id": "qou-w2q7",
@@ -117844,6 +118054,36 @@
       "page": "qou-xssn/"
     },
     {
+      "id": "qou-xst1",
+      "title": "Exchange Stokes: one statement for non-abelian Stokes, edge gluing and the folding, from the D² pairing",
+      "status": "in-progress",
+      "type": "epic",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:27:40Z",
+      "updatedAt": "2026-12-28T17:27:40Z",
+      "preview": "litlfred 2026-12-28: \"make sure all downstream work well. see what this can clean up and simplify in lean and expostioion\"; \"can we restate non-abeleain stokes proofs on this?\"; flat gluing round an edge \"should be something just like\" Yekutieli.\n\nSession: https://claude.ai/code/session_01Qmmkt9N9Bu2RNHT9SDKNCW. Branch claude/project-thread-sgjxdq (no PR; a math PR waits for the owner's yes).\n\n- D",
+      "file": "beans/defs/qou-xst1--exchange-stokes-one-statement-for-stokes-gluing-an.md",
+      "page": "qou-xst1/"
+    },
+    {
+      "id": "qou-xst2",
+      "title": "GAP: on any number of strands the least nontrivial linking-free words are the four Borromean words (Lean)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-xst1",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T17:27:40Z",
+      "updatedAt": "2026-12-28T17:27:40Z",
+      "preview": "thm:borromean-word-minimal is a finite check on three strands. Claim for every number of strands: a freely reduced word with at most six letters that is pure, has all linking numbers 0 and is not the trivial braid is (σ_i σ_{i+1}^-1)^3, (σ_{i+1}^-1 σ_i)^3, or one of these with all signs changed.\n\nArgued by hand with an exact computation (Artin action on the free group), not in Lean. A generator th",
+      "file": "beans/defs/qou-xst2--gap-least-linking-free-words-on-any-number-of-stra.md",
+      "page": "qou-xst2/"
+    },
+    {
       "id": "qou-xsue",
       "title": "Tower gap attack: Phi_q pole, rigorous V-hat, multi-level",
       "status": "completed",
@@ -120692,7 +120932,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T14:27:47Z",
-      "updatedAt": "2026-12-28T16:02:55Z",
+      "updatedAt": "2026-12-28T16:45:30Z",
       "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are still open:\n- QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence (ivanov-olshanski2003, johansson2001): 2 users.\n- CentralExtension.Cech.TriSurface.BringCurveRealisesTriangulation (broughton1991, edge1978).\n- QOU.SU2EmergenceDaggerUnitarity (woronowicz1987).\n- QOU.SU2EmergenceVolumeDeter",
       "file": "beans/defs/qou-yoqw--prove-the-dpp-descent-bring-triangulation-and-su2.md",
       "page": "qou-yoqw/"
@@ -131200,13 +131440,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 884,
-        "closed": 754,
-        "open": 130,
-        "inProgress": 54,
+        "closed": 755,
+        "open": 129,
+        "inProgress": 53,
         "todo": 75,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.8529411764705882,
+        "share": 0.8540723981900452,
         "page": "qou-rtxm/"
       },
       {
@@ -131215,14 +131455,14 @@
         "file": "beans/defs/b9cj--open-conjecture-class-lean-carriers-ledger-epic.md",
         "status": "in-progress",
         "epics": 32,
-        "total": 720,
+        "total": 721,
         "closed": 401,
-        "open": 319,
-        "inProgress": 33,
+        "open": 320,
+        "inProgress": 34,
         "todo": 285,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5569444444444445,
+        "share": 0.5561719833564494,
         "page": "b9cj/"
       },
       {
@@ -131231,14 +131471,14 @@
         "file": "beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md",
         "status": "in-progress",
         "epics": 32,
-        "total": 574,
+        "total": 576,
         "closed": 357,
-        "open": 217,
+        "open": 219,
         "inProgress": 39,
-        "todo": 178,
+        "todo": 180,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6219512195121951,
+        "share": 0.6197916666666666,
         "page": "qou-0uga/"
       },
       {
@@ -131247,14 +131487,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 20,
-        "total": 869,
-        "closed": 741,
-        "open": 128,
-        "inProgress": 91,
+        "total": 874,
+        "closed": 743,
+        "open": 131,
+        "inProgress": 94,
         "todo": 31,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8527042577675489,
+        "share": 0.8501144164759725,
         "page": "qou-5vkl/"
       },
       {
@@ -131274,9 +131514,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 45,
-    "openTotal": 1521,
-    "coveredOpen": 1469,
+    "orphanOpen": 53,
+    "openTotal": 1534,
+    "coveredOpen": 1474,
     "duplicateIds": 2
   }
 }

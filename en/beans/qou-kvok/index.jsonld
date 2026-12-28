@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kvok",
+  "dcterms:title": "Give def:stable-atom, def:unstable-atom and def:lp-stable a basis-independent form",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-28T18:56:56Z",
+  "dcterms:modified": "2026-12-28T18:56:56Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kvok--give-defstable-atom-defunstable-atom-and-deflp-sta.md"
+  },
+  "dcterms:description": "Each asks that the coordinates of G·x be non-negative in the normal-form basis of the Hecke algebra: x pairs non-negatively with every basis element. Another basis can give a different answer. Open: name a natural family of operators to pair with, so the condition is stated for any particle of the braided category, or say the basis is a choice. Found while surveying chart-only definitions (owner 2026-12-28 18:28Z). Issue #21377, PR #21378."
+}

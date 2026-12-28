@@ -9878,67 +9878,499 @@
    }
   },
   {
-   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.one_sigma_total",
-   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.one_sigma_total | precision: 2",
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.delta_lambda_gauge.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.delta_lambda_gauge.min | precision: 2",
    "state": "resolved",
    "usedIn": [
     "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
    ],
-   "formatted": "0.0034",
-   "value": "0.00335339544054432",
+   "formatted": "0.0015",
+   "value": "0.00145989540980821",
    "provenance": {
-    "file": "computations/standard_model/higgs-pair-scale.witness.json",
-    "path": "data.runs.1loop.one_sigma_total",
-    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
-    "scriptHash": "dd9987b50f7c"
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.delta_lambda_gauge.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
    }
   },
   {
-   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.sin2_max",
-   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.sin2_max | precision: 4",
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.gauge_only.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.gauge_only.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "0.2354",
+   "value": "0.235445714229779",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.gauge_only.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.gauge_only.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.gauge_only.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "0.2336",
+   "value": "0.233571414294282",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.gauge_only.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.gauge_only.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.gauge_only.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "10.05",
+   "value": "10.0504070056215",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.log10_MR.gauge_only.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.gauge_only.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.gauge_only.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "9.686",
+   "value": "9.68591543383673",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.log10_MR.gauge_only.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.uncorrected.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.uncorrected.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "10.79",
+   "value": "10.7926042659901",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.log10_MR.uncorrected.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.uncorrected.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.uncorrected.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "10.42",
+   "value": "10.4151905138860",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.log10_MR.uncorrected.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.with_top.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.with_top.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "11.11",
+   "value": "11.1085809862813",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.log10_MR.with_top.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.with_top.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.log10_MR.with_top.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "9.683",
+   "value": "9.68302932339329",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.log10_MR.with_top.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.log10_MU.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.log10_MU.max | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "15.8",
+   "value": "15.7774916151051",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.bidoublet.log10_MU.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.log10_MU.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.log10_MU.min | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "15.5",
+   "value": "15.5420194108200",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.bidoublet.log10_MU.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.sin2.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.sin2.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.2468",
+   "value": "0.246792083069721",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.bidoublet.sin2.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.sin2.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.sin2.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.2392",
+   "value": "0.239248178853913",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.bidoublet.sin2.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.log10_MU.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.log10_MU.max | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "15.8",
+   "value": "15.8202419030926",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.both.log10_MU.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.log10_MU.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.log10_MU.min | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "15.5",
+   "value": "15.4776862449479",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.both.log10_MU.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.sin2.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.sin2.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.2356",
+   "value": "0.235559857751236",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.both.sin2.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.sin2.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.sin2.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.2283",
+   "value": "0.228334152453476",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.both.sin2.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.complete.log10_MU.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.complete.log10_MU.max | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "16.8",
+   "value": "16.8442145398287",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.complete.log10_MU.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.complete.log10_MU.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.complete.log10_MU.min | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "16.2",
+   "value": "16.2088458200889",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.complete.log10_MU.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.complete.sin2.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.complete.sin2.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.2355",
+   "value": "0.235460205986927",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.complete.sin2.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.complete.sin2.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.complete.sin2.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.2283",
+   "value": "0.228257574313527",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.complete.sin2.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.singlet.log10_MU.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.singlet.log10_MU.max | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "16.8",
+   "value": "16.7919792050207",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.singlet.log10_MU.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.singlet.log10_MU.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.singlet.log10_MU.min | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "16.2",
+   "value": "16.2199145422184",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.singlet.log10_MU.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.singlet.sin2.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.singlet.sin2.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.2211",
+   "value": "0.221076237471495",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.singlet.sin2.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.singlet.sin2.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.singlet.sin2.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.2182",
+   "value": "0.218249572328909",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.partial_45.singlet.sin2.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.top_coupling_at_stage.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.top_coupling_at_stage.max | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.532",
+   "value": "0.532485873633695",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.top_coupling_at_stage.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.top_coupling_at_stage.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.top_coupling_at_stage.min | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-fermion-masses.md"
+   ],
+   "formatted": "0.504",
+   "value": "0.504259085915930",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.top_coupling_at_stage.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.uncorrected.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.uncorrected.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "0.2318",
+   "value": "0.231783722601593",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.uncorrected.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.uncorrected.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.uncorrected.min | precision: 4",
    "state": "resolved",
    "usedIn": [
     "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
    ],
    "formatted": "0.2298",
-   "value": "0.229753954569270",
+   "value": "0.229844381385300",
    "provenance": {
-    "file": "computations/standard_model/higgs-pair-scale.witness.json",
-    "path": "data.runs.1loop.sin2_max",
-    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
-    "scriptHash": "dd9987b50f7c"
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.uncorrected.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
    }
   },
   {
-   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.sin2_min",
-   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.sin2_min | precision: 4",
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.with_top.max",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.with_top.max | precision: 4",
    "state": "resolved",
    "usedIn": [
     "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
    ],
-   "formatted": "0.2278",
-   "value": "0.227815735835983",
+   "formatted": "0.2355",
+   "value": "0.235460205986927",
    "provenance": {
-    "file": "computations/standard_model/higgs-pair-scale.witness.json",
-    "path": "data.runs.1loop.sin2_min",
-    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
-    "scriptHash": "dd9987b50f7c"
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.with_top.max",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
    }
   },
   {
-   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.log10_MR_needed_by_measured_angle",
-   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.log10_MR_needed_by_measured_angle | precision: 4",
+   "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.with_top.min",
+   "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.with_top.min | precision: 4",
    "state": "resolved",
    "usedIn": [
     "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
    ],
-   "formatted": "10.52",
-   "value": "10.5169071845972",
+   "formatted": "0.2283",
+   "value": "0.228257574313527",
    "provenance": {
-    "file": "computations/standard_model/higgs-pair-scale.witness.json",
-    "path": "data.runs.2loop.log10_MR_needed_by_measured_angle",
-    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
-    "scriptHash": "dd9987b50f7c"
+    "file": "computations/standard_model/higgs-pair-matching.witness.json",
+    "path": "data.summary.with_top.min",
+    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+    "scriptHash": "ea858f4e3b53"
    }
   },
   {
