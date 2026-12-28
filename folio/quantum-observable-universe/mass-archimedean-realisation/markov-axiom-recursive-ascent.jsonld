@@ -15,7 +15,7 @@
   "title": "Markov-axiom recursive ascent for atomic $\\mathrm{tr}_M$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
-    "papers/quantum-observable-universe/blocks/conj-topological-mass"
+    "papers/quantum-observable-universe/blocks/prop-topological-mass"
   ],
   "tags": [
     "markov-trace",
