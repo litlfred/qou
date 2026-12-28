@@ -24,6 +24,7 @@
   "cites": [
     "references/woronowicz1987-twisted-su2"
   ],
+  "leanRef": "qou:QOU.Brings.brings_qou_every_item",
   "text": "brings-is-qou-proof.md",
   "provenance": "authored"
 }

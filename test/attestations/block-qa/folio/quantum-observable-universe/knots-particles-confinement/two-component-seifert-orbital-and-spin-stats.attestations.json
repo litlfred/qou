@@ -44,6 +44,22 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "two-component-seifert-orbital-and-spin-stats.lean two_component_seifert_orbital_and_spin_stats_complete bundles all four items (permutation cycle partition, cellular Seifert genus/Betti + n^2 orbital sum, dipole selection & transfer matrix, iterated Clebsch-Gordan ribbon 2pi sign) matching statement and proof (0 sorry).",
         "notes": "Created co-located complete bundle and repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "983305dca2c1",
+          "lean": "f33868001db4",
+          "lean_statement": "521986fce2c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44bab85e7f60e2fe7acc7a920f838fd88179f384",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-substantive": [

@@ -27,7 +27,7 @@
     "q-young-symmetrizer",
     "delocalization"
   ],
-  "leanRef": "qou:QOU.Molecular.symmetric_assembly_projector_idempotent",
+  "leanRef": "qou:QOU.BraidKnotOctonion.AssemblyProjector.assembly_projector_every_item",
   "text": "assembly-projector-exists.md",
   "leanSource": "assembly-projector-exists.lean",
   "provenance": "authored"

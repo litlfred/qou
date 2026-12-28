@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
     "papers/quantum-observable-universe/blocks/prop-vacuum-monoid"
   ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.VacuumRingModule.vacuum_ring_every_item",
   "text": "vacuum-ring-proof.md",
   "provenance": "authored"
 }

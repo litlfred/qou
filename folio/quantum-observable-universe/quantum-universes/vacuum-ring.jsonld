@@ -29,7 +29,7 @@
     "pre-transcription",
     "vacuum-ring"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action",
+  "leanRef": "qou:QOU.BraidKnotOctonion.VacuumRingModule.vacuum_ring_every_item",
   "text": "vacuum-ring.md",
   "provenance": "authored"
 }
