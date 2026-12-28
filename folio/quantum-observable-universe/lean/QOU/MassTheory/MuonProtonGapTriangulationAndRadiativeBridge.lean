@@ -75,7 +75,7 @@ muon/electron ratio is made outside the proofs, in
 
 -- Ref: [gray1990] N. Gray, D. J. Broadhurst, W. Grafe, K. Schilcher, Z. Phys. C 48 (1990) 673
 -- Ref: [bekavac2007] S. Bekavac, A. Grozin, D. Seidel, M. Steinhauser, JHEP 10 (2007) 006
--- Ref: [dglz2009] T. Dimofte, S. Gukov, J. Lenells, D. Zagier, CNTP 3 (2009) 363–443
+-- Ref: [dimofte-gukov-lenells-zagier-2009] T. Dimofte, S. Gukov, J. Lenells, D. Zagier, CNTP 3 (2009) 363–443
 -/
 
 namespace QOU.MassTheory.MuonProtonGapTriangulationAndRadiativeBridge

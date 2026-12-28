@@ -65,8 +65,8 @@ Left–Right trajectory:
 
 -- Ref: [georgi-quinn-weinberg1974] H. Georgi, H. R. Quinn, S. Weinberg,
 --   Phys. Rev. Lett. 33 (1974) 451–454.
--- Ref: [mohapatra-senjanovic1975] R. N. Mohapatra, G. Senjanovic,
---   Phys. Rev. Lett. 34 (1975) 962–965.
+-- Ref: [mohapatra-senjanovic1980] R. N. Mohapatra, G. Senjanovic,
+--   Phys. Rev. Lett. 44 (1980) 912–915.
 -- Ref: [weinberg1979] S. Weinberg, Phys. Rev. Lett. 43 (1979) 1566–1570 (d = 5 operator).
 -- Ref: [davidson-ibarra2002] S. Davidson, A. Ibarra, Phys. Lett. B 535 (2002) 25–32.
 -- Ref: [bring1786] E. S. Bring, Lund (1786) (Bring's curve Σ₄, g = 4, |S₅| = 120).
