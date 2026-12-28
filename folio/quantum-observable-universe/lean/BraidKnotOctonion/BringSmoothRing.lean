@@ -98,14 +98,14 @@ theorem span_minors (h30 : IsUnit (30 : A)) {x : Fin 5 → A} (hx : Ideal.span (
 theorem bring_smooth_every_item :
     (∀ {A : Type*} [CommRing A] (x : Fin 5 → A),
       (∀ i j k, minor x i j k = 6 * ((x j - x i) * (x k - x i) * (x k - x j))) ∧
-      (IsUnit (30 : A) → Ideal.span (Set.range x) = ⊤ → ∑ i, x i = 0 → ∑ i, x i ^ 2 = 0 → ∑ i, x i ^ 3 = 0 →
+      (IsUnit (30 : A) → Ideal.span (Set.range x) = ⊤ → ∑ i, x i = 0 → ∑ i, x i ^ 2 = 0 →
         Ideal.span (Set.range fun t : Fin 5 × Fin 5 × Fin 5 => minor x t.1 t.2.1 t.2.2) = ⊤)) ∧
     (∀ {K : Type*} [CommRing K] [IsDomain K], (30 : K) ≠ 0 → ∀ x : Fin 5 → K, x ≠ 0 →
-      ∑ i, x i = 0 → ∑ i, x i ^ 2 = 0 → ∑ i, x i ^ 3 = 0 → ∃ i j k, minor x i j k ≠ 0) ∧
+      ∑ i, x i = 0 → ∑ i, x i ^ 2 = 0 → ∃ i j k, minor x i j k ≠ 0) ∧
     ∀ {K : Type*} [CommRing K], (5 : K) = 0 → (∀ m : ℕ, ∑ i : Fin 5, ((fun _ => 1 : Fin 5 → K) i) ^ m = 0) ∧
       ∀ i j k, minor (fun _ => 1 : Fin 5 → K) i j k = 0 := by
-  refine ⟨fun x => ⟨minor_eq x, fun h30 hx h1 h2 _ => span_minors h30 hx h1 h2⟩, ?_, ?_⟩
-  · intro K _ _ h30 x hx h1 h2 _
+  refine ⟨fun x => ⟨minor_eq x, fun h30 hx h1 h2 => span_minors h30 hx h1 h2⟩, ?_, ?_⟩
+  · intro K _ _ h30 x hx h1 h2
     by_contra hne
     push_neg at hne
     exact hx (eq_zero_of_minors' h30 h1 h2 hne)
