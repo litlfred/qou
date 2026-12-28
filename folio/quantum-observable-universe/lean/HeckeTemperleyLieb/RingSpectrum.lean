@@ -193,11 +193,11 @@ theorem ring_sub_mem : ∀ n, ring A hδ n - sVal A n • 𝟙 _ ∈ low δ n
 /-! ## The product that vanishes -/
 
 /-- The ring as an element of the endomorphism algebra. -/
-noncomputable def ringE (n : ℕ) : End (obj δ n) := ring A hδ n
+noncomputable def ringE (n : ℕ) : End (obj δ n) := End.of (ring A hδ n)
 
 /-- Every polynomial in the ring slides along every morphism. -/
 theorem aeval_natural {n m : ℕ} (p : K[X]) (f : obj δ n ⟶ obj δ m) :
-    (f ≫ (aeval (ringE A hδ m) p : End (obj δ m)) : obj δ n ⟶ obj δ m) = (aeval (ringE A hδ n) p : End (obj δ n)) ≫ f := by
+    f ≫ (aeval (ringE A hδ m) p).asHom = (aeval (ringE A hδ n) p).asHom ≫ f := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
     rw [map_add, map_add]
@@ -209,7 +209,7 @@ theorem aeval_natural {n m : ℕ} (p : K[X]) (f : obj δ n ⟶ obj δ m) :
     induction k with
     | zero => rw [pow_zero, pow_zero]; exact (Category.comp_id f).trans (Category.id_comp f).symm
     | succ k ih =>
-      rw [pow_succ, pow_succ, End.mul_def, End.mul_def, Category.assoc, ← ih, ← Category.assoc, ← Category.assoc]
+      rw [pow_succ, pow_succ, End.mul_asHom, End.mul_asHom, Category.assoc, ← ih, ← Category.assoc, ← Category.assoc]
       exact congrArg (· ≫ _) (ring_natural A hδ f)
 
 /-- `∏ (X - s_k)` over `k = n, n - 2, …`. -/
@@ -220,7 +220,7 @@ noncomputable def ann : ℕ → K[X]
 
 theorem aeval_low {n : ℕ} {p : K[X]} (hp : (aeval (ringE A hδ n) p : End (obj δ n)) = 0)
     {f : obj δ (n + 2) ⟶ obj δ (n + 2)} (hf : f ∈ low δ (n + 2)) :
-    f ≫ (aeval (ringE A hδ (n + 2)) p : End (obj δ (n + 2))) = 0 := by
+    f ≫ (aeval (ringE A hδ (n + 2)) p).asHom = 0 := by
   induction hf using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨k, hk, u, v, rfl⟩ := hx
@@ -238,15 +238,15 @@ theorem aeval_ring_eq_zero : ∀ n, (aeval (ringE A hδ n) (ann A n) : End (obj 
     have : low δ 0 = ⊥ := by
       rw [low, Submodule.span_eq_bot]; rintro x ⟨k, hk, -⟩; omega
     rw [this, Submodule.mem_bot] at h
-    rw [ann, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact h
+    rw [ann, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact End.ext h
   | 1 => by
     have h := ring_sub_mem A hδ 1
     have : low δ 1 = ⊥ := by
       rw [low, Submodule.span_eq_bot]; rintro x ⟨k, hk, -⟩; omega
     rw [this, Submodule.mem_bot] at h
-    rw [ann, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact h
+    rw [ann, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact End.ext h
   | n + 2 => by
     have h := aeval_low A hδ (aeval_ring_eq_zero n) (ring_sub_mem A hδ (n + 2))
-    rw [ann, map_mul, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one, End.mul_def]; exact h
+    rw [ann, map_mul, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact End.ext h
 
 end QOU.HeckeTemperleyLieb.TLRect

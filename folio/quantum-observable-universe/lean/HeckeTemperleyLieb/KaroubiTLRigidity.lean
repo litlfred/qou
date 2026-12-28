@@ -79,8 +79,8 @@ theorem endS_scal (t : ℕ) (c : K) : endS hg t (scal (S hg t) c) = c := by
     have h : scal (jwR δ s (hgB hg s)) c =
         (KaroubiTLSemisimple.endJWRectEquiv δ s (hgB hg s)).symm c := by
       apply Karoubi.hom_ext
-      show c • toEnd δ s (jw δ s) = toEnd δ s (c • jw δ s)
-      rw [map_smul]
+      show c • (toEnd δ s (jw δ s)).asHom = (toEnd δ s (c • jw δ s)).asHom
+      rw [map_smul, End.smul_asHom]
     rw [h, RingEquiv.apply_symm_apply]
 
 theorem coef_of_f_eq_smul {a b : ℕ} (c : K) (g g' : S hg a ⟶ S hg b) (h : g'.f = c • g.f) :
@@ -122,8 +122,8 @@ variable (hg)
 theorem tlWedderburn_algebraMap (n : ℕ) (c : K) :
     tlWedderburn hg n (algebraMap K (TLFin K δ n) c) = algebraMap K _ c := by
   apply toBlocks_scal
-  show toEnd δ n (algebraMap K (TLFin K δ n) c) = c • 𝟙 (obj δ (n + 1))
-  rw [Algebra.algebraMap_eq_smul_one, map_smul, toEnd_one]
+  show (toEnd δ n (algebraMap K (TLFin K δ n) c)).asHom = c • 𝟙 (obj δ (n + 1))
+  rw [Algebra.algebraMap_eq_smul_one, map_smul, End.smul_asHom, toEnd_one]
 
 /-- `tlWedderburn` as an isomorphism of `K`-algebras. -/
 noncomputable def tlWedderburnAlg (n : ℕ) :
