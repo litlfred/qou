@@ -7,7 +7,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:49Z
-updated_at: 2026-12-27T23:31:11Z
+updated_at: 2026-12-28T01:54:06Z
 parent: qou-uisz
 ---
 
@@ -25,3 +25,8 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 2026-12-28 follow-on prepared (project files bloch-group-drafts/tower-q-dilogarithm/commit.patch, on top of PR 21104), waits for the owner's card: tower terms written -Li_2^q(-|V|) in all the texts listed above; new `prop:symmetric-dilogarithm-log-product` (Lean `li2q_log_product`: Li_2^q(z) = (q - 1/q) log Phi_{q^2}(qz)); the false formula Li_2^q = (log Phi_q + log Phi_{1/q})/2 is removed (computations/li2q_phiq_bar_symmetry_witness.py had already falsified it). Left for the owner, not changed: conj:per-braid-mass-tower sums over jet levels but its Lean has one level; conj:terms-2-6-higher-operations reads Term 2 as Phi_q; rem:tower-binding-energy and brane-tower-z-habiro use Phi_q sums; mass-tower-open-problems-classes item 3 (the Phi_q pole) does not occur for -Li_2^q(-|V|).
 
 2026-12-28 01:51Z: PR 21104 merged (issue #21103, owner tap 01:05Z). The bridge conjecture is replaced by `prop:short-smoothings-volume-zero`. Open: the Li_2^q follow-on, waiting for the owner's card.
+
+
+
+## 2026-12-28 01:54Z
+litlfred/qou#21104 merged at 01:51Z: the false bridge conjecture is replaced by a proved proposition. The follow-on, the other texts that write the tower with Φ_q instead of Li₂^q, is ready and waits for the owner's card. Keep the bean open until then.
