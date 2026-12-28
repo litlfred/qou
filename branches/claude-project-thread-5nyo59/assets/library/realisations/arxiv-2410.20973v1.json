@@ -77,27 +77,27 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 5,
+   "files": 7,
    "places": [
     {
      "path": "folio/quantum-observable-universe/appendix-knot-stokes-data",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/64fb58dcfa9347c62f658b5dac9fe0fc960f2577/folio/quantum-observable-universe/appendix-knot-stokes-data"
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/a12c08f1c556328354061bea31ddebfdad540a53/folio/quantum-observable-universe/appendix-knot-stokes-data"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/64fb58dcfa9347c62f658b5dac9fe0fc960f2577/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/a12c08f1c556328354061bea31ddebfdad540a53/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/64fb58dcfa9347c62f658b5dac9fe0fc960f2577/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/a12c08f1c556328354061bea31ddebfdad540a53/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/64fb58dcfa9347c62f658b5dac9fe0fc960f2577/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/a12c08f1c556328354061bea31ddebfdad540a53/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

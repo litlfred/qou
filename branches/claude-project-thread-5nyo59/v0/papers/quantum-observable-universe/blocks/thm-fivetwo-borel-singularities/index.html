@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:fivetwo-borel-singularities</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-fivetwo-borel-singularities",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:fivetwo-borel-singularities",
+  "kind": "theorem",
+  "title": "All singularities of the Borel transforms of the $5_2$ state integrals, with integer Stokes constants",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-fivetwo-stokes-connection",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-borel-all-singularities",
+    "papers/quantum-observable-universe/blocks/prop-five-two-volume-constant"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fivetwo-borel-singularities"
+  ],
+  "cites": [
+    "references/fantini-wheeler2024",
+    "references/garoufalidis-gu-marino2023peacock",
+    "references/andersen-kashaev2014"
+  ],
+  "tags": [
+    "five-two",
+    "state-integral",
+    "resurgence",
+    "borel-transform",
+    "stokes-constant",
+    "q-series"
+  ],
+  "leanRef": "qou:QOU.QCalculus.FiveTwoResurgence.fiveTwo_borel",
+  "text": "fivetwo-borel-singularities.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-fivetwo-borel-singularities/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:fivetwo-borel-singularities</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-fivetwo-borel-singularities</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:fivetwo-borel-singularities">en/quantum-observable-universe/#thm:fivetwo-borel-singularities</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem H.14</span> <strong>All singularities of the Borel transforms of the <code class="language-math math-inline">5_2</code> state integrals, with integer Stokes constants.</strong> Let <code class="language-math math-inline">J(b;\zeta)</code> be the state integral of <code class="language-math math-inline">5_2</code> and <code class="language-math math-inline">J'(b;\zeta)</code> that of the mirror image, as in <a href="../../../../../en/quantum-observable-universe/#thm:fivetwo-stokes-connection">the theorem on the matrix <code class="language-math math-inline">S^{+}</code></a>. Both are functions of <code class="language-math math-inline">\zeta</code> and <code class="language-math math-inline">b</code> that are analytic for <code class="language-math math-inline">\operatorname{Re} b > 0</code>, <code class="language-math math-inline">|b| &#x3C; 1</code> and all <code class="language-math math-inline">\zeta \in \mathbb{C}</code>. Put <code class="language-math math-inline">N(b) = e^{-\pi i (b^2 + b^{-2} + 3)/4}</code>, which has absolute value <code class="language-math math-inline">1</code> for real <code class="language-math math-inline">b</code>.</p>
+<p><strong>The three saddle points</strong></p>
+<p>The polynomial <code class="language-math math-inline">X^3 - X + 1</code> has one real root <code class="language-math math-inline">-p</code> and one root <code class="language-math math-inline">\xi</code> in the lower half plane, <code class="language-math math-inline">p \approx 1.3247</code> and <code class="language-math math-inline">\xi \approx 0.6624 - 0.5623\,i</code>. Put <code class="language-math math-inline">z = \tfrac{3}{\pi i} \log \xi</code>, so that <code class="language-math math-inline">\xi = 1 + e^{\pi i z}</code>, and</p>
+<pre><code class="language-math math-display">  e_0 = \frac32 \int_0^{z} \log\bigl(2 \cos \tfrac{\pi u}{2}\bigr)\, du + \frac{\pi i}{8}(z^2 - 1), \qquad
+  s = \frac{1}{2\pi} \Bigl( 9 (\log p)^2 - \frac{\pi^2}{2} + 3\, \mathrm{Li}_2(p^{-3}) \Bigr) .</code></pre>
+<p>Then <code class="language-math math-inline">\operatorname{Re} e_0 &#x3C; 0</code> and <code class="language-math math-inline">s + \operatorname{Im} e_0 &#x3C; 0</code>. Numerically <code class="language-math math-inline">e_0 \approx -0.4501 - 0.2195\, i</code> and <code class="language-math math-inline">s \approx -0.4390</code>. For small <code class="language-math math-inline">t > 0</code> define</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  F_1(t) &#x26;= N(\sqrt t)\, J'(\sqrt t; 0)\, e^{-e_0/t}, &#x26; F_2(t) &#x26;= N(\sqrt t)\, J(\sqrt t; 0)\, e^{-\bar e_0/t}, \\
+  F_3(t) &#x26;= N(\sqrt t)\, J(\sqrt t; -1/\sqrt t)\, e^{-is/t}, &#x26; F_4(t) &#x26;= N(\sqrt t)\, J'(\sqrt t; 1/\sqrt t)\, e^{is/t} .
+\end{aligned}</code></pre>
+<p><code class="language-math math-inline">F_1</code> and <code class="language-math math-inline">F_2</code> belong to the complex saddle point of the mirror image and of the knot, <code class="language-math math-inline">F_3</code> and <code class="language-math math-inline">F_4</code> to the real one. For real <code class="language-math math-inline">t</code> we have <code class="language-math math-inline">F_2 = \overline{F_1}</code> and <code class="language-math math-inline">F_4 = \overline{F_3}</code>.</p>
+<p><strong>The integers</strong></p>
+<p>Let <code class="language-math math-inline">S^{\pm}(q)</code> be the <a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-stokes-unimodular">Stokes matrices of <code class="language-math math-inline">5_2</code></a>. Since <code class="language-math math-inline">S^{+}_{11}</code> and <code class="language-math math-inline">S^{-}_{22}</code> have constant term <code class="language-math math-inline">1</code>, there are integers with</p>
+<pre><code class="language-math math-display">  1 - \frac{1}{S^{+}_{11}} = \sum_{n \ge 1} p_n q^n, \qquad
+  \frac{S^{+}_{31}}{S^{+}_{11}} = \sum_{n \ge 0} k_n q^n, \qquad
+  -\frac{S^{+}_{21}}{S^{+}_{11}} = \sum_{n \ge 1} l_n q^n, \qquad
+  \frac{S^{-}_{32}}{S^{-}_{22}} = \sum_{n \ge 1} k'_n q^n, \qquad
+  -\frac{S^{-}_{12}}{S^{-}_{22}} = \sum_{n \ge 1} l'_n q^n .</code></pre>
+<p>We have <code class="language-math math-inline">k_0 = -3</code>.</p>
+<p><strong>Statement</strong></p>
+<p>Put <code class="language-math math-inline">a = -2 \operatorname{Re} e_0</code> and <code class="language-math math-inline">w = -e_0 - is</code>. Then</p>
+<pre><code class="language-math math-display">  a = \frac{V}{\pi},</code></pre>
+<p>where <code class="language-math math-inline">V</code> is the <a href="../../../../../en/quantum-observable-universe/#prop:five-two-volume-constant">hyperbolic volume of the complement of <code class="language-math math-inline">5_2</code></a>. So <code class="language-math math-inline">a > 0</code>, and <code class="language-math math-inline">w</code> has real part <code class="language-math math-inline">a/2</code> and positive imaginary part. Let <code class="language-math math-inline">0 &#x3C; \delta &#x3C; \operatorname{Im} w</code> with <code class="language-math math-inline">\delta \le a</code> and <code class="language-math math-inline">\delta \le 2</code>.</p>
+<ol>
+<li>
+<p><em>(Asymptotic series.)</em> Each <code class="language-math math-inline">F_j</code> has an asymptotic power series <code class="language-math math-inline">F_j(t) \sim \sum_{n \ge 0} c_{j,n} (-t)^n</code> as <code class="language-math math-inline">t \to 0</code>, to all orders. The Borel transform <code class="language-math math-inline">B_j(\zeta) = \sum_{n \ge 0} c_{j,n+1}\, \zeta^n/n!</code> converges for <code class="language-math math-inline">|\zeta| &#x3C; \delta</code>. Moreover <code class="language-math math-inline">c_{2,n} = \overline{c_{1,n}}</code> and <code class="language-math math-inline">c_{4,n} = \overline{c_{3,n}}</code>.</p>
+</li>
+<li>
+<p><em>(Leading coefficients.)</em> Both are given by the same formula, at the root of <code class="language-math math-inline">X^3 - X + 1</code> that belongs to the saddle point:</p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  c_{1,0}^2 = \frac{\xi}{3 - 2\xi}, \qquad c_{3,0}^2 = \frac{-p}{3 + 2p}, \qquad c_{3,0} = -i \sqrt{\frac{p}{2p + 3}} .</code></pre>
+<p>In particular <code class="language-math math-inline">c_{j,0} \ne 0</code> for all <code class="language-math math-inline">j</code>.</p>
+<ol start="3">
+<li><em>(Four singular functions.)</em> There are functions <code class="language-math math-inline">\Phi_1, \dots, \Phi_4</code>, holomorphic on <code class="language-math math-inline">\mathbb{C} \smallsetminus (-\infty, 0]</code>, such that for <code class="language-math math-inline">0 &#x3C; s_0 &#x3C; \delta</code></li>
+</ol>
+<pre><code class="language-math math-display">  \Phi_j(\zeta) = \frac{c_{j,0}}{\zeta} + B_j(\zeta) \log \zeta + h_j(\zeta) \qquad \text{for } |\zeta| &#x3C; s_0,\ \zeta \notin (-\infty, 0],</code></pre>
+<p>with <code class="language-math math-inline">h_j</code> holomorphic for <code class="language-math math-inline">|\zeta| &#x3C; s_0</code>.</p>
+<ol start="4">
+<li><em>(All singularities.)</em> For every <code class="language-math math-inline">M \ge 0</code> there are functions <code class="language-math math-inline">H_1, \dots, H_4</code>, holomorphic on the strip <code class="language-math math-inline">-\delta &#x3C; \operatorname{Im}\zeta &#x3C; 2\pi M</code>, such that for <code class="language-math math-inline">|\zeta| &#x3C; \delta</code> in this strip</li>
+</ol>
+<pre><code class="language-math math-display">\begin{aligned}
+  2\pi i\, B_1(\zeta) = H_1(\zeta) + 4\, \Phi_2(a - \zeta) &#x26;- \sum_{n=1}^{M} p_n\, \Phi_1(\zeta - 2\pi i n) + \sum_{n=0}^{M-1} k_n\, \Phi_3(w + 2\pi i n - \zeta) \\
+  &#x26;+ \sum_{n=1}^{M} l_n\, \Phi_2(a + 2\pi i n - \zeta), \\
+  2\pi i\, B_2(\zeta) = H_2(\zeta) - 4\, \Phi_1(a - \zeta) &#x26;- \sum_{n=1}^{M} p_n\, \Phi_2(\zeta - 2\pi i n) + \sum_{n=1}^{M} k'_n\, \Phi_4(\bar w + 2\pi i n - \zeta) \\
+  &#x26;+ \sum_{n=1}^{M} l'_n\, \Phi_1(a + 2\pi i n - \zeta), \\
+  2\pi i\, B_3(\zeta) = H_3(\zeta) &#x26;+ \sum_{n=0}^{M-1} k_n \bigl( \Phi_2(\zeta + \bar w - 2\pi i n) - \Phi_1(w + 2\pi i n - \zeta) \bigr), \\
+  2\pi i\, B_4(\zeta) = H_4(\zeta) &#x26;+ \sum_{n=1}^{M} k'_n \bigl( \Phi_1(\zeta + w - 2\pi i n) - \Phi_2(\bar w + 2\pi i n - \zeta) \bigr) .
+\end{aligned}</code></pre>
+<p><strong>What the formulas say</strong></p>
+<p>As in <a href="../../../../../en/quantum-observable-universe/#thm:figure-eight-borel-all-singularities">the theorem on <code class="language-math math-inline">4_1</code></a>, the right sides are holomorphic on the strip without horizontal rays. So the <code class="language-math math-inline">B_j</code> continue to the half plane <code class="language-math math-inline">\operatorname{Im}\zeta > -\delta</code> without these rays. Since <code class="language-math math-inline">B_2(\bar\zeta) = \overline{B_1(\zeta)}</code> and <code class="language-math math-inline">B_4(\bar\zeta) = \overline{B_3(\zeta)}</code>, the formula for one of the two functions describes the other one in the lower half plane. The possible singular points of <code class="language-math math-inline">B_1</code> are</p>
+<pre><code class="language-math math-display">  a, \qquad 2\pi i n, \quad a + 2\pi i n \quad (n \ne 0), \qquad w + 2\pi i n \quad (n \in \mathbb{Z}),</code></pre>
+<p>and those of <code class="language-math math-inline">B_3</code> are <code class="language-math math-inline">w + 2\pi i n</code> and <code class="language-math math-inline">-\bar w + 2\pi i n</code> for <code class="language-math math-inline">n \in \mathbb{Z}</code>. The positions are the differences of the exponents <code class="language-math math-inline">e_0</code>, <code class="language-math math-inline">\bar e_0</code>, <code class="language-math math-inline">\pm is</code>, up to multiples of <code class="language-math math-inline">2\pi i</code>.</p>
+<p>By part 3 the singularity at each point is a pole plus a logarithm times one of the four Borel transforms. So the three asymptotic series determine each other: each one appears in the singularities of the others. The series of the real saddle point is an exception in one respect. It does not appear in its own singularities. The points <code class="language-math math-inline">2\pi i n</code> are therefore regular points of <code class="language-math math-inline">B_3</code>. Its other constants are <code class="language-math math-inline">\pm k_n</code>, the same at both towers of points.</p>
+<p>No <code class="language-math math-inline">c_{j,0}</code> is <code class="language-math math-inline">0</code>, so each term with a nonzero integer in part 4 gives a pole. So a point of the list with imaginary part <code class="language-math math-inline">\ge 0</code> is a singular point exactly when its integer is not <code class="language-math math-inline">0</code>. Since <code class="language-math math-inline">k_0 = -3</code>, the points <code class="language-math math-inline">a</code> and <code class="language-math math-inline">w</code> are singular points of <code class="language-math math-inline">B_1</code>, with constants <code class="language-math math-inline">4</code> and <code class="language-math math-inline">-3</code>, and <code class="language-math math-inline">w</code> and <code class="language-math math-inline">-\bar w</code> are singular points of <code class="language-math math-inline">B_3</code>, with constants <code class="language-math math-inline">3</code> and <code class="language-math math-inline">-3</code>. These numbers are entries of <code class="language-math math-inline">S^{\pm}(0)</code> up to sign.</p>
+<p><strong>Where the points come from</strong></p>
+<p>As for <code class="language-math math-inline">4_1</code>, the first singular point on the positive real axis is <code class="language-math math-inline">V/\pi</code>. Numerically <code class="language-math math-inline">V \approx 2.8281</code> and <code class="language-math math-inline">a \approx 0.9002</code>. The multiples of <code class="language-math math-inline">2\pi i</code> come from <code class="language-math math-inline">\tilde q = e^{-2\pi i/\tau}</code>, as for <code class="language-math math-inline">4_1</code>.</p>
+<p><strong>Known results</strong></p>
+<p>Garoufalidis, Gu and Mariño found the positions and the integers by numerical experiment and stated the general pattern as a conjecture <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>]</span>. Fantini and Wheeler proved for <code class="language-math math-inline">4_1</code> and <code class="language-math math-inline">5_2</code> that the perturbative series are resurgent and Borel summable, and they compute the resummation as a combination of state integrals <span class="cite" data-keys="fantini-wheeler2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/fantini-wheeler2024/">Fantini and Wheeler 2024</a>]</span>. The proof here takes another way. It uses the <code class="language-math math-inline">q</code>-difference equation of order three, the exact connection formula and the size of the integrals. The Borel transforms are explicit sums of translates of four functions, and the relations between the integers follow from <code class="language-math math-inline">S^{+}(q)^{\mathsf T} S^{-}(q) = I</code>.</p>
+<p><strong>Non-claims</strong></p>
+<p>The continuation of the <code class="language-math math-inline">B_j</code> across the rays, to further sheets, is not described. That the asymptotic series agree with the perturbative series computed from a triangulation is not stated.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:fivetwo-borel-singularities</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>All singularities of the Borel transforms of the $5_2$ state integrals, with integer Stokes constants</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-fivetwo-stokes-connection</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular</li><li>papers/quantum-observable-universe/blocks/thm-figure-eight-borel-all-singularities</li><li>papers/quantum-observable-universe/blocks/prop-five-two-volume-constant</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fivetwo-borel-singularities</dd>
+<dt>cites</dt><dd><ul><li>references/fantini-wheeler2024</li><li>references/garoufalidis-gu-marino2023peacock</li><li>references/andersen-kashaev2014</li></ul></dd>
+<dt>tags</dt><dd><ul><li>five-two</li><li>state-integral</li><li>resurgence</li><li>borel-transform</li><li>stokes-constant</li><li>q-series</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QCalculus.FiveTwoResurgence.fiveTwo_borel</dd>
+<dt>text</dt><dd>fivetwo-borel-singularities.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
