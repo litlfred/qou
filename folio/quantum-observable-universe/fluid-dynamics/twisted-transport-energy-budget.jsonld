@@ -28,7 +28,7 @@
     "q-difference",
     "quantum-su2"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.ModalTriad.twisted_energy_budget",
+  "leanRef": "qou:QOU.FluidDynamics.ModalTriad.twisted_transport_energy_budget",
   "text": "twisted-transport-energy-budget.md",
   "provenance": "authored"
 }
