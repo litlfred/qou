@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fivetwo-envelope-transport",
   lean: {
-    ref: "qou:QOU.QBeta.FiveTwoDeformedSaddle.envelopeS_total",
+    ref: "qou:QOU.QBeta.FiveTwoDeformedSaddle.envelope_every_item",
     validation: "not_checked",
   },
   title:
@@ -18,6 +18,7 @@ export default proposition({
   ],
   uses: ["prop:fivetwo-saddle-sum-rule"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.QBeta.FiveTwoDeformedSaddle.envelope_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21252." },
     {
       kind: "status",
       date: "2026-08-19",

@@ -16808,6 +16808,7 @@ import MathlibExt.StrandTowerTrace
 import MathlibExt.TwistedDual
 import MathlibExt.FreeFiniteDual
 import HeckeTemperleyLieb.MarkovQuotientWeakCounit
+import HeckeTemperleyLieb.ProductCrossingEveryItem
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.BringThetaOrbits
 import BraidKnotOctonion.ColourPointEveryItem
@@ -16820,3 +16821,4 @@ import MathlibExt.VolumeCharge
 import QOU.Transcendental.Core.BetaDictionary
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.Relabelling
 import QOU.Transcendental.Nuclear.FiveTwoCollisionExact.EveryItem
+import QOU.Transcendental.Nuclear.FiveTwoTransport.EveryItem
