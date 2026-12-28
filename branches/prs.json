@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T02:58:19Z",
- "generatedBy": "preview-index.yml run 52213209519",
+ "generatedAt": "2026-12-28T03:00:37Z",
+ "generatedBy": "preview-index.yml run 52213360512",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -99,24 +99,6 @@
    }
   },
   {
-   "number": 21139,
-   "title": "Remove the conjecture that 2/(3\u03c0) is a sum of knot volumes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "df68368da4334a041ae1dd8d058f849ea2e7ec89",
-   "branch": "claude/remove-knot-volume-sum-conjecture",
-   "updatedAt": "2026-12-28T02:47:54Z",
-   "createdAt": "2026-12-28T02:14:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 21149,
    "title": "Ingest Morrison's thesis fully, so the site build passes",
    "stage": "ready",
@@ -210,33 +192,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
-  },
-  {
-   "number": 21146,
-   "title": "One symmetry between a colour and an isospin strand leaves one coupling",
-   "stage": "ready",
-   "labels": [],
-   "head": "ce34cbec283622e70e2aa8a7988c38e326e9ab75",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T02:27:55Z",
-   "createdAt": "2026-12-28T02:27:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 21143,
-   "title": "Call the muon relation the alternative CAL 2 pin on the proton page",
-   "stage": "ready",
-   "labels": [],
-   "head": "33b3a10eff4ff92ea187cabd2e04b6dc19dbd201",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-28T02:24:49Z",
-   "createdAt": "2026-12-28T02:16:20Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20831,
