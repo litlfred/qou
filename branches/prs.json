@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T02:41:37Z",
- "generatedBy": "preview-index.yml run 52211207258",
+ "generatedAt": "2026-12-28T02:58:19Z",
+ "generatedBy": "preview-index.yml run 52213209519",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,122 @@
   }
  },
  "prs": [
+  {
+   "number": 21091,
+   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
+   "stage": "ready",
+   "labels": [],
+   "head": "22aba088e4044bc8e22d2181371b82eba4b3ac75",
+   "branch": "claude/project-thread-qyour9",
+   "updatedAt": "2026-12-28T02:55:42Z",
+   "createdAt": "2026-12-28T00:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
+  {
+   "number": 21131,
+   "title": "The closure of sigma_1 sigma_2 is the unknot, not the trefoil",
+   "stage": "draft",
+   "labels": [],
+   "head": "1954b6f0f0f8375a436ed2292de1877b8ddbbcf3",
+   "branch": "claude/unknot-closure-g0novz",
+   "updatedAt": "2026-12-28T02:54:29Z",
+   "createdAt": "2026-12-28T01:58:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21130,
+   "title": "One Lean theorem stating every item for nine pages (advection, triads, network principles, viscosity, quantum pressure)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e4657d99560acc4a4efaec8ea45bd4a600c3139f",
+   "branch": "claude/nine-pages-advection-g0novz",
+   "updatedAt": "2026-12-28T02:54:14Z",
+   "createdAt": "2026-12-28T01:58:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21114,
+   "title": "Retire the false Reeb-bundle volume conjecture to fsh-guts",
+   "stage": "draft",
+   "labels": [],
+   "head": "99bf744cfb9bea9adb949178ad66b2bd4007ca98",
+   "branch": "claude/retire-reeb-volume-g0novz",
+   "updatedAt": "2026-12-28T02:52:11Z",
+   "createdAt": "2026-12-28T01:17:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21106,
+   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
+   "stage": "draft",
+   "labels": [],
+   "head": "b051dfd436b0c600da1af6ff5e3f69ca20c82ed0",
+   "branch": "claude/eleven-pages-g0novz",
+   "updatedAt": "2026-12-28T02:51:53Z",
+   "createdAt": "2026-12-28T01:10:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21139,
+   "title": "Remove the conjecture that 2/(3\u03c0) is a sum of knot volumes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "df68368da4334a041ae1dd8d058f849ea2e7ec89",
+   "branch": "claude/remove-knot-volume-sum-conjecture",
+   "updatedAt": "2026-12-28T02:47:54Z",
+   "createdAt": "2026-12-28T02:14:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21149,
+   "title": "Ingest Morrison's thesis fully, so the site build passes",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "bf1dbae74032c6c8a5db34b77b2fc5e8a8297355",
+   "branch": "claude/ingest-morrison-thesis",
+   "updatedAt": "2026-12-28T02:47:53Z",
+   "createdAt": "2026-12-28T02:47:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21032,
+   "title": "references(qou-m8gh): add 214 citation keys checked against Crossref, zbMATH, OpenAlex, Numdam and arXiv",
+   "stage": "ready",
+   "labels": [],
+   "head": "a39ff6a204af4d68d3edf2a76b9b4031aa91bb95",
+   "branch": "claude/m8gh-unverified-keys-2026-12-27",
+   "updatedAt": "2026-12-28T02:42:35Z",
+   "createdAt": "2026-12-27T21:54:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21118,
    "title": "The derived atom lies on 3A+Z strands",
@@ -96,23 +212,6 @@
    }
   },
   {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "138491d293a404f075627d024563da26e473e9f7",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-28T02:31:38Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   }
-  },
-  {
    "number": 21146,
    "title": "One symmetry between a colour and an isospin strand leaves one coupling",
    "stage": "ready",
@@ -169,58 +268,6 @@
    "thread": {}
   },
   {
-   "number": 21141,
-   "title": "Butruille Theorem 1: the homogeneous nearly K\u00e4hler manifold S\u00b3 \u00d7 S\u00b3",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7ae64fe61e01cd9752f6c7ab090e9bb019b14e78",
-   "branch": "claude/project-thread-e5cdx0-nk20",
-   "updatedAt": "2026-12-28T02:15:32Z",
-   "createdAt": "2026-12-28T02:15:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
-   "number": 21110,
-   "title": "One Lean theorem stating every item for ten pages (chirality roots, closed chains, quantum Hodge square, sign channel, Dirac propagator)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a47b117d63bda899edbbc981440f4f6dc765e9e5",
-   "branch": "claude/ten-more-pages-g0novz",
-   "updatedAt": "2026-12-28T02:15:12Z",
-   "createdAt": "2026-12-28T01:12:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21139,
-   "title": "Remove the conjecture that 2/(3\u03c0) is a sum of knot volumes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "df68368da4334a041ae1dd8d058f849ea2e7ec89",
-   "branch": "claude/remove-knot-volume-sum-conjecture",
-   "updatedAt": "2026-12-28T02:15:02Z",
-   "createdAt": "2026-12-28T02:14:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 21128,
    "title": "Row F35: q\u2080 > 1 follows from the lepton and proton relations",
    "stage": "merge",
@@ -250,23 +297,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   }
-  },
-  {
-   "number": 21106,
-   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "36956c5b971ef8fc599ab4046b2bf7aa5f1ddbce",
-   "branch": "claude/eleven-pages-g0novz",
-   "updatedAt": "2026-12-28T02:07:06Z",
-   "createdAt": "2026-12-28T01:10:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
@@ -302,30 +332,6 @@
    }
   },
   {
-   "number": 21131,
-   "title": "The closure of sigma_1 sigma_2 is the unknot, not the trefoil",
-   "stage": "draft",
-   "labels": [],
-   "head": "f6b39a0a553b1827725d170be1e25ed5c6032dad",
-   "branch": "claude/unknot-closure-g0novz",
-   "updatedAt": "2026-12-28T02:02:28Z",
-   "createdAt": "2026-12-28T01:58:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21130,
-   "title": "One Lean theorem stating every item for nine pages (advection, triads, network principles, viscosity, quantum pressure)",
-   "stage": "draft",
-   "labels": [],
-   "head": "71c9468df08be9103f5900d5f1c63b75105c8853",
-   "branch": "claude/nine-pages-advection-g0novz",
-   "updatedAt": "2026-12-28T01:58:23Z",
-   "createdAt": "2026-12-28T01:58:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20787,
    "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
    "stage": "merge",
@@ -341,33 +347,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
    }
-  },
-  {
-   "number": 21091,
-   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
-   "stage": "ready",
-   "labels": [],
-   "head": "31cb841b3d81a54a30f1c5ca68f8acc4274e428d",
-   "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-28T01:41:19Z",
-   "createdAt": "2026-12-28T00:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
-   }
-  },
-  {
-   "number": 21114,
-   "title": "Retire the false Reeb-bundle volume conjecture to fsh-guts",
-   "stage": "draft",
-   "labels": [],
-   "head": "ae2cb3fb5080be143bac245d0bd409f6aad2ede2",
-   "branch": "claude/retire-reeb-volume-g0novz",
-   "updatedAt": "2026-12-28T01:38:09Z",
-   "createdAt": "2026-12-28T01:17:52Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21112,
@@ -542,18 +521,6 @@
    "branch": "claude/probe4c-live-benchmark-2026-12-27",
    "updatedAt": "2026-12-27T22:52:20Z",
    "createdAt": "2026-12-27T22:52:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21032,
-   "title": "references(qou-m8gh): add 214 citation keys checked against Crossref, zbMATH, OpenAlex, Numdam and arXiv",
-   "stage": "ready",
-   "labels": [],
-   "head": "8f668a993517aca7b3e141bee52244f3475caebd",
-   "branch": "claude/m8gh-unverified-keys-2026-12-27",
-   "updatedAt": "2026-12-27T22:43:11Z",
-   "createdAt": "2026-12-27T21:54:54Z",
    "author": "litlfred",
    "thread": {}
   },
