@@ -2,14 +2,14 @@
 # qou-dsce
 $schema: bean/1.0.0
 title: "Descent projection items and uniqueness of quantum characteristic classes"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T21:45:00Z
-updated_at: 2026-12-27T21:50:00Z
+updated_at: 2026-12-28T01:04:00Z
 ---
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21029.
@@ -19,7 +19,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21029.
 
 ## Done when
 - [x] Lean and pages.
-- [ ] Second reading (signed 2026-12-27, condition settled; lifting criterion also signed); owner card; merged.
+- [x] Second reading (signed 2026-12-27, condition settled; lifting criterion also signed); owner card; merged.
 
 2026-12-27: head f8bb617e6b39fc01c363c1fb7c82dac7bd955ec3; card and second reading asked.
 
@@ -49,3 +49,5 @@ Suggestions, not conditions: (1) the definition says "for every object x", so "s
 
 **e28935ebd5.** The changes after 132f037f81 were read: they are the three suggestions, and they are right, including the reason for the injectivity of Ȟ² → H². The signature stands.
 - 2026-12-27: signature stands at e28935ebd5. PR #21050.
+
+Merged as PR #21050 on 2026-12-28.

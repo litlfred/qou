@@ -2,21 +2,21 @@
 # qou-swcp
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: algebra pages of lifting-and-descent"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T22:05:00Z
-updated_at: 2026-12-27T22:05:00Z
+updated_at: 2026-12-28T01:04:00Z
 ---
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). lean.ref of these pages names one of several items: sweedler-hopf-algebra, sweedler-frobenius-nakayama, sweedler-antipode-from-frobenius, noncommutative-jet, jet-no-bialgebra-primitive, jet-no-bialgebra-group-like, gm-automorphisms, gm-formal-group-law, crossed-module-inertia-central.
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items; anything missing is proved.
-- [ ] Second reading (signed 2026-12-27, on one clause); owner card; merged.
+- [x] Second reading (signed 2026-12-27, on one clause); owner card; merged.
 
 2026-12-27: issue #21038; head 81a7bf26b6702f5756c6231c8fd40774e02ca9e5; second reading and owner card asked.
 
@@ -32,3 +32,5 @@ One clause to add: part 4 names the map q ↦ (1 − e) + eq, but the last conju
 
 Suggestions, not conditions: `inertia_central` and `crossed_module_inertia_central` are the same statement with the same proof, both new, so one can go. The opening of noncommutative-jet says that the kernel of the multiplication is in general not an ideal; this is true, but no conjunct states it.
 - 2026-12-27: signed by the second reader on one clause, now in: gm_endomorphisms names the exceptional map and says it is not zero. Head 25e323aefaa4, PR for issue #21038.
+
+Merged as PR #21055 on 2026-12-28.
