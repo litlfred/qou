@@ -8,10 +8,15 @@ export default remark({
     ref: "qou:QOU.BraidsAndKnots.jetorder_valuation_cannot_force_single_degree",
     validation: "leanok",
   },
-  uses: ["prop:delta-lambda-dt-index-unification"],
+  uses: ["prop:delta-lambda-dt-index-unification", "prop:fake-degree-euler-not-concentrated"],
   cites: ["macdonald1995"],
   tags: ["a-function", "fake-degree", "springer-correspondence", "delta-lambda", "limitative"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-28",
+      body: "Last sentence updated on owner card 2026-12-28 12:56:11Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgDXLkrLuwNJmC1NLLJthseM), verbatim option \"Open it, update remark later\": the open question is answered by prop:fake-degree-euler-not-concentrated (bean qou-8tjd).",
+    },
     {
       kind: "status",
       date: "2026-12-28",

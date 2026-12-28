@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "1d23629faf95cc3d96f088eece4928ff54dc7f19",
         "notes": "Remark matches DeltaLambdaJetOrderDegreeSelection.lean: generic witness [d+2] vs [d+1,1] = valuation_and_totalDim_do_not_determine_gradedEuler; n=5 blockwise = jetorder_valuation_cannot_force_single_degree, fakeCoeff_at_valuation_eq_one; concentration by definition = gradedDimG."
+      },
+      {
+        "field_hash": {
+          "md": "1eb7ec24fb65",
+          "ts": "5e30c3d37462",
+          "lean": "0be6dbcbb017",
+          "lean_statement": "3e2d454e4992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7735ce7fd8dfedf6676cfba8bfba339370a4afab",
+        "notes": "Narrative matches FakeDegreeParity.lean / its Lean ref after the qou-8tjd update."
       }
     ]
   }
