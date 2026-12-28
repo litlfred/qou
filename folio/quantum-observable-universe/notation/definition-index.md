@@ -2455,7 +2455,7 @@
 | [ex:hydrogen-partition-function](#ex:hydrogen-partition-function) | Partition function for monatomic hydrogen | Ch 31 | — |
 | [ex:qou-motivic-galois-instance-per-cell](#ex:qou-motivic-galois-instance-per-cell) | Per-cell $\mathrm{Frob}_p$ data for the QOU instance | Ch 11 | — |
 | [ex:per-nucleon-channel-decomposition](#ex:per-nucleon-channel-decomposition) | Per-nucleon channel data for proton and neutron | Ch 25 | — |
-| [ex:positive-dagger-su2](#ex:positive-dagger-su2) | Positive-definite dagger in $\mathrm{SU}(2)$ | Ch 2 | — |
+| [ex:positive-dagger-su2](#ex:positive-dagger-su2) | Positive-definite dagger in $\mathrm{SU}(2)$ | Ch 2 | [`QOU.BraidKnot.PositiveDaggerSU2.positive_dagger_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.PositiveDaggerSU2/QOU.BraidKnot.PositiveDaggerSU2.positive_dagger_every_item) |
 | [ex:projective-line-su2](#ex:projective-line-su2) | Projective line for $\mathrm{SU}(2)$ | Ch 4 | [`QOU.Examples.su2ProjectiveLine`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.ProjectiveLineSu2/QOU.Examples.su2ProjectiveLine) |
 | [ex:nucleon-hecke-element-examples](#ex:nucleon-hecke-element-examples) | Proton and neutron Hecke elements | Ch 20 | — |
 | [ex:quantum-characteristic-classes-su2](#ex:quantum-characteristic-classes-su2) | Quantum characteristic classes for $\mathrm{SU}(2)$ | Ch 6 | — |
@@ -2475,7 +2475,7 @@
 | [ex:electron-knot-concrete](#ex:electron-knot-concrete) | The electron as the Hopf link on $\Sigma_4$ | Ch 33 | — |
 | [ex:frobenius-pairing-su2](#ex:frobenius-pairing-su2) | The Frobenius pairing on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 2 | — |
 | [ex:frobenius-relation-su2](#ex:frobenius-relation-su2) | The Frobenius relation in $\mathrm{SU}(2)$ | Ch 2 | — |
-| [ex:fundamental-object-su2](#ex:fundamental-object-su2) | The fundamental object of $\mathrm{SU}(2)$ | Ch 2 | — |
+| [ex:fundamental-object-su2](#ex:fundamental-object-su2) | The fundamental object of $\mathrm{SU}(2)$ | Ch 2 | [`QOU.BraidKnot.FundamentalObjectSU2.fundamental_object_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.FundamentalObjectSU2/QOU.BraidKnot.FundamentalObjectSU2.fundamental_object_every_item) |
 | [ex:hadron-proton](#ex:hadron-proton) | The proton as a Borromean hadron | Ch 20 | — |
 | [ex:rigid-dualizing-brings](#ex:rigid-dualizing-brings) | The rigid dualizing complex of $\mathcal{O}_q(\mathrm{SU}(2))$ in small cases | Ch 4 | — |
 | [ex:torus-ns-regular](#ex:torus-ns-regular) | The torus quantum universe: $\chi(A) = 0$ and NS regularity | Ch 13 | — |

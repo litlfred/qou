@@ -17942,6 +17942,12 @@ import BraidKnotOctonion.SlNFramingEveryItem
 import BraidKnotOctonion.TransferCommutesEveryItem
 import BraidKnotOctonion.VacuumRingModule
 import BraidKnotOctonion.TorusEvaluationRanks
+import BraidKnotOctonion.FiniteSurrealValuation
+import BraidKnotOctonion.FundamentalObjectSU2
+import MathlibExt.ChernCharacterDimension
+import BraidKnotOctonion.PositiveDaggerSU2
+import BraidKnotOctonion.ShapeFieldDegrees
+import MathlibExt.IrreducibleDiscriminant
 import MathlibExt.HochschildCategoryZero
 import CompactQuantumMetrics.HochschildLowDegrees
 import BraidKnotOctonion.BorromeanNormaliser

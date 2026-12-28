@@ -2,6 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:valuation-ring-finite-surreals",
+  lean: { ref: "qou:QOU.BraidKnot.FiniteSurrealValuation.finite_surreals_every_item" },
   title:
     "Standard-part as valuation-ring projection $\\mathcal{O} \\twoheadrightarrow \\mathcal{O}/\\mathfrak{m} \\cong \\mathbb{R}$",
   tags: [
@@ -15,8 +16,10 @@ export default remark({
   uses: [
     "def:standard-part-functor",
   ],
+  foreshadows: ["sec:surreal-appendix-conclusion"],
   cites: ["conway1976", "robinson1966", "ehrlich2012"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-elxg. Lean: BraidKnotOctonion/FiniteSurrealValuation.lean, for every ordered field that contains the reals and an infinite element. Corrected: the valuation ring of the finite surreals is a proper class, not a set." },
     {
       kind: "note",
       date: "2026-11-21",

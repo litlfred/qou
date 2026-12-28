@@ -10,6 +10,7 @@ export default definition({
   cites: ["weibel1994"],
   tags: ["hochschild-homology", "homological-algebra", "trace", "cocenter"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-elxg. The Hochschild complex computes Tor over the enveloping algebra when A is flat over R, and Ext when A is projective over R; the page now states both conditions (second reading of issue 21426)." },
     {
       kind: "status",
       date: "2026-09-15",

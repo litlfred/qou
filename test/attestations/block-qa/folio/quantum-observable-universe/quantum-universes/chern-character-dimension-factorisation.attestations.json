@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/chern-character-dimension-factorisation",
+    "path": "folio/quantum-observable-universe/quantum-universes/chern-character-dimension-factorisation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1914d8df48b5",
+          "ts": "0d89218cc599",
+          "lean": "ebf5d5af3a7f",
+          "lean_statement": "b21194b8c048"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d2a3930c964d5f7fc78991eb26158b41dc5456f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}
