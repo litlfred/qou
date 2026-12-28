@@ -127,7 +127,6 @@ theorem PowerLaw.prod [SSet.SplitChains k] (hG : PowerLaw k G) (hH : PowerLaw k 
   congr 1
   generalize y pq = z
   induction z with
-  | zero => rw [map_zero, smul_zero]
   | add a b ha hb => rw [map_add, ha, hb, smul_add]
   | tmul a b =>
     rw [TensorProduct.map_tmul]
@@ -201,8 +200,8 @@ theorem homologyMap_pow [Algebra ℚ k] [SSet.SplitChains k] (t q : ℕ)
   have hS : Directed (· ≤ ·) S := fun a b => ⟨⟨a.1 ⊔ b.1, a.2.sup b.2⟩, le_sup_left, le_sup_right⟩
   have hG : ⨆ i, S i = ⊤ := eq_top_iff.2 fun g _ => by
     refine Subgroup.mem_iSup_of_mem (S := S) ⟨Subgroup.zpowers g, ?_⟩ (Subgroup.mem_zpowers g)
-    exact ⟨{g}, by rw [Finset.coe_singleton, Subgroup.zpowers_eq_closure]⟩
-  have : Nonempty {S : Subgroup G // S.FG} := ⟨⟨⊥, ⟨∅, by simp⟩⟩⟩
+    exact (Subgroup.fg_iff _).2 ⟨{g}, (Subgroup.zpowers_eq_closure g).symm, Set.finite_singleton g⟩
+  have : Nonempty {S : Subgroup G // S.FG} := ⟨⟨⊥, Subgroup.FG.bot⟩⟩
   obtain ⟨i, y, rfl⟩ := exists_corestrict_eq hS hG (Rep.trivial k G k) q x
   have : Group.FG (S i) := (Group.fg_iff_subgroup_fg _).2 i.2
   exact (powerLaw_fg (k := k) (G := S i)).map (S i).subtype t q y

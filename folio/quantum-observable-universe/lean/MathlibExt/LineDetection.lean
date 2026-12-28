@@ -125,7 +125,7 @@ variable [DecidableEq (GL R E)]
 
 /-- The homology of the stabiliser is the homology with coefficients in the ordered configurations. -/
 def orderedEquiv (hN : n ≤ N) : groupHomology (Rep.trivial k (MulAction.stabilizer (GL R E) (frame θ)) k) q ≃ₗ[k]
-    groupHomology (Rep.ofMulAction k (GL R E) ((lines R E N).S n)) q :=
+    groupHomology (Rep.ofMulActionFinsupp k (GL R E) ((lines R E N).S n)) q :=
   LinearEquiv.ofBijective (fixedMap (MulAction.stabilizer (GL R E) (frame θ)) _ q
       (fixedSingle k hθ _ fun _ hg => hg))
     (fixedMap_bijective _ (x₀ := (⟨frame θ, hθ⟩ : (lines R E N).S n)) (fun y => by
@@ -147,10 +147,10 @@ def permHom (σ : Equiv.Perm (Fin n)) : (Fin n → Rˣ) × GL R E' →* (Fin n �
 
 theorem detect_leviClass (hN : n ≤ N) (z) : detect θ k hθ q hN (leviClass θ k hθ q z) =
     ∑ σ : Equiv.Perm (Fin n), Equiv.Perm.sign σ • homologyMap k (permHom R E' σ) q z := by
-  let C := Rep.ofMulAction k (GL R E) ((lines R E N).S n)
+  let C := Rep.ofMulActionFinsupp k (GL R E) ((lines R E N).S n)
   let v (σ : Equiv.Perm (Fin n)) : C := Finsupp.single ⟨frame θ ∘ σ, (lines R E N).perm_mem σ hθ⟩ 1
   have hv (σ) (s) : C.ρ (levi θ s) (v σ) = v σ := by
-    refine (Representation.ofMulAction_single _ _ _).trans (congrArg (Finsupp.single · (1 : k)) (Subtype.ext ?_))
+    refine (Representation.ofMulActionFinsupp_single _ _ _).trans (congrArg (Finsupp.single · (1 : k)) (Subtype.ext ?_))
     exact funext fun i => congrFun (levi_smul_frame θ s) (σ i)
   let w : C := ∑ σ, ((Equiv.Perm.sign σ : ℤ) : k) • v σ
   have hw (s) : C.ρ (levi θ s) w = w := by
@@ -172,11 +172,11 @@ theorem detect_leviClass (hN : n ≤ N) (z) : detect θ k hθ q hN (leviClass θ
         (levi θ).comp (permHom R E' σ) := MonoidHom.ext fun l => paraE_inr θ _
     rw [r₁, vecClass_comp, vecClass_comp, vecClass_comp]
     have h₁ (s) : C.ρ (((levi θ).comp (permHom R E' σ)) s) v₀ = v₀ :=
-      (Representation.ofMulAction_single _ _ _).trans (congrArg (Finsupp.single · (1 : k))
+      (Representation.ofMulActionFinsupp_single _ _ _).trans (congrArg (Finsupp.single · (1 : k))
         (Subtype.ext (levi_smul_frame θ _)))
     rw [vecClass_congr k q hf (v' := v₀) rfl]
     let g : GL R E := permGL θ σ.symm
-    have hg : C.ρ g v₀ = v σ := (Representation.ofMulAction_single _ _ _).trans
+    have hg : C.ρ g v₀ = v σ := (Representation.ofMulActionFinsupp_single _ _ _).trans
       (congrArg (Finsupp.single · (1 : k)) (Subtype.ext ((permGL_smul_frame θ σ.symm).trans rfl)))
     have hc : (MulAut.conj g).toMonoidHom.comp ((levi θ).comp (permHom R E' σ)) = levi θ :=
       MonoidHom.ext fun l => by

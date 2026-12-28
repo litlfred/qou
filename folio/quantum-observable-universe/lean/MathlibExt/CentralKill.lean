@@ -264,7 +264,7 @@ def orbits (hπ : Function.Surjective π) : OrbitData G (Pt π n) {l : List (Via
     rw [hg, mul_inv_cancel_left]
 
 /-- The chains as a permutation module. -/
-def ofPt : Rep.ofMulAction k G (Pt π n) ⟶ chainRep k (hG π) (n + 1) where
+def ofPt : Rep.ofMulActionFinsupp k G (Pt π n) ⟶ chainRep k (hG π) (n + 1) where
   hom := ModuleCat.ofHom (LinearMap.codRestrict _
     (lmapDomain k k fun x : Pt π n => x.1 :: x.2.1) fun z => by
       induction z using Finsupp.induction_linear with

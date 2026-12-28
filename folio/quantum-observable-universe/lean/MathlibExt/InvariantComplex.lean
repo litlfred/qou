@@ -142,16 +142,16 @@ variable (k : Type u) [CommRing k]
 noncomputable section
 
 /-- The permutation representation on simplices of length `l`. -/
-abbrev C (l : ℕ) : Rep k G := Rep.ofMulAction k G (Simp F.r F.Y l)
+abbrev C (l : ℕ) : Rep k G := Rep.ofMulActionFinsupp k G (Simp F.r F.Y l)
 
 theorem toLists_ρ {l : ℕ} (g : G) (y : Simp F.r F.Y l →₀ k) :
-    toLists F.r F.Y k l (Representation.ofMulAction k G (Simp F.r F.Y l) g y) =
+    toLists F.r F.Y k l (Representation.ofMulActionFinsupp k G (Simp F.r F.Y l) g y) =
       (toLists F.r F.Y k l y).mapDomain (List.map (g • ·)) := by
   induction y using Finsupp.induction_linear with
   | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb, Finsupp.mapDomain_add]
   | single σ c =>
-    rw [Representation.ofMulAction_single, toLists_single, toLists_single,
+    rw [Representation.ofMulActionFinsupp_single, toLists_single, toLists_single,
       Finsupp.mapDomain_single, coe_smul]
 
 /-- The boundary map as a map of representations. -/
@@ -159,8 +159,8 @@ def d (l : ℕ) : F.C k (l + 1) ⟶ F.C k l where
   hom := ModuleCat.ofHom (bd F.r F.Y k l)
   comm g := ModuleCat.hom_ext <| LinearMap.ext fun y => by
     refine toLists_injective l ?_
-    change toLists F.r F.Y k l (bd F.r F.Y k l (Representation.ofMulAction k _ _ g y)) =
-      toLists F.r F.Y k l (Representation.ofMulAction k _ _ g (bd F.r F.Y k l y))
+    change toLists F.r F.Y k l (bd F.r F.Y k l (Representation.ofMulActionFinsupp k _ _ g y)) =
+      toLists F.r F.Y k l (Representation.ofMulActionFinsupp k _ _ g (bd F.r F.Y k l y))
     rw [toLists_bd, toLists_ρ, toLists_ρ, toLists_bd, bdry_mapDomain]
 
 theorem d_apply (l : ℕ) (y : Simp F.r F.Y (l + 1) →₀ k) :

@@ -62,27 +62,27 @@ variable (k : Type u) [CommRing k] [DecidableEq M]
 noncomputable section
 
 /-- The inclusion of `k[orbit]` in `k[X]`. -/
-def incl (m : M) : Rep.ofMulAction k G (D.Fiber m) ⟶ Rep.ofMulAction k G X where
+def incl (m : M) : Rep.ofMulActionFinsupp k G (D.Fiber m) ⟶ Rep.ofMulActionFinsupp k G X where
   hom := ModuleCat.ofHom (lmapDomain k k Subtype.val)
   comm g := by
     ext1
     refine Finsupp.lhom_ext fun y c => ?_
-    change lmapDomain k k Subtype.val (Representation.ofMulAction k G _ g (single y c)) =
-      Representation.ofMulAction k G X g (lmapDomain k k Subtype.val (single y c))
-    rw [Representation.ofMulAction_single, lmapDomain_apply, lmapDomain_apply, mapDomain_single,
-      mapDomain_single, Representation.ofMulAction_single]
+    change lmapDomain k k Subtype.val (Representation.ofMulActionFinsupp k G _ g (single y c)) =
+      Representation.ofMulActionFinsupp k G X g (lmapDomain k k Subtype.val (single y c))
+    rw [Representation.ofMulActionFinsupp_single, lmapDomain_apply, lmapDomain_apply, mapDomain_single,
+      mapDomain_single, Representation.ofMulActionFinsupp_single]
     rfl
 
 /-- The restriction of `k[X]` to `k[orbit]`. -/
-def restr (m : M) : Rep.ofMulAction k G X ⟶ Rep.ofMulAction k G (D.Fiber m) where
+def restr (m : M) : Rep.ofMulActionFinsupp k G X ⟶ Rep.ofMulActionFinsupp k G (D.Fiber m) where
   hom := ModuleCat.ofHom (lcomapDomain Subtype.val Subtype.val_injective)
   comm g := by
     ext1
     refine LinearMap.ext fun v => ?_
     ext w
-    change (Representation.ofMulAction k G X g v) w.1 =
-      (Representation.ofMulAction k G _ g (comapDomain Subtype.val v _)) w
-    rw [Representation.ofMulAction_apply, Representation.ofMulAction_apply]
+    change (Representation.ofMulActionFinsupp k G X g v) w.1 =
+      (Representation.ofMulActionFinsupp k G _ g (comapDomain Subtype.val v _)) w
+    rw [Representation.ofMulActionFinsupp_apply, Representation.ofMulActionFinsupp_apply]
     rfl
 
 omit [DecidableEq M] in
@@ -104,7 +104,7 @@ theorem incl_restr (m : M) : D.incl k m ≫ D.restr k m = 𝟙 _ := by
   rw [restr_apply, incl_apply, dif_pos w.2]
 
 /-- The projection of `k[X]` onto the orbits in a finite set `F`. -/
-def proj (F : Finset M) : Rep.ofMulAction k G X ⟶ Rep.ofMulAction k G X where
+def proj (F : Finset M) : Rep.ofMulActionFinsupp k G X ⟶ Rep.ofMulActionFinsupp k G X where
   hom := ModuleCat.ofHom
     { toFun := fun v => v.filter (fun y => D.idx y ∈ F)
       map_add' := fun _ _ => filter_add
@@ -113,10 +113,10 @@ def proj (F : Finset M) : Rep.ofMulAction k G X ⟶ Rep.ofMulAction k G X where
     ext1
     refine LinearMap.ext fun v => ?_
     ext y
-    change ((Representation.ofMulAction k G X g v).filter (fun y => D.idx y ∈ F)) y =
-      Representation.ofMulAction k G X g (v.filter (fun y => D.idx y ∈ F)) y
-    rw [Representation.ofMulAction_apply, filter_apply, filter_apply,
-      Representation.ofMulAction_apply, D.idx_smul]
+    change ((Representation.ofMulActionFinsupp k G X g v).filter (fun y => D.idx y ∈ F)) y =
+      Representation.ofMulActionFinsupp k G X g (v.filter (fun y => D.idx y ∈ F)) y
+    rw [Representation.ofMulActionFinsupp_apply, filter_apply, filter_apply,
+      Representation.ofMulActionFinsupp_apply, D.idx_smul]
 
 theorem proj_apply (F : Finset M) (v : X →₀ k) :
     (D.proj k F).hom v = v.filter (fun y => D.idx y ∈ F) := rfl
@@ -159,7 +159,7 @@ theorem hmap_eq_self_of_cycle {C : Rep k G} (φ : C ⟶ C) {n : ℕ} (z : cycles
   exact Finsupp.ext fun a => h a
 
 /-- Every class is carried by finitely many orbits. -/
-theorem exists_finset_hmap_proj {n : ℕ} (y : groupHomology (Rep.ofMulAction k G X) n) :
+theorem exists_finset_hmap_proj {n : ℕ} (y : groupHomology (Rep.ofMulActionFinsupp k G X) n) :
     ∃ F : Finset M, hmap (D.proj k F) n y = y := by
   induction y using groupHomology_induction_on with
   | h z =>
@@ -191,23 +191,23 @@ theorem hmap_add {C E : Rep k G} (φ ψ : C ⟶ E) (n : ℕ) (y : groupHomology 
 variable (B : Subgroup G) (hB : ∀ m, B ≤ MulAction.stabilizer G (D.rep m))
 
 /-- The chosen point of an orbit, as a vector of `k[X]` fixed by `B`. -/
-def vec (m : M) : fixedBy B (Rep.ofMulAction k G X) :=
+def vec (m : M) : fixedBy B (Rep.ofMulActionFinsupp k G X) :=
   ⟨single (D.rep m) 1, fun b hb => by
-    change Representation.ofMulAction k G X b (single (D.rep m) 1) = _
-    rw [Representation.ofMulAction_single, hB m hb]⟩
+    change Representation.ofMulActionFinsupp k G X b (single (D.rep m) 1) = _
+    rw [Representation.ofMulActionFinsupp_single, hB m hb]⟩
 
 /-- The chosen point of an orbit, as a vector of `k[orbit]` fixed by `B`. -/
-def vecFiber (m : M) : fixedBy B (Rep.ofMulAction k G (D.Fiber m)) :=
+def vecFiber (m : M) : fixedBy B (Rep.ofMulActionFinsupp k G (D.Fiber m)) :=
   ⟨single (D.repFiber m) 1, fun b hb => by
-    change Representation.ofMulAction k G _ b (single (D.repFiber m) 1) = _
-    rw [Representation.ofMulAction_single]
+    change Representation.ofMulActionFinsupp k G _ b (single (D.repFiber m) 1) = _
+    rw [Representation.ofMulActionFinsupp_single]
     congr 1
     exact Subtype.ext (hB m hb)⟩
 
 /-- The map `M →₀ H_n(B) → H_n(G; k[X])`. -/
 def permMap (n : ℕ) :
-    (M →₀ groupHomology (Rep.trivial k B k) n) →ₗ[k] groupHomology (Rep.ofMulAction k G X) n :=
-  Finsupp.lsum k fun m => fixedMap B (Rep.ofMulAction k G X) n (D.vec k B hB m)
+    (M →₀ groupHomology (Rep.trivial k B k) n) →ₗ[k] groupHomology (Rep.ofMulActionFinsupp k G X) n :=
+  Finsupp.lsum k fun m => fixedMap B (Rep.ofMulActionFinsupp k G X) n (D.vec k B hB m)
 
 omit [DecidableEq M] in
 theorem permMap_single (n : ℕ) (m : M) (z : groupHomology (Rep.trivial k B k) n) :
@@ -215,7 +215,7 @@ theorem permMap_single (n : ℕ) (m : M) (z : groupHomology (Rep.trivial k B k) 
   simp [permMap]
 
 theorem fixedImage_restr (m m' : M) :
-    (fixedImage k (D.restr k m) (D.vec k B hB m') : Rep.ofMulAction k G (D.Fiber m)) =
+    (fixedImage k (D.restr k m) (D.vec k B hB m') : Rep.ofMulActionFinsupp k G (D.Fiber m)) =
       if m' = m then single (D.repFiber m) 1 else 0 := by
   ext w
   change (single (D.rep m') (1 : k)) w.1 = _
@@ -268,14 +268,14 @@ theorem fixedMap_vecFiber_bijective (n : ℕ) (m : M)
       change g • D.rep m = D.rep m
       exact congrArg Subtype.val hg)
     ⟨single (D.repFiber m) 1, fun s hs => by
-      change Representation.ofMulAction k G _ s (single (D.repFiber m) 1) = _
-      rw [Representation.ofMulAction_single]
+      change Representation.ofMulActionFinsupp k G _ s (single (D.repFiber m) 1) = _
+      rw [Representation.ofMulActionFinsupp_single]
       congr 1
       exact Subtype.ext hs⟩ rfl n
   have e : fixedMap B _ n (D.vecFiber k B hB m) = (fixedMap (MulAction.stabilizer G (D.rep m)) _ n
       ⟨single (D.repFiber m) 1, fun s hs => by
-        change Representation.ofMulAction k G _ s (single (D.repFiber m) 1) = _
-        rw [Representation.ofMulAction_single]
+        change Representation.ofMulActionFinsupp k G _ s (single (D.repFiber m) 1) = _
+        rw [Representation.ofMulActionFinsupp_single]
         congr 1
         exact Subtype.ext hs⟩) ∘ₗ homologyMap k (Subgroup.inclusion (hB m)) n := by
     refine LinearMap.ext fun z => ?_

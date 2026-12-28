@@ -152,40 +152,36 @@ theorem sh_smul (q : G →* Multiplicative ℤ) (g : G) (x : Line q) :
 
 variable (k) in
 /-- `k[ℤ]` as a representation of `G`. -/
-noncomputable abbrev rep (q : G →* Multiplicative ℤ) : Rep k G := Rep.ofMulAction k G (Line q)
+noncomputable abbrev rep (q : G →* Multiplicative ℤ) : Rep k G := Rep.ofMulActionFinsupp k G (Line q)
 
 variable (k) in
 /-- `t - 1`, as a morphism of representations. -/
-noncomputable def subMap (q : G →* Multiplicative ℤ) : rep k q ⟶ rep k q where
-  hom := ModuleCat.ofHom (shiftSub k)
-  comm g := by
-    apply ModuleCat.hom_ext
+noncomputable def subMap (q : G →* Multiplicative ℤ) : rep k q ⟶ rep k q :=
+  Rep.ofHom ⟨shiftSub k, fun g => by
     refine Finsupp.lhom_ext fun x c => ?_
-    change shiftSub k (Representation.ofMulAction k G (Line q) g (single x c)) =
-      Representation.ofMulAction k G (Line q) g (shiftSub k (single x c))
-    rw [Representation.ofMulAction_single]
+    change shiftSub k (Representation.ofMulActionFinsupp k G (Line q) g (single x c)) =
+      Representation.ofMulActionFinsupp k G (Line q) g (shiftSub k (single x c))
+    rw [Representation.ofMulActionFinsupp_single]
     erw [shiftSub_single, shiftSub_single]
     rw [map_sub]
-    erw [Representation.ofMulAction_single, Representation.ofMulAction_single]
-    rw [sh_smul]
+    erw [Representation.ofMulActionFinsupp_single, Representation.ofMulActionFinsupp_single]
+    rw [sh_smul]⟩
 
 variable (k) in
 /-- The augmentation, as a morphism of representations. -/
-noncomputable def augMap (q : G →* Multiplicative ℤ) : rep k q ⟶ Rep.trivial k G k where
-  hom := ModuleCat.ofHom (aug k)
-  comm g := by
-    apply ModuleCat.hom_ext
+noncomputable def augMap (q : G →* Multiplicative ℤ) : rep k q ⟶ Rep.trivial k G k :=
+  Rep.ofHom ⟨aug k, fun g => by
     refine Finsupp.lhom_ext fun x c => ?_
-    change aug k (Representation.ofMulAction k G (Line q) g (single x c)) = aug k (single x c)
-    rw [Representation.ofMulAction_single]
-    erw [aug_single, aug_single]
+    change aug k (Representation.ofMulActionFinsupp k G (Line q) g (single x c)) = aug k (single x c)
+    rw [Representation.ofMulActionFinsupp_single]
+    erw [aug_single, aug_single]⟩
 
 variable (k) in
 /-- The short complex `k[ℤ] → k[ℤ] → k`. -/
 noncomputable def shortComplex (q : G →* Multiplicative ℤ) : ShortComplex (Rep k G) :=
   ShortComplex.mk (subMap k q) (augMap k q) (by
     ext1
-    exact ModuleCat.hom_ext (LinearMap.ext fun x => aug_shiftSub x))
+    exact Representation.IntertwiningMap.ext (LinearMap.ext fun x => aug_shiftSub x))
 
 theorem shortExact (q : G →* Multiplicative ℤ) : (shortComplex k q).ShortExact where
   exact := (forget₂ _ (ModuleCat k)).reflects_exact_of_faithful _ <|
@@ -199,9 +195,8 @@ variable {G' : Type u} [Group G'] (f : G →* G') (q' : G' →* Multiplicative �
 
 variable (k) in
 /-- The identity of `k[ℤ]`, from `G` acting through `q' ∘ f` to `G'` acting through `q'`. -/
-noncomputable def lineHom : rep k (q'.comp f) ⟶ (Rep.res f (rep k q')) where
-  hom := ModuleCat.ofHom LinearMap.id
-  comm _ := rfl
+noncomputable def lineHom : rep k (q'.comp f) ⟶ (Rep.res f (rep k q')) :=
+  Rep.ofHom ⟨LinearMap.id, fun _ => rfl⟩
 
 variable (k) in
 /-- The morphism of short complexes of chain complexes induced by `f`. -/

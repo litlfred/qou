@@ -268,8 +268,8 @@ def ι0 : Rep.trivial k G k ⟶ F.C k 0 where
   hom := ModuleCat.ofHom (LinearMap.toSpanSingleton k _ (single S.nilF 1))
   comm g := ModuleCat.hom_ext <| LinearMap.ext fun c => by
     change c • single S.nilF (1 : k) =
-      Representation.ofMulAction k G (Simp F.r F.Y 0) g (c • single S.nilF 1)
-    rw [map_smul, Representation.ofMulAction_single, S.eq_nilF (g • S.nilF)]
+      Representation.ofMulActionFinsupp k G (Simp F.r F.Y 0) g (c • single S.nilF 1)
+    rw [map_smul, Representation.ofMulActionFinsupp_single, S.eq_nilF (g • S.nilF)]
 
 omit [DecidableEq W] [DecidableEq G] in
 theorem ι0_bijective : Function.Bijective (S.ι0 k).hom := by
