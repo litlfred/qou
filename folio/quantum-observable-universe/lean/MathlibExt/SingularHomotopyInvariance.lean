@@ -1,6 +1,7 @@
 import Mathlib.AlgebraicTopology.SingularHomology.Basic
 import Mathlib.Topology.Homotopy.Basic
 import MathlibExt.SimplicialHomotopyChain
+import MathlibExt.TopologicalSimplex
 
 /-!
 # Singular homology is homotopy invariant
@@ -54,7 +55,7 @@ theorem delta_apply {n : ℕ} (i : Fin (n + 2)) (k : Fin (n + 1)) :
     ((δ i).toOrderHom k : ℕ) = if (k : ℕ) < i then (k : ℕ) else (k : ℕ) + 1 := by
   show ((i.succAbove k : Fin (n + 2)) : ℕ) = _
   split_ifs with h
-  · rw [Fin.succAbove_of_castSucc_lt _ _ (by simpa [Fin.lt_iff_val_lt_val] using h)]; rfl
+  · rw [Fin.succAbove_of_castSucc_lt _ _ (by simpa [Fin.lt_def] using h)]; rfl
   · rw [Fin.succAbove_of_le_castSucc _ _ (by simpa [Fin.le_iff_val_le_val] using h)]; rfl
 
 theorem const_apply (m : ℕ) (e : Fin 2) (k : Fin (m + 1)) :
@@ -79,51 +80,48 @@ theorem delta_theta_succ (n : ℕ) (j : Fin n) :
     δ j.succ.castSucc ≫ theta n j.succ = δ j.succ.castSucc ≫ theta n j.castSucc := by
   refine hom_one_ext _ _ fun k => ?_
   simp only [comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply, theta_apply, delta_apply,
-    Fin.coe_castSucc, Fin.val_succ]
+    Fin.val_castSucc, Fin.val_succ]
   split_ifs <;> first | rfl | omega
 
 theorem delta_theta_lt (n : ℕ) (i : Fin (n + 2)) (j : Fin (n + 1)) (hij : (i : ℕ) ≤ j) :
     δ i.castSucc ≫ theta (n + 1) j.succ = theta n j := by
   refine hom_one_ext _ _ fun k => ?_
   simp only [comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply, theta_apply, delta_apply,
-    Fin.coe_castSucc, Fin.val_succ]
+    Fin.val_castSucc, Fin.val_succ]
   split_ifs <;> first | rfl | omega
 
 theorem delta_theta_gt (n : ℕ) (i : Fin (n + 2)) (j : Fin (n + 1)) (hij : (j : ℕ) < i) :
     δ i.succ ≫ theta (n + 1) j.castSucc = theta n j := by
   refine hom_one_ext _ _ fun k => ?_
   simp only [comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply, theta_apply, delta_apply,
-    Fin.coe_castSucc, Fin.val_succ]
+    Fin.val_castSucc, Fin.val_succ]
   split_ifs <;> first | rfl | omega
 
 theorem toTopMap_comp {a b c : SimplexCategory} (f : a ⟶ b) (g : b ⟶ c) (x : a.toTopObj) :
-    toTopMap (f ≫ g) x = toTopMap g (toTopMap f x) := by
-  simpa using ConcreteCategory.congr_hom (toTop₀.map_comp f g) x
+    toTopMap (f ≫ g) x = toTopMap g (toTopMap f x) :=
+  SimplexCategory.toTopMap_comp f g x
 
-theorem toTopMap_id (a : SimplexCategory) (x : a.toTopObj) : toTopMap (𝟙 a) x = x := by
-  simpa using ConcreteCategory.congr_hom (toTop₀.map_id a) x
+theorem toTopMap_id (a : SimplexCategory) (x : a.toTopObj) : toTopMap (𝟙 a) x = x :=
+  SimplexCategory.toTopMap_id a x
 
 /-- The time coordinate `t ↦ t_0` of `Δ¹ ≅ I`, applied to the vertex `1`, is `0`. -/
 theorem time_const_one (m : ℕ) (x : ⦋m⦌.toTopObj) :
     toTopObjOneHomeo (toTopMap (const ⦋m⦌ ⦋1⦌ 1) x) = 0 := by
   apply Subtype.ext
-  simp only [toTopObjOneHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, coe_toTopMap,
-    Set.Icc.coe_zero, NNReal.coe_eq_zero]
-  rw [Finset.sum_eq_zero]
+  rw [coe_toTopObjOneHomeo, coe_toTopMap, Set.Icc.coe_zero, NNReal.coe_eq_zero,
+    Finset.sum_eq_zero]
   intro k hk
-  have h1 : (ConcreteCategory.hom (const ⦋m⦌ ⦋1⦌ 1)) k = 1 := rfl
-  simp only [Finset.mem_filter, h1] at hk
-  exact absurd hk.2 (by decide)
+  have h1 : (1 : Fin 2) = 0 := (Finset.mem_filter.1 hk).2
+  exact absurd h1 (by decide)
 
 /-- The time coordinate of the vertex `0` is `1`. -/
 theorem time_const_zero (m : ℕ) (x : ⦋m⦌.toTopObj) :
     toTopObjOneHomeo (toTopMap (const ⦋m⦌ ⦋1⦌ 0) x) = 1 := by
   apply Subtype.ext
-  simp only [toTopObjOneHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, coe_toTopMap,
-    Set.Icc.coe_one]
-  have h0 : ∀ k, (ConcreteCategory.hom (const ⦋m⦌ ⦋1⦌ 0)) k = 0 := fun _ => rfl
-  simp only [h0, Finset.filter_true]
-  exact congrArg NNReal.toReal x.2
+  rw [coe_toTopObjOneHomeo, coe_toTopMap, Set.Icc.coe_one]
+  refine (congrArg NNReal.toReal (Finset.sum_congr ?_ fun _ _ => rfl)).trans
+    (congrArg NNReal.toReal x.2)
+  exact Finset.filter_true_of_mem fun _ _ => rfl
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -192,7 +190,7 @@ theorem prism_face_gt (n : ℕ) (i : Fin (n + 2)) (j : Fin (n + 1)) (hij : (j : 
       prism F.toContinuousMap n j (σ'.comp (tm (δ i))) := by
   ext t
   have h1 : δ i.succ ≫ SimplexCategory.σ j.castSucc = SimplexCategory.σ j ≫ δ i :=
-    δ_comp_σ_of_gt (Fin.lt_iff_val_lt_val.2 hij)
+    δ_comp_σ_of_gt (Fin.lt_def.2 hij)
   change prism F.toContinuousMap (n + 1) j.castSucc σ' (toTopMap _ t) = _
   rw [prism_comp, h1, delta_theta_gt n i j hij]
   simp [prism, tm, toTopMap_comp]
@@ -205,27 +203,34 @@ open TopCat
 
 theorem toSSetObjEquiv_map (Z : TopCat) {a b : SimplexCategory} (d : a ⟶ b)
     (s : (toSSet.obj Z).obj (op b)) :
-    toSSetObjEquiv Z (op a) ((toSSet.obj Z).map d.op s) = (toSSetObjEquiv Z (op b) s).comp (tm d) :=
-  rfl
+    toSSetCoordEquiv Z (op a) ((toSSet.obj Z).map d.op s) = (toSSetCoordEquiv Z (op b) s).comp (tm d) :=
+  ContinuousMap.ext fun p => toSSetCoordEquiv_map d.op s p
 
 theorem toSSetObjEquiv_map_app {Z W : TopCat} (φ : Z ⟶ W) (a : SimplexCategoryᵒᵖ)
     (s : (toSSet.obj Z).obj a) :
-    toSSetObjEquiv W a ((toSSet.map φ).app a s) = φ.hom.comp (toSSetObjEquiv Z a s) :=
+    toSSetCoordEquiv W a ((toSSet.map φ).app a s) = φ.hom.comp (toSSetCoordEquiv Z a s) :=
   rfl
 
 variable {Z W : TopCat.{u}} {f₀ f₁ : Z ⟶ W}
 
-/-- The prism maps on singular simplices, read through `toSSetObjEquiv`. -/
+/-- The prism maps on singular simplices, read through `toSSetCoordEquiv`. -/
 def prismSSet (F : ContinuousMap.Homotopy f₀.hom f₁.hom) (n : ℕ) (j : Fin (n + 1)) :
     (toSSet.obj Z) _⦋n⦌ ⟶ (toSSet.obj W) _⦋n + 1⦌ :=
-  fun s => (toSSetObjEquiv W _).symm (prism F.toContinuousMap n j (toSSetObjEquiv Z _ s))
+  TypeCat.ofHom fun s => (toSSetCoordEquiv W _).symm (prism F.toContinuousMap n j (toSSetCoordEquiv Z _ s))
 
 theorem equiv_prismSSet_delta (F : ContinuousMap.Homotopy f₀.hom f₁.hom) (n m : ℕ) (j : Fin (n + 1))
     (d : ⦋m⦌ ⟶ ⦋n + 1⦌) (s : (toSSet.obj Z) _⦋n⦌) :
-    toSSetObjEquiv W (op ⦋m⦌) ((toSSet.obj W).map d.op (prismSSet F n j s)) =
-      (prism F.toContinuousMap n j (toSSetObjEquiv Z _ s)).comp (tm d) := by
+    toSSetCoordEquiv W (op ⦋m⦌) ((toSSet.obj W).map d.op (prismSSet F n j s)) =
+      (prism F.toContinuousMap n j (toSSetCoordEquiv Z _ s)).comp (tm d) := by
   rw [toSSetObjEquiv_map]
   simp [prismSSet]
+
+theorem equiv_prismSSet_map (F : ContinuousMap.Homotopy f₀.hom f₁.hom) (n : ℕ) {m : ℕ}
+    (j : Fin (n + 1)) (d : ⦋n⦌ ⟶ ⦋m⦌) (s : (toSSet.obj Z) _⦋m⦌) :
+    toSSetCoordEquiv W _ (prismSSet F n j ((toSSet.obj Z).map d.op s)) =
+      prism F.toContinuousMap n j ((toSSetCoordEquiv Z _ s).comp (tm d)) := by
+  rw [← toSSetObjEquiv_map]
+  exact (toSSetCoordEquiv W _).apply_symm_apply _
 
 /-- A homotopy `F` from `f₀` to `f₁` gives a simplicial homotopy between the induced maps of
 singular simplicial sets. -/
@@ -233,30 +238,30 @@ def simplicialHomotopy (F : ContinuousMap.Homotopy f₀.hom f₁.hom) :
     SimplicialHomotopyChain.SimplicialHomotopy (toSSet.map f₀) (toSSet.map f₁) where
   h := prismSSet F
   face_zero n := by
-    funext s
-    apply (toSSetObjEquiv W _).injective
+    ext s
+    apply (toSSetCoordEquiv W _).injective
     exact (equiv_prismSSet_delta F n n 0 (δ 0) s).trans (prism_face_zero F n _)
   face_last n := by
-    funext s
-    apply (toSSetObjEquiv W _).injective
+    ext s
+    apply (toSSetCoordEquiv W _).injective
     exact (equiv_prismSSet_delta F n n _ (δ _) s).trans (prism_face_last F n _)
   face_succ n j := by
-    funext s
-    apply (toSSetObjEquiv W _).injective
+    ext s
+    apply (toSSetCoordEquiv W _).injective
     exact (equiv_prismSSet_delta F n n _ (δ _) s).trans
       ((prism_face_succ F n j _).trans (equiv_prismSSet_delta F n n _ (δ _) s).symm)
   face_lt n i j hij := by
-    funext s
-    apply (toSSetObjEquiv W _).injective
+    ext s
+    apply (toSSetCoordEquiv W _).injective
     refine (equiv_prismSSet_delta F (n + 1) (n + 1) _ (δ _) s).trans
       ((prism_face_lt F n i j hij _).trans ?_)
-    rfl
+    exact (equiv_prismSSet_map F n j (δ i) s).symm
   face_gt n i j hij := by
-    funext s
-    apply (toSSetObjEquiv W _).injective
+    ext s
+    apply (toSSetCoordEquiv W _).injective
     refine (equiv_prismSSet_delta F (n + 1) (n + 1) _ (δ _) s).trans
       ((prism_face_gt F n i j hij _).trans ?_)
-    rfl
+    exact (equiv_prismSSet_map F n j (δ i) s).symm
 
 end sset
 

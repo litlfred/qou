@@ -1,5 +1,6 @@
 import MathlibExt.ConeAcyclic
 import MathlibExt.SimplicialChains
+import MathlibExt.TopologicalSimplex
 import Mathlib.AlgebraicTopology.SingularSet
 import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
@@ -36,7 +37,7 @@ noncomputable def param {m : SimplexCategoryᵒᵖ} (a : (Δ[1] : SSet.{u}).obj 
 theorem toTopMap_comp {a b c : SimplexCategory} (f : a ⟶ b) (g : b ⟶ c) (p : a.toTopObj) :
     SimplexCategory.toTopMap (f ≫ g) p =
       SimplexCategory.toTopMap g (SimplexCategory.toTopMap f p) :=
-  ConcreteCategory.congr_hom (SimplexCategory.toTop₀.map_comp f g) p
+  SimplexCategory.toTopMap_comp f g p
 
 theorem param_map {m m' : SimplexCategoryᵒᵖ} (θ : m ⟶ m') (a : (Δ[1] : SSet.{u}).obj m)
     (p : m'.unop.toTopObj) :
@@ -57,37 +58,40 @@ theorem param_const (e : Fin 2) (m : SimplexCategoryᵒᵖ) (p : m.unop.toTopObj
       fun _ _ => rfl
 
 theorem toSSetObjEquiv_map {m m' : SimplexCategoryᵒᵖ} (θ : m ⟶ m') (s : (toSSet.obj X).obj m)
-    (p : m'.unop.toTopObj) : toSSetObjEquiv X m' ((toSSet.obj X).map θ s) p =
-      toSSetObjEquiv X m s (SimplexCategory.toTopMap θ.unop p) := rfl
+    (p : m'.unop.toTopObj) : toSSetCoordEquiv X m' ((toSSet.obj X).map θ s) p =
+      toSSetCoordEquiv X m s (SimplexCategory.toTopMap θ.unop p) :=
+  toSSetCoordEquiv_map θ s p
 
 theorem toSSetObjEquiv_app (f : X ⟶ Y) {m : SimplexCategoryᵒᵖ} (s : (toSSet.obj X).obj m) :
-    toSSetObjEquiv Y m ((toSSet.map f).app m s) = f.hom.comp (toSSetObjEquiv X m s) := rfl
+    toSSetCoordEquiv Y m ((toSSet.map f).app m s) = f.hom.comp (toSSetCoordEquiv X m s) := rfl
 
 /-- A homotopy of continuous maps gives a homotopy of maps of singular simplicial sets. -/
 noncomputable def singHomotopy {f g : C(X, Y)} (F : f.Homotopy g) :
     toSSet.obj X ⊗ Δ[1] ⟶ toSSet.obj Y where
-  app m x := (toSSetObjEquiv Y m).symm
-    (F.toContinuousMap.comp ((param x.2).prodMk (toSSetObjEquiv X m x.1)))
+  app m := TypeCat.ofHom fun x => (toSSetCoordEquiv Y m).symm
+    (F.toContinuousMap.comp ((param x.2).prodMk (toSSetCoordEquiv X m x.1)))
   naturality m m' θ := by
-    funext x
-    apply (toSSetObjEquiv Y m').injective
+    ext x
+    apply (toSSetCoordEquiv Y m').injective
     refine ContinuousMap.ext fun p => ?_
-    refine (congrArg (fun h => (h : C(_, Y)) p) ((toSSetObjEquiv Y m').apply_symm_apply _)).trans ?_
+    refine (congrArg (fun h => (h : C(_, Y)) p) ((toSSetCoordEquiv Y m').apply_symm_apply _)).trans ?_
     refine Eq.trans ?_ (toSSetObjEquiv_map θ _ p).symm
     refine Eq.trans ?_ (congrArg (fun h => (h : C(_, Y)) (SimplexCategory.toTopMap θ.unop p))
-      ((toSSetObjEquiv Y m).apply_symm_apply _)).symm
-    exact congrArg (fun t => F (t, toSSetObjEquiv X m x.1 (SimplexCategory.toTopMap θ.unop p)))
-      (param_map θ x.2 p)
+      ((toSSetCoordEquiv Y m).apply_symm_apply _)).symm
+    change F (param ((Δ[1] : SSet.{u}).map θ x.2) p,
+      toSSetCoordEquiv X m' ((toSSet.obj X).map θ x.1) p) = _
+    rw [param_map, toSSetObjEquiv_map]
+    rfl
 
 theorem cylinderEnd_singHomotopy {f g : X ⟶ Y} (F : f.hom.Homotopy g.hom) :
     SSet.cylinderEnd _ 0 ≫ singHomotopy F = toSSet.map g ∧
       SSet.cylinderEnd _ 1 ≫ singHomotopy F = toSSet.map f := by
   constructor <;>
   · ext m x
-    apply (toSSetObjEquiv Y m).injective
+    apply (toSSetCoordEquiv Y m).injective
     refine ContinuousMap.ext fun p => ?_
-    refine (congrArg (fun h => (h : C(_, Y)) p) ((toSSetObjEquiv Y m).apply_symm_apply _)).trans ?_
-    refine (congrArg (fun t => F (t, toSSetObjEquiv X m x p)) (param_const _ m p)).trans ?_
+    refine (congrArg (fun h => (h : C(_, Y)) p) ((toSSetCoordEquiv Y m).apply_symm_apply _)).trans ?_
+    refine (congrArg (fun t => F (t, toSSetCoordEquiv X m x p)) (param_const _ m p)).trans ?_
     first
     | exact F.apply_one _
     | exact F.apply_zero _
