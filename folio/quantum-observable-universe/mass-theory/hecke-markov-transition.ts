@@ -22,11 +22,11 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
-    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21299." },
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition_every_item. Axioms propext, Classical.choice, Quot.sound at most. The stationary measures of K_i are `QOU.MassTheory.Backing.HeckeMarkovTransition.stationary_iff` (`QOU/MassTheory/Backing/TwoPointKernelStationary.lean`). Issue #21299." },
     {
       kind: "caveat",
       date: "2026-11-29",
-      body: "The Lean declaration SpectralIdempotentData is a structure, and the same file proves $p_+ + p_- = 1$, positivity of $p_\\pm$ and related scalar facts; the idempotent identities of (i), the stochastic operator $K_i$ and the trace computations of (iii) and (iv) are not formalised.",
+      body: "(Superseded 2026-12-28.) The Lean declaration SpectralIdempotentData is a structure, and the same file proves $p_+ + p_- = 1$, positivity of $p_\\pm$ and related scalar facts; the idempotent identities of (i), the stochastic operator $K_i$ and the trace computations of (iii) and (iv) are not formalised.",
     },
     {
       kind: "caveat",

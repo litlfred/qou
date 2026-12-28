@@ -14,9 +14,12 @@ combination $K_i = p_+ \cdot \mathrm{id} + p_- \cdot s_i$ has
 non-negative entries and rows summing to $1$, so it is row-stochastic.
 
 Since $s_i$ acts by a permutation matrix, $K_i$ is symmetric, so its
-columns also sum to $1$: $K_i$ is doubly stochastic, and its stationary
-law is the uniform measure on $S_n$, not a Mallows measure
-$\pi(\sigma) \propto Q^{\mathrm{inv}(\sigma)}$ with $Q \neq 1$. (In the
+columns also sum to $1$: $K_i$ is doubly stochastic. A measure is
+stationary for $K_i$ exactly when it is invariant under $s_i$, because
+$p_- \neq 0$. So the uniform measure on $S_n$ is stationary for every
+$K_i$, and a Mallows measure
+$\pi(\sigma) \propto Q^{\mathrm{inv}(\sigma)}$ with $Q \neq 1$ is
+stationary for none, since $s_i$ changes the number of inversions by one. (In the
 normalisation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ used here, the
 Hecke parameter of $(T - Q)(T + 1) = 0$ is $Q = q^2$, with $T = q\,\sigma_i$.) The Diaconis--Ram
 systematic-scan Metropolis chain \cite{diaconis-ram2000}, which does
