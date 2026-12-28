@@ -12,7 +12,27 @@ set_option autoImplicit false
 
 namespace MathlibExt.UpperHalfPlaneWall
 
-open UpperHalfPlane Matrix
+open UpperHalfPlane
+open scoped MatrixGroups
+
+/-- The matrix with given entries. -/
+noncomputable def ofEntries (a b c d : ℝ) (h : a * d - b * c ≠ 0) : GL (Fin 2) ℝ :=
+  Matrix.GeneralLinearGroup.mkOfDetNeZero !![a, b; c, d] (by rwa [Matrix.det_fin_two_of])
+
+/-- The entries of `ofEntries`. -/
+theorem ofEntries_apply (a b c d : ℝ) (h : a * d - b * c ≠ 0) :
+    ofEntries a b c d h 0 0 = a ∧ ofEntries a b c d h 0 1 = b ∧ ofEntries a b c d h 1 0 = c ∧
+      ofEntries a b c d h 1 1 = d := by
+  simp [ofEntries, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+
+/-- The determinant in terms of the entries. -/
+theorem det_val (g : GL (Fin 2) ℝ) : g.det.val = g 0 0 * g 1 1 - g 0 1 * g 1 0 := by
+  rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+
+/-- The entries of a product. -/
+theorem mul_apply (g h : GL (Fin 2) ℝ) (i j : Fin 2) :
+    (g * h) i j = g i 0 * h 0 j + g i 1 * h 1 j := by
+  rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
 /-- A triple of real numbers. -/
 structure Form where
@@ -29,8 +49,7 @@ noncomputable def wall (n : Form) (z : ℍ) : ℝ :=
 
 /-- The reflection in the geodesic of a triple, as a matrix of determinant `-1`. -/
 noncomputable def refl (n : Form) (hn : n.pair n = 1) : GL (Fin 2) ℝ :=
-  GeneralLinearGroup.mkOfDetNeZero !![n.v, -n.w; n.u, -n.v] (by
-    rw [det_fin_two_of]; simp only [Form.pair] at hn; intro h; linarith)
+  ofEntries n.v (-n.w) n.u (-n.v) (by simp only [Form.pair] at hn; intro h; linarith)
 
 /-- The automorphy factor does not vanish. -/
 theorem normSq_pos (g : GL (Fin 2) ℝ) (z : ℍ) :
@@ -50,10 +69,7 @@ theorem re_im_smul (g : GL (Fin 2) ℝ) (hg : |g 0 0 * g 1 1 - g 0 1 * g 1 0| = 
     congr 1
     simp [num, denom]
     ring
-  · rw [im_smul_eq_div_normSq, h1]
-    have : g.det.val = g 0 0 * g 1 1 - g 0 1 * g 1 0 := by
-      rw [GeneralLinearGroup.val_det_apply, det_fin_two]
-    rw [this, hg, one_mul]
+  · rw [im_smul_eq_div_normSq, h1, det_val, hg, one_mul]
 
 /-- The absolute value of the image of a point under a matrix of determinant `1` or `-1`. -/
 theorem sq_smul (g : GL (Fin 2) ℝ) (hg : |g 0 0 * g 1 1 - g 0 1 * g 1 0| = 1) (z : ℍ) :
@@ -94,8 +110,8 @@ theorem pair_comp (m n : Form) (g : GL (Fin 2) ℝ) (hg : |g 0 0 * g 1 1 - g 0 1
 
 /-- The entries of the matrix of a reflection. -/
 theorem refl_entries (n : Form) (hn : n.pair n = 1) : refl n hn 0 0 = n.v ∧
-    refl n hn 0 1 = -n.w ∧ refl n hn 1 0 = n.u ∧ refl n hn 1 1 = -n.v := by
-  simp [refl, GeneralLinearGroup.mkOfDetNeZero]
+    refl n hn 0 1 = -n.w ∧ refl n hn 1 0 = n.u ∧ refl n hn 1 1 = -n.v :=
+  ofEntries_apply _ _ _ _ _
 
 /-- A reflection has determinant `-1`. -/
 theorem refl_det (n : Form) (hn : n.pair n = 1) :
@@ -114,8 +130,30 @@ theorem refl_mul_self (n : Form) (hn : n.pair n = 1) : refl n hn * refl n hn = 1
   obtain ⟨h1, h2, h3, h4⟩ := refl_entries n hn
   simp only [Form.pair] at hn
   ext i j
-  rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  rw [mul_apply]
   fin_cases i <;> fin_cases j <;> simp [h1, h2, h3, h4] <;> linarith
+
+/-- The square of the product of two reflections, up to sign. -/
+theorem neg_refl_mul_refl_sq (m n : Form) (hm : m.pair m = 1) (hn : n.pair n = 1) :
+    (-(refl m hm * refl n hn)).val * (-(refl m hm * refl n hn)).val =
+      (-(2 * m.pair n)) • (-(refl m hm * refl n hn)).val - 1 := by
+  obtain ⟨a1, a2, a3, a4⟩ := refl_entries m hm
+  obtain ⟨b1, b2, b3, b4⟩ := refl_entries n hn
+  have e := mul_apply (refl m hm) (refl n hn)
+  set g := refl m hm * refl n hn with hg
+  have hdet : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
+    rw [e, e, e, e]
+    linear_combination (refl m hm 0 0 * refl m hm 1 1 - refl m hm 0 1 * refl m hm 1 0) *
+      refl_det n hn - refl_det m hm
+  have htr : g 0 0 + g 1 1 = 2 * m.pair n := by
+    rw [e, e, a1, a2, a3, a4, b1, b2, b3, b4]; simp only [Form.pair]; ring
+  ext i j
+  rw [← Units.val_mul, neg_mul_neg, mul_apply, ← htr]
+  fin_cases i <;> fin_cases j <;> simp
+  · linear_combination -hdet
+  · ring
+  · ring
+  · linear_combination -hdet
 
 /-- The reflection in `n` acts on the wall functions as the reflection in a root acts on vectors. -/
 theorem wall_refl (m n : Form) (hn : n.pair n = 1) (z : ℍ) :
@@ -157,9 +195,8 @@ theorem exists_comp_eq (n : Form) (hn : n.pair n = 1) : ∃ g : GL (Fin 2) ℝ,
   have mk : ∀ a b c d : ℝ, |a * d - b * c| = 1 → ∃ g : GL (Fin 2) ℝ, g 0 0 = a ∧ g 0 1 = b ∧
       g 1 0 = c ∧ g 1 1 = d := by
     intro a b c d h
-    refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![a, b; c, d] ?_, ?_⟩
-    · rw [Matrix.det_fin_two_of]; intro h'; rw [h', abs_zero] at h; exact zero_ne_one h
-    · simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    exact ⟨ofEntries a b c d fun h' => by rw [h', abs_zero] at h; exact zero_ne_one h,
+      ofEntries_apply _ _ _ _ _⟩
   have key : ∀ a b c d : ℝ, a * d - b * c = 1 ∨ a * d - b * c = -1 →
       u * a ^ 2 - 2 * v * (a * c) + w * c ^ 2 = 0 →
       -(u * (a * b)) + v * (a * d + b * c) - w * (c * d) = -1 →
@@ -181,14 +218,14 @@ theorem exists_comp_eq (n : Form) (hn : n.pair n = 1) : ∃ g : GL (Fin 2) ℝ,
       subst this
       exact key 1 (-w / 2) 0 1 (by norm_num) (by ring) (by ring) (by ring)
   · refine key ((v + 1) / u) (-(v - 1) / 2) 1 (-u / 2) (Or.inr ?_) ?_ ?_ ?_
-    · field_simp; ring
-    · field_simp; linear_combination -hn
-    · field_simp; linear_combination -hn
+    · linear_combination (-(v + 1) / 2) * mul_inv_cancel₀ hu
+    · linear_combination ((v + 1) ^ 2 * u⁻¹ - w) * mul_inv_cancel₀ hu - u⁻¹ * hn
+    · linear_combination (-(v + 1) / 2) * mul_inv_cancel₀ hu - hn / 2
     · linear_combination (-u / 4) * hn
 
 /-- An element of `SL(2, ℝ)` with a fixed point is determined, as a map, by the square of its
 automorphy factor there. -/
-theorem smul_eq_of_factor {g : Matrix.SpecialLinearGroup (Fin 2) ℝ} {A : ℍ}
+theorem smul_eq_of_factor {g : SL(2, ℝ)} {A : ℍ}
     (hg : g • A = A) {a b c d : ℝ}
     (hA : (a * A + b : ℂ) = A * (c * A + d))
     (hj : ((g 1 0 : ℂ) * A + g 1 1) ^ 2 = (c * A + d : ℂ) ^ 2) (z : ℍ) :

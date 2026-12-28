@@ -1,7 +1,6 @@
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.WallSystem.IsReflectionAction
 import MathlibExt.HyperbolicReflection.Triangle
 import Mathlib.Topology.Compactness.Compact
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.TrianglePoint.CoshEq
 
 /-!

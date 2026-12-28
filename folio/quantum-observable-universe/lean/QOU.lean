@@ -7944,7 +7944,6 @@ import QOU.Transcendental.MathlibExt.HyperbolicReflection.Distance.CoshDistRefl
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.Distance.DistSmul
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.WallSystem.ChebMulSin
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.WallSystem.AngleBounds
-import QOU.Transcendental.MathlibExt.HyperbolicReflection.WallSystem.NegPowEq
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.WallSystem.MulPowSmul
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.WallSystem.IsLiftable
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.WallSystem.SimpleSmul

@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 namespace MathlibExt.UpperHalfPlaneWall
 
-open UpperHalfPlane Matrix
+open UpperHalfPlane
 open scoped MatrixGroups
 
 /-- The product of the reflections in two geodesics that meet at `A` at the angle `φ` has an
@@ -37,14 +37,14 @@ theorem factor_eq {n₁ n₂ : Form} (h1 : n₁.pair n₁ = 1) (h2 : n₂.pair n
     intro m m' hm hm'
     obtain ⟨a1, a2, a3, a4⟩ := refl_entries m hm
     obtain ⟨b1, b2, b3, b4⟩ := refl_entries m' hm'
-    simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, a1, a2, a3, a4, b1, b2, b3, b4]
+    simp only [mul_apply, a1, a2, a3, a4, b1, b2, b3, b4]
     refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
   have hpos : ∀ (m m' : Form) (hm : m.pair m = 1) (hm' : m'.pair m' = 1),
       0 < (refl m hm * refl m' hm').det.val := by
     intro m m' hm hm'
     have : ∀ (m : Form) (hm : m.pair m = 1), (refl m hm).det.val = -1 := by
       intro m hm
-      rw [GeneralLinearGroup.val_det_apply, det_fin_two, refl_det]
+      rw [det_val, refl_det]
     rw [map_mul, Units.val_mul, this, this]; norm_num
   have act : ∀ (m m' : Form) (hm : m.pair m = 1) (hm' : m'.pair m' = 1) (z : ℍ),
       ((refl m hm • refl m' hm' • z : ℍ) : ℂ) =

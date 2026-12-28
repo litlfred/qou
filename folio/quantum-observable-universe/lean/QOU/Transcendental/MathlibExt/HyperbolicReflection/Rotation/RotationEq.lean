@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 namespace MathlibExt.UpperHalfPlaneWall
 
-open UpperHalfPlane Matrix
+open UpperHalfPlane
 open scoped MatrixGroups
 
 /-- A rotation by `2 φ` about the point where two geodesics meet at the angle `φ` is one of the

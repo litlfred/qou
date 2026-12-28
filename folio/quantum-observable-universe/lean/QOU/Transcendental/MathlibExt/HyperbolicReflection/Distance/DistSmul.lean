@@ -11,7 +11,8 @@ set_option autoImplicit false
 
 namespace MathlibExt.UpperHalfPlaneWall
 
-open UpperHalfPlane Matrix
+open UpperHalfPlane
+open scoped MatrixGroups
 
 /-- Matrices of determinant `1` or `-1` act by isometries. -/
 theorem dist_smul (g : GL (Fin 2) ℝ) (hg : |g 0 0 * g 1 1 - g 0 1 * g 1 0| = 1) (z z' : ℍ) :

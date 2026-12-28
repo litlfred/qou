@@ -2,7 +2,6 @@ import QOU.Transcendental.MathlibExt.HyperbolicReflection.Folding.ExistsLocal
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.Distance.DistSmul
 import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 /-!
 # Coxeter groups acting on the upper half-plane by reflections
@@ -14,7 +13,8 @@ set_option autoImplicit false
 
 namespace MathlibExt.UpperHalfPlaneWall
 
-open UpperHalfPlane Matrix CoxeterChamber
+open UpperHalfPlane CoxeterChamber
+open scoped MatrixGroups
 
 /-- `cheb (2 cos t) k * sin t = sin (k t)`. -/
 theorem cheb_mul_sin (t : ℝ) (k : ℕ) :

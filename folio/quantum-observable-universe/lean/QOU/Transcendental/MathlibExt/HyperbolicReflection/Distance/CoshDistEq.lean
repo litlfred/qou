@@ -10,7 +10,8 @@ set_option autoImplicit false
 
 namespace MathlibExt.UpperHalfPlaneWall
 
-open UpperHalfPlane Matrix
+open UpperHalfPlane
+open scoped MatrixGroups
 
 /-- Hyperbolic cosine of the distance. -/
 theorem cosh_dist_eq (z z' : ℍ) : Real.cosh (dist z z') =

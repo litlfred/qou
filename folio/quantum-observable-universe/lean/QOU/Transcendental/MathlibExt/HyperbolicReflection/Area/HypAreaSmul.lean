@@ -82,7 +82,7 @@ theorem hypArea_smul (g : GL (Fin 2) ℝ) (hg : |g 0 0 * g 1 1 - g 0 1 * g 1 0| 
   dsimp only
   have h1 := Complex.normSq_pos.2 (hden z)
   have h2 : g.det.val = g 0 0 * g 1 1 - g 0 1 * g 1 0 := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+    rw [det_val]
   rw [(hF' z).2, hFc, coe_im, im_smul_eq_div_normSq, h2, hg, one_mul,
     ← ENNReal.ofReal_mul (by positivity), coe_im]
   congr 1

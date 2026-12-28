@@ -11,7 +11,8 @@ set_option autoImplicit false
 
 namespace MathlibExt.UpperHalfPlaneWall
 
-open UpperHalfPlane Matrix
+open UpperHalfPlane
+open scoped MatrixGroups
 
 /-- How a reflection changes a distance. -/
 theorem cosh_dist_refl (n : Form) (hn : n.pair n = 1) (z z' : ℍ) :

@@ -2,7 +2,6 @@ import QOU.Transcendental.MathlibExt.HyperbolicReflection.Folding.ExistsLocal
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.Distance.DistSmul
 import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import QOU.Transcendental.MathlibExt.HyperbolicReflection.WallSystem.ContinuousWall
 
 /-!
@@ -15,7 +14,8 @@ set_option autoImplicit false
 
 namespace MathlibExt.UpperHalfPlaneWall
 
-open UpperHalfPlane Matrix CoxeterChamber
+open UpperHalfPlane CoxeterChamber
+open scoped MatrixGroups
 
 variable {B : Type*}
 

@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Module
 import Mathlib.GroupTheory.Coxeter.Length
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
@@ -197,5 +198,15 @@ theorem smul_eq_and_mem_closure (hM : ∀ i j, M i j ≠ 0)
     rw [e5] at e3
     rw [hw']
     exact mul_mem (Subgroup.subset_closure ⟨s, e3, rfl⟩) e6
+
+/-- Powers of an element `a` with `a² = c a - 1`. -/
+theorem pow_succ_eq {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {a : A} {c : R}
+    (ha : a * a = c • a - 1) (k : ℕ) : a ^ (k + 1) = cheb c (k + 1) • a - cheb c k • 1 := by
+  induction k with
+  | zero => simp [cheb]
+  | succ k ih =>
+    rw [pow_succ, ih, sub_mul, smul_mul_assoc, ha, smul_mul_assoc, one_mul]
+    simp only [cheb]
+    module
 
 end MathlibExt.CoxeterChamber

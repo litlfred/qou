@@ -20,10 +20,11 @@ namespace QOU.BringsSurface.TriangleSurface
 open UpperHalfPlane MathlibExt.UpperHalfPlaneWall MathlibExt.CoxeterChamber
 open scoped MatrixGroups
 
-/-- The Coxeter matrix of a triangle with angles `π/p`, `π/q`, `π/r`; the entry `i j` belongs to
-the vertex opposite to the third side. -/
-def triangleMatrix (p q r : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hr : 2 ≤ r) : CoxeterMatrix (Fin 3) where
-  M := !![1, r, q; r, 1, p; q, p, 1]
+/-- The Coxeter diagram of a triangle with angles `π/p`, `π/q`, `π/r`. The sides `i ≠ j` meet at
+the vertex opposite to the third side, which has the number `-(i + j)` modulo `3`. -/
+def triangleMatrix (p q r : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hr : 2 ≤ r) :
+    CoxeterMatrix (Fin 3) where
+  M i j := if i = j then 1 else ![p, q, r] (-(i + j))
   isSymm := by ext i j; fin_cases i <;> fin_cases j <;> rfl
   diagonal i := by fin_cases i <;> rfl
   off_diagonal i j hij := by

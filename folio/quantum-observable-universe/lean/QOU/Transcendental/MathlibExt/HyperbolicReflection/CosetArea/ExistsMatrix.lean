@@ -21,7 +21,7 @@ theorem IsWallSystem.exists_matrix (w : M.Group) :
     ∃ g : GL (Fin 2) ℝ, |g 0 0 * g 1 1 - g 0 1 * g 1 0| = 1 ∧ ∀ z : ℍ, w • z = g • z := by
   letI := h.action
   have hdet : ∀ g : GL (Fin 2) ℝ, g 0 0 * g 1 1 - g 0 1 * g 1 0 = g.det.val := by
-    intro g; rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+    intro g; rw [det_val]
   have hw : w ∈ Subgroup.closure (Set.range M.toCoxeterSystem.simple) := by
     rw [M.toCoxeterSystem.subgroup_closure_range_simple]; trivial
   induction hw using Subgroup.closure_induction with

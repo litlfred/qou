@@ -92,7 +92,7 @@ theorem IsEigen.comp_smul {l : ℝ} {f : ℍ → ℝ} (hf : IsEigen l f) (g : GL
   refine ⟨fun z hz => (main ⟨z, hz⟩).1.contDiffWithinAt, fun z => ?_⟩
   have h1 := hf.2 (g • z)
   have h2 : g.det.val = g 0 0 * g 1 1 - g 0 1 * g 1 0 := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+    rw [det_val]
   rw [im_smul_eq_div_normSq, h2, hg, one_mul] at h1
   rw [(main z).2, ← h1]
   have := Complex.normSq_pos.2 (hden z z.im_pos)

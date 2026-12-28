@@ -1,5 +1,5 @@
 import MathlibExt.HyperbolicReflection.Wall
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-!
 # Triangles in the upper half-plane as cones of positive quadratic forms
@@ -33,7 +33,8 @@ theorem qc_pos (z : ℍ) : 0 < qc z := inv_pos.2 z.im_pos
 /-- The quadratic form of a point has discriminant `1`. -/
 theorem disc_eq (z : ℍ) : qa z * qc z - qb z ^ 2 = 1 := by
   have := z.im_pos
-  simp only [qa, qb, qc]; field_simp; ring
+  simp only [qa, qb, qc]
+  linear_combination (z.im * z.im⁻¹ + 1) * mul_inv_cancel₀ this.ne'
 
 /-- A wall function is a linear form in the coordinates. -/
 theorem wall_eq (n : Form) (z : ℍ) : wall n z = n.u * qa z - 2 * n.v * qb z + n.w * qc z := by
@@ -70,35 +71,30 @@ theorem IsTriangle.repr (a b c : ℝ) :
         wall (n i) (P i)) ∧ a = ∑ i, t i * qa (P i) ∧ b = ∑ i, t i * qb (P i) ∧
         c = ∑ i, t i * qc (P i) := by
   refine ⟨_, fun i => rfl, ?_⟩
-  let L : Matrix (Fin 3) (Fin 3) ℝ := .of fun i j =>
-    (![(n i).u, -2 * (n i).v, (n i).w] j) / wall (n i) (P i)
-  let Q : Matrix (Fin 3) (Fin 3) ℝ := .of fun i j => ![qa (P j), qb (P j), qc (P j)] i
+  let L : Module.End ℝ (Fin 3 → ℝ) :=
+    { toFun := fun x i => ((n i).u * x 0 - 2 * (n i).v * x 1 + (n i).w * x 2) / wall (n i) (P i)
+      map_add' := fun x y => by ext i; simp only [Pi.add_apply]; ring
+      map_smul' := fun r x => by
+        ext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring }
+  let Q : Module.End ℝ (Fin 3 → ℝ) :=
+    { toFun := fun t => ![∑ i, t i * qa (P i), ∑ i, t i * qb (P i), ∑ i, t i * qc (P i)]
+      map_add' := fun x y => by
+        ext i; fin_cases i <;> simp [add_mul, Finset.sum_add_distrib]
+      map_smul' := fun r x => by
+        ext i; fin_cases i <;> simp [mul_assoc, Finset.mul_sum] }
   have h1 : L * Q = 1 := by
-    ext i j
-    rw [Matrix.mul_apply, Fin.sum_univ_three]
-    have h2 : (L i 0 * Q 0 j + L i 1 * Q 1 j + L i 2 * Q 2 j) =
-        wall (n i) (P j) / wall (n i) (P i) := by
-      rw [wall_eq (n i) (P j)]; simp [L, Q]; ring
-    rw [h2]
-    by_cases hij : i = j
-    · subst hij; rw [Matrix.one_apply_eq, div_self (h.pos i).ne']
-    · rw [Matrix.one_apply_ne hij, h.zero i j hij, zero_div]
-  have h2 : Q * L = 1 := Matrix.mul_eq_one_comm.1 h1
-  have h3 := congrFun (congrArg (fun A => A.mulVec ![a, b, c]) h2)
-  simp only [Matrix.one_mulVec, ← Matrix.mulVec_mulVec] at h3
-  have h4 : ∀ i, L.mulVec ![a, b, c] i =
-      ((n i).u * a - 2 * (n i).v * b + (n i).w * c) / wall (n i) (P i) := by
-    intro i; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, L]; ring
-  refine ⟨?_, ?_, ?_⟩
-  · refine (h3 0).symm.trans ?_
-    rw [Matrix.mulVec, dotProduct]
-    exact Finset.sum_congr rfl fun i _ => by rw [h4 i, mul_comm]; rfl
-  · refine (h3 1).symm.trans ?_
-    rw [Matrix.mulVec, dotProduct]
-    exact Finset.sum_congr rfl fun i _ => by rw [h4 i, mul_comm]; rfl
-  · refine (h3 2).symm.trans ?_
-    rw [Matrix.mulVec, dotProduct]
-    exact Finset.sum_congr rfl fun i _ => by rw [h4 i, mul_comm]; rfl
+    refine LinearMap.ext fun t => funext fun i => ?_
+    have h2 : L (Q t) i = (∑ j, t j * wall (n i) (P j)) / wall (n i) (P i) := by
+      refine congrArg (· / wall (n i) (P i)) ?_
+      simp only [Q, LinearMap.coe_mk, AddHom.coe_mk, Fin.sum_univ_three, Matrix.cons_val, wall_eq]
+      ring
+    rw [Module.End.mul_apply, h2, Finset.sum_eq_single i, mul_div_cancel_right₀ _ (h.pos i).ne',
+      Module.End.one_apply]
+    · intro j _ hij; rw [h.zero i j hij.symm, mul_zero]
+    · intro hi; exact absurd (Finset.mem_univ i) hi
+  have h3 : Q (L ![a, b, c]) = ![a, b, c] :=
+    LinearMap.congr_fun (LinearMap.mul_eq_one_comm.1 h1) _
+  exact ⟨(congrFun h3 0).symm, (congrFun h3 1).symm, (congrFun h3 2).symm⟩
 
 /-- Every point is the combination of the vertices with its wall functions as coefficients. -/
 theorem IsTriangle.repr_point (z : ℍ) : ∃ t : Fin 3 → ℝ,
@@ -144,7 +140,11 @@ theorem form_nonneg (z z' : ℍ) : 0 ≤ qa z * qc z' + qa z' * qc z - 2 * qb z 
   have h2 := z'.im_pos
   have : qa z * qc z' + qa z' * qc z - 2 * qb z * qb z' =
       ((z.re - z'.re) ^ 2 + z.im ^ 2 + z'.im ^ 2) / (z.im * z'.im) := by
-    simp only [qa, qb, qc]; field_simp; ring
+    simp only [qa, qb, qc]
+    rw [eq_div_iff (mul_pos h1 h2).ne']
+    linear_combination ((z.re ^ 2 + z.im ^ 2 + z'.re ^ 2 + z'.im ^ 2 - 2 * z.re * z'.re) *
+      (z.im * z.im⁻¹)) * mul_inv_cancel₀ h2.ne' + (z.re ^ 2 + z.im ^ 2 + z'.re ^ 2 + z'.im ^ 2 -
+        2 * z.re * z'.re) * mul_inv_cancel₀ h1.ne'
   rw [this]; positivity
 
 omit h in
