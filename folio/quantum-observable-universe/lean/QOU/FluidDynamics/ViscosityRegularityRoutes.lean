@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.Archimedean.Basic
@@ -171,9 +172,9 @@ theorem viscosity_half_not_forced :
       linear_combination (v * w * (q ^ 2 - 1)) * hu + (1 - u) * w * hv - (1 - u) * v * hw
     refine ⟨e, ?_⟩
     have hq0 : 0 < q := lt_trans one_pos h1
-    have pu : 0 < u := pos_of_mul_pos_of_pos_left (hu ▸ one_pos) hq0.le
-    have pv : 0 < v := pos_of_mul_pos_of_pos_left (hv ▸ one_pos) (by positivity)
-    have pw : 0 < w := pos_of_mul_pos_of_pos_left (hw ▸ one_pos) (by norm_num)
+    have pu : 0 < u := (mul_pos_iff_of_pos_left hq0).mp (by rw [hu]; exact one_pos)
+    have pv : 0 < v := (mul_pos_iff_of_pos_left (show 0 < 1 + q ^ 2 by positivity)).mp (by rw [hv]; exact one_pos)
+    have pw : 0 < w := (mul_pos_iff_of_pos_left two_pos).mp (by rw [hw]; exact one_pos)
     rw [e]
     exact neg_ne_zero.mpr (ne_of_gt (mul_pos (mul_pos (pow_pos (sub_pos.mpr h1) 2)
       (by linarith)) (mul_pos (mul_pos pw pu) pv)))
