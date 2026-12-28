@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-20T16:45:00Z
-updated_at: 2026-12-28T08:28:34Z
+updated_at: 2026-12-28T09:11:55Z
 parent: qou-ncxf
 ---
 
@@ -52,3 +52,8 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 - Lean: MathlibExt/AugmentedMassSplit.lean (mass_split, trace_eq, raises_of_sq_zero, mvPolynomial_raises), no sorry, axioms propext, Classical.choice, Quot.sound. Two independent reviews, PASS.
 - Not on a branch on GitHub yet. Patches: project files mass-trace/cat-eigenspace-trace.patch, then mass-trace/mass-splitting.patch.
 - On approval: retire topological-mass.{md,ts,lean} of main to fsh-guts with --no-remove (class TopologicalMassExact leaves the Lean file), owner-rulings row, issue, PR.
+
+
+
+## 2026-12-28 09:10Z
+Settled, pending the owner's tap. The conjecture is false for the mass: a transient cycle of nonzero mass changes the mass but none of the traces, and the brane tower contains such a cycle. For the trace value the equality is true, on the full tower and for an algebra of any rank. The replacement theorem is proved in Lean, has been reviewed independently twice, and passes the merge checks. Two owner cards are open in 'Prove Bloch group and Borel regulator results'; nothing is pushed until they are answered.
