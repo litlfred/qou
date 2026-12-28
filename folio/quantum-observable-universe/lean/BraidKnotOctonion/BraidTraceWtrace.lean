@@ -19,12 +19,11 @@ stated that the two agree on a braid. This file states and proves it.
   are `Tr(K^{⊗(m+1)} ρ(x))/(1 + q²)^{m+1}` of the same tensor action.
 * `braidTrace_eq_wtrace`: over `ℝ`, for generic `q`, it is the Ocneanu trace `wtrace` of the Hecke image
   (`jimboTrace_eq_wtrace`, Ocneanu uniqueness at convention D).
-* `abs_braidTrace_eq_singleLevelMass`: over `ℝ`, the modulus of the braid trace is the mass of
-  the Hecke image.
+* `braidTrace_eq_singleLevelMass`: over `ℝ`, the braid trace is the single-level mass of the Hecke
+  image.
 
-What this does **not** establish: why mass is the modulus of a linear link-invariant amplitude
-(hypotheses M1–M5 of `MassAmplitudeCharacterisation` stay a reading), and the site weight
-`(1, q²)` is the Jimbo weight that the peel forces (`peel_forces_physical_weight`), not a choice
+That the mass is a linear link-invariant amplitude is `QOU.PreTranscription.T3BraidMassTrace`: it is the
+closed trace of the operator of the braid. The site weight `(1, q²)` is the Jimbo weight that the peel forces (`peel_forces_physical_weight`), not a choice
 made here.
 
 Base ring (§7c): the identification with the Jimbo trace is stated over any commutative ring
@@ -75,11 +74,11 @@ theorem braidTrace_eq_wtrace {q : ℝ} (hq : q ≠ 0) (hq2 : GenericParameter.No
     jimboTraceOf_apply, Ring.inverse_eq_inv']
   rfl
 
-/-- **The modulus of a braid's trace is the mass of its Hecke image** (over `ℝ`). -/
-theorem abs_braidTrace_eq_singleLevelMass {q : ℝ} (hq : q ≠ 0)
+/-- **The trace of a braid is the single-level mass of its Hecke image** (over `ℝ`). -/
+theorem braidTrace_eq_singleLevelMass {q : ℝ} (hq : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q)
     (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : ℝ) ^ i ≠ 1) {m : ℕ} (β : BraidGroupN m) :
-    |braidTrace q q⁻¹ (hqi hq) (wt q) (1 + q ^ 2)⁻¹ β|
+    braidTrace q q⁻¹ (hqi hq) (wt q) (1 + q ^ 2)⁻¹ β
       = MarkovQuotientCounit.singleLevelMass hq hq2 m
           (heckeImageOf (hqi hq) β : QOU.QBeta.MarkovTraceQuotient.TraceQuot
             (SeminormalRep.wtrace q hq hq2 m) (SeminormalRep.wtrace_cyclic q hq hq2 m)) := by

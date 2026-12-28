@@ -333,7 +333,8 @@ structure FeynmanQOUDictionary where
 
 /-! ## §5  Connecting Propositions -/
 
-/-- **Categorical mass at single level = |transition amplitude|.** -/
+/-- **The compared mass at single level**: the modulus of the transition amplitude, the
+non-negative number that is set beside a measured mass. -/
 structure SingleLevelMassAmplitude where
   fct : FeynmanCategoricalTrace
   braidElement : fct.decomp.hecke.carrier

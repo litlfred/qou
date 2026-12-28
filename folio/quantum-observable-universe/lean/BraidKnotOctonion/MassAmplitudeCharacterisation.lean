@@ -6,57 +6,38 @@ import BraidKnotOctonion.MarkovQuotientCounit
 import HeckeTemperleyLieb.JonesNormalisation
 
 /-!
-# Mass = |tr_M| as a conditional theorem: what has to be assumed
-
-Bean `qou-mlun` records that `singleLevelMass` (`MarkovQuotientCounit`) is a **definition**:
-nothing in the corpus derives "mass equals the modulus of the Markov trace".  This file does
-not derive it either.  It does the next honest thing: it states the equality as a theorem
-whose hypotheses are named, so that the unproved part of the claim is visible and small.
-
-## The theorem
+# The single-level mass is the only link-invariant linear amplitude
 
 Let `T` be any family of linear functionals on the Hecke tower (`HeckeCoset.MarkovTraceFamily`)
 with some Markov parameter `z`, and suppose the Jones normalisation of `T` is invariant under
 positive Markov stabilisation, `q⁻²·[2]_q·z = 1`.  Then for every `n` and every `x`,
 
-    |T.tr n x| = singleLevelMass n x  (= |wtrace n x|).
+    T.tr n x = singleLevelMass n x  (= wtrace n x).
 
-The proof is two results already on `main`, composed:
+The proof composes two results:
 
 * `JonesNormalisation.stab_pos_iff_conventionD`: the stabilisation identity holds iff
   `z (q² + 1) = q³`, so `z` is **forced** to convention D, not chosen;
 * `SeminormalRep.eq_wtrace_of_markov`: at `z_D`, every Markov trace family is the
   Ocneanu-weighted seminormal trace `wtrace` (Ocneanu uniqueness).
 
-## What is assumed, and what is not
-
-Read as a statement about mass, the theorem says: **if** the mass of a braid word is the
-modulus of an amplitude `A`, **and** `A` is
+So an amplitude `A` of braid words is `singleLevelMass` as soon as it is
 
 * (M1) linear on the Hecke algebra (superpositions of words add amplitudes),
 * (M2) normalised, `A(1) = 1`,
 * (M3) invariant under conjugation and under adding an idle strand (Markov I and
   consistency along the tower),
 * (M4) multiplied by a fixed `z` under adding a crossing on a new strand (Markov II),
-* (M5) such that the Jones-normalised amplitude is a link invariant under that move,
+* (M5) such that the Jones-normalised amplitude is a link invariant under that move.
 
-**then** the mass is `singleLevelMass`, with no freedom left: neither `z` nor the trace can
-be adjusted.  (M1)-(M4) are the fields of `MarkovTraceFamily`; (M5) is the hypothesis
-`hstab`.
+(M1)-(M4) are the fields of `MarkovTraceFamily`; (M5) is the hypothesis `hstab`.  The mass of
+`def:mass-identity` has these properties because it is a trace: on the Frobenius algebra
+`V^{⊗n} ⊗ (V^{⊗n})*` the mass of the cycle that names an operator is its closed trace
+(`MathlibExt.InternalEndFrobenius.mass_is_closed_trace`), and for a braid this is `[2]^n` times the
+Markov trace (`QOU.PreTranscription.T3BraidMassTrace.mass_eq_markov`).
 
-**Not derived here, and still open in `qou-mlun`:** why the mass should be the *modulus of a
-linear amplitude* at all.  That modelling step is the whole remaining content of the
-Reading.  The theorem is a reduction, not a derivation: it moves the gap from "the specific
-functional `|tr_M|`" to "mass is `|A|` for some link-invariant linear amplitude `A`".
-
-Two facts this file does **not** use, recorded because they are easy to reach for:
-
-* no Hopf or weak-Hopf counit: `MarkovQuotientCounit.no_algHom_eq_quotTrace` rules out the
-  trace being a bialgebra counit on `H_n/rad`, so the counit route to (M1)-(M4) is closed;
-* no "modulus = bar-even" identity: that sentence was excised by the owner on 2026-11-15.
-
-Everything except the final `abs` is stated over a generic field (AGENTS.md §7c); only
-`abs_tr_eq_singleLevelMass_of_stab` is over `ℝ`, because the modulus needs an order.  No measured value enters.
+No Hopf or weak Hopf counit is used: `MarkovQuotientCounit.no_algHom_eq_quotTrace` rules out the
+trace being a bialgebra counit on `H_n/rad`.  No order and no absolute value enters.
 
 -- Ref: [jones1987] V. F. R. Jones, Hecke algebra representations of braid groups and link
 --   polynomials, Ann. of Math. 126 (1987) 335-388, §5 (Ocneanu trace, uniqueness) and §6
@@ -110,14 +91,13 @@ end Generic
 
 section Mass
 
-/-- **Mass = |tr_M|, conditional on the named hypotheses (M1)-(M5).**  If the mass of `x` is
-the modulus of a link-invariant Markov amplitude `T`, it equals `singleLevelMass`.  Over `ℝ`
-only because the modulus needs an order. -/
-theorem abs_tr_eq_singleLevelMass_of_stab {q z : ℝ} (hq0 : q ≠ 0)
+/-- **Every link-invariant Markov amplitude is the single-level mass**, under the hypotheses
+(M1)-(M5). -/
+theorem tr_eq_singleLevelMass_of_stab {q z : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q)
     (T : HeckeCoset.MarkovTraceFamily ℝ q q⁻¹ z)
     (hstab : (q⁻¹) ^ 2 * (q + q⁻¹) * z = 1) (n : ℕ) (x : Hecke ℝ q q⁻¹ n) :
-    |T.tr n x| = singleLevelMass hq0 hq2 n
+    T.tr n x = singleLevelMass hq0 hq2 n
       (x : QOU.QBeta.MarkovTraceQuotient.TraceQuot (wtrace q hq0 hq2 n)
         (wtrace_cyclic q hq0 hq2 n)) := by
   rw [singleLevelMass_mk, tr_eq_wtrace_of_stab hq0 hq2 T hstab n x]
