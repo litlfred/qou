@@ -165,7 +165,7 @@ theorem setIntegral_div_of_poles {Γ : Subgroup SL2C} [Countable Γ] {D : Set (F
   refine Finset.sum_congr rfl fun j _ => ?_
   have hGc : ∀ p, Continuous fun x => (G p (c j x) : ℂ) := fun p =>
     Complex.continuous_ofReal.comp ((hG p).continuousOn.comp_continuous (hc j) (hcU j))
-  rw [← intervalIntegral.integral_finset_sum fun p _ => ((hGc p).mul (hρc j)).intervalIntegrable _ _]
+  refine (intervalIntegral.integral_finsetSum fun p _ => ((hGc p).mul (hρc j)).intervalIntegrable _ _).symm.trans ?_
   refine intervalIntegral.integral_congr fun x _ => ?_
   show ∑ p, (G p (c j x) : ℂ) * ρ j x = ρ j x
   rw [← Finset.sum_mul]
