@@ -1,82 +1,21 @@
-*Argument sketch.* Everything rests on knowing the spectrum exactly: once $\Delta_q$ is diagonal on the Fourier modes with eigenvalues $[k]_q^2$, compactness, the growth bounds and the Sobolev constant are each a statement about the sequence $[k]_q^2$, which grows like $q^{2k}$.
+The coproduct records the left index of $u$ and the operator respects the coproduct, so the operator cannot see the left index. Each eigenform can then be copied to all $n$ values of that index.
 
-**Part (a).**
-
-The argument adapts the classical Rellich--Kondrachov
-compactness theorem to the $q$-deformed setting.
-
-*Step 1: Self-adjointness.*
-$\Delta_q$ is formally self-adjoint with respect to
-$\langle\cdot,\cdot\rangle_\varTheta$ by the
-[Hodge--Laplacian relation](#rem:hodge-laplacian-relation):
-$\langle \Delta_q\alpha, \beta\rangle_\varTheta
-= \langle d_q\alpha, d_q\beta\rangle_\varTheta +
-\langle \delta_q\alpha, \delta_q\beta\rangle_\varTheta
-= \langle \alpha, \Delta_q\beta\rangle_\varTheta$.
-This follows from the [Hodge--Laplacian relation](#rem:hodge-laplacian-relation).
-
-*Step 2: Non-negativity.*
-$\langle \Delta_q\alpha, \alpha\rangle_\varTheta
-= \lVert d_q\alpha\rVert^2 + \lVert\delta_q\alpha\rVert^2
-\geq 0$.
-This is immediate from Step 1.
-
-*Step 3: Eigenvalue computation.*
-The [Kelvin dispersion derivation](#prop:kelvin-dispersion-derivation)
-computes, from the $q$-derivative $D_q(z^k) = [k]_qz^{k-1}$, the relation
-$\Delta_q(z^k) = -[k]_q^2z^k$ in the analyst's sign convention; for the
-non-negative operator of Step 2 this reads $\mu_k^{(q)} = [k]_q^2$ on $z^k$.
-
-*Step 4: Completeness of eigenbasis.*
-In the circle model of Step 3, the eigenfunctions $\{z^k\}_{k \in \mathbb{Z}}$ with $z = e^{2\pi i s/L}$ are the Fourier modes of $L$-periodic functions, and they form a complete orthogonal system by classical Fourier theory (Riesz–Fischer). Parts (a)–(c) are proved in this one-dimensional model; the identification of $\overline{\Omega^1(A)}$ with it is the setting of the statement.
-
-*Step 5: Compact resolvent.*
-Given completeness, the resolvent acts on the eigenbasis as
-$(\lambda - \Delta_q)^{-1}(z^k) = (\lambda - [k]_q^2)^{-1}z^k$.
-Since $[k]_q = q^{k-1} + q^{k-3} + \cdots + q^{-(k-1)} \geq q^{k-1}$ for
-$k \geq 1$, the eigenvalues $[k]_q^2$ grow exponentially, so
-$|\lambda - [k]_q^2| \geq \tfrac12 [k]_q^2$ for all but finitely many $k$ and
-$(\lambda - [k]_q^2)^{-1} \to 0$.  The resolvent is therefore compact and
-**trace-class**, since
+**Item 1.** Write $S = T_{ij}$. By covariance and the formula for $\Delta u_{mk}$,
 
 $$
-  \sum_{k=1}^\infty \frac{1}{[k]_q^2}
-   \leq 
-  \sum_{k=1}^\infty q^{-2(k-1)}
-   = 
-  \frac{q^2}{q^2 - 1}
-   <  \infty .
+  \Delta\bigl(S(u_{mk})\bigr) = \sum_l u_{ml} \otimes S(u_{lk}).
 $$
 
-**Part (b).**
-By Step 3, $\mu_k^{(q)} = [k]_q^2$. The growth $\mu_k^{(q)} = \Theta(q^{2k})$ is then [the two-sided bound on the square of a $q$-integer](#prop:q-integer-square-bounds).
+Apply $\mathrm{id} \otimes \varepsilon$. The left side becomes $S(u_{mk})$ by the counit axiom, and the right side becomes $\sum_l \varepsilon(S(u_{lk}))\,u_{ml}$.
 
-**Part (c): Sobolev embedding.**
-
-For $v = \sum_k \hat{v}_kz^k$ with
-$\lVert v \rVert_{H^1_q}^2
-= \sum_k (1 + [k]_q^2)|\hat{v}_k|^2 < \infty$:
+**Item 2.** Put $\varphi_{ij,lk} = \varepsilon(T_{ij}(u_{lk}))$. For a family $c = (c_{kj})$ of scalars and an index $m$ let
 
 $$
-  |v(s)|
-   \leq 
-  \sum_k |\hat{v}_k|
-   \leq 
-  \left(\sum_k \frac{1}{1+[k]_q^2}\right)^{1/2}
-  \!\cdot\!
-  \left(\sum_k (1+[k]_q^2)|\hat{v}_k|^2\right)^{1/2}
+  w_m(c) = \sum_{k,j} c_{kj}\, u_{mk}\,\omega_j, \qquad (\Phi c)_{li} = \sum_{j,k} \varphi_{ij,lk}\, c_{kj}.
 $$
 
-by Cauchy--Schwarz, using $|z^k(s)| = 1$. The second factor is
-$\lVert v \rVert_{H^1_q}$. The first factor is
+Item 1 says $T(w_m(c)) = w_m(\Phi c)$. The matrix $\Phi$ does not depend on $m$, and this is the whole point.
 
-$$
-  \Bigl(1 + 2\sum_{k=1}^\infty \frac{1}{1+[k]_q^2}\Bigr)^{1/2}
-  = C_q,
-$$
+A form in $\Omega_u$ is a sum $x = \sum_m w_m(x^{(m)})$ with one family $x^{(m)}$ for each $m$. Then $T x = \sum_m w_m(\Phi x^{(m)})$. Suppose $T x = \mu x$. The $u_{mk}$ are linearly independent, so the coefficients agree and $\Phi x^{(m)} = \mu\, x^{(m)}$ for every $m$. Since $x \neq 0$, some $c = x^{(m_0)}$ is not zero.
 
-using $[-k]_q = -[k]_q$; it is finite for $q > 1$ since
-$[k]_q^{-2} = O(q^{-2k})$, and it is attained by
-$\hat{v}_k = (1+[k]_q^2)^{-1}$, so no smaller constant serves.
-
-The last sentences of (c), on the divergence of $C_q$ over the three-dimensional state bundle, are pending: they need the multiplicities $(2j+1)^2$ of the three-dimensional spectrum, which the one-dimensional model does not have.
+Now $T(w_m(c)) = w_m(\Phi c) = \mu\, w_m(c)$ for all $n$ values of $m$. These forms are linearly independent: if $\sum_m r_m w_m(c) = 0$, then $r_m c_{kj} = 0$ for all $m, k, j$, again by the independence of the $u_{mk}$. Some $c_{kj}$ is not zero and $R$ has no zero divisors, so every $r_m$ is $0$. $\square$
