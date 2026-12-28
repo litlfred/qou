@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T17:18:12Z",
- "generatedBy": "preview-index.yml run 52345697460",
+ "generatedAt": "2026-12-28T17:30:39Z",
+ "generatedBy": "preview-index.yml run 52347872297",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,230 @@
  },
  "prs": [
   {
+   "number": 21354,
+   "title": "Lean: the Murakami\u2013Yokota limit for complex u, and Theorem 3 of Riera\u2013Rodr\u00edguez",
+   "stage": "draft",
+   "labels": [],
+   "head": "d18581a70b11b557949731a883cf631d9add081c",
+   "branch": "claude/project-thread-e5cdx0-nk29",
+   "updatedAt": "2026-12-28T17:28:26Z",
+   "createdAt": "2026-12-28T17:28:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21353,
+   "title": "First Borel singularity of 5\u2082 on the real axis is volume/\u03c0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "9dccd08eac688b106d24d09f4e31fb756e7bf14c",
+   "branch": "claude/five-two-gap-is-volume-2026-12-28",
+   "updatedAt": "2026-12-28T17:27:39Z",
+   "createdAt": "2026-12-28T17:27:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 21320,
+   "title": "Sixteen pages: one Lean theorem for every item",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e5f3782fdc492fedaf75265e16f2c8a1f9e1fe94",
+   "branch": "claude/sixteen-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T17:26:21Z",
+   "createdAt": "2026-12-28T16:17:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21308,
+   "title": "One Lean theorem for every item on 31 more pages",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a604f592e5914384b7e5f017ac9c434dd87fc835",
+   "branch": "claude/thirty-one-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T17:26:00Z",
+   "createdAt": "2026-12-28T15:56:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21329,
+   "title": "Settle four assumed results: trace-fixing actions, linking, the Donagi\u2013Markman cubic, the quantum volume",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ecd54ee61eecbb27086643d312b06ec1397d9f49",
+   "branch": "claude/four-premises",
+   "updatedAt": "2026-12-28T17:25:56Z",
+   "createdAt": "2026-12-28T16:49:14Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21352,
+   "title": "Particle words: turns, photon vertices, and antiparticles",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "8a727c9f15fc32385d33281df531cc34f0db9517",
+   "branch": "claude/project-thread-5nyo59",
+   "updatedAt": "2026-12-28T17:25:47Z",
+   "createdAt": "2026-12-28T17:25:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
+   }
+  },
+  {
+   "number": 21275,
+   "title": "One Lean theorem for every item on 147 pages",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b0094edef6f24d85f9087956511320ca1532c434",
+   "branch": "claude/every-item-147-pages-g0novz",
+   "updatedAt": "2026-12-28T17:25:44Z",
+   "createdAt": "2026-12-28T13:07:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21350,
+   "title": "Define intention and observation in the category",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d68983ea248351e666ed1eb8ed3359c5e1ef4602",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2026-12-28T17:24:21Z",
+   "createdAt": "2026-12-28T17:24:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21339,
+   "title": "Test the mixing angle with the bottom and tau masses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6b3454090fc9635a014c018c1e82d1a995be6a42",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T17:23:05Z",
+   "createdAt": "2026-12-28T17:05:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21297,
+   "title": "Lean v4.35 port: simplicial homology and group homology files",
+   "stage": "ready",
+   "labels": [],
+   "head": "a478261060c8d14a44e09a27af5be4145ea28943",
+   "branch": "claude/project-thread-qmp2wr",
+   "updatedAt": "2026-12-28T17:21:45Z",
+   "createdAt": "2026-12-28T13:33:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
+   }
+  },
+  {
+   "number": 21343,
+   "title": "Correct what six Lean files say about when the Hecke algebra is semisimple",
+   "stage": "ready",
+   "labels": [],
+   "head": "ff11947ec7faac4038554f758734bc9e81c20f83",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T17:21:30Z",
+   "createdAt": "2026-12-28T17:08:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21348,
+   "title": "Replace the Bose and Fermi conjecture by a theorem on the Hecke algebra",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "5befea0ac5b1983c5698103c18a9d667564f0431",
+   "branch": "claude/exchange-statistics-at-one",
+   "updatedAt": "2026-12-28T17:21:29Z",
+   "createdAt": "2026-12-28T17:21:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21341,
+   "title": "N48 through the nucleon: the point reflection of the Borromean rings gives FCC",
+   "stage": "ready",
+   "labels": [],
+   "head": "5be457fe1f28400fb780a130a57f1a00452057d0",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-28T17:20:29Z",
+   "createdAt": "2026-12-28T17:07:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
+   }
+  },
+  {
+   "number": 21295,
+   "title": "Lean 4.35 port: endomorphism and category files (210 files)",
+   "stage": "ready",
+   "labels": [],
+   "head": "f01e9717c6a1d1baad0aac498cf2685b855c532f",
+   "branch": "claude/lean435-endo-categories-2026-12-28",
+   "updatedAt": "2026-12-28T17:20:03Z",
+   "createdAt": "2026-12-28T13:25:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
+  {
    "number": 21296,
    "title": "Lean 4.35 port: repair the group 5 files and what depends on them",
    "stage": "ready",
@@ -42,21 +266,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
-   }
-  },
-  {
-   "number": 21297,
-   "title": "Lean v4.35 port: simplicial homology and group homology files",
-   "stage": "draft",
-   "labels": [],
-   "head": "a478261060c8d14a44e09a27af5be4145ea28943",
-   "branch": "claude/project-thread-qmp2wr",
-   "updatedAt": "2026-12-28T17:16:45Z",
-   "createdAt": "2026-12-28T13:33:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
    }
   },
   {
@@ -118,33 +327,6 @@
    }
   },
   {
-   "number": 21343,
-   "title": "Correct what six Lean files say about when the Hecke algebra is semisimple",
-   "stage": "draft",
-   "labels": [],
-   "head": "ff11947ec7faac4038554f758734bc9e81c20f83",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T17:08:22Z",
-   "createdAt": "2026-12-28T17:08:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 21341,
-   "title": "N48 through the nucleon: the point reflection of the Borromean rings gives FCC",
-   "stage": "draft",
-   "labels": [],
-   "head": "5be457fe1f28400fb780a130a57f1a00452057d0",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-28T17:07:32Z",
-   "createdAt": "2026-12-28T17:07:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21340,
    "title": "Nineteen pages: every item of each page proved in one Lean theorem",
    "stage": "draft",
@@ -155,21 +337,6 @@
    "createdAt": "2026-12-28T17:06:28Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21339,
-   "title": "Test the mixing angle with the bottom and tau masses",
-   "stage": "draft",
-   "labels": [],
-   "head": "6b3454090fc9635a014c018c1e82d1a995be6a42",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T17:05:53Z",
-   "createdAt": "2026-12-28T17:05:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
   },
   {
    "number": 21338,
@@ -199,21 +366,6 @@
    }
   },
   {
-   "number": 21295,
-   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
-   "stage": "draft",
-   "labels": [],
-   "head": "f01e9717c6a1d1baad0aac498cf2685b855c532f",
-   "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T17:01:38Z",
-   "createdAt": "2026-12-28T13:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
-   }
-  },
-  {
    "number": 21335,
    "title": "Leading coefficient at the real saddle point of 5\u2082",
    "stage": "merge",
@@ -229,23 +381,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
-   "number": 21320,
-   "title": "Sixteen pages: one Lean theorem for every item",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "13363ebf5b56854da484d7e9fd0f16e69404a500",
-   "branch": "claude/sixteen-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T17:00:27Z",
-   "createdAt": "2026-12-28T16:17:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
@@ -345,37 +480,6 @@
    }
   },
   {
-   "number": 21329,
-   "title": "Settle four assumed results: trace-fixing actions, linking, the Donagi\u2013Markman cubic, the quantum volume",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "41fa0ddc73a12f65cf69ab565a2a97f92805a8ef",
-   "branch": "claude/four-premises",
-   "updatedAt": "2026-12-28T16:49:19Z",
-   "createdAt": "2026-12-28T16:49:14Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21308,
-   "title": "One Lean theorem for every item on 31 more pages",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8f83136b44afdc8461c11b2f2b18510ed2d2acdb",
-   "branch": "claude/thirty-one-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T16:44:36Z",
-   "createdAt": "2026-12-28T15:56:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21326,
    "title": "Bring's curve: j-values, Schottky zeros, face centres and vertices in Lean",
    "stage": "merge",
@@ -423,23 +527,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
-   }
-  },
-  {
-   "number": 21275,
-   "title": "One Lean theorem for every item on 147 pages",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "899b5dc7f6f5313a77e3db53324d18c8a1d11bf3",
-   "branch": "claude/every-item-147-pages-g0novz",
-   "updatedAt": "2026-12-28T16:25:43Z",
-   "createdAt": "2026-12-28T13:07:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
