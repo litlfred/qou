@@ -9,10 +9,11 @@ export default proposition({
   title: "Bring's sign twist exchanges hypercharge with its negative",
   uses: ["prop:strand-charges-are-holomorphic-differentials", "prop:chirality-sign-is-hypercharge-sign"],
   lean: {
-    ref: "qou:QOU.StandardModel.BringTwist.twist_flips_Y_isospin",
+    ref: "qou:QOU.StandardModel.BringTwist.bring_twist_flips_hypercharge",
   },
   tags: ["appendix", "standard-model", "brings-surface"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.BringTwist.bring_twist_flips_hypercharge. Axioms propext, Classical.choice, Quot.sound at most. Issue #21147." },
     {
       kind: "status",
       date: "2026-11-28",
