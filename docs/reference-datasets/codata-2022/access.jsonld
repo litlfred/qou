@@ -43,7 +43,7 @@
       "@type": "dcat:Distribution",
       "dcat:mediaType": "application/json",
       "dcterms:conformsTo": {
-        "@id": "library/codata-2022/values.schema.json"
+        "@id": "docs/reference-datasets/codata-2022/values.schema.json"
       },
       "dcat:downloadURL": {
         "@id": "https://github.com/litlfred/qou/blob/main/library/codata-2022/values.json"
@@ -53,10 +53,10 @@
       "fac:keyedBy": "slug"
     },
     {
-      "@id": "library/codata-2022/values.schema.json",
+      "@id": "docs/reference-datasets/codata-2022/values.schema.json",
       "@type": "dcterms:Standard",
       "dcterms:format": "JSON Schema 2020-12",
-      "dcterms:description": "Field-level schema of values.json; diagram in library/codata-2022/schema.md"
+      "dcterms:description": "Field-level schema of values.json; diagram in docs/reference-datasets/codata-2022/schema.md"
     },
     {
       "@id": "library/codata-2022/reader/python",

@@ -43,7 +43,7 @@
       "@type": "dcat:Distribution",
       "dcat:mediaType": "application/json",
       "dcterms:conformsTo": {
-        "@id": "library/pdg-2024/values.schema.json"
+        "@id": "docs/reference-datasets/pdg-2024/values.schema.json"
       },
       "dcat:downloadURL": {
         "@id": "https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json"
@@ -53,10 +53,10 @@
       "fac:keyedBy": "slug"
     },
     {
-      "@id": "library/pdg-2024/values.schema.json",
+      "@id": "docs/reference-datasets/pdg-2024/values.schema.json",
       "@type": "dcterms:Standard",
       "dcterms:format": "JSON Schema 2020-12",
-      "dcterms:description": "Field-level schema of values.json; diagram in library/pdg-2024/schema.md"
+      "dcterms:description": "Field-level schema of values.json; diagram in docs/reference-datasets/pdg-2024/schema.md"
     },
     {
       "@id": "library/pdg-2024/reader/python",
