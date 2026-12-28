@@ -20,7 +20,9 @@ $$
 
 Induction from $\mathrm{tr}_M(x_{-1}) = \mathrm{tr}_M(1) = 1$ up to
 $k = n-2$ gives the product formula. A cyclic rotation of $\beta$ has
-the same trace because $\mathrm{tr}_M$ is a trace.
+the same trace because $\mathrm{tr}_M$ is a trace. It also has the same
+$a_i$ and $b_i$: its letters at $\sigma_i$ are a rotation of $w_i$, and the
+elements $a\sigma_i + b$ commute with each other.
 
 **Scope: monotone words and their rotations only**
 
@@ -41,7 +43,7 @@ trace of a *different* element, the monotone reordering.
   $\sigma_0\sigma_1\sigma_0\sigma_1 = \sigma_0^2\sigma_1\sigma_0
   = h\,\sigma_0\sigma_1\sigma_0 + \sigma_1\sigma_0$, so
   $\mathrm{tr}_M = h(hz^2 + z) + z^2$, while the grouped product is
-  $(hz + 1)^2$. The difference is
+  $(hz + 1)^2$. The trace minus the grouped product is
   $z^2 - hz - 1 = -(q^4 + q^2 + 1)/(q^2 + 1)^2 \neq 0$. The same value
   follows from the Wedderburn weights $y_{(3)}$, $y_{(2,1)}$ and the
   seminormal $(2,1)$ representation. $\square$
