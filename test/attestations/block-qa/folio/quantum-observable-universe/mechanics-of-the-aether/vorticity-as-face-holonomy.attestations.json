@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `DECYekutieliStokes` (`sum_signedVal_eq`, `faceHolonomy_abelian`, `faceHolonomy_perm_abelian`, `faceHolonomy_eq_vort`)."
+      },
+      {
+        "field_hash": {
+          "md": "848b5618bc4e",
+          "ts": "3f83beea8180",
+          "lean": "57c5f51513ad",
+          "lean_statement": "96fbf045da1a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f0ea52165ed206a9b5d554eb1f52ff63f8fb52c",
+        "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
       }
     ]
   }

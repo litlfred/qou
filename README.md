@@ -218,8 +218,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1656 | 1638 | **1638 sorry-free (98.9%)** |
-| | Conjectures (open) | 276 | 239 | **187 class-axiomatised (67.8%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1658 | 1640 | **1640 sorry-free (98.9%)** |
+| | Conjectures (open) | 275 | 238 | **186 class-axiomatised (67.6%)** |
 | | Definitions | 371 | 365 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -481,6 +481,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CoveringCompHomeomorph` | `CoveringCompHomeomorph.lean` |
 | `MathlibExt.CoveringMonodromy` | `CoveringMonodromy.lean` |
 | `MathlibExt.CoveringVoltage` | `CoveringVoltage.lean` |
+| `MathlibExt.CrossAutomorphism` | `CrossAutomorphism.lean` |
 | `MathlibExt.CrossedGroupoid` | `CrossedGroupoid.lean` |
 | `MathlibExt.CrossedGroupoidDefinitions` | `CrossedGroupoidDefinitions.lean` |
 | `MathlibExt.CrossedGroupoidDescent` | `CrossedGroupoidDescent.lean` |
@@ -498,6 +499,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CrossingSinglet` | `CrossingSinglet.lean` |
 | `MathlibExt.CrossProduct` | `CrossProduct.lean` |
 | `MathlibExt.CrossRatioAlternating` | `CrossRatioAlternating.lean` |
+| `MathlibExt.CrossSquareUniqueness` | `CrossSquareUniqueness.lean` |
 | `MathlibExt.CrystalBallReciprocity` | `CrystalBallReciprocity.lean` |
 | `MathlibExt.CrystalBase` | `CrystalBase.lean` |
 | `MathlibExt.CubicBound` | `CubicBound.lean` |
@@ -856,6 +858,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.LaurentSystem` | `LaurentSystem.lean` |
 | `MathlibExt.LaurentTwoValuation` | `LaurentTwoValuation.lean` |
 | `MathlibExt.LaurentUnits` | `LaurentUnits.lean` |
+| `MathlibExt.LeftInvariantNearlyKahler` | `LeftInvariantNearlyKahler.lean` |
 | `MathlibExt.LeftSteps` | `LeftSteps.lean` |
 | `MathlibExt.LegendreConvolution` | `LegendreConvolution.lean` |
 | `MathlibExt.LEnsembleRing` | `LEnsembleRing.lean` |

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pair-approach-riccati-law"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.PairPhase1.Om_closed_form",
+  "leanRef": "qou:QOU.FluidDynamics.PairPhase1.pair_approach_riccati_law",
   "text": "pair-approach-riccati-law-proof.md",
   "provenance": "authored"
 }
