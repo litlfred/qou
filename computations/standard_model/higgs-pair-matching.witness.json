@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-28T16:00:38.654617+00:00",
-  "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+  "computedAt": "2026-12-28T16:22:02.886127+00:00",
+  "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
   "assertions": [
     {
       "name": "uncorrected_zero_agrees_with_upstream",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 446,
+  "durationMs": 332,
   "computation": "higgs-pair-matching",
   "scriptFile": "higgs_pair_matching_probe.py",
-  "scriptHash": "ea858f4e3b53",
-  "scriptCommitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
+  "scriptHash": "1ba6687b0537",
+  "scriptCommitSha": "0f847f85652f415b981a166091136ae0b6db307e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 12,
