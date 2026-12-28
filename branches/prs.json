@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T20:59:57Z",
- "generatedBy": "preview-index.yml run 52384295000",
+ "generatedAt": "2026-12-28T21:10:05Z",
+ "generatedBy": "preview-index.yml run 52386009218",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -65,18 +65,137 @@
  },
  "prs": [
   {
+   "number": 20370,
+   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a52f9bb7ed7ad59503ee4dde2ffedb8a856524cb",
+   "branch": "claude/h1e0-layer-spacing-cojh",
+   "updatedAt": "2026-12-28T21:09:37Z",
+   "createdAt": "2026-12-27T02:47:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "abb7a87228b2cdb6c7e542d1efbd17fe218dc34d",
+   "head": "a06ea3771d46d4b569767eee68a266edaf77dbba",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T20:58:50Z",
+   "updatedAt": "2026-12-28T21:08:45Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 20522,
+   "title": "MathlibExt KG backfill: 16 reference blocks (qou-9ckr, batch 1)",
+   "stage": "ready",
+   "labels": [],
+   "head": "12b26966372030e62d4c54c28771820da44e4397",
+   "branch": "claude/mathlibext-kg-backfill-2026-12-27",
+   "updatedAt": "2026-12-28T21:06:53Z",
+   "createdAt": "2026-12-27T10:43:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 20390,
+   "title": "Linking-charge bridge: additivity from a braid character (Lean + audit)",
+   "stage": "ready",
+   "labels": [],
+   "head": "81d15e946e9302e5e620847eaff5052a80d2359c",
+   "branch": "claude/linking-charge-braid-character-2026-12-27",
+   "updatedAt": "2026-12-28T21:05:35Z",
+   "createdAt": "2026-12-27T03:14:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 19765,
+   "title": "audit: proton 12, the unit question (docs)",
+   "stage": "ready",
+   "labels": [],
+   "head": "331f089761fbd99e19f3072f68ed4c1e1f485098",
+   "branch": "claude/proton-twelve-unit-question-20261226",
+   "updatedAt": "2026-12-28T21:05:24Z",
+   "createdAt": "2026-12-26T11:11:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21374,
+   "title": "Borromean word has least action among linking-free three-braids",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "72cbf1274d070629fbbfabf924b8552580837e6d",
+   "branch": "claude/borromean-least-action-2026-12-28",
+   "updatedAt": "2026-12-28T21:05:07Z",
+   "createdAt": "2026-12-28T18:38:59Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-borromean-least-action-2026-12-28"
+  },
+  {
+   "number": 21360,
+   "title": "The pairing of two particles, and the observation chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "794d09f9d17c67a139acfc2e30be741b00c01451",
+   "branch": "claude/project-thread-4gtp9r",
+   "updatedAt": "2026-12-28T21:01:26Z",
+   "createdAt": "2026-12-28T17:51:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
+   },
+   "preview": "claude-project-thread-4gtp9r"
+  },
+  {
+   "number": 21414,
+   "title": "Torsion polynomial of Dehn surgeries: chain complex and duality with sign",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "94250fa24da513584dfd09128e8dc30f3b122284",
+   "branch": "claude/dehn-surgery-torsion",
+   "updatedAt": "2026-12-28T21:00:39Z",
+   "createdAt": "2026-12-28T21:00:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21415,
+   "title": "Volume conjecture: proofs for 5_2 and for connected sums",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8",
+   "branch": "claude/volume-conjecture-connected-sums-five-two",
+   "updatedAt": "2026-12-28T21:00:31Z",
+   "createdAt": "2026-12-28T21:00:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
    }
   },
   {
@@ -361,39 +480,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
    }
-  },
-  {
-   "number": 21374,
-   "title": "Borromean word has least action among linking-free three-braids",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "198df05f816bd05fafbd908f7a95f198b3e14039",
-   "branch": "claude/borromean-least-action-2026-12-28",
-   "updatedAt": "2026-12-28T19:38:39Z",
-   "createdAt": "2026-12-28T18:38:59Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-borromean-least-action-2026-12-28"
-  },
-  {
-   "number": 21360,
-   "title": "The pairing of two particles, and the observation chapter",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "6f6aa60ea56a44c87550ac035c64dc73de9e8909",
-   "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2026-12-28T19:35:07Z",
-   "createdAt": "2026-12-28T17:51:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
-   },
-   "preview": "claude-project-thread-4gtp9r"
   },
   {
    "number": 21334,
@@ -1275,27 +1361,6 @@
    "thread": {}
   },
   {
-   "number": 20390,
-   "title": "Linking-charge bridge: additivity from a braid character (Lean + audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9eb5dadbafd44ba2da458e5bf777ed51f16a2fa8",
-   "branch": "claude/linking-charge-braid-character-2026-12-27",
-   "updatedAt": "2026-12-27T10:46:59Z",
-   "createdAt": "2026-12-27T03:14:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20371,
    "title": "Lean: six bonds on four strands sum to 3d at q = 1 (the quartet's half-bond share)",
    "stage": "ready",
@@ -1304,24 +1369,6 @@
    "branch": "claude/h1e0-quartet-vs-isospin-only",
    "updatedAt": "2026-12-27T10:45:57Z",
    "createdAt": "2026-12-27T02:47:20Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20370,
-   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
-   "stage": "ready",
-   "labels": [],
-   "head": "529cf07ba00bd9765d7d07775e1e537b8a53aaaf",
-   "branch": "claude/h1e0-layer-spacing-cojh",
-   "updatedAt": "2026-12-27T10:45:50Z",
-   "createdAt": "2026-12-27T02:47:18Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
@@ -1342,27 +1389,6 @@
    "createdAt": "2026-12-27T10:44:38Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20522,
-   "title": "MathlibExt KG backfill: 16 reference blocks (qou-9ckr, batch 1)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8d1db8908f54b6872ca80507ffe05fe415c8239d",
-   "branch": "claude/mathlibext-kg-backfill-2026-12-27",
-   "updatedAt": "2026-12-27T10:43:11Z",
-   "createdAt": "2026-12-27T10:43:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
@@ -1723,24 +1749,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19765,
-   "title": "audit: proton 12, the unit question (docs)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8dff1e5a7526a77069e87c594c115e0f5d830db4",
-   "branch": "claude/proton-twelve-unit-question-20261226",
-   "updatedAt": "2026-12-27T04:21:14Z",
-   "createdAt": "2026-12-26T11:11:22Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "",
     "qa": "",
