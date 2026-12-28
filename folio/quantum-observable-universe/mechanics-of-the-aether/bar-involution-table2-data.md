@@ -5,7 +5,7 @@
 | $b^2 = 1 - 1/[2]_q^2$ | Hoefsmit coupling squared | $V_{(2,1)}$ off-diagonal |
 | $\sigma_{\mathrm{avg}} = (\sigma + \sigma^{-1})/2 = \sigma - h/2$ | averaged crossing | typed-$\mathbf{B}_n$ recipe |
 | $\sigma + \sigma^{-1}$ | symmetric crossing pair | self-conjugate Wedderburn |
-| $\mathrm{Li}_2^q(z) = \frac{1}{2}(\log\Phi_q + \log\Phi_{q^{-1}})$ | symmetric q-dilog | T2, T3 binding tower |
+| $\mathrm{Li}_2^q(z) = \sum_{n \geq 1} z^n / (n\,[n]_q)$ | symmetric q-dilog | T2, T3 binding tower |
 | $\cos(\alpha - b\hbar_q^2/2)$ | phase factor at $N{=}1$ | master $\mathfrak{Q}_\beta$ formula |
 | $\cosh(h)$ | hyperbolic-cosine of skein | per-Z gain $\alpha_Z \approx [3]_q^2 \cdot \cosh(h)$ |
 | Volume forms $\alpha \wedge d\alpha$ | contact volume | Reeb dynamics |

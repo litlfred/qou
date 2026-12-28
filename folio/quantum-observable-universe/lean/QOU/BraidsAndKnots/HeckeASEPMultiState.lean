@@ -1,4 +1,5 @@
 import QOU.BraidsAndKnots.HeckeASEP
+import MathlibExt.QStepBasic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Order.Fin.Basic
@@ -231,14 +232,11 @@ theorem weights_forced (q : Kˣ) (m : ℕ) (t : ℕ → K) :
       rw [h1, ← diag_value q (t 0) a d, ← hd]
     · rw [if_neg hab, weightedTrace_offDiag q _ hab]
 
-/-- The balanced quantum integer `[m]_q = Σ_{k<m} q^{2k − (m−1)}`. -/
-def qInt (q : Kˣ) (m : ℕ) : K := ∑ k ∈ range m, ((q ^ (2 * (k : ℤ) - ((m : ℤ) - 1)) : Kˣ) : K)
-
 /-- **The Markov parameter is `z_m = q^m / [m]_q`.** If the trace is the scalar `s`, then
 `s · [m]_q = q^m · Σ t`, with no division. -/
 theorem markov_value (q : Kˣ) {m : ℕ} (hm : 0 < m) (t : ℕ → K) (s : K)
     (hs : ∀ a b : Fin m, weightedTrace q m (fun k => t k) a b = if a = b then s else 0) :
-    s * qInt q m = (q : K) ^ m * ∑ k ∈ range m, t k := by
+    s * QStep.qIntSym (q : K) (↑q⁻¹ : K) m = (q : K) ^ m * ∑ k ∈ range m, t k := by
   have ht := (weights_forced q m t).1 ⟨s, hs⟩
   have hval : s = (q : K) ^ (2 * m - 1) * t 0 := by
     have h := hs ⟨m - 1, by omega⟩ ⟨m - 1, by omega⟩
@@ -246,17 +244,11 @@ theorem markov_value (q : Kˣ) {m : ℕ} (hm : 0 < m) (t : ℕ → K) (s : K)
     simp only [show m - 1 + 1 = m by omega, Ico_self, sum_empty, mul_zero, add_zero] at h
     rw [← h, ht (m - 1) (by omega), ← mul_assoc, ← pow_succ',
       show 2 * (m - 1) + 1 = 2 * m - 1 by omega]
-  rw [hval, qInt, mul_sum, mul_sum]
-  refine sum_congr rfl fun k hk => ?_
-  rw [ht k (mem_range.1 hk)]
-  have : q ^ (2 * m - 1) * q ^ (2 * (k : ℤ) - ((m : ℤ) - 1)) = q ^ m * q ^ (2 * k) := by
-    rw [← zpow_natCast, ← zpow_natCast, ← zpow_natCast, ← zpow_add, ← zpow_add]
-    congr 1
-    push_cast [show 1 ≤ 2 * m by omega]
-    ring
-  have h' := congrArg (Units.val) this
-  simp only [Units.val_mul, Units.val_pow_eq_pow_val] at h'
-  linear_combination t 0 * h'
+  have hpow : (q : K) ^ (2 * m - 1) = q ^ m * q ^ (m - 1) := by rw [← pow_add]; congr 1; omega
+  rw [hval, hpow, mul_assoc, mul_assoc, mul_left_comm _ (t 0),
+    QStep.pow_mul_qIntSym (Units.mul_inv q), mul_sum]
+  refine congrArg _ (sum_congr rfl fun k hk => ?_)
+  rw [ht k (mem_range.1 hk), ← pow_mul, mul_comm]
 
 /-- For two states the parameter is `z_D = q³/(q² + 1)`, the convention-D value. -/
 theorem markov_value_two (q : Kˣ) (t : ℕ → K) (s : K)
@@ -264,7 +256,8 @@ theorem markov_value_two (q : Kˣ) (t : ℕ → K) (s : K)
     s * ((q : K) ^ 2 + 1) = (q : K) ^ 3 * (t 0 + t 1) := by
   have hq : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
   have h := markov_value q (by norm_num) t s hs
-  simp [qInt, sum_range_succ] at h
+  rw [QStep.qIntSym_two] at h
+  simp only [sum_range_succ, sum_range_zero, zero_add] at h
   linear_combination (q : K) * h - s * hq
 
 end Weights

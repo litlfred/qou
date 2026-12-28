@@ -1,4 +1,5 @@
 import QOU.Core.QFaithfulObservableUniverseWitness
+import MathlibExt.QStepBasic
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -33,14 +34,12 @@ LaTeX: supports `prop:em-coupling-projection`, `prop:quantum-observable-universe
 
 namespace QOU.Observations.CouplingNotFixedByAxioms
 
+open QStep (qIntSym)
+
 universe w
 
-/-- The `q`-integer `[n] = q^{n-1} + q^{n-3} + ⋯ + q^{1-n}`, with `p` the inverse of `q`. -/
-def qInt {R : Type*} [CommRing R] (q p : R) (n : ℕ) : R :=
-  ∑ i ∈ Finset.range n, q ^ (n - 1 - i) * p ^ i
-
 /-- The inverse coupling `q · [9] · [10]` of `prop:em-coupling-projection`. -/
-def inverseCoupling {R : Type*} [CommRing R] (q p : R) : R := q * qInt q p 9 * qInt q p 10
+def inverseCoupling {R : Type*} [CommRing R] (q p : R) : R := q * qIntSym q p 9 * qIntSym q p 10
 
 section ring
 
@@ -84,25 +83,25 @@ theorem two_le_pow_add_pow {q p : R} (hp : 0 ≤ p) (hqp : q * p = 1) (j : ℕ) 
   linarith
 
 theorem qInt_nine {q p : R} (hqp : q * p = 1) :
-    qInt q p 9 = (q ^ 8 + p ^ 8) + (q ^ 6 + p ^ 6) + (q ^ 4 + p ^ 4) + (q ^ 2 + p ^ 2) + 1 := by
+    qIntSym q p 9 = (q ^ 8 + p ^ 8) + (q ^ 6 + p ^ 6) + (q ^ 4 + p ^ 4) + (q ^ 2 + p ^ 2) + 1 := by
   have e (a b : ℕ) : q ^ (a + b) * p ^ b = q ^ a := by
     rw [pow_add, mul_assoc, ← mul_pow, hqp, one_pow, mul_one]
   have e' (a b : ℕ) : q ^ b * p ^ (a + b) = p ^ a := by
     rw [pow_add, mul_left_comm, ← mul_pow, hqp, one_pow, mul_one]
-  simp only [qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  simp only [qIntSym, Finset.sum_range_succ, Finset.sum_range_zero]
   have := e 6 1; have := e 4 2; have := e 2 3; have := e 0 4
   have := e' 2 3; have := e' 4 2; have := e' 6 1
   norm_num at *
   linarith
 
 theorem qInt_ten {q p : R} (hqp : q * p = 1) :
-    qInt q p 10 = (q ^ 9 + p ^ 9) + (q ^ 7 + p ^ 7) + (q ^ 5 + p ^ 5) + (q ^ 3 + p ^ 3)
+    qIntSym q p 10 = (q ^ 9 + p ^ 9) + (q ^ 7 + p ^ 7) + (q ^ 5 + p ^ 5) + (q ^ 3 + p ^ 3)
       + (q ^ 1 + p ^ 1) := by
   have e (a b : ℕ) : q ^ (a + b) * p ^ b = q ^ a := by
     rw [pow_add, mul_assoc, ← mul_pow, hqp, one_pow, mul_one]
   have e' (a b : ℕ) : q ^ b * p ^ (a + b) = p ^ a := by
     rw [pow_add, mul_left_comm, ← mul_pow, hqp, one_pow, mul_one]
-  simp only [qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  simp only [qIntSym, Finset.sum_range_succ, Finset.sum_range_zero]
   have := e 7 1; have := e 5 2; have := e 3 3; have := e 1 4
   have := e' 1 4; have := e' 3 3; have := e' 5 2; have := e' 7 1
   norm_num at *
@@ -112,12 +111,12 @@ theorem qInt_ten {q p : R} (hqp : q * p = 1) :
 theorem inverseCoupling_ge {q p : R} (hq : 0 ≤ q) (hp : 0 ≤ p) (hqp : q * p = 1) :
     90 * q ≤ inverseCoupling q p := by
   have t := two_le_pow_add_pow hp hqp
-  have h9 : 9 ≤ qInt q p 9 := by
+  have h9 : 9 ≤ qIntSym q p 9 := by
     rw [qInt_nine hqp]; linarith [t 8, t 6, t 4, t 2]
-  have h10 : 10 ≤ qInt q p 10 := by
+  have h10 : 10 ≤ qIntSym q p 10 := by
     rw [qInt_ten hqp]; linarith [t 9, t 7, t 5, t 3, t 1]
-  have h90 : 90 ≤ qInt q p 9 * qInt q p 10 := by nlinarith
-  calc 90 * q ≤ (qInt q p 9 * qInt q p 10) * q := mul_le_mul_of_nonneg_right h90 hq
+  have h90 : 90 ≤ qIntSym q p 9 * qIntSym q p 10 := by nlinarith
+  calc 90 * q ≤ (qIntSym q p 9 * qIntSym q p 10) * q := mul_le_mul_of_nonneg_right h90 hq
     _ = inverseCoupling q p := by rw [inverseCoupling]; ring
 
 /-- A unit `s > 1` is generic. -/

@@ -20,7 +20,10 @@ namespace QOU.HyperbolicVolume.Angled
 
 open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing
 
-/-- **The completeness equations, on a spanning set of curves.** -/
+/-- **The completeness equations, on a spanning set of curves.** With `EdgeEquations` these are Thurston's gluing
+equations: `∑ log z = 2πi` around every edge, and `H(σ) = 0` for closed normal curves `σ` that span the homology.
+
+Cited result: angled-survey#definition:2.4 -/
 theorem completenessEquations_iff_exists_spans {n : ℕ} {G : Gluing n} (h : G.WellFormed) {p : Fin n × Fin 3 → ℝ}
     (hp : IsAngled G Real.pi p) (hE : EdgeEquations G (shape p)) :
     CompletenessEquations G (shape p) ↔ ∃ S : Set ((ℕ → Seg n) × ℕ), S.Finite ∧
