@@ -78,7 +78,8 @@ def main():
     qb = pinned_inputs.module_at(REGISTERED_INPUTS, "computations/probes/coulomb_shape_factor_qbessel_probe.py",
                                  "coulomb_shape_factor_qbessel_probe_pinned")
     hahn_exton_on_lattice, shell_f = qb.hahn_exton_on_lattice, qb.shell_f
-    ce = pinned_inputs.module_at(REGISTERED_INPUTS, "computations/coulomb_energy.py", "coulomb_energy_pinned")
+    ce = pinned_inputs.module_at(REGISTERED_INPUTS, "computations/coulomb_energy.py", "coulomb_energy_pinned",
+                                 pinned_inputs.COULOMB_DATA)
     alpha_em_hbar_c_mev_fm, nuclear_radius_fm = ce.alpha_em_hbar_c_mev_fm, ce.nuclear_radius_fm
     fz = {Z: f_of(Z) for Z in range(2, 51)}
     for Z in range(2, 51):

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T19:07:35.117818+00:00",
-  "commitSha": "4b27a5f10b780f2336a432b48af82eac2a0a6a24",
+  "computedAt": "2026-12-28T00:10:05.947309+00:00",
+  "commitSha": "238c8e860d2179098c1ca650650aaf2b1e3e4312",
   "assertions": [
     {
       "name": "predictions_named_in_preregistration",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 4,
   "computation": "coulomb-nodeless-shape",
   "scriptFile": "coulomb_nodeless_shape_probe.py",
-  "scriptHash": "17c0c885061c",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "534b7a93770b",
+  "scriptCommitSha": "9b685a2da7910ecb2bb171db14393e058ea0eee2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

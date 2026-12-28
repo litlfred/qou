@@ -23,14 +23,28 @@ def text_at(sha: str, relpath: str) -> str:
                           capture_output=True, text=True, check=True).stdout
 
 
-def module_at(sha: str, relpath: str, name: str):
+def module_at(sha: str, relpath: str, name: str, data: tuple = ()):
     """Import the module at `relpath` as it was at `sha`, under the name `name`.
+
+    The module is written into a temporary tree that mirrors the repository layout, so
+    a file it reads relative to its own location resolves inside that tree; list those
+    files (repository paths) in `data` and they are extracted there at the same commit.
     Its own imports resolve against the live tree."""
-    d = Path(tempfile.mkdtemp(prefix="pinned-"))
-    f = d / (name + ".py")
+    root = Path(tempfile.mkdtemp(prefix="pinned-"))
+    for p in data:
+        dst = root / p
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(text_at(sha, p), encoding="utf-8")
+    f = root / Path(relpath).parent / (name + ".py")
+    f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text_at(sha, relpath), encoding="utf-8")
     spec = importlib.util.spec_from_file_location(name, f)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[name] = mod
     spec.loader.exec_module(mod)
     return mod
+
+
+# Files coulomb_energy reads next to itself.
+COULOMB_DATA = ("computations/probes/coulomb-shape-factor-qbessel-probe.witness.json",
+                "computations/probes/coulomb-pshell-shape.witness.json")
