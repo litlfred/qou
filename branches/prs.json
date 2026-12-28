@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T13:42:19Z",
- "generatedBy": "preview-index.yml run 52306790974",
+ "generatedAt": "2026-12-28T13:59:57Z",
+ "generatedBy": "preview-index.yml run 52310015667",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -35,6 +35,81 @@
  },
  "prs": [
   {
+   "number": 21294,
+   "title": "Lean 4.35 port: fix parked analysis files, second half",
+   "stage": "draft",
+   "labels": [],
+   "head": "2876a3ed23e840e735a87abe966c9dcd31bef407",
+   "branch": "claude/project-thread-n18hsm",
+   "updatedAt": "2026-12-28T13:59:33Z",
+   "createdAt": "2026-12-28T13:25:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
+   }
+  },
+  {
+   "number": 21296,
+   "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
+   "stage": "draft",
+   "labels": [],
+   "head": "6b8202292c0b689c702d0d5654ff6546ad93da06",
+   "branch": "claude/project-thread-8i0qd2",
+   "updatedAt": "2026-12-28T13:52:24Z",
+   "createdAt": "2026-12-28T13:26:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
+   }
+  },
+  {
+   "number": 21295,
+   "title": "Lean 4.35 port: repair endomorphism, functor and tensor files",
+   "stage": "draft",
+   "labels": [],
+   "head": "e21011961474eb3a40585057b4f6b2873dd9cccf",
+   "branch": "claude/lean435-endo-categories-2026-12-28",
+   "updatedAt": "2026-12-28T13:51:07Z",
+   "createdAt": "2026-12-28T13:25:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
+  {
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "stage": "draft",
+   "labels": [],
+   "head": "ae8ff0bfb8a0e2a541207f6400d63e58a302e3b3",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T13:48:05Z",
+   "createdAt": "2026-12-28T13:10:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "2e9cad266411a6556b7780f3d4c90d622c7563bf",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T13:48:03Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
    "number": 21297,
    "title": "Lean v4.35 port: simplicial homology and group homology files",
    "stage": "draft",
@@ -47,98 +122,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
-   }
-  },
-  {
-   "number": 21276,
-   "title": "Lean: quote one proof where a whole proof was written out twice (Refs #18078)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a91851f86b5f627459c1b2b55232961e1e80343f",
-   "branch": "claude/project-thread-eajhj5",
-   "updatedAt": "2026-12-28T13:39:55Z",
-   "createdAt": "2026-12-28T13:08:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt85o9mGYu9PrgLAgNF"
-   }
-  },
-  {
-   "number": 21295,
-   "title": "Lean 4.35 port: repair endomorphism, functor and tensor files",
-   "stage": "draft",
-   "labels": [],
-   "head": "8e4ce0b092b4666cbd4fd891ff49a1889aa808fc",
-   "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T13:38:21Z",
-   "createdAt": "2026-12-28T13:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c7f8a15a318289519cdd4c7b45f5f367dbefa1e2",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T13:37:41Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
-   "number": 21296,
-   "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
-   "stage": "draft",
-   "labels": [],
-   "head": "afd872c97befd90633c2e717e16e93739741be5c",
-   "branch": "claude/project-thread-8i0qd2",
-   "updatedAt": "2026-12-28T13:32:34Z",
-   "createdAt": "2026-12-28T13:26:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
-   }
-  },
-  {
-   "number": 21294,
-   "title": "Lean 4.35 port: fix parked analysis files, second half",
-   "stage": "draft",
-   "labels": [],
-   "head": "2170db144e7e7b4fd8e8ea349919083c6a764dac",
-   "branch": "claude/project-thread-n18hsm",
-   "updatedAt": "2026-12-28T13:29:02Z",
-   "createdAt": "2026-12-28T13:25:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
-   }
-  },
-  {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
-   "stage": "draft",
-   "labels": [],
-   "head": "3f7b18f9ff05cd403152815e4ddda02e29075c46",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T13:26:58Z",
-   "createdAt": "2026-12-28T13:10:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
    }
   },
   {
@@ -238,21 +221,6 @@
    "createdAt": "2026-12-28T13:20:36Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21282,
-   "title": "Splitting the mass, the Kazhdan\u2013Lusztig basis, and four Hecke-algebra facts proved",
-   "stage": "ready",
-   "labels": [],
-   "head": "0b3dbf42b217f874f3ebbfea5c59a206177f1bd0",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T13:20:58Z",
-   "createdAt": "2026-12-28T13:12:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
   },
   {
    "number": 21243,
