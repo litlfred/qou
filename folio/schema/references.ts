@@ -1180,6 +1180,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "frenkel2007" },
   { id: "arinkin-gaitsgory2015" },
   { id: "gaitsgory-raskin2024-glc1" },
+  { id: "laumon1996" },
+  { id: "benzvi-nadler2016-betti" },
+  { id: "bogdanova2026-quantum-betti" },
 
   // ── Aganagic–Frenkel–Okounkov 2017 ─────────────────────────────
   { id: "aganagic2018" },

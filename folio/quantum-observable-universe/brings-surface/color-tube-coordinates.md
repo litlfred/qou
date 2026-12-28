@@ -6,4 +6,4 @@ Let $z = x_0/x_1 \in \mathbb{P}^1(\mathbb{C})$ be the weak ratio ([braid group a
 \end{equation}
 ```
 
-together with the space-like shift $\sigma = w_1 - z$. The *color vector* is $c = (c_r, c_g, c_b)$.
+together with the longitudinal shift $\sigma = w_1 - z$. The *color vector* is $c = (c_r, c_g, c_b)$.

@@ -267,6 +267,9 @@ import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumMatrixHighestWeight
 import BraidKnotOctonion.QuantumPairDecomposition
 import MathlibExt.QMat.Coaction
+import MathlibExt.QMellin.Basic
+import MathlibExt.QMellin.Torus
+import MathlibExt.QuantumLanglands.BettiTorus
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
 import BraidKnotOctonion.RSKSubstrateInstances
 import BraidKnotOctonion.RademacherReversible
@@ -824,12 +827,15 @@ import HeckeTemperleyLieb.ContentCasimir
 import HeckeTemperleyLieb.ConwayDegreeBound
 import HeckeTemperleyLieb.CoxeterCasimir
 import HeckeTemperleyLieb.CoxeterCommutingTransversal
+import HeckeTemperleyLieb.CoxeterCriterion
 import HeckeTemperleyLieb.CrossingConvexity
 import HeckeTemperleyLieb.DemazureFiberTrace
 import HeckeTemperleyLieb.DemazureStandardColumns
 import HeckeTemperleyLieb.DemazureTableaux
 import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
 import HeckeTemperleyLieb.DiagramDegreeBounds
+import HeckeTemperleyLieb.DiagramFixedSubgroup
+import HeckeTemperleyLieb.DiagramFold
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.DominoPatternCount
 import HeckeTemperleyLieb.ExplicitCentralIdempotentHecke
@@ -842,6 +848,8 @@ import HeckeTemperleyLieb.GCTMultiplicityObstruction
 import HeckeTemperleyLieb.GCTSchurMultiplicity
 import HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
+import HeckeTemperleyLieb.GenericHeckeAlgebra
+import HeckeTemperleyLieb.GenericHeckeBasis
 import HeckeTemperleyLieb.GenericParameter
 import HeckeTemperleyLieb.GenericParameterReal
 import HeckeTemperleyLieb.GeometricTailBound
@@ -1034,6 +1042,7 @@ import HeckeTemperleyLieb.TemperleyLiebWordBlocks
 import HeckeTemperleyLieb.TiltingTemperleyLieb
 import HeckeTemperleyLieb.TraceRadicalNondegenerate
 import HeckeTemperleyLieb.TwistUnconditional
+import HeckeTemperleyLieb.TypeBFixedSubgroup
 import HeckeTemperleyLieb.WedderburnConstruction
 import HeckeTemperleyLieb.WedderburnTraceDecomposition
 import HeckeTemperleyLieb.WenzlLevelStratum
@@ -1102,6 +1111,9 @@ import MathlibExt.CategoricalPolyJets
 import MathlibExt.CategoryTheory.EigenobjectSkyscraper
 import MathlibExt.CategoryTheory.Monoidal.InternalEnd
 import MathlibExt.CategoryTheory.Monoidal.TwistedCommAlgebra
+import MathlibExt.CategoryTheory.ModuleCategoryRigidity
+import MathlibExt.CategoryTheory.LinearDeformation
+import MathlibExt.CategoryTheory.NormalisingObject
 import MathlibExt.CauchyBinet
 import MathlibExt.CausalSite
 import MathlibExt.CechAveragedCochain
@@ -1415,6 +1427,7 @@ import MathlibExt.FibreCoendTwist
 import MathlibExt.FibreIsomGerbe
 import MathlibExt.FibrePowers
 import MathlibExt.FirstCoordinateShift
+import MathlibExt.FiveTermUnitCircle
 import MathlibExt.FiveTwoCubicSignature
 import MathlibExt.FiveTwoFiveTermArguments
 import MathlibExt.FiveTwoLevelSevenLadder
@@ -1762,6 +1775,7 @@ import MathlibExt.QuantumSixJ.TwoColour
 import MathlibExt.QuantumSixJ.ZeroColour
 import MathlibExt.QuantumStrings
 import MathlibExt.QuantumTorus
+import MathlibExt.QuantumTorusLocalization
 import MathlibExt.QuantumVectorModule
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances
@@ -2787,6 +2801,7 @@ import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.BraidsAndKnots.FreeProductWords
 import QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
 import QOU.BraidsAndKnots.FuchsianFormal
+import QOU.BraidsAndKnots.FullTurnReversal
 import QOU.BraidsAndKnots.GBSpectralSequenceConvergence
 import QOU.BraidsAndKnots.GBSpectralSequenceDSquared
 import QOU.BraidsAndKnots.GBSpectralSequenceE1
@@ -3059,6 +3074,8 @@ import QOU.BraidsAndKnots.StripTurn
 import QOU.BraidsAndKnots.StrongAJFigureEight
 import QOU.BraidsAndKnots.StrongAJFigureEightInstances
 import QOU.BraidsAndKnots.StrongAJFigureEightTheorem
+import QOU.BraidsAndKnots.StrongAJFigureEightTransfer
+import QOU.BraidsAndKnots.RecurrenceIdealLength
 import QOU.BraidsAndKnots.Su2SchurWeylForeclosure
 import QOU.BraidsAndKnots.SubstrateEWHypotheses
 import QOU.BraidsAndKnots.TFromTraceCyclicity
@@ -3140,6 +3157,7 @@ import QOU.BringsSurface.DirectionSphere
 import QOU.BringsSurface.BringPentagonsFiveCycles
 import QOU.BringsSurface.BringSymmetricDoubleCovers
 import QOU.BringsSurface.BringsSurfaceRoot
+import QOU.BringsSurface.MISWAbelianisationDiscrete
 import QOU.BringsSurface.ChartAlgebraCommRing
 import QOU.BringsSurface.ChartCartanOneSidedIdeals
 import QOU.BringsSurface.ChartNeutralityOtherReps
@@ -4541,6 +4559,7 @@ import QOU.LiftingDescent.SmoothAlgebra
 import QOU.LiftingDescent.TangentNoIntegral
 import QOU.LiftingDescent.TangentTorsors
 import QOU.LiftingDescent.Torsion
+import QOU.LiftingDescent.TowerLifting
 import QOU.LiftingDescent.TwistedDeformation
 import QOU.LiftingDescent.TwistedEquivalence
 import QOU.LiftingDescent.UqSl2Bialgebra
@@ -6064,6 +6083,8 @@ import QOU.PreTranscription.TraceMonoid.Prefix
 import QOU.PreTranscription.TraceMonoid.Site
 import QOU.QBeta.ClaspTrace
 import QOU.QBeta.HabiroDigitExpansion
+import QOU.QBeta.LadderKernelConstraints
+import QOU.QBeta.QDifferenceLadder
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
@@ -7925,6 +7946,7 @@ import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.Bridges.Periods.ZetaPeriodConjecture
 import QOU.Transcendental.Bridges.Periods.MZVPeriodConjecture
 import QOU.Transcendental.BringsSurface.CartanAbelianisation
+import QOU.Transcendental.BringsSurface.CartanMISW
 import QOU.Transcendental.BringsSurface.CartanExpKernel
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable
@@ -10370,6 +10392,8 @@ import QOU.Transcendental.MassTheory.CatalanConstantFold
 import QOU.Transcendental.MassTheory.CatalanConstantPos
 import QOU.Transcendental.MassTheory.CategoricalMassAtOneReal
 import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
+import QOU.Transcendental.MassTheory.Cl2PentagonUnitCircle
+import QOU.Transcendental.MassTheory.Cl2PentagonUnitCircle.ClosureIff
 import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.AnalyticOnNhdReflCombo
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.BallHalfSubsetReflDomain
@@ -11682,6 +11706,7 @@ import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsWithinLtOne
 import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsZero
 import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoOneSubNhdsWithinLtOne
 import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLogMulLogOneSubNhdsWithinLtOne
+import QOU.Transcendental.MathlibExt.DilogSeriesSummableIff
 import QOU.Transcendental.MathlibExt.DiscreteLinearGroup
 import QOU.Transcendental.MathlibExt.Dolbeault
 import QOU.Transcendental.MathlibExt.Dolbeault.DzAdd

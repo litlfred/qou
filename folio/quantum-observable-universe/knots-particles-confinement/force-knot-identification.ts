@@ -17,7 +17,7 @@ export default remark({
     "coulomb",
     "symplectic",
   ],
-  uses: ["rem:torus-knot-prime-powers"],
+  uses: ["rem:torus-knot-prime-powers", "def:reeb-time-loop"],
   authorNotes: [
     {
       kind: "note",
