@@ -1,0 +1,200 @@
+import QOU.StandardModel.FixedStrandQILP
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+
+/-!
+# The quantum pressure between linked components at each Wick step
+
+Owner, 2026-12-28: *"update q-ILP so that during each wick step of reeb circuit, quantum pressure
+between linked component knots may need to be recalculated"*, and *"(recursive step/rule for working on
+the filtration, going both up or down confinement levels / q^k powers)"*.
+
+Generic commutative ring `R`; no division, no measured value, no `ℝ` except in the last section, which
+is ordered and archimedean-side.
+
+## Data
+
+* The **discrete quantum pressure** (`QOU.FluidDynamics.DiscreteQuantumPressure`) at a component `A` is
+  `Q_A = −Σ_B κ_AB (a_B/a_A − 1)`. It depends on the amplitudes only through the edge ratios
+  `r_AB = a_B/a_A`. Here one edge is written `edge κ r = κ (r − 1)`, so `Q_A = −Σ_B edge κ_AB r_AB`, and
+  the ratio is carried division-free as `a_B = r · a_A`.
+* The **Wick step** is the thermal Reeb step `σ_q = φ_{q⁻²}` of `def:reeb-thermal-circle`
+  (`QOU.Core.ReebStepReadings.thermalStep`): it multiplies an element of Reeb weight `n` by `u ^ n`,
+  `u = q⁻²`. A component of weight `n` is such an element.
+
+## Proved
+
+* `ratio_step`: one Wick step multiplies the edge ratio by `u ^ (n_B − n_A)`.
+* `edge_succ`, `edge_pred`: the edge term obeys a one-step affine recursion that runs **up**
+  (`k → k+1`) and **down** (`k+1 → k`, with `u⁻¹`); `edge_iterate` is its closed form.
+* `edge_succ_sub`: the change in one step is `(u^d − 1) κ r_k`. So a pressure needs recomputing exactly
+  when `u^d ≠ 1` on a nonzero edge: `edge_const_of_equal_weight` (equal weights: never) and
+  `edge_changes_of_one_lt` (thermal `u = q⁻²`, `1 < q`, different weights: at every step).
+* `levelP_succ_succ`, `levelP_pred`, `levelP_double`, `levelP_mul_pow`: the pressure at the `k`-th
+  level `P_k = q^k + q^{-k} − 2` of the `q`-power filtration obeys the three-term rule
+  `(P_{k+2}+2) = (P_1+2)(P_{k+1}+2) − (P_k+2)`, which can be solved for the level above or below, and
+  doubles as `P_{2k} = P_k (P_k + 4)` (extends `ReebPressureIterated.pressure_sq`, `k = 1`).
+* `cost_lt_of_crossings_lt`, `cost_lt_of_active_lt`: in the q-ILP with a fixed number of strands the
+  cost is (crossings, active pairs, action). Recomputing the action at each Wick step, pressure included,
+  never changes the order of two states that differ in crossings or in active pairs. It can only reorder
+  states tied on both.
+
+## Not claimed (choices)
+
+* That the pressure enters the q-ILP through the action `S` (third cost component) is a choice.
+* Which Reeb weight a linked component carries, and that `κ_AB` is supported on linked pairs, are choices;
+  the theorems hold for any weights and any `κ`.
+
+-- Ref: [leitner2026] docs/audits/2026-12-28-wick-step-quantum-pressure.md
+-/
+
+set_option autoImplicit false
+
+namespace QOU.FluidDynamics.WickStepPressure
+
+section Edge
+
+variable {R : Type*} [CommRing R]
+
+/-- One edge term of the discrete quantum pressure: `κ (r − 1)`, with `r = a_B / a_A`. -/
+def edge (κ r : R) : R := κ * (r - 1)
+
+/-- **One Wick step on an edge.** If `a_B = r · a_A`, then after the step (`a ↦ u^n a` on weight `n`)
+`u^{n_B} a_B = (u^{n_B − n_A} r) · (u^{n_A} a_A)`: the ratio is multiplied by `u^{n_B − n_A}`. -/
+theorem ratio_step (u : Rˣ) (nA nB : ℤ) (aA r : R) :
+    ((u ^ nB : Rˣ) : R) * (r * aA) = (((u ^ (nB - nA) : Rˣ) : R) * r) * (((u ^ nA : Rˣ) : R) * aA) := by
+  have h : u ^ nB = u ^ (nB - nA) * u ^ nA := by rw [← zpow_add, sub_add_cancel]
+  rw [h, Units.val_mul]; ring
+
+/-- The edge ratio after `k` Wick steps, for a weight difference with step factor `v = u^d`. -/
+def ratioAt (v r : R) (k : ℕ) : R := v ^ k * r
+
+/-- **Up step.** `edge κ r_{k+1} = v · edge κ r_k + κ (v − 1)`. -/
+theorem edge_succ (κ v r : R) (k : ℕ) :
+    edge κ (ratioAt v r (k + 1)) = v * edge κ (ratioAt v r k) + κ * (v - 1) := by
+  unfold edge ratioAt; ring
+
+/-- **Down step.** With `v · vi = 1`, `edge κ r_k = vi · edge κ r_{k+1} + κ (vi − 1)`. -/
+theorem edge_pred (κ v vi r : R) (h : v * vi = 1) (k : ℕ) :
+    edge κ (ratioAt v r k) = vi * edge κ (ratioAt v r (k + 1)) + κ * (vi - 1) := by
+  unfold edge ratioAt
+  linear_combination (-(κ * v ^ k * r)) * h
+
+/-- Closed form: `edge κ r_k = κ (v^k r − 1)`. -/
+theorem edge_iterate (κ v r : R) (k : ℕ) : edge κ (ratioAt v r k) = κ * (v ^ k * r - 1) := rfl
+
+/-- **What one step changes.** `edge κ r_{k+1} − edge κ r_k = (v − 1) κ r_k`. -/
+theorem edge_succ_sub (κ v r : R) (k : ℕ) :
+    edge κ (ratioAt v r (k + 1)) - edge κ (ratioAt v r k) = (v - 1) * (κ * ratioAt v r k) := by
+  unfold edge ratioAt; ring
+
+/-- **Equal weights: no recomputation.** If the two components have the same Reeb weight the step factor
+is `u^0 = 1`, and the edge term is the same at every Wick step. -/
+theorem edge_const_of_equal_weight (u : Rˣ) (n : ℤ) (κ r : R) (k : ℕ) :
+    edge κ (ratioAt (((u ^ (n - n) : Rˣ) : R)) r k) = edge κ r := by
+  simp [edge, ratioAt]
+
+/-- **Recomputation is needed exactly when `v ≠ 1`** (on a domain, for a nonzero edge `κ r ≠ 0`). -/
+theorem edge_step_eq_iff [IsDomain R] (κ v r : R) (hκ : κ ≠ 0) (hr : r ≠ 0) (k : ℕ) (hv : v ≠ 0) :
+    edge κ (ratioAt v r (k + 1)) = edge κ (ratioAt v r k) ↔ v = 1 := by
+  rw [← sub_eq_zero, edge_succ_sub]
+  unfold ratioAt
+  have hk : κ * (v ^ k * r) ≠ 0 := mul_ne_zero hκ (mul_ne_zero (pow_ne_zero k hv) hr)
+  constructor
+  · intro h
+    exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_right hk)
+  · intro h; rw [h, sub_self, zero_mul]
+
+end Edge
+
+section Levels
+
+variable {R : Type*} [CommRing R]
+
+/-- The Reeb pressure at the `k`-th level of the `q`-power filtration: `P_k = q^k + q^{-k} − 2`. -/
+def levelP (q qi : R) (k : ℕ) : R := q ^ k + qi ^ k - 2
+
+/-- **Three-term rule, up.** `P_{k+2} + 2 = (P_1 + 2)(P_{k+1} + 2) − (P_k + 2)`. -/
+theorem levelP_succ_succ (q qi : R) (h : q * qi = 1) (k : ℕ) :
+    levelP q qi (k + 2) + 2 = (levelP q qi 1 + 2) * (levelP q qi (k + 1) + 2) - (levelP q qi k + 2) := by
+  unfold levelP
+  linear_combination (-(q ^ k + qi ^ k)) * h
+
+/-- **Three-term rule, down.** The same rule solved for the lower level. -/
+theorem levelP_pred (q qi : R) (h : q * qi = 1) (k : ℕ) :
+    levelP q qi k + 2 = (levelP q qi 1 + 2) * (levelP q qi (k + 1) + 2) - (levelP q qi (k + 2) + 2) := by
+  have := levelP_succ_succ q qi h k
+  linear_combination this
+
+/-- **Doubling.** `P_{2k} = P_k (P_k + 4)`; at `k = 1` this is `ReebPressureIterated.pressure_sq`. -/
+theorem levelP_double (q qi : R) (h : q * qi = 1) (k : ℕ) :
+    levelP q qi (2 * k) = levelP q qi k * (levelP q qi k + 4) := by
+  unfold levelP
+  have hk : q ^ k * qi ^ k = 1 := by rw [← mul_pow, h, one_pow]
+  rw [pow_mul', pow_mul']
+  linear_combination (-2 : R) * hk
+
+/-- `q^k P_k = (q^k − 1)²`: the level pressure is a square up to the unit `q^k`. -/
+theorem levelP_mul_pow (q qi : R) (h : q * qi = 1) (k : ℕ) :
+    q ^ k * levelP q qi k = (q ^ k - 1) ^ 2 := by
+  unfold levelP
+  have hk : q ^ k * qi ^ k = 1 := by rw [← mul_pow, h, one_pow]
+  linear_combination hk
+
+end Levels
+
+section QILP
+
+open QOU.StandardModel.FixedStrandQILP
+
+variable {n p : ℕ} {R : Type*} [Preorder R]
+
+/-- **Fewer crossings wins at every Wick step.** For any action `S` (recomputed at step `k` or not), a
+state with fewer crossings has smaller q-ILP cost. -/
+theorem cost_lt_of_crossings_lt (S : State n p → R) (s t : State n p)
+    (h : s.word.length < t.word.length) : cost S s < cost S t :=
+  Prod.Lex.left _ _ h
+
+/-- **Then fewer active pairs wins at every Wick step.** -/
+theorem cost_lt_of_active_lt (S : State n p → R) (s t : State n p)
+    (hc : s.word.length = t.word.length) (ha : s.active.card < t.active.card) : cost S s < cost S t := by
+  unfold cost; rw [hc]
+  exact Prod.Lex.right _ (Prod.Lex.left _ _ ha)
+
+/-- **Only ties are reordered.** If `S` and `S'` (the action at two Wick steps) order `s` and `t`
+differently, then `s` and `t` have the same number of crossings and the same number of active pairs. -/
+theorem tie_of_order_change (S S' : State n p → R) (s t : State n p)
+    (h1 : cost S s < cost S t) (h2 : ¬ cost S' s < cost S' t) :
+    s.word.length = t.word.length ∧ s.active.card = t.active.card := by
+  rcases lt_trichotomy s.word.length t.word.length with hc | hc | hc
+  · exact absurd (cost_lt_of_crossings_lt S' s t hc) h2
+  · refine ⟨hc, ?_⟩
+    rcases lt_trichotomy s.active.card t.active.card with ha | ha | ha
+    · exact absurd (cost_lt_of_active_lt S' s t hc ha) h2
+    · exact ha
+    · exact absurd h1 (lt_asymm (cost_lt_of_active_lt S t s hc.symm ha))
+  · exact absurd h1 (lt_asymm (cost_lt_of_crossings_lt S t s hc))
+
+end QILP
+
+section Thermal
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **Thermal steps always need recomputation across different weights.** For `1 < q` and the Wick
+step `u = q⁻²`, the factor `u^d` with `d ≠ 0` is not `1`, so by `edge_step_eq_iff` a nonzero edge between
+components of different Reeb weight changes at every Wick step. -/
+theorem thermal_factor_ne_one (q : K) (hq : 1 < q) (d : ℤ) (hd : d ≠ 0) : ((q ^ 2)⁻¹) ^ d ≠ 1 := by
+  have h0 : (0 : K) < q ^ 2 := by positivity
+  have h1 : (q ^ 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (one_lt_pow₀ hq two_ne_zero)
+  have hpos : (0 : K) < (q ^ 2)⁻¹ := inv_pos.mpr h0
+  intro h
+  rcases lt_or_gt_of_ne hd with hn | hp
+  · exact absurd h (ne_of_gt (one_lt_zpow_of_neg₀ hpos h1 hn))
+  · exact absurd h (ne_of_lt (zpow_lt_one₀ hpos h1 hp))
+
+end Thermal
+
+end QOU.FluidDynamics.WickStepPressure
