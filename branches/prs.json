@@ -1,14 +1,14 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T08:35:55Z",
- "generatedBy": "preview-index.yml run 52257807699",
- "checksIncluded": false,
+ "generatedAt": "2026-12-28T08:36:05Z",
+ "generatedBy": "Merge the queue of ready qou PRs",
+ "checksIncluded": true,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
   "session": "https://claude.ai/code/session_01Qmmkt7UnF4zS51fUvHvmxc",
   "activeSince": "2026-12-27T18:30:27Z",
-  "lastRefresh": "2026-12-27T20:22:33Z"
+  "lastRefresh": "2026-12-28T08:36:05Z"
  },
  "mergeTrain": null,
  "previews": {
@@ -94,6 +94,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -157,6 +163,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU6Yy5JYPqETyfPbKQ78JJq"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -172,6 +184,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -187,6 +205,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -199,7 +223,13 @@
    "updatedAt": "2026-12-28T05:25:54Z",
    "createdAt": "2026-12-28T04:09:26Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 20831,
@@ -216,6 +246,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -231,6 +267,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -246,6 +288,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -258,7 +306,13 @@
    "updatedAt": "2026-12-28T02:42:35Z",
    "createdAt": "2026-12-27T21:54:54Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 21129,
@@ -275,6 +329,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -304,7 +364,13 @@
    "updatedAt": "2026-12-28T01:18:35Z",
    "createdAt": "2026-12-28T01:18:32Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 21100,
@@ -318,7 +384,13 @@
    "updatedAt": "2026-12-28T01:02:43Z",
    "createdAt": "2026-12-28T01:02:36Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 21095,
@@ -333,6 +405,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PRkctqhpxLtkwexu37SZD"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -350,6 +428,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -365,6 +449,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -395,6 +485,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -410,6 +506,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -422,7 +524,13 @@
    "updatedAt": "2026-12-27T22:52:20Z",
    "createdAt": "2026-12-27T22:52:20Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 21044,
@@ -449,6 +557,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -463,7 +577,13 @@
    "updatedAt": "2026-12-27T21:21:51Z",
    "createdAt": "2026-12-27T21:20:59Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 20886,
