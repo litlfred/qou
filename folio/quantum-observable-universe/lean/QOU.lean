@@ -8841,6 +8841,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldLift
 import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
 import QOU.BraidsAndKnots.NeumannFrames.Tilt
 import QOU.BraidsAndKnots.NeumannFrames.Transl
+import QOU.BraidsAndKnots.ThreeStrandRings
 import QOU.Core.AngledGluingAlternating
 import QOU.Core.AngledGluingDual
 import QOU.Core.FigureEightCusp
