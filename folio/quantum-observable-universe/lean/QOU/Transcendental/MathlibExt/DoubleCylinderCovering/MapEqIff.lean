@@ -23,13 +23,15 @@ variable {G : Type v} [Group G] (ρX : G →* End X) (ρY : G →* End Y) (ρV :
 /-- The action of `G` on the double mapping cylinder. -/
 noncomputable def deck : G →* End (doubleCylinder f g) where
   toFun s := .of (map (ρX s).asHom (ρY s).asHom (ρV s).asHom (hf s) (hg s))
-  map_one' := End.ext <| (map_congr (h := hf 1) (h' := hg 1) (congrArg End.asHom ρX.map_one)
-    (congrArg End.asHom ρY.map_one) (congrArg End.asHom ρV.map_one)).trans (map_id f g)
-  map_mul' s t := End.ext <| (map_congr (h := hf (s * t)) (h' := hg (s * t))
-    (congrArg End.asHom (ρX.map_mul s t))
-    (congrArg End.asHom (ρY.map_mul s t)) (congrArg End.asHom (ρV.map_mul s t))).trans
-      (map_comp (ρX t).asHom (ρY t).asHom (ρV t).asHom (hf t) (hg t)
-        (ρX s).asHom (ρY s).asHom (ρV s).asHom (hf s) (hg s))
+  map_one' := by
+    refine End.ext (Eq.trans ?_ (map_id f g))
+    exact map_congr (h := hf 1) (h' := hg 1) (congrArg End.asHom ρX.map_one) (congrArg End.asHom ρY.map_one)
+      (congrArg End.asHom ρV.map_one)
+  map_mul' s t := by
+    refine End.ext (Eq.trans ?_ (map_comp (ρX t).asHom (ρY t).asHom (ρV t).asHom (hf t) (hg t)
+      (ρX s).asHom (ρY s).asHom (ρV s).asHom (hf s) (hg s)))
+    exact map_congr (h := hf (s * t)) (h' := hg (s * t)) (congrArg End.asHom (ρX.map_mul s t))
+      (congrArg End.asHom (ρY.map_mul s t)) (congrArg End.asHom (ρV.map_mul s t))
 
 variable {ρX ρY ρV} {a : X ⟶ X'} {b : Y ⟶ Y'} {c : V ⟶ V'} (h : a ≫ f' = f ≫ b)
   (h' : a ≫ g' = g ≫ c)
