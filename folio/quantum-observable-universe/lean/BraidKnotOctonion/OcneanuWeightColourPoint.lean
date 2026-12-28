@@ -108,45 +108,4 @@ theorem ocneanuWeight_colourPoint_oneCubed_ne_zero [Nontrivial R] (q : R) (hq : 
     ocneanuWeight q (wenzlZR q 3) (YoungDiagram.ofRowLens [1, 1, 1] (by decide)) ≠ 0 :=
   (ocneanuWeight_colourPoint_oneCubed_isUnit q hq hS h2 h4 h6).ne_zero
 
-/-- **Every item of the page on the colour point.** Let `z N = Q ^ N / (q [N])` with `Q = q ^ 2` and
-`q, [N]` units. (1) A diagram with four or more rows has weight zero at `z 3`. (2) If `q² − 1`,
-`q⁴ − 1` and `q⁶ − 1` are units, the weight of `(1,1,1)` at `z 3` is a unit, and nonzero in a
-nonzero ring. The family: `z (N + 1) = q ^ (2 N + 1) / [N + 1]`, with `z 2 = q ^ 3 / (q² + 1)` and
-`z 3 = q ^ 5 / (1 + q² + q⁴)`; at every level the weight at `z N` is the product in hook-content form;
-and a diagram with more than `N` rows has weight zero at `z N`. -/
-theorem colour_point_every_item (q : R) (hq : IsUnit q) :
-    (IsUnit (1 + q ^ 2 + (q ^ 2) ^ 2) →
-      wenzlZR q 3 = q ^ 5 * Ring.inverse (1 + q ^ 2 + q ^ 4) ∧
-      (∀ mu : YoungDiagram, 4 ≤ mu.colLen 0 → ocneanuWeight q (wenzlZR q 3) mu = 0) ∧
-      (IsUnit (q ^ 2 - 1) → IsUnit (q ^ 4 - 1) → IsUnit (q ^ 6 - 1) →
-        IsUnit (ocneanuWeight q (wenzlZR q 3) (YoungDiagram.ofRowLens [1, 1, 1] (by decide))) ∧
-        ((1 : R) ≠ 0 →
-          ocneanuWeight q (wenzlZR q 3) (YoungDiagram.ofRowLens [1, 1, 1] (by decide)) ≠ 0))) ∧
-    wenzlZR q 2 = q ^ 3 * Ring.inverse (q ^ 2 + 1) ∧
-    (∀ N, wenzlZR q (N + 1) = q ^ (2 * N + 1) * Ring.inverse (levelBracket (N + 1) (q ^ 2))) ∧
-    ∀ N, IsUnit (levelBracket N (q ^ 2)) → ∀ mu : YoungDiagram,
-      ocneanuWeight q (wenzlZR q N) mu
-        = (q ^ 2) ^ (∑ x ∈ mu.cells, x.1) *
-          (∏ x ∈ mu.cells, (1 - QOU.QInteger.ringZpow (q ^ 2) ((N : ℤ) + ((x.2 : ℤ) - x.1))) *
-            Ring.inverse (1 - (q ^ 2) ^ hook mu x)) *
-          Ring.inverse (levelBracket N (q ^ 2) ^ mu.cells.card) ∧
-      (N < mu.colLen 0 → ocneanuWeight q (wenzlZR q N) mu = 0) := by
-  have key : ∀ N, IsUnit (levelBracket N (q ^ 2)) → ∀ mu : YoungDiagram, N < mu.colLen 0 →
-      ocneanuWeight q (wenzlZR q N) mu = 0 := by
-    intro N hN mu h
-    have hmem : (N, 0) ∈ mu.cells := by
-      rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_colLen]; exact h
-    have e := ocneanuNumFactor_wenzlZR q hq hN N 0
-    rw [add_zero, sub_self, zero_mul] at e
-    rw [ocneanuWeight, Finset.prod_eq_zero hmem e, zero_mul]
-  refine ⟨fun hS => ?_, ?_, wenzlZR_succ q hq, fun N hN mu => ⟨?_, key N hN mu⟩⟩
-  · have hS' : IsUnit (levelBracket 3 (q ^ 2)) := by rw [levelBracket_three]; exact hS
-    refine ⟨?_, fun mu h => key 3 hS' mu h, fun h2 h4 h6 => ⟨?_, fun h1 => ?_⟩⟩
-    · rw [wenzlZR_succ q hq 2, levelBracket_three, ← pow_mul]
-    · exact ocneanuWeight_colourPoint_oneCubed_isUnit q hq hS' h2 h4 h6
-    · haveI : Nontrivial R := ⟨1, 0, h1⟩
-      exact ocneanuWeight_colourPoint_oneCubed_ne_zero q hq hS' h2 h4 h6
-  · rw [wenzlZR_succ q hq 1, levelBracket_two, add_comm (1 : R)]
-  · rw [ocneanuWeight_wenzlZR q hq hN]; rfl
-
 end QOU.SchurWeyl

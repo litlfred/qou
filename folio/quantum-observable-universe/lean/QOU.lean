@@ -5928,6 +5928,7 @@ import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.QuantumGroup.CayleyBranchCuts
+import QOU.QuantumGroup.ChartRowWeights
 import QOU.QuantumGroup.FormalProjectiveCayleyTower
 import QOU.QuantumGroup.PodlesFamilyBring
 import QOU.QuantumGroup.GaloisOuterSwap
@@ -16807,9 +16808,11 @@ import MathlibExt.FreeFiniteDual
 import HeckeTemperleyLieb.MarkovQuotientWeakCounit
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.BringThetaOrbits
+import BraidKnotOctonion.ColourPointEveryItem
 import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
+import MathlibExt.InvariantQuadraticFormZeroSum
 import MathlibExt.VolumeCharge
 import QOU.Transcendental.Core.BetaDictionary
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.Relabelling
