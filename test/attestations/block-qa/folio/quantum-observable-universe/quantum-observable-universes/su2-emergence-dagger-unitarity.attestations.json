@@ -222,19 +222,20 @@
       },
       {
         "field_hash": {
-          "md": "003cf5e5bfca",
-          "ts": "bb1a7979f9e1",
-          "lean": "c095e3ad39cb",
-          "lean_statement": "76a4106c8de6"
+          "md": "156a57e0ba59",
+          "ts": "88bf58f1f465",
+          "lean": "3e215b400624",
+          "lean_statement": "3eba9af54857"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "claude-opus-5-6",
           "version": "v1"
         },
-        "reviewed_tree": "100f8a1a8139759970c130f8759f068a8a67004b",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+        "reviewed_tree": "6999a33e53553fe7fa62522a5d36d0239c05703a",
+        "evidence": "QOU.su2_emergence_dagger_unitarity, QOU.su2_emergence_gauge_group_unitary",
+        "notes": "Statement and Lean agree over a commutative ring with involution in any finite size; same evaluation on basis vectors."
       }
     ],
     "proof-rater-strategy-clarity": [

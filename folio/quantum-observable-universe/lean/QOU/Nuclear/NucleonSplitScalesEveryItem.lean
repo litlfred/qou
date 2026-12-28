@@ -38,14 +38,14 @@ theorem nucleon_split_scales_every_item {R : Type*} [CommRing R] :
     have e : M * Di ^ 2 = 2 * (c₁ * E₀) * qi := by
       linear_combination (-(M * Di ^ 2)) * hq - Di ^ 2 * qi * hE +
         2 * (c₁ * E₀) * qi * (D * Di + 1) * hD
-    have e2 : 2 * (f ^ 2 * a ^ 2 * Q ^ 2 * M * c₁) * E₀ * Gi ^ 2 = q := by
-      linear_combination q * hG2 - q * f ^ 2 * a ^ 2 * Q ^ 2 * M * Gi ^ 2 * e -
+    have e2 : q = 2 * (f ^ 2 * a ^ 2 * Q ^ 2 * M * c₁) * E₀ * Gi ^ 2 := by
+      linear_combination -(q * hG2) + q * f ^ 2 * a ^ 2 * Q ^ 2 * M * Gi ^ 2 * e +
         2 * (f ^ 2 * a ^ 2 * Q ^ 2 * M * c₁) * E₀ * Gi ^ 2 * hq
     have e3 : f ^ 2 * a ^ 2 * Q ^ 2 * c₁ * M * (fi ^ 2 * ai ^ 2 * Qi ^ 2 * ci * Mi) = 1 := by
       have : (f * fi) ^ 2 * (a * ai) ^ 2 * (Q * Qi) ^ 2 * (c₁ * ci) * (M * Mi) = 1 := by
         rw [hf, ha, hQ, hc1, hM]; ring
       linear_combination this
-    linear_combination (-(4 * L ^ 2 * E₀ ^ 2 * Gi ^ 2)) * e3 +
+    linear_combination (-(4 * L ^ 2 * E₀ ^ 2 * Gi ^ 2)) * e3 -
       2 * L ^ 2 * E₀ * (fi ^ 2 * ai ^ 2 * Qi ^ 2 * ci * Mi) * e2
 
 end QOU.Nuclear.NucleonSplitTwoScale

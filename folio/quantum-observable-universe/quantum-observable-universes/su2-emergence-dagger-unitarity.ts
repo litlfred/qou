@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   authorNotes: [
-    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.su2_emergence_gauge_group_unitary. Axioms propext, Classical.choice, Quot.sound at most. Issue #21258." },
+    { kind: "status", date: "2026-12-28", body: "Bean qou-yoqw: restated over a commutative ring with involution, in any finite size (`QOU.su2_emergence_dagger_unitarity`); before, over the complex numbers and for size two. The empty classes `SU2EmergenceVolumeDeterminant` and `SU2EmergenceDaggerUnitarity` were retired." },
     {
       kind: "status",
       date: "2026-12-01",
@@ -10,10 +10,10 @@ export default lemma({
     },
   ],
   label: "lem:su2-emergence-dagger-unitarity",
-  lean: { ref: "qou:QOU.su2_emergence_gauge_group_unitary",
+  lean: { ref: "qou:QOU.su2_emergence_dagger_unitarity",
     validation: "leanok",
   },
-  title: "Inner-product-preserving $2 \\times 2$ matrices lie in $\\mathrm{U}(2)$",
+  title: "Matrices that preserve the standard pairing are unitary",
   tags: ["frobenius", "dagger", "unitarity", "u2"],
   uses: [
     "prop:fiber-adjoint-involution",
