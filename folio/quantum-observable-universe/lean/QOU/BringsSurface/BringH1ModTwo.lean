@@ -475,4 +475,41 @@ theorem h1Equiv2_equivariant (σ : Dart) (x : H1 R) :
   phi2_equivariant h2 σ x
 
 end Equiv
+/-! ## Every item of the proposition in one statement -/
+
+/-- **Every item of `prop:bring-h1-mod-two`**, over a commutative ring `R` with `2 = 0`. The eight chains `cy p` have values `0` and
+`1`, and their boundary at every vertex is even. The periods over them give an `R`-linear isomorphism from `H¹(Bring; R)` to
+`R^{2 × 4}`. Under it `σ ∈ S₅` acts by `sgn(σ) std(σ)` on each row, where `std(σ) x` extends `x` to `(x₀, …, x₃, -Σ xᵢ)`, permutes
+the coordinates by `σ` and keeps the first four; and the sign is `1`. -/
+theorem bring_h1_mod_two_every_item {R : Type*} [CommRing R] (h2 : (2 : R) = 0) :
+    (∀ p n, cy p n = 0 ∨ cy p n = 1) ∧
+    (∀ p : Fin 2 × Fin 4, ∀ n : Fin 120, ((cy p (rA n) - cy p n) + (cy p (rA (rS n)) - cy p (rS n))
+      + (cy p (rA (rS (rS n))) - cy p (rS (rS n))) + (cy p (rA (rS (rS (rS n)))) - cy p (rS (rS (rS n))))) % 2 = 0) ∧
+    ∃ Φ : H1 R ≃ₗ[R] (Fin 2 × Fin 4 → R), (∀ (z : Z1 R) p, Φ (Submodule.Quotient.mk z) p = ∑ g, (cy p (code g) : R) * z.1 g) ∧
+      ∀ (σ : Dart) (x : H1 R) (a : Fin 2) (j : Fin 4),
+        Φ ((h1Rep (R := R) σ) x) (a, j) =
+          sgnR σ * (Fin.snoc (fun k => Φ x (a, k)) (-∑ k, Φ x (a, k)) : Fin 5 → R) (σ⁻¹ j.castSucc) ∧
+        (sgnR σ : R) = 1 := by
+  refine ⟨fun p n => ?_, cy_cycle, h1Equiv2 h2, fun z p => period2_apply z p, fun σ x a j => ⟨?_, ?_⟩⟩
+  · simp only [cy, bitAt]; omega
+  · rw [h1Equiv2_equivariant h2, tgt_apply]
+    congr 1
+    change ∑ k : Fin 4, (∑ c : Fin 5, (∑ b : Fin 5, (if b = j.castSucc then (1 : R) else 0) * (if σ c = b then 1 else 0)) *
+      (if c = k.castSucc then 1 else if c = Fin.last 4 then -1 else 0)) * h1Equiv2 h2 x (a, k) = _
+    have e : ∀ c : Fin 5, (∑ b : Fin 5, (if b = j.castSucc then (1 : R) else 0) * (if σ c = b then 1 else 0)) =
+        if c = σ⁻¹ j.castSucc then 1 else 0 := fun c => by
+      simp [Equiv.Perm.eq_inv_iff_eq]
+    simp only [e]
+    simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    generalize σ⁻¹ j.castSucc = c
+    refine Fin.lastCases ?_ (fun i => ?_) c
+    · rw [Fin.snoc_last]
+      simp [-Fin.reduceLast, fun k : Fin 4 => (Fin.castSucc_lt_last k).ne']
+    · rw [Fin.snoc_castSucc]
+      simp [-Fin.reduceLast, (Fin.castSucc_lt_last _).ne]
+  · unfold sgnR
+    rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with e | e <;> rw [e]
+    · simp
+    · simpa using neg_eq_self h2 (1 : R)
+
 end QOU.BringsSurface.BringH1ModTwo

@@ -76,6 +76,22 @@
         "reviewed_at": "2026-12-07T23:32:14.592Z",
         "reviewed_sha": "e4298d4899ef08f7d866268afed2aa53e7e71225",
         "evidence": "Re-reviewed after the Markov/uniqueness sentence was added. Markov property (value on x e_M equals value on x, delta = [2]) = AetherTLCellMarkov.tl_markov (unnormalised form; hypotheses qt = 1, delta = q + t). Uniqueness up to c_0 given [1]..[j] units, via Jones-Wenzl characters = AetherTLCellMarkovJW.tlTower_indicator and tl_weights_unique' (hypothesis: all qd units, stated as 'when [1]..[j] are units'). Branching sentence = cellChar_incl; parts (a)-(f) unchanged as in the previous entries. No claim beyond the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "6eb249b8e6ad",
+          "ts": "538e9a9765d0",
+          "lean": "04e737607413",
+          "lean_statement": "3da3f93f6cd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e14b230336cc0f8de01b59354330a694d6c5c54",
+        "evidence": "Read the page, its proof and the named *_every_item Lean theorem side by side: every item of the statement is a clause of the theorem over the stated ring with the stated hypotheses, and the narrative proof uses the same steps as the Lean proof (qou-elvi)."
       }
     ]
   }
