@@ -36,3 +36,5 @@ Signed on two clauses:
 The file is in the project folder `second-readings/`, with the same three axioms.
 
 Checked in the paper afterwards: section 6 says "Except when a is one of the 8 values", with exactly these eight. The hardness at all other points is (6-8), called a conjecture there and said to be proved by Vertigan. So cite Vertigan for the hardness as well.
+
+**Two clauses settled, read at cf79d2d2b0.** (1) Riemann-Hurwitz: the fibres are the orbits of the group of the two exchanges, the target is a compact surface of genus 0, the formula is no longer assumed, and the sentence on 14 branch points is removed. (2) Force carriers: the page speaks of the first cohomology of the Bring map over rings in which 30 is a unit, as the theorem does, and the paragraph on crossing numbers is removed. The page on the Jones polynomial is read separately, on qou-elwh.

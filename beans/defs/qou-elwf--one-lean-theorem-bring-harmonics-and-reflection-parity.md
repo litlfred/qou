@@ -31,3 +31,5 @@ Signed on one clause:
 1. **Reflection parity, the curve.** The page says that `S₅` permutes the coordinates and that `c̄` is their complex conjugation. In `bring_reflection_parity_every_item` the isomorphism `Φ` and the antiholomorphic involution `c` have no relation to the coordinates. `bring_conjugation` has both relations, for the embedding `F`. Take them into the item.
 
 Beardon's result on isometries is now in a remark outside the statement, which is right.
+
+**Clause settled, read at cf79d2d2b0.** `bring_reflection_parity_every_item` has the embedding `F`, with `Φ` as the permutation of the coordinates and `c` as their complex conjugation. Both pages are signed. Compiled here; axioms propext, Classical.choice, Quot.sound.
