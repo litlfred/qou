@@ -32,14 +32,22 @@ LEAN = os.path.join(REPO, "folio", "quantum-observable-universe", "lean")
 OUT = os.path.join(REPO, "docs", "coordination", "lean-placement-plan.json")
 
 LIBS = ["MathlibExt", "QCalculus", "TwistedFrobeniusHopf", "ToricConicOpt",
-        "CompactQuantumMetrics", "HeckeTemperleyLieb", "BraidKnotOctonion", "QOU"]
+        "CompactQuantumMetrics", "HeckeTemperleyLieb", "BraidKnotOctonion", "ElectricalNetworks", "QOU"]
 CORE_LIBS = set(LIBS) - {"QOU"}
 # Prefixes inside QOU that were always meant as core (Mathlib extensions).
 CORE_PREFIXES = ("QOU.MathlibExt", "QOU.Transcendental.MathlibExt")
-# Prefixes inside QOU the owner keeps in the paper even when model-free by the
-# vocabulary test: QOU.Electrical holds the 17 QOU-specific network modules moved
-# back from ElectricalNetworks (volume-structure card, 2026-12-28).
-PAPER_PREFIXES = ("QOU.Electrical.",)
+# Modules the owner assigns to the paper even though the vocabulary test calls
+# them core: the 17 QOU-specific network modules (volume-structure card,
+# 2026-12-28, option C). Their target is QOU.Electrical.<name>; they stay at
+# their current path until their strangler debt is cleared, because moving them
+# into QOU/ would add new strangler crossings to the paper tree.
+_EN = ("DiracConeCount DiracConeGoldenRule DiracConeAbsorbance HoneycombGapless "
+       "DoubletChargeTrace FacetStellarCotan FacetBrocardSpiral FacetSqrt3Flip "
+       "FacetSqrt3FlipEnergy TetFlipWindow MarkovKron MarkovKronBlock MarkovKronLadder "
+       "TopologicalFoldingRebound CartanMaxwellContinuumLimit "
+       "ConstructiveStrataClassification").split()
+PAPER_MODULES = {"MathlibExt.Electrical." + u: "QOU.Electrical." + u for u in _EN}
+PAPER_MODULES["ToricConicOpt.ElectricalCollisionSaddle"] = "QOU.Electrical.ElectricalCollisionSaddle"
 BASE_ROOTS = {"Mathlib", "Lean", "Init", "Std", "Aesop", "Batteries", "Qq",
               "ProofWidgets", "ImportGraph", "Plausible", "LeanSearchClient"}
 
@@ -164,9 +172,13 @@ def plan():
     rows = {}
     for m in sorted(mods):
         cur_lib = m.split(".")[0]
-        if m.startswith(PAPER_PREFIXES):
-            rows[m] = {"lib": cur_lib, "target": "QOU", "new": m,
-                       "why": "paper: QOU model content (volume-structure card, 2026-12-28)"}
+        if "(import shim)" in src[m] and len(imp[m]) == 1 and not re.sub(r"^import\s+\S+\s*$", "", strip(src[m]), flags=re.M).strip():
+            rows[m] = {"lib": cur_lib, "target": "shim", "new": imp[m][0],
+                       "why": "import shim left at the old path by a theme move"}
+            continue
+        if m in PAPER_MODULES:
+            rows[m] = {"lib": cur_lib, "target": "QOU", "new": PAPER_MODULES[m],
+                       "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"}
             continue
         if m not in core:
             why = "sorry" if re.search(r"\bsorry\b", strip(src[m])) else (
@@ -193,7 +205,8 @@ def plan():
     # Collisions: two modules proposed the same new name.
     seen = collections.defaultdict(list)
     for m, r in rows.items():
-        seen[r["new"]].append(m)
+        if r["target"] != "shim":
+            seen[r["new"]].append(m)
     for new, ms in seen.items():
         if len(ms) > 1:
             for i, m in enumerate(sorted(ms)):

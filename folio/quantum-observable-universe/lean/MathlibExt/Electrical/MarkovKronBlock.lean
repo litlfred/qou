@@ -1,4 +1,5 @@
-import QOU.Electrical.MarkovKron
+import MathlibExt.Electrical.MarkovKron
+
 /-!
 # The Markov trace and Kron reduction of a block
 

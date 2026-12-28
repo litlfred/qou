@@ -11492,6 +11492,624 @@
    "new": "CompactQuantumMetrics.UqSl2Statements",
    "why": "imports a paper module"
   },
+  "ElectricalNetworks.AllMinors": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.AllMinors",
+   "why": "core library"
+  },
+  "ElectricalNetworks.AlternatingContraction": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.AlternatingContraction",
+   "why": "core library"
+  },
+  "ElectricalNetworks.BorderedInverse": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.BorderedInverse",
+   "why": "core library"
+  },
+  "ElectricalNetworks.BraidMoveSpectrum": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.BraidMoveSpectrum",
+   "why": "core library"
+  },
+  "ElectricalNetworks.CellDiracBridge": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.CellDiracBridge",
+   "why": "core library"
+  },
+  "ElectricalNetworks.CellDiracDuality": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.CellDiracDuality",
+   "why": "core library"
+  },
+  "ElectricalNetworks.CitedStarTriangle": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.CitedStarTriangle",
+   "why": "core library"
+  },
+  "ElectricalNetworks.EfficientPerm": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.EfficientPerm",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalBigCell": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalBigCell",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalBraidFamily": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalBraidFamily",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalBraidKennelly": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalBraidKennelly",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalBraidTypeB": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalBraidTypeB",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalCellRegular": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalCellRegular",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalCells": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalCells",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalEfficient": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalEfficient",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalExpBraid": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalExpBraid",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLevels": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLevels",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieAction": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieAction",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieAlgebra": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieAlgebra",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieC3": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieC3",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieCartan": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieCartan",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieFinite": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieFinite",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLiePresentation": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLiePresentation",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieQuadratic": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieQuadratic",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieRankTwo": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieRankTwo",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieSimplyLaced": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieSimplyLaced",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieStabilizer": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieStabilizer",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieSymplectic": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieSymplectic",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieTheorem": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieTheorem",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalLieTwo": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalLieTwo",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalOrbit": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalOrbit",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalPeel": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalPeel",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalPlanar": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalPlanar",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalRepresentation": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalRepresentation",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalResponse": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalResponse",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalSymplectic": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalSymplectic",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ElectricalWords": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalWords",
+   "why": "core library"
+  },
+  "ElectricalNetworks.Exhaustion": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.Exhaustion",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ForestExpansion": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ForestExpansion",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ForestVectors": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ForestVectors",
+   "why": "core library"
+  },
+  "ElectricalNetworks.GrobnerShirshov.ElectricalTL": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.GrobnerShirshov.ElectricalTL",
+   "why": "core library"
+  },
+  "ElectricalNetworks.GrobnerShirshov.ElectricalTLNilpotent": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.GrobnerShirshov.ElectricalTLNilpotent",
+   "why": "core library"
+  },
+  "ElectricalNetworks.Groves": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.Groves",
+   "why": "core library"
+  },
+  "ElectricalNetworks.Harmonic": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.Harmonic",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IharaBass.Basic": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IharaBass.Basic",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IharaBass.EulerProduct": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IharaBass.EulerProduct",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IharaBass.EulerStatements": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IharaBass.EulerStatements",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IharaBass.ExpForm": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IharaBass.ExpForm",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IharaBass.KernelNewton": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IharaBass.KernelNewton",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IharaBass.Newton": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IharaBass.Newton",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IharaBass.PeriodicOrbits": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IharaBass.PeriodicOrbits",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IharaBass.SylvesterBridge": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IharaBass.SylvesterBridge",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IharaBass.WalkCount": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IharaBass.WalkCount",
+   "why": "core library"
+  },
+  "ElectricalNetworks.IncoherentTransmission": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.IncoherentTransmission",
+   "why": "core library"
+  },
+  "ElectricalNetworks.KahlerDiracLattice": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.KahlerDiracLattice",
+   "why": "core library"
+  },
+  "ElectricalNetworks.KahlerDiracOddPair": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.KahlerDiracOddPair",
+   "why": "core library"
+  },
+  "ElectricalNetworks.KahlerDiracSpin": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.KahlerDiracSpin",
+   "why": "core library"
+  },
+  "ElectricalNetworks.KenyonWilson": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.KenyonWilson",
+   "why": "core library"
+  },
+  "ElectricalNetworks.Kirchhoff": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.Kirchhoff",
+   "why": "core library"
+  },
+  "ElectricalNetworks.Kron": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.Kron",
+   "why": "core library"
+  },
+  "ElectricalNetworks.KronGroebnerElimination": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.KronGroebnerElimination",
+   "why": "core library"
+  },
+  "ElectricalNetworks.KronSchur": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.KronSchur",
+   "why": "core library"
+  },
+  "ElectricalNetworks.KronTrans": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.KronTrans",
+   "why": "core library"
+  },
+  "ElectricalNetworks.LadderContinuedFraction": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.LadderContinuedFraction",
+   "why": "core library"
+  },
+  "ElectricalNetworks.LayerPeel": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.LayerPeel",
+   "why": "core library"
+  },
+  "ElectricalNetworks.LayeredWords": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.LayeredWords",
+   "why": "core library"
+  },
+  "ElectricalNetworks.LocalMoves": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.LocalMoves",
+   "why": "core library"
+  },
+  "ElectricalNetworks.MatrixTree": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.MatrixTree",
+   "why": "core library"
+  },
+  "ElectricalNetworks.MovedPoles": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.MovedPoles",
+   "why": "core library"
+  },
+  "ElectricalNetworks.NetworkVector": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.NetworkVector",
+   "why": "core library"
+  },
+  "ElectricalNetworks.NonabelianKron": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.NonabelianKron",
+   "why": "core library"
+  },
+  "ElectricalNetworks.NoncrossingMinors": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.NoncrossingMinors",
+   "why": "core library"
+  },
+  "ElectricalNetworks.NoncrossingVectors": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.NoncrossingVectors",
+   "why": "core library"
+  },
+  "ElectricalNetworks.OrbitDensity": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.OrbitDensity",
+   "why": "core library"
+  },
+  "ElectricalNetworks.PositiveForm": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.PositiveForm",
+   "why": "core library"
+  },
+  "ElectricalNetworks.Pushforward": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.Pushforward",
+   "why": "core library"
+  },
+  "ElectricalNetworks.Reactance": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.Reactance",
+   "why": "core library"
+  },
+  "ElectricalNetworks.ReactanceNetwork": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ReactanceNetwork",
+   "why": "core library"
+  },
+  "ElectricalNetworks.RealLimits": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.RealLimits",
+   "why": "core library"
+  },
+  "ElectricalNetworks.RefinementTower": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.RefinementTower",
+   "why": "core library"
+  },
+  "ElectricalNetworks.RingFoster": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.RingFoster",
+   "why": "core library"
+  },
+  "ElectricalNetworks.RingKirchhoff": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.RingKirchhoff",
+   "why": "core library"
+  },
+  "ElectricalNetworks.SeriesParallel": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.SeriesParallel",
+   "why": "core library"
+  },
+  "ElectricalNetworks.SeriesSubdivision": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.SeriesSubdivision",
+   "why": "core library"
+  },
+  "ElectricalNetworks.SerreAlgebra": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.SerreAlgebra",
+   "why": "core library"
+  },
+  "ElectricalNetworks.SerreRoots": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.SerreRoots",
+   "why": "core library"
+  },
+  "ElectricalNetworks.SerreStrings": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.SerreStrings",
+   "why": "core library"
+  },
+  "ElectricalNetworks.SpanningTreeCount": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.SpanningTreeCount",
+   "why": "core library"
+  },
+  "ElectricalNetworks.StarMesh": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.StarMesh",
+   "why": "core library"
+  },
+  "ElectricalNetworks.StarTriangleDuality": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.StarTriangleDuality",
+   "why": "core library"
+  },
+  "ElectricalNetworks.StarTriangleResponse": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.StarTriangleResponse",
+   "why": "core library"
+  },
+  "ElectricalNetworks.StellarAll": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.StellarAll",
+   "why": "core library"
+  },
+  "ElectricalNetworks.StellarMany": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.StellarMany",
+   "why": "core library"
+  },
+  "ElectricalNetworks.StellarRefinement": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.StellarRefinement",
+   "why": "core library"
+  },
+  "ElectricalNetworks.StellarTower": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.StellarTower",
+   "why": "core library"
+  },
+  "ElectricalNetworks.VacuumPrinciples": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.VacuumPrinciples",
+   "why": "core library"
+  },
+  "ElectricalNetworks.VoltageLaw": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.VoltageLaw",
+   "why": "core library"
+  },
+  "ElectricalNetworks.WeightedGraph.Amenable": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.WeightedGraph.Amenable",
+   "why": "core library"
+  },
+  "ElectricalNetworks.WeightedGraph.Cayley": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.WeightedGraph.Cayley",
+   "why": "core library"
+  },
+  "ElectricalNetworks.WeightedGraph.Cheeger": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.WeightedGraph.Cheeger",
+   "why": "core library"
+  },
+  "ElectricalNetworks.WeightedGraph.Flow": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.WeightedGraph.Flow",
+   "why": "core library"
+  },
+  "ElectricalNetworks.WeightedGraph.HalfLine": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.WeightedGraph.HalfLine",
+   "why": "core library"
+  },
+  "ElectricalNetworks.WeightedK4Spectrum": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.WeightedK4Spectrum",
+   "why": "core library"
+  },
   "HeckeTemperleyLieb": {
    "lib": "HeckeTemperleyLieb",
    "target": "QuantumAlgebra",
@@ -19972,621 +20590,621 @@
   },
   "MathlibExt.Electrical.AllMinors": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.AllMinors",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.AllMinors",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.AlternatingContraction": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.AlternatingContraction",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.AlternatingContraction",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.BorderedInverse": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.BorderedInverse",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.BorderedInverse",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.BraidMoveSpectrum": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.BraidMoveSpectrum",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.BraidMoveSpectrum",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.CartanMaxwellContinuumLimit": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.CartanMaxwellContinuumLimit",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.CellDiracBridge": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.CellDiracBridge",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.CellDiracBridge",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.CellDiracDuality": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.CellDiracDuality",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.CellDiracDuality",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.CitedStarTriangle": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.CitedStarTriangle",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.CitedStarTriangle",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ConstructiveStrataClassification": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.ConstructiveStrataClassification",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.DiracConeAbsorbance": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.DiracConeAbsorbance",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.DiracConeCount": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.DiracConeCount",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.DiracConeGoldenRule": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.DiracConeGoldenRule",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.DoubletChargeTrace": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.DoubletChargeTrace",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.EfficientPerm": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.EfficientPerm",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.EfficientPerm",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalBigCell": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalBigCell",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalBigCell",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalBraidFamily": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalBraidFamily",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalBraidFamily",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalBraidKennelly": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalBraidKennelly",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalBraidKennelly",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalBraidTypeB": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalBraidTypeB",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalBraidTypeB",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalCellRegular": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalCellRegular",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalCellRegular",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalCells": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalCells",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalCells",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalEfficient": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalEfficient",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalEfficient",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalExpBraid": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalExpBraid",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalExpBraid",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLevels": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLevels",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLevels",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieAction": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieAction",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieAction",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieAlgebra": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieAlgebra",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieAlgebra",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieC3": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieC3",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieC3",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieCartan": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieCartan",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieCartan",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieFinite": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieFinite",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieFinite",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLiePresentation": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLiePresentation",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLiePresentation",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieQuadratic": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieQuadratic",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieQuadratic",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieRankTwo": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieRankTwo",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieRankTwo",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieSimplyLaced": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieSimplyLaced",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieSimplyLaced",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieStabilizer": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieStabilizer",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieStabilizer",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieSymplectic": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieSymplectic",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieSymplectic",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieTheorem": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieTheorem",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieTheorem",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalLieTwo": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalLieTwo",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalLieTwo",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalOrbit": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalOrbit",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalOrbit",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalPeel": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalPeel",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalPeel",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalPlanar": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalPlanar",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalPlanar",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalRepresentation": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalRepresentation",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalRepresentation",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalResponse": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalResponse",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalResponse",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalSymplectic": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalSymplectic",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalSymplectic",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalWords": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ElectricalWords",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalWords",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.Exhaustion": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.Exhaustion",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.Exhaustion",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.FacetBrocardSpiral": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.FacetBrocardSpiral",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.FacetSqrt3Flip": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.FacetSqrt3Flip",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.FacetSqrt3FlipEnergy": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.FacetSqrt3FlipEnergy",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.FacetStellarCotan": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.FacetStellarCotan",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.ForestExpansion": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ForestExpansion",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ForestExpansion",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ForestVectors": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ForestVectors",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ForestVectors",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.Groves": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.Groves",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.Groves",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.Harmonic": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.Harmonic",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.Harmonic",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.HoneycombGapless": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.HoneycombGapless",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.IncoherentTransmission": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.IncoherentTransmission",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.IncoherentTransmission",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.KahlerDiracLattice": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.KahlerDiracLattice",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.KahlerDiracLattice",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.KahlerDiracOddPair": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.KahlerDiracOddPair",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.KahlerDiracOddPair",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.KahlerDiracSpin": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.KahlerDiracSpin",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.KahlerDiracSpin",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.KenyonWilson": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.KenyonWilson",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.KenyonWilson",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.Kirchhoff": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.Kirchhoff",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.Kirchhoff",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.Kron": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.Kron",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.Kron",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.KronGroebnerElimination": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.KronGroebnerElimination",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.KronGroebnerElimination",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.KronSchur": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.KronSchur",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.KronSchur",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.KronTrans": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.KronTrans",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.KronTrans",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.LadderContinuedFraction": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.LadderContinuedFraction",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.LadderContinuedFraction",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.LayerPeel": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.LayerPeel",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.LayerPeel",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.LayeredWords": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.LayeredWords",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.LayeredWords",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.LocalMoves": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.LocalMoves",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.LocalMoves",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.MarkovKron": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.MarkovKron",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.MarkovKronBlock": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.MarkovKronBlock",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.MarkovKronLadder": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.MarkovKronLadder",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.MatrixTree": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.MatrixTree",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.MatrixTree",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.MovedPoles": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.MovedPoles",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.MovedPoles",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.NetworkVector": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.NetworkVector",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.NetworkVector",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.NonabelianKron": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.NonabelianKron",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.NonabelianKron",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.NoncrossingMinors": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.NoncrossingMinors",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.NoncrossingMinors",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.NoncrossingVectors": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.NoncrossingVectors",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.NoncrossingVectors",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.OrbitDensity": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.OrbitDensity",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.OrbitDensity",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.PositiveForm": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.PositiveForm",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.PositiveForm",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.Pushforward": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.Pushforward",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.Pushforward",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.Reactance": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.Reactance",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.Reactance",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ReactanceNetwork": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ReactanceNetwork",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.ReactanceNetwork",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.RealLimits": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.RealLimits",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.RealLimits",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.RefinementTower": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.RefinementTower",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.RefinementTower",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.RingFoster": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.RingFoster",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.RingFoster",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.RingKirchhoff": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.RingKirchhoff",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.RingKirchhoff",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.SeriesParallel": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.SeriesParallel",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.SeriesParallel",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.SeriesSubdivision": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.SeriesSubdivision",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.SeriesSubdivision",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.SerreAlgebra": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.SerreAlgebra",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.SerreAlgebra",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.SerreRoots": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.SerreRoots",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.SerreRoots",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.SerreStrings": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.SerreStrings",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.SerreStrings",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.SpanningTreeCount": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.SpanningTreeCount",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.SpanningTreeCount",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.StarMesh": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.StarMesh",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.StarMesh",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.StarTriangleDuality": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.StarTriangleDuality",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.StarTriangleDuality",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.StarTriangleResponse": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.StarTriangleResponse",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.StarTriangleResponse",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.StellarAll": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.StellarAll",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.StellarAll",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.StellarMany": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.StellarMany",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.StellarMany",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.StellarRefinement": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.StellarRefinement",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.StellarRefinement",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.StellarTower": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.StellarTower",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.StellarTower",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.TetFlipWindow": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.TetFlipWindow",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.TopologicalFoldingRebound": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.TopologicalFoldingRebound",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.VacuumPrinciples": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.VacuumPrinciples",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.VacuumPrinciples",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.VoltageLaw": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.VoltageLaw",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.VoltageLaw",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.WeightedK4Spectrum": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.WeightedK4Spectrum",
-   "why": "core library"
+   "target": "shim",
+   "new": "ElectricalNetworks.WeightedK4Spectrum",
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.EmbeddingLocalHomology": {
    "lib": "MathlibExt",
@@ -22264,57 +22882,57 @@
   },
   "MathlibExt.IharaBass.Basic": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.IharaBass.Basic",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.IharaBass.EulerProduct": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.IharaBass.EulerProduct",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.IharaBass.EulerStatements": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.IharaBass.EulerStatements",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.IharaBass.ExpForm": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.IharaBass.ExpForm",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.IharaBass.KernelNewton": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.IharaBass.KernelNewton",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.IharaBass.Newton": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.IharaBass.Newton",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.IharaBass.PeriodicOrbits": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.IharaBass.PeriodicOrbits",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.IharaBass.SylvesterBridge": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.IharaBass.SylvesterBridge",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.IharaBass.WalkCount": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.IharaBass.WalkCount",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.IndecomposableRank": {
    "lib": "MathlibExt",
@@ -30394,33 +31012,33 @@
   },
   "MathlibExt.WeightedGraph.Amenable": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.WeightedGraph.Amenable",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.WeightedGraph.Cayley": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.WeightedGraph.Cayley",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.WeightedGraph.Cheeger": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.WeightedGraph.Cheeger",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.WeightedGraph.Flow": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.WeightedGraph.Flow",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.WeightedGraph.HalfLine": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.WeightedGraph.HalfLine",
-   "why": "core library"
+   "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.WeightedProductBound": {
    "lib": "MathlibExt",
@@ -43846,9 +44464,9 @@
   },
   "QOU.Core.QStep": {
    "lib": "QOU",
-   "target": "MathlibContrib",
-   "new": "MathlibContrib.Algebra.Core.QStep",
-   "why": "model-free closure"
+   "target": "shim",
+   "new": "MathlibExt.QStep",
+   "why": "import shim left at the old path by a theme move"
   },
   "QOU.Core.QStepFreedom": {
    "lib": "QOU",
@@ -47548,15 +48166,15 @@
   },
   "QOU.GrobnerShirshov.ElectricalTL": {
    "lib": "QOU",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.GrobnerShirshov.ElectricalTL",
-   "why": "model-free closure"
+   "why": "import shim left at the old path by a theme move"
   },
   "QOU.GrobnerShirshov.ElectricalTLNilpotent": {
    "lib": "QOU",
-   "target": "ElectricalNetworks",
+   "target": "shim",
    "new": "ElectricalNetworks.GrobnerShirshov.ElectricalTLNilpotent",
-   "why": "model-free closure"
+   "why": "import shim left at the old path by a theme move"
   },
   "QOU.GrobnerShirshov.FilteredSplayPBW": {
    "lib": "QOU",
@@ -179796,7 +180414,7 @@
    "lib": "ToricConicOpt",
    "target": "QOU",
    "new": "QOU.Electrical.ElectricalCollisionSaddle",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "ToricConicOpt.FusionResonance": {
    "lib": "ToricConicOpt",

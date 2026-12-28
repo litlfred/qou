@@ -1,6 +1,6 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import ElectricalNetworks.Pushforward
-import ElectricalNetworks.RingKirchhoff
+import MathlibExt.Electrical.Pushforward
+import MathlibExt.Electrical.RingKirchhoff
 
 /-!
 # Topological Folding, Network Pleating, and Two-Stage Fold-Then-Rebound Mechanics

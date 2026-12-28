@@ -1,7 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import ElectricalNetworks.CitedStarTriangle
-import ElectricalNetworks.SeriesSubdivision
-import ElectricalNetworks.StellarRefinement
+import MathlibExt.Electrical.CitedStarTriangle
+import MathlibExt.Electrical.SeriesSubdivision
+import MathlibExt.Electrical.StellarRefinement
 import ToricConicOpt.CollisionBarrier
 import ToricConicOpt.LagrangianCollisionFlow
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic

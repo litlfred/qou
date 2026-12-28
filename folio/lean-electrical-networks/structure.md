@@ -10,7 +10,7 @@ This file is the reading order of the Lean library `ElectricalNetworks` (Lake li
 
 Within a chapter, modules keep the import order of `lean-library-ingest` (revision `57031e895f`). The import outline is in `outline.md` beside this file; it is a fallback, not the book: the library's single directory gives it 119 one-module chapters.
 
-Coverage: the library had 120 modules when this file was written; 103 are placed below and 17 moved to the paper (last section).
+Coverage: the library had 120 modules when this file was written; 103 are placed below and 17 are assigned to the paper (last section).
 
 ## Part I. Networks and their laws
 
@@ -230,6 +230,6 @@ Coverage: the library had 120 modules when this file was written; 103 are placed
 - `ElectricalNetworks.KahlerDiracLattice`: The Kähler–Dirac operator on the cubical lattice, in difference-operator form
 - `ElectricalNetworks.KahlerDiracOddPair`: The Kähler–Dirac lattice operator is an odd Dirac operator
 
-## Moved to the paper
+## Assigned to the paper
 
-The first draft of this file listed 17 modules here as Unplaced: they are about QOU's own objects (Dirac cones and Landauer's factor, the chiral q-tetrahedron facets, the Hecke-tower Markov trace, collision and folding mechanics, the electroweak continuum limit, and a bean-resolution file) rather than about networks in general. On the volume-structure card of 2026-12-28 (option C) they moved to the paper, under `QOU/Electrical/` in the `QOU` library, and this volume does not narrate them. `scripts/lean-placement-plan.py` keeps them there (`PAPER_PREFIXES`).
+The first draft of this file listed 17 modules here as Unplaced: they are about QOU's own objects (Dirac cones and Landauer's factor, the chiral q-tetrahedron facets, the Hecke-tower Markov trace, collision and folding mechanics, the electroweak continuum limit, and a bean-resolution file) rather than about networks in general. On the volume-structure card of 2026-12-28 (option C) they were assigned to the paper, as `QOU.Electrical.<name>`, and this volume does not narrate them. They stay at their current paths (`MathlibExt/Electrical/`, one in `ToricConicOpt/`) for now: inside `QOU/` the paper's strangler ratchets track them, and ten of them carry analytic or matrix debt that would count as new crossings. `scripts/lean-placement-plan.py` records the assignment (`PAPER_MODULES`).

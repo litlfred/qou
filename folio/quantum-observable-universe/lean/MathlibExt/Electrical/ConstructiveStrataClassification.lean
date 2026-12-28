@@ -2,9 +2,9 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import ElectricalNetworks.NonabelianKron
-import ElectricalNetworks.KronGroebnerElimination
-import ElectricalNetworks.Exhaustion
+import MathlibExt.Electrical.NonabelianKron
+import MathlibExt.Electrical.KronGroebnerElimination
+import MathlibExt.Electrical.Exhaustion
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Abel

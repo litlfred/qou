@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.Group
 import MathlibExt.Electrical.StarMesh
-import QOU.Electrical.TopologicalFoldingRebound
+import MathlibExt.Electrical.TopologicalFoldingRebound
 import MathlibExt.QStep
 import MathlibExt.YekutieliIntegration
 import QOU.BraidsAndKnots.LayeredFlipPtolemyStokes

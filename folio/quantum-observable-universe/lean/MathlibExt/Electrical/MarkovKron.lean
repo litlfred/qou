@@ -1,4 +1,4 @@
-import ElectricalNetworks.NonabelianKron
+import MathlibExt.Electrical.NonabelianKron
 
 /-!
 # The Markov trace and non-abelian Kron reduction

@@ -1,5 +1,5 @@
 import QOU.QuantumObservableUniverses.VertexOperatorModes
-import QOU.Electrical.MarkovKronLadder
+import MathlibExt.Electrical.MarkovKronLadder
 /-!
 # The vertex operator on the tower graph: path action (A) and Kron tower (B)
 

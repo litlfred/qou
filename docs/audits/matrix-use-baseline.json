@@ -929,7 +929,7 @@
   "lean/ElectricalNetworks/BraidMoveSpectrum.lean": {
    "type": 18
   },
-  "lean/QOU/Electrical/CartanMaxwellContinuumLimit.lean": {
+  "lean/MathlibExt/Electrical/CartanMaxwellContinuumLimit.lean": {
    "type": 51,
    "literal": 1
   },
@@ -940,7 +940,7 @@
    "type": 29,
    "literal": 3
   },
-  "lean/QOU/Electrical/ConstructiveStrataClassification.lean": {
+  "lean/MathlibExt/Electrical/ConstructiveStrataClassification.lean": {
    "type": 19
   },
   "lean/ElectricalNetworks/KronGroebnerElimination.lean": {
@@ -961,7 +961,7 @@
    "type": 3,
    "literal": 1
   },
-  "lean/QOU/Electrical/TetFlipWindow.lean": {
+  "lean/MathlibExt/Electrical/TetFlipWindow.lean": {
    "type": 8
   },
   "lean/ElectricalNetworks/WeightedK4Spectrum.lean": {
@@ -3237,7 +3237,7 @@
   "lean/ToricConicOpt/ConfinementLayerTower.lean": {
    "type": 90
   },
-  "lean/QOU/Electrical/ElectricalCollisionSaddle.lean": {
+  "lean/ToricConicOpt/ElectricalCollisionSaddle.lean": {
    "type": 18
   },
   "lean/ToricConicOpt/NuclearChamberGS.lean": {
