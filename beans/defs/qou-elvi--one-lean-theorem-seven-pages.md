@@ -30,3 +30,5 @@ Two clauses, both on `coend-ribbon-functional`:
 The file compiles against this head with the three standard axioms. No page text has to change.
 
 Note, not a condition: on `bring-face-laplacian-spectrum` the list of eigenvalues with multiplicities, and the remark on spanning trees, stand in the text after the statement and are not in Lean. The theorem proves the minimal polynomial, the traces and the unique solution of the trace equations.
+
+**Clauses settled, read at 093e4e0f3b.** The theorem on `coend-ribbon-functional` now says that r is the only form through which the braiding acts, and that the map of item 1 is linear and sends the counit to the identity. I compiled the file at this head; the theorem uses only the three standard axioms. The other Lean and page changes of this branch are the ones read at 11d432f187.

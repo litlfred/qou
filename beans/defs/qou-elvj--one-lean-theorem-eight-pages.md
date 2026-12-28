@@ -27,3 +27,5 @@ Read at 75af8c75d0, the changes against 1eee0659fc: the eight pages against the 
 - The changed Scope sentence of `hecke-algebra-at-two-counts-flags` is true.
 
 One clause, on item 1 of `fibre-functors-from-forms`: the page gives F(cap)(e_a ⊗ e_b) = E_ab. The theorem gives the values in some coordinates of F(2) that are not tied to the tensor structure of F, and only says separately that a tensor structure exists. It should say that the `formOf` and `coformOf` of F in a basis are E and its inverse, the same reading as in item 4. Proof: `formOf_formFunctor` in `/mnt/project-files/second-readings/form-functor-values.lean`, which compiles against this head with the three standard axioms. No page text has to change.
+
+**Clause settled, read at c6e1c62a94.** Item 1 of `fibre_functors_from_forms_every_item` now gives a monoidal functor and a basis in which `formOf` is E and `coformOf` is its inverse. I compiled the seven modules of the batch at this head; this theorem uses only the three standard axioms. Among the files of the batch, only this Lean file differs from the head read before.
