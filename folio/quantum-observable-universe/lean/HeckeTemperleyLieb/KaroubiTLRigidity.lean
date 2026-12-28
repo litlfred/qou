@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.KaroubiTLWedderburn
 import Mathlib.Algebra.DualNumber
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Rigidity of the Temperley–Lieb algebra at generic `q`: `HH¹ = HH² = 0`
 
@@ -68,16 +71,17 @@ theorem scal_comp_f {P Q : Karoubi (TLCat K δ)} (c : K) (g : P ⟶ Q) :
 
 variable {hg : ∀ k, IsUnit (qint δ (k + 1))}
 
-theorem endS_scal (t : ℕ) (c : K) : endS hg t (scal (S hg t) c) = c := by
+theorem endS_scal (t : ℕ) (c : K) : endS hg t (End.of (scal (S hg t) c)) = c := by
   cases t with
   | zero =>
     show (c • (𝟙 (obj δ 0))) (TLDiagram.id 0) = c
     rw [hom_smul_apply, id_eq_dg]
     simp [dg]
   | succ s =>
-    show KaroubiTLSemisimple.endJWRectEquiv δ s (hgB hg s) (scal _ c) = c
-    have h : scal (jwR δ s (hgB hg s)) c =
+    show KaroubiTLSemisimple.endJWRectEquiv δ s (hgB hg s) (End.of (scal _ c)) = c
+    have h : End.of (scal (jwR δ s (hgB hg s)) c) =
         (KaroubiTLSemisimple.endJWRectEquiv δ s (hgB hg s)).symm c := by
+      apply End.ext
       apply Karoubi.hom_ext
       show c • (toEnd δ s (jw δ s)).asHom = (toEnd δ s (c • jw δ s)).asHom
       rw [map_smul, End.smul_asHom]
@@ -96,8 +100,8 @@ section Linear
 variable {hg : ∀ k, IsUnit (qint δ (k + 1))}
 
 /-- The block map sends the scalar endomorphism `c · p` to the scalar `c` on every block. -/
-theorem toBlocks_scal {X : Karoubi (TLCat K δ)} (D : Decomp hg X) (c : K) (F : X ⟶ X)
-    (hF : F.f = c • X.p) : toBlocks D F = algebraMap K _ c := by
+theorem toBlocks_scal {X : Karoubi (TLCat K δ)} (D : Decomp hg X) (c : K) (F : End X)
+    (hF : F.asHom.f = c • X.p) : toBlocks D F = algebraMap K _ c := by
   funext t
   apply LinearMap.pi_ext'
   intro b
@@ -107,7 +111,7 @@ theorem toBlocks_scal {X : Karoubi (TLCat K δ)} (D : Decomp hg X) (c : K) (F : 
   have he : D.entry F a.1 b.1 = c * D.entry 1 a.1 b.1 := by
     unfold Decomp.entry
     apply coef_of_f_eq_smul
-    show (D.ι b.1).f ≫ F.f ≫ (D.π a.1).f = c • ((D.ι b.1).f ≫ (𝟙 X : X ⟶ X).f ≫ (D.π a.1).f)
+    show (D.ι b.1).f ≫ F.asHom.f ≫ (D.π a.1).f = c • ((D.ι b.1).f ≫ (𝟙 X : X ⟶ X).f ≫ (D.π a.1).f)
     rw [hF, Linear.smul_comp, Linear.comp_smul, Karoubi.id_f]
   rw [he, D.entry_one]
   show _ = (algebraMap K (Module.End K (Block D.s t → K)) c) (Pi.single b 1) a
@@ -169,7 +173,7 @@ theorem SepFamily.hh2 (S : SepFamily K A) (f : A →ₗ[K] A →ₗ[K] A)
     (hf : ∀ a b c, a * f b c - f (a * b) c + f a (b * c) - f a b * c = 0) :
     ∃ g : A →ₗ[K] A, ∀ a b, f a b = a * g b - g (a * b) + g a * b := by
   refine ⟨∑ i, LinearMap.mulLeft K (S.x i) ∘ₗ f (S.y i), fun a b => ?_⟩
-  simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply,
+  simp only [LinearMap.sum_apply, Finset.sum_apply, LinearMap.comp_apply,
     LinearMap.mulLeft_apply]
   have h1 : a * ∑ i, S.x i * f (S.y i) b = ∑ i, S.x i * f (S.y i * a) b := by
     have := S.balanced_bilin ((LinearMap.mul K A).compl₂ (f.flip b)) a
@@ -273,13 +277,13 @@ noncomputable def SepFamily.matrix (W : Type) [Fintype W] [DecidableEq W] :
       y := fun j => matUnit K w₀ j
       sum_mul := by
         apply LinearMap.ext; intro v; funext m
-        simp only [FunLike.coe_sum, Finset.sum_apply, Module.End.mul_apply, matUnit_apply,
+        simp only [LinearMap.sum_apply, Finset.sum_apply, Module.End.mul_apply, matUnit_apply,
           Pi.single_eq_same, Module.End.one_apply]
         simp only [Pi.single_apply, Finset.sum_ite_eq, Finset.mem_univ, if_true]
       balanced := fun a => by
         have hl : ∀ j, a * matUnit K j w₀ = ∑ k, a (Pi.single j 1) k • matUnit K k w₀ := by
           intro j; apply LinearMap.ext; intro v; funext m
-          simp only [Module.End.mul_apply, matUnit_apply, FunLike.coe_sum, Finset.sum_apply,
+          simp only [Module.End.mul_apply, matUnit_apply, LinearMap.sum_apply, Finset.sum_apply,
             LinearMap.smul_apply]
           have hs : (Pi.single j (v w₀) : W → K) = v w₀ • (Pi.single j (1 : K) : W → K) := by
             funext r; simp [Pi.single_apply]
@@ -289,7 +293,7 @@ noncomputable def SepFamily.matrix (W : Type) [Fintype W] [DecidableEq W] :
           exact mul_comm _ _
         have hr : ∀ j, matUnit K w₀ j * a = ∑ k, a (Pi.single k 1) j • matUnit K w₀ k := by
           intro j; apply LinearMap.ext; intro v; funext m
-          simp only [Module.End.mul_apply, matUnit_apply, FunLike.coe_sum, Finset.sum_apply,
+          simp only [Module.End.mul_apply, matUnit_apply, LinearMap.sum_apply, Finset.sum_apply,
             LinearMap.smul_apply]
           have hv : a v = ∑ c, v c • a (Pi.single c (1 : K)) := by
             conv_lhs => rw [← Finset.univ_sum_single v]
@@ -449,7 +453,7 @@ squares to zero. -/
 noncomputable def toDual : TLFin K 0 1 →ₐ[K] K[ε] :=
   lift K 0 adjFin (fun _ => ε) (fun _ => by rw [eps_mul_eps, map_zero, zero_mul])
     (fun i j h => absurd h (not_adjFin_one i j))
-    (fun i j _ => by rw [Subsingleton.elim i j])
+    (fun i j _ => by obtain rfl := Subsingleton.elim i j; rfl)
 
 /-- The `ε`-coordinate of the image in the dual numbers. -/
 noncomputable def epsCoord : TLFin K 0 1 →ₗ[K] K :=

@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.RingAroundStrands
 import HeckeTemperleyLieb.TLRectBraided
 import Mathlib.Algebra.Polynomial.AlgebraMap
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The spectrum of a ring around `n` strands
 
@@ -27,6 +30,15 @@ open RTL RTL.Assoc RingAround
 universe u
 
 variable {K : Type u} [CommRing K] {δ : K}
+
+/-- The two zigzag identities with the coherence composition, in any monoidal category. -/
+theorem zigOf {C : Type*} [Category C] [MonoidalCategory C] (X Y : C) [ExactPairing X Y] :
+    Y ◁ η_ X Y ⊗≫ ε_ X Y ▷ Y = (ρ_ Y).hom ≫ (λ_ Y).inv := by
+  rw [← ExactPairing.coevaluation_evaluation X Y]; monoidal
+
+theorem zagOf {C : Type*} [Category C] [MonoidalCategory C] (X Y : C) [ExactPairing X Y] :
+    η_ X Y ▷ X ⊗≫ X ◁ ε_ X Y = (λ_ X).hom ≫ (ρ_ X).inv := by
+  rw [← ExactPairing.evaluation_coevaluation X Y]; monoidal
 
 /-- The endomorphisms of `n` strands that are sums of morphisms through `n - 2` strands. -/
 def low (δ : K) (n : ℕ) : Submodule K (obj δ n ⟶ obj δ n) :=
@@ -90,11 +102,11 @@ theorem kauf_eq : kauf δ A = (A : K) • 𝟙 (obj δ 1 ⊗ obj δ 1) + ((A⁻�
     rw [dg_comp Cap_comp_Cup, pow_zero, one_smul]
   rw [h]; rfl
 
-theorem zig : obj δ 1 ◁ cupU ⊗≫ capU ▷ obj δ 1 = (ρ_ (obj δ 1)).hom ≫ (λ_ (obj δ 1)).inv := by
-  rw [← ExactPairing.coevaluation_evaluation (obj δ 1) (obj δ 1)]; monoidal
+theorem zig : obj δ 1 ◁ cupU ⊗≫ capU ▷ obj δ 1 = (ρ_ (obj δ 1)).hom ≫ (λ_ (obj δ 1)).inv :=
+  zigOf (obj δ 1) (obj δ 1)
 
-theorem zag : cupU ▷ obj δ 1 ⊗≫ obj δ 1 ◁ capU = (λ_ (obj δ 1)).hom ≫ (ρ_ (obj δ 1)).inv := by
-  rw [← ExactPairing.evaluation_coevaluation (obj δ 1) (obj δ 1)]; monoidal
+theorem zag : cupU ▷ obj δ 1 ⊗≫ obj δ 1 ◁ capU = (λ_ (obj δ 1)).hom ≫ (ρ_ (obj δ 1)).inv :=
+  zagOf (obj δ 1) (obj δ 1)
 
 theorem ring_succ (n : ℕ) : ring A hδ (n + 1) =
     (1 - (A : K) ^ 4) • dbl A hδ n + ((A⁻¹ : Kˣ) : K) ^ 2 • (ring A hδ n ▷ obj δ 1 : obj δ (n + 1) ⟶ obj δ (n + 1)) := by
@@ -202,14 +214,16 @@ theorem aeval_natural {n m : ℕ} (p : K[X]) (f : obj δ n ⟶ obj δ m) :
   | add p q hp hq =>
     rw [map_add, map_add]
     refine Eq.trans (Preadditive.comp_add _ _ _ f _ _) (Eq.trans ?_ (Preadditive.add_comp _ _ _ _ _ f).symm)
-    rw [hp, hq]
+    exact congrArg₂ (· + ·) hp hq
   | monomial k c =>
     rw [← C_mul_X_pow_eq_monomial, ← smul_eq_C_mul, map_smul, map_smul, map_pow, map_pow, aeval_X, aeval_X]
     refine Eq.trans (Linear.comp_smul _ _ _ f c _) (Eq.trans (congrArg (c • ·) ?_) (Linear.smul_comp _ _ _ c _ f).symm)
     induction k with
     | zero => rw [pow_zero, pow_zero]; exact (Category.comp_id f).trans (Category.id_comp f).symm
     | succ k ih =>
-      rw [pow_succ, pow_succ, End.mul_asHom, End.mul_asHom, Category.assoc, ← ih, ← Category.assoc, ← Category.assoc]
+      have ih' : f ≫ (ringE A hδ m ^ k).asHom = (ringE A hδ n ^ k).asHom ≫ f := ih
+      change f ≫ (ringE A hδ m ^ (k + 1)).asHom = (ringE A hδ n ^ (k + 1)).asHom ≫ f
+      rw [pow_succ, pow_succ, End.mul_asHom, End.mul_asHom, Category.assoc, ← ih', ← Category.assoc, ← Category.assoc]
       exact congrArg (· ≫ _) (ring_natural A hδ f)
 
 /-- `∏ (X - s_k)` over `k = n, n - 2, …`. -/
