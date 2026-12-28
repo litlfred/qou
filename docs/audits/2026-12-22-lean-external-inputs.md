@@ -98,7 +98,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence` | ivanov-olshanski2003, johansson2001 | open | 2 | none |
 | `QOU.BraidsAndKnots.MarkovTraceCyclic` | jones1987 | open | 3 | none |
 | `QOU.BraidsAndKnots.PoincareLefschetzBorromean` | lefschetz1926, neumann-zagier1985 | concluded | 3 | none |
-| `QOU.BraidsAndKnots.TypeBFoldingCpt` | lusztig2003 | open | 7 | none |
+| `QOU.BraidsAndKnots.TypeBFoldingCpt` | lusztig2003 | concluded in type A (`TypeBFold.instTypeBFoldingCpt`) | 7 | none |
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | jones1987 | open | 1 | `conj:categorical-higgs-mechanism` |
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | jones1987 | open | 1 | none |
 | `QOU.BraidsAndKnots.WenzlRecipeSpec` | wenzl1988 | open | 1 | none |

@@ -824,6 +824,7 @@ import HeckeTemperleyLieb.DemazureStandardColumns
 import HeckeTemperleyLieb.DemazureTableaux
 import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
 import HeckeTemperleyLieb.DiagramDegreeBounds
+import HeckeTemperleyLieb.DiagramFold
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.DominoPatternCount
 import HeckeTemperleyLieb.ExplicitCentralIdempotentHecke
@@ -836,6 +837,8 @@ import HeckeTemperleyLieb.GCTMultiplicityObstruction
 import HeckeTemperleyLieb.GCTSchurMultiplicity
 import HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
+import HeckeTemperleyLieb.GenericHeckeAlgebra
+import HeckeTemperleyLieb.GenericHeckeBasis
 import HeckeTemperleyLieb.GenericParameter
 import HeckeTemperleyLieb.GenericParameterReal
 import HeckeTemperleyLieb.GeometricTailBound
