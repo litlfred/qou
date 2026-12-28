@@ -3,8 +3,9 @@
 title: Prove Khesin's helicity results on closed 3-manifolds (helicity03mmj definition 2.1, theorem 2.2)
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-28T13:41:11Z
-updated_at: 2026-12-28T13:41:11Z
+updated_at: 2026-12-28T14:36:00Z
 parent: qou-5vkl
 ---
 
@@ -12,3 +13,8 @@ The cited-results audit lists these as proved in Lean only on ℝ³ (KhesinTheor
 
 ## 2026-12-28 13:42Z claimed
 Claimed by session_01Qmmkt4y4ks9fy9jda4aR4p, which the coordinator assigned to the partly-proved cited results.
+
+
+
+## 2026-12-28 14:36Z
+The proof on general 3-manifolds is finished and all checks pass. The owner card for the PR is pending.

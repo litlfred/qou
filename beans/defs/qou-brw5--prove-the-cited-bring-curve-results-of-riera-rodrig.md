@@ -1,16 +1,15 @@
 ---
 # qou-brw5
-$schema: bean/1.0.0
-title: 'Prove the cited Bring-curve results of Riera-Rodriguez and Braden-Disney-Hogg in Lean'
+title: Prove the cited Bring-curve results of Riera-Rodriguez and Braden-Disney-Hogg in Lean
 status: in-progress
 type: task
 priority: normal
 tags:
     - lean-formalisation
     - library
-parent: qou-pcit
 created_at: 2026-12-22T23:50:00Z
-updated_at: 2026-12-23T04:50:00Z
+updated_at: 2026-12-28T14:36:00Z
+parent: qou-pcit
 ---
 
 The library links of these results pointed at unrelated theorems (qou-ld71). Prove them: pjm-v154-n1-p09-s Theorems 1, 2, 3; s40879-023-00706-0 Theorems 2.12 and 3.4, Propositions 3.3, 3.9, 4.6.
@@ -61,3 +60,8 @@ Still open:
 - 5.6: that there are no other tritangent planes. The equations for a plane with r = -1 have a solution space of dimension 200 (Singular, mod 32003), so a direct Groebner certificate is large; a count of 2-torsion classes would need the Jacobian.
 - 2.11: that the automorphism group of each curve of genus 4 is finite. `finite_autEquiv` gives it from more than g + 1 Weierstrass points, which the sum of the Weierstrass weights gives.
 - 3.6 (coordinates of the Weierstrass points on the sextic), 5.9 (orbits of the even characteristics), 4.4, 5.13, 2.10; the link from Riemann surfaces to function fields.
+
+
+
+## 2026-12-28 14:36Z claimed
+Claimed by 'Complete the mass theory results, I–P' (session_01Qmmkt4y4ks9fy9jda4aR4p), which takes over from the stale 12-23 claim: Riera–Rodríguez Theorems 1 and 3 and the missing part of Theorem 2. For Theorem 1 it is already proved that j is an algebraic integer at quadratic points, so a point with j = −25/2 is not quadratic.
