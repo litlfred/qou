@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T18:24:54Z",
+  "prov:generatedAtTime": "2026-12-28T18:47:11Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-exchange-statistics-at-one/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-exchange-statistics-at-one/_build-record.json"
+      },
+      "slug": "claude-exchange-statistics-at-one",
+      "branch": "claude/exchange-statistics-at-one",
+      "commit": "5befea0ac5b1983c5698103c18a9d667564f0431",
+      "builtAt": "2026-12-28T18:39:40Z",
+      "newPages": 26,
+      "pr": 21348,
+      "title": "Replace the Bose and Fermi conjecture by a theorem on the Hecke algebra"
+    },
     {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [

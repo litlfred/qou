@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T18:24:54Z",
- "generatedBy": "preview-index.yml run 52357208221",
+ "generatedAt": "2026-12-28T18:47:11Z",
+ "generatedBy": "preview-index.yml run 52361327869",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-exchange-statistics-at-one": {
+   "commit": "5befea0ac5b1983c5698103c18a9d667564f0431",
+   "builtAt": "2026-12-28T18:39:40Z",
+   "newPages": 26
+  },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
    "builtAt": "2026-12-27T20:41:39Z",
@@ -30,18 +35,203 @@
  },
  "prs": [
   {
+   "number": 21352,
+   "title": "Particle words: turns, photon vertices, and antiparticles",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "64fb58dcfa9347c62f658b5dac9fe0fc960f2577",
+   "branch": "claude/project-thread-5nyo59",
+   "updatedAt": "2026-12-28T18:46:57Z",
+   "createdAt": "2026-12-28T17:25:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
+   }
+  },
+  {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "749c75474a9db0edd69dc9ffc29e718bd3620633",
+   "head": "1d79739736a87b42e6f4e1bb16cc9f3b54138cfc",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T18:22:33Z",
+   "updatedAt": "2026-12-28T18:46:00Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21334,
+   "title": "Use MathlibContrib for 268 more general Lean files",
+   "stage": "draft",
+   "labels": [],
+   "head": "54756bc2c3abc9dc106127b9e1d356a40d905882",
+   "branch": "claude/project-thread-jap8e4-batch-2",
+   "updatedAt": "2026-12-28T18:43:59Z",
+   "createdAt": "2026-12-28T16:57:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
+   }
+  },
+  {
+   "number": 21317,
+   "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
+   "stage": "draft",
+   "labels": [],
+   "head": "42b6e7812bdaadbc8ffcb2950aac2309b1580075",
+   "branch": "claude/project-thread-jap8e4",
+   "updatedAt": "2026-12-28T18:43:58Z",
+   "createdAt": "2026-12-28T16:07:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
+   }
+  },
+  {
+   "number": 21360,
+   "title": "The pairing of two particles, and the observation chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "877907e3999283a6536e5d82503b05d5605bce6c",
+   "branch": "claude/project-thread-4gtp9r",
+   "updatedAt": "2026-12-28T18:43:51Z",
+   "createdAt": "2026-12-28T17:51:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
+   }
+  },
+  {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2026-12-28T18:40:29Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21369,
+   "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
+   "stage": "draft",
+   "labels": [],
+   "head": "d5d74b1ee4b3ed28fbecd14ceae2e4f4c41c511b",
+   "branch": "claude/three-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T18:39:21Z",
+   "createdAt": "2026-12-28T18:31:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21374,
+   "title": "Borromean word has least action among linking-free three-braids",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "04294e3f2f01f4fe9950d0ade791036344b98cab",
+   "branch": "claude/borromean-least-action-2026-12-28",
+   "updatedAt": "2026-12-28T18:39:01Z",
+   "createdAt": "2026-12-28T18:38:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21343,
+   "title": "Existence of quantum observable universes for every unit q with q\u00b2 \u2260 1, with a finite model that has an invariant Haar integral",
+   "stage": "ready",
+   "labels": [],
+   "head": "19a66db93a65ce452be074685b8688b1057f0928",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T18:38:01Z",
+   "createdAt": "2026-12-28T17:08:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21368,
+   "title": "Six pages: every item proved in one Lean theorem, meander determinant for every n",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "aad44e933a4b22febffe1fd0ed84d6eba88b2bcd",
+   "branch": "claude/six-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T18:35:44Z",
+   "createdAt": "2026-12-28T18:31:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21370,
+   "title": "Prove Leitner's Definition 4.1.1 and Proposition 6.2.13 completely",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ecba56018877cbc02f1a81f5772ae02cc3e16843",
+   "branch": "claude/project-thread-e5cdx0-nk31",
+   "updatedAt": "2026-12-28T18:31:59Z",
+   "createdAt": "2026-12-28T18:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21354,
+   "title": "Lean: the Murakami\u2013Yokota limit for complex u, and Theorem 3 of Riera\u2013Rodr\u00edguez",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "72a57da5e32ed2bcfc91884991e1cede1d83a96b",
+   "branch": "claude/project-thread-e5cdx0-nk29",
+   "updatedAt": "2026-12-28T18:31:28Z",
+   "createdAt": "2026-12-28T17:28:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21358,
+   "title": "Super time: the Dirac operator that generates the clock, and when least action selects",
+   "stage": "ready",
+   "labels": [],
+   "head": "519b46e8362ed985b332597cbde3abfa361c85e2",
+   "branch": "claude/project-thread-xf5u5g",
+   "updatedAt": "2026-12-28T18:29:01Z",
+   "createdAt": "2026-12-28T17:50:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
    }
   },
   {
@@ -62,37 +252,6 @@
    }
   },
   {
-   "number": 21360,
-   "title": "The pairing of two particles, and the observation chapter",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "f3d79241a5cdf1c8bf62fb531b2b3961f66447ea",
-   "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2026-12-28T18:16:39Z",
-   "createdAt": "2026-12-28T17:51:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
-   }
-  },
-  {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "b15ebd9270291d2cfb784b6130a0f04f359786c7",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2026-12-28T18:16:09Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21367,
    "title": "Lean 4.35 port: repair 28 geometry files (into #20482)",
    "stage": "draft",
@@ -105,21 +264,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
-   }
-  },
-  {
-   "number": 21358,
-   "title": "Super time: the Dirac operator that generates the clock, and when least action selects",
-   "stage": "draft",
-   "labels": [],
-   "head": "519b46e8362ed985b332597cbde3abfa361c85e2",
-   "branch": "claude/project-thread-xf5u5g",
-   "updatedAt": "2026-12-28T18:10:41Z",
-   "createdAt": "2026-12-28T17:50:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
    }
   },
   {
@@ -172,21 +316,6 @@
    }
   },
   {
-   "number": 21334,
-   "title": "Use MathlibContrib for 268 more general Lean files",
-   "stage": "draft",
-   "labels": [],
-   "head": "c93b62e5ba4054a6b58887f5dbfe46d900540657",
-   "branch": "claude/project-thread-jap8e4-batch-2",
-   "updatedAt": "2026-12-28T17:46:40Z",
-   "createdAt": "2026-12-28T16:57:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
-   }
-  },
-  {
    "number": 21350,
    "title": "Define intention and observation in the category",
    "stage": "draft",
@@ -201,23 +330,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
-   }
-  },
-  {
-   "number": 21354,
-   "title": "Lean: the Murakami\u2013Yokota limit for complex u, and Theorem 3 of Riera\u2013Rodr\u00edguez",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d18581a70b11b557949731a883cf631d9add081c",
-   "branch": "claude/project-thread-e5cdx0-nk29",
-   "updatedAt": "2026-12-28T17:32:54Z",
-   "createdAt": "2026-12-28T17:28:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
    }
   },
   {
@@ -287,23 +399,6 @@
    "thread": {}
   },
   {
-   "number": 21352,
-   "title": "Particle words: turns, photon vertices, and antiparticles",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "8a727c9f15fc32385d33281df531cc34f0db9517",
-   "branch": "claude/project-thread-5nyo59",
-   "updatedAt": "2026-12-28T17:25:47Z",
-   "createdAt": "2026-12-28T17:25:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
-   }
-  },
-  {
    "number": 21275,
    "title": "One Lean theorem for every item on 147 pages",
    "stage": "merge",
@@ -338,21 +433,6 @@
    }
   },
   {
-   "number": 21343,
-   "title": "Correct what six Lean files say about when the Hecke algebra is semisimple",
-   "stage": "ready",
-   "labels": [],
-   "head": "ff11947ec7faac4038554f758734bc9e81c20f83",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T17:21:30Z",
-   "createdAt": "2026-12-28T17:08:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
    "number": 21348,
    "title": "Replace the Bose and Fermi conjecture by a theorem on the Hecke algebra",
    "stage": "merge",
@@ -368,7 +448,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
+   },
+   "preview": "claude-exchange-statistics-at-one"
   },
   {
    "number": 21341,
@@ -489,21 +570,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
-   }
-  },
-  {
-   "number": 21317,
-   "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
-   "stage": "draft",
-   "labels": [],
-   "head": "15504db8d414de7e2cfc2c309ed4b027761f0182",
-   "branch": "claude/project-thread-jap8e4",
-   "updatedAt": "2026-12-28T16:27:18Z",
-   "createdAt": "2026-12-28T16:07:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
    }
   },
   {
