@@ -52,13 +52,13 @@ theorem IsWallSystem.mul_pow_smul (i j : B) (z : ℍ) :
     rw [h.angle i j hij, mul_neg, neg_neg] at hsq
     have := pow_succ_eq hsq k
     rw [c1, c2, zero_smul, one_smul, zero_sub] at this
-    rw [hk]
+    rw [hk, hg]
     simpa using this
   have h4 : ∀ (k : ℕ) (z : ℍ), (-g) ^ k • z = g ^ k • z := by
     intro k
     induction k with
     | zero => simp
-    | succ k ih => intro z; rw [pow_succ, pow_succ, MulAction.mul_smul, MulAction.mul_smul, ih,
+    | succ k ih => intro z; rw [pow_succ, pow_succ, mul_smul, mul_smul, ih,
         UpperHalfPlane.neg_smul]
   rw [← h4, h3, UpperHalfPlane.neg_smul, one_smul]
 

@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:planck-time",
   label: "rem:discrete-planck-step",
-  title: "Discrete time at the Big Bang: one Planck step of Reeb flow",
+  title: "The Planck step: a share of one Reeb circuit",
   tags: [
     "planck-time",
     "discrete-time",
@@ -17,19 +17,20 @@ export default remark({
     "algebraic-dynamics",
   ],
   uses: [
-    "rem:julia-set-reeb",
-    "def:bundle-initial-conditions",
-    "prop:aether-radial-coordinate",
-    "rem:witt-lift-qou",
+    "def:planck-time",
+    "prop:reeb-operations-per-planck",
+    "ex:q-reeb-flow",
+    "def:categorical-time",
   ],
   cites: ["thooft2016"],
   authorNotes: [
+    { kind: "note", date: "2026-12-28", body: "Time clean-up (issue #21231, owner card 06:10Z, verbatim: All four, in order). Merges rem:planck-time-interpretation into this remark and moves it beside def:planck-time. One step is a share of a circuit, as prop:reeb-operations-per-planck proves; the earlier text also called one step a full circuit. The earlier text of both pages is in fsh-guts/retired-blocks/time-wording-2026-12-28." },
     {
       kind: "note",
       date: "2026-07-25",
       body:
         "**Atomicity claim now has a Lean carrier (primary conjecture, open).** " +
-        "This remark's 'there is no sub-step resolution' / 'one full Reeb circuit = one unit of time' " +
+        "This remark's claim that a step has no parts " +
         "claim is formalized as the content-bearing §3b-tax primary conjecture class " +
         "`QOU.AlgebraicSubstrate.SubstrateClock.PlanckStepAtomicity` " +
         "(`lean/QOU/AlgebraicSubstrate/PlanckStepAtomicity.lean`, no instance — the ℕ-indexing of " +

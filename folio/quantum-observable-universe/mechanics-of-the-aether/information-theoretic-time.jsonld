@@ -12,10 +12,11 @@
   ],
   "label": "def:information-theoretic-time",
   "kind": "definition",
-  "title": "Information-Theoretic Time",
+  "title": "Step Count (Information-Theoretic Time)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck",
-    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility"
+    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
   "tags": [
     "information-theory",

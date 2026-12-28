@@ -446,11 +446,11 @@
     },
     "def:reeb-thermal-circle": {
       "derived": [
-        "def:reeb-charge-circle"
+        "def:reeb-time-loop"
       ],
       "declared": [],
       "effective": [
-        "def:reeb-charge-circle"
+        "def:reeb-time-loop"
       ]
     },
     "def:tau-lepton": {
@@ -2068,17 +2068,6 @@
         "conj:categorical-neutrality-saturated-shells"
       ]
     },
-    "rem:information-theoretic-time-properties": {
-      "derived": [],
-      "declared": [
-        "rem:information-theoretic-time-arrow",
-        "rem:information-theoretic-time-julia-microscopic"
-      ],
-      "effective": [
-        "rem:information-theoretic-time-arrow",
-        "rem:information-theoretic-time-julia-microscopic"
-      ]
-    },
     "rem:jet-planck-steps": {
       "derived": [
         "tbl:jet-planck-steps-table1-data"
@@ -2553,15 +2542,6 @@
       "declared": [],
       "effective": [
         "tbl:stat-mech-computational-horizon-table-data"
-      ]
-    },
-    "rem:statistical-mechanical-time": {
-      "derived": [
-        "tbl:statistical-mechanical-time-table-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:statistical-mechanical-time-table-data"
       ]
     },
     "rem:surreal-notation-cheat-sheet": {
