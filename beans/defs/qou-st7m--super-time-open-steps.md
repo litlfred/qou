@@ -10,7 +10,7 @@ tags:
     - dirac
     - time
 created_at: 2026-12-28T17:35:00Z
-updated_at: 2026-12-28T18:40:00Z
+updated_at: 2026-12-28T18:14:00Z
 parent: b9cj
 targets:
     - 'def:super-time'
