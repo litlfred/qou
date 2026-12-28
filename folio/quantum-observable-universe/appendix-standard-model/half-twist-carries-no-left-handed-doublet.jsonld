@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-half-twist-carries-no-left-handed-doublet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:half-twist-carries-no-left-handed-doublet",
+  "kind": "proposition",
+  "title": "Labellings of a half twist constant on the closure components have at most one odd label count, so no half twist carries a left-handed quark or lepton doublet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-half-twist-carries-no-left-handed-doublet"
+  ],
+  "tags": [
+    "half-twist",
+    "weak-doublet",
+    "chirality",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HalfTwistWeakDoubletNoGo.at_most_one_odd",
+  "text": "half-twist-carries-no-left-handed-doublet.md",
+  "provenance": "authored"
+}

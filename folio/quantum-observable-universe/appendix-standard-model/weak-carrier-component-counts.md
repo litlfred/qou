@@ -1,0 +1,3 @@
+*The permutation of $\sigma_0^4$ in $S_2$ is the identity, so its closure $T(2,4)$ has two components. The permutation of $(\sigma_0\sigma_1)^5$ in $S_3$ is a single $3$-cycle, so every strand lies on the orbit of strand $0$ and its closure $T(3,5)$ has one component. Hence the two closures have different numbers of components.*
+
+The number of components of a closed braid is the number of cycles of its permutation, and it is unchanged by conjugation and by Markov stabilisation, so no sequence of Markov moves relates the carriers $T(2,4)$ of the [W boson](#def:w-boson) and $T(3,5)$ of the [Z boson](#def:z-boson). That invariance under Markov moves is elementary and is used as stated; the Lean file proves the two permutation facts.

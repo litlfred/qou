@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-weak-carrier-component-counts",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weak-carrier-component-counts",
+  "kind": "proposition",
+  "title": "Component counts of the two weak carriers: the closure of the square of a full twist on two strands has two components and the closure of the fifth power of the three-strand cycle has one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-w-boson",
+    "papers/quantum-observable-universe/blocks/def-z-boson"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-weak-carrier-component-counts"
+  ],
+  "tags": [
+    "torus-link",
+    "w-boson",
+    "z-boson",
+    "components"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeakCarrierComponents.w_ne_t35_components",
+  "text": "weak-carrier-component-counts.md",
+  "provenance": "authored"
+}

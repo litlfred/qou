@@ -1,0 +1,7 @@
+*Let $K$ be a commutative ring and $\delta \in K$ such that every quantum integer $[k+1]$ in $\delta$ is a unit. In the Karoubi envelope of the Temperley–Lieb category $\mathrm{TL}(K, \delta)$ let $X = V_1 \otimes V_3 \otimes V_5 \otimes V_7$ be the product of the Jones–Wenzl objects on $1, 3, 5, 7$ strands.*
+
+1. *(Admissible matchings.) A non-crossing perfect matching of the $16$ points with no arc inside one of the blocks of sizes $7, 5, 3, 1$ is one of exactly two matchings $d_1, d_2$; for the blocks $3, 5, 7$ (fifteen points) there is none, and $V_1 \otimes V_1$ has one, $V_1^{\otimes 4}$ two.*
+2. *(Killing.) Every diagram $0 \to 16$ other than $d_1, d_2$ is sent to $0$ by the idempotent of $X$.*
+3. *(Rank two.) The map $f \mapsto (f(d_1), f(d_2))$ from $\operatorname{Hom}(\mathbb 1, X)$ to $K^2$ is a bijection.*
+
+So the vacuum multiplicity of the carrier object of [the electroweak torus-link identification](#ident:electroweak-higgs-torus-link-triplet) is $2$, with no field and no semisimplicity assumption beyond the invertibility of the quantum integers, and the three carriers $V_3 \otimes V_5 \otimes V_7$ without the Hopf carrier $V_1$ have no admissible matching (an odd number of points). The blocks $7, 5, 3, 1$ are listed in boundary-position order. That identification uses this $2$ as the $\tfrac12$ of its tree prefactor; that use is a reading and is not part of the statement.

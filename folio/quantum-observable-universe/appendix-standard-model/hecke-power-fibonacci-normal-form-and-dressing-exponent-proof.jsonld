@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-power-fibonacci-normal-form-and-dressing-exponent",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-power-fibonacci-normal-form-and-dressing-exponent",
+  "kind": "proof",
+  "title": "Proof of powers of a Hecke generator have Fibonacci coefficients in h, the folio and Plancherel traces are Fibonacci values, and no integer affine dressing count gives the tree exponent one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-power-fibonacci-normal-form-and-dressing-exponent"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeinbergExponentStep.tauH_trace",
+  "text": "hecke-power-fibonacci-normal-form-and-dressing-exponent-proof.md",
+  "provenance": "authored"
+}

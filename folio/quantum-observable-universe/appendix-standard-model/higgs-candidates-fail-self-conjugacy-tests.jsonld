@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-candidates-fail-self-conjugacy-tests",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-candidates-fail-self-conjugacy-tests",
+  "kind": "proposition",
+  "title": "Neither Higgs candidate word passes both the two component test and the zero linking sum test, and even two strand torus words change linking sum under the mirror",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higgs-candidates-fail-self-conjugacy-tests"
+  ],
+  "tags": [
+    "higgs",
+    "self-conjugate",
+    "linking-number",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsSelfConjugacyTest.no_torus_or_fig8_passes_both",
+  "text": "higgs-candidates-fail-self-conjugacy-tests.md",
+  "provenance": "authored"
+}

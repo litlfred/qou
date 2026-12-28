@@ -1,0 +1,1 @@
+*Proof* (`wPerm_eq_one`, `t35Perm_cycleType`, `t35_connected`, `w_ne_t35_components`). The transposition $(0\,1)$ has order two, so its fourth power is the identity. The product $(0\,1)(1\,2)$ is a $3$-cycle, and its fifth power is its square, again a $3$-cycle, whose orbit through $0$ is all of $\{0, 1, 2\}$. All three facts are finite computations checked by `decide`.

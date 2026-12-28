@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-split-link-higgs-word-forced-bond",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:split-link-higgs-word-forced-bond",
+  "kind": "proposition",
+  "title": "A strand never crossed by a braid word is never touched by it, and in the figure eight plus unknot word the free strand meets the rest in exactly one positive and one negative crossing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-brunnian-binding-channel"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-split-link-higgs-word-forced-bond"
+  ],
+  "tags": [
+    "split-link",
+    "figure-eight",
+    "braid-word",
+    "crossings"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsSplitLinkBond.fig8Split_mutual",
+  "text": "split-link-higgs-word-forced-bond.md",
+  "provenance": "authored"
+}

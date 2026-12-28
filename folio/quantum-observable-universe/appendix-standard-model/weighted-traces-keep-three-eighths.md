@@ -1,0 +1,9 @@
+*Let $R$ be a commutative ring. On one generation $16 = 1 \oplus 10 \oplus \bar 5$ with the charges of [the neutral-lepton proposition](#prop:neutral-lepton-fixes-charges) at $\alpha = 1/6$, give weight $a$ to the upper and $b$ to the lower member of every weak doublet, $s$ to every weak singlet, and total colour weight $\gamma$ to every colour triplet. Write $T(\gamma, a, b) = \operatorname{Tr}_w(36T_3^2)$ and $Q(\gamma, a, b, s) = \operatorname{Tr}_w(36Q^2)$ for the weighted traces.*
+
+1. *(Deviation.) $8T - 3Q = 12\bigl((2\gamma + 6)a + (5\gamma - 3)b - (5\gamma + 9)s\bigr)$.*
+2. *(Colour normalised.) At $\gamma = 3$, $8T - 3Q = 144(a + b - 2s)$; so if $a + b = 2s$ then $8T = 3Q$.*
+3. *(Isospin blind.) At $a = b = s$, $8T - 3Q = 24(\gamma - 3)s$.*
+4. *(Summand weights.) Weights $w_1, w_{10}, w_{\bar 5}$ constant on the three summands give $\operatorname{Tr}(36T_3^2) = 54w_{10} + 18w_{\bar 5}$ and $\operatorname{Tr}(36Q^2) = 144w_{10} + 48w_{\bar 5}$, so $8\operatorname{Tr}(36T_3^2) = 3\operatorname{Tr}(36Q^2)$ for all weights.*
+5. *(Quantum dimensions.) With $qq^{-1} = 1$, $\gamma = [3]_q$, $a = b = [2]_q$ and $s = 2$: $q^3(8T - 3Q) = 12(q - 1)^2(7q^4 + 4q^3 + 18q^2 + 4q + 7)$.*
+
+So a weighted trace keeps the classical ratio $\operatorname{Tr}T_3^2 / \operatorname{Tr}Q^2 = 3/8$ (in the cross-multiplied form $8T = 3Q$) on the balance $(2\gamma + 6)a + (5\gamma - 3)b = (5\gamma + 9)s$, and only there when $12$ is cancellable in $R$. Normalised states ($\gamma = 3$ and $a + b = 2s$) keep it for every $q$, while reweighting by the categorical dimensions of $U_q(\mathfrak{sl}_3) \times U_q(\mathfrak{sl}_2)$ moves it off $3/8$ at second order in $q - 1$. This bounds which trace a [categorical Weinberg angle](#conj:weinberg-angle-categorical) could use; it does not choose one.

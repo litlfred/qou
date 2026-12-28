@@ -1,0 +1,8 @@
+*Let $R$ be a commutative ring with $qq^{-1} = 1$. On $2 \times 2$ matrices $y = \begin{pmatrix} a & b \\ c & e\end{pmatrix}$ over $R$ let $\tau(y) = qa + q^{-1}e$ and $\nu(y) = K^{-1}yK$ with $K = \operatorname{diag}(q, q^{-1})$, as in [the Frobenius–Nakayama proposition](#prop:higgs-frobenius-nakayama). Put $h = q - q^{-1}$ and $d = -(q + q^{-1})$.*
+
+1. *(Neutral, mirror odd.) $\nu(h \cdot 1) = h \cdot 1$ and $\tau(h \cdot 1) = q^2 - q^{-2}$; exchanging $q$ and $q^{-1}$ negates $\tau(h \cdot 1)$ and fixes $\tau(1) = q + q^{-1}$.*
+2. *(Square.) $(h \cdot 1)^2 = (d^2 - 4) \cdot 1$.*
+3. *(Paired condition.) Let $R$ be a domain, $\bar q_i \in R$ (standing for the conjugate of $q^{-1}$) and $\lambda \bar b \ne 0$. The twist $b \mapsto q^{-2}b$, $c \mapsto q^2c$ maps an element with $c = -\lambda\bar b$ to one with the same relation for the twisted $\bar b \mapsto \bar q_i^{\,2}\bar b$ if and only if $q^2 = \bar q_i^{\,2}$.*
+4. *(Real and unit-circle cases.) Under the hypotheses of part 3, if $\bar q_i = q^{-1}$ and $q^4 \ne 1$, the condition is not preserved; if $\bar q_i = q$, it is preserved for every $\lambda$ and $\bar b$.*
+
+So in the braided reading, where the mirror $q \leftrightarrow q^{-1}$ plays the role of complex conjugation, $h = q - q^{-1}$ stands where $i$ stands classically: $h \cdot 1$ is a neutral direction whose counit changes sign under the mirror. Reading it as the extra neutral direction of a second Higgs doublet (as in the bidoublet of Furey and Hughes) is interpretation; part 4 shows that for real $q$ the Nakayama twist alone does not supply the reality condition that would pair it with the first doublet.

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-covariant-word-on-higgs-vacuum-is-scalar",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:covariant-word-on-higgs-vacuum-is-scalar",
+  "kind": "proposition",
+  "title": "On the Higgs vacuum the Jucys Murphy covariant word acts by a scalar, and on the quaternion shadow only the axial difference of the two gauge letters gives masses",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-covariant-word-on-higgs-vacuum-is-scalar"
+  ],
+  "tags": [
+    "higgs",
+    "covariant-derivative",
+    "jucys-murphy",
+    "custodial"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsCovariantShadowObstruction.covD_on_vacuum",
+  "text": "covariant-word-on-higgs-vacuum-is-scalar.md",
+  "provenance": "authored"
+}

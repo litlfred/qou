@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electroweak-carrier-word-bar-parts",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electroweak-carrier-word-bar-parts",
+  "kind": "proposition",
+  "title": "Bar odd and bar even parts of the carrier words, the triviality of the four carrier channel difference, and why no braid quantity supplies a factor one half",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electroweak-carrier-word-bar-parts"
+  ],
+  "tags": [
+    "bar-involution",
+    "carrier",
+    "hecke-algebra",
+    "vacuum"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ElectroweakCarrierBarParts.carrier_bar_parts",
+  "text": "electroweak-carrier-word-bar-parts.md",
+  "provenance": "authored"
+}

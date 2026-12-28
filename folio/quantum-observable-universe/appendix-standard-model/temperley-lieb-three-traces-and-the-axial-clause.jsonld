@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-temperley-lieb-three-traces-and-the-axial-clause",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:temperley-lieb-three-traces-and-the-axial-clause",
+  "kind": "proposition",
+  "title": "Traces on the three strand Temperley Lieb algebra form a two dimensional space with a unique Markov state, and the axial clause of the axial Cabibbo conjecture is five thirds of a Jones Wenzl trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-weak-axial-cabibbo-cayley"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-temperley-lieb-three-traces-and-the-axial-clause"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "markov-trace",
+    "jones-wenzl",
+    "axial-coupling"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeakAxialCabibboCayleyStructure.tl3_markov_trace_unique",
+  "text": "temperley-lieb-three-traces-and-the-axial-clause.md",
+  "provenance": "authored"
+}

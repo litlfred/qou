@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-leg-departure-and-chain-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-leg-departure-and-chain-order",
+  "kind": "proposition",
+  "title": "Each Higgs leg departs from the identity at first order in h with coefficient four times the crossing, so a chain of d legs starts at order h to the d with leading coefficient four to the d",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higgs-leg-departure-and-chain-order"
+  ],
+  "tags": [
+    "higgs",
+    "h-expansion",
+    "hecke-algebra",
+    "vertex"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsVertexWordLeadingOrder.higgs_leg_departure",
+  "text": "higgs-leg-departure-and-chain-order.md",
+  "provenance": "authored"
+}

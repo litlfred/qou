@@ -1,0 +1,7 @@
+*Label each of $k$ strands by $V$ (a weak line), $W$ (a colour line $W^*$) or $\mathbb 1$, and call a labelling $\ell\colon \{0, \dots, k-1\} \to \{V, W, \mathbb 1\}$ admissible when $\ell(k - 1 - i) = \ell(i)$ for every $i$. Write $n_c(\ell)$ for the number of strands labelled $c$.*
+
+1. *(Parity.) For an admissible labelling, $n_c(\ell)$ has the parity of the number of strands $i$ with $k - 1 - i = i$ and $\ell(i) = c$. In particular at most one label has an odd count.*
+2. *(No left-handed doublet.) No admissible labelling has $(n_W, n_V) = (1, 1)$ or $(n_W, n_V) = (3, 1)$, whatever the number of unit strands.*
+3. *(Non-vacuity.) On three strands the labelling $(W, W, W)$ is admissible, and so is $(W, V, W)$, with $(n_W, n_V) = (2, 1)$.*
+
+The half twist $\Delta_k$ induces the reversal $i \mapsto k - 1 - i$ of its strands (Garside), so a labelling that is constant on the components of the closure of $\Delta_k$ is exactly an admissible one; that step is classical and is the reading, not part of the Lean statement. With the sectors $(n_W, n_V)$ of $\Lambda(V \oplus W^*)$ (the matter content of [the neutral-lepton proposition](#prop:neutral-lepton-fixes-charges), labelled by how many colour and weak lines a state uses), $(1, 1)$ is the left-handed quark doublet and $(3, 1)$ the left-handed lepton doublet, so no half twist carries either, while the right-handed doublet sector $(2, 1)$ is realised. The obstruction is specific to the left-handed half.

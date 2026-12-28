@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-carrier-vacuum-multiplicity-two",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:carrier-vacuum-multiplicity-two",
+  "kind": "proposition",
+  "title": "Morphisms from the unit to the product of the Jones Wenzl objects of sizes one three five and seven are in bijection with pairs of scalars at generic q",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-carrier-vacuum-multiplicity-two"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "jones-wenzl",
+    "vacuum",
+    "planar-matching"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ElectroweakVacuumHom.carrier_vacuum_bijective",
+  "text": "carrier-vacuum-multiplicity-two.md",
+  "provenance": "authored"
+}

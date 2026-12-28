@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-a4-singlet-higgs-gives-degenerate-yukawa",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:a4-singlet-higgs-gives-degenerate-yukawa",
+  "kind": "proposition",
+  "title": "A Yukawa form whose Higgs sits in a one dimensional character of the tetrahedral group is diagonal with entries equal up to a cube root of unity",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-a4-singlet-higgs-gives-degenerate-yukawa"
+  ],
+  "tags": [
+    "a4",
+    "yukawa",
+    "generations",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.StandardModel.A4SingletHiggsDegenerateYukawa.yukawa_singlet_diagonal",
+  "text": "a4-singlet-higgs-gives-degenerate-yukawa.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-doublet-loop-two-closures",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:doublet-loop-two-closures",
+  "kind": "proposition",
+  "title": "The rank two doublet has two closures, the antisymmetric snake with loop value minus the quantum two and the pivotal closure with plus the quantum two, and only the pivotal one is invariant under a hypercharge scalar",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-doublet-loop-two-closures"
+  ],
+  "tags": [
+    "vev",
+    "closure",
+    "pivotal",
+    "hypercharge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.VevDoubletLoopClosure.eps_eq_neg_pivotal",
+  "text": "doublet-loop-two-closures.md",
+  "provenance": "authored"
+}

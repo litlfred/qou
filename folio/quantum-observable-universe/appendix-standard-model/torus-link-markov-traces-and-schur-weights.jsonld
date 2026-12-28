@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-torus-link-markov-traces-and-schur-weights",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:torus-link-markov-traces-and-schur-weights",
+  "kind": "proposition",
+  "title": "Markov traces of the two strand torus words, two step Markov stabilisation, the Schur partition of unity on the four strand Hecke algebra, and the dependence of the Weinberg ratio on the trace convention",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-w-boson",
+    "papers/quantum-observable-universe/blocks/def-z-boson"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-torus-link-markov-traces-and-schur-weights"
+  ],
+  "tags": [
+    "markov-trace",
+    "hecke-algebra",
+    "schur-element",
+    "weinberg-angle"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TorusLinkElectroweakSchurRatio.traceT42H4_eq_zD_sq_mul_T24",
+  "text": "torus-link-markov-traces-and-schur-weights.md",
+  "provenance": "authored"
+}

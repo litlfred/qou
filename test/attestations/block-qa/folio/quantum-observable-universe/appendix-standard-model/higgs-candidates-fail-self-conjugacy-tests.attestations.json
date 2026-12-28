@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/higgs-candidates-fail-self-conjugacy-tests",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/higgs-candidates-fail-self-conjugacy-tests"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e7d2049fd816",
+          "ts": "1c028d036276"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5fda90e9ec1d49936353e5486dc6b44f28944f39",
+        "evidence": "Statement and proof sketch written from the cited Lean theorem statements; an independent review agent checked the block against the Lean files (cluster C review found 1 error in part 1, the [2]_q unit hypothesis for the bar-parts block, and 3 errors in part 2: missing domain/char-0 hypotheses in the prefactor classical point, existence overclaim for the vev fixed point, and the Plancherel versus (q,q^-1)-weighted Fibonacci rung; plus minor items); all findings fixed before this verdict; all cited refs #check against the built modules."
+      }
+    ]
+  }
+}

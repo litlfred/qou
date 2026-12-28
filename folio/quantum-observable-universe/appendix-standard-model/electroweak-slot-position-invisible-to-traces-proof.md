@@ -1,0 +1,5 @@
+*Part 1* (`slot_swap_13_left`, `slot_swap_13_right`, `slot_fix_5`, `intertwine_pow`, `classfun_intertwine`, `trace_slot_symmetric_13`, `trace_slot_symmetric_35`, the last applying the first lemma to the reversed chain). The intertwining relations follow from the braid and far-commutation relations; then $\beta s_1^as_3^bs_5^c = s_3^as_1^bs_5^c\beta$, the two products are conjugate, and $s_1, s_3$ commute, so a class function takes the same value. The two transpositions generate $S_3$.
+
+*Part 2* (`bar_even_dominance_step`, `bar_even_ratio_strictly_decreasing`). The difference of the two sides is $2(q^{2b}q^{-2a} - q^{2a}q^{-2b}) = 2(q^{2m} - q^{-2m})$ with $b = a + m$, positive for $q > 1$.
+
+*Part 3* (`involution_quotient_genus_le_two`, `no_proper_quotient_of_genus_three`, `carrier_is_involution_quotient_iff`, `bring_involution_data`). Riemann–Hurwitz $2 \cdot 4 - 2 = n(2g' - 2) + (\text{ramification})$ with $r \ge 0$ bounds $g'$; for $g' = 3$ and $n \ge 2$ the right side already exceeds $6$.

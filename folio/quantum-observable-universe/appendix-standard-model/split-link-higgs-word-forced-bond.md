@@ -1,0 +1,7 @@
+*Let a braid word be a list of letters $(i, \varepsilon)$, each crossing the strands at positions $i$ and $i + 1$ with sign $\varepsilon$ and then swapping them, starting from a state $\pi$ that sends positions to strands.*
+
+1. *(Forced crossing.) If strand $s$ takes part in no crossing of the word, then no letter $(i, \varepsilon)$ of the word has $i$ or $i + 1$ equal to the position $\pi^{-1}(s)$. So a word that uses every generator crosses every strand.*
+2. *(The word.) For $w = \sigma_0\sigma_1\sigma_2^{-1}\sigma_1\sigma_0^{-1}\sigma_2^{-1}$ on four strands, strand $1$ closes on itself and strands $0, 2, 3$ form one cycle, and exactly two crossings involve strand $1$: one positive and one negative.*
+3. *(Energy.) For any field $K$ and $q \in K$, $(n_+ - n_-)(q + q^{-1}) + (n_+ + n_-)(q - q^{-1}) = 2(q - q^{-1})$ at $n_+ = n_- = 1$, and $q - q^{-1} > 0$ when $K$ is ordered and $q > 1$.*
+
+The closure of $w$ has the Jones polynomial of $4_1 \sqcup \bigcirc$ (a direct computation, not formalised here), so it is a candidate Higgs word in which the free strand has linking number $0$ with the figure eight yet must cross it. With the mutual crossing energy of the [Brunnian binding channel](#prop:brunnian-binding-channel), part 3 gives one bond $q - q^{-1}$ for that strand. The bond is a property of the word, not of the link: the Jones polynomial and the Vassiliev invariants of a split link factorise (Bar-Natan), so none of them couples the two pieces.

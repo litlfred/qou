@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-prefactor-one-sixth-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-prefactor-one-sixth-decomposition",
+  "kind": "proposition",
+  "title": "The relation six times the Higgs mass equals the quantum three times the vev is a mean over the spin one module times one half, and it differs from the doublet reading off two values of the quantum two",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higgs-prefactor-one-sixth-decomposition"
+  ],
+  "tags": [
+    "higgs",
+    "prefactor",
+    "quantum-dimension",
+    "reading"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsPrefactorDecomposition.spinOne_ne_doublet_reading",
+  "text": "higgs-prefactor-one-sixth-decomposition.md",
+  "provenance": "authored"
+}
