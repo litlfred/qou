@@ -134,8 +134,8 @@ one-object groupoid of `Aut τ` is an equivalence exactly when every fibre funct
 theorem fibre_functor_gerbe {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
     {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
     (P : ObjectProperty (LaxMonoidalFunctor C D)) (τ : P.FullSubcategory) :
-    (∀ (τ' : P.FullSubcategory) (η : τ ≅ τ'), ∃ φ : Aut τ ≃* Aut τ', (∀ g : Aut τ, φ g = η.symm ≪≫ g ≪≫ η) ∧
-      ∀ η' : τ ≅ τ', ∃ h : Aut τ, ∀ g : Aut τ, η'.symm ≪≫ g ≪≫ η' = φ (h * g * h⁻¹)) ∧
+    (∀ (τ' : P.FullSubcategory) (η : τ ≅ τ'), ∃ φ : Aut τ ≃* Aut τ', (∀ g : Aut τ, (φ g).asIso = η.symm ≪≫ g.asIso ≪≫ η) ∧
+      ∀ η' : τ ≅ τ', ∃ h : Aut τ, ∀ g : Aut τ, η'.symm ≪≫ g.asIso ≪≫ η' = (φ (h * g * h⁻¹)).asIso) ∧
     (∀ (I : Type u) (x : I → P.FullSubcategory) (θ : ∀ i, τ ≅ x i) (α : ∀ i j, x i ≅ x j),
       (∀ i j k, transition θ α i k = transition θ α j k * transition θ α i j ↔ α i j ≪≫ α j k = α i k) ∧
       ((∀ i j k, transition θ α i k = transition θ α j k * transition θ α i j) →
