@@ -17942,6 +17942,8 @@ import BraidKnotOctonion.SlNFramingEveryItem
 import BraidKnotOctonion.TransferCommutesEveryItem
 import BraidKnotOctonion.VacuumRingModule
 import BraidKnotOctonion.TorusEvaluationRanks
+import BraidKnotOctonion.VirtualSubwordEntanglement
+import QOU.Transcendental.Observations.VirtualSubwordRemark
 import QCalculus.DividedPowerLadders
 import MathlibExt.RootsOfUnityLevels
 import MathlibExt.HahnOmegaCoefficient
