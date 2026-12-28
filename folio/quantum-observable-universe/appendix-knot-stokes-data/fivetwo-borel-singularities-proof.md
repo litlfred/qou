@@ -120,4 +120,17 @@ $$
 The integrand is $(A - B + o(1))/t$. If $A \ne B$, the integral grows like $|A - B| \log(1/\varepsilon)$, a contradiction. So $A = B$, and this is part 2 for $c_{3,0}$.
 
 The other two coefficients are the complex conjugates.
+
+**Step 8: the volume**
+
+Integrate $\log(2\cos\tfrac{\pi u}{2}) = \log(1 + e^{\pi i u}) - \tfrac{\pi i u}{2}$ from $0$ to $z$. The first term gives a dilogarithm, and with $\mathrm{Li}_2(-1) = -\tfrac{\pi^2}{12}$ one finds
+$$
+  e_0 = -\frac{\pi i}{4} z^2 + \frac{3i}{2\pi}\, \mathrm{Li}_2(-e^{\pi i z}), \qquad
+  \operatorname{Re} e_0 = \frac{\pi}{2} \operatorname{Re} z \operatorname{Im} z - \frac{3}{2\pi} \operatorname{Im} \mathrm{Li}_2(-e^{\pi i z}) .
+$$
+Put $y = -e^{\pi i z} = 1 - \xi$. The Bloch-Wigner function is $D(y) = \operatorname{Im}\mathrm{Li}_2(y) + \log|y| \arg(1 - y)$. Here $\log|y| = -\pi \operatorname{Im} z$, and the critical equation $3\log\xi = \pi i z$ gives $\arg(1 - y) = \arg \xi = \tfrac{\pi}{3} \operatorname{Re} z$. The two terms with $\operatorname{Re} z \operatorname{Im} z$ cancel, and
+$$
+  -2 \operatorname{Re} e_0 = \frac{3}{\pi}\, D(1 - \xi) .
+$$
+It remains to compare with $V = 3 D(y_1)$, where $y_1$ is the root of $X^3 - 2X^2 + 3X - 1$ in the upper half plane. The number $1 - \overline{\xi}^{\,-2}$ lies in the upper half plane, and it is a root of this polynomial because $\xi^3 = \xi - 1$. So it is $y_1$. The function $D$ changes sign under $x \mapsto \bar x$ and under $x \mapsto 1 - x$, and it is invariant under $x \mapsto 1 - 1/x$. Hence $D(y_1) = D(\xi^{-2})$. Moreover $1 - 1/\xi^{-2} = 1 - \xi^2 = 1/\xi$ and $1 - 1/(1/\xi) = 1 - \xi$. So $D(y_1) = D(1 - \xi)$, and $a = V/\pi$.
 $\blacksquare$
