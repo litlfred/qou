@@ -29,8 +29,8 @@ as printed in [murakami-h2011], says that `log J_N(4₁; exp ((u + 2πi)/N)) / N
    part of `S(|u|)/(|u| + 2πi)`, where `S` is the function of Theorem 1.4 of the source, which gives
    the Chern-Simons invariant.
 
-Cited result: arxiv-1102.3530v1#theorem:1.2 (part; missing: the limit for non-real u with non-zero
-real part, and for the imaginary u that are not extremely close to rational multiples) -/
+Cited result: arxiv-1102.3530v1#theorem:1.2 (part; `murakami_yokota` in `MurakamiYokota/Complex.lean`
+gives the limit for all complex u near 0 for which it exists) -/
 theorem murakami_yokota_corrected :
     (∀ U ∈ 𝓝 (0 : ℂ), ∃ u ∈ U, (∀ r : ℚ, u ≠ Real.pi * Complex.I * r) ∧ u.re = 0 ∧
       (¬ ∃ L : ℝ, Tendsto (fun N : ℕ =>
