@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-surreal-relaxations-collapse",
+  "branch": "claude/surreal-relaxations-collapse",
+  "pr": 21075,
+  "prClosedAt": "2026-12-28T00:42:21Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T00:42:49Z",
+    "commit": "6d127aa46a84eeeb90f2b554d704cbd860b8e0d3",
+    "base": "84d8201268ee1534c13c2fc9dd669d5a63704d4f",
+    "builder": "agent"
+  }
+}

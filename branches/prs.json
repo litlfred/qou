@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T00:43:51Z",
- "generatedBy": "preview-index.yml run 52196667806",
+ "generatedAt": "2026-12-28T00:46:11Z",
+ "generatedBy": "preview-index.yml run 52197012815",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,19 +30,45 @@
  },
  "prs": [
   {
-   "number": 21085,
-   "title": "CAL 2 uses the proton ratio on both calibration pages",
-   "stage": "ready",
+   "number": 20973,
+   "title": "Bring wording in line with nuclear isospin and the log-mass slope",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2e596a177496f5b6adc7aa0e7f5273da15edf8c5",
+   "branch": "claude/defsync-isospin-2026-12-27",
+   "updatedAt": "2026-12-28T00:46:01Z",
+   "createdAt": "2026-12-27T19:22:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21086,
+   "title": "Prove that the complex volume of every hyperbolic manifold of finite volume is a value of the Rogers dilogarithm",
+   "stage": "draft",
    "labels": [],
-   "head": "ce6583a2d38fb6dd50e3cdb00479c6d2bd7614fe",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-28T00:43:41Z",
-   "createdAt": "2026-12-27T23:48:52Z",
+   "head": "3915a4d7778363a4226cfb93defbb0a1be33ba02",
+   "branch": "claude/complex-volume-all-triangulations-2026-12-27",
+   "updatedAt": "2026-12-28T00:45:57Z",
+   "createdAt": "2026-12-27T23:53:36Z",
    "author": "litlfred",
    "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
    }
+  },
+  {
+   "number": 21096,
+   "title": "Name the proton ratio as CAL 2 on the 11 other pages",
+   "stage": "ready",
+   "labels": [],
+   "head": "96e1ef9b2d2268d47d50e8fd534073e90799f536",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-28T00:45:52Z",
+   "createdAt": "2026-12-28T00:45:50Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21095,
@@ -185,21 +211,6 @@
    "thread": {}
   },
   {
-   "number": 21086,
-   "title": "Prove that the complex volume of every hyperbolic manifold with cusps is a value of the Rogers dilogarithm",
-   "stage": "draft",
-   "labels": [],
-   "head": "f1a69217fb88f83d3aad75bb424250ec8e6ddd48",
-   "branch": "claude/complex-volume-all-triangulations-2026-12-27",
-   "updatedAt": "2026-12-28T00:02:58Z",
-   "createdAt": "2026-12-27T23:53:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
    "number": 20787,
    "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
    "stage": "merge",
@@ -264,20 +275,6 @@
    }
   },
   {
-   "number": 20947,
-   "title": "Light-ingest outstanding literature (ACCESS lines, 6 new entries, Morrison thesis)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d66b50341d1cfb97cd71846eb02f8a3bd0ac4b2f",
-   "branch": "claude/project-thread-s1r5l7",
-   "updatedAt": "2026-12-27T23:41:24Z",
-   "createdAt": "2026-12-27T18:40:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20860,
    "title": "Register row F38: list every reading tested against the even bond split",
    "stage": "merge",
@@ -288,20 +285,6 @@
    "branch": "claude/6ldx-f38-evidence-17983880156195",
    "updatedAt": "2026-12-27T23:41:23Z",
    "createdAt": "2026-12-27T16:14:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20973,
-   "title": "Bring wording in line with nuclear isospin and the log-mass slope",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "baa6c35ee65330f8a41c36873c875df4e74d5581",
-   "branch": "claude/defsync-isospin-2026-12-27",
-   "updatedAt": "2026-12-27T23:41:22Z",
-   "createdAt": "2026-12-27T19:22:24Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -1077,29 +1060,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
-   }
-  },
-  {
-   "number": 19811,
-   "title": "audit: mass rows gap map; n\u2013p two-sector route vs literature",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "900bf64a3c01b9de6f03d1bc4cb851bfeb1ade55",
-   "branch": "claude/project-thread-vwsbld",
-   "updatedAt": "2026-12-27T11:06:48Z",
-   "createdAt": "2026-12-26T11:56:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu6qrczXrVUEFgEr5VG2wtDp"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
