@@ -10969,6 +10969,10 @@ import QOU.Transcendental.MathlibExt.CauchyHeine.SectorsEqBdry
 import QOU.Transcendental.MathlibExt.CauchyHeine.SegmentLog
 import QOU.Transcendental.MathlibExt.CauchyHeine.TemperedRay
 import QOU.Transcendental.MathlibExt.CauchyHeine.ThreeSectors
+import QOU.Transcendental.MathlibExt.CauchyHeine.SeveralSaddles
+import QOU.Transcendental.MathlibExt.CauchyHeine.ShiftedPieces
+import QOU.Transcendental.MathlibExt.CauchyHeine.SlitContinuation
+import QOU.Transcendental.MathlibExt.CauchyHeine.SlitLocal
 import QOU.Transcendental.MathlibExt.TranslateLossInterval
 import QOU.Transcendental.MathlibExt.TranslateLossFibre
 import QOU.Transcendental.MathlibExt.TranslateLossLayers
