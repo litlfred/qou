@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T17:03:05Z",
- "generatedBy": "preview-index.yml run 52342717375",
+ "generatedAt": "2026-12-28T17:05:24Z",
+ "generatedBy": "preview-index.yml run 52343202584",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,21 @@
   }
  },
  "prs": [
+  {
+   "number": 21296,
+   "title": "Lean 4.35 port: repair the group 5 files and what depends on them",
+   "stage": "draft",
+   "labels": [],
+   "head": "97930214bc9766b606583620d9655b82acc2048a",
+   "branch": "claude/project-thread-8i0qd2",
+   "updatedAt": "2026-12-28T17:04:17Z",
+   "createdAt": "2026-12-28T13:26:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
+   }
+  },
   {
    "number": 21338,
    "title": "Lean: braid words walk on triangulated surfaces; closing the proton strip gives Bring's surface",
@@ -345,38 +360,6 @@
    }
   },
   {
-   "number": 21312,
-   "title": "Correct the mixing-angle range for the Higgs pair, and test the top quark",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7dc9b58390137ab244c4212380fcadee259d67fa",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T16:16:58Z",
-   "createdAt": "2026-12-28T16:02:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 21296,
-   "title": "Lean 4.35 port: repair the group 5 files and what depends on them",
-   "stage": "draft",
-   "labels": [],
-   "head": "b5dfb28e255017cc8c798fb1d0733968400f2626",
-   "branch": "claude/project-thread-8i0qd2",
-   "updatedAt": "2026-12-28T16:11:57Z",
-   "createdAt": "2026-12-28T13:26:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
-   }
-  },
-  {
    "number": 21311,
    "title": "Surreal universes and the Reeb infinitesimal: a theorem, a corrected definition, and Conway's power series",
    "stage": "merge",
@@ -465,23 +448,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 21261,
-   "title": "lake-cache-refresh: stop lake build at 5 h 20 min so the seed step still runs",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "72e626d635e6e2bd129aa8e837a51e1c7752ea3b",
-   "branch": "claude/project-thread-b5ouqy",
-   "updatedAt": "2026-12-28T11:15:19Z",
-   "createdAt": "2026-12-28T11:15:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyDxRyy1w45icFfNFC"
    }
   },
   {
