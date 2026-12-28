@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-borromean-photon-factorisations"
   ],
   "cites": [
-    "references/kohno1987"
+    "references/kohno1985"
   ],
   "tags": [
     "photon",
@@ -28,7 +28,7 @@
     "lie-algebra",
     "linking-neutrality"
   ],
-  "leanRef": "qou:QOU.TransferMatrixLie.vertex_cube_eq_commutator",
+  "leanRef": "qou:HeckeTemperleyLieb.KohnoThree.photon_vertex_cube_every_item",
   "text": "photon-vertex-cube-commutator.md",
   "provenance": "authored"
 }

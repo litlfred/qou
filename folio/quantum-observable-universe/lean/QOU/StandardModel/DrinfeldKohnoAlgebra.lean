@@ -17,7 +17,7 @@ states them on three and four strands (`DK3`, `DK4`), and `UniversalDK.lean` bui
 
 * `UT R n` — the free `R`-algebra on `t_{ij}` (`i < j`) modulo the far and near relations.
   This is `U(𝔱ₙ)`, the associated graded of the group algebra of the pure braid group
-  (Kohno's theorem, which is **not** proved here).
+  (Kohno's theorem; proved for `n = 3` in `HeckeTemperleyLieb.KohnoThree`).
 * `ut_isInfPureBraid` — the generators `ut i j` satisfy the relations.
 * `lift` / `lift_ut` — the universal property: a family satisfying `IsInfPureBraid` in any
   `R`-algebra extends uniquely to an algebra map out of `UT R n` (`lift_unique`).

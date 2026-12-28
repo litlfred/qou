@@ -852,6 +852,7 @@ import HeckeTemperleyLieb.HabiroProp71
 import HeckeTemperleyLieb.HeckeBraidedCategoryScaffoldInstances
 import HeckeTemperleyLieb.ColouredHeckeTrace
 import HeckeTemperleyLieb.CoxeterParabolicPair
+import HeckeTemperleyLieb.DrinfeldKohnoThree
 import HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import HeckeTemperleyLieb.HeckeCarrierEquiv
@@ -9302,6 +9303,7 @@ import QOU.BraidsAndKnots.NeumannFrames.Transl
 import QOU.BraidsAndKnots.ThreeStrandRings
 import QOU.Core.AngledGluingAlternating
 import QOU.Core.AngledGluingDual
+import QOU.Core.BlockRigidityHecke
 import QOU.Core.BratteliWalkOrdered
 import QOU.Core.FigureEightCusp
 import QOU.Core.FigureEightSigns
@@ -16733,6 +16735,7 @@ import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
 import QOU.MassTheory.LeptonEquipartitionIndependence
 import QOU.MassTheory.Backing.KoideHecke
 import QOU.MassTheory.Backing.KoideRationalNoGo
+import QOU.MassTheory.Backing.PhotonVertexRoots
 import QOU.MassTheory.BorelVariableLoopModes
 import QOU.MassTheory.BorromeanVolumeScale
 import QOU.MassTheory.DescendedIntegrand
@@ -16782,6 +16785,7 @@ import QOU.Transcendental.LayeredGluing.FoldedThick
 import QOU.Transcendental.LayeredGluing.FoldedVolume
 import QOU.Transcendental.LayeredGluing.FoldedVolumeConjecture
 import QOU.Transcendental.MassTheory.LeptonEquipartitionIndependenceReal
+import QOU.Transcendental.MassTheory.PhotonVertexSl2EveryItem
 import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
 import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
@@ -16790,6 +16794,7 @@ import QOU.Transcendental.MassTheory.QProductZerosNotCusps
 import QOU.Transcendental.MassTheory.TendstoBlochD
 import QOU.Transcendental.MassTheory.TorusInflectionCount
 import QOU.Transcendental.MassTheory.TorusKnotInflectionsReal
+import QOU.Transcendental.MassTheory.VertexExponential
 import MathlibExt.QuantumTensorSquare.Basic
 import MathlibExt.QuantumTensorSquare.Classification
 import MathlibExt.QuantumTensorSquare.Coefficients
@@ -16814,6 +16819,7 @@ import HeckeTemperleyLieb.GradedHecke
 import HeckeTemperleyLieb.HeckeAnyRing
 import HeckeTemperleyLieb.HeckeNoScalarEveryItem
 import HeckeTemperleyLieb.KirillovOstrikTypeDStatement
+import HeckeTemperleyLieb.KohnoThree
 import HeckeTemperleyLieb.TLComoduleMaps
 import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
@@ -16853,7 +16859,10 @@ import MathlibExt.StrandTowerTrace
 import MathlibExt.TwistedDual
 import MathlibExt.FreeFiniteDual
 import HeckeTemperleyLieb.MarkovQuotientWeakCounit
+import HeckeTemperleyLieb.PhotonVertexAugmentation
+import HeckeTemperleyLieb.PhotonVertexCubeEveryItem
 import HeckeTemperleyLieb.ProductCrossingEveryItem
+import HeckeTemperleyLieb.PureBraidThree
 import HeckeTemperleyLieb.SignLineBar
 import HeckeTemperleyLieb.TLRectFibreFusionEveryItem
 import HeckeTemperleyLieb.VertexOperatorPathAction
@@ -16932,6 +16941,7 @@ import MathlibExt.GroupTheory.DihedralTranslationInversion
 import MathlibExt.EllipticCurve.DescartesBarDuality
 import MathlibExt.EllipticCurve.DescartesReflectionCubic
 import MathlibExt.LinearAlgebra.BlockSpan
+import MathlibExt.Algebra.MonoidDegreeFiltration
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierSummable
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierConstant
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel

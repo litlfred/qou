@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kohno1985",
+  "type": "article-journal",
+  "title": "Série de Poincaré-Koszul associée aux groupes de tresses pures",
+  "author": [
+    {
+      "family": "Kohno",
+      "given": "Toshitake"
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "82",
+  "issue": "1",
+  "page": "57-75",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01394779",
+  "URL": "https://doi.org/10.1007/BF01394779",
+  "note": "Identifies the graded Lie algebra of the lower central series of the pure braid group over the rationals with the Lie algebra on t_ij with the infinitesimal pure braid relations. The case of three strands is proved in Lean over every commutative ring, for the group ring: HeckeTemperleyLieb.KohnoThree.kohno_three."
+}

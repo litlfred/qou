@@ -26,9 +26,8 @@ and the photon-energy section of this paper.
 
 **Exclusion.** Every braid word in the support of a degree-one element has
 volume $0$, so a degree-one element cannot reach a hyperbolic closure through any
-of its words. A hyperbolic closure needs a word with at least two crossings
-(in fact at least four, since every link with crossing number at most $3$ is
-non-hyperbolic).
+of its words. A hyperbolic closure needs a word that uses every
+generator, and at least one of them twice.
 
 **Relation to higher-degree contributions.** When the :refterm[photon]{#photon} couples to
 a massive state $\beta_m$, the product $\gamma \cdot \beta_m$ shifts in
