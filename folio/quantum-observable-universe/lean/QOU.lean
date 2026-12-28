@@ -844,6 +844,7 @@ import HeckeTemperleyLieb.H4RouteBBranchingPrune
 import HeckeTemperleyLieb.HabiroBorromean
 import HeckeTemperleyLieb.HabiroProp71
 import HeckeTemperleyLieb.HeckeBraidedCategoryScaffoldInstances
+import HeckeTemperleyLieb.ColouredHeckeTrace
 import HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import HeckeTemperleyLieb.HeckeCarrierEquiv
@@ -1293,6 +1294,7 @@ import MathlibExt.ReversibleGates.Parity
 import MathlibExt.ReversibleGates.Statements
 import MathlibExt.ReversibleGates.Constants
 import MathlibExt.SingleLinkHolonomy
+import MathlibExt.StaticEnergyQuadraticAction
 import MathlibExt.SingularBaseChange
 import MathlibExt.FiniteGeneratingSubset
 import MathlibExt.HalfSimplex
@@ -1472,6 +1474,7 @@ import MathlibExt.InjectiveSquareRegular
 import MathlibExt.IntegerGroup
 import MathlibExt.IntegerLattice
 import MathlibExt.InvariantTensor
+import MathlibExt.InvariantTraceFieldStatements
 import MathlibExt.InverseCosetFunction
 import MathlibExt.JetProlongationTheorem
 import MathlibExt.KLR.Grading
@@ -2438,6 +2441,7 @@ import MathlibExt.WeightedGraph.Amenable
 import MathlibExt.WeightedGraph.Cayley
 import MathlibExt.WeightedGraph.Flow
 import MathlibExt.WeightedGraph.HalfLine
+import MathlibExt.ColouredBraidRetract
 import MathlibExt.CompactQuantum.HaarAlgebra
 import MathlibExt.CompactQuantum.Coamenable
 import MathlibExt.CompactQuantum.FusionAmenable
@@ -5894,6 +5898,7 @@ import QOU.PreTranscription.TraceMonoid.PositiveBraids
 import QOU.PreTranscription.TraceMonoid.Prefix
 import QOU.PreTranscription.TraceMonoid.Site
 import QOU.QBeta.ClaspTrace
+import QOU.QBeta.HabiroDigitExpansion
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
@@ -5999,6 +6004,7 @@ import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.ChiralFermionBraidWords
 import QOU.StandardModel.ChiralProbeSplitReduction
+import QOU.StandardModel.CkmCouplingLinePositivity
 import QOU.StandardModel.CkmCouplingLineStabiliser
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
 import QOU.StandardModel.CkmLinkingChargeLadder
@@ -6049,6 +6055,7 @@ import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
 import QOU.StandardModel.CubicalNeighbourhoods
 import QOU.StandardModel.CubicalPlaquetteWords
+import QOU.StandardModel.AStarAreaLaw
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 import QOU.StandardModel.DebyePhononT3DulongPetitAndZPEBridge
@@ -6200,6 +6207,7 @@ import QOU.StandardModel.HiggsCharmLockVacuumRingBridge
 import QOU.StandardModel.AdamsLucasVacuumRingBridge
 import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
+import QOU.StandardModel.HiggsPairOnStrandSets
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
@@ -7951,6 +7959,8 @@ import QOU.Transcendental.Confinement.SU3TraceMoments
 import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
+import QOU.Transcendental.Confinement.SU3AStarAreaLaw
+import QOU.Transcendental.Confinement.SU3AStarAreaLawExplicit
 import QOU.Transcendental.Confinement.SU3WilsonRatio
 import QOU.Transcendental.Confinement.SecondMomentPositive
 import QOU.Transcendental.Confinement.TorusChargeExact
@@ -8260,6 +8270,7 @@ import QOU.Transcendental.FluidDynamics.FrozenVortex.ParticlesDistinct
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionExists
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionUnique
 import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexLines
+import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexTheorem
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.NonemptyQTurbulenceCascadeModel
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.QTurbulenceSpectrum
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain
@@ -16738,8 +16749,10 @@ import CompactQuantumMetrics.OqSU2CoendStatements
 import QCalculus.HabiroStatements
 import TwistedFrobeniusHopf.PairingStatements
 import QOU.LiftingDescent.GmPrimitiveStatements
+import QOU.LiftingDescent.RecursiveTranscriptionUncertainty
 import HeckeTemperleyLieb.TLModularStatements
 import MathlibExt.IharaBass.EulerStatements
 import QCalculus.HabiroCyclotomicStatements
 import MathlibExt.RibbonScaledTwist
 import MathlibExt.VerticalConnection
+import MathlibExt.CategoricalTime
