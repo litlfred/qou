@@ -13,7 +13,8 @@ bound is invertible. The coefficients of `u` need not generate `A`.
 
 Archimedean step: T3 exists_vector_of_mem_spectrum
 
--- Ref: [banica1998-quantum-subfactors] Theorem 6.1; [kyed2008-l2-betti-coamenable] Theorem 4.4
+-- Ref: [banica1998-quantum-subfactors] Theorem 6.1
+-- Ref: [kyed2008-l2-betti-coamenable] Theorem 4.4
 -/
 
 set_option autoImplicit false
