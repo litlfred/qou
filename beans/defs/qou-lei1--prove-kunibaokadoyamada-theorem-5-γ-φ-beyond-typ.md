@@ -1,0 +1,14 @@
+---
+# qou-lei1
+title: Prove Kuniba–Okado–Yamada Theorem 5 (Γ = Φ) beyond type A2, starting with C2
+status: in-progress
+type: task
+created_at: 2026-12-28T16:54:52Z
+updated_at: 2026-12-28T16:54:52Z
+parent: qou-5vkl
+---
+
+Split from qou-w2k8 (PR 21332). koy_gamma_eq_phi proves arXiv 1302.6298v3 Theorem 5 in type A2 only. Prove it for C2 next, and then for every type the theorem covers, as generally as possible, over a commutative ring.
+
+## 2026-12-28 16:55Z claimed
+Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).

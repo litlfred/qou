@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T16:02:55Z
-updated_at: 2026-12-28T16:45:30Z
+updated_at: 2026-12-28T16:54:52Z
 parent: qou-5vkl
 ---
 
@@ -27,3 +27,8 @@ Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRn
 - The Donagi–Markman criterion is proved.
 - The uniform Jones constant is refuted.
 The prefactor 120 stays open under qou-5lib.
+
+
+
+## 2026-12-28 16:55Z
+The owner approved it: litlfred/qou#21329.
