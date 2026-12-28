@@ -12,5 +12,5 @@ export default proof({
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "Full proof (bean qou-skf0). It was a sketch for the trace form of the bound, which has its own proof prf:topological-mass-categorical." },
   ],
-  lean: { ref: "qou:MathlibExt.AugmentedMassSplit.topological_mass_every_item" },
+  lean: { ref: "qou:QOU.LiftingDescent.ArchimedeanBound.topological_mass_archimedean_bound" },
 });
