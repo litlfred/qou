@@ -112,3 +112,7 @@ Plan for the two open cases (not proved yet):
 2026-12-28 (14): the model S⁶ and its uniqueness are merged, PR #21170 (DR-3610). The flag manifold SU(3)/U(1)² and its uniqueness are proved on branch claude/project-thread-e5cdx0-nk23: `modelFlag`, `uniqueInvariant_modelFlag`. The owner is asked on one card whether to open and merge it.
 - The chart is the big cell with the coordinates of the first and the last column. The proof has the Koszul formula for the whole family of invariant almost Hermitian structures (three weights, three signs), so uniqueness is an equation for the parameters.
 - Still missing for Theorem 1: CP³ = Sp(2)/U(1)Sp(1) with uniqueness; Myers-Steenrod; coverings.
+
+2026-12-28 (15): the last model ℂP³ = Sp(2)/U(1)Sp(1) and its uniqueness are proved on branch claude/project-thread-e5cdx0-nk24 (it contains nk23): `modelCP3`, `uniqueInvariant_modelCP3`. All four models are done. `butruilleThm1_iff` (`ButruilleFourModels`): for `fourModels`, Theorem 1 is equivalent to its classification clause. The owner is asked on one card whether to open and merge both models.
+- Invariant metrics have two weights x (vertical), y (horizontal) and two signs; nearly Kähler and strict give y = 2x and opposite signs.
+- Still missing for Theorem 1: the classification clause only (each homogeneous strict nearly Kähler 6-manifold is a finite quotient of a model): the isometry group acts as a Lie group, the list of the pairs (g, h), coverings.
