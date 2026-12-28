@@ -26,7 +26,7 @@
     "q-holonomic",
     "garoufalidis-wheeler"
   ],
-  "leanRef": "qou:QCalculus.ModularCocycle.gw_theorem_1_2_a",
+  "leanRef": "qou:QOU.QCalculus.GaroufalidisWheelerSlash.modularity_on_generators",
   "text": "garoufalidis-wheeler-modularity-on-generators.md",
   "provenance": "authored"
 }

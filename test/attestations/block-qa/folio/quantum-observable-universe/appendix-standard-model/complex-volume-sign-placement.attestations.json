@@ -94,6 +94,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "32d5b8229dfe",
+          "ts": "ebad19258557",
+          "lean": "dac55c2f4119",
+          "lean_statement": "38328ea0faa5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a14f0ab2b0bd78ca66344c4359d62eb2c6793b24",
+        "evidence": "One Lean theorem states every item of the block, clause by clause as on the page; the written proof is unchanged and proves the same items."
       }
     ]
   }
