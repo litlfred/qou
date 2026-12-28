@@ -1040,19 +1040,21 @@ def causal (c : GoodClass R G) (hu : (u : R) ^ 2 ≠ 1) (α : Type) [DistribLatt
 /-- **Quantum observable universes with an invariant Haar integral exist.**  Let `R` be a commutative
 Noetherian ring and `q` a unit of `R` with `q² ≠ 1`.  There is a prime `p ≥ 3` for which the group
 algebra of the dihedral group of order `2p`, with the group acting by conjugation, is the Hopf–Haar
-object of a quantum observable universe with twist `q`.  It is a finite Frobenius truncation of itself,
+object of a quantum observable universe with twist `q`.  Its fibre is a finite module, it is a finite Frobenius truncation of itself,
 and it satisfies the causal axioms on every causal prefix lattice. -/
 theorem exists_qouModel (R : Type w) [CommRing R] [IsNoetherianRing R] (q : Rˣ)
     (hq : (q : R) ^ 2 ≠ 1) :
     ∃ M : QOUModel.{w + 1, w, w + 1, w, w} R, M.twistScalar = (q : R) ∧
       Nonempty (PeterWeylFrobeniusTruncation M.transcribedHopfHaar) ∧
-      ∀ (α : Type) [DistribLattice α] [OrderBot α],
-        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} M.toQUModel α) := by
+      (∀ (α : Type) [DistribLattice α] [OrderBot α],
+        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} M.toQUModel α)) ∧
+      Module.Finite R (M.fibre.obj M.transcribedHopfHaar.obj) := by
   obtain ⟨p, hp, hodd, hR⟩ := exists_odd_prime R
   haveI : NeZero p := ⟨hp.ne_zero⟩
   haveI : Fact (1 < p) := ⟨hp.one_lt⟩
   let c : GoodClass R (DihedralGroup p) := reflections p hodd hR
-  exact ⟨qouModel q c hq, rfl, ⟨truncation q c hq⟩, fun α _ _ => ⟨causal q c hq α 0⟩⟩
+  exact ⟨qouModel q c hq, rfl, ⟨truncation q c hq⟩, fun α _ _ => ⟨causal q c hq α 0⟩,
+    inferInstanceAs (Module.Finite R (A R (DihedralGroup p)))⟩
 
 end Extra
 

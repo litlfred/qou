@@ -1,10 +1,18 @@
 import QOU.Core.QFaithfulObservableUniverseWitness
 import QOU.Core.StrandUniverse
+import QOU.Core.StrandModel
+import QOU.Core.GroupAlgebraObservableUniverse
+import HeckeTemperleyLieb.TLRectStrandSummand
 
 /-!
 # A quantum observable universe with the loop value of any unit
 
 LaTeX label: `thm:universe-with-given-loop-value`
+
+The theorem of the page is `model_with_given_loop_value`, about models whose Hopf–Haar object has an invariant integral
+(`AchiralQOUModel`: all conditions of a quantum observable universe but the two-strand chirality, which is its item 3), and its
+example is `rational_model`. The theorems before them are the same statements for universes of finite rank with a Frobenius form
+(`QuantumObservableUniverse`).
 -/
 
 set_option autoImplicit false
@@ -147,5 +155,103 @@ theorem rational_example : ∃ P : QuantumObservableUniverse.{1, 0, 0} ℚ,
     (fun k hk => (one_lt_pow₀ one_lt_two (by omega)).ne')
   obtain ⟨⟨h1, -⟩, -, h3, h4⟩ := universe_with_given_loop_value (Units.mk0 (2 : ℚ) two_ne_zero) Q
   exact ⟨_, h3.2 (by norm_num), h1.trans (by norm_num), h4.2 (mem_nonZeroDivisors_of_ne_zero (by norm_num))⟩
+
+section Model
+
+open QOU.Core.FunctorialModels QOU.StrandModel QOU.GroupAlgebraQuantumUniverse
+
+universe u' v'
+
+attribute [local instance] StrandCategory.cat StrandCategory.mon StrandCategory.pre StrandCategory.lin StrandCategory.monPre
+  StrandCategory.monLin StrandCategory.braided StrandCategory.balanced
+
+/-- The model of a quantum observable universe obtained from the model `Q` and a unit `a`: its ring-free category is the product
+of the Temperley–Lieb category with loop value `-(a² + a⁻²)` and that of `Q`, its transcribed category is the tensor product of
+the Temperley–Lieb category and that of `Q`, its fundamental object is one strand, and its Hopf–Haar object, with the invariant
+integral, and its adjoint object are those of `Q`. -/
+noncomputable def modelOfUnit (a : Rˣ) (Q : AchiralQOUModel.{u, v, u', v', w} R) :
+    AchiralQOUModel.{u, max w v, u', max w v', w} R := extendA (strandTL a) (unitSummand_strandTL a) Q
+
+/-- **A model with the loop value of any unit**, every item of `thm:universe-with-given-loop-value`, for the model `P` of the
+unit `a` and the model `Q`; the conditions of a quantum observable universe hold because `P` is an `AchiralQOUModel`.
+(1) The objects of the ring-free and of the transcribed category are the pairs, the transcription acts on the second member, the
+functor to the modules is faithful, the Hopf–Haar object `(0, A)` has the
+structure maps and the integral of `A`, the adjoint object is `(0, Ad A)`, the fundamental
+object is `(1, 𝟙)`, and its volume form and its coform are the cap and the cup. (2) The fibre of the fundamental object has a
+basis with two elements, the loop is `-(a² + a⁻²)`, and the twist is `a³`. (3) The transcribed crossings differ exactly if
+`a² ≠ 1`. (4) `(a² + a⁻²)² - 4 = a⁻⁴ (a⁴ - 1)²`, and the one is a zero divisor exactly if `a⁴ - 1` is. (5) `X ↦ (0, X)` is a
+functor that is bijective on morphisms, and the double crossing with the fundamental object is the identity. (6) If the
+fibre of the Hopf–Haar object of `Q` is finitely generated, or if that object has a finite-rank truncation, so has that of `P`, and with the constant vacuum presheaf `P` satisfies
+the causal condition on every causal prefix lattice. -/
+theorem model_with_given_loop_value [Nontrivial R] (a : Rˣ) (Q : AchiralQOUModel.{u, v, u', v', w} R) :
+    let P := modelOfUnit a Q
+    let δ : R := -((a : R) ^ 2 + ((a⁻¹ : Rˣ) : R) ^ 2)
+    let V : P.D := P.transcribe.obj P.fundamentalSource
+    let V₁ : P.D := (⟨(strandTL a).V, 𝟙_ Q.D⟩ : LinTensor R (strandTL a).C Q.D)
+    (P.base.C = ((strandTL a).C × Q.base.C) ∧ P.D = LinTensor R (strandTL a).C Q.D ∧
+      (∀ Z : (strandTL a).C × Q.base.C,
+        P.transcribe.obj Z = (⟨Z.1, Q.transcribe.obj Z.2⟩ : LinTensor R (strandTL a).C Q.D)) ∧
+      P.fibre.Faithful ∧
+      P.base.hopfHaar = prodHopf Q.base.hopfHaar ∧ P.transcribedHopfHaar = hopf Q.transcribedHopfHaar ∧
+      P.base.hopfHaar.obj = (𝟙_ (strandTL a).C, Q.base.hopfHaar.obj) ∧
+      P.transcribedHopfHaar.obj = (⟨𝟙_ (strandTL a).C, Q.transcribedHopfHaar.obj⟩ : LinTensor R (strandTL a).C Q.D) ∧
+      P.adjointObj = (⟨𝟙_ (strandTL a).C, Q.adjointObj⟩ : LinTensor R (strandTL a).C Q.D) ∧
+      P.fundamentalSource = ((strandTL a).V, 𝟙_ Q.base.C) ∧
+      ∃ e : V ≅ V₁,
+        P.exteriorSquareProj ≫ P.volumeIso.hom =
+          (e.hom ⊗ₘ e.hom) ≫ pure (X := V₁ ⊗ V₁) (Y := 𝟙_ P.D) (strandTL a).cap (λ_ (𝟙_ Q.D)).hom ∧
+        P.coform = pure (X := 𝟙_ P.D) (Y := V₁ ⊗ V₁) (strandTL a).cup (λ_ (𝟙_ Q.D)).inv ≫ (e.inv ⊗ₘ e.inv)) ∧
+    (Nonempty (Module.Basis (Fin 2) R (P.fibre.obj V)) ∧
+      P.coform ≫ P.exteriorSquareProj ≫ P.volumeIso.hom = δ • 𝟙 (𝟙_ P.D) ∧
+      BalancedCategory.twist V = (a : R) ^ 3 • 𝟙 V) ∧
+    (P.compositeFibre.map (β_ P.fundamentalSource P.fundamentalSource).hom ≠
+        P.compositeFibre.map (β_ P.fundamentalSource P.fundamentalSource).inv ↔ (a : R) ^ 2 ≠ 1) ∧
+    (δ ^ 2 - 4 = ((a⁻¹ : Rˣ) : R) ^ 4 * ((a : R) ^ 4 - 1) ^ 2 ∧
+      (δ ^ 2 - 4 ∈ nonZeroDivisors R ↔ (a : R) ^ 4 - 1 ∈ nonZeroDivisors R)) ∧
+    (∃ J : Q.D ⥤ P.D, (∀ X, J.obj X = (⟨𝟙_ (strandTL a).C, X⟩ : LinTensor R (strandTL a).C Q.D)) ∧
+      (∀ X Y, Function.Bijective (J.map : (X ⟶ Y) → _)) ∧
+      ∀ X, (β_ V (J.obj X)).hom ≫ (β_ (J.obj X) V).hom = 𝟙 _) ∧
+    (Module.Finite R (Q.fibre.obj Q.transcribedHopfHaar.obj) → Module.Finite R (P.fibre.obj P.transcribedHopfHaar.obj)) ∧
+    (Nonempty (PeterWeylFrobeniusTruncation Q.transcribedHopfHaar) →
+      Nonempty (PeterWeylFrobeniusTruncation P.transcribedHopfHaar)) ∧
+    ∀ (α : Type) [DistribLattice α] [OrderBot α],
+      ∃ X : QUModel.CausalChirality.{u, max w v, u', max w v', w, 0, w} P.toQUModel α, X.vac = constVacuum R α δ := by
+  intro P δ V V₁
+  haveI : (strandTL a).fibre.Faithful := inferInstanceAs (HeckeTemperleyLieb.TLRectFibre.strandFibre a rfl).Faithful
+  refine ⟨⟨rfl, rfl, fun Z => rfl, P.fibreFaithful, rfl, rfl, rfl, rfl, rfl, rfl, (str (strandTL a) (unitIso Q.toQUModel)).symm,
+      Category.comp_id _, rfl⟩,
+    ⟨⟨basisOfIso P.fibre (str (strandTL a) (unitIso Q.toQUModel)) ((strandTL a).strandBasis Q.D Q.fibre)⟩, loop_extendA _ _ Q (cupH_capH 0), P.twist_fundamental⟩, ?_,
+    ⟨loop_sq_sub_four a, loop_nonZeroDivisor_iff a⟩, old_objects_extendA _ _ Q, fun h => ?_, fun ⟨t⟩ => ⟨truncation _ _ Q t⟩,
+    fun α _ _ => ⟨.ofRingGluing _ (constVacuum R α δ) fun _ _ _ _ xa _ hab => ⟨xa, ⟨rfl, hab⟩, fun _ hy => hy.1⟩, rfl⟩⟩
+  swap
+  · haveI := h
+    exact inferInstanceAs (Module.Finite R (TensorProduct R ((Fin 0 → Fin 2) → R) (Q.fibre.obj Q.transcribedHopfHaar.obj)))
+  refine (chirality_extendA (strandTL a) (unitSummand_strandTL a) Q).trans ⟨fun h ha => h (braiding_eq_inv a rfl ha), fun ha =>
+    braiding_ne_inv a rfl ha⟩
+
+/-- **A quantum observable universe with the loop value of a unit `a` with `a² ≠ 1`**: the model of `a` and `Q` has two
+different crossings. -/
+noncomputable def chiralModelOfUnit [Nontrivial R] (a : Rˣ) (ha : (a : R) ^ 2 ≠ 1) (Q : AchiralQOUModel.{u, v, u', v', w} R) :
+    QOUModel.{u, max w v, u', max w v', w} R :=
+  { toAchiralQOUModel := modelOfUnit a Q
+    two_strand_chirality := (model_with_given_loop_value a Q).2.2.1.2 ha }
+
+/-- **Example.** Over the rational numbers there is a model of a quantum observable universe, with two different crossings,
+whose loop value is `-17/4`, so that `δ² - 4 = 225/16`. It is the model of the unit `2` and the model `Q` of the existence
+theorem with twist `2`. -/
+theorem rational_model : ∃ Q : QOUModel.{1, 0, 1, 0, 0} ℚ, Q.twistScalar = 2 ∧
+    ∃ P : QOUModel.{1, 0, 1, 0, 0} ℚ, P.toAchiralQOUModel = modelOfUnit (Units.mk0 (2 : ℚ) two_ne_zero) Q.toAchiralQOUModel ∧
+      P.coform ≫ P.exteriorSquareProj ≫ P.volumeIso.hom = (-17 / 4 : ℚ) • 𝟙 (𝟙_ P.D) ∧
+      (-17 / 4 : ℚ) ^ 2 - 4 = 225 / 16 ∧
+      Module.Finite ℚ (P.fibre.obj P.transcribedHopfHaar.obj) ∧
+      Nonempty (PeterWeylFrobeniusTruncation P.transcribedHopfHaar) := by
+  let a : ℚˣ := Units.mk0 (2 : ℚ) two_ne_zero
+  obtain ⟨Q, hQ, ht, -, hf⟩ := GroupAlgebraObservableUniverse.exists_qouModel ℚ a (by norm_num [a])
+  have h := model_with_given_loop_value a Q.toAchiralQOUModel
+  refine ⟨Q, hQ, chiralModelOfUnit a (by norm_num [a]) Q.toAchiralQOUModel, rfl, h.2.1.2.1.trans ?_, by norm_num, h.2.2.2.2.2.1 hf,
+    h.2.2.2.2.2.2.1 ht⟩
+  exact congrArg (fun r : ℚ => r • 𝟙 _) (by norm_num [a])
+
+end Model
 
 end QOU.QuantumObservableUniverses
