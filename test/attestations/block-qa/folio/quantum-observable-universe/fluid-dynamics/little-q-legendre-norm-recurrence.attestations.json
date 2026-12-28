@@ -23,6 +23,39 @@
         },
         "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_qlegendre_norm` (`H_eq_prod`, `haarState_jacobiPoly_sq_eq`, `coupling_raise_sq`, `H_pos_of_one_lt`, `H_pos_of_lt_one`), `q_ns_qlegendre_recurrence` (`X_mul_mp_zero`, `X_mul_mp_succ`, `tb_eq`, `bco_eq`), `q_ns_triad_raising_coupling` (`coupling_eq_zero_of_lt`, `coupling_raise`). Lean states (c) for the unnormalised `jacobiPoly`; both sides scale by the same squares of leading coefficients, which gives the monic form."
+      },
+      {
+        "field_hash": {
+          "md": "296e296ee30e",
+          "ts": "d2cf71ef316c",
+          "lean": "8f7efac7b4ae",
+          "lean_statement": "3a901e473c29"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.FluidDynamics.QLegendreNorm.H_eq_prod) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "296e296ee30e",
+          "ts": "c06b6d9d4196",
+          "lean": "cdf9e432b4b2",
+          "lean_statement": "7004f4d4ab3e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1912f6bb7d20f6f5f227ff99ad5309339f880201",
+        "evidence": "The named Lean theorem states every item of the block, with the page's hypotheses; compiled in this checkout; axioms propext, Classical.choice, Quot.sound at most (issue #21134)"
       }
     ]
   }

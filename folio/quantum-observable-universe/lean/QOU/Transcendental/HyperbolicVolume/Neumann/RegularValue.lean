@@ -1,6 +1,9 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.GnomonDet
+import QOU.Transcendental.HyperbolicVolume.Neumann.LiftConst
+import QOU.BraidsAndKnots.NeumannFrames.LogDerivConst
 import QOU.Transcendental.HyperbolicVolume.Neumann.RadialIntegral
 import Mathlib.MeasureTheory.Function.Jacobian
+import QOU.Transcendental.HyperbolicVolume.Neumann.RegularValue.ExistsRegularValueFamily
 
 /-!
 # A map from `ℍ³` to the rotation group has a regular value
@@ -22,43 +25,21 @@ theorem exists_regularValue {u : (Fin 3 → ℝ) → SL2C} (hlift : ∀ p ∈ up
     (hu : ∀ p ∈ upperHalfSpace, IsUnitary (u p)) {E : Set SL2C} (hE : E.Finite) : ∃ e₀, IsUnitary e₀ ∧
       (∀ p ∈ upperHalfSpace, SameFrame (u p) e₀ → ∀ β, IsLift u p β → density β p ≠ 0) ∧ ∀ e ∈ E, ¬ SameFrame e e₀ := by
   have hopen : IsOpen upperHalfSpace := isOpen_lt continuous_const (continuous_apply 2)
-  let G : (Fin 3 → ℝ) → Fin 3 → ℝ := fun p => gnomon (u p)
-  let S : Set (Fin 3 → ℝ) := {p | p ∈ upperHalfSpace ∧ quat (u p) 0 ≠ 0 ∧ (fderiv ℝ G p).det = 0}
-  have key : ∀ p ∈ upperHalfSpace, quat (u p) 0 ≠ 0 → ∀ β, IsLift u p β → DifferentiableAt ℝ G p ∧ ∃ c : ℂ, c ≠ 0 ∧
-      density β p = c * (fderiv ℝ G p).det := fun p hp h0 β hβ => by
-    have h1 : quat (β p) 0 ≠ 0 := fun h1 => h0 (by
-      rcases hβ.same.self_of_nhds.quat with e | e <;> simp [e, h1])
-    have h2 := hβ.density_eq_det (by filter_upwards [hopen.mem_nhds hp] with q hq using hu q hq) h1
-    refine ⟨h2.1.differentiableAt (by norm_num), ((-2 * quat (β p) 0 ^ 4 : ℝ) : ℂ), ?_, h2.2.trans (by push_cast; rfl)⟩
-    exact_mod_cast mul_ne_zero (by norm_num) (pow_ne_zero 4 h1)
-  have hS : volume (G '' S) = 0 := addHaar_image_eq_zero_of_det_fderivWithin_eq_zero volume (f' := fun p => fderiv ℝ G p)
-    (fun p hp => by
-      obtain ⟨β, hβ⟩ := hlift p hp.1
-      exact (key p hp.1 hp.2.1 β hβ).1.hasFDerivAt.hasFDerivWithinAt) fun p hp => hp.2.2
-  obtain ⟨y, hy⟩ : ∃ y, y ∉ G '' S ∪ gnomon '' E := by
-    by_contra hc
-    push_neg at hc
-    have h1 : volume (univ : Set (Fin 3 → ℝ)) = 0 := measure_mono_null (fun y _ => hc y) (measure_union_null hS ((hE.image _).measure_zero _))
-    exact (isOpen_univ.measure_pos volume univ_nonempty).ne' h1
-  have ht : 0 < height y := inv_pos.2 (Real.sqrt_pos.2 (by positivity))
-  have ht2 : height y ^ 2 * (1 + (y 0 ^ 2 + y 1 ^ 2 + y 2 ^ 2)) = 1 := by
-    rw [height, inv_pow, Real.sq_sqrt (by positivity)]
-    exact inv_mul_cancel₀ (by positivity)
-  obtain ⟨e₀, he, hq⟩ := exists_quat (x := ![height y, height y * y 0, height y * y 1, height y * y 2]) (by
-    simp only [dot, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
-    linear_combination ht2)
-  have hq0 : quat e₀ 0 = height y := by rw [hq]; rfl
-  have hqy : gnomon e₀ = y := by
-    funext i
-    simp only [gnomon, hq0]
-    rw [div_eq_iff ht.ne', hq]
-    fin_cases i <;> exact mul_comm _ _
-  refine ⟨e₀, he, fun p hp hs β hβ hd => hy (Or.inl ⟨p, ⟨hp, ?_, ?_⟩, hs.gnomon.trans hqy⟩), fun e h1 h2 =>
-    hy (Or.inr ⟨e, h1, h2.gnomon.trans hqy⟩)⟩
-  · rcases hs.quat with e | e <;> simp [e, hq0, ht.ne']
-  · have h0 : quat (u p) 0 ≠ 0 := by rcases hs.quat with e | e <;> simp [e, hq0, ht.ne']
-    obtain ⟨-, c, hc, h1⟩ := key p hp h0 β hβ
-    rw [hd] at h1
-    exact_mod_cast (mul_eq_zero.1 h1.symm).resolve_left hc
+  haveI := hE.to_subtype
+  let E' : Set SL2C := {e | e ∈ E ∧ IsUnitary e}
+  haveI : Countable E' := (hE.subset fun e he => he.1).to_subtype.to_countable
+  obtain ⟨e₀, he, h⟩ := exists_regularValue_family (ι := Option E') (Ω := fun _ => upperHalfSpace) (u := fun i => i.elim u fun e _ => e)
+    (fun _ => hopen) (fun i p hp => by
+      cases i with
+      | none => exact hlift p hp
+      | some e => exact ⟨_, IsLift.const (Eventually.of_forall fun _ => Or.inl rfl)⟩) fun i p hp => by
+        cases i with
+        | none => exact hu p hp
+        | some e => exact e.2.2
+  refine ⟨e₀, he, h none, fun e h1 h2 => ?_⟩
+  have ho : origin ∈ upperHalfSpace := by simp [origin, upperHalfSpace]
+  refine h (some ⟨e, h1, he.of_sameFrame h2⟩) origin ho h2 (fun _ => e) (IsLift.const (Eventually.of_forall fun _ => Or.inl rfl)) ?_
+  rw [density_eq_tri, logDeriv_const]
+  simp [tri]
 
 end QOU.HyperbolicVolume.Neumann

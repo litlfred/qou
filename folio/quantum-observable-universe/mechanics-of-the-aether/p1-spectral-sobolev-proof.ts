@@ -1,10 +1,8 @@
 import { proof } from "../../schema/builders";
 
 export default proof({
-  label: "prf:q-spectral-sobolev-sketch",
-  sketch: true,
-  of: "conj:q-spectral-sobolev",
-  renamedFrom: ["prf:q-spectral-sobolev", "rem:q-spectral-sobolev-sketch"],
-  title: "Spectral theory and Sobolev embedding of the $q$-Laplacian on $\\Omega^1(A)$",
-  uses: ["conj:q-spectral-sobolev", "prop:q-integer-square-bounds"],
+  label: "prf:covariant-laplacian-multiplicity",
+  renamedFrom: ["prf:q-spectral-sobolev-sketch", "prf:q-spectral-sobolev", "rem:q-spectral-sobolev-sketch"],
+  title: "Proof that a left-covariant operator has high multiplicities",
+  uses: ["prop:covariant-laplacian-multiplicity"],
 });

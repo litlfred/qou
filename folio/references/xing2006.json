@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "xing2006",
+  "type": "article-journal",
+  "title": "On the Koide-like relations for the running masses of charged leptons, neutrinos and quarks",
+  "author": [
+    {
+      "family": "Xing",
+      "given": "Zhi-zhong"
+    },
+    {
+      "family": "Zhang",
+      "given": "He"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "volume": "635",
+  "page": "107-111",
+  "DOI": "10.1016/j.physletb.2006.02.051",
+  "URL": "https://arxiv.org/abs/hep-ph/0602134",
+  "note": "verified 2026-12-27 on the arXiv record hep-ph/0602134 (title, authors, journal-ref Phys. Lett. B 635 (2006) 107-111, DOI)."
+}

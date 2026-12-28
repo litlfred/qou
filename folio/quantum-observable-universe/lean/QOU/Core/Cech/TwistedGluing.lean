@@ -11,8 +11,10 @@ import Mathlib.Tactic.Group
 A twisted deformation on a cover `U` consists of local objects, gluing maps on overlaps, and
 gauge elements `g i j k` on triple overlaps by which the gluing maps fail to compose
 (`TwistedGluing`). Assume that the gauge groups carry a complete filtration with abelian layers
-(`LayeredBy`), and that the Čech complex of every layer is contractible (`Contraction`, for
-example a module over a sheaf with partitions of unity). Then:
+(`LayeredBy`), exact over a set `B` of open sets that contains the members of the cover and their
+double and triple intersections (`MeetsIn`), and that the Čech cocycles of every layer split
+(`SplitsOne`, `SplitsTwo`). They do if the Čech complexes of the layers are contractible
+(`Contraction`), for example for a module over a sheaf with partitions of unity. Then:
 
 * `LayeredBy.exists_untwisted`: the gluing maps can be changed by gauge elements so that the twist
   disappears, and then they glue on the nose (`TwistedGluing.strict_of_tw_eq_one`);
@@ -149,89 +151,97 @@ end TwistedGluing
 
 /-- A complete filtration of the gauge groups with abelian layers `L n`, on which conjugation
 and the gluing maps act trivially. The conditions on the `i`-th group are asked only over open
-sets inside `Uᵢ`. For the gauge groups `exp(𝔪 ⊗ 𝒜ᵢ)` of deformations of a
-commutative algebra sheaf `𝒪`, the `n`-th layer is `𝔪ⁿ⁺¹/𝔪ⁿ⁺² ⊗ 𝒪`. -/
-structure LayeredBy (G : TwistedGluing U N) (L : ℕ → (Opens X)ᵒᵖ ⥤ GrpCat.{w}) where
+sets inside `Uᵢ`, and the exactness of the layers only over open sets in `B`. For the gauge groups
+`exp(𝔪 ⊗ 𝒜ᵢ)` of deformations of a commutative algebra sheaf `𝒪`, the `n`-th layer is
+`𝔪ⁿ⁺¹/𝔪ⁿ⁺² ⊗ 𝒪`. -/
+structure LayeredBy (G : TwistedGluing U N) (L : ℕ → (Opens X)ᵒᵖ ⥤ GrpCat.{w})
+    (B : Set (Opens X) := Set.univ) where
   /-- The filtration. -/
   F (n : ℕ) (i : I) (T : Opens X) : Subgroup ((N i).obj (op T))
   /-- The symbol of an element of the `n`-th step. -/
   gr (n : ℕ) (i : I) (T : Opens X) : (N i).obj (op T) → (L n).obj (op T)
-  F_zero (i : I) {T : Opens X} (a : T ⟶ U i) : F 0 i T = ⊤
+  F_zero (i : I) {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i) : F 0 i T = ⊤
   map_mem {n : ℕ} {i : I} {T T' : Opens X} (f : T ⟶ T') {x : (N i).obj (op T')}
     (hx : x ∈ F n i T') : (N i).map f.op x ∈ F n i T
-  gr_map {n : ℕ} {i : I} {T T' : Opens X} (f : T ⟶ T') (a : T' ⟶ U i) {x : (N i).obj (op T')}
+  gr_map {n : ℕ} {i : I} {T T' : Opens X} (hT : T ∈ B) (hT' : T' ∈ B) (f : T ⟶ T')
+    (a : T' ⟶ U i) {x : (N i).obj (op T')}
     (hx : x ∈ F n i T') : gr n i T ((N i).map f.op x) = (L n).map f.op (gr n i T' x)
-  gr_mul {n : ℕ} {i : I} {T : Opens X} (a : T ⟶ U i) {x y : (N i).obj (op T)} (hx : x ∈ F n i T)
-    (hy : y ∈ F n i T) : gr n i T (x * y) = gr n i T x * gr n i T y
-  gr_eq_one {n : ℕ} {i : I} {T : Opens X} (a : T ⟶ U i) {x : (N i).obj (op T)} (hx : x ∈ F n i T) :
-    gr n i T x = 1 ↔ x ∈ F (n + 1) i T
-  gr_surj (n : ℕ) (i : I) {T : Opens X} (a : T ⟶ U i) (l : (L n).obj (op T)) : ∃ x ∈ F n i T, gr n i T x = l
+  gr_mul {n : ℕ} {i : I} {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i)
+    {x y : (N i).obj (op T)} (hx : x ∈ F n i T) (hy : y ∈ F n i T) :
+    gr n i T (x * y) = gr n i T x * gr n i T y
+  gr_eq_one {n : ℕ} {i : I} {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i) {x : (N i).obj (op T)}
+    (hx : x ∈ F n i T) : gr n i T x = 1 ↔ x ∈ F (n + 1) i T
+  gr_surj (n : ℕ) (i : I) {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i) (l : (L n).obj (op T)) :
+    ∃ x ∈ F n i T, gr n i T x = l
   conj_mem {n : ℕ} {i : I} {T : Opens X} (a : T ⟶ U i) (y : (N i).obj (op T)) {x : (N i).obj (op T)}
     (hx : x ∈ F n i T) : y * x * y⁻¹ ∈ F n i T
-  gr_conj {n : ℕ} {i : I} {T : Opens X} (a : T ⟶ U i) (y : (N i).obj (op T)) {x : (N i).obj (op T)}
-    (hx : x ∈ F n i T) : gr n i T (y * x * y⁻¹) = gr n i T x
+  gr_conj {n : ℕ} {i : I} {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i)
+    (y : (N i).obj (op T)) {x : (N i).obj (op T)} (hx : x ∈ F n i T) :
+    gr n i T (y * x * y⁻¹) = gr n i T x
   φ_mem {n : ℕ} {i j : I} {T : Opens X} (a : T ⟶ U i) (b : T ⟶ U j) {x : (N j).obj (op T)}
     (hx : x ∈ F n j T) : G.φ i j a b x ∈ F n i T
-  gr_φ {n : ℕ} {i j : I} {T : Opens X} (a : T ⟶ U i) (b : T ⟶ U j) {x : (N j).obj (op T)}
-    (hx : x ∈ F n j T) : gr n i T (G.φ i j a b x) = gr n j T x
-  complete (i : I) {T : Opens X} (a : T ⟶ U i) (s : ℕ → (N i).obj (op T))
+  gr_φ {n : ℕ} {i j : I} {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i) (b : T ⟶ U j)
+    {x : (N j).obj (op T)} (hx : x ∈ F n j T) : gr n i T (G.φ i j a b x) = gr n j T x
+  complete (i : I) {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i) (s : ℕ → (N i).obj (op T))
     (hs : ∀ n, s (n + 1) * (s n)⁻¹ ∈ F n i T) : ∃ x, ∀ n, x * (s n)⁻¹ ∈ F n i T
-  separated (i : I) {T : Opens X} (a : T ⟶ U i) (x : (N i).obj (op T)) (hx : ∀ n, x ∈ F n i T) : x = 1
+  separated (i : I) {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i) (x : (N i).obj (op T))
+    (hx : ∀ n, x ∈ F n i T) : x = 1
 
 namespace LayeredBy
 
-variable {G : TwistedGluing U N} {L : ℕ → (Opens X)ᵒᵖ ⥤ GrpCat.{w}} (Λ : LayeredBy G L)
+variable {G : TwistedGluing U N} {L : ℕ → (Opens X)ᵒᵖ ⥤ GrpCat.{w}} {B : Set (Opens X)}
+  (Λ : LayeredBy G L B)
 
 include Λ
 
-theorem gr_one (n : ℕ) (i : I) {T : Opens X} (a : T ⟶ U i) : Λ.gr n i T 1 = 1 :=
-  (Λ.gr_eq_one a (one_mem _)).2 (one_mem _)
+theorem gr_one (n : ℕ) (i : I) {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i) : Λ.gr n i T 1 = 1 :=
+  (Λ.gr_eq_one hT a (one_mem _)).2 (one_mem _)
 
-theorem gr_inv {n : ℕ} {i : I} {T : Opens X} (a : T ⟶ U i) {x : (N i).obj (op T)} (hx : x ∈ Λ.F n i T) :
+theorem gr_inv {n : ℕ} {i : I} {T : Opens X} (hT : T ∈ B) (a : T ⟶ U i) {x : (N i).obj (op T)}
+    (hx : x ∈ Λ.F n i T) :
     Λ.gr n i T x⁻¹ = (Λ.gr n i T x)⁻¹ := by
-  rw [eq_inv_iff_mul_eq_one, ← Λ.gr_mul a (inv_mem hx) hx, inv_mul_cancel, Λ.gr_one n i a]
+  rw [eq_inv_iff_mul_eq_one, ← Λ.gr_mul hT a (inv_mem hx) hx, inv_mul_cancel, Λ.gr_one n i hT a]
 
 /-! ### Existence of a global object -/
 
 /-- One step: a twist in `F n` can be moved into `F (n+1)` by a change in `F n`. -/
 theorem exists_step (hL : ∀ n (T : (Opens X)ᵒᵖ) (x y : (L n).obj T), x * y = y * x)
-    (n : ℕ) (K : Contraction (L n) U) (b : GaugeCochain U N)
-    (hb : ∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
+    (n : ℕ) (hU : MeetsIn B U) (K : SplitsTwo (L n) U B) (b : GaugeCochain U N)
+    (hb : ∀ (i j k : I) ⦃T : Opens X⦄, T ∈ B → ∀ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
       G.tw b i j k p q r ∈ Λ.F n i T) :
     ∃ c : GaugeCochain U N,
       (∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j), c.ev i j p q ∈ Λ.F n i T) ∧
-      ∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
+      ∀ (i j k : I) ⦃T : Opens X⦄, T ∈ B → ∀ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
         G.tw (c * b) i j k p q r ∈ Λ.F (n + 1) i T := by
-  let σ : TwoCocycle U (L n) :=
-    { ev := fun i j k T p q r => Λ.gr n i T (G.tw b i j k p q r)
-      ev_precomp := fun i j k T T' f p q r => by
-        rw [← Λ.gr_map f p (hb _ _ _ _ _ _), G.map_tw]
-      cocycle := fun i j k l T p q r s => by
-        rw [← Λ.gr_mul p (hb _ _ _ _ _ _) (hb _ _ _ _ _ _), G.tw_tetrahedron,
-          Λ.gr_mul p (Λ.conj_mem p _ (Λ.φ_mem p q (hb _ _ _ _ _ _))) (hb _ _ _ _ _ _),
-          Λ.gr_conj p _ (Λ.φ_mem p q (hb _ _ _ _ _ _)), Λ.gr_φ p q (hb _ _ _ _ _ _)] }
-  have hσ := K.split_two σ
-  set β := K.oneCochain σ
-  choose v hv hv' using fun i j => Λ.gr_surj n i (homOfLE inf_le_left : U i ⊓ U j ⟶ U i)
+  obtain ⟨β, hσ⟩ := K (fun i j k T _ p q r => Λ.gr n i T (G.tw b i j k p q r))
+    (fun i j k T T' hT hT' f p q r => by
+      rw [← Λ.gr_map hT hT' f p (hb _ _ _ hT' _ _ _), G.map_tw])
+    fun i j k l T hT p q r s => by
+      rw [← Λ.gr_mul hT p (hb _ _ _ hT _ _ _) (hb _ _ _ hT _ _ _), G.tw_tetrahedron,
+        Λ.gr_mul hT p (Λ.conj_mem p _ (Λ.φ_mem p q (hb _ _ _ hT _ _ _))) (hb _ _ _ hT _ _ _),
+        Λ.gr_conj hT p _ (Λ.φ_mem p q (hb _ _ _ hT _ _ _)), Λ.gr_φ hT p q (hb _ _ _ hT _ _ _)]
+  choose v hv hv' using fun i j => Λ.gr_surj n i (hU.two i j)
+    (homOfLE inf_le_left : U i ⊓ U j ⟶ U i)
     (β.ev i j (homOfLE inf_le_left) (homOfLE inf_le_right))⁻¹
   have hc : ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j),
       (GaugeCochain.ofMeet v).ev i j p q ∈ Λ.F n i T := fun i j T p q => Λ.map_mem _ (hv i j)
-  have hc' : ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j),
+  have hc' : ∀ (i j : I) ⦃T : Opens X⦄, T ∈ B → ∀ (p : T ⟶ U i) (q : T ⟶ U j),
       Λ.gr n i T ((GaugeCochain.ofMeet v).ev i j p q) = (β.ev i j p q)⁻¹ := by
-    intro i j T p q
-    refine (Λ.gr_map _ (homOfLE inf_le_left) (hv i j)).trans ?_
+    intro i j T hT p q
+    refine (Λ.gr_map hT (hU.two i j) _ (homOfLE inf_le_left) (hv i j)).trans ?_
     rw [hv', map_inv, β.ev_precomp]
     rfl
-  refine ⟨GaugeCochain.ofMeet v, hc, fun i j k T p q r => ?_⟩
+  refine ⟨GaugeCochain.ofMeet v, hc, fun i j k T hT p q r => ?_⟩
   have m1 := Λ.conj_mem p (b.ev i j p q) (Λ.φ_mem p q (hc j k q r))
   have m2 := mul_mem (hc i j p q) m1
-  have m3 := mul_mem m2 (hb i j k p q r)
+  have m3 := mul_mem m2 (hb i j k hT p q r)
   have m4 := inv_mem (hc i k p r)
   rw [G.tw_mul]
-  refine (Λ.gr_eq_one p (mul_mem m3 m4)).1 ?_
-  rw [Λ.gr_mul p m3 m4, Λ.gr_mul p m2 (hb _ _ _ _ _ _), Λ.gr_mul p (hc _ _ _ _) m1,
-    Λ.gr_inv p (hc _ _ _ _), Λ.gr_conj p _ (Λ.φ_mem p q (hc _ _ _ _)), Λ.gr_φ p q (hc _ _ _ _), hc', hc', hc']
-  have e := hσ i j k p q r
+  refine (Λ.gr_eq_one hT p (mul_mem m3 m4)).1 ?_
+  rw [Λ.gr_mul hT p m3 m4, Λ.gr_mul hT p m2 (hb _ _ _ hT _ _ _), Λ.gr_mul hT p (hc _ _ _ _) m1,
+    Λ.gr_inv hT p (hc _ _ _ _), Λ.gr_conj hT p _ (Λ.φ_mem p q (hc _ _ _ _)),
+    Λ.gr_φ hT p q (hc _ _ _ _), hc' _ _ hT, hc' _ _ hT, hc' _ _ hT]
+  have e := hσ i j k hT p q r
   change Λ.gr n i T (G.tw b i j k p q r) = _ at e
   rw [e]
   letI : CommGroup ((L n).obj (op T)) := { (inferInstance : Group _) with mul_comm := hL n _ }
@@ -241,27 +251,38 @@ theorem exists_step (hL : ∀ n (T : (Opens X)ᵒᵖ) (x y : (L n).obj T), x * y
   rw [hL n _ x⁻¹ y⁻¹, inv_inv]
   group
 
-/-- **A global object exists** (Yekutieli, Thm 7.2, Čech form). If the Čech complexes of the
-layers are contractible, some change of the gluing maps removes the twist. -/
+/-- **A global object exists** (Yekutieli, Thm 7.2, Čech form). If the 2-cocycles with values
+in the layers split, some change of the gluing maps removes the twist. -/
 theorem exists_untwisted (hL : ∀ n (T : (Opens X)ᵒᵖ) (x y : (L n).obj T), x * y = y * x)
-    (K : ∀ n, Contraction (L n) U) :
+    (hU : MeetsIn B U) (K : ∀ n, SplitsTwo (L n) U B) :
     ∃ b : GaugeCochain U N, G.Untwisted b := by
   let Good (n : ℕ) (b : GaugeCochain U N) : Prop :=
-    ∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
+    ∀ (i j k : I) ⦃T : Opens X⦄, T ∈ B → ∀ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
       G.tw b i j k p q r ∈ Λ.F n i T
-  choose! c hc hcb using fun n b (h : Good n b) => Λ.exists_step hL n (K n) b h
+  choose! c hc hcb using fun n b (h : Good n b) => Λ.exists_step hL n hU (K n) b h
   let s : ℕ → GaugeCochain U N := fun n => Nat.rec 1 (fun n b => c n b * b) n
   have hs : ∀ n, Good n (s n) := by
     intro n
     induction n with
-    | zero => intro i j k T p q r; rw [Λ.F_zero i p]; trivial
+    | zero => intro i j k T hT p q r; rw [Λ.F_zero i hT p]; trivial
     | succ n ih => exact hcb n (s n) ih
-  choose v hv using fun i j => Λ.complete i (homOfLE inf_le_left : U i ⊓ U j ⟶ U i)
+  choose v hv using fun i j => Λ.complete i (hU.two i j) (homOfLE inf_le_left : U i ⊓ U j ⟶ U i)
     (fun n => (s n).ev i j (homOfLE inf_le_left) (homOfLE inf_le_right)) fun n => by
       change (c n (s n)).ev i j _ _ * (s n).ev i j _ _ * _ ∈ _
       rw [mul_inv_cancel_right]
       exact hc n (s n) (hs n) i j _ _
-  refine ⟨GaugeCochain.ofMeet v, fun i j k T p q r => Λ.separated i p _ fun n => ?_⟩
+  -- it is enough to consider the triple intersections
+  suffices h : ∀ (i j k : I) ⦃T : Opens X⦄, T ∈ B → ∀ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
+      G.tw (GaugeCochain.ofMeet v) i j k p q r = 1 by
+    refine ⟨GaugeCochain.ofMeet v, fun i j k T p q r => ?_⟩
+    have e := congrArg
+      ((N i).map (homOfLE (le_inf (le_inf (leOfHom p) (leOfHom q)) (leOfHom r))).op)
+      (h i j k (hU.three i j k) (homOfLE (inf_le_left.trans inf_le_left))
+        (homOfLE (inf_le_left.trans inf_le_right)) (homOfLE inf_le_right))
+    rw [G.map_tw, map_one] at e
+    exact e
+  intro i j k T hT p q r
+  refine Λ.separated i hT p _ fun n => ?_
   let d : GaugeCochain U N := ⟨fun i j _ p q => (GaugeCochain.ofMeet v).ev i j p q *
     ((s n).ev i j p q)⁻¹, fun i j T T' f p q => by
       rw [map_mul, map_inv, GaugeCochain.map_ev, GaugeCochain.map_ev]⟩
@@ -275,7 +296,8 @@ theorem exists_untwisted (hL : ∀ n (T : (Opens X)ᵒᵖ) (x y : (L n).obj T), 
     ext i j T p q
     exact (inv_mul_cancel_right _ _).symm
   rw [e, G.tw_mul]
-  exact mul_mem (mul_mem (mul_mem (hd _ _ _ _) (Λ.conj_mem p _ (Λ.φ_mem p q (hd _ _ _ _)))) (hs n _ _ _ _ _ _))
+  exact mul_mem (mul_mem (mul_mem (hd _ _ _ _) (Λ.conj_mem p _ (Λ.φ_mem p q (hd _ _ _ _))))
+    (hs n _ _ _ hT _ _ _))
     (inv_mem (hd _ _ _ _))
 
 /-! ### Uniqueness up to gauge -/
@@ -319,34 +341,34 @@ theorem defect_cocycle (b b' : GaugeCochain U N) (h : ∀ i, (N i).obj (op (U i)
   group
 
 theorem exists_gauge_step (hL : ∀ n (T : (Opens X)ᵒᵖ) (x y : (L n).obj T), x * y = y * x)
-    (n : ℕ) (K : Contraction (L n) U) (b b' : GaugeCochain U N)
-    (hb : G.Untwisted b)
-    (hb' : G.Untwisted b')
+    (n : ℕ) (hU : MeetsIn B U) (K : SplitsOne (L n) U B) (b b' : GaugeCochain U N)
+    (hb : G.Untwisted b) (hb' : G.Untwisted b')
     (h : ∀ i, (N i).obj (op (U i)))
-    (hh : ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j),
+    (hh : ∀ (i j : I) ⦃T : Opens X⦄, T ∈ B → ∀ (p : T ⟶ U i) (q : T ⟶ U j),
       defect G b b' h i j p q ∈ Λ.F n i T) :
     ∃ k : ∀ i, (N i).obj (op (U i)), (∀ i, k i ∈ Λ.F n i (U i)) ∧
-      ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j),
+      ∀ (i j : I) ⦃T : Opens X⦄, T ∈ B → ∀ (p : T ⟶ U i) (q : T ⟶ U j),
         defect G b b' (fun i => k i * h i) i j p q ∈ Λ.F (n + 1) i T := by
-  let σ : PresheafOfGroups.OneCocycle (L n) U :=
-    { ev := fun i j T p q => Λ.gr n i T (defect G b b' h i j p q)
-      ev_precomp := fun i j T T' f p q => by rw [← Λ.gr_map f p (hh _ _ _ _), map_defect]
-      ev_trans := fun i j k T p q r => by
-        rw [hL, ← defect_cocycle b b' h i j k p q r (hb _ _ _ _ _ _) (hb' _ _ _ _ _ _),
-          Λ.gr_mul p (Λ.conj_mem p _ (Λ.φ_mem p q (hh _ _ _ _))) (hh _ _ _ _),
-          Λ.gr_conj p _ (Λ.φ_mem p q (hh _ _ _ _)), Λ.gr_φ p q (hh _ _ _ _)] }
-  obtain ⟨η, hη⟩ := K.exists_split_one σ
-  choose k hk hk' using fun i => Λ.gr_surj n i (𝟙 (U i)) (η i)⁻¹
-  refine ⟨k, hk, fun i j T p q => ?_⟩
+  obtain ⟨η, hη⟩ := K (fun i j T _ p q => Λ.gr n i T (defect G b b' h i j p q))
+    (fun i j T T' hT hT' f p q => by rw [← Λ.gr_map hT hT' f p (hh _ _ hT' _ _), map_defect])
+    fun i j k T hT p q r => by
+      rw [hL]
+      dsimp only
+      rw [← defect_cocycle b b' h i j k p q r (hb _ _ _ _ _ _) (hb' _ _ _ _ _ _),
+        Λ.gr_mul hT p (Λ.conj_mem p _ (Λ.φ_mem p q (hh _ _ hT _ _))) (hh _ _ hT _ _),
+        Λ.gr_conj hT p _ (Λ.φ_mem p q (hh _ _ hT _ _)), Λ.gr_φ hT p q (hh _ _ hT _ _)]
+  choose k hk hk' using fun i => Λ.gr_surj n i (hU.one i) (𝟙 (U i)) (η i)⁻¹
+  refine ⟨k, hk, fun i j T hT p q => ?_⟩
   have m0 := Λ.map_mem q (hk j)
   have m1 := Λ.conj_mem p (b'.ev i j p q) (Λ.φ_mem p q m0)
-  have m2 := mul_mem m1 (hh i j p q)
+  have m2 := mul_mem m1 (hh i j hT p q)
   have m3 := Λ.map_mem p (hk i)
   rw [defect_mul]
-  refine (Λ.gr_eq_one p (mul_mem m2 (inv_mem m3))).1 ?_
-  rw [Λ.gr_mul p m2 (inv_mem m3), Λ.gr_mul p m1 (hh _ _ _ _), Λ.gr_conj p _ (Λ.φ_mem p q m0),
-    Λ.gr_φ p q m0, Λ.gr_inv p m3, Λ.gr_map q (𝟙 _) (hk j), Λ.gr_map p (𝟙 _) (hk i), hk', hk']
-  have e := hη i j p q
+  refine (Λ.gr_eq_one hT p (mul_mem m2 (inv_mem m3))).1 ?_
+  rw [Λ.gr_mul hT p m2 (inv_mem m3), Λ.gr_mul hT p m1 (hh _ _ hT _ _),
+    Λ.gr_conj hT p _ (Λ.φ_mem p q m0), Λ.gr_φ hT p q m0, Λ.gr_inv hT p m3,
+    Λ.gr_map hT (hU.one j) q (𝟙 _) (hk j), Λ.gr_map hT (hU.one i) p (𝟙 _) (hk i), hk', hk']
+  have e := hη i j hT p q
   change Λ.gr n i T (defect G b b' h i j p q) = _ at e
   rw [e, map_inv, map_inv, inv_inv, hL n _ (((L n).map p.op) (η i))⁻¹]
   group
@@ -355,35 +377,43 @@ theorem exists_gauge_step (hL : ∀ n (T : (Opens X)ᵒᵖ) (x y : (L n).obj T),
 that remove the twist differ by gauge elements `hᵢ` over the `Uᵢ`:
 `b'ᵢⱼ = hᵢ bᵢⱼ φᵢⱼ(hⱼ)⁻¹`. -/
 theorem exists_gauge (hL : ∀ n (T : (Opens X)ᵒᵖ) (x y : (L n).obj T), x * y = y * x)
-    (K : ∀ n, Contraction (L n) U) (b b' : GaugeCochain U N)
-    (hb : G.Untwisted b)
-    (hb' : G.Untwisted b') :
+    (hU : MeetsIn B U) (K : ∀ n, SplitsOne (L n) U B) (b b' : GaugeCochain U N)
+    (hb : G.Untwisted b) (hb' : G.Untwisted b') :
     ∃ h : ∀ i, (N i).obj (op (U i)), ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j),
       b'.ev i j p q = (N i).map p.op (h i) * b.ev i j p q *
         (G.φ i j p q ((N j).map q.op (h j)))⁻¹ := by
   let Good (n : ℕ) (h : ∀ i, (N i).obj (op (U i))) : Prop :=
-    ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j), defect G b b' h i j p q ∈ Λ.F n i T
+    ∀ (i j : I) ⦃T : Opens X⦄, T ∈ B → ∀ (p : T ⟶ U i) (q : T ⟶ U j),
+      defect G b b' h i j p q ∈ Λ.F n i T
   choose! c hc hch using fun n h (hh : Good n h) =>
-    Λ.exists_gauge_step hL n (K n) b b' hb hb' h hh
+    Λ.exists_gauge_step hL n hU (K n) b b' hb hb' h hh
   let s : ℕ → ∀ i, (N i).obj (op (U i)) := fun n =>
     Nat.rec (fun _ => 1) (fun n h => fun i => c n h i * h i) n
   have hs : ∀ n, Good n (s n) := by
     intro n
     induction n with
-    | zero => intro i j T p q; rw [Λ.F_zero i p]; trivial
+    | zero => intro i j T hT p q; rw [Λ.F_zero i hT p]; trivial
     | succ n ih => exact hch n (s n) ih
-  choose h hh using fun i => Λ.complete i (𝟙 (U i)) (fun n => s n i) fun n => by
+  choose h hh using fun i => Λ.complete i (hU.one i) (𝟙 (U i)) (fun n => s n i) fun n => by
     change c n (s n) i * s n i * _ ∈ _
     rw [mul_inv_cancel_right]
     exact hc n (s n) (hs n) i
   have key : ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j),
       defect G b b' h i j p q = 1 := by
-    intro i j T p q
-    refine Λ.separated i p _ fun n => ?_
+    -- it is enough to consider the double intersections
+    suffices H : ∀ (i j : I) ⦃T : Opens X⦄, T ∈ B → ∀ (p : T ⟶ U i) (q : T ⟶ U j),
+        defect G b b' h i j p q = 1 by
+      intro i j T p q
+      have e := congrArg ((N i).map (homOfLE (le_inf (leOfHom p) (leOfHom q))).op)
+        (H i j (hU.two i j) (homOfLE inf_le_left) (homOfLE inf_le_right))
+      rw [map_defect, map_one] at e
+      exact e
+    intro i j T hT p q
+    refine Λ.separated i hT p _ fun n => ?_
     have e : h = fun i => (h i * (s n i)⁻¹) * s n i :=
       funext fun i => (inv_mul_cancel_right _ _).symm
     rw [e, defect_mul]
-    exact mul_mem (mul_mem (Λ.conj_mem p _ (Λ.φ_mem p q (Λ.map_mem q (hh j n)))) (hs n _ _ _ _))
+    exact mul_mem (mul_mem (Λ.conj_mem p _ (Λ.φ_mem p q (Λ.map_mem q (hh j n)))) (hs n _ _ hT _ _))
       (inv_mem (Λ.map_mem p (hh i n)))
   refine ⟨h, fun i j T p q => ?_⟩
   have e := key i j p q

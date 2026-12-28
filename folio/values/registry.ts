@@ -709,9 +709,9 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
         "Tower-summed (N → ∞) hadronic energy scale " +
         "E_0^full = E_0^(N=0) / (1 - ℏ_q²) ≈ 4.228 MeV.  Geometric " +
         "brane-tower closed form; framework-derived from CAL-1 + CAL-2.  " +
-        "Note: currently overshoots E_0^(cal) by +1.75% — the geometric-" +
-        "series direction is an open finding pending categorical Li_2^q " +
-        "derivation review (conj:alpha-k-categorical-closure).",
+        "Note: currently overshoots E_0^(cal) by +1.75% — the geometric " +
+        "series is posited: the Markov prefactors z^k resum to 1/(1 - z x), " +
+        "not 1/(1 - x) (prop:markov-prefactor-resummation).",
       symbol: "\\mathbf{E}_0^{\\text{full}}",
       witnessFile:
         "computations/q-beta-form-a-n1-extension.witness.json",
@@ -723,8 +723,9 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     E_0_full_li2q_MeV: Object.freeze({
       name: "E_0_full_li2q_MeV",
       description:
-        "Aether symmetric q-dilogarithm tower form, candidate " +
-        "closure for conj:alpha-k-categorical-closure: " +
+        "Aether symmetric q-dilogarithm tower form, posited; it " +
+        "is not the sum of the Markov prefactors " +
+        "(prop:markov-prefactor-resummation): " +
         "E_0^(full,Li2q) = E_0^(N=0) · (1 + (-Li_2^q(-ℏ_q²))) ≈ 4.227 MeV. " +
         "Bounded analog of the geometric series form. At the substrate " +
         "level (no atom), agrees with geometric to 0.012% — both " +
@@ -1892,7 +1893,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       description: "Derived two-loop Bloch-Schwinger inverse fine-structure constant alpha_EM(q_0)^(-1) (85-dps).",
       symbol: "\\alpha_{\\mathrm{EM}}(q_0)^{-1}",
       witnessFile: "computations/eightfold_way/cottingham-inelastic-polarizability.witness.json",
-      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormB_85dps",
+      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormC_85dps",
       defaultPrecision: 9,
       units: null,
     }),
@@ -3855,7 +3856,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       description: "Derived two-loop Bloch-Schwinger inverse fine-structure constant alpha_EM(q_0)^(-1) (85-dps).",
       symbol: "\\alpha_{\\mathrm{EM}}(q_0)^{-1}",
       witnessFile: "computations/eightfold_way/cottingham-type-b-np-split.witness.json",
-      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormB_85dps",
+      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormC_85dps",
       defaultPrecision: 9,
       units: null,
     }),

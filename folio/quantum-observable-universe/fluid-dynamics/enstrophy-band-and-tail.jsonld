@@ -24,7 +24,7 @@
     "energy-inequality",
     "spectral-tail"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.LowModeUniformity.uniformity_reduction",
+  "leanRef": "qou:QOU.FluidDynamics.LowModeUniformity.enstrophy_band_and_tail",
   "text": "enstrophy-band-and-tail.md",
   "provenance": "authored"
 }

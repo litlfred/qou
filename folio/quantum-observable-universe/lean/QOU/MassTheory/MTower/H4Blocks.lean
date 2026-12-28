@@ -19,10 +19,10 @@ is re-checked here by Lean.
 
 At `q = 2` these are `85, 85/4, 25/4, 85/16, 85/64`, matching F18's probe.
 
-**Generic** (any ring, no associativity of `mulNF` needed):
-* `mulNF_zR`: `u · (v z) = (u · v) z`, because right multiplication by `z` commutes with every left
-  multiplication. It is built from `act_ml` and the left form `mulNF_left_form`.
-* `mulNF_stepZ`: the same for `T − c`. `mulNF_e0_right`: `u · 1 = u`.
+**Generic** (any ring, no associativity of `wordMulNF` needed):
+* `wordMulNF_zR`: `u · (v z) = (u · v) z`, because right multiplication by `z` commutes with every left
+  multiplication. It is built from `act_ml` and the left form `wordMulNF_left_form`.
+* `wordMulNF_stepZ`: the same for `T − c`. `wordMulNF_e0_right`: `u · 1 = u`.
 
 **The two `M₃` blocks** (`CommRing`, `q · qi = 1`):
 * `N₃₁ = Π_{μ ≠ (3,1)} (z − c_μ)` and `N₂₁₁` are computed step by step, each intermediate vector
@@ -38,7 +38,7 @@ At `q = 2` these are `85, 85/4, 25/4, 85/16, 85/64`, matching F18's probe.
   `D₂₁₁ ≠ 0`, since `D₃₁ = q⁶ D₂₁₁`, `D31_eq`).
 
 Not covered: the blocks `(4)`, `(2,2)`, `(1⁴)` (same construction), the dimensions `9` of the two
-blocks, and `ψ` as an algebra map on the model (`mulNF` associativity is not proved).
+blocks, and `ψ` as an algebra map on the model (`wordMulNF` associativity is not proved).
 
 No `sorry`, no `Coev`.
 -/
@@ -92,14 +92,14 @@ theorem zR_mlc (l : List (Fin 3)) : ∀ v : Fin 24 → R, zR h (mlc h l v) = mlc
 /-- `zR` as an additive map. -/
 def zRHom : (Fin 24 → R) →+ (Fin 24 → R) := AddMonoidHom.mk' (zR h) (zR_add h)
 
-theorem mulNF_act_e0 (l : List (Fin 3)) (v : Fin 24 → R) :
-    mulNF h (act h e0 l) v = mlc h l v := by
+theorem wordMulNF_act_e0 (l : List (Fin 3)) (v : Fin 24 → R) :
+    wordMulNF h (act h e0 l) v = mlc h l v := by
   induction l with
-  | nil => simp [act, mlc, mulNF_e0]
-  | cons i l ih => rw [act_e0_cons, mulNF_ml, ih]; rfl
+  | nil => simp [act, mlc, wordMulNF_e0]
+  | cons i l ih => rw [act_e0_cons, wordMulNF_ml, ih]; rfl
 
 /-- The left form of the product: `u · v = Σ_k u_k (T_{w_k} · v)`. -/
-theorem mulNF_left_form (u v : Fin 24 → R) : mulNF h u v = ∑ k, u k • mlc h (word k) v := by
+theorem wordMulNF_left_form (u v : Fin 24 → R) : wordMulNF h u v = ∑ k, u k • mlc h (word k) v := by
   have hu : u = ∑ k, u k • act h (e0 : Fin 24 → R) (word k) := by
     simp_rw [act_e0]
     ext j
@@ -109,27 +109,27 @@ theorem mulNF_left_form (u v : Fin 24 → R) : mulNF h u v = ∑ k, u k • mlc 
   simp only [mulLeftHom, AddMonoidHom.mk'_apply] at this
   rw [this]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [mulNF_smul_left, mulNF_act_e0]
+  rw [wordMulNF_smul_left, wordMulNF_act_e0]
 
 /-- **`u · (v z) = (u · v) z`.** -/
-theorem mulNF_zR (u v : Fin 24 → R) : mulNF h u (zR h v) = zR h (mulNF h u v) := by
-  rw [mulNF_left_form, mulNF_left_form]
+theorem wordMulNF_zR (u v : Fin 24 → R) : wordMulNF h u (zR h v) = zR h (wordMulNF h u v) := by
+  rw [wordMulNF_left_form, wordMulNF_left_form]
   simp_rw [← zR_mlc, ← zR_smul]
   exact (map_sum (zRHom h) _ _).symm
 
-theorem mulNF_smul_right (u : Fin 24 → R) (c : R) (v : Fin 24 → R) :
-    mulNF h u (c • v) = c • mulNF h u v := by
-  unfold mulNF
+theorem wordMulNF_smul_right (u : Fin 24 → R) (c : R) (v : Fin 24 → R) :
+    wordMulNF h u (c • v) = c • wordMulNF h u v := by
+  unfold wordMulNF
   simp only [Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]
 
-theorem mulNF_stepZ (c : R) (u v : Fin 24 → R) :
-    mulNF h u (stepZ h c v) = stepZ h c (mulNF h u v) := by
+theorem wordMulNF_stepZ (c : R) (u v : Fin 24 → R) :
+    wordMulNF h u (stepZ h c v) = stepZ h c (wordMulNF h u v) := by
   unfold stepZ
-  rw [mulNF_sub_right, mulNF_smul_right, mulNF_zR]
+  rw [wordMulNF_sub_right, wordMulNF_smul_right, wordMulNF_zR]
 
-theorem mulNF_e0_right (u : Fin 24 → R) : mulNF h u e0 = u := by
+theorem wordMulNF_e0_right (u : Fin 24 → R) : wordMulNF h u e0 = u := by
   funext k
-  simp [mulNF, Fin.sum_univ_succ, e0, word, act]
+  simp [wordMulNF, Fin.sum_univ_succ, e0, word, act]
 
 theorem stepZ_eigen (c c' : R) (E : Fin 24 → R) (hE : zR h E = c' • E) :
     stepZ h c E = (c' - c) • E := by
@@ -698,25 +698,25 @@ theorem E211_eigen : zR ((q : K) - ↑q⁻¹) (E211 q) = c211 (q : K) ↑q⁻¹ 
 
 /-- `u · N₃₁ = Π_{μ ≠ (3,1)} (T − c_μ)(u)`. -/
 theorem mul_N31 (u : Fin 24 → K) :
-    mulNF ((q : K) - ↑q⁻¹) u (N31_4 (q : K) ↑q⁻¹) =
+    wordMulNF ((q : K) - ↑q⁻¹) u (N31_4 (q : K) ↑q⁻¹) =
       stepZ ((q : K) - ↑q⁻¹) (c1111 (q : K) ↑q⁻¹) (stepZ ((q : K) - ↑q⁻¹) (c211 (q : K) ↑q⁻¹)
         (stepZ ((q : K) - ↑q⁻¹) (c22 (q : K) ↑q⁻¹)
           (stepZ ((q : K) - ↑q⁻¹) (c4 (q : K) ↑q⁻¹) u))) := by
-  rw [← N31_eq (q : K) ↑q⁻¹ q.mul_inv, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ,
-    mulNF_e0_right]
+  rw [← N31_eq (q : K) ↑q⁻¹ q.mul_inv, wordMulNF_stepZ, wordMulNF_stepZ, wordMulNF_stepZ, wordMulNF_stepZ,
+    wordMulNF_e0_right]
 
 theorem mul_N211 (u : Fin 24 → K) :
-    mulNF ((q : K) - ↑q⁻¹) u (N211_4 (q : K) ↑q⁻¹) =
+    wordMulNF ((q : K) - ↑q⁻¹) u (N211_4 (q : K) ↑q⁻¹) =
       stepZ ((q : K) - ↑q⁻¹) (c1111 (q : K) ↑q⁻¹) (stepZ ((q : K) - ↑q⁻¹) (c22 (q : K) ↑q⁻¹)
         (stepZ ((q : K) - ↑q⁻¹) (c31 (q : K) ↑q⁻¹)
           (stepZ ((q : K) - ↑q⁻¹) (c4 (q : K) ↑q⁻¹) u))) := by
-  rw [← N211_eq (q : K) ↑q⁻¹ q.mul_inv, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ,
-    mulNF_e0_right]
+  rw [← N211_eq (q : K) ↑q⁻¹ q.mul_inv, wordMulNF_stepZ, wordMulNF_stepZ, wordMulNF_stepZ, wordMulNF_stepZ,
+    wordMulNF_e0_right]
 
 /-- **`E₃₁² = E₃₁`** (`D₃₁` a unit). -/
-theorem E31_idem (h31 : IsUnit (D31 q)) : mulNF ((q : K) - ↑q⁻¹) (E31 q) (E31 q) = E31 q := by
-  show mulNF ((q : K) - ↑q⁻¹) (E31 q) (Ring.inverse (D31 q) • N31_4 (q : K) ↑q⁻¹) = E31 q
-  rw [mulNF_smul_right, mul_N31 q, chain4 _ _ _ _ _ _ _ (E31_eigen q), smul_smul]
+theorem E31_idem (h31 : IsUnit (D31 q)) : wordMulNF ((q : K) - ↑q⁻¹) (E31 q) (E31 q) = E31 q := by
+  show wordMulNF ((q : K) - ↑q⁻¹) (E31 q) (Ring.inverse (D31 q) • N31_4 (q : K) ↑q⁻¹) = E31 q
+  rw [wordMulNF_smul_right, mul_N31 q, chain4 _ _ _ _ _ _ _ (E31_eigen q), smul_smul]
   conv_rhs => rw [← one_smul K (E31 q)]
   congr 1
   have e : (c31 (q : K) ↑q⁻¹ - c1111 (q : K) ↑q⁻¹) * (c31 (q : K) ↑q⁻¹ - c211 (q : K) ↑q⁻¹) *
@@ -726,9 +726,9 @@ theorem E31_idem (h31 : IsUnit (D31 q)) : mulNF ((q : K) - ↑q⁻¹) (E31 q) (E
 
 /-- **`E₂₁₁² = E₂₁₁`** (`D₂₁₁` a unit). -/
 theorem E211_idem (h211 : IsUnit (D211 q)) :
-    mulNF ((q : K) - ↑q⁻¹) (E211 q) (E211 q) = E211 q := by
-  show mulNF ((q : K) - ↑q⁻¹) (E211 q) (Ring.inverse (D211 q) • N211_4 (q : K) ↑q⁻¹) = E211 q
-  rw [mulNF_smul_right, mul_N211 q, chain4 _ _ _ _ _ _ _ (E211_eigen q), smul_smul]
+    wordMulNF ((q : K) - ↑q⁻¹) (E211 q) (E211 q) = E211 q := by
+  show wordMulNF ((q : K) - ↑q⁻¹) (E211 q) (Ring.inverse (D211 q) • N211_4 (q : K) ↑q⁻¹) = E211 q
+  rw [wordMulNF_smul_right, mul_N211 q, chain4 _ _ _ _ _ _ _ (E211_eigen q), smul_smul]
   conv_rhs => rw [← one_smul K (E211 q)]
   congr 1
   have e : (c211 (q : K) ↑q⁻¹ - c1111 (q : K) ↑q⁻¹) * (c211 (q : K) ↑q⁻¹ - c22 (q : K) ↑q⁻¹) *
@@ -738,13 +738,13 @@ theorem E211_idem (h211 : IsUnit (D211 q)) :
   rw [e, Ring.inverse_mul_cancel _ h211]
 
 /-- **`E₃₁ E₂₁₁ = 0`.** -/
-theorem E31_E211 : mulNF ((q : K) - ↑q⁻¹) (E31 q) (E211 q) = 0 := by
-  rw [E211, mulNF_smul_right, mul_N211 q, chain4 _ _ _ _ _ _ _ (E31_eigen q)]
+theorem E31_E211 : wordMulNF ((q : K) - ↑q⁻¹) (E31 q) (E211 q) = 0 := by
+  rw [E211, wordMulNF_smul_right, mul_N211 q, chain4 _ _ _ _ _ _ _ (E31_eigen q)]
   simp
 
 /-- **`E₂₁₁ E₃₁ = 0`.** -/
-theorem E211_E31 : mulNF ((q : K) - ↑q⁻¹) (E211 q) (E31 q) = 0 := by
-  rw [E31, mulNF_smul_right, mul_N31 q, chain4 _ _ _ _ _ _ _ (E211_eigen q)]
+theorem E211_E31 : wordMulNF ((q : K) - ↑q⁻¹) (E211 q) (E31 q) = 0 := by
+  rw [E31, wordMulNF_smul_right, mul_N31 q, chain4 _ _ _ _ _ _ _ (E211_eigen q)]
   simp
 
 /-- `D₃₁ = q⁶ D₂₁₁`. -/

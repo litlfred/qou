@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/commutative-algebras-away-from-roots",
+    "path": "folio/quantum-observable-universe/brings-surface/commutative-algebras-away-from-roots"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a6a11de73454",
+          "ts": "3e27fbd77387",
+          "lean": "8d503ebcfa1d",
+          "lean_statement": "33c5601c9ab0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a97f74e1a6d648b9f84047151f034c902ec5e3e3",
+        "evidence": "Compared item by item with Lean. Item 1 = isIso_one_generic: B in TLMonObj, Separable, IsCommMonObj for the braiding of A and iota, c -> c eta bijective K -> Hom(1,B), hypothesis IsUnit (A^(4n) - 1) for n >= 1, conclusion IsIso eta. Item 2 = isIso_one_of_isSumOf: IsSumOf of obj l, l <= k, with n 0 = 1; conclusion IsIso eta and n l = 0 for l != 0 over a nontrivial K. Item 3 = TwistedCommAlgebra.isIso_one: finite family with scalar twists, t a * t b - 1 unit for all a, b, id = e eta + sum r i, eta cancellable. Twist formula = twist_obj. Real q = isUnit_pow_sub_one_of_one_lt."
+      },
+      {
+        "field_hash": {
+          "md": "0d54ab325021",
+          "ts": "3e27fbd77387",
+          "lean": "8d503ebcfa1d",
+          "lean_statement": "33c5601c9ab0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "02c0f3099df4eb79d0adf06da401c8e9598b15e7",
+        "evidence": "Read again after the corrections of the second reading: K != 0 added to the last sentence of item 2 (as Nontrivial K in isIso_one_of_isSumOf), 'over the complex numbers' for the hypothesis at real q, 'up to sign' for the twist square. All else as compared before: items 1 to 3 = isIso_one_generic, isIso_one_of_isSumOf, TwistedCommAlgebra.isIso_one; level-four arithmetic = su2_level_four_conformal_embedding."
+      },
+      {
+        "field_hash": {
+          "md": "0d54ab325021",
+          "ts": "c5c4267bdf0c",
+          "lean": "ae054e26404e",
+          "lean_statement": "86a761bf9fbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b76772b59d84492717b85c061e5043863ab8685",
+        "evidence": "lean.ref names one theorem that states every item of the page, read conjunct by conjunct against the statement; compiled from source with axioms propext, Classical.choice, Quot.sound only. The narrative proof establishes the same items."
+      }
+    ]
+  }
+}

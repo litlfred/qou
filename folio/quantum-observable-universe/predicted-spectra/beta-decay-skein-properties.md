@@ -135,7 +135,7 @@ $$
 
 **Insufficiency of the single-crossing approximation**
 
-The previous single-crossing approximation captured only $1$ of the $10$ crossings in the weak vertex. This explains:
+The single-crossing approximation captures only $1$ of the $10$ crossings in the weak vertex. This explains:
 
 1. **Systematic overshoot.** Predictions for heavy-nucleus half-lives overshoot by $10$–$17\%$. The missing $9$ crossings contribute phase space. Including them shortens the half-life.
 2. **Tritium accuracy.** The error for $A = 3$ is $< 2\%$. The nuclear braid is short. The $7$ re-reduction crossings have limited room to propagate. The single-crossing approximation succeeds accidentally.

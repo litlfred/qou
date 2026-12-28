@@ -13,7 +13,10 @@ hypothesis. The Hurwitz bound |Aut(Σ)| ≤ 84(g − 1) = 252 then applies at g 
 It holds for every g ≥ 2, so it does not single out g = 4; the name "maximal"
 is historical (round-trip audit pass 2, C16).
 
-LaTeX label: `prop:genus-maximal-descent`
+The page `prop:genus-maximal-descent` now rests on `QOU.Archimedean.genus_of_euler_char`
+(`QOU/Transcendental/MassTheory/GenusFromEulerCharacteristic.lean`), which proves χ = 2 − 2g for
+every compact Riemann surface and the sharp bound 120 at g = 4. The integer statements below are
+kept for reference and do not prove that page.
 
 ## References
 
@@ -30,9 +33,7 @@ namespace QOU.Archimedean
     the structure assumes the link between the categorical Euler
     characteristic and the genus; it does not derive it.
     |S₅| = 120 ≤ 84(g − 1) = 252 when g = 4, which is not a maximality
-    statement.
-
-    LaTeX: `\label{prop:genus-maximal-descent}` -/
+    statement. -/
 structure GenusMaximalDescent where
   /-- The Euler characteristic of the algebra object. -/
   eulerChar : ℤ

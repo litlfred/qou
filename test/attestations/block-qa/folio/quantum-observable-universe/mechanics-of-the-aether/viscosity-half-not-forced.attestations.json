@@ -23,6 +23,39 @@
         },
         "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `ViscosityRegularityRoutes` (`explicit_mode_stable_iff`, `nu_eq_zero_of_stable_on_unbounded_ladder`, `two_mul_ne_one_add_I`), `JacksonTruncation` (`backward_jackson_monomial_truncation`, `forward_jackson_monomial_truncation`), `NuQWhichHalf` (`cv_eq_two_D_sq`, `hbar_mul_D`, `chart_tP`, `chart_one`, `qhalf_sub_half`, `qhalf_ne_half`). Lean states (d) and (e) without division."
+      },
+      {
+        "field_hash": {
+          "md": "890cb1a309fc",
+          "ts": "babade6166c6",
+          "lean": "9f5a08a06e12",
+          "lean_statement": "d959541b8983"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.FluidDynamics.ViscosityRoutes.nu_eq_zero_of_stable_on_unbounded_ladder) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "890cb1a309fc",
+          "ts": "068766ac3b1d",
+          "lean": "8846c4680bc1",
+          "lean_statement": "6dfa08ff1022"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f0ea52165ed206a9b5d554eb1f52ff63f8fb52c",
+        "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
       }
     ]
   }

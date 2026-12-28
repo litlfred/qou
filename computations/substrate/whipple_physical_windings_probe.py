@@ -30,6 +30,13 @@ are the toroidal-harmonic windings), NOT a proof. auditOnly; nothing wired.
 -- Ref: [whipple1917] https://doi.org/10.1112/plms/s2-16.1.301
 -- Ref: [lebedev1965] Special Functions and Their Applications (toroidal harmonics)
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import os
 import pathlib as _qou_pl, sys as _qou_sys
 _QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")

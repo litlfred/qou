@@ -162,6 +162,23 @@
         "reviewed_sha": "0644b69d29baeb1c1a5686d98285b8bbd2f720ac",
         "evidence": "Statement (b^2 = 1 - 1/[2]_q^2, c5dec = -3/2 + 1/[2]_q^2), proof Steps 1-2 and lean.ref QOU.BraidKnot.c5_decomposition_via_quantum_two (with hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared, c5_as_function_of_skein) state the same identity under q != 0; the edit only replaces a uses-link by inline arithmetic for the silver-ratio value.",
         "notes": "minor: the silver-ratio evaluation b^2 = 7/8 and q = 1 closing remarks are arithmetic outside the Lean, checked by hand."
+      },
+      {
+        "field_hash": {
+          "md": "da13937f7ccc",
+          "ts": "0154cd56b187",
+          "lean": "b1a7091b1597"
+        },
+        "result": "pass",
+        "evidence": "Re-read after removing the disclaimer about a retired remark from the statement and the last line of the proof; the mathematics is unchanged. Narrative: b^2 = 1 - 1/[2]^2 for q nonzero, so -b^2 - 1/2 = -3/2 + 1/[2]^2, with b^2 = 7/8 at the silver ratio. Lean: hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared, the closed form of c5Decomposition by substitution, and b_squared_at_silver_ratio. The narrative proof has the same steps.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T03:22:19.000Z",
+        "reviewed_sha": "d0b7c4ef3cc11ea664c64a09421d7a8892e728b8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -1063,6 +1080,25 @@
         "reviewed_at": "2026-11-21T15:45:51.000Z",
         "reviewed_sha": "a5b6a61db09f7c8c21533bc71258f15761f886db",
         "evidence": "Full read of the proposition as restated in #8888 (head a5b6a61d) against c5_decomposition_via_quantum_two. Checked by hand: b^2 = 1 - q^2/(q^2+1)^2 = 1 - 1/[2]_q^2, c5dec = -3/2 + 1/[2]_q^2, and at q = 1+sqrt2, [2]_q = 2 sqrt2 so -b^2 = -7/8. No instance of this pattern in the restated text."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "da13937f7ccc",
+          "ts": "0154cd56b187",
+          "lean": "b1a7091b1597"
+        },
+        "result": "pass",
+        "evidence": "Re-read after removing the disclaimer about a retired remark from the statement and the last line of the proof; the mathematics is unchanged. Narrative: b^2 = 1 - 1/[2]^2 for q nonzero, so -b^2 - 1/2 = -3/2 + 1/[2]^2, with b^2 = 7/8 at the silver ratio. Lean: hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared, the closed form of c5Decomposition by substitution, and b_squared_at_silver_ratio. The narrative proof has the same steps.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T03:22:19.000Z",
+        "reviewed_sha": "d0b7c4ef3cc11ea664c64a09421d7a8892e728b8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

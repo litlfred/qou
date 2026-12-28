@@ -15,7 +15,7 @@
   "title": "Error bounds for the Markov chain: outer $q$-Plancherel, inner Perron--Frobenius",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-markov-lambda-knot-operations",
-    "papers/quantum-observable-universe/blocks/conj-jet-convergence-classical-limit",
+    "papers/quantum-observable-universe/blocks/prop-jet-convergence-classical-limit",
     "papers/quantum-observable-universe/blocks/rem-hecke-convergence-bound",
     "papers/quantum-observable-universe/blocks/prop-q-gaussian-obstruction-at-q0"
   ],

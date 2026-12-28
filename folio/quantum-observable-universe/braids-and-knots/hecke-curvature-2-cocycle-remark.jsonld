@@ -12,7 +12,7 @@
   ],
   "label": "rem:hecke-curvature-2-cocycle-remark",
   "kind": "remark",
-  "title": "The Hecke curvature 2-cocycle as a flatness defect",
+  "title": "The Hecke curvature is carried by the cup-caps",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hecke-curvature-2-cocycle"
   ],

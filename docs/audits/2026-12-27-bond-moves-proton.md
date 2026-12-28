@@ -42,6 +42,8 @@ By hand, not in Lean. Give each site the states "empty" (the unit object 1) and 
 * **But the sign is open.** The bond binds, so its energy is -g e with g > 0. Read this way, the energy of motion is -g times the Laplacian: the constant wave is then the highest state, not the lowest. If the nucleon is taken as odd (a fermion) in the braiding, the swap changes sign and the constant wave is the lowest state. The face-centred cubic lattice has triangles, so the two signs are truly different and cannot be exchanged by relabelling waves.
 * So this is one statement in place of the three statements of the earlier note, but it is still a statement: the bond is defined between two nucleons, and nothing says that it acts on an empty site. It is **not** a derivation and is not proposed for adoption.
 
+**Answered in `2026-12-27-empty-site-as-unit-object.md`:** with the empty site read as the unit object, e is zero there and moves no nucleon.
+
 What would settle it is a definition of the empty site inside the paper's own objects, with the parity of the nucleon against it.
 
 ## Where the sum over touching pairs could come from

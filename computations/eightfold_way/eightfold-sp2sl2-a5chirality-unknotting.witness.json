@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T11:41:35.074990+00:00",
-  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T14:23:01.520130+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "qou_atsd_sp2_lie_deriv_trace_and_group_det_identity_residual",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 18,
   "computation": "eightfold-sp2sl2-a5chirality-unknotting",
   "scriptFile": "eightfold_sp2sl2_a5chirality_unknotting_probe.py",
   "scriptHash": "8a76944f04ea",
-  "scriptCommitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
+  "scriptCommitSha": "aaec63f104730adb74b825c356042313c7f1e7cd",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -86,8 +86,7 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

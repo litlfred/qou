@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "suarez-alvarez-vivas2015",
+  "type": "article-journal",
+  "title": "Automorphisms and isomorphisms of quantum generalized Weyl algebras",
+  "author": [
+    {
+      "family": "Suárez-Alvarez",
+      "given": "Mariano"
+    },
+    {
+      "family": "Vivas",
+      "given": "Quimey"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "volume": "424",
+  "page": "540-552",
+  "DOI": "10.1016/j.jalgebra.2014.08.045",
+  "note": "arXiv:1206.4417",
+  "URL": "https://arxiv.org/abs/1206.4417"
+}

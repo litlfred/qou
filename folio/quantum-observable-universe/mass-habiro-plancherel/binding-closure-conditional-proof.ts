@@ -4,7 +4,6 @@ export default proof({
   label: "prf:binding-closure-conditional",
   title: "Proof of binding closure conditional on the body-order series and the per-term mass identity",
   uses: [
-    // conj:bond-order-eq-jet-degree removed (qou-tm3c): input (C) is assumed, not used.
     "thm:binding-closure-conditional",
   ],
   authorNotes: [

@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:shaped-tetrahedra-qsc-and-nonabelian-stokes",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_qsc_and_nonabelian_stokes",
+    ref: "qou:QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_every_item",
     validation: "leanok",
   },
   title:
@@ -30,6 +30,7 @@ export default theorem({
     "newton-hensel",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21176." },
     {
       kind: "status",
       date: "2026-12-09",

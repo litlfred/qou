@@ -50,15 +50,6 @@
         "tbl:b1-hyperbolic-rows-theorem-table2-data"
       ]
     },
-    "conj:bond-order-eq-jet-degree": {
-      "derived": [
-        "rem:bond-order-eq-jet-degree-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:bond-order-eq-jet-degree-context"
-      ]
-    },
     "conj:braid-boost-inertial-equivalence": {
       "derived": [
         "prop:mass-energy"
@@ -132,22 +123,13 @@
         "rem:mass-endomorphism-tower-phi-q-history"
       ]
     },
-    "conj:mass-tower-coefficient-stratification": {
+    "prop:mass-tower-coefficient-stratification": {
       "derived": [
         "tbl:mass-tower-coefficient-stratification-table1-data"
       ],
       "declared": [],
       "effective": [
         "tbl:mass-tower-coefficient-stratification-table1-data"
-      ]
-    },
-    "conj:on-p-modular-hecke": {
-      "derived": [
-        "tbl:on-p-modular-hecke-table-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:on-p-modular-hecke-table-data"
       ]
     },
     "conj:p-from-braid-mirror": {
@@ -252,22 +234,13 @@
         "rem:three-calibration-inputs-context"
       ]
     },
-    "conj:topological-mass": {
+    "prop:topological-mass": {
       "derived": [
         "prf:topological-mass"
       ],
       "declared": [],
       "effective": [
         "prf:topological-mass"
-      ]
-    },
-    "conj:topological-mass-formula": {
-      "derived": [
-        "rem:topological-mass-formula-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:topological-mass-formula-context"
       ]
     },
     "cor:spectral-decomposition-qvalue": {
@@ -473,11 +446,11 @@
     },
     "def:reeb-thermal-circle": {
       "derived": [
-        "def:reeb-charge-circle"
+        "def:reeb-time-loop"
       ],
       "declared": [],
       "effective": [
-        "def:reeb-charge-circle"
+        "def:reeb-time-loop"
       ]
     },
     "def:tau-lepton": {
@@ -1058,15 +1031,6 @@
         "tbl:frobenius-s-classification-table2-data"
       ]
     },
-    "prop:gen3-meson-phi-hecke-seifert": {
-      "derived": [
-        "rem:gen3-meson-phi-hecke-seifert-identification"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:gen3-meson-phi-hecke-seifert-identification"
-      ]
-    },
     "prop:h3-markov-wenzl-weights": {
       "derived": [
         "rem:h3-markov-wenzl-weights-context"
@@ -1193,15 +1157,6 @@
         "rem:main-commutative-diagram-interpretation"
       ]
     },
-    "prop:meson-kaon-pion-hecke-seifert": {
-      "derived": [
-        "rem:meson-kaon-pion-hecke-seifert-comparison"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:meson-kaon-pion-hecke-seifert-comparison"
-      ]
-    },
     "prop:mtower-verma-origin": {
       "derived": [
         "def:mass-tower-colour-fidelity"
@@ -1236,33 +1191,6 @@
       "declared": [],
       "effective": [
         "conj:archimedean-realisation-volume-compatibility"
-      ]
-    },
-    "prop:q-beta-c-k-leading-bias-correction-identity": {
-      "derived": [
-        "rem:q-beta-c-k-leading-bias-correction-identity-extraction-check"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-c-k-leading-bias-correction-identity-extraction-check"
-      ]
-    },
-    "prop:q-beta-c3-hopf-three-fold-markov": {
-      "derived": [
-        "rem:q-beta-c3-hopf-three-fold-markov-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-c3-hopf-three-fold-markov-context"
-      ]
-    },
-    "prop:q-beta-categorical-precision-ladder": {
-      "derived": [
-        "rem:q-beta-categorical-precision-ladder-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-categorical-precision-ladder-context"
       ]
     },
     "prop:q-beta-over-e0-classical-vanishing": {
@@ -1490,11 +1418,11 @@
     },
     "prose:chapter-overview": {
       "derived": [
-        "conj:topological-mass-formula",
         "def:categorical-action",
         "def:categorical-lagrangian",
         "def:frobenius-hopf-aether",
         "def:information-speed-of-light",
+        "def:vacuum-volume-scale",
         "prop:dirac-power-expansion",
         "prop:mass-energy",
         "prop:qou-canonical-action",
@@ -1507,11 +1435,11 @@
       ],
       "declared": [],
       "effective": [
-        "conj:topological-mass-formula",
         "def:categorical-action",
         "def:categorical-lagrangian",
         "def:frobenius-hopf-aether",
         "def:information-speed-of-light",
+        "def:vacuum-volume-scale",
         "prop:dirac-power-expansion",
         "prop:mass-energy",
         "prop:qou-canonical-action",
@@ -1899,17 +1827,6 @@
       "effective": [
         "tbl:chi-per-irrep-cyclotomic-closed-forms-table1-data",
         "tbl:chi-per-irrep-cyclotomic-closed-forms-table2-data"
-      ]
-    },
-    "rem:ck-extraction-from-algebraic-rules": {
-      "derived": [
-        "tbl:ck-extraction-from-algebraic-rules-table1-data",
-        "tbl:ck-extraction-from-algebraic-rules-table2-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:ck-extraction-from-algebraic-rules-table1-data",
-        "tbl:ck-extraction-from-algebraic-rules-table2-data"
       ]
     },
     "rem:classical-shadow-of-the-aether": {
@@ -3102,14 +3019,14 @@
     },
     "sec:mass-endomorphism-opener-intro": {
       "derived": [
-        "conj:topological-mass",
+        "prop:topological-mass",
         "def:mass-identity",
         "prop:topological-mass-upper-bound",
         "prose:notation-collisions"
       ],
       "declared": [],
       "effective": [
-        "conj:topological-mass",
+        "prop:topological-mass",
         "def:mass-identity",
         "prop:topological-mass-upper-bound",
         "prose:notation-collisions"
@@ -3269,14 +3186,14 @@
     },
     "sec:surreal-appendix-intro": {
       "derived": [
-        "conj:kashaev-surreal",
         "prop:hoefsmit-is-surreal-construction",
+        "prop:kashaev-standard-part",
         "rem:analytic-obstructions"
       ],
       "declared": [],
       "effective": [
-        "conj:kashaev-surreal",
         "prop:hoefsmit-is-surreal-construction",
+        "prop:kashaev-standard-part",
         "rem:analytic-obstructions"
       ]
     },

@@ -28,7 +28,7 @@
     "conformal-rescaling",
     "weitzenbock"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.DiscreteWeylConjugation.lap_conj",
+  "leanRef": "qou:QOU.FluidDynamics.DiscreteWeylConjugation.quantum_pressure_conformal_potential",
   "text": "quantum-pressure-conformal-potential.md",
   "provenance": "authored"
 }

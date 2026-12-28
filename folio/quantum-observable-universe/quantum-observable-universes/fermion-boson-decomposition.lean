@@ -52,17 +52,19 @@ structure ReebDecomposition (M : Type*) where
   /-- Decomposition identity: `total = horizontal + vertical`. -/
   decomp : ∀ (p : M), total p = horizontal p + vertical p
 
-/-- **q-Harmonic form (Particle)**: a section in the kernel of `Δ_q`.
-    Re-declared from `QOU.QuantumObservableUniverse.Particles` (see the
-    note on `ReebDecomposition` above).  Keep field-for-field in sync.
+/-- **Particle**: a non-zero eigenform of the q-Laplacian, `Δ_q α = λ α`.
     LaTeX: `\label{def:q-harmonic-form}` -/
-structure QHarmonicForm (M : Type*) extends ReebDecomposition M where
+structure QEigenform (M : Type*) extends ReebDecomposition M where
   /-- The q-Laplacian value `Δ_q(α)` at each point. -/
   q_laplacian : M → ℝ
-  /-- The q-Laplacian vanishes: `Δ_q α = 0`. -/
-  q_laplacian_vanishes : ∀ (p : M), q_laplacian p = 0
+  /-- The eigenvalue `λ`. -/
+  eigenvalue : ℝ
+  /-- The eigenform equation: `Δ_q α = λ α`. -/
+  q_laplacian_eq : ∀ (p : M), q_laplacian p = eigenvalue * total p
+  /-- The form is not zero. -/
+  nontrivial : ∃ (p : M), total p ≠ 0
 
-/-- **Fermion**: a q-harmonic form with a non-trivial component of non-zero
+/-- **Fermion**: a particle with a non-trivial component of non-zero
     torus weight.
 
     The paper's definition (`def:fermion-boson-decomposition`) uses the weight
@@ -71,11 +73,11 @@ structure QHarmonicForm (M : Type*) extends ReebDecomposition M where
     and `vertical` as the non-zero-weight part.
 
     LaTeX: `\label{def:fermion}` -/
-structure Fermion (M : Type*) extends QHarmonicForm M where
+structure Fermion (M : Type*) extends QEigenform M where
   /-- The non-zero-weight component is non-trivial: `wt_{≠0} α ≠ 0`. -/
   vertical_nontrivial : ∃ (p : M), vertical p ≠ 0
 
-/-- **Boson**: a q-harmonic form that is `T`-invariant (weight zero).
+/-- **Boson**: a particle that is `T`-invariant (weight zero).
 
     The paper's definition (`def:fermion-boson-decomposition`) uses the weight
     split `wt₀`, `wt_{≠0}`; this record carries it through the two-component
@@ -83,7 +85,7 @@ structure Fermion (M : Type*) extends QHarmonicForm M where
     and `vertical` as the non-zero-weight part.
 
     LaTeX: `\label{def:boson}` -/
-structure Boson (M : Type*) extends QHarmonicForm M where
+structure Boson (M : Type*) extends QEigenform M where
   /-- The non-zero-weight component vanishes: `wt_{≠0} α = 0`. -/
   purely_horizontal : ∀ (p : M), vertical p = 0
 
@@ -92,16 +94,17 @@ theorem Boson.total_eq_horizontal {M : Type*} (b : Boson M) (p : M) :
     b.total p = b.horizontal p := by
   simpa [b.purely_horizontal p] using b.decomp p
 
-/-- Constructive cellular `QHarmonicForm` on a product `E × Bool` of a horizontal edge set `E`
-(carrying a harmonic 1-cochain `ωH : E → ℝ` with zero horizontal Laplacian) and a two-sheeted
-Reeb fiber (`±cV`, whose discrete vertical Laplacian `(±cV) + (∓cV) = 0` vanishes identically). -/
-def cellularReebQHarmonicForm {E : Type*} (ωH : E → ℝ) (cV : ℝ) :
-    QHarmonicForm (E × Bool) where
-  total p := ωH p.1 + (if p.2 then cV else -cV)
-  horizontal p := ωH p.1
-  vertical p := if p.2 then cV else -cV
-  decomp _ := rfl
-  q_laplacian p := (if p.2 then cV else -cV) + (if !p.2 then cV else -cV)
-  q_laplacian_vanishes p := by cases p.2 <;> simp
+/-- A fermion with eigenvalue `2`: the alternating function `±c` on a two-point fibre, which the
+graph Laplacian `f p - f p'` doubles. -/
+def alternatingFermion {E : Type*} (e : E) (c : ℝ) (hc : c ≠ 0) : Fermion (E × Bool) where
+  total p := if p.2 then c else -c
+  horizontal _ := 0
+  vertical p := if p.2 then c else -c
+  decomp _ := (zero_add _).symm
+  q_laplacian p := (if p.2 then c else -c) - if !p.2 then c else -c
+  eigenvalue := 2
+  q_laplacian_eq p := by cases p.2 <;> simp <;> ring
+  nontrivial := ⟨(e, true), by simpa using hc⟩
+  vertical_nontrivial := ⟨(e, true), by simpa using hc⟩
 
 end QOU

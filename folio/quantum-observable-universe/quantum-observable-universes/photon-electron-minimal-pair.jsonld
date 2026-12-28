@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-electron-minimal-pair",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-electron-minimal-pair",
+  "kind": "proposition",
+  "title": "The photon vertex and the electron word are each other's shortest partner",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-electron-minimal-pair"
+  ],
+  "tags": [
+    "least-action",
+    "braid-group",
+    "photon",
+    "electron",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.PhotonElectronPairing.minimal_pair",
+  "text": "photon-electron-minimal-pair.md",
+  "provenance": "authored"
+}
