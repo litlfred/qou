@@ -25,7 +25,7 @@
     "riccati",
     "threshold"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.global_persistence_subthreshold",
+  "leanRef": "qou:QOU.FluidDynamics.LowModeBlock.enstrophy_step_bounds",
   "text": "enstrophy-step-bounds.md",
   "provenance": "authored"
 }

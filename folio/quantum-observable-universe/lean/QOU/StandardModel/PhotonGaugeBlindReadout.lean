@@ -26,6 +26,7 @@
   -- Ref: [kassel2008] C. Kassel, V. Turaev, Braid Groups, GTM 247 (2008), §1.3 (Garside element)
   -- Ref: [leitner2026] def:photon, prop:photon-gauge-blind-readout
 -/
+import QOU.StandardModel.HeckeH3Model
 import QOU.StandardModel.PhotonVertexConjugacyGauge
 import QOU.MassTheory.BorromeanPhotonFactorisation
 
@@ -147,5 +148,61 @@ theorem trace_photon_vertex_gauge (H : HeckeH3Rel h a b) (τ : A → R)
       = τ (photon a H.unitB c) := by
   have hv := (trace_vertex_gauge H τ hτ).1
   simp only [photon, hadd, hsmul, HeckeH3Rel.unitB_val, hv]
+
+/-- In the algebra `H₃(R, q)` itself, that is in any algebra which is universal for the relations,
+the mirror vertex `σ₁σ₀⁻¹` is not a combination of `σ₀`, `σ₁` and `σ₀σ₁⁻¹`. -/
+theorem mirror_not_mem_W_universal {R : Type*} [CommRing R] [Nontrivial R] {A : Type*} [Ring A]
+    [Algebra R A] {h : R} {a b : A} (H : HeckeH3Rel h a b)
+    (huniv : ∃ f : A →ₐ[R] QOU.HeckeH3Model.M6 R,
+      f a = QOU.HeckeH3Model.heckeL0 h ∧ f b = QOU.HeckeH3Model.heckeL1 h) (c₁ c₂ c₃ : R) :
+    b * ((unitA H)⁻¹ : Aˣ) ≠ c₁ • a + c₂ • b + c₃ • (a * ((H.unitB)⁻¹ : Aˣ)) := by
+  obtain ⟨f, fa, fb⟩ := huniv
+  intro hc
+  have e : b * (a - h • 1) = c₁ • a + c₂ • b + c₃ • (a * (b - h • 1)) := hc
+  have e' := congrArg f e
+  simp only [map_mul, map_add, map_sub, map_smul, map_one, fa, fb] at e'
+  exact QOU.HeckeH3Model.mirror_not_mem_W h c₁ c₂ c₃ e'
+
+/-- **Trace readouts of a photon are blind to its conjugation gauge**, every item of
+`prop:photon-gauge-blind-readout`.
+(1) Conjugation by the half twist `Δ` sends the photon with vertex `σ₀σ₁⁻¹` to the one with crossing
+weights exchanged and vertex `σ₁σ₀⁻¹`; if `A` is `H₃(R, q)`, the universal algebra for the relations,
+and `R` is nontrivial, `σ₁σ₀⁻¹` is not in `W`.
+(2) A trace takes one value on `σ₀` and `σ₁`, one value on the four neutral vertices, does not see the
+exchange of the crossing weights, and does not see which of the four vertices the photon has. -/
+theorem photon_gauge_blind.{u, v} {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
+    {h : R} {a b : A} (H : HeckeH3Rel h a b) :
+    (((delta H : Aˣ) : A) = a * b * a ∧
+      (∀ c : Colour R, (delta H : A) * photon a H.unitB c * ((delta H)⁻¹ : Aˣ)
+        = 1 + c.phi0 • b + c.phi1 • a + c.phi01 • (b * ((unitA H)⁻¹ : Aˣ))) ∧
+      (Nontrivial R →
+        (∀ (B : Type u) [Ring B] [Algebra R B] (x y : B), HeckeH3Rel h x y →
+          ∃ f : A →ₐ[R] B, f a = x ∧ f b = y) →
+        ∀ c₁ c₂ c₃ : R,
+          b * ((unitA H)⁻¹ : Aˣ) ≠ c₁ • a + c₂ • b + c₃ • (a * ((H.unitB)⁻¹ : Aˣ)))) ∧
+    ∀ τ : A → R, (∀ x y, τ (x + y) = τ x + τ y) → (∀ (r : R) x, τ (r • x) = r * τ x) →
+      (∀ x y, τ (x * y) = τ (y * x)) →
+      τ a = τ b ∧
+      (∀ v ∈ [b * ((unitA H)⁻¹ : Aˣ), ((unitA H)⁻¹ : Aˣ) * b, ((H.unitB)⁻¹ : Aˣ) * a],
+        τ (a * ((H.unitB)⁻¹ : Aˣ)) = τ v ∧
+        ∀ c : Colour R, τ (1 + c.phi0 • a + c.phi1 • b + c.phi01 • v) = τ (photon a H.unitB c)) ∧
+      ∀ c : Colour R, τ (photon a H.unitB c) = τ (photon a H.unitB ⟨c.phi1, c.phi0, c.phi01⟩) := by
+  refine ⟨⟨rfl, delta_conj_photon H, fun _ hu => mirror_not_mem_W_universal H
+      (hu _ _ _ (QOU.HeckeH3Model.model_rel h))⟩, fun τ hadd hsmul hτ =>
+    ⟨trace_s0_eq_s1 H τ hτ, ?_, trace_photon_swap H τ hτ hadd hsmul⟩⟩
+  obtain ⟨h1, h2, h3⟩ := trace_vertex_gauge H τ hτ
+  have key : ∀ v : A, τ (QOU.Photon.vertex a H.unitB) = τ v →
+      τ (a * ((H.unitB)⁻¹ : Aˣ)) = τ v ∧
+      ∀ c : Colour R, τ (1 + c.phi0 • a + c.phi1 • b + c.phi01 • v) = τ (photon a H.unitB c) := by
+    intro v hv
+    refine ⟨hv, fun c => ?_⟩
+    rw [hadd, hsmul, ← hv, ← hsmul, ← hadd]
+    rfl
+  intro v hv
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
+  rcases hv with rfl | rfl | rfl
+  · exact key _ h1
+  · exact key _ h2
+  · exact key _ h3
 
 end QOU.StandardModel.PhotonGaugeBlindReadout
