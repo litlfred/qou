@@ -7178,11 +7178,6 @@ import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines.SinTetAngleX
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
 import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
-import QOU.Transcendental.BraidKnotOctonion.Kashaev
-import QOU.Transcendental.BraidKnotOctonion.Kashaev.KashaevLimitBorromean
-import QOU.Transcendental.BraidKnotOctonion.Kashaev.KashaevLimitFourOne
-import QOU.Transcendental.BraidKnotOctonion.Kashaev.KvcBorromeanOfAnchors
-import QOU.Transcendental.BraidKnotOctonion.Kashaev.KvcFourOneOfAnchors
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdLeArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdSucc
@@ -17918,3 +17913,9 @@ import QOU.Transcendental.MathlibExt.CyclicPoch.UpperShift
 import QOU.Transcendental.MathlibExt.LaplaceSequence
 import QOU.Transcendental.MathlibExt.QuadraticMax
 import QOU.Transcendental.MathlibExt.SecondOrder
+import QOU.Transcendental.VolumeConjecture.Borromean
+import QOU.Transcendental.VolumeConjecture.HyperbolicVolume
+import QOU.Transcendental.VolumeConjecture.LinkInvariance
+import QOU.Transcendental.VolumeConjecture.OfFundamentalDomain
+import QOU.Transcendental.VolumeConjecture.Statement
+import QOU.Transcendental.VolumeConjecture.WellPosed

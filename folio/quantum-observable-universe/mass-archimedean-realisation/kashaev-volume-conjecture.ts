@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:kashaev-volume-conjecture",
   title: "Kashaev–Murakami–Murakami volume conjecture",
   lean: {
-    ref: "qou:QOU.Kashaev.VolumeConjecture",
+    ref: "qou:QOU.VolumeConjecture",
     validation: "not_checked",
   },
   uses: [
@@ -22,6 +22,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Lean: `QOU.VolumeConjecture` is the statement for all polygonal knots in $\\mathbb{R}^3 \\subset S^3$ whose complement has a hyperbolic volume (`HasHyperbolicVolume`), with the coloured Jones polynomials `colouredJonesR3`. It replaces the class `QOU.Kashaev.VolumeConjecture` (now in the Recycle Bin), which quantified over all braids and took the invariant and the volume as free data except on $4_1$ and the Borromean rings (bean qou-vcdf)." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"(both treated in [the volume conjecture for $4_1$ and the Borromean rings](#thm:volume-conjecture-figure-eight-borromean))\" The theorem refers back to this conjecture." },
     {
       kind: "note",

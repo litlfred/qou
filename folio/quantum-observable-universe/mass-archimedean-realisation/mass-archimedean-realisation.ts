@@ -29,6 +29,7 @@ export default chapter({
         "kashaev-volume-conjecture",
         "volume-conjecture-figure-eight-borromean",
         "volume-conjecture-five-two",
+        "volume-conjecture-well-posed",
         "coloured-jones-five-two-braid",
         "coloured-jones-connected-sum-volume",
         "torus-knot-kashaev-invariants",

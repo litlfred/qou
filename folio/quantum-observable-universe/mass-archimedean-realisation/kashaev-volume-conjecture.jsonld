@@ -42,7 +42,7 @@
     "axiom-class",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Kashaev.VolumeConjecture",
+  "leanRef": "qou:QOU.VolumeConjecture",
   "text": "kashaev-volume-conjecture.md",
   "provenance": "authored"
 }

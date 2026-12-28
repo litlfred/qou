@@ -65,7 +65,7 @@ universe u
     (no Archimedean leakage).  These witness the algebraic-side
     discipline.
 
-    The statement does not depend on `[VolumeConjecture q]` or on any
+    The statement does not depend on the volume conjecture or on any
     τ_arch hypothesis. It does depend on pentagon ascension: the field
     `pentagon_ascension` carries the vanishing form, and
     `phi_q_tower_algebraic_stratification_of_regrouping` gives the

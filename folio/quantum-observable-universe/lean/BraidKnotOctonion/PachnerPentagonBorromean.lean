@@ -26,8 +26,7 @@
     are fully verified by Lean (they consume the class fields; they do not
     re-derive the conjecture).
 
-  Mirrors the `Kashaev.VolumeConjecture` conjecture-class pattern (a
-  conjectural identity carried as a class field, no global axiom).
+  The conjectural identity is carried as a class field, with no global axiom.
 
   FAITHFUL BASE RING (§7c).  Stated over a generic `{R : Type*} [CommRing R]`
   with the `h⁴ = −3/4` identification written division-free as

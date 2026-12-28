@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-well-posed",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-well-posed"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cc90e71a8560",
+          "ts": "55de413a814f",
+          "lean": "92fb2ee9c5ca",
+          "lean_statement": "a5609c2c24f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "84b4762be15314aa4bba889b95e85d6a27059de6",
+        "evidence": "Compared with volume_conjecture_wellPosed: HasHyperbolicVolume and VolumeConjectureFor are the two definitions of the first paragraph; items 1, 2, 3 are its three conjuncts, proved by eq_of_homeomorph, volumeConjectureFor_iff and volumeConjectureFor_borromean (borromean_quotient, placed_free, volume_conjecture_borromeanBraid), the same steps as the text."
+      }
+    ]
+  }
+}

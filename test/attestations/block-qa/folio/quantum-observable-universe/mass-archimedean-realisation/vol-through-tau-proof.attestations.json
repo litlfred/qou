@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/vol-through-tau-proof",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/vol-through-tau-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9d2b6892a841",
+          "ts": "88e9fb49f851"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "84b4762be15314aa4bba889b95e85d6a27059de6",
+        "evidence": "Steps 2 to 4 are tendsto_nhds_unique applied to hC and VolumeConjectureFor; Step 1 is the definition of archRestriction; last sentence is the second conjunct."
+      }
+    ]
+  }
+}

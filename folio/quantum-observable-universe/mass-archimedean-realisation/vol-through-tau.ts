@@ -7,6 +7,7 @@ export default proposition({
   tags: ["fibre-functor", "knot-volume", "archimedean", "factorization"],
   foreshadows: ["conj:kashaev-volume-conjecture"],
   uses: [
+    "thm:volume-conjecture-well-posed",
     "def:archimedean-realization-functor",
     "conj:kashaev-volume-conjecture",
     "rem:kashaev-as-archimedean-realization",
@@ -18,6 +19,7 @@ export default proposition({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "The quantifier is now over braids whose closure has a hyperbolic complement. The old wording covered all braids with the volume $0$ for closures that are not hyperbolic; with that convention the identity with the Kashaev limit is false, for example for the sum of two figure-eight knots, whose limit is $2\\,\\mathrm{Vol}(4_1)$. In Lean both sides of the volume conjecture are now defined, and (C) is a statement about a limit (`hC`)." },
     { kind: "status", date: "2026-12-11", body: "The computation rule (C), hypothesis `hcomp` of the Lean, is now named in the statement (result-completeness standing rule 2); the clause on no other archimedean route and the identification sketch are in `rem:vol-through-tau-exclusivity` (rule 3)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **Proposition (conditional on [`conj:kashaev-volume-conjecture`](#conj:kashaev-volume-conjecture)).**\n\n([`conj:kashaev-volume-conjecture`](#conj:kashaev-volume-conjecture), Lean class `VolumeConjecture`, field `kvc_holds`)\n\n — this composition is the Lean-derived step (`vol_through_tau_of_volumeConjecture`), with the Kashaev identification consumed as the class hypothesis rather than asserted." },
     {

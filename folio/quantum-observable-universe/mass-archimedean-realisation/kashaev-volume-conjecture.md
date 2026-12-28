@@ -1,6 +1,6 @@
 The **Kashaev–Murakami–Murakami volume conjecture (KVC)** asserts that, for every
-hyperbolic knot $K \subseteq S^3$, the Kashaev limit of the colored
-Jones polynomial computes the hyperbolic volume of the complement,
+hyperbolic knot $K \subseteq S^3$, that is, for every knot whose complement has a complete hyperbolic structure of finite volume, the Kashaev limit of the colored
+Jones polynomial exists and is the hyperbolic volume of the complement,
 
 $$
   \mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K)
@@ -10,6 +10,9 @@ $$
   \qquad
   J_N(K)\big\vert_{q = \exp(2\pi i / N)}.
 $$
+
+Here $J_N$ is the $N$-dimensional colored Jones polynomial with the value $1$ on the unknot. The volume is a number that [depends only on the knot](#thm:volume-conjecture-well-posed).
+The same statement makes sense for a hyperbolic link; it is then an assertion about that link, and not part of the conjecture.
 
 The conjecture says nothing about knots that are not hyperbolic. Their hyperbolic volume is $0$ by convention, but the limit need not be $0$: for a
 [connected sum of $d$ figure-eight knots](#thm:coloured-jones-connected-sum-volume) it is $d\,\mathrm{Vol}(4_1)$. KVC was conjectured by Kashaev [`kashaev1997`] and reformulated
