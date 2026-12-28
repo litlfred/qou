@@ -130,3 +130,26 @@ Claimed by 'Prove so(N) and sp(N) braid relations'.
 
 ## 2026-12-27 10:14Z claim released
 Released by 'Prove so(N) and sp(N) braid relations': no proof of a bound C·N^k was found.
+
+## Dec 25–28: loop invariants of the square-sum recurrence (paper proof)
+
+Operator: T(x) = Σ xⁿ(x;q)_{n+1}(q;q)_n has −T′(1) = S_N and obeys
+T(x) = 1 + x − 2qx² + b(x)T(qx) + c(x)T(q²x), with b(x) = −(1+q)x + qx² − q²x³ and c(x) = −q²x² + q³x³.
+L(x) = ∏_{k<N} [[b(qᵏx), c(qᵏx)], [1, 0]] is the loop matrix around μ_N, and X = x^N.
+
+- det L = X²(1 − X), for every N: it is the product of the step determinants, and ∏(1 − qᵏ⁺¹x) = 1 − X.
+- tr L = −X(X² − X + 2), for every N:
+  - tr L is invariant under x → qx and has degree between N and 3N, so it equals aX + bX² + cX³.
+  - c = −1 (only one tiling reaches the top degree).
+  - a = −2: the degree-N part is q^{N(N−1)/2}·[[−(1+q), −q], [1, 0]]^N, with eigenvalues −1 and −q, and this holds for N of either parity.
+  - b is fixed by tr L(1) = −2, which is r_N ≡ −2 mod Φ_N. Here r_j = b(q^{−j})r_{j−1} + c(q^{−j})r_{j−2}, with r_0 = 1 and r_{−1} = 0.
+- Closed form: r_j = (−1)^j p^{j(j−1)/2} U_j, with p = q⁻¹ and U_j = Σ_k p^{k²}[j, k]_p (finite Rogers–Ramanujan polynomials).
+  - Proof: let V_j = Σ_k p^{k²+k}[j, k]_p. The two Pascal rules and (1 − p^k)[j, k] = (1 − p^j)[j−1, k−1] give
+    U_j = U_{j−1} + p^j V_{j−1} and V_j = p^j U_j + (1 − p^j) V_{j−1}.
+  - Eliminating V gives U_j = (1 + p − p^j + p^{2j−1})U_{j−1} − p(1 − p^{j−1})U_{j−2}, which is the r-recurrence.
+  - At a primitive N-th root, [N, k] = 0 for 0 < k < N, so U_N = 2 and r_N = 2(−1)^N p^{N(N−1)/2} = −2.
+  - Checked by computer: the U, V system for j ≤ 9; the trace and det exactly for N = 3, 4, 5, 7; numerically for N ≤ 200.
+- What the invariants do NOT give: S = −(D₁₂·T(q) + D₁₃)/3, with D = L₃′(1) for the 3×3 affine loop, uses entries rather than invariants.
+  Trace and det only give the eigenvalues (−2 and 0 at X = 1). A bound on S needs an explicit Floquet solution near X = 1.
+- PR 20193 (m015 angle polytope, strict volume maximum) closes no step here. The 5₂ terms have phases, so the termwise modulus
+  bound (0.4846) stays above Vol/2π = 0.4501. PR 20193 only supplies the target value of a contour-shift argument.
