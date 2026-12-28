@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-12-28T20:55:30Z
+updated_at: 2026-12-28T21:14:16Z
 parent: qou-r9ih
 ---
 
@@ -163,3 +163,5 @@ Step B: 1/(p)_s = (q)_{N-1-s}/N turns phi into sum_{j<J0 N} (q)_j -> 1, so D - p
 2026-12-28: DONE in Lean. `QOU.Mass.FiveTwoVolume.volume_conjecture_fiveTwo_diagram` (branch claude/volume-conjecture-five-two-2026-12-28, backup): |J_N(5_2; e^{2 pi i/N})| ~ C N^{3/2} e^{N Vol/2pi} with C > 0 and the volume limit, standard axioms only, OhtsukiAsymptotic not used. Route: N^2 q J_N = S (T - phi) + E, S a single sum, T the trefoil invariant, |E| <= 2 N^5 <4_1>_N. Paper block thm:volume-conjecture-five-two written. Next: ratchets, preflight, one card (with the connected sums), PR after the Lean 4.35 port.
 
 Branch claude/volume-conjecture-connected-sums-five-two at c3a65adeb8: all repository checks pass (16 ratchets, paper preflight, KG). Waits for the owner's card and then for the Lean port.
+
+PR 21415 (issue 21413) is open and approved by the owner's card of 2026-12-28 20:59Z; it waits for the Lean port, then a new compile.

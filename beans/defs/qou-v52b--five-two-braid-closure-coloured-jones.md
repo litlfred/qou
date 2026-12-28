@@ -4,7 +4,7 @@ title: 'Coloured Jones polynomials of the braid closure of 5_2, so that 5_2 is a
 status: in-progress
 type: task
 created_at: 2026-12-28T20:57:56Z
-updated_at: 2026-12-28T20:57:56Z
+updated_at: 2026-12-28T21:14:16Z
 parent: qou-rtxm
 ---
 
@@ -15,3 +15,5 @@ What exists: `colouredJones_of_cj` (state sum of a word to `colouredJones`), the
 Plan (not checked in Lean). The state sum of the word is tr((K x K) hookE(R^-1) R^3). By the loop lemma and the flype of the clasp it is enough to know the slide identity `R * rotL (R * Z) = c * rotL (R^-1 * rotL Z)` for the operators Z = R^k; the case Z = R is the known flype. It follows from the Yang-Baxter equation, the crossing symmetry `rotL R = R^-1` and the framing of a curl. A second route: a path of Reidemeister moves between the two codes, and `cj_eq`.
 
 Then add a constructor `fiveTwo` to `VolumeSum`. Session: https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-28: done in Lean on branch claude/five-two-closed-braid (666d3c2cd6, on top of PR 21415). rCheck_mul_rotL_pow (slide relation), normValue_word52, colouredJones_fiveTwo (every commutative ring, every unit), volume_conjecture_fiveTwoBraid, constructor fiveTwo of VolumeSum. New block thm:coloured-jones-five-two-braid. Waits for checks and the owner's card. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
