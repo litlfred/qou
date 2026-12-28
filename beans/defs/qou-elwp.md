@@ -18,4 +18,30 @@ Pages: appendix-surreals/stern-brocot-lawvere-cuts, brings-surface/crossing-chan
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (read 2026-12-28 at b5f208b010cb, two clauses open); owner card; merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at b5f208b010cb: the six pages (statement and proof) against the theorem that each page names. All six theorems compile
+here, and each uses only `propext`, `Classical.choice`, `Quot.sound`.
+
+Four pages are signed as they stand: `stern-brocot-lawvere-cuts`, `sequential-capture-variance-factor`,
+`tower-quantum-pressure`, `inductive-gb-reduction` (with its two adapted neighbours). Two need a change:
+
+1. `crossing-changes-on-two-strand-ladder`, item 6 and its proof. "Every nonempty link in R^3" is false for wild links. Lean
+   states it for `PolygonalLink`. Write "polygonal (tame) link".
+2. `universal-temperley-lieb-vacuum-ring`, four strands, independence.
+   a. Lean asks that the scalars act faithfully on the unit object (`a • 1 = 0` implies `a = 0`). The page does not say this,
+      nor where `d`, `nu`, `x`, `y` live. Add the hypothesis, or take the coefficients in `End(1)`, where it holds.
+   b. The page says that a combination which pairs to zero with both costates is zero in both coefficients. Lean assumes that
+      the combination itself is zero, so it proves less. The page's version is true; the Lean proof
+      (`states_independent_of_pairings`, standard axioms) is in the project file
+      `second-readings/states-independent-of-pairings.lean`. Use it in the page's theorem.
+
+Small, no signature waits on these:
+- `sequential-capture-variance-factor.lean`, header: "The polynomial divisibility itself is that probe's statement, not a Lean
+  statement here" is out of date, item 4 is proved in the same file. The remark that `z = q, -q^(-1)` are "exactly the
+  parameters" holds in an integral domain only.
+- `stern-brocot-lawvere-cuts`: "Items 1-6 ... use no division" does not fit item 5 (inverse of a power series with constant
+  term 1). "(at each step one of them is unchanged)" is not in the Lean theorem.
+- `tower-quantum-pressure`: `V` is called a finite set, but (e) and (f) are about the infinite Young lattice.
