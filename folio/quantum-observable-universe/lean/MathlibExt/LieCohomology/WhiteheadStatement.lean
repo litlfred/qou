@@ -37,16 +37,19 @@ theorem whitehead_lemmas :
     (∀ f : L [⋀^Fin 0]→ₗ[R] M, d R L M 0 f = 0 → (casimirOp R M e e').compAlternatingMap f = 0) ∧
     (Bijective (casimirOp R M e e') →
       (∀ n, Exact R L M n) ∧ ∀ f : L [⋀^Fin 0]→ₗ[R] M, d R L M 0 f = 0 → f = 0)) ∧
-    ∀ {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
+    ∀ {K L : Type*} [CommRing K] [CharZero K] [LieRing L] [LieAlgebra K L] [Module.Finite K L]
       [LieAlgebra.IsSemisimple K L] (M : Type*) [AddCommGroup M] [Module K M] [LieRingModule L M]
-      [LieModule K L M],
-    (FiniteDimensional K M → LieModule.IsIrreducible K L M → ¬ LieModule.IsTrivial L M →
+      [LieModule K L M], IsField K →
+    (Module.Finite K M → LieModule.IsIrreducible K L M → ¬ LieModule.IsTrivial L M →
       (∀ n, Exact K L M n) ∧ ∀ f : L [⋀^Fin 0]→ₗ[K] M, d K L M 0 f = 0 → f = 0) ∧
-    ((∀ m : M, ∃ N : LieSubmodule K L M, m ∈ N ∧ FiniteDimensional K N) →
+    ((∀ m : M, ∃ N : LieSubmodule K L M, m ∈ N ∧ Module.Finite K N) →
       Exact K L M 0 ∧ Exact K L M 1) ∧
-    (FiniteDimensional K M → ∀ N : LieSubmodule K L M, ∃ N' : LieSubmodule K L M, IsCompl N N') := by
-  refine ⟨?_, fun M => ⟨fun _ _ hM => ⟨exact_of_isIrreducible hM, eq_zero_of_isIrreducible hM⟩,
-    fun hM => ⟨whitehead_one hM, whitehead_two hM⟩, fun _ N => exists_isCompl_of_isSemisimple N⟩⟩
+    (Module.Finite K M → ∀ N : LieSubmodule K L M, ∃ N' : LieSubmodule K L M, IsCompl N N') := by
+  refine ⟨?_, fun {K L} _ _ _ _ _ _ M _ _ _ _ hK => ?_⟩
+  swap
+  · letI := hK.toField
+    exact ⟨fun _ _ hM => ⟨exact_of_isIrreducible hM, eq_zero_of_isIrreducible hM⟩,
+      fun hM => ⟨whitehead_one hM, whitehead_two hM⟩, fun _ N => exists_isCompl_of_isSemisimple N⟩
   intro R L M _ _ _ _ _ _ _ κ _ e e' h
   have h0 : ∀ f : L [⋀^Fin 0]→ₗ[R] M,
       homotopy e e' (d R L M 0 f) = (casimirOp R M e e').compAlternatingMap f := homotopy_d_zero e e'
