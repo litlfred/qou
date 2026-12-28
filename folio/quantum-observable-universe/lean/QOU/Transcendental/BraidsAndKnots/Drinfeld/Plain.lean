@@ -2,6 +2,9 @@ import QOU.BraidsAndKnots.AssociatorLaws.Twist
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.TranscendentalScale
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Linear
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The plain tensor structure on the category under `D_ℏ`
 
@@ -141,7 +144,7 @@ def cas (X : Plain) (S T : Finset (Leaves X)) (h : Disjoint S T) : X ⟶ X :=
 
 /-- **The infinitesimal braiding of `Plain`**: the `sl₂` block Casimir `t_{X,Y}`. -/
 def infBraiding : InfBraiding Plain where
-  t X Y := cas (X ⊗ Y) (bL X Y) (bR X Y) (disj_bLR X Y)
+  t X Y := End.of (cas (X ⊗ Y) (bL X Y) (bR X Y) (disj_bLR X Y))
   natural f g := hom_ext (intertwine_tsl (kron f.1 g.1)
     (fun a ha => by
       rw [blk_bL, blk_bL, kron_mul, kron_mul, f.2 a ha]
@@ -157,8 +160,8 @@ def infBraiding : InfBraiding Plain where
     rw [tsl_comm (disj_bLR Y X)]
     exact reidx_tsl_of_mem _ (by rintro (k | k) <;> legs k) (by rintro (k | k) <;> legs k)))).symm
   tensor_left X Y Z := by
-    have h13 : cas _ _ _ (disj_blkXZ X Y Z) = conj (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z)
-        (Y ◁ (cas (X ⊗ Z) (bL X Z) (bR X Z) (disj_bLR X Z))) :=
+    have h13 : End.of (cas ((X ⊗ Y) ⊗ Z) _ _ (disj_blkXZ X Y Z)) = conj (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z)
+        (End.of (Y ◁ (cas (X ⊗ Z) (bL X Z) (bR X Z) (disj_bLR X Z)))) :=
       (conj_eq_iff _ _ _).2 (hom_ext (by
         change (reidx (assocLegs Y X Z) * kron (reidx (swapLegs X Y)) (1 : EndL (Leaves Z))) *
             tsl (blkX X Y Z) (blkZ X Y Z) = kron (1 : EndL (Leaves Y)) (tsl (bL X Z) (bR X Z)) *
@@ -166,15 +169,15 @@ def infBraiding : InfBraiding Plain where
         rw [kron_reidx_one, reidx_mul, one_kron_tsl]
         exact reidx_tsl_of_mem _ (by rintro ((k | k) | k) <;> legs k)
           (by rintro ((k | k) | k) <;> legs k)))
-    have h23 : cas _ _ _ (disj_blkYZ X Y Z) = conj (α_ X Y Z)
-        (X ◁ (cas (Y ⊗ Z) (bL Y Z) (bR Y Z) (disj_bLR Y Z))) :=
+    have h23 : End.of (cas ((X ⊗ Y) ⊗ Z) _ _ (disj_blkYZ X Y Z)) = conj (α_ X Y Z)
+        (End.of (X ◁ (cas (Y ⊗ Z) (bL Y Z) (bR Y Z) (disj_bLR Y Z)))) :=
       (conj_eq_iff _ _ _).2 (hom_ext (by
         change reidx (assocLegs X Y Z) * tsl (blkY X Y Z) (blkZ X Y Z) =
           kron (1 : EndL (Leaves X)) (tsl (bL Y Z) (bR Y Z)) * reidx (assocLegs X Y Z)
         rw [one_kron_tsl]
         exact reidx_tsl_of_mem _ (by rintro ((k | k) | k) <;> legs k)
           (by rintro ((k | k) | k) <;> legs k)))
-    refine Eq.trans (hom_ext ?_) (congrArg₂ (· + ·) h13 h23)
+    refine Eq.trans (End.ext (hom_ext ?_)) (congrArg₂ (· + ·) h13 h23)
     change tsl (bL (tensor X Y) Z) (bR (tensor X Y) Z) =
       tsl (blkX X Y Z) (blkZ X Y Z) + tsl (blkY X Y Z) (blkZ X Y Z)
     rw [← tsl_union_left (disj_blkXY X Y Z)]
@@ -183,23 +186,23 @@ def infBraiding : InfBraiding Plain where
 
 /-- **The infinitesimal twist of `Plain`**: the Casimir `Ω_X` of the diagonal action. -/
 def infTwist : InfTwist infBraiding where
-  c X := (⟨tsl (univ : Finset (Leaves X)) univ, fun a ha => by
+  c X := End.of (⟨tsl (univ : Finset (Leaves X)) univ, fun a ha => by
     rw [ρ_eq_diag]; exact (tsl_univ_comm_diag a ha).symm.eq⟩ : X ⟶ X)
   natural f := hom_ext (intertwine_tsl f.1
     (fun a ha => by rw [blk_univ, blk_univ, ← ρ_eq_diag, ← ρ_eq_diag, f.2 a ha])
     (fun a ha => by rw [blk_univ, blk_univ, ← ρ_eq_diag, ← ρ_eq_diag, f.2 a ha]))
-  tensor X Y := hom_ext (by
+  tensor X Y := End.ext (hom_ext (by
     have h : (univ : Finset (Leaves (tensor X Y))) = bL X Y ∪ bR X Y := by
       ext k; rcases k with k | k <;> simp [bL, bR]
     change tsl (univ : Finset (Leaves (tensor X Y))) univ =
       kron (tsl univ univ) (1 : EndL (Leaves Y)) + kron (1 : EndL (Leaves X)) (tsl univ univ) +
         (tsl (bL X Y) (bR X Y) + tsl (bL X Y) (bR X Y))
     rw [h, tsl_union_self (disj_bLR X Y), kron_tsl_one, one_kron_tsl]
-    rfl)
+    rfl))
 
 /-- The underlying matrix, as a map of algebras. -/
 def val (X : Plain) : End X →ₐ[ℂ] EndL (Leaves X) where
-  toFun f := f.1
+  toFun f := f.asHom.1
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
@@ -210,7 +213,7 @@ open Polynomial in
 /-- The equivariant endomorphisms defined over `ℚ`. -/
 def rationalFamily : AlgebraicFamily ℚ infBraiding where
   S X :=
-    { carrier := {f | ∃ M, f.1 = (Algebra.ofId ℚ ℂ).mapMatrix M}
+    { carrier := {f | ∃ M, f.asHom.1 = (Algebra.ofId ℚ ℂ).mapMatrix M}
       add_mem' := by
         rintro f g ⟨M, hM⟩ ⟨N, hN⟩
         exact ⟨M + N, (congrArg₂ (· + ·) hM hN).trans (map_add _ M N).symm⟩
@@ -221,7 +224,7 @@ def rationalFamily : AlgebraicFamily ℚ infBraiding where
   algebraic := by
     rintro X f ⟨M, hM⟩
     obtain ⟨p, hp, h⟩ := Algebra.IsAlgebraic.isAlgebraic (R := ℚ) M
-    refine ⟨p, hp, (Subtype.val_injective : Function.Injective (val X)) ?_⟩
+    refine ⟨p, hp, End.ext (Subtype.val_injective ?_)⟩
     change val X (aeval f _) = val X 0
     rw [← aeval_algHom_apply, map_zero, aeval_map_algebraMap]
     rw [show val X f = (Algebra.ofId ℚ ℂ).mapMatrix M from hM, aeval_algHom_apply, h, map_zero]
@@ -237,21 +240,21 @@ def rationalFamily : AlgebraicFamily ℚ infBraiding where
   right_mem := by
     rintro X Z f ⟨M, hM⟩
     refine ⟨kron M 1, ?_⟩
-    change kron f.1 (1 : EndL (Leaves Z)) = _
+    change kron f.asHom.1 (1 : EndL (Leaves Z)) = _
     rw [hM, ← map_one (Algebra.ofId ℚ ℂ).mapMatrix]
     ext y x
     exact (map_mul (Algebra.ofId ℚ ℂ) _ _).symm
   left_mem := by
     rintro W X f ⟨M, hM⟩
     refine ⟨kron 1 M, ?_⟩
-    change kron (1 : EndL (Leaves W)) f.1 = _
+    change kron (1 : EndL (Leaves W)) f.asHom.1 = _
     rw [hM, ← map_one (Algebra.ofId ℚ ℂ).mapMatrix]
     ext y x
     exact (map_mul (Algebra.ofId ℚ ℂ) _ _).symm
   assoc_mem := by
     rintro X Y Z f ⟨M, hM⟩
     refine ⟨M.submatrix (· ∘ (assocLegs X Y Z).symm) (· ∘ (assocLegs X Y Z).symm), ?_⟩
-    change (reidx (assocLegs X Y Z).symm * f.1) * reidx (assocLegs X Y Z) = _
+    change (reidx (assocLegs X Y Z).symm * f.asHom.1) * reidx (assocLegs X Y Z) = _
     rw [hM]; ext y x
     rw [mul_reidx_apply, reidx_mul_apply]; rfl
 
