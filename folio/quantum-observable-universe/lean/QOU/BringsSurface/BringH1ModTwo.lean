@@ -498,7 +498,7 @@ theorem bring_h1_mod_two_every_item {R : Type*} [CommRing R] (h2 : (2 : R) = 0) 
       (if c = k.castSucc then 1 else if c = Fin.last 4 then -1 else 0)) * h1Equiv2 h2 x (a, k) = _
     have e : ∀ c : Fin 5, (∑ b : Fin 5, (if b = j.castSucc then (1 : R) else 0) * (if σ c = b then 1 else 0)) =
         if c = σ⁻¹ j.castSucc then 1 else 0 := fun c => by
-      simp [Equiv.Perm.eq_inv_iff_eq]
+      simp [Equiv.Perm.eq_inv_iff_eq, Equiv.Perm.inv_def, Equiv.eq_symm_apply]
     simp only [e]
     simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     generalize σ⁻¹ j.castSucc = c

@@ -64,8 +64,8 @@ theorem eq_range_of_two_mul_sum_eq :
     ∀ S : Finset ℕ, 2 * ∑ i ∈ S, i = S.card * (S.card - 1) → S = range S.card := by
   intro S
   induction S using Finset.induction_on_max with
-  | h0 => simp
-  | step a S hlt ih =>
+  | empty => simp
+  | insert a S hlt ih =>
     intro h
     have ha : a ∉ S := fun h => lt_irrefl a (hlt a h)
     rw [card_insert_of_notMem ha, sum_insert ha, Nat.add_sub_cancel] at h
