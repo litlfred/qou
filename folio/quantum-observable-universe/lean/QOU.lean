@@ -1992,6 +1992,10 @@ import MathlibExt.ThreeSymmetricJet
 import BraidKnotOctonion.ButruilleHomogeneousNearlyKahler
 import BraidKnotOctonion.ButruilleActionCharts
 import BraidKnotOctonion.CemeteryGroupModules
+import QOU.Transcendental.DehnSurgery.FramedLink
+import QOU.Transcendental.DehnSurgery.Regluing
+import QOU.Transcendental.DehnSurgery.Twist
+import QOU.Transcendental.DehnSurgery.TwistModel
 import QOU.Transcendental.MathlibExt.KillingRigidity.EqZeroOfNormFderivLe
 import QOU.Transcendental.MathlibExt.KillingRigidity.ExistsLowerBound
 import QOU.Transcendental.MathlibExt.KillingRigidity.NormLeOfSymm

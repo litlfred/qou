@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "e-lei-li2013",
+  "type": "article",
+  "title": "A proof of Lickorish and Wallace's theorem",
+  "author": [
+    {
+      "family": "E",
+      "given": "Qiang"
+    },
+    {
+      "family": "Lei",
+      "given": "Fengchun"
+    },
+    {
+      "family": "Li",
+      "given": "Fengling"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1306.1376",
+  "note": "verified 2026-12-28 on the arXiv record (title, authors, date); the source was read."
+}
