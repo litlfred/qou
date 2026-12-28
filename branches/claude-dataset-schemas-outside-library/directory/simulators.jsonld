@@ -1,0 +1,30 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/directory/simulators.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/dataset-schemas-outside-library",
+    "sha": "926e0e0b51d1b784b27e092ff45034c41e44e0af",
+    "pr": "claude/dataset-schemas-outside-library",
+    "run": "52192143926"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/directory/simulators",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "simulators",
+      "path": "simulators/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/simulations"
+      ],
+      "description": "The interactive simulations: one HTML page per simulator, each the page of a `sim:` content block, with its runtime, engines and provenance helpers under lib/ and the generated registry index.json (bun scripts/simulators-index.ts). The site lists them on the Simulations page, en/simulations/, beside the built double-slit simulations. The kind is `typologies/simulations.json`.",
+      "readmePath": "simulators/README.md",
+      "fileCount": 53,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/simulators"
+    }
+  ]
+}

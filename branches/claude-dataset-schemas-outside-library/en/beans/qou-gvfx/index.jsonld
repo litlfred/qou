@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gvfx",
+  "dcterms:title": "Correct two claims: Garside closure has volume 0 (Hopf link); braid action on V^n proved faithful only for n = 3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T00:18:00Z",
+  "dcterms:modified": "2026-12-28T00:18:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gvfx--correct-garside-volume-and-faithful-braid-action.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue #21092. Owner card posted 2026-12-28.\n\n## Done when\n- [ ] The five pages agree with cor:descartes-braid-structure and with the closure of Delta_3 being the Hopf link.\n- [ ] Second reading; owner card; merged."
+}
