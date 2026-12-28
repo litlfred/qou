@@ -33,7 +33,7 @@ export default theorem({
         "Proved in Lean with no sorry and no axiom beyond the standard three (bean qou-3jgd, issue #21098). " +
         "Module: lean/QOU/Transcendental/QCalculus/FigureEightResurgence.lean and its folder. " +
         "The statement is about any analytic extension of the state integral; FigureEightResurgence.exists_isState proves that there is exactly one. " +
-        "The general theorems used are Complex.CauchyHeine.exists_borel_singularity, Complex.HalfStrip.eq_broken and " +
+        "The general theorems used are Complex.CauchyHeine.exists_further_singularities, Complex.HalfStrip.eq_broken and " +
         "Complex.CuspGrowth.norm_le_of_axes in lean/QOU/Transcendental/MathlibExt. " +
         "In Lean the volume enters as 2 Cl_2(pi/3); that this is the hyperbolic volume is the cited block thm:figure-eight-complement.",
     },
