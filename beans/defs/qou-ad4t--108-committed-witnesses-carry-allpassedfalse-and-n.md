@@ -590,3 +590,5 @@ Slice 1 takes the 14 reds outside the claimed folders: computations/{alpha_em, h
 2. meson binding_cut_entropy: W2 reads cost_t_lambda from computations/deuteron-real-sdp.witness.json, which now has t_(5,1) = -0.0539 (and float64 values). The docstring premise "all four support characters positive (addendum 17)" no longer holds, so W2 is not a probability vector and its S_vN = -0.0187 means nothing. Both reds (A1 and A4) come from that.
 3. phase2 m_e Hecke approach C: path_a ratio 0.9855 against 1835.15. The "~470 ppb" finding rested on placeholder M_p, M_e values that have since changed.
 4. dn2m stage20 mw24/mw98: inputs come from /tmp/s19 (QOU_DN2M_S8_DIR) and cannot be reproduced.
+
+- 2026-12-28: item 1 (alpha_em) is fixed in b2fe5a02f2 under convention D, approved by the swarm manager; q15 = 2 - sqrt3, still a structured null. Items 2, 3 and 4 stay red for their authors, for the reasons above.
