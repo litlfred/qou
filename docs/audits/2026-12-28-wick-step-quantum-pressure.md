@@ -214,3 +214,22 @@ exactly when they commute (`fan_leftover_eq_one_iff`), for instance when the bas
 gauged to 1, and an S₃ example shows it need not be (`fan_leftover_ne_one`). Every trace is
 blind to it. This is the 2-dimensional (surface) statement; Yekutieli's 3-dimensional version
 with a crossed module was not formalised here.
+
+## 10. Yekutieli's 3-dimensional Stokes theorem on one tetrahedron (discrete)
+
+Owner, 2026-12-28: "do Yekutieli". Source held: `library/arxiv-1007.1250v4`, Thm 0.6.1 (full form
+Thm 8.6.6). Lean: `QOU/LiftingDescent/YekutieliTetrahedronStokes.lean`, on the corpus crossed
+module of `CrossedModuleSurfaceHolonomy.lean`. No `sorry`.
+
+| theorem | content |
+|---|---|
+| `balloon_inert` | for a fake-flat lattice 2-connection on a tetrahedron, the ordered product of the four outward faces (based at 0, face 123 whiskered by Ψ(g₀₁)) has feedback 1: discrete generalized Bianchi identity, Thm 0.6.1(1) |
+| `balloon_central` | that product is central in H |
+| `shared_face_cancels` | two balloons glued along a face: the face cancels, up to the Peiffer twist by its boundary (3D form of the ribbon flip) |
+| `balloon_ne_one_example` | the balloon value need not be 1 |
+
+So the flip in 3D cancels shared faces but does not make the 3-curvature vanish; γ = 0 is a
+condition on the 2-connection. Not formalised: the smooth integral, the subdivision limit, and
+additivity of the balloon value under subdividing a tetrahedron (Yekutieli §8), which is what
+gives part (2) content beyond one cell. That additivity is also the natural place for the 2–3
+Pachner move of §8.3.

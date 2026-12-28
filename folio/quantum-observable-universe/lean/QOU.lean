@@ -4141,6 +4141,7 @@ import QOU.Lichnerowicz.ReebClifford
 import QOU.LiftingDescent.AcyclicClasses
 import QOU.LiftingDescent.BBStratification
 import QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
+import QOU.LiftingDescent.YekutieliTetrahedronStokes
 import QOU.LiftingDescent.DeformationClasses
 import QOU.LiftingDescent.DescendedLevelZeroTelescope
 import QOU.LiftingDescent.DescentByNaturality
