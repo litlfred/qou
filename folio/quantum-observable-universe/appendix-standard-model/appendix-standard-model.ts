@@ -159,6 +159,8 @@ export default chapter({
         "ckm-bridge-one-no-go",
         "ckm-three-plus-one-lines",
         "ckm-coupling-line-stabiliser",
+        "ckm-coupling-line-positivity-bit",
+        "ckm-coupling-line-positivity-bit-proof",
         "complex-skew-cayley-full-ckm-jarlskog-comparison",
       ],
     }),
