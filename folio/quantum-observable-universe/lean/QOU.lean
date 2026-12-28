@@ -14439,6 +14439,9 @@ import QOU.Transcendental.MathlibExt.PowerStateIntegral.ResSerParam
 import QOU.Transcendental.MathlibExt.PowerStateIntegral.ResSerStep
 import QOU.Transcendental.MathlibExt.PowerStateIntegral.ResSerSubOne
 import QOU.Transcendental.MathlibExt.PowerStateIntegral.SeriesDefs
+import QOU.Transcendental.MathlibExt.PowerStateIntegral.PowerLocatedCut
+import QOU.Transcendental.MathlibExt.PowerStateIntegral.SeriesLocatedCut
+import QOU.Transcendental.MathlibExt.PowerStateIntegral.LambertLocatedCut
 import QOU.Transcendental.MathlibExt.SuperpolynomialOfLogRate
 import QOU.Transcendental.Observations.BianeConcentration.InFSquared
 import QOU.Transcendental.Observations.BianeConcentration

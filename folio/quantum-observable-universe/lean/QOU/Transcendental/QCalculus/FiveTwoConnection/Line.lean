@@ -32,7 +32,7 @@ theorem fiveTwo_connection_line {b : ℂ} (hb : 0 < b.re) (hi : 0 < b.im) {h h' 
   have iv : (I / b)⁻¹.re = b.im := by rw [inv_div, div_re]; simp
   have Q' : (I / b + (I / b)⁻¹).re = (I / b).re + b.im := by rw [add_re, iv]
   have Q : (b + b⁻¹).re = b.re + b⁻¹.re := add_re _ _
-  obtain ⟨J, J', -, hJ, H⟩ := fiveTwo_connection
+  obtain ⟨J, J', -, hJ, H, -⟩ := fiveTwo_connection
   obtain ⟨s, H1, E, -, -⟩ := H b hb hi
   have R := fun ζ => (hJ b ζ h hb hi h0 (by linarith) h1).1
   refine ⟨s, H1, ?_⟩

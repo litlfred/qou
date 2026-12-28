@@ -45,6 +45,8 @@ export default chapter({
         "figure-eight-borel-singularity-proof",
         "figure-eight-borel-all-singularities",
         "figure-eight-borel-all-singularities-proof",
+        "fivetwo-stokes-connection",
+        "fivetwo-stokes-connection-proof",
         "ggm-figure-eight-wronskian-all-indices",
         "ggm-figure-eight-wronskian-all-indices-proof",
         "garoufalidis-wheeler-modularity-on-generators",
