@@ -26,9 +26,9 @@
       {
         "field_hash": {
           "md": "931de839864c",
-          "ts": "1c51626a232b",
-          "lean": "1de76fcdc7eb",
-          "lean_statement": "01fb488e89f0"
+          "ts": "0293de76edca",
+          "lean": "93b891047d9c",
+          "lean_statement": "93c7ab9d1b07"
         },
         "result": "pass",
         "reviewer": {
@@ -36,8 +36,8 @@
           "id": "agent:claude-opus-5-6",
           "version": "v1"
         },
-        "reviewed_tree": "2fb436367170827557ad063fa5e411c4030107a1",
-        "evidence": "The Lean theorem named by lean.ref (bean qou-swcp) states every item of the page, conjunct by conjunct; compiled with the standard axioms. The narrative proof establishes the same items."
+        "reviewed_tree": "152198cac7b704eb58d6de4cc2cee76c41360018",
+        "evidence": "Read each statement and proof against its Lean theorem: sdp_weak_duality (three parts and optimality, the same completion of squares), torus_knot_inflections (derivatives, cross product, velocity, zero set, number), inertia_central (four parts), tl_relations (three relations)."
       }
     ]
   }

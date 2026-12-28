@@ -68,4 +68,54 @@ theorem mode_zero_elim (hret : ∀ x, E (ι x) = x)
     map_sub, h1, h2, hret]
   noncomm_ring
 
+/-- **The vertex operator and Kron reduction.** `E` is a conditional expectation onto the algebra
+of the level below.
+1. If `u` couples through the level below, the zero mode of the reduced entry is left multiplication
+   by the reduced entry of the traced network, with pivot `E p`.
+2. For a pivot `α = a + b s`, `s² = h s + 1`, with inverse `p = Δ⁻¹ ((a + b h) - b s)`, one has
+   `E α · E p = 1 + Δ⁻¹ b² (1 + h z - z²)`. If the scalars embed in the algebra below, this is `1`
+   exactly when `b² (1 + h z - z²) = 0`.
+3. With `h = q - q⁻¹`, `1 + h z - z² = (z + q⁻¹)(q - z)`. If `z (q² + 1) = q³`, then
+   `(q² + 1)² (1 + h z - z²) = q⁴ + q² + 1`, and the defect vanishes only if
+   `b² (q⁴ + q² + 1) = 0`. -/
+theorem vertex_operator_kron_tower (E' : A →ₗ[k] B) (hret : ∀ x, E' (ι x) = x)
+    (hbim : ∀ (x y : B) (c : A), E' (ι x * c * ι y) = x * E' c * y) :
+    (∀ (L : V → V → A) (u : V) (p : A) (c d : V) (x₀ y₀ : B), L c u = ι x₀ → L u d = ι y₀ →
+      ∀ x, mode ι E'.toAddMonoidHom s (MathlibExt.Electrical.elim L u p c d) 0 x
+        = (E' (L c d) - x₀ * E' p * y₀) * x) ∧
+    (∀ (h z a b Δi : k), s * s = h • s + 1 → E' s = z • 1 →
+      (a * (a + b * h) - b ^ 2) * Δi = 1 →
+      let α : A := a • 1 + b • s
+      let p : A := Δi • ((a + b * h) • 1 - b • s)
+      α * p = 1 ∧ p * α = 1 ∧
+      E' α * E' p = (1 + Δi * b ^ 2 * (1 + h * z - z ^ 2)) • 1 ∧
+      (Function.Injective (algebraMap k B) →
+        (E' α * E' p = 1 ↔ b ^ 2 * (1 + h * z - z ^ 2) = 0))) ∧
+    ∀ q qi z b : k, q * qi = 1 → 1 + (q - qi) * z - z ^ 2 = (z + qi) * (q - z) ∧
+      (z * (q ^ 2 + 1) = q ^ 3 →
+        (q ^ 2 + 1) ^ 2 * (1 + (q - qi) * z - z ^ 2) = q ^ 4 + q ^ 2 + 1 ∧
+        (b ^ 2 * (1 + (q - qi) * z - z ^ 2) = 0 → b ^ 2 * (q ^ 4 + q ^ 2 + 1) = 0)) := by
+  refine ⟨fun L u p c d x₀ y₀ hx hy x => ?_, fun h z a b Δi hs hEs hΔ => ?_, fun q qi z b hq =>
+    ⟨MathlibExt.Electrical.defect_factor_eq q qi z hq, fun hz =>
+      ⟨MathlibExt.Electrical.markov_defect_factor q qi z hq hz, fun H => ?_⟩⟩⟩
+  · rw [mode_zero_elim ι E'.toAddMonoidHom s hret hbim L u p c d x₀ y₀ hx hy x]
+    simp only [MathlibExt.Electrical.elim, hx, hy, LinearMap.toAddMonoidHom_coe, hret]
+  · have hp : Δi • ((a + b * h) • (1 : A) - b • s)
+        = (Δi * (a + b * h)) • (1 : A) + (-(Δi * b)) • s := by module
+    have hinv := MathlibExt.Electrical.newStrand_pivot_mul_inv s h hs a b Δi hΔ
+    have hE1 : E' 1 = 1 := by rw [← map_one ι, hret]
+    have hdef := MathlibExt.Electrical.peeled_pivot_defect a b h z Δi hΔ
+    have hEE : E' (a • (1 : A) + b • s) * E' (Δi • ((a + b * h) • (1 : A) - b • s))
+        = (1 + Δi * b ^ 2 * (1 + h * z - z ^ 2)) • 1 := by
+      rw [← hdef]
+      simp only [map_add, map_sub, map_smul, hE1, hEs]
+      rw [show a • (1 : B) + b • z • (1 : B) = (a + b * z) • 1 by module,
+        show Δi • ((a + b * h) • (1 : B) - b • z • (1 : B))
+          = (Δi * (a + b * h - b * z)) • 1 by module, smul_mul_smul_comm, one_mul]
+    refine ⟨by rw [hp]; exact hinv.1, by rw [hp]; exact hinv.2, hEE, fun hinj => ?_⟩
+    rw [hEE, ← Algebra.algebraMap_eq_smul_one, ← map_one (algebraMap k B), hinj.eq_iff, ← hdef]
+    exact MathlibExt.Electrical.peeled_pivot_inv_iff a b h z Δi hΔ
+  · rw [← MathlibExt.Electrical.markov_defect_factor q qi z hq hz]
+    linear_combination (q ^ 2 + 1) ^ 2 * H
+
 end QOU.QuantumObservableUniverses.VertexOperatorTowerGraph

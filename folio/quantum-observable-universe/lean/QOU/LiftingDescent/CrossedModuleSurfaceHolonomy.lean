@@ -112,16 +112,4 @@ theorem inertia_central :
   ⟨ker_le_center C, fun _ _ => exists_center_mul_of_feedback_eq C, twist_boundary_eq_conj C,
     fun f hf _ _ => classFn_factors_through_feedback C f hf⟩
 
-/-- **`prop:crossed-module-inertia-central`**, all items: the kernel of the feedback is central; two
-elements with the same feedback differ by a central factor; the twisting by `Φ h` is conjugation by
-`h`; and a function that is unchanged by central factors depends only on the feedback. -/
-theorem crossed_module_inertia_central :
-    C.Φ.ker ≤ Subgroup.center H ∧
-    (∀ h h' : H, C.Φ h = C.Φ h' → ∃ z ∈ Subgroup.center H, h' = z * h) ∧
-    (∀ h h' : H, C.Ψ (C.Φ h) h' = h * h' * h⁻¹) ∧
-    ∀ {R : Type*} (f : H → R), (∀ z ∈ Subgroup.center H, ∀ h, f (z * h) = f h) →
-      ∀ h h' : H, C.Φ h = C.Φ h' → f h = f h' :=
-  ⟨ker_le_center C, fun _ _ => exists_center_mul_of_feedback_eq C, twist_boundary_eq_conj C,
-    fun f hf _ _ => classFn_factors_through_feedback C f hf⟩
-
 end QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
