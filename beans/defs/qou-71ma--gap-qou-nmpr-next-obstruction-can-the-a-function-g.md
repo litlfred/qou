@@ -1,14 +1,14 @@
 ---
 # qou-71ma
 title: 'GAP (qou-nmpr next obstruction): can the a-function = GS jet-order valuation be promoted from grade-VALUE to single-degree SELECTION (graded Springer/coinvariant structure forced by drivers)?'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - close-candidate
     - reorg-2026-10-04
 created_at: 2026-08-02T09:42:56Z
-updated_at: 2026-12-28T06:52:59Z
+updated_at: 2026-12-28T13:15:29Z
 parent: 08a2
 ---
 
@@ -34,3 +34,8 @@ Open residue (not a bean yet): coinvariant vs concentrated Euler characteristic 
 
 ## 2026-12-28 06:53Z
 The answer is no. It is already proved on main in DeltaLambdaJetOrderDegreeSelection.lean, and qou-18r3 is an alias. The owner chose 'Correct wording, add remark, close'. litlfred/qou#21241 corrects the Δ_λ proposition and adds rem:a-function-degree-blindness. Close this bean when that PR merges. The leftover question is split off into its own bean.
+
+
+
+## 2026-12-28 13:15Z: litlfred/qou#21241 merged
+Closed.

@@ -3,8 +3,9 @@
 title: Compare the coinvariant and the concentrated Euler characteristics of Δ_λ for every n
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-28T06:52:59Z
-updated_at: 2026-12-28T06:52:59Z
+updated_at: 2026-12-28T13:15:30Z
 parent: 08a2
 ---
 
@@ -12,3 +13,12 @@ Split from qou-71ma (PR 21241). The a-function cannot select a degree. What rema
 
 ## 2026-12-28 06:53Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).
+
+
+
+# qou-8tjd: is the coinvariant Euler characteristic of V_λ ever ±dim V_λ?
+
+Answer (2026-12-28): for every n and every λ with dim V_λ > 1, f_λ(-1) ≠ ±dim V_λ, except λ = (2,2) where f_λ(-1) = 2 = dim. Proved in Lean, `QOU/BraidsAndKnots/FakeDegreeParity.lean`, PR https://github.com/litlfred/qou/pull/21288 (issue #21287). Owner card tap 12:56:11Z "Open it, update remark later". Close the bean when the PR merges.
+
+## 2026-12-28 13:15Z
+Answered in litlfred/qou#21288, now with the merge manager: the coinvariant Euler characteristic of V_λ is ±dim V_λ only for λ = (2,2), proved in Lean for every n. Close this bean when the PR merges.

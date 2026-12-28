@@ -1,13 +1,13 @@
 ---
 # qou-8ex3
 title: 'GAP-8: Habiro / cyclotomic-basis expansion of the q-heat kernel — expand exp(-mu_lambda s_*) in the (q;q)_n basis rather than Taylor (q-dilog-habiro-ring, z-habiro-ring). Fibre-level object per the AGENTS.md Im(q) fibre-vs-observable rule; Garoufalidis et al 3D index (library/topologicalinvariance3dindex/topological.invariance.3Dindex.pdf) is a topologically-invariant q-series candidate of exactly this type. (parent qou-xu6t)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-28T02:25:44Z
-updated_at: 2026-12-28T06:22:19Z
+updated_at: 2026-12-28T13:15:29Z
 parent: qou-avtq
 ---
 
@@ -59,3 +59,8 @@ Bean can CLOSE when the PR merges. The 3D index (library/) is a q=0 series, not 
 
 ## 2026-12-28 06:22Z
 The owner chose 'Open it, merge when checks pass'. litlfred/qou#21229 proves three things in Lean, sorry-free, over any nontrivial commutative ring: the unique expansion Σ c_n (q;q)_n with deg c_n ≤ n; q is a unit in the completion; and every power of μ_λ, so the heat kernel coefficient by coefficient in s^[k], expands uniquely. Close this bean when the PR merges.
+
+
+
+## 2026-12-28 13:15Z: litlfred/qou#21229 merged
+Closed.
