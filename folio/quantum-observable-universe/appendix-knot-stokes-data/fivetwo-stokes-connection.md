@@ -38,4 +38,4 @@ The bilinear expression of $J(b; 0)$ in $q$-series and $\tilde q$-series is due 
 
 **Non-claims**
 
-The theorem is about the integrals. It does not say that the integrals are the Borel sums of the perturbative series of $5_2$, and it does not find the singularities of their Borel transforms.
+The theorem is about the integrals. It does not say that the integrals are the Borel sums of the perturbative series of $5_2$, and it does not find the singularities of their Borel transforms. The singularities are in [the theorem on the Borel transforms of $5_2$](#thm:fivetwo-borel-singularities).
