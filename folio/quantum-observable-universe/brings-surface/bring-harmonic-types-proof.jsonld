@@ -14,8 +14,11 @@
   "kind": "proof",
   "title": "Proof of the classification of the harmonics of Bring's surface by S5 type",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types"
+    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types",
+    "papers/quantum-observable-universe/blocks/prop-bring-holomorphic-differentials",
+    "papers/quantum-observable-universe/blocks/prop-bring-quotient-genus"
   ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.BringHarmonicTypes.bring_harmonic_types_every_item",
   "text": "bring-harmonic-types-proof.md",
   "provenance": "authored"
 }
