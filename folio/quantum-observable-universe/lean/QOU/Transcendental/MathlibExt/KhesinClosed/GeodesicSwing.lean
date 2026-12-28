@@ -61,7 +61,7 @@ theorem swing_geodesic (hG : IsMetric G) {k : OpenPartialHomeomorph M R3} (hk : 
   have hstep : ∫⁻ s in Icc a b, (chartCBall k (r + 1)).indicator (fun x =>
       turnJ (k x - q) (deriv (fun t => k (c t)) s)) (c s) ≤
         ∫⁻ s in Icc a b, turnJ (k (c s) - q) (deriv (fun t => k (c t)) s) :=
-    lintegral_mono fun s => indicator_le_self' (fun _ _ => zero_le _) _
+    lintegral_mono fun s => indicator_le_self' (fun _ _ => zero_le) _
   refine hstep.trans ?_
   rcases (ENNReal.toReal_nonneg (a := curveLength G c)).eq_or_lt with hL | hL
   · have h2 := h.deriv_zero hG hk h0 h1 (fun t ht => (hin t ht).1) hL.symm
@@ -93,7 +93,7 @@ theorem swing_geodesic (hG : IsMetric G) {k : OpenPartialHomeomorph M R3} (hk : 
         refine setLIntegral_mono' measurableSet_Icc fun σ hσ => ?_
         rw [turnJ, mul_add]
         refine add_le_add ?_ ?_
-        · exact le_mul_of_one_le_left (zero_le _) (by
+        · exact le_mul_of_one_le_left zero_le (by
             rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hK)
         · exact mul_le_mul_left (ENNReal.ofReal_le_ofReal (hT.bu σ hσ)) _
     _ ≤ _ := by
