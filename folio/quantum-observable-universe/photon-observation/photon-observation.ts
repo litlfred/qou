@@ -66,6 +66,21 @@ export default chapter({
         "photon-recovered-from-channels",
         "photon-recovered-from-channels-proof",
         "photon-spiral-remark",
+      ],
+    }),
+
+    // Owner 2026-12-28 21:59Z: the pilot-wave view as a third view.
+    section({
+      title: "A wave and its conjugate",
+      label: "sec:photon-wave-pair",
+      blocks: [
+        "photon-wave-pair-intro",
+        "photon-wave-pair",
+        "photon-wave-triangle",
+        "photon-wave-triangle-proof",
+        "photon-triangles-joined",
+        "photon-triangles-joined-proof",
+        "photon-pilot-wave-remark",
         "photon-observation-choices",
       ],
     }),

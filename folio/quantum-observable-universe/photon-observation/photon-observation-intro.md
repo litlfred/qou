@@ -2,6 +2,6 @@ A particle is observed when a photon is opened from the vacuum, goes once around
 
 There are two arrangements and they answer different questions. In the first the photon has strands of its own and goes around the whole particle. In the second it is joined to the particle's own strands. The first can tell which kind of particle is present and nothing about its inside. The second can look inside, and the electron is worked out in full.
 
-The pairing can also be read from the other end. Sending a photon at a particle leaves the particle open, and receiving a photon leaves the photon open. The last section treats the receiver.
+The pairing can also be read from the other end. Sending a photon at a particle leaves the particle open, and receiving a photon leaves the photon open. The fourth section treats the receiver. The last section starts one step earlier, with a photon that has been emitted and not yet closed. It is a wave with its conjugate, and joining it to a second such pair gives either of the other two readings.
 
 No measured value and no fitted constant enters. The colour weights $\varphi_0, \varphi_1, \varphi_{01}$ of the photon stay free throughout.

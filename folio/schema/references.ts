@@ -5106,6 +5106,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "frenkel1957" },
   { id: "milnor1994" },
   { id: "demazure1974" },
+  // 2026-12-28: photon-observation, a wave and its conjugate.
+  { id: "cramer1986" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
