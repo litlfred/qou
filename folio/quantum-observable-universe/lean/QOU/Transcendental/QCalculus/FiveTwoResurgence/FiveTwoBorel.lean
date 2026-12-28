@@ -1,3 +1,4 @@
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdLead
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelPlus
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelMinus
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelThird
@@ -53,6 +54,8 @@ theorem fiveTwo_borel {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → �
       -- the leading coefficient at the complex saddle point
       ((1 + exp (Real.pi * I * z)) ^ 3 = (1 + exp (Real.pi * I * z)) - 1 ∧
         b₁ 0 ^ 2 * (3 - 2 * (1 + exp (Real.pi * I * z))) = 1 + exp (Real.pi * I * z) ∧ b₁ 0 ≠ 0) ∧
+      -- the leading coefficient at the real saddle point
+      (b₃ 0 = -I * (√(p / (2 * p + 3)) : ℝ) ∧ b₃ 0 ^ 2 * (3 + 2 * p) = -p ∧ b₃ 0 ≠ 0) ∧
       -- the integers: the third series does not occur in its own singular points
       ((∀ n, facM 0 n = facP 0 n ∧ (facR 0 n = 0 ∧ facR' 0 n = 0) ∧ (facR 1 n = -facP 1 n ∧ facR 2 n = -facP 1 n) ∧
         facR' 1 n = -facM 1 n ∧ facR' 2 n = -facM 1 n) ∧ facP 1 0 = -3) ∧
@@ -85,7 +88,8 @@ theorem fiveTwo_borel {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → �
   obtain rfl : b₂ = _ := funext c2
   obtain rfl : b₄ = _ := funext c4
   refine ⟨r, Φ₁, Φ₂, Φ₃, Φ₄, B₁, B₂, B₃, B₄, b₁, b₃, r0, ⟨⟨f1, f2⟩, f3, f4⟩, ⟨g1, g2⟩, ⟨g3, g4⟩, fun ζ hζ => ⟨d2 ζ hζ, d4 ζ hζ⟩,
-    lead_coeff h hG' r0 g1.asymptotic, ⟨fun n => ?_, ?_⟩, fun s₀ s0 s1 => ?_⟩
+    lead_coeff h hG' r0 g1.asymptotic, third_lead h hG hG' r0 g3.asymptotic,
+    ⟨fun n => ?_, ?_⟩, fun s₀ s0 s1 => ?_⟩
   · obtain ⟨j1, ⟨j2, j3⟩, ⟨j4, j5⟩, j6, j7⟩ := QCalculus.FiveTwoStokesQSeries.jump_relations ℤ
     refine ⟨?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;>
       simp only [facM, facP, facR, facR', Matrix.cons_val, j1, j2, j3, j4, j5, j6, j7, map_neg, map_zero]

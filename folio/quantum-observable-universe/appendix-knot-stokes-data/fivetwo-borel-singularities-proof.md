@@ -78,7 +78,7 @@ The Cauchy integral of the triple $L, U, D$ over the boundaries of the three sec
 
 Insert Step 2. A term $x\, \tilde q^{\,n} L_j$ in the difference on the positive imaginary axis gives $\pm x\, \Phi_j$, shifted by $2\pi i n$ and by the difference of the two exponents. The four exponents are $e_0$, $\bar e_0$, $is$ and $-is$, so for $B_1$ the shifts are $0$, $w$ and $a$. The term is a function of $\zeta$ if the boundary value of $L_j$ is taken at $\tau$, and of $-\zeta$ if it is taken at $-\tau$. This explains the arguments $\zeta - 2\pi i n$ and $w + 2\pi i n - \zeta$. The difference on the positive real axis gives $\pm 4\, \Phi(a - \zeta)$. The remainder after $M$ terms gives a function that is holomorphic for $\operatorname{Im}\zeta < 2\pi M$, and the negative imaginary axis gives one that is holomorphic for $\operatorname{Im}\zeta > -\delta$. This is part 4. The coefficients of the conjugate functions are conjugate, since a function has only one asymptotic series. This completes part 1.
 
-**Step 6: the leading coefficient**
+**Step 6: the leading coefficient at the complex saddle point**
 
 By part 1, $c_{1,0} = \lim_{t \to 0} F_1(t)$. Take the integral over the line through the critical point $z$, and let $y$ be the parameter on it, so that $u = z + 2iby$. After division by its value at $y = 0$ the integrand tends to $e^{-2 S''(z) y^2}$. Indeed the square of the quotient is $\exp\bigl(2(S(u) - S(z))/b^2 + O(b^2)\bigr)$, and $S(u) - S(z) = -2 S''(z)\, b^2 y^2 + o(b^2)$ because $S'(z) = 0$. The sign of the root is $+1$ at $y = 0$ and does not change along the line, by continuity. The bound of Step 4 is an integrable majorant, so the integrals converge to
 $$
@@ -90,5 +90,34 @@ Now $S'(z) = 0$ says $3 \log \xi = \pi i z$ for $\xi = 1 + e^{\pi i z}$. Hence $
 $$
   S''(z) = -\frac{3\pi}{4} \tan\frac{\pi z}{2} + \frac{\pi i}{4} = \frac{\pi i}{2} \cdot \frac{2 e^{\pi i z} - 1}{e^{\pi i z} + 1} = \frac{\pi i}{2} \cdot \frac{2\xi - 3}{\xi} .
 $$
-This gives $c_{1,0}^2 = \xi/(3 - 2\xi)$, which is part 2. If $c_{1,0}$ were $0$, then $\xi = 0$, and this contradicts $\xi^3 = \xi - 1$.
+This gives $c_{1,0}^2 = \xi/(3 - 2\xi)$. If $c_{1,0}$ were $0$, then $\xi = 0$, and this contradicts $\xi^3 = \xi - 1$.
+
+**Step 7: the leading coefficient at the real saddle point**
+
+On the real axis the integral for $F_3$ has its critical point on the boundary of the strip, and Step 6 does not apply there. On the imaginary axis it does. So we compute the limit of $F_3$ there, and then show that it is the limit on the real axis too.
+
+*The imaginary axis.* Let $b^2 = it$ with $t \to 0^+$, and use the variable $u = 2bx - 1 - b^2$. In the upper half plane the integrand of $J(b; -1/b)$ is $e^{\varphi(u)/t + O(t)}$, uniformly for $\operatorname{Im} u \ge \varepsilon > 0$ and $\operatorname{Re} u \le 0$, with
+$$
+  \varphi(u) = \frac{3}{2\pi}\, \mathrm{Li}_2(-e^{\pi i u}) - \frac{\pi}{2}(u^2 - 1) - \pi (1 + u) .
+$$
+The critical point is $\rho = -1 + ic$ with $c = \tfrac{3}{\pi} \log p$. Here $e^{\pi i \rho} = -p^{-3}$, the value $\varphi(\rho) = s + \tfrac{\pi}{4}$ is real, and
+$$
+  \varphi''(\rho) = -\frac{\pi (2p + 3)}{2p} < 0 .
+$$
+So the direction of steepest descent at $\rho$ is horizontal. The difference equation gives $J(b; -1/b)$ as an integral over a broken path. In the variable $u$ this path reaches $\rho$ in the direction $-1 + i$ and leaves it in the direction $-1 - i$. Along both sides $\operatorname{Re}\varphi$ falls strictly with the distance from $\rho$. Hence the parts of the path outside a neighbourhood of $\rho$ are exponentially small compared with $e^{\varphi(\rho)/t}$. Inside the neighbourhood the integrand is holomorphic, and by Cauchy's theorem the corner can be replaced by a horizontal segment and two short edges, which are exponentially small again. On the segment $\operatorname{Re}\varphi(\rho + v) \le \varphi(\rho) - \kappa v^2$ with some $\kappa > 0$. Put $v = \sqrt t\, y$. By dominated convergence the integral over the segment, divided by $\sqrt t\, e^{\varphi(\rho)/t}$, tends to
+$$
+  \int_{-\infty}^{\infty} e^{\varphi''(\rho) y^2/2}\, dy = \sqrt{\frac{2\pi}{-\varphi''(\rho)}} = 2 \sqrt{\frac{p}{2p + 3}} .
+$$
+The factor $N(b)$ is $e^{\pi t/4 - \pi/(4t) - 3\pi i/4}$, and $dx = du/(2b)$ with $b = \sqrt{t/2}\,(1 + i)$. Together the constants give
+$$
+  \lim_{t \to 0^+} g_{-1}(it)\, e^{-s/t} = -i \sqrt{\frac{p}{2p + 3}} .
+$$
+
+*The two limits agree.* Put $g(\tau) = g_{-1}(\tau)\, e^{-is/\tau}$, so that $F_3(t) = g(t)$. The function $g$ has the limit $A = c_{3,0}$ on the positive real axis and the limit $B$ just found on the positive imaginary axis. So it is bounded on both axes near $0$, and by the argument of Step 4 it is bounded by a constant $C$ in the quadrant near $0$. Apply Cauchy's theorem to $g(\tau)\, d\tau/\tau$ on the region $\varepsilon \le |\tau| \le \varepsilon_0$ of the quadrant. The two arcs contribute at most $\pi C$ together, so
+$$
+  \Bigl| \int_{\varepsilon}^{\varepsilon_0} \bigl( g(t) - g(it) \bigr)\, \frac{dt}{t} \Bigr| \le \pi C \qquad \text{for all } \varepsilon < \varepsilon_0 .
+$$
+The integrand is $(A - B + o(1))/t$. If $A \ne B$, the integral grows like $|A - B| \log(1/\varepsilon)$, a contradiction. So $A = B$, and this is part 2 for $c_{3,0}$.
+
+The other two coefficients are the complex conjugates.
 $\blacksquare$

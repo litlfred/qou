@@ -37,7 +37,7 @@ export default theorem({
         "FiveTwoResurgence.fiveTwo_hypotheses shows that the critical point, the two entire continuations and the radius exist. " +
         "The relations between the integer series are QCalculus.FiveTwoStokesQSeries.jump_relations, over any commutative ring. " +
         "The general theorem on several saddle points is in lean/QOU/Transcendental/MathlibExt/CauchyHeine. " +
-        "Open: the leading coefficient at the real saddle point.",
+        "The leading coefficient at the real saddle point is FiveTwoResurgence.third_lead.",
     },
   ],
 });
