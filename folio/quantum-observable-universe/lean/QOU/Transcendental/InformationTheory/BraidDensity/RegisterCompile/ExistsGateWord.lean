@@ -46,17 +46,16 @@ theorem exists_gate_word {C d : ℕ} (H : Compiles B h₁ h₂ hne C d) (m : ℕ
   have hact : ∀ (ψ : Reg (m + 2)) y, restr (fun b => e.symm (y, b)) (act i.castSucc i.succ U ψ) =
       U.1 (restr (fun b => e.symm (y, b)) ψ) := by
     intro ψ y
-    funext b
+    refine PiLp.ext fun b => ?_
     have h3 := hbits (e.symm (y, b))
     rw [e.apply_symm_apply] at h3
     show U.1 _ ((e.symm (y, b)) i.castSucc, (e.symm (y, b)) i.succ) = _
     rw [← h3]
-    refine congrArg (fun φ : Two => U.1 φ b) (funext fun b' => congrArg ψ ?_)
+    refine congrArg (fun φ : Two => U.1 φ b) (PiLp.ext fun b' => congrArg ψ ?_)
     refine e.injective (Prod.ext ?_ ?_)
     · dsimp only
       rw [e.apply_symm_apply]
       refine (hctx _ (e.symm (y, b)) fun k hk hk' => ?_).trans (by rw [e.apply_symm_apply])
-      dsimp only
       rw [Function.update_of_ne hk', Function.update_of_ne hk]
     · rw [e.apply_symm_apply, hbits]
       dsimp only
