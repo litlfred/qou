@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/super-time-meeting",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/super-time-meeting"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "156e03ee6715",
+          "ts": "db751533b8aa",
+          "lean": "7c5a3a9b73a1",
+          "lean_statement": "a689defd9637"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
+        "evidence": "The three conjuncts of super_time_meeting are items 1, 2, 3, with the K of the spin strand kept as K E F H as in the text; its value 3 is two_mul_symbol. The Lean assumes less for items 1 and 2 (no particle relations are used)."
+      }
+    ]
+  }
+}
