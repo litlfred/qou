@@ -58,6 +58,8 @@ export default chapter({
         "braiding-eigenvalue-extraction",
         "braiding-eigenvalue-extraction-proof",
         "tl-relations-from-self-dual-strand",
+        "jones-from-cup-and-cap",
+        "jones-from-cup-and-cap-proof",
       ],
     }),
 
