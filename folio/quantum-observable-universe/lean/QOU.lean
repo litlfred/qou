@@ -17690,6 +17690,7 @@ import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MarkovLocality
 import BraidKnotOctonion.MassStatesEveryItem
+import BraidKnotOctonion.ThreeStrandGramSpectrum
 import BraidKnotOctonion.ThreeStrandGramTower
 import BraidKnotOctonion.ThreeStrandStarForm
 import BraidKnotOctonion.MonotoneMarkovProduct

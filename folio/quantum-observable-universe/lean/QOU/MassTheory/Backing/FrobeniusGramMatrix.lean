@@ -30,8 +30,8 @@ Ring-first, no fractions: `q⁻¹` is a unit witness `qi`, and `z = q³/(q² + 1
 relation `(q² + 1) z = q³`. The reductions modulo these relations are explicit
 `linear_combination` certificates.
 
-NOT proved: the characteristic polynomials and the spectra/signatures (the
-decimal spectrum at `q₀` is archimedean); see `rem:frobenius-gram-matrix-spectra`.
+The characteristic polynomials are proved in `BraidKnotOctonion/ThreeStrandGramSpectrum.lean`;
+the decimal spectrum at `q₀` is an evaluation; see `rem:frobenius-gram-matrix-spectra`.
 -/
 
 namespace QOU.MassTheory.Backing.FrobeniusGramMatrix
