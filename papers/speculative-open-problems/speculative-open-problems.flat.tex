@@ -307,7 +307,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/924ed03eecd9d32d335c464b97abe4267d3787f0}{\texttt{924ed03ee}})}
+\date{2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/65fb0a56672ed83bcfabe81693994dfd1d648d43}{\texttt{65fb0a566}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/924ed03eecd9d32d335c464b97abe4267d3787f0}{\texttt{924ed03ee}})}
+{\large 2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/65fb0a56672ed83bcfabe81693994dfd1d648d43}{\texttt{65fb0a566}})}
 \end{center}
 
 \vspace{0.8em}
@@ -900,7 +900,7 @@ have classical limits $q \to 1$ whose ratios are the $\zeta_5$ period ratios of 
 \label{sec:q-hecke-correspondences}
 \sectionannot{sec:q-hecke-correspondences}
 \phantomsection\label{sec:q-hecke-correspondences-intro}
-Building on the moduli of $q$-local systems, the $q$-Hecke operator is constructed: a Hecke modification twisted by the Iwahori–Hecke generators $\sigma_i$. This operator acts on the moduli of $G_q$-bundles. A $q$-Hecke eigensheaf diagonalises this action, with eigenvalues landing in the representation ring of the dual group. The rigid fibre functor $\tau$ extracts these eigenvalues as characters, matching the automorphic side to the spectral side in the $q$-Geometric Langlands correspondence.
+Building on the moduli of $q$-local systems, the $q$-Hecke operator is constructed: a Hecke modification twisted by the Iwahori–Hecke generators $\sigma_i$. This operator acts on the moduli of $G_q$-bundles. A $q$-Hecke eigensheaf diagonalises this action, with eigenvalues landing in the representation ring of the dual group. When the endomorphisms of the eigensheaf are scalars, \hyperref[prop:q-hecke-eigenvalue]{the eigensheaf determines these eigenvalues} up to isomorphism.
 
 \begin{definition}[{$q$-Hecke operator}]
   \label{def:q-hecke-operator}
@@ -943,24 +943,38 @@ These isomorphisms must be compatible with:
 \end{enumerate}
 \end{definition}
 
-\begin{conjecture}[{$q$-Hecke eigenvalues from the fibre functor}]
-  \label{conj:q-hecke-eigenvalue}
-  \blockannot[drafted]{conj:q-hecke-eigenvalue}{QOU.QGeometricLanglands.q_hecke_eigenvalue}{speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue.md}
-  \uses{def:q-hecke-eigensheaf, quantum-observable-universe:rem:fibre-functor-rigidity}
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with aether deformation parameter $q$. Let $\mathcal{M}$ be a $q$-Hecke eigensheaf on $\mathrm{Bun}_{G_q}(X)$ (\hyperref[def:q-hecke-eigensheaf]{q-Hecke eigensheaf}). Assume the fibre functor $\tau$ is rigid (fibre-functor rigidity), in the sense that the Hecke eigenvalue of a $q$-Hecke eigensheaf is determined by its specialisation and holonomy residues. Then two $q$-Hecke eigensheaves with the same specialisation and holonomy residues have the same eigenvalue $\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)$.
+\begin{proposition}[{An eigensheaf determines its eigenvalue}]
+  \label{prop:q-hecke-eigenvalue}
+  \blockannot[compiled]{prop:q-hecke-eigenvalue}{CategoryTheory.Eigenobject.eigenvalue_unique}{speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue.md}
+  \uses{def:q-hecke-eigensheaf}
+Let $R$ be a commutative ring and $\mathcal{D}$ an $R$-linear category with finite direct sums. Let $M$ be an object whose endomorphisms are exactly the scalars: $r \mapsto r \cdot \mathrm{id}_M$ is a bijection $R \to \mathrm{End}(M)$. Let $j \mapsto N_j$ be a functor from a category $J$ to $\mathcal{D}$. An \emph{eigenvalue} for $(N, M)$ consists of a free module $V_j = R^{n_j}$ for each object $j$ of $J$, a matrix $A(f) \colon V_i \to V_j$ for each morphism $f \colon i \to j$, and isomorphisms
+\[
+  e_j \colon N_j \simeq M^{n_j} = M \otimes V_j
+\]
+that carry $N(f)$ to $\mathrm{id}_M \otimes A(f)$.
 
-The source further states that $\mathcal{L}_q$ is the $\mathrm{Aut}^\otimes(\tau)$-equivariantisation of the Hecke eigenvalue data $\{V_\lambda^{(q)}(\mathcal{L}_q)_x\}_{\lambda, x}$, and that rigidity of the fibre functor implies this; that reconstruction is not proved here.
-\end{conjecture}
+Then the eigenvalue is unique: for two eigenvalues $(V, A, e)$ and $(V', A', e')$ there are invertible matrices $U_j \colon V_j \to V'_j$ with $U_j\, A(f) = A'(f)\, U_i$ for every $f \colon i \to j$.
 
-\begin{proof}[{Proof (sketch): $q$-Hecke eigenvalue determination}]
-  \label{prf:q-hecke-eigenvalue-sketch}
-  \blockannot[drafted]{prf:q-hecke-eigenvalue-sketch}{}{speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.md}
-  \uses{conj:q-hecke-eigenvalue}
-By Tannaka--Krein reconstruction, the fibre functor $\tau$ on $\mathrm{Rep}(\check{G}_q)$ recovers the quantum group $\check{G}_q$ as $\mathrm{Aut}^\otimes(\tau)$. A $\check{G}_q$-local system $\mathcal{L}_q$ is equivalent to a tensor functor $\mathrm{Rep}(\check{G}_q) \to\allowbreak{} \mathrm{Vect}_X$. This functor is uniquely determined by the fibre data $\{V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ over all coweights $\lambda$ and points $x$.
+\textbf{Application.} Let $\mathcal{M}$ be a \hyperref[def:q-hecke-eigensheaf]{$q$-Hecke eigensheaf} with $\mathrm{End}(\mathcal{M}) =\allowbreak{} \mathbb{C}$. For a point $x$ take for $J$ the representations of $\check{G}_q$ and for $N_\lambda$ the sheaf $\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M})$. Then the fibres $V_\lambda^{(q)}(\mathcal{L}_q)_x$, as a functor of the representation, are determined by $\mathcal{M}$ up to isomorphism, namely $V_\lambda^{(q)}(\mathcal{L}_q)_x \simeq\allowbreak{} \mathrm{Hom}(\mathcal{M}, \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}))$. This concerns the fibres at one point. How they vary with $x$ is part of the local system and is not covered.
 
-The Hecke eigensheaf property provides exactly this data. For each $(\lambda, x)$, the eigenvalue isomorphism $\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq\allowbreak{} \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x$ extracts the fibre $V_\lambda^{(q)}(\mathcal{L}_q)_x$ as a multiplicity space.
+\textbf{Remark.} Residues at singular points do not determine a local system. On a curve of genus $g \geq 1$ without singular points there are no residues, and the classical local systems of rank one are the homomorphisms $\pi_1(X) \to \mathbb{C}^\times$, a group $(\mathbb{C}^\times)^{2g}$.
+\end{proposition}
 
-The tensor compatibility of the Hecke isomorphisms ensures that the assignment $V_\lambda^{(q)} \mapsto\allowbreak{} V_\lambda^{(q)}(\mathcal{L}_q)_x$ is a tensor functor. It thus defines a point of $\mathrm{LocSys}_{\check{G}_q}(X)$. The rigidity of $\tau$ (fibre-functor rigidity) guarantees that any two tensor functors with isomorphic fibre data are uniquely isomorphic.
+\begin{proof}[{Proof that an eigensheaf determines its eigenvalue}]
+  \label{prf:q-hecke-eigenvalue}
+  \blockannot[drafted]{prf:q-hecke-eigenvalue}{}{speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.md}
+  \uses{prop:q-hecke-eigenvalue}
+Two eigenvalues for the same functor give an isomorphism $M^{n_j} \simeq M^{n'_j}$. Since the endomorphisms of $M$ are scalars, this isomorphism is a matrix over $R$, and all the equations between maps of powers of $M$ become equations between matrices.
+
+\textbf{Maps between powers of $M$.} A map $M^m \to M^n$ is determined by its $mn$ components $M \to M$, and every choice of components occurs. Each component is $a \cdot \mathrm{id}_M$ for exactly one $a \in R$. So the maps $M^m \to M^n$ are in bijection with the matrices of size $n \times m$ over $R$. The composite of two maps corresponds to the product of the matrices, and the identity corresponds to the identity matrix.
+
+\textbf{The change of basis.} Let $U_j$ be the matrix of $e'_j \circ e_j^{-1} \colon M^{n_j} \to\allowbreak{} M^{n'_j}$, and $W_j$ that of $e_j \circ e_j'^{-1}$. The two maps are inverse to each other, so $W_j U_j = 1$ and $U_j W_j = 1$.
+
+\textbf{Compatibility.} Let $f \colon i \to j$. By assumption $e_j \circ N(f) \circ e_i^{-1}$ has the matrix $A(f)$ and $e'_j \circ N(f) \circ e_i'^{-1}$ has the matrix $A'(f)$. Then
+\[
+  (e'_j e_j^{-1})\,(e_j N(f) e_i^{-1}) = e'_j N(f) e_i^{-1} = (e'_j N(f) e_i'^{-1})\,(e'_i e_i^{-1}),
+\]
+which reads $U_j A(f) = A'(f) U_i$.
 \end{proof}
 
 \section{The $q$-Geometric Langlands conjecture}
@@ -1103,48 +1117,31 @@ classical Geometric Langlands equivalence \cite{frenkel2007}.
 Mina Aganagic, Edward Frenkel, and Andrei Okounkov \cite{aganagic2018} establish a \emph{quantum $q$-Langlands correspondence} on genus-zero curves ($\mathbb{P}^1$ and $\mathbb{C}^\times$ with tame ramification), relating conformal blocks of the quantum affine algebra $U_\hbar(\widehat{{}^L\mathfrak{g}})$ to deformed $\mathcal{W}_{q,t}(\mathfrak{g})$-algebra blocks across a \textbf{two-parameter} deformation $(q, t)$ whose $q \to 1$ limit (at fixed level parameter $\beta$ with $t = q^\beta$) recovers the quantum geometric Langlands correspondence. The conjecture stated above is a different single-parameter formulation rather than a special case of that theorem: it is posed on a compact higher-genus brane curve $X$ (principally Bring's curve of genus $g = 4$, which admits no global multiplicative shift $z \mapsto qz$), deforms the differential along the contact-Reeb splitting $d_q$ via the single aether deformation parameter $q \in \mathbb{G}_m^{\mathrm{nt}}$, and specializes directly at $q \to 1$ to the classical (non-quantum) geometric Langlands equivalence.
 \end{conjecture}
 
-\begin{conjecture}[{Obstruction to $q$-flatness}]
-  \label{conj:q-gl-obstruction-calc}
-  \blockannot[drafted]{conj:q-gl-obstruction-calc}{QOU.InformationTheory.q_gl_obstruction_calc}{speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc.md}
-  \uses{def:q-flat-connection}
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with $\chi(A) \neq 0$ and obstruction class $\kappa_0 =\allowbreak{} e(\xi) \in H^2(\mathcal{S}, \mathbb{G}_m)$ (quantum characteristic classes). Assume:
-
-\begin{itemize}
-  \item \textbf{(H-HKR)} the Hochschild--Kostant--Rosenberg comparison identifies the space of intrinsic $q$-curvatures $HH^2(\mathcal{U}_q, \mathrm{Ad})$ with $H^2(\mathcal{S}, \mathbb{G}_m)$, by an isomorphism $\Theta$ sending the intrinsic curvature to $\kappa_0$;
-  \item \textbf{(H-tr)} the trace $\mathrm{tr} \colon H^2(\mathcal{S}, \mathbb{G}_m) \to\allowbreak{} \mathbb{Z}$ is an isomorphism, with $\mathrm{tr}(\kappa_0) = \chi(A)$.
-\end{itemize}
-
-Hypothesis (H-tr) fails for the objects it names. An Euler class lives in $H^2(-, \mathbb{Z})$, not in $H^2(-, \mathbb{G}_m)$, and for a smooth projective curve $X$ over an algebraically closed field $H^2(X, \mathbb{G}_m) = 0$ (Tsen's theorem in the étale topology). The proposition is therefore conditional on a hypothesis that does not hold for curves, and given (H-tr) its conclusion reduces to the divisibility of the integer $\chi(A)$.
-
-Then:
+\begin{proposition}[{The degree of a rank-one $q$-local system blocks almost every level}]
+  \label{prop:q-gl-obstruction-calc}
+  \blockannot[compiled]{prop:q-gl-obstruction-calc}{QOU.QGeometricLanglands.RankOne.perpetual_obstruction}{speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc.md}
+  \uses{def:q-local-system, prop:q-gl-kummer-filtration}
+Let $q \in \mathbb{C}^\times$, and let $f$ be a \hyperref[def:q-local-system]{$q$-local system} of rank one. By the \hyperref[prop:q-gl-kummer-filtration]{Kummer filtration in rank one} it has a degree $k \in \mathbb{Z}$, and it has \emph{level} $n$, that is, it is gauge equivalent to an $n$-th power, exactly when $n$ divides $k$.
 
 \begin{enumerate}
-  \item The \textbf{intrinsic $q$-curvature} $\mathcal{F}_q^{\mathrm{intr}} =\allowbreak{} \Theta^{-1}(\kappa_0) \in HH^2(\mathcal{U}_q, \mathrm{Ad})$ is non-zero whenever $\kappa_0 \neq 0$.
-  \item A $q$-connection $\nabla_q$ is $q$-flat (\hyperref[def:q-flat-connection]{q-flat connection}) when its connection-dependent curvature $\mathcal{F}_q^{\mathrm{conn}}$ vanishes. This condition does not involve $\kappa_0$, so $q$-flat connections can exist when $\kappa_0 \neq 0$; they then carry the intrinsic curvature of item 1.
-  \item At Kummer level $n$, the class $\kappa_0 \bmod n \in H^2(\mathcal{S}, \mathbb{G}_m)/n$ vanishes if and only if $n \mid \chi(A)$. Thus $q$-flat $G_q$-connections lift to level $n$ only when $n$ divides $\vert \chi(A)\vert $.
-  \item For $\chi(A) \neq 0$ and every $N$, there is a Kummer level $n > N$ with $n \nmid \chi(A)$ and $\kappa_0 \not\equiv 0 \pmod n$; this is the perpetual obstruction.
+  \item If $k \neq 0$, then $f$ has only finitely many levels, and it does not have level $n$ for any $n > \vert k\vert $.
+  \item The system $f$ has every level $n \geq 1$ if and only if $k = 0$, that is, if and only if $f(z) = e^{h(z)}$ for a holomorphic function $h$ on $\mathbb{C}^\times$.
 \end{enumerate}
 
-The source also states that lifting a $q$-flat connection through the brane tower to level $n$ requires $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$, and that the obstruction holds at a density-$1$ set (cofinitely many) of levels; neither is proved here.
+So a nonzero degree is an obstruction that persists: it blocks all but finitely many levels, and no system of nonzero degree lifts through the whole filtration.
 
-The reduction is taken in $H^2(\mathcal{S}, \mathbb{G}_m)/n$, not in $H^2(\mathcal{S}, \mu_n)$: the Kummer sequence embeds $H^2(\mathcal{S}, \mathbb{G}_m)/n$ in $H^3(\mathcal{S}, \mu_n)$.
-\end{conjecture}
+\textbf{Relation to the Euler number.} For $\vert q\vert  \neq 1$ the systems of rank one up to gauge equivalence are the line bundles on the elliptic curve $\mathbb{C}^\times/q^{\mathbb{Z}}$, and $k$ is the degree up to sign \cite{baranovsky-ginzburg1996}. The integer that has to be divided is thus a first Chern number, a class in $H^2(-, \mathbb{Z})$. It is not a class in $H^2(-, \mathbb{G}_m)$: this group is zero for a smooth projective curve over an algebraically closed field, by Tsen's theorem in the étale topology.
+\end{proposition}
 
-\begin{proof}[{Proof (sketch): Obstruction to $q$-flatness}]
-  \label{prf:q-gl-obstruction-calc-sketch}
-  \blockannot[drafted]{prf:q-gl-obstruction-calc-sketch}{}{speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc-proof.md}
-  \uses{conj:q-gl-obstruction-calc}
-\textbf{Item (1).}
-The $q$-flatness equation is $\nabla_q^2 = (q-1)\mathcal{F}_q$ (\hyperref[def:q-flat-connection]{q-flat connection}). Its intrinsic part $\mathcal{F}_q^{\mathrm{intr}}$ is a class in $HH^2(\mathcal{U}_q, \mathrm{Ad})$. HKR alone relates polyvector fields to Hochschild cohomology; it does not identify $HH^2(\mathcal{U}_q, \mathrm{Ad})$ with $H^2(\mathcal{S}, \mathbb{G}_m)$. That identification is hypothesis (H-HKR), under which $\Theta(\mathcal{F}_q^{\mathrm{intr}}) =\allowbreak{} \kappa_0 =\allowbreak{} e(\xi)$ (Kummer filtration). Since $\Theta$ is injective, $\mathcal{F}_q^{\mathrm{intr}} \neq\allowbreak{} 0$ whenever $\kappa_0 \neq 0$.
+\begin{proof}[{Proof that a nonzero degree blocks almost every level}]
+  \label{prf:q-gl-obstruction-calc}
+  \blockannot[drafted]{prf:q-gl-obstruction-calc}{}{speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc-proof.md}
+  \uses{prop:q-gl-obstruction-calc, prop:q-gl-kummer-filtration}
+A nonzero integer has finitely many divisors, and zero is divisible by everything. By the \hyperref[prop:q-gl-kummer-filtration]{Kummer filtration in rank one}, these are the two cases of the statement.
 
-\textbf{Item (2).}
-$q$-flatness is the vanishing of the connection-dependent part $\mathcal{F}_q^{\mathrm{conn}}$, while $\kappa_0$ determines the intrinsic part $\mathcal{F}_q^{\mathrm{intr}}$ (item 1). The two are separate, so $\kappa_0 \neq 0$ does not prevent $q$-flatness; it only makes the intrinsic curvature non-zero. The lifting requirement is the quantum lifting condition: lifting from level $n$ needs $\kappa_n = 0$, and $\kappa_n \equiv \kappa_0 \pmod n$, which gives $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$.
+\textbf{Item 1.} Let $k \neq 0$. If $f$ has level $n$, then $n$ divides $k$, so $n \leq \vert k\vert $. The levels of $f$ therefore lie among the integers from $1$ to $\vert k\vert $.
 
-\textbf{Item (3).}
-By (H-tr), $\mathrm{tr}$ induces an isomorphism $H^2(\mathcal{S}, \mathbb{G}_m)/n \cong\allowbreak{} \mathbb{Z}/n$ sending $\kappa_0 \bmod n$ to $\chi(A) \bmod n$. So $\kappa_0 \bmod n = 0$ if and only if $n \mid \chi(A)$. Without (H-tr) the trace alone would not determine the class. The complementary subgroup structure $\kappa_n = \kappa_0 + \delta_n$ prevents cancellation.
-
-\textbf{Item (4).}
-The set $\{n : n \mid \chi(A)\}$ has exactly $d(\vert \chi(A)\vert )$ elements, where $d$ is the divisor function. This set is finite. Its complement in $\mathbb{Z}_{>0}$ has density $1$.
+\textbf{Item 2.} If $k = 0$, every $n \geq 1$ divides $k$, so $f$ has every level. If $k \neq 0$, then $f$ does not have level $\vert k\vert  + 1$, by item 1. By the first part of the Kummer filtration $f(z) = z^k e^{h(z)}$ with a unique $k$, so $k = 0$ means that $f$ is the exponential of a holomorphic function.
 \end{proof}
 
 \begin{proposition}[{Kummer filtration on $q$-local systems of rank one}]
@@ -1252,36 +1249,42 @@ This is a sketch of how the normalisation determines the equivalence. The existe
 \label{sec:q-opers}
 \sectionannot{sec:q-opers}
 \phantomsection\label{sec:q-opers-intro}
-This section turns to the spectral side of the conjecture and the canonical objects that realise it. It returns to the $q$-oper: a $\check{G}_q$-bundle on $X$, equipped with a reduction to the Borel subgroup and a $q$-flat connection in oper position. This object provides the rigid spectral data dual to the automorphic $q$-Hecke eigensheaves. The fibre functor maps every $q$-oper to a $q$-Hecke eigensheaf, with the eigenvalue determined by the oper coordinates, realising the abstract Tannakian mediation. Whereas the $(G, q)$-opers of Edward Frenkel and Nicolai Reshetikhin \cite{frenkel-reshetikhin1998}, Mina Aganagic, Edward Frenkel, and Andrei Okounkov \cite{aganagic2018}, and Peter Koroteev and Anton M. Zeitlin \cite{koroteev-zeitlin2022} are meromorphic $q$-difference connections with respect to a multiplicative shift $z \mapsto qz$ on $\mathbb{P}^1$ or $\mathbb{C}^\times$, the $q$-opers considered here replace that multiplicative shift by the contact-deformed differential $d_q$ so that the Borel transversality condition remains defined on a compact curve $X$ of genus $g \ge 2$.
+This section turns to the spectral side of the conjecture and the canonical objects that realise it. It returns to the $q$-oper: a $\check{G}_q$-bundle on $X$, equipped with a reduction to the Borel subgroup and a $q$-flat connection in oper position. Given the conjectured equivalence, every closed point of the spectral side, and so every $q$-oper, gives a \hyperref[prop:q-oper-hecke]{simple $q$-Hecke eigensheaf} whose eigenvalue is read off at the point. Whereas the $(G, q)$-opers of Edward Frenkel and Nicolai Reshetikhin \cite{frenkel-reshetikhin1998}, Mina Aganagic, Edward Frenkel, and Andrei Okounkov \cite{aganagic2018}, and Peter Koroteev and Anton M. Zeitlin \cite{koroteev-zeitlin2022} are meromorphic $q$-difference connections with respect to a multiplicative shift $z \mapsto qz$ on $\mathbb{P}^1$ or $\mathbb{C}^\times$, the $q$-opers considered here replace that multiplicative shift by the contact-deformed differential $d_q$ so that the Borel transversality condition remains defined on a compact curve $X$ of genus $g \ge 2$.
 
-\begin{conjecture}[{$q$-Opers are $q$-Hecke eigensheaves}]
-  \label{conj:q-oper-hecke}
-  \blockannot[drafted]{conj:q-oper-hecke}{HeckeTemperleyLieb.q_oper_hecke}{speculative-open-problems/q-geometric-langlands/q-oper-hecke.md}
-  \uses{def:q-oper, conj:q-geometric-langlands}
-$q$-Hecke eigensheaves are constructed explicitly from $q$-opers. Every $q$-oper $(\mathcal{P}_{\check{G}_q}, \nabla_q) \in \mathrm{Op}_{\check{G}_q}(X)$ defines a point $\nabla_q \in \mathrm{LocSys}_{\check{G}_q}(X)$. The $q$-Geometric Langlands equivalence (\hyperref[conj:q-geometric-langlands]{$q$-GL conjecture}) maps the corresponding skyscraper sheaf $\delta_{\nabla_q}$ to a $q$-Hecke eigensheaf $\mathcal{M}_{\nabla_q}$ on $\mathrm{Bun}_{G_q}(X)$:
+\begin{proposition}[{Points of the spectral side give simple eigensheaves}]
+  \label{prop:q-oper-hecke}
+  \blockannot[compiled]{prop:q-oper-hecke}{CategoryTheory.Eigenobject.skyscraper_eigenobject}{speculative-open-problems/q-geometric-langlands/q-oper-hecke.md}
+  \uses{def:q-oper, def:q-hecke-eigensheaf}
+Let $S$ be a commutative ring and let $L \colon \mathcal{D} \to\allowbreak{} \mathrm{Mod}(S)$ be an additive equivalence of categories, where $\mathcal{D}$ has finite direct sums. For a maximal ideal $\mathfrak{m}$ of $S$ let $\delta_{\mathfrak{m}} =\allowbreak{} S/\mathfrak{m}$ be the skyscraper module and
 \[
-  \mathcal{M}_{\nabla_q} = \mathbb{L}_q^{-1}(\delta_{\nabla_q}).
+  \mathcal{M}_{\mathfrak{m}} = L^{-1}(\delta_{\mathfrak{m}}).
 \]
 
-The eigenvalue $q$-local system is the $q$-oper connection itself. For each point $x \in X$ and dominant weight $\lambda$, the Hecke action yields
+\begin{enumerate}
+  \item \emph{(Eigenobject.) Let $T \colon \mathcal{D} \to\allowbreak{} \mathcal{D}$ be a functor that $L$ carries to the tensor product with an $S$-module $E$, that is, $L \circ T \simeq E \otimes_S L$. If the fibre $E/\mathfrak{m}E$ has finite dimension $r$ over $S/\mathfrak{m}$, then}
 \[
-  \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}_{\nabla_q})
-  \simeq
-  \mathcal{M}_{\nabla_q} \otimes
-  V_\lambda^{(q)}(\nabla_q)_x.
+  T(\mathcal{M}_{\mathfrak{m}}) \simeq \mathcal{M}_{\mathfrak{m}}^{\oplus r} = \mathcal{M}_{\mathfrak{m}} \otimes E/\mathfrak{m}E .
 \]
+  \item \emph{(Simplicity.) The object $\mathcal{M}_{\mathfrak{m}}$ is simple.}
+  \item \emph{(Different points.) If $\mathcal{M}_{\mathfrak{m}} \simeq\allowbreak{} \mathcal{M}_{\mathfrak{m}'}$, then $\mathfrak{m} = \mathfrak{m}'$.}
+\end{enumerate}
 
-The transversality condition defining the $q$-oper ensures that $\mathcal{M}_{\nabla_q}$ is irreducible as a $q$-$\mathcal{D}$-module. Transversality to the Borel subgroup prevents the existence of non-trivial sub-$q$-$\mathcal{D}$-modules.
-\end{conjecture}
+\textbf{Application.} The \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands conjecture} asks for an equivalence $\mathbb{L}_q$ that carries the Hecke functor $\mathbf{T}_{x,\lambda}^{(q)}$ to the tensor product with the bundle $V_\lambda^{(q)}(-)_x$ on $\mathrm{LocSys}_{\check{G}_q}(X)$. Suppose that such an equivalence is given over an affine chart $\mathrm{Spec}\, S$ of this space. Then every closed point of the chart gives a simple eigensheaf, and its eigenvalue is the fibre of $V_\lambda^{(q)}(-)_x$ at the point. In particular every \hyperref[def:q-oper]{$q$-oper} $\nabla_q$ in the chart gives a simple eigensheaf $\mathcal{M}_{\nabla_q}$ with eigenvalue $V_\lambda^{(q)}(\nabla_q)_x$.
 
-\begin{proof}[{Proof (sketch): $q$-opers produce eigensheaves}]
-  \label{prf:q-oper-hecke-sketch}
-  \blockannot[drafted]{prf:q-oper-hecke-sketch}{}{speculative-open-problems/q-geometric-langlands/q-oper-hecke-proof.md}
-The $q$-oper $\nabla_q$ defines a point in $\mathrm{LocSys}_{\check{G}_q}(X)$. Under the conjectured equivalence $\mathbb{L}_q$ (\hyperref[conj:q-geometric-langlands]{$q$-GL conjecture}), its pre-image $\mathcal{M}_{\nabla_q} =\allowbreak{} \mathbb{L}_q^{-1}(\delta_{\nabla_q})$ is a $q$-$\mathcal{D}$-module on $\mathrm{Bun}_{G_q}$. Hecke compatibility (property (1) of the conjecture) immediately ensures that $\mathcal{M}_{\nabla_q}$ is an eigensheaf with eigenvalue $\nabla_q$.
+The eigensheaf is simple because the point is closed, and not because of the oper condition. A connection that satisfies the oper condition can have an invariant line. For example the constant matrix $\begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}$ has the lower left entry $1$, which is the oper condition, and it preserves the lines spanned by $(q, 1)$ and $(-q^{-1}, 1)$.
+\end{proposition}
 
-To prove irreducibility, suppose $\mathcal{N} \subset \mathcal{M}_{\nabla_q}$ is a non-zero sub-$q$-$\mathcal{D}$-module. The equivalence $\mathbb{L}_q$ maps $\mathcal{N}$ to a non-zero subsheaf of $\delta_{\nabla_q}$. Because skyscraper sheaves are simple, $\mathbb{L}_q(\mathcal{N}) =\allowbreak{} \delta_{\nabla_q}$. The equivalence then forces $\mathcal{N} =\allowbreak{} \mathcal{M}_{\nabla_q}$.
+\begin{proof}[{Proof that points give simple eigensheaves}]
+  \label{prf:q-oper-hecke}
+  \blockannot[drafted]{prf:q-oper-hecke}{}{speculative-open-problems/q-geometric-langlands/q-oper-hecke-proof.md}
+  \uses{prop:q-oper-hecke}
+An equivalence transports every property that is stated in terms of maps. So each claim is proved for the module $\delta_{\mathfrak{m}} =\allowbreak{} S/\mathfrak{m}$ and then carried back by $L^{-1}$. Write $\kappa = S/\mathfrak{m}$, which is a field.
 
-Alternatively, irreducibility follows directly from the $q$-oper transversality condition. A proper sub-$q$-$\mathcal{D}$-module would induce a $\nabla_q$-invariant sub-bundle compatible with the Borel reduction. This contradicts the non-vanishing requirement $\mathrm{pr}_{-\alpha_i}(\nabla_q \bmod \check{\mathfrak{b}}_q) \neq\allowbreak{} 0$.
+\textbf{Item 1.} By assumption $L(T(\mathcal{M}_{\mathfrak{m}})) \simeq\allowbreak{} E \otimes_S \kappa$. This is the fibre $E/\mathfrak{m}E$, a vector space over $\kappa$. A basis with $r$ elements gives an isomorphism $E \otimes_S \kappa \simeq \kappa^r$ of $\kappa$-vector spaces, which is also one of $S$-modules. Since $L$ is additive, $\kappa^r \simeq\allowbreak{} L(\mathcal{M}_{\mathfrak{m}}^{\oplus r})$. An equivalence is full and faithful, so the isomorphism $L(T(\mathcal{M}_{\mathfrak{m}})) \simeq\allowbreak{} L(\mathcal{M}_{\mathfrak{m}}^{\oplus r})$ comes from an isomorphism in $\mathcal{D}$.
+
+\textbf{Item 2.} Let $f \colon X \to\allowbreak{} \delta_{\mathfrak{m}}$ be an injective map of $S$-modules with $f \neq 0$. Some $x$ has $f(x) \neq 0$ in the field $\kappa$. For $y \in \kappa$ choose $a \in S$ with class $y\, f(x)^{-1}$. Then $f(ax) = y$. So $f$ is surjective, hence an isomorphism, and $\delta_{\mathfrak{m}}$ is simple. Now let $f \colon Y \to\allowbreak{} \mathcal{M}_{\mathfrak{m}}$ be a nonzero monomorphism in $\mathcal{D}$. Its image under $L$ is a nonzero monomorphism into $\delta_{\mathfrak{m}}$, so it is an isomorphism, and then so is $f$. Finally $\mathcal{M}_{\mathfrak{m}} \neq 0$ because $\kappa \neq 0$.
+
+\textbf{Item 3.} An isomorphism $\mathcal{M}_{\mathfrak{m}} \simeq\allowbreak{} \mathcal{M}_{\mathfrak{m}'}$ gives an isomorphism $S/\mathfrak{m} \simeq\allowbreak{} S/\mathfrak{m}'$ of $S$-modules. An element of $\mathfrak{m}$ acts as zero on the first module, so it acts as zero on the second. In particular it sends the class of $1$ to $0$, so it lies in $\mathfrak{m}'$. The other inclusion is the same argument for the inverse isomorphism.
 \end{proof}
 
 \section{Classical limit and physical interpretation}
