@@ -34,7 +34,7 @@ theorem exists_fanAngle {m : ℝ} (hm : 1 < m) : ∃ α β : ℝ, 0 < α ∧ m *
   have hd : ∀ β, HasDerivAt h ((cosh (m * β) * m * cosh β - sinh (m * β) * sinh β) / cosh β ^ 2) β := fun β => by
     have h1 : HasDerivAt (fun β => sinh (m * β)) (cosh (m * β) * m) β := by
       have := (hasDerivAt_sinh (m * β)).comp β ((hasDerivAt_id β).const_mul m)
-      simpa using this
+      simpa [Function.comp_def] using this
     exact h1.div (hasDerivAt_cosh β) (cosh_pos β).ne'
   have hc : Continuous h := continuous_iff_continuousAt.2 fun β => (hd β).continuousAt
   have habs : ∀ x, |sinh x| < cosh x := fun x => abs_lt.2 ⟨by have := exp_pos x; rw [← cosh_add_sinh] at this; linarith,
@@ -53,7 +53,7 @@ theorem exists_fanAngle {m : ℝ} (hm : 1 < m) : ∃ α β : ℝ, 0 < α ∧ m *
     intro β hβ
     have hd' : ∀ x, HasDerivAt (fun β => sinh (m * β) - m * sinh β) (cosh (m * x) * m - m * cosh x) x := fun x => by
       have := ((hasDerivAt_sinh (m * x)).comp x ((hasDerivAt_id x).const_mul m)).sub ((hasDerivAt_sinh x).const_mul m)
-      simpa using this
+      simpa [Function.comp_def, Pi.sub_def] using this
     have := monotoneOn_of_deriv_nonneg (convex_Ici 0) (f := fun β => sinh (m * β) - m * sinh β)
       (fun x _ => (hd' x).continuousAt.continuousWithinAt) (fun x _ => (hd' x).differentiableAt.differentiableWithinAt) (fun x hx => by
         rw [interior_Ici] at hx
@@ -64,7 +64,7 @@ theorem exists_fanAngle {m : ℝ} (hm : 1 < m) : ∃ α β : ℝ, 0 < α ∧ m *
           exact le_mul_of_one_le_left hx0.le hm.le
         have := mul_le_mul_of_nonneg_left this hm0.le
         linarith) (mem_Ici.2 le_rfl) (mem_Ici.2 hβ) hβ
-    simpa using this
+    simpa [Function.comp_def] using this
   -- the interval for `α`
   set a := π / (4 * m) with ha
   set b := π / (2 * m) with hb

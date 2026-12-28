@@ -50,7 +50,7 @@ theorem integral_partial_corner {n : ℕ} (i : Fin (n + 1)) {g : (Fin (n + 1) �
     have hline : ∀ t : ℝ, HasDerivAt (fun t => i.insertNth t r : ℝ → Fin (n + 1) → ℝ) (Pi.single i 1) t := fun t => by
       refine hasDerivAt_pi.2 fun j => ?_
       rcases Fin.eq_self_or_eq_succAbove i j with rfl | ⟨k, rfl⟩
-      · simpa using hasDerivAt_id t
+      · simpa using hasDerivAt_id' t
       · simpa using hasDerivAt_const t (r k)
     have hin : ∀ t ∈ Icc 0 (1 - ∑ j, r j), i.insertNth t r ∈ U := fun t ht => hS ((insertNth_mem_corner i t r).2 ⟨hr, ht⟩)
     rw [h3, integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le h2]

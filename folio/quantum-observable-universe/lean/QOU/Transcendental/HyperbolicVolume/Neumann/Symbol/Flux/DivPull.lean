@@ -72,7 +72,7 @@ theorem div_pullField {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {P : (Fin 3 → �
     simp only [Complex.real_smul, G]
     ring
   have hd : ∀ m k l, fderiv ℝ (fun r => triDet (W (P r)) (partialPt P r k) (partialPt P r l)) q (Pi.single m 1) = _ := fun m k l =>
-    fderiv_triDet (w' := V m) (a' := A m k) (b' := A m l) (fun i => (hWc i).differentiableAt le_rfl) (fun i => (hPc k i).differentiableAt le_rfl)
+    fderiv_triDet (w' := V m) (a' := A m k) (b' := A m l) (fun i => (hWc i).differentiableAt one_ne_zero) (fun i => (hPc k i).differentiableAt one_ne_zero)
       (fun i => (hPc l i).differentiableAt (by simp)) (fun _ => rfl) (fun _ => rfl) fun _ => rfl
   have h0 : div (pullField W P) q = fderiv ℝ (fun r => triDet (W (P r)) (partialPt P r 1) (partialPt P r 2)) q (Pi.single 0 1) +
       fderiv ℝ (fun r => triDet (W (P r)) (partialPt P r 2) (partialPt P r 0)) q (Pi.single 1 1) +
