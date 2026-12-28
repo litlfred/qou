@@ -5,7 +5,7 @@ import QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.MetricChart
 
 The overview is in `QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler`.
 
-Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantNK.chart_comp`
+Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantHermitian.chart_comp`
 -/
 
 namespace QOU.Eightfold.ButruilleNK
@@ -13,10 +13,10 @@ namespace QOU.Eightfold.ButruilleNK
 open scoped Manifold ContDiff Topology
 open Filter
 
-namespace InvariantNK
+namespace InvariantHermitian
 
 variable {G M : Type} [Group G] [TopologicalSpace M] [MulAction G M] {C : ChartedAction G M}
-  (D : InvariantNK C)
+  (D : InvariantHermitian C)
 
 theorem chart_comp (x : C.Space) {u : E6} (hu : u ∈ C.φ.target) (v : E6) :
     (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (chartAt E6 x) ((chartAt E6 x).symm u) : E6 →L[ℝ] E6)
@@ -25,6 +25,6 @@ theorem chart_comp (x : C.Space) {u : E6} (hu : u ∈ C.φ.target) (v : E6) :
   exact DFunLike.congr_fun ((mdifferentiable_chart (I := 𝓘(ℝ, E6)) x).comp_symm_deriv
     (by rw [C.chartAt_target]; exact hu)) v
 
-end InvariantNK
+end InvariantHermitian
 
 end QOU.Eightfold.ButruilleNK

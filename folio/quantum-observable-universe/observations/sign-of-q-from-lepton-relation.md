@@ -9,4 +9,4 @@
 
 The [Planck constant](#def:quantum-planck-constant) $\hbar_q = 1 - q^{-1}$ does, since $\hbar_{-q} = 2 - \hbar_q$. In the [lepton relation](#conj:muon-lepton-relation) $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$, suppose that the mass ratio is larger than $\mathrm{Vol}(4_1)$. Then $\hbar_q^2 < 1$, and by item 3 a real $q$ is positive. So for real $q_0$ the sign follows from the lepton relation, which is itself a conjecture, and this inequality.
 
-**What stays open.** Write $\hbar_q^2 = s^2$ with $0 < s < 1$. By item 4 the solutions are $q = 1/(1 - s) > 1$ and $q = 1/(1 + s) < 1$. Both are positive, and they are not inverse to each other, since their product is $1/(1 - s^2)$. That $q_0$ is the one greater than $1$ is a choice.
+**What stays open.** Write $\hbar_q^2 = s^2$ with $0 < s < 1$. By item 4 the solutions are $q = 1/(1 - s) > 1$ and $q = 1/(1 + s) < 1$. Both are positive, and they are not inverse to each other, since their product is $1/(1 - s^2)$. The lepton relation alone does not choose between them. Together with the proton relation it gives [$q_0 > 1$](#prop:q-above-one-from-mass-relations).
