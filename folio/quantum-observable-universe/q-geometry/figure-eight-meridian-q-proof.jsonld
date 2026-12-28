@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-figure-eight-meridian-q",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:figure-eight-meridian-q",
+  "kind": "proof",
+  "title": "Proof: The tetrahedra of the figure-eight complement when the meridian scales by $q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-meridian-q"
+  ],
+  "text": "figure-eight-meridian-q-proof.md",
+  "provenance": "authored"
+}

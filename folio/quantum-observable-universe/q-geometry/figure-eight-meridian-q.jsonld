@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-figure-eight-meridian-q",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:figure-eight-meridian-q",
+  "kind": "theorem",
+  "title": "The tetrahedra of the figure-eight complement when the meridian scales by $q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-ideal-triangulation",
+    "papers/quantum-observable-universe/blocks/prop-gluing-criterion"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-figure-eight-meridian-q"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/murakami-h2010",
+    "references/neumann-zagier1985"
+  ],
+  "tags": [
+    "figure-eight",
+    "gluing-equations",
+    "holonomy",
+    "deformation",
+    "golden-ratio"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.QTetrahedron.figure_eight_meridian",
+  "text": "figure-eight-meridian-q.md",
+  "provenance": "authored"
+}

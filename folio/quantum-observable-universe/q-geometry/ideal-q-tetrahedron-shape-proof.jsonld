@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ideal-q-tetrahedron-shape",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ideal-q-tetrahedron-shape",
+  "kind": "proof",
+  "title": "Proof: The angles of the ideal $q$-tetrahedron, and its mirror image",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-ideal-q-tetrahedron-shape"
+  ],
+  "text": "ideal-q-tetrahedron-shape-proof.md",
+  "provenance": "authored"
+}

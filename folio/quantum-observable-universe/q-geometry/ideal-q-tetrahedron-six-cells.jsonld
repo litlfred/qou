@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ideal-q-tetrahedron-six-cells",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ideal-q-tetrahedron-six-cells",
+  "kind": "proposition",
+  "title": "Six ideal $q$-tetrahedra around an edge, two at each angle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-ideal-q-tetrahedron-shape"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ideal-q-tetrahedron-six-cells"
+  ],
+  "tags": [
+    "ideal-tetrahedron",
+    "edge-valence",
+    "q-deformation"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.QTetrahedron.six_cells_iff",
+  "text": "ideal-q-tetrahedron-six-cells.md",
+  "provenance": "authored"
+}
