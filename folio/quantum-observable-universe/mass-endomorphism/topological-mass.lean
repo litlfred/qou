@@ -47,16 +47,8 @@ structure MassDecomposition (R : Type*) [NormedCommRing R] where
       as τ(x) + (x - τ(x)), so tr(x) = tr(τ(x)) + tr(x - τ(x)). -/
   decomposition : totalTrace = descendedTrace + transientTrace
 
-/-- **Topological Decomposition of Mass** (trace-level):
-
-    From the algebraic decomposition `tr = tr_desc + tr_trans`,
-    the mass decomposes as:
-    `m(γ) = ‖tr_desc + tr_trans‖`
-
-    The triangle inequality gives:
-    `m(γ) ≤ ‖tr_desc‖ + ‖tr_trans‖`
-
-    This is always valid. -/
+/-- The norm of the trace value is `‖tr_desc + tr_trans‖`, and the triangle inequality bounds it by
+    `‖tr_desc‖ + ‖tr_trans‖`. -/
 -- Ref: [leitner2026] §3, Theorem: Topological decomposition of mass
 theorem mass_upper_bound (md : MassDecomposition R) :
     categoricalMass md.totalTrace ≤
