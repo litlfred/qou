@@ -5,11 +5,12 @@ export default proposition({
   label: "prop:hecke-simple-modules-restricted",
   title: "The simple modules of the Hecke algebra are labelled by restricted partitions",
   proofs: ["prf:hecke-simple-modules-restricted"],
-  lean: { ref: "qou:QOU.BraidKnot.MurphyRestricted.simple_classification_anyRing", validation: "leanok" },
+  lean: { ref: "qou:QOU.BraidKnot.MurphyRestricted.simple_modules_every_item", validation: "leanok" },
   uses: ["prop:murphy-basis"],
   cites: ["dipper-james1986", "mathas1999"],
   tags: ["hecke-algebra", "root-of-unity", "simple-modules", "cellular", "ring-first"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidKnot.MurphyRestricted.simple_modules_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21256." },
     {
       kind: "status",
       date: "2026-12-23",
