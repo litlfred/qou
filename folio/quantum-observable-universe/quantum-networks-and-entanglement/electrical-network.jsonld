@@ -25,6 +25,7 @@
   ],
   "defines": [
     "electrical-network",
+    "network-response",
     "effective-resistance"
   ],
   "leanRef": "qou:MathlibExt.Electrical.ConstructiveStrata.RingNet",

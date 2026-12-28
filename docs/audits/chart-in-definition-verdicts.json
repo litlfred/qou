@@ -284,8 +284,8 @@
    "chart": 1,
    "matrix": 4
   },
-  "reason": "resistance is a relation between potentials and currents; the page grounds a vertex and inverts a matrix",
-  "verdict": "restate"
+  "reason": "response and resistance are relations between potentials and currents; the matrix is a theorem (prop:network-response-elimination)",
+  "verdict": "sound"
  },
  "def:electron-knot": {
   "counts": {

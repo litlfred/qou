@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-networks-and-entanglement/network-response-elimination",
+    "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/network-response-elimination"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6e618f7016d5",
+          "ts": "610e127457b3",
+          "lean": "3c2fe31aba91",
+          "lean_statement": "5a5d1c298407"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "63691be7f92861eec786d66af65b5ca32424837e",
+        "evidence": "Read page, proof page and Lean term by term. Item 1 = boundaryResponse_of_subset and eliminate_comm; item 2 = isResistance_effResUnit under (u : R) = kirchhoffTreePoly N r (T_r a unit); displayed formula = effResUnit unfolded (clearedGreen is the adjugate, 0 at r); item 3 = effResUnit_eq_effResUnit. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "6e618f7016d5",
+          "ts": "610e127457b3",
+          "lean": "3c2fe31aba91",
+          "lean_statement": "5a5d1c298407"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "63691be7f92861eec786d66af65b5ca32424837e",
+        "evidence": "Read page, proof page and Lean term by term. Item 1 = boundaryResponse_of_subset and eliminate_comm; item 2 = isResistance_effResUnit under (u : R) = kirchhoffTreePoly N r (T_r a unit); displayed formula = effResUnit unfolded (clearedGreen is the adjugate, 0 at r); item 3 = effResUnit_eq_effResUnit. Axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

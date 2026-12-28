@@ -124,8 +124,7 @@
   "basis": 1
  },
  "def:electrical-network": {
-  "chart": 1,
-  "matrix": 4
+  "matrix": 3
  },
  "def:electron-knot": {
   "basis": 1

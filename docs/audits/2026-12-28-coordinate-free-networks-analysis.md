@@ -71,6 +71,8 @@ A crossing and its inverse cancel in parallel exactly when their conductances ad
 
 `fig:collision-network-class` already reports this: values with signs were unchanged on every rewriting tested, values with `q` and `q⁻¹` changed. No page states which network a particle has, and the invariance with signs is reported there as tested, not proved or cited by key. The Lam–Pylyavskyy relation is a third situation: the braid move holds with a *change of parameters*.
 
+**This does not contradict `FacetLidCone.lean`.** There the weights `q` and `q⁻¹` are the conductances of an upper and a lower lid over a facet, and `lidCone_swap` proves that exchanging the two lids keeps the resistance. That is a symmetry of one fixed network. The table above compares two *different* networks, written from two words of one braid, and those have different resistances. A network whose conductances come from the geometry needs no choice of word.
+
 ## 4. One sentence to correct
 
 `prop:kron-groebner-elimination` says that node elimination "is therefore the degree-1 commutative shadow of noncommutative Gröbner–Shirshov reduction in the Hecke algebra". The four proved items concern the commutative side only. The table that follows is an analogy; no map from the Hecke rewriting system to the Kirchhoff ideal is given. The two sides share the general theorem (confluence gives a unique normal form), and the relation of Lam and Pylyavskyy is a proved link of another kind. The word "therefore" should go, or a map should be supplied.

@@ -1400,6 +1400,7 @@ import MathlibExt.Electrical.NetworkVector
 import MathlibExt.Electrical.NoncrossingVectors
 import MathlibExt.Electrical.OrbitDensity
 import MathlibExt.Electrical.PositiveForm
+import MathlibExt.Electrical.ResistanceReading
 import MathlibExt.Electrical.SeriesParallel
 import MathlibExt.Electrical.SerreAlgebra
 import MathlibExt.Electrical.SerreRoots

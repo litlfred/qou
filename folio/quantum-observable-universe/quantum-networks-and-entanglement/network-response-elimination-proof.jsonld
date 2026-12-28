@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-network-response-elimination",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:network-response-elimination",
+  "kind": "proof",
+  "title": "Proof of elimination in any order",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-network-response-elimination",
+    "papers/quantum-observable-universe/blocks/def-electrical-network"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.network_response_elimination",
+  "text": "network-response-elimination-proof.md",
+  "provenance": "authored"
+}
