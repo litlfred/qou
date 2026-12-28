@@ -99,3 +99,7 @@ Plan for the two open cases (not proved yet):
 2026-12-28 (11): the model S³ × S³, on branch claude/project-thread-e5cdx0-nk20 (owner tap 2026-12-28 01:42Z). The owner is asked on one card whether to open and merge it.
 - SU(2) × SU(2) with its invariant strict nearly Kähler structure is a `HomogeneousModel (SU 2 × SU 2) ⊥` (ButruilleModelS3S3). The step from invariant data at a point to the manifold is general (InvariantNearlyKahler): each other model needs one chart, an invariant coframe and the algebra at the point.
 - Still missing for Theorem 1: uniqueness on S³ × S³ (Prop. 2.5), S⁶, CP³, the flag manifold, Myers-Steenrod, coverings.
+
+2026-12-28 (12): the model S³ × S³ is PR #21141 (DR-3608). Its uniqueness (Prop. 2.5) is proved on branch claude/project-thread-e5cdx0-nk21: `uniqueInvariant_modelS3S3`. The owner is asked on one card whether to open and merge it.
+- General for all four models: `InvariantNK.exists_data`, an invariant structure is the structure of its data at the base point.
+- Still missing for Theorem 1: S⁶, CP³, the flag manifold, each with uniqueness; Myers-Steenrod; coverings.
