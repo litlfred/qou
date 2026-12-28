@@ -2,7 +2,7 @@ Let $R$ be a nonzero commutative Noetherian ring and $q$ a unit of $R$. Then the
 $$
   B(a, b) = a_1 b_1 - a_2 b_2 + (2a_3b_3 - a_3b_4 - a_4b_3 + 2a_4b_4).
 $$
-The fundamental doublet $V$ has the weights $\pm(1, 0; 0, 0)$, and the Haar object is $A = \mathrm{End}(U) \cong M_2(R)$ for a doublet $U$ in the weights $\pm(1, 1; 0, 0)$. If $q^2 \neq 1$, the braiding of $V$ with itself does not square to the identity.
+The fundamental doublet $V$ has the weights $\pm(1, 0; 0, 0)$, and the Haar object is $A = \mathrm{End}(U) \cong M_2(R)$ for a doublet $U$ in the weights $\pm(1, 1; 0, 0)$. If $q^2 \neq 1$, the braiding of $V$ with itself does not square to the identity, so the model satisfies the whole of condition 5. If $q^2 = 1$, the braiding squares to the identity and the chirality in condition 5 fails.
 
 **Remark.** The following is not part of the proved statement. The measurability condition $c_1 = c_2 = 0$ holds for a realisation in which the adjoint object is the adjoint bundle of a principal $\mathrm{SU}(2)$-bundle over a compact oriented manifold with $c_1 = c_2 = 0$, since its Chern classes are then those of the bundle ([axiom 3](#lem:qou-exists-axiom-3)).
 
