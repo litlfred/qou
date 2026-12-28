@@ -77,17 +77,22 @@ def solve_ew_nv(qv: mpf, dps: int = 80) -> mpf:
 
 
 def solve_alpha_em(qv: mpf, dps: int = 80) -> mpf:
-    """Bring-Schwinger EM fixed point (AlphaEmT35Linchpin / BringSchwingerNormalizationDerivation)."""
+    """Bring-Schwinger EM fixed point on the Form C cubic (owner tap "Move them all to Form C",
+    2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger). Was the Form B branch
+    (c_2 = 0) of AlphaEmT35Linchpin / BringSchwingerNormalizationDerivation until 2026-12-27."""
     qi = mpf(1) / qv
-    hbar_sq = (qv - qi) ** 2  # Form-B cubic coefficient h^2, h = q - 1/q (owner cards 2026-12-18/19); name kept for the call below
+    h_sq = (qv - qi) ** 2
     q2 = q_int_at(2, q=qv, dps=dps)
     q9 = q_int_at(9, q=qv, dps=dps)
     q10 = q_int_at(10, q=qv, dps=dps)
     t_em = qv * q9 * q10 + mpf(2) / (mpf(3) * mp.pi)
     h_norm = q2 / (mpf(8) * mp.pi)
-    from exact_algebraic import schwinger_branch
-    alpha_em = schwinger_branch(t_em, h_norm, hbar_sq, s=1, dps=dps)
-    assert abs(mpf(1) / alpha_em - (t_em + alpha_em * h_norm * (mpf(1) - hbar_sq * alpha_em))) < mpf("1e-65")
+    c2 = h_norm * (mp.zeta(3) - mp.polylog(3, qi ** 2)) / (mpf(8) * mp.pi)
+    from alpha_em_form_c import alpha_form_c
+    with mp.workdps(dps):
+        alpha_em = alpha_form_c(qv)
+    resid = (c2 - h_norm * h_sq) * alpha_em ** 3 + h_norm * alpha_em ** 2 + t_em * alpha_em - 1
+    assert abs(resid) < mpf("1e-65")
     return alpha_em
 
 
