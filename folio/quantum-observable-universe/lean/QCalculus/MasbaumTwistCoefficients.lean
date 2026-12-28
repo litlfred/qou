@@ -126,7 +126,8 @@ theorem newton_eval {x : ℕ → K} (hx : Pairwise fun i j => IsUnit (x i - x j)
     ∑ n ∈ range (m + 1), dividedDiff x f n * newtonP x n (x m) = f m := by
   unfold dividedDiff
   simp_rw [sum_mul]
-  rw [range_eq_Ico, ← sum_Ico_Ico_comm 0 (m + 1)]
+  simp only [range_eq_Ico]
+  rw [← sum_Ico_Ico_comm 0 (m + 1)]
   have h : ∀ i ∈ Ico 0 (m + 1), ∑ j ∈ Ico i (m + 1), f i * Ring.inverse (nodeQ x j i) * newtonP x j (x m) =
       if i = m then f i else 0 := by
     intro i hi

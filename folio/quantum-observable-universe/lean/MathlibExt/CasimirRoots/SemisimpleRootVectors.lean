@@ -100,7 +100,7 @@ theorem isPositive_of_isKilling [DecidableEq (Dual K H)] {Φ P : Finset (Dual K 
     have e : α.toLinear = (-(m⁻¹ * n)) • β.toLinear := by
       have := congrArg (m⁻¹ • ·) h
       simp only [smul_add, smul_smul, inv_mul_cancel₀ hm, one_smul, smul_zero] at this
-      rw [neg_smul]; exact eq_neg_of_add_eq_zero_left this
+      exact (eq_neg_of_add_eq_zero_left this).trans (neg_smul _ _).symm
     rcases eq_neg_or_eq_of_eq_smul β α a1 _ (funext fun y => LinearMap.congr_fun e y) with h4 | h4
     · exact h3 _ hw (by rw [← Weight.toLinear_neg, ← h4]; exact hv)
     · exact hne (by rw [h4])
@@ -121,7 +121,9 @@ theorem exists_rootVectors [DecidableEq (Dual K H)] : ∃ (Φ P : Finset (Dual K
   have h00 : ∀ v ∈ hfin.toFinset, v ≠ 0 := fun v hv h => by
     obtain ⟨α, h2, h3⟩ := (hΦ v).1 hv
     exact h2 (Weight.coe_toLinear_eq_zero_iff.1 (h3.trans h))
-  obtain ⟨P, p1, p2, p3⟩ := exists_half hfin.toFinset hneg fun v hv h => h00 v hv ((self_eq_neg K _).1 h.symm)
+  obtain ⟨P, p1, p2, p3⟩ := exists_half hfin.toFinset hneg fun v hv h => h00 v hv (by
+    have h2 : (2 : K) • v = 0 := by rw [two_smul]; nth_rw 1 [← h]; exact neg_add_cancel v
+    exact (smul_eq_zero.1 h2).resolve_left two_ne_zero)
   have key : ∀ v ∈ hfin.toFinset, ∃ e f : L, e ∈ rootSpace H v ∧ f ∈ rootSpace H (-v : Dual K H) ∧ killingForm K L e f = 1 := fun v hv => by
     obtain ⟨α, h2, rfl⟩ := (hΦ v).1 hv
     obtain ⟨e, he, he0⟩ := α.exists_ne_zero
