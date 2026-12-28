@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.RingTheory.Polynomial.Chebyshev
 import Mathlib.Tactic.LinearCombination
 
@@ -17,7 +16,7 @@ crossing coefficients `(c_n, d_n)` satisfy the recurrence
 
 over the ground ring `R_q = ℤ[q, q⁻¹]`.  The recurrence is not only a definition here:
 
-* `crossing_pow`: `(c_n, d_n)` are the entries of the `n`-th power of the bare crossing matrix;
+* `crossingStep_iterate`: `n` crossings act on a pair by the transfer matrix `T(c_n, d_n)`;
 * `sigma_pow`: `σ^n = c_n σ + d_n` for every `σ` with `σ² = h σ + 1`;
 * `cCoeff_eq_chebyshev`: `c_{n+1} = i^{-n} U_n(i h / 2)`, stated with the rescaled Chebyshev
   polynomial `S_n(x) = U_n(x / 2)`, in any ring with an element `i`, `i² = -1`.
@@ -67,21 +66,21 @@ theorem dCoeff_succ (n : ℕ) : dCoeff (n + 1) = cCoeff n := rfl
 theorem chebyshev_base : chebyshevTorusCoefficients 1 = (1, 0) := by
   simp [chebyshevTorusCoefficients]
 
-/-- The transfer matrix `T(c, d)` of a crossing. -/
-def crossing (c d : R_q) : Matrix (Fin 2) (Fin 2) R_q :=
-  !![c * (qParam - qInvParam) + d, c; c, d]
+/-- A bare crossing acting on a pair, `(x, y) ↦ (h x + y, x)` with `h = q - q⁻¹`. -/
+def crossingStep (v : R_q × R_q) : R_q × R_q :=
+  ((qParam - qInvParam) * v.1 + v.2, v.1)
 
-/-- The coefficients are the entries of the matrix power: `T(1, 0)^n = T(c_n, d_n)`. -/
-theorem crossing_pow (n : ℕ) : crossing 1 0 ^ n = crossing (cCoeff n) (dCoeff n) := by
+/-- `n` crossings in a row act by the transfer matrix `T(c_n, d_n)`:
+    `(x, y) ↦ ((c_n h + d_n) x + c_n y, c_n x + d_n y)`. -/
+theorem crossingStep_iterate (n : ℕ) (x y : R_q) :
+    crossingStep^[n] (x, y) =
+      ((cCoeff n * (qParam - qInvParam) + dCoeff n) * x + cCoeff n * y,
+        cCoeff n * x + dCoeff n * y) := by
   induction n with
-  | zero =>
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [crossing, cCoeff, dCoeff, chebyshevTorusCoefficients]
+  | zero => simp [cCoeff, dCoeff, chebyshevTorusCoefficients]
   | succ n ih =>
-    rw [pow_succ, ih, cCoeff_succ, dCoeff_succ]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [crossing, Matrix.mul_apply, Fin.sum_univ_two]
+    rw [Function.iterate_succ_apply', ih, cCoeff_succ, dCoeff_succ]
+    ext1 <;> simp only [crossingStep] <;> ring
 
 /-- The coefficients expand the power of the generator: `σ^n = c_n σ + d_n` whenever
     `σ² = (q - q⁻¹) σ + 1`. -/
