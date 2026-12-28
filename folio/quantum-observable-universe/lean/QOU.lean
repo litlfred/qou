@@ -2708,6 +2708,7 @@ import QOU.BraidsAndKnots.AssociatorLaws.Twist
 import QOU.BraidsAndKnots.BlockMultiplicativityVFree
 import QOU.BraidsAndKnots.BlockResiduesAlgebra
 import QOU.BraidsAndKnots.BorromeanConnectedPart
+import QOU.BraidsAndKnots.BorromeanCoreLeastAction
 import QOU.BraidsAndKnots.BorromeanPairwiseLinking
 import QOU.BraidsAndKnots.BoundedDegreeCoulomb
 import QOU.BraidsAndKnots.BraidClosurePlacement
