@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_LeanRefMigrate.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/fake-degree-parity",
+    "sha": "5cc253c5ef6303e5154c3d0c790f035d6cc3d478",
+    "pr": "claude/fake-degree-parity",
+    "run": "52302623907"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_LeanRefMigrate",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Migrate legacy lean.ref shapes",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "inLane": "https://litlfred.github.io/qou/process/Process_PrepareMerge/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_3"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_4"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

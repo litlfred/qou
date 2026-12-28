@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/proof-status-tracking.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/fake-degree-parity",
+    "sha": "5cc253c5ef6303e5154c3d0c790f035d6cc3d478",
+    "pr": "claude/fake-degree-parity",
+    "run": "52302623907"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/proof-status-tracking",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "proof-status-tracking",
+      "title": "Proof Status Tracking",
+      "description": "Track formalization status, per-block QA sidecars (<block>.qa.json), Lean static declaration/sorry/axiom censuses, KG import-DAG & Reservoir library readiness, and Python computation witness staleness across folio/.",
+      "instructionsPath": "skills/local/proof-status-tracking.md",
+      "instructionLines": 89,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

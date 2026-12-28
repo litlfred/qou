@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/diff.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/fake-degree-parity",
+    "sha": "5cc253c5ef6303e5154c3d0c790f035d6cc3d478",
+    "pr": "claude/fake-degree-parity",
+    "run": "52302623907"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/diff",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "diff",
+      "title": "Diff (qou overlay)",
+      "description": "qou overlay of the folio-assistant-core `diff` skill: show what changed, block by block, with viewer links, changelog and undo impact. Holds only qou's folder, server command and links.",
+      "instructionsPath": "skills/local/diff.md",
+      "instructionLines": 43,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
