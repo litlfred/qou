@@ -1,6 +1,6 @@
-The 3-cycle braid words $\sigma_1\sigma_2$ and $\sigma_2\sigma_1$ rotate all three colour tubes uniformly with rate $\dot\psi = \pm q$. The trajectory traces a helix on a Heegaard torus $T^2 \subset S^3$. The trajectory completes a $T_{2,3}$ torus knot (trefoil). 
+The 3-cycle braid words $\sigma_1\sigma_2$ and $\sigma_2\sigma_1$ rotate all three colour tubes uniformly with rate $\dot\psi = \pm q$. The trajectory traces a helix on a Heegaard torus $T^2 \subset S^3$. The closed trajectory is the torus knot $T(3,1)$, which is the unknot: each strand advances by a third of a turn, so the curve closes up after three passes and winds once in the other direction. The trefoil $T(3,2)$ is the closure of $(\sigma_1\sigma_2)^2$, the same rotation carried out twice.
 
-The complement of any torus knot admits a Seifert fibration. It supports no hyperbolic structure, meaning $V_{\mathrm{hyp}}(T_{m,n}) = 0$. The global-vortex flow maintains parallel strands, aligns with the Hopf fibre, and closes onto the Heegaard torus, guaranteeing a Seifert-fibered complement.
+The complement of any torus knot admits a Seifert fibration. It supports no hyperbolic structure, and its [volume is zero](#prop:torus-link-simplicial-volume-zero), meaning $V_{\mathrm{hyp}}(T_{m,n}) = 0$. The global-vortex flow maintains parallel strands, aligns with the Hopf fibre, and closes onto the Heegaard torus, guaranteeing a Seifert-fibered complement.
 
 Consequently, torus configurations have [vacuum volume scale](#def:vacuum-volume-scale) $0$. Their mass is a trace and need not vanish.
 
