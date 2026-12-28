@@ -1409,6 +1409,7 @@ import MathlibExt.FibreCoendTwist
 import MathlibExt.FibreIsomGerbe
 import MathlibExt.FibrePowers
 import MathlibExt.FirstCoordinateShift
+import MathlibExt.FiveTermUnitCircle
 import MathlibExt.FiveTwoCubicSignature
 import MathlibExt.FiveTwoFiveTermArguments
 import MathlibExt.FiveTwoLevelSevenLadder
@@ -4401,6 +4402,7 @@ import QOU.LiftingDescent.SmoothAlgebra
 import QOU.LiftingDescent.TangentNoIntegral
 import QOU.LiftingDescent.TangentTorsors
 import QOU.LiftingDescent.Torsion
+import QOU.LiftingDescent.TowerLifting
 import QOU.LiftingDescent.TwistedDeformation
 import QOU.LiftingDescent.TwistedEquivalence
 import QOU.LiftingDescent.UqSl2Bialgebra
@@ -10164,6 +10166,8 @@ import QOU.Transcendental.MassTheory.CatalanConstantFold
 import QOU.Transcendental.MassTheory.CatalanConstantPos
 import QOU.Transcendental.MassTheory.CategoricalMassAtOneReal
 import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
+import QOU.Transcendental.MassTheory.Cl2PentagonUnitCircle
+import QOU.Transcendental.MassTheory.Cl2PentagonUnitCircle.ClosureIff
 import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.AnalyticOnNhdReflCombo
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.BallHalfSubsetReflDomain
@@ -11453,6 +11457,7 @@ import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsWithinLtOne
 import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsZero
 import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoOneSubNhdsWithinLtOne
 import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLogMulLogOneSubNhdsWithinLtOne
+import QOU.Transcendental.MathlibExt.DilogSeriesSummableIff
 import QOU.Transcendental.MathlibExt.DiscreteLinearGroup
 import QOU.Transcendental.MathlibExt.Dolbeault
 import QOU.Transcendental.MathlibExt.Dolbeault.DzAdd
