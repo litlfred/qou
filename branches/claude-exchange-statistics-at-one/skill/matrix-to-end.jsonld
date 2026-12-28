@@ -1,0 +1,25 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/matrix-to-end.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/exchange-statistics-at-one",
+    "sha": "5befea0ac5b1983c5698103c18a9d667564f0431",
+    "pr": "claude/exchange-statistics-at-one",
+    "run": "52346503924"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/matrix-to-end",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "matrix-to-end",
+      "title": "Matrix to End",
+      "description": "Strangler technique (owner 2026-12-12): restate Lean Matrix statements over Module.End / LinearMap.trace / LinearMap.det, keep entry literals in a thin concrete file; applicability test, shard procedure, ranking.",
+      "instructionsPath": "skills/local/matrix-to-end.md",
+      "instructionLines": 137,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-knot-atom-diagrams.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/exchange-statistics-at-one",
+    "sha": "5befea0ac5b1983c5698103c18a9d667564f0431",
+    "pr": "claude/exchange-statistics-at-one",
+    "run": "52346503924"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-knot-atom-diagrams",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-knot-atom-diagrams",
+      "path": "simulators/knot_atom_diagrams.html",
+      "assetRole": "simulator",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/simulators"
+    }
+  ]
+}

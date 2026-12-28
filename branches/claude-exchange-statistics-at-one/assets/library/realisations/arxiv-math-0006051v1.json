@@ -1,0 +1,162 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0006051v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0006051v1#corollary:2.2",
+   "kind": "corollary",
+   "number": "2.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.PadicPolylog.besser_corollary_2_2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PadicPolylog/BesserCorollary22.lean",
+      "line": 37
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.PadicPolylog.BesserCorollary22",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PadicPolylog.BesserCorollary22/MathlibExt.PadicPolylog.besser_corollary_2_2",
+     "description": {
+      "layer": "L2",
+      "text": "**Besser, Corollary 2.2.** Let `p` be odd and `α` a root of unity in `W = WittVector p k` with\n`1 - α` a unit. Then `Li_n(α) ∈ p^n W`, and `p^{-n} Li_n(α) ≡ -li_n(σ(α)) / (1 - α)` modulo `p`,\nwhere `σ` is the inverse Frobenius.\n\nThe proof in the source uses that `α` has order prime to `p`. This is true for odd `p`; the source\nneeds only `p > n + 1`. For `p = 2` it fails for `α = -ζ` with `ζ` of odd order, and\n`besser_corollary_2_2_of_pow_eq` covers the `α` of odd order."
+     },
+     "usedBy": [
+      {
+       "label": "rem:q-dilog-three-contexts",
+       "title": "$\\\\mathrm{Li}_2^q$ in $\\\\mathbb{F}_p$, $\\\\mathbb{Q}_p$, $\\\\mathbb{C}_p$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:q-dilog-three-contexts"
+      }
+     ]
+    }
+   ],
+   "name": "Reduction at roots of unity",
+   "pages": "2-3",
+   "section": "The proof",
+   "sectionFile": "sections/sec-001-2-the-proof.md",
+   "excerpt": {
+    "text": "For a root of unity alpha in W with |alpha-1| = 1, Li_n(alpha) lies in p^n W and p^{-n} Li_n(alpha) is congruent to -li_n(sigma(alpha))/(1-alpha) modulo p, with sigma the inverse Frobenius.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0006051v1#proposition:2.1",
+   "kind": "proposition",
+   "number": "2.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.PadicPolylog.besser_proposition_2_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PadicPolylog/BesserProposition21.lean",
+      "line": 36
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.PadicPolylog.BesserProposition21",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PadicPolylog.BesserProposition21/MathlibExt.PadicPolylog.besser_proposition_2_1",
+     "description": {
+      "layer": "L2",
+      "text": "**Besser, Proposition 2.1.** Let `W = WittVector p k` be embedded in a complete ultrametric\nnormed `ℚ_p`-algebra, and let `z ∈ W` with `1 - z` a unit. Then `Li_n(z) - Li_n(z^p) / p^n` lies in\n`W`, and it reduces modulo `p` to `(1 - z^p)⁻¹ li_n(z)`.\n\nThe source takes `k` an algebraic closure of `𝔽_p`, `R = ℂ_p` and `|z| = |z - 1| = 1`. Here `k` is\nany perfect field of characteristic `p`, and `z` need not be a unit."
+     },
+     "usedBy": [
+      {
+       "label": "rem:q-dilog-three-contexts",
+       "title": "$\\\\mathrm{Li}_2^q$ in $\\\\mathbb{F}_p$, $\\\\mathbb{Q}_p$, $\\\\mathbb{C}_p$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:q-dilog-three-contexts"
+      }
+     ]
+    }
+   ],
+   "name": "Coleman's polylogarithm without its Euler factor is integral",
+   "pages": "2-3",
+   "section": "The proof",
+   "sectionFile": "sections/sec-001-2-the-proof.md",
+   "excerpt": {
+    "text": "For z in the Witt vectors W of the algebraic closure of F_p with |z| = |z-1| = 1, Li_n(z) - Li_n(z^p)/p^n lies in W and reduces modulo p to li_n(z)/(1-z^p), with li_n(z) the sum of z^k/k^n for 0 < k < p.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0006051v1#proposition:2.1",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "2.1",
+    "pages": "2-3",
+    "lean": [
+     {
+      "name": "MathlibExt.PadicPolylog.besser_proposition_2_1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PadicPolylog.BesserProposition21/MathlibExt.PadicPolylog.besser_proposition_2_1"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0006051v1#corollary:2.2",
+    "kind": "corollary",
+    "status": "proved",
+    "number": "2.2",
+    "pages": "2-3",
+    "lean": [
+     {
+      "name": "MathlibExt.PadicPolylog.besser_corollary_2_2",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PadicPolylog.BesserCorollary22/MathlibExt.PadicPolylog.besser_corollary_2_2"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 28,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PadicPolylog",
+     "files": 24,
+     "href": "https://github.com/litlfred/qou/tree/5befea0ac5b1983c5698103c18a9d667564f0431/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PadicPolylog"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/PadicPolylog",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/5befea0ac5b1983c5698103c18a9d667564f0431/folio/quantum-observable-universe/lean/MathlibExt/PadicPolylog"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5befea0ac5b1983c5698103c18a9d667564f0431/folio/quantum-observable-universe/quantum-observable-universes"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Finite and p-adic polylogarithms",
+  "reference": "besser2000",
+  "authors": [
+   "Amnon Besser"
+  ],
+  "issued": "2000",
+  "url": "https://arxiv.org/abs/math/0006051"
+ }
+}
