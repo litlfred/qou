@@ -41,9 +41,15 @@ include hH
 /-- **The elements `Q_{λ,μ}` span the skein of the annulus.** -/
 theorem span_Q : Submodule.span R (Set.range fun p : YoungDiagram × YoungDiagram => Q hδ H p.1 p.2) = ⊤ := by
   letI := Letters.braided (good hδ)
-  have h0 : h hδ H 0 = 1 := (ext0_nat _ 0).trans (hh_zero (rowM_zero (skein_E (good hδ))))
-  have h0' : h' hδ H 0 = 1 := (ext0_nat _ 0).trans (hh_zero (rowM_zero (skein_F (good hδ))))
-  have key := span_pairDet (R := R) h0 h0' (fun n hn => ext0_neg _ hn) (fun n hn => ext0_neg _ hn)
+  have h0 : h hδ H 0 = 1 := by
+    unfold h hZ
+    exact (ext0_nat _ 0).trans (CategoryTheory.End.ext (hh_zero (rowM_zero (skein_E (good hδ)))))
+  have h0' : h' hδ H 0 = 1 := by
+    unfold h' hZ
+    exact (ext0_nat _ 0).trans (CategoryTheory.End.ext (hh_zero (rowM_zero (skein_F (good hδ)))))
+  have hneg : ∀ n < 0, h hδ H n = 0 := fun n hn => by unfold h hZ; exact ext0_neg _ hn
+  have hneg' : ∀ n < 0, h' hδ H n = 0 := fun n hn => by unfold h' hZ; exact ext0_neg _ hn
+  have key := span_pairDet (R := R) h0 h0' hneg hneg'
   rw [adjoin_rows hδ hH, Algebra.top_toSubmodule] at key
   exact top_le_iff.1 key
 
