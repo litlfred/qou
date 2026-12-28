@@ -6,7 +6,8 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 /-!
 # The Bring universe exists
 
-`bring_curve_exists`: over an algebraically closed field of characteristic zero the function field
+`bring_curve_exists`: over a field `k` of characteristic zero in which every nonconstant polynomial has a root (a
+commutative ring with `IsField k`), the function field
 of Bring's curve has genus 4 and a faithful action of `S₅`, so the category of the
 Descartes theorem is not empty.
 
@@ -25,8 +26,13 @@ namespace QOU.BringsSurface.BringUniverseObject
 open DescartesTheorem UniverseGaugeCategory
 
 /-- **Bring's curve is a curve of genus 4 with a faithful action of `S₅`.** -/
-theorem bring_curve_exists (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] :
+theorem bring_curve_exists {k : Type u} [CommRing k] [hc : CharZero k] (hk : IsField k)
+    (hroot : ∀ p : k[X], p.degree ≠ 0 → ∃ x, p.IsRoot x) :
+    letI := hk.toField
     Nonempty (SymmetricFiveCurve.{u, u} k) := by
+  letI := hk.toField
+  haveI : CharZero k := hc
+  haveI : IsAlgClosed k := IsAlgClosed.of_exists_root k fun p _ hp => hroot p (degree_pos_of_irreducible hp).ne'
   obtain ⟨F, _, _, z, hz⟩ := exists_isBring k
   have h2 : (2 : k) ≠ 0 := two_ne_zero
   have h5 : (5 : k) ≠ 0 := by norm_num
@@ -44,7 +50,9 @@ equivariant map of base curves lifts to a morphism, any two lifts are gauge equi
 terminal in the category of gauge classes, and such an object exists. (3) No object is terminal in the
 category itself. (4) Over a nonzero Noetherian ring in which every `qⁿ - 1` is a unit, `q = s²`, the comodules
 of `O_q(SU(2))` are an observable universe with fundamental object `R²`. -/
-theorem descartes_every_item {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] :
+theorem descartes_every_item {k : Type u} [CommRing k] [hc : CharZero k] (hk : IsField k)
+    (hroot : ∀ p : k[X], p.degree ≠ 0 → ∃ x, p.IsRoot x) :
+    letI := hk.toField
     ((∀ X Y : SymmetricFiveCurve.{u, u} k,
       (∃! e : Y.K ≃ₐ[k] X.K, ∀ π x, e (Y.ρ π x) = X.ρ π (e x)) ∧
         ∃ z : Fin 5 → X.K, IsBring k z ∧ ∀ π i j, X.ρ π (z i / z j) = z (π i) / z (π j)) ∧
@@ -66,10 +74,14 @@ theorem descartes_every_item {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
       (quModel (isHaar_haarState hq)).transcribedHopfHaar.obj = aObj s ∧
       (qouModel hq).fundamentalSource = vObj s ∧ (qouModel hq).exteriorSquareProj = capC s ∧
       (qouModel hq).twistScalar = (s : R) ^ 3 := by
-  refine ⟨⟨descartes_base_curve, bring_curve_exists k, fun X => by rw [X.genus_eq]; norm_num⟩,
+  letI := hk.toField
+  haveI : CharZero k := hc
+  haveI : IsAlgClosed k := IsAlgClosed.of_exists_root k fun p _ hp => hroot p (degree_pos_of_irreducible hp).ne'
+  have curve := bring_curve_exists hk hroot
+  refine ⟨⟨descartes_base_curve, curve, fun X => by rw [X.genus_eq]; norm_num⟩,
     fun {R} _ _ {q} _ => ?_, fun {R} _ _ _ s hq =>
       ⟨hq 2 two_pos, rfl, rfl, rfl, rfl, rfl⟩⟩
   obtain ⟨-, ⟨a, b, c⟩, d⟩ := descartes_universes (k := k) (R := R) (q := q)
-  exact ⟨a, b, c, d, (bring_curve_exists k).map fun C => ⟨C⟩⟩
+  exact ⟨a, b, c, d, curve.map fun C => ⟨C⟩⟩
 
 end QOU.BringsSurface.BringUniverseObject
