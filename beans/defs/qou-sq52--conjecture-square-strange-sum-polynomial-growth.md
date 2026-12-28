@@ -189,3 +189,29 @@ L(x) = ∏_{k<N} [[b(qᵏx), c(qᵏx)], [1, 0]] is the loop matrix around μ_N, 
   and it has no free parameter: ζ is tied to N. So route 2 reduces to route 1, or is circular.
 - Status: the bound on S reduces exactly to polynomial bounds on L′(1) and w′(1) at a root of unity.
   These hold numerically (d_N = −4N + O(√N)) but are unproved.
+
+## Dec 28 (end): double-sum closed form, and the summary of what is proved and what is left
+
+- Double sum (exact; checked mod a prime for j ≤ 8 at two random (p, x)). Let G(z) = Σ_j U_j z^j and G = F/(z; p)_∞.
+  The x-recurrence then becomes a FIRST-order q-difference equation, F(z) = (p²z; p)_∞ − xpz F(pz) + x²pz F(p²z).
+  Its coefficients obey f_n = e_n − x pⁿ(1 − x p^{n−1}) f_{n−1}. Solving gives
+  U_j(x) = Σ_{m+l+r=j} (−1)^{m+l} x^l p^{m(m+3)/2 + l(l+1)/2 + ml} (x pᵐ; p)_l / ((p; p)_m (p; p)_r).
+  At x = 1 this must reduce to the finite Rogers–Ramanujan sum Σ_k p^{k²}[j, k]. For that sum, Bressoud's and Schur's polynomial
+  identities are the literature (see e.g. arXiv math/0701802, arXiv 1608.01294).
+- Why it does not bound S: at a primitive N-th root the denominators (p; p)_m and (p; p)_r with m, r < N are exponentially small.
+  The termwise maximum at x = 1 grows like e^{≈0.63N} (rate 0.600, 0.620, 0.631 at N = 100, 200, 400).
+  The terms m = N and r = N are 0/0 and cancel in pairs. So this is a Kashaev-type double sum whose size again depends on cancellation.
+  The double-sum route is ruled out as a direct bound.
+
+### Proved (on paper; all N; every step is ring arithmetic in Z[ζ_N])
+1. S = −T₂′(1), where T₂(x) = Σ xⁿ(x; q)_{n+1}(q; q)_n, and T₂ solves the second-order q-difference equation above.
+2. Loop determinant X²(1 − X) and loop trace −X(X² − X + 2). The trace uses the finite Rogers–Ramanujan recurrence (q-Pascal).
+3. det(I − L) = 1 + 2X. At a root of unity T₂ is the unique solution, v = (I − L)⁻¹w, so S is an explicit combination of
+   the entries of L(1), L′(1), w(1) and w′(1), divided by 3. The entries of L(1) are bounded.
+4. The two-variable recurrence U_j = (1 + p − a + a²/p)U_{j−1} − p(1 − a/p)U_{j−2} with a = x p^j, its LU factorisation, and the double sum above.
+
+### Left open (exactly)
+- Polynomial bounds, at a primitive N-th root, on the x-derivatives L′(1) and w′(1). Numerically d_N = −4N + O(√N)
+  with a period-8 Gauss-sum-like oscillation, so these bounds are true in experiment.
+- Ruled out as direct routes: single-sum q-binomial closed forms, q-Zeilberger (circular), the double sum (termwise e^{0.63N}),
+  and termwise bounds on transfer products (e^{0.3N}).
