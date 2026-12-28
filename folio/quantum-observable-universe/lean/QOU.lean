@@ -1479,6 +1479,7 @@ import MathlibExt.InjectiveSquareRegular
 import MathlibExt.IntegerGroup
 import MathlibExt.IntegerLattice
 import MathlibExt.InvariantTensor
+import MathlibExt.InvariantTraceFieldStatements
 import MathlibExt.InverseCosetFunction
 import MathlibExt.JetProlongationTheorem
 import MathlibExt.KLR.Grading
@@ -5902,6 +5903,7 @@ import QOU.PreTranscription.TraceMonoid.PositiveBraids
 import QOU.PreTranscription.TraceMonoid.Prefix
 import QOU.PreTranscription.TraceMonoid.Site
 import QOU.QBeta.ClaspTrace
+import QOU.QBeta.HabiroDigitExpansion
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
@@ -16754,8 +16756,10 @@ import CompactQuantumMetrics.OqSU2CoendStatements
 import QCalculus.HabiroStatements
 import TwistedFrobeniusHopf.PairingStatements
 import QOU.LiftingDescent.GmPrimitiveStatements
+import QOU.LiftingDescent.RecursiveTranscriptionUncertainty
 import HeckeTemperleyLieb.TLModularStatements
 import MathlibExt.IharaBass.EulerStatements
 import QCalculus.HabiroCyclotomicStatements
 import MathlibExt.RibbonScaledTwist
 import MathlibExt.VerticalConnection
+import MathlibExt.CategoricalTime
