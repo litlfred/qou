@@ -3,9 +3,8 @@ import HeckeTemperleyLieb.TwBasisField
 /-!
 # The classical specialisation `H_{n+1}(1) ≅ R[S_{n+1}]`
 
-Work item `qou-gmfz`, the part of `conj:kazhdan-lusztig-classical-limit` that the literature
-gives (Iwahori 1964; Kassel 1995 §X; Mathas 1999 §1.2): at `q = 1` the type-`A` Iwahori–Hecke
-algebra *is* the group algebra of the symmetric group, over every commutative ring.
+Work item `qou-gmfz`, a classical fact (Iwahori 1964; Kassel 1995 §X; Mathas 1999 §1.2):
+at `q = 1` the type-`A` Iwahori–Hecke algebra *is* the group algebra of the symmetric group, over every commutative ring.
 
 * `specialise`: the algebra map `H_{n+1}(1) → R[S_{n+1}]`, `σ_i ↦ s_i`. At `q = 1` the
   quadratic relation `σ_i² = (q - 1) σ_i + q` reads `σ_i² = 1`, and the braid and commutation
