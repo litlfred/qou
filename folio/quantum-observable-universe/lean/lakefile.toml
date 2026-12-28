@@ -1,5 +1,5 @@
 name = "qou"
-defaultTargets = ["MathlibExt", "QCalculus", "TwistedFrobeniusHopf", "ToricConicOpt", "CompactQuantumMetrics", "HeckeTemperleyLieb", "BraidKnotOctonion", "QOU"]
+defaultTargets = ["MathlibExt", "QCalculus", "TwistedFrobeniusHopf", "ToricConicOpt", "CompactQuantumMetrics", "HeckeTemperleyLieb", "BraidKnotOctonion", "ElectricalNetworks", "QOU"]
 
 [leanOptions]
 autoImplicit = false
@@ -54,6 +54,12 @@ moreLeanArgs = ["-s", "65536"]
 name = "BraidKnotOctonion"
 srcDir = "."
 globs = ["BraidKnotOctonion", "BraidKnotOctonion.+"]
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "ElectricalNetworks"
+srcDir = "."
+globs = ["ElectricalNetworks", "ElectricalNetworks.+"]
 moreLeanArgs = ["-s", "65536"]
 
 ################################################################################
