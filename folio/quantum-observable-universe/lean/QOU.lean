@@ -17814,6 +17814,9 @@ import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MarkovLocality
 import BraidKnotOctonion.MassStatesEveryItem
+import HeckeTemperleyLieb.SpechtHookSumZero
+import HeckeTemperleyLieb.SpechtHookDual
+import HeckeTemperleyLieb.SpechtRecognitionEveryItem
 import MathlibExt.ReversibleGates.PairStep
 import MathlibExt.ReversibleGates.BinaryCounter
 import QOU.InformationTheory.QGameOfLifeEveryItem
