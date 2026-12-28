@@ -207,6 +207,8 @@ export default chapter({
         "q-above-one-from-mass-relations-proof",
         "real-q-from-lepton-relation",
         "real-q-from-lepton-relation-proof",
+        "normaliser-power-from-mass-relations",
+        "normaliser-power-from-mass-relations-proof",
         "cone-sum-figure-eight-volume",
         "cone-sum-figure-eight-volume-proof",
         "rem-hbar-square-cone-jackson",
