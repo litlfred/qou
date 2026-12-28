@@ -25,7 +25,7 @@
     "integral",
     "trace-field"
   ],
-  "leanRef": "qou:FiveTwo.sum_re_cLiTwoExt_eq_integral",
+  "leanRef": "qou:QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_integral_every_item",
   "text": "fivetwo-saddle-integral.md",
   "provenance": "authored"
 }

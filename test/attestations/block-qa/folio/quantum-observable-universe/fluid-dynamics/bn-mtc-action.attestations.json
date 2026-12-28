@@ -112,6 +112,22 @@
         "severity": "minor",
         "evidence": "fluid-dynamics/bn-mtc-action.lean: QOU.bnAction is stated for Aut (V ⊗ V), i.e. n = 2; the .md claims every n >= 2.",
         "notes": "Proof .md states the Lean scope; general n needs whiskered braiding with square != 1."
+      },
+      {
+        "field_hash": {
+          "md": "f6602061fe72",
+          "ts": "0cae57be92c4",
+          "lean": "caec730b9877",
+          "lean_statement": "b16892125e32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "24a86a9ac6959afbf758b44ecde82f4c69aef4d7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

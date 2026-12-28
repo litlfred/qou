@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-integral"
   ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_integral_every_item",
   "text": "fivetwo-saddle-integral-proof.md",
   "provenance": "authored"
 }

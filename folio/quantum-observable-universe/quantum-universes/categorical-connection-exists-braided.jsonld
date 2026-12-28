@@ -29,7 +29,7 @@
     "universal-calculus",
     "monoidal-category"
   ],
-  "leanRef": "qou:QOU.CategoricalConnection.UniversalCalculus.universal_calculus",
+  "leanRef": "qou:QOU.CategoricalConnection.UniversalCalculus.universal_calculus_every_item",
   "text": "categorical-connection-exists-braided.md",
   "leanSource": "categorical-connection-exists-braided.lean",
   "provenance": "authored"
