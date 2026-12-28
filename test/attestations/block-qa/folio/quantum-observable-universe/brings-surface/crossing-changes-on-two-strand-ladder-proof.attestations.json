@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "e99540b4640a211e617ff50f2c31da4410bc376f",
         "evidence": "The Lean reference names one theorem that states every part of the page; page, proof and Lean compared part by part"
+      },
+      {
+        "field_hash": {
+          "md": "ff72b5479f51",
+          "ts": "2083febf70d0",
+          "lean": "b83eaa6e776a",
+          "lean_statement": "764032218fd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e754368fd2fbb317ac8bfe27944897edf277d9f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

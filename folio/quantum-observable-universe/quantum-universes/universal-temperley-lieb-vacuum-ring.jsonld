@@ -29,7 +29,7 @@
     "example",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T2TemperleyLiebGram.four_strand_gram",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.Meander.universal_temperley_lieb_every_item",
   "text": "universal-temperley-lieb-vacuum-ring.md",
   "provenance": "authored"
 }

@@ -30,7 +30,7 @@
     "stern-brocot",
     "braid-group"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_lawvere_cuts",
+  "leanRef": "qou:QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_every_item",
   "text": "stern-brocot-lawvere-cuts.md",
   "provenance": "authored"
 }
