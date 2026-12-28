@@ -1,7 +1,6 @@
 import QOU.Core.WordPolygon
 import QOU.Transcendental.PillowSolid.BridgeSpace
 import QOU.Transcendental.PillowSolid.CornerCoord
-import QOU.Transcendental.PillowSolid.CornerValues
 
 /-!
 # The strands of a word at the end
@@ -27,8 +26,7 @@ theorem strand_end {n : ℕ} (w : Word n) (i : Fin (n + 1)) (j : Fin 4) {k : ℕ
   have iN : (i.val : ℝ) ≤ n := Nat.cast_le.2 (Nat.lt_succ_iff.1 i.isLt)
   have hτ : (4 * (n : ℝ) + 3 + 1) * x.1.2 = 4 * i.val + k + u := by linear_combination 4 * ht
   have hσ : (4 * (n : ℝ) + 3 + 1) * (1 - x.1.2) = 4 * n + 4 - (4 * i.val + k + u) := by linear_combination -4 * ht
-  obtain ⟨c, d, hc, hd, hcd, h1, m1, m2⟩ := slide_values i0 u0 u1 hk
-  have hz := pillowCoord_slideStrand (w.letter i) hc hd hcd h1 j
+  obtain ⟨c, d, hc, hd, m1, m2, hz⟩ := pillowCoord_slideStrand (w.letter i) i0 u0 u1 hk j
   rw [← hx] at hz
   obtain ⟨hi, rfl, up⟩ := he
   have hl : w.letter (Fin.last n) = w.letter i := congrArg w.letter (Fin.ext hi.symm)

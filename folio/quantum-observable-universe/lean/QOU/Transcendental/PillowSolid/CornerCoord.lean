@@ -1,10 +1,11 @@
+import QOU.Core.CornerCoord
 import QOU.Transcendental.PillowSolid.CornerPath
 
 /-!
 # The corners of a crossing in space
 
-* `pillowCoord_slideStrand`: the places of the four corners in the coordinates `pillowCoord`, if `|c| ≤ d ≤ 1` for the coordinates `c`, `d` of the first
-  moving corner.
+* `pillowCoord_slideStrand`: the places of the four corners in the coordinates `pillowCoord`. Let `τ = 4 i + k + u` be the half width of the pillow in the step `k` of
+  the crossing `i`, and let `c`, `d` be the coordinates of the first moving corner. Then `τ c` and `τ d` are linear in `u` in each of the four steps.
 
 Archimedean step: T3 `pillowCoord_slideStrand`
 -/
@@ -13,13 +14,72 @@ set_option autoImplicit false
 
 namespace QOU.Core.SimplexGluing
 
-/-- The four corners in space, for the letter `true`. -/
-def cornerCoord (c d : ℝ) : Fin 4 → ℝ × ℝ × ℝ := ![(1, 1, 0), (-1, 1, 0), (c, -d, 1 - d), (-c, -d, -(1 - d))]
-
 /-- **The four corners of a crossing in space.** -/
-theorem pillowCoord_slideStrand (b : Bool) {α t c d : ℝ} (hc : slideP α t = c) (hd : slideR α t = d) (h : |c| ≤ d) (h1 : d ≤ 1) (j : Fin 4) :
-    pillowCoord (slideStrand b α t j) =
-      if b then cornerCoord c d j else ((cornerCoord c d j).2.1, (cornerCoord c d j).1, (cornerCoord c d j).2.2) := by
+theorem pillowCoord_slideStrand (b : Bool) {i u : ℝ} (i0 : 0 ≤ i) (u0 : 0 ≤ u) (u1 : u ≤ 1) {k : ℕ} (hk : k < 4) (j : Fin 4) :
+    ∃ c d, slideP (4 * i + 1) ((k + u) / 4) = c ∧ slideR (4 * i + 1) ((k + u) / 4) = d ∧
+      (4 * i + k + u) * c = ![4 * i + u, (4 * i + 1) * (1 - u), -(u * (4 * i + 3)), -(4 * i + 3 + u)] ⟨k, hk⟩ ∧
+      (4 * i + k + u) * d = ![4 * i + u, (4 * i + 1) * (1 - u) + u * (2 * i + 1),
+        (1 - u) * (2 * i + 1) + u * (4 * i + 3), 4 * i + 3 + u] ⟨k, hk⟩ ∧
+      pillowCoord (slideStrand b (4 * i + 1) ((k + u) / 4) j) =
+        if b then cornerCoord c d j else ((cornerCoord c d j).2.1, (cornerCoord c d j).1, (cornerCoord c d j).2.2) := by
+  have values : ∃ c d, slideP (4 * i + 1) ((k + u) / 4) = c ∧ slideR (4 * i + 1) ((k + u) / 4) = d ∧ |c| ≤ d ∧ d ≤ 1 ∧
+        (4 * i + k + u) * c = ![4 * i + u, (4 * i + 1) * (1 - u), -(u * (4 * i + 3)), -(4 * i + 3 + u)] ⟨k, hk⟩ ∧
+        (4 * i + k + u) * d = ![4 * i + u, (4 * i + 1) * (1 - u) + u * (2 * i + 1),
+          (1 - u) * (2 * i + 1) + u * (4 * i + 3), 4 * i + 3 + u] ⟨k, hk⟩ := by
+    have e1 : 4 * (((k : ℝ) + u) / 4) - 1 = k + u - 1 := by ring
+    have e2 : 4 * (((k : ℝ) + u) / 4) - 2 = k + u - 2 := by ring
+    refine ⟨_, _, rfl, rfl, ?_⟩
+    unfold slideP slideR slideU slideV
+    rw [e1, e2]
+    interval_cases k
+    · rw [min_eq_right (by push_cast; linarith), max_eq_left (by push_cast; linarith), min_eq_right (by push_cast; linarith), max_eq_left (by push_cast; linarith)]
+      have p : (4 * i + 1 + 0 + 0) ≠ 0 := by positivity
+      have a1 : ((4 * i + 1) * (1 - 0) - 0 * (4 * i + 1 + 2)) / (4 * i + 1 + 0 + 0) = 1 := by rw [div_eq_one_iff_eq p]; ring
+      have a2 : ((4 * i + 1) * (1 - 0) + (0 - 0) * ((4 * i + 1 + 1) / 2) + 0 * (4 * i + 1 + 2)) / (4 * i + 1 + 0 + 0) = 1 := by
+        rw [div_eq_one_iff_eq p]; ring
+      rw [a1, a2]
+      refine ⟨by simp, le_rfl, ?_, ?_⟩ <;> simp
+    · rw [min_eq_right (by push_cast; linarith), max_eq_right (by push_cast; linarith), min_eq_right (by push_cast; linarith), max_eq_left (by push_cast; linarith)]
+      have e : 4 * i + 1 + ((1 : ℕ) + u - 1) + 0 = 4 * i + (1 : ℕ) + u := by push_cast; ring
+      have p : 0 < 4 * i + (1 : ℕ) + u := by push_cast; linarith
+      rw [e]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · rw [abs_div, abs_of_pos p]
+        refine div_le_div_of_nonneg_right (abs_le.2 ⟨?_, ?_⟩) p.le <;> push_cast <;> nlinarith [mul_nonneg i0 u0]
+      · rw [div_le_one p]; push_cast; nlinarith [mul_nonneg i0 u0]
+      · rw [mul_div_cancel₀ _ p.ne']
+        change _ = (4 * i + 1) * (1 - u)
+        push_cast; ring
+      · rw [mul_div_cancel₀ _ p.ne']
+        change _ = (4 * i + 1) * (1 - u) + u * (2 * i + 1)
+        push_cast; ring
+    · rw [min_eq_left (by push_cast; linarith), max_eq_right zero_le_one, min_eq_right (by push_cast; linarith), max_eq_right (by push_cast; linarith)]
+      have e : 4 * i + 1 + 1 + ((2 : ℕ) + u - 2) = 4 * i + (2 : ℕ) + u := by push_cast; ring
+      have p : 0 < 4 * i + (2 : ℕ) + u := by push_cast; linarith
+      rw [e]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · rw [abs_div, abs_of_pos p]
+        refine div_le_div_of_nonneg_right (abs_le.2 ⟨?_, ?_⟩) p.le <;> push_cast <;> nlinarith [mul_nonneg i0 (sub_nonneg.2 u1), mul_nonneg i0 u0]
+      · rw [div_le_one p]; push_cast; nlinarith [mul_nonneg i0 (sub_nonneg.2 u1)]
+      · rw [mul_div_cancel₀ _ p.ne']
+        change _ = -(u * (4 * i + 3))
+        push_cast; ring
+      · rw [mul_div_cancel₀ _ p.ne']
+        change _ = (1 - u) * (2 * i + 1) + u * (4 * i + 3)
+        push_cast; ring
+    · rw [min_eq_left (by push_cast; linarith), max_eq_right zero_le_one, min_eq_left (by push_cast; linarith), max_eq_right zero_le_one]
+      have p : (4 * i + 1 + 1 + 1) ≠ 0 := by positivity
+      have a1 : ((4 * i + 1) * (1 - 1) - 1 * (4 * i + 1 + 2)) / (4 * i + 1 + 1 + 1) = -1 := by rw [div_eq_iff p]; ring
+      have a2 : ((4 * i + 1) * (1 - 1) + (1 - 1) * ((4 * i + 1 + 1) / 2) + 1 * (4 * i + 1 + 2)) / (4 * i + 1 + 1 + 1) = 1 := by
+        rw [div_eq_one_iff_eq p]; ring
+      rw [a1, a2]
+      refine ⟨by simp, le_rfl, ?_, ?_⟩
+      · change _ = -(4 * i + 3 + u); push_cast; ring
+      · change _ = 4 * i + 3 + u; push_cast; ring
+  obtain ⟨c, d, hc, hd, h, h1, m1, m2⟩ := values
+  refine ⟨c, d, hc, hd, m1, m2, ?_⟩
+  generalize 4 * i + 1 = α at hc hd ⊢
+  generalize ((k : ℝ) + u) / 4 = t at hc hd ⊢
   obtain ⟨-, -, -, -, -, -, swap, val⟩ := pillowCoord_props
   obtain ⟨c0, c1⟩ := abs_le.1 h
   have d0 : 0 ≤ d := (abs_nonneg c).trans h
