@@ -1,11 +1,12 @@
-import QOU.Transcendental.MathlibExt.DiagonalOperator.Spectrum
-import Mathlib.Analysis.Normed.Operator.Compact
+import MathlibExt.DiagonalOperator.Entries
 
 /-!
 # Diagonal operators with compact resolvent
 
 `compact_resolvent_diagOp`: if only finitely many entries of `d` lie in each bounded interval, then every
 resolvent of the diagonal operator with entries `d` is a compact operator.
+
+Archimedean step: T2 compact_resolvent_diagOp
 -/
 
 set_option autoImplicit false
@@ -13,16 +14,6 @@ set_option autoImplicit false
 namespace MathlibExt.DiagonalOperator
 
 variable {ι : Type*}
-
-theorem isCompactOperator_functional {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (φ : E →L[ℂ] ℂ) :
-    IsCompactOperator φ :=
-  ⟨Metric.closedBall 0 1, isCompact_closedBall _ _,
-    φ.continuous.continuousAt.preimage_mem_nhds (by rw [map_zero]; exact Metric.closedBall_mem_nhds _ one_pos)⟩
-
-/-- The `i`-th entry, as a bounded functional. -/
-noncomputable def entryL (i : ι) : L2 ι →L[ℂ] ℂ :=
-  LinearMap.mkContinuous { toFun := fun v => v i, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl } 1
-    fun v => by rw [one_mul]; exact lp.norm_apply_le_norm (by norm_num) v i
 
 /-- **The resolvent of a diagonal operator whose entries leave every bounded set is compact.** -/
 theorem compact_resolvent_diagOp [DecidableEq ι] {d : ι → ℝ} (hd : ∀ B : ℝ, {i | |d i| ≤ B}.Finite) {c : ℂ}
@@ -71,23 +62,5 @@ theorem compact_resolvent_diagOp [DecidableEq ι] {d : ι → ℝ} (hd : ∀ B :
     refine le_mul_of_one_le_left (norm_nonneg _) ?_
     calc (1 : ℝ) = ε / 2 * (ε / 2)⁻¹ := (mul_inv_cancel₀ hε2.ne').symm
       _ ≤ _ := mul_le_mul_of_nonneg_left h2 hε2.le
-
-/-- The entries themselves are the whole spectrum in that case. -/
-theorem isClosed_entries {d : ι → ℝ} (hd : ∀ B : ℝ, {i | |d i| ≤ B}.Finite) :
-    closure (Set.range fun i => (d i : ℂ)) = Set.range fun i => (d i : ℂ) := by
-  refine Set.Subset.antisymm (fun c hc => ?_) subset_closure
-  by_contra hn
-  have hfin := (hd (‖c‖ + 1)).image fun i => (d i : ℂ)
-  have hcn : c ∈ ((fun i => (d i : ℂ)) '' {i | |d i| ≤ ‖c‖ + 1})ᶜ := fun ⟨i, _, h⟩ => hn ⟨i, h⟩
-  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp hfin.isClosed.isOpen_compl c hcn
-  obtain ⟨_, ⟨i, rfl⟩, hi⟩ := Metric.mem_closure_iff.mp hc (min ε 1) (lt_min hε one_pos)
-  rw [dist_comm] at hi
-  refine hb (Metric.mem_ball.mpr (hi.trans_le (min_le_left _ _))) ⟨i, ?_, rfl⟩
-  have h1 := hi.trans_le (min_le_right _ _)
-  rw [dist_eq_norm] at h1
-  have := norm_sub_norm_le (d i : ℂ) c
-  rw [Complex.norm_real, Real.norm_eq_abs] at this
-  show |d i| ≤ _
-  linarith
 
 end MathlibExt.DiagonalOperator

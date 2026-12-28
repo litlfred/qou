@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.DiagonalOperator.SelfAdjoint
+import QOU.Transcendental.MathlibExt.DiagonalOperator.NormEntries
+import QOU.Transcendental.MathlibExt.DiagonalOperator.MemEntries
 
 /-!
 # The spectrum of a diagonal operator on `ℓ²`
@@ -22,25 +23,6 @@ def IsResolventAt (A : L2 ι →ₗ.[ℂ] L2 ι) (c : ℂ) (R : L2 ι →L[ℂ] 
 
 /-- The spectrum of an operator with a domain: the `c` at which `c - A` has no bounded two-sided inverse. -/
 def spec (A : L2 ι →ₗ.[ℂ] L2 ι) : Set ℂ := {c | ¬ ∃ R, IsResolventAt A c R}
-
-theorem two_pos' : (0 : ℝ) < (2 : ENNReal).toReal := by norm_num
-
-/-- An entrywise bound is a bound in `ℓ²`. -/
-theorem norm_le_of_entries {C : ℝ} (hC : 0 ≤ C) {w v : L2 ι} (h : ∀ i, ‖w i‖ ≤ C * ‖v i‖) : ‖w‖ ≤ C * ‖v‖ := by
-  have e : ‖((C : ℂ) • v : L2 ι)‖ = C * ‖v‖ := by rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg hC]
-  rw [← e]
-  refine lp.norm_le_of_forall_sum_le two_pos' (norm_nonneg _) fun s => ?_
-  refine le_trans (Finset.sum_le_sum fun i _ => ?_) (lp.sum_rpow_le_norm_rpow two_pos' _ s)
-  refine Real.rpow_le_rpow (norm_nonneg _) ?_ two_pos'.le
-  rw [lp.coeFn_smul, Pi.smul_apply, norm_smul, Complex.norm_real, Real.norm_of_nonneg hC]
-  exact h i
-
-theorem memℓp_of_entries {C : ℝ} (hC : 0 ≤ C) {f : ι → ℂ} {v : L2 ι} (h : ∀ i, ‖f i‖ ≤ C * ‖v i‖) : Memℓp f 2 := by
-  refine memℓp_gen (Summable.of_nonneg_of_le (fun i => Real.rpow_nonneg (norm_nonneg _) _) (fun i => ?_)
-    ((lp.memℓp ((C : ℂ) • v : L2 ι)).summable two_pos'))
-  refine Real.rpow_le_rpow (norm_nonneg _) ?_ two_pos'.le
-  rw [lp.coeFn_smul, Pi.smul_apply, norm_smul, Complex.norm_real, Real.norm_of_nonneg hC]
-  exact h i
 
 /-- The bounded diagonal operator with entries `m`. -/
 noncomputable def bddDiag (m : ι → ℂ) (C : ℝ) (hC : 0 ≤ C) (h : ∀ i, ‖m i‖ ≤ C) : L2 ι →L[ℂ] L2 ι :=
