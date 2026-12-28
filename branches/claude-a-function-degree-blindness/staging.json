@@ -1,0 +1,21 @@
+{
+  "branch": "claude/a-function-degree-blindness",
+  "sha": "79b22c4",
+  "built": "2026-12-28T08:13:26Z (built locally by an agent)",
+  "pr": "21241",
+  "prUrl": "https://github.com/litlfred/qou/pull/21241",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/a-function-degree-blindness",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/79b22c456c9ce44f2b994801b09c4f06343ce61b",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/a-function-degree-blindness.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/a-function-degree-blindness.attestations/index.html",
+    "en/lean/qou/d/QOU.BraidsAndKnots.jetorder_valuation_cannot_force_single_degree/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-a-function-degree-blindness/index.html"
+  ]
+}
