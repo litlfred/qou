@@ -12,7 +12,7 @@ The word $V^3 = (\sigma_0\sigma_1^{-1})^3$ is the Borromean core of the proton (
 
 *Linking numbers.* The abelianisation $P_3^{\mathrm{ab}}$ is $\mathbb{Z}^3$, with the pairwise linking numbers of the closure as coordinates. For every $n$, a pure braid on $n$ strands has all pairwise linking numbers zero exactly when it lies in $[P_n, P_n]$. So $V^3$, a commutator, is linking-neutral.
 
-*The graded ring.* Let $R$ be a commutative ring and $I$ the augmentation ideal of the group ring $R[P_3]$. The graded ring $\bigoplus_k I^k/I^{k+1}$ is the enveloping algebra $U(\mathfrak{t}_3)$ of the Drinfeld–Kohno Lie algebra, where $t_{ij}$ is the class of $A_{ij} - 1$ [@kohno1985]. And $U(\mathfrak{t}_3)$ is the polynomial ring in the central element $t_{01} + t_{02} + t_{12}$ over the free associative algebra on $t_{01}, t_{12}$.
+*The graded ring.* Let $R$ be a commutative ring and $I$ the augmentation ideal of the group ring $R[P_3]$. The graded ring $\bigoplus_k I^k/I^{k+1}$ is the enveloping algebra $U(\mathfrak{t}_3)$ of the Drinfeld–Kohno Lie algebra, where $t_{ij}$ is the class of $A_{ij} - 1$. Kohno proved this over $\mathbb{Q}$ for every number of strands [@kohno1985]; the proof for three strands over every commutative ring is below. And $U(\mathfrak{t}_3)$ is the polynomial ring in the central element $t_{01} + t_{02} + t_{12}$ over the free associative algebra on $t_{01}, t_{12}$.
 
 *The leading term.* $V^3 - 1$ lies in $I^2$, and its class in $I^2/I^3$ is the bracket $[t_{01}, t_{12}]$. No multiple $r\,[t_{01}, t_{12}]$ with $r \neq 0$ in $R$ vanishes, and no power $V^{3m}$ with $m \neq 0$ lies in the third term $\gamma_3(P_3)$ of the lower central series. So the cube of the vertex appears first in degree two, and it does appear there.
 
