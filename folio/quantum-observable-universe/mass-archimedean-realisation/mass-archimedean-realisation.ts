@@ -57,9 +57,8 @@ export default chapter({
         "geom-bridge-status",
         "borromean-trace-convolution",
         "borromean-trace-convolution-proof",
-        "z-eq-n-rho-correction",
-        "dimensional-anomaly-sign-and-underdetermination",
-        "dimensional-anomaly-sign-and-underdetermination-proof",
+        "quantum-integer-excess",
+        "quantum-integer-excess-proof",
       ],
     }),
     section({

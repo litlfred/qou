@@ -95,7 +95,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.BraidsAndKnots.BorromeanBlochGroupElement` | neumann-zagier1985 | concluded | 3 | none |
 | `QOU.BraidsAndKnots.CategoricalLinkingOperation` | kassel1995 | retired 2026-12-28: `linking_operation_properties` proves when each property holds | 0 | `prop:categorical-linking-operation` |
 | `QOU.BraidsAndKnots.LusztigCanonicalBasisQEq1` | kazhdan-lusztig1979, lusztig1990 | open | 3 | none |
-| `QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence` | ivanov-olshanski2003, johansson2001 | open | 2 | none |
+| `QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence` | ivanov-olshanski2003, johansson2001 | retired 2026-12-28: `QOU.BraidsAndKnots.FirstOddMoment.m1_pos` proves the positivity for every `n ≥ 3` without it | 0 | none |
 | `QOU.BraidsAndKnots.MarkovTraceCyclic` | jones1987 | open | 3 | none |
 | `QOU.BraidsAndKnots.PoincareLefschetzBorromean` | lefschetz1926, neumann-zagier1985 | concluded | 3 | none |
 | `QOU.BraidsAndKnots.TypeBFoldingCpt` | lusztig2003 | concluded in type A (`TypeBFold.instTypeBFoldingCpt`) | 7 | `prop:diagram-fold-fixed-subgroup` |

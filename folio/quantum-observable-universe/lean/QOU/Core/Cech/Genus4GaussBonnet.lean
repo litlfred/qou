@@ -1,4 +1,4 @@
-import MathlibExt.CechGenus4Degree
+import MathlibExt.CechGenus4Nerve
 
 /-!
 # Discrete Gauss–Bonnet on the 19-vertex genus-4 triangulation
