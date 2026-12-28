@@ -240,6 +240,8 @@ export default chapter({
         "ladder-recursion-from-q-difference",
         "ladder-recursion-from-q-difference-proof",
         "q-beta-c-k-recursion-from-habiro-q-difference",
+        "ladder-kernel-constraints",
+        "ladder-kernel-constraints-proof",
       ],
     }),
     section({
