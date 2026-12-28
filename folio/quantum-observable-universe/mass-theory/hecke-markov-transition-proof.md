@@ -5,7 +5,7 @@ $e_\pm = (\sigma_i - \lambda_\mp)/(\lambda_\pm - \lambda_\mp)$.
 Substituting $\lambda_+ = q$, $\lambda_- = -q^{-1}$ gives the
 stated formulas.
 
-**(ii)** For real $q$ the numbers $p_+ = q^2/(q^2+1)$ and
+**(ii)** Over an ordered ring the numbers $p_+ = q^2/(q^2+1)$ and
 $p_- = 1/(q^2+1)$ are non-negative with $p_+ + p_- = 1$, and they are
 the weights $q/(q+q^{-1})$ and $q^{-1}/(q+q^{-1})$ of the eigenvalues
 $q$ and $q^{-1}$ (in absolute value) of $\sigma_i$ normalised by
@@ -29,7 +29,7 @@ $s_i^2 = 1$. Expanding,
 $K_1K_2K_1 = a^3 + a^2b\,(2s_1 + s_2) + ab^2\,(s_1s_2 + s_2s_1 + 1) + b^3\,s_1s_2s_1$,
 and $K_2K_1K_2$ is the same with $s_1 \leftrightarrow s_2$. Since
 $s_1s_2s_1 = s_2s_1s_2$, the difference is $a^2b\,(s_1 - s_2)$, which is
-non-zero because $a, b > 0$ and $s_1 \neq s_2$.
+non-zero because $a^2 b = q^4/(q^2+1)^3$ is a unit and $s_1 \neq s_2$.
 
 **(iii)** This is the defining Markov property of the Jones--Markov
 trace with parameter $z$: $\mathrm{tr}_M(x \sigma_n) = z \cdot

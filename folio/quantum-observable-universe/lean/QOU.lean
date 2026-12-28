@@ -4470,6 +4470,7 @@ import QOU.MassTheory.Backing.MassElementNF
 import QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert
 import QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe
 import QOU.MassTheory.Backing.BindingRecurrenceNotConstant
+import QOU.MassTheory.Backing.HeckeMarkovTransitionEveryItem
 import QOU.MassTheory.Backing.ProlongedPeriodsFixedDepth
 import QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant
 import QOU.MassTheory.Backing.ReebPnMagnitudeCriticality
@@ -5517,8 +5518,10 @@ import QOU.Nuclear.IsospinCellWeight
 import QOU.Nuclear.BondGraphUndetermined
 import QOU.Nuclear.CountEnergyMaps
 import QOU.Nuclear.EmissionPositive
+import QOU.Nuclear.FccUpTetrahedraEveryItem
 import QOU.Nuclear.FilledLevelIsospinEnergy
 import QOU.Nuclear.FiveTwoStokesIndexEveryItem
+import QOU.Nuclear.JimboEveryNEveryItem
 import QOU.Nuclear.PairBlockingWigner
 import QOU.Nuclear.OctahedralWeightRules
 import QOU.Nuclear.OctahedronCosetClasses
@@ -16862,6 +16865,7 @@ import BraidKnotOctonion.ForceCarrierEveryItem
 import BraidKnotOctonion.SpinTensorParity
 import BraidKnotOctonion.FourierEveryItem
 import BraidKnotOctonion.HeckeContentCasimir
+import BraidKnotOctonion.HookContentTelescopeEveryItem
 import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MarkovLocality
@@ -16905,6 +16909,7 @@ import MathlibExt.DiagonalOperator.Entries
 import QOU.Transcendental.MathlibExt.DiagonalOperator.CompactResolvent
 import QOU.Transcendental.MathlibExt.DiagonalOperator.Sobolev
 import MathlibExt.DiagonalOperator.QFourier
+import MathlibExt.GroupTheory.SymmetricSignCharacter
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierSummable
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierConstant
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel

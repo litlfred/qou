@@ -21,35 +21,8 @@ open Filter Topology _root_.ClausenFunctionMathlibFiller QOU.BraidKnot.FigureEig
 open QOU.Archimedean.KnotComplementPoincare QOU.Archimedean.KnotComplementVolume QOU.Archimedean.HyperbolicManifoldVolume
 open QOU.Archimedean.IdealPoincareGlobalStep QOU.Transcendental.MassTheory.SymQIntReciprocalBound
 
-theorem isUnit_ofReal (q : Set.Ioi (0 : ℝ)) : IsUnit ((q : ℝ) : ℂ) :=
-  (Complex.ofReal_ne_zero.mpr (ne_of_gt q.2)).isUnit
-
-theorem isUnit_cell (q : Set.Ioi (0 : ℝ)) :
-    IsUnit ((((q : ℝ) : ℂ) + Ring.inverse ((q : ℝ) : ℂ)) * ((((q : ℝ) : ℂ) + Ring.inverse ((q : ℝ) : ℂ)) *
-      (((q : ℝ) : ℂ) + Ring.inverse ((q : ℝ) : ℂ)) - 1)) := by
-  obtain ⟨q, hq⟩ := q
-  have hq' : 0 < q := hq
-  have h3 : 0 < (q + q⁻¹) * ((q + q⁻¹) * (q + q⁻¹) - 1) := by
-    have h1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq'.ne'
-    have h2 : (q + q⁻¹) * (q + q⁻¹) - 1 = q ^ 2 + q⁻¹ ^ 2 + 1 := by linear_combination 2 * h1
-    rw [h2]; positivity
-  rw [Ring.inverse_eq_inv']
-  refine IsUnit.mk0 _ ?_
-  exact_mod_cast h3.ne'
-
-/-- The symmetric `q`-integer satisfies `(q - q⁻¹) [n]_q = q^n - q^{-n}`. -/
-theorem symQInt_eq {q : ℝ} (hq : 0 < q) (n : ℕ) (hn : 1 ≤ n) : (q - q⁻¹) * symQInt q n = q ^ n - q⁻¹ ^ n := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
-  have h1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
-  have h2 := geom_sum_mul (q ^ 2) (k + 1)
-  have h3 : q ^ k * q⁻¹ ^ k = 1 := by rw [← mul_pow, h1, one_pow]
-  rw [symQInt, Nat.add_sub_cancel, div_eq_mul_inv, ← inv_pow]
-  have h4 : (q - q⁻¹) = q⁻¹ * (q ^ 2 - 1) := by linear_combination (-q) * h1
-  rw [h4]
-  have h5 : q⁻¹ * q⁻¹ ^ k * (q ^ 2) ^ (k + 1) = q ^ (k + 1) := by
-    calc q⁻¹ * q⁻¹ ^ k * (q ^ 2) ^ (k + 1) = (q * q⁻¹) * (q ^ k * q⁻¹ ^ k) * q ^ (k + 1) := by ring
-      _ = _ := by rw [h1, h3]; ring
-  linear_combination q⁻¹ * q⁻¹ ^ k * h2 + h5
+/-- The quantum trace at a real number `q > 0`. -/
+noncomputable abbrev qTrAt (q : Set.Ioi (0 : ℝ)) := qTr (q := ((q : ℝ) : ℂ)) (Complex.ofReal_ne_zero.mpr (ne_of_gt q.2)).isUnit
 
 /-- **The figure-eight row, every item.** For real `q > 0` let `δ = q + q⁻¹`.
 
@@ -69,18 +42,40 @@ theorem figure_eight_row_every_item :
       (∀ x, ∀ y ∈ cell δ, x * y ∈ cell δ ∧ y * x ∈ cell δ) ∧
       (cellIdem δ ∈ cell δ ∧ ∀ y ∈ cell δ, cellIdem δ * y = y ∧ y * cellIdem δ = y) ∧
       (∀ x, x * cellIdem δ = cellIdem δ * x) ∧
-      (∀ x y, qTr (isUnit_ofReal q) (x * y) = qTr (isUnit_ofReal q) (y * x)) ∧
-      qTr (isUnit_ofReal q) 1 = δ ^ 4 ∧
-      (∀ i j, qTr (isUnit_ofReal q) (c δ i j) = gram δ i j) ∧
-      qTr (isUnit_ofReal q) (cellIdem δ) = 2 ∧
-      qTr (isUnit_ofReal q) (cellIdem δ * algebraMap ℂ _ (Li2qC q (Complex.exp ((Real.pi / 3 : ℝ) * Complex.I))))
+      (∀ x y, qTrAt q (x * y) = qTrAt q (y * x)) ∧
+      qTrAt q 1 = δ ^ 4 ∧
+      (∀ i j, qTrAt q (c δ i j) = gram δ i j) ∧
+      qTrAt q (cellIdem δ) = 2 ∧
+      qTrAt q (cellIdem δ * algebraMap ℂ _ (Li2qC q (Complex.exp ((Real.pi / 3 : ℝ) * Complex.I))))
         = 2 * Li2qC q (Complex.exp ((Real.pi / 3 : ℝ) * Complex.I))) ∧
-    Tendsto (fun q : Set.Ioi (0 : ℝ) => (qTr (isUnit_ofReal q) (cellIdem _ *
+    Tendsto (fun q : Set.Ioi (0 : ℝ) => (qTrAt q (cellIdem _ *
         algebraMap ℂ _ (Li2qC q (Complex.exp ((Real.pi / 3 : ℝ) * Complex.I))))).im)
       (𝓝 ⟨1, Set.mem_Ioi.mpr one_pos⟩) (𝓝 (2 * Cl_2 (Real.pi / 3))) ∧
     quotientVolume rileyGroup₄₁ = ENNReal.ofReal (2 * Cl_2 (Real.pi / 3)) := by
-  have key := fun q : Set.Ioi (0 : ℝ) => cell_two_two_every_item (isUnit_ofReal q) (isUnit_cell q)
-  refine ⟨fun _ _ => rfl, fun q hq n hn => symQInt_eq hq n hn, fun q => ?_, ?_, quotientVolume_figureEight_proved⟩
+  have cell : ∀ q : Set.Ioi (0 : ℝ), IsUnit ((((q : ℝ) : ℂ) + Ring.inverse ((q : ℝ) : ℂ)) *
+      ((((q : ℝ) : ℂ) + Ring.inverse ((q : ℝ) : ℂ)) * (((q : ℝ) : ℂ) + Ring.inverse ((q : ℝ) : ℂ)) - 1)) := by
+    rintro ⟨q, hq⟩
+    have hq' : 0 < q := hq
+    have h3 : 0 < (q + q⁻¹) * ((q + q⁻¹) * (q + q⁻¹) - 1) := by
+      have h1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq'.ne'
+      have h2 : (q + q⁻¹) * (q + q⁻¹) - 1 = q ^ 2 + q⁻¹ ^ 2 + 1 := by linear_combination 2 * h1
+      rw [h2]; positivity
+    rw [Ring.inverse_eq_inv']
+    refine IsUnit.mk0 _ ?_
+    exact_mod_cast h3.ne'
+  have key := fun q : Set.Ioi (0 : ℝ) => cell_two_two_every_item (Complex.ofReal_ne_zero.mpr (ne_of_gt q.2)).isUnit (cell q)
+  refine ⟨fun _ _ => rfl, fun q hq n hn => ?_, fun q => ?_, ?_, quotientVolume_figureEight_proved⟩
+  · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+    have h1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
+    have h2 := geom_sum_mul (q ^ 2) (k + 1)
+    have h3 : q ^ k * q⁻¹ ^ k = 1 := by rw [← mul_pow, h1, one_pow]
+    rw [symQInt, Nat.add_sub_cancel, div_eq_mul_inv, ← inv_pow]
+    have h4 : (q - q⁻¹) = q⁻¹ * (q ^ 2 - 1) := by linear_combination (-q) * h1
+    rw [h4]
+    have h5 : q⁻¹ * q⁻¹ ^ k * (q ^ 2) ^ (k + 1) = q ^ (k + 1) := by
+      calc q⁻¹ * q⁻¹ ^ k * (q ^ 2) ^ (k + 1) = (q * q⁻¹) * (q ^ k * q⁻¹ ^ k) * q ^ (k + 1) := by ring
+        _ = _ := by rw [h1, h3]; ring
+    linear_combination q⁻¹ * q⁻¹ ^ k * h2 + h5
   · obtain ⟨_, h2, h3, _, h5, _, h7, h8, h9, h10, h11, h12⟩ := key q
     exact ⟨h10, h2, h3, h5, h7, h8, h9, h11, h12 _⟩
   · have h := ((tendsto_im_Li2qC (Real.pi / 3)).const_mul 2).comp

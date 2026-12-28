@@ -5,5 +5,5 @@ export default proof({
   of: "prop:casimir-polynomial-n-strands",
   title: "Proof: The polynomial equation of the Casimir on n strands",
   uses: ["prop:casimir-polynomial-n-strands"],
-  lean: { ref: "qou:QOU.Nuclear.JimboEveryN.tower_cas_nodal" },
+  lean: { ref: "qou:QOU.Nuclear.JimboEveryN.casimir_polynomial_every_item" },
 });

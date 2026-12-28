@@ -21,22 +21,12 @@ namespace QOU.Core.HeckeTowerRates.HeckeBlocks
 open QOU.SchurWeyl QOU.BraidKnot QOU.Mathlib QOU.SchurWeyl.HeckeSeparable QOU.SchurWeyl.UniformSplitting
   QOU.SchurWeyl.HashBlock QOU.SchurWeyl.ContentCasimir
 
-theorem qIntUnits_of_pos {q : ℝˣ} (hq : 0 < (q : ℝ)) (n : ℕ) : QIntUnits q n := fun k hk _ =>
-  (Finset.sum_pos (fun i _ => pow_pos (pow_pos hq 2) i) (Finset.nonempty_range_iff.mpr (by omega))).ne'.isUnit
-
 variable {q : ℝˣ} {m : ℕ}
 
 /-- `u(t) = Σ_λ e^{-μ_λ t} e_λ u₀`. -/
 noncomputable def flow (h : QIntUnits q (m + 1)) (u₀ : Hecke ℝ (q : ℝ) ((q⁻¹ : ℝˣ) : ℝ) m) (t : ℝ) :
     Hecke ℝ (q : ℝ) ((q⁻¹ : ℝˣ) : ℝ) m :=
   ∑ lam, Real.exp (-(eig q (partitionShape lam) * t)) • (blockIdem h lam * u₀)
-
-theorem casimir_mul_flow (h : QIntUnits q (m + 1)) (u₀ : Hecke ℝ (q : ℝ) ((q⁻¹ : ℝˣ) : ℝ) m) (t : ℝ) :
-    casimir h * flow h u₀ t = ∑ lam, (Real.exp (-(eig q (partitionShape lam) * t)) * eig q (partitionShape lam)) •
-      (blockIdem h lam * u₀) := by
-  rw [flow, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun lam _ => ?_
-  rw [mul_smul_comm, ← mul_assoc, casimir_mul_blockIdem, smul_mul_assoc, smul_smul]
 
 /-- **The heat equation on the blocks of `H_n(q)`, every item.** Let `q > 0` be real.
 
@@ -46,7 +36,7 @@ theorem casimir_mul_flow (h : QIntUnits q (m + 1)) (u₀ : Hecke ℝ (q : ℝ) (
 3. It is the only solution.
 4. Weights `d_λ` with `Σ_λ d_λ e_λ = 1` satisfy `d_λ e_λ = e_λ`. -/
 theorem hecke_heat_every_item (hq : 0 < (q : ℝ)) :
-    let h : QIntUnits q (m + 1) := qIntUnits_of_pos hq (m + 1)
+    let h : QIntUnits q (m + 1) := qIntUnits_of_pos (fun _ hx => hx.ne'.isUnit) hq (m + 1)
     ((∀ lam nu, blockIdem h lam * blockIdem h nu = if lam = nu then blockIdem h lam else 0) ∧
       (∑ lam, blockIdem h lam = 1) ∧
       (∀ lam nu, rep h (partitionShape nu) (blockIdem h lam) = if nu = lam then 1 else 0) ∧
@@ -67,7 +57,7 @@ theorem hecke_heat_every_item (hq : 0 < (q : ℝ)) :
     · exact blockIdem_mul_of_ne h e
   · simp only [flow, mul_zero, neg_zero, Real.exp_zero, one_smul]
     rw [← Finset.sum_mul, sum_blockIdem, one_mul]
-  · rw [casimir_mul_flow, map_neg, map_sum, ← Finset.sum_neg_distrib]
+  · rw [flow, casimir_mul_sum, map_neg, map_sum, ← Finset.sum_neg_distrib]
     simp only [flow, map_sum, map_smul, smul_eq_mul]
     refine HasDerivAt.fun_sum fun lam _ => ?_
     have h1 : HasDerivAt (fun s : ℝ => -(eig q (partitionShape lam) * s)) (-(eig q (partitionShape lam))) t := by

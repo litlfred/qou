@@ -10,7 +10,7 @@ export default proposition({
     "idempotent",
     "memoryless",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition",
+  lean: { ref: "qou:QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition_every_item",
     validation: "not_checked",
   },
   cites: ["diaconis-ram2000", "bufetov2020"],
@@ -22,6 +22,7 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21299." },
     {
       kind: "caveat",
       date: "2026-11-29",
