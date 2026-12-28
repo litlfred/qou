@@ -87,6 +87,22 @@
         },
         "reviewed_tree": "8d20ae98d27c4db588ea0d93338fe463a08c65c0",
         "evidence": "Merged main: its wording edits are kept; the block sentence links the proved theorem."
+      },
+      {
+        "field_hash": {
+          "md": "93a4f5c8de49",
+          "ts": "43854e36880d",
+          "lean": "3662651571f7",
+          "lean_statement": "8d4f1e909d30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44e6d8da981977896994b381d0e8475f484f6167",
+        "evidence": "Read page, proof page and Lean statement item by item on 2026-12-28: the named theorem states every item, same hypotheses and constants; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
       }
     ]
   }
