@@ -32,3 +32,7 @@ Thread: "Propose Lean package hierarchy and refactor" in the QOU project. Branch
 ## 2026-12-28 16:10Z — MathlibContrib lives in the fork litlfred/mathlib4 (issue #21316)
 
 Owner: "This includes the split to the little Fred mathlib fork" (12:59Z); card tap 15:52Z "Now, only port-free files". MathlibContrib is a Lake package in the `MathlibContrib/` directory of litlfred/mathlib4, required by commit from the qou paper lakefile. Batch 1 is 43 files: litlfred/mathlib4#36 and the qou branch claude/project-thread-jap8e4. Of 1,951 candidates, 790 are not touched by the 4.35 port (#20482); the other 1,161 wait for it. Each later batch is asked before its pull requests open. For lean-direct, build the package with scripts/lean-mathlib-contrib-direct.sh.
+
+## 2026-12-28 — batch 2 in draft
+
+Owner card tap 16:47Z "Move these 268 only". Drafts: litlfred/mathlib4#37 and qou #21334, stacked on mathlib4#36 and qou #21317. Merge order: mathlib4#36, qou #21317, mathlib4#37, qou #21334. Port-free files left: 479; ask before the next batch. 19 of those fail on Lean 4.35 and most of the rest mention qou in their text.
