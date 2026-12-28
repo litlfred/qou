@@ -2422,9 +2422,9 @@
 | [ex:cosmological-limits](#ex:cosmological-limits) | Cosmological limits of $q$ | Ch 5 | — |
 | [ex:crossing-energy-trefoil](#ex:crossing-energy-trefoil) | Crossing energy and binding in the trefoil | Ch 24 | — |
 | [ex:molecular-hopf-chain-crossing-energy](#ex:molecular-hopf-chain-crossing-energy) | Crossing energy of an open Hopf chain | Ch 27 | — |
-| [ex:descent-eigenspaces-su2](#ex:descent-eigenspaces-su2) | Descent eigenspaces for $\mathrm{SU}(2)$ | Ch 6 | — |
-| [ex:descent-lemma-su2](#ex:descent-lemma-su2) | Descent lemma for $\mathrm{SU}(2)$ | Ch 6 | — |
-| [ex:descent-involution-su2](#ex:descent-involution-su2) | Descent projection for $\mathrm{SU}(2)$ | Ch 6 | — |
+| [ex:descent-eigenspaces-su2](#ex:descent-eigenspaces-su2) | Descent eigenspaces for $\mathrm{SU}(2)$ | Ch 6 | [`QOU.BraidKnot.SL2Coordinate.eigenspaces_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.SL2TangentDescent/QOU.BraidKnot.SL2Coordinate.eigenspaces_every_item) |
+| [ex:descent-lemma-su2](#ex:descent-lemma-su2) | Descent lemma for $\mathrm{SU}(2)$ | Ch 6 | [`QOU.BraidKnot.SL2Coordinate.descent_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.SL2TangentDescent/QOU.BraidKnot.SL2Coordinate.descent_every_item) |
+| [ex:descent-involution-su2](#ex:descent-involution-su2) | Descent projection for $\mathrm{SU}(2)$ | Ch 6 | [`QOU.BraidKnot.SL2Coordinate.descent_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.SL2TangentDescent/QOU.BraidKnot.SL2Coordinate.descent_every_item) |
 | [ex:direct-limit-algebra-su2](#ex:direct-limit-algebra-su2) | Direct limit algebra for $\mathrm{SU}(2)$ | Ch 6 | — |
 | [ex:dressed-particle-examples](#ex:dressed-particle-examples) | Dressing bare nuclei to neutral atoms | Ch 20 | — |
 | [ex:su2-emergence](#ex:su2-emergence) | Emergence of $\mathrm{SU}(2)$: the full chain | Ch 4 | [`QOU.Examples.su2Emergence`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.Su2EmergenceExample/QOU.Examples.su2Emergence) |
@@ -2442,7 +2442,7 @@
 | [ex:instanton](#ex:instanton) | Instanton connection | Ch 5 | [`QOU.InstantonConnection`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.CRRealisation/QOU.InstantonConnection) |
 | [ex:dagger-su2](#ex:dagger-su2) | Involutive structure on $\mathrm{Rep}(\mathrm{SU}(2))$ | Ch 4 | [`QOU.Examples.su2Dagger`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.DaggerSu2/QOU.Examples.su2Dagger) |
 | [ex:irreducible-connection](#ex:irreducible-connection) | Irreducibility of the connection | Ch 5 | [`QOU.irreducible_connection`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Propositions/QOU.irreducible_connection) |
-| [ex:jet-prolongation-su2](#ex:jet-prolongation-su2) | Jet prolongation of $\mathcal{O}(\mathrm{SU}(2))$ | Ch 6 | — |
+| [ex:jet-prolongation-su2](#ex:jet-prolongation-su2) | Jet prolongation of $\mathcal{O}(\mathrm{SU}(2))$ | Ch 6 | [`QOU.BraidKnot.SL2Coordinate.jet_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.SL2JetEveryItem/QOU.BraidKnot.SL2Coordinate.jet_every_item) |
 | [ex:woronowicz-3d-laurent-torus-spinor](#ex:woronowicz-3d-laurent-torus-spinor) | Laurent torus-character instantiation of the vertical Reeb shift and Podles chiral mass | Ch 4 | [`QOU.QuantumGroup.Woronowicz3DKostantSpinor.laurentTorusReebDiff_base_and_classical`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.QuantumGroup.Woronowicz3DKostantSpinor/QOU.QuantumGroup.Woronowicz3DKostantSpinor.laurentTorusReebDiff_base_and_classical) |
 | [ex:terminal-resolution-cz](#ex:terminal-resolution-cz) | Lepton mass ratios in $\mathbb{C}[z]$ | Ch 34 | [`QOU.Examples.czTerminalResolution`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.TerminalResolutionCz/QOU.Examples.czTerminalResolution) |
 | [ex:li6-derived-nf](#ex:li6-derived-nf) | Li-6: post-magic operator transition | Ch 25 | — |
@@ -2470,7 +2470,7 @@
 | [ex:tannaka-dual-su2](#ex:tannaka-dual-su2) | Tannaka dual of $\mathrm{Rep}(\mathrm{SU}(2))$ | Ch 2 | — |
 | [ex:rieffel-quotient-temperley-lieb](#ex:rieffel-quotient-temperley-lieb) | Temperley--Lieb trace-radical quotient on two-dimensional strands | Ch 4 | [`QOU.SchurWeyl.JimboKernelGeneric.traceQuotTLEquivComplex`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.JimboKernelGeneric/QOU.SchurWeyl.JimboKernelGeneric.traceQuotTLEquivComplex) |
 | [ex:nitrogen-14-threading](#ex:nitrogen-14-threading) | The ${}^{14}\mathrm{N}$ maximal braid shortcut vs ${}^{14}\mathrm{C}$ broken alternation | Ch 34 | — |
-| [ex:involutive-structure-example](#ex:involutive-structure-example) | The antipode as an involutive structure | Ch 2 | — |
+| [ex:involutive-structure-example](#ex:involutive-structure-example) | The antipode as an involutive structure | Ch 2 | [`QOU.BraidKnot.AntipodeTwistDagger.dagger_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.AntipodeTwistDagger/QOU.BraidKnot.AntipodeTwistDagger.dagger_every_item) |
 | [ex:confinement-category-atomic-chain](#ex:confinement-category-atomic-chain) | The atomic chain in $\mathbf{Conf}$ | Ch 20 | — |
 | [ex:electron-knot-concrete](#ex:electron-knot-concrete) | The electron as the Hopf link on $\Sigma_4$ | Ch 33 | — |
 | [ex:frobenius-pairing-su2](#ex:frobenius-pairing-su2) | The Frobenius pairing on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 2 | — |

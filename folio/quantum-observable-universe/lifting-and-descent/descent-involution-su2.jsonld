@@ -24,6 +24,7 @@
     "involution",
     "equivariant"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.descent_every_item",
   "text": "descent-involution-su2.md",
   "provenance": "authored"
 }
