@@ -3,8 +3,8 @@
   "description": "H 2S1/2-2P1/2 Lamb shift: derived chain, leading order plus the alpha(Z alpha)^5 vacuum-polarisation (5 pi/48) and real-state self-energy ((139/32 - 2 ln 2) pi) terms",
   "producer": "computations/standard_model/lamb_derived_chain_probe.py",
   "scriptFile": "lamb_derived_chain_probe.py",
-  "scriptHash": "9ca69ad53c23",
-  "computedAt": "2026-12-28T01:44:32+00:00",
+  "scriptHash": "550c51272568",
+  "computedAt": "2026-12-28T04:38:01.288579+00:00",
   "inputs": {
     "source_witness": "computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json",
     "E_H_1L_Bethe_MHz": "1050.55914543429190876927826824",
@@ -41,5 +41,9 @@
     "se_size_about_6p89": true,
     "vp_size_about_0p2425": true
   },
-  "allPassed": true
+  "allPassed": true,
+  "scriptCommitSha": "5cbe82090f3cb15ffd04402a943d98801ec8df18",
+  "commitSha": "bf044ee933a1bc18034795994add3ba7c3af2097",
+  "engine": "python-flint",
+  "durationMs": 0
 }

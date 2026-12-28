@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "xu2009",
+  "type": "article-journal",
+  "title": "Nuclear constraints on properties of neutron star crusts",
+  "author": [
+    {
+      "family": "Xu",
+      "given": "Jun"
+    },
+    {
+      "family": "Chen",
+      "given": "Lie-Wen"
+    },
+    {
+      "family": "Li",
+      "given": "Bao-An"
+    },
+    {
+      "family": "Ma",
+      "given": "Hong-Ru"
+    }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "697",
+  "issue": "2",
+  "page": "1549-1568",
+  "DOI": "10.1088/0004-637X/697/2/1549",
+  "URL": "https://arxiv.org/abs/0901.2309",
+  "note": "verified 2026-12-27 on the arXiv record 0901.2309 (title, four authors, journal-ref ApJ 697:1549-1568, DOI)."
+}

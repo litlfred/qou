@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuperberg2003",
+  "type": "article-journal",
+  "title": "What is a virtual link?",
+  "author": [
+    {
+      "family": "Kuperberg",
+      "given": "Greg"
+    }
+  ],
+  "container-title": "Algebraic & Geometric Topology",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "volume": "3",
+  "page": "587-591",
+  "DOI": "10.2140/agt.2003.3.587",
+  "URL": "https://doi.org/10.2140/agt.2003.3.587",
+  "note": "verified 2026-12-27 on the arXiv API record math/0208039 (title, author, journal reference Algebr. Geom. Topol. 3 (2003) 587-591, DOI)."
+}
