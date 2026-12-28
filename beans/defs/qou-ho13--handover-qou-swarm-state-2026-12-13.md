@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-28T02:43:42Z
+updated_at: 2026-12-28T02:59:38Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -34,7 +34,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-28T02:43:42Z
+- none pushed within 30 min as of 2026-12-28T02:59:38Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -65,7 +65,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-28T02:43:42Z from live section files._
+_Generated 2026-12-28T02:59:38Z from live section files._
 
 **Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)) — from `section-eightfold-su3-gmo.md` (owner-questions block)
 - Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (option 2 adds the SO group-side instance)?
@@ -74,9 +74,6 @@ _Generated 2026-12-28T02:43:42Z from live section files._
 - Card cmsg_011bkBLBMGfXd4kzKFRJBWKuQZrCfxgiWV8vppSAtQbVAj: admit the matrix/T4 strangler crossings on 15614, 15656 and the type-B branch? The merge steward holds 15614 and 15656 until the owner approves.
   - Work-around: none for the merge itself. A ring-first restatement can't avoid an admit, because Mathlib's sp/so/sl are matrix Lie algebras and SelfDualToSymplectic on main is matrix-typed. Other work continues meanwhile (bean qou-t3cm).
   - Narrowed: it is only about admitting the crossings; the proofs are sorry-free and verified.
-
-**Section: Derive presheaf restriction from Haag duality (E2, gap E)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJU4XgP7)) — from `section-haag-duality-e2.md`
-- **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
 <!-- open-questions:end -->
 
 ## 1. Merge queue (2026-12-13 ~22:50Z)
@@ -166,18 +163,6 @@ Updated 2026-12-19 ~05:10Z.
 - PR 20601: Master Theorem II bridge HiggsCharmLockVacuumRingBridge (owner "Also master theorem 2 module"). Most of MT II was already on main. Handed to merge steward.
 - Still open: the N_g = 3 cabling cutoff; nothing in the corpus states it.
 
-<!-- file:section-haag-duality-e2.md (modified 2026-12-26 02:50Z) -->
-#### Section: Derive presheaf restriction from Haag duality (E2, gap E)
-
-Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJU4XgP7. Handover bean qou-ho13.
-
-- **PR:** litlfred/qou#14220, branch claude/project-thread-2g8rzd, head 397bcf4de33. Issue #14213. Mergeable, no CI runs (dispatch-only). Head sent to the merge steward 2026-12-19.
-- **Files:** MathlibExt/HaagDualityRestriction.lean, MathlibExt/HaagDualityModels.lean (sorry-free, lean-direct exit 0), docs/audits/2026-12-13-haag-duality-restriction.md, computations/probes/haag_duality_restriction/PREREGISTRATION.md.
-- **Results:** (1) Haag duality ⇒ unique multiplicative restriction on the relative commutant, = PR 14208 vacuum expectation, presheaf law, braided-invariant. (2) Holds in Type and Vect. (3) Factor condition: needs complement whose centre is scalar; graded spaces fail. (4) QU models fail it on open objects: aether complement (centre not scalar) and V⊗V (braiding in the commutant, two Hecke eigenvalues). Model instances are hand arguments, labelled.
-- **Beans:** none opened yet.
-- **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
-- **Next step:** owner ruled 'Record the negative and stop' (22:56Z, in owner-rulings.md). PR ready for review; merge waits on owner.
-
 #### Stale section files (not updated in 48 h; kept on disk, not inlined)
 
 | file | last modified (UTC) |
@@ -200,6 +185,7 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 | `section-gamma-strangler.md` | 2026-12-06 18:42Z |
 | `section-gibbs-gap-survey.md` | 2026-12-06 19:18Z |
 | `section-gibbs-vertex-state.md` | 2026-12-06 18:36Z |
+| `section-haag-duality-e2.md` | 2026-12-26 02:50Z |
 | `section-hasse-padic-strangler.md` | 2026-12-12 01:05Z |
 | `section-hydrogen-spectral-algebra.md` | 2026-12-19 05:07Z |
 | `section-ingest-17.md` | 2026-12-06 19:20Z |
@@ -554,3 +540,4 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 - 2026-12-28T02:11:36Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-28T02:27:36Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-28T02:43:42Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-28T02:59:38Z keeper: heartbeat (0 live peer(s) under qou-swrm).
