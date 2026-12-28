@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T16:13:32Z",
- "generatedBy": "preview-index.yml run 52334030747",
+ "generatedAt": "2026-12-28T16:18:08Z",
+ "generatedBy": "preview-index.yml run 52334898403",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,79 @@
   }
  },
  "prs": [
+  {
+   "number": 21320,
+   "title": "Sixteen pages: one Lean theorem for every item",
+   "stage": "draft",
+   "labels": [],
+   "head": "ecda55b32832d19984f0e18f47044c6c8147f1ec",
+   "branch": "claude/sixteen-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T16:17:09Z",
+   "createdAt": "2026-12-28T16:17:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21312,
+   "title": "Correct the mixing-angle range for the Higgs pair, and test the top quark",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7dc9b58390137ab244c4212380fcadee259d67fa",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T16:16:58Z",
+   "createdAt": "2026-12-28T16:02:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21313,
+   "title": "Prove the semisimplicity criterion that the P \u2260 NP file assumed",
+   "stage": "ready",
+   "labels": [],
+   "head": "658fbbb9cfff4a80d0911c347296ce5526f06479",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T16:16:36Z",
+   "createdAt": "2026-12-28T16:03:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21319,
+   "title": "Show PanelRankDecomposition's within-mu nesting fails on a spanning panel",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "069b73b5054d843498b3a8a04f59c63f8eb496c9",
+   "branch": "claude/panel-rank-nesting",
+   "updatedAt": "2026-12-28T16:16:17Z",
+   "createdAt": "2026-12-28T16:16:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21295,
+   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
+   "stage": "draft",
+   "labels": [],
+   "head": "bc53379f020cd067a2a82912dfe91c716d0b9da9",
+   "branch": "claude/lean435-endo-categories-2026-12-28",
+   "updatedAt": "2026-12-28T16:16:03Z",
+   "createdAt": "2026-12-28T13:25:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
   {
    "number": 21296,
    "title": "Lean 4.35 port: repair the group 5 files and what depends on them",
@@ -57,21 +130,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
-   }
-  },
-  {
-   "number": 21295,
-   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bd3c3b53fa48116df47c29b52b1b22d5c3f35e2e",
-   "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T16:10:04Z",
-   "createdAt": "2026-12-28T13:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
    }
   },
   {
@@ -190,36 +248,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
-   "number": 21313,
-   "title": "Prove the semisimplicity criterion that the P \u2260 NP file assumed",
-   "stage": "draft",
-   "labels": [],
-   "head": "658fbbb9cfff4a80d0911c347296ce5526f06479",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T16:03:18Z",
-   "createdAt": "2026-12-28T16:03:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 21312,
-   "title": "Correct the mixing-angle range for the Higgs pair, and test the top quark",
-   "stage": "draft",
-   "labels": [],
-   "head": "7dc9b58390137ab244c4212380fcadee259d67fa",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T16:02:06Z",
-   "createdAt": "2026-12-28T16:02:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
    }
   },
   {
@@ -375,27 +403,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   }
-  },
-  {
-   "number": 21230,
-   "title": "owner-rulings: five helpers and a final-build merge pause for the Lean v4.35 port",
-   "stage": "ready",
-   "labels": [],
-   "head": "2eaa3cc7db6ec4e3503e20247c7f84d5d6bfebf5",
-   "branch": "claude/project-thread-v96dcp",
-   "updatedAt": "2026-12-28T06:21:53Z",
-   "createdAt": "2026-12-28T06:21:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU6Yy5JYPqETyfPbKQ78JJq"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
