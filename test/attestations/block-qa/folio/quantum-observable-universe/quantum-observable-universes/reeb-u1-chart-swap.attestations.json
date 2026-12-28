@@ -139,6 +139,22 @@
         },
         "reviewed_tree": "94707652b5d5d91fb1bbf69bb9c307508d237557",
         "notes": "Read statement, proof and Lean. reeb_circle_eq_chart_circle states, for every unit q of C: the phases are the complex numbers of absolute value 1; the rotation fixes bc and ad, multiplies cd by e^{i theta} and ab by e^{-i theta} and is the only algebra endomorphism with these values; the Reeb flow at t is the rotation at -t; (H1), (H2) and the equality of the two ranges. The Reeb flow is defined as left translation by diag(e^{it/2}, e^{-it/2}). Generation of the weight-zero part by ab, bc, cd is weightZero_eq_adjoin with mem_sphere_iff; the scaling of Z where ad is invertible is chartRot_chart and chart_eq; the criterion on squares is map_chartRot_eq_map_leftTorus_iff and the integer counterexample is map_chartRot_ne_int. The paragraph on orientation uses QOU.Core.QuantumTorusWeights; its remark on real dilations is not formalised. Written by the author of the proof, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "859ca5bc0233",
+          "ts": "5ba1d42ac171",
+          "lean": "a0ee9c0429d8",
+          "lean_statement": "74c4a3e78b7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b00aec6b0f5eb1d607d1476ae6fd7834e33caf34",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

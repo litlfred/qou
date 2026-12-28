@@ -22,7 +22,7 @@
     "ideal-tetrahedron",
     "dihedral-angles"
   ],
-  "leanRef": "qou:QOU.Knot.FiveTwoNinthPower.all_angles_gt_two_pi_div_nine",
+  "leanRef": "qou:QOU.Knot.FiveTwoNinthPower.angle_chain_every_item",
   "text": "five-two-angles-exceed-two-ninths-pi.md",
   "provenance": "authored"
 }

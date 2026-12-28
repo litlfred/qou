@@ -36,7 +36,7 @@
     "knot-operator",
     "categorical-coordinate"
   ],
-  "leanRef": "qou:QOU.Transcendental.QuantumGroup.ReebChartSwapCircle.reeb_circle_eq_chart_circle",
+  "leanRef": "qou:QOU.Transcendental.QuantumGroup.ReebChartSwapCircle.reeb_chart_swap_every_item",
   "text": "reeb-u1-chart-swap.md",
   "provenance": "authored"
 }

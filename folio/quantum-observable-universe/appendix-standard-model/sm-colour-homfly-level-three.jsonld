@@ -29,7 +29,7 @@
     "hecke",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.ocneanuWeight_colourPoint_eq_zero_of_four_rows",
+  "leanRef": "qou:QOU.SchurWeyl.colour_point_every_item",
   "text": "sm-colour-homfly-level-three.md",
   "provenance": "authored"
 }

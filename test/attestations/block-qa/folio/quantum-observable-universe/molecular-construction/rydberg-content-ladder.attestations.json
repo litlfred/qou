@@ -41,6 +41,22 @@
         "reviewed_sha": "14df49cdec523a2e8c5cefb9805321ad56e52de7",
         "evidence": "Only change: the trailing forward link to the shell-capacity self-square is removed (that block now links back). Statement unchanged.",
         "notes": "Re-review after PR #14456 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "4d18854f18ab",
+          "ts": "29d2d1ff08cc",
+          "lean": "797d734eb146",
+          "lean_statement": "d29f9df55472"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b00aec6b0f5eb1d607d1476ae6fd7834e33caf34",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }
