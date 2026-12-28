@@ -1,14 +1,13 @@
 ---
 # qou-tvok
-$schema: bean/1.0.0
 title: 'M1 machinery: explicit theta^-1 Euler-Maclaurin constant C_A for Var(Sum|c|) via CompositeEulerMaclaurin'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T01:34:20Z
-updated_at: 2026-11-21T14:00:00Z
+updated_at: 2026-12-28T06:35:16Z
 parent: qou-m6dn
 ---
 
@@ -185,3 +184,8 @@ No physics premise in this bean is affected by the rulings in docs/coordination/
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+
+
+## 2026-12-28 06:35Z claimed
+Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD). It is the prerequisite for qou-085a.

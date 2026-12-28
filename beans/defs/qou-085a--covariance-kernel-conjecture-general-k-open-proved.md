@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T10:50:58Z
-updated_at: 2026-12-28T06:31:51Z
+updated_at: 2026-12-28T06:35:16Z
 parent: qou-m6dn
 ---
 
@@ -106,3 +106,11 @@ int main(int c,char**v){int a=atoi(v[1]),b=atoi(v[2]),st=atoi(v[3]);
   P=N=S3=0;cnt=0;rec(0,K,1.0,0);
   printf("%d %ld A/B=%.6f mean/k^1.5=%.6f mean/k=%.5f\n",K,cnt,P/N,(P-N)/S3/pow(K,1.5),(P-N)/S3/K);fflush(stdout);} }
 ```
+
+
+
+## 2026-12-28 06:35Z claim released (session_01Qmmkt9PdEQ9PEGgumienYD)
+- No sign change for 3 ≤ k ≤ 90; the old check stopped at 40. The positive part is about 0.58 of the negative part, with no drift, and the mean is about −0.1·k^(3/2). This is numerical evidence, not a proof.
+- A general increasing tilt is already refuted in Lean at k = 18.
+- The one-step Kerov transition-measure inequality fails at the diagram (3,3,2).
+That makes 16 recorded failed routes. Do not queue this bean again until the explicit edge-term constant exists (qou-tvok).
