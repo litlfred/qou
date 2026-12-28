@@ -14,15 +14,17 @@
   "kind": "remark",
   "title": "The photon as a pilot wave",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-photon-wave-triangle",
-    "papers/quantum-observable-universe/blocks/prop-photon-triangles-joined",
+    "papers/quantum-observable-universe/blocks/def-pilot-wave",
+    "papers/quantum-observable-universe/blocks/def-photon-reception",
+    "papers/quantum-observable-universe/blocks/prop-pilot-wave-triangle",
+    "papers/quantum-observable-universe/blocks/prop-pilot-waves-joined",
     "papers/quantum-observable-universe/blocks/thm-mass-is-closed-trace",
     "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
     "papers/quantum-observable-universe/blocks/def-wave-step",
     "papers/quantum-observable-universe/blocks/prop-wave-step-photon-directions",
     "papers/quantum-observable-universe/blocks/prop-photon-sending-receiving"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-photon-triangles-joined",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-pilot-waves-joined",
   "cites": [
     "references/bohm1952",
     "references/cramer1986"

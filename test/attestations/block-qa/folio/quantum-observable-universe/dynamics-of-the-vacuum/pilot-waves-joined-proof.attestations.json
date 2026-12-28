@@ -3,17 +3,15 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/photon-observation/photon-triangles-joined",
-    "path": "folio/quantum-observable-universe/photon-observation/photon-triangles-joined"
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined-proof",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined-proof"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "ed4c32cfdde5",
-          "ts": "535f0a43d499",
-          "lean": "60fa4835da02",
-          "lean_statement": "17d0237204ba"
+          "md": "c208909845fe",
+          "ts": "f20357d82846"
         },
         "result": "pass",
         "reviewer": {
@@ -21,7 +19,7 @@
           "id": "claude-opus-5-6",
           "version": "v1"
         },
-        "reviewed_tree": "3a962aa13761dffade745b6dddc609263d3a029c",
+        "reviewed_tree": "600763d3c2ce4ff82a5d91c62d45cfaa886cb497",
         "evidence": "Items 1-4 are the four conjuncts of joining_statement: name_zigzag and name_mul (diagram order Q then Q', read as the composite); along_id; pairing_from_pair for both orders, by pairing_forms item 2 and naturality of the meeting; pairing_forms item 5. The narrative follows the same steps."
       }
     ]

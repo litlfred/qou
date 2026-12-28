@@ -17722,7 +17722,7 @@ import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
 import MathlibExt.CategoricalPairing
 import MathlibExt.PhotonReception
-import MathlibExt.PhotonWaveTriangle
+import MathlibExt.PilotWave
 import MathlibExt.HeckeReception
 import MathlibExt.PairingInBases
 import MathlibExt.HeckePlaneReading

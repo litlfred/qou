@@ -71,15 +71,10 @@ export default chapter({
 
     // Owner 2026-12-28 21:59Z: the pilot-wave view as a third view.
     section({
-      title: "A wave and its conjugate",
-      label: "sec:photon-wave-pair",
+      title: "The photon as a pilot wave",
+      label: "sec:photon-pilot-wave",
       blocks: [
         "photon-wave-pair-intro",
-        "photon-wave-pair",
-        "photon-wave-triangle",
-        "photon-wave-triangle-proof",
-        "photon-triangles-joined",
-        "photon-triangles-joined-proof",
         "photon-pilot-wave-remark",
         "photon-observation-choices",
       ],

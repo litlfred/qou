@@ -7,7 +7,7 @@ import MathlibExt.InternalEndFrobenius
 set_option autoImplicit false
 
 /-!
-# A wave and its conjugate: the triangle behind sending and receiving
+# The pilot wave of a process: a wave and its conjugate
 
 A process `Q` on `Y` opens from the vacuum as the pair `name Yᘁ Q : 𝟙 ⟶ Y ⊗ Yᘁ`, a strand that
 carries `Q` and its dual strand.
@@ -22,7 +22,7 @@ carries `Q` and its dual strand.
   place gives the same number.
 -/
 
-namespace MathlibExt.PhotonWaveTriangle
+namespace MathlibExt.PilotWave
 
 open CategoryTheory MonoidalCategory BraidedCategory BalancedCategory Limits
 open RibbonTrace CategoricalTime CategoricalPairing InternalEndFrobenius
@@ -93,7 +93,7 @@ theorem meeting_dual_leg (X : C) {Y : C} (w : 𝟙_ C ⟶ Y ⊗ Yᘁ) :
 
 variable [RibbonCategory C]
 
-/-- **One wave, seen from two sides** (`prop:photon-wave-triangle`). -/
+/-- **One wave, seen from two sides** (`prop:pilot-wave-triangle`). -/
 theorem triangle_statement {Y : C} (Q : Y ⟶ Y) :
     (name Yᘁ Q = η_ Y Yᘁ ≫ Y ◁ Qᘁ ∧ Qᘁ ▷ Y ≫ ε_ Y Yᘁ = Yᘁ ◁ Q ≫ ε_ Y Yᘁ) ∧
     (name Yᘁ Q ≫ twist Y ▷ Yᘁ = name Yᘁ Q ≫ Y ◁ twist Yᘁ ∧
@@ -124,7 +124,7 @@ theorem pairing_from_pair {X Y : C} (b : BinaryBicone (X ⊗ Y) (Y ⊗ X)) (R : 
   rw [(pairing_forms b R Q).2.1.2, reassoc_of% hm, ptrR, name]
   monoidal
 
-/-- **Joining two pairs** (`prop:photon-triangles-joined`). -/
+/-- **Joining two pairs** (`prop:pilot-waves-joined`). -/
 theorem joining_statement {X Y : C} (b : BinaryBicone (X ⊗ Y) (Y ⊗ X))
     (b' : BinaryBicone (Y ⊗ X) (X ⊗ Y)) (R : X ⟶ X) (Q : Y ⟶ Y) :
     (name Yᘁ Q ▷ Y ⊗≫ Y ◁ ε_ Y Yᘁ = 𝟙 _ ⊗≫ Q ⊗≫ 𝟙 _ ∧
@@ -139,4 +139,4 @@ theorem joining_statement {X Y : C} (b : BinaryBicone (X ⊗ Y) (Y ⊗ X))
   ⟨⟨name_zigzag Q, fun Q' => name_mul Yᘁ Q' Q⟩, along_id R Q, ⟨pairing_from_pair b R Q, pairing_from_pair b' Q R⟩,
     (pairing_forms b R Q).2.2.2.2.2 b'⟩
 
-end MathlibExt.PhotonWaveTriangle
+end MathlibExt.PilotWave

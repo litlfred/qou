@@ -4,8 +4,8 @@ export default remark({
   label: "rem:photon-pilot-wave",
   title: "The photon as a pilot wave",
   tags: ["photon", "observation", "pilot-wave"],
-  interprets: "prop:photon-triangles-joined",
-  uses: ["prop:photon-wave-triangle", "prop:photon-triangles-joined", "thm:mass-is-closed-trace", "def:frobenius-hopf-aether", "def:wave-step", "prop:wave-step-photon-directions", "prop:photon-sending-receiving"],
+  interprets: "prop:pilot-waves-joined",
+  uses: ["def:pilot-wave", "def:photon-reception", "prop:pilot-wave-triangle", "prop:pilot-waves-joined", "thm:mass-is-closed-trace", "def:frobenius-hopf-aether", "def:wave-step", "prop:wave-step-photon-directions", "prop:photon-sending-receiving"],
   cites: ["bohm1952", "cramer1986"],
   authorNotes: [
     { kind: "note", date: "2026-12-28", body: "Owner 2026-12-28 22:01Z, verbatim: \"Make The pilot wave connection explicit. Maybe this is where we introduce the pilot wave in volume 1?\" and \"And it's either adding the cap or the cup is the triangle?\"" },
