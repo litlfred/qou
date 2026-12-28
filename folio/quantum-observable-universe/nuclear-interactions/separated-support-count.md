@@ -26,4 +26,4 @@ $$
   |\mathcal{N}_{\le k}| = \prod_{j=1}^{k} |\mathfrak{N}_j| \prod_{j=1}^{k-1} |C_j|,
 $$
 
-and over any commutative ring both equalities hold with $\le$ in place of $=$. Item 3 is also the no-splitting hypothesis of [inductive Gröbner–Shirshov reduction](#prop:inductive-gb-reduction), derived here from the Hecke basis rule.
+and over any commutative ring both equalities hold with $\le$ in place of $=$. Item 3 is the reason why products of basis words do not split in [inductive Gröbner–Shirshov reduction](#prop:inductive-gb-reduction).

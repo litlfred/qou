@@ -7,15 +7,25 @@ $$
 \mathrm{tr}(\sigma_i\sigma_i) - \mathrm{tr}(\sigma_i)^2 = 1 + hz - z^2 .
 $$
 
-2. *If $z^2 = hz + 1$, then $\mathrm{tr}(XY) = \mathrm{tr}(X)\,\mathrm{tr}(Y)$ for all $X, Y$
+2. *$z^2 = hz + 1$ if and only if $\mathrm{tr}(XY) = \mathrm{tr}(X)\,\mathrm{tr}(Y)$ for all $X, Y$
    in the tower.*
 
 3. *Consequently, if $z^2 = hz + 1$, then for every element $Y$ and every list of insertions
-   $g_1, \dots, g_k$,*
+   $g_1, \dots, g_k$ with $k \geq 1$,*
 
 $$
 \mathrm{tr}(Y g_1 \cdots g_k)\,\mathrm{tr}(Y)^{k-1} = \prod_{i=1}^{k} \mathrm{tr}(Y g_i) .
 $$
+
+4. *For all $z$ and $h$, the element $1 + hz - z^2$ divides $\mathrm{tr}(XY) - \mathrm{tr}(X)\,\mathrm{tr}(Y)$
+   for all $X, Y$, and for every $Y$ and every list $g_1, \dots, g_k$ with $k \geq 1$ it divides the defect*
+
+$$
+\mathrm{tr}(Y g_1 \cdots g_k)\,\mathrm{tr}(Y)^{k-1} - \prod_{i=1}^{k} \mathrm{tr}(Y g_i) .
+$$
+
+5. *If $q$ and $q^2 + 1$ are units, $h = q - q^{-1}$ and $z = q^3/(q^2+1)$, then
+   $1 + hz - z^2 = (q^4 + q^2 + 1)/(q^2+1)^2$.*
 
 The quantity $V = 1 + hz - z^2$ is the variance of a single generator in the trace. Its two
 roots, $z = q$ and $z = -q^{-1}$ with $h = q - q^{-1}$, are exactly the parameters at which the
@@ -32,14 +42,13 @@ $$
 X = \mathrm{atom}\cdot\mathrm{free}^{|S|-1} - \prod_{b \in S}\mathrm{single}_b
 $$
 
-is a polynomial in $h$ and $z$. By item 3 it vanishes on the curve $z^2 - hz - 1 = 0$. That
-polynomial is monic in $z$ with two distinct roots for each $h$, so $V$ divides $X$.
+is a polynomial in $h$ and $z$. By item 4, applied over $\mathbb{Z}[h, z]$, $V$ divides $X$.
 This explains the coefficient $m(1 - z^2)$ of the first nonzero order $h^6$: $1 - z^2$ is $V$ at
-$h = 0$. The divisibility and the leading term $m\,h^6\,\mathrm{free}(0)^{|S|}$ of $X/V$ were
+$h = 0$. The leading term $m\,h^6\,\mathrm{free}(0)^{|S|}$ of $X/V$ was
 checked exactly in $\mathbb{Q}[h, z]$ at $A = 3$ (all orders) and at $A = 4$ (orders
 $ppnn$ and $pnpn$). Here $m$ is the number of pairs of bonds that share a receiving block.
 
-At the two-row Markov parameter $z = q^3/(q^2+1)$, the variance is
+At the two-row Markov parameter $z = q^3/(q^2+1)$, the variance of item 5 is
 
 $$
 V\bigl(q^3/(q^2+1)\bigr) = \frac{q^4 + q^2 + 1}{(q^2+1)^2} = \frac{[3]_q}{[2]_q^2},

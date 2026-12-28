@@ -1,4 +1,4 @@
-The key observation is that the variance $V = 1 + hz - z^2$ measures how far the Markov trace is from being multiplicative, and that it vanishes exactly when the trace is a one-dimensional character.
+The main point is that the variance $V = 1 + hz - z^2$ measures how far the Markov trace is from being multiplicative, and that it vanishes exactly when the trace is a one-dimensional character.
 
 *Item 1.* By the Hecke quadratic, $\sigma_i\sigma_i = h\sigma_i + 1$, so $\mathrm{tr}(\sigma_i\sigma_i) = h\,\mathrm{tr}(\sigma_i) + \mathrm{tr}(1) = hz + 1$. Since $\mathrm{tr}(\sigma_i) = z$, subtracting $\mathrm{tr}(\sigma_i)^2 = z^2$ gives $1 + hz - z^2$.
 
@@ -6,4 +6,10 @@ The key observation is that the variance $V = 1 + hz - z^2$ measures how far the
 
 *Item 3.* With $\mathrm{tr}$ multiplicative, both sides expand to the same product: the left side is $\mathrm{tr}(Y)\prod_i \mathrm{tr}(g_i) \cdot \mathrm{tr}(Y)^{k-1} = \mathrm{tr}(Y)^k \prod_i \mathrm{tr}(g_i)$, and the right side is $\prod_i \mathrm{tr}(Y)\,\mathrm{tr}(g_i)$, which is the same.
 
-*From item 3 to the factor $V$.* The product-rule defect $X$ of the application is a polynomial in $h$ and $z$. Dividing by the monic quadratic $z^2 - hz - 1$ in $z$ leaves a remainder $a(h) + b(h)\,z$. By item 3, $X$ vanishes at both roots $z = q$ and $z = -q^{-1}$ of the quadratic, where $h = q - q^{-1}$; these roots are distinct for $q^2 \neq -1$, so $a + bq = a - bq^{-1} = 0$ forces $a = b = 0$ as polynomials. Hence $V$ divides $X$. At $h = 0$ the factor $V$ reduces to $1 - z^2$, which is why that factor appears in the leading coefficient. $\square$
+*Item 4.* Work modulo $V$, that is in the ring $R/(V)$, where $z^2 = hz + 1$. There the assignment $\sigma_i \mapsto z$ of item 2 is an algebra homomorphism $\chi$ from the tower to $R/(V)$. The trace of a basis word is computed by the Markov rules, and modulo $V$ each rule gives the value $z^{\ell}$ for a word of length $\ell$, which is the value of $\chi$. So $\mathrm{tr}(X) \equiv \chi(X)$ modulo $V$ for every $X$. Since $\chi$ is multiplicative, both differences are zero modulo $V$ by the computations of items 2 and 3. At $h = 0$ the factor $V$ is $1 - z^2$, which is why that factor appears in the leading coefficient of the application.
+
+*Item 5.* Put $u = 1/(q^2+1)$. Then $hz = (q - q^{-1})q^3u = (q^4 - q^2)u = (q^4 - q^2)(q^2+1)u^2$, and
+$$
+  1 + hz - z^2 = \bigl((q^2+1)^2 + (q^6 - q^2) - q^6\bigr)u^2 = (q^4 + q^2 + 1)u^2 .
+$$
+$\square$
