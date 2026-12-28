@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T07:09:54Z",
- "generatedBy": "preview-index.yml run 52245283459",
+ "generatedAt": "2026-12-28T07:12:00Z",
+ "generatedBy": "preview-index.yml run 52245455246",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -36,8 +36,25 @@
    "labels": [],
    "head": "75f73473f69b0b9618b1b1e2fb2254da25d1d438",
    "branch": "claude/twenty-two-pages-one-theorem-each-g0novz",
-   "updatedAt": "2026-12-28T07:06:37Z",
+   "updatedAt": "2026-12-28T07:11:11Z",
    "createdAt": "2026-12-28T06:40:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21192,
+   "title": "One Lean theorem for every item on seven pages: Lagrangian duality, linear programming, cascade termination",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "532c5e48118608a2c03e8d1c447c6145857a430a",
+   "branch": "claude/seven-pages-finite-duality-g0novz",
+   "updatedAt": "2026-12-28T07:11:10Z",
+   "createdAt": "2026-12-28T05:03:55Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -153,23 +170,6 @@
    }
   },
   {
-   "number": 21236,
-   "title": "Prove the bounds on an inverse once instead of in 65 files",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9a60afd2863cd62f016e421b91e058ff97bff2b8",
-   "branch": "claude/project-thread-eajhj5",
-   "updatedAt": "2026-12-28T06:44:59Z",
-   "createdAt": "2026-12-28T06:41:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt85o9mGYu9PrgLAgNF"
-   }
-  },
-  {
    "number": 21212,
    "title": "Seven pages: one Lean theorem that states every item (sorting energy, ribbon functional, bar-involution, shunt, Bring cohomology and Laplacian, Levi datum)",
    "stage": "merge",
@@ -204,41 +204,6 @@
    }
   },
   {
-   "number": 21201,
-   "title": "Define time and interaction before transcription, and the recursive uncertainty Lean and note",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "0d91d3569a4fd27fe722fb2a446352781582c3fd",
-   "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2026-12-28T06:40:54Z",
-   "createdAt": "2026-12-28T05:21:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgH57bm24BRmzWjXhnoEY1K1"
-   }
-  },
-  {
-   "number": 21196,
-   "title": "One Lean theorem for every item on five pages: invariant trace field, figure-eight Wronskian, diquark commutant",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "95f9049cb6a21836a3fd5acf0f2096d4a8111f26",
-   "branch": "claude/five-pages-trace-field-g0novz",
-   "updatedAt": "2026-12-28T06:30:58Z",
-   "createdAt": "2026-12-28T05:09:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21230,
    "title": "owner-rulings: five helpers and a final-build merge pause for the Lean v4.35 port",
    "stage": "ready",
@@ -252,21 +217,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU6Yy5JYPqETyfPbKQ78JJq"
    }
-  },
-  {
-   "number": 21229,
-   "title": "Prove the unique Habiro expansion of the q-heat kernel (qou-8ex3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "b87480e931f7a36c5a3a5f240e01b339c375f5fd",
-   "branch": "claude/habiro-heat-kernel-expansion",
-   "updatedAt": "2026-12-28T06:21:50Z",
-   "createdAt": "2026-12-28T06:21:24Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20776,
@@ -313,23 +263,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
-   }
-  },
-  {
-   "number": 21192,
-   "title": "One Lean theorem for every item on seven pages: Lagrangian duality, linear programming, cascade termination",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b589febf7886012b0059df5c6ae2c6add0709948",
-   "branch": "claude/seven-pages-finite-duality-g0novz",
-   "updatedAt": "2026-12-28T06:00:16Z",
-   "createdAt": "2026-12-28T05:03:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
