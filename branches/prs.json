@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T22:13:38Z",
- "generatedBy": "preview-index.yml run 52396595615",
+ "generatedAt": "2026-12-28T23:15:16Z",
+ "generatedBy": "preview-index.yml run 52406286039",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,26 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-dhqf0z": {
+   "commit": "90e63eeadfcf85bf4216c06f5b66e0160c004b62",
+   "builtAt": "2026-12-28T22:54:06Z",
+   "newPages": 211
+  },
+  "claude-project-thread-l02lr3": {
+   "commit": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
+   "builtAt": "2026-12-28T22:34:17Z",
+   "newPages": 84
+  },
+  "claude-volume-conjecture-connected-sums-five-two": {
+   "commit": "c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8",
+   "builtAt": "2026-12-28T22:28:41Z",
+   "newPages": 85
+  },
+  "claude-spin-isospin-in-su4": {
+   "commit": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
+   "builtAt": "2026-12-28T22:27:12Z",
+   "newPages": 83
+  },
   "claude-borromean-least-action-2026-12-28": {
    "commit": "72cbf1274d070629fbbfabf924b8552580837e6d",
    "builtAt": "2026-12-28T22:08:15Z",
@@ -42,20 +62,10 @@
    "builtAt": "2026-12-28T21:52:14Z",
    "newPages": 87
   },
-  "claude-project-thread-dhqf0z": {
-   "commit": "0b37000c197b466557c39ecb792ce6edcb2e9a2f",
-   "builtAt": "2026-12-28T21:17:18Z",
-   "newPages": 105
-  },
   "claude-circle-modes-miss-shells": {
    "commit": "98aa2e0f66046388da4a3aea0a00940ac81f303c",
    "builtAt": "2026-12-28T21:14:53Z",
    "newPages": 57
-  },
-  "claude-project-thread-l02lr3": {
-   "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
-   "builtAt": "2026-12-27T20:41:39Z",
-   "newPages": 175
   },
   "claude-project-thread-rordpb": {
    "commit": "20448fc5bc5041fbf2e0b95309d914921a27e3c6",
@@ -70,28 +80,13 @@
  },
  "prs": [
   {
-   "number": 20405,
-   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
-   "stage": "ready",
-   "labels": [],
-   "head": "cd27ed7984c11140523b944e3a7c0d9f0c66e58c",
-   "branch": "claude/verma-every-depth-generic",
-   "updatedAt": "2026-12-28T22:13:26Z",
-   "createdAt": "2026-12-27T03:29:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "c7f5290b12073639fb545f1ea8c63d4d5b9e7cbc",
+   "head": "a5a131ebe9f932eee1858b7b2b26bb66b4fe055c",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T22:13:03Z",
+   "updatedAt": "2026-12-28T23:14:10Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
@@ -100,13 +95,137 @@
    }
   },
   {
+   "number": 21444,
+   "title": "Dehn twists of the gluing map are surgeries on a framed link",
+   "stage": "draft",
+   "labels": [],
+   "head": "c817b052ecd407b5ecb464a0b9c33938e5e37af0",
+   "branch": "claude/dehn-twist-surgery",
+   "updatedAt": "2026-12-28T23:12:02Z",
+   "createdAt": "2026-12-28T22:28:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20405,
+   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
+   "stage": "ready",
+   "labels": [],
+   "head": "73b6194c11427303a5482d8d943709c7a0c2d929",
+   "branch": "claude/verma-every-depth-generic",
+   "updatedAt": "2026-12-28T23:09:42Z",
+   "createdAt": "2026-12-27T03:29:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 21452,
+   "title": "Close Volume I with an Information chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "097afcce8dfc87f0cc5b50fd208b3141180aa01d",
+   "branch": "claude/project-thread-wzqxy9",
+   "updatedAt": "2026-12-28T22:51:41Z",
+   "createdAt": "2026-12-28T22:51:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
+   }
+  },
+  {
+   "number": 21439,
+   "title": "A cup and a cap give the Markov trace and the Jones polynomial",
+   "stage": "draft",
+   "labels": [],
+   "head": "9a954a8c9f54c148d879511c64b71f0402ded121",
+   "branch": "claude/cup-cap-jones-2026-12-28",
+   "updatedAt": "2026-12-28T22:48:58Z",
+   "createdAt": "2026-12-28T22:26:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
+   }
+  },
+  {
+   "number": 21410,
+   "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
+   "stage": "draft",
+   "labels": [],
+   "head": "f66ec2a6e9452b385f1e46043c574852090ec439",
+   "branch": "claude/project-thread-iep7t7",
+   "updatedAt": "2026-12-28T22:47:48Z",
+   "createdAt": "2026-12-28T20:58:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
+   }
+  },
+  {
+   "number": 21451,
+   "title": "lake-cache-refresh: fetch Mathlib oleans before the qou build, cap at 200 min",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "94787a0e9de40cbbde2bebb63ceddc50256a2cb8",
+   "branch": "claude/project-thread-b5ouqy",
+   "updatedAt": "2026-12-28T22:46:17Z",
+   "createdAt": "2026-12-28T22:46:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJyDxRyy1w45icFfNFC"
+   }
+  },
+  {
+   "number": 20776,
+   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
+   "stage": "ready",
+   "labels": [],
+   "head": "77bae4d8f08ed9b6392ad1fe2f6cbabde0c057b7",
+   "branch": "claude/project-thread-rx1xkx",
+   "updatedAt": "2026-12-28T22:44:08Z",
+   "createdAt": "2026-12-27T14:09:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
+   }
+  },
+  {
+   "number": 21448,
+   "title": "Prove that the Jones polynomial is not zero at odd prime power levels",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
+   "branch": "claude/jones-prime-power-levels",
+   "updatedAt": "2026-12-28T22:42:27Z",
+   "createdAt": "2026-12-28T22:42:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
    "number": 21429,
    "title": "Ideal q-tetrahedron and the figure-eight complement",
    "stage": "draft",
    "labels": [],
-   "head": "66ff1d7b56625dd5d22cca9664cfb7eddb6dc565",
+   "head": "d5ac436f49a8543e65aa3ec877e1d7cc82bddd15",
    "branch": "claude/project-thread-og7oqt",
-   "updatedAt": "2026-12-28T22:12:02Z",
+   "updatedAt": "2026-12-28T22:37:18Z",
    "createdAt": "2026-12-28T21:51:17Z",
    "author": "litlfred",
    "thread": {
@@ -115,15 +234,30 @@
    }
   },
   {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d7896a75845f20ec6755f9f2ee207df6c02bcab5",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2026-12-28T22:31:47Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-project-thread-0h1f1l"
+  },
+  {
    "number": 21360,
    "title": "The pairing of two particles, and the observation chapter",
    "stage": "draft",
    "labels": [
     "preview"
    ],
-   "head": "51d824687ccd58343369d71cec18fb0c5ae7b444",
+   "head": "fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44",
    "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2026-12-28T22:11:00Z",
+   "updatedAt": "2026-12-28T22:31:37Z",
    "createdAt": "2026-12-28T17:51:59Z",
    "author": "litlfred",
    "thread": {
@@ -131,6 +265,73 @@
     "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
    },
    "preview": "claude-project-thread-4gtp9r"
+  },
+  {
+   "number": 21445,
+   "title": "Kirk\u2013Klassen variation formula from the Chern\u2013Simons integral: Lean proof",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "669d32f3b7ac10ef8697ce2cc73b332e4dabb172",
+   "branch": "claude/project-thread-e5cdx0-nk34",
+   "updatedAt": "2026-12-28T22:29:37Z",
+   "createdAt": "2026-12-28T22:29:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21442,
+   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "1a350fec742b31e2ad50444a385d68f9a58de3e6",
+   "branch": "claude/volume-conjecture-statement",
+   "updatedAt": "2026-12-28T22:27:39Z",
+   "createdAt": "2026-12-28T22:27:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 21440,
+   "title": "Derive the photon pair loop in a field from a phase on the links",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "43b79ddf614902742333c4279f4e4920cf1acfdd",
+   "branch": "claude/project-thread-7slu9k",
+   "updatedAt": "2026-12-28T22:27:14Z",
+   "createdAt": "2026-12-28T22:27:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21436,
+   "title": "Retire four conjectures that have nothing left to prove",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "d46197cca6ec6c261e1f49943125781e1e24cbab",
+   "branch": "claude/retire-four-settled-conjectures",
+   "updatedAt": "2026-12-28T22:17:30Z",
+   "createdAt": "2026-12-28T22:17:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
   },
   {
    "number": 21433,
@@ -145,36 +346,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "d7896a75845f20ec6755f9f2ee207df6c02bcab5",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2026-12-28T22:09:05Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-0h1f1l"
-  },
-  {
-   "number": 21410,
-   "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
-   "stage": "draft",
-   "labels": [],
-   "head": "1fb8bf1994913568b4b3d4226bdb62b99d1cab90",
-   "branch": "claude/project-thread-iep7t7",
-   "updatedAt": "2026-12-28T22:02:58Z",
-   "createdAt": "2026-12-28T20:58:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
    }
   },
   {
@@ -245,7 +416,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
+   },
+   "preview": "claude-volume-conjecture-connected-sums-five-two"
   },
   {
    "number": 21422,
@@ -448,7 +620,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
+   },
+   "preview": "claude-spin-isospin-in-su4"
   },
   {
    "number": 20522,
@@ -974,21 +1147,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 20776,
-   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
-   "stage": "ready",
-   "labels": [],
-   "head": "692abeb0ff8edb02ad2b08ed6abd1bac11d324b5",
-   "branch": "claude/project-thread-rx1xkx",
-   "updatedAt": "2026-12-28T11:12:46Z",
-   "createdAt": "2026-12-27T14:09:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
    }
   },
   {

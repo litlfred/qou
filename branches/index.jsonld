@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T22:13:38Z",
+  "prov:generatedAtTime": "2026-12-28T23:15:16Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,74 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-dhqf0z/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-dhqf0z/_build-record.json"
+      },
+      "slug": "claude-project-thread-dhqf0z",
+      "branch": "claude/project-thread-dhqf0z",
+      "commit": "90e63eeadfcf85bf4216c06f5b66e0160c004b62",
+      "builtAt": "2026-12-28T22:54:06Z",
+      "newPages": 211,
+      "pr": 21364,
+      "title": "Two particles: interaction, the nucleon bond and the cost of joining"
+    },
+    {
+      "@id": "./claude-project-thread-l02lr3/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-l02lr3/_build-record.json"
+      },
+      "slug": "claude-project-thread-l02lr3",
+      "branch": "claude/project-thread-l02lr3",
+      "commit": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
+      "builtAt": "2026-12-28T22:34:17Z",
+      "newPages": 84,
+      "pr": 20052,
+      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
+    },
+    {
+      "@id": "./claude-volume-conjecture-connected-sums-five-two/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-volume-conjecture-connected-sums-five-two/_build-record.json"
+      },
+      "slug": "claude-volume-conjecture-connected-sums-five-two",
+      "branch": "claude/volume-conjecture-connected-sums-five-two",
+      "commit": "c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8",
+      "builtAt": "2026-12-28T22:28:41Z",
+      "newPages": 85,
+      "pr": 21415,
+      "title": "Volume conjecture: proofs for 5_2 and for connected sums"
+    },
+    {
+      "@id": "./claude-spin-isospin-in-su4/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-spin-isospin-in-su4/_build-record.json"
+      },
+      "slug": "claude-spin-isospin-in-su4",
+      "branch": "claude/spin-isospin-in-su4",
+      "commit": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
+      "builtAt": "2026-12-28T22:27:12Z",
+      "newPages": 83,
+      "pr": 21418,
+      "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)"
+    },
     {
       "@id": "./claude-borromean-least-action-2026-12-28/",
       "@type": [
@@ -139,23 +207,6 @@
       "title": "Define intention and observation in the category"
     },
     {
-      "@id": "./claude-project-thread-dhqf0z/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-dhqf0z/_build-record.json"
-      },
-      "slug": "claude-project-thread-dhqf0z",
-      "branch": "claude/project-thread-dhqf0z",
-      "commit": "0b37000c197b466557c39ecb792ce6edcb2e9a2f",
-      "builtAt": "2026-12-28T21:17:18Z",
-      "newPages": 105,
-      "pr": 21364,
-      "title": "Two particles: interaction, the nucleon bond and the cost of joining"
-    },
-    {
       "@id": "./claude-circle-modes-miss-shells/",
       "@type": [
         "prov:Entity",
@@ -171,23 +222,6 @@
       "newPages": 57,
       "pr": 21395,
       "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count"
-    },
-    {
-      "@id": "./claude-project-thread-l02lr3/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-l02lr3/_build-record.json"
-      },
-      "slug": "claude-project-thread-l02lr3",
-      "branch": "claude/project-thread-l02lr3",
-      "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
-      "builtAt": "2026-12-27T20:41:39Z",
-      "newPages": 175,
-      "pr": 20052,
-      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
     },
     {
       "@id": "./claude-project-thread-rordpb/",
