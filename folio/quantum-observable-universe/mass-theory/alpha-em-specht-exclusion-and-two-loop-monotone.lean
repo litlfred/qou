@@ -172,7 +172,7 @@ theorem alpha_em_specht_exclusion_and_two_loop_monotone_statement
         θ ∈ S₀ → μ.μ₁ ∈ S₀ → θ * μ.μ₂ ∉ S₀ → connected μ ≠ 0)) := by
   have hpl := partitions_nine_ten_plancherel_and_divisibility
   have hhook := qHookProdU_six_four_eq_conj q
-  have h1 : qIntBalU q 1 = 1 := by simp [qIntBalU]
+  have h1 : qIntBalU q 1 = 1 := by simp [qIntBalU, QStep.qIntSym]
   have hband := formB_band_110_112_uniqueness_and_monotonicity_rat
   refine ⟨⟨mem_partitions_iff_isPartition 9, mem_partitions_iff_isPartition 10,
       hpl.1, hpl.2.1, ?_, hpl.2.2.2.2.2.1, ?_, hpl.2.2.2.2.2.2.2,
@@ -202,7 +202,7 @@ theorem alpha_em_specht_exclusion_and_two_loop_monotone_statement
     have hq1 : (1 : ℚ) ≤ (p : ℚ) := by linarith
     have hinv := unit_inv_pos_and_le_one' p hq1
     have hq2_le3 : qIntBalU p 2 ≤ 3 := by
-      unfold qIntBalU; try simp only [Finset.sum_range_succ, Finset.sum_range_zero]
+      unfold qIntBalU; simp only [QStep.qIntSym, Finset.sum_range_succ, Finset.sum_range_zero]
       linarith [hhi, hinv.2]
     have hH : qIntBalU p 2 * μ₁ ≤ 1 := by nlinarith
     have hmain := emClearedCubicDerivA_pos_and_strictMono_above hT hH

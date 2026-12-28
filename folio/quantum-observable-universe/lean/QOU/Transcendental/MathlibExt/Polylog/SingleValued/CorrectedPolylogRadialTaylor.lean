@@ -59,7 +59,7 @@ theorem correctedPolylog_radial_taylor (n : ℕ) (c : ℕ → ℝ) {u : ℂ} (hu
   simp only [key]
   have ho : ∀ {G : ℝ → ℂ} {g : ℝ → ℝ}, G =o[𝓝[<] 0] g → (fun t => svPart n (G t)) =o[𝓝[<] 0] g := fun h =>
     (IsBigO.of_bound 1 (Eventually.of_forall fun t => by rw [one_mul]; exact norm_svPart_le n _)).trans_isLittleO h
-  refine ho (IsLittleO.sum fun r hr => ?_)
+  refine ho (IsLittleO.fun_sum fun r hr => ?_)
   have hr := Finset.mem_range.1 hr
   have h2 : (fun t : ℝ => ((c r * t ^ r : ℝ) : ℂ)) =O[𝓝[<] 0] fun t : ℝ => t ^ r := by
     refine IsBigO.of_bound |c r| (Eventually.of_forall fun t => ?_)

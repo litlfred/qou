@@ -60,7 +60,7 @@ theorem halfTurn_addPairs (h : D.Pairs w) (j : Fin m) :
       abel
     have hcomm : Commute (NormedSpace.exp (∑ p, c p t • v p))
         (kzFormOf D.Ω κ (genPath j t) (genPath' j t)) := by
-      refine Commute.exp_left ℂ (Commute.sum_left _ _ _ fun p _ => Commute.smul_left ?_ _)
+      refine Commute.exp_left (Commute.sum_left _ _ _ fun p _ => Commute.smul_left ?_ _)
       rw [kzFormOf_apply]
       exact (Commute.sum_right _ _ _ fun a _ => Commute.sum_right _ _ _ fun b _ =>
         (h.res p.1 p.2 a b).smul_right _).smul_right _
