@@ -113,6 +113,35 @@ This counts words, not faults. Many hits are legitimate: the object *is* a chart
 
 Pull request #21378 does this for the photon and is the pattern to copy. A definition of a chart is allowed when it is labelled as one.
 
+## 8. Stability depends on the word, not only on the closed braid
+
+[Stability](../../folio/quantum-observable-universe/particles-defined/stable-atom.md)
+asks that every coordinate of `G x` be non-negative. No basis is needed to say this. The
+coordinate at `v` is the trace `tr(T_v x)`, and the elements `T_v` are the images of the
+permutation braids, which the positive half-twist singles out in the braid group
+[elrifai-morton1994]. So the condition reads: `x` followed by any permutation braid has
+non-negative trace. The truth values are the same.
+
+What does not go away is the dependence on the word. The trace of `x` alone does not
+change when `x` is conjugated; the other pairings do. For the proton's word
+`B = (s0 s1^-1)^3`, at `z = q^3/(q^2+1)`, in exact rational arithmetic:
+
+| `q` | smallest pairing of `B` | smallest pairing of a conjugate with the same closure |
+|---|---|---|
+| 13/10 | positive | `s0^3 B s0^-3`: -27080041797655474633444661/99755783286854890000000000 |
+| 111/100 | positive | `s0^15 B s0^-15`: negative, about -0.094 |
+
+So stability, as defined, is a property of the chosen word at `q`. Two words with the
+same closed braid can disagree. This does not contradict
+[the proton result](../../folio/quantum-observable-universe/particles-defined/categorical-proton-exists.md),
+which is about `B` itself; the check reproduces its threshold between 31/20 and 311/200.
+
+A test that depends only on the closed braid is the sign of each block character of positive
+weight. For `B` the only one that can be negative is `t^3 - 3t` with `t = -1 - h^2`,
+`h = q - 1/q`. It is non-negative exactly when `h^2 <= sqrt(3) - 1`, that is, for `q > 1`,
+up to about 1.516. The table does not say whether every conjugate of `B` fails somewhere for
+each `q > 1`; that was not examined.
+
 ## Work items
 
 Epic `qou-x2v3`, under the milestone `qou-5vkl` (Stability, platform & swarm):
@@ -181,4 +210,36 @@ base = [(0,1,R(1)), (1,2,R(1)), (0,2,R(1))]
 for p, m in ((R(1), R(-1)), (q, 1/q), (q, -q)):
     print(p, m, res(3, base + [(0,1,p), (0,1,m)], 0, 2),
           res(5, [(0,3,p), (3,4,m)] + [(4 if i == 0 else i, j, c) for i, j, c in base], 0, 2))
+```
+
+The check for section 8:
+
+```python
+from fractions import Fraction as F
+from itertools import permutations
+S = sorted(permutations(range(3)))
+inv = lambda w: sum(w[i] > w[j] for i in range(3) for j in range(i+1, 3))
+def swap(w, i): w = list(w); w[i], w[i+1] = w[i+1], w[i]; return tuple(w)
+def pairings(q, word):                     # tr(T_v x) for the six permutation braids v
+    h, z = q - 1/q, q**3/(q*q + 1)
+    t = {w: [F(1), z, z*z, z*(h*z + 1)][inv(w)] for w in S}
+    def act(x, a):                         # x * sigma_|a|^sign(a)
+        out = {}
+        for w, c in x.items():
+            u = swap(w, abs(a)-1); out[u] = out.get(u, 0) + c
+            k = h*((inv(u) < inv(w)) - (a < 0))
+            out[w] = out.get(w, 0) + k*c
+        return out
+    vals = []
+    for v in S:
+        x = {v: F(1)}
+        for a in word: x = act(x, a)
+        vals.append(sum(c*t[w] for w, c in x.items()))
+    return vals
+B = [1, -2]*3                              # the proton's word
+conj = lambda k: [1]*k + B + [-1]*k        # the same closed braid
+assert min(pairings(F(31, 20), B)) >= 0 > min(pairings(F(311, 200), B))   # the proved q*
+assert min(pairings(F(13, 10), B)) > 0
+assert min(pairings(F(13, 10), conj(3))) == F(-27080041797655474633444661, 99755783286854890000000000)
+assert min(pairings(F(111, 100), B)) > 0 > min(pairings(F(111, 100), conj(15)))
 ```
