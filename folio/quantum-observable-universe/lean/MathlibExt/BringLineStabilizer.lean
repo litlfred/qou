@@ -973,8 +973,8 @@ product of `S₅` and `Γ₀(5)`. The fixed half-plane itself is `mem_halfPlane_
 the two groups on it is `act_line`.
 
 Cited result: pjm-v154-n1-p09-s#theorem:1 (part; missing: that the period `τ₀` of Bring's curve
-satisfies no quadratic equation over the integers, which `mem_of_act_point` needs to give the
-last sentence of the theorem) -/
+has `j(τ₀) = -25/2`, from which `BringPeriodStabilizer.mem_of_act_period` gives the last sentence of
+the theorem) -/
 theorem stabilizer_iff [CharZero K] {ι : K} (hne : (halfPlane ι).Nonempty) (M : Blocks E) :
     (IsSymplecticFor stdS M ∧ ∀ Z ∈ halfPlane ι, act (bc M) Z ∈ halfPlane ι) ↔
       ∃ (σ : Equiv.Perm (Fin 5)) (a b c d : ℤ), a * d - 5 * b * c = 1 ∧
