@@ -25,3 +25,5 @@ Sources: arXiv:1202.6268v2 and arXiv:math/0407113v3.
 Finding: the constants in Yekutieli's proof of Lemma 4.4.13 (a_0 = 2m, a_1 = twice the total length) are too small for small kites; row added to the errata table. `StokesSingularCountAffineAnalytic.lean` quotes a_0 = 2m in its hypothesis (H1). With the corrected constants a_0 = 0 is possible, so the reading of a_0 as a count of segments in that file needs a look by its owner. Not changed here.
 
 The reference key `biane2001` in about ten Lean files has no entry in `folio/references`; the entry is `biane2000`. Not changed here.
+
+2026-12-28: commit 3d94017d4c on local branch `claude/cited-results-neumann-zagier-datum`: 16 ratchets clean against de0ef255ff, paper-preflight pass, KG check pass, nine claims proved in the audit. Decision card open; the pull request waits for the answer.
