@@ -28,6 +28,7 @@
     "rational-identities",
     "explicit-residual"
   ],
+  "leanRef": "qou:QOU.BraidKnot.u_coordinate_every_item",
   "text": "u-coordinate-discharges.md",
   "leanSource": "u-coordinate-discharges.lean",
   "provenance": "authored"

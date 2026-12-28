@@ -17849,6 +17849,7 @@ import BraidKnotOctonion.ColourRatioBranchAlgebra
 import BraidKnotOctonion.ColourRatioBranchIrreducible
 import BraidKnotOctonion.ColourRatioBranchPoint
 import BraidKnotOctonion.BorromeanTraceExpansion
+import QCalculus.PerBlockTraceExtensions
 import BraidKnotOctonion.MonotoneMarkovProduct
 import MathlibExt.GroupAlgebraCharacterInversion
 import MathlibExt.BlockSchurLemmas
