@@ -34,3 +34,5 @@ The reference key `biane2001` in about ten Lean files has no entry in `folio/ref
 `alpha = |x| dy` with kites meeting along `x = 0` has no bad index. `stokes_canonical_not_surfaceTerm` assumes `9A + 1 <= sing A`
 for an arbitrary function, so it stays true; no other declaration uses it and no paper page states (H1). The corrected wording
 is on a decision card for the owner; it touches comments in three Lean files and dated notes in three audits.
+
+2026-12-28: PR #21120, head 02738992df, handed to the merge steward (DR-3409). The owner also approved the (H1) correction (card tap 01:26:00Z); it follows as its own PR.
