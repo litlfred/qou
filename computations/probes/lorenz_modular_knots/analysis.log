@@ -1,0 +1,24 @@
+rows: 410, n range 2..11
+P1: state sum checked 307/410, mismatches []
+  n=2: unknot x1
+  n=3: unknot x2
+  n=4: unknot x3
+  n=5: T(2,3) x2; unknot x4
+  n=6: T(2,3) x4; unknot x5
+  n=7: T(2,3) x6; T(2,5) x4; T(3,4) x2; unknot x6
+  n=8: T(2,3) x8; T(2,5) x8; T(3,4) x5; T(3,5) x2; unknot x7
+  n=9: T(2,3) x10; T(2,5) x12; T(2,7) x6; T(3,4) x8; T(3,5) x8; T(4,5) x2; hyperbolic:K3_1(0,0),K12n242(0,0) vol=2.8281220883 x1; hyperbolic:K3_1(0,0),K12n242(0,0) vol=2.82812208833 x1; unknot x8
+  n=10: T(2,3) x12; T(2,5) x16; T(2,7) x12; T(3,4) x11; T(3,5) x16; T(3,7) x4; T(4,5) x6; hyperbolic:K3_1(0,0),K12n242(0,0) vol=2.8281220883 x5; hyperbolic:K3_1(0,0),K12n242(0,0) vol=2.82812208833 x5; hyperbolic:K7_99(0,0),K12n725(0,0) vol=5.9167457352 x1; other(non-geometric, non-torus Jones) x2; unknot x9
+  n=11: T(2,3) x14; T(2,5) x20; T(2,7) x18; T(2,9) x8; T(3,4) x14; T(3,5) x24; T(3,7) x10; T(3,8) x4; T(4,5) x10; T(4,7) x2; T(5,6) x2; hyperbolic:K3_1(0,0),K12n242(0,0) vol=2.8281220883 x13; hyperbolic:K3_1(0,0),K12n242(0,0) vol=2.82812208833 x9; hyperbolic:K5_10(0,0) vol=4.0820913861 x2; hyperbolic:K5_11(0,0),K14n6022(0,0) vol=4.1249032518 x1; hyperbolic:K5_11(0,0),K14n6022(0,0) vol=4.12490325181 x5; hyperbolic:K7_99(0,0),K12n725(0,0) vol=5.91674573518 x3; hyperbolic:K7_99(0,0),K12n725(0,0) vol=5.9167457352 x1; other(non-geometric, non-torus Jones) x16; unknot x10
+  torus-Jones rows that SnapPy calls hyperbolic: []
+P2 (n<=3 unknot or torus): True
+P3: hyperbolic rows 47; distinct volumes ['2.82812209', '4.08209139', '4.12490325', '5.91674574']
+P4: max Vol/n by n: 9:0.31423579, 10:0.59167457, 11:0.53788598
+    max Vol/ell: 0.66951274
+P5: Spearman(log det, Vol) over 4 knot types = 0.4
+    vol 2.82812209  det 1
+    vol 4.08209139  det 11
+    vol 4.12490325  det 3
+    vol 5.91674574  det 5
+other Jones class (12 words, e.g. LLRLLRLRLR): equals Jones of (s2 s1 s3 s2)^3 s1^k for k = 5
+other Jones class (6 words, e.g. LLLRLRLLRLR): equals Jones of (s2 s1 s3 s2)^3 s1^k for k = 7
