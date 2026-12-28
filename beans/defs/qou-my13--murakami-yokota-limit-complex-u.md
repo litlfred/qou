@@ -77,3 +77,7 @@ Still missing: a path of flat connections in normal form for the representations
 
 ## 2026-12-28 22:35Z
 PR #21445 (owner card, DR-3666) is with the merge manager, after #21404 and #21431.
+
+## 2026-12-28 23:15Z
+Branch claude/project-thread-e5cdx0-nk35 (82bef0e9a5), all checks pass, owner card posted. The constant is proved: `totalIntegral_eq` says that the Chern-Simons integral over the exterior is exactly 2 CS_u - pi i u along each path of flat connections in normal form that starts at the abelian representation with cosh u = 3/2.
+Still missing: existence of such a path for the exterior of the figure-eight knot. A plan: glue the exterior from cubes; extend an equivariant map to SL(2, C) from the boundary over the cubes, smooth in the parameter (SL(2, C) is 2-connected). With the parameter s, u(s) = u_1 - s^2, the off-diagonal entries are of order s, so the path is smooth at the abelian end.
