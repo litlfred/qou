@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T13:59:57Z",
- "generatedBy": "preview-index.yml run 52310015667",
+ "generatedAt": "2026-12-28T14:02:59Z",
+ "generatedBy": "preview-index.yml run 52310408410",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -35,6 +35,51 @@
  },
  "prs": [
   {
+   "number": 21295,
+   "title": "Lean 4.35 port: repair endomorphism, functor and tensor files",
+   "stage": "draft",
+   "labels": [],
+   "head": "0c3f7c9bd419260630b9a8062390e680a3fa663b",
+   "branch": "claude/lean435-endo-categories-2026-12-28",
+   "updatedAt": "2026-12-28T14:01:19Z",
+   "createdAt": "2026-12-28T13:25:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "2e9cad266411a6556b7780f3d4c90d622c7563bf",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T14:01:10Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21297,
+   "title": "Lean v4.35 port: simplicial homology and group homology files",
+   "stage": "draft",
+   "labels": [],
+   "head": "1156dbe8dd4c01f4155b5b492f7db01ebae25fcb",
+   "branch": "claude/project-thread-qmp2wr",
+   "updatedAt": "2026-12-28T14:00:06Z",
+   "createdAt": "2026-12-28T13:33:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
+   }
+  },
+  {
    "number": 21294,
    "title": "Lean 4.35 port: fix parked analysis files, second half",
    "stage": "draft",
@@ -65,21 +110,6 @@
    }
   },
   {
-   "number": 21295,
-   "title": "Lean 4.35 port: repair endomorphism, functor and tensor files",
-   "stage": "draft",
-   "labels": [],
-   "head": "e21011961474eb3a40585057b4f6b2873dd9cccf",
-   "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T13:51:07Z",
-   "createdAt": "2026-12-28T13:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
-   }
-  },
-  {
    "number": 21278,
    "title": "Lean 4.35 port: fix parked analysis files, first half",
    "stage": "draft",
@@ -92,36 +122,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2e9cad266411a6556b7780f3d4c90d622c7563bf",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T13:48:03Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
-   "number": 21297,
-   "title": "Lean v4.35 port: simplicial homology and group homology files",
-   "stage": "draft",
-   "labels": [],
-   "head": "3e68931005976a25b589d5bc2dd8770489e853e6",
-   "branch": "claude/project-thread-qmp2wr",
-   "updatedAt": "2026-12-28T13:42:05Z",
-   "createdAt": "2026-12-28T13:33:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
    }
   },
   {
@@ -177,34 +177,6 @@
    "branch": "claude/q-gl-torus-limit",
    "updatedAt": "2026-12-28T13:26:29Z",
    "createdAt": "2026-12-28T13:07:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21272,
-   "title": "Figure-eight knot: the transfer lemmas are proved, in a corrected form",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7345f30188c74988502fe3c0a1ae5aed251fd942",
-   "branch": "claude/figure-eight-transfer",
-   "updatedAt": "2026-12-28T13:26:29Z",
-   "createdAt": "2026-12-28T13:04:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21271,
-   "title": "Triangle surfaces: one-dimensional representations in the first eigenspace, from Courant's theorem",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "46cabf688ccb9db00ae084cd0462dc04187f8d48",
-   "branch": "claude/triangle-surface-courant",
-   "updatedAt": "2026-12-28T13:26:29Z",
-   "createdAt": "2026-12-28T13:04:44Z",
    "author": "litlfred",
    "thread": {}
   },
