@@ -10,7 +10,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "f5b6c4ef16c4",
+          "md": "e56d618271ca",
           "ts": "8ffcaa6139a5",
           "lean": "7268ea113603"
         },
@@ -20,8 +20,8 @@
           "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-28T05:41:41Z",
-        "reviewed_tree": "4042593be92c943ddd90e9bdbb5c9bde8aa7d03f",
+        "reviewed_at": "2026-12-28T12:56:55Z",
+        "reviewed_tree": "2fc8648c287d2eb07c0b65c7125b4c631cf3643a",
         "evidence": "The hypotheses are those of normaliser_power, with p the inverse of q and fact3 q p the q-factorial. Item 1 is its first two conjuncts, items 2 and 3 the last two, where the power q^(-3) is p^3. The proof uses the same substitution x = h^2, w = q + 1/q and the same bounds as the Lean. The reading, with the names of the masses, stands outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
       }
     ]
