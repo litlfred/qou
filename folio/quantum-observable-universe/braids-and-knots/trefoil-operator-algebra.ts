@@ -6,4 +6,8 @@ export default example({
   title: "Trefoil braid relation and operator algebra",
   tags: ["trefoil", "su2", "operator-algebra"],
   uses: ["def:su2-generators"],
+  lean: { ref: "qou:QOU.Transcendental.TrefoilOperators.trefoil_operators_every_item" },
+  authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-elxe. Lean: BraidKnotOctonion/TrefoilOperatorAlgebra.lean (the relations over every commutative ring with a unit whose sixth power is -1) and QOU/Transcendental/TrefoilOperators.lean (the complex entries)." },
+  ],
 });

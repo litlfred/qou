@@ -94,7 +94,8 @@ theorem virtual_subword_remark_every_item :
     fun f u y v => by simp, ⟨fun a b h => ?_, by decide, by decide⟩,
     ⟨fun {n} A w => ⟨writhe_split A w 1, fun q => ⟨?_, ?_⟩⟩, by decide, by decide⟩,
     fun A w h => ?_, ⟨by decide, by decide +kernel, by decide +kernel, burau_braid, fun h => ?_⟩,
-    fun F => ⟨fun a b => connected_pair F, fun T₁ T₂ d h1 h2 h => connected_split F d h1 h2 h⟩, ⟨fun s => ⟨LinkCarrier.existsUnique_isJones s,
+    fun F => ⟨fun a b => connected_pair F, fun T₁ T₂ d h1 h2 h => connected_split F d h1 h2 h⟩, ⟨fun s =>
+      ⟨LinkCarrier.existsUnique_isJones s,
       fun V hV => BorromeanJones.jones_bor hV,
       fun t u w hu hw => BorromeanJones.ratio_forms t hu hw⟩,
       fun d G T₁ T₂ hd hT h h1 h2 => ?_⟩, ?_, ⟨fun u hu => ⟨?_, fun h1 => ?_⟩, ?_⟩, ?_⟩
