@@ -17,7 +17,6 @@ open Set Topology Filter
 
 namespace QOU.Core.SimplexGluing
 
-open Classical in
 /-- **The inversion.** -/
 noncomputable def invPoint (L : ℝ) (Y : Fin 3 → ℝ) : OnePoint (Fin 3 → ℝ) :=
   if solidNorm Y = 0 then OnePoint.infty else ((L / solidNorm Y ^ 2) • Y : Fin 3 → ℝ)

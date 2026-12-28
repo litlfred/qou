@@ -30,6 +30,9 @@ $\pi^2\sqrt{-1}\,\mathbb{Z}$. Torus knots are not hyperbolic; for them the
 Kashaev invariant [grows at most like $N^{3/2}$](#thm:torus-knot-kashaev-invariants)
 \cite{kashaev-tirkkonen2014}, so the limit is $0$.
 
+For the closed braids that represent [$4_1$, $5_2$](#thm:volume-conjecture-four-one-five-two) and [the Borromean rings](#thm:volume-conjecture-well-posed) the conjecture is
+proved here in full: the volume and the polynomials are computed for the same link, and its drawings are compared by a proof.
+
 Inside QOU, KVC is the consistency statement that the archimedean
 realisation functor $\tau_{\mathrm{arch}} = \pi_\infty \circ \tau$
 ([archimedean realization functor](#def:archimedean-realization-functor))

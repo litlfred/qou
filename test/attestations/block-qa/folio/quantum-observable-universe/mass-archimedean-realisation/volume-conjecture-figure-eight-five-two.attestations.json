@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-figure-eight-five-two",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-figure-eight-five-two"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5ee8ff650058",
+          "ts": "dc107ff51e2f",
+          "lean": "bfb041f0f3b4",
+          "lean_statement": "4c723c20c2c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9d1ceb0590782c280e58c16bab8b53a3be569ca",
+        "evidence": "Compared item by item with QOU.VolumeConjecture.volumeConjecture_figureEight_fiveTwo: item 1 = first conjunct (every Word n, every HalfTwists, carrier of w.edges scaled by 1/2), item 2 = second conjunct (DeltaEquiv to the closure of figureEightWord, HasHyperbolicVolume 2 Cl_2(pi/3) and VolumeConjectureFor), item 3 = third conjunct (fiveTwoWord, VOL_5_2). Steps 1-4 follow exists_corner_slide/bridge_space, smul_mem_carrier_closureEdges/exists_homeomorph_of_agree, hasHyperbolicVolume_of_placed, volumeConjectureFor_iff with the braid Jones theorems. Axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}
