@@ -2,7 +2,7 @@
 # qou-xapv
 $schema: bean/1.0.0
 title: 'GAP: which Frobenius coproduct does the framework fix (density u in m = |∫(u·ϱ)|)?'
-status: todo
+status: completed
 type: task
 priority: high
 created_at: 2026-10-13T17:34:21Z
@@ -55,3 +55,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-28: answered by the work on qou-mlun
 The object with Frobenius-compatible coproduct is V^n (x) (V^n)*; its form is its counit, so the density is u = 1. The forms are eps'(g (x) 1) for a unique g, perfect iff g is invertible; those compatible with adding strands are scalar multiples of the closed trace when End V is scalar (mass_is_closed_trace). Close when the PR for qou-mlun merges.
+
+## 2026-12-28 07:50Z closed (session_01Qmmkt9PdEQ9PEGgumienYD)
+litlfred/qou#21221 is merged. The coproduct is derived, not chosen: V^n (x) (V^n)* carries the pair-of-pants coproduct, whose counit is the closed trace, so u = 1 and the mass of a braid is its closed trace (`thm:mass-is-closed-trace`, `thm:mass-of-a-closed-braid`).
