@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T05:06:56Z",
- "generatedBy": "preview-index.yml run 52228875386",
+ "generatedAt": "2026-12-28T05:09:14Z",
+ "generatedBy": "preview-index.yml run 52229132843",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,33 @@
   }
  },
  "prs": [
+  {
+   "number": 21195,
+   "title": "One Lean theorem for every item on six pages: tetrahedron index, figure-eight index, Garside amphichirality",
+   "stage": "draft",
+   "labels": [],
+   "head": "4bbc4888a72ca28cac83f81cc6b768829681bd68",
+   "branch": "claude/six-pages-tetrahedron-index-g0novz",
+   "updatedAt": "2026-12-28T05:08:01Z",
+   "createdAt": "2026-12-28T05:07:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21194,
+   "title": "Extend the Descartes theorem to universes over any Hopf algebra",
+   "stage": "draft",
+   "labels": [],
+   "head": "5ed60266e583302650e5079f1c13108f8982e262",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T05:07:47Z",
+   "createdAt": "2026-12-28T05:07:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
   {
    "number": 21187,
    "title": "Three proof sketches on the mass spectrum: proofs and corrected statements",
@@ -95,23 +122,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
-   "number": 21124,
-   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1378f6767ca1d4b86d7e5616a58dbc9f2ffd7a38",
-   "branch": "claude/ten-pages-fermi-kron-g0novz",
-   "updatedAt": "2026-12-28T05:00:40Z",
-   "createdAt": "2026-12-28T01:43:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
@@ -202,21 +212,6 @@
    "thread": {}
   },
   {
-   "number": 21179,
-   "title": "A constant correction to the ideal gas law needs a power law in the site count",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "cedcca1db9389666c64685c30c542879fd4d0b11",
-   "branch": "claude/site-count-power-law",
-   "updatedAt": "2026-12-28T04:43:04Z",
-   "createdAt": "2026-12-28T04:24:30Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20804,
    "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
    "stage": "merge",
@@ -246,40 +241,6 @@
    "createdAt": "2026-12-28T04:34:31Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21161,
-   "title": "One coupling in the left\u2013right stage, and what the running of 3/8 needs",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "42bea600037a52650419b7c81b6e7d968dd941ad",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T04:36:55Z",
-   "createdAt": "2026-12-28T03:37:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 21153,
-   "title": "One Lean theorem for every item of eight pages (Haar energy budget for every q > 0, enstrophy bounds, twisted Dolbeault)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "79f5eee3540dca6bf31488b990e18e2a3e11aa78",
-   "branch": "claude/eight-pages-haar-energy-g0novz",
-   "updatedAt": "2026-12-28T04:35:21Z",
-   "createdAt": "2026-12-28T03:16:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
   },
   {
    "number": 21183,
