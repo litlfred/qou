@@ -15,7 +15,7 @@ export default conjecture({
   uses: [
     "conj:gb-depth-period-correspondence",
     "def:brings-coordinate-ring",
-    "thm:complex-volume-cusped",
+    "thm:complex-volume-finite-volume",
   ],
   cites: [
     "thurston1978",

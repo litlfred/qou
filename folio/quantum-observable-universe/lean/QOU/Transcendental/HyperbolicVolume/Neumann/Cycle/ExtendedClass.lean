@@ -19,12 +19,12 @@ The files of the folder `Cycle` prove this in these steps.
 1. `sum_wint_of_degree`: the integrals of an invariant density over the simplices add up to `d` times the integral over a fundamental domain.
 2. `exists_vertexSystem_of_stabilizers`: the vertices, edges and faces of the gluing, developed with `Γ`.
 3. `DevelopedGluing.exists_labelData`: `d` times the complex volume is a sum of Rogers dilogarithms of labels.
-4. `exists_generator_or_sq_eq_one`, `LabelData.exists_dep_of_cyclic`: the logarithms of any two curves at a cusp are integral multiples of one
+4. `exists_generator_or_sq_eq_one`, `LabelData.exists_dep_of_cyclic`: the logarithms of any two curves around a vertex are integral multiples of one
    number, so the extended Dehn invariant vanishes (`sum_alternating_eq_zero_of_dep`).
 5. `im_rog`, `LabelData.im_value`, `wint_eq_blochD`: the imaginary part of the sum is the volume.
 
-`CuspSystem.exists_developed` and `CuspSystem.exists_degree` give such a gluing for every cycle of ideal tetrahedra at the cusps, and
-`exists_rogers_eq_complexVolume` is the result for every manifold with cusps.
+`IdealOrbits.exists_developed` gives such a gluing for every cycle of ideal tetrahedra, `exists_idealCycle` gives a cycle of degree one, and
+`exists_rogers_eq_complexVolume` is the result for every manifold of finite volume.
 
 Archimedean step: T3 DevelopedGluing.exists_extendedClass
 -/

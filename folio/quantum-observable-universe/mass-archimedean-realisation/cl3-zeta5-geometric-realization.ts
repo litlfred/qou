@@ -8,7 +8,7 @@ export default remark({
   lean: { ref: "qou:QOU.BraidKnot.Cl3Zeta5GeometricRealization", validation: "stub" },
   uses: [
     "rem:transcendental-accounting",
-    "thm:complex-volume-cusped",
+    "thm:complex-volume-finite-volume",
   ],
   cites: ["bloch2000", "kontsevich1995", "zagier1986", "zhao2010-standard-relations"],
   tags: [

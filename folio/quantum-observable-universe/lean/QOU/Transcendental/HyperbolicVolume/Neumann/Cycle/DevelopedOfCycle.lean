@@ -1,14 +1,13 @@
 import QOU.Core.GluingEdgeProduct
 import QOU.Core.GluingOfCycle
-import QOU.Transcendental.HyperbolicVolume.Cusped.CuspFree
-import QOU.Transcendental.HyperbolicVolume.Cusped.CuspStabilizer
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.DevelopedGluing
+import QOU.Transcendental.HyperbolicVolume.Neumann.IdealOrbit
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.IdealPointOf
 
 /-!
-# Every cycle of ideal tetrahedra at the cusps is a gluing of ideal simplices
+# Every cycle of ideal tetrahedra is a gluing of ideal simplices
 
-Archimedean step: T3 CuspSystem.exists_developed
+Archimedean step: T3 IdealOrbits.exists_developed
 -/
 
 set_option autoImplicit false
@@ -19,15 +18,13 @@ open Complex Finsupp QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU
 open QOU.Core.QuaternionPoincare QOU.Core.SlTwoEntries QOU.Core.VectorAction QOU.Core.DevelopedTets
 open QOU.FluidDynamics QOU.HyperbolicVolume MathlibExt.OrbitChains
 
-/-- **Every cycle of ideal tetrahedra at the cusps is a gluing of ideal simplices** by elements of the group. The vertices of every tetrahedron are four
-different cusps, and the boundary vanishes modulo translates and signed permutations. -/
-theorem CuspSystem.exists_developed {S : Type} {Γ : Subgroup SL2C} [Countable Γ] [MulAction Γ S] [MulAction Γ H3] {ψ : Γ →* SL2}
-    (hψ : ∀ γ, toSL2C (ψ γ) = γ) {pt : S → Option ℂ} {κ : S → ℝ} (h : CuspSystem ψ pt κ) (hfree : ∀ (γ : Γ) (y : H3), γ • y = y → γ = 1)
-    {n : ℕ} {c : Fin n → Fin 4 → S} (hc : ∀ i, Function.Injective (c i)) (hz : d ℤ S 3 (∑ i, single (c i) 1) ∈ rel ℤ Γ S 3) :
+/-- **Every cycle of ideal tetrahedra is a gluing of ideal simplices** by elements of the group. The vertices of every tetrahedron are four
+different ideal points, and the boundary vanishes modulo translates and signed permutations. -/
+theorem IdealOrbits.exists_developed {S : Type} {Γ : Subgroup SL2C} [Countable Γ] [MulAction Γ S] {ψ : Γ →* SL2}
+    (hψ : ∀ γ, toSL2C (ψ γ) = γ) {pt : S → Option ℂ} (h : IdealOrbits ψ pt) {n : ℕ} {c : Fin n → Fin 4 → S} (hc : ∀ i, Function.Injective (c i)) (hz : d ℤ S 3 (∑ i, single (c i) 1) ∈ rel ℤ Γ S 3) :
     ∃ (G : Gluing n) (T : DevelopedGluing G Γ), G.WellFormed ∧ ∀ i a, idealOf (T.U i a) = pt (c i a) := by
-  obtain ⟨hinj, hperm⟩ := h.free_of_perm
-  obtain ⟨-, hpt, hfree2⟩ := h.toHoro
-  obtain ⟨G, γ, hG, hγ⟩ := exists_gluing_of_cycle hc (hperm hfree) hz
+  obtain ⟨hinj, hpt, hfree2, hperm, hstab⟩ := h
+  obtain ⟨G, γ, hG, hγ⟩ := exists_gluing_of_cycle hc hperm hz
   -- vectors for the ideal points
   have hV : ∀ b : Option ℂ, ∃ u : Fin 2 → ℂ, u ≠ 0 ∧ idealOf u = b := fun b => by
     cases b with
@@ -64,9 +61,9 @@ theorem CuspSystem.exists_developed {S : Type} {Γ : Subgroup SL2C} [Countable �
     edge := fun φ hφ => ?_
     stab := fun i a => ?_ }, hG, fun i a => hV1 _⟩
   · rw [edgeSum, cycleSum_eq_sum_range, Complex.exp_sum]
-    exact prod_edge_eq_one hG hU hcross (fun δ i a b hab h1 h2 => hfree2 hfree δ _ _ (fun e => hab (hc i e)) ((hact _ _ _).2 h1) ((hact _ _ _).2 h2))
+    exact prod_edge_eq_one hG hU hcross (fun δ i a b hab h1 h2 => hfree2 δ _ _ (fun e => hab (hc i e)) ((hact _ _ _).2 h1) ((hact _ _ _).2 h2))
       (Z := fun x => exp (logParam (fun i => crossRatio (U i)) x)) (fun i => (crossRatio_eq hU i).2) φ hφ
-  · obtain ⟨δ, h1, h2⟩ := (h.exists_stabilizer (c i a)).2
+  · obtain ⟨δ, h1, h2⟩ := hstab (c i a)
     exact ⟨δ, h1, (hact _ _ _).1 h2⟩
 
 end QOU.HyperbolicVolume.Neumann

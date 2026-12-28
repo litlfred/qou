@@ -35,7 +35,7 @@ the bar involution acts on the period side by:
  Lives in $\mathcal{P}_2^+$ (real, bar-fixed).
 - **Chern–Simons**: $\mathrm{CS}(K) = -\mathrm{CS}(\overline{K})$ mod
  $\pi^2 \mathbb{Z}$ — bar-ANTI-INVARIANT ([CS picks up the
- orientation sign](#prop:chern-simons-orientation)). Lives in $\mathcal{P}_2^-$: the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#thm:complex-volume-cusped).
+ orientation sign](#prop:chern-simons-orientation)). Lives in $\mathcal{P}_2^-$: the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#thm:complex-volume-finite-volume).
 
 Both bar-types occur at depth 2, so the depth of a period does not fix its
 sign. For odd depth the argument below assumes (H-parity), that every

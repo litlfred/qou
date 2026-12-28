@@ -63,7 +63,7 @@ $\gamma$ and form $\omega$.
 
 **Not a candidate: Chern–Simons invariants of knots**
 
-For a hyperbolic knot $K$ the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#thm:complex-volume-cusped).
+For a hyperbolic knot $K$ the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#thm:complex-volume-finite-volume).
 Its real part, the Chern–Simons invariant, therefore has weight 2, the same as
 the volume, whatever the shape parameters are; for torus knots it is a rational
 multiple of $\pi^2$. Since periods of different weights are expected to be

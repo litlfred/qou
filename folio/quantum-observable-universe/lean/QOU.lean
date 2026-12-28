@@ -7958,6 +7958,7 @@ import QOU.Transcendental.HyperbolicVolume.Cusped.LiftBHypVec
 import QOU.Transcendental.HyperbolicVolume.Cusped.NearIdealPoint
 import QOU.Transcendental.HyperbolicVolume.Cusped.NormEqVolume
 import QOU.Transcendental.HyperbolicVolume.Cusped.ProjectHorosphere
+import QOU.Transcendental.HyperbolicVolume.Cusped.QuotientOfKleinian
 import QOU.Transcendental.HyperbolicVolume.Cusped.RelativeNorm
 import QOU.Transcendental.HyperbolicVolume.Cusped.RelativeVolume
 import QOU.Transcendental.HyperbolicVolume.Cusped.SmulBNone
@@ -8188,6 +8189,12 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
 import QOU.Transcendental.HyperbolicVolume.Neumann.FrameLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.GnomonDet
 import QOU.Transcendental.HyperbolicVolume.Neumann.HypVolumeCompact
+import QOU.Transcendental.HyperbolicVolume.Neumann.IdealOrbit
+import QOU.Transcendental.HyperbolicVolume.Neumann.IdealOrbit.CycleOfCompact
+import QOU.Transcendental.HyperbolicVolume.Neumann.IdealOrbit.DegreeOfCompact
+import QOU.Transcendental.HyperbolicVolume.Neumann.IdealOrbit.EqOneOfFixes
+import QOU.Transcendental.HyperbolicVolume.Neumann.IdealOrbit.ExistsIdealCycle
+import QOU.Transcendental.HyperbolicVolume.Neumann.IdealOrbit.HasSumOfInvariant
 import QOU.Transcendental.HyperbolicVolume.Neumann.IntegrableSupport
 import QOU.Transcendental.HyperbolicVolume.Neumann.IntegralDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.IntegralDomain
@@ -8253,14 +8260,14 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.BumpMotion
 import QOU.Transcendental.HyperbolicVolume.Neumann.ChernSimonsWellDefined
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtInvEntry
 import QOU.Transcendental.HyperbolicVolume.Neumann.CuspConst
-import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.ComplexVolumeOfCusped
+import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.ComplexVolume
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.ComplexVolumeOfCycle
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.CrossRatioParam
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.CuspDependence
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.CyclicStabilizer
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.DegreeOfCusps
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.DevelopedGluing
-import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.DevelopedOfCusps
+import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.DevelopedOfCycle
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.DomainOfCoord
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.ExistsLabelData
 import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.ExtendedClass
@@ -8923,6 +8930,7 @@ import QOU.Transcendental.HyperbolicVolume.ThickThin.DevMul
 import QOU.Transcendental.HyperbolicVolume.ThickThin.DevNhds
 import QOU.Transcendental.HyperbolicVolume.ThickThin.DistOfDev
 import QOU.Transcendental.HyperbolicVolume.ThickThin.DistOfEntries
+import QOU.Transcendental.HyperbolicVolume.ThickThin.EqOneOfPow
 import QOU.Transcendental.HyperbolicVolume.ThickThin.ExistsCuspSystem
 import QOU.Transcendental.HyperbolicVolume.ThickThin.ExistsCusps
 import QOU.Transcendental.HyperbolicVolume.ThickThin.FiniteVolume
