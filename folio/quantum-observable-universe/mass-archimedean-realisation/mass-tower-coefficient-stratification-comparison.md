@@ -1,9 +1,4 @@
-This remark concerns the [coefficient stratification](#conj:mass-tower-coefficient-stratification) and the ${}^4\mathrm{He}$ binding energy. It is not part of the conjecture or its supporting argument.
+This remark concerns the [coefficients of the mass tower](#prop:mass-tower-coefficient-stratification) and the ${}^4\mathrm{He}$ binding energy. It is not part of the proposition or its proof.
 
-Whether the spectral-derived coefficients close the ${}^4\mathrm{He}$
-binding-energy gap is open. The conjecture supplies the
-forcing structure: each Bethe--Weizsäcker coefficient is a specific
-Plancherel-weighted projection, and with
-[Plancherel boundedness](#prop:plancherel-weight-boundedness) each
-coefficient is bounded, so the comparison with the measured binding
-energy involves no fitted coefficient.
+Whether coefficients chosen by a spectral rule close the ${}^4\mathrm{He}$
+binding-energy gap is open. The proposition says on which stratum each coefficient is read off. It does not supply the value, so a comparison with a measured binding energy has to state the rule that fixes the coefficients. The identification of each Bethe--Weizsäcker term with a stratum ([Table 1](#tbl:mass-tower-coefficient-stratification-table1-data)) and the comparison of each stratum sum with its Bethe--Weizsäcker coefficient ([Table 2](#tbl:mass-tower-coefficient-stratification-table2-data)) are assumptions of such a comparison.

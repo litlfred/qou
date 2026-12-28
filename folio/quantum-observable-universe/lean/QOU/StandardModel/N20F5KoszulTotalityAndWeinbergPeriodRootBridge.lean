@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Root `N20` (Koszul Exterior Totality & `N70`/`N32` Deck-Dual Lock) & `F5` (Custodial Weinberg Period, Single-Desert $\alpha_s$ Obstruction, Hoefsmit No-Go & Exact `571`-Cleared Two-Stage LR Inversion)
@@ -202,20 +203,6 @@ section PillarOneN20
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    linarith [zero_lt_one (α := R)]
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have h1 : 1 * qi < q * qi := mul_lt_mul_of_pos_right hq1 hqipos
-  rw [one_mul, hinv] at h1
-  exact h1
-
 private lemma pow_pos_of_pos {a : R} (ha : 0 < a) : ∀ n : ℕ, 0 < a ^ n
   | 0 => by simp [zero_lt_one]
   | n + 1 => by
@@ -275,7 +262,7 @@ theorem n20_statistics_dichotomy_and_unique_koszul_lock
     (∀ x : R, ∀ m : ℕ, slotFactor (0 : R) x qi m = 1) ∧
     -- (4) Unique Koszul-fermionic lock: ε >= 0 ∧ 1 + ε = 2 ↔ ε = 1
     (∀ ε : R, (0 ≤ ε ∧ 1 + ε = 2) ↔ ε = 1) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro ε x hε hx m
     unfold slotFactor
@@ -327,8 +314,8 @@ theorem n20_koszul_symmetric_product_duality
       1 - x ^ 2 * qi ^ 2 < 1) ∧
     -- (3) Bosonic pole wall at x = q vs Koszul survival >= 2 for all M >= 1
     (∀ M : ℕ, slotBosProd q qi (M + 1) = 0 ∧ 2 ≤ slotExtProd q qi (M + 1)) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hprod_eq : ∀ M : ℕ, slotExtProd x qi M * slotBosProd x qi M = slotSqProd x qi M := by
     intro M
     induction M with
@@ -489,8 +476,8 @@ theorem n20_totality_vs_n70_proton_pin_ceiling
     (∀ m : ℕ, 1 < bringDenBar q qi (2 * m + 1)) ∧
     (q ^ 14 * (q ^ 2 - 1) < 1 → 1 < q ^ 16 * (q ^ 2 - 1) →
       0 < bringDen q qi 15 ∧ bringDen q qi 17 < 0 ∧ 1 < bringDenBar q qi 17) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hhpos : 0 < hParam q qi := by
     unfold hParam; linarith
   have hall : ∀ m : ℕ, 1 < bringDenBar q qi (2 * m + 1) := by
