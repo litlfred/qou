@@ -1,5 +1,6 @@
 import MathlibExt.ReversibleGates.BinaryCounter
 import MathlibExt.ReversibleGates.Statements
+import MathlibExt.ReversibleGates.TypedCrossing
 import QOU.InformationTheory.QGameOfLife
 import QOU.InformationTheory.ToffoliFlipAndPart
 import QOU.InformationTheory.ToffoliTransferAmplitudes
@@ -32,19 +33,23 @@ theorem next_from_counter {α : Type*} [DecidableEq α] (l : List α) (hl : l.No
   obtain ⟨h, -, -⟩ := count_digits l hl 3 x h1 hd hc
   rw [next_digits live _ (List.countP_le_length.trans h9), ← h 0 (by decide), ← h 1 (by decide), ← h 2 (by decide)]
 
-/-- The braids do not carry out Conway's rule: a birth changes the number of live cells. Strand `0` is the cell and the other `n ≥ 3`
-strands are its neighbours. -/
-theorem rule_not_braided {R : Type*} [CommRing R] {n : ℕ} (hn : 3 ≤ n) {q p c : R} (hc : c ≠ 0) :
-    ¬ FlipAndPart.Braided q p fun s t : Fin (n + 1) → Bool =>
-      if t = Function.update s 0 (next (s 0) (Finset.univ.filter fun i : Fin n => s i.succ = true).card) then c else 0 := by
-  obtain ⟨T, -, hT⟩ := Finset.exists_subset_card_eq (s := (Finset.univ : Finset (Fin n))) (n := 3) (by rwa [Finset.card_fin])
-  let s : Fin (n + 1) → Bool := Fin.cons false fun i => decide (i ∈ T)
-  refine FlipAndPart.not_braided_of_changes_number hc _ s ?_
-  have hs : (Finset.univ.filter fun i : Fin n => s i.succ = true) = T := by
-    ext i; simp [s]
-  have h0 : s 0 = false := rfl
-  rw [hs, hT, h0, show next false 3 = true from rfl, FlipAndPart.protons_update_true s 0 h0]
-  exact (Nat.succ_ne_self _).symm
+/-- **No combination of braids carries out Conway's rule on any cell**, also with further strands that are returned unchanged. The cell
+is the strand `z`, its neighbours are the strands of `N`, which may be few or none: a live cell without live neighbours dies. -/
+theorem rule_not_braided_of_wires {R : Type*} [CommRing R] {n : ℕ} (z : Fin n) (N : Finset (Fin n)) {q p c : R} (hc : c ≠ 0) :
+    ¬ FlipAndPart.Braided q p fun s t : Fin n → Bool =>
+      if t = Function.update s z (next (s z) ((N.erase z).filter fun i => s i = true).card) then c else 0 := by
+  let u : Fin n → Bool := Function.update (fun _ => false) z true
+  refine FlipAndPart.not_braided_of_changes_number hc _ u ?_
+  have h0 : ((N.erase z).filter fun i => u i = true) = ∅ := by
+    refine Finset.filter_eq_empty_iff.2 fun i hi => ?_
+    simp [u, Function.update_of_ne (Finset.ne_of_mem_erase hi)]
+  have h1 : u z = true := Function.update_self ..
+  have h2 : Function.update u z false = fun _ => false := by
+    funext i; by_cases h : i = z
+    · subst h; simp
+    · simp [u, h]
+  rw [h0, h1, show next true (∅ : Finset (Fin n)).card = false from rfl, h2, FlipAndPart.protons_update_true _ z rfl]
+  exact Nat.succ_ne_self _
 
 /-- **The q-Game of Life, every item.** Here `q > 0` is a unit of an ordered commutative ring `R` and `di` is the inverse of `q² + 1`;
 `σ₀`, `σ₁` and `gates` are elements of any `R`-algebra `A` with the quadratic relation of the Hecke algebra. -/
@@ -75,13 +80,35 @@ theorem q_game_of_life_every_item {R A : Type*} [CommRing R] [LinearOrder R] [Is
       (∃ G ∈ Toffoli ((Option κ ⊕ Unit) ⊕ Fin 2), ∀ x : Option κ → Bool,
         G (Sum.elim (Sum.elim x fun _ => false) fun _ => true) =
           Sum.elim (Sum.elim x fun _ => next (x none) (Finset.univ.filter fun a : κ => x (some a) = true).card) fun _ => true) ∧
-      -- no combination of braids carries out the rule, for any `q`
-      ∀ n : ℕ, 3 ≤ n → ∀ c : R, c ≠ 0 → ¬ FlipAndPart.Braided (q : R) ((q⁻¹ : Rˣ) : R) fun s t : Fin (n + 1) → Bool =>
-        if t = Function.update s 0 (next (s 0) (Finset.univ.filter fun i : Fin n => s i.succ = true).card) then c else 0) ∧
+      -- no combination of braids carries out the rule on the cell `z` with the neighbours `N`, for any `q`; strands outside `N`
+      -- are returned unchanged
+      ∀ (n : ℕ) (z : Fin n) (N : Finset (Fin n)) (c : R), c ≠ 0 →
+        ¬ FlipAndPart.Braided (q : R) ((q⁻¹ : Rˣ) : R) fun s t : Fin n → Bool =>
+          if t = Function.update s z (next (s z) ((N.erase z).filter fun i => s i = true).card) then c else 0) ∧
     -- 4. reversibility
     (∀ gates : List A, (∀ g ∈ gates, g ^ 2 = ((q : R) - ((q⁻¹ : Rˣ) : R)) • g + 1) →
         gates.prod * ((gates.map (heckeCrossingInv q)).reverse).prod = 1 ∧ IsUnit gates.prod) ∧
     (∀ σ : A, heckeCrossingInv q σ = σ ↔ (q : R) = ((q⁻¹ : Rˣ) : R)) ∧
+    -- the typed crossings `σ + d` with `d = 0`, `-h / 2`, `-h` are units, and so is every product of them
+    (∀ c : R, 2 * c = 1 →
+      (typeShift c ((q : R) - ((q⁻¹ : Rˣ) : R)) true true = 0 ∧
+        typeShift c ((q : R) - ((q⁻¹ : Rˣ) : R)) true false = -(c * ((q : R) - ((q⁻¹ : Rˣ) : R))) ∧
+        typeShift c ((q : R) - ((q⁻¹ : Rˣ) : R)) false true = -(c * ((q : R) - ((q⁻¹ : Rˣ) : R))) ∧
+        typeShift c ((q : R) - ((q⁻¹ : Rˣ) : R)) false false = -((q : R) - ((q⁻¹ : Rˣ) : R))) ∧
+      (∀ gates : List A, (∀ g ∈ gates, ∃ (σ : A) (a b : Bool), σ ^ 2 = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ + 1 ∧
+        g = σ + algebraMap R A (typeShift c ((q : R) - ((q⁻¹ : Rˣ) : R)) a b)) → IsUnit gates.prod) ∧
+      -- no gate with three typed crossings is unitary for `q ≠ 1`, for a form that is positive on the two one-dimensional
+      -- representations of the Hecke algebra
+      ∀ {V : Type} [AddCommGroup V] [Module R V] (σ₀ σ₁ : Module.End R V) (B : V →ₗ[R] V →ₗ[R] R) (v w : V),
+        0 < B v v → 0 < B w w → σ₀ v = (q : R) • v → σ₁ v = (q : R) • v →
+        σ₀ w = -((q⁻¹ : Rˣ) : R) • w → σ₁ w = -((q⁻¹ : Rˣ) : R) • w → ∀ k₁ k₂ k₃ : Bool,
+        let d := fun a b => algebraMap R (Module.End R V) (typeShift c ((q : R) - ((q⁻¹ : Rˣ) : R)) a b)
+        let G := (σ₀ + d k₁ k₂) * (σ₀ + d k₁ k₃) * (σ₁ + d k₂ k₃)
+        (∀ x, B (G x) (G x) = B x x) → (q : R) = 1) ∧
+    -- the algebra of three strands contains both one-dimensional representations
+    (∀ σ₀ σ₁ : A, σ₀ ^ 2 = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ₀ + 1 → σ₁ ^ 2 = ((q : R) - ((q⁻¹ : Rˣ) : R)) • σ₁ + 1 →
+      σ₀ * σ₁ * σ₀ = σ₁ * σ₀ * σ₁ → ∀ r : R, r = q ∨ r = -((q⁻¹ : Rˣ) : R) →
+        σ₀ * wordSum r σ₀ σ₁ = r • wordSum r σ₀ σ₁ ∧ σ₁ * wordSum r σ₀ σ₁ = r • wordSum r σ₀ σ₁) ∧
     -- 5. one gate of three steps at least for each site bounds the number `g` of generations by the bandwidth `B`
     (∀ sched : List κ, (∀ s, s ∈ sched) → 3 * Fintype.card κ ≤ 3 * sched.length ∧
       ∀ g B : R, 0 ≤ g → g * ((3 * sched.length : ℕ) : R) ≤ B → g * ((3 * Fintype.card κ : ℕ) : R) ≤ B) ∧
@@ -106,12 +133,20 @@ theorem q_game_of_life_every_item {R A : Type*} [CommRing R] [LinearOrder R] [Is
       fun live k => ⟨decide_eq_true_iff, next_digits live k⟩,
       function_toffoli (ι := Option κ) (κ := Unit) fun x _ =>
         next (x none) (Finset.univ.filter fun a : κ => x (some a) = true).card,
-      fun n hn c hc => rule_not_braided hn hc⟩,
+      fun n z N c hc => rule_not_braided_of_wires z N hc⟩,
     fun gates h => (qGameOfLife_reversible_and_well_defined q hq gates h hinj).1,
-    fun σ => heckeCrossing_involutive_iff_classical hinj q σ, fun sched h => ?_, d7, d6, ?_, ?_⟩
+    fun σ => heckeCrossing_involutive_iff_classical hinj q σ,
+    fun c hc => ⟨⟨rfl, rfl, rfl, rfl⟩, fun gates h => List.prod_isUnit fun g hg => ?_,
+      fun σ₀ σ₁ B v w hv hw v0 v1 w0 w1 k₁ k₂ k₃ => toffoli_not_unitary hq hqi hc σ₀ σ₁ B hv hw v0 v1 w0 w1 k₁ k₂ k₃⟩,
+    fun σ₀ σ₁ h0 h1 hb r hr => eigen_left ?_ h0 h1 hb, fun sched h => ?_, d7, d6, ?_, ?_⟩
   · rw [← pow_two, h, add_mul, one_mul, smul_mul_assoc, add_comm]
   · obtain ⟨a, -, ha⟩ := List.mem_flatMap.1 hg
     exact inc_toffoli a m g ha
+  · obtain ⟨σ, a, b, hσ, rfl⟩ := h g hg
+    exact typed_crossing_isUnit hqi hdi hc hσ a b
+  · rcases hr with rfl | rfl
+    · linear_combination hqi
+    · linear_combination hqi
   · have hle : Fintype.card κ ≤ sched.length := by
       rw [← Finset.card_univ]
       exact (Finset.card_le_card fun s _ => List.mem_toFinset.2 (h s)).trans sched.toFinset_card_le
