@@ -17960,6 +17960,15 @@ import BraidKnotOctonion.SL2TangentDescent
 import BraidKnotOctonion.SL2JetAlgebra
 import BraidKnotOctonion.SL2JetEveryItem
 import BraidKnotOctonion.AntipodeTwistDagger
+import BraidKnotOctonion.SU2PeterWeyl
+import BraidKnotOctonion.SU2SchurOrthogonality
+import BraidKnotOctonion.SU2FrobeniusPairing
+import BraidKnotOctonion.UnitQuaternionSU2
+import MathlibExt.DiagonalComultiplication
+import QOU.Transcendental.BraidKnotOctonion.HaarMeanSU2
+import QOU.Transcendental.BraidKnotOctonion.FrobeniusPairingSU2
+import QOU.Transcendental.BraidKnotOctonion.FrobeniusRelationSU2
+import BraidKnotOctonion.SU2CoordinateRing
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem

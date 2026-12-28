@@ -299,12 +299,15 @@ theorem eigenspaces_every_item :
         br ![1, 0, 0] v = ![0, 2 * v 1, -(2 * v 2)]) ∧
     -- each part is the spin-one representation `V(2)` of `SL₂(ℂ)`
     (∀ (g : SL2 ℂ) (v : Fin 3 → ℂ), quad (Ad g v) = SL2.repV 2 g (quad v)) ∧
-    -- the average over the circle has a two-dimensional image
-    ∀ E : ((Fin 3 → ℂ) × (Fin 3 → ℂ)) →ₗ[ℂ] ((Fin 3 → ℂ) × (Fin 3 → ℂ)),
+    -- the average over the circle has a two-dimensional image: it is the map with these two properties
+    (∀ E : ((Fin 3 → ℂ) × (Fin 3 → ℂ)) →ₗ[ℂ] ((Fin 3 → ℂ) × (Fin 3 → ℂ)),
       (∀ (u : ℂˣ), (u : ℂ) * star (u : ℂ) = 1 → ∀ X Y, E (Ad (tor u) X, Ad (tor u) Y) = E (X, Y)) →
       (∀ X Y, (∀ u : ℂˣ, (u : ℂ) * star (u : ℂ) = 1 → Ad (tor u) X = X ∧ Ad (tor u) Y = Y) → E (X, Y) = (X, Y)) →
-      (∀ X Y, E (X, Y) = (![X 0, 0, 0], ![Y 0, 0, 0])) ∧ Module.finrank ℂ (LinearMap.range E) = 2 := by
-  refine ⟨fun R _ => ?_, quad_Ad, fun E h1 h2 => ?_⟩
+      (∀ X Y, E (X, Y) = (![X 0, 0, 0], ![Y 0, 0, 0])) ∧ Module.finrank ℂ (LinearMap.range E) = 2) ∧
+    ∃ E : ((Fin 3 → ℂ) × (Fin 3 → ℂ)) →ₗ[ℂ] ((Fin 3 → ℂ) × (Fin 3 → ℂ)),
+      (∀ (u : ℂˣ), (u : ℂ) * star (u : ℂ) = 1 → ∀ X Y, E (Ad (tor u) X, Ad (tor u) Y) = E (X, Y)) ∧
+      ∀ X Y, (∀ u : ℂˣ, (u : ℂ) * star (u : ℂ) = 1 → Ad (tor u) X = X ∧ Ad (tor u) Y = Y) → E (X, Y) = (X, Y) := by
+  refine ⟨fun R _ => ?_, quad_Ad, fun E h1 h2 => ?_, ?_⟩
   · have b0 : ∀ v : Fin 3 → R, br v 0 = 0 ∧ br 0 v = 0 := fun v => by constructor <;> ext i <;> fin_cases i <;> simp [br]
     have hb : ∀ X Y : Fin 3 → R, ⁅Dv X 0, Dv 0 Y⁆ = Dv 0 (br X Y) := fun X Y => by simp [Dv_bracket, b0]
     have hk : ∀ X Y : Fin 3 → R, tauHat (Dv X Y).toLinearMap = 0 ↔ X = 0 := fun X Y => ((descent_every_item R).2.2.2.2.1 X Y).2.2.2.2.1
@@ -351,5 +354,21 @@ theorem eigenspaces_every_item :
       ext i; fin_cases i
       · exact h3
       · exact h4
+  · refine ⟨{ toFun := fun p => (![p.1 0, 0, 0], ![p.2 0, 0, 0])
+              map_add' := fun p r => by ext i <;> fin_cases i <;> simp
+              map_smul' := fun r p => by ext i <;> fin_cases i <;> simp }, fun u _ X Y => ?_, fun X Y h => ?_⟩
+    · change (![Ad (tor u) X 0, 0, 0], ![Ad (tor u) Y 0, 0, 0]) = (![X 0, 0, 0], ![Y 0, 0, 0])
+      rw [Ad_tor, Ad_tor]; rfl
+    · have key : ∀ v : Fin 3 → ℂ, Ad (tor (Units.mk0 Complex.I Complex.I_ne_zero)) v = v → ![v 0, 0, 0] = v := fun v hv => by
+        rw [Ad_tor] at hv
+        have h1 := congrFun hv 1
+        have h2 := congrFun hv 2
+        simp at h1 h2
+        ext i; fin_cases i
+        · rfl
+        · change (0 : ℂ) = v 1; linear_combination (1 / 2 : ℂ) * h1
+        · change (0 : ℂ) = v 2; linear_combination (1 / 2 : ℂ) * h2
+      have := h (Units.mk0 Complex.I Complex.I_ne_zero) (by simp)
+      exact Prod.ext (key X this.1) (key Y this.2)
 
 end QOU.BraidKnot.SL2Coordinate

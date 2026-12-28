@@ -2473,8 +2473,8 @@
 | [ex:involutive-structure-example](#ex:involutive-structure-example) | The antipode as an involutive structure | Ch 2 | [`QOU.BraidKnot.AntipodeTwistDagger.dagger_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.AntipodeTwistDagger/QOU.BraidKnot.AntipodeTwistDagger.dagger_every_item) |
 | [ex:confinement-category-atomic-chain](#ex:confinement-category-atomic-chain) | The atomic chain in $\mathbf{Conf}$ | Ch 20 | — |
 | [ex:electron-knot-concrete](#ex:electron-knot-concrete) | The electron as the Hopf link on $\Sigma_4$ | Ch 33 | — |
-| [ex:frobenius-pairing-su2](#ex:frobenius-pairing-su2) | The Frobenius pairing on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 2 | — |
-| [ex:frobenius-relation-su2](#ex:frobenius-relation-su2) | The Frobenius relation in $\mathrm{SU}(2)$ | Ch 2 | — |
+| [ex:frobenius-pairing-su2](#ex:frobenius-pairing-su2) | The Frobenius pairing on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 2 | [`QOU.BraidKnot.SU2PeterWeyl.frobenius_pairing_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.FrobeniusPairingSU2/QOU.BraidKnot.SU2PeterWeyl.frobenius_pairing_every_item) |
+| [ex:frobenius-relation-su2](#ex:frobenius-relation-su2) | The Frobenius relation in $\mathrm{SU}(2)$ | Ch 2 | [`QOU.BraidKnot.SU2PeterWeyl.frobenius_relation_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.FrobeniusRelationSU2/QOU.BraidKnot.SU2PeterWeyl.frobenius_relation_every_item) |
 | [ex:fundamental-object-su2](#ex:fundamental-object-su2) | The fundamental object of $\mathrm{SU}(2)$ | Ch 2 | [`QOU.BraidKnot.FundamentalObjectSU2.fundamental_object_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.FundamentalObjectSU2/QOU.BraidKnot.FundamentalObjectSU2.fundamental_object_every_item) |
 | [ex:hadron-proton](#ex:hadron-proton) | The proton as a Borromean hadron | Ch 20 | — |
 | [ex:rigid-dualizing-brings](#ex:rigid-dualizing-brings) | The rigid dualizing complex of $\mathcal{O}_q(\mathrm{SU}(2))$ in small cases | Ch 4 | — |
