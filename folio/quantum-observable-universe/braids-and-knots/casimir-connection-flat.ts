@@ -7,7 +7,7 @@ export default theorem({
     validation: "not_checked",
   },
   uses: ["def:colour-tube-casimir-monodromy"],
-  cites: ["toledano-laredo2000", "kohno1987"],
+  cites: ["toledano-laredo2000"],
   proofs: ["prf:casimir-connection-flat"],
   tags: ["casimir-connection", "flat-connection", "root-system", "kohno-lemma", "monodromy"],
   authorNotes: [

@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:electrical-cells-disjoint",
-  title: "The cells of the electrical group are disjoint",
+  title: "The electrical cells are disjoint",
   lean: { ref: "qou:MathlibExt.Electrical.Cells.eq_of_evalWord_eq",
     validation: "not_checked",
   },

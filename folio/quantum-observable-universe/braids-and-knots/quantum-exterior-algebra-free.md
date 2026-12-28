@@ -4,4 +4,9 @@ $$
 $$
 Then $\Lambda_q(R^n \otimes R^m)$ is a free $R$-module of finite rank, and if $R \ne 0$ its rank is $2^{nm}$, for every unit $q$. At $q = 1$ it is the exterior algebra of $R^n \otimes R^m$, with $z_{ij} \mapsto e_i \otimes e_j$.
 
-These are the relations of \cite[§4.2]{cautis-kamnitzer-morrison2014}, whose flatness statement is credited there to Berenstein and Zwicknagl. The skew Howe duality of \cite{cautis-kamnitzer-morrison2014} is stated on this algebra; Proposition \ref{prop:quantum-skew-howe-duality} is a duality of the same kind for the $q$-exterior states of a tensor product of two Hecke modules.
+These are the relations of \cite[§4.2]{cautis-kamnitzer-morrison2014}. Over $\mathbb{C}(q)$
+the statement that the specialisation at $q=1$ is the whole exterior algebra is
+\cite[Theorem 4.2.2(1)]{cautis-kamnitzer-morrison2014}, proved there by Koszul duality from
+the flatness of the quantum symmetric algebra due to Berenstein and Zwicknagl; the
+column-by-column isomorphism used here is the module form of
+\cite[Theorem 4.2.2(4)]{cautis-kamnitzer-morrison2014}. The skew Howe duality of \cite{cautis-kamnitzer-morrison2014} is stated on this algebra; Proposition \ref{prop:quantum-skew-howe-duality} is a duality of the same kind for the $q$-exterior states of a tensor product of two Hecke modules.

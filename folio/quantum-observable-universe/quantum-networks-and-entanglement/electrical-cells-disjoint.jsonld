@@ -12,7 +12,7 @@
   ],
   "label": "prop:electrical-cells-disjoint",
   "kind": "proposition",
-  "title": "The cells of the electrical group are disjoint",
+  "title": "The electrical cells are disjoint",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-electrical-braid-relation"
   ],

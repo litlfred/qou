@@ -8,7 +8,10 @@ $$
 $$
 whose coefficients are units. So for $k \le \min(m,n)$ such vectors are the multiples of one vector $w_k$ with $a_0 = 1$. For $k > \min(m,n)$ the recursion runs past the end of a factor and forces every $a_i$ to vanish.
 
-*The map.* $\Delta F$ is nilpotent on $V_m \otimes V_n$, so $v_l \mapsto F^l w_k / [l]!$ is a module map $V_{m+n-2k} \to V_m \otimes V_n$. Their sum over $k$ is the map $\Phi$ of the statement.
+*The map.* Since $\Delta E\, w_k = 0$ and $w_k$ has weight $q^{m+n-2k}$,
+$\Delta E\,F^l w_k = [l][m+n-2k-l+1]\,F^{l-1}w_k$; and since $\Delta F$ is nilpotent, this
+forces $F^{m+n-2k+1}w_k = 0$. So $v_l \mapsto F^l w_k/[l]!$ is a module map
+$V_{m+n-2k} \to V_m \otimes V_n$. Their sum over $k$ is the map $\Phi$ of the statement.
 
 *Onto.* Go down the weights from the top. Let $x$ have weight $q^{\lambda}$. If $\lambda < 0$, then $x = F y$ for a vector $y$ of weight $q^{\lambda + 2}$. If $\lambda \ge 0$, there is such a $y$ with $E(x - Fy) = 0$. Both facts come from solving $\bigl((q - q^{-1})^2 FE + c\bigr) y = z$, and the constants $c$ that occur are products of the units $q^j - q^{-j}$. Then $x - Fy$ is a multiple of some $w_k$ or is $0$. The vector $Fy$ lies in the image of $\Phi$ by induction, because the image is stable under $F$. So $x$ lies in the image too.
 

@@ -12,7 +12,7 @@
   ],
   "label": "prf:electrical-cells-disjoint",
   "kind": "proof",
-  "title": "Proof: the cells of the electrical group are disjoint",
+  "title": "Proof: the electrical cells are disjoint",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-electrical-cells-disjoint"
   ],

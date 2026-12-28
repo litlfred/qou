@@ -3,4 +3,4 @@ Let $k$ be a commutative ring and $V$ a $k$-module with an alternating bilinear 
 1. If $k \ne 0$ and $\psi_l(a) = \psi_{l'}(a')$, then $w = w'$.
 2. If $\psi_l(a) = \psi_l(a')$, then $a = a'$.
 
-This is the algebraic part of Proposition 4.2 of Lam and Pylyavskyy \cite{lam-pylyavskyy2015}, who work over $\mathbb R$. The $u_i$ satisfy the electrical braid relation of Proposition \ref{prop:electrical-braid-relation}. Over an ordered ring every positive element is a non-zero-divisor, so the cells $E(w) = \{\psi_l(a) : \text{all } a_j > 0\}$ are pairwise disjoint and each $\psi_l$ is injective on positive parameters.
+This is the algebraic part of Proposition 4.2 of Lam and Pylyavskyy \cite{lam-pylyavskyy2015}, who work over $\mathbb R$. The $u_i$ satisfy the electrical braid relation of Proposition \ref{prop:electrical-braid-relation}. Over a strictly ordered commutative ring every positive element is a non-zero-divisor, so the cells $E(w) = \{\psi_l(a) : \text{all } a_j > 0\}$ are pairwise disjoint and each $\psi_l$ is injective on positive parameters.
