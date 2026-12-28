@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/grojnowski-vazirani2001",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Strong multiplicity one theorems for affine Hecke algebras of type A",
+  "dcterms:creator": [
+    "Grojnowski, I.",
+    "Vazirani, M."
+  ],
+  "dcterms:issued": "2001",
+  "dcterms:isPartOf": "Transformation Groups",
+  "bibo:volume": "6",
+  "bibo:issue": "2",
+  "bibo:pages": "143-155",
+  "bibo:doi": "10.1007/bf01597133",
+  "dcterms:identifier": "https://doi.org/10.1007/bf01597133"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwh",
+  "dcterms:title": "Correct the easy points of the Jones polynomial: eight, not six",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T14:10:00Z",
+  "dcterms:modified": "2026-12-28T14:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwh--correct-jones-easy-points-eight-not-six.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21298\n\nPages: jvw-tractable-orders; skein-transseries-grade-and-counting-decision-barrier; qou-p-neq-np; p-vs-np-framing-intro. Lean: JonesTractableOrdersSets, QouPNeqNp.\n\n## Done when\n- [ ] Every place names the eight points of [jaeger1990, section 6] and the right order sets, with one Lean theorem.\n- [ ] Second reading; owner card; merged."
+}

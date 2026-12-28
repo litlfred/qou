@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwi",
+  "dcterms:title": "One Lean theorem for every item: sign character of S_n, photon filtration depth, Hecke-Markov transitions",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T14:40:00Z",
+  "dcterms:modified": "2026-12-28T14:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwi--one-lean-theorem-sign-character-photon-depth-hecke-markov.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21299\n\nPages: pontryagin-dual-coxeter-character; photon-filtration-depth-bounds; hecke-markov-transition.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged."
+}

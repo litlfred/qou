@@ -12956,6 +12956,18 @@ DO  - 10.1103/PhysRevC.76.021001
 UR  - https://arxiv.org/abs/nucl-th/0703066
 ER  - 
 
+TY  - JOUR
+ID  - demazure1974
+AU  - Demazure, Michel
+TI  - Une nouvelle formule des caractères
+T2  - Bulletin des Sciences Mathématiques. Deuxième Série
+PY  - 1974
+DA  - 1974
+VL  - 98
+SP  - 163
+EP  - 172
+ER  - 
+
 TY  - BOOK
 ID  - demazuregabriel1980
 AU  - Demazure, Michel
@@ -17603,6 +17615,20 @@ DA  - 2020
 UR  - https://arxiv.org/abs/2002.07344
 ER  - 
 
+TY  - JOUR
+ID  - frenkel1957
+AU  - Frenkel, Jean
+TI  - Cohomologie non abélienne et espaces fibrés
+T2  - Bulletin de la Société Mathématique de France
+PY  - 1957
+DA  - 1957
+VL  - 85
+SP  - 135
+EP  - 220
+DO  - 10.24033/bsmf.1485
+UR  - https://doi.org/10.24033/bsmf.1485
+ER  - 
+
 TY  - BOOK
 ID  - fresan-jossen-exponential-motives
 AU  - Fresán, Javier
@@ -21535,6 +21561,22 @@ T2  - arXiv preprint
 PY  - 2017
 DA  - 2017
 UR  - https://arxiv.org/abs/1701.01717
+ER  - 
+
+TY  - JOUR
+ID  - grojnowski-vazirani2001
+AU  - Grojnowski, I.
+AU  - Vazirani, M.
+TI  - Strong multiplicity one theorems for affine Hecke algebras of type A
+T2  - Transformation Groups
+PY  - 2001
+DA  - 2001
+VL  - 6
+IS  - 2
+SP  - 143
+EP  - 155
+DO  - 10.1007/bf01597133
+UR  - https://doi.org/10.1007/bf01597133
 ER  - 
 
 TY  - JOUR
@@ -33878,6 +33920,17 @@ TI  - On the 3-dimensional Brieskorn manifolds M(p,q,r)
 T2  - Knots, Groups, and 3-Manifolds (Ann. of Math. Studies 84), 175-225
 PY  - 1975
 DA  - 1975
+ER  - 
+
+TY  - CHAP
+ID  - milnor1994
+AU  - Milnor, John
+TI  - The Schläfli differential equality
+T2  - Collected Papers, Vol. 1: Geometry
+PY  - 1994
+DA  - 1994
+PB  - Publish or Perish
+SN  - 0914098306
 ER  - 
 
 TY  - JOUR

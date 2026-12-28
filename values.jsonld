@@ -8681,6 +8681,38 @@
    }
   },
   {
+   "key": "qou.computations.standard_model.colour-free-condensate.data.dim_orbit",
+   "reference": "qou.computations.standard_model.colour-free-condensate.data.dim_orbit",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/colour-free-condensate-potential.md"
+   ],
+   "formatted": "30",
+   "value": 30,
+   "provenance": {
+    "file": "computations/standard_model/colour-free-condensate.witness.json",
+    "path": "data.dim_orbit",
+    "commitSha": "282089f80afa881701b183196b7ad8f929ad3913",
+    "scriptHash": "c6b6eda554e4"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.colour-free-condensate.data.flat_directions_beyond_the_orbit_at_kappa_zero",
+   "reference": "qou.computations.standard_model.colour-free-condensate.data.flat_directions_beyond_the_orbit_at_kappa_zero",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/colour-free-condensate-potential.md"
+   ],
+   "formatted": "36",
+   "value": 36,
+   "provenance": {
+    "file": "computations/standard_model/colour-free-condensate.witness.json",
+    "path": "data.flat_directions_beyond_the_orbit_at_kappa_zero",
+    "commitSha": "282089f80afa881701b183196b7ad8f929ad3913",
+    "scriptHash": "c6b6eda554e4"
+   }
+  },
+  {
    "key": "qou.computations.standard_model.electroweak-unitarity-triangle.data.calibration_and_electroweak_scales.alpha_em_inv_MZ_qou_85dps",
    "reference": "qou.computations.standard_model.electroweak-unitarity-triangle.data.calibration_and_electroweak_scales.alpha_em_inv_MZ_qou_85dps | precision: 7",
    "state": "resolved",

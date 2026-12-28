@@ -27,7 +27,9 @@
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/ex-topological-mass-trefoil",
     "papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement",
-    "papers/quantum-observable-universe/blocks/def-mass-identity"
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-hadron",
+    "papers/quantum-observable-universe/blocks/prop-hadron-exists"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-crossing-energy",
   "tags": [
@@ -87,13 +89,11 @@ The standard diagram of the trefoil <code class="language-math math-inline">\tau
   =  3.330.</code></pre>
 <p>This is positive. The trefoil is a single knot, not a composite, so there is no linking to provide negative binding energy.</p>
 <p><strong>Binding in composites.</strong>
-A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hadron">hadron</a> <code class="language-math math-inline">\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}</code> is a composite. Its linking <code class="language-math math-inline">\mathcal{L}</code> introduces additional crossings between constituent knots. Mutual crossings between distinct components can contribute <em>negative</em> energy (via negative crossings in the linking braid word). The total crossing energy of a composite is</p>
+A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hadron">hadron</a> <code class="language-math math-inline">\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}</code> is the closure of a pure braid word <code class="language-math math-inline">\beta</code> on <code class="language-math math-inline">n \ge 2</code> strands. Each strand closes onto itself, so each constituent <code class="language-math math-inline">K_i</code> is an unknot, the closure of a braid on one strand, and carries no crossings of its own. A trefoil is therefore not a constituent of a hadron. Every crossing of <code class="language-math math-inline">\beta</code> lies between two distinct constituents and belongs to the linking <code class="language-math math-inline">\mathcal{L}</code>, so the crossing energy of the hadron is the crossing energy of its linking:</p>
 <pre><code class="language-math math-display">  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})
   = 
-  \underbrace{\sum_{i} \mathfrak{E}_{\mathrm{cross}}(K_i)}_{\text{self-crossings (positive)}}
-  + 
-  \underbrace{\mathfrak{E}_{\mathrm{cross}}(\mathcal{L})}_{\text{mutual crossings (can be negative)}}.</code></pre>
-<p>The composite is <em>bound</em> when the total is negative: <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) &#x3C; 0</code>. The mutual linking energy overcomes the individual knot crossing costs. The composite is energetically favorable relative to the separated constituents.</p>
+  \mathfrak{E}_{\mathrm{cross}}(\mathcal{L}).</code></pre>
+<p>Negative crossings in <code class="language-math math-inline">\beta</code> contribute negative energy. The hadron is <em>bound</em>, that is <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-crossing-stable-hadron">crossing-stable</a>, when the total is negative: <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) &#x3C; 0</code>. The separated constituents are unknots with no crossings, so a crossing-stable hadron has lower crossing energy than its separated constituents. The closure of <code class="language-math math-inline">\sigma_0^{-2} \in B_2</code>, the negative Hopf link, is such a hadron, with <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = -2q^{-1} &#x3C; 0</code> (<a href="../../../../../en/quantum-observable-universe/#prop:hadron-exists">existence of a crossing-stable hadron</a>).</p>
 <p><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">Proton</a> binding.</strong>
 The proton (<a href="../../../../../en/quantum-observable-universe/#ex:hadron-proton">proton as Borromean hadron</a>) is not bound in this sense. Its Borromean braid word <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code> has three positive and three negative crossings, so</p>
 <pre><code class="language-math math-display">  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) = 3q - 3q^{-1} = 3(q - q^{-1}) > 0 \qquad (q > 1).</code></pre>
@@ -108,7 +108,7 @@ The proton (<a href="../../../../../en/quantum-observable-universe/#ex:hadron-pr
 <dt>label</dt><dd>ex:crossing-energy-trefoil</dd>
 <dt>kind</dt><dd>example</dd>
 <dt>title</dt><dd>Crossing energy and binding in the trefoil</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-crossing-energy</li><li>papers/quantum-observable-universe/blocks/ex-topological-mass-trefoil</li><li>papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-crossing-energy</li><li>papers/quantum-observable-universe/blocks/ex-topological-mass-trefoil</li><li>papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/def-hadron</li><li>papers/quantum-observable-universe/blocks/prop-hadron-exists</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-crossing-energy</dd>
 <dt>tags</dt><dd><ul><li>crossing-energy</li><li>trefoil</li><li>example</li></ul></dd>
 <dt>text</dt><dd>crossing-energy-trefoil.md</dd>

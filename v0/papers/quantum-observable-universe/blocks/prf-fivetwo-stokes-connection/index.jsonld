@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fivetwo-stokes-connection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fivetwo-stokes-connection",
+  "kind": "proof",
+  "title": "Proof that $S^{+}$ connects the state integrals of $5_2$ and of its mirror image",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-fivetwo-stokes-connection",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock"
+  ],
+  "tags": [
+    "five-two",
+    "state-integral",
+    "stokes-matrix",
+    "residue",
+    "eisenstein-series",
+    "q-series"
+  ],
+  "text": "fivetwo-stokes-connection-proof.md",
+  "provenance": "authored"
+}

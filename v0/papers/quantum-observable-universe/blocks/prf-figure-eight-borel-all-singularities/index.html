@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:figure-eight-borel-all-singularities</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-figure-eight-borel-all-singularities",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:figure-eight-borel-all-singularities",
+  "kind": "proof",
+  "title": "Proof that the Borel transform of the $4_1$ state integral is a sum of translates of one function",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-borel-all-singularities",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-borel-singularity"
+  ],
+  "tags": [
+    "figure-eight",
+    "state-integral",
+    "resurgence",
+    "stokes-constant",
+    "laplace-integral",
+    "q-series"
+  ],
+  "text": "figure-eight-borel-all-singularities-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-figure-eight-borel-all-singularities/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:figure-eight-borel-all-singularities</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-figure-eight-borel-all-singularities</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:figure-eight-borel-all-singularities">en/quantum-observable-universe/#prf:figure-eight-borel-all-singularities</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the Borel transform of the <code class="language-math math-inline">4_1</code> state integral is a sum of translates of one function.</strong> <strong>Idea.</strong> The proof of <a href="../../../../../en/quantum-observable-universe/#thm:figure-eight-borel-singularity">the first singularity</a> uses three functions <code class="language-math math-inline">L</code>, <code class="language-math math-inline">U</code>, <code class="language-math math-inline">D</code> on three sectors around <code class="language-math math-inline">\tau = 0</code>. There the difference <code class="language-math math-inline">L - U</code> on the imaginary axis was only bounded. Now we compute it exactly. It is a power series in <code class="language-math math-inline">\tilde q</code> whose coefficients multiply two values of <code class="language-math math-inline">L</code>. Each term of the series is a shifted copy of one Laplace integral, and the shift is the position of a singularity.</p>
+<p>The notation is that of the earlier proof: <code class="language-math math-inline">\tau = b^2</code>, <code class="language-math math-inline">q = e^{2\pi i\tau}</code>, <code class="language-math math-inline">\tilde q = e^{-2\pi i/\tau}</code>, and</p>
+<pre><code class="language-math math-display">  L(\tau) = J_0(\sqrt{-\tau})\, e^{-V/(2\pi\tau)}, \qquad U(\tau) = i\,(J_0 + J_{-1})(\sqrt{\tau})\, e^{-V/(2\pi\tau)} .</code></pre>
+<p><strong>Step 1: the exact relation on the imaginary axis</strong></p>
+<p>For <code class="language-math math-inline">\operatorname{Re} b, \operatorname{Im} b > 0</code> the values <code class="language-math math-inline">J_0(b)</code>, <code class="language-math math-inline">J_{-1}(b)</code> and <code class="language-math math-inline">J_0(-ib)</code> are all combinations of the same two functions of <code class="language-math math-inline">q</code>, by the residue formula. For <code class="language-math math-inline">J_0(-ib)</code> one first uses the symmetry <code class="language-math math-inline">J(b^{-1}) = J(b)</code>. The coefficients are series in <code class="language-math math-inline">\tilde q</code>. Two functions span a space of dimension two, so there is a linear relation</p>
+<pre><code class="language-math math-display">  J_0(-ib) = S^{+}_{11}(\tilde q)\; i\,(J_0 + J_{-1})(b) - S^{+}_{21}(\tilde q)\; i\,J_0(b) .</code></pre>
+<p>To find its coefficients one solves a <code class="language-math math-inline">2 \times 2</code> system. Its determinant is that of two consecutive rows of solutions of the <code class="language-math math-inline">q</code>-difference equation, normalised to <code class="language-math math-inline">1</code>, so no denominator appears. The two coefficients are the products of <code class="language-math math-inline">q</code>-series that define the first column of <code class="language-math math-inline">S^{+}</code>.</p>
+<p>Put <code class="language-math math-inline">\tau = it</code> with <code class="language-math math-inline">t > 0</code>. Then <code class="language-math math-inline">J_0(b)\, e^{-V/(2\pi\tau)} = e^{iV/(\pi t)} L(-it)</code>, and the relation becomes</p>
+<pre><code class="language-math math-display">  L(it) = S^{+}_{11}(\tilde q)\, U(it) - i\, S^{+}_{21}(\tilde q)\, e^{iV/(\pi t)} L(-it), \qquad \tilde q = e^{-2\pi/t} .</code></pre>
+<p><strong>Step 2: the difference as a series</strong></p>
+<p>Solve for <code class="language-math math-inline">U</code> and subtract:</p>
+<pre><code class="language-math math-display">  L(it) - U(it) = \Bigl( 1 - \frac{1}{S^{+}_{11}} \Bigr) L(it) - i\, \frac{S^{+}_{21}}{S^{+}_{11}}\, e^{iV/(\pi t)} L(-it)
+  = \sum_{n \ge 1} e^{-2\pi n/t} \Bigl( p_n\, L(it) + i\, s_n\, e^{iV/(\pi t)} L(-it) \Bigr) .</code></pre>
+<p>The integers <code class="language-math math-inline">p_n</code>, <code class="language-math math-inline">s_n</code> are defined by formal power series. We must know that these series converge for small <code class="language-math math-inline">\tilde q</code> and that their sums are the functions above. For <code class="language-math math-inline">|\tilde q| \le \tfrac18</code> the terms of <code class="language-math math-inline">G^0</code> and <code class="language-math math-inline">G^1</code> have absolutely convergent expansions, and the sum over <code class="language-math math-inline">n</code> of their absolute values converges, because the <code class="language-math math-inline">n</code>-th term starts at order <code class="language-math math-inline">\tilde q^{\,n(n-1)/2}</code>. So the order of summation may be exchanged. The inverse of <code class="language-math math-inline">S^{+}_{11}</code> converges on a smaller disc, since its constant term is <code class="language-math math-inline">1</code>. The coefficients are integers because <code class="language-math math-inline">S^{+}</code> has integer coefficients and only <code class="language-math math-inline">1</code> is inverted. The first ones follow by multiplying series modulo <code class="language-math math-inline">q^4</code>, where</p>
+<pre><code class="language-math math-display">  S^{+}_{11} = 1 - 8q - 9q^2 + 18q^3 + \cdots, \qquad S^{+}_{21} = -9q - 3q^2 + 39q^3 + \cdots .</code></pre>
+<p>After <code class="language-math math-inline">N</code> terms the remainder is at most <code class="language-math math-inline">C_\varepsilon\, e^{(\varepsilon - 2\pi(N+1))/t}</code> for every <code class="language-math math-inline">\varepsilon > 0</code>. The factor <code class="language-math math-inline">e^{\varepsilon/t}</code> absorbs the growth of <code class="language-math math-inline">L</code>, which is at most a power of <code class="language-math math-inline">1/t</code>.</p>
+<p><strong>Step 3: one function on the slit plane</strong></p>
+<p>Define, for <code class="language-math math-inline">\operatorname{Re}\delta > 0</code> and a small <code class="language-math math-inline">r > 0</code>,</p>
+<pre><code class="language-math math-display">  \Phi(\delta) = \int_0^{r} L(-t)\, e^{-\delta/t}\, \frac{dt}{t^2} .</code></pre>
+<p>This is an integral along the negative real axis. The function <code class="language-math math-inline">L</code> is holomorphic on the whole left half plane near <code class="language-math math-inline">0</code>, up to and including the imaginary axis. So the ray may be turned by a quarter turn, to <code class="language-math math-inline">i\mathbb{R}_+</code> or to <code class="language-math math-inline">-i\mathbb{R}_+</code>. The integral over <code class="language-math math-inline">i\mathbb{R}_+</code> converges for <code class="language-math math-inline">\operatorname{Im}\delta &#x3C; 0</code> and the one over <code class="language-math math-inline">-i\mathbb{R}_+</code> for <code class="language-math math-inline">\operatorname{Im}\delta > 0</code>. By Cauchy's theorem each differs from <code class="language-math math-inline">\Phi</code> by an integral over an arc away from <code class="language-math math-inline">0</code>, which is an entire function. The three domains together are <code class="language-math math-inline">\mathbb{C} \smallsetminus (-\infty, 0]</code>, so <code class="language-math math-inline">\Phi</code> extends to this set, and up to entire functions</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  \int_0^r L(it)\, e^{-i\delta/t}\, \frac{dt}{t^2} &#x26;= -i\, \Phi(\delta) &#x26;&#x26; (\operatorname{Im}\delta &#x3C; 0), \\
+  \int_0^r L(-it)\, e^{i\delta/t}\, \frac{dt}{t^2} &#x26;= i\, \Phi(\delta) &#x26;&#x26; (\operatorname{Im}\delta > 0).
+\end{aligned}</code></pre>
+<p>For <code class="language-math math-inline">\operatorname{Re}\delta > 0</code> the behaviour near <code class="language-math math-inline">\delta = 0</code> was found in the earlier proof: it is <code class="language-math math-inline">c_0/\delta + B(\delta)\log\delta</code> plus a holomorphic function. Both sides are holomorphic on the slit disc, which is connected, so the identity holds there. This is part 1.</p>
+<p><strong>Step 4: the Borel transform</strong></p>
+<p>The Borel transform is <code class="language-math math-inline">1/(2\pi i)</code> times a sum of integrals over the rays between the sectors and over arcs. The arcs give entire functions. The negative imaginary axis gives a function that is holomorphic for <code class="language-math math-inline">\operatorname{Im}\zeta > -3</code>, since the difference there is <code class="language-math math-inline">O(e^{-3/t})</code>. Two integrals are left:</p>
+<pre><code class="language-math math-display">  \int_0^r (U - D)(t)\, e^{\zeta/t}\, \frac{dt}{t^2}
+  \qquad\text{and}\qquad
+  -i \int_0^r (L - U)(it)\, e^{-i\zeta/t}\, \frac{dt}{t^2} .</code></pre>
+<p><em>The first integral.</em> Here <code class="language-math math-inline">U - D = 3i\, e^{-V/(\pi t)} L(-t)</code>, so the integral is <code class="language-math math-inline">3i\,\Phi(V/\pi - \zeta)</code>.</p>
+<p><em>The second integral.</em> Insert the series of Step 2. The factor <code class="language-math math-inline">e^{-2\pi n/t}</code> changes <code class="language-math math-inline">\zeta</code> to <code class="language-math math-inline">\zeta - 2\pi i n</code> in the exponent, and <code class="language-math math-inline">e^{iV/(\pi t)}</code> changes it further to <code class="language-math math-inline">\zeta - V/\pi - 2\pi i n</code>. By Step 3 the <code class="language-math math-inline">n</code>-th term is</p>
+<pre><code class="language-math math-display">  -i \Bigl( p_n \cdot (-i)\, \Phi(\zeta - 2\pi i n) + i\, s_n \cdot i\, \Phi\bigl(\tfrac{V}{\pi} + 2\pi i n - \zeta\bigr) \Bigr)
+  = -p_n\, \Phi(\zeta - 2\pi i n) + i\, s_n\, \Phi\bigl(\tfrac{V}{\pi} + 2\pi i n - \zeta\bigr) ,</code></pre>
+<p>up to an entire function. The remainder after <code class="language-math math-inline">N</code> terms gives an integral that converges for <code class="language-math math-inline">\operatorname{Im}\zeta &#x3C; 2\pi(N+1)</code> and is holomorphic there.</p>
+<p>Divide by <code class="language-math math-inline">2\pi i</code>. The factors become <code class="language-math math-inline">3/(2\pi)</code>, <code class="language-math math-inline">i\, p_n/(2\pi)</code> and <code class="language-math math-inline">s_n/(2\pi)</code>. This is part 2.</p>
+<p><strong>Step 5: the symmetry</strong></p>
+<p>For <code class="language-math math-inline">t > 0</code> the number <code class="language-math math-inline">J_0(\sqrt t\,)</code> is real, by conjugation of the integral. So <code class="language-math math-inline">\overline{c_n}</code> are also the coefficients of an asymptotic series of <code class="language-math math-inline">J_0(\sqrt t\,)\, e^{V/(2\pi t)}</code>. A function has only one asymptotic series, hence <code class="language-math math-inline">\overline{c_n} = c_n</code>, and part 3 follows.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-stokes-data/figure-eight-borel-all-singularities-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-stokes-data/figure-eight-borel-all-singularities-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:figure-eight-borel-all-singularities</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the Borel transform of the $4_1$ state integral is a sum of translates of one function</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-figure-eight-borel-all-singularities</li><li>papers/quantum-observable-universe/blocks/thm-figure-eight-borel-singularity</li></ul></dd>
+<dt>tags</dt><dd><ul><li>figure-eight</li><li>state-integral</li><li>resurgence</li><li>stokes-constant</li><li>laplace-integral</li><li>q-series</li></ul></dd>
+<dt>text</dt><dd>figure-eight-borel-all-singularities-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
