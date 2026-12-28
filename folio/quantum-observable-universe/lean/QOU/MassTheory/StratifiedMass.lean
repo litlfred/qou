@@ -6,8 +6,8 @@ import Mathlib.Algebra.Module.BigOperators
 /-!
 # A sum of block logarithms over strata is not a function of the trace
 
-Let `e i` be orthogonal idempotents of an algebra `A` over a commutative ring `R`, `τ` a linear
-form whose values `τ (e i)` are units, and `b` a unit of `A`. The block values of `t` are
+Let `e i` be orthogonal idempotents of an algebra `A` over a commutative ring `R`, `τ` a
+function to `R` with `τ (r • a) = r * τ a`, such as a linear form, whose values `τ (e i)` are units, and `b` a unit of `A`. The block values of `t` are
 `P i = τ (e i * (b * t))`. For a function `L : R → R` with `L 1 = 0`, such as `x ↦ log |x|`, a
 grading `d` of the blocks, weights `w` and coefficients `α`, the stratified sum is
 `∑ k, α k * ∑ (d i = k), w i * L (P i)`.
@@ -44,20 +44,24 @@ theorem stratified_eq (L : R → R) (n : ℕ) (α : ℕ → R) (w : ι → R) (d
 
 /-- **Every family of block values occurs.** -/
 theorem exists_block_values (e : ι → A) (he : ∀ i j, e i * e j = if i = j then e i else 0)
-    (τ : A →ₗ[R] R) (hτ : ∀ i, IsUnit (τ (e i))) (b : Aˣ) (P : ι → R) :
+    (τ : A → R)
+    (hs : ∀ (r : R) (a : A), τ (r • a) = r * τ a) (hτ : ∀ i, IsUnit (τ (e i))) (b : Aˣ) (P : ι → R) :
     ∃ t : A, ∀ i, τ (e i * (b * t)) = P i := by
   choose u hu using fun i => (hτ i).exists_left_inv
   refine ⟨b⁻¹ * ∑ j, (P j * u j) • e j, fun i => ?_⟩
-  rw [Units.mul_inv_cancel_left, Finset.mul_sum, map_sum, Finset.sum_eq_single i]
-  · rw [mul_smul_comm, he, if_pos rfl, map_smul, smul_eq_mul, mul_assoc, hu, mul_one]
-  · intro j _ hj
-    rw [mul_smul_comm, he, if_neg (Ne.symm hj), smul_zero, map_zero]
-  · exact fun h => absurd (Finset.mem_univ i) h
+  have h : e i * ∑ j, (P j * u j) • e j = (P i * u i) • e i := by
+    rw [Finset.mul_sum, Finset.sum_eq_single i]
+    · rw [mul_smul_comm, he, if_pos rfl]
+    · intro j _ hj
+      rw [mul_smul_comm, he, if_neg (Ne.symm hj), smul_zero]
+    · exact fun h => absurd (Finset.mem_univ i) h
+  rw [Units.mul_inv_cancel_left, h, hs, mul_assoc, hu, mul_one]
 
 /-- **The stratified sum is a definition, not a formula for the trace.** -/
 -- Ref: [leitner2026] mass-habiro-plancherel/unified-curvature-rank-mass-formula
 theorem stratified_mass (e : ι → A) (he : ∀ i j, e i * e j = if i = j then e i else 0)
-    (τ : A →ₗ[R] R) (hτ : ∀ i, IsUnit (τ (e i))) (b : Aˣ) (L : R → R) (hL : L 1 = 0) :
+    (τ : A → R)
+    (hs : ∀ (r : R) (a : A), τ (r • a) = r * τ a) (hτ : ∀ i, IsUnit (τ (e i))) (b : Aˣ) (L : R → R) (hL : L 1 = 0) :
     (∃ t : A, ∑ i, τ (e i * (b * t)) = Fintype.card ι ∧
       ∀ (n : ℕ) (α : ℕ → R) (w : ι → R) (d : ι → ℕ),
         stratified L n α w d (fun i => τ (e i * (b * t))) = 0) ∧
@@ -66,11 +70,11 @@ theorem stratified_mass (e : ι → A) (he : ∀ i j, e i * e j = if i = j then 
         stratified L n α' w d (fun i => τ (e i * (b * t)))) →
       ∀ i c, IsRegular (w i * L c) → α (d i) = α' (d i) := by
   constructor
-  · obtain ⟨t, ht⟩ := exists_block_values e he τ hτ b fun _ => 1
+  · obtain ⟨t, ht⟩ := exists_block_values e he τ hs hτ b fun _ => 1
     refine ⟨t, by simp [ht], fun n α w d => ?_⟩
     simp [stratified, ht, hL]
   · intro n α α' w d hd h i c hc
-    obtain ⟨t, ht⟩ := exists_block_values e he τ hτ b fun j => if j = i then c else 1
+    obtain ⟨t, ht⟩ := exists_block_values e he τ hs hτ b fun j => if j = i then c else 1
     have key : ∀ β : ℕ → R, stratified L n β w d (fun j => τ (e j * (b * t))) =
         β (d i) * (w i * L c) := fun β => by
       rw [stratified_eq L n β w d hd, Finset.sum_eq_single i]
