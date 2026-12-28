@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T05:34:55Z
-updated_at: 2026-12-28T13:17:56Z
+updated_at: 2026-12-28T15:19:13Z
 parent: qou-rtxm
 ---
 
@@ -37,3 +37,5 @@ Plan for the 5_2 connection theorem in Lean (branch to be made: claude/five-two-
 2026-12-28 (agent, thread Clear stalled milestone items 1): both theorems (4_1 all singularities, 5_2 connection) are now one branch, claude/five-two-connection-2026-12-28, all gates pass, one decision card open. NEW, branch claude/five-two-three-saddles-2026-12-28: the general Cauchy-Heine theorem for several functions, Complex.CauchyHeine.borel_eq_sum_slit, with exists_isSlitContinuation and IsSlitContinuation.local_eq (all compile). What is left for 5_2 are the growth bounds, as in the 4_1 proof (real axis, imaginary axis, crude bound in between, then QuadrantBound by Phragmen-Lindelof). Suggested route: real axis: on a vertical line log|phi_b(h+iy)| is concave in y and the Gaussian is linear in y, so the size has one maximum, at the saddle; f2 by a path with a horizontal segment as for J_{-1} of 4_1. Imaginary axis (tau=it, q real): phi_b is 1/(X;q)_infinity up to e^{-2pi/t}, bound the integral of e^{quadratic}/(X;q)^3 on a line through the saddle; termwise bounds of the alternating q-series are NOT sharp enough (H^- series). For phi_3 the jump on R+ should vanish, for phi_1 use tau -> -tau.
 
 2026-12-28: PR 21266 merged (both theorems: all Borel singularities of 4_1, and S+ of 5_2 as connection matrix). Still open: the Borel theorem of 5_2, growth bounds; the general theorem is on branch claude/five-two-three-saddles-2026-12-28. Real axis detail: with theta=2bw-1-b^2=y+i*omega, y<0, the height P(omega)/tau has P''=const*sin(pi y)/(cosh(pi omega)+cos(pi y))<0, and replacing 1/sinh(tau s) by 1/(tau s) costs only O(tau).
+
+2026-12-28 (session_01Qmmkt7PMZNBmBucEeLrTrE): pushed on claude/five-two-three-saddles-2026-12-28: Sectors for L=lf G' 0 e0 (FiveTwoSectors), conjugation (SectorsConj), jump series over Z (QCalculus/FiveTwoJumpSeries, AxisJump), general theorem with series (CauchyHeine/SeveralSeries). Next: final statement for 5_2 and mirror image; then the third saddle L3=lf G (-1)(I s): needs t*|L3(-t)|->0 (three lines between x=b/4 and x=b/2, where |S_b(b/2+iy)|=(2cosh(pi y/b))^(-1/2)), then boundedness by applying the general theorem to tau*L3.
