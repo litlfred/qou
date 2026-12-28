@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-higgs-pair-scale",
     "papers/quantum-observable-universe/blocks/prop-higgs-pair-on-strand-sets",
-    "papers/quantum-observable-universe/blocks/prop-colour-free-projector"
+    "papers/quantum-observable-universe/blocks/prop-colour-free-projector",
+    "papers/quantum-observable-universe/blocks/prop-symmetric-square-on-strand-sets"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-higgs-pair-scale",
   "cites": [

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-higgs-pair-plain-45",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higgs-pair-plain-45",
+  "kind": "remark",
+  "title": "Comparison: strands alone select the 45 for the top's partner, and its plain form fails the bottom and tau masses",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-higgs-pair-scale",
+    "papers/quantum-observable-universe/blocks/prop-symmetric-square-on-strand-sets",
+    "papers/quantum-observable-universe/blocks/prop-colour-free-projector",
+    "papers/quantum-observable-universe/blocks/rem-higgs-pair-fermion-masses",
+    "papers/quantum-observable-universe/blocks/rem-higgs-pair-bottom-tau"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-higgs-pair-scale",
+  "cites": [
+    "references/hall-harigaya2019"
+  ],
+  "tags": [
+    "electroweak",
+    "left-right",
+    "higgs",
+    "fermion-masses",
+    "comparison"
+  ],
+  "text": "higgs-pair-plain-45.md",
+  "provenance": "authored"
+}
