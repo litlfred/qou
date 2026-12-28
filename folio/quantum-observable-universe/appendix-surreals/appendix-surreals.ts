@@ -184,13 +184,14 @@ export default chapter({
       ],
     }),
     section({
-      title: "Conjectural reformulations",
+      title: "Two reformulations",
       label: "sec:surreal-speculative",
       blocks: [
         "surreal-speculative-intro",
         "spectral-normal-form",
         "spectral-normal-form-proof",
-        "kashaev-surreal",
+        "kashaev-standard-part",
+        "kashaev-standard-part-proof",
       ],
     }),
     section({

@@ -131,7 +131,6 @@ export default chapter({
         "garside-as-compound-flow",
         "ramified-disc-fusion",
         "ramified-disc-fusion-proof",
-        "reeb-bundle-complement-equals-volume",
         "torus-knot-zero-volume-via-reeb",
       ],
     }),

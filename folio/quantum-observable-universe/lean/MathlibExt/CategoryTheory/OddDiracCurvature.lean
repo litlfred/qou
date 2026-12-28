@@ -94,4 +94,27 @@ theorem sq_diagonal_iff_flat {X₀ X₁ X₂ : D} (b : BinaryBicone X₀ X₂) (
   · rintro ⟨hd, hδ⟩
     exact hodgePlus_comp_hodgeMinus b d₀ d₁ δ₀ δ₁ hd hδ
 
+/-- **The curved Hodge–Dirac square.** For morphisms `d₀`, `d₁`, `δ₀`, `δ₁` with no condition on
+`d₁ ∘ d₀` or `δ₀ ∘ δ₁`:
+1. the square of the odd Dirac operator is the Hodge Laplacian plus the two curvature blocks on the
+   even part;
+2. the two blocks of the even part of the square that change the summand are the curvature
+   `d₁ ∘ d₀` and the cocurvature `δ₀ ∘ δ₁`;
+3. the even part is the block-diagonal Hodge Laplacian exactly when both vanish. -/
+theorem curved_hodge_dirac_square {X₀ X₁ X₂ : D} (b : BinaryBicone X₀ X₂)
+    (c : BinaryBicone b.pt X₁) (d₀ : X₀ ⟶ X₁) (d₁ : X₁ ⟶ X₂) (δ₀ : X₁ ⟶ X₀) (δ₁ : X₂ ⟶ X₁) :
+    (oddDirac c (hodgePlus b d₀ δ₁) (hodgeMinus b δ₀ d₁) ≫
+        oddDirac c (hodgePlus b d₀ δ₁) (hodgeMinus b δ₀ d₁) =
+      c.fst ≫ (b.fst ≫ (d₀ ≫ δ₀) ≫ b.inl + b.snd ≫ (δ₁ ≫ d₁) ≫ b.inr
+          + (b.fst ≫ (d₀ ≫ d₁) ≫ b.inr + b.snd ≫ (δ₁ ≫ δ₀) ≫ b.inl)) ≫ c.inl +
+        c.snd ≫ (δ₀ ≫ d₀ + d₁ ≫ δ₁) ≫ c.inr) ∧
+    (b.inl ≫ (hodgePlus b d₀ δ₁ ≫ hodgeMinus b δ₀ d₁) ≫ b.snd = d₀ ≫ d₁ ∧
+      b.inr ≫ (hodgePlus b d₀ δ₁ ≫ hodgeMinus b δ₀ d₁) ≫ b.fst = δ₁ ≫ δ₀) ∧
+    (hodgePlus b d₀ δ₁ ≫ hodgeMinus b δ₀ d₁ =
+        b.fst ≫ (d₀ ≫ δ₀) ≫ b.inl + b.snd ≫ (δ₁ ≫ d₁) ≫ b.inr
+      ↔ d₀ ≫ d₁ = 0 ∧ δ₁ ≫ δ₀ = 0) :=
+  ⟨oddDirac_hodge_sq_curved b c d₀ d₁ δ₀ δ₁,
+    ⟨curvature_of_sq b d₀ d₁ δ₀ δ₁, cocurvature_of_sq b d₀ d₁ δ₀ δ₁⟩,
+    sq_diagonal_iff_flat b d₀ d₁ δ₀ δ₁⟩
+
 end MathlibExt.OddDirac

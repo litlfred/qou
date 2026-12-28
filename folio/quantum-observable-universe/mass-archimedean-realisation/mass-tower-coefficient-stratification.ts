@@ -16,7 +16,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:unified-curvature-rank-mass-formula",
+    "prop:unified-curvature-rank-mass-formula",
     "prop:knot-factor-spectral-form",
     "prop:plancherel-weight-boundedness",
   ],
