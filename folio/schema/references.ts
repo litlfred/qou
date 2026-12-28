@@ -3776,6 +3776,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "webster2010knot-invariants-hrt-ii" },
   { id: "mueger-roberts-tuset2002" },
   { id: "mueger2001" },
+  { id: "mueger2003" },
   { id: "nimershiem2023" },
   { id: "nuiten-toen2025" },
   { id: "opdam-solleveld2010" },

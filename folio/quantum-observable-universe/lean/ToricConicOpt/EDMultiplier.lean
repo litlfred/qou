@@ -150,6 +150,29 @@ theorem dual_monotoneOn_ray {c : ι → K} {x : ι → Fin m → K} {μs : Fin m
   · nlinarith [mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr h12) h]
   · nlinarith [mul_nonneg (sub_nonneg.mpr ht₂.2) h]
 
+omit [Fintype ι] [Nonempty ι] in
+/-- **The dual function along a ray**, every item of `prop:lagrangian-dual-ray-cells`. Items 1 to 3 are the polynomial
+bounds, items 4 and 5 the cells below and beyond `μ★` for any index set, and item 6 the monotonicity on the segment. -/
+theorem lagrangian_dual_ray_cells :
+    (∀ s : K, 0 ≤ s → ∀ n : ℕ,
+      2 * (1 + (n : K) * s) + (n : K) * ((n : K) - 1) * s ^ 2 ≤ 2 * (1 + s) ^ n) ∧
+    (∀ (n : ℕ) (γ s κ : K), 4 * s = γ ^ 2 → κ * (1 + s) ^ n ≤ (n : K) + 1 →
+      32 < ((n : K) - 1) * γ ^ 4 → κ < 1) ∧
+    (∀ (n : ℕ), 1 ≤ n → ∀ γ s p₁ p : K, 4 * s = γ ^ 2 → ((n : K) + 1) * γ ^ 2 < 4 → 1 - s ≤ p₁ → p₁ ^ n ≤ p →
+      1 < ((n : K) + 1) * p) ∧
+    (∀ (c : ι → K) (x : ι → Fin m → K) (μs : Fin m → K),
+      (∀ a, (∀ j, j ≠ a → c a < c j) → (∀ j, c a - μs ⬝ᵥ x a ≤ c j - μs ⬝ᵥ x j) →
+        ∀ t : K, 0 ≤ t → t < 1 → t • μs ∈ cell c x a) ∧
+      ∀ i, (∀ j, c i - μs ⬝ᵥ x i ≤ c j - μs ⬝ᵥ x j) → (∀ j, j ≠ i → μs ⬝ᵥ x j < μs ⬝ᵥ x i) →
+        ∀ t : K, 1 < t → t • μs ∈ cell c x i) ∧
+    ∀ [Fintype ι] [Nonempty ι] (c : ι → K) (x : ι → Fin m → K) (μs : Fin m → K),
+      (∀ ν, dual c x ν ≤ dual c x μs) → MonotoneOn (fun t : K => dual c x (t • μs)) (Set.Icc 0 1) :=
+  ⟨fun _ hs n => quad_le_pow hs n, fun _ _ _ _ h1 h2 h3 => kernel_upper_lt_one_of_far h1 h2 h3,
+    fun _ hn _ _ _ _ h1 h2 h3 h4 => kernel_lower_gt_one_of_near hn h1 h2 h3 h4,
+    fun _ _ _ => ⟨fun _ h1 h2 _ h3 h4 => ray_mem_cell_below h1 h2 h3 h4,
+      fun _ h1 h2 _ h3 => ray_mem_cell_above h1 h2 h3⟩,
+    fun _ _ _ h => dual_monotoneOn_ray h⟩
+
 end OrderedRingBounds
 
 end QOU.Optimization.EDMultiplier
