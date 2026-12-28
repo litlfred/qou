@@ -29,7 +29,7 @@
     "symmetric-group",
     "orbits"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.bring_odd_tritangent_orbits_bdh",
+  "leanRef": "qou:QOU.BringsSurface.ThetaOrbits.theta_orbits_every_item",
   "text": "bring-theta-characteristic-orbits.md",
   "provenance": "authored"
 }

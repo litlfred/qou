@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-confinement-level-all-braids",
     "papers/quantum-observable-universe/blocks/def-confinement-level"
   ],
+  "leanRef": "qou:QOU.SchurWeyl.ConfinementLevelOfBlocks.confinement_every_item",
   "text": "confinement-level-all-braids-proof.md",
   "provenance": "authored"
 }

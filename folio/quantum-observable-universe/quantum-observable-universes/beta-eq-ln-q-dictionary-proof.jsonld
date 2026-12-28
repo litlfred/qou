@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-beta-eq-ln-q-dictionary"
   ],
+  "leanRef": "qou:QOU.Transcendental.Core.BetaDictionary.beta_dictionary_every_item",
   "text": "beta-eq-ln-q-dictionary-proof.md",
   "provenance": "authored"
 }

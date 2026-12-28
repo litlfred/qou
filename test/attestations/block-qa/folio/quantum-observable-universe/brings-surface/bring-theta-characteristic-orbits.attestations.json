@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "fd5a78b3470d125cd1cceefdc4b6791104cc162e",
         "evidence": "The three items are unchanged and agree with bring_odd_tritangent_orbits_bdh and bring_even_spin_orbits_bdh: orbit sizes 20,20,20,60 and 1,5,5,5,10,10,10,30,30,30 on H, the values of Q, the fixed elements of the 5-cycle. Only the Scope changed: it now says that the tritangent planes correspond to the odd theta characteristics in Lean, which is RiemannRoch.IsBring.tritangent_theta (120 planes, bijection onto the odd classes), and still says that the passage from H to theta characteristics by quadratic forms is not formalised, which is correct."
+      },
+      {
+        "field_hash": {
+          "md": "f349c1941766",
+          "ts": "1eb3f2e9a154",
+          "lean": "7d339735cd2f",
+          "lean_statement": "7bf87f612d8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "710112fea1e6150d69ff36662c9748d059a8a389",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

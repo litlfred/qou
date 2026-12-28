@@ -27,7 +27,7 @@
     "local-constancy",
     "phase-boundary"
   ],
-  "leanRef": "qou:QOU.HeckeTL.BlockEnergyLevel.eventually_levelOf_eq",
+  "leanRef": "qou:QOU.Transcendental.Confinement.LevelLocallyConstant.level_locally_constant",
   "text": "confinement-local-constancy.md",
   "leanSource": "confinement-local-constancy.lean",
   "provenance": "authored"

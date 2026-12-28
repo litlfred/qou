@@ -128,6 +128,22 @@
         "reviewed_tree": "73fe49f935968f04b1fe8ec84147c0570c0cd9bf",
         "evidence": "lean/HeckeTemperleyLieb/BlockEnergyLevel.lean",
         "notes": "Lean eventually_levelOf_eq takes continuity of the terms, local constancy of lev and the zero condition as hypotheses; the narrative's Steps 1 and 2 supply them off B and Z_K, Step 3 is the Lean conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "0f82be35fee6",
+          "ts": "f9c7e836916f",
+          "lean": "d37f53d88293",
+          "lean_statement": "1eb66754d264"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "710112fea1e6150d69ff36662c9748d059a8a389",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

@@ -25,7 +25,7 @@
     "filtration",
     "braid"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.ConfinementLevelOfBraids.braid_mem_iff",
+  "leanRef": "qou:QOU.SchurWeyl.ConfinementLevelOfBlocks.confinement_every_item",
   "text": "confinement-level-all-braids.md",
   "provenance": "authored"
 }
