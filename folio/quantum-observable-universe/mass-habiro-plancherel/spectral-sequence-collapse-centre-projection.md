@@ -24,11 +24,10 @@ $y_\lambda$ is zero exactly when $\ell(\lambda) \geq 3$, so only the
 idempotents of two-row partitions contribute.
 
 **Binning by depth.** If each $e_\lambda$ carries a GB-filtration depth
-$\mathrm{depth}(\lambda)$, grouping the terms by that depth is the
-curvature-rank decomposition of the mass. This is the content of the
-[unified curvature-rank mass formula](#conj:unified-curvature-rank-mass-formula),
-a conjecture: that the idempotents carry such a depth is not
-established, and the word-level curvature rank cannot supply it, since
+$\mathrm{depth}(\lambda)$, the terms of this trace can be grouped by it. The
+[curvature-rank mass](#prop:unified-curvature-rank-mass-formula) is a different sum, of the logarithms of
+the terms, and it does not equal the trace or its logarithm for any depth.
+The word-level curvature rank does not supply a depth, since
 [every standard basis word has rank $\infty$](#prop:curvature-rank-no-gb-stratification).
 
 **In practice.** Computing the mass needs no page of the spectral sequence,

@@ -323,6 +323,23 @@
         },
         "reviewed_tree": "740f15194040dd00fb9a1ec25348b659d953d5d8",
         "evidence": "gravity-spectral-prefactor.md:25 caveat paragraph agrees with prop:plancherel-term-7-rescaling items 1-3 and its Remark (alpha forced to 1/W_{>=4} by rescaling; fails at every one-signed argument; n>=5 via (n),(n-1,1) deep); alpha = m_e*8G statement unchanged; .ts caveat authorNote says the same; Lean gravity-spectral-prefactor.lean (UniversalResidue free alpha, tailSpectralRatio, gravity_spectral_prefactor, tailSpectralRatio_eq_of_borromean with explicit h) unchanged and matches the narrative's conditional extraction; links def:deep-block-trace-mass and prop:plancherel-term-7-rescaling resolve; no history wording."
+      },
+      {
+        "field_hash": {
+          "md": "5115b37aec3b",
+          "ts": "d9344447792d",
+          "lean": "8d40ca48f766",
+          "lean_statement": "5392e07a6770"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "eff1cc2282d6925144be030b9d2a9b6e4c26bdca",
+        "evidence": "QOU/MassTheory/TailPrefactor.lean tail_prefactor_ne; plancherel_term_7_rescaling for n >= 5",
+        "notes": "Lean has items 1 (n = 4), 2 and 3 with 1 < 8G and G < 3 as hypotheses; the weight of (4) and n >= 5 come from the cited results. The Lean bound is 24 <= alpha for q >= 1."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -205,6 +205,8 @@ export default chapter({
         "sign-of-q-from-lepton-relation-proof",
         "q-above-one-from-mass-relations",
         "q-above-one-from-mass-relations-proof",
+        "real-q-from-lepton-relation",
+        "real-q-from-lepton-relation-proof",
         "cone-sum-figure-eight-volume",
         "cone-sum-figure-eight-volume-proof",
         "rem-hbar-square-cone-jackson",
