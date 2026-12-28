@@ -19,3 +19,5 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 ## 2026-12-27 23:31Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).
+
+2026-12-28: geom-yekutieli-alignment is retired and e-hartree-categorical-derivation no longer uses the tower; the denominators are already corrected in rem:phi-q-tower-algebraic-stratification. The bridge conjecture is false: closures of at most two letters have simplicial volume 0, while -Li_2^q(-x) > 0. Replacement `prop:short-smoothings-volume-zero` (Lean `tower_terms_not_volumes`) is ready, reviewed, and waits for the owner's card. Patches: project files bloch-group-drafts/tower-terms/. Follow-on, not started: other blocks still write Phi_q(|V|) for tower terms (per-braid-mass-tower, pentagon-uv-commutation-significance, six-term-mass-formula-complete, mass-tower-syt-cells, tower-pair-equality-fixed-level and its proof and comparison, gb-spectral-sequence-table-data, topological-mass-formula-algebraic-proof); check the sign of the z^2 term in knot-mass-formula-unified; the Tower bullet of three-calibration-discipline-remark says all terms are in Q(q), which is false.
