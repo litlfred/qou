@@ -119,15 +119,18 @@ noncomputable def qouModel [Nontrivial R] [IsNoetherianRing R]
       exact coform_nondegenerate
     two_strand_chirality := fun h => braid_ne_inv s h2 (congrArg ModuleCat.Hom.hom h) }
 
-/-- **The comodules of `O_q(SU(2))` form a quantum observable universe.** The fibre of the Hopf–Haar object is
-`O_q(SU(2))`, `q = s²`, the fibre of the fundamental object is `R²`, and the twist on it is `s³`. -/
-theorem comodule_universe [Nontrivial R] [IsNoetherianRing R]
-    (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) :
-    ∃ M : QOUModel.{u + 1, u, u + 1, u, u} R,
-      Nonempty (M.fibre.obj M.transcribedHopfHaar.obj ≃ₗ[R] OqSU2 R (s ^ 2)) ∧
-      Nonempty (M.fibre.obj (M.transcribe.obj M.fundamentalSource) ≃ₗ[R] (Fin 2 → R)) ∧
-      M.twistScalar = (s : R) ^ 3 :=
-  ⟨qouModel hq, ⟨LinearEquiv.refl R _⟩, ⟨LinearEquiv.refl R _⟩, rfl⟩
+/-- **The comodules of `O_q(SU(2))` form a quantum observable universe.** Every normalised invariant functional `h`
+gives a model of a quantum universe, with Hopf–Haar object the braided form of `O_q(SU(2))` and Haar integral `h`.
+Over a nonzero Noetherian ring in which every `qⁿ - 1` is a unit, `q = s²`, the model of the Haar state satisfies the
+axioms of an observable universe, with fundamental object `R²`, volume form `cap` and twist `s³`. -/
+theorem comodule_universe :
+    (∀ (h : SU2 s →ₗ[R] R) (hh : IsHaar s h), (quModel hh).transcribedHopfHaar.obj = aObj s ∧
+      (quModel hh).transcribedHopfHaar.haarIntegral = haarC hh) ∧
+    (∀ [Nontrivial R] [IsNoetherianRing R] (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)),
+      (qouModel hq).toQUModel = quModel (isHaar_haarState hq) ∧ (qouModel hq).fundamentalSource = vObj s ∧
+      (qouModel hq).exteriorSquareProj = capC s ∧ (qouModel hq).twistScalar = (s : R) ^ 3) ∧
+    (∀ i j : Fin 2, (capC s).lin (bv R i ⊗ₜ[R] bv R j) = capM s i j) :=
+  ⟨fun _ _ => ⟨rfl, rfl⟩, fun _ => ⟨rfl, rfl, rfl, rfl⟩, capL_bv s⟩
 
 /-- **An observable universe over `ℚ`**, with `s = 2` and `q = 4`. -/
 noncomputable def qouModelRat : QOUModel.{1, 0, 1, 0, 0} ℚ :=

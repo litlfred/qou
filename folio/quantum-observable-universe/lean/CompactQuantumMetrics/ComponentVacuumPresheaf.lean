@@ -48,19 +48,18 @@ def componentPresheaf (δ : R) : VacuumPresheaf.{u, max u v} (LowerSet P) where
 variable {P R} (δ : R)
 
 theorem componentPresheaf_isJoinSheaf : (componentPresheaf P R δ).toPresheaf.IsJoinSheaf := by
-  classical
   rw [PrefixPresheaf.isJoinSheaf_iff]
   refine ⟨⟨(0 : compRing P R ⊥), fun z => Subtype.ext (funext fun x => (x.2 : False).elim)⟩, ?_⟩
   rintro U V _ rfl f g hfg
   have hfg' : ∀ x (hU : x ∈ U) (hV : x ∈ V), f.1 ⟨x, hU⟩ = g.1 ⟨x, hV⟩ := fun x hU hV =>
     congrFun (congrArg Subtype.val hfg) ⟨x, hU, hV⟩
-  let y : (U ⊔ V : LowerSet P) → R := fun x =>
-    if h : x.1 ∈ U then f.1 ⟨x.1, h⟩ else g.1 ⟨x.1, x.2.resolve_left h⟩
-  have hyU : ∀ x (h : x ∈ U), y ⟨x, Or.inl h⟩ = f.1 ⟨x, h⟩ := fun x h => dif_pos h
-  have hyV : ∀ x (h : x ∈ V), y ⟨x, Or.inr h⟩ = g.1 ⟨x, h⟩ := fun x h => by
-    by_cases hU : x ∈ U
-    · rw [hyU x hU, hfg' x hU h]
-    · exact dif_neg hU
+  have hex : ∀ x : (U ⊔ V : LowerSet P), ∃ r : R, (∀ h : x.1 ∈ U, r = f.1 ⟨x.1, h⟩) ∧ ∀ h : x.1 ∈ V, r = g.1 ⟨x.1, h⟩ := by
+    rintro ⟨x, hx | hx⟩
+    · exact ⟨f.1 ⟨x, hx⟩, fun _ => rfl, fun h => hfg' x hx h⟩
+    · exact ⟨g.1 ⟨x, hx⟩, fun h => (hfg' x h hx).symm, fun _ => rfl⟩
+  choose y hyf hyg using hex
+  have hyU : ∀ x (h : x ∈ U), y ⟨x, Or.inl h⟩ = f.1 ⟨x, h⟩ := fun x h => hyf ⟨x, Or.inl h⟩ h
+  have hyV : ∀ x (h : x ∈ V), y ⟨x, Or.inr h⟩ = g.1 ⟨x, h⟩ := fun x h => hyg ⟨x, Or.inr h⟩ h
   have hy : y ∈ compRing P R (U ⊔ V) := by
     rintro ⟨a, ha⟩ ⟨b, hb⟩ hab
     rcases hb with hb | hb

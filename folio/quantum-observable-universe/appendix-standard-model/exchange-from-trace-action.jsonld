@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-exchange-from-trace-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exchange-from-trace-action",
+  "kind": "proposition",
+  "title": "Exchange in a trace action: one factor for like pairs means equal weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strand-order-coupling-ratio"
+  ],
+  "cites": [
+    "references/chamseddine-connes-1997"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "unification"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ExchangeFromTraceAction.exchange_from_trace_action",
+  "text": "exchange-from-trace-action.md",
+  "provenance": "authored"
+}

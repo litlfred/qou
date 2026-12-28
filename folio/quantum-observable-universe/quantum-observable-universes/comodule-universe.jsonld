@@ -22,8 +22,7 @@
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
-    "papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf",
-    "papers/quantum-observable-universe/blocks/thm-aether-filtration"
+    "papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-comodule-universe"

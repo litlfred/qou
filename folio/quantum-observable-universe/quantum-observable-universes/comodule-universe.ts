@@ -16,7 +16,6 @@ export default theorem({
     "def:quantum-universe",
     "prop:braiding-induced-ordering",
     "prop:component-vacuum-sheaf",
-    "thm:aether-filtration",
   ],
   cites: ["majid1995"],
   proofs: ["prf:comodule-universe"],
