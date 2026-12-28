@@ -27,7 +27,7 @@ theorem exists_finite_deck {E X : Type*} [TopologicalSpace E] [TopologicalSpace 
       ∀ a b, p a = p b → ∃ f ∈ F, f a = b := by
   have cov : IsCoveringMap p := fun x => (hp.isCoveringMap_of_compact x).2
   have fin (x : X) := (hp.isCoveringMap_of_compact x).1
-  have e₀ : E := Classical.arbitrary E
+  obtain ⟨e₀⟩ : Nonempty E := inferInstance
   refine ⟨Set.range_eq_univ.mp (IsClopen.eq_univ
     ⟨(isCompact_range hp.continuous).isClosed, hp.isOpenMap.isOpen_range⟩ ⟨p e₀, e₀, rfl⟩),
     {f | ∀ y, p (f y) = p y}, ?_, fun f hf => hf, fun a b hab => ?_⟩
