@@ -3378,6 +3378,7 @@ import QOU.Confinement.SkewAdjointRankEnd
 import QOU.Confinement.SkewAdjointRankHyperbolic
 import QOU.Confinement.RankGroupLieEnd
 import QOU.Confinement.SkewAdjointRankOdd
+import QOU.Confinement.WordStability
 import QOU.Confinement.ChiralityStrandParity
 import QOU.Confinement.HiggsDoubletStrand
 import QOU.Confinement.IsospinUnderInsertion

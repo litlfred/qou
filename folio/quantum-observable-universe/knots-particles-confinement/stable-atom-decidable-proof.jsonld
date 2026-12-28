@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof that stability is decidable from the normal-form data",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-stable-atom-decidable"
+    "papers/quantum-observable-universe/blocks/prop-stable-atom-decidable",
+    "papers/quantum-observable-universe/blocks/prop-stability-matrix-form"
   ],
   "leanRef": "qou:QOU.BraidKnot.StableAtomDecidable.StabilityDatum.decideStable_iff",
   "text": "stable-atom-decidable-proof.md",

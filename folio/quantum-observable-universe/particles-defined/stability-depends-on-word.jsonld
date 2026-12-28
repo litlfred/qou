@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-stability-depends-on-word",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:stability-depends-on-word",
+  "kind": "proposition",
+  "title": "Stability depends on the word, not only on its closed braid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-stable-atom",
+    "papers/quantum-observable-universe/blocks/prop-categorical-proton-exists"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-stability-depends-on-word"
+  ],
+  "tags": [
+    "stability",
+    "conjugation",
+    "closed-braid",
+    "proton"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.stability_depends_on_word",
+  "text": "stability-depends-on-word.md",
+  "leanSource": "stability-depends-on-word.lean",
+  "provenance": "authored"
+}

@@ -15,6 +15,7 @@
   "title": "Properties of ILP stability",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-stable-atom",
+    "papers/quantum-observable-universe/blocks/prop-stability-depends-on-word",
     "papers/quantum-observable-universe/blocks/def-confinement-level",
     "papers/quantum-observable-universe/blocks/ident-mass-endomorphism-tower"
   ],

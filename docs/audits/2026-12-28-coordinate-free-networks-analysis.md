@@ -142,6 +142,15 @@ weight. For `B` the only one that can be negative is `t^3 - 3t` with `t = -1 - h
 up to about 1.516. The table does not say whether every conjugate of `B` fails somewhere for
 each `q > 1`; that was not examined.
 
+**Decided 2026-12-28 22:26:50Z: stable by the word, same test.** The three definitions now state
+the trace condition without a basis. The matrix form is
+[a proposition](../../folio/quantum-observable-universe/particles-defined/stability-matrix-form.md),
+and the row `q = 13/10` of the table is
+[another](../../folio/quantum-observable-universe/particles-defined/stability-depends-on-word.md).
+Both are proved in Lean, in
+[`WordStability.lean`](../../folio/quantum-observable-universe/lean/QOU/Confinement/WordStability.lean).
+The three verdicts in the audit of section 6 change from "depends" to "sound".
+
 ## Work items
 
 Epic `qou-x2v3`, under the milestone `qou-5vkl` (Stability, platform & swarm):

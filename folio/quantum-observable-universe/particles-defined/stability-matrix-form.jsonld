@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-stability-matrix-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:stability-matrix-form",
+  "kind": "proposition",
+  "title": "A matrix computes stability",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-lp-stable"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-stability-matrix-form"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "stability",
+    "gram-matrix",
+    "hecke-algebra",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.stability_matrix_form",
+  "text": "stability-matrix-form.md",
+  "leanSource": "stability-matrix-form.lean",
+  "provenance": "authored"
+}

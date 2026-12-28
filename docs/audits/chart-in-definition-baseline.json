@@ -208,9 +208,6 @@
  "def:lp-duality-hypothesis-class": {
   "matrix": 1
  },
- "def:lp-stable": {
-  "matrix": 1
- },
  "def:markov-axiom-recursive-ascent": {
   "normal-form": 1
  },
@@ -295,11 +292,6 @@
  "def:special-singular-frame-field": {
   "chart": 2
  },
- "def:stable-atom": {
-  "basis": 1,
-  "matrix": 1,
-  "normal-form": 1
- },
  "def:standard-part-functor": {
   "basis": 1,
   "matrix": 2
@@ -317,11 +309,6 @@
  "def:typed-garside-element": {
   "normal-form": 1,
   "order": 2
- },
- "def:unstable-atom": {
-  "chart": 2,
-  "matrix": 1,
-  "normal-form": 1
  },
  "def:virtual-subword": {
   "normal-form": 2

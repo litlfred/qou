@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-confinement-nucleon-unit",
     "papers/quantum-observable-universe/blocks/def-lp-stable",
-    "papers/quantum-observable-universe/blocks/def-lp-confined"
+    "papers/quantum-observable-universe/blocks/def-lp-confined",
+    "papers/quantum-observable-universe/blocks/prop-stability-matrix-form"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-lp-dual-stability"

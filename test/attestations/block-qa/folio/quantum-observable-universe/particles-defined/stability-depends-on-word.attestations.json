@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/stability-depends-on-word",
+    "path": "folio/quantum-observable-universe/particles-defined/stability-depends-on-word"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5f0967e3bbe0",
+          "ts": "6ca4545e8151",
+          "lean": "ac1728c8c70c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page, proof page and Lean term by term. Value of z, inverse conjugators, equal traces, proton word stable, conjugate not: the five parts of stability_depends_on_word. That conjugate words have the same closed braid is the classical fact, on the page only. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "5f0967e3bbe0",
+          "ts": "6ca4545e8151",
+          "lean": "ac1728c8c70c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page, proof page and Lean term by term. Value of z, inverse conjugators, equal traces, proton word stable, conjugate not: the five parts of stability_depends_on_word. That conjugate words have the same closed braid is the classical fact, on the page only. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
+      }
+    ]
+  }
+}

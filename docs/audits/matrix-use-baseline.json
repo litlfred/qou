@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 20226,
+  "type": 20223,
   "literal": 1360
  },
  "files": {
@@ -3328,12 +3328,6 @@
   },
   "nuclear-interactions/gram-matrix-h3-symbolic.lean": {
    "type": 12
-  },
-  "nuclear-interactions/lp-confined.lean": {
-   "type": 1
-  },
-  "nuclear-interactions/lp-stable.lean": {
-   "type": 2
   },
   "nuclear-interactions/q-beta-cos-resummation.lean": {
    "type": 4

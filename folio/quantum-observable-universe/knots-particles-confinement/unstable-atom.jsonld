@@ -12,14 +12,13 @@
   ],
   "label": "def:unstable-atom",
   "kind": "definition",
-  "title": "Unstable atom (failure of normal-form positivity)",
+  "title": "Unstable atom (a negative trace pairing)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-stable-atom"
   ],
   "tags": [
     "instability",
     "decay",
-    "ilp",
     "atom",
     "phase-boundary"
   ],

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-stability-matrix-form",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:stability-matrix-form",
+  "kind": "proof",
+  "title": "Proof: a matrix computes stability",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-stability-matrix-form",
+    "papers/quantum-observable-universe/blocks/def-lp-stable"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.stability_matrix_form",
+  "text": "stability-matrix-form-proof.md",
+  "provenance": "authored"
+}

@@ -12,15 +12,13 @@
   ],
   "label": "def:stable-atom",
   "kind": "definition",
-  "title": "Stable atom (Frobenius positivity of the normal form)",
+  "title": "Stable atom (positive trace pairings of the word)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-atom-word",
     "papers/quantum-observable-universe/blocks/def-lp-stable"
   ],
   "tags": [
     "stability",
-    "ilp",
-    "lp-dual",
     "atom",
     "frobenius-positivity"
   ],

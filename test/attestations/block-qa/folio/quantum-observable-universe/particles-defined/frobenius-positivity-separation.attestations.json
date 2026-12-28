@@ -39,6 +39,38 @@
         },
         "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
         "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
+      },
+      {
+        "field_hash": {
+          "md": "827cd2ced01e",
+          "ts": "b8474555a18d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Re-read page against frobenius_positivity_separation after pointing two sentences to prop:stability-matrix-form; the statement is unchanged. Cone, entry criterion and symmetric idempotents match items 1 to 3.",
+        "notes": "Author's own reading; no second reader yet."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "827cd2ced01e",
+          "ts": "b8474555a18d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Re-read page against frobenius_positivity_separation after pointing two sentences to prop:stability-matrix-form; the statement is unchanged. Cone, entry criterion and symmetric idempotents match items 1 to 3.",
+        "notes": "Author's own reading; no second reader yet."
       }
     ]
   }

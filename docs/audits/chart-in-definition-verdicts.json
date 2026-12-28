@@ -473,8 +473,8 @@
   "counts": {
    "matrix": 1
   },
-  "reason": "signs of coordinates in the normal-form basis",
-  "verdict": "depends"
+  "reason": "signs of the trace pairings with the permutation braids; no basis. The matrix is a theorem (prop:stability-matrix-form)",
+  "verdict": "sound"
  },
  "def:markov-axiom-recursive-ascent": {
   "counts": {
@@ -670,8 +670,8 @@
    "matrix": 1,
    "normal-form": 1
   },
-  "reason": "signs of coordinates in the normal-form basis",
-  "verdict": "depends"
+  "reason": "signs of the trace pairings with the permutation braids; no basis. The matrix is a theorem (prop:stability-matrix-form)",
+  "verdict": "sound"
  },
  "def:standard-part-functor": {
   "counts": {
@@ -717,8 +717,8 @@
    "matrix": 1,
    "normal-form": 1
   },
-  "reason": "signs of coordinates in the normal-form basis",
-  "verdict": "depends"
+  "reason": "signs of the trace pairings with the permutation braids; no basis. The matrix is a theorem (prop:stability-matrix-form)",
+  "verdict": "sound"
  },
  "def:virtual-subword": {
   "counts": {

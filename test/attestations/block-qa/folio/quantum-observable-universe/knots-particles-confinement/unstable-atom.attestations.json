@@ -589,6 +589,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "13ea7929b4d9",
+          "ts": "9420e3e77a8f",
+          "lean": "c31f6fdd43ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page and Lean term by term. UnstableAtom is the negation; unstableAtom_iff gives the permutation braid with a negative pairing over a linear order. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
       }
     ],
     "proof-statement-integrity": [
@@ -604,6 +620,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "13ea7929b4d9",
+          "ts": "9420e3e77a8f",
+          "lean": "c31f6fdd43ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page and Lean term by term. UnstableAtom is the negation; unstableAtom_iff gives the permutation braid with a negative pairing over a linear order. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
       }
     ],
     "proof-no-self-assuming-projection": [

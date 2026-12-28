@@ -32,6 +32,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a71f10363e44",
+          "ts": "5835034d9160",
+          "lean": "e1e00171d2f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page and Lean term by term. x is stable and no element of the list of proper sub-braid elements is. The list of sub-braids is an argument in Lean. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -53,6 +69,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a71f10363e44",
+          "ts": "5835034d9160",
+          "lean": "e1e00171d2f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "72e2ba59258bf6247d511b5cd219503dbdf43b9f",
+        "evidence": "Read page and Lean term by term. x is stable and no element of the list of proper sub-braid elements is. The list of sub-braids is an argument in Lean. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
       }
     ],
     "proof-no-self-assuming-projection": [

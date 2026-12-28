@@ -11,6 +11,7 @@ export default remark({
   interprets: "def:stable-atom",
   uses: [
     "def:stable-atom",
+    "prop:stability-depends-on-word",
     "def:confinement-level",
     "ident:mass-endomorphism-tower",
   ],
