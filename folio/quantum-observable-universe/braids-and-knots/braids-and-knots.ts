@@ -119,6 +119,8 @@ export default chapter({
             "sign-line-bar-normaliser-proof",
             "borromean-word-minimal",
             "borromean-character-fibre",
+            "borromean-core-least-action",
+            "borromean-core-least-action-proof",
             "virtual-subword",
           ],
         }),

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-borromean-core-least-action",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:borromean-core-least-action",
+  "kind": "theorem",
+  "title": "The Borromean word has least action among pure zero-linking three-braids",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-dequantised-action",
+    "papers/quantum-observable-universe/blocks/thm-photon-vertex-least-action",
+    "papers/quantum-observable-universe/blocks/thm-borromean-word-minimal",
+    "papers/quantum-observable-universe/blocks/thm-borromean-character-fibre"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-borromean-core-least-action"
+  ],
+  "tags": [
+    "borromean",
+    "least-action",
+    "markov-trace",
+    "burau",
+    "braid-word",
+    "lean-proved"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.BorromeanCoreLeastAction.borromean_core_least_action",
+  "text": "borromean-core-least-action.md",
+  "provenance": "authored"
+}

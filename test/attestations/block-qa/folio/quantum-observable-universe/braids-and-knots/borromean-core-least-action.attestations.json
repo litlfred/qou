@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/borromean-core-least-action",
+    "path": "folio/quantum-observable-universe/braids-and-knots/borromean-core-least-action"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6ec170851e22",
+          "ts": "6d7662acd5f8",
+          "lean": "7cc37b52d9b0",
+          "lean_statement": "4035b07e10a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9763e32821dad455226ea77b40bc4816b6733725",
+        "evidence": "Both items of the statement are the two conjuncts of borromean_core_least_action (degree 8 of the trace scaled by (q^2+1)^2 is action 4), and each narrative step has its Lean lemma: first_order, chi_factor, eq_one_of_chi_two, const_zero, top_term, linkingFree_action (item 1); herm_row, herm_bound, chi_i_bound, chi_eq_core, fibre_trace18, chi_i_core, chi_i_r4l4 (item 2)."
+      }
+    ]
+  }
+}

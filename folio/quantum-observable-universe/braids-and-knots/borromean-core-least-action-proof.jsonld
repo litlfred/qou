@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-borromean-core-least-action",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:borromean-core-least-action",
+  "kind": "proof",
+  "title": "Proof that the Borromean word has least action",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-borromean-core-least-action",
+    "papers/quantum-observable-universe/blocks/thm-photon-vertex-least-action",
+    "papers/quantum-observable-universe/blocks/thm-borromean-character-fibre"
+  ],
+  "cites": [
+    "references/squier1984"
+  ],
+  "text": "borromean-core-least-action-proof.md",
+  "provenance": "authored"
+}

@@ -6,6 +6,8 @@ export default remark({
   interprets: "thm:borromean-character-fibre",
   uses: [
     "thm:borromean-word-minimal",
+    "thm:borromean-core-least-action",
+    "thm:photon-vertex-least-action",
     "def:crossing-energy",
     "def:f-bor-borromean-observable",
   ],
