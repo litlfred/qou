@@ -1,27 +1,27 @@
 {
   "engine": "python-stdlib",
-  "computedAt": "2026-12-19T16:21:17.556082+00:00",
+  "computedAt": "2026-12-27T23:48:56.689231+00:00",
   "computation": "codata-truncation-audit",
   "scriptFile": "codata_truncation_audit.py",
   "description": "Hand-typed CODATA/substrate constants that are a short prefix of the canonical value, and so compute a different number. Separates that class from exact duplication, which is qou-46ke's original and much larger scope. Canonical values are read from codata_constants / q_parameter at run time, never typed here.",
   "min_shared_digits": 6,
-  "truncated_total": 15,
-  "truncated_files": 14,
-  "divergent_total": 9,
-  "divergent_files": 8,
+  "truncated_total": 6,
+  "truncated_files": 5,
+  "divergent_total": 8,
+  "divergent_files": 7,
   "rounded_total": 0,
   "rounded_files": 0,
-  "blocking_total": 24,
+  "blocking_total": 14,
   "by_constant": {
     "m_e": 1,
-    "q0": 12,
-    "q0_muon": 8,
-    "m_n": 1,
-    "alpha_em_inv_rb_morel2020": 1,
+    "q0": 3,
+    "q0_muon": 7,
+    "B_2H": 1,
+    "B_4He": 1,
     "m_p": 1
   },
-  "exact_duplicates": 350,
-  "declared_intentional": 17,
+  "exact_duplicates": 244,
+  "declared_intentional": 23,
   "findings": [
     {
       "file": "computations/alpha/alpha_k_jones_markov_h12.py",
@@ -51,48 +51,12 @@
       "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
     },
     {
-      "file": "computations/probes/pairing_strand_scale/combined_probe.py",
-      "line": 8,
+      "file": "computations/probes/complex_q0_alpha_test/probe.py",
+      "line": 71,
       "constant": "q0",
-      "literal": "1.1099785827513808",
+      "literal": "1.1099784885775101918162658580993237620911422619654",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/pairing_strand_scale/count_probe.py",
-      "line": 7,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/pairing_strand_scale/map_probe.py",
-      "line": 6,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/pairing_strand_scale/share_probe.py",
-      "line": 6,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/pairing_strand_scale/sw_probe.py",
-      "line": 6,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
+      "verdict": "DIVERGENT",
       "use_instead": "q_parameter.Q_MP"
     },
     {
@@ -132,80 +96,26 @@
       "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
     },
     {
-      "file": "computations/probes/two_coupling_g_routes/probe.py",
-      "line": 15,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
+      "file": "computations/probes/spin_isospin_pair_ratio/probe.py",
+      "line": 28,
+      "constant": "B_2H",
+      "literal": "2.224566",
+      "canonical": "2.2245662",
       "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
+      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
     },
     {
-      "file": "computations/probes/unit_scale_factors/masspair_probe.py",
-      "line": 11,
-      "constant": "m_n",
-      "literal": "939.56542052",
-      "canonical": "939.56542194",
+      "file": "computations/probes/spin_isospin_pair_ratio/probe.py",
+      "line": 28,
+      "constant": "B_4He",
+      "literal": "28.295674",
+      "canonical": "28.2956624",
       "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.M_N_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/probes/wake_kelvin_q_dispersion/probe.py",
-      "line": 7,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/weak_one_b_heldout/heldout_probe.py",
-      "line": 5,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/weak_one_b_heldout/heldout_probe.py",
-      "line": 11,
-      "constant": "alpha_em_inv_rb_morel2020",
-      "literal": "137.0359992713411341151215889253484585354435573925",
-      "canonical": "137.035999206",
-      "verdict": "DIVERGENT",
-      "use_instead": "the LKB Rb-recoil determination"
-    },
-    {
-      "file": "computations/probes/weak_parameter_gav/weak_parameter_probe.py",
-      "line": 5,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/weak_taun_arms/taun_arms_probe.py",
-      "line": 5,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/qbeta/qbeta_c3_qstar_k31_repin_probe.py",
-      "line": 105,
-      "constant": "q0_muon",
-      "literal": "1.109978593031523288402328",
-      "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
-      "verdict": "DIVERGENT",
-      "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
+      "use_instead": "codata_constants.AME_B_HE4_MEV_VALIDATION"
     },
     {
       "file": "computations/qbeta/qbeta_qstar_closed_form_dilog_probe.py",
-      "line": 97,
+      "line": 99,
       "constant": "q0_muon",
       "literal": "1.10997859303152328840",
       "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
@@ -214,7 +124,7 @@
     },
     {
       "file": "computations/qbeta/qbeta_qstar_closed_form_dilog_probe.py",
-      "line": 107,
+      "line": 109,
       "constant": "q0_muon",
       "literal": "1.109978593031523288402328",
       "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
@@ -232,7 +142,7 @@
     },
     {
       "file": "computations/witness_raw_float64_audit.py",
-      "line": 770,
+      "line": 779,
       "constant": "m_p",
       "literal": "938.272",
       "canonical": "938.27208943",
@@ -241,8 +151,8 @@
     }
   ],
   "scriptHash": "168eff124f97",
-  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
-  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
+  "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+  "commitSha": "e6496f58a40c1e8a86b12bbae210912eb7252643",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
