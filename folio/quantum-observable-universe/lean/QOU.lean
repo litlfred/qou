@@ -3905,7 +3905,7 @@ import QOU.LiftingDescent.TwistedEquivalence
 import QOU.LiftingDescent.UqSl2Bialgebra
 import QOU.LiftingDescent.UqSl2Casimir
 import QOU.LiftingDescent.UqSl2Center
-import QOU.LiftingDescent.UqSl2Statements
+import CompactQuantumMetrics.UqSl2Statements
 import QOU.LiftingDescent.UqSl2InvariantForm
 import QOU.LiftingDescent.YekutieliGerbeTower
 import QOU.LiftingDescent.algebraic_filter_classification
@@ -16075,7 +16075,7 @@ import MathlibExt.EndCocycleTransfer
 import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
-import QOU.LiftingDescent.OqSU2CoendStatements
+import CompactQuantumMetrics.OqSU2CoendStatements
 import QCalculus.HabiroStatements
 import TwistedFrobeniusHopf.PairingStatements
 import QOU.LiftingDescent.GmPrimitiveStatements
