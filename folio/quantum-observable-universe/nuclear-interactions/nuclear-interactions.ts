@@ -618,6 +618,8 @@ export default chapter({
         "four-states-on-every-close-packing-proof",
         "straight-contacts-force-fcc",
         "straight-contacts-force-fcc-proof",
+        "borromean-point-reflection-fcc",
+        "borromean-point-reflection-fcc-proof",
         "simplicial-jm4-topological-regime-boundary",
         "simplicial-jm4-topological-regime-boundary-proof",
         "droplet-isobaric-and-davies-nix-slope-laws",

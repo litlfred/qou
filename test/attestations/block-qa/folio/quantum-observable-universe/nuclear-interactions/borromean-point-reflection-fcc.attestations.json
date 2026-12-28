@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "713223684df5",
+          "ts": "45eeed6c7ac4",
+          "lean": "74f671b5d583",
+          "lean_statement": "172682dbdc9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3dcc25e1d1365b4e380f4b59dc09dcc3d2c0acd2",
+        "evidence": "Item 1: neg_ellipse (each ellipse onto itself), neg_ring at (c,s) and at the direction (-s,c), and the half and third turns pointwise; the unit circle point (c,s) is (cos t, sin t). Item 2: the hypotheses are the spacing, Kept S (A u) u at every u, chains of contacts from the origin and Tet S 0 0 0; turned_away is the computation that the turn A does not matter, then on_fcc. Item 3: fcc_packing.straight. A is any additive bijection in the Lean, more general than a turn. The Borromean identification is stated as a standard fact in the text and not claimed by the Lean. Space is R cubed for an ordered commutative ring R in the Lean, the real case in the text."
+      }
+    ]
+  }
+}
