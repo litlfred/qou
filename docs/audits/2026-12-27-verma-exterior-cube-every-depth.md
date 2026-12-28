@@ -277,13 +277,57 @@ For every depth n, at λ = −1:
 5. Transfer of the full rank to λ = −1: directly for even n, and through Jacobi plus orthogonality
    for odd n.
 
-So Λ³_σ M(−1) = 0 at every depth, i.e. statement (V). Statement (V′) for the other integer weights
+So Λ³_σ M(−1) = 0 at every depth **for generic q**: q transcendental, or outside a countable set. Berenstein–Zwicknagl work over ℂ(q), so at a fixed real q the rank at λ = n is known only for all but finitely many q per depth. Statement (V) at a fixed q, such as q₀, needs BZ's rank statement at that q. Every other step needs only that q is not a root of unity. Statement (V′) for the other integer weights
 λ = −m ≤ −1 needs step 3 at λ = −m and λ = n − 1 + m. It is the same kind of exponent check and has
 not yet been written out.
 
 **Caveats.** The AW proof is a computer-algebra computation and should be checked independently,
 for example by a second implementation or in Lean. The endpoint nonvanishing in step 3 was checked
 by hand on the exponents and numerically for n ≤ 9.
+
+### Independent checks and referee review (2026-12-28)
+
+**Second implementation.** `integral_weights/askey_wilson_independent_check.py` is separate code: explicit
+matrices on the weight spaces of M(λ₁) ⊗ M(λ₂) ⊗ M(λ₃), with no PBW normal ordering. Both relations
+hold exactly in 30 of 30 cases (random rational q, distinct λ_i, depths 0 to 4).
+
+**Fresh referee.** A referee read the whole argument and reran the scripts. They found no fatal gap.
+They confirmed:
+- the AW relations, and that they are non-vacuous;
+- the tridiagonality direction, the factorisation of P, and the endpoint exclusions;
+- the dictionary;
+- the Sears chain, done independently, with prefactors
+  P₁(j) = (b^{λ+1−j}, b^{n−j−λ}; b)_j / (b^{−λ}, b^{n−1−3λ}; b)_j · b^{j(j−1−2λ)} and
+  P₂(i) = (b^{n+i−1−3λ}, b^{i−λ}; b)_{n−i} / (b^{−λ}, b^{λ+1−n}; b)_{n−i} · b^{(n−i)(2λ−n−i+1)},
+  in the (e/a, f/a) form of Gasper–Rahman (2.10.4). Both are nonzero and finite at λ = −1 and at λ = n;
+- every recurrence and weight factor at both endpoints. At λ = n the weights are (b^{−n})_x, (b^{−2n−1})_x,
+  (b^{n+2})_x and 1 − b^{2x−2n−1}, and A_n ≡ 0 identically;
+- the block convention, and the Jacobi step;
+- that BZ at λ = n is legitimate, since depths ≤ n embed in the semisimple V_n^{⊗3}.
+
+Fixes adopted from the review (they supersede the text above where the two differ):
+1. **Which matrix is q-Racah.** The recurrence shows that D = C⁻¹ (L_i = Σ_j D_{ij}R_j) has
+   D_{ij} ≐ R_j(μ(i)). The form of C then follows from the *external* finite orthogonality of q-Racah
+   polynomials (KLS (14.2.2)), C = D⁻¹ = D₁PᵀD₂. Orthogonality is not derived from the form of C,
+   which would be circular. The Sears reflection is a statement about P and holds for D and C alike.
+2. **Generic t, then continuity.** At (λ = −1, j = 0) and (λ = n, j = n) the AW diagonal equation is
+   0 = 0, so ã_j is not determined there. The identification is proved as an identity of rational
+   functions at generic t and extended to the endpoints by continuity of the normalised matrix. That
+   continuity uses C_{0,i}, C_{j,0} ≠ 0, which the Leonard-pair argument supplies at both endpoints.
+3. **Jacobi at λ = −1.** Use C(q^{−1})[O, E] ≐ C(q^n)[E, O] ≠ 0 (reflection plus BZ). Then Jacobi and
+   orthogonality *at λ = −1* give det C(q^{−1})[E, O] ≐ det C(q^{−1})[O, E] / det C(q^{−1}) ≠ 0.
+4. **Generic q** (see above): the result holds for generic q, not yet at a fixed real q.
+5. **From the block to the whole weight space.** M(−1)^{⊗3} is semisimple: the components M(−3−2m) are
+   irreducible with distinct Casimirs. So W_n = ⊕_m F^{n−m}H_m, and induction over the depths m ≤ n
+   turns block rank at every depth into Λ³ = 0 on all of W_n. At λ = n the passage from BZ's vanishing
+   to the highest-weight block uses semisimplicity of the truncation inside V_n^{⊗3}.
+6. **Dual data.** The AW pair is symmetric under A ↔ B, Ω₁ ↔ Ω₃, and Ω₁ = Ω₃ on H_n. So B in the
+   A-basis has the same irreducible q-Racah data, which gives a Leonard pair at both endpoints.
+7. **Sign classes.** BZ define S²_σ as the span of the positive-eigenvalue eigenvectors of σ.
+   Rescaling R by a positive scalar, or using σ⁻¹, does not change the classes (−1)^j.
+
+The "Gaps that remain (a), (b)" paragraph and the λ = −1 status lines earlier in this note record
+the state before this section and are superseded by it.
 
 Tracked in bean `qou-vm1x`.
 
