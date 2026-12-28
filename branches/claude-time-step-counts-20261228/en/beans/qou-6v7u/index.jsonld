@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6v7u",
+  "dcterms:title": "Prove Khesin's helicity results on closed 3-manifolds (helicity03mmj definition 2.1, theorem 2.2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T13:41:11Z",
+  "dcterms:modified": "2026-12-28T14:36:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6v7u--prove-khesins-helicity-results-on-closed-3-manifol.md"
+  },
+  "dcterms:description": "The cited-results audit lists these as proved in Lean only on ℝ³ (KhesinTheorem22 is concluded there). Extend definition 2.1 and theorem 2.2 to closed 3-manifolds, as generally as possible, building on KhesinClosed (qou-uw6v, PR 20814), and leave theorem 2.5 to qou-uw6v.\n\n## 2026-12-28 13:42Z claimed\nClaimed by session_01Qmmkt4y4ks9fy9jda4aR4p, which the coordinator assigned to the partly-proved cited results.\n\n\n\n## 2026-12-28 14:36Z\nThe proof on general 3-manifolds is finished and all checks pass. The owner card for the PR is pending."
+}

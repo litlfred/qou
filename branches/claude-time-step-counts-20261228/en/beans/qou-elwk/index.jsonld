@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwk",
+  "dcterms:title": "One Lean theorem for every item: Hecke identities, level filling, polar cap, Hoefsmit, degree-one braids, genus filtration",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T14:45:00Z",
+  "dcterms:modified": "2026-12-28T14:45:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwk--one-lean-theorem-hecke-any-ring-level-filling-hoefsmit-genus.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21301\n\nPages: q-zero-complex-extension; level-filling-symmetry-energy; polar-cap-hexadecapole-sign; knot-indexed-convolution-grid-hoefsmit; degree-one-braid-trivial-volume; genus-filtration-ideal.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged."
+}
