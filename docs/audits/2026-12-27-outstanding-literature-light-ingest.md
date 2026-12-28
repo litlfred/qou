@@ -33,7 +33,7 @@ Two labels in the owner's 2026-12-06 source map do not match the arXiv records: 
 
 ## Open licence: full text ingested
 
-`morrison2007-thesis`, arXiv 0704.1503v2 (30 Nov 2026), CC BY 4.0. Text at `library/arxiv-0704.1503v2/`, split by chapter from `pdftotext` output. Formulas are flattened and there is no `candidates.json`; re-run the platform `pdf-structure.py` to replace it. The 2026-12-06 audit's request to re-attach this file is settled.
+`morrison2007-thesis`, arXiv 0704.1503v2 (30 Nov 2026), CC BY 4.0. Text at `library/arxiv-0704.1503v2/`, now a full ingest by the platform pipeline (43 sections from the PDF's own outline, blocks, manifest), which the site build requires. Eight section files of the first split by chapter (`pdftotext`) remain beside it. The 2026-12-06 audit's request to re-attach this file is settled.
 
 ## Needs a PDF from the owner (paywalled, print, or host blocked here)
 
