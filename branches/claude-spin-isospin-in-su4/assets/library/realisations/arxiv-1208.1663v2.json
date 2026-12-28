@@ -1,0 +1,169 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1208.1663v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1208.1663v2#definition:3.1",
+   "kind": "definition",
+   "number": "3.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TetrahedronIndex.mem_indices_iff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex/Definition.lean",
+      "line": 26
+     },
+     "package": "qou",
+     "module": "MathlibExt.TetrahedronIndex.Definition",
+     "href": "en/lean/qou/#/m/MathlibExt.TetrahedronIndex.Definition/TetrahedronIndex.mem_indices_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**Garoufalidis, the definition of a tetrahedron index**, over a commutative ring `R`; the source\nhas `R = ℤ`. With `t = q^{1/2}`, a function `f : ℤ² → R((t))` lies in `V = indices R` if and only if\n\n* `q^{e/2} f(m+1, e) + q^{-m/2} f(m, e+1) - f(m, e) = 0`,\n* `q^{e/2} f(m-1, e) + q^{-m/2} f(m, e-1) - f(m, e) = 0`, and\n* `f(m, e) ∈ q^{em/2} R((q))`\n\nfor all `m` and `e`. It lies in `V₊ = positiveIndices R` if and only if, in addition, all `f(m, e)`\nare `q`-positive: they have no negative powers of `q`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "tetrahedron index",
+   "section": "Axioms for the tetrahedron index",
+   "sectionFile": "sections/sec-005-3-axioms-for-the-tetrahedron-index.md",
+   "excerpt": {
+    "text": "A tetrahedron index is a function f from Z^2 to Z((q^(1/2))) that satisfies the two linear q-difference equations and the parity condition f(m,e) in q^(em/2) Z((q)). V is the set of all of them, V+ the set of the q-positive ones.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1208.1663v2/definition-3-1.png",
+    "page": 8,
+    "width": 1033,
+    "height": 354,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  },
+  {
+   "claim": "arxiv-1208.1663v2#theorem:3.2",
+   "kind": "theorem",
+   "number": "3.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.QBeta.TetIndexModule.tetrahedron_index_module",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TetrahedronIndexModule.lean",
+      "line": 37
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.TetrahedronIndexModule",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.TetrahedronIndexModule/QOU.QBeta.TetIndexModule.tetrahedron_index_module",
+     "description": {
+      "layer": "L2",
+      "text": "**Garoufalidis's theorem on tetrahedron indices**, over any commutative ring `R`. Let `V` be the\n`R((q))`-module of tetrahedron indices and `V₊` the `R[[q]]`-module of the `q`-positive ones.\n\n* (a) `V` is free of rank `2`: `f ↦ (f(0,0), f(0,1))` is an isomorphism with `R((q))²`. Every\n  `f ∈ V` is `q`-holonomic.\n* (b) `V₊` is free of rank `1`: `f ↦ f(0,0)` is an isomorphism with `R[[q]]`. Every `f ∈ V₊` is\n  `q`-holonomic, since `V₊ ⊆ V`.\n* (c) `f(m,e) = (-q^{1/2})^{-e} f(e,-e-m) = (-q^{1/2})^m f(-e-m,m)` for `f ∈ V`.\n* (d) The two three-term recursions hold for `f ∈ V`.\n\nThe paper has `R = ℤ`."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1208.1663v2#lemma:5.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.2",
+    "pages": "14-16",
+    "block": "lem-sec-014-01"
+   },
+   {
+    "claim": "arxiv-1208.1663v2#lemma:A",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "23-26",
+    "block": "lem-sec-022-01"
+   },
+   {
+    "claim": "arxiv-1208.1663v2#lemma:A",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "27-28",
+    "block": "lem-sec-024-01"
+   },
+   {
+    "claim": "arxiv-1208.1663v2#definition:3.1",
+    "kind": "definition",
+    "status": "proved",
+    "number": "3.1",
+    "lean": [
+     {
+      "name": "TetrahedronIndex.mem_indices_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.TetrahedronIndex.Definition/TetrahedronIndex.mem_indices_iff"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "paper-cited": 3
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 16,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e/folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e/folio/quantum-observable-universe/lean/ToricConicOpt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/q-geometry",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e/folio/quantum-observable-universe/q-geometry"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The 3D index of an ideal triangulation and angle structures",
+  "reference": "garoufalidis2012",
+  "authors": [
+   "Stavros Garoufalidis"
+  ],
+  "issued": "2012",
+  "url": "https://arxiv.org/abs/1208.1663"
+ }
+}
