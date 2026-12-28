@@ -16869,6 +16869,7 @@ import HeckeTemperleyLieb.PureBraidThree
 import HeckeTemperleyLieb.SignLineBar
 import HeckeTemperleyLieb.TLRectFibreFusionEveryItem
 import HeckeTemperleyLieb.VertexOperatorPathAction
+import HeckeTemperleyLieb.WeightReversal
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.BringCover
 import BraidKnotOctonion.BringEulerEveryItem
