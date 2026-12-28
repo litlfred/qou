@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "01dd3673877b44bfcb1d923d829adb81c2c18e31a47be4f1b7475f5466e680dd",
-    "entries": 19805,
-    "bytes": 91277999
+    "sha256": "1a814692bc720013134ab47740dbdd9a2ed6c33323076c10a23f1869c151249f",
+    "entries": 14181,
+    "bytes": 79036129
   },
   "scopes": [
     {
@@ -18,39 +18,32 @@
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 16023,
-      "bytes": 68923307
-    },
-    {
-      "id": "cat-harness-tools",
-      "kind": "instance",
-      "path": "assets/js/search/cat-harness-tools.json",
-      "entries": 15,
-      "bytes": 6726
+      "entries": 10851,
+      "bytes": 58271968
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-en-fothleitner2003-quaternionic-flags.json",
       "entries": 17,
-      "bytes": 118120
+      "bytes": 118121
     },
     {
       "id": "doc-en-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-en-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 309553
+      "bytes": 309554
     },
     {
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 515,
-      "bytes": 16321340,
+      "bytes": 16321341,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 44931473
+        "bytes": 44931474
       }
     },
     {
@@ -58,39 +51,39 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 27,
-      "bytes": 394371
+      "bytes": 394372
     },
     {
       "id": "doc-en-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-en-unital-groebner-bases.json",
       "entries": 4,
-      "bytes": 59968
+      "bytes": 59969
     },
     {
       "id": "doc-en-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-en-visualizer.json",
       "entries": 7,
-      "bytes": 7401
+      "bytes": 7402
     },
     {
       "id": "folio-assistant-core",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
-      "entries": 3142,
-      "bytes": 5256016,
+      "entries": 2710,
+      "bytes": 3634196,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 15914560
+        "bytes": 11038479
       }
     },
     {
       "id": "folio-assistant-sci",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-sci.json",
-      "entries": 7,
-      "bytes": 2623
+      "entries": 2,
+      "bytes": 477
     }
   ],
   "layers": [
@@ -110,5 +103,6 @@
     "ru",
     "zh"
   ],
-  "sourcePrefixed": true
+  "sourcePrefixed": true,
+  "base": "https://raw.githubusercontent.com/litlfred/qou/1ed025c2837f2dd95e75826a8b0ca3fcd53f9c5b/search-index/"
 }

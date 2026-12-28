@@ -44,34 +44,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/LiWangRegulatorPeriods/Defs.lean",
-      "line": 169
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.Defs",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.Defs/QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33",
-     "description": {
-      "layer": "L2",
-      "text": "**Li–Wang, Theorem 3.3**: the symbol `{l, m}` has finite order `N > 0` (Prop. 3.2), and clauses\n(i) and (ii) hold. Proved for every instance in `liWangThm33`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:quantum-bloch-group-framework-connection",
-       "title": "Quantum Bloch group: framework connection and the pre-archimedean refinement",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-bloch-group-framework-connection.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:quantum-bloch-group-framework-connection"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.MassTheory.LiWangRegulatorPeriods.liWangThm33",
      "keyword": "theorem",
      "status": "proved",
@@ -96,6 +68,34 @@
        "href": "en/quantum-observable-universe/#rem:quantum-bloch-group-framework-connection"
       }
      ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/LiWangRegulatorPeriods/Defs.lean",
+      "line": 169
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.Defs",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.Defs/QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33",
+     "description": {
+      "layer": "L2",
+      "text": "**Li–Wang, Theorem 3.3**: the symbol `{l, m}` has finite order `N > 0` (Prop. 3.2), and clauses\n(i) and (ii) hold. Proved for every instance in `liWangThm33`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:quantum-bloch-group-framework-connection",
+       "title": "Quantum Bloch group: framework connection and the pre-archimedean refinement",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-bloch-group-framework-connection.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:quantum-bloch-group-framework-connection"
+      }
+     ]
     }
    ],
    "pages": "5-7",
@@ -106,6 +106,19 @@
     "text": "(i) The closed real 1-form η(l, m) = log |l| d arg m −log |m| d arg l is exact on Yh; (ii) For any loop γ with initial point t0 = χ0 in Yh 4π2 Z γ (log |m|d log |l| + arg ld arg m) = k N , where k is some integer and N is the order of the symbol {l, m} in K2(C(Y )).",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-0604057v2/theorem-3-3.png",
+    "page": 5,
+    "width": 1033,
+    "height": 558,
+    "truncated": false,
+    "context": [
+     5,
+     4
+    ],
+    "marked": true
    }
   }
  ],
@@ -143,14 +156,14 @@
     "block": "thm-sec-009-02",
     "lean": [
      {
-      "name": "QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.Defs/QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33"
-     },
-     {
       "name": "QOU.MassTheory.LiWangRegulatorPeriods.liWangThm33",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.LiWangThm33/QOU.MassTheory.LiWangRegulatorPeriods.liWangThm33"
+     },
+     {
+      "name": "QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.Defs/QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33"
      }
     ]
    },
@@ -176,12 +189,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

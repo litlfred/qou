@@ -107,6 +107,19 @@
     "text": "For all positive integers m, one has (L2m −t−4pqm2M−2pqm)JT ∈R[M±1].",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1404.0331v1/lemma-3-1.png",
+    "page": 6,
+    "width": 988,
+    "height": 445,
+    "truncated": false,
+    "context": [
+     4,
+     5
+    ],
+    "marked": true
    }
   },
   {
@@ -143,6 +156,19 @@
     "text": "When q = 2, for all positive integers m, one has (Lm −(−1)mt−2pm2M−2pm)JT ∈R[M±1].",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1404.0331v1/lemma-4-1.png",
+    "page": 7,
+    "width": 988,
+    "height": 476,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   },
   {
@@ -215,6 +241,19 @@
     "text": "When q = 2 and s is odd, one has (LM2ps2 + L−1M−2ps2 + t2r−2ps(s+2) + t−2r+2ps(3s+2))G1 ∈ R[M±1], (LM2ps2 + L−1M−2ps2 + t−2r−2ps(s−2) + t2r+2ps(3s−2))G2 ∈ R[M±1].",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1404.0331v1/proposition-4-2.png",
+    "page": 7,
+    "width": 988,
+    "height": 491,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   },
   {
@@ -251,6 +290,19 @@
     "text": "When s is even, one has (LMpqs2 + L−1M−pqs2 −t2r−pqs(s+2) −t−2r+pqs(3s+2))G1 ∈ R[M±1], (LMpqs2 + L−1M−pqs2 −t−2r−pqs(s−2) −t2r+pqs(3s−2))G2 ∈ R[M±1]. ANH T. TRAN",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1404.0331v1/proposition-5-1.png",
+    "page": 7,
+    "width": 898,
+    "height": 386,
+    "truncated": false,
+    "context": [
+     5,
+     2
+    ],
+    "marked": true
    }
   },
   {
@@ -421,17 +473,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }

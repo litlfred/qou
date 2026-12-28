@@ -37,6 +37,19 @@
     "text": "The coordinator polynomial for the growth series of the lattice An generated",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-0809.5123v1/theorem-13.png",
+    "page": 2,
+    "width": 977,
+    "height": 251,
+    "truncated": false,
+    "context": [
+     2,
+     5
+    ],
+    "marked": true
    }
   }
  ],
@@ -223,7 +236,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }

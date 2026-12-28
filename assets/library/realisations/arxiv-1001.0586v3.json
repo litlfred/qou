@@ -35,6 +35,19 @@
     "text": "There exists a double dimer packing of tetrahedra with packing density 4000",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1001.0586v3/theorem-1.png",
+    "page": 7,
+    "width": 1029,
+    "height": 356,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   }
  ],

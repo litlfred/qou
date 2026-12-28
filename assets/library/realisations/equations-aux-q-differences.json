@@ -55,34 +55,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.TwoLevel.operator_factor",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/EulerSeriesSquare.lean",
-      "line": 59
-     },
-     "package": "qou",
-     "module": "MathlibExt.EulerSeriesSquare",
-     "href": "en/lean/qou/#/m/MathlibExt.EulerSeriesSquare/MathlibExt.TwoLevel.operator_factor",
-     "description": {
-      "layer": "L2",
-      "text": "**Theorem 4.13, first statement**: `Δ = (x σ_q - 1)(x² σ_q - 1)`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:square-series-multisummability-prior-art",
-       "title": "Prior art: the square of a single-slope $q$-series needs two levels of summation",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/square-series-multisummability-prior-art.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:square-series-multisummability-prior-art"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.TwoLevel.square_summable_spiral",
      "keyword": "theorem",
      "status": "proved",
@@ -135,6 +107,34 @@
        "href": "en/quantum-observable-universe/#rem:square-series-multisummability-prior-art"
       }
      ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.TwoLevel.operator_factor",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/EulerSeriesSquare.lean",
+      "line": 59
+     },
+     "package": "qou",
+     "module": "MathlibExt.EulerSeriesSquare",
+     "href": "en/lean/qou/#/m/MathlibExt.EulerSeriesSquare/MathlibExt.TwoLevel.operator_factor",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 4.13, first statement**: `Δ = (x σ_q - 1)(x² σ_q - 1)`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:square-series-multisummability-prior-art",
+       "title": "Prior art: the square of a single-slope $q$-series needs two levels of summation",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/square-series-multisummability-prior-art.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:square-series-multisummability-prior-art"
+      }
+     ]
     }
    ],
    "name": "Summability of the square at the levels 1 and 1/2",
@@ -163,11 +163,6 @@
     "number": "4.13",
     "lean": [
      {
-      "name": "MathlibExt.TwoLevel.operator_factor",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.EulerSeriesSquare/MathlibExt.TwoLevel.operator_factor"
-     },
-     {
       "name": "MathlibExt.TwoLevel.square_summable_spiral",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.TwoLevelSummation.Summable/MathlibExt.TwoLevel.square_summable_spiral"
@@ -176,6 +171,11 @@
       "name": "MathlibExt.TwoLevel.square_summable_ray",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.TwoLevelSummation.Summable.SquareSummableRay/MathlibExt.TwoLevel.square_summable_ray"
+     },
+     {
+      "name": "MathlibExt.TwoLevel.operator_factor",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.EulerSeriesSquare/MathlibExt.TwoLevel.operator_factor"
      }
     ]
    }
@@ -193,7 +193,7 @@
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }

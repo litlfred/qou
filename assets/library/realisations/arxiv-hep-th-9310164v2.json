@@ -37,6 +37,19 @@
     "text": "This is an example of a ﬁnite dimensional Hopf algebra over C which satisﬁes all the conditions for a spherical Hopf algebra except that the left and right traces are distinct. This example is the quantised enveloping algebra of the Borel subalgebra of SL2(C).",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-hep-th-9310164v2/example-3-5.png",
+    "page": 12,
+    "width": 955,
+    "height": 277,
+    "truncated": false,
+    "context": [
+     5,
+     0
+    ],
+    "marked": true
    }
   },
   {
@@ -92,6 +105,19 @@
     "text": "If A is a spherical Hopf algebra over F then the category of left A-modules is a spherical category.",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-hep-th-9310164v2/proposition-3-6.png",
+    "page": 13,
+    "width": 955,
+    "height": 400,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   }
  ],
@@ -227,17 +253,17 @@
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/notation"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/notation"
     }
    ]
   }

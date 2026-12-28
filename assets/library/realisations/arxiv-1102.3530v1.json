@@ -97,6 +97,19 @@
     "text": "For real u with 0 < u < log((3 + sqrt 5)/2) and xi = u + 2 pi i, the colored Jones polynomial J_N(E; exp(xi/N)) of the figure-eight knot is asymptotically equivalent to sqrt(-pi)/(2 sinh(u/2)) T(u)^(1/2) (N/xi)^(1/2) exp(N S(u)/xi) as N tends to infinity, with S given by dilogarithms and T by the Reidemeister torsion.",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1102.3530v1/theorem-1-4.png",
+    "page": 3,
+    "width": 805,
+    "height": 314,
+    "truncated": false,
+    "context": [
+     4,
+     5
+    ],
+    "marked": true
    }
   }
  ],
@@ -144,22 +157,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

@@ -69,19 +69,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QuantumWeight.PBWCrystal.A2.isCrystalPair",
+     "name": "QuantumWeight.PBWCrystal.A1A1.isCrystalPair",
      "keyword": "theorem",
      "status": "partial",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeA2.lean",
-      "line": 707
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeA1A1.lean",
+      "line": 236
      },
      "package": "qou",
-     "module": "MathlibExt.PBWCrystal.TypeA2",
-     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA2/QuantumWeight.PBWCrystal.A2.isCrystalPair",
+     "module": "MathlibExt.PBWCrystal.TypeA1A1",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA1A1/QuantumWeight.PBWCrystal.A1A1.isCrystalPair",
      "description": {
       "layer": "L2",
-      "text": "**Salisbury–Schultze–Tingley, Lemma 2.16(2)** (Lusztig), for `sl₃`. Let `K` be a commutative ring, `q` a unit of\n`K`, and `S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators on\n`U_q^-(sl₃)`. Then the PBW basis of each of the two reduced words spans `L(∞)` over `S`; its classes\nmodulo `q L(∞)` are the elements of `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)`\nare related by `M`.\n\nProved in part. Missing: the last sentence, on a braid move inside a longer reduced word."
+      "text": "**Salisbury–Schultze–Tingley, Lemma 2.16(1)**, for `sl₂ × sl₂`. Let `K` be a commutative ring, `q` a unit of `K`, and\n`S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators on `U_q^-(sl₂ × sl₂)`. Then the PBW\nbasis of each of the two reduced words spans `L(∞)` over `S`; its classes modulo `q L(∞)` are the elements\nof `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)` agree at each root.\n\nProved in part. Missing: the last sentence, on a braid move inside a longer reduced word."
      },
      "usedBy": []
     },
@@ -164,25 +164,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QuantumWeight.PBWCrystal.A1A1.isCrystalPair",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeA1A1.lean",
-      "line": 236
-     },
-     "package": "qou",
-     "module": "MathlibExt.PBWCrystal.TypeA1A1",
-     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA1A1/QuantumWeight.PBWCrystal.A1A1.isCrystalPair",
-     "description": {
-      "layer": "L2",
-      "text": "**Salisbury–Schultze–Tingley, Lemma 2.16(1)**, for `sl₂ × sl₂`. Let `K` be a commutative ring, `q` a unit of `K`, and\n`S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators on `U_q^-(sl₂ × sl₂)`. Then the PBW\nbasis of each of the two reduced words spans `L(∞)` over `S`; its classes modulo `q L(∞)` are the elements\nof `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)` agree at each root.\n\nProved in part. Missing: the last sentence, on a braid move inside a longer reduced word."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_two",
      "keyword": "theorem",
      "status": "partial",
@@ -215,6 +196,25 @@
      "description": {
       "layer": "L2",
       "text": "**Lemma 2.16, 3-term move**, for a reduced word of the longest element in types `A` to `F`, with the formulas of the paper: the labels\n`(c₁, c₁₂, c₂)` of three letters `i, j, i` with a simple bond become `(c₂', c₁₂', c₁')` on `j, i, j`, and no other label changes.\n\nProved in part. Missing: the type `G`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.A2.isCrystalPair",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeA2.lean",
+      "line": 707
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.TypeA2",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA2/QuantumWeight.PBWCrystal.A2.isCrystalPair",
+     "description": {
+      "layer": "L2",
+      "text": "**Salisbury–Schultze–Tingley, Lemma 2.16(2)** (Lusztig), for `sl₃`. Let `K` be a commutative ring, `q` a unit of\n`K`, and `S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators on\n`U_q^-(sl₃)`. Then the PBW basis of each of the two reduced words spans `L(∞)` over `S`; its classes\nmodulo `q L(∞)` are the elements of `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)`\nare related by `M`.\n\nProved in part. Missing: the last sentence, on a braid move inside a longer reduced word."
      },
      "usedBy": []
     }
@@ -274,25 +274,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QuantumWeight.PBWCrystal.B2.isCrystalPair",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeB2.lean",
-      "line": 671
-     },
-     "package": "qou",
-     "module": "MathlibExt.PBWCrystal.TypeB2",
-     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeB2/QuantumWeight.PBWCrystal.B2.isCrystalPair",
-     "description": {
-      "layer": "L2",
-      "text": "**Salisbury–Schultze–Tingley, Lemma 2.17** (Berenstein–Zelevinsky, Theorem 3.1). Let `K` be a commutative ring,\n`q` a unit of `K`, and `S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators\non `U_q^-(B₂)`. Then the PBW basis of each of the two reduced words spans `L(∞)` over `S`; its classes\nmodulo `q L(∞)` are the elements of `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)`\nare related by `M`.\n\nProved in part. Missing: the last sentence, on a braid move inside a longer reduced word."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QuantumWeight.PBWCrystal.Lusztig.move_four",
      "keyword": "theorem",
      "status": "proved",
@@ -325,6 +306,25 @@
      "description": {
       "layer": "L2",
       "text": "**Lemma 2.17**, `𝔤 = B₂` with `α₁` the long root, with the formulas of the paper.\nsentence, on a braid move inside a longer reduced word, is in `LusztigAction`)"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.B2.isCrystalPair",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeB2.lean",
+      "line": 671
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.TypeB2",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeB2/QuantumWeight.PBWCrystal.B2.isCrystalPair",
+     "description": {
+      "layer": "L2",
+      "text": "**Salisbury–Schultze–Tingley, Lemma 2.17** (Berenstein–Zelevinsky, Theorem 3.1). Let `K` be a commutative ring,\n`q` a unit of `K`, and `S` a subring with `q ∈ S` and `1 + qS ⊆ Sˣ`. Let `f̃₁`, `f̃₂` be Kashiwara's operators\non `U_q^-(B₂)`. Then the PBW basis of each of the two reduced words spans `L(∞)` over `S`; its classes\nmodulo `q L(∞)` are the elements of `B(∞)`, each once; and the two Lusztig data of one element of `B(∞)`\nare related by `M`.\n\nProved in part. Missing: the last sentence, on a braid move inside a longer reduced word."
      },
      "usedBy": []
     },
@@ -491,25 +491,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QuantumWeight.PBWCrystal.G2.saito",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeG2Star.lean",
-      "line": 399
-     },
-     "package": "qou",
-     "module": "MathlibExt.PBWCrystal.TypeG2Star",
-     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeG2Star/QuantumWeight.PBWCrystal.G2.saito",
-     "description": {
-      "layer": "L2",
-      "text": "**Saito's theorem in type `G₂`, for both words.** Both PBW bases span `L(∞)`, their classes modulo `q` are the elements of `B(∞)`, each once,\nand an involution `M` relates the two labels of an element of `B(∞)`.\n\nProved in part. Missing: the types other than `G₂`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QuantumWeight.PBWCrystal.theorem_2_12",
      "keyword": "theorem",
      "status": "proved",
@@ -523,6 +504,25 @@
      "description": {
       "layer": "L2",
       "text": "**Saito's theorem, all simple types.** Let `K` be a commutative ring, `q` a unit of `K`, and `S`\na subring with `q ∈ S` and `1 + qS ⊆ Sˣ`; for example `K = ℚ(q)` and `S` the ring of rational\nfunctions without a pole at `0`.\n\n1. Types `A` to `F`, and their sums: for every reduced word of the longest element the PBW\n   monomials are a basis of `U_q^-`, their `S`-span is `L(∞)`, and their classes modulo `q L(∞)` are\n   the elements of `B(∞)`, each once.\n2. Type `G₂`: for both reduced words of the longest element the `S`-span of the PBW monomials is\n   `L(∞)`, and their classes are the elements of `B(∞)`, each once."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.G2.saito",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeG2Star.lean",
+      "line": 399
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.TypeG2Star",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeG2Star/QuantumWeight.PBWCrystal.G2.saito",
+     "description": {
+      "layer": "L2",
+      "text": "**Saito's theorem in type `G₂`, for both words.** Both PBW bases span `L(∞)`, their classes modulo `q` are the elements of `B(∞)`, each once,\nand an involution `M` relates the two labels of an element of `B(∞)`.\n\nProved in part. Missing: the types other than `G₂`."
      },
      "usedBy": []
     },
@@ -622,6 +622,19 @@
     "text": "Fix i ∈ I and assume i ∈ R(w0) simply braided for i. Then, for any",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1606.01978v2/theorem-4-5.png",
+    "page": 11,
+    "width": 920,
+    "height": 291,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   }
  ],
@@ -677,14 +690,14 @@
     "pages": "5-9",
     "lean": [
      {
-      "name": "QuantumWeight.PBWCrystal.G2.saito",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeG2Star/QuantumWeight.PBWCrystal.G2.saito"
-     },
-     {
       "name": "QuantumWeight.PBWCrystal.theorem_2_12",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.SaitoSimple/QuantumWeight.PBWCrystal.theorem_2_12"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.G2.saito",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeG2Star/QuantumWeight.PBWCrystal.G2.saito"
      },
      {
       "name": "QuantumWeight.PBWCrystal.Lusztig.saito",
@@ -718,11 +731,6 @@
       "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2_weight"
      },
      {
-      "name": "QuantumWeight.PBWCrystal.B2.isCrystalPair",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeB2/QuantumWeight.PBWCrystal.B2.isCrystalPair"
-     },
-     {
       "name": "QuantumWeight.PBWCrystal.Lusztig.move_four",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.LusztigAction/QuantumWeight.PBWCrystal.Lusztig.move_four"
@@ -731,6 +739,11 @@
       "name": "QuantumWeight.PBWCrystal.lemma_2_17",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_17"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.B2.isCrystalPair",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeB2/QuantumWeight.PBWCrystal.B2.isCrystalPair"
      },
      {
       "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_17_four",
@@ -849,9 +862,9 @@
       "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_weight"
      },
      {
-      "name": "QuantumWeight.PBWCrystal.A2.isCrystalPair",
+      "name": "QuantumWeight.PBWCrystal.A1A1.isCrystalPair",
       "status": "partial",
-      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA2/QuantumWeight.PBWCrystal.A2.isCrystalPair"
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA1A1/QuantumWeight.PBWCrystal.A1A1.isCrystalPair"
      },
      {
       "name": "QuantumWeight.PBWCrystal.Lusztig.move_two",
@@ -874,11 +887,6 @@
       "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.RankTwo/QuantumWeight.PBWCrystal.lemma_2_16_2"
      },
      {
-      "name": "QuantumWeight.PBWCrystal.A1A1.isCrystalPair",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA1A1/QuantumWeight.PBWCrystal.A1A1.isCrystalPair"
-     },
-     {
       "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_two",
       "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_two"
@@ -887,6 +895,11 @@
       "name": "QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_three",
       "status": "partial",
       "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.Saito/QuantumWeight.PBWCrystal.Lusztig.lemma_2_16_three"
+     },
+     {
+      "name": "QuantumWeight.PBWCrystal.A2.isCrystalPair",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeA2/QuantumWeight.PBWCrystal.A2.isCrystalPair"
      }
     ]
    },
@@ -928,12 +941,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/RootSystem",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/MathlibExt/RootSystem"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/MathlibExt/RootSystem"
     }
    ]
   }

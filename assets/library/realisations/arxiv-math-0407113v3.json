@@ -46,6 +46,19 @@
     "text": "A higher derivation of order m (a natural number or infinity) from B to R over A is a sequence D_0, D_1, ..., D_m of additive maps from B to R. D_0 is a homomorphism of A-algebras, the other maps vanish on the image of A, and D_k(xy) is the sum of D_i(x) D_j(y) over i + j = k.",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-0407113v3/definition-1-1.png",
+    "page": 2,
+    "width": 916,
+    "height": 424,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   },
   {
@@ -81,6 +94,19 @@
     "text": "If φ: R →R′ is a homomorphisms of A-algebras and (D0, . . . , Dm) is a",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-0407113v3/remark-1-2.png",
+    "page": 3,
+    "width": 916,
+    "height": 268,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   }
  ],
@@ -294,12 +320,12 @@
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }

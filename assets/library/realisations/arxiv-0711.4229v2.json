@@ -71,6 +71,19 @@
     "text": "(1) If J is an object of C such that the braiding cJ,J commutes with any element of End(J ⊗J), then J is ambidextrous. (2) If J is a simple object of C such that dimC(J)̸ = 0, then J is ambidextrous.",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-0711.4229v2/lemma-1.png",
+    "page": 3,
+    "width": 917,
+    "height": 280,
+    "truncated": false,
+    "context": [
+     3,
+     5
+    ],
+    "marked": true
    }
   },
   {
@@ -106,6 +119,19 @@
     "text": "Let J ∈Ob(C) be a simple ambidextrous object such that J ∈A(J). Suppose that d : A(J) →F is a function such that the construction of Theorem 3 with dJ replaced by d yields a well deﬁned invariant for all L ∈LA(J). Then d = dJ for an appropriate choice of d0.",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-0711.4229v2/lemma-11.png",
+    "page": 8,
+    "width": 917,
+    "height": 399,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   },
   {
@@ -176,6 +202,19 @@
     "text": "For all simple objects U, V , W of C such that W is ambidextrous and for any C-colored ribbon graph T with 2 inputs and 2 outputs colored by U, V , S′(U, W)S′(W, V ) * U T V + = S′(V, W)S′(W, U) * U T V + .",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-0711.4229v2/lemma-2.png",
+    "page": 3,
+    "width": 917,
+    "height": 449,
+    "truncated": false,
+    "context": [
+     5,
+     3
+    ],
+    "marked": true
    }
   },
   {
@@ -211,6 +250,19 @@
     "text": "Let L ∈LA(J) and V be the color of an edge of L belonging to A(J). Cutting this edge, we obtain a colored (1,1)-ribbon graph TV whose closure is L. Then F ′(L) = dJ(V ) < TV >∈F is independent of the choice of the edge to be cut and yields a well deﬁned invariant of L.",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-0711.4229v2/theorem-3.png",
+    "page": 4,
+    "width": 917,
+    "height": 524,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   }
  ],
@@ -496,7 +548,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     }
    ]
   }

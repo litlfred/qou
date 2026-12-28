@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.CitedLattice.a3_coordinator",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
-      "line": 82
-     },
-     "package": "qou",
-     "module": "MathlibExt.CitedLatticeCounts",
-     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.a3_coordinator",
-     "description": {
-      "layer": "L2",
-      "text": "**Conway–Sloane (3.7)/(3.8) for `A₃`:** `S(n) = Σₖ C(3,k)² C(n−k+2, 2) = 10n² + 2` for `n ≥ 1`.\n\nProved in part. Missing: dimensions other than 3."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.RootLatticeA.coordinator",
      "keyword": "theorem",
      "status": "proved",
@@ -63,6 +44,25 @@
      "description": {
       "layer": "L2",
       "text": "**The coordination sequence of `A_n`** for `n = d + 1`:\n`S(m) = ∑_{k ≤ m} C(n, k)² C(m - k + n - 1, n - 1)`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.a3_coordinator",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 82
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.a3_coordinator",
+     "description": {
+      "layer": "L2",
+      "text": "**Conway–Sloane (3.7)/(3.8) for `A₃`:** `S(n) = Σₖ C(3,k)² C(n−k+2, 2) = 10n² + 2` for `n ≥ 1`.\n\nProved in part. Missing: dimensions other than 3."
      },
      "usedBy": []
     }
@@ -312,11 +312,6 @@
     "block": "equ-f12-3-7",
     "lean": [
      {
-      "name": "MathlibExt.CitedLattice.a3_coordinator",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.a3_coordinator"
-     },
-     {
       "name": "MathlibExt.RootLatticeA.coordinator",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.RootLatticeGrowthA/MathlibExt.RootLatticeA.coordinator"
@@ -325,6 +320,11 @@
       "name": "MathlibExt.RootLatticeA.card_sphere",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.RootLatticeGrowthA/MathlibExt.RootLatticeA.card_sphere"
+     },
+     {
+      "name": "MathlibExt.CitedLattice.a3_coordinator",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.a3_coordinator"
      }
     ]
    }
@@ -343,17 +343,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d0659cef214181e6112ae5640e437aa067deed6a/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/223b7a7fc05414729a764bc91f67bef9c1328b9f/folio/quantum-observable-universe/observations"
     }
    ]
   }
