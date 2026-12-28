@@ -2102,6 +2102,23 @@
         "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
         "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "db44b18382d7",
+          "ts": "0ff10e3bae6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17dde51f6cc4c7ee20a7e7fca9edf3937aa89359",
+        "evidence": "ArchimedeanBound.topological_mass_archimedean_bound, topological_mass_archimedean_bound_strict",
+        "notes": "Same steps and same hypotheses."
+      }
     ]
   }
 }

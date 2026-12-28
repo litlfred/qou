@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/thm-braiding-naturality-simplicity-and-euler-divided-powers",
     "papers/quantum-observable-universe/blocks/def-snake-identity"
   ],
-  "leanRef": "qou:QOU.StandardModel.faithful_on_end_of_faithful_on_end_tensor",
+  "leanRef": "qou:QOU.StandardModel.fundamental_object_simple_observable_quotient",
   "leanVerified": true,
   "text": "fundamental-object-simple-observable-quotient-proof.md",
   "provenance": "authored"

@@ -4618,6 +4618,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "degrassi-gambino-giardino2015" },
   { id: "chang-mohapatra-gipson-marshak-parida1985" },
   { id: "bertolini-diluzio-malinsky2009" },
+  { id: "hall-harigaya2018" },
+  { id: "hall-harigaya2019" },
   { id: "deshpande-keith-pal1993" },
   { id: "lindner-weiser1996" },
   { id: "chang-mohapatra-parida1984" },
