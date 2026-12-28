@@ -1,11 +1,11 @@
 ---
 # qou-8tjd
 title: Compare the coinvariant and the concentrated Euler characteristics of Δ_λ for every n
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T06:52:59Z
-updated_at: 2026-12-28T13:15:30Z
+updated_at: 2026-12-28T16:17:15Z
 parent: 08a2
 ---
 
@@ -22,3 +22,8 @@ Answer (2026-12-28): for every n and every λ with dim V_λ > 1, f_λ(-1) ≠ ±
 
 ## 2026-12-28 13:15Z
 Answered in litlfred/qou#21288, now with the merge manager: the coinvariant Euler characteristic of V_λ is ±dim V_λ only for λ = (2,2), proved in Lean for every n. Close this bean when the PR merges.
+
+
+
+## 2026-12-28 16:17Z: litlfred/qou#21288 merged
+Closed.
