@@ -432,22 +432,22 @@
     {
      "path": "folio/quantum-observable-universe/lifting-and-descent",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/6f6aa60ea56a44c87550ac035c64dc73de9e8909/folio/quantum-observable-universe/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/794d09f9d17c67a139acfc2e30be741b00c01451/folio/quantum-observable-universe/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/6f6aa60ea56a44c87550ac035c64dc73de9e8909/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/794d09f9d17c67a139acfc2e30be741b00c01451/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6f6aa60ea56a44c87550ac035c64dc73de9e8909/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/794d09f9d17c67a139acfc2e30be741b00c01451/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     },
     {
      "path": "folio/quantum-observable-universe/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6f6aa60ea56a44c87550ac035c64dc73de9e8909/folio/quantum-observable-universe/notation"
+     "href": "https://github.com/litlfred/qou/tree/794d09f9d17c67a139acfc2e30be741b00c01451/folio/quantum-observable-universe/notation"
     }
    ]
   }
