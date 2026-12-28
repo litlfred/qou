@@ -15,7 +15,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-28",
-      body: "Replaces `conj:poincare-lefschetz-borromean` (owner card tap TAPTIME, \"Replace it, merge when checks pass\"). The old block restated Poincaré–Lefschetz duality, a known theorem, for the Borromean complement, with a Lean class that assumed it. Kept and proved: the first homology is $\\mathbb{Z}^3$, now for every closed braid. The basis statement of item 1 is `QOU.BraidsAndKnots.LinkGroupAbelianization.exists_abelianizationEquiv`, on the presented group. Old page and Lean file in fsh-guts under retired-blocks/poincare-lefschetz-borromean.",
+      body: "Replaces `conj:poincare-lefschetz-borromean` (owner card tap 2026-12-28T21:39:38Z, \"Replace it, merge when checks pass\"). The old block restated Poincaré–Lefschetz duality, a known theorem, for the Borromean complement, with a Lean class that assumed it. Kept and proved: the first homology is $\\mathbb{Z}^3$, now for every closed braid. The basis statement of item 1 is `QOU.BraidsAndKnots.LinkGroupAbelianization.exists_abelianizationEquiv`, on the presented group. Old page and Lean file in fsh-guts under retired-blocks/poincare-lefschetz-borromean.",
     },
   ],
 });

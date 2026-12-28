@@ -252,7 +252,8 @@ export default chapter({
         "degree-two-baryon-weight",
         "borromean-bloch-group-element",
         "borromean-bloch-group-element-significance",
-        "poincare-lefschetz-borromean",
+        "link-complement-first-homology",
+        "link-complement-first-homology-proof",
       ],
     }),
     section({
