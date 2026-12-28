@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T23:18:39Z",
- "generatedBy": "preview-index.yml run 52406701623",
+ "generatedAt": "2026-12-28T23:31:37Z",
+ "generatedBy": "preview-index.yml run 52408774792",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,16 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-retire-four-settled-conjectures": {
+   "commit": "d46197cca6ec6c261e1f49943125781e1e24cbab",
+   "builtAt": "2026-12-28T23:21:14Z",
+   "newPages": 5
+  },
+  "claude-link-complement-first-homology": {
+   "commit": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
+   "builtAt": "2026-12-28T23:17:00Z",
+   "newPages": 4
+  },
   "claude-borromean-least-action-2026-12-28": {
    "commit": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
    "builtAt": "2026-12-28T23:13:40Z",
@@ -79,6 +89,33 @@
   }
  },
  "prs": [
+  {
+   "number": 21456,
+   "title": "Lean 4.35 port: split the Rad\u00f3 files, one analytic statement per file (on hold)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f6c57b1843a9d5e44bdefbc00de24ea78fecdff9",
+   "branch": "claude/project-thread-jt2yt5",
+   "updatedAt": "2026-12-28T23:22:34Z",
+   "createdAt": "2026-12-28T23:22:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
+  {
+   "number": 21454,
+   "title": "build-paper-pdf: split very long plain tables so the PDF builds",
+   "stage": "draft",
+   "labels": [],
+   "head": "6fcf96946cc020ce4c1e8a2c50b9f6dafe62b9b4",
+   "branch": "claude/pdf-split-long-tables-1228",
+   "updatedAt": "2026-12-28T23:18:37Z",
+   "createdAt": "2026-12-28T23:18:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
@@ -331,7 +368,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
+   },
+   "preview": "claude-retire-four-settled-conjectures"
   },
   {
    "number": 21433,
@@ -398,7 +436,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
+   },
+   "preview": "claude-link-complement-first-homology"
   },
   {
    "number": 21415,

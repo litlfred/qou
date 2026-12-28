@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T23:18:39Z",
+  "prov:generatedAtTime": "2026-12-28T23:31:37Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-retire-four-settled-conjectures/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-retire-four-settled-conjectures/_build-record.json"
+      },
+      "slug": "claude-retire-four-settled-conjectures",
+      "branch": "claude/retire-four-settled-conjectures",
+      "commit": "d46197cca6ec6c261e1f49943125781e1e24cbab",
+      "builtAt": "2026-12-28T23:21:14Z",
+      "newPages": 5,
+      "pr": 21436,
+      "title": "Retire four conjectures that have nothing left to prove"
+    },
+    {
+      "@id": "./claude-link-complement-first-homology/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-link-complement-first-homology/_build-record.json"
+      },
+      "slug": "claude-link-complement-first-homology",
+      "branch": "claude/link-complement-first-homology",
+      "commit": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
+      "builtAt": "2026-12-28T23:17:00Z",
+      "newPages": 4,
+      "pr": 21425,
+      "title": "Replace the Borromean duality conjecture by the first homology of link complements"
+    },
     {
       "@id": "./claude-borromean-least-action-2026-12-28/",
       "@type": [
