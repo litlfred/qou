@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T19:40:49Z",
- "generatedBy": "preview-index.yml run 52370717910",
+ "generatedAt": "2026-12-28T19:43:42Z",
+ "generatedBy": "preview-index.yml run 52371015906",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -318,21 +318,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5CAiiFetNVDG3hE1ZM3EWA"
    },
    "preview": "claude-project-thread-dhqf0z"
-  },
-  {
-   "number": 21367,
-   "title": "Lean 4.35 port: repair 28 geometry files (into #20482)",
-   "stage": "draft",
-   "labels": [],
-   "head": "0d8eabd59f794ab6162425c048b94690cea6b4b0",
-   "branch": "claude/lean-435-geometry-2026-12-28",
-   "updatedAt": "2026-12-28T18:13:42Z",
-   "createdAt": "2026-12-28T18:05:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
-   }
   },
   {
    "number": 21327,
