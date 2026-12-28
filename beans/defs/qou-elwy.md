@@ -17,7 +17,7 @@ Page: brings-surface/euler-characteristic-of-the-regular-representation.
 
 ## Done when
 - [ ] One Lean theorem states every claim of the page, with the coordinate named.
-- [ ] Second reading (read 2026-12-28 at 899b6db599f2, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at 7f09d1b75587); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -39,3 +39,7 @@ One clause:
 
 Small, no signature waits on it: the author note cites `QOU/Information/DimqRegularisationIdentities.lean`; the file is in
 `QOU/InformationTheory/`.
+
+Settled at 7f09d1b75587, no open clause. I read the difference from 899b6db599f2. The theorem now has the three simple poles and the
+condition for the value -6, both for real `q > 1`. It compiles here on the standard axioms only. The path in the author note is right.
+The proof of the new part is Lean that I supplied, so there I am not an independent author; Lean checks it.

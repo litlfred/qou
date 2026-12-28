@@ -17,7 +17,7 @@ Pages: mass-endomorphism/frobenius-dual-h3, frobenius-dual-h3-remark, frobenius-
 
 ## Done when
 - [ ] One Lean theorem says when the dual exists, how unique it is and which coefficients it reads.
-- [ ] Second reading (read 2026-12-28 at 899b6db599f2, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at 7f09d1b75587); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -36,3 +36,7 @@ One clause:
 
 Small, no signature waits on it: the context page says "non-degenerate" for the pairing on the quotient without the condition of the
 linked remark, that `(q^4+1)(q^4+q^2+1)` is not a zero divisor. Add "for real q" or the condition.
+
+Settled at 7f09d1b75587, no open clause. I read the difference from 899b6db599f2. The theorem now has the formula of the dual, for any
+`J` with `J G = 1`, and the context page says "non-degenerate for real q other than 0". It compiles here on the standard axioms only.
+The proof of the new part is Lean that I supplied, so there I am not an independent author; Lean checks it.
