@@ -117,6 +117,8 @@ export default chapter({
         "quantum-ideal-gas-law",
         "quantum-ideal-gas-law-proof",
         "quantum-ideal-gas-law-interpretation",
+        "site-count-power-law",
+        "site-count-power-law-proof",
         "bound-knot-gas-law-stiffness",
         "bound-state-needs-negative-weight",
         "bound-state-needs-negative-weight-proof",

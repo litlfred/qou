@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gram-distance-euclidean"
   ],
+  "leanRef": "qou:QOU.Optimization.GramNearness.gram_distance_euclidean",
   "text": "gram-distance-euclidean-proof.md",
   "provenance": "authored"
 }

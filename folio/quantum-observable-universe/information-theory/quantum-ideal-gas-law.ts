@@ -20,7 +20,7 @@ export default proposition({
   lean: { ref: "qou:QOU.Information.IdealGasSiteCounting.pV_eq_NT",
     validation: "not_checked",
   },
-  uses: [
+  uses: ["prop:site-count-power-law", 
     "def:quantum-pressure",
     "def:quantum-volume",
     "rem:noether-theorem-callout",
