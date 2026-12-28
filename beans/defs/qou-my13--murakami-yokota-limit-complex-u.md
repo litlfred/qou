@@ -70,3 +70,7 @@ Still missing: (1) the variation formula for the invariant defined by the integr
 
 ## 2026-12-28 22:05Z
 PR #21431 (owner card, DR-3665) is with the merge manager, after #21404. The two missing points above stay open.
+
+## 2026-12-28 22:50Z
+Branch claude/project-thread-e5cdx0-nk34 (935a8e7446), owner card posted. Point (1) is proved: `hasDerivAt_totalIntegral` (`MathlibExt/ChernSimonsForm/`) is the variation formula of Kirk and Klassen for the integral of the Chern-Simons form over a 3-manifold glued from cubes, with a torus as boundary. `exists_totalIntegral_sub`: for the figure-eight knot the integral is 2 CS_u plus a constant along each path of flat connections in normal form.
+Still missing: a path of flat connections in normal form for the representations near u = 0 (existence); the constant; hyperbolic surgeries for u != 0 near 0 (existence).
