@@ -11,9 +11,10 @@ matched to the potential of the Standard Model. MS-bar constants 3/2 (fermions) 
 
 Partner cases, with mass parameter m and coupling x:
   54:  a partner in (3,2,2,-1/3),              y_t = x^2 v_R / sqrt(m^2 + x^2 v_R^2);
+  311: a partner in (3,1,1,2/3),               y_t as for the 54;
   45:  partners in (3,2,2,-1/3) and (3,1,1,2/3), y_t = 2 x^2 m v_R / (m^2 + x^2 v_R^2), the solution with m >= x v_R.
-Both are complete SO(10) multiplets in the main table, so they drop out of the relative one-loop running. A second
-table lets only a part of the 45 be light.
+The 54 and the 45 are complete SO(10) multiplets in the main table, so they drop out of the relative one-loop running.
+A second table lets only a part of the 45 be light, each part with its own matching.
 
 Everything is reported and nothing is selected. Comparison only: nothing here enters a proof.
 
@@ -35,6 +36,7 @@ OUT_DPS = 12
 STEPS, LOG10_TOP = 160, "12.6"
 RATIOS = ("1.01", "1.1", "1.25", "1.5", "1.75", "2")
 LOOP3 = "0.25"  # literature shift of log10 of the vanishing scale from the third loop, as in the upstream witness
+KINDS = {"54": ("complete", "bidoublet"), "45": ("complete", "both"), "311": ("singlet",)}
 ALPHA_S = {"arm_upward_as_0_11795": "0.11795", "arm_cks_as_0_117702": "0.117702"}
 
 
@@ -53,6 +55,9 @@ def delta_top(case, ratio, y):
         r2 = ratio**2
         f = r2**2 - r2.log() + (r2**3 - r2**2 / 2) * (1 - 1 / r2).log()
         return -3 * y**4 / (8 * pi2) * (1 - y.log() + f), x**2 / y
+    if case == "311":
+        h = x**4 / y**2
+        return -3 * y**4 / (16 * pi2) * (2 - h.log()), h.sqrt()
     m = x**2 / y * (1 + (1 - 1 / ratio**2).sqrt())
     h = m**2 + x**2
     log_m, log_h = (m**2).log(), h.log()
@@ -131,7 +136,7 @@ def main() -> int:
     y_at_stage = []
     for arm, alpha_s in ALPHA_S.items():
         states, dt = trajectory(arms[arm]["y0_mt"], log10_mt)
-        for case, ratio in [("none", None), ("gauge", None)] + [(c, r) for c in ("54", "45") for r in RATIOS]:
+        for case, ratio in [("none", None), ("gauge", None)] + [(c, r) for c in ("54", "45", "311") for r in RATIOS]:
             def target(s, case=case, ratio=ratio):
                 if case == "none":
                     return arb(0)
@@ -149,7 +154,7 @@ def main() -> int:
                 row = {"arm": arm, "case": case, "ratio": ratio, "order": order,
                        "delta_lambda": base.text(target(s)), "log10_vR_GeV": base.text(log10_v + arb(shift)),
                        "log10_MR_GeV": base.text(log10_mr + arb(shift))}
-                kinds = ("complete", "singlet", "bidoublet", "both") if case == "45" else ("complete",)
+                kinds = KINDS.get(case, ("complete",))
                 for kind in kinds:
                     value, meet = angle(log10_mr + arb(shift), alpha_s, kind)
                     row[kind] = {"sin2": base.text(value), "log10_MU_GeV": base.text(meet)}
@@ -172,8 +177,8 @@ def main() -> int:
         "log10_MR": {"uncorrected": column(("none",), "log10_MR_GeV"), "gauge_only": column(("gauge",), "log10_MR_GeV"),
                      "with_top": column(("54", "45"), "log10_MR_GeV")},
         "delta_lambda_gauge": column(("gauge",), "delta_lambda"),
-        "partial_45": {k: {"sin2": span(("45",), k), "log10_MU": span(("45",), k, "log10_MU_GeV")}
-                       for k in ("singlet", "bidoublet", "both", "complete")},
+        "partial_45": {k: {"sin2": span((c,), k), "log10_MU": span((c,), k, "log10_MU_GeV")}
+                       for c, k in (("311", "singlet"), ("54", "bidoublet"), ("45", "both"), ("45", "complete"))},
         "top_coupling_at_stage": {"min": base.text(min(y_at_stage)), "max": base.text(max(y_at_stage))},
     }
     first = base.ball(rows[0]["log10_vR_GeV"])
