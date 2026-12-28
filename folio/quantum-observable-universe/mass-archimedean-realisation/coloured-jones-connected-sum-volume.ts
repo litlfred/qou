@@ -12,6 +12,8 @@ export default theorem({
     "conj:kashaev-volume-conjecture",
     "thm:volume-conjecture-figure-eight-borromean",
     "thm:torus-knot-kashaev-invariants",
+    "thm:volume-conjecture-five-two",
+    "thm:coloured-jones-five-two-braid",
     "prop:connected-sum-multiplicativity",
     "prop:closed-braid-connected-sum",
   ],

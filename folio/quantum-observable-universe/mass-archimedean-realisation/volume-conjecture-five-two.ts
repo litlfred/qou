@@ -22,7 +22,7 @@ export default theorem({
     {
       kind: "status",
       date: "2026-12-28",
-      body: "Lean: `QOU.Mass.FiveTwoVolume.volume_conjecture_fiveTwo_diagram` proves both parts with no citation and no hypothesis. The steps are the modules of `QOU/Transcendental/MassTheory/FiveTwoVolume/`; step 2 is `fiveTwo_single` (every commutative ring with $q^N = 1$) and `remainder_bound`, step 3 `tendsto_norm_strange`, steps 4 and 5 `single_sum_limit`, step 6 `two_pi_re_phase`. The invariant is the state sum of the twist knot diagram `twistKnot 2`; the same statement for a braid whose closure is the knot is not in Lean.",
+      body: "Lean: `QOU.Mass.FiveTwoVolume.volume_conjecture_fiveTwo_diagram` proves both parts with no citation and no hypothesis. The steps are the modules of `QOU/Transcendental/MassTheory/FiveTwoVolume/`; step 2 is `fiveTwo_single` (every commutative ring with $q^N = 1$) and `remainder_bound`, step 3 `tendsto_norm_strange`, steps 4 and 5 `single_sum_limit`, step 6 `two_pi_re_phase`. The invariant is the state sum of the twist knot diagram `twistKnot 2`. The same statement for the closed braid $\\sigma_1^3\\sigma_2\\sigma_1^{-1}\\sigma_2$ is `QOU.Knot.FigureEightVolume.volume_conjecture_fiveTwoBraid`.",
     },
   ],
 });

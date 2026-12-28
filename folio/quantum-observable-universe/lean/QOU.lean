@@ -17865,6 +17865,7 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSumVolume.ConnectedSums
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSumVolume.GrowthRate
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSumVolume.VolumeSums
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoBraidVolume
 import QOU.Transcendental.MassTheory.FiveTwoVolume.AmpDefs
 import QOU.Transcendental.MassTheory.FiveTwoVolume.AmpEq
 import QOU.Transcendental.MassTheory.FiveTwoVolume.AmpLimit

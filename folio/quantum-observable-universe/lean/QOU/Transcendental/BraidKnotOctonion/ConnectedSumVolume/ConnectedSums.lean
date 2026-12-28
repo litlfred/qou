@@ -8,7 +8,7 @@ import QOU.Transcendental.BraidKnotOctonion.ConnectedSumVolume.VolumeSums
 
 1. The coloured Jones polynomials multiply under connected sum, for every colour and over every commutative ring.
 2. Any two links have a connected sum.
-3. Let `L` be any connected sum of figure-eight knots, Borromean rings, torus knots and unknots, and `v` the sum of the volumes of the
+3. Let `L` be any connected sum of figure-eight knots, knots `5₂`, Borromean rings, torus knots and unknots, and `v` the sum of the volumes of the
    summands. Then `J_N(L; e^{2πi/N}) ≠ 0` for all large `N`, and `(2π/N) log |J_N(L; e^{2πi/N})|` tends to `v`.
 
 So the limit in the volume conjecture is not `0` for a sum of two or more figure-eight knots, although such a knot is composite and its
@@ -29,7 +29,7 @@ open QOU.MathlibExt.PL QOU.MathlibExt.PL.GeomBraid PolygonalLink Filter QOU.Knot
   QOU.Mass.QuantumSl2.Alg QOU.Mass.QuantumSl2.FigureEightClosure MathlibExt.TorusJones QOU.MassTheory.CrewPartialTheta
 
 /-- **The coloured Jones polynomials multiply under connected sum, and the limit in the volume conjecture is the sum of the volumes**
-for every connected sum of figure-eight knots, Borromean rings and torus knots. -/
+for every connected sum of figure-eight knots, knots `5₂`, Borromean rings and torus knots. -/
 theorem volume_conjecture_connectedSums :
     (∀ {R : Type u} [CommRing R] (N : ℕ) [NeZero N] (r : Rˣ) {L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)}, IsConnectedSum L L₁ L₂ →
       ∀ (h0 : 0 < L.k) (h1 : 0 < L₁.k) (h2 : 0 < L₂.k),
@@ -59,6 +59,12 @@ theorem volume_conjecture_connectedSums :
   | figureEight =>
     simp only [val]
     exact ⟨nz (mul_pos two_pos QOU.Knot.Cl_2_pi_div_three_pos) volume_conjecture_figureEightBraid, volume_conjecture_figureEightBraid⟩
+  | fiveTwo =>
+    simp only [val]
+    obtain ⟨⟨C, hC, h⟩, h2⟩ := volume_conjecture_fiveTwoBraid
+    refine ⟨?_, h2⟩
+    filter_upwards [h.eventually_ne hC.ne'] with N hN h0
+    exact hN (by rw [h0, norm_zero, zero_div])
   | borromean =>
     simp only [val]
     exact ⟨nz (mul_pos (by norm_num) QOU.Knot.Cl_2_pi_div_two_pos) volume_conjecture_borromeanBraid, volume_conjecture_borromeanBraid⟩
