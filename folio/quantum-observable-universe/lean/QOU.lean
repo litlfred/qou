@@ -2335,6 +2335,7 @@ import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueTwistor.ExistsPar
 import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueTwistor.NablaJKosz
 import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueTwistor.InvariantTwistor
 import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueTwistor
+import QOU.Transcendental.BraidKnotOctonion.ButruilleFourModels
 import MathlibExt.SmoothnessOrder
 import MathlibExt.ThreeSymmetricIdentification
 import MathlibExt.ThreeSymmetricModelFlag
