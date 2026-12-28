@@ -53,7 +53,27 @@ theorem figureEight_borel_singularity {G : ℂ → ℂ → ℂ} (hG : IsState G)
         ∀ ζ ∈ Metric.ball (0 : ℂ) (2 * volR) ∩ Metric.ball ((2 * volR : ℝ) : ℂ) s,
           B ζ = 3 / (2 * Real.pi) *
             (c 0 / ((2 * volR : ℝ) - ζ) + B ((2 * volR : ℝ) - ζ) * log ((2 * volR : ℝ) - ζ)) + h ζ := by
-  obtain ⟨c, B, -, -, c0, asy, dB, sB, sing, -⟩ := figureEight_borel_singularities hG
-  exact ⟨c, B, c0, asy, dB, sB, sing⟩
+  obtain ⟨c, B, Φ, c0, asy, dB, sB, -, -, -, loc, dec⟩ := figureEight_borel_singularities hG
+  obtain ⟨v0, v1⟩ := volR_bounds
+  refine ⟨c, B, c0, asy, dB, sB, fun s s0 s1 => ?_⟩
+  obtain ⟨h, dh, e⟩ := loc s s0 s1
+  obtain ⟨H, dH, eH⟩ := dec 0
+  have near : ∀ ζ ∈ Metric.ball ((2 * volR : ℝ) : ℂ) s, ((2 * volR : ℝ) : ℂ) - ζ ∈ Metric.ball (0 : ℂ) s := fun ζ hζ => by
+    rw [mem_ball_zero_iff, ← norm_neg, neg_sub]; exact mem_ball_iff_norm.1 hζ
+  refine ⟨fun ζ => H ζ + 3 / (2 * Real.pi) * h ((2 * volR : ℝ) - ζ), (dH.mono fun ζ hζ => ?_).add
+    ((dh.comp (by fun_prop) near).const_mul _), fun ζ hζ => ?_⟩
+  · have im : |ζ.im| < 3 := by
+      have := (abs_im_le_norm (((2 * volR : ℝ) : ℂ) - ζ)).trans_lt (mem_ball_zero_iff.1 (near ζ hζ))
+      rw [sub_im, ofReal_im, zero_sub, abs_neg] at this
+      linarith
+    have := Real.pi_gt_three
+    obtain ⟨i1, i2⟩ := abs_lt.1 im
+    exact ⟨i1, by push_cast; linarith⟩
+  · have re : 0 < (((2 * volR : ℝ) : ℂ) - ζ).re := by
+      have := (abs_re_le_norm ζ).trans_lt (mem_ball_zero_iff.1 hζ.1)
+      rw [sub_re, ofReal_re]; linarith [le_abs_self ζ.re]
+    have eq := eH ζ hζ.1
+    rw [Finset.sum_range_zero, add_zero, e _ (near ζ hζ.2) (Or.inl re)] at eq
+    rw [eq]; ring
 
 end QOU.QCalculus.FigureEightResurgence
