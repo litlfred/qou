@@ -119,7 +119,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     gl.vertexAttribDivisor(i, div || 0);
   };
 
-  function start(params, words, bring, shape, fcc) {
+  function start(params, words, bring, shape, fcc, dartTable) {
     const P = {
       tile: prog(
         HEAD +
@@ -618,6 +618,71 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       paths.push({ l, r, col });
       return paths;
     }
+    // ---------- the closed walk of a 3-strand word on the dessin (hurwitz-dart-walk-and-chevalley-weil-a5, item 2)
+    function dessinPaths(w) {
+      const D = globalThis.BringDessin,
+        legs = D.legs(w, dartTable);
+      if (!legs) return null;
+      const lift = (v) => {
+          const k = 1 / Math.sqrt(-B.lor(v, v));
+          return v.map((x) => x * k);
+        },
+        geo = (a, b, t) => {
+          const d = Math.acosh(Math.max(1, -B.lor(a, b))),
+            s = Math.sinh(d) || 1;
+          return a.map((x, i) => (Math.sinh((1 - t) * d) * x + Math.sinh(t * d) * b[i]) / s);
+        },
+        near = (a, b) => -B.lor(a, b) < 1 + 1e-6,
+        paths = [],
+        used = new Map(),
+        LEG = [COL.blue, COL.orange, COL.green, COL.purple];
+      const start = [B.cornerId[0][0], B.cornerId[0][1]];
+      let here = B.ap(homeM[0], B.corner(0)),
+        dart = start;
+      legs.forEach((moves, i) => {
+        const W = D.walkOn(B.cornerId, moves, dart);
+        dart = W.end;
+        for (const [p, k, dir] of W.sides) {
+          const from = dir > 0 ? k : (k + 1) % 5,
+            to = dir > 0 ? (k + 1) % 5 : k,
+            T = (allCopies.find((s) => s.p === p && near(B.ap(s.m, B.corner(from)), here)) || { m: homeM[p] }).m;
+          here = B.ap(T, B.corner(to));
+          // a side gone along more than once is drawn again a little further across, so each pass shows
+          const key = p + ":" + k,
+            n = used.get(key) || 0;
+          used.set(key, n + 1);
+          const o = (n % 2 ? -1 : 1) * Math.ceil(n / 2) * 0.05 * dir,
+            wd = 0.018,
+            l = [],
+            r = [],
+            col = [],
+            a = B.corner(k),
+            b = B.corner((k + 1) % 5);
+          for (let j = 0; j <= 40; j++) {
+            const x = geo(a, b, j / 40),
+              at = (u) => B.ap(T, lift([x[0], x[1], x[2] + u]));
+            l.push(at(o - wd));
+            r.push(at(o + wd));
+            col.push(LEG[i]);
+          }
+          paths.push({ l, r, col });
+        }
+      });
+      // the starting side: a ring at its tail
+      const c0 = B.corner(0),
+        l = [],
+        r = [],
+        col = [];
+      for (let j = 0; j <= 32; j++) {
+        const th = (2 * PI * j) / 32,
+          ring = (rad) => lift([c0[0] + rad * Math.cos(th), c0[1] + rad * Math.sin(th), c0[2]]);
+        l.push(B.ap(homeM[0], ring(0.08)));
+        r.push(B.ap(homeM[0], ring(0.12)));
+        col.push([0.1, 0.1, 0.1]);
+      }
+      paths.push({ l, r, col });
+      return { paths, legs };
+    }
     function braid() {
       drop(ribs.braid);
       ribs.braid = null;
@@ -627,6 +692,12 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       }
       const w = word();
       if (!w) return null;
+      if (S.where === "dessin") {
+        const g = w.given || w,
+          d = dessinPaths(g);
+        if (d) ribs.braid = ribbon(d.paths);
+        return { dessin: true, legs: d && d.legs, strands: g.strands };
+      }
       // Across one tile: draw the word as given, so the strand a Markov move takes away keeps its cap and cup
       const box = S.where === "box",
         shown = box && w.given ? { ...w.given, title: w.title } : w,
@@ -929,7 +1000,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     }
     function home() {
       cam.x = cam.y = 0;
-      cam.z = plane() && (S.where === "tile" || S.where === "box") ? 1.7 : 1;
+      cam.z = plane() && (S.where === "tile" || S.where === "box") ? 1.7 : S.where === "dessin" ? 1.2 : 1;
       view.V = B.I3;
       view.G = B.id5;
       cam.R =
@@ -1246,6 +1317,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     fill($("where"), [
       ["tile", "Round the middle of one tile"],
       ["box", "Across one tile, closed round the outside"],
+      ["dessin", "Walk on the dessin, along the sides (3 strands)"],
       ...bring.loops.map((l) => [l.id, `${l.name}, length ${l.length.toFixed(2)}`]),
     ]);
     const els = [...new Set(words.nuclides.map((u) => u.z))].sort((a, b) => a - b);
@@ -1301,6 +1373,20 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           "Six closed loops along sides of the tiling, all through the corner marked with a ring. Cut along them, Bring’s surface opens into one face; gluing copies of that face builds a covering on which the FCC contact graph lies with no crossings. Each loop changes sheet, so the covering is the double cover of genus 7. The six loops are one choice among several: the paper does not fix them. Loops share some sides near the corner; they are drawn side by side, each at its own offset.";
         return;
       }
+      if (b.dessin) {
+        const w = word();
+        $("word").textContent = w ? (w.given || w).letters.slice(0, 60).map(sg).join(" ") : "";
+        if (b.legs)
+          ["h₀", "h₁", "h₂", "(h₀h₁h₂)⁻¹"].forEach((n, i) => {
+            const s = document.createElement("span"),
+              e = document.createElement("i");
+            e.style.background = css([COL.blue, COL.orange, COL.green, COL.purple][i]);
+            s.append(e, n + ": " + (b.legs[i] || "none"));
+            k.append(s);
+          });
+        $("info").textContent = "";
+        return;
+      }
       const { w, comp, cols } = b,
         L = w.letters;
       $("word").textContent = L.slice(0, 60).map(sg).join(" ") + (L.length > 60 ? " …" : "");
@@ -1340,7 +1426,11 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       const b = braid();
       tell(b);
       const inTile = S.where === "tile";
-      $("whereNote").textContent = S.where === "box"
+      $("whereNote").textContent = S.where === "dessin"
+        ? b && b.legs
+          ? `Derived, and proved in Lean with no sorry (hurwitz-dart-walk-and-chevalley-weil-a5, item 2). The sides of the tiling, each with a direction, are the 120 elements of S₅: the dessin of Bring's surface. The word acts on the triple (A, S, L⁻¹) by Hurwitz moves and gives three sides h₀, h₁, h₂; each has one shortest walk (straight on, a turn round a pentagon, or back). Blue, orange, green and purple are the walks of h₀, h₁, h₂ and (h₀h₁h₂)⁻¹, which is always 1 because Hurwitz moves keep the product, so its walk is empty. Together they come back, on Bring's surface, to the side they started on, marked with a ring; in this covering picture the end can land on another copy of that side, so the drawing need not close up here. Moves: ${b.legs.map((x) => x || "none").join(" · ")}. Only the starting side is free, and every side is like every other. A side gone along twice is drawn twice, side by side. The paper does not say which part is a cap or a cup, and this walk is not a drawing of the link.`
+          : `The walk is proved for words on three strands only; this word has ${b ? b.strands : "more"} strands.`
+        : S.where === "box"
         ? "The braid runs left to right across the middle of the tile, one crossing per tick. Each strand closes up round the outside: down round the right end, back along the bottom, up round the left end. The turn at each end is a cap and a cup. With Fewest strands on, the strands a Markov move takes away are kept, with larger marks: that strand's cup, its one crossing and its cap form a curl, and removing it leaves the smaller braid. Closing the braid adds a cap (filled dot, an evaluation) and a cup (open ring, a coevaluation) to every strand and no crossing. Derived: the strand offsets and one crossing per tick. A choice, not fixed by the paper: which tile, the shape of the return arcs, and the size."
         : S.dict === "fcc"
         ? "The loops follow sides of the tiling, so this setting does not move them."
@@ -1514,7 +1604,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           }
         }
       if (["cube", "one", "free"].includes(q.bond)) S.bond = q.bond;
-      if (loopById(q.loop) || q.loop === "box") S.where = q.loop;
+      if (loopById(q.loop) || q.loop === "box" || q.loop === "dessin") S.where = q.loop;
       for (const k of Object.keys(PATH)) {
         const el = $("r-" + k),
           n = Number(q[k]);
@@ -1562,8 +1652,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
   globalThis.startBringBraids = async (params, { PARTICLES, ELEMENT_SYMBOLS }) => {
     try {
       if (!gl) throw Error("this page needs WebGL 2, which this browser does not offer");
-      const [nuclides, loops, shape, fcc] = await Promise.all(
-        ["nuclides", "loops", "shape", "fcc_loops"].map(async (f) => {
+      const [nuclides, loops, shape, fcc, dartWalk] = await Promise.all(
+        ["nuclides", "loops", "shape", "fcc_loops", "dart_walk"].map(async (f) => {
           const r = await fetch(`bring_braids_3d/${f}.json`);
           if (!r.ok) throw Error(f);
           return r.json();
@@ -1589,7 +1679,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         ],
         nuclides: nuclides.nuclides.map(([z, n, name]) => ({ z, n, name, symbol: ELEMENT_SYMBOLS[z] })),
       };
-      return start(params, words, loops, shape, fcc);
+      return start(params, words, loops, shape, fcc, dartWalk.table);
     } catch (e) {
       fail("Could not start: " + e.message);
       throw e;

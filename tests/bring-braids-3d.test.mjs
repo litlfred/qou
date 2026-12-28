@@ -250,3 +250,26 @@ test("the sphere pictures: an icosahedron and Kepler's small stellated dodecahed
   // 12 pentagram faces, one on the five neighbours of each corner: V − E + F = 12 − 30 + 12 = −6, genus 4
   assert.equal(2 - (12 - S.star.length + 12), 8);
 });
+
+test("dessin walk: the table reproduces every dart, and particle walks close on the surface", async () => {
+  const { readFileSync } = await import("node:fs");
+  await import("../simulators/bring_braids_3d/geometry.js");
+  await import("../simulators/bring_braids_3d/dessin.js");
+  const D = globalThis.BringDessin,
+    F = globalThis.Bring.cornerId,
+    t = JSON.parse(readFileSync(new URL("../simulators/bring_braids_3d/dart_walk.json", import.meta.url))).table;
+  const P = [];
+  (function r(a, s) {
+    if (!s.length) P.push(a);
+    s.forEach((x, i) => r([...a, x], s.filter((_, j) => j !== i)));
+  })([], [0, 1, 2, 3, 4]);
+  for (const g of P) assert.ok(D.eq(D.evalWalk(t[D.lehmer(g)]), g));
+  for (const L of [[], [1], [1, 2, 1], [1, 1], [-1, 2, -1, 2, -1, 2]]) {
+    const legs = D.legs({ strands: 3, letters: L }, t);
+    assert.equal(legs[3], "");
+    assert.ok(D.eq(D.evalWalk(legs.join("")), D.id));
+    const W = D.walkOn(F, legs.join(""));
+    assert.deepEqual(W.end, [F[0][0], F[0][1]]);
+  }
+  assert.equal(D.legs({ strands: 4, letters: [1] }, t), null);
+});
