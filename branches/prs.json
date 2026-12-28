@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T16:18:08Z",
- "generatedBy": "preview-index.yml run 52334898403",
+ "generatedAt": "2026-12-28T16:33:46Z",
+ "generatedBy": "preview-index.yml run 52337697864",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,127 @@
   }
  },
  "prs": [
+  {
+   "number": 21295,
+   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f2ef8d9db69c9fb0f10f664d4be9a42143bacc12",
+   "branch": "claude/lean435-endo-categories-2026-12-28",
+   "updatedAt": "2026-12-28T16:31:40Z",
+   "createdAt": "2026-12-28T13:25:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b8de909ee12eee83b489a913efd3a47b49dd99e5",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T16:30:36Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21294,
+   "title": "Lean v4.35 port: analysis files, second half, and the files behind them",
+   "stage": "ready",
+   "labels": [],
+   "head": "3983d203ce658216975e01fd74e0beb0ac83e1bd",
+   "branch": "claude/project-thread-n18hsm",
+   "updatedAt": "2026-12-28T16:30:28Z",
+   "createdAt": "2026-12-28T13:25:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
+   }
+  },
+  {
+   "number": 21317,
+   "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
+   "stage": "draft",
+   "labels": [],
+   "head": "15504db8d414de7e2cfc2c309ed4b027761f0182",
+   "branch": "claude/project-thread-jap8e4",
+   "updatedAt": "2026-12-28T16:27:18Z",
+   "createdAt": "2026-12-28T16:07:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
+   }
+  },
+  {
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "stage": "draft",
+   "labels": [],
+   "head": "13786bf4d45f4f20d431de6f5513140c15d82f38",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T16:26:31Z",
+   "createdAt": "2026-12-28T13:10:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
+   "number": 21275,
+   "title": "One Lean theorem for every item on 147 pages",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "899b5dc7f6f5313a77e3db53324d18c8a1d11bf3",
+   "branch": "claude/every-item-147-pages-g0novz",
+   "updatedAt": "2026-12-28T16:25:43Z",
+   "createdAt": "2026-12-28T13:07:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21297,
+   "title": "Lean v4.35 port: simplicial homology and group homology files",
+   "stage": "draft",
+   "labels": [],
+   "head": "bf8847a480c9b9866fcb42dade2023d2d077ef8f",
+   "branch": "claude/project-thread-qmp2wr",
+   "updatedAt": "2026-12-28T16:24:39Z",
+   "createdAt": "2026-12-28T13:33:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
+   }
+  },
+  {
+   "number": 21323,
+   "title": "Bring's curve is triangulated by 24 vertices, 90 edges and 60 triangles",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e2d4e817c3d81f3a4e016162027b05d05d48c11a",
+   "branch": "claude/bring-triangulation",
+   "updatedAt": "2026-12-28T16:20:12Z",
+   "createdAt": "2026-12-28T16:19:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21320,
    "title": "Sixteen pages: one Lean theorem for every item",
@@ -88,21 +209,6 @@
    "thread": {}
   },
   {
-   "number": 21295,
-   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bc53379f020cd067a2a82912dfe91c716d0b9da9",
-   "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T16:16:03Z",
-   "createdAt": "2026-12-28T13:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
-   }
-  },
-  {
    "number": 21296,
    "title": "Lean 4.35 port: repair the group 5 files and what depends on them",
    "stage": "draft",
@@ -118,36 +224,6 @@
    }
   },
   {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
-   "stage": "draft",
-   "labels": [],
-   "head": "261a721fd3c1a7aeac7e3a53ec852e6547c85c7c",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T16:11:50Z",
-   "createdAt": "2026-12-28T13:10:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
-   }
-  },
-  {
-   "number": 21317,
-   "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
-   "stage": "draft",
-   "labels": [],
-   "head": "15504db8d414de7e2cfc2c309ed4b027761f0182",
-   "branch": "claude/project-thread-jap8e4",
-   "updatedAt": "2026-12-28T16:07:45Z",
-   "createdAt": "2026-12-28T16:07:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
-   }
-  },
-  {
    "number": 21307,
    "title": "Lean: the genus-4 surface is an instance of TriSurface, not a second proof",
    "stage": "merge",
@@ -160,21 +236,6 @@
    "createdAt": "2026-12-28T15:55:54Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21294,
-   "title": "Lean 4.35 port: fix parked analysis files, second half",
-   "stage": "draft",
-   "labels": [],
-   "head": "2b5f9ad799cc16a2c1df5dd2dd2cc29b92a33abe",
-   "branch": "claude/project-thread-n18hsm",
-   "updatedAt": "2026-12-28T16:06:07Z",
-   "createdAt": "2026-12-28T13:25:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
-   }
   },
   {
    "number": 21315,
@@ -195,21 +256,6 @@
    }
   },
   {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "da4be31cc7e86868d45e2d0e574a99a1bfd1bb67",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T16:05:01Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
    "number": 21308,
    "title": "One Lean theorem for every item on 31 more pages",
    "stage": "draft",
@@ -218,18 +264,6 @@
    "branch": "claude/thirty-one-pages-every-item-g0novz",
    "updatedAt": "2026-12-28T16:04:16Z",
    "createdAt": "2026-12-28T15:56:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21275,
-   "title": "One Lean theorem for every item on 147 pages",
-   "stage": "draft",
-   "labels": [],
-   "head": "899b5dc7f6f5313a77e3db53324d18c8a1d11bf3",
-   "branch": "claude/every-item-147-pages-g0novz",
-   "updatedAt": "2026-12-28T16:03:59Z",
-   "createdAt": "2026-12-28T13:07:56Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -263,38 +297,6 @@
    "createdAt": "2026-12-28T16:01:55Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21297,
-   "title": "Lean v4.35 port: simplicial homology and group homology files",
-   "stage": "draft",
-   "labels": [],
-   "head": "2a063e45edaa47e7013fe56f3b6541343ab6cbbc",
-   "branch": "claude/project-thread-qmp2wr",
-   "updatedAt": "2026-12-28T16:00:20Z",
-   "createdAt": "2026-12-28T13:33:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
-   }
-  },
-  {
-   "number": 21268,
-   "title": "Row F32: the powers q\u207b\u00b3 and q\u207a\u00b3 are one normaliser at the two roots of N32",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0a0c8a2bfc35fff4b4c493c5dbd85791f3f6f761",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T15:57:33Z",
-   "createdAt": "2026-12-28T13:02:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   }
   },
   {
    "number": 21305,
