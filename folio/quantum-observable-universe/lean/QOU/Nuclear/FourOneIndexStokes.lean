@@ -571,6 +571,11 @@ theorem sum_pairs_eq_rotIndex (k : ℤ) :
   refine finsum_congr fun ⟨x, y⟩ => finsum_congr fun c => ?_
   simp [term41, e]
 
+/-- In every sum `L i` each power of `q` receives finitely many terms. -/
+theorem finite_support_L (i j : ℤ) :
+    (Function.support fun p : ℤ × ℤ => (Q (-(p.1 * p.2)) * (Fs (p.1 - i) p.2 * Fs p.2 p.1)).coeff j).Finite := by
+  simpa [tt, sub_eq_add_neg] using tt_fin (-i) 0 j
+
 /-- **The index of the figure-eight knot is an entry of the Stokes matrix**, every item of
 `prop:figure-eight-index-stokes-entry`. In Lean `G ℤ i (m + 1)` is `G^i_m`, `Fs m e` is `F(m,e)`, `Q n` is `q^n`, and
 `cz s j` is the coefficient of `q^j` in `s`, which is `0` for `j < 0`. -/
@@ -581,7 +586,8 @@ theorem figure_eight_index_stokes_entry :
       (∀ j : ℤ, ∑ᶠ p : ℤ × ℤ, ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (2 * j - c) = cz (stokesPlus ℤ).m00 j) ∧
       (∀ k : ℤ, ¬ Even k → ∑ᶠ p : ℤ × ℤ, ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c) = 0) ∧
       (stokesPlus ℤ).m00 = G ℤ 0 1 * G ℤ 1 1) ∧
-    ((∀ i j : ℤ, L (i + 1) j + L (i - 1) j = 2 * L i j - L i (j - i)) ∧
+    ((∀ i j : ℤ, (Function.support fun p : ℤ × ℤ => (Q (-(p.1 * p.2)) * (Fs (p.1 - i) p.2 * Fs p.2 p.1)).coeff j).Finite) ∧
+      (∀ i j : ℤ, L (i + 1) j + L (i - 1) j = 2 * L i j - L i (j - i)) ∧
       ∀ (i : ℕ) (j : ℤ), 2 * L i j = cz (G ℤ 0 1 * G ℤ 1 (i + 1) + G ℤ 1 1 * G ℤ 0 (i + 1)) j) ∧
     (∀ j : ℤ, cz (stokesPlus ℤ).m01 j = 2 * L 0 j - L (-1) j) ∧
     coeff 1 (stokesPlus ℤ).m00 = -8 ∧ ∀ p : PowerSeries ℤ, (∀ k, 0 ≤ coeff k p) → p ≠ (stokesPlus ℤ).m00 := by
@@ -589,7 +595,7 @@ theorem figure_eight_index_stokes_entry :
   have hL : ∀ i j : ℤ, SS (-i) 0 j = L i j := fun i j => by
     simp only [SS, tt, add_zero, L, sub_eq_add_neg]
   refine ⟨⟨finite_support_mul, finite_support_pairs, fun j => (sum_pairs_eq_rotIndex _).trans (rotIndex_eq_stokes j),
-    fun k hk => (sum_pairs_eq_rotIndex _).trans (rotIndex_odd hk), ?_⟩, ⟨fun i j => ?_, fun i j => ?_⟩, fun j => ?_,
+    fun k hk => (sum_pairs_eq_rotIndex _).trans (rotIndex_odd hk), ?_⟩, ⟨finite_support_L, fun i j => ?_, fun i j => ?_⟩, fun j => ?_,
     coeff_one_stokes, fun p hp => stokes_ne_of_nonneg hp⟩
   · simp only [stokesPlus, halfGram, QCalculus.FigureEightRotated3DIndexConvention.Mat2.mul]; ring
   · rw [← hL, ← hL, ← hL, ← hL]; exact SS_rec i j
