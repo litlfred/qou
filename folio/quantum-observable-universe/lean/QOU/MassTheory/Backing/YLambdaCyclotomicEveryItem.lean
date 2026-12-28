@@ -41,7 +41,7 @@ theorem weight_eq (t : K) (ht : IsUnit t) (hΦ : IsUnit (t ^ 4 + 1))
   have hΦt : aeval t (cyclotomic 8 ℤ) = t ^ 4 + 1 := by rw [cyclotomic_eight]; simp
   rcases Nat.eq_zero_or_pos (μ.rowLen 2) with h2 | h2
   · have hba : μ.rowLen 1 ≤ μ.rowLen 0 := μ.rowLen_anti 0 1 (by omega)
-    have hμ := eq_twoRow_of_rowLen_two μ h2
+    have hμ := eq_twoRow_of_rowLen_two_eq_zero μ h2
     have hgen' : ∀ i : ℕ, 0 < i → IsUnit (1 - ((t ^ 2) ^ 2) ^ i) := fun i hi => by
       rw [show ((t ^ 2) ^ 2) ^ i = (t ^ 4) ^ i by ring]; exact hgen i hi
     rw [numer, if_pos h2, ocneanuWeight_conventionD_eq_schurPrincipal_ring (t ^ 2) (ht.pow 2) hq21, hΦt, ← hq4,
