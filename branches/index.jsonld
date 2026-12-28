@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T22:02:39Z",
+  "prov:generatedAtTime": "2026-12-28T22:07:26Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-0h1f1l/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-0h1f1l/_build-record.json"
+      },
+      "slug": "claude-project-thread-0h1f1l",
+      "branch": "claude/project-thread-0h1f1l",
+      "commit": "707cc82dd7195461d02d30228a8ba53930021bbf",
+      "builtAt": "2026-12-28T22:00:04Z",
+      "newPages": 162,
+      "pr": 21365,
+      "title": "New chapter: two photons make a particle pair"
+    },
     {
       "@id": "./claude-project-thread-4gtp9r/",
       "@type": [
@@ -137,23 +154,6 @@
       "newPages": 59,
       "pr": 21374,
       "title": "Borromean word has least action among linking-free three-braids"
-    },
-    {
-      "@id": "./claude-project-thread-0h1f1l/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-0h1f1l/_build-record.json"
-      },
-      "slug": "claude-project-thread-0h1f1l",
-      "branch": "claude/project-thread-0h1f1l",
-      "commit": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
-      "builtAt": "2026-12-28T20:34:25Z",
-      "newPages": 103,
-      "pr": 21365,
-      "title": "New chapter: two photons make a particle pair"
     },
     {
       "@id": "./claude-project-thread-5nyo59/",

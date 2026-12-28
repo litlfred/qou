@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T22:02:39Z",
- "generatedBy": "preview-index.yml run 52394751883",
+ "generatedAt": "2026-12-28T22:07:26Z",
+ "generatedBy": "preview-index.yml run 52395417334",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-0h1f1l": {
+   "commit": "707cc82dd7195461d02d30228a8ba53930021bbf",
+   "builtAt": "2026-12-28T22:00:04Z",
+   "newPages": 162
+  },
   "claude-project-thread-4gtp9r": {
    "commit": "6f6aa60ea56a44c87550ac035c64dc73de9e8909",
    "builtAt": "2026-12-28T21:56:49Z",
@@ -42,11 +47,6 @@
    "builtAt": "2026-12-28T20:50:40Z",
    "newPages": 59
   },
-  "claude-project-thread-0h1f1l": {
-   "commit": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
-   "builtAt": "2026-12-28T20:34:25Z",
-   "newPages": 103
-  },
   "claude-project-thread-5nyo59": {
    "commit": "64fb58dcfa9347c62f658b5dac9fe0fc960f2577",
    "builtAt": "2026-12-28T20:28:06Z",
@@ -69,6 +69,21 @@
   }
  },
  "prs": [
+  {
+   "number": 21410,
+   "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
+   "stage": "draft",
+   "labels": [],
+   "head": "1fb8bf1994913568b4b3d4226bdb62b99d1cab90",
+   "branch": "claude/project-thread-iep7t7",
+   "updatedAt": "2026-12-28T22:02:58Z",
+   "createdAt": "2026-12-28T20:58:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
+   }
+  },
   {
    "number": 21431,
    "title": "S(u) of the figure-eight knot gives the Chern\u2013Simons invariant: Lean proofs",
@@ -99,21 +114,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
-   "number": 21410,
-   "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
-   "stage": "draft",
-   "labels": [],
-   "head": "7384e038014aa350f6893e6a9999ef140a5a3178",
-   "branch": "claude/project-thread-iep7t7",
-   "updatedAt": "2026-12-28T22:00:37Z",
-   "createdAt": "2026-12-28T20:58:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
    }
   },
   {
