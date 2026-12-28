@@ -40,6 +40,38 @@
         "reviewed_sha": "be0757f81fe1710073c087eb76c27a9f77f72d41",
         "evidence": "Read statement, narrative proof, BraidKnotOctonion/TensorTowerTrace.lean and TensorTowerGeneral.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. TwoRow.knot_eigenbasis_general: commutative ring, q and q^(2k) - 1 units for 1 <= k <= n + 1. Item 1 the isotypic isomorphism for H_n and U_q(sl2), M = bot iff more than two rows for nontrivial R; item 2 adjoin_gl_eq_sl, exists_act_mult, exists_weight_basis; item 3 qtr_markov, markovFamily, markovTrace_unique, qtr_eq_sum; item 4 weight_isUnit, weight_eq_zero, character_one; item 5 directLimit_eq_sum_proj. The two field corollaries at the end are the specialisation to units = nonzero elements."
+      },
+      {
+        "field_hash": {
+          "md": "5b18507e344a",
+          "ts": "375b7cdf0e6a",
+          "lean": "8e33ae94aef7",
+          "lean_statement": "da68725d6c56"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "f42c877c9d68b4d0fb7904d2ccdef5e78e2597bd",
+        "evidence": "Read the statement and proof against the Lean theorem named in lean.ref: every item of the page is a conjunct of that theorem, compiled with no sorry and standard axioms only (2026-12-27, bean qou-evtw)."
+      },
+      {
+        "field_hash": {
+          "md": "5b18507e344a",
+          "ts": "375b7cdf0e6a",
+          "lean": "30885f1e1663",
+          "lean_statement": "8ac5ac3da995"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6163ee507e5b90eddb2313ea21779b468b0d7a4b",
+        "evidence": "Re-read after the second reader's two clauses: the theorem now also states the negative powers and the uniqueness of the trace on every level; it states every item of the page, and the narrative proof follows the same steps."
       }
     ]
   }

@@ -14,7 +14,7 @@ converges in the Habiro ring, and at `z` it stops at `i = N - 1`.
 
 For the torus knots this gives `IsKashaevInvariant` (`exists_isKashaevInvariant`).
 
--- Ref: [habiro2008] Theorem 3.1; [habiro2004cyclotomic]
+-- Ref: [habiro2008] Section 6.2, formula (6.5); [habiro2004cyclotomic]
 -/
 
 set_option autoImplicit false

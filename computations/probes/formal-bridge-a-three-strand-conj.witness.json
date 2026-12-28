@@ -1,5 +1,6 @@
 {
   "computation": "formal-bridge-a-three-strand-conj",
+  "scriptFile": "computations/probes/formal_bridge_a_three_strand_conj_probe.py",
   "engine": "sympy 1.14.0",
   "exact": true,
   "measured_values_used": false,

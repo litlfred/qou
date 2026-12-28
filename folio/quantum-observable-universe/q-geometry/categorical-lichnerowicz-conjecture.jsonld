@@ -33,5 +33,6 @@
     "spin-geometry"
   ],
   "text": "categorical-lichnerowicz-conjecture.md",
+  "leanSource": "categorical-lichnerowicz-conjecture.lean",
   "provenance": "authored"
 }

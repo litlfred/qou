@@ -28,14 +28,15 @@ set_option autoImplicit false
 namespace QOU.Observations.CoulombReebReturn
 
 open QOU.Observations.AetherQuadraticExtension QOU.Core.ReebStepReadings
+open QStep (qIntSym)
 
 variable {k : Type*} [CommRing k] (δ : k)
 
 /-- `ᾱ = q² α` after clearing `[9][10]`. -/
 theorem alpha_bar_eq {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α αbar : L)
-    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
-    (hαbar : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * αbar = algebraMap (Ks δ) L (q δ)) :
-    algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * (αbar - algebraMap (Ks δ) L (q δ) ^ 2 * α) = 0 := by
+    (hα : algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hαbar : algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * αbar = algebraMap (Ks δ) L (q δ)) :
+    algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * (αbar - algebraMap (Ks δ) L (q δ) ^ 2 * α) = 0 := by
   have hqq : algebraMap (Ks δ) L (q δ) * algebraMap (Ks δ) L (qinv δ) = 1 := by
     rw [← map_mul, q_mul_qinv, map_one]
   linear_combination hαbar - algebraMap (Ks δ) L (q δ) ^ 2 * hα
@@ -206,12 +207,12 @@ theorem half_twist_eigen_parity :
 /-- Round trip of `α` (`RESULTS-roundtrip`, T1 and T2): `([9][10])² α ᾱ = 1` and
 `[9][10] (α + ᾱ) = δ² − 2`, both in the vacuum ring. -/
 theorem alpha_norm_trace {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α αbar : L)
-    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
-    (hαbar : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * αbar = algebraMap (Ks δ) L (q δ)) :
-    algebraMap (Ks δ) L (qint δ 9 * qint δ 10) ^ 2 * (α * αbar) = 1 ∧
-      algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * (α + αbar)
+    (hα : algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hαbar : algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * αbar = algebraMap (Ks δ) L (q δ)) :
+    algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) ^ 2 * (α * αbar) = 1 ∧
+      algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * (α + αbar)
         = algebraMap (Ks δ) L (ι δ (δ ^ 2 - 2)) := by
-  set d := algebraMap (Ks δ) L (qint δ 9 * qint δ 10)
+  set d := algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10)
   constructor
   · calc d ^ 2 * (α * αbar) = (d * α) * (d * αbar) := by ring
       _ = 1 := by rw [hα, hαbar, ← map_mul, mul_comm, q_mul_qinv, map_one]
@@ -234,10 +235,10 @@ theorem hbar_q_mul_c_q {K : Type*} [CommRing K] (qv qi c : K) (hqi : qv * qi = 1
   linear_combination (-c) * hqi + qi * hc
 
 theorem alpha_eq_vacuum_mul_hbar_c_q {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α α₀ c : L)
-    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
-    (hα₀ : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α₀ = 1)
+    (hα : algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hα₀ : algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * α₀ = 1)
     (hc : c * (algebraMap (Ks δ) L (q δ) - 1) = 1) :
-    algebraMap (Ks δ) L (qint δ 9 * qint δ 10) *
+    algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) *
       (α - α₀ * ((1 - algebraMap (Ks δ) L (qinv δ)) * c)) = 0 := by
   have hqi : algebraMap (Ks δ) L (q δ) * algebraMap (Ks δ) L (qinv δ) = 1 := by
     rw [← map_mul, q_mul_qinv, map_one]
@@ -266,10 +267,10 @@ charge, `κ = e²`, and `[9]_q[10]_q` is not a zero divisor, then `CoulombScaleG
 `α = q⁻¹/([9][10])` holds exactly when `e² = α₀ ħ_q c_q ħc`. -/
 theorem coulombScaleGap_iff_chargeNormalisation {L : Type*} [CommRing L] [Algebra (Ks δ) L]
     (D : CoulombData δ) (e2 α α₀ c : L) (hκ : algebraMap (Ks δ) L D.κ = e2)
-    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
-    (hα₀ : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α₀ = 1)
+    (hα : algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hα₀ : algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * α₀ = 1)
     (hc : c * (algebraMap (Ks δ) L (q δ) - 1) = 1)
-    (hreg : ∀ x : L, algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * x = 0 → x = 0) :
+    (hreg : ∀ x : L, algebraMap (Ks δ) L (qIntSym (q δ) (qinv δ) 9 * qIntSym (q δ) (qinv δ) 10) * x = 0 → x = 0) :
     CoulombScaleGap δ D α ↔ ChargeNormalisation δ e2 α₀ c D.hbarc := by
   have hαeq : α = α₀ * ((1 - algebraMap (Ks δ) L (qinv δ)) * c) :=
     sub_eq_zero.mp (hreg _ (alpha_eq_vacuum_mul_hbar_c_q δ α α₀ c hα hα₀ hc))

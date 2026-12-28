@@ -90,6 +90,8 @@ WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraC
 DLP_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean"
 QS_STAGGER_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/QuasiSpinSeniorityStaggering.lean"
 FCC_POISSON_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean"
+LAMB_SE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/LambSelfEnergyRealState.lean"
+LAMB_HO_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/LambHigherOrderTerms.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
@@ -407,6 +409,18 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                    "zero-fit, no blob: one nearest-neighbour pair on the FCC grid at spacing (3/2) lambda_bar_pi (N47), "
                                    "lattice Green function s (G(0) - 1) with Watson's origin value; "
                                    "conditional on FccDiscretePoissonCoulombClass"),
+    # Owner card 2026-12-27 16:22Z ("Full math PR"): the H Lamb shift along the derived chain,
+    # leading order plus 5 pi/48 (Uehling premises) plus the real-state self-energy term. Never Derived.
+    # Owner card 2026-12-27 16:51Z ("A. Full math PR"): the derived chain plus every higher-order
+    # term of the CODATA 2010 hydrogen theory, cited coefficients named as Lean classes. Never Derived.
+    "h_lamb_all_orders": ("Conditional", LAMB_HO_LEAN, "class TabulatedLambCoefficients",
+                          "derived chain plus recoil, (Z alpha)^6 self-energy and vacuum polarisation, two-loop "
+                          "and finite size (model r_E^p); closed-form and tabulated coefficients cited from CODATA 2010, "
+                          "conditional on CitedClosedFormCoefficients and TabulatedLambCoefficients"),
+    "h_lamb_derived_chain": ("Conditional", LAMB_SE_LEAN, "class RealStateCutMoment",
+                             "leading-order Bethe term plus the alpha(Z alpha)^5 vacuum-polarisation 5 pi/48 "
+                             "(Uehling premises U-a..U-d) and self-energy (139/32 - 2 ln 2) pi; "
+                             "conditional on RealStateCutMoment; higher orders not added"),
     # 2026-12-07 owner card 13:37Z ("Coulomb only, show binding cost", issue #12889): production
     # Coulomb is the FCC site sum for A >= 5 and the 0s q-Hankel ball at c = q0^2 for A <= 4.
     "mirror_coulomb": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
@@ -685,6 +699,8 @@ CONJECTURES: dict[str, list[str]] = {
     "mirror_coulomb": ["conj:site-packed-charge", "conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "coulomb_3h_3he_fcc_poisson": ["conj:fcc-discrete-poisson-coulomb"],
+    "h_lamb_derived_chain": ["conj:lamb-self-energy-real-state"],
+    "h_lamb_all_orders": ["conj:lamb-higher-order-terms", "conj:lamb-self-energy-real-state"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
     "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
     "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
@@ -1011,7 +1027,7 @@ NAMES: dict[str, str] = {
     "alpha_form_b": "fine-structure constant, Form B", "alpha_form_c": "fine-structure constant, Form C",
     "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",
     "be8_wkb_width": "beryllium-8 width", "q_beta_tritium_15_strand": "tritium beta-decay Q-value",
-    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "coulomb_3h_3he_fcc_poisson": "helium-3 to tritium Coulomb split, FCC discrete Poisson", "v_weak": "electroweak scale", "sin2_thetaw_msbar_kappa_hat": "MS-bar weak mixing angle (kappa-hat route)",
+    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "coulomb_3h_3he_fcc_poisson": "helium-3 to tritium Coulomb split, FCC discrete Poisson", "h_lamb_derived_chain": "hydrogen Lamb shift, derived chain", "h_lamb_all_orders": "hydrogen Lamb shift, all orders", "v_weak": "electroweak scale", "sin2_thetaw_msbar_kappa_hat": "MS-bar weak mixing angle (kappa-hat route)",
     "g_a_zero": "nucleon axial coupling", "g_a_shared_g": "nucleon axial coupling, shared-G form", "v_ud_cayley": "Cabibbo matrix element", "tau_n_bare": "neutron lifetime, bare phase space",
     "tau_n_coulomb": "neutron lifetime, Coulomb phase space", "tau_n_outer": "neutron lifetime with outer correction", "tau_n_inner_sym3": "neutron lifetime with inner box, 5/3 arm", "tau_n_inner_sharedg": "neutron lifetime with inner box, shared-G arm",
     "mu_p_mu_n": "proton-to-neutron moment ratio", "nuclear_rest_mass_3d": "nuclear rest masses",
