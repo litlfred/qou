@@ -5,10 +5,10 @@ import Mathlib.Analysis.Normed.Group.Basic
 /-!
 # QOU.Braiding.hecke_mass_trace — Mass via the Markov trace
 
-The categorical mass equals the Frobenius norm of the Markov trace
+The categorical mass equals the Markov trace
 of the Hecke mass element:
 
-  m(ϱ_β) = ‖tr_M(Φ_mass(β))‖_F
+  m(ϱ_β) = tr_M(Φ_mass(β))
 
 Moreover, the topological decomposition (descended + transient)
 descends to H_n(q) via the linearity of tr_M.
@@ -47,9 +47,8 @@ universe u
 
     Polymorphic in the ground field `R`.  Encodes the fibre-functor
     image: the categorical trace becomes the Markov trace, and the
-    mass integrand becomes the Hecke mass element.  The Frobenius
-    norm of `tr_M(Φ_mass)` (computed in `R`, not `ℝ`) equals the
-    categorical mass. -/
+    mass integrand becomes the Hecke mass element.  The value
+    `tr_M(Φ_mass)`, in `R`, is conjectured to equal the categorical mass. -/
 -- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
 --      — Jones, "Hecke algebra representations of braid groups and link
 --      polynomials," Ann. Math. 126 (1987). Verified against the
@@ -89,7 +88,8 @@ namespace Arch
 
     Encodes the fibre-functor image: the categorical trace becomes
     the Markov trace, and the mass integrand becomes the Hecke mass
-    element.  The norm of tr_M(Φ_mass) equals the categorical mass.
+    element.  Its absolute value |tr_M(Φ_mass)| is compared
+    with a measured mass.
 
     Per `QOU.GroundRingAnnotations`, this is the Archimedean
     realisation; the pre-Arch declaration lives in `Pre` above. -/
@@ -110,16 +110,14 @@ structure MarkovMassData where
 /-- **Trace-side mass** for `conj:hecke-mass-trace`.
 
     This is the absolute value of the Markov trace of the Hecke mass
-    element, |tr_M(Φ_mass(β))|. The conjecture is that it equals the
-    categorical mass m(ϱ_β). This definition does not prove that; it names
+    element, |tr_M(Φ_mass(β))|. The conjecture is that tr_M(Φ_mass(β))
+    equals the categorical mass m(ϱ_β), so that this is |m(ϱ_β)|. This definition does not prove that; it names
     the trace side. The theorems below are statements about this quantity.
 
     The heuristic argument for the conjecture:
     1. The fibre functor τ is exact and monoidal
     2. τ sends the categorical trace to the Markov trace (Jones)
-    3. τ sends the mass integrand to the Hecke mass element (Schur–Weyl)
-    4. The norm over ℝ is the absolute value (step 4 of the sketch
-       `rem:hecke-mass-trace-sketch`; asserted, not proved) -/
+    3. τ sends the mass integrand to the Hecke mass element (Schur–Weyl) -/
 -- Ref: [leitner2026] §4/hecke-mass-trace
 -- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
 --      — Jones, "Hecke algebra representations of braid groups and link
@@ -137,9 +135,8 @@ theorem mass_markov_upper_bound (d : MarkovMassData) :
   rw [d.trace_decomposition]
   exact abs_add_le d.descendedTrace d.transientTrace
 
-/-- Exact decomposition when both trace components are non-negative
-    (as guaranteed in the archimedean realisation, where trace values
-    are norms of holonomies and quantum dilogarithms). -/
+/-- Exact decomposition when both trace components are non-negative,
+    which is a hypothesis. -/
 -- Ref: [leitner2026] §4/hecke-mass-trace
 -- Ref: [kassel1995] Ch. X (Hecke algebras and Markov trace)
 --      — Kassel, "Quantum Groups," Springer GTM 155, 1995.

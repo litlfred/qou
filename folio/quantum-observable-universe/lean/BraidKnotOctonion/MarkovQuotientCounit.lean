@@ -201,7 +201,22 @@ end Hecke
 
 section Mass
 
-/-- **Single-level categorical mass on `H_n(q)/rad`** (convention D): the descended Ocneanu Markov
+/-- **Single-level categorical mass on `H_n(q)/rad`** (convention D), over any commutative ring
+with `q * qi = 1` and `GenericUnits q`: the descended Ocneanu Markov trace, an element of the
+ring. -/
+noncomputable def singleLevelMassOf {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (a : TraceQuot (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n)) : K :=
+  quotTrace (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n) a
+
+/-- On a representative, the mass is `wtraceOf x`. -/
+theorem singleLevelMassOf_mk {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (x : Hecke K q qi n) :
+    singleLevelMassOf hqi hq2 n
+        (x : TraceQuot (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n))
+      = wtraceOf q qi hqi hq2 n x := rfl
+
+/-- **The real case of `singleLevelMassOf`**: the descended Ocneanu Markov
 trace, an element of the field. -/
 noncomputable def singleLevelMass {q : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)

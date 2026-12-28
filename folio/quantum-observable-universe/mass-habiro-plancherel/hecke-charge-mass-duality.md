@@ -6,7 +6,7 @@ to the two Markov moves of the :refterm[braid group]{#braid-group}.
 | Restriction | Markov move | $H_n(R, q)$ element | Physical invariant |
 |---|---|---|---|
 | Horizontal | Conjugation (within a fibre) | $\rho(\beta)$ | Charge $Q$, crossing energy $\mathfrak{E}_{\mathrm{cross}}$ |
-| Vertical | Stabilisation (along the tower) | $\Phi_{\mathrm{mass}}(\beta)$ | Mass $\mathfrak{m} = \lvert \mathrm{tr}_M(\Phi_{\mathrm{mass}}(\beta)) \rvert$ |
+| Vertical | Stabilisation (along the tower) | $\Phi_{\mathrm{mass}}(\beta)$ | Mass $\mathfrak{m} = \mathrm{tr}_M(\Phi_{\mathrm{mass}}(\beta))$ |
 | Mixed | Both simultaneously | $Y(a, z)$ (vertex operator) | Full particle data |
 
 The Frobenius pairing $\langle a, b \rangle_F = \int_A \mu(a \otimes b)$
@@ -36,7 +36,7 @@ through the Frobenius form (collapsing tower data) and
 comultiplies (probing the tower depth).
 Its Markov trace
 ([mass via Markov trace](#conj:hecke-mass-trace)) gives the
-categorical mass $\mathfrak{m} = \lvert \mathrm{tr}_M(\Phi_{\mathrm{mass}}(\beta)) \rvert$,
+categorical mass $\mathfrak{m} = \mathrm{tr}_M(\Phi_{\mathrm{mass}}(\beta))$,
 a **vertical** invariant measuring resistance to
 transport through the comultiplication.
 

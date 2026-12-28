@@ -31,7 +31,7 @@ Per [Im(q) is not the EM / P_skew channel — distinct mechanisms](rem-im-q-vs-p
 
 The framework does possess an $\mathrm{Im}(q)$-sensitive observable:
 the decay Q-value $\mathfrak{Q}_\beta$. Its closed form carries the modulus on
-a single factor, so unlike the mass formula it does **not** project
+a single factor, so unlike the compared mass $|\mathfrak{m}|$ it does **not** project
 $\mathrm{Im}(q)$ away. Since $\mathfrak{Q}_\beta$ is a measured Q-value it is
 real, and $\mathrm{Im}\,\mathfrak{Q}_\beta = 0$ is one real equation on
 $(\mathrm{Re}\,q, \mathrm{Im}\,q)$.
@@ -119,7 +119,7 @@ whose Markov traces give hyperbolic volumes (Kashaev volume
 conjecture). For complex $q = |q| e^{i \arg q}$ near the unit
 circle, $\arg q$ is naturally a **chirality coordinate** —
 positive arg gives clockwise braid orientation; negative arg
-gives counterclockwise. The categorical mass formula is invariant
+gives counterclockwise. The compared mass $|\mathfrak{m}|$ is invariant
 under $q \mapsto \bar q$ (complex conjugation under modulus
 projection), consistent with mass being chirality-invariant.
 
@@ -196,8 +196,8 @@ present; the third is not.
   orders of magnitude, and the rate's overall scale is imported, because
   the weak-scale crossing count $N_v$ has not been derived.
 
-The framework's mass formula explicitly **projects away** Im(q)
-content via $|\cdot|$, so no mass observable can detect Im(q)
+The comparison of a mass with a measured value **projects away** Im(q)
+content via $|\cdot|$, so no compared mass can detect Im(q)
 directly. The candidate roles are all in **non-mass observables**.
 
 **Connection to other conjectures**

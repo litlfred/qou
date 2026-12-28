@@ -2,17 +2,17 @@ import HeckeTemperleyLieb.Algebra
 import HeckeTemperleyLieb.Hecke.MarkovTrace
 
 /-!
-# QOU.Braiding.hecke_mass_trace — `𝔪(ϱ_β) = |tr_M(Φ_mass(β))|`
+# QOU.Braiding.hecke_mass_trace — `𝔪(ϱ_β) = tr_M(Φ_mass(β))`
 
 **Conjecture** ([`conj:hecke-mass-trace`](../../../mass-theory/hecke-mass-trace.md)).
 
 *Let `(𝐂, A, τ)` be a QOU, let `ϱ : 𝟙 → A` be a vortex with braid
 representative `β ∈ B_n`, and let `Φ_mass(β) ∈ H_n(R, q)` be its
-Hecke mass element.  The categorical mass equals the norm of the
+Hecke mass element.  The categorical mass equals the
 Markov trace of the Hecke mass element:*
 
 ```
-  𝔪(ϱ_β) = | tr_M(Φ_mass(β)) |
+  𝔪(ϱ_β) = tr_M(Φ_mass(β))
 ```
 
 *Moreover the topological decomposition descends:*
@@ -26,7 +26,7 @@ infrastructure for the Markov trace, with abstract fields for the
 Hecke mass element and its descended and transient components.
 
 The class `HeckeMassTraceContext` is the conjecture carrier. Its field
-`claim_cat_mass_eq_norm_trace` is the open equality; no instance exists.
+`claim_cat_mass_eq_trace` is the open equality; no instance exists.
 The trace-level split is not assumed: `trace_split_of_phi_split` derives
 it from the element-level hypothesis `phi_split` by linearity of `tr_M`.
 Until 2026-11-20 this file carried the split as a second class field and
@@ -68,14 +68,12 @@ class HeckeMassTraceContext where
   Phi_trans : List A
   /-- The categorical mass `𝔪(ϱ_β) : R`. -/
   cat_mass : R
-  /-- The `|·| : R → R` absolute-value-like norm. -/
-  norm : R → R
   /-- **The conjecture** (`conj:hecke-mass-trace`): the categorical mass
-      equals the norm of the Markov trace of the Hecke mass element.
+      equals the Markov trace of the Hecke mass element.
       This field is the open content. No instance is constructed in the
       corpus, and nothing in this file derives it. -/
-  claim_cat_mass_eq_norm_trace :
-    cat_mass = norm (markovInst.trace Phi_mass)
+  claim_cat_mass_eq_trace :
+    cat_mass = markovInst.trace Phi_mass
   /-- **Hypothesis**: the Hecke mass element splits as its descended
       component plus the sum of its transient components. This is the
       image under `τ` of the idempotent splitting by the descent
@@ -105,8 +103,8 @@ theorem trace_foldr_add [ctx : HeckeMassTraceContext] (l : List ctx.A) :
 
     Derived from the element-level hypothesis `phi_split` and linearity of
     the Markov trace. It does not use the conjectural field
-    `claim_cat_mass_eq_norm_trace`, and it says nothing about norms: the
-    norm-level decomposition of the mass is `conj:topological-mass`. -/
+    `claim_cat_mass_eq_trace`; the decomposition of the mass itself is
+    `conj:topological-mass`. -/
 -- Ref: [kassel1995] Ch. X (Hecke algebras and Markov trace)
 theorem trace_split_of_phi_split [ctx : HeckeMassTraceContext] :
     letI := ctx.ringR

@@ -4,15 +4,13 @@ $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$ be its Hecke mass element
 ([Hecke mass element](#def:hecke-mass-element)).
 
 The categorical mass
-([mass identity](#def:mass-identity)) equals the norm of the Markov
+([mass identity](#def:mass-identity)) equals the Markov
 trace of the Hecke mass element:
 
 $$
   \mathfrak{m}(\varrho_\beta)
   \;=\;
-  \bigl\lvert
-    \mathrm{tr}_M\!\bigl(\Phi_{\mathrm{mass}}(\beta)\bigr)
-  \bigr\rvert.
+  \mathrm{tr}_M\!\bigl(\Phi_{\mathrm{mass}}(\beta)\bigr).
 $$
 
 Moreover, the splitting into descended and transient parts used in the

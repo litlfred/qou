@@ -16,7 +16,7 @@ export default conjecture({
   },
   uses: [
     // def:mass-identity is NOT listed although the statement names it (the
-    // categorical mass it equates with the trace norm): it is reached
+    // categorical mass it equates with the trace): it is reached
     // through def:hecke-mass-element, which now declares it directly.
     "def:hecke-mass-element",
     // The decomposition the proposition descends to H_n(R, q).
@@ -32,7 +32,7 @@ export default conjecture({
   // Production wiring of the conjectured mass = Markov-trace bridge: the
   // canonical mass table computes |tr_M(Φ_mass(β))| per atom via the canonical
   // Markov trace (compute_tr_m_canonical → Rust MPFR kernel), realising the
-  // |tr_M(Φ_mass)| object in production. The categorical FORM (m = |tr_M|) is
+  // |tr_M(Φ_mass)| object in production. The categorical FORM (m = tr_M) is
   // the conjecture, not a proved result (owner ruling 2026-11-20, bean
   // qou-tm3c); the archimedean MeV evaluation for
   // composites relies on the documented vol-density / Borromean machinery
