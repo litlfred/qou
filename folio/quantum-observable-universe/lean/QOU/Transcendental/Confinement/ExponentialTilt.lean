@@ -80,7 +80,7 @@ theorem tilt_mean_le (m : C(X, ℝ) →+ ℝ) (hnn : ∀ f : C(X, ℝ), (∀ x, 
   have hE : ∀ t, HasDerivAt E (E t * h) t := fun t => by
     have he : ∀ f : C(X, ℝ), NormedSpace.exp f = expC f := fun f => by
       ext x
-      have := NormedSpace.map_exp ℝ (ContinuousMap.evalAlgHom ℝ ℝ x)
+      have := NormedSpace.map_exp (ContinuousMap.evalAlgHom ℝ ℝ x)
         (continuous_eval_const x) f
       change NormedSpace.exp f x = Real.exp (f x)
       rw [Real.exp_eq_exp_ℝ]; exact this

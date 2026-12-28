@@ -56,19 +56,25 @@ lemma fderiv_clm_symm {f : E → F} {W : E → E} {u : E} (hf : ContDiffAt ℝ 2
   rw [fderiv_clm_apply h1 hW]
   simp [add_comm]
 
+/-- `mfderiv` of a map between normed spaces, on a vector. -/
+lemma mfderiv_vec (f : E → F) (u v : E) :
+    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f u v = fderiv ℝ f u v := by
+  rw [mfderiv_eq_fderiv]; rfl
+
 variable [IsManifold I 2 M]
 
 lemma loc_apply {x₀ y : M} (hy : y ∈ (extChartAt I x₀).source) (W : ∀ x : M, TangentSpace I x) :
     loc I x₀ W (extChartAt I x₀ y) = mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) y (W y) := by
   haveI : IsManifold I 1 M := .of_le (n := 2) one_le_two
-  have h1 : W y = mpullback I 𝓘(ℝ, E) (extChartAt I x₀) (loc I x₀ W) y := by
+  have h1 : W y = mpullback I 𝓘(ℝ, E) (extChartAt I x₀)
+      (mpullbackWithin 𝓘(ℝ, E) I (extChartAt I x₀).symm W (range I)) y := by
     have A : (extChartAt I x₀).symm (extChartAt I x₀ y) = y := (extChartAt I x₀).left_inv hy
-    rw [mpullback_apply, loc, mpullbackWithin_apply,
+    rw [mpullback_apply, mpullbackWithin_apply,
       ← (isInvertible_mfderiv_extChartAt hy).inverse_comp_apply_of_right,
       mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt' hy, A]
     simp only [ContinuousLinearMap.inverse_id, ContinuousLinearMap.coe_id', id_eq]
-  rw [h1, mpullback_apply]
-  exact (apply_inverse (F₁ := E) (F₂ := E) (isInvertible_mfderiv_extChartAt hy) _).symm
+  refine ((congrArg (mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) y) h1).trans ?_).symm
+  exact apply_inverse (F₁ := E) (F₂ := E) (isInvertible_mfderiv_extChartAt hy) _
 
 variable [I.Boundaryless]
 
@@ -86,7 +92,7 @@ lemma dir_eq {f : M → F} {x₀ : M} (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x₀)
       extChartAt I x₀ := by
   haveI : IsManifold I 1 M := .of_le (n := 2) one_le_two
   have h2 : ∀ᶠ u in 𝓝 (extChartAt I x₀ x₀), DifferentiableAt ℝ (f ∘ (extChartAt I x₀).symm) u :=
-    ((symm_smooth hf).eventually (by simp)).mono fun u hu => hu.differentiableAt one_le_two
+    ((symm_smooth hf).eventually (by simp)).mono fun u hu => hu.differentiableAt two_ne_zero
   filter_upwards [(continuousAt_extChartAt (I := I) x₀).eventually h2,
     extChartAt_source_mem_nhds (I := I) x₀, eventually_eventually_nhds.2
       (extChartAt_source_mem_nhds (I := I) x₀)] with y hy hs hs'
@@ -97,8 +103,8 @@ lemma dir_eq {f : M → F} {x₀ : M} (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x₀)
   have hd := mdifferentiableAt_extChartAt (I := I) (by rwa [extChartAt_source] at hs)
   rw [dir, he.mfderiv_eq, mfderiv_comp y hy.mdifferentiableAt hd]
   simp only [Function.comp_apply]
-  rw [loc_apply hs, ← mfderiv_eq_fderiv]
-  rfl
+  rw [loc_apply hs]
+  exact mfderiv_vec _ _ _
 
 variable [CompleteSpace E]
 
@@ -106,7 +112,9 @@ lemma loc_differentiableAt {x₀ : M} {W : ∀ x : M, TangentSpace I x}
     (hW : MDifferentiableAt I I.tangent (fun x => (W x : TangentBundle I M)) x₀) :
     DifferentiableAt ℝ (loc I x₀ W) (extChartAt I x₀ x₀) := by
   have h := (mdifferentiableWithinAt_univ.2 hW).differentiableWithinAt_mpullbackWithin_vectorField
-  rwa [preimage_univ, univ_inter, I.range_eq_univ, differentiableWithinAt_univ, ← I.range_eq_univ] at h
+  rw [preimage_univ, univ_inter, I.range_eq_univ] at h
+  have h' := differentiableWithinAt_univ.1 h
+  rwa [← I.range_eq_univ] at h'
 
 lemma dir_mdifferentiableAt {f : M → F} {x₀ : M} (hf : ContMDiffAt I 𝓘(ℝ, F) 2 f x₀)
     {W : ∀ x : M, TangentSpace I x}
@@ -177,12 +185,7 @@ theorem mlieBracket_smul_right {φ : M → ℝ} {x₀ : M} (hφ : MDifferentiabl
   have hp : dir I (fun x => φ x • dir I (extChartAt I x₀) W x) V x₀ =
       φ x₀ • dir I (dir I (extChartAt I x₀) W) V x₀ +
         dir I φ V x₀ • dir I (extChartAt I x₀) W x₀ := by
-    have h0 := (dir_mdifferentiableAt hf hW).hasMFDerivAt
-    have h1 := HasMFDerivAt.mfderiv (I' := 𝓘(ℝ, E)) (f := fun x => φ x • dir I (extChartAt I x₀) W x)
-      ⟨hφ.continuousAt.smul h0.1, hφ.hasMFDerivAt.2.smul h0.2⟩
-    simp only [writtenInExtChartAt, Function.comp_apply, extChartAt_to_inv,
-      extChartAt_model_space_eq_id, PartialEquiv.refl_coe, id_eq] at h1
-    exact congrArg (fun T : E →L[ℝ] E => T (V x₀)) h1
+    exact DFunLike.congr_fun (mvfderiv_fun_smul hφ (dir_mdifferentiableAt hf hW)) (V x₀)
   refine eq_of_chart ?_
   have h2 := mfderiv_mlieBracket hf hV hφW
   have h3 := mfderiv_mlieBracket hf hV hW
@@ -214,15 +217,15 @@ theorem mlieBracket_eq_zero_of_param {E₁ E₂ : Type*} [NormedAddCommGroup E�
       mfderiv I 𝓘(ℝ, E) f (Φ z) (mfderiv 𝓘(ℝ, E₁ × E₂) I Φ z w) := by
     have e1 : ∀ᶠ z in 𝓝 (u₀, v₀), MDifferentiableAt 𝓘(ℝ, E₁ × E₂) I Φ z :=
       ((contMDiffAt_iff_contMDiffAt_nhds (by simp)).1 hΦ).mono
-        fun z hz => hz.mdifferentiableAt one_le_two
+        fun z hz => hz.mdifferentiableAt two_ne_zero
     have e2 : ∀ᶠ z in 𝓝 (u₀, v₀), MDifferentiableAt I 𝓘(ℝ, E) f (Φ z) :=
       hΦ.continuousAt.eventually (((contMDiffAt_iff_contMDiffAt_nhds (by simp)).1 hf).mono
-        fun z hz => hz.mdifferentiableAt one_le_two)
+        fun z hz => hz.mdifferentiableAt two_ne_zero)
     filter_upwards [e1, e2] with z hz hz' w
-    rw [← mfderiv_eq_fderiv, mfderiv_comp z hz' hz]; rfl
+    rw [← mfderiv_vec, mfderiv_comp z hz' hz]; rfl
   have c1 : ContinuousAt (fun v : E₂ => (u₀, v)) v₀ := by fun_prop
   have c2 : ContinuousAt (fun u : E₁ => (u, v₀)) u₀ := by fun_prop
-  have hΦ1 := hΦ.mdifferentiableAt one_le_two
+  have hΦ1 := hΦ.mdifferentiableAt two_ne_zero
   -- the two second derivatives
   have k1 : dir I (dir I f V) W x₀ = fderiv ℝ (fderiv ℝ (f ∘ Φ)) (u₀, v₀) (0, b) (a, 0) := by
     have d1 : HasFDerivAt (fun v : E₂ => (u₀, v)) (ContinuousLinearMap.inr ℝ E₁ E₂) v₀ :=
