@@ -7,7 +7,7 @@ export default proof({
     "prop:quantum-observable-universe-exists",
     "def:quantum-observable-universe",
     "def:fundamental-object",
-    "lem:qou-exists-axiom-3",
+    "thm:comodule-universe",
   ],
   cites: ["woronowicz1988", "kassel1995"],
   authorNotes: [
