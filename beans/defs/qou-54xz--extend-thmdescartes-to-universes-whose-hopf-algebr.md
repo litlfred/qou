@@ -15,3 +15,5 @@ Split from qou-olms (PR 21059). The classification of lifts and terminality up t
 
 ## 2026-12-28 02:38Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).
+
+2026-12-28 04:15Z: done and checked, waiting for the owner's card (message cmsg_01H9cBvdoT3vcjHkS7QAyTqgNpTSKoZxJ3J7hMVzQ8b4A9). New block thm:descartes-hopf-algebras. The Lean was rewritten without matrices or a field, for any category of bases; bilinear forms on any finitely generated projective module. Independent review PASS, ratchets clean and preflight pass at 4ada7dd12bc on main cd992e7833e. Commit saved as /mnt/project-files/bloch-group-drafts/descartes-hopf-algebras/commit.patch. Open the PR only after the tap and after PR 21159 has merged.
