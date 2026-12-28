@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-12-28T19:22:40Z
+updated_at: 2026-12-28T19:30:48Z
 parent: qou-r9ih
 ---
 
@@ -154,3 +154,8 @@ C. Holomorphic interpolation, elementary: Lam(z) = int_{Re w = c} log(1-q^w)/(e^
 D. S_N = contour integral with kernel 1/(e^{2 pi i z}-1). Upper line Im z/N = height of the critical point X = 0.3376-0.5623i, (1-X)^3 = -X: on a horizontal line d Re f/du = 3 log|1-X| - log|X| changes sign only where |1-X|^3 = |X|, so the critical point is the only maximum for Re z/N in (1/2,1). Lower line: exponent drops at rate 5pi/3 from the real maximum 3Cl2(pi/3)/2pi, so it is below the volume.
 E. Lower bound for D: D = trefoil sum / N, and QOU.BraidsAndKnots.torus_knot_kashaev gives |K_N(T(2,3))| >= 1/2.
 The identities in A were checked numerically for N = 5, 8, 11 (40 digits).
+
+2026-12-28 (session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). Step A of the 5_2 plan is proved in Lean over any commutative ring with q^N = 1 and 1 - q^j regular for 0<j<N (trefoil_sum, fiveTwo_sum; module QCalculus/TwistSumRootOfUnity, not yet on main).
+Simpler step C, replacing the contour integral for the interpolation: with psi(u) = d/du log(1-q^u) put B(s) = sum_{k=1..N} ((k+s-N)/N) psi(s+k). psi is N-periodic, so B(s+1)-B(s) = psi(s+1), and the pole of the k=N term at s=0 cancels, so B is analytic for |Re s|<1. Then g(z) = exp(int_0^z B) satisfies g(z+1) = g(z)(1-q^{z+1}) exactly (the constant is 1 because both sides tend to g(i infinity)), g(0)=1, |g(i infinity)| = sqrt N, and for Im z>0 log g(z) - log g(i infinity) = -sum_m c_m q^{mz}/m with c_m = sum_{k=1..N} ((k-N)/N) q^{km} up to O(e^{-2 pi Im z}). Checked numerically at N=12.
+Contour: only a strip of width one is needed. P(x) = sum_l R_l(x) is a Laurent polynomial and S_N = P(1) is the residue at 0 of F(z)P(q^z)/(e^{2 pi i z}-1) over |Re z|<=1/2; the vertical sides telescope by the functional equation, and the top side unfolds to one integral of length N on a line Im z = const N.
+Step B: 1/(p)_s = (q)_{N-1-s}/N turns phi into sum_{j<J0 N} (q)_j -> 1, so D - phi/N is governed by the trefoil sum, which grows as N^(3/2).
