@@ -158,7 +158,11 @@ theorem extended_prime (v : HeightOneSpectrum A) :
   generalize (IsDedekindDomain.primesOverFinset v.asIdeal B).attach = s
   induction s using Finset.cons_induction with
   | empty => rw [Finset.prod_empty, Finset.prod_empty, Ideal.one_eq_top, coeIdeal_top]
-  | cons a s ha ih => rw [Finset.prod_cons, Finset.prod_cons, coeIdeal_mul, ih, coeIdeal_pow]
+  | cons a s ha ih =>
+    haveI := (mem_primesOver v a).1
+    haveI := (mem_primesOver v a).2
+    rw [Finset.prod_cons, Finset.prod_cons, coeIdeal_mul, ih, coeIdeal_pow,
+      ramificationIdx'_eq_ramificationIdx _ _ v.ne_bot]
 
 /-- **The ideal of the conorm.** `I(D) B = I(conorm D)`. -/
 theorem extended_chartIdeal (D : HeightOneSpectrum A →₀ ℤ) :

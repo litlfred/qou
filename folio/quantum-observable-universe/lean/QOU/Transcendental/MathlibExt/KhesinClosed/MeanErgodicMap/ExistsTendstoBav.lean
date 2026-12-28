@@ -56,7 +56,8 @@ theorem exists_tendsto_bav (hφ : MeasurePreserving φ μ μ) (hf : Integrable f
   refine ⟨P, memLp_one_iff_integrable.1 (Lp.memLp P), ?_⟩
   rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm'] at hP
   refine hP.congr fun n => ?_
-  rw [eLpNorm_one_eq_lintegral_enorm]
+  rw [eLpNorm_one_eq_lintegral_enorm
+    ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _))]
   refine lintegral_congr_ae ?_
   filter_upwards [(hmem n).coeFn_toLp] with x hx
   rw [Pi.sub_apply, hx]
