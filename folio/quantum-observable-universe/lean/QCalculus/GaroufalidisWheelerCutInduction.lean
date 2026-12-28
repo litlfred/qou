@@ -242,8 +242,8 @@ theorem modularity_on_generators :
         (∀ x, cut S x → Reg F' x) → ∀ γ : SL(2, ℤ), ¬ (γ 1 0 = 0 ∧ γ 1 1 = -1) →
           ∃ H : X → A, (∀ x, dom x → H x = Ω γ x) ∧ ∀ x, cut γ x → Reg H x := by
   have low : ∀ γ : SL(2, ℤ), ¬ (γ 1 0 = 0 ∧ γ 1 1 = -1) → γ 1 0 = 0 → γ 1 1 = 1 := fun γ h h0 => by
-    have hd := γ.det_coe
-    rw [Matrix.det_fin_two, h0, mul_zero, sub_zero] at hd
+    have hd := entries_det γ
+    rw [h0, mul_zero, sub_zero] at hd
     rcases Int.eq_one_or_neg_one_of_mul_eq_one' hd with h1 | h1
     · exact h1.2
     · exact absurd ⟨h0, h1.2⟩ h
