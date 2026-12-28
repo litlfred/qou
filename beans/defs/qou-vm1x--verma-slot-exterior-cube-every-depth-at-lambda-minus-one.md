@@ -53,3 +53,7 @@ Next routes:
   - Sears ×2 gives the reflection; Berenstein–Zwicknagl at λ = n then transfers to λ = −1.
   - Remaining: an independent check of the computer-algebra step (second implementation or Lean); endpoint checks for the other integers λ ≤ −1.
   - A math PR waits on Carl's card.
+- 2026-12-28 23:0xZ: proved for generic q, and an independent recheck plus a referee read passed. At fixed q the statement FAILS:
+  - At depth 5, the factor q⁶+q⁵−q⁴−q³−q²+q+1 (real root ≈ 1.5560) gives Λ³_σ M(−1) ≠ 0 (exact mod p, 3 primes). Depth 7 has further roots ≈ 1.4452 and 1.6635.
+  - Corrected statement: vanishing at every depth holds iff q ∉ Z, a countable set of algebraic numbers.
+  - OPEN item: is q₀ ∉ Z? The block is nonzero at q₀ for depths ≤ 23 (numerical, 60 digits). Settling it depends on the arithmetic nature of q₀.
