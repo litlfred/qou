@@ -17840,6 +17840,7 @@ import BraidKnotOctonion.SystoleTorusEveryItem
 import BraidKnotOctonion.ThreeStrandGramSpectrum
 import BraidKnotOctonion.ThreeStrandGramTower
 import BraidKnotOctonion.ThreeStrandStarForm
+import BraidKnotOctonion.FrobeniusDualThreeStrand
 import BraidKnotOctonion.MonotoneMarkovProduct
 import MathlibExt.GroupAlgebraCharacterInversion
 import MathlibExt.BlockSchurLemmas

@@ -12,9 +12,12 @@
   ],
   "label": "rem:frobenius-gram-matrix-context",
   "kind": "remark",
-  "title": "NF Markov-trace computation, operator identification via the dual, and the annihilation identity",
+  "title": "Markov traces of the normal-form basis, coefficients of braid words, and the inverse of $e^-$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix"
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
+    "papers/quantum-observable-universe/blocks/def-frobenius-dual-h3",
+    "papers/quantum-observable-universe/blocks/rem-frobenius-dual-h3-remark",
+    "papers/quantum-observable-universe/blocks/rem-frobenius-gram-matrix-spectra"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
   "tags": [
@@ -23,6 +26,7 @@
     "markov-trace",
     "operator-selection"
   ],
+  "leanRef": "qou:QOU.BraidKnot.ThreeStrandGram.frobenius_dual_every_item",
   "text": "frobenius-gram-matrix-context.md",
   "provenance": "authored"
 }

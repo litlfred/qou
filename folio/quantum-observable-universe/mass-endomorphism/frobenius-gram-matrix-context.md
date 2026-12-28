@@ -1,25 +1,4 @@
-The Frobenius self-duality $A \cong A^\vee$ induces a concrete
-bilinear form on $H_3(q)$ via the Markov trace.  The **Gram
-matrix** $G_{ij} = \mathrm{tr}_M(b_i \cdot b_j)$ over the NF
-basis encodes all interaction pairings, and its inverse
-$G^{-1}$ gives the explicit dual construction
-$K^\vee = \sum_{i,j} c_i (G^{-1})_{ij} b_j$.
-
-> **$G$ is singular on $H_3$ — read $G^{-1}$ on the
-> Temperley–Lieb quotient.** Writing $G^{-1}$ on all of $H_3(q)$
-> presupposes $\det G \neq 0$. At the Markov parameter $z = q^3/(q^2+1)$, the relation $z(q^2+1) = q^3$ forces
-> $y_{(1^3)} = 0$ identically, so the $(1^3)$ block **is** the radical of the trace
-> form, $\det G = 0$ — not "numerically singular", zero — and no inverse exists on $H_3(q)$; at $n = 3$ the corank is $1$.
->
-> The Frobenius structure itself is not lost, only relocated: the radical is a
-> two-sided ideal, so $\mathrm{tr}_M$ descends to
-> $H_3/\mathrm{rad} \cong \mathrm{TL}_3$ and the induced pairing there **is**
-> non-degenerate. Every use of $G^{-1}$ and of $K^\vee$ below should be read on
-> that $5$-dimensional quotient ($\sum \dim^2 = C_3 = 5$), not on the
-> $6$-dimensional $H_3$.
->
-> Proved: a zero-weight block lies in the radical, hence $\det G = 0$, and
-> the pairing descends to the quotient by the radical.
+The Markov trace gives $H_3(q)$ the symmetric bilinear pairing $\langle a, b\rangle_F = \mathrm{tr}_M(ab)$, and the **Gram matrix** $G_{ij} = \mathrm{tr}_M(b_i \cdot b_j)$ lists its values on the NF basis. At $z = q^3/(q^2+1)$ the determinant of $G$ is $0$, so $G$ has no inverse there. The radical is the $(1^3)$ block, a two-sided ideal, and the pairing descends to $H_3(q)/\mathrm{rad} \cong \mathrm{TL}_3(q)$, where it is non-degenerate ([the Gram spectra remark](#rem:frobenius-gram-matrix-spectra)).
 
 **Markov trace of NF basis elements**
 
@@ -43,25 +22,16 @@ At the calibrated $q_0 \approx 1.1099785828$ with $z = q^3/(q^2+1)$,
 $hz^2 + z \approx 0.6912$, and the naive $z^3 \approx 0.2300$ is off by a
 factor of 3.0.
 
-**Operator identification via the dual**
+**Coefficients of braid words, and what a dual reads**
 
-The Frobenius dual
-([Frobenius dual $K^\vee$ in $H_3(q)$](#def:frobenius-dual-h3)) exactly
-identifies each basis element with its corresponding knot operator.
-
-**Proposition (operator identification).**
-*For each NF basis element $b_k$, the pairing of $b_k^\vee$
-with the knot operators $\beta(T_{m,n})$ satisfies:*
+The $b_k$ are a basis of $H_3(q)$, so every braid word on three strands has well-defined coefficients in them, at every $z$.
 
 See [Table 2](#tbl:frobenius-gram-matrix-table2-data).
 
-*Each basis element pairs maximally with exactly one knot
-operator (the operator whose braid word contains that element).
-The dual $e^{-\vee}$ of the basis element $e^- = \sigma_0\sigma_1\sigma_0$ pairs
-with $T_{2,3}$ (trefoil) with coefficient $1$: the Frobenius dual selects
-the trefoil operator for $e^-$.*
+If $K = \sum_i c_i b_i$ has a [Frobenius dual $K^\vee$](#def:frobenius-dual-h3), then $\langle K^\vee, \sum_j x_j b_j \rangle_F = \sum_j c_j x_j$ by linearity. So when $\det G$ is a unit, pairing with the dual of $b_k$ reads the coefficient at $b_k$. At $z = q^3/(q^2+1)$ no $b_k$ has a dual ([the existence remark](#rem:frobenius-dual-h3-remark)), and the pairing alone cannot read these coefficients: adding a multiple of the $q$-antisymmetriser to an element changes its coefficients but none of its pairings.
 
-**Annihilation identity (symbolic)**
+The coefficient at $e^-$ is $1$ for the word $\sigma_0\sigma_1\sigma_0$ and $h^2$ for $(\sigma_0\sigma_1)^2\sigma_0$, whose closures are the Hopf link and the torus link $T(2,4)$. It is $0$ for $\sigma_0^3$, the word whose closure in $B_2$ is the trefoil.
 
-**Proposition.**
-*$e^- \cdot e^+ = 1$ (the identity), for all $q$.*
+**Inverse of $e^-$**
+
+The braid $e^- = \sigma_0\sigma_1\sigma_0$ is invertible, and $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with $\sigma_i^{-1} = \sigma_i - h$ satisfies $e^- \cdot e^+ = 1$ for all $q$.
