@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/swap-pair-flat-direction",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/swap-pair-flat-direction"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "95514a0612da",
+          "ts": "819b7fb1880e",
+          "lean": "6870ab9407ca",
+          "lean_statement": "8609fc4407b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f3a22ea9dd3fceb5b1b1dd1a58b78d5bc2e97ad",
+        "evidence": "Blind review 2026-12-28 in two rounds: every numbered item compared with the Lean theorem (definitions, signs, factors), identities recomputed",
+        "notes": "The first round found items the Lean theorem did not cover and prose errors; both fixed. The second round passes the statement and the proof."
+      }
+    ]
+  }
+}
