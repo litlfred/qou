@@ -61,7 +61,7 @@ theorem prop1_3_part3 : Prop1_3_part3 := by
       simp
     have hqk : 0 < ‖q‖ ^ (k + 1) := zpow_pos hqpos _
     refine ⟨n, hn, t, ((c * Units.mk0 (p n) (hp n) ^ (k + 1) : ℂˣ) : ℂ), Units.ne_zero _, hg,
-      ?_, ?_, ⟨by first | exact e | simpa [resE, Units.mk0_val, Function.comp_def] using e | (convert e using 2 <;> simp [resE, Units.mk0_val])⟩⟩
+      ?_, ?_, ⟨by rw [resE, Units.mk0_val]; exact e⟩⟩
     · rw [hnorm]
       have h1 := mul_lt_mul_of_pos_right hk1 hqk
       rwa [inv_zpow, zpow_add_one₀ hqpos.ne', ← mul_assoc,
@@ -70,7 +70,9 @@ theorem prop1_3_part3 : Prop1_3_part3 := by
       have h1 := mul_le_mul_of_nonneg_right hk2 hqk.le
       rwa [inv_zpow, inv_mul_cancel₀ hqk.ne'] at h1
   · rintro n hn t c hc n' hn' t' c' hc' - h1 h2 - h1' h2' ⟨e⟩ ⟨e'⟩
-    have f := QCalculus.VanDerPutReversat.DiffIso.symmTrans e e'
+    have f := QCalculus.VanDerPutReversat.DiffIso.symmTrans (φ := phiR (Units.mk0 q hq))
+      (DM := D) (DN := resER (Units.mk0 q hq) n hn t (Units.mk0 (p n) (hp n)) (Units.mk0 c hc))
+      (DP := resER (Units.mk0 q hq) n' hn' t' (Units.mk0 (p n') (hp n')) (Units.mk0 c' hc')) e e'
     obtain rfl := QCalculus.VanDerPutReversat.dim_of_iso hn hn' f
     obtain ⟨rfl, N, hN⟩ := QCalculus.VanDerPutReversat.unique_of_iso hn (hp' n hn) f
     have hN' : c ^ n = c' ^ n * q ^ N := by simpa using congrArg Units.val hN

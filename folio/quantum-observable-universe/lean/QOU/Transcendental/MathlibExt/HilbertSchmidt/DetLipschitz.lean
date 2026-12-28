@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.MathlibExt.HilbertSchmidt.HadamardDet
-import Mathlib.Analysis.NormedSpace.Alternating.Basic
+import Mathlib.Analysis.Normed.Module.Alternating.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!

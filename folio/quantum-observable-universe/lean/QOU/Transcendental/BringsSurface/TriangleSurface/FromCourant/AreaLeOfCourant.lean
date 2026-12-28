@@ -28,7 +28,8 @@ most `4πr(1 - 1/p - 1/q - 1/r)`. -/
 theorem area_le_of_courant (hC : CourantTwoDomains) {p q r : ℕ} (hp : 2 ≤ p) (hpq : p ≤ q)
     (hqr : q ≤ r) {Λ : Subgroup SL(2, ℝ)} (hΛ : IsTriangleSurface p q r Λ) {D : Set ℍ}
     (hD : IsFundamentalSet Λ D) {l : ℝ} (hl : IsFirstEigenvalue Λ l) {f : ℍ → ℝ}
-    (hf : IsEigenfunction Λ l f) (hchar : ∀ g ∈ Λ.normalizer, ∃ c : ℝ, ∀ z, f (g • z) = c * f z) :
+    (hf : IsEigenfunction Λ l f)
+    (hchar : ∀ g ∈ Subgroup.normalizer (Λ : Set SL(2, ℝ)), ∃ c : ℝ, ∀ z, f (g • z) = c * f z) :
     area D ≤ ENNReal.ofReal (4 * Real.pi * r * (1 - 1 / p - 1 / q - 1 / r)) := by
   obtain ⟨hneg, hfree, Γ, hΓ, hle, hnormal, hfin⟩ := hΛ
   obtain ⟨hf0, hfinv, hfe⟩ := hf
@@ -39,7 +40,8 @@ theorem area_le_of_courant (hC : CourantTwoDomains) {p q r : ℕ} (hp : 2 ≤ p)
   have hA := h.isReflectionAction
   obtain ⟨o, ε, hε, hball⟩ := hT.exists_ball
   have ho := hball (Metric.mem_ball_self hε)
-  have hnorm : Γ ≤ Λ.normalizer := (Subgroup.normal_subgroupOf_iff_le_normalizer hle).1 hnormal
+  have hnorm : Γ ≤ Subgroup.normalizer (Λ : Set SL(2, ℝ)) :=
+    (Subgroup.normal_subgroupOf_iff_le_normalizer hle).1 hnormal
   have hcΓ : ∀ g ∈ Γ, ∃ c : ℝ, ∀ z, f (g • z) = c * f z := fun g hg => hchar g (hnorm hg)
   obtain ⟨F, hF0, hFe, hFinv, hFW⟩ := hE.exists_symmetric hf0 hfe hcΓ hle hfinv
   have hact : ∀ g ∈ Λ, ∃ w : (triangleMatrix p q r hp hq hr).Group, ∀ z : ℍ, w • z = g • z := by

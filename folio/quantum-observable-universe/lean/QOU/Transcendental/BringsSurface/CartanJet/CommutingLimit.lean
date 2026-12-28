@@ -35,8 +35,8 @@ theorem tendsto_orderedProd_commuting {ι : Type*} (I : Finset ι) (E : ι → A
   let b : ι → ℝ → ℂ := fun i => IccExtend zero_le_one ((Icc (0 : ℝ) 1).restrict (a i))
   have hb : ∀ i ∈ I, Continuous (b i) := fun i hi =>
     (continuousOn_iff_continuous_restrict.mp (ha i hi)).Icc_extend'
-  have hab : ∀ i, ∀ t ∈ Icc (0 : ℝ) 1, b i t = a i t := fun i t ht => by
-    simp [b, IccExtend_of_mem _ _ ht]
+  have hab : ∀ i, ∀ t ∈ Icc (0 : ℝ) 1, b i t = a i t := fun i t ht =>
+    IccExtend_of_mem _ _ ht
   let F : ι → ℝ → ℂ := fun i t => ∫ s in (0 : ℝ)..t, b i s
   have hU : IsLinearFundSol (fun t => ∑ i ∈ I, a i t • E i)
       fun t => exp (∑ i ∈ I, F i t • E i) := by
@@ -48,6 +48,6 @@ theorem tendsto_orderedProd_commuting {ι : Type*} (I : Finset ι) (E : ι → A
     intervalIntegral.integral_congr fun t ht => hab i t (by rwa [uIcc_of_le zero_le_one] at ht)
   simp only [← hF1]
   exact tendsto_eulerOrderedProd_isFundSol
-    (continuousOn_finset_sum _ fun i hi => (ha i hi).smul continuousOn_const) hU
+    (continuousOn_finsetSum _ fun i hi => (ha i hi).smul continuousOn_const) hU
 
 end QOU.Transcendental.BringsSurface

@@ -46,7 +46,8 @@ variable [LieModule ℝ (PlacesLie V W) M]
 
 /-- The relative cohomology `Hⁿ(𝔤¹, K; M)`. -/
 noncomputable abbrev normOneCohomology (n : ℕ) : ModuleCat ℝ :=
-  relCohomology (isTraceForm_places V W).kerK (IsTraceForm.kerSymmetries
+  relCohomology (IsTraceForm.kerK (σ := (trivialSymmetries (placesConj V W) M).onLie)
+    (isTraceForm_places V W)) (IsTraceForm.kerSymmetries
     (T := trivialSymmetries (placesConj V W) M) (isTraceForm_places V W)) n
 
 variable [Module ℂ M] [IsScalarTower ℝ ℂ M]

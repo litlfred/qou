@@ -101,7 +101,6 @@ theorem state_eq_near {G : ℂ → ℂ → ℂ}
       rw [mul_assoc (2 * Real.pi * I), ei, show -((ζ - b + m * b + n * b⁻¹) * b) =
         -((ζ - b) * b) + (-m : ℤ) * b ^ 2 + (-n : ℤ) by push_cast; field_simp; ring,
         e_add, e_add, per, mul_one, pw] at this
-      dsimp only
       rw [← this]
       push_cast
       congr 2 <;> ring) (fun m n => by
@@ -109,7 +108,6 @@ theorem state_eq_near {G : ℂ → ℂ → ℂ}
       rw [mul_assoc (2 * Real.pi * I), ei, show -((ζ - b + m * b + n * b⁻¹) * b⁻¹) =
         -((ζ - b) * b⁻¹) + n * (-1 / b ^ 2) + (-m : ℤ) by push_cast; field_simp; ring,
         e_add, e_add, per, mul_one, pw] at this
-      dsimp only
       rw [← this]
       push_cast
       congr 2 <;> ring)

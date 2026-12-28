@@ -32,7 +32,7 @@ theorem analyticAt_stateStrip {h : ℝ} {b ζ : ℂ} (hb : 0 < b.re) (ha : Admis
         fderiv ℂ (fun p : ℂ × ℂ => regExtension p.1 p.2) (p.2, 0)) (ζ, b) :=
       AnalyticAt.comp (g := fderiv ℂ (fun p : ℂ × ℂ => regExtension p.1 p.2))
         (f := fun p : ℂ × ℂ => (p.2, (0 : ℂ))) hR.fderiv (analyticAt_snd.prod analyticAt_const)
-    exact ((ContinuousLinearMap.apply ℂ ℂ ((0, 1) : ℂ × ℂ)).analyticAt _).comp' this
+    exact ((ContinuousLinearMap.apply ℂ ℂ ((0, 1) : ℂ × ℂ)).analyticAt _).fun_comp this
   have r3 : AnalyticAt ℂ (fun p : ℂ × ℂ => p.2⁻¹) (ζ, b) := analyticAt_snd.inv hb0
   refine (analyticAt_lineState hb (goodLine_left hb h0 a1 a2) a3).add ?_
   refine analyticAt_const.mul ((((analyticAt_const (v := (2 : ℂ))).mul r1).mul r2).add
