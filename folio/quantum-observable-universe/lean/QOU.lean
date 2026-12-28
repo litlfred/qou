@@ -1474,6 +1474,7 @@ import MathlibExt.InjectiveSquareRegular
 import MathlibExt.IntegerGroup
 import MathlibExt.IntegerLattice
 import MathlibExt.InvariantTensor
+import MathlibExt.InvariantTraceFieldStatements
 import MathlibExt.InverseCosetFunction
 import MathlibExt.JetProlongationTheorem
 import MathlibExt.KLR.Grading
