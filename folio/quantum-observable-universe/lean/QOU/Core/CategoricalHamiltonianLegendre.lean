@@ -549,4 +549,28 @@ theorem three_unit_chart_bridge (m_e q : K) (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
 
 end FieldCorollaries
 
+/-- **Every item of the degree-split page.** Write `v = ι_ξ∇`, `hbar_q = 1 − q⁻¹` and
+`𝒟 = q⁻¹∇ + hbar_q v`. The categorical Lagrangian `𝒟² + ψ* ⊗ 𝒟ψ` is `L₂ + L₁ + L₀` with
+`L₂ = hbar_q² v²`, `L₁ = q⁻¹ hbar_q (∇v + v∇) + hbar_q (ψ* ⊗ vψ)` and
+`L₀ = q⁻² ∇² + q⁻¹ (ψ* ⊗ ∇ψ)`, and `2L₂ + L₁ − L` is `L₂ − L₀`. -/
+theorem degree_split_every_item {R : Type*} [CommRing R] {C : Type u} [Category.{v} C]
+    [MonoidalCategory C] [BraidedCategory C] [Preadditive C] [Linear R C] {fh : FrobeniusHopfData C}
+    (L : CategoricalLagrangian R C fh) :
+    let qi := L.dirac.qinv
+    let hbar := 1 - L.dirac.qinv
+    let D := L.dirac.nablaEndo
+    let r := L.dirac.reeb
+    let L₂ := hbar ^ 2 • (r ≫ r)
+    let L₁ := (qi * hbar) • (D ≫ r + r ≫ D) + hbar • (L.costate ≫ L.state ≫ r)
+    let L₀ := qi ^ 2 • (D ≫ D) + qi • (L.costate ≫ L.state ≫ D)
+    L.dirac.q * qi = 1 ∧ L.dirac.dirac = qi • D + hbar • r ∧
+      L.lagrangian = L₂ + L₁ + L₀ ∧ (2 : R) • L₂ + L₁ - L.lagrangian = L₂ - L₀ := by
+  intro qi hbar D r L₂ L₁ L₀
+  have h : L.lagrangian = L₂ + L₁ + L₀ := by
+    rw [lagrangian_reeb_degree_decomposition L]
+    simp only [reebSqTerm, reebLinearTerm, spatialZeroTerm, L₂, L₁, L₀, qi, hbar, D, r, sq]
+  refine ⟨L.dirac.q_unit, L.dirac.dirac_formula, h, ?_⟩
+  rw [h, two_smul]
+  abel
+
 end QOU.Core.CategoricalHamiltonianLegendre

@@ -129,4 +129,14 @@ theorem t2_knot_iff_odd_link_iff_even (n : ℕ) :
       rw [Nat.gcd_comm, Nat.gcd_mul_left_add_left]; rfl
     rw [this]; omega
 
+/-- **Every item of the knot-or-link page.** For `n ≥ 2` the closure of `σ₀ⁿ ∈ B₂` has `gcd(2, n)`
+components; it is a knot if and only if `n` is odd, and a two-component link if and only if `n` is
+even. -/
+theorem knot_link_every_item (n : ℕ) (_ : 2 ≤ n) :
+    closureComponents (braidPerm 1 (t2Braid n)) = Nat.gcd 2 n ∧
+    (closureComponents (braidPerm 1 (t2Braid n)) = 1 ↔ Odd n) ∧
+    (closureComponents (braidPerm 1 (t2Braid n)) = 2 ↔ Even n) := by
+  rw [Nat.odd_iff, Nat.even_iff]
+  exact ⟨t2_closure_components n, t2_knot_iff_odd_link_iff_even n⟩
+
 end QOU.BraidsAndKnots.FermionBosonKnotLink
