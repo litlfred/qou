@@ -32,7 +32,7 @@
     "schur-simplicity",
     "transcription"
   ],
-  "leanRef": "qou:QOU.StandardModel.n68_iff_transcription_faithful",
+  "leanRef": "qou:QOU.StandardModel.fundamental_object_simple_observable_quotient",
   "text": "fundamental-object-simple-observable-quotient.md",
   "provenance": "authored"
 }
