@@ -237,6 +237,8 @@ export default chapter({
         "knot-cyclotomic-expansion",
         "knot-cyclotomic-expansion-proof",
         "coloured-jones-borromean-rings",
+        "ladder-recursion-from-q-difference",
+        "ladder-recursion-from-q-difference-proof",
         "q-beta-c-k-recursion-from-habiro-q-difference",
       ],
     }),
