@@ -117,4 +117,38 @@ theorem evenPart_odd_moment_zero (hn : Even n) (y : Fin n → K) (htr : ∑ i, y
     rw [two_nsmul]; nth_rewrite 1 [h]; ring
   exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
 
+/-- **Chiral matter forces an odd number of strands.** Matter is the even part, and the conjugate of
+a state `S` is its complement.
+1. `|Sᶜ|` is even exactly when `|S|` and `n` have the same parity.
+2. For `n` even every conjugate of a matter state is matter; for `n` odd none is.
+3. The matter part equals its conjugate exactly when `n` is even.
+4. For `n` even and a traceless charge `y`, the conjugate has the opposite charge, sums over matter
+   of any function of the charge are even in the charge, and all odd moments vanish when the charge
+   ring has no additive torsion.
+5. No matter state has a matter conjugate exactly when `n` is odd. -/
+theorem odd_strands_force_chirality :
+    (∀ S : Finset (Fin n), Even #Sᶜ ↔ (Even #S ↔ Even n)) ∧
+    ((Even n → ∀ S ∈ evenPart n, Sᶜ ∈ evenPart n) ∧
+      (Odd n → ∀ S ∈ evenPart n, Sᶜ ∉ evenPart n)) ∧
+    ((evenPart n).image compl = evenPart n ↔ Even n) ∧
+    (∀ {K : Type*} [CommRing K] (y : Fin n → K), ∑ i, y i = 0 →
+      (∀ S, stateCharge y Sᶜ = -stateCharge y S) ∧
+      (Even n → (∀ {M : Type*} [AddCommMonoid M] (f : K → M),
+          ∑ S ∈ evenPart n, f (stateCharge y S) = ∑ S ∈ evenPart n, f (-stateCharge y S)) ∧
+        ((∀ (m : ℕ) (x : K), m • x = 0 → m = 0 ∨ x = 0) → ∀ k, Odd k →
+          ∑ S ∈ evenPart n, stateCharge y S ^ k = 0))) ∧
+    ((∀ S ∈ evenPart n, Sᶜ ∉ evenPart n) ↔ Odd n) := by
+  refine ⟨fun S => (even_card_compl_iff S).trans Iff.comm, ⟨evenPart_dichotomy.1, fun h =>
+    evenPart_dichotomy.2 (Nat.not_even_iff_odd.2 h)⟩, evenPart_image_compl_eq_iff,
+    fun {K _} y hy => ⟨stateCharge_compl y hy, fun hn => ⟨fun {M _} f => ?_, fun ht k hk => ?_⟩⟩,
+    ⟨fun h => ?_, fun h => evenPart_dichotomy.2 (Nat.not_even_iff_odd.2 h)⟩⟩
+  · conv_lhs => rw [← evenPart_image_compl_eq_iff.2 hn]
+    rw [sum_image fun a _ b _ h => compl_injective h]
+    exact sum_congr rfl fun S _ => by rw [stateCharge_compl y hy]
+  · haveI : NoZeroSMulDivisors ℕ K := ⟨fun {m x} h => ht m x h⟩
+    exact evenPart_odd_moment_zero hn y hy k hk
+  · by_contra hn
+    have h0 : (∅ : Finset (Fin n)) ∈ evenPart n := mem_evenPart.2 (by simp)
+    exact h ∅ h0 (evenPart_dichotomy.1 (Nat.not_odd_iff_even.1 hn) ∅ h0)
+
 end QOU.StandardModel.OddStrands

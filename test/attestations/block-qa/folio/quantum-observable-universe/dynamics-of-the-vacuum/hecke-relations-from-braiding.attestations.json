@@ -122,6 +122,22 @@
         },
         "reviewed_tree": "50d779609424429d93642880de44d147e650656c",
         "evidence": "Citations replaced by links to proved statements; the statements of the block are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "0ba35f76cab8",
+          "ts": "4eeb99aee5e4",
+          "lean": "af413e89302b",
+          "lean_statement": "c69220cd6dd9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
+        "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
       }
     ]
   }

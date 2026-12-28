@@ -294,6 +294,22 @@
         "reviewed_at": "2026-12-22T15:48:52.000Z",
         "reviewed_sha": "bf9ccbda1112e8edb1da9ef5ded715d3fdafdea3",
         "notes": "Read again after the link target of def:q-flat-connection was corrected (.md and .ts; the Lean is unchanged). Statement (a) is QFlatPair.structure_equation, proved from semilinearity and commuting shifts; 'K annihilates every section flat in both directions' is curvature_smul_flat. Statement (b) is commutator_eq_qflat_curvature (lean.ref): the pair A_i = 1 + dq_i has curvature obsCommutator dq1 dq2, which equals P.Fq; it needs only sigma1 dq2 = dq2 and sigma2 dq1 = dq1, weaker than the .md hypothesis. Consequences 1 and 2 are agree_iff_flat and curvature_antisymm. The narrative proof follows the same steps. The fermionic question is stated as a separate conjecture and not claimed here."
+      },
+      {
+        "field_hash": {
+          "md": "c5c34f3118e1",
+          "ts": "bcaca1b889ec",
+          "lean": "6fc872fd569d",
+          "lean_statement": "b16c87dd7260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
+        "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
       }
     ],
     "proof-rater-strategy-clarity": [
