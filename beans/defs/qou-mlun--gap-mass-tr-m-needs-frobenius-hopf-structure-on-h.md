@@ -35,3 +35,7 @@ BraidKnotOctonion/BraidTraceWtrace.lean, sorry-free, standard axioms, lean-direc
 
 ## 2026-12-28 05:18Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).
+
+## 2026-12-28 05:30Z: plan (thread "Correct the q-dilogarithm tower results")
+Re-measured on main 30b6beaa4d1: the sentence "modulus = bar-even" is already gone; rem:categorical-mass-markov-framing says the modulus is not the bar-even part. def:mass-identity is ring-valued (owner ruling 2026-11-27), so the modulus belongs to the comparison only; prop:categorical-mass-markov still defines the mass with it.
+In work: (1) the Frobenius object V^n ⊗ (V^n)* of a pivotal category: its form is the counit, density u = 1, and the mass of the cycle named by f is the quantum trace of f, so M1-M5 follow; (2) the forms compatible with adding strands are the scalar multiples of this one (answers qou-xapv); (3) for every Markov trace with parameter z, n >= 2, any commutative ring: the descended trace is not the counit of a weak bialgebra either, unless (z-q)(z+1/q) = 0.
