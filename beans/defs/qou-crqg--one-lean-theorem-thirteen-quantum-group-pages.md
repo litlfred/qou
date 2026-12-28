@@ -2,7 +2,7 @@
 # qou-crqg
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: thirteen pages on quantum groups, braids and the Habiro ring"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -36,3 +36,5 @@ Notes, no change asked:
 `Integrable` for the module of the empty partition is now the first conjunct of item 2 of `basic_module_crystal_base`. Head e323d1466e7279a91a7cd07df9e3d60347661be3, PR #21062.
 
 **Condition settled, read at e323d1466e.** The structure `Integrable` for the module of the empty partition is now the first conjunct of item 2 of `basic_module_crystal_base`: the weight shifts, E_i F_i − F_i E_i = [⟨h_i, μ⟩] on the weight space μ, and local nilpotency. Recompiled; the axioms are still propext, Classical.choice and Quot.sound.
+
+Merged into main 2026-12-28.

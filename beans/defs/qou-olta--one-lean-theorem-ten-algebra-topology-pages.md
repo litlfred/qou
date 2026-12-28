@@ -2,7 +2,7 @@
 # qou-olta
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: ten pages (torus links, zeta products, modular categories, Hecke trace)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -32,3 +32,5 @@ Notes, no change asked:
 - `observable_mtc_modular` states S² for the first twist only. For the second twist it follows at once, since the signs form a diagonal matrix with square 1.
 - The twist and the double braiding of V_1 are stated for `strand`, the object of one strand, which is V_1 because the first Jones–Wenzl projection is the identity.
 - `jones_trace_form_nondegenerate`: `qd q t i` is [i + 1] and M = n + 1, so the ranges of r and of the primes case are those of the page. The remark about zero divisors is included.
+
+Merged into main 2026-12-28.

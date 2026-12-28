@@ -2,7 +2,7 @@
 # qou-gvfx
 $schema: bean/1.0.0
 title: "Correct two claims: Garside closure has volume 0 (Hopf link); braid action on V^n proved faithful only for n = 3"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -47,3 +47,5 @@ One clause, knot-particle-dictionary, last new sentence: the summands of V^{⊗n
 2026-12-28: the Markov parameter is stated in knot-particle-dictionary: head 6017f31b54b203323990bb1e4e7fdaf945cce6a1.
 
 **Clause settled, read at 6017f31b54.** The sentence names the two-row parameter z = q³/(q² + 1).
+
+Merged into main 2026-12-28.
