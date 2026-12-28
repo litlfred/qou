@@ -18712,7 +18712,6 @@ import QOU.BraidsAndKnots.CyclicQuantumDilog
 import QOU.BraidsAndKnots.EpsMObstruction
 import QOU.BraidsAndKnots.HeckeQuantumInvolutionBlock
 import QOU.BraidsAndKnots.HeckeS3BringBridge
-import QOU.BraidsAndKnots.KazhdanLusztigClassicalLimit
 import QOU.BraidsAndKnots.LaurentWalkCompute
 import QOU.BraidsAndKnots.LeptonSlotRestartIndependence
 import QOU.BraidsAndKnots.LinkCarrierHecke
