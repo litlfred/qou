@@ -164,7 +164,7 @@ third is the observable.
 |---|---|---|---|
 | $\mathcal{M}(K)$ | the **endomorphism** of the knot object | $\mathrm{End}_{\mathbf{C}}(X_K)$, i.e. $X_K \to X_K$ | **mass endomorphism** |
 | $\Phi_{\mathrm{mass}}(\beta)$ | the **Hecke mass element** | an element of $H_n(R, q)$ | **Hecke mass element** (never "endomorphism") |
-| $\mathfrak{m}(\varrho)$ | the observable mass | a scalar from $\lvert\mathrm{tr}_M(\rho(\beta))\rvert$ ($\mathrm{VolDensity}$ in relative binding ratios; $\mathrm{Vol}(4_1)/\hbar_q^2$ carrier on nucleons) | **categorical mass functional** |
+| $\mathfrak{m}(\varrho)$ | the observable mass | a scalar from $\mathrm{tr}_M(\rho(\beta))$ ($\mathrm{VolDensity}$ in relative binding ratios; $\mathrm{Vol}(4_1)/\hbar_q^2$ carrier on nucleons) | **categorical mass functional** |
 
 - **Reserve "mass endomorphism" for $\mathcal{M}(K)$.** It is a genuine
   endomorphism only in the Reshetikhin–Turaev **long-knot (1–1 tangle)** sense
@@ -186,7 +186,7 @@ third is the observable.
   left-regular map is faithful unconditionally.
 - **$\mathfrak{m}$ is a functional, not an endomorphism.** The Markov trace
   $\mathrm{tr}_M \colon H_n \to R$ is a trace functional \cite{jones1987,
-  geckpfeiffer2000}; the modulus collapses $\mathcal{M}$ to a number. Note
+  geckpfeiffer2000}; the trace collapses $\mathcal{M}$ to a number. Note
   $\mathrm{tr}_M(a) \neq \mathrm{tr}(L_a)$: the Markov trace is the *quantum*
   trace, not the regular-representation trace.
 
