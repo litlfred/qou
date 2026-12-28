@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3612",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
+  "decides": "What should N28 say about time?",
+  "statement": "N28 lists both real forms. On SU_q(2) the inner form is the time direction of the metric, on SU_q(1,1) the diagonal loop is, and which one is a choice. This replaces the answer \"Read gravity on the cover\" of the same day. A draft pull request is opened; nothing is merged.",
+  "topics": [
+    "named-choices",
+    "gravity"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:gravity-on-cover-thread",
+      "name": "Gravity on the universal cover thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "List both forms",
+      "chosen": true
+    },
+    {
+      "label": "Adopt the cover",
+      "chosen": false
+    },
+    {
+      "label": "Keep N28 as it is",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEKjzmivGingnkm4oaJSUZe"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1109"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "gravity-on-cover-thread",
+        "displayName": "Gravity on the universal cover thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
