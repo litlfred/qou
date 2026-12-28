@@ -30,3 +30,7 @@ strength v₀ it doubles the median error and makes every band more overbound. T
 T9's binding-reducing |N − Z|/A term; it has the opposite sign relative to where the residual is.
 
 Nothing is wired. The premise remains a Reading, and no Lean class is drafted for it.
+
+Update 2026-12-28: the script now runs in exact rational arithmetic. At 50 digits, rounding had split some
+residuals that are exactly equal, so tied ranks were not averaged; the Spearman coefficient is 0.237111, not
+0.237112. Every other number and all four prediction verdicts are unchanged.
