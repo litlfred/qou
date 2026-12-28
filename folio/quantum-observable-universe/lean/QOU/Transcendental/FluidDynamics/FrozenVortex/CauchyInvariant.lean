@@ -48,12 +48,12 @@ theorem vform_flow {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : ∀ a b, B a b = B b 
     (hV r hr (φ (r, y))).comp (r, y) (hq r hr y)
   have dq : ∀ r ∈ I, ∀ y p, fderiv ℝ q (r, y) p = (p.1, fderiv ℝ φ (r, y) p) := fun r hr y p => by
     have := (hasFDerivAt_fst (𝕜 := ℝ) (p := (r, y))).prodMk
-      ((hφ r hr y).differentiableAt one_le_two).hasFDerivAt
+      ((hφ r hr y).differentiableAt two_ne_zero).hasFDerivAt
     rw [this.fderiv]; rfl
   have dU : ∀ r ∈ I, ∀ y p, fderiv ℝ U (r, y) p
       = fderiv ℝ V (r, φ (r, y)) (p.1, fderiv ℝ φ (r, y) p) := fun r hr y p => by
-    have := ((hV r hr (φ (r, y))).differentiableAt one_le_two).hasFDerivAt.comp (r, y)
-      ((hq r hr y).differentiableAt one_le_two).hasFDerivAt
+    have := ((hV r hr (φ (r, y))).differentiableAt two_ne_zero).hasFDerivAt.comp (r, y)
+      ((hq r hr y).differentiableAt two_ne_zero).hasFDerivAt
     rw [show fderiv ℝ U (r, y) = _ from this.fderiv, ContinuousLinearMap.comp_apply, dq r hr y]
   have key : ∀ r ∈ I, HasDerivAt (fun r => vform B V (r, φ (r, x)) (fderiv ℝ φ (r, x) (0, a))
       (fderiv ℝ φ (r, x) (0, b))) 0 r := by
@@ -71,7 +71,7 @@ theorem vform_flow {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : ∀ a b, B a b = B b 
     have hh1 : DifferentiableAt ℝ (fderiv ℝ h) (q (r, x)) :=
       ((hh r hr (φ (r, x))).fderiv_right (m := 1) one_add_one_eq_two.le).differentiableAt (by simp)
     have hU1 : DifferentiableAt ℝ (fderiv ℝ U) (r, x) :=
-      ((hU r hr x).fderiv_right (m := 1) one_add_one_eq_two.le).differentiableAt le_rfl
+      ((hU r hr x).fderiv_right (m := 1) one_add_one_eq_two.le).differentiableAt (by simp)
     have force : ∀ c d, B (fderiv ℝ (fun z => fderiv ℝ U z (1, 0)) (r, x) (0, c)) d
         = -fderiv ℝ (fderiv ℝ h) (q (r, x)) (0, fderiv ℝ φ (r, x) (0, c)) (0, d) := by
       intro c d
@@ -84,7 +84,7 @@ theorem vform_flow {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : ∀ a b, B a b = B b 
         ((B.flip d).hasFDerivAt).comp (r, x)
           (hU1.clm_apply (differentiableAt_const _)).hasFDerivAt
       have m : HasFDerivAt (fun z => -fderiv ℝ h (q z) (0, d)) _ (r, x) :=
-        ((hh1.hasFDerivAt.comp (r, x) ((hq r hr x).differentiableAt one_le_two).hasFDerivAt).clm_apply
+        ((hh1.hasFDerivAt.comp (r, x) ((hq r hr x).differentiableAt two_ne_zero).hasFDerivAt).clm_apply
           (hasFDerivAt_const (0, d) (r, x))).neg
       have e := congrArg (fun L => L (0, c)) ((l.congr_of_eventuallyEq ev.symm).unique m)
       simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,

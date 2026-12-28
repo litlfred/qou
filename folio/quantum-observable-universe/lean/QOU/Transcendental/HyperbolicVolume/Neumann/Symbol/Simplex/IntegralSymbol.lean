@@ -49,7 +49,7 @@ theorem integral_symbol_corner {f g : (Fin 2 → ℝ) → ℂ} {U : Set (Fin 2 �
       have hF := (h1 hf r hr').hasFDerivAt
       have hG := (h1 hg r hr').hasFDerivAt
       have hF' := (((hd hf i).contDiffAt (hU.mem_nhds hr')).differentiableAt (by simp)).hasFDerivAt
-      have hG' := (((hd hg i).contDiffAt (hU.mem_nhds hr')).differentiableAt le_rfl).hasFDerivAt
+      have hG' := (((hd hg i).contDiffAt (hU.mem_nhds hr')).differentiableAt one_ne_zero).hasFDerivAt
       refine (congrArg (fun T : (Fin 2 → ℝ) →L[ℝ] ℂ => T (Pi.single j 1)) (((hF.mul hG').sub (hG.mul hF')).mul_const (2 : ℂ)⁻¹).fderiv).trans ?_
       simp
       ring

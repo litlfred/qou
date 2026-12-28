@@ -36,14 +36,14 @@ fixed unit `G` and multiplies `σ_j` by `exp(2πi κ v_{j,j+1})`. Everything tha
 theorem monodromyRep_addPairs_σ (h : D.Pairs w) :
     ∃ G : Aˣ, (∀ c : A, (∀ a b, Commute c (w a b)) → Commute c (G : A)) ∧ ∀ j : Fin m,
         ((D.addPairs h).monodromyRep κ (σ j) : A) =
-      G * (D.monodromyRep κ (σ j) * NormedSpace.exp ℂ ((2 * Real.pi * I *
+      G * (D.monodromyRep κ (σ j) * NormedSpace.exp ((2 * Real.pi * I *
           κ) • w j.castSucc j.succ)) *
         ↑G⁻¹ := by
   have hcl : ∀ {c : A}, (∀ a b, Commute c (w a b)) → ∀ z, Commute c (pairLogSum κ w z) :=
       fun hc z =>
     Commute.sum_right _ _ _ fun p _ => (hc p.1 p.2).smul_right _
-  refine ⟨(NormedSpace.isUnit_exp ℂ (pairLogSum κ w (basePt 1))).unit, fun c hc =>
-      (hcl hc _).exp_right ℂ, fun j => ?_⟩
+  refine ⟨(NormedSpace.isUnit_exp (pairLogSum κ w (basePt 1))).unit, fun c hc =>
+      (hcl hc _).exp_right, fun j => ?_⟩
   set e : A := (2 * Real.pi * I * κ) • w j.castSucc j.succ with he
   have hw : ∀ z, ∀ a b, Commute (pairLogSum κ w z) (w a b) := fun z a b =>
     (hcl (fun c d => h.comm a b c d) z).symm
@@ -59,26 +59,26 @@ theorem monodromyRep_addPairs_σ (h : D.Pairs w) :
     rw [h.carries, adjSwap, Equiv.swap_apply_left, Equiv.swap_apply_right, h.symm]
   have hle : Commute (pairLogSum κ w (basePt 1)) e := (hw _ _ _).smul_right _
   -- `S_j` carries the exponentials as it carries the logarithms
-  have hexp : (D.S j : A) * NormedSpace.exp ℂ (pairLogSum κ w (basePt (adjSwap j))) =
-      NormedSpace.exp ℂ (pairLogSum κ w (basePt 1)) * NormedSpace.exp ℂ e * D.S j := by
+  have hexp : (D.S j : A) * NormedSpace.exp (pairLogSum κ w (basePt (adjSwap j))) =
+      NormedSpace.exp (pairLogSum κ w (basePt 1)) * NormedSpace.exp e * D.S j := by
     rw [← NormedSpace.exp_add_of_commute hle, ← Units.mul_inv_eq_iff_eq_mul,
       ← NormedSpace.exp_units_conj, (Units.mul_inv_eq_iff_eq_mul _).2 (D.lift_mul_pairLogSum κ h j)]
-  have hG : NormedSpace.exp ℂ (pairLogSum κ w (basePt (adjSwap j)) - pairLogSum κ w (basePt 1)) *
-      NormedSpace.exp ℂ (pairLogSum κ w (basePt 1)) =
-        NormedSpace.exp ℂ (pairLogSum κ w (basePt (adjSwap j))) := by
+  have hG : NormedSpace.exp (pairLogSum κ w (basePt (adjSwap j)) - pairLogSum κ w (basePt 1)) *
+      NormedSpace.exp (pairLogSum κ w (basePt 1)) =
+        NormedSpace.exp (pairLogSum κ w (basePt (adjSwap j))) := by
     rw [← NormedSpace.exp_add_of_commute, sub_add_cancel]
     exact ((hcl (fun a b => hw _ a b) _).symm).sub_left (Commute.refl _)
   rw [Units.eq_mul_inv_iff_mul_eq, IsUnit.unit_spec,
     monodromyRep, monodromyRep, Cocycle.rep_σ,
     Cocycle.rep_σ, Units.val_mul, Units.val_mul, halfTurn_addPairs]
-  calc _ = (D.S j : A) * (NormedSpace.exp ℂ (pairLogSum κ w (basePt (adjSwap j)) -
-        pairLogSum κ w (basePt 1)) * NormedSpace.exp ℂ (pairLogSum κ w (basePt 1))) *
+  calc _ = (D.S j : A) * (NormedSpace.exp (pairLogSum κ w (basePt (adjSwap j)) -
+        pairLogSum κ w (basePt 1)) * NormedSpace.exp (pairLogSum κ w (basePt 1))) *
             (D.cocycle κ).halfTurn j := by
         show (D.S j : A) * (_ * ((D.cocycle κ).halfTurn j : A)) * _ = _
-        rw [mul_assoc, mul_assoc, ← (hTl.exp_left ℂ).eq]; simp only [mul_assoc]
-    _ = NormedSpace.exp ℂ (pairLogSum κ w (basePt 1)) *
-        (NormedSpace.exp ℂ e * (D.S j * (D.cocycle κ).halfTurn j)) := by
+        rw [mul_assoc, mul_assoc, ← (hTl.exp_left).eq]; simp only [mul_assoc]
+    _ = NormedSpace.exp (pairLogSum κ w (basePt 1)) *
+        (NormedSpace.exp e * (D.S j * (D.cocycle κ).halfTurn j)) := by
         rw [hG, hexp]; simp only [mul_assoc]
-    _ = _ := by rw [((hSe.symm.mul_right hTe.symm).exp_left ℂ).eq]
+    _ = _ := by rw [((hSe.symm.mul_right hTe.symm).exp_left).eq]
 
 end KZHolonomy.BraidedResidues
