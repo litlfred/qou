@@ -108,3 +108,7 @@ Plan for the two open cases (not proved yet):
 - `InvariantTensorNearlyKahler`: a second general step, from invariant tensor fields in one chart, with no section of the group. It is the shorter route for CP³ and the flag manifold.
 - `CrossSevenAutomorphism`: the stabiliser of the 3-form is in O(7), over each linearly ordered commutative ring.
 - Still missing for Theorem 1: CP³, the flag manifold, each with uniqueness; Myers-Steenrod; coverings.
+
+2026-12-28 (14): the model S⁶ and its uniqueness are merged, PR #21170 (DR-3610). The flag manifold SU(3)/U(1)² and its uniqueness are proved on branch claude/project-thread-e5cdx0-nk23: `modelFlag`, `uniqueInvariant_modelFlag`. The owner is asked on one card whether to open and merge it.
+- The chart is the big cell with the coordinates of the first and the last column. The proof has the Koszul formula for the whole family of invariant almost Hermitian structures (three weights, three signs), so uniqueness is an equation for the parameters.
+- Still missing for Theorem 1: CP³ = Sp(2)/U(1)Sp(1) with uniqueness; Myers-Steenrod; coverings.
