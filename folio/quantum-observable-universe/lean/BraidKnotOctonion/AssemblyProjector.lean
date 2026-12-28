@@ -102,10 +102,12 @@ theorem isUnit_poincare_iff' (Q : K) (n : ℕ) :
 theorem assembly_projector_every_item (q : Kˣ) (n : ℕ) :
     (∀ i : Fin n, gen q n i * gen q n i = ((q : K) - ((q⁻¹ : Kˣ) : K)) • gen q n i + 1) ∧
     (IsUnit (poincare K ((q : K) ^ 2) n) ↔ ∀ k, k ≤ n + 1 → 1 ≤ k → IsUnit (∑ i ∈ range k, ((q : K) ^ 2) ^ i)) ∧
-    (IsUnit (poincare K ((q : K) ^ 2) n) → ∃! E : QOU.Hecke.IwahoriHecke K ((q : K) ^ 2) n,
-      E * E = E ∧ (∀ i, gen q n i * E = (q : K) • E) ∧ (∀ a, a * E = E * a) ∧ (Nontrivial K → E ≠ 0) ∧
+    (IsUnit (poincare K ((q : K) ^ 2) n) → ∃ E : QOU.Hecke.IwahoriHecke K ((q : K) ^ 2) n,
+      (E * E = E ∧ (∀ i, gen q n i * E = (q : K) • E) ∧ (∀ a, a * E = E * a) ∧ (Nontrivial K → E ≠ 0) ∧
         (∀ a, ∃ c : K, a * E = c • E) ∧ (∃ c : Kˣ, E = (c : K) • ∑ w, Tw K ((q : K) ^ 2) n w) ∧
         ∀ a, (∀ i, gen q n i * a = (q : K) • a) → E * a = a) ∧
+      ∀ E' : QOU.Hecke.IwahoriHecke K ((q : K) ^ 2) n, (∀ i, gen q n i * E' = (q : K) • E') → (∀ a, a * E' = E' * a) →
+        (∀ a, (∀ i, gen q n i * a = (q : K) • a) → E' * a = a) → E' = E) ∧
     ∀ c : Kˣ, ((c : K) • x K ((q : K) ^ 2) n) * ((c : K) • x K ((q : K) ^ 2) n) = (c : K) • x K ((q : K) ^ 2) n →
       IsUnit (poincare K ((q : K) ^ 2) n) := by
   refine ⟨gen_quadratic q n, isUnit_poincare_iff' _ n, fun ⟨P, hP⟩ => ?_, fun c hc => ?_⟩
@@ -117,7 +119,7 @@ theorem assembly_projector_every_item (q : Kˣ) (n : ℕ) :
     refine ⟨e ((P⁻¹ : Kˣ) : K), ⟨e_mul_e hP', act, e_mem_center _, fun _ => e_ne_zero hP', fun a => ?_, ⟨P⁻¹, rfl⟩, fix⟩, ?_⟩
     · obtain ⟨c, hc⟩ := mul_x_mem_line a
       exact ⟨c, by rw [e, mul_smul_comm, hc, smul_comm]⟩
-    · rintro E ⟨-, h2, h3, -, -, -, h7⟩
+    · intro E h2 h3 h7
       exact (fix E h2).symm.trans ((h3 _).trans (h7 _ act))
   · rw [smul_mul_smul_comm, x_mul_x, smul_smul] at hc
     have h1 := congrArg (fun a => orbitMap K ((q : K) ^ 2) n a 1) hc

@@ -16845,6 +16845,7 @@ import BraidKnotOctonion.ColourRelabelEveryItem
 import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
 import BraidKnotOctonion.ElectronShellSurface
+import BraidKnotOctonion.SpinTensorParity
 import BraidKnotOctonion.FourierEveryItem
 import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
