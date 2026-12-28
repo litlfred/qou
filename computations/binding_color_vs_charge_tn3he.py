@@ -50,7 +50,7 @@ from codata_constants import AME_B_TRITIUM_MEV_VALIDATION, M_E_MEV  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps(30)
+set_compute_dps()  # canonical default (was 30)
 q0 = mp.mpf(str(Q0))
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))      # 𝔈₀ ≈ 4.186 MeV (CAL-3)
 ALPHA_EM = mp.mpf("1") / _ALPHA_EM_INV    # for scale comparison
@@ -108,20 +108,20 @@ def main() -> int:
 
     wb = WitnessBuilder("binding-color-vs-charge-tn3he", engine="mpmath")
     wb.data["q_0"] = str(Q0)
-    wb.data["delta_flavor_split"] = float(delta)
-    wb.data["alpha_em"] = float(ALPHA_EM)
-    wb.data["B0_bonds_MeV"] = {k: float(v) for k, v in B0.items()}
-    wb.data["color_weights"] = {k: float(v) for k, v in w.items()}
-    wb.data["needed_split_MeV"] = float(need)
-    wb.data["color_split_MeV"] = float(split_color)
-    wb.data["color_fraction_of_needed"] = float(split_color / need)
+    wb.data["delta_flavor_split"] = mp.nstr(delta, 60)
+    wb.data["alpha_em"] = mp.nstr(ALPHA_EM, 60)
+    wb.data["B0_bonds_MeV"] = {k: mp.nstr(v, 60) for k, v in B0.items()}
+    wb.data["color_weights"] = {k: mp.nstr(v, 60) for k, v in w.items()}
+    wb.data["needed_split_MeV"] = mp.nstr(need, 60)
+    wb.data["color_split_MeV"] = mp.nstr(split_color, 60)
+    wb.data["color_fraction_of_needed"] = mp.nstr(split_color / need, 60)
     wb.data["verdict"] = (
         "Color-weighting (bring_color_weighted) gives the right SIGN for the "
         "bond asymmetry but is ~2 orders too small (Δm_pn scale 0.14%) for the "
         "T-vs-³He split (9.5%). That split is CHARGE/Coulomb (α_EM sector). "
         "Color averaging must still be wired everywhere for completeness.")
     wb.add_assertion("color_too_small_for_tn3he",
-                     computed=1 if abs(float(split_color / need)) < 0.10 else 0,
+                     computed=1 if mp.fabs(split_color / need) < mp.mpf("0.10") else 0,
                      expected=1, tolerance=0)
     wb.save()
     print("\n✓ Witness: binding-color-vs-charge-tn3he.witness.json")
