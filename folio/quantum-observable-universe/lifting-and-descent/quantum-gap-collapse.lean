@@ -3,6 +3,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import Mathlib.Topology.Algebra.Order.Field
+import Mathlib.Topology.Instances.Real.Lemmas
 import BraidKnotOctonion.QuantumSl2RMatrixEnd
 
 /-!
@@ -15,7 +17,8 @@ polynomial → its ordinary derivative; item 4, Reeb period → +∞
 functor into a symmetric category that sends each braiding to the
 symmetric swap (clause 3 of `ClassicalLimitFunctor`) kills the double
 braiding (`braiding_monodromy_collapse`), and the `R`-matrix of `U_q(sl₂)`
-is the identity at `q = 1` (`rMat_one`). `quantum_gap_collapse_every_item`
+is the identity at `q = 1` (`rMat_one`) and tends to it entry by entry when
+`q → 1` (`rMat_tendsto_one`). `quantum_gap_collapse_every_item`
 states all four items.
 
 LaTeX label: `thm:quantum-gap-collapse`
@@ -238,11 +241,117 @@ theorem rMat_one {R : Type*} [CommRing R] (m m' : ℕ) : rMat (1 : R) 1 (mul_one
   rw [cartanTheta_tb, zpowOf, h2, one_zpow, Units.val_one, one_smul]
   rfl
 
+section RMatrixLimit
+
+open scoped TensorProduct
+
+variable {ι κ : Type*} [Fintype κ] {M : Type*} [AddCommGroup M] [Module ℝ M]
+
+/-- All matrix entries in the basis `b` converge. -/
+def EntriesTendsto (b : Module.Basis κ ℝ M) (l : Filter ι) (T : ι → Module.End ℝ M) (T₀ : Module.End ℝ M) : Prop :=
+  ∀ x y, Tendsto (fun i => b.repr (T i (b x)) y) l (𝓝 (b.repr (T₀ (b x)) y))
+
+variable {b : Module.Basis κ ℝ M} {l : Filter ι}
+
+theorem EntriesTendsto.mul {T S : ι → Module.End ℝ M} {T₀ S₀ : Module.End ℝ M} (h : EntriesTendsto b l T T₀) (k : EntriesTendsto b l S S₀) :
+    EntriesTendsto b l (fun i => T i * S i) (T₀ * S₀) := fun x y => by
+  have e : ∀ A B : Module.End ℝ M, b.repr ((A * B) (b x)) y = ∑ z, b.repr (B (b x)) z * b.repr (A (b z)) y := fun A B => by
+    rw [Module.End.mul_apply]
+    have k := congrArg (fun v => b.repr (A v) y) (b.sum_repr (B (b x)))
+    simp only [map_sum, map_smul, Finsupp.finset_sum_apply, Finsupp.smul_apply, smul_eq_mul] at k
+    exact k.symm
+  simp only [e]
+  exact tendsto_finset_sum _ fun z _ => (k x z).mul (h z y)
+
+omit [Fintype κ] in
+theorem EntriesTendsto.one : EntriesTendsto b l (fun _ => 1) 1 := fun _ _ => tendsto_const_nhds
+
+theorem EntriesTendsto.pow {T : ι → Module.End ℝ M} {T₀ : Module.End ℝ M} (h : EntriesTendsto b l T T₀) (n : ℕ) :
+    EntriesTendsto b l (fun i => T i ^ n) (T₀ ^ n) := by
+  induction n with
+  | zero => simpa using EntriesTendsto.one
+  | succ n ih => simpa only [pow_succ] using ih.mul h
+
+omit [Fintype κ] in
+theorem EntriesTendsto.sum {T : ℕ → ι → Module.End ℝ M} {T₀ : ℕ → Module.End ℝ M} (s : Finset ℕ)
+    (h : ∀ n ∈ s, EntriesTendsto b l (T n) (T₀ n)) :
+    EntriesTendsto b l (fun i => ∑ n ∈ s, T n i) (∑ n ∈ s, T₀ n) := fun x y => by
+  simp only [LinearMap.sum_apply, map_sum, Finsupp.finset_sum_apply]
+  exact tendsto_finset_sum _ fun n hn => h n hn x y
+
+omit [Fintype κ] in
+theorem EntriesTendsto.smul {c : ι → ℝ} {c₀ : ℝ} (hc : Tendsto c l (𝓝 c₀)) {T : ι → Module.End ℝ M} {T₀ : Module.End ℝ M}
+    (h : EntriesTendsto b l T T₀) : EntriesTendsto b l (fun i => c i • T i) (c₀ • T₀) := fun x y => by
+  simp only [LinearMap.smul_apply, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  exact hc.mul (h x y)
+
+theorem qint_tendsto {q qi : ι → ℝ} {a c : ℝ} (h : Tendsto q l (𝓝 a)) (h' : Tendsto qi l (𝓝 c)) (k : ℕ) :
+    Tendsto (fun i => qintOf (q i) (qi i) k) l (𝓝 (qintOf a c k)) :=
+  tendsto_finset_sum _ fun j _ => (h.pow j).mul (h'.pow _)
+
+theorem qfact_tendsto {q qi : ι → ℝ} {a c : ℝ} (h : Tendsto q l (𝓝 a)) (h' : Tendsto qi l (𝓝 c)) (k : ℕ) :
+    Tendsto (fun i => qfactOf (q i) (qi i) k) l (𝓝 (qfactOf a c k)) :=
+  tendsto_finset_prod _ fun _ _ => qint_tendsto h h' _
+
+theorem emb_conv {m m' : ℕ} {S : ι → Module.End ℝ (V ℝ m)} {S₀} {T : ι → Module.End ℝ (V ℝ m')} {T₀}
+    (h : EntriesTendsto (Pi.basisFun ℝ _) l S S₀) (k : EntriesTendsto (Pi.basisFun ℝ _) l T T₀) :
+    EntriesTendsto (tbasis m m') l (fun i => emb m m' (S i ⊗ₜ T i)) (emb m m' (S₀ ⊗ₜ T₀)) := fun x y => by
+  have e : ∀ (A : Module.End ℝ (V ℝ m)) (B : Module.End ℝ (V ℝ m')), (tbasis m m').repr (emb m m' (A ⊗ₜ B) (tbasis m m' x)) y =
+      (Pi.basisFun ℝ _).repr (A (Pi.basisFun ℝ _ x.1)) y.1 * (Pi.basisFun ℝ _).repr (B (Pi.basisFun ℝ _ x.2)) y.2 := fun A B => by
+    rw [tbasis, Module.Basis.tensorProduct_apply', emb_tmul_apply, Module.Basis.tensorProduct_repr_tmul_apply]
+    simp [mul_comm]
+  simp only [e]
+  exact (h x.1 y.1).mul (k x.2 y.2)
+
+theorem irrepE_conv {q qi : ι → ℝ} {a c : ℝ} (h : Tendsto q l (𝓝 a)) (h' : Tendsto qi l (𝓝 c)) (m : ℕ) :
+    EntriesTendsto (Pi.basisFun ℝ _) l (fun i => irrepE (q i) (qi i) m) (irrepE a c m) := fun x y => by
+  simp only [Pi.basisFun_apply, irrepE_vb]
+  split_ifs
+  · exact tendsto_const_nhds
+  · simp only [map_smul, Finsupp.smul_apply, smul_eq_mul]
+    exact (qint_tendsto h h' _).mul tendsto_const_nhds
+
+theorem irrepF_conv {q qi : ι → ℝ} {a c : ℝ} (h : Tendsto q l (𝓝 a)) (h' : Tendsto qi l (𝓝 c)) (m : ℕ) :
+    EntriesTendsto (Pi.basisFun ℝ _) l (fun i => irrepF (q i) (qi i) m) (irrepF a c m) := fun x y => by
+  simp only [Pi.basisFun_apply, irrepF_vb]
+  split_ifs
+  · simp only [map_smul, Finsupp.smul_apply, smul_eq_mul]
+    exact (qint_tendsto h h' _).mul tendsto_const_nhds
+  · exact tendsto_const_nhds
+
+/-- **`R(q) → id ⊗ id` for `q → 1`.** Along every filter on which `s` tends to `1`, all entries of the `R`-matrix of `U_q(sl₂)` on
+`V_m ⊗ V_m'` tend to those of the identity. -/
+theorem rMat_tendsto_one {s si : ι → ℝ} (h : ∀ i, s i * si i = 1) (hs : Tendsto s l (𝓝 1)) (m m' : ℕ) :
+    EntriesTendsto (tbasis m m') l (fun i => rMat (s i) (si i) (h i) m m') 1 := by
+  have hsi : Tendsto si l (𝓝 1) := by
+    have e : si = fun i => (s i)⁻¹ := funext fun i => eq_inv_of_mul_eq_one_right (h i)
+    rw [e]; simpa using hs.inv₀ one_ne_zero
+  rw [← rMat_one (R := ℝ) m m']
+  unfold rMat
+  refine EntriesTendsto.mul (fun x y => ?_) ?_
+  · simp only [tbasis_apply, cartanTheta_tb, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    refine Tendsto.mul ?_ tendsto_const_nhds
+    simp only [zpowOf, Units.val_zpow_eq_zpow_val, Units.val_mkOfMulEqOne]
+    exact hs.zpow₀ _ (Or.inl one_ne_zero)
+  · unfold rSum
+    simp only [map_sum, map_smul]
+    refine EntriesTendsto.sum _ fun n _ => EntriesTendsto.smul ?_ (emb_conv
+      ((irrepE_conv (hs.pow 2) (hsi.pow 2) m).pow n) ((irrepF_conv (hs.pow 2) (hsi.pow 2) m').pow n))
+    unfold rcoefOf
+    simp only [Ring.inverse_eq_inv']
+    refine ((hs.pow _).mul (((hs.pow 2).sub (hsi.pow 2)).pow n)).mul ((qfact_tendsto (hs.pow 2) (hsi.pow 2) n).inv₀ ?_)
+    refine Finset.prod_ne_zero_iff.2 fun k _ => ?_
+    simp [qintOf]
+    positivity
+
+end RMatrixLimit
+
 universe u v
 
 /-- **Every item of `thm:quantum-gap-collapse`.** (1) `ħ_q → 0` for `q → 1⁺`. (2) The Jackson derivative of a polynomial tends to
 its derivative at every `z ≠ 0`. (3) A monoidal functor that sends each braiding to the symmetric swap sends the double braiding to
-the identity. For `U_q(sl₂)`, the `R`-matrix at `q = 1` is the identity, and the braiding is the flip. (4) `Ω_q → ∞`. -/
+the identity. For `U_q(sl₂)`, all entries of the `R`-matrix tend to those of the identity when `s → 1`, where `q = s²`; at `q = 1` the
+`R`-matrix is the identity and the braiding is the flip, over every commutative ring. (4) `Ω_q → ∞`. -/
 theorem quantum_gap_collapse_every_item :
     Tendsto (fun q : ℝ => 1 - q⁻¹) (𝓝[>] 1) (𝓝 0) ∧
     (∀ (p : Polynomial ℝ) (z : ℝ), z ≠ 0 →
@@ -252,11 +361,15 @@ theorem quantum_gap_collapse_every_item :
         (∀ X Y : Cq, F.map (β_ X Y).hom =
           (Functor.Monoidal.μIso F X Y).inv ≫ (β_ (F.obj X) (F.obj Y)).hom ≫ (Functor.Monoidal.μIso F Y X).hom) →
         ∀ X Y : Cq, F.map ((β_ X Y).hom ≫ (β_ Y X).hom) = 𝟙 _) ∧
+      (∀ {ι : Type*} (l : Filter ι) (s si : ι → ℝ) (h : ∀ i, s i * si i = 1), Tendsto s l (𝓝 1) → ∀ (m m' : ℕ) (x y),
+        Tendsto (fun i => (tbasis m m').repr (rMat (s i) (si i) (h i) m m' (tbasis m m' x)) y) l
+          (𝓝 ((tbasis m m').repr (tbasis m m' x) y))) ∧
       ∀ {R : Type*} [CommRing R], (∀ m m' : ℕ, rMat (1 : R) 1 (mul_one 1) m m' = 1) ∧
         ∀ (d : ℕ) (x y : V R d), rCheck (1 : R) 1 (mul_one 1) d (x ⊗ₜ[R] y) = y ⊗ₜ[R] x) ∧
     Tendsto (fun q : ℝ => (1 - q⁻¹)⁻¹) (𝓝[>] 1) atTop := by
   refine ⟨planck_tendsto_zero, fun p z hz => jacksonDeriv_polynomial_tendsto p hz,
-    ⟨fun F _ h X Y => braiding_monodromy_collapse F h X Y, fun {R} _ => ⟨rMat_one, fun d x y => ?_⟩⟩, reebPeriod_tendsto_atTop⟩
+    ⟨fun F _ h X Y => braiding_monodromy_collapse F h X Y, fun l s si h hs m m' => rMat_tendsto_one h hs m m',
+      fun {R} _ => ⟨rMat_one, fun d x y => ?_⟩⟩, reebPeriod_tendsto_atTop⟩
   unfold rCheck
   rw [rMat_one, mul_one]
   rfl
