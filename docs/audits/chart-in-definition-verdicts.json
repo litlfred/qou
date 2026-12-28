@@ -154,7 +154,7 @@
   "counts": {
    "matrix": 2
   },
-  "reason": "the coefficients of a power of sigma, written through a matrix; the displayed formulas also fail from the second power on",
+  "reason": "the coefficients of a power of sigma, written through a matrix; Lean proves sigma^n = c_n sigma + d_n (sigma_pow)",
   "verdict": "restate"
  },
  "def:cmb-boundary-datum": {

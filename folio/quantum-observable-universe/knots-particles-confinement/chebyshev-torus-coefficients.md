@@ -7,14 +7,15 @@ satisfy the **Chebyshev recurrence**:
 
 $$
   \boxed{
-    c_n = U_{n-1}(\tfrac{q - q^{-1}}{2}),
+    c_n = i^{-(n-1)}\, U_{n-1}\!\left(\tfrac{i(q - q^{-1})}{2}\right),
     \qquad
-    d_n = -\frac{c_n \cdot qs_q}{1 + c_n}
+    d_n = c_{n-1}
   }
 $$
 
-where $U_k$ is the Chebyshev polynomial of the second kind and
-$s_q = q^{1/2} - q^{-1/2}$.
+for $n \ge 1$, where $c_0 = 0$, $i^2 = -1$ and $U_k$ is the Chebyshev polynomial of the
+second kind. The powers of $i$ cancel. With $h = q - q^{-1}$, the values of $c_n$ for
+$n = 1, 2, 3, 4$ are $1$, $h$, $h^2 + 1$ and $h^3 + 2h$.
 
 Equivalently, from the matrix power
 $T(1,0)^n = \bigl(\begin{smallmatrix} a_n & c_n \\ c_n & d_n \end{smallmatrix}\bigr)$:
@@ -25,6 +26,6 @@ $$
 $$
 
 $$
-  c_{n+1} = c_n(q - q^{-1}) + c_n + d_n, \qquad
+  c_{n+1} = c_n(q - q^{-1}) + d_n, \qquad
   d_{n+1} = c_n
 $$
