@@ -24,6 +24,7 @@
     "signature",
     "star-pairing"
   ],
+  "leanRef": "qou:QOU.BraidKnot.ThreeStrandGram.gram_spectrum_every_item",
   "text": "frobenius-gram-matrix-spectra.md",
   "provenance": "authored"
 }
