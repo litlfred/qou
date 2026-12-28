@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T23:47:34Z",
- "generatedBy": "preview-index.yml run 52190208178",
+ "generatedAt": "2026-12-28T00:08:52Z",
+ "generatedBy": "preview-index.yml run 52192608508",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,160 @@
   }
  },
  "prs": [
+  {
+   "number": 21055,
+   "title": "One Lean theorem stating every item for eight pages of lifting-and-descent",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8fc8f0c09c8cba27ebbf2a7e5f71822e589b15c6",
+   "branch": "claude/lifting-nine-pages-g0novz",
+   "updatedAt": "2026-12-28T00:07:36Z",
+   "createdAt": "2026-12-27T22:48:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21091,
+   "title": "Lean placement by LCC Subclass QA: owner ruling, skill and requirement",
+   "stage": "ready",
+   "labels": [],
+   "head": "422e736f59962c60397b13fffdb8b97c50de9485",
+   "branch": "claude/project-thread-qyour9",
+   "updatedAt": "2026-12-28T00:04:54Z",
+   "createdAt": "2026-12-28T00:04:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21083,
+   "title": "Symmetric lattices on Bring's surface have rank divisible by four: a theorem replaces the magic-numbers conjecture",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "f070f0724f09acf5c1ff20cf90b13df189d63dda",
+   "branch": "claude/bring-lattice-ranks",
+   "updatedAt": "2026-12-28T00:03:50Z",
+   "createdAt": "2026-12-27T23:44:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21089,
+   "title": "Fix the site publish job: keep generated dataset descriptions outside library/",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "926e0e0b51d1b784b27e092ff45034c41e44e0af",
+   "branch": "claude/dataset-schemas-outside-library",
+   "updatedAt": "2026-12-28T00:03:49Z",
+   "createdAt": "2026-12-28T00:03:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21086,
+   "title": "Prove that the complex volume of every hyperbolic manifold with cusps is a value of the Rogers dilogarithm",
+   "stage": "draft",
+   "labels": [],
+   "head": "f1a69217fb88f83d3aad75bb424250ec8e6ddd48",
+   "branch": "claude/complex-volume-all-triangulations-2026-12-27",
+   "updatedAt": "2026-12-28T00:02:58Z",
+   "createdAt": "2026-12-27T23:53:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 20787,
+   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bd4b6ff809a796e98b8674a666ebf086a97ccf44",
+   "branch": "claude/project-thread-0vpsrx",
+   "updatedAt": "2026-12-27T23:57:00Z",
+   "createdAt": "2026-12-27T14:15:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
+   }
+  },
+  {
+   "number": 21085,
+   "title": "CAL 2 uses the proton ratio on both calibration pages",
+   "stage": "ready",
+   "labels": [],
+   "head": "27985b63931fe62ea513b8daae34dc28ea05fe52",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-27T23:55:01Z",
+   "createdAt": "2026-12-27T23:48:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
+   }
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "340311d741573d08047a28baa8dd3a805089bd24",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-27T23:54:31Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
+   "number": 21050,
+   "title": "Complete the Lean proofs of the descent projection, of quantum characteristic classes and of the lifting criterion",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "45f811c7cad54ea506ce7fe1029221188cd19562",
+   "branch": "claude/descent-and-classes-g0novz",
+   "updatedAt": "2026-12-27T23:51:23Z",
+   "createdAt": "2026-12-27T22:45:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21077,
+   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
+   "stage": "ready",
+   "labels": [],
+   "head": "e3fbc26939ccff8ab15f742b7dd067f57d5ed152",
+   "branch": "claude/project-thread-0b94ow",
+   "updatedAt": "2026-12-27T23:48:54Z",
+   "createdAt": "2026-12-27T23:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
+   }
+  },
   {
    "number": 21081,
    "title": "Exchange in a trace action: one factor for like pairs means equal weights",
@@ -62,24 +216,6 @@
    }
   },
   {
-   "number": 21083,
-   "title": "Symmetric lattices on Bring's surface have rank divisible by four: a theorem replaces the magic-numbers conjecture",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "f070f0724f09acf5c1ff20cf90b13df189d63dda",
-   "branch": "claude/bring-lattice-ranks",
-   "updatedAt": "2026-12-27T23:46:03Z",
-   "createdAt": "2026-12-27T23:44:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 21075,
    "title": "Axioms relaxed by an infinitesimal are the strict axioms: one proposition replaces four surreal conjectures",
    "stage": "merge",
@@ -98,23 +234,6 @@
    }
   },
   {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "25086ea9e78a2b8bd03176a734cab520641d468a",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-27T23:44:59Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
-  },
-  {
    "number": 21062,
    "title": "One Lean theorem stating every item for thirteen pages on quantum groups, braids and the Habiro ring",
    "stage": "draft",
@@ -123,18 +242,6 @@
    "branch": "claude/thirteen-pages-g0novz",
    "updatedAt": "2026-12-27T23:44:58Z",
    "createdAt": "2026-12-27T23:06:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21055,
-   "title": "One Lean theorem stating every item for eight pages of lifting-and-descent",
-   "stage": "draft",
-   "labels": [],
-   "head": "8fc8f0c09c8cba27ebbf2a7e5f71822e589b15c6",
-   "branch": "claude/lifting-nine-pages-g0novz",
-   "updatedAt": "2026-12-27T23:43:34Z",
-   "createdAt": "2026-12-27T22:48:19Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -272,21 +379,6 @@
    "thread": {}
   },
   {
-   "number": 21077,
-   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
-   "stage": "ready",
-   "labels": [],
-   "head": "04defa1fb99847b2da5d8599b18dd97cd4c61f5a",
-   "branch": "claude/project-thread-0b94ow",
-   "updatedAt": "2026-12-27T23:37:49Z",
-   "createdAt": "2026-12-27T23:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
-   }
-  },
-  {
    "number": 21079,
    "title": "shell_sign_test: mpmath shell solver instead of float64",
    "stage": "ready",
@@ -361,18 +453,6 @@
    "branch": "claude/project-thread-eajhj5",
    "updatedAt": "2026-12-27T23:23:49Z",
    "createdAt": "2026-12-27T23:23:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21050,
-   "title": "Complete the Lean proofs of the descent projection, of quantum characteristic classes and of the lifting criterion",
-   "stage": "draft",
-   "labels": [],
-   "head": "45f811c7cad54ea506ce7fe1029221188cd19562",
-   "branch": "claude/descent-and-classes-g0novz",
-   "updatedAt": "2026-12-27T23:15:44Z",
-   "createdAt": "2026-12-27T22:45:44Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -593,23 +673,6 @@
    "createdAt": "2026-12-27T20:23:28Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20787,
-   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "51ea7f8741d60dfc73c91439bfa84970568a8a48",
-   "branch": "claude/project-thread-0vpsrx",
-   "updatedAt": "2026-12-27T20:22:12Z",
-   "createdAt": "2026-12-27T14:15:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
-   }
   },
   {
    "number": 20995,
@@ -1169,29 +1232,6 @@
    "createdAt": "2026-12-27T12:49:50Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20660,
-   "title": "mirror-drift-audit: compare structure and class bodies, not just def lines",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2b2c16d745801815798a62c1fd2ec744196ed3a7",
-   "branch": "claude/mirror-drift-structure-bodies-1798372905",
-   "updatedAt": "2026-12-27T12:17:49Z",
-   "createdAt": "2026-12-27T12:07:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8w2Yv1KU8pRUdoJknV84hE"
-   },
    "checks": {
     "preflight": "",
     "qa": "",
