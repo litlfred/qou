@@ -43,7 +43,7 @@
       "@type": "dcat:Distribution",
       "dcat:mediaType": "application/json",
       "dcterms:conformsTo": {
-        "@id": "library/nist-asd-2026-12/values.schema.json"
+        "@id": "docs/reference-datasets/nist-asd-2026-12/values.schema.json"
       },
       "dcat:downloadURL": {
         "@id": "https://github.com/litlfred/qou/blob/main/library/nist-asd-2026-12/values.json"
@@ -53,10 +53,10 @@
       "fac:keyedBy": "NIST spectrum name"
     },
     {
-      "@id": "library/nist-asd-2026-12/values.schema.json",
+      "@id": "docs/reference-datasets/nist-asd-2026-12/values.schema.json",
       "@type": "dcterms:Standard",
       "dcterms:format": "JSON Schema 2020-12",
-      "dcterms:description": "Field-level schema of values.json; diagram in library/nist-asd-2026-12/schema.md"
+      "dcterms:description": "Field-level schema of values.json; diagram in docs/reference-datasets/nist-asd-2026-12/schema.md"
     },
     {
       "@id": "library/nist-asd-2026-12/reader/python",
