@@ -143,8 +143,9 @@ theorem tabPart_eq_bot_iff {K : Type*} [CommRing K] (hK : IsField K) {p pi : K} 
       rw [Pi.single_eq_same, Pi.single_eq_same]
       ext i j
       rw [LinearMap.toMatrixAlgEquiv'_apply]
-      change (Pi.single b ((Pi.single j (1 : K) : Tab mu → K) b) : Tab mu → K) i = _
-      rw [Matrix.single_apply, Pi.single_apply j (1 : K) b]
+      change (Pi.single b ((Pi.single j (1 : K) : Tab mu → K) b) : Tab mu → K) i
+        = if b = i ∧ b = j then (1 : K) else 0
+      rw [Pi.single_apply j (1 : K) b]
       by_cases h1 : i = b
       · subst h1
         rw [Pi.single_eq_same]

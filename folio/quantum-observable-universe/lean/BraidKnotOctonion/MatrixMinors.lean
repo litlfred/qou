@@ -114,7 +114,6 @@ noncomputable def bi (R : Type*) [CommRing R] (ν : Fin (n + 1) → ℕ) (c : Fi
 
 theorem bi_mul {ν ν' : Fin (n + 1) → ℕ} {c c' : Fin (m + 1) → ℕ} {f g : MPoly R m n} (hf : f ∈ bi R ν c) (hg : g ∈ bi R ν' c') :
     f * g ∈ bi R (ν + ν') (c + c') := AddMonoidAlgebra.mem_supported.2 fun K hK => by
-  classical
   obtain ⟨M, hM, N, hN, rfl⟩ := Finset.mem_add.1 (AddMonoidAlgebra.support_coeff_mul_subset f g hK)
   obtain ⟨h1, h2⟩ := AddMonoidAlgebra.mem_supported.1 hf hM
   obtain ⟨h3, h4⟩ := AddMonoidAlgebra.mem_supported.1 hg hN

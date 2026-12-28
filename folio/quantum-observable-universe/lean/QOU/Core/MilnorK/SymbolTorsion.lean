@@ -37,16 +37,6 @@ theorem torsion_of_rep {K L : Type*} [Field K] [CharZero K] [Field L] [Algebra K
   obtain ⟨N, hN, hNx⟩ := kernel_finite L _ e
   exact ⟨2 * N, by omega, by rw [mul_nsmul]; exact hNx⟩
 
-/-- `torsion_of_rep` with "`L` is a field" given as a property of the ring `L` -/
-private theorem torsion_of_rep_isField {K L : Type*} [Field K] [CharZero K] [CommRing L] (hL : IsField L)
-    [Algebra K L] [Algebra.FiniteType K L] (ρ : β.group →* SL2 L) (g h : β.group) (hcomm : g * h = h * g)
-    (hg : (ρ g).c = 0) (hh : (ρ h).c = 0) (x y : K) (hx : algebraMap K L x = (ρ g).a)
-    (hy : algebraMap K L y = (ρ h).a) :
-    ∃ (hx0 : x ≠ 0) (hy0 : y ≠ 0), ∃ N : ℕ, 0 < N ∧ N • sym2 (Units.mk0 x hx0) (Units.mk0 y hy0) = 0 := by
-  letI : Field L := hL.toField
-  haveI : Module.Finite K L := finite_of_finite_type_of_isJacobsonRing K L
-  exact torsion_of_rep β ρ g h hcomm hg hh x y hx hy
-
 /-- a minimal prime over the kernel of an algebra map is the preimage of a prime of the target -/
 private theorem exists_prime_comap_of_ker {k S T : Type*} [CommRing k] [CommRing S] [CommRing T]
     [Algebra k S] [Algebra k T] (f : S →ₐ[k] T) (I P : Ideal S) (hI : ∀ x, x ∈ I ↔ f x = 0)
@@ -142,7 +132,17 @@ theorem symbol_torsion_alg (hcomm : PresentedGroup.mk β.rels lw * PresentedGrou
     rw [eig, aeval_X]; rfl
   let ρ' : β.group →* SL2 (Loc ⧸ Mx) :=
     (@SL2.map (RU 𝕜 β lw mw) _ (Loc ⧸ Mx) _ ψ).comp (ρU 𝕜 β lw mw)
-  obtain ⟨h0, h1, N, hN, hNx⟩ := @torsion_of_rep_isField n β K (Loc ⧸ Mx) _ _ _ hfld algL finL
+  -- `torsion_of_rep` with "`L` is a field" given as a property of the ring `L`
+  have key : ∀ {L : Type u} [CommRing L] (_ : IsField L) [Algebra K L] [Algebra.FiniteType K L]
+      (ρ : β.group →* SL2 L) (g h : β.group), g * h = h * g → (ρ g).c = 0 → (ρ h).c = 0 →
+      ∀ x y : K, algebraMap K L x = (ρ g).a → algebraMap K L y = (ρ h).a →
+      ∃ (hx0 : x ≠ 0) (hy0 : y ≠ 0), ∃ N : ℕ, 0 < N ∧
+        N • sym2 (Units.mk0 x hx0) (Units.mk0 y hy0) = 0 := by
+    intro L _ hL _ _ ρ g h hcomm hg hh x y hx hy
+    letI : Field L := hL.toField
+    haveI : Module.Finite K L := finite_of_finite_type_of_isJacobsonRing K L
+    exact torsion_of_rep β ρ g h hcomm hg hh x y hx hy
+  obtain ⟨h0, h1, N, hN, hNx⟩ := @key (Loc ⧸ Mx) _ hfld algL finL
     ρ' g h hcomm hg hh _ _ (ev 0) (ev 1)
   exact ⟨_, _, rfl, rfl, N, hN, hNx⟩
 end QOU.Core.MilnorK
