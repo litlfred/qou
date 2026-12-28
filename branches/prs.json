@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T01:31:30Z",
- "generatedBy": "preview-index.yml run 52202686944",
+ "generatedAt": "2026-12-28T01:33:31Z",
+ "generatedBy": "preview-index.yml run 52202714291",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,21 @@
   }
  },
  "prs": [
+  {
+   "number": 21091,
+   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
+   "stage": "ready",
+   "labels": [],
+   "head": "c4d89089dc0e42dd2eeac246cf18ef2d1d9206a4",
+   "branch": "claude/project-thread-qyour9",
+   "updatedAt": "2026-12-28T01:33:16Z",
+   "createdAt": "2026-12-28T00:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
   {
    "number": 21122,
    "title": "Notes: sector tilings, special values of q, and FCC",
@@ -83,21 +98,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
-   }
-  },
-  {
-   "number": 21091,
-   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
-   "stage": "ready",
-   "labels": [],
-   "head": "ede6a4575773645d4374dfb22091a5bc4a19ada1",
-   "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-28T01:26:45Z",
-   "createdAt": "2026-12-28T00:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
    }
   },
   {

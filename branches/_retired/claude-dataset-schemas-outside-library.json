@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-dataset-schemas-outside-library",
+  "branch": "claude/dataset-schemas-outside-library",
+  "pr": 21089,
+  "prClosedAt": "2026-12-28T00:39:27Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T01:30:29Z",
+    "commit": "926e0e0b51d1b784b27e092ff45034c41e44e0af",
+    "base": "3eae90194609ddd6aa8fd4029236acf6a39404c1",
+    "builder": "agent"
+  }
+}
