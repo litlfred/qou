@@ -7,7 +7,7 @@ export default lemma({
   },
   title: "Riemann--Hurwitz count for a degree-4 covering $\\Sigma_4 \\to \\mathbb{P}^1$",
   tags: ["riemann-hurwitz", "ramification", "brings-surface", "s5-symmetry"],
-  uses: [],
+  uses: ["lem:riemann-hurwitz"],
   proofs: ["prf:brings-riemann-hurwitz"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BringsSurface.BringRiemannHurwitz.brings_riemann_hurwitz_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21264." },

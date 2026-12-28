@@ -4330,7 +4330,6 @@ import QOU.InformationTheory.JetHorizon
 import QOU.InformationTheory.JetHorizonScaffold
 import QOU.InformationTheory.JetHorizonTransfer
 import QOU.InformationTheory.JonesTractableOrders
-import QOU.InformationTheory.JonesTractableOrdersSets
 import QOU.InformationTheory.MagnitudeAxisBoundary
 import QOU.InformationTheory.MagnitudeTraceCommutator
 import QOU.InformationTheory.ObstructionGenericity
@@ -8043,6 +8042,7 @@ import QOU.Transcendental.Core.HeckeTowerHeat.BanachSeries
 import QOU.Transcendental.Core.HeckeTowerHeat.Convergence
 import QOU.Transcendental.Core.HeckeTowerHeat.EveryItem
 import QOU.Transcendental.Core.HeckeTowerHeat.ExistsUnique
+import QOU.Transcendental.Core.HeckeTowerHeat.HeckeBlocks
 import QOU.Transcendental.Core.HeckeTowerHeat.NotGaussian
 import QOU.Transcendental.Core.HeckeTowerHeat.Solution
 import QOU.Transcendental.Core.HeckeTowerHeat.TailBound
@@ -16857,9 +16857,11 @@ import BraidKnotOctonion.ColourRelabelEveryItem
 import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
 import BraidKnotOctonion.ElectronShellSurface
+import BraidKnotOctonion.FigureEightRowTrace
 import BraidKnotOctonion.ForceCarrierEveryItem
 import BraidKnotOctonion.SpinTensorParity
 import BraidKnotOctonion.FourierEveryItem
+import BraidKnotOctonion.HeckeContentCasimir
 import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MarkovLocality
@@ -16909,3 +16911,4 @@ import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel
 import QOU.Transcendental.QuantumObservableUniverses.EquivariantReduction
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.AntiholoComp
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.AntiholoOfCoords
+import QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.EveryItem
