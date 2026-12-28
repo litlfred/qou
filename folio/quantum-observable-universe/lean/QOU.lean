@@ -1534,12 +1534,14 @@ import MathlibExt.KashaevJones.Enhanced
 import MathlibExt.KashaevJones.Fibre
 import MathlibExt.KashaevJones.JonesBraid
 import MathlibExt.KashaevJones.JonesEnhanced
+import MathlibExt.KashaevJones.JonesMirror
 import MathlibExt.KashaevJones.KashaevInvariant
 import MathlibExt.KashaevJones.KashaevMixed
 import MathlibExt.KashaevJones.KashaevSums
 import MathlibExt.KashaevJones.KashaevTwist
 import MathlibExt.KashaevJones.LHopital
 import MathlibExt.KashaevJones.Matrices
+import MathlibExt.KashaevJones.Mirror
 import MathlibExt.KashaevJones.OpenInvariant
 import MathlibExt.KashaevJones.QBinomialSums
 import MathlibExt.KashaevJones.RootOfUnity
