@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwt",
+  "dcterms:title": "One Lean theorem for the connection matrix of the ramified binding operator",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T19:35:00Z",
+  "dcterms:modified": "2026-12-28T19:35:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwt.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21383\n\nPages: mass-habiro-plancherel/c1-theta-zero-locus-and-pole-divisor.\n\n## Done when\n- [ ] The page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged."
+}

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-overlapping-observations",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:overlapping-observations",
+  "kind": "example",
+  "title": "Two overlapping observations do not commute",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/prop-observation-calculus",
+    "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure"
+  ],
+  "tags": [
+    "observation",
+    "quantum-group",
+    "hecke",
+    "uncertainty",
+    "example"
+  ],
+  "leanRef": "qou:MathlibExt.CategoricalObservation.overlap_commutator",
+  "text": "overlapping-observations.md",
+  "provenance": "authored"
+}

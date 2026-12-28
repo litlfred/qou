@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-observation-calculus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:observation-calculus",
+  "kind": "proposition",
+  "title": "Calculus of observations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/prop-categorical-interaction-calculus"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-observation-calculus"
+  ],
+  "cites": [
+    "references/turaev1994"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "trace",
+    "observation",
+    "intention",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.CategoricalObservation.observation_statement",
+  "text": "observation-calculus.md",
+  "provenance": "authored"
+}
