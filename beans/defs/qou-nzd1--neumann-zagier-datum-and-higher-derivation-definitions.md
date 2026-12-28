@@ -19,3 +19,9 @@ Sources: arXiv:1202.6268v2 and arXiv:math/0407113v3.
 - [ ] claim records and tags; the audit shows the four claims as proved
 
 2026-12-28: all four compile (`BraidKnotOctonion/OneLoop/Datum.lean`, `MathlibExt/HigherDerivation.lean`); axioms propext, Classical.choice, Quot.sound. Local branch `claude/cited-results-neumann-zagier-datum`, not pushed (a card comes first).
+
+2026-12-28: the batch also has Yekutieli (arXiv:1007.1250) Definition 4.4.12 and Lemma 4.4.13 (`exists_ncard_bad_le`, `QOU/Transcendental/MathlibExt/PiecewiseSmooth/BadIndices.lean`), Geck-Lambropoulou Definition 4.1, Biane Definition 1.3 and Futer-Gueritaud Definition 2.4. Local commit 3d94017d4c, patch in the project files under `cited-results/neumann-zagier-datum`.
+
+Finding: the constants in Yekutieli's proof of Lemma 4.4.13 (a_0 = 2m, a_1 = twice the total length) are too small for small kites; row added to the errata table. `StokesSingularCountAffineAnalytic.lean` quotes a_0 = 2m in its hypothesis (H1). With the corrected constants a_0 = 0 is possible, so the reading of a_0 as a count of segments in that file needs a look by its owner. Not changed here.
+
+The reference key `biane2001` in about ten Lean files has no entry in `folio/references`; the entry is `biane2000`. Not changed here.
