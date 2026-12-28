@@ -1418,6 +1418,7 @@ import MathlibExt.FormalBorelDividedPower
 import MathlibExt.FormalWeierstrassLaurentODE
 import MathlibExt.AlexanderOneVariable
 import MathlibExt.AlexanderTorusStatements
+import MathlibExt.AssociatedGradedAlgebra
 import MathlibExt.FoxCalculusClosedBraid
 import MathlibExt.FreeGradedCommutative
 import MathlibExt.FreeSubgroupFiniteIndex
@@ -1963,6 +1964,7 @@ import MathlibExt.ThreeSymmetricComplement
 import MathlibExt.ThreeSymmetricJet
 import BraidKnotOctonion.ButruilleHomogeneousNearlyKahler
 import BraidKnotOctonion.ButruilleActionCharts
+import BraidKnotOctonion.CemeteryGroupModules
 import QOU.Transcendental.MathlibExt.KillingRigidity.EqZeroOfNormFderivLe
 import QOU.Transcendental.MathlibExt.KillingRigidity.ExistsLowerBound
 import QOU.Transcendental.MathlibExt.KillingRigidity.NormLeOfSymm
@@ -16669,6 +16671,7 @@ import ToricConicOpt.OperatorSelectionStrongDuality
 import ToricConicOpt.OrderedRingFarkas
 import ToricConicOpt.OrderedRingDuality
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
+import TwistedFrobeniusHopf.DistributionAlgebra
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
 import TwistedFrobeniusHopf.NakayamaStatements
 import TwistedFrobeniusHopf.HopfCubicOddCarrier
@@ -16761,6 +16764,9 @@ import MathlibExt.LaurentGroupLike
 import MathlibExt.FibredGerbe.ClassUnique
 import QOU.LiftingDescent.ChenSignatureStatements
 import HeckeTemperleyLieb.FlagStatements
+import HeckeTemperleyLieb.GradedHecke
+import HeckeTemperleyLieb.KirillovOstrikTypeDStatement
+import HeckeTemperleyLieb.TLComoduleMaps
 import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
@@ -16777,8 +16783,14 @@ import QOU.LiftingDescent.GmPrimitiveStatements
 import QOU.LiftingDescent.RecursiveTranscriptionUncertainty
 import HeckeTemperleyLieb.TLModularStatements
 import MathlibExt.IharaBass.EulerStatements
+import MathlibExt.QuantumTensorSquare.EveryItem
 import QCalculus.HabiroCyclotomicStatements
+import QCalculus.MultiplicativeFormalGroupLogarithm
+import QCalculus.QuantumIntegerZeros
+import QCalculus.SteinbergFactorisation
 import MathlibExt.RibbonScaledTwist
+import MathlibExt.SquareZeroCommuting
+import MathlibExt.SymSquareGate
 import MathlibExt.VerticalConnection
 import MathlibExt.WeakBialgebraCounit
 import MathlibExt.InternalEndFrobenius

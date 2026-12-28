@@ -273,4 +273,27 @@ isomorphism of `k`-algebras. -/
 theorem jetMap_bijective : Function.Bijective (jetMap k) :=
   ⟨jetMap_injective k, jetMap_surjective k⟩
 
+/-- **Every item of `prop:sweedler-noncommutative-jet`.** `OmegaU k` is the kernel of `A ⊗ A → A`, with `a · w · b = (a ⊗ b) w`, and
+`dg = 1 ⊗ g - g ⊗ 1`. Then `dg · g = -(g · dg)`, and there is one algebra map `H₄ → A ⋉ Ω¹ᵤ(A)` with `G ↦ (g, 0)` and `X ↦ (0, dg)`; it
+is an isomorphism. -/
+theorem sweedler_jet_every_item :
+    (∀ t : T2 k, (∃ w : OmegaU k, val k w = t) ↔ Algebra.TensorProduct.lmul' k t = (0 : KZ2 k)) ∧ Function.Injective (val k) ∧
+    (∀ (a b : KZ2 k) (w : OmegaU k), val k (a • MulOpposite.op b • w) = (a ⊗ₜ[k] b) * val k w) ∧
+    val k (dg k) = (1 : KZ2 k) ⊗ₜ[k] g2 k - g2 k ⊗ₜ[k] (1 : KZ2 k) ∧
+    MulOpposite.op (g2 k) • dg k = -(g2 k • dg k) ∧
+    ∃ e : Sweedler k ≃ₐ[k] TrivSqZeroExt (KZ2 k) (OmegaU k),
+      (e (G k) = TrivSqZeroExt.inl (g2 k) ∧ e (X k) = TrivSqZeroExt.inr (dg k)) ∧
+      ∀ f : Sweedler k →ₐ[k] TrivSqZeroExt (KZ2 k) (OmegaU k),
+        f (G k) = TrivSqZeroExt.inl (g2 k) → f (X k) = TrivSqZeroExt.inr (dg k) → f = e := by
+  have hG : jetEquiv k (G k) = TrivSqZeroExt.inl (g2 k) := toJet_G ..
+  have hX : jetEquiv k (X k) = TrivSqZeroExt.inr (dg k) := toJet_X ..
+  refine ⟨fun t => ⟨?_, fun h => ⟨(⟨t, h⟩ : omegaIdeal k), rfl⟩⟩, val_injective k, fun a b w => ?_, rfl, dg_anti k,
+    jetEquiv k, ⟨hG, hX⟩, fun f h1 h2 => AlgHom.ext fun s => ?_⟩
+  · rintro ⟨w, rfl⟩
+    exact (show omegaIdeal k from w).2
+  · rw [smul_left, smul_right, smul_smul, val_smulT, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]; rfl
+  · obtain ⟨a, b, c, d, rfl⟩ := exists_coords k s
+    change _ = jetEquiv k _
+    simp only [map_add, map_smul, map_mul, map_one, h1, h2, hG, hX]
+
 end QOU.LiftingDescent.Sweedler

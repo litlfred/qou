@@ -28,7 +28,7 @@
     "wilson-loop",
     "area-law"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.creutz_ratio_cleared_isolates_uPlaq",
+  "leanRef": "qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.plaquette_loop_every_item",
   "text": "plaquette-loop-area-law.md",
   "provenance": "authored"
 }

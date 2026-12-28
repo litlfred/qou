@@ -61,4 +61,16 @@ theorem mirror_same_modulus {S : Type*} [CommRing S] [StarRing S] (p : ℤ[T;T�
       = eval₂ (Int.castRingHom S) z p * star (eval₂ (Int.castRingHom S) z p) := by
   rw [eval_invert_unit_circle p z hz, star_star, mul_comm]
 
+/-- **Every item of `prop:mirror-conjugation-unit-circle`.** For an integer Laurent polynomial `f` and a unit `z` of a commutative
+ring with an involution `star` that respects sums and products, with `star z = z⁻¹`: the mirror `f(T⁻¹)` has at `z` the value of `f` at
+`z⁻¹`, this value is `star (f z)`, and `f(z⁻¹) · star f(z⁻¹) = f(z) · star f(z)`. -/
+theorem mirror_conjugation_every_item {S : Type*} [CommRing S] [StarRing S] (f : ℤ[T;T⁻¹]) (z : Sˣ)
+    (hz : star (z : S) = ((z⁻¹ : Sˣ) : S)) :
+    eval₂ (Int.castRingHom S) z (invert f) = eval₂ (Int.castRingHom S) z⁻¹ f ∧
+    eval₂ (Int.castRingHom S) z⁻¹ f = star (eval₂ (Int.castRingHom S) z f) ∧
+    eval₂ (Int.castRingHom S) z⁻¹ f * star (eval₂ (Int.castRingHom S) z⁻¹ f)
+      = eval₂ (Int.castRingHom S) z f * star (eval₂ (Int.castRingHom S) z f) := by
+  have h := eval₂_invert (Int.castRingHom S) z f
+  exact ⟨h, h ▸ eval_invert_unit_circle f z hz, h ▸ mirror_same_modulus f z hz⟩
+
 end QOU.Observations.MirrorConjugation
