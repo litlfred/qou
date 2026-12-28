@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -7,8 +7,8 @@ import Mathlib.Tactic.Ring
 /-!
 # The variation of the Chern–Simons form
 
-A connection in dimension three has three components `A i` with values in an algebra, and their
-derivatives `D i j = ∂ᵢ Aⱼ`. A trace is a linear form `τ` with `τ (x y) = τ (y x)`. The density of
+A connection in dimension three has three components `A i` with values in a ring, and their
+derivatives `D i j = ∂ᵢ Aⱼ`. A trace is an additive map `τ` with `τ (x y) = τ (y x)`. The density of
 `τ (A ∧ dA + 2/3 A ∧ A ∧ A)` changes along a direction `B` by twice the pairing of `B` with the
 curvature, plus the divergence of a flux. So for a flat connection only the divergence is left.
 This holds over every commutative ring, without fractions. -/
@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 namespace QOU.Core.ChernSimonsVariation
 
-variable {R 𝔸 : Type*} [CommRing R] [Ring 𝔸] [Algebra R 𝔸] (τ : 𝔸 →ₗ[R] R)
+variable {R 𝔸 : Type*} [CommRing R] [Ring 𝔸] (τ : 𝔸 →+ R)
 
 /-- The curvature `∂ᵢ Aⱼ - ∂ⱼ Aᵢ + [Aᵢ, Aⱼ]`. -/
 def curvature (A : Fin 3 → 𝔸) (D : Fin 3 → Fin 3 → 𝔸) (i j : Fin 3) : 𝔸 :=

@@ -23,10 +23,11 @@ variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℂ 𝔸]
 theorem hasDerivAt_density (τ : 𝔸 →L[ℂ] ℂ) {A : ℝ → Fin 3 → 𝔸} {D : ℝ → Fin 3 → Fin 3 → 𝔸}
     {B : Fin 3 → 𝔸} {E : Fin 3 → Fin 3 → 𝔸} {t : ℝ} (hA : ∀ i, HasDerivAt (fun s => A s i) (B i) t)
     (hD : ∀ i j, HasDerivAt (fun s => D s i j) (E i j) t) :
-    HasDerivAt (fun s => density τ.toLinearMap (A s) (D s))
-      (variation τ.toLinearMap (A t) B (D t) E) t := by
+    HasDerivAt (fun s => density τ.toLinearMap.toAddMonoidHom (A s) (D s))
+      (variation τ.toLinearMap.toAddMonoidHom (A t) B (D t) E) t := by
   have hτ : ∀ {f : ℝ → 𝔸} {f' : 𝔸}, HasDerivAt f f' t →
-      HasDerivAt (fun s => τ.toLinearMap (f s)) (τ.toLinearMap f') t := fun h =>
+      HasDerivAt (fun s => τ.toLinearMap.toAddMonoidHom (f s)) (τ.toLinearMap.toAddMonoidHom f')
+          t := fun h =>
     (τ.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t h
   exact (((hτ ((hA 0).mul ((hD 1 2).sub (hD 2 1)))).add
     (hτ ((hA 1).mul ((hD 2 0).sub (hD 0 2))))).add

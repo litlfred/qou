@@ -34,10 +34,10 @@ def IsFlat (a : ℝ × (Fin 3 → ℝ) → Fin 3 → 𝔸) : Prop :=
 form is the divergence of the flux. -/
 theorem fderiv_density_eq (τ : 𝔸 →L[ℂ] ℂ) (hτ : ∀ x y, τ (x * y) = τ (y * x))
     {a : ℝ × (Fin 3 → ℝ) → Fin 3 → 𝔸} (ha : ∀ j, ContDiff ℝ 2 fun p => a p j) (hf : IsFlat a)
-    (hg : Differentiable ℝ fun p => density τ.toLinearMap (a p) (jet a p))
+    (hg : Differentiable ℝ fun p => density τ.toLinearMap.toAddMonoidHom (a p) (jet a p))
     (p : ℝ × (Fin 3 → ℝ)) :
-    fderiv ℝ (fun p => density τ.toLinearMap (a p) (jet a p)) p (1, 0) =
-      fluxDiv τ.toLinearMap (a p) (velocity a p) (jet a p) (jet (velocity a) p) := by
+    fderiv ℝ (fun p => density τ.toLinearMap.toAddMonoidHom (a p) (jet a p)) p (1, 0) =
+      fluxDiv τ.toLinearMap.toAddMonoidHom (a p) (velocity a p) (jet a p) (jet (velocity a) p) := by
   have hd : ∀ j, Differentiable ℝ (fderiv ℝ fun p => a p j) := fun j =>
     ((ha j).fderiv_right (m := 1) (by norm_num)).differentiable le_rfl
   have hsymm : ∀ i j, fderiv ℝ (fun q => jet a q i j) p (1, 0) = jet (velocity a) p i j := by
