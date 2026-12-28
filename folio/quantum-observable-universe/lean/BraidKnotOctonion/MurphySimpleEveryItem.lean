@@ -1,3 +1,4 @@
+import BraidKnotOctonion.MurphyRestrictedOrders
 import BraidKnotOctonion.MurphySimpleAnyRing
 
 /-!
@@ -81,13 +82,22 @@ theorem simple_modules_every_item :
     (∀ (p : Nat.Partition (n + 1)) (e : ℕ), 1 ≤ e → qn q e = 0 →
       (∀ m, 1 ≤ m → m < e → qn q m ≠ 0) →
       (Restricted q p ↔ ∀ j, (rows p).getD j 0 - (rows p).getD (j + 1) 0 < e)) ∧
-    ∀ p : Nat.Partition (n + 1), (∀ m, 1 ≤ m → qn q m ≠ 0) → Restricted q p :=
+    (∀ p : Nat.Partition (n + 1), (∀ m, 1 ≤ m → qn q m ≠ 0) → Restricted q p) ∧
+    -- the least `m` with `[m] = 0` over a domain, for `q ≠ 1` and for `q = 1`
+    (∀ [IsDomain R], q ≠ 1 → ∀ e, 1 ≤ e →
+      ((qn q e = 0 ∧ ∀ m, 1 ≤ m → m < e → qn q m ≠ 0) ↔ orderOf q = e)) ∧
+    (∀ (e : ℕ) [CharP R e], 0 < e → qn (1 : R) e = 0 ∧ ∀ m, 1 ≤ m → m < e → qn (1 : R) m ≠ 0) ∧
+    -- the partitions of `4`, and the restricted ones for `e = 2`
+    Fintype.card (Nat.Partition 4) = 5 ∧
+    ∀ [Nontrivial R], qn q 2 = 0 → ∀ p : Nat.Partition 4,
+      Restricted (n := 3) q p ↔ p.parts = {2, 1, 1} ∨ p.parts = {1, 1, 1, 1} :=
   ⟨fun p => ⟨fun a b x y hx hy => gram_sandwich q n p a b x y hx hy, fun _ => Iff.rfl⟩,
     fun p _ _ h1 h2 h0 x y => gram_eq_zero p h1 h2 h0 x y,
     fun p h => exists_isUnit_gram p h,
     fun hK => simple_classification hK,
     simple_classification_anyRing,
     fun p _ he h0 hmin => restricted_iff p he h0 hmin,
-    fun p h => restricted_of_forall p h⟩
+    fun p h => restricted_of_forall p h, fun h1 e he => least_order h1 e he, fun e _ he => least_char e he,
+    card_partition_four, fun h2 p => restricted_four h2 p⟩
 
 end QOU.BraidKnot.MurphyRestricted

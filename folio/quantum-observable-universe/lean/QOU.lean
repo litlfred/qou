@@ -791,6 +791,7 @@ import CompactQuantumMetrics.SDPRealUniqueness
 import CompactQuantumMetrics.UniversalDifferentials
 import HeckeTemperleyLieb.A3BranchingModulusReflection
 import HeckeTemperleyLieb.AlternantWalk
+import HeckeTemperleyLieb.AugmentationIdealEveryItem
 import HeckeTemperleyLieb.AxialDistanceBound
 import HeckeTemperleyLieb.BallotNumbers
 import HeckeTemperleyLieb.BarAntiInvolution
@@ -8030,6 +8031,7 @@ import QOU.Transcendental.Core.HasseControlSummable
 import QOU.Transcendental.Core.HasseControlTsum
 import QOU.Transcendental.Core.HeckeTowerHeat.BanachSeries
 import QOU.Transcendental.Core.HeckeTowerHeat.Convergence
+import QOU.Transcendental.Core.HeckeTowerHeat.EveryItem
 import QOU.Transcendental.Core.HeckeTowerHeat.ExistsUnique
 import QOU.Transcendental.Core.HeckeTowerHeat.NotGaussian
 import QOU.Transcendental.Core.HeckeTowerHeat.Solution
@@ -9277,6 +9279,7 @@ import QOU.BraidsAndKnots.NeumannFrames.Transl
 import QOU.BraidsAndKnots.ThreeStrandRings
 import QOU.Core.AngledGluingAlternating
 import QOU.Core.AngledGluingDual
+import QOU.Core.BratteliWalkOrdered
 import QOU.Core.FigureEightCusp
 import QOU.Core.FigureEightSigns
 import QOU.Core.GluingOrder
@@ -14759,6 +14762,7 @@ import QOU.Transcendental.Probability.QPlancherelLinearLimit
 import QOU.Transcendental.Probability.QPlancherelTransfer
 import QOU.Transcendental.Probability.QPlancherelWordCharFun
 import QOU.Transcendental.Probability.QPlancherelWordLimit
+import QOU.Transcendental.Probability.TLBratteliWalkEveryItem
 import QOU.Transcendental.Observations.CouplingRange
 import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
@@ -16801,6 +16805,7 @@ import MathlibExt.IharaBass.EulerStatements
 import MathlibExt.QuantumTensorSquare.EveryItem
 import QCalculus.HabiroCyclotomicStatements
 import QCalculus.MultiplicativeFormalGroupLogarithm
+import QCalculus.QIntegerAlexanderSymmetric
 import QCalculus.QuantumIntegerZeros
 import QCalculus.SteinbergFactorisation
 import MathlibExt.RibbonScaledTwist
@@ -16822,7 +16827,10 @@ import BraidKnotOctonion.ColourPointEveryItem
 import BraidKnotOctonion.ColourRelabelEveryItem
 import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
+import BraidKnotOctonion.FourierEveryItem
+import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
+import BraidKnotOctonion.MurphyRestrictedOrders
 import BraidKnotOctonion.MurphySimpleEveryItem
 import BraidKnotOctonion.QuantumPlaneDilatationEveryItem
 import BraidKnotOctonion.QuantumPlaneWZEveryItem
@@ -16840,3 +16848,7 @@ import QOU.Transcendental.Nuclear.FiveTwoTransport.EveryItem
 import QOU.Transcendental.BraidKnotOctonion.FigureEightTriangulation.EveryItem
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.EveryItem
 import MathlibExt.RingTheory.DividedPowers.GeneratingFunctionsEveryItem
+import MathlibExt.CategoryTheory.Linear.RegularOfSplit
+import QOU.Transcendental.MathlibExt.Covariant.ExistsEigenvector
+import QOU.Transcendental.MathlibExt.Covariant.SymmetricMultiplicity
+import QOU.Transcendental.MathlibExt.Covariant.EveryItem

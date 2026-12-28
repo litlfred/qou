@@ -260,6 +260,33 @@ theorem hoefsmit_block_hecke_iff (ap am b : R) (hu : IsUnit (1 - (q : R) ^ 4))
         | linear_combination hb' + ap * htr
         | linear_combination b * htr
         | linear_combination hb' + am * htr
+/-- **`prop:hoefsmit-binding-amplitude`, every item.** Let `1 - q⁴` be a unit and let `T` be the symmetric
+seminormal block `T (x, y) = (a₊ x + b y, b x + a₋ y)`, with `a_{±2} = h / (1 - q^{∓4})`. The Hecke relation
+`T² = h T + 1` holds if and only if `b² [2]_q² = [3]_q`. If it holds, then `[2]_q` is a unit,
+`b² = [3]_q / [2]_q²` and `1 - b² = 1 / [2]_q²`; the last two agree whenever `[2]_q` is a unit. -/
+theorem hoefsmit_binding_every_item (ap am b : R) (hu : IsUnit (1 - (q : R) ^ 4))
+    (hp : ap * (1 - (↑q⁻¹ : R) ^ 4) = hecke_h q) (hm : am * (1 - (q : R) ^ 4) = hecke_h q) :
+    IsUnit (qInt2 q) ∧
+    ((∀ x y : R, ap * (ap * x + b * y) + b * (b * x + am * y) = hecke_h q * (ap * x + b * y) + x ∧
+        b * (ap * x + b * y) + am * (b * x + am * y) = hecke_h q * (b * x + am * y) + y) ↔
+      b ^ 2 * qInt2 q ^ 2 = qInt3 q) ∧
+    ∀ c s : R, qInt2 q * s = 1 → (c ^ 2 * qInt2 q ^ 2 = qInt3 q ↔ c ^ 2 = qInt3 q * s ^ 2) ∧
+      (c ^ 2 = qInt3 q * s ^ 2 ↔ 1 - c ^ 2 = s ^ 2) := by
+  obtain ⟨htr, hpr⟩ := seminormal_diag_trace_prod q ap am hu hp hm
+  have h3 := qInt3_eq_qInt2_sq_minus_one q
+  refine ⟨isUnit_iff_exists_inv.2 ⟨-(ap * am * qInt2 q), by linear_combination -hpr⟩, ⟨fun h => ?_, fun hb x y => ?_⟩,
+    fun c s hs => ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩⟩
+  · have h00 := (h 1 0).1
+    linear_combination (qInt2 q) ^ 2 * h00 - (qInt2 q) ^ 2 * ap * htr + hpr - h3
+  · have hb' : b ^ 2 = 1 + ap * am := by
+      linear_combination (-(ap * am)) * hb - (ap * am) * h3 + (b ^ 2 - 1) * hpr
+    exact ⟨by linear_combination x * hb' + (ap * x + b * y) * htr,
+      by linear_combination y * hb' + (b * x + am * y) * htr⟩
+  · linear_combination s ^ 2 * h - c ^ 2 * (qInt2 q * s + 1) * hs
+  · linear_combination qInt2 q ^ 2 * h + qInt3 q * (qInt2 q * s + 1) * hs
+  · linear_combination -h - s ^ 2 * h3 + (-(qInt2 q * s + 1)) * hs
+  · linear_combination -h - s ^ 2 * h3 + (-(qInt2 q * s + 1)) * hs
+
 end SeminormalBlock
 
 end QOU.BraidsAndKnots

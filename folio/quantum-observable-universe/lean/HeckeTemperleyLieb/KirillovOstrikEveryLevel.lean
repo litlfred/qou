@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.FusionGraphOfFunctor
 import MathlibExt.CategoryTheory.Monoidal.SeparableAlgebra
+import MathlibExt.CategoryTheory.Linear.RegularOfSplit
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-!
@@ -21,7 +22,7 @@ open CategoryTheory.RegularLinear CategoryTheory.SeparableAlgebra
 
 namespace HeckeTemperleyLieb.KirillovOstrik
 
-universe v u
+universe v u v₁ u₁
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
 
@@ -117,11 +118,13 @@ theorem kirillovOstrik_list_of_twist {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (h
   replace e1 : f = ζ ^ (j * (j + 2)) • f := e1.trans (congrArg _ (Category.id_comp f))
   have e2 : (ζ ^ (j * (j + 2)) - 1) • f = 0 := by rw [sub_smul, one_smul, ← e1, sub_self]
   exact hζ.dvd_of_pow_eq_one _ (sub_eq_zero.mp ((smul_eq_zero.mp e2).resolve_right hf))
+
 /-- **Every item of the list of Kirillov and Ostrik.** For a connected separable algebra `A` in a category
 with the fusion rules of quantum `SU(2)` at level `k ≥ 1`: if `L j` occurs in `A` only when
 `4 (k + 2) ∣ j (j + 2)`, then every multiplicity is `0` or `1` and the set of labels is one of the four of
 the table; and the condition holds when there is a twist that acts on `L j` by `ζ ^ (j (j + 2))`, `ζ` a
-primitive root of unity of order `4 (k + 2)`, and is the identity on `A`. -/
+primitive root of unity of order `4 (k + 2)`, and is the identity on `A`. In an abelian category in which every
+monomorphism splits, every morphism has a generalised inverse. -/
 theorem kirillovOstrik_every_item {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (hL : LevelRules L k)
     (hC : Regular C) (A : C) [MonObj A] (hA : Separable A) (h1 : finrank K (𝟙_ C ⟶ A) = 1) :
     ((∀ j ≤ k, finrank K (L j ⟶ A) ≠ 0 → 4 * (k + 2) ∣ j * (j + 2)) →
@@ -130,10 +133,12 @@ theorem kirillovOstrik_every_item {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (hL :
        (4 ∣ k ∧ ∀ j ≤ k, finrank K (L j ⟶ A) = 1 ↔ j = 0 ∨ j = k) ∨
        (k = 10 ∧ ∀ j ≤ k, finrank K (L j ⟶ A) = 1 ↔ j = 0 ∨ j = 6) ∨
        (k = 28 ∧ ∀ j ≤ k, finrank K (L j ⟶ A) = 1 ↔ j = 0 ∨ j = 10 ∨ j = 18 ∨ j = 28))) ∧
-    ∀ (θ : 𝟭 C ⟶ 𝟭 C) (ζ : K), IsPrimitiveRoot ζ (4 * (k + 2)) →
+    (∀ (θ : 𝟭 C ⟶ 𝟭 C) (ζ : K), IsPrimitiveRoot ζ (4 * (k + 2)) →
       (∀ j ≤ k, θ.app (L j) = ζ ^ (j * (j + 2)) • 𝟙 (L j)) → θ.app A = 𝟙 A →
-      ∀ j ≤ k, finrank K (L j ⟶ A) ≠ 0 → 4 * (k + 2) ∣ j * (j + 2) := by
-  refine ⟨fun tw => ?_, fun θ ζ hζ hθ hθA j hj h0 => ?_⟩
+      ∀ j ≤ k, finrank K (L j ⟶ A) ≠ 0 → 4 * (k + 2) ∣ j * (j + 2)) ∧
+    ∀ (D : Type u₁) [Category.{v₁} D] [Abelian D],
+      (∀ {X Y : D} (f : X ⟶ Y) [Mono f], IsSplitMono f) → Regular D := by
+  refine ⟨fun tw => ?_, fun θ ζ hζ hθ hθA j hj h0 => ?_, fun D _ _ h => regular_of_split h⟩
   · have cl : ∀ {p : ℕ → Prop} [DecidablePred p],
         (∀ j ≤ k, finrank K (L j ⟶ A) = if p j then 1 else 0) →
         (∀ j ≤ k, finrank K (L j ⟶ A) = 0 ∨ finrank K (L j ⟶ A) = 1) ∧

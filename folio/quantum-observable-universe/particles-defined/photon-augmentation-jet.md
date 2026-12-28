@@ -4,7 +4,7 @@ $$
   (\sigma - q)^2 = -[2]_q\,(\sigma - q).
 $$
 
-*Let $\varepsilon : H_n(q) \to R$ be the augmentation $\varepsilon(\sigma_i) = q$ and $I = \ker\varepsilon$. If $R$ is a field and $[2]_q \neq 0$, then $I = I^2$, so $I/I^2 = 0$. The same holds for the sign augmentation $\varepsilon(\sigma_i) = -q^{-1}$. For every [photon](#def:photon),*
+*Let $\varepsilon : H_n(q) \to R$ be the augmentation $\varepsilon(\sigma_i) = q$ and $I = \ker\varepsilon$. If $[2]_q$ is a unit of $R$, then $I = I^2$, so $I/I^2 = 0$. The same holds for the sign augmentation $\varepsilon(\sigma_i) = -q^{-1}$. For every [photon](#def:photon),*
 
 $$
   \varepsilon\bigl(\gamma(\varphi_0, \varphi_1, \varphi_{01})\bigr) = 1 + q\,(\varphi_0 + \varphi_1) + \varphi_{01},
