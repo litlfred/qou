@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quartet-loop-half"
   ],
-  "leanRef": "qou:QOU.Nuclear.QuartetLoopHalf.loop_increment_le_half",
+  "leanRef": "qou:QOU.Nuclear.QuartetLoopHalf.quartet_loop_every_item",
   "text": "quartet-loop-half-proof.md",
   "provenance": "authored"
 }

@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-no-crossing-graded-mass",
     "papers/quantum-observable-universe/blocks/prop-log-mass-slope-not-volume"
   ],
+  "leanRef": "qou:QOU.Torsion.CrossingGradedMass.no_crossing_graded_mass_every_item",
   "text": "no-crossing-graded-mass-proof.md",
   "provenance": "authored"
 }

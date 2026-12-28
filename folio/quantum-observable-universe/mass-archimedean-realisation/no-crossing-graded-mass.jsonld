@@ -23,7 +23,7 @@
     "markov-trace",
     "classical-limit"
   ],
-  "leanRef": "qou:QOU.Torsion.CrossingGradedMass.massClass_ne_exponential",
+  "leanRef": "qou:QOU.Torsion.CrossingGradedMass.no_crossing_graded_mass_every_item",
   "text": "no-crossing-graded-mass.md",
   "provenance": "authored"
 }

@@ -26,7 +26,7 @@
     "bar-involution",
     "energy-scale"
   ],
-  "leanRef": "qou:QOU.Nuclear.NeutronStaticReading.static_factor_bar_invariant",
+  "leanRef": "qou:QOU.Nuclear.NeutronStaticReading.static_factor_every_item",
   "text": "reversal-forces-bar-invariant-factor.md",
   "provenance": "authored"
 }

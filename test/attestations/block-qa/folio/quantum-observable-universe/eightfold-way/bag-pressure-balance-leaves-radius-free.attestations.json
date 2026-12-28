@@ -22,6 +22,22 @@
         "reviewed_tree": "d70d2dad356a53edc9379cb79a796667907c60c4",
         "evidence": "BagRadiusUndetermined.lean compiles, no sorry; all seven theorems depend only on propext, Classical.choice, Quot.sound. Items 1-5 match BagBalance.mass_mul_radius, BagBalance.bare_radius_ne with BagBalance.bare_rms_ne, BagBalance.offset_of_radius, bag_radius_not_function and BagBalance.packing_iff, hypotheses included. BagBalance is satisfiable over the integers, e.g. (32,1,16,24,8) and (32,2,16,0,1), and refutable, e.g. (1,1,1,0,0). Narrative algebra checked by hand.",
         "notes": "Verdict by a separate review agent on the text of 8383a4c90d. Afterwards only its three suggestions on the unnumbered commentary were applied: units, reduced Compton length, and that the pressure would also fix the radius (last clause reworded)."
+      },
+      {
+        "field_hash": {
+          "md": "553f575eb043",
+          "ts": "fbe757df224c",
+          "lean": "d44539d75a41",
+          "lean_statement": "dc3072c058b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

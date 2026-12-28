@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-order-of-magnitude-screen"
   ],
+  "leanRef": "qou:QOU.MassCore.OrderOfMagnitudeScreen.order_of_magnitude_screen_every_item",
   "text": "order-of-magnitude-screen-proof.md",
   "provenance": "authored"
 }

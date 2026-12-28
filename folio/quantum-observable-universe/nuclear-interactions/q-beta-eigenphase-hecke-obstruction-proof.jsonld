@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-beta-eigenphase-hecke-obstruction"
   ],
-  "leanRef": "qou:QOU.Transcendental.CosResummationNoGo.no_hecke_element_trace_eq",
+  "leanRef": "qou:QOU.Transcendental.CosResummationNoGo.no_two_cos_alpha_every_item",
   "text": "q-beta-eigenphase-hecke-obstruction-proof.md",
   "provenance": "authored"
 }

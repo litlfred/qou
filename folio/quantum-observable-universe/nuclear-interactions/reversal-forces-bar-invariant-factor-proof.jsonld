@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reversal-forces-bar-invariant-factor"
   ],
-  "leanRef": "qou:QOU.Nuclear.NeutronStaticReading.static_factor_bar_invariant",
+  "leanRef": "qou:QOU.Nuclear.NeutronStaticReading.static_factor_every_item",
   "text": "reversal-forces-bar-invariant-factor-proof.md",
   "provenance": "authored"
 }

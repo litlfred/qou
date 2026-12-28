@@ -31,7 +31,7 @@
     "mass-formula",
     "exclusion"
   ],
-  "leanRef": "qou:QOU.StandardModel.RhoMassUndetermined.rho_mass_not_function_of_decay_constant",
+  "leanRef": "qou:QOU.StandardModel.RhoMassUndetermined.rho_mass_every_item",
   "text": "chiral-sum-rules-leave-rho-mass-free.md",
   "provenance": "authored"
 }
