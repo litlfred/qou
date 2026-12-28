@@ -923,7 +923,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         const ends = [...new Set(seamJ.map((j) => +j.toFixed(6)))].sort((a, b) => a - b),
           marks = [],
           kw = hw * (1 - K0 * K0 * 0.6),
-          part = (pts, cc, out) => {
+          part = (pts, cc, out, wm = 1) => {
             const l = [],
               q = [],
               col = [];
@@ -933,8 +933,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
                 dx = b2[0] - a[0],
                 dy = b2[1] - a[1],
                 m = Math.hypot(dx, dy) || 1;
-              l.push(KL(p[0] + (dy / m) * kw, p[1] - (dx / m) * kw));
-              q.push(KL(p[0] - (dy / m) * kw, p[1] + (dx / m) * kw));
+              l.push(KL(p[0] + (dy / m) * kw * wm, p[1] - (dx / m) * kw * wm));
+              q.push(KL(p[0] - (dy / m) * kw * wm, p[1] + (dx / m) * kw * wm));
               col.push(cc);
             });
             out.push({ l, r: q, col });
@@ -974,17 +974,27 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           // the corpus has no glue for it (C-FW1).
           const { at: colOf } = columns(shown),
             ctr = [],
-            tri = (cx, cy, r, ang, cc, dash, out) => {
-              const v = [0, 1, 2].map((i) => [cx + r * Math.cos(ang + (2 * PI * i) / 3), cy + r * Math.sin(ang + (2 * PI * i) / 3)]);
-              const edge = (a, b) => {
-                const pts = seg(a, b);
-                if (!dash) return part(pts, cc, out);
-                for (let k = 0; k < 30; k += 6) part(pts.slice(k, k + 4), cc, out);
-              };
-              for (let i = 0; i < 3; i++) {
-                edge(v[i], v[(i + 1) % 3]);
-                edge(v[i], [cx, cy]);
+            // the q-tetrahedron as its electrical network (prop:high-energy-impact-folding-rebound): base v1 v2 v3,
+            // apex v0 seen from above; conductances c12 = c03 = 1, c13 = c20 = q, c10 = c23 = q^-1, drawn as
+            // width 1, 1.6, 0.55 (widths exaggerated; at q0 the real ratio is 1.11). A negative letter is the
+            // mirror, so q and q^-1 swap (a drawing choice). A folded tetrahedron (a step already taken) is the
+            // folded facet of the same proposition: hinge 1, both wings [2]_q = q + q^-1.
+            tri = (cx, cy, r, ang, cc, plus, folded, out) => {
+              const v = [0, 1, 2].map((i) => [cx + r * Math.cos(ang + (2 * PI * i) / 3), cy + r * Math.sin(ang + (2 * PI * i) / 3)]),
+                a = [cx, cy],
+                W = { one: 0.9, q: plus ? 1.6 : 0.5, qi: plus ? 0.5 : 1.6 };
+              if (folded) {
+                part(seg(v[0], v[1]), cc, out, W.one);
+                part(seg(v[1], v[2]), cc, out, 2.1);
+                part(seg(v[2], v[0]), cc, out, 2.1);
+                return;
               }
+              part(seg(v[0], v[1]), cc, out, W.one); // c12 = 1
+              part(seg(v[0], v[2]), cc, out, W.q); // c13 = q
+              part(seg(v[1], v[2]), cc, out, W.qi); // c23 = q^-1
+              part(seg(a, v[0]), cc, out, W.qi); // c10 = q^-1
+              part(seg(a, v[1]), cc, out, W.q); // c20 = q
+              part(seg(a, v[2]), cc, out, W.one); // c03 = 1
             };
           shown.letters.forEach((l, i) => {
             if (S.qstep > 0 && colOf[i] >= S.qstep) return; // only the fold steps up to this Wick tick
@@ -996,7 +1006,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
               r = Math.min(0.62 * gap, 0.35 * Math.hypot(cx, cy) * (2 * PI) / st.n),
               plus = l > 0;
             ctr.push([cx, cy, plus, colOf[i]]);
-            tri(cx, cy, r, th + (plus ? 0 : PI), plus ? [0.02, 0.02, 0.02] : [0.25, 0.25, 0.25], !plus, paths);
+            tri(cx, cy, r, th + (plus ? 0 : PI), plus ? [0.02, 0.02, 0.02] : [0.3, 0.3, 0.3], plus, S.qstep > 0 && colOf[i] < S.qstep - 1, paths);
           });
           // crossings in one column fold at the same time (one step); each joins the nearest crossing of the step before
           const cols = [...new Set(ctr.map((c) => c[3]))].sort((x, y) => x - y),
