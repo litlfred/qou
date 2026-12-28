@@ -3,5 +3,5 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:isovector-chiral-residue",
   title: "Proof of the isovector mirror slope from the chiral weight",
-  uses: ["prop:isovector-chiral-residue", "prop:mirror-baseline-cancellation", "conj:chirality-residue-mass-term"],
+  uses: ["prop:isovector-chiral-residue", "prop:mirror-baseline-cancellation", "prop:chirality-residue-mass-term"],
 });

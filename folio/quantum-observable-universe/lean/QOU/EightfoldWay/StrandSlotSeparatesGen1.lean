@@ -121,4 +121,23 @@ theorem charge_colour_independent (i j : Fin 5) (hi : i.1 < 3) (hj : j.1 < 3) :
   rw [h1, h2, h3, h4]
   exact ⟨hc i hi, k3 i hi, k4 i hi, hcc i j hi hj⟩
 
+/-- **The strand slot separates the first-generation quark states.**
+1. Slot and dual flag together are injective on the eight states; the slot alone is not.
+2. The dual flag is set exactly when the chirality bit and the particle bit differ.
+3. At `α = 1/6` the slot charges are `1/3`, `2/3`, `-1/3`, `-2/3`, for every colour strand, and
+   negated on dual states they are the charges of the eight states. -/
+theorem strand_slot_separates_gen1 :
+    (Function.Injective (fun x : Gen1Quark => (slot x, dual x)) ∧ ¬ Function.Injective slot) ∧
+    (∀ x, dual x = true ↔ chirality x ≠ isParticle x) ∧
+    ((slotCharge colour = 1 / 3 ∧ slotCharge colIso3 = 2 / 3 ∧
+        slotCharge colIso4 = -(1 / 3) ∧ slotCharge colCol = -(2 / 3)) ∧
+      (∀ i j : Fin 5, i.1 < 3 → j.1 < 3 → qWeight5bar (1 / 6 : ℚ) i = slotCharge colour ∧
+        qWeight10 (1 / 6 : ℚ) i 3 = slotCharge colIso3 ∧
+        qWeight10 (1 / 6 : ℚ) i 4 = slotCharge colIso4 ∧
+        qWeight10 (1 / 6 : ℚ) i j = slotCharge colCol) ∧
+      ∀ x, (if dual x then -1 else 1) * slotCharge (slot x) = smCharge x) :=
+  ⟨⟨slot_dual_injective, slot_alone_insufficient⟩,
+    fun x => by rw [dual_eq_helicity]; cases chirality x <;> cases isParticle x <;> simp,
+    slotCharge_values, charge_colour_independent, charge_from_slot⟩
+
 end QOU.EightfoldWay.StrandSlotSeparatesGen1

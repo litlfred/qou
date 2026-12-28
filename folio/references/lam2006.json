@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lam2006",
+  "type": "book",
+  "title": "Serre's Problem on Projective Modules",
+  "author": [
+    {
+      "family": "Lam",
+      "given": "Tsit Yuen"
+    }
+  ],
+  "collection-title": "Springer Monographs in Mathematics",
+  "publisher": "Springer",
+  "publisher-place": "Berlin, Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-540-34575-6",
+  "URL": "https://doi.org/10.1007/978-3-540-34575-6",
+  "ISBN": "978-3-540-23317-6",
+  "note": "verified 2026-12-27 on the Springer book page (title, author, series, publisher, 2006, DOI, hardcover ISBN)."
+}

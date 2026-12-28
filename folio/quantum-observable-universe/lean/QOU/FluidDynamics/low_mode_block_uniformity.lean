@@ -1,3 +1,4 @@
+import QOU.FluidDynamics.low_mode_block_global
 import Mathlib.Tactic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -136,5 +137,25 @@ theorem leray_bound_scaling (ε δ νq E0 S : K) (hε : 0 < ε)
     linear_combination -δ * S * hν
   rw [hmul]
   exact mul_le_mul_of_nonneg_left hbound h2
+
+/-- **The enstrophy of a finite mode system: a fixed band and a tail**, every item of
+`prop:enstrophy-band-and-tail`, over an ordered commutative ring. -/
+theorem enstrophy_band_and_tail :
+    (∀ (E Ω : ℕ → K) (δν : K), (∀ n, 0 ≤ E n) → (∀ n, 0 ≤ Ω n) → 0 ≤ δν →
+      (∀ n, E (n + 1) ≤ E n - δν * Ω n) →
+      (∀ n, δν * ∑ i ∈ Finset.range n, Ω i ≤ E 0) ∧
+      ∀ kmax : K, (∀ n, Ω n ≤ kmax ^ 2 * E n) → ∀ n, Ω n ≤ kmax ^ 2 * E 0) ∧
+    (∀ (k e : ℕ → K) (B m : ℕ) (β : K), (∀ n, 0 ≤ e n) → (∀ n ≤ B, k n ^ 2 ≤ β ^ 2) →
+      ∑ n ∈ (Finset.range m).filter (fun n => B < n), k n ^ 2 * e n ≤
+          ∑ n ∈ Finset.range m, k n ^ 2 * e n ∧
+        ∑ n ∈ Finset.range m, k n ^ 2 * e n ≤ β ^ 2 * ∑ n ∈ Finset.range m, e n +
+          ∑ n ∈ (Finset.range m).filter (fun n => B < n), k n ^ 2 * e n) ∧
+    ∀ ε δ ν E₀ S : K, 0 < ε → 2 * (1 + ε) * ν = ε → δ * ν * S ≤ E₀ →
+      δ * ε * S ≤ 2 * (1 + ε) * E₀ :=
+  ⟨fun E Ω δν hE hΩ hδ hs => ⟨LowModeBlock.cumulative_enstrophy_bound E Ω δν hs hE,
+    fun kmax hk => LowModeBlock.block_global_enstrophy_bound E Ω _ (sq_nonneg kmax)
+      (fun n => (hs n).trans (sub_le_self _ (mul_nonneg hδ (hΩ n)))) hk⟩,
+    fun k e B m β he hk => ⟨tail_le_total k e B m he, uniformity_reduction k e B m β he hk⟩,
+    fun ε δ ν E₀ S hε hν hb => leray_bound_scaling ε δ ν E₀ S hε hν hb⟩
 
 end QOU.FluidDynamics.LowModeUniformity

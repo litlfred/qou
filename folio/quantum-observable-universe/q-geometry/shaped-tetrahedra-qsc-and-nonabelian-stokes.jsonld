@@ -39,7 +39,7 @@
     "q-schwarz-christoffel",
     "newton-hensel"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_qsc_and_nonabelian_stokes",
+  "leanRef": "qou:QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_every_item",
   "text": "shaped-tetrahedra-qsc-and-nonabelian-stokes.md",
   "provenance": "authored"
 }

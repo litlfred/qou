@@ -41,6 +41,8 @@ export default chapter({
         "fivetwo-stokes-unimodular-proof",
         "figure-eight-stokes-leading",
         "figure-eight-stokes-leading-proof",
+        "figure-eight-borel-singularity",
+        "figure-eight-borel-singularity-proof",
         "ggm-figure-eight-wronskian-all-indices",
         "ggm-figure-eight-wronskian-all-indices-proof",
         "garoufalidis-wheeler-modularity-on-generators",

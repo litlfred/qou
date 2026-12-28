@@ -11,7 +11,6 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "conj:cpt-orbit-closure-density",
     "def:bar-involution",
   ],
   cites: [

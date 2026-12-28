@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-borromean-trace-convolution",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:borromean-trace-convolution",
+  "kind": "proposition",
+  "title": "One convolution relates the quaternion and Markov traces of the Borromean braid, and its kernel is infinite",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic",
+    "papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-borromean-trace-convolution"
+  ],
+  "tags": [
+    "geom",
+    "h-expansion",
+    "power-series",
+    "borromean"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BorromeanTraceConvolution.borromean_trace_convolution",
+  "text": "borromean-trace-convolution.md",
+  "provenance": "authored"
+}

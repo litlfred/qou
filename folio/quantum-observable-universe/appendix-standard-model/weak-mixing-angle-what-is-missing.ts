@@ -19,6 +19,8 @@ export default remark({
     "prop:jimbo-braiding-commutes-with-coproducts",
     "prop:weak-charge-lengths",
     "prop:one-more-strand-symmetry",
+    "prop:left-right-one-coupling",
+    "conj:higgs-pair-scale",
     "prop:stokes-area-on-bring",
     "prop:weak-triplet-quadratic-extension",
     "prop:qou-canonical-action",

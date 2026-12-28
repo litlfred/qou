@@ -21,7 +21,7 @@ wherever the denominators are units; no field structure is assumed.
 Admissibility is not assumed: the sum is a formal expression, and `tetEval_bar` holds for every
 colouring.  (The natural-number halves are exact on admissible colourings.)
 
--- Ref: [kauffman1994] Kauffman, Lins, Temperley–Lieb recoupling theory (1994)
+-- Ref: [kauffman-lins1994] Kauffman, Lins, Temperley–Lieb recoupling theory (1994)
 -/
 
 namespace QOU.Core.QTetBarEven

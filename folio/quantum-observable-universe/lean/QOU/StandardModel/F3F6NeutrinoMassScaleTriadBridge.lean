@@ -42,7 +42,7 @@ QOU's zero-fit neutrino mass-scale triad:
 7. **Theorem 7 (`f3_f6_neutrino_mass_scale_triad_capstone`):**
    Honest zero-instance `§3b-cond` structure `F3F6NeutrinoAbsoluteMassPremise` (`fake_retirements = 0`).
 
--- Ref: [esteban2024-nufit60] I. Esteban et al., JHEP 12 (2024) 216 (NuFIT 6.0).
+-- Ref: [esteban-nufit2024] I. Esteban et al., JHEP 12 (2024) 216 (NuFIT 6.0).
 -- Ref: [desi2024-bao] DESI Collaboration, JCAP 02 (2025) 021 (arXiv:2404.03002).
 -- Ref: [katrin2024] M. Aker et al. (KATRIN Collaboration), Science 388 (2025) 180 (arXiv:2406.13516).
 -- Ref: [kamlandzen2024] S. Abe et al. (KamLAND-Zen Collaboration), arXiv:2406.11438.

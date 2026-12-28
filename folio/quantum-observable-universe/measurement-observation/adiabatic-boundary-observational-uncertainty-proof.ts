@@ -10,6 +10,6 @@ export default proof({
     "def:observation",
   ],
   lean: {
-    ref: "qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.observational_uncertainty_decomposition",
+    ref: "qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.adiabatic_boundary_observational_uncertainty",
   },
 });
