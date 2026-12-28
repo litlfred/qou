@@ -35,7 +35,7 @@
           "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "e25577af54ec422979888ac61a4135124fb371f9",
+        "reviewed_tree": "eaa051693b7fb8ae38586600d2146c655db28268",
         "evidence": "Both clauses of figure_eight_only_at_one as before. The norm argument is now eq_one_of_norms over an ordered commutative ring; the narrative proof states the same factorisations with cleared denominators. lean-direct exit 0; axioms propext, Classical.choice, Quot.sound."
       }
     ]
