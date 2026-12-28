@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.DiagonalOperator.Spectrum
+import MathlibExt.DiagonalOperator.SelfAdjoint
 import Mathlib.Analysis.Fourier.AddCircle
 
 /-!

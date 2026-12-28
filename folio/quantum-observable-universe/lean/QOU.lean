@@ -16866,8 +16866,14 @@ import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.EveryItem
 import MathlibExt.RingTheory.DividedPowers.GeneratingFunctionsEveryItem
 import MathlibExt.CategoryTheory.Linear.RegularOfSplit
 import MathlibExt.RingTheory.Coalgebra.CovariantEveryItem
-import QOU.Transcendental.MathlibExt.DiagonalOperator.SelfAdjoint
-import QOU.Transcendental.MathlibExt.DiagonalOperator.Spectrum
+import MathlibExt.DiagonalOperator.SelfAdjoint
+import QOU.Transcendental.MathlibExt.DiagonalOperator.NormEntries
+import QOU.Transcendental.MathlibExt.DiagonalOperator.MemEntries
+import MathlibExt.DiagonalOperator.Spectrum
+import MathlibExt.DiagonalOperator.Entries
 import QOU.Transcendental.MathlibExt.DiagonalOperator.CompactResolvent
-import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel
 import QOU.Transcendental.MathlibExt.DiagonalOperator.Sobolev
+import MathlibExt.DiagonalOperator.QFourier
+import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierSummable
+import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierConstant
+import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel
