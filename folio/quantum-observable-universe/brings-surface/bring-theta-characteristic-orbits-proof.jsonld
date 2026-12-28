@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-theta-characteristic-orbits"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.bring_even_spin_orbits_bdh",
+  "leanRef": "qou:QOU.BringsSurface.ThetaOrbits.theta_orbits_every_item",
   "text": "bring-theta-characteristic-orbits-proof.md",
   "provenance": "authored"
 }

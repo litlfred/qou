@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Restricted-product structure of the Reeb $\\omega$-order: additivity over places and local--global squeeze",
   lean: {
-    ref: "qou:QOU.AlgebraicSubstrate.adelic_reeb_order_additive",
+    ref: "qou:QOU.AlgebraicSubstrate.adelic_order_every_item",
     validation: "not_checked",
   },
   uses: ["def:reeb-epsilon"],
@@ -21,6 +21,7 @@ export default proposition({
     "squeeze",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.AlgebraicSubstrate.adelic_order_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21249." },
     {
       kind: "status",
       date: "2026-06-09",

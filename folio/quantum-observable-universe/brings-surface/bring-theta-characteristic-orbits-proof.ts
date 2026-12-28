@@ -5,5 +5,5 @@ export default proof({
   of: "prop:bring-theta-characteristic-orbits",
   title: "Proof: The odd and even theta characteristics of Bring's curve under S5",
   uses: ["prop:bring-theta-characteristic-orbits"],
-  lean: { ref: "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.bring_even_spin_orbits_bdh" },
+  lean: { ref: "qou:QOU.BringsSurface.ThetaOrbits.theta_orbits_every_item" },
 });

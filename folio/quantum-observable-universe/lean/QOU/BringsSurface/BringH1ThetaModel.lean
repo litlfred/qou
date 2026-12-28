@@ -216,4 +216,38 @@ theorem cup_eq_omega (z w : Z1 (ZMod 2)) :
       = omega (thetaEquiv (Submodule.Quotient.mk z)) (thetaEquiv (Submodule.Quotient.mk w)) := by
   rw [thetaEquiv_mk, thetaEquiv_mk, omega_toModel, cupZ_periods two_eq_zero]
 
+/-- **Every item of the theta-model page.** The action `ρ` extends to five coordinates, permutes
+and forgets the last one; `ρ*` is its contragredient; `Φ` and `ω` are the stated action and form;
+`Θ[z]` is the first row of periods together with `J − I` applied to the second row. `Θ` is a
+bijection, commutes with `S₅`, and carries the cup form to `ω`. -/
+theorem theta_model_every_item :
+    (∀ u : V4, incl u = fun k : Fin 5 => if h : (k : ℕ) < 4 then u ⟨(k : ℕ), h⟩ else u 0 + u 1 + u 2 + u 3) ∧
+    (∀ (σ : Perm (Fin 5)) (u : V4) (i : Fin 4), rho σ u i = incl u (σ⁻¹ i.castSucc)) ∧
+    (∀ (σ : Perm (Fin 5)) (u v : V4), dot4 (rho σ⁻¹ u) v = dot4 u (rhoDual σ v)) ∧
+    (∀ (σ : Perm (Fin 5)) (u v : V4), Phi σ (u, v) = (rho σ u, rhoDual σ v)) ∧
+    (∀ u v u' v' : V4, omega (u, v) (u', v') = dot4 u v' + dot4 u' v) ∧
+    (∀ z : Z1 (ZMod 2), thetaEquiv (Submodule.Quotient.mk z) =
+      (fun i => period2 z (0, i),
+        fun i => ∑ k, ((1 : ZMod 2) - if k = i then 1 else 0) * period2 z (1, k))) ∧
+    Function.Bijective thetaEquiv ∧
+    (∀ (σ : Dart) (x : H1 (ZMod 2)),
+      thetaEquiv ((h1Rep (R := ZMod 2) σ) x) = Phi σ (thetaEquiv x)) ∧
+    (∀ z w : Z1 (ZMod 2), cupZ (z : Dart → ZMod 2) w =
+      omega (thetaEquiv (Submodule.Quotient.mk z)) (thetaEquiv (Submodule.Quotient.mk w))) := by
+  have key : ∀ (y : V4) (i : Fin 4),
+      jm y i = ∑ k, ((1 : ZMod 2) - if k = i then 1 else 0) * y k := by
+    intro y i
+    unfold jm
+    refine Finset.sum_congr rfl fun k _ => ?_
+    split_ifs
+    · rw [sub_self, zero_mul]
+    · rw [sub_zero, one_mul]
+  refine ⟨fun u => ?_, fun _ _ _ => rfl, dot4_rho_inv_eq_rhoDual, fun _ _ _ => rfl,
+    fun _ _ _ _ => rfl, fun z => ?_, thetaEquiv.bijective, thetaEquiv_equivariant, cup_eq_omega⟩
+  · funext k
+    fin_cases k <;> rfl
+  · rw [thetaEquiv_mk]
+    unfold toModel
+    exact congrArg (Prod.mk _) (funext (key fun k => period2 z (1, k)))
+
 end QOU.BringsSurface.BringH1ThetaModel

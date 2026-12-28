@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation",
     "papers/quantum-observable-universe/blocks/def-q-navier-stokes"
   ],
+  "leanRef": "qou:QOU.Transcendental.FluidDynamics.KelvinModes.kelvin_every_item",
   "text": "kelvin-dispersion-derivation-proof.md",
   "provenance": "authored"
 }

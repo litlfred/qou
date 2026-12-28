@@ -110,6 +110,22 @@
         "reviewed_at": "2026-12-07T18:49:42.701Z",
         "reviewed_sha": "c225f16096f509bfaf74e38fb46aa7f35d437791",
         "notes": "Narrative proof rewritten to follow the lean.ref declaration step by step; Lean verified sorry-free (PR #13059)."
+      },
+      {
+        "field_hash": {
+          "md": "c776a2899b0c",
+          "ts": "32526d400ada",
+          "lean": "4da71f8321c2",
+          "lean_statement": "c1b048bdf3a0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "710112fea1e6150d69ff36662c9748d059a8a389",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

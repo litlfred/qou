@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-oq-su2-q-laplacian-eigenbasis",
     "papers/quantum-observable-universe/blocks/prop-oq-su2-pbw-basis"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.ComponentLap.peterWeylBasis_repr_apply",
+  "leanRef": "qou:QOU.FluidDynamics.ComponentLap.peterWeyl_every_item",
   "text": "oq-su2-q-laplacian-eigenbasis-proof.md",
   "provenance": "authored"
 }

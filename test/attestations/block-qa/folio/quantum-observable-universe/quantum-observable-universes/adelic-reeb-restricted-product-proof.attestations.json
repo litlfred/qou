@@ -694,6 +694,22 @@
         "reviewed_sha": "4f9f3128a854261524a0cabf9d01577cb8d4d9e9",
         "evidence": "Full read of proof block (Lean-appeal proof, Tate's-thesis paragraph, extra-structure paragraph, downstream paragraph). Lean sibling adelic-reeb-restricted-product.lean read: both theorems substantive (adelic_reeb_order_additive via Finset.sum_add_distrib; adelic_reeb_squeeze_local_to_global via Finset.sum_lt_sum) and every hypothesis (hle, v0, hv0, hlt) is consumed - no unused-hypothesis vacuity. \\ordw macro is defined (main.tex:837)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d42a0c865f5a",
+          "ts": "531926a1b00f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "710112fea1e6150d69ff36662c9748d059a8a389",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }
