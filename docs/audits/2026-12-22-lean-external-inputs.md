@@ -26,13 +26,13 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22` | helicity03mmj#theorem:2.2 | concluded | 0 | none |
 | `QOU.HyperbolicVolume.Neumann.NeumannTheorem1` (was `MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1`) | cspaper#theorem:1 | concluded: proved, `QOU.HyperbolicVolume.Neumann.neumannTheorem1`, 2026-12-27 | 0 | none |
 | `MathlibExt.Tetrahedron.KunibaOkado.KOQuantumTetrahedron` | arxiv-1208.1586v4#equation:2.40 | concluded | 0 | none |
-| `MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi` | arxiv-1302.6298v3#theorem:5 | open | 0 | none |
+| `MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi` | arxiv-1302.6298v3#theorem:5 | concluded in type `A₂` (`QuantumR.koy_gamma_eq_phi`); the other types are open | 0 | none |
 | `QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36` | arxiv-hep-th-9310164v2#proposition:3.6 | concluded | 0 | none |
 | `QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA.DrinfeldKohnoCited` | none: a comparison of braidings, not Theorem A (corrected 2026-12-24) | concluded | 1 | none |
 | `QOU.BraidsAndKnots.JohanssonBesselEdge.JohanssonLemma39` | arxiv-math-9906120v3#lemma:3.9 | open | 1 | none |
 | `QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2` | arxiv-2211.08164v2#theorem:2 | open; as stated it leaves ℓ(nP) free and fails for some choice, given a genus 3 surface with an orbit of 24 points (`QOU.BringsSurface.ReyesCaroccaWeierstrass.not_reyesCaroccaThm2`), 2026-12-23. Corrected statement: `QOU.BringsSurface.ReyesCaroccaCorrected.ReyesCaroccaThm2`, proved as `CompactSurface.reyesCaroccaThm2`, 2026-12-24. The version for function fields of curves over an algebraically closed field of characteristic 0 is proved: `RiemannRoch.weierstrass_transitive_iff`, 2026-12-24 | 1 | none |
 | `QOU.Core.YekutieliZhangReesDualizing.YekutieliZhangThm62` | arxiv-math-9804005v3#theorem:6.2 | open | 0 | none |
-| `QOU.Eightfold.ButruilleNK.ButruilleThm1` | arxiv-math-0612655v1#theorem:1 | open | 0 | none |
+| `QOU.Eightfold.ButruilleNK.ButruilleThm1` | arxiv-math-0612655v1#theorem:1 | concluded (`butruilleThm1_fourModels`) | 1 | none |
 | `QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3` | 0406276v1#theorem:7 | open | 0 | none |
 | `QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3` | 0406276v1#theorem:7 | open | 0 | none |
 | `QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22` | helicity03mmj#theorem:2.2 | concluded | 0 | none |
@@ -42,7 +42,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.Mass.KohnoThm128.KohnoTypeA` | kohno1987-aif#theorem:1.2.8 | concluded | 0 | none |
 | `QOU.Mass.KohnoThm128.KohnoUqTypeA` | kohno1987-aif#theorem:1.2.8 | open | 0 | none |
 | `QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33` | arxiv-math-0604057v2#theorem:3.3 | open | 1 | none |
-| `QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16` | arxiv-2505.00799v2#corollary:1.6 | open | 0 | none |
+| `QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16` | arxiv-2505.00799v2#corollary:1.6 | proved for the concrete notions (`mcSpirit_rolen_corollary_1_6`), which now carries the link; nothing assumes the abstract form | 0 | none |
 | `QOU.MassTheory.RacahSchultenGordon.QSchultenGordon` | arxiv-math-0305113v3#proposition:4.1.1 | concluded | 3 | none |
 | `QOU.MassTheory.TetrahedronDimerPacking.CEGNoOverlap` | arxiv-1001.0586v3#theorem:1 | open | 1 | none |
 | `QOU.Observations.BianeConcentration.BianeTheorem1` | arxiv-math-0006111v2#theorem:1 | open | 0 | none |
@@ -63,7 +63,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | Hypothesis | Source | State | Declarations assuming it | Content blocks |
 |---|---|---|---|---|
 | `MonoidalCalcVar.HasMonoidalEOM` | kobayashi1963, wald1984 | open | 2 | none |
-| `PNeqNpEquivalence.WenzlCriterion` | wenzl1988 | open | 2 | none |
+| `PNeqNpEquivalence.WenzlCriterion` | wenzl1988 | concluded for the Hecke algebras over every field (`SemisimpleCriterion.wenzlCriterion_hecke`) | 2 | none |
 | `QOU.AlgebraicSubstrate.BlowupYekutieli` | yekutieli2010 | derived if the obstructions do not depend on the lifts (`blowupYekutieli_of_independent`) | 4 | `prop:tower-lifting-obstruction` |
 | `QOU.AlgebraicSubstrate.IsTannakaKreinDual` | deligne1990, tannaka1939 | concluded | 1 | none |
 | `QOU.AlgebraicSubstrate.IsWeilZeta` | milne2013, rosen2002, weil1948 | concluded | 30 | `thm:hasse-weil-bound` |
@@ -88,21 +88,21 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.BraidKnot.Keystone.JucysMurphySpectrum` | wenzl1988 | concluded | 9 | none |
 | `QOU.BraidKnot.LevelSufficient` | jones1987 | concluded | 2 | none |
 | `QOU.BraidKnot.NobleGasMultiOperator` | boyd-vandenberghe-2004 | concluded | 2 | none |
-| `QOU.BraidKnot.PanelRankDecomposition` | geckpfeiffer2000, hu-mathas2012graded, mathas2004mackey | open | 1 | none |
+| `QOU.BraidKnot.PanelRankDecomposition` | geckpfeiffer2000, hu-mathas2012graded, mathas2004mackey | concluded for a family of subspaces with nested blocks (`PanelImageStructure.toRankDecomposition`); that the panel images form such a family is open | 1 | none |
 | `QOU.BraidKnot.QbetaC3StructuralFormClass` | jones1985 | open | 1 | none |
 | `QOU.BraidKnot.QbetaC4StructuralFormClass` | jones1985 | open | 1 | none |
 | `QOU.BraidKnot.SnWedderburnPartitionBridge.SnIsotypicSpechtSplit` | vershik-kerov1977 | concluded | 17 | none |
 | `QOU.BraidsAndKnots.BorromeanBlochGroupElement` | neumann-zagier1985 | concluded | 3 | none |
-| `QOU.BraidsAndKnots.CategoricalLinkingOperation` | kassel1995 | open | 1 | none |
+| `QOU.BraidsAndKnots.CategoricalLinkingOperation` | kassel1995 | retired 2026-12-28: `linking_operation_properties` proves when each property holds | 0 | `prop:categorical-linking-operation` |
 | `QOU.BraidsAndKnots.LusztigCanonicalBasisQEq1` | kazhdan-lusztig1979, lusztig1990 | open | 3 | none |
-| `QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence` | ivanov-olshanski2003, johansson2001 | open | 2 | none |
+| `QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence` | ivanov-olshanski2003, johansson2001 | retired 2026-12-28: `QOU.BraidsAndKnots.FirstOddMoment.m1_pos` proves the positivity for every `n ≥ 3` without it | 0 | none |
 | `QOU.BraidsAndKnots.MarkovTraceCyclic` | jones1987 | open | 3 | none |
 | `QOU.BraidsAndKnots.PoincareLefschetzBorromean` | lefschetz1926, neumann-zagier1985 | concluded | 3 | none |
 | `QOU.BraidsAndKnots.TypeBFoldingCpt` | lusztig2003 | concluded in type A (`TypeBFold.instTypeBFoldingCpt`) | 7 | `prop:diagram-fold-fixed-subgroup` |
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | jones1987 | open | 1 | `conj:categorical-higgs-mechanism` |
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | jones1987 | open | 1 | none |
 | `QOU.BraidsAndKnots.WenzlRecipeSpec` | wenzl1988 | open | 1 | none |
-| `QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition` | donagi-markman1994, donagi1997 | open | 2 | none |
+| `QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition` | donagi-markman1994, donagi1997 | retired 2026-12-28: the criterion is proved, `QOU.DividedPowerPotential.donagi_markman_tfae` | 0 | none |
 | `QOU.BringsSurface.MISWAbelianisation` | yekutieli2015 | derived for ordered products and along paths (`misw_abelianisation_path`) | 1 | `prop:mi-sw-abelianisation` |
 | `QOU.Machinery.StrongAJFigureEight.TransferLemmas` | nguyen-tran-2021 | concluded over a localisation of the coefficients: `QOU.BraidsAndKnots.FigureEightJones.transferLemmas_recOp`, 2026-12-28; over the Laurent polynomials it fails for this operator (`not_transferLemmas_recOp`) | 1 | none |
 | `QOU.MassTheory.NucleonSplittingLegendreCoulomb.TwoChannelNucleonSplittingHypothesis` | cottingham1963 | open | 1 | none |
@@ -110,7 +110,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.MathlibExt.WenzlSchurElement.SchurElementCriterion` | geckpfeiffer2000 | open | 1 | none |
 | `QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass` | behrens-buhring1971 | open | 1 | none |
 | `QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass` | behrens-buhring1982 | open | 1 | none |
-| `QOU.Observations.NVBringAction` | bring1786 | open | 1 | none |
+| `QOU.Observations.NVBringAction` | bring1786 | retired 2026-12-28: replaced by `exists_traceFixing_action` | 0 | `prop:trace-fixing-symmetric-group-action` |
 | `QOU.QBeta.DirectionSanityGate.DirectionSanityGateClass` | pr1850 | open | 1 | `rem:q-beta-direction-sanity-gate` |
 | `QOU.QBeta.QOneShadowGate.QOneShadowGateClass` | pr1786 | open | 1 | none |
 | `QOU.QBeta.RadiusOfConvergenceGate.RadiusOfConvergenceGateClass` | pr1727 | open | 1 | `conj:q-beta-radius-of-convergence-gate` |

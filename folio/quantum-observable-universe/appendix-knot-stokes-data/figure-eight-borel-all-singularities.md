@@ -39,4 +39,4 @@ Garoufalidis, Gu and Mariño found this pattern of singularities, two vertical t
 
 **Non-claims**
 
-The continuation of $B$ across the rays, to further sheets, is not described. Whether some of the integers $p_n$ or $s_n$ vanish is not decided. The knot $5_2$ is not treated.
+The continuation of $B$ across the rays, to further sheets, is not described. Whether some of the integers $p_n$ or $s_n$ vanish is not decided. The knot $5_2$ is treated in [a separate theorem](#thm:fivetwo-borel-singularities).
