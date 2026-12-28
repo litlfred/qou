@@ -160,9 +160,9 @@ theorem mass_markov_exact (d : MarkovMassData)
     to the hyperbolic volume divided by the quantum Planck constant
     squared.
 
-    This is the Kashaev/dilogarithm bridge: it explicitly applies
-    the fibre functor τ and so lives strictly in the Archimedean
-    tier (`conj:phi-q-tower-jsj-bridge`). -/
+    The equality with the volume is a hypothesis here. It is not a
+    property of the terms of the dilogarithm tower
+    (`prop:short-smoothings-volume-zero`). -/
 -- Ref: [leitner2026] §4/hecke-mass-trace
 theorem mass_markov_archimedean
     (d : MarkovMassData)
