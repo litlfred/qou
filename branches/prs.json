@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T00:15:23Z",
- "generatedBy": "preview-index.yml run 52193283297",
+ "generatedAt": "2026-12-28T00:17:26Z",
+ "generatedBy": "preview-index.yml run 52193589651",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -36,14 +36,31 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "55ad8d93862781ea82ca45e90e94d1cbe9ff0bab",
+   "head": "d04902528c812e9c606c067abe135992a5942de1",
    "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-28T00:14:24Z",
+   "updatedAt": "2026-12-28T00:16:57Z",
    "createdAt": "2026-12-27T14:13:28Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7a3f33c0828a6e480be7312da0743e06aaa1494b",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-28T00:16:35Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
    }
   },
   {
@@ -198,23 +215,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
-   }
-  },
-  {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "340311d741573d08047a28baa8dd3a805089bd24",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-27T23:54:31Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
    }
   },
   {
@@ -415,20 +415,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
-  },
-  {
-   "number": 21072,
-   "title": "Prove the lemmas on consecutive braid words once, for every monoid",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2dc1742a352868fb049bb3cc09fcffceb5dee207",
-   "branch": "claude/project-thread-eajhj5",
-   "updatedAt": "2026-12-27T23:23:49Z",
-   "createdAt": "2026-12-27T23:23:45Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21066,
@@ -973,26 +959,6 @@
    "thread": {},
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20913,
-   "title": "Cite queue: register seven Lean-cited references; cite Morita 2011 at AwZeroLocalization",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "beed3a756cc23c295356e97323a8514bdae860fc",
-   "branch": "claude/cite-queue-2026-12-27-b",
-   "updatedAt": "2026-12-27T18:01:37Z",
-   "createdAt": "2026-12-27T18:01:31Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
