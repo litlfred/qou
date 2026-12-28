@@ -3186,14 +3186,14 @@
     },
     "sec:surreal-appendix-intro": {
       "derived": [
-        "conj:kashaev-surreal",
         "prop:hoefsmit-is-surreal-construction",
+        "prop:kashaev-standard-part",
         "rem:analytic-obstructions"
       ],
       "declared": [],
       "effective": [
-        "conj:kashaev-surreal",
         "prop:hoefsmit-is-surreal-construction",
+        "prop:kashaev-standard-part",
         "rem:analytic-obstructions"
       ]
     },

@@ -30,7 +30,7 @@
     "kahler-identity",
     "ring-first"
   ],
-  "leanRef": "qou:MathlibExt.DolbeaultTwist.two_dolbeaultDirac_sq",
+  "leanRef": "qou:MathlibExt.DolbeaultTwist.twisted_dolbeault_square",
   "text": "twisted-dolbeault-square.md",
   "provenance": "authored"
 }

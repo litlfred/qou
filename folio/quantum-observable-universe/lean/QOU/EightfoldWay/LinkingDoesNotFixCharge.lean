@@ -55,4 +55,18 @@ theorem mirror_negates_linkSum :
     linkSum (electron.map flip) = -linkSum electron ∧
       perm (electron.map flip) = perm electron := by decide
 
+/-- **The linking sum does not fix the charge.**
+1. The three lepton words have linking sums `2`, `2`, `4`.
+2. The words `(σ₁σ₂⁻¹)³` and `(σ₁σ₂⁻¹)²` both have linking sum `0`, and no function of the linking
+   sum takes the values `1` and `0` on them.
+3. Mirroring `σ₁σ₂σ₁` negates its linking sum and keeps its strand permutation. -/
+theorem linking_does_not_fix_charge :
+    (linkSum electron = 2 ∧ linkSum muon = 2 ∧ linkSum tau = 4) ∧
+    ((linkSum proton = 0 ∧ linkSum higgs41 = 0) ∧
+      ¬ ∃ f : ℤ → ℤ, f (linkSum proton) = 1 ∧ f (linkSum higgs41) = 0) ∧
+    (linkSum (electron.map flip) = -linkSum electron ∧
+      perm (electron.map flip) = perm electron) :=
+  ⟨lepton_linkSums, ⟨proton_higgs_linkSum, charge_not_function_of_linkSum⟩,
+    mirror_negates_linkSum⟩
+
 end QOU.EightfoldWay.LinkingDoesNotFixCharge

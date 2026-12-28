@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sylvester1852",
+  "title": "XIX. A demonstration of the theorem that every homogeneous quadratic polynomial is reducible by real orthogonal substitutions to the form of a sum of positive and negative squares",
+  "author": [
+    {
+      "family": "Sylvester",
+      "given": "J. J."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1852
+      ]
+    ]
+  },
+  "volume": "4",
+  "issue": "23",
+  "page": "138-142",
+  "DOI": "10.1080/14786445208647087",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1080/14786445208647087",
+  "container-title": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+  "note": "verified 2026-12-27 on the Scilit record (title, author, volume 4 no. 23, pages 138-142, Aug 1852, DOI; Scilit's journal label is wrong, the DOI is the Philosophical Magazine's)."
+}

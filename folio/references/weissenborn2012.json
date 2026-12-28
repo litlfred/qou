@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "weissenborn2012",
+  "type": "article-journal",
+  "title": "Hyperons and massive neutron stars: the role of hyperon potentials",
+  "author": [
+    {
+      "family": "Weissenborn",
+      "given": "Simon"
+    },
+    {
+      "family": "Chatterjee",
+      "given": "Debarati"
+    },
+    {
+      "family": "Schaffner-Bielich",
+      "given": "Jürgen"
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "volume": "881",
+  "page": "62-77",
+  "DOI": "10.1016/j.nuclphysa.2012.02.012",
+  "URL": "https://arxiv.org/abs/1111.6049",
+  "note": "verified 2026-12-27 on the arXiv record 1111.6049 (title, three authors, journal-ref Nucl. Phys. A 881 (2012) 62-77, DOI)."
+}
