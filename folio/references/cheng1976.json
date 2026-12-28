@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cheng1976",
+  "type": "article",
+  "title": "Eigenfunctions and nodal sets",
+  "author": [
+    {
+      "family": "Cheng",
+      "given": "Shiu-Yuen"
+    }
+  ],
+  "container-title": "Commentarii Mathematici Helvetici",
+  "volume": "51",
+  "page": "43-55",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02568142",
+  "note": "Metadata from the bibliography of arXiv:2302.02540v3 ([Che76]) and the EuDML record 139642, 2026-12-28. EuDML gives the last page as 56. The text of the article was not read."
+}
