@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/priced-least-action",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/priced-least-action"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3c933cf533f6",
+          "ts": "c11d66b579c2",
+          "lean": "e950d0d577e4",
+          "lean_statement": "d940f0e0c441"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
+        "evidence": "The four conjuncts of priced_least_action are items 1 to 4, over a generic ordered commutative ring, with the same hypotheses."
+      }
+    ]
+  }
+}
