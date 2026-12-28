@@ -45,7 +45,7 @@ theorem Geom.Quot.sum_svol_eq [T2Space M] [CompactSpace M] {μ : Measure M} (hμ
   refine Finset.sum_congr rfl fun σ _ => ?_
   symm
   have := hI A (lft σ)
-  rw [hl] at this
+  rw [show p.comp (lft σ) = σ from hl σ] at this
   rw [← smul_single_one, map_smul, smul_eq_mul]
   exact congrArg _ this
 
