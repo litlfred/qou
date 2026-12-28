@@ -31,3 +31,5 @@ Read at 267cdc69c5. The page, its block file and its Lean file are in the bin, b
 **Not part of this change, for its own owner card: `torus-knot-zero-volume-via-reeb`.** It says that the trajectory of σ₁σ₂ (and σ₂σ₁) "completes a T_{2,3} torus knot (trefoil)". The closure of σ₁σ₂ is the unknot; the trefoil is the closure of (σ₁σ₂)². The volume is 0 in both cases, so the conclusion stands, but the knot is wrong, and `thm:torus-knot-kashaev-invariants` is for T(s,t) with 1 < s < t, which leaves out the unknot.
 
 Small: the translation catalogues (`translations/*/notation.po`, `notation.pot`) and one attestation file still have the old label. They are not text of the paper.
+
+2026-12-28: the clause is in (anchor and use of def:vacuum-volume-scale, last sentence). Head ae2cb3fb5080be143bac245d0bd409f6aad2ede2.

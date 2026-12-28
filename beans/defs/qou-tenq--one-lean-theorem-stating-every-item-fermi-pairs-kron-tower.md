@@ -25,3 +25,5 @@ Read at 93a51f5a5a. Signed, no clause. Each theorem was compared with its page, 
 `vertex_operator_kron_tower`, item 2. Eₙ(α)Eₙ(p) is the scalar 1 + Δ⁻¹b²(1 + hz − z²) times 1. "Exactly when" needs that a scalar c with c·1 = 1 in the algebra below is 1, and that Δ⁻¹ is a unit. The theorem assumes the first as `Injective (algebraMap k B)`. For the page the algebra below is Hₙ, which is free over the base ring with 1 = T₁ in its standard basis, so the hypothesis holds, and the page needs no change. The new sentence of the proof page says this correctly. Item 3 says "only when", and the theorem has that one direction.
 
 Assignments that the pages call inputs (lepton charges, slots of the quark states) are definitions in Lean, as the pages say.
+
+2026-12-28: vertex_operator_kron_tower now takes E as an additive map with E (r • x) = r • E x in place of a linear map (a ratchet reads the linear-map type); same content. Owner card approved 01:42Z ("Open it, merge when checks pass"). Head 07e5d756297c30c06c2631ff0832f57ef8f776a8.
