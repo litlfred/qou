@@ -33,3 +33,5 @@ Read at 267cdc69c5. The page, its block file and its Lean file are in the bin, b
 Small: the translation catalogues (`translations/*/notation.po`, `notation.pot`) and one attestation file still have the old label. They are not text of the paper.
 
 2026-12-28: the clause is in (anchor and use of def:vacuum-volume-scale, last sentence). Head ae2cb3fb5080be143bac245d0bd409f6aad2ede2.
+
+**Clause settled, read at ae2cb3fb50.** The remark interprets `def:vacuum-volume-scale`, has it in `uses`, and has the new last sentence.

@@ -27,3 +27,5 @@ Read at 93a51f5a5a. Signed, no clause. Each theorem was compared with its page, 
 Assignments that the pages call inputs (lepton charges, slots of the quark states) are definitions in Lean, as the pages say.
 
 2026-12-28: vertex_operator_kron_tower now takes E as an additive map with E (r • x) = r • E x in place of a linear map (a ratchet reads the linear-map type); same content. Owner card approved 01:42Z ("Open it, merge when checks pass"). Head 07e5d756297c30c06c2631ff0832f57ef8f776a8.
+
+**Read again at 07e5d75629.** In `vertex_operator_kron_tower`, E is now an additive map with E(r • x) = r • E(x). This is the same hypothesis as a linear map, written out. The file compiles; axioms propext, Quot.sound. The signature stands.
