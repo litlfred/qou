@@ -21,6 +21,8 @@ noncomputable section
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 omit [IsManifold I ∞ M] in
 /-- The speed of a curve in a chart, from the speed in the length of the chart. -/
 lemma chart_speed {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {R C : ℝ} {c : ℝ → M}

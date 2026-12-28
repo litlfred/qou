@@ -57,7 +57,7 @@ theorem offFam_rung : OffFam ν m fun q y => cseg k (k (u q y)) (k p) := by
         rw [dist_comm] at h6
         linarith [dist_triangle p (cseg k (k (u q y)) (k p) t) m,
           h5.trans_le (min_le_right _ _)]
-    rw [h4, measure_empty]; exact zero_le _
+    rw [h4, measure_empty]; exact zero_le
   · let φ : R3 → R3 := fun z => z + t • (k p - z)
     have hφ : Continuous φ := by fun_prop
     let Z : Set R3 := φ ⁻¹' (k.symm ⁻¹' A) ∩ {z | nrm z ≤ ρ}

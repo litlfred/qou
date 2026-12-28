@@ -40,7 +40,7 @@ lemma random_rung_point {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤
         · rw [indicator_of_mem hm, indicator_of_mem]
           rw [mem_closedBall_zero_iff] at hm ⊢
           linarith [norm_sub_le m q]
-        · rw [indicator_of_notMem hm]; exact zero_le _
+        · rw [indicator_of_notMem hm]; exact zero_le
     _ = ∫⁻ t in Icc (0 : ℝ) 1, ∫⁻ w in Metric.closedBall (0 : E3) (2 * r), rungU E v w t :=
         lintegral_lintegral_swap hU.aemeasurable
     _ = (∫⁻ t in Icc (0 : ℝ) 1, ∫⁻ w in Metric.closedBall (0 : E3) (2 * r),
