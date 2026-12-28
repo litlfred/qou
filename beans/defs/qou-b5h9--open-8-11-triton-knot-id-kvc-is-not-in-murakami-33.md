@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T19:18:13Z
-updated_at: 2026-12-28T19:02:38Z
+updated_at: 2026-12-28T20:29:23Z
 parent: qou-r9ih
 ---
 
@@ -304,3 +304,5 @@ litlfred/qou#20884 and litlfred/qou#20904 are merged. The complement of 8₁₁ 
 Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE), after the table refresh. The limit is open research; the attempt is a saddle-point analysis of the state integral, in the style of Ohtsuki.
 
 Claimed by thread 'Clear stalled milestone items, part 1' 2026-12-28: literature check and what can be proved. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-28 (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): stopping point for the volume conjecture of 8_11. No proof found in the literature up to December 2026. The proof for 5_2 (branch claude/volume-conjecture-connected-sums-five-two, volume_conjecture_fiveTwo_diagram) shows that a positive sum is not needed. For 8_11 it stops at the first step: there is no explicit q-factorial sum for the coloured Jones polynomials of the diagram (8_11 = 27/10 is not a twist knot), so no phase function. Needed, in order: (1) such a formula over a commutative ring, (2) reduction at a root of unity to few variables, (3) a saddle point estimate in that many variables. Table of steps: docs/audits/2026-08-25-is-8-11-kvc-attackable.md section 7. The bean stays open.
