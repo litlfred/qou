@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-sending-receiving",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-sending-receiving",
+  "kind": "proposition",
+  "title": "Sending and receiving give one number and two processes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon-reception",
+    "papers/quantum-observable-universe/blocks/def-photon-observation",
+    "papers/quantum-observable-universe/blocks/prop-categorical-pairing-forms"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-sending-receiving"
+  ],
+  "tags": [
+    "photon",
+    "observation",
+    "pairing",
+    "receptor"
+  ],
+  "leanRef": "qou:MathlibExt.PhotonReception.reception_statement",
+  "text": "photon-sending-receiving.md",
+  "provenance": "authored"
+}

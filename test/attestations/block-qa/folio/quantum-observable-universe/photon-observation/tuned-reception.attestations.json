@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/photon-observation/tuned-reception",
+    "path": "folio/quantum-observable-universe/photon-observation/tuned-reception"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0a403a6d3bcc",
+          "ts": "905436e225fa",
+          "lean": "5969d32f79f5",
+          "lean_statement": "d40a48ac641a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e86d0d1c111c6bdeb4479a4beb708277a0348e1",
+        "evidence": "tuned_statement: under IsTuned, the three items in order. Proof uses the filter form and e composed with e = e."
+      }
+    ]
+  }
+}

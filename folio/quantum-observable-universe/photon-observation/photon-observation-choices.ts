@@ -5,5 +5,5 @@ export default remark({
   title: "What is chosen",
   tags: ["photon", "observation", "pairing"],
   interprets: "def:photon-observation",
-  uses: ["def:photon-observation", "prop:electron-photon-reading", "ex:joined-photon-representative"],
+  uses: ["def:photon-observation", "prop:electron-photon-reading", "ex:joined-photon-representative", "def:tuned-receptor"],
 });

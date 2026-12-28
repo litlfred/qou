@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-photon-observation",
     "papers/quantum-observable-universe/blocks/prop-electron-photon-reading",
-    "papers/quantum-observable-universe/blocks/ex-joined-photon-representative"
+    "papers/quantum-observable-universe/blocks/ex-joined-photon-representative",
+    "papers/quantum-observable-universe/blocks/def-tuned-receptor"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-photon-observation",
   "tags": [

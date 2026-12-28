@@ -1095,6 +1095,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Kitaev 2006 ───────────────────────────────────────────────
   { id: "kitaev2006" },
+  { id: "bonderson-shtengel-slingerland2008" },
 
   // ── Nayak et al. 2008 ─────────────────────────────────────────
   { id: "nayak2008" },

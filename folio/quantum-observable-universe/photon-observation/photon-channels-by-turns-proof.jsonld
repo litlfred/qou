@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-photon-channels-by-turns",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:photon-channels-by-turns",
+  "kind": "proof",
+  "title": "Turns sort the channels of a photon",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twist-block-constraints"
+  ],
+  "text": "photon-channels-by-turns-proof.md",
+  "provenance": "authored"
+}
