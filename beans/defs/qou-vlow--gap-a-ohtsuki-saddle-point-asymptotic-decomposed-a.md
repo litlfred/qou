@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-12-23T00:26:00Z
+updated_at: 2026-12-28T19:16:48Z
 parent: qou-r9ih
 ---
 
@@ -138,3 +138,11 @@ Open: formula (16) for the coefficients; Propositions 3.4 and 3.5 (several varia
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20, issue #17720, DR-1917): the saddle point expansion to all orders in one variable, `GaussianSaddle.exists_saddle_expansion`. The open items listed above stay open.
+
+2026-12-28 'Clear stalled milestone items, part 1' (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): claimed. Exact reduction of Ohtsuki's double sum for 5_2 to a SINGLE sum, so the two-variable saddle point analysis (his 5.3, 5.4) is not needed for the volume conjecture. With q = e^{2 pi i/N}, (q)_n = prod_{j<=n}(1-q^j), bar = conjugate:
+<5_2>_N = sum_l (q)_l^2 sum_{k<=l} q^{-k(l+1)}/(qbar)_k.
+1. f(x) = sum_{k<N} x^k/(qbar)_k satisfies f(x/q) = (1-x) f(x) + 1/N at x^N = 1, so f(q^{-(l+1)}) = (1/N)(qbar)_l sum_{s<=l} 1/(qbar)_s (exact).
+2. Completing the inner sum to k<N costs terms bounded by exp(N*2.03/2pi) (trivial bound).
+3. sum_{s<=l} 1/(qbar)_s = D - (1/N) sum_{j<N-1-l} (q)_j with D = (1/N) sum_{j<N} (q)_j, the trefoil sum, |D| ~ sqrt N; the partial sum may be cut at j < J0 N up to terms with exponent <= 2.66/2pi.
+4. So <5_2>_N = S_N (D/N - phi/N^2) + O(exp(N*2.67/2pi)), phi bounded, S_N = sum_l |(q)_l|^2 (q)_l, with exact phase: arg (q)_l = pi l(l+1)/(2N) - pi l/2.
+What is left is ONE one-variable saddle point for S_N (critical point (1-X)^2(1-1/X) = 1, the 5_2 cubic) and the lower bound for the trefoil sum. Throwaway numerical check at N = 25..200, 80 digits: |<5_2>_N|/|D S_N/N| = 0.994, 0.997, 0.999, 0.9996, 0.9999. Steps 1 to 4 are derived on paper, not yet in Lean.
