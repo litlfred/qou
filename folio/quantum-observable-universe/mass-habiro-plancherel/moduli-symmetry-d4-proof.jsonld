@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-moduli-symmetry-d4",
     "papers/quantum-observable-universe/blocks/prop-golden-quartet-galois"
   ],
+  "leanRef": "qou:QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_every_item",
   "text": "moduli-symmetry-d4-proof.md",
   "provenance": "authored"
 }

@@ -571,6 +571,22 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "Objection no longer applies: the current proof has no closing commentary paragraph. The 'not arbitrary algebraic numbers' denial, the restated orbit sentence, the 'full set of phase boundaries and Moebius fixed points' claim and the 'maximal real subfield shadow' / 'depth of the extension' noun chains are all gone; the text now ends on the discriminant computation, and each step (factorisation, Galois orbits, bar involution with the commutation tau(x^-1)=tau(x)^-1, why Q(sqrt5) suffices) says why it holds."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1607af00bd0d",
+          "ts": "ab896ed52f5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d88fd29b95634ca8d08dbeae101954537648a00b",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

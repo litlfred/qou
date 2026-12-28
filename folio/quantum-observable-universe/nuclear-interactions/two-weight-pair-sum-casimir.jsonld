@@ -28,7 +28,7 @@
     "spin-isospin",
     "casimir"
   ],
-  "leanRef": "qou:QOU.Nuclear.NucleonSU4TwoCoupling.pairSum32",
+  "leanRef": "qou:QOU.Nuclear.TwoWeightPairSum.two_weight_pair_sum_every_item",
   "text": "two-weight-pair-sum-casimir.md",
   "provenance": "authored"
 }

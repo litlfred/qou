@@ -24,7 +24,7 @@
     "q-hankel-transform",
     "plancherel"
   ],
-  "leanRef": "qou:QOU.Core.QHankelInversionCut.winSmall_inversion",
+  "leanRef": "qou:QOU.Core.QHankelInversionCut.q_hankel_inversion_plancherel_every_item",
   "text": "q-hankel-inversion-plancherel.md",
   "provenance": "authored"
 }
