@@ -2,7 +2,7 @@
 # qou-elvc
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: seven pages (vortex lines, twisted transport, channel ranks, strand maps, chirality pullback, hypercharge glue, quark slots)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -32,3 +32,5 @@ Checked on the other six:
 - Quark slots, twisted transport, chirality pullback: every item is stated.
 
 **Clause settled, read at 1f980ddb3f.** `vortex_lines_move` states the invariance of the vorticity form in every normed space as its last conjunct. It compiles; axioms propext, Classical.choice, Quot.sound. No other page or Lean text of this work has changed since 807787dfea.
+
+Merged, PR #21191 (2026-12-28).

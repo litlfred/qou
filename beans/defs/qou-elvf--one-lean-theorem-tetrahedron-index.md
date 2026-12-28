@@ -2,7 +2,7 @@
 # qou-elvf
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: six pages (tetrahedron index, figure-eight index, Garside amphichirality)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -30,3 +30,5 @@ Checked closely, figure-eight-constant-from-index (c): with J(m,e) = Σ_c I(m−
 Triality, degree and block product: every item is stated, and the exponents agree.
 
 **Clauses settled, read at e6a1bb023a.** The Garside theorem states that the mirror map is additive, R-linear and unital, and that the two explicit traces are those of level 2 and 3. The Stokes-entry theorem states that every L_i has finitely many terms for each power of q. Both files compile; axioms propext, Classical.choice, Quot.sound. No other page or Lean text of this work has changed since 974dfd6c15.
+
+Merged, PR #21195 (2026-12-28).

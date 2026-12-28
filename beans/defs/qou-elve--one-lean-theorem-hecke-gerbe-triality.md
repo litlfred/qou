@@ -2,7 +2,7 @@
 # qou-elve
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: six pages (Hecke action on the Bring cone, fibre-functor gerbe, triality, observable quotient, cube summands, loop value)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -32,3 +32,5 @@ Checked on the other five:
 - Observable quotient, three strands, triality: every item is stated.
 
 **Clause settled, read at 989fda0c5e.** `hecke_action_bring_cone` states linearity over the symmetric polynomials and over R. It compiles; axioms propext, Classical.choice, Quot.sound. The review of 2026-12-18 is in the attestation file. No other page or Lean text of this work has changed since 07a804a1af.
+
+Merged, PR #21193 (2026-12-28).
