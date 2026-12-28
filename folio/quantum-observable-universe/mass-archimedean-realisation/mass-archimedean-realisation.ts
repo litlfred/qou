@@ -28,6 +28,7 @@ export default chapter({
         "quantum-dilog-convergence-scope",
         "kashaev-volume-conjecture",
         "volume-conjecture-figure-eight-borromean",
+        "coloured-jones-connected-sum-volume",
         "torus-knot-kashaev-invariants",
         "torus-knot-kashaev-invariants-proof",
         "torus-knot-kashaev-resurgence",
