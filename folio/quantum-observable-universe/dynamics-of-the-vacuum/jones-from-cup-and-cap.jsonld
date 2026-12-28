@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-jones-from-cup-and-cap",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:jones-from-cup-and-cap",
+  "kind": "theorem",
+  "title": "A cup and a cap give the Markov trace and the Jones polynomial",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-snake-identity",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-tl-relations-from-self-dual-strand"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-from-cup-and-cap"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/kauffman-lins1994"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "self-dual",
+    "snake-identity",
+    "markov-trace",
+    "jones-polynomial"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.CupCapJones.cup_cap_jones",
+  "text": "jones-from-cup-and-cap.md",
+  "provenance": "authored"
+}

@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.StrandTangle
+import HeckeTemperleyLieb.MarkovTraceUnique
 import HeckeTemperleyLieb.MarkovTraceUniqueness
 import Mathlib.CategoryTheory.Monoidal.Linear
 
@@ -57,7 +58,7 @@ theorem ptr_slide {W Y Z T : C} (b : W ⟶ Y) (f : X ⊗ Y ⟶ X ⊗ Z) (c : Z �
     simp
   have h2 : X ◁ X ◁ c ≫ (α_ X X T).inv ≫ ε_ X X ▷ T ≫ (λ_ T).hom
       = (α_ X X Z).inv ≫ ε_ X X ▷ Z ≫ (λ_ Z).hom ≫ c := by
-    rw [← associator_inv_naturality_right_assoc, whisker_exchange_assoc]
+    rw [associator_inv_naturality_right_assoc, whisker_exchange_assoc]
     simp
   simp only [ptr, MonoidalCategory.whiskerLeft_comp, Category.assoc]
   rw [reassoc_of% h1, h2]
@@ -89,16 +90,26 @@ theorem ptr_id {d : K} (hd : η_ X X ≫ ε_ X X = d • 𝟙 (𝟙_ C)) (Y : C)
   rw [← comp_whiskerRight_assoc, hd, MonoidalLinear.smul_whiskerRight]
   simp
 
+theorem ptr_add {Y Z : C} (f g : X ⊗ Y ⟶ X ⊗ Z) : ptr X (f + g) = ptr X f + ptr X g := by
+  simp [ptr]
+
+theorem ptr_smul {Y Z : C} (k : K) (f : X ⊗ Y ⟶ X ⊗ Z) : ptr X (k • f) = k • ptr X f := by
+  simp [ptr]
+
+omit [ExactPairing X X] in
+theorem head_add (f g : X ⊗ X ⟶ X ⊗ X) (Y : C) : head (f + g) Y = head f Y + head g Y := by
+  simp [head]
+
+omit [ExactPairing X X] in
+theorem head_smul (k : K) (f : X ⊗ X ⟶ X ⊗ X) (Y : C) : head (k • f) Y = k • head f Y := by
+  simp [head]
+
 variable (K) in
 /-- `ptr` as a linear map. -/
 def ptrL (Y : C) : End (X ⊗ Y) →ₗ[K] End Y where
   toFun f := ptr X f
-  map_add' f g := by
-    show ptr X (f + g) = ptr X f + ptr X g
-    simp [ptr]
-  map_smul' k f := by
-    show ptr X (k • f) = k • ptr X f
-    simp [ptr]
+  map_add' f g := ptr_add X f g
+  map_smul' k f := ptr_smul X k f
 
 variable (K) in
 /-- Close all strands of an endomorphism of `X^{⊗n}`, one after another. -/
@@ -116,8 +127,7 @@ def strandAlg (n : ℕ) (i : Fin n) : End (X ⊗ X) →ₐ[K] End (strandPow X (
         | succ n ih =>
           intro f g
           rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i, rfl⟩
-          · show head (f + g) _ = head f _ + head g _
-            simp [head]
+          · exact head_add X f g _
           · show X ◁ strand (f + g) n i = X ◁ strand f n i + X ◁ strand g n i
             rw [← MonoidalPreadditive.whiskerLeft_add]; exact congrArg (X ◁ ·) (ih i f g)
       map_smul' := by
@@ -126,8 +136,7 @@ def strandAlg (n : ℕ) (i : Fin n) : End (X ⊗ X) →ₐ[K] End (strandPow X (
         | succ n ih =>
           intro k f
           rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i, rfl⟩
-          · show head (k • f) _ = k • head f _
-            simp [head]
+          · exact head_smul X k f _
           · show X ◁ strand (k • f) n i = k • X ◁ strand f n i
             rw [← MonoidalLinear.whiskerLeft_smul]; exact congrArg (X ◁ ·) (ih i k f) }
     (strand_id X n i) (fun f g => (strand_comp g f n i).symm)
@@ -140,17 +149,19 @@ def crossing (q : K) (n : ℕ) (i : Fin n) : End (strandPow X (n + 1)) := q • 
 
 theorem cc_sq {d : K} (hd : η_ X X ≫ ε_ X X = d • 𝟙 (𝟙_ C)) (n : ℕ) (i : Fin n) :
     cc X n i * cc X n i = d • cc X n i := by
-  have h : (capCup X : End (X ⊗ X)) * capCup X = d • capCup X := by
+  have h : capCup X ≫ capCup X = d • capCup X := by
     show (ε_ X X ≫ η_ X X) ≫ ε_ X X ≫ η_ X X = d • (ε_ X X ≫ η_ X X)
     rw [Category.assoc, reassoc_of% hd]
     simp
-  have := congrArg (strandAlg (K := K) X n i) h
-  rwa [map_mul, map_smul] at this
+  exact (map_mul (M := End (X ⊗ X)) (strandAlg (K := K) X n i) (capCup X) (capCup X)).symm.trans
+    ((congrArg (strandAlg (K := K) X n i) h).trans (map_smul (X := End (X ⊗ X)) (strandAlg (K := K) X n i) d (capCup X)))
 
+omit [Preadditive C] [MonoidalPreadditive C] in
 theorem cc_braid {n : ℕ} {i j : Fin n} (h : (i : ℕ) + 1 = j) :
     cc X n i * cc X n j * cc X n i = cc X n i ∧ cc X n j * cc X n i * cc X n j = cc X n j :=
   capCup_capCup X h
 
+omit [Preadditive C] [MonoidalPreadditive C] in
 theorem cc_far {n : ℕ} {i j : Fin n} (h : (i : ℕ) + 2 ≤ j) :
     cc X n i * cc X n j = cc X n j * cc X n i :=
   (strand_comm (capCup X) (capCup X) n i j h).symm
@@ -172,7 +183,7 @@ theorem braid_of_tl {A : Type*} [Ring A] [Algebra K A] {q qi : K} (hq : q * qi =
         smul_smul]
       module
     rw [this, ha, hab]
-    linear_combination (exp := 1) (norm := module) (-hc) • a
+    linear_combination (norm := module) (-hc) • a
   rw [key e f he hefe, key f e hf hfef]
   module
 
@@ -196,7 +207,7 @@ def heckeAct (n : ℕ) : Hecke K q qi n →ₐ[K] End (strandPow X (n + 1)) :=
       have h : ((i.rev : Fin n) : ℕ) + 2 ≤ j.rev := by simp only [Fin.val_rev]; omega
       have e := cc_far X h
       simp only [crossing, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, e]
-      abel)
+      module)
 
 @[simp] theorem heckeAct_σ (n : ℕ) (i : Fin n) :
     heckeAct X hq hd n (Hecke.σ K q qi n i) = crossing X q n i.rev :=
@@ -212,7 +223,7 @@ theorem heckeAct_incl (n : ℕ) (x : Hecke K q qi n) :
         map_smul' := fun k f => MonoidalLinear.whiskerLeft_smul X k f }
       (MonoidalCategory.whiskerLeft_id X _) (fun f g => MonoidalCategory.whiskerLeft_comp X g f)
   have h : (heckeAct X hq hd (n + 1)).comp (heckeIncl K q qi n) = W.comp (heckeAct X hq hd n) := by
-    refine Hecke.hom_ext K q qi n _ _ fun i => ?_
+    refine Hecke.hom_ext K q qi n fun i => ?_
     rw [AlgHom.comp_apply, AlgHom.comp_apply, heckeIncl_σ, heckeAct_σ, heckeAct_σ, crossing,
       crossing, map_sub, map_smul, map_one, Fin.rev_castSucc]
     rfl
@@ -252,16 +263,11 @@ theorem closure_heckeAct {z : K} (hz : z * (q + qi) = q ^ 2) (T : MarkovTraceFam
               (heckeIncl K q qi n b * Hecke.σ K q qi (n + 1) (Fin.last n)
                 * heckeIncl K q qi n c)) • 𝟙 (𝟙_ C)
           have e1 : ptr X (crossing X q (n + 1) 0) = (q * (q + qi) - 1) • 𝟙 _ := by
-            have h0 : crossing X q (n + 1) 0
-                = q • 𝟙 (X ⊗ strandPow X (n + 1)) - head (capCup X) (strandPow X n) := rfl
-            rw [h0]
-            have := map_sub (ptrL K X (strandPow X (n + 1))) (q • 𝟙 (X ⊗ strandPow X (n + 1)))
-              (head (capCup X) (strandPow X n))
-            refine this.trans ?_
-            rw [map_smul]
-            show q • ptr X (𝟙 _) - ptr X (head (capCup X) _) = _
-            rw [ptr_id X hd, ptr_head, smul_smul, sub_smul, one_smul]
-            rfl
+            have p : ptr X (Y := strandPow X (n + 1)) (Z := strandPow X (n + 1)) (cc X (n + 1) 0)
+                = 𝟙 _ := ptr_head X (strandPow X n)
+            refine (map_sub (ptrL K X (strandPow X (n + 1))) (q • 1) (cc X (n + 1) 0)).trans ?_
+            show ptr X (q • 𝟙 (X ⊗ strandPow X (n + 1))) - ptr X (cc X (n + 1) 0) = _
+            rw [p, ptr_smul, ptr_id X hd, smul_smul, sub_smul, one_smul]
           have e : ptr X (heckeAct X hq hd (n + 1)
               (heckeIncl K q qi n b * Hecke.σ K q qi (n + 1) (Fin.last n) * heckeIncl K q qi n c))
               = (q * (q + qi) - 1) • heckeAct X hq hd n (b * c) := by
@@ -277,7 +283,7 @@ theorem closure_heckeAct {z : K} (hz : z * (q + qi) = q ^ 2) (T : MarkovTraceFam
             rw [T.tr_cyclic, ← mul_assoc, ← map_mul, T.tr_markov, T.tr_cyclic]
           rw [e, map_smul, ih, t, smul_smul, smul_eq_mul]
           congr 1
-          linear_combination (-(q + qi) ^ (n + 1) * T.tr n (b * c)) * (hz + hq)
+          linear_combination ((q + qi) ^ (n + 1) * T.tr n (b * c)) * (hq - hz)
       exact DFunLike.congr_fun H x
 
 /-- **The closure does not see the order of a product of braids.** Not assumed anywhere: it follows
