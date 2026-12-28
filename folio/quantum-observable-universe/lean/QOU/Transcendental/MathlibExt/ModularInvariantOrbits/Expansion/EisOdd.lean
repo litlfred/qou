@@ -19,9 +19,9 @@ noncomputable section
 variable {G : Type*} [AddCommGroup G] {ω : G →+ ℂ}
 
 /-- The Eisenstein sums of odd weight vanish. -/
-theorem eis_odd (ω : G →+ ℂ) {k : ℕ} (hk : Odd k) : eis ω k = 0 := by
-  have h : eis ω k = -eis ω k := by
-    rw [eis, ← tsum_neg, ← Equiv.tsum_eq (Equiv.neg G)]
+theorem eis_odd (ω : G →+ ℂ) {k : ℕ} (hk : Odd k) : ∑' g, ((ω g) ^ k)⁻¹ = 0 := by
+  have h : ∑' g, ((ω g) ^ k)⁻¹ = -∑' g, ((ω g) ^ k)⁻¹ := by
+    rw [← tsum_neg, ← Equiv.tsum_eq (Equiv.neg G)]
     exact tsum_congr fun g => by rw [Equiv.neg_apply, map_neg, hk.neg_pow, inv_neg]
   linear_combination h / 2
 
