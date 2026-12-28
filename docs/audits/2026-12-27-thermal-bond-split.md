@@ -24,7 +24,7 @@ Preregistered (`computations/probes/thermal_bond_split/PREREGISTRATION.md`, 0dbe
 ## Consequence
 The even split that production's 3/geomean cap assumes is not the thermal average of
 bond placements under equal bond energies. Neither the uniform ground-state mixture
-(PR 20743) nor any temperature gives it. It stays a separate premise. The conjecture
+(PR 20743) nor any temperature gives it. It stays a separate premise (register row F38). The conjecture
 block is unchanged.
 
 ## Scope

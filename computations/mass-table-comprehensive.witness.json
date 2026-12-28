@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-18T19:47:20.217610+00:00",
-  "commitSha": "46c323bfe031e2588c66e3d65fdfdfe1839ae928",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T14:51:20.170693+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "all_A_leq_4_masses_computed",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1811032,
+  "durationMs": 1695552,
   "computation": "mass-table-comprehensive",
   "scriptFile": "mass_table_comprehensive.py",
   "scriptHash": "43dbfb787969",
-  "scriptCommitSha": "5e017024a3202fa66e70539adbc4026317c34f44",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,9 +46,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -587679,11 +587678,11 @@
         "b_pair_me_q0_MeV": "2.27828018651466563695044434691590495505634619680696691716863",
         "rho_Q1_kenyon": "1.22037171406009364703520619224137873302734981478548120830946",
         "eta_TV_hinge": "0.106210113466018220282519757304899740648549722277037156976387",
-        "binding_mean_abs_rel_err": "0.159224027036626955438983885543965279666245626387546980380450",
+        "binding_mean_abs_rel_err": "0.159224027036626955517067207750902520086933396282042502430931",
         "binding_median_abs_rel_err": "0.163154448416025007935763496894824094500577303621316364839987",
-        "rest_mass_mean_abs_rel_err": "0.00136599136310624847852870270183069291434038172205326644782401",
-        "rest_mass_median_abs_rel_err": "0.00141826231671495802218470290540389904313707267897751781076471",
-        "rest_mass_binding_component_median_rel_err": "0.00142915732459382656217165461909400039523862138544580883221921"
+        "rest_mass_mean_abs_rel_err": "0.00136599136310624848062567415196031550832068368808475706439164",
+        "rest_mass_median_abs_rel_err": "0.00141826231671495771485797529705944954530244486743943969412440",
+        "rest_mass_binding_component_median_rel_err": "0.00142915732459382677460867162264772559740803580675508657236255"
       }
     },
     "q3f7_colour_weight_offset_reconciliation": {
@@ -587699,11 +587698,11 @@
     "upstream_witness_hashes": [
       {
         "path": "m-p-substrate-identity-50dps.witness.json",
-        "sha256": "bd7721d763bf25fa8ebd5d2409fb7f2dbb5eeb7e0a43c9324a444bb466df587c",
-        "size_bytes": 12980,
-        "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-        "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
-        "computedAt": "2026-12-07T21:08:38.519305+00:00"
+        "sha256": "7f1da3d5e77d84ff739650c67f6794ae95441a6c0f36d235c78ed8a466abb8a2",
+        "size_bytes": 12988,
+        "commitSha": "ea9b76a1343b539bae060ea985b4134a6b07c537",
+        "scriptCommitSha": "0369aab288f316e459bb02c84382d84e459142ce",
+        "computedAt": "2026-12-19T12:01:48.297771+00:00"
       },
       {
         "path": "codata-2022-validation-masses.witness.json",
@@ -587715,11 +587714,11 @@
       },
       {
         "path": "cal-3-q-beta.witness.json",
-        "sha256": "837df2e992116bf41b975b35798aab7d1ea1a2cc4bec049c9dc8a4da2b093fc0",
-        "size_bytes": 5688,
-        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "computedAt": "2026-12-16T08:02:03.081515+00:00"
+        "sha256": "8ea5389570345cf65f35da56dc60fa636ddf40de0600df44829ed1dfb9bffa73",
+        "size_bytes": 5584,
+        "commitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+        "scriptCommitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+        "computedAt": "2026-12-22T23:08:12.219568+00:00"
       },
       {
         "path": "per-atom-hyperbolic-volume.witness.json",
