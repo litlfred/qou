@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T19:09:38.171433+00:00",
-  "commitSha": "af99f7885d6771de71c1f0c2f6a62997de24d9f8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T17:59:07.394275+00:00",
+  "commitSha": "84d1d06a8a8537c0a2368fc0869202401d0f446a",
   "assertions": [
     {
       "name": "canonical_a_k_finite_for_A_geq_3",
@@ -11,18 +11,18 @@
       "passed": true
     },
     {
-      "name": "deuteron_true_delta_I_differs_from_fallback",
+      "name": "deuteron_true_delta_I_differs_from_fallback_and_a_k",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "Delta_I = |tr_M(D)| / (|tr_M(p)| |tr_M(n)|) = 0.508229789376738962577995797655893603898308390916554707921065; fallback value 1; no a_k exists for A=2 in jet-knot-invariants.witness.json"
+      "source": "min over {1} and canonical_a_k of |Delta_I - x|/x > 0.1"
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "canonical-a-k-magnitude-audit",
   "scriptFile": "canonical_a_k_magnitude_audit.py",
-  "scriptHash": "cdfa4104aa69",
+  "scriptHash": "d616ec5f499f",
   "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
@@ -32,14 +32,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -47,26 +44,27 @@
     ],
     "reproduce": "python3 -u computations/audits/canonical_a_k_magnitude_audit.py"
   },
-  "description": "Item (b) audit: canonical_a_k(jet-knot) values for A≥3 atoms (0.065/0.205/0.677 for ³H/³He/⁴He) capture a DIFFERENT physical quantity than what Strategy-3's t1_atom needs. Verified by comparing the deuteron's true Δ_I = 0.1904 (from closed-form atomic Markov trace) — a different VALUE and different DERIVATION than what canonical_a_k would produce. Both canonical_a_k and Δ_I are partial views of the iterative LP-dual shadow-price differences u^{(l)*}[atom] − u^{(l)*}[free] per term7-alpha5's prop:mass-formula-iterative-lp-dual. The 70-84% binding-energy under-prediction reflects this structural mismatch, not an error in canonical_a_k itself.",
+  "description": "Item (b) audit: canonical_a_k(jet-knot) values for A≥3 atoms (0.065/0.205/0.677 for ³H/³He/⁴He) capture a DIFFERENT physical quantity than what Strategy-3's t1_atom needs. Verified by comparing the deuteron's true Δ_I (closed-form atomic Markov trace ratio, value in data.deuteron_true_delta_I) — a different VALUE and different DERIVATION than what canonical_a_k would produce. Both canonical_a_k and Δ_I are partial views of the iterative LP-dual shadow-price differences u^{(l)*}[atom] − u^{(l)*}[free] per term7-alpha5's prop:mass-formula-iterative-lp-dual. The 70-84% binding-energy under-prediction reflects this structural mismatch, not an error in canonical_a_k itself.",
   "contentBlock": "prop:mass-coefficient-shadow-price",
   "parameters": {
     "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181799"
   },
   "data": {
     "canonical_a_k_values": {
-      "³H": "0.0648349200000000000000000000000000000000000000000000000000000",
-      "³He": "0.204789910000000000000000000000000000000000000000000000000000",
-      "⁴He": "0.676762670000000000000000000000000000000000000000000000000000",
-      "⁶Li": "0.139279980000000000000000000000000000000000000000000000000000",
-      "⁷Li": "0.309270000000000000000000000000000000000000000000000000000000"
+      "³H": 0.06483492,
+      "³He": 0.20478991,
+      "⁴He": 0.67676267,
+      "⁶Li": 0.13927998,
+      "⁷Li": 0.30927
     },
-    "deuteron_true_delta_I": "0.508229789376738962577995797655893603898308390916554707921065",
+    "deuteron_true_delta_I": 0.508229789376739,
     "tr_M_at_q0": {
-      "p": "0.629328402202921918165345746778485927600219400634359762811677",
-      "n": "0.475133517155682212506090232675005799558407634708751231268857",
-      "D": "0.151968339204231607592665697751066141271240964655261151310301"
+      "p": 0.629328402202922,
+      "n": 0.4751335171556822,
+      "D": 0.1519683392042316
     },
-    "structural_finding": "canonical_a_k and Δ_I measure different things. canonical_a_k is a Wedderburn-weighted character ratio in the branched Hecke algebra; Δ_I is the atomic-braid Markov-trace ratio. Both are partial views of the iterative LP-dual; only the unified treatment via 𝔪 = Σ_l u^{(l)*} per term7-alpha5 gives the framework-consistent path. 70-84% binding under-prediction reflects the structural mismatch, not an error in canonical_a_k."
+    "structural_finding": "canonical_a_k and Δ_I measure different things. canonical_a_k is a Wedderburn-weighted character ratio in the branched Hecke algebra; Δ_I is the atomic-braid Markov-trace ratio. Both are partial views of the iterative LP-dual; only the unified treatment via 𝔪 = Σ_l u^{(l)*} per term7-alpha5 gives the framework-consistent path. 70-84% binding under-prediction reflects the structural mismatch, not an error in canonical_a_k.",
+    "deuteron_delta_I_min_relative_separation": "0.24902803906613383008"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

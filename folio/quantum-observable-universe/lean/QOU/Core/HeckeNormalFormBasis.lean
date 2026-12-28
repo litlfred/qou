@@ -1,3 +1,4 @@
+import MathlibExt.ConsecutiveWord
 import QOU.Core.HeckeNormalForm
 import QOU.MassTheory.HeckeSectorRep
 import Mathlib.Data.Fintype.Perm
@@ -192,64 +193,26 @@ theorem D_zero (t : ℕ) : D q qi n t 0 = 1 := rfl
 
 theorem D_succ (t l : ℕ) : D q qi n t (l + 1) = D q qi n t l * g q qi n (t - l) := rfl
 
-theorem D_add (t a : ℕ) : ∀ b, D q qi n t (a + b) = D q qi n t a * D q qi n (t - a) b
-  | 0 => by simp [D_zero]
-  | b + 1 => by
-    rw [← add_assoc, D_succ, D_add t a b, D_succ, mul_assoc, Nat.sub_sub]
-
-theorem D_two (t : ℕ) : D q qi n t 2 = g q qi n t * g q qi n (t - 1) := by
-  simp [D_succ, D_zero]
+theorem D_eq_desc (t l : ℕ) (hl : l ≤ t + 1) :
+    D q qi n t l = ConsecutiveWord.desc (g q qi n) (t + 1 - l) l :=
+  ConsecutiveWord.eq_desc_of_top rfl (fun _ => rfl) l hl
 
 /-- `σᵢ` commutes with a run all of whose indices are `≥ i + 2`. -/
-theorem D_comm_low (i t : ℕ) (ht : t < n) :
-    ∀ l, i + 2 + l ≤ t + 1 → g q qi n i * D q qi n t l = D q qi n t l * g q qi n i
-  | 0, _ => by simp [D_zero]
-  | l + 1, h => by
-    rw [D_succ, ← mul_assoc, D_comm_low i t ht l (by omega), mul_assoc, mul_assoc,
-      g_comm q qi n i (t - l) (by omega) (by omega)]
-
-/-- `σᵢ` commutes with a run all of whose indices are `≤ i - 2`. -/
-theorem D_comm_high (i t : ℕ) (hi : i < n) :
-    ∀ l, (l = 0 ∨ t + 2 ≤ i) → g q qi n i * D q qi n t l = D q qi n t l * g q qi n i
-  | 0, _ => by simp [D_zero]
-  | l + 1, h => by
-    have h' : t + 2 ≤ i := by omega
-    rw [D_succ, ← mul_assoc, D_comm_high i t hi l (Or.inr h'), mul_assoc, mul_assoc,
-      g_comm q qi n (t - l) i (by omega) (by omega)]
+theorem D_comm_low (i t : ℕ) (ht : t < n) (l : ℕ) (h : i + 2 + l ≤ t + 1) :
+    g q qi n i * D q qi n t l = D q qi n t l * g q qi n i := by
+  rw [D_eq_desc q qi n t l (by omega)]
+  exact ConsecutiveWord.commute_desc fun j _ _ => g_comm q qi n i j (by omega) (by omega)
 
 /-- The exchange step: for a run `σ_m ⋯ σ_b` and `b < i ≤ m`,
 `(σ_m ⋯ σ_b) σᵢ = σ_{i-1} (σ_m ⋯ σ_b)`. -/
 theorem D_mul_g_mid (m k i : ℕ) (hm : m < n) (hk : k ≤ m + 1) (hlo : m + 2 ≤ i + k)
     (hhi : i ≤ m) :
     D q qi n m k * g q qi n i = g q qi n (i - 1) * D q qi n m k := by
-  obtain ⟨r, hr⟩ : ∃ r, k = (m - i) + (2 + r) := ⟨k - (m - i) - 2, by omega⟩
-  have hi1 : 1 ≤ i := by omega
-  have hmi : m - (m - i) = i := by omega
-  have hD : D q qi n m k =
-      D q qi n m (m - i) * (g q qi n i * g q qi n (i - 1)) * D q qi n (i - 2) r := by
-    rw [hr, D_add, hmi, D_add, D_two]; simp only [mul_assoc]
-  have hc1 : g q qi n i * D q qi n (i - 2) r = D q qi n (i - 2) r * g q qi n i := by
-    rcases Nat.eq_zero_or_pos r with h0 | hpos
-    · exact D_comm_high q qi n i (i - 2) (by omega) r (Or.inl h0)
-    · have : 2 ≤ i := by omega
-      exact D_comm_high q qi n i (i - 2) (by omega) r (Or.inr (by omega))
-  have hc2 : g q qi n (i - 1) * D q qi n m (m - i) = D q qi n m (m - i) * g q qi n (i - 1) :=
-    D_comm_low q qi n (i - 1) m hm (m - i) (by omega)
-  have hb : g q qi n (i - 1) * g q qi n i * g q qi n (i - 1) =
-      g q qi n i * g q qi n (i - 1) * g q qi n i := by
-    have := g_braid q qi n (i - 1) (by omega)
-    rwa [show i - 1 + 1 = i by omega] at this
-  rw [hD]
-  calc D q qi n m (m - i) * (g q qi n i * g q qi n (i - 1)) * D q qi n (i - 2) r * g q qi n i
-      = D q qi n m (m - i) * (g q qi n i * g q qi n (i - 1) * g q qi n i) *
-          D q qi n (i - 2) r := by
-        simp only [mul_assoc]; rw [← hc1]
-    _ = D q qi n m (m - i) * g q qi n (i - 1) * (g q qi n i * g q qi n (i - 1)) *
-          D q qi n (i - 2) r := by
-        rw [← hb]; simp only [mul_assoc]
-    _ = g q qi n (i - 1) * (D q qi n m (m - i) * (g q qi n i * g q qi n (i - 1)) *
-          D q qi n (i - 2) r) := by
-        rw [← hc2]; simp only [mul_assoc]
+  obtain ⟨i, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
+  rw [D_eq_desc q qi n m k hk]
+  exact ConsecutiveWord.desc_mul_gen (by omega) (by omega) (g_braid q qi n i (by omega))
+    (fun j _ _ => (g_comm q qi n j (i + 1) (by omega) (by omega)).symm)
+    fun j _ _ => g_comm q qi n i j (by omega) (by omega)
 
 /-! ## Jones coset words and spanning -/
 

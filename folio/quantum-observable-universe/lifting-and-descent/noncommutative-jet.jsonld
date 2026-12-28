@@ -26,7 +26,7 @@
     "skew-primitive",
     "noncommutative"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.skewPrimitive_sq",
+  "leanRef": "qou:QOU.LiftingDescent.noncommutative_jet",
   "text": "noncommutative-jet.md",
   "provenance": "authored"
 }

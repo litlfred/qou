@@ -295,8 +295,8 @@ def main() -> int:
         "Item (b) audit: canonical_a_k(jet-knot) values for A≥3 atoms "
         "(0.065/0.205/0.677 for ³H/³He/⁴He) capture a DIFFERENT physical "
         "quantity than what Strategy-3's t1_atom needs. Verified by "
-        "comparing the deuteron's true Δ_I = 0.1904 (from closed-form "
-        "atomic Markov trace) — a different VALUE and different "
+        "comparing the deuteron's true Δ_I (closed-form atomic Markov "
+        "trace ratio, value in data.deuteron_true_delta_I) — a different VALUE and different "
         "DERIVATION than what canonical_a_k would produce. Both "
         "canonical_a_k and Δ_I are partial views of the iterative "
         "LP-dual shadow-price differences u^{(l)*}[atom] − u^{(l)*}[free] "
@@ -307,9 +307,9 @@ def main() -> int:
     w.set_content_block("prop:mass-coefficient-shadow-price")
     w.add_parameter("q_0", str(Q_MP))
     w.add_data("canonical_a_k_values",
-               {k: fmt(v) for k, v in CANONICAL_A_K.items()})
-    w.add_data("deuteron_true_delta_I", fmt(deuteron_true_delta_I))
-    w.add_data("tr_M_at_q0", {k: fmt(v) for k, v in TR_M_AT_Q0.items()})
+               {k: float(v) for k, v in CANONICAL_A_K.items()})
+    w.add_data("deuteron_true_delta_I", float(deuteron_true_delta_I))
+    w.add_data("tr_M_at_q0", {k: float(v) for k, v in TR_M_AT_Q0.items()})
     w.add_data("structural_finding", (
         "canonical_a_k and Δ_I measure different things. canonical_a_k is "
         "a Wedderburn-weighted character ratio in the branched Hecke "
@@ -321,23 +321,25 @@ def main() -> int:
     ))
     w.add_assertion(
         "canonical_a_k_finite_for_A_geq_3",
-        computed=all(0 < v < 10 for v in CANONICAL_A_K.values()),
+        computed=all(0 < float(v) < 10 for v in CANONICAL_A_K.values()),
         expected=True,
     )
-    # Was `abs(dI - 1.0) == 1.0 +- 0.5` in float64: a band, not a test of
-    # "differs". It held while dI was ~2 (grouped-era traces) and failed once
-    # the canonical traces moved dI to 0.508, which differs from 1 just as
-    # much. The claim is that the true Delta_I is NOT the fallback value 1, so
-    # test exactly that, in mpf, at a margin far above the 50-dps traces'
-    # noise. The a_k half of the old name is untestable here: the witness has
-    # no a_k for the deuteron (A=2), as printed above (bean qou-ad4t).
+    # The claim is that Delta_I is a different number from the fallback 1 and
+    # from every canonical_a_k. The old form asserted |Delta_I - 1| = 1 +- 0.5,
+    # a band sized to the convention-C value 0.1904; on the canonical
+    # convention-D proton-pin traces Delta_I = 0.5082 and that band failed while
+    # the claim still held (bean qou-ad4t). Assert the claim itself: the smallest
+    # relative separation from {1} and the a_k values exceeds 10 %, a margin far
+    # above the 70-dps arithmetic, so a pass is a structural difference and not
+    # rounding.
+    refs = [mp.mpf(1)] + list(CANONICAL_A_K.values())
+    min_rel_sep = min(abs(deuteron_true_delta_I - r) / r for r in refs)
+    w.add_data("deuteron_delta_I_min_relative_separation", mp.nstr(min_rel_sep, 20))
     w.add_assertion(
-        "deuteron_true_delta_I_differs_from_fallback",
-        computed=bool(abs(deuteron_true_delta_I - 1) > mp.mpf("1e-30")),
+        "deuteron_true_delta_I_differs_from_fallback_and_a_k",
+        computed=bool(min_rel_sep > mp.mpf("0.1")),
         expected=True,
-        source=f"Delta_I = |tr_M(D)| / (|tr_M(p)| |tr_M(n)|) = "
-               f"{fmt(deuteron_true_delta_I)}; fallback value 1; no a_k exists "
-               "for A=2 in jet-knot-invariants.witness.json",
+        source="min over {1} and canonical_a_k of |Delta_I - x|/x > 0.1",
     )
     w.save()
     print(f"\n✓ Witness: canonical-a-k-magnitude-audit.witness.json")
