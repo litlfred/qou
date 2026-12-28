@@ -2372,6 +2372,7 @@ import QOU.Transcendental.MathlibExt.TotalDifferential.Unique
 import QOU.Transcendental.MathlibExt.ExpLogDeriv
 import QOU.Transcendental.MathlibExt.LeftInvariantField
 import QOU.Transcendental.MathlibExt.LocalGroupMap
+import QOU.Transcendental.MathlibExt.LogDerivMaurerCartan
 import QOU.Transcendental.MathlibExt.NonvanishingPathConnected
 import QOU.Transcendental.MathlibExt.ChartSimplyConnected
 import QOU.Transcendental.MathlibExt.HomeomorphSimplyConnected
@@ -2384,6 +2385,7 @@ import QOU.Transcendental.BraidKnotOctonion.ButruilleTwistorSimplyConnected
 import QOU.Transcendental.BraidKnotOctonion.ButruilleFlagSimplyConnected
 import QOU.Transcendental.BraidKnotOctonion.ButruilleGermRigid
 import QOU.Transcendental.BraidKnotOctonion.ButruilleFiniteQuotient
+import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap
 import QOU.Transcendental.BraidKnotOctonion.ButruilleS6SimplyConnected
 import QOU.Transcendental.BraidKnotOctonion.ButruilleS3S3SimplyConnected
 import MathlibExt.SmoothnessOrder
