@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T19:43:42Z",
+  "prov:generatedAtTime": "2026-12-28T19:59:48Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-borromean-least-action-2026-12-28/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-borromean-least-action-2026-12-28/_build-record.json"
+      },
+      "slug": "claude-borromean-least-action-2026-12-28",
+      "branch": "claude/borromean-least-action-2026-12-28",
+      "commit": "04294e3f2f01f4fe9950d0ade791036344b98cab",
+      "builtAt": "2026-12-28T19:44:52Z",
+      "newPages": 48,
+      "pr": 21374,
+      "title": "Borromean word has least action among linking-free three-braids"
+    },
     {
       "@id": "./claude-project-thread-dhqf0z/",
       "@type": [

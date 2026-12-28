@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T19:43:42Z",
- "generatedBy": "preview-index.yml run 52371015906",
+ "generatedAt": "2026-12-28T19:59:48Z",
+ "generatedBy": "preview-index.yml run 52373942903",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-borromean-least-action-2026-12-28": {
+   "commit": "04294e3f2f01f4fe9950d0ade791036344b98cab",
+   "builtAt": "2026-12-28T19:44:52Z",
+   "newPages": 48
+  },
   "claude-project-thread-dhqf0z": {
    "commit": "cff710590025ffa970e43f00d93c7ac9f1749cdf",
    "builtAt": "2026-12-28T19:36:20Z",
@@ -50,33 +55,111 @@
  },
  "prs": [
   {
+   "number": 21369,
+   "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fd63c84ecb0e174ce26a5252180dd05350d70d26",
+   "branch": "claude/three-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T19:59:07Z",
+   "createdAt": "2026-12-28T18:31:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21390,
+   "title": "State the universe with a given loop value for models with an invariant Haar integral",
+   "stage": "ready",
+   "labels": [],
+   "head": "8bcc8a25ec924f1189193c00fe0d19ee7596ff32",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T19:57:16Z",
+   "createdAt": "2026-12-28T19:57:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21378,
+   "title": "Define the photon as a natural operator, with chart forms in one section",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "b9ba5cf44d05d284a65357a6dd106da2f3677b7b",
+   "branch": "claude/project-thread-ll301m",
+   "updatedAt": "2026-12-28T19:57:01Z",
+   "createdAt": "2026-12-28T18:56:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
+   }
+  },
+  {
+   "number": 21376,
+   "title": "Which heavy partner of the top quark the strands allow",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fe8dbd34033fead0ea736e7ac18c526cfd749b0f",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T19:56:26Z",
+   "createdAt": "2026-12-28T18:55:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21387,
+   "title": "Re-run five stale witnesses so the site can republish",
+   "stage": "ready",
+   "labels": [],
+   "head": "3796bac84d1e42537a71502e976246250a8e5665",
+   "branch": "claude/refresh-stale-witnesses-1228",
+   "updatedAt": "2026-12-28T19:53:30Z",
+   "createdAt": "2026-12-28T19:51:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21384,
+   "title": "Super time: the square of the q-deformed Dirac operator under a third relation",
+   "stage": "ready",
+   "labels": [],
+   "head": "933f975fe5f133a503073bf76c07c81b0c51f034",
+   "branch": "claude/project-thread-xf5u5g",
+   "updatedAt": "2026-12-28T19:53:22Z",
+   "createdAt": "2026-12-28T19:30:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
+   }
+  },
+  {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
    "head": "28c398d5a5c52b018c962ed869f694399b24f11e",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T19:39:43Z",
+   "updatedAt": "2026-12-28T19:43:34Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
-   "number": 21384,
-   "title": "Super time: the square of the q-deformed Dirac operator under a third relation",
-   "stage": "draft",
-   "labels": [],
-   "head": "933f975fe5f133a503073bf76c07c81b0c51f034",
-   "branch": "claude/project-thread-xf5u5g",
-   "updatedAt": "2026-12-28T19:39:37Z",
-   "createdAt": "2026-12-28T19:30:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
    }
   },
   {
@@ -91,24 +174,8 @@
    "updatedAt": "2026-12-28T19:38:39Z",
    "createdAt": "2026-12-28T18:38:59Z",
    "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21369,
-   "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fd63c84ecb0e174ce26a5252180dd05350d70d26",
-   "branch": "claude/three-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T19:36:23Z",
-   "createdAt": "2026-12-28T18:31:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
+   "thread": {},
+   "preview": "claude-borromean-least-action-2026-12-28"
   },
   {
    "number": 21380,
@@ -144,23 +211,6 @@
    "preview": "claude-project-thread-4gtp9r"
   },
   {
-   "number": 21378,
-   "title": "Define the photon as a natural operator, with chart forms in one section",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "975c7d158636b3260e719501b40b9e6af7978902",
-   "branch": "claude/project-thread-ll301m",
-   "updatedAt": "2026-12-28T19:25:59Z",
-   "createdAt": "2026-12-28T18:56:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
-   }
-  },
-  {
    "number": 21334,
    "title": "Use MathlibContrib for 268 more general Lean files",
    "stage": "draft",
@@ -191,35 +241,6 @@
    "preview": "claude-project-thread-0h1f1l"
   },
   {
-   "number": 21341,
-   "title": "N48 through the nucleon: the point reflection of the Borromean rings gives FCC",
-   "stage": "ready",
-   "labels": [],
-   "head": "4fc9024da93fd18a07cc64eef93264e2fa13dc38",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-28T19:01:46Z",
-   "createdAt": "2026-12-28T17:07:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
-   }
-  },
-  {
-   "number": 21311,
-   "title": "Surreal universes and the Reeb infinitesimal: a theorem, a corrected definition, and Conway's power series",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2d38acb32f81ec3f1db939c786b6b15cb5d69772",
-   "branch": "claude/surreal-premises",
-   "updatedAt": "2026-12-28T19:01:42Z",
-   "createdAt": "2026-12-28T16:01:55Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21350,
    "title": "Define intention and observation in the category",
    "stage": "draft",
@@ -234,21 +255,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
-   }
-  },
-  {
-   "number": 21376,
-   "title": "Which heavy partner of the top quark the strands allow",
-   "stage": "draft",
-   "labels": [],
-   "head": "79969ffc4a03516447f2b4235f310622e24191f4",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T18:55:56Z",
-   "createdAt": "2026-12-28T18:55:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
    }
   },
   {
