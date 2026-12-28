@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,__import__('os').path.join(__import__('os').path.dirname(__file__),'..'))
+import sys; sys.path.insert(0,'.')
 from fractions import Fraction
 import modp
 class FR(Fraction):

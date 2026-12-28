@@ -30,10 +30,29 @@ Method: det2.py ('t' mode) from the same probe folder, factorised by sympy, real
 factor found by exact real-root isolation. Depth 7 may take too long; if it does not finish in 40
 minutes it is reported as not run.
 
-## Result of run 2 (recorded after the run)
-The symbolic depth-7 determinant did not finish in 40 minutes, so it was not run. Depths 3 and 5
-held: the positive real roots at q = 2 are 1.414, 1.587, 2.520 (n = 3) and 0.767, 1.414, 2.520, 2.828,
-5.657, 6.350, 20.857 (n = 5), all above 1/2, so H3 holds there. A sign scan
-(`sign_scan.py`) was added afterwards and is **not preregistered**. It evaluates the exact block
-determinant at t = j/400, j = 1..200, which covers (0, 1/2]. It found no sign change and no zero at
-n = 3, 5, 7. That rules out odd-multiplicity roots between grid points only up to the grid spacing.
+## Addendum before run 3 (2026-12-28, written before the run)
+Observation from existing results (not new data): at q = 2 the non-reducibility factors of det_n are
+t⁴ + t² + 1 (n = 1), t² + 4t + 16 and t⁴ − 17t³ − 68t² − 272t + 256 (n = 5). Each is invariant, up to a
+unit, under t ↦ q^{n−1}/t, i.e. λ ↦ n − 1 − λ. That reflection sends λ = n to λ = −1, and λ = ℓ ≥ n
+(covered by Berenstein–Zwicknagl) to every integer ≤ −1.
+
+H4 (reflection): for each depth n, the set of t ∈ F_p^× where the deficit is positive, excluding the
+points where the component construction degenerates, is closed under t ↦ q^{n−1}/t.
+Test: p ∈ {10007, 10009}, q = 2, depths n ∈ {5, 7, 9}. Scan every t ∈ F_p^×, record positive-deficit
+points and degenerate points, then check closure. One counterexample (t with positive deficit, image
+not degenerate and with deficit 0) refutes H4 at that depth. Expected: H4 holds, confidence 0.6.
+
+## Result of run 3 (recorded after the run)
+H4 as written **fails**. At every depth tested (5, 7, 9, 11, both primes), points with t² = q (λ = 1/2)
+have a positive deficit but their images do not. That point is a reducibility point of M(λ) ⊗ M(λ)
+(2λ ∈ ℤ≥0). The construction does not flag it, so the "excluding degenerate points" clause did not
+catch it. Over F_p, reducibility points cannot be separated reliably from intrinsic roots, so the
+mod-p test cannot judge the intrinsic factors.
+
+Follow-up, not preregistered: an exact real-root scan (`real_root_pairs.py`, Fraction arithmetic,
+sign changes on a log grid in t, bisection). All sign-change roots pair exactly under
+t ↦ q^{n−1}/t:
+- n = 5: λ = −0.3825, 1.3333, 2.6667, 4.3825.
+- n = 7: λ = −0.5118, −0.2284, 2.6667, 3.3333, 6.2284, 6.5118.
+The known factorisations at n = 1, 3, 5 are reflection-symmetric except for the even-multiplicity
+factor (t² − q)(t² + q) at λ = 1/2, which has no partner.

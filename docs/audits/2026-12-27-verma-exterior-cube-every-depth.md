@@ -97,6 +97,35 @@ What is proved: (V) and (V′) hold for all but finitely many t at each depth (t
    (V′). What is needed is a bound on the angle between the two ranges that holds exactly for λ ≤ −1;
 3. a limit argument at t → 0 together with control of the roots on (0, q⁻¹].
 
+## A reflection that would give λ = −1 at every depth (2026-12-28)
+
+At q = 2 the block determinant factors as follows.
+- n = 1: t⁴ + t² + 1.
+- n = 3: reducibility factors (t² ∓ 2)²(t³ ∓ 4)(t³ ∓ 16).
+- n = 5: (t² ∓ 2)²(t² ∓ 8)²(t² ∓ 32)²(t³ ∓ 16)(t³ ∓ 256)(t² ± 4t + 16)(t⁴ ∓ 17t³ − 68t² ∓ 272t + 256).
+
+**Observation.** Every factor except (t² ∓ q)², which sits at λ = 1/2 and has even multiplicity, is
+invariant up to a unit under t ↦ q^{n−1}/t, i.e. λ ↦ n − 1 − λ. For example, t³ = 16 ↔ t³ = 256 at
+n = 5, and in the quartic t = q²s the equation reads s² + s⁻² = (q² + q⁻²)(s + 1 + s⁻¹), which is
+symmetric in s ↔ 1/s. An exact real-root scan (`integral_weights/real_root_pairs.py`) found that all
+sign-change roots pair under the reflection: at n = 5, λ = −0.3825 ↔ 4.3825 and 1.3333 ↔ 2.6667; at
+n = 7, λ = −0.5118 ↔ 6.5118, −0.2284 ↔ 6.2284, 2.6667 ↔ 3.3333. The preregistered mod-p version of
+this test failed as written, because the unpaired point λ = 1/2 cannot be separated from intrinsic
+roots over F_p. That is recorded in `integral_weights/PREREGISTRATION.md`.
+
+**Reduction.** Suppose that, after the even-multiplicity factor at t² = q is removed, the depth-n
+determinant satisfies D_n(t) ≐ D_n(q^{n−1}/t) (equality up to a unit), for every n. Then (V) follows.
+Berenstein–Zwicknagl give D_n(q^n) ≠ 0, the reflection sends t = q^n to t = q⁻¹, and t² = q⁻² ≠ q.
+More generally it gives every integer λ ≤ −1, which matches the preregistered scan. The exceptional
+roots then lie in the window −1 < λ < n, symmetric about (n − 1)/2.
+
+**Literature.** For the classical su(1,1) positive discrete series the recoupling coefficients are
+Racah polynomials R_y(x; 2k−1, 2k−1, −n−1, 4k+n−1) in the equal-weight case (Groenevelt,
+arXiv:math/0501511 §2.3, with λ = −2k). The reflection is k ↦ −(n−1)/2 − k. The sources read state
+no such symmetry. The 4F3 here is balanced and terminating, so a Sears transformation is the natural
+candidate, and its q-analogue for q-Racah polynomials (Koekoek–Lesky–Swarttouw §14.2) is the next
+thing to check. This route is open.
+
 Tracked in bean `qou-vm1x`.
 
 ## Status
