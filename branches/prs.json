@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T06:01:20Z",
- "generatedBy": "preview-index.yml run 52235672591",
+ "generatedAt": "2026-12-28T06:08:00Z",
+ "generatedBy": "preview-index.yml run 52236774332",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,36 @@
   }
  },
  "prs": [
+  {
+   "number": 21221,
+   "title": "The mass of a braid is its closed trace",
+   "stage": "draft",
+   "labels": [],
+   "head": "480419bc5b2adaac4b539d98303da7f7ab7c65fb",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T06:04:49Z",
+   "createdAt": "2026-12-28T06:04:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21166,
+   "title": "Wick-step quantum pressure between linked components in the q-ILP",
+   "stage": "ready",
+   "labels": [],
+   "head": "dda6ea727ad2047aa0c731a839770668c28c4b03",
+   "branch": "claude/project-thread-lptahd",
+   "updatedAt": "2026-12-28T06:04:30Z",
+   "createdAt": "2026-12-28T04:08:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
+   }
+  },
   {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
@@ -59,21 +89,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21183,
-   "title": "Probe + audit: cap and cup as lids over a facet of Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "ca586ce30f2ba2cab0540dae6de5d2c76fde8be1",
-   "branch": "claude/facet-lid-bipyramid-2026-12-28",
-   "updatedAt": "2026-12-28T06:00:02Z",
-   "createdAt": "2026-12-28T04:34:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWQoWGdTg6c6xFnE3GigJNV"
    }
   },
   {
@@ -289,21 +304,6 @@
    "createdAt": "2026-12-28T05:35:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21166,
-   "title": "Wick-step quantum pressure between linked components in the q-ILP",
-   "stage": "ready",
-   "labels": [],
-   "head": "39c490c3d8275804c31cf3ea5b1c35eac908a447",
-   "branch": "claude/project-thread-lptahd",
-   "updatedAt": "2026-12-28T05:35:12Z",
-   "createdAt": "2026-12-28T04:08:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
-   }
   },
   {
    "number": 21168,
