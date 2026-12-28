@@ -1,0 +1,39 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/qou/branches/claude-surreal-relaxations-collapse/en/cat-harness/harness/qou/",
+  "url": "https://litlfred.github.io/qou/branches/claude-surreal-relaxations-collapse/en/cat-harness/harness/qou/",
+  "@type": "WebPage",
+  "name": "Quantum Observable Universe on Quantum Observable Universe",
+  "about": {
+    "@id": "https://litlfred.github.io/qou/",
+    "@type": "SoftwareSourceCode",
+    "identifier": "qou",
+    "name": "Quantum Observable Universe",
+    "description": "Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/qou",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/"
+      }
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/qou/qou.jsonld",
+      "@type": "Dataset",
+      "name": "Quantum Observable Universe knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/qou/branches/claude-surreal-relaxations-collapse/",
+    "name": "Quantum Observable Universe"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/qou/qou.jsonld",
+    "https://github.com/litlfred/qou/tree/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3",
+    "https://github.com/litlfred/qou/blob/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3/README.md",
+    "https://github.com/litlfred/qou/blob/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3/AGENTS.md"
+  ]
+}

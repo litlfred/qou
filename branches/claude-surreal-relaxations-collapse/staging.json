@@ -1,0 +1,33 @@
+{
+  "branch": "claude/surreal-relaxations-collapse",
+  "sha": "6d127aa",
+  "built": "2026-12-28T00:42:37Z (built locally by an agent)",
+  "pr": "21075",
+  "prUrl": "https://github.com/litlfred/qou/pull/21075",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/surreal-relaxations-collapse",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/appendix-surreals/infinitesimal-relaxations-collapse.html",
+    "attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/dilogarithm-truncation-fails.html",
+    "attestation/block-qa/folio/quantum-observable-universe/predicted-spectra/truncated-invariants-not-independent.html",
+    "en/beans/qou-54xz/index.html",
+    "en/beans/qou-88te/index.html",
+    "en/beans/qou-cvcl/index.html",
+    "en/beans/qou-z3rb/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/infinitesimal-relaxations-collapse.attestations/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/dilogarithm-truncation-fails.attestations/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/truncated-invariants-not-independent.attestations/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-dilogarithm-truncation-fails/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-infinitesimal-relaxations-collapse/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-truncated-invariants-not-independent/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-dilogarithm-truncation-fails/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-infinitesimal-relaxations-collapse/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-truncated-invariants-not-independent/index.html"
+  ]
+}

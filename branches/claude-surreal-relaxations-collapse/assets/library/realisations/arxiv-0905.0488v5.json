@@ -1,0 +1,191 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0905.0488v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-0905.0488v5#corollary:7.5",
+   "kind": "corollary",
+   "number": "7.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.LiftingDescent.yekutieli_corollary_7_5_of_isMaximal",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/AcyclicClasses.lean",
+      "line": 165
+     },
+     "package": "qou",
+     "module": "QOU.LiftingDescent.AcyclicClasses",
+     "href": "en/lean/qou/#/m/QOU.LiftingDescent.AcyclicClasses/QOU.LiftingDescent.yekutieli_corollary_7_5_of_isMaximal",
+     "description": {
+      "layer": "L2",
+      "text": "**There are no really twisted deformations if `H¹(X, 𝒪) = H²(X, 𝒪) = 0`** (Yekutieli,\nCorollary 7.5, associative case), in the setting of the paper: `𝔞` is a finitely generated maximal\nideal of `R`."
+     },
+     "usedBy": [
+      {
+       "label": "prf:global-gluing",
+       "title": "Proof of global gluing via twisted quantization",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/global-gluing-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:global-gluing"
+      }
+     ]
+    }
+   ],
+   "name": "Deformations and twisted deformations have the same classes",
+   "pages": "33-36",
+   "section": "Total Trivialization of Twisted Deformations",
+   "sectionFile": "sections/sec-007-7-total-trivialization-of-twisted-deformations.md",
+   "excerpt": {
+    "text": "In the situation of Theorem 7.2, suppose H^1(X, O_X) = H^2(X, O_X) = 0. Then the map from gauge equivalence classes of associative or Poisson R-deformations of O_X to twisted gauge equivalence classes of twisted R-deformations is a bijection.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-0905.0488v5/corollary-7-5.png",
+    "page": 35,
+    "width": 805,
+    "height": 355,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  },
+  {
+   "claim": "arxiv-0905.0488v5#theorem:7.2",
+   "kind": "theorem",
+   "number": "7.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.FibredGerbe.yekutieli_theorem_7_2_of_isMaximal",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe/TotalTrivialization.lean",
+      "line": 178
+     },
+     "package": "qou",
+     "module": "MathlibExt.FibredGerbe.TotalTrivialization",
+     "href": "en/lean/qou/#/m/MathlibExt.FibredGerbe.TotalTrivialization/MathlibExt.FibredGerbe.yekutieli_theorem_7_2_of_isMaximal",
+     "description": {
+      "layer": "L2",
+      "text": "**Total trivialization of twisted deformations** (Yekutieli, Theorem 7.2, associative case),\nin the setting of the paper: `𝔞` is a finitely generated maximal ideal of `R`."
+     },
+     "usedBy": [
+      {
+       "label": "prf:global-gluing",
+       "title": "Proof of global gluing via twisted quantization",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/global-gluing-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:global-gluing"
+      }
+     ]
+    }
+   ],
+   "name": "Total trivialization",
+   "pages": "33-36",
+   "section": "Total Trivialization of Twisted Deformations",
+   "sectionFile": "sections/sec-007-7-total-trivialization-of-twisted-deformations.md",
+   "excerpt": {
+    "text": "Let X have enough O_X-acyclic open sets, and let (G, A, cp) be a twisted associative or Poisson R-deformation of O_X. For an open set U: if H^2(U, O_X) = 0, the groupoid G(U) is nonempty; if H^1(U, O_X) = 0, the groupoid G(U) is connected.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0905.0488v5#theorem:7.2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "7.2",
+    "pages": "33-36",
+    "lean": [
+     {
+      "name": "MathlibExt.FibredGerbe.yekutieli_theorem_7_2_of_isMaximal",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.FibredGerbe.TotalTrivialization/MathlibExt.FibredGerbe.yekutieli_theorem_7_2_of_isMaximal"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-0905.0488v5#corollary:7.5",
+    "kind": "corollary",
+    "status": "proved",
+    "number": "7.5",
+    "pages": "33-36",
+    "lean": [
+     {
+      "name": "QOU.LiftingDescent.yekutieli_corollary_7_5_of_isMaximal",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.LiftingDescent.AcyclicClasses/QOU.LiftingDescent.yekutieli_corollary_7_5_of_isMaximal"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 20,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lifting-and-descent",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3/folio/quantum-observable-universe/lifting-and-descent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core/Cech",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3/folio/quantum-observable-universe/lean/QOU/Core/Cech"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/6d127aa46a84eeeb90f2b554d704cbd860b8e0d3/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Twisted Deformation Quantization of Algebraic Varieties",
+  "reference": "yekutieli2015-twisted-dq",
+  "authors": [
+   "Amnon Yekutieli"
+  ],
+  "issued": "2015",
+  "container": "Advances in Mathematics",
+  "url": "https://arxiv.org/abs/0905.0488"
+ }
+}

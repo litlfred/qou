@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-evtw",
+  "dcterms:title": "One Lean theorem stating every item: seven pages (even twist, electrical braid relation, Bring canonical ring, knot eigenbasis)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T23:45:00Z",
+  "dcterms:modified": "2026-12-27T23:45:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-evtw--one-lean-theorem-seven-pages.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue #21078. Pages even-twist-action-convexity, framed-q-integer-torus-alexander, dirac-power-expansion, electrical-braid-relation, jones-trace-from-link-states, bring-canonical-ring-serre-duality, descartes-knot-eigenbasis-general-q.\n\nNew results: the number of walks (QOU/FluidDynamics/JonesTraceLinkStates.lean), the bases of the global sections and the consequences of Serre duality (CompactQuantumMetrics/BringCanonicalRing/Statement.lean), the field case of the knot eigenbasis (BraidKnotOctonion/TensorTowerGeneral.lean).\n\n## Done when\n- [x] Each page has one Lean theorem that states all of its items. Head 3198ac682715e576558e0c47618166c8de58193d.\n- [ ] Second reading; owner card; merged."
+}

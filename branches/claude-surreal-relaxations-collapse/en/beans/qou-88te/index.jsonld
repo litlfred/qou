@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-88te",
+  "dcterms:title": "Fix the strand count in def:derived-atom (H_A(q) vs H_{3A}(q) and H_{A+Z}(q))",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-27T23:47:10Z",
+  "dcterms:modified": "2026-12-27T23:47:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-88te--fix-the-strand-count-in-defderived-atom-h-aq-vs-h.md"
+  },
+  "dcterms:description": "Split from qou-tn6f (PR 21033). def:derived-atom writes H_A(q), but the nuclear core is B_K in H_{3A}(q) and the neutral atom lives in H_{A+Z}(q). Fix the definition and carry the correct strand count through every block and Lean declaration that uses it.\n\n## 2026-12-27 23:47Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw)."
+}
