@@ -15049,7 +15049,9 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.SumCLiTwoExtRootData
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.SumLogMulLogOneSub
 import QOU.Transcendental.QCalculus.FiveTwoConnection
 import QOU.Transcendental.QCalculus.FiveTwoConnection.ConnectionValue
+import QOU.Transcendental.QCalculus.FiveTwoConnection.ConnectionValueMinus
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsMinus
+import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsMinusValue
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsPlus
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsQSum
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsRing
@@ -15060,9 +15062,11 @@ import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsWeight
 import QOU.Transcendental.QCalculus.FiveTwoConnection.HalfConj
 import QOU.Transcendental.QCalculus.FiveTwoConnection.Line
 import QOU.Transcendental.QCalculus.FiveTwoConnection.MatrixDefs
+import QOU.Transcendental.QCalculus.FiveTwoConnection.MinusDefs
 import QOU.Transcendental.QCalculus.FiveTwoConnection.MirrorConj
 import QOU.Transcendental.QCalculus.FiveTwoConnection.PoleConstant
 import QOU.Transcendental.QCalculus.FiveTwoConnection.ResidueConnection
+import QOU.Transcendental.QCalculus.FiveTwoConnection.ResidueConnectionMinus
 import QOU.Transcendental.QCalculus.FiveTwoConnection.SummableGauss
 import QOU.Transcendental.QCalculus.FiveTwoConnection.WeightVal
 import QOU.Transcendental.QCalculus.GGMFigureEightNumeric.Casoratian
