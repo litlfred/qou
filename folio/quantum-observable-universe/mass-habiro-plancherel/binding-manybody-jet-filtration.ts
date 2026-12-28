@@ -11,7 +11,7 @@ export default conjecture({
   uses: [
     "prop:binding-series-one-body-order",
     "prop:sw-period-residue-sum",
-    "conj:mi-sw-abelianisation",
+    "prop:mi-sw-abelianisation",
     "conj:magic-A-binding-formula",
   ],
   tags: [
