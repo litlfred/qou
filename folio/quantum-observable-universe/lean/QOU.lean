@@ -838,6 +838,7 @@ import HeckeTemperleyLieb.DiagramFixedSubgroup
 import HeckeTemperleyLieb.DiagramFold
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.DominoPatternCount
+import HeckeTemperleyLieb.ExchangeStatisticsAtOne
 import HeckeTemperleyLieb.ExplicitCentralIdempotentHecke
 import HeckeTemperleyLieb.ExteriorSquareSpechtHooks
 import HeckeTemperleyLieb.Fig8ClassCount
