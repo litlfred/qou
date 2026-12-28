@@ -22,24 +22,15 @@ values at algebraic points to volumes of hyperbolic 4-manifolds
 via the regulator $K_5^{\mathrm{ind}}(\overline{\mathbb{Q}}) \otimes \mathbb{Q}
 \to \mathbb{R}/\pi^4 \mathbb{Q}$. A specific 4-manifold is needed:
 
-- **Cusped 4-mfd with $S_5$-cuspidal monodromy.** Compactified
+- **Cusped 4-manifold with $S_5$-cuspidal monodromy.** Compactified
   moduli space $\overline{\mathcal{M}}_{0,5}/S_5$ — a 2-dim
   complex, 4-dim real space — has cusps shaped on the $S_5$-orbit
   of $\zeta_5$. Its hyperbolic volume should be a
   $\mathbb{Q}$-linear combination of $\{\mathrm{Cl}_3(2\pi a/5) :
   \gcd(a, 5) = 1\}$ values.
 
-**Discharge target**: identify the specific 4-manifold and its
+**What would settle it**: identify the specific 4-manifold and its
 $\mathbb{Q}$-coefficient in $\mathrm{Cl}_3(2\pi/5)$.
-
-**Not a candidate: Chern–Simons invariants of knots**
-
-For a hyperbolic knot $K$ the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}.
-Its real part, the Chern–Simons invariant, therefore has weight 2, the same as
-the volume, whatever the shape parameters are; for torus knots it is a rational
-multiple of $\pi^2$. Since periods of different weights are expected to be
-linearly independent, no Chern–Simons invariant is expected to realise the
-weight-3 number $\mathrm{Cl}_3(2\pi/5)$.
 
 **Candidate 2: iterated integral on $\overline{\mathcal{M}}_{0, 5}$**
 
@@ -65,23 +56,32 @@ spanning values; for prime levels $p \ge 5$, including $N = 5$, the standard
 relations are conjectured to generate all $\mathbb{Q}$-linear relations, attaining
 $d(3,5) = 22$ \cite[§1.1, §6, §7.4, §9 Table~2, Conj.~9.2]{zhao2010-standard-relations}.
 
-**Discharge target**: write down the explicit iterated integral
+**What would settle it**: write down the explicit iterated integral
 $\int_\gamma \omega$ on $\overline{\mathcal{M}}_{0, 5}$ whose
 period evaluates to $\mathrm{Cl}_3(2\pi/5)$ for the right contour
 $\gamma$ and form $\omega$.
+
+**Not a candidate: Chern–Simons invariants of knots**
+
+For a hyperbolic knot $K$ the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}, [proved when the complement has a geometric ideal triangulation](#thm:complex-volume-rogers).
+Its real part, the Chern–Simons invariant, therefore has weight 2, the same as
+the volume, whatever the shape parameters are; for torus knots it is a rational
+multiple of $\pi^2$. Since periods of different weights are expected to be
+linearly independent, no Chern–Simons invariant is expected to realise the
+weight-3 number $\mathrm{Cl}_3(2\pi/5)$.
 
 **Comparison: the two candidates are conjecturally equivalent**
 
 The two candidates above are conjecturally **the same**
 mathematical content viewed through two lenses:
 
-- **Candidate 1** (hyperbolic 4-mfd volume) is the geometric image
+- **Candidate 1** (hyperbolic 4-manifold volume) is the geometric image
   of the Beilinson regulator on $K_5^{\mathrm{ind}}$.
 - **Candidate 2** (iterated integral) is the motivic source, of which
   Candidate 1 is a special evaluation.
 
 The geometric realisation question is then: *which is the canonical
-representative for the QOU paper's purposes?* Candidate 1 is
+representative for this paper's purposes?* Candidate 1 is
 the more geometric; Candidate 2 is the more general.
 
 **Consequences of an explicit identification**
@@ -93,14 +93,12 @@ Identifying *either* of the two candidates explicitly would:
    canonical witness at depth 3, but no geometric image for the
    trilog value. Identification would make the depth-3 prediction
    *as concrete as the depth-2 prediction*.
-2. **Test joint-action commutativity at depth 3.** The Galois action
+2. **Compare the Galois actions at depth 3.** The Galois action
    on $\mathrm{Cl}_3(2\pi/5)$ via $\zeta_5 \mapsto \zeta_5^a$ should
-   match the action on the geometric side (4-mfd cusps
-   or marked-point permutations) — a sharp test of
-   [Joint motivic-Galois $\times$ braid-group action on the bi-filtration $\mathcal{H}_q^{(n, K)}$](#conj:joint-galois-braid-action).
+   match the action on the geometric side (4-manifold cusps
+   or marked-point permutations).
 3. **Provide the Bring-natural depth-3 witness target.** The witness
    formalism
-   (the canonical formalism)
    currently records the algebraic value; geometric identification
    would let it record a *measurement target* (e.g. the volume
    of a specific 4-manifold) and verify equality at 50 dps.

@@ -1,4 +1,4 @@
-The four QOU data of [Bring's surface](#prop:brings-is-qou) are verified as follows.
+The QOU data of [Bring's surface](#prop:brings-is-qou) are verified as follows.
 
 1. *:refterm[Quantum universe]{#quantum-universe}.*  Set $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_{q}(2))$ over $R$, $A = \mathcal{O}_q(\mathrm{SU}(2))$ with Nakayama-twisted Frobenius form given by the Haar state $h_q$ ($h_q(ab) = h_q(b\,\nu(a))$), and $\tau$ the forgetful functor to $R$-$\mathrm{Mod}$. The differential calculus $\Omega^1(A)$ is the Woronowicz $3$-dimensional left-covariant calculus \cite{woronowicz1987-twisted-su2,woronowicz1989}.
 2. *Observability.* $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ by the quantum Schur lemma. $\mathrm{SU}_q(2)$ has no non-trivial invariants in the adjoint representation.

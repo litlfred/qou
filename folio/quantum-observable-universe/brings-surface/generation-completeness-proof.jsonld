@@ -20,9 +20,6 @@
     "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
     "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
-  "cites": [
-    "references/lickorish1997"
-  ],
   "text": "generation-completeness-proof.md",
   "provenance": "authored"
 }

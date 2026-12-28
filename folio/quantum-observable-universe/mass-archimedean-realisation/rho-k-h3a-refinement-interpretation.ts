@@ -6,6 +6,6 @@ export default remark({
   title: "Block-local binding correction $\\Delta_\\lambda$ as categorical shell structure",
   uses: [
     "prop:rho-k-h3a-refinement",
-    "conj:hoefsmit-scattering-pipeline",
+    "rem:hoefsmit-scattering-pipeline",
   ],
 });

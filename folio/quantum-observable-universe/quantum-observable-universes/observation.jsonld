@@ -25,7 +25,7 @@
   "defines": [
     "observation"
   ],
-  "leanRef": "qou:QOU.Core.Intent",
+  "leanRef": "qou:QOU.Intent",
   "text": "observation.md",
   "leanSource": "observation.lean",
   "provenance": "authored"

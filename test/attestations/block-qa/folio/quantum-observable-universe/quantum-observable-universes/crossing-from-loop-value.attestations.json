@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/crossing-from-loop-value",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/crossing-from-loop-value"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T16:40:51Z",
+        "reviewed_sha": "8531e8da15c1023d09e29c0f5f902621c27c3084",
+        "field_hash": {
+          "md": "2ddb7507457c",
+          "ts": "c9e918b035a1",
+          "proof_md": "33b488bbaa9c"
+        },
+        "result": "fail",
+        "evidence": "NEEDS REVISION: two wording corrections; the mathematics and the Lean are right. (A) Statement, item 2: 'a faithful R-linear functor to the R-modules' must read 'a faithful R-linear monoidal functor to the R-modules'. Item 1, which the proof applies to this functor, assumes a monoidal functor, and the Lean structure carries it (fibreMonoidal). As written this is a hypothesis used but not stated. (B) Proof, example, last paragraph: 'The form followed by the crossing' is the wrong order; the values -q^-1 and q^-1 t are those of epsilon after beta, so it must read 'The crossing followed by the form'. Optional (C): proof, item 2: say that two-strand chirality gives R != 0; the rank bound of prop:transcription-fibre-rank-two and the exclusion of rank zero use it (Lean: nontrivial_of_chiral). (1) Statement against Lean: item 1 is crossing_from_loop_value, with the same hypotheses (one snake identity, eigenvector condition with any l, delta^2-4 a non-zero-divisor) and the same conclusions; s = a^-1 turns -(a^2+s^2) and -s^3 into the text's forms. Item 2 is crossing_of_quantumObservableUniverse; chirality is a hypothesis there and condition 5 of the definition in the text, so nothing is added. The example is crossing_from_loop_value_needed; the grading by the weight lattice instead of the integers does not change the maps or the scalars. (2) Proof checked by hand: slide relations (1), lambda a unit, quarter-turn equations (3), the four-fold turn and the vanishing of the entries of weight 2 and 4, ab = 1; Step 3: McCoy argument, S and T contain R, Qt^2+Pt+n = 0, f_0 and f_1 isotropic, h^2 = Delta = -(delta+2)D a unit, x and y units, (x^2-y^2)^2 = x^2y^2(delta^2-4); Step 4: the formula for b has all terms in R, a and b are determined by the crossing, lambda = -b^3; the example. All correct and complete. (3) No other hidden hypothesis: R is an arbitrary commutative ring throughout, with no domain, field or Noetherian assumption in either Lean statement beyond condition 3(b) of the universe. (4) All 56 folio Lean modules behind the block and the block file compiled at the reviewed commit without error; every direct importer of the changed modules is among them, except the index QOU.lean, which was not compiled. The three theorems depend only on propext, Classical.choice, Quot.sound."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T16:59:01Z",
+        "reviewed_sha": "0855cec5bb1b3f3aa09213e9458b81300b182170",
+        "field_hash": {
+          "md": "69d365e66bf3",
+          "ts": "cfe916babe52",
+          "proof_md": "54f30de0e6a0"
+        },
+        "result": "pass",
+        "evidence": "PASS. Second reading, of the difference from 8531e8da15 (crossing-from-loop-value-verdict-2026-12-26.json); the hand check of the statement and the proof there stands for the unchanged text. (1) Both required corrections are in: item 2 of the statement now asks for a faithful R-linear monoidal functor, as fibreMonoidal in Lean, and the example says 'The crossing followed by the form', which matches the values -q^-1 and q^-1 t. The optional one is in too: item 2 of the proof starts from R != 0, by two-strand chirality (Lean: nontrivial_of_chiral). (2) The three theorems in the block's Lean file are unchanged; only an import was removed. The content of WeightCategoryTwistedForm.lean moved to the end of QFaithfulObservableUniverseWitness.lean; compared line by line, only headers, comments and the abbreviation fibreTwo (the same composite as fibreEnd) differ. The zero-ring step is now map_eq_map_of_subsingleton, which is correct. The .ts note names the new file. (3) TwistCharacterSign.lean: read; the change replaces the first component of a weight by the first component of its lattice part, and it compiles. (4) All 57 folio Lean modules behind the block, including TwistCharacterSign, and the block file compiled at the reviewed commit without error. QOU.lean, the index, was not compiled. The three theorems depend only on propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

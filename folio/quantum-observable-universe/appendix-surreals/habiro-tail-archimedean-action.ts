@@ -25,7 +25,7 @@ export default proposition({
     "andersen-hansen2006",
     "lovejoy-osburn",
   ],
-  uses: ["def:ecalle-borel-resummation"],
+  uses: ["def:ecalle-borel-resummation", "thm:torus-knot-kashaev-resurgence"],
   authorNotes: [
     {
       kind: "note",

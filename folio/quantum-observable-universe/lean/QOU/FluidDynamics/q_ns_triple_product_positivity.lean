@@ -218,23 +218,23 @@ section Order
 variable [LinearOrder K] [IsStrictOrderedRing K] (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1)
 include hq0 hq1
 
-theorem lam_lt_succ (i : ℕ) : lam q i < lam q (i + 1) := by
-  have hp := QLegendreRecurrence.hp_of_pos_ne_one q hq0 hq1
-  have hP0 : 0 < PP := mul_pos hq0 hq0
-  have hz : 0 < PP ^ i := pow_pos hP0 i
-  have e : PP ^ 2 * (PP ^ i) ^ 2 = (PP ^ (i + 1)) ^ 2 := by ring
-  rw [← sub_pos, QLegendreNorm.lam_succ_sub q hp i, e]
-  rcases lt_or_gt_of_ne hq1 with h | h
-  · apply div_pos_of_neg_of_neg
-    · rw [sub_neg]
-      exact pow_lt_one₀ (by positivity) (pow_lt_one₀ hP0.le h (by omega)) (by omega)
-    · exact mul_neg_of_neg_of_pos (sub_neg.mpr h) hz
-  · apply div_pos
-    · rw [sub_pos]
-      exact one_lt_pow₀ (one_lt_pow₀ h (by omega)) (by omega)
-    · exact mul_pos (sub_pos.mpr h) hz
+/-- A positive `P = q² ≠ 1` is not a root of unity. -/
+theorem hp_of_pos_ne_one (m : ℕ) : ((q : K) * q) ^ (m + 1) ≠ 1 := fun h =>
+  hq1 ((pow_eq_one_iff_of_nonneg (mul_pos hq0 hq0).le (Nat.succ_ne_zero m)).1 h)
 
-theorem lam_strictMono : StrictMono (lam q) := strictMono_nat_of_lt_succ (lam_lt_succ q hq0 hq1)
+omit hq1 in
+/-- Over an ordered field with `q > 0` every `[n]_P`, `n ≥ 1`, is a unit. -/
+theorem jk_isUnit_of_pos (n : ℕ) : IsUnit (jk PP (n + 1)) :=
+  (QLegendreNorm.jk_pos (mul_pos hq0 hq0) n).ne'.isUnit
+
+omit hq1 in
+theorem lam_lt_succ (i : ℕ) : lam q i < lam q (i + 1) := by
+  have hP0 : 0 < PP := mul_pos hq0 hq0
+  have h := QLegendreNorm.pow_mul_lam_succ_sub q i
+  exact sub_pos.1 ((mul_pos_iff_of_pos_left (pow_pos hP0 i)).1 (h ▸ QLegendreNorm.jk_pos hP0 (2 * i + 1)))
+
+omit hq1 in
+theorem lam_strictMono : StrictMono (lam q) := strictMono_nat_of_lt_succ (lam_lt_succ q hq0)
 
 omit hq1 in
 theorem qi_pos : 0 < qi := by
@@ -257,7 +257,7 @@ theorem coeff_jacobiPoly_pos (n : ℕ) : ∀ d, d ≤ n → 0 < (jacobiPoly q n)
   | zero =>
     intro _
     rw [Nat.sub_zero, coeff_jacobiPoly]
-    exact prod_pos fun k hk => sub_pos.mpr (lam_strictMono q hq0 hq1 (mem_range.mp hk))
+    exact prod_pos fun k hk => sub_pos.mpr (lam_strictMono q hq0 (mem_range.mp hk))
   | succ d ih =>
     intro hd
     have ih' := ih (by omega)
@@ -266,7 +266,7 @@ theorem coeff_jacobiPoly_pos (n : ℕ) : ∀ d, d ≤ n → 0 < (jacobiPoly q n)
     rw [hj1] at ih'
     have e := congrArg (fun P => P.coeff j) (Lp_jacobiPoly q n)
     simp only [QLegendreNorm.coeff_Lp, coeff_smul, smul_eq_mul] at e
-    have hlt : 0 < lam q n - lam q j := sub_pos.mpr (lam_strictMono q hq0 hq1 (by omega))
+    have hlt : 0 < lam q n - lam q j := sub_pos.mpr (lam_strictMono q hq0 (by omega))
     have : (jacobiPoly q n).coeff j = subd q j * (jacobiPoly q n).coeff (j + 1) /
         (lam q n - lam q j) := eq_div_of_mul_eq hlt.ne' (by linear_combination -e)
     rw [this]
@@ -600,16 +600,9 @@ variable [LinearOrder K] [IsStrictOrderedRing K]
 
 omit hp in
 /-- `h(p_k²) > 0`. -/
-theorem haar_jacobiPoly_sq_pos (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (k : ℕ) :
-    0 < haarState q (ev q (jacobiPoly q k) * ev q (jacobiPoly q k)) := by
-  have hp := QLegendreRecurrence.hp_of_pos_ne_one q hq0 hq1
-  have hc := coeff_jacobiPoly_ne_zero q hp k
-  have e : jacobiPoly q k = (jacobiPoly q k).coeff k • QLegendreNorm.mp q k := by
-    rw [QLegendreNorm.mp, smul_smul, mul_inv_cancel₀ hc, one_smul]
-  have h1 := QLegendreNorm.haar_mp_mul_top q hp (jacobiPoly_mem q k)
-  nth_rw 1 [e]
-  rw [map_smul, smul_mul_assoc, map_smul, smul_eq_mul, h1, ← mul_assoc]
-  exact mul_pos (mul_self_pos.mpr hc) (QLegendreRecurrence.H_pos_of_pos_ne_one q hq0 hq1 k)
+theorem haar_jacobiPoly_sq_pos (hq0 : 0 < (q : K)) (k : ℕ) :
+    0 < haarState q (ev q (jacobiPoly q k) * ev q (jacobiPoly q k)) :=
+  QLegendreNorm.haarState_jacobiPoly_sq_pos q (jk_isUnit_of_pos q hq0) hq0 k
 
 omit hp in
 /-- **Triple-product positivity.** For `0 < q` with `q² ≠ 1` in an ordered field, the Haar
@@ -617,9 +610,9 @@ state of a product of three little q-Jacobi polynomials of the Cartan block is n
 `h(p_k · p_m p_n) ≥ 0` for all `k, m, n`. -/
 theorem haar_triple_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (k m n : ℕ) :
     0 ≤ haarState q (ev q (jacobiPoly q k) * ev q (jacobiPoly q m * jacobiPoly q n)) := by
-  have hp := QLegendreRecurrence.hp_of_pos_ne_one q hq0 hq1
+  have hp := hp_of_pos_ne_one q hq0 hq1
   have hq : ∀ n, qSqNum q n ≠ 0 := qSqNum_ne_zero_of_not_root q hp
-  have hmono := lam_strictMono q hq0 hq1
+  have hmono := lam_strictMono q hq0
   rcases lt_or_ge (m + n) k with hk | hk
   · rw [map_mul (ev q), TriadEigenSigns.haarState_triple_eq_zero q hp hk]
   -- the Lagrange square `ℓ²`, `ℓ = Π_{j ≤ m+n, j ≠ k} (X − λ_j)`
@@ -678,7 +671,7 @@ theorem haar_triple_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (k m n 
     rw [eval_mul]; exact mul_self_pos.mpr hℓ0
   have h0 : 0 ≤ (ℓ * ℓ).eval (lam q k) *
       haarState q (ev q (jacobiPoly q k) * ev q P) := by
-    rw [← hh]; exact mul_nonneg hA (haar_jacobiPoly_sq_pos q hq0 hq1 k).le
+    rw [← hh]; exact mul_nonneg hA (haar_jacobiPoly_sq_pos q hq0 k).le
   exact (mul_nonneg_iff_of_pos_left hE).mp h0
 
 end Main

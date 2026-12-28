@@ -26,7 +26,7 @@ The graded expansion splits into three pieces.
 
 **Leading-order piece (proved)**
 
-By [Wenzl 1988] Theorem 5 (Markov multiplicativity), disjoint braids $\beta_1 \in H_{n_1}(q)$ and $\beta_2 \in H_{n_2}(q)$ with image $\beta_1 \otimes \beta_2 \in H_{n_1 + n_2}(q)$ satisfy:
+By multiplicativity of the Markov trace [Wenzl 1988, p. 351], disjoint braids $\beta_1 \in H_{n_1}(q)$ and $\beta_2 \in H_{n_2}(q)$ with image $\beta_1 \otimes \beta_2 \in H_{n_1 + n_2}(q)$ satisfy:
 
 $$
   \mathrm{tr}_M(\beta_1 \otimes \beta_2)
@@ -86,4 +86,4 @@ The graded $\rho_K$ expansion supplies the Kashaev specialisation of the six-ter
 
 **References**
 
-- [Wenzl 1988] *Hecke algebras of type $A_n$ and subfactors*, Inventiones Math. **92**, 349–383. Theorem 5 (Markov multiplicativity for parabolic subalgebras).
+- [Wenzl 1988] *Hecke algebras of type $A_n$ and subfactors*, Inventiones Math. **92**, 349–383. The Markov trace is defined on p. 351.

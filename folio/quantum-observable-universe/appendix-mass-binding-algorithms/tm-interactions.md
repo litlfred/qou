@@ -50,9 +50,9 @@ $$
 
 where $C_i$ is the product of unchanged transfer matrices between the converting positions, and $L_i, R_i$ are the products to the left and right. The quadratic term is the nuclear matrix element.
 
-**6. Toffoli transfer matrix (information-theoretic)**
+**6. Three-strand transfer matrix with two controls (Toffoli labels)**
 
-On $3$ strands with nucleon types $[\mathfrak{p}, \mathfrak{p}, \mathfrak{n}]$, the Toffoli gate selects the target strand whose control--control pair has unit crossing coefficient ($c = 1$). At the Markov trace weight $z = q^3/(q^2+1)$, the target-flip amplitude is
+On $3$ strands with nucleon types $[\mathfrak{p}, \mathfrak{p}, \mathfrak{n}]$, label strands $1$ and $2$ as controls and strand $3$ as target, as in the Toffoli gate. The braid is [not a Toffoli gate](#prop:flip-amplitude-and-part): its target flips for every pair of controls. At the Markov trace weight $z = q^3/(q^2+1)$, the target-flip amplitude is
 
 $$
   P_{7,6}(q) = -\frac{(q-1)(q+1)(q^6+q^4+2q^2+1)}{2q(q^2+1)^2}
@@ -60,7 +60,7 @@ $$
 
 The full $2 \times 2$ Toffoli transfer matrix $\mathbf{M}(q)$ is in [Table 2](#tbl:tm-interactions-table2-data).
 
-**Two cautions.** The factorisation $P_{\mathrm{flip}} = c_{k_1k_2}(q)\cdot\Phi(q)$ with the universal $\Phi(q) = (q-1)(q^{3/2}+q^{1/2}-1)(q^{3/2}+q+1)/2(q+1)^2$ is retired: $\Phi$ is not in the image of the Toffoli construction under any indexing or convention ([Toffoli transfer matrix](#prop:toffoli-transfer-matrix)). And $\hat V_1 = z$ *does* depend on crossing type — the traced volume at $\sigma_1$ is $\hat V_1(k_1,k_2) = z(q)\,c_{k_1k_2} + d_{k_1k_2}$, which reduces to $z$ only for the crossings with $(c,d) = (1,0)$.
+**Two cautions.** The factorisation $P_{\mathrm{flip}} = c_{k_1k_2}(q)\cdot\Phi(q)$ with the universal $\Phi(q) = (q-1)(q^{3/2}+q^{1/2}-1)(q^{3/2}+q+1)/2(q+1)^2$ does not hold: $\Phi$ is not in the image of the Toffoli construction under any indexing or convention ([Toffoli transfer matrix](#prop:toffoli-transfer-matrix)). And $\hat V_1 = z$ *does* depend on crossing type. The traced volume at $\sigma_1$ is $\hat V_1(k_1,k_2) = z(q)\,c_{k_1k_2} + d_{k_1k_2}$, which reduces to $z$ only for the crossings with $(c,d) = (1,0)$.
 
 **7. Catalogue of all $\Delta$ operators**
 

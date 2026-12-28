@@ -80,17 +80,6 @@ denotes solely our local ambient solar/galactic patch benchmark):
 
 namespace QOU.StandardModel.BornGnsTotalityChannelFusionAndGaloisCptN20N18N32
 
-/-- Constructive ordered-ring helper: deduce `0 < b` from `0 < a` and `0 < a * b`. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le ha.le
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 /-! ## Section 1 — `N20`: Born/GNS Squared-Fidelity Positivity & Slot Grand-Potential Totality -/
 
 section N20BornGnsSlotTotality
@@ -286,7 +275,7 @@ theorem jw_two_cable_fusion_strict_bounds
     {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) :
     3 < qIntThree q qi ∧ qIntThree q qi < qIntTwo q qi ^ 2 := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq_pos.le
   have hDiff : qIntThree q qi - 3 = (q - qi) ^ 2 := by
     unfold qIntThree
     linear_combination 2 * hq

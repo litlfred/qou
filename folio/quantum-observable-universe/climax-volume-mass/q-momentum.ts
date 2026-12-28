@@ -18,7 +18,7 @@ export default definition({
     "crossing",
     "kinematic",
   ],
-  lean: { ref: "qou:QOU.MassTheory.QMomentum",
+  lean: { ref: "qou:QOU.Archimedean.QMomentum",
     validation: "not_checked",
   },
   uses: [],

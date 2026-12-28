@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-crossing-changes-on-two-strand-ladder"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.torusKnotBraid_unknots_in_g_steps",
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.two_strand_ladder_distance",
   "text": "crossing-changes-on-two-strand-ladder-proof.md",
   "provenance": "authored"
 }

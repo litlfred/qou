@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/trace-energy-rule",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/trace-energy-rule"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c2b66adebca1",
+          "ts": "3f4cdbad6e61",
+          "lean": "ffe484652fff",
+          "lean_statement": "4a74d51ecb56"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "506e2ffc62404df1b8fd598a1e15ff8fa13e0b84",
+        "evidence": "Parts 1-4 are the conjuncts of trace_energy_rule: rule_is_polynomial; no_additive_rule_domain (copies only from m^k to m^(2k), k >= 0); first_order_additive_rule on a unit and a second element; log_ne_logDeriv in R[[q-1]] with q = 1 + X. Electron example: no_additive_rule_electron, value 17/80 at q = 2. The remark that m and m - 1 are not additive is trace_not_additive; the example m + (m-1)^2 is two_rules. The proof text follows eq_zero_of_zeros and expand; double_eq_zero; coefficient argument (2^n - 2) g_n = 0; induction on coefficients of L."
+      }
+    ]
+  }
+}

@@ -27,7 +27,7 @@
     "leray-profile",
     "scaling-group"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.IsBackwardDSS.of_mul_eq_one",
+  "leanRef": "qou:QOU.FluidDynamics.discrete_self_similarity_factors",
   "text": "discrete-self-similarity-factors.md",
   "provenance": "authored"
 }

@@ -109,11 +109,24 @@ lemma not_level {p q : Fin 3 → Fin 3 → ℝ} (hq : Frame ℝ (q 0) (q 1) (q 2
   have := hz 1 0 (by rw [neg_eq_zero.1 g2]; ring) (by rw [neg_eq_zero.1 g4]; ring)
   exact one_ne_zero this.1
 
-/-- **After a subdivision the section of a surface is a part of a triangulated disc in the plane.** -/
-theorem exists_mesh {L : PolygonalLink ℝ (Fin 3 → ℝ)} (S : SeifertSurface L) (hs : S.Simple) {φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} {c : ℝ} {e : Fin 3 → ℝ}
-    (he : φ e = 1) (hc : ∀ v, φ (S.pos v) ≠ c) :
+/-- **A triangulated disc in a plane that contains the vertices of the triangles `Q` in the plane, and their edges in the
+plane if the triangle is not in the plane.** -/
+structure LevelMesh {S T : Type} [Fintype S] [Fintype T] (Q : Triangles S) (Δ : Triangles T) (φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (c : ℝ) : Prop where
+  level : ∀ t k, φ (Δ.P t k) = c
+  conn : Conn Δ.P univ
+  loop : IsLoop (bd Δ.P univ)
+  euler : eul Δ.P univ = 2
+  fan : ∀ v, FanOn Δ.P univ v
+  vert : ∀ z, (∃ t k, Q.P t k = z) → φ z = c → ∃ t k, Δ.P t k = z
+  edge : ∀ t k, (∃ n, φ (Q.P t n) ≠ c) → φ (Q.P t k) = c → φ (Q.P t (k + 1)) = c →
+    (Q.P t k, Q.P t (k + 1)) ∈ dirs Δ.P univ ∧ (Q.P t (k + 1), Q.P t k) ∈ dirs Δ.P univ
+
+/-- **After a subdivision the section of a surface is a part of a triangulated disc in the plane.** The surface may have
+triangles in the plane. The mesh contains the edges in the plane of all other triangles. -/
+theorem exists_levelMesh {L : PolygonalLink ℝ (Fin 3 → ℝ)} (S : SeifertSurface L) (hs : S.Simple) {φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} {c : ℝ}
+    {e : Fin 3 → ℝ} (he : φ e = 1) :
     ∃ (L' : PolygonalLink ℝ (Fin 3 → ℝ)) (S' : SeifertSurface L') (M : PolygonalLink ℝ (Fin 3 → ℝ)) (D : SeifertSurface M),
-      Refined S S' ∧ S'.OneSide φ c ∧ Mesh S'.triangles D.triangles φ c := by
+      Refined S S' ∧ S'.OneSide φ c ∧ LevelMesh S'.triangles D.triangles φ c := by
   -- the surface with its triangles on one side
   obtain ⟨L₁, S₁, r₁, o₁, -⟩ := exists_oneSide φ c S hs
   set Z := {x ∈ Set.range S₁.pos | φ x = c} with hZ
@@ -186,15 +199,17 @@ theorem exists_mesh {L : PolygonalLink ℝ (Fin 3 → ℝ)} (S : SeifertSurface 
       exact hon hz hzc (z, p k) ⟨Or.inl hzZ, Or.inr ⟨k, rfl⟩⟩ hk rfl
     · exact D₂.range_pos.1 (e₂.range h)
   -- an edge of the surface in the plane is an edge of the disc
-  have hedge : ∀ a b, (a, b) ∈ dirs S₂.triangles.P univ → φ a = c → φ b = c → (a, b) ∈ dirs D₂.triangles.P univ ∧ (b, a) ∈ dirs D₂.triangles.P univ := by
-    intro a b hab ha hb
-    obtain ⟨t, -, k, h⟩ := mem_dirs.1 hab
-    obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 h
+  have hedge : ∀ t k, (∃ n, φ (S₂.triangles.P t n) ≠ c) → φ (S₂.triangles.P t k) = c → φ (S₂.triangles.P t (k + 1)) = c →
+      (S₂.triangles.P t k, S₂.triangles.P t (k + 1)) ∈ dirs D₂.triangles.P univ ∧
+        (S₂.triangles.P t (k + 1), S₂.triangles.P t k) ∈ dirs D₂.triangles.P univ := by
+    intro t k hflat ha hb
     have hne : S₂.triangles.P t k ≠ S₂.triangles.P t (k + 1) := fun h => absurd (S₂.triangles.injective t h) ((by decide : ∀ k : Fin 3, k ≠ k + 1) k)
     obtain ⟨j, hj⟩ := r₂.hull t
     obtain ⟨n, hn⟩ : ∃ n, φ (S₁.triangles.P j n) ≠ c := by
-      obtain ⟨i, hi⟩ := r₁.hull j
-      exact not_level (p := S.triangles.P i) (S₁.triangles.frame j) (hc _) hi
+      by_contra hcon
+      push_neg at hcon
+      obtain ⟨m, hm⟩ := hflat
+      exact hm (convexHull_min (t := {y | φ y = c}) (by rintro _ ⟨l, rfl⟩; exact hcon l) (convex_hyperplane φ.isLinear c) (hj m))
     have g1 := hin j _ (hj k) ha
     have g2 := hin j _ (hj (k + 1)) hb
     have sub : {y ∈ Set.range (S₁.triangles.P j) | φ y = c} ⊆ {S₁.triangles.P j (n + 1), S₁.triangles.P j (n + 1 + 1)} := by
@@ -268,8 +283,23 @@ theorem exists_mesh {L : PolygonalLink ℝ (Fin 3 → ℝ)} (S : SeifertSurface 
     rcases h4 with ⟨h4, h5⟩ | ⟨h4, h5⟩ <;> rw [h4, h5] at hd
     · exact ⟨hd, hbd _ _ (hinZ a va ha) hd⟩
     · exact ⟨hbd _ _ (hinZ b vb hb) hd, hd⟩
-  refine ⟨L₂, S₂, M₂, D₂, rR, side, hDc, D₂.conn_triangles (eR.conn d3), isLoop_of_knot hk D₂.bd_triangles, by rw [D₂.eul_triangles, eR.euler, d4]; norm_num, D₂.fanOn_triangles,
-    fun s hne => ?_, hedge⟩
+  exact ⟨L₂, S₂, M₂, D₂, rR, side, hDc, D₂.conn_triangles (eR.conn d3), isLoop_of_knot hk D₂.bd_triangles,
+    by rw [D₂.eul_triangles, eR.euler, d4]; norm_num, D₂.fanOn_triangles, fun z ⟨t, k, h⟩ hz => hver z (S₂.range_pos.2 ⟨t, k, h⟩) hz, hedge⟩
+
+/-- **After a subdivision the section of a surface is a part of a triangulated disc in the plane.** -/
+theorem exists_mesh {L : PolygonalLink ℝ (Fin 3 → ℝ)} (S : SeifertSurface L) (hs : S.Simple) {φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} {c : ℝ} {e : Fin 3 → ℝ}
+    (he : φ e = 1) (hc : ∀ v, φ (S.pos v) ≠ c) :
+    ∃ (L' : PolygonalLink ℝ (Fin 3 → ℝ)) (S' : SeifertSurface L') (M : PolygonalLink ℝ (Fin 3 → ℝ)) (D : SeifertSurface M),
+      Refined S S' ∧ S'.OneSide φ c ∧ Mesh S'.triangles D.triangles φ c := by
+  obtain ⟨L₂, S₂, M₂, D₂, rR, side, m⟩ := exists_levelMesh S hs (c := c) he
+  have hver := m.vert
+  have hedge : ∀ a b, (a, b) ∈ dirs S₂.triangles.P univ → φ a = c → φ b = c → (a, b) ∈ dirs D₂.triangles.P univ ∧ (b, a) ∈ dirs D₂.triangles.P univ := by
+    intro a b hab ha hb
+    obtain ⟨t, -, k, h⟩ := mem_dirs.1 hab
+    obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 h
+    obtain ⟨i, hi⟩ := rR.hull t
+    exact m.edge t k (not_level (p := S.triangles.P i) (S₂.triangles.frame t) (hc _) hi) ha hb
+  refine ⟨L₂, S₂, M₂, D₂, rR, side, m.level, m.conn, m.loop, m.euler, m.fan, fun s hne => ?_, hedge⟩
   obtain ⟨n, hn⟩ : ∃ n, φ (S₂.triangles.P s n) ≠ c := by
     obtain ⟨i, hi⟩ := rR.hull s
     exact not_level (p := S.triangles.P i) (S₂.triangles.frame s) (hc _) hi
@@ -284,7 +314,7 @@ theorem exists_mesh {L : PolygonalLink ℝ (Fin 3 → ℝ)} (S : SeifertSurface 
     rcases sub l' h' with rfl | rfl
     exacts [⟨_, h1⟩, ⟨_, h2⟩]
   · obtain ⟨_, ⟨l, rfl⟩, hl⟩ := hne
-    obtain ⟨u, m, hu⟩ := hver _ ⟨_, rfl⟩ hl
+    obtain ⟨u, m, hu⟩ := hver _ ⟨_, _, rfl⟩ hl
     refine ⟨u, ?_⟩
     rintro _ ⟨⟨l', rfl⟩, h'⟩
     have : l' = l := by

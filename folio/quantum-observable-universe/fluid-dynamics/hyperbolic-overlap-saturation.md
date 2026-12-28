@@ -24,12 +24,12 @@ In the high-Reynolds limit, $\kappa^2 \simeq \pi\nu/(2\Gamma)$.
 Because $\kappa^2 > 0$, the cores do not flatten into sheets in this model: their cross-section locks into a finite ellipse.
 
 **Reading.**
-The Biot–Savart prediction $\kappa \to 0$ is an artefact of the point-vortex approximation. The hyperbolic-overlap calculation predicts the asymptotic core ratio is strictly positive. The cores lock into a finite elliptical profile supported by the hyperbolic strain.
+The Biot–Savart prediction $\kappa \to 0$ is an artefact of the point-vortex approximation.
 
-**What the lock does not decide.** The core aspect ratio carries no Levi information. With the plane field $\ker\varTheta = \xi^\perp$ of [The Levi datum of the vorticity plane field is the single scalar $\xi\cdot\mathrm{curl}\,\xi$](#prop:core-levi-form), the Levi datum is the single scalar $\xi\cdot\mathrm{curl}\,\xi$, and a straight anti-parallel pair has $\xi\cdot\mathrm{curl}\,\xi = 0$ whatever its core shape. So $\kappa^2 > 0$ does not establish Levi non-degeneracy, and by itself it carries no blow-up verdict; inferring finite-time blow-up of classical 3D Navier–Stokes from non-degenerate Levi data alone is refuted by steady Beltrami counterexamples ([Levi degeneracy conjecture](#conj:levi-degeneracy)).
+**What the lock does not decide.** The core aspect ratio carries no Levi information. For the plane field $\ker\varTheta = \xi^\perp$ the Levi datum is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ ([the core Levi form](#prop:core-levi-form)), and a straight anti-parallel pair has $\xi\cdot\mathrm{curl}\,\xi = 0$ whatever its core shape. So $\kappa^2 > 0$ does not establish Levi non-degeneracy, and by itself it carries no blow-up verdict; inferring finite-time blow-up of classical 3D Navier–Stokes from non-degenerate Levi data alone is refuted by steady Beltrami counterexamples ([Levi degeneracy conjecture](#conj:levi-degeneracy)).
 
 **Caveats.**
 1. The kernel switch at the overlap time is a phenomenological dimensional ansatz, not a derivation from Euler/NS.
 2. The asymptotic value is the attracting proportionality ratio, not the naive Burgers equilibrium.
 3. The Townsend equations assume axisymmetric straining. Three-dimensional instabilities may modify the picture.
-4. The explicit ODE establishes the asymptotic core-shape constant and nothing more. No route from this constant to blow-up remains in the chapter.
+4. The explicit ODE establishes the asymptotic core-shape constant and nothing more.

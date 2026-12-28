@@ -24,10 +24,9 @@ Proved here, over any commutative ring:
   using `tr(X σ_m⁻¹) = (z − h) tr X` (`towerTr_mul_twGenInv`).
 
 These are the three Markov moves; Markov's theorem (two braids have isotopic closures exactly
-when a finite sequence of these moves joins them) is cited, not formalised.
+when a finite sequence of these moves joins them) is proved for polygonal links in space in
+`QOU.MathlibExt.PL.GeomBraid.markovTheorem_linkTypes` (`prop:markov-theorem`).
 
--- Ref: [markov1936] Markov, "Über die freie Äquivalenz der geschlossenen Zöpfe", Mat. Sb. 1 (1936)
--- Ref: [birman1974] Birman, "Braids, Links, and Mapping Class Groups", Ann. of Math. Stud. 82 (1974), Thm 2.3
 -- Ref: [jones1987] Jones, "Hecke algebra representations of braid groups and link polynomials", Ann. of Math. 126 (1987)
 -- Ref: [leitner2026] prop:writhe-normalised-markov-invariance
 -/

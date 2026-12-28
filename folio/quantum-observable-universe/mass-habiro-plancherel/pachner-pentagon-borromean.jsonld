@@ -14,8 +14,8 @@
   "kind": "conjecture",
   "title": "Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-borromean-complement",
     "papers/quantum-observable-universe/blocks/prop-q-rogers-pentagon-archimedean",
-    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified",
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation",
     "papers/quantum-observable-universe/blocks/def-borromean-baryon",
     "papers/quantum-observable-universe/blocks/prop-atom-word-exists",
@@ -23,7 +23,6 @@
   ],
   "cites": [
     "references/pachner1991",
-    "references/adams1985hyperbolic",
     "references/faddeev_kashaev1994",
     "references/kashaev1997",
     "references/turaev-viro1992",
@@ -43,7 +42,7 @@
     "conditional-on-class",
     "quantum-dilogarithm"
   ],
-  "leanRef": "qou:BraidKnotOctonion.PachnerPentagonBorromean",
+  "leanRef": "qou:QOU.BraidsAndKnots.PachnerPentagonBorromean",
   "text": "pachner-pentagon-borromean.md",
   "provenance": "authored"
 }

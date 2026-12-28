@@ -243,7 +243,7 @@ variable (k F) in
 /-- **`d/dx` extends to `F`.** -/
 theorem exists_dx : ∃ D : Derivation k F F, IsDx D := by
   obtain ⟨D, hD⟩ := exists_derivation_extend (k := k) (F := F) (RatFunc.derivation k)
-  exact ⟨D, fun f => hD f⟩
+  exact ⟨D, fun f => (hD f).trans (by rw [RatFunc.derivation_apply])⟩
 
 variable {D : Derivation k F F} (hD : IsDx D)
 include hD

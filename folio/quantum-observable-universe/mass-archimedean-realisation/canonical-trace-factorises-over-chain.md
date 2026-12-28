@@ -1,14 +1,13 @@
-*The [chain form](#conj:canonical-closure-torus-chain), conjectured for the resolved word, has an algebraic
-consequence that is stronger than the topological one. Write the canonical
-Hecke word as $\prod_i p_i(\sigma_i)$, one polynomial per generator in Coxeter
-order -- the averaged letters sit inside the power of their own generator, so
-this needs no branch to be chosen. Then the normalised Markov trace on
-$H_{3A}$ is the product of two-strand traces,*
+*By the [chain decomposition](#prop:canonical-closure-nucleon-chain) the closure of the
+canonical word is the connected sum of the closures of its $A$ nucleon blocks, joined at the
+$A-1$ interface generators. So the normalised Markov trace on $H_{3A}$ factorises over the
+chain,*
 
 $$
-  \mathrm{tr}_M\Bigl(\prod_i p_i(\sigma_i)\Bigr)
+  \mathrm{tr}_M(W)
   \;=\;
-  \prod_i \bigl[\,w_+\,p_i(q) + w_-\,p_i(-q^{-1})\,\bigr],
+  \prod_k \mathrm{tr}_M(\mathrm{intra}_k)\,
+  \prod_i \bigl[\,w_+\,(q + d_i) + w_-\,(-q^{-1} + d_i)\,\bigr],
   \qquad
   w_+ = \frac{[3]_q}{[3]_q+1},\quad w_- = \frac{1}{[3]_q+1},
 $$
@@ -38,14 +37,10 @@ $$
 
 **Measured**
 
-At 200 bits, with $q$ from the fifty-digit aether value, the full
-$H_{3A}$ Markov trace of the canonical word against the product of two-strand
-factors: $^2$H ($n=6$) $2.3\times10^{-59}$, $^3$H and $^3$He ($n=9$)
-$3.1\times10^{-59}$, $^4$He ($n=12$) $4.0\times10^{-59}$; the Jones
-polynomial of the closure equals $\prod_i V(T(2,e_i))$ exactly on both
-classical branches for $A \le 4$. The three constants $-\log(z+d)$ reproduce
-the binding arc's bond constants -- measured there in $H_6$ -- to all sixty
-digits.
+At 200 bits, with $q$ from the fifty-digit aether value, the full $H_{3A}$ Markov trace
+of the canonical word agrees with $\prod_k \mathrm{tr}_M(\mathrm{intra}_k)\prod_i (z + d_i)$
+to $\sim 10^{-60}$ at $A = 2, 3, 4$. The three constants $-\log(z+d)$ reproduce the
+binding arc's bond constants (measured there in $H_6$) to all sixty digits.
 
 **Consequence for the binding gap**
 
@@ -79,80 +74,17 @@ that exists. No interface offset can close the gap.
 The quantity $L$ itself is a free-energy difference over the Markov state
 sum; that it is the binding energy is a separate and open claim.
 
-**The stated form assumes the grouped intra ordering; the conclusion does not**
+**The intra factors cancel**
 
-Writing the word as $\prod_i p_i(\sigma_i)$ — one polynomial per generator —
-requires each generator's letters to be **contiguous**. That is a property of
-how the word is assembled, not of the chain topology. The canonical atom
-word is assembled that way (all of the $\sigma_0$ chain,
-then all of the $\sigma_1$ chain), which is why the identity measures exact
-above. In contrast, the alternating Borromean builder lays each nucleon's six
-**confinement letters** down alternating, as the $(\sigma_0\sigma_1^{-1})^3$ its
-own source comment always named — the Borromean braid $\beta_{\mathrm{Bor}}$,
-identified against its closed form to $5\times10^{-60}$. Same letter
-multiset, different order, and it does **not** satisfy the per-generator form:
-that fails by $2.8\times$ at $A = 2$, rising to $13.3\times$ at $A = 4$.
-
-*A distinction worth keeping.* Grouped and
-alternating describe the arrangement of six letters **inside** the eleven-letter
-intra block, not the block itself. That block is not $\beta_{\mathrm{Bor}}$
-under either arrangement and cannot be: two of its eleven letters are averaged,
-$\sigma - (h/2)\cdot 1$, which is outside the image of
-$\rho : B_n \to H_n(q)$, so it is not a braid at all and has no single closure to
-name. One proton: $1.145759692457300870$ grouped, $0.629328402202921918$
-alternating, against $0.998562163836787266$ for the bare six-letter
-$\beta_{\mathrm{Bor}}$ — three distinct objects.
-
-**The factorisation survives this.** The key step is connected-sum
-multiplicativity, which is blind to letter order inside a summand, and it is
-measured to survive the reordering exactly:
-$\mathrm{tr}_M(\text{chain}) = \prod_k \mathrm{tr}_M(\text{intra}_k)\prod_i(z+d_i)$.
-So the interface factors, the three bond constants and $L$ itself are
-**identical under both orderings** — to $\sim 10^{-60}$ at $A = 2, 3, 4$ — and
-the "no many-body binding" conclusion holds for either word. What is
-ordering-specific is the stronger per-generator statement.
-
-The same caveat applies one level up, to the [chain
-form](#conj:canonical-closure-torus-chain): "every generator occurs in exactly
-one contiguous run", so that the closure is a linear connected sum of $(2,k)$
-torus links, is again a property of the assembly. With the confinement core
-alternating, a nucleon's letters no longer form two runs, so that reading of the
-block lapses. It is tempting to go further and say the block therefore satisfies
-this arc's own criterion for where many-body binding could live — "a closure
-that fails to be composite, non-split, prime, with the kind of irreducibly
-multi-component linking the Borromean rings have" — but that would be
-unsupported twice over: the block is a weighted sum of branch closures rather
-than one link, and containing $\beta_{\mathrm{Bor}}$ as a subword is not the
-same as being prime. What is actually measured is only that
-$L$ is unchanged to $\sim 10^{-60}$: the reordering happens **inside** each
-nucleon, the nucleons remain strung on a chain, and no many-body binding
-appears anywhere.
-
-What *moves* is every
-**absolute** trace: the intra factor falls by $3.8\times$ at $^2$H to
-$14.3\times$ at $^4$He when the confinement core is relaid alternating,
-carrying the difference-based
-$B = Q_\beta\bigl(\mathrm{tr}_M(W_{\text{free}}) - \mathrm{tr}_M(W_{\text{atom}})\bigr)$
-route with it by the same factor.
-
-The split is proved. Given the
-connected-sum input — $\mathrm{tr}_M(W_{\text{atom}}) = F \prod_i (z + d_i)$ and
-$\mathrm{tr}_M(W_{\text{free}}) = F$ — the ratio is
-$\prod_i (z+d_i)$ for **any** intra factor $F \neq 0$, so two orderings with
-factors $F_1, F_2$ give the same ratio with *no hypothesis relating them*
-, and hence the same $L$
-. The invariance is
-cancellation, not coincidence. The difference route instead satisfies
-$F_1(1-P) = (F_1/F_2)\,F_2(1-P)$ and genuinely differs
-whenever $F_1 \neq F_2$ and $P \neq 1$. And the two
-confinement words are different objects: at $q = 1$, where both are elementary,
-the per-generator product is $1/4$ and the Borromean closed form is $1$
-, so the $82\,\%$ gap at $q_0$ is not a deformation
-artefact. The connected-sum multiplicativity itself is the classical
-[multiplicativity of the normalised invariants](#prop:connected-sum-multiplicativity),
-taken as input. The effect of the reordering on the
-absolute traces, and which word is $\beta_{\mathrm{Bor}}$, are numerical
-measurements.
+$L$ does not depend on the letters inside a nucleon block. Given the connected-sum
+factorisation, $\mathrm{tr}_M(W_{\text{atom}}) = F \prod_i (z + d_i)$ and
+$\mathrm{tr}_M(W_{\text{free}}) = F$ with $F = \prod_k \mathrm{tr}_M(\mathrm{intra}_k)$, so
+the ratio is $\prod_i (z+d_i)$ for any $F \neq 0$: the invariance is cancellation. The
+difference route $B = Q_\beta\bigl(\mathrm{tr}_M(W_{\text{free}}) - \mathrm{tr}_M(W_{\text{atom}})\bigr)
+= Q_\beta\, F\,(1 - P)$, $P = \prod_i (z + d_i)$, keeps the factor $F$, and so depends on the
+intra block. A block is also not a braid: two of its eleven letters are averaged,
+$\sigma - (h/2)\cdot 1$, outside the image of $\rho : B_n \to H_n(q)$, so it is a weighted sum
+of branch closures rather than one link, and the chain decomposition holds branch by branch.
 
 **Proved, checked and cited parts**
 
@@ -162,8 +94,8 @@ the mirror factor $z - h = 1/(q(q^2+1))$ and
 $\mathrm{tr}_2(\sigma)\,\mathrm{tr}_2(\sigma^{-1}) = 1/[2]_q^2$, hence
 $L_{pp} + L_{nn} = 2\log(q + q^{-1})$; positivity of all three factors for
 $q \ge 1$; and that $-\log$ of a product of positive factors is the sum of the
-$-\log$s. The factorisation of the $H_{3A}$ trace is checked at $A \le 4$ and
-rests on the chain form (verified through $A = 12$) plus the
+$-\log$s. The chain decomposition is proved for every $A$ and both branches; the
+factorisation of the $H_{3A}$ trace rests on it and on the
 [connected-sum multiplicativity](#prop:connected-sum-multiplicativity) of the
-Markov trace, which is classical \cite{birman1974}. Nothing here says which prime closure would carry
+Markov trace, and is checked numerically at $A \le 4$. Nothing here says which prime closure would carry
 many-body binding, or that one exists in the framework.

@@ -1,5 +1,5 @@
 /-
-  The trajectory target for `conj:diophantine-birthday`, and how much of it is already
+  The trajectory target for the retired birthday-trajectory conjecture, and how much of it is already
   a theorem.
 
   Bean `qou-bday`.  Reads on from `DiophantineBirthdayScope.lean`, which fixed the target
@@ -48,7 +48,7 @@
   `liouville_trajectory_direction_settled`, discharged, not assumed.
 
   This matters for how the conjecture should be labelled.  A file carrying
-  `conj:diophantine-birthday` as wholly open overstates what is open: the
+  the retired birthday-trajectory conjecture as wholly open overstates what is open: the
   fast-approximation ⟹ transcendental direction is closed, in the corpus's own toolchain,
   and has a concrete witness (`liouvilleNumber 2`).
 
@@ -86,7 +86,7 @@
   So: §1 says the target is **not obstructed**, §2 says part of it is **already proved**,
   the approximation bridge is **built**, and the lift from rational approximants to surreal
   *birthday* is **not**.  Nothing here should be read as formalising
-  `conj:diophantine-birthday` — in particular nothing yet compares
+  the retired birthday-trajectory conjecture — in particular nothing yet compares
   `expansion_approximates`' rate against `LiouvilleWith`, which is the next step and needs
   the exponent bookkeeping, not new infrastructure.
 
@@ -156,7 +156,7 @@ Liouville's theorem turns that into transcendence. -/
 If a real is approximable to every order — the strongest possible trajectory condition —
 it is transcendental.  Discharged from Mathlib, not assumed.
 
-This is why labelling `conj:diophantine-birthday` as wholly open overstates it: one
+This is why labelling the retired birthday-trajectory conjecture as wholly open overstates it: one
 direction of the separation is a theorem in the corpus's own toolchain. -/
 theorem liouville_trajectory_direction_settled (x : ℝ)
     (h : ∀ p : ℝ, LiouvilleWith p x) : Transcendental ℤ x :=
@@ -194,7 +194,7 @@ nothing about reals that approximate slowly.  So citing Roth buys a better expon
 direction that is already closed, not progress on the one that is open.  (Roth is in any
 case not in Mathlib; Liouville is.)
 
-The genuinely open content of `conj:diophantine-birthday` is therefore neither this nor
+The genuinely open content of the retired birthday-trajectory conjecture is therefore neither this nor
 §2, but the **surreal** claim: that the sign-expansion trajectory computes the
 approximation exponent.  That is the bridge §3 of the header says is unbuilt. -/
 def SlowApproximationImpliesAlgebraic (p : ℝ) : Prop :=
@@ -393,7 +393,7 @@ any order `p > 2`.  Roth proved it in 1955 and it earned the Fields Medal.
 
 ⚠ **So it must not be recorded as a conjecture.**  Doing so would label a settled theorem
 as open — the same class of error this arc already found three times in
-`conj:diophantine-birthday` (an "honest open state" that encoded nothing, a separation
+the retired birthday-trajectory conjecture (an "honest open state" that encoded nothing, a separation
 that was impossible as stated, and a direction already proved in Mathlib).  It is stated
 here as an explicit **hypothesis**, and results that need it take it as an argument.
 

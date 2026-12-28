@@ -55,7 +55,7 @@ theorem gamma_eq (k m n : ℕ) :
     haarState q (ev q (jacobiPoly q k) * gammaC q (ev q (jacobiPoly q m)) (ev q (jacobiPoly q n))) =
       (lam q k - lam q m - lam q n) *
         haarState q (ev q (jacobiPoly q k) * (ev q (jacobiPoly q m) * ev q (jacobiPoly q n))) := by
-  have hp := QLegendreRecurrence.hp_of_pos_ne_one q hq0 hq1
+  have hp := hp_of_pos_ne_one q hq0 hq1
   exact haarState_gamma_jacobi q (qSqNum_ne_zero_of_not_root q hp) k m n
 
 /-- **Loss side.** If `λ_k ≤ λ_m + λ_n` then `h(P_k Γ(P_m, P_n)) ≤ 0`. -/
@@ -75,7 +75,7 @@ theorem gamma_nonneg_of_ge {k m n : ℕ} (h : lam q m + lam q n ≤ lam q k) :
 theorem lam_nonneg' (n : ℕ) : 0 ≤ lam q n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp [lam_zero]
-  · exact (lam_zero q).symm.le.trans (lam_strictMono q hq0 hq1 hn).le
+  · exact (lam_zero q).symm.le.trans (lam_strictMono q hq0 hn).le
 
 /-- **A positive entry is at the top of its triad.** -/
 theorem gamma_pos_top {k m n : ℕ}
@@ -87,7 +87,7 @@ theorem gamma_pos_top {k m n : ℕ}
     exact absurd h (not_lt.mpr (gamma_le_zero_of_le q hq0 hq1 (not_lt.mp hc)))
   have hm := lam_nonneg' q hq0 hq1 m
   have hn := lam_nonneg' q hq0 hq1 n
-  have hmono := lam_strictMono q hq0 hq1
+  have hmono := lam_strictMono q hq0
   exact ⟨hmono.lt_iff_lt.mp (by linarith), hmono.lt_iff_lt.mp (by linarith)⟩
 
 /-- **`Γ` is net dissipative on every triad.** -/

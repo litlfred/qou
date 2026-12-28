@@ -31,7 +31,7 @@
     "sheaf",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.LocalInfinitesimalField",
+  "leanRef": "qou:QOU.AppendixSurreals.LocalInfinitesimalField",
   "text": "local-infinitesimal-field.md",
   "provenance": "authored"
 }

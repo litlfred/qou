@@ -17,9 +17,6 @@
     "papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule",
     "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field"
   ],
-  "cites": [
-    "references/neumann2004"
-  ],
   "tags": [
     "five-two",
     "saddle-sum-rule",

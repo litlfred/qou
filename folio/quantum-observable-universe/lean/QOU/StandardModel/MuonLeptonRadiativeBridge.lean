@@ -193,14 +193,6 @@ private theorem neg_of_pos_mul_neg {R : Type*} [CommRing R] [LinearOrder R]
   · rw [hb, mul_zero] at hab; exact absurd hab (lt_irrefl 0)
   · exact absurd (lt_trans hab (mul_pos ha hb)) (lt_irrefl (a * b))
 
-/-- Constructive positivity of `b` from `0 < a` and `0 < a * b`. -/
-private theorem pos_of_pos_mul_pos {R : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R] {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_trichotomy b 0 with hb | hb | hb
-  · exact absurd (lt_trans (mul_neg_of_pos_of_neg ha hb) hab) (lt_irrefl (a * b))
-  · rw [hb, mul_zero] at hab; exact absurd hab (lt_irrefl 0)
-  · exact hb
-
 /-- **Exact cleared muon carrier jet identity (`[CommRing R]`):**
 Differentiating `(q - 1)² * M_μ = V * q²` in `Jet R` with constant `V` and coordinate jet `(q, 1)`
 eliminates `V` identically, yielding `(q - 1) * ((q - 1) * (q * dM_μ) + 2 * M_μ) = 0`. -/
@@ -322,11 +314,11 @@ theorem qi_pos_and_lt_one {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrde
     (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
     0 < qi ∧ qi < 1 := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq0 (by rw [hinv]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; exact zero_lt_one) hq0.le
   have hdiff : 0 < q * (1 - qi) := by
     have : q * (1 - qi) = q - 1 := by linear_combination -hinv
     rw [this]; exact sub_pos.mpr hq
-  have h1m : 0 < 1 - qi := pos_of_pos_mul_pos hq0 hdiff
+  have h1m : 0 < 1 - qi := pos_of_mul_pos_right hdiff hq0.le
   exact ⟨hqi_pos, sub_pos.mp h1m⟩
 
 /-- Strictly positive symmetric power pair `q^k + qi^k > 0` for `0 < q, 0 < qi`. -/
@@ -566,7 +558,7 @@ theorem route_I_amplification_exceeds_route_II {R : Type*} [CommRing R] [LinearO
       have : (-E_mu) * dalphaII = E_alpha * (-dmu) := by linear_combination -hII
       rw [this]
       exact mul_pos hEa (neg_pos.mpr hdmu_neg)
-    exact pos_of_pos_mul_pos hnegEmu hprod
+    exact pos_of_mul_pos_right hprod hnegEmu.le
   have hdI_neg : dalphaI < 0 := by
     have hprod : (-E_F) * dalphaI < 0 := by
       have : (-E_F) * dalphaI = E_alpha * dmu := by linear_combination -hI
@@ -578,7 +570,7 @@ theorem route_I_amplification_exceeds_route_II {R : Type*} [CommRing R] [LinearO
     have h2 : (-E_F) * (-dalphaI - dalphaII) = (E_F - E_mu) * dalphaII := by linear_combination h1
     rw [h2]
     exact mul_pos (sub_pos.mpr hEmu_lt_EF) hdII_pos
-  have hsub : 0 < -dalphaI - dalphaII := pos_of_pos_mul_pos hnegEF hcmp
+  have hsub : 0 < -dalphaI - dalphaII := pos_of_mul_pos_right hcmp hnegEF.le
   exact ⟨hdII_pos, sub_pos.mp hsub⟩
 
 /-- **Route III uniqueness (Zero `1/α` drift locks `δ_q = 0`, `δk = 0`, and `δ_rad = δ_μ`):**

@@ -18,7 +18,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:q-clt-jsj-mass-scaling",
   title: "q-CLT / JSJ volume scaling for heavy isotopes",
-  interprets: "conj:jsj-decomposition-linearity",
+  interprets: "prop:branch-mean-volume-linearity",
   tags: [
     "q-clt",
     "jsj",
@@ -26,7 +26,7 @@ export default remark({
     "heavy-isotopes",
     "binding",
   ],
-  uses: ["conj:jsj-decomposition-linearity"],
+  uses: ["prop:branch-mean-volume-linearity"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): 1. **`m_symbolic`**: the exact\n\n2. **`m_qCLT_approx`**: the JSJ-additive\n\nstep is an unproved Lean stub)\n\n See the computational witness `m-qclt-approx.witness.json`." },
   ],

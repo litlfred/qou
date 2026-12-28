@@ -53,6 +53,22 @@
         "reviewed_at": "2026-12-26T21:28:53.103211Z",
         "reviewed_sha": "78cc1096dd169d537df78312d5c9a60089683b86",
         "evidence": "Second reading, after the fix of the narrative proof (closed-braid-simplicial-volume-proof.md, sha256 1b739820067d). Both defects of my fail of the same day are gone. The base points: the text now says that when r changes, the simplices with both moving points cancel in pairs at each crossing by the translation by the inverse of b (K_mem_of_moving, vol_region); that when p changes, the simplices with both fixed points do not depend on the region and cancel at each crossing (K_of_const, vol_point); and that the simplices with a or b left out telescope along the braid and vanish since w is closed (d_Z, S_congr). Step 4: one simplex cancels with the next crossing and one with the previous (IsTwist.sum_K). Nothing else in the block or in its Lean changed since 3198ef199c8, where I built QOU.LinkCarrier.volume_values with all its imports: no sorry, axioms propext, Classical.choice, Quot.sound only. The statement matches the Lean, is not vacuous and claims no more than is proved."
+      },
+      {
+        "field_hash": {
+          "md": "e119dbd2afe5",
+          "ts": "ff662b6588f0",
+          "lean": "e4122b0fedb8",
+          "lean_statement": "34b97a7e69c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f0abaae9961b36a7477a26f71f077bd9079b520",
+        "notes": "Independent referee, branch claude/closed-braid-base-point-2026-12-26 @1373a528ee. (a) Narrative matches Lean: volume_values conjuncts = parts 1-4 (braidVol_markov, isRep_zero_nil, braidVol_two_strands, linkVol_join, borromean_linkVol); crossing chain K with front ![p, g^-1 r] reproduces the displayed 4-term chain; sigma_i/sigma_i^-1 colour actions match act; base-point paragraph matches vol_region (K_mem_of_moving, translation by mu b^-1), vol_point (K_of_const) and the telescoping S term of d_Z; Steps 1-5 match K_braid_mem, exists_rep_rotate, vol_join/exists_rep_split, CrossingChainsTwist (edgeJoin_triangle, edgeJoin_pow), BorromeanExact. (b) The change only renames the free base points to xi, eta, says exactly which two occurrences of x_1 they replace (p and r=g^-1.x_1), meaning unchanged and matching Z_base; it removes the old clash of p, r as both fixed names and free variables. (c) No blocking clash; advisories: u, v are words in Step 2 and points of S in Step 4; i is a braid index and the Gaussian unit in Z[i]; R_3 and dC_4 are imported from the cited theorem without being restated. (d) Each step explains why; advisory: Step 5 asserts the 24 simplices have signed volume 8G without saying why (e.g. how they assemble the two octahedra)."
       }
     ]
   }

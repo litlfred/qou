@@ -273,23 +273,14 @@ theorem one_sub_ne : 1 - qi * qi ≠ 0 := by
   rw [h1, one_mul] at this
   rw [zero_add, pow_one, this]
 
+omit hp in
 /-- `(1 − q⁻²) q^{2i+2} (λ_{i+1} − λ_i) = q^{4i+4} − 1`. -/
 theorem lam_gap (i : ℕ) :
     (1 - qi * qi) * PP ^ (i + 1) * (lam q (i + 1) - lam q i) = (PP ^ (i + 1)) ^ 2 - 1 := by
-  have h1 := QLegendreNorm.hp1 q hp
-  have hz : PP ^ i ≠ 0 := pow_ne_zero _ (QLegendreNorm.P_ne_zero q)
-  have hr := qi_sq_mul q
-  rw [QLegendreNorm.lam_succ_sub q hp i, pow_succ]
-  generalize PP ^ i = z at hz ⊢
-  generalize qi * qi = r at hr ⊢
-  generalize (q : K) * q = P at h1 hr ⊢
-  calc (1 - r) * (z * P) * ((P ^ 2 * z ^ 2 - 1) / ((P - 1) * z))
-      = r * P * (P ^ 2 * z ^ 2 - 1) * (((P - 1) * z) / ((P - 1) * z)) +
-          (1 - r * P) * (z * P) * ((P ^ 2 * z ^ 2 - 1) / ((P - 1) * z)) := by ring
-    _ = (z * P) ^ 2 - 1 := by
-        rw [div_self (mul_ne_zero h1 hz), hr, sub_self, zero_mul, zero_mul, add_zero, one_mul,
-          mul_one]
-        ring
+  have h1 := QLegendreNorm.pow_mul_lam_succ_sub q i
+  have h2 := jk_mul_sub_one PP (2 * i + 2)
+  rw [← h1] at h2
+  linear_combination h2 - PP ^ i * (lam q (i + 1) - lam q i) * qi_sq_mul q
 
 section Eigen
 
@@ -307,7 +298,7 @@ theorem fieldPlus_chainF (i : ℕ) :
     rw [commD_apply, ← chainF_succ, ih, map_smul, ← chainF_succ, tw_chainF q p hk, map_smul,
       tw_chainF q p hk, smul_smul] at hc
     apply smul_right_injective (OqSU2 K q) (one_sub_ne q hp)
-    have g := lam_gap q hp i
+    have g := lam_gap q i
     simp only [muC] at *
     linear_combination (norm := module) hc + g • chainF q p (i + 1)
 
@@ -326,11 +317,11 @@ theorem fieldMinus_chainE (i : ℕ) :
     have hc := comm_rel q (chainE q p (i + 1))
     rw [commD_apply, ih, map_smul, ← chainE_succ, ← chainE_succ, tw_chainE q p hk, map_smul,
       tw_chainE q p hk, smul_smul] at hc
-    have g := lam_gap q hp i
+    have g := lam_gap q i
     have h2 : PP ^ (i + 1) * (qi * qi) ^ (i + 1) = 1 := by
       rw [← mul_pow, mul_comm, hr, one_pow]
     apply smul_right_injective (OqSU2 K q)
-      (mul_ne_zero (one_sub_ne q hp) (QLegendreNorm.P_ne_zero q))
+      (mul_ne_zero (one_sub_ne q hp) (mul_ne_zero q.ne_zero q.ne_zero))
     simp only [nuC] at *
     linear_combination (norm := module) -hc - ((-((qi * qi) ^ (i + 1) * (qi * qi) ^ (i + 1))) * g
       + ((1 - qi * qi) * (qi * qi) ^ (i + 1) * (lamv - lam q (i + 1))) * hr

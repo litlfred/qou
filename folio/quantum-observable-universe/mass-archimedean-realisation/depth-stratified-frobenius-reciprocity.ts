@@ -34,7 +34,7 @@ export default conjecture({
   title:
     "Frobenius-reciprocity ideal restriction at low curvature-rank",
   lean: {
-    ref: "qou:TwistedFrobeniusHopf.DepthStratifiedFrobeniusReciprocity",
+    ref: "qou:QOU.BraidKnot.DepthStratifiedFrobeniusReciprocity",
     validation: "not_checked",
   },
   uses: [

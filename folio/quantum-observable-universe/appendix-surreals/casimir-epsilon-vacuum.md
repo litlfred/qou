@@ -4,9 +4,11 @@ Assume the [$\varepsilon$-relaxed vacuum axiom](#conj:vacuum-epsilon). All quant
 
 **What is proved across the gap.** The half-sum of the modes is finite and has the exact closed form
 $$
-  E(L) = \frac12 \sum_{k=1}^{L-1} \omega_k = \frac12\left(\cot\frac{\pi}{4L} - 1\right) = \frac{2L}{\pi} - \frac12 - \frac{\pi}{24L} + O(L^{-3})
+  E(L) = \frac12 \sum_{k=1}^{L-1} \omega_k = \frac12\left(\cot\frac{\pi}{4L} - 1\right) = \frac{2L}{\pi} - \frac12 - \frac{\pi}{24L} - \delta(L),
+  \qquad
+  \frac{\pi^3}{5760\,L^3} \;\le\; \delta(L) \;\le\; \frac{\pi^3}{5760\,L^3}\cdot\frac{16L^2}{16L^2-1}
 $$
-(the expansion is the Laurent series of the cotangent). The three terms are a bulk term proportional to $L$, a boundary term, and the Casimir term $-\pi/(24L)$ of one dimension across the plates, $\tfrac{\pi}{2L}\,\zeta(-1)$. No regulator enters, because the sum is finite.
+(the expansion is the Laurent series of the cotangent, and the bounds on the remainder $\delta(L)$ hold for every $L$). The three terms are a bulk term proportional to $L$, a boundary term, and the Casimir term $-\pi/(24L)$ of one dimension across the plates, $\tfrac{\pi}{2L}\,\zeta(-1)$. No regulator enters, because the sum is finite.
 
 **Directions along the plates.** Adding two continuous directions parallel to the plates gives the modes $\sqrt{|k_\parallel|^2 + \omega_k^2}$. In the continuum limit across the gap, $\omega_k \to k\pi/L$, the sum over $k$ becomes $\sum_n n^3$, which diverges. Its finite part depends on the regulator. With a smooth regulator the $L$-dependent finite part of the energy per unit area is $-\tfrac{\pi^{2}}{6}\,\zeta(-3)\,L^{-3} = -\tfrac{\pi^{2}}{720}\,L^{-3}$ \cite{casimir1948}, where $\pi^2/6$ comes from the integral over $k_\parallel$. The number-theoretic part is proved: $\zeta(-3) = 1/120$ and $\pi^{2}/720 = \zeta(2)\,\zeta(-3)$; that this $\pi^2/6$ equals $\zeta(2)$ is a numerical identity, not part of the derivation. A sharp cutoff gives a different finite part: $\sum_{n \le N} n^3 = N^2(N+1)^2/4$ has constant term $0$, so cutting the sum off at a surreal $\omega$ yields $0$, not $\zeta(-3)$.
 

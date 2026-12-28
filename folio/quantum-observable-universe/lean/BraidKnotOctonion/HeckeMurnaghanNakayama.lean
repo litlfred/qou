@@ -24,7 +24,7 @@ So a component with `c` boxes and height `h` has the weight `(q − q⁻¹) (−
 
 -- Ref: [halverson_ram_1998] T. Halverson, A. Ram, *Murnaghan–Nakayama rules for characters of
 -- Iwahori–Hecke algebras of the complex reflection groups G(r,p,n)*, Canad. J. Math. 50 (1998).
--- Ref: [ram1991-frobenius-formula] A. Ram, *A Frobenius formula for the characters of the Hecke
+-- Ref: [ram1991] A. Ram, *A Frobenius formula for the characters of the Hecke
 -- algebras*, Invent. Math. 106 (1991).
 -/
 

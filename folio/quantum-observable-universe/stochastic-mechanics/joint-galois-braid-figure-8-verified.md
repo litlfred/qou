@@ -8,6 +8,6 @@ $$
   *\bigl(\rho(w)\,x\bigr) \;=\; \rho(\bar w)\;*(x).
 $$
 
-So the coefficient bar does not commute with the braid action on the cell. It intertwines the action of $w$ with the action of $\bar w$. The same identity holds on the other two cells of $H_4(q)$ of dimension greater than one, $(3,1)$ and $(2,1,1)$, where $q^4 + q^2 + 1$ is also assumed to be a unit.
+So, if $q^2 \neq 1$, the coefficient bar does not commute with the braid action on the cell: on the first basis vector $e$, $*(\sigma_1 e) = q^{-1} e$, while $\sigma_1 {*(e)} = q e$. It intertwines the action of $w$ with the action of $\bar w$. The same identity holds on the other two cells of $H_4(q)$ of dimension greater than one, $(3,1)$ and $(2,1,1)$, where $q^4 + q^2 + 1$ is also assumed to be a unit.
 
-This sharpens the figure-8 row of [the joint Galois $\times$ braid action conjecture](#conj:joint-galois-braid-action). On this cell the two actions combine through the twist $w \mapsto \bar w$, not by plain commutation.
+This is the matrix form, on one cell, of [the general law for the bar involution and the braid action](#thm:joint-galois-braid-cells). On this cell the two actions combine through the twist $w \mapsto \bar w$, and for $q^2 \neq 1$ not by plain commutation.

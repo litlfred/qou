@@ -1,6 +1,6 @@
 The Kashaev–Murakami–Murakami volume conjecture
 ([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture))
-admits a clean structural reading inside the graded-Mikusiński
+admits a structural reading inside the graded-Mikusiński
 framework
 ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence)):
 *it is the depth-2 case.*
@@ -55,7 +55,7 @@ claims:
    of $\Phi_q$ followed by std-part — i.e. that the limiting
    procedure is intrinsically the Mikusiński transform applied
    stratum-by-stratum. Already partially in the paper via
-   [Uniqueness of the categorical Laplace transform](#conj:categorical-laplace-unique) (conjectured).
+   [Uniqueness of the categorical Laplace transform](#prop:categorical-laplace-unique).
 2. *Sharpness at depth 2.* Show that the image of $G^{(2)}$ in
    $\mathcal{P}_2 / \mathcal{P}_1$ contains the Bloch–Wigner
    regulator class of every hyperbolic knot complement. This is the

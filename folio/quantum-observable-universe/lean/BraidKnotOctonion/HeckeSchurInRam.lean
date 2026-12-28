@@ -15,7 +15,7 @@ variables is a linear combination of the products `∏_i q̃_{μ_i}` with `|μ| 
 * `pow_reduce`, `alt_mem`: `∑_r ε_r x_i^{N−r} = 0` reduces the columns of an alternant to the
   exponents `0, …, N − 1`, so each alternant is the Vandermonde alternant times such a polynomial.
 
--- Ref: [ram1991-frobenius-formula] §2; [macdonald1995] III.2
+-- Ref: [ram1991] §2; [macdonald1995] III.2
 -/
 
 set_option autoImplicit false

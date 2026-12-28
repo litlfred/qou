@@ -3,10 +3,13 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:cluster-n-body-term",
   defines: ["cluster-n-body-term"],
-  title: "The $n$-body term of the atomic braid, by cluster (Möbius) expansion",
-  uses: ["def:atomic-braid", "thm:jones-markov-trace"],
-  tags: ["cluster-expansion", "body-order", "mobius-inversion", "atomic-braid"],
+  title: "The $n$-body term of a nucleus, by cluster (Möbius) expansion",
+  uses: ["thm:jones-markov-trace"],
+  foreshadows: ["def:cell-term", "thm:cell-expansion-exhaustive", "thm:cell-expansion-connected"],
+  lean: { ref: "qou:QOU.Core.CellExpansion.cellTerm", validation: "not_checked" },
+  tags: ["cluster-expansion", "body-order", "mobius-inversion", "nuclear-core"],
   authorNotes: [
-    { kind: "status", date: "2026-12-15", body: "Adopted by owner card tap 17:28:14Z 2026-12-15, option \"Cluster (Mobius) definition\" (thread \"Define and report the T3 braid conjectures\", issue #14939)." },
+    { kind: "status", date: "2026-12-15", body: "Adopted by owner card tap 17:28:14Z 2026-12-15, option \"Cluster (Mobius) definition\" (thread \"Define and report the T3 braid conjectures\", issue #14939). The expansion is of the logarithm of the trace by owner card taps 21:40:53Z and 23:20:26Z 2026-12-26 (thread \"Derive the lightest nuclei energies\")." },
+    { kind: "status", date: "2026-12-26", body: "Open: which bonds a nucleus has, which strands and sides carry them, and the energy scale. The Lean reference is the cell term of any observable with values in an abelian group; the trace and its logarithm are not formalised as an instance." },
   ],
 });

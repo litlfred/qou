@@ -9,7 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "conj:joint-galois-braid-action",
+    "thm:joint-galois-braid-cells",
     "def:hq-bi-filtration",
   ],
   cites: ["hoefsmit1974"],

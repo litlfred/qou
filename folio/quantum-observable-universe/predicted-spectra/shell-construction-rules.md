@@ -2,7 +2,7 @@ The $Q$-value for any $\beta^-$ decay $\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1
 
 **Facts used by the algorithm**
 
-(P2), (P3) and (P5) are direct computations; (P1), (P4) and (P6) are stated here without proof, and the spectral decomposition behind the algorithm is not formalised in Lean ([spectral decomposition of the $Q$-value](#cor:spectral-decomposition-qvalue)).
+(P2), (P3) and (P5) are direct computations; (P1), (P4) and (P6) are stated here without proof. The algorithm rests on the [spectral decomposition of the $Q$-value](#cor:spectral-decomposition-qvalue).
 
 **(P1)** The Gröbner--Shirshov reduction of the nuclear braid has zero Yang–Baxter steps and zero far-commutativity steps. This is verified for $A \leq 6$; the inductive step for all $A$ is the chain argument of the [spectral decomposition proof](#cor:spectral-decomposition-qvalue). Therefore the per-generator transfer matrix chain is the exact Gröbner--Shirshov normal form.
 
@@ -12,7 +12,7 @@ The $Q$-value for any $\beta^-$ decay $\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1
 
 **(P4)** Shell closures occur when the word-length histogram is palindromic. This is the Poincaré polynomial of $S_{n_s}$.
 
-**(P5)** The finiteness bound $[n_s - 1]_q! > [2]_q^{n_s - 1}$ crosses at $n_s = 5$.
+**(P5)** The [$q$-factorial inequality](#prop:skein-finiteness-bound) $[n_s - 1]_q! > [2]_q^{n_s - 1}$ first holds at $n_s = 5$.
 
 **(P6)** $T_{2,9} \cdot T_{2,9}^{-1} = \mathbf{1}$ (verified). Conjugation by $T_{2,9}$ preserves chirality. All same-sign crossings commute with the crossing reversal involution.
 
@@ -115,8 +115,6 @@ The $T_{3,5}$ weak vertex contributes $\log_q$ of its Markov trace $\mathcal{W}(
 $$
   \Delta_{T_{3,5}} = \log_q \mathcal{W}(q) \approx +1.647 .
 $$
-
-An earlier value $-3.370$, from a trace of $0.7036$, came from an engine error and is withdrawn.
 
 **Step 6: Inner shell dressing**
 

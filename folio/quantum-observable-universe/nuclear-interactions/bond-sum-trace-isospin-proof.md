@@ -6,4 +6,4 @@ $$
 $$
 Multiply by $n(n-1)$, insert (a), and sum over $B$.
 
-*(c)* The first row has contents $0, \dots, a - 1$, the second $-1, \dots, b - 2$. So $2c(\lambda) = a(a-1) + b(b-3)$, and with $a = n/2 + T$, $b = n/2 - T$ this is $2T(T+1) + n(n-4)/2$. Divide (b) by $2n(n-1)f$. $\square$
+*(c)* The first row has contents $0, \dots, a - 1$, the second $-1, \dots, b - 2$. So $2c(\lambda) = a(a-1) + b(b-3)$, and with $a = n/2 + T$, $b = n/2 - T$ this is $2T(T+1) + n(n-4)/2$. If $2$, $n(n-1)$ and $f$ are units, divide (b) by $2n(n-1)f$ and insert this value of $c(\lambda)$. $\square$

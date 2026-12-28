@@ -42,7 +42,7 @@
     "modular-double",
     "fibre-level"
   ],
-  "leanRef": "qou:QOU.MassTheory.rotation_step",
+  "leanRef": "qou:QOU.MassEndomorphism.rotation_step",
   "text": "channel-rotation-askey-lit.md",
   "provenance": "authored"
 }

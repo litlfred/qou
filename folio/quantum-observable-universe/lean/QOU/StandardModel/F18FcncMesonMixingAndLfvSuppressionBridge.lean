@@ -13,8 +13,10 @@ import Mathlib.Tactic.Ring
 Pure Stage-`T2` constructive ring-first formalization (`0 sorry`, `0` custom axioms, `0 Matrix`,
 `0 [Field]`, `0 ℝ`/`ℂ`/`ℚ`, `0 Classical`, `0 by_contra`, `0 grind`, `0` global instances,
 `fake_retirements = 0`) uniting QOU's Pati–Salam `M_{4C}^{(7)}` vector leptoquark `X_mu`,
-heavy `(2,1)`-hook doublet `H_2` (`M_{H_2}^{(2)} ≈ 1.691 TeV`, a selected rung; a non-carrier
-Hecke `(2,1)`-hook state of `H_3(q)` in the ultraviolet threshold sector), seesaw `N_R` (`M_R^{(14)}`),
+heavy `(2,1)`-hook doublet `H_2` (`M_{H_2}^{(2)} ≈ 1.691 TeV`, the display row `k_H = 2` of the scan
+`1 ≤ k_H ≤ k_R`, not a selection: `k_H` is a free named integer that no structural route fixes,
+`rem:second-doublet-rung-not-fixed`; a non-carrier Hecke `(2,1)`-hook state of `H_3(q)` in the
+ultraviolet threshold sector), seesaw `N_R` (`M_R^{(14)}`),
 and `B_K^{QOU}` / MFV flavor structure:
 
 1. **Theorem 1 (`f18_gim_tree_level_z_fcnc_exact_cancellation`)** (pure `[CommRing R]`):

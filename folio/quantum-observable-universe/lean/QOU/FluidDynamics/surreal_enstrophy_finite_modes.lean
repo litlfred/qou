@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -6,7 +7,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
 # QOU.FluidDynamics.surreal_enstrophy_finite_modes — the surreal enstrophy at
@@ -61,6 +61,8 @@ archimedean construct is used. `ℝ` remains an instance (degenerate case).
 -/
 
 namespace QOU.FluidDynamics
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qIntPoly_at_one qIntPoly_le le_qIntPoly one_sub_mul_qIntPoly)
 
 set_option linter.unusedSectionVars false
 
@@ -186,23 +188,6 @@ theorem infinitesimal_sum {ι : Type*} (s : Finset ι) (f : ι → K)
 
 /-! ### S2 — q-integer perturbation at `q = 1 − ε` -/
 
-/-- The **q-integer** `[k]_q = Σ_{j<k} q^j` (so `[k]_1 = k`): the spectral
-    eigenvalue datum of the q-NS tower whose `q → 1` degeneration to `k` is
-    Obstruction 1 of `conj:regularity-breakdown`. -/
-def qIntGeo (q : K) (k : ℕ) : K := ∑ j ∈ range k, q ^ j
-
-/-- **Bridge to the canonical geometric q-integer.**  This site is the
-geometric form `∑_{j<k} q^j`, not the balanced one — so it ties to `qIntGeo`,
-and tying it to `qIntBal` would be exactly the mis-consolidation
-`QIntegerCanonical` warns about.  Unconditional: `qIntGeo` asks only for a
-`CommRing`, which `K` has as a `Field`, and neither side divides. -/
-theorem qInt_eq_canonical_geo (q : K) (k : ℕ) :
-    qIntGeo q k = QOU.QInteger.qIntGeo q k := rfl
-
-/-- `[k]_1 = k`. -/
-theorem qInt_one (k : ℕ) : qIntGeo (1 : K) k = (k : K) := by
-  simp [qIntGeo]
-
 /-- Powers of `1 − ε` deviate from `1` by an infinitesimal (fixed exponent):
     `(1−ε)^j − 1` is infinitesimal. Induction via
     `a^(j+1) − 1 = (a^j − 1)·a − ε` with `a = 1 − ε`. -/
@@ -225,9 +210,9 @@ theorem pow_one_sub_infinitesimal {ε : K} (hε : Infinitesimal ε) (j : ℕ) :
     infinitesimally close to their classical values. -/
 -- Ref: [leitner2026] fluid-dynamics/regularity-breakdown (Obstruction 1)
 theorem qInt_one_sub_infinitesimal {ε : K} (hε : Infinitesimal ε) (k : ℕ) :
-    Infinitesimal (qIntGeo (1 - ε) k - (k : K)) := by
-  have key : qIntGeo (1 - ε) k - (k : K) = ∑ j ∈ range k, ((1 - ε) ^ j - 1) := by
-    rw [qIntGeo, Finset.sum_sub_distrib]
+    Infinitesimal (qIntPoly (1 - ε) k - (k : K)) := by
+  have key : qIntPoly (1 - ε) k - (k : K) = ∑ j ∈ range k, ((1 - ε) ^ j - 1) := by
+    rw [qIntPoly, Finset.sum_sub_distrib]
     simp [Finset.card_range]
   rw [key]
   exact infinitesimal_sum _ _ fun j _ => pow_one_sub_infinitesimal hε j
@@ -239,7 +224,7 @@ theorem qInt_one_sub_infinitesimal {ε : K} (hε : Infinitesimal ε) (k : ℕ) :
     parameter of `conj:regularity-breakdown` / `p2-critical-exponent`,
     truncated at `N` modes). -/
 def enstrophyN (q : K) (a : ℕ → K) (N : ℕ) : K :=
-  ∑ k ∈ range N, (qIntGeo q k) ^ 2 * a k
+  ∑ k ∈ range N, (qIntPoly q k) ^ 2 * a k
 
 /-- **S3 (capstone).** At every finite truncation `N`, the surreal enstrophy at
     `q = 1 − ε` deviates from the classical enstrophy `Ω_N(1) = Σ k² a_k` by an
@@ -260,22 +245,22 @@ theorem enstrophy_perturbation_infinitesimal {ε : K} (hε : Infinitesimal ε)
     Infinitesimal (enstrophyN (1 - ε) a N - enstrophyN 1 a N) := by
   have key : enstrophyN (1 - ε) a N - enstrophyN 1 a N
       = ∑ k ∈ range N,
-          ((qIntGeo (1 - ε) k - qIntGeo 1 k) * (qIntGeo (1 - ε) k + qIntGeo 1 k)) * a k := by
+          ((qIntPoly (1 - ε) k - qIntPoly 1 k) * (qIntPoly (1 - ε) k + qIntPoly 1 k)) * a k := by
     rw [enstrophyN, enstrophyN, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun k _ => by ring
   rw [key]
   refine infinitesimal_sum _ _ fun k _ => ?_
   -- per-mode: (infinitesimal · finite) · finite
-  have hdiff : Infinitesimal (qIntGeo (1 - ε) k - qIntGeo 1 k) := by
-    rw [qInt_one]
+  have hdiff : Infinitesimal (qIntPoly (1 - ε) k - qIntPoly 1 k) := by
+    rw [qIntPoly_at_one]
     exact qInt_one_sub_infinitesimal hε k
-  have hsum_fin : IsFinite (qIntGeo (1 - ε) k + qIntGeo 1 k) := by
-    have h1 : IsFinite (qIntGeo (1 - ε) k) := by
-      have : qIntGeo (1 - ε) k = (qIntGeo (1 - ε) k - (k : K)) + (k : K) := by ring
+  have hsum_fin : IsFinite (qIntPoly (1 - ε) k + qIntPoly 1 k) := by
+    have h1 : IsFinite (qIntPoly (1 - ε) k) := by
+      have : qIntPoly (1 - ε) k = (qIntPoly (1 - ε) k - (k : K)) + (k : K) := by ring
       rw [this]
       exact (qInt_one_sub_infinitesimal hε k).isFinite.add (isFinite_natCast k)
-    have h2 : IsFinite (qIntGeo (1 : K) k) := by
-      rw [qInt_one]; exact isFinite_natCast k
+    have h2 : IsFinite (qIntPoly (1 : K) k) := by
+      rw [qIntPoly_at_one]; exact isFinite_natCast k
     exact h1.add h2
   exact (hdiff.mul_finite hsum_fin).mul_finite (ha k)
 
@@ -399,15 +384,8 @@ theorem golden_window_mem {ε s : K} (hε : Infinitesimal ε) (hε0 : 0 < ε)
 
 /-- **Exact geometric identity:** `ε · [k]_{1−ε} = 1 − (1−ε)^k`. -/
 theorem eps_mul_qInt (ε : K) (k : ℕ) :
-    ε * qIntGeo (1 - ε) k = 1 - (1 - ε) ^ k := by
-  induction k with
-  | zero => simp [qIntGeo]
-  | succ k ih =>
-      have hstep : qIntGeo (1 - ε) (k + 1) = qIntGeo (1 - ε) k + (1 - ε) ^ k := by
-        rw [qIntGeo, qIntGeo, Finset.sum_range_succ]
-      have hpow : (1 - ε) ^ (k + 1) = (1 - ε) ^ k * (1 - ε) := pow_succ _ _
-      rw [hstep, mul_add, ih, hpow]
-      ring
+    ε * qIntPoly (1 - ε) k = 1 - (1 - ε) ^ k := by
+  simpa using one_sub_mul_qIntPoly (1 - ε) k
 
 /-- **Uniform UV damping.** On the `q = 1 − ε < 1` side the q-integers are
     bounded *uniformly in the mode index*: `[k]_{1−ε} ≤ ε⁻¹` for every `k`
@@ -418,11 +396,11 @@ theorem eps_mul_qInt (ε : K) (k : ℕ) :
     (`conj:regularity-breakdown` Obstruction 1). -/
 -- Ref: [leitner2026] fluid-dynamics/regularity-breakdown (Obstruction 1)
 theorem qInt_le_inv {ε : K} (h0 : 0 < ε) (h1 : ε ≤ 1) (k : ℕ) :
-    qIntGeo (1 - ε) k ≤ ε⁻¹ := by
+    qIntPoly (1 - ε) k ≤ ε⁻¹ := by
   have hpow : (0 : K) ≤ (1 - ε) ^ k := pow_nonneg (by linarith) k
-  have hle : ε * qIntGeo (1 - ε) k ≤ 1 := by
+  have hle : ε * qIntPoly (1 - ε) k ≤ 1 := by
     rw [eps_mul_qInt]; linarith
-  have h2 : ε * qIntGeo (1 - ε) k ≤ ε * ε⁻¹ := by
+  have h2 : ε * qIntPoly (1 - ε) k ≤ ε * ε⁻¹ := by
     rw [mul_inv_cancel₀ (ne_of_gt h0)]
     exact hle
   exact le_of_mul_le_mul_left h2 h0
@@ -503,12 +481,8 @@ remains open. -/
     sub-classical q-integer is at most its classical value (every power
     `(1−ε)^j ≤ 1`). The exact opposite of the super-classical side. -/
 theorem qInt_le_self {ε : K} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (k : ℕ) :
-    qIntGeo (1 - ε) k ≤ (k : K) := by
-  have hb : ∀ j ∈ Finset.range k, (1 - ε) ^ j ≤ 1 :=
-    fun j _ => pow_le_one₀ (by linarith) (by linarith)
-  calc qIntGeo (1 - ε) k ≤ ∑ _j ∈ Finset.range k, (1 : K) :=
-        Finset.sum_le_sum hb
-    _ = (k : K) := by simp
+    qIntPoly (1 - ε) k ≤ (k : K) :=
+  qIntPoly_le (by linarith) (by linarith) k
 
 /-- **Enstrophy domination:** with non-negative amplitudes, the sub-classical
     enstrophy is dominated by the classical enstrophy at every truncation. -/
@@ -516,11 +490,11 @@ theorem enstrophyN_le_classical {ε : K} (h0 : 0 ≤ ε) (h1 : ε ≤ 1)
     (a : ℕ → K) (ha0 : ∀ k, 0 ≤ a k) (M : ℕ) :
     enstrophyN (1 - ε) a M ≤ enstrophyN 1 a M := by
   refine Finset.sum_le_sum fun k _ => ?_
-  have hq0 : (0 : K) ≤ qIntGeo (1 - ε) k :=
+  have hq0 : (0 : K) ≤ qIntPoly (1 - ε) k :=
     Finset.sum_nonneg fun j _ => pow_nonneg (by linarith) j
-  have hle : qIntGeo (1 - ε) k ≤ qIntGeo 1 k := by
-    rw [qInt_one]; exact qInt_le_self h0 h1 k
-  have hsq : qIntGeo (1 - ε) k ^ 2 ≤ qIntGeo 1 k ^ 2 := by nlinarith
+  have hle : qIntPoly (1 - ε) k ≤ qIntPoly 1 k := by
+    rw [qIntPoly_at_one]; exact qInt_le_self h0 h1 k
+  have hsq : qIntPoly (1 - ε) k ^ 2 ≤ qIntPoly 1 k ^ 2 := by nlinarith
   exact mul_le_mul_of_nonneg_right hsq (ha0 k)
 
 /-- **Sub-classical closure of the converse — NO spectral hypothesis.** On the
@@ -572,11 +546,8 @@ grade 0" — exactly the `α` question of `p2-critical-exponent`. -/
     `k ≤ [k]_{1+ε}` — each super-classical q-integer is at least its classical
     value (every power `(1+ε)^j ≥ 1`). -/
 theorem qInt_ge_self {ε : K} (h0 : 0 ≤ ε) (k : ℕ) :
-    (k : K) ≤ qIntGeo (1 + ε) k := by
-  have hb : ∀ j ∈ Finset.range k, (1 : K) ≤ (1 + ε) ^ j :=
-    fun j _ => one_le_pow₀ (by linarith)
-  calc (k : K) = ∑ _j ∈ Finset.range k, (1 : K) := by simp
-    _ ≤ qIntGeo (1 + ε) k := Finset.sum_le_sum hb
+    (k : K) ≤ qIntPoly (1 + ε) k :=
+  le_qIntPoly (by linarith) k
 
 /-- **Enstrophy domination, reversed:** with non-negative amplitudes the
     super-classical enstrophy dominates the classical one at every truncation. -/
@@ -585,9 +556,9 @@ theorem enstrophyN_ge_classical {ε : K} (h0 : 0 ≤ ε)
     enstrophyN 1 a M ≤ enstrophyN (1 + ε) a M := by
   refine Finset.sum_le_sum fun k _ => ?_
   have hk0 : (0 : K) ≤ (k : K) := Nat.cast_nonneg k
-  have hge : (k : K) ≤ qIntGeo (1 + ε) k := qInt_ge_self h0 k
-  have hsq : qIntGeo 1 k ^ 2 ≤ qIntGeo (1 + ε) k ^ 2 := by
-    rw [qInt_one]; nlinarith
+  have hge : (k : K) ≤ qIntPoly (1 + ε) k := qInt_ge_self h0 k
+  have hsq : qIntPoly 1 k ^ 2 ≤ qIntPoly (1 + ε) k ^ 2 := by
+    rw [qIntPoly_at_one]; nlinarith
   exact mul_le_mul_of_nonneg_right hsq (ha0 k)
 
 /-- **Forward direction on the super-classical side.** If the total surreal
@@ -697,10 +668,10 @@ content shrinks to non-Gevrey (sustained/forced) spectra, plus Gevrey
 
 /-- `[k]_q ≤ k·q^k` for `1 ≤ q` (each of the `k` powers is at most `q^k`). -/
 theorem qInt_le_mul_pow {q : K} (hq : 1 ≤ q) (k : ℕ) :
-    qIntGeo q k ≤ (k : K) * q ^ k := by
+    qIntPoly q k ≤ (k : K) * q ^ k := by
   have hb : ∀ j ∈ Finset.range k, q ^ j ≤ q ^ k := fun j hj =>
     pow_le_pow_right₀ hq (le_of_lt (Finset.mem_range.mp hj))
-  calc qIntGeo q k ≤ ∑ _j ∈ Finset.range k, q ^ k := Finset.sum_le_sum hb
+  calc qIntPoly q k ≤ ∑ _j ∈ Finset.range k, q ^ k := Finset.sum_le_sum hb
     _ = (k : K) * q ^ k := by simp [mul_comm]
 
 /-- **Closed form for the half-geometric quadratic sum:**
@@ -748,15 +719,15 @@ theorem gevrey_grade_zero {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
   have hbound : ∀ M, enstrophyN q a M ≤ 6 * (C : K) := by
     intro M
     have hterm : ∀ k ∈ Finset.range M,
-        (qIntGeo q k) ^ 2 * a k ≤ (C : K) * ((k : K) ^ 2 * (1 / 2) ^ k) := by
+        (qIntPoly q k) ^ 2 * a k ≤ (C : K) * ((k : K) ^ 2 * (1 / 2) ^ k) := by
       intro k _
-      have hqk0 : (0 : K) ≤ qIntGeo q k :=
+      have hqk0 : (0 : K) ≤ qIntPoly q k :=
         Finset.sum_nonneg fun j _ => pow_nonneg hq0 j
-      have hqk : qIntGeo q k ≤ (k : K) * q ^ k := qInt_le_mul_pow hq k
+      have hqk : qIntPoly q k ≤ (k : K) * q ^ k := qInt_le_mul_pow hq k
       have hk0 : (0 : K) ≤ (k : K) := Nat.cast_nonneg k
       have hqpow0 : (0 : K) ≤ q ^ k := pow_nonneg hq0 k
       -- (qInt)² ≤ k² q^{2k}
-      have hsq : (qIntGeo q k) ^ 2 ≤ (k : K) ^ 2 * (q ^ k) ^ 2 := by nlinarith
+      have hsq : (qIntPoly q k) ^ 2 ≤ (k : K) ^ 2 * (q ^ k) ^ 2 := by nlinarith
       have ha0 := (ha k).1
       have haC := (ha k).2
       -- (q²r)^k ≤ (1/2)^k
@@ -764,7 +735,7 @@ theorem gevrey_grade_zero {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
       have hgeo : (q ^ 2 * r) ^ k ≤ (1 / 2 : K) ^ k :=
         pow_le_pow_left₀ hq2r0 hdamp k
       have hrk0 : (0 : K) ≤ r ^ k := pow_nonneg hr k
-      calc (qIntGeo q k) ^ 2 * a k
+      calc (qIntPoly q k) ^ 2 * a k
           ≤ ((k : K) ^ 2 * (q ^ k) ^ 2) * a k := by
             exact mul_le_mul_of_nonneg_right hsq ha0
         _ ≤ ((k : K) ^ 2 * (q ^ k) ^ 2) * ((C : K) * r ^ k) := by
@@ -910,8 +881,8 @@ finite `G` is the open GP3 content — not decided here. -/
     every `Λ` is cleared at a finite mode index. -/
 -- Ref: [leitner2026] fluid-dynamics/q-ns-wellposedness (UV damping), p2-critical-exponent
 theorem damping_threshold {q ν Λ δ : K} (hδ : 0 ≤ δ) (k : ℕ)
-    (hthresh : Λ ≤ ν * (qIntGeo q k) ^ 2) :
-    1 + δ * Λ - δ * (ν * (qIntGeo q k) ^ 2) ≤ 1 := by
+    (hthresh : Λ ≤ ν * (qIntPoly q k) ^ 2) :
+    1 + δ * Λ - δ * (ν * (qIntPoly q k) ^ 2) ≤ 1 := by
   have := mul_le_mul_of_nonneg_left hthresh hδ
   linarith
 

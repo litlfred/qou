@@ -194,12 +194,13 @@ open Shelling
 
 variable {V T : Type} [Fintype V] [DecidableEq V] [DecidableEq T] {tri : T → Fin 3 → V} {pos : V → Fin 3 → ℝ}
 
-/-- **The boundary of an embedded disc is a trivial knot.** -/
-theorem exists_of_shell (hinj : ∀ i, Function.Injective (tri i))
+/-- **Adding an ear or filling a corner is one Δ-move of the boundary.** -/
+theorem exists_of_step (hinj : ∀ i, Function.Injective (tri i))
     (hcoh : Function.Injective fun x : T × Fin 3 => (tri x.1 x.2, tri x.1 (x.2 + 1)))
     (hmeet : ∀ i j, MeetsProperly pos (Finset.univ.image (tri i)) (Finset.univ.image (tri j)))
-    (hpos : Function.Injective pos) {X : Finset T} (hX : Shell tri X) :
-    ∃ M : PolygonalLink ℝ (Fin 3 → ℝ), M.dedges = Prod.map pos pos '' (bd tri X : Set (V × V)) ∧ DeltaEquiv unknot M := by
+    (hpos : Function.Injective pos) {X : Finset T} {t : T} (hX : Step tri X t) {M : PolygonalLink ℝ (Fin 3 → ℝ)}
+    (h1 : M.dedges = Prod.map pos pos '' (bd tri X : Set (V × V))) :
+    ∃ M' : PolygonalLink ℝ (Fin 3 → ℝ), M'.dedges = Prod.map pos pos '' (bd tri (insert t X) : Set (V × V)) ∧ DeltaEquiv M M' := by
   have hP : Function.Injective (Prod.map pos pos) := hpos.prodMap hpos
   have hA : ∀ {t : T} {a b c : V}, Is tri t a b c → Finset.univ.image (tri t) = {a, b, c} := by
     rintro t a b c ⟨k, rfl, rfl, rfl⟩
@@ -223,28 +224,8 @@ theorem exists_of_shell (hinj : ∀ i, Function.Injective (tri i))
     rw [hA ht, hA hd] at hm
     obtain rfl := hm w w' h1 h3 (h2.trans h4.symm)
     exact ⟨w, h1.1, h1.2.1, h2, h5, fun v g1 g2 g3 => h1.2.2 v (by simp [g1, g2, g3])⟩
-  induction hX with
-  | one t =>
-    have ht : Is tri t (tri t 0) (tri t 1) (tri t 2) := ⟨0, rfl, rfl, rfl⟩
-    have e1 := ht.ne hinj
-    have e2 := ht.rot.ne hinj
-    have e3 := ht.rot.rot.ne hinj
-    have hd : dirs tri {t} = {(tri t 0, tri t 1), (tri t 1, tri t 2), (tri t 2, tri t 0)} := by
-      have := dirs_insert (X := ∅) ht
-      simpa [dirs] using this
-    have hb : bd tri {t} = dirs tri {t} := by
-      refine Finset.filter_true_of_mem ?_
-      rw [hd]
-      simp only [Finset.mem_insert, Finset.mem_singleton]
-      rintro e (rfl | rfl | rfl) <;> simp [e1, e2, e3, e1.symm, e2.symm, e3.symm]
-    have hm := hmeet t t
-    rw [hA ht] at hm
-    obtain ⟨M, h1, h2⟩ := exists_triangle (frame_of_meets hm (by simp) (by simp) (by simp) e1 e2 e3)
-    refine ⟨M, ?_, h2⟩
-    rw [h1, hb, hd]
-    simp only [Finset.coe_insert, Finset.coe_singleton, image_insert_eq, image_singleton, Prod.map]
-  | ear X t a b c hX ht htX hba hc hbd ih =>
-    obtain ⟨M, h1, h2⟩ := ih
+  cases hX with
+  | ear a b c ht htX hba hc hbd =>
     have hab := ht.ne hinj
     have hbc := ht.rot.ne hinj
     have hca := ht.rot.rot.ne hinj
@@ -267,13 +248,12 @@ theorem exists_of_shell (hinj : ∀ i, Function.Injective (tri i))
         · rw [e]; exact fst_mem_verts hd
         · rw [e]; exact snd_mem_verts hd
       · exact w3 v g2 g1 hvc)
-    refine ⟨L', ?_, h2.trans _ _ _ h3.deltaEquiv⟩
+    refine ⟨L', ?_, h3.deltaEquiv⟩
     rw [h3.eq, h1, hbd]
     rw [Finset.coe_insert, Finset.coe_insert, Finset.coe_erase, image_insert_eq, image_insert_eq, image_diff hP, image_singleton]
     simp only [Prod.map]
     rw [union_comm, insert_union, singleton_union]
-  | fill X t a b c hX ht htX hba hcb hbd ih =>
-    obtain ⟨M, h1, h2⟩ := ih
+  | fill a b c ht htX hba hcb hbd =>
     have hab := ht.ne hinj
     have hbc := ht.rot.ne hinj
     have hca := ht.rot.rot.ne hinj
@@ -337,8 +317,66 @@ theorem exists_of_shell (hinj : ∀ i, Function.Injective (tri i))
             · exact ht.rot.rot.not_mem hcoh htX (hc ▸ hd)
             · exact hca hc
           · exact w3 v hv e' e)
-    refine ⟨L, ?_, h2.trans _ _ _ (h3.deltaEquiv.symm _ _)⟩
+    refine ⟨L, ?_, h3.deltaEquiv.symm _ _⟩
     rw [h4, hbd, Finset.coe_insert, image_insert_eq]; rfl
+
+/-- **The boundary of an embedded disc is a trivial knot.** -/
+theorem exists_of_shell (hinj : ∀ i, Function.Injective (tri i))
+    (hcoh : Function.Injective fun x : T × Fin 3 => (tri x.1 x.2, tri x.1 (x.2 + 1)))
+    (hmeet : ∀ i j, MeetsProperly pos (Finset.univ.image (tri i)) (Finset.univ.image (tri j)))
+    (hpos : Function.Injective pos) {X : Finset T} (hX : Shell tri X) :
+    ∃ M : PolygonalLink ℝ (Fin 3 → ℝ), M.dedges = Prod.map pos pos '' (bd tri X : Set (V × V)) ∧ DeltaEquiv unknot M := by
+  have hA : ∀ {t : T} {a b c : V}, Is tri t a b c → Finset.univ.image (tri t) = {a, b, c} := by
+    rintro t a b c ⟨k, rfl, rfl, rfl⟩
+    ext x
+    simp only [Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · rintro ⟨l, rfl⟩
+      have : l = k ∨ l = k + 1 ∨ l = k + 2 := by revert k l; decide
+      rcases this with rfl | rfl | rfl <;> simp
+    · rintro (h | h | h) <;> exact ⟨_, h.symm⟩
+  induction hX with
+  | one t =>
+    have ht : Is tri t (tri t 0) (tri t 1) (tri t 2) := ⟨0, rfl, rfl, rfl⟩
+    have e1 := ht.ne hinj
+    have e2 := ht.rot.ne hinj
+    have e3 := ht.rot.rot.ne hinj
+    have hd : dirs tri {t} = {(tri t 0, tri t 1), (tri t 1, tri t 2), (tri t 2, tri t 0)} := by
+      have := dirs_insert (X := ∅) ht
+      simpa [dirs] using this
+    have hb : bd tri {t} = dirs tri {t} := by
+      refine Finset.filter_true_of_mem ?_
+      rw [hd]
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      rintro e (rfl | rfl | rfl) <;> simp [e1, e2, e3, e1.symm, e2.symm, e3.symm]
+    have hm := hmeet t t
+    rw [hA ht] at hm
+    obtain ⟨M, h1, h2⟩ := exists_triangle (frame_of_meets hm (by simp) (by simp) (by simp) e1 e2 e3)
+    refine ⟨M, ?_, h2⟩
+    rw [h1, hb, hd]
+    simp only [Finset.coe_insert, Finset.coe_singleton, image_insert_eq, image_singleton, Prod.map]
+  | ear X t a b c hX ht htX hba hc hbd ih =>
+    obtain ⟨M, h1, h2⟩ := ih
+    obtain ⟨M', h3, h4⟩ := exists_of_step hinj hcoh hmeet hpos (.ear a b c ht htX hba hc hbd) h1
+    exact ⟨M', h3, h2.trans _ _ _ h4⟩
+  | fill X t a b c hX ht htX hba hcb hbd ih =>
+    obtain ⟨M, h1, h2⟩ := ih
+    obtain ⟨M', h3, h4⟩ := exists_of_step hinj hcoh hmeet hpos (.fill a b c ht htX hba hcb hbd) h1
+    exact ⟨M', h3, h2.trans _ _ _ h4⟩
+
+/-- **The boundary slides over the triangles** of a set built from `X₀`. -/
+theorem exists_of_relShell (hinj : ∀ i, Function.Injective (tri i))
+    (hcoh : Function.Injective fun x : T × Fin 3 => (tri x.1 x.2, tri x.1 (x.2 + 1)))
+    (hmeet : ∀ i j, MeetsProperly pos (Finset.univ.image (tri i)) (Finset.univ.image (tri j)))
+    (hpos : Function.Injective pos) {X₀ X : Finset T} (hX : RelShell tri X₀ X) {M : PolygonalLink ℝ (Fin 3 → ℝ)}
+    (h1 : M.dedges = Prod.map pos pos '' (bd tri X₀ : Set (V × V))) :
+    ∃ M' : PolygonalLink ℝ (Fin 3 → ℝ), M'.dedges = Prod.map pos pos '' (bd tri X : Set (V × V)) ∧ DeltaEquiv M M' := by
+  induction hX with
+  | base => exact ⟨M, h1, Relation.EqvGen.refl _⟩
+  | step X t _ ht ih =>
+    obtain ⟨M₁, h2, h3⟩ := ih
+    obtain ⟨M₂, h4, h5⟩ := exists_of_step hinj hcoh hmeet hpos ht h2
+    exact ⟨M₂, h4, h3.trans _ _ _ h5⟩
 
 end shell
 

@@ -12,7 +12,7 @@ Strict operating invariants:
   - strictly proton-pinned `q_0 = q_at(95)` (`q0Anchor = "proton"`; muon pin on hold
     per 2026-11-28 owner ruling),
   - ZERO fitted parameters (`NO FITTING EXCEPT CAL-1/2/3`: `m_e`, `q_0` from `m_p/m_e`,
-    and `m_{pi+-} = 139.57039 MeV` fixing `r_0^{FCC}`; `alpha_q` from QOU Form-B
+    and `m_{pi+-} = 139.57039 MeV` fixing `r_0^{FCC}`; `alpha_q` from QOU Form-C
     Bring-Schwinger cubic with zero CODATA `alpha_EM`),
   - ZERO `float64` entry points (`probe-float64-guard.py --strict` clean; `0` raw
     JSON floats in emitted witness).
@@ -98,33 +98,19 @@ def hook_dim_sn(lam: list[int]) -> int:
     return num // den
 
 
-def solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
-    """Solve QOU Form-B Bring-Schwinger cubic for `alpha_q^{-1}(q_0)` at 95 dps."""
-    with mp.workdps(WORK_DPS + 5):
-        q = mp.mpf(q_val)
-        one = mp.mpf(1)
-        h = q - one / q
-        h2 = h * h
-        two_q = q + one / q
-        q9 = (q ** 9 - q ** (-9)) / h
-        q10 = (q ** 10 - q ** (-10)) / h
-        t_term = q * q9 * q10 + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-        h_term = two_q / (mp.mpf(8) * mp.pi)
-        a = (-t_term + mp.sqrt(t_term * t_term + mp.mpf(4) * h_term)) / (
-            mp.mpf(2) * h_term
-        )
-        for _ in range(40):
-            fa = -h_term * h2 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
-            dfa = (
-                -mp.mpf(3) * h_term * h2 * (a ** 2)
-                + mp.mpf(2) * h_term * a
-                + t_term
-            )
-            da = fa / dfa
-            a -= da
-            if abs(da) < mp.mpf(10) ** (-90):
-                break
-        return one / a
+def solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 95 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 95)):
+        return alpha_inv_form_c(q_val)
 
 
 def build_fcc_max_contact_sequence(k_max: int = 30) -> dict[int, int]:
@@ -220,7 +206,7 @@ def main() -> int:
         e_c = codata("elementary charge").value
         hbar_c_mev_fm = (hbar_j_s * c_m_s / (e_c * mp.mpf("1e6"))) * mp.mpf("1e15")
 
-        alpha_q_inv = solve_form_b_alpha_inv(q0)
+        alpha_q_inv = solve_form_c_alpha_inv(q0)
         alpha_q = one / alpha_q_inv
         hbar_q = one - one / q0
         h0 = q0 - one / q0
@@ -534,7 +520,7 @@ def main() -> int:
         print(" ALPHA-CLUSTER FCC SATURATION, 3-ROW SINGLET & IRON-PEAK PROBE (85 dps, proton pin)")
         print("=" * 84)
         print(f"  q_0^(p)        = {mp.nstr(q0, 22)}")
-        print(f"  alpha_q^(-1)   = {mp.nstr(alpha_q_inv, 16)}  (Form-B Bring-Schwinger)")
+        print(f"  alpha_q^(-1)   = {mp.nstr(alpha_q_inv, 16)}  (Form-C Bring-Schwinger)")
         print(f"  r_0^FCC        = {mp.nstr(r0_fcc_fm, 14)} fm  |  a_C^FCC = {mp.nstr(a_c_fcc_mev, 10)} MeV")
         print(f"  E_0^tower      = {mp.nstr(e0_tower_mev, 12)} MeV  |  E_osc = {mp.nstr(eosc_mev, 12)} MeV")
         print(f"  4He H_12: 7/77 <=2-row active, 70/77 >=3-row kernel; dim[4,4,4]={he4_444['dim']}, dim[3,3,3,3]={he4_3333['dim']}")

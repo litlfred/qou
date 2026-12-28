@@ -25,7 +25,7 @@ Discipline: no fit; the weight *values* are the cited GZ definition, the selecti
 *rules* are their algebraic consequences; the only `5₂`-specific input is that the
 geometric/conjugate/real saddles are non-trivial (true — they are the non-abelian
 character-variety saddles, distinct from the trivial connection). Nothing wired;
-`conj:algebraic-geometric-dilog-equivalence` stays open. Verified `lean`-direct
+`rem:faddeev-function-decay-phase` stays open. Verified `lean`-direct
 (exit 0).
 
 -- Ref: [garoufalidis-zagier-2024] https://arxiv.org/abs/2111.06645 (SIGMA 20 (2024) 055, eq. 3.7)

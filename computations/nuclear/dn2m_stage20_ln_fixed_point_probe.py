@@ -115,6 +115,7 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
     precompute_incident_star_polynomials,
 )
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -126,7 +127,7 @@ LN_CAP = 20000
 # Stage 22 (PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md): DN2M_LN_REF=quantile uses the quantiles of the
 # smoothed doublet-counting function as the LN reference spectrum and renormalises G on it.
 LN_REF_Q = os.environ.get("DN2M_LN_REF", "") == "quantile"
-LN_ARM = ("fp" if LN_FP else "p10") + ("" if LN_MW == 10 else f"-mw{LN_MW}") + ("-q" if LN_REF_Q else "")
+LN_ARM = ("fp" if LN_FP else "p10") + ("" if LN_MW == 10 else f"-mw{LN_MW}") + ("-q" if LN_REF_Q else "") + ("-gs" if os.environ.get("DN2M_GAP", "") == "surface" else "")
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 
@@ -1200,8 +1201,14 @@ def main() -> int:
             for me in ((mv,) if mv % 2 == 0 else (mv - 1, mv + 1)):
                 pair_keys.add((me, zi + ni))
     pair_list = sorted(pair_keys)
+    # Stage 26 (PREREGISTRATION_dn2m_stage26_surface_gap.md): DN2M_GAP=surface replaces the LN gap 3 w_tet/sqrt(A) by
+    # Moller-Nix's r_mac/M^(1/3) (B_s = 1), r_mac = 4.80 MeV a LABELLED MEASURED INPUT (fitted to odd-even mass
+    # differences, Nucl. Phys. A536 (1992) 20); exploratory sensitivity arm only, never a derived gap.
+    gap_surface = os.environ.get("DN2M_GAP", "") == "surface"
+    r_mac_mev = mp.mpf("4.80")
     pk_db = [
-        float(mp.nstr(((three * w_tet) / mp.sqrt(mp.mpf(a_))) / (hw_bm_pref * (mp.mpf(a_) ** (-one / three))), 20))
+        float(mp.nstr(((r_mac_mev / mp.cbrt(mp.mpf(_m))) if gap_surface else ((three * w_tet) / mp.sqrt(mp.mpf(a_))))
+                      / (hw_bm_pref * (mp.mpf(a_) ** (-one / three))), 20))
         for _m, a_ in pair_list
     ]
     d_thomas = (q0 - one) / (four * q0 * q0)
@@ -1217,7 +1224,7 @@ def main() -> int:
         (s8_dir / "inputs.json").write_text(json.dumps({
             "ck_f": ck_f, "m_needed": m_needed, "pair_list": pair_list, "pk_db": pk_db, "d_sets": d_sets,
             "grid": [[float(mp.nstr(x, 20)) for x in g_] for g_ in grid], "N_MAX": N_MAX_DN2, "GS": GS_DN2, "ORD": ORD_DN2,
-        }))
+        }, default=_mpf_strict_json_default))
         print("prep written", s8_dir / "inputs.json", d_sets)
         return 0
 
@@ -1374,7 +1381,7 @@ def main() -> int:
                 "th2_old_parent": float(pp["th2_old"]), "th2_old_daughter": float(dd["th2_old"]),
                 "shape_change": pp["gi"] != dd["gi"],
             })
-        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d))
+        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d, default=_mpf_strict_json_default))
         print("stage9 diag rows", len(rows_d))
         return 0
 
@@ -1459,7 +1466,7 @@ def main() -> int:
     for arm in arms:
         outs[arm], raws[arm] = score(arm)
     if os.environ.get("DN2M_S19_DUMP"):
-        Path(os.environ["DN2M_S19_DUMP"]).write_text(json.dumps(s19_dump))
+        Path(os.environ["DN2M_S19_DUMP"]).write_text(json.dumps(s19_dump, default=_mpf_strict_json_default))
     ref_resid = max(
         abs(arm4_raw["qa"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
         abs(arm4_raw["b"] - mp.mpf(prod_w["binding_2548_median_pct"])),

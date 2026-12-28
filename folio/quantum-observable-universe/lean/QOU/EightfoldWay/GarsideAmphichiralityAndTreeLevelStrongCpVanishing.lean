@@ -1330,14 +1330,6 @@ structure BalancedSingletTubeConfig where
 def BalancedSingletTubeConfig.totalWrithe (cfg : BalancedSingletTubeConfig) : Int :=
   (cfg.w1 + cfg.w2 + cfg.w3) + ((-cfg.w1) + (-cfg.w2) + (-cfg.w3))
 
-private theorem pos_of_pos_mul_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hnb
-  have hle : b ≤ 0 := not_lt.mp hnb
-  have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hle (le_of_lt ha)
-  rw [mul_zero] at hmul_le
-  exact not_lt_of_ge hmul_le hab
-
 /-- Closed form of the cleared level-`2` trace of the chiral torus word `T₀⁹` in `H_3(R, q)`:
 `tr^{(2),cl}(q, q⁻¹; T₀⁹) = q¹¹ + q⁹ + q⁷ - q⁻⁹`. -/
 theorem ocneanuTrace2Cleared_h3PowT0_nine
@@ -1427,7 +1419,7 @@ theorem single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero
       linear_combination -hprod
     have hqi_lt1 : qi ^ (m + 1) < 1 := by
       have hp : 0 < 1 - qi ^ (m + 1) :=
-        pos_of_pos_mul_pos (lt_trans h1 hqm) (by rw [hsub]; linarith)
+        pos_of_mul_pos_right (by rw [hsub]; linarith) (le_of_lt (lt_trans h1 hqm))
       exact sub_pos.mp hp
     linarith
   have hp5 : 0 < q ^ 5 - qi ^ 5 := hpow_diff_pos 4

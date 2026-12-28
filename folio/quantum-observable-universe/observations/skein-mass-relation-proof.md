@@ -9,11 +9,17 @@ $$
 
 held for every skein triple, with $(a, b) \neq (0, 0)$.
 
-In the standard diagram of the figure-eight knot $4_1$ there is a
-crossing $x$ such that changing $x$ gives the unknot and smoothing $x$
-gives the Hopf link; this is the first step of the Conway skein
-computation of $\nabla_{4_1}$ \cite{lickorish1997}. Orient $4_1$ so that
-$x$ is positive; then $(L_+, L_-, L_0) = (4_1, 0_1, \mathrm{Hopf})$. The
+The figure-eight knot $4_1$ is the closure of
+$\sigma_0\cdot\sigma_1^{-1}\sigma_0\sigma_1^{-1}$. Let $x$ be the crossing of
+the first letter, which is positive. Changing $x$ gives
+$\sigma_0^{-1}\sigma_1^{-1}\sigma_0\sigma_1^{-1}$. The braid relation gives
+$\sigma_0^{-1}\sigma_1^{-1}\sigma_0 = \sigma_1\sigma_0^{-1}\sigma_1^{-1}$, so this
+braid is $\sigma_1\sigma_0^{-1}\sigma_1^{-2}$, which is conjugate to
+$\sigma_0^{-1}\sigma_1^{-1}$; two [Markov moves](#prop:markov-theorem) remove its
+two crossings, and its closure is the unknot. Smoothing $x$ gives
+$\sigma_1^{-1}\sigma_0\sigma_1^{-1}$, which is conjugate to
+$\sigma_0^{-2}\sigma_1$; one Markov move leaves $\sigma_0^{-2}$, whose closure is
+the Hopf link. So $(L_+, L_-, L_0) = (4_1, 0_1, \mathrm{Hopf})$. The
 complements of the unknot and of the Hopf link are a solid torus and
 $T^2 \times I$, which carry no hyperbolic structure, so their hyperbolic
 volume is $0$ \cite{thurston1978}. The relation gives
@@ -26,6 +32,6 @@ in which every term other than $4_1$ again has volume $0$, so
 $b\,\mathfrak{m}(4_1) = 0$.
 
 Since $(a, b) \neq (0, 0)$, $\mathfrak{m}(4_1) = 0$. But the complement of
-$4_1$ is hyperbolic with $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) > 0$ \cite{thurston1978},
+$4_1$ is [hyperbolic](#thm:figure-eight-complement) with $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) > 0$,
 and $m_e$, $\rho(4_1)$ are non-zero, so $\mathfrak{m}(4_1) \neq 0$. Hence no
 such relation exists. The step holds over any field, with the three volumes as inputs. $\square$

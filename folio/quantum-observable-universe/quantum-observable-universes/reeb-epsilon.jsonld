@@ -32,7 +32,7 @@
   "defines": [
     "reeb-epsilon"
   ],
-  "leanRef": "qou:QOU.BringsSurface.ReebEpsilon",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.ReebEpsilon",
   "text": "reeb-epsilon.md",
   "leanSource": "reeb-epsilon.lean",
   "provenance": "authored"

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-braid-labellings-tubes",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-braid-labellings-tubes"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bc7c3ae031cb",
+          "ts": "5d9959d28d25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18617",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5406dfb5473e072d79750e8f24592f193c664fb",
+        "evidence": "BringBraidLabellings.exists_nontrivial (L >= 9, that is n >= 10), exists_nonabelian (L >= 29, that is n >= 30), ker_eq",
+        "notes": "The three claims of the statement are the three theorems; K is the kernel of toA5 and equivariance is IsEquivariant"
+      }
+    ]
+  }
+}

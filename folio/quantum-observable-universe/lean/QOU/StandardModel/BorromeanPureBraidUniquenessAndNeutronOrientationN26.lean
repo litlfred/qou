@@ -93,17 +93,6 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26
 
-/-- Constructive strict-ordered-ring helper: deduce `0 < b` from `0 < a` and `0 < a * b`. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 /-- Constructive strict-ordered-ring helper: deduce `0 ≤ b` from `0 < a` and `0 ≤ a * b`. -/
 private lemma nonneg_of_pos_mul_nonneg
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -916,7 +905,7 @@ theorem borromeanCubeWords6_burau_ne_one_of_one_lt
     evalB3Word (burauUnit0 ht) (burauUnit1 ht) w ≠ 1 := by
   obtain ⟨_, htr⟩ := borromeanCubeWords6_burau_trace_and_det ht hw
   have ht_pos : 0 < t := lt_trans zero_lt_one ht1
-  have hti_pos : 0 < ti := pos_of_pos_mul_pos ht_pos (by rw [ht]; exact zero_lt_one)
+  have hti_pos : 0 < ti := pos_of_mul_pos_right (by rw [ht]; exact zero_lt_one) ht_pos.le
   have htm1 : 0 < t - 1 := sub_pos.mpr ht1
   have hpow4 : 0 < (t - 1) ^ 4 := pow_pos htm1 4
   have hcyc : 0 < t ^ 2 + t + 1 := by
@@ -1016,7 +1005,7 @@ theorem skeinDifferent_pos_iff_one_lt
     {q qi : R} (hq : q * qi = 1) (hq0 : 0 < q) :
     0 < skeinDifferent q qi ↔ 1 < q := by
   unfold skeinDifferent
-  have hqi0 : 0 < qi := pos_of_pos_mul_pos hq0 (by rw [hq]; exact zero_lt_one)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
   constructor
   · intro hdiff
     have hmul : 0 < q * (q - qi) := mul_pos hq0 hdiff
@@ -1129,7 +1118,7 @@ theorem borromeanCoreT_pos_and_polyP_neg_on_patch_cone
     {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) (hq_hi : 5 * q ≤ 6) :
     0 < borromeanCoreT q qi ∧ borromeanPolyP q < 0 := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := pos_of_pos_mul_pos hq0 (by rw [hq]; exact zero_lt_one)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
   have hdiff_pos : 0 < q - qi := (skeinDifferent_pos_iff_one_lt hq hq0).mpr hq1
   have hqi_lo : 5 ≤ 6 * qi := by
     have hmul : 0 ≤ q * (6 * qi - 5) := by

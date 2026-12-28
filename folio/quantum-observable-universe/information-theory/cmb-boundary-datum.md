@@ -30,4 +30,4 @@ Because degree-$0$ data ($A_0$) vanishes at the boundary, the CMB lacks photon i
 
 When $\mathcal{S}_0$ bounds the past of an aeon $\mathcal{A}$ , the CMB seeds the forward light cone. The initial Planck step $\mathcal{S}_0 \to \mathcal{S}_1$ generates particles. It applies the Reeb flow $f_q$ to the degree-$1$ transport data, regenerating non-trivial degree-$0$ data. 
 
-When $\mathcal{S}_0$ also bounds the future of a preceding aeon $\mathcal{A}'$, the datum inherits from the terminal horizon of $\mathcal{A}'$ . The thermal remnant of one aeon becomes the initial condition of the next.
+When $\mathcal{S}_0$ also bounds the future of a preceding aeon $\mathcal{A}'$, the datum equals the terminal datum of $\mathcal{A}'$ if the algebras $A_1$ and $A_2$ are continuous at the horizon. In that case the thermal remnant of one aeon becomes the initial condition of the next.

@@ -27,7 +27,7 @@ This is the $c = 0, d = 1$ case.
 These three matrices govern all nuclear interactions.
 
 **2a. Proton--proton ($\mathfrak{p}$-$\mathfrak{p}$)**
-Strands: two up quarks, each an unknot strand of $\mathcal{B}_3$ with weight $T_3 = +\tfrac12$ (lepton partner $T_{2,3}$).
+Strands: two up quarks, each an unknot strand of $\mathcal{B}_3$ with weight $I_3 = +\tfrac12$ (lepton partner $T_{2,3}$).
 Crossing coefficients: $c = 1$, $d = 0$.
 
 $$
@@ -59,7 +59,7 @@ Explicit entries are in [Table 3](#tbl:tm-knot-pairs-table3-data). Midpoint prop
 **3. Electromagnetic transfer matrices**
 
 **3a. The photon has no crossing matrix.**
-The [photon](#def:photon) $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$ is an element of $H_3(q)$, not a knot, so it has no crossing coefficients $c, d$. It acts on $H_3(q)$ by left multiplication $L_\gamma$. The vertex term $\varphi_{01}\sigma_0\sigma_1^{-1}$ uses two generators, so no single-generator $2 \times 2$ matrix can carry it ([the photon's action](#rem:transfer-matrix-operator-properties)). The earlier entries for photon--electron, photon--photon and photon--positron, all set equal to $T_{pp}$, came from a retired reading of the photon as an empty knot, and are withdrawn.
+The [photon](#def:photon) $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$ is an element of $H_3(q)$, not a knot, so it has no crossing coefficients $c, d$. It acts on $H_3(q)$ by left multiplication $L_\gamma$. The vertex term $\varphi_{01}\sigma_0\sigma_1^{-1}$ uses two generators, so no single-generator $2 \times 2$ matrix can carry it ([the photon's action](#rem:transfer-matrix-operator-properties)).
 
 **3b. Electron--electron ($e$-$e$)**
 Motifs: two electrons $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ (Hopf closure $T(2,2)$) of identical chirality:

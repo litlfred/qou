@@ -7,7 +7,7 @@ $$
 
 *The same recursion for the right side.* The [figure-eight series](#prop:ggm-figure-eight-wronskian-all-indices) satisfy $y_{i+1} + y_{i-1} = (2 - q^i)y_i$ for $y = G^0$ and $y = G^1$. So $B_i = G^0_0 G^1_i + G^1_0 G^0_i$ satisfies it too.
 
-*Columns of $F$.* Fix $K \ge 1$ and compute modulo $q^K$. Let $e \ge 0$ and $h_e = \sum_{l=1}^{e} q^l/(1 - q^l)$. From the definition and the degree bound, $F(m,e) \equiv 0$ for $m \ge K$ and $F(m,e) \equiv 1/(q)_e$ for $m \le -K$. We claim
+*Columns of $F$.* Fix $K \ge 1$ and compute modulo $q^K$. Let $e \ge 0$ and $h_e = \sum_{l=1}^{e} q^l/(1 - q^l)$. From the definition and the degree bound, $F(m,e) \equiv 0$ for $m \ge K$ and $F(m,e) \equiv 1/(q)_e$ for $m \le -K$. The claim is that
 $$
   \sum_{|m|<K} F(m,e) \equiv \frac{K - 2h_K + h_e}{(q)_e} . \tag{1}
 $$

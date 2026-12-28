@@ -12,4 +12,5 @@ export default proof({
     "inductive",
     "appendix",
   ],
+  citedSteps: [{ cite: "bergman1978" }],
 });

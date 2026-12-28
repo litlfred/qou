@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T16:40:53.025Z",
+  "generated": "2026-12-26T23:24:58.094Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -675,7 +675,7 @@
       "section": "Hadrons: mesons and baryons",
       "block": "def:categorical-meson",
       "kind": "definition",
-      "lean": "qou:QOU.Torsion.CategoricalMeson"
+      "lean": "qou:QOU.StandardModel.Particles.MesonPairState.state"
     },
     {
       "slug": "categorical-module-connection",
@@ -963,7 +963,7 @@
       "section": "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence",
       "block": "def:cluster-n-body-term",
       "kind": "definition",
-      "lean": "qou:QOU.ClusterNBodyTerm"
+      "lean": "qou:QOU.Core.CellExpansion.cellTerm"
     },
     {
       "slug": "cmb-boundary-datum",
@@ -4078,15 +4078,6 @@
       "block": "def:q-angular-momentum",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.QAngularMomentum"
-    },
-    {
-      "slug": "q-beta-bar-even-kernel-typeclass",
-      "chapter": "appendix-formalisation-notes",
-      "chapterTitle": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
-      "section": "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary",
-      "block": "def:q-beta-bar-even-kernel-typeclass",
-      "kind": "definition",
-      "lean": "qou:QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel"
     },
     {
       "slug": "q-bit",

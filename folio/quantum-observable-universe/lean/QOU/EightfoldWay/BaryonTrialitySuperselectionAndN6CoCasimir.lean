@@ -11,6 +11,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # Stage-`T2` Baryon Modulo-3 Triality Superselection, `n = 6` Cleared Co-Casimir Trace, and `S_4` Marked-Pair Premise Independence
@@ -70,6 +71,8 @@ strictly at pre-transcription Stage `T2` (`[CommRing R]` and
 set_option autoImplicit false
 
 namespace QOU.EightfoldWay.BaryonTrialitySuperselectionAndN6CoCasimir
+
+open MathlibExt.QuantumSixJ (qInt)
 
 /-! ## Part I — `qou-gn6z`: `ℤ/3ℤ` Colour Triality on `Λ^p W` and `B mod 3` Ground Minimality -/
 
@@ -216,22 +219,15 @@ end BaryonTrialitySuperselection
 
 section N6CoCasimirTrace
 
-/-- Balanced quantum integer `[k]_q` over `[CommRing R]` (`[0]_q = 0`, `[1]_q = 1`,
-`[k+2]_q = (q + qi) [k+1]_q - [k]_q`). -/
-def qIntBalRing {R : Type*} [CommRing R] (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | k + 2 => (q + qi) * qIntBalRing q qi (k + 1) - qIntBalRing q qi k
-
 /-- Balanced quantum factorial `[6]_q! = ∏_{k=1}^6 [k]_q` over `[CommRing R]`. -/
 def qFact6 {R : Type*} [CommRing R] (q qi : R) : R :=
-  qIntBalRing q qi 1 * qIntBalRing q qi 2 * qIntBalRing q qi 3 *
-    qIntBalRing q qi 4 * qIntBalRing q qi 5 * qIntBalRing q qi 6
+  qInt (q + qi) 1 * qInt (q + qi) 2 * qInt (q + qi) 3 *
+    qInt (q + qi) 4 * qInt (q + qi) 5 * qInt (q + qi) 6
 
 /-- Product `∏_{h ∈ hs} [h]_q` of balanced quantum hook lengths over `[CommRing R]`. -/
 def qHookListProd {R : Type*} [CommRing R] (q qi : R) : List ℕ → R
   | [] => 1
-  | h :: tl => qIntBalRing q qi h * qHookListProd q qi tl
+  | h :: tl => qInt (q + qi) h * qHookListProd q qi tl
 
 /-- Enumeration of all `p(6) = 11` partitions of `n = 6` in reverse-lexicographic order. -/
 inductive Partition6 where
@@ -314,35 +310,35 @@ def clearedCoCasimirNum6 {R : Type*} [CommRing R] (q qi : R) : R :=
 /-- Cyclotomic factorization of `[1]_q .. [6]_q` over `[CommRing R]` when `q * qi = 1`. -/
 theorem qIntBalRing_one_to_six_factor {R : Type*} [CommRing R]
     (q qi : R) (hq : q * qi = 1) :
-    qIntBalRing q qi 1 = 1 ∧
-    qIntBalRing q qi 2 = cycPhi2 q qi ∧
-    qIntBalRing q qi 3 = cycPhi3 q qi ∧
-    qIntBalRing q qi 4 = cycPhi2 q qi * cycPhi4 q qi ∧
-    qIntBalRing q qi 5 = cycPhi5 q qi ∧
-    qIntBalRing q qi 6 = cycPhi2 q qi * cycPhi3 q qi * cycPhi6 q qi := by
+    qInt (q + qi) 1 = 1 ∧
+    qInt (q + qi) 2 = cycPhi2 q qi ∧
+    qInt (q + qi) 3 = cycPhi3 q qi ∧
+    qInt (q + qi) 4 = cycPhi2 q qi * cycPhi4 q qi ∧
+    qInt (q + qi) 5 = cycPhi5 q qi ∧
+    qInt (q + qi) 6 = cycPhi2 q qi * cycPhi3 q qi * cycPhi6 q qi := by
   have hq2 : q ^ 2 * qi ^ 2 = 1 := by
     calc q ^ 2 * qi ^ 2 = (q * qi) ^ 2 := by ring
       _ = 1 := by rw [hq]; norm_num
-  have h1 : qIntBalRing q qi 1 = 1 := rfl
-  have h2 : qIntBalRing q qi 2 = cycPhi2 q qi := by
-    simp [qIntBalRing, cycPhi2]
-  have h3 : qIntBalRing q qi 3 = cycPhi3 q qi := by
-    change (q + qi) * qIntBalRing q qi 2 - qIntBalRing q qi 1 = cycPhi3 q qi
+  have h1 : qInt (q + qi) 1 = 1 := rfl
+  have h2 : qInt (q + qi) 2 = cycPhi2 q qi := by
+    simp [qInt, cycPhi2]
+  have h3 : qInt (q + qi) 3 = cycPhi3 q qi := by
+    change (q + qi) * qInt (q + qi) 2 - qInt (q + qi) 1 = cycPhi3 q qi
     rw [h2, h1]
     unfold cycPhi2 cycPhi3
     linear_combination 2 * hq
-  have h4 : qIntBalRing q qi 4 = cycPhi2 q qi * cycPhi4 q qi := by
-    change (q + qi) * qIntBalRing q qi 3 - qIntBalRing q qi 2 = cycPhi2 q qi * cycPhi4 q qi
+  have h4 : qInt (q + qi) 4 = cycPhi2 q qi * cycPhi4 q qi := by
+    change (q + qi) * qInt (q + qi) 3 - qInt (q + qi) 2 = cycPhi2 q qi * cycPhi4 q qi
     rw [h3, h2]
     unfold cycPhi2 cycPhi3 cycPhi4
     ring
-  have h5 : qIntBalRing q qi 5 = cycPhi5 q qi := by
-    change (q + qi) * qIntBalRing q qi 4 - qIntBalRing q qi 3 = cycPhi5 q qi
+  have h5 : qInt (q + qi) 5 = cycPhi5 q qi := by
+    change (q + qi) * qInt (q + qi) 4 - qInt (q + qi) 3 = cycPhi5 q qi
     rw [h4, h3]
     unfold cycPhi2 cycPhi3 cycPhi4 cycPhi5
     linear_combination 2 * (q ^ 2 + qi ^ 2) * hq + 2 * hq2
-  have h6 : qIntBalRing q qi 6 = cycPhi2 q qi * cycPhi3 q qi * cycPhi6 q qi := by
-    change (q + qi) * qIntBalRing q qi 5 - qIntBalRing q qi 4 =
+  have h6 : qInt (q + qi) 6 = cycPhi2 q qi * cycPhi3 q qi * cycPhi6 q qi := by
+    change (q + qi) * qInt (q + qi) 5 - qInt (q + qi) 4 =
       cycPhi2 q qi * cycPhi3 q qi * cycPhi6 q qi
     rw [h5, h4]
     unfold cycPhi2 cycPhi3 cycPhi4 cycPhi5 cycPhi6
