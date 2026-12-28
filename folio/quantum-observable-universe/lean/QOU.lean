@@ -2338,6 +2338,7 @@ import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueTwistor
 import QOU.Transcendental.BraidKnotOctonion.ButruilleFourModels
 import MathlibExt.GaugeSphere
 import QOU.Transcendental.MathlibExt.SimplyConnectedCover
+import QOU.Transcendental.MathlibExt.LocalSystemSection
 import QOU.Transcendental.MathlibExt.NonvanishingPathConnected
 import QOU.Transcendental.MathlibExt.ChartSimplyConnected
 import QOU.Transcendental.MathlibExt.HomeomorphSimplyConnected
