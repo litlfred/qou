@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "$Q(A_3) \\simeq_{\\mathbb{Z}} D_3$ root-lattice isometry, Kashiwara crystal saturation, and Watson--Cserti $12$-neighbour harmonic identity",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-wigner-su4-from-spin-isospin"
+    "papers/quantum-observable-universe/blocks/prop-spin-isospin-group-in-su4"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-kashiwara-crystal-a3-d3-and-watson-fcc-coulomb"

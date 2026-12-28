@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-wigner-np-pairing"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-wigner-su4-from-spin-isospin",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-spin-isospin-group-in-su4",
   "cites": [
     "references/wigner1937",
     "references/satula1997"
