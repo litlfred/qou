@@ -19,7 +19,7 @@ over any commutative ring in which `q_i − q_i⁻¹` and the quantum integers `
 `R Δ(x) = Δ^op(x) R`. An operator of the last two factors of `(M^{⊗n} ⊗ M) ⊗ M` that commutes with the action on
 `M ⊗ M` commutes with the action on the whole, because the coproduct is coassociative. ∎
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §32.1–32.2
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §32.1–32.2
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VIII, X.6
 -/
 

@@ -30,7 +30,7 @@
     "hodge",
     "twist"
   ],
-  "leanRef": "qou:MathlibExt.OddDirac.oddDirac_hodge_sq_curved",
+  "leanRef": "qou:MathlibExt.OddDirac.curved_hodge_dirac_square",
   "text": "curved-hodge-dirac-square.md",
   "provenance": "authored"
 }
