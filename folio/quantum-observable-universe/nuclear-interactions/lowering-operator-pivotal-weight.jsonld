@@ -25,7 +25,7 @@
     "pivotal-element",
     "quantum-group"
   ],
-  "leanRef": "qou:QOU.Nuclear.NeutronTransitionLegs.dual_both_legs",
+  "leanRef": "qou:QOU.Nuclear.NeutronTransitionLegs.lowering_operator_every_item",
   "text": "lowering-operator-pivotal-weight.md",
   "provenance": "authored"
 }

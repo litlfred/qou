@@ -30,7 +30,7 @@
     "seniority",
     "pairing"
   ],
-  "leanRef": "qou:QOU.Nuclear.AlphaSeniorityPreformation.coherent_pair_overlap_sq_commRing",
+  "leanRef": "qou:QOU.Nuclear.AlphaSeniorityPreformation.coherent_pair_every_item",
   "text": "coherent-pair-overlap.md",
   "provenance": "authored"
 }

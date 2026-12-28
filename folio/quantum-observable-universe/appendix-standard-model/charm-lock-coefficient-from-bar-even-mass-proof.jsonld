@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/conj-bar-even-vertex-conjugate-mass",
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],
-  "leanRef": "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_norm_iff_lepton_square_lock",
+  "leanRef": "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_every_item",
   "text": "charm-lock-coefficient-from-bar-even-mass-proof.md",
   "provenance": "authored"
 }

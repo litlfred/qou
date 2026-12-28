@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-two-ended-share-half"
   ],
-  "leanRef": "qou:QOU.Nuclear.TwoEndedProjectorShare.two_ended_share_le_half",
+  "leanRef": "qou:QOU.Nuclear.TwoEndedProjectorShare.two_ended_share_every_item",
   "text": "two-ended-share-half-proof.md",
   "provenance": "authored"
 }

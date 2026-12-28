@@ -24,7 +24,7 @@
     "fcc-lattice",
     "nuclear-radius"
   ],
-  "leanRef": "qou:QOU.Nuclear.UniformSphereVersusSites.sphere_gt_sites",
+  "leanRef": "qou:QOU.Nuclear.UniformSphereVersusSites.uniform_ball_every_item",
   "text": "uniform-ball-against-separated-charges.md",
   "provenance": "authored"
 }

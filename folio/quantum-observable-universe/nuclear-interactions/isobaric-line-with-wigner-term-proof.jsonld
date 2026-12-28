@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-isobaric-line-with-wigner-term"
   ],
-  "leanRef": "qou:QOU.Nuclear.isobaric_beta_exothermic_iff",
+  "leanRef": "qou:QOU.Nuclear.isobaric_line_every_item",
   "text": "isobaric-line-with-wigner-term-proof.md",
   "provenance": "authored"
 }

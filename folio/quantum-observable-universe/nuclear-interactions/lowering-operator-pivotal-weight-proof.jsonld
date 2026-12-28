@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lowering-operator-pivotal-weight"
   ],
-  "leanRef": "qou:QOU.Nuclear.NeutronTransitionLegs.dual_both_legs",
+  "leanRef": "qou:QOU.Nuclear.NeutronTransitionLegs.lowering_operator_every_item",
   "text": "lowering-operator-pivotal-weight-proof.md",
   "provenance": "authored"
 }

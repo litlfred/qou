@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "144e3e2de12a9ca796089adfafa639c294637b1a",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `AlphaQInheritance.qalpha_const_of_affine_isospin` with `alphaSlope_affine_isospin` and `Q_eq` (a); `AlphaStepLabelling.alphaStep_add_isovector` (b)."
+      },
+      {
+        "field_hash": {
+          "md": "0b8fa99b6200",
+          "ts": "63b81469c099",
+          "lean": "d5036b4300c8",
+          "lean_statement": "e71510fb3153"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dac44c0aa917f267c4c4d16ce0aaf25071104927",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

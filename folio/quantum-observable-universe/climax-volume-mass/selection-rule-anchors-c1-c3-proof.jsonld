@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-selection-rule-anchors-c1-c3"
   ],
-  "leanRef": "qou:QOU.Mass.selection_rule_c3_anchor_derived",
+  "leanRef": "qou:QOU.Mass.SelectionRule.selection_rule_every_item",
   "text": "selection-rule-anchors-c1-c3-proof.md",
   "provenance": "authored"
 }

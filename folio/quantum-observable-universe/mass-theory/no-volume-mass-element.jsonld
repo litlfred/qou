@@ -26,7 +26,7 @@
     "markov-trace",
     "hyperbolic-volume"
   ],
-  "leanRef": "qou:QOU.Torsion.NoVolumeMassElement.mass_add_trace_ne",
+  "leanRef": "qou:QOU.Torsion.NoVolumeMassElement.no_volume_mass_every_item",
   "text": "no-volume-mass-element.md",
   "provenance": "authored"
 }

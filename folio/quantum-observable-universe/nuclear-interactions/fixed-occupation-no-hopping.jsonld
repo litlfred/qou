@@ -25,7 +25,7 @@
     "hopping",
     "exchange"
   ],
-  "leanRef": "qou:CAR.hop_compression",
+  "leanRef": "qou:QOU.Nuclear.PackedNetwork.fixed_occupation_every_item",
   "text": "fixed-occupation-no-hopping.md",
   "provenance": "authored"
 }
