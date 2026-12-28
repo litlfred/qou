@@ -3,10 +3,11 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.PreTranscription.T2Sl2Casimir
-import Mathlib.LinearAlgebra.Prod
+import Mathlib.Algebra.Group.Prod
+import Mathlib.Algebra.Group.Hom.End
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
 
 /-!
@@ -84,16 +85,27 @@ structure Apart (E F H x : A) : Prop where
   F : F * x = x * F
   H : H * x = x * H
 
-/-- Two copies of a module carry a spin strand, and every operator applied to both copies commutes
-with it. -/
-theorem spinStrand_prod (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] :
-    let E : Module.End R (M × M) := (LinearMap.inl R M M).comp (LinearMap.snd R M M)
-    let F : Module.End R (M × M) := (LinearMap.inr R M M).comp (LinearMap.fst R M M)
+/-- Two copies of an additive group (in particular of a module) carry a spin strand, and every
+additive operator applied to both copies commutes with it. -/
+theorem spinStrand_prod (M : Type*) [AddCommGroup M] :
+    let E : AddMonoid.End (M × M) := (AddMonoidHom.inl M M).comp (AddMonoidHom.snd M M)
+    let F : AddMonoid.End (M × M) := (AddMonoidHom.inr M M).comp (AddMonoidHom.fst M M)
     SpinStrand E F (E * F - F * E) ∧
-      ∀ x : Module.End R M, Apart E F (E * F - F * E) (x.prodMap x) := by
+      ∀ x : AddMonoid.End M, Apart E F (E * F - F * E) (AddMonoidHom.prodMap x x) := by
   intro E F
+  have mul (x y : AddMonoid.End (M × M)) (v : M × M) : (x * y) v = x (y v) := rfl
+  have one (v : M × M) : (1 : AddMonoid.End (M × M)) v = v := rfl
+  have zero (v : M × M) : (0 : AddMonoid.End (M × M)) v = 0 := rfl
+  have add (x y : AddMonoid.End (M × M)) (v : M × M) : (x + y) v = x v + y v := rfl
+  have sub (x y : AddMonoid.End (M × M)) (v : M × M) : (x - y) v = x v - y v := rfl
+  have neg (x : AddMonoid.End (M × M)) (v : M × M) : (-x) v = -x v := rfl
+  have eE (v : M × M) : E v = (v.2, 0) := rfl
+  have eF (v : M × M) : F v = (0, v.1) := rfl
+  have two (x : AddMonoid.End M) (v : M × M) :
+      (AddMonoidHom.prodMap x x : AddMonoid.End (M × M)) v = (x v.1, x v.2) := rfl
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩, fun x => ⟨?_, ?_, ?_⟩⟩ <;>
-    refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;> simp [E, F]
+    refine DFunLike.ext _ _ fun v => Prod.ext ?_ ?_ <;>
+    simp [mul, one, zero, add, sub, neg, eE, eF, two]
 
 /-- Moving a particle operator past a spin operator. -/
 theorem shuffle {x y S T : A} (h : S * y = y * S) : x * S * (y * T) = x * y * (S * T) := by

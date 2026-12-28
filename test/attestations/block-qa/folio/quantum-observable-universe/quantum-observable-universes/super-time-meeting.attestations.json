@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
         "evidence": "The three conjuncts of super_time_meeting are items 1, 2, 3, with the K of the spin strand kept as K E F H as in the text; its value 3 is two_mul_symbol. The Lean assumes less for items 1 and 2 (no particle relations are used)."
+      },
+      {
+        "field_hash": {
+          "md": "156e03ee6715",
+          "ts": "db751533b8aa",
+          "lean": "fd1981a7001d",
+          "lean_statement": "4985aab9dd3c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e6924be6182630aabdec294e1525ef93fd3b5dc5",
+        "evidence": "The three conjuncts of super_time_meeting are items 1, 2, 3, with the K of the spin strand kept as K E F H as in the text; its value 3 is two_mul_symbol. The Lean assumes less for items 1 and 2 (no particle relations are used)."
       }
     ]
   }

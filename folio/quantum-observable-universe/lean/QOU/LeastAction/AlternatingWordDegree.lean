@@ -4,7 +4,9 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.LinearAlgebra.Trace
+import Mathlib.Algebra.Module.Prod
+import Mathlib.Algebra.Group.Hom.End
+import Mathlib.Algebra.Module.Hom
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
@@ -33,59 +35,60 @@ open Polynomial
 abbrev V : Type := ℤ[X] × ℤ[X]
 
 /-- The operator `(x, y) ↦ (a x + b y, c x + d y)`. -/
-noncomputable def op (a b c d : ℤ[X]) : Module.End ℤ[X] V :=
-  LinearMap.prod
-    (a • LinearMap.fst ℤ[X] ℤ[X] ℤ[X] + b • LinearMap.snd ℤ[X] ℤ[X] ℤ[X])
-    (c • LinearMap.fst ℤ[X] ℤ[X] ℤ[X] + d • LinearMap.snd ℤ[X] ℤ[X] ℤ[X])
+noncomputable def op (a b c d : ℤ[X]) : AddMonoid.End V :=
+  { toFun := fun v => (a * v.1 + b * v.2, c * v.1 + d * v.2)
+    map_zero' := by simp
+    map_add' := fun v w => by ext1 <;> simp only [Prod.fst_add, Prod.snd_add] <;> ring }
 
 @[simp] theorem op_apply (a b c d : ℤ[X]) (v : V) :
     op a b c d v = (a * v.1 + b * v.2, c * v.1 + d * v.2) := rfl
 
+@[simp] theorem mul_app (M N : AddMonoid.End V) (v : V) : (M * N) v = M (N v) := rfl
+@[simp] theorem one_app (v : V) : (1 : AddMonoid.End V) v = v := rfl
+@[simp] theorem add_app (M N : AddMonoid.End V) (v : V) : (M + N) v = M v + N v := rfl
+@[simp] theorem smul_app (p : ℤ[X]) (M : AddMonoid.End V) (v : V) : (p • M) v = p • M v := rfl
+
 /-- `q σ₀`. -/
-noncomputable def sA : Module.End ℤ[X] V := op (-1) 0 (-X) (X ^ 2)
+noncomputable def sA : AddMonoid.End V := op (-1) 0 (-X) (X ^ 2)
 /-- `q σ₁⁻¹`. -/
-noncomputable def sB : Module.End ℤ[X] V := op 1 (-X) 0 (-X ^ 2)
+noncomputable def sB : AddMonoid.End V := op 1 (-X) 0 (-X ^ 2)
 /-- `q σ₁ = q σ₁⁻¹ + (q² - 1)`. -/
-noncomputable def sC : Module.End ℤ[X] V := op (X ^ 2) (-X) 0 (-1)
+noncomputable def sC : AddMonoid.End V := op (X ^ 2) (-X) 0 (-1)
 
 /-- The Hecke relation for `σ₀`, scaled. -/
 theorem hecke_A : sA * sA = (X ^ 2 - 1 : ℤ[X]) • sA + (X ^ 2 : ℤ[X]) • 1 := by
-  refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;> simp [sA] <;> ring
+  refine DFunLike.ext _ _ fun v => Prod.ext ?_ ?_ <;> simp [sA] <;> ring
 
 /-- The Hecke relation for `σ₁`, scaled. -/
 theorem hecke_C : sC * sC = (X ^ 2 - 1 : ℤ[X]) • sC + (X ^ 2 : ℤ[X]) • 1 := by
-  refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;> simp [sC] <;> ring
+  refine DFunLike.ext _ _ fun v => Prod.ext ?_ ?_ <;> simp [sC] <;> ring
 
 /-- `sB` is the scaled inverse of `σ₁`. -/
 theorem inv_C : sC * sB = (X ^ 2 : ℤ[X]) • 1 := by
-  refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;> simp [sC, sB]; ring
+  refine DFunLike.ext _ _ fun v => Prod.ext ?_ ?_ <;> simp [sC, sB]; ring
 
 /-- The braid relation. -/
 theorem braid : sA * sC * sA = sC * sA * sC := by
-  refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;> simp [sA, sC] <;> ring
+  refine DFunLike.ext _ _ fun v => Prod.ext ?_ ?_ <;> simp [sA, sC] <;> ring
 
 /-- A word: `true` is `σ₀`, `false` is `σ₁⁻¹`. -/
-noncomputable def word : List Bool → Module.End ℤ[X] V
+noncomputable def word : List Bool → AddMonoid.End V
   | [] => 1
   | b :: w => (cond b sA sB) * word w
 
 /-- The four coefficients of an operator on pairs. -/
-noncomputable def ent (M : Module.End ℤ[X] V) (i j : Bool) : ℤ[X] :=
+noncomputable def ent (M : AddMonoid.End V) (i j : Bool) : ℤ[X] :=
   let v := M (cond j (0, 1) (1, 0)); cond i v.2 v.1
 
-/-- The trace is the sum of the two diagonal coefficients. -/
-theorem trace_eq (M : Module.End ℤ[X] V) :
-    LinearMap.trace ℤ[X] V M = ent M false false + ent M true true := by
-  rw [LinearMap.trace_eq_matrix_trace ℤ[X] (Module.Basis.finTwoProd ℤ[X])]
-  change ∑ i, LinearMap.toMatrix _ _ M i i = _
-  simp [LinearMap.toMatrix_apply, Fin.sum_univ_two, ent]
+/-- The trace of an operator on pairs: the sum of its two diagonal coefficients. -/
+noncomputable def tr (M : AddMonoid.End V) : ℤ[X] := ent M false false + ent M true true
 
 /-- Number of letters `σ₁⁻¹`. -/
 def inverses (w : List Bool) : ℕ := w.count false
 
 /-- What each letter preserves: the corner entry has degree at most `2ℓ` with coefficient `s` there,
 the other entries have no term of degree `2ℓ` or more (except the empty word's `1`). -/
-structure Inv (n : ℕ) (s : ℤ) (M : Module.End ℤ[X] V) : Prop where
+structure Inv (n : ℕ) (s : ℤ) (M : AddMonoid.End V) : Prop where
   d00 : ∀ k, 2 * n < k + 1 → 0 < k → (ent M false false).coeff k = 0
   d01 : ∀ k, 2 * n < k + 1 → (ent M true false).coeff k = 0
   d10 : ∀ k, 2 * n < k + 1 → (ent M false true).coeff k = 0
@@ -100,7 +103,7 @@ theorem inv_nil : Inv 0 1 (word []) := by
   · intro k h; simp [word, ent, coeff_one]; omega
   · simp [word, ent]
 
-theorem inv_A {n : ℕ} {s : ℤ} {M : Module.End ℤ[X] V} (h : Inv n s M) :
+theorem inv_A {n : ℕ} {s : ℤ} {M : AddMonoid.End V} (h : Inv n s M) :
     Inv (n + 1) s (sA * M) := by
   have e0 : ∀ i, ent (sA * M) false i = - ent M false i := fun i => by
     cases i <;> simp [sA, ent]
@@ -120,7 +123,7 @@ theorem inv_A {n : ℕ} {s : ℤ} {M : Module.End ℤ[X] V} (h : Inv n s M) :
   · rw [e1, show 2 * (n + 1) = 2 * n + 2 by ring, coeff_add, coeff_neg, coeff_mul_X,
       coeff_mul_X_pow, h.d10 _ (by omega), h.c11]; simp
 
-theorem inv_B {n : ℕ} {s : ℤ} {M : Module.End ℤ[X] V} (h : Inv n s M) :
+theorem inv_B {n : ℕ} {s : ℤ} {M : AddMonoid.End V} (h : Inv n s M) :
     Inv (n + 1) (-s) (sB * M) := by
   have e0 : ∀ i, ent (sB * M) false i = ent M false i - ent M true i * X := fun i => by
     cases i <;> simp [sB, ent] <;> ring
@@ -152,18 +155,18 @@ theorem inv_word (w : List Bool) : Inv w.length ((-1) ^ inverses w) (word w) := 
       simpa [inverses, word] using this
 
 /-- `q ^ ℓ` times the two-dimensional character. -/
-noncomputable def chi (w : List Bool) : ℤ[X] := LinearMap.trace ℤ[X] V (word w)
+noncomputable def chi (w : List Bool) : ℤ[X] := tr (word w)
 
 theorem chi_coeff_top (w : List Bool) (hw : w ≠ []) :
     (chi w).coeff (2 * w.length) = (-1) ^ inverses w := by
   have h := inv_word w
   have := List.length_pos_iff.mpr hw
-  rw [chi, trace_eq, coeff_add, h.d00 _ (by omega) (by omega), h.c11, zero_add]
+  rw [chi, tr, coeff_add, h.d00 _ (by omega) (by omega), h.c11, zero_add]
 
 theorem chi_coeff_above (w : List Bool) (_hw : w ≠ []) {k : ℕ} (hk : 2 * w.length < k) :
     (chi w).coeff k = 0 := by
   have h := inv_word w
-  rw [chi, trace_eq, coeff_add, h.d00 _ (by omega) (by omega), h.d11 _ hk, zero_add]
+  rw [chi, tr, coeff_add, h.d00 _ (by omega) (by omega), h.d11 _ hk, zero_add]
 
 /-- **The character counts the crossings.** `q ^ ℓ χ(w)` has degree `2ℓ`, so `χ(w)` has degree
 `ℓ`, for every nonempty word in `σ₀` and `σ₁⁻¹`. -/
@@ -234,14 +237,14 @@ theorem alternating_word_degree (w : List Bool) :
 `tau u = q (q² + 1)² tr(T_u)` is the table of `QOU.LeastAction.PositiveWordDegree`. -/
 
 /-- Each basis element `T_u`: its length `n`, its scaled operator `S`, its entry `t` of that table. -/
-def OnBasis (n : ℕ) (S : Module.End ℤ[X] V) (t : ℤ[X]) : Prop :=
-  X ^ n * t = X * ((X ^ 4 + 1) * X ^ (2 * n) + X ^ 2 * LinearMap.trace ℤ[X] V S)
+def OnBasis (n : ℕ) (S : AddMonoid.End V) (t : ℤ[X]) : Prop :=
+  X ^ n * t = X * ((X ^ 4 + 1) * X ^ (2 * n) + X ^ 2 * tr S)
 
 theorem trace_on_basis :
     OnBasis 0 1 (X ^ 5 + 2 * X ^ 3 + X) ∧ OnBasis 1 sA (X ^ 6 + X ^ 4) ∧
     OnBasis 1 sC (X ^ 6 + X ^ 4) ∧ OnBasis 2 (sC * sA) (X ^ 7) ∧ OnBasis 2 (sA * sC) (X ^ 7) ∧
     OnBasis 3 (sA * sC * sA) (X ^ 8 + X ^ 4) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [OnBasis, trace_eq, ent, sA, sC] <;> ring
+    simp [OnBasis, tr, ent, sA, sC] <;> ring
 
 end QOU.LeastAction.AlternatingWordDegree
