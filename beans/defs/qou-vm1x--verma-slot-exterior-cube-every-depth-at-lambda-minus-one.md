@@ -39,3 +39,10 @@ Next routes:
    with sympy, so it needs a faster exact method (interpolation in t mod p).
 2. The angle bound above.
 3. A t → 0 limit plus control of the roots on (0, q⁻¹].
+
+## 2026-12-28: reflection lead
+- Observation: after removing the even-multiplicity factor (t² ∓ q)² at λ = 1/2, the block determinant at depths 1, 3 and 5 is invariant up to a unit under t ↦ q^{n−1}/t (λ ↦ n − 1 − λ). The exact real roots at depths 5 and 7 pair under it.
+- Reduction: that symmetry at every depth, together with Berenstein–Zwicknagl at λ = n, gives (V), and in fact every integer λ ≤ −1.
+- The preregistered mod-p test (H4) failed as written, because the λ = 1/2 point has no partner. Recorded in PREREGISTRATION.md on PR 20405.
+- Literature: the classical recoupling coefficients are Racah polynomials R_y(x; 2k−1, 2k−1, −n−1, 4k+n−1) with λ = −2k (Groenevelt, math/0501511 §2.3). The 4F3 is balanced. No reflection is stated in Groenevelt or in Liskova–Kirillov (hep-th/9212064).
+- Next: test whether a Sears transformation (q-Racah version, Koekoek–Lesky–Swarttouw §14.2) carries k to (1 − n)/2 − k.
