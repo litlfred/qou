@@ -2264,6 +2264,8 @@ import QCalculus.CyclicFaddeevZeta4RingBridge
 import QCalculus.CyclotomicInterpolation
 import QCalculus.FaddeevSolutionSet
 import QCalculus.FigureEightRotated3DIndexConvention
+import QCalculus.FigureEightJumpConstants
+import QCalculus.FigureEightJumpSeries
 import QCalculus.FigureEightStokesDeterminant
 import QCalculus.FiveTwoStokesDeterminant
 import QCalculus.FiveTwoStokesQSeries
@@ -10707,6 +10709,12 @@ import QOU.Transcendental.MathlibExt.AnalyticIntegral
 import QOU.Transcendental.MathlibExt.AnnulusHomotopy
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple
 import QOU.Transcendental.MathlibExt.CauchyHeine
+import QOU.Transcendental.MathlibExt.ConvergentSeries.Evals
+import QOU.Transcendental.MathlibExt.ConvergentSeries.EvalsAdd
+import QOU.Transcendental.MathlibExt.ConvergentSeries.EvalsGeometric
+import QOU.Transcendental.MathlibExt.ConvergentSeries.EvalsMonomial
+import QOU.Transcendental.MathlibExt.ConvergentSeries.EvalsMul
+import QOU.Transcendental.MathlibExt.ConvergentSeries.EvalsTsum
 import QOU.Transcendental.MathlibExt.CauchyHeine.BorelRegular
 import QOU.Transcendental.MathlibExt.CauchyHeine.CauchyEqLaplace
 import QOU.Transcendental.MathlibExt.CauchyHeine.CauchyFormula
@@ -10724,6 +10732,7 @@ import QOU.Transcendental.MathlibExt.CauchyHeine.HalfPlaneOfRate
 import QOU.Transcendental.MathlibExt.CauchyHeine.HasSumBorel
 import QOU.Transcendental.MathlibExt.CauchyHeine.IntegrableMoment
 import QOU.Transcendental.MathlibExt.CauchyHeine.IntegralExpDiv
+import QOU.Transcendental.MathlibExt.CauchyHeine.JumpOfSeries
 import QOU.Transcendental.MathlibExt.CauchyHeine.LaplaceDown
 import QOU.Transcendental.MathlibExt.CauchyHeine.LaplaceRotate
 import QOU.Transcendental.MathlibExt.CauchyHeine.LaplaceUp
@@ -14641,6 +14650,7 @@ import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 import QOU.Transcendental.QCalculus.FaddeevRatioPeriodic
 import QOU.Transcendental.QCalculus.FaddeevStripGrowthConstructor
 import QOU.Transcendental.QCalculus.FigureEightResurgence
+import QOU.Transcendental.QCalculus.FigureEightResurgence.AllSingularities
 import QOU.Transcendental.QCalculus.FigureEightResurgence.AxisAlgebra
 import QOU.Transcendental.QCalculus.FigureEightResurgence.AxisSeries
 import QOU.Transcendental.QCalculus.FigureEightResurgence.CancelBound
@@ -14649,6 +14659,11 @@ import QOU.Transcendental.QCalculus.FigureEightResurgence.CrudeAlgebra
 import QOU.Transcendental.QCalculus.FigureEightResurgence.CsqSpec
 import QOU.Transcendental.QCalculus.FigureEightResurgence.Defs
 import QOU.Transcendental.QCalculus.FigureEightResurgence.EulerDerivative
+import QOU.Transcendental.QCalculus.FigureEightResurgence.EvalsEisenstein
+import QOU.Transcendental.QCalculus.FigureEightResurgence.EvalsG
+import QOU.Transcendental.QCalculus.FigureEightResurgence.EvalsHarm
+import QOU.Transcendental.QCalculus.FigureEightResurgence.EvalsInvPoch
+import QOU.Transcendental.QCalculus.FigureEightResurgence.EvalsTerm
 import QOU.Transcendental.QCalculus.FigureEightResurgence.ExistsIsState
 import QOU.Transcendental.QCalculus.FigureEightResurgence.ExpoBound
 import QOU.Transcendental.QCalculus.FigureEightResurgence.ExpoIdentity
@@ -14693,9 +14708,11 @@ import QOU.Transcendental.QCalculus.FigureEightResurgence.SaddlePointwise
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SaddleZero
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SecJump
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SecLEq
+import QOU.Transcendental.QCalculus.FigureEightResurgence.SecStokes
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SectorDefs
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SerKExp
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SeriesBound
+import QOU.Transcendental.QCalculus.FigureEightResurgence.SeriesDefs
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SinhLeMulCosh
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SinhRatioLarge
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateAnalytic
@@ -14710,9 +14727,10 @@ import QOU.Transcendental.QCalculus.FigureEightResurgence.StateNegEq
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateNegLe
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateSectors
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateStep
-import QOU.Transcendental.QCalculus.FigureEightResurgence.StateZeroLe
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateStokes
+import QOU.Transcendental.QCalculus.FigureEightResurgence.StateZeroLe
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateZeroSeries
+import QOU.Transcendental.QCalculus.FigureEightResurgence.StokesRatio
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StokesSeries
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SummableEul
 import QOU.Transcendental.QCalculus.FigureEightResurgence.TrigCube

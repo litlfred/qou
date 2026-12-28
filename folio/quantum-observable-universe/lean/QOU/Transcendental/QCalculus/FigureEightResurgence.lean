@@ -1,7 +1,5 @@
 import QOU.Transcendental.QCalculus.FigureEightResurgence.ExistsIsState
-import QOU.Transcendental.QCalculus.FigureEightResurgence.StateSectors
-import QOU.Transcendental.QCalculus.FigureEightResurgence.StateLimit
-import QOU.Transcendental.MathlibExt.CauchyHeine
+import QOU.Transcendental.QCalculus.FigureEightResurgence.AllSingularities
 
 /-!
 # The Borel singularity and the Stokes constant of the figure-eight knot
@@ -29,6 +27,10 @@ The chain: `RealSeriesLe` … `SeriesBound` (the `q`-series), `IntegralSinhRatio
 exponent and the volume), `LineStateEq` … `StateNegLe` (real `b`), `StateConj` … `StateZeroSeries` (symmetries),
 `StateCrude` … `StateSectors` (the sectors), `IntegralRatio` … `StateLimit` (the leading coefficient).
 
+`AllSingularities` has the stronger theorem, with all singularities in the upper half plane. The jump on the imaginary
+axis is known to all orders (`StateStokes`, `SecStokes`), and its coefficients are those of two integer power series
+(`EvalsEisenstein` … `StokesRatio`, with `QCalculus.FigureEightJumpSeries` and `QCalculus.FigureEightJumpConstants`).
+
 Archimedean step: T3 figureEight_borel_singularity
 -/
 
@@ -51,31 +53,7 @@ theorem figureEight_borel_singularity {G : ℂ → ℂ → ℂ} (hG : IsState G)
         ∀ ζ ∈ Metric.ball (0 : ℂ) (2 * volR) ∩ Metric.ball ((2 * volR : ℝ) : ℂ) s,
           B ζ = 3 / (2 * Real.pi) *
             (c 0 / ((2 * volR : ℝ) - ζ) + B ((2 * volR : ℝ) - ζ) * log ((2 * volR : ℝ) - ζ)) + h ζ := by
-  obtain ⟨v0, v1⟩ := volR_bounds
-  obtain ⟨c, B, asy, dB, sB, sing⟩ := Complex.CauchyHeine.exists_borel_singularity (state_sectors hG)
-    (κ := 3 * I) (by linarith) fun t ht => (sec_jump hG ht.1 (by linarith [ht.2])).1
-  refine ⟨c, B, ?_, fun N => ?_, dB, sB, fun s s0 s1 => ?_⟩
-  · obtain ⟨C, hC⟩ := asy 1
-    have ev : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Ioc (0 : ℝ) (1 / 4 / 2) := by
-      filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iic_mem_nhds (by norm_num : (0 : ℝ) < 1 / 4 / 2))]
-        with t h1 h2 using ⟨h1, h2⟩
-    have lim : Tendsto (fun t : ℝ => secL G (-(t : ℂ))) (𝓝[>] 0) (𝓝 (c 0)) := by
-      rw [tendsto_iff_norm_sub_tendsto_zero]
-      have t0 : Tendsto (fun t : ℝ => C * t ^ 1) (𝓝[>] 0) (𝓝 0) := by
-        have : Continuous fun t : ℝ => C * t ^ 1 := by fun_prop
-        simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
-      refine squeeze_zero' (Eventually.of_forall fun t => norm_nonneg _) ?_ t0
-      filter_upwards [ev] with t ht
-      simpa using hC t ht
-    exact tendsto_nhds_unique lim (state_limit hG)
-  · obtain ⟨C, hC⟩ := asy N
-    refine ⟨C, fun t ht => ?_⟩
-    rw [← (sec_jump hG ht.1 (by linarith [ht.2])).2.1]
-    exact hC t ⟨ht.1, ht.2.trans (by norm_num)⟩
-  · obtain ⟨h, dh, e⟩ := sing s s0 s1 (by linarith)
-    refine ⟨h, dh, fun ζ hζ => ?_⟩
-    rw [e ζ hζ]
-    have : (3 * I / (2 * Real.pi * I) : ℂ) = 3 / (2 * Real.pi) := mul_div_mul_right _ _ I_ne_zero
-    rw [this]
+  obtain ⟨c, B, -, -, c0, asy, dB, sB, sing, -⟩ := figureEight_borel_singularities hG
+  exact ⟨c, B, c0, asy, dB, sB, sing⟩
 
 end QOU.QCalculus.FigureEightResurgence
