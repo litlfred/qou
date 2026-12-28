@@ -16,4 +16,17 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Pages colour-
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 898a7c906a, on two clauses); owner card; merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at 898a7c906a. Signed on two clauses. The eleven theorems were compared with their pages item by item, down to the definitions. They compile from source, and so do the files that import a changed file (`QOU.lean` itself was not built); axioms at most propext, Classical.choice, Quot.sound. The Lean for both clauses is in `second-readings/live-blocks-and-markov-idempotents.lean` in the project files, compiled against this head with the same axioms.
+
+**Clause 1: `live_blocks_audible`, item 5.** The page asks only that x is inaudible and μ is live. The theorem has item 5 under the non-degeneracy hypothesis of item 3. That hypothesis is not needed: t(x e_μ) = y_μ χ_μ(x), so χ_μ(x) = 0 when μ is live (`live_character_mod_inaudible`). Please state item 5 without it. The last sentence of the written proof, "Item 5 is item 3 again", also uses non-degeneracy. Proposed: "For item 5, take z = 1 in the computation of item 3: it gives χ_μ(x) = 0 for a live μ, with no condition on the character form."
+
+**Clause 2: `markov_trace_keeps_both_channels`.** The page speaks of a trace on H₂(q) and of the two idempotents. The theorem speaks of `trSign` and `trSym`, which are defined as numbers; that they are the values of a trace on p₋ and p₊ is only in a comment. Please add `trace_on_idempotents` (every linear φ with φ(1) = 1 and φ(σ) = z takes these values on p₋ and p₊) and `channel_idempotents` (p₋ and p₊ are complementary orthogonal idempotents with σp₋ = −q⁻¹p₋ and σp₊ = qp₊) to the theorem.
+
+The other changed hypotheses are right:
+- Live blocks, R nonzero: over the zero ring every weight is 0 and also a non-zero-divisor, so item 4 fails there. The hypothesis is on item 4 only.
+- q-integer growth: x + x⁻¹ − 2 = (x − 1)²x⁻¹ holds for a positive unit of an ordered commutative ring, and no other step divides. The changed proof text agrees.
+- Bring twist: item 3 uses only that −r = r gives r = 0. Items 1 and 2 hold over every commutative ring.
