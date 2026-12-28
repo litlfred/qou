@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # A total mass equal to the vacuum volume scale, at a fixed parameter
 
-An abstract structure: a mass decomposition (`conj:topological-mass`) at one real `q > 1`, with two
+An abstract structure: a mass decomposition (`TopologicalMassDecomposition`) at one real `q > 1`, with two
 evaluation hypotheses that together make the total `Vol(K) / ℏ_q²`, the vacuum volume scale of `K`
 (`def:vacuum-volume-scale`). The mass of a braid class does not satisfy this as an identity in `q`
 (`prop:vacuum-volume-scale-not-mass`), so the hypotheses are not proved for any knot.
@@ -19,8 +19,8 @@ evaluation hypotheses that together make the total `Vol(K) / ℏ_q²`, the vacuu
 
 The proposition derives the closed form from the categorical decomposition
 via two evaluation identities on top of `TopologicalMassDecomposition`,
-whose `decomposition` field carries the equality of `conj:topological-mass`
-as a hypothesis:
+whose `decomposition` field carries as a hypothesis
+that the total is the sum of its parts:
 
 1. **Baseline = Volume**: the holonomy term evaluates to `Vol(K)`
    via the Chern–Simons/volume correspondence.

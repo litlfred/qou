@@ -128,6 +128,7 @@ import BraidKnotOctonion.JucysMurphyMoments
 import BraidKnotOctonion.JucysMurphySpectrum
 import BraidKnotOctonion.KLRInductionCharacter
 import BraidKnotOctonion.KashaevWindowIndex
+import BraidKnotOctonion.KazhdanLusztigBasisSn
 import BraidKnotOctonion.KeystoneDefectGeneral
 import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
@@ -279,6 +280,7 @@ import BraidKnotOctonion.SYTHookFormula
 import BraidKnotOctonion.SYTHookFormulaBetaProd
 import BraidKnotOctonion.SYTHookFormulaRows
 import BraidKnotOctonion.SchenstedAddable
+import BraidKnotOctonion.SchurElementSemisimple
 import BraidKnotOctonion.SchenstedCascadeColStrict
 import BraidKnotOctonion.SchenstedCornersAlong
 import BraidKnotOctonion.SchenstedInvolutionDiagonal
@@ -1032,7 +1034,6 @@ import HeckeTemperleyLieb.WedderburnConstruction
 import HeckeTemperleyLieb.WedderburnTraceDecomposition
 import HeckeTemperleyLieb.WenzlLevelStratum
 import HeckeTemperleyLieb.WenzlPochhammerBoundary
-import HeckeTemperleyLieb.WenzlSchurElementInstances
 import HeckeTemperleyLieb.YoungDiagramAddable
 import HeckeTemperleyLieb.YoungDiagramThreeRowCorner
 import HeckeTemperleyLieb.YoungLatticeExchange
@@ -1072,6 +1073,7 @@ import MathlibExt.AmenableCollapse.RelativeNorm
 import MathlibExt.AmenableCollapse.SingularNorm
 import MathlibExt.AnnulusOneStrand
 import MathlibExt.AnnulusStrand
+import MathlibExt.AugmentedMassSplit
 import MathlibExt.AveragingCocycle
 import MathlibExt.AveragingZigzag
 import MathlibExt.BackwardRecursion
@@ -17020,6 +17022,7 @@ import MathlibExt.WeakBialgebraCounit
 import MathlibExt.InternalEndFrobenius
 import MathlibExt.StrandTowerTrace
 import MathlibExt.TwistedDual
+import MathlibExt.TriangularBarBasis
 import MathlibExt.FreeFiniteDual
 import HeckeTemperleyLieb.MarkovQuotientWeakCounit
 import BraidKnotOctonion.BraidMassTrace
