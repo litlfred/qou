@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T13:27:34Z
-updated_at: 2026-12-28T14:27:46Z
+updated_at: 2026-12-28T16:02:54Z
 parent: qou-5vkl
 ---
 
@@ -27,3 +27,8 @@ On branch claude/surreal-premises, not pushed; bundle in /mnt/project-files/work
 - KashaevSurreal: this is the volume conjecture. It is proved for the figure-eight expansion and open in general, so it needs no new bean.
 - OnPModularHecke: refuted whenever there is one cell on one strand.
 Close this bean when the PR merges.
+
+
+
+## 2026-12-28 16:03Z
+The owner approved it: litlfred/qou#21311 is ready and with the merge manager.
