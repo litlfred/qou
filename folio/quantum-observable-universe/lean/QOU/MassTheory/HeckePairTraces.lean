@@ -88,9 +88,10 @@ theorem tlE_sq' {R : Type*} [CommRing R] (q qi : R) :
     kop (tlE3S6D2 q qi) * kop (tlE3S6D2 q qi) = (q + qi) • kop (tlE3S6D2 q qi) ∧
     kop (tlE4S6D2 q qi) * kop (tlE4S6D2 q qi) = (q + qi) • kop (tlE4S6D2 q qi) ∧
     kop (tlE5S6D2 q qi) * kop (tlE5S6D2 q qi) = (q + qi) • kop (tlE5S6D2 q qi) := by
-  have ek (M : Matrix (Fin 9) (Fin 9) R) (i j : Fin 9) : ent (kop M) i j = M i j := ent_kop M i j
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> refine ext_ent fun a b => ?_ <;>
-    simp only [ent_mul, ent_smul, ek] <;> fin_cases a <;> fin_cases b <;>
+    simp only [ent_mul, ent_smul, ent_kop (tlE1S6D2 q qi), ent_kop (tlE2S6D2 q qi),
+      ent_kop (tlE3S6D2 q qi), ent_kop (tlE4S6D2 q qi), ent_kop (tlE5S6D2 q qi)] <;>
+    fin_cases a <;> fin_cases b <;>
     simp [tlE1S6D2, tlE2S6D2, tlE3S6D2, tlE4S6D2, tlE5S6D2, Fin.sum_univ_succ]
 
 theorem tlEField_sq {K : Type*} [CommRing K] (q qi : K) (k : Fin 5) :
@@ -174,9 +175,8 @@ theorem pair_trace_eq_field (m : ℕ) :
     intertwine_mul (intertwine_pow hA 3) (intertwine_pow hB 3)
   have hbond : kop (bondS6D2 q qi) = (q • 1 - tlEField 2 q qi) * (qi • 1 - tlEField 3 q qi) *
       (q • 1 - tlEField 1 q qi) * (qi • 1 - tlEField 2 q qi) := by
-    have e : ∀ A : Matrix (Fin 9) (Fin 9) K, kop A = LinearMap.toMatrixAlgEquiv'.symm A :=
-      kop_eq_symm
-    rw [e, bondS6D2]
+    refine (kop_eq_symm (bondS6D2 q qi)).trans ?_
+    rw [bondS6D2]
     simp only [map_mul, map_sub, map_smul, map_one]
     rfl
   have hBd : tl42Iso q * kop (bondS6D2 q qi) = heckeBondField q qi * tl42Iso q :=

@@ -124,8 +124,7 @@ theorem moment_jucysMurphy_last (q l : ℕ) (μ : PartitionIndex q) :
   push_cast at h2
   rw [← mul_assoc] at h2
   refine h2.trans ?_
-  classical
-  let f : {ν : YoungDiagram // ν.cells.card = q} → (ℕ × ℕ) → ℂ := fun ν s =>
+  let f : PartitionIndex q → (ℕ × ℕ) → ℂ := fun ν s =>
     if ν = μ then (finrank ℂ (SpechtSubmodule (k := ℂ) (addCellOrSelf ν.1 s)) : ℂ) *
       (cellContent s : ℂ) ^ l else 0
   have h3 := sum_corner_eq_sum_addable q f
@@ -156,11 +155,12 @@ theorem moment_jucysMurphy_last (q l : ℕ) (μ : PartitionIndex q) :
     · exact congrArg (fun z : ℤ => (z : ℂ) ^ l) (contentVec_insertMax_top c.1 c.2 R hL.symm)
   have h8 := hsum ⟨eraseCorner L.1 c.1 c.2, he⟩
   rw [Fintype.sum_congr _ _ h5, ← sum_mul]
-  change _ = ite _ _ _
+  let ν₀ : PartitionIndex q := ⟨eraseCorner L.1 c.1 c.2, he⟩
+  change _ = ite (ν₀ = μ) _ _
   have h6 : addCellOrSelf (eraseCorner L.1 c.1 c.2) c.1 = L.1 := by
     rw [addCellOrSelf_of (isAddableCell_eraseCorner c.1 c.2), addCell_eraseCorner]
   have h6' := congrArg (fun ν => (finrank ℂ (SpechtSubmodule (k := ℂ) ν) : ℂ)) h6
-  by_cases h7 : (⟨eraseCorner L.1 c.1 c.2, he⟩ : PartitionIndex q) = μ
+  by_cases h7 : ν₀ = μ
   · refine Eq.trans ?_ (if_pos h7).symm
     rw [h8.trans (if_pos h7), one_mul]
     exact congrArg (· * (cellContent c.1 : ℂ) ^ l) h6'.symm
