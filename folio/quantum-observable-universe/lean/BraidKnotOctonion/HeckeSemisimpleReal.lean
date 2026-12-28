@@ -51,8 +51,9 @@ theorem isSemisimpleRing_hecke_of_one_lt {q : ℝ} (hq : 1 < q) (n : ℕ) :
   exact ne_of_gt h1
 
 /-- **For real `q > 1` exact Jones evaluation is not polynomial-time, if `FP ≠ #P`.** The semisimplicity
-of all Hecke algebras is proved (`isSemisimpleRing_hecke_of_one_lt`). The cited hardness theorem
-(`PNeqNpEquivalence.JonesComplexityCitations`) and `FP ≠ #P` are hypotheses. Nothing here bears on
+of all Hecke algebras is proved (`isSemisimpleRing_hecke_of_one_lt`). The hardness statement
+(`PNeqNpEquivalence.JonesComplexityCitations`, a cited theorem for algebraic `q`) and `FP ≠ #P` are
+hypotheses. Nothing here bears on
 `P ≠ NP`: the step from counting to decision is not available. Over a commutative ring:
 `SemisimpleCriterion.counting_faithfulness_hecke`. -/
 theorem counting_faithfulness_of_one_lt {q : ℝ} (hq : 1 < q) {JonesInFP FPeqSharpP PeqNP : Prop}

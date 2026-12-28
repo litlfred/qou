@@ -665,8 +665,9 @@ theorem isSemisimpleRing_hecke_of_wenzlGeneric (hR : IsField R) (q : Rˣ)
 
 /-- **Exact Jones evaluation is not polynomial-time, if `FP ≠ #P`.** Let `R` be a semisimple commutative
 ring and `q` a unit such that `q^{2k} - 1` is a unit for every `k ≥ 1`. Then all Hecke algebras `H_{m+1}(q)`
-are semisimple, which is the first hypothesis of the cited hardness theorem
-(`PNeqNpEquivalence.JonesComplexityCitations`). That theorem and `FP ≠ #P` stay hypotheses. -/
+are semisimple, which is the hypothesis `semisimple` of `PNeqNpEquivalence.JonesComplexityCitations`. That
+class and `FP ≠ #P` stay hypotheses. The class is the theorem of Jaeger, Vertigan and Welsh when `R` is a
+field of algebraic numbers. For other `R` it is a further assumption. -/
 theorem counting_faithfulness_hecke [IsSemisimpleRing R] (q : Rˣ)
     (h : ∀ k : ℕ, 1 ≤ k → IsUnit (((q : R) ^ 2) ^ k - 1)) {JonesInFP FPeqSharpP PeqNP : Prop}
     [C : PNeqNpEquivalence.JonesComplexityCitations

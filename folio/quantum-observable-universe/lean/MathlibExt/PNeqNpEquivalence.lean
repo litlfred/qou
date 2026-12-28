@@ -131,9 +131,14 @@ conjecture must add. -/
     currently express, carried honestly in the type. -/
 class JonesComplexityCitations
     (semisimple JonesInFP FPeqSharpP PeqNP : Prop) : Prop where
-  /-- Jaeger--Vertigan--Welsh: at a semisimple (non-root-of-unity)
-      parameter, exact Jones evaluation is $\#\mathrm{P}$-hard — so a
+  /-- Jaeger--Vertigan--Welsh: at a parameter that is not a root of
+      unity, exact Jones evaluation is $\#\mathrm{P}$-hard, so a
       polynomial-time evaluator collapses $\mathrm{FP} = \#\mathrm{P}$.
+      Their condition is on the parameter.  The field states it through
+      `semisimple`, so it is the cited theorem only where `semisimple`
+      excludes the roots of unity and `q² = 1`: at `q = 1` in
+      characteristic `0` the Hecke algebras are semisimple and the
+      evaluation is easy.
 
       Ref: [jaeger1990] https://doi.org/10.1017/S0305004100068936 -/
   jvw_sharp_p_hard : semisimple → JonesInFP → FPeqSharpP
@@ -153,10 +158,13 @@ theorem counting_sep_of_decision_sep
     ¬PeqNP → ¬FPeqSharpP :=
   mt C.counting_dominates_decision
 
-/-- **Composition (sorry-free modulo citations).**  Given the
-    residue–semisimplicity bridge (the open front (a), tracked as its
-    own epic), a surviving residue makes polynomial-time exact Jones
-    evaluation collapse $\mathrm{FP} = \#\mathrm{P}$. -/
+/-- **Composition (sorry-free modulo citations).**  Given an
+    implication `bridge` from the non-vanishing of the residue to
+    semisimplicity, a non-zero residue makes polynomial-time exact Jones
+    evaluation collapse $\mathrm{FP} = \#\mathrm{P}$.  For the Hecke
+    algebras at a real `q > 1` the conclusion of `bridge` is proved
+    without the residue (`QOU.SchurWeyl.isSemisimpleRing_hecke_of_one_lt`),
+    so there the residue plays no role. -/
 theorem intractability_of_residual_ne_zero
     [C : JonesComplexityCitations semisimple JonesInFP FPeqSharpP PeqNP]
     (bridge : r ≠ 0 → semisimple) (hr : r ≠ 0) :
@@ -199,8 +207,10 @@ theorem faithfulness_of_transfer
 /-! ## Wenzl's genericity condition
 
 The parameter side of Wenzl's criterion [wenzl1988]. Write `Q` for the parameter of the Hecke algebra
-`H_n` in the presentation `T_i² = (Q - 1) T_i + Q`. Over a field, if `Q^k ≠ 1` for `2 ≤ k ≤ n`, then `H_n`
-is semisimple. The converse fails at `Q = 1`, where the condition does not hold but `H_n` is the group
+`H_n` in the presentation `T_i² = (Q - 1) T_i + Q`. Over a field, if `Q ≠ 0` and `Q^k ≠ 1` for
+`2 ≤ k ≤ n`, then `H_n` is semisimple. (`Q = 0` satisfies the second condition, but there `H_n` is the
+`0`-Hecke algebra, which is not semisimple for `n ≥ 3`.) The converse fails at `Q = 1`, where for `n ≥ 2`
+the condition does not hold but `H_n` is the group
 algebra of `S_n`, which is semisimple in characteristic `0`.
 
 This file has the condition and the fact that a real number above `1` satisfies it. The theorem on the

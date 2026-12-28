@@ -21,12 +21,12 @@ condition**:
 > `H` is semisimple ⟸ the Gram matrix of the regular trace form has
 > nonzero determinant.
 
-For the Iwahori–Hecke algebra `H_n(q)` in its `T_w` basis that
-determinant is `[n]_q!` (up to a unit) — the Schur-element / Poincaré
-identity.  Supplying that value (which needs the `n!`-dim `T_w` basis,
-brick `qou-lrz1`) would give Wenzl's criterion by this route
-(it is proved in `BraidKnotOctonion.HeckeSemisimpleCriterion`); the packaging + the `nondegenerate ⇒ semisimple`
-direction are proven here, sorry-free.
+For the Iwahori–Hecke algebra `H_2(q)` the determinant is `[2]_q²`
+(`H2TraceForm`). In characteristic `p` the determinant vanishes as soon as `p`
+divides the degree of a block, so this route does not give Wenzl's criterion in
+every characteristic. The criterion is proved in
+`BraidKnotOctonion.HeckeSemisimpleCriterion`. The packaging and the
+`nondegenerate ⇒ semisimple` direction are proven here, sorry-free.
 -/
 
 namespace MathlibExt

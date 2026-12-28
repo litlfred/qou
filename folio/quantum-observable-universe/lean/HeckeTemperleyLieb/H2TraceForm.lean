@@ -22,7 +22,7 @@ The three trace values are computed, not assumed:
 * `tr(σ²) = q²+1` (the root relation `σ² = (q-1)σ + q` + `K`-linearity).
 
 The capstone `h2_isSemisimpleRing_of_generic` is Wenzl's criterion at `n = 2`, by
-the chain `det(Gram) = [n]_q!` ⇒ semisimplicity. At every rank:
+the chain `det(Gram) = [2]_q² ≠ 0` ⇒ semisimplicity. At every rank:
 `BraidKnotOctonion.HeckeSemisimpleCriterion`.
 -/
 
