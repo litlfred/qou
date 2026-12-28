@@ -3,9 +3,9 @@
   "id": "DR-3613",
   "status": "decided",
   "kind": "change-set",
-  "title": "N28 says that gravity's time and the twist clock read the same label",
-  "decides": "Should N28 say that gravity's time reads the twist clock?",
-  "statement": "N28 gains the statement that the theta-part of dx is the quantum Casimir less its vacuum value, that for q > 1 it and the twist each determine the spin label, and that the diagonal loop need not be timelike. Both real forms stay listed, with no preference. Added to the open draft pull request; nothing is merged.",
+  "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
+  "decides": "What should N28 say about time?",
+  "statement": "N28 lists both real forms. On SU_q(2) the inner form is the time direction of the metric, on SU_q(1,1) the diagonal loop is, and which one is a choice. This replaces the answer \"Read gravity on the cover\" of the same day. A draft pull request is opened; nothing is merged.",
   "topics": [
     "named-choices",
     "gravity"
@@ -26,15 +26,15 @@
   ],
   "options": [
     {
-      "label": "Add the link",
+      "label": "List both forms",
       "chosen": true
     },
     {
-      "label": "Add it and prefer SU_q(2)",
+      "label": "Adopt the cover",
       "chosen": false
     },
     {
-      "label": "Leave it out",
+      "label": "Keep N28 as it is",
       "chosen": false
     }
   ],
@@ -42,11 +42,11 @@
   "sources": [
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV6bEyAeKcepPpQBvys1uCr"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEKjzmivGingnkm4oaJSUZe"
     },
     {
       "kind": "decision",
-      "ref": "DR-3612"
+      "ref": "DR-1109"
     }
   ],
   "effects": [],
@@ -60,7 +60,7 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "N28 says that gravity's time and the twist clock read the same label",
+  "summary": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
   "createdAt": "2026-12-28",
   "priority": "high",
   "origin": "human",

@@ -13,7 +13,6 @@ export default proposition({
   uses: [
     "prop:cpt-d6-d7-d8-closure",
     "def:bar-involution",
-    "conj:cpt-orbit-closure-density",
     "prop:chirality-writhe-ribbon-derivation",
     "rem:breit-wheeler-vertex",
   ],
