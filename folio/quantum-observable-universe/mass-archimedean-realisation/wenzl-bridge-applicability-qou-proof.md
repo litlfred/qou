@@ -1,90 +1,27 @@
-The idea is that the aether supplies one trace on every
-$H_n(R, q)$, the categorical trace of $\mathbf{C}$ read through $\tau$,
-and that a Markov trace with a given parameter is unique. So the Markov
-trace is this categorical trace, and its weights can be read off from
-Wenzl's formula. Steps 1 and 2 build the trace and compute its parameter,
-Step 3 gives uniqueness, Step 4 the closed form.
+The loop value forces the crossing to be Kauffman's, and a Kauffman crossing is a Hecke generator up to a scalar. The closure of a braid then has the Markov property by a picture: the last crossing is a curl. What takes an argument is that the closure is *cyclic*, since nothing in the hypotheses says so. The proof avoids the question. It compares the closure with a Markov trace that is known to exist.
 
-The general part of Steps 1–3 is proved in [the ribbon-trace proposition](#prop:wenzl-bridge-ribbon-trace): in any linear ribbon category, a self-braiding with the Hecke relation gives a Hecke action, and the normalised ribbon trace is the unique Markov trace with parameter equal to twist over dimension. What the sketch does not prove is that the aether supplies these hypotheses, in particular that its twist over dimension is $q^3/(q^2+1)$; Step 2 below gives the heuristic computation of that ratio.
-
-*Step 1 (Schur--Weyl setup).* Self-duality of $A$ and rigidity of
-$\mathbf{C}$ give a braided monoidal action of the
-:refterm[braid group]{#braid-group} $B_n$ on $V^{\otimes n}$,
-$V = \tau(A)$. Tannaka--Krein reconstruction realises
-$\mathbf{C} \simeq \mathrm{Rep}(H)$, and the braiding commutes with the
-diagonal $H$-action, so the action factors through a surjection of the
-Hecke algebra of type $A_{n-1}$ onto the centraliser:
-
+**Items 1 and 2.** The [theorem on the crossing](#thm:crossing-from-loop-value) gives fullness, the unit $a$ with $\beta_{V,V} = a + a^{-1} e$, the twist $a^3$ and $\delta = -(a^2 + a^{-2})$. Then $g = a\,\beta_{V,V} = a^2 + e$. Since $e^2 = \delta e$,
 $$
-  H_n(R, q) \;\twoheadrightarrow\; \mathrm{End}_H(V^{\otimes n}).
+  g^2 = a^4 + (2a^2 + \delta)\, e = a^4 + (a^2 - a^{-2})\, e = (a^2 - a^{-2})\, g + 1 .
+$$
+The braid relations are homogeneous, so they hold for $g$ as they do for $\beta$, and $\rho_n$ exists.
+
+**Closing one strand.** For $f \in \mathrm{End}(Y \otimes V)$ let $\varepsilon(f) \in \mathrm{End}(Y)$ be the closure of the last strand. It is $R$-linear, and three rules follow by sliding maps along the strands:
+
+- a map $h$ of $Y$ passes through, $\varepsilon((h \otimes 1) f) = h\,\varepsilon(f)$ and $\varepsilon(f (h \otimes 1)) = \varepsilon(f)\, h$;
+- the closure of the identity is a loop, $\varepsilon(1) = \delta$;
+- the closure of $e$ on the last two strands is the identity. The picture is a strand with two bends, which the two snake identities straighten.
+
+So the closure of $g = a^2 + e$ on the last two strands is $a^2 \delta + 1 = -a^4$. Divided by $\delta$ it is
+$$
+  \frac{a^4}{a^2 + a^{-2}} = \frac{a^6}{a^4 + 1} = \frac{q^3}{q^2 + 1} = z .
 $$
 
-For $n \le 2$ this is an isomorphism; for $n \ge 3$ and $V$ of rank $2$ it
-is the Temperley--Lieb quotient, whose kernel is the sum of the blocks
-$\lambda$ with more than two rows. Correspondingly
-$V^{\otimes n} \cong \bigoplus_{\lambda} V_\lambda^H \otimes V_\lambda^{H_n}$,
-the sum running over $\lambda \vdash n$ with at most two rows, where
-$\dim_R V_\lambda^{H_n} = d_\lambda$ is the Hecke irrep dimension. A trace on
-$\mathrm{End}_H(V^{\otimes n})$ pulls back along the surjection to a trace on
-$H_n(R, q)$ that vanishes on the remaining blocks.
+**A Markov trace exists.** Since $q^2 + 1 = -q\delta$ is a unit, the [Jimbo model](#prop:wenzl-bridge-jimbo-model) for $d = 2$ has a normalised Markov trace $M$ with parameter $z$.
 
-*Step 2 (fibre-functor trace = Markov trace).* Let $\mathrm{tr}$ be the
-normalised categorical trace of $\mathbf{C}$ on
-$\mathrm{End}_R(V^{\otimes (n+1)})$, read through $\tau$ and pulled back to
-$H_{n+1}(R, q)$ through the surjection of Step 1. It is a trace because the
-categorical trace is cyclic. It has the Markov property
-$\mathrm{tr}(x \cdot \sigma_n) = z \cdot \mathrm{tr}(x)$ for $x \in H_n$:
-since $x$ does not touch the last strand, the trace may first be taken over
-that strand alone, and the partial trace of the single crossing $\sigma_n$
-over it is a scalar multiple $z$ of the identity on the remaining strand.
-With the Hecke presentation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ on the
-rank-$2$ fundamental $V$ of quantum dimension $[2]_q = q + q^{-1}$
-($r = 2$, $Q = q^2$), this scalar is
-$z = q^3/(q^2 + 1) = q^2/[2]_q$, which matches
-$z_{\mathrm{GL}} = q\,z = Q^2(1 - Q)/(1 - Q^2)$ in Step 4 below.
+**Item 3.** We show $M_n(x) = \delta^{-(n+1)} \mathrm{cl}(\rho_n(x))$ by induction on $n$. For $n = 0$ the algebra is $R$, and both sides are $1$ at $x = 1$, because the closure of one strand is $\delta$. For the step, $H_{n+2}$ is spanned by the elements $w$ and $w \sigma t$, where $w, t \in H_{n+1}$ and $\sigma$ is the last generator. Close the last strand first.
 
-*Step 3 (uniqueness of the trace).* By Chlouveraki HDR Theorem 6.20
-(equivalently Juyumaya's Theorem 12 at $d = 1$), for each value of $z$
-there is exactly one family of linear functionals on the tower
-$\{H_n(R, q)\}_{n \ge 1}$ that is (a) a trace on each $H_n$, (b) Markov
-with parameter $z$, (c) compatible with the inclusions
-$H_n \hookrightarrow H_{n+1}$, and normalised by $\mathrm{tr}(1) = 1$
-([Jones–Markov trace](#thm:jones-markov-trace)). The categorical trace of
-Step 2 has all four properties at $z = q^2/[2]_q$, so it is the Markov
-trace $\mathrm{tr}_M$ at that parameter. In particular $\mathrm{tr}_M$ is
-determined by $(\mathbf{C}, A, \tau)$, which is the first half of the
-statement.
+- For $w$ the closure is $\delta\,\rho_n(w)$, so after division by one more factor $\delta$ the right side is the one for $w \in H_{n+1}$. The same holds for $M$, because $M$ is compatible with the inclusions.
+- For $w \sigma t$ the maps $\rho_n(w)$ and $\rho_n(t)$ pass through, and the closure is $z\delta\, \rho_n(w)\rho_n(t) = z \delta\, \rho_n(wt)$. By induction the right side is $z\,M_n(wt)$. The trace $M$ is cyclic, so $M_{n+1}(w \sigma t) = M_{n+1}(t w \sigma) = z\,M_n(tw) = z\, M_n(wt)$.
 
-*Step 4 (Wenzl bridge supplies the closed form).*  The
-$g$-convention isomorphism $g_i := q \sigma_i$ transports
-$\mathrm{tr}_M$ on $\sigma$-Hecke (with the framework's $z$) to
-$\mathrm{tr}_{\mathrm{GL}}$ on $g$-Hecke (with
-$z_{\mathrm{GL}} = q \cdot z$).  By Wenzl 1988, the Markov trace
-on $g$-Hecke at $z_{\mathrm{GL}} = Q^r(1 - Q)/(1 - Q^r)$ has
-weights $\omega_\lambda(Q) = s_{\lambda, r}(Q)$ given by the
-principal Schur specialisation, where $Q = q^2$. At $r = 2$ this is the
-parameter found in Step 2, so Wenzl's trace is a normalised Markov trace
-with the same parameter, and by Step 3 it is $\mathrm{tr}_M$. Its weights
-therefore give the Wenzl-bridge closed form
-([Wenzl's hook-content closed form for $y_\lambda$](#prop:y-lambda-closed-form-wenzl-bridge)):
-
-$$
-  y_\lambda \;=\;
-  \frac{s_\lambda(1, Q, Q^2, \ldots, Q^{r - 1})}
-       {\sum_{\mu \,\vdash\, n} d_\mu \cdot s_\mu(1, Q, Q^2, \ldots, Q^{r - 1})}.
-$$
-
-The only inputs are the structure $(\mathbf{C}, A, \tau)$ of the
-:refterm[aether]{#aether} and the cited uniqueness theorem, so no
-parameter is chosen. The weights $s_\lambda(1, Q)$ vanish for $\lambda$ with
-more than two rows, consistent with the Temperley--Lieb quotient of Step 1.
-
-**Satisfaction of the hypotheses by the QOU aether**
-
-| Hypothesis                                                            | QOU realisation                                                                                                                   |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Rigid :refterm[braided monoidal category]{#braided-monoidal-category} | $\mathbf{C}$ as the [rigid :refterm[braided monoidal category]{#braided-monoidal-category}](#def:rigid-monoidal-category) of QOU |
-| Self-dual fundamental object                                          | $A$ as the [fundamental confined particle](#def:confined-particle), self-dual via $A^* \cong A$ from the antipode                |
-| Fibre functor                                                         | [$\tau \colon \mathbf{C} \to R\text{-mod}$](#prop:fibre-functor-atlas) realising the state bundle                                |
-| Tannaka--Krein Hopf algebra                                           | $H = U_q(\mathfrak{sl}_2)$ in the running QOU example                                                                             |
-| $V = \tau(A)$ has $q$-dimension $[2]_q = q + q^{-1}$ ($r = 2$)        | direct from $A$ being the spin-$\tfrac{1}{2}$ representation, fixing $z = q^2/[2]_q = q^3/(q^2 + 1)$                            |
+The two sides agree on a spanning set and are linear, so they are equal. The argument used only that $M$ is some Markov trace with parameter $z$. So every such trace is the normalised closure, there is only one, and the closure is cyclic because $M$ is. $\square$

@@ -218,8 +218,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1674 | 1655 | **1655 sorry-free (98.9%)** |
-| | Conjectures (open) | 268 | 231 | **182 class-axiomatised (67.9%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1684 | 1665 | **1665 sorry-free (98.9%)** |
+| | Conjectures (open) | 264 | 227 | **181 class-axiomatised (68.6%)** |
 | | Definitions | 371 | 365 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -441,6 +441,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ColorBialgebra` | `ColorBialgebra.lean` |
 | `MathlibExt.ColourCubicDiscriminant` | `ColourCubicDiscriminant.lean` |
 | `MathlibExt.ColourCubicHomogeneous` | `ColourCubicHomogeneous.lean` |
+| `MathlibExt.ColouredBraidRetract` | `ColouredBraidRetract.lean` |
 | `MathlibExt.CombinatorialMapEuler` | `CombinatorialMapEuler.lean` |
 | `MathlibExt.CombinatorialMapQuotient` | `CombinatorialMapQuotient.lean` |
 | `MathlibExt.CommensurableReduction` | `CommensurableReduction.lean` |
@@ -1423,6 +1424,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.StarConvexRay` | `StarConvexRay.lean` |
 | `MathlibExt.StarGramSchmidt` | `StarGramSchmidt.lean` |
 | `MathlibExt.StarGramSchmidtTriangular` | `StarGramSchmidtTriangular.lean` |
+| `MathlibExt.StaticEnergyQuadraticAction` | `StaticEnergyQuadraticAction.lean` |
 | `MathlibExt.StephensonZhang` | `StephensonZhang.lean` |
 | `MathlibExt.StereographicAlgebra` | `StereographicAlgebra.lean` |
 | `MathlibExt.StereographicCaps` | `StereographicCaps.lean` |
@@ -1667,7 +1669,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CuspChains.*` | `14 files` |
 | `MathlibExt.DGBimodule.*` | `83 files` |
 | `MathlibExt.DualQuasiBialgebra.*` | `20 files` |
-| `MathlibExt.Electrical.*` | `104 files` |
+| `MathlibExt.Electrical.*` | `105 files` |
 | `MathlibExt.FibredGerbe.*` | `16 files` |
 | `MathlibExt.FormalGaussian.*` | `4 files` |
 | `MathlibExt.FreeLie.*` | `4 files` |

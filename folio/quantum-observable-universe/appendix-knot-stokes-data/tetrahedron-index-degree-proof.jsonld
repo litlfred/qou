@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-degree"
   ],
-  "leanRef": "qou:QOU.QBeta.TetIndexTriality.tet_degree_bound_proved",
+  "leanRef": "qou:QOU.QBeta.TetIndexModule.tetrahedron_index_degree",
   "text": "tetrahedron-index-degree-proof.md",
   "provenance": "authored"
 }

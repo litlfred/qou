@@ -1,20 +1,5 @@
-The argument assumes, for the [curvature-rank mass](#prop:unified-curvature-rank-mass-formula), the identification of each Bethe--Weizsäcker term with its stratum; the completeness of the Wedderburn enumeration is not given a source; and the comparison of each projection $\alpha_k$ with its Bethe--Weizsäcker coefficient is open (Table 2).
+A block value $1$ makes a block invisible, because $L(1) = 0$. So an element whose block values are $1$ outside one stratum shows the coefficient of that stratum and nothing else.
 
-By the spectral-sequence collapse
-([spectral-sequence collapse](#prop:spectral-sequence-collapse)) and
-its confinement reading
-([confinement = collapse](#prop:confinement-categorical)), every
-observable on $A$ factors through the centre $Z(A) = \bigoplus_\lambda
-R \cdot e_\lambda$.  By the Wedderburn-enumeration completeness
-(enumeration), every
-$\lambda \vdash n$ enters exactly one stratum.  The unified mass
-formula
-([unified mass formula](#prop:unified-curvature-rank-mass-formula))
-identifies each historical Bethe--Weizsäcker term with its
-$k$-stratum, and Plancherel boundedness
-([Plancherel boundedness](#prop:plancherel-weight-boundedness))
-guarantees the sum is convergent.
+**Item 1.** Every family of block values occurs, as is shown in the proof for the [curvature-rank mass](#prop:unified-curvature-rank-mass-formula): with $u_\lambda = \tau(e_\lambda)^{-1}$, the element $\rho(\beta_\mathcal{K})^{-1} \sum_\mu P_\mu u_\mu e_\mu$ has the block values $P_\lambda$. Take $P_\lambda = c$ for $\lambda \in \Lambda_k$ and $P_\lambda = 1$ otherwise, and call the element $\mathcal{T}_{k,c}$. It depends on neither the weights nor the coefficients. In the stratum $\Lambda_j$ with $j \neq k$ every summand is $w_\lambda L(1) = 0$. In $\Lambda_k$ the summands are $w_\lambda L(c)$, with sum $L(c) W_k$. Multiplying by $\alpha_k$ gives the formula.
 
-**Coefficient summary.**
-
-See [Table 2](#tbl:mass-tower-coefficient-stratification-table2-data). $\square$
+**Item 2.** By item 1 the $n$ conditions are $\alpha_k L(c_k) W_k = m_k$, one for each unknown. Since $L(c_k) W_k$ is a unit, each has exactly one solution, $\alpha_k = m_k (L(c_k) W_k)^{-1}$. $\square$

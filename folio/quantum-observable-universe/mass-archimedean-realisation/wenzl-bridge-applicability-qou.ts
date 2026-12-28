@@ -1,28 +1,31 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:wenzl-bridge-applicability-qou",
-  proofs: ["prf:wenzl-bridge-applicability-qou-sketch"],
-  renamedFrom: ["prop:wenzl-bridge-applicability-qou"],
-  tracking: ["qou-11n7"],
+export default proposition({
+  label: "prop:wenzl-bridge-applicability-qou",
+  proofs: ["prf:wenzl-bridge-applicability-qou"],
+  renamedFrom: ["conj:wenzl-bridge-applicability-qou"],
   title:
-    "Applicability of the Wenzl bridge in QOU: Temperley--Lieb fullness",
+    "The Markov trace of a quantum observable universe is Wenzl's trace at rank two",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.wenzl_bridge_applicability_qou",
-    validation: "not_checked",
+    ref: "qou:QOU.MassTheory.WenzlBridgeAether.wenzl_bridge_aether",
+    validation: "leanok",
   },
-  uses: ["prop:y-lambda-closed-form-wenzl-bridge", "prop:wenzl-bridge-jimbo-model", "prop:wenzl-bridge-ribbon-trace", "def:quantum-observable-universe", "prop:transcription-fibre-rank-two"],
-  cites: ["chlouveraki2016", "wenzl1988", "juyumaya2004", "kauffman1987", "bichon2003", "goodman-delaharpe-jones1989"],
+  uses: [
+    "thm:crossing-from-loop-value",
+    "prop:wenzl-bridge-jimbo-model",
+    "def:quantum-observable-universe",
+  ],
+  cites: ["wenzl1988", "kauffman1987", "jones1987"],
   tags: [
     "wenzl-bridge",
     "applicability",
-    "schur-weyl-duality",
-    "tannaka-krein",
+    "temperley-lieb",
     "markov-trace",
     "uniqueness",
     "qou-axioms",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Proved, with one hypothesis added (beans qou-skf0, qou-11n7). The conjecture asked for Temperley-Lieb fullness of End(V⊗V) from the axioms alone. That is false: the finite existence model has loop value -2, and its crossing is not a combination of the identity and the cup-cap (Lean `not_kauffman_of_loop_two`). It is true when δ² - 4 is not a zero divisor, by thm:crossing-from-loop-value. Item 3 needs no ribbon or pivotal structure: `eq_tower_of_markov` does not assume that the closure is cyclic. Standard axioms only. The classes SchurWeylSetup, FibreFunctorMarkovTrace and MarkovTraceFamilyOneDim of the former Lean file had no instance; that file is retired to fsh-guts." },
     { kind: "status", date: "2026-12-27", body: "Narrowed on the owner's card of 2026-12-27 (bean qou-11n7, audit docs/audits/2026-12-27-wenzl-bridge-applicability-tl-fullness.md): the open content is now Temperley-Lieb fullness of End(A⊗A) alone. Ribbon, End(1) = R, scalar twist and unit dimension are axioms; the Hecke relation and the parameter z_2 follow from fullness by QOU.BraidsAndKnots.KauffmanTLReduction (sorry-free), and the rescaled ribbon-trace theorem wenzl_bridge_ribbon_trace_scaled (sorry-free) gives uniqueness." },
     { kind: "status", date: "2026-12-25", body: "Narrowed again (bean qou-11n7): Steps 1-3 of the argument (the braiding gives a Hecke action, the normalised ribbon trace is a Markov trace with parameter twist/dimension, and it is the unique one) are proved for every linear ribbon category in prop:wenzl-bridge-ribbon-trace (Lean wenzl_bridge_ribbon_trace). What stays open is that the QOU aether meets that proposition's hypotheses with twist/dimension equal to z_d: linear ribbon structure with End(1) = R, the Hecke relation for the self-braiding of A, scalar twist and dimension, and their ratio." },
     { kind: "status", date: "2026-12-19", body: "Narrowed on the owner's card of 2026-12-19 (bean qou-11n7). Uniqueness of the Markov trace and its agreement with the Wenzl closed form are now proved for the Jimbo model in prop:wenzl-bridge-jimbo-model. What stays open is that the fibre-functor trace of an arbitrary aether is the Jimbo trace (the Tannaka-Krein identification of Step 1 of the sketch)." },
