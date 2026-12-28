@@ -8,7 +8,7 @@ tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-28T04:10:08Z
+updated_at: 2026-12-28T04:27:02Z
 parent: qou-uisz
 ---
 
@@ -194,3 +194,31 @@ Three stay sketches:
 - mass-habiro-plancherel/unified-curvature-rank-mass-formula-proof.ts
 - predicted-spectra/em-coupling-bring-zero-mode-proof.ts
 - predicted-spectra/photon-ir-zero-mode-bring-proof.ts
+
+
+
+## 2026-12-28 04:27Z second slice status
+Finished on the unpushed branch claude/mass-spectra-sketches (backup in /mnt/project-files/mass-sketches/); the owner card is pending. No computed value changes.
+Proved, with Lean and narrative proofs:
+- unified-curvature-rank-mass-formula: the stratified sum is never the trace mass or its logarithm.
+- chirality-residue-mass-term.
+- gravity-spectral-prefactor: the conjecture is false for both readings.
+Kept as sketches, each resting on a physical identification:
+- calibration-cohomology-alignment
+- em-coupling-bring-zero-mode
+- photon-ir-zero-mode-bring
+qou-fq4l and qou-yy58 close when it merges.
+
+## 2026-12-28 04:27Z third slice claimed (session_01Qmmkt96R8sZagXRxRgRnJo)
+Every sketch left on main in mass-archimedean-realisation (6), mass-endomorphism (2) and mass-theory (2):
+- alpha-k-derivation-procedure
+- cyclotomic-depth3-dimension-synthesis
+- cyclotomic-dimension-synthesis-all-depths
+- hook-weight-derivation
+- mass-tower-coefficient-stratification
+- wenzl-bridge-applicability-qou
+- topological-mass-dilogarithm
+- topological-mass
+- hecke-mass-trace
+- three-calibration-inputs
+Each is the -proof block of that name.

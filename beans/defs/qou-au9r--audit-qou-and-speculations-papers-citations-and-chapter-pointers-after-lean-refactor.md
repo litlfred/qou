@@ -1,7 +1,7 @@
 ---
 # qou-au9r
 $schema: bean/1.0.0
-title: Audit the QOU and Speculations papers: citations right, and each relevant section points to its library chapters
+title: 'Audit the QOU and Speculations papers: citations right, and each relevant section points to its library chapters'
 status: todo
 type: task
 priority: normal
