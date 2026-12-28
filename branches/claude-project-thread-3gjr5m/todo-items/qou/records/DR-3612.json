@@ -3,12 +3,12 @@
   "id": "DR-3612",
   "status": "decided",
   "kind": "change-set",
-  "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
-  "decides": "What should N28 say about time?",
-  "statement": "N28 lists both real forms. On SU_q(2) the inner form is the time direction of the metric, on SU_q(1,1) the diagonal loop is, and which one is a choice. This replaces the answer \"Read gravity on the cover\" of the same day. A draft pull request is opened; nothing is merged.",
+  "title": "Open a pull request that states the sign of the Reeb term in N64 and adds N73",
+  "decides": "Open a pull request with this N64 sign wording?",
+  "statement": "N64 states the plus sign of the Reeb second difference on ordinary strands, and a new row N73 states the minus sign on the Higgs strand. Both signs are chosen, not derived; N73 does not fix the size of the Higgs term. The card called the row N72. A second card, 05:53:45Z, approved the merge with both further N64 edits.",
   "topics": [
-    "named-choices",
-    "gravity"
+    "decision-cards",
+    "named-choices"
   ],
   "participants": [
     {
@@ -18,23 +18,23 @@
       "role": "decider"
     },
     {
-      "id": "agent:gravity-on-cover-thread",
-      "name": "Gravity on the universal cover thread agent",
+      "id": "agent:gluon-higgs-lattices-thread",
+      "name": "Find the gluon and Higgs lattices thread agent",
       "kind": "agent",
       "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "List both forms",
+      "label": "Open it with this wording",
       "chosen": true
     },
     {
-      "label": "Adopt the cover",
+      "label": "State only the plus sign",
       "chosen": false
     },
     {
-      "label": "Keep N28 as it is",
+      "label": "Hold, look for Higgs spacing",
       "chosen": false
     }
   ],
@@ -42,11 +42,11 @@
   "sources": [
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEKjzmivGingnkm4oaJSUZe"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVRYZukqx1ErYcNnaUGtds3"
     },
     {
-      "kind": "decision",
-      "ref": "DR-1109"
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4Cfg1bdTSHandSxDKACSgW"
     }
   ],
   "effects": [],
@@ -60,7 +60,7 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
+  "summary": "Open a pull request that states the sign of the Reeb term in N64 and adds N73",
   "createdAt": "2026-12-28",
   "priority": "high",
   "origin": "human",
@@ -81,8 +81,8 @@
       },
       {
         "provider": "agent",
-        "id": "gravity-on-cover-thread",
-        "displayName": "Gravity on the universal cover thread agent"
+        "id": "gluon-higgs-lattices-thread",
+        "displayName": "Find the gluon and Higgs lattices thread agent"
       }
     ],
     "references": [],
