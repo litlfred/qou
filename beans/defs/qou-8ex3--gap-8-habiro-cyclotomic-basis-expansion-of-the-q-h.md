@@ -1,14 +1,13 @@
 ---
 # qou-8ex3
-$schema: bean/1.0.0
 title: 'GAP-8: Habiro / cyclotomic-basis expansion of the q-heat kernel — expand exp(-mu_lambda s_*) in the (q;q)_n basis rather than Taylor (q-dilog-habiro-ring, z-habiro-ring). Fibre-level object per the AGENTS.md Im(q) fibre-vs-observable rule; Garoufalidis et al 3D index (library/topologicalinvariance3dindex/topological.invariance.3Dindex.pdf) is a topologically-invariant q-series candidate of exactly this type. (parent qou-xu6t)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-28T02:25:44Z
-updated_at: 2026-11-29T10:24:54Z
+updated_at: 2026-12-28T05:54:36Z
 parent: qou-avtq
 ---
 
@@ -42,3 +41,8 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: GAP-8: Habiro / cyclotomic-basis expansion of the q-heat kernel — expand exp(-mu_lambda s_*) in the (q;q)_n basis rather than Taylor (q-dilog-habiro-ring, z-habiro-ring). Fibre-level object per the AGENTS.md Im(q) fibre-vs-observable rule; Garoufalidis et al 3D index (library/topologicalinvariance3dindex/topological.invariance.3Dindex.pdf) is a topologically-invariant q-series candidate of exactly this type. (parent qou-xu6t). Status todo; last recorded section before today: "2026-11-29 — claim released (owner card: reset claims quiet > 3 h)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+
+
+## 2026-12-28 05:54Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).

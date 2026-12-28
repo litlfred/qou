@@ -1,7 +1,7 @@
 ---
 # qou-juqp
 title: Derive or refute conj:ckm-three-plus-one-lines (four C5 lines of H^{1,0}(Bring) = three generations + one coupling)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - sm-26
     - ckm
 created_at: 2026-12-18T18:50:00Z
-updated_at: 2026-12-28T05:36:05Z
+updated_at: 2026-12-28T05:54:34Z
 parent: qou-8lxd
 ---
 
@@ -46,3 +46,16 @@ Note: /mnt/project-files/ckm-linking-charge-2026-12-26/note.md.
 
 ## 2026-12-28 05:37Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).
+
+
+
+# qou-juqp (2026-12-28)
+
+Owner card 05:40:51Z "Prove the reduction, keep open". PR 21216, issue 21215.
+New prop:ckm-coupling-line-positivity-bit + Lean QOU/StandardModel/CkmCouplingLinePositivity.lean:
+labelled weak strands + orientation + positive trace of the coupling exponent mark exactly one
+C5 line; dropping any one leaves two; no Galois-invariant rule marks any.
+Bean stays OPEN: why the coupling exponent has positive trace (the unitary Galois class) is not derived.
+
+## 2026-12-28 05:54Z
+The owner chose 'Prove the reduction, keep open'. litlfred/qou#21216 proves that labelled weak strands, the orientation, and the positivity of the trace of the coupling exponent mark exactly one line. It also proves that no Galois-invariant rule marks any line. The bean stays open on why the trace is positive. Claim released.

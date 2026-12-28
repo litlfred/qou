@@ -8,7 +8,7 @@ tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-28T04:27:02Z
+updated_at: 2026-12-28T05:54:35Z
 parent: qou-uisz
 ---
 
@@ -222,3 +222,8 @@ Every sketch left on main in mass-archimedean-realisation (6), mass-endomorphism
 - hecke-mass-trace
 - three-calibration-inputs
 Each is the -proof block of that name.
+
+
+
+## 2026-12-28 05:54Z
+litlfred/qou#21187 (slice 2) is merged. Slice 3 is litlfred/qou#21218, approved by the owner at 05:25Z. It proves five sketches. Five stay sketches, each with a dated reason on its block: the two cyclotomic dimension counts, hook weight, the dilogarithm evaluation, and three calibration inputs.
