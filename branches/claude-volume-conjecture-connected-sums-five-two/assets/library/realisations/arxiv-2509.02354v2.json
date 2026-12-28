@@ -1,0 +1,167 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2509.02354v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-2509.02354v2#theorem:4.5",
+   "kind": "theorem",
+   "number": "4.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.HolonomyBraiding.holonomy_braiding_factorization",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/HolonomyBraiding/Factorization.lean",
+      "line": 281
+     },
+     "package": "qou",
+     "module": "MathlibExt.HolonomyBraiding.Factorization",
+     "href": "en/lean/qou/#/m/MathlibExt.HolonomyBraiding.Factorization/MathlibExt.HolonomyBraiding.holonomy_braiding_factorization",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 4.5** of C. McPhail-Snyder, N. Reshetikhin, *The holonomy braiding for `U_ξ(sl₂)` in\nterms of geometric quantum dilogarithms*, over any commutative ring in which `N` and the elements\n`1 - ω ^ j` with `0 < j < N` are units.\n\n1. The `R`-matrix of a positive crossing intertwines the automorphism of the Weyl algebra, and it is\n   the only such linear map up to a scalar.\n2. The braiding `τ R` of a positive crossing is the product of four operators, each with one quantum\n   dilogarithm: `1/N Z_E (Z_N ⊗ Z_S) Z_W`.\n3. The braiding of the opposite negative crossing is the inverse of `τ R`.\n4. The map `R̄ τ` of a negative crossing is the product `1/N Z̄_E (Z̄_S ⊗ Z̄_N) Z̄_W`.\n\nIn (4) the source prints the powers `ω ^ {± (N-1)(ζ⁰ + ζ¹)}` in `Z̄_E`, `Z̄_N` and `Z̄_S` with the\nopposite signs. With the printed signs the product is not the matrix of Definition 4.4 of the\nsource, and it is not the inverse in (3). The signs here are those of Definition 4.4."
+     },
+     "usedBy": [
+      {
+       "label": "conj:dilog-pentagon-is-associator",
+       "title": "The pentagon coherence descends to the $q$-dilogarithm five-term relation",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-observable-universes/dilog-pentagon-is-associator.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:dilog-pentagon-is-associator"
+      }
+     ]
+    }
+   ],
+   "name": "Factorization of the holonomy braiding into quantum dilogarithms",
+   "excerpt": {
+    "text": "At a log-colored crossing that is not pinched, the holonomy braiding for U_xi(sl2) at a root of unity is 1/N times a product of four operators, each defined by one cyclic quantum dilogarithm: Z_E (Z_N x Z_S) Z_W for a positive crossing, and a similar product for a negative crossing.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-2509.02354v2/theorem-4-5.png",
+    "page": 14,
+    "width": 1039,
+    "height": 285,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2509.02354v2#definition:A",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "33-36",
+    "block": "def-sec-023-01"
+   },
+   {
+    "claim": "arxiv-2509.02354v2#proposition:A",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "33-36",
+    "block": "prop-sec-023-02"
+   },
+   {
+    "claim": "arxiv-2509.02354v2#lemma:A",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "33-36",
+    "block": "lem-sec-023-03"
+   },
+   {
+    "claim": "arxiv-2509.02354v2#theorem:A",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "33-36",
+    "block": "thm-sec-023-04"
+   },
+   {
+    "claim": "arxiv-2509.02354v2#lemma:A",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "33-36",
+    "block": "lem-sec-023-05"
+   },
+   {
+    "claim": "arxiv-2509.02354v2#theorem:A",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "37-39",
+    "block": "thm-sec-025-01"
+   },
+   {
+    "claim": "arxiv-2509.02354v2#theorem:A",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "37-39",
+    "block": "thm-sec-025-03"
+   },
+   {
+    "claim": "arxiv-2509.02354v2#theorem:4.5",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "4.5",
+    "lean": [
+     {
+      "name": "MathlibExt.HolonomyBraiding.holonomy_braiding_factorization",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.HolonomyBraiding.Factorization/MathlibExt.HolonomyBraiding.holonomy_braiding_factorization"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "paper-cited": 7
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 6,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/HolonomyBraiding",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lean/MathlibExt/HolonomyBraiding"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/quantum-observable-universes"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The holonomy braiding for $U_\\xi(\\mathfrak{sl}_2)$ in terms of geometric quantum dilogarithms",
+  "reference": "mcphail-snyder-reshetikhin2025",
+  "authors": [
+   "Calvin McPhail-Snyder",
+   "Nicolai Reshetikhin"
+  ],
+  "issued": "2025",
+  "url": "https://arxiv.org/abs/2509.02354"
+ }
+}

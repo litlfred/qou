@@ -1,0 +1,103 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0611232v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0611232v3#proposition:2.1",
+   "kind": "proposition",
+   "number": "2.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CompactQuantumGroup.amenable_of_polynomialGrowth",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten/PolynomialGrowthAmenable.lean",
+      "line": 38
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.Kesten.PolynomialGrowthAmenable",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.Kesten.PolynomialGrowthAmenable/MathlibExt.CompactQuantumGroup.amenable_of_polynomialGrowth",
+     "description": {
+      "layer": "L2",
+      "text": "**Banica and Vergnioux, Proposition 2.1.** If `A` has polynomial growth, then it is amenable in\nthe discrete quantum group sense."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§2",
+   "excerpt": {
+    "text": "If the volumes of the balls of a finitely generated discrete quantum group are bounded by a polynomial in the radius, the group is amenable.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0611232v3#proposition:2.1",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "2.1",
+    "lean": [
+     {
+      "name": "MathlibExt.CompactQuantumGroup.amenable_of_polynomialGrowth",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.Kesten.PolynomialGrowthAmenable/MathlibExt.CompactQuantumGroup.amenable_of_polynomialGrowth"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0611232v3#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 5,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8/folio/quantum-observable-universe/quantum-observable-universes"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Growth estimates for discrete quantum groups",
+  "reference": "banicavergnioux2009",
+  "authors": [
+   "Teodor Banica",
+   "Roland Vergnioux"
+  ],
+  "issued": "2009",
+  "url": "https://arxiv.org/abs/math/0611232"
+ }
+}

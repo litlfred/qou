@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:markov-prefactor-resummation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-markov-prefactor-resummation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-prefactor-resummation",
+  "kind": "proposition",
+  "title": "The Markov trace of a product of distinct generators, and the resummation of its values",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
+    "papers/quantum-observable-universe/blocks/prop-jones-markov-weights-unique",
+    "papers/quantum-observable-universe/blocks/prop-explicit-alpha-k-h3"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-prefactor-resummation"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "alpha-k",
+    "markov-trace",
+    "resummation",
+    "geometric-series",
+    "q-dilogarithm"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.MarkovPrefactorResummation.markov_prefactor_resummation",
+  "text": "markov-prefactor-resummation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-markov-prefactor-resummation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:markov-prefactor-resummation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-markov-prefactor-resummation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:markov-prefactor-resummation">en/quantum-observable-universe/#prop:markov-prefactor-resummation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.11.230</span> <strong>The Markov trace of a product of distinct generators, and the resummation of its values.</strong> Let <code class="language-math math-inline">R \neq 0</code> be a commutative ring that contains <code class="language-math math-inline">\mathbb{Q}</code>. Let <code class="language-math math-inline">q \in R</code> be a unit such that <code class="language-math math-inline">q^2 + 1</code> is a unit, and let <code class="language-math math-inline">\mathrm{tr}_M</code> be the <a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-ring-level">Markov trace</a> on the algebras <code class="language-math math-inline">H_n(R, q)</code>, with parameter</p>
+<pre><code class="language-math math-display">  z = \frac{q^3}{q^2 + 1} .</code></pre>
+<ol>
+<li>Let <code class="language-math math-inline">\sigma_{i_1}, \dots, \sigma_{i_k}</code> be <code class="language-math math-inline">k</code> distinct generators of <code class="language-math math-inline">H_n(R, q)</code>. Then for every <code class="language-math math-inline">n</code> and in every order</li>
+</ol>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(\sigma_{i_1} \cdots \sigma_{i_k}) = z^k .</code></pre>
+<ol start="2">
+<li>In the formal power series over <code class="language-math math-inline">R</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  \sum_{k \geq 0} z^k x^k = \frac{1}{1 - z x} .</code></pre>
+<ol start="3">
+<li>This series equals <code class="language-math math-inline">1/(1 - x)</code> exactly when <code class="language-math math-inline">q^3 = q^2 + 1</code>.</li>
+<li>This series never equals <code class="language-math math-inline">1 - \mathrm{Li}_2^q(-x)</code>, where <code class="language-math math-inline">\mathrm{Li}_2^q(x) = \sum_{k \geq 1} \frac{x^k}{k\,[k]_q}</code> and the inverse of a non-unit is read as <code class="language-math math-inline">0</code>.</li>
+</ol>
+<p><strong>The prefactors.</strong> The <a href="../../../../../en/quantum-observable-universe/#prop:jones-markov-weights-unique">cycle-type words</a> <code class="language-math math-inline">w_\mu</code> determine every trace on <code class="language-math math-inline">H_n(R, q)</code> when <code class="language-math math-inline">q</code> and the quantum integers up to <code class="language-math math-inline">[n]_q</code> are units. The word <code class="language-math math-inline">w_\mu</code> is a product of <code class="language-math math-inline">k = n - \mathrm{len}(\mu)</code> distinct generators, so its trace is <code class="language-math math-inline">z^k</code>. It depends only on the length <code class="language-math math-inline">k</code>, and not on the class <code class="language-math math-inline">\mu</code> or on <code class="language-math math-inline">n</code>. Taking the whole trace of <code class="language-math math-inline">w_\mu</code> as the prefactor of depth <code class="language-math math-inline">k</code> therefore gives</p>
+<pre><code class="language-math math-display">  \alpha_k = z^k \qquad (0 \leq k \leq n - 1).</code></pre>
+<p>On <code class="language-math math-inline">H_3</code> these are the values <code class="language-math math-inline">1, z, z^2</code> on the three independent classes of the <a href="../../../../../en/quantum-observable-universe/#prop:explicit-alpha-k-h3">explicit computation</a>. That computation also evaluates <code class="language-math math-inline">\sigma_1 - \sigma_2</code>, a sum of commutators, with trace <code class="language-math math-inline">0</code>. With this element in place of <code class="language-math math-inline">w_\mu</code> for <code class="language-math math-inline">k = 1</code> the coefficient of <code class="language-math math-inline">x</code> is <code class="language-math math-inline">0</code>, and the two series in items 3 and 4 fail there as well. The word <code class="language-math math-inline">w_\mu</code> does not lie in one stratum of blocks, and <code class="language-math math-inline">z^k</code> is not the <a href="../../../../../en/quantum-observable-universe/#prop:alpha-k-derivation-procedure">trace of an element of the stratum of depth <code class="language-math math-inline">k</code></a> in general: for <code class="language-math math-inline">n = 3</code> and <code class="language-math math-inline">k = 2</code> every such trace is <code class="language-math math-inline">0</code>.</p>
+<p><strong>Example.</strong> For <code class="language-math math-inline">q = 1</code> we have <code class="language-math math-inline">z = \tfrac12</code>, and the series is <code class="language-math math-inline">1/(1 - \tfrac12 x)</code>. The two other series both start with <code class="language-math math-inline">1 + x</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/markov-prefactor-resummation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/markov-prefactor-resummation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:markov-prefactor-resummation</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Markov trace of a product of distinct generators, and the resummation of its values</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level</li><li>papers/quantum-observable-universe/blocks/prop-jones-markov-weights-unique</li><li>papers/quantum-observable-universe/blocks/prop-explicit-alpha-k-h3</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-markov-prefactor-resummation</dd>
+<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/geckpfeiffer2000</li></ul></dd>
+<dt>tags</dt><dd><ul><li>alpha-k</li><li>markov-trace</li><li>resummation</li><li>geometric-series</li><li>q-dilogarithm</li></ul></dd>
+<dt>leanRef</dt><dd>qou:HeckeTemperleyLieb.MarkovPrefactorResummation.markov_prefactor_resummation</dd>
+<dt>text</dt><dd>markov-prefactor-resummation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
