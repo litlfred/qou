@@ -155,6 +155,23 @@
         },
         "result": "pass",
         "evidence": "The five items and their proofs agree with QOU.Brings.brings_qou_data. The introductory sentences now say that these are data of a quantum observable universe, referred to by the definition and by the structural properties, which is accurate for all five. Lean read, not recompiled here; no Lean file changed."
+      },
+      {
+        "field_hash": {
+          "md": "327c13bee2ae",
+          "ts": "a71f80f03e15",
+          "lean": "30451ccbdf64",
+          "lean_statement": "e5675fb4cf3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ee59e6f02652c6ed5e46a23284d8c528ab98342e",
+        "evidence": "lean ref of prop:brings-is-qou, unchanged",
+        "notes": "Only the last, referring sentence changed; items 1 to 5 still match Lean."
       }
     ],
     "milnor-amalgamated-flow": [
