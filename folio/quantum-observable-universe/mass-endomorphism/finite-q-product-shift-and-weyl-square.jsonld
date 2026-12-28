@@ -13,6 +13,9 @@
   "label": "prop:finite-q-product-shift-and-weyl-square",
   "kind": "proposition",
   "title": "The shift equation of finite q-products and the square of a q-commuting sum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-finite-q-product-shift-and-weyl-square"
   ],

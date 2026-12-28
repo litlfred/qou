@@ -5,7 +5,7 @@ export default proposition({
   title: "The shift equation of finite q-products and the square of a q-commuting sum",
   lean: { ref: "qou:QOU.EightfoldWay.ColourVsCharmBoyleResonanceExceptionalVertexAndQDilog.qPochhammerTrunc_functional_eq_and_depth3" },
   proofs: ["prf:finite-q-product-shift-and-weyl-square"],
-  uses: [],
+  uses: ["def:quantum-dilogarithm-disambiguation"],
   cites: ["faddeev_kashaev1994"],
   tags: ["quantum-dilogarithm", "q-pochhammer", "weyl-algebra"],
   authorNotes: [
