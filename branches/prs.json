@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T02:38:26Z",
- "generatedBy": "preview-index.yml run 52210595917",
+ "generatedAt": "2026-12-28T02:41:37Z",
+ "generatedBy": "preview-index.yml run 52211207258",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,38 @@
   }
  },
  "prs": [
+  {
+   "number": 21118,
+   "title": "The derived atom lies on 3A+Z strands",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "6da8c824355134923fc3103068fbb921995b6ac3",
+   "branch": "claude/derived-atom-strands",
+   "updatedAt": "2026-12-28T02:40:06Z",
+   "createdAt": "2026-12-28T01:21:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21144,
+   "title": "references(qou-m8gh): repoint duplicate citation keys, split georgi1979",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9970982c48a80ea5868b9c32531211125933b699",
+   "branch": "claude/cite-repoint-split-2026-12-28",
+   "updatedAt": "2026-12-28T02:38:35Z",
+   "createdAt": "2026-12-28T02:17:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
+   }
+  },
   {
    "number": 21124,
    "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
@@ -79,20 +111,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
    }
-  },
-  {
-   "number": 21144,
-   "title": "references(qou-m8gh): repoint duplicate citation keys, split georgi1979",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9970982c48a80ea5868b9c32531211125933b699",
-   "branch": "claude/cite-repoint-split-2026-12-28",
-   "updatedAt": "2026-12-28T02:28:53Z",
-   "createdAt": "2026-12-28T02:17:16Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21146,
@@ -147,21 +165,6 @@
    "branch": "claude/nine-pages-q-laplacian-g0novz",
    "updatedAt": "2026-12-28T02:19:35Z",
    "createdAt": "2026-12-28T02:15:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21118,
-   "title": "The derived atom lies on 3A+Z strands",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "6da8c824355134923fc3103068fbb921995b6ac3",
-   "branch": "claude/derived-atom-strands",
-   "updatedAt": "2026-12-28T02:18:02Z",
-   "createdAt": "2026-12-28T01:21:44Z",
    "author": "litlfred",
    "thread": {}
   },
