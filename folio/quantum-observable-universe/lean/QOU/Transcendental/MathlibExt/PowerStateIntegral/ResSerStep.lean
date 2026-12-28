@@ -24,7 +24,7 @@ theorem resSer_step {a : ℕ} (ha : a ≠ 0) {q : ℂ} (hq : ‖q‖ < 1) : ∃ 
   refine ⟨r, r0, fun X z hz => ?_⟩
   have sm : ∀ Y, Summable fun m => Y ^ m * resCoef a q z m := fun Y => by
     obtain ⟨u, hu, hb⟩ := maj ‖Y‖
-    exact hu.of_norm_bounded (hb Y z le_rfl hz)
+    exact hu.of_norm_bounded (hb q Y z le_rfl le_rfl hz)
   have h0 := (sm X).hasSum
   have h1 := (sm (q * X)).hasSum
   have h2 := (sm (q ^ 2 * X)).hasSum
@@ -39,7 +39,7 @@ theorem resSer_step {a : ℕ} (ha : a ≠ 0) {q : ℂ} (hq : ‖q‖ < 1) : ∃ 
     convert ht.mul_left ((-z) ^ a * q ^ a * X) using 1
     ext m
     rw [Finset.prod_range_succ, resCoef]
-    have := pow_ne_zero 3 (nz z hz m)
+    have := pow_ne_zero 3 (nz q le_rfl z hz m)
     generalize ∏ j ∈ Finset.range m, ((-z) ^ a * q ^ ((j + 1) * a) / (1 - q ^ (j + 1) * z) ^ 3) = P
     rw [mul_assoc, mul_assoc P, div_mul_cancel₀ _ this]
     ring
