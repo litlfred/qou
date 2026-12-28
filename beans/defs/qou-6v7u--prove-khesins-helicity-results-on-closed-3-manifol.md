@@ -1,11 +1,11 @@
 ---
 # qou-6v7u
 title: Prove Khesin's helicity results on closed 3-manifolds (helicity03mmj definition 2.1, theorem 2.2)
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T13:41:11Z
-updated_at: 2026-12-28T16:38:19Z
+updated_at: 2026-12-28T17:25:00Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +23,6 @@ The proof on general 3-manifolds is finished and all checks pass. The owner card
 
 ## 2026-12-28 16:38Z
 litlfred/qou#21306 is with the merge manager. Close this bean when it merges.
+
+## 2026-12-28 17:25Z completed
+litlfred/qou#21306 is merged. Definition 2.1 and theorem 2.2 are proved on general 3-manifolds; theorem 2.5 stays with qou-uw6v.

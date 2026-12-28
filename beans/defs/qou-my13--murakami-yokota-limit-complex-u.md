@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-results
 created_at: 2026-12-27T19:55:00Z
-updated_at: 2026-12-28T17:00:00Z
+updated_at: 2026-12-28T17:25:00Z
 parent: qou-sfms
 ---
 
@@ -43,3 +43,6 @@ session_01Qmmkt4y4ks9fy9jda4aR4p, branch claude/project-thread-e5cdx0-nk29 (loca
 - u imaginary, outside pi i Q: the limit exists exactly when log dist(N * 2 pi i/(u + 2 pi i), Z) = o(N).
 The assessment of 00:05Z is out of date: the contour machinery is already in `FigureEightGrowth/`, and a rectangle with one side through the complex saddle point is enough.
 Still missing from the printed theorem: that S(u) is the SL(2, C) Chern-Simons invariant in the sense of Kirk and Klassen.
+
+## 2026-12-28 17:25Z
+One local branch (claude/project-thread-e5cdx0-nk29) now holds this theorem and the rest of Theorem 3 of Riera and Rodriguez (qou-brw5). The checks are running and the owner card for the PR is posted.
