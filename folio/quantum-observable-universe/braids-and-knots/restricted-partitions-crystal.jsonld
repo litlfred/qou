@@ -30,7 +30,7 @@
     "simple-modules",
     "hecke-algebra"
   ],
-  "leanRef": "qou:MisraMiwa.Rows.reach_iff",
+  "leanRef": "qou:QOU.BraidKnot.MurphyRestricted.restricted_partitions_crystal",
   "text": "restricted-partitions-crystal.md",
   "provenance": "authored"
 }
