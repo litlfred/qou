@@ -269,7 +269,7 @@ def main():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "probe.out.json")
     with open(path, "w") as f:
         json.dump(out, f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
-    print(json.dumps({k: out[k] for k in ("Q2_per_extra_Higgs_leg", "Q2_universal", "Q3_comparison")}, indent=1))
+    print(json.dumps({k: out[k] for k in ("Q2_per_extra_Higgs_leg", "Q2_universal", "Q3_comparison")}, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

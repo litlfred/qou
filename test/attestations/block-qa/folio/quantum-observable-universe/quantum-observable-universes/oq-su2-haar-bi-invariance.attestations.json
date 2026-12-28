@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_haar_field_invariance` (block cases), `q_ns_haar_field_invariance_full` (`haarState_fieldPlus_eq_zero`, `haarState_fieldMinus_eq_zero`, `haarState_fieldZero_eq_zero`), `q_ns_haar_coproduct_invariance` (`haarState_leftInvOp`, `haarState_leftConv`, `eq_smul_haarState`, `eq_smul_haarState_of_leftConv`, `qSqNum_ne_zero_of_fieldPlus`, `exists_fieldPlus_ne_zero_of_root`, `not_leftConv_invariant_of_root`)."
+      },
+      {
+        "field_hash": {
+          "md": "96a72ac9342d",
+          "ts": "3a231c6dbe67",
+          "lean": "a72f4c6d0b4c",
+          "lean_statement": "46736586a14c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "772f7280eb116f27ba8dfc4ee52b93d38d56fe84",
+        "evidence": "Page, proof and Lean statement read side by side: the named theorem states every item of the page with the same hypotheses, and the narrative proof follows the same steps."
       }
     ]
   }

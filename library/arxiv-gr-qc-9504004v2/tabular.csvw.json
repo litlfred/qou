@@ -1,0 +1,61 @@
+{
+  "$schema": "folio-tabular-csvw/v1",
+  "doc_id": "arxiv-gr-qc-9504004v2",
+  "source": {
+    "file": "jacobson-1995-thermodynamics-of-spacetime.pdf",
+    "sha256": "85ed65e912baf62c27923dbf0e4b420ed444c4a253cb33f0a7763285b1271c4c",
+    "bytes": 90623,
+    "pages": 9,
+    "text_source": "embedded",
+    "extractor": "pymupdf",
+    "mtime": "2026-12-27T18:21:17Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "note": "tables extracted from the PDF pages by pdf-tables.py — drafts, not checked against the page"
+  },
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  },
+  "tables": [
+    {
+      "url": "tables/table-1.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "5",
+            "titles": "5",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "col-2",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 29,
+        "columns": 2,
+        "source": "measured"
+      },
+      "fac:label": "Table 1",
+      "fac:pages": [
+        1
+      ],
+      "fac:extracted": {
+        "tool": "pdf-tables.py",
+        "version": "b3b9e4012c21",
+        "backend": "pdfplumber",
+        "backendVersion": "0.11.11",
+        "confidence": null,
+        "id": "tab-p001-001",
+        "at": "2026-12-27"
+      }
+    }
+  ]
+}

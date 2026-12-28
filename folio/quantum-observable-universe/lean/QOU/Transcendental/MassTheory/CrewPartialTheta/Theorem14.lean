@@ -3,8 +3,8 @@ import QOU.Transcendental.MassTheory.CrewPartialTheta.Theorem14.MeanTwistChi
 /-!
 # Resurgence of partial theta series: Theorem 1.4
 
--- Ref: [crew-fantini-goswami-osburn-wheeler2023] S. Crew, A. Fantini, A. Goswami, R. Osburn,
--- C. Wheeler, *Resurgence and partial theta series*, arXiv:2304.07001v3, Theorem 1.4.
+-- Ref: [crew2023] S. Crew, V. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence, Habiro
+-- elements and strange identities*, arXiv:2304.07001v3, Theorem 1.4.
 
 The median sum is the partial theta series, by the proof of Theorem 1.2. The limits exist because
 the mean values of `χ(k) e(k² r)` vanish. For this, split the period into coprime parts which belong
@@ -23,10 +23,11 @@ namespace QOU.MassTheory.CrewPartialTheta
 
 variable {s t n m : ℕ}
 
-/-- **Theorem 1.4** of S. Crew, A. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence and
-partial theta series*. Here `χ = chi ℂ s t n m` is the function `χ_{s,t}^{(n,m)}`, `formalSeries M
-    b χ`
-with `M = 2st`, `b = 4st` is the series `𝓕_χ`, and `S` is its median resummation.
+/-- **Theorem 1.4** of S. Crew, V. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence,
+Habiro elements and strange identities*.
+Here `χ = chi ℂ s t n m` is the function `χ_{s,t}^{(n,m)}`,
+`formalSeries M b χ` with `M = 2st`, `b = 4st` is the series `𝓕_χ`, and `S` is its median
+resummation.
 
 For a rational number `α ≠ 0`, the radial limit of `S` at `-1/(2πiα)` exists, the limit of the
 partial

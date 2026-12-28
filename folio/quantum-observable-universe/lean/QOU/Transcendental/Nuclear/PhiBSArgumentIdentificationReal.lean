@@ -27,7 +27,7 @@ declaration names:
   `phiB_eq_cs_phase`, `exists_cs_vanishing` — intermediate-value sign-flip consequences
   and composition with `SDeformedVolumeChannel`.
 
--- Ref: [leitner2026] conj:algebraic-geometric-dilog-equivalence; conj:binding-qbeta-complex-volume
+-- Ref: [leitner2026] rem:faddeev-function-decay-phase; conj:binding-qbeta-complex-volume
 -- Ref: [faddeev1995] L. D. Faddeev, Lett. Math. Phys. 34 (1995), 249–254.
 -/
 

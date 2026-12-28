@@ -30,7 +30,7 @@
     "comultiplication",
     "frobenius-relation"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.TwistedFrobeniusDualBasis.deltaFrob_right_mul_twisted",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.frobenius_comultiplication",
   "text": "frobenius-comultiplication-nakayama.md",
   "provenance": "authored"
 }

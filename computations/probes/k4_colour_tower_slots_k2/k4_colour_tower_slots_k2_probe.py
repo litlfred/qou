@@ -79,6 +79,7 @@ from codata_constants import (  # noqa: E402  (comparison only)
 from he4_all_pairs_formation_probe import ROUTES_A3, ROUTES_HE4  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 X = F2C.X
 T0_NS = time.monotonic_ns()
@@ -748,7 +749,7 @@ def make_slot_k_engine(q: mp.mpf):
                         tmp_cf.write_text(json.dumps({
                             "tr_w": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in chk_tr_w.items()},
                             "tr_dw": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in chk_tr_dw.items()},
-                        }))
+                        }, default=_mpf_strict_json_default))
                         tmp_cf.replace(cf)
 
                 blk_contribs[(p1, pn2)] = (blk_tr_w, blk_tr_dw)
@@ -759,7 +760,7 @@ def make_slot_k_engine(q: mp.mpf):
                     tmp_bf.write_text(json.dumps({
                         "tr_w": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in blk_tr_w.items()},
                         "tr_dw": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in blk_tr_dw.items()},
-                    }))
+                    }, default=_mpf_strict_json_default))
                     tmp_bf.replace(bf)
 
         for (p1, pn2), plist in blocks.items():
@@ -781,7 +782,7 @@ def make_slot_k_engine(q: mp.mpf):
                 "dims": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in dims.items()},
                 "tr_w": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in tr_w.items()},
                 "tr_dw": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in tr_dw.items()},
-            }))
+            }, default=_mpf_strict_json_default))
             tmp_file.replace(cache_file)
         return val
 

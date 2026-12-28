@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:derived-atom",
   label: "rem:gluon-stabiliser-ledger",
-  title: "The gluon ledger: what step 4 enumerates, and why the trefoil loses",
+  title: "The stabiliser ledger: what step 4 enumerates, and why the trefoil loses",
   tags: [
     "gluon",
     "stabiliser",

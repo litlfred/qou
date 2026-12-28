@@ -25,14 +25,13 @@ export default theorem({
       "computations/probes/state-integral-qresidue-holomorphic-blocks-probe.witness.json",
     status: "verified",
   },
-  uses: ["thm:ideal-tetrahedron-law-of-sines"],
+  uses: ["thm:ideal-tetrahedron-law-of-sines", "thm:figure-eight-complement"],
   proofs: ["prf:state-integral-residue-holomorphic-blocks"],
   cites: [
     "andersen-kashaev2014",
     "garoufalidis-kashaev2015",
     "garoufalidis-kashaev2017",
     "beem-dimofte-pasquetti2014",
-    "thurston1978",
   ],
   authorNotes: [
     {

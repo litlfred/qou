@@ -1,0 +1,52 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-weak-mixing-angle-what-is-missing",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:weak-mixing-angle-what-is-missing",
+  "kind": "remark",
+  "title": "What the weak mixing angle still needs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weak-mixing-bidoublet",
+    "papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges",
+    "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
+    "papers/quantum-observable-universe/blocks/prop-strand-order-coupling-ratio",
+    "papers/quantum-observable-universe/blocks/prop-label-trading-one-factor",
+    "papers/quantum-observable-universe/blocks/prop-exchange-from-trace-action",
+    "papers/quantum-observable-universe/blocks/prop-kz-flat-every-n",
+    "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-theorem",
+    "papers/quantum-observable-universe/blocks/prop-dirac-power-expansion",
+    "papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi",
+    "papers/quantum-observable-universe/blocks/prop-fermi-pair-wedge",
+    "papers/quantum-observable-universe/blocks/prop-jimbo-braiding-commutes-with-coproducts",
+    "papers/quantum-observable-universe/blocks/prop-weak-charge-lengths",
+    "papers/quantum-observable-universe/blocks/prop-one-more-strand-symmetry",
+    "papers/quantum-observable-universe/blocks/prop-stokes-area-on-bring",
+    "papers/quantum-observable-universe/blocks/prop-weak-triplet-quadratic-extension",
+    "papers/quantum-observable-universe/blocks/prop-qou-canonical-action",
+    "papers/quantum-observable-universe/blocks/conj-wz-carrier-fibre-surface-mass",
+    "papers/quantum-observable-universe/blocks/ident-two-stage-weinberg-chiral-threshold-rg"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-weak-mixing-bidoublet",
+  "cites": [
+    "references/watts1997",
+    "references/farkas-kra1992",
+    "references/witten1989"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "hypercharge",
+    "unification",
+    "open-problem"
+  ],
+  "text": "weak-mixing-angle-what-is-missing.md",
+  "provenance": "authored"
+}

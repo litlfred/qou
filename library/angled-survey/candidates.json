@@ -16,30 +16,32 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 23,
+  "candidates": 24,
   "by_kind": {
    "theorem": 8,
-   "definition": 5,
+   "definition": 6,
    "proposition": 5,
    "lemma": 4,
    "example": 1
   },
-  "formalization_candidates": 22,
+  "formalization_candidates": 23,
   "by_domain": {
-   "math": 23
+   "math": 24
   },
   "by_evidence_kind": {
    "deductive-proof": 17,
    "axiomatic-definition": 5,
-   "explanatory": 1
+   "explanatory": 1,
+   "definition": 1
   },
   "by_evidence_location": {
-   "in-paper": 20,
+   "in-paper": 21,
    "both": 2,
    "elsewhere": 1
   },
   "by_lean_status": {
-   "unformalized": 22
+   "unformalized": 22,
+   "proved-here": 1
   },
   "needs_lean_proof": 22
  },
@@ -625,6 +627,34 @@
    "lean_status": "unformalized",
    "lean_decls": [],
    "needs_lean_proof": true
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "2.4",
+   "name": "Thurston's gluing equations",
+   "claim_id": "angled-survey#definition:2.4",
+   "statement": "The edge equations say that the logarithms of the shape parameters around each edge have the sum 2 pi i. The completeness equations say that there are closed normal curves that span the first homology of the boundary tori and have the holonomy H = 0.",
+   "claim_domain": "math",
+   "evidence_kind": "definition",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-001-2-gluing-equations.md",
+   "section_title": "Gluing equations",
+   "pages": "4-7",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited definition; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/SpanEquations.lean:completenessEquations_iff_exists_spans",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Statement.lean:EdgeEquations",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Statement.lean:CompletenessEquations"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Given the edge equations, the completeness equations are equivalent to exp H = 1 for every closed normal curve. The form with two simple curves for each torus is part of `futer_gueritaud_proposition_2_5`.",
+   "lean_updated": "2026-12-28 qou-nzd1 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   }
  ]
 }

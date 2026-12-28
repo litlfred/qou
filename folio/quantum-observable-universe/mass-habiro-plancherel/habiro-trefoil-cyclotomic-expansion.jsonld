@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "The Rosso–Jones sum of the trefoil is Habiro's cyclotomic sum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-habiro-coloured-jones-root-value"
+    "papers/quantum-observable-universe/blocks/prop-habiro-coloured-jones-root-value",
+    "papers/quantum-observable-universe/blocks/thm-knot-cyclotomic-expansion"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-habiro-trefoil-cyclotomic-expansion"

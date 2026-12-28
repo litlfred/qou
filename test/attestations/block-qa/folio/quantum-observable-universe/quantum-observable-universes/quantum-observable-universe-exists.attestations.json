@@ -7,6 +7,180 @@
     "path": "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "92e8222e9cb6",
+          "ts": "6d107c613e53",
+          "lean": "69b39aa9bf87"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:55:12.638Z",
+        "reviewed_sha": "2ddd93430a21609842c768a1e983ab7fda5cf639",
+        "severity": "major",
+        "evidence": "The conclusion is the class field `exists_instance`, so it is self-assuming. The witness O_q(SU(2)) breaks the axioms in four ways: (1) it is infinite-dimensional, so it has no coevaluation; (2) it has infinitely many blocks, against axiom 4; (3) its Haar state is KMS, not tracial; (4) it is not symmetric Frobenius. The axiom lemmas below confirm the gaps.",
+        "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "92e8222e9cb6",
+          "ts": "6d107c613e53",
+          "lean": "a3a27399f120",
+          "lean_statement": "070dd24583b8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:07:44.740Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[full review 2026-11-21; Lean changed] The existence theorem no longer returns the class field exists_instance; it is now a sorry citing [kassel1995] and [wenzl1988] (bean qou-6qbv), so the Lean is honest: stated, not proved. The md is unchanged and still names O_q(SU(2)) as the witness, which breaks the axioms in the four ways recorded before. It is infinite-dimensional, so it has no coevaluation. It has infinitely many blocks. Its Haar state is KMS, not tracial. It is not symmetric Frobenius. The Lean docstring itself says the obstruction qou_needs_nongenerating_unit rules out a module-category witness and that the sorry is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "8e111614adda",
+          "ts": "b10be11f9a5c",
+          "lean": "c7ef788222df",
+          "lean_statement": "4fa8560a403b"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:15:28.630Z",
+        "reviewed_sha": "24f603e0ea6b9e761dba24f36be9fede5b1d7fe2",
+        "severity": "minor",
+        "evidence": "quantum-observable-universe-exists.md:1 'C is the category of Z x Z-graded R-modules' vs QFaithfulObservableUniverseWitness.lean:210 'free finite R-modules equipped with ... weight idempotents'",
+        "notes": "Hypotheses and existence conclusion match QOU.Core.QuantumObservableUniverse.exists_instance (sorry-free cone, measurability and O_q(SU(2)) correctly in remarks), but the description of the witness says C is 'the category of Z x Z-graded R-modules', which is not rigid; the Lean witness CartanCat R u has finite free R-modules with finitely supported weight projectors. Fix: write 'the category of finite free Z x Z-graded R-modules (finitely many weights)' in the .md (and the matching sentence of the proof)."
+      },
+      {
+        "field_hash": {
+          "md": "9015ed419e5c",
+          "ts": "b60350f978f3",
+          "lean": "c7ef788222df",
+          "lean_statement": "4fa8560a403b"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:36.463Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "QFaithfulObservableUniverseWitness.lean:2505-2512 QOU.Core.QuantumObservableUniverse.exists_instance proves Nonempty (QuantumObservableUniverse R) under q*qinv=1, IsUnit (q-qinv), IsUnit 6, q^k != 1 (k>=2); measurability (c1=c2=0) is not a field of the Lean structure, and the statement's second paragraph (Rep(U_q sl2), O_q(SU(2)) satisfies the axioms on every finite truncation, fails rigidity) has no Lean counterpart.",
+        "notes": "Core claim agrees: hypotheses match the statement exactly, and the proof term qFaithfulQOU builds the stated CartanCat witness (Lorentzian form, V at (+-1,0), A=End(U)=M2(R) on the null doublet, adjugate antipode, Ad(A) with no invariants, Lambda^2 V = 1); grep finds no sorry/axiom in the cone files (not compiled). Narrative proof explains this same witness. Partial: measurability clause and the quantum-group-triple paragraph are unformalised. Proposed fix: mark those two as remarks (or cite the axiom lemmas as their proofs) and refresh the stale .ts caveat."
+      },
+      {
+        "field_hash": {
+          "md": "8c8bfe7797cd",
+          "ts": "b10be11f9a5c",
+          "lean": "c7ef788222df",
+          "lean_statement": "4fa8560a403b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:14.607Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "notes": "Hypotheses (q unit, q^k != 1 for k >= 2, q - q^-1 and 6 invertible) and the existence conclusion match QOU.Core.QuantumObservableUniverse.exists_instance exactly; the described witness (finite free modules with finitely supported orthogonal Z x Z weight idempotents, weight-preserving maps, V at (+-1,0), A = End(U) on +-(1,1)) is the CartanCat construction qFaithfulQOU, a content-bearing structure with no sorry/axiom in the cone. Measurability and the O_q(SU(2)) triple are marked remarks, and the proof explains each axiom as a weight computation."
+      },
+      {
+        "field_hash": {
+          "md": "24a8365044e1",
+          "ts": "b5f66f40ad04",
+          "lean": "47a25da11612"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-reviewer-notr",
+          "version": "claude-opus-5-5"
+        },
+        "reviewed_at": "2026-12-22T18:33:30.565Z",
+        "reviewed_sha": "51b5a154bcb09c6f22a842877d3cb247ce1eca6e",
+        "evidence": "QuantumObservableUniverse.exists_instance takes exactly the statement's hypotheses (commutative Noetherian R, unit q, q^k != 1 for k >= 2, q - q^{-1} and 6 invertible) and concludes Nonempty QuantumObservableUniverse R via the CartanCat witness qFaithfulQOU that the statement and narrative describe (V at (+-1,0), A = End(U) at +-(1,1), adjugate antipode, adjoint at +-(2,2) with no invariants, vacuum algebra R[x,y]); measurability and the O_q(SU(2)) triple are marked Remarks, as in the Lean.",
+        "notes": "font-only change \\mathbf{Rep} -> \\mathrm{Rep}; re-reviewed"
+      },
+      {
+        "field_hash": {
+          "md": "ee805963be20",
+          "ts": "b10be11f9a5c",
+          "lean": "47a25da11612",
+          "lean_statement": "f963906954cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:38.186Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Statement now assumes R Noetherian; Lean exists_instance takes [IsNoetherianRing R] and builds QOU via qFaithfulQOU, whose new vacuumNoetherian field is discharged by isNoetherianAlg_det after transcribedCoformC_eq (coform e1⊗e0 − e0⊗e1, vacuum algebra R[x,y]); the narrative proof's Observability item now explains condition (b) the same way. Other axioms unchanged. Lean-direct v4.24.0, no sorry, axioms propext/Classical.choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "b8c8c2c263cc",
+          "ts": "deee8aa226b3",
+          "lean": "47a25da11612",
+          "lean_statement": "f963906954cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "author-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "89ad3f696e3f993f5a87b01e6e98db1422abaa2e",
+        "evidence": "Only the second remark changed, which is not part of the proved statement. The statement and QOU.Core.QuantumObservableUniverse.exists_instance are unchanged; the Lean model has duals for all objects, which is stronger than the restricted rigidity condition.",
+        "notes": "Author review by the session that wrote the change, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "56f9a119f510",
+          "ts": "eca092f081cc",
+          "lean": "47a25da11612",
+          "lean_statement": "f963906954cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ee59e6f02652c6ed5e46a23284d8c528ab98342e",
+        "evidence": "lean ref of thm:quantum-observable-universe-exists; statement and witness proof unchanged",
+        "notes": "Only the second remark and the comparison section changed; the proved statement and its proof by the finite model still match Lean."
+      }
+    ],
     "voice-branch-jargon": [
       {
         "result": "pass",
@@ -162,129 +336,6 @@
         "reviewed_at": "2026-07-07T14:26:56.006542Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Proof machinery matches the statement regime."
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
-        "reviewed_at": "2026-07-08T00:54:12.000Z",
-        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "92e8222e9cb6",
-          "ts": "6d107c613e53",
-          "lean": "69b39aa9bf87"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T21:55:12.638Z",
-        "reviewed_sha": "2ddd93430a21609842c768a1e983ab7fda5cf639",
-        "severity": "major",
-        "evidence": "The conclusion is the class field `exists_instance`, so it is self-assuming. The witness O_q(SU(2)) breaks the axioms in four ways: (1) it is infinite-dimensional, so it has no coevaluation; (2) it has infinitely many blocks, against axiom 4; (3) its Haar state is KMS, not tracial; (4) it is not symmetric Frobenius. The axiom lemmas below confirm the gaps.",
-        "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
-      },
-      {
-        "field_hash": {
-          "md": "92e8222e9cb6",
-          "ts": "6d107c613e53",
-          "lean": "a3a27399f120",
-          "lean_statement": "070dd24583b8"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-21",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-21T08:07:44.740Z",
-        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
-        "severity": "major",
-        "evidence": "[full review 2026-11-21; Lean changed] The existence theorem no longer returns the class field exists_instance; it is now a sorry citing [kassel1995] and [wenzl1988] (bean qou-6qbv), so the Lean is honest: stated, not proved. The md is unchanged and still names O_q(SU(2)) as the witness, which breaks the axioms in the four ways recorded before. It is infinite-dimensional, so it has no coevaluation. It has infinitely many blocks. Its Haar state is KMS, not tracial. It is not symmetric Frobenius. The Lean docstring itself says the obstruction qou_needs_nongenerating_unit rules out a module-category witness and that the sorry is unchanged."
-      },
-      {
-        "field_hash": {
-          "md": "8e111614adda",
-          "ts": "b10be11f9a5c",
-          "lean": "c7ef788222df",
-          "lean_statement": "4fa8560a403b"
-        },
-        "result": "warn",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:rc-drain-nz-review2-2026-12-08",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-08T00:15:28.630Z",
-        "reviewed_sha": "24f603e0ea6b9e761dba24f36be9fede5b1d7fe2",
-        "severity": "minor",
-        "evidence": "quantum-observable-universe-exists.md:1 'C is the category of Z x Z-graded R-modules' vs QFaithfulObservableUniverseWitness.lean:210 'free finite R-modules equipped with ... weight idempotents'",
-        "notes": "Hypotheses and existence conclusion match QOU.Core.QuantumObservableUniverse.exists_instance (sorry-free cone, measurability and O_q(SU(2)) correctly in remarks), but the description of the witness says C is 'the category of Z x Z-graded R-modules', which is not rigid; the Lean witness CartanCat R u has finite free R-modules with finitely supported weight projectors. Fix: write 'the category of finite free Z x Z-graded R-modules (finitely many weights)' in the .md (and the matching sentence of the proof)."
-      },
-      {
-        "field_hash": {
-          "md": "9015ed419e5c",
-          "ts": "b60350f978f3",
-          "lean": "c7ef788222df",
-          "lean_statement": "4fa8560a403b"
-        },
-        "result": "warn",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:rc-drain-nz-2026-12-07",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T23:46:36.463Z",
-        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
-        "severity": "minor",
-        "evidence": "QFaithfulObservableUniverseWitness.lean:2505-2512 QOU.Core.QuantumObservableUniverse.exists_instance proves Nonempty (QuantumObservableUniverse R) under q*qinv=1, IsUnit (q-qinv), IsUnit 6, q^k != 1 (k>=2); measurability (c1=c2=0) is not a field of the Lean structure, and the statement's second paragraph (Rep(U_q sl2), O_q(SU(2)) satisfies the axioms on every finite truncation, fails rigidity) has no Lean counterpart.",
-        "notes": "Core claim agrees: hypotheses match the statement exactly, and the proof term qFaithfulQOU builds the stated CartanCat witness (Lorentzian form, V at (+-1,0), A=End(U)=M2(R) on the null doublet, adjugate antipode, Ad(A) with no invariants, Lambda^2 V = 1); grep finds no sorry/axiom in the cone files (not compiled). Narrative proof explains this same witness. Partial: measurability clause and the quantum-group-triple paragraph are unformalised. Proposed fix: mark those two as remarks (or cite the axiom lemmas as their proofs) and refresh the stale .ts caveat."
-      },
-      {
-        "field_hash": {
-          "md": "8c8bfe7797cd",
-          "ts": "b10be11f9a5c",
-          "lean": "c7ef788222df",
-          "lean_statement": "4fa8560a403b"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:rc-drain-nz-review3-2026-12-08",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-08T00:42:14.607Z",
-        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
-        "notes": "Hypotheses (q unit, q^k != 1 for k >= 2, q - q^-1 and 6 invertible) and the existence conclusion match QOU.Core.QuantumObservableUniverse.exists_instance exactly; the described witness (finite free modules with finitely supported orthogonal Z x Z weight idempotents, weight-preserving maps, V at (+-1,0), A = End(U) on +-(1,1)) is the CartanCat construction qFaithfulQOU, a content-bearing structure with no sorry/axiom in the cone. Measurability and the O_q(SU(2)) triple are marked remarks, and the proof explains each axiom as a weight computation."
-      },
-      {
-        "field_hash": {
-          "md": "24a8365044e1",
-          "ts": "b5f66f40ad04",
-          "lean": "47a25da11612"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "independent-reviewer-notr",
-          "version": "claude-opus-5-5"
-        },
-        "reviewed_at": "2026-12-22T18:33:30.565Z",
-        "reviewed_sha": "51b5a154bcb09c6f22a842877d3cb247ce1eca6e",
-        "evidence": "QuantumObservableUniverse.exists_instance takes exactly the statement's hypotheses (commutative Noetherian R, unit q, q^k != 1 for k >= 2, q - q^{-1} and 6 invertible) and concludes Nonempty QuantumObservableUniverse R via the CartanCat witness qFaithfulQOU that the statement and narrative describe (V at (+-1,0), A = End(U) at +-(1,1), adjugate antipode, adjoint at +-(2,2) with no invariants, vacuum algebra R[x,y]); measurability and the O_q(SU(2)) triple are marked Remarks, as in the Lean.",
-        "notes": "font-only change \\mathbf{Rep} -> \\mathrm{Rep}; re-reviewed"
       }
     ],
     "proof-rater-strategy-clarity": [

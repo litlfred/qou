@@ -42,11 +42,8 @@ value group: a non-perturbative datum, invisible to each
 $\varepsilon^{n}$ truncation, like a beyond-all-orders term of a
 transseries.
 
-**Scope.** The equivalence is a re-grading, not a new theorem. By
-Mostow rigidity the volume series $\mathrm{Vol} = \sum_n \Phi_n$
-converges in $\mathbb{R}$ ([Chern–Simons evaluation
-faithfulness](#conj:cs-evaluation-faithfulness)), so the archimedean
-value is recovered by the standard part and no surreal arithmetic is
-needed to evaluate it. The depth-$\omega$ statement is a single graded
+**Scope.** The equivalence is a re-grading, not a new theorem. It says
+nothing about hyperbolic volumes: a volume has [no contributions above
+level 0](#rem:tangent-tower-evaluation) of the brane tower. The depth-$\omega$ statement is a single graded
 witness for perpetuity, not an archimedean
 obligation.

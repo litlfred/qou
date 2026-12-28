@@ -57,18 +57,15 @@ section, rather than a colimit of local pieces, enforces the
 aether-level constraint that the central action vanishes at
 saturated $n$.
 
-**Implications for the conjecture**
+**What this asks of the mass endomorphism**
 
-[Mass endomorphism conjecture](#conj:mass-endomorphism) (the open
-problem of finding a closed-form NF for $\Phi_{\mathrm{mass}}$) takes
-the following form in this view: find the categorical global
+In this view, to describe $\Phi_n$ is to find the categorical global
 section that satisfies the saturated-shell global-neutrality
-constraint, rather than local NF generators combined by tensor
-product. This form constructs the magic-number ladder as a
-structural prediction rather than a numerical phenomenon.
+constraint, rather than to combine local generators by tensor product.
 
-This remark interprets the [mass endomorphism conjecture](#conj:mass-endomorphism) only. It makes no
-new logical claim. The mathematical content resides in the
+This remark interprets the
+[categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)
+only. It makes no new logical claim. The mathematical content resides in the
 saturated-shell
 and [shell-condensation](../mass-archimedean-realisation/homological-shell-condensation.md)
 conjectures, which are themselves conditional on this global-section

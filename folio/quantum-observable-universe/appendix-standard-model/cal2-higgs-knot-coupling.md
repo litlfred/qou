@@ -1,4 +1,4 @@
-The canonical particle–knot table assigns the figure-eight knot $4_1$ to the Higgs mass mechanism, through which $\mathrm{Cal}_q$ enters; the torus link $T(2,8)$ of [the electroweak triplet](#ident:electroweak-higgs-torus-link-triplet) carries the Higgs doublet, and the Higgs boson is its bar-even part $A_+$. The assignment of $4_1$ has structural content of its own, since $4_1$ is amphichiral, matching a scalar field that is its own conjugate. Read against that table, the muon-to-electron :refterm[aether]{#aether} relation
+The canonical particle–knot table assigns the figure-eight knot $4_1$ to the Higgs mass mechanism, through which $\mathrm{Cal}_q$ enters; the torus link $T(2,8)$ of [the electroweak triplet](#ident:electroweak-higgs-torus-link-triplet) is the mass word of the Higgs boson. The assignment of $4_1$ has structural content of its own, since $4_1$ is amphichiral, matching a scalar field that is its own conjugate. Read against that table, the muon-to-electron :refterm[aether]{#aether} relation
 
 $$
   \frac{\mathfrak{m}_\mu}{\mathfrak{m}_e} \;=\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}

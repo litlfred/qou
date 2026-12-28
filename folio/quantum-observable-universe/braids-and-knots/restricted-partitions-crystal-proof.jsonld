@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-restricted-partitions-crystal",
     "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted"
   ],
+  "leanRef": "qou:QOU.BraidKnot.MurphyRestricted.restricted_partitions_crystal",
   "leanVerified": true,
   "text": "restricted-partitions-crystal-proof.md",
   "provenance": "authored"

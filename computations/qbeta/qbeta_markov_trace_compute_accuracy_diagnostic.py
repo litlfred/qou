@@ -48,6 +48,11 @@ def main() -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]
                            / "tools" / "qou-substrate" / "python"))
     from qou_substrate.witness import WitnessBuilder
+    from qou_substrate.precision import set_compute_dps
+
+    # The witness records mp.dps as its compute precision; pin it so the
+    # record matches the package default rather than mpmath's 15 (qou-gjkv).
+    set_compute_dps()
 
     print("=" * 78)
     print("Q_β Markov compute-accuracy diagnostic")

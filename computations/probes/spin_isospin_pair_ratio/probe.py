@@ -15,6 +15,7 @@ set_compute_dps(30)
 from q_parameter import q_at
 from codata_constants import M_E_MEV
 from tetrahedral_3d_simplicial_binding import compute_k2_slot1_invariants
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 q0 = q_at(30); hbar = 1 - 1 / q0; m_e = mp.mpf(str(M_E_MEV))
 s1 = compute_k2_slot1_invariants(q0, work_dps=95)
@@ -30,5 +31,5 @@ out = {"w_pn": mp.nstr(w_pn, 10), "w_like": mp.nstr(w_like, 10), "V10": mp.nstr(
        "B2_pairs": mp.nstr(B2, 8), "B4_pairs": mp.nstr(B4, 8), "ratio_pairs": mp.nstr(B4 / B2, 8),
        "B2_AME": str(ame2), "B4_AME": str(ame4), "ratio_AME": mp.nstr(r_ame, 8),
        "V01_over_V10_needed": mp.nstr((r_ame - 3) / 3, 8), "V01_over_V10_derived": mp.nstr(V01 / V10, 8)}
-print(json.dumps(out, indent=1))
-json.dump(out, open(Path(__file__).with_name("probe.out.json"), "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+json.dump(out, open(Path(__file__).with_name("probe.out.json"), "w"), indent=1, default=_mpf_strict_json_default)

@@ -1,21 +1,21 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T10:59:12.177316+00:00",
-  "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
+  "computedAt": "2026-12-27T19:15:47.031632+00:00",
+  "commitSha": "bc5eac3444604b642592aa868dab4923f020dcab",
   "assertions": [
     {
       "name": "alpha_cosh_h_z_step_correction_rel_err",
-      "computed": "0.285268010533895750192992018795890854630813916588725320964678",
+      "computed": "0.0308158148474819598732923006285915844212370726506107504495804",
       "expected": 0.0,
       "passed": false,
       "tolerance": "0.001",
       "unit": "rel_err",
-      "source": "Phase 5b refinement: α ≈ [3]_q² · cosh(h) at q_0. Empirical α = 12.168064; [3]_q² · cosh(h) = 9.467336; rel.err = 28.5268% (conj:alpha-cosh-h-z-step-correction)."
+      "source": "Phase 5b refinement: α ≈ [3]_q² · cosh(h) at q_0. Empirical α = 9.175593; [3]_q² · cosh(h) = 9.467336; rel.err = 3.0816% (conj:alpha-cosh-h-z-step-correction)."
     },
     {
       "name": "per_N_factor_matches_inv_z_to_4",
-      "computed": "0.257523760044931875973850231488794119039145558410242193497842",
+      "computed": "0.257523748937519736613520915430130096483080610972333505912735",
       "expected": 0.0,
       "passed": false,
       "tolerance": "0.025",
@@ -24,29 +24,29 @@
     },
     {
       "name": "two_factor_rel_std_below_phase3_baseline",
-      "computed": "0.107270014643874687127598357831242319845041968544122560217913",
+      "computed": "0.111054437506864940956774083096746207649763137458289552960278",
       "expected": 0.0,
       "passed": false,
       "tolerance": "0.1",
       "unit": "rel_std",
-      "source": "Phase 3 baseline rel_std = 1.398; this script's two-factor closure achieves rel_std = 0.1073 on the 4 atoms with one fit parameter (α)."
+      "source": "Phase 3 baseline rel_std = 1.398; this script's two-factor closure achieves rel_std = 0.1111 on the 4 atoms with one fit parameter (α)."
     },
     {
       "name": "zero_param_closure_max_rel_err",
-      "computed": "0.416883819371850450062377161191290825244434961109214370639426",
+      "computed": "1.57493219775156055975184883887725098225959068542300761394668",
       "expected": 0.0,
       "passed": false,
       "tolerance": "0.03",
       "unit": "rel_err",
-      "source": "Zero-parameter substrate-derived formula |Δ_λ*(K)| = (Vol_hyp(K) / [8]_q) · [3]_q^(2(Z-1)) · (q^{1/2}+q^{-1/2})^(4N) reproduces empirical |Δ_λ*| to max rel.err. 41.69% on the 4 atoms."
+      "source": "Zero-parameter substrate-derived formula |Δ_λ*(K)| = (Vol_hyp(K) / [8]_q) · [3]_q^(2(Z-1)) · (q^{1/2}+q^{-1/2})^(4N) reproduces empirical |Δ_λ*| to max rel.err. 157.49% on the 4 atoms."
     }
   ],
   "allPassed": false,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "delta-lambda-z4N-phase4",
   "scriptFile": "delta_lambda_z4N_phase4.py",
   "scriptHash": "6ce2fa6544c5",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -55,14 +55,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -79,152 +79,152 @@
   },
   "data": {
     "vol_hyp": {
-      "D": 12.776095504236459,
-      "T": 12.77609523096569,
-      "3He": 12.5540911654301,
-      "4He": 12.55407716263457
+      "D": 26.157655178535062,
+      "T": 42.34906417957876,
+      "3He": 36.124170806911565,
+      "4He": 52.31557477794889
     },
     "empirical_best_abs_delta": {
-      "D": 24.200079832887265,
-      "T": 475.80625738481564,
-      "3He": 285.2253465475204,
-      "4He": 5770.152694369129
+      "D": 24.200081464669665,
+      "T": 475.80627421401186,
+      "3He": 285.22535209090466,
+      "4He": 5770.152755546241
     },
     "per_N_step": {
       "predicted_inv_z_to_4": 16.08729367536101,
-      "empirical_T_over_D": 19.661350733984257,
-      "empirical_He4_over_He3": 20.23015403158703,
-      "rel_err_T_over_D": 0.22216645824631168,
-      "rel_err_He4_over_He3": 0.2575237600449319
+      "empirical_T_over_D": 19.661350103662002,
+      "empirical_He4_over_He3": 20.23015385289883,
+      "rel_err_T_over_D": 0.2221664190649387,
+      "rel_err_He4_over_He3": 0.2575237489375197
     },
     "per_Z_step_empirical": {
-      "He3_over_D_corrected": 11.994556356186198,
-      "He4_over_T_corrected": 12.341572630101378,
-      "alpha_avg": 12.168064493143788
+      "He3_over_D_corrected": 8.534384795458788,
+      "He4_over_T_corrected": 9.81680044219766,
+      "alpha_avg": 9.175592618828224
     },
     "test_pure_N": {
       "V_values": {
-        "D": 205.53280040111144,
-        "T": 3306.466449249284,
-        "3He": 201.9613514055292,
-        "4He": 3249.0079471957974
+        "D": 420.8058807159213,
+        "T": 10959.980912438603,
+        "3He": 581.1401445496892,
+        "4He": 13539.323999184473
       },
       "ratios": {
-        "D": 0.11774315236137074,
-        "T": 0.14390173458219876,
-        "3He": 1.4122768765534794,
-        "4He": 1.7759737089437773
+        "D": 0.05750889560644405,
+        "T": 0.043413056830602155,
+        "3He": 0.49080304426726284,
+        "4He": 0.4261773154918074
       },
-      "rel_std": 0.8613854585877788
+      "rel_std": 0.8069558876716375
     },
     "test_two_factor": {
-      "alpha_used": 12.168064493143788,
+      "alpha_used": 9.175592618828224,
       "V_values": {
-        "D": 205.53280040111144,
-        "T": 3306.466449249284,
-        "3He": 2457.478749024955,
-        "4He": 39534.13824021517
+        "D": 420.8058807159213,
+        "T": 10959.980912438603,
+        "3He": 5332.305220834896,
+        "4He": 124231.3213508409
       },
       "ratios": {
-        "D": 0.11774315236137074,
-        "T": 0.14390173458219876,
-        "3He": 0.11606421689737428,
-        "4He": 0.14595367323574482
+        "D": 0.05750889560644405,
+        "T": 0.043413056830602155,
+        "3He": 0.05349006485533587,
+        "4He": 0.04644684362046499
       },
-      "rel_std": 0.10727001464387469,
-      "constant_c": 0.13091569426917216
+      "rel_std": 0.11105443750686494,
+      "constant_c": 0.05021471522821177
     },
     "alpha_categorical_candidates": [
       {
-        "expr": "[10]_q",
-        "value": 11.89427522820017,
-        "rel_err": 0.02250064216029486
-      },
-      {
-        "expr": "[11]_q",
-        "value": 13.554643199995049,
-        "rel_err": 0.11395228120565447
-      },
-      {
-        "expr": "[9]_q",
-        "value": 10.363517588144814,
-        "rel_err": 0.14830188531756738
-      },
-      {
         "expr": "[3]_q^2",
         "value": 9.26414748385942,
-        "rel_err": 0.2386506918105676
+        "rel_err": 0.009651133034119417
       },
       {
         "expr": "[8]_q",
         "value": 8.945689817864391,
-        "rel_err": 0.264822287644438
+        "rel_err": 0.02505590761430219
       },
       {
         "expr": "[2]_q · [4]_q",
         "value": 8.26414748385942,
-        "rel_err": 0.32083303071610675
-      },
-      {
-        "expr": "(1/z)^4",
-        "value": 16.08729367536101,
-        "rel_err": 0.3220914209014547
+        "rel_err": 0.09933365318535703
       },
       {
         "expr": "(1/z)^3",
         "value": 8.032712854092495,
-        "rel_err": 0.33985286989409014
+        "rel_err": 0.12455650683428902
+      },
+      {
+        "expr": "[9]_q",
+        "value": 10.363517588144814,
+        "rel_err": 0.1294657488257467
       },
       {
         "expr": "[7]_q",
         "value": 7.625342037132497,
-        "rel_err": 0.373331556433723
+        "rel_err": 0.16895372823272783
+      },
+      {
+        "expr": "[10]_q",
+        "value": 11.89427522820017,
+        "rel_err": 0.2962950429810099
       },
       {
         "expr": "[6]_q",
         "value": 6.388086592175452,
-        "rel_err": 0.4750121027239065
+        "rel_err": 0.3037957484002546
+      },
+      {
+        "expr": "[3]_q · [2]_q",
+        "value": 6.120579277915064,
+        "rel_err": 0.3329499758570693
+      },
+      {
+        "expr": "[5]_q",
+        "value": 5.220441275326898,
+        "rel_err": 0.431051323637167
       }
     ],
     "zero_param_closure": {
       "formula": "|Δ_λ*(K)| ≈ (Vol_hyp(K) / [8]_q) · [3]_q^(2(Z-1)) · (q^{1/2}+q^{-1/2})^(4N)",
       "predicted": {
-        "D": 22.975623410356338,
-        "T": 369.61559327111104,
-        "3He": 209.15097477715207,
-        "4He": 3364.6694007817523
+        "D": 47.04007061317721,
+        "T": 1225.1688953658672,
+        "3He": 601.8281560744941,
+        "4He": 14021.31047621617
       },
       "rel_err_per_atom": {
-        "D": 0.05059720591776405,
-        "T": 0.22318046991933796,
-        "3He": 0.26671673009149577,
-        "4He": 0.41688381937185043
+        "D": 0.9437980273683062,
+        "T": 1.5749321977515605,
+        "3He": 1.1100093370475863,
+        "4He": 1.4299721463593766
       },
-      "max_rel_err": 0.41688381937185043
+      "max_rel_err": 1.5749321977515605
     },
     "alpha_cosh_h_refinement": {
-      "alpha_empirical": 12.168064493143788,
+      "alpha_empirical": 9.175592618828224,
       "qint_3_sq": 9.26414748385942,
       "cosh_h": 1.0219328133414665,
       "alpha_qint3sq_cosh_h": 9.467336301390725,
-      "rel_err": 0.2852680105338958
+      "rel_err": 0.03081581484748196
     },
     "upstream_witness_hashes": [
       {
         "path": "delta-lambda-jsj-phase3.witness.json",
-        "sha256": "d9625b0a3c2a4786f992a93e6ee83f0b54ad06ce6144f3504898d05a52d5f90a",
-        "size_bytes": 6414,
-        "commitSha": "7b873928612b64247aed4ea863616754cd9a366b",
-        "scriptCommitSha": "d882d17218e4ba101e32cf5905bce4f9b4ccfb81",
-        "computedAt": "2026-08-30T13:17:36.793086+00:00"
+        "sha256": "db2324f71b63b30c0fce382c7b7f6ce1f87c69eb2d60d2dc3b39ae722be7737e",
+        "size_bytes": 5693,
+        "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
+        "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+        "computedAt": "2026-12-20T10:59:47.353362+00:00"
       },
       {
         "path": "delta-lambda-empirical-tabulation.witness.json",
-        "sha256": "efabc1a90d3927aa2a39861f67f3bb6a2f7461aa587e8a85d84f5e54dc9af39a",
+        "sha256": "92831372f969040519d9d15a8787fc4b1526ab918faff928c5176e18ae251a3b",
         "size_bytes": 31851,
-        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
-        "computedAt": "2026-12-16T08:02:03.615270+00:00"
+        "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+        "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+        "computedAt": "2026-12-22T22:11:28.657763+00:00"
       }
     ]
   },
