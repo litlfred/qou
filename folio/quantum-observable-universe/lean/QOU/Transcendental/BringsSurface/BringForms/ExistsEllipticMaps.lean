@@ -39,8 +39,10 @@ namespace RiemannSurfaceField
 variable {X : CompactRiemannSurface}
 
 /-- The coordinate `b` as a linear form. -/
-def cbL : (Fin 5 → ℂ) →ₗ[ℂ] ℂ :=
-  LinearMap.proj 0 + LinearMap.proj 1 - LinearMap.proj 2 - LinearMap.proj 3
+def cbL : (Fin 5 → ℂ) →ₗ[ℂ] ℂ where
+  toFun := cb
+  map_add' v w := by simp only [cb, Pi.add_apply]; ring
+  map_smul' c v := by simp only [cb, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
 
 theorem cbL_apply (v : Fin 5 → ℂ) : cbL v = cb v := rfl
 
