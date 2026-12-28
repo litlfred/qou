@@ -253,6 +253,63 @@ theorem metric_EKbar (hstar : ∀ f, star (d f) = d' (star f)) {ρ : Aˣ} (hρ :
   simp only [Derivation.leibniz, smul_eq_mul, h2, deriv_inv]
   linear_combination (-(2 * ↑ρ⁻¹)) * mul_logD d h
 
+/-- **The curvature term of a twisted Dolbeault operator on a surface**, every item of
+`prop:twisted-dolbeault-square`, for two commuting derivations of a commutative ring exchanged by an
+involution, a real unit `ρ` (the metric) and a real unit `h` (the squared length of a frame of `E`).
+(1) The square of the Dolbeault operator. (2) The curvature of products and of powers of `K`, and the two
+terms for `Kⁿ ⊗ L`. (3) The spin^c form, and the case `h² = ρ⁻¹`. (4) The two adjoints.
+(5) The metric `y⁻²`, in general and with the values of the upper half-plane. -/
+theorem twisted_dolbeault_square (hc : ∀ f, d (d' f) = d' (d f))
+    (hstar : ∀ f, star (d f) = d' (star f)) {ρ h : Aˣ} (hρ : star (ρ : A) = ρ)
+    (hh : star (h : A) = h) :
+    (∀ x : A × A, (2 : A) • dolbeaultDirac d d' ρ h (dolbeaultDirac d d' ρ h x) =
+      (lapE d d' ρ h x.1 - meanCurv d d' ρ h * x.1,
+        lapEKbar d d' ρ h x.2 + (gaussCurv d d' ρ + meanCurv d d' ρ h) * x.2)) ∧
+    ((∀ k l : Aˣ, meanCurv d d' ρ (k * l) = meanCurv d d' ρ k + meanCurv d d' ρ l) ∧
+      (∀ n : ℤ, meanCurv d d' ρ (ρ ^ (-n)) = -(n * gaussCurv d d' ρ)) ∧
+      ∀ (l : Aˣ) (n : ℤ),
+        -meanCurv d d' ρ (ρ ^ (-n) * l) = n * gaussCurv d d' ρ - meanCurv d d' ρ l ∧
+        gaussCurv d d' ρ + meanCurv d d' ρ (ρ ^ (-n) * l) =
+          (1 - n) * gaussCurv d d' ρ + meanCurv d d' ρ l) ∧
+    ((meanCurv d d' ρ (h * h * ρ) = 2 * meanCurv d d' ρ h + gaussCurv d d' ρ ∧
+        2 * -meanCurv d d' ρ h = gaussCurv d d' ρ - meanCurv d d' ρ (h * h * ρ) ∧
+        2 * (gaussCurv d d' ρ + meanCurv d d' ρ h) =
+          gaussCurv d d' ρ + meanCurv d d' ρ (h * h * ρ)) ∧
+      (h * h = ρ⁻¹ → 2 * -meanCurv d d' ρ h = gaussCurv d d' ρ ∧
+        2 * (gaussCurv d d' ρ + meanCurv d d' ρ h) = gaussCurv d d' ρ)) ∧
+    ((∀ s t : A, ρ * (2 * h * ↑ρ⁻¹ * (d' s * star t)) - ρ * (h * (s * star (dbarStar d ρ h t))) =
+        d' (2 * (h * (s * star t)))) ∧
+      (∀ s t : A, ρ * (h * (lapE d d' ρ h s * star t)) -
+          2 * (h * (conn d (logD d h) s * star (conn d (logD d h) t) +
+            conn d' 0 s * star (conn d' 0 t))) =
+        -(d (2 * (h * (conn d' 0 s * star t))) + d' (2 * (h * (conn d (logD d h) s * star t))))) ∧
+      ∀ s t : A, ρ * (2 * h * ↑ρ⁻¹ * (lapEKbar d d' ρ h s * star t)) -
+          2 * (2 * h * ↑ρ⁻¹ * (conn d (logD d h) s * star (conn d (logD d h) t) +
+            conn d' (-logD d' ρ) s * star (conn d' (-logD d' ρ) t))) =
+        -(d (2 * (2 * h * ↑ρ⁻¹ * (conn d' (-logD d' ρ) s * star t))) +
+          d' (2 * (2 * h * ↑ρ⁻¹ * (conn d (logD d h) s * star t))))) ∧
+    ∀ y : Aˣ, d' (d (y : A)) = 0 →
+      gaussCurv d d' (y ^ (-2 : ℤ)) = -(4 * (d (y : A) * d' (y : A))) ∧
+      ∀ i : A, i * i = -1 → 2 * d (y : A) = -i → 2 * d' (y : A) = i →
+        gaussCurv d d' (y ^ (-2 : ℤ)) = -1 := by
+  have hr : star (2 * h * ↑ρ⁻¹ : A) = 2 * h * ↑ρ⁻¹ := by
+    have h1 : star (↑ρ⁻¹ : A) = ↑ρ⁻¹ := by
+      have h2 : star (↑ρ⁻¹ : A) * ρ = 1 := by
+        rw [← hρ, ← star_mul', Units.inv_mul, star_one]
+      calc star (↑ρ⁻¹ : A) = star (↑ρ⁻¹ : A) * (ρ * ↑ρ⁻¹) := by rw [Units.mul_inv, mul_one]
+        _ = ↑ρ⁻¹ := by rw [← mul_assoc, h2, one_mul]
+    rw [star_mul', star_mul', h1, hh, star_ofNat]
+  refine ⟨two_dolbeaultDirac_sq d d' hc ρ h, ⟨meanCurv_mul d d' ρ, meanCurv_canonical d d' ρ,
+    fun l n => ?_⟩, ⟨spinc_terms d d' ρ h, spin_terms d d'⟩,
+    ⟨dbarStar_adjoint hstar hρ hh, fun s t => ?_, fun s t => ?_⟩, fun y hy => ?_⟩
+  · rw [meanCurv_mul, meanCurv_canonical]
+    constructor <;> ring
+  · exact roughLap_adjoint hstar hh (metric_E h) s t
+  · exact roughLap_adjoint hstar hr (metric_EKbar hstar hρ h) s t
+  · refine ⟨gaussCurv_halfPlane d d' y hy, fun i hi h1 h2 => ?_⟩
+    rw [gaussCurv_halfPlane d d' y hy]
+    linear_combination (-(2 * d' (y : A))) * h1 + i * h2 + hi
+
 end Adjoint
 
 end MathlibExt.DolbeaultTwist

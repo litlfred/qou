@@ -1,4 +1,4 @@
-The argument is conditional on [the unified mass formula](#conj:unified-curvature-rank-mass-formula), a conjecture, for the identification of each Bethe--Weizsäcker term with its stratum; the completeness of the Wedderburn enumeration is not given a source; and the comparison of each projection $\alpha_k$ with its Bethe--Weizsäcker coefficient is open (Table 2).
+The argument assumes, for the [curvature-rank mass](#prop:unified-curvature-rank-mass-formula), the identification of each Bethe--Weizsäcker term with its stratum; the completeness of the Wedderburn enumeration is not given a source; and the comparison of each projection $\alpha_k$ with its Bethe--Weizsäcker coefficient is open (Table 2).
 
 By the spectral-sequence collapse
 ([spectral-sequence collapse](#prop:spectral-sequence-collapse)) and
@@ -9,7 +9,7 @@ R \cdot e_\lambda$.  By the Wedderburn-enumeration completeness
 (enumeration), every
 $\lambda \vdash n$ enters exactly one stratum.  The unified mass
 formula
-([unified mass formula](#conj:unified-curvature-rank-mass-formula))
+([unified mass formula](#prop:unified-curvature-rank-mass-formula))
 identifies each historical Bethe--Weizsäcker term with its
 $k$-stratum, and Plancherel boundedness
 ([Plancherel boundedness](#prop:plancherel-weight-boundedness))

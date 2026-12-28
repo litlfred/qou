@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "a633fff1a1a308971603def07ed0a8468e715768",
         "evidence": "Reread after a wording change of the closing sentence (the Hermitian connection of L is flat); items 1-5 unchanged and as in MathlibExt.DolbeaultTwist."
+      },
+      {
+        "field_hash": {
+          "md": "65c07be914f3",
+          "ts": "015890e44ea3",
+          "lean": "3f0a72eb40b6",
+          "lean_statement": "2c6829046c07"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7c97af50f1bb88dadf647a666b5aaf240e01bccb",
+        "evidence": "lean.ref names one theorem that states every item; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
       }
     ]
   }
