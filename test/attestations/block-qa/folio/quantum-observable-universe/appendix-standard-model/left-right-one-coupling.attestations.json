@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/left-right-one-coupling",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/left-right-one-coupling"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "76af50dc5fc1",
+          "ts": "b9206b602833",
+          "lean": "41376056bdf6",
+          "lean_statement": "1f0f8067a102"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "5687569ab5f8b419cd269b12e62e61427349eca6",
+        "evidence": "Two blind reviews compared items 1-3, the hypotheses and the narrative proof with the bundle left_right_one_coupling; norms, group orders 24, 120 and 1920 recomputed.",
+        "notes": "First round asked for the explicit form in item 3 and weaker wording; both fixed; second round passed."
+      }
+    ]
+  }
+}
