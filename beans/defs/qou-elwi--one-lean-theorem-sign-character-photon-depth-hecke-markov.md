@@ -33,3 +33,5 @@ Signed on three clauses:
 3. **Casimir polynomial.** The last paragraph says that `p_k` projects on the part of highest weight `n - 2k`, and that `C` is a polynomial in `J` with coefficients in `R`. The theorem has neither. `casimir-highest-weight.lean` proves both (`highest_weight_every_item`): `p_k` is the identity on everything that `E, F, K, K⁻¹` generate from a highest weight vector of weight `n - 2k`, and `0` on the others. Add it.
 
 The files are in the project folder `second-readings/`, with the same three axioms.
+
+**Three clauses settled, read at 5b4a7b9390.** (1) The proof of the Hecke-Markov page now says which measures are stationary, and `stationary_iff` proves it; the docstrings are corrected. (2) `cells_every_item` proves that the tetrahedra of nearest neighbours are the `t(v)` and their mirror images, and the bound `2A`. (3) `highest_weight_every_item` proves the last paragraph of the Casimir page. The author notes name the three theorems. All five pages are signed, with no open clause. Compiled here; axioms propext, Classical.choice, Quot.sound.
