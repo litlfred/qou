@@ -31,7 +31,7 @@
     "podles-sphere",
     "askey-wilson"
   ],
-  "leanRef": "qou:QOU.BringSystoleSkein.casimir",
+  "leanRef": "qou:QOU.SystoleTorus.systole_torus_every_item",
   "text": "bring-systole-torus-skein.md",
   "provenance": "authored"
 }
