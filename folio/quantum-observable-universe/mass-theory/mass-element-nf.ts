@@ -7,7 +7,7 @@ export default proposition({
   label: "prop:mass-element-nf",
   lean: { ref: "qou:QOU.MassTheory.Backing.MassElementNF.mass_element_nf" },
   title: "Normal form of the Hecke mass element",
-  uses: ["conj:mass-endomorphism", "def:hecke-mass-element", "prop:descent-eigenspaces"],
+  uses: ["def:hecke-mass-element", "prop:descent-eigenspaces"],
   proofs: ["prf:mass-element-nf"],
   tags: [
     "mass",

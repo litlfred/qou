@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:garside-amphichirality-and-strong-cp-vanishing",
   lean: {
-    ref: "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.level2_and_level3_gluonZPow_bar_odd_zero",
+    ref: "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.garside_amphichirality_and_bar_odd_trace",
     validation: "leanok",
   },
   title:
@@ -37,6 +37,7 @@ export default theorem({
     "markov-trace",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.garside_amphichirality_and_bar_odd_trace. Axioms propext, Classical.choice, Quot.sound at most. Issue #21162." },
     {
       kind: "status",
       date: "2026-12-17",

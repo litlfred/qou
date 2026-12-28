@@ -1,8 +1,8 @@
 {
   "engine": "mpmath-80dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T12:52:09.307433+00:00",
-  "commitSha": "5f5a375148698debdab67831e13ae0c18bd5a505",
+  "computedAt": "2026-12-27T17:32:07.771209+00:00",
+  "commitSha": "18ffc805259a34247e318768d6b0e5b782a47d7b",
   "assertions": [
     {
       "name": "diophantine_genus4_uniqueness_T29_T35",
@@ -78,7 +78,7 @@
     },
     {
       "name": "hadron_line_two_ln_t_eq_neg_alpha_B",
-      "computed": "9.47150596462117e-82",
+      "computed": "8.81261859316927e-82",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-75",
@@ -134,11 +134,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 152,
+  "durationMs": 111,
   "computation": "alpha-em-t35-linchpin",
   "scriptFile": "alpha_em_t35_linchpin_probe.py",
-  "scriptHash": "80a45a06c76b",
-  "scriptCommitSha": "fe8105192eb847827c99d2e0abac5047bd762605",
+  "scriptHash": "c8ef88c325be",
+  "scriptCommitSha": "9ff610d0ad0071d921c769145cf43b1ffa11bc63",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -147,14 +147,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -509,19 +509,19 @@
       ]
     },
     "part_c_hadron_line_and_two_term_positivity": {
-      "t_hadron_q0": "0.99635797204748542135841101122612198927453625016803",
-      "two_ln_t_q0": "-0.0072973525669966067337392953197430139234843218192128",
-      "one_minus_t_sq_q0": "0.0072707915374222597492813741829578860369599103999386",
-      "jet2_lower_alpha_minus_half_alpha2": "0.0072707268897530807508550533817755881970311052214338",
-      "jet3_upper_alpha_minus_half_alpha2_plus_sixth_alpha3": "0.0072707916554044744400108264691425100010495860323269",
-      "jet_lower_slack": "6.4647669178998426321e-8",
-      "jet_upper_slack": "1.1798221469072945229e-10",
+      "t_hadron_q0": "0.99635797204872550168446226326289157435035483371484",
+      "two_ln_t_q0": "-0.0072973525645073802492015084482298335431840448953852",
+      "one_minus_t_sq_q0": "0.0072707915349511319115990164153079613941413176302187",
+      "jet2_lower_alpha_minus_half_alpha2": "0.0072707268872820190295909461442438360137092388412642",
+      "jet3_upper_alpha_minus_half_alpha2_plus_sixth_alpha3": "0.0072707916529333464414057784997818679031212310285057",
+      "jet_lower_slack": "6.4647669112882008070e-8",
+      "jet_upper_slack": "1.1798221452980676208e-10",
       "weak_vertex_t1_q0": "1.1874806131459626461071158300792049240880255765815",
       "weak_vertex_t2_uniform_q0": "-5.4404085133653571401e-83",
       "weak_vertex_t2_lepton_first_q0": "-0.038152199383152817076569937568061550824247874589088",
-      "W_two_term_N1_monodromy": "1.1872022030958574295414397795401058761736669882348",
-      "W_two_term_N2_chordal_jet": "1.1872032164575535718461917331888495674796247563320",
-      "W_two_term_N3_lagrangian_reeb": "1.1846707097528799664094209458060445339948488579043",
+      "W_two_term_N1_monodromy": "1.1872022030959523990065876897477396943619388158671",
+      "W_two_term_N2_chordal_jet": "1.1872032164576478508081562497935544714010635123731",
+      "W_two_term_N3_lagrangian_reeb": "1.1846707097538384627792808358843971478455059266134",
       "kappa_Wplus_lepton_first": "-0.0476357228301858487906838878488",
       "kappa_Wminus_lepton_first": "-0.0444447148551790820999041968012",
       "var_P3_Wplus": "0.107081986193696886982610311457",
@@ -530,33 +530,33 @@
       "cauchy_schwarz_slack_Wminus": "0.00086111885478117199283",
       "gatermann_parrilo_psd_checks": {
         "N1_monodromy_alpha": {
-          "c_em": "0.007297352566996606733739295",
-          "c_em_mul_kappa_plus": "-0.00034761466427559556807",
-          "c_em_mul_kappa_minus": "-0.00032432875403787329526",
-          "dressed_eig_Wplus_3": "0.99965238533572440443",
-          "dressed_eig_Wplus_21": "1.0001738073321377978",
-          "dressed_eig_Wminus_3": "0.99967567124596212670",
-          "dressed_eig_Wminus_21": "1.0001621643770189366",
+          "c_em": "0.007297352564507380249201508",
+          "c_em_mul_kappa_plus": "-0.00034761466415701946519",
+          "c_em_mul_kappa_minus": "-0.00032432875392724033394",
+          "dressed_eig_Wplus_3": "0.99965238533584298053",
+          "dressed_eig_Wplus_21": "1.0001738073320785097",
+          "dressed_eig_Wminus_3": "0.99967567124607275967",
+          "dressed_eig_Wminus_21": "1.0001621643769636202",
           "gatermann_parrilo_psd_holds": true
         },
         "N2_chordal_jet_1_minus_t2": {
-          "c_em": "0.007270791537422259749281374",
-          "c_em_mul_kappa_plus": "-0.00034634941043270760590",
-          "c_em_mul_kappa_minus": "-0.00032314825665218146490",
-          "dressed_eig_Wplus_3": "0.99965365058956729239",
-          "dressed_eig_Wplus_21": "1.0001731747052163538",
-          "dressed_eig_Wminus_3": "0.99967685174334781854",
-          "dressed_eig_Wminus_21": "1.0001615741283260907",
+          "c_em": "0.007270791534951131911599016",
+          "c_em_mul_kappa_plus": "-0.00034634941031499364515",
+          "c_em_mul_kappa_minus": "-0.00032314825654235289279",
+          "dressed_eig_Wplus_3": "0.99965365058968500635",
+          "dressed_eig_Wplus_21": "1.0001731747051574968",
+          "dressed_eig_Wminus_3": "0.99967685174345764711",
+          "dressed_eig_Wminus_21": "1.0001615741282711764",
           "gatermann_parrilo_psd_holds": true
         },
         "N3_lagrangian_alpha_over_hbarq": {
-          "c_em": "0.07364984033721190999377382",
-          "c_em_mul_kappa_plus": "-0.0035083633807908680132",
-          "c_em_mul_kappa_minus": "-0.0032733461529168497534",
-          "dressed_eig_Wplus_3": "0.99649163661920913199",
-          "dressed_eig_Wplus_21": "1.0017541816903954340",
-          "dressed_eig_Wminus_3": "0.99672665384708315025",
-          "dressed_eig_Wminus_21": "1.0016366730764584249",
+          "c_em": "0.07364984031208894499157420",
+          "c_em_mul_kappa_plus": "-0.0035083633795941174157",
+          "c_em_mul_kappa_minus": "-0.0032733461518002667376",
+          "dressed_eig_Wplus_3": "0.99649163662040588258",
+          "dressed_eig_Wplus_21": "1.0017541816897970587",
+          "dressed_eig_Wminus_3": "0.99672665384819973326",
+          "dressed_eig_Wminus_21": "1.0016366730759001334",
           "gatermann_parrilo_psd_holds": true
         }
       }

@@ -3,11 +3,12 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-h1-mod-two",
   title: "First cohomology of the Bring map over a ring with 2 = 0",
-  lean: { ref: "qou:QOU.BringsSurface.BringH1ModTwo.h1Equiv2_equivariant" },
+  lean: { ref: "qou:QOU.BringsSurface.BringH1ModTwo.bring_h1_mod_two_every_item" },
   cites: ["edge1978", "braden-disney-hogg-2022"],
   tags: ["brings-surface", "regular-map", "cellular-cohomology", "characteristic-two", "symmetric-group"],
   proofs: ["prf:bring-h1-mod-two"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BringsSurface.BringH1ModTwo.bring_h1_mod_two_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21185." },
     {
       kind: "status",
       date: "2026-12-26",

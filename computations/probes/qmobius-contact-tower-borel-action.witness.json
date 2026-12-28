@@ -1,6 +1,7 @@
 {
   "description": "q-M\u00f6bius contact tower vs saddle-predicted Borel action Vol(4_1)/pi \u2014 bean qou-4cb9, PR #4122",
   "computation": "Kashaev sin-form sum (Lean kashaevProd_eq_sin echo); exact 4x4 volume-limit solve; consecutive-ratio Borel-action inverse on main-witness kappa rungs",
+  "scriptFile": "computations/probes/qmobius_contact_tower_borel_action_probe.py",
   "generated": "2026-07-19T17:55:25+00:00",
   "parameters": {
     "dps": 80,

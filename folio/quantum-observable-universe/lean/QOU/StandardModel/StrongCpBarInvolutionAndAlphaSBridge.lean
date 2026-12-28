@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Non-Circular Strong-CP `θ̄_QCD = 0` Bar-Involution Protection (`N26 + N37` / `n2EDM` Falsifier) & `α_s(M_Z)` Structural Bridge
@@ -82,23 +83,6 @@ namespace QOU.StandardModel.StrongCpBarInvolutionAndAlphaSBridge
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le hle
-    rw [hq] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hmul : q * (1 - qi) = q - 1 := by linear_combination -hq
-  rcases le_or_gt (1 - qi) 0 with hle | hpos
-  · have h1 : q * (1 - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le hle
-    rw [hmul] at h1
-    linarith
-  · linarith
 
 private lemma lt_of_pos_mul_lt_left {a x y : R} (ha : 0 < a) (h : a * x < a * y) : x < y := by
   have hpos : 0 < a * (y - x) := by
@@ -651,8 +635,8 @@ theorem alphas_asymptotic_freedom_and_threshold_bracketing
     (lt_trans hu_IR hu2_gt) hu3_gt ha2 ha3
   have hs3 := inv_lt (u_IR + qcdBeta0x3 3 5 * L) (u_IR + qcdBeta0x3 4 5 * L) a_3 a_4
     (lt_trans (lt_trans hu_IR hu2_gt) hu3_gt) hu4_gt ha3 ha4
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hq hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hq3_gt3 : 3 < qDim3 q qi := by
     rw [hcas.2.2.1]
     have hh : 0 < (q - qi) ^ 2 := pow_pos (by linarith) 2

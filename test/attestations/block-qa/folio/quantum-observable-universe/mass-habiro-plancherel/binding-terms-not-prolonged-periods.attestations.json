@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/binding-terms-not-prolonged-periods",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/binding-terms-not-prolonged-periods"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b07653c4b824",
+          "ts": "2775c5dbdbec"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: normalised_no_const_rel, raw_no_const_rel, body_no_const_rel (HasConstRel is a relation with constants not all zero, valid from some index on), for weights with w(m+1) >= w(m)+1; qInteger_step gives this for both q-integer conventions and q >= 1 (p = 1, p = 1/q). f_m = [m]! b_m has the stated recurrence; at q = 1 it is the involution numbers. Lean assumes positivity of the sequences, which follows from b_0 = b_1 = 1. Item 2: binding_terms_not_periods for any finitely generated module, a finite-dimensional real space is a case. Item 3: every_sequence_is_period, shift and evaluation at 0. The narrative follows the same two-step estimates. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T13:31:15.000Z",
+        "reviewed_sha": "96a22b6b18476de46829fc135ed5269196429ef5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "b07653c4b824",
+          "ts": "2775c5dbdbec"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: normalised_no_const_rel, raw_no_const_rel, body_no_const_rel (HasConstRel is a relation with constants not all zero, valid from some index on), for weights with w(m+1) >= w(m)+1; qInteger_step gives this for both q-integer conventions and q >= 1 (p = 1, p = 1/q). f_m = [m]! b_m has the stated recurrence; at q = 1 it is the involution numbers. Lean assumes positivity of the sequences, which follows from b_0 = b_1 = 1. Item 2: binding_terms_not_periods for any finitely generated module, a finite-dimensional real space is a case. Item 3: every_sequence_is_period, shift and evaluation at 0. The narrative follows the same two-step estimates. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T13:31:15.000Z",
+        "reviewed_sha": "96a22b6b18476de46829fc135ed5269196429ef5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

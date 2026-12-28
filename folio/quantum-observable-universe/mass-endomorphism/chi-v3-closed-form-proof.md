@@ -1,4 +1,4 @@
-**Formal proof of the $V_{(3)}$ per-irrep character difference closed form.**
+**Proof of the $V_{(3)}$ per-irrep character difference closed form.**
 
 $$
   \boxed{

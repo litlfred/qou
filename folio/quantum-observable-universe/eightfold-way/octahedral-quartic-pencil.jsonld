@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-octahedral-quartic-pencil",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:octahedral-quartic-pencil",
+  "kind": "proposition",
+  "title": "The plane quartics with the symmetry of the cube, and no invariant pair of points",
+  "cites": [
+    "references/klein1884ikosaeder"
+  ],
+  "tags": [
+    "eightfold",
+    "klein-quartic",
+    "invariant-theory"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.OctahedralQuartics.octahedral_quartic_pencil",
+  "text": "octahedral-quartic-pencil.md",
+  "provenance": "authored"
+}

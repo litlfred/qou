@@ -5,16 +5,17 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Parameterized `𝔰𝔲(3) ⊕ 𝔰𝔲(2)` Commutant and `5̄ ⊕ 10` Trace Ratio over `[Field K]` (`qou-txc1` Part (b))
+# Parameterized `𝔰𝔲(3) ⊕ 𝔰𝔲(2)` Commutant and `5̄ ⊕ 10` Trace Ratio (`qou-txc1` Part (b))
 
-Pure algebraic `[Field K] [CharZero K]` formalization (`0 sorry`, `0 axiom`) of the re-scoped
+Pure algebraic formalization (`0 sorry`, `0 axiom`) of the re-scoped
 `qou-txc1` commutant and trace-ratio targets (`owner-rulings.md` row 43):
 
 1. **Section 1 (relocated to `QOU.Transcendental.StandardModel.Su3Su2U1Z6ComplexGroupIso`, `epic qou-dk7p`):**
    Complex unitary group isomorphism `(SU(3) × SU(2) × U(1)) ⧸ ker φ ≃* S(U(3) × U(2))` with `ker φ ≃* ℤ/6ℤ`.
 
 2. **Section 2 — Commutant of `𝔰𝔩₃(K) ⊕ 𝔰𝔩₂(K)` in `𝔰𝔩₅(K)` and Parameterized Trace Ratio on `5̄ ⊕ 10`:**
-   - Over any `[Field K] [CharZero K]` (`AGENTS.md` §7c), proves that the traceless commutant of
+   - Over any commutative ring `K` in which `2` is invertible (`[CommRing K] [Invertible (2 : K)]`,
+     `AGENTS.md` §7c), proves that the traceless commutant of
      `sl3_oplus_sl2 K` inside `Matrix (Fin 5) (Fin 5) K` is strictly 1-dimensional, spanned by
      `Y0 K = diag(-2, -2, -2, 3, 3)` (`mem_traceless_commutant_sl3_sl2_iff`).
    - Leaving the commutant normalization `α : K` as an **explicit free parameter** per the
@@ -23,6 +24,11 @@ Pure algebraic `[Field K] [CharZero K]` formalization (`0 sorry`, `0 axiom`) of 
      `tr10_Q_sq α = 3 * tr5_Q_sq α` and the parameterized trace ratio on `5̄ ⊕ 10`:
      `tr5bar10_T3_sq K / tr5bar10_Q_sq α = 1 / (1 + 60 * α ^ 2)`,
      which equals `3 / 8` if and only if `α ^ 2 = 1 / 36` (`α = ±1/6`).
+   - The charge matrix, its weights, the commutant theorem and every trace identity without a
+     fraction (`tr5bar10_T3_sq`, `tr5bar10_Q_sq`) hold at ring level; the `_invOf` lemmas state the
+     traces carrying `1/2` with `⅟2`. The statements that name a fraction (`tr5_T3_sq`,
+     `tr5_Q_sq`, `tr10_T3_sq`, `tr10_Q_sq`, both trace-ratio theorems) are kept over a field of
+     characteristic zero, as specialisations.
 
 3. **Section 3 — part (c):** the former carrier `BringKummerSU5EmbeddingHypothesis` was satisfied
    by `α = 1/6` and is retired (2026-11-27). Part (c) is now the flavour `W` construction,
@@ -39,7 +45,7 @@ open Matrix
 
 section ParameterizedCommutantTraceRatio
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The 11-dimensional block-diagonal traceless Lie subalgebra `𝔰𝔩₃(K) ⊕ 𝔰𝔩₂(K)` inside
 `Matrix (Fin 5) (Fin 5) K` (colour indices `{0, 1, 2}`, weak indices `{3, 4}`). -/
@@ -53,8 +59,8 @@ def Y0 (K : Type*) [Ring K] : Matrix (Fin 5) (Fin 5) K :=
   Matrix.diagonal ![-2, -2, -2, 3, 3]
 
 /-- Weak third-isospin generator `T₃ = diag(0, 0, 0, 1/2, -1/2) ∈ 𝔰𝔩₃(K) ⊕ 𝔰𝔩₂(K)`. -/
-def T3 (K : Type*) [Field K] : Matrix (Fin 5) (Fin 5) K :=
-  Matrix.diagonal ![0, 0, 0, (1 : K) / 2, -((1 : K) / 2)]
+def T3 (K : Type*) [CommRing K] [Invertible (2 : K)] : Matrix (Fin 5) (Fin 5) K :=
+  Matrix.diagonal ![0, 0, 0, ⅟(2 : K), -⅟(2 : K)]
 
 /-- `Y0 K` is traceless (`Tr(Y₀) = 0`). -/
 theorem trace_Y0 : (Y0 K).trace = 0 := by
@@ -62,7 +68,7 @@ theorem trace_Y0 : (Y0 K).trace = 0 := by
   ring
 
 /-- `T3 K` lies in `sl3_oplus_sl2 K` and is traceless. -/
-theorem T3_mem_sl3_oplus_sl2 : T3 K ∈ sl3_oplus_sl2 K := by
+theorem T3_mem_sl3_oplus_sl2 [Invertible (2 : K)] : T3 K ∈ sl3_oplus_sl2 K := by
   refine ⟨?_, ?_, ?_⟩
   · intro i j hij
     have hne : i ≠ j := by intro h; subst h; exact iff_not_self hij
@@ -76,8 +82,9 @@ def elemMat (K : Type*) [Ring K] (a b : Fin 5) : Matrix (Fin 5) (Fin 5) K :=
 
 theorem elemMat_diag_eq_zero (a b c : Fin 5) (hab : a ≠ b) :
     elemMat K a b c c = 0 := by
-  simp only [elemMat, ite_eq_right_iff, one_ne_zero, imp_false, not_and]
-  intro h1 h2
+  simp only [elemMat]
+  rw [if_neg]
+  rintro ⟨h1, h2⟩
   exact hab (h1.symm.trans h2)
 
 theorem mul_elemMat_col (Y : Matrix (Fin 5) (Fin 5) K) (a b i : Fin 5) :
@@ -98,8 +105,9 @@ theorem elemMat_mem_sl3_oplus_sl2 (a b : Fin 5) (hab : a ≠ b)
     elemMat K a b ∈ sl3_oplus_sl2 K := by
   refine ⟨?_, ?_, ?_⟩
   · intro i j hij
-    simp only [elemMat, ite_eq_right_iff, one_ne_zero, imp_false, not_and]
-    intro hia hjb
+    simp only [elemMat]
+    rw [if_neg]
+    rintro ⟨hia, hjb⟩
     subst hia; subst hjb
     tauto
   · simp [elemMat_diag_eq_zero a b _ hab]
@@ -108,7 +116,7 @@ theorem elemMat_mem_sl3_oplus_sl2 (a b : Fin 5) (hab : a ≠ b)
 /-- **Exact 1D Commutant Theorem (`qou-txc1` Part (b), `2026-11-22` Rescope):**
 A traceless `5 × 5` matrix `Y` commutes with every `X ∈ sl3_oplus_sl2 K` if and only if
 `Y = α • Y0 K` for some free normalization scalar `α : K`. -/
-theorem mem_traceless_commutant_sl3_sl2_iff [CharZero K] (Y : Matrix (Fin 5) (Fin 5) K) :
+theorem mem_traceless_commutant_sl3_sl2_iff [Invertible (2 : K)] (Y : Matrix (Fin 5) (Fin 5) K) :
     ((∀ X ∈ sl3_oplus_sl2 K, Y * X = X * Y) ∧ Y.trace = 0) ↔
       ∃ α : K, Y = α • Y0 K := by
   constructor
@@ -137,33 +145,32 @@ theorem mem_traceless_commutant_sl3_sl2_iff [CharZero K] (Y : Matrix (Fin 5) (Fi
     have hd1 : Y 1 1 = Y 0 0 := h01.2.symm
     have hd2 : Y 2 2 = Y 0 0 := (h12.2.symm).trans hd1
     have hd4 : Y 4 4 = Y 3 3 := h34.2.symm
-    refine ⟨-(Y 0 0) / 2, ?_⟩
+    refine ⟨-(⅟(2 : K) * Y 0 0), ?_⟩
     have hsum : 2 * Y 3 3 = -(3 * Y 0 0) := by
       rw [hd1, hd2, hd4] at htr5
       calc 2 * Y 3 3 = (Y 0 0 + Y 0 0 + Y 0 0 + Y 3 3 + Y 3 3) - 3 * Y 0 0 := by ring
         _ = 0 - 3 * Y 0 0 := by rw [htr5]
         _ = -(3 * Y 0 0) := by ring
-    have h2 : (2 : K) ≠ 0 := two_ne_zero
-    have hY33 : Y 3 3 = (-(Y 0 0) / 2) * 3 := by
-      calc Y 3 3 = (2 * Y 3 3) / 2 := by
-            rw [div_eq_mul_inv]; linear_combination -Y 3 3 * mul_inv_cancel₀ h2
-        _ = (-(3 * Y 0 0)) / 2 := by rw [hsum]
-        _ = (-(Y 0 0) / 2) * 3 := by ring
+    have e2 : ⅟(2 : K) * 2 = 1 := invOf_mul_self _
+    have hY33 : Y 3 3 = -(⅟(2 : K) * Y 0 0) * 3 := by
+      linear_combination (⅟(2 : K)) * hsum - Y 3 3 * e2
+    have hY00 : Y 0 0 = -(⅟(2 : K) * Y 0 0) * -2 := by
+      linear_combination -Y 0 0 * e2
     ext i j
     fin_cases i <;> fin_cases j
-    · simp [Y0]
+    · simpa [Y0] using hY00
     · exact (h12.1 0 (by decide)).trans (by simp [Y0])
     · exact (h20.1 0 (by decide)).trans (by simp [Y0])
     · exact (h34.1 0 (by decide)).trans (by simp [Y0])
     · exact (h43.1 0 (by decide)).trans (by simp [Y0])
     · exact (h01.1 1 (by decide)).trans (by simp [Y0])
-    · simp [Y0, hd1]
+    · simpa [Y0, hd1] using hY00
     · exact (h20.1 1 (by decide)).trans (by simp [Y0])
     · exact (h34.1 1 (by decide)).trans (by simp [Y0])
     · exact (h43.1 1 (by decide)).trans (by simp [Y0])
     · exact (h01.1 2 (by decide)).trans (by simp [Y0])
     · exact (h12.1 2 (by decide)).trans (by simp [Y0])
-    · simp [Y0, hd2]
+    · simpa [Y0, hd2] using hY00
     · exact (h34.1 2 (by decide)).trans (by simp [Y0])
     · exact (h43.1 2 (by decide)).trans (by simp [Y0])
     · exact (h01.1 3 (by decide)).trans (by simp [Y0])
@@ -193,22 +200,20 @@ theorem mem_traceless_commutant_sl3_sl2_iff [CharZero K] (Y : Matrix (Fin 5) (Fi
 
 /-- Parameterized charge generator `Q(α) = T₃ + α • Y₀` on the fundamental `5` (`K⁵`), keeping the
 hypercharge / commutant scale `α : K` completely free. -/
-def Q5 (α : K) : Matrix (Fin 5) (Fin 5) K := T3 K + α • Y0 K
+def Q5 [Invertible (2 : K)] (α : K) : Matrix (Fin 5) (Fin 5) K := T3 K + α • Y0 K
 
 /-- Weight `q_i(α) = (Q5 α)_{ii}` on the `5` representation. -/
-def qWeight5 (α : K) (i : Fin 5) : K := Q5 α i i
+def qWeight5 [Invertible (2 : K)] (α : K) (i : Fin 5) : K := Q5 α i i
 
 /-- Third-isospin weight `(T₃)_{ii}` on the `5` representation. -/
-def t3Weight5 (K : Type*) [Field K] (i : Fin 5) : K := T3 K i i
+def t3Weight5 (K : Type*) [CommRing K] [Invertible (2 : K)] (i : Fin 5) : K := T3 K i i
 
-/-- Quadratic trace `Tr_5(T₃²) = 1 / 2` on the fundamental `5`. -/
-theorem tr5_T3_sq [CharZero K] : (T3 K * T3 K).trace = (1 : K) / 2 := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
+/-- Quadratic trace `Tr_5(T₃²) = ⅟2` on the fundamental `5`, over any commutative ring in which
+`2` is invertible. -/
+theorem tr5_T3_sq_invOf [Invertible (2 : K)] : (T3 K * T3 K).trace = ⅟(2 : K) := by
+  have e2 : ⅟(2 : K) * 2 = 1 := invOf_mul_self _
   simp [T3, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_five]
-  have e2 := mul_inv_cancel₀ h2
-  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
-  generalize (2 : K)⁻¹ = t at *
-  · linear_combination (t) * e2
+  linear_combination (⅟(2 : K)) * e2
 
 /-- Quadratic trace `Tr_5(Y₀²) = 30` on the fundamental `5`. -/
 theorem tr5_Y0_sq : (Y0 K * Y0 K).trace = 30 := by
@@ -216,17 +221,16 @@ theorem tr5_Y0_sq : (Y0 K * Y0 K).trace = 30 := by
   norm_num
 
 /-- Orthogonality `Tr_5(T₃ · Y₀) = 0` on the fundamental `5`. -/
-theorem tr5_T3_Y0 : (T3 K * Y0 K).trace = 0 := by
+theorem tr5_T3_Y0 [Invertible (2 : K)] : (T3 K * Y0 K).trace = 0 := by
   simp [T3, Y0, Matrix.trace, Matrix.diag, Fin.sum_univ_five]
 
-/-- Parameterized quadratic trace `Tr_5(Q(α)²) = 1 / 2 + 30 α²` on `5` (and identically on `5̄`). -/
-theorem tr5_Q_sq [CharZero K] (α : K) : (Q5 α * Q5 α).trace = (1 : K) / 2 + 30 * α ^ 2 := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
+/-- Parameterized quadratic trace `Tr_5(Q(α)²) = ⅟2 + 30 α²` on `5` (and identically on `5̄`), over
+any commutative ring in which `2` is invertible. -/
+theorem tr5_Q_sq_invOf [Invertible (2 : K)] (α : K) :
+    (Q5 α * Q5 α).trace = ⅟(2 : K) + 30 * α ^ 2 := by
+  have e2 : ⅟(2 : K) * 2 = 1 := invOf_mul_self _
   simp [Q5, T3, Y0, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_five]
-  have e2 := mul_inv_cancel₀ h2
-  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
-  generalize (2 : K)⁻¹ = t at *
-  · linear_combination (t) * e2
+  linear_combination (⅟(2 : K)) * e2
 
 /-- Quadratic trace `Tr_{10}(X²)` of a diagonal weight `w : Fin 5 → K` on the exterior square
 `10 = Λ²(K⁵)` (sum of `(w i + w j)²` over the 10 basis wedges `e_i ∧ e_j`, `i < j`). -/
@@ -271,57 +275,76 @@ theorem tr10_and_tr5bar10_of_traceless (w : Fin 5 → K) (htr : (∑ i : Fin 5, 
     rw [tr5barDiagSq_eq_sum_sq, tr10DiagSq_eq_three_sum_sq_add_sq_sum, htr]
     ring
 
-/-- On `10 = Λ²(5)`, `Tr_{10}(T₃²) = 3 / 2`. -/
-theorem tr10_T3_sq [CharZero K] : tr10DiagSq (t3Weight5 K) = (3 : K) / 2 := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
+/-- On `10 = Λ²(5)`, `Tr_{10}(T₃²) = 3 · ⅟2`, over any commutative ring in which `2` is
+invertible. -/
+theorem tr10_T3_sq_invOf [Invertible (2 : K)] : tr10DiagSq (t3Weight5 K) = 3 * ⅟(2 : K) := by
+  have e2 : ⅟(2 : K) * 2 = 1 := invOf_mul_self _
   have htr : (∑ i : Fin 5, t3Weight5 K i) = 0 := by
     simp [t3Weight5, T3, Fin.sum_univ_five]
   rw [(tr10_and_tr5bar10_of_traceless (t3Weight5 K) htr).1]
   simp [t3Weight5, T3, Fin.sum_univ_five]
-  have e2 := mul_inv_cancel₀ h2
-  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
-  generalize (2 : K)⁻¹ = t at *
-  · linear_combination (3*t) * e2
+  linear_combination (3 * ⅟(2 : K)) * e2
 
 /-- On `5̄ ⊕ 10`, `Tr_{5̄ ⊕ 10}(T₃²) = 2`. -/
-theorem tr5bar10_T3_sq [CharZero K] : tr5bar10DiagSq (t3Weight5 K) = 2 := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
+theorem tr5bar10_T3_sq [Invertible (2 : K)] : tr5bar10DiagSq (t3Weight5 K) = 2 := by
+  have e2 : ⅟(2 : K) * 2 = 1 := invOf_mul_self _
   have htr : (∑ i : Fin 5, t3Weight5 K i) = 0 := by
     simp [t3Weight5, T3, Fin.sum_univ_five]
   rw [(tr10_and_tr5bar10_of_traceless (t3Weight5 K) htr).2]
   simp [t3Weight5, T3, Fin.sum_univ_five]
-  have e2 := mul_inv_cancel₀ h2
-  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
-  generalize (2 : K)⁻¹ = t at *
-  · linear_combination (2*(2*t + 1)) * e2
+  linear_combination (2 * (2 * ⅟(2 : K) + 1)) * e2
 
 /-- `qWeight5 α` is traceless (`∑_i q_i(α) = 0`) for every `α : K`. -/
-theorem sum_qWeight5 (α : K) : (∑ i : Fin 5, qWeight5 α i) = 0 := by
+theorem sum_qWeight5 [Invertible (2 : K)] (α : K) : (∑ i : Fin 5, qWeight5 α i) = 0 := by
   change (Q5 α).trace = 0
   rw [Q5, Matrix.trace_add, Matrix.trace_smul, trace_Y0, smul_zero, add_zero]
   simp [T3, Matrix.trace, Matrix.diag, Fin.sum_univ_five]
 
+/-- On `10 = Λ²(5)`, `Tr_{10}(Q(α)²) = 3 · ⅟2 + 90 α²`, over any commutative ring in which `2`
+is invertible. -/
+theorem tr10_Q_sq_invOf [Invertible (2 : K)] (α : K) :
+    tr10DiagSq (qWeight5 α) = 3 * ⅟(2 : K) + 90 * α ^ 2 := by
+  have e2 : ⅟(2 : K) * 2 = 1 := invOf_mul_self _
+  rw [(tr10_and_tr5bar10_of_traceless (qWeight5 α) (sum_qWeight5 α)).1]
+  simp [qWeight5, Q5, T3, Y0, Fin.sum_univ_five]
+  linear_combination (3 * ⅟(2 : K)) * e2
+
+/-- On `5̄ ⊕ 10`, `Tr_{5̄ ⊕ 10}(Q(α)²) = 2 * (1 + 60 α²)`. -/
+theorem tr5bar10_Q_sq [Invertible (2 : K)] (α : K) :
+    tr5bar10DiagSq (qWeight5 α) = 2 * (1 + 60 * α ^ 2) := by
+  have e2 : ⅟(2 : K) * 2 = 1 := invOf_mul_self _
+  rw [(tr10_and_tr5bar10_of_traceless (qWeight5 α) (sum_qWeight5 α)).2]
+  simp [qWeight5, Q5, T3, Y0, Fin.sum_univ_five]
+  linear_combination (2 * (2 * ⅟(2 : K) + 1)) * e2
+
+end ParameterizedCommutantTraceRatio
+
+/-! ### Field forms
+
+The trace values below carry the fraction `1/2`, and the trace ratio is a quotient, so they are
+stated over a field of characteristic zero. Each is the specialisation of a ring-level statement
+above (`2` is invertible in such a field). -/
+
+section FieldForms
+
+variable {K : Type*} [Field K]
+
+/-- Quadratic trace `Tr_5(T₃²) = 1 / 2` on the fundamental `5`. -/
+theorem tr5_T3_sq [CharZero K] : (T3 K * T3 K).trace = (1 : K) / 2 := by
+  rw [tr5_T3_sq_invOf, invOf_eq_inv, one_div]
+
+/-- Parameterized quadratic trace `Tr_5(Q(α)²) = 1 / 2 + 30 α²` on `5` (and identically on `5̄`). -/
+theorem tr5_Q_sq [CharZero K] (α : K) : (Q5 α * Q5 α).trace = (1 : K) / 2 + 30 * α ^ 2 := by
+  rw [tr5_Q_sq_invOf, invOf_eq_inv, one_div]
+
+/-- On `10 = Λ²(5)`, `Tr_{10}(T₃²) = 3 / 2`. -/
+theorem tr10_T3_sq [CharZero K] : tr10DiagSq (t3Weight5 K) = (3 : K) / 2 := by
+  rw [tr10_T3_sq_invOf, invOf_eq_inv, div_eq_mul_inv]
+
 /-- On `10 = Λ²(5)`, `Tr_{10}(Q(α)²) = 3 / 2 + 90 α²`. -/
 theorem tr10_Q_sq [CharZero K] (α : K) :
     tr10DiagSq (qWeight5 α) = (3 : K) / 2 + 90 * α ^ 2 := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
-  rw [(tr10_and_tr5bar10_of_traceless (qWeight5 α) (sum_qWeight5 α)).1]
-  simp [qWeight5, Q5, T3, Y0, Fin.sum_univ_five]
-  have e2 := mul_inv_cancel₀ h2
-  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
-  generalize (2 : K)⁻¹ = t at *
-  · linear_combination (3*t) * e2
-
-/-- On `5̄ ⊕ 10`, `Tr_{5̄ ⊕ 10}(Q(α)²) = 2 * (1 + 60 α²)`. -/
-theorem tr5bar10_Q_sq [CharZero K] (α : K) :
-    tr5bar10DiagSq (qWeight5 α) = 2 * (1 + 60 * α ^ 2) := by
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
-  rw [(tr10_and_tr5bar10_of_traceless (qWeight5 α) (sum_qWeight5 α)).2]
-  simp [qWeight5, Q5, T3, Y0, Fin.sum_univ_five]
-  have e2 := mul_inv_cancel₀ h2
-  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
-  generalize (2 : K)⁻¹ = t at *
-  · linear_combination (2*(2*t + 1)) * e2
+  rw [tr10_Q_sq_invOf, invOf_eq_inv, div_eq_mul_inv]
 
 /-- **Parameterized `5̄ ⊕ 10` Trace Ratio (`qou-txc1` Part (b), `2026-11-22` Rescope):**
 With the `𝔰𝔩₃ ⊕ 𝔰𝔩₂` commutant scale `α : K` left completely free (`Q(α) = T₃ + α • Y₀`),
@@ -362,7 +385,7 @@ theorem traceRatio_5bar_oplus_10_eq_three_eighths_iff [CharZero K] (α : K)
     rw [h]
     norm_num
 
-end ParameterizedCommutantTraceRatio
+end FieldForms
 
 /-! ## Section 3: part (c) is the flavour `W` construction (carrier retired 2026-11-27)
 

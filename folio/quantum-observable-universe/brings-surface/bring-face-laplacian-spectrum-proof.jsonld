@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-bring-face-laplacian-spectrum"
   ],
+  "leanRef": "qou:QOU.Brings.DualLaplacianSpectrum.bring_face_laplacian_spectrum_every_item",
   "text": "bring-face-laplacian-spectrum-proof.md",
   "provenance": "authored"
 }

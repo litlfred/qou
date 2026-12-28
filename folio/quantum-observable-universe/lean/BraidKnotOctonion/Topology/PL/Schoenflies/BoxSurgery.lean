@@ -37,7 +37,7 @@ theorem exists_box_surgery {S S₀ : Type} [Fintype S] [DecidableEq S] [Fintype 
     {Q : Triangles S} (hQ : Q.TriSphere) (hv : v ∈ area ℝ Q.P univ) {T : Type} [Fintype T] [DecidableEq T] {Δ : Triangles T}
     (hΔ : Δ.TriDisc) (h1 : area ℝ Δ.P univ = {x ∈ area ℝ Q.P univ | gauge₁ θ (x - v) ≤ ε})
     (h2 : edgeUnion ℝ (bd Δ.P univ) = {x ∈ area ℝ Q.P univ | gauge₁ θ (x - v) = ε})
-    (h3 : area ℝ Δ.P univ = coneSet v (edgeUnion ℝ (bd Δ.P univ))) (hout : ∃ x ∈ area ℝ Q.P univ, ε < gauge₁ θ (x - v)) :
+    (h3 : area ℝ Δ.P univ = coneOver v (edgeUnion ℝ (bd Δ.P univ))) (hout : ∃ x ∈ area ℝ Q.P univ, ε < gauge₁ θ (x - v)) :
     ∃ (S' : Type) (_ : Fintype S') (_ : DecidableEq S') (Q' : Triangles S') (D D' : Set (Fin 3 → ℝ)), Q'.TriSphere ∧
       area ℝ Q'.P univ = {x ∈ area ℝ Q.P univ | ε < gauge₁ θ (x - v)} ∪ D ∧
       IsTriDisc D {x ∈ area ℝ Q.P univ | gauge₁ θ (x - v) = ε} ∧ IsTriDisc D' {x ∈ area ℝ Q.P univ | gauge₁ θ (x - v) = ε} ∧

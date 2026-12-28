@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The full twist pins the $U_q(\\mathfrak{su}_4)$ Casimir of a Young shape",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
     "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"

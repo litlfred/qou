@@ -22,6 +22,16 @@ from pathlib import Path
 
 import sympy as sp
 
+
+def _stamp(d):  # provenance stamp (bean qou-7aum): engine, scriptFile, commitSha
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
+    from qou_substrate.witness import WitnessBuilder as _WB
+    d.setdefault("scriptFile", Path(__file__).name)
+    _WB.stamp_staleness_metadata(d, script_path=__file__, engine="sympy " + sp.__version__,
+                                 q0_anchor=False, q0_anchor_reason=d.get("q0AnchorReason"))
+    return d
+
 T = list(itertools.product([0, 1], repeat=3))
 c = sp.Symbol("c")
 ONE = sp.eye(8)
@@ -100,7 +110,7 @@ def main():
                "q0Anchor": "independent", "q0AnchorReason": "exact symbolic sympy algebra mod c^3; no q0 is read",
                "X1": entries(x1s), "X2": entries(x2s)}
     Path(__file__).with_name("formal-bridge-a-three-strand-conj.witness.json").write_text(
-        json.dumps(witness, indent=2) + "\n")
+        json.dumps(_stamp(witness), indent=2) + "\n")
     print(json.dumps(checks, indent=2))
 
 

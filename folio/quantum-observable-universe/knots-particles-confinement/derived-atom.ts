@@ -3,7 +3,7 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:derived-atom",
   defines: ["derived-atom"],
-  title: "Derived atom $\\mathcal{A}(Z, N)$ from pair production",
+  title: "Derived atom $\\mathcal{A}^{\\mathrm{der}}(Z, N)$ from pair production",
   lean: {
     ref: "qou:QOU.Interactions.DerivedAtom",
     validation: "not_checked",
@@ -19,6 +19,7 @@ export default definition({
   ],
   uses: ["def:quark-antiquark-production", "def:photon"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Owner card 2026-12-28 01:07:30Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqg16YvYCu1Sb8e6E9oMZQ6dE), option \"All six steps, on 3A+Z strands\" on \"Which strand count should the derived atom have?\". Bean qou-88te. The definition said H_A(q); steps 3-4 put each nucleon in H_3(q) and step 6 adds one strand per electron, so the element lies in H_{3A+Z}(q), with nuclear core B_K in H_{3A}(q) after step 5. The symbol is A^der(Z,N), since A is the A+Z atomic braid (notation register). Lean QOU.Interactions.DerivedAtom carries no strand count and is unchanged." },
     {
       kind: "note",
       date: "2026-11-21",

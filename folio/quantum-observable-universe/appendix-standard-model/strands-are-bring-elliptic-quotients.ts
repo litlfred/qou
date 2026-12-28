@@ -9,10 +9,11 @@ export default proposition({
   title: "Each strand is an elliptic quotient of Bring's surface",
   uses: ["prop:strand-charges-are-holomorphic-differentials", "prop:bring-quotient-genus"],
   lean: {
-    ref: "qou:QOU.StandardModel.StrandQuotients.alt0_invariants",
+    ref: "qou:QOU.StandardModel.StrandQuotients.strands_are_elliptic_quotients",
   },
   tags: ["appendix", "standard-model", "brings-surface"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.StrandQuotients.strands_are_elliptic_quotients. Axioms propext, Classical.choice, Quot.sound at most. Issue #21147." },
     {
       kind: "status",
       date: "2026-11-28",

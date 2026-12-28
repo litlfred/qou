@@ -11,7 +11,7 @@ $$
 }
 $$
 
-This value is checked by exact symbolic computation and proved below.
+The proof is a direct evaluation at $q = 1$.
 
 **Proof**
 

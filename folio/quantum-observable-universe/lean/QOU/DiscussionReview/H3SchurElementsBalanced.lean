@@ -15,7 +15,7 @@
   This file proves only the two identities, over any commutative ring with `q`, `q² + 1`, `q⁴ + q² + 1` units. It does not formalise the Hecke
   algebra or the definition of a Schur element.
 
-  -- Ref: [geck-pfeiffer2000] M. Geck, G. Pfeiffer, Characters of Finite Coxeter Groups and
+  -- Ref: [geckpfeiffer2000] M. Geck, G. Pfeiffer, Characters of Finite Coxeter Groups and
   Iwahori–Hecke Algebras, Thm. 7.2.6 and §8.1.
 -/
 import Mathlib.Tactic.LinearCombination

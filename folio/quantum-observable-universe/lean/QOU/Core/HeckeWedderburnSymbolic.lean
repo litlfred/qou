@@ -1,4 +1,5 @@
 import QOU.Core.HeckeWedderburnData
+import MathlibExt.QStepBasic
 import QOU.BraidsAndKnots.SeminormalRationalField
 
 /-!
@@ -12,7 +13,7 @@ Two of the items left open in `QOU.Core.HeckeWedderburnData` (bean `qou-ja3t`).
   are the seminormal diagonal entries, for every `n` and every braid word;
 * `sum_weights_sym`: `Σ_{|ν| = n} f^ν w_ν(q, z) = 1` for every `z ∈ ℚ(q)` and every `n`;
 * `three_rows_sym`: `w_λ(q, z_D) = 0` for every shape with a third row;
-* `qintF`, `qfactF`, `hookProdF` over any commutative ring with `q` a unit; `qdimSym` and the
+* `qfactF`, `hookProdF` over any commutative ring with `q` a unit; `qdimSym` and the
   signed energy `energySym` at the generic parameter; `qdimQ_eq` and `energyQ_eq_abs` tie the
   computable `ℚ` versions to these, `E(λ, q)` being the absolute value at rational `q > 0`.
 
@@ -190,20 +191,19 @@ theorem three_rows_sym (μ : YoungDiagram) (h : 0 < μ.rowLen 2) :
 
 variable {F : Type*} [CommRing F]
 
-/-- Balanced `q`-integer `[m]_q = Σ_j q^{m−1−2j}`, for a unit `q` of any commutative ring. -/
-def qintF (q : Fˣ) (m : ℕ) : F := ∑ j ∈ Finset.range m, ((q ^ (m - 1 - 2 * j : ℤ) : Fˣ) : F)
-
 /-- Balanced `q`-factorial. -/
 def qfactF (q : Fˣ) : ℕ → F
   | 0 => 1
-  | m + 1 => qfactF q m * qintF q (m + 1)
+  | m + 1 => qfactF q m * QStep.qIntSym (q : F) (↑q⁻¹ : F) (m + 1)
 
 /-- The hook product `∏_c [h(c)]_q` of the `q`-hook formula `d_q(λ) = [k]_q! / ∏_c [h(c)]_q`. -/
 def hookProdF (q : Fˣ) (lam : YoungDiagram) : F :=
-  ∏ c ∈ lam.cells, qintF q (QOU.SchurWeyl.hookLength lam c)
+  ∏ c ∈ lam.cells, QStep.qIntSym (q : F) (↑q⁻¹ : F) (QOU.SchurWeyl.hookLength lam c)
 
-theorem qintF_rat (q : ℚ) (hq : q ≠ 0) (m : ℕ) : qintF (Units.mk0 q hq) m = qintQ q m := by
-  simp [qintF, qintQ, Units.val_zpow_eq_zpow_val]
+theorem qintF_rat (q : ℚ) (hq : q ≠ 0) (m : ℕ) :
+    QStep.qIntSym (Units.mk0 q hq : ℚ) (↑(Units.mk0 q hq)⁻¹ : ℚ) m = qintQ q m := by
+  rw [QStep.qIntSym_eq_sum_zpow]
+  simp [qintQ, Units.val_zpow_eq_zpow_val]
 
 theorem qfactF_rat (q : ℚ) (hq : q ≠ 0) (m : ℕ) : qfactF (Units.mk0 q hq) m = qfactQ q m := by
   induction m with

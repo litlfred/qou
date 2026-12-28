@@ -155,4 +155,48 @@ theorem ew_triple_unique_maximiser {A : Type*} [Ring A] [Algebra ℝ A]
   · refine ⟨by linarith, fun h => ?_⟩
     exfalso; linarith
 
+/-- **All items of the page.** Over a commutative ring: (1) the quadratic relation of `T²`; (2) the
+recurrence of `f k = tr (T^{2k})`; (3) its second difference; (4) the case `k ∈ {2, 3, 4}`. Over the real
+numbers: (5) the strict inequality; (6) positivity and strict growth; (7) the two triples of genera, and
+the triple `(1, 2, 3)` is the unique maximiser of the total trace. -/
+theorem even_twist_action_convexity :
+    (∀ {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] (q qi : R), q * qi = 1 → ∀ T : A,
+      T * T = (q - qi) • T + 1 →
+        (T * T) * (T * T) = (q ^ 2 + qi ^ 2) • (T * T) - 1 ∧
+        ∀ tr : A →ₗ[R] R,
+          (∀ k, evenTwistTrace tr T (k + 2) + evenTwistTrace tr T k
+            = (q ^ 2 + qi ^ 2) * evenTwistTrace tr T (k + 1)) ∧
+          (∀ k, evenTwistTrace tr T (k + 2) + evenTwistTrace tr T k - 2 * evenTwistTrace tr T (k + 1)
+            = (q - qi) ^ 2 * evenTwistTrace tr T (k + 1)) ∧
+          evenTwistTrace tr T 2 + evenTwistTrace tr T 3 + evenTwistTrace tr T 4 - 3 * evenTwistTrace tr T 3
+            = (q - qi) ^ 2 * evenTwistTrace tr T 3) ∧
+    (∀ {A : Type*} [Ring A] [Algebra ℝ A] (q qi : ℝ), q * qi = 1 → ∀ T : A,
+      T * T = (q - qi) • T + 1 → ∀ tr : A →ₗ[ℝ] ℝ,
+        (q ≠ 1 → q ≠ -1 → 0 < evenTwistTrace tr T 3 →
+          3 * evenTwistTrace tr T 3
+            < evenTwistTrace tr T 2 + evenTwistTrace tr T 3 + evenTwistTrace tr T 4) ∧
+        (qi < q → 0 < tr 1 → 0 < tr T → ∀ k, 0 < evenTwistTrace tr T k ∧
+          evenTwistTrace tr T k < evenTwistTrace tr T (k + 1)) ∧
+        (q ≠ 1 → q ≠ -1 → 0 < evenTwistTrace tr T 3 → ∀ g₁ g₂ g₃ : ℕ, 1 ≤ g₁ → g₁ ≤ g₂ → g₂ ≤ g₃ → g₃ ≤ 3 →
+          g₁ + g₂ + g₃ = 6 →
+          evenTwistTrace tr T (g₁ + 1) + evenTwistTrace tr T (g₂ + 1) + evenTwistTrace tr T (g₃ + 1)
+              ≤ evenTwistTrace tr T 2 + evenTwistTrace tr T 3 + evenTwistTrace tr T 4 ∧
+            (evenTwistTrace tr T (g₁ + 1) + evenTwistTrace tr T (g₂ + 1) + evenTwistTrace tr T (g₃ + 1)
+              = evenTwistTrace tr T 2 + evenTwistTrace tr T 3 + evenTwistTrace tr T 4 →
+              g₁ = 1 ∧ g₂ = 2 ∧ g₃ = 3))) ∧
+    ∀ g₁ g₂ g₃ : ℕ, 1 ≤ g₁ → g₁ ≤ g₂ → g₂ ≤ g₃ → g₃ ≤ 3 → g₁ + g₂ + g₃ = 6 →
+      (g₁ = 1 ∧ g₂ = 2 ∧ g₃ = 3) ∨ (g₁ = 2 ∧ g₂ = 2 ∧ g₃ = 2) := by
+  have hne : ∀ q qi : ℝ, q * qi = 1 → q ≠ 1 → q ≠ -1 → q ≠ qi := by
+    rintro q _ h h1 h2 rfl
+    rcases mul_self_eq_one_iff.1 h with h | h
+    exacts [h1 h, h2 h]
+  exact ⟨fun q qi hq T hT => ⟨sq_hecke_quadratic q qi hq T hT, fun tr =>
+      ⟨even_twist_trace_recurrence q qi hq T hT tr, even_twist_trace_second_difference q qi hq T hT tr,
+        even_twist_triple_excess q qi hq T hT tr⟩⟩,
+    fun q qi hq T hT tr => ⟨fun h1 h2 h => even_twist_triple_excess_pos q qi hq (hne q qi hq h1 h2) T hT tr h,
+      fun h h1 h2 => even_twist_trace_strictMono q qi hq h T hT tr h1 h2,
+      fun h1 h2 h g₁ g₂ g₃ a b c d e =>
+        ew_triple_unique_maximiser q qi hq (hne q qi hq h1 h2) T hT tr h g₁ g₂ g₃ a b c d e⟩,
+    bring_budget_three_slots⟩
+
 end QOU.ParticleInteractions.EvenTwistActionConvexity

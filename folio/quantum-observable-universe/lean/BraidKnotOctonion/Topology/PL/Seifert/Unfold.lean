@@ -128,8 +128,8 @@ def fold (f : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (c : ℝ) (e x : Fin 3 → ℝ) :
 
 variable {f : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} {c : ℝ} {e x y : Fin 3 → ℝ}
 
-lemma push_eq_fold : push (fun _ : Unit => f) (fun _ => c) e = fold f c e := by
-  funext x; simp [push, tent, fold]
+lemma push_eq_fold : tentPush (fun _ : Unit => f) (fun _ => c) e = fold f c e := by
+  funext x; simp [tentPush, tent, fold]
 
 lemma fold_low (h : f x + c ≤ 0) : fold f c e x = x := by rw [fold, max_eq_left h, zero_smul, add_zero]
 

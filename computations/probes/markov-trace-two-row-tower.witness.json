@@ -574,5 +574,17 @@
    "pn": 64,
    "tr_markov_d": "0.000115855083490131421663738542784358857671744484275839003591768"
   }
- ]
+ ],
+ "scriptFile": "markov_trace_two_row_tower_probe.py",
+ "scriptHash": "286d1ccef7e8",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "commitSha": "5a3f6bce04c70d1e63de6037c7acf77a6e6a37c3",
+ "engine": "mpmath 1.3.0",
+ "computedAt": "2026-12-27T18:40:55.131454+00:00",
+ "durationMs": 0,
+ "reproduced": {
+  "date": "2026-12-27",
+  "how": "re-ran all 8 chains (Z=1..6,8 with n=8; Z=7 with n=7) at --dps 70; all 63 rows agree to 4.44e-48 relative, pn and isotope identical",
+  "bean": "qou-7aum"
+ }
 }

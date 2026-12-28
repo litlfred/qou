@@ -46,27 +46,12 @@ recorded honestly:
    This is the genuine "GGM/AJ operator annihilates the 4₁ tower as an element of
    the quantum torus", sorry-free.
 
-## What the capstone `strong_aj_figure_eight_of_transfer` still needs
+## Relation to `strong_aj_figure_eight_of_transfer`
 
-The `TransferLemmas.aj_mem` field is `Aop ∈ I` for an **abstract** left ideal
-`I : Ideal (QuantumTorus A)`.  This file proves the **function-model** annihilation
-`act3 ajHomElement J41 = 0` — the concrete content of "`ajHomElement` lies in the
-annihilator ideal".  The remaining bridge to `Aop ∈ I` needs the ideal `I` to be
-*defined* as the genuine left-annihilator submodule and `act` to be a genuine
-torus **module action** (a ring homomorphism `QuantumTorus (ℤ→K) → AddMonoid.End
-(ℤ→K)`).  Per `QuantumTorusAJ`, that full `torusEval`-into-`AddMonoid.End` map is
-elaboration-intractable in Mathlib 4.24 (`act2`/`act3` are the tractable
-order-bounded readouts, faithful only on low-order elements, not closed under the
-ring product).  So the capstone still needs, to *use* this result:
-
-* an executable definition of `I` as `{ P | act P J41 = 0 }` for a total action
-  `act` (or the `AddMonoid.End` ring-hom), and
-* the membership bridge `act3 ajHomElement J41 = 0 → ajHomElement ∈ I`.
-
-Both are module-structure work orthogonal to this file's annihilation, which is
-the concrete numerical fact those hypotheses quantify over.  This file does **not**
-provide a `TransferLemmas` instance (the honest "primary open" state per the
-anti-laundering rule).
+`TransferLemmas.aj_mem` is `Aop ∈ I` for a left ideal `I`. `StrongAJFigureEightTransfer.lean` proves it
+for the annihilator ideal of the coloured Jones function on `ℤ`, with the total action
+`NguyenTranTorus.act` (`recOp_mem`), and there the operator is `(h L - σ(h)) α'`. This file is the same
+fact for the tower on `ℕ` over a field.
 
 ## Base ring (§7c)
 

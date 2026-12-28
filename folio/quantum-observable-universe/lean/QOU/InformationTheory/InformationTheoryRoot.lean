@@ -106,7 +106,7 @@ theorem localPlanckLength_classical {M : Type*} (sp : ArchimedeanAetherField M)
     the classical regime (`q → 1`, rate → 0) and runs fast in the
     deep-quantum regime (`q → ∞`, rate → 1).
 
-    LaTeX: `\label{sec:time-info}` -/
+    LaTeX: `\label{rem:discrete-planck-step}` -/
 noncomputable def informationRate {M : Type*} (sp : ArchimedeanAetherField M)
     (p : M) : ℝ :=
   quantumPlanckConstant sp p

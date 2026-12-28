@@ -1,0 +1,1 @@
+The left group covers the triangle group of the tiling $\{5,4\}$ of [Bring's surface](#def:brings-surface), and its element $h$ has infinite order. The right group is the double cover of the rotation group of the icosahedron, and there $h^2 = 1$. The two groups differ only in one exponent, $4$ against $3$. The figure claims no map between them.

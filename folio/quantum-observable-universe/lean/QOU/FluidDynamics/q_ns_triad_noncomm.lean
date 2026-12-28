@@ -248,4 +248,38 @@ theorem innerDer_div_free_of_kms (φ : A →ₗ[K] K) (σ : A → A)
   simp only [innerDer, LinearMap.coe_mk, AddHom.coe_mk, map_sub]
   rw [hkms c f, hc, sub_self]
 
+/-- **Transport by derivations conserves energy within each triad.** `φ` is a linear functional and
+the `X p` are derivations with `φ ∘ X p = 0`; no commutativity of `A` or of `φ` is used.
+1. `φ (u · X u) + φ (X u · u) = 0`.
+2. The couplings `D` are pairwise skew for the weights `φ (e n · e n)`.
+3. If the couplings obey the fusion rule, their symmetrisation `C` is symmetric, vanishes off the
+   fusion triads and satisfies the cyclic identity; the advection of a finite sum of modes has the
+   Galerkin transfer as its coordinates; and the total energy is conserved when `3` is not a zero
+   divisor. -/
+theorem derivation_transport_triad_conservation (φ : A →ₗ[K] K) (e : ℕ → A)
+    (X : ℕ → A →ₗ[K] A) (hleib : ∀ p f g, X p (f * g) = X p f * g + f * X p g)
+    (hdiv : ∀ p f, φ (X p f) = 0) (hw : ∀ n, IsUnit (φ (e n * e n))) (h2 : IsUnit (2 : K)) :
+    (∀ p u, φ (u * X p u) + φ (X p u * u) = 0) ∧
+    (∀ n p r, φ (e n * e n) * modalDnc φ e X n p r + φ (e r * e r) * modalDnc φ e X r p n = 0) ∧
+    ((∀ n p r, ¬ FusionTriad n p r → symForm φ (e n) (X p (e r)) = 0) →
+      ∃ C : ℕ → ℕ → ℕ → K,
+        (∀ n p r, 2 * C n p r = modalDnc φ e X n p r + modalDnc φ e X n r p) ∧
+        (∀ n p r, C n p r = C n r p) ∧ (∀ n p r, ¬ FusionTriad n p r → C n p r = 0) ∧
+        (∀ n p r, φ (e n * e n) * C n p r + φ (e p * e p) * C p r n
+          + φ (e r * e r) * C r n p = 0) ∧
+        ∀ (S : Finset ℕ) (a : ℕ → K),
+          (∀ n, symForm φ (e n) ((∑ p ∈ S, a p • X p) (∑ r ∈ S, a r • e r))
+              * Ring.inverse (φ (e n * e n)) = ∑ p ∈ S, ∑ r ∈ S, C n p r * a p * a r) ∧
+          ((3 : K) ∈ nonZeroDivisors K →
+            ∑ n ∈ S, φ (e n * e n) * a n * ∑ p ∈ S, ∑ r ∈ S, C n p r * a p * a r = 0)) := by
+  refine ⟨fun p u => transport_skew_nc (X p) (hleib p) φ (hdiv p) u,
+    modalDnc_skew φ e X hleib hdiv hw, fun hsel => ?_⟩
+  let T := advectionTriadNc φ e X hleib hdiv hw hsel
+  have h2' : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  refine ⟨T.C, fun n p r => ?_, T.symm, T.supp, T.conserve, fun S a => ⟨fun n =>
+    transfer_eq_advection_nc φ e X hleib hdiv hw hsel h2 S a n,
+    fun h3 => galerkin_energy_conservation T S a h3⟩⟩
+  simp only [T, advectionTriadNc, ofTransportSkew]
+  linear_combination (modalDnc φ e X n p r + modalDnc φ e X n r p) * h2'
+
 end QOU.FluidDynamics.ModalTriad

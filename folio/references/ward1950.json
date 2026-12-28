@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ward1950",
+  "type": "article-journal",
+  "title": "An Identity in Quantum Electrodynamics",
+  "author": [
+    {
+      "family": "Ward",
+      "given": "J. C."
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1950
+      ]
+    ]
+  },
+  "volume": "78",
+  "issue": "2",
+  "page": "182",
+  "DOI": "10.1103/PhysRev.78.182",
+  "URL": "https://doi.org/10.1103/PhysRev.78.182",
+  "note": "Title, author, volume and first page verified 2026-12-27 on the APS issue page (journals.aps.org/pr/issues/78/2, published 15 April 1950). The DOI follows the APS scheme from volume and page and was not resolved separately; the last page was not shown."
+}
