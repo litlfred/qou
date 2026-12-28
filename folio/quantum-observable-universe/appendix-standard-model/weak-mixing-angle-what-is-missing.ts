@@ -21,6 +21,7 @@ export default remark({
     "prop:one-more-strand-symmetry",
     "prop:left-right-one-coupling",
     "conj:higgs-pair-scale",
+    "prop:colour-free-projector",
     "prop:stokes-area-on-bring",
     "prop:weak-triplet-quadratic-extension",
     "prop:qou-canonical-action",

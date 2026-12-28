@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface",
     "papers/quantum-observable-universe/blocks/rem-bring-symmetry-character-table",
-    "papers/quantum-observable-universe/blocks/rem-bring-tree-cotree"
+    "papers/quantum-observable-universe/blocks/rem-bring-tree-cotree",
+    "papers/quantum-observable-universe/blocks/prop-triangle-surface-one-dimensional-representations"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-brings-surface",
   "cites": [

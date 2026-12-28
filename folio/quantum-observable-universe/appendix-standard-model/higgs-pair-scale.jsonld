@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-higgs-pair-on-strand-sets",
     "papers/quantum-observable-universe/blocks/prop-swap-pair-flat-direction",
+    "papers/quantum-observable-universe/blocks/prop-colour-free-projector",
     "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling",
     "papers/quantum-observable-universe/blocks/conj-majorana-condensate-scale",
     "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum"

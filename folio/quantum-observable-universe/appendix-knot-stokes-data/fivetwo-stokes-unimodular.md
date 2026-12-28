@@ -94,4 +94,4 @@ in the source. With the columns in the order $2, 1, 0$ the determinant is $-2$.
 
 That these $q$-series are the Stokes matrices of the resummed perturbative
 series of $5_2$ is a conjecture of the source \cite{garoufalidis-gu-marino2023peacock},
-and is analytic.
+and is analytic. What is proved is a statement about integrals: $S^{+}$ is the [matrix that connects the state integral of $5_2$ with that of its mirror image](#thm:fivetwo-stokes-connection).
