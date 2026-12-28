@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T06:23:50Z",
- "generatedBy": "preview-index.yml run 52238703468",
+ "generatedAt": "2026-12-28T06:46:00Z",
+ "generatedBy": "preview-index.yml run 52241938429",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,20 +30,196 @@
  },
  "prs": [
   {
+   "number": 21236,
+   "title": "Prove the bounds on an inverse once instead of in 65 files",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9a60afd2863cd62f016e421b91e058ff97bff2b8",
+   "branch": "claude/project-thread-eajhj5",
+   "updatedAt": "2026-12-28T06:44:59Z",
+   "createdAt": "2026-12-28T06:41:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt85o9mGYu9PrgLAgNF"
+   }
+  },
+  {
+   "number": 21212,
+   "title": "Seven pages: one Lean theorem that states every item (sorting energy, ribbon functional, bar-involution, shunt, Bring cohomology and Laplacian, Levi datum)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "093e4e0f3b8265db1d75a63f8c39fadc9b7d6107",
+   "branch": "claude/seven-pages-sorting-bring-g0novz",
+   "updatedAt": "2026-12-28T06:43:22Z",
+   "createdAt": "2026-12-28T05:42:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21235,
+   "title": "Lean: a local homothety from a model makes a nearly K\u00e4hler 6-manifold a finite quotient of it; the four models are simply connected",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e3328cc69ce19bc6341f032348aa2e4239c9dbd8",
+   "branch": "claude/project-thread-e5cdx0-nk25",
+   "updatedAt": "2026-12-28T06:41:55Z",
+   "createdAt": "2026-12-28T06:41:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
    "number": 21201,
    "title": "Define time and interaction before transcription, and the recursive uncertainty Lean and note",
-   "stage": "draft",
+   "stage": "merge",
    "labels": [
+    "ready-to-merge",
     "preview"
    ],
    "head": "0d91d3569a4fd27fe722fb2a446352781582c3fd",
    "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2026-12-28T06:23:40Z",
+   "updatedAt": "2026-12-28T06:40:54Z",
    "createdAt": "2026-12-28T05:21:20Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgH57bm24BRmzWjXhnoEY1K1"
+   }
+  },
+  {
+   "number": 21234,
+   "title": "Twenty-two pages: one Lean theorem states every item (three batches)",
+   "stage": "draft",
+   "labels": [],
+   "head": "7cc1dbdf7064f088b51accb7d4dfb8772e1db3d9",
+   "branch": "claude/twenty-two-pages-one-theorem-each-g0novz",
+   "updatedAt": "2026-12-28T06:40:42Z",
+   "createdAt": "2026-12-28T06:40:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "65d004b32edc9de39889a50c9bd4931818e47ed4",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T06:38:11Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21233,
+   "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "0329b68f76d4306f74feb316adf7948aed00f504",
+   "branch": "claude/project-thread-3gjr5m",
+   "updatedAt": "2026-12-28T06:35:33Z",
+   "createdAt": "2026-12-28T06:35:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5D51DN39cqQszEG1XVnCnj"
+   }
+  },
+  {
+   "number": 21196,
+   "title": "One Lean theorem for every item on five pages: invariant trace field, figure-eight Wronskian, diquark commutant",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "95f9049cb6a21836a3fd5acf0f2096d4a8111f26",
+   "branch": "claude/five-pages-trace-field-g0novz",
+   "updatedAt": "2026-12-28T06:30:58Z",
+   "createdAt": "2026-12-28T05:09:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21221,
+   "title": "The mass of a braid is its closed trace",
+   "stage": "ready",
+   "labels": [],
+   "head": "2287b55762174c6d88eb799b64a42dd70d47e16b",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T06:30:48Z",
+   "createdAt": "2026-12-28T06:04:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21218,
+   "title": "Settle the last ten proof sketches: five proved, five kept with a reason",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b56ffa89aeb7704bdd28fbb89a77b1bfa3da5395",
+   "branch": "claude/last-sketches",
+   "updatedAt": "2026-12-28T06:28:53Z",
+   "createdAt": "2026-12-28T05:53:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21181,
+   "title": "Five proof sketches replaced by proofs (Langlands, abelianisation, spectral Sobolev)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1757919b571fc3aa00038422b0d39a16954829f8",
+   "branch": "claude/langlands-sketches",
+   "updatedAt": "2026-12-28T06:28:52Z",
+   "createdAt": "2026-12-28T04:34:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21191,
+   "title": "One Lean theorem for every item on seven pages: vortex lines, channel ranks, hypercharge glue",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f8cafe6f7c093c580b49e1dd59a3413d79c0d40c",
+   "branch": "claude/seven-pages-vortex-ranks-g0novz",
+   "updatedAt": "2026-12-28T06:23:49Z",
+   "createdAt": "2026-12-28T05:02:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
@@ -59,64 +235,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21212,
-   "title": "Seven pages: one Lean theorem that states every item (sorting energy, ribbon functional, bar-involution, shunt, Bring cohomology and Laplacian, Levi datum)",
-   "stage": "draft",
-   "labels": [],
-   "head": "093e4e0f3b8265db1d75a63f8c39fadc9b7d6107",
-   "branch": "claude/seven-pages-sorting-bring-g0novz",
-   "updatedAt": "2026-12-28T06:23:12Z",
-   "createdAt": "2026-12-28T05:42:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21181,
-   "title": "Five proof sketches replaced by proofs (Langlands, abelianisation, spectral Sobolev)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0a4221fa9dc54b613879318574ebdf18ca685116",
-   "branch": "claude/langlands-sketches",
-   "updatedAt": "2026-12-28T06:22:19Z",
-   "createdAt": "2026-12-28T04:34:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21218,
-   "title": "Settle the last ten proof sketches: five proved, five kept with a reason",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7d7dccd07c4f11c1d29567b5b198cf3f0d7680c8",
-   "branch": "claude/last-sketches",
-   "updatedAt": "2026-12-28T06:22:18Z",
-   "createdAt": "2026-12-28T05:53:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c7ef5734b8044cd76ffb517c200b312cdb9d3573",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T06:21:54Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
   },
   {
@@ -148,21 +266,6 @@
    "createdAt": "2026-12-28T06:21:24Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21221,
-   "title": "The mass of a braid is its closed trace",
-   "stage": "draft",
-   "labels": [],
-   "head": "23309d5e828c5d8b7ef6689ab9fd1ee0296d95b8",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T06:21:08Z",
-   "createdAt": "2026-12-28T06:04:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
   },
   {
    "number": 21226,
@@ -197,24 +300,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21210,
-   "title": "State the sign of the Reeb term in N64, and add N73 for the Higgs strand",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "110840395c418fdcfccef94af2a966a971bc8258",
-   "branch": "claude/project-thread-1luign",
-   "updatedAt": "2026-12-28T06:18:48Z",
-   "createdAt": "2026-12-28T05:38:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg9Ru6635VxadDBtJmJoNN5h"
    }
   },
   {
@@ -316,23 +401,6 @@
    }
   },
   {
-   "number": 21191,
-   "title": "One Lean theorem for every item on seven pages: vortex lines, channel ranks, hypercharge glue",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c6399607cf13d034160e4d7afb171d72f67c83d7",
-   "branch": "claude/seven-pages-vortex-ranks-g0novz",
-   "updatedAt": "2026-12-28T05:48:05Z",
-   "createdAt": "2026-12-28T05:02:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21168,
    "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
    "stage": "ready",
@@ -341,18 +409,6 @@
    "branch": "claude/project-thread-ss4mbr",
    "updatedAt": "2026-12-28T05:25:54Z",
    "createdAt": "2026-12-28T04:09:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21196,
-   "title": "One Lean theorem for every item on five pages: invariant trace field, figure-eight Wronskian, diquark commutant",
-   "stage": "draft",
-   "labels": [],
-   "head": "95f9049cb6a21836a3fd5acf0f2096d4a8111f26",
-   "branch": "claude/five-pages-trace-field-g0novz",
-   "updatedAt": "2026-12-28T05:09:34Z",
-   "createdAt": "2026-12-28T05:09:32Z",
    "author": "litlfred",
    "thread": {}
   },
