@@ -2,7 +2,7 @@
 # qou-elvh
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: five pages (quantum gap, nucleon q-tensor, shaped tetrahedra, observer colimit, adiabatic boundary)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -16,7 +16,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21176.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items, over an ordered commutative ring where the statement allows it.
-- [ ] Second reading (signed 2026-12-28 at 079f80aa24, on three clauses); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 079f80aa24, on three clauses); owner card; merged, PR #21188.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 

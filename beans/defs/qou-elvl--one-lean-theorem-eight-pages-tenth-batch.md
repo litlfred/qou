@@ -12,7 +12,7 @@ created_at: 2026-12-28T06:13:00Z
 updated_at: 2026-12-28T06:13:00Z
 ---
 
-Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21223.
+Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21223. The pages are in the same PR as qou-elvk.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.
