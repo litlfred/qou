@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "7e69bd0c19080d655eb97d0b77fc065690c26212",
         "evidence": "Items 1 to 3 are the parts of complexVolume_eq_rogers; the definitions of the extended pre-Bloch group, the Dehn map, R, Neumann's equation and the surgery were compared with FThat, PreBloch.dehn, rogersPQ, IsSolution and Surgery"
+      },
+      {
+        "field_hash": {
+          "md": "b7138fbca16e",
+          "ts": "a4550c631ddd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "70a5b558c6f1a8e2ef5629c547fca49dfebabf9d",
+        "evidence": "Only a link to the definition of the invariant and to the existence theorem was added (Surgery.exists_isChernSimons covers all manifolds of the theorem); the three items still match complexVolume_eq_rogers."
       }
     ]
   }

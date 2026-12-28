@@ -25,7 +25,7 @@
     "connection",
     "gauge"
   ],
-  "leanRef": "qou:QOU.CategoricalConnection.UniversalCalculus.derivation_affine",
+  "leanRef": "qou:QOU.CategoricalConnection.UniversalCalculus.connections_affine_space",
   "text": "categorical-connection-unique.md",
   "leanSource": "categorical-connection-unique.lean",
   "provenance": "authored"

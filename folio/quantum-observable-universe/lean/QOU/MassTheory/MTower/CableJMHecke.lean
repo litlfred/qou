@@ -16,6 +16,7 @@ quadratic relation), and the multiplicative Jucys–Murphy elements are `L_0 = 1
 -/
 import QOU.MassTheory.MTower.CableJMSpectrum
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
+import HeckeTemperleyLieb.BraidMonoidTwist
 
 namespace QOU.MassTheory.MTower.CableJMHecke
 open QOU.SchurWeyl QOU.MassTheory.MTower.CableJMSpectrum
@@ -55,63 +56,27 @@ theorem gen_braid {i : ℕ} (h : i + 1 < n) :
   unfold gen; rw [dif_pos (by omega), dif_pos h]
   exact Hecke.σ_braid R q qi n ⟨i, by omega⟩ h
 
-theorem gen_jm_lt {i : ℕ} : ∀ j, j < i → gen q qi n i * jm q qi n j = jm q qi n j * gen q qi n i
-  | 0, _ => by simp [jm]
-  | j + 1, hj => by
-    have ih := gen_jm_lt (i := i) j (by omega)
-    have hf := gen_far (q := q) (qi := qi) (n := n) (i := j) (j := i) (by omega)
-    have e : ∀ X, gen q qi n i * (gen q qi n j * X) = gen q qi n j * (gen q qi n i * X) :=
-      fun X => by rw [← mul_assoc, ← hf, mul_assoc]
-    have e2 : ∀ X, gen q qi n i * (jm q qi n j * X) = jm q qi n j * (gen q qi n i * X) :=
-      fun X => by rw [← mul_assoc, ih, mul_assoc]
-    simp only [jm, mul_assoc]
-    rw [e, e2, ← hf]
+/-- The `L_j` are the Murphy elements of the sequence `gen`. -/
+theorem jm_eq_murphy : ∀ j, jm q qi n j = BraidMonoidTwist.murphy (gen q qi n) j
+  | 0 => rfl
+  | j + 1 => by rw [jm, jm_eq_murphy j, BraidMonoidTwist.murphy]
 
-theorem gen_jm_gt {i : ℕ} : ∀ j, i + 2 ≤ j → j ≤ n →
+theorem gen_jm_lt {i : ℕ} (j : ℕ) (h : j < i) :
     gen q qi n i * jm q qi n j = jm q qi n j * gen q qi n i := by
-  intro j
-  induction j with
-  | zero => intro h; omega
-  | succ j ih =>
-    intro h1 h2
-    rcases Nat.lt_or_ge (i + 2) (j + 1) with hlt | hge
-    · have := ih (by omega) (by omega)
-      have hf := gen_far (q := q) (qi := qi) (n := n) (i := i) (j := j) (by omega)
-      have e : ∀ X, gen q qi n i * (gen q qi n j * X) = gen q qi n j * (gen q qi n i * X) :=
-        fun X => by rw [← mul_assoc, hf, mul_assoc]
-      have e2 : ∀ X, gen q qi n i * (jm q qi n j * X) = jm q qi n j * (gen q qi n i * X) :=
-        fun X => by rw [← mul_assoc, this, mul_assoc]
-      simp only [jm, mul_assoc]
-      rw [e, e2, hf]
-    · have hj : j = i + 1 := by omega
-      subst hj
-      have hb := gen_braid (q := q) (qi := qi) (n := n) (i := i) (by omega)
-      have hc := gen_jm_lt (q := q) (qi := qi) (n := n) (i := i + 1) i (by omega)
-      simp only [jm]
-      -- s_i s_{i+1} s_i L s_i s_{i+1} = s_{i+1} s_i L s_i s_{i+1} s_i
-      calc gen q qi n i * (gen q qi n (i + 1) * (gen q qi n i * jm q qi n i * gen q qi n i)
-              * gen q qi n (i + 1))
-          = (gen q qi n i * gen q qi n (i + 1) * gen q qi n i) * jm q qi n i * gen q qi n i
-              * gen q qi n (i + 1) := by simp only [mul_assoc]
-        _ = gen q qi n (i + 1) * gen q qi n i * (gen q qi n (i + 1) * jm q qi n i)
-              * gen q qi n i * gen q qi n (i + 1) := by rw [hb]; simp only [mul_assoc]
-        _ = gen q qi n (i + 1) * gen q qi n i * jm q qi n i
-              * (gen q qi n (i + 1) * gen q qi n i * gen q qi n (i + 1)) := by
-              rw [hc]; simp only [mul_assoc]
-        _ = _ := by rw [← hb]; simp only [mul_assoc]
+  rw [jm_eq_murphy]
+  exact BraidMonoidTwist.murphy_comm_up (N := i + 1) (fun _ _ h _ => (gen_far h).symm) j i h
+    (Nat.lt_succ_self i)
 
-theorem jm_comm_le {j : ℕ} (hj : j ≤ n) : ∀ i, i ≤ j → jm q qi n i * jm q qi n j = jm q qi n j * jm q qi n i
-  | 0, _ => by simp [jm]
-  | i + 1, hi => by
-    rcases Nat.lt_or_ge (i + 1) j with hlt | hge
-    · have ih := jm_comm_le hj i (by omega)
-      have hs := gen_jm_gt (q := q) (qi := qi) (n := n) (i := i) j (by omega) hj
-      have e : ∀ X, gen q qi n i * (jm q qi n j * X) = jm q qi n j * (gen q qi n i * X) :=
-        fun X => by rw [← mul_assoc, hs, mul_assoc]
-      simp only [jm, mul_assoc]
-      rw [hs, ← mul_assoc (jm q qi n i), ih, mul_assoc, e]
-    · have : j = i + 1 := by omega
-      subst this; rfl
+theorem gen_jm_gt {i : ℕ} (j : ℕ) (h : i + 2 ≤ j) (hj : j ≤ n) :
+    gen q qi n i * jm q qi n j = jm q qi n j * gen q qi n i := by
+  rw [jm_eq_murphy]
+  exact BraidMonoidTwist.murphy_comm_down (fun _ => gen_braid) (fun _ _ h _ => (gen_far h).symm)
+    j i h hj
+
+theorem jm_comm_le {j : ℕ} (hj : j ≤ n) (i : ℕ) (hi : i ≤ j) :
+    jm q qi n i * jm q qi n j = jm q qi n j * jm q qi n i := by
+  rw [jm_eq_murphy, jm_eq_murphy]
+  exact BraidMonoidTwist.murphy_comm (fun _ => gen_braid) (fun _ _ h _ => (gen_far h).symm) hj i hi
 
 theorem jm_succ_of_ge {i : ℕ} (hi : n ≤ i) : jm q qi n (i + 1) = (q * q) • jm q qi n i := by
   simp only [jm, gen, dif_neg (show ¬ i < n by omega)]
