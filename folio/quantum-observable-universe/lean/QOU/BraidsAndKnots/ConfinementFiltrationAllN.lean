@@ -3,6 +3,7 @@ import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Degree.Definitions
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import BraidKnotOctonion.TwoFiltrationBridge
+import HeckeTemperleyLieb.QIntPolyBasic
 
 /-!
 # The confinement filtration differs from `gbDepth` at every `n ≥ 3` (work item `qou-sw8n`)
@@ -29,7 +30,7 @@ Ring-first: the `q`-integers live in any commutative ring; non-vanishing is stat
 
 namespace QOU.BraidKnot.ConfinementFiltrationAllN
 
-open Finset Polynomial
+open Finset Polynomial QOU.Mass.QHookDimensionBalanced
 
 /-- The one-row diagram `(n)`. -/
 def row (n : ℕ) : YoungDiagram := YoungDiagram.ofRowLens [n] (List.sorted_singleton n)
@@ -77,42 +78,32 @@ theorem gbDepth_hookTwo (n : ℕ) (hn : 2 ≤ n) : gbDepth (hookTwo n hn) = n :=
 
 variable {R : Type*} [CommRing R]
 
-/-- The `q`-integer `[m]_q = 1 + q + ⋯ + q^{m−1}`. -/
-def qint (q : R) (m : ℕ) : R := ∑ i ∈ range m, q ^ i
-
-/-- The `q`-factorial `[m]_q! = [1]_q ⋯ [m]_q`. -/
-def qfact (q : R) : ℕ → R
-  | 0 => 1
-  | m + 1 => qfact q m * qint q (m + 1)
-
 /-- The quantum hook formula for `(n−1, 1)`: its hooks are `n, n−2, …, 1` along the first
 row and `1` below, so `[n−1]_q` times the hook product is `[n]_q!`. -/
 theorem hook_formula_hookTwo (q : R) (n : ℕ) (hn : 2 ≤ n) :
-    qint q (n - 1) * (qint q n * qfact q (n - 2) * qint q 1) = qfact q n := by
+    qIntPoly q (n - 1) * (qIntPoly q n * qFactPoly q (n - 2) * qIntPoly q 1) = qFactPoly q n := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 2 := ⟨n - 2, by omega⟩
-  simp only [show k + 2 - 1 = k + 1 by omega, show k + 2 - 2 = k by omega, qfact, qint,
-    sum_range_one, pow_zero, mul_one]
+  simp only [show k + 2 - 1 = k + 1 by omega, show k + 2 - 2 = k by omega, qFactPoly,
+    prod_range_succ, qIntPoly_one, mul_one]
   ring
 
 /-- `[m+1]_q − 1 = q · [m]_q`. -/
-lemma qint_succ_sub_one (q : R) (m : ℕ) : qint q (m + 1) - 1 = q * qint q m := by
-  unfold qint
-  rw [sum_range_succ', pow_zero, add_sub_cancel_right, mul_sum]
-  exact sum_congr rfl fun i _ => by ring
+lemma qint_succ_sub_one (q : R) (m : ℕ) : qIntPoly q (m + 1) - 1 = q * qIntPoly q m := by
+  rw [qIntPoly_succ', add_sub_cancel_left]
 
-lemma qint_X_ne_zero (m : ℕ) (hm : 1 ≤ m) : qint (X : ℤ[X]) m ≠ 0 := by
+lemma qint_X_ne_zero (m : ℕ) (hm : 1 ≤ m) : qIntPoly (X : ℤ[X]) m ≠ 0 := by
   intro h
   have := congrArg (Polynomial.eval 1) h
-  simp [qint, Polynomial.eval_finset_sum] at this
+  simp [qIntPoly, Polynomial.eval_finset_sum] at this
   omega
 
 /-- **The energy numerators differ at every `n ≥ 3`, at generic `q`.** In `ℤ[q]`,
 `d_q((n)) − 1 = 0` while `d_q((n−1,1)) − 1 = [n−1]_q − 1 = q · [n−2]_q ≠ 0`. -/
 theorem energyNumerator_ne (n : ℕ) (hn : 3 ≤ n) :
-    qint (X : ℤ[X]) (n - 1) - 1 ≠ (1 : ℤ[X]) - 1 ∧
-      qint (X : ℤ[X]) (n - 1) - 1 = X * qint X (n - 2) := by
+    qIntPoly (X : ℤ[X]) (n - 1) - 1 ≠ (1 : ℤ[X]) - 1 ∧
+      qIntPoly (X : ℤ[X]) (n - 1) - 1 = X * qIntPoly X (n - 2) := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 3 := ⟨n - 3, by omega⟩
-  have e : qint (X : ℤ[X]) (k + 3 - 1) - 1 = X * qint X (k + 3 - 2) := by
+  have e : qIntPoly (X : ℤ[X]) (k + 3 - 1) - 1 = X * qIntPoly X (k + 3 - 2) := by
     rw [show k + 3 - 1 = (k + 1) + 1 by omega, qint_succ_sub_one, show k + 3 - 2 = k + 1 by omega]
   refine ⟨?_, e⟩
   rw [e, sub_self]
