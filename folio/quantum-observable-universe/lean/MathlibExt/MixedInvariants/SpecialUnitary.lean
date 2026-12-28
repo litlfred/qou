@@ -12,6 +12,8 @@ A form in `a` vectors and `b` covectors of `ℂ^N`, nonzero and invariant under 
 
 set_option autoImplicit false
 
+universe u
+
 namespace MathlibExt.MixedInvariants
 
 /-- Two powers of a primitive root agree only if the exponents agree modulo the order. -/
@@ -47,5 +49,17 @@ theorem exists_specialUnitary_invariant_iff {ι : Type} [Fintype ι] [DecidableE
   · intro hab x hx
     refine (mul_eq_zero.1 hx).resolve_left fun h => hab ?_
     exact (ZMod.natCast_eq_natCast_iff a b _).2 (modEq_of_pow_eq hz hz0 (sub_eq_zero.1 h))
+
+/-- **Every item of `prop:singlet-criterion`.** (1) Over a nonzero commutative ring, a nonzero invariant form in `a` vectors and `b`
+covectors of rank `N ≥ 1` exists if and only if `a ≡ b` modulo `N`. (2) The same holds over `ℂ` for the forms that are invariant under
+the special unitary group. -/
+theorem singlet_criterion_every_item {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] (a b : ℕ) :
+    (∀ {R : Type u} [CommRing R] [Nontrivial R],
+      (∃ t : Coeff R ι (Fin a) (Fin b), Invariant t ∧ t ≠ 0) ↔ a ≡ b [MOD Fintype.card ι]) ∧
+    ((∃ t : Coeff ℂ ι (Fin a) (Fin b), t ≠ 0 ∧ ∀ g ∈ specialUnitary ι, ∀ v φ,
+        value ℂ t (fun k => g (v k)) (fun l => φ l ∘ₗ (g.symm : (ι → ℂ) →ₗ[ℂ] ι → ℂ)) = value ℂ t v φ) ↔
+      a ≡ b [MOD Fintype.card ι]) :=
+  ⟨(exists_invariant_iff a b).trans (ZMod.natCast_eq_natCast_iff a b _),
+    (exists_specialUnitary_invariant_iff a b).trans (ZMod.natCast_eq_natCast_iff a b _)⟩
 
 end MathlibExt.MixedInvariants

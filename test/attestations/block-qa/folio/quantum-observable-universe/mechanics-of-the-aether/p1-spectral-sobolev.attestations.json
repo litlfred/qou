@@ -93,6 +93,23 @@
         "severity": "major",
         "evidence": "p1_spectral_sobolev.lean:60: (b) is 'ctx.eigenvalue_formula' and (c) 'ctx.sobolev_embedding : Linf_norm ≤ C_S * H1_norm' projected from class fields; q_int is an abstract sequence (not (q^k-q^-k)/(q-q^-1)), its monotonicity assumed. (a) compact resolvent / discrete spectrum not formalised (only monotone μ). Bounds q^(2k-2) ≤ μ_k ≤ ... and the explicit C_q and pi coth pi limit absent. Hypotheses assume the conclusions (b),(c).",
         "notes": "Define q_int k concretely over an ordered field with 1<q, prove nonneg/mono and the two-sided bound (b) honestly; narrow .md (a),(c) to cited/conditional, or drop them from the Lean claim."
+      },
+      {
+        "field_hash": {
+          "md": "17b683106dbc",
+          "ts": "c4cf250d29f1",
+          "lean": "45dbbdc0f7e8",
+          "lean_statement": "10620319cd8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fe5607f6c36613bc515d4bd4567b92155e1cb170",
+        "evidence": "MathlibExt/RingTheory/Coalgebra/CovariantMultiplicity.lean covariant_apply, covariant_multiplicity",
+        "notes": "Items 1 and 2 with the same proofs. The paragraph on the q-Laplacian is a consequence stated in prose, not in Lean."
       }
     ],
     "proof-statement-integrity": [

@@ -20,6 +20,7 @@
   "cites": [
     "references/bjorner-brenti2005"
   ],
+  "leanRef": "qou:QOU.BraidKnot.sorting_color_energy_every_item",
   "text": "sorting-color-energy-proof.md",
   "provenance": "authored"
 }
