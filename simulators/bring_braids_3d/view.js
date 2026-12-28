@@ -160,6 +160,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       dom: true,
       outline: false,
       flags: true,
+      qtet: true,
       num: false,
       only: false,
       spin: false,
@@ -964,6 +965,46 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           disc(ring[0], ring[1], 2.0 * kw, 2.6 * kw);
         }
         disc(0, 0, 2.4 * kw, 3.2 * kw); // the centre, where every cap starts and every cup ends
+        if (S.qtet) {
+          // Each crossing drawn as a q-tetrahedron seen from above (a triangle and its three edges to the apex), in
+          // its own cell. Sign of the letter = orientation: + black solid pointing out, − grey dashed pointing in.
+          // Consecutive crossings are joined at their shared face (the fold); QTetFoldRibbon.fold_orientation proves
+          // a rotation glue alternates the sign, so a fold between two crossings of the same sign is dashed grey:
+          // the corpus has no glue for it (C-FW1).
+          const { at: colOf } = columns(shown),
+            ctr = [],
+            tri = (cx, cy, r, ang, cc, dash, out) => {
+              const v = [0, 1, 2].map((i) => [cx + r * Math.cos(ang + (2 * PI * i) / 3), cy + r * Math.sin(ang + (2 * PI * i) / 3)]);
+              const edge = (a, b) => {
+                const pts = seg(a, b);
+                if (!dash) return part(pts, cc, out);
+                for (let k = 0; k < 30; k += 6) part(pts.slice(k, k + 4), cc, out);
+              };
+              for (let i = 0; i < 3; i++) {
+                edge(v[i], v[(i + 1) % 3]);
+                edge(v[i], [cx, cy]);
+              }
+            };
+          shown.letters.forEach((l, i) => {
+            const u = (colOf[i] + 0.5) / st.n,
+              j = Math.abs(l) - 0.5,
+              [cx, cy] = flagPt(u, j),
+              th = Math.atan2(cy, cx),
+              gap = n > 1 ? Math.abs(fS(0) - fS(1)) * rPent(th) : 0.12,
+              r = Math.min(0.62 * gap, 0.35 * Math.hypot(cx, cy) * (2 * PI) / st.n),
+              plus = l > 0;
+            ctr.push([cx, cy, plus]);
+            tri(cx, cy, r, th + (plus ? 0 : PI), plus ? [0.02, 0.02, 0.02] : [0.25, 0.25, 0.25], !plus, paths);
+          });
+          for (let i = 0; i + 1 < ctr.length; i++) {
+            const a = ctr[i],
+              b = ctr[i + 1],
+              pts = seg(a, b),
+              ok = a[2] !== b[2];
+            if (ok) part(pts, [0.35, 0.35, 0.35], paths);
+            else for (let k = 0; k < 30; k += 5) part(pts.slice(k, k + 3), [0.55, 0.55, 0.55], paths);
+          }
+        }
         paths.unshift(...marks.reverse());
       } else if (box) {
         // the return arcs: down round the right end (a cap on its side), back along the bottom, up round the left
@@ -1602,7 +1643,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           ? `Derived, and proved in Lean with no sorry (hurwitz-dart-walk-and-chevalley-weil-a5, item 2). The sides of the tiling, each with a direction, are the 120 elements of S₅: the dessin of Bring's surface. The word acts on the triple (A, S, L⁻¹) by Hurwitz moves and gives three sides h₀, h₁, h₂; each has one shortest walk (straight on, a turn round a pentagon, or back). Blue, orange, green and purple are the walks of h₀, h₁, h₂ and (h₀h₁h₂)⁻¹, which is always 1 because Hurwitz moves keep the product, so its walk is empty. Together they come back, on Bring's surface, to the side they started on, marked with a ring; in this covering picture the end can land on another copy of that side, so the drawing need not close up here. Moves: ${b.legs.map((x) => x || "none").join(" · ")}. Only the starting side is free, and every side is like every other. A side gone along twice is drawn twice, side by side. The paper does not say which part is a cap or a cup, and this walk is not a drawing of the link.`
           : `The walk is proved for words on three strands only; this word has ${b ? b.strands : "more"} strands.`
         : S.where === "flag"
-        ? "Your proposal, drawn as asked; not derived and not in the paper. The pentagon is cut into its flag triangles, and cut again when the word has more crossings than cells, so that each crossing has a cell of its own. Each strand starts at the centre and goes out along a spoke to the edge (the cap, filled dot), runs all the way round the five sides, one crossing per cell, and comes back in along a spoke to the centre (the cup, open ring). Every strand has its own loop, nested inside the one before, and all of them meet at the centre. Where the loops start, and the sizes, are choices."
+        ? "Your proposal, drawn as asked; not derived and not in the paper. The pentagon is cut into its flag triangles, and cut again when the word has more crossings than cells, so that each crossing has a cell of its own. Each strand starts at the centre and goes out along a spoke to the edge (the cap, filled dot), runs all the way round the five sides, one crossing per cell, and comes back in along a spoke to the centre (the cup, open ring). Every strand has its own loop, nested inside the one before, and all of them meet at the centre. Where the loops start, and the sizes, are choices. With Crossings as q-tetrahedra on, each crossing is a small tetrahedron seen from above: solid black pointing out for a positive letter, dashed grey pointing in for a negative one. Consecutive crossings are joined where the two tetrahedra share a face (a fold). The paper proves that folding by a rotation alternates the sign, so a solid join is a fold the paper has, and a dashed join, between two crossings of the same sign, is a fold it does not have yet. Reading a fold as a braid letter is a dictionary the paper chose."
         : S.where === "box"
         ? "The braid runs left to right across the middle of the tile, one crossing per tick. Each strand closes up round the outside: down round the right end, back along the bottom, up round the left end. The turn at each end is a cap and a cup. With Fewest strands on, the strands a Markov move takes away are kept, with larger marks: that strand's cup, its one crossing and its cap form a curl, and removing it leaves the smaller braid. Closing the braid adds a cap (filled dot, an evaluation) and a cup (open ring, a coevaluation) to every strand and no crossing. Derived: the strand offsets and one crossing per tick. A choice, not fixed by the paper: which tile, the shape of the return arcs, and the size."
         : S.dict === "fcc"
@@ -1723,6 +1764,12 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     $("tFlags").onclick = () => {
       S.flags = !S.flags;
       press("tFlags", S.flags);
+    press("tQtet", S.qtet);
+      refresh();
+    };
+    $("tQtet").onclick = () => {
+      S.qtet = !S.qtet;
+      press("tQtet", S.qtet);
       refresh();
     };
     $("tOutline").onclick = () => {
@@ -1793,7 +1840,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           n = Number(q[k]);
         if (k in q && n >= +el.min && n <= +el.max) S[k] = n;
       }
-      for (const k of ["num", "only", "ghost", "guide", "simple", "dom", "outline", "flags"]) if (k in q) S[k] = q[k] === "1";
+      for (const k of ["num", "only", "ghost", "guide", "simple", "dom", "outline", "flags", "qtet"]) if (k in q) S[k] = q[k] === "1";
       setSurf(SURF.some((s) => s.id === q.surface) ? q.surface : S.surf);
       const nums = (s, n) => {
         const m = String(s ?? "")
