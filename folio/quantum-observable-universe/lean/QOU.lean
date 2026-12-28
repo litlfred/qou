@@ -11465,6 +11465,16 @@ import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Zeros.JInvRel
 import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Zeros.ThENe
 import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Zeros.ThTNe
 import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Zeros.ThTPow
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.ConjSeries
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.NegPoint
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.NoHolomorphicRoot
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.NomeLine
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.PosNear
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.ProdPLine
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.SerThreeBox
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.SerUBox
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.SerUTail
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.SquareRoots.SerXTail
 import QOU.Transcendental.MathlibExt.BringSurfaceEuler
 import QOU.Transcendental.MathlibExt.BringTowerEuler
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff
@@ -16203,6 +16213,7 @@ import MathlibExt.BringSchottkyCoefficients.RelationA
 import MathlibExt.BringSchottkyCoefficients.RelationB
 import MathlibExt.BringSchottkyCoefficients.RelationC
 import MathlibExt.BringSchottkyHalfPlane
+import MathlibExt.BringSchottkyLine
 import MathlibExt.BringSchottkyPolynomial
 import MathlibExt.BringTessellationCentres
 import MathlibExt.KleinLinInjective
@@ -17370,3 +17381,4 @@ import HeckeTemperleyLieb.MarkovQuotientWeakCounit
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
+import MathlibExt.GammaZeroFiveQuotient
