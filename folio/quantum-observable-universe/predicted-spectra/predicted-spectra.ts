@@ -116,6 +116,8 @@ export default chapter({
         "em-bring-zero-mode-fixed-point-intro",
         "em-coupling-bring-zero-mode",
         "em-coupling-bring-zero-mode-proof",
+        "bring-harmonic-area-ratio",
+        "bring-harmonic-area-ratio-proof",
         "photon-ir-zero-mode-bring",
         "photon-ir-zero-mode-bring-proof",
         "photon-ir-zero-mode-bring-mechanism",

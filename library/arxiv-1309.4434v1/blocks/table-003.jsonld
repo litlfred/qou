@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-1309.4434v1/blocks/table-003",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "kind": "table",
+  "label": "Table 3",
+  "file": "../tables/table-3.csv",
+  "headers": [
+    "[1]",
+    "M.Gell-MannandM.Levy,NuovoCim.16,705(1960).",
+    "[29]",
+    "J.Beringeretal.(ParticleDataGroup),Phys.Rev.D86,010001"
+  ],
+  "pageStart": 6,
+  "pageEnd": 6,
+  "derivedFrom": "library/arxiv-1309.4434v1/sections/page-006",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1309.4434v1",
+  "provenance": "ingested"
+}
