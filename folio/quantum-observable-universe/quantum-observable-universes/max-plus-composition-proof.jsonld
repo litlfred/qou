@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-max-plus-composition",
     "papers/quantum-observable-universe/blocks/lem-degree-max-plus-homomorphism"
   ],
+  "leanRef": "qou:QOU.LeastAction.MaxPlusComposition.max_plus_composition",
   "text": "max-plus-composition-proof.md",
   "provenance": "authored"
 }
