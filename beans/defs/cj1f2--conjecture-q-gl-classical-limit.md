@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T03:26:13Z
+updated_at: 2026-12-28T07:33:51Z
 parent: qou-m9o4
 ---
 
@@ -45,3 +45,8 @@ Here GL means Geometric Langlands, not GL_N; the blocks are in folio/speculative
 
 ## 2026-12-27 03:26Z
 The corrected statement is merged in litlfred/qou#20367. This bean stays open, because the conjecture is open.
+
+
+
+## 2026-12-28 07:34Z claimed
+Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo). The rank-one torus case on P¹ is proved for every unit q (local branch, owner card pending); next is the general statement.

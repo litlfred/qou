@@ -1,18 +1,15 @@
 ---
 # qou-9li9
-$schema: bean/1.0.0
 title: 'Prove or refute: q-spectral Sobolev bound and eigenvalue formula [k]_q (compact resolvent)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:43Z
-updated_at: 2026-12-22T22:28:45Z
+updated_at: 2026-12-28T07:33:51Z
 parent: b9cj
-targets:
-    - 'prop:q-integer-square-bounds'
 ---
 
 Tracking bean for the restatement of fluid-dynamics/p1-spectral-sobolev.ts as a conjecture (owner card 2026-12-08, mixed route): its Lean returned class fields or held by definition, so nothing was proved. Created by thread "Drain fluid-dynamics and quantum-networks proofs" (https://claude.ai/code/session_01Qmmkt6usaV2qRSarLvW9rh).
@@ -39,3 +36,8 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 ## 2026-12-22 slice merged, claim released
 PR #17502 is on main: the bounds on [k]_q² are prop:q-integer-square-bounds, with proof.
 Still open: unitary equivalence of the completed 1-forms with the q-Fourier model.
+
+
+
+## 2026-12-28 07:34Z: litlfred/qou#21181 merged at 07:33Z
+Closed.
