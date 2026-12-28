@@ -1,4 +1,5 @@
 import QOU.LiftingDescent.FormalGroupPoints
+import Mathlib.RingTheory.MvPowerSeries.Order
 
 /-!
 # The inverse of a formal group law
@@ -35,27 +36,18 @@ def degIdeal (R τ : Type*) [CommRing R] (n : ℕ) : Ideal (MvPowerSeries τ R) 
   carrier := {f | ∀ d : τ →₀ ℕ, d.degree < n → coeff d f = 0}
   add_mem' hf hg d hd := by rw [map_add, hf d hd, hg d hd, add_zero]
   zero_mem' d _ := map_zero _
-  smul_mem' c f hf d hd := by
-    classical
-    rw [smul_eq_mul, coeff_mul]
-    refine Finset.sum_eq_zero fun p hp => ?_
-    have h := Finset.mem_antidiagonal.1 hp
-    rw [hf p.2 (lt_of_le_of_lt ?_ hd), mul_zero]
-    rw [← h, Finsupp.degree_add]; exact Nat.le_add_left _ _
+  smul_mem' c f hf d hd :=
+    coeff_of_lt_order ((Nat.cast_lt.2 hd).trans_le
+      ((nat_le_order hf).trans (le_add_self.trans le_order_mul)))
 
 theorem mem_degIdeal {n : ℕ} {f : MvPowerSeries τ R} :
     f ∈ degIdeal R τ n ↔ ∀ d : τ →₀ ℕ, d.degree < n → coeff d f = 0 := Iff.rfl
 
 theorem mul_mem_degIdeal {m n : ℕ} {f g : MvPowerSeries τ R} (hf : f ∈ degIdeal R τ m)
-    (hg : g ∈ degIdeal R τ n) : f * g ∈ degIdeal R τ (m + n) := fun d hd => by
-  classical
-  rw [coeff_mul]
-  refine Finset.sum_eq_zero fun p hp => ?_
-  have h := Finset.mem_antidiagonal.1 hp
-  rw [← h, Finsupp.degree_add] at hd
-  rcases lt_or_ge p.1.degree m with h1 | h1
-  · rw [hf p.1 h1, zero_mul]
-  · rw [hg p.2 (by omega), mul_zero]
+    (hg : g ∈ degIdeal R τ n) : f * g ∈ degIdeal R τ (m + n) := fun d hd =>
+  coeff_of_lt_order ((Nat.cast_lt.2 hd).trans_le (by
+    rw [Nat.cast_add]
+    exact (add_le_add (nat_le_order hf) (nat_le_order hg)).trans le_order_mul))
 
 theorem mem_degIdeal_one {f : MvPowerSeries τ R} (h : constantCoeff f = 0) :
     f ∈ degIdeal R τ 1 := fun d hd => by
@@ -78,7 +70,6 @@ theorem subst2_congr {a b b' : ι → MvPowerSeries τ R} (ha : NoConst a) (hb :
     (hb' : NoConst b') {n : ℕ} (h : ∀ j, b j - b' j ∈ degIdeal R τ n)
     (f : MvPowerSeries (Fin 2 × ι) R) :
     (subst2 a b f - subst2 0 b f) - (subst2 a b' f - subst2 0 b' f) ∈ degIdeal R τ (n + 1) := by
-  classical
   have : Fintype ι := Fintype.ofFinite ι
   have key : ∀ d : Fin 2 × ι →₀ ℕ,
       ((d.prod fun p e => (![a, b] : Fin 2 → ι → MvPowerSeries τ R) p.1 p.2 ^ e) -
