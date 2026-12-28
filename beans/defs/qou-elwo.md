@@ -18,7 +18,7 @@ Pages whose Lean reference named one part only: observations/two-ended-share-hal
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading (signed 2026-12-28 at 11d68e0244); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 11d68e0244, stands at b08a7b2add); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -46,3 +46,8 @@ Optional, same page: "Range of q" and "They hold once the q^(-1) denominators ar
 Settled at 11d68e0244 (PR 21340), no open clause (same reader). I read the difference from 24444db6d4 in the texts and Lean
 files. Both changes are done, and the optional wording too. `staircase_shell_every_item` now covers the weight that the page
 defines, `q = 1` included. It compiles here and uses only the three standard axioms.
+
+The signature stands at b08a7b2add (same reader). Since 11d68e0244 this head has main merged in and
+the two proof edits of qou-elwn.
+The texts of the pages are unchanged. All 48 theorems of qou-elwn and qou-elwo compile here on the merged tree b08a7b2add, on
+the standard axioms only.

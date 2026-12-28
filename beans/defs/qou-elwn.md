@@ -18,7 +18,7 @@ Pages whose Lean reference named one part only: nuclear-interactions/vertex-word
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading (signed 2026-12-28 at 21cc4110e2); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 21cc4110e2, stands at 033b41214d); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -47,3 +47,8 @@ Settled at 21cc4110e2, no open clause (same reader). I read the difference from 
 three changes and the three optional wordings are done. The two changed Lean files compile here; `color_pair_every_item`
 (finite groups that need not be commutative) and `order_of_magnitude_screen_every_item` (counterexample over the ring of
 the page) use only the three standard axioms.
+
+The signature stands at 033b41214d (same reader). Since 21cc4110e2 this head has main merged in and
+two proof edits, in `BondLetterPositiveBasisNoGo.lean` and `NucleonSplitScalesEveryItem.lean`; neither changes a theorem that a page names.
+The texts of the pages are unchanged. All 48 theorems of qou-elwn and qou-elwo compile here on the merged tree b08a7b2add, on
+the standard axioms only.
