@@ -119,3 +119,18 @@ invariant (Rolfsen, *Knots and Links*, §5.D).
 So the "two-strand word" premise of §7 is dropped. The charge is u′·lk(L) mod 5, a link invariant. Still open: why
 the charge is linear in the linking number. Modelling caveat: the Lean takes the inter/self labels of the crossings
 as data.
+
+## 9. Update 2026-12-28: why the charge is linear in the linking number
+
+Owner tap 2026-12-28 21:02:00Z, "Add to PR 20390, ready". Lean: `QOU/StandardModel/SymmetricPureBraidCharge.lean` (no
+sorry; Mathlib only). The pure braid group has abelianisation ℤ^{C(n,2)}, with the pairwise linking numbers as
+coordinates (Artin 1947; Kassel–Turaev, *Braid Groups*, §1.4; cited).
+- A charge that adds up under stacking of pure braids is a homomorphism P_n → ℤ/5. So it is Σ u_ij·lk_ij.
+- `symmetric_charge_eq`: if the charge is also blind to strand labels, all the u_ij are equal, and the charge is
+  u·(total linking number). That is the `additive` clause of `LinkingChargeBridge`.
+
+So the bridge is restated as "the C₅ charge is a strand-symmetric character of the pure braid group, read after the
+framing is removed (§8)". Still open: why the charge is a character, i.e. why it adds up under stacking. Consistent
+with #21329 (`prop:categorical-linking-operation`): a general linking rule on H_n(q), n ≥ 2, does not survive the
+trace, so linearity must come from a character. Cross-check still to run: #21216's positivity bit against the T(2,8)
+rung of §3.
