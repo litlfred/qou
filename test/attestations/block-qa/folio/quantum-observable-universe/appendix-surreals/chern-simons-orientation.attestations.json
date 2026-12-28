@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "72de19d60b1355690dc7b2552b1095318a5a615f",
         "evidence": "Item 1 is IsComplexVolume.mirror and IsComplexVolume.translate, item 2 is IsChernSimons.exists_add_eq, item 3 is IsChernSimons.amphichiral. In Lean the isometry is given by the group: Gamma is conjugate to the complex conjugate of Gamma-prime, and the group acts freely with finite covolume."
+      },
+      {
+        "field_hash": {
+          "md": "106b82c87941",
+          "ts": "ceca37d9aabd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "70a5b558c6f1a8e2ef5629c547fca49dfebabf9d",
+        "evidence": "Only links to the definition and to the existence theorem were added; the three items still match IsComplexVolume.mirror, IsComplexVolume.translate, IsChernSimons.exists_add_eq and IsChernSimons.amphichiral."
       }
     ]
   }

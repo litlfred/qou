@@ -252,4 +252,40 @@ theorem principal_traces_attained {f : K} (hf : f ^ 2 = f + 1) :
     linear_combination (-50 * f ^ 3 + 30 * f ^ 2 - 10 * f - 6) * hf
   · simp [dbl, congM, congN]; ring
 
+/-- **The trace conditions behind the length spectrum of Bring's surface**, over any linearly
+ordered commutative ring with a positive root `r` of `r² = 5` and `2 φ = 1 + r`. In the order of the
+page: Takeuchi's quantity and its two signs (T), the trace of `s + r μ` (C5), no trace `≡ 1 (mod 2)`
+(C2), the short list of traces (S), the two attained traces (W), and the traces of the congruence
+subgroup (P). -/
+theorem bring_length_spectrum_traces {r φ : K} (hr : r ^ 2 = 5) (hr0 : 0 < r) (hφ : 2 * φ = 1 + r) :
+    ((∀ {R : Type*} [CommRing R] (ρ c₄ c₅ : R), 2 * c₄ ^ 2 = 1 → 4 * c₅ = 1 + ρ → ρ ^ 2 = 5 →
+        16 * ((0 : R) ^ 2 + c₄ ^ 2 + c₅ ^ 2 + 2 * 0 * c₄ * c₅ - 1) = 2 * (ρ - 1)) ∧
+      0 < r - 1 ∧ -r - 1 < 0) ∧
+    (∀ s m0 m1 m2 m3 : K, s ^ 2 = 1 → nrd φ (s + r * m0) (r * m1) (r * m2) (r * m3) = 1 →
+      2 * (s + r * m0) = 2 * s - 5 * s * nrd φ m0 m1 m2 m3) ∧
+    (∀ m n : Fin 4 → ℤ, nrd4 φ m n = 4 → ¬ ((m 0 : ZMod 2) = 1 ∧ (n 0 : ZMod 2) = 0)) ∧
+    (∀ m n : ℤ, 5 ∣ n → (m % 5 = 2 ∨ m % 5 = 3) → 2 < (m : K) + n * φ →
+      -2 < (m : K) + n * (1 - φ) → (m : K) + n * (1 - φ) < 2 →
+        (m = 2 ∧ n = 5) ∨ (m = 3 ∧ n = 5) ∨ 20 < (m : K) + n * φ) ∧
+    ((∃ m n : Fin 4 → ℤ, nrd4 φ (congM 1 m n) (congN 1 m n) = 4 ∧
+        dbl φ (congM 1 m n) (congN 1 m n) 0 = 2 + 5 * φ) ∧
+      ∃ m n : Fin 4 → ℤ, nrd4 φ (congM 1 m n) (congN 1 m n) = 4 ∧
+        dbl φ (congM 1 m n) (congN 1 m n) 0 = -(3 + 5 * φ)) ∧
+    ∀ s : ℤ, s ^ 2 = 1 → ∀ m n : Fin 4 → ℤ,
+      -- `congM`, `congN` are the coordinates of `s + r μ`, for `μ` with coordinates `m`, `n`
+      (dbl φ (congM s m n) (congN s m n) =
+        fun l => (![2 * s, 0, 0, 0] : Fin 4 → K) l + (2 * φ - 1) * dbl φ m n l) ∧
+      (nrd4 φ (congM s m n) (congN s m n) = 4 →
+        (∃ e : ℤ, e ^ 2 = 1 ∧ dbl φ (congM s m n) (congN s m n) = ![2 * (e : K), 0, 0, 0]) ∨
+          ∃ e : ℤ, e ^ 2 = 1 ∧ (e * dbl φ (congM s m n) (congN s m n) 0 = 2 + 5 * φ ∨
+            e * dbl φ (congM s m n) (congN s m n) 0 = 3 + 5 * φ ∨
+              20 < e * dbl φ (congM s m n) (congN s m n) 0)) :=
+  ⟨⟨fun ρ c₄ c₅ h4 h5 h => takeuchi_lambda_eq ρ c₄ c₅ h4 h5 h, takeuchi_signs r hr hr0⟩,
+    fun s m0 m1 m2 m3 hs h => trace_congr_five φ s r m0 m1 m2 m3 hs hr h,
+    fun m n h => trace_ne_one_mod_two _ _ _ _ _ _ _ _ ((norm_one_iff hr hφ m n).1 h).1
+      ((norm_one_iff hr hφ m n).1 h).2,
+    fun m n hn hm h1 h2 h3 => systole_trace_min r φ hr hr0 hφ m n hn hm h1 h2 h3,
+    principal_traces_attained (phi_sq hr hφ),
+    fun s hs m n => ⟨dbl_cong (phi_sq hr hφ) s m n, principal_traces hr hr0 hφ hs⟩⟩
+
 end QOU.BringLengthSpectrum

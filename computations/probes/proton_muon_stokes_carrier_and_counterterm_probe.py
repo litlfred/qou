@@ -16,10 +16,10 @@ CAL-1/2/3, zero float64 literals):
      mixed Stokes `q Vol/(ln q)^2`, pure log `Vol/(ln q)^2`, Andersen-Kashaev / Dimofte-Garoufalidis
      state integral `-d_{hbar_q} log Z_AK` through 2 loops, and Kashaev invariant `-d_{hbar_q} log J_N`),
      both at fixed proton-pinned `q0` and under proton re-pinning (tracking the induced shift on
-     derived Form B `alpha_EM^{-1}(q)`).
+     derived Form C `alpha_EM^{-1}(q)`).
 
 2. Part B (`qou-wp3h` / `qou-2002` — Parameter-Free `H_3` Plancherel, Radiative, & GPMT Counterterms):
-   - Uses ONLY the QOU-derived Form B Bring-Schwinger fine-structure root `alpha_q = alpha_EM^{Form B}(q)`
+   - Uses ONLY the QOU-derived Form C Bring-Schwinger fine-structure root `alpha_q = alpha_EM^{Form C}(q)`
      (with CODATA 2022 `alpha_EM` reported solely as a secondary comparison cross-check).
    - Evaluates all parameter-free subtraction/carrier shifts (`12 -> 12 - delta_k(q)` under Route B-I
      proton re-pinning AND Route B-II free-muon dressing at fixed proton-pinned `q0`):
@@ -83,33 +83,19 @@ def f_bor_mp(q: mp.mpf) -> mp.mpf:
     return tr_bor * q_fact3 / (q ** 3)
 
 
-def solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
-    """Solve QOU Form-B Bring-Schwinger cubic for `alpha_EM^{-1}(q)` at `COMPUTE_DPS`."""
-    with mp.workdps(COMPUTE_DPS + 15):
-        q = +mp.mpf(q_val)
-        one = mp.mpf(1)
-        h = q - one / q
-        h2 = h * h
-        two_q = q + one / q
-        q9 = (q ** 9 - q ** (-9)) / h
-        q10 = (q ** 10 - q ** (-10)) / h
-        t_term = q * q9 * q10 + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-        h_term = two_q / (mp.mpf(8) * mp.pi)
-        a = (-t_term + mp.sqrt(t_term * t_term + mp.mpf(4) * h_term)) / (
-            mp.mpf(2) * h_term
-        )
-        for _ in range(40):
-            fa = -h_term * h2 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
-            dfa = (
-                -mp.mpf(3) * h_term * h2 * (a ** 2)
-                + mp.mpf(2) * h_term * a
-                + t_term
-            )
-            da = fa / dfa
-            a -= da
-            if abs(da) < mp.mpf(10) ** (-(COMPUTE_DPS + 5)):
-                break
-        return +(one / a)
+def solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 100 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 100)):
+        return alpha_inv_form_c(q_val)
 
 
 def solve_proton_pin_for_carrier_and_k(
@@ -235,11 +221,11 @@ def _run_main() -> int:
     h_q0 = q0 - one / q0
     f_bor_q0 = f_bor_mp(q0)
 
-    # Derived QOU Form B alpha_EM(q0) — zero empirical alpha_EM input
-    alpha_inv_form_b_q0 = solve_form_b_alpha_inv(q0)
-    alpha_form_b_q0 = one / alpha_inv_form_b_q0
-    alpha_form_b_ppb = (alpha_inv_form_b_q0 - alpha_inv_codata) / alpha_inv_codata * billion
-    alpha_form_b_sigma = (alpha_inv_form_b_q0 - alpha_inv_codata) / alpha_inv_codata_unc
+    # Derived QOU Form C alpha_EM(q0) — zero empirical alpha_EM input
+    alpha_inv_form_c_q0 = solve_form_c_alpha_inv(q0)
+    alpha_form_c_q0 = one / alpha_inv_form_c_q0
+    alpha_form_c_ppb = (alpha_inv_form_c_q0 - alpha_inv_codata) / alpha_inv_codata * billion
+    alpha_form_c_sigma = (alpha_inv_form_c_q0 - alpha_inv_codata) / alpha_inv_codata_unc
 
     # Baseline proton-pinned muon prediction and exact required k_req
     mmu_me_pred_base = vol_4_1 / (hbar_q0 ** 2)
@@ -350,7 +336,7 @@ def _run_main() -> int:
         val_repin = c_fn(q_repin)
         rel_ppb_repin = (val_repin - mmu_me_exp) / mmu_me_exp * billion
         q_shift_ppm = (q_repin - q0) / q0 * million
-        alpha_inv_repin = solve_form_b_alpha_inv(q_repin)
+        alpha_inv_repin = solve_form_c_alpha_inv(q_repin)
         alpha_repin_ppm = (alpha_inv_repin - alpha_inv_codata) / alpha_inv_codata * million
 
         group_a_results.append(
@@ -364,8 +350,8 @@ def _run_main() -> int:
                 "repinned_q": fmt_mp(q_repin),
                 "repinned_q_shift_ppm": fmt_mp(q_shift_ppm, 18),
                 "repinned_mmu_me_rel_ppb": fmt_mp(rel_ppb_repin, 18),
-                "repinned_form_b_alpha_inv": fmt_mp(alpha_inv_repin),
-                "repinned_form_b_alpha_inv_rel_ppm": fmt_mp(alpha_repin_ppm, 18),
+                "repinned_form_c_alpha_inv": fmt_mp(alpha_inv_repin),
+                "repinned_form_c_alpha_inv_rel_ppm": fmt_mp(alpha_repin_ppm, 18),
             }
         )
 
@@ -373,7 +359,7 @@ def _run_main() -> int:
     # Part B: Parameter-Free H_3 Plancherel, Radiative, & GPMT Counterterms
     # -----------------------------------------------------------------------
     def alpha_q_over_pi(q_val: mp.mpf) -> mp.mpf:
-        return (one / solve_form_b_alpha_inv(q_val)) / mp.pi
+        return (one / solve_form_c_alpha_inv(q_val)) / mp.pi
 
     def dk_zero(_q: mp.mpf) -> mp.mpf:
         return mp.mpf(0)
@@ -421,27 +407,27 @@ def _run_main() -> int:
         ),
         (
             "B1_classical_S3_sign_plancherel",
-            "delta_k = (alpha_FormB(q) / pi) * (1/6)",
+            "delta_k = (alpha_FormC(q) / pi) * (1/6)",
             dk_classical_s3,
         ),
         (
             "B2_iwahori_H3_sign_plancherel",
-            "delta_k = (alpha_FormB(q) / pi) * q^3 / ((1 + q)(1 + q + q^2))",
+            "delta_k = (alpha_FormC(q) / pi) * q^3 / ((1 + q)(1 + q + q^2))",
             dk_iwahori_sign,
         ),
         (
             "B3_iwahori_H3_trivial_bar_dual",
-            "delta_k = (alpha_FormB(q) / pi) * 1 / ((1 + q)(1 + q + q^2))  [q -> q^-1 dual]",
+            "delta_k = (alpha_FormC(q) / pi) * 1 / ((1 + q)(1 + q + q^2))  [q -> q^-1 dual]",
             dk_iwahori_triv_bar_dual,
         ),
         (
             "B4_quadratic_H3_sign_plancherel",
-            "delta_k = (alpha_FormB(q) / pi) * q^6 / ((1 + q^2)(1 + q^2 + q^4))",
+            "delta_k = (alpha_FormC(q) / pi) * q^6 / ((1 + q^2)(1 + q^2 + q^4))",
             dk_quadratic_sign,
         ),
         (
             "B5_balanced_qfact3_inv",
-            "delta_k = (alpha_FormB(q) / pi) / [3]_q!",
+            "delta_k = (alpha_FormC(q) / pi) / [3]_q!",
             dk_balanced_qfact3,
         ),
         (
@@ -451,7 +437,7 @@ def _run_main() -> int:
         ),
         (
             "B7_naive_schwinger_alpha_over_2pi",
-            "delta_k equivalent to m_mu -> m_mu * (1 - alpha_FormB(q)/(2 pi))",
+            "delta_k equivalent to m_mu -> m_mu * (1 - alpha_FormC(q)/(2 pi))",
             dk_schwinger_half_alpha,
         ),
     ]
@@ -470,10 +456,10 @@ def _run_main() -> int:
         repin_sig_ratio = (mmu_repin - mmu_me_exp) / mmu_me_unc
         repin_sig_mev = (mmu_repin * me_mev - mmu_mev_exp) / mmu_mev_unc
         q_repin_shift_ppb = (q_repin - q0) / q0 * billion
-        alpha_inv_repin = solve_form_b_alpha_inv(q_repin)
+        alpha_inv_repin = solve_form_c_alpha_inv(q_repin)
         alpha_repin_ppb = (alpha_inv_repin - alpha_inv_codata) / alpha_inv_codata * billion
 
-        # Route B-II: free-lepton dressing at fixed proton-pinned q0 (leaving q0 & Form B untouched):
+        # Route B-II: free-lepton dressing at fixed proton-pinned q0 (leaving q0 & Form C untouched):
         # m_mu_dressed = Vol(4_1)/hbar_{q0}^2 - dk(q0) / (2 F_Bor(q0))
         mmu_fixed_q0 = mmu_me_pred_base - dk_at_q0 / (two * f_bor_q0)
         fixed_rel_ppb = (mmu_fixed_q0 - mmu_me_exp) / mmu_me_exp * billion
@@ -481,7 +467,7 @@ def _run_main() -> int:
         fixed_sig_mev = (mmu_fixed_q0 * me_mev - mmu_mev_exp) / mmu_mev_unc
 
         # Cross-check with CODATA alpha_EM at fixed q0 (verifies < 10^-3 ppb sensitivity to alpha source)
-        dk_codata_alpha = dk_at_q0 * (alpha_inv_form_b_q0 / alpha_inv_codata)
+        dk_codata_alpha = dk_at_q0 * (alpha_inv_form_c_q0 / alpha_inv_codata)
         mmu_fixed_codata_alpha = mmu_me_pred_base - dk_codata_alpha / (two * f_bor_q0)
         codata_vs_formb_diff_ppb = (
             abs(mmu_fixed_q0 - mmu_fixed_codata_alpha) / mmu_me_exp * billion
@@ -501,13 +487,13 @@ def _run_main() -> int:
                 "route_B1_mmu_rel_ppb": fmt_mp(repin_rel_ppb, 16),
                 "route_B1_mmu_sigma_ratio": fmt_mp(repin_sig_ratio, 12),
                 "route_B1_mmu_sigma_mev": fmt_mp(repin_sig_mev, 12),
-                "route_B1_form_b_alpha_inv_rel_ppb": fmt_mp(alpha_repin_ppb, 16),
+                "route_B1_form_c_alpha_inv_rel_ppb": fmt_mp(alpha_repin_ppb, 16),
                 "route_B2_fixed_q0_mmu_me": fmt_mp(mmu_fixed_q0),
                 "route_B2_fixed_q0_mmu_rel_ppb": fmt_mp(fixed_rel_ppb, 16),
                 "route_B2_fixed_q0_mmu_sigma_ratio": fmt_mp(fixed_sig_ratio, 12),
                 "route_B2_fixed_q0_mmu_sigma_mev": fmt_mp(fixed_sig_mev, 12),
-                "route_B2_form_b_alpha_inv_rel_ppb": fmt_mp(alpha_form_b_ppb, 16),
-                "form_b_vs_codata_alpha_diff_ppb": fmt_mp(codata_vs_formb_diff_ppb, 12),
+                "route_B2_form_c_alpha_inv_rel_ppb": fmt_mp(alpha_form_c_ppb, 16),
+                "form_c_vs_codata_alpha_diff_ppb": fmt_mp(codata_vs_formb_diff_ppb, 12),
             }
         )
 
@@ -688,9 +674,9 @@ def _run_main() -> int:
             "Catalan_G": fmt_mp(catalan_g),
             "Vol_Borromean_8G": fmt_mp(vol_b3),
             "Vol_Octahedron_4G": fmt_mp(vol_oct),
-            "alpha_EM_inv_FormB_q0": fmt_mp(alpha_inv_form_b_q0),
-            "alpha_EM_FormB_rel_ppb_vs_CODATA2022": fmt_mp(alpha_form_b_ppb, 16),
-            "alpha_EM_FormB_sigma_vs_CODATA2022": fmt_mp(alpha_form_b_sigma, 12),
+            "alpha_EM_inv_FormC_q0": fmt_mp(alpha_inv_form_c_q0),
+            "alpha_EM_FormC_rel_ppb_vs_CODATA2022": fmt_mp(alpha_form_c_ppb, 16),
+            "alpha_EM_FormC_sigma_vs_CODATA2022": fmt_mp(alpha_form_c_sigma, 12),
             "codata2022_mp_me_table_str": p_e_entry.value_str,
             "codata2022_mp_me_unc_str": p_e_entry.uncertainty_str,
             "codata2022_mmu_me_table_str": mu_e_entry.value_str,
