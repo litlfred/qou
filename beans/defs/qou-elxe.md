@@ -17,7 +17,7 @@ Pages: observability-duality-degree-one-remark, frobenius-pairing-unique-hypothe
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at afac38bfdb3b, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-28 at c4cbbaef600c, two clauses open); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -37,4 +37,21 @@ One clause:
    item 5 of `thm:aether-filtration`, under the condition that every `q^k - 1` with `k >= 1` is a unit. Link that result with its
    condition and say which object `Ad` is, or write the isomorphism as a hypothesis.
 
-Not read: `f-bor-borromean-observable-normaliser`. The bean names it, but it did not change at this head and was not sent for reading.
+`f-bor-borromean-observable-normaliser` was not part of afac38bfdb3b; it is read below at c4cbbaef600c.
+
+Read at c4cbbaef600c, the difference from afac38bfdb3b. `normaliser_every_item` compiles here on `propext`, `Classical.choice`,
+`Quot.sound`. Clause 1 is not settled, because the new sentence is wrong:
+
+1. `observability-duality-degree-one-remark` now says that `Ad` is the algebra `A` with the adjoint coaction, and then "Observability
+   states that the latter vanishes", that is `Hom(1, Ad) = 0`. For `Ad = A` this is false over a nonzero ring: the unit of `A` is a
+   nonzero invariant element, and it lies in every level `F_n`. In `def:quantum-observable-universe` (3a) `Ad(A_R)` is the reduced
+   adjoint subobject, inside the kernel of the counit; in the proof of `thm:comodule-universe` it is the kernel of `omega` in
+   `V (x) V`, of rank 3. Name that object. The self-duality needed is that of `Ad` itself, so it does not follow from the levels being
+   self-dual alone: prove or link that the pairing stays perfect on `Ad`, or state `Ad = Ad^dual` as a hypothesis, as the theorem does.
+2. `f-bor-borromean-observable-normaliser` calls `tau` the symmetrising trace. The theorem proves `tau(vw) = tau(wv)` but not that the
+   form `tau(vw)` is non-degenerate, which the word includes. Add it (the basis `sigma_w` has the dual basis `sigma_{w^-1}`). Add also
+   that `chi1 q`, `chi1 (-q^-1)` and `rho21` are multiplicative, since the page calls them characters; `chi1_mul` and `rho21_mul` in
+   `ThreeStrandStarForm.lean` prove it.
+
+The rest of the normaliser page agrees: the three Schur elements and their uniqueness, the antisymmetriser, the exponent `k`, the Jones
+normalisation, the weights, the relabelled root, the bar-invariant generator, the expansion to order six and the two integers.
