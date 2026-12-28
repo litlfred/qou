@@ -1,4 +1,4 @@
-*Let $q \in \mathbb{R}_{>0}$ and let $h := q - q^{-1}$. The per-component selection rule*
+*Let $R$ be an ordered commutative ring in which $2$ is a unit, for example $\mathbb{R}$, let $q \in R$ be a unit with $q > 0$, and let $h := q - q^{-1}$. The per-component selection rule*
 
 $$
   \mathrm{lw}(c)(q) \;:=\; \frac{1}{c+1} \sum_{\lambda \vdash (c+1)} \dim_q V_\lambda

@@ -5,5 +5,5 @@ export default proof({
   of: "prop:lowering-operator-pivotal-weight",
   title: "Proof: The down-to-up operator has weight $q^{-2}$ on one leg, and $q^{-4}$ or $1$ on two",
   uses: ["prop:lowering-operator-pivotal-weight"],
-  lean: { ref: "qou:QOU.Nuclear.NeutronTransitionLegs.dual_both_legs" },
+  lean: { ref: "qou:QOU.Nuclear.NeutronTransitionLegs.lowering_operator_every_item" },
 });

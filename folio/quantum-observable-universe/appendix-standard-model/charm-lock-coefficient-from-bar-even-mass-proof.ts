@@ -11,7 +11,7 @@ export default proof({
     "def:bar-involution",
   ],
   lean: {
-    ref: "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_norm_iff_lepton_square_lock",
+    ref: "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_every_item",
     validation: "not_checked",
   },
   authorNotes: [

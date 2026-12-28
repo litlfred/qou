@@ -8,4 +8,5 @@ export default proof({
     "prop:vacuum-volume-scale-not-mass",
     "prop:braid-trace-never-zero",
   ],
+  lean: { ref: "qou:QOU.Torsion.NoVolumeMassElement.no_volume_mass_every_item" },
 });

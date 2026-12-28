@@ -5,5 +5,5 @@ export default proof({
   of: "prop:coherent-pair-overlap",
   title: "Proof: Adding a pair to a shell of $\\Omega$ pair orbitals: the squared overlap is $k(\\Omega - k + 1)$",
   uses: ["prop:coherent-pair-overlap"],
-  lean: { ref: "qou:QOU.Nuclear.AlphaSeniorityPreformation.coherent_pair_overlap_sq_commRing" },
+  lean: { ref: "qou:QOU.Nuclear.AlphaSeniorityPreformation.coherent_pair_every_item" },
 });
