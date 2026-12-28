@@ -4652,6 +4652,7 @@ import QOU.LiftingDescent.DescendedLevelZeroTelescope
 import QOU.LiftingDescent.DescentByNaturality
 import QOU.LiftingDescent.EulerCharStabilityPivotal
 import QOU.LiftingDescent.FineLayers
+import QOU.LiftingDescent.FormalGroupInverse
 import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.GmFormalExp
