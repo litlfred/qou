@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T14:09:50Z",
- "generatedBy": "preview-index.yml run 52311554973",
+ "generatedAt": "2026-12-28T14:12:30Z",
+ "generatedBy": "preview-index.yml run 52311799302",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -32,16 +32,32 @@
   {
    "number": 21244,
    "title": "Time 2 of 4: the fibre loop is the shadow of time; the thermal circle is a second circle",
-   "stage": "ready",
+   "stage": "merge",
    "labels": [
+    "ready-to-merge",
     "preview"
    ],
    "head": "45824c1f1f7c77a8fdd9433d2070e3a8989457c5",
    "branch": "claude/time-loop-shadow-20261228",
-   "updatedAt": "2026-12-28T14:09:06Z",
+   "updatedAt": "2026-12-28T14:11:37Z",
    "createdAt": "2026-12-28T07:18:10Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "748c407e9dd37e657f7c6863b05db296144984bc",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T14:09:49Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
   },
   {
    "number": 21278,
@@ -71,21 +87,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2e9cad266411a6556b7780f3d4c90d622c7563bf",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T14:01:10Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
   },
   {
