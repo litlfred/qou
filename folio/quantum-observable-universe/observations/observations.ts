@@ -339,12 +339,8 @@ export default chapter({
         "magic-numbers-from-q-computation",
         "spin-orbit-ladder-ribbon-exclusion",
         "spin-orbit-ladder-ribbon-exclusion-proof",
-        // Relocated from quantum-observable-universes/
-        // sec:algebraic-layer-reeb (2026-07-07): the conjectured
-        // full-seven-magic-numbers ↔ S₅-stable Bring period-lattice
-        // ranks, sibling to conj:magic-numbers-from-q's {2,8,20,28}
-        // derivation.
-        "magic-numbers-bring",
+        "bring-lattice-ranks",
+        "bring-lattice-ranks-proof",
         "k12-barrier-bypass",
         "q-deformed-nuclear-models-comparison",
         "shell-threading-conjecture",
