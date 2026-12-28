@@ -209,21 +209,30 @@ theorem nonempty_iso_iff :
 
 end Cyclic
 
+/-- If `L` is linear and sends `d₀` to the unit, then it sends `c ⊙ₗ d₀` to `c`. -/
+def orbitCompIso (L : D ⥤ C) [L.LeftLinear C] {d₀ : D} (e : L.obj d₀ ≅ 𝟙_ C) :
+    orbit C d₀ ⋙ L ≅ 𝟭 C := NatIso.ofComponents
+  (fun c => (μₗIso L c d₀).symm ≪≫ whiskerLeftIso c e ≪≫ ρ_ c) fun {c c'} f => by
+    have h : f ▷ L.obj d₀ ≫ c' ◁ e.hom = c ◁ e.hom ≫ f ▷ 𝟙_ C :=
+      (whisker_exchange f e.hom).symm
+    change L.map (f ⊵ₗ d₀) ≫ δₗ L c' d₀ ≫ c' ◁ e.hom ≫ (ρ_ c').hom =
+      (δₗ L c d₀ ≫ c ◁ e.hom ≫ (ρ_ c).hom) ≫ f
+    rw [δₗ_naturality_left_assoc]
+    change δₗ L c d₀ ≫ f ▷ L.obj d₀ ≫ _ = _
+    rw [reassoc_of% h, rightUnitor_naturality, Category.assoc, Category.assoc]
+
+/-- If a linear equivalence sends `d₀` to the unit, the orbit functor of `d₀` is an equivalence. -/
+theorem orbit_isEquivalence (L : D ≌ C) [L.functor.LeftLinear C] {d₀ : D}
+    (e : L.functor.obj d₀ ≅ 𝟙_ C) : (orbit C d₀).IsEquivalence := by
+  haveI : (orbit C d₀ ⋙ L.functor).IsEquivalence :=
+    Functor.isEquivalence_of_iso (orbitCompIso L.functor e).symm
+  exact Functor.isEquivalence_of_comp_right (orbit C d₀) L.functor
+
 /-- A linear equivalence `L : D ≌ C` makes `D` cyclic on any object that `L` sends to the unit. -/
 theorem cyclic_of_equivalence (L : D ≌ C) [L.functor.LeftLinear C] {d₀ : D}
-    (e : L.functor.obj d₀ ≅ 𝟙_ C) : Cyclic C d₀ := by
-  have i : orbit C d₀ ⋙ L.functor ≅ 𝟭 C := NatIso.ofComponents
-    (fun c => (μₗIso L.functor c d₀).symm ≪≫ whiskerLeftIso c e ≪≫ ρ_ c) fun {c c'} f => by
-      have h : f ▷ L.functor.obj d₀ ≫ c' ◁ e.hom = c ◁ e.hom ≫ f ▷ 𝟙_ C :=
-        (whisker_exchange f e.hom).symm
-      change L.functor.map (f ⊵ₗ d₀) ≫ δₗ L.functor c' d₀ ≫ c' ◁ e.hom ≫ (ρ_ c').hom =
-        (δₗ L.functor c d₀ ≫ c ◁ e.hom ≫ (ρ_ c).hom) ≫ f
-      rw [δₗ_naturality_left_assoc]
-      change δₗ L.functor c d₀ ≫ f ▷ L.functor.obj d₀ ≫ _ = _
-      rw [reassoc_of% h, rightUnitor_naturality, Category.assoc, Category.assoc]
-  haveI : (orbit C d₀ ⋙ L.functor).IsEquivalence := Functor.isEquivalence_of_iso i.symm
-  haveI := Functor.isEquivalence_of_comp_right (orbit C d₀) L.functor
-  exact ⟨inferInstance, inferInstance⟩
+    (e : L.functor.obj d₀ ≅ 𝟙_ C) : Cyclic C d₀ :=
+  haveI := orbit_isEquivalence L e
+  ⟨inferInstance, inferInstance⟩
 
 /-- **Uniqueness of a normalised linear equivalence.** Let `L` and `L'` be linear equivalences from
 `D` to `C`, and let both be normalised: `e` and `e'` identify their values at `d₀` with the unit.

@@ -207,8 +207,8 @@ it needs `NormalForm` and `braidAction` to be **caller-supplied parameters**, th
 shape `DimMasterPentagon` was rebuilt into (PR #6671, mass-theory/dim-master-pentagon),
 where a `∀` about caller data can fail.
 
-That is a class-arity change reaching `KazhdanLusztigClassicalLimit`,
-`RootOfUnityMTCTruncation` and `lusztig-canonical-basis-q-eq-1`, all of which
+That is a class-arity change reaching `KazhdanLusztigClassicalLimit` and
+`RootOfUnityMTCTruncation`, both of which
 take `[HeckeAnyonicSubstrate R q]` and read `H.NormalForm`. It is left to the
 author rather than taken here. Tracked as bean `qou-9yt9`. -/
 

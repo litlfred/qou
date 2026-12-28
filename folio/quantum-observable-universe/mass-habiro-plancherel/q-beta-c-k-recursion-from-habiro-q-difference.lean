@@ -46,6 +46,7 @@ import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import Mathlib.Algebra.Polynomial.Reverse
 import Mathlib.Tactic.LinearCombination
+import QOU.QBeta.QDifferenceLadder
 
 namespace QOU.QBeta.CKRecursion
 
@@ -344,34 +345,62 @@ theorem cyclotomic_bar_stable_general {R : Type*} [CommRing R] [IsDomain R]
   rw [cyclotomic_self_reverse n hn] at h
   simpa [eval₂_id, natDegree_cyclotomic, invOf_units] using h
 
-/-- **Conjecture carrier** for `conj:q-beta-c-k-recursion-from-habiro-q-difference`
-    (draft for owner review, bean qou-prop3b).
+/-- The ladder with its `q`-numbers cleared: `N_k = n 1 ⋯ n k · c_k`. With `n k = 1 - q^k` this is
+`(q;q)_k c_k`. -/
+def normalised {R : Type u} [CommRing R] (n c : ℕ → R) (k : ℕ) : R :=
+  (∏ m ∈ Finset.range k, n (m + 1)) * c k
 
-    The open claim, for a GIVEN ladder `c : ℕ → R` (`c k` is the
-    coefficient `c_k`) and a GIVEN kernel `rec` (the coefficients `a_j`
-    extracted from the Habiro q-difference kernel `R(q, ξ)`): the
-    structural seed `c₂ = -1` holds, and from index `rec.depth + 2` on,
-    every `c_{k+1}` is the recursion applied to the previous `depth`
-    values, `c_{k+1} = Σ_j a_{j+1} · c_{k-j}`.
+/-- **Conjecture carrier** for `conj:q-beta-c-k-recursion-from-habiro-q-difference`.
 
-    Not vacuous: the ladder and kernel are parameters, not existentially
-    chosen, and the seed field excludes the zero ladder. Which kernel the
-    Habiro element supplies is part of what stays open. -/
+    For a GIVEN ladder `c : ℕ → R`, GIVEN `q`-numbers `n` (in the conjecture `n k = 1 - q^k`) and a
+    GIVEN kernel `rec`: the structural seed `c₂ = -1` holds, and from index `rec.depth` on
+    every `N_{k+1}` is the recursion applied to the previous `depth` values,
+    `N_{k+1} = Σ_j a_{j+1} · N_{k-j}`, where `N_k = n 1 ⋯ n k · c_k`.
+
+    The recursion is for the numbers `N_k` and not for the `c_k` themselves. For the `c_k` it does
+    not follow from a `q`-difference equation:
+    `QDifferenceLadder.exists_ladder_without_recursion`. For the `N_k` it is proved when the
+    ladder is a finite sum of `q`-exponentials: `habiroLadderRecursion_heat`. That the ladder is
+    such a sum stays open. -/
 -- Ref: [leitner2026] conj:q-beta-c-k-recursion-from-habiro-q-difference
 -- Ref: [habiro2004] https://doi.org/10.4310/MRL.2004.v11.n4.a4
 class HabiroLadderRecursion {R : Type u} [CommRing R]
-    (c : ℕ → R) (rec : CKRecursion R) : Prop where
+    (n c : ℕ → R) (rec : CKRecursion R) : Prop where
   seed : c 2 = -1
-  recurs : ∀ k, rec.depth + 1 ≤ k →
-    c (k + 1) = rec.applyRecursion (fun j => c (k - (j : ℕ)))
+  recurs : ∀ k, rec.depth ≤ k + 1 →
+    normalised n c (k + 1) = rec.applyRecursion (fun j => normalised n c (k - (j : ℕ)))
 
 /-- Under the conjecture, the ladder is not identically zero. -/
 theorem HabiroLadderRecursion.ladder_ne_zero {R : Type u} [CommRing R]
-    [Nontrivial R] (c : ℕ → R) (rec : CKRecursion R)
-    [h : HabiroLadderRecursion c rec] : c ≠ 0 := by
+    [Nontrivial R] (n c : ℕ → R) (rec : CKRecursion R)
+    [h : HabiroLadderRecursion n c rec] : c ≠ 0 := by
   intro hc
   have h2 := h.seed
   rw [hc, Pi.zero_apply] at h2
   exact one_ne_zero (neg_eq_zero.mp h2.symm)
+
+/-- The kernel of a finite family of rates `r_i`: its depth is the number of the rates, and its
+    coefficients are `a_j = (-1)^{j-1} e_j(r)`. -/
+noncomputable def heatKernel {R : Type u} [CommRing R] {ι : Type*} (S : Finset ι) (r : ι → R) :
+    CKRecursion R where
+  depth := S.card
+  kernel j := (-1) ^ (j : ℕ) * (S.val.map r).esymm (j + 1)
+
+/-- **The recursion holds for a finite sum of `q`-exponentials**, over any commutative ring. Let
+    `e_i` be the coefficients of the `q`-exponential of `r_i ξ`, and let `c_k = Σ_i w_i e_i(k)`
+    with `c₂ = -1`. Then the ladder `c` satisfies the recursion with the kernel of the rates. -/
+-- Ref: [leitner2026] conj:q-beta-c-k-recursion-from-habiro-q-difference
+theorem habiroLadderRecursion_heat {R : Type u} [CommRing R] {ι : Type*} (S : Finset ι)
+    (w r : ι → R) (n : ℕ → R) (e : ι → ℕ → R) (h0 : ∀ i ∈ S, e i 0 = 1)
+    (he : ∀ i ∈ S, ∀ k, n (k + 1) * e i (k + 1) = r i * e i k)
+    (h2 : ∑ i ∈ S, w i * e i 2 = -1) :
+    HabiroLadderRecursion n (fun k => ∑ i ∈ S, w i * e i k) (heatKernel S r) where
+  seed := h2
+  recurs k hk := by
+    simp only [normalised, CKRecursion.applyRecursion, heatKernel,
+      QDifferenceLadder.heat_coeff_mul S w r n e h0 he]
+    rw [QDifferenceLadder.weightedPowerSum_recursion S w r k hk]
+    exact (Fin.sum_univ_eq_sum_range (fun j => (-1) ^ j * (S.val.map r).esymm (j + 1) *
+      QDifferenceLadder.weightedPowerSum S w r (k - j)) S.card).symm
 
 end QOU.QBeta.CKRecursion

@@ -84,6 +84,8 @@ $1 - 8q - 9q^{2} + 18q^{3} + \cdots$, with leading coefficient $+1$.
 **Non-claims**
 
 That these $q$-series *are* the Stokes matrices of the resummed perturbative
-series of $4_1$ is a conjecture of the source, and is analytic. For the entry
-$3$ of $S^{+}(0)$ the analytic statement is
-[the theorem on the Borel transform](#thm:figure-eight-borel-singularity).
+series of $4_1$ is a conjecture of the source, and is analytic. It is not proved
+here for the whole matrix. The analytic statement is proved for the entry $3$ of
+$S^{+}(0)$, in [the theorem on the first singularity](#thm:figure-eight-borel-singularity),
+and for the first column of $S^{+}(q)$ to all orders, in
+[the theorem on all singularities](#thm:figure-eight-borel-all-singularities).
