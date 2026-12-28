@@ -6,4 +6,4 @@ Let $R$ be a commutative ring with $30 \in R^{\times}$, and let $q \in R^{\times
 4. *Descent.* The degree-$4$ cover $\Sigma_4 \to \mathbb{P}^1$ has total ramification $14$.
 5. *Lifting levels.* When the level-$n$ lifting step is read as an $n$-th root of the Reeb circle bundle, with band $\mu_n$, so that its obstruction vanishes exactly when $n$ divides $\chi(\Sigma_4)$, the obstruction vanishes exactly for $n \in \{1, 2, 3, 6\}$.
 
-The further hypotheses under which these are data of a :refterm[quantum observable universe]{#quantum-observable-universe} over $\Sigma_4$ are in the [remark on Bring's surface](#rem:brings-is-qou-passage).
+That they are the data of a :refterm[quantum observable universe]{#quantum-observable-universe} over $\Sigma_4$, when $R$ is nonzero and Noetherian, $q$ is a square and every $q^n - 1$ is a unit, is the [remark on Bring's surface](#rem:brings-is-qou-passage).

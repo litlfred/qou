@@ -5,5 +5,5 @@ export default proof({
   of: "prop:tilting-modules-tensor-powers",
   title: "Proof that tilting modules are direct summands of tensor powers",
   uses: ["prop:tilting-modules-tensor-powers"],
-  lean: { ref: "qou:MathlibExt.TiltingSl2.isTilting_iff" },
+  lean: { ref: "qou:QOU.HeckeTemperleyLieb.TiltingTL.tilting_modules_tensor_powers" },
 });

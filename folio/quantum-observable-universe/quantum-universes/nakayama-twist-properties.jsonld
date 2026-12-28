@@ -28,7 +28,7 @@
     "nakayama-automorphism",
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.nu_dag",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.nakayama_twist_properties",
   "text": "nakayama-twist-properties.md",
   "provenance": "authored"
 }
