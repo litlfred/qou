@@ -388,6 +388,23 @@
         "reviewed_tree": "89ad3f696e3f993f5a87b01e6e98db1422abaa2e",
         "evidence": "The statement only names the coordinate Hopf algebra more exactly (the coend of the fibre functor). QOU.BringsSurface.DescartesTheorem.descartes_universes takes a universe as a base curve that carries O_q(SU(2)) and its maps, as before.",
         "notes": "Author review by the session that wrote the change, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "e17dd6bc11db",
+          "ts": "03b8137ecbe2",
+          "lean": "705c7b197be0",
+          "lean_statement": "01ba6eb19183"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ee59e6f02652c6ed5e46a23284d8c528ab98342e",
+        "evidence": "lean ref of thm:descartes, unchanged",
+        "notes": "Item 2 no longer calls the existence of the Bring QOU a hypothesis; it cites thm:comodule-universe through rem:brings-is-qou-passage. The proved lifting and terminality statement is unchanged."
       }
     ],
     "proof-rater-strategy-clarity": [

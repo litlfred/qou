@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/comodule-universe",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/comodule-universe"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7159b8be4b19",
+          "ts": "fbb78f8c83a9",
+          "lean": "db99ef78a4a0",
+          "lean_statement": "4430dba43613"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ee59e6f02652c6ed5e46a23284d8c528ab98342e",
+        "evidence": "CompactQuantumMetrics/OqSU2ObservableUniverse.lean comodule_universe, qouModel, qouModelRat; OqSU2QuantumUniverse.lean quModel",
+        "notes": "Items 1 and 2, omega and the twist s^3 match the fields of the two model structures; the proof steps (braiding, transmutation, duals, W, cap/cup, twist of ker omega) are the Lean lemmas. The remarks are outside the Lean statement and say so by citing other blocks."
+      }
+    ]
+  }
+}

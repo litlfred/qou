@@ -162,6 +162,23 @@
         "reviewed_tree": "89ad3f696e3f993f5a87b01e6e98db1422abaa2e",
         "evidence": "Only the second remark changed, which is not part of the proved statement. The statement and QOU.Core.QuantumObservableUniverse.exists_instance are unchanged; the Lean model has duals for all objects, which is stronger than the restricted rigidity condition.",
         "notes": "Author review by the session that wrote the change, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "56f9a119f510",
+          "ts": "eca092f081cc",
+          "lean": "47a25da11612",
+          "lean_statement": "f963906954cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ee59e6f02652c6ed5e46a23284d8c528ab98342e",
+        "evidence": "lean ref of thm:quantum-observable-universe-exists; statement and witness proof unchanged",
+        "notes": "Only the second remark and the comparison section changed; the proved statement and its proof by the finite model still match Lean."
       }
     ],
     "voice-branch-jargon": [
