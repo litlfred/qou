@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-joined-nucleons-sixteen",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:joined-nucleons-sixteen",
+  "kind": "proof",
+  "title": "A joined pair of nucleons has at least sixteen crossings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-joined-nucleons-sixteen",
+    "papers/quantum-observable-universe/blocks/prop-joining-cost",
+    "papers/quantum-observable-universe/blocks/thm-borromean-word-minimal"
+  ],
+  "leanRef": "qou:QOU.JoiningCost.two_nucleons",
+  "text": "joined-nucleons-sixteen-proof.md",
+  "provenance": "authored"
+}

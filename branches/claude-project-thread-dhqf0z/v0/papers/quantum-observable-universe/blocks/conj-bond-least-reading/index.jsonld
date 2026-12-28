@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-bond-least-reading",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:bond-least-reading",
+  "kind": "conjecture",
+  "title": "Among the cheapest joined words the bond reads least",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-joined-nucleons-sixteen",
+    "papers/quantum-observable-universe/blocks/prop-two-nucleon-readings"
+  ],
+  "tags": [
+    "nucleon-bond",
+    "reading",
+    "joining",
+    "open-problem"
+  ],
+  "text": "bond-least-reading.md",
+  "provenance": "authored"
+}

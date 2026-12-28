@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-side-by-side-least",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:side-by-side-least",
+  "kind": "proposition",
+  "title": "Without a joining condition two nucleons are cheapest side by side",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-joined-pair",
+    "papers/quantum-observable-universe/blocks/thm-borromean-word-minimal"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-side-by-side-least"
+  ],
+  "tags": [
+    "crossing-number",
+    "joining"
+  ],
+  "leanRef": "qou:QOU.JoiningCost.apart_least",
+  "text": "side-by-side-least.md",
+  "provenance": "authored"
+}

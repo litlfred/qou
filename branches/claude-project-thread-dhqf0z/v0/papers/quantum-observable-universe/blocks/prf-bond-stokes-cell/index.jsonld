@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bond-stokes-cell",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bond-stokes-cell",
+  "kind": "proof",
+  "title": "Stokes for the bond",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bond-stokes-cell",
+    "papers/quantum-observable-universe/blocks/prop-bond-commutator-of-meetings"
+  ],
+  "leanRef": "qou:QOU.BondCommutator.bond_stokes",
+  "text": "bond-stokes-cell-proof.md",
+  "provenance": "authored"
+}
