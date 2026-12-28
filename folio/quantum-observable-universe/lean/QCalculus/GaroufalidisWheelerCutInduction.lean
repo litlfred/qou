@@ -1,3 +1,4 @@
+import QCalculus.GaroufalidisWheelerModularCocycle
 import QCalculus.GaroufalidisWheelerSlash
 import Mathlib.Tactic.LinearCombination
 
@@ -217,5 +218,42 @@ theorem regular_extension {X A : Type*} [Monoid A] {act : SL(2, ℤ) → X → X
     · simp only [hc α γ x hx, k1 _ (hd γ x hx), h1 x hx]
     · obtain ⟨q1, q2⟩ := hcut ε α γ hα p1 p2 p3 x hx
       exact Rm _ _ x (Ra K γ x q1 (k2 _ q2)) (h2 x q1)
+
+open QCalculus.ModularCocycle ModularGroup in
+/-- **Modularity on generators, and the extension of a cocycle that is trivial at `T`**, every item of
+`prop:garoufalidis-wheeler-modularity-on-generators`. (1) The modularity relation holds on a group if it holds on a generating
+set. For `SL(2, ℤ)` it is enough to check `S` and `T`. (2) Under the listed inclusions of the regions `cut γ`, the cocycle `Ω γ`
+has an extension that is regular on `cut γ`, for every `γ` whose lower row is not `(0, -1)`. -/
+theorem modularity_on_generators :
+    (∀ {G P H : Type*} [Group G] [MulAction G P] [Group H] {DU DV : G → P → H}, IsCocycle DU → IsCocycle DV →
+      ∀ (U V : P → H) (s : Set G), Subgroup.closure s = ⊤ → (∀ g ∈ s, ModularRel DU DV U V g) → ∀ γ, ModularRel DU DV U V γ) ∧
+    (∀ {P H : Type*} [MulAction SL(2, ℤ) P] [Group H] {DU DV : SL(2, ℤ) → P → H}, IsCocycle DU → IsCocycle DV →
+      ∀ U V : P → H, ModularRel DU DV U V S → ModularRel DU DV U V T → ∀ γ, ModularRel DU DV U V γ) ∧
+    ∀ {X A : Type*} [MulAction SL(2, ℤ) X] [Monoid A] (dom : X → Prop) (Ω : SL(2, ℤ) → X → A) (cut : SL(2, ℤ) → X → Prop)
+      (Reg : (X → A) → X → Prop),
+      (∀ (g : SL(2, ℤ)) x, dom x → dom (g • x)) → (∀ a b x, dom x → Ω (a * b) x = Ω a (b • x) * Ω b x) →
+      (∀ x, dom x → Ω T x = 1) → (∀ (k : ℤ) γ x, cut (T ^ k * γ) x → cut γ x) →
+      (∀ (ε : ℤ) (γ : SL(2, ℤ)), ε = 1 ∨ ε = -1 → 0 ≤ ε * γ 1 0 → 0 < ε * (S ^ ε * γ) 1 0 → ¬ (γ 1 0 = 0 ∧ γ 1 1 = -1) →
+        ∀ x, cut (S ^ ε * γ) x → cut γ x ∧ cut (S ^ ε) (γ • x)) →
+      (∀ x, cut S⁻¹ x → cut S (S⁻¹ • x)) → (∀ x, Reg (fun _ => 1) x) →
+      (∀ F F' x, Reg F x → Reg F' x → Reg (fun y => F y * F' y) x) →
+      (∀ F (γ : SL(2, ℤ)) x, cut γ x → Reg F (γ • x) → Reg (fun y => F (γ • y)) x) →
+      ∀ F F' : X → A, (∀ x, dom x → F x = Ω S x) → (∀ x, dom x → F' x * F x = 1) → (∀ x, cut S x → Reg F x) →
+        (∀ x, cut S x → Reg F' x) → ∀ γ : SL(2, ℤ), ¬ (γ 1 0 = 0 ∧ γ 1 1 = -1) →
+          ∃ H : X → A, (∀ x, dom x → H x = Ω γ x) ∧ ∀ x, cut γ x → Reg H x := by
+  have low : ∀ γ : SL(2, ℤ), ¬ (γ 1 0 = 0 ∧ γ 1 1 = -1) → γ 1 0 = 0 → γ 1 1 = 1 := fun γ h h0 => by
+    have hd := γ.det_coe
+    rw [Matrix.det_fin_two, h0, mul_zero, sub_zero] at hd
+    rcases Int.eq_one_or_neg_one_of_mul_eq_one' hd with h1 | h1
+    · exact h1.2
+    · exact absurd ⟨h0, h1.2⟩ h
+  refine ⟨fun hU hV U V s hs h γ => modularRel_of_generators hU hV U V hs h γ,
+    fun hU hV U V hS hT γ => gw_theorem_1_2_a hU hV U V hS hT γ,
+    fun dom Ω cut Reg h1 h2 h3 h4 h5 h6 h7 h8 h9 F F' f1 f2 f3 f4 γ hγ =>
+      regular_extension (act := fun g x => g • x) h1 h2 h3 h4 (fun ε α γ hα p1 p2 p3 x hx => ?_) h6 h7 h8 h9 f1 f2 f3 f4 γ (low γ hγ)⟩
+  have hn : ¬ (γ 1 0 = 0 ∧ γ 1 1 = -1) := fun h => by have := p3 h.1; omega
+  rcases hα with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · simpa using h5 1 γ (Or.inl rfl) p1 (by simpa using p2) hn x (by simpa using hx)
+  · simpa using h5 (-1) γ (Or.inr rfl) p1 (by simpa using p2) hn x (by simpa using hx)
 
 end QOU.QCalculus.GaroufalidisWheelerSlash

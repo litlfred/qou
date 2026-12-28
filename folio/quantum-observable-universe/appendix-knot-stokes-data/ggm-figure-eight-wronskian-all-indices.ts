@@ -5,7 +5,7 @@ export default proposition({
   title:
     "The $4_1$ Wronskian for every integer index: the three-term recurrence, $\\det W_m = 2$, the cocycle $W_m J W_\\ell^{\\mathsf T} = 2P_{m,\\ell}$ with $P_{m,\\ell} \\in \\mathrm{SL}(2, \\mathbb{Z}[T^{\\pm 1}])$, and the symmetry $q \\mapsto q^{-1}$",
   lean: {
-    ref: "qou:QCalculus.GGMFigureEight.AllIndices.cocycle_SL",
+    ref: "qou:QCalculus.GGMFigureEight.AllIndices.figure_eight_wronskian_all_indices",
     validation: "not_checked",
   },
   uses: ["prop:figure-eight-stokes-leading"],
@@ -20,6 +20,7 @@ export default proposition({
     "q-series",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QCalculus.GGMFigureEight.AllIndices.figure_eight_wronskian_all_indices. Axioms propext, Classical.choice, Quot.sound at most. Issue #21174." },
     {
       kind: "status",
       date: "2026-12-26",
