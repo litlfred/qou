@@ -29,7 +29,8 @@ theorem st_stokes {G G' : ℂ → ℂ → ℂ} (hG : IsPower 2 1 G) (hG' : IsPow
       st G' 0 (-(I * b)) = s.a20 * st G (-1) b - (s.a10 - 3 * s.a00) * st G 0 b - s.a00 * st G 1 b ∧
       st G' 1 (-(I * b)) = -s.a22 * st G (-1) b + (s.a12 - 3 * s.a02) * st G 0 b + s.a02 * st G 1 b) ∧
     ∃ s, HasValue (e (-1 / b ^ 2)) (stokesMinus ℤ) s ∧
-      st G 0 (-(I * b)) = -s.a11 * st G' (-1) b - (s.a01 + s.a11) * st G' 0 b + s.a21 * st G' 1 b := by
+      st G 0 (-(I * b)) = -s.a11 * st G' (-1) b - (s.a01 + s.a11) * st G' 0 b + s.a21 * st G' 1 b ∧
+      st G (-1) (-(I * b)) = s.a12 * st G' (-1) b + (s.a02 + s.a12) * st G' 0 b - s.a22 * st G' 1 b := by
   have b0 : b ≠ 0 := by rintro rfl; simp at hr
   have r' : 0 < (-(I * b)).re := by simpa using hi
   have i' : (-(I * b)).im < 0 := by simpa using hr
@@ -45,9 +46,9 @@ theorem st_stokes {G G' : ℂ → ℂ → ℂ} (hG : IsPower 2 1 G) (hG' : IsPow
       st G m (-(I * b)) = half (-(I * b)) * (2 * Real.pi * coef2 (resFun A D (I / b) (m * (I / b)))) := fun h1 h2 h3 h m => by
     rw [st, lower_series h1 h2 h3 h r' i' n', inv]
   obtain ⟨s, vs, e0, -, e2⟩ := residue_connection hr hi
-  obtain ⟨s', vs', -, f1, -⟩ := residue_connection_minus hr hi
-  rw [← hE] at e0 e2 f1
-  refine ⟨⟨s, vs, ?_, ?_⟩, s', vs', ?_⟩
+  obtain ⟨s', vs', -, f1, f2⟩ := residue_connection_minus hr hi
+  rw [← hE] at e0 e2 f1 f2
+  refine ⟨⟨s, vs, ?_, ?_⟩, s', vs', ?_, ?_⟩
   · rw [lo rfl one_ne_zero two_ne_zero hG', up rfl two_ne_zero one_ne_zero hG, up rfl two_ne_zero one_ne_zero hG,
       up rfl two_ne_zero one_ne_zero hG]
     simp only [Int.cast_neg, Int.cast_one, Int.cast_zero, zero_mul, one_mul, neg_mul]
@@ -64,5 +65,11 @@ theorem st_stokes {G G' : ℂ → ℂ → ℂ} (hG : IsPower 2 1 G) (hG' : IsPow
     simp only [Int.cast_neg, Int.cast_one, Int.cast_zero, zero_mul, one_mul, neg_mul]
     linear_combination -(2 * Real.pi * half (-(I * b))) * f1 - (2 * Real.pi * (-s'.a11 * coef2 (resFun 1 2 b (-b⁻¹)) -
       (s'.a01 + s'.a11) * coef2 (resFun 1 2 b 0) + s'.a21 * coef2 (resFun 1 2 b b⁻¹))) * h4'
+  · rw [lo rfl two_ne_zero one_ne_zero hG, up rfl one_ne_zero two_ne_zero hG', up rfl one_ne_zero two_ne_zero hG',
+      up rfl one_ne_zero two_ne_zero hG']
+    simp only [Int.cast_neg, Int.cast_one, Int.cast_zero, zero_mul, one_mul, neg_mul]
+    rw [f2]
+    linear_combination (2 * Real.pi * (-s'.a12 * coef2 (resFun 1 2 b (-b⁻¹)) -
+      (s'.a02 + s'.a12) * coef2 (resFun 1 2 b 0) + s'.a22 * coef2 (resFun 1 2 b b⁻¹))) * h4'
 
 end QOU.QCalculus.FiveTwoResurgence

@@ -36,9 +36,10 @@ namespace Complex.CauchyHeine
 open MeasureTheory Set Filter Topology
 
 /-- **The Borel transform of `L` is a sum of translates of slit continuations**, of `G` and of the functions `F j` that
-occur in the jumps, up to a function holomorphic on the strip `−A < Im ζ < W`. -/
-theorem borel_eq_sum_slit {r A a : ℝ} {κ : ℂ} {L U D G Φ₀ : ℂ → ℂ} (S : Sectors r A a L U D) (haA : a ≤ A)
-    (hκ : ∀ t ∈ Ioc 0 r, U t - D t = κ * exp (-(a / t)) * G (-(t : ℂ))) (h₀ : IsSlitContinuation (r / 2) G Φ₀)
+occur in the jumps, up to a function holomorphic on the strip `−A < Im ζ < W`. The first singularity on the real axis is at
+`a₁ ≥ a`. -/
+theorem borel_eq_sum_slit {r A a a₁ : ℝ} {κ : ℂ} {L U D G Φ₀ : ℂ → ℂ} (S : Sectors r A a L U D) (haA : a ≤ A) (ha₁ : a ≤ a₁)
+    (hκ : ∀ t ∈ Ioc 0 r, U t - D t = κ * exp (-(a₁ / t)) * G (-(t : ℂ))) (h₀ : IsSlitContinuation (r / 2) G Φ₀)
     {ι : Type*} {F Φ : ι → ℂ → ℂ} {σ : ι → ℤˣ} {p c : ι → ℂ} (hΦ : ∀ j, IsSlitContinuation (r / 2) (F j) (Φ j))
     (dF : ∀ j, ∀ τ : ℂ, τ ≠ 0 → ‖τ‖ ≤ r / 2 → τ.re ≤ 0 → DifferentiableAt ℂ (F j) τ)
     (hF : ∀ j, ∃ (K : ℕ) (C : ℝ), ∀ τ : ℂ, τ ≠ 0 → ‖τ‖ ≤ r / 2 → τ.re ≤ 0 → ‖τ ^ K * F j τ‖ ≤ C) :
@@ -53,13 +54,16 @@ theorem borel_eq_sum_slit {r A a : ℝ} {κ : ℂ} {L U D G Φ₀ : ℂ → ℂ}
             C * Real.exp ((ε - W) / t)) →
         ∃ H : ℂ → ℂ, DifferentiableOn ℂ H {ζ | -A < ζ.im ∧ ζ.im < W} ∧
           ∀ ζ ∈ Metric.ball (0 : ℂ) a, ζ.im < W → (∀ j ∈ J, ζ.im < (c j).im) →
-            B ζ = H ζ + (2 * Real.pi * I)⁻¹ * (κ * Φ₀ (a - ζ) -
+            B ζ = H ζ + (2 * Real.pi * I)⁻¹ * (κ * Φ₀ (a₁ - ζ) -
               ∑ j ∈ J, ((σ j : ℤ) : ℂ) * p j * Φ j (((σ j : ℤ) : ℂ) * (ζ - c j))) := by
   have hr := S.r_pos
   have hr2 : 0 < r / 2 := by linarith
   obtain ⟨b, B, asy, dB, sB, pB, -⟩ := exists_borel_data S haA
   refine ⟨b, B, asy, dB, sB, fun J W jump => ?_⟩
-  obtain ⟨H, dH, eH⟩ := borel_strip S haA hκ
+  obtain ⟨H, dH, eH⟩ := borel_strip S haA (κ := κ) (G := fun τ => exp ((a₁ - a) / τ) * G τ) fun t ht => by
+    have : exp (-(a₁ / t) : ℂ) = exp (-(a / t)) * exp ((a₁ - a) / (-(t : ℂ))) := by
+      rw [← exp_add]; congr 1; rw [div_neg]; ring
+    rw [hκ t ht, this]; ring
   have mV : AEStronglyMeasurable (fun t : ℝ => L (t * I) - U (t * I)) (volume.restrict (Ioc 0 (r / 2))) := by
     refine ContinuousOn.aestronglyMeasurable (fun t ht => ?_) measurableSet_Ioc
     have t0 : (t : ℂ) * I ≠ 0 := mul_ne_zero (by exact_mod_cast ht.1.ne') I_ne_zero
@@ -84,7 +88,7 @@ theorem borel_eq_sum_slit {r A a : ℝ} {κ : ℂ} {L U D G Φ₀ : ℂ → ℂ}
   refine ⟨fun ζ => (2 * Real.pi * I : ℂ)⁻¹ * (-I * (H' ζ + R ζ) + H ζ),
     (((((dH'.mono fun ζ hζ => hζ.2).add dR.differentiableOn).const_mul _).add
       (dH.mono fun ζ hζ => hζ.1)).const_mul _), fun ζ hζ hW hc => ?_⟩
-  have za : 0 < ((a : ℂ) - ζ).re := by
+  have za : 0 < ((a₁ : ℂ) - ζ).re := by
     have := (abs_re_le_norm ζ).trans_lt (mem_ball_zero_iff.1 hζ)
     rw [sub_re, ofReal_re]; linarith [le_abs_self ζ.re]
   have eq : ∀ j ∈ J, p j * (∫ t in Ioc 0 (r / 2), F j (t * (((σ j : ℤ) : ℂ) * I)) *
@@ -92,8 +96,15 @@ theorem borel_eq_sum_slit {r A a : ℝ} {κ : ℂ} {L U D G Φ₀ : ℂ → ℂ}
       -I * (((σ j : ℤ) : ℂ) * p j * Φ j (((σ j : ℤ) : ℂ) * (ζ - c j))) +
         p j * k j (σ j) (((σ j : ℤ) : ℂ) * (ζ - c j)) := fun j hj => by
     rw [ek j (σ j) (ζ - c j) (by rw [sub_im]; linarith [hc j hj])]; ring
+  have e₁ : ∫ t in Ioc 0 (r / 2), (exp ((a₁ - a) / (-(t : ℂ))) * G (-(t : ℂ))) * (exp (-((a - ζ) * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2) =
+      ∫ t in Ioc 0 (r / 2), G (-(t : ℂ)) * (exp (-((a₁ - ζ) * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2) := by
+    refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+    have : exp (-((a₁ - ζ) * (t : ℂ)⁻¹)) = exp ((a₁ - a) / (-(t : ℂ))) * exp (-((a - ζ) * (t : ℂ)⁻¹)) := by
+      rw [← exp_add]; congr 1; rw [div_neg]; ring
+    simp only
+    rw [this]; ring
   simp only
-  rw [pB, eH ζ hζ, eH' ζ hW hc, Finset.sum_congr rfl eq, Finset.sum_add_distrib, ← hR, h₀.2.1 _ za, ← Finset.mul_sum]
+  rw [pB, eH ζ hζ, e₁, eH' ζ hW hc, Finset.sum_congr rfl eq, Finset.sum_add_distrib, ← hR, h₀.2.1 _ za, ← Finset.mul_sum]
   linear_combination -(2 * Real.pi * I : ℂ)⁻¹ * (∑ j ∈ J,
     ((σ j : ℤ) : ℂ) * p j * Φ j (((σ j : ℤ) : ℂ) * (ζ - c j))) * -I_sq
 

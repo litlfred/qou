@@ -18,7 +18,8 @@ namespace Complex.StateAxis
 open QOU.MathlibExt (cLiTwo) in
 /-- The rate at the saddle `−1 + ic`. -/
 theorem saddle_rate {p c : ℝ} (hp : p ^ 3 = p + 1) (p1 : 1.32 < p) (c0 : 0 < c) (c1 : c < 0.2745)
-    (hc : c = 3 / Real.pi * Real.log p) : upper 2 (-1) (-1 + c * I) - Real.pi / 4 ≤ -0.4 := by
+    (hc : c = 3 / Real.pi * Real.log p) : -2 ≤ upper 2 (-1) (-1 + c * I) - Real.pi / 4 ∧
+      upper 2 (-1) (-1 + c * I) - Real.pi / 4 ≤ -0.4 := by
   have pi := Real.pi_pos
   have pi1 := Real.pi_gt_d2
   have pi2 := Real.pi_lt_d2
@@ -43,13 +44,18 @@ theorem saddle_rate {p c : ℝ} (hp : p ^ 3 = p + 1) (p1 : 1.32 < p) (c0 : 0 < c
   have nw : ‖(((p + 1)⁻¹ : ℝ) : ℂ)‖ = (p + 1)⁻¹ := by rw [norm_real, Real.norm_of_nonneg q0.le]
   have d1 := dilog_le (x := (((p + 1)⁻¹ : ℝ) : ℂ)) (by rw [nw]; linarith)
   rw [nw] at d1
+  have dl := (abs_le.1 ((abs_re_le_norm (cLiTwo (((p + 1)⁻¹ : ℝ) : ℂ))).trans (d1.trans (mono _ _ q0.le q1 (by norm_num))))).1
   have d := (re_le_norm (cLiTwo (((p + 1)⁻¹ : ℝ) : ℂ))).trans d1
   generalize (cLiTwo (((p + 1)⁻¹ : ℝ) : ℂ)).re = L at *
   have d' : L ≤ 0.513 := (d.trans (mono _ _ q0.le q1 (by norm_num))).trans (by norm_num)
+  have dl' : -0.513 ≤ L := le_trans (by norm_num) dl
+  have f' : -0.2453 ≤ 3 / (2 * Real.pi) * L := by
+    rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]; nlinarith
   have f : 3 / (2 * Real.pi) * L ≤ 0.2453 := by
     rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]; nlinarith
   have c2 : c ^ 2 ≤ 0.0754 := by nlinarith
+  have c3 : 0 ≤ c ^ 2 := sq_nonneg c
   push_cast
-  nlinarith
+  constructor <;> nlinarith
 
 end Complex.StateAxis

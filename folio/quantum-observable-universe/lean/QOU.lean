@@ -16971,6 +16971,7 @@ import QOU.Transcendental.MathlibExt.StateAxis.DilogLe
 import QOU.Transcendental.MathlibExt.StateAxis.MirrorRate
 import QOU.Transcendental.MathlibExt.StateAxis.RateSum
 import QOU.Transcendental.MathlibExt.StateAxis.SaddleRate
+import QOU.Transcendental.MathlibExt.StateAxis.MirrorRateNum
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CrudeJet
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CrudeJets
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CrudeLam
@@ -16998,3 +16999,9 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.AxisScale
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CritDefs
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ImagAxis
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.RealAxis
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.AxisNome
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.AxisStokes
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.ImagRest
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.MatrixNear
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.QuadAll
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.ScaleThree
