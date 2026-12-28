@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-forms",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-forms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a2f45a362e74",
+          "ts": "8c6b7b91ec01",
+          "lean": "41ff2a888068",
+          "lean_statement": "c67307ed5a70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
+        "evidence": "pairing_forms conjuncts match items 1-5 in order: interaction 1; the two orders of P and Q under ptrR; P after and before the probe operator; twist form; closed reading and its symmetry. The narrative proof uses the same steps (diracSquare_eq, naturality of the meeting, balancing, conjugation by the braiding)."
+      }
+    ]
+  }
+}

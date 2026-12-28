@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-matrices",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-matrices"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fd4619e5ccca",
+          "ts": "52e554fc7dfe",
+          "lean": "0a0eaca406b5",
+          "lean_statement": "2802deb8f5d4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
+        "evidence": "matrix_statement: entry formula with K inserted on the closed strand, and Tr((LP x KQ)T) for both strands closed. Cap convention K_{kj} on e_j x e^k agrees (capM)."
+      }
+    ]
+  }
+}

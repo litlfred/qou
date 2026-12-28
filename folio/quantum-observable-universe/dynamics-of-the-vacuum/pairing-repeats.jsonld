@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-pairing-repeats",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:pairing-repeats",
+  "kind": "example",
+  "title": "Two meetings are not two pairings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-pairing",
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pairing",
+    "dirac",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.CategoricalPairing.repeated_meeting_defect",
+  "text": "pairing-repeats.md",
+  "provenance": "authored"
+}

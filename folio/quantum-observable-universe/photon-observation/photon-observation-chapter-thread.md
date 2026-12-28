@@ -1,0 +1,7 @@
+The problem is to say what a photon can and cannot find out about a particle, using only the pairing and the four terms of the photon.
+
+The first section keeps the two apart. The pairing is linear in the photon, so an observation is a [weighted sum of four pairings](#prop:photon-observation-four-terms), and it depends on the photon only up to conjugation, which is how the photon is defined. If the particle has no processes except scalars, all four terms are scalars, so the photon returns one number, and that number does not depend on what the particle is doing.
+
+That limit is the reason for the second section, which puts the photon on the particle's own three strands. For the electron $\sigma_0\sigma_1\sigma_0$ the [reading](#prop:electron-photon-reading) is a combination of two numbers of the photon, $1 + \varphi_{01}$ and $\varphi_0 + \varphi_1$. The electron cannot tell the pair-production vertex from no photon at all, nor one crossing from the other. The [two coefficients](#prop:electron-reading-values) are computed for the Markov trace.
+
+The third section asks whether what the electron misses is visible to anything. It is: the [only photon that every reading misses](#prop:photon-seen-by-some-reading) is the empty one. The section closes with what the joined arrangement costs, a dependence on the [representative of the photon](#ex:joined-photon-representative), and with [what is still chosen by hand](#rem:photon-observation-choices).

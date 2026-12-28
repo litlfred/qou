@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Meetings of single strands",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-colourless-particle-blind"
+    "papers/quantum-observable-universe/blocks/prop-colourless-particle-blind",
+    "papers/quantum-observable-universe/blocks/def-categorical-pairing"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-colourless-particle-blind",
   "tags": [
