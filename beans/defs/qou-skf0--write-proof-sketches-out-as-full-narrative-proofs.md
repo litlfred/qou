@@ -1,51 +1,15 @@
 ---
 # qou-skf0
-$schema: bean/1.0.0
 title: Write proof sketches out as full narrative proofs (45 Proof (sketch) blocks + 25 candidates)
-status: todo
+status: in-progress
 type: epic
 priority: normal
 tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-27T01:10:00Z
+updated_at: 2026-12-28T03:45:23Z
 parent: qou-uisz
-targets:
-    - 'prop:fl-action-multiplicative'
-    - 'lem:skewed-cohomologous'
-    - 'prop:quantum-peter-weyl'
-    - 'conj:q-spectral-sobolev'
-    - 'conj:topological-mass-dilogarithm'
-    - 'conj:alpha-k-derivation-procedure'
-    - 'conj:atom-word-mass-derivation'
-    - 'conj:calibration-cohomology-alignment'
-    - 'conj:chirality-residue-mass-term'
-    - 'conj:cyclotomic-depth3-dimension-synthesis'
-    - 'conj:cyclotomic-dimension-synthesis-all-depths'
-    - 'conj:hecke-mass-trace'
-    - 'conj:hook-weight-derivation'
-    - 'conj:mass-tower-coefficient-stratification'
-    - 'conj:three-calibration-inputs'
-    - 'conj:unified-curvature-rank-mass-formula'
-    - 'conj:wenzl-bridge-applicability-qou'
-    - 'conj:wigner-coefficient-derivation'
-    - 'conj:gravity-spectral-prefactor'
-    - 'conj:em-coupling-bring-zero-mode'
-    - 'conj:photon-ir-zero-mode-bring'
-    - 'conj:qou-obstruction-reduction'
-    - 'conj:q-gl-classical-limit'
-    - 'conj:q-gl-fiber-functor'
-    - 'conj:q-gl-obstruction-calc'
-    - 'conj:q-hecke-eigenvalue'
-    - 'conj:q-oper-hecke'
-    - 'prop:coend-ribbon-functional'
-    - 'prop:bar-fixed-normal-forms'
-    - 'prop:baryon-product-from-alt'
-    - 'prop:skein-finiteness-bound'
-    - 'prop:skein-polynomial-sign'
-    - 'prop:transfer-matrix-level-independence'
-    - 'def:qbeta-d-frame-ck-ladder'
 ---
 
 Owner, 2026-12-18 (thread "Add proof sketch and Lean-verified labels"): *"dispatch agent to work sketches -> full proofs. put in appropriate milestone"*. Milestone qou-lpep (Exposition & paper), epic qou-uisz (Fill missing narrative proofs).
@@ -197,3 +161,17 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 - 2026-12-27: owner approved PR #20431; with the merge thread.
 
 2026-12-27: bond-order-eq-jet-degree-proof sketch settled by disproof, conjecture retired, PR 20471 (qou-t3bo).
+
+
+
+## 2026-12-28 03:44Z slice claimed (24 sketch proofs left on main)
+'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo) takes the chapters origin, brings-surface and mechanics-of-the-aether:
+- brings-surface/mi-sw-abelianisation-proof.ts
+- mechanics-of-the-aether/p1-spectral-sobolev-proof.ts
+- mechanics-of-the-aether/qou-obstruction-reduction-proof.ts
+- origin/main:folio/speculative-open-problems/q-geometric-langlands/q-gl-classical-limit-proof.ts
+- origin/main:folio/speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor-proof.ts
+- origin/main:folio/speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc-proof.ts
+- origin/main:folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.ts
+- origin/main:folio/speculative-open-problems/q-geometric-langlands/q-oper-hecke-proof.ts
+The other chapters stay free.
