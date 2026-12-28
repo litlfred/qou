@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_haar_triad_weight` (`isWeight_pbwMono`, `haarState_eq_zero_of_isWeight`, `coupling_*_eq_zero`, `triad_*_eq_zero`, `coupling_*_twisted_skew`, `coupling_*_skew_on_support`), `q_ns_skew_block_coupling` (`skewD_*_eq`, `symD_*_eq`, `skewD_*_ne_zero_iff`)."
+      },
+      {
+        "field_hash": {
+          "md": "42fbf8e03b34",
+          "ts": "5acd246cd821",
+          "lean": "6f9b04c6bfdf",
+          "lean_statement": "cac8908e96ac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f0ea52165ed206a9b5d554eb1f52ff63f8fb52c",
+        "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
       }
     ]
   }
