@@ -32,7 +32,7 @@ theorem su2_emergence_dagger_unitarity (g : Matrix n n R)
   ext i j
   have h := h_preserves_inner (Pi.single i 1) (Pi.single j 1)
   rw [mulVec_single_one, mulVec_single_one, dotProduct_single_one, Pi.star_apply] at h
-  rw [one_apply]
+  rw [Matrix.one_apply]
   refine Eq.trans ?_ (h.trans ?_)
   · rfl
   · rw [Pi.single_apply]
