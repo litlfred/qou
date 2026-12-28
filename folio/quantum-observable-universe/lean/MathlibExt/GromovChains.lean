@@ -1,6 +1,6 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 
-import QOU.Transcendental.MathlibExt.TopologicalSimplex
+import MathlibExt.TopologicalSimplexMaps
 import Mathlib.AlgebraicTopology.SingularSet
 import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 import Mathlib.Algebra.Category.ModuleCat.Adjunctions

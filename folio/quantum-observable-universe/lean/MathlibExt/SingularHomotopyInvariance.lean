@@ -1,7 +1,7 @@
 import Mathlib.AlgebraicTopology.SingularHomology.Basic
 import Mathlib.Topology.Homotopy.Basic
 import MathlibExt.SimplicialHomotopyChain
-import QOU.Transcendental.MathlibExt.TopologicalSimplex
+import MathlibExt.TopologicalSimplexMaps
 
 /-!
 # Singular homology is homotopy invariant
