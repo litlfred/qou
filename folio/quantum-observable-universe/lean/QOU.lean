@@ -180,6 +180,7 @@ import BraidKnotOctonion.MortonFranksWilliams
 import BraidKnotOctonion.MortonMurphyPowerSums
 import BraidKnotOctonion.MurphyBranching
 import BraidKnotOctonion.MurphyCrystal
+import BraidKnotOctonion.RestrictedCrystalStatement
 import BraidKnotOctonion.MurphyLemma314
 import BraidKnotOctonion.MurphyLemma312
 import BraidKnotOctonion.MurphyLemma39
@@ -837,6 +838,7 @@ import HeckeTemperleyLieb.HeckeCocenterCycleTypes
 import HeckeTemperleyLieb.HeckeCoset
 import HeckeTemperleyLieb.HeckeDim3
 import HeckeTemperleyLieb.HeckeDim3Dim
+import HeckeTemperleyLieb.ThreeStrandStatement
 import HeckeTemperleyLieb.HeckeDim3Indep
 import HeckeTemperleyLieb.HeckeGenPolyReduction
 import HeckeTemperleyLieb.HeckeH3GramNondegeneracy
@@ -1550,6 +1552,7 @@ import MathlibExt.LieCohomology.CasimirHomotopy
 import MathlibExt.LieCohomology.ExactSequence
 import MathlibExt.LieCohomology.SemisimpleCasimir
 import MathlibExt.LieCohomology.Whitehead
+import MathlibExt.LieCohomology.WhiteheadStatement
 import MathlibExt.LieRankBaseChange
 import MathlibExt.CartanCriterion
 import MathlibExt.CartanCriterionDomain
@@ -2121,6 +2124,7 @@ import MathlibExt.ThreeSymmetricSu3List
 import MathlibExt.ThreeSymmetricUnique
 import MathlibExt.ThreeTermForm
 import MathlibExt.TiltingSl2.Summand
+import HeckeTemperleyLieb.TiltingStatement
 import MathlibExt.TimeSlots
 import MathlibExt.TorsionFreeDependence
 import MathlibExt.TorsionIso
@@ -3880,6 +3884,7 @@ import QOU.FluidDynamics.AetherNetworkShunt
 import QOU.FluidDynamics.AetherTLCellMarkovJW
 import QOU.FluidDynamics.JonesTraceLinkStates
 import QOU.FluidDynamics.AetherTLCellMarkovTower
+import HeckeTemperleyLieb.TruncatedRootStatement
 import QOU.FluidDynamics.JonesTraceFormStatements
 import QOU.FluidDynamics.AetherTLCellTower
 import QOU.FluidDynamics.BackwardDSS
@@ -16241,6 +16246,7 @@ import ToricConicOpt.OrderedRingFarkas
 import ToricConicOpt.OrderedRingDuality
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
+import TwistedFrobeniusHopf.NakayamaStatements
 import TwistedFrobeniusHopf.HopfCubicOddCarrier
 import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TangentHopf
@@ -16330,6 +16336,7 @@ import HeckeTemperleyLieb.FlagStatements
 import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
+import CompactQuantumMetrics.HaarInvarianceStatement
 import QCalculus.QIntegerAlexanderTorus
 import QOU.Core.DiracPowerExpansion
 import MathlibExt.Electrical.ElectricalBraidStatements

@@ -30,7 +30,7 @@
     "left-invariant-field",
     "root-of-unity"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.HaarCoproductInvariance.haarState_leftInvOp",
+  "leanRef": "qou:QOU.FluidDynamics.HaarCoproductInvariance.haar_bi_invariance",
   "text": "oq-su2-haar-bi-invariance.md",
   "provenance": "authored"
 }
