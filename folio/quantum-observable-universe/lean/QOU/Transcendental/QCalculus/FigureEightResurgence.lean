@@ -21,7 +21,7 @@ two products of `q`-series. So the series continues to three sectors: `J₀(√(
 `i(J₀ + J₋₁)(√τ)` and its mirror image on the right, where `J_{±1}` are the values at `ζ = ±1/b`. On the
 imaginary axis neighbours differ by `e^{−2π/|τ|}`. On the positive real axis the difference is
 `i(2J₀ + J₁ + J₋₁)`, and `J₁ + J₋₁ = J₀` by the second-order equation. So it is `3i J₀`. The general theorem on
-such triples (`Complex.CauchyHeine.exists_borel_singularity`) turns the difference into the singularity.
+such triples (`Complex.CauchyHeine.exists_further_singularities`) turns the difference into the singularity.
 
 The chain: `RealSeriesLe` … `SeriesBound` (the `q`-series), `IntegralSinhRatio` … `KernelSaddleLine` (the
 exponent and the volume), `LineStateEq` … `StateNegLe` (real `b`), `StateConj` … `StateZeroSeries` (symmetries),
