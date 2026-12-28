@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-project-thread-kgqssd",
+  "branch": "claude/project-thread-kgqssd",
+  "pr": 21201,
+  "prClosedAt": "2026-12-28T07:11:22Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T07:36:38Z",
+    "commit": "2e51d42d69810d8fc03c67cede3e3100b5c8affc",
+    "base": "65fb0a56672ed83bcfabe81693994dfd1d648d43",
+    "builder": "agent"
+  }
+}

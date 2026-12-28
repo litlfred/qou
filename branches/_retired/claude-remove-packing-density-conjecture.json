@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-remove-packing-density-conjecture",
+  "branch": "claude/remove-packing-density-conjecture",
+  "pr": 21226,
+  "prClosedAt": "2026-12-28T06:46:14Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T07:44:23Z",
+    "commit": "34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea",
+    "base": "65fb0a56672ed83bcfabe81693994dfd1d648d43",
+    "builder": "agent"
+  }
+}
