@@ -82,8 +82,9 @@ Def. 1.2 there. Every change from them is listed above. Added 2026-11-29.
 §7c: the base field is `ℝ` (Riemannian 6-manifolds, `G₂ ⊂ GL(7, ℝ)`); `SU(n)` are complex,
 `Sp(2)` quaternionic matrix groups, as in the source.
 
-The statement of the cited result is `ButruilleThm1`. It is proved for the four models `fourModels` in
-`QOU/Transcendental/BraidKnotOctonion/ButruilleClassification.lean` (`butruilleThm1_fourModels`).
+The statement of the cited result is `ButruilleThm1`. It is proved for the four models
+`fourModels` in `QOU/Transcendental/BraidKnotOctonion/ButruilleClassification.lean`
+(`butruilleThm1_fourModels`).
 -/
 
 namespace QOU.Eightfold.ButruilleNK
