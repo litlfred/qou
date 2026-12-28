@@ -72,7 +72,7 @@ moreLeanArgs = ["-s", "65536"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 # Jordan curve theorem and Jordan–Schoenflies (Álvaro Begué, Apache-2.0;
 # upstream alonamaloh/schoenflies-lean @ 05a43d2, here the litlfred fork with a
