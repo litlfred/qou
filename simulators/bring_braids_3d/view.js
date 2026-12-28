@@ -159,6 +159,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       simple: false,
       dom: true,
       outline: false,
+      flags: true,
       num: false,
       only: false,
       spin: false,
@@ -680,7 +681,34 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       }
       return (outlineCache = { paths, nSides: sides.length, nPairs: pairs.length, sides });
     }
-    const withOutline = (paths) => (S.outline ? [...paths, ...outlinePaths().paths] : paths);
+    // ---------- every pentagon cut into its 10 flag triangles: a spoke from the centre to each corner and to the
+    // middle of each side. Drawn once per tile of the surface, so it shows on every copy.
+    let flagCache = null;
+    function flagPaths() {
+      if (flagCache) return flagCache;
+      const lift = (x, y) => [x, y, Math.sqrt(1 + x * x + y * y)],
+        GREY = [0.42, 0.45, 0.5],
+        out = [];
+      for (let p = 0; p < 24; p++)
+        for (let m = 0; m < 10; m++) {
+          const end = m % 2 ? B.outR : B.inR,
+            th = (m * Math.PI) / 5,
+            w = 0.0045,
+            o = [-Math.sin(th) * w, Math.cos(th) * w],
+            l = [],
+            r = [],
+            col = [];
+          for (let i = 0; i <= 16; i++) {
+            const c = B.polar((end * i) / 16, th);
+            l.push(B.ap(homeM[p], lift(c[0] + o[0], c[1] + o[1])));
+            r.push(B.ap(homeM[p], lift(c[0] - o[0], c[1] - o[1])));
+            col.push(GREY);
+          }
+          out.push({ l, r, col });
+        }
+      return (flagCache = out);
+    }
+    const withOutline = (paths) => [...(S.flags ? flagPaths() : []), ...paths, ...(S.outline ? outlinePaths().paths : [])];
     function dessinPaths(w) {
       const D = globalThis.BringDessin,
         legs = D.legs(w, dartTable);
@@ -757,7 +785,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       if (S.where === "dessin") {
         const g = w.given || w,
           d = dessinPaths(g);
-        ribs.braid = d || S.outline ? ribbon(withOutline(d ? d.paths : [])) : null;
+        ribs.braid = d || S.outline || S.flags ? ribbon(withOutline(d ? d.paths : [])) : null;
         return { dessin: true, legs: d && d.legs, strands: g.strands };
       }
       // Across one tile: draw the word as given, so the strand a Markov move takes away keeps its cap and cup
@@ -1609,6 +1637,11 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       press("tSimple", S.simple);
       refresh();
     };
+    $("tFlags").onclick = () => {
+      S.flags = !S.flags;
+      press("tFlags", S.flags);
+      refresh();
+    };
     $("tOutline").onclick = () => {
       S.outline = !S.outline;
       press("tOutline", S.outline);
@@ -1677,7 +1710,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           n = Number(q[k]);
         if (k in q && n >= +el.min && n <= +el.max) S[k] = n;
       }
-      for (const k of ["num", "only", "ghost", "guide", "simple", "dom", "outline"]) if (k in q) S[k] = q[k] === "1";
+      for (const k of ["num", "only", "ghost", "guide", "simple", "dom", "outline", "flags"]) if (k in q) S[k] = q[k] === "1";
       setSurf(SURF.some((s) => s.id === q.surface) ? q.surface : S.surf);
       const nums = (s, n) => {
         const m = String(s ?? "")
@@ -1712,6 +1745,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     press("tSimple", S.simple);
     press("tDom", S.dom);
     press("tOutline", S.outline);
+    press("tFlags", S.flags);
     mode(S.mode);
     requestAnimationFrame(frame);
     return { S, getParams, refresh, setSurf, draw, cam, zoom, turn, move, home, view, word };
