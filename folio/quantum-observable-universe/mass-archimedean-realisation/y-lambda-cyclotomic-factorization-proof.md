@@ -15,7 +15,7 @@ specialisation $(1, Q, \ldots, Q^{r-1})$ is therefore the two-variable one, $(x_
 
 **Numerator.** The Schur polynomial $s_\lambda(x_1, x_2)$ has integer
 coefficients and vanishes when $\ell(\lambda) \geq 3$. Hence
-$s_\lambda(1, Q) = s_\lambda(1, \check{q}^{4}) \in \mathbb{Z}[\check{q}]$.
+$s_\lambda(1, Q) = s_\lambda(1, \check{q}^{4})$ is an integer polynomial in $\check{q}$.
 
 **Denominator.** By the Frobenius expansion
 $p_1^n = \sum_{\mu \vdash n} d_\mu\, s_\mu$ of the power sum
@@ -33,10 +33,9 @@ $$
   y_\lambda(\check{q}) \;=\; \frac{s_\lambda(1, \check{q}^{4})}{\Phi_8(\check{q})^{n}} .
 $$
 
-This is the asserted form with $P_\lambda(\check{q}) = s_\lambda(1, \check{q}^{4}) \in \mathbb{Z}[\check{q}]$
-and $D_n(\check{q}) = \Phi_8(\check{q})^{n}$, a pure product of cyclotomic
-polynomials independent of $\lambda$. The argument holds for every $n$, in
-particular for $n \in \{2, 3, 4\}$. Since
-$s_\lambda(x_1, x_2) = (x_1 x_2)^{\lambda_2}\, h_{\lambda_1 - \lambda_2}(x_1, x_2)$
-for $\ell(\lambda) \leq 2$, the numerator has degree $4\lambda_1$ in
-$\check{q}$; it is not cyclotomic in general. $\square$
+This is the asserted form with $P_\lambda = s_\lambda(1, X^{4}) \in \mathbb{Z}[X]$. For $\ell(\lambda) \leq 2$ we have
+$s_\lambda(x_1, x_2) = (x_1 x_2)^{\lambda_2}\, h_{\lambda_1 - \lambda_2}(x_1, x_2)$, with $h_k$ the sum of all monomials of degree $k$. So the numerator is $X^{4\lambda_2}(1 + X^4 + \cdots + X^{4(\lambda_1 - \lambda_2)})$.
+
+**Cyclotomic numerator.** With $Y = X^4$ and $m = \lambda_1 - \lambda_2 + 1$, the sum in the bracket is $(Y^m - 1)/(Y - 1)$. Since $Y^m - 1 = \prod_{e \mid m} \Phi_e(Y)$ and $\Phi_1 = Y - 1$, it is the product of the $\Phi_e(X^4)$ over the divisors $e \ne 1$ of $m$.
+
+**Weights.** The combination $\sum_\lambda y_\lambda \chi_\lambda$ is a trace, has the value $1$ at $1$, and has the Markov property with parameter $z$. On the tower of Hecke algebras there is only one such functional, so it is $\mathrm{tr}_M$. $\square$
