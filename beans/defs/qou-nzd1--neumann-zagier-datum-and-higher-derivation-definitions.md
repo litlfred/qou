@@ -27,3 +27,10 @@ Finding: the constants in Yekutieli's proof of Lemma 4.4.13 (a_0 = 2m, a_1 = twi
 The reference key `biane2001` in about ten Lean files has no entry in `folio/references`; the entry is `biane2000`. Not changed here.
 
 2026-12-28: commit 3d94017d4c on local branch `claude/cited-results-neumann-zagier-datum`: 16 ratchets clean against de0ef255ff, paper-preflight pass, KG check pass, nine claims proved in the audit. Decision card open; the pull request waits for the answer.
+
+2026-12-28: check of hypothesis (H1) in `QOU/Transcendental/MassTheory/StokesSingularCountAffineAnalytic.lean`
+(main 70a89288a8, nothing changed). The constants it quotes (`a0 = 2m`, `a1 = 2 sum len Z_j`) fail for small kites; correct are
+`a0 = 0`, `a1 = 3l`. (H1) also draws a lower bound on the bad-index count from an upper-bound constant, which does not follow:
+`alpha = |x| dy` with kites meeting along `x = 0` has no bad index. `stokes_canonical_not_surfaceTerm` assumes `9A + 1 <= sing A`
+for an arbitrary function, so it stays true; no other declaration uses it and no paper page states (H1). The corrected wording
+is on a decision card for the owner; it touches comments in three Lean files and dated notes in three audits.
