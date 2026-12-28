@@ -170,6 +170,12 @@
    "new": "LowDimTopology.AnnulusMeridian",
    "why": "core library"
   },
+  "BraidKnotOctonion.AnnulusMeridianMurphy": {
+   "lib": "BraidKnotOctonion",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.AnnulusMeridianMurphy",
+   "why": "core library"
+  },
   "BraidKnotOctonion.AnnulusNewton": {
    "lib": "BraidKnotOctonion",
    "target": "LowDimTopology",
@@ -2136,6 +2142,12 @@
    "lib": "BraidKnotOctonion",
    "target": "QOU",
    "new": "BraidKnotOctonion.HabiroEveryKnot",
+   "why": "imports a paper module"
+  },
+  "BraidKnotOctonion.HabiroReducedJones": {
+   "lib": "BraidKnotOctonion",
+   "target": "QOU",
+   "new": "BraidKnotOctonion.HabiroReducedJones",
    "why": "imports a paper module"
   },
   "BraidKnotOctonion.HadjiMortonIdempotent": {
@@ -4610,6 +4622,18 @@
    "new": "LowDimTopology.OS.Letters",
    "why": "core library"
   },
+  "BraidKnotOctonion.OS.LukacIdempotent": {
+   "lib": "BraidKnotOctonion",
+   "target": "QOU",
+   "new": "BraidKnotOctonion.OS.LukacIdempotent",
+   "why": "imports a paper module"
+  },
+  "BraidKnotOctonion.OS.LukacMeridian": {
+   "lib": "BraidKnotOctonion",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.OS.LukacMeridian",
+   "why": "core library"
+  },
   "BraidKnotOctonion.OS.Monoidal": {
    "lib": "BraidKnotOctonion",
    "target": "LowDimTopology",
@@ -4758,6 +4782,12 @@
    "lib": "BraidKnotOctonion",
    "target": "QOU",
    "new": "BraidKnotOctonion.OneLoop.Cramer",
+   "why": "imports a paper module"
+  },
+  "BraidKnotOctonion.OneLoop.Datum": {
+   "lib": "BraidKnotOctonion",
+   "target": "QOU",
+   "new": "BraidKnotOctonion.OneLoop.Datum",
    "why": "imports a paper module"
   },
   "BraidKnotOctonion.OneLoop.FigureEight": {
@@ -5510,6 +5540,36 @@
    "new": "BraidKnotOctonion.QuantumMatrixWeylEqRMatrix",
    "why": "imports a paper module"
   },
+  "BraidKnotOctonion.QuantumPairDecomposition": {
+   "lib": "BraidKnotOctonion",
+   "target": "QOU",
+   "new": "BraidKnotOctonion.QuantumPairDecomposition",
+   "why": "imports a paper module"
+  },
+  "BraidKnotOctonion.QuantumPairForm": {
+   "lib": "BraidKnotOctonion",
+   "target": "QOU",
+   "new": "BraidKnotOctonion.QuantumPairForm",
+   "why": "imports a paper module"
+  },
+  "BraidKnotOctonion.QuantumPairHighest": {
+   "lib": "BraidKnotOctonion",
+   "target": "QOU",
+   "new": "BraidKnotOctonion.QuantumPairHighest",
+   "why": "imports a paper module"
+  },
+  "BraidKnotOctonion.QuantumPairNorm": {
+   "lib": "BraidKnotOctonion",
+   "target": "QOU",
+   "new": "BraidKnotOctonion.QuantumPairNorm",
+   "why": "imports a paper module"
+  },
+  "BraidKnotOctonion.QuantumPairRelations": {
+   "lib": "BraidKnotOctonion",
+   "target": "QOU",
+   "new": "BraidKnotOctonion.QuantumPairRelations",
+   "why": "imports a paper module"
+  },
   "BraidKnotOctonion.QuantumPlaneCovariantEnd": {
    "lib": "BraidKnotOctonion",
    "target": "LowDimTopology",
@@ -5784,6 +5844,12 @@
    "lib": "BraidKnotOctonion",
    "target": "LowDimTopology",
    "new": "LowDimTopology.QuantumTrace",
+   "why": "core library"
+  },
+  "BraidKnotOctonion.QuantumVandermonde": {
+   "lib": "BraidKnotOctonion",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.QuantumVandermonde",
    "why": "core library"
   },
   "BraidKnotOctonion.QuantumWeightNotRootOfUnity": {
@@ -6865,6 +6931,18 @@
    "target": "QOU",
    "new": "BraidKnotOctonion.SpechtWedderburnLe12",
    "why": "imports a paper module"
+  },
+  "BraidKnotOctonion.SpecialUnitaryTwoConjugation": {
+   "lib": "BraidKnotOctonion",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.SpecialUnitaryTwoConjugation",
+   "why": "core library"
+  },
+  "BraidKnotOctonion.SpecialUnitaryTwoCoordinates": {
+   "lib": "BraidKnotOctonion",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.SpecialUnitaryTwoCoordinates",
+   "why": "core library"
   },
   "BraidKnotOctonion.SpectralRootDefect": {
    "lib": "BraidKnotOctonion",
@@ -9974,6 +10052,12 @@
    "new": "LowDimTopology.TypeBMarkov.Algebra",
    "why": "core library"
   },
+  "BraidKnotOctonion.TypeBMarkov.Definition": {
+   "lib": "BraidKnotOctonion",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.TypeBMarkov.Definition",
+   "why": "core library"
+  },
   "BraidKnotOctonion.TypeBMarkov.Expectation": {
    "lib": "BraidKnotOctonion",
    "target": "LowDimTopology",
@@ -10922,6 +11006,12 @@
    "new": "OperatorAlgebras.BringCanonicalRing.SerreDuality",
    "why": "core library"
   },
+  "CompactQuantumMetrics.BringCanonicalRing.Statement": {
+   "lib": "CompactQuantumMetrics",
+   "target": "OperatorAlgebras",
+   "new": "OperatorAlgebras.BringCanonicalRing.Statement",
+   "why": "core library"
+  },
   "CompactQuantumMetrics.BringCanonicalRing.Tower": {
    "lib": "CompactQuantumMetrics",
    "target": "OperatorAlgebras",
@@ -11558,6 +11648,12 @@
    "new": "ElectricalNetworks.ElectricalBraidKennelly",
    "why": "core library"
   },
+  "ElectricalNetworks.ElectricalBraidStatements": {
+   "lib": "ElectricalNetworks",
+   "target": "ElectricalNetworks",
+   "new": "ElectricalNetworks.ElectricalBraidStatements",
+   "why": "core library"
+  },
   "ElectricalNetworks.ElectricalBraidTypeB": {
    "lib": "ElectricalNetworks",
    "target": "ElectricalNetworks",
@@ -12144,6 +12240,12 @@
    "lib": "HeckeTemperleyLieb",
    "target": "QOU",
    "new": "HeckeTemperleyLieb.AistonMorton.Idempotent",
+   "why": "imports a paper module"
+  },
+  "HeckeTemperleyLieb.AistonMorton.InverseMurphySum": {
+   "lib": "HeckeTemperleyLieb",
+   "target": "QOU",
+   "new": "HeckeTemperleyLieb.AistonMorton.InverseMurphySum",
    "why": "imports a paper module"
   },
   "HeckeTemperleyLieb.AistonMorton.MurphyValue": {
@@ -16222,6 +16324,12 @@
    "new": "QuantumAlgebra.TLExceptionalSix",
    "why": "core library"
   },
+  "HeckeTemperleyLieb.TLExceptionalStatement": {
+   "lib": "HeckeTemperleyLieb",
+   "target": "QuantumAlgebra",
+   "new": "QuantumAlgebra.TLExceptionalStatement",
+   "why": "core library"
+  },
   "HeckeTemperleyLieb.TLFourStrandSeparable": {
    "lib": "HeckeTemperleyLieb",
    "target": "QuantumAlgebra",
@@ -19324,6 +19432,12 @@
    "new": "MathlibContrib.LinearAlgebra.ContactForms",
    "why": "core library"
   },
+  "MathlibExt.ContravariantForm": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.LinearAlgebra.ContravariantForm",
+   "why": "core library"
+  },
   "MathlibExt.ConvolutionAlgebra": {
    "lib": "MathlibExt",
    "target": "MathlibContrib",
@@ -19396,6 +19510,12 @@
    "new": "LowDimTopology.CoveringVoltage",
    "why": "core library"
   },
+  "MathlibExt.CrossAutomorphism": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Algebra.CrossAutomorphism",
+   "why": "core library"
+  },
   "MathlibExt.CrossProduct": {
    "lib": "MathlibExt",
    "target": "MathlibContrib",
@@ -19408,10 +19528,22 @@
    "new": "MathlibContrib.GroupTheory.CrossRatioAlternating",
    "why": "core library"
   },
+  "MathlibExt.CrossSquareUniqueness": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.LinearAlgebra.CrossSquareUniqueness",
+   "why": "core library"
+  },
   "MathlibExt.CrossedGroupoid": {
    "lib": "MathlibExt",
    "target": "MathlibContrib",
    "new": "MathlibContrib.CategoryTheory.CrossedGroupoid",
+   "why": "core library"
+  },
+  "MathlibExt.CrossedGroupoidDefinitions": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.CategoryTheory.CrossedGroupoidDefinitions",
    "why": "core library"
   },
   "MathlibExt.CrossedGroupoidDescent": {
@@ -19436,6 +19568,12 @@
    "lib": "MathlibExt",
    "target": "MathlibContrib",
    "new": "MathlibContrib.Algebra.CrossingChainsMoves",
+   "why": "core library"
+  },
+  "MathlibExt.CrossingChainsRuns": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.LinearAlgebra.CrossingChainsRuns",
    "why": "core library"
   },
   "MathlibExt.CrossingChainsSum": {
@@ -20438,6 +20576,12 @@
    "new": "MathlibContrib.Algebra.DominantPermutation",
    "why": "core library"
   },
+  "MathlibExt.DotCross": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.LinearAlgebra.DotCross",
+   "why": "core library"
+  },
   "MathlibExt.DoubledDirac": {
    "lib": "MathlibExt",
    "target": "MathlibContrib",
@@ -20688,6 +20832,12 @@
    "lib": "MathlibExt",
    "target": "shim",
    "new": "ElectricalNetworks.ElectricalBraidKennelly",
+   "why": "import shim left at the old path by a theme move"
+  },
+  "MathlibExt.Electrical.ElectricalBraidStatements": {
+   "lib": "MathlibExt",
+   "target": "shim",
+   "new": "ElectricalNetworks.ElectricalBraidStatements",
    "why": "import shim left at the old path by a theme move"
   },
   "MathlibExt.Electrical.ElectricalBraidTypeB": {
@@ -21560,6 +21710,12 @@
    "new": "ComplexGeometry.FibredGerbe.CechSplit",
    "why": "core library"
   },
+  "MathlibExt.FibredGerbe.CentralExtensionDefinition": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.CategoryTheory.FibredGerbe.CentralExtensionDefinition",
+   "why": "core library"
+  },
   "MathlibExt.FibredGerbe.ClassUnique": {
    "lib": "MathlibExt",
    "target": "MathlibContrib",
@@ -21962,6 +22118,12 @@
    "new": "MathlibContrib.Analysis.FundamentalClass",
    "why": "core library"
   },
+  "MathlibExt.FundamentalGroupProd": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.AlgebraicTopology.FundamentalGroupProd",
+   "why": "core library"
+  },
   "MathlibExt.GAlgebraNoetherian": {
    "lib": "MathlibExt",
    "target": "MathlibContrib",
@@ -22206,6 +22368,12 @@
    "lib": "MathlibExt",
    "target": "MathlibContrib",
    "new": "MathlibContrib.Algebra.GramRowExtend",
+   "why": "core library"
+  },
+  "MathlibExt.GridLineCount": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Algebra.GridLineCount",
    "why": "core library"
   },
   "MathlibExt.GridNonabelianStokes": {
@@ -22542,6 +22710,12 @@
    "lib": "MathlibExt",
    "target": "MathlibContrib",
    "new": "MathlibContrib.Algebra.HiggsZOrdering",
+   "why": "core library"
+  },
+  "MathlibExt.HigherDerivation": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Algebra.HigherDerivation",
    "why": "core library"
   },
   "MathlibExt.HigherKGroup": {
@@ -23118,6 +23292,12 @@
    "lib": "MathlibExt",
    "target": "MathlibContrib",
    "new": "MathlibContrib.Algebra.KLCoordinateLaurent",
+   "why": "core library"
+  },
+  "MathlibExt.KLDiagram": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Combinatorics.KLDiagram",
    "why": "core library"
   },
   "MathlibExt.KLR.Algebra": {
@@ -23952,6 +24132,12 @@
    "lib": "MathlibExt",
    "target": "MathlibContrib",
    "new": "MathlibContrib.Algebra.LaurentUnits",
+   "why": "core library"
+  },
+  "MathlibExt.LeftInvariantNearlyKahler": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.LinearAlgebra.LeftInvariantNearlyKahler",
    "why": "core library"
   },
   "MathlibExt.LeftSteps": {
@@ -26498,6 +26684,12 @@
    "new": "MathlibContrib.Algebra.PowersUpToTwist",
    "why": "core library"
   },
+  "MathlibExt.PreconnectedClosedCover": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Topology.PreconnectedClosedCover",
+   "why": "core library"
+  },
   "MathlibExt.PresentedMonoidal.BaseChange": {
    "lib": "MathlibExt",
    "target": "MathlibContrib",
@@ -26852,6 +27044,12 @@
    "new": "MathlibContrib.Algebra.QMat.Basic",
    "why": "core library"
   },
+  "MathlibExt.QMat.Coaction": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.RingTheory.QMat.Coaction",
+   "why": "core library"
+  },
   "MathlibExt.QMat.Columns": {
    "lib": "MathlibExt",
    "target": "MathlibContrib",
@@ -26982,6 +27180,12 @@
    "lib": "MathlibExt",
    "target": "MathlibContrib",
    "new": "MathlibContrib.Algebra.QStep",
+   "why": "core library"
+  },
+  "MathlibExt.QStepBasic": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Algebra.QStepBasic",
    "why": "core library"
   },
   "MathlibExt.QuadraticClassIndependence": {
@@ -29234,6 +29438,12 @@
    "new": "MathlibContrib.Analysis.SplitSphereEssential",
    "why": "core library"
   },
+  "MathlibExt.SquareNearlyKahler": {
+   "lib": "MathlibExt",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.LinearAlgebra.SquareNearlyKahler",
+   "why": "core library"
+  },
   "MathlibExt.SquarefreeDiscriminant": {
    "lib": "MathlibExt",
    "target": "MathlibContrib",
@@ -29814,6 +30024,12 @@
    "lib": "MathlibExt",
    "target": "LowDimTopology",
    "new": "LowDimTopology.TetrahedronFold",
+   "why": "core library"
+  },
+  "MathlibExt.TetrahedronIndex.Definition": {
+   "lib": "MathlibExt",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.TetrahedronIndex.Definition",
    "why": "core library"
   },
   "MathlibExt.TetrahedronIndex.Holonomic": {
@@ -34466,12 +34682,6 @@
    "new": "QOU.BraidsAndKnots.LevelSufficiency",
    "why": "imports a paper module"
   },
-  "QOU.BraidsAndKnots.Li2qPhiqBarSymmetrization": {
-   "lib": "QOU",
-   "target": "QOU",
-   "new": "QOU.BraidsAndKnots.Li2qPhiqBarSymmetrization",
-   "why": "model vocabulary"
-  },
   "QOU.BraidsAndKnots.LightNucleus": {
    "lib": "QOU",
    "target": "QOU",
@@ -35274,12 +35484,6 @@
    "lib": "QOU",
    "target": "QOU",
    "new": "QOU.BraidsAndKnots.PeriodicTableUniqueness",
-   "why": "imports a paper module"
-  },
-  "QOU.BraidsAndKnots.PhiQJSJ": {
-   "lib": "QOU",
-   "target": "QOU",
-   "new": "QOU.BraidsAndKnots.PhiQJSJ",
    "why": "imports a paper module"
   },
   "QOU.BraidsAndKnots.PhotonHeckeClosure": {
@@ -36246,6 +36450,12 @@
    "lib": "QOU",
    "target": "QOU",
    "new": "QOU.BraidsAndKnots.Term6BindingDensity",
+   "why": "model vocabulary"
+  },
+  "QOU.BraidsAndKnots.ThreeStrandRings": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.BraidsAndKnots.ThreeStrandRings",
    "why": "model vocabulary"
   },
   "QOU.BraidsAndKnots.TitsLift": {
@@ -40846,9 +41056,9 @@
   },
   "QOU.Core.DiracPowerExpansion": {
    "lib": "QOU",
-   "target": "MathlibContrib",
-   "new": "MathlibContrib.Algebra.Core.DiracPowerExpansion",
-   "why": "model-free closure"
+   "target": "QOU",
+   "new": "QOU.Core.DiracPowerExpansion",
+   "why": "model vocabulary"
   },
   "QOU.Core.DividedPowerCorpusBridgesAndRecurrences": {
    "lib": "QOU",
@@ -47456,6 +47666,12 @@
    "new": "QOU.FluidDynamics.JonesTraceFormStatements",
    "why": "imports a paper module"
   },
+  "QOU.FluidDynamics.JonesTraceLinkStates": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.FluidDynamics.JonesTraceLinkStates",
+   "why": "imports a paper module"
+  },
   "QOU.FluidDynamics.KMOThreeDRGauge": {
    "lib": "QOU",
    "target": "MathlibContrib",
@@ -47602,9 +47818,9 @@
   },
   "QOU.FluidDynamics.ViscosityRegularityRoutes": {
    "lib": "QOU",
-   "target": "MathlibContrib",
-   "new": "MathlibContrib.Algebra.FluidDynamics.ViscosityRegularityRoutes",
-   "why": "model-free closure"
+   "target": "QOU",
+   "new": "QOU.FluidDynamics.ViscosityRegularityRoutes",
+   "why": "model vocabulary"
   },
   "QOU.FluidDynamics.VortexFilamentQLaplacian": {
    "lib": "QOU",
@@ -52998,7 +53214,7 @@
    "lib": "QOU",
    "target": "QOU",
    "new": "QOU.MassTheory.MTower.FilteredLocality",
-   "why": "model vocabulary"
+   "why": "imports a paper module"
   },
   "QOU.MassTheory.MTower.FramingLevelNotExclusive": {
    "lib": "QOU",
@@ -58615,6 +58831,12 @@
    "target": "QOU",
    "new": "QOU.Nuclear.CKMWebPortCapAndModeSum",
    "why": "model vocabulary"
+  },
+  "QOU.Nuclear.CVCWardReading": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Nuclear.CVCWardReading",
+   "why": "imports a paper module"
   },
   "QOU.Nuclear.CantedHopOverlap": {
    "lib": "QOU",
@@ -65108,6 +65330,12 @@
    "new": "QOU.PreTranscription.T2PhotonVertexInversion",
    "why": "imports a paper module"
   },
+  "QOU.PreTranscription.T2QAboveOne": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.PreTranscription.T2QAboveOne",
+   "why": "model vocabulary"
+  },
   "QOU.PreTranscription.T2QuVsQouAxiomUnbundling": {
    "lib": "QOU",
    "target": "QOU",
@@ -65506,9 +65734,9 @@
   },
   "QOU.QuantumGroup.QuantumHodgeSquare": {
    "lib": "QOU",
-   "target": "QuantumAlgebra",
-   "new": "QuantumAlgebra.QuantumGroup.QuantumHodgeSquare",
-   "why": "model-free closure"
+   "target": "QOU",
+   "new": "QOU.QuantumGroup.QuantumHodgeSquare",
+   "why": "model vocabulary"
   },
   "QOU.QuantumGroup.QuantumIntegers": {
    "lib": "QOU",
@@ -66878,6 +67106,12 @@
    "new": "MathlibContrib.Algebra.StandardModel.EwTreePrefactorSources",
    "why": "model-free closure"
   },
+  "QOU.StandardModel.ExchangeFromTraceAction": {
+   "lib": "QOU",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Algebra.StandardModel.ExchangeFromTraceAction",
+   "why": "model-free closure"
+  },
   "QOU.StandardModel.ExtensivitySpinOrbitClassAndDiracG2": {
    "lib": "QOU",
    "target": "QOU",
@@ -67868,6 +68102,18 @@
    "new": "LowDimTopology.StandardModel.LagrangianBraidingUniqueness",
    "why": "model-free closure"
   },
+  "QOU.StandardModel.LambHigherOrderTerms": {
+   "lib": "QOU",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Algebra.StandardModel.LambHigherOrderTerms",
+   "why": "model-free closure"
+  },
+  "QOU.StandardModel.LambSelfEnergyRealState": {
+   "lib": "QOU",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Algebra.StandardModel.LambSelfEnergyRealState",
+   "why": "model-free closure"
+  },
   "QOU.StandardModel.LambTwoVertex": {
    "lib": "QOU",
    "target": "QOU",
@@ -67878,6 +68124,12 @@
    "lib": "QOU",
    "target": "MathlibContrib",
    "new": "MathlibContrib.Algebra.StandardModel.LambUehling",
+   "why": "model-free closure"
+  },
+  "QOU.StandardModel.LambUehlingCusp": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.StandardModel.LambUehlingCusp",
    "why": "model-free closure"
   },
   "QOU.StandardModel.LambVermaContinuum": {
@@ -68677,6 +68929,12 @@
    "target": "QOU",
    "new": "QOU.StandardModel.OnShellHiggsMechanism",
    "why": "model vocabulary"
+  },
+  "QOU.StandardModel.OneMoreSymmetry": {
+   "lib": "QOU",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Algebra.StandardModel.OneMoreSymmetry",
+   "why": "model-free closure"
   },
   "QOU.StandardModel.OneOrderingSignBits": {
    "lib": "QOU",
@@ -71312,6 +71570,102 @@
    "new": "LowDimTopology.Analytic.BraidKnotOctonion.BringTrilogImaginaryTateRational",
    "why": "model-free closure"
   },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.ContDiffΘ": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.ContDiffΘ",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.FderivMoveOne": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.FderivMoveOne",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.FderivΘ": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.FderivΘ",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.GnomonicOne": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.GnomonicOne",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.G₀Apply": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.G₀Apply",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.HasFDerivAtΘ": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.HasFDerivAtΘ",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.J₀Apply": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.J₀Apply",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.NJ₀Apply": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.NJ₀Apply",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.OneMem": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.OneMem",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.PairChartApply": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.PairChartApply",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.PairChartSymm": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.PairChartSymm",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.StabiliserEq": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.StabiliserEq",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.TargetEq": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.TargetEq",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.ΘApply": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.ΘApply",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.ΘZero": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.ΘZero",
+   "why": "imports a paper module"
+  },
   "QOU.Transcendental.BraidKnotOctonion.ButruilleTransitive": {
    "lib": "QOU",
    "target": "LowDimTopology",
@@ -71521,6 +71875,60 @@
    "target": "LowDimTopology",
    "new": "LowDimTopology.Analytic.BraidKnotOctonion.ButruilleTransitiveSpan.SurjectiveActionField",
    "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.BlockEndoApply": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.BlockEndoApply",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.BlockFormApply": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.BlockFormApply",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.ConjSndChart": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.ConjSndChart",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.ContMDiffOfLinear": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.ContMDiffOfLinear",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.ContinuousConjSnd": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.ContinuousConjSnd",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.HasMFDerivAtOfLinear": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.HasMFDerivAtOfLinear",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.IsNKBlocks": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.IsNKBlocks",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.SndMapApply": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS3S3.SndMapApply",
+   "why": "imports a paper module"
   },
   "QOU.Transcendental.BraidKnotOctonion.CSMarginCorrelationConstantReal": {
    "lib": "QOU",
@@ -74028,6 +74436,222 @@
    "lib": "QOU",
    "target": "QOU",
    "new": "QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.VolumeRotate",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ChartAtApply": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ChartAtApply",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ChartAtSelf": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ChartAtSelf",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ChartAtSymmApply": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ChartAtSymmApply",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ChartAtTarget": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ChartAtTarget",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ChartComp": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ChartComp",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.CompChart": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.CompChart",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ContDiffAtEndo": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ContDiffAtEndo",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ContDiffAtMetric": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ContDiffAtMetric",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ContDiffAtMove": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ContDiffAtMove",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ContMDiffSmul": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ContMDiffSmul",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.EndoChart": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.EndoChart",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.EndoEventuallyEq": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.EndoEventuallyEq",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ExistsDChartSymm": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ExistsDChartSymm",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ExistsEquiv": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ExistsEquiv",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ExtG": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ExtG",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.FderivEndo": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.FderivEndo",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.FderivMetric": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.FderivMetric",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.HasFDerivAtCoframe": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.HasFDerivAtCoframe",
+   "why": "model vocabulary"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.HasMFDerivAtSmul": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.HasMFDerivAtSmul",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.HasMFDerivAtSymm": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.HasMFDerivAtSymm",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.IsOpenDomain": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.IsOpenDomain",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.MemChart": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.MemChart",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.MetricChart": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.MetricChart",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.MetricEventuallyEq": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.MetricEventuallyEq",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.SecInvSmul": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.SecInvSmul",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.SecSmul": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.SecSmul",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.SymmZero": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.SymmZero",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.TargetMem": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.TargetMem",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ZeroMem": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.InvariantNearlyKahler.ZeroMem",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.ChartedActionFderivMoveOne": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.ChartedActionFderivMoveOne",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.ChartedActionMfderivSec": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.ChartedActionMfderivSec",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.ChartedActionMfderivStabiliser": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.ChartedActionMfderivStabiliser",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.InvariantG": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.InvariantG",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.InvariantJ": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.InvariantJ",
    "why": "imports a paper module"
   },
   "QOU.Transcendental.BraidKnotOctonion.JohanssonBesselEdge": {
@@ -77990,6 +78614,120 @@
    "new": "QOU.Transcendental.BraidKnotOctonion.RozanskyOhtsuki.SurgeryFormula",
    "why": "model vocabulary"
   },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.CoframeZero": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.CoframeZero",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ContDiffCoframe": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ContDiffCoframe",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ContDiffOnMul": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.ContDiffOnMul",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ContinuousDot": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.ContinuousDot",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ContinuousEntry": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.ContinuousEntry",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ContinuousGfac": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.ContinuousGfac",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ContinuousIm": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.ContinuousIm",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ContinuousMk": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.ContinuousMk",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ContinuousRe": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.ContinuousRe",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.CrossLApply": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.CrossLApply",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.DotLApply": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.DotLApply",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.GfacPos": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.GfacPos",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.GfacSq": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.GfacSq",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.GnomonicMul": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.GnomonicMul",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.HasFDerivAtCoframe": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.HasFDerivAtCoframe",
+   "why": "model vocabulary"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ImGlift": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.ImGlift",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.MemDomain": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.MemDomain",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.BraidKnotOctonion.SU2GnomonicChart.ReGlift": {
+   "lib": "QOU",
+   "target": "LowDimTopology",
+   "new": "LowDimTopology.Analytic.BraidKnotOctonion.SU2GnomonicChart.ReGlift",
+   "why": "model-free closure"
+  },
   "QOU.Transcendental.BraidKnotOctonion.SaddleWindowErrLe": {
    "lib": "QOU",
    "target": "QOU",
@@ -80778,6 +81516,12 @@
    "lib": "QOU",
    "target": "QOU",
    "new": "QOU.Transcendental.BraidsAndKnots.BraidVolume.NotLinear",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.BraidsAndKnots.BraidVolume.Runs": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.BraidsAndKnots.BraidVolume.Runs",
    "why": "imports a paper module"
   },
   "QOU.Transcendental.BraidsAndKnots.BraidVolume.Step": {
@@ -117536,6 +118280,12 @@
    "new": "QOU.Transcendental.MassTheory.Li2ZetaSixSeries.SummableSinDivSq",
    "why": "model vocabulary"
   },
+  "QOU.Transcendental.MassTheory.Li2qLogProduct": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.MassTheory.Li2qLogProduct",
+   "why": "model vocabulary"
+  },
   "QOU.Transcendental.MassTheory.LiTwoFiveTermLogForm": {
    "lib": "QOU",
    "target": "MathlibContrib",
@@ -120140,6 +120890,12 @@
    "new": "QOU.Transcendental.MassTheory.NahmRegulator.Zeta6Phi6",
    "why": "imports a paper module"
   },
+  "QOU.Transcendental.MassTheory.NegLi2qPositive": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.MassTheory.NegLi2qPositive",
+   "why": "imports a paper module"
+  },
   "QOU.Transcendental.MassTheory.NuclearNormalForms": {
    "lib": "QOU",
    "target": "MathlibContrib",
@@ -121962,6 +122718,12 @@
    "lib": "QOU",
    "target": "QOU",
    "new": "QOU.Transcendental.MassTheory.TowerHeightAttack.RelationDoesNotForceClosure",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.MassTheory.TowerTermsNotVolumes": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.MassTheory.TowerTermsNotVolumes",
    "why": "imports a paper module"
   },
   "QOU.Transcendental.MassTheory.TropicalClassTransportReal": {
@@ -141968,6 +142730,12 @@
    "new": "MathlibContrib.Topology.Analytic.LocalCocycleTransport.TransportTrans",
    "why": "model-free closure"
   },
+  "QOU.Transcendental.MathlibExt.LogQPochhammer": {
+   "lib": "QOU",
+   "target": "QSeries",
+   "new": "QSeries.Analytic.LogQPochhammer",
+   "why": "model-free closure"
+  },
   "QOU.Transcendental.MathlibExt.MahlerJensen": {
    "lib": "QOU",
    "target": "MathlibContrib",
@@ -144684,6 +145452,24 @@
    "lib": "QOU",
    "target": "MathlibContrib",
    "new": "MathlibContrib.NumberTheory.Analytic.PerronSum.SumEqIntegral",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.MathlibExt.PiecewiseSmooth.BadCells": {
+   "lib": "QOU",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Analysis.Analytic.PiecewiseSmooth.BadCells",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.MathlibExt.PiecewiseSmooth.BadIndices": {
+   "lib": "QOU",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Analysis.Analytic.PiecewiseSmooth.BadIndices",
+   "why": "model-free closure"
+  },
+  "QOU.Transcendental.MathlibExt.PiecewiseSmooth.Restrict": {
+   "lib": "QOU",
+   "target": "MathlibContrib",
+   "new": "MathlibContrib.Analysis.Analytic.PiecewiseSmooth.Restrict",
    "why": "model-free closure"
   },
   "QOU.Transcendental.MathlibExt.PlaceCoordinates": {
@@ -160758,6 +161544,12 @@
    "lib": "QOU",
    "target": "QOU",
    "new": "QOU.Transcendental.Observations.BianeConcentration.CharactersConcentrate",
+   "why": "imports a paper module"
+  },
+  "QOU.Transcendental.Observations.BianeConcentration.InFSquared": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Transcendental.Observations.BianeConcentration.InFSquared",
    "why": "imports a paper module"
   },
   "QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate": {

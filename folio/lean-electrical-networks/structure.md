@@ -10,7 +10,7 @@ This file is the reading order of the Lean library `ElectricalNetworks` (Lake li
 
 Within a chapter, modules keep the import order of `lean-library-ingest` (revision `57031e895f`). The import outline is in `outline.md` beside this file; it is a fallback, not the book: the library's single directory gives it 119 one-module chapters.
 
-Coverage: the library had 120 modules when this file was written; 103 are placed below and 17 are assigned to the paper (last section).
+Coverage: the library had 121 modules when this file was last updated; 104 are placed below and 17 are assigned to the paper (last section).
 
 ## Part I. Networks and their laws
 
@@ -180,6 +180,7 @@ Coverage: the library had 120 modules when this file was written; 103 are placed
 - `ElectricalNetworks.ElectricalExpBraid`: The electrical braid relation for exponentials (Lam–Pylyavskyy, Theorem 4.1 and Remark 4.1)
 - `ElectricalNetworks.ElectricalBraidFamily`: The electrical braid family and Ohm's law as a local Yang–Baxter operator
 - `ElectricalNetworks.ElectricalBraidKennelly`: The electrical braid parameters are one Kron elimination
+- `ElectricalNetworks.ElectricalBraidStatements`: The electrical braid relation, every item in one statement
 - `ElectricalNetworks.ElectricalBraidTypeB`: The star-triangle move of type `B` (Lam–Pylyavskyy, Proposition 5.7 and Remark 5.1)
 - `ElectricalNetworks.GrobnerShirshov.ElectricalTL`: The Lam–Pylyavskyy star–triangle relation inside `TL₃(d)`
 - `ElectricalNetworks.GrobnerShirshov.ElectricalTLNilpotent`: The two electrical braid relations are one
