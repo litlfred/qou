@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-chart-coordinates",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-chart-coordinates",
+  "kind": "proposition",
+  "title": "The colour weights are coordinates on the space of passages",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon-chart"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-chart-coordinates"
+  ],
+  "tags": [
+    "photon",
+    "chart",
+    "colour-weights"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OperatorChart.photon_chart",
+  "text": "photon-chart-coordinates.md",
+  "provenance": "authored"
+}

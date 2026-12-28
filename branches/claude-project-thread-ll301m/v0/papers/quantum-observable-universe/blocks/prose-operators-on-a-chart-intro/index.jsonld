@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-operators-on-a-chart-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:operators-on-a-chart-intro",
+  "kind": "prose",
+  "title": "Why operators are written on charts",
+  "text": "operators-on-a-chart-intro.md",
+  "provenance": "authored"
+}

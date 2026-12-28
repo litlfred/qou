@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elws",
+  "dcterms:title": "Prove the skein algebra of Bring's systole torus: AW(3) match and representations at every odd root of unity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T19:20:00Z",
+  "dcterms:modified": "2026-12-28T19:20:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elws.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21381\n\nPages: brings-surface/bring-systole-torus-skein.\n\n## Done when\n- [ ] The page has one Lean theorem that states all of its items.\n- [ ] Second reading (read 2026-12-28 at c74603dd187a, three clauses open); owner card; merged.\n\n## Second reading, 2026-12-28 (thread \"Prove cited formal-group results in Lean\")\n\nRead at c74603dd187a: `brings-surface/bring-systole-torus-skein` against `QOU.SystoleTorus.systole_torus_every_item`. The theorem\ncompiles here and uses only `propext`, `Classical.choice`, `Quot.sound`.\n\nChecked and right:\n- AW(3): the relations, all structure constants, the Casimir element and its value `Q_0`. I tested them by applying the\n  Askey-Wilson difference operator to a Laurent polynomial in exact arithmetic, for two parameter sets with rational `h`.\n- The conditions on the ring in each part, the signs of the central values and of the corner monomials, and the telescoping.\n- The three shear formulas: they solve the equations, and by a Groebner basis over the rationals every solution with\n  `uvw = p` is given by them.\n\nThree clauses:\n\n1. Shears. The page gives `u`, `v`, `w` by formulas. The Lean theorem says only that `u, v, w` exist with `uvw = p`; the formulas\n   are inside the proof of `shears`. Put `285 u = p (481 + 1439 phi + (79 phi - 129) p^2)` and the other two in the statement.\n2. Spherical family. The page derives `s = s^(-1)`, `t = t^(-1)` from `B = 0` and `D_0 = 0` and does not mention `D_1`. Lean\n   assumes `B = D_0 = D_1 = 0`. Say on the page that `B` and `D_1` are both multiples of `(s - s^(-1))(t - t^(-1))`. Then\n   the page also shows that all three vanish at `sigma = tau = 0`, and it agrees with Lean.\n3. `omega` is used on the page and never defined. Add `omega(m, n) = (m_1 - m_3)(n_2 - n_3) - (n_1 - n_3)(m_2 - m_3)`; this is the\n   Lean `ω`, and it makes the central statement and the formula for the representation checkable.\n\nSmall, no signature waits on it: \"Two shortest closed geodesics\" and \"congruent to 1 modulo sqrt 5\" can link to\n`prop:bring-length-spectrum-traces`, which defines the order and proves that `2 + 5 phi` is the smallest trace, given the\ncited identification of Bring's group."
+}

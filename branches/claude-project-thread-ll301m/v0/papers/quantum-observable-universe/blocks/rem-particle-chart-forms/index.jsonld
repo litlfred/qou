@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-particle-chart-forms",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:particle-chart-forms",
+  "kind": "remark",
+  "title": "The charts of the other particles",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-operator-chart",
+    "papers/quantum-observable-universe/blocks/def-photon-chart"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-operator-chart",
+  "tags": [
+    "particle",
+    "braid-group",
+    "chart"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OperatorChart.wordChart_operator",
+  "text": "particle-chart-forms.md",
+  "provenance": "authored"
+}

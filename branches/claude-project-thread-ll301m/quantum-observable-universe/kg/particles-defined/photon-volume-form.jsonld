@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-volume-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-volume-form",
+  "kind": "proposition",
+  "title": "The volume form on the space of passages",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon-chart",
+    "papers/quantum-observable-universe/blocks/prop-photon-steps"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-volume-form"
+  ],
+  "tags": [
+    "photon",
+    "volume-form",
+    "projective-space"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OperatorChart.photon_volume",
+  "text": "photon-volume-form.md",
+  "provenance": "authored"
+}

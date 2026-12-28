@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-steps",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-steps",
+  "kind": "proposition",
+  "title": "Single steps form a quadric, and every passage is a sum of two steps",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon-chart",
+    "papers/quantum-observable-universe/blocks/prop-photon-chart-coordinates"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-steps"
+  ],
+  "tags": [
+    "photon",
+    "pilot-wave",
+    "quadric"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OperatorChart.photon_steps",
+  "text": "photon-steps.md",
+  "provenance": "authored"
+}

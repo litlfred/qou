@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:photon-volume-form</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-volume-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-volume-form",
+  "kind": "proposition",
+  "title": "The volume form on the space of passages",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon-chart",
+    "papers/quantum-observable-universe/blocks/prop-photon-steps"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-volume-form"
+  ],
+  "tags": [
+    "photon",
+    "volume-form",
+    "projective-space"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OperatorChart.photon_volume",
+  "text": "photon-volume-form.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-photon-volume-form/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:photon-volume-form</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-photon-volume-form</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:photon-volume-form">en/quantum-observable-universe/#prop:photon-volume-form</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.1.68</span> <strong>The volume form on the space of passages.</strong> <em>For matrices <code class="language-math math-inline">M, N_1, N_2, N_3</code> of weights let <code class="language-math math-inline">\Omega_M(N_1, N_2, N_3)</code> be the determinant of the <code class="language-math math-inline">4 \times 4</code> matrix whose rows are <code class="language-math math-inline">M, N_1, N_2, N_3</code>, each written as <code class="language-math math-inline">(M_{00}, M_{10}, M_{01}, M_{11})</code>. Let <code class="language-math math-inline">\operatorname{vol}</code> be the area of <a href="../../../../../en/quantum-observable-universe/#prop:photon-steps">two outcomes</a>.</em></p>
+<ol>
+<li><em>The area of two outcomes is the same whether the crossing is written as <code class="language-math math-inline">\sigma</code> or as <code class="language-math math-inline">\sigma^{-1}</code>: if <code class="language-math math-inline">\sigma = \sigma^{-1} + h</code>, then <code class="language-math math-inline">(a_0, a_1)</code> becomes <code class="language-math math-inline">(a_0 + ha_1, a_1)</code>, and <code class="language-math math-inline">\operatorname{vol}</code> does not change.</em></li>
+<li><em>Let <code class="language-math math-inline">A</code> and <code class="language-math math-inline">C</code> be <code class="language-math math-inline">2 \times 2</code> matrices of determinant <code class="language-math math-inline">1</code>, a change of outcomes at each meeting. Then <code class="language-math math-inline">M \mapsto AMC^{\mathsf T}</code>, applied to all four arguments, changes neither <code class="language-math math-inline">\det M</code> nor <code class="language-math math-inline">\Omega</code>.</em></li>
+<li><em>For <code class="language-math math-inline">l, m_1, m_2, m_3 \in R</code>, <code class="language-math math-inline">\det(lM)^2 = l^4\det(M)^2</code> and</em></li>
+</ol>
+<pre><code class="language-math math-display">  \Omega_{lM}(lN_1 + m_1M,\; lN_2 + m_2M,\; lN_3 + m_3M) \;=\; l^4\,\Omega_M(N_1, N_2, N_3).</code></pre>
+<ol start="4">
+<li><em>On the <a href="../../../../../en/quantum-observable-universe/#def:photon-chart">chart of the photon</a>, <code class="language-math math-inline">\Omega</code> is <code class="language-math math-inline">d\varphi_0 \wedge d\varphi_1 \wedge d\varphi_{01}</code>, and <code class="language-math math-inline">\det M_\varphi = \varphi_{01} - (\varphi_0 - h\varphi_{01})\varphi_1</code>.</em></li>
+</ol>
+<p>By item 3 the quotient <code class="language-math math-inline">\Omega / \det^2</code> depends only on the point of projective space and on tangent vectors there. So it is a volume form on the space of passages away from the quadric of single steps. By items 1 and 2 it does not depend on how the crossings are written. On the chart it is</p>
+<pre><code class="language-math math-display">  \frac{d\varphi_0 \wedge d\varphi_1 \wedge d\varphi_{01}}{\bigl(\varphi_{01} - (\varphi_0 - h\varphi_{01})\varphi_1\bigr)^2} .</code></pre>
+<p>This is a form on passages. Whether it descends to photons, that is to classes under braid conjugation, is not settled here.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/photon-volume-form.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/photon-volume-form.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:photon-volume-form</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The volume form on the space of passages</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-photon-chart</li><li>papers/quantum-observable-universe/blocks/prop-photon-steps</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-photon-volume-form</dd>
+<dt>tags</dt><dd><ul><li>photon</li><li>volume-form</li><li>projective-space</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.OperatorChart.photon_volume</dd>
+<dt>text</dt><dd>photon-volume-form.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
