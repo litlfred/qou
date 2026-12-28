@@ -75,6 +75,14 @@ root-workspace commands are the standardized entry point used by CI
 > recipe" + §"PRESERVE THE BUILD"](lean-environment-setup.md).
 > Strategy: [`docs/workplans/2026-05-24-lean-cache-strategy.md`](../../docs/workplans/2026-05-24-lean-cache-strategy.md).
 
+**Where a new file goes (owner ruling 2026-12-27).** Papers stay as light
+as possible: a result that is not specific to its paper goes to the core
+package `MathlibContrib`, foldered by LCC Subclass QA range, then Mathlib
+area, with Mathlib's namespaces kept. Every top-level package is filed by
+LCC Subclass QA. The decision tree is
+[`lean-mathlibext-curator`](lean-mathlibext-curator.md) §2 and §2a;
+requirement `req-lean-placement`.
+
 ### 0a. Content-block `lean.ref` is a package-qualified URI
 
 Every `lean:` field on a content block uses a package-qualified URI

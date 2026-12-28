@@ -60,6 +60,41 @@ Cohesive, specialized mathematical theories designed as standalone **Lean Reserv
 
 ---
 
+## 2a. Filing by LCC Subclass QA (owner ruling 2026-12-27)
+
+The thematic hierarchy for every top-level Lean package is the **Library of
+Congress Classification, Subclass QA (Mathematics)**, 2024 edition. The tree
+is held and checked in folio-assistant-core's library as
+[`lcc-class-q-2024/classification-scheme.json`](https://github.com/litlfred/folio-assistant-core/tree/main/library/corpus/lcc-class-q-2024)
+(5,802 concepts for QA, QB and QC; skill `classification-scheme-ingestion`).
+Cite placements from that file, never from memory or from the 2015 outline.
+
+1. **Papers are as light as possible.** Each paper is its own top-level
+   package (forth, UGB, the 2005 thesis, QOU, speculations) and keeps only
+   what is specific to it. Anything general goes to the core.
+2. **`MathlibContrib` (the core, "MathlibExt = Math core") is its own
+   package, foldered by QA range, then by Mathlib area, and keeps Mathlib's
+   namespaces** (card "Own package, QA folders"). So a file sits at
+   `MathlibContrib/<QA folder>/<Mathlib area>/<File>.lean` and declares
+   `namespace Mathlib…` exactly as it would upstream, so a `TODO upstream`
+   PR moves it without renaming.
+3. **The QA folder is the deepest LCC heading whose span holds the result's
+   class number.** Use `pathTo(scheme, id)` for the chain, and write the class
+   number and heading in the file's module docstring, for example
+   `LCC QA612.2: Mathematics > Geometry > Topology > Algebraic topology >
+   Low-dimensional topology > Knot theory`.
+4. **The Tier-B themes of §1 are filed under QA too**, as subject packages
+   named by their QA heading rather than as free-standing "research
+   packages".
+5. **No file moves follow from this section by themselves.** Moving modules
+   is a refactor of the paper's Lean and waits for the owner's go-ahead
+   (`ask-owner-before-changing`).
+
+Ruling: [`owner-rulings.md`](../../docs/coordination/owner-rulings.md), row of
+2026-12-27; requirement node `req-lean-placement`.
+
+---
+
 ## 3. Strict Mathlib4 & Lean Reservoir Standards (`BP001`–`BP008`)
 
 Every Tier-A and Tier-B module MUST satisfy all 8 standards enforced by [`scripts/lean-best-practices-lint.py`](../../scripts/lean-best-practices-lint.py):
