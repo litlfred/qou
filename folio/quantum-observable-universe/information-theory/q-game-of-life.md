@@ -24,17 +24,21 @@ The gate at $q = 1$ is part of the definition and not a limit: as $q \to 1$ the 
 
 **Scope of universality.** The standard Toffoli-plus-Hadamard quantum universality theorem applies to unitary gates, whereas $\mathrm{Toff}_q$ is provably **not** unitary for $q \neq 1$. Whether a non-unitary invertible gate set can be universal, in the reversible or the quantum sense, is unsettled, so item 2 states universality only at $q = 1$.
 
-3. **Conway's rules as Toffoli circuits.** At $q = 1$, survival ($k = 2, 3$) and birth ($k = 3$) at site $i$ with neighbourhood $N(i)$ are enacted by circuits of Toffoli gates, whose pair step is the composite operator
+3. **Conway's rules as Toffoli circuits.** A cell is live in the next generation if $k = 3$, or if it is live and $k = 2$, where $k$ is the number of its live neighbours. At $q = 1$ circuits of Toffoli gates enact this rule at each site $i$ with neighbourhood $N(i)$. The pair step applies one gate for every pair of neighbours to an ancilla $a$ in the state $|0\rangle$:
 $$
-  \mathcal{U}_i^{\mathrm{rule}}
+  \mathcal{U}_i^{\mathrm{pair}}
    = 
   \prod_{\{j_1, j_2\} \subset N(i)}
   \mathrm{Toff}_1
   \!\left(
-    |\psi_{j_1}\rangle,  |\psi_{j_2}\rangle;  |\psi_i\rangle
+    |\psi_{j_1}\rangle,  |\psi_{j_2}\rangle;  |a\rangle
   \right).
 $$
-Ancilla qubits encode the neighbour sum. A ripple-carry adder of $O(|N(i)|)$ Toffoli gates computes the binary count $k$. For $q \neq 1$ the same schedule with $\mathrm{Toff}_q$ in place of $\mathrm{Toff}_1$ is an invertible operator, and it does not carry out Conway's rules.
+It flips the ancilla $\binom{k}{2}$ times, so it writes the second binary digit of $k$. A ripple-carry counter of $m$ binary digits that starts at $0$ holds $k$ modulo $2^m$ after exactly $2m\,|N(i)|$ Toffoli gates. If $|N(i)| \leq 9$, the three digits $k_0, k_1, k_2$ of lowest value suffice, and the next state of a cell in state $s_i$ is
+$$
+  k_1 \wedge \neg k_2 \wedge (k_0 \vee s_i).
+$$
+For every finite neighbourhood there is a circuit of Toffoli gates that writes the next state on a wire holding $0$ and returns all other wires as they were, with two further wires that hold $1$. For $q \neq 1$ the same schedule with $\mathrm{Toff}_q$ in place of $\mathrm{Toff}_1$ is an invertible operator. It does not carry out Conway's rules: on a cell with three or more neighbours no combination of braids does, at any $q$.
 
 4. **Reversibility.** Each $\mathrm{Toff}_q$ is invertible, with
 $$
