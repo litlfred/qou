@@ -47,7 +47,8 @@ def pin_inputs(sha, coulomb=True):
     import pinned_inputs  # noqa: E402
     INPUT_SHA = sha
     if coulomb:
-        ce = pinned_inputs.module_at(sha, "computations/coulomb_energy.py", "coulomb_energy_pinned")
+        ce = pinned_inputs.module_at(sha, "computations/coulomb_energy.py", "coulomb_energy_pinned",
+                                     pinned_inputs.COULOMB_DATA)
 
 
 def load_rows():

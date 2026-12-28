@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T21:29:52.200828+00:00",
-  "commitSha": "e5aa73001d64415cd72da97f6a6774563570cf98",
+  "computedAt": "2026-12-28T00:27:45.219407+00:00",
+  "commitSha": "1bced388fc352451b48cf5b4f5c292b445226ffd",
   "assertions": [
     {
       "name": "predictions_named_in_preregistration",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 16,
   "computation": "shell-coulomb-attribution",
   "scriptFile": "shell_coulomb_attribution_probe.py",
-  "scriptHash": "3d741a82e48e",
-  "scriptCommitSha": "93181838a1305b83c57dcbbc959e1d8d4251e244",
+  "scriptHash": "a198c0e31693",
+  "scriptCommitSha": "bfb4a6cf1a981f43731a2fd8785af5c6c03a51a7",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,
