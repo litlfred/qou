@@ -5,7 +5,7 @@ Let $R$ be a commutative ring, $s \in R$ a unit and $q = s^2$. Let $\mathbf{C}$ 
 $$
   \omega(e_0 \otimes e_1) = 1, \qquad \omega(e_1 \otimes e_0) = -q, \qquad \omega(e_0 \otimes e_0) = \omega(e_1 \otimes e_1) = 0,
 $$
-and the twist of $V$ is the scalar $s^3 = q^{3/2}$.
+and the twist of $V$ is the scalar $s^3$.
 
 For example, $R = \mathbb{Q}$ and $s = 2$ satisfy the hypotheses of item 2.
 
