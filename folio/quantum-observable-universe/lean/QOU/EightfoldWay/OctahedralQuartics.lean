@@ -3,6 +3,7 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.MvPolynomial.Monad
+import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.MvPolynomial.Rename
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.RingTheory.Nilpotent.Basic
@@ -297,5 +298,99 @@ theorem no_invariant_line {v : R × R × R} (h1 : ∃ l : R, turn v = l • v)
   no_stable_pair (Or.inl ⟨h1, h1⟩) (Or.inl ⟨h2, h2⟩)
 
 end Pair
+
+section Statement
+
+open MvPolynomial
+
+variable {R : Type*} [CommRing R]
+
+/-- The quarter turn `(x, y, z) ↦ (-y, x, z)` as a substitution. -/
+noncomputable def turnForm (f : MvPolynomial (Fin 3) R) : MvPolynomial (Fin 3) R :=
+  bind₁ (fun i => if i = 0 then -X 1 else if i = 1 then X 0 else X 2) f
+
+/-- The form `x⁴ + y⁴ + z⁴ + t (x² y² + y² z² + z² x²)`. -/
+noncomputable def pencil (t : R) : MvPolynomial (Fin 3) R :=
+  X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4 + C t * (X 0 ^ 2 * X 1 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 2 ^ 2 * X 0 ^ 2)
+
+theorem eval_pderiv_pencil (t : R) (v : Fin 3 → R) :
+    eval v (pderiv 0 (pencil t)) = dq t (v 0) (v 1) (v 2) ∧
+      eval v (pderiv 1 (pencil t)) = dq t (v 1) (v 2) (v 0) ∧
+      eval v (pderiv 2 (pencil t)) = dq t (v 2) (v 0) (v 1) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp [pencil, dq, pderiv_X, Derivation.leibniz, Derivation.leibniz_pow] <;>
+    ring
+
+/-- **The plane quartics with octahedral symmetry.** Part 1: the invariant quartic forms. Part 2:
+the partial derivatives of the forms `f_t`, and the three singular curves. Part 3: no line and no
+pair of lines is preserved. -/
+theorem octahedral_quartic_pencil :
+    ((∀ a : R, 2 * a = 0 → a = 0) → ∀ f : MvPolynomial (Fin 3) R, f.IsHomogeneous 4 →
+      ((scale ![-1, -1, 1] f = f ∧ scale ![1, -1, -1] f = f ∧ cyc f = f) ↔
+        ∃ a b : R, f = C a * (X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4) +
+          C b * (X 0 ^ 2 * X 1 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 2 ^ 2 * X 0 ^ 2)) ∧
+      (scale ![-1, -1, 1] f = f → scale ![1, -1, -1] f = f → cyc f = f → turnForm f = f)) ∧
+    ((∀ (t : R) (v : Fin 3 → R), (∀ i, eval v (pderiv i (pencil t)) = 0) →
+        ∀ i, 8 * ((t + 1) * (t + 2) * (t - 2) ^ 2) * v i ^ 7 = 0) ∧
+      (IsReduced R → ∀ t : R, IsUnit (2 : R) → IsUnit (t + 1) → IsUnit (t + 2) → IsUnit (t - 2) →
+        ∀ v : Fin 3 → R, (∀ i, eval v (pderiv i (pencil t)) = 0) → v = 0) ∧
+      (eval (fun _ => (1 : R)) (pencil (-1)) = 0 ∧
+        ∀ i, eval (fun _ => (1 : R)) (pderiv i (pencil (-1))) = 0) ∧
+      pencil (2 : R) = (X 0 ^ 2 + X 1 ^ 2 + X 2 ^ 2) ^ 2 ∧
+      pencil (-2 : R) = -((X 0 + X 1 + X 2) * (-X 0 + X 1 + X 2) * (X 0 - X 1 + X 2) *
+        (X 0 + X 1 - X 2))) ∧
+    ∀ v w : R × R × R, StablePair (fun u => (-u.2.1, u.1, u.2.2)) v w →
+      StablePair (fun u => (u.2.2, u.1, u.2.1)) v w → (2 : R) • v = 0 ∧ (2 : R) • w = 0 := by
+  have hd : ∀ (t : R) (v : Fin 3 → R), (∀ i, eval v (pderiv i (pencil t)) = 0) →
+      dq t (v 0) (v 1) (v 2) = 0 ∧ dq t (v 1) (v 2) (v 0) = 0 ∧ dq t (v 2) (v 0) (v 1) = 0 :=
+    fun t v h => by
+      obtain ⟨a, b, c⟩ := eval_pderiv_pencil t v
+      exact ⟨a ▸ h 0, b ▸ h 1, c ▸ h 2⟩
+  have inv : ∀ (a b : R) (f : MvPolynomial (Fin 3) R), f = C a * (X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4) +
+      C b * (X 0 ^ 2 * X 1 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 2 ^ 2 * X 0 ^ 2) →
+      (scale ![-1, -1, 1] f = f ∧ scale ![1, -1, -1] f = f ∧ cyc f = f) ∧ turnForm f = f := by
+    rintro a b f rfl
+    refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
+    · simp only [scale, map_add, map_mul, map_pow, bind₁_X_right, bind₁_C_right]
+      simp; ring
+    · simp only [scale, map_add, map_mul, map_pow, bind₁_X_right, bind₁_C_right]
+      simp; ring
+    · simp only [cyc, map_add, map_mul, map_pow, rename_X, rename_C]
+      rw [show finRotate 3 0 = 1 from by decide, show finRotate 3 1 = 2 from by decide,
+        show finRotate 3 2 = 0 from by decide]
+      ring
+    · simp only [turnForm, map_add, map_mul, map_pow, bind₁_X_right, bind₁_C_right]
+      simp; ring
+  refine ⟨fun h2 f hf => ?_, ⟨fun t v h i => ?_, fun _ t h2 h1 hp hm v h => ?_, ⟨?_, fun i => ?_⟩,
+    ?_, ?_⟩, fun v w h1 h2 => ⟨no_stable_pair h1 h2, no_stable_pair (w := v) ?_ ?_⟩⟩
+  · have form : scale ![-1, -1, 1] f = f → scale ![1, -1, -1] f = f → cyc f = f →
+        ∃ a b : R, f = C a * (X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4) +
+          C b * (X 0 ^ 2 * X 1 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 2 ^ 2 * X 0 ^ 2) := fun a b c =>
+      ⟨_, _, by rw [← fermat_eq, ← squares_eq]; exact invariant_quartic h2 hf a b c⟩
+    refine ⟨⟨fun ⟨a, b, c⟩ => form a b c, ?_⟩, fun a b c => ?_⟩
+    · rintro ⟨a, b, rfl⟩; exact (inv a b _ rfl).1
+    · obtain ⟨r, t, h⟩ := form a b c; exact (inv r t f h).2
+  · obtain ⟨a, b, c⟩ := hd t v h
+    fin_cases i
+    · exact singular_pow a b c
+    · exact singular_pow b c a
+    · exact singular_pow c a b
+  · obtain ⟨a, b, c⟩ := hd t v h
+    obtain ⟨x, y, z⟩ := smooth_of_isUnit h2 h1 hp hm a b c
+    funext i; fin_cases i <;> assumption
+  · simp [pencil]; ring
+  · obtain ⟨a, b, c⟩ := eval_pderiv_pencil (-1 : R) fun _ => 1
+    fin_cases i
+    · exact a.trans singular_neg_one.2
+    · exact b.trans singular_neg_one.2
+    · exact c.trans singular_neg_one.2
+  · rw [pencil, show (C (2 : R) : MvPolynomial (Fin 3) R) = 2 from map_ofNat C 2]; ring
+  · rw [pencil, map_neg, show (C (2 : R) : MvPolynomial (Fin 3) R) = 2 from map_ofNat C 2]; ring
+  · rcases h1 with ⟨a, b⟩ | ⟨a, b⟩
+    exacts [.inl ⟨b, a⟩, .inr ⟨b, a⟩]
+  · rcases h2 with ⟨a, b⟩ | ⟨a, b⟩
+    exacts [.inl ⟨b, a⟩, .inr ⟨b, a⟩]
+
+end Statement
 
 end QOU.EightfoldWay.OctahedralQuartics

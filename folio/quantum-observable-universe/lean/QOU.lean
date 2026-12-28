@@ -975,6 +975,7 @@ import HeckeTemperleyLieb.StrandTangle
 import HeckeTemperleyLieb.SymmetrySignAmGm
 import HeckeTemperleyLieb.SytAdmissible
 import HeckeTemperleyLieb.TLExceptionalEight
+import HeckeTemperleyLieb.TLExceptionalStatement
 import HeckeTemperleyLieb.TLExceptionalModules
 import HeckeTemperleyLieb.TLTypeDDuality
 import HeckeTemperleyLieb.TLExceptionalSix
