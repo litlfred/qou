@@ -4,7 +4,7 @@ title: 'The general volume conjecture in Lean: a statement with content, and its
 status: in-progress
 type: task
 created_at: 2026-12-28T21:43:42Z
-updated_at: 2026-12-28T22:29:53Z
+updated_at: 2026-12-28T23:07:35Z
 parent: qou-rtxm
 ---
 
@@ -23,3 +23,5 @@ Plan for (4), not started. Use folded_link instead of the drawn diagram: Glue.Sp
 2026-12-28 22:27Z: owner chose Open and merge. PR 21442, issue 21441; merges after PR 21415 and after the Lean port.
 
 Better plan for (4), started 2026-12-28 22:40Z. Work with Word.drawnLink. (a) Explicit homeomorphism E of Bridge 0 1 1 0 to the boundary of the cross-polytope in R^4: with p1 = 1-2x, p2 = 1-2y (0<=x,|y|<=1), q1 = (1-t)(1-|p1|), q2 = t(1-|p2|): x1 = (1-t)p1, x2 = t p2, x3 = +-2 min(q1,q2), x4 = q1-q2 (this is S^3 = (join of two circles)/complex conjugation, piecewise linear). (b) if all crossings are drawn at levels t near 1, the link can be moved into x4<=0, which is the octahedron |x1|+|x2|+|x3|<=1 in R^3, with the level 1-t = |x1|+|x3|/2; so segments stay segments. (c) in the cap chart the circular half turn +-u(t) and the polygonal one +-w(t) both lie in the upper half plane, so w/u has a logarithm and a radial bump gives the level-preserving homeomorphism. (d) polygon moves (QOU/Core/PolygonMoves) from that polygon to the closed braid.
+
+2026-12-28: (4) DONE in Lean (not yet in a PR): volumeConjectureFor_figureEight and volumeConjectureFor_fiveTwo, axioms propext/Classical.choice/Quot.sound. On the way: Word.exists_link_polygon (the drawn link of EVERY 2-bridge word is an explicit polygon in S^3), smul_mem_carrier_closureEdges (closed braid of every braid word as an integer polygon), exists_homeomorph_of_agree (certificate by moves and an affine map), figureEight_polygon, fiveTwo_polygon, hasHyperbolicVolume_of_placed. Backup branch claude/volume-conjecture-five-two-2026-12-28.
