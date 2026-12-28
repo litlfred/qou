@@ -42,6 +42,22 @@
         "reviewed_at": "2026-12-11T14:31:50.488Z",
         "reviewed_sha": "5af65be7e3c17e2328f039e2f7436039a8c3fd1e",
         "evidence": "TopologicalMassBoundData.mass_le: hypotheses (N) transcription R ->+* K into a seminormed ring, (T) mass = tr alpha, (K) alpha - descent alpha = sum_i x_i are the structure fields, exactly the statement's three named hypotheses; mass_split proves the ring identity by linearity of tr, and mass_upper_bound_localised applies the triangle inequality after phi. Narrative is the same two steps (split in R, norm after phi). Compiled rc=0, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "d3a1c6fcbcf9",
+          "ts": "2170d9fbc32a",
+          "lean": "d148f1d88ed0",
+          "lean_statement": "a092c8d6f6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "81bf583e6731f8f9396874bd2c8624abbca80f35",
+        "notes": "Reviewed with the replacement of conj:topological-mass by prop:topological-mass: statement, narrative proof and Lean agree, and the edited sentences hold."
       }
     ]
   }

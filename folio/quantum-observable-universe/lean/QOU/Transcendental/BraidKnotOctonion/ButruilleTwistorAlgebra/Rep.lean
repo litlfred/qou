@@ -15,6 +15,8 @@ Archimedean step: T3 `QOU.Eightfold.ButruilleNK.Twistor.exists_exp`
 
 namespace QOU.Eightfold.ButruilleNK.Twistor
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open scoped Quaternion
 open MathlibExt.TwistorFrame NormedSpace
 
@@ -80,9 +82,9 @@ noncomputable def omL : C4 →L[ℝ] C4 →L[ℝ] ℂ := LinearMap.toContinuousL
     (fun c x y => om_smul_left (c : ℂ) x y) om_add_right (fun c x y => om_smul_right (c : ℂ) x y))
 
 /-- **The exponentials of the Lie algebra lie in the group.** -/
-theorem exists_exp {a : End4} (ha : a ∈ lieSp2) : ∃ g, rep4 g = exp ℝ a := by
+theorem exists_exp {a : End4} (ha : a ∈ lieSp2) : ∃ g, rep4 g = exp a := by
   -- the form
-  have h1 (x y : C4) : om (exp ℝ a x) (exp ℝ a y) = om x y := by
+  have h1 (x y : C4) : om (exp a x) (exp a y) = om x y := by
     let ev (x : C4) : End4 →L[ℝ] C4 := (ContinuousLinearMap.apply ℂ C4 x).restrictScalars ℝ
     have hF (A : End4) : HasFDerivAt (fun A : End4 => omL (A x) (A y))
         (omL.precompR End4 (ev x A) (ev y) + omL.precompL End4 (ev x) (ev y A)) A :=
@@ -92,7 +94,7 @@ theorem exists_exp {a : End4} (ha : a ∈ lieSp2) : ∃ g, rep4 g = exp ℝ a :=
       rw [add_comm] at this
       exact this
   -- the quaternionic structure
-  have h2 (x : C4) : exp ℝ a (jhat x) = jhat (exp ℝ a x) := by
+  have h2 (x : C4) : exp a (jhat x) = jhat (exp a x) := by
     let S : Subalgebra ℝ End4 :=
       { carrier := {A | ∀ x, A (jhat x) = jhat (A x)}
         mul_mem' := fun {A B} hA hB x => by
@@ -105,7 +107,7 @@ theorem exists_exp {a : End4} (ha : a ∈ lieSp2) : ∃ g, rep4 g = exp ℝ a :=
           change (c : ℂ) • jhat x = jhat ((c : ℂ) • x)
           rw [jhat_smul, show star (c : ℂ) = c from Complex.conj_ofReal c] }
     exact MathlibExt.exp_mem_subalgebra S (a := a) ha.comm x
-  obtain ⟨g, hg⟩ := exists_lin4 (B := ((exp ℝ a : End4) : C4 →ₗ[ℂ] C4)) h1 h2
+  obtain ⟨g, hg⟩ := exists_lin4 (B := ((exp a : End4) : C4 →ₗ[ℂ] C4)) h1 h2
   exact ⟨g, ContinuousLinearMap.ext fun x => DFunLike.congr_fun hg x⟩
 
 end QOU.Eightfold.ButruilleNK.Twistor

@@ -1,6 +1,8 @@
 import Mathlib.Analysis.ODE.PicardLindelof
 import QOU.Transcendental.MathlibExt.TotalDifferential.RayEstimate
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The solution of a total differential equation along a ray
 
