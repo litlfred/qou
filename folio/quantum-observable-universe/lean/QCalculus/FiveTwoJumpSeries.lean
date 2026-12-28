@@ -115,4 +115,52 @@ theorem third_zero : (constantCoeff (realSelf R) = 0 ∧ constantCoeff (realOne 
   · rw [realOne', constantCoeff_quot p00]; simp [p02]
   · rw [realTwo', constantCoeff_quot p00]; simp [p00, p12, p02]
 
+/-- **Two equal pairs of entries:** `S⁻₁₁ = S⁺₀₀` and `S⁻₁₂ = S⁺₂₀`, `S⁻₂₁ = S⁺₀₂`. -/
+theorem stokes_entries : (stokesMinus R).a11 = (stokesPlus R).a00 ∧ (stokesMinus R).a12 = (stokesPlus R).a20 ∧
+    (stokesMinus R).a21 = (stokesPlus R).a02 := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp only [stokesPlus, stokesMinus, ArrayThree.Mat3.mul, ArrayThree.Mat3.tr, leftPlus, leftMinus, rightPlus, rightMinus, flip,
+      stokesForm] <;> ring
+
+/-- **The relations between the Stokes constants of the three series of `5₂`.** The third series does not occur in its own
+singularities, and its constants at the two complex saddle points are equal, up to sign, to those of the third series at the
+first saddle point. -/
+theorem jump_relations : selfMinus R = selfPlus R ∧ (realSelf R = 0 ∧ realSelf' R = 0) ∧
+    (realOne R = -thirdPlus R ∧ realTwo R = -thirdPlus R) ∧ realOne' R = -thirdMinus R ∧ realTwo' R = -thirdMinus R := by
+  obtain ⟨e1, e2, e3⟩ := stokes_entries R
+  have qn : ∀ E A : PowerSeries R, quot (-E) A = -quot E A := fun E A => by rw [quot, quot, neg_mul]
+  have d := det_stokesPlus R
+  have d' := det_stokesMinus R
+  have o := tr_stokesPlus_mul_stokesMinus R
+  simp only [ArrayThree.Mat3.mul, ArrayThree.Mat3.tr, ArrayThree.Mat3.one, ArrayThree.Mat3.mk.injEq] at o
+  simp only [ArrayThree.Mat3.det] at d d'
+  obtain ⟨o00, o01, o02, o10, o11, o12, o20, o21, o22⟩ := o
+  obtain ⟨P, hP⟩ : ∃ P, P = stokesPlus R := ⟨_, rfl⟩
+  obtain ⟨M, hM⟩ : ∃ M, M = stokesMinus R := ⟨_, rfl⟩
+  rw [← hP, ← hM] at e1 e2 e3
+  rw [← hP] at d
+  rw [← hM] at d'
+  rw [← hP, ← hM] at o00 o01 o02 o10 o11 o12 o20 o21 o22
+  -- each matrix consists of the cofactors of the other one
+  have c1 : P.a20 = M.a01 * M.a12 - M.a02 * M.a11 := by
+    linear_combination o00 * (M.a01 * M.a12 - M.a02 * M.a11) - o01 * (M.a00 * M.a12 - M.a02 * M.a10) +
+      o02 * (M.a00 * M.a11 - M.a01 * M.a10) - P.a20 * d'
+  have c2 : P.a00 = M.a11 * M.a22 - M.a12 * M.a21 := by
+    linear_combination o00 * (M.a11 * M.a22 - M.a12 * M.a21) - o01 * (M.a10 * M.a22 - M.a12 * M.a20) +
+      o02 * (M.a10 * M.a21 - M.a11 * M.a20) - P.a00 * d'
+  have c3 : M.a11 = P.a00 * P.a22 - P.a02 * P.a20 := by
+    linear_combination -(P.a01 * P.a22 - P.a02 * P.a21) * o01 + (P.a00 * P.a22 - P.a02 * P.a20) * o11 -
+      (P.a00 * P.a21 - P.a01 * P.a20) * o21 - M.a11 * d
+  have c4 : M.a21 = P.a02 * P.a10 - P.a00 * P.a12 := by
+    linear_combination (P.a01 * P.a12 - P.a02 * P.a11) * o01 - (P.a00 * P.a12 - P.a02 * P.a10) * o11 +
+      (P.a00 * P.a11 - P.a01 * P.a10) * o21 - M.a21 * d
+  refine ⟨?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩
+  · rw [selfMinus, selfPlus, ← hP, ← hM, e1]
+  · rw [realSelf, ← hM, show M.a11 * (1 - M.a22) + M.a12 * M.a21 = 0 by linear_combination c2 + e1, quot, zero_mul]
+  · rw [realSelf', ← hP, show P.a00 * (1 - P.a22) + P.a02 * P.a20 = 0 by linear_combination c3 - e1, quot, zero_mul]
+  · rw [realOne, thirdPlus, ← hP, ← hM, qn, e1, e2]
+  · rw [realTwo, thirdPlus, ← hP, ← hM, show M.a02 * M.a11 - M.a12 * M.a01 = -P.a20 by linear_combination c1, qn, e1]
+  · rw [realOne', thirdMinus, ← hP, ← hM, qn, e1, e3]
+  · rw [realTwo', thirdMinus, ← hP, ← hM, show P.a12 * P.a00 - P.a02 * P.a10 = -M.a21 by linear_combination c4, qn, e1]
+
 end QCalculus.FiveTwoStokesQSeries

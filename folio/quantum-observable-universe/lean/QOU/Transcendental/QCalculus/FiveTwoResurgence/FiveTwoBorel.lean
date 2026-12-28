@@ -2,6 +2,7 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelPlus
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelMinus
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelThird
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.FourSectors
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.LeadCoeff
 import QOU.Transcendental.MathlibExt.CauchyHeine.BorelLocal
 import QOU.Transcendental.MathlibExt.CauchyHeine.BorelConj
 
@@ -49,6 +50,12 @@ theorem fiveTwo_borel {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → �
       -- complex conjugation
       (∀ ζ ∈ Metric.ball (0 : ℂ) δ, B₂ ((starRingEnd ℂ) ζ) = (starRingEnd ℂ) (B₁ ζ) ∧
         B₄ ((starRingEnd ℂ) ζ) = (starRingEnd ℂ) (B₃ ζ)) ∧
+      -- the leading coefficient at the complex saddle point
+      ((1 + exp (Real.pi * I * z)) ^ 3 = (1 + exp (Real.pi * I * z)) - 1 ∧
+        b₁ 0 ^ 2 * (3 - 2 * (1 + exp (Real.pi * I * z))) = 1 + exp (Real.pi * I * z) ∧ b₁ 0 ≠ 0) ∧
+      -- the integers: the third series does not occur in its own singular points
+      ((∀ n, facM 0 n = facP 0 n ∧ (facR 0 n = 0 ∧ facR' 0 n = 0) ∧ (facR 1 n = -facP 1 n ∧ facR 2 n = -facP 1 n) ∧
+        facR' 1 n = -facM 1 n ∧ facR' 2 n = -facM 1 n) ∧ facP 1 0 = -3) ∧
       -- the local form at the singular points
       ∀ s₀ : ℝ, 0 < s₀ → s₀ < δ → ∃ h₁ h₂ h₃ h₄ : ℂ → ℂ,
         (DifferentiableOn ℂ h₁ (Metric.ball 0 s₀) ∧ DifferentiableOn ℂ h₂ (Metric.ball 0 s₀) ∧
@@ -78,7 +85,12 @@ theorem fiveTwo_borel {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → �
   obtain rfl : b₂ = _ := funext c2
   obtain rfl : b₄ = _ := funext c4
   refine ⟨r, Φ₁, Φ₂, Φ₃, Φ₄, B₁, B₂, B₃, B₄, b₁, b₃, r0, ⟨⟨f1, f2⟩, f3, f4⟩, ⟨g1, g2⟩, ⟨g3, g4⟩, fun ζ hζ => ⟨d2 ζ hζ, d4 ζ hζ⟩,
-    fun s₀ s0 s1 => ?_⟩
+    lead_coeff h hG' r0 g1.asymptotic, ⟨fun n => ?_, ?_⟩, fun s₀ s0 s1 => ?_⟩
+  · obtain ⟨j1, ⟨j2, j3⟩, ⟨j4, j5⟩, j6, j7⟩ := QCalculus.FiveTwoStokesQSeries.jump_relations ℤ
+    refine ⟨?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;>
+      simp only [facM, facP, facR, facR', Matrix.cons_val, j1, j2, j3, j4, j5, j6, j7, map_neg, map_zero]
+  · have := (QCalculus.FiveTwoStokesQSeries.jump_zero ℤ).2.1.2.1
+    rwa [← PowerSeries.coeff_zero_eq_constantCoeff_apply] at this
   obtain ⟨h₁, k1, l1⟩ := borel_local S1 le_rfl g1 f1 s0 s1
   obtain ⟨h₂, k2, l2⟩ := borel_local S2 le_rfl g2 f2 s0 s1
   obtain ⟨h₃, k3, l3⟩ := borel_local S3 le_rfl g3 f3 s0 s1
