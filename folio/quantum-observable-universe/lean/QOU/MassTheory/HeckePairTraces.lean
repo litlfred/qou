@@ -88,10 +88,10 @@ theorem tlE_sq' {R : Type*} [CommRing R] (q qi : R) :
     kop (tlE3S6D2 q qi) * kop (tlE3S6D2 q qi) = (q + qi) • kop (tlE3S6D2 q qi) ∧
     kop (tlE4S6D2 q qi) * kop (tlE4S6D2 q qi) = (q + qi) • kop (tlE4S6D2 q qi) ∧
     kop (tlE5S6D2 q qi) * kop (tlE5S6D2 q qi) = (q + qi) • kop (tlE5S6D2 q qi) := by
+  have ek (M : Matrix (Fin 9) (Fin 9) R) (i j : Fin 9) : ent (kop M) i j = M i j := ent_kop M i j
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> refine ext_ent fun a b => ?_ <;>
-    simp only [ent_mul, ent_smul, ent_kop] <;> fin_cases a <;> fin_cases b <;>
-    simp [tlE1S6D2, tlE2S6D2, tlE3S6D2, tlE4S6D2, tlE5S6D2, ent_mul, ent_smul, ent_kop,
-      Fin.sum_univ_succ]
+    simp only [ent_mul, ent_smul, ek] <;> fin_cases a <;> fin_cases b <;>
+    simp [tlE1S6D2, tlE2S6D2, tlE3S6D2, tlE4S6D2, tlE5S6D2, Fin.sum_univ_succ]
 
 theorem tlEField_sq {K : Type*} [CommRing K] (q qi : K) (k : Fin 5) :
     tlEField k q qi * tlEField k q qi = (q + qi) • tlEField k q qi := by
