@@ -40,9 +40,15 @@ noncomputable def jonesGrowth (c : linkTypes.carrier) (N : ℕ) : ℝ :=
 def VolumeConjectureFor (L : PolygonalLink ℝ (Fin 3 → ℝ)) (hL : 0 < L.k) : Prop :=
   ∀ v : ℝ, HasHyperbolicVolume (linkCompl L) v → Tendsto (jonesGrowth ⟨⟦L⟧, hL⟩) atTop (nhds v)
 
+end QOU.VolumeConjecture
+
+namespace QOU
+
+open QOU.MathlibExt.PL
+
 /-- **The volume conjecture of Kashaev and of H. Murakami and J. Murakami** (open): for every knot whose complement in `S³` has a complete hyperbolic
 structure of finite volume, the growth rate of the coloured Jones polynomials at `e^{2πi/N}` is the volume. -/
-def _root_.QOU.VolumeConjecture : Prop :=
-  ∀ (K : PolygonalLink ℝ (Fin 3 → ℝ)) (hK : K.k = 1), VolumeConjectureFor K (hK ▸ Nat.one_pos)
+def VolumeConjecture : Prop :=
+  ∀ (K : PolygonalLink ℝ (Fin 3 → ℝ)) (hK : K.k = 1), VolumeConjecture.VolumeConjectureFor K (hK ▸ Nat.one_pos)
 
-end QOU.VolumeConjecture
+end QOU
