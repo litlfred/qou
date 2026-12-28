@@ -251,6 +251,8 @@ import BraidKnotOctonion.QSchurWeightIdempotent
 import BraidKnotOctonion.QuantumGLHighestWeight
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumMatrixHighestWeight
+import BraidKnotOctonion.QuantumPairDecomposition
+import MathlibExt.QMat.Coaction
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
 import BraidKnotOctonion.RSKSubstrateInstances
 import BraidKnotOctonion.RademacherReversible

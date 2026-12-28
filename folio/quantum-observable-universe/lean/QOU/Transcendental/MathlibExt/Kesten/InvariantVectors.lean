@@ -20,7 +20,8 @@ cites Blanchard, by a direct one:
 
 Archimedean step: T3 norm_le_norm_lam_of_invariant
 
--- Ref: [banica1998-quantum-subfactors] Theorem 6.1; [kyed2008-l2-betti-coamenable] Theorem 4.3
+-- Ref: [banica1998-quantum-subfactors] Theorem 6.1
+-- Ref: [kyed2008-l2-betti-coamenable] Theorem 4.3
 -/
 
 set_option autoImplicit false
