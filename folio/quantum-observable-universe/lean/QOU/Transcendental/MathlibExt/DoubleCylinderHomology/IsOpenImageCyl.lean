@@ -22,12 +22,11 @@ theorem isOpen_image_cyl {W : Set (X × I)} (hW : IsOpen W) (h : ∀ z ∈ W, z.
     IsOpen (cyl f g '' W) := by
   rw [isOpen_iff]
   refine ⟨?_, ?_, ?_⟩
-  · convert hW
-    ext z
-    constructor
-    · rintro ⟨w, hw, e⟩
+  · have hpre : cyl f g ⁻¹' (cyl f g '' W) = W := by
+      refine Set.Subset.antisymm ?_ (Set.subset_preimage_image _ _)
+      rintro z ⟨w, hw, e⟩
       rwa [cyl_injOn f g (h w hw).1 (h w hw).2 e.symm]
-    · exact fun hz => ⟨z, hz, rfl⟩
+    exact (congrArg IsOpen hpre).mpr hW
   · convert isOpen_empty
     refine Set.eq_empty_of_forall_notMem fun y => ?_
     rintro ⟨⟨x, t⟩, hw, e⟩

@@ -30,9 +30,19 @@ noncomputable def edgeClass (x : K _⦋n⦌) (i j : Fin (n + 1)) {v v' : K _⦋0
     mapClass (along φ x) (vertices n i) (vertices n j) ≫
     eqToHom (fg_congr (congrArg φ (by rw [← h', pointOf_vert]; rfl)))
 
+/-- Composition across two transports that cancel. -/
+theorem eqToHom_comp_cancel {C : Type*} [Category C] {a a' b b' c c' : C} (e₁ : a = a')
+    (f : a' ⟶ b) (e₂ : b = b') (g : b ⟶ c) (e₃ : c = c') :
+    (eqToHom e₁ ≫ f ≫ eqToHom e₂) ≫ eqToHom e₂.symm ≫ g ≫ eqToHom e₃ =
+      eqToHom e₁ ≫ (f ≫ g) ≫ eqToHom e₃ := by
+  subst e₁ e₂ e₃
+  simp
+
 theorem edgeClass_comp (x : K _⦋n⦌) (i j l : Fin (n + 1)) {v v' v'' : K _⦋0⦌} (h : vert x i = v)
     (h' : vert x j = v') (h'' : vert x l = v'') :
     edgeClass φ x i j h h' ≫ edgeClass φ x j l h' h'' = edgeClass φ x i l h h'' := by
-  simp [edgeClass, ← mapClass_comp (along φ x) (vertices n i) (vertices n j) (vertices n l)]
+  rw [edgeClass, edgeClass, edgeClass,
+    ← mapClass_comp (along φ x) (vertices n i) (vertices n j) (vertices n l)]
+  exact eqToHom_comp_cancel _ _ _ _ _
 
 end SSet
