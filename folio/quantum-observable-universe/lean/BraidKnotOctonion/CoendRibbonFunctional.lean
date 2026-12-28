@@ -19,7 +19,36 @@ open CategoryTheory MonoidalCategory TensorProduct Module MathlibExt.FibreCoend
 universe v u w
 
 variable {R : Type w} [CommRing R] {C : Type u} [Category.{v} C] [MonoidalCategory C]
-  [BraidedCategory C] [RightRigidCategory C]
+
+/-- The functionals act additively, linearly, and the counit acts as the identity. -/
+theorem act_linear (F : FibreFunctor.{w, v, u} R C) (φ φ' : Dual R (Coend F)) (r : R) (X : C) :
+    act (φ + φ') X = act φ X + act φ' X ∧ act (r • φ) X = r • act φ X ∧
+      act (Coalgebra.counit (R := R) (A := Coend F)) X = LinearMap.id := by
+  refine ⟨?_, ?_, LinearMap.ext fun x => act_counit X x⟩
+  · ext x; simp [act_apply, add_smul, Finset.sum_add_distrib]
+  · ext x; simp [act_apply, mul_smul, Finset.smul_sum]
+
+/-- A form on the coend through which the braiding acts is the universal form. -/
+theorem rForm_unique [BraidedCategory C] (F : FibreFunctor.{w, v, u} R C)
+    (ρ : Dual R (Coend F ⊗[R] Coend F))
+    (h : ∀ (X Y : C) (x : F.obj X) (y : F.obj Y), br X Y (x ⊗ₜ y) = ∑ i, ∑ j,
+      ρ (coeff X (F.e' X i) x ⊗ₜ coeff Y (F.e' Y j) y) • (F.e Y j ⊗ₜ[R] F.e X i)) :
+    ρ = rForm := by
+  have key : ∀ (X Y : C) (x : F.obj X) (y : F.obj Y), act₂ ρ X Y (x ⊗ₜ y) = act₂ rForm X Y (x ⊗ₜ y) := by
+    intro X Y x y
+    rw [act₂_rForm, h, act₂_tmul]; simp
+  apply TensorProduct.ext'
+  intro a b
+  induction a using coend_induction with
+  | h0 => simp
+  | ha a a' ha ha' => simp only [TensorProduct.add_tmul, map_add, ha, ha']
+  | h X ψ x =>
+    induction b using coend_induction with
+    | h0 => simp
+    | ha b b' hb hb' => simp only [TensorProduct.tmul_add, map_add, hb, hb']
+    | h Y φ y => rw [← dt_act₂, ← dt_act₂, key]
+
+variable [BraidedCategory C] [RightRigidCategory C]
   (T : C ⥤ ModuleCat.{w} R) [T.Monoidal]
   [∀ X, Module.Finite R (T.obj X)] [∀ X, Module.Projective R (T.obj X)]
 
@@ -124,7 +153,7 @@ theorem twist_functional_pairing {U : Type*} [Ring U] [HopfAlgebra R U]
     h3.2.symm.trans (P.duality_iff w)⟩
 
 /-- **Every item of the proposition in one statement.** (0) The coend is dual quasitriangular, and the braiding of `C` acts through its
-form (`universal_form`). (1)–(3) are `coend_ribbon_functional`, with the correspondence between the natural endomorphisms of the
+form (`universal_form`), and no other form has this property (`rForm_unique`). (1)–(3) are `coend_ribbon_functional`, with the correspondence between the natural endomorphisms of the
 identity and the cocentral functionals as a bijection. If `T` is faithful, the two identities of the functional in (3) are the axioms
 in `C`. (4) Under a pairing of the coend with a Hopf algebra `U`, through which the braiding acts by `𝓡` and the twist by `w`, the
 functional is `⟨·, w⟩`, balancing reads `Δ(w) = 𝓡₂₁ 𝓡 (w ⊗ w)` and duality reads `S(w) = w`. -/
@@ -145,12 +174,18 @@ theorem coend_ribbon_functional_every_item :
           (Coalgebra.comul (R := R) t))
         = TensorProduct.rid R _ (TensorProduct.map
           (LinearMap.mul' R (Coef T) ∘ₗ (TensorProduct.comm R _ _).toLinearMap) rForm
-          (Coalgebra.comul (R := R) t)))) ∧
+          (Coalgebra.comul (R := R) t))) ∧
+      ∀ ρ : Dual R (Coef T ⊗[R] Coef T), (∀ (X Y : C) (x : T.obj X) (y : T.obj Y),
+          br (F := ofFunctor T) X Y (x ⊗ₜ y) = ∑ i, ∑ j, ρ (coeff (F := ofFunctor T) X ((ofFunctor T).e' X i) x
+            ⊗ₜ coeff Y ((ofFunctor T).e' Y j) y) • ((ofFunctor T).e Y j ⊗ₜ[R] (ofFunctor T).e X i)) → ρ = rForm) ∧
     -- (1) functionals under convolution are the natural endomorphisms of `T`
     (Function.Bijective (fun φ : Dual R (Coef T) =>
         (⟨act φ, fun _ _ f x => act_nat φ f x⟩ : NatEnd (ofFunctor T))) ∧
       (∀ (φ φ' : Dual R (Coef T)) (X : C) (x : T.obj X),
         act (F := ofFunctor T) (conv φ φ') X x = act φ X (act φ' X x)) ∧
+      (∀ (φ φ' : Dual R (Coef T)) (r : R) (X : C), act (F := ofFunctor T) (φ + φ') X = act φ X + act φ' X ∧
+        act (F := ofFunctor T) (r • φ) X = r • act φ X ∧
+        act (F := ofFunctor T) (Coalgebra.counit (R := R) (A := Coef T)) X = LinearMap.id) ∧
       (∀ φ : Dual R (Coef T), Cocentral φ ↔ ∀ X, IsComoduleMap (act φ X)) ∧
       (FullyFaithfulToComodules (ofFunctor T) →
         Function.Bijective (fun θ : IdEnd C =>
@@ -190,8 +225,10 @@ theorem coend_ribbon_functional_every_item :
       ((∀ X : C, T.map (θ.app Xᘁ) = T.map ((θ.app X)ᘁ)) ↔
         P.form (HopfAlgebra.antipode R w) = P.form w) := by
   obtain ⟨⟨a1, a2, a3, -, a5⟩, b, c⟩ := coend_ribbon_functional T
-  refine ⟨universal_form T, ⟨a1, a2, a3, fun hF => ⟨fun θ η h => ?_, fun φ => ?_⟩⟩, b,
+  refine ⟨?_, ⟨a1, a2, act_linear (ofFunctor T), a3, fun hF => ⟨fun θ η h => ?_, fun φ => ?_⟩⟩, b,
     fun θ => ⟨c θ, fun hT => axioms_of_faithful T θ⟩, fun P 𝓡 hr θ w hw => twist_functional_pairing T P 𝓡 hr θ w hw⟩
+  · obtain ⟨u1, u2, u3, u4, u5⟩ := universal_form T
+    exact ⟨u1, u2, u3, u4, u5, fun ρ h => rForm_unique (ofFunctor T) ρ h⟩
   · have h' := congrArg Subtype.val h
     exact (a5 hF _ (twistFunctional_cocentral η)).unique h' rfl
   · obtain ⟨θ, h, -⟩ := a5 hF φ.1 φ.2
