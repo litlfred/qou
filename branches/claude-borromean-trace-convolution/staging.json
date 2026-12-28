@@ -1,0 +1,24 @@
+{
+  "branch": "claude/borromean-trace-convolution",
+  "sha": "aa58f38",
+  "built": "2026-12-28T07:23:33Z (built locally by an agent)",
+  "pr": "n/a",
+  "prUrl": "https://github.com/litlfred/qou/pulls?q=head%3Aclaude%2Fborromean-trace-convolution",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/borromean-trace-convolution",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/aa58f38506522de92fe9b8a4a8cd6a275f55e089",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/borromean-trace-convolution.html",
+    "en/beans/qou-elvk/index.html",
+    "en/beans/qou-elvl/index.html",
+    "en/beans/qou-elvm/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/borromean-trace-convolution.attestations/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-borromean-trace-convolution/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-borromean-trace-convolution/index.html"
+  ]
+}
