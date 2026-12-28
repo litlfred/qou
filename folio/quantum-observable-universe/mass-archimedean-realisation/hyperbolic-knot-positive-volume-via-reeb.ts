@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:reeb-bundle-complement-equals-volume",
+  interprets: "thm:borromean-complement",
   label: "rem:hyperbolic-knot-positive-volume-via-reeb",
   title:
     "Borromean trajectories have positive hyperbolic volume via Reeb, Garside trajectories volume zero",
@@ -14,7 +14,6 @@ export default remark({
     "figure-eight",
   ],
   uses: [
-    "conj:reeb-bundle-complement-equals-volume",
     "rem:garside-as-compound-flow",
     "thm:borromean-complement",
   ],
