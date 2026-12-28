@@ -371,6 +371,23 @@
         "reviewed_tree": "adecbe1e21cc2df5b2973db2384cfc4cb443534f",
         "evidence": "Read the .md, the narrative proof and DescartesTheorem.descartes_universes side by side. Item 1 = descartes_base_curve; item 2 = exists_lift, lifts_gauge_equivalent, isTerminal_curve with isTerminalGauge; item 3 = not_isTerminal. The step that finds all maps of the Hopf algebra = FundamentalMaps.preservesFundamental_iff, with the same computation as the narrative. In Lean an object is a base curve (a function field over an algebraically closed field of characteristic zero) that carries O_q(SU(2)); the existence of the Bring QOU as an object is not claimed in either text. Axioms: propext, Classical.choice, Quot.sound.",
         "notes": "Review by the author of the change, not an independent review. Bean qou-olms."
+      },
+      {
+        "field_hash": {
+          "md": "eaea7fe6e93d",
+          "ts": "03b8137ecbe2",
+          "lean": "705c7b197be0",
+          "lean_statement": "01ba6eb19183"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "author-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "89ad3f696e3f993f5a87b01e6e98db1422abaa2e",
+        "evidence": "The statement only names the coordinate Hopf algebra more exactly (the coend of the fibre functor). QOU.BringsSurface.DescartesTheorem.descartes_universes takes a universe as a base curve that carries O_q(SU(2)) and its maps, as before.",
+        "notes": "Author review by the session that wrote the change, not an independent review."
       }
     ],
     "proof-rater-strategy-clarity": [
