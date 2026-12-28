@@ -126,7 +126,7 @@ theorem heckeCrossing_iff_loopScalar (hχ : Q.TwoStrandChiral) {n : ℕ}
   letI := Q.braidedInst; letI := Q.fibreMonoidal; letI := Q.fibreFaithful
   letI := Q.fibreAdditive; letI := Q.fibreLinear
   haveI : MonoidalPreadditive Q.C := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI : MonoidalLinear R Q.C := monoidalLinearOfFaithful R Q.fibreFunctor
+  haveI : MonoidalLinear R Q.C := MonoidalLinear.ofFaithful R Q.fibreFunctor
   haveI := Q.nontrivial_of_chiral hχ
   obtain rfl := Q.fibreRank_eq_two_of_chiral hχ b
   set E := (Q.exteriorSquareProj ≫ Q.volumeIso.hom) ≫ Q.coform with hE
