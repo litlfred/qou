@@ -1910,7 +1910,10 @@ import MathlibExt.KillingRigidity
 import MathlibExt.LocalActionJet
 import MathlibExt.ThreeSymmetricAction
 import BraidKnotOctonion.ButruilleHomogeneousNearlyKahler
+import MathlibExt.LocalActionRank
+import MathlibExt.ConstantRank
 import BraidKnotOctonion.ButruilleTransitive
+import BraidKnotOctonion.ButruilleTransitiveSpan
 import MathlibExt.ThreeSymmetricIdentification
 import MathlibExt.ThreeSymmetricModelFlag
 import MathlibExt.ThreeSymmetricModelTwistor

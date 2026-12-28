@@ -13,6 +13,8 @@ fields of its Lie algebra `L` span each tangent space, and let only `0` in `L` h
 `0`. This file proves that `L` is a nearly Kähler pair (`exists_isNearlyKahlerPair`). So the
 stabiliser of a point has dimension `≤ 1`, `2`, `3`, `4` or `8`, and in the last four cases `L` is
 `𝔰𝔲(3)`, `𝔰𝔬(3)³`, `𝔰𝔭(2)` or `𝔤₂` (`lieAlgebra_of_transitive`). The group is not assumed compact.
+If `G` has a countable base and acts transitively, then the vector fields span each tangent space
+(`surjective_actionField` in `ButruilleTransitiveSpan`).
 
 The proof writes the product and the action in the preferred charts and applies
 `MathlibExt.LocalAction.exists_pair_of_effective_action` at a point where `∇J ≠ 0`. A vector field
