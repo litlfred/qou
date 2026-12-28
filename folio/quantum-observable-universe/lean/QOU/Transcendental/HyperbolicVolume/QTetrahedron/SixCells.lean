@@ -32,7 +32,7 @@ theorem six_cells_iff (a b c : ℝ) :
     have q0 : 0 < q := zero_lt_one.trans hq
     obtain ⟨h1, h2, h3⟩ := arg_qShape q0
     have := arctan_angles_sum q0 (Real.sqrt_pos.mpr (by positivity))
-      (Real.sq_sqrt (by positivity : (0 : ℝ) ≤ q + 1 + q⁻¹))
+      (Real.sq_sqrt (by positivity : (0 : ℝ) ≤ 1 + q + q⁻¹))
     rw [h1, h2, h3]; linarith
 
 end QOU.HyperbolicVolume.QTetrahedron

@@ -18,8 +18,8 @@ open Complex
 namespace QOU.HyperbolicVolume.QTetrahedron
 open QOU.Core.QTetrahedronShape
 
-/-- The shape `(1 + i s) / (1 + q)`, `s = √(q + 1 + q⁻¹)`, of the q-tetrahedron. -/
-noncomputable def qShape (q : ℝ) : ℂ := ⟨1 / (1 + q), √(q + 1 + q⁻¹) / (1 + q)⟩
+/-- The shape `(1 + i s) / (1 + q)`, `s = √(1 + q + q⁻¹)`, of the q-tetrahedron. -/
+noncomputable def qShape (q : ℝ) : ℂ := ⟨1 / (1 + q), √(1 + q + q⁻¹) / (1 + q)⟩
 
 /-- The shape and its complex conjugate are the two shapes of `QShapePair`. -/
 theorem qShapePair {q : ℝ} (hq : 0 < q) :
@@ -27,13 +27,13 @@ theorem qShapePair {q : ℝ} (hq : 0 < q) :
       ((starRingEnd ℂ) (qShape q)) := by
   have hqi := inv_pos.mpr hq
   have h1 : (1 + q) ≠ 0 := by positivity
-  have hs : √(q + 1 + q⁻¹) ^ 2 = q + 1 + q⁻¹ := Real.sq_sqrt (by positivity)
+  have hs : √(1 + q + q⁻¹) ^ 2 = 1 + q + q⁻¹ := Real.sq_sqrt (by positivity)
   refine ⟨?_, ?_, ?_⟩
   · rw [← map_mul, mul_inv_cancel₀ hq.ne', map_one]
   · rw [mul_conj, normSq_apply]
     simp only [qShape, coe_algebraMap]
     congr 1
-    calc _ = (1 + √(q + 1 + q⁻¹) ^ 2) / (1 + q) ^ 2 := by field_simp
+    calc _ = (1 + √(1 + q + q⁻¹) ^ 2) / (1 + q) ^ 2 := by field_simp
       _ = q⁻¹ := by rw [hs]; field_simp; ring
   · rw [add_conj]
     simp only [qShape, coe_algebraMap]

@@ -18,7 +18,7 @@ $$
 $$
 in the three cases, and $q^2 + q + 1 > 0$.
 
-**Two factors.** If the edge equation holds, then $N_j N_k = 1$ for the two placements $j$ and $k$. If $j = k$, then $N_j = 1$, since $N_j > 0$. If $j \neq k$, then the third value is $1$, since $N_0 N_1 N_2 = 1$. In both cases $q = 1$.
+**Two factors.** If the edge equation holds, then $N_j N_k = 1$ for the two placements $j$ and $k$. If $j = k$, then $N_j = 1$, since $N_j > 0$. If $j \neq k$, then the third value is $1$, since $N_0 N_1 N_2 = 1$. In both cases $q = 1$. The same comparison needs no division: with the denominators cleared, each equation $N_j N_k = 1$ reads $(q - 1)\,P(q) = 0$ or $(q - 1)^2 P(q) = 0$, where $P$ is a polynomial with nonnegative coefficients and $P(q) > 0$. So it holds in every ordered commutative ring.
 
 **The case $q = 1$.** Here $z^2 - z + 1 = 0$, so $z(1 - z) = 1$, and the edge equation holds with $p_0 = p_1 = z$.
 

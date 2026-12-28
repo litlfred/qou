@@ -1,4 +1,4 @@
-Let $q > 0$, let $s = \sqrt{q + 1 + q^{-1}}$, and let $z = z_q$ be the shape of the [ideal $q$-tetrahedron](#def:ideal-q-tetrahedron). Its dihedral angles are $\alpha = \arg z$, $\beta = \arg \frac{1}{1 - z}$ and $\gamma = \arg \frac{z - 1}{z}$, one for each pair of opposite edges.
+Let $q > 0$, let $s = \sqrt{1 + q + q^{-1}}$, and let $z = z_q$ be the shape of the [ideal $q$-tetrahedron](#def:ideal-q-tetrahedron). Its dihedral angles are $\alpha = \arg z$, $\beta = \arg \frac{1}{1 - z}$ and $\gamma = \arg \frac{z - 1}{z}$, one for each pair of opposite edges.
 
 1. *(the shape) $\operatorname{Im} z > 0$, $\;z \bar z = q^{-1}$ and $\;(1 + q)(z + \bar z) = 2$.*
 2. *(the angles) $\tan \alpha = s$, $\;\tan \beta = s/q$, $\;\tan \gamma = q s$, all three angles lie between $0$ and $\pi/2$, and $\alpha + \beta + \gamma = \pi$. So*

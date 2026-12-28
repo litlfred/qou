@@ -15,7 +15,7 @@ export default theorem({
     {
       kind: "status",
       date: "2026-12-28",
-      body: "Lean, sorry-free: `figure_eight_only_at_one`. The norm argument is `QOU.Core.QTetrahedronShape.eq_one_of_edge_equation`, over every algebra on an ordered field.",
+      body: "Lean, sorry-free: `figure_eight_only_at_one`. The norm argument is `QOU.Core.QTetrahedronShape.eq_one_of_edge_equation`, over every commutative algebra that contains an ordered commutative ring; no division is used.",
     },
   ],
 });

@@ -29,7 +29,7 @@ theorem stretched_pair {q : ℝ} (hq : 0 < q) (hd : q ^ 2 - 3 * q + 1 < 0) :
     ∃ z₀ z₁ : ℂ, (Stretched (q : ℂ) z₀ z₁ ∧ 0 < z₀.im ∧ 0 < z₁.im ∧
         normSq z₀ = q ∧ normSq z₁ = q⁻¹) ∧
       ∀ y₀ y₁ : ℂ, Stretched (q : ℂ) y₀ y₁ → 0 < y₁.im → y₀ = z₀ ∧ y₁ = z₁ := by
-  have D := (discriminant_neg_iff hq).mpr hd
+  have D := (discriminant_neg_iff hq (mul_inv_cancel₀ hq.ne')).mpr hd
   have hu : (q : ℂ) * ((q⁻¹ : ℝ) : ℂ) = 1 := by
     rw [← ofReal_mul, mul_inv_cancel₀ hq.ne', ofReal_one]
   set t : ℝ := 1 - q + q⁻¹ with ht

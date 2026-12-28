@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Tactic
 
 set_option autoImplicit false
@@ -15,7 +15,7 @@ satisfy the edge equation `z₀ z₁ (1 - z₀)(1 - z₁) = 1` and have meridian
 * `norm_z₁`, `norm_z₀`: with the second root as conjugate, the norms are `q⁻¹` and `q`;
 * `discriminant`: `q²` times the discriminant is `(q² - 3q + 1)(q² + q + 1)`;
 * `shapes_regular`: at `q = 1` both shapes are roots of `z² - z + 1`;
-* `discriminant_neg_iff`: over an ordered field, for `q > 0`, the shapes are not real exactly
+* `discriminant_neg_iff`: over an ordered commutative ring, for `q > 0`, the shapes are not real exactly
   when `q² - 3q + 1 < 0`; at a root of `q² - 3q + 1` the two conjugate shapes coincide
   (`flat`).
 
@@ -86,16 +86,19 @@ theorem flat [IsDomain R] (hq : q * qi = 1) (t : z₁ + w₁ = 1 - q + qi) (n : 
 
 end Ring
 
-/-- Over an ordered field, for `q > 0`, the quadratic has negative discriminant exactly when
-`q² - 3q + 1 < 0`. -/
-theorem discriminant_neg_iff {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 0 < q) :
-    (1 - q + q⁻¹) ^ 2 - 4 * q⁻¹ < 0 ↔ q ^ 2 - 3 * q + 1 < 0 := by
-  have h : 0 < q ^ 2 + q + 1 := by positivity
-  have e : (1 - q + q⁻¹) ^ 2 - 4 * q⁻¹ = (q ^ 2 - 3 * q + 1) * ((q ^ 2 + q + 1) / q ^ 2) := by
-    field_simp; ring
-  rw [e, mul_neg_iff]
-  have p : 0 < (q ^ 2 + q + 1) / q ^ 2 := by positivity
-  exact ⟨fun o => o.elim (fun x => absurd x.2 p.le.not_gt) (·.1), fun x => Or.inr ⟨x, p⟩⟩
+/-- Over an ordered commutative ring, for `q > 0` with inverse `qi`, the quadratic has negative
+discriminant exactly when `q² - 3q + 1 < 0`. -/
+theorem discriminant_neg_iff {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {q qi : R} (hq : 0 < q) (h : q * qi = 1) :
+    (1 - q + qi) ^ 2 - 4 * qi < 0 ↔ q ^ 2 - 3 * q + 1 < 0 := by
+  have a : 0 < q ^ 2 := by positivity
+  have b : 0 < q ^ 2 + q + 1 := by positivity
+  have e : q ^ 2 * ((1 - q + qi) ^ 2 - 4 * qi) = (q ^ 2 + q + 1) * (q ^ 2 - 3 * q + 1) := by
+    linear_combination (q * qi + 1 + 2 * q * (1 - q) - 4 * q) * h
+  constructor
+  · intro o
+    exact neg_of_mul_neg_right (e.symm.trans_lt (mul_neg_of_pos_of_neg a o)) b.le
+  · intro o
+    exact neg_of_mul_neg_right (e.trans_lt (mul_neg_of_pos_of_neg b o)) a.le
 
 end QOU.Core.FigureEightStretchedPair

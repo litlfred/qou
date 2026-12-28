@@ -17,15 +17,15 @@ namespace QOU.HyperbolicVolume.QTetrahedron
 
 /-- **The shape of the q-tetrahedron.** The dihedral angles, the arguments of the three edge
 parameters `z`, `1/(1 - z)`, `(z - 1)/z`, have tangents `s`, `s / q`, `q s` with
-`s = √(q + 1 + q⁻¹)`: their cotangents are in the ratio `1 : q : q⁻¹`. -/
+`s = √(1 + q + q⁻¹)`: their cotangents are in the ratio `1 : q : q⁻¹`. -/
 theorem arg_qShape {q : ℝ} (hq : 0 < q) :
-    arg (qShape q) = Real.arctan √(q + 1 + q⁻¹) ∧
-    arg (1 / (1 - qShape q)) = Real.arctan (√(q + 1 + q⁻¹) / q) ∧
-    arg ((qShape q - 1) / qShape q) = Real.arctan (q * √(q + 1 + q⁻¹)) := by
+    arg (qShape q) = Real.arctan √(1 + q + q⁻¹) ∧
+    arg (1 / (1 - qShape q)) = Real.arctan (√(1 + q + q⁻¹) / q) ∧
+    arg ((qShape q - 1) / qShape q) = Real.arctan (q * √(1 + q + q⁻¹)) := by
   have hqi := inv_pos.mpr hq
   have h1 : 0 < 1 + q := by positivity
-  have hs : √(q + 1 + q⁻¹) ^ 2 = q + 1 + q⁻¹ := Real.sq_sqrt (by positivity)
-  set s := √(q + 1 + q⁻¹) with hsdef
+  have hs : √(1 + q + q⁻¹) ^ 2 = 1 + q + q⁻¹ := Real.sq_sqrt (by positivity)
+  set s := √(1 + q + q⁻¹) with hsdef
   have key : ∀ {u : ℂ} {r t : ℝ}, 0 < r → u = (r : ℂ) * (1 + t * I) →
       arg u = Real.arctan t := by
     intro u r t hr hu
@@ -38,7 +38,7 @@ theorem arg_qShape {q : ℝ} (hq : 0 < q) :
     · rw [re_ofReal_mul]; simp [qShape]
     · rw [im_ofReal_mul]; simp only [qShape, ← hsdef]; simp; ring
   have hs' : (s : ℂ) ^ 2 * q = q ^ 2 + q + 1 := by
-    have : s ^ 2 * q = q ^ 2 + q + 1 := by rw [hs]; field_simp
+    have : s ^ 2 * q = q ^ 2 + q + 1 := by rw [hs]; field_simp; ring
     exact_mod_cast this
   have cq : (q : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
   have c1 : (1 + q : ℂ) ≠ 0 := by exact_mod_cast h1.ne'

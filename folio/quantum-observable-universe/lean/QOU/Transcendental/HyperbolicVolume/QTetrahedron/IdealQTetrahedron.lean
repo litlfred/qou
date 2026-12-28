@@ -16,16 +16,16 @@ open Complex
 
 namespace QOU.HyperbolicVolume.QTetrahedron
 
-/-- **The ideal q-tetrahedron.** Let `q > 0`, `s = √(q + 1 + q⁻¹)` and `z = (1 + i s)/(1 + q)`.
+/-- **The ideal q-tetrahedron.** Let `q > 0`, `s = √(1 + q + q⁻¹)` and `z = (1 + i s)/(1 + q)`.
 Then `z` lies in the upper half plane, `z z̄ = q⁻¹` and `(1 + q)(z + z̄) = 2`; the three dihedral
 angles have tangents `s`, `s / q`, `q s` and sum to `π`; the shape for `q⁻¹` is `q z`, the
 inverse of `z̄`, and it has the same angles with the second and third exchanged. -/
 theorem ideal_q_tetrahedron {q : ℝ} (hq : 0 < q) :
     0 < (qShape q).im ∧ qShape q * (starRingEnd ℂ) (qShape q) = ((q⁻¹ : ℝ) : ℂ) ∧
     (1 + (q : ℂ)) * (qShape q + (starRingEnd ℂ) (qShape q)) = 2 ∧
-    (arg (qShape q) = Real.arctan √(q + 1 + q⁻¹) ∧
-      arg (1 / (1 - qShape q)) = Real.arctan (√(q + 1 + q⁻¹) / q) ∧
-      arg ((qShape q - 1) / qShape q) = Real.arctan (q * √(q + 1 + q⁻¹))) ∧
+    (arg (qShape q) = Real.arctan √(1 + q + q⁻¹) ∧
+      arg (1 / (1 - qShape q)) = Real.arctan (√(1 + q + q⁻¹) / q) ∧
+      arg ((qShape q - 1) / qShape q) = Real.arctan (q * √(1 + q + q⁻¹))) ∧
     arg (qShape q) + arg (1 / (1 - qShape q)) + arg ((qShape q - 1) / qShape q) = Real.pi ∧
     qShape q⁻¹ = q * qShape q ∧ qShape q⁻¹ * (starRingEnd ℂ) (qShape q) = 1 ∧
     arg (qShape q⁻¹) = arg (qShape q) ∧
@@ -35,10 +35,10 @@ theorem ideal_q_tetrahedron {q : ℝ} (hq : 0 < q) :
   have p := qShapePair hq
   have a := arg_qShape hq
   have b := arg_qShape hqi
-  have e : q⁻¹ + 1 + q⁻¹⁻¹ = q + 1 + q⁻¹ := by rw [inv_inv]; ring
+  have e : 1 + q⁻¹ + q⁻¹⁻¹ = 1 + q + q⁻¹ := by rw [inv_inv]; ring
   rw [e] at b
   have h1 : 1 + q ≠ 0 := by positivity
-  have hs : 0 < √(q + 1 + q⁻¹) := Real.sqrt_pos.mpr (by positivity)
+  have hs : 0 < √(1 + q + q⁻¹) := Real.sqrt_pos.mpr (by positivity)
   have m : qShape q⁻¹ = q * qShape q := by
     have h2 : 1 + q⁻¹ ≠ 0 := by positivity
     have h3 : q ≠ 0 := hq.ne'

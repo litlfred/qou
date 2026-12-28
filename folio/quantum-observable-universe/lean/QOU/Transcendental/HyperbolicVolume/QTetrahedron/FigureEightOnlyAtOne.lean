@@ -23,10 +23,15 @@ theorem eq_one_of_glues {q q₀ q₁ : ℝ} (hq : 0 < q)
     (h₀ : q₀ = q ∨ q₀ = q⁻¹) (h₁ : q₁ = q ∨ q₁ = q⁻¹) {j k : Fin 3} {p₀ p₁ : ℂ}
     (hp₀ : EdgeParam (qShape q₀) j p₀) (hp₁ : EdgeParam (qShape q₁) k p₁)
     (e : p₀ * p₁ * (1 - p₀) * (1 - p₁) = 1) : q = 1 := by
-  have pos : ∀ {t : ℝ}, t = q ∨ t = q⁻¹ → 0 < t := by
+  have hand : ∀ {t : ℝ}, t = q ∨ t = q⁻¹ →
+      QShapePair (algebraMap ℝ ℂ q) (algebraMap ℝ ℂ q⁻¹) (qShape t) ((starRingEnd ℂ) (qShape t)) ∨
+      QShapePair (algebraMap ℝ ℂ q⁻¹) (algebraMap ℝ ℂ q) (qShape t)
+        ((starRingEnd ℂ) (qShape t)) := by
     rintro t (rfl | rfl)
-    · exact hq
-    · exact inv_pos.mpr hq
+    · exact Or.inl (qShapePair hq)
+    · have := qShapePair (inv_pos.mpr hq)
+      rw [inv_inv] at this
+      exact Or.inr this
   have cj : ∀ {z p : ℂ} (i : Fin 3), EdgeParam z i p →
       EdgeParam ((starRingEnd ℂ) z) i ((starRingEnd ℂ) p) := by
     intro z p i h
@@ -38,7 +43,6 @@ theorem eq_one_of_glues {q q₀ q₁ : ℝ} (hq : 0 < q)
       rwa [map_mul, map_sub, map_one] at this
   have e' := congrArg (starRingEnd ℂ) e
   simp only [map_mul, map_sub, map_one] at e'
-  exact eq_one_of_edge_equation hq h₀ h₁ (qShapePair (pos h₀)) (qShapePair (pos h₁))
-    hp₀ (cj j hp₀) hp₁ (cj k hp₁) e e'
+  exact eq_one_of_edge_equation hq (hand h₀) (hand h₁) hp₀ (cj j hp₀) hp₁ (cj k hp₁) e e'
 
 end QOU.HyperbolicVolume.QTetrahedron

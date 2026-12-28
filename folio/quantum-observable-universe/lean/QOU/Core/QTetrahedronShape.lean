@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Tactic
 
 set_option autoImplicit false
@@ -132,130 +132,125 @@ theorem QShapePair.edgeNorm_two (h : QShapePair q qi z w) {p r : R}
   rw [c]
   linear_combination q * h.one_sub_norm
 
+/-- The denominator of the norm of `p (1 - p)` for the edge parameter of index `k`. -/
+def normDen (q : R) (k : Fin 3) : R :=
+  match k with
+  | 0 => q ^ 2 * (1 + q)
+  | 1 => (q ^ 2 + 1) ^ 2
+  | 2 => 1 + q
+
+/-- The numerator of the norm of `p (1 - p)` for the edge parameter of index `k`. -/
+def normNum (q : R) (k : Fin 3) : R :=
+  match k with
+  | 0 => q ^ 2 + 1
+  | 1 => q * (1 + q) ^ 2
+  | 2 => q * (q ^ 2 + 1)
+
+/-- The norm of `p (1 - p)`, for the q-tetrahedron. -/
+theorem QShapePair.normDen_mul (h : QShapePair q qi z w) (k : Fin 3) {p r : R}
+    (hp : EdgeParam z k p) (hr : EdgeParam w k r) :
+    normDen q k * (p * (1 - p) * (r * (1 - r))) = normNum q k := by
+  fin_cases k
+  · exact h.edgeNorm_zero hp hr
+  · exact h.edgeNorm_one hp hr
+  · exact h.edgeNorm_two hp hr
+
+/-- The norm of `p (1 - p)`, for the mirror image: the first and third norms are exchanged. -/
+theorem QShapePair.normDen_mul_mirror (h : QShapePair qi q z w) (k : Fin 3) {p r : R}
+    (hp : EdgeParam z k p) (hr : EdgeParam w k r) :
+    normDen q (Fin.rev k) * (p * (1 - p) * (r * (1 - r))) = normNum q (Fin.rev k) := by
+  have u := h.unit
+  fin_cases k
+  · have e := h.edgeNorm_zero hp hr
+    change (1 + q) * _ = q * (q ^ 2 + 1)
+    generalize p * (1 - p) * (r * (1 - r)) = N at e ⊢
+    linear_combination q ^ 3 * e + (q * (qi * q + 1)
+      - N * ((qi * q) ^ 2 + qi * q + 1 + q * (qi * q + 1))) * u
+  · have e := h.edgeNorm_one hp hr
+    change (q ^ 2 + 1) ^ 2 * _ = q * (1 + q) ^ 2
+    generalize p * (1 - p) * (r * (1 - r)) = N at e ⊢
+    linear_combination q ^ 4 * e
+      + (q * (q ^ 2 + 2 * q * (1 + qi * q) + 1 + qi * q + (qi * q) ^ 2)
+        - N * (1 + qi * q) * (1 + (qi * q) ^ 2 + 2 * q ^ 2)) * u
+  · have e := h.edgeNorm_two hp hr
+    change q ^ 2 * (1 + q) * _ = q ^ 2 + 1
+    generalize p * (1 - p) * (r * (1 - r)) = N at e ⊢
+    linear_combination q ^ 3 * e + (1 + qi * q + (qi * q) ^ 2 + q ^ 2 - N * q ^ 2) * u
+
+theorem map_normDen {S : Type*} [CommRing S] (f : R →+* S) (q : R) (k : Fin 3) :
+    f (normDen q k) = normDen (f q) k := by
+  fin_cases k <;> simp [normDen]
+
+theorem map_normNum {S : Type*} [CommRing S] (f : R →+* S) (q : R) (k : Fin 3) :
+    f (normNum q k) = normNum (f q) k := by
+  fin_cases k <;> simp [normNum]
+
 end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The norm of `p (1 - p)` for the edge parameter of index `k`, as a function of `q`. -/
-def edgeNorm (q : K) (k : Fin 3) : K :=
-  match k with
-  | 0 => (q ^ 2 + 1) / (q ^ 2 * (1 + q))
-  | 1 => q * (1 + q) ^ 2 / (q ^ 2 + 1) ^ 2
-  | 2 => q * (q ^ 2 + 1) / (1 + q)
-
-theorem edgeNorm_pos {q : K} (hq : 0 < q) (k : Fin 3) : 0 < edgeNorm q k := by
-  fin_cases k <;> simp only [edgeNorm] <;> positivity
-
-/-- The three norms multiply to one. -/
-theorem edgeNorm_mul {q : K} (hq : 0 < q) :
-    edgeNorm q 0 * edgeNorm q 1 * edgeNorm q 2 = 1 := by
-  have h1 : (1 + q) ≠ 0 := by positivity
-  have h2 : q ^ 2 + 1 ≠ 0 := by positivity
-  simp only [edgeNorm]
-  field_simp
-
-/-- Each of the three norms is one only at `q = 1`. -/
-theorem eq_one_of_edgeNorm_eq_one {q : K} (hq : 0 < q) (k : Fin 3)
-    (h : edgeNorm q k = 1) : q = 1 := by
-  have h1 : 0 < 1 + q := by positivity
-  have h2 : 0 < q ^ 2 + 1 := by positivity
-  have h3 : 0 < q ^ 2 + q + 1 := by positivity
-  fin_cases k
-  · simp only [edgeNorm] at h
-    rw [div_eq_one_iff_eq (by positivity)] at h
-    have : (q - 1) * (q ^ 2 + q + 1) = 0 := by linear_combination -h
-    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right h3.ne')
-  · simp only [edgeNorm] at h
-    rw [div_eq_one_iff_eq (by positivity)] at h
-    have : (q - 1) ^ 2 * (q ^ 2 + q + 1) = 0 := by linear_combination -h
-    exact sub_eq_zero.mp (pow_eq_zero_iff (two_ne_zero) |>.mp
-      ((mul_eq_zero.mp this).resolve_right h3.ne'))
-  · simp only [edgeNorm] at h
-    rw [div_eq_one_iff_eq (by positivity)] at h
-    have : (q - 1) * (q ^ 2 + q + 1) = 0 := by linear_combination h
-    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right h3.ne')
-
-/-- A product of two of the norms is one only at `q = 1`. -/
-theorem eq_one_of_edgeNorm_mul_eq_one {q : K} (hq : 0 < q) (j k : Fin 3)
-    (h : edgeNorm q j * edgeNorm q k = 1) : q = 1 := by
-  have hm := edgeNorm_mul hq
-  have sq : ∀ i, edgeNorm q i * edgeNorm q i = 1 → q = 1 := fun i hi =>
-    eq_one_of_edgeNorm_eq_one hq i (by nlinarith [edgeNorm_pos hq i])
-  fin_cases j <;> fin_cases k <;> simp only [Fin.mk_zero, Fin.mk_one, Fin.reduceFinMk] at h
-  · exact sq 0 h
-  · exact eq_one_of_edgeNorm_eq_one hq 2 (by linear_combination hm - edgeNorm q 2 * h)
-  · exact eq_one_of_edgeNorm_eq_one hq 1 (by linear_combination hm - edgeNorm q 1 * h)
-  · exact eq_one_of_edgeNorm_eq_one hq 2 (by linear_combination hm - edgeNorm q 2 * h)
-  · exact sq 1 h
-  · exact eq_one_of_edgeNorm_eq_one hq 0 (by linear_combination hm - edgeNorm q 0 * h)
-  · exact eq_one_of_edgeNorm_eq_one hq 1 (by linear_combination hm - edgeNorm q 1 * h)
-  · exact eq_one_of_edgeNorm_eq_one hq 0 (by linear_combination hm - edgeNorm q 0 * h)
-  · exact sq 2 h
-
-/-- The mirror image exchanges the first and the third norm. -/
-theorem edgeNorm_inv {q : K} (hq : 0 < q) (k : Fin 3) :
-    edgeNorm q⁻¹ k = edgeNorm q (Fin.rev k) := by
-  have h1 : (1 + q) ≠ 0 := by positivity
-  have h2 : q ^ 2 + 1 ≠ 0 := by positivity
-  have h3 : q ≠ 0 := hq.ne'
-  have h4 : 1 + q⁻¹ ≠ 0 := by positivity
-  have h5 : q⁻¹ ^ 2 + 1 ≠ 0 := by positivity
-  fin_cases k <;> simp [edgeNorm, Fin.rev] <;> field_simp <;> ring
-
-variable {S : Type*} [CommRing S] [Algebra K S]
-
-/-- The norm of `p (1 - p)` is the value `edgeNorm q k`. -/
-theorem QShapePair.edgeNorm_eq {q : K} (hq : 0 < q) {z w p r : S}
-    (h : QShapePair (algebraMap K S q) (algebraMap K S q⁻¹) z w) (k : Fin 3)
-    (hp : EdgeParam z k p) (hr : EdgeParam w k r) :
-    p * (1 - p) * (r * (1 - r)) = algebraMap K S (edgeNorm q k) := by
-  have key : ∀ {a b : K} {x : S}, a ≠ 0 →
-      algebraMap K S a * x = algebraMap K S b → x = algebraMap K S (b / a) := by
-    intro a b x ha hx
-    calc x = algebraMap K S (a⁻¹ * a) * x := by rw [inv_mul_cancel₀ ha, map_one, one_mul]
-      _ = algebraMap K S (b / a) := by rw [map_mul, mul_assoc, hx, ← map_mul, div_eq_inv_mul]
-  have h1 : (0 : K) < 1 + q := by positivity
-  have h2 : (0 : K) < q ^ 2 + 1 := by positivity
-  fin_cases k
-  · exact key (by positivity) (by simpa using h.edgeNorm_zero hp hr)
-  · exact key (by positivity) (by simpa using h.edgeNorm_one hp hr)
-  · exact key (by positivity) (by simpa using h.edgeNorm_two hp hr)
+/-- A product of two of the three norms is one only at `q = 1`. Each case is `q - 1`, once or
+twice, times a positive polynomial. -/
+theorem eq_one_of_norms {q : R} (hq : 0 < q) (j k : Fin 3)
+    (h : normDen q j * normDen q k = normNum q j * normNum q k) : q = 1 := by
+  have one : ∀ c : R, 0 < c → (q - 1) * c = 0 → q = 1 := fun c hc e =>
+    sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_right hc.ne')
+  have two : ∀ c : R, 0 < c → (q - 1) ^ 2 * c = 0 → q = 1 := fun c hc e =>
+    sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp ((mul_eq_zero.mp e).resolve_right hc.ne'))
+  have c00 := one ((q ^ 2 + q + 1) * (q ^ 3 + 2 * q ^ 2 + 1)) (by positivity)
+  have c01 := one ((q ^ 2 + q + 1) * (q * (1 + q) * (q ^ 2 + 1))) (by positivity)
+  have c02 := two ((q ^ 2 + q + 1) * q) (by positivity)
+  have c11 := two ((q ^ 2 + q + 1) * ((q ^ 2 + 1) ^ 2 + q * (1 + q) ^ 2)) (by positivity)
+  have c12 := one ((q ^ 2 + q + 1) * ((q ^ 2 + 1) * (1 + q))) (by positivity)
+  have c22 := one ((q ^ 2 + q + 1) * (1 + 2 * q + q ^ 3)) (by positivity)
+  fin_cases j <;> fin_cases k <;> simp only [normDen, normNum] at h
+  · exact c00 (by linear_combination h)
+  · exact c01 (by linear_combination h)
+  · exact c02 (by linear_combination -h)
+  · exact c01 (by linear_combination h)
+  · exact c11 (by linear_combination h)
+  · exact c12 (by linear_combination -h)
+  · exact c02 (by linear_combination -h)
+  · exact c12 (by linear_combination -h)
+  · exact c22 (by linear_combination -h)
 
 /-- **Two q-tetrahedra close up in the figure-eight complement only at `q = 1`.**
-Let `q > 0`, and take two q-tetrahedra, each of either hand (parameter `q` or `q⁻¹`) and each
-placed with any of its three edge parameters in the first position. If the parameters
-`p₀, p₁` satisfy the edge equation `p₀ p₁ (1 - p₀)(1 - p₁) = 1` of the figure-eight knot, and
-so do their conjugates `r₀, r₁`, then `q = 1`. -/
-theorem eq_one_of_edge_equation [Nontrivial S] {q q₀ q₁ : K} (hq : 0 < q)
-    (h₀ : q₀ = q ∨ q₀ = q⁻¹) (h₁ : q₁ = q ∨ q₁ = q⁻¹)
-    {z₀ w₀ z₁ w₁ p₀ r₀ p₁ r₁ : S} {j k : Fin 3}
-    (s₀ : QShapePair (algebraMap K S q₀) (algebraMap K S q₀⁻¹) z₀ w₀)
-    (s₁ : QShapePair (algebraMap K S q₁) (algebraMap K S q₁⁻¹) z₁ w₁)
+Let `q > 0` be an invertible element of an ordered commutative ring `R`, and work in a
+commutative `R`-algebra `S` that contains `R`. Take two q-tetrahedra, each of either hand
+(parameter `q` or its inverse `qi`) and each placed with any of its three edge parameters in the
+first position. If the parameters `p₀, p₁` satisfy the edge equation
+`p₀ p₁ (1 - p₀)(1 - p₁) = 1` of the figure-eight knot, and so do their conjugates `r₀, r₁`,
+then `q = 1`. -/
+theorem eq_one_of_edge_equation {S : Type*} [CommRing S] [Algebra R S] [FaithfulSMul R S]
+    {q qi : R} (hq : 0 < q) {z₀ w₀ z₁ w₁ p₀ r₀ p₁ r₁ : S} {j k : Fin 3}
+    (s₀ : QShapePair (algebraMap R S q) (algebraMap R S qi) z₀ w₀ ∨
+      QShapePair (algebraMap R S qi) (algebraMap R S q) z₀ w₀)
+    (s₁ : QShapePair (algebraMap R S q) (algebraMap R S qi) z₁ w₁ ∨
+      QShapePair (algebraMap R S qi) (algebraMap R S q) z₁ w₁)
     (hp₀ : EdgeParam z₀ j p₀) (hr₀ : EdgeParam w₀ j r₀)
     (hp₁ : EdgeParam z₁ k p₁) (hr₁ : EdgeParam w₁ k r₁)
     (e : p₀ * p₁ * (1 - p₀) * (1 - p₁) = 1) (e' : r₀ * r₁ * (1 - r₀) * (1 - r₁) = 1) :
     q = 1 := by
-  have hand : ∀ {t : K}, t = q ∨ t = q⁻¹ → ∀ i, ∃ i', edgeNorm t i = edgeNorm q i' := by
-    rintro t (rfl | rfl) i
-    · exact ⟨i, rfl⟩
-    · exact ⟨Fin.rev i, edgeNorm_inv hq i⟩
-  have pos : ∀ {t : K}, t = q ∨ t = q⁻¹ → 0 < t := by
-    rintro t (rfl | rfl)
-    · exact hq
-    · exact inv_pos.mpr hq
-  have n₀ := s₀.edgeNorm_eq (pos h₀) j hp₀ hr₀
-  have n₁ := s₁.edgeNorm_eq (pos h₁) k hp₁ hr₁
-  have m : algebraMap K S (edgeNorm q₀ j * edgeNorm q₁ k) = algebraMap K S 1 := by
-    rw [map_mul, ← n₀, ← n₁, map_one]
+  have hand : ∀ {z w p r : S} {i : Fin 3},
+      (QShapePair (algebraMap R S q) (algebraMap R S qi) z w ∨
+        QShapePair (algebraMap R S qi) (algebraMap R S q) z w) →
+      EdgeParam z i p → EdgeParam w i r →
+      ∃ i', algebraMap R S (normDen q i') * (p * (1 - p) * (r * (1 - r)))
+        = algebraMap R S (normNum q i') := by
+    rintro z w p r i (s | s) hp hr
+    · exact ⟨i, by rw [map_normDen, map_normNum]; exact s.normDen_mul i hp hr⟩
+    · exact ⟨Fin.rev i, by rw [map_normDen, map_normNum]; exact s.normDen_mul_mirror i hp hr⟩
+  obtain ⟨j', n₀⟩ := hand s₀ hp₀ hr₀
+  obtain ⟨k', n₁⟩ := hand s₁ hp₁ hr₁
+  refine eq_one_of_norms hq j' k' (FaithfulSMul.algebraMap_injective R S ?_)
+  rw [map_mul, map_mul, ← n₀, ← n₁]
+  have m : (p₀ * (1 - p₀) * (r₀ * (1 - r₀))) * (p₁ * (1 - p₁) * (r₁ * (1 - r₁))) = 1 := by
     calc _ = (p₀ * p₁ * (1 - p₀) * (1 - p₁)) * (r₀ * r₁ * (1 - r₀) * (1 - r₁)) := by ring
       _ = 1 := by rw [e, e', one_mul]
-  obtain ⟨j', hj⟩ := hand h₀ j
-  obtain ⟨k', hk⟩ := hand h₁ k
-  have := (algebraMap K S).injective m
-  rw [hj, hk] at this
-  exact eq_one_of_edgeNorm_mul_eq_one hq j' k' this
+  linear_combination
+    -(algebraMap R S (normDen q j') * algebraMap R S (normDen q k')) * m
 
 end Ordered
 
