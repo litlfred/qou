@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T22:43:20Z
+updated_at: 2026-12-28T01:56:06Z
 parent: qou-1qhv
 ---
 
@@ -116,3 +116,7 @@ PR #21032 now adds 199 keys in total (49 first, then 150). The last batch has 12
 
 ## 2026-12-27 23:32Z (slice 3 thread)
 #21032 now adds 214 keys; the latest 15 are books and older papers, checked against zbMATH, Numdam and Crossref. Draft #21044 (issue #21043) is comment-only and for author review: it points 5 Lean keys at existing entries (conj:→prop:pentagon-uv-commutation, habegger-masbaum2000 with Crossref pages, geckpfeiffer2000, reyescarocca2022), and the checker now reads [key, locator]. Dangling at main+#21032: 243, of which about 212 come in with #20804. The remaining ~26 are listed in the #21032 body: no record found, web resources, too little text to identify, or the wrong paper (left for the author). villars1947 is not shown to be wrong (Helv. Phys. Acta is not in Crossref).
+
+## 2026-12-28 batch 3 (cite-queue-c): PR https://github.com/litlfred/qou/pull/21129
+
+Registered 4 keys that neither #21032 nor #20804 adds: grojnowski-vazirani2001 (Crossref), frenkel1957 (Crossref; volume 85 from the Numdam landing page, Crossref says 79), milnor1994 (zbMATH Zbl 0857.01015 for the Collected Papers vol. 1; chapter pages UNVERIFIED) and demazure1974 (zbMATH Zbl 0365.17005). A first pass added 26, of which 23 were already in #21032 or #20804; those were dropped from #21129. api.crossref.org and api.zbmath.org were reachable by curl this session; dlmf.nist.gov was not. check-citation-keys.py on main bbfb787efe: 450 -> 446 keys with #21129 alone. Not added: ram1991-frobenius-formula and ram1997-seminormal-representations name the held ram1991 and ram1997 (repoint candidates); dlmf (site blocked).
