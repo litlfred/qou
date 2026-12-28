@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Finprod
 
 /-!
 # QOU.AlgebraicSubstrate.AdelicReebRestrictedProduct
@@ -81,5 +82,47 @@ theorem adelic_reeb_squeeze_local_to_global
     (v₀ : ι) (hv₀ : v₀ ∈ S) (hlt : b v₀ < a v₀) :
     globalOrd S b < globalOrd S a :=
   Finset.sum_lt_sum hle ⟨v₀, hv₀, hlt⟩
+
+/-- **Every item of the page**, for any set `ι` of places, any monoids `A v` of local observables
+and additive local orders `ord v : A v → Γ` in one linearly ordered abelian group. For `f` with
+finitely many places of nonzero order: the global order is the finite sum of the local orders, over
+any finite set of places that contains those of nonzero order. The products of two such families
+is again one, and the global order is additive. If at every place the order of `g` is at most that
+of `f`, and at one place it is smaller, then the global order of `g` is smaller. -/
+theorem adelic_order_every_item {A : ι → Type*} [∀ v, MulOneClass (A v)] (ord : ∀ v, A v → Γ)
+    (h1 : ∀ v, ord v 1 = 0) (hmul : ∀ v x y, ord v (x * y) = ord v x + ord v y) :
+    (∀ (f : ∀ v, A v) (S : Finset ι), (∀ v, ord v (f v) ≠ 0 → v ∈ S) →
+      ∑ᶠ v, ord v (f v) = globalOrd S fun v => ord v (f v)) ∧
+    ({v | ord v ((1 : ∀ v, A v) v) ≠ 0}.Finite ∧ ∑ᶠ v, ord v ((1 : ∀ v, A v) v) = 0) ∧
+    (∀ f g : ∀ v, A v, {v | ord v (f v) ≠ 0}.Finite → {v | ord v (g v) ≠ 0}.Finite →
+      {v | ord v ((f * g) v) ≠ 0}.Finite ∧
+        ∑ᶠ v, ord v ((f * g) v) = ∑ᶠ v, ord v (f v) + ∑ᶠ v, ord v (g v)) ∧
+    (∀ f g : ∀ v, A v, {v | ord v (f v) ≠ 0}.Finite → {v | ord v (g v) ≠ 0}.Finite →
+      (∀ v, ord v (g v) ≤ ord v (f v)) →
+      ∑ᶠ v, ord v (g v) ≤ ∑ᶠ v, ord v (f v) ∧
+        ((∃ v, ord v (g v) < ord v (f v)) → ∑ᶠ v, ord v (g v) < ∑ᶠ v, ord v (f v))) := by
+  have hz : (fun v => ord v ((1 : ∀ v, A v) v)) = fun _ => 0 := funext fun v => h1 v
+  refine ⟨fun f S hS => finsum_eq_sum_of_support_subset _ fun v hv => hS v hv, ⟨?_, ?_⟩,
+    fun f g hf hg => ⟨?_, ?_⟩, fun f g hf hg hle => ?_⟩
+  · simp only [Pi.one_apply, h1, ne_eq, not_true, Set.setOf_false, Set.finite_empty]
+  · rw [hz, finsum_zero]
+  · refine (hf.union hg).subset fun v hv => ?_
+    by_contra hn
+    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hn
+    exact hv (by rw [Pi.mul_apply, hmul, hn.1, hn.2, add_zero])
+  · rw [← finsum_add_distrib hf hg]
+    exact finsum_congr fun v => hmul v _ _
+  · have hs : ∀ k : ∀ v, A v, (hk : {v | ord v (k v) ≠ 0} ⊆ {v | ord v (f v) ≠ 0} ∪
+        {v | ord v (g v) ≠ 0}) → ∑ᶠ v, ord v (k v) =
+          ∑ v ∈ (hf.union hg).toFinset, ord v (k v) := fun k hk =>
+      finsum_eq_sum_of_support_subset _ (by rw [Set.Finite.coe_toFinset]; exact hk)
+    rw [hs g Set.subset_union_right, hs f Set.subset_union_left]
+    refine ⟨Finset.sum_le_sum fun v _ => hle v, ?_⟩
+    rintro ⟨v, hv⟩
+    refine Finset.sum_lt_sum (fun v _ => hle v) ⟨v, ?_, hv⟩
+    rw [Set.Finite.mem_toFinset]
+    by_contra hn
+    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hn
+    exact absurd hv (by rw [hn.1, hn.2]; exact lt_irrefl _)
 
 end QOU.AlgebraicSubstrate

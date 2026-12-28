@@ -844,6 +844,75 @@ theorem peterWeylBasis_repr_apply (f : OqSU2 K q) (idx : PWIdx) :
 
 end FullPeterWeylAssembly
 
+/-- **Every item of the eigenbasis page.** Let every `qⁿ − 1`, `n ≥ 1`, be a unit. For each
+`(w₁, w₂, n)` there is a polynomial `p` of degree `n` with a unit as top coefficient such that the
+vector `v = f p(ζ)` is an eigenvector of `L` with the stated eigenvalue, and the torus scales it by
+`u^{w₁} v^{w₂}`. The vectors form a basis; the Haar functional pairs each with its dual only, by a
+unit; and every element is the sum of its Haar coefficients times the basis vectors. -/
+theorem peterWeyl_every_item (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) :
+    (∀ (w₁ w₂ : ℤ) (n : ℕ), ∃ p : K[X], p.degree ≤ n ∧ IsUnit (p.coeff n) ∧
+      peterWeylVec q (w₁, w₂, n) =
+        (if 0 ≤ w₁ then α q ^ w₁.natAbs else δ q ^ w₁.natAbs) *
+          (if 0 ≤ w₂ then β q ^ w₂.natAbs else γ q ^ w₂.natAbs) * ev q p) ∧
+    (∀ (w₁ w₂ : ℤ) (n : ℕ), lap q (peterWeylVec q (w₁, w₂, n)) =
+      (if 0 ≤ w₁ then
+        if 0 ≤ w₂ then
+          (∑ i ∈ range (w₁.natAbs + n), (qi * qi) ^ i) *
+            ∑ i ∈ range (w₂.natAbs + n + 1), ((q : K) * q) ^ i
+        else (∑ i ∈ range (w₁.natAbs + w₂.natAbs + n), (qi * qi) ^ i) *
+            ∑ i ∈ range (n + 1), ((q : K) * q) ^ i
+      else
+        if 0 ≤ w₂ then
+          (∑ i ∈ range n, (qi * qi) ^ i) *
+            ∑ i ∈ range (w₁.natAbs + w₂.natAbs + n + 1), ((q : K) * q) ^ i
+        else (∑ i ∈ range (w₂.natAbs + n), (qi * qi) ^ i) *
+            ∑ i ∈ range (w₁.natAbs + n + 1), ((q : K) * q) ^ i) •
+        peterWeylVec q (w₁, w₂, n)) ∧
+    (∀ (u v : Kˣ) (w₁ w₂ : ℤ) (n : ℕ), torusScaleAlgHom q u v (peterWeylVec q (w₁, w₂, n)) =
+      ((u ^ w₁ * v ^ w₂ : Kˣ) : K) • peterWeylVec q (w₁, w₂, n)) ∧
+    (∃ b : Module.Basis (ℤ × ℤ × ℕ) K (OqSU2 K q), ∀ i, b i = peterWeylVec q i) ∧
+    (∀ (w₁ w₂ : ℤ) (n : ℕ) (k : ℤ × ℤ × ℕ), k ≠ (-w₁, -w₂, n) →
+      haarState q (peterWeylVec q (w₁, w₂, n) * peterWeylVec q k) = 0) ∧
+    (∀ (w₁ w₂ : ℤ) (n : ℕ),
+      IsUnit (haarState q (peterWeylVec q (w₁, w₂, n) * peterWeylVec q (-w₁, -w₂, n)))) ∧
+    (∀ x : OqSU2 K q, x = ∑ᶠ i : ℤ × ℤ × ℕ,
+      (haarState q (x * peterWeylVec q (-i.1, -i.2.1, i.2.2)) *
+        Ring.inverse (haarState q (peterWeylVec q i * peterWeylVec q (-i.1, -i.2.1, i.2.2)))) •
+          peterWeylVec q i) := by
+  have hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1)) := jk_sq_isUnit q hq
+  refine ⟨fun w₁ w₂ n => ?_, fun w₁ w₂ n => ?_, fun u v w₁ w₂ n => torus_peterWeylVec q u v _,
+    ⟨peterWeylBasis q hq, peterWeylBasis_apply q hq⟩,
+    fun w₁ w₂ n k hk => haarState_peterWeylVec_eq_zero_of_ne_dual q hq hk,
+    fun w₁ w₂ n => haarState_peterWeylVec_dual_isUnit q hq (w₁, w₂, n), fun x => ?_⟩
+  · have deg : ∀ {p : K[X]}, p ∈ degreeLT K (n + 1) → p.degree ≤ n := fun {p} h =>
+      degree_le_iff_coeff_zero _ _ |>.2 fun m hm => coeff_eq_zero_of_degree_lt
+        ((mem_degreeLT.1 h).trans_le (by exact_mod_cast hm))
+    unfold peterWeylVec
+    dsimp only
+    split_ifs
+    · exact ⟨_, deg (compPoly_mem q _ _ n), coeff_compPoly_isUnit q hu _ _ n, rfl⟩
+    · exact ⟨_, deg (compPolyAG_mem q _ _ n), coeff_compPolyAG_isUnit q hu _ _ n, rfl⟩
+    · exact ⟨_, deg (compPolyDB_mem q _ _ n), coeff_compPolyDB_isUnit q hu _ _ n, rfl⟩
+    · exact ⟨_, deg (compPolyDG_mem q _ _ n), coeff_compPolyDG_isUnit q hu _ _ n, rfl⟩
+  · rw [lap_peterWeylVec]
+    congr 1
+    unfold peterWeylEigen cdiag
+    simp only [jk, zero_add]
+  · have h := (peterWeylBasis q hq).linearCombination_repr x
+    rw [Finsupp.linearCombination_apply] at h
+    conv_lhs => rw [← h]
+    rw [Finsupp.sum, finsum_eq_sum_of_support_subset (s := ((peterWeylBasis q hq).repr x).support)]
+    · refine sum_congr rfl fun i _ => ?_
+      rw [peterWeylBasis_repr_apply, peterWeylBasis_apply]; rfl
+    · intro i hi
+      rw [Finset.mem_coe, Finsupp.mem_support_iff, peterWeylBasis_repr_apply]
+      intro h0
+      exact hi (by
+        change (_ * Ring.inverse _) • _ = (0 : OqSU2 K q)
+        have : haarState q (x * peterWeylVec q (-i.1, -i.2.1, i.2.2)) * Ring.inverse (haarState q
+          (peterWeylVec q i * peterWeylVec q (-i.1, -i.2.1, i.2.2))) = 0 := h0
+        rw [this, zero_smul])
+
 end CartanReductionAndDiagonal
 
 end QOU.FluidDynamics.ComponentLap

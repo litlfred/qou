@@ -235,4 +235,56 @@ real degree of freedom, not an empty set. -/
 theorem GA_on_line (t : ℝ) : GA t (1 - 2*t) t (1 - 2*t) t t :=
   { tet₁ := by ring, tet₂ := by ring, edge₁ := by ring, edge₂ := by ring }
 
+/-- **Every item of the page.** (1) The two coordinate permutations preserve the affine set and
+positivity. (2) A point of the affine set is fixed by both exactly when it is
+`(t, 1 − 2t, t, 1 − 2t, t, t)` with `t = α₁`; each such point lies in the affine set, and it is
+positive exactly for `0 < t < 1/2`. (3) `min t (1 − 2t)` has the unique maximum `1/3` at
+`t = 1/3`. The regular point lies in the affine set, is positive and is fixed. Among the fixed
+points of the affine set it is the only one whose smallest angle is largest. -/
+theorem symmetric_optimum_every_item :
+    (∀ α₁ β₁ γ₁ α₂ β₂ γ₂ : ℝ, GA α₁ β₁ γ₁ α₂ β₂ γ₂ →
+      GA γ₁ β₁ α₁ α₂ γ₂ β₂ ∧ GA β₂ α₂ γ₂ β₁ α₁ γ₁) ∧
+    (∀ α₁ β₁ γ₁ α₂ β₂ γ₂ : ℝ, Positive α₁ β₁ γ₁ α₂ β₂ γ₂ →
+      Positive γ₁ β₁ α₁ α₂ γ₂ β₂ ∧ Positive β₂ α₂ γ₂ β₁ α₁ γ₁) ∧
+    (∀ α₁ β₁ γ₁ α₂ β₂ γ₂ : ℝ, GA α₁ β₁ γ₁ α₂ β₂ γ₂ →
+      (((γ₁, β₁, α₁, α₂, γ₂, β₂) = (α₁, β₁, γ₁, α₂, β₂, γ₂) ∧
+          (β₂, α₂, γ₂, β₁, α₁, γ₁) = (α₁, β₁, γ₁, α₂, β₂, γ₂)) ↔
+        (α₁, β₁, γ₁, α₂, β₂, γ₂) = (α₁, 1 - 2 * α₁, α₁, 1 - 2 * α₁, α₁, α₁))) ∧
+    (∀ t : ℝ, GA t (1 - 2 * t) t (1 - 2 * t) t t ∧
+      (Positive t (1 - 2 * t) t (1 - 2 * t) t t ↔ 0 < t ∧ t < 1 / 2)) ∧
+    (min (1 / 3 : ℝ) (1 - 2 * (1 / 3)) = 1 / 3 ∧
+      (∀ t : ℝ, min t (1 - 2 * t) ≤ min (1 / 3 : ℝ) (1 - 2 * (1 / 3))) ∧
+      ∀ t : ℝ, t ≠ 1 / 3 → min t (1 - 2 * t) < min (1 / 3 : ℝ) (1 - 2 * (1 / 3))) ∧
+    (GA (1 / 3) (1 / 3) (1 / 3) (1 / 3) (1 / 3) (1 / 3) ∧
+      Positive (1 / 3) (1 / 3) (1 / 3) (1 / 3) (1 / 3) (1 / 3) ∧
+      Fixed (1 / 3) (1 / 3) (1 / 3) (1 / 3) (1 / 3) (1 / 3)) ∧
+    (∀ α₁ β₁ γ₁ α₂ β₂ γ₂ : ℝ, GA α₁ β₁ γ₁ α₂ β₂ γ₂ → Fixed α₁ β₁ γ₁ α₂ β₂ γ₂ →
+      (α₁, β₁, γ₁, α₂, β₂, γ₂) ≠ (1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3) →
+      min α₁ (min β₁ (min γ₁ (min α₂ (min β₂ γ₂)))) < 1 / 3) := by
+  refine ⟨fun _ _ _ _ _ _ h => ⟨h.sigma, h.tau⟩, fun _ _ _ _ _ _ h => ⟨h.sigma, h.tau⟩, ?_,
+    fun t => ⟨GA_on_line t, fixed_positive_iff⟩,
+    ⟨minAngleOnLine_regular, regular_maximises_on_fixed_locus,
+      fun _ ht => regular_unique_on_fixed_locus ht⟩,
+    ⟨GA_regular, Positive_regular, Fixed_regular⟩, ?_⟩
+  · intro α₁ β₁ γ₁ α₂ β₂ γ₂ h
+    have k := fixed_iff_line h
+    simp only [Fixed] at k
+    simp only [Prod.mk.injEq, true_and]
+    constructor
+    · rintro ⟨⟨h1, -, h2, -⟩, h3, h4, h5, -⟩
+      exact k.1 ⟨⟨h1, h2⟩, h3, h4, h5⟩
+    · intro e
+      obtain ⟨⟨h1, h2⟩, h3, h4, h5⟩ := k.2 e
+      exact ⟨⟨h1, h1.symm, h2, h2.symm⟩, h3, h4, h5, h4.symm, h3.symm, h5.symm⟩
+  · intro α₁ β₁ γ₁ α₂ β₂ γ₂ h hf hne
+    obtain ⟨h1, h2, h3, h4, h5⟩ := (fixed_iff_line h).1 hf
+    have ht : α₁ ≠ 1 / 3 := by
+      intro e
+      refine hne ?_
+      rw [h1, h2, h3, h4, h5, e]
+      norm_num
+    have := minAngleOnLine_lt_of_ne ht
+    rw [h1]
+    exact (min_le_min_left _ (min_le_left _ _)).trans_lt this
+
 end QOU.Knot.M004AngleStructure

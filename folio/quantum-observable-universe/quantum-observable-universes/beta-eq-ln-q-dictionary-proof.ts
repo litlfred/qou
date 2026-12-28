@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:beta-eq-ln-q-dictionary",
   title: "Proof of the beta = ln q Boltzmann--Frobenius dictionary",
+  lean: { ref: "qou:QOU.Transcendental.Core.BetaDictionary.beta_dictionary_every_item" },
   uses: [
     "prop:beta-eq-ln-q-dictionary",
   ],

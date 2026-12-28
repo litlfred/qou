@@ -7949,6 +7949,7 @@ import QOU.Transcendental.Confinement.HeatBathLimit
 import QOU.Transcendental.Confinement.HeatBathState
 import QOU.Transcendental.Confinement.HeatBathStep
 import QOU.Transcendental.Confinement.HeatBathVariance
+import QOU.Transcendental.Confinement.LevelLocallyConstant
 import QOU.Transcendental.Confinement.SU3Clustering
 import QOU.Transcendental.Confinement.SU3GibbsState
 import QOU.Transcendental.Confinement.SU3InfiniteVolume
@@ -8134,6 +8135,7 @@ import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics.SolutionViscosit
 import QOU.Transcendental.FluidDynamics.GeometricDepletion
 import QOU.Transcendental.FluidDynamics.HorizonViscosity
 import QOU.Transcendental.FluidDynamics.HydrodynamicScaling
+import QOU.Transcendental.FluidDynamics.KelvinModes
 import QOU.Transcendental.FluidDynamics.HydrodynamicScaling.Defs
 import QOU.Transcendental.FluidDynamics.HydrodynamicScaling.PdScale
 import QOU.Transcendental.FluidDynamics.HydrodynamicScaling.ResidualDil
@@ -16766,5 +16768,8 @@ import MathlibExt.TwistedDual
 import MathlibExt.FreeFiniteDual
 import HeckeTemperleyLieb.MarkovQuotientWeakCounit
 import BraidKnotOctonion.BraidMassTrace
+import BraidKnotOctonion.BringThetaOrbits
+import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
+import QOU.Transcendental.Core.BetaDictionary
