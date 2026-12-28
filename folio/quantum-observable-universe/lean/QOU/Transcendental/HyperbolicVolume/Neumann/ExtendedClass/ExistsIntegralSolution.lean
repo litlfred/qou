@@ -23,7 +23,7 @@ the edges, and have even sums along the curves of the cusps. The duals of the cu
 theorem Surgery.exists_integral_solution (M : Surgery B) {x : ℝ} (hx : IsChernSimons M.Γ x) :
     ∃ p q : Fin n → ℤ, IsSolution h B.l B.m (fun i => (p i : ℂ)) fun i => (q i : ℂ) := by
   obtain ⟨V, hV, -⟩ := hx
-  obtain ⟨E, -, -, -, -⟩ := M.exists_labelData hV
+  obtain ⟨E, -⟩ := M.exists_labelData hV
   obtain ⟨N, h1, h2, -⟩ := E.exists_branch M.mem.1
   have hp : (Real.pi : ℂ) * I ≠ 0 := by simp [Real.pi_ne_zero]
   have hN : (fun k => ((N k : ℤ) : ℂ) * (Real.pi * I)) = fun k => E.L.edgeLog k - 1 * logParam M.tiling.shape k := by

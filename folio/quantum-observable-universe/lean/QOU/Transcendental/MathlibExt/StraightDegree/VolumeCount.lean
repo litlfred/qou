@@ -8,7 +8,7 @@ import QOU.Transcendental.MathlibExt.StraightDegree.VolumeCochainUnion
 Archimedean step: T3 Quot.count
 
 On a compact quotient `M`, let `z` be a real cycle whose class at each point is that of a marking
-simplex. Then the volume cochain takes on `z` the value `Vol(M)`.
+simplex. Then the volume cochain over a measurable set `A` takes on `z` the value `Vol(A)`.
 
 **Why.** This holds over small measurable sets by counting near a point. Both sides are additive in
 the set, and `M` is a finite union of such sets.
@@ -36,13 +36,13 @@ variable {m : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 include h hν hf hI in
 /-- **Counting.** On a compact quotient `M`, let `z` be a real cycle whose class at each point is
-that of a small positively oriented straight simplex. Then the volume cochain takes on `z` the value
-`Vol(M)`. -/
+that of a small positively oriented straight simplex. Then the volume cochain over a
+measurable set `A` takes on `z` the value `Vol(A)`. -/
 theorem Geom.Quot.count [T2Space M] [CompactSpace M] {μ : Measure M} (hμ : Descends p ν μ)
     (z : absCyc (X := M) (k := ℝ) m)
     (hz : ∀ y, ∃ (τ : C(Δ (m + 1), Y)) (x : Y) (H : g.Marks p y τ x),
-      (toRelHS ℝ {y} (m + 1)).hom (absCls m z) = H.cls) :
-    I univ z.1 = (μ univ).toReal ∧ μ univ ≠ ⊤ := by
+      (toRelHS ℝ {y} (m + 1)).hom (absCls m z) = H.cls) {A : Set M} (hA : MeasurableSet A) :
+    I A z.1 = (μ A).toReal ∧ μ A ≠ ⊤ := by
   let P : Set M → Prop := fun S => ∃ T, MeasurableSet T ∧ S ⊆ T ∧
     ∀ A, MeasurableSet A → A ⊆ T → I A z.1 = (μ A).toReal ∧ μ A ≠ ⊤
   have h0 : P ∅ := ⟨∅, MeasurableSet.empty, subset_rfl, fun A _ hA => by
@@ -72,6 +72,6 @@ theorem Geom.Quot.count [T2Space M] [CompactSpace M] {μ : Measure M} (hμ : Des
       obtain ⟨e1, e2, e3⟩ := hS' A (hAS.trans interior_subset) hA
       exact ⟨e1.trans ((hI A τ).trans e2), e3⟩
   obtain ⟨T, _, hT, hP⟩ := hP
-  exact hP univ MeasurableSet.univ hT
+  exact hP A hA ((subset_univ A).trans hT)
 
 end MathlibExt.StraightDegree
