@@ -1,7 +1,7 @@
 ---
 # qou-56m5
 title: Replace the WenzlCriterion premise with isSemisimpleRing_hecke_iff_schur
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-28T14:01:08Z
 updated_at: 2026-12-28T14:01:08Z
@@ -21,3 +21,5 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 - Seen, not done: stale comments in SkeinObservationBridge, QIntegerFactorial, HeckeH3Characters, HeckeH3BlockRep, HeckeH3Wedderburn; quantum-observable-universe-exists.lean equates WenzlGeneric over a ring with semisimplicity (needs units).
 
 2026-12-28: owner approved (15:53Z). PR 21313 ready, checks green on 658fbbb9cff, with the merge manager. Close when it merges.
+
+2026-12-28: PR 21313 merged (d1e78d6eae5). Done.
