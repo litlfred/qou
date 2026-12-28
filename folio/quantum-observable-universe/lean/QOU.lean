@@ -351,6 +351,8 @@ import BraidKnotOctonion.Topology.ClosedBraidGroup.UniversalColouring
 import BraidKnotOctonion.Topology.ClosedBraidGroup.VerticalChart
 import BraidKnotOctonion.Topology.ClosedBraidGroup.VerticalCover
 import BraidKnotOctonion.Topology.ClosedBraidGroup.VolumeGroup
+import BraidKnotOctonion.OneLoop.Datum
+import BraidKnotOctonion.TypeBMarkov.Definition
 import BraidKnotOctonion.Topology.OneLoop.ArcHessian
 import BraidKnotOctonion.Topology.OneLoop.FigureEightInvariant
 import BraidKnotOctonion.Topology.OneLoop.FlatteningIndependence
@@ -1636,6 +1638,7 @@ import MathlibExt.PrimitiveProduct
 import MathlibExt.PrismSum
 import MathlibExt.ProductHomology
 import MathlibExt.ProjectiveFrame
+import MathlibExt.HigherDerivation
 import MathlibExt.QBesselContiguityRecurrence
 import MathlibExt.QCharacter
 import MathlibExt.QCommutationWord
@@ -13682,6 +13685,8 @@ import QOU.Transcendental.Observations.BetheLogSpectralChart
 import QOU.Transcendental.Observations.BetheLogTail.TailBracket
 import QOU.Transcendental.Observations.BetheLogTail.TailBracketAt
 import QOU.Transcendental.Observations.BetheLogTail.TkExact
+import QOU.Transcendental.MathlibExt.PiecewiseSmooth.BadIndices
+import QOU.Transcendental.Observations.BianeConcentration.InFSquared
 import QOU.Transcendental.Observations.BianeConcentration
 import QOU.Transcendental.Observations.BianeConcentration.BoundaryExcessDeriv
 import QOU.Transcendental.Observations.BianeConcentration.BoundaryExcessIntegral
