@@ -41,6 +41,22 @@
         "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
         "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.AlgebraicSubstrate.expectation_framing_invariant (read from folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/FrobeniusSchurExpectationCancellation.lean). Lean: for u left regular (not a zero divisor), IsStateExpectation (framedTrace tau u) e x w iff IsStateExpectation tau e x w. The edit splits the commentary sentence and moves the part references into parentheses; the conditions (integral domain with u != 1 for part 4, u not a zero divisor for part 2, part 5) are kept as before.",
         "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "9b86331d8393",
+          "ts": "49f2eb23b821",
+          "lean": "8bb4ed483ad0",
+          "lean_statement": "ec9235311e28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "772f7280eb116f27ba8dfc4ee52b93d38d56fe84",
+        "evidence": "Page, proof and Lean statement read side by side: the named theorem states every item of the page with the same hypotheses, and the narrative proof follows the same steps."
       }
     ]
   }
