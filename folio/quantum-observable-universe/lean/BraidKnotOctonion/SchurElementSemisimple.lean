@@ -10,7 +10,7 @@ Young diagram `λ` is
     c_λ = Q^{-n(λ)} ∏_{x ∈ λ} [h(x)]_Q,     [k]_Q = 1 + Q + ⋯ + Q^{k-1},
 
 with `h(x)` the hook length (`schurLaurent`). It needs no division, so it makes sense over every
-commutative ring. Over a field with `Q ≠ 1` it is `QOU.SchurWeyl.schurElt` (`schurLaurent_eq_schurElt`),
+commutative ring. Over a field with `Q ≠ 1` it is `QOU.SchurWeyl.schurElt` (`schurElt_eq_schurLaurent`),
 and for `Q` not a root of unity `symTrace_eq_sum_schur` writes the symmetrising trace
 `τ(T_w) = δ_{w,1}` as `Σ_λ χ_λ / c_λ`, which is what makes `c_λ` the Schur element of `λ`.
 
@@ -33,14 +33,6 @@ open Finset QOU.SchurWeyl QOU.SchurWeyl.SemisimpleCriterion QOU.QBeta.WenzlWeigh
 open QOU.Hecke.SchurElementQFactorialProduct QOU.QInteger
 
 universe u
-
-/-- Over a field with `Q ≠ 1` the Schur element is `Q^{-n(λ)} ∏_x (1 - Q^{h(x)}) / (1 - Q)`. -/
-theorem schurLaurent_eq_schurElt {F : Type*} [Field F] (Q : Fˣ) (hQ : (Q : F) ≠ 1)
-    (μ : YoungDiagram) : schurLaurent Q μ = schurElt (Q : F) μ := by
-  rw [schurElt_eq, schurLaurent, schurHookProd, div_eq_inv_mul, Units.val_inv_eq_inv_val, inv_pow]
-  refine congrArg _ (Finset.prod_congr rfl fun x _ => ?_)
-  rw [eq_div_iff (sub_ne_zero.mpr hQ.symm)]
-  exact geom_sum_mul_neg _ _
 
 variable {R : Type u} [CommRing R]
 
