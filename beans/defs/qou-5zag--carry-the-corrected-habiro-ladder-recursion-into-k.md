@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T11:10:25Z
-updated_at: 2026-12-28T11:26:10Z
+updated_at: 2026-12-28T13:27:12Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +23,8 @@ Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRn
 - two modes satisfy r₁r₂ = (1−q)(1−q²) and r₁+r₂ = −(1−q³)c₃, with a formula for c₄;
 - the two rates are not both bar-odd.
 So the heat traces over Irr H₂ and Irr H₃ are not the ladder. The old theorems stay, with notes, because the registry and probes cite them. Close this bean when the PR merges.
+
+
+
+## 2026-12-28 13:27Z
+The owner approved the card. litlfred/qou#21293 is open, ready and with the merge manager.

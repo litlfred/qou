@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T11:26:10Z
-updated_at: 2026-12-28T11:44:20Z
+updated_at: 2026-12-28T13:27:12Z
 parent: qou-5vkl
 ---
 
@@ -25,3 +25,8 @@ Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRn
 (2) ComplexLiTwoSummable z is proved equivalent to ‖z‖ ≤ 1.
 (3) BlowupYekutieli is derived when the obstruction does not depend on the lifts chosen below it. A counterexample shows that independence fails in general, and def:blowup-yekutieli is corrected to match.
 All 16 ratchets, the KG check and the paper preflight pass, with no growth in the transcendental ratchets. Close this bean when the PR merges.
+
+
+
+## 2026-12-28 13:27Z
+The owner approved the card. litlfred/qou#21280 is open, ready and with the merge manager.

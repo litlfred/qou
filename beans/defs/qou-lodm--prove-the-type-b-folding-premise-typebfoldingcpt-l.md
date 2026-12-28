@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T11:44:20Z
-updated_at: 2026-12-28T12:26:17Z
+updated_at: 2026-12-28T13:27:13Z
 parent: qou-5vkl
 ---
 
@@ -30,3 +30,8 @@ Proved in Lean, under HeckeTemperleyLieb:
 - DiagramFixedSubgroup: Steinberg's theorem for any Coxeter system and any diagram involution, with weights M i (f i).
 - TypeBFixedSubgroup: the centraliser of the longest element of S_n is Coxeter of type B_m, m = ⌊n/2⌋, with weights 2, ending in 1 for even n and 3 for odd n.
 The paper gains prop:diagram-fold-fixed-subgroup, and conj:type-b-folding-cpt links to it. Its C, P, T reading stays a conjecture. All checks pass.
+
+
+
+## 2026-12-28 13:27Z
+The owner approved the card. litlfred/qou#21286 is open, ready and with the merge manager.

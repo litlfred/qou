@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-28T08:17:30Z
-updated_at: 2026-12-28T10:21:49Z
+updated_at: 2026-12-28T13:27:13Z
 parent: qou-5vkl
 ---
 
@@ -20,3 +20,8 @@ Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRn
 In Lean, noOneDimensionalRep_of_courant derives it from CourantTwoDomains, which is Courant's nodal domain theorem for the first positive eigenvalue on closed hyperbolic surfaces. The proof also gives a stronger bound: if a one-dimensional representation occurs, then area ≤ 4πr(1 − 1/p − 1/q − 1/r). Axioms: propext, Classical.choice, Quot.sound.
 The work is on a local branch, not pushed. The owner card asks whether to open the PR and whether to admit one matrix-use crossing (MathlibExt/HyperbolicReflection/Wall.lean).
 The bean stays open for a Lean proof of Courant's theorem, which needs Sobolev spaces and the variational description of eigenvalues on the surface. Claim released.
+
+
+
+## 2026-12-28 13:27Z
+The owner approved the card. litlfred/qou#21271 is open, ready and with the merge manager.

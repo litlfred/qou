@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-28T08:15:47Z
+updated_at: 2026-12-28T13:27:14Z
 parent: qou-m9o4
 ---
 
@@ -62,3 +62,8 @@ Proved in Lean, over any commutative ring and any unit q:
 - a formal family of linear functors around q = 1, with complete, separated and torsion-free morphism modules, is an equivalence exactly when its value at q = 1 is. This holds for ordinary categories, not derived ones.
 
 The bean stays open for non-tori and for D-modules on curves of positive genus. For q ≠ 1 the equivalence is open in the literature; only the functor exists (Bogdanova, arXiv 2606.29585). The two Lean classes with trivial instances are untouched. Claim released.
+
+
+
+## 2026-12-28 13:27Z
+The owner approved the card. litlfred/qou#21274 is open, ready and with the merge manager.

@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T12:28:30Z
-updated_at: 2026-12-28T12:42:19Z
+updated_at: 2026-12-28T13:27:13Z
 parent: qou-5vkl
 ---
 
@@ -18,3 +18,8 @@ Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRn
 
 ## 2026-12-28 12:42Z: both proved (owner card pending)
 On branch claude/rsk-premises, not pushed; backup in /mnt/project-files/work/rsk-premises/. RSKSurjective now covers standard pairs only, because the old statement was false for the RSK map. All ratchets, the KG check and the preflight pass. Close this bean when the PR merges.
+
+
+
+## 2026-12-28 13:27Z
+The owner approved the card. litlfred/qou#21291 is open, ready and with the merge manager.

@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T10:21:50Z
-updated_at: 2026-12-28T10:51:20Z
+updated_at: 2026-12-28T13:27:11Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +23,8 @@ Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRn
 - Not shown: that the ideal is non-principal over the Laurent polynomials.
 - Axioms: the three standard ones. All 16 ratchets clean.
 Close this bean when the PR merges.
+
+
+
+## 2026-12-28 13:27Z
+The owner approved the card. litlfred/qou#21272 is open, ready and with the merge manager.
