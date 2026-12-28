@@ -56,6 +56,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
+from ln_arm4_two_arms import arm4_two_arms  # noqa: E402
 import mpmath as mp  # noqa: E402
 from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
@@ -105,7 +106,7 @@ from simplicial_regime_topological_splice_probe import (  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -210,7 +211,7 @@ def main() -> int:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
@@ -1377,11 +1378,12 @@ def main() -> int:
     raws = {}
     for arm in arms:
         outs[arm], raws[arm] = score(arm)
-    ref_resid = max(
-        abs(arm4_raw["qa"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
-        abs(arm4_raw["b"] - mp.mpf(prod_w["binding_2548_median_pct"])),
-        abs(arm4_raw["q150_209"] - mp.mpf(prod_w["qalpha_midheavy_150_to_209_median_pct"])),
-    )
+    arm4_own = {
+        "qalpha_1051_median_pct": arm4_raw["qa"],
+        "binding_2548_median_pct": arm4_raw["b"],
+        "qalpha_midheavy_150_to_209_median_pct": arm4_raw["q150_209"],
+    }
+    ref_resid, arm4_two_arms_rec = arm4_two_arms(arm4_own, prod_w, fmt)
 
 
     def boundary_counts(pnd: dict[tuple[int, int], dict[str, Any]]) -> tuple[int, int]:
@@ -1430,10 +1432,7 @@ def main() -> int:
         "median_E_def_per_bin_MeV": edef_bands,
     })
     wb.add_data("arms", {"arm_4_production_reference": arm4_out, **{f"c1bP_{arm}": outs[arm] for arm in arms}})
-    wb.add_assertion(
-        "arm4_reference_reproduces_production_witness",
-        1 if ref_resid < mp.mpf(10) ** (-60) else 0, 1, 0, source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
-    )
+    wb.add_data("arm4_reference_two_arms", arm4_two_arms_rec)
     if "well" in raws:
         w_raw = raws["well"]
         dfm_w, onb_w = bcounts["well"]

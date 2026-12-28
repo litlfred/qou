@@ -1,12 +1,12 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T23:46:59.159786+00:00",
-  "commitSha": "e6496f58a40c1e8a86b12bbae210912eb7252643",
+  "computedAt": "2026-12-28T03:01:12.901599+00:00",
+  "commitSha": "4fcbf4b113a38b671350b6133e3d6e53608db99a",
   "assertions": [
     {
       "name": "no_missing_provenance",
-      "computed": 23,
+      "computed": 25,
       "expected": 0,
       "passed": false,
       "tolerance": 0,
@@ -14,7 +14,7 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 8,
+  "durationMs": 4,
   "computation": "witness-provenance-audit",
   "scriptFile": "witness_provenance_audit.py",
   "scriptHash": "51655846d285",
@@ -58,14 +58,14 @@
   },
   "data": {
     "counts": {
-      "total_scanned": 5163,
-      "prov_ok": 4578,
-      "prov_audit_exempt": 105,
-      "prov_exempt_no_reader": 457,
+      "total_scanned": 5171,
+      "prov_ok": 4600,
+      "prov_audit_exempt": 103,
+      "prov_exempt_no_reader": 443,
       "prov_exempt_acknowledged": 0,
-      "prov_missing": 23,
+      "prov_missing": 25,
       "prov_parse_error": 0,
-      "completeness_ratio": "0.995545225644005423203563819484795661437148944412163470850281"
+      "completeness_ratio": "0.995165345194353123187004447882421195126667955907948172500483"
     },
     "by_verdict": {
       "PROV_OK": [
@@ -2139,6 +2139,14 @@
         },
         {
           "witness": "chi-helium-4-h12-at-q0-50dps.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "chi-helium-4-h12-at-qinv-50dps-colour-weighted.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "chi-helium-4-h12-at-qinv-50dps.witness.json",
           "missing_fields": []
         },
         {
@@ -6934,6 +6942,10 @@
           "missing_fields": []
         },
         {
+          "witness": "alpha-arm-spread-vs-recoil.witness.json",
+          "missing_fields": []
+        },
+        {
           "witness": "alpha-assault-speed.witness.json",
           "missing_fields": []
         },
@@ -7003,6 +7015,22 @@
         },
         {
           "witness": "alpha_qalpha_inheritance_probe.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "proton-side.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "radius-sensitivity.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "rn-ra.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "th.witness.json",
           "missing_fields": []
         },
         {
@@ -7418,6 +7446,38 @@
           "missing_fields": []
         },
         {
+          "witness": "beta-light-shell-deformed.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "beta-light-shell-full-levels-a1.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "beta-light-shell-full-levels-h.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "beta-light-shell-full-levels-v.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "beta-light-shell-full-levels-w.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "beta-light-shell-full-levels.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "beta-light-shell-levels.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "beta-log-coordinates.witness.json",
+          "missing_fields": []
+        },
+        {
           "witness": "beta-pair-creation-word.witness.json",
           "missing_fields": []
         },
@@ -7431,6 +7491,14 @@
         },
         {
           "witness": "beta-scope-drip-line.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "beta-species-pairing.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "beta-species-shell-hw.witness.json",
           "missing_fields": []
         },
         {
@@ -7594,35 +7662,19 @@
           "missing_fields": []
         },
         {
+          "witness": "cell-consistency.witness.json",
+          "missing_fields": []
+        },
+        {
           "witness": "bond-length-d.witness.json",
           "missing_fields": []
         },
         {
+          "witness": "c-eff.witness.json",
+          "missing_fields": []
+        },
+        {
           "witness": "placement.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "bond-motion-cells.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "bond-motion-contact.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "bond-motion-medium.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "bond-motion-pairing.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "bond-motion-score.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "bond-motion-share.witness.json",
           "missing_fields": []
         },
         {
@@ -8218,7 +8270,15 @@
           "missing_fields": []
         },
         {
+          "witness": "c-of-A.witness.json",
+          "missing_fields": []
+        },
+        {
           "witness": "coulomb-alpha-one-radius.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "skin.witness.json",
           "missing_fields": []
         },
         {
@@ -8238,7 +8298,15 @@
           "missing_fields": []
         },
         {
+          "witness": "lgf-site-sum.witness.json",
+          "missing_fields": []
+        },
+        {
           "witness": "coulomb-isospin-channel-probe.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "isospin-mixing.witness.json",
           "missing_fields": []
         },
         {
@@ -8251,6 +8319,18 @@
         },
         {
           "witness": "site-sum-all-mirror.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "site-sum-centring.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "site-sum-exchange.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "two-dim-cross-term.witness.json",
           "missing_fields": []
         },
         {
@@ -10958,10 +11038,6 @@
           "missing_fields": []
         },
         {
-          "witness": "pair-word-two-nucleon-states.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "pairing-delta-overdetermination.witness.json",
           "missing_fields": []
         },
@@ -12430,6 +12506,14 @@
           "missing_fields": []
         },
         {
+          "witness": "neutrino-seesaw-exponent-sensitivity.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "scale-ladder-coverage.witness.json",
+          "missing_fields": []
+        },
+        {
           "witness": "so-source-hunt.witness.json",
           "missing_fields": []
         },
@@ -13043,6 +13127,10 @@
         },
         {
           "witness": "weak_one_b.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "heldout.witness.json",
           "missing_fields": []
         },
         {
@@ -18536,7 +18624,6 @@
         {
           "witness": "dense-permutahedron-sweep.witness.json",
           "missing_fields": [
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -18545,6 +18632,20 @@
           "missing_fields": [
             "engine",
             "scriptFile",
+            "commitSha"
+          ]
+        },
+        {
+          "witness": "lamb-derived-chain.witness.json",
+          "missing_fields": [
+            "engine",
+            "commitSha"
+          ]
+        },
+        {
+          "witness": "lamb-higher-order-terms.witness.json",
+          "missing_fields": [
+            "engine",
             "commitSha"
           ]
         },
@@ -18801,10 +18902,6 @@
           "missing_fields": []
         },
         {
-          "witness": "e0-calibration-audit.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "molecular-trefoil-scan.witness.json",
           "missing_fields": []
         },
@@ -18878,10 +18975,6 @@
         },
         {
           "witness": "trm5-zcubed-live-producer-audit.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "q0-consistency-audit.witness.json",
           "missing_fields": []
         },
         {
@@ -19042,18 +19135,6 @@
           ]
         },
         {
-          "witness": "chi-helium-4-h12-at-qinv-50dps-colour-weighted.witness.json",
-          "missing_fields": [
-            "scriptFile"
-          ]
-        },
-        {
-          "witness": "chi-helium-4-h12-at-qinv-50dps.witness.json",
-          "missing_fields": [
-            "scriptFile"
-          ]
-        },
-        {
           "witness": "chi-helium-4-h12.witness.json",
           "missing_fields": [
             "engine",
@@ -19065,7 +19146,6 @@
           "witness": "helium-four-body-cluster.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -19113,7 +19193,6 @@
           "witness": "m1-site-density-jensen-reduction.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -19399,7 +19478,6 @@
           "witness": "one-loop-multicusp-derivation.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -19487,38 +19565,6 @@
           ]
         },
         {
-          "witness": "proton-side.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "radius-sensitivity.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "rn-ra.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "th.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "aomega-m2-bps-cohomology.witness.json",
           "missing_fields": [
             "engine",
@@ -19597,7 +19643,6 @@
         {
           "witness": "beta-decay-conjecture-tests.witness.json",
           "missing_fields": [
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -19614,12 +19659,6 @@
           "missing_fields": [
             "engine",
             "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-log-coordinates.witness.json",
-          "missing_fields": [
             "commitSha"
           ]
         },
@@ -19663,23 +19702,7 @@
           ]
         },
         {
-          "witness": "cell-consistency.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "half_rule.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "c-eff.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -19936,23 +19959,7 @@
           ]
         },
         {
-          "witness": "c-of-A.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "capacity.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "skin.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -19988,14 +19995,6 @@
           ]
         },
         {
-          "witness": "lgf-site-sum.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "site-radii.witness.json",
           "missing_fields": [
             "engine",
@@ -20005,38 +20004,6 @@
         },
         {
           "witness": "followups.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "isospin-mixing.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "site-sum-centring.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "site-sum-exchange.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "two-dim-cross-term.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -20054,7 +20021,6 @@
           "witness": "deuteron-conway-skein-jet.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -20598,6 +20564,30 @@
           ]
         },
         {
+          "witness": "stage1_selfenergy_realstate.witness.json",
+          "missing_fields": [
+            "engine",
+            "scriptFile",
+            "commitSha"
+          ]
+        },
+        {
+          "witness": "stage2b_virtuality_dispersion.witness.json",
+          "missing_fields": [
+            "engine",
+            "scriptFile",
+            "commitSha"
+          ]
+        },
+        {
+          "witness": "stage3_realstate_cut.witness.json",
+          "missing_fields": [
+            "engine",
+            "scriptFile",
+            "commitSha"
+          ]
+        },
+        {
           "witness": "two-vertex-toy.witness.json",
           "missing_fields": [
             "engine",
@@ -20607,6 +20597,14 @@
         },
         {
           "witness": "uehling.witness.json",
+          "missing_fields": [
+            "engine",
+            "scriptFile",
+            "commitSha"
+          ]
+        },
+        {
+          "witness": "uehling-a50.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -20925,7 +20923,6 @@
           "witness": "markov-trace-two-row-tower-colwise.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -20933,7 +20930,6 @@
           "witness": "markov-trace-two-row-tower-rust.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -21684,7 +21680,6 @@
           "witness": "qmobius-contact-tower-borel-action.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -21848,20 +21843,6 @@
           ]
         },
         {
-          "witness": "neutrino-seesaw-exponent-sensitivity.witness.json",
-          "missing_fields": [
-            "engine",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "scale-ladder-coverage.witness.json",
-          "missing_fields": [
-            "engine",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "min-rule-simplex-cap.witness.json",
           "missing_fields": [
             "engine",
@@ -21964,14 +21945,6 @@
           ]
         },
         {
-          "witness": "heldout.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "weak_parameter.witness.json",
           "missing_fields": [
             "engine",
@@ -22019,6 +21992,14 @@
           ]
         },
         {
+          "witness": "qanalog-of-twelve.witness.json",
+          "missing_fields": [
+            "engine",
+            "scriptFile",
+            "commitSha"
+          ]
+        },
+        {
           "witness": "qbeta-bound-neutron-error-budget.witness.json",
           "missing_fields": [
             "engine",
@@ -22046,7 +22027,6 @@
           "witness": "qbeta-covariance-kernel-class-basis.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -22054,7 +22034,6 @@
           "witness": "qbeta-covariance-kernel-extend.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -22062,7 +22041,6 @@
           "witness": "qbeta-covariance-kernel-p3-special.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -22070,7 +22048,6 @@
           "witness": "qbeta-covariance-kernel-tempering.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -22078,7 +22055,6 @@
           "witness": "qbeta-covariance-kernel-twist.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -22125,7 +22101,6 @@
           "witness": "qbeta-layout-conflict.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -22149,7 +22124,6 @@
           "witness": "qbeta-self-conjugate-row-cap.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -22157,7 +22131,6 @@
           "witness": "qbeta-wedderburn-bridge.witness.json",
           "missing_fields": [
             "engine",
-            "scriptFile",
             "commitSha"
           ]
         },

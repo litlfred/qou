@@ -416,6 +416,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── CODATA 2018 (superseded; comparison vintage) ──────────────
   { id: "codata2018" },
+  { id: "codata2010" },
 
   // ── Kronheimer and Mrowka 2004 ────────────────────────────────
   { id: "kronheimer2004" },
@@ -4663,6 +4664,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "brochier-jordan-snyder2018" },
   { id: "etingof-geer2006" },
   { id: "gasser-rusetsky-scimemi2003" },
+  { id: "gonzalez-alonso-martin-camalich2014" },
+  { id: "kaiser2001" },
   { id: "geer-patureau-mirand-virelizier2011" },
   { id: "itoh2015-q-schur-weyl" },
   { id: "koelink1996lectures" },

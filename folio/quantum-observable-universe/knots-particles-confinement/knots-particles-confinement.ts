@@ -82,6 +82,8 @@ export default chapter({
         "coulomb-strong-ratio-q-rational-proof",
         "hopf-diquark",
         "quark-antiquark-production",
+        "nucleon-word-characters",
+        "nucleon-word-characters-proof",
         "four-term-pair-nucleon",
         "four-term-pair-nucleon-table2-data",
         "four-term-pair-nucleon-table3-data",

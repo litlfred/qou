@@ -4,7 +4,7 @@ The rotation group of the cube permutes the four diagonals of the cube, and in t
 $$
   a\,(x^4 + y^4 + z^4) + b\,(x^2y^2 + y^2z^2 + z^2x^2), \qquad a, b \in R .
 $$
-*These substitutions generate the subgroup $A_4$. The form is then invariant under all of $S_4$.*
+*These substitutions generate the subgroup $A_4$, and together with the quarter turn $(x,y,z) \mapsto (-y,x,z)$ they generate $S_4$. The form is then invariant under all of $S_4$.*
 2. *Let $f_t = x^4 + y^4 + z^4 + t\,(x^2y^2 + y^2z^2 + z^2x^2)$ with $t \in R$. If the three partial derivatives of $f_t$ vanish at $(x, y, z) \in R^3$, then*
 $$
   8\,(t+1)(t+2)(t-2)^2\,x^7 = 0,
