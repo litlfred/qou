@@ -91,7 +91,7 @@ lemma colVec_eq (m a b : ℕ) (h : a + b = m) : ∃ c : R, IsUnit c ∧
   rw [colVec, strMap_Y, if_pos h, hF b (by omega), smul_smul]
 
 omit hu' hu in
-lemma vb_apply (m : ℕ) (j l : Fin (m + 1)) : (vb m j : V R m) l = if j = l then 1 else 0 := by
+private lemma vb_apply (m : ℕ) (j l : Fin (m + 1)) : (vb m j : V R m) l = if j = l then 1 else 0 := by
   rw [vb, Pi.single_apply]; exact if_congr eq_comm rfl rfl
 
 omit hu' in

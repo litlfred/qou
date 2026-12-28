@@ -50,8 +50,7 @@ theorem isExactForm_of_simplyConnected [SimplyConnectedSpace M] {β : OneForm I 
     linarith
   refine HasMFDerivAt.congr_of_eventuallyEq ?_ h2
   have h3 := (hg x x (hmem x)).add (hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, ℝ)) (s x - g x x) x)
-  rw [add_zero] at h3
-  exact h3
+  exact h3.congr_mfderiv (add_zero _)
 
 end
 
