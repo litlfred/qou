@@ -31,9 +31,10 @@ theorem retract_incl (hp : p ∘ₗ i = .id) (he : ∀ y, Y.ρ (i (p y)) = Tenso
   rw [map_map_apply, LinearMap.id_comp]
   exact h.symm
 
-/-- The coaction on a retract. -/
-noncomputable def Coaction.retract (hp : p ∘ₗ i = .id)
-    (he : ∀ y, Y.ρ (i (p y)) = TensorProduct.map (i ∘ₗ p) .id (Y.ρ y)) : Coaction R H V where
+/-- The coaction on a submodule that it preserves. The submodule is given as a split injection `i`, and it is
+preserved when `(i p ⊗ 1)` fixes the coaction on its elements. -/
+noncomputable def Coaction.restrict (hp : p ∘ₗ i = .id)
+    (hr : ∀ v, TensorProduct.map i .id (TensorProduct.map p .id (Y.ρ (i v))) = Y.ρ (i v)) : Coaction R H V where
   ρ := TensorProduct.map p .id ∘ₗ Y.ρ ∘ₗ i
   coassoc v := by
     have h1 : TensorProduct.assoc R V H H (TensorProduct.map (TensorProduct.map p .id ∘ₗ Y.ρ ∘ₗ i) .id
@@ -52,7 +53,7 @@ noncomputable def Coaction.retract (hp : p ∘ₗ i = .id)
           (TensorProduct.assoc R W H H).toLinearMap ∘ₗ (TensorProduct.mk R (W ⊗[R] H) H).flip h)
         (TensorProduct.ext' fun _ _ => rfl) x
     refine h1.trans ?_
-    rw [retract_incl Y i p hp he, Y.coassoc, LinearMap.comp_apply, LinearMap.comp_apply, map_map_apply, map_map_apply]
+    rw [hr, Y.coassoc, LinearMap.comp_apply, LinearMap.comp_apply, map_map_apply, map_map_apply]
     rfl
   rid_counit v := by
     have h1 : TensorProduct.rid R V (TensorProduct.map .id counit (TensorProduct.map p .id (Y.ρ (i v)))) =
@@ -65,11 +66,45 @@ noncomputable def Coaction.retract (hp : p ∘ₗ i = .id)
     rw [Y.rid_counit]
     exact LinearMap.congr_fun hp v
 
+/-- The coaction on a retract. -/
+noncomputable def Coaction.retract (hp : p ∘ₗ i = .id)
+    (he : ∀ y, Y.ρ (i (p y)) = TensorProduct.map (i ∘ₗ p) .id (Y.ρ y)) : Coaction R H V :=
+  Y.restrict i p hp (retract_incl Y i p hp he)
+
 end Coaction
 
 namespace Comod
 
 variable {Q : DualQuasiBialgebra R H}
+
+section Restrict
+
+variable {V : Type u} [AddCommGroup V] [Module R V] {Y : Comod Q} (i : V →ₗ[R] Y.carrier) (p : Y.carrier →ₗ[R] V)
+  (hp : p ∘ₗ i = .id)
+  (hr : ∀ v, TensorProduct.map i .id (TensorProduct.map p .id (Y.coaction.ρ (i v))) = Y.coaction.ρ (i v))
+
+/-- A submodule that the coaction preserves, as a comodule. -/
+noncomputable def restrict : Comod Q := ⟨V, Y.coaction.restrict i p hp hr⟩
+
+/-- Its inclusion. -/
+noncomputable def restrictIncl : restrict i p hp hr ⟶ Y := homMk i (LinearMap.ext fun v => (hr v).symm)
+
+/-- A map with image in the submodule factors through it. -/
+noncomputable def restrictLift {X : Comod Q} (f : X ⟶ Y) (hf : ∀ x, i (p (f.lin x)) = f.lin x) :
+    X ⟶ restrict i p hp hr :=
+  homMk (p ∘ₗ f.lin) (LinearMap.ext fun x => by
+    change TensorProduct.map p .id (Y.coaction.ρ (i (p (f.lin x)))) = TensorProduct.map (p ∘ₗ f.lin) .id (X.coaction.ρ x)
+    have h : Y.coaction.ρ (f.lin x) = TensorProduct.map f.lin .id (X.coaction.ρ x) :=
+      LinearMap.congr_fun (hom_comm f) x
+    rw [hf, h, map_map_apply, LinearMap.id_comp])
+
+theorem restrictLift_incl {X : Comod Q} (f : X ⟶ Y) (hf : ∀ x, i (p (f.lin x)) = f.lin x) :
+    restrictLift i p hp hr f hf ≫ restrictIncl i p hp hr = f := Hom.ext (LinearMap.ext hf)
+
+theorem restrictIncl_injective : Function.Injective (restrictIncl i p hp hr).lin :=
+  Function.LeftInverse.injective (g := p) (LinearMap.congr_fun hp)
+
+end Restrict
 
 section Retract
 

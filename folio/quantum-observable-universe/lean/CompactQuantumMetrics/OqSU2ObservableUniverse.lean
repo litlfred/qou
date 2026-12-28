@@ -119,4 +119,12 @@ noncomputable def qouModel [Nontrivial R] [IsNoetherianRing R]
       exact coform_nondegenerate
     two_strand_chirality := fun h => braid_ne_inv s h2 (congrArg ModuleCat.Hom.hom h) }
 
+/-- **An observable universe over `ℚ`**, with `s = 2` and `q = 4`. -/
+noncomputable def qouModelRat : QOUModel.{1, 0, 1, 0, 0} ℚ :=
+  qouModel (s := Units.mk0 (2 : ℚ) two_ne_zero) fun n hn => by
+    have h : (1 : ℚ) < (4 : ℚ) ^ n := one_lt_pow₀ (by norm_num) hn.ne'
+    refine isUnit_iff_ne_zero.2 (sub_ne_zero.2 ?_)
+    rw [show ((Units.mk0 (2 : ℚ) two_ne_zero ^ 2 : ℚˣ) : ℚ) = 4 by norm_num [Units.val_pow_eq_pow_val]]
+    exact h.ne'
+
 end QOU.AlgebraicSubstrate.OqSU2.Transmutation
