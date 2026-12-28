@@ -28,9 +28,6 @@ noncomputable instance (ι : Type*) : AddCommGroup (Plain ι) := inferInstanceAs
 noncomputable instance (ι : Type*) : Module ℂ (Plain ι) := inferInstanceAs (Module ℂ (ι → ℂ))
 instance (ι : Type*) [Fintype ι] : FiniteDimensional ℂ (Plain ι) := inferInstanceAs (FiniteDimensional ℂ (ι → ℂ))
 
-theorem finrank_plain (ι : Type*) [Fintype ι] : Module.finrank ℂ (Plain ι) = Fintype.card ι :=
-  Module.finrank_fintype_fun_eq_card ℂ
-
 /-- **Every continuous representation of a compact group on `ℂ^ι` is unitary in a suitable basis.** -/
 theorem exists_unitary_basis {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     {ι : Type*} [Fintype ι] (ρ : G →* Module.End ℂ (ι → ℂ)) (hρ : ∀ v, Continuous fun g => ρ g v) :
@@ -94,7 +91,7 @@ theorem exists_unitary_basis {G : Type*} [Group G] [TopologicalSpace G] [IsTopol
   letI n2 : InnerProductSpace ℂ (Plain ι) := InnerProductSpace.ofCore core
   have hinner : ∀ v w : Plain ι, inner ℂ v w = ∫ g, F v w g ∂μ := fun _ _ => rfl
   let b : OrthonormalBasis ι ℂ (Plain ι) := (stdOrthonormalBasis ℂ (Plain ι)).reindex
-    (Fintype.equivOfCardEq (by rw [Fintype.card_fin, finrank_plain]))
+    (Fintype.equivOfCardEq ((Fintype.card_fin _).trans (Module.finrank_fintype_fun_eq_card ℂ)))
   let P : Plain ι ≃ₗ[ℂ] (ι → ℂ) := b.toBasis.equivFun
   have hP : ∀ v w : Plain ι, ∑ i, star (P v i) * P w i = ∫ g, F v w g ∂μ := fun v w => by
     rw [← hinner, ← b.sum_inner_mul_inner v w]
