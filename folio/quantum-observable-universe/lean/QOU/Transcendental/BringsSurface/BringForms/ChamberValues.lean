@@ -38,6 +38,7 @@ structure ChamberIntegrals (B : BringSetup X) where
   β : ℂ
   hP : ∀ j, IsPrimAlong (form B.F B.r (Pi.single j 1)) (fun t : Tri => B.s t) (P j)
   hQ : ∀ j, IsPrimAlong (form B.F B.r (Pi.single j 1)) (fun t : Tri => B.S.kappa (B.s t)) (Q j)
+  zero : ∀ j, P j (cor 0) = 0 ∧ Q j (cor 0) = 0
   side1 : ∀ t : Tri, t.1 1 = 0 → ∀ j, Q j t = P (s4 j) t
   side2 : ∀ t : Tri, t.1 2 = 0 → ∀ j, Q j t = P (s2 j) t
   side0 : ∀ t : Tri, t.1 0 = 0 → ∀ j, Q j t + P (s5 j) t = α * (cA j / 3) + β * (cB j / 15)
@@ -106,7 +107,7 @@ end ChamberIntegrals
 theorem BringSetup.nonempty_chamberIntegrals (B : BringSetup X) {Λ : AddSubgroup ℂ}
     (hΛ : IsDiscreteGroup Λ) {u : X.X → ℂ} (hu : IsTorusMap Λ (form B.F B.r coeffB) u) :
     Nonempty (ChamberIntegrals B) := by
-  obtain ⟨P, Q, α, β, h1, h2, h3, h4, h5⟩ := B.exists_side_integrals hΛ hu
-  exact ⟨⟨P, Q, α, β, h1, h2, h3, h4, h5⟩⟩
+  obtain ⟨P, Q, α, β, h1, h2, h0, h3, h4, h5⟩ := B.exists_side_integrals hΛ hu
+  exact ⟨⟨P, Q, α, β, h1, h2, h0, h3, h4, h5⟩⟩
 
 end RiemannSurfaceField

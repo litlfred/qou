@@ -40,6 +40,7 @@ theorem BringSetup.exists_side_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscret
     ∃ (P Q : Fin 5 → Tri → ℂ) (α β : ℂ),
       (∀ j, IsPrimAlong (form B.F B.r (Pi.single j 1)) (fun t : Tri => B.s t) (P j)) ∧
       (∀ j, IsPrimAlong (form B.F B.r (Pi.single j 1)) (fun t : Tri => B.S.kappa (B.s t)) (Q j)) ∧
+      (∀ j, P j (cor 0) = 0 ∧ Q j (cor 0) = 0) ∧
       (∀ t : Tri, t.1 1 = 0 → ∀ j, Q j t = P (s4 j) t) ∧
       (∀ t : Tri, t.1 2 = 0 → ∀ j, Q j t = P (s2 j) t) ∧
       ∀ t : Tri, t.1 0 = 0 → ∀ j, Q j t + P (s5 j) t = α * (cA j / 3) + β * (cB j / 15) := by
@@ -123,7 +124,7 @@ theorem BringSetup.exists_side_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscret
   rw [show s2 4 = 2 by decide, show s5 4 = 3 by decide, show s4 4 = 3 by decide] at k4
   refine ⟨P, Q, P 1 (cor 1) + 2 * (P 0 (cor 1) + P 4 (cor 1)),
     5 * (P 0 (cor 1) + P 4 (cor 1)) - 5 * P 1 (cor 1),
-    hP, hQ, h1, h2, fun t ht j => ?_⟩
+    hP, hQ, fun j => ⟨hP0 j, hQ0 j⟩, h1, h2, fun t ht j => ?_⟩
   rw [h3 t ht j]
   fin_cases j
   · show P (s2 0) (cor 1) + P (s5 0) (cor 1) = _ * (((-3 : ℤ) : ℂ) / 3) + _ * (((6 : ℤ) : ℂ) / 15)
