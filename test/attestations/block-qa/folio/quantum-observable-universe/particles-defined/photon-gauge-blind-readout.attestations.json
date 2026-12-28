@@ -58,6 +58,22 @@
         },
         "reviewed_tree": "7c97af50f1bb88dadf647a666b5aaf240e01bccb",
         "evidence": "lean.ref names one theorem that states every item; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "34f20ea22493",
+          "ts": "31329f653a8f",
+          "lean": "5172f4793a30",
+          "lean_statement": "8dbbc5d13d45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "f2418d9ea673758d77dc80c28240476a2b57c4fd",
+        "evidence": "photon_gauge_blind states both items; compiled, axioms propext, Classical.choice, Quot.sound"
       }
     ]
   }
