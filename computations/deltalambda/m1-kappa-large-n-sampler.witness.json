@@ -166,5 +166,10 @@
  ],
  "passed": 7,
  "total": 7,
- "ms": 171994
+ "ms": 157725,
+ "engine": "python",
+ "computedAt": "2026-12-27T17:33:23.709682+00:00",
+ "scriptFile": "wlambda_covariance_epic_M1_kappa_large_n_sampler.py",
+ "scriptHash": "106a13433067",
+ "commitSha": "5e701c01d8c049bcf71fb89c1921577e048ae1d1"
 }
