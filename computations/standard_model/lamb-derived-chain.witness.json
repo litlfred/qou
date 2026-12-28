@@ -1,0 +1,45 @@
+{
+  "q0Anchor": "independent",
+  "description": "H 2S1/2-2P1/2 Lamb shift: derived chain, leading order plus the alpha(Z alpha)^5 vacuum-polarisation (5 pi/48) and real-state self-energy ((139/32 - 2 ln 2) pi) terms",
+  "producer": "computations/standard_model/lamb_derived_chain_probe.py",
+  "scriptFile": "lamb_derived_chain_probe.py",
+  "scriptHash": "9ca69ad53c23",
+  "computedAt": "2026-12-28T01:44:32+00:00",
+  "inputs": {
+    "source_witness": "computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json",
+    "E_H_1L_Bethe_MHz": "1050.55914543429190876927826824",
+    "E_H_BBF_a6_MHz": "7.12883553160282523801819690054"
+  },
+  "alpha_Za5_unit_MHz": "2.32845035087686440068323188356",
+  "terms_MHz": {
+    "leading_alpha_Za4": "1050.5591454342919088",
+    "vacuum_polarisation_5pi_over_48": "0.24254691154967337507",
+    "self_energy_real_state": "6.8862886200531518629"
+  },
+  "lamb_before_MHz": "1050.55914543",
+  "lamb_with_vp_MHz": "1050.80169235",
+  "lamb_derived_MHz": "1057.68798097",
+  "lamb_derived_MHz_30_digits": "1057.68798096589473400729646514",
+  "experiment_MHz": "1057.845(9)",
+  "residual_MHz": "-0.15701903",
+  "residual_rel_pct": "-0.0148433",
+  "residual_sigma_exp": "-17.4466",
+  "error_bounds": {
+    "scope": "arithmetic and the last recorded digit of each input; not the uncertainty of the theory",
+    "lamb_derived_MHz": "3.26e-58",
+    "residual_MHz": "3.45e-58",
+    "residual_sigma_exp": "3.83e-56"
+  },
+  "status": "Conditional",
+  "conditional_on": [
+    "QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
+    "Uehling premises U-a..U-d (QOU.StandardModel.LambUehlingCusp)"
+  ],
+  "open_remainder": "recoil (Salpeter) +0.36, (Z alpha)^6 self-energy -0.40, proton size +0.14, two-loop +0.06 MHz (CODATA 2022 budget, about +0.16 MHz in all); not added",
+  "checks": {
+    "split_adds_up": true,
+    "se_size_about_6p89": true,
+    "vp_size_about_0p2425": true
+  },
+  "allPassed": true
+}

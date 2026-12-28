@@ -30,6 +30,16 @@ The right side does not contain $s$: another lift adds $\chi(a) + \chi(b) + \chi
 
 *Item 3.* Let $g$ send the three basis points to $(0,1,0)$, $(0,0,1)$, $(1,1,1)$. Then $g^4 = 1$, and $a = (1,0,0)$ satisfies the hypothesis of item 2. Suppose that a choice of lifts respects products. The lift of the identity is its own square, so it is the identity. Hence the fourth power of the lift of $g$ is the identity. But by item 2 it sends $e_a$ to $-e_a$, and $2 \neq 0$.
 
+*Item 3, the group of symmetries.* An additive bijection of $V$ is an element of $\mathrm{GL}(3, \mathbb{F}_2)$. The group $\mathrm{PSL}(2,7)$ is the quotient of $\mathrm{SL}(2, \mathbb{F}_7)$ by $\pm 1$. We map $\mathrm{SL}(2, \mathbb{F}_7)$ to the symmetries. Let $X$ and $Y$ be the symmetries of order seven
+$$
+  X(x,y,z) = (z,\ y+z,\ x+y), \qquad Y(x,y,z) = (y,\ z,\ x+y) .
+$$
+Send $\bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$ to $X$ and $\bigl(\begin{smallmatrix} 1 & 0 \\ 1 & 1 \end{smallmatrix}\bigr)$ to $Y$. This fixes the map $\theta$ on every matrix with $c \neq 0$, because
+$$
+  \begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} 1 & (a-1)/c \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}\begin{pmatrix} 1 & (d-1)/c \\ 0 & 1 \end{pmatrix} ,
+$$
+and a matrix with $c = 0$ becomes one with $c \neq 0$ after multiplication by $w = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$. That $\theta(MN) = \theta(M)\theta(N)$ is a finite check when $M$ is one of the two generators $\bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$ and $w$, for the $336$ matrices $N$. The matrices $M$ for which it holds for all $N$ are closed under products, so it holds for all $M$. A finite check shows that $\theta(M) = 1$ only for $M = \pm 1$. So $\theta$ takes $336/2 = 168$ values, which is the number of symmetries, and $\mathrm{PSL}(2,7) \cong \mathrm{GL}(3, \mathbb{F}_2)$.
+
 *Item 4.* For any two independent triples there is exactly one symmetry that sends the first to the second. The symmetries that fix $p$ correspond to the pairs $(b, c)$ with $p, b, c$ independent, and there are $6 \cdot 4 = 24$. Given two points different from $p$, complete each of them with $p$ to an independent triple; this gives a symmetry that fixes $p$ and sends the first point to the second. A line through $p$ consists of $p$ and two further points, which gives the three pairs.
 
 A line that does not contain $p$ is the set of nonzero zeros of an additive function $\lambda : V \to \mathbb{Z}/2$ with $\lambda(p) = 1$, and there are four such functions. Suppose that $g$ fixes $p$ and each of these lines. Then $\lambda \circ g = \lambda$ for all four $\lambda$. Every additive function that vanishes at $p$ is a sum of two of them, so $\lambda \circ g = \lambda$ for every additive $\lambda$, and $g = 1$. The stabiliser thus acts faithfully on four lines, and it has $24 = 4!$ elements. $\square$

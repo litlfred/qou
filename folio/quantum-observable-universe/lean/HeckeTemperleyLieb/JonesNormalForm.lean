@@ -1,3 +1,4 @@
+import MathlibExt.ConsecutiveWord
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.Data.Finset.NAry
 import Mathlib.Data.Nat.Factorial.Basic
@@ -81,67 +82,39 @@ def dprod (s : ℕ → A) (j : ℕ) : ℕ → A
 
 theorem dprod_succ (s : ℕ → A) (j m : ℕ) : dprod s j (m + 1) = s (j + m) * dprod s j m := rfl
 
+/-- The run is the descending word of `MathlibExt.ConsecutiveWord`. -/
+theorem dprod_eq_desc (s : ℕ → A) (j : ℕ) : ∀ m, dprod s j m = ConsecutiveWord.desc s j m
+  | 0 => rfl
+  | m + 1 => by rw [dprod, dprod_eq_desc s j m, ConsecutiveWord.desc]
+
 /-- Peeling the run from the foot: `dprod s j (m+1) = dprod s (j+1) m * s j`. -/
 theorem dprod_succ' (s : ℕ → A) (j m : ℕ) : dprod s j (m + 1) = dprod s (j + 1) m * s j := by
-  induction m with
-  | zero => simp [dprod]
-  | succ m ih =>
-    rw [dprod_succ, ih, dprod_succ, show j + (m + 1) = j + 1 + m by omega, mul_assoc]
+  simp only [dprod_eq_desc, ConsecutiveWord.desc_succ']
 
 section Relations
 
 variable {N : ℕ} {a b : R} {s : ℕ → A}
 
 /-- A generator strictly below the run commutes past it. -/
-theorem comm_dprod_low (hs : HeckeFamily N a b s) {i j : ℕ} (hij : i + 2 ≤ j) :
-    ∀ m, j + m ≤ N → s i * dprod s j m = dprod s j m * s i := by
-  intro m
-  induction m with
-  | zero => intro _; simp
-  | succ m ih =>
-    intro hm
-    rw [dprod_succ, ← mul_assoc, hs.comm i (j + m) (by omega) (by omega), mul_assoc,
-      ih (by omega), mul_assoc]
+theorem comm_dprod_low (hs : HeckeFamily N a b s) {i j : ℕ} (hij : i + 2 ≤ j) (m : ℕ)
+    (hm : j + m ≤ N) : s i * dprod s j m = dprod s j m * s i := by
+  rw [dprod_eq_desc]
+  exact ConsecutiveWord.commute_desc fun l _ _ => hs.comm i l (by omega) (by omega)
 
 /-- A generator strictly above the run (by at least two) commutes past it. -/
-theorem comm_dprod_high (hs : HeckeFamily N a b s) {i j : ℕ} (hi : i < N) :
-    ∀ m, j + m + 1 ≤ i → s i * dprod s j m = dprod s j m * s i := by
-  intro m
-  induction m with
-  | zero => intro _; simp
-  | succ m ih =>
-    intro hm
-    rw [dprod_succ, ← mul_assoc, ← hs.comm (j + m) i (by omega) hi, mul_assoc,
-      ih (by omega), mul_assoc]
+theorem comm_dprod_high (hs : HeckeFamily N a b s) {i j : ℕ} (hi : i < N) (m : ℕ)
+    (hm : j + m + 1 ≤ i) : s i * dprod s j m = dprod s j m * s i := by
+  rw [dprod_eq_desc]
+  exact ConsecutiveWord.commute_desc fun l _ _ => (hs.comm l i (by omega) hi).symm
 
 /-- A generator above the foot passes through the run with its index lowered by one:
 `dprod s j m * s_{i+1} = s_i * dprod s j m` for `j ≤ i`, `i + 2 ≤ j + m`. -/
-theorem dprod_push (hs : HeckeFamily N a b s) {i j : ℕ} (hji : j ≤ i) :
-    ∀ m, j + m ≤ N → i + 2 ≤ j + m → dprod s j m * s (i + 1) = s i * dprod s j m := by
-  intro m
-  induction m with
-  | zero => intro _ h; exact absurd h (by omega)
-  | succ m ih =>
-    intro hN him
-    by_cases hlt : i + 2 ≤ j + m
-    · rw [dprod_succ, mul_assoc, ih (by omega) hlt, ← mul_assoc,
-        ← hs.comm i (j + m) (by omega) (by omega), mul_assoc]
-    · obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
-      have hi : i = j + m' := by omega
-      subst hi
-      have hhigh := comm_dprod_high hs (i := j + m' + 1) (j := j) (by omega) m' le_rfl
-      have hbr := hs.braid (j + m') (by omega)
-      show s (j + (m' + 1)) * (s (j + m') * dprod s j m') * s (j + m' + 1)
-        = s (j + m') * (s (j + (m' + 1)) * (s (j + m') * dprod s j m'))
-      rw [show j + (m' + 1) = j + m' + 1 by omega]
-      calc s (j + m' + 1) * (s (j + m') * dprod s j m') * s (j + m' + 1)
-          = s (j + m' + 1) * s (j + m') * (dprod s j m' * s (j + m' + 1)) := by
-            simp only [mul_assoc]
-        _ = s (j + m' + 1) * s (j + m') * s (j + m' + 1) * dprod s j m' := by
-            rw [← hhigh]; simp only [mul_assoc]
-        _ = s (j + m') * s (j + m' + 1) * s (j + m') * dprod s j m' := by rw [hbr]
-        _ = s (j + m') * (s (j + m' + 1) * (s (j + m') * dprod s j m')) := by
-            simp only [mul_assoc]
+theorem dprod_push (hs : HeckeFamily N a b s) {i j : ℕ} (hji : j ≤ i) (m : ℕ) (hm : j + m ≤ N)
+    (him : i + 2 ≤ j + m) : dprod s j m * s (i + 1) = s i * dprod s j m := by
+  rw [dprod_eq_desc]
+  exact ConsecutiveWord.desc_mul_gen hji him (hs.braid i (by omega))
+    (fun l _ _ => (hs.comm l (i + 1) (by omega) (by omega)).symm)
+    fun l hl _ => hs.comm i l hl (by omega)
 
 end Relations
 

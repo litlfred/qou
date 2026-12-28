@@ -30,7 +30,7 @@
     "jones-wenzl",
     "s-matrix"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.isModularFamily_of_isPrimitiveRoot",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.observable_mtc_modular",
   "text": "observable-mtc-modular.md",
   "provenance": "authored"
 }

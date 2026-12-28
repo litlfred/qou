@@ -3,7 +3,7 @@
   "computation": "beta-log-coordinates",
   "scriptFile": "beta_log_coordinates_probe.py",
   "scriptHash": "73c6d3183f6e",
-  "computedAt": "2026-12-07T01:09:29.890863+00:00",
+  "computedAt": "2026-12-27T18:46:49.126086+00:00",
   "q0Anchor": "proton",
   "description": "Beta-minus Q as binding-ratio quotient in log coordinates: coordinate invariance, common-mode vs differential model error, calibration floor. Measured values are scoring inputs only.",
   "assertions": [
@@ -30,16 +30,16 @@
     "T1_max_rel_diff_cond_rho_vs_ln": "0",
     "T1_max_rel_diff_cond_rho_vs_o": "0",
     "T2": {
-      "med_abs_ep": "0.0539868",
-      "med_abs_ed": "0.0599338",
-      "med_abs_ep_minus_ed": "0.00563361",
-      "corr_ep_ed": "0.732919",
-      "med_total_relQ_err": "1.2141",
-      "med_common_part": "0.0401558",
-      "med_diff_part": "1.18333",
-      "share_sq_common": "5.04504e-5",
-      "share_sq_diff": "1.00365",
-      "cross_term_over_tot2": "-0.00370051"
+      "med_abs_ep": "0.142215",
+      "med_abs_ed": "0.150866",
+      "med_abs_ep_minus_ed": "0.0087587",
+      "corr_ep_ed": "0.896617",
+      "med_total_relQ_err": "1.88758",
+      "med_common_part": "0.105988",
+      "med_diff_part": "1.79112",
+      "share_sq_common": "0.000141142",
+      "share_sq_diff": "1.02074",
+      "cross_term_over_tot2": "-0.0208849"
     },
     "T3": {
       "med_B_over_Q": "221.217",
@@ -50,5 +50,6 @@
       "med_F1_AME": "0.00206103",
       "med_F2_best_over_F1": "2.92752e-9"
     }
-  }
+  },
+  "commitSha": "46a6820abea9d2ba3c7db4f64b32d64169e0725b"
 }

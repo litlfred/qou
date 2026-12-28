@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fano-symmetries-lift-to-octonions"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.FanoSignedLifts.exists_isSign",
+  "leanRef": "qou:QOU.EightfoldWay.FanoOctonionLift.fano_symmetries_lift",
   "text": "fano-symmetries-lift-to-octonions-proof.md",
   "provenance": "authored"
 }

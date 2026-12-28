@@ -186,6 +186,8 @@ export default chapter({
         "strand-order-coupling-ratio-proof",
         "label-trading-one-factor",
         "label-trading-one-factor-proof",
+        "exchange-from-trace-action",
+        "exchange-from-trace-action-proof",
         "weak-mixing-angle-what-is-missing",
         "sm-params-strong-coupling",
         "fixed-ratio-is-not-running-coupling",

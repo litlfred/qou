@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T11:49:56.560843+00:00",
-  "commitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "computedAt": "2026-12-27T12:45:19.044141+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "stage_t2_otsuka_and_wigner_identities_exact",
@@ -46,7 +46,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 97,
+  "durationMs": 8,
   "computation": "otsuka-monopole-tensor-pf",
   "scriptFile": "otsuka_monopole_tensor_pf_probe.py",
   "scriptHash": "32f57d87854b",
@@ -58,7 +58,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
