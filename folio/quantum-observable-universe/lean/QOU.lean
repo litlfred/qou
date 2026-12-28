@@ -3676,6 +3676,7 @@ import QOU.Core.DiprotonSecondOrder
 import QOU.Core.DiracHorizontalVerticalWeights
 import QOU.Core.DiracOperatorBridges
 import QOU.Core.DividedPowerGrowth
+import QOU.Core.DividedPowerPotential
 import QOU.Core.E0PlanckReading
 import QOU.Core.E0ReductionWordCount
 import QOU.Core.E0TowerWordWeights
@@ -5449,6 +5450,7 @@ import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
 import QOU.Nuclear.StackingFourStates
 import QOU.Nuclear.StraightContactsFCC
+import QOU.Nuclear.BorromeanPointReflection
 import QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
 import QOU.Nuclear.AomegaM2BPSCohomology
 import QOU.Nuclear.ArrangementComplementSymmetry
@@ -6101,8 +6103,11 @@ import QOU.Observations.ShellCapacitySelfSquare
 import QOU.Observations.ShellClosureNfTermCount
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem
+import QOU.Observations.StandardPartOfUniverse
 import QOU.Observations.StaticLatticeReduction
 import QOU.Observations.SubstrateParameterLocality
+import QOU.Observations.SurrealCriteria
+import QOU.Observations.SurrealPowerSeries
 import QOU.Observations.SurrealRelaxations
 import QOU.Observations.TableauBirthdayGrading
 import QOU.Observations.TauConnectorMonodromy
@@ -6214,7 +6219,11 @@ import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.GreitherPareigisDegreeThree
 import QOU.QuantumGroup.HaarConsecutiveDegrees
 import QOU.QuantumGroup.PairSumWordIndependent
+import QOU.LeastAction.AlternatingWordDegree
+import QOU.LeastAction.DiracActionMinimum
+import QOU.LeastAction.PricedOrder
 import QOU.QuantumGroup.OverUnder
+import QOU.QuantumGroup.SuperTime
 import QOU.QuantumGroup.PairInteraction
 import QOU.QuantumGroup.PodlesFields
 import QOU.QuantumGroup.PodlesForms
@@ -9669,6 +9678,7 @@ import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
 import QOU.BraidsAndKnots.NeumannFrames.Tilt
 import QOU.BraidsAndKnots.NeumannFrames.Transl
 import QOU.BraidsAndKnots.ThreeStrandRings
+import QOU.BraidsAndKnots.algebraic_quantum_volume_specialization
 import QOU.Core.AngledGluingAlternating
 import QOU.Core.AngledGluingDual
 import QOU.Core.FigureEightCusp
@@ -15586,6 +15596,7 @@ import QOU.Transcendental.Observations.SpectralMeasure.NormCfcSq
 import QOU.Transcendental.Observations.SpectralMeasure.TendstoAtom
 import QOU.Transcendental.Observations.StarPlaquetteCoulomb
 import QOU.Transcendental.Observations.StaticStarGreen
+import QOU.Transcendental.Observations.SurrealCountableCuts
 import QOU.Transcendental.Observations.UehlingContactIntegral
 import QOU.Transcendental.Observations.collatz_three_forms
 import QOU.Transcendental.Observations.collatz_three_forms.ClassicalLimitIsCritical

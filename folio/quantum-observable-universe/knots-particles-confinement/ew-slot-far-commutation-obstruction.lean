@@ -18,7 +18,7 @@ by commuting operators. Consequently the non-abelian `SU(2)_L` structure
 **cannot** be carried purely among the far-commuting slots: it must come from the
 **inter-slot linking** — the adjacent generators `σ₂, σ₄` (which do *not*
 far-commute with the slots) and the categorical linking operation
-`Lk_R^{(k)}` of `conj:categorical-linking-operation`, which braids *between*
+`Lk_R^{(k)}` of `prop:categorical-linking-operation`, which braids *between*
 slots.
 
 This is a proved *structural exclusion* (AGENTS.md §"Before declaring refuted",
@@ -38,7 +38,7 @@ LaTeX label: `prop:ew-slot-far-commutation-obstruction`.
 - [leitner2026] particle-interactions/ew-slot-far-commutation-obstruction
 - `thm:hoefsmit-ew-cell-content` (the disjoint-pair `n = 6` construction; the
   far-commutation `σ_i σ_j = σ_j σ_i`, `|i − j| ≥ 2`)
-- `conj:categorical-linking-operation` (`Lk_R^{(k)}` — the inter-slot braiding
+- `prop:categorical-linking-operation` (`Lk_R^{(k)}` — the inter-slot braiding
   where the non-abelianness must instead live)
 - `thm:ew-triplet-charge-spin-from-involution` (`EWGroupAssignment`, the
   relocated postulate this result narrows)
