@@ -28,7 +28,6 @@ export default conjecture({
     "neutron-star",
   ],
   uses: [
-    "rem:borromean-hopf-energy-crossover",
     "rem:deconfinement-golden-threshold",
     "def:borromean-quark",
   ],

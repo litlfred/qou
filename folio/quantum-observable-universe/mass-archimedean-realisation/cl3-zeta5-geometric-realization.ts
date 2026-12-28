@@ -7,8 +7,8 @@ export default remark({
     "Geometric realisation of $\\mathrm{Cl}_3(2\\pi/5)$ as a Bring-natural depth-3 invariant",
   lean: { ref: "qou:QOU.BraidKnot.Cl3Zeta5GeometricRealization", validation: "stub" },
   uses: [
-    "conj:joint-galois-braid-action",
     "rem:transcendental-accounting",
+    "thm:complex-volume-rogers",
   ],
   cites: ["bloch2000", "kontsevich1995", "zagier1986", "zhao2010-standard-relations", "neumann2004"],
   tags: [

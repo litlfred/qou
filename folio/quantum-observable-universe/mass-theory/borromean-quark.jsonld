@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/rem-skein-generation-hadron-reading",
     "papers/quantum-observable-universe/blocks/def-neutrino-knot",
     "papers/quantum-observable-universe/blocks/prop-bn-mtc-action",
-    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin"
   ],
   "cites": [
     "references/dgkmsv2013"

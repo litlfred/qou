@@ -15,8 +15,10 @@ A module $M_c$ is local when its twist is a scalar. For even $c < m$ the two sum
 *Step 5: moving $J$ from one factor of a pairing to the other.* Let $\varphi : W \otimes W \to \mathbf 1$ be the evaluation. The braiding of $W$ with itself acts on each summand $V_{2j}$ of $W \otimes W$ by a scalar $\rho_{2j}$, and
 $$(\iota q)^{m(m+2)}\,\rho_{2j} = (-1)^{m-j}\,(\iota q)^{2j(j+1)} .$$
 Write $c$ for the braiding. Consider the map $J \otimes W \otimes W \to \mathbf 1$ that takes $J$ past the first factor, lets it act on the second factor by $g$, and then applies $\varphi$. Replace $\varphi$ by $\rho_0^{-1}\,\varphi \circ c_{W,W}$ and use that the braiding is natural. The element of $J$ then goes once completely around the first $W$, and afterwards the two factors $W$ are exchanged. The full turn is trivial, because $J$ has twist $1$ and both $W$ and $J \otimes W \cong W$ have the twist $\theta_m$. The exchange happens inside a map $J \otimes (W \otimes W) \to \mathbf 1$. Such a map sees only the summand $V_k$ of $W \otimes W$, since there are no nonzero pairings of $V_k$ with another $V_i$. So the exchange gives the factor $\rho_k$. Altogether
-$$\varphi \circ (\mathrm{id}_W \otimes g) \circ (c_{J,W} \otimes \mathrm{id}_W) = s \cdot \varphi \circ (g \otimes \mathrm{id}_W),
-\qquad s = \rho_k / \rho_0 = (\iota q)^{2m(m+1)} .$$
+$$
+\varphi \circ (\mathrm{id}_W \otimes g) \circ (c_{J,W} \otimes \mathrm{id}_W) = s \cdot \varphi \circ (g \otimes \mathrm{id}_W),
+\qquad s = \rho_k / \rho_0 = (\iota q)^{2m(m+1)} .
+$$
 Since $(\iota q)^2 = -q^2$ and $(-q^2)^{k+2} = -1$ with $k + 2 = 2(m+1)$, this sign is $s = (-1)^{m/2}$.
 
 *Step 6: invariant pairings.* Every pairing $W \otimes W \to \mathbf 1$ is a multiple $y\varphi$. Let $J$ act on the first module by $\alpha g$ and on the second by $\beta g$. The unit of $A$ puts no condition on a pairing, so only $J$ matters, and by step 5 the pairing $y \varphi$ is invariant exactly when

@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.QIntPolyBasic
 import QOU.MassTheory.CyclotomicCumulant
 import QOU.MassTheory.QHookDvd
 
@@ -23,6 +24,8 @@ Pure algebra over `ℚ[X]`; no measured values, no `exp`.
 -/
 
 namespace QOU.Mass.CyclotomicJets
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly)
 open Polynomial Finset QOU.Mass.CyclotomicCumulant QOU.Mass.StaircaseMinimisers
 
 noncomputable def m3 (P : ℚ[X]) : ℚ := (θ (θ (θ P))).eval 1
@@ -108,29 +111,26 @@ lemma sum_range_cast_four (k : ℕ) : ∑ i ∈ range k, (i : ℚ) ^ 4
   | zero => simp
   | succ k ih => rw [sum_range_succ, ih]; push_cast; ring
 
-/-- The rational `q`-integer `[k] = 1 + X + ⋯ + X^{k-1}`. -/
-noncomputable def qintQ (k : ℕ) : ℚ[X] := ∑ i ∈ range k, X ^ i
-
 /-- The cumulant jet of `[k]`, `k ≥ 1`. -/
 theorem jet_qint (k : ℕ) (hk : 0 < k) :
-    m0 (qintQ k) = k ∧
-      J (qintQ k) = (((k : ℚ) - 1) / 2, ((k : ℚ) ^ 2 - 1) / 12, 0,
+    m0 (qIntPoly (X : ℚ[X]) k) = k ∧
+      J (qIntPoly (X : ℚ[X]) k) = (((k : ℚ) - 1) / 2, ((k : ℚ) ^ 2 - 1) / 12, 0,
         -(((k : ℚ) ^ 2 - 1) * ((k : ℚ) ^ 2 + 1)) / 120) := by
   have hθ : ∀ i : ℕ, θ ((X : ℚ[X]) ^ i) = C (i : ℚ) * X ^ i := θ_X_pow
-  have e0 : m0 (qintQ k) = k := by simp [m0, qintQ]
-  have e1 : m1 (qintQ k) = ∑ i ∈ range k, (i : ℚ) := by
-    simp only [m1, qintQ, θ_sum, hθ, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X, one_pow,
+  have e0 : m0 (qIntPoly (X : ℚ[X]) k) = k := by simp [m0, qIntPoly]
+  have e1 : m1 (qIntPoly (X : ℚ[X]) k) = ∑ i ∈ range k, (i : ℚ) := by
+    simp only [m1, qIntPoly, θ_sum, hθ, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X, one_pow,
       mul_one]
-  have e2 : m2 (qintQ k) = ∑ i ∈ range k, (i : ℚ) ^ 2 := by
-    simp only [m2, qintQ, θ_sum, θ_C_mul, hθ, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X,
+  have e2 : m2 (qIntPoly (X : ℚ[X]) k) = ∑ i ∈ range k, (i : ℚ) ^ 2 := by
+    simp only [m2, qIntPoly, θ_sum, θ_C_mul, hθ, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X,
       one_pow, mul_one]
     exact sum_congr rfl (fun i _ => by ring)
-  have e3 : m3 (qintQ k) = ∑ i ∈ range k, (i : ℚ) ^ 3 := by
-    simp only [m3, qintQ, θ_sum, θ_C_mul, hθ, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X,
+  have e3 : m3 (qIntPoly (X : ℚ[X]) k) = ∑ i ∈ range k, (i : ℚ) ^ 3 := by
+    simp only [m3, qIntPoly, θ_sum, θ_C_mul, hθ, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X,
       one_pow, mul_one]
     exact sum_congr rfl (fun i _ => by ring)
-  have e4 : m4 (qintQ k) = ∑ i ∈ range k, (i : ℚ) ^ 4 := by
-    simp only [m4, qintQ, θ_sum, θ_C_mul, hθ, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X,
+  have e4 : m4 (qIntPoly (X : ℚ[X]) k) = ∑ i ∈ range k, (i : ℚ) ^ 4 := by
+    simp only [m4, qIntPoly, θ_sum, θ_C_mul, hθ, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X,
       one_pow, mul_one]
     exact sum_congr rfl (fun i _ => by ring)
   have hk' : (k : ℚ) ≠ 0 := by exact_mod_cast hk.ne'
@@ -144,20 +144,20 @@ theorem jet_qint (k : ℕ) (hk : 0 < k) :
   · linear_combination ((k : ℚ) ^ 2 * (k : ℚ)⁻¹ * ((k : ℚ) - 1) ^ 2 * ((k : ℚ) * (k : ℚ)⁻¹ - (k : ℚ)⁻¹ - 1) / 4) * ek
   · linear_combination (-((k : ℚ) - 1) * (45 * (k : ℚ) ^ 6 * (k : ℚ)⁻¹ ^ 3 - 135 * (k : ℚ) ^ 5 * (k : ℚ)⁻¹ ^ 3 - 75 * (k : ℚ) ^ 5 * (k : ℚ)⁻¹ ^ 2 + 135 * (k : ℚ) ^ 4 * (k : ℚ)⁻¹ ^ 3 + 165 * (k : ℚ) ^ 4 * (k : ℚ)⁻¹ ^ 2 + 25 * (k : ℚ) ^ 4 * (k : ℚ)⁻¹ - 45 * (k : ℚ) ^ 3 * (k : ℚ)⁻¹ ^ 3 - 105 * (k : ℚ) ^ 3 * (k : ℚ)⁻¹ ^ 2 - 35 * (k : ℚ) ^ 3 * (k : ℚ)⁻¹ + (k : ℚ) ^ 3 + 15 * (k : ℚ) ^ 2 * (k : ℚ)⁻¹ ^ 2 + 5 * (k : ℚ) ^ 2 * (k : ℚ)⁻¹ + (k : ℚ) ^ 2 + 5 * (k : ℚ) * (k : ℚ)⁻¹ + (k : ℚ) + 1) / 120) * ek
 
-lemma map_qint (k : ℕ) : (qint k).map (Int.castRingHom ℚ) = qintQ k := by
-  simp [qint, qintQ, Polynomial.map_sum]
+lemma map_qint (k : ℕ) : (qint k).map (Int.castRingHom ℚ) = qIntPoly (X : ℚ[X]) k := by
+  simp [qint, qIntPoly, Polynomial.map_sum]
 
 /-- **Cumulants of the `q`-hook quotient.** For a Young diagram `s` with `n` cells,
 `J(dim_q s) = ∑_{k=1}^{n} J[k] − ∑_{c ∈ s} J[h(c)]`, and `dim_q s (1) ≠ 0`. -/
 theorem jet_qHookQuot {s : Finset (ℕ × ℕ)} (hs : IsLowerSet (s : Set (ℕ × ℕ))) :
     m0 ((qHookQuot s).map (Int.castRingHom ℚ)) ≠ 0 ∧
       J ((qHookQuot s).map (Int.castRingHom ℚ))
-        = ∑ k ∈ range s.card, J (qintQ (k + 1)) - ∑ c ∈ s, J (qintQ (hook s c)) := by
+        = ∑ k ∈ range s.card, J (qIntPoly (X : ℚ[X]) (k + 1)) - ∑ c ∈ s, J (qIntPoly (X : ℚ[X]) (hook s c)) := by
   have hq := congrArg (Polynomial.map (Int.castRingHom ℚ)) (qfact_eq_qHookQuot_mul hs)
   simp only [qfact, hookProd, Polynomial.map_mul, Polynomial.map_prod, map_qint] at hq
-  have hF := jet_prod (range s.card) (fun k => qintQ (k + 1))
+  have hF := jet_prod (range s.card) (fun k => qIntPoly (X : ℚ[X]) (k + 1))
     (fun k _ => by rw [(jet_qint (k + 1) (Nat.succ_pos k)).1]; exact_mod_cast Nat.succ_ne_zero k)
-  have hH := jet_prod s (fun c => qintQ (hook s c))
+  have hH := jet_prod s (fun c => qIntPoly (X : ℚ[X]) (hook s c))
     (fun c _ => by
       rw [(jet_qint (hook s c) (by unfold hook; omega)).1]
       exact_mod_cast (show hook s c ≠ 0 by unfold hook; omega))
@@ -179,9 +179,9 @@ theorem κ34_qHookQuot {s : Finset (ℕ × ℕ)} (hs : IsLowerSet (s : Set (ℕ 
       = -(∑ k ∈ range s.card, (((k : ℚ) + 1) ^ 4 - 1)
           - ∑ c ∈ s, (((hook s c : ℕ) : ℚ) ^ 4 - 1)) / 120 := by
   obtain ⟨-, h⟩ := jet_qHookQuot hs
-  have hF : ∀ k ∈ range s.card, J (qintQ (k + 1)) = _ :=
+  have hF : ∀ k ∈ range s.card, J (qIntPoly (X : ℚ[X]) (k + 1)) = _ :=
     fun k _ => (jet_qint (k + 1) (Nat.succ_pos k)).2
-  have hH : ∀ c ∈ s, J (qintQ (hook s c)) = _ :=
+  have hH : ∀ c ∈ s, J (qIntPoly (X : ℚ[X]) (hook s c)) = _ :=
     fun c _ => (jet_qint (hook s c) (by unfold hook; omega)).2
   rw [sum_congr rfl hF, sum_congr rfl hH] at h
   have h2 := congrArg (fun x => x.2.1) h

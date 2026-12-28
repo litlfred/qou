@@ -42,7 +42,8 @@
       "block": "folio/quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.ts",
       "uses": [
         "def:categorical-neutron",
-        "def:transfer-matrix-operator"
+        "def:transfer-matrix-operator",
+        "rem:force-knot-identification"
       ],
       "views": [
         {
@@ -128,7 +129,7 @@
       "views": [
         {
           "name": "default",
-          "title": "Proton lift word (11 letters, B_3)",
+          "title": "An 11-letter word in B_3",
           "params": {
             "word": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0"
           }
@@ -142,6 +143,70 @@
       "engine": "JavaScript in the page",
       "fetches": [],
       "mirrors": []
+    },
+    {
+      "ref": "sim:bring-braids-3d",
+      "title": "Closed braids on Bring's surface",
+      "page": "simulators/bring_braids_3d.html",
+      "block": "folio/quantum-observable-universe/brings-surface/bring-braids-3d-sim.ts",
+      "uses": [
+        "def:brings-surface",
+        "def:braid-closure"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "The braid $(\\sigma_0\\sigma_1^{-1})^3$ on the closed surface",
+          "params": {
+            "surface": "solid",
+            "word": "borromean",
+            "zoom": 1.2
+          }
+        },
+        {
+          "name": "hyperboloid",
+          "title": "The tiling of the hyperbolic plane on a hyperboloid",
+          "params": {
+            "surface": "bowl",
+            "word": "borromean"
+          }
+        },
+        {
+          "name": "disc",
+          "title": "The tiling in the Poincaré disc",
+          "params": {
+            "surface": "disc",
+            "word": "borromean"
+          }
+        },
+        {
+          "name": "true-size-ring",
+          "title": "A strip round a shortest closed geodesic, at true size",
+          "params": {
+            "surface": "ring",
+            "word": "borromean",
+            "loop": "A"
+          }
+        },
+        {
+          "name": "star-solid",
+          "title": "The dodecadodecahedron",
+          "params": {
+            "surface": "star",
+            "word": "borromean"
+          }
+        }
+      ],
+      "url": "simulators/bring_braids_3d.html?surface=solid&word=borromean&zoom=1.2",
+      "contract": true,
+      "figure": "#c",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "crates/qou-particles"
+      ]
     },
     {
       "ref": "sim:bring-branch-point",
@@ -240,7 +305,7 @@
       "ref": "sim:descent-rate-probe",
       "title": "Empirical descent-rate probe (SYT-cell pairs)",
       "page": "simulators/descent_rate_probe.html",
-      "block": "folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts",
+      "block": "folio/quantum-observable-universe/mass-archimedean-realisation/descent-rate-probe-sim.ts",
       "uses": [
         "rem:mass-tower-syt-cells"
       ],
@@ -473,7 +538,7 @@
       "views": [
         {
           "name": "default",
-          "title": "The electron word $\\sigma_0^2$: its closure is the Hopf link",
+          "title": "The word $\\sigma_0^2$: its closure is the Hopf link",
           "params": {
             "n": "2"
           }
@@ -610,7 +675,7 @@
       "ref": "sim:multi-level-jet-sum",
       "title": "Multi-level jet-sum visualiser",
       "page": "simulators/multi_level_jet_sum.html",
-      "block": "folio/quantum-observable-universe/mass-theory/multi-level-jet-sum-sim.ts",
+      "block": "folio/quantum-observable-universe/mass-archimedean-realisation/multi-level-jet-sum-sim.ts",
       "uses": [
         "rem:mass-tower-syt-cells"
       ],
@@ -1094,10 +1159,10 @@
   ],
   "findings": [
     "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
-    "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
+    "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-archimedean-realisation/descent-rate-probe-sim.ts)",
     "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "sim:knot-periodic-table: simulators/knot_periodic_table.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
-    "sim:multi-level-jet-sum: page simulators/multi_level_jet_sum.html does not exist (folio/quantum-observable-universe/mass-theory/multi-level-jet-sum-sim.ts)",
+    "sim:multi-level-jet-sum: page simulators/multi_level_jet_sum.html does not exist (folio/quantum-observable-universe/mass-archimedean-realisation/multi-level-jet-sum-sim.ts)",
     "sim:quantum-brings-surface: simulators/quantum_brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
     "simulators/hadron_fold_stepper.html: no sim: block names this page",
     "simulators/q_tetrahedra.html: no sim: block names this page"

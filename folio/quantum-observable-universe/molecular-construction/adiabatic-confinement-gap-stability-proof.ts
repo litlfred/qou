@@ -5,8 +5,8 @@ export default proof({
   title:
     "Proof of Reduced-cost fiber invariance, adiabatic gap stability, and cross-layer deconfinement flip",
   uses: [
+    "prop:lp-weak-duality-ordered-ring",
     "thm:adiabatic-confinement-gap-stability",
     "def:iterated-confinement-layer",
   ],
-  cites: ["bertsimas1997"],
 });
