@@ -1,7 +1,6 @@
 import BraidKnotOctonion.TorusKnotColouredJones.TorusTrace
 import MathlibExt.TorusJones.Morton
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
 
 /-!
@@ -231,7 +230,7 @@ theorem jonesPoly_eq_torusJones {s t : ℕ} (h : Good s t) (d n m : ℕ) (hs : n
       T (-(2 * ((d + 1 : ℕ) : ℤ))) * (T (4 * ((d + 1 : ℕ) : ℤ)) - 1) := by
     rw [mul_sub, ← T_add, mul_one]; congr 2; ring
   have h6 : (T (2 * ((d + 1 : ℕ) : ℤ)) : ℤ[T;T⁻¹]) - T (-(2 * ((d + 1 : ℕ) : ℤ))) ≠ 0 := fun h0 => by
-    have h7 := AddMonoidAlgebra.single_left_injective (one_ne_zero (α := ℤ)) (sub_eq_zero.1 h0 : T _ = T _)
+    have h7 := Finsupp.single_left_injective (one_ne_zero (α := ℤ)) (congrArg AddMonoidAlgebra.coeff (sub_eq_zero.1 h0))
     omega
   refine spec_injective (mul_right_cancel₀ ((map_ne_zero_iff _ spec_injective).2 h6) ?_)
   rw [← map_mul, ← map_mul, h3, h5]

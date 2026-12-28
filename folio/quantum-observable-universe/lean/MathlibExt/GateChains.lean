@@ -57,7 +57,9 @@ def incl (i : ι) (y : (Yc D i).Pts) : (Xc D).Pts := ⟨D.of i y.1, i, y.1, y.2,
 
 theorem incl_smul (i : ι) (g : G i) (y : (Yc D i).Pts) :
     incl D i (g • y) = D.of i g • incl D i y :=
-  Subtype.ext (by rw [ConjSet.smul_val]; simp [incl, ConjSet.smul_val])
+  Subtype.ext (by
+    change D.of i (g * y.1 * g⁻¹) = D.of i g * D.of i y.1 * (D.of i g)⁻¹
+    rw [map_mul, map_mul, map_inv])
 
 theorem incl_injective (i : ι) : Function.Injective (incl D i) := fun _ _ h =>
   Subtype.ext (D.of_injective i (congrArg Subtype.val h))

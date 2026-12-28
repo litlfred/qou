@@ -2,7 +2,6 @@ import BraidKnotOctonion.TorusKnotColouredJones.LaurentTrace
 import BraidKnotOctonion.TorusKnotColouredJones.Transport
 import BraidKnotOctonion.TorusKnotColouredJones.WeightTraces
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
 
 /-!
@@ -101,7 +100,9 @@ theorem P_vb (d : ℕ) (x : Fin (d + 1)) (c : ℤ) : (irrepWt (R := Qs) sq_mul_i
 /-- The weight of a word. -/
 theorem P_wb (d : ℕ) : ∀ (n : ℕ) (w : Wrd d n) (c : ℤ), (pwQ d n).rep.P c (wb d n w) = if wts (lw d) (n + 1) w = c then wb d n w else 0
   | 0, (u, x), c => by
-    rw [wb_zero, wts, wts, zero_add]; exact P_vb d x c
+    have h : wts (lw d) (0 + 1) (u, x) = lw d x := zero_add _
+    rw [h]
+    exact (congrArg _ (wb_zero d u x)).trans ((P_vb d x c).trans (by rw [wb_zero]))
   | n + 1, (a, x), c => by
     rw [wb_succ, wts]; exact P_ot _ _ (P_wb d n a) (P_vb d x) c
 

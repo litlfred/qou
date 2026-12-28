@@ -1,8 +1,6 @@
 import HeckeTemperleyLieb.CableDual
 import HeckeTemperleyLieb.RingTrace
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-
 /-!
 # Nested cups and caps on cables, and their entries
 
@@ -41,6 +39,15 @@ def CupCap.unit (C : Type u) [Category.{v} C] [MonoidalCategory C] : CupCap (�
   e' := (λ_ (𝟙_ C)).hom
   zig := by monoidal
   zag := by monoidal
+
+/-- An object that is its own dual. -/
+def CupCap.ofPairing (Y : C) [ExactPairing Y Y] : CupCap Y Y where
+  u := η_ Y Y
+  u' := η_ Y Y
+  e := ε_ Y Y
+  e' := ε_ Y Y
+  zig := by rw [← ExactPairing.coevaluation_evaluation Y Y]; monoidal
+  zag := by rw [← ExactPairing.evaluation_coevaluation Y Y]; monoidal
 
 /-- Nesting. -/
 def CupCap.nest {Y Y' A B : C} (c : CupCap Y Y') (d : CupCap A B) : CupCap (Y ⊗ A) (B ⊗ Y') where
@@ -311,8 +318,8 @@ noncomputable def cupOne (δ : K) : CupCap (obj δ 1) (obj δ 1) where
   u' := cupU
   e := capU
   e' := capU
-  zig := zigOf (obj δ 1) (obj δ 1)
-  zag := zagOf (obj δ 1) (obj δ 1)
+  zig := (CupCap.ofPairing (obj δ 1)).zig
+  zag := (CupCap.ofPairing (obj δ 1)).zag
 
 theorem word_two (x y : Fin 1 → Fin 2) : (Fin.append x y : Fin (1 + 1) → Fin 2) = (sn (sn Fin.elim0 (x 0)) (y 0) : Fin (0 + 2) → Fin 2) := by
   funext i; fin_cases i <;> rfl
@@ -480,14 +487,13 @@ theorem ent_scalar_low (a : Fin 2) : ∀ {N : ℕ} (f : obj δ N ⟶ obj δ N),
       intro x
       induction mem_adjoin_e x using Algebra.adjoin_induction with
       | mem y hy => obtain ⟨i, rfl⟩ := hy; rw [toEnd_e]; exact hU _ _
-      | algebraMap r => 
-        rw [Algebra.algebraMap_eq_smul_one, map_smul, map_one]; exact hsmul r _ hone
-      | add x y _ _ hx hy => rw [map_add]; exact hadd _ _ hx hy
+      | algebraMap r => rw [Algebra.algebraMap_eq_smul_one, map_smul, End.smul_asHom, toEnd_one]; exact hsmul r _ hone
+      | add x y _ _ hx hy => rw [map_add, toEnd_add_asHom]; exact hadd _ _ hx hy
       | mul x y _ _ hx hy =>
         rw [toEnd_mul]
         exact hmul _ _ hy hx
     obtain ⟨x, hx⟩ := toEnd_surjective δ n (End.of f)
-    exact (congrArg (fun z => S (End.asHom z)) hx).mp (hT x)
+    rw [show f = (toEnd δ n x).asHom from (congrArg End.asHom hx).symm]; exact hT x
 
 end Rules
 
