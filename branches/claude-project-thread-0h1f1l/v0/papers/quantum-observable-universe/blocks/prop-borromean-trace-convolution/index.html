@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:borromean-trace-convolution</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-borromean-trace-convolution",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:borromean-trace-convolution",
+  "kind": "proposition",
+  "title": "One convolution relates the quaternion and Markov traces of the Borromean braid, and its kernel is infinite",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic",
+    "papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-borromean-trace-convolution"
+  ],
+  "tags": [
+    "geom",
+    "h-expansion",
+    "power-series",
+    "borromean"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BorromeanTraceConvolution.borromean_trace_convolution",
+  "text": "borromean-trace-convolution.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-borromean-trace-convolution/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:borromean-trace-convolution</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-borromean-trace-convolution</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:borromean-trace-convolution">en/quantum-observable-universe/#prop:borromean-trace-convolution</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.13.26</span> <strong>One convolution relates the quaternion and Markov traces of the Borromean braid, and its kernel is infinite.</strong> Let <code class="language-math math-inline">e_1, \dots, e_6 = i, j, i, j, i, j</code> be the crossing units of the Borromean braid <code class="language-math math-inline">(\sigma_1\sigma_2^{-1})^3</code>, each multiplied by its crossing sign, as in the <a href="../../../../../en/quantum-observable-universe/#prop:crossed-module-euler-characteristic">Borromean quaternion <code class="language-math math-inline">h^2</code> trace</a>. Write <code class="language-math math-inline">\mathrm{tr}</code> for the trace in the <code class="language-math math-inline">2 \times 2</code> quaternion representation, so that <code class="language-math math-inline">\mathrm{tr}(a + bi + cj + dk) = 2a</code>. Let <code class="language-math math-inline">R</code> be a nonzero commutative ring in which <code class="language-math math-inline">2</code> is invertible, and let <code class="language-math math-inline">h</code> be an indeterminate.</p>
+<ol>
+<li><strong>The quaternion trace is a polynomial.</strong></li>
+</ol>
+<pre><code class="language-math math-display">  A(h) \;:=\; \mathrm{tr}\prod_{k=1}^{6}(1 + h\,e_k) \;=\; 2 - 12h^2 - 6h^4 .</code></pre>
+<ol start="2">
+<li><strong>The Markov trace is a power series.</strong> There is exactly one <code class="language-math math-inline">M \in R[[h]]</code> with <code class="language-math math-inline">(h^2 + 4)\,M = 4 + h^2 - 3h^4 - h^6</code>, the <a href="../../../../../en/quantum-observable-universe/#prop:borromean-markov-trace-closed-form">relation that defines the Markov trace of the braid</a>. Its coefficients at <code class="language-math math-inline">h^0</code> and <code class="language-math math-inline">h^2</code> are <code class="language-math math-inline">1</code> and <code class="language-math math-inline">0</code>, and it is not a polynomial. (The defining relation is stated for the mirror braid <code class="language-math math-inline">(\sigma_1^{-1}\sigma_2)^3</code>; mirroring sends <code class="language-math math-inline">h</code> to <code class="language-math math-inline">-h</code>, and the relation is even in <code class="language-math math-inline">h</code>.)</li>
+<li><strong>One convolution relates them.</strong> There is exactly one <code class="language-math math-inline">f \in R[[h]]</code> with <code class="language-math math-inline">f \cdot A = M</code>, that is, with <code class="language-math math-inline">M_n = \sum_{j \le n} f_{n-j} A_j</code> for every <code class="language-math math-inline">n</code>.</li>
+<li><strong>Its kernel is infinite.</strong> This <code class="language-math math-inline">f</code> is not a polynomial, so <code class="language-math math-inline">f_n \neq 0</code> for infinitely many <code class="language-math math-inline">n</code>.</li>
+</ol>
+<p>So the two traces differ already at order <code class="language-math math-inline">h^2</code>, where the coefficients are <code class="language-math math-inline">-12</code> and <code class="language-math math-inline">0</code>, and the quaternion trace stops at <code class="language-math math-inline">h^4</code> while the Markov trace does not stop. They determine each other, but only through a convolution with infinitely many coefficients.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/borromean-trace-convolution.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/borromean-trace-convolution.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:borromean-trace-convolution</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>One convolution relates the quaternion and Markov traces of the Borromean braid, and its kernel is infinite</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic</li><li>papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-borromean-trace-convolution</dd>
+<dt>tags</dt><dd><ul><li>geom</li><li>h-expansion</li><li>power-series</li><li>borromean</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.BorromeanTraceConvolution.borromean_trace_convolution</dd>
+<dt>text</dt><dd>borromean-trace-convolution.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

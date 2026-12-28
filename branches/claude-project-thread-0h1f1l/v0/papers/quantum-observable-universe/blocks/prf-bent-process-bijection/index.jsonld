@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bent-process-bijection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bent-process-bijection",
+  "kind": "proof",
+  "title": "Proof that bending loses nothing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bent-process-bijection"
+  ],
+  "text": "bent-process-bijection-proof.md",
+  "provenance": "authored"
+}

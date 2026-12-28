@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-pair-production-making-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pair-production-making-intro",
+  "kind": "prose",
+  "title": "Overview: making a pair",
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pair-production",
+    "pre-transcription"
+  ],
+  "text": "pair-production-making-intro.md",
+  "provenance": "authored"
+}

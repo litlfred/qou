@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:torus-knot-kashaev-resurgence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-torus-knot-kashaev-resurgence",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:torus-knot-kashaev-resurgence",
+  "kind": "theorem",
+  "title": "The conjecture of Costin and Garoufalidis for torus knots",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-knot-cyclotomic-expansion",
+    "papers/quantum-observable-universe/blocks/thm-torus-knot-coloured-jones"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-torus-knot-kashaev-resurgence"
+  ],
+  "cites": [
+    "references/crew2023"
+  ],
+  "tags": [
+    "resurgence",
+    "median-resummation",
+    "kashaev",
+    "torus-knot",
+    "partial-theta",
+    "habiro-ring",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots",
+  "text": "torus-knot-kashaev-resurgence.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-torus-knot-kashaev-resurgence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:torus-knot-kashaev-resurgence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-torus-knot-kashaev-resurgence</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:torus-knot-kashaev-resurgence">en/quantum-observable-universe/#thm:torus-knot-kashaev-resurgence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.13.11</span> <strong>The conjecture of Costin and Garoufalidis for torus knots.</strong> Let <code class="language-math math-inline">1 &#x3C; s &#x3C; t</code> be coprime. Let <code class="language-math math-inline">\Phi</code> be <a href="../../../../../en/quantum-observable-universe/#thm:knot-cyclotomic-expansion">the element of the Habiro ring</a> that belongs to the coloured Jones polynomials <code class="language-math math-inline">J_N</code> of <a href="../../../../../en/quantum-observable-universe/#thm:torus-knot-coloured-jones">the torus knot <code class="language-math math-inline">T(s,t)</code></a>: its value at a root of unity <code class="language-math math-inline">q</code> with <code class="language-math math-inline">q^N = 1</code> is the value of <code class="language-math math-inline">J_N</code>. Expanding at <code class="language-math math-inline">q = 1</code> gives a formal power series in <code class="language-math math-inline">1/x</code>,</p>
+<pre><code class="language-math math-display">  F(x) \;=\; e^{-c/x}\, \Phi(e^{-1/x}), \qquad c = \frac{(st - s - t)^2}{4st} - \frac{(s-1)(t-1)}{2} .</code></pre>
+<ol>
+<li>
+<p>The Borel transform of <code class="language-math math-inline">F</code> is resurgent: its germ at <code class="language-math math-inline">0</code> continues analytically along every path from <code class="language-math math-inline">0</code> that avoids the points <code class="language-math math-inline">\pi^2 l^2/(st)</code>, where <code class="language-math math-inline">l > 0</code> is divisible neither by <code class="language-math math-inline">s</code> nor by <code class="language-math math-inline">t</code>.</p>
+</li>
+<li>
+<p>For <code class="language-math math-inline">\operatorname{Re} x > 0</code> the median resummation <code class="language-math math-inline">S(x)</code> of <code class="language-math math-inline">F</code> exists. It is analytic there, it has a radial limit at every point of <code class="language-math math-inline">\frac{1}{2\pi i}\mathbb{Q}</code>, and it does not continue analytically across any point of the imaginary axis.</p>
+</li>
+<li>
+<p>The limits give back the invariants at the roots of unity: for every rational <code class="language-math math-inline">\alpha \ne 0</code></p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  \lim_{x \to -1/(2\pi i \alpha)} S(x) \;=\; e^{2\pi i \alpha c}\, \Phi(e^{2\pi i\alpha}) .</code></pre>
+<p>Costin and Garoufalidis conjectured these properties for knots. Crew, Fantini, Goswami, Osburn and Wheeler proved them for the torus knots <code class="language-math math-inline">T(2, 2u+1)</code> and <code class="language-math math-inline">T(3, 2^k)</code> <span class="cite" data-keys="crew2023">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/crew2023/">Crew et al. 2023</a>, Cor. 1.5]</span>; the theorem covers every torus knot. The median resummation is the mean of the two Borel sums that pass the singular points on the positive axis on the left and on the right. A radial limit at a point of the imaginary axis is a limit inside every cone in the half-plane with vertex at that point.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-kashaev-resurgence.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-kashaev-resurgence.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:torus-knot-kashaev-resurgence</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The conjecture of Costin and Garoufalidis for torus knots</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-knot-cyclotomic-expansion</li><li>papers/quantum-observable-universe/blocks/thm-torus-knot-coloured-jones</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-torus-knot-kashaev-resurgence</dd>
+<dt>cites</dt><dd>references/crew2023</dd>
+<dt>tags</dt><dd><ul><li>resurgence</li><li>median-resummation</li><li>kashaev</li><li>torus-knot</li><li>partial-theta</li><li>habiro-ring</li><li>classical</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots</dd>
+<dt>text</dt><dd>torus-knot-kashaev-resurgence.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

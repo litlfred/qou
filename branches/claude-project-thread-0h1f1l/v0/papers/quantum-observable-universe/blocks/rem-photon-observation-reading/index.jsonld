@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-observation-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-observation-reading",
+  "kind": "remark",
+  "title": "What an observation from outside can report",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-observation-four-terms",
+    "papers/quantum-observable-universe/blocks/def-photon"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-photon-observation-four-terms",
+  "tags": [
+    "photon",
+    "observation",
+    "pairing"
+  ],
+  "text": "photon-observation-reading-remark.md",
+  "provenance": "authored"
+}

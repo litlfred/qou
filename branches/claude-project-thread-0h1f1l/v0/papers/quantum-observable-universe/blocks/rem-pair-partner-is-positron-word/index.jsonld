@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-pair-partner-is-positron-word",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:pair-partner-is-positron-word",
+  "kind": "remark",
+  "title": "The partner of the electron word is the positron word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pair-partner-inverse",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-positron-knot",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-pair-partner-inverse",
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pair-production",
+    "pre-transcription"
+  ],
+  "text": "pair-partner-is-positron-word.md",
+  "provenance": "authored"
+}

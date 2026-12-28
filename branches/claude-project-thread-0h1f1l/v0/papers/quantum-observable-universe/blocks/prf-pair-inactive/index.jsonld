@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-pair-inactive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pair-inactive",
+  "kind": "proof",
+  "title": "Proof of the condition for making nothing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pair-inactive",
+    "papers/quantum-observable-universe/blocks/prop-pair-carries-product",
+    "papers/quantum-observable-universe/blocks/prop-bent-process-bijection"
+  ],
+  "text": "pair-inactive-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-electron-reading-values",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:electron-reading-values",
+  "kind": "proof",
+  "title": "The two numbers for the Markov trace",
+  "text": "electron-reading-values-proof.md",
+  "provenance": "authored"
+}

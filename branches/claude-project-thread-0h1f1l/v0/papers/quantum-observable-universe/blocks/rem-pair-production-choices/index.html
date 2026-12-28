@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:pair-production-choices</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-pair-production-choices",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:pair-production-choices",
+  "kind": "remark",
+  "title": "What the construction leaves to a choice",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-pair-production",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-pair-inactive",
+    "papers/quantum-observable-universe/blocks/def-antiparticle-mass-readout",
+    "papers/quantum-observable-universe/blocks/prop-electron-reads-photon-pair",
+    "papers/quantum-observable-universe/blocks/def-confined-particle"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-categorical-pair-production",
+  "tags": [
+    "pair-production",
+    "photon",
+    "electron"
+  ],
+  "text": "pair-production-choices.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-pair-production-choices/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:pair-production-choices</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-pair-production-choices</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:pair-production-choices">en/quantum-observable-universe/#rem:pair-production-choices</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.3.16</span> <strong>What the construction leaves to a choice.</strong> The category fixes the form of a pair, its partner and its total charge. It does not fix the following.</p>
+<ol>
+<li><strong>The particle.</strong> <a href="../../../../../en/quantum-observable-universe/#def:categorical-pair-production">The construction</a> works for every object with a dual. That it yields electrons is the choice of three strands and of the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>.</li>
+<li><strong>The relative position of the photons.</strong> A photon is defined <a href="../../../../../en/quantum-observable-universe/#def:photon">up to conjugation</a>. Conjugating both processes by one isomorphism changes a pair only by a change of frame on its two legs. Conjugating one of them alone changes the product.</li>
+<li><strong>The number of photons.</strong> The pair <code class="language-math math-inline">\Pi(P, \mathrm{id}_X) = \ulcorner P \urcorner</code> is active whenever <code class="language-math math-inline">P</code> is <a href="../../../../../en/quantum-observable-universe/#prop:pair-inactive">not a number</a>, so one photon alone is not excluded. In physics, energy and momentum exclude it. The category here has no momentum.</li>
+<li><strong>The energy.</strong> Nothing above says how much energy the photons need. That electron and positron have the same mass uses the <a href="../../../../../en/quantum-observable-universe/#def:antiparticle-mass-readout">antiparticle mass readout</a>.</li>
+<li><strong>The selection.</strong> The fewest crossings do not select the electron: <code class="language-math math-inline">\ulcorner \sigma_0 \urcorner</code> is an active pair with one crossing, and the electron's link needs three. By <a href="../../../../../en/quantum-observable-universe/#prop:electron-reads-photon-pair">item 4 of the reading</a> the word <code class="language-math math-inline">\sigma_0^2\sigma_1^{-1}</code> has a negative trace on the two-dimensional block when <code class="language-math math-inline">q > 1</code>, so as a single word it is not <a href="../../../../../en/quantum-observable-universe/#def:confined-particle">confined</a>, while the electron word has trace zero. A condition on the closed strand is needed, and it is an input.</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/pair-production/pair-production-choices.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/pair-production/pair-production-choices.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:pair-production-choices</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>What the construction leaves to a choice</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-pair-production</li><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/prop-pair-inactive</li><li>papers/quantum-observable-universe/blocks/def-antiparticle-mass-readout</li><li>papers/quantum-observable-universe/blocks/prop-electron-reads-photon-pair</li><li>papers/quantum-observable-universe/blocks/def-confined-particle</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-categorical-pair-production</dd>
+<dt>tags</dt><dd><ul><li>pair-production</li><li>photon</li><li>electron</li></ul></dd>
+<dt>text</dt><dd>pair-production-choices.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

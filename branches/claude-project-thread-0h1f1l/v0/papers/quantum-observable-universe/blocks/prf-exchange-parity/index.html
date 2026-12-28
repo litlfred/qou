@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:exchange-parity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-exchange-parity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:exchange-parity",
+  "kind": "proof",
+  "title": "Proof of the parity statement",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exchange-parity",
+    "papers/quantum-observable-universe/blocks/prop-pair-carries-product",
+    "papers/quantum-observable-universe/blocks/prop-pairing-one-exchange"
+  ],
+  "text": "exchange-parity-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-exchange-parity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:exchange-parity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-exchange-parity</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:exchange-parity">en/quantum-observable-universe/#prf:exchange-parity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of the parity statement.</strong> Follow the strands. The pairing closes the second strand on the right and leaves the first one open. The braiding is natural, so a process passes through a crossing and comes out on the other strand.</p>
+<p><strong>Item 2.</strong> After an odd number of crossings the two strands have changed places. The open strand enters on the left, leaves the crossings on the right, goes round the closing loop, passes the crossings again and leaves on the left. The diagram is one strand, and both processes are on it. Move <code class="language-math math-inline">Q</code> back through the crossings: it arrives at the incoming end of the open strand. <code class="language-math math-inline">P</code> is at the outgoing end. Between them stands the closure of <code class="language-math math-inline">\beta_{X,X}^{2n+1}</code> alone, which is <code class="language-math math-inline">z_n</code>. It has no <code class="language-math math-inline">P</code> or <code class="language-math math-inline">Q</code> in it. A process that enters <code class="language-math math-inline">z_n</code> can be carried through the crossings, round the loop and through the crossings again, and it comes out at the other end. So <code class="language-math math-inline">z_n</code> commutes with every process, and <code class="language-math math-inline">P \circ z_n \circ Q = z_n \circ P \circ Q</code>.</p>
+<p><strong>Item 1.</strong> For one exchange the closure of a single crossing is a curl, and the cap is built so that this curl is the twist <code class="language-math math-inline">\theta_X</code>. This gives <code class="language-math math-inline">P \circ \theta_X \circ Q</code>, the <a href="../../../../../en/quantum-observable-universe/#prop:pairing-one-exchange">pairing with one exchange</a>. The twist is natural, so it moves past <code class="language-math math-inline">P</code> to the outgoing end. By <a href="../../../../../en/quantum-observable-universe/#prop:pair-carries-product">the product statement</a> the rest is <code class="language-math math-inline">\Pi(P, Q)</code>.</p>
+<p><strong>Item 3.</strong> After an even number of crossings each strand is back in its place. The open strand carries only <code class="language-math math-inline">P</code>, which slides out, and what remains is <code class="language-math math-inline">w_n(Q)</code>: the open strand going round a closed loop that carries <code class="language-math math-inline">Q</code>. A process on the open strand passes freely through the crossings, so <code class="language-math math-inline">w_n(Q)</code> commutes with it. A factor <code class="language-math math-inline">e</code> placed on the loop travels round it, through the even number of crossings, and cancels against <code class="language-math math-inline">e^{-1}</code>. So only the conjugacy class of <code class="language-math math-inline">Q</code> is seen.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/pair-production/exchange-parity-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/pair-production/exchange-parity-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:exchange-parity</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the parity statement</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-exchange-parity</li><li>papers/quantum-observable-universe/blocks/prop-pair-carries-product</li><li>papers/quantum-observable-universe/blocks/prop-pairing-one-exchange</li></ul></dd>
+<dt>text</dt><dd>exchange-parity-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

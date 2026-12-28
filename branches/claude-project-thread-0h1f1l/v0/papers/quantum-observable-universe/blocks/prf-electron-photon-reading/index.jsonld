@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-electron-photon-reading",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:electron-photon-reading",
+  "kind": "proof",
+  "title": "An electron reads two numbers of a photon",
+  "text": "electron-photon-reading-proof.md",
+  "provenance": "authored"
+}
