@@ -5,5 +5,5 @@ export default proof({
   of: "prop:chiral-mass-laws-content",
   title: "Proof of the content of the chiral mass laws",
   uses: ["prop:chiral-mass-laws-content"],
-  lean: { ref: "qou:QOU.EightfoldWay.PionKaonMassLaws.pair_form_iff" },
+  lean: { ref: "qou:QOU.EightfoldWay.PionKaonMassLaws.chiral_mass_laws_every_item" },
 });

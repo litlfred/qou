@@ -5,5 +5,5 @@ export default proof({
   of: "prop:gmo-epsilon-from-rung-law",
   title: "Proof that a rung law fixes the sign of the second difference",
   uses: ["prop:gmo-epsilon-from-rung-law"],
-  lean: { ref: "qou:QOU.EightfoldWay.GmoEpsilonFromRungLaw.rung_second_diff" },
+  lean: { ref: "qou:QOU.EightfoldWay.GmoEpsilonFromRungLaw.gmo_epsilon_every_item" },
 });

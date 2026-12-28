@@ -294,25 +294,19 @@ theorem mem_knownPlanes_of_closed {A : Type*} [CommRing A] (f : A →+* k) (hf :
   rw [knownPlanes_map f hf]
   exact ⟨plane (f ∘ l), h3 ▸ ⟨_, _, h, rfl⟩, Set.ext fun x => (mem_plane_map f hf l x).symm⟩
 
-end RiemannRoch
-
-namespace BringTritangentPlanes
-
-open RiemannRoch
-
 section Domain
 
 variable {A : Type*} [CommRing A] [IsDomain A]
 
 /-- Clearing the denominators of a vector over the field of fractions. -/
-theorem exists_clear (x : Fin 5 → FractionRing A) :
+theorem _root_.BringTritangentPlanes.exists_clear (x : Fin 5 → FractionRing A) :
     ∃ (d : FractionRing A) (y : Fin 5 → A), d ≠ 0 ∧ ∀ i, algebraMap A (FractionRing A) (y i) = d * x i := by
   obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors A) x
   choose y hy using hb
   exact ⟨algebraMap A _ b, y, by simp, fun i => by rw [hy i, Algebra.smul_def]⟩
 
 /-- Tangency over a domain is tangency over its field of fractions. -/
-theorem tangentAt_fraction {l p : Fin 5 → A} (h : TangentAt l p) :
+theorem _root_.BringTritangentPlanes.tangentAt_fraction {l p : Fin 5 → A} (h : TangentAt l p) :
     TangentAt (algebraMap A (FractionRing A) ∘ l) (algebraMap A (FractionRing A) ∘ p) := fun x h0 h1 h2 => by
   set f := algebraMap A (FractionRing A) with hf
   have hinj : Function.Injective f := IsFractionRing.injective A (FractionRing A)
@@ -326,7 +320,7 @@ theorem tangentAt_fraction {l p : Fin 5 → A} (h : TangentAt l p) :
   · exact (key fun i => p i ^ 2).1 (by simpa using h2)
 
 /-- A domain embeds in an algebraically closed field over which its tangent lines remain tangent lines. -/
-theorem exists_closed (A : Type*) [CommRing A] [IsDomain A] : ∃ f : A →+* AlgebraicClosure (FractionRing A), Function.Injective f ∧
+theorem _root_.BringTritangentPlanes.exists_closed (A : Type*) [CommRing A] [IsDomain A] : ∃ f : A →+* AlgebraicClosure (FractionRing A), Function.Injective f ∧
     ∀ {l p : Fin 5 → A}, TangentAt l p → TangentAt (f ∘ l) (f ∘ p) := by
   refine ⟨(algebraMap (FractionRing A) (AlgebraicClosure (FractionRing A))).comp (algebraMap A (FractionRing A)),
     (algebraMap (FractionRing A) _).injective.comp (IsFractionRing.injective A (FractionRing A)), fun {l p} h => ?_⟩
@@ -341,7 +335,7 @@ characteristic zero. A plane that contains the tangent line of the curve at thre
 The orbits of these planes, and which points of contact are Weierstrass points, are in `tritangent_planes`.
 
 Cited result: s40879-023-00706-0#proposition:5.6 -/
-theorem tritangent_complete {α β γ : A} (hR : IsRoots 1 α β γ) {l : Fin 5 → A} {w : Fin 3 → Fin 5 → A} (h : Touches l w) :
+theorem _root_.BringTritangentPlanes.tritangent_complete {α β γ : A} (hR : IsRoots 1 α β γ) {l : Fin 5 → A} {w : Fin 3 → Fin 5 → A} (h : Touches l w) :
     plane l ∈ knownPlanes α β γ := by
   haveI : CharZero (FractionRing A) := charZero_of_injective_algebraMap (IsFractionRing.injective A (FractionRing A))
   obtain ⟨f, hf, ht⟩ := exists_closed A
@@ -349,7 +343,7 @@ theorem tritangent_complete {α β γ : A} (hR : IsRoots 1 α β γ) {l : Fin 5 
 
 /-- **The tritangent planes of Bring's curve are the 120 known ones**, over every integral domain of characteristic zero that contains the
 roots `α`, `β`, `γ` of `X³ + 2X² + 3X + 4` and the roots `u`, `v` of `X² - X + 4`. -/
-theorem tritangents_eq {α β γ : A} (hR : IsRoots 1 α β γ) {u v : A} (huv : u + v = 1) (huv' : u * v = 4) :
+theorem _root_.BringTritangentPlanes.tritangents_eq {α β γ : A} (hR : IsRoots 1 α β γ) {u v : A} (huv : u + v = 1) (huv' : u * v = 4) :
     tritangents A = knownPlanes α β γ ∧ (tritangents A).ncard = 120 := by
   set f := algebraMap A (FractionRing A) with hfd
   have hf : Function.Injective f := IsFractionRing.injective A (FractionRing A)
@@ -427,4 +421,45 @@ theorem tritangents_eq {α β γ : A} (hR : IsRoots 1 α β γ) {u v : A} (huv :
 
 end Domain
 
-end BringTritangentPlanes
+/-- **The 120 tritangent planes of Bring's curve**, every item of the page: over an integral domain of characteristic zero with the roots of
+`X³ + 2X² + 3X + 4` there are no others, with the roots of `X² - X + 4` there are 120; over a field they form four orbits under `S₅`, and
+their points of contact that are Weierstrass points are counted; over an algebraically closed field the section of a tritangent plane is
+twice the sum of its three points of contact, the classes of these sums are the odd theta characteristics, and every plane whose section is
+`2 D` is tritangent, so `D` is a sum of three different points. -/
+theorem _root_.BringTritangentPlanes.tritangent_every_item :
+    (∀ {A : Type*} [CommRing A] [IsDomain A] [CharZero A] {α β γ : A}, IsRoots 1 α β γ →
+      (∀ l w, Touches l w → plane l ∈ knownPlanes α β γ) ∧
+      ∀ u v : A, u + v = 1 → u * v = 4 → tritangents A = knownPlanes α β γ ∧ (tritangents A).ncard = 120) ∧
+    (∀ {A : Type*} [CommRing A] [CharZero A] (hA : IsField A) {α β γ : A}, IsRoots 1 α β γ → ∀ u v : A, u + v = 1 → u * v = 4 →
+      letI := hA.toField
+      (∀ l ∈ ({planeOne β γ, planeOne γ α, planeOne α β} : Set (Fin 5 → A)), ∀ τ : Perm (Fin 5),
+        ∃ w, IsTritangent (fun k => l (τ k)) w ∧ ∀ i, IsHyperflex (w i)) ∧
+      (∀ τ : Perm (Fin 5), ∃ w, IsTritangent (fun k => planeTwo α β γ (τ k)) w ∧ ∃! i, IsHyperflex (w i)) ∧
+      (orbit (planeOne β γ)).ncard = 20 ∧ (orbit (planeOne γ α)).ncard = 20 ∧
+      (orbit (planeOne α β)).ncard = 20 ∧ (orbit (planeTwo α β γ)).ncard = 60) ∧
+    ∀ (_ : IsBring k z) (K : curvePoints k E →₀ ℤ), IsCanonicalDivisor k 4 K → IsCoordinateDivisor z K →
+      (∀ l w, Touches l w → ∃ P : Fin 3 → curvePoints k E, Function.Injective P ∧ (∀ i, HasPoint (P i).1 z (w i)) ∧
+        IsSection z K ((2 : ℤ) • ∑ i, Finsupp.single (P i) (1 : ℤ)) l) ∧
+      ((tritangents k).ncard = 120 ∧ ∃ t : Set (Fin 5 → k) → DivCl k E,
+        Set.BijOn t (tritangents k)
+          {x : DivCl k E | (2 : ℤ) • x = divCl K ∧ ∃ D, divCl D = x ∧ Odd (Module.finrank k (riemannSpace D))} ∧
+        ∀ l D, (∃ w, Touches l w) → IsSection z K ((2 : ℤ) • D) l → t (plane l) = divCl D) ∧
+      ∀ (l : Fin 5 → k) (D : curvePoints k E →₀ ℤ), IsSection z K ((2 : ℤ) • D) l → plane l ∈ tritangents k ∧
+        ∃ P : Fin 3 → curvePoints k E, Function.Injective P ∧ D = ∑ i, Finsupp.single (P i) (1 : ℤ) := by
+  refine ⟨fun hR => ⟨fun _ _ h => tritangent_complete hR h, fun u v h1 h2 => tritangents_eq hR h1 h2⟩, fun hA _ _ _ hR u v h1 h2 => ?_,
+    fun hz K hc hK => ⟨fun _ _ h => hz.section_of_touches hK h, hz.tritangent_theta hc hK, fun l D hD => ?_⟩⟩
+  · letI := hA.toField
+    obtain ⟨a, b, c, d, e, f, -⟩ := tritangent_planes (by norm_num) hR h1 h2
+    exact ⟨a, b, c, d, e, f⟩
+  · have hm := hz.mem_tritangents hc hK hD
+    refine ⟨hm, ?_⟩
+    obtain ⟨l', w, hw, he⟩ := hm
+    obtain ⟨P, hP, -, hS⟩ := hz.section_of_touches hK hw
+    refine ⟨P, hP, ?_⟩
+    have h2 := hz.section_eq hw.ne he hS hD
+    refine Finsupp.ext fun ν => ?_
+    have := DFunLike.congr_fun h2 ν
+    rw [Finsupp.smul_apply, Finsupp.smul_apply, smul_eq_mul, smul_eq_mul] at this
+    omega
+
+end RiemannRoch

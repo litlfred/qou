@@ -117,3 +117,22 @@ theorem winding_hom_to_finite_trivial
   calc f x = f ((Fintype.card G) • (x / (Fintype.card G : ℝ))) := by rw [hx]
     _ = (Fintype.card G) • f (x / (Fintype.card G : ℝ)) := by rw [map_nsmul]
     _ = 0 := by rw [card_nsmul_eq_zero]
+
+/-- **`S₂ × S₃` inside `S₅`**, every item: the embedding is an injective homomorphism, each factor
+fixes the coordinates of the other one, and every additive map from a divisible group, such as `ℝ`,
+to a finite group is zero. -/
+theorem color_pair_every_item :
+    ((∀ a b, colorPairEmbed (a * b) = colorPairEmbed a * colorPairEmbed b) ∧
+      Function.Injective colorPairEmbed) ∧
+    ((∀ (τ : Perm (Fin 3)) (i : Fin 2), colorPairEmbed (1, τ) (i.castAdd 3) = i.castAdd 3) ∧
+      ∀ (ρ : Perm (Fin 2)) (j : Fin 3), colorPairEmbed (ρ, 1) (j.natAdd 2) = j.natAdd 2) ∧
+    (∀ {D G : Type*} [AddCommGroup D] [AddCommGroup G] [Finite G],
+      (∀ n : ℕ, n ≠ 0 → ∀ x : D, ∃ y, n • y = x) → ∀ f : D →+ G, f = 0) ∧
+    ∀ {G : Type*} [AddCommGroup G] [Finite G] (f : ℝ →+ G), f = 0 := by
+  refine ⟨⟨fun a b => ?_, colorPairEmbed_injective⟩, ⟨color_fixes_pair, pair_fixes_color⟩,
+    fun {D G} _ _ _ h f => ?_, winding_hom_to_finite_trivial⟩
+  · refine Equiv.ext fun x => ?_
+    simp [colorPairEmbed, Equiv.permCongr_apply]
+  · refine AddMonoidHom.ext fun x => ?_
+    obtain ⟨y, rfl⟩ := h (Nat.card G) Nat.card_pos.ne' x
+    rw [map_nsmul, card_nsmul_eq_zero', AddMonoidHom.zero_apply]

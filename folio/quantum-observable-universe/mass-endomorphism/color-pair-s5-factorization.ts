@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Color and the pair coordinates are orthogonal $S_2\\times S_3$ factors of the Bring Galois group $S_5$",
   lean: {
-    ref: "qou:QOU.MassEndomorphism.colorPairEmbed_injective",
+    ref: "qou:QOU.MassEndomorphism.color_pair_every_item",
     validation: "validated",
   },
   proofs: ["prf:color-pair-s5-factorization"],
@@ -23,6 +23,7 @@ export default proposition({
     "complex-volume",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.MassEndomorphism.color_pair_every_item (color-pair-s5-factorization.lean); before, it named colorPairEmbed_injective only. Item 3 is proved for every divisible group. Axioms propext, Classical.choice, Quot.sound at most. Issue #21321." },
     {
       kind: "note",
       date: "2026-08-07",

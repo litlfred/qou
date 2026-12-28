@@ -5,5 +5,5 @@ export default proof({
   of: "prop:vertex-words-carry-no-strand-sign",
   title: "Proof: Products of photon vertices have writhe zero, and no strand of the nucleon word is singled out by its signed crossing number",
   uses: ["prop:vertex-words-carry-no-strand-sign"],
-  lean: { ref: "qou:QOU.Nuclear.NucleonDownQuarkStrand.wordChar_gammaGamma" },
+  lean: { ref: "qou:QOU.Nuclear.NucleonDownQuarkStrand.vertex_words_every_item" },
 });
