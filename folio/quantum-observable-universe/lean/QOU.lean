@@ -17269,6 +17269,7 @@ import QOU.Transcendental.MathlibExt.StateAxis.QPochHalfNear
 import QOU.Transcendental.MathlibExt.StateAxis.QuadraticFall
 import QOU.Transcendental.MathlibExt.StateAxis.SlopeDeriv
 import QOU.Transcendental.MathlibExt.StateAxis.SteepLimit
+import QOU.Transcendental.MathlibExt.StateAxis.RaysAgree
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CrudeJet
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CrudeJets
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.CrudeLam
@@ -17346,4 +17347,7 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.FiveTwoBorel
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.FourSectors
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.LeadCoeff
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.LeadLimit
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdAxis
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdLead
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdSecond
 import QOU.Transcendental.QCalculus.FiveTwoResurgence

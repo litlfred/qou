@@ -34,7 +34,11 @@ Put $a = -2 \operatorname{Re} e_0 > 0$ and $w = -e_0 - is$. So $w$ has real part
 
 1. *(Asymptotic series.)* Each $F_j$ has an asymptotic power series $F_j(t) \sim \sum_{n \ge 0} c_{j,n} (-t)^n$ as $t \to 0$, to all orders. The Borel transform $B_j(\zeta) = \sum_{n \ge 0} c_{j,n+1}\, \zeta^n/n!$ converges for $|\zeta| < \delta$. Moreover $c_{2,n} = \overline{c_{1,n}}$ and $c_{4,n} = \overline{c_{3,n}}$.
 
-2. *(Leading coefficient.)* $c_{1,0}^2 = \dfrac{\xi}{3 - 2\xi}$. In particular $c_{1,0} \ne 0$.
+2. *(Leading coefficients.)* Both are given by the same formula, at the root of $X^3 - X + 1$ that belongs to the saddle point:
+$$
+  c_{1,0}^2 = \frac{\xi}{3 - 2\xi}, \qquad c_{3,0}^2 = \frac{-p}{3 + 2p}, \qquad c_{3,0} = -i \sqrt{\frac{p}{2p + 3}} .
+$$
+In particular $c_{j,0} \ne 0$ for all $j$.
 
 3. *(Four singular functions.)* There are functions $\Phi_1, \dots, \Phi_4$, holomorphic on $\mathbb{C} \smallsetminus (-\infty, 0]$, such that for $0 < s_0 < \delta$
 $$
@@ -64,7 +68,7 @@ and those of $B_3$ are $w + 2\pi i n$ and $-\bar w + 2\pi i n$ for $n \in \mathb
 
 By part 3 the singularity at each point is a pole plus a logarithm times one of the four Borel transforms. So the three asymptotic series determine each other: each one appears in the singularities of the others. The series of the real saddle point is an exception in one respect. It does not appear in its own singularities. The points $2\pi i n$ are therefore regular points of $B_3$. Its other constants are $\pm k_n$, the same at both towers of points.
 
-Since $c_{1,0} \neq 0$ and $k_0 = -3$, the point $a$ is a singular point of $B_1$, with constant $4$, and $w$ and $-\bar w$ are singular points of $B_3$, with constants $3$ and $-3$. These numbers are entries of $S^{\pm}(0)$ up to sign.
+No $c_{j,0}$ is $0$, so each term with a nonzero integer in part 4 gives a pole. So a point of the list with imaginary part $\ge 0$ is a singular point exactly when its integer is not $0$. Since $k_0 = -3$, the points $a$ and $w$ are singular points of $B_1$, with constants $4$ and $-3$, and $w$ and $-\bar w$ are singular points of $B_3$, with constants $3$ and $-3$. These numbers are entries of $S^{\pm}(0)$ up to sign.
 
 **Where the points come from**
 
@@ -76,4 +80,4 @@ Garoufalidis, Gu and Mariño found the positions and the integers by numerical e
 
 **Non-claims**
 
-The continuation of the $B_j$ across the rays, to further sheets, is not described. It is not proved that $c_{3,0} \ne 0$, so it is not decided here whether the points $w + 2\pi i n$ are singular points of $B_1$. That the asymptotic series agree with the perturbative series computed from a triangulation is not stated.
+The continuation of the $B_j$ across the rays, to further sheets, is not described. That the asymptotic series agree with the perturbative series computed from a triangulation is not stated.
