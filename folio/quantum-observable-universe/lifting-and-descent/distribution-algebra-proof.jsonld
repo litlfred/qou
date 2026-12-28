@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-distribution-algebra"
   ],
+  "leanRef": "qou:FormalGroups.distribution_algebra_every_item",
   "text": "distribution-algebra-proof.md",
   "provenance": "authored"
 }

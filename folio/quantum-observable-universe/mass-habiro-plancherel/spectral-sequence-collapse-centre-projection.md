@@ -8,7 +8,7 @@ and the mass is read off this basis one idempotent at a time.
 
 The single-level mass of
 [categorical mass as Markov trace](#prop:categorical-mass-markov) is the
-absolute value of the Jones–Markov trace of $\rho(\beta_\mathcal{K})$. On
+Jones–Markov trace of $\rho(\beta_\mathcal{K})$. On
 the irreducible summand $S_\lambda$ that trace is the multiple
 $y_\lambda \chi_\lambda$ of the character
 ([the Jones–Markov trace](#thm:jones-markov-trace)), so
