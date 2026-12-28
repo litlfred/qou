@@ -76,7 +76,7 @@ variable (Y y) in
 /-- The singular simplicial set of the loop space, mapped to the fibre of the path fibration. -/
 noncomputable def loopToFibre : toSSet.obj (loopSpace Y y) ⟶
     (fibre (toSSet.map (endpoint Y y)) ((toSSet.map (endpoint Y y)).app _ pathVertex) : SSet.{u}) where
-  app m s := ⟨(toSSet.map (loopIncl Y y)).app m s, ULift.ext _ _ (TopCat.hom_ext
+  app m s := ⟨(toSSet.map (loopIncl Y y)).app m s, ULift.ext (TopCat.hom_ext
     (ContinuousMap.ext fun t => (show Path y y from ConcreteCategory.hom s.down t).target))⟩
   naturality _ _ _ := rfl
 

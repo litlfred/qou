@@ -144,7 +144,7 @@ theorem powerLaw_int : PowerLaw k (ULift.{u} (Multiplicative ℤ)) := by
     refine MonoidHom.ext fun ⟨x⟩ => ?_
     change f (FreeGroup.of PUnit.unit ^ Multiplicative.toAdd x) = _
     rw [map_zpow, FreeGroup.lift_apply_of]
-    refine ULift.ext _ _ ?_
+    refine ULift.ext ?_
     change Multiplicative.ofAdd (1 : ℤ) ^ Multiplicative.toAdd x = x
     rw [← ofAdd_zsmul, zsmul_one, Int.cast_id, ofAdd_toAdd]
   refine PowerLaw.of_subsingleton fun n => ⟨fun x y => ?_⟩

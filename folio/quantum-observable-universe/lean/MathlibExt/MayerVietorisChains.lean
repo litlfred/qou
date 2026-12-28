@@ -53,6 +53,11 @@ def SubCpx.cpx (P : SubCpx k Y) : ChainComplex (ModuleCat.{u} k) ℕ :=
       ext y : 2
       exact Subtype.ext (sbd_sbd n y.1))
 
+theorem SubCpx.cpx_d (P : SubCpx k Y) (n : ℕ) :
+    P.cpx.d (n + 1) n = ModuleCat.ofHom ((sbd n).restrict (P.bd_mem n)) :=
+  ChainComplex.of_d (fun n => ModuleCat.of k (P.N n))
+    (fun n => ModuleCat.ofHom ((sbd n).restrict (P.bd_mem n))) n
+
 /-- Chains on the sieve `A`. -/
 abbrev onSet (A : Sieve Y) (n : ℕ) : Submodule k (SC Y k n) := Csm A k n
 
@@ -101,11 +106,17 @@ def prodCpx (A B : Sieve Y) : ChainComplex (ModuleCat.{u} k) ℕ :=
       refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
       exact Prod.ext (Subtype.ext (sbd_sbd n x.1.1)) (Subtype.ext (sbd_sbd n x.2.1)))
 
+theorem prodCpx_d (A B : Sieve Y) (n : ℕ) :
+    (prodCpx k A B).d (n + 1) n = ModuleCat.ofHom (prodD A B n) :=
+  ChainComplex.of_d (fun n => ModuleCat.of k (onSet (k := k) A n × onSet (k := k) B n))
+    (fun n => ModuleCat.ofHom (prodD A B n)) n
+
 /-- `x ↦ (x, -x)`. -/
 def mvF (A B : Sieve Y) (n : ℕ) :
     onSet (k := k) (A.inf B) n →ₗ[k] onSet (k := k) A n × onSet (k := k) B n :=
-  (Submodule.inclusion (onSet_mono (fun _ => And.left) n)).prod
-    (-Submodule.inclusion (onSet_mono (fun _ => And.right) n))
+  (Submodule.inclusion (onSet_mono (A := A.inf B) (B := A) (fun _ h => h.1) n)).prod
+    ((-LinearMap.id : SC Y k n →ₗ[k] SC Y k n).restrict fun _ hx =>
+      neg_mem (onSet_mono (A := A.inf B) (B := B) (fun _ h => h.2) n hx))
 
 /-- `(a, b) ↦ a + b`. -/
 def mvG (A B : Sieve Y) (n : ℕ) :
@@ -151,6 +162,7 @@ variable (k) in
 /-- `x ↦ (x, -x)` as a chain map. -/
 def mvFHom (A B : Sieve Y) : (onSetCpx k (A.inf B)).cpx ⟶ prodCpx k A B :=
   ChainComplex.ofHom (fun n => ModuleCat.ofHom (mvF A B n)) (fun n => by
+    rw [prodCpx_d, SubCpx.cpx_d]
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
     refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
     · rfl
@@ -160,6 +172,7 @@ variable (k) in
 /-- `(a, b) ↦ a + b` as a chain map. -/
 def mvGHom (A B : Sieve Y) : prodCpx k A B ⟶ (smallCpx k A B).cpx :=
   ChainComplex.ofHom (fun n => ModuleCat.ofHom (mvG A B n)) (fun n => by
+    rw [prodCpx_d, SubCpx.cpx_d]
     refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)
     exact map_add (sbd n) x.1.1 x.2.1)
 
@@ -190,13 +203,15 @@ def fullCpx : ChainComplex (ModuleCat.{u} k) ℕ :=
     (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => sbd_sbd n y))
 
 theorem fullCpx_d (n : ℕ) : (fullCpx k Y).d (n + 1) n = ModuleCat.ofHom (sbd n) :=
-  ChainComplex.of_d _ _ _ n
+  ChainComplex.of_d (fun n => ModuleCat.of k (SC Y k n)) (fun n => ModuleCat.ofHom (sbd n)) n
 
 variable (k) in
 /-- The inclusion of a subcomplex. -/
 def SubCpx.incl (P : SubCpx k Y) : P.cpx ⟶ fullCpx k Y :=
   ChainComplex.ofHom (fun n => ModuleCat.ofHom (P.N n).subtype)
-    (fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
+    (fun _ => by
+      rw [fullCpx_d, SubCpx.cpx_d]
+      exact ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
 
 variable {U : Sieve Y} (hU : ∀ {n : ℕ} (σ : Y.S n), ∃ r, Leb U σ r)
 
@@ -208,7 +223,9 @@ include hU in
 /-- The retraction `ρ` as a chain map onto the small chains. -/
 def ρHom : fullCpx k Y ⟶ (smallU k U).cpx :=
   ChainComplex.ofHom (fun n => ModuleCat.ofHom ((ρ U n).codRestrict _ (ρ_mem hU n)))
-    (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => Subtype.ext (sbd_ρ n y)))
+    (fun n => by
+      rw [fullCpx_d, SubCpx.cpx_d]
+      exact ModuleCat.hom_ext (LinearMap.ext fun y => Subtype.ext (sbd_ρ n y)))
 
 /-- `D` as data for a null-homotopic map. -/
 def Dhom : ∀ i j, (ComplexShape.down ℕ).Rel j i → ((fullCpx k Y).X i ⟶ (fullCpx k Y).X j) :=
@@ -216,8 +233,8 @@ def Dhom : ∀ i j, (ComplexShape.down ℕ).Rel j i → ((fullCpx k Y).X i ⟶ (
     have : n + 1 = m := h
     subst this; rfl)
 
-theorem Dhom_eq (n : ℕ) : Dhom (k := k) (Y := Y) (U := U) n (n + 1) rfl = ModuleCat.ofHom (D U n) := by
-  simp [Dhom]
+theorem Dhom_eq (n : ℕ) : Dhom (k := k) (Y := Y) (U := U) n (n + 1) rfl = ModuleCat.ofHom (D U n) :=
+  Category.comp_id _
 
 include hU in
 theorem id_sub_eq_nullHomotopic :

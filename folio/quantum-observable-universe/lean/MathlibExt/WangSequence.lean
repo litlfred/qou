@@ -40,7 +40,7 @@ def sh (x : ULift.{u} ℤ) : ULift.{u} ℤ := ⟨x.down + 1⟩
 theorem sh_injective : Function.Injective sh := fun x y h => by
   have := congrArg ULift.down h
   simp only [sh] at this
-  exact ULift.ext _ _ (by omega)
+  exact ULift.ext (by omega)
 
 variable (k) in
 /-- The map `t - 1` on `k[ℤ]`. -/

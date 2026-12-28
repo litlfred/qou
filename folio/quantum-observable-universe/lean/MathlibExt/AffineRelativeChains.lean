@@ -34,6 +34,12 @@ open CategoryTheory MathlibExt.SingularSubdivision MathlibExt.SmallSingularChain
 universe u
 variable {k : Type u} [CommRing k] {Y : AffineSimplicial.{u}}
 
+/-- The additive group of a submodule of a free module. It is the one Mathlib gives; stating it for
+`α →₀ k` lets instance search find it. -/
+instance (priority := high) instAddCommGroupSubFree {R α : Type*} [Ring R]
+    (S : Submodule R (α →₀ R)) : AddCommGroup S :=
+  { S.addCommMonoid, Submodule.addCommGroup S with }
+
 /-- `P ≤ Q` degreewise. -/
 def Le (P Q : SubCpx k Y) : Prop := ∀ n, P.N n ≤ Q.N n
 
@@ -66,15 +72,24 @@ def relCpx (P Q : SubCpx k Y) : ChainComplex (ModuleCat.{u} k) ℕ :=
     (fun n => ModuleCat.ofHom (relD P Q n))
     (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => relD_relD P Q n y))
 
+theorem relCpx_d (P Q : SubCpx k Y) (n : ℕ) :
+    (relCpx P Q).d (n + 1) n = ModuleCat.ofHom (relD P Q n) :=
+  ChainComplex.of_d (fun n => ModuleCat.of k (Q.N n ⧸ relN P Q n))
+    (fun n => ModuleCat.ofHom (relD P Q n)) n
+
 /-- The inclusion of `P` in `Q` as a map of complexes. -/
 def inclLe {P Q : SubCpx k Y} (h : Le P Q) : P.cpx ⟶ Q.cpx :=
   ChainComplex.ofHom (fun n => ModuleCat.ofHom (Submodule.inclusion (h n)))
-    (fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
+    (fun _ => by
+      rw [SubCpx.cpx_d, SubCpx.cpx_d]
+      exact ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
 
 /-- The projection of `Q` onto `Q / P`. -/
 def proj (P Q : SubCpx k Y) : Q.cpx ⟶ relCpx P Q :=
   ChainComplex.ofHom (fun n => ModuleCat.ofHom (relN P Q n).mkQ)
-    (fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
+    (fun _ => by
+      rw [SubCpx.cpx_d, relCpx_d]
+      exact ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
 
 /-- The short complex `P → Q → Q / P`. -/
 def relSC {P Q : SubCpx k Y} (h : Le P Q) : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
@@ -109,9 +124,11 @@ theorem relN_comap (hP : Le P P') (hQ : Le Q Q') (n : ℕ) :
 /-- The map of relative complexes induced by `P ≤ P'`, `Q ≤ Q'`. -/
 def relMap (hP : Le P P') (hQ : Le Q Q') : relCpx P Q ⟶ relCpx P' Q' :=
   ChainComplex.ofHom (fun n => ModuleCat.ofHom (Submodule.mapQ _ _ (Submodule.inclusion (hQ n)) (relN_comap hP hQ n)))
-    (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => by
+    (fun n => by
+      rw [relCpx_d, relCpx_d]
+      refine ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
       induction y using Submodule.Quotient.induction_on with
-      | H x => rfl))
+      | H x => rfl)
 
 theorem relMap_comp {P'' Q'' : SubCpx k Y} (hP : Le P P') (hQ : Le Q Q') (hP' : Le P' P'')
     (hQ' : Le Q' Q'') :
@@ -141,7 +158,6 @@ theorem relMap_quasiIso_of_bijective (hP : Le P P') (hQ : Le Q Q')
       (Submodule.mapQ _ _ (Submodule.inclusion (hQ n)) (relN_comap hP hQ n))) :
     QuasiIso (relMap hP hQ) := by
   have : ∀ n, IsIso ((relMap hP hQ).f n) := fun n => by
-    rw [relMap, ChainComplex.ofHom_f]
     exact (LinearEquiv.ofBijective _ (h n)).toModuleIso.isIso_hom
   have := HomologicalComplex.Hom.isIso_of_components (relMap hP hQ)
   infer_instance
@@ -160,8 +176,7 @@ def topIso : (topCpx k Y).cpx ≅ fullCpx k Y :=
   HomologicalComplex.Hom.isoOfComponents (fun n => (Submodule.topEquiv).toModuleIso)
     (fun i j hij => by
       obtain rfl : i = j + 1 := hij.symm
-      dsimp only [SubCpx.cpx]
-      rw [ChainComplex.of_d, fullCpx_d]
+      rw [SubCpx.cpx_d, fullCpx_d]
       exact ModuleCat.hom_ext (LinearMap.ext fun _ => rfl))
 
 theorem inclLe_refl (P : SubCpx k Y) : inclLe (fun n => le_refl (P.N n)) = 𝟙 P.cpx := by
@@ -181,7 +196,7 @@ theorem quasiIso_inclLe_top (hU : ∀ {n : ℕ} (σ : Y.S n), ∃ r, Leb U σ r)
     ext n : 1
     exact ModuleCat.hom_ext (LinearMap.ext fun _ => rfl)
   rw [this]
-  infer_instance
+  exact (smallHomotopyEquiv hU).quasiIso_hom
 
 variable (A B : Sieve Y)
 
