@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T07:13:57Z",
- "generatedBy": "preview-index.yml run 52245663388",
+ "generatedAt": "2026-12-28T07:34:20Z",
+ "generatedBy": "preview-index.yml run 52248790273",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,33 +30,58 @@
  },
  "prs": [
   {
-   "number": 21192,
-   "title": "One Lean theorem for every item on seven pages: Lagrangian duality, linear programming, cascade termination",
-   "stage": "merge",
+   "number": 21246,
+   "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
+   "stage": "draft",
    "labels": [
-    "ready-to-merge"
+    "preview"
    ],
-   "head": "d2b7032eb2dd0207c57eab304b2a1e3fab279586",
-   "branch": "claude/seven-pages-finite-duality-g0novz",
-   "updatedAt": "2026-12-28T07:13:14Z",
-   "createdAt": "2026-12-28T05:03:55Z",
+   "head": "bac73722536583a5b958420b0d80650eb90bc358",
+   "branch": "claude/pair-coordinates-20261228",
+   "updatedAt": "2026-12-28T07:33:40Z",
+   "createdAt": "2026-12-28T07:18:13Z",
    "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
+   "thread": {}
   },
   {
-   "number": 21181,
-   "title": "Five proof sketches replaced by proofs (Langlands, abelianisation, spectral Sobolev)",
-   "stage": "merge",
+   "number": 21245,
+   "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two",
+   "stage": "draft",
    "labels": [
-    "ready-to-merge"
+    "preview"
    ],
-   "head": "53b82caba85ee2cd3037b18907def9e27094c4cb",
-   "branch": "claude/langlands-sketches",
-   "updatedAt": "2026-12-28T07:12:46Z",
-   "createdAt": "2026-12-28T04:34:31Z",
+   "head": "17519ab3f4a34e0437ae673235ad5d7beb7e97c2",
+   "branch": "claude/time-step-counts-20261228",
+   "updatedAt": "2026-12-28T07:33:39Z",
+   "createdAt": "2026-12-28T07:18:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21244,
+   "title": "Time 2 of 4: the fibre loop is the shadow of time; the thermal circle is a second circle",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "70859c4a8e9f296b7c258363262315fd608d58fe",
+   "branch": "claude/time-loop-shadow-20261228",
+   "updatedAt": "2026-12-28T07:33:38Z",
+   "createdAt": "2026-12-28T07:18:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21243,
+   "title": "Time 1 of 4: the order of the braid word is the arrow; the mirror reverses the clock",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d27809c83b6fd0d734319917cb52bf50259cbd0e",
+   "branch": "claude/project-thread-woydgz",
+   "updatedAt": "2026-12-28T07:33:38Z",
+   "createdAt": "2026-12-28T07:18:09Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -65,9 +90,9 @@
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "45c0b35f1a44e04a55715c9cb9924329c94edeae",
+   "head": "9ce8e4980786ec7fa6a07ebe0ab4402acde901bf",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T07:12:07Z",
+   "updatedAt": "2026-12-28T07:25:47Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
@@ -80,10 +105,61 @@
    "title": "Twenty-two pages: one Lean theorem states every item (three batches)",
    "stage": "draft",
    "labels": [],
-   "head": "75f73473f69b0b9618b1b1e2fb2254da25d1d438",
+   "head": "85ede44eb3d10bb43472c9a833ad9021df1a00e5",
    "branch": "claude/twenty-two-pages-one-theorem-each-g0novz",
-   "updatedAt": "2026-12-28T07:11:11Z",
+   "updatedAt": "2026-12-28T07:23:59Z",
    "createdAt": "2026-12-28T06:40:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21213,
+   "title": "Row F32: the mass relations exclude the normaliser [3]_q!",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "246523d8cf30bdabbe0616a8c800688de672388a",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-28T07:16:44Z",
+   "createdAt": "2026-12-28T05:46:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 21235,
+   "title": "Lean: a local homothety from a model makes a nearly K\u00e4hler 6-manifold a finite quotient of it; the four models are simply connected",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1328ce2bd6db1ba9f8638f82a5a7fd33d666112b",
+   "branch": "claude/project-thread-e5cdx0-nk25",
+   "updatedAt": "2026-12-28T07:15:10Z",
+   "createdAt": "2026-12-28T06:41:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21192,
+   "title": "One Lean theorem for every item on seven pages: Lagrangian duality, linear programming, cascade termination",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d2b7032eb2dd0207c57eab304b2a1e3fab279586",
+   "branch": "claude/seven-pages-finite-duality-g0novz",
+   "updatedAt": "2026-12-28T07:13:14Z",
+   "createdAt": "2026-12-28T05:03:55Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -187,23 +263,6 @@
    }
   },
   {
-   "number": 21235,
-   "title": "Lean: a local homothety from a model makes a nearly K\u00e4hler 6-manifold a finite quotient of it; the four models are simply connected",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e3328cc69ce19bc6341f032348aa2e4239c9dbd8",
-   "branch": "claude/project-thread-e5cdx0-nk25",
-   "updatedAt": "2026-12-28T06:41:55Z",
-   "createdAt": "2026-12-28T06:41:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
    "number": 21230,
    "title": "owner-rulings: five helpers and a final-build merge pause for the Lean v4.35 port",
    "stage": "ready",
@@ -231,23 +290,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   }
-  },
-  {
-   "number": 21213,
-   "title": "Row F32: the mass relations exclude the normaliser [3]_q!",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3402aeaa12364eb8e309eeaf2221eca14ce9e3de",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T06:11:16Z",
-   "createdAt": "2026-12-28T05:46:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
    }
   },
   {

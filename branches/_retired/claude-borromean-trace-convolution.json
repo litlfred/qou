@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-borromean-trace-convolution",
+  "branch": "claude/borromean-trace-convolution",
+  "pr": 21190,
+  "prClosedAt": "2026-12-28T05:55:52Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T07:23:41Z",
+    "commit": "aa58f38506522de92fe9b8a4a8cd6a275f55e089",
+    "base": "babdb1a7d75819a7eccb935c7e8e5f294b7542ec",
+    "builder": "agent"
+  }
+}
