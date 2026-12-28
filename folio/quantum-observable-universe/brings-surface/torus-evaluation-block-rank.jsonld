@@ -24,6 +24,7 @@
     "genus",
     "structural-obstruction"
   ],
+  "leanRef": "qou:QOU.BraidKnot.TorusEvaluation.torus_evaluation_every_item",
   "text": "torus-evaluation-block-rank.md",
   "provenance": "authored"
 }
