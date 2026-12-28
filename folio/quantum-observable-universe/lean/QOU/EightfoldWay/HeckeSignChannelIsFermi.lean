@@ -187,32 +187,35 @@ theorem sym_one_iff (f : Fin n → Fin n → ℚ) :
 the `-q⁻¹` channel iff its index-reversed state is in the `-q` channel (the sign channel at
 `q⁻¹`).  So the mirror maps a two-strand wedge to a two-strand wedge: it does not move a state
 between degree `k` and degree `n - k`, and cannot exchange the even and odd exterior parts. -/
-theorem sign_mirror_iff_rev {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
-    (f : Fin n → Fin n → K) :
+theorem sign_mirror_iff_rev {q : K} (hq : IsUnit q) (f : Fin n → Fin n → K) :
     IsSignState q f ↔ IsSignState (Ring.inverse q) (fun k l => f (Fin.rev k) (Fin.rev l)) := by
-  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
-  have hq' : IsUnit (Ring.inverse q) := isUnit_of_mul_eq_one_right _ _ h1
-  have h2' : IsUnit (Ring.inverse q ^ 2 + 1) := by
-    have : (q ^ 2 + 1) * Ring.inverse q ^ 2 = Ring.inverse q ^ 2 + 1 := by
-      linear_combination (Ring.inverse q * q + 1) * h1
-    exact this ▸ h2.mul (hq'.pow 2)
-  have hii : Ring.inverse (Ring.inverse q) = q :=
-    Ring.inverse_unit (⟨Ring.inverse q, q, by rw [mul_comm]; exact h1, h1⟩ : Kˣ)
-  rw [sign_iff hq h2, sign_iff hq' h2', hii]
+  obtain ⟨u, rfl⟩ := hq
+  have hi : Ring.inverse (Ring.inverse (u : K)) = u := by
+    rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  have h1 : (u : K) * Ring.inverse (u : K) = 1 := Ring.mul_inverse_cancel _ u.isUnit
+  unfold IsSignState braid
+  rw [hi]
   constructor
-  · rintro ⟨hd, ho⟩
-    refine ⟨fun k => hd _, fun k l hkl => ?_⟩
-    have hr : Fin.rev l < Fin.rev k := Fin.rev_lt_rev.mpr hkl
-    have := ho _ _ hr
-    rw [this]
-    linear_combination (-f (Fin.rev l) (Fin.rev k)) * h1
-  · rintro ⟨hd, ho⟩
-    refine ⟨fun k => by simpa using hd (Fin.rev k), fun k l hkl => ?_⟩
-    have hr : Fin.rev l < Fin.rev k := Fin.rev_lt_rev.mpr hkl
-    have := ho _ _ hr
-    simp only [Fin.rev_rev] at this
-    rw [this]
-    linear_combination (-f l k) * h1
+  · intro h k l
+    have a := h (Fin.rev k) (Fin.rev l)
+    have b := h (Fin.rev l) (Fin.rev k)
+    simp only [Fin.rev_inj, Fin.rev_lt_rev] at a b
+    rcases lt_trichotomy k l with c | rfl | c
+    · simp only [c.ne, c.ne', c, c.not_gt, if_true, if_false] at a b ⊢
+      linear_combination (u:K) * b - f (Fin.rev l) (Fin.rev k) * h1
+    · simp only [if_true] at a ⊢; linear_combination a
+    · simp only [c.ne, c.ne', c, c.not_gt, if_true, if_false] at a b ⊢
+      linear_combination a
+  · intro h k l
+    have a := h (Fin.rev k) (Fin.rev l)
+    have b := h (Fin.rev l) (Fin.rev k)
+    simp only [Fin.rev_inj, Fin.rev_lt_rev, Fin.rev_rev] at a b
+    rcases lt_trichotomy k l with c | rfl | c
+    · simp only [c.ne, c.ne', c, c.not_gt, if_true, if_false] at a b ⊢
+      linear_combination Ring.inverse (u:K) * b - f l k * h1
+    · simp only [if_true] at a ⊢; linear_combination a
+    · simp only [c.ne, c.ne', c, c.not_gt, if_true, if_false] at a b ⊢
+      linear_combination a
 
 /-- **The Hecke sign channel is Fermi exchange.** For the two-strand braiding `σ` on coefficients:
 1. `σ² = (q - q⁻¹) σ + 1`, and both `q` and `-q⁻¹` occur: `e_i ⊗ e_i` is in the `q` channel and
@@ -232,10 +235,10 @@ theorem hecke_sign_channel_is_fermi {q : K} (hq : IsUnit q) :
       (∀ k, f k k = 0) ∧ ∀ k l, k < l → f l k = -Ring.inverse q * f k l) ∧
     (∀ f : Fin n → Fin n → K, IsSymState q f ↔ ∀ k l, k < l → f l k = q * f k l) ∧
     (∀ f : Fin n → Fin n → K, IsSignState (1 : K) f ↔ ∀ i j, f j i = -f i j) ∧
-    (IsUnit (q ^ 2 + 1) → ∀ f : Fin n → Fin n → K, IsSignState q f ↔
+    (∀ f : Fin n → Fin n → K, IsSignState q f ↔
       IsSignState (Ring.inverse q) (fun k l => f (Fin.rev k) (Fin.rev l))) := by
   refine ⟨⟨braid_hecke hq, diag_isSym q, fun i j hij k l => ?_⟩, fun h2 f => sign_iff hq h2 f,
-    fun f => sym_iff hq f, fun f => ?_, fun h2 f => sign_mirror_iff_rev hq h2 f⟩
+    fun f => sym_iff hq f, fun f => ?_, fun f => sign_mirror_iff_rev hq f⟩
   · have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
     have hne := hij.ne
     unfold braid
