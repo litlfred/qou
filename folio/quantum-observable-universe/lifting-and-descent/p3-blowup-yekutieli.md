@@ -7,15 +7,12 @@ $$
   \to \mathfrak{G}_n
   \to 1,
 $$
-each with obstruction class $\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$ ([quantum characteristic classes](#def:quantum-characteristic-classes)).
+so that every object $x$ of level $n$ has an obstruction class $\kappa_n(x) \in H^2(\mathcal{S}, \mathcal{B})$ ([quantum characteristic classes](#def:quantum-characteristic-classes)). By [quantum lifting](#prop:yekutieli-lifting), $\kappa_n(x) = 0$ exactly when $x$ lifts to an object of level $n+1$.
 
-A velocity field $v$ on the state bundle $\mathcal{S}$ is **smooth through the tower** if it lifts through the entire tower, that is, if it admits a compatible representative at every level $A_n$. The **obstruction level** of $v$ is
+A velocity field $v$ on the state bundle $\mathcal{S}$, that is, an object of level $0$, is **smooth through the tower** if there is a compatible sequence $v = v_0, v_1, v_2, \dots$ in which $v_{n+1}$ is a lift of $v_n$ for every $n$. The **obstruction level** of $v$ is
 $$
-  n^*(v) = \min\{\, n \geq 0 : \kappa_n(v) \neq 0 \,\},
+  n^*(v) = \min\{\, n \geq 0 : v \text{ has no lift to level } n+1 \,\},
 $$
-with $n^*(v) = \infty$ when no such $n$ exists. By [quantum lifting](#prop:yekutieli-lifting), applied level by level, $v$ is smooth through the tower exactly when $\kappa_n(v) = 0$ for all $n \geq 0$, that is, when $n^*(v) = \infty$:
-$$
-  v \text{ smooth through the tower}
-  \quad\Longleftrightarrow\quad
-  \kappa_n(v) = 0 \ \ \forall n \geq 0.
-$$
+with $n^*(v) = \infty$ when no such $n$ exists.
+
+The class $\kappa_n(v_n)$ is a function of $v_n$, that is, of $v$ and of the lifts chosen at the levels $1, \dots, n$. It can vanish for one choice and not for another. [Lifting through a tower](#prop:tower-lifting-obstruction) says when the classes decide smoothness, and when $n^*(v) = \infty$ implies it.

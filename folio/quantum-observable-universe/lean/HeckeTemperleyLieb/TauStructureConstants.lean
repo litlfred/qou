@@ -52,8 +52,8 @@ one.  Both are `Tw_mul_Tw` under the length hypothesis the descent supplies.
 `det(τ-Gram) ≠ 0` for every `q ≠ 0` is **not** semisimplicity, which fails at
 roots of unity.  It is Frobenius-ness.  The Schur-element criterion needs, in
 addition, that `τ`'s Wedderburn weights are `1/s_λ`; that identification is
-where `q` enters and is not here.  `SchurElementCriterion` remains a cited class
-with no instance.
+where `q` enters and is not here.  The criterion is
+`isSemisimpleRing_hecke_iff_schur` in `BraidKnotOctonion.SchurElementSemisimple`.
 -/
 
 namespace QOU.Hecke.TwBasis
