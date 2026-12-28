@@ -25,7 +25,7 @@
     "contiguity-recurrence",
     "fibre-level"
   ],
-  "leanRef": "qou:QBesselContiguityRecurrence.qbessel_first_kind_coeff_closed_form",
+  "leanRef": "qou:QBesselContiguityRecurrence.jackson_every_item",
   "text": "jackson-q-bessel-contiguity-recurrence.md",
   "provenance": "authored"
 }

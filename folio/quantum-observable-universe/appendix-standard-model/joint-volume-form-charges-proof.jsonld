@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.JointVolumeForm.crossing_quadratic",
+  "leanRef": "qou:QOU.EightfoldWay.JointVolumeForm.joint_forms_every_item",
   "text": "joint-volume-form-charges-proof.md",
   "provenance": "authored"
 }

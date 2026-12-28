@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/lem-bar-involution-parity-decomposition",
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],
+  "leanRef": "qou:QOU.Mass.parity_decomposition_every_item",
   "text": "bar-involution-parity-decomposition-proof.md",
   "provenance": "authored"
 }

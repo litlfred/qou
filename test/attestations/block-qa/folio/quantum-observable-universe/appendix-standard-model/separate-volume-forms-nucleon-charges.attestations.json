@@ -22,6 +22,22 @@
         "reviewed_at": "2026-12-26T13:39:13.930584Z",
         "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
         "evidence": "Items 1-4 (md:1-6) = folio/quantum-observable-universe/lean/QOU/EightfoldWay/ChargeVersusVolumeForms.lean fibre_charge (form (0,1;-q',0), 1-q' non-zero-divisor, charges diag(t,-t)), colour_charge (sum over 3 colours = 0 => 3c=0), nucleon_charges/neutron_neutral_iff (lean.ref), hypercharge_not_separate. The Leibniz-rule step (a charge acts on a top exterior power by the sum of line charges) is the modelling step, stated in the statement's definition of an additive charge and in the proof; the Lean takes that sum as its hypothesis. Not vacuous for what is claimed. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "237cf6ebd9ac",
+          "ts": "5cd49dcdd572",
+          "lean": "b8985f4918f6",
+          "lean_statement": "2d064157a0b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2aba4c34c7dfc0d178e37185c46afb1dffdae889",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

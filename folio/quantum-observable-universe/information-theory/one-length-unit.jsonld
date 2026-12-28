@@ -24,7 +24,7 @@
     "compton-length",
     "units"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.LengthDimensionalAnalysis.length_exponents_unique",
+  "leanRef": "qou:QOU.FluidDynamics.LengthDimensionalAnalysis.length_unit_every_item",
   "text": "one-length-unit.md",
   "provenance": "authored"
 }

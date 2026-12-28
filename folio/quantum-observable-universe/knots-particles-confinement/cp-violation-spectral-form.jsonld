@@ -27,7 +27,7 @@
     "writhe",
     "one-dimensional-character"
   ],
-  "leanRef": "qou:QOU.Observations.CPWritheRatio.alt_mul_pow_pos",
+  "leanRef": "qou:QOU.Observations.CPWritheRatio.writhe_ratio_every_item",
   "text": "cp-violation-spectral-form.md",
   "provenance": "authored"
 }
