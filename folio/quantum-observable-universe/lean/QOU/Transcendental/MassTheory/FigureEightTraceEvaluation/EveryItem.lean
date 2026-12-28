@@ -19,6 +19,7 @@ namespace QOU.Transcendental.MassTheory.FigureEightTraceEvaluation
 
 open Filter Topology _root_.ClausenFunctionMathlibFiller QOU.BraidKnot.FigureEightRow
 open QOU.Archimedean.KnotComplementPoincare QOU.Archimedean.KnotComplementVolume QOU.Archimedean.HyperbolicManifoldVolume
+open QOU.IwahoriHecke.TensorMarkovModel QOU.IwahoriHecke.TensorTemperleyLieb
 open QOU.Archimedean.IdealPoincareGlobalStep QOU.Transcendental.MassTheory.SymQIntReciprocalBound
 
 /-- The quantum trace at a real number `q > 0`. -/
@@ -29,7 +30,8 @@ noncomputable abbrev qTrAt (q : Set.Ioi (0 : ℝ)) := qTr (q := ((q : ℝ) : ℂ
 1. `Li₂^q(z) = Σ_{n ≥ 1} zⁿ / (n [n]_q)` with the symmetric `q`-integers.
 2. The four diagrams `c_{ij}` without through strands are a basis of a two-sided ideal of `TL_4(δ)`; `e` is the unit of the ideal,
    and is central.
-3. `tr_q(x) = tr(K^{⊗4} x)` on `V^{⊗4}` is cyclic, a closed loop has the value `δ`, and `tr_q(c_{ij}) = δ^{loops}`.
+3. `tr_q(x) = tr(K^{⊗4} x)` on `V^{⊗4}`, where `K^{⊗4} = q⁻⁴ W` and `W` has the weights `1, q²` at each site.
+   It is cyclic, a closed loop has the value `δ`, and `tr_q(c_{ij}) = δ^{loops}`.
 4. `tr_q(e) = 2` and `tr_q(e · Li₂^q(ζ₆)) = 2 Li₂^q(ζ₆)`.
 5. `Im tr_q(e · Li₂^q(ζ₆)) → 2 Cl₂(π/3)` as `q → 1`.
 6. `2 Cl₂(π/3)` is the volume of `ℍ³` modulo Riley's group of the figure-eight knot. -/
@@ -42,6 +44,8 @@ theorem figure_eight_row_every_item :
       (∀ x, ∀ y ∈ cell δ, x * y ∈ cell δ ∧ y * x ∈ cell δ) ∧
       (cellIdem δ ∈ cell δ ∧ ∀ y ∈ cell δ, cellIdem δ * y = y ∧ y * cellIdem δ = y) ∧
       (∀ x, x * cellIdem δ = cellIdem δ * x) ∧
+      (∀ x, qTrAt q x = Ring.inverse ((q : ℝ) : ℂ) ^ 4 *
+        (W ((q : ℝ) : ℂ) 4 * tlRep (Complex.ofReal_ne_zero.mpr (ne_of_gt q.2)).isUnit 3 x).trace) ∧
       (∀ x y, qTrAt q (x * y) = qTrAt q (y * x)) ∧
       qTrAt q 1 = δ ^ 4 ∧
       (∀ i j, qTrAt q (c δ i j) = gram δ i j) ∧
@@ -76,8 +80,8 @@ theorem figure_eight_row_every_item :
       calc q⁻¹ * q⁻¹ ^ k * (q ^ 2) ^ (k + 1) = (q * q⁻¹) * (q ^ k * q⁻¹ ^ k) * q ^ (k + 1) := by ring
         _ = _ := by rw [h1, h3]; ring
     linear_combination q⁻¹ * q⁻¹ ^ k * h2 + h5
-  · obtain ⟨_, h2, h3, _, h5, _, h7, h8, h9, h10, h11, h12⟩ := key q
-    exact ⟨h10, h2, h3, h5, h7, h8, h9, h11, h12 _⟩
+  · obtain ⟨_, h2, h3, _, h5, h6, h7, h8, h9, h10, h11, h12⟩ := key q
+    exact ⟨h10, h2, h3, h5, h6, h7, h8, h9, h11, h12 _⟩
   · have h := ((tendsto_im_Li2qC (Real.pi / 3)).const_mul 2).comp
       (continuous_subtype_val.tendsto (⟨1, Set.mem_Ioi.mpr one_pos⟩ : Set.Ioi (0 : ℝ)))
     refine h.congr fun q => ?_
