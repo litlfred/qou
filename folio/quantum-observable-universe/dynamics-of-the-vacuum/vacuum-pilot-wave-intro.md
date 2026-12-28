@@ -1,0 +1,7 @@
+The pairing opens a second process from the vacuum, lets it go around the first, and closes it. This section stops halfway, when the pair of strands has been opened and nothing has been closed.
+
+The open pair is the [pilot wave](#def:pilot-wave) of the process. It leaves one event on two strands, the wave on one and its conjugate on the other. An observer on either strand sees [the same pair](#prop:pilot-wave-triangle), so the event and its two sides form a triangle. The cup makes this triangle, and the cap makes its mirror image, in which a wave and its conjugate are absorbed together.
+
+Two pilot waves can be [joined](#prop:pilot-waves-joined). Joined end to end with no turn they are a plain strand, and nothing has been measured. Joined after going once around each other they give the pairing, on one particle or on the other, according to which pair the last cap closes.
+
+The name is taken from the theory of de Broglie and Bohm \cite{bohm1952}, where a guiding layer carries the dynamics and the observed quantities are read off from it. Here the wave is an element of the algebra $Y \otimes Y^{*}$, and closing it reads off a trace; the theorem on the [closed trace](#thm:mass-is-closed-trace), later in this volume, makes that precise. In the study of quantum protocols the same pair is the state that carries a process \cite{abramsky-coecke2004}. That a physical event emits such a pair is a reading, and it is not used in any proof.

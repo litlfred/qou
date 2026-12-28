@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cramer1986",
+  "type": "article-journal",
+  "title": "The transactional interpretation of quantum mechanics",
+  "author": [
+    {
+      "family": "Cramer",
+      "given": "John G."
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "volume": "58",
+  "issue": "3",
+  "page": "647-687",
+  "DOI": "10.1103/RevModPhys.58.647",
+  "URL": "https://doi.org/10.1103/RevModPhys.58.647"
+}

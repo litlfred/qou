@@ -17724,6 +17724,7 @@ import MathlibExt.CategoricalPairing
 import MathlibExt.PairProduction
 import MathlibExt.ThreeStrandPairs
 import MathlibExt.PhotonReception
+import MathlibExt.PilotWave
 import MathlibExt.HeckeReception
 import MathlibExt.PairingInBases
 import MathlibExt.HeckePlaneReading

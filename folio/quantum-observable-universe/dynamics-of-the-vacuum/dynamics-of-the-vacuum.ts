@@ -186,6 +186,20 @@ export default chapter({
       ],
     }),
 
+    // Owner card 2026-12-28 22:26Z: the pilot wave enters in Volume I.
+    section({
+      title: "The pilot wave",
+      label: "sec:vacuum-pilot-wave",
+      blocks: [
+        "vacuum-pilot-wave-intro",
+        "pilot-wave",
+        "pilot-wave-triangle",
+        "pilot-wave-triangle-proof",
+        "pilot-waves-joined",
+        "pilot-waves-joined-proof",
+      ],
+    }),
+
     section({
       title: "The Lagrangian",
       label: "sec:vacuum-lagrangian",
