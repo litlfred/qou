@@ -1,31 +1,9 @@
-/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import Mathlib.MeasureTheory.Group.ModularCharacter
+import MathlibContrib.MeasureTheory.Analytic.Smearing.Unimodular
 
 /-!
-# A group without characters is unimodular
+# `QOU.Transcendental.MathlibExt.Smearing.Unimodular` (import shim)
 
-Archimedean step: T3 isMulRightInvariant_of_forall_hom
-
-On a locally compact group on which every homomorphism to `ℝ≥0` is trivial, left Haar measure is right invariant: the
-modular character is such a homomorphism.
+This module moved to `MathlibContrib.MeasureTheory.Analytic.Smearing.Unimodular` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.Smearing.Unimodular` lines keep working.
 -/
-
-set_option autoImplicit false
-
-noncomputable section
-
-namespace MathlibExt.Smearing
-
-open MeasureTheory Measure
-open scoped NNReal
-
-/-- **A locally compact group without characters is unimodular.** -/
-theorem isMulRightInvariant_of_forall_hom {G : Type*} [TopologicalSpace G] [Group G]
-    [IsTopologicalGroup G] [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]
-    (h : ∀ (χ : G →* ℝ≥0) (g : G), χ g = 1) (μ : MeasureTheory.Measure G) [IsHaarMeasure μ] [InnerRegular μ] :
-    μ.IsMulRightInvariant :=
-  ⟨fun g => by
-    rw [map_right_mul_eq_modularCharacterFun_smul μ g,
-      show modularCharacterFun g = 1 from h modularCharacter g, one_smul]⟩
-
-end MathlibExt.Smearing

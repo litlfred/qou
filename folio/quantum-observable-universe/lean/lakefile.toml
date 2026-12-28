@@ -80,7 +80,7 @@ rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
 [[require]]
 name = "mathlibContrib"
 git = "https://github.com/litlfred/mathlib4"
-rev = "dd271f97dc8fda6bd86dcf83a2c1f37d85e2576a"
+rev = "6de0180c78518e00b6f277199261e562faf974a4"
 subDir = "MathlibContrib"
 
 # Cross-paper dependency: Gröbner–Shirshov basis engine
