@@ -1,6 +1,6 @@
 import MathlibExt.WordLinkModel
 import Mathlib.Data.Nat.Factorial.Basic
-import QOU.QuantumGroup.SUqThreeHaarState
+import QOU.QuantumGroup.SUqThreeHaarExists
 import QOU.StandardModel.CubicalNoncommutingAreaLaw
 
 set_option autoImplicit false
@@ -25,7 +25,8 @@ written as a combination of words, one word in the matrix entries `u i j`, `(u i
 `3 ^ (2 (Rt + Rx) + 1) · (21/20) ^ (12 (Rt + Rx)) · ρ ^ (Rt Rx)` times the partition function in
 absolute value, and the partition function is not `0`. The bound does not depend on `q`, `n` or the
 lattice. The state `h` on a link is an argument. It may be any state invariant under the centre
-`ℤ/3`; `suq3_haar_area_law` is the case of the Haar state.
+`ℤ/3`; `suq3_haar_area_law` is the case of the Haar state. For `q ≠ 0` the Haar state exists
+(`exists_haarState`), and `suq3_wilson_area_law` has no assumption on the state.
 -/
 
 namespace QOU.StandardModel.SUqThreeAreaLaw
@@ -380,5 +381,25 @@ theorem suq3_haar_area_law {q : ℝ} {h : SUq3 q → ℂ} (hh : IsHaarState h) (
       3 ^ (2 * (Rt + Rx) + 1) * (21 / 20) ^ (12 * (Rt + Rx)) * ρ ^ (Rt * Rx) *
         ‖expect Y₀ (fun w => h (wordVal _ w)) (L.map (wilson n β ε Λ)).prod‖ :=
   suq3_area_law hh.isCentral n hβ hρ1 hβρ ε Λ Rt Rx hY hYs hL hall
+
+/-- The Haar state of `SU_q(3)`. -/
+noncomputable def haar {q : ℝ} (hq : q ≠ 0) : SUq3 q → ℂ := (exists_haarState hq).choose
+
+theorem isHaarState_haar {q : ℝ} (hq : q ≠ 0) : IsHaarState (haar hq) :=
+  (exists_haarState hq).choose_spec
+
+/-- **Area law for lattice `SU_q(3)` with the Haar state on each link**, for every real `q ≠ 0`,
+with no assumption on the state. -/
+theorem suq3_wilson_area_law {q : ℝ} (hq : q ≠ 0) (n : ℕ) {β ρ : ℝ}
+    (hβ : 0 ≤ β) (hρ1 : ρ ≤ 1) (hβρ : 27 * β ≤ ρ / 110) (ε : Fin 2 → T)
+    (Λ : Finset (Cell T (Fin 2))) (Rt Rx : ℕ) {Y₀ : Finset (Edge T (Fin 2))}
+    (hY : ∀ p, site ε Λ p ⊆ Y₀) (hYs : sides T (Fin 2) Rt Rx ⊆ Y₀) {L : List (cells Λ)}
+    (hL : L.Nodup) (hall : ∀ p, p ∈ L) :
+    expect Y₀ (fun w => haar hq (wordVal _ w)) (L.map (wilson n β ε Λ)).prod ≠ 0 ∧
+    ‖expect Y₀ (fun w => haar hq (wordVal _ w))
+        ((L.map (wilson n β ε Λ)).prod * trace (rword T (Fin 2) Rt Rx))‖ ≤
+      3 ^ (2 * (Rt + Rx) + 1) * (21 / 20) ^ (12 * (Rt + Rx)) * ρ ^ (Rt * Rx) *
+        ‖expect Y₀ (fun w => haar hq (wordVal _ w)) (L.map (wilson n β ε Λ)).prod‖ :=
+  suq3_haar_area_law (isHaarState_haar hq) n hβ hρ1 hβρ ε Λ Rt Rx hY hYs hL hall
 
 end QOU.StandardModel.SUqThreeAreaLaw

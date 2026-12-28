@@ -14,8 +14,8 @@ set_option autoImplicit false
 `IsCentral h` says that `h` is a state on the `*`-algebra `Alg E` and is invariant under the centre
 `ℤ/3`. `IsHaarState h` says that `h` is a state invariant under the comultiplication, written on words
 through its structure constants (`conv`), and
-`IsHaarState.isCentral` that such a state is central. For `SU_q(3)` a Haar state exists and is
-unique (Woronowicz 1987). That theorem is not proved here: `h` is an argument.
+`IsHaarState.isCentral` that such a state is central. For `SU_q(3)` with
+`q ≠ 0` a Haar state exists and is unique (`SUqThreeHaarExists`). Here `h` is an argument.
 
 `isCentral_average` shows that central states exist for every `E`: the mean of the three characters
 `u i j ↦ ω δ i j`. This one is supported on the centre and is not the Haar state.

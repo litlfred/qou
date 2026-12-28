@@ -5166,7 +5166,10 @@ import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneSchurOrthogonality
 import QOU.QuantumGroup.QuantumPlaneSchurPairing
 import QOU.QuantumGroup.Route4BraidedJet
+import QOU.QuantumGroup.SUqThreeConjugate
+import QOU.QuantumGroup.SUqThreeHaarExists
 import QOU.QuantumGroup.SUqThreeHaarState
+import QOU.QuantumGroup.SUqThreeHaarWords
 import QOU.QuantumGroup.SUqThreeStarAlgebra
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
@@ -5293,6 +5296,10 @@ import QOU.StandardModel.CubicalNeighbourhoods
 import MathlibExt.GroupRingLinkModel
 import MathlibExt.LocalWeightAreaBound
 import MathlibExt.NoncommutingAreaBound
+import MathlibExt.CoordinateProjection
+import MathlibExt.InvariantFunctionalPositive
+import MathlibExt.InvariantVectors
+import MathlibExt.PresentedFunctional
 import MathlibExt.StateOnWords
 import MathlibExt.WordLinkModel
 import QOU.StandardModel.CubicalNoncommutingAreaLaw

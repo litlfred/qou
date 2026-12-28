@@ -2,7 +2,7 @@
 
 Date: 2026-12-27. Bean qou-cfn1. This follows `2026-12-26-confinement-volume-uniform-area-law.md`. Lean, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`: `MathlibExt/{LocalWeightAreaBound,NoncommutingAreaBound,GroupRingLinkModel}.lean`, `QOU/StandardModel/CubicalNoncommutingAreaLaw.lean`.
 
-**Status.** The area law is proved at strong coupling without assuming that observables on a common link commute, uniformly in the size of the lattice. It holds for SU_q(3) with any real q, for every state on a link that is invariant under the centre, with constants that do not depend on q. The Haar state is such a state; its existence is cited (Woronowicz 1987) and not proved in Lean. Weak coupling stays open.
+**Status.** The area law is proved at strong coupling without assuming that observables on a common link commute, uniformly in the size of the lattice. It holds for SU_q(3) with any real q, for every state on a link that is invariant under the centre, with constants that do not depend on q. The Haar state is such a state. Its existence and uniqueness for q ≠ 0 are proved in Lean. Weak coupling stays open.
 
 ## Which step needed commutativity
 
@@ -67,9 +67,27 @@ Each hypothesis reduces to one fact about one link.
 
 **How states are written.** A state is a function that is additive and compatible with scalars, with h(1) = 1 and h(a*a) ≥ 0 (`IsState`). The comultiplication enters only through its values on words: Δ(u_ij) = Σ_k u_ik ⊗ u_kj, the same for the adjoints, and Δ of a product is the product. Invariance of h says that Σ h(b) a = h(w)·1 = Σ h(a) b for every word w with Δ(w) = Σ a ⊗ b (`IsHaarState`, `conv`). Words span the algebra, so this is the usual invariance.
 
-**What is assumed.** The existence of the Haar state of SU_q(3) for 0 < q ≤ 1 is Woronowicz's theorem. Mathlib has no Haar states of compact quantum groups, and the theorem is not proved here, so h is an argument. The theorem is not empty without it: the mean of the three characters u ↦ ω·1 is a central state for every q (`isCentral_average`). That state is concentrated on the centre and is only a check of consistency.
+**The Haar state exists** (`exists_haarState`, `haarState_unique`, for every real q ≠ 0). So `suq3_wilson_area_law` has no assumption on the state. The next section gives the proof. States invariant under the centre also exist for q = 0 (`isCentral_average`, the mean of the three characters u ↦ ω·1).
 
 **Cost.** The size of a plaquette trace is 81, where the C*-norm would give 3. This is why the range is β ≤ 1/2970 and the prefactor has a power of 3 for each edge of the loop. With the C*-tensor product of the C(SU_q(3)) in place of words, the general theorem gives the range e^β − 1 < 1/109 and the prefactor 3. That improvement is not formalised.
+
+## Why the Haar state exists
+
+Files: `MathlibExt/{CoordinateProjection,InvariantVectors,PresentedFunctional,InvariantFunctionalPositive}.lean`, `QOU/QuantumGroup/{SUqThreeConjugate,SUqThreeHaarWords,SUqThreeHaarExists}.lean`.
+
+Woronowicz (1987) proves existence for every compact matrix quantum group, with C*-algebras and a limit of convolution powers. Dijkhuizen and Koornwinder (1994) give an algebraic treatment. The proof here is algebraic too, and it uses no norm.
+
+**The conjugate matrix.** The matrix v with entries u_ij* is not unitary for q ≠ 1, but it is unitary up to the weights w = (q², 1, q⁻²): Σ_a w_a v_ia u_la = w_i δ_il (`sum_v_u`), and a similar relation in the other order (`sum_u_v`). The reason is that v is a quadratic expression in u, its matrix of cofactors, and that a cyclic rotation of the indices multiplies the q-antisymmetric tensor by w. After a diagonal rescaling v is unitary.
+
+**The definition.** Fix a type of word, for example u u* u. All words of this type are the entries of one finite array W, the tensor product of the matrices, and W is unitary. Let P be the orthogonal projection onto the invariant vectors of W, the vectors ξ with Wξ = ξ. The value of h on the word with indices i, j is P_ij.
+
+**It is well defined.** A defining relation says that W'T = TW for a complex array T. Then T maps invariant vectors to invariant vectors. Because W and W' are unitary, the adjoint of T does the same in the other direction. Hence P'T = TP, which says that h satisfies the relation (`respects`).
+
+**It is invariant.** This is WP = P = PW.
+
+**It is positive** (`InvariantFunctional.Data.nonneg`). For an array Y let E(Y) have entries Σ Y_ik h(W_ij* W_kl). By invariance E(Y) commutes with W. Take Y_ik = c̄_i c_k, which is positive, and let p be the projection onto an eigenspace of E(Y), with eigenvalue t. Then p also commutes with W, so pE(Y)p = E(pYp). The weighted trace does not change under E, so t · tr(ρp) = tr(ρ pYp) ≥ 0. Hence t ≥ 0. So E(Y) is a positive matrix, and the numbers h(a*a) are values of its quadratic form.
+
+**It is unique.** For two Haar states h and h', evaluate Σ h(b) h'(a) in two ways, where the comultiplication of w is Σ a ⊗ b. Invariance of h gives h(w), and invariance of h' gives h'(w).
 
 **Gauge invariance.** For q ≠ 1 the quantum gauge group does not act by algebra maps on this product over the links. The algebra with that property (Alekseev, Grosse and Schomerus; Buffenoir and Roche) makes links with a common vertex satisfy exchange relations. There observables without a common vertex commute, and the invariant functional is a product over link sets that do not meet. `noncommuting_area_bound` applies with vertices as sites, provided there is a seminorm as in hypothesis 2. Such a seminorm is a hypothesis here, and I have not found it proved for that algebra in dimension four.
 
@@ -81,6 +99,7 @@ Each hypothesis reduces to one fact about one link.
 * E. Buffenoir and P. Roche, "Two dimensional lattice gauge theory based on a quantum group", arXiv hep-th/9405126: exact results in two dimensions. Higher dimensions are listed there as open.
 * A. Yu. Alekseev, H. Grosse and V. Schomerus, "Combinatorial quantization of the Hamiltonian Chern–Simons theory I", arXiv hep-th/9403066.
 * S. L. Woronowicz, "Compact matrix pseudogroups", Comm. Math. Phys. 111 (1987) 613–665: existence and uniqueness of the Haar state.
+* M. S. Dijkhuizen and T. H. Koornwinder, "CQG algebras: a direct algebraic approach to compact quantum groups", Lett. Math. Phys. 32 (1994) 315–330, arXiv hep-th/9406042.
 * S. L. Woronowicz, "Tannaka–Krein duality for compact matrix pseudogroups. Twisted SU(N) groups", Invent. Math. 93 (1988) 35–76: SU_q(N) by the unitary u and the invariant tensor.
 
 The search found no area law for a quantum gauge group in dimension three or four. It was not exhaustive, and the method is a standard one, so no novelty is claimed.
@@ -88,6 +107,6 @@ The search found no area law for a quantum gauge group in dimension three or fou
 ## Not proved
 
 * Any statement at weak coupling or in the continuum.
-* The existence of the Haar state of SU_q(3) in Lean, and the C*-norm, which would give the larger range of β.
+* The C*-norm in Lean, which would give the larger range of β.
 * The limit n → ∞ of the cut-off exponential. The bound is uniform in n.
 * The seminorm for the braided lattice algebra.
