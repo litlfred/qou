@@ -14,3 +14,22 @@ Predictions:
 - R2. The local inward correction (Gauss-Seidel, ring 1 then centre, from zero) lowers the energy at every step but is
   not exact after 2 steps.
 - R3. Gauss-Seidel energy is monotone non-increasing over 20 sweeps and converges to the R1 value.
+
+## Addendum A (2026-12-28, committed before `probe_boundary.py` runs): values vs gradients
+
+Owner card "Try both": the two braid words set the boundary either as values (Dirichlet:
+potential 1 on arc A = o0..o4, 0 on arc B = o5..o9) or as gradients (Neumann: the outer
+vertices are free, a current +1/5 enters each arc-A vertex and −1/5 leaves each arc-B vertex,
+total zero; gauge fixed by Σ over all vertices of potential = 0). Same network, unit weights,
+Fraction only.
+
+- B1. The down–up elimination (ring, then centre, then back-substitute) is exact for both
+  boundary types.
+- B2. Neumann data equal to the Dirichlet solution's own boundary currents reproduce the
+  Dirichlet interior up to the gauge constant (Dirichlet-to-Neumann consistency).
+- B3. Uniform Neumann currents (±1/5) give interior potential *differences* that are not a
+  constant multiple of the Dirichlet ones.
+
+Meaning: if B3 holds, "the two words set the gradients" and "the two words set the values"
+are different q-ILP boundary problems unless a Dirichlet-to-Neumann map is chosen; that
+choice would then be the owner's.
