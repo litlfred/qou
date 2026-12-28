@@ -36,3 +36,5 @@ for an arbitrary function, so it stays true; no other declaration uses it and no
 is on a decision card for the owner; it touches comments in three Lean files and dated notes in three audits.
 
 2026-12-28: PR #21120, head 02738992df, handed to the merge steward (DR-3409). The owner also approved the (H1) correction (card tap 01:26:00Z); it follows as its own PR.
+
+2026-12-28: (H1) correction is PR #21127, head 0f2e5433ad (DR-3410), handed to the merge steward, to merge after #21120.
