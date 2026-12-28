@@ -10069,8 +10069,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/appendix-surreals.ts",
-          "bytes": 11756,
-          "size": "11.5 KB"
+          "bytes": 11880,
+          "size": "11.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/archimedean-functor-trace-commutativity.jsonld",
@@ -10086,21 +10086,6 @@
           "path": "quantum-observable-universe/appendix-surreals/archimedean-functor-trace-commutativity.ts",
           "bytes": 738,
           "size": "738 B"
-        },
-        {
-          "path": "quantum-observable-universe/appendix-surreals/archimedean-stpart.jsonld",
-          "bytes": 1053,
-          "size": "1.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/appendix-surreals/archimedean-stpart.md",
-          "bytes": 2738,
-          "size": "2.7 KB"
-        },
-        {
-          "path": "quantum-observable-universe/appendix-surreals/archimedean-stpart.ts",
-          "bytes": 1253,
-          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/b1-current-status-table1-data.jsonld",
@@ -10714,7 +10699,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.jsonld",
-          "bytes": 1505,
+          "bytes": 1512,
           "size": "1.5 KB"
         },
         {
@@ -10724,7 +10709,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.ts",
-          "bytes": 4309,
+          "bytes": 4316,
           "size": "4.2 KB"
         },
         {
@@ -12244,8 +12229,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/standard-part-classical-limits-intro.md",
-          "bytes": 1150,
-          "size": "1.1 KB"
+          "bytes": 1349,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/standard-part-classical-limits-intro.ts",
@@ -12271,6 +12256,36 @@
           "path": "quantum-observable-universe/appendix-surreals/standard-part-functor.ts",
           "bytes": 581,
           "size": "581 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/standard-part-of-a-universe-proof.jsonld",
+          "bytes": 672,
+          "size": "672 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/standard-part-of-a-universe-proof.md",
+          "bytes": 2231,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/standard-part-of-a-universe-proof.ts",
+          "bytes": 297,
+          "size": "297 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/standard-part-of-a-universe.jsonld",
+          "bytes": 1087,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/standard-part-of-a-universe.md",
+          "bytes": 2563,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/standard-part-of-a-universe.ts",
+          "bytes": 1110,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts-proof.jsonld",
@@ -12423,6 +12438,36 @@
           "size": "1.1 KB"
         },
         {
+          "path": "quantum-observable-universe/appendix-surreals/surreal-power-series-proof.jsonld",
+          "bytes": 655,
+          "size": "655 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/surreal-power-series-proof.md",
+          "bytes": 1700,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/surreal-power-series-proof.ts",
+          "bytes": 292,
+          "size": "292 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/surreal-power-series.jsonld",
+          "bytes": 873,
+          "size": "873 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/surreal-power-series.md",
+          "bytes": 1583,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/surreal-power-series.ts",
+          "bytes": 1045,
+          "size": "1.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/appendix-surreals/surreal-rate-calculus-interpretation.jsonld",
           "bytes": 844,
           "size": "844 B"
@@ -12459,7 +12504,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/surreal-rate-calculus-setup.md",
-          "bytes": 1995,
+          "bytes": 1952,
           "size": "1.9 KB"
         },
         {
@@ -12539,8 +12584,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/surreal-squeeze.md",
-          "bytes": 293,
-          "size": "293 B"
+          "bytes": 263,
+          "size": "263 B"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/surreal-squeeze.ts",
@@ -12869,8 +12914,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/vacuum-epsilon.jsonld",
-          "bytes": 893,
-          "size": "893 B"
+          "bytes": 900,
+          "size": "900 B"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/vacuum-epsilon.md",
@@ -12879,7 +12924,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/vacuum-epsilon.ts",
-          "bytes": 1348,
+          "bytes": 1355,
           "size": "1.3 KB"
         },
         {
@@ -30454,7 +30499,7 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/ns-surreal-bound.md",
-          "bytes": 1644,
+          "bytes": 1670,
           "size": "1.6 KB"
         },
         {
@@ -34954,13 +34999,13 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 202898,
-          "size": "198.1 KB"
+          "bytes": 203137,
+          "size": "198.4 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
-          "bytes": 74881,
-          "size": "73.1 KB"
+          "bytes": 75406,
+          "size": "73.6 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-observation-as-cut.jsonld",
@@ -67349,7 +67394,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1117518,
+          "bytes": 1117752,
           "size": "1.1 MB"
         },
         {
@@ -72469,8 +72514,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/QFromEpsilon.lean",
-          "bytes": 2089,
-          "size": "2.0 KB"
+          "bytes": 1477,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/QGenericBase.lean",
@@ -72509,8 +72554,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ReebEpsilon.lean",
-          "bytes": 6109,
-          "size": "6.0 KB"
+          "bytes": 7027,
+          "size": "6.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ReebSpectrum.lean",
@@ -73704,7 +73749,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/AlgebraicSubstrate.lean",
-          "bytes": 1800,
+          "bytes": 1828,
           "size": "1.8 KB"
         },
         {
@@ -89868,6 +89913,11 @@
           "size": "20.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/BorromeanPointReflection.lean",
+          "bytes": 4711,
+          "size": "4.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/BringEllipticCurveJInvariant.lean",
           "bytes": 5359,
           "size": "5.2 KB"
@@ -93744,8 +93794,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/Conjectures.lean",
-          "bytes": 46147,
-          "size": "45.1 KB"
+          "bytes": 40160,
+          "size": "39.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/ConnectingBraidCatMap.lean",
@@ -94503,6 +94553,11 @@
           "size": "17.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Observations/StandardPartOfUniverse.lean",
+          "bytes": 13168,
+          "size": "12.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Observations/StaticLatticeReduction.lean",
           "bytes": 8689,
           "size": "8.5 KB"
@@ -94518,9 +94573,19 @@
           "size": "9.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Observations/SurrealCriteria.lean",
+          "bytes": 3799,
+          "size": "3.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean",
           "bytes": 10376,
           "size": "10.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/SurrealPowerSeries.lean",
+          "bytes": 12137,
+          "size": "11.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/SurrealRelaxations.lean",
@@ -183893,6 +183958,11 @@
           "size": "6.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/SurrealCountableCuts.lean",
+          "bytes": 1349,
+          "size": "1.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/UehlingContactIntegral.lean",
           "bytes": 2604,
           "size": "2.5 KB"
@@ -229484,8 +229554,8 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/q-from-epsilon-rationale.md",
-          "bytes": 808,
-          "size": "808 B"
+          "bytes": 864,
+          "size": "864 B"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/q-from-epsilon-rationale.ts",
@@ -234089,8 +234159,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 874795,
-          "size": "854.3 KB"
+          "bytes": 875873,
+          "size": "855.3 KB"
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.ts",
@@ -236659,8 +236729,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/alpha-halo-simplicial-droplet-slopes-intro.md",
-          "bytes": 2290,
-          "size": "2.2 KB"
+          "bytes": 2469,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/alpha-halo-simplicial-droplet-slopes-intro.ts",
@@ -237311,6 +237381,36 @@
           "path": "quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split.ts",
           "bytes": 2465,
           "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc-proof.jsonld",
+          "bytes": 744,
+          "size": "744 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc-proof.md",
+          "bytes": 1643,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc-proof.ts",
+          "bytes": 356,
+          "size": "356 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc.jsonld",
+          "bytes": 998,
+          "size": "998 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc.md",
+          "bytes": 1868,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc.ts",
+          "bytes": 916,
+          "size": "916 B"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/box-braid-irreducibility-interpretation.jsonld",
@@ -242104,8 +242204,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 29430,
-          "size": "28.7 KB"
+          "bytes": 29520,
+          "size": "28.8 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -260814,8 +260914,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product.md",
-          "bytes": 689,
-          "size": "689 B"
+          "bytes": 646,
+          "size": "646 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product.ts",
@@ -260829,7 +260929,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/adelic-tate-squeeze.md",
-          "bytes": 2025,
+          "bytes": 2059,
           "size": "2.0 KB"
         },
         {
@@ -266809,8 +266909,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-from-epsilon.md",
-          "bytes": 294,
-          "size": "294 B"
+          "bytes": 466,
+          "size": "466 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-from-epsilon.ts",
@@ -268039,7 +268139,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 35905,
+          "bytes": 35981,
           "size": "35.1 KB"
         },
         {
@@ -268293,19 +268393,49 @@
           "size": "492 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-observable-universes/reeb-derivation-weights-proof.jsonld",
+          "bytes": 668,
+          "size": "668 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/reeb-derivation-weights-proof.md",
+          "bytes": 1446,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/reeb-derivation-weights-proof.ts",
+          "bytes": 299,
+          "size": "299 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/reeb-derivation-weights.jsonld",
+          "bytes": 895,
+          "size": "895 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/reeb-derivation-weights.md",
+          "bytes": 1029,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/reeb-derivation-weights.ts",
+          "bytes": 893,
+          "size": "893 B"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-epsilon-remark.jsonld",
-          "bytes": 691,
-          "size": "691 B"
+          "bytes": 751,
+          "size": "751 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-epsilon-remark.md",
-          "bytes": 663,
-          "size": "663 B"
+          "bytes": 618,
+          "size": "618 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-epsilon-remark.ts",
-          "bytes": 286,
-          "size": "286 B"
+          "bytes": 304,
+          "size": "304 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-epsilon.jsonld",
@@ -268314,13 +268444,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-epsilon.lean",
-          "bytes": 5803,
-          "size": "5.7 KB"
+          "bytes": 7027,
+          "size": "6.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-epsilon.md",
-          "bytes": 546,
-          "size": "546 B"
+          "bytes": 719,
+          "size": "719 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-epsilon.ts",
@@ -269704,8 +269834,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/substrate-preamble.md",
-          "bytes": 2410,
-          "size": "2.4 KB"
+          "bytes": 2576,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/substrate-preamble.ts",

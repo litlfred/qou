@@ -345,42 +345,42 @@
     {
      "path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/unital-groebner-bases/lean/UGB/UnitalGroebner"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/unital-groebner-bases/lean/UGB/UnitalGroebner"
     },
     {
      "path": "folio/leitner2005-formal-groups/groebner-shirshov-bases",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/groebner-shirshov-bases"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/leitner2005-formal-groups/groebner-shirshov-bases"
     },
     {
      "path": "folio/unital-groebner-bases/unital-groebner-bases-chapter",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/unital-groebner-bases/unital-groebner-bases-chapter"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/unital-groebner-bases/unital-groebner-bases-chapter"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov"
     },
     {
      "path": "folio/leitner2005-formal-groups/errata",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/errata"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/leitner2005-formal-groups/errata"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/quantum-observable-universe/quantum-observable-universes"
     },
     {
      "path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic"
     }
    ]
   }

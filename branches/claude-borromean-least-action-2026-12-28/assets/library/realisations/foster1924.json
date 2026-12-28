@@ -68,17 +68,17 @@
     {
      "path": "folio/quantum-observable-universe/appendix-finite-duality",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/appendix-finite-duality"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/quantum-observable-universe/appendix-finite-duality"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/72cbf1274d070629fbbfabf924b8552580837e6d/folio/quantum-observable-universe/lean/ToricConicOpt"
     }
    ]
   }
