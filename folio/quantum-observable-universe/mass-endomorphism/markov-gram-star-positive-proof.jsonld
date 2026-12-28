@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
+  "leanRef": "qou:QOU.BraidKnot.ThreeStrandGram.star_form_every_item",
   "text": "markov-gram-star-positive-proof.md",
   "provenance": "authored"
 }
