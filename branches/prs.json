@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T14:07:28Z",
- "generatedBy": "preview-index.yml run 52311172446",
+ "generatedAt": "2026-12-28T14:09:50Z",
+ "generatedBy": "preview-index.yml run 52311554973",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,11 +12,6 @@
  },
  "mergeTrain": null,
  "previews": {
-  "claude-project-thread-woydgz": {
-   "commit": "d27809c83b6fd0d734319917cb52bf50259cbd0e",
-   "builtAt": "2026-12-28T08:27:33Z",
-   "newPages": 48
-  },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
    "builtAt": "2026-12-27T20:41:39Z",
@@ -35,18 +30,33 @@
  },
  "prs": [
   {
-   "number": 21293,
-   "title": "Ladder recursion: the conjecture corrected, two propositions proved; abelianisation of path integrals",
-   "stage": "merge",
+   "number": 21244,
+   "title": "Time 2 of 4: the fibre loop is the shadow of time; the thermal circle is a second circle",
+   "stage": "ready",
    "labels": [
-    "ready-to-merge"
+    "preview"
    ],
-   "head": "95831df0d4838fc7abaf8d96baa2892602b92ba1",
-   "branch": "claude/two-premises",
-   "updatedAt": "2026-12-28T14:07:15Z",
-   "createdAt": "2026-12-28T13:21:00Z",
+   "head": "45824c1f1f7c77a8fdd9433d2070e3a8989457c5",
+   "branch": "claude/time-loop-shadow-20261228",
+   "updatedAt": "2026-12-28T14:09:06Z",
+   "createdAt": "2026-12-28T07:18:10Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "stage": "draft",
+   "labels": [],
+   "head": "cdd124c499fb96c07c4b82307cd734ef1cecce74",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T14:08:48Z",
+   "createdAt": "2026-12-28T13:10:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
   },
   {
    "number": 21295,
@@ -124,37 +134,6 @@
    }
   },
   {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
-   "stage": "draft",
-   "labels": [],
-   "head": "ae8ff0bfb8a0e2a541207f6400d63e58a302e3b3",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T13:48:05Z",
-   "createdAt": "2026-12-28T13:10:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
-   }
-  },
-  {
-   "number": 21243,
-   "title": "Time 1 of 4: the order of the braid word is the arrow; the mirror reverses the clock",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "84f636d1bb70529870c04ebc9d2c2acf5f77ec96",
-   "branch": "claude/project-thread-woydgz",
-   "updatedAt": "2026-12-28T13:15:59Z",
-   "createdAt": "2026-12-28T07:18:09Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-woydgz"
-  },
-  {
    "number": 21246,
    "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
    "stage": "ready",
@@ -179,20 +158,6 @@
    "branch": "claude/time-step-counts-20261228",
    "updatedAt": "2026-12-28T13:15:55Z",
    "createdAt": "2026-12-28T07:18:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21244,
-   "title": "Time 2 of 4: the fibre loop is the shadow of time; the thermal circle is a second circle",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "45824c1f1f7c77a8fdd9433d2070e3a8989457c5",
-   "branch": "claude/time-loop-shadow-20261228",
-   "updatedAt": "2026-12-28T13:15:52Z",
-   "createdAt": "2026-12-28T07:18:10Z",
    "author": "litlfred",
    "thread": {}
   },

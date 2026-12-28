@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-project-thread-woydgz",
+  "branch": "claude/project-thread-woydgz",
+  "pr": 21243,
+  "prClosedAt": "2026-12-28T14:08:44Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T08:27:33Z",
+    "commit": "d27809c83b6fd0d734319917cb52bf50259cbd0e",
+    "base": "518facb83cf84eb86d7c93d57f285a65300a76bf",
+    "builder": "agent"
+  }
+}
