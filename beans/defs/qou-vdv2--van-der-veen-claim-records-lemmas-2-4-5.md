@@ -1,6 +1,6 @@
 ---
 title: 'van der Veen (math/0611181): claim records, and Lemmas 2, 4, 5 in the form of the source'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -23,3 +23,5 @@ The main theorem and Lemmas 1 and 3 are on main (bean qou-vdwc, `WhiteheadChains
 2026-12-27: Lemmas 2, 4, 5 proved, seven claims linked, commit b117ed4fd1 saved as cited-results/van-der-veen/0001.patch in the project files; paper-preflight pass; ratchets running, then the owner card.
 
 2026-12-27: owner card 23:06:01Z; PR #21064 opened, head a8ec17523d58831910cf5b0ce71f4e5c81243842, DR-3406, handed to the merge steward.
+
+2026-12-28: closed. PR 21064 (head a8ec17523d) merged 2026-12-27T23:39:27Z, merge commit 247775a5ae: van der Veen's Lemmas 2, 4 and 5 are on main. 16 ratchets clean, paper-preflight pass, KG-UPDATE PASS before the merge.

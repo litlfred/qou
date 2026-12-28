@@ -30,3 +30,5 @@ Main already proves Theorems 2.2, 6.5, 7.1 and Proposition 3.3 with claim tags, 
 2026-12-27: PR 21049 opened (head 0b349da6a1) with Theorems 5.4 and 5.1, owner card tap 22:43:39Z, DR-3405. 16 ratchets clean, paper-preflight pass, KG-UPDATE PASS.
 
 2026-12-27: PR 21049 (head 0b349da6a1) merged at 23:17:31Z, merge commit 0485455b31: Theorems 5.1 and 5.4 are on main. Left: the direct sum decomposition in Lemma 6.1 (tag on main: part). This bean stays open for it.
+
+2026-12-28: Lemma 6.1 with the decomposition is proved: `pair_decomposition` in `BraidKnotOctonion/QuantumPairDecomposition.lean`, over a commutative ring in which the quantum integers are units (K[[h]] with q = e^h: `pair_units_exp`); axioms propext, Classical.choice, Quot.sound; audit: lemma:6.1 proved. Local branch claude/cited-results-toledano-laredo-6-1, commit 5fd0f1f53b, patch in project files. Own PR after an owner card.
