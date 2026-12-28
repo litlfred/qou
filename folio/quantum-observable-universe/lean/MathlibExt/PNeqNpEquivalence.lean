@@ -25,9 +25,9 @@ everything that is not the irreducible open kernel:
   non-vanishing, already yields the conclusion; the equivalence adds
   nothing beyond its faithful direction.
 * `chi_mod_vanishes_iff` — the Kummer filtration arithmetic of the
-  derived value: $-6 \bmod n = 0 \iff n \mid 6$, i.e. the classically
-  transparent torsion levels are exactly the
-  Jaeger--Vertigan--Welsh tractable set $n \mid 6$.
+  derived value: $-6 \bmod n = 0 \iff n \mid 6$, i.e. the torsion
+  levels at which it vanishes are the divisors of $6$. The Jaeger--Vertigan--Welsh
+  tractable orders are $1, 2, 3, 4, 6$, which is a different set.
 * `nontorsion_of_one_lt` — any real $q > 1$ (in particular the
   substrate $q_0 \approx 1.10998$) is non-torsion in
   $\mathbb{G}_m(\mathbb{R})$: no positive power returns to $1$, so no
@@ -93,8 +93,7 @@ theorem conclusion_of_faithful {P : Prop} {r : ℝ} (hr : r ≠ 0)
 
 /-- **Kummer arithmetic of the derived value (sorry-free).**  With
     $\chi(A) = -6$, the mod-$n$ reduction of the obstruction vanishes
-    exactly at the Jaeger--Vertigan--Welsh classically tractable
-    torsion levels $n \mid 6$. -/
+    exactly at the torsion levels $n \mid 6$. -/
 theorem chi_mod_vanishes_iff (n : ℤ) : (-6 : ℤ) % n = 0 ↔ n ∣ 6 := by
   rw [← Int.dvd_iff_emod_eq_zero, dvd_neg]
 
