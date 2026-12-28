@@ -30,6 +30,9 @@ open QOU.MathlibExt.Braid
 variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 variable (D : BraidedResidues m A) (κ : ℂ) {w : Fin (m + 1) → Fin (m + 1) → A}
 
+/-- `ℚ`-scalars by restriction from `ℂ` (needed by `NormedSpace.exp_add_of_commute`). -/
+noncomputable local instance : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℂ A
+
 /-- **Twisting the monodromy.** Adding `v_ab` to the residues conjugates the monodromy by a
 fixed unit `G` and multiplies `σ_j` by `exp(2πi κ v_{j,j+1})`. Everything that commutes with all
 `v_ab` commutes with `G`. -/

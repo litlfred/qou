@@ -18,6 +18,24 @@ open Filter Topology
 
 namespace Hyperreal
 
+/-- `x` has standard part `r`. This was `Hyperreal.IsSt` in Mathlib before Lean v4.35. -/
+def IsSt (x : ℝ*) (r : ℝ) : Prop :=
+  ∀ δ : ℝ, 0 < δ → (r - δ : ℝ*) < x ∧ x < r + δ
+
+/-- `x` exceeds every real number. This was `Hyperreal.InfinitePos` in Mathlib before Lean
+v4.35. -/
+def InfinitePos (x : ℝ*) : Prop :=
+  ∀ r : ℝ, (r : ℝ*) < x
+
+/-- The value of `f` at `ω` has standard part `r` iff `f` tends to `r` along the
+hyperfilter. -/
+theorem isSt_ofSeq_iff_tendsto {f : ℕ → ℝ} {r : ℝ} :
+    IsSt (ofSeq f) r ↔ Tendsto f (hyperfilter ℕ) (𝓝 r) := by
+  rw [(nhds_basis_Ioo_pos r).tendsto_right_iff]
+  refine forall₂_congr fun δ _ => ?_
+  exact ((ofSeq_lt_ofSeq (f := fun _ => r - δ)).and (ofSeq_lt_ofSeq (g := fun _ => r + δ))).trans
+    eventually_and.symm
+
 /-- A sequence tends to `L` iff its value at every infinite index has standard part `L`. -/
 theorem tendsto_iff_forall_isSt {a : ℕ → ℝ} {L : ℝ} :
     Tendsto a atTop (𝓝 L) ↔
