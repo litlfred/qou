@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T01:52:30Z",
- "generatedBy": "preview-index.yml run 52205190914",
+ "generatedAt": "2026-12-28T01:54:32Z",
+ "generatedBy": "preview-index.yml run 52205226036",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,37 @@
   }
  },
  "prs": [
+  {
+   "number": 19850,
+   "title": "Probe: surface-share attribution on the derived bulk stack (qou-k0za)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "19db8d0c8f02b884eaa8c942e074283127e81343",
+   "branch": "claude/project-thread-562le5",
+   "updatedAt": "2026-12-28T01:53:57Z",
+   "createdAt": "2026-12-26T12:24:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWN5K7AQwGmkCJqtCN86SkS"
+   }
+  },
+  {
+   "number": 21129,
+   "title": "Register 26 bibliography entries for dangling Lean -- Ref: keys (qou-m8gh batch 3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bda9d960a8d60d0e7425faca702eb6dd9d929fda",
+   "branch": "claude/cite-queue-2026-12-28-c",
+   "updatedAt": "2026-12-28T01:53:07Z",
+   "createdAt": "2026-12-28T01:53:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21128,
    "title": "Row F35: q\u2080 > 1 follows from the lepton and proton relations",
@@ -393,23 +424,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
-  },
-  {
-   "number": 19850,
-   "title": "Probe: surface-share attribution on the derived bulk stack (qou-k0za)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "027e93fbc687e5329b139c04d473a8f3df8fdc7b",
-   "branch": "claude/project-thread-562le5",
-   "updatedAt": "2026-12-28T00:13:30Z",
-   "createdAt": "2026-12-26T12:24:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWN5K7AQwGmkCJqtCN86SkS"
    }
   },
   {
