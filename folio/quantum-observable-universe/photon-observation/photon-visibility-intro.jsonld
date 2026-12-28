@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-photon-visibility-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:photon-visibility-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-seen-by-some-reading"
+  ],
+  "text": "photon-visibility-intro.md",
+  "provenance": "authored"
+}

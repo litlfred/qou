@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-seen-by-some-reading",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-seen-by-some-reading",
+  "kind": "proposition",
+  "title": "Only the empty photon is missed by every reading",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-seen-by-some-reading"
+  ],
+  "tags": [
+    "photon",
+    "observation",
+    "pairing",
+    "hecke-algebra",
+    "trace"
+  ],
+  "leanRef": "qou:QOU.PhotonReading.unread_iff",
+  "text": "photon-seen-by-some-reading.md",
+  "provenance": "authored"
+}

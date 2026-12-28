@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electron-photon-reading",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electron-photon-reading",
+  "kind": "proposition",
+  "title": "An electron reads two numbers of a photon",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-photon"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electron-photon-reading"
+  ],
+  "tags": [
+    "photon",
+    "observation",
+    "pairing",
+    "electron",
+    "trace"
+  ],
+  "leanRef": "qou:QOU.ElectronReading.electron_reading_statement",
+  "text": "electron-photon-reading.md",
+  "provenance": "authored"
+}
