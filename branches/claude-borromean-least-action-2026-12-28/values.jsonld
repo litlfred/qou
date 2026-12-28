@@ -9878,6 +9878,358 @@
    }
   },
   {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.input_one_sigma",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.input_one_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.0034",
+   "value": "0.00335284077159218",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.input_one_sigma",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45_k07_sin2.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45_k07_sin2.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2319",
+   "value": "0.231937235319602",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45_k07_sin2.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45_k07_sin2.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45_k07_sin2.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2296",
+   "value": "0.229589499808070",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45_k07_sin2.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45_k14_sin2.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45_k14_sin2.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2320",
+   "value": "0.231959168433824",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45_k14_sin2.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45_k14_sin2.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45_k14_sin2.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2295",
+   "value": "0.229482264751458",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45_k14_sin2.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.cos_Q.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.cos_Q.max | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.64",
+   "value": "0.638755323802628",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45.cos_Q.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.cos_Q.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.cos_Q.min | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.62",
+   "value": "0.621599306197932",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45.cos_Q.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.sin2_five_percent.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.sin2_five_percent.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2300",
+   "value": "0.229955401107834",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45.sin2_five_percent.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.sin2_five_percent.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.sin2_five_percent.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2279",
+   "value": "0.227910811518896",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45.sin2_five_percent.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.sin2.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.sin2.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2299",
+   "value": "0.229895223185780",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45.sin2.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.sin2.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.sin2.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2279",
+   "value": "0.227910811518896",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45.sin2.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.x_over_yt.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.x_over_yt.max | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "1.03",
+   "value": "1.02686120475418",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45.x_over_yt.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.x_over_yt.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_45.x_over_yt.min | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "1.02",
+   "value": "1.01736709256158",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_45.x_over_yt.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.cos_Q.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.cos_Q.max | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.67",
+   "value": "0.665727095520559",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_54.cos_Q.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.cos_Q.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.cos_Q.min | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.66",
+   "value": "0.655535901380482",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_54.cos_Q.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.sin2_five_percent.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.sin2_five_percent.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2328",
+   "value": "0.232785575504386",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_54.sin2_five_percent.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.sin2_five_percent.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.sin2_five_percent.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2303",
+   "value": "0.230337909767381",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_54.sin2_five_percent.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.sin2.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.sin2.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2325",
+   "value": "0.232527902610556",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_54.sin2.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.sin2.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.sin2.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "0.2305",
+   "value": "0.230527756786921",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_54.sin2.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.x_over_yt.max",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.x_over_yt.max | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "1.34",
+   "value": "1.34013172198269",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_54.x_over_yt.max",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.x_over_yt.min",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.partner_54.x_over_yt.min | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "1.32",
+   "value": "1.32421564952261",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.partner_54.x_over_yt.min",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.triplet_shift_45",
+   "reference": "qou.computations.standard_model.higgs-pair-bottom-tau.data.summary.triplet_shift_45 | precision: 1",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.md"
+   ],
+   "formatted": "-0.0009",
+   "value": "-0.000911023627706595",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-bottom-tau.witness.json",
+    "path": "data.summary.triplet_shift_45",
+    "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+    "scriptHash": "57d7bf9c9a46"
+   }
+  },
+  {
    "key": "qou.computations.standard_model.higgs-pair-matching.data.summary.delta_lambda_gauge.min",
    "reference": "qou.computations.standard_model.higgs-pair-matching.data.summary.delta_lambda_gauge.min | precision: 2",
    "state": "resolved",
@@ -9889,8 +10241,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.delta_lambda_gauge.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -9905,8 +10257,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.gauge_only.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -9921,8 +10273,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.gauge_only.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -9937,8 +10289,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.log10_MR.gauge_only.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -9953,8 +10305,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.log10_MR.gauge_only.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -9969,8 +10321,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.log10_MR.uncorrected.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -9985,8 +10337,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.log10_MR.uncorrected.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10001,8 +10353,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.log10_MR.with_top.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10017,8 +10369,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.log10_MR.with_top.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10033,8 +10385,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.bidoublet.log10_MU.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10049,8 +10401,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.bidoublet.log10_MU.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10065,8 +10417,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.bidoublet.sin2.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10081,8 +10433,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.bidoublet.sin2.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10097,8 +10449,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.both.log10_MU.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10113,8 +10465,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.both.log10_MU.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10129,8 +10481,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.both.sin2.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10145,8 +10497,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.both.sin2.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10161,8 +10513,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.complete.log10_MU.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10177,8 +10529,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.complete.log10_MU.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10193,8 +10545,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.complete.sin2.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10209,8 +10561,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.complete.sin2.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10225,8 +10577,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.singlet.log10_MU.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10241,8 +10593,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.singlet.log10_MU.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10257,8 +10609,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.singlet.sin2.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10273,8 +10625,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.partial_45.singlet.sin2.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10289,8 +10641,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.top_coupling_at_stage.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10305,8 +10657,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.top_coupling_at_stage.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10321,8 +10673,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.uncorrected.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10337,8 +10689,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.uncorrected.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10353,8 +10705,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.with_top.max",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {
@@ -10369,8 +10721,8 @@
    "provenance": {
     "file": "computations/standard_model/higgs-pair-matching.witness.json",
     "path": "data.summary.with_top.min",
-    "commitSha": "4937ba15095d2e88df37a52d6e21d45e321b713a",
-    "scriptHash": "ea858f4e3b53"
+    "commitSha": "7dc9b58390137ab244c4212380fcadee259d67fa",
+    "scriptHash": "1ba6687b0537"
    }
   },
   {

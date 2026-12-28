@@ -77,14 +77,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/FormalGroupLaw.lean",
-      "line": 151
+      "line": 154
      },
      "package": "qou",
      "module": "QOU.LiftingDescent.FormalGroupLaw",
      "href": "en/lean/qou/#/m/QOU.LiftingDescent.FormalGroupLaw/FormalGroups.FormalGroupLaw",
      "description": {
       "layer": "L2",
-      "text": "An `ι`-dimensional (possibly non-commutative) formal group law over `R`: a tuple\n`F = (F_j(X, Y))_{j ∈ ι}` with zero constant terms, `F(X, 0) = X`, `F(0, Y) = Y`, and\n`F(F(X, Y), Z) = F(X, F(Y, Z))`."
+      "text": "An `ι`-dimensional (possibly non-commutative) formal group law over `R`: a tuple\n`F = (F_j(X, Y))_{j ∈ ι}` with zero constant terms, `F(X, 0) = X`, `F(0, Y) = Y`, and\n`F(F(X, Y), Z) = F(X, F(Y, Z))`.\n\n(4.1.1.3) is `Leitner2005.Thesis.DistHom.IsFormalHom`, evaluation at the identity (4.1.1.4) is\n`constantCoeff`, and `existsUnique_inverse` proves that there is exactly one inverse (4.1.1.5, with\nthe condition corrected as in `Leitner2005.Thesis.IsInverse`)."
      },
      "usedBy": [
       {
@@ -183,14 +183,14 @@
      "status": "proved",
      "source": {
       "path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/LazardTheorem.lean",
-      "line": 321
+      "line": 324
      },
      "package": "leitner2005",
      "module": "Leitner2005.Thesis.LazardTheorem",
      "href": "en/lean/leitner2005/#/m/Leitner2005.Thesis.LazardTheorem/Leitner2005.Thesis.LazardCommutativity.integration",
      "description": {
       "layer": "L2",
-      "text": "**Proposition 6.2.13 (Integration), for one-dimensional laws `H_i` over a ring without\nnilpotent torsion**, for example a field. That the `H_i` are commutative is Lazard's theorem."
+      "text": "**Proposition 6.2.13 (Integration), for one-dimensional laws `H_i` over a ring without\nnilpotent torsion**, for example a field. That the `H_i` are commutative is Lazard's theorem. The\nquotient `D = TX / I` is isomorphic to `Dist(H)` as a module, by the map that takes the word of each\nbasis element to its class. It is `Dist(G)` for a formal group law `G`, and the commutator of two\nletters is their bracket, so `D` integrates the deformation."
      },
      "usedBy": [
       {
@@ -628,77 +628,77 @@
    "remark": 24
   },
   "citedBy": {
-   "files": 70,
+   "files": 71,
    "places": [
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis",
      "files": 25,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis"
     },
     {
      "path": "folio/leitner2005-formal-groups/formal-groups",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/formal-groups"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/formal-groups"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
-     "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     },
     {
      "path": "folio/leitner2005-formal-groups/commutative-approximation",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/commutative-approximation"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/commutative-approximation"
     },
     {
      "path": "folio/leitner2005-formal-groups/deformation-theory",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/deformation-theory"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/deformation-theory"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/Algebra/Lie",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/lean/Leitner2005/Algebra/Lie"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/lean/Leitner2005/Algebra/Lie"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup"
     },
     {
      "path": "folio/leitner2005-formal-groups/groebner-shirshov-bases",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/groebner-shirshov-bases"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/groebner-shirshov-bases"
     },
     {
      "path": "folio/quantum-observable-universe/models-of-qous",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/quantum-observable-universe/models-of-qous"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/models-of-qous"
     },
     {
      "path": "folio/leitner2005-formal-groups/deformations-and-ga",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/deformations-and-ga"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/deformations-and-ga"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/leitner2005-formal-groups/lean"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/leitner2005-formal-groups/lean"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
     },
     {
      "path": "folio/quantum-observable-universe/lifting-and-descent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/quantum-observable-universe/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/lifting-and-descent"
     }
    ]
   }

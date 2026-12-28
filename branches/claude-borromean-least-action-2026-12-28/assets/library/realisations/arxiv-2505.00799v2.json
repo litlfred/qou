@@ -12,34 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence.lean",
-      "line": 324
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence/QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16",
-     "description": {
-      "layer": "L2",
-      "text": "**McSpirit–Rolen, Corollary 1.6** (named hypothesis): (a), (b) and (c)."
-     },
-     "usedBy": [
-      {
-       "label": "conj:c1-ggm-bar-parity-faces",
-       "title": "The binding q-lift module and the resurgent Stokes carrier are bar-parity ",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/c1-ggm-bar-parity-faces.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:c1-ggm-bar-parity-faces"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.MassTheory.McSpiritRolenModularResurgence.mcSpirit_rolen_corollary_1_6",
      "keyword": "theorem",
      "status": "proved",
@@ -137,11 +109,6 @@
     "block": "cor-sec-002-01",
     "lean": [
      {
-      "name": "QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence/QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16"
-     },
-     {
       "name": "QOU.MassTheory.McSpiritRolenModularResurgence.mcSpirit_rolen_corollary_1_6",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.Corollary16/QOU.MassTheory.McSpiritRolenModularResurgence.mcSpirit_rolen_corollary_1_6"
@@ -208,22 +175,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/04294e3f2f01f4fe9950d0ade791036344b98cab/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/198df05f816bd05fafbd908f7a95f198b3e14039/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }
