@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import QOU.MassTheory.lepton_continuant_recurrence
+import QOU.MassTheory.lepton_continuant_divisibility_reverse
 
 /-!
 # QOU.ParticleInteractions.even_tower_continuant_harmonics — the boson tower is uniformly harmonic
@@ -68,69 +68,6 @@ non-generational", not the per-boson identification.
 namespace QOU.ParticleInteractions
 
 open Polynomial QOU.Archimedean
-
-/-! ### The addition formula for the Morgan–Voyce continuant
-
-`b_{m+n+1} = b_{m+1}·b_{n+1} + b_m·b_n` — the Fibonacci-polynomial
-addition law, proved by two-step induction on `m` from the recurrence. -/
-
-/-- **Addition formula** for the Morgan–Voyce continuant `b_n`:
-    `b_{m+n+1} = b_{m+1}·b_{n+1} + b_m·b_n`.
-
-    Derived by two-step induction on `m` from
-    `morganVoyceB_recurrence`; it is the polynomial Fibonacci addition
-    law specialised to `b₁ = 1`, `b₂ = X`. -/
--- Ref: [leitner2026] quantum-observable-universe/particle-interactions/electroweak-higgs-torus-link-triplet.md
-theorem morganVoyceB_add (m n : ℕ) :
-    morganVoyceB (m + n + 1)
-      = morganVoyceB (m + 1) * morganVoyceB (n + 1)
-        + morganVoyceB m * morganVoyceB n := by
-  induction m using Nat.twoStepInduction with
-  | zero =>
-      simp only [Nat.zero_add, morganVoyceB, one_mul, zero_mul, add_zero]
-  | one =>
-      rw [show 1 + n + 1 = n + 2 from by omega, morganVoyceB_recurrence]
-      simp only [morganVoyceB]
-      ring
-  | more m ih1 ih2 =>
-      rw [show m + 2 + n + 1 = (m + n + 1) + 2 from by omega,
-          morganVoyceB_recurrence,
-          show (m + n + 1) + 1 = (m + 1) + n + 1 from by omega,
-          ih2, ih1,
-          show m + 2 + 1 = (m + 1) + 2 from by omega,
-          morganVoyceB_recurrence (m + 1),
-          show (m + 1) + 1 = m + 2 from by omega,
-          morganVoyceB_recurrence m]
-      ring
-
-/-! ### Strong divisibility: `a ∣ n ⇒ b_a ∣ b_n` -/
-
-/-- `b_n ∣ b_{n·k}`: the continuant coefficient of every multiple winding
-    is divisible by that of the base winding. Proved by induction on `k`
-    from the addition formula. -/
--- Ref: [leitner2026] quantum-observable-universe/particle-interactions/electroweak-higgs-torus-link-triplet.md
-theorem morganVoyceB_dvd_mul (n k : ℕ) : morganVoyceB n ∣ morganVoyceB (n * k) := by
-  induction k with
-  | zero => simp [morganVoyceB]
-  | succ k ih =>
-      rcases Nat.eq_zero_or_pos n with hn | hn
-      · subst hn; simp [morganVoyceB]
-      · obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
-        -- n = n'+1; b_{(n'+1)·(k+1)} = b_{(n'+1)·k + n' + 1}
-        have hidx : (n' + 1) * (k + 1) = ((n' + 1) * k) + n' + 1 := by ring
-        rw [hidx, morganVoyceB_add]
-        exact dvd_add (dvd_mul_left _ _) (ih.mul_right _)
-
-/-- **Strong divisibility of the Morgan–Voyce continuant.**
-    `a ∣ n ⇒ b_a ∣ b_n` — the general theorem behind the fermion
-    generation-exclusion instances and the boson harmonic tower. -/
--- Ref: [leitner2026] quantum-observable-universe/particle-interactions/electroweak-higgs-torus-link-triplet.md
-theorem morganVoyceB_dvd_of_dvd {a n : ℕ} (h : a ∣ n) :
-    morganVoyceB a ∣ morganVoyceB n := by
-  obtain ⟨k, rfl⟩ := h
-  exact morganVoyceB_dvd_mul a k
-
-/-! ### The boson tower: every even winding is a `b₂`-harmonic -/
 
 /-- **Every even winding is a harmonic of the fundamental Hopf continuant
     `b₂`.** `b₂ ∣ b_{2k}` for all `k`: the entire boson (even-winding)

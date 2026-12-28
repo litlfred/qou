@@ -78,7 +78,7 @@ structure ReebAlgebraData (C : Type u) [Category.{v} C]
 
     Owner ruling 2026-12-03 (later the same day, card "General step, no
     periodicity"): the step is general. Periodicity is no longer a field;
-    it belongs to the charge circle (`def:reeb-charge-circle`,
+    it belongs to the time loop (`def:reeb-time-loop`,
     `QOU.Core.ReebStepReadings.chargeStep`), where the unit has finite
     order. The thermal step (`def:reeb-thermal-circle`) is an instance with
     a unit of infinite order, which `thermalStep_not_periodic` shows cannot

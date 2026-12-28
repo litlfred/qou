@@ -5,6 +5,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Tactic
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
+import QOU.Transcendental.MathlibExt.DilogSeriesSummableIff
 
 
 /-!
@@ -206,16 +207,23 @@ theorem complexLiTwo_summable_on_unit_disk
   rw [hdenom]
   gcongr
 
-/-- **Class form for downstream use.** Some downstream blocks
-    take `complexLiTwo`'s summability as a typeclass hypothesis;
-    we provide both the unconditional theorem above and the
-    class form here for backward compatibility with the §3b-cond
-    pattern. -/
+/-- **Class form for downstream use**: the dilogarithm series is summable at `z`. It is a condition on
+    `z`, and it holds exactly on the closed unit disc (`complexLiTwoSummable_iff`). -/
 -- Ref: [zagier1986]
 class ComplexLiTwoSummable (z : ℂ) : Prop where
   /-- The complex dilogarithm series is summable at `z`. -/
   is_summable :
     Summable (fun k : ℕ => z ^ (k + 1) / ((k : ℂ) + 1) ^ 2)
+
+/-- **The series is summable at `z` iff `‖z‖ ≤ 1`.** -/
+-- Ref: [zagier1986]
+theorem complexLiTwoSummable_iff (z : ℂ) : ComplexLiTwoSummable z ↔ ‖z‖ ≤ 1 :=
+  ⟨fun h => (DilogSeriesSummableIff.dilogSeries_summable_iff z).mp h.is_summable,
+    fun h => ⟨(DilogSeriesSummableIff.dilogSeries_summable_iff z).mpr h⟩⟩
+
+/-- The instance on the closed unit disc. -/
+instance instComplexLiTwoSummable (z : ℂ) [h : Fact (‖z‖ ≤ 1)] : ComplexLiTwoSummable z :=
+  (complexLiTwoSummable_iff z).mpr h.out
 
 /-! ## (4) `complexLiTwo` and `Cl_2` linkage on the unit circle (sketch) -/
 

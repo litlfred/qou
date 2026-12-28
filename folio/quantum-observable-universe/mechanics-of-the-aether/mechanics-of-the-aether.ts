@@ -169,11 +169,11 @@ export default chapter({
       blocks: [
         "time-reeb-planck-dynamics-intro",
         "planck-info-unit",
-        "time-info",
         "planck-time",
         "information-theoretic-time",
         "reeb-operations-per-planck",
         "reeb-operations-per-planck-proof",
+        "discrete-planck-step",
         "planck-computation",
         "reeb-coefficient-is-hbar-q",
         "reeb-coefficient-is-hbar-q-proof",
