@@ -22,6 +22,7 @@
     "su2",
     "operator-algebra"
   ],
+  "leanRef": "qou:QOU.Transcendental.TrefoilOperators.trefoil_operators_every_item",
   "text": "trefoil-operator-algebra.md",
   "provenance": "authored"
 }

@@ -26,6 +26,7 @@
     "casimir",
     "quantum-group"
   ],
+  "leanRef": "qou:QOU.BraidKnot.CasimirHighestWeight.casimir_eigenvalue_every_item",
   "text": "q-casimir-eigenvalue.md",
   "provenance": "authored"
 }

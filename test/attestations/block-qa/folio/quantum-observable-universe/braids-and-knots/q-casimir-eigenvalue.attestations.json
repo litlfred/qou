@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/q-casimir-eigenvalue",
+    "path": "folio/quantum-observable-universe/braids-and-knots/q-casimir-eigenvalue"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8714acbf8442",
+          "ts": "fbba34d31940",
+          "lean": "655bc2762f39",
+          "lean_statement": "540b60a32459"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2a8d7e2b46f5db1af135233fac49f8a1b1deba81",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}
