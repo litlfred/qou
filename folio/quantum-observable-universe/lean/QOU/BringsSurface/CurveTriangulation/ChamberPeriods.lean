@@ -4,11 +4,12 @@ import QOU.BringsSurface.CurveTriangulation.ChamberPotential
 /-!
 # The periods of the coordinate forms over the eight curves
 
-The changes of the primitives across the third sides are `α cA / 3 + β cB / 15`, with two numbers
-`α, β` and two integral vectors `cA, cB`, moved by the permutations of the chambers. This file adds
-up these changes along the eight curves (`sum_jump`): the curve `loop o false k` has the period
-`β (a k - a 4)`, and the curve `loop o true k` has the period `± α (5 a k - Σ a)`, for the form with
-the coefficients `a`, where the sign is the orientation. -/
+The changes of the primitives across the third sides are `α cA + β cB`, with two elements `α, β` of
+a commutative ring and two integral vectors `cA, cB`, moved by the permutations of the chambers.
+This file adds up these changes along the eight curves (`sum_jump`): the curve `loop o false k` has
+the period `15 β (a k - a 4)`, and the curve `loop o true k` has the period `± 3 α (5 a k - Σ a)`,
+for the form with the coefficients `a`, where the sign is the orientation.
+-/
 
 set_option autoImplicit false
 
@@ -16,10 +17,10 @@ namespace QOU.Brings.ChamberTable
 
 open QOU.Core.AngledGluing Finset Equiv
 
-/-- Three times the coefficients of `α`. -/
+/-- The coefficients of `α`. -/
 def cA : Fin 5 → ℤ := ![-3, 2, 2, 1, -2]
 
-/-- Fifteen times the coefficients of `β`. -/
+/-- The coefficients of `β`. -/
 def cB : Fin 5 → ℤ := ![6, -4, -4, 1, 1]
 
 /-- The sign of the permutation of a chamber, from the table. -/
@@ -65,14 +66,14 @@ theorem sum_jz_B : ∀ o t k c, ∑ j ∈ range (len t),
       if t then 0 else -(15 * ((if c = k.castSucc then 1 else 0) - if c = 4 then 1 else 0)) := by
   decide +kernel
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K]
 
 theorem jump_eq (α β : K) (a : Fin 5 → K) (i : Fin 240) :
-    jump (fun j => α * (cA j / 3) + β * (cB j / 15)) a i =
-      ∑ c, a c * (α / 3 * jz cA c i + β / 15 * jz cB c i) := by
-  have h1 : ∀ i, height (fun j => α * (cA j / 3) + β * (cB j / 15)) a i =
-      ∑ c, a c * (α / 3 * (sc i * ∑ j, if pf i j = c then cA j else 0 : ℤ) +
-        β / 15 * (sc i * ∑ j, if pf i j = c then cB j else 0 : ℤ)) := fun i => by
+    jump (fun j => α * cA j + β * cB j) a i =
+      ∑ c, a c * (α * jz cA c i + β * jz cB c i) := by
+  have h1 : ∀ i, height (fun j => α * cA j + β * cB j) a i =
+      ∑ c, a c * (α * (sc i * ∑ j, if pf i j = c then cA j else 0 : ℤ) +
+        β * (sc i * ∑ j, if pf i j = c then cB j else 0 : ℤ)) := fun i => by
     have h2 : ∀ w : Fin 5 → ℤ, ∀ c, ((∑ j, if pf i j = c then w j else 0 : ℤ) : K) =
         ∑ j, if pf i j = c then (w j : K) else 0 := fun w c => by push_cast; rfl
     have h3 : ∀ j, a (pm i j) = ∑ c, if pf i j = c then a c else 0 := fun j => by
@@ -98,49 +99,47 @@ theorem jump_eq (α β : K) (a : Fin 5 → K) (i : Fin 240) :
 /-- **The periods.** -/
 theorem sum_jump (α β : K) (a : Fin 5 → K) (o t : Bool) (k : Fin 4) :
     ∑ j ∈ range (len t), (if (leave o t k j).2 = 0 then
-      jump (fun j => α * (cA j / 3) + β * (cB j / 15)) a (leave o t k j).1 else 0) =
-      -if t then (if o then -1 else 1) * α * (5 * a k.castSucc - ∑ c, a c)
-        else β * (a k.castSucc - a 4) := by
+      jump (fun j => α * cA j + β * cB j) a (leave o t k j).1 else 0) =
+      -if t then (if o then -1 else 1) * (3 * α) * (5 * a k.castSucc - ∑ c, a c)
+        else 15 * β * (a k.castSucc - a 4) := by
   have h1 : ∀ x : Fin 240 × Fin 3, (if x.2 = 0 then
-      jump (fun j => α * (cA j / 3) + β * (cB j / 15)) a x.1 else 0) =
-      ∑ c, a c * (α / 3 * ((if x.2 = 0 then jz cA c x.1 else 0 : ℤ) : K) +
-        β / 15 * ((if x.2 = 0 then jz cB c x.1 else 0 : ℤ) : K)) := fun x => by
+      jump (fun j => α * cA j + β * cB j) a x.1 else 0) =
+      ∑ c, a c * (α * ((if x.2 = 0 then jz cA c x.1 else 0 : ℤ) : K) +
+        β * ((if x.2 = 0 then jz cB c x.1 else 0 : ℤ) : K)) := fun x => by
     split
     · exact jump_eq α β a x.1
     · simp
   simp only [h1]
   rw [sum_comm]
   have h2 : ∀ c, ∑ j ∈ range (len t), a c *
-      (α / 3 * ((if (leave o t k j).2 = 0 then jz cA c (leave o t k j).1 else 0 : ℤ) : K) +
-        β / 15 * ((if (leave o t k j).2 = 0 then jz cB c (leave o t k j).1 else 0 : ℤ) : K)) =
-      a c * (α / 3 * ((if t then -(3 * (if o then -1 else 1) * (if c = k.castSucc then 4 else -1))
-        else 0 : ℤ) : K) + β / 15 * ((if t then 0 else
+      (α * ((if (leave o t k j).2 = 0 then jz cA c (leave o t k j).1 else 0 : ℤ) : K) +
+        β * ((if (leave o t k j).2 = 0 then jz cB c (leave o t k j).1 else 0 : ℤ) : K)) =
+      a c * (α * ((if t then -(3 * (if o then -1 else 1) * (if c = k.castSucc then 4 else -1))
+        else 0 : ℤ) : K) + β * ((if t then 0 else
           -(15 * ((if c = k.castSucc then 1 else 0) - if c = 4 then 1 else 0)) : ℤ) : K)) :=
               fun c => by
     rw [← mul_sum, sum_add_distrib, ← mul_sum, ← mul_sum, ← sum_jz_A o t k c, ← sum_jz_B o t k c]
     push_cast
     rfl
   simp only [h2]
-  have h3 : (3 : K) ≠ 0 := by norm_num
-  have h5 : (15 : K) ≠ 0 := by norm_num
   cases t
-  · have h4 : ∀ c, a c * (α / 3 * (((if (false : Bool) = true then
+  · have h4 : ∀ c, a c * (α * (((if (false : Bool) = true then
         -(3 * (if o then -1 else 1) * (if c = k.castSucc then 4 else -1)) else 0 : ℤ)) : K) +
-        β / 15 * ((if (false : Bool) = true then 0 else
+        β * ((if (false : Bool) = true then 0 else
           -(15 * ((if c = k.castSucc then 1 else 0) - if c = 4 then 1 else 0)) : ℤ) : K)) =
-        -(β * ((if c = k.castSucc then a c else 0) - if c = 4 then a c else 0)) := fun c => by
+        -(15 * β * ((if c = k.castSucc then a c else 0) - if c = 4 then a c else 0)) := fun c => by
       simp only [Bool.false_eq_true, if_false]
       push_cast
-      split <;> split <;> field_simp <;> ring
+      split <;> split <;> ring
     simp only [h4]
     rw [sum_neg_distrib, ← mul_sum, sum_sub_distrib, sum_ite_eq', sum_ite_eq']
     simp
-  · have h4 : ∀ c, a c * (α / 3 * ((-(3 * (if o then -1 else 1) *
-        (if c = k.castSucc then 4 else -1)) : ℤ) : K) + β / 15 * ((0 : ℤ) : K)) =
-        -((if o then -1 else 1) * α * (5 * (if c = k.castSucc then a c else 0) - a c)) :=
+  · have h4 : ∀ c, a c * (α * ((-(3 * (if o then -1 else 1) *
+        (if c = k.castSucc then 4 else -1)) : ℤ) : K) + β * ((0 : ℤ) : K)) =
+        -((if o then -1 else 1) * (3 * α) * (5 * (if c = k.castSucc then a c else 0) - a c)) :=
             fun c => by
       push_cast
-      split <;> split <;> field_simp <;> ring
+      split <;> split <;> ring
     simp only [if_true, h4]
     rw [sum_neg_distrib, ← mul_sum, sum_sub_distrib, ← mul_sum, sum_ite_eq']
     simp

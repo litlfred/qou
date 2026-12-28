@@ -101,8 +101,12 @@ theorem jmp_orb (a : Fin 5 → ℂ) (i : Fin 240) (f e : Fin 3) (he : e ≠ f) :
 theorem sum_jmp (a : Fin 5 → ℂ) (o t : Bool) (k : Fin 4) :
     ∑ j ∈ Finset.range (len t), I.jmp a (leave o t k j).1 (leave o t k j).2 =
       -if t then (if o then -1 else 1) * I.α * (5 * a k.castSucc - ∑ c, a c)
-        else I.β * (a k.castSucc - a 4) :=
-  sum_jump I.α I.β a o t k
+        else I.β * (a k.castSucc - a 4) := by
+  have h := sum_jump (I.α / 3) (I.β / 15) a o t k
+  have h1 : (fun j => I.α / 3 * (cA j : ℂ) + I.β / 15 * cB j) =
+      fun j => I.α * (cA j / 3) + I.β * (cB j / 15) := funext fun j => by ring
+  rw [h1, mul_div_cancel₀ _ (by norm_num), mul_div_cancel₀ _ (by norm_num)] at h
+  exact h
 
 end ChamberIntegrals
 
