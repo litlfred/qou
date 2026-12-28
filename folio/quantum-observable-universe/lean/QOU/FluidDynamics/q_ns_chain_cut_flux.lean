@@ -254,4 +254,31 @@ theorem flux_not_infinitesimal_window (N n : ℕ) (hn : n ≤ N) (τ : ℕ → �
 
 end Ordered
 
+/-- **The flux through a cut of a forward chain.**
+1. The transfers below the cut sum to `-Π`, those above to `Π`, all to `0`; and `Π ≥ 0` when all
+   direct transfers are not negative.
+2. If the dissipation below the cut is at most `κ`, the flux is at least the loss below minus `κ`.
+3. For the dissipation of the modes below the window, a loss that is positive and not infinitesimal
+   forces a flux that is not infinitesimal. -/
+theorem forward_chain_cut_flux {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (N n : ℕ) (hn : n ≤ N) (τ : ℕ → ℕ → K) (e' d : ℕ → K)
+    (hrate : ∀ j, e' j = netTransfer N τ j - d j) :
+    (∑ j ∈ range n, netTransfer N τ j = -cutFlux N τ n ∧
+      ∑ j ∈ Ico n N, netTransfer N τ j = cutFlux N τ n ∧
+      ∑ j ∈ range N, netTransfer N τ j = 0 ∧
+      ((∀ i l, i < l → 0 ≤ τ i l) → 0 ≤ cutFlux N τ n)) ∧
+    (∀ κ, ∑ j ∈ range n, d j ≤ κ → -(∑ j ∈ range n, e' j) - κ ≤ cutFlux N τ n) ∧
+    ∀ (δ ν η : K) (u a : ℕ → K), 0 < δ → δ ≤ 1 → ν ≤ δ → (∀ j ∈ range n, 0 ≤ u j) →
+      (∀ j, d j = ν * ((1 + δ) * u j * ((1 + δ) * (1 + u j) - 1) / (δ ^ 2 * (1 + u j)))
+        * a j ^ 2) →
+      (∀ j ∈ range n, 4 * u j * (u j + δ) ≤ η * δ) → Infinitesimal η →
+      IsFinite (∑ j ∈ range n, a j ^ 2) → 0 < -(∑ j ∈ range n, e' j) →
+      ¬ Infinitesimal (-(∑ j ∈ range n, e' j)) → ¬ Infinitesimal (cutFlux N τ n) := by
+  refine ⟨⟨cut_balance N n hn τ, deep_balance N n hn τ, transfer_conserves N τ,
+    cutFlux_nonneg N n τ⟩, fun κ hκ => ?_, fun δ ν η u a hδ hδ1 hνδ hu hd hη hηi hE hL0 hL => ?_⟩
+  · simpa using flux_ge_of_shallow_loss N n hn τ e' d hrate (η := κ) (E := 1) (by simpa using hκ)
+  · refine flux_not_infinitesimal_window N n hn τ e' u a (fun j => ?_) hδ hδ1 hνδ hu hη hηi hE
+      hL0 hL
+    rw [hrate j, hd j, lamz, add_sub_cancel_left, add_sub_cancel_left]
+
 end QOU.FluidDynamics.ChainCutFlux
