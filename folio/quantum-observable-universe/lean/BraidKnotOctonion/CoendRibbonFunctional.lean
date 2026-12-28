@@ -153,9 +153,10 @@ theorem twist_functional_pairing {U : Type*} [Ring U] [HopfAlgebra R U]
     h3.2.symm.trans (P.duality_iff w)⟩
 
 /-- **Every item of the proposition in one statement.** (0) The coend is dual quasitriangular, and the braiding of `C` acts through its
-form (`universal_form`), and no other form has this property (`rForm_unique`). (1)–(3) are `coend_ribbon_functional`, with the correspondence between the natural endomorphisms of the
-identity and the cocentral functionals as a bijection. If `T` is faithful, the two identities of the functional in (3) are the axioms
-in `C`. (4) Under a pairing of the coend with a Hopf algebra `U`, through which the braiding acts by `𝓡` and the twist by `w`, the
+form (`universal_form`), and no other form has this property (`rForm_unique`).
+(1)–(3) are `coend_ribbon_functional`, with the correspondence between the natural endomorphisms of the identity and the cocentral
+functionals as a bijection. If `T` is faithful, the two identities of the functional in (3) are the axioms in `C`.
+(4) Under a pairing of the coend with a Hopf algebra `U`, through which the braiding acts by `𝓡` and the twist by `w`, the
 functional is `⟨·, w⟩`, balancing reads `Δ(w) = 𝓡₂₁ 𝓡 (w ⊗ w)` and duality reads `S(w) = w`. -/
 theorem coend_ribbon_functional_every_item :
     ((∀ (X Y : C) (x : T.obj X) (y : T.obj Y),
