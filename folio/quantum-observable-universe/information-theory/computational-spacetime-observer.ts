@@ -26,6 +26,7 @@ export default remark({
     "lem:crossing-application-chains",
     "rem:no-goedel-closed-chains",
     "def:brings-surface",
+    "rem:brings-qou-4tuple",
     "thm:jones-markov-trace",
   ],
   authorNotes: [
