@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T05:34:55Z
-updated_at: 2026-12-28T05:37:53Z
+updated_at: 2026-12-28T06:43:17Z
 parent: qou-rtxm
 ---
 
@@ -17,3 +17,7 @@ Follow-on to qou-3jgd (PR #21151). Done: figureEight_borel_singularity, the firs
 Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE).
 
 Claimed 2026-12-28 by thread 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE), branch claude/five-two-borel-2026-12-28. Order: first the further singularities of 4_1. Exact relation on Im tau > 0, with E = exp(-V/(2 pi tau)) and qt = e(-1/tau): J0(sqrt(-tau)) = i (alpha(qt) J0 + beta(qt) J_{-1})(sqrt tau), beta = 2 g0 W0 = 1 - 8q - 9q^2 + 18q^3 + 46q^4 ..., alpha - beta = 9q + 3q^2 - 39q^3 - 69q^4 .... Both series agree with the entries of S_+ printed in Fantini-Wheeler arXiv 2410.20973 (quotient 9, 75, 642, ...).
+
+2026-12-28: the 4_1 part is proved in Lean and written for the paper on branch claude/five-two-borel-2026-12-28 (issue #21209; decision card posted). Theorem figureEight_borel_singularities: the Borel transform is a sum of translates of one function on the slit plane; singular points V/pi, 2 pi i n, V/pi + 2 pi i n; integer constants = coefficients of 1 - 1/S11 and -S21/S11.
+
+Plan for 5_2. State integral J(b;zeta) = int phi_b(w)^3 e^{-2 pi i (w^2 - (b+1/b) w)} e^{2 pi i zeta w} dw. Saddles: (1-X)^3 = X^2, exponents E = -2.82812 + 3.55561 i, +2.82812 + 3.55561 i, and -12.04602 i or an equivalent value mod 4 pi^2 and 2 pi z for the real root (principal values, numerical only). For real b one saddle on the line of integration dominates (the one with real part -2.82812). Differences from 4_1 to handle: (1) triple poles in the residue series, so E_2 enters; (2) third-order q-difference equation, 3x3 Casoratian (QCalculus has det W = 2); (3) the integral is not real for real b, so the lower sectors are not conjugates of the upper ones; (4) the first singularity comes from the real root and lies off the real axis, so the density on that ray is the Borel sum of a second series, which needs its own sectors. First step: numerical check of the linear relations on the imaginary axis against S^+(q) of prop:fivetwo-stokes-unimodular, then the residue series.
