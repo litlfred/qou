@@ -101,7 +101,7 @@ theorem euler_mul_gtri [IsArtinianRing k] (S₀ : PL.GTri Ω) (p : C(E, Ω)) {N 
     (fun v _ => ⟨{v}, Finset.singleton_nonempty v, rfl⟩) ?_
   refine eq_univ_of_forall fun q => ?_
   obtain ⟨v, hv⟩ := stars_cover S.T.F (H.symm q)
-  exact mem_biUnion (Finset.mem_univ v) (by simpa [P, piece] using hv)
+  exact mem_biUnion (Finset.mem_univ v) (by simpa [P, piece, PL.star] using hv)
 
 end MathlibExt.FibreEulerTriangulated
 
