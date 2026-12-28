@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -42,6 +43,8 @@ from flint import arb, ctx
 ctx.dps = 50
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "substrate"))
+from witness_base import WitnessBuilder  # noqa: E402
 REPO = HERE.parent.parent
 OUT = HERE / "lamb-higher-order-terms.witness.json"
 
@@ -229,6 +232,7 @@ def main() -> None:
         "checks": {k: bool(v) for k, v in checks.items()},
         "allPassed": all(bool(v) for v in checks.values()),
     }
+    WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python-flint", q0_anchor="proton")
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     for k, c, v, _ in terms:
         print(f"{k:24s} {c:12s} {fmt(v, 8):>16s} MHz")

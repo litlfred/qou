@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hayen2021",
+  "type": "article-journal",
+  "title": "Standard Model O(α) renormalization of g_A and its impact on new physics searches",
+  "author": [
+    {
+      "family": "Hayen",
+      "given": "Leendert"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "103",
+  "page": "113001",
+  "DOI": "10.1103/PhysRevD.103.113001",
+  "URL": "https://doi.org/10.1103/PhysRevD.103.113001",
+  "note": "verified 2026-12-27 on the arXiv API record 2010.07262 (title, author, journal reference Phys. Rev. D 103, 113001 (2021), DOI)."
+}

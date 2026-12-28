@@ -54,8 +54,18 @@ fn main() {
             ));
         }
     }
+    // Provenance (bean qou-7aum): name the producer and the commit it ran at,
+    // so the provenance audit can attribute this witness.
+    let commit_sha = std::process::Command::new("git")
+        .args(["rev-parse", "HEAD"])
+        .output()
+        .ok()
+        .filter(|o| o.status.success())
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "unknown".to_string());
     println!(
-        "{{\"schema\":\"qou-witness/v1\",\"computation\":\"dense-permutahedron-sweep\",\"engine\":\"rust gs-basis\",\"switch_divisor\":50,\"coefficients\":\"i64, h = q0 = 1\",\"seed\":12345,\"q0Anchor\":\"independent\",\"q0AnchorReason\":\"integer timing benchmark at h = q0 = 1; the physical q0 is not read\",\"all_identical\":{all_identical},\"rows\":[{}]}}",
+        "{{\"schema\":\"qou-witness/v1\",\"computation\":\"dense-permutahedron-sweep\",\"engine\":\"rust gs-basis\",\"scriptFile\":\"crates/gs-basis/examples/dense_permutahedron_bench.rs\",\"commitSha\":\"{commit_sha}\",\"switch_divisor\":50,\"coefficients\":\"i64, h = q0 = 1\",\"seed\":12345,\"q0Anchor\":\"independent\",\"q0AnchorReason\":\"integer timing benchmark at h = q0 = 1; the physical q0 is not read\",\"all_identical\":{all_identical},\"rows\":[{}]}}",
         rows.join(",")
     );
 }

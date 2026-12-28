@@ -19,7 +19,7 @@ the closing loop gives `(-1) ^ 3`, and each crossing gives `(-1) ^ 3`, the deter
 So the sign is `(-1) ^ (n + 1 + c)` for `c` crossings. The permutation of the strands has the sign `(-1) ^ c` and `b`
 cycles, so `n + 1 + c` and `b` have the same parity.
 
--- Ref: [dubois-yamaguchi2012-multivariable-torsion] J. Dubois, Y. Yamaguchi, arXiv:0906.1500, Theorem 14 and
+-- Ref: [dubois-yamaguchi2012] J. Dubois, Y. Yamaguchi, arXiv:0906.1500, Theorem 14 and
 equations (32), (33).
 -- Ref: [milnor1962-duality-torsion] J. Milnor, Ann. of Math. 76 (1962), 137–147.
 -/

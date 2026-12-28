@@ -22,7 +22,7 @@ basis of the homology. `ϖ` is an element of the ring that stands for `πi`.
 
 -- Ref: [neumann-cspaper] Neumann, *Combinatorics of triangulations and the Chern–Simons invariant for
 --   hyperbolic 3-manifolds*, §§2, 3.
--- Ref: [neumann-zagier-1985] Neumann, Zagier, *Volumes of hyperbolic three-manifolds*, Proposition 4.3.
+-- Ref: [neumann-zagier1985] Neumann, Zagier, *Volumes of hyperbolic three-manifolds*, Proposition 4.3.
 -/
 
 set_option autoImplicit false
