@@ -153,14 +153,6 @@ export default chapter({
       ],
     }),
     section({
-      title: "Archimedean Hartree and crystal basis",
-      label: "sec:archimedean-hartree-crystal",
-      blocks: [
-        "intro-archimedean-hartree-crystal",
-        "bring-hyperbolic-knot-bloch-decomposition",
-      ],
-    }),
-    section({
       title: "Bloch group and the Faddeev–Kashaev pentagon",
       label: "sec:archimedean-hartree-crystal-mass-tower-deeper",
       blocks: [
