@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier",
-    "path": "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier"
+    "id": "folio/quantum-observable-universe/information/skein-transseries-grade-and-counting-decision-barrier",
+    "path": "folio/quantum-observable-universe/information/skein-transseries-grade-and-counting-decision-barrier"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

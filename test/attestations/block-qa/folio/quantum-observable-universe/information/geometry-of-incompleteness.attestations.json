@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/information-theory/geometry-of-incompleteness",
-    "path": "folio/quantum-observable-universe/information-theory/geometry-of-incompleteness"
+    "id": "folio/quantum-observable-universe/information/geometry-of-incompleteness",
+    "path": "folio/quantum-observable-universe/information/geometry-of-incompleteness"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -239,6 +239,22 @@
         },
         "reviewed_tree": "6aa6a2a843306b9f57516260f2887a54db443237",
         "evidence": "Only the sentence in the bullet on formal inaccessibility that explains how such a theory can be encoded changed. It is outside the statement and the Lean, which take unprovability as a hypothesis. Statement and lean.ref unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "c64ec0daa79d",
+          "ts": "1275dd72334c",
+          "lean": "029473912875",
+          "lean_statement": "6747ed2f692b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e85b8b9eca8a5aad16bc9b98a74bddcbc0a078df",
+        "evidence": "Read against QOU.Information.horizon_nonempty_of_physical and inaccessible_of_unprovable. The statement, the two hypotheses (B >= 1, the extractor reads all 3^{3n} leaves) and the Lean are unchanged by the move to the Information chapter. Only explanation outside the statement changed: links to later volumes were removed, and the scope says that the identification with the jet horizon is not proved. The proof text matches the two witnesses in Lean."
       }
     ]
   }

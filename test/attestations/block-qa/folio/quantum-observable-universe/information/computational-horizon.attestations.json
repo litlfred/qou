@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/information-theory/computational-horizon",
-    "path": "folio/quantum-observable-universe/information-theory/computational-horizon"
+    "id": "folio/quantum-observable-universe/information/computational-horizon",
+    "path": "folio/quantum-observable-universe/information/computational-horizon"
   },
   "criteria": {
     "voice-branch-jargon": [

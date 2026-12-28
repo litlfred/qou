@@ -1,4 +1,4 @@
-The normalization of the [Boltzmann constant](#def:boltzmann-constant) is chosen as follows. The quantum ideal gas law (see [quantum ideal gas law](#prop:quantum-ideal-gas-law)) gives $P_q V_q = N T_q = N \hbar_q$ at leading order. The classical form is $PV = N k_B T$. 
+The normalization of the [Boltzmann constant](#def:boltzmann-constant) is chosen as follows. A dilute gas of $N$ knot states satisfies $P_q V_q = N T_q = N \hbar_q$ at leading order, where $P_q$ is the [quantum pressure](#def:quantum-pressure). The classical form is $PV = N k_B T$. 
 
 In this framework, the temperature $T_q = \hbar_q$ ([quantum temperature](#def:quantum-temperature)) carries units of energy. It is the Reeb tick rate, not a statistical parameter. Comparing the two forms, the choice consistent with $T_q = \hbar_q$ is:
 $$
