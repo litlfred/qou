@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/embedding-independence",
+    "path": "folio/quantum-observable-universe/mass-theory/embedding-independence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7de81314b223",
+          "ts": "d0f2faee2bad",
+          "lean": "923fcfdb7d2a",
+          "lean_statement": "320a6bed140b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb5d60654d79663d0eb9595c4bd758faa25a023b",
+        "evidence": "HeckeTemperleyLieb/ColouredHeckeTrace.lean embedding_independence, hecke_trace_slide; MathlibExt/ColouredBraidRetract.lean eval_natural, trace_slide, trace_crossing_mixed",
+        "notes": "Items 1 to 4 are the conjuncts; the proof is the same induction for naturality and the same cyclic slide."
+      }
+    ]
+  }
+}

@@ -251,6 +251,8 @@ export default chapter({
         "writhe-normalised-markov-invariance",
         "writhe-normalised-markov-invariance-proof",
         "transfer-matrix-level-independence-proof",
+        "embedding-independence",
+        "embedding-independence-proof",
         "tmli-constituent-composite-agreement-proof",
         "hecke-markov-transition",
         "hecke-markov-transition-proof",
