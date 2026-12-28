@@ -8023,14 +8023,6 @@ import QOU.Transcendental.RadoBridge.FaceExtend
 import QOU.Transcendental.RadoBridge.ClosedFaceLifts
 import QOU.Transcendental.BringsSurface.ReyesCaroccaCorrected
 import QOU.Transcendental.BringsSurface.SWPeriodResidueSum
-import QOU.Transcendental.BringsSurface.ScratchZeta5
-import QOU.Transcendental.BringsSurface.ScratchZeta5.CosTwoPiFifths
-import QOU.Transcendental.BringsSurface.ScratchZeta5.GaussSum5Abs
-import QOU.Transcendental.BringsSurface.ScratchZeta5.GaussSum5Eval
-import QOU.Transcendental.BringsSurface.ScratchZeta5.GaussSum5Reduced
-import QOU.Transcendental.BringsSurface.ScratchZeta5.Zeta5AddInv
-import QOU.Transcendental.BringsSurface.ScratchZeta5.Zeta5Reductions
-import QOU.Transcendental.BringsSurface.ScratchZeta5.Zeta5ResidueMonodromyPhase
 import QOU.Transcendental.BringsSurface.SmoothProjectiveCurve
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.AevalEqZero
@@ -15762,12 +15754,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneTwo.SlashActMul
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneTwo.SlashActOne
 import QOU.Transcendental.QCalculus.HadamardApplicability
 import QOU.Transcendental.QCalculus.HadamardAssembly
-import QOU.Transcendental.QCalculus.HadamardAssembly.ExistsPolynomialOfEqExpMulCanonicalProduct
-import QOU.Transcendental.QCalculus.HadamardAssembly.ExistsSeparatedRadius
-import QOU.Transcendental.QCalculus.HadamardAssembly.ExpNegLeNormCanonicalProduct
 import QOU.Transcendental.QCalculus.HadamardAssembly.HadamardFactorizationUnconditionalStatement
-import QOU.Transcendental.QCalculus.HadamardAssembly.NormExpLeOfEqExpMulCanonicalProduct
-import QOU.Transcendental.QCalculus.HadamardAssembly.SeparatedOfNormEq
 import QOU.Transcendental.QCalculus.HadamardMinimumModulus
 import QOU.Transcendental.QCalculus.HadamardMinimumModulus.AddRpowLeTwoRpowMul
 import QOU.Transcendental.QCalculus.HadamardMinimumModulus.ExistsPolynomialOfEqExpMulCanonicalProduct

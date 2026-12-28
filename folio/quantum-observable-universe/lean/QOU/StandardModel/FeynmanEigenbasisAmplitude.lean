@@ -1,5 +1,6 @@
 import QOU.StandardModel.MarkovIdentificationInstance
 import QOU.MassTheory.TwoRowBratteliWeights
+import BraidKnotOctonion.MarkovConventionD
 
 /-!
 # The eigenbasis amplitude at convention D, all claims in one statement
@@ -51,25 +52,13 @@ theorem markovTrace_mul_σInv {K : Type*} [CommRing K] {q qi z : K}
     T.tr_incl, smul_eq_mul]
   ring
 
-/-- A Young diagram with empty third row is the two-row diagram of its first two row lengths. -/
-theorem eq_twoRow_of_rowLen_two' (μ : YoungDiagram) (h2 : μ.rowLen 2 = 0) :
-    μ = twoRow (μ.rowLen 0) (μ.rowLen 1) (μ.rowLen_anti 0 1 (by omega)) := by
-  ext ⟨i, j⟩
-  rw [YoungDiagram.mem_cells, YoungDiagram.mem_cells, mem_twoRow, YoungDiagram.mem_iff_lt_rowLen]
-  constructor
-  · intro hj
-    rcases Nat.lt_or_ge i 2 with hi | hi
-    · interval_cases i <;> simp [hj]
-    · have := μ.rowLen_anti 2 i hi; omega
-  · rintro (⟨rfl, h⟩ | ⟨rfl, h⟩) <;> exact h
-
 /-- **The two-row sum has `⌊N/2⌋ + 1` terms**, `N = n + 1` the number of boxes: the diagrams of
 size `N` with empty third row are the `twoRow (N − k) k`, `0 ≤ k ≤ ⌊N/2⌋`. -/
 theorem card_twoRow_diag (n : ℕ) :
     (Finset.univ.filter (fun ν : Diag n => ν.1.rowLen 2 = 0)).card = (n + 1) / 2 + 1 := by
   have hcard : ∀ ν : Diag n, ν.1.rowLen 2 = 0 → ν.1.rowLen 0 + ν.1.rowLen 1 = n + 1 := by
     intro ν h
-    have e := eq_twoRow_of_rowLen_two' ν.1 h
+    have e := eq_twoRow_of_rowLen_two_eq_zero ν.1 h
     have := ν.2
     rw [e, card_twoRow] at this
     exact this
@@ -85,7 +74,7 @@ theorem card_twoRow_diag (n : ℕ) :
     have c₁ := hcard ν₁ h₁; have c₂ := hcard ν₂ h₂
     have e0 : ν₁.1.rowLen 0 = ν₂.1.rowLen 0 := by simp only at e; omega
     apply Subtype.ext
-    rw [eq_twoRow_of_rowLen_two' ν₁.1 h₁, eq_twoRow_of_rowLen_two' ν₂.1 h₂]
+    rw [eq_twoRow_of_rowLen_two_eq_zero ν₁.1 h₁, eq_twoRow_of_rowLen_two_eq_zero ν₂.1 h₂]
     simp only at e
     simp only [e0, e]
   · intro k hk
