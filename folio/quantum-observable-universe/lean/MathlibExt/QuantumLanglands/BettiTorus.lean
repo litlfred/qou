@@ -282,7 +282,7 @@ instance : (toLoc.{u, v} q c).EssSurj where
     · exact hr r m
     · change act N (algebraMap R _ ((q ^ a.fib : Rˣ) : R)) (act N (QTorus.basis q c a.base) m) =
         N.mon a m
-      rw [hr, act_basis, N.mon_eq a]
+      erw [hr, act_basis, N.mon_eq a]
 
 instance toLoc_isEquivalence : (toLoc.{u, v} q c).IsEquivalence where
 
@@ -310,8 +310,8 @@ instance : (Functor.pi fun _ : Λ => toLoc.{u, v} q c).IsEquivalence :=
     (Equivalence.pi fun _ : Λ => (toLoc.{u, v} q c).asEquivalence).functor.IsEquivalence
 
 instance spectral_isEquivalence : (spectral.{u, v} q c κ).IsEquivalence where
-  faithful := inferInstanceAs (ObjectProperty.lift _ _ _).Faithful
-  full := inferInstanceAs (ObjectProperty.lift _ _ _).Full
+  faithful := by unfold spectral; infer_instance
+  full := by unfold spectral; infer_instance
   essSurj := ⟨fun N => by
     let P := Functor.pi fun _ : Λ => toLoc.{u, v} q c
     obtain ⟨M, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := P) N.obj

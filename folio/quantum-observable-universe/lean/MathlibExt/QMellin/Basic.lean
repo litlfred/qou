@@ -76,16 +76,21 @@ def x : (QDiff R q)ˣ where
   val := gen R q .x
   inv := gen R q .xi
   val_inv := by
-    simpa [gen, mk] using RingQuot.mkAlgHom_rel R (Rel.mul_inv (R := R) (q := q))
+    have h := RingQuot.mkAlgHom_rel R (Rel.mul_inv (R := R) (q := q))
+    rw [map_mul, map_one] at h
+    exact h
   inv_val := by
-    simpa [gen, mk] using RingQuot.mkAlgHom_rel R (Rel.inv_mul (R := R) (q := q))
+    have h := RingQuot.mkAlgHom_rel R (Rel.inv_mul (R := R) (q := q))
+    rw [map_mul, map_one] at h
+    exact h
 
 /-- The `q`-difference operator. -/
 def D : QDiff R q := gen R q .D
 
 theorem D_mul_x : D R q * x R q = x R q * (algebraMap R _ q * D R q + 1) := by
   have h := RingQuot.mkAlgHom_rel R (Rel.comm (R := R) (q := q))
-  simpa only [map_mul, map_add, map_one, AlgHom.commutes] using h
+  simp only [map_mul, map_add, map_one, AlgHom.commutes] at h
+  exact h
 
 variable {R q}
 variable {A : Type v} [Ring A] [Algebra R A]
