@@ -217,4 +217,31 @@ theorem commutator_eq_qflat_curvature {S M : Type*} [Ring S] [AddCommGroup M] [M
 
 end ObservationParallelogram
 
+/-- **Germ commutator and curvature of a pair of `q`-flat connections.** For two connections
+`∇ᵢ = τᵢ - Aᵢ` with commuting semilinear shifts and curvature `K = σ₂(A₁) A₂ - σ₁(A₂) A₁`:
+(a) the structure equation holds for every section, so `K` annihilates every section flat in both
+directions;
+(b) if `Aᵢ = 1 + δqᵢ` with the increments fixed by both coefficient shifts, then
+`K = [δq₁, δq₂] = F_q`, the transport defect around the parallelogram; the observers agree exactly
+when `K = 0`, and exchanging the observers negates the curvature. -/
+theorem germ_commutator_q_curvature {S M : Type*} [Ring S] [AddCommGroup M] [Module S M]
+    (C : QFlatPair S M) :
+    (∀ s : M, C.τ₁ (C.nabla₂ s) - C.τ₂ (C.nabla₁ s)
+        = C.σ₂ C.A₁ • C.nabla₂ s - C.σ₁ C.A₂ • C.nabla₁ s + C.curvature • s) ∧
+    (∀ s : M, C.nabla₁ s = 0 → C.nabla₂ s = 0 → C.curvature • s = 0) ∧
+    ∀ a b : S, C.A₁ = 1 + a → C.A₂ = 1 + b →
+      C.σ₁ a = a → C.σ₂ a = a → C.σ₁ b = b → C.σ₂ b = b →
+      C.curvature = a * b - b * a ∧
+      a * b - b * a = (1 + a) * (1 + b) - (1 + b) * (1 + a) ∧
+      (a * b - b * a = 0 ↔ C.curvature = 0) ∧
+      (⟨C.σ₂, C.σ₁, C.τ₂, C.τ₁, C.A₂, C.A₁, C.τ₂_smul, C.τ₁_smul,
+        fun m => (C.τ_comm m).symm⟩ : QFlatPair S M).curvature = -C.curvature := by
+  refine ⟨C.structure_equation, C.curvature_smul_flat, fun a b h1 h2 _ ha hb _ => ?_⟩
+  have h : C.curvature = a * b - b * a := by
+    simp only [QFlatPair.curvature, h1, h2, map_add, map_one, ha, hb]
+    noncomm_ring
+  refine ⟨h, by noncomm_ring, by rw [h], ?_⟩
+  simp only [QFlatPair.curvature]
+  exact (neg_sub _ _).symm
+
 end QOU.LocalQ

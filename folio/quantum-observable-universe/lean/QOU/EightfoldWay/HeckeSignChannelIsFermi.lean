@@ -214,4 +214,63 @@ theorem sign_mirror_iff_rev {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     rw [this]
     linear_combination (-f l k) * h1
 
+/-- **The Hecke sign channel is Fermi exchange.** For the two-strand braiding `σ` on coefficients:
+1. `σ² = (q - q⁻¹) σ + 1`, and both `q` and `-q⁻¹` occur: `e_i ⊗ e_i` is in the `q` channel and
+   `e_k ⊗ e_l - q⁻¹ e_l ⊗ e_k` (`k < l`) in the `-q⁻¹` channel.
+2. If `q² + 1` is a unit, `σ x = -q⁻¹ x` exactly when `f_{kk} = 0` and `f_{lk} = -q⁻¹ f_{kl}` for
+   `k < l`.
+3. `σ x = q x` exactly when `f_{lk} = q f_{kl}` for `k < l`.
+4. At `q = 1` the sign channel is `f_{ji} = -f_{ij}`.
+5. Index reversal exchanges the sign channels at `q` and at `q⁻¹`. -/
+theorem hecke_sign_channel_is_fermi {q : K} (hq : IsUnit q) :
+    ((∀ (f : Fin n → Fin n → K) (k l), braid q (braid q f) k l
+        = (q - Ring.inverse q) * braid q f k l + f k l) ∧
+      (∀ i : Fin n, IsSymState q (fun k l => if k = i ∧ l = i then (1 : K) else 0)) ∧
+      ∀ i j : Fin n, i < j → IsSignState q (fun k l =>
+        if k = i ∧ l = j then (1 : K) else if k = j ∧ l = i then -Ring.inverse q else 0)) ∧
+    (IsUnit (q ^ 2 + 1) → ∀ f : Fin n → Fin n → K, IsSignState q f ↔
+      (∀ k, f k k = 0) ∧ ∀ k l, k < l → f l k = -Ring.inverse q * f k l) ∧
+    (∀ f : Fin n → Fin n → K, IsSymState q f ↔ ∀ k l, k < l → f l k = q * f k l) ∧
+    (∀ f : Fin n → Fin n → K, IsSignState (1 : K) f ↔ ∀ i j, f j i = -f i j) ∧
+    (IsUnit (q ^ 2 + 1) → ∀ f : Fin n → Fin n → K, IsSignState q f ↔
+      IsSignState (Ring.inverse q) (fun k l => f (Fin.rev k) (Fin.rev l))) := by
+  refine ⟨⟨braid_hecke hq, diag_isSym q, fun i j hij k l => ?_⟩, fun h2 f => sign_iff hq h2 f,
+    fun f => sym_iff hq f, fun f => ?_, fun h2 f => sign_mirror_iff_rev hq h2 f⟩
+  · have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+    have hne := hij.ne
+    unfold braid
+    rcases lt_trichotomy k l with h | rfl | h
+    · rw [if_neg h.ne, if_pos h]
+      by_cases hk : k = i ∧ l = j
+      · obtain ⟨rfl, rfl⟩ := hk
+        simp [hne, hne.symm]
+      · have h3 : ¬ (l = i ∧ k = j) := fun h' => by
+          rw [h'.1, h'.2] at h; exact lt_asymm h hij
+        have h4 : ¬ (k = j ∧ l = i) := fun h' => h3 ⟨h'.2, h'.1⟩
+        have h5 : ¬ (l = j ∧ k = i) := fun h' => hk ⟨h'.2, h'.1⟩
+        beta_reduce
+        rw [if_neg h3, if_neg h5, if_neg hk, if_neg h4, mul_zero]
+    · have h3 : ¬ (k = i ∧ k = j) := fun h' => hne (h'.1.symm.trans h'.2)
+      have h4 : ¬ (k = j ∧ k = i) := fun h' => h3 ⟨h'.2, h'.1⟩
+      simp only [if_true, if_neg h3, if_neg h4, mul_zero]
+    · rw [if_neg h.ne', if_neg h.not_gt]
+      by_cases hk : k = j ∧ l = i
+      · obtain ⟨rfl, rfl⟩ := hk
+        simp only [hne, hne.symm, and_self, if_true, if_false]
+        linear_combination -h1
+      · have h3 : ¬ (k = i ∧ l = j) := fun h' => by
+          rw [h'.1, h'.2] at h; exact lt_asymm h hij
+        have h4 : ¬ (l = i ∧ k = j) := fun h' => hk ⟨h'.2, h'.1⟩
+        have h5 : ¬ (l = j ∧ k = i) := fun h' => h3 ⟨h'.2, h'.1⟩
+        beta_reduce
+        rw [if_neg h4, if_neg h5, if_neg h3, if_neg hk, mul_zero, mul_zero, add_zero]
+  · refine forall₂_congr fun k l => ?_
+    rw [Ring.inverse_one, neg_one_mul]
+    refine Eq.congr_left ?_
+    unfold braid
+    rw [Ring.inverse_one, sub_self, zero_mul, add_zero, one_mul]
+    rcases eq_or_ne k l with rfl | h
+    · rw [if_pos rfl]
+    · rw [if_neg h, ite_self]
+
 end QOU.EightfoldWay.HeckeSignChannelIsFermi
