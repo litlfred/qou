@@ -36,3 +36,23 @@ feasible states, +∞ elsewhere. 1944 states, 40 feasible, optimum 30 (recorded 
   walk is exact here (Murota Thm 7.14). Gap 1 closes on this set only.
 - P1 true: convexity is not what makes the walk land on the optimum; the walk must be
   read as exact elimination (min-plus dynamic programming), not as local descent.
+
+## Addendum A (2026-12-28, committed before `avenues.py` runs): why the neighbour walk fails
+
+Owner: "explore avenues for failure: constraints, braid words, scales, ?". Same states, rows and
+cost. Each constraint row of a state is one of 5 block characters (H₉ two-row blocks) or one of
+3 Chebyshev rows (`cheb2(k_i)`, one per strand block). Exact as before.
+
+- S. **Scale.** Walk with k-steps of size s ∈ {1, 2, 3} and m-steps of size 1 (single coordinate,
+  and all-equal-sign subsets). Prediction S1: s = 3 has no false local minimum; s = 1, 2 do.
+- C. **Constraints.** Feasible sets under (i) block rows only, (ii) Chebyshev rows only.
+  Prediction C1: the Chebyshev rows alone already force every k_i ∈ 3ℤ (pure braid on each block,
+  `RibbonFlipStokes.ruleQ_pure_iff`); the block rows alone do not.
+- P. **Pure-braid lattice.** Prediction P1: on the sublattice k ∈ 3ℤ³ with unit m-steps, every
+  local minimum is global, although the m-part is still not midpoint convex
+  ((1,2),(2,1) → floor (1,1) infeasible).
+- W. **Braid words.** Not tested here: another word changes the state space and the rows; recorded
+  as open.
+
+If S1 and P1 hold, the failure is a scale mismatch (unit steps against a period-3 lattice), not a
+defect of the cost or the constraints, and the right move is the pure-braid step V^{±3}.

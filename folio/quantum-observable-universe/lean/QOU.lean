@@ -3876,6 +3876,7 @@ import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
 import QOU.FluidDynamics.WickStepPressure
+import QOU.FluidDynamics.RibbonFlipStokes
 import QOU.FluidDynamics.AetherJonesTrace
 import QOU.FluidDynamics.AetherNetworkShunt
 import QOU.FluidDynamics.AetherTLCellMarkovJW
