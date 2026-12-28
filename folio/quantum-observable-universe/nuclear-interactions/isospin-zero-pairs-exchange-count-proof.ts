@@ -5,5 +5,5 @@ export default proof({
   of: "prop:isospin-zero-pairs-exchange-count",
   title: "Proof: A state with $Z \\le N$ and lowest isospin contains $\\tfrac12 Z(N+1)$ pairs of isospin zero",
   uses: ["prop:isospin-zero-pairs-exchange-count"],
-  lean: { ref: "qou:QOU.Nuclear.IsospinExchange.pairDefect_of_lowerOp_eq_zero" },
+  lean: { ref: "qou:QOU.Nuclear.IsospinExchange.isospin_pairs_every_item" },
 });

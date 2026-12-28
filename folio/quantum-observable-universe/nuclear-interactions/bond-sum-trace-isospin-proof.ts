@@ -5,5 +5,5 @@ export default proof({
   of: "prop:bond-sum-trace-isospin",
   title: "Proof: The trace of a sum of crossings over a set of bonds",
   uses: ["prop:bond-sum-trace-isospin"],
-  lean: { ref: "qou:QOU.BraidKnot.FrobeniusCharacterRatio.trace_bond_sum" },
+  lean: { ref: "qou:QOU.BraidKnot.FrobeniusCharacterRatio.bond_sum_every_item" },
 });
