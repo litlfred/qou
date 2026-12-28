@@ -1551,12 +1551,31 @@ class ElectroweakLoopThetaBarResidualPremise (R : Type*) [CommRing R] where
   tenPowTenMulAbsArgDetMq : R
   bounded_below_nedm_ceiling : tenPowTenMulAbsArgDetMq = 0
 
+/-- The mirror map is additive, `R`-linear and unital. -/
+theorem mirrorIso_linear {R : Type*} [CommRing R] (h : R) :
+    (∀ x y : H3Elem R, H3Elem.mirrorIso h (H3Elem.add x y) = H3Elem.add (H3Elem.mirrorIso h x) (H3Elem.mirrorIso h y)) ∧
+    (∀ (r : R) (x : H3Elem R), H3Elem.mirrorIso h (H3Elem.smul r x) = H3Elem.smul r (H3Elem.mirrorIso h x)) ∧
+    H3Elem.mirrorIso h (H3Elem.one : H3Elem R) = H3Elem.one := by
+  refine ⟨fun x y => ?_, fun r x => ?_, H3Elem.mirrorIso_one h⟩ <;>
+    ext <;> dsimp [H3Elem.mirrorIso, H3Elem.add, H3Elem.smul] <;> ring
+
+/-- The two explicit traces are the traces of level two and three. -/
+theorem trace_level_two_three {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1) (x : H3Elem R) :
+    ocneanuTraceLevelNCleared 2 q qi x = ocneanuTrace2Cleared q qi x ∧
+      ocneanuTraceLevelNCleared 3 q qi x = ocneanuTrace3Cleared q qi x := by
+  have h2 : qIntLaurent q qi 2 = q + qi := by simp [qIntLaurent]
+  have h3 : qIntLaurent q qi 3 = q ^ 2 + 1 + qi ^ 2 := by
+    simp only [qIntLaurent]; linear_combination 2 * hq
+  exact ⟨by rw [ocneanuTraceLevelNCleared, h2, ocneanuTrace2Cleared],
+    by rw [ocneanuTraceLevelNCleared, h3, ocneanuTrace3Cleared]⟩
+
 /-- **Garside amphichirality and the vanishing bar-odd trace**, every item of
 `prop:garside-amphichirality-and-strong-cp-vanishing`, for `q qi = 1` in a commutative ring and `h = q - qi`. (1) In every monoid
 with the braid relation, and for words in the braid group, `g^k` is conjugate to its two mirrors. (2) The quantum integer is
-symmetric, the mirror map is an algebra isomorphism that takes each generator to its inverse, the cleared trace is a class
+symmetric, the mirror map is an `R`-linear algebra isomorphism that takes each generator to its inverse, the cleared trace is a class
 function, it is carried to its bar by the mirror map, and it is bar-even on `g^k`, at every level. (3) The cubic relation of
-`g` and `g⁻¹` and the two closed forms. (4) The two bar-odd formulas for `T₀⁹`, their positivity for `q > 1` in an ordered
+`g` and `g⁻¹`, that the two explicit traces are those of level two and three,
+and the two closed forms. (4) The two bar-odd formulas for `T₀⁹`, their positivity for `q > 1` in an ordered
 ring, and the vanishing on mirror pairs. -/
 theorem garside_amphichirality_and_bar_odd_trace {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1) :
     ((∀ {A : Type*} [Monoid A] (P : ArtinBraid3Presentation A) (k : Int),
@@ -1568,6 +1587,10 @@ theorem garside_amphichirality_and_bar_odd_trace {R : Type*} [CommRing R] {q qi 
     ((∀ N : Nat, qIntLaurent qi q N = qIntLaurent q qi N ∧ q ^ N - qi ^ N = (q - qi) * qIntLaurent q qi N) ∧
       (∀ x y : H3Elem R, H3Elem.mirrorIso (q - qi) (H3Elem.mul (qi - q) x y) =
         H3Elem.mul (q - qi) (H3Elem.mirrorIso (q - qi) x) (H3Elem.mirrorIso (q - qi) y)) ∧
+      ((∀ x y : H3Elem R, H3Elem.mirrorIso (q - qi) (H3Elem.add x y) =
+          H3Elem.add (H3Elem.mirrorIso (q - qi) x) (H3Elem.mirrorIso (q - qi) y)) ∧
+        (∀ (r : R) (x : H3Elem R), H3Elem.mirrorIso (q - qi) (H3Elem.smul r x) = H3Elem.smul r (H3Elem.mirrorIso (q - qi) x)) ∧
+        H3Elem.mirrorIso (q - qi) (H3Elem.one : H3Elem R) = H3Elem.one) ∧
       (∀ x : H3Elem R, H3Elem.mirrorIso (qi - q) (H3Elem.mirrorIso (q - qi) x) = x ∧
         H3Elem.mirrorIso (q - qi) (H3Elem.mirrorIso (qi - q) x) = x) ∧
       (H3Elem.mirrorIso (q - qi) (H3Elem.genT0 : H3Elem R) = H3Elem.genT0Inv (q - qi) ∧
@@ -1587,6 +1610,8 @@ theorem garside_amphichirality_and_bar_odd_trace {R : Type*} [CommRing R] {q qi 
           (H3Elem.sub (H3Elem.smul (u + 1) g.val) H3Elem.one) = H3Elem.zero ∧
         H3Elem.add (H3Elem.sub (gi ^ 3).val (H3Elem.smul (u + 1) (gi ^ 2).val))
           (H3Elem.sub (H3Elem.smul (u + 1) gi.val) H3Elem.one) = H3Elem.zero) ∧
+      (∀ x : H3Elem R, ocneanuTraceLevelNCleared 2 q qi x = ocneanuTrace2Cleared q qi x ∧
+        ocneanuTraceLevelNCleared 3 q qi x = ocneanuTrace3Cleared q qi x) ∧
       ∀ k : Int, ocneanuTrace2Cleared q qi (h3GluonZPow (q - qi) k) =
           (q ^ 2 + qi ^ 2) + hookCheb (1 - q ^ 2 - qi ^ 2) k.natAbs ∧
         (q ^ 2 + 1 + qi ^ 2) * ocneanuTrace3Cleared q qi (h3GluonZPow (q - qi) k) =
@@ -1604,10 +1629,10 @@ theorem garside_amphichirality_and_bar_odd_trace {R : Type*} [CommRing R] {q qi 
           ocneanuTraceLevelNCleared N qi q (H3Elem.add y (H3Elem.mirrorIso (qi - q) x)) = 0) := by
   have hneg : qi - q = -(q - qi) := by ring
   refine ⟨⟨fun P k => P.amphichiralConjW_mirrorHom_and_anti_zpow k, braid3Eq_amphichiral_gluonWordZPow⟩,
-    ⟨fun N => ⟨qIntLaurent_symm q qi N, (qIntLaurent_mul_step hq N).1.trans (mul_comm _ _)⟩, fun x y => ?_, fun x => ?_,
+    ⟨fun N => ⟨qIntLaurent_symm q qi N, (qIntLaurent_mul_step hq N).1.trans (mul_comm _ _)⟩, fun x y => ?_, mirrorIso_linear _, fun x => ?_,
       ⟨H3Elem.mirrorIso_genT0 _, H3Elem.mirrorIso_genT1 _⟩, fun N => ⟨fun u ui y h => ocneanuTraceCleared_conj _ _ _ h y,
         fun y => ?_, fun k => (ocneanuTraceLevelNCleared_gluonZPow_bar_even hq N k).2⟩⟩,
-    ⟨gluonUnit_and_inv_cubic_annihilator hq, fun k => ?_⟩,
+    ⟨gluonUnit_and_inv_cubic_annihilator hq, trace_level_two_three hq, fun k => ?_⟩,
     single_chiral_t29_bar_odd_closed_forms hq, fun h h1 => ?_, fun N x y => balanced_mirror_pair_bar_odd_zero hq N x y⟩
   · rw [hneg]; exact H3Elem.mirrorIso_mul _ x y
   · rw [hneg]; exact ⟨H3Elem.mirrorIso_involution _ x, H3Elem.mirrorIso_involution_neg _ x⟩
