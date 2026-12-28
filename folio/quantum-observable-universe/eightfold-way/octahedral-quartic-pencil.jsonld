@@ -21,7 +21,7 @@
     "klein-quartic",
     "invariant-theory"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.OctahedralQuartics.invariant_quartic",
+  "leanRef": "qou:QOU.EightfoldWay.OctahedralQuartics.octahedral_quartic_pencil",
   "text": "octahedral-quartic-pencil.md",
   "provenance": "authored"
 }
