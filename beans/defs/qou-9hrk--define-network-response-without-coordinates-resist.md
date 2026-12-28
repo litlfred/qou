@@ -1,13 +1,13 @@
 ---
 # qou-9hrk
 title: Define network response without coordinates; resistance and conductance as its readings
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - coordinate-free
 created_at: 2026-12-28T20:57:57Z
-updated_at: 2026-12-28T20:57:57Z
+updated_at: 2026-12-28T21:36:34Z
 parent: qou-x2v3
 ---
 
@@ -16,3 +16,6 @@ parent: qou-x2v3
 Done when the page states the relation, the reading and the chart theorem, each linked to Lean. Owner card first.
 
 Evidence: `docs/audits/2026-12-28-coordinate-free-networks-analysis.md`.
+
+
+2026-12-28: owner tap "Define it, matrix as theorem". Page, prop:network-response-elimination and Lean are in draft PR #21410, which waits for the Lean 4.35 port (#20482). Close when it merges.

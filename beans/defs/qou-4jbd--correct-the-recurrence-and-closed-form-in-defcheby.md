@@ -1,0 +1,11 @@
+---
+# qou-4jbd
+title: Correct the recurrence and closed form in def:chebyshev-torus-coefficients
+status: todo
+type: bug
+created_at: 2026-12-28T21:36:35Z
+updated_at: 2026-12-28T21:36:35Z
+parent: qou-x2v3
+---
+
+Exact sympy check, 2026-12-28. With h = q - 1/q and T(1,0) = [[h,1],[1,0]], the powers satisfy c_(n+1) = h c_n + d_n, d_(n+1) = c_n. On the page: the displayed recurrence has an extra + c_n and fails from n = 2; c_n = U_(n-1)(h/2) fails from n = 3 (the sign in the recurrence is plus, so the argument needs i); the boxed d_n fails at n = 1. The U_(n-1) error was noted in docs/audits/2026-12-11-vibrational-ladder.md:33. Twelve files cite the label: check each use. Owner card before the page changes.
