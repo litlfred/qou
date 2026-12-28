@@ -1,10 +1,28 @@
 import QOU.Transcendental.QCalculus.FiveTwoConnection.ResidueConnection
-import QOU.Transcendental.MathlibExt.PowerStateIntegral.PowLineEq
+import QOU.Transcendental.MathlibExt.PowerStateIntegral
+import QOU.Transcendental.QCalculus.FiveTwoConnection.MirrorConj
 
 /-!
-# The connection theorem for the state integrals of `5₂`
+# The first column of the Stokes matrix `S⁺` of `5₂` as a connection matrix
 
-One step of the chain in `FiveTwoConnection.lean`.
+-- Ref: [garoufalidis-gu-marino2023peacock].
+
+`S⁺(q)` is the matrix of integer power series of `QCalculus.FiveTwoStokesDeterminant`. The theorem says that its first
+column connects two integrals: the state integral of `5₂` at `b` for the three values `ζ = −b⁻¹, 0, b⁻¹`, and the
+state integral of the mirror image at `i/b` for `ζ = 0`. The relation is exact, to all orders in `e^{−2πi/b²}`.
+
+*Why.* By `Complex.Faddeev.powLine_eq` and `Complex.Faddeev.coef2_resFun_eq` each integral is a bilinear expression in
+series in `q = e^{2πib²}` and in `q̃ = e^{−2πi/b²}`. The step from `b` to `i/b` exchanges `q` and `q̃`, so both integrals
+contain the same three series in `q`. Their coefficients in `q̃` are the rows `μ = 0, 1, 2` of one solution matrix of a
+`q`-difference equation of order three, and the row `μ = 1` with one sign changed. The matrix `S⁺` solves for that
+last row (`QCalculus.FiveTwoStokesQSeries.stokesPlus_column`).
+
+The chain: `EvalsQSum` … `EvalsRing` (values of formal power series), `ColumnValue` (the column of `S⁺` at `q̃`),
+`PoleConstant` (the constants), `ResidueConnection` (the relation for the sums of residues, for all `b` in the
+quadrant). `MirrorConj` says why `(A, D) = (1, 2)` belongs to the mirror image: for real `b` the two integrals are
+complex conjugates.
+
+This is not a statement about Borel sums. The Borel transform of the series of `5₂` is not treated here.
 
 Archimedean step: T3 fiveTwo_connection
 -/

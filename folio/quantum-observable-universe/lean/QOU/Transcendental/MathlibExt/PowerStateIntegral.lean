@@ -1,11 +1,26 @@
 import QOU.Transcendental.MathlibExt.PowerStateIntegral.PowLineEqArc
 
 /-!
-# The state integral is the sum of its residues
+# State integrals with a triple pole, as sums of residues
 
-One step of `PowerStateIntegral.lean`.
+-- Ref: [garoufalidis-gu-marino2023peacock].
 
-The identity theorem in `b` on a quadrant, along a curve that stays in the strip.
+For `A + D = 3` and `A, D ≥ 1` the integrand is `φ_b(w)³ e^{−Aπi(w² − Qw)} e^{2πiζw}`, with `Q = b + b⁻¹`. The knot
+`5₂` is `(A, D) = (2, 1)`, and `(1, 2)` is its mirror image.
+
+`powLine_eq` says that the integral over a line to the right of `0` is the sum of all residues to its left. All poles
+have order three, so each residue is a second Taylor coefficient. The sum over the lattice of poles is one second
+Taylor coefficient, of the product `resFun` of two `q`-series.
+
+*Why.* The integral and the sum of residues satisfy the same two difference equations of order three in `ζ`, with
+steps `b` and `b⁻¹` (`PowLineStep`, `ResFunStep`). For `|b| = 1` and `b` near `e^{πi/4}` the difference of the two
+decays along `ζ + k(b⁻¹ − b)` faster than the recurrence allows, so it vanishes (`PowLineEqNear`). The identity theorem
+in `ζ` gives the whole strip (`PowLineEqArc`), and the identity theorem in `b` along a curve in the strip gives the
+quadrant `Re b, Im b > 0` (this file).
+
+`Coef2ResFunEq` writes the second Taylor coefficient as a bilinear expression in the two times three series
+`jetZero`, `serOne`, `serTwo`. The Gaussian contributes a constant, and it cancels against the anomaly of the
+Eisenstein series of weight two (`EisensteinS`).
 
 Archimedean step: T3 powLine_eq
 -/
