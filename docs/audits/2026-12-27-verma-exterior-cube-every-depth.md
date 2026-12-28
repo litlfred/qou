@@ -173,17 +173,27 @@ step 2 only on (i, λ, n), so the two series agree up to rescaling rows and colu
 λ = −1 every q-Pochhammer factor in both prefactors is nonzero: their exponents avoid 0 for
 0 ≤ i, j ≤ n.
 
-**Gaps that remain before this is a proof at every depth.**
-- (a) The identification of C with the q-Racah ₄φ₃ was checked exactly at n = 4 and 5, not proved. It
-  should be the known q-6j for Verma or positive-series modules (Groenevelt's q-section, or
-  Kirillov–Reshetikhin), and it needs a citation or a derivation. That citation must also give the
-  row and column normalisations explicitly, so that they can be seen to be nonzero at t = q^n and
-  t = q^{−1} for every n. Here they were checked only for n ≤ 8.
-- (b) The orthogonality C⁻¹ ≐ Cᵀ (fact 2) is standard 6j orthogonality, but it needs writing out with
-  the Shapovalov form.
+**Gaps that remain before this is a proof at every depth (status 2026-12-28, 22:40Z).**
+- (a) *q-Racah form of C.* The form now holds exactly (mod 10⁹+7, random t) at every depth
+  n = 2, …, 8 for both q = 2 and q = 3 (`integral_weights/qracah_form_check.py`), but it is not yet
+  proved. The published source for Verma 6j-symbols is Solovyev, arXiv:2410.18463, Theorem 6.1.
+  Its closed formula could not be read from here: the text extraction garbles exactly that display,
+  and the network policy blocks the arXiv source files. Without that formula the proof is missing,
+  and so are the explicit row and column normalisations needed to see that they are nonzero at
+  t = q^n and t = q^{−1} for every n; they were checked only for n ≤ 8. A citation-free route
+  exists. Ω₁₂ and Ω₂₃ act on the depth-n highest-weight space as a Leonard pair (each is tridiagonal
+  in the other's eigenbasis; Granovskii–Zhedanov, Askey–Wilson algebra). Terwilliger's
+  classification then gives the q-Racah form from the eigenvalue sequences, which are the Casimir
+  values of M(2λ − 2i) and have the right shape b^{−i} + b^{i−2λ−1}, together with the split
+  sequence. That still has to be computed.
+- (b) *Orthogonality.* Solovyev states 3j orthogonality (Thm 4.2, Eqs. (32)–(33), read verbatim)
+  and 6j orthogonality (Thm 6.3, not read verbatim) for generic weights, meaning that the sum of the
+  half-weights is not in ½ℤ≥0. The weight λ = −1 is generic in that sense, so C⁻¹ ≐ Cᵀ holds there
+  as cited. The other endpoint t = q^n is not generic. There the argument has to run through
+  continuity in t of the rational identity, which again needs the normalisations from (a).
 
-Granting (a) and (b): BZ at λ = n, the reflection, and Jacobi together give (V), and indeed Λ³ = 0 at
-every integer weight λ ≤ −1, at every depth.
+So the Sears step is done. What fails is the input to it: the q-6j closed form, with its
+normalisations, at every depth.
 Tracked in bean `qou-vm1x`.
 
 ## Status
