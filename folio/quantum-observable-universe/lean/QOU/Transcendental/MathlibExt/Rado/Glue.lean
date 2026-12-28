@@ -1,7 +1,7 @@
-import QOU.Transcendental.MathlibExt.Rado.Triangulation
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+/-
+Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
+-/
+import QOU.Transcendental.MathlibExt.Rado.Glue.ContinuousOnRealization
 
 /-!
 # `MathlibExt.Rado.Glue` — gluing triangulated pieces
@@ -18,6 +18,10 @@ piece by piece, and the only checks left are that the pieces agree on shared edg
 injectivity) and that they cover (which is surjectivity).
 
 No axiom, no `sorry`.
+
+The earlier results, one per module, are in `Glue/`.
+
+Archimedean step: T3 `FiniteTriangulation.ofPieces_homeo_apply`
 -/
 
 namespace MathlibExt.Rado
@@ -25,29 +29,6 @@ namespace MathlibExt.Rado
 open Set
 
 variable {V : Type} [Fintype V] [DecidableEq V]
-
-theorem isCompact_simplex (s : Finset V) : IsCompact (simplex s) := by
-  unfold simplex
-  exact ((s : Set V).toFinite.image vertexVec).isCompact_convexHull ℝ
-
-theorem isClosed_simplex (s : Finset V) : IsClosed (simplex s) :=
-  (isCompact_simplex s).isClosed
-
-theorem isCompact_realization (K : Finset (Finset V)) : IsCompact (realization K) :=
-  K.isCompact_biUnion fun s _ => isCompact_simplex s
-
-/-- A map continuous on each closed triangle of `K` is continuous on the realization. -/
-theorem continuousOn_realization {X : Type*} [TopologicalSpace X] (K : Finset (Finset V))
-    {F : (V → ℝ) → X} (hF : ∀ s ∈ K, ContinuousOn F (simplex s)) :
-    ContinuousOn F (realization K) := by
-  unfold realization
-  induction K using Finset.induction_on with
-  | empty => simp
-  | insert a K ha ih =>
-    rw [Finset.set_biUnion_insert]
-    exact (hF a (Finset.mem_insert_self a K)).union_of_isClosed
-      (ih fun s hs => hF s (Finset.mem_insert_of_mem hs)) (isClosed_simplex a)
-      (isClosed_biUnion_finset fun s _ => isClosed_simplex s)
 
 /-- **Gluing.** Triangles `K` together with a map `F` into a Hausdorff space that is continuous
 on each triangle, injective on the realization and onto `X` form a finite triangulation of

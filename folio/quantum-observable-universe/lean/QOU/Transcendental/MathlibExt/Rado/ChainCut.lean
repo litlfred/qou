@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import QOU.Transcendental.MathlibExt.Rado.Chains
+import QOU.Transcendental.MathlibExt.Rado.ChainCut.IsPathExistsEnd
+import QOU.Transcendental.MathlibExt.Rado.Chains.PsetNil
 
 /-!
 # Cutting a cycle of arcs along paths of arcs
@@ -15,6 +16,10 @@ part is the disjoint union of the insides of finitely many cycles, each made of 
 of the paths.
 
 No axiom, no `sorry`.
+
+The earlier results, one per module, are in `ChainCut/`.
+
+Archimedean step: T3 `chain_cut_arcs`
 -/
 
 namespace MathlibExt.Rado
@@ -25,61 +30,11 @@ namespace Chain
 
 variable {E : Type*} (p : E → ℝ → Plane)
 
-/-- The points of a list of paths. -/
-def cutsUnion (L : List (List (E × Bool))) : Set Plane := {z | ∃ P ∈ L, z ∈ pset p P}
-
-/-- A list of cuts of the inside of `J`, the head being the last cut: each path runs, apart from
-its ends, through the part not cut by the paths after it in the list, and its ends lie on `J` or
-on those paths. -/
-def ValidChainCuts (J : Set Plane) : List (List (E × Bool)) → Prop
-  | [] => True
-  | P :: L => ValidChainCuts J L ∧ ∃ a b, IsPath p P a b ∧
-      pset p P \ {a, b} ⊆ inside J \ cutsUnion p L ∧
-      a ∈ J ∪ cutsUnion p L ∧ b ∈ J ∪ cutsUnion p L
-
 variable {p}
 
-@[simp] theorem cutsUnion_nil : cutsUnion p [] = ∅ := by simp [cutsUnion]
-
-theorem cutsUnion_cons (P : List (E × Bool)) (L : List (List (E × Bool))) :
-    cutsUnion p (P :: L) = cutsUnion p L ∪ pset p P := by
-  ext z; simp [cutsUnion, or_comm]
-
-theorem dset_subset_pset {ds : List (E × Bool)} {e : E} (he : e ∈ ds.map Prod.fst) (b : Bool) :
-    dset p (e, b) ⊆ pset p ds := by
-  obtain ⟨x, hx, rfl⟩ := List.mem_map.1 he
-  intro z hz
-  exact mem_pset.2 ⟨x, hx, hz⟩
-
 variable (hs : Sys p)
+
 include hs
-
-/-- Two paths `a → b` and `b → a` meeting only at `a` and `b`, with no common edge, make a
-cycle. -/
-theorem IsPath.cycle_of_append : ∀ {ds es : List (E × Bool)} {a b : Plane}, IsPath p ds a b →
-    IsPath p es b a → (∀ z ∈ pset p ds, z ∈ pset p es → z = a ∨ z = b) →
-    (∀ e ∈ ds.map Prod.fst, e ∉ es.map Prod.fst) → IsCycle p (ds ++ es)
-  | [], _, _, _, h, _, _, _ => h.elim
-  | [d], es, a, b, ⟨ha, hb⟩, h2, _, hdisj => by
-    refine ⟨by rw [ha, hb]; exact h2, hdisj _ (by simp)⟩
-  | d :: d' :: r, es, a, b, ⟨ha, hr, hapath, hd⟩, h2, hmeet, hdisj => by
-    show IsCycle p (d :: ((d' :: r) ++ es))
-    refine ⟨IsPath.append hs (d' :: r) es (tgt p d) b (src p d) hr (by rw [ha]; exact h2)
-      (fun z hz hz' => ?_) (fun e he => hdisj e (List.mem_cons_of_mem _ he)), ?_⟩
-    · rcases hmeet z (Or.inr hz) hz' with h | h
-      · exact absurd (h ▸ hz) hapath
-      · exact h
-    · rw [List.map_append, List.mem_append, not_or]
-      exact ⟨hd, hdisj _ List.mem_cons_self⟩
-
-omit hs in
-theorem IsPath.exists_end : ∀ {ds : List (E × Bool)} {a b : Plane}, IsPath p ds a b →
-    (∃ e, a = p e 0 ∨ a = p e 1)
-  | [], _, _, h => h.elim
-  | d :: r, a, b, h => by
-    refine ⟨d.1, ?_⟩
-    rw [← h.src_head]
-    unfold src; split_ifs <;> simp
 
 /-- **Chain-tracked cutting.** -/
 theorem chain_cut_arcs {J₀ : List (E × Bool)} (hJ : IsCycle p J₀) :

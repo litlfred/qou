@@ -1,10 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import QOU.Transcendental.MathlibExt.Rado.Generic
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import QOU.Transcendental.MathlibExt.Rado.Circles.AnalyticOnNhdChartTrans
 
 /-!
 # Chart circles on a Riemann surface meet finitely often, for generic radii
@@ -18,6 +15,10 @@ chart circle can be given a radius, in any open interval, for which it meets eac
 many given chart circles in finitely many points.
 
 No axiom, no `sorry`.
+
+The earlier results, one per module, are in `Circles/`.
+
+Archimedean step: T3 `exists_generic_chartCircle`
 -/
 
 namespace MathlibExt.Rado
@@ -25,63 +26,6 @@ namespace MathlibExt.Rado
 open Set Filter Topology Complex Manifold
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
-
-/-- The chart circle of radius `ρ` about `c` in the chart at `x`. -/
-def chartCircle (x : X) (c : ℂ) (ρ : ℝ) : Set X := (chartAt ℂ x).symm '' Metric.sphere c ρ
-
-/-- The standard parametrisation of the circle of radius `ρ` about `c`. -/
-noncomputable def circ (c : ℂ) (ρ : ℝ) (θ : ℝ) : ℂ := c + ρ * exp (θ * I)
-
-theorem continuous_circ (c : ℂ) (ρ : ℝ) : Continuous (circ c ρ) := by
-  unfold circ; fun_prop
-
-theorem circ_mem_sphere (c : ℂ) {ρ : ℝ} (hρ : 0 ≤ ρ) (θ : ℝ) : circ c ρ θ ∈ Metric.sphere c ρ := by
-  simp [circ, mem_sphere_iff_norm, norm_exp_ofReal_mul_I, abs_of_nonneg hρ]
-
-theorem sphere_subset_circ_image (c : ℂ) (ρ : ℝ) :
-    Metric.sphere c ρ ⊆ circ c ρ '' Icc (-Real.pi) Real.pi := by
-  intro z hz
-  refine ⟨arg (z - c), Ioc_subset_Icc_self (arg_mem_Ioc _), ?_⟩
-  rw [mem_sphere_iff_norm] at hz
-  have := norm_mul_exp_arg_mul_I (z - c)
-  rw [hz] at this
-  simp only [circ, this]
-  ring
-
-theorem analyticAt_circ (c : ℂ) (ρ : ℝ) (θ : ℝ) : AnalyticAt ℝ (circ c ρ) θ := by
-  have h1 : AnalyticAt ℝ (fun t : ℝ => (t : ℂ) * I) θ :=
-    (ofRealCLM.analyticAt θ).mul analyticAt_const
-  have h2 : AnalyticAt ℝ (fun t : ℝ => exp ((t : ℂ) * I)) θ :=
-    (analyticAt_cexp.restrictScalars (𝕜 := ℝ)).comp h1
-  exact analyticAt_const.add (analyticAt_const.mul h2)
-
-/-- `z ↦ ‖z - c‖ ^ 2` is real-analytic on `ℂ`. -/
-theorem analyticAt_normSq_sub (c z : ℂ) : AnalyticAt ℝ (fun w : ℂ => ‖w - c‖ ^ 2) z := by
-  have h : (fun w : ℂ => ‖w - c‖ ^ 2) =
-      fun w => reCLM (w - c) * reCLM (w - c) + imCLM (w - c) * imCLM (w - c) := by
-    funext w
-    rw [← normSq_eq_norm_sq, normSq_apply]
-    rfl
-  rw [h]
-  have hre : AnalyticAt ℝ (fun w : ℂ => reCLM (w - c)) z :=
-    (reCLM.analyticAt _).comp (analyticAt_id.sub analyticAt_const)
-  have him : AnalyticAt ℝ (fun w : ℂ => imCLM (w - c)) z :=
-    (imCLM.analyticAt _).comp (analyticAt_id.sub analyticAt_const)
-  exact (hre.mul hre).add (him.mul him)
-
-/-- **Chart changes of a complex manifold are holomorphic, hence analytic.** -/
-theorem analyticOnNhd_chart_trans [IsManifold 𝓘(ℂ) 1 X] (x x' : X) :
-    AnalyticOnNhd ℂ (chartAt ℂ x ∘ (chartAt ℂ x').symm)
-      ((chartAt ℂ x').symm ≫ₕ chartAt ℂ x).source := by
-  have h := contDiffOn_ext_coord_change (I := 𝓘(ℂ)) (n := 1) x x'
-  have hs : ((extChartAt 𝓘(ℂ) x').symm ≫ extChartAt 𝓘(ℂ) x).source =
-      ((chartAt ℂ x').symm ≫ₕ chartAt ℂ x).source := by
-    rw [ext_coord_change_source]; simp
-  rw [hs] at h
-  simp only [extChartAt_coe, extChartAt_coe_symm, modelWithCornersSelf_coe,
-    modelWithCornersSelf_coe_symm, Function.id_comp, Function.comp_id] at h
-  exact (h.differentiableOn one_ne_zero).analyticOnNhd
-    ((chartAt ℂ x').symm ≫ₕ chartAt ℂ x).open_source
 
 /-- **A generic radius for a new chart circle.** Given finitely many chart circles, each lying in
 its chart's target, and a closed disc of radius `b` about `c` inside the target of the chart at
