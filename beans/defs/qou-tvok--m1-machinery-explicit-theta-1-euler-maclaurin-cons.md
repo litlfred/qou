@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T01:34:20Z
-updated_at: 2026-12-28T06:35:16Z
+updated_at: 2026-12-28T14:01:09Z
 parent: qou-m6dn
 ---
 
@@ -198,3 +198,8 @@ Findings, for anyone who wants the constant itself. Poissonised Plancherel measu
 - Expansion: V_A/theta^2 = 8/pi^2 - 2/(3 pi^2) / theta + (oscillating terms of smaller size). The derivation is formal (termwise expansion of M_ab, then summed), not a proof with error terms.
 - Check: theta (V_A/theta^2 - 8/pi^2) = -0.0687, -0.0657, -0.0624, -0.0703, -0.0705, -0.0678, -0.0688, -0.0670, -0.06735 at theta = 1, 4, 25, 79, 100, 400, 1600, 6400, 25600, against -2/(3 pi^2) = -0.06755. So the earlier rejection of the candidate -2/(3 pi^2) on this bean is wrong, and these values show no separate Airy-edge term at order 1/theta.
 - No explicit bound C_A was proved.
+
+
+
+## 2026-12-28 14:01Z
+'Prove Bloch group and Borel regulator results' says again that this bean is superseded (see qou-h315). Scrapping waits for the owner's consent.
