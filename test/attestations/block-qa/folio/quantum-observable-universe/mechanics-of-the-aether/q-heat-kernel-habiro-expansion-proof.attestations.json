@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-habiro-expansion-proof",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-habiro-expansion-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "45077faa9bff",
+          "ts": "5d5c4940cf86",
+          "lean": "a9a6940e0f2a",
+          "lean_statement": "c6eb7909037c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bfb394a4c5701286f631a06b8c30df9eb58107e4",
+        "notes": "Digits/uniqueness/completion = eq_digit_sum, digits_unique, digit_eq_of_dvd_sub, completion_expansion_unique, habiro_expansion_unique; q unit = qInv_spec, compatible_qInv, compatible_mul/pow; kernel = laurent_weight_pow_expansion, one_sub_X_pow_habiro, heatKernel_truncation_expansion."
+      }
+    ]
+  }
+}
