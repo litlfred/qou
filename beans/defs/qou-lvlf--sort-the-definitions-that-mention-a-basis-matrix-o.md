@@ -7,7 +7,7 @@ priority: high
 tags:
     - coordinate-free
 created_at: 2026-12-28T20:57:59Z
-updated_at: 2026-12-28T22:03:21Z
+updated_at: 2026-12-28T22:47:50Z
 parent: qou-x2v3
 ---
 
@@ -26,3 +26,5 @@ Evidence: `docs/audits/2026-12-28-coordinate-free-networks-analysis.md`.
 - Same question, wait for that answer: confined-particle, demand-profile, lepton-number-categorical, q-energy, beta-decay-skein, breit-wheeler-pair-production.
 - Nucleon order: atomic-braid, canonical-braid-interface-composition, typed-garside-element, derived-mass-formula-light-isotopes. Already ruled 2026-12-19 (no ordering may be chosen; search for a canonical one), 2026-12-24 (say the order is assumed) and 2026-12-27 (rearrange and minimise again). No new card on the order itself; the pages need wording that follows those rulings.
 - Basis or section choice: curvature-rank, quaternionic-spectral-resolvents, frobenius-dual-h3, gs-quotient-ideals-I8-I9, brings-coordinate-ring. To be examined next.
+
+2026-12-28: lp-stable, stable-atom, unstable-atom are sound (f66ec2a6e9); 15 choice-dependent definitions left. Next: confined-particle, demand-profile, lepton-number-categorical, q-energy, beta-decay-skein, breit-wheeler-pair-production; then the four on nucleon order (wording, rulings 12-19/12-24/12-27); then curvature-rank, quaternionic-spectral-resolvents, frobenius-dual-h3, gs-quotient-ideals-I8-I9, brings-coordinate-ring. Then the 12 to restate.
