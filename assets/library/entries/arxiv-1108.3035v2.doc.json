@@ -853,24 +853,24 @@
       "heading": true
     },
     {
-      "term": "density correlation",
-      "heading": true
-    },
-    {
       "term": "quenched partition",
       "heading": false
+    },
+    {
+      "term": "density correlation",
+      "heading": true
     },
     {
       "term": "eigenvalue density",
       "heading": false
     },
     {
-      "term": "spectral density",
-      "heading": false
-    },
-    {
       "term": "partition function",
       "heading": true
+    },
+    {
+      "term": "spectral density",
+      "heading": false
     }
   ],
   "pageLabels": [

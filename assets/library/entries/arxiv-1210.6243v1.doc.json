@@ -70,11 +70,11 @@
           "heading": false
         },
         {
-          "term": "electron diﬀraction",
+          "term": "controlled double-slit",
           "heading": false
         },
         {
-          "term": "controlled double-slit",
+          "term": "electron diﬀraction",
           "heading": false
         },
         {
@@ -134,11 +134,11 @@
           "heading": false
         },
         {
-          "term": "single electron",
+          "term": "through slit",
           "heading": false
         },
         {
-          "term": "thought experiment",
+          "term": "single electron",
           "heading": false
         }
       ],
@@ -262,11 +262,11 @@
           "heading": false
         },
         {
-          "term": "diﬀraction pattern",
+          "term": "controlled double-slit",
           "heading": false
         },
         {
-          "term": "controlled double-slit",
+          "term": "diﬀraction pattern",
           "heading": false
         },
         {
@@ -300,11 +300,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "double-slit electron",
+      "term": "double-slit diffraction",
       "heading": false
     },
     {
-      "term": "double-slit diffraction",
+      "term": "double-slit electron",
       "heading": false
     },
     {
@@ -340,11 +340,11 @@
       "heading": false
     },
     {
-      "term": "electron beam",
+      "term": "through slit",
       "heading": true
     },
     {
-      "term": "individual electron",
+      "term": "single slit",
       "heading": false
     }
   ],

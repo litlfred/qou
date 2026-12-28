@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/carlson1916",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Arkiv för matematik, astronomi och fysik 11, no. 21 (title not verified)",
+  "dcterms:creator": [
+    "Carlson, Fritz"
+  ],
+  "dcterms:issued": "1916",
+  "dcterms:isPartOf": "Arkiv för matematik, astronomi och fysik",
+  "bibo:volume": "11",
+  "bibo:issue": "21"
+}

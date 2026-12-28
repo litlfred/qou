@@ -27,6 +27,7 @@
     "papers/quantum-observable-universe/blocks/prop-twisted-induction-coinduction",
     "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule"
   ],
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.twisted_induction_coinduction",
   "text": "twisted-induction-coinduction-proof.md",
   "provenance": "authored"
 }
@@ -69,6 +70,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>From <code class="language-math math-inline">g</code> and back.</em> <code class="language-math math-inline">g_{\Phi_g}(m) = \sum_i \lambda(f_i)\,g(e_i m) = g\bigl(\bigl(\sum_i \lambda(f_i)\,e_i\bigr) m\bigr) = g(m)</code>, because the second dual-basis identity at <code class="language-math math-inline">a = 1</code> gives <code class="language-math math-inline">\sum_i \lambda(f_i)\,e_i = 1</code>.</p>
 <p><em>From <code class="language-math math-inline">\Phi</code> and back.</em> By twisted equivariance, <code class="language-math math-inline">\Phi(e_i m) = (\nu^{-1}(e_i) \otimes 1)\,\Phi(m)</code>, so <code class="language-math math-inline">\Phi_{g_\Phi}(m) = \sum_i f_i \otimes (\lambda \otimes \mathrm{id})\bigl((\nu^{-1}(e_i) \otimes 1)\,\Phi(m)\bigr)</code>. It suffices to show that <code class="language-math math-inline">\sum_i f_i \otimes (\lambda \otimes \mathrm{id})((\nu^{-1}(e_i) \otimes 1) z) = z</code> for every <code class="language-math math-inline">z \in A \otimes_R N</code>, and by additivity for <code class="language-math math-inline">z = y \otimes n</code>. There the left side is <code class="language-math math-inline">\sum_i \lambda(\nu^{-1}(e_i)\,y)\,f_i \otimes n</code>. The twist relation turns <code class="language-math math-inline">\lambda(\nu^{-1}(e_i)\,y)</code> into <code class="language-math math-inline">\lambda(y\,e_i)</code>, and the first dual-basis identity gives <code class="language-math math-inline">\sum_i \lambda(y e_i)\,f_i = y</code>.</p>
 <p><em>Part 2.</em> If <code class="language-math math-inline">\lambda</code> is symmetric, the identity automorphism satisfies the twist relation, and twisted equivariance with <code class="language-math math-inline">\nu = \mathrm{id}</code> is <code class="language-math math-inline">A</code>-linearity.</p>
+<p><em>Naturality.</em> Let <code class="language-math math-inline">u \colon M' \to M</code> be <code class="language-math math-inline">A</code>-linear and <code class="language-math math-inline">w \colon N \to N'</code> be <code class="language-math math-inline">R</code>-linear. If <code class="language-math math-inline">\Phi</code> is twisted equivariant, so is <code class="language-math math-inline">(\mathrm{id}_A \otimes w) \circ \Phi \circ u</code>, because <code class="language-math math-inline">u</code> commutes with the action on <code class="language-math math-inline">M</code> and <code class="language-math math-inline">\mathrm{id}_A \otimes w</code> commutes with left multiplication on the first factor. Since <code class="language-math math-inline">(\lambda \otimes \mathrm{id}) \circ (\mathrm{id}_A \otimes w) = w \circ (\lambda \otimes \mathrm{id})</code>, it corresponds to <code class="language-math math-inline">w \circ g_\Phi \circ u</code>.</p>
+<p><em>Part 3.</em> The map is <code class="language-math math-inline">\nu \otimes \mathrm{id}_N</code>, with inverse <code class="language-math math-inline">\nu^{-1} \otimes \mathrm{id}_N</code>. It sends <code class="language-math math-inline">\nu^{-1}(a)\,y \otimes n</code> to <code class="language-math math-inline">\nu(\nu^{-1}(a)\,y) \otimes n = a\,\nu(y) \otimes n</code>, because <code class="language-math math-inline">\nu</code> is multiplicative.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -80,6 +83,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof: twisted equivariant maps correspond to linear maps</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-twisted-induction-coinduction</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverse.Nakayama.twisted_induction_coinduction</dd>
 <dt>text</dt><dd>twisted-induction-coinduction-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

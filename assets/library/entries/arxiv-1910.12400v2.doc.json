@@ -98,11 +98,11 @@
           "heading": false
         },
         {
-          "term": "vacuum birefringence",
+          "term": "coulomb collisions",
           "heading": false
         },
         {
-          "term": "coulomb collisions",
+          "term": "vacuum birefringence",
           "heading": false
         },
         {
@@ -118,7 +118,7 @@
           "heading": false
         },
         {
-          "term": "star collaboration",
+          "term": "breit-wheeler cross",
           "heading": false
         }
       ],
@@ -176,11 +176,11 @@
       "heading": false
     },
     {
-      "term": "polarized photons",
+      "term": "pair production",
       "heading": false
     },
     {
-      "term": "pair production",
+      "term": "polarized photons",
       "heading": false
     }
   ],

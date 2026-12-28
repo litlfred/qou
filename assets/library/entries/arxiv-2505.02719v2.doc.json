@@ -586,11 +586,11 @@
           "heading": false
         },
         {
-          "term": "gradient flow",
+          "term": "palais",
           "heading": false
         },
         {
-          "term": "palais",
+          "term": "gradient flow",
           "heading": false
         },
         {
@@ -1134,11 +1134,11 @@
           "heading": false
         },
         {
-          "term": "bilipschitz constants",
+          "term": "squared seminorm",
           "heading": false
         },
         {
-          "term": "squared seminorm",
+          "term": "bilipschitz constants",
           "heading": false
         },
         {
@@ -1308,11 +1308,11 @@
       "heading": false
     },
     {
-      "term": "flow cref",
+      "term": "cdot ceq",
       "heading": false
     },
     {
-      "term": "cdot ceq",
+      "term": "flow cref",
       "heading": false
     }
   ],

@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "incompressible ﬂows",
+          "term": "presented discretization",
           "heading": false
         },
         {
-          "term": "presented discretization",
+          "term": "incompressible ﬂows",
           "heading": false
         },
         {
@@ -500,15 +500,15 @@
           "heading": false
         },
         {
+          "term": "discrete primal",
+          "heading": false
+        },
+        {
           "term": "velocity forms",
           "heading": false
         },
         {
           "term": "normal velocity",
-          "heading": false
-        },
-        {
-          "term": "discrete primal",
           "heading": false
         }
       ],
@@ -584,11 +584,11 @@
           "heading": false
         },
         {
-          "term": "ﬂows",
+          "term": "discretization",
           "heading": false
         },
         {
-          "term": "discretization",
+          "term": "ﬂows",
           "heading": false
         },
         {

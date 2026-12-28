@@ -1,0 +1,196 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-nucl-th-0501044v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:nucl-th/0501044v2  25 May 2005\nJLAB-THY-05-01\nNT@UW-04-030\nComparison of Nucleon Form Factors from Lattice QCD Against\nthe Light Front Cloudy Bag Model and Extrapolation to the\nPhysical Mass Regime\nHrayr H. Matevosyan\nLouisiana State University, Department of Physics & Astron omy,\n202 Nicholson Hall, Tower Dr., LA 70803, USA,\n/ Thomas Jeﬀerson National Accelerator Facility,\n12000 Jeﬀerson Ave., Newport News, VA 23606, USA\nGerald A. Miller\nUniversity of Washington, Department of Physics,\nBox 351560, Seattle, WA 98195-1560, USA\nAnthony W. Thomas\nThomas Jeﬀerson National Accelerator Facilit",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-introduction.md",
+      "narrative": null,
+      "content": "The electromagnetic form factors of the nucleon are an invaluable s ource of information\non its structure [1]. For example, observing their fall as Q2 increases from zero revealed the\nﬁnite extent of the nucleon, and measuring the Sachs electric form factor of the neutron,\nGn\nE [2, 3], that it has a positive core surrounded by a long-range, negat ive tail [4, 5, 6]. In the\nlast few years particular interest has focused on the ratio of the e lectric and magnetic form\nfactors of the proton, GE/GM , where recoil polarization data [7, 8] have revealed a dramatic\ndecrease with Q2 – in contrast with",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Review of the LFCBM",
+      "pageStart": 3,
+      "pageEnd": 6,
+      "target": "../sections/sec-001-review-of-the-lfcbm.md",
+      "narrative": null,
+      "content": "The light front cloudy bag model (LFCBM) respects chiral symmetr y and Lorentz invari-\nance and reproduces the four nucleon electromagnetic form fact ors. Therefore it is reasonable\nto try to use it to extrapolate the form factors computed using lat tice QCD to the physical\npion mass. We begin by brieﬂy introducing the key features of the LF CBM.\nThe LFCBM is a relativistic constituent quark model incorporating the eﬀect of pion-\nloops, key features motivated by chiral symmetry. The light-front dyn amics is employed to\nmaintain the Poincar´e invariance, and one pion-loop corrections ar e added",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Fitting the QCDSF Form Factors and Extrapolating to the Physical Pion Mass.",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-002-fitting-the-qcdsf-form-factors-and-extrapolating.md",
+      "narrative": null,
+      "content": "PHYSICAL PION MASS.\nIn this section we discuss the ﬁtting procedure used to parametriz e the nucleon form\nfactors calculated in lattice QCD. We use data produced by the QCDS F Collaboration\n[12] and employ the LFCBM to calculate the corresponding form fact ors, varying the model\nparameters to ﬁnd the best-ﬁt to the diﬀerent sets of lattice dat a obtained for diﬀerent values\nof the current quark mass, mq. The behavior of the ﬁtting parameters is then represented by\na polynomial function of the quark mass mq. This polynomial ﬁt in mq, or equivalently in\npion mass squared,m2\nπ, can then be used t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "QCDSF Data and Its Analysis",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-003-qcdsf-data-and-its-analysis.md",
+      "narrative": null,
+      "content": "The form factor calculations in Ref.[12] were carried out for three d iﬀerent values of\nthe lattice spacing, a = {0.47, 0.34, 0.26} GeV−1. For each value of a several sets of pion\n(or equivalently nucleon) masses were considered. For each mass s et Dirac and Pauli form\nfactors for both the proton and neutron were calculated at seve ral values of Q2. The typical\nrange for the pion mass used varied from 1.2 GeV to 0.6 GeV, with the corresponding nucleon\nmass ranging from approximately 2 GeV to 1 .5 GeV. The typical range for Q2 was 0.6 GeV2\nto 2.3 GeV2.\nThe LFCBM is basically a relativistic cons",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Lattice Data Fit and Extrapolation",
+      "pageStart": 7,
+      "pageEnd": 14,
+      "target": "../sections/sec-004-lattice-data-fit-and-extrapolation.md",
+      "narrative": null,
+      "content": "The ﬁrst step in our extrapolation of the lattice results to the phys ical quark mass is to\nﬁt the lattice results for each quark mass mq by adjusting the parameters of the LFCBM\ncalculation. For that purpose two ﬁtting parameters were chosen . The ﬁrst parameter is Mχ\nin Eq. (13), which determines the constituent quark mass. This par ameter was varied for\neach lattice spacing separately, since some dependence upon lattic e spacing was anticipated.\nThe second parameter is the internal parameter, γ, in the nucleon wave function Eq. (5),\nwhich is varied separately for each pion (or equivalently",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Results at the Physical Pion Mass and Comparison With Experiment",
+      "pageStart": 14,
+      "pageEnd": 27,
+      "target": "../sections/sec-005-results-at-the-physical-pion-mass-and-comparison.md",
+      "narrative": null,
+      "content": "We use the extrapolated values of γ and M (Figs. 6-8) to calculate the nucleon electric\nand magnetic form factors using the physical pion and nucleon mass es. The resulting plots\nfor GE, GM and their ratios vs. Q2 for both proton and neutron are shown in Figs. 15-20.\nFigure 17 shows that our results are in more or less good agreement with the experimental\ndata in the low-Q2 region, but yield a slightly lower value of Q2 for the zero cross-over point\nthan that extrapolated from experiment [30]. A new analysis that inc ludes an estimate of\nall of the eﬀects of two photon exchange yields a zero-c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Discussion",
+      "pageStart": 27,
+      "pageEnd": 28,
+      "target": "../sections/sec-006-discussion.md",
+      "narrative": null,
+      "content": "Our study of the form factors calculated using the LFCBM with para meters determined\nby lattice data and by extrapolation to the physical pion masses yield s very interesting\nresults. The ratio Gp\nE/Gp\nM passes through zero for all of the calculations. The main variation\nof the position of the crossover between the ﬁtting curves shown in Figs. 13 and 14 comes\nfrom the variation of the nucleon mass, and not the variation of γ. Even though for the\nphysical pion mass, the ratio varies rapidly as a function of γ in the region γ ∼ −2, the\nfunction GE/GM for the neutron has a turning point at about",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusion",
+      "pageStart": 28,
+      "pageEnd": 30,
+      "target": "../sections/sec-007-conclusion.md",
+      "narrative": null,
+      "content": "We have seen that the LFCBM can produce a very good description o f the lattice QCD\ndata for the nucleon form factors over a wide range of quark mass es with a smooth, analytic\n)\n2\n (GeV2\nNM\n2 2.5 3 3.5 4 4.5 5\n)\n2\n (GeV2Q\n12\n14\n16\n18\n20\n22\n24\n26\n28\n30\n32\n34\nFIG. 22: (Color online) Linear ﬁt of Q2\nCross where GE/GM passes through zero for lattice spacing\na = 0.26 GeV −1.\nvariation of the wave function parameter, γ, and the constituent quark mass, M. The pion\ncloud plays very little role in the mass range for which the lattice simulat ions have been\nmade but it rapidly becomes more important as",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0501044v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgements",
+      "pageStart": 30,
+      "pageEnd": 31,
+      "target": "../sections/sec-008-acknowledgements.md",
+      "narrative": null,
+      "content": "This work was supported in part by the U.S. National Science Founda tion (Grant Num-\nber 0140300), the Southeastern Universities Research Associat ion(SURA), DOE grant DE-\nAC05-84ER40150, under which SURA operates Jeﬀerson Lab, and also DOE grant DE-\nFG02-97ER41014. G. A. M. thanks Jeﬀerson Lab for its hospitality during the course of\nthis work. H. H. M. thanks the Graduate School of Louisiana State University for a fellow-\nship partially supporting his research.\n[1] A. W. Thomas and W. Weise, “The Structure of the Nucleon,” Wiley-VCH, New York (2001)\n[2] T. Reichelt et al. [Jeﬀerson Laborator",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

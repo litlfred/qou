@@ -1505,11 +1505,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rigid quotient",
+          "term": "diﬀ ind",
           "heading": false
         },
         {
-          "term": "diﬀ ind",
+          "term": "rigid quotient",
           "heading": false
         },
         {
@@ -2247,7 +2247,7 @@
           "heading": false
         },
         {
-          "term": "moy",
+          "term": "barbasch",
           "heading": false
         }
       ],

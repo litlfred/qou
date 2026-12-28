@@ -280,11 +280,11 @@
           "heading": false
         },
         {
-          "term": "tensor square",
+          "term": "suq",
           "heading": false
         },
         {
-          "term": "suq",
+          "term": "tensor square",
           "heading": false
         },
         {
@@ -793,11 +793,11 @@
       "heading": false
     },
     {
-      "term": "quantum generators",
+      "term": "matrix representation",
       "heading": false
     },
     {
-      "term": "matrix representation",
+      "term": "quantum generators",
       "heading": false
     },
     {

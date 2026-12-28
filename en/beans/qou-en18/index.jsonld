@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-en18",
+  "dcterms:title": "GAP: eight electrical modules stay in MathlibExt until their linear-map or matrix content has a ring-first home",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T05:20:00Z",
+  "dcterms:modified": "2026-12-28T05:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-en17/",
+    "dcterms:identifier": "qou-en17",
+    "dcterms:title": "Clear strangler debt of the 17 paper-assigned electrical modules, then move each into QOU/Electrical"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-en18--gap-eight-electrical-modules-stay-in-mathlibext.md"
+  },
+  "dcterms:description": "Split from qou-en17 on the swarm manager's A+B choice (2026-12-28 04:24Z, for the owner's 01:29Z ask \"do lean refactor so paper content is light\"): leave these in `MathlibExt/Electrical/` (one in `ToricConicOpt/`) with this bean saying why, and restate only the two Facet files.\n\nWhy each stays (measured with `scripts/strangler-ratchet-diff.py`, slice 4 of the stability drain, bean qou-en17 2026-12-28 section):\n\n| module | debt inside `QOU/` | why a mechanical restatement does not clear it |\n|---|---|---|\n| MarkovKron, MarkovKronBlock, MarkovKronLadder | pre-transcription stage 3 (`LinearMap`, `→ₗ[`) | the subject is a linear map `E : A →ₗ[k] B`; the map is the content, not a convenience |\n| TetFlipWindow | stage 4 (`Matrix`) | statements are about explicit matrices |\n| CartanMaxwellContinuumLimit | stage 4; under Transcendental also matrix-use 51 | Cartan matrices are the subject |\n| ConstructiveStrataClassification | stage 4; matrix-use 19 | matrix strata are the subject |\n| ToricConicOpt.ElectricalCollisionSaddle | stage 4; matrix-use 18 | Hessian matrices are the subject |\n| TopologicalFoldingRebound | stage 4 (`[Field`) and stage 3 (`LinearMap`) | both a field and a linear map |\n\nMoving any of them under `QOU/Transcendental/` instead gives `transcendental-per-theorem` and `matrix-use` crossings, so no destination is free.\n\nDone when: each module either has a ring-first restatement (matrices as `Fin n → Fin n → R` sums, linear maps as explicit `R`-module data the paper's ratchets accept) that crosses no ratchet and is moved to `QOU/Electrical/`, or the owner rules it stays in MathlibExt for good. Never grow a baseline to move one."
+}

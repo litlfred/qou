@@ -24,6 +24,7 @@
   "kind": "proposition",
   "title": "Lifting criterion for central extensions of gerbes",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-characteristic-classes-unique",
     "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
     "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition"
   ],
@@ -41,7 +42,7 @@
     "lifting",
     "gerbes"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff",
+  "leanRef": "qou:QOU.LiftingDescent.gerbe_lifting_criterion",
   "text": "yekutieli-lifting.md",
   "leanSource": "yekutieli-lifting.lean",
   "provenance": "authored"
@@ -83,16 +84,9 @@ addEventListener("DOMContentLoaded", () => {
    \longrightarrow  \mathfrak{G}'_n
    \longrightarrow  \mathfrak{G}_n
    \longrightarrow  1</code></pre>
-<p>be a central extension of gerbes on a site <code class="language-math math-inline">\mathcal{S}</code>, banded by a sheaf of abelian groups <code class="language-math math-inline">\mathcal{B}_n</code>, and let <code class="language-math math-inline">x_n</code> be an object of <code class="language-math math-inline">\mathfrak{G}_n</code>. Fix a covering <code class="language-math math-inline">\mathcal{U}_n = \{U_i\}</code> of <code class="language-math math-inline">\mathcal{S}</code> and assume:</p>
-<ul>
-<li><code class="language-math math-inline">x_n</code> has a local lift <code class="language-math math-inline">y_i</code> to <code class="language-math math-inline">\mathfrak{G}'_n</code> over each <code class="language-math math-inline">U_i</code>;</li>
-<li>over each overlap there is an isomorphism <code class="language-math math-inline">y_j \to y_i</code> over the identity of <code class="language-math math-inline">x_n</code>, compatible with restriction;</li>
-<li>every lift of <code class="language-math math-inline">x_n</code> to <code class="language-math math-inline">\mathfrak{G}'_n</code> is isomorphic to <code class="language-math math-inline">y_i</code> over <code class="language-math math-inline">U_i</code>, by an isomorphism over the identity of <code class="language-math math-inline">x_n</code>;</li>
-<li>local objects of <code class="language-math math-inline">\mathfrak{G}'_n</code> given on <code class="language-math math-inline">\mathcal{U}_n</code> with compatible isomorphisms on overlaps glue.</li>
-</ul>
-<p>For a gerbe the first three hold locally; that one covering serves for all of them is an assumption. Write <code class="language-math math-inline">\kappa_n \in \check{H}^2(\mathcal{U}_n, \mathcal{B}_n)</code> for the <a href="../../../../../en/quantum-observable-universe/#def:quantum-characteristic-classes">quantum characteristic class</a> of <code class="language-math math-inline">x_n</code> on that covering. Then:</p>
+<p>be a central extension of gerbes on a site <code class="language-math math-inline">\mathcal{S}</code> with a final object <code class="language-math math-inline">X</code>, banded by a sheaf of abelian groups <code class="language-math math-inline">\mathcal{B}_n</code>, and let <code class="language-math math-inline">x_n</code> be an object of <code class="language-math math-inline">\mathfrak{G}_n</code> over <code class="language-math math-inline">X</code>. Suppose that, on some cover of <code class="language-math math-inline">X</code>, <code class="language-math math-inline">x_n</code> has local lifts to <code class="language-math math-inline">\mathfrak{G}'_n</code> with isomorphisms between them on the overlaps, over the identity of <code class="language-math math-inline">x_n</code> and compatible with restriction. Let <code class="language-math math-inline">\kappa_n \in \check{H}^2(X, \mathcal{B}_n)</code> be the class of <code class="language-math math-inline">x_n</code> in the direct limit over all covers of <code class="language-math math-inline">X</code>; it <a href="../../../../../en/quantum-observable-universe/#prop:quantum-characteristic-classes-unique">depends on no choice</a>. Then:</p>
 <ol>
-<li>these extensions satisfy the <a href="../../../../../en/quantum-observable-universe/#def:yekutieli-lifting-condition">Quantum lifting condition</a>: <code class="language-math math-inline">x_n</code> lifts to an object of <code class="language-math math-inline">\mathfrak{G}'_n</code> if and only if <code class="language-math math-inline">\kappa_n</code> vanishes;</li>
+<li>the <a href="../../../../../en/quantum-observable-universe/#def:yekutieli-lifting-condition">Quantum lifting condition</a> holds at <code class="language-math math-inline">x_n</code>: <code class="language-math math-inline">x_n</code> lifts to an object of <code class="language-math math-inline">\mathfrak{G}'_n</code> over <code class="language-math math-inline">X</code> if and only if <code class="language-math math-inline">\kappa_n</code> vanishes;</li>
 <li>if <code class="language-math math-inline">\kappa_0 \neq 0</code>, and <code class="language-math math-inline">\kappa_n \neq 0</code> implies <code class="language-math math-inline">\kappa_{n+1} \neq 0</code> for every <code class="language-math math-inline">n</code>, then <code class="language-math math-inline">x_n</code> lifts for no <code class="language-math math-inline">n</code>. The second condition is a hypothesis on the sequence, not a property that holds in general.</li>
 </ol>
 <p>For the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> tower itself there is no such class: the extension of the group of level <code class="language-math math-inline">n+1</code> over the group of level <code class="language-math math-inline">n</code> splits, so <a href="../../../../../en/quantum-observable-universe/#prop:tangent-torsor-lifting">every torsor lifts</a>.</p>
@@ -106,12 +100,12 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:yekutieli-lifting</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Lifting criterion for central extensions of gerbes</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes</li><li>papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-quantum-characteristic-classes-unique</li><li>papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes</li><li>papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-yekutieli-lifting</dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-yekutieli-lifting-su2</dd>
 <dt>cites</dt><dd>references/yekutieli2010</dd>
 <dt>tags</dt><dd><ul><li>yekutieli</li><li>lifting</li><li>gerbes</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff</dd>
+<dt>leanRef</dt><dd>qou:QOU.LiftingDescent.gerbe_lifting_criterion</dd>
 <dt>text</dt><dd>yekutieli-lifting.md</dd>
 <dt>leanSource</dt><dd>yekutieli-lifting.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

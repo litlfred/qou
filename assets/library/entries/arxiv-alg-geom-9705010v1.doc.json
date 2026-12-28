@@ -634,11 +634,11 @@
           "heading": true
         },
         {
-          "term": "coupling constant",
+          "term": "lagrangian density",
           "heading": false
         },
         {
-          "term": "lagrangian density",
+          "term": "coupling constant",
           "heading": false
         },
         {
@@ -1318,8 +1318,8 @@
           "heading": true
         },
         {
-          "term": "mass",
-          "heading": true
+          "term": "adjoint theory",
+          "heading": false
         }
       ],
       "extract": "The limit m →0 of N = 2 SYM with gauge group G and adjoint matter is known to acquire a higher form of supersymmetry: it is the N = 4 SYM theory, with the same gauge group. (A physicist might rather say that two of the four 28 RON Y. DONAGI supersymmetries of N = 4 SYM are broken when the theory is perturbed by the addition of a mass term to the Lagrangian). The extra symmetry of the N = 4 theory means that",

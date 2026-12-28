@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "kaon mass",
+          "term": "universal fses",
           "heading": false
         },
         {
-          "term": "universal fses",
+          "term": "kaon mass",
           "heading": false
         },
         {
@@ -923,12 +923,12 @@
       "heading": false
     },
     {
-      "term": "light-quark mass",
-      "heading": true
-    },
-    {
       "term": "bmd bmu",
       "heading": false
+    },
+    {
+      "term": "light-quark mass",
+      "heading": true
     },
     {
       "term": "pion mass",
@@ -947,11 +947,11 @@
       "heading": true
     },
     {
-      "term": "syst gev",
+      "term": "qcd qed",
       "heading": false
     },
     {
-      "term": "qcd qed",
+      "term": "syst gev",
       "heading": false
     },
     {

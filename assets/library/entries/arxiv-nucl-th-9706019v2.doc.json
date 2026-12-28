@@ -1,0 +1,521 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-nucl-th-9706019v2",
+  "title": "arxiv-nucl-th-9706019v2",
+  "variant": "pdf",
+  "pages": 28,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "Abstract",
+      "number": null,
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": 0.7,
+      "evidence": [
+        "style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-000-abstract"
+    },
+    {
+      "level": 1,
+      "title": "REFERENCES",
+      "number": null,
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": 0.7,
+      "evidence": [
+        "style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-001-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 48,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "adp",
+          "heading": false
+        },
+        {
+          "term": "nucl-th",
+          "heading": false
+        },
+        {
+          "term": "subatomic",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:nucl-th/9706019v2 8 Dec 1997 Electromagnetic Form Factors of the Nucleon in an Improved Quark Model D. H. Lu, A. W. Thomas, and A. G. Williams Department of Physics and Mathematical Physics and Special Research Centre for the Subatomic Structure of Matte r, University of Adelaide, Australia 5005 ADP-97-16/T253",
+      "extractCut": false
+    },
+    {
+      "id": "sec-000-abstract",
+      "number": null,
+      "title": "Abstract",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 18,
+      "labelStart": "1",
+      "labelEnd": "18",
+      "words": 5779,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "static bag",
+          "heading": false
+        },
+        {
+          "term": "bare bag",
+          "heading": false
+        },
+        {
+          "term": "bag radius",
+          "heading": false
+        },
+        {
+          "term": "bag coupling",
+          "heading": false
+        },
+        {
+          "term": "spherical bag",
+          "heading": false
+        },
+        {
+          "term": "mit bag",
+          "heading": false
+        },
+        {
+          "term": "bag model",
+          "heading": false
+        },
+        {
+          "term": "soliton bag",
+          "heading": false
+        }
+      ],
+      "extract": "Nucleon electromagnetic form factors are studied in the clo udy bag model (CBM) with center-of-mass and recoil corrections. This is t he ﬁrst presenta- tion of a full set of nucleon form factors using the CBM. The ce nter of mass motion is eliminated via several diﬀerent momentum projecti on techniques and the results are compared. It is found that the shapes of th ese form fac- tors are signiﬁcantly improved with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-references",
+      "number": null,
+      "title": "REFERENCES",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 28,
+      "labelStart": "18",
+      "labelEnd": "28",
+      "words": 1194,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "contra cted",
+          "heading": false
+        },
+        {
+          "term": "lorentz contra",
+          "heading": false
+        },
+        {
+          "term": "bag radius",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "proton charge",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "neutron charge",
+          "heading": false
+        },
+        {
+          "term": "jaﬀe",
+          "heading": false
+        }
+      ],
+      "extract": "[1] A. Chodos, R. L. Jaﬀe, K. Johnson, C. B. Thorn and V. F. Weissk opf, Phys. Rev. D 9, 3471 (1974); A. Chodos, R. L. Jaﬀe, K. Johnson and C. B. Thorn, ibid. 10, 2599 (1974); T. A. DeGrand, R. L. Jaﬀe, K. Johnson and J. Kiskis, ibid. 12, 2060 (1975). [2] A. W. Thomas, Adv. Nucl. Phys. 13, 1 (1984); G. A. Miller, Int. Rev. Nucl. Phys., 2, 190 (1984). [3] D. H. Lu, A. W. Thomas, K. Tsushima, A. G. Williams, and K.",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [
+      "figure 1"
+    ],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "static bag",
+      "heading": true
+    },
+    {
+      "term": "bare bag",
+      "heading": true
+    },
+    {
+      "term": "bag radius",
+      "heading": true
+    },
+    {
+      "term": "mit bag",
+      "heading": true
+    },
+    {
+      "term": "bag model",
+      "heading": false
+    },
+    {
+      "term": "bag coupling",
+      "heading": false
+    },
+    {
+      "term": "spherical bag",
+      "heading": false
+    },
+    {
+      "term": "soliton bag",
+      "heading": false
+    },
+    {
+      "term": "lorentz contraction",
+      "heading": true
+    },
+    {
+      "term": "cbm lagrangian",
+      "heading": false
+    },
+    {
+      "term": "quark wave",
+      "heading": true
+    },
+    {
+      "term": "nucleon electromagnetic",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 27,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 28,
+      "label": "28",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "The eﬀect of the center of mass correction and Lorentz contraction for the charge form factor of the bare proton. The bag radius is taken to be 1.0 fm. The “static” curve refers to the naive MIT cavity approximation, PY and PT stand for Peierls–Yoccoz and Peierls-Thouless projection, respectively, a",
+      "page": 22,
+      "pageLabel": "22",
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "The individual contributions to the proton charge form factor with the bag radius R = 1.0 fm. The quark part is calculated using the Lorentz contracted PT wave functions. Experimental data are taken from Ref. [25]",
+      "page": 23,
+      "pageLabel": "23",
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "The individual contributions to the neutron charge form factor. The key is as in Fig. 3, except that the experimental data is from Ref. [26]. As the contribution from Fig. 1(c) is negative, we show its magnitude for convenience",
+      "page": 24,
+      "pageLabel": "24",
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "The proton charge form factor for three diﬀerent bag radii. Lorentz contracted PT wave functions (with ηp = 1) are used in the calculations. Data are the same as in Fig. 3",
+      "page": 25,
+      "pageLabel": "25",
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "title": "The neutron charge form factor using Lorentz contracted PT wave functions. Data are the same as in Fig. 4",
+      "page": 26,
+      "pageLabel": "26",
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "title": "The proton magnetic form factor using Lorentz contracted PT wave functions. Experimental data are from Ref. [25,27]",
+      "page": 27,
+      "pageLabel": "27",
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "title": "The neutron magnetic form factor using Lorentz contracted PT wave functions. Experimental data are from Ref. [27,28]",
+      "page": 28,
+      "pageLabel": "28",
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 2,
+      "note": "inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 3,
+      "note": "one level"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p18); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 3 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-nucl-th-9706019v2"
+  }
+}

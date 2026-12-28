@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:exchange-from-trace-action</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-exchange-from-trace-action",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:exchange-from-trace-action",
+  "kind": "proof",
+  "title": "Proof that one factor for like pairs means equal weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exchange-from-trace-action"
+  ],
+  "text": "exchange-from-trace-action-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-exchange-from-trace-action/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:exchange-from-trace-action</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-exchange-from-trace-action</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:exchange-from-trace-action">en/quantum-observable-universe/#prf:exchange-from-trace-action</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that one factor for like pairs means equal weights.</strong> A field with a quadratic action responds in proportion to its source, and the response is smaller when the norm is larger. That is why the strength is one over the norm. The rest is a comparison of three norms.</p>
+<p><em>Item 1.</em> Put <code class="language-math math-inline">A_0 = c\,GJ</code>. Since <code class="language-math math-inline">KG = 1</code> and <code class="language-math math-inline">bc = 1</code>, <code class="language-math math-inline">\;b K A_0 = J</code>: this is the equation of motion. Expand <code class="language-math math-inline">S_J(A_0 + B)</code>. Because <code class="language-math math-inline">K</code> is symmetric, the terms linear in <code class="language-math math-inline">B</code> are <code class="language-math math-inline">2b\,\langle B, K A_0\rangle - 2\,\langle B, J\rangle = 0</code>. The terms without <code class="language-math math-inline">B</code> are <code class="language-math math-inline">\langle A_0, J\rangle - 2\,\langle A_0, J\rangle = -c\,\langle J, GJ\rangle</code>, and what remains is <code class="language-math math-inline">b\,\langle B, KB\rangle</code>. The inverse of a symmetric matrix is symmetric, so in <code class="language-math math-inline">\langle J, GJ\rangle</code> with <code class="language-math math-inline">J = t j + t' j'</code> the two mixed terms are equal. Together they are <code class="language-math math-inline">2\,t\,t'\,\langle j, Gj'\rangle</code>.</p>
+<p><em>Item 2.</em> The squares of the entries of <code class="language-math math-inline">T_3</code> add up to <code class="language-math math-inline">\tfrac12</code>, all on isospin strands, and those of <code class="language-math math-inline">C</code> to <code class="language-math math-inline">\tfrac12</code>, all on colour strands. For <code class="language-math math-inline">Y</code> they add up to <code class="language-math math-inline">\tfrac12</code> on the isospin strands and <code class="language-math math-inline">\tfrac13</code> on the colour strands, so the norm is <code class="language-math math-inline">\tfrac{\mu}{2} + \tfrac{\nu}{3}</code>. <code class="language-math math-inline">T_3</code> and <code class="language-math math-inline">C</code> live on different strands. <code class="language-math math-inline">Y</code> is constant on each kind of strand, and <code class="language-math math-inline">T_3</code> and <code class="language-math math-inline">C</code> have sum zero there, so the mixed sums vanish for all weights. This is what lets the fields be treated one at a time: without mixed terms the action is a sum of three actions as in item 1. On one kind of strand the weighted trace is a multiple of the ordinary trace, and the ordinary trace gives all generators of a simple factor, normalised alike, the same norm. So one strength weighs the whole of <code class="language-math math-inline">T \cdot T'</code> in the table.</p>
+<p><em>Item 3.</em> The strengths are the inverse norms, so <code class="language-math math-inline">r = \tfrac{\mu}{2} : \tfrac{2\nu + 3\mu}{6}</code> and <code class="language-math math-inline">s = \mu : \nu</code>. These are the two equations. Hypercharge sees both kinds of strand and isospin only one, so <code class="language-math math-inline">r</code> depends on the ratio of the weights. Multiply the difference of the two antisymmetric entries by <code class="language-math math-inline">\nu(2\nu + 3\mu)</code> and insert the two equations. The result is</p>
+<pre><code class="language-math math-display">  18\,(3\nu + 4\mu)(\mu - \nu).</code></pre>
+<p>The symmetric entries give <code class="language-math math-inline">18\,(\nu + 2\mu)(\nu - \mu)</code> in the same way. The first factors are positive, and so is <code class="language-math math-inline">\nu(2\nu + 3\mu)</code>, so each pair of entries agrees exactly when <code class="language-math math-inline">\mu = \nu</code>. Finally <code class="language-math math-inline">5r = 3</code> says <code class="language-math math-inline">15\mu = 3(2\nu + 3\mu)</code>, which is <code class="language-math math-inline">\mu = \nu</code> again. At equal weights <code class="language-math math-inline">s = 1</code> and <code class="language-math math-inline">r = \tfrac35</code>.</p>
+<p><em>Item 4.</em> <code class="language-math math-inline">2(d^2 - 1) - 3d = (2d + 1)(d - 2)</code>, and both factors are positive.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/exchange-from-trace-action-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/exchange-from-trace-action-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:exchange-from-trace-action</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that one factor for like pairs means equal weights</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-exchange-from-trace-action</dd>
+<dt>text</dt><dd>exchange-from-trace-action-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

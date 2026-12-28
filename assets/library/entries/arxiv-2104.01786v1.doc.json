@@ -445,11 +445,11 @@
           "heading": false
         },
         {
-          "term": "timelike",
+          "term": "lorentz",
           "heading": false
         },
         {
-          "term": "lorentz",
+          "term": "timelike",
           "heading": false
         },
         {
@@ -1260,11 +1260,11 @@
           "heading": false
         },
         {
-          "term": "tau tilde",
+          "term": "tilde mathbb",
           "heading": false
         },
         {
-          "term": "tilde mathbb",
+          "term": "tau tilde",
           "heading": false
         },
         {
@@ -1652,11 +1652,11 @@
           "heading": false
         },
         {
-          "term": "langle psi",
+          "term": "rangle langle",
           "heading": false
         },
         {
-          "term": "tilde psi",
+          "term": "rangle tilde",
           "heading": false
         },
         {
@@ -1890,11 +1890,11 @@
       "heading": false
     },
     {
-      "term": "split tilde",
+      "term": "begin aligned",
       "heading": false
     },
     {
-      "term": "begin aligned",
+      "term": "split tilde",
       "heading": false
     },
     {

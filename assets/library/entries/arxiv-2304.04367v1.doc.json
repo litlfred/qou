@@ -251,11 +251,11 @@
           "heading": false
         },
         {
-          "term": "photon polarization",
+          "term": "colliding photons",
           "heading": false
         },
         {
-          "term": "colliding photons",
+          "term": "photon polarization",
           "heading": false
         },
         {
@@ -526,11 +526,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "laboratory",
+          "term": "dation",
           "heading": false
         },
         {
-          "term": "dation",
+          "term": "laboratory",
           "heading": false
         },
         {
@@ -640,7 +640,11 @@
       "heading": true
     },
     {
-      "term": "transverse polarization",
+      "term": "lbw process",
+      "heading": true
+    },
+    {
+      "term": "σγγ dtdϕ",
       "heading": true
     },
     {
@@ -648,11 +652,7 @@
       "heading": true
     },
     {
-      "term": "lbw process",
-      "heading": true
-    },
-    {
-      "term": "σγγ dtdϕ",
+      "term": "transverse polarization",
       "heading": true
     },
     {

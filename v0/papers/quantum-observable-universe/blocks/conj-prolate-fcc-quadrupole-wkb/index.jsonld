@@ -32,5 +32,6 @@
     "fcc-lattice"
   ],
   "text": "prolate-fcc-quadrupole-wkb.md",
+  "leanSource": "prolate-fcc-quadrupole-wkb.lean",
   "provenance": "authored"
 }

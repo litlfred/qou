@@ -373,11 +373,11 @@
           "heading": false
         },
         {
-          "term": "level spacing",
+          "term": "bessel-kernel",
           "heading": false
         },
         {
-          "term": "bessel-kernel",
+          "term": "level spacing",
           "heading": false
         },
         {
@@ -389,11 +389,11 @@
           "heading": true
         },
         {
-          "term": "spacing distribution",
+          "term": "soft edge",
           "heading": false
         },
         {
-          "term": "soft edge",
+          "term": "spacing distribution",
           "heading": false
         }
       ],
@@ -639,11 +639,11 @@
           "heading": false
         },
         {
-          "term": "large-n limit",
+          "term": "laguerre polynomials",
           "heading": false
         },
         {
-          "term": "laguerre polynomials",
+          "term": "large-n limit",
           "heading": false
         },
         {
@@ -855,7 +855,7 @@
           "heading": false
         },
         {
-          "term": "substantial",
+          "term": "learned",
           "heading": false
         }
       ],

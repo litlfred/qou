@@ -377,11 +377,11 @@
           "heading": false
         },
         {
-          "term": "outgoing sideband",
+          "term": "floquet scattering",
           "heading": false
         },
         {
-          "term": "floquet scattering",
+          "term": "outgoing sideband",
           "heading": false
         },
         {
@@ -513,11 +513,11 @@
           "heading": false
         },
         {
-          "term": "mode",
+          "term": "gate",
           "heading": false
         },
         {
-          "term": "gate",
+          "term": "mode",
           "heading": false
         }
       ],
@@ -629,11 +629,11 @@
           "heading": false
         },
         {
-          "term": "frequency omega",
+          "term": "omega big",
           "heading": false
         },
         {
-          "term": "omega big",
+          "term": "omega selects",
           "heading": false
         },
         {
@@ -641,7 +641,7 @@
           "heading": false
         },
         {
-          "term": "omega selects",
+          "term": "frequency omega",
           "heading": false
         }
       ],
@@ -1554,11 +1554,11 @@
       "heading": true
     },
     {
-      "term": "sideband kernel",
+      "term": "airy edge",
       "heading": true
     },
     {
-      "term": "airy edge",
+      "term": "sideband kernel",
       "heading": true
     },
     {

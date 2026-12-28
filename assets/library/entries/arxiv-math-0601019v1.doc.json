@@ -621,11 +621,11 @@
           "heading": false
         },
         {
-          "term": "dynamical correlation",
+          "term": "zst",
           "heading": false
         },
         {
-          "term": "zst",
+          "term": "dynamical correlation",
           "heading": false
         },
         {
@@ -1033,11 +1033,11 @@
           "heading": false
         },
         {
-          "term": "correlation functions",
+          "term": "minors",
           "heading": false
         },
         {
-          "term": "minors",
+          "term": "correlation functions",
           "heading": false
         },
         {
@@ -1165,15 +1165,15 @@
           "heading": false
         },
         {
-          "term": "negat",
-          "heading": false
-        },
-        {
           "term": "lnξ",
           "heading": false
         },
         {
           "term": "π2w",
+          "heading": false
+        },
+        {
+          "term": "negat",
           "heading": false
         }
       ],
@@ -1711,12 +1711,12 @@
       "heading": false
     },
     {
-      "term": "correlation kernel",
-      "heading": true
-    },
-    {
       "term": "alexei borodin",
       "heading": false
+    },
+    {
+      "term": "correlation kernel",
+      "heading": true
     },
     {
       "term": "periodic sequences",

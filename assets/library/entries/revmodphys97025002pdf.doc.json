@@ -965,11 +965,11 @@
           "heading": false
         },
         {
-          "term": "gaithersburg",
+          "term": "maryland",
           "heading": false
         },
         {
-          "term": "maryland",
+          "term": "gaithersburg",
           "heading": false
         }
       ],
@@ -1001,7 +1001,7 @@
           "heading": false
         },
         {
-          "term": "codata recommended",
+          "term": "national institute",
           "heading": false
         },
         {
@@ -1009,7 +1009,7 @@
           "heading": false
         },
         {
-          "term": "national institute",
+          "term": "codata recommended",
           "heading": false
         },
         {
@@ -1124,11 +1124,11 @@
           "heading": false
         },
         {
-          "term": "available",
+          "term": "main text",
           "heading": false
         },
         {
-          "term": "main text",
+          "term": "available",
           "heading": false
         }
       ],
@@ -1228,11 +1228,11 @@
           "heading": false
         },
         {
-          "term": "adjustment",
+          "term": "colorado",
           "heading": false
         },
         {
-          "term": "colorado",
+          "term": "adjustment",
           "heading": false
         },
         {
@@ -1264,15 +1264,11 @@
           "heading": false
         },
         {
-          "term": "recommended values",
-          "heading": false
-        },
-        {
           "term": "μ4heþ",
           "heading": false
         },
         {
-          "term": "relative uncertainties",
+          "term": "recommended values",
           "heading": false
         },
         {
@@ -1280,12 +1276,16 @@
           "heading": false
         },
         {
+          "term": "relative uncertainties",
+          "heading": false
+        },
+        {
           "term": "proton",
           "heading": true
         },
         {
-          "term": "adjustment",
-          "heading": false
+          "term": "radius",
+          "heading": true
         }
       ],
       "extract": "and α particle Included as input data in the 2022 adjustment are the experimentally determined values of the Lamb-shift transi- tions in muonic hydrogen, μH, reported in 2013, in muonic deuterium, μD, reported in 2016, and in the muonic helium ion, μ4Heþ, reported in 2021 (in a muonic atom or hydrogenic ion the electron is replaced by a negative muon). Although the Lamb shifts in μH and μD were available for use in",
@@ -1344,12 +1344,12 @@
           "heading": false
         },
         {
-          "term": "adjustment",
-          "heading": false
-        },
-        {
           "term": "atom",
           "heading": true
+        },
+        {
+          "term": "adjustment",
+          "heading": false
         }
       ],
       "extract": "The two input data h=mð87RbÞ and h=mð133CsÞ in the 2022 adjustment obtained using atom interferometry are also of great importance because they provide the two other accurate values of α through the comparatively simple observational equation h=mðXÞ¼½ArðeÞ=ArðXÞ\u0002½cα2=2R∞\u0002. The h=mð133CsÞ result with ur ¼ 4.0 × 10−10 was reported in 2018 and also used in that adjustment and the h=mð87RbÞ result with ur ¼ 1.4 × 10−10",
@@ -1452,8 +1452,8 @@
           "heading": false
         },
         {
-          "term": "g-factor",
-          "heading": true
+          "term": "σhð3heþþ",
+          "heading": false
         }
       ],
       "extract": "The new direct measurement of the g-factor of the helion bound in the 3Heþ ion, ghð3HeþÞ, provides the important new input datum μhð3HeþÞ=μN since μhð3HeþÞ=μN ¼ ghð3HeþÞ=2. Together with new values of the bound helion magnetic- shielding corrections σhð3HeÞ and σhð3HeþÞ with uncertainties sufficiently small that the ratio ½1 −σhð3HeþÞ\u0002=½1 −σhð3HeÞ\u0002 can be taken as exact in the observational equation for this input",
@@ -1519,15 +1519,15 @@
           "heading": true
         },
         {
+          "term": "input data",
+          "heading": false
+        },
+        {
           "term": "least-squares",
           "heading": true
         },
         {
           "term": "recommended values",
-          "heading": false
-        },
-        {
-          "term": "input data",
           "heading": false
         }
       ],
@@ -1651,7 +1651,7 @@
           "heading": false
         },
         {
-          "term": "wavelength",
+          "term": "input datum",
           "heading": false
         }
       ],
@@ -1687,11 +1687,11 @@
           "heading": false
         },
         {
-          "term": "codata adjustment",
+          "term": "ions xnþ",
           "heading": false
         },
         {
-          "term": "ions xnþ",
+          "term": "codata adjustment",
           "heading": false
         },
         {
@@ -1771,12 +1771,12 @@
           "heading": true
         },
         {
-          "term": "deuterium",
-          "heading": true
-        },
-        {
           "term": "hartree energy",
           "heading": false
+        },
+        {
+          "term": "deuterium",
+          "heading": true
         },
         {
           "term": "hydrogen",
@@ -1819,15 +1819,15 @@
           "heading": true
         },
         {
-          "term": "yerokhin",
-          "heading": false
-        },
-        {
           "term": "hyperfine structure",
           "heading": false
         },
         {
           "term": "nuclear moments",
+          "heading": false
+        },
+        {
+          "term": "yerokhin",
           "heading": false
         },
         {
@@ -1867,7 +1867,7 @@
           "heading": false
         },
         {
-          "term": "mrc",
+          "term": "n3m",
           "heading": false
         },
         {
@@ -1883,7 +1883,7 @@
           "heading": false
         },
         {
-          "term": "shabaev",
+          "term": "mrc",
           "heading": false
         },
         {
@@ -2023,15 +2023,7 @@
           "heading": false
         },
         {
-          "term": "yerokhin",
-          "heading": false
-        },
-        {
           "term": "pachucki",
-          "heading": false
-        },
-        {
-          "term": "jentschura",
           "heading": false
         },
         {
@@ -2039,7 +2031,15 @@
           "heading": false
         },
         {
+          "term": "yerokhin",
+          "heading": false
+        },
+        {
           "term": "ð3þ",
+          "heading": false
+        },
+        {
+          "term": "jentschura",
           "heading": false
         },
         {
@@ -2103,11 +2103,11 @@
           "heading": false
         },
         {
-          "term": "mec ðzαþ",
+          "term": "eð6þ rad",
           "heading": false
         },
         {
-          "term": "eð6þ rad",
+          "term": "mec ðzαþ",
           "heading": false
         },
         {
@@ -2211,11 +2211,11 @@
           "heading": false
         },
         {
-          "term": "lkb",
+          "term": "table xiii",
           "heading": false
         },
         {
-          "term": "table xiii",
+          "term": "lkb",
           "heading": false
         },
         {
@@ -2223,15 +2223,15 @@
           "heading": false
         },
         {
-          "term": "pipkin",
-          "heading": false
-        },
-        {
           "term": "theoretical",
           "heading": true
         },
         {
-          "term": "parthey",
+          "term": "theoretical energy",
+          "heading": false
+        },
+        {
+          "term": "pipkin",
           "heading": false
         }
       ],
@@ -2283,11 +2283,11 @@
           "heading": true
         },
         {
-          "term": "hydrogen",
+          "term": "transition",
           "heading": true
         },
         {
-          "term": "transition",
+          "term": "hydrogen",
           "heading": true
         }
       ],
@@ -2394,11 +2394,11 @@
           "heading": false
         },
         {
-          "term": "pachucki",
+          "term": "friar contribution",
           "heading": false
         },
         {
-          "term": "friar contribution",
+          "term": "ðxþ",
           "heading": false
         }
       ],
@@ -2482,12 +2482,12 @@
           "heading": false
         },
         {
-          "term": "electron",
-          "heading": true
-        },
-        {
           "term": "virtual lepton",
           "heading": false
+        },
+        {
+          "term": "electron",
+          "heading": true
         },
         {
           "term": "lepton loops",
@@ -2654,11 +2654,11 @@
           "heading": true
         },
         {
-          "term": "codata adjustments",
+          "term": "spherical sample",
           "heading": false
         },
         {
-          "term": "spherical sample",
+          "term": "codata adjustments",
           "heading": false
         },
         {
@@ -2782,8 +2782,8 @@
           "heading": false
         },
         {
-          "term": "g-factors",
-          "heading": true
+          "term": "relative atomic",
+          "heading": false
         }
       ],
       "extract": "12C AND 28Si IONS An accurate value for the relative atomic mass of the electron is obtained from measurements of the ratio of spin- precession and cyclotron frequencies in hydrogenic carbon and silicon and theoretical expressions for the g-factors of their bound electron. See, for example, the recent analysis by Zatorski et al. (2017). These measurements also play an important role in determining the fine-structure",
@@ -2822,11 +2822,11 @@
           "heading": true
         },
         {
-          "term": "δgð2þ rec",
+          "term": "order ðzαþ",
           "heading": false
         },
         {
-          "term": "order ðzαþ",
+          "term": "δgð2þ rec",
           "heading": false
         },
         {
@@ -2874,12 +2874,12 @@
           "heading": false
         },
         {
-          "term": "cyclotron",
-          "heading": true
-        },
-        {
           "term": "mpik",
           "heading": false
+        },
+        {
+          "term": "cyclotron",
+          "heading": true
         }
       ],
       "extract": "of 12C5 + and 28Si13 + The experimentally determined quantities are ratios of the electron spin-precession (or spin-flip) frequency in hydro- genic carbon and silicon ions to the cyclotron frequency of the ions, both in the same magnetic flux density. The input data used in the 2022 adjustment for hydrogenic carbon and silicon are TABLE XXI. Theoretical contributions and total value for the g-factor of hydrogenic",
@@ -2910,15 +2910,15 @@
           "heading": false
         },
         {
-          "term": "g-factors",
-          "heading": false
-        },
-        {
           "term": "arð28si13þþ",
           "heading": false
         },
         {
           "term": "δthðsiþ",
+          "heading": false
+        },
+        {
+          "term": "g-factors",
           "heading": false
         }
       ],
@@ -2990,23 +2990,23 @@
           "heading": false
         },
         {
-          "term": "muonium",
-          "heading": true
-        },
-        {
           "term": "lnðzαþ",
           "heading": false
+        },
+        {
+          "term": "muonium",
+          "heading": true
         },
         {
           "term": "mμþ",
           "heading": false
         },
         {
-          "term": "shelyuto",
+          "term": "δemu",
           "heading": false
         },
         {
-          "term": "δemu",
+          "term": "shelyuto",
           "heading": false
         }
       ],
@@ -3054,7 +3054,7 @@
           "heading": false
         },
         {
-          "term": "transition energy",
+          "term": "δemu",
           "heading": false
         }
       ],
@@ -3086,11 +3086,11 @@
           "heading": false
         },
         {
-          "term": "recommended value",
+          "term": "δthðmuþ",
           "heading": false
         },
         {
-          "term": "δthðmuþ",
+          "term": "recommended value",
           "heading": false
         },
         {
@@ -3214,15 +3214,15 @@
           "heading": false
         },
         {
+          "term": "additive correction",
+          "heading": false
+        },
+        {
           "term": "atomic mass",
           "heading": false
         },
         {
           "term": "relative atomic",
-          "heading": false
-        },
-        {
-          "term": "additive correction",
           "heading": false
         },
         {
@@ -3306,12 +3306,12 @@
           "heading": false
         },
         {
-          "term": "measurements",
-          "heading": true
-        },
-        {
           "term": "μ0p",
           "heading": false
+        },
+        {
+          "term": "measurements",
+          "heading": true
         },
         {
           "term": "shielding factor",
@@ -3369,12 +3369,12 @@
           "heading": false
         },
         {
-          "term": "observational equation",
-          "heading": false
-        },
-        {
           "term": "nuclear",
           "heading": true
+        },
+        {
+          "term": "δthðeþ",
+          "heading": false
         }
       ],
       "extract": "The 2017 measurement of the proton magnetic moment in nuclear magnetons, μp=μN, was obtained using a single proton in a double Penning trap at the University of Mainz, Germany (Schneider et al., 2017). The ratio was determined by measuring its spin-flip transition frequency ωs ¼ 2μpB=ℏ and its cyclotron frequency ωc ¼ eB=mp in a magnetic flux density B. As B is the same in both measurements, ωs ωc ¼ μp μN ð208Þ",
@@ -3405,11 +3405,11 @@
           "heading": false
         },
         {
-          "term": "cyclotron frequency",
+          "term": "shielding correction",
           "heading": false
         },
         {
-          "term": "shielding correction",
+          "term": "cyclotron frequency",
           "heading": false
         },
         {
@@ -3457,15 +3457,15 @@
           "heading": false
         },
         {
+          "term": "khz",
+          "heading": false
+        },
+        {
           "term": "mpik",
           "heading": false
         },
         {
           "term": "koelemeij",
-          "heading": false
-        },
-        {
-          "term": "khz",
           "heading": false
         },
         {
@@ -3545,7 +3545,7 @@
           "heading": true
         },
         {
-          "term": "adjustment",
+          "term": "input data",
           "heading": false
         }
       ],
@@ -3580,14 +3580,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bohr magneton",
-          "heading": false
-        },
-        {
-          "term": "magneton ratio",
-          "heading": false
-        },
-        {
           "term": "kα1þ d220ðxþ",
           "heading": false
         },
@@ -3596,7 +3588,11 @@
           "heading": false
         },
         {
-          "term": "molar mass",
+          "term": "magneton ratio",
+          "heading": false
+        },
+        {
+          "term": "bohr magneton",
           "heading": false
         },
         {
@@ -3608,7 +3604,11 @@
           "heading": false
         },
         {
-          "term": "nuclear magneton",
+          "term": "kα1þ d220ðnþ",
+          "heading": false
+        },
+        {
+          "term": "d220ðxþ d220ðyþ",
           "heading": false
         }
       ],
@@ -3636,11 +3636,11 @@
           "heading": true
         },
         {
-          "term": "tables xxxvi",
+          "term": "constant μhð3heþ",
           "heading": false
         },
         {
-          "term": "constant μhð3heþ",
+          "term": "tables xxxvi",
           "heading": false
         },
         {
@@ -3648,15 +3648,15 @@
           "heading": false
         },
         {
-          "term": "xxxii",
-          "heading": false
-        },
-        {
           "term": "absolute value",
           "heading": false
         },
         {
-          "term": "codata",
+          "term": "xxxii",
+          "heading": false
+        },
+        {
+          "term": "users",
           "heading": false
         }
       ],
@@ -3680,11 +3680,11 @@
           "heading": false
         },
         {
-          "term": "recommended",
+          "term": "notable",
           "heading": false
         },
         {
-          "term": "notable",
+          "term": "recommended",
           "heading": false
         }
       ],
@@ -3708,10 +3708,6 @@
           "heading": true
         },
         {
-          "term": "codata",
-          "heading": true
-        },
-        {
           "term": "mðxþ arðxþmu",
           "heading": false
         },
@@ -3720,19 +3716,23 @@
           "heading": false
         },
         {
-          "term": "codata adjustment",
-          "heading": false
-        },
-        {
-          "term": "molar mass",
-          "heading": false
+          "term": "codata",
+          "heading": true
         },
         {
           "term": "ωcð12c4þþ ωcðhdþþ",
           "heading": false
         },
         {
+          "term": "codata adjustment",
+          "heading": false
+        },
+        {
           "term": "relative uncertainty",
+          "heading": false
+        },
+        {
+          "term": "relative uncertainties",
           "heading": false
         }
       ],
@@ -3803,11 +3803,11 @@
           "heading": false
         },
         {
-          "term": "recommended values",
+          "term": "lamb shift",
           "heading": false
         },
         {
-          "term": "lamb shift",
+          "term": "recommended values",
           "heading": false
         },
         {
@@ -3819,16 +3819,16 @@
           "heading": false
         },
         {
-          "term": "transition frequencies",
-          "heading": false
-        },
-        {
           "term": "arðeþ",
           "heading": false
         },
         {
-          "term": "adjustment",
+          "term": "transition frequencies",
           "heading": false
+        },
+        {
+          "term": "theory",
+          "heading": true
         }
       ],
       "extract": "Theory plays a significant role in the 2022 adjustment, perhaps even to a greater extent than in previous adjustments; here is a summary of its current role. • The improved theoretical values for the ionization energies EIðHþ 2 Þ=hc and EIðHDþÞ=hc discussed in Sec. II.C, items D25 and D26 in Tables XXV and XXXI, contribute to the determination of ArðeÞ, ArðpÞ, ArðdÞ, and ArðhÞ. • The theory of rovibrational",
@@ -3926,7 +3926,7 @@
           "heading": false
         },
         {
-          "term": "december",
+          "term": "tenth-order",
           "heading": false
         }
       ],
@@ -3978,11 +3978,11 @@
           "heading": false
         },
         {
-          "term": "table xxv",
+          "term": "mð133csþ",
           "heading": false
         },
         {
-          "term": "mð133csþ",
+          "term": "table xxv",
           "heading": false
         },
         {
@@ -3998,7 +3998,7 @@
           "heading": false
         },
         {
-          "term": "recoil",
+          "term": "experiment",
           "heading": false
         }
       ],
@@ -4078,11 +4078,11 @@
           "heading": false
         },
         {
-          "term": "lkb",
+          "term": "lamb shift",
           "heading": false
         },
         {
-          "term": "lamb shift",
+          "term": "lkb",
           "heading": false
         },
         {
@@ -4106,11 +4106,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "muonic deuterium",
+          "term": "muonic hydrogen",
           "heading": false
         },
         {
-          "term": "muonic hydrogen",
+          "term": "muonic deuterium",
           "heading": false
         },
         {
@@ -4134,7 +4134,7 @@
           "heading": false
         },
         {
-          "term": "muon",
+          "term": "magnetic moment",
           "heading": false
         }
       ],
@@ -4162,7 +4162,7 @@
           "heading": false
         },
         {
-          "term": "codata",
+          "term": "answered",
           "heading": false
         }
       ],
@@ -4182,7 +4182,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "biraben",
+          "term": "rev",
           "heading": false
         },
         {
@@ -4190,19 +4190,19 @@
           "heading": false
         },
         {
+          "term": "biraben",
+          "heading": false
+        },
+        {
           "term": "yerokhin",
           "heading": false
         },
         {
-          "term": "rev",
-          "heading": false
-        },
-        {
-          "term": "metrologia",
-          "heading": false
-        },
-        {
           "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "blaum",
           "heading": false
         },
         {
@@ -4276,27 +4276,19 @@
       "heading": true
     },
     {
-      "term": "codata recommended",
-      "heading": true
-    },
-    {
       "term": "least-squares adjustment",
       "heading": true
     },
     {
-      "term": "current adjustment",
-      "heading": false
-    },
-    {
-      "term": "previous adjustment",
-      "heading": false
+      "term": "codata recommended",
+      "heading": true
     },
     {
       "term": "theoretical uncertainty",
       "heading": false
     },
     {
-      "term": "final adjustment",
+      "term": "current adjustment",
       "heading": false
     },
     {
@@ -4304,19 +4296,27 @@
       "heading": false
     },
     {
-      "term": "squares adjustment",
-      "heading": false
-    },
-    {
-      "term": "codata value",
-      "heading": false
-    },
-    {
-      "term": "initial adjustment",
+      "term": "previous adjustment",
       "heading": false
     },
     {
       "term": "uncertainty ratio",
+      "heading": false
+    },
+    {
+      "term": "final adjustment",
+      "heading": false
+    },
+    {
+      "term": "input data",
+      "heading": true
+    },
+    {
+      "term": "squares adjustment",
+      "heading": false
+    },
+    {
+      "term": "initial adjustment",
       "heading": false
     }
   ],

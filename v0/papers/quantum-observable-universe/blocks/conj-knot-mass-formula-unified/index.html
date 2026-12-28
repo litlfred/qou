@@ -84,15 +84,15 @@ addEventListener("DOMContentLoaded", () => {
     \;=\;
     \underbrace{\bigl|\mathrm{tr}_M(T_w)\bigr|}_{\text{descended}}
     \;-\;
-    \underbrace{\sum_{i=0}^{n-2} \mathrm{Li}_2^q\bigl(-|\hat V_i^{\mathrm{full}}|\bigr)
-               - z^2 \sum_{0 \leq i &#x3C; j \leq n-2}
-                  \mathrm{Li}_2^q\bigl(-|\hat V_i^{\mathrm{full}} \hat V_j^{\mathrm{full}}|\bigr)}_{\text{brane tower}}
+    \underbrace{\Bigl(\sum_{i=0}^{n-2} \mathrm{Li}_2^q\bigl(-|\hat V_i^{\mathrm{full}}|\bigr)
+               + z^2 \sum_{0 \leq i &#x3C; j \leq n-2}
+                  \mathrm{Li}_2^q\bigl(-|\hat V_i^{\mathrm{full}} \hat V_j^{\mathrm{full}}|\bigr)\Bigr)}_{\text{brane tower}}
     \;+\;
     \underbrace{m_e \cdot \mathrm{tr}_M\bigl(C_{\dim_q}^{H_n(R, q)}\bigr)}_{\text{Frobenius co-Casimir}}
   }</code></pre>
 <p><em>where <code class="language-math math-inline">\mathrm{Li}_2^q(z)</code> is the symmetric q-dilogarithm. This integrates the Briggs–Klein expansion over each resolved defect.</em></p>
 <p>The descended piece evaluates the basic topological trace. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> tower resolves the computational cost of the braid diagram. The Frobenius co-Casimir accounts for the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>'s universal algebra representation overhead.</p>
-<p>The archimedean specialisation <code class="language-math math-inline">\Phi_q(|\hat V_i|)</code> breaks the exact Markov invariance of the algebraic trace. Replacing it with the Habiro-coefficient cyclotomic sum removes the isospin pathology at <code class="language-math math-inline">q_0</code>.</p>
+<p>The terms <code class="language-math math-inline">-\mathrm{Li}_2^q(-|\hat V_i|)</code> contain an absolute value, so they are archimedean. The tower is <a href="../../../../../en/quantum-observable-universe/#ident:mass-endomorphism-tower">not invariant under conjugation or the Markov moves</a>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

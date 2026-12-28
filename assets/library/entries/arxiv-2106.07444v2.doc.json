@@ -446,11 +446,11 @@
           "heading": false
         },
         {
-          "term": "dagger cal",
+          "term": "cal tilde",
           "heading": false
         },
         {
-          "term": "cal tilde",
+          "term": "dagger cal",
           "heading": false
         },
         {
@@ -790,11 +790,11 @@
           "heading": true
         },
         {
-          "term": "principal block",
+          "term": "ﬁnite coxeter",
           "heading": false
         },
         {
-          "term": "ﬁnite coxeter",
+          "term": "principal block",
           "heading": false
         }
       ],
@@ -814,12 +814,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "minh-tâm quang",
-          "heading": false
-        },
-        {
           "term": "varieties",
           "heading": true
+        },
+        {
+          "term": "minh-tâm quang",
+          "heading": false
         },
         {
           "term": "quang trinh",
@@ -990,11 +990,11 @@
       "heading": false
     },
     {
-      "term": "bar cal",
+      "term": "aligned shom",
       "heading": false
     },
     {
-      "term": "aligned shom",
+      "term": "bar cal",
       "heading": false
     },
     {

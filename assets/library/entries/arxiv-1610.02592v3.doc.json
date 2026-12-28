@@ -1348,11 +1348,11 @@
           "heading": false
         },
         {
-          "term": "isometry group",
+          "term": "riemannian structure",
           "heading": false
         },
         {
-          "term": "riemannian structure",
+          "term": "isometry group",
           "heading": false
         }
       ],
@@ -2484,11 +2484,11 @@
           "heading": false
         },
         {
-          "term": "bigon criterion",
+          "term": "essential multicurve",
           "heading": false
         },
         {
-          "term": "essential multicurve",
+          "term": "bigon criterion",
           "heading": false
         }
       ],
@@ -3539,8 +3539,8 @@
           "heading": false
         },
         {
-          "term": "chapter",
-          "heading": true
+          "term": "environments",
+          "heading": false
         }
       ],
       "extract": "In the previous chapter we have introduced and fully classiﬁed an important family of three-manifolds called Seifert manifolds, and we now address the following question: how can we construct more three-manifolds? The most popular techniques employed for the construction and manipu- lation of three-manifolds are of cut-and-paste type: we build three-manifolds by gluing some blocks altogether, and we try to describe",
@@ -3623,11 +3623,11 @@
           "heading": false
         },
         {
-          "term": "emph link",
+          "term": "solid torus",
           "heading": false
         },
         {
-          "term": "solid torus",
+          "term": "emph link",
           "heading": false
         },
         {
@@ -3891,11 +3891,11 @@
           "heading": false
         },
         {
-          "term": "longmapsto qxq",
+          "term": "times big",
           "heading": false
         },
         {
-          "term": "times big",
+          "term": "longmapsto qxq",
           "heading": false
         },
         {

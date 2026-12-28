@@ -418,15 +418,15 @@
           "heading": false
         },
         {
-          "term": "copairing",
-          "heading": false
-        },
-        {
           "term": "regular isotopy",
           "heading": false
         },
         {
           "term": "switchback",
+          "heading": false
+        },
+        {
+          "term": "copairing",
           "heading": false
         }
       ],
@@ -514,12 +514,12 @@
           "heading": false
         },
         {
-          "term": "eis",
-          "heading": false
-        },
-        {
           "term": "cohomology",
           "heading": true
+        },
+        {
+          "term": "eis",
+          "heading": false
         },
         {
           "term": "sz-ybh",

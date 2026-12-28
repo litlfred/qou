@@ -1616,7 +1616,7 @@
           "heading": false
         },
         {
-          "term": "evm",
+          "term": "yekutieli apr",
           "heading": false
         }
       ],
@@ -3245,11 +3245,11 @@
           "heading": false
         },
         {
-          "term": "functor und",
+          "term": "dta",
           "heading": false
         },
         {
-          "term": "dta",
+          "term": "functor und",
           "heading": false
         }
       ],
@@ -3377,10 +3377,6 @@
           "heading": false
         },
         {
-          "term": "cohomological functor",
-          "heading": false
-        },
-        {
           "term": "contravariant cohomological",
           "heading": false
         },
@@ -3394,6 +3390,10 @@
         },
         {
           "term": "additive functor",
+          "heading": false
+        },
+        {
+          "term": "every distinguished",
           "heading": false
         }
       ],
@@ -4185,11 +4185,11 @@
           "heading": true
         },
         {
-          "term": "mor phisms",
+          "term": "funs",
           "heading": false
         },
         {
-          "term": "funs",
+          "term": "mor phisms",
           "heading": false
         },
         {
@@ -4245,11 +4245,11 @@
           "heading": false
         },
         {
-          "term": "localization functor",
+          "term": "left resolutions",
           "heading": false
         },
         {
-          "term": "left resolutions",
+          "term": "localization functor",
           "heading": false
         }
       ],
@@ -4341,11 +4341,11 @@
           "heading": false
         },
         {
-          "term": "mop",
+          "term": "triangulated left",
           "heading": false
         },
         {
-          "term": "triangulated left",
+          "term": "mop",
           "heading": false
         }
       ],
@@ -4720,11 +4720,11 @@
           "heading": false
         },
         {
-          "term": "derived functor",
+          "term": "every acyclic",
           "heading": false
         },
         {
-          "term": "every acyclic",
+          "term": "derived functor",
           "heading": false
         }
       ],
@@ -4788,11 +4788,11 @@
           "heading": false
         },
         {
-          "term": "inverse system",
+          "term": "mittag-leﬄer property",
           "heading": false
         },
         {
-          "term": "mittag-leﬄer property",
+          "term": "inverse system",
           "heading": false
         },
         {
@@ -5256,11 +5256,11 @@
           "heading": false
         },
         {
-          "term": "functor cindu",
+          "term": "backward adjunction",
           "heading": false
         },
         {
-          "term": "backward adjunction",
+          "term": "functor cindu",
           "heading": false
         }
       ],
@@ -5404,7 +5404,7 @@
           "heading": false
         },
         {
-          "term": "tensor displace",
+          "term": "homa",
           "heading": false
         }
       ],
@@ -5592,11 +5592,11 @@
           "heading": false
         },
         {
-          "term": "injective resolution",
+          "term": "amnon yekutieli",
           "heading": false
         },
         {
-          "term": "amnon yekutieli",
+          "term": "injective resolution",
           "heading": false
         }
       ],
@@ -6332,7 +6332,7 @@
           "heading": false
         },
         {
-          "term": "functor idm",
+          "term": "stable functor",
           "heading": false
         }
       ],
@@ -6368,11 +6368,11 @@
           "heading": false
         },
         {
-          "term": "functor rγm",
+          "term": "m-torsion submodule",
           "heading": false
         },
         {
-          "term": "m-torsion submodule",
+          "term": "functor rγm",
           "heading": false
         },
         {
@@ -7132,11 +7132,11 @@
           "heading": false
         },
         {
-          "term": "graded category",
+          "term": "graded module",
           "heading": false
         },
         {
-          "term": "graded module",
+          "term": "graded category",
           "heading": false
         },
         {

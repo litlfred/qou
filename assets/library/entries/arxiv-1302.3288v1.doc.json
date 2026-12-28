@@ -469,7 +469,7 @@
           "heading": false
         },
         {
-          "term": "nuclear spin",
+          "term": "spin qubit",
           "heading": false
         }
       ],
@@ -645,11 +645,11 @@
           "heading": false
         },
         {
-          "term": "hyperﬁne structure",
+          "term": "fgs dgs",
           "heading": false
         },
         {
-          "term": "fgs dgs",
+          "term": "hyperﬁne structure",
           "heading": false
         },
         {
@@ -657,11 +657,11 @@
           "heading": false
         },
         {
-          "term": "electronic g-factor",
+          "term": "unpaired spin",
           "heading": false
         },
         {
-          "term": "unpaired spin",
+          "term": "electronic g-factor",
           "heading": false
         }
       ],
@@ -709,7 +709,7 @@
           "heading": false
         },
         {
-          "term": "room temperature",
+          "term": "ˆsz",
           "heading": false
         }
       ],
@@ -753,11 +753,11 @@
           "heading": false
         },
         {
-          "term": "hyperﬁne interaction",
+          "term": "phonon transitions",
           "heading": false
         },
         {
-          "term": "phonon transitions",
+          "term": "strain related",
           "heading": false
         }
       ],
@@ -1036,11 +1036,11 @@
           "heading": false
         },
         {
-          "term": "vibronic levels",
+          "term": "luminescence bands",
           "heading": false
         },
         {
-          "term": "luminescence bands",
+          "term": "vibronic levels",
           "heading": false
         },
         {
@@ -1140,11 +1140,11 @@
           "heading": false
         },
         {
-          "term": "optical band",
+          "term": "emission band",
           "heading": false
         },
         {
-          "term": "emission band",
+          "term": "optical band",
           "heading": false
         },
         {
@@ -1228,11 +1228,11 @@
           "heading": false
         },
         {
-          "term": "ﬁne structure",
+          "term": "strain",
           "heading": false
         },
         {
-          "term": "strain",
+          "term": "ﬁne structure",
           "heading": false
         }
       ],
@@ -1300,12 +1300,12 @@
           "heading": false
         },
         {
-          "term": "optical",
-          "heading": true
-        },
-        {
           "term": "non-radiative decay",
           "heading": false
+        },
+        {
+          "term": "optical",
+          "heading": true
         },
         {
           "term": "radiative transitions",

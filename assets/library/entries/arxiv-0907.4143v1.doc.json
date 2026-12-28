@@ -168,19 +168,19 @@
           "heading": false
         },
         {
-          "term": "hard x-ray",
-          "heading": false
-        },
-        {
-          "term": "type x-ray",
-          "heading": false
-        },
-        {
           "term": "dwarf accretors",
           "heading": false
         },
         {
           "term": "galactic population",
+          "heading": false
+        },
+        {
+          "term": "hard x-ray",
+          "heading": false
+        },
+        {
+          "term": "type x-ray",
           "heading": false
         },
         {
@@ -523,7 +523,7 @@
           "heading": false
         },
         {
-          "term": "x-ray sources",
+          "term": "medium absorptions",
           "heading": false
         }
       ],

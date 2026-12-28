@@ -847,11 +847,11 @@
           "heading": false
         },
         {
-          "term": "crystal",
+          "term": "young diagram",
           "heading": false
         },
         {
-          "term": "young diagram",
+          "term": "crystal",
           "heading": false
         },
         {
@@ -1029,12 +1029,12 @@
       "heading": false
     },
     {
-      "term": "quantum matrix",
-      "heading": true
-    },
-    {
       "term": "called multiline",
       "heading": false
+    },
+    {
+      "term": "quantum matrix",
+      "heading": true
     },
     {
       "term": "transfer matrix",

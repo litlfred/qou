@@ -1,0 +1,37 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-au9r",
+  "dcterms:title": "Audit the QOU and Speculations papers: citations right, and each relevant section points to its library chapters",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T04:30:00Z",
+  "dcterms:modified": "2026-12-28T04:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tcvs/",
+    "dcterms:identifier": "qou-tcvs",
+    "dcterms:title": "Lean refactor: light papers, core and theme packages, write-ups"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../merge of core #1028, sci #386, qou #21091/",
+      "dcterms:identifier": "merge of core #1028, sci #386, qou #21091"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-mvm4/",
+      "dcterms:identifier": "qou-mvm4",
+      "dcterms:title": "Move QOU's Mathlib core and contrib Lean content to litlfred/mathlib4"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-au9r--audit-qou-and-speculations-papers-citations-and-chapter-pointers-after-lean-refactor.md"
+  },
+  "dcterms:description": "Owner, verbatim (2026-12-28T04:24:46Z): \"after lean refactor completes, then the QOU and\nspectulations papers need audits to make sure citations are right and that in the begining of each\nrelevenat section the reader is referred to the requiste chapters.\"\n\nStart only after the refactor trio has merged (core #1028, then sci #386, then qou #21091).\n\nDone when:\n- every citation in the QOU and Speculations papers resolves to a `folio/references` entry and\n  supports the sentence it is attached to (blind round-trip QA);\n- each section whose results use a moved library (ElectricalNetworks, MathlibContrib, the theme\n  packages) opens by pointing the reader to the library chapter(s) it needs, for example\n  `folio/lean-electrical-networks/chapter-NN-*.md`;\n- the sixteen citation keys the Electrical Networks volume still lacks are added (listed in qou\n  commits 4661444691 and 3822988433)."
+}

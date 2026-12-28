@@ -1869,12 +1869,12 @@
           "heading": false
         },
         {
-          "term": "morphisms",
-          "heading": true
-        },
-        {
           "term": "black line",
           "heading": false
+        },
+        {
+          "term": "morphisms",
+          "heading": true
         },
         {
           "term": "same morphism",
@@ -2032,12 +2032,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "morphism",
-          "heading": true
-        },
-        {
           "term": "bott-samelson",
           "heading": false
+        },
+        {
+          "term": "morphism",
+          "heading": true
         },
         {
           "term": "adjoints",

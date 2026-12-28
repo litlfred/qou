@@ -589,11 +589,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "excitation",
+          "term": "controlled",
           "heading": true
         },
         {
-          "term": "controlled",
+          "term": "excitation",
           "heading": true
         },
         {
@@ -871,12 +871,12 @@
       "heading": false
     },
     {
-      "term": "collective electron",
-      "heading": false
-    },
-    {
       "term": "plasmon excited",
       "heading": true
+    },
+    {
+      "term": "collective electron",
+      "heading": false
     },
     {
       "term": "plasmon model",

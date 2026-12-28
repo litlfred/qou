@@ -78,7 +78,7 @@
           "heading": false
         },
         {
-          "term": "crystal",
+          "term": "minimal-energy",
           "heading": false
         }
       ],
@@ -169,12 +169,12 @@
           "heading": false
         },
         {
-          "term": "skyrme",
-          "heading": true
-        },
-        {
           "term": "omega beta",
           "heading": false
+        },
+        {
+          "term": "skyrme",
+          "heading": true
         },
         {
           "term": "sqrt alpha",
@@ -261,7 +261,7 @@
           "heading": false
         },
         {
-          "term": "crystal",
+          "term": "half-skyrmion",
           "heading": false
         }
       ],

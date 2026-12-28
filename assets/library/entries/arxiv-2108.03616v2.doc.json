@@ -453,11 +453,11 @@
           "heading": false
         },
         {
-          "term": "primal dual",
+          "term": "aligned max",
           "heading": false
         },
         {
-          "term": "aligned max",
+          "term": "primal dual",
           "heading": false
         }
       ],
@@ -900,12 +900,12 @@
           "heading": true
         },
         {
-          "term": "imbalances",
-          "heading": true
-        },
-        {
           "term": "label thm",
           "heading": false
+        },
+        {
+          "term": "imbalances",
+          "heading": true
         }
       ],
       "extract": "\\label{subsec:def_chi_bar_star} Recall that $\\bD_n$ is the set of $n\\times n$ positive definite diagonal matrices. For every $D\\in \\bD_n$, $AD$ represents a column rescaling. This is a natural symmetry in linear programming, and particularly relevant in the context of interior point algorithms, as discussed in Section~\\ref{sec:LLS}. The condition number $\\Le_{AD}$ may vastly differ from $\\Le_{A}$. In terms of the",
@@ -1040,11 +1040,11 @@
           "heading": false
         },
         {
-          "term": "ref sec",
+          "term": "kappa",
           "heading": false
         },
         {
-          "term": "kappa",
+          "term": "ref sec",
           "heading": false
         },
         {
@@ -1076,11 +1076,11 @@
           "heading": false
         },
         {
-          "term": "feasibility algorithm",
+          "term": "kappa tilde",
           "heading": false
         },
         {
-          "term": "kappa tilde",
+          "term": "feasibility algorithm",
           "heading": false
         },
         {
@@ -1096,7 +1096,7 @@
           "heading": false
         },
         {
-          "term": "texttt adjust",
+          "term": "ref lp-subspace-f",
           "heading": false
         }
       ],
@@ -1710,11 +1710,11 @@
       "heading": false
     },
     {
-      "term": "kappa log",
+      "term": "kappa max",
       "heading": false
     },
     {
-      "term": "kappa max",
+      "term": "kappa log",
       "heading": false
     },
     {

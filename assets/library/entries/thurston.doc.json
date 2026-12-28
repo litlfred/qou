@@ -1491,11 +1491,11 @@
           "heading": true
         },
         {
-          "term": "sin",
+          "term": "cosh",
           "heading": false
         },
         {
-          "term": "cosh",
+          "term": "sin",
           "heading": false
         }
       ],
@@ -2418,11 +2418,11 @@
           "heading": false
         },
         {
-          "term": "ideal",
+          "term": "z1z",
           "heading": false
         },
         {
-          "term": "z1z",
+          "term": "ideal",
           "heading": false
         }
       ],
@@ -3586,11 +3586,11 @@
           "heading": false
         },
         {
-          "term": "hexagon",
+          "term": "subcase",
           "heading": false
         },
         {
-          "term": "subcase",
+          "term": "hexagon",
           "heading": false
         },
         {
@@ -3626,7 +3626,7 @@
           "heading": false
         },
         {
-          "term": "nonzero",
+          "term": "subcases",
           "heading": false
         }
       ],
@@ -3985,11 +3985,11 @@
           "heading": false
         },
         {
-          "term": "boundary geodesics",
+          "term": "hyperbolic three-manifold",
           "heading": false
         },
         {
-          "term": "hyperbolic three-manifold",
+          "term": "boundary geodesics",
           "heading": false
         }
       ],
@@ -4321,11 +4321,11 @@
           "heading": false
         },
         {
-          "term": "d2k",
+          "term": "triangular faces",
           "heading": false
         },
         {
-          "term": "triangular faces",
+          "term": "d2k",
           "heading": false
         }
       ],
@@ -5212,15 +5212,15 @@
           "heading": false
         },
         {
-          "term": "punctured bigon",
-          "heading": false
-        },
-        {
           "term": "punctured monogons",
           "heading": false
         },
         {
           "term": "uncrumpled surfaces",
+          "heading": false
+        },
+        {
+          "term": "punctured bigon",
           "heading": false
         },
         {
@@ -5496,11 +5496,11 @@
           "heading": false
         },
         {
-          "term": "polygonal orbifolds",
+          "term": "kleinian manifolds",
           "heading": false
         },
         {
-          "term": "kleinian manifolds",
+          "term": "polygonal orbifolds",
           "heading": false
         }
       ],

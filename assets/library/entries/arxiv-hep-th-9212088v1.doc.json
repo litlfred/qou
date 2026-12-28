@@ -247,11 +247,11 @@
           "heading": false
         },
         {
-          "term": "spectral density",
+          "term": "partition function",
           "heading": false
         },
         {
-          "term": "partition function",
+          "term": "spectral density",
           "heading": false
         },
         {
@@ -669,11 +669,11 @@
       "heading": false
     },
     {
-      "term": "qcd vacuum",
+      "term": "chiral condensate",
       "heading": false
     },
     {
-      "term": "chiral condensate",
+      "term": "qcd vacuum",
       "heading": false
     }
   ],

@@ -269,11 +269,11 @@
           "heading": false
         },
         {
-          "term": "volume conjecture",
+          "term": "infty frac",
           "heading": false
         },
         {
-          "term": "infty frac",
+          "term": "volume conjecture",
           "heading": false
         },
         {
@@ -661,12 +661,12 @@
       "heading": false
     },
     {
-      "term": "whitehead link",
-      "heading": true
-    },
-    {
       "term": "frac left",
       "heading": false
+    },
+    {
+      "term": "whitehead link",
+      "heading": true
     },
     {
       "term": "frac notag",

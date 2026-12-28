@@ -798,7 +798,7 @@
           "heading": false
         },
         {
-          "term": "rep",
+          "term": "exterior",
           "heading": false
         }
       ],
@@ -890,11 +890,11 @@
           "heading": true
         },
         {
-          "term": "reversing",
+          "term": "slopes",
           "heading": false
         },
         {
-          "term": "slopes",
+          "term": "reversing",
           "heading": false
         }
       ],
@@ -1077,11 +1077,11 @@
           "heading": false
         },
         {
-          "term": "joined along",
+          "term": "partition function",
           "heading": false
         },
         {
-          "term": "partition function",
+          "term": "joined along",
           "heading": false
         },
         {

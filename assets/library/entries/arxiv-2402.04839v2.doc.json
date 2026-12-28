@@ -311,11 +311,11 @@
           "heading": false
         },
         {
-          "term": "volt",
+          "term": "cref sec",
           "heading": false
         },
         {
-          "term": "cref sec",
+          "term": "volt",
           "heading": false
         },
         {
@@ -403,7 +403,7 @@
           "heading": false
         },
         {
-          "term": "links realising",
+          "term": "hyperbolic link",
           "heading": false
         }
       ],
@@ -647,15 +647,15 @@
           "heading": false
         },
         {
-          "term": "equation volt",
-          "heading": false
-        },
-        {
           "term": "leq volh",
           "heading": false
         },
         {
           "term": "link bar",
+          "heading": false
+        },
+        {
+          "term": "equation volt",
           "heading": false
         },
         {
@@ -1241,11 +1241,11 @@
       "heading": true
     },
     {
-      "term": "align volt",
+      "term": "cref tab",
       "heading": false
     },
     {
-      "term": "cref tab",
+      "term": "align volt",
       "heading": false
     },
     {
@@ -1253,15 +1253,11 @@
       "heading": true
     },
     {
-      "term": "equation volt",
-      "heading": false
-    },
-    {
       "term": "cref sec",
       "heading": false
     },
     {
-      "term": "invariant volt",
+      "term": "equation volt",
       "heading": false
     },
     {
@@ -1274,6 +1270,10 @@
     },
     {
       "term": "volume orientable",
+      "heading": false
+    },
+    {
+      "term": "cref cor",
       "heading": false
     }
   ],

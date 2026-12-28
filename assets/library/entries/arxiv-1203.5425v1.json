@@ -1,0 +1,1792 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1203.5425v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "arXiv:1203.5425v1  [physics.atom-ph]  24 Mar 2012\nCODATA Recommended Values of the Fundamental Physical Cons tants:\n2010∗\nPeter J. Mohr †, Barry N. Taylor ‡, and David B. Newell §,\nNational Institute of Standards and Technology, Gaithersb urg, Maryland 20899-8420, USA\n(Dated: November 27, 2024)\nThis paper gives the 2010 self-consistent set of values of th e basic constants and conversion factors\nof physics and chemistry recommended by the Committee on Dat a for Science and Technology\n(CODATA) for international use. The 2010 adjustment takes i nto account the data considered\nin the 2006 adjustm",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "VII. Quotient of Planck constant and particle mass\nh/m(X) and α 34\nA. Quotient h/m(133Cs) 34\nB. Quotient h/m(87Rb) 34\nC. Other data 35\nVIII. Electrical measurements 35\nA. Types of electrical quantities 36\nB. Electrical data 36\n1. K 2\nJ RK and h: NPL watt balance 37\n2. K 2\nJ RK and h: METAS watt balance 37\n3. Inferred value of KJ 38\nC. Josephson and quantum Hall eﬀect relations 38\nIX. Measurements involving silicon crystals 39\nA. Measurements of d220(X) of natural silicon 39\nB. d220 diﬀerence measurements of natural silicon\ncrystals 40\nC. Gamma-ray determination of the neutron relative\natomic m",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "tween the 31 December 2006 and 31 December 2010 clos-\ning dates of the 2006 and 2010 adjustments; the reader\nshould consult these past reports for detailed discussions\nof the older data. These past reports should also be\nconsulted for discussions of motivation, philosophy, the\ntreatment of numerical calculations and uncertainties,\netc. A rather complete list of acronyms and symbols\nmay be found in the nomenclature section near the end\nof the paper.\nTo further achieve a reduction in the length of this\nreport compared to the lengths of its three most recent\npredecessors, it has been decided to o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "amount 9.2 × 10−8 while the 2010 value of NA is smaller\nthan the 2006 value by the fractional amount 8.3 × 10−8.\nA number of other constants depend on h, for example,\nthe ﬁrst radiation constantc1, and consequently the 2010\nrecommended values of these constants reﬂect the change\nin h.\n3. Molar gas constant R\nFour consistent new values of the molar gas constant\ntogether with the two previous consistent values, with\nwhich the new values also agree, have led to a new 2010\nrecommended value ofR with an uncertainty of 9.1×10−7\ncompared to 1 .7 × 10−6 for the 2006 value. The 2010\nvalue is smaller th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "according to mu = m(12C)/12, Ar(12C) = 12 exactly,\nas shown in the table. Since the number of speciﬁed\nentities in one mole is equal to the numerical value of\nthe Avogadro constant NA ≈ 6.022 × 1023/mol, it fol-\nlows that the molar mass of an entity X,M(X), is given\nby M(X) = NAm(X) = Ar(X)Mu and Mu = NAmu.\nThe (uniﬁed) atomic mass unit u (also called the dalton,\nDa), is deﬁned as 1 u = mu ≈ 1.66 × 10−27 kg. The\nlast two entries in Table I, KJ−90 and RK−90, are the\nconventional values of the Josephson and von Klitzing\nconstants introduced on 1 January 1990 by the Interna-\ntional Committee for",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "TABLE I Some exact quantities relevant to the 2010 adjustmen t.\nQuantity Symbol Value\nspeed of light in vacuum c, c0 299 792 458 m s−1\nmagnetic constant µ0 4π × 10−7 N A −2 = 12.566 370 614... × 10−7 N A −2\nelectric constant ǫ0 (µ0c2)−1 = 8.854 187 817... × 10−12 F m−1\nmolar mass of 12C M(12C) 12 × 10−3 kg mol−1\nmolar mass constant Mu 10−3 kg mol −1\nrelative atomic mass of 12C Ar(12C) 12\nconventional value of Josephson constant KJ−90 483 597.9 GHz V −1\nconventional value of von Klitzing constant RK−90 25 812.807 Ω\nTABLE II Values of the relative atomic masses of the neutron\nand various atoms a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "C. Relative atomic masses of the proton, triton, and helion\nThe focus of this section is the cyclotron frequency ra-\ntio measurements of the SMILETRAP group that lead\nto values of Ar(p), Ar(t), and Ar(h), where the triton t\nand helion h are the nuclei of 3H and 3He. As noted in\nSec. III.A above, the reported values of Nagyet al. (2006)\nfor Ar(3H) and Ar(3He) were used as input data in the\n2006 adjustment but are not used in this adjustment.\nInstead, the actual cyclotron frequency ratio results un-\nderlying those values are used as input data. This more\nfundamental way of handling the SMILETRAP",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "and\nfc(3He+)\nfc(H+∗\n2 ) = 2Ar(p) +Ar(e) −EB(H+∗\n2 )/muc2\nAr(h) +Ar(e) −EI(3He+)/muc2 , (17)\nwhere\nAr(3He+) =Ar(h) +Ar(e) −EI(3He+)/muc2 (18)\nand\nEI(3He+) = 51.4153 eV = 58.4173 × 10−9muc2 (19)\nis the ionization energy of the 3He+ ion, based on Table\nIV of CODATA-02.\nThe energyEav and the three frequency ratios given in\nEqs. (2), (14), and (15) are items B3 toB6 in Table XX.\nD. Cyclotron resonance measurement of the electron\nrelative atomic mass\nAs in the 2002 and 2006 CODATA adjustments, we\ntake as an input datum the Penning-trap result for the\nelectron relative atomic mass Ar(e) obtained by t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "for hydrogen or by (Pachucki and Karshenboim, 1995)\nEM(D) = Mc 2 + [f(n,j ) − 1]mrc2 − [f(n,j ) − 1]2m2\nrc2\n2M\n+ 1\nκ(2ℓ + 1)\n(Zα)4m3\nrc2\n2n3m2\nN\n+ · · · (27)\nfor deuterium. In Eqs. (26) and (27) ℓ is the non-\nrelativistic orbital angular momentum quantum num-\nber, κ = (−1)j−ℓ+1/2(j + 1\n2) is the angular-momentum-\nparity quantum number, M = me + mN, and mr =\nmemN/(me +mN) is the reduced mass.\nEquations (26) and (27) diﬀer in that the Darwin-\nFoldy term proportional to δℓ0 is absent in Eq. (27), be-\ncause it does not occur for a spin-one nucleus such as\nthe deuteron (Pachucki and Karshenboim, 19",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "TABLE V Relevant values of the Bethe logarithms lnk0(n, l).\nn S P D\n1 2 .984 128 556\n2 2 .811 769 893 −0.030 016 709\n3 2 .767 663 612\n4 2 .749 811 840 −0.041 954 895 −0.006 740 939\n6 2 .735 664 207 −0.008 147 204\n8 2 .730 267 261 −0.008 785 043\n12 −0.009 342 954\nFrom Erickson and Yennie (1965) and earlier papers cited\ntherein,\nA41 = 4\n3δℓ0,\nA40 = − 4\n3 lnk0(n,ℓ ) + 10\n9 δℓ0 − 1\n2κ(2ℓ + 1)(1 −δℓ0),\nA50 =\n( 139\n32 − 2 ln 2\n)\nπδℓ0, (38)\nA62 = −δℓ0,\nA61 =\n[\n4\n(\n1 + 1\n2 + · · · + 1\nn\n)\n+ 28\n3 ln 2 − 4 lnn\n− 601\n180 − 77\n45n2\n]\nδℓ0 +\n(\n1 − 1\nn2\n)( 2\n15 + 1\n3δj 1\n2\n)\nδℓ1,\n+\n[\n96n2 − 32ℓ(ℓ + 1)\n]\n(1 −",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "TABLE VI Values of the function GSE(α).\nn S1/2 P1/2 P3/2 D3/2 D5/2\n1 −30.290 240(20)\n2 −31.185 150(90) −0.973 50(20) −0.486 50(20)\n3 −31.047 70(90)\n4 −30.9120(40) −1.1640(20) −0.6090(20) 0 .031 63(22)\n6 −30.711(47) 0 .034 17(26)\n8 −30.606(47) 0 .007 940(90) 0 .034 84(22)\n12 0 .009 130(90) 0 .035 12(22)\nTABLE VII Data from Jentschura et al. (2005b) and the deduced values of GSE(α) for n = 12.\nA60 GSE(α) GSE(α) − A60\nn D3/2 D5/2 D3/2 D5/2 D3/2 D5/2\n3 0 .005 551 575(1) 0 .027 609 989(1) 0 .005 73(15) 0 .027 79(18) 0 .000 18(15) 0 .000 18(18)\n4 0 .005 585 985(1) 0 .031 411 862(1) 0 .005 80(9) 0 .0",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "TABLE VIII Values of the function G(1)\nVP(α). (The minus signs on the zeros in the last two columns indica te that the values\nare nonzero negative numbers smaller than the digits shown. )\nn S1/2 P1/2 P3/2 D3/2 D5/2\n1 −0.618 724\n2 −0.808 872 −0.064 006 −0.014 132\n3 −0.814 530\n4 −0.806 579 −0.080 007 −0.017 666 −0.000 000\n6 −0.791 450 −0.000 000\n8 −0.781 197 −0.000 000 −0.000 000\n12 −0.000 000 −0.000 000\nFor P states (Jentschura, 2003; Jentschura et al. , 2005a)\nB61(nP1/2) = 4\n3N(nP) +n2 − 1\nn2\n(166\n405 − 8\n27 ln 2\n)\n, (60)\nB61(nP3/2) = 4\n3N(nP) +n2 − 1\nn2\n( 31\n405 − 8\n27 ln 2\n)\n, (61)\nand B61 =",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "TABLE IX Values of B61 used in the 2010 adjustment.\nn B 61(nS1/2) B61(nP1/2) B61(nP3/2) B61(nD3/2) B61(nD5/2)\n1 48 .958 590 24(1)\n2 41 .062 164 31(1) 0 .004 400 847(1) 0 .004 400 847(1)\n3 38 .904 222(1)\n4 37 .909 514(1) −0.000 525 776(1) −0.000 525 776(1) 0 .0(0)\n6 36 .963 391(1) 0 .0(0)\n8 36 .504 940(1) 0 .0(0) 0 .0(0)\n12 0 .0(0) 0 .0(0)\nTABLE X Values of B60, B60, or ∆ B71 used in the 2010 adjustment\nn B 60(nS1/2) B60(nP1/2) B60(nP3/2) B60(nD3/2) B60(nD5/2) ∆ B71(nS1/2)\n1 −81.3(0.3)(19.7)\n2 −66.2(0.3)(19.7) −1.6(3) −1.7(3) 16(8)\n3 −63.0(0.6)(19.7) 22(11)\n4 −61.3(0.8)(19.7) −2.1(3) −2.2(3) −0",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "ditional term, which is listed in Table X, along with the\nestimated uncertainty un(B71) =B71/2.\ng. Three-photon corrections The three-photon contribu-\ntion in powers of Zα is\nE(6) =\n(α\nπ\n)3 (Zα)4\nn3 mec2 [C40 +C50(Zα) + · · ·] .\n(70)\nThe leading term C40 is (Baikov and Broadhurst, 1995;\nEides and Grotch, 1995a; Laporta and Remiddi, 1996;\nMelnikov and van Ritbergen, 2000)\nC40 =\n[\n− 568 a4\n9 + 85ζ(5)\n24\n−121 π2ζ(3)\n72 − 84 071ζ(3)\n2304 − 71 ln4 2\n27\n−239 π2 ln2 2\n135 + 4787 π2 ln 2\n108 + 1591 π4\n3240\n−252 251π2\n9720 + 679 441\n93 312\n]\nδℓ0\n+\n[\n− 100 a4\n3 + 215ζ(5)\n24\n−83 π2ζ(3)\n72 − 139ζ(3)\n18 −",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 15",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/page-015.md",
+      "narrative": null,
+      "content": "2004). Yerokhin (2011) calculated the ﬁnite nuclear size\ncorrections to the self energy and vacuum polarization\nnonperturbatively in Zα and has extrapolated the val-\nues for the 1S state to Z = 1. The results are con-\nsistent with the higher-order analytic results. Pachucki\nin a private communication quoted by Yerokhin (2011)\nnotes that the coeﬃcients of the leading log terms are\nthe same for the nuclear size correction to the self energy\nas they are for the self-energy correction to the hyper-\nﬁne splitting. The latter terms have been calculated by\nJentschura and Yerokhin (2010). However, the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 16",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/page-016.md",
+      "narrative": null,
+      "content": "which are consistent with the relevant experimental re-\nsults given in Table XVIII. There is more than a factor of\ntwo reduction in uncertainty in the ﬁrst two frequencies\ncompared to the corresponding 2006 theoretical values.\nWe obtain a value for the ﬁne-structure constant α\nfrom the data on the hydrogen and deuterium transi-\ntions. This is done by running a variation of the 2010\nleast-squares adjustment that includes all the transition\nfrequency data in Table XVIII and the 2010 adjusted\nvalues of Ar(e), Ar(p), and Ar(d). This yields\nα−1 = 137 .036 003(41) [3 .0 × 10−7] , (88)\nwhich is in ex",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 17",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/page-017.md",
+      "narrative": null,
+      "content": "frequency in hydrogen using Doppler-free two-photon\nspectroscopy with a relative uncertainty of 4 .4 × 10−12\n(Arnoult et al. , 2010), the second smallest uncertainty\nfor a hydrogen or deuterium optical transition frequency\never obtained. The transition occurs at a wavelength\nof 205 nm, and light at this wavelength was obtained\nby twice doubling the frequency of light emitted by a\ntitanium-sapphire laser of wavelength 820 nm whose fre-\nquency was measured using an optical frequency comb.\nA signiﬁcant problem in the experiment was the\nsecond-order Doppler eﬀect due to the velocity v of the\n1S at",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 18",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/page-018.md",
+      "narrative": null,
+      "content": "TABLE XI Summary of measured transition frequencies ν considered in the present work for the determination of the Rydberg\nconstant R∞ (H is hydrogen and D is deuterium).\nAuthors Laboratory 1 Frequency interval(s) Reported value Rel. stand.\nν/kHz uncert. ur\n(Fischer et al. , 2004) MPQ νH(1S1/2 − 2S1/2) 2 466 061 413 187 .080(34) 1 .4 × 10−14\n(Weitz et al. , 1995) MPQ νH(2S1/2 − 4S1/2) − 1\n4 νH(1S1/2 − 2S1/2) 4 797 338(10) 2 .1 × 10−6\nνH(2S1/2 − 4D5/2) − 1\n4 νH(1S1/2 − 2S1/2) 6 490 144(24) 3 .7 × 10−6\nνD(2S1/2 − 4S1/2) − 1\n4 νD(1S1/2 − 2S1/2) 4 801 693(20) 4 .2 × 10−6\nνD(2S1/2 − 4D5/2) − 1\n4 νD(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 19",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/page-019.md",
+      "narrative": null,
+      "content": "B. Antiprotonic helium transition frequencies and Ar(e)\nConsisting of a 4He or a 3He nucleus, an antiproton,\nand an electron, the antiprotonic helium atom is a three-\nbody system denoted by ¯ pHe+. Because it is assumed\nthat CPT is a valid symmetry, determination of the\nantiproton-electron mass ratio from antiprotonic helium\nexperiments can be interpreted as determination of the\nproton-electron mass ratio. Further, because the rela-\ntive atomic mass of the proton Ar(p) is known with a\nsigniﬁcantly smaller relative uncertainty from other data\nthan is Ar(e), a value of the antiproton-electron ma",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 20",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/page-020.md",
+      "narrative": null,
+      "content": "adjustment provide values of Ar(p) and Ar(N) with sig-\nniﬁcantly smaller relative uncertainties than the uncer-\ntainty of Ar(e).\nThe uncertainties of the calculated transition frequen-\ncies are taken into account by including an additive\nconstant δ¯ pHe(n,l : n′,l ′) in the observational equation\nfor each measured frequency; see Table XXXIV and\nC13 −C24 in Table XXXV, Sec. XIII. The additive con-\nstants are adjusted constants and their assigned values\nare zero with the uncertainties of the theoretical values.\nThey are data itemsC1 toC15 in Table XXII. Moreover,\nthe input data for the additive",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 21",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/page-021.md",
+      "narrative": null,
+      "content": "TABLE XII Summary of data related to the determination of Ar(e) from measurements of antiprotonic helium. The uncertain-\nties of the 15 calculated values are the root-sum-square (rss) of the following 15 pairs of uncertainty components in MHz, where\nthe ﬁrst component reﬂects the possible size of uncalculate d terms of order R∞α5 ln α and higher, and the second component\nreﬂects the uncertainty of the numerical calculations: (0. 8, 0.2); (1.0, 0.3); (1.1, 0.3); (1.1, 0.3); (1.1, 0.4); (1.0 , 0.8); (1.8, 0.4);\n(1.6, 0.3); (2.1, 0.3); (0.9, 0.1); (1.1, 0.2); (1.1, 0.4); ( 1.1, 0.3); (1.8, 0.3);",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 22",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "../sections/page-022.md",
+      "narrative": null,
+      "content": "Shiner (2010) for ν02, there is the measurement of ν12\nby Borbely et al. (2009), all three frequencies by Zelevin-\nsky et al. (2005), ν01 by Giusfredi et al. (2005), ν01 by\nGeorge et al. (2001), ν12 by Castillega et al. (2000), and\nν02 by Shiner and Dixson (1995). Graphical comparisons\nof these data among themselves and with theory may be\nfound in the paper by Smiciklas and Shiner (2010).\nIn summary, no 4He ﬁne-structure datum is included in\nthe 2010 adjustment, because the resulting value ofα has\ntoo large an uncertainty compared to the uncertainties of\nthe values from ae and h/m(87Rb).\nV. MA",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 23",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/page-023.md",
+      "narrative": null,
+      "content": "workers to ensure that the result in Eq. (111) is reliable,\nthe Task Group adopts both its value and quoted uncer-\ntainty for use in the 2010 adjustment.\nIndependent work is in progress on analytic calcula-\ntions of eighth-order integrals. See, for example, La-\nporta (2001, 2008); Laporta et al. (2004); Mastrolia and\nRemiddi (2001). Work is also in progress on numeri-\ncal calculations of the 12 672 Feynman diagrams for the\ntenth-order coeﬃcient. See Aoyama et al. (2011) and\nreferences cited therein.\nThe evaluation of the contribution to the uncertainty\nofae(th) from the fact that A(10)\n1 is un",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 24",
+      "pageStart": 24,
+      "pageEnd": 24,
+      "target": "../sections/page-024.md",
+      "narrative": null,
+      "content": "2. Measurements of ae\na. University of Washington. The classic series of mea-\nsurements of the electron and positron anomalies carried\nout at the University of Washington by Van Dyck et al.\n(1987) yield the value\nae = 1.159 652 1883(42)× 10−3 [3.7 × 10−9] , (124)\nas discussed in CODATA-98. This result, which assumes\nthatCPT invariance holds for the electron-positron sys-\ntem, is data item B13.1 in Table XX.\nb. Harvard University. In both the University of Wash-\nington and Harvard University, Cambridge MA, USA\nexperiments, the electron magnetic moment anomaly is\nessentially determined from the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 25",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/page-025.md",
+      "narrative": null,
+      "content": "dependent terms are\nA(4)\n2 (mμ/me) = 1 .094 258 3118(81)\n→ 506 386.4620(38) × 10−8aμ, (128)\nA(4)\n2 (mμ/mτ) = 0 .000 078 079(14)\n→ 36.1325(65) × 10−8aμ, (129)\nA(6)\n2 (mμ/me) = 22 .868 380 04(19)\n→ 24 581.766 56(20)× 10−8aμ,(130)\nA(6)\n2 (mμ/mτ) = 0 .000 360 63(11)\n→ 0.387 65(12) × 10−8aμ, (131)\nA(8)\n2 (mμ/me) = 132 .6823(72)\n→ 331.288(18) × 10−8aμ, (132)\nA(10)\n2 (mμ/me) = 663(20)\n→ 3.85(12) × 10−8aμ, (133)\nA(6)\n3 (mμ/me,m μ/mτ) = 0 .000 527 762(94)\n→ 0.567 30(10) × 10−8aμ , (134)\nA(8)\n3 (mμ/me,m μ/mτ) = 0 .037 594(83)\n→ 0.093 87(21) × 10−8aμ. (135)\nThe QED contribution to the theory ofaμ, where",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 26",
+      "pageStart": 26,
+      "pageEnd": 26,
+      "target": "../sections/page-026.md",
+      "narrative": null,
+      "content": "measurement of the anomaly diﬀerence frequency fa =\nfs −fc, where fs = |gμ|(e¯h/2mμ)B/h is the muon spin-\nﬂip (or precession) frequency in the applied magnetic ﬂux\ndensityB andfc =eB/2πmμ is the corresponding muon\ncyclotron frequency. However, in contrast to the case of\nthe electron where both fa and fc are measured directly\nand the electron anomaly is calculated from ae =fa/fc,\nfor the muon B is eliminated by determining its value\nfrom proton nuclear magnetic resonance (NMR) mea-\nsurements. This means that the muon anomaly is cal-\nculated from\naμ(exp) = R\n|µμ/µp| −R, (141)\nwhere R = fa/f p an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 27",
+      "pageStart": 27,
+      "pageEnd": 27,
+      "target": "../sections/page-027.md",
+      "narrative": null,
+      "content": "TABLE XIII Theoretical contributions and total for the g-\nfactor of the electron in hydrogenic carbon 12 based on the\n2010 recommended values of the constants.\nContribution Value Source\nDirac gD −1.998 721 354 390 9(8) Eq. (150)\n∆g(2)\nSE −0.002 323 672 436(4) Eq. (158)\n∆g(2)\nVP 0.000 000 008 512(1) Eq. (161)\n∆g(4) 0.000 003 545 677(25) Eq. (165)\n∆g(6) −0.000 000 029 618 Eq. (167)\n∆g(8) 0.000 000 000 111 Eq. (168)\n∆g(10) 0.000 000 000 000(1) Eq. (169)\n∆grec −0.000 000 087 629 Eqs. (170)-(172)\n∆gns −0.000 000 000 408(1) Eq. (174)\nge−(12C5+) −2.001 041 590 181(26) Eq. (175)\nTABLE XIV Theoretical",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 28",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "../sections/page-028.md",
+      "narrative": null,
+      "content": "cients are given by the sum of Eqs. (159) and (160):\nC(2)\ne,VP(6α) = C(2)\ne,VPwf(6α) +C(2)\ne,VPp(6α)\n= −0.000 001 832 26(12),\nC(2)\ne,VP(8α) = C(2)\ne,VPwf(8α) +C(2)\ne,VPp(8α)\n= −0.000 005 678 30(50). (161)\nThe total one-photon coeﬃcient is the sum of\nEqs. (158) and (161):\nC(2)\ne (6α) = C(2)\ne,SE(6α) +C(2)\ne,VP(6α)\n= 0 .500 181 774 39(81),\nC(2)\ne (8α) = C(2)\ne,SE(8α) +C(2)\ne,VP(8α)\n= 0 .500 343 6104(14), (162)\nand the total one-photon contribution is\n∆g(2) = −2C(2)\ne (Zα)\n(α\nπ\n)\n= −0.002 323 663 924(4) for Z = 6\n= −0.002 324 415 756(7) for Z = 8 .\n(163)\nSeparate one-photon self energy and vacuum",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 29",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../sections/page-029.md",
+      "narrative": null,
+      "content": "There is a small correction to the bound-state g-factor\ndue to the ﬁnite size of the nucleus, of order (Karshen-\nboim, 2000)\n∆gns = −8\n3(Zα)4\n(RN\nλC\n)2\n+ · · ·, (173)\nwhere RN is the bound-state nuclear rms charge radius\nand λC is the Compton wavelength of the electron di-\nvided by 2 π. This term is calculated by scaling the re-\nsults of Glazov and Shabaev (2002) with the squares of\nupdated values for the nuclear radii RN = 2.4703(22)\nfm and RN = 2.7013(55) from the compilation of An-\ngeli (2004) for 12C and 16O, respectively. This yields the\ncorrection\n∆gns = −0.000 000 000 408(1) for 12C,\n∆g",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 30",
+      "pageStart": 30,
+      "pageEnd": 30,
+      "target": "../sections/page-030.md",
+      "narrative": null,
+      "content": "which are the basis for the observational equations for\nthe oxygen frequency ratio andAr(16O), respectively; see\nB18 and B8 in Table XXXIII.\nEvaluation of Eq. (184) using the result for the car-\nbon frequency ratio in Eq. (182), the theoretical result\nfor ge−(12C5+) in Table XIII, and the relevant binding\nenergies in Table IV of CODATA-02, yields\nAr(e) = 0.000 548 579 909 32(29) [5.2 × 10−10]. (187)\nA similar calculation for oxygen using the value of\nAr(16O) in Table III yields\nAr(e) = 0.000 548 579 909 57(42) [7.6 × 10−10]. (188)\nThese values of Ar(e) are consistent with each other.\nFinally,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 31",
+      "pageStart": 31,
+      "pageEnd": 31,
+      "target": "../sections/page-031.md",
+      "narrative": null,
+      "content": "TABLE XV Theoretical values for various bound-particle to\nfree-particle g-factor ratios relevant to the 2010 adjustment\nbased on the 2010 recommended values of the constants.\nRatio Value\nge−(H)/ge− 1 − 17.7054 × 10−6\ngp(H)/gp 1 − 17.7354 × 10−6\nge−(D)/ge− 1 − 17.7126 × 10−6\ngd(D)/gd 1 − 17.7461 × 10−6\nge−(Mu)/ge− 1 − 17.5926 × 10−6\ngμ+(Mu)/gμ+ 1 − 17.6254 × 10−6\nwhere the deuteron magnetic moment anomaly ad is de-\nﬁned by\nad = µd\n(e¯h/md) − 1 ≈ −0.143. (198)\nIn the case of muonium Mu, some additional higher-\norder terms are included. For the electron in muonium,\nwe have\nge−(Mu)\nge−\n= 1 − 1\n3(Z",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 32",
+      "pageStart": 32,
+      "pageEnd": 32,
+      "target": "../sections/page-032.md",
+      "narrative": null,
+      "content": "is in the 1S state of hydrogen. The results of Petley and\nDonaldson (1984) are used to correct the measured value\nof the ratio based on a spherical H 2O NMR sample at\n34.7 ◦C to the reference temperature 25 ◦C.\nItemB26 with identiﬁcation NPL-93 is the ratioµ ′\nh/µ ′\np\ndetermined at the National Physical Laboratory (NPL),\nTeddington, UK, by Flowers et al. (1993). And B27, la-\nbeled ILL-79, is the neutron to shielded proton magnetic-\nmoment ratioµn/µ ′\np determined at the Institut Max von\nLaue-Paul Langevin (ILL) in Grenoble, France (Greene\net al. , 1979, 1977).\nB. Muonium transition frequencies",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 33",
+      "pageStart": 33,
+      "pageEnd": 33,
+      "target": "../sections/page-033.md",
+      "narrative": null,
+      "content": "The recoil contribution is\n∆νrec = ∆νF\nme\nmμ\n(\n− 3\n1 −\n(\nme/mμ\n)2 ln\n(mμ\nme\n)Zα\nπ\n+ 1\n(\n1 +me/mμ\n)2\n{\nln (Zα)−2 − 8 ln 2 +65\n18\n+\n[ 9\n2π2 ln2\n(mμ\nme\n)\n+\n( 27\n2π2 − 1\n)\nln\n(mμ\nme\n)\n+ 93\n4π2 + 33ζ(3)\nπ2 − 13\n12 − 12 ln 2\n]me\nmμ\n}\n(Zα)2\n+\n{\n− 3\n2 ln\n(mμ\nme\n)\nln(Zα)−2 − 1\n6 ln2 (Zα)−2\n+\n(101\n18 − 10 ln 2\n)\nln(Zα)−2\n+40(10)\n}(Zα)3\nπ\n)\n+ · · ·,\n(213)\nas discussed in CODATA-02\nThe radiative-recoil contribution is\n∆νr-r = ∆ νF\n(α\nπ\n)2 me\nmμ\n{[\n− 2 ln2\n(mμ\nme\n)\n+ 13\n12 ln\n(mμ\nme\n)\n+ 21\n2 ζ(3) + π2\n6 + 35\n9\n]\n+\n[ 4\n3 ln2α−2\n+\n(16\n3 ln 2 − 341\n180\n)\nlnα−2 − 40(10)\n]\nπα\n+\n[\n− 4\n3 ln3\n(mμ\nme\n)\n+ 4\n3 ln2\n(m",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 34",
+      "pageStart": 34,
+      "pageEnd": 34,
+      "target": "../sections/page-034.md",
+      "narrative": null,
+      "content": "ν(fp) = 668 223 166(57) Hz [8 .6 × 10−8], (225)\nr[∆νMu,ν (fp)] = 0.195, (226)\nwhere fp is 72.320 000 MHz, corresponding to the ﬂux\ndensity of approximately 1.7 T used in the experiment,\nandr[∆νMu,ν (fp)] is the correlation coeﬃcient of ∆νMu\nand ν(fp). The data in Eqs. (221), (222), (224), and\n(225) are data items B29.1, B30, B29.2, and B31, re-\nspectively, in Table XX.\nThe expression for the magnetic moment ratio is\nµμ+\nµp\n= ∆ν2\nMu −ν2(fp) + 2sefpν(fp)\n4sef 2p − 2fpν(fp)\n(gμ+(Mu)\ngμ+\n)−1\n,\n(227)\nwhere ∆νMu and ν(fp) are the sum and diﬀerence of\ntwo measured transition frequencies,fp is the fre",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 35",
+      "pageStart": 35,
+      "pageEnd": 35,
+      "target": "../sections/page-035.md",
+      "narrative": null,
+      "content": "(2006) and discussed in CODATA-06, h/m(87Rb) was\ndetermined by measuring the rubidium recoil velocity\nvr = ¯hk/m(87Rb) when a rubidium atom absorbs or\nemits a photon of wave vector k = 2π/λ, where λ is the\nwavelength of the photon and ν = c/λ is its frequency.\nThe measurements were based on Bloch oscillations in a\nmoving standing wave.\nA value of h/m(87Rb) with a relative uncertainty of\n9.2 × 10−9 and in agreement with the earlier result,\nobtained from a new LKB experiment using combined\nBloch oscillations and atom interferometry, was subse-\nquently reported by Cadoret et al. (2008). In this a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 36",
+      "pageStart": 36,
+      "pageEnd": 36,
+      "target": "../sections/page-036.md",
+      "narrative": null,
+      "content": "A. Types of electrical quantities\nIf microwave radiation of frequency f is applied to\na Josephson eﬀect device, quantized voltages UJ(n) =\nnf/K J are induced across the device, where n, an inte-\nger, is the step number of the voltage and KJ = 2e/h is\nthe Josephson constant. Similarly, the quantized Hall\nresistance of the ith resistance plateau of a quantum\nHall eﬀect device carrying a current and in a magnetic\nﬁeld, i an integer, is given by RH(i) = RK/i, where\nRK =h/e2 =µ0c/2α is the von Klitzing constant. Thus,\nmeasurement of KJ in its SI unit Hz/V determines the\nquotient 2e/h, and since in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 37",
+      "pageStart": 37,
+      "pageEnd": 37,
+      "target": "../sections/page-037.md",
+      "narrative": null,
+      "content": "NIST-80, is the silver dissolution coulometer result for\nF90 from NIST (Bower and Davis, 1980).\nThe correlation coeﬃcients of these data, as appropri-\nate, are given in Table XXI, Sec. XIII; the observational\nequations for the seven diﬀerent types of electrical data\nof which the 18 input data are particular examples are\ngiven in Table XXXIII in the same section and are B32-\nB38. Recalling that the relative standard uncertainties\nof R∞, α, µe−/µ′\np, µ′\nh/µ′\np, and Ar(e) are signiﬁcantly\nsmaller that those of the electrical input data, inspec-\ntion of these equations shows that measured values o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 38",
+      "pageStart": 38,
+      "pageEnd": 38,
+      "target": "../sections/page-038.md",
+      "narrative": null,
+      "content": "than a decade of improvements and investigations of pos-\nsible systematic errors have been published and presented\nat conferences (Beer et al., 2003, 2001, 1999). A detailed\npreprint giving the ﬁnal result of this eﬀort,which is be-\ning continued with a new apparatus, was provided to the\nTask Group by A. Eichenberger of METAS prior to the\n31 December 2010 closing date of the 2010 adjustment,\nand was subsequently published by Eichenberger et al.\n(2011). The METAS value for h and the corresponding\nvalue for K 2\nJRK, identiﬁed as METAS-11, input datum\nB37.5, are\nh = 6.626 0691(20) × 10−34 J s [2",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 39",
+      "pageStart": 39,
+      "pageEnd": 39,
+      "target": "../sections/page-039.md",
+      "narrative": null,
+      "content": "The second is the agreement found between the value\nof RK in a normal GaAs/AlGaAs heterostructure quan-\ntum Hall eﬀect device and a graphene (two dimensional\ngraphite) device to within the 8.6 parts in 10 11 uncer-\ntainty of the experiment (Janssen et al., 2011). This is an\nextremely important result in support of the universality\nof the above relation, because of the signiﬁcant diﬀer-\nence in the charge carriers in graphene and the usual two\ndimensional semiconductor systems; see Goerbig (2011);\nKramer et al. (2010); Peres (2010).\nThe third is the theoretical paper by Penin (2009).\nThis autho",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 40",
+      "pageStart": 40,
+      "pageEnd": 40,
+      "target": "../sections/page-040.md",
+      "narrative": null,
+      "content": "which is data item B41.2, labeled INRIM-09.\nThe XROI used to obtain these three results is a new\ndesign with many special features. The most signiﬁ-\ncant advance over previous designs is the capability to\ndisplace the analyzer by up to 5 cm. In the new ap-\nparatus, laser interferometers and capacitive transduc-\ners sense crystal displacement, parasitic rotations, and\ntransverse motions, and feedback loops provide position-\ning with picometer resolution, alignment with nanometer\nresolution, and movement of the analyzer with nanome-\nter straightness. A number of fractional corrections for\ndiﬀere",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 41",
+      "pageStart": 41,
+      "pageEnd": 41,
+      "target": "../sections/page-041.md",
+      "narrative": null,
+      "content": "The data relevant to these units are (see CODATA-98)\nλ(CuKα1)\nd220(W4.2a) = 0.802 327 11(24) [3 .0 × 10−7], (257)\nλ(WKα1)\nd220(N) = 0.108 852 175(98) [9 .0 × 10−7], (258)\nλ(MoKα1)\nd220(N) = 0.369 406 04(19) [5 .3 × 10−7], (259)\nλ(CuKα1)\nd220(N) = 0.802 328 04(77) [9 .6 × 10−7], (260)\nwhere d220(W4.2a) and d220(N) denote the {220} lattice\nspacings, at the standard reference conditions p = 0 and\nt90 = 22.5 ◦C, of particular silicon crystals used in the\nmeasurements. The result in Eq. (257) is from a collab-\noration between researchers from Friedrich-Schiller Uni-\nversity (FSUJ), Jena, Germany an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 42",
+      "pageStart": 42,
+      "pageEnd": 42,
+      "target": "../sections/page-042.md",
+      "narrative": null,
+      "content": "and Nicolaus (2011), the 14 technical papers in the is-\nsue, and the references cited therein. The ﬁrst paper, by\nAndreas et al. (2011a), provides an extensive overview of\nthe entire project. The value of the Avogadro constant\nobtained from this unique international collaborative ef-\nfort, identiﬁed as IAC-11, input datum B54, is (Andreas\net al. , 2011a)\nNA = 6.022 140 82(18)× 1023 mol−1 [3.0 × 10−8].(267)\nNote that this result diﬀers slightly from the somewhat\nearlier result reported by Andreas et al. (2011b) but is\nthe preferred value (Bettin, 2011).\nThe basic equation for the XRCD determina",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 43",
+      "pageStart": 43,
+      "pageEnd": 43,
+      "target": "../sections/page-043.md",
+      "narrative": null,
+      "content": "resonator in order to calculatec2\na(T,p ) from the measured\nacoustic frequencies and the corresponding acoustic res-\nonator eigenvalues known from theory. The cavities are\nformed by carefully joining hemispherical cavities.\nIn practice, the determination of R by AGT with a\nrelative standard uncertainty of order one part in 10 6\nis complex; the application of numerous corrections is\nrequired as well as the investigation of many possible\nsources of error. For a review of the advances made in\nAGT in the past 20 years, see Moldover (2009).\n1. NPL 1979 and NIST 1988 values of R\nBoth the NPL and NIS",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 44",
+      "pageStart": 44,
+      "pageEnd": 44,
+      "target": "../sections/page-044.md",
+      "narrative": null,
+      "content": "tic resonances. The volume of the quasisphere was deter-\nmined from measurements of EM resonances and checked\nwith CMM dimensional measurements of the quasihemi-\nspheres before assembly (de Podesta et al. , 2010). Two\nseries of measurements were carried out, each lasting sev-\neral days: one with the quasisphere rigidly attached to a\nﬁxed stainless steel post and one with it freely suspended\nby three wires attached to its equator. Pressures ranged\nfrom 50 kPa to 650 kPa and were measured with com-\nmercial pressure meters. The isotopic composition of the\nargon and its impurity content were again",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 45",
+      "pageStart": 45,
+      "pageEnd": 45,
+      "target": "../sections/page-045.md",
+      "narrative": null,
+      "content": "the index of refraction of the gas, µr =µ/µ0 is the rela-\ntive magnetic permeability of the gas, µ is its magnetic\npermeability, andµ0 is the exactly known magnetic con-\nstant. Because 4He is slightly diamagnetic, the quantity\nactually determined is (Aǫ +Aµ)/R, whereAµ = 4πχ0/3\nand χ0 is the diamagnetic susceptibility of a 4He atom.\nThe latter quantity is known from theory and the the-\noretical value of Aµ was used to obtain Aǫ/R from the\ndetermined quantity.\nSchmidt et al. (2007) obtained n(T,p ) by measuring\nthe microwave resonant frequencies from 2.7 GHz to\n7.6 GHz of a quasispherical coppe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 46",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../sections/page-046.md",
+      "narrative": null,
+      "content": "tions k = R/NA and NAh = cAr(e)Muα2/2R∞, can be\nexpressed in terms of the molar gas constant and other\nadjusted constants as\nσ = 32π5h\n15c6\n( R∞R\nAr(e)Muα2\n)4\n. (275)\nSince no competitive directly measured value of σ is\navailable for the 2010 adjustment, the 2010 recommended\nvalue is obtained from this equation.\nXI. NEWTONIAN CONSTANT OF GRAVITATION G\nTable XVII summarizes the 11 values of the Newtonian\nconstant of gravitation G of interest in the 2010 adjust-\nment. Because they are independent of the other data\nrelevant to the current adjustment, and because there is\nno known quantitative the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 47",
+      "pageStart": 47,
+      "pageEnd": 47,
+      "target": "../sections/page-047.md",
+      "narrative": null,
+      "content": "TABLE XVI Summary of thermal physical measurements relevan t to the 2010 adjustment (see text for details). AGT:\nacoustic gas thermometry; RIGT: refractive index gas therm ometry; JNT: Johnson noise thermometry; cylindrical, sphe rical,\nquasispherical: shape of resonator used; JE and QHE: Joseph son eﬀect voltage and quantum Hall eﬀect resistance standar ds.\nSource Ident. a Quant. Method Value Rel. stand.\nuncert ur\nColclough et al. (1979) NPL-79 R AGT, cylindrical, argon 8 .314 504(70) J mol−1 K−1 8.4 × 10−6\nMoldover et al. (1988) NIST-88 R AGT, spherical, argon 8 .314 471(15) J mol−1 K−1 1.8",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-048",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 48",
+      "pageStart": 48,
+      "pageEnd": 48,
+      "target": "../sections/page-048.md",
+      "narrative": null,
+      "content": "TABLE XVII Summary of the results of measurements of the Newt onian constant of gravitation relevant to the 2010 adjust-\nment.\nSource Identiﬁcation a Method 10 11 G Rel. stand.\nm3 kg−1 s−2 uncert ur\nLuther and Towler (1982) NIST-82 Fiber torsion balance, 6 .672 48(43) 6 .4 × 10−5\ndynamic mode\nKaragioz and Izmailov (1996) TR&D-96 Fiber torsion balance , 6 .672 9(5) 7 .5 × 10−5\ndynamic mode\nBagley and Luther (1997) LANL-97 Fiber torsion balance, 6 .673 98(70) 1 .0 × 10−4\ndynamic mode\nGundlach and Merkowitz (2000, 2002) UWash-00 Fiber torsion balance, 6 .674 255(92) 1 .4 × 10−5\ndynamic compensati",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-049",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 49",
+      "pageStart": 49,
+      "pageEnd": 49,
+      "target": "../sections/page-049.md",
+      "narrative": null,
+      "content": "tion), the separation between the bobs changed by about\n90 nm. This change was observed as a 125 MHz beat\nfrequency between the laser locked to the pendulum cav-\nity and the laser locked to a reference cavity that was\npart of the supporting bar. The geometry of the exper-\niment reduces the most diﬃcult aspect of determining\nthe gravitational ﬁeld of the source masses to six one\ndimensional measurements: the distance between oppo-\nsite source mass pairs in the inner and outer positions\nand the distances between adjacent source masses in the\ninner position. The most important relative standard u",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-050",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 50",
+      "pageStart": 50,
+      "pageEnd": 50,
+      "target": "../sections/page-050.md",
+      "narrative": null,
+      "content": "TABLE XVIII Summary of principal input data for the determin ation of the 2010 recommended value of the Rydberg constant\nR∞.\nItem Input datum Value Relative standard Identiﬁcation Sec .\nnumber uncertainty 1 ur\nA1 δH(1S1/2) 0 .0(2.5) kHz [7 .5 × 10−13] theory IV.A.1.l\nA2 δH(2S1/2) 0 .00(31) kHz [3 .8 × 10−13] theory IV.A.1.l\nA3 δH(3S1/2) 0 .000(91) kHz [2 .5 × 10−13] theory IV.A.1.l\nA4 δH(4S1/2) 0 .000(39) kHz [1 .9 × 10−13] theory IV.A.1.l\nA5 δH(6S1/2) 0 .000(15) kHz [1 .6 × 10−13] theory IV.A.1.l\nA6 δH(8S1/2) 0 .0000(63) kHz [1 .2 × 10−13] theory IV.A.1.l\nA7 δH(2P1/2) 0 .000(28) kHz [3 .5 × 1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-051",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 51",
+      "pageStart": 51,
+      "pageEnd": 51,
+      "target": "../sections/page-051.md",
+      "narrative": null,
+      "content": "TABLE XIX Correlation coeﬃcients r(xi, xj) ≥ 0.0001 of the input data related to R∞ in Table XVIII. For simplicity, the\ntwo items of data to which a particular correlation coeﬃcien t corresponds are identiﬁed by their item numbers in Table XV III.\nr(A1, A2) = 0 .9905 r(A6, A19) = 0 .7404 r(A28, A29) = 0 .3478 r(A31, A45) = 0 .1136\nr(A1, A3) = 0 .9900 r(A6, A20) = 0 .9851 r(A28, A30) = 0 .4532 r(A32, A35) = 0 .0278\nr(A1, A4) = 0 .9873 r(A7, A8) = 0 .0237 r(A28, A31) = 0 .0899 r(A32, A36) = 0 .0553\nr(A1, A5) = 0 .7640 r(A9, A10) = 0 .0237 r(A28, A32) = 0 .1206 r(A32, A41) = 0 .1512\nr(A1, A6) = 0",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-052",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 52",
+      "pageStart": 52,
+      "pageEnd": 52,
+      "target": "../sections/page-052.md",
+      "narrative": null,
+      "content": "TABLE XX: (Continued). Summary of principal input data for the\ndetermination of the 2006 recommended values of the fundame ntal con-\nstants (R∞ and G excepted).\nItem Input datum Value Relative standard Identiﬁcation Sec . and Eq.\nnumber uncertainty 1 ur\nB10.12 Ar(133Cs) 132 .905 451 932(24) 1 .8 × 10−10 AMDC-03 III.A\nB10.22 Ar(133Cs) 132 .905 451 963(13) 9 .8 × 10−11 FSU-10 III.A\nB11 Ar(e) 0 .000 548 579 9111(12) 2 .1 × 10−9 UWash-95 III.D (20)\nB12 δe 0.00(33) × 10−12 [2.8 × 10−10] theory V.A.1\nB13.12 ae 1.159 652 1883(42)× 10−3 3.7 × 10−9 UWash-87 V.A.2.a (124)\nB13.2 ae 1.159 652 180 73(28)×",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-053",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 53",
+      "pageStart": 53,
+      "pageEnd": 53,
+      "target": "../sections/page-053.md",
+      "narrative": null,
+      "content": "TABLE XX: (Continued). Summary of principal input data for the\ndetermination of the 2006 recommended values of the fundame ntal con-\nstants (R∞ and G excepted).\nItem Input datum Value Relative standard Identiﬁcation Sec . and Eq.\nnumber uncertainty 1 ur\nB45 1 − d220(NR3)/d220(ILL) 33(22) × 10−9 NIST-99 IX.B\nB46 d220(NR3)/d220(W04) − 1 −11(21) × 10−9 NIST-06 IX.B\nB47 d220(NR4)/d220(W04) − 1 25(21) × 10−9 NIST-06 IX.B\nB48 d220(W17)/d220(W04) − 1 11(21) × 10−9 NIST-06 IX.B\nB49 d220(W4.2a)/d220(W04) − 1 −1(21) × 10−9 PTB-98 IX.B\nB50 d220(W17)/d220(W04) − 1 22(22) × 10−9 PTB-98 IX.B\nB51 d220(MO∗4)/",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-054",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 54",
+      "pageStart": 54,
+      "pageEnd": 54,
+      "target": "../sections/page-054.md",
+      "narrative": null,
+      "content": "TABLE XXI Non-negligible correlation coeﬃcients r(xi, xj) of the input data in Table XX. For simplicity, the two items o f\ndata to which a particular correlation coeﬃcient correspon ds are identiﬁed by their item numbers in Table XX.\nr(B1, B2.1) = 0 .073 r(B39, B40) = 0 .023 r(B43, B45) = 0 .516 r(B47, B48) = 0 .509\nr(B2.2, B7) = 0 .127 r(B39, B41.2) = 0 .023 r(B43, B46) = 0 .065 r(B49, B50) = 0 .469\nr(B2.2, B8) = 0 .089 r(B39, B54) = −0.026 r(B43, B47) = 0 .065 r(B49, B51) = 0 .372\nr(B5, B6) = 0 .876 r(B40, B41.2) = 0 .027 r(B43, B48) = −0.367 r(B49, B52) = 0 .502\nr(B7, B8) = 0 .181 r(B40, B5",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-055",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 55",
+      "pageStart": 55,
+      "pageEnd": 55,
+      "target": "../sections/page-055.md",
+      "narrative": null,
+      "content": "TABLE XXII Summary of principal input data for the determina tion of the relative atomic mass of the electron from antipro -\ntonic helium transitions. The numbers in parentheses ( n, l : n′, l′) denote the transition ( n, l) → (n′, l′).\nItem Input Datum Value Relative standard Identiﬁcation Sec .\nnumber uncertainty 1 ur\nC1 δ¯ p4He+(32, 31 : 31, 30) 0 .00(82) MHz [7 .3 × 10−10] JINR-06 IV.B.1\nC2 δ¯ p4He+(35, 33 : 34, 32) 0 .0(1.0) MHz [1 .3 × 10−9] JINR-06 IV.B.1\nC3 δ¯ p4He+(36, 34 : 35, 33) 0 .0(1.1) MHz [1 .6 × 10−9] JINR-06 IV.B.1\nC4 δ¯ p4He+(37, 34 : 36, 33) 0 .0(1.1) MHz [1 .8 × 10−9] JINR",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-056",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 56",
+      "pageStart": 56,
+      "pageEnd": 56,
+      "target": "../sections/page-056.md",
+      "narrative": null,
+      "content": "TABLE XXIII Non-negligible correlation coeﬃcients r(xi, xj) of the input data in Table XXII. For simplicity, the two item s\nof data to which a particular correlation coeﬃcient corresp onds are identiﬁed by their item numbers in Table XXII.\nr(C1, C2) = 0 .929 r(C4, C10) = 0 .959 r(C9, C14) = −0.976 r(C18, C27) = 0 .141\nr(C1, C3) = 0 .936 r(C4, C11) = 0 .949 r(C9, C15) = 0 .986 r(C18, C28) = 0 .106\nr(C1, C4) = 0 .936 r(C4, C12) = 0 .907 r(C10, C11) = 0 .978 r(C18, C29) = 0 .217\nr(C1, C5) = 0 .912 r(C4, C13) = 0 .931 r(C10, C12) = 0 .934 r(C19, C20) = 0 .268\nr(C1, C6) = 0 .758 r(C4, C14) = −0.952",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-057",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 57",
+      "pageStart": 57,
+      "pageEnd": 57,
+      "target": "../sections/page-057.md",
+      "narrative": null,
+      "content": "TABLE XXIV Summary of values of G used to determine the 2010 recommended value (see also Table XVII, Sec. XI).\nRelative\nItem Value 1 standard\nnumber (10 −11 m3 kg−1 s−2) uncertainty ur Identiﬁcation\nG1 6 .672 48(43) 6 .4 × 10−5 NIST-82\nG2 6 .672 9(5) 7 .5 × 10−5 TR&D-96\nG3 6 .673 98(70) 1 .0 × 10−4 LANL-97\nG4 6 .674 255(92) 1 .4 × 10−5 UWash-00\nG5 6 .675 59(27) 4 .0 × 10−5 BIPM-01\nG6 6 .674 22(98) 1 .5 × 10−4 UWup-02\nG7 6 .673 87(27) 4 .0 × 10−5 MSL-03\nG8 6 .672 28(87) 1 .3 × 10−4 HUST-05\nG9 6 .674 25(12) 1 .9 × 10−5 UZur-06\nG10 6 .673 49(18) 2 .7 × 10−5 HUST-09\nG11 6 .672 34(14) 2 .1 × 10−5 J",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-058",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 58",
+      "pageStart": 58,
+      "pageEnd": 58,
+      "target": "../sections/page-058.md",
+      "narrative": null,
+      "content": "TABLE XXVII Inferred values of the Boltzmann constant k in order of increasing standard uncertainty obtained from t he\nindicated experimental data in Table XX.\nPrimary Item Identiﬁcation Section k/(J K −1) Relative standard\nsource number uncertainty ur\nR B 58.6 LNE-11 X.A.2 1 .380 6477(17) × 10−23 1.2 × 10−6\nR B 58.2 NIST-88 X.A.1 1 .380 6503(25) × 10−23 1.8 × 10−6\nR B 58.3 LNE-09 X.A.2 1 .380 6495(37) × 10−23 2.7 × 10−6\nR B 58.4 NPL-10 X.A.3 1 .380 6496(43) × 10−23 3.1 × 10−6\nR B 58.5 INRIM-10 X.A.4 1 .380 640(10) × 10−23 7.5 × 10−6\nR B 58.1 NPL-79 X.A.1 1 .380 656(12) × 10−23 8.4 × 10−6\nk B",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-059",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 59",
+      "pageStart": 59,
+      "pageEnd": 59,
+      "target": "../sections/page-059.md",
+      "narrative": null,
+      "content": "[h/(10−34 J s) − 6.6260] × 105\n6.0 6.5 7.0 7.5 8.0\n6.0 6.5 7.0 7.5 8.0\n10−7 h\nKJ NMI-89\nK2\nJRK NPL-90\nKJ PTB-91\nK2\nJRK NIST-98\nK2\nJRK NIST-07\nCODATA-06\nK2\nJRK METAS-11\nNA(28Si) IAC-11\nK2\nJRK NPL-12\nCODATA-10\nFIG. 3 Values of the Planck constant h with ur < 10−6 im-\nplied by the input data in Table XX and the 2006 and 2010\nCODATA recommended values in chronological order from\ntop to bottom (see Table XXVI).\n[k/(10−23 J/K) − 1.380] × 104\n6.2 6.4 6.6 6.8\n6.2 6.4 6.6 6.8\n10−5 k\nAGT NPL-79\nAGT NIST-88\nCODATA-06\nRIGT NIST-07\nAGT LNE-09\nAGT NPL-10\nAGT INRIM-10\nAGT LNE-11\nJNT NIST-11\nCODATA-10\nFIG. 4",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-060",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 60",
+      "pageStart": 60,
+      "pageEnd": 60,
+      "target": "../sections/page-060.md",
+      "narrative": null,
+      "content": "ically compared in Fig. 6. (Because the G data are in-\ndependent of all other data, they can be treated sepa-\nrately.) As discussed in Secs. XI.A.2 and XI.B.1, there\nare two correlation coeﬃcients associated with these\ndata: r(G1,G 3) = 0 .351 and r(G8,G 10) = 0 .234. It\nis clear from both the table and ﬁgure that the data\nare highly inconsistent. Of the 55 diﬀerences among\nthe 11 values, the three largest, 11 .4udiﬀ, 10.7udiﬀ, and\n10.2udiﬀ are between JILA-10 and UWash-00, BIPM-01,\nand UZur-06, respectively. Further, eight range from\n4udiﬀ to 7udiﬀ. The weighted mean of the 11 values has\na re",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-061",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 61",
+      "pageStart": 61,
+      "pageEnd": 61,
+      "target": "../sections/page-061.md",
+      "narrative": null,
+      "content": "tive factor.) Further, because h/m(133Cs), item B56, is\ndeleted as an input datum due to its low weight, the\ntwo values ofAr(133Cs), itemsB10.1 and 10.2, which are\nnot relevant to any other input datum, are also deleted\nand Ar(133Cs) is omitted as an adjusted constant. This\nbrings the total number of omitted data items to 20. Ta-\nble XXXVI shows that deleting them has virtually no\nimpact on the values of α and h and Birge ratio RB.\nThe data for the ﬁnal adjustment are quite consistent, as\ndemonstrated by the value of χ2: p (58.1|67) = 0.77.\nAdjustments 4 and 5 . The purpose of these adjust-\nme",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-062",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 62",
+      "pageStart": 62,
+      "pageEnd": 62,
+      "target": "../sections/page-062.md",
+      "narrative": null,
+      "content": "range 1.02 to 1.76. As a result, with this proton radius,\nthe predictions of the theory for hydrogen and deuterium\ntransition frequencies are not generally consistent with\nthe experiments. Equally noteworthy is the fact that\nalthoughSc for itemsA26 andA48 remain equal to 1.00,\nfor all other transition frequencies Sc is less than 0.01,\nwhich means that they play an inconsequential role in\ndetermining R∞. The results for adjustment 11, which\nincludes the scattering values of the nuclear radii as well\nas the muonic hydrogen value, are similar.\nIn view of the impact of the latter value on the inte",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-063",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 63",
+      "pageStart": 63,
+      "pageEnd": 63,
+      "target": "../sections/page-063.md",
+      "narrative": null,
+      "content": "108ǫK or 10 8ǫJ\n-100 -50 0 50 100\n-100 -50 0 50 100\n10−7\nNIST-89\nNIM-95\nKV-97\nǫK\nFIG. 8 Comparison of the three individual values of ǫK ob-\ntained from the three low-ﬁeld gyromagnetic ratios, data\nitems B32.1, B32.2, and B33, and the combined value (open\ncircle) from adjustment (iii) given in Table XXIX. The appli-\ncable observational equations in Table XXXIX are B32∗ and\nB33∗. Because of the form of these equations, the value of ǫK\nwhen ǫJ = 0 is identical to the value of ǫJ when ǫK = 0, hence\nthe label at the bottom of the ﬁgure.\nadjustments (iv) and (vi) is 3 .6udiﬀ, and is 3.3udiﬀ even\nfor",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-064",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 64",
+      "pageStart": 64,
+      "pageEnd": 64,
+      "target": "../sections/page-064.md",
+      "narrative": null,
+      "content": "TABLE XXIX Summary of the results of several least-squares a djustments to investigate the relations KJ = (2e/h)(1 + ǫJ)\nand RK = (h/e2)(1 + ǫK). See the text for an explanation and discussion of each adju stment, but in brief, adjustment (i) uses\nall the data, (ii) assumes KJ = 2e/h (that is, ǫJ = 0) and obtains ǫK from the ﬁve measured values of RK, (iii) is based on the\nsame assumption and obtains ǫK from the two values of the proton gyromagnetic ratio and one value of the helion gyromagnetic\nratio, (iv) is (iii) but assumes RK = h/e2 (that is, ǫK = 0) and obtains ǫJ in place of ǫK, (v) to",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-065",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 65",
+      "pageStart": 65,
+      "pageEnd": 65,
+      "target": "../sections/page-065.md",
+      "narrative": null,
+      "content": "TABLE XXXI Observational equations that express the input d ata related to R∞ in Table XVIII as functions of the adjusted\nconstants in Table XXX. The numbers in the ﬁrst column corres pond to the numbers in the ﬁrst column of Table XVIII.\nEnergy levels of hydrogenic atoms are discussed in Sec. IV.A . As pointed out at the beginning of that section, EX(nLj)/h is\nin fact proportional to cR∞ and independent of h, hence h is not an adjusted constant in these equations. See Sec. XIII .B for\nan explanation of the symbol .=.\nType of input Observational equation\ndatum\nA1–A16 δH(nLj) .= δH(nLj)\nA17–A25",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-066",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 66",
+      "pageStart": 66,
+      "pageEnd": 66,
+      "target": "../sections/page-066.md",
+      "narrative": null,
+      "content": "TABLE XXXII The 39 adjusted constants (variables) used\nin the least-squares multivariate analysis of the input dat a\nin Table XX. These adjusted constants appear as arguments\nof the functions on the right-hand side of the observational\nequations of Table XXXIII.\nAdjusted constant Symbol\nelectron relative atomic mass Ar(e)\nproton relative atomic mass Ar(p)\nneutron relative atomic mass Ar(n)\ndeuteron relative atomic mass Ar(d)\ntriton relative atomic mass Ar(t)\nhelion relative atomic mass Ar(h)\nalpha particle relative atomic mass Ar(α)\n16O7+ relative atomic mass Ar(16O7+)\n87Rb relative atomic mas",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-067",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 67",
+      "pageStart": 67,
+      "pageEnd": 67,
+      "target": "../sections/page-067.md",
+      "narrative": null,
+      "content": "TABLE XXXIII Observational equations that express the inpu t data in Table XX as functions of the adjusted constants in\nTable XXXII. The numbers in the ﬁrst column correspond to the numbers in the ﬁrst column of Table XX. For simplicity, the\nlengthier functions are not explicitly given. See Sec. XIII .B for an explanation of the symbol .=.\nType of input Observational equation Sec.\ndatum\nB1 Ar(1H) .= Ar(p) + Ar(e) − Eb(1H)/muc2 III.B\nB2 Ar(2H) .= Ar(d) + Ar(e) − Eb(2H)/muc2 III.B\nB3 Ar(Eav) .= Ar(Eav) III.C\nB4 fc(H+∗\n2 )\nfc(d)\n.= Ar(d)\n2Ar(p) + Ar(e) − [ 2EI(H) + EB(H2) − EI(H2) − Eav ] /muc2 I",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-068",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 68",
+      "pageStart": 68,
+      "pageEnd": 68,
+      "target": "../sections/page-068.md",
+      "narrative": null,
+      "content": "TABLE XXXIII (Continued). Observational equations that express the input data in Tabl e XX as functions of the adjusted\nconstants in Table XXXII. The numbers in the ﬁrst column corr espond to the numbers in the ﬁrst column of Table XX. For\nsimplicity, the lengthier functions are not explicitly giv en. See Sec. XIII.B for an explanation of the symbol .=.\nType of input Observational equation\ndatum Sec.\nB27 µn\nµ′\np\n.= µn\nµ′\np\nB28 δMu\n.= δMu\nB29 ∆ νMu\n.= ∆ νMu\n(\nR∞, α, me\nmμ\n, δMu\n)\nVI.B.1\nB30, B31 ν(fp) .= ν\n(\nfp; R∞, α, me\nmμ\n, µe−\nµp\n, δe, δMu\n)\nVI.B.2\nB32 Γ ′\np−90(lo) .= − KJ−90RK−90[1 + ae(α,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-069",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 69",
+      "pageStart": 69,
+      "pageEnd": 69,
+      "target": "../sections/page-069.md",
+      "narrative": null,
+      "content": "TABLE XXXIV The 15 adjusted constants relevant to the\nantiprotonic helium data given in Table XXII. These adjusted\nconstants appear as arguments of the theoretical expressio ns\non the right-hand side of the observational equations of Ta-\nble XXXV.\nTransition Adjusted constant\n¯ p4He+: (32 , 31) → (31, 30) δ¯ p4He+(32, 31:31, 30)\n¯ p4He+: (35 , 33) → (34, 32) δ¯ p4He+(35, 33:34, 32)\n¯ p4He+: (36 , 34) → (35, 33) δ¯ p4He+(36, 34:35, 33)\n¯ p4He+: (37 , 34) → (36, 33) δ¯ p4He+(37, 34:36, 33)\n¯ p4He+: (39 , 35) → (38, 34) δ¯ p4He+(39, 35:38, 34)\n¯ p4He+: (40 , 35) → (39, 34) δ¯ p4He+(40, 35:39, 34)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-070",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 70",
+      "pageStart": 70,
+      "pageEnd": 70,
+      "target": "../sections/page-070.md",
+      "narrative": null,
+      "content": "TABLE XXXV Observational equations that express the input d ata related to antiprotonic helium in Table XXII as function s\nof adjusted constants in Tables XXXII and XXXIV. The numbers in the ﬁrst column correspond to the numbers in the ﬁrst\ncolumn of Table XXII. Deﬁnitions of the symbols and values of the parameters in these equations are given in Sec. IV.B. See\nSec. XIII.B for an explanation of the symbol .=.\nType of input Observational equation\ndatum\nC1–C7 δ¯ p4He+(n, l : n′, l′) .= δ¯ p4He+(n, l : n′, l′)\nC8–C12 δ¯ p3He+(n, l : n′, l′) .= δ¯ p3He+(n, l : n′, l′)\nC13–C19 ∆ ν¯ p4He+(n, l : n′",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-071",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 71",
+      "pageStart": 71,
+      "pageEnd": 71,
+      "target": "../sections/page-071.md",
+      "narrative": null,
+      "content": "TABLE XXXVIII Summary of the results of some of the least-squ ares adjustments used to analyze the input data related to\nR∞. The values of R∞, rp, and rd are those obtained in the indicated adjustment, N is the number of input data, M is the\nnumber of adjusted constants, ν = N − M is the degrees of freedom, and RB =\n√\nχ2/ν is the Birge ratio. See the text for an\nexplanation and discussion of each adjustment, but in brief , adjustment 6 is 3, but the scattering data for the nuclear ra dii\nare omitted; 7 is 3, but with only the hydrogen data included ( but not the isotope shift); 8 is 7 with the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-072",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 72",
+      "pageStart": 72,
+      "pageEnd": 72,
+      "target": "../sections/page-072.md",
+      "narrative": null,
+      "content": "TABLE XL An abbreviated list of the CODATA recommended value s of the fundamental constants of physics and chemistry\nbased on the 2010 adjustment.\nRelative std.\nQuantity Symbol Numerical value Unit uncert. ur\nspeed of light in vacuum c, c0 299 792 458 m s −1 exact\nmagnetic constant µ0 4π × 10−7 N A−2\n= 12.566 370 614... × 10−7 N A−2 exact\nelectric constant 1/µ0c2 ǫ0 8.854 187 817... × 10−12 F m−1 exact\nNewtonian constant of gravitation G 6.673 84(80) × 10−11 m3 kg−1 s−2 1.2 × 10−4\nPlanck constant h 6.626 069 57(29)× 10−34 J s 4 .4 × 10−8\nh/2π ¯h 1.054 571 726(47)× 10−34 J s 4 .4 × 10−8\nelement",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-073",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 73",
+      "pageStart": 73,
+      "pageEnd": 73,
+      "target": "../sections/page-073.md",
+      "narrative": null,
+      "content": "TABLE XLI: The CODATA recommended values of the fundamental\nconstants of physics and chemistry based on the 2010 adjustm ent.\nRelative std.\nQuantity Symbol Numerical value Unit uncert. ur\nUNIVERSAL\nspeed of light in vacuum c, c0 299 792 458 m s −1 exact\nmagnetic constant µ0 4π × 10−7 N A−2\n= 12.566 370 614... × 10−7 N A−2 exact\nelectric constant 1/µ0c2 ǫ0 8.854 187 817... × 10−12 F m−1 exact\ncharacteristic impedance of vacuum µ0c Z 0 376.730 313 461... Ω exact\nNewtonian constant of gravitation G 6.673 84(80) × 10−11 m3 kg−1 s−2 1.2 × 10−4\nG/¯hc 6.708 37(80) × 10−39 (GeV/c2)−2 1.2 × 10−4\nPlanck",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-074",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 74",
+      "pageStart": 74,
+      "pageEnd": 74,
+      "target": "../sections/page-074.md",
+      "narrative": null,
+      "content": "TABLE XLI: (Continued).\nRelative std.\nQuantity Symbol Numerical value Unit uncert. ur\nElectroweak\nFermi coupling constant4 GF/(¯hc)3 1.166 364(5) × 10−5 GeV−2 4.3 × 10−6\nweak mixing angle 5 θW (on-shell scheme)\nsin2 θW = s2\nW ≡ 1 − (mW/mZ)2 sin2 θW 0.2223(21) 9 .5 × 10−3\nElectron, e−\nelectron mass me 9.109 382 91(40)× 10−31 kg 4 .4 × 10−8\n5.485 799 0946(22)× 10−4 u 4 .0 × 10−10\nenergy equivalent mec2 8.187 105 06(36)× 10−14 J 4 .4 × 10−8\n0.510 998 928(11) MeV 2 .2 × 10−8\nelectron-muon mass ratio me/mμ 4.836 331 66(12)× 10−3 2.5 × 10−8\nelectron-tau mass ratio me/mτ 2.875 92(26) × 10−4 9.0 × 10−",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-075",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 75",
+      "pageStart": 75,
+      "pageEnd": 75,
+      "target": "../sections/page-075.md",
+      "narrative": null,
+      "content": "TABLE XLI: (Continued).\nRelative std.\nQuantity Symbol Numerical value Unit uncert. ur\nλC,μ/2π λC,μ 1.867 594 294(47)× 10−15 m 2 .5 × 10−8\nmuon magnetic moment µμ −4.490 448 07(15)× 10−26 J T−1 3.4 × 10−8\nto Bohr magneton ratio µμ/µB −4.841 970 44(12)× 10−3 2.5 × 10−8\nto nuclear magneton ratio µμ/µN −8.890 596 97(22) 2 .5 × 10−8\nmuon magnetic moment anomaly\n|µμ|/(e¯h/2mμ) − 1 aμ 1.165 920 91(63)× 10−3 5.4 × 10−7\nmuon g-factor −2(1 + aμ) gμ −2.002 331 8418(13) 6 .3 × 10−10\nmuon-proton magnetic moment ratio µμ/µp −3.183 345 107(84) 2 .6 × 10−8\nTau, τ−\ntau mass6 mτ 3.167 47(29) × 10−27 kg 9 .0 × 1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-076",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 76",
+      "pageStart": 76,
+      "pageEnd": 76,
+      "target": "../sections/page-076.md",
+      "narrative": null,
+      "content": "TABLE XLI: (Continued).\nRelative std.\nQuantity Symbol Numerical value Unit uncert. ur\n1.008 664 916 00(43) u 4 .2 × 10−10\nenergy equivalent mnc2 1.505 349 631(66)× 10−10 J 4 .4 × 10−8\n939.565 379(21) MeV 2 .2 × 10−8\nneutron-electron mass ratio mn/me 1838.683 6605(11) 5 .8 × 10−10\nneutron-muon mass ratio mn/mμ 8.892 484 00(22) 2 .5 × 10−8\nneutron-tau mass ratio mn/mτ 0.528 790(48) 9 .0 × 10−5\nneutron-proton mass ratio mn/mp 1.001 378 419 17(45) 4 .5 × 10−10\nneutron-proton mass diﬀerence mn − mp 2.305 573 92(76)× 10−30 kg 3 .3 × 10−7\n0.001 388 449 19(45) u 3 .3 × 10−7\nenergy equivalent ( mn − mp",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-077",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 77",
+      "pageStart": 77,
+      "pageEnd": 77,
+      "target": "../sections/page-077.md",
+      "narrative": null,
+      "content": "TABLE XLI: (Continued).\nRelative std.\nQuantity Symbol Numerical value Unit uncert. ur\nhelion-electron mass ratio mh/me 5495.885 2754(50) 9 .2 × 10−10\nhelion-proton mass ratio mh/mp 2.993 152 6707(25) 8 .2 × 10−10\nhelion molar mass NAmh M(h), Mh 3.014 932 2468(25)× 10−3 kg mol−1 8.3 × 10−10\nhelion magnetic moment µh −1.074 617 486(27)× 10−26 J T−1 2.5 × 10−8\nto Bohr magneton ratio µh/µB −1.158 740 958(14)× 10−3 1.2 × 10−8\nto nuclear magneton ratio µh/µN −2.127 625 306(25) 1 .2 × 10−8\nhelion g-factor 2µh/µN gh −4.255 250 613(50) 1 .2 × 10−8\nshielded helion magnetic moment µ′\nh −1.074 553 044(27)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-078",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 78",
+      "pageStart": 78,
+      "pageEnd": 78,
+      "target": "../sections/page-078.md",
+      "narrative": null,
+      "content": "TABLE XLI: (Continued).\nRelative std.\nQuantity Symbol Numerical value Unit uncert. ur\nStefan-Boltzmann constant\n(π2/60)k4/¯h3c2 σ 5.670 373(21) × 10−8 W m−2 K−4 3.6 × 10−6\nﬁrst radiation constant 2 πhc2 c1 3.741 771 53(17)× 10−16 W m2 4.4 × 10−8\nﬁrst radiation constant for spectral radiance 2 hc2 c1L 1.191 042 869(53)× 10−16 W m2 sr−1 4.4 × 10−8\nsecond radiation constant hc/k c 2 1.438 7770(13) × 10−2 m K 9 .1 × 10−7\nWien displacement law constants\nb = λmaxT = c2/4.965 114 231... b 2.897 7721(26) × 10−3 m K 9 .1 × 10−7\nb′ = νmax/T = 2.821 439 372... c/c2 b′ 5.878 9254(53) × 1010 Hz K −1 9.1 ×",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-079",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 79",
+      "pageStart": 79,
+      "pageEnd": 79,
+      "target": "../sections/page-079.md",
+      "narrative": null,
+      "content": "TABLE XLII The variances, covariances, and correlation coeﬃcients of the values of a selected group of constants based on the\n2010 CODATA adjustment. The numbers in bold above the main di agonal are 10 16 times the numerical values of the relative\ncovariances; the numbers in bold on the main diagonal are 10 16 times the numerical values of the relative variances; and th e\nnumbers in italics below the main diagonal are the correlati on coeﬃcients. 1\nα h e m e NA me/mµ F\nα 0.0010 0 .0010 0 .0010 −0.0011 0 .0009 −0.0021 0 .0019\nh 0 .0072 19.4939 9 .7475 19 .4918 −19.4912 −0.0020 −9.7437\ne 0 .0145",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-080",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 80",
+      "pageStart": 80,
+      "pageEnd": 80,
+      "target": "../sections/page-080.md",
+      "narrative": null,
+      "content": "TABLE XLV The values in SI units of some non-SI units based on the 2010 CODATA adjustment of the values of the constants.\nRelative std.\nQuantity Symbol Numerical value Unit uncert. ur\nNon-SI units accepted for use with the SI\nelectron volt: ( e/C) J eV 1 .602 176 565(35)× 10−19 J 2 .2 × 10−8\n(uniﬁed) atomic mass unit: 1\n12 m(12C) u 1 .660 538 921(73)× 10−27 kg 4 .4 × 10−8\nNatural units (n.u.)\nn.u. of velocity c, c0 299 792 458 m s −1 exact\nn.u. of action: h/2π ¯h 1.054 571 726(47)× 10−34 J s 4 .4 × 10−8\n6.582 119 28(15)× 10−16 eV s 2 .2 × 10−8\n¯hc 197.326 9718(44) MeV fm 2 .2 × 10−8\nn.u. of ma",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-081",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 81",
+      "pageStart": 81,
+      "pageEnd": 81,
+      "target": "../sections/page-081.md",
+      "narrative": null,
+      "content": "TABLE XLVI The values of some energy equivalents derived fro m the relations E = mc2 = hc/λ = hν = kT , and based on\nthe 2010 CODATA adjustment of the values of the constants; 1 e V = ( e/C) J, 1 u = mu = 1\n12 m(12C) = 10 −3 kg mol −1/NA,\nand Eh = 2R∞hc = α2mec2 is the Hartree energy (hartree).\nRelevant unit\nJ kg m −1 Hz\n1 J (1 J) = (1 J)/ c2 = (1 J)/ hc = (1 J)/ h =\n1 J 1 .112 650 056 . . . × 10−17 kg 5 .034 117 01(22) × 1024 m−1 1.509 190 311(67) × 1033 Hz\n1 kg (1 kg) c2 = (1 kg) = (1 kg) c/h = (1 kg) c2/h =\n8.987 551 787 . . . × 1016 J 1 kg 4 .524 438 73(20) × 1041 m−1 1.356 392 608(60) × 1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-082",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 82",
+      "pageStart": 82,
+      "pageEnd": 82,
+      "target": "../sections/page-082.md",
+      "narrative": null,
+      "content": "XV. SUMMARY AND CONCLUSION\nThe focus of this section is (i) comparison of the 2010\nand 2006 recommended values of the constants and iden-\ntiﬁcation of those new results that have contributed most\nto the changes in the 2006 values; (ii) presentation of\nseveral conclusions that can be drawn from the 2010 rec-\nommended values and the input data on which they are\nbased; and (iii) identiﬁcation of new experimental and\ntheoretical work that can advance our knowledge of the\nvalues of the constants.\nTopic (iii) is of special importance in light of the\nadoption by the 24th General Conference on Weights",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-083",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 83",
+      "pageStart": 83,
+      "pageEnd": 83,
+      "target": "../sections/page-083.md",
+      "narrative": null,
+      "content": "uncertainty of 2.4 × 10−10 compared to the 7.0 × 10−10\nuncertainty of the earlier Harvard result used in the 2006\nadjustment. The second result is the 2011 improved LKB\natom-recoil value of h/m(87Rb) with an uncertainty of\n1.2 × 10−9 compared to the 1 .3 × 10−8 uncertainty of\nthe earlier LKB result used in 2006. The much reduced\nuncertainty of ge is also due to the improved value of α.\n(ii) The change in the 2006 recommended value of\nh is due to the 2011 IAC result for NA with a rela-\ntive standard uncertainty of 3 .0 × 10−8 obtained using\n28Si enriched single crystals. It provides a value of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-084",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 84",
+      "pageStart": 84,
+      "pageEnd": 84,
+      "target": "../sections/page-084.md",
+      "narrative": null,
+      "content": "The New SI . Implementation of the New SI requires\nthat the four reference constantsh,e,k, andNA must be\nknown with suﬃciently small uncertainties to meet cur-\nrent and future measurement needs. However, of equal if\nnot greater importance, the causes of any inconsistencies\namong the data that provide their values must be under-\nstood. Although the key data that provide the 2010 rec-\nommended value ofk would appear to be close to meeting\nboth requirements, this is not the case for h,e, and NA,\nwhich are in fact interrelated. We have\nNAh = cAr(e)Muα2\n2R∞\n, (295)\ne =\n(2αh\nµ0c\n)1/2\n. (296)\nSince t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-085",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 85",
+      "pageStart": 85,
+      "pageEnd": 85,
+      "target": "../sections/page-085.md",
+      "narrative": null,
+      "content": "the researchers involved of the many corrections required\nto obtain NA from the principal quantities measured.\n(ii) Measurements of k (and related quantities such as\nk/h) with uncertainties at the 1 to 3 parts in 10 6 level\nusing the techniques of dielectric gas thermometry, re-\nfractive index gas thermometry, noise thermometry, and\nDoppler broadening, because these methods are so very\ndiﬀerent from acoustic gas thermometry, which is the\ndominant method used to date.\n(iii) Resolution of the discrepancy between the muonic\nhydrogen inferred value ofrp and the spectroscopic value\nfrom H and D tra",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-086",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 86",
+      "pageStart": 86,
+      "pageEnd": 86,
+      "target": "../sections/page-086.md",
+      "narrative": null,
+      "content": "Nomenclature\nAMDC Atomic Mass Data Center, Centre de Spec-\ntrom´etrie Nucl´eaire et de Spectrom´etrie de\nMasse (CSNSM), Orsay, France\nAr(X) Relative atomic mass of X: Ar(X) = m(X)/mu\nA90 Conventional unit of electric current:\nA90 = V90/Ω90\n˚A∗ ˚Angstr¨ om-star:λ(WKα1) = 0.209 010 0˚A\n∗\nae Electron magnetic moment anomaly:\nae = (|ge| − 2)/2\naμ Muon magnetic moment anomaly:\naμ = (|gμ| − 2)/2\nBIPM International Bureau of Weights and Measures,\nS`evres, France\nBNL Brookhaven National Laboratory, Upton, New\nYork, USA\nCERN European Organization for Nuclear Research,\nGeneva, Switzerland\nCIPM Internati",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-087",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 87",
+      "pageStart": 87,
+      "pageEnd": 87,
+      "target": "../sections/page-087.md",
+      "narrative": null,
+      "content": "RK−90 Conventional value of the von Klitzing constant\nRK: RK−90 = 25 812.807 Ω\nrp Bound-state rms charge radius of the proton\nR∞ Rydberg constant: R∞ = mecα2/2h\nr(xi, xj) Correlation coeﬃcient of estimated values xi\nand xj: r(xi, xj) = u(xi, xj)/[u(xi)u(xj)]\nSc Self-sensitivity coeﬃcient\nSI Syst`eme international d’unit´es (International\nSystem of Units)\nStanfU Stanford University, Stanford, California, USA\nStockU Stockholm University, Stockholm, Sweden\nStPtrsb St. Petersburg, Russian Federation\nSYRTE Syst`emes de r´ef´erence Temps Espace, Paris,\nFrance\nT Thermodynamic temperature\nType A Uncer",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-088",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 88",
+      "pageStart": 88,
+      "pageEnd": 88,
+      "target": "../sections/page-088.md",
+      "narrative": null,
+      "content": "References\nAdamuscin, C., S. Dubnicka, and A. Z. Dubnickova, 2012, to\nbe published, Prog. Part. Nuc. Phys.\nAlnis, J., A. Matveev, N. Kolachevsky, T. Udem, and T. W.\nH¨ ansch, 2008, Phys. Rev. A77, 053809.\nAMDC, 2003, amdc.in2p3.fr/masstables/Ame2003/\na0p4sqza.cov03.\nAMDC, 2006, amdc.in2p3.fr.\nAndreas, B., Y. Azuma, G. Bartl, P. Becker, H. Bettin, M. Bo-\nrys, I. Busch, P. Fuchs, K. Fujii, H. Fujimoto, E. Kessler,\nM. Krumrey, et al. , 2011a, Metrologia 48(2), S1.\nAndreas, B., Y. Azuma, G. Bartl, P. Becker, H. Bettin, M. Bo-\nrys, I. Busch, M. Gray, P. Fuchs, K. Fujii, H. Fujimoto,\nE. Kessler, et",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-089",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 89",
+      "pageStart": 89,
+      "pageEnd": 89,
+      "target": "../sections/page-089.md",
+      "narrative": null,
+      "content": "Chiba, T., 2011, Prog. Theor. Phys. 126(6), 993.\nClad´e, P., E. de Mirandes, M. Cadoret, S. Guellati-Kh´elifa,\nC. Schwob, F. Nez, L. Julien, and F. Biraben, 2006, Phys.\nRev. A 74, 052109.\nClad´e, P., T. Plisson, S. Guellati-Kh´elifa, F. Nez, and\nF. Biraben, 2010, Eur. Phys. J. D 59(3), 349.\nClose, F. E., and H. Osborn, 1971, Phys. Lett. B 34(5), 400.\nCohen, E. R., and B. N. Taylor, 1973, J. Phys. Chem. Ref.\nData 2(4), 663.\nCohen, E. R., and B. N. Taylor, 1987, Rev. Mod. Phys.59(4),\n1121.\nColclough, A. R., T. J. Quinn, and T. R. D. Chandler, 1979,\nProc. R. Soc. London, Ser. A 368(1732), 125.\nCz",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-090",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 90",
+      "pageStart": 90,
+      "pageEnd": 90,
+      "target": "../sections/page-090.md",
+      "narrative": null,
+      "content": "zschmar, S. Nagy, S. Schwarz, L. Schweikhard, and\nC. Yazidjian, 2007, Int. J. Mass Spectrom. 264(2-3), 110.\nGiusfredi, G., P. C. Pastor, P. D. Natale, D. Mazzotti, C. D.\nMauro, L. Fallani, G. Hagel, V. Krachmalnicoﬀ, and M. In-\nguscio, 2005, Can. J. Phys. 83(4), 301.\nGlattli, C., 2011, C. R. Physique 12(4), 319.\nGlazov, D. A., and V. M. Shabaev, 2002, Phys. Lett. A297(5-\n6), 408.\nGoerbig, M. O., 2011, C. R. Physique 12(4), 369.\nGolosov, E. A., A. S. Elkhovski˘ı, A. I. Mil’shte˘ın, and I. B .\nKhriplovich, 1995, Zh. Eksp. Teor. Fiz. 107(2), 393, [JETP\n80(2), 208 (1995)].\nGreene, G. L., N. F. Ram",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-091",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 91",
+      "pageStart": 91,
+      "pageEnd": 91,
+      "target": "../sections/page-091.md",
+      "narrative": null,
+      "content": "Karshenboim, S. G., and A. I. Milstein, 2002, Phys. Lett. B\n549(3-4), 321.\nKarshenboim, S. G., V. A. Shelyuto, and A. I. Vainshtein,\n2008, Phys. Rev. D 78, 065036.\nKarshenbo˘ım, S. G., 1993, Zh. Eksp. Teor. Fiz.103(4), 1105,\n[JETP 76(4), 541 (1993)].\nKeller, M. W., 2008, Metrologia 45(1), 102.\nKeller, M. W., F. Piquemal, N. Feltin, B. Steck, and L. De-\nvoille, 2008, Metrologia 45(3), 330.\nKeller, M. W., N. M. Zimmerman, and A. L. Eichenberger,\n2007, Metrologia 44(6), 505.\nKessler, E. G., Jr., M. S. Dewey, R. D. Deslattes, A. Henins,\nH. G. B¨ orner, M. Jentschel, C. Doll, and H. Lehmann, 1999,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-092",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 92",
+      "pageStart": 92,
+      "pageEnd": 92,
+      "target": "../sections/page-092.md",
+      "narrative": null,
+      "content": "Rev. Lett. 89, 283003.\nMilstein, A. I., O. P. Sushkov, and I. S. Terekhov, 2003a,\nPhys. Rev. A 67, 062103.\nMilstein, A. I., O. P. Sushkov, and I. S. Terekhov, 2003b,\nPhys. Rev. A 67, 062111.\nMilstein, A. I., O. P. Sushkov, and I. S. Terekhov, 2004, Phys.\nRev. A 69, 022114.\nMohr, P. J., 1975, in Beam-Foil Spectroscopy, edited by I. A.\nSellin and D. J. Pegg (Plenum Press, New York), volume 1,\npp. 89–96.\nMohr, P. J., 1982, Phys. Rev. A 26(5), 2338.\nMohr, P. J., 1983, At. Data. Nucl. Data Tables 29(3), 453.\nMohr, P. J., and D. B. Newell, 2010, Am. J. Phys. 78(4), 338.\nMohr, P. J., and B. N. Taylor",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-093",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 93",
+      "pageStart": 93,
+      "pageEnd": 93,
+      "target": "../sections/page-093.md",
+      "narrative": null,
+      "content": "Quinn, T. J., C. C. Speake, S. J. Richman, R. S. Davis, and\nA. Picard, 2001, Phys. Rev. Lett. 87, 111101.\nRainville, S., J. K. Thompson, E. G. Myers, J. M. Brown,\nM. S. Dewey, E. G. Kessler Jr, R. D. Deslattes, H. G.\nB¨ orner, M. Jentschel, P. Mutti, and D. E. Pritchard, 2005,\nNature 438(7071), 1096.\nRamsey, N. F., 1990, in Quantum Electrodynamics, edited by\nT. Kinoshita (World Scientiﬁc, Singapore), chapter 13, pp.\n673–695.\nRedshaw, M., J. McDaniel, and E. G. Myers, 2008, Phys. Rev.\nLett. 100, 093002.\nRoberts, B. L., 2009, private communication.\nRobinson, I. A., 2012, Metrologia 49(1), 113.\nR",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1203.5425v1/blocks/prose-page-094",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 94",
+      "pageStart": 94,
+      "pageEnd": 94,
+      "target": "../sections/page-094.md",
+      "narrative": null,
+      "content": "Yerokhin, V. A., A. N. Artemyev, V. M. Shabaev, and G. Plu-\nnien, 2005a, Phys. Rev. A 72, 052510.\nYerokhin, V. A., P. Indelicato, and V. M. Shabaev, 2002,\nPhys. Rev. Lett. 89, 143001.\nYerokhin, V. A., P. Indelicato, and V. M. Shabaev, 2003,\nPhys. Rev. Lett. 91, 073001.\nYerokhin, V. A., P. Indelicato, and V. M. Shabaev, 2005b,\nPhys. Rev. A 71, 040101.\nYerokhin, V. A., P. Indelicato, and V. M. Shabaev, 2005c, Zh.\nEksp. Teor. Fiz. 128(2), 322, [JETP 101(2), 280 (2005)].\nYerokhin, V. A., P. Indelicato, and V. M. Shabaev, 2007, Can.\nJ. Phys. 85(5), 521.\nYerokhin, V. A., P. Indelicato, and V. M. Sha",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

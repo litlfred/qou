@@ -530,11 +530,11 @@
           "heading": false
         },
         {
-          "term": "exists pivotal",
+          "term": "morphism spaces",
           "heading": false
         },
         {
-          "term": "morphism spaces",
+          "term": "exists pivotal",
           "heading": false
         }
       ],
@@ -566,11 +566,11 @@
           "heading": false
         },
         {
-          "term": "splitting bold",
+          "term": "phi bold",
           "heading": false
         },
         {
-          "term": "phi bold",
+          "term": "splitting bold",
           "heading": false
         },
         {
@@ -622,11 +622,11 @@
           "heading": false
         },
         {
-          "term": "rep nolimits",
+          "term": "functor overline",
           "heading": false
         },
         {
-          "term": "functor overline",
+          "term": "rep nolimits",
           "heading": false
         },
         {
@@ -658,7 +658,7 @@
           "heading": true
         },
         {
-          "term": "negli",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
@@ -666,7 +666,7 @@
           "heading": true
         },
         {
-          "term": "mathop mathrm",
+          "term": "negli",
           "heading": false
         },
         {
@@ -678,7 +678,7 @@
           "heading": false
         },
         {
-          "term": "negligible morphism",
+          "term": "overline mathop",
           "heading": false
         }
       ],
@@ -717,11 +717,11 @@
           "heading": false
         },
         {
-          "term": "negligible",
+          "term": "p-subgroup",
           "heading": false
         },
         {
-          "term": "p-subgroup",
+          "term": "negligible",
           "heading": false
         },
         {
@@ -1089,7 +1089,7 @@
           "heading": false
         },
         {
-          "term": "principal pairs",
+          "term": "regular unipotent",
           "heading": false
         }
       ],
@@ -1336,7 +1336,7 @@
           "heading": false
         },
         {
-          "term": "university press",
+          "term": "etingof",
           "heading": false
         }
       ],
@@ -1370,11 +1370,11 @@
       "heading": false
     },
     {
-      "term": "mathrm rep",
+      "term": "overline mathop",
       "heading": false
     },
     {
-      "term": "overline mathop",
+      "term": "mathrm rep",
       "heading": false
     },
     {
@@ -1382,11 +1382,11 @@
       "heading": false
     },
     {
-      "term": "functor bold",
+      "term": "mathcal overline",
       "heading": false
     },
     {
-      "term": "mathcal overline",
+      "term": "functor bold",
       "heading": false
     },
     {

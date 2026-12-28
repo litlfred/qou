@@ -25,13 +25,12 @@
   "title": "Chirality structure on Goncharov period classes via the bar involution",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-bring-trilog-depth-3-witness",
-    "papers/quantum-observable-universe/blocks/thm-complex-volume-rogers",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume",
     "papers/quantum-observable-universe/blocks/prop-chern-simons-orientation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic",
   "cites": [
-    "references/bloch2000",
-    "references/neumann2004"
+    "references/bloch2000"
   ],
   "tags": [
     "chirality",
@@ -115,7 +114,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><code class="language-math math-inline">G^{(n), +} \to \mathcal{P}_n(\mathbb{R})</code> produces real periods.</li>
 <li><code class="language-math math-inline">G^{(n), -} \to i \cdot \mathcal{P}_n(\mathbb{R})</code> produces imaginary periods. Geometrically, these correspond to Chern–Simons-style invariants paired with a <code class="language-math math-inline">(2\pi i)^n</code>-factor from the Tate motive.</li>
 </ul>
-<p>Each Goncharov period class <code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code> inherits a bar-grading. Hyperbolic volume resides in <code class="language-math math-inline">\mathcal{P}_2^+</code> and Chern–Simons in <code class="language-math math-inline">\mathcal{P}_2^-</code>: <a href="../../../../../en/quantum-observable-universe/#prop:chern-simons-orientation">an isometry that reverses the orientation keeps the volume and changes the sign of the Chern–Simons invariant</a>, and the number <code class="language-math math-inline">i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))</code> is a single value of the Rogers dilogarithm on the extended Bloch group <span class="cite" data-keys="neumann2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/neumann2004/">Neumann 2004</a>]</span>, <a href="../../../../../en/quantum-observable-universe/#thm:complex-volume-rogers">proved when the complement has a geometric ideal triangulation</a>. Depth <code class="language-math math-inline">2</code> therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.</p>
+<p>Each Goncharov period class <code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code> inherits a bar-grading. Hyperbolic volume resides in <code class="language-math math-inline">\mathcal{P}_2^+</code> and Chern–Simons in <code class="language-math math-inline">\mathcal{P}_2^-</code>: <a href="../../../../../en/quantum-observable-universe/#prop:chern-simons-orientation">an isometry that reverses the orientation keeps the volume and changes the sign of the Chern–Simons invariant</a>, and the number <code class="language-math math-inline">i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))</code> is <a href="../../../../../en/quantum-observable-universe/#thm:complex-volume-finite-volume">a single value of the Rogers dilogarithm on the extended Bloch group</a>. Depth <code class="language-math math-inline">2</code> therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.</p>
 <p><strong>Provenance</strong></p>
 <p>The bar involution's role remains structural. It organises period classes by the orientation-reversal symmetry of the motivic base ring.</p>
 <p><strong>Falsifiability</strong></p>
@@ -136,9 +135,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:chirality-period-pairing</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Chirality structure on Goncharov period classes via the bar involution</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-bring-trilog-depth-3-witness</li><li>papers/quantum-observable-universe/blocks/thm-complex-volume-rogers</li><li>papers/quantum-observable-universe/blocks/prop-chern-simons-orientation</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-bring-trilog-depth-3-witness</li><li>papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume</li><li>papers/quantum-observable-universe/blocks/prop-chern-simons-orientation</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic</dd>
-<dt>cites</dt><dd><ul><li>references/bloch2000</li><li>references/neumann2004</li></ul></dd>
+<dt>cites</dt><dd>references/bloch2000</dd>
 <dt>tags</dt><dd><ul><li>chirality</li><li>amphichirality</li><li>bar-involution</li><li>period-pairing</li><li>chern-simons</li><li>tate-twist</li><li>graded-mikusinski</li></ul></dd>
 <dt>text</dt><dd>chirality-period-pairing.md</dd>
 <dt>provenance</dt><dd>authored</dd>

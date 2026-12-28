@@ -663,11 +663,11 @@
           "heading": false
         },
         {
-          "term": "appearing",
+          "term": "resp",
           "heading": false
         },
         {
-          "term": "resp",
+          "term": "appearing",
           "heading": false
         }
       ],
@@ -1119,11 +1119,11 @@
           "heading": false
         },
         {
-          "term": "principal g-bundle",
+          "term": "stokes factor",
           "heading": false
         },
         {
-          "term": "stokes factor",
+          "term": "principal g-bundle",
           "heading": false
         },
         {

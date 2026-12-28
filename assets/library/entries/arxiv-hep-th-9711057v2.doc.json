@@ -671,12 +671,12 @@
       "heading": false
     },
     {
-      "term": "spectral density",
-      "heading": true
-    },
-    {
       "term": "chiral random-matrix",
       "heading": false
+    },
+    {
+      "term": "spectral density",
+      "heading": true
     },
     {
       "term": "vdots lambda",

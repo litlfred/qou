@@ -1026,11 +1026,11 @@
           "heading": false
         },
         {
-          "term": "geometric dims",
+          "term": "sim times",
           "heading": false
         },
         {
-          "term": "sim times",
+          "term": "geometric dims",
           "heading": false
         },
         {
@@ -1114,11 +1114,11 @@
           "heading": false
         },
         {
-          "term": "actual sheaf",
+          "term": "sheaf def",
           "heading": false
         },
         {
-          "term": "sheaf def",
+          "term": "actual sheaf",
           "heading": false
         },
         {

@@ -860,7 +860,7 @@
           "heading": false
         },
         {
-          "term": "nuclear interactions",
+          "term": "chiral symmetry",
           "heading": false
         }
       ],
@@ -984,7 +984,7 @@
           "heading": false
         },
         {
-          "term": "mbox mev",
+          "term": "array end",
           "heading": false
         }
       ],
@@ -1016,11 +1016,11 @@
           "heading": false
         },
         {
-          "term": "quark masses",
+          "term": "non-vanishing quark",
           "heading": false
         },
         {
-          "term": "non-vanishing quark",
+          "term": "quark masses",
           "heading": false
         },
         {
@@ -1219,11 +1219,11 @@
           "heading": false
         },
         {
-          "term": "lnn widehat",
+          "term": "vec sigma",
           "heading": false
         },
         {
-          "term": "vec sigma",
+          "term": "lnn widehat",
           "heading": false
         },
         {
@@ -1279,7 +1279,7 @@
           "heading": false
         },
         {
-          "term": "widehat cal",
+          "term": "vec sigma",
           "heading": false
         }
       ],
@@ -1355,8 +1355,8 @@
           "heading": false
         },
         {
-          "term": "chiral",
-          "heading": true
+          "term": "power formula",
+          "heading": false
         }
       ],
       "extract": "Effective Lagrangians have infinitely many terms, and an unlimited number of Feynman graphs can be calculated from them. Therefore, we need a scheme that makes the theory manageable and calculable. This scheme which tells us how to distinguish between large (important) and small (unimportant) contributions is chiral perturbation theory (ChPT). In ChPT, graphs are analyzed in terms of powers of small external momenta",
@@ -2431,11 +2431,11 @@
           "heading": false
         },
         {
-          "term": "kaiser",
+          "term": "n3lo",
           "heading": false
         },
         {
-          "term": "n3lo",
+          "term": "kaiser",
           "heading": false
         },
         {
@@ -3495,12 +3495,12 @@
       "heading": true
     },
     {
-      "term": "nucleon contact",
-      "heading": true
-    },
-    {
       "term": "contact lagrangian",
       "heading": false
+    },
+    {
+      "term": "nucleon contact",
+      "heading": true
     },
     {
       "term": "m2π q2x",
@@ -3511,12 +3511,12 @@
       "heading": false
     },
     {
-      "term": "exchange contributions",
-      "heading": true
-    },
-    {
       "term": "contact interaction",
       "heading": false
+    },
+    {
+      "term": "exchange contributions",
+      "heading": true
     }
   ],
   "pageLabels": [

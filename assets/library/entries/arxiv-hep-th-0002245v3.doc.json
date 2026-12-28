@@ -1764,16 +1764,16 @@
           "heading": false
         },
         {
-          "term": "report",
-          "heading": true
-        },
-        {
           "term": "belian",
           "heading": false
         },
         {
           "term": "ormulated",
           "heading": false
+        },
+        {
+          "term": "report",
+          "heading": true
         },
         {
           "term": "introd",
@@ -1868,11 +1868,11 @@
           "heading": false
         },
         {
-          "term": "gauge anomalies",
+          "term": "gauge-invariant operato",
           "heading": false
         },
         {
-          "term": "gauge-invariant operato",
+          "term": "gauge anomalies",
           "heading": false
         }
       ],
@@ -1952,11 +1952,11 @@
           "heading": false
         },
         {
-          "term": "highe",
+          "term": "nterested",
           "heading": false
         },
         {
-          "term": "nterested",
+          "term": "highe",
           "heading": false
         }
       ],
@@ -3683,12 +3683,12 @@
           "heading": false
         },
         {
-          "term": "trsu",
-          "heading": false
-        },
-        {
           "term": "cohomology",
           "heading": true
+        },
+        {
+          "term": "trsu",
+          "heading": false
         },
         {
           "term": "casimir operators",
@@ -4628,11 +4628,11 @@
           "heading": false
         },
         {
-          "term": "gauge symmetries",
+          "term": "lorentz indices",
           "heading": false
         },
         {
-          "term": "lorentz indices",
+          "term": "gauge symmetries",
           "heading": false
         },
         {

@@ -39,7 +39,7 @@
     "bosonic",
     "fermionic"
   ],
-  "leanRef": "qou:QOU.Torsion.descent_eigenspaces_isCompl",
+  "leanRef": "qou:MathlibExt.RetractEndomorphisms.descentProjection_split",
   "text": "descent-eigenspaces.md",
   "leanSource": "descent-eigenspaces.lean",
   "provenance": "authored"
@@ -76,14 +76,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-descent-eigenspaces</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:descent-eigenspaces">en/quantum-observable-universe/#prop:descent-eigenspaces</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.5.73</span> <strong>Eigenspaces of the descent projection.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_n</code> (<a href="../../../../../en/quantum-observable-universe/#def:descent-involution">descent projection</a>) decomposes the level-<code class="language-math math-inline">(n{+}1)</code> endomorphism algebra into a direct sum:</p>
+<p><span class="fa-block-kind">Proposition I.5.73</span> <strong>Eigenspaces of the descent projection.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_n</code> (<a href="../../../../../en/quantum-observable-universe/#def:descent-involution">descent projection</a>) decomposes the level-<code class="language-math math-inline">(n{+}1)</code> endomorphism algebra into a direct sum of <code class="language-math math-inline">R</code>-modules:</p>
 <pre><code class="language-math math-display">  \mathrm{End}_{\mathbf{C}}(A_{n+1})
   = 
   \mathcal{A}_{n+1}^{\mathrm{desc}}  \oplus  \mathcal{A}_{n+1}^{\mathrm{trans}},</code></pre>
-<p>where <code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{desc}} = \mathrm{im}\hat{\tau}_n</code> is the descended subalgebra (endomorphisms that factor through level <code class="language-math math-inline">n</code>) and <code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{trans}} = \ker\hat{\tau}_n</code> is the transient complement (genuinely new endomorphisms at level <code class="language-math math-inline">n{+}1</code>). The algebraic filter (<a href="../../../../../en/quantum-observable-universe/#rem:algebraic-filter">algebraic filter</a>) refines this decomposition:</p>
+<p>where <code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{desc}} = \mathrm{im}\,\hat{\tau}_n</code> is the descended subalgebra (endomorphisms that factor through level <code class="language-math math-inline">n</code>) and <code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{trans}} = \ker\hat{\tau}_n</code> is the transient complement (genuinely new endomorphisms at level <code class="language-math math-inline">n{+}1</code>). Write <code class="language-math math-inline">\ell_n(\varphi) = \ell_n \circ \varphi \circ r_{n+1}</code> for the lift of an endomorphism <code class="language-math math-inline">\varphi</code> of <code class="language-math math-inline">A_n</code> and <code class="language-math math-inline">\mathfrak{d}_{n+1}(\psi) = r_{n+1} \circ \psi \circ \ell_n</code> for the descent of an endomorphism <code class="language-math math-inline">\psi</code> of <code class="language-math math-inline">A_{n+1}</code>, with <code class="language-math math-inline">r_{n+1} \circ \ell_n = \mathrm{id}</code>.</p>
 <ol>
-<li><strong>Bosonic modes.</strong> Longitudinal modes lifted from level <code class="language-math math-inline">n</code> lie entirely in <code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{desc}}</code>. They commute with the curvature and survive every round-trip through the tower.</li>
-<li><strong>Fermionic modes.</strong> Ladder modes at level <code class="language-math math-inline">n{+}1</code> split between the two summands. Those in <code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{trans}}</code> are the modes created by the jet prolongation that lack a pre-image at level <code class="language-math math-inline">n</code>.</li>
+<li><strong>What comes up from level <code class="language-math math-inline">n</code>.</strong> The descended summand consists of the lifts <code class="language-math math-inline">\ell_n(\varphi)</code>. It is closed under composition, <code class="language-math math-inline">\ell_n(\varphi) \circ \ell_n(\varphi') = \ell_n(\varphi \circ \varphi')</code>, and a lift returns to itself after a round trip: <code class="language-math math-inline">\mathfrak{d}_{n+1}(\ell_n(\varphi)) = \varphi</code>. Two lifts commute exactly when the original endomorphisms do. In particular a mode that commutes with the curvature at level <code class="language-math math-inline">n</code>, a bosonic mode in the sense of the <a href="../../../../../en/quantum-observable-universe/#rem:algebraic-filter">algebraic filter</a>, has a lift that commutes with the lift of the curvature, and a fermionic mode does not.</li>
+<li><strong>What is new at level <code class="language-math math-inline">n{+}1</code>.</strong> The transient summand consists of the endomorphisms with <code class="language-math math-inline">\mathfrak{d}_{n+1}(\psi) = 0</code>. Every <code class="language-math math-inline">\psi</code> is the sum of its descended part <code class="language-math math-inline">\ell_n(\mathfrak{d}_{n+1}(\psi))</code> and its transient part <code class="language-math math-inline">\psi - \ell_n(\mathfrak{d}_{n+1}(\psi))</code>. There are nonzero transient modes unless <code class="language-math math-inline">\ell_n</code> is an isomorphism.</li>
 </ol>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -99,7 +99,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-descent-eigenspaces</dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-descent-eigenspaces-su2</dd>
 <dt>tags</dt><dd><ul><li>descent</li><li>eigenspace</li><li>bosonic</li><li>fermionic</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Torsion.descent_eigenspaces_isCompl</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.RetractEndomorphisms.descentProjection_split</dd>
 <dt>text</dt><dd>descent-eigenspaces.md</dd>
 <dt>leanSource</dt><dd>descent-eigenspaces.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

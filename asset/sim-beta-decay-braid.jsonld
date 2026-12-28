@@ -8,7 +8,8 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
       "name": "sim-beta-decay-braid",
       "path": "simulators/beta_decay_braid.html",
-      "assetRole": "simulator"
+      "assetRole": "simulator",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/simulators"
     }
   ]
 }

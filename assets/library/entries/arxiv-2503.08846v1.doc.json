@@ -331,11 +331,11 @@
           "heading": false
         },
         {
-          "term": "quantum mechanical",
+          "term": "topological phases",
           "heading": false
         },
         {
-          "term": "topological phases",
+          "term": "quantum mechanical",
           "heading": false
         },
         {
@@ -571,11 +571,11 @@
           "heading": false
         },
         {
-          "term": "temperley-lieb algebra",
+          "term": "simple transposition",
           "heading": false
         },
         {
-          "term": "simple transposition",
+          "term": "temperley-lieb algebra",
           "heading": false
         },
         {
@@ -883,12 +883,12 @@
           "heading": false
         },
         {
-          "term": "epr",
-          "heading": false
-        },
-        {
           "term": "topological",
           "heading": true
+        },
+        {
+          "term": "epr",
+          "heading": false
         },
         {
           "term": "tensor product",
@@ -975,11 +975,11 @@
           "heading": true
         },
         {
-          "term": "reduced density",
+          "term": "svn",
           "heading": false
         },
         {
-          "term": "svn",
+          "term": "reduced density",
           "heading": false
         },
         {
@@ -991,7 +991,7 @@
           "heading": false
         },
         {
-          "term": "von neumann",
+          "term": "replica trick",
           "heading": false
         }
       ],
@@ -1376,15 +1376,15 @@
       "heading": true
     },
     {
-      "term": "diagrammatic states",
-      "heading": false
-    },
-    {
       "term": "bipartite entanglement",
       "heading": false
     },
     {
       "term": "tqft hilbert",
+      "heading": false
+    },
+    {
+      "term": "diagrammatic states",
       "heading": false
     },
     {

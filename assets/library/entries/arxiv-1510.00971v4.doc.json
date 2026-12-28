@@ -931,11 +931,11 @@
           "heading": false
         },
         {
-          "term": "fourier coeﬃcients",
+          "term": "arnold principle",
           "heading": false
         },
         {
-          "term": "arnold principle",
+          "term": "fourier coeﬃcients",
           "heading": false
         },
         {
@@ -2438,7 +2438,7 @@
           "heading": false
         },
         {
-          "term": "magnetic schr",
+          "term": "periodic dirac",
           "heading": false
         }
       ],
@@ -2508,11 +2508,11 @@
       "heading": false
     },
     {
-      "term": "periodic magnetic",
+      "term": "isospectral periodic",
       "heading": false
     },
     {
-      "term": "isospectral periodic",
+      "term": "periodic magnetic",
       "heading": false
     },
     {

@@ -509,11 +509,11 @@
           "heading": false
         },
         {
-          "term": "rank spiders",
+          "term": "unoriented strand",
           "heading": false
         },
         {
-          "term": "unoriented strand",
+          "term": "rank spiders",
           "heading": false
         },
         {
@@ -1289,19 +1289,19 @@
           "heading": false
         },
         {
-          "term": "spider",
-          "heading": false
-        },
-        {
           "term": "link invariants",
           "heading": false
         },
         {
-          "term": "computer",
+          "term": "spider",
           "heading": false
         },
         {
           "term": "rank",
+          "heading": false
+        },
+        {
+          "term": "computer",
           "heading": false
         },
         {
@@ -1495,15 +1495,15 @@
       "heading": false
     },
     {
-      "term": "clasped spider",
-      "heading": false
-    },
-    {
       "term": "unclasped web",
       "heading": false
     },
     {
       "term": "basis web",
+      "heading": false
+    },
+    {
+      "term": "clasped spider",
       "heading": false
     },
     {
@@ -1519,15 +1519,15 @@
       "heading": false
     },
     {
-      "term": "spider operations",
-      "heading": false
-    },
-    {
       "term": "web principle",
       "heading": false
     },
     {
       "term": "web depends",
+      "heading": false
+    },
+    {
+      "term": "spider operations",
       "heading": false
     },
     {

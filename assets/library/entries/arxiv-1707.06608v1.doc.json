@@ -378,11 +378,11 @@
           "heading": false
         },
         {
-          "term": "components phi",
+          "term": "phi sin",
           "heading": false
         },
         {
-          "term": "phi sin",
+          "term": "components phi",
           "heading": false
         },
         {
@@ -691,11 +691,11 @@
       "heading": false
     },
     {
-      "term": "energy configuration",
+      "term": "hopfion solutions",
       "heading": false
     },
     {
-      "term": "hopfion solutions",
+      "term": "energy configuration",
       "heading": false
     },
     {
@@ -707,12 +707,12 @@
       "heading": false
     },
     {
-      "term": "energy isosurfaces",
-      "heading": true
-    },
-    {
       "term": "breaking potential",
       "heading": false
+    },
+    {
+      "term": "energy isosurfaces",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -433,12 +433,12 @@
           "heading": false
         },
         {
-          "term": "regularized iterated",
-          "heading": false
-        },
-        {
           "term": "frobenius",
           "heading": true
+        },
+        {
+          "term": "regularized iterated",
+          "heading": false
         },
         {
           "term": "david jarossay",

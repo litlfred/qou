@@ -291,12 +291,12 @@
           "heading": false
         },
         {
-          "term": "variation",
-          "heading": true
-        },
-        {
           "term": "embedded gamma",
           "heading": false
+        },
+        {
+          "term": "variation",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:Decomposition} Hermes was the first to derive Gateaux differentiability and a formula for the first variation of the integral Menger curvature $\\mathcal{M}_p = 2^p \\textnormal{intM}^{(p,p)} $ for $p\\geq 2$ in his PhD thesis \\cite[Theorem\\,2.33, Remark\\,2.35]{Hermes:2012:Menger}. In \\cite[Theorem\\,3]{BlattReiter:2015:Menger}, Blatt and Reiter extended this result to the generalized integral Menger",
@@ -507,11 +507,11 @@
           "heading": false
         },
         {
-          "term": "bigotimes gamma",
+          "term": "leq gamma",
           "heading": false
         },
         {
-          "term": "leq gamma",
+          "term": "bigotimes gamma",
           "heading": false
         },
         {
@@ -853,11 +853,11 @@
       "heading": false
     },
     {
-      "term": "v-w iint",
+      "term": "v-w cdot",
       "heading": false
     },
     {
-      "term": "v-w cdot",
+      "term": "v-w iint",
       "heading": false
     },
     {

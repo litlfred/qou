@@ -853,12 +853,12 @@
           "heading": false
         },
         {
-          "term": "polygons",
-          "heading": true
-        },
-        {
           "term": "moduli space",
           "heading": false
+        },
+        {
+          "term": "polygons",
+          "heading": true
         },
         {
           "term": "immersed disks",

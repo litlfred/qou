@@ -357,15 +357,15 @@
           "heading": false
         },
         {
+          "term": "gathered mathrm",
+          "heading": false
+        },
+        {
           "term": "eichler integer",
           "heading": false
         },
         {
           "term": "asymptotics eichler",
-          "heading": false
-        },
-        {
-          "term": "gathered mathrm",
           "heading": false
         },
         {
@@ -565,12 +565,12 @@
       "heading": false
     },
     {
-      "term": "invariant eichler",
-      "heading": true
-    },
-    {
       "term": "mathrm left",
       "heading": false
+    },
+    {
+      "term": "invariant eichler",
+      "heading": true
     },
     {
       "term": "mathrm right",

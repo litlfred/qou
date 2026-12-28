@@ -35,7 +35,7 @@
     "connection",
     "gauge"
   ],
-  "leanRef": "qou:QOU.CategoricalConnection.UniversalCalculus.derivation_affine",
+  "leanRef": "qou:QOU.CategoricalConnection.UniversalCalculus.connections_affine_space",
   "text": "categorical-connection-unique.md",
   "leanSource": "categorical-connection-unique.lean",
   "provenance": "authored"
@@ -72,9 +72,15 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-categorical-connection-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:categorical-connection-unique">en/quantum-observable-universe/#prop:categorical-connection-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.1.64</span> <strong>Uniqueness of categorical connections (up to gauge).</strong> Two <a href="../../../../../en/quantum-observable-universe/#def:categorical-connection">categorical connections</a> <code class="language-math math-inline">\nabla_1, \nabla_2</code> on the same QU differ by a derivation:</p>
-<pre><code class="language-math math-display">  \nabla_2 - \nabla_1 \;\in\; \mathrm{Der}\bigl(A, A \otimes \Omega^1(A)\bigr).</code></pre>
-<p>The space of connections is a nonempty affine space over the <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">\mathrm{Der}(A, A \otimes \Omega^1(A))</code>, making uniqueness hold up to this translation. The difference is a categorical gauge potential: wherever <code class="language-math math-inline">\mathrm{Der}(A, A \otimes \Omega^1(A))</code> is identified with <code class="language-math math-inline">\Omega^1(A) \otimes \mathrm{Ad}(A)</code>, it is an <code class="language-math math-inline">\mathrm{Ad}(A)</code>-valued <code class="language-math math-inline">1</code>-form.</p>
+<p><span class="fa-block-kind">Proposition I.1.64</span> <strong>Uniqueness of categorical connections (up to gauge).</strong> <em>Let <code class="language-math math-inline">A</code> and <code class="language-math math-inline">\Omega^1(A)</code> be as in the definition of a <a href="../../../../../en/quantum-observable-universe/#def:categorical-connection">categorical connection</a>, with <code class="language-math math-inline">R = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code>, and let <code class="language-math math-inline">\mathrm{Der}\bigl(A, A \otimes \Omega^1(A)\bigr)</code> be the set of morphisms <code class="language-math math-inline">\omega \colon A \to A \otimes \Omega^1(A)</code> with <code class="language-math math-inline">\omega(ab) = \omega(a) \cdot b + a \cdot \omega(b)</code>. An element <code class="language-math math-inline">r</code> of <code class="language-math math-inline">R</code> acts on a morphism <code class="language-math math-inline">f \colon X \to Y</code> by <code class="language-math math-inline">r f = f \circ r_X</code>, where <code class="language-math math-inline">r_X \colon X \cong \mathbf{1} \otimes X \xrightarrow{\,r \otimes 1\,} \mathbf{1} \otimes X \cong X</code>.</em></p>
+<ol>
+<li><em><code class="language-math math-inline">\mathrm{Der}\bigl(A, A \otimes \Omega^1(A)\bigr)</code> is an <code class="language-math math-inline">R</code>-submodule of the <code class="language-math math-inline">R</code>-module of all morphisms <code class="language-math math-inline">A \to A \otimes \Omega^1(A)</code>.</em></li>
+<li><em>Two categorical connections <code class="language-math math-inline">\nabla_1, \nabla_2</code> on <code class="language-math math-inline">A</code> differ by exactly one derivation:</em></li>
+</ol>
+<pre><code class="language-math math-display">  \nabla_2 - \nabla_1 \;\in\; \mathrm{Der}\bigl(A, A \otimes \Omega^1(A)\bigr),</code></pre>
+<p><em>and adding a derivation to a categorical connection gives a categorical connection. So the categorical connections form a nonempty affine space over this <code class="language-math math-inline">R</code>-module.</em></p>
+<p><em>The same holds with <code class="language-math math-inline">A \otimes \Omega^1(A)</code> replaced by any <code class="language-math math-inline">A</code>-bimodule object.</em></p>
+<p>The zero morphism satisfies the Leibniz rule, so a categorical connection on <code class="language-math math-inline">A</code> is the same thing as a derivation <code class="language-math math-inline">A \to A \otimes \Omega^1(A)</code>, and the affine space is the module itself. A connection is thus unique only up to translation by a derivation. The difference is a categorical gauge potential: wherever <code class="language-math math-inline">\mathrm{Der}(A, A \otimes \Omega^1(A))</code> is identified with <code class="language-math math-inline">\Omega^1(A) \otimes \mathrm{Ad}(A)</code>, it is an <code class="language-math math-inline">\mathrm{Ad}(A)</code>-valued <code class="language-math math-inline">1</code>-form.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -88,7 +94,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-connection-exists</li><li>papers/quantum-observable-universe/blocks/prop-categorical-connection-exists-braided</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-categorical-connection-unique</dd>
 <dt>tags</dt><dd><ul><li>uniqueness</li><li>connection</li><li>gauge</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.CategoricalConnection.UniversalCalculus.derivation_affine</dd>
+<dt>leanRef</dt><dd>qou:QOU.CategoricalConnection.UniversalCalculus.connections_affine_space</dd>
 <dt>text</dt><dd>categorical-connection-unique.md</dd>
 <dt>leanSource</dt><dd>categorical-connection-unique.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

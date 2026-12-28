@@ -746,12 +746,12 @@
           "heading": false
         },
         {
-          "term": "preliminaries",
-          "heading": true
-        },
-        {
           "term": "mathcal text",
           "heading": false
+        },
+        {
+          "term": "preliminaries",
+          "heading": true
         }
       ],
       "extract": "[]{#sec:preliminaries label=\"sec:preliminaries\"} Before we present a mathematically-friendly summary of our proposal and the physics behind it, we need to introduce some notations, especially those relevant to abelian flat connections that will be central in our discussion. Consider a closed and connected 3-manifold $M_3$, with $\\partial M_3=\\emptyset$. In order to present the results in full generality, it will be",

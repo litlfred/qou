@@ -575,11 +575,11 @@
           "heading": false
         },
         {
-          "term": "pseudoscalar masses",
+          "term": "dimensional regularization",
           "heading": false
         },
         {
-          "term": "dimensional regularization",
+          "term": "pseudoscalar masses",
           "heading": false
         },
         {
@@ -683,19 +683,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "electromagnetic",
-          "heading": true
-        },
-        {
           "term": "form factors",
           "heading": true
         },
         {
-          "term": "k0π",
-          "heading": false
+          "term": "electromagnetic",
+          "heading": true
         },
         {
           "term": "π2f log",
+          "heading": false
+        },
+        {
+          "term": "k0π",
           "heading": false
         },
         {
@@ -1087,11 +1087,11 @@
           "heading": false
         },
         {
-          "term": "lowest-order",
+          "term": "renormalize",
           "heading": false
         },
         {
-          "term": "renormalize",
+          "term": "lowest-order",
           "heading": false
         },
         {

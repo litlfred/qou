@@ -197,12 +197,12 @@
           "heading": false
         },
         {
-          "term": "high-field magnetic",
-          "heading": false
-        },
-        {
           "term": "dynamo",
           "heading": true
+        },
+        {
+          "term": "high-field magnetic",
+          "heading": false
         },
         {
           "term": "convective region",

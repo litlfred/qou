@@ -423,7 +423,7 @@
           "heading": false
         },
         {
-          "term": "isotopy invariant",
+          "term": "opposite orientation",
           "heading": false
         }
       ],
@@ -515,11 +515,11 @@
           "heading": false
         },
         {
-          "term": "boltzmann weight",
+          "term": "opposite orientation",
           "heading": false
         },
         {
-          "term": "opposite orientation",
+          "term": "boltzmann weight",
           "heading": false
         }
       ],
@@ -603,11 +603,11 @@
           "heading": true
         },
         {
-          "term": "primary moves",
+          "term": "stratiﬁed polyhedron",
           "heading": false
         },
         {
-          "term": "stratiﬁed polyhedron",
+          "term": "primary moves",
           "heading": false
         },
         {
@@ -895,7 +895,7 @@
           "heading": false
         },
         {
-          "term": "ribbon graphs",
+          "term": "colored ribbon",
           "heading": false
         },
         {

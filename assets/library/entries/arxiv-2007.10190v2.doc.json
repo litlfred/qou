@@ -381,11 +381,11 @@
           "heading": true
         },
         {
-          "term": "nqn",
+          "term": "linear q-diﬀerence",
           "heading": false
         },
         {
-          "term": "linear q-diﬀerence",
+          "term": "nqn",
           "heading": false
         },
         {
@@ -501,11 +501,11 @@
           "heading": true
         },
         {
-          "term": "subequations",
+          "term": "asymptotic expansion",
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "subequations",
           "heading": false
         }
       ],
@@ -652,11 +652,11 @@
           "heading": false
         },
         {
-          "term": "stokes constants",
+          "term": "borel plane",
           "heading": false
         },
         {
-          "term": "borel plane",
+          "term": "stokes constants",
           "heading": false
         },
         {
@@ -927,15 +927,15 @@
           "heading": false
         },
         {
+          "term": "rinat kashaev",
+          "heading": false
+        },
+        {
           "term": "theory phys",
           "heading": false
         },
         {
           "term": "energy phys",
-          "heading": false
-        },
-        {
-          "term": "rinat kashaev",
           "heading": false
         }
       ],

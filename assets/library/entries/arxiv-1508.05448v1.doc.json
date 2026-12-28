@@ -764,11 +764,11 @@
           "heading": false
         },
         {
-          "term": "subseteq omega",
+          "term": "leq min",
           "heading": false
         },
         {
-          "term": "leq min",
+          "term": "subseteq omega",
           "heading": false
         }
       ],
@@ -1495,11 +1495,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "matrix moments",
+          "term": "spin glasses",
           "heading": false
         },
         {
-          "term": "spin glasses",
+          "term": "matrix moments",
           "heading": false
         },
         {

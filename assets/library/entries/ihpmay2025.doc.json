@@ -563,7 +563,7 @@
           "heading": false
         },
         {
-          "term": "build hyperbolic",
+          "term": "geodesic representatives",
           "heading": false
         }
       ],
@@ -1815,11 +1815,11 @@
       "heading": true
     },
     {
-      "term": "cocompact kleinian",
+      "term": "closed hyperbolic",
       "heading": false
     },
     {
-      "term": "closed hyperbolic",
+      "term": "cocompact kleinian",
       "heading": false
     },
     {

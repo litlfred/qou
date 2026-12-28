@@ -368,12 +368,12 @@
           "heading": false
         },
         {
-          "term": "quantum groups",
-          "heading": true
-        },
-        {
           "term": "poisson bracket",
           "heading": false
+        },
+        {
+          "term": "quantum groups",
+          "heading": true
         },
         {
           "term": "lie bialgebra",

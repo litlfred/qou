@@ -232,6 +232,10 @@
           "heading": false
         },
         {
+          "term": "back-action cooling",
+          "heading": false
+        },
+        {
           "term": "optical back-action",
           "heading": false
         },
@@ -245,10 +249,6 @@
         },
         {
           "term": "mechanical mode",
-          "heading": false
-        },
-        {
-          "term": "phonon occupancy",
           "heading": false
         }
       ],
@@ -568,19 +568,19 @@
           "heading": false
         },
         {
-          "term": "optical attenuator",
-          "heading": false
-        },
-        {
           "term": "optomechanical cavity",
           "heading": false
         },
         {
-          "term": "reﬂected signal",
+          "term": "optical attenuator",
           "heading": false
         },
         {
           "term": "ﬁber ampliﬁer",
+          "heading": false
+        },
+        {
+          "term": "reﬂected signal",
           "heading": false
         }
       ],
@@ -950,11 +950,11 @@
       "heading": true
     },
     {
-      "term": "mechanical frequency",
+      "term": "nanobeam cavity",
       "heading": true
     },
     {
-      "term": "nanobeam cavity",
+      "term": "mechanical frequency",
       "heading": true
     },
     {
@@ -962,12 +962,12 @@
       "heading": true
     },
     {
-      "term": "dielectric cavity",
-      "heading": false
-    },
-    {
       "term": "cavity resonance",
       "heading": true
+    },
+    {
+      "term": "dielectric cavity",
+      "heading": false
     },
     {
       "term": "mechanical bath",

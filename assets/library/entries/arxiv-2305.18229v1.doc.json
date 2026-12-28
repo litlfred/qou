@@ -624,11 +624,11 @@
           "heading": false
         },
         {
-          "term": "schrodinger hydrogen",
+          "term": "hydrogenlike atom",
           "heading": false
         },
         {
-          "term": "hydrogenlike atom",
+          "term": "schrodinger hydrogen",
           "heading": false
         },
         {
@@ -695,11 +695,11 @@
           "heading": false
         },
         {
-          "term": "radiative shift",
+          "term": "scattering states",
           "heading": false
         },
         {
-          "term": "scattering states",
+          "term": "radiative shift",
           "heading": false
         },
         {
@@ -747,11 +747,11 @@
           "heading": false
         },
         {
-          "term": "generating group",
+          "term": "nonrelativistic",
           "heading": false
         },
         {
-          "term": "nonrelativistic",
+          "term": "generating group",
           "heading": false
         },
         {
@@ -795,11 +795,11 @@
           "heading": true
         },
         {
-          "term": "published book",
+          "term": "angular momentum",
           "heading": false
         },
         {
-          "term": "angular momentum",
+          "term": "published book",
           "heading": false
         },
         {
@@ -1098,7 +1098,7 @@
           "heading": false
         },
         {
-          "term": "electron",
+          "term": "motion",
           "heading": false
         }
       ],
@@ -1166,11 +1166,11 @@
           "heading": true
         },
         {
-          "term": "mrc",
+          "term": "ωcl",
           "heading": false
         },
         {
-          "term": "ωcl",
+          "term": "mrc",
           "heading": false
         }
       ],
@@ -1546,11 +1546,11 @@
           "heading": false
         },
         {
-          "term": "ordinary angular",
+          "term": "mzα",
           "heading": false
         },
         {
-          "term": "mzα",
+          "term": "ordinary angular",
           "heading": false
         }
       ],
@@ -1742,11 +1742,11 @@
           "heading": true
         },
         {
-          "term": "hypersphere",
+          "term": "jacobian",
           "heading": false
         },
         {
-          "term": "jacobian",
+          "term": "hypersphere",
           "heading": false
         }
       ],
@@ -1997,11 +1997,11 @@
           "heading": false
         },
         {
-          "term": "rydberg states",
+          "term": "hydrogenlike atom",
           "heading": false
         },
         {
-          "term": "hydrogenlike atom",
+          "term": "rydberg states",
           "heading": false
         },
         {
@@ -2400,11 +2400,11 @@
           "heading": false
         },
         {
-          "term": "generators",
+          "term": "lie algebra",
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "generators",
           "heading": false
         },
         {
@@ -2444,11 +2444,11 @@
           "heading": false
         },
         {
-          "term": "atom",
+          "term": "nonvanishing",
           "heading": false
         },
         {
-          "term": "nonvanishing",
+          "term": "atom",
           "heading": false
         },
         {
@@ -2921,16 +2921,16 @@
       "heading": false
     },
     {
-      "term": "dirac atom",
-      "heading": true
-    },
-    {
       "term": "angular momentum",
       "heading": true
     },
     {
       "term": "momentum quantum",
       "heading": false
+    },
+    {
+      "term": "dirac atom",
+      "heading": true
     },
     {
       "term": "momentum operators",

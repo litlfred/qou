@@ -548,6 +548,57 @@
       &quot;reviewed_tree&quot;: &quot;9ce39985504ebdd289dac555e5336846feb08157&quot;,
       &quot;evidence&quot;: &quot;The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename &#39;aether parameter&#39; -&gt; &#39;aether deformation parameter&#39; (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.&quot;,
       &quot;notes&quot;: &quot;Rename-only re-review after #13530 merged (Dec 25).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;599f4dc1f136&quot;,
+        &quot;ts&quot;: &quot;03b8137ecbe2&quot;,
+        &quot;lean&quot;: &quot;5d73c6052fde&quot;,
+        &quot;lean_statement&quot;: &quot;01ba6eb19183&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-6:author-review-2026-12-27&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;adecbe1e21cc2df5b2973db2384cfc4cb443534f&quot;,
+      &quot;evidence&quot;: &quot;Read the .md, the narrative proof and DescartesTheorem.descartes_universes side by side. Item 1 = descartes_base_curve; item 2 = exists_lift, lifts_gauge_equivalent, isTerminal_curve with isTerminalGauge; item 3 = not_isTerminal. The step that finds all maps of the Hopf algebra = FundamentalMaps.preservesFundamental_iff, with the same computation as the narrative. In Lean an object is a base curve (a function field over an algebraically closed field of characteristic zero) that carries O_q(SU(2)); the existence of the Bring QOU as an object is not claimed in either text. Axioms: propext, Classical.choice, Quot.sound.&quot;,
+      &quot;notes&quot;: &quot;Review by the author of the change, not an independent review. Bean qou-olms.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;eaea7fe6e93d&quot;,
+        &quot;ts&quot;: &quot;03b8137ecbe2&quot;,
+        &quot;lean&quot;: &quot;705c7b197be0&quot;,
+        &quot;lean_statement&quot;: &quot;01ba6eb19183&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;author-2026-12-28&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;89ad3f696e3f993f5a87b01e6e98db1422abaa2e&quot;,
+      &quot;evidence&quot;: &quot;The statement only names the coordinate Hopf algebra more exactly (the coend of the fibre functor). QOU.BringsSurface.DescartesTheorem.descartes_universes takes a universe as a base curve that carries O_q(SU(2)) and its maps, as before.&quot;,
+      &quot;notes&quot;: &quot;Author review by the session that wrote the change, not an independent review.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e17dd6bc11db&quot;,
+        &quot;ts&quot;: &quot;03b8137ecbe2&quot;,
+        &quot;lean&quot;: &quot;705c7b197be0&quot;,
+        &quot;lean_statement&quot;: &quot;01ba6eb19183&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ee59e6f02652c6ed5e46a23284d8c528ab98342e&quot;,
+      &quot;evidence&quot;: &quot;lean ref of thm:descartes, unchanged&quot;,
+      &quot;notes&quot;: &quot;Item 2 no longer calls the existence of the Bring QOU a hypothesis; it cites thm:comodule-universe through rem:brings-is-qou-passage. The proved lifting and terminality statement is unchanged.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

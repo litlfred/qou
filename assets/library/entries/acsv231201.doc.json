@@ -1727,7 +1727,7 @@
           "heading": false
         },
         {
-          "term": "generating func",
+          "term": "oder paths",
           "heading": false
         }
       ],
@@ -2862,15 +2862,15 @@
           "heading": false
         },
         {
-          "term": "overview",
-          "heading": true
-        },
-        {
           "term": "later chapters",
           "heading": false
         },
         {
-          "term": "current chapter",
+          "term": "overview",
+          "heading": true
+        },
+        {
+          "term": "critical points",
           "heading": false
         }
       ],
@@ -3970,11 +3970,11 @@
           "heading": true
         },
         {
-          "term": "height less",
+          "term": "smooth point",
           "heading": false
         },
         {
-          "term": "smooth point",
+          "term": "height less",
           "heading": false
         }
       ],
@@ -4382,11 +4382,11 @@
           "heading": false
         },
         {
-          "term": "relative error",
+          "term": "undeﬁned",
           "heading": false
         },
         {
-          "term": "undeﬁned",
+          "term": "relative error",
           "heading": false
         },
         {
@@ -5754,15 +5754,15 @@
           "heading": false
         },
         {
-          "term": "xiii",
-          "heading": false
-        },
-        {
           "term": "pollack",
           "heading": false
         },
         {
           "term": "smolˇci",
+          "heading": false
+        },
+        {
+          "term": "xiii",
           "heading": false
         },
         {

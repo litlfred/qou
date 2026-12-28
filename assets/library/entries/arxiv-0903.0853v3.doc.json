@@ -1876,11 +1876,11 @@
           "heading": false
         },
         {
-          "term": "changgui zhang",
+          "term": "jacques sauloy",
           "heading": false
         },
         {
-          "term": "jacques sauloy",
+          "term": "changgui zhang",
           "heading": false
         },
         {
@@ -2541,11 +2541,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "functor leadsto",
+          "term": "leadsto text",
           "heading": false
         },
         {
-          "term": "leadsto text",
+          "term": "functor leadsto",
           "heading": false
         },
         {
@@ -2569,7 +2569,7 @@
           "heading": false
         },
         {
-          "term": "exact functor",
+          "term": "text ext",
           "heading": false
         }
       ],
@@ -3131,11 +3131,11 @@
           "heading": true
         },
         {
-          "term": "text ker",
+          "term": "underline text",
           "heading": false
         },
         {
-          "term": "underline text",
+          "term": "text ker",
           "heading": false
         }
       ],
@@ -4122,11 +4122,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dfrac theta",
+          "term": "theta lambda",
           "heading": false
         },
         {
-          "term": "theta lambda",
+          "term": "dfrac theta",
           "heading": false
         },
         {
@@ -6321,8 +6321,8 @@
           "heading": false
         },
         {
-          "term": "equations",
-          "heading": true
+          "term": "isomorphism",
+          "heading": false
         }
       ],
       "extract": "diﬀerential equations, many interesting examples come in dimension 2; see for instance example 3.3.2 page 38 , and the more detailed studies of chapter 2, paragraph 2.3.1 and chapter 7, section 7.1. So let a, b ∈K∗and u ∈K. Extensions of Mb := (K, Φb) by Ma := (K, Φa) have form Na,b,u := (K2, ΦAu) where Au := \u0012a u 0 b \u0013 . An isomorphism of extensions from Na,b,u to Na,b,v would be a matrix F := \u00121 f 0 1 \u0013 such that",

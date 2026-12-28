@@ -232,7 +232,7 @@
           "heading": false
         },
         {
-          "term": "spherical caps",
+          "term": "convex body",
           "heading": false
         }
       ],
@@ -547,11 +547,11 @@
           "heading": false
         },
         {
-          "term": "polygons share",
+          "term": "vertices mathbf",
           "heading": false
         },
         {
-          "term": "vertices mathbf",
+          "term": "polygons share",
           "heading": false
         }
       ],
@@ -583,11 +583,11 @@
           "heading": false
         },
         {
-          "term": "spherical caps",
+          "term": "indirect assumption",
           "heading": false
         },
         {
-          "term": "indirect assumption",
+          "term": "spherical caps",
           "heading": false
         },
         {

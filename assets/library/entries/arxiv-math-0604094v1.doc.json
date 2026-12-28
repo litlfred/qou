@@ -209,11 +209,11 @@
           "heading": false
         },
         {
-          "term": "quantum dilogarithm",
+          "term": "dilogarithm function",
           "heading": true
         },
         {
-          "term": "dilogarithm function",
+          "term": "quantum dilogarithm",
           "heading": true
         },
         {
@@ -233,7 +233,7 @@
           "heading": false
         },
         {
-          "term": "eqref pentagon",
+          "term": "mathcal prime",
           "heading": false
         }
       ],

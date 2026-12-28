@@ -1687,11 +1687,11 @@
           "heading": false
         },
         {
-          "term": "msa",
+          "term": "asa",
           "heading": false
         },
         {
-          "term": "asa",
+          "term": "msa",
           "heading": false
         },
         {
@@ -2075,11 +2075,11 @@
           "heading": false
         },
         {
-          "term": "lebesgue measure",
+          "term": "neumann algebra",
           "heading": false
         },
         {
-          "term": "neumann algebra",
+          "term": "lebesgue measure",
           "heading": false
         },
         {
@@ -2367,11 +2367,11 @@
           "heading": false
         },
         {
-          "term": "agrees",
+          "term": "partition",
           "heading": false
         },
         {
-          "term": "partition",
+          "term": "agrees",
           "heading": false
         }
       ],
@@ -2749,11 +2749,11 @@
           "heading": false
         },
         {
-          "term": "strip",
+          "term": "previous lemma",
           "heading": false
         },
         {
-          "term": "previous lemma",
+          "term": "strip",
           "heading": false
         },
         {
@@ -3331,11 +3331,11 @@
           "heading": false
         },
         {
-          "term": "vacuum",
+          "term": "det",
           "heading": false
         },
         {
-          "term": "det",
+          "term": "vacuum",
           "heading": false
         },
         {
@@ -3363,11 +3363,11 @@
           "heading": true
         },
         {
-          "term": "quasi-free states",
+          "term": "complex hilbert",
           "heading": false
         },
         {
-          "term": "complex hilbert",
+          "term": "quasi-free states",
           "heading": false
         },
         {
@@ -3379,11 +3379,11 @@
           "heading": false
         },
         {
-          "term": "car",
+          "term": "hilbert space",
           "heading": false
         },
         {
-          "term": "hilbert space",
+          "term": "car",
           "heading": false
         },
         {
@@ -3610,11 +3610,11 @@
           "heading": true
         },
         {
-          "term": "temperley-lieb",
+          "term": "subfactors",
           "heading": false
         },
         {
-          "term": "subfactors",
+          "term": "temperley-lieb",
           "heading": false
         }
       ],
@@ -3862,11 +3862,11 @@
       "heading": false
     },
     {
-      "term": "interesting von",
+      "term": "neumann density",
       "heading": false
     },
     {
-      "term": "neumann density",
+      "term": "interesting von",
       "heading": false
     }
   ],

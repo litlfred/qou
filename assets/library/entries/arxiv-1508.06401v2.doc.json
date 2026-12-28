@@ -270,11 +270,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "horsley",
           "heading": false
         },
         {
-          "term": "horsley",
+          "term": "phys",
           "heading": false
         },
         {
@@ -324,11 +324,11 @@
       "heading": true
     },
     {
-      "term": "qcd qed",
+      "term": "δµa δµb",
       "heading": false
     },
     {
-      "term": "δµa δµb",
+      "term": "qcd qed",
       "heading": false
     },
     {

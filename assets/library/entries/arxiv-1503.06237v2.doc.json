@@ -1015,12 +1015,12 @@
           "heading": false
         },
         {
-          "term": "greedy algorithm",
-          "heading": false
-        },
-        {
           "term": "reconstruction",
           "heading": true
+        },
+        {
+          "term": "greedy algorithm",
+          "heading": false
         },
         {
           "term": "bulk geodesic",
@@ -1071,11 +1071,11 @@
           "heading": false
         },
         {
-          "term": "triangle code",
+          "term": "greedy entanglement",
           "heading": false
         },
         {
-          "term": "greedy entanglement",
+          "term": "triangle code",
           "heading": false
         },
         {
@@ -1331,11 +1331,11 @@
           "heading": false
         },
         {
-          "term": "perfect code",
+          "term": "codeword space",
           "heading": false
         },
         {
-          "term": "codeword space",
+          "term": "perfect code",
           "heading": false
         },
         {

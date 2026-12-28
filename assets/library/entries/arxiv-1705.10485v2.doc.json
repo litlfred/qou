@@ -390,11 +390,11 @@
           "heading": false
         },
         {
-          "term": "speed",
+          "term": "estimates",
           "heading": false
         },
         {
-          "term": "estimates",
+          "term": "speed",
           "heading": false
         },
         {
@@ -740,12 +740,12 @@
           "heading": false
         },
         {
-          "term": "test functions",
-          "heading": true
-        },
-        {
           "term": "alpha leq",
           "heading": false
+        },
+        {
+          "term": "test functions",
+          "heading": true
         },
         {
           "term": "alpha right",
@@ -1560,11 +1560,11 @@
       "heading": false
     },
     {
-      "term": "cumulants kol",
+      "term": "frac right",
       "heading": false
     },
     {
-      "term": "frac right",
+      "term": "cumulants kol",
       "heading": false
     },
     {

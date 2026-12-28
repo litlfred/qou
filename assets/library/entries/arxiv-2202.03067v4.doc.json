@@ -770,11 +770,11 @@
           "heading": false
         },
         {
-          "term": "tensor product",
+          "term": "right action",
           "heading": false
         },
         {
-          "term": "right action",
+          "term": "tensor product",
           "heading": false
         },
         {
@@ -1309,11 +1309,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "arxiv",
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "phys",
           "heading": false
         }
       ],

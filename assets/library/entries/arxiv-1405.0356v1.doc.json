@@ -1030,11 +1030,11 @@
           "heading": false
         },
         {
-          "term": "eiθ",
+          "term": "function holomorphic",
           "heading": false
         },
         {
-          "term": "function holomorphic",
+          "term": "eiθ",
           "heading": false
         },
         {
@@ -2537,7 +2537,7 @@
       "heading": true
     },
     {
-      "term": "formal tangent-to-identity",
+      "term": "holomorphic tangent-to-identity",
       "heading": true
     },
     {
@@ -2549,12 +2549,12 @@
       "heading": true
     },
     {
-      "term": "rsimp πiz",
-      "heading": false
-    },
-    {
       "term": "resurgent formal",
       "heading": true
+    },
+    {
+      "term": "rsimp πiz",
+      "heading": false
     }
   ],
   "pageLabels": [

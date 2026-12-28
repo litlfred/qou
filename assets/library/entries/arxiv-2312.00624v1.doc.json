@@ -815,11 +815,11 @@
           "heading": false
         },
         {
-          "term": "dtilde",
+          "term": "align phi",
           "heading": false
         },
         {
-          "term": "align phi",
+          "term": "dtilde",
           "heading": false
         },
         {
@@ -1031,11 +1031,11 @@
           "heading": false
         },
         {
-          "term": "quantum mechanical",
+          "term": "wkb expansion",
           "heading": false
         },
         {
-          "term": "wkb expansion",
+          "term": "quantum mechanical",
           "heading": false
         },
         {
@@ -1253,8 +1253,8 @@
       "heading": false
     },
     {
-      "term": "wave function",
-      "heading": true
+      "term": "fix hbar",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -1,0 +1,1129 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-0704.1503v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 7,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "A Diagrammatic Category for the Representation Theory of Uq(sln)\nby\nKim Morrison\nB.Sc. (Hons) (University of New South Wales) 2001\nA dissertation submitted in partial satisfaction of the\nrequirements for the degree of\nDoctor of Philosophy\nin\nMathematics\nin the\nGRADUATE DIVISION\nof the\nUNIVERSITY of CALIFORNIA, BERKELEY\nCommittee in charge:\nProfessor Vaughan Jones, Chair\nProfessor Richard Borcherds\nProfessor Steve Evans\nSpring 2007\narXiv:0704.1503v2  [math.QA]  30 Nov 2026\nA Diagrammatic Category for the Representation Theory of Uq(sln)\nCopyright 2007\nby\nKim Morrison\n1\nAbstract\nA Diagrammatic C",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-001",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../tables/table-1.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-002",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../tables/table-2.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-003",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../tables/table-3.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-000-introduction.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Summary",
+      "pageStart": 7,
+      "pageEnd": 9,
+      "target": "../sections/sec-001-summary.md",
+      "narrative": null,
+      "content": "Summary\nThe eventual goal is to provide a diagrammatic presentation of the representation theory\nof Uq(sln). The present work describes a category of diagrams, along with certain relations\namongst these diagrams, and a functor from these diagrams to the representation theory.\nFurther, I conjecture that the relations given are in fact all of them—that this functor is an\nequivalence of categories.\nWe begin by deﬁning a ‘freely generated category of diagrams’, and show that\nthere’s a well-deﬁned functor from this category to the category of representations of\nUq(sln). Essentially, this is a matte",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Temperley-Lieb algebras",
+      "pageStart": 9,
+      "pageEnd": 10,
+      "target": "../sections/sec-002-the-temperley-lieb-algebras.md",
+      "narrative": null,
+      "content": "The Temperley-Lieb algebras\nThe n = 2 part of this story has, unsurprisingly, been understood for a long time. The\nTemperley-Lieb category gives a diagrammatic presentation of the morphisms between\ntensor powers of the standard representation of Uq(sl2). The objects of this category are\nnatural numbers, and the morphisms from n to m are Z[q, q−1]-linear combinations of dia-\ngrams drawn in a horizontal strip consisting of non-intersecting arcs, with n arc endpoints\non the bottom edge of the strip, and m on the top edge. (Notice, in particular, that I’m an\noptimist, not a pessimist; time goes up",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Kuperberg's spiders",
+      "pageStart": 10,
+      "pageEnd": 11,
+      "target": "../sections/sec-003-kuperbergs-spiders.md",
+      "narrative": null,
+      "content": "The n = 3 story, dates back to around Kuperberg’s paper [24]. There he deﬁnes the notion\nof a ‘spider’ (in this work, we use the parallel notion of a pivotal category), and constructs\nthe spiders for each of the rank 2 Lie algebras A2 = su(3), B2 = sp(4) and G2 and their\nquantum analogues. Translated into a category, his A2 spider has objects words in (+, −),\nand morphisms (linear combinations of) oriented trivalent graphs drawn in a horizontal\nstrip, with orientations of boundary points along the top and bottom edges coinciding with\nthe target and source word objects, and each trivalent verte",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The `diagrammatic' category Symn",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/sec-004-the-diagrammatic-category-symn.md",
+      "narrative": null,
+      "content": "Just as permutations form groups, planar diagrams up to planar isotopy form",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Pivotal categories",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "../sections/sec-005-pivotal-categories.md",
+      "narrative": null,
+      "content": "Pivn along with a slight modiﬁcation called Symn obtained by adding some symmetries\nand some relations for degenerate cases. Essentially, Pivn will be the category of trivalent\ngraphs, with edges carrying both orientations and labels 1 through n −1, up to planar\nisotopy.\nFor lack of a better place, I’ll introduce the notion of a matrix category here; given\nany category C in which the Hom spaces are guaranteed to be abelian groups, we can\nform a new category Mat (C), whose objects are formal ﬁnite direct sums of objects in C,\nand whose morphisms are matrices of appropriate morphisms in C. Compo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quotients of a free tensor category",
+      "pageStart": 13,
+      "pageEnd": 16,
+      "target": "../sections/sec-006-quotients-of-a-free-tensor-category.md",
+      "narrative": null,
+      "content": "Quotients of a free tensor category\nTo begin with, let’s just deﬁne a free (strict) monoidal category on some generating mor-\nphisms, which we’ll call Tn. We’ll then add some relations implementing planar isotopy\n8\nto obtain Pivn, and some more relations to obtain Symn. The objects of Tn form a monoid\nunder tensor product, with neutral object 0 (sometimes also called n), generated by the set\n{1, . . . , n −1, 1∗, . . . , (n −1)∗}. The ‘generating morphisms’ are diagrams\n,\n,\n,\nfor each a = 1, . . . , n −1 (but not for the ‘dual integers’ 1∗, . . . , (n −1)∗), along with\n,\n,\n,\nand\n(2.2.1)\nagain",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Flow vertices",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-007-flow-vertices.md",
+      "narrative": null,
+      "content": "Flow vertices\nWe’ll now introduce two new types of vertices. You could add them as diagrammatic gen-\nerators, then impose as relations the formulas below, but it’s less cumbersome to just think\nof them as a convenient notation. In each of these vertices, there will be some ‘incoming’\nand some ’outgoing’ edges, and the sum of the incoming edges will be the same as the\nsum of the outgoing edges.\nDeﬁnition 2.3.1. The ‘ﬂow vertices’ are\n=\nand\n=\n.\n11\nThe convention here is that the ‘hidden tag’ lies on the ‘thick’ edge, and points\ncounterclockwise. These extra vertices will be convenient in what fo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Polygonal webs",
+      "pageStart": 17,
+      "pageEnd": 22,
+      "target": "../sections/sec-008-polygonal-webs.md",
+      "narrative": null,
+      "content": "Polygonal webs\nTo specify the kernel of the representation functor, in §5, we’ll need to introduce some\nnotations for ‘polygonal webs’. These webs will come in two families, the ‘P’ family and\nthe ‘Q’ family. In each family, the vertices around the polygon will alternate in type. A\nboundary edge which is connected to a +-vertex in a P-polygon will be connected to a\n−-vertex in a Q-polygon.\nFor a, b ∈Zk deﬁne5 the boundary label pattern\nL(a, b) = (bk −a1, −) ⊗(bk −ak, +) ⊗· · · ⊗(b2 −a2, +) ⊗(b1 −a2, −) ⊗(b1 −a1, +).\nWe’ll now deﬁne some elements of HomSymn(∅, L(a, b)), Pn\na,b;l for max b ≤l ≤m",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Just enough representation theory",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "../sections/sec-009-just-enough-representation-theory.md",
+      "narrative": null,
+      "content": "In this chapter, we’ll describe quite a bit of representation theory, but hopefully\nonly what’s necessary for later! There are no new results in this section, although possi-\nbly Proposition 3.5.8, explaining roughly that ‘the fundamental representation theory of\nUq(sln) is generated by triple invariants’ has never really been written down.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Lie algebra sln",
+      "pageStart": 22,
+      "pageEnd": 23,
+      "target": "../sections/sec-010-the-lie-algebra-sln.md",
+      "narrative": null,
+      "content": "The Lie algebra sln\nThe Lie algebra sln of traceless, n-by-n complex matrices contains the commutative Cartan\nsubalgebra h of diagonal matrices, spanned by Hi = Ei,i −Ei+1,i+1 for i = 1, . . . , n −1.\n(Here Ei,j is simply the matrix with a single nonzero entry, a 1 in the (i, j) position.) When\nsln acts on a vector space V , the action of h splits V into eigenspaces called weight spaces,\nwith eigenvalues in h∗. The points\nΛ = {λ ∈h∗| λ(Hi) ∈Z} ∼= Zn−1\nform the weight lattice. We call h∗\n+ = {λ ∈h∗| λ(Hi) ≥0} the positive Weyl chamber, and\nthe lattice points in it, Λ+ = Λ ∩h∗\n+, the dominant we",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The quantum groups Uq(sln)",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/sec-011-the-quantum-groups-uqsln.md",
+      "narrative": null,
+      "content": "The quantum groups Uq(sln)\nWe now recall the q-deformation of the Hopf algebra U(sln).\nUnfortunately we can’t\nstraightforwardly recover U(sln) by setting q = 1, but we will see in §3.3 that this is the\ncase at the level of representation theory.\nLet A = Q(q) be the ﬁeld of rational functions in an indeterminate q, with co-\nefﬁcients in Q. The quantum group Uq(sln) is a Hopf algebra over A, generated as an\nassociative algebra by symbols X+\ni , X−\ni , Ki and K−1\ni\n, for i = 1, . . . , n −1, subject to the\nrelations\nKiK−1\ni\n= 1 = K−1\ni\nKi\nKiKj = KjKi\nKiX±\nj = q±(i,j)X±\nj Ki\nwhere (i, j) =\n\n\n\n",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Representations",
+      "pageStart": 23,
+      "pageEnd": 27,
+      "target": "../sections/sec-012-representations.md",
+      "narrative": null,
+      "content": "Representations\nThe ﬁnite-dimensional irreducible representations of both U(sln) and Uq(sln) can be suc-\ncinctly catalogued.\nA representation V of U(sln) is said to be a highest weight representation if there\nis a weight vector v ∈V such that V = U(sln)−(v). The representation is said to have\n18\nweight λ if v has weight λ. As with sln, representations of Uq(sln) split into the eigen-\nspaces of the action of the commutative subalgebra generated by the Ki and K−1\ni\n. These\neigenspaces are again called weight spaces. A representation V of Uq(sln) is called a high\nweight representation if it conta",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-004",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 26,
+      "pageEnd": 26,
+      "target": "../tables/table-4.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Strictifying Rep Uq(sln)",
+      "pageStart": 27,
+      "pageEnd": 29,
+      "target": "../sections/sec-013-strictifying-rep-uqsln.md",
+      "narrative": null,
+      "content": "Strictifying Rep Uq(sln)\nWe’ll now make something of a digression into abstract nonsense. (But it’s good abstract\nnonsense!) It’s worth understanding at this point that while Rep Uq(sln) isn’t a strict piv-\notal category, it can be ‘strictiﬁed’. That is, the natural isomorphism τ : 1 →∗∗isn’t the\nidentity, but Rep Uq(sln) is equivalent to another pivotal category in which that ‘pivotal\nisomorphism’ τ is the identity. This strictiﬁcation will be a full subcategory of Rep Uq(sln)\n(as a tensor category), but with a new, modiﬁed duality functor.\nWhile this discussion may seem a little esoteric, it",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generators for FundRepUq(sln)",
+      "pageStart": 29,
+      "pageEnd": 35,
+      "target": "../sections/sec-014-generators-for-fundrepuqsln.md",
+      "narrative": null,
+      "content": "Generators for FundRepUq(sln)\nIn this section we’ll deﬁne certain morphisms in FundRepUq(sln), which we’ll term ‘el-\nementary’ morphisms. Later, in Proposition 3.5.8 we’ll show that they generate all of\nFundRepUq(sln) as a tensor category.\nWe already have the duality pairing and copairing maps, discussed above, pV :\nV ∗⊗V →A, and cV : A →V ⊗V ∗, for each fundamental representation V = Va<n,\nand for arbitrary iterated duals V = V ∗(k)\na<n . We also have the non-identity isomorphisms\nτ identifying objects with their double duals. Beyond those, we’ll introduce some more\ninteresting maps:\n3It’s un",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The representation functor",
+      "pageStart": 35,
+      "pageEnd": 37,
+      "target": "../sections/sec-015-the-representation-functor.md",
+      "narrative": null,
+      "content": "The representation functor\nFinally, everything is in place for a deﬁnition of the representation functor Rep : Symn →\nSFundRepUq(sln). (Notice that we’re deﬁning the functor with target the strictiﬁcation\nSFundRepUq(sln), as discussed in §3.4. To obtain the functor to the more usual represen-\ntation theory FundRepUq(sln), you need to compose with the equivalences of categories\ndescribed in that section; of course, this is just the inclusion of a full subcategory!) First\ndeﬁne Rep′ on the free tensor category Tn, by\nRep′(a ∈{1, . . . , n −1}) = Va<n,\nRep′(a∗) = V ∗\na<n,\non objects, and\nRep′\n\u0010\n\u0011",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The diagrammatic Gel`fand-Tsetlin functor",
+      "pageStart": 37,
+      "pageEnd": 37,
+      "target": "../sections/sec-016-the-diagrammatic-gelfand-tsetlin-functor.md",
+      "narrative": null,
+      "content": "functor\nIt’s now time to deﬁne the diagrammatic Gel‘fand-Tsetlin functor,\ndGT : Symn →Mat\n\u0000Symn−1\n\u0001\n.\nThe ﬁrst incarnation of the diagrammatic functor will be a functor deﬁned (in §4.1) on the\nfree version of the diagrammatic category, dGT ′ : Tn →Mat\n\u0000Symn−1\n\u0001\n. We’ll need to\nshow that it descends to the quotient Symn (in §4.2). This deﬁnition is made so that the\nperimeter of the diagram\nTn\nDraw\n)❘\n❘\n❘\n❘\n❘\n❘\n❘\n❘\n❘\n❘\n❘\n❘\n❘\n❘\n❘\n❘\nRep′\n+\ndGT ′\n%\nSymn\ndGT\n\u000f\nRep\n/ SFundRepUq(sln)\nGT\n\u000f\nMat\n\u0000Symn−1\n\u0001\nMat(Rep) / Mat (SFundRepUq(sln−1))\n(4.0.1)\ncommutes.\nHappily, as an easy consequence of this, we’ll",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Definition on generators",
+      "pageStart": 37,
+      "pageEnd": 39,
+      "target": "../sections/sec-017-definition-on-generators.md",
+      "narrative": null,
+      "content": "Deﬁnition on generators\nThe target category for the diagrammatic Gel‘fand-Tsetlin functor is the matrix category\nover Symn−1. We thus need to send each object of Tn to a direct sum of objects of Symn−1,\nand for each generating morphism of Tn, we need to pick an appropriate matrix of mor-\n32\nphisms in Symn−1. On objects, we use the obvious\ndGT ′(a) = (a −1) ⊕a\n(4.1.1)\ndGT ′(a∗) = (a −1)∗⊕a∗\n(omitting the nonsensical direct summand in the case that a = 0, 0∗, n or n∗), extending\nto tensor products by distributing over direct sum. For morphisms we’ll take advantage\nof the lack of ‘multiplicities’",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Descent to the quotient",
+      "pageStart": 39,
+      "pageEnd": 42,
+      "target": "../sections/sec-018-descent-to-the-quotient.md",
+      "narrative": null,
+      "content": "Descent to the quotient\nProposition 4.2.1. The functor dGT ′ descends from Tn to the quotient Symn, where we call it\nsimply dGT .\nProof. Read the following Lemmas 4.2.2, 4.2.3, 4.2.4, 4.2.5 and 4.2.6.\nLemma 4.2.2. We ﬁrst check the relation in Equation (2.2.4).\ndGT ′\n\n\n\n= dGT ′\n\n\n\n\n\n= dGT ′\n\n\n\n.\ndGT ′\n\n\n\n= dGT ′\n\n\n\n\n\n= dGT ′\n\n\n\n.\nProof. This is direct from the deﬁnitions in Equation (4.1.2), and using the fact that we can\nstraighten strands in the target category Symn−1.\nLemma 4.2.3. Next, the relations in Equation (2.2.5).\ndGT ′\n\u0012\n\u0013\n= dGT ′\n\u0012\n\u0013\n.\ndGT ′\n \n!\n= dGT ′",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-005",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 41,
+      "pageEnd": 41,
+      "target": "../tables/table-5.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Calculations on small webs",
+      "pageStart": 42,
+      "pageEnd": 43,
+      "target": "../sections/sec-019-calculations-on-small-webs.md",
+      "narrative": null,
+      "content": "Calculations on small webs\nWe’ll begin with some calculations of dGT on the ﬂow vertices introduced in §2.3.\ndGT\n\n\n\n= (−1)a\n\n\n+ (−1)n+b\n+ q−a\n\n\ndGT\n\n\n\n= (−1)a\n\n\n\n+ (−1)n+bqb\n+\n\n\n\ndGT\n\n\n\n\n\n= (−1)a\n\n\n\n+ (−1)n+bqb\n+\n\n\n\ndGT\n\n\n\n\n\n= (−1)a\n\n\nqa\n+\n+ (−1)n+bqa−n\n\n\n\nWe’ll also need the following formulas for two vertex webs:\ndGT\n\n\n\n=\n+\n+ q−a\n+\n+\n+ q−a\n+ (−1)b+cqb\n(4.3.1)\n37\ndGT\n\n\n\n\n\n\n\n= qb\n+\n+\n+\n+\n+ qb\n+ (−1)a+cqb+c−n\n(4.3.2)",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A path model, and polygons.",
+      "pageStart": 43,
+      "pageEnd": 47,
+      "target": "../sections/sec-020-a-path-model-and-polygons.md",
+      "narrative": null,
+      "content": "A path model, and polygons.\nCall a diagram in Symn in which all vertices are ﬂow vertices and there are no tags (except\nthose implicitly hidden inside the vertices) a ﬂow diagram. In particular, the ﬂow vertices\nthemselves, and the P- and Q-polygons described in §2.4 are ﬂow diagrams. A reduction\npath on a ﬂow diagram is some disjoint union of cycles and paths beginning and ending\nat the boundary of the diagram, always matching the orientations on the edges of the\ndiagram. We then notice that if v is a ﬂow vertex, the three terms of dGT (v) correspond\nto the three reduction paths on the vertex",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Describing the kernel",
+      "pageStart": 47,
+      "pageEnd": 47,
+      "target": "../sections/sec-021-describing-the-kernel.md",
+      "narrative": null,
+      "content": "Finally, in this chapter we’ll use the methods developed to this point to try to pin\ndown the kernel of the representation functor. In particular, Theorems 5.1.1, 5.2.1 and 5.3.2,\nstated in the three subsequent sections, describe particular classes of relations amongst\ndiagrams. Theorems 5.2.1 and 5.3.2 additionally rule out any other similar relations.\n5.1",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The I=H relations",
+      "pageStart": 47,
+      "pageEnd": 48,
+      "target": "../sections/sec-022-the-ih-relations.md",
+      "narrative": null,
+      "content": "Theorem 5.1.1. For each a, b, c ∈{0, . . . , n} with a + b + c ≤n, there’s an identity\n= (−1)(n+1)a\n,\n(5.1.1)\nand another\n= (−1)(n+1)a\n.\n(5.1.2)\nThe proof appears in §5.7. Remark. It’s somewhat unfortunate that there’s a sign\nhere in the ﬁrst place, and that it depends unsymmetrically on the parameters. (See also\n§6.1 and §6.3, for a discussion of sign differences between my setup and previous work.)\nReplacing the vertices in Equation (5.1.1) with standard ones, we can equivalently write\nthis identity in the following four ways (obtaining each by ﬂipping tags, per Equation\n(2.2.9)):\n= (−1)(n+1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The square-switch relations",
+      "pageStart": 48,
+      "pageEnd": 49,
+      "target": "../sections/sec-023-the-square-switch-relations.md",
+      "narrative": null,
+      "content": "The square-switch relations\nWe can now state the ‘square switch’ relations, which essentially say that every P-type\nsquare can be written as a linear combination of Q-type squares, as vice versa. (Refer back\nto §2.4 for the deﬁnitions of P- and Q-polygons.)\nTheorem 5.2.1. The subspace (SS for ‘square switch’)\nSSn\na,b =\n\n\n\n\n\n\n\n\n\n\n\n\n\nspanA\n(\nPn\na,b;l −\nmin b\nX\nm=max a\n\u0014n + Σa −Σb\nm + l −Σb\n\u0015\nq\nQn\na,b;m\n)min a+n\nl=max b\nif n + Σa −Σb ≥0\nspanA\n(\nQn\na,b;l −\nn+min a\nX\nm=max b\n\u0014 Σb −n −Σa\nm + l −Σa −n\n\u0015\nq\nPn\na,b;m\n)min b\nl=max a\nif n + Σa −Σb ≤0\nof APn\na,b + AQn\na,b ⊂HomSymn(∅, L(a, b))",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/figure-img-p049-1",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 49,
+      "pageEnd": 49,
+      "target": "../images/img-p049-1.png",
+      "narrative": "not-authored",
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Kekulé relations",
+      "pageStart": 49,
+      "pageEnd": 51,
+      "target": "../sections/sec-024-the-kekulé-relations.md",
+      "narrative": null,
+      "content": "The Kekul´e relations\nFriedrich August Kekul´e is generally thought to have been the ﬁrst to suggest the cyclic\nstructure of the benzene molecule [38]. A simplistic description of the benzene molecule is\nas the quantum superposition of two mesomers, each with alternating double bonds\n.\nThe similarity to the relation between the two hexagonal diagrams in Sym4/ ker,\n+\n=\n+\n(5.3.1)\ndiscovered by Kim [21], prompted Kuperberg to suggest the name ‘Kekul´e relation’, even\nthough in my classiﬁcation all of the relations for Uq(sl2) and Uq(sl3) are also of this type!\nIn the following, we’ll use the conv",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "More about squares",
+      "pageStart": 51,
+      "pageEnd": 51,
+      "target": "../sections/sec-025-more-about-squares.md",
+      "narrative": null,
+      "content": "More about squares\nTheorem 5.4.1. Further, when n + Σa −Σb ≥0, the space AQRn\na,b of relations amongst the Q-\nsquares becomes 0, and in fact APRn\na,b ⊂SSn\na,b. (Conversely, when n+Σa−Σb ≤0, APRn\na,b = 0\nand AQRn\na,b ⊂SSn\na,b.) When n + Σa −Σb ≥0, deﬁning\nSS′n\na,b = spanA\n(\nQn\na,b;m −\nn+min a\nX\nl=n+Σa−m\n(−1)m+l+n+Σa\n\u0014m + l −1 −Σb\nm + l −n −Σa\n\u0015\nq\nPn\na,b;l\n)min b\nm=max a\nwe ﬁnd that SSn\na,b = APRn\na,b ⊕SS′n\na,b. When n + Σa −Σb ≤0, we deﬁne instead\nSS′n\na,b = spanA\n(\nPn\na,b;m −\nmin b\nX\nl=Σb−m\n(−1)m+l+Σb\n\u0014m + l −n −1 −Σa\nm + l −Σb\n\u0015\nq\nQn\na,b;l\n)min a+n\nm=max b\nand ﬁnd that SSn\na,b = AQRn\na,b ⊕SS′",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A conjecture",
+      "pageStart": 51,
+      "pageEnd": 52,
+      "target": "../sections/sec-026-a-conjecture.md",
+      "narrative": null,
+      "content": "A conjecture\nI wish I could prove the following\nConjecture. The kernel of the representation functor is generated, as a pivotal category ideal, by\nthe elements described in Theorems 5.1.1, 5.2.1 and 5.3.2.\nEvidence. First of all, we have Corollary 5.4.2, which conﬁrms that the conjecture holds for\ndiagrams with at most four boundary points.\nSecond, Theorem 5.3.2 tells us more than simply that certain elements are in the\nkernel; it tells us exactly the kernel of the representation functor when restricted to dia-\ngrams with a single (hexagonal or bigger) polygonal face. Any relations not generat",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Examples: Uq(sln), for n=2,3,4 and 5.",
+      "pageStart": 52,
+      "pageEnd": 58,
+      "target": "../sections/sec-027-examples-uqsln-for-n234-and-5.md",
+      "narrative": null,
+      "content": "For each n, we can enumerate the ﬁnite list of examples of each of the three families of re-\nlations. To enumerate APRn relations, we ﬁnd each set of ﬂow labels (a, b) such that every\nelement of L(a, b) is between 1 and n −1 inclusive, and dim APRn\na,b = n + Σa −Σb > 0.\nWhen sets of ﬂow labels (a, b) and (rotlk(a), rotlk(b)) differ by a cyclic permutation, we’ll\nonly discuss the lexicographically smaller one. There’s no need to separately enumerate\nthe AQRn relations; they’re just rotations of the APRn relations. To enumerate SSn re-\nlations, we’ll do this same, but weakening the inequality to",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-006",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 53,
+      "pageEnd": 53,
+      "target": "../tables/table-6.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-007",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 54,
+      "pageEnd": 54,
+      "target": "../tables/table-7.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-008",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 55,
+      "pageEnd": 55,
+      "target": "../tables/table-8.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-009",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 56,
+      "pageEnd": 56,
+      "target": "../tables/table-9.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-010",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 57,
+      "pageEnd": 57,
+      "target": "../tables/table-10.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Proofs of Theorems 5.1.1, 5.2.1 and 5.3.2",
+      "pageStart": 58,
+      "pageEnd": 72,
+      "target": "../sections/sec-028-proofs-of-theorems-511-521-and-532.md",
+      "narrative": null,
+      "content": "Proofs of Theorems 5.1.1, 5.2.1 and 5.3.2\n5.7.1\nThe I = H relations\nProof of Theorem 5.1.1. We’ll just show the calculation for Equation (5.1.1), with ‘merging’\nvertices; the calculation for Equation (5.1.2) is identical. It’s an easy induction, beginning\nby calculating dGT of both sides, using the calculations from §4.3.\ndGT\n\n\n\n\n\n\n\n\n\n= (−1)c\n+ (−1)n+b+cq−a\n+\n+ (−1)bq−a−b\n+ (−1)b\n,\nwhile\ndGT\n\n\n\n\n\n\n\n\n\n= (−1)n+a+c\n+ (−1)n+a+b+cq−a\n+\n+ (−1)a+bq−a−b\n+ (−1)a+b\n53\n= (−1)n(a−1)(−1)n+a+c\n+ (−1)na(−1)n+a+b+cq−a\n+\n+ (−1)na(−1)a+bq−a−b\n+ (−1)na(−1)a+b\n,\nwhich differs by exactly an ove",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-011",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 71,
+      "pageEnd": 71,
+      "target": "../tables/table-11.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Relationships with previous work",
+      "pageStart": 72,
+      "pageEnd": 72,
+      "target": "../sections/sec-029-relationships-with-previous-work.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Temperley-Lieb category",
+      "pageStart": 72,
+      "pageEnd": 72,
+      "target": "../sections/sec-030-the-temperley-lieb-category.md",
+      "narrative": null,
+      "content": "The Temperley-Lieb category\nThe usual Temperley-Lieb category (equivalently, the Kauffman bracket skein module) has\nunoriented strands, and a ‘loop value’ of −[2]q. The category for Uq(sl2) described here has\noriented strands, and a ‘loop value’ of [2]q, along with orientation reversing ‘tags’, which\nthemselves can be ﬂipped for a sign. Nevertheless, the categories are equivalent, as de-\nscribed below (in parallel with a description of the relationship between my category for\nUq(sl4) and Kim’s previous conjectured one) in §6.4. The modiﬁcation of Khovanov homol-\nogy described by myself and Kev",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Kuperberg's spider for Uq(sl3)",
+      "pageStart": 72,
+      "pageEnd": 73,
+      "target": "../sections/sec-031-kuperbergs-spider-for-uqsl3.md",
+      "narrative": null,
+      "content": "Kuperberg’s work on Uq(sl3) is stated in the language of spiders. These are simply (strict)\npivotal categories, with an alternative set of operations emphasised; instead of composi-\ntion and tensor product, ‘stitch’ and ‘join’. Further, in a spider the isomorphisms such as\nHom(a, b ⊗c) ∼= Hom(a ⊗c∗, b) are replaced with identiﬁcations.In this and the following\nsections, I’ll somewhat freely mix vocabularies.\nIn his work, the only edges that appear are edges labelled by 1, and there are\nno tags. As previously pointed out, the only trivalent vertices in my construction at n =\n3 involve three edg",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Kim's proposed spider for Uq(sl4)",
+      "pageStart": 73,
+      "pageEnd": 73,
+      "target": "../sections/sec-032-kims-proposed-spider-for-uqsl4.md",
+      "narrative": null,
+      "content": "In the ﬁnal chapter of his Ph.D. thesis, Kim [21] conjectured relations for the Uq(sl4) spider.\nThese relations agree exactly with mine at n = 4. He discovered his relations by calculating\nthe dimensions of some small Uq(sl4) invariant spaces. As soon as it’s possible to write\ndown more diagrams with a given boundary than the dimension of the corresponding\nspace in the representation theory, there must be linear combinations of these diagrams\nin the kernel. Consistency conditions coming from composing with ﬁxed diagrams which\nreduce the size of the boundary enabled him to pin down all the coef",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Tags and orientations",
+      "pageStart": 73,
+      "pageEnd": 74,
+      "target": "../sections/sec-033-tags-and-orientations.md",
+      "narrative": null,
+      "content": "Tags and orientations\nIn this section I’ll describe an equivalence between my categories and the categories pre-\nviously described for n = 2, in §6.1 and for n = 4, in §6.3. The description will also\nencompass the equivalence described for n = 3 in §6.2; I’m doing these separately because\nfurther complications arise when n is even.\nThe usual spider for Uq(sl2), the Temperley-Lieb category, has unoriented edges.\nSimilarly, Kim’s proposed spider for Uq(sl4) does not specify orientations on the ‘thick’\nedges, that is, those edges labelled by 2. Moreover, as in Kuperberg’s Uq(sl3) spider, only\na s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Murakami, Ohtsuki and Yamada's trivalent graph invariant",
+      "pageStart": 74,
+      "pageEnd": 75,
+      "target": "../sections/sec-034-murakami-ohtsuki-and-yamadas-trivalent-graph-inv.md",
+      "narrative": null,
+      "content": "In [27], Murakami, Ohtsuki and Yamada (MOY, hereafter) deﬁne an invariant of closed\nknotted trivalent graphs, which includes as a special case the HOMFLYPT polynomial.2\nTheir graphs carry oriented edge labels, and the trivalent vertices are exactly as my ‘ﬂow\nvertices’. (They don’t have ‘tags’.) They don’t make any explicit connection with Uq(sln)\nrepresentation theory, although this is certainly their motivation. In fact, they say:\nWe also note that our graph invariant may be obtained (not checked yet) by\ndirect computations of the universal R-matrix. But the advantage of our deﬁ-\nnition is t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Jeong and Kim on Uq(sln)",
+      "pageStart": 75,
+      "pageEnd": 75,
+      "target": "../sections/sec-035-jeong-and-kim-on-uqsln.md",
+      "narrative": null,
+      "content": "Jeong and Kim on Uq(sln)\nIn [11], Jeong and Kim independently discovered a result analogous to both cases of Theo-\nrem 5.2.1, using a dimension counting argument to show that there must be such relations,\nand ﬁnding coefﬁcients by gluing on other small webs. (Of course, they published ﬁrst,\nand have priority on that theorem.) They never describe an explicit map from trivalent\nwebs to the representation theory of Uq(sln), however; they posit relations for loops and\nbigons, and I = H relations, which differ from ours up to signs, and use these to show\nthat the relations of Theorem 5.2.1 must hol",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Other work",
+      "pageStart": 75,
+      "pageEnd": 77,
+      "target": "../sections/sec-036-other-work.md",
+      "narrative": null,
+      "content": "Other work\nSikora, in [34], deﬁnes an invariant of oriented n-valent braided ribbon graphs. His graphs\ndo not have labels on the edges, and allow braidings of edges. The invariant is deﬁned by\nsome local relations, including some normalisations, a ‘traditional skein relation’ for the\nbraiding,\nand a relation expressing a pair of n-valent vertices as a linear combination of braids\n.\nEasily, every closed graph evaluates to a number: the second relation above lets you re-\nmove all vertices, resulting in a linear combination of links, which can be evaluated via the\nﬁrst relation. He further explai",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Future directions",
+      "pageStart": 77,
+      "pageEnd": 80,
+      "target": "../sections/sec-037-future-directions.md",
+      "narrative": null,
+      "content": "Sad though it is to say, I’ve barely scratched the surface here. There are a number\nof obvious future directions.\n• Prove Conjecture 5.5; that the whole kernel of Rep is generated by the relations I’ve\ndescribed via tensor product and composition.\n• Try to ﬁnd a ‘conﬂuent’ set of relations, according to the deﬁnition of [35]. There’s\nno obvious basis of diagrams modulo the relations I’ve given, for n ≥4; this is\nessentially just saying that the relations I’ve presented are not conﬂuent.\n• Find an evaluation algorithm; that is, describe how to use the relations given here to\nevaluate any closed",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-012",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 78,
+      "pageEnd": 78,
+      "target": "../tables/table-12.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bibliography",
+      "pageStart": 80,
+      "pageEnd": 83,
+      "target": "../sections/sec-038-bibliography.md",
+      "narrative": null,
+      "content": "Bibliography\n[1] Dror Bar-Natan. Fast Khovanov Homology Computations. arXiv:math.GT/0606318.\n[2] John W. Barrett and Bruce W. Westbury. Spherical categories. Adv. Math., 143(2):357–\n375, 1999. arXiv:hep-th/9310164.\n[3] Christian Blanchet. Hecke algebras, modular categories and 3-manifolds quantum\ninvariants. Topology, 39(1):193–223, 2000. MR1710999.\n[4] Vyjayanthi Chari and Andrew Pressley. A guide to quantum groups. Cambridge Uni-\nversity Press, Cambridge, 1994. MR1300632.\n[5] Vyjayanthi Chari and Andrew Pressley. personal communication, June 2005.\n[6] Peter J. Freyd and David N. Yetter. Brai",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-013",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 80,
+      "pageEnd": 82,
+      "target": "../tables/table-13.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Appendices",
+      "pageStart": 83,
+      "pageEnd": 83,
+      "target": "../sections/sec-039-appendices.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Boring q-binomial identities",
+      "pageStart": 83,
+      "pageEnd": 85,
+      "target": "../sections/sec-040-boring-q-binomial-identities.md",
+      "narrative": null,
+      "content": "Boring q-binomial identities\nIn this section we’ll prove some q-binomial identities needed in various proofs in the body\nof the thesis. The identities are sufﬁciently complicated that I’ve been unable to ﬁnd com-\nbinatorial arguments for them. Instead, we’ll make use of the Zeilberger algorithm, de-\nscribed in [31]. In particular, we’ll use the Mathematica‘ implementation in [30, 33], and\nthe implementation of the q-analogue of the Zeilberger algorithm described in [29, 32].\nIf you’re unhappy with the prospect of these identities being proved with com-\nputer help, you should read Donald Knuth’",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Uq(sln) spider cheat sheet.",
+      "pageStart": 85,
+      "pageEnd": 91,
+      "target": "../sections/sec-041-the-uqsln-spider-cheat-sheet.md",
+      "narrative": null,
+      "content": "The Uq(sln) spider cheat sheet.\nA.2.1\nThe diagrammatic category, §2.2.\nGenerators.\n,\n,\n,\nfor each a = 1, . . . , n −1,\n,\n,\n,\nand\n80\nfor each a = 1, . . . , n −1, and\nand\nfor 0 ≤a, b, c ≤n, with a + b + c = n.\nRelations: planar isotopy.\n=\n=\n=\n=\n=\n=\n=\n=\nRelations: (anti-)symmetric duality.\n= (−1)(n+1)a\n= (−1)(n+1)a\nRelations: degeneration.\n=\n=\n81\nA.2.2\nThe map from diagrams to representation theory, §3.6.\nRep\n\n\n\n=\nRep\n\n\n\n=\nRep\n \n!\n=\nRep\n \n!\n=\nRep\n \n!\n= (−1)(n+1)a\nRep\n \n!\n= (−1)(n+1)a\nRep\n\u0010\n\u0011\n=\nRep\n\u0010\n\u0011\n=\nRep\n\u0010\n\u0011\n=\nRep\n\u0010\n\u0011\n=\nA.2.3\nThe diagrammatic Gel‘fand-Tsetlin functor, §4.\nPairings and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-014",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 86,
+      "pageEnd": 86,
+      "target": "../tables/table-14.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-015",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 88,
+      "pageEnd": 88,
+      "target": "../tables/table-15.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-016",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 89,
+      "pageEnd": 89,
+      "target": "../tables/table-16.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-0704.1503v2/blocks/table-017",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 91,
+      "pageEnd": 91,
+      "target": "../tables/table-17.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    }
+  ]
+}

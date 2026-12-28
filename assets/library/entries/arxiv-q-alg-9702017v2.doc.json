@@ -171,11 +171,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "skein theory",
+          "term": "hecke algebra",
           "heading": true
         },
         {
-          "term": "hecke algebra",
+          "term": "skein theory",
           "heading": true
         },
         {
@@ -327,11 +327,11 @@
           "heading": false
         },
         {
-          "term": "extreme rectangle",
+          "term": "meλ mλeλ",
           "heading": false
         },
         {
-          "term": "meλ mλeλ",
+          "term": "extreme rectangle",
           "heading": false
         },
         {
@@ -343,7 +343,7 @@
           "heading": false
         },
         {
-          "term": "skein element",
+          "term": "blackboard framing",
           "heading": false
         }
       ],

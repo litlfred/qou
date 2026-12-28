@@ -31,7 +31,7 @@
     "habiro-ring",
     "jackson-derivative"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.ViscosityRoutes.nu_eq_zero_of_stable_on_unbounded_ladder",
+  "leanRef": "qou:QOU.FluidDynamics.ViscosityRoutes.viscosity_half_not_forced",
   "text": "viscosity-half-not-forced.md",
   "provenance": "authored"
 }

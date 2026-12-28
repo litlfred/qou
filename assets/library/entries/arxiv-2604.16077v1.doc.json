@@ -818,7 +818,7 @@
           "heading": false
         },
         {
-          "term": "itemize item",
+          "term": "pseudo-developing map",
           "heading": false
         }
       ],
@@ -1233,11 +1233,11 @@
           "heading": false
         },
         {
-          "term": "equation eqref",
+          "term": "lbrace begin",
           "heading": false
         },
         {
-          "term": "lbrace begin",
+          "term": "equation eqref",
           "heading": false
         },
         {
@@ -1365,11 +1365,11 @@
           "heading": false
         },
         {
-          "term": "color blue",
+          "term": "fill red",
           "heading": false
         },
         {
-          "term": "fill red",
+          "term": "color blue",
           "heading": false
         },
         {

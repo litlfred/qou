@@ -8,7 +8,8 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
       "name": "sim-braid-closure",
       "path": "simulators/braid_closure.html",
-      "assetRole": "simulator"
+      "assetRole": "simulator",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/simulators"
     }
   ]
 }

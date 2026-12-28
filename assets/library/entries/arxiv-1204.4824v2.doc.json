@@ -1062,11 +1062,11 @@
           "heading": false
         },
         {
-          "term": "bps webs",
+          "term": "path tilde",
           "heading": false
         },
         {
-          "term": "path tilde",
+          "term": "bps webs",
           "heading": false
         },
         {
@@ -2525,12 +2525,12 @@
           "heading": false
         },
         {
-          "term": "flat",
-          "heading": true
-        },
-        {
           "term": "bar sigma",
           "heading": false
+        },
+        {
+          "term": "flat",
+          "heading": true
         },
         {
           "term": "moduli",
@@ -2717,11 +2717,11 @@
           "heading": false
         },
         {
-          "term": "variations delta",
+          "term": "wedge delta",
           "heading": false
         },
         {
-          "term": "wedge delta",
+          "term": "variations delta",
           "heading": false
         },
         {

@@ -1096,11 +1096,11 @@
           "heading": false
         },
         {
-          "term": "equiv-cumulants",
+          "term": "mathrm orbits",
           "heading": false
         },
         {
-          "term": "mathrm orbits",
+          "term": "equiv-cumulants",
           "heading": false
         }
       ],
@@ -1144,11 +1144,11 @@
           "heading": false
         },
         {
-          "term": "theo",
+          "term": "prod left",
           "heading": false
         },
         {
-          "term": "prod left",
+          "term": "theo",
           "heading": false
         }
       ],

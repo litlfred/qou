@@ -1098,7 +1098,7 @@
           "heading": false
         },
         {
-          "term": "ref bethe",
+          "term": "max sim",
           "heading": false
         }
       ],
@@ -1425,11 +1425,11 @@
           "heading": false
         },
         {
-          "term": "thermal equilibrium",
+          "term": "darker blue",
           "heading": false
         },
         {
-          "term": "darker blue",
+          "term": "thermal equilibrium",
           "heading": false
         }
       ],
@@ -2373,7 +2373,7 @@
           "heading": false
         },
         {
-          "term": "measurements",
+          "term": "complexity",
           "heading": false
         }
       ],
@@ -2745,12 +2745,12 @@
       "heading": false
     },
     {
-      "term": "relative complexity",
-      "heading": true
-    },
-    {
       "term": "complexity metric",
       "heading": false
+    },
+    {
+      "term": "relative complexity",
+      "heading": true
     },
     {
       "term": "complexity space",

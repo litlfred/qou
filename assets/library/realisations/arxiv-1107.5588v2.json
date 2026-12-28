@@ -64,16 +64,7 @@
       "layer": "L2",
       "text": "**`Ψ_q` is characterised up to a constant by the difference relation.** The solutions are\nexactly the multiples `c Ψ_q`, and `c` is the constant term."
      },
-     "usedBy": [
-      {
-       "label": "prop:formal-q-exponential-psi",
-       "title": "The Fock–Goncharov $q$-exponential $\\\\Psi_q$: difference equation, inverse, product and logarithmic derivative",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/quantum-observable-universes/formal-q-exponential-psi.ts",
-       "how": "formalises",
-       "href": "en/quantum-observable-universe/#prop:formal-q-exponential-psi"
-      }
-     ]
+     "usedBy": []
     },
     {
      "layer": "L3",
@@ -988,27 +979,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

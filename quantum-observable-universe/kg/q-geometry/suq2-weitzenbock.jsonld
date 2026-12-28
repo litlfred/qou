@@ -29,7 +29,7 @@
     "casimir",
     "q-deformation"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.SUq2Weitzenbock.weitzenbock",
+  "leanRef": "qou:QOU.QuantumGroup.SUq2Weitzenbock.suq2_weitzenbock",
   "text": "suq2-weitzenbock.md",
   "provenance": "authored"
 }

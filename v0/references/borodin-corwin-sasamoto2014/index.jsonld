@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/borodin-corwin-sasamoto2014",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "From duality to determinants for q-TASEP and ASEP",
+  "dcterms:creator": [
+    "Borodin, Alexei",
+    "Corwin, Ivan",
+    "Sasamoto, Tomohiro"
+  ],
+  "dcterms:issued": "2014",
+  "dcterms:isPartOf": "Annals of Probability",
+  "bibo:volume": "42",
+  "bibo:issue": "6",
+  "bibo:pages": "2314-2382",
+  "bibo:doi": "10.1214/13-AOP868",
+  "dcterms:identifier": "https://arxiv.org/abs/1207.5035"
+}

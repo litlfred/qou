@@ -414,12 +414,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "numerical analysis",
-          "heading": true
-        },
-        {
           "term": "mathbb subseteq",
           "heading": false
+        },
+        {
+          "term": "numerical analysis",
+          "heading": true
         },
         {
           "term": "flag mathbb",
@@ -538,7 +538,7 @@
           "heading": false
         },
         {
-          "term": "tangent2a",
+          "term": "geodesics",
           "heading": false
         }
       ],

@@ -332,12 +332,12 @@
           "heading": false
         },
         {
-          "term": "similarity",
-          "heading": true
-        },
-        {
           "term": "cone angles",
           "heading": false
+        },
+        {
+          "term": "similarity",
+          "heading": true
         },
         {
           "term": "angle delta",

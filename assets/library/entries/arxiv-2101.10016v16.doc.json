@@ -1654,11 +1654,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ribbon equivalence",
+          "term": "sln",
           "heading": true
         },
         {
-          "term": "sln",
+          "term": "ribbon equivalence",
           "heading": true
         },
         {
@@ -2442,12 +2442,12 @@
       "heading": false
     },
     {
-      "term": "category tensor",
-      "heading": true
-    },
-    {
       "term": "quasi-hopf structure",
       "heading": false
+    },
+    {
+      "term": "category tensor",
+      "heading": true
     },
     {
       "term": "weak hopf",

@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular",
     "papers/quantum-observable-universe/blocks/def-observable-mtc"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.isModularFamily_of_isPrimitiveRoot",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.observable_mtc_modular",
   "leanVerified": true,
   "text": "observable-mtc-modular-proof.md",
   "provenance": "authored"

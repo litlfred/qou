@@ -461,7 +461,7 @@
           "heading": false
         },
         {
-          "term": "color",
+          "term": "babu",
           "heading": false
         }
       ],
@@ -748,11 +748,11 @@
           "heading": true
         },
         {
-          "term": "proton decaying",
+          "term": "uniﬁcation models",
           "heading": false
         },
         {
-          "term": "uniﬁcation models",
+          "term": "proton decaying",
           "heading": false
         },
         {
@@ -944,11 +944,11 @@
           "heading": false
         },
         {
-          "term": "dangerous proton",
+          "term": "multiplets like",
           "heading": false
         },
         {
-          "term": "multiplets like",
+          "term": "dangerous proton",
           "heading": false
         },
         {
@@ -1195,15 +1195,11 @@
           "heading": false
         },
         {
-          "term": "proton",
-          "heading": true
-        },
-        {
-          "term": "proton lifetimes",
+          "term": "gut-scale threshold",
           "heading": false
         },
         {
-          "term": "gut-scale threshold",
+          "term": "proton lifetimes",
           "heading": false
         },
         {
@@ -1212,6 +1208,10 @@
         },
         {
           "term": "d-t splitting",
+          "heading": false
+        },
+        {
+          "term": "decay lifetimes",
           "heading": false
         }
       ],

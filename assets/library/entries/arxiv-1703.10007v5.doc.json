@@ -742,11 +742,11 @@
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "markov processes",
           "heading": false
         },
         {
-          "term": "markov processes",
+          "term": "ising model",
           "heading": false
         },
         {
@@ -861,11 +861,11 @@
           "heading": false
         },
         {
-          "term": "particle systems",
+          "term": "𝑆λ",
           "heading": false
         },
         {
-          "term": "𝑆λ",
+          "term": "particle systems",
           "heading": false
         }
       ],
@@ -3627,8 +3627,8 @@
       "heading": false
     },
     {
-      "term": "monotone interacting",
-      "heading": true
+      "term": "finite markov",
+      "heading": false
     }
   ],
   "pageLabels": [

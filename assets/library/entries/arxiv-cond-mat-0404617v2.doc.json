@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "massachusetts",
+          "term": "cond-mat",
           "heading": false
         },
         {
-          "term": "cond-mat",
+          "term": "massachusetts",
           "heading": false
         },
         {
@@ -367,11 +367,11 @@
           "heading": true
         },
         {
-          "term": "electric ﬂux",
+          "term": "string-net picture",
           "heading": false
         },
         {
-          "term": "string-net picture",
+          "term": "electric ﬂux",
           "heading": false
         },
         {
@@ -538,11 +538,11 @@
           "heading": false
         },
         {
-          "term": "ﬂux operator",
+          "term": "topo logical",
           "heading": false
         },
         {
-          "term": "topo logical",
+          "term": "phases satisfying",
           "heading": false
         }
       ],
@@ -1025,11 +1025,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "unfattened lattice",
           "heading": false
         },
         {
-          "term": "unfattened lattice",
+          "term": "phys",
           "heading": false
         },
         {

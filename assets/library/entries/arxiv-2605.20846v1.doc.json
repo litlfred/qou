@@ -771,11 +771,11 @@
           "heading": false
         },
         {
-          "term": "overline circ",
+          "term": "circ left",
           "heading": false
         },
         {
-          "term": "circ left",
+          "term": "overline circ",
           "heading": false
         },
         {
@@ -986,11 +986,11 @@
           "heading": false
         },
         {
-          "term": "omega bord",
+          "term": "sub-operad operatorname",
           "heading": false
         },
         {
-          "term": "sub-operad operatorname",
+          "term": "omega bord",
           "heading": false
         }
       ],
@@ -1045,11 +1045,11 @@
           "heading": true
         },
         {
-          "term": "quotient category",
+          "term": "homs",
           "heading": false
         },
         {
-          "term": "homs",
+          "term": "quotient category",
           "heading": false
         },
         {
@@ -1093,11 +1093,11 @@
           "heading": false
         },
         {
-          "term": "segal spaces",
+          "term": "jacob lurie",
           "heading": false
         },
         {
-          "term": "jacob lurie",
+          "term": "segal spaces",
           "heading": false
         },
         {

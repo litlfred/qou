@@ -8,7 +8,8 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
       "name": "sim-double-slit-simulator",
       "path": "simulators/double_slit_simulator.html",
-      "assetRole": "simulator"
+      "assetRole": "simulator",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/simulators"
     }
   ]
 }

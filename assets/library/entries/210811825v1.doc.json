@@ -483,11 +483,11 @@
           "heading": false
         },
         {
-          "term": "poincaré disk",
+          "term": "angled hyperbolic",
           "heading": false
         },
         {
-          "term": "angled hyperbolic",
+          "term": "poincaré disk",
           "heading": false
         }
       ],
@@ -627,11 +627,11 @@
           "heading": false
         },
         {
-          "term": "reversing isometries",
+          "term": "non-elliptic sum",
           "heading": false
         },
         {
-          "term": "non-elliptic sum",
+          "term": "reversing isometries",
           "heading": false
         }
       ],
@@ -711,11 +711,11 @@
           "heading": false
         },
         {
-          "term": "bold",
+          "term": "tessellation",
           "heading": false
         },
         {
-          "term": "tessellation",
+          "term": "bold",
           "heading": false
         }
       ],

@@ -791,8 +791,8 @@
           "heading": false
         },
         {
-          "term": "dii",
-          "heading": false
+          "term": "coxeter",
+          "heading": true
         }
       ],
       "extract": "Recall that the transpositions si from claim (3) of Proposition 4.1 are Coxeter transpositions. In order to emphasize their role in the context of this section (as operations on weights α), we call them admissible transpositions. Admissible trans- positions preserve the set Spec (n) and the set Cont (n) deﬁned in the next section. The two cases of this proposition correspond to the cases of chain and square from",

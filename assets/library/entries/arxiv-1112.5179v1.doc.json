@@ -662,11 +662,11 @@
           "heading": false
         },
         {
-          "term": "theory mathcal",
+          "term": "class mathcal",
           "heading": false
         },
         {
-          "term": "class mathcal",
+          "term": "theory mathcal",
           "heading": false
         },
         {
@@ -950,11 +950,11 @@
           "heading": false
         },
         {
-          "term": "glueops",
+          "term": "chern-simons partition",
           "heading": false
         },
         {
-          "term": "chern-simons partition",
+          "term": "glueops",
           "heading": false
         },
         {
@@ -994,11 +994,11 @@
           "heading": true
         },
         {
-          "term": "polarization widetilde",
+          "term": "mathcal delta",
           "heading": false
         },
         {
-          "term": "mathcal delta",
+          "term": "polarization widetilde",
           "heading": false
         },
         {

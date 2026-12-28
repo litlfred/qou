@@ -840,6 +840,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "k2σ",
+          "heading": false
+        },
+        {
           "term": "right-handed fermion",
           "heading": false
         },
@@ -866,10 +870,6 @@
         {
           "term": "entanglement",
           "heading": true
-        },
-        {
-          "term": "two-qubit state",
-          "heading": false
         }
       ],
       "extract": "ENTANGLEMENT AND MASSIVE PARTICLES The above has given us a way to interpret the degrees of freedom contained within a single octonionic qubit as the left-handed part of one generation of the fermion content of the Standard Model, transforming under the gauge symmetry SU(3) × SU(2) × U(1)/Z6 in the appropriate way, after singling out a complex direction and splitting O into C ⊕C3. However, some ambiguity still",

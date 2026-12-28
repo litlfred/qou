@@ -414,15 +414,15 @@
           "heading": false
         },
         {
-          "term": "h-d",
-          "heading": false
-        },
-        {
           "term": "cow",
           "heading": false
         },
         {
           "term": "lch",
+          "heading": false
+        },
+        {
+          "term": "vdenote",
           "heading": false
         }
       ],
@@ -1243,11 +1243,11 @@
           "heading": false
         },
         {
-          "term": "alb",
+          "term": "vity",
           "heading": false
         },
         {
-          "term": "bpr",
+          "term": "alb",
           "heading": false
         }
       ],

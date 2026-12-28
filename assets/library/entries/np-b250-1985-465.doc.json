@@ -1250,7 +1250,7 @@
           "heading": false
         },
         {
-          "term": "iap",
+          "term": "mpa",
           "heading": false
         }
       ],
@@ -1369,11 +1369,11 @@
           "heading": false
         },
         {
-          "term": "commit",
+          "term": "motion",
           "heading": false
         },
         {
-          "term": "motion",
+          "term": "commit",
           "heading": false
         }
       ],
@@ -2013,19 +2013,19 @@
           "heading": false
         },
         {
-          "term": "mass ratios",
-          "heading": false
-        },
-        {
           "term": "infrared stable",
           "heading": false
         },
         {
-          "term": "fixed ratios",
+          "term": "mass ratios",
           "heading": false
         },
         {
           "term": "infrared singularities",
+          "heading": false
+        },
+        {
+          "term": "fixed ratios",
           "heading": false
         },
         {
@@ -2206,12 +2206,12 @@
       "heading": false
     },
     {
-      "term": "experimental low-energy",
-      "heading": false
-    },
-    {
       "term": "perturbation theory",
       "heading": true
+    },
+    {
+      "term": "experimental low-energy",
+      "heading": false
     },
     {
       "term": "chiral transformation",

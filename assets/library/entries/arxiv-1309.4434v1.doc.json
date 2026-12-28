@@ -1,0 +1,871 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1309.4434v1",
+  "title": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+  "variant": "pdf",
+  "pages": 6,
+  "tocSource": "undetermined",
+  "tocMethod": "regex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 739,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "axial currents",
+          "heading": false
+        },
+        {
+          "term": "nucleon mass",
+          "heading": false
+        },
+        {
+          "term": "scalar interactions",
+          "heading": false
+        },
+        {
+          "term": "lattice qcd",
+          "heading": false
+        },
+        {
+          "term": "scalar charge",
+          "heading": false
+        },
+        {
+          "term": "pure qcd",
+          "heading": false
+        },
+        {
+          "term": "pole enhancement",
+          "heading": false
+        },
+        {
+          "term": "hadronic matrix",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:1309.4434v1 [hep-ph] 17 Sep 2013 Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics M. Gonz´alez-Alonso1,2 and J. Martin Camalich3 1Department of Physics, University of Wisconsin-Madison, 1150 University Ave., Madison, WI, 53706, USA 2INFN, Laboratori Nazionali di Frascati, I-00044 Frascati, Italy 3Department of Physics and Astronomy, University of Sussex, BN1 9QH, Brighton, UK",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-1309.4434v1/blocks/prose-page-001"
+      ]
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 743,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "isospin breaking",
+          "heading": false
+        },
+        {
+          "term": "nucleon mass",
+          "heading": false
+        },
+        {
+          "term": "average nucleon",
+          "heading": false
+        },
+        {
+          "term": "δmq",
+          "heading": false
+        },
+        {
+          "term": "scalar charges",
+          "heading": false
+        },
+        {
+          "term": "quark masses",
+          "heading": false
+        },
+        {
+          "term": "isospin symmetry",
+          "heading": false
+        },
+        {
+          "term": "differ ence",
+          "heading": false
+        }
+      ],
+      "extract": "⟨p(pp)|¯uγµd|n(pn)⟩= ¯up(pp) \u0014 gV (q2)γµ + ˜gT (V )(q2) 2MN σµνqν + ˜gS(q2) 2MN qµ \u0015 un(pn), (3) ⟨p(pp)|¯uγµγ5d|n(pn)⟩= ¯up(pp) \u0014 gA(q2)γµ + ˜gT (A)(q2) 2M N σµνqν + ˜gP (q2) 2MN qµ \u0015 γ5un(pn), (4) where up,n are the proton and neutron spinor amplitudes, MN the average nucleon mass and q the difference between the neutron and the proton momenta, q = pn −pp. The vec- tor and axial charges, gV and gA respectively, are",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-1309.4434v1/blocks/prose-page-002"
+      ]
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 834,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lqcd cvc",
+          "heading": false
+        },
+        {
+          "term": "lqcd calculations",
+          "heading": false
+        },
+        {
+          "term": "direct lqcd",
+          "heading": false
+        },
+        {
+          "term": "δmq",
+          "heading": false
+        },
+        {
+          "term": "lhpc",
+          "heading": false
+        },
+        {
+          "term": "isospin breaking",
+          "heading": false
+        },
+        {
+          "term": "mass difference",
+          "heading": false
+        },
+        {
+          "term": "quark mass",
+          "heading": false
+        }
+      ],
+      "extract": "TABLE I: Summary of results for the isospin breaking contribution to the nucleon mass difference in QCD δM QCD N . For comparison, we also show the results obtained using Eq. (8) (CVC) with the quark mass difference reported by FLAG [35] and the LQCD calculations of gS by the LHPC [15] and PNDME [14] collaborations. Type Label δM QCD N [MeV] Pheno WLCM [16] 2.59(47) LQCD NPLQCD [17] 2.26(57)(42) LQCD QCDSF-UKQCD",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-1309.4434v1/blocks/prose-page-003",
+        "library/arxiv-1309.4434v1/blocks/table-001"
+      ]
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 974,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lhc searches",
+          "heading": false
+        },
+        {
+          "term": "pseudoscalar interactions",
+          "heading": false
+        },
+        {
+          "term": "scalar interac",
+          "heading": false
+        },
+        {
+          "term": "fierz term",
+          "heading": false
+        },
+        {
+          "term": "fermi transitions",
+          "heading": false
+        },
+        {
+          "term": "interac tions",
+          "heading": false
+        },
+        {
+          "term": "scalar form",
+          "heading": false
+        },
+        {
+          "term": "decays",
+          "heading": false
+        }
+      ],
+      "extract": "to the direct calculations of δM QCD N and that the result from the PNDME collaboration marginally disagrees with the average in Eq. (11). Likewise, the application of PCAC through Eq. (10) yields the following result for the pseudoscalar charge gP = 349(9) , (13) where the error is entirely dominated by the error in mq = 3.42(9) MeV, value that is taken from the Nf = 2 + 1 FLAG average [35]. Notice the large",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-1309.4434v1/blocks/prose-page-004"
+      ]
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 746,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pseudoscalar charge",
+          "heading": false
+        },
+        {
+          "term": "pseudoscalar bilinear",
+          "heading": false
+        },
+        {
+          "term": "leptonic pion",
+          "heading": false
+        },
+        {
+          "term": "electron energy",
+          "heading": false
+        },
+        {
+          "term": "pcac",
+          "heading": false
+        },
+        {
+          "term": "pndme",
+          "heading": false
+        },
+        {
+          "term": "suppression",
+          "heading": false
+        },
+        {
+          "term": "lhc",
+          "heading": false
+        }
+      ],
+      "extract": "-0.01 -0.005 0 0.005 0.01 0.015 ε s This work PNDME’11 PNDME’13 LHPC’12 LHC’12 FIG. 2: (Color on-line) Bounds on ǫS at 90% CL from the measure- ment of bF in super-allowed pure Fermi transitions [43], Eq. (15) using different values for the scalar form factor gS [12, 14, 15]. For comparison we show also the bound obtained from the analysis of LHC data carried out in Ref. [44]. doscalar terms can be safely neglected",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-1309.4434v1/blocks/prose-page-005",
+        "library/arxiv-1309.4434v1/blocks/table-002"
+      ]
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "6",
+      "labelEnd": "6",
+      "words": 710,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "gonz alez-alonso",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "cirigliano",
+          "heading": false
+        },
+        {
+          "term": "lett",
+          "heading": false
+        },
+        {
+          "term": "nucl",
+          "heading": false
+        },
+        {
+          "term": "naviliat-cuncic",
+          "heading": false
+        },
+        {
+          "term": "gonzalez-alonso",
+          "heading": false
+        }
+      ],
+      "extract": "[1] M. Gell-Mann and M. Levy, Nuovo Cim. 16, 705 (1960). [2] M. Gell-Mann, Physics 1, 63 (1964). [3] S. Glashow and S. Weinberg, Phys.Rev.Lett. 20, 224 (1968). [4] H. Pagels, Phys.Rept. 16, 219 (1975). [5] J. Gasser and H. Leutwyler, Ann. Phys. 158, 142 (1984). [6] V. Cirigliano, G. Ecker, H. Neufeld, A. Pich, and J. Portoles, Rev.Mod.Phys. 84, 399 (2012), 1107.6001. [7] M. Goldberger and S. Treiman, Phys.Rev. 111,",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-1309.4434v1/blocks/prose-page-006",
+        "library/arxiv-1309.4434v1/blocks/table-003"
+      ]
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "lqcd cvc",
+      "heading": false
+    },
+    {
+      "term": "non-standard scalar",
+      "heading": false
+    },
+    {
+      "term": "nucleon mass",
+      "heading": false
+    },
+    {
+      "term": "scalar interactions",
+      "heading": false
+    },
+    {
+      "term": "pseudoscalar interactions",
+      "heading": false
+    },
+    {
+      "term": "pure qcd",
+      "heading": false
+    },
+    {
+      "term": "neutron decays",
+      "heading": false
+    },
+    {
+      "term": "nucleon masses",
+      "heading": false
+    },
+    {
+      "term": "scalar charge",
+      "heading": false
+    },
+    {
+      "term": "lqcd calculations",
+      "heading": false
+    },
+    {
+      "term": "pndme collaboration",
+      "heading": false
+    },
+    {
+      "term": "direct lqcd",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "(Color on-line) Graphic representation of the different results",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "(Color on-line) Bounds on ǫS at 90% CL from the measure-",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "label": "Table 1",
+      "caption": "FIG.1:(Coloron-line)Graphicrepresentationofthedifferentresults",
+      "pages": [
+        3
+      ],
+      "columns": [
+        {
+          "titles": ""
+        },
+        {
+          "titles": ""
+        },
+        {
+          "titles": "WLCM’12"
+        }
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "NPLQCD’07 QCDSF-UKQCD’12 STY-PACS’12 RM123’13 BMW’13"
+        ],
+        [
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "CVC-LHPC’12 CVC-PNDME’13"
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-1.csv"
+    },
+    {
+      "label": "Table 2",
+      "caption": "FIG.2: (Coloron-line)BoundsonǫS at90%CLfromthemeasure- P",
+      "pages": [
+        5
+      ],
+      "columns": [
+        {
+          "titles": ""
+        },
+        {
+          "titles": "PNDME’11 LHPC’12 PNDME’13 This work"
+        }
+      ],
+      "rows": [
+        [
+          "",
+          "LHC’12"
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-2.csv"
+    },
+    {
+      "label": "Table 3",
+      "caption": "",
+      "pages": [
+        6
+      ],
+      "columns": [
+        {
+          "titles": "[1]"
+        },
+        {
+          "titles": "M.Gell-MannandM.Levy,NuovoCim.16,705(1960)."
+        },
+        {
+          "titles": "[29]"
+        },
+        {
+          "titles": "J.Beringeretal.(ParticleDataGroup),Phys.Rev.D86,010001"
+        }
+      ],
+      "rows": [
+        [
+          "[2]",
+          "M.Gell-Mann,Physics1,63(1964).",
+          "",
+          "(2012)."
+        ],
+        [
+          "[3]",
+          "S.GlashowandS.Weinberg,Phys.Rev.Lett.20,224(1968).",
+          "[30]",
+          "J.D.Jackson,S.B.TreimanandH.W.Wyld,Phys.Rev.106,"
+        ],
+        [
+          "[4]",
+          "H.Pagels,Phys.Rept.16,219(1975).",
+          "",
+          "517(1957)."
+        ],
+        [
+          "[5]",
+          "J.GasserandH.Leutwyler,Ann.Phys.158,142(1984).",
+          "[31]",
+          "D.J.Broadhurst andA.Grozin, Phys.Rev.D52, 4082(1995),"
+        ],
+        [
+          "[6]",
+          "V. Cirigliano, G. Ecker, H. Neufeld, A. Pich, and J. Portoles,",
+          "",
+          "hep-ph/9410240."
+        ],
+        [
+          "",
+          "Rev.Mod.Phys.84,399(2012),1107.6001.",
+          "[32]",
+          "J. Engel, M. J. Ramsey-Musolf, and U. van Kolck,"
+        ],
+        [
+          "[7]",
+          "M.GoldbergerandS.Treiman,Phys.Rev.111,354(1958).",
+          "",
+          "Prog.Part.Nucl.Phys.71,21(2013),1303.2371."
+        ],
+        [
+          "[8]",
+          "J. Gasser, M. Sainio, and A. Svarc, Nucl.Phys. B307, 779",
+          "[33]",
+          "A. Anselm, V. Bunakov, V. P. Gudkov, and N. Uraltsev,"
+        ],
+        [
+          "",
+          "(1988).",
+          "",
+          "Phys.Lett.B152,116(1985)."
+        ],
+        [
+          "[9]",
+          "S.Weinberg,Thequantumtheoryoffields.Vol.2,Cambridge,",
+          "[34]",
+          "J.R.Ellis,J.S.Lee,andA.Pilaftsis,JHEP0810,049(2008),"
+        ],
+        [
+          "",
+          "UK:Univ.Pr.,(1996).",
+          "",
+          "0808.1819."
+        ],
+        [
+          "[10]",
+          "P.Herczeg,Prog.Part.Nucl.Phys.46,413(2001).",
+          "[35]",
+          "FLAG website, http://itpwiki.unibe.ch/flag/; G. Colangelo,"
+        ],
+        [
+          "[11]",
+          "N. Severijns, M. Beck, and O. Naviliat-Cuncic, Rev. Mod.",
+          "",
+          "S.Durr,A.Juttner,L.Lellouch,H.Leutwyler,etal.,Eur.Phys.J."
+        ],
+        [
+          "",
+          "Phys.78,991(2006),nucl-ex/0605029.",
+          "",
+          "C71,1695(2011),1011.4408."
+        ],
+        [
+          "[12]",
+          "T. Bhattacharya, V. Cirigliano, S. D. Cohen, A. Filipuzzi,",
+          "[36]",
+          "W.Cottingham,AnnalsPhys.25,424(1963)."
+        ],
+        [
+          "",
+          "M. Gonzalez-Alonso, et al., Phys.Rev. D85, 054512 (2012),",
+          "[37]",
+          "J.GasserandH.Leutwyler,Nucl.Phys.B94,269(1975)."
+        ],
+        [
+          "",
+          "1110.6448.",
+          "[38]",
+          "M. Lundin, J. Adler, T. Glebe, K. Fissum, K. Hansen, et al.,"
+        ],
+        [
+          "[13]",
+          "V.Cirigliano,S.Gardner,andB.Holstein(2013),1303.6953.",
+          "",
+          "Phys.Rev.Lett.90,192501(2003),nucl-ex/0204014."
+        ],
+        [
+          "[14]",
+          "T.Bhattacharya,S.D.Cohen,R.Gupta,A.Joseph,andH.-W.",
+          "[39]",
+          "H. R. Weller, M. W. Ahmed, H. Gao, W. Tornow, Y. K. Wu,"
+        ],
+        [
+          "",
+          "Lin(2013),1306.5435.",
+          "",
+          "etal.,Prog.Part.Nucl.Phys.62,257(2009)."
+        ],
+        [
+          "[15]",
+          "J.Green,J.Negele,A.Pochinsky,S.Syritsyn,M.Engelhardt,",
+          "[40]",
+          "A.Portelli(2013),1307.6056."
+        ],
+        [
+          "",
+          "etal.,Phys.Rev.D86,114509(2012),1206.4527.",
+          "[41]",
+          "V.Cirigliano,J.Jenkins,andM.Gonza´lez-Alonso,Nucl.Phys."
+        ],
+        [
+          "[16]",
+          "A. Walker-Loud, C. E. Carlson, and G. A. Miller,",
+          "",
+          "B830,95(2010),0908.1754."
+        ],
+        [
+          "",
+          "Phys.Rev.Lett.108,232301(2012),1203.0254.",
+          "[42]",
+          "V.Cirigliano,M.Gonzalez-Alonso,andM.L.Graesser,JHEP"
+        ],
+        [
+          "[17]",
+          "S.R.Beane, K.Orginos, andM.J.Savage, Nucl.Phys.B768,",
+          "",
+          "1302,046(2013),1210.4553."
+        ],
+        [
+          "",
+          "38(2007),hep-lat/0605014.",
+          "[43]",
+          "J. Hardy and I. Towner, Phys.Rev. C79, 055502 (2009),"
+        ],
+        [
+          "[18]",
+          "R.Horsleyetal. (QCDSFCollaboration, UKQCDCollabora-",
+          "",
+          "0812.1202."
+        ],
+        [
+          "",
+          "tion),Phys.Rev.D86,114511(2012),1206.3156.",
+          "[44]",
+          "O. Naviliat-Cuncic and M. Gonza´lez-Alonso, Annalen der"
+        ],
+        [
+          "[19]",
+          "P.Shanahan,A.Thomas,andR.Young,Phys.Lett.B718,1148",
+          "",
+          "Physik525,600(2013),1304.1759."
+        ],
+        [
+          "",
+          "(2013),1209.1892.",
+          "[45]",
+          "A. Hocker, H. Lacker, S. Laplace, and F. Le Diberder,"
+        ],
+        [
+          "[20]",
+          "A.Duncan,E.Eichten,andH.Thacker,Phys.Rev.Lett.76,3894",
+          "",
+          "Eur.Phys.J.C21,225(2001),hep-ph/0104062."
+        ],
+        [
+          "",
+          "(1996),hep-lat/9602005.",
+          "[46]",
+          "V. Khachatryan et al. [CMS Collaboration], CERN Report"
+        ],
+        [
+          "[21]",
+          "A.Duncan, E.Eichten,andH.Thacker, Phys.Lett.B409, 387",
+          "",
+          "numberCMS-PAS-EXO-12-060,(2013)."
+        ],
+        [
+          "",
+          "(1997),hep-lat/9607032.",
+          "[47]",
+          "S. Ando, H. Fearing, V. P. Gudkov, K. Kubodera, F. Myhrer,"
+        ],
+        [
+          "[22]",
+          "T. Blum, R. Zhou, T. Doi, M. Hayakawa, T. Izubuchi, et al.,",
+          "",
+          "etal.,Phys.Lett.B595,250(2004),nucl-th/0402100."
+        ],
+        [
+          "",
+          "Phys.Rev.D82,094508(2010),1006.1311.",
+          "[48]",
+          "D. Britton, S. Ahmad, D. Bryman, R. Burnbam, E. Clifford,"
+        ],
+        [
+          "[23]",
+          "S.Aoki, K.Ishikawa, N.Ishizuka, K.Kanaya, Y.Kuramashi,",
+          "",
+          "etal.,Phys.Rev.Lett.68,3000(1992)."
+        ],
+        [
+          "",
+          "etal.,Phys.Rev.D86,034507(2012),1205.2961.",
+          "[49]",
+          "G.Czapek,A.Federspiel,A.Fluckiger,D.Frei,B.Hahn,etal.,"
+        ],
+        [
+          "[24]",
+          "G. de Divitiis, R. Frezzotti, V. Lubicz, G. Martinelli,",
+          "",
+          "Phys.Rev.Lett.70,17(1993)."
+        ],
+        [
+          "",
+          "R.Petronzio,etal.(2013),1303.4896.",
+          "[50]",
+          "V.CiriglianoandI.Rosell,Phys.Rev.Lett.99, 231801(2007),"
+        ],
+        [
+          "[25]",
+          "S. Borsanyi, S. Durr, Z. Fodor, J. Frison, C. Hoelbling, et al.",
+          "",
+          "0707.3439."
+        ],
+        [
+          "",
+          "(2013),1306.2287.",
+          "[51]",
+          "P.Herczeg,Phys.Rev.D49,247(1994)."
+        ],
+        [
+          "[26]",
+          "S.Basak,A.Bazavov,C.Bernard,C.DeTar,E.Freeland,etal.",
+          "[52]",
+          "Throughoutthepaperwewillusethenotationgi ≡gi(q2 =0),"
+        ],
+        [
+          "",
+          "(2013),1301.7137.",
+          "",
+          "wherei=V,A,S,P."
+        ],
+        [
+          "[27]",
+          "S.Weinberg,Phys.Rev.112,1375(1958).",
+          "",
+          ""
+        ],
+        [
+          "[28]",
+          "M.AdemolloandR.Gatto,Phys.Rev.Lett.13,264(1964).",
+          "",
+          ""
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-3.csv"
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "partial",
+      "note": "contents refused, page granularity instead: 3 inferred entries with mean confidence 0.00, below the 0.6 floor — too little evidence agreed"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 6,
+      "note": "one section per page"
+    },
+    {
+      "kind": "figures",
+      "state": "none",
+      "count": 0,
+      "note": "2 caption(s) read off the pages"
+    },
+    {
+      "kind": "tables",
+      "state": "found",
+      "count": 3,
+      "note": "drafts; backend pdfplumber 0.11.11; 3 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no reference list in the entry's sections",
+      "count": 0
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "count": 0
+    },
+    {
+      "kind": "footnotes",
+      "state": "partial",
+      "note": "no footnote linked to a mark; 99 mark(s) with no note found, kept for a reader to judge"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 6 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1309.4434v1"
+  }
+}

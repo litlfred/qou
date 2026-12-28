@@ -24,6 +24,7 @@
   "kind": "proposition",
   "title": "Quantum ideal gas law",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-site-count-power-law",
     "papers/quantum-observable-universe/blocks/def-quantum-pressure",
     "papers/quantum-observable-universe/blocks/def-quantum-volume",
     "papers/quantum-observable-universe/blocks/rem-noether-theorem-callout"
@@ -77,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  P_q \, V_q = N \, T_q .</code></pre>
 <p>It is conjectured that the boundary anomaly from <code class="language-math math-inline">d_q^2 \neq 0</code> at <code class="language-math math-inline">\partial U</code> corrects this to</p>
 <pre><code class="language-math math-display">  P_q \, V_q = N \, T_q \left( 1 + \frac{\hbar_q^2}{[2]_q} \,\langle \mathfrak{S}^{\mathrm{ex}}_q \rangle \right),</code></pre>
-<p>where <code class="language-math math-inline">\langle \mathfrak{S}^{\mathrm{ex}}_q \rangle</code> is the thermal expectation of the excess <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> <code class="language-math math-inline">\mathfrak{S}^{\mathrm{ex}}_q(K) = \mathfrak{S}_q(K) - \mathfrak{S}_q(0_1) = \mathrm{tr}_M(\rho(\beta)) - 1</code>, measured from the vacuum (unknot, or unlink) value <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, so that the vacuum carries no correction, and <code class="language-math math-inline">[2]_q = q + q^{-1}</code>; this corrected form requires a <code class="language-math math-inline">V_q</code>-dependent boundary contribution to <code class="language-math math-inline">\ln Z_q</code>. It is not proved, and for the free gas of the hypothesis it holds only with zero correction.</p>
+<p>where <code class="language-math math-inline">\langle \mathfrak{S}^{\mathrm{ex}}_q \rangle</code> is the thermal expectation of the excess <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> <code class="language-math math-inline">\mathfrak{S}^{\mathrm{ex}}_q(K) = \mathfrak{S}_q(K) - \mathfrak{S}_q(0_1) = \mathrm{tr}_M(\rho(\beta)) - 1</code>, measured from the vacuum (unknot, or unlink) value <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, so that the vacuum carries no correction, and <code class="language-math math-inline">[2]_q = q + q^{-1}</code>; this corrected form requires a <code class="language-math math-inline">V_q</code>-dependent boundary contribution to <code class="language-math math-inline">\ln Z_q</code>. By <a href="../../../../../en/quantum-observable-universe/#prop:site-count-power-law">the site-count power law</a>, no count of sites, boundary sites included, gives a constant correction that is not an integer. It is not proved, and for the free gas of the hypothesis it holds only with zero correction.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -88,7 +89,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:quantum-ideal-gas-law</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Quantum ideal gas law</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/def-quantum-volume</li><li>papers/quantum-observable-universe/blocks/rem-noether-theorem-callout</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-site-count-power-law</li><li>papers/quantum-observable-universe/blocks/def-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/def-quantum-volume</li><li>papers/quantum-observable-universe/blocks/rem-noether-theorem-callout</li></ul></dd>
 <dt>tags</dt><dd><ul><li>ideal-gas</li><li>statistical-mechanics</li><li>equation-of-state</li><li>q-anomaly</li><li>noether</li><li>hydrogen</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Information.IdealGasSiteCounting.pV_eq_NT</dd>
 <dt>text</dt><dd>quantum-ideal-gas-law.md</dd>

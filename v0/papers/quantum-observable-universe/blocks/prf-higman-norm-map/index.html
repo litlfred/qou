@@ -26,6 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-higman-norm-map"
   ],
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Higman.higman_norm_map",
   "text": "higman-norm-map-proof.md",
   "provenance": "authored"
 }
@@ -64,6 +65,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proof:</span> <strong>the Higman norm map is central and kills commutators.</strong> For a fixed <code class="language-math math-inline">x \in A</code>, the map <code class="language-math math-inline">u \otimes v \mapsto u\,x\,v</code> is well defined on <code class="language-math math-inline">A \otimes_R A</code>, because <code class="language-math math-inline">(u, v) \mapsto u x v</code> is <code class="language-math math-inline">R</code>-bilinear. Call it <code class="language-math math-inline">\mathrm{sw}_x</code>. By definition <code class="language-math math-inline">N(x) = \mathrm{sw}_x\bigl(\sum_i e_i \otimes f_i\bigr)</code>, and the proof applies <code class="language-math math-inline">\mathrm{sw}_x</code> to each hypothesis.</p>
 <p><em>Part 1.</em> Applying <code class="language-math math-inline">\mathrm{sw}_x</code> to <code class="language-math math-inline">\sum_i a e_i \otimes f_i = \sum_i e_i \otimes f_i a</code> gives <code class="language-math math-inline">\sum_i a e_i x f_i = \sum_i e_i x f_i a</code>, that is, <code class="language-math math-inline">a\,N(x) = N(x)\,a</code>.</p>
 <p><em>Part 2.</em> Applying <code class="language-math math-inline">\mathrm{sw}_x</code> to the hypothesis with <code class="language-math math-inline">a = y</code>, that is to <code class="language-math math-inline">\sum_i e_i \otimes y f_i = \sum_i e_i y \otimes f_i</code>, gives <code class="language-math math-inline">\sum_i e_i\,x\,y\,f_i = \sum_i e_i\,y\,x\,f_i</code>, that is, <code class="language-math math-inline">N(xy) = N(yx)</code>. In particular <code class="language-math math-inline">N(xy - yx) = 0</code>, and since <code class="language-math math-inline">N</code> is <code class="language-math math-inline">R</code>-linear it vanishes on the span <code class="language-math math-inline">[A, A]</code> of the commutators.</p>
+<p><em>Part 3.</em> Expand each factor in the dual bases. For <code class="language-math math-inline">a \in A</code> the second identity gives <code class="language-math math-inline">a\,e_i = \sum_j \lambda(f_j\,a\,e_i)\,e_j</code>, so</p>
+<pre><code class="language-math math-display">  \sum_i a\,e_i \otimes f_i = \sum_j e_j \otimes \sum_i \lambda(f_j\,a\,e_i)\,f_i = \sum_j e_j \otimes f_j\,a ,</code></pre>
+<p>where the last step is the first identity for the element <code class="language-math math-inline">f_j\,a</code>. This is the condition of part 1. In the same way <code class="language-math math-inline">a\,f_i = \sum_j \lambda(a\,f_i\,e_j)\,f_j</code>, and the twist relation gives <code class="language-math math-inline">\lambda(a\,f_i\,e_j) = \lambda(f_i\,e_j\,\nu(a))</code>, so</p>
+<pre><code class="language-math math-display">  \sum_i e_i \otimes a\,f_i = \sum_j \Bigl(\sum_i \lambda(f_i\,e_j\,\nu(a))\,e_i\Bigr) \otimes f_j = \sum_j e_j\,\nu(a) \otimes f_j .</code></pre>
+<p>Applying <code class="language-math math-inline">\mathrm{sw}_x</code> gives <code class="language-math math-inline">N(xa) = N(\nu(a)\,x)</code>. If <code class="language-math math-inline">\lambda</code> is symmetric, <code class="language-math math-inline">\nu = \mathrm{id}</code> satisfies the twist relation, and this is the condition of part 2.</p>
 </div>
 <div class="fa-block fa-block-lemma" markdown="1">
 
@@ -75,6 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof: the Higman norm map is central and kills commutators</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-higman-norm-map</dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverse.Higman.higman_norm_map</dd>
 <dt>text</dt><dd>higman-norm-map-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

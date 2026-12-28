@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Statistical mechanics as the polynomial observable subcategory",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-site-count-power-law",
     "papers/quantum-observable-universe/blocks/def-phase-transition-boundary",
     "papers/quantum-observable-universe/blocks/rem-incompleteness-horizon"
   ],

@@ -1718,11 +1718,11 @@
           "heading": false
         },
         {
-          "term": "std",
+          "term": "composition factor",
           "heading": false
         },
         {
-          "term": "composition factor",
+          "term": "std",
           "heading": false
         },
         {
@@ -2274,15 +2274,15 @@
           "heading": true
         },
         {
-          "term": "functor",
-          "heading": false
-        },
-        {
           "term": "schur",
           "heading": false
         },
         {
           "term": "multiplicity",
+          "heading": false
+        },
+        {
+          "term": "functor",
           "heading": false
         }
       ],
@@ -2767,7 +2767,7 @@
           "heading": false
         },
         {
-          "term": "tableau",
+          "term": "bobs",
           "heading": false
         }
       ],

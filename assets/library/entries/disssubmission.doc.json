@@ -1600,7 +1600,7 @@
           "heading": false
         },
         {
-          "term": "full subcategory",
+          "term": "repλ",
           "heading": false
         }
       ],
@@ -2340,11 +2340,11 @@
           "heading": false
         },
         {
-          "term": "etale double",
+          "term": "complex ppav",
           "heading": false
         },
         {
-          "term": "complex ppav",
+          "term": "etale double",
           "heading": false
         },
         {
@@ -2488,11 +2488,11 @@
           "heading": false
         },
         {
-          "term": "intersection pairing",
+          "term": "intersection form",
           "heading": false
         },
         {
-          "term": "degy",
+          "term": "intersection pairing",
           "heading": false
         }
       ],
@@ -3116,7 +3116,7 @@
           "heading": false
         },
         {
-          "term": "tannaka group",
+          "term": "abelian group",
           "heading": false
         }
       ],
@@ -3228,10 +3228,6 @@
           "heading": false
         },
         {
-          "term": "etrie alg",
-          "heading": false
-        },
-        {
           "term": "alg ebrique",
           "heading": false
         },
@@ -3245,6 +3241,10 @@
         },
         {
           "term": "des sch",
+          "heading": false
+        },
+        {
+          "term": "locale des",
           "heading": false
         }
       ],

@@ -1687,7 +1687,7 @@
           "heading": false
         },
         {
-          "term": "test functions",
+          "term": "integrable",
           "heading": false
         }
       ],
@@ -2749,8 +2749,8 @@
       "heading": true
     },
     {
-      "term": "quantum dilogarithm",
-      "heading": true
+      "term": "angle deformation",
+      "heading": false
     }
   ],
   "pageLabels": [

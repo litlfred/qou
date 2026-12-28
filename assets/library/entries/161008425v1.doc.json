@@ -90,7 +90,7 @@
           "heading": false
         },
         {
-          "term": "vibrational modes",
+          "term": "off-diagonal signals",
           "heading": false
         }
       ],
@@ -276,8 +276,8 @@
       "heading": false
     },
     {
-      "term": "echo spectroscopy",
-      "heading": true
+      "term": "photosynthetic energy",
+      "heading": false
     }
   ],
   "pageLabels": [

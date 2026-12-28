@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/georgi1979-flavor",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Towards a grand unified theory of flavor",
+  "dcterms:creator": [
+    "Georgi, Howard"
+  ],
+  "dcterms:issued": "1979-08",
+  "dcterms:isPartOf": "Nuclear Physics B",
+  "bibo:volume": "156",
+  "bibo:issue": "1",
+  "bibo:pages": "126-134",
+  "bibo:doi": "10.1016/0550-3213(79)90497-8",
+  "dcterms:identifier": "https://doi.org/10.1016/0550-3213(79)90497-8"
+}

@@ -242,11 +242,11 @@
           "heading": false
         },
         {
-          "term": "vecf alpha",
+          "term": "delta vecf",
           "heading": false
         },
         {
-          "term": "delta vecf",
+          "term": "vecf alpha",
           "heading": false
         },
         {
@@ -262,7 +262,7 @@
           "heading": false
         },
         {
-          "term": "scrm alpha",
+          "term": "delta scrm",
           "heading": false
         },
         {

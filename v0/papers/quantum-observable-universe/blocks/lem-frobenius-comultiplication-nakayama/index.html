@@ -40,7 +40,7 @@
     "comultiplication",
     "frobenius-relation"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.TwistedFrobeniusDualBasis.deltaFrob_right_mul_twisted",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.frobenius_comultiplication",
   "text": "frobenius-comultiplication-nakayama.md",
   "provenance": "authored"
 }
@@ -85,12 +85,13 @@ addEventListener("DOMContentLoaded", () => {
   \qquad \text{for all } a \in A .</code></pre>
 <p>The <em><code class="language-math math-inline">\nu</code>-twisted Frobenius comultiplication</em> is the <code class="language-math math-inline">R</code>-linear map</p>
 <pre><code class="language-math math-display">  \Delta_\lambda \colon A \to A \otimes_R A, \qquad \Delta_\lambda(a) = \sum_i a f_i \otimes e_i .</code></pre>
-<p>It is built from the copairing <code class="language-math math-inline">\sum_i f_i \otimes e_i</code> of the transposed pairing <code class="language-math math-inline">(x, y) \mapsto \lambda(yx)</code>. The comultiplication of the Frobenius pairing itself, <code class="language-math math-inline">a \mapsto \sum_i a\,e_i \otimes f_i</code>, is counital on both sides and a bimodule map <span class="cite" data-keys="kock2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kock2004/">Kock 2004</a>]</span>; the transposed copairing is the one in which the twist shows.</p>
+<p>It is built from the copairing <code class="language-math math-inline">\sum_i f_i \otimes e_i</code> of the transposed pairing <code class="language-math math-inline">(x, y) \mapsto \lambda(yx)</code>. The comultiplication of the Frobenius pairing itself is <code class="language-math math-inline">\Delta(a) = \sum_i a\,e_i \otimes f_i</code> <span class="cite" data-keys="kock2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kock2004/">Kock 2004</a>]</span>. Part 5 shows that it has no twist, whatever <code class="language-math math-inline">\nu</code> is; the transposed copairing is the one in which the twist shows.</p>
 <ol>
 <li><code class="language-math math-inline">(\mathrm{id} \otimes \lambda)\,\Delta_\lambda(a) = a</code> and <code class="language-math math-inline">(\lambda \otimes \mathrm{id})\,\Delta_\lambda(a) = \nu(a)</code> for every <code class="language-math math-inline">a</code>. In particular both contractions of <code class="language-math math-inline">\Delta_\lambda(1) = \sum_i f_i \otimes e_i</code> equal <code class="language-math math-inline">1</code>, and when <code class="language-math math-inline">\lambda</code> is symmetric, so that <code class="language-math math-inline">\nu = \mathrm{id}</code>, both counit laws hold untwisted.</li>
 <li><code class="language-math math-inline">\sum_i a f_i \otimes e_i = \sum_i f_i \otimes e_i\,\nu(a)</code> for every <code class="language-math math-inline">a</code>.</li>
 <li><code class="language-math math-inline">\Delta_\lambda(ab) = (a \otimes 1)\,\Delta_\lambda(b) = \Delta_\lambda(a)\,(1 \otimes \nu(b))</code> for all <code class="language-math math-inline">a, b</code>.</li>
 <li>Let <code class="language-math math-inline">A = R[\varepsilon]/(\varepsilon^2)</code> with <code class="language-math math-inline">R</code> nontrivial, <code class="language-math math-inline">\lambda(x + y\varepsilon) = y</code> and <code class="language-math math-inline">\nu = \mathrm{id}</code>, with dual bases <code class="language-math math-inline">(e_1, e_2) = (\varepsilon, 1)</code> and <code class="language-math math-inline">(f_1, f_2) = (1, \varepsilon)</code>. Then <code class="language-math math-inline">\Delta_\lambda(1) = 1 \otimes \varepsilon + \varepsilon \otimes 1</code>, which is not <code class="language-math math-inline">1 \otimes 1</code>, and <code class="language-math math-inline">\Delta_\lambda(1 \cdot 1) \neq \Delta_\lambda(1)\,\Delta_\lambda(1)</code>.</li>
+<li><code class="language-math math-inline">(\mathrm{id} \otimes \lambda)\,\Delta(a) = a = (\lambda \otimes \mathrm{id})\,\Delta(a)</code> and <code class="language-math math-inline">\Delta(ab) = (a \otimes 1)\,\Delta(b) = \Delta(a)\,(1 \otimes b)</code> for all <code class="language-math math-inline">a, b</code>.</li>
 </ol>
 <p>The first equality of part 3 is the <a href="../../../../../en/quantum-observable-universe/#prop:frobenius-relation">Frobenius relation</a> for the copairing <code class="language-math math-inline">\sum_i f_i \otimes e_i</code>; the second shows that the transposed copairing moves elements across with a twist by <code class="language-math math-inline">\nu</code>. Part 4 shows that a Frobenius comultiplication need not be unital or multiplicative, so in general it is not the coproduct of a bialgebra; <a href="../../../../../en/quantum-observable-universe/#rem:frobenius-hopf-two-coproducts">the two coproducts of a Frobenius–Hopf algebra</a> are different maps.</p>
 </div>
@@ -107,7 +108,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-frobenius-comultiplication-nakayama</dd>
 <dt>cites</dt><dd><ul><li>references/kock2004</li><li>references/kadison1999</li></ul></dd>
 <dt>tags</dt><dd><ul><li>frobenius-form</li><li>nakayama-automorphism</li><li>comultiplication</li><li>frobenius-relation</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.TwistedFrobeniusDualBasis.deltaFrob_right_mul_twisted</dd>
+<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.frobenius_comultiplication</dd>
 <dt>text</dt><dd>frobenius-comultiplication-nakayama.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

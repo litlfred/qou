@@ -570,11 +570,11 @@
           "heading": false
         },
         {
-          "term": "density psi",
+          "term": "sqrt frac",
           "heading": false
         },
         {
-          "term": "sqrt frac",
+          "term": "density psi",
           "heading": false
         },
         {
@@ -1034,7 +1034,7 @@
           "heading": false
         },
         {
-          "term": "non-crossing pairing",
+          "term": "pairing rho",
           "heading": false
         }
       ],
@@ -1054,11 +1054,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bonds opened",
+          "term": "dym binom",
           "heading": false
         },
         {
-          "term": "dym binom",
+          "term": "bonds opened",
           "heading": false
         },
         {

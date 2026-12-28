@@ -1,0 +1,27 @@
+[
+  {
+    "id": "arxiv-nucl-th-9706019v2",
+    "type": "article-journal",
+    "title": "arXiv:nucl-th/9706019v2 8 Dec 1997",
+    "author": [
+      {
+        "family": "Lu",
+        "given": "D. H."
+      },
+      {
+        "family": "Thomas",
+        "given": "A. W."
+      },
+      {
+        "family": "Williams",
+        "given": "A. G."
+      }
+    ],
+    "issued": {
+      "raw": "D:20211113"
+    },
+    "URL": "https://arxiv.org/abs/nucl-th/9706019",
+    "abstract": "Nucleon electromagnetic form factors are studied in the clo udy bag model (CBM) with center-of-mass and recoil corrections. This is t he ﬁrst presenta- tion of a full set of nucleon form factors using the CBM. The ce nter of mass motion is eliminated via several diﬀerent momentum projecti on techniques and the results are compared. It is found that the shapes of th ese form fac- tors are signiﬁcantly improved with respect to the experime ntal data if the Lorentz contraction of the internal structure of the baryon is also appropri- ately taken into account. I. INTRODUCTION Form factors characterise the internal structure of subatomic particles and, in partic- ular, electromagnetic probes of hadrons provide important inform ation on the underlying quark and gluon degrees of freedom. In the nonperturbative reg ime (i.e., at low momentum transfer), QCD-motivated, eﬀective hadronic models continue to play an important role in analyzing and understanding a wealth of experimental data. The MI T bag model [1] was",
+    "note": "arXiv:nucl-th/9706019"
+  }
+]

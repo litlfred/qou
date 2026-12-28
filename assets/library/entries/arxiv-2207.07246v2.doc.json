@@ -1320,11 +1320,11 @@
           "heading": false
         },
         {
-          "term": "continuum qmc",
+          "term": "coupled cluster",
           "heading": false
         },
         {
-          "term": "coupled cluster",
+          "term": "continuum qmc",
           "heading": false
         },
         {
@@ -1950,11 +1950,11 @@
           "heading": true
         },
         {
-          "term": "fermion sign",
+          "term": "monte carlo",
           "heading": false
         },
         {
-          "term": "monte carlo",
+          "term": "fermion sign",
           "heading": false
         },
         {
@@ -2033,11 +2033,11 @@
           "heading": false
         },
         {
-          "term": "balance condition",
+          "term": "proposed transition",
           "heading": false
         },
         {
-          "term": "proposed transition",
+          "term": "balance condition",
           "heading": false
         }
       ],

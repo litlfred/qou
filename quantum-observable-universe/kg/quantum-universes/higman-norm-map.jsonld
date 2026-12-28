@@ -25,7 +25,7 @@
     "centre",
     "trace"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverse.Higman.norm_comm_of_casimir",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Higman.higman_norm_map",
   "text": "higman-norm-map.md",
   "provenance": "authored"
 }

@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>library/arxiv-0704.1503v2/tabular.csvw — folio-tabular-csvw/v1</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../assets/navbar/rail-orzafddfcf.js" defer></script><script src="../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../.." data-fa-to-root="../../../../../../../..">{"data":"rail-orzafddfcf","here":"/en/cat-harness-tools/folio-tabular-csvw/v1/qou/library/arxiv-0704.1503v2/tabular.csvw/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">library/arxiv-0704.1503v2/tabular.csvw</h1>
+<p class="m">A <a href="../../../../">folio-tabular-csvw/v1</a> node held by <a href="../../../">qou</a>, at <code>library/arxiv-0704.1503v2/tabular.csvw.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>folio-tabular-csvw/v1</dd>
+<dt>doc_id</dt><dd>arxiv-0704.1503v2</dd>
+<dt>source</dt><dd><pre>{
+  &quot;file&quot;: &quot;arxiv-0704.1503v2.pdf&quot;,
+  &quot;sha256&quot;: &quot;47347b0245fb35c7e040294acc69568cdaaf6feab5a0ac0ae4c7807816a461ec&quot;,
+  &quot;bytes&quot;: 1564474,
+  &quot;pages&quot;: 91,
+  &quot;text_source&quot;: &quot;embedded&quot;,
+  &quot;extractor&quot;: &quot;pymupdf&quot;,
+  &quot;mtime&quot;: &quot;2026-12-28T02:35:53Z&quot;,
+  &quot;mimetype_sniffed&quot;: &quot;application/pdf&quot;,
+  &quot;mimetype_source&quot;: &quot;magic-bytes&quot;,
+  &quot;note&quot;: &quot;tables extracted from the PDF pages by pdf-tables.py — drafts, not checked against the page&quot;
+}</pre></dd>
+<dt>narrative</dt><dd><pre>{
+  &quot;text&quot;: null,
+  &quot;state&quot;: &quot;not-authored&quot;
+}</pre></dd>
+<dt>tables</dt><dd><pre>[
+  {
+    &quot;url&quot;: &quot;tables/table-1.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;by&quot;,
+          &quot;titles&quot;: &quot;by&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 34,
+      &quot;columns&quot;: 2,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 1&quot;,
+    &quot;fac:pages&quot;: [
+      1
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p001-001&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-2.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-5&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-8&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-9&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-10&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-11&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-12&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-13&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-14&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-15&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-16&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-17&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-18&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-19&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-20&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-21&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-22&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-23&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-24&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;iii&quot;,
+          &quot;titles&quot;: &quot;iii&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 43,
+      &quot;columns&quot;: 25,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 2&quot;,
+    &quot;fac:pages&quot;: [
+      4
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p004-003&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-3.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-5&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-8&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-9&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-10&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-11&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-12&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-13&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-14&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-15&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-16&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-17&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-18&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-19&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-20&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-21&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-22&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-23&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-24&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-25&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-26&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-27&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-28&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;iv&quot;,
+          &quot;titles&quot;: &quot;iv&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 21,
+      &quot;columns&quot;: 29,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 3&quot;,
+    &quot;fac:pages&quot;: [
+      5
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p005-004&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-4.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;v-v&quot;,
+          &quot;titles&quot;: &quot;(V V&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;)&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;under&quot;,
+          &quot;titles&quot;: &quot;under&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;u-sl-wec&quot;,
+          &quot;titles&quot;: &quot;U (sl ),wec&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;anwr&quot;,
+          &quot;titles&quot;: &quot;anwr&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;itethesea&quot;,
+          &quot;titles&quot;: &quot;itethesea&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;smat&quot;,
+          &quot;titles&quot;: &quot;smat&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;rices&quot;,
+          &quot;titles&quot;: &quot;rices&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;as&quot;,
+          &quot;titles&quot;: &quot;,as&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-11&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-12&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 78,
+      &quot;columns&quot;: 12,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 4&quot;,
+    &quot;fac:pages&quot;: [
+      26
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p026-025&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-5.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-5&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-8&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-9&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-10&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-11&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-12&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 74,
+      &quot;columns&quot;: 12,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 5&quot;,
+    &quot;fac:pages&quot;: [
+      41
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p041-040&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-6.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-5&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-8&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-9&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-10&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-11&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-12&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-13&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;47&quot;,
+          &quot;titles&quot;: &quot;47&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 79,
+      &quot;columns&quot;: 14,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 6&quot;,
+    &quot;fac:pages&quot;: [
+      53
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p053-052&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-7.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;4&quot;,
+          &quot;titles&quot;: &quot;4&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;4-2&quot;,
+          &quot;titles&quot;: &quot;4&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-8&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-9&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 82,
+      &quot;columns&quot;: 9,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 7&quot;,
+    &quot;fac:pages&quot;: [
+      54
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p054-053&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-8.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;4&quot;,
+          &quot;titles&quot;: &quot;4&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-5&quot;,
+          &quot;titles&quot;: &quot;=&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;4-2&quot;,
+          &quot;titles&quot;: &quot;4&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;4-3&quot;,
+          &quot;titles&quot;: &quot;4&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;4-4&quot;,
+          &quot;titles&quot;: &quot;= 4&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-9&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 75,
+      &quot;columns&quot;: 9,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 8&quot;,
+    &quot;fac:pages&quot;: [
+      55
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p055-054&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-9.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;n-5&quot;,
+          &quot;titles&quot;: &quot;n 5&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;5&quot;,
+          &quot;titles&quot;: &quot;5&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-8&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 75,
+      &quot;columns&quot;: 8,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 9&quot;,
+    &quot;fac:pages&quot;: [
+      56
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p056-055&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-10.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;5&quot;,
+          &quot;titles&quot;: &quot;5&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;=&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;span&quot;,
+          &quot;titles&quot;: &quot;span&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;5-2&quot;,
+          &quot;titles&quot;: &quot;5&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;5-3&quot;,
+          &quot;titles&quot;: &quot;5&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-9&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-10&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;2&quot;,
+          &quot;titles&quot;: &quot;[2]&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;5-4&quot;,
+          &quot;titles&quot;: &quot;5 ,&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 82,
+      &quot;columns&quot;: 12,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 10&quot;,
+    &quot;fac:pages&quot;: [
+      57
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p057-056&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-11.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-5&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;65&quot;,
+          &quot;titles&quot;: &quot;65&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 67,
+      &quot;columns&quot;: 8,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 11&quot;,
+    &quot;fac:pages&quot;: [
+      71
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p071-070&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-12.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;next-weresolvetheremainingsquaresusingequation-5&quot;,
+          &quot;titles&quot;: &quot;Next,weresolvetheremainingsquaresusingEquation(5.6.6),obtaining&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 62,
+      &quot;columns&quot;: 2,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 12&quot;,
+    &quot;fac:pages&quot;: [
+      78
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p078-077&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-13.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;1&quot;,
+          &quot;titles&quot;: &quot;[1]&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;drorbar-natan-fastkhovanovhomologycomputations-a&quot;,
+          &quot;titles&quot;: &quot;DrorBar-Natan. FastKhovanovHomologyComputations. arXiv:math.GT/0606318.&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 126,
+      &quot;columns&quot;: 2,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 13&quot;,
+    &quot;fac:pages&quot;: [
+      80,
+      81,
+      82
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p080-079&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-14.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;foreacha&quot;,
+          &quot;titles&quot;: &quot;foreacha&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;1-n-1-and&quot;,
+          &quot;titles&quot;: &quot;= 1,...,n 1,and&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 26,
+      &quot;columns&quot;: 3,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 14&quot;,
+    &quot;fac:pages&quot;: [
+      86
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p086-085&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-15.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-5&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-8&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-9&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-10&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-11&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;82&quot;,
+          &quot;titles&quot;: &quot;82&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 70,
+      &quot;columns&quot;: 12,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 15&quot;,
+    &quot;fac:pages&quot;: [
+      88
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p088-087&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-16.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-5&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-8&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;83&quot;,
+          &quot;titles&quot;: &quot;83&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 53,
+      &quot;columns&quot;: 9,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 16&quot;,
+    &quot;fac:pages&quot;: [
+      89
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p089-088&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  },
+  {
+    &quot;url&quot;: &quot;tables/table-17.csv&quot;,
+    &quot;tableSchema&quot;: {
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;col-1&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-2&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-3&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-4&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-5&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-6&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-7&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-8&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;col-9&quot;,
+          &quot;titles&quot;: &quot;&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        },
+        {
+          &quot;name&quot;: &quot;85&quot;,
+          &quot;titles&quot;: &quot;85&quot;,
+          &quot;datatype&quot;: &quot;any&quot;,
+          &quot;datatypeSource&quot;: &quot;undetermined&quot;
+        }
+      ]
+    },
+    &quot;fac:anchor&quot;: null,
+    &quot;fac:headerRow&quot;: 1,
+    &quot;fac:extent&quot;: {
+      &quot;rows&quot;: 37,
+      &quot;columns&quot;: 10,
+      &quot;source&quot;: &quot;measured&quot;
+    },
+    &quot;fac:label&quot;: &quot;Table 17&quot;,
+    &quot;fac:pages&quot;: [
+      91
+    ],
+    &quot;fac:extracted&quot;: {
+      &quot;tool&quot;: &quot;pdf-tables.py&quot;,
+      &quot;version&quot;: &quot;b3b9e4012c21&quot;,
+      &quot;backend&quot;: &quot;pdfplumber&quot;,
+      &quot;backendVersion&quot;: &quot;0.11.10&quot;,
+      &quot;confidence&quot;: null,
+      &quot;id&quot;: &quot;tab-p091-090&quot;,
+      &quot;at&quot;: &quot;2026-12-28&quot;
+    }
+  }
+]</pre></dd>
+</dl>
+</main>
+</body>
+</html>

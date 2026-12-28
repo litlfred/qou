@@ -1188,7 +1188,7 @@
           "heading": false
         },
         {
-          "term": "experimental value",
+          "term": "αem",
           "heading": false
         }
       ],
@@ -1224,11 +1224,11 @@
           "heading": false
         },
         {
-          "term": "labeled represents",
+          "term": "regge representation",
           "heading": false
         },
         {
-          "term": "regge representation",
+          "term": "labeled represents",
           "heading": false
         },
         {
@@ -1803,7 +1803,7 @@
           "heading": false
         },
         {
-          "term": "spin average",
+          "term": "spin operator",
           "heading": false
         }
       ],
@@ -1952,7 +1952,7 @@
       "heading": false
     },
     {
-      "term": "elastic term",
+      "term": "dispersion integral",
       "heading": false
     }
   ],

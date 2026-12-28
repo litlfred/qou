@@ -811,19 +811,19 @@
           "heading": false
         },
         {
-          "term": "input labels",
-          "heading": false
-        },
-        {
           "term": "mathrm max",
           "heading": false
         },
         {
-          "term": "caption eigenvalues",
+          "term": "input labels",
           "heading": false
         },
         {
           "term": "max frac",
+          "heading": false
+        },
+        {
+          "term": "caption eigenvalues",
           "heading": false
         }
       ],

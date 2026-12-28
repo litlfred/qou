@@ -336,11 +336,11 @@
           "heading": false
         },
         {
-          "term": "pion mass",
+          "term": "quenched approximation",
           "heading": false
         },
         {
-          "term": "quenched approximation",
+          "term": "pion mass",
           "heading": false
         },
         {
@@ -352,11 +352,11 @@
           "heading": false
         },
         {
-          "term": "mev",
+          "term": "hyperon-nucleon",
           "heading": false
         },
         {
-          "term": "hyperon-nucleon",
+          "term": "mev",
           "heading": false
         }
       ],
@@ -400,11 +400,11 @@
           "heading": false
         },
         {
-          "term": "funda mental",
+          "term": "impulse approximation",
           "heading": false
         },
         {
-          "term": "impulse approximation",
+          "term": "funda mental",
           "heading": false
         },
         {
@@ -557,11 +557,11 @@
           "heading": false
         },
         {
-          "term": "triton binding",
+          "term": "range corrections",
           "heading": false
         },
         {
-          "term": "range corrections",
+          "term": "triton binding",
           "heading": false
         }
       ],
@@ -612,7 +612,7 @@
           "heading": false
         },
         {
-          "term": "phenomenological potentials",
+          "term": "vlow",
           "heading": false
         }
       ],
@@ -656,11 +656,11 @@
           "heading": false
         },
         {
-          "term": "nucleon mass",
+          "term": "soft scale",
           "heading": false
         },
         {
-          "term": "soft scale",
+          "term": "nucleon mass",
           "heading": false
         },
         {
@@ -809,15 +809,15 @@
           "heading": false
         },
         {
+          "term": "nτn",
+          "heading": false
+        },
+        {
           "term": "vanishing contribution",
           "heading": false
         },
         {
           "term": "triangle diagram",
-          "heading": false
-        },
-        {
-          "term": "n2lo",
           "heading": false
         }
       ],
@@ -970,7 +970,7 @@
           "heading": false
         },
         {
-          "term": "mass diﬀerence",
+          "term": "electromagnetic origin",
           "heading": false
         }
       ],
@@ -1018,11 +1018,11 @@
           "heading": false
         },
         {
-          "term": "moment interaction",
+          "term": "cib",
           "heading": false
         },
         {
-          "term": "cib",
+          "term": "moment interaction",
           "heading": false
         }
       ],
@@ -1171,11 +1171,11 @@
           "heading": false
         },
         {
-          "term": "theoretical uncertainty",
+          "term": "contact interactions",
           "heading": false
         },
         {
-          "term": "contact interactions",
+          "term": "n2lo",
           "heading": false
         }
       ],
@@ -1415,11 +1415,11 @@
           "heading": false
         },
         {
-          "term": "mev",
+          "term": "isobar",
           "heading": false
         },
         {
-          "term": "isobar",
+          "term": "mev",
           "heading": false
         },
         {
@@ -1577,11 +1577,11 @@
           "heading": false
         },
         {
-          "term": "hyper-nuclei",
+          "term": "hyperon",
           "heading": false
         },
         {
-          "term": "hyperon",
+          "term": "hyper-nuclei",
           "heading": false
         },
         {
@@ -1721,11 +1721,11 @@
           "heading": false
         },
         {
-          "term": "lat tice",
+          "term": "auxiliary ﬁelds",
           "heading": false
         },
         {
-          "term": "auxiliary ﬁelds",
+          "term": "lat tice",
           "heading": false
         },
         {
@@ -1768,11 +1768,11 @@
           "heading": false
         },
         {
-          "term": "sign oscillations",
+          "term": "exp hfreeαt",
           "heading": false
         },
         {
-          "term": "exp hfreeαt",
+          "term": "sign oscillations",
           "heading": false
         },
         {
@@ -1819,11 +1819,11 @@
           "heading": false
         },
         {
-          "term": "neutron-deuteron scattering",
+          "term": "pcm",
           "heading": false
         },
         {
-          "term": "pcm",
+          "term": "neutron-deuteron scattering",
           "heading": false
         },
         {
@@ -1938,11 +1938,11 @@
           "heading": false
         },
         {
-          "term": "mass crit",
+          "term": "scattering lengths",
           "heading": false
         },
         {
-          "term": "scattering lengths",
+          "term": "mass crit",
           "heading": false
         },
         {
@@ -1981,15 +1981,15 @@
           "heading": false
         },
         {
-          "term": "pion mass",
-          "heading": false
-        },
-        {
           "term": "mean-ﬁeld approximation",
           "heading": false
         },
         {
           "term": "critical region",
+          "heading": false
+        },
+        {
+          "term": "pion mass",
           "heading": false
         },
         {
@@ -2049,7 +2049,7 @@
           "heading": false
         },
         {
-          "term": "nuclear matter",
+          "term": "πfπ",
           "heading": false
         }
       ],
@@ -2241,11 +2241,11 @@
           "heading": false
         },
         {
-          "term": "nuclear matter",
+          "term": "potentials evolved",
           "heading": false
         },
         {
-          "term": "potentials evolved",
+          "term": "nuclear matter",
           "heading": false
         },
         {
@@ -2602,11 +2602,11 @@
           "heading": false
         },
         {
-          "term": "nucl",
+          "term": "wirzba",
           "heading": false
         },
         {
-          "term": "wirzba",
+          "term": "nucl",
           "heading": false
         },
         {
@@ -2737,11 +2737,11 @@
       "heading": false
     },
     {
-      "term": "pion mass",
+      "term": "nucleon interactions",
       "heading": false
     },
     {
-      "term": "nucleon interactions",
+      "term": "pion mass",
       "heading": false
     },
     {

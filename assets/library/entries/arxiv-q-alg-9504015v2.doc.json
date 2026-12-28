@@ -156,11 +156,11 @@
           "heading": false
         },
         {
-          "term": "coeﬃcients",
+          "term": "reexpressed",
           "heading": false
         },
         {
-          "term": "reexpressed",
+          "term": "coeﬃcients",
           "heading": false
         },
         {
@@ -468,6 +468,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "α2m",
+          "heading": false
+        },
+        {
           "term": "obviates",
           "heading": false
         },
@@ -477,10 +481,6 @@
         },
         {
           "term": "denominator",
-          "heading": false
-        },
-        {
-          "term": "p2m",
           "heading": false
         }
       ],
@@ -844,11 +844,11 @@
           "heading": false
         },
         {
-          "term": "sinn",
+          "term": "seifert",
           "heading": false
         },
         {
-          "term": "seifert",
+          "term": "sinn",
           "heading": false
         },
         {
@@ -1080,11 +1080,11 @@
           "heading": false
         },
         {
-          "term": "walker",
+          "term": "math",
           "heading": false
         },
         {
-          "term": "math",
+          "term": "walker",
           "heading": false
         },
         {
@@ -1170,11 +1170,11 @@
       "heading": false
     },
     {
-      "term": "ohtsuki invariants",
+      "term": "polynomial invariant",
       "heading": false
     },
     {
-      "term": "polynomial invariant",
+      "term": "ohtsuki invariants",
       "heading": false
     },
     {

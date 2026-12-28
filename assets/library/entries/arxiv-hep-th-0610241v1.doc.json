@@ -482,11 +482,11 @@
           "heading": false
         },
         {
-          "term": "yukawa masses",
+          "term": "neutrino mixing",
           "heading": false
         },
         {
-          "term": "neutrino mixing",
+          "term": "yukawa masses",
           "heading": false
         },
         {
@@ -534,11 +534,11 @@
           "heading": false
         },
         {
-          "term": "modiﬁcation",
+          "term": "mathematicians",
           "heading": false
         },
         {
-          "term": "mathematicians",
+          "term": "modiﬁcation",
           "heading": false
         }
       ],
@@ -1166,15 +1166,15 @@
           "heading": false
         },
         {
-          "term": "additional coeﬃcient",
-          "heading": false
-        },
-        {
           "term": "ryr",
           "heading": false
         },
         {
           "term": "cµνρσ",
+          "heading": false
+        },
+        {
+          "term": "additional coeﬃcient",
           "heading": false
         },
         {
@@ -1628,12 +1628,12 @@
       "heading": false
     },
     {
-      "term": "dirac operator",
-      "heading": true
-    },
-    {
       "term": "chamseddine",
       "heading": false
+    },
+    {
+      "term": "dirac operator",
+      "heading": true
     },
     {
       "term": "tau neutrino",

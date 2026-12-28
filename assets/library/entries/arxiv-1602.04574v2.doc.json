@@ -494,8 +494,8 @@
           "heading": false
         },
         {
-          "term": "r-operators",
-          "heading": false
+          "term": "r-operator",
+          "heading": true
         },
         {
           "term": "coeﬃcient",
@@ -686,11 +686,11 @@
           "heading": false
         },
         {
-          "term": "layer",
+          "term": "jnj",
           "heading": false
         },
         {
-          "term": "jnj",
+          "term": "layer",
           "heading": false
         },
         {

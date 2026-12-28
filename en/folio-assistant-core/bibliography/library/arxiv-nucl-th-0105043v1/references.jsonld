@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-nucl-th-0105043v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Isospin Breaking in Neutron β-decay and SU(3) Violation in Semi-leptonic Hyperon Decays",
+      "dcterms:creator": [
+        "Kaiser, N."
+      ],
+      "dcterms:issued": "D:20210623",
+      "bibo:doi": "10.1103/PhysRevC.64.028201",
+      "dcterms:identifier": "https://arxiv.org/abs/nucl-th/0105043",
+      "dcterms:abstract": "Present precision measurements of the neutron life time lead to a CKM matrix element |Vud| which is three standard deviations oﬀthe value inferred from heavy quark decays etc. We investigate the possibility whether isospin-breaking eﬀects in the neutron-to-proton vector current transition matrix element ⟨p|V + 0 |n⟩= 1 + δgV could eventually close this gap. For that we calculate in chiral perturbation theory the eﬀect of pion and kaon loops on the matrix element ⟨p|V + 0 |n⟩taking into account the mass diﬀerences of the charged and neutral mesons. We ﬁnd a negligibly small isospin-breaking eﬀect of δgV ≃−4·10−5. The crucial quantity in the analysis of neutron beta-decay precision measurements is thus the radiative correction term ∆R. Furthermore, we calculate in heavy baryon chiral perturbation theory the SU(3) breaking eﬀects on the vector transition charges of weak semi-leptonic hyperon decays. We ﬁnd for these quantities channel-dependent relative deviations from the SU(3) limit which range from −10% to +1%. PACS: 12.15.-y, 12.20.Ds, 13.40.Dk, 13.40.Ks Accepted for publication in: Physical Review C (Brief report) In the framework of the electroweak standard model the neutron beta-decay n →p e−¯νe is described by only two parameters. These are the quark-mixing (CKM) matrix element Vud and the ratio of the axial-vector and vector coupling constants gA/gV . The (unitary) 3 × 3 CKM-matrix appears already at the fundamental level of the weak interaction of quarks and it expresses the fact that weak eigenstates and mass eigenstates of quarks are not identical. The ratio gA/gV̸ = 1 on the other hand reﬂects non-trivial nucleon structure which has its origin in the strong interaction (i.e. QCD). Experimentally, both parameters can be determined from the observables in polarized neutron beta-decay. The count rates of electrons with momentum parallel or anti-parallel to the neutron spin deﬁne the (experimental) asymmetry of the electron spectrum, A = (N↑−N↓)/(N↑+ N↓). In a",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-0105043v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-0105043v1"
+    }
+  ]
+}

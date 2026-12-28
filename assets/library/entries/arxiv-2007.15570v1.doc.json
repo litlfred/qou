@@ -534,11 +534,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "free path",
+          "term": "mfp",
           "heading": false
         },
         {
-          "term": "mfp",
+          "term": "free path",
           "heading": false
         },
         {
@@ -650,11 +650,11 @@
           "heading": false
         },
         {
-          "term": "carbon nucleus",
+          "term": "total cross",
           "heading": false
         },
         {
-          "term": "total cross",
+          "term": "monte carlo",
           "heading": false
         }
       ],
@@ -872,12 +872,12 @@
       "heading": false
     },
     {
-      "term": "nuclear model",
-      "heading": false
-    },
-    {
       "term": "scattering cross",
       "heading": true
+    },
+    {
+      "term": "nuclear model",
+      "heading": false
     },
     {
       "term": "nuclear configurations",

@@ -985,7 +985,7 @@
           "heading": false
         },
         {
-          "term": "ors",
+          "term": "gors",
           "heading": false
         }
       ],
@@ -1784,8 +1784,8 @@
           "heading": false
         },
         {
-          "term": "category",
-          "heading": true
+          "term": "link inv",
+          "heading": false
         }
       ],
       "extract": "In this section we introduce an associative convolution operation in the category of matrix factorizations on the space $\\calX_2$. In subsequent sections we construct a homomorphism from the braid group into this convolution algebra. This allows us to associate a particular matrix factorization to a braid and in the section [\\[sec: link inv 2\\]](#sec: link inv 2){reference-type=\"ref\" reference=\"sec: link inv 2\"} we",
@@ -2115,12 +2115,12 @@
           "heading": false
         },
         {
-          "term": "matrix factorizations",
-          "heading": true
-        },
-        {
           "term": "calg sharp",
           "heading": false
+        },
+        {
+          "term": "matrix factorizations",
+          "heading": true
         },
         {
           "term": "equivariant matrix",
@@ -2335,11 +2335,11 @@
           "heading": false
         },
         {
-          "term": "natural embedding",
+          "term": "projection map",
           "heading": false
         },
         {
-          "term": "projection map",
+          "term": "natural embedding",
           "heading": false
         }
       ],
@@ -3188,11 +3188,11 @@
           "heading": false
         },
         {
-          "term": "δ2b",
+          "term": "green arrow",
           "heading": false
         },
         {
-          "term": "green arrow",
+          "term": "δ2b",
           "heading": false
         },
         {
@@ -3216,11 +3216,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ideal",
+          "term": "realize",
           "heading": false
         },
         {
-          "term": "realize",
+          "term": "ideal",
           "heading": false
         },
         {

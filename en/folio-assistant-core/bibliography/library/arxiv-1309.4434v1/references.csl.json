@@ -1,0 +1,26 @@
+[
+  {
+    "id": "arxiv-1309.4434v1",
+    "type": "article-journal",
+    "title": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+    "author": [
+      {
+        "family": "González-Alonso1",
+        "given": "M."
+      },
+      {
+        "family": "2"
+      },
+      {
+        "family": "Camalich3",
+        "given": "J. Martin"
+      }
+    ],
+    "issued": {
+      "raw": "D:20180825"
+    },
+    "DOI": "10.1103/PhysRevLett.112.042501",
+    "URL": "https://arxiv.org/abs/1309.4434",
+    "note": "arXiv:1309.4434"
+  }
+]

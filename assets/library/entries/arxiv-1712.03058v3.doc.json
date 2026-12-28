@@ -596,12 +596,12 @@
           "heading": false
         },
         {
-          "term": "evaluation",
-          "heading": true
-        },
-        {
           "term": "transmission model",
           "heading": false
+        },
+        {
+          "term": "evaluation",
+          "heading": true
         },
         {
           "term": "theta",
@@ -1176,11 +1176,11 @@
       "heading": false
     },
     {
-      "term": "iterated filtering",
+      "term": "markov transmission",
       "heading": true
     },
     {
-      "term": "markov transmission",
+      "term": "iterated filtering",
       "heading": true
     },
     {

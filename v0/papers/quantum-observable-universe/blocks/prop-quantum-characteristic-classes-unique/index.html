@@ -34,7 +34,7 @@
     "characteristic-classes",
     "cohomology"
   ],
-  "leanRef": "qou:QOU.QuantumCharClasses.defect_cohomologous",
+  "leanRef": "qou:MathlibExt.FibredGerbe.CentralExtension.obstructionClass_wellDefined",
   "text": "quantum-characteristic-classes-unique.md",
   "leanSource": "quantum-characteristic-classes-unique.lean",
   "provenance": "authored"
@@ -71,7 +71,18 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-quantum-characteristic-classes-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:quantum-characteristic-classes-unique">en/quantum-observable-universe/#prop:quantum-characteristic-classes-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.5.28</span> <strong>Uniqueness of quantum characteristic classes.</strong> Fix a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> and a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-recursive-brane-tower">recursive brane tower</a> <code class="language-math math-inline">\{A_n\}_{n \ge 0}</code>. Each <a href="../../../../../en/quantum-observable-universe/#def:quantum-characteristic-classes">quantum characteristic class</a> <code class="language-math math-inline">\kappa_n \in H^2(\mathcal{S}, \mathcal{B})</code> is uniquely determined as a cohomology class. Two Čech cocycles obtained from different local lifts of the same object of <code class="language-math math-inline">\mathfrak{G}_n</code> are cohomologous. They represent the same class <code class="language-math math-inline">\kappa_n</code>.</p>
+<p><span class="fa-block-kind">Proposition I.5.28</span> <strong>Uniqueness of quantum characteristic classes.</strong> Let <code class="language-math math-inline">\mathcal{S}</code> be a site with a final object <code class="language-math math-inline">X</code>, for instance the open sets of a space <code class="language-math math-inline">X</code>, let <code class="language-math math-inline">1 \to \mathcal{B} \to \mathfrak{G}' \xrightarrow{\pi} \mathfrak{G} \to 1</code> be a central extension of gerbes on <code class="language-math math-inline">\mathcal{S}</code> as in the definition of the <a href="../../../../../en/quantum-observable-universe/#def:quantum-characteristic-classes">quantum characteristic classes</a>, and let <code class="language-math math-inline">x</code> be an object of <code class="language-math math-inline">\mathfrak{G}</code> over <code class="language-math math-inline">X</code>. On a cover <code class="language-math math-inline">\{U_\alpha\}</code> of <code class="language-math math-inline">X</code> choose</p>
+<ul>
+<li><em>local lifts</em>: objects <code class="language-math math-inline">y_\alpha</code> of <code class="language-math math-inline">\mathfrak{G}'</code> over <code class="language-math math-inline">U_\alpha</code> with isomorphisms <code class="language-math math-inline">\theta_\alpha \colon \pi(y_\alpha) \to x|_{U_\alpha}</code>;</li>
+<li><em>isomorphisms on overlaps</em>: <code class="language-math math-inline">\xi_{\alpha\beta} \colon y_\alpha \to y_\beta</code> over <code class="language-math math-inline">U_\alpha \cap U_\beta</code> with <code class="language-math math-inline">\pi(\xi_{\alpha\beta}) = \theta_\beta^{-1}\theta_\alpha</code>, compatible with restriction.</li>
+</ul>
+<p>Then:</p>
+<ol>
+<li>There is exactly one Čech <code class="language-math math-inline">2</code>-cocycle <code class="language-math math-inline">c</code> of <code class="language-math math-inline">\mathcal{B}</code> on the cover with <code class="language-math math-inline">\xi_{\beta\gamma}\,\xi_{\alpha\beta} = c_{\alpha\beta\gamma}\;\xi_{\alpha\gamma}</code> on triple overlaps.</li>
+<li>On one cover with fixed local lifts, two choices of the isomorphisms <code class="language-math math-inline">\xi_{\alpha\beta}</code> give cohomologous cocycles on that cover.</li>
+<li>The class of <code class="language-math math-inline">c</code> in <code class="language-math math-inline">\check{H}^2(X, \mathcal{B})</code>, the direct limit over the covers of <code class="language-math math-inline">X</code>, depends only on <code class="language-math math-inline">x</code>: any two covers, with any local lifts and any isomorphisms on their overlaps, give the same class.</li>
+</ol>
+<p>So if <code class="language-math math-inline">x_n</code> has such data on some cover, its quantum characteristic class <code class="language-math math-inline">\kappa_n</code> is uniquely determined: it is the image of the class of <code class="language-math math-inline">c</code> in <code class="language-math math-inline">H^2(\mathcal{S}, \mathcal{B}_n)</code>. Local lifts always exist after a refinement of the cover. The isomorphisms <code class="language-math math-inline">\xi_{\alpha\beta}</code> exist locally on each overlap, but not always on a whole overlap of some cover; that they do is the assumption.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -85,7 +96,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-quantum-characteristic-classes-exists</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-quantum-characteristic-classes-unique</dd>
 <dt>tags</dt><dd><ul><li>uniqueness</li><li>characteristic-classes</li><li>cohomology</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.QuantumCharClasses.defect_cohomologous</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.FibredGerbe.CentralExtension.obstructionClass_wellDefined</dd>
 <dt>text</dt><dd>quantum-characteristic-classes-unique.md</dd>
 <dt>leanSource</dt><dd>quantum-characteristic-classes-unique.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

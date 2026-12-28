@@ -108,11 +108,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "unpolarized gluon",
+          "term": "polarized gluon",
           "heading": false
         },
         {
-          "term": "polarized gluon",
+          "term": "unpolarized gluon",
           "heading": false
         },
         {
@@ -254,12 +254,12 @@
       "heading": true
     },
     {
-      "term": "unpolarized photon",
-      "heading": false
-    },
-    {
       "term": "di-lepton production",
       "heading": true
+    },
+    {
+      "term": "unpolarized photon",
+      "heading": false
     },
     {
       "term": "photon tmd",

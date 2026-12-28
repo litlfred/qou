@@ -25,7 +25,6 @@
   "title": "Proof that a crossing-stable hadron exists",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hadron-exists",
-    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus",
     "papers/quantum-observable-universe/blocks/def-hadron"
   ],
   "cites": [
@@ -67,34 +66,36 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hadron-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hadron-exists">en/quantum-observable-universe/#prf:hadron-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof (cited)</span> <strong>that a crossing-stable hadron exists.</strong> Two things have to be shown for the witness: that it is a hadron, that is, a
-non-split link, and that its crossing energy is negative. Non-splitness comes
+<p><span class="fa-block-kind">Proof (cited)</span> <strong>that a crossing-stable hadron exists.</strong> Three things have to be shown for the witness: that its braid word is pure, that
+its closure is a non-split link, and that its crossing energy is negative.
+Purity comes from following the strands through the word. Non-splitness comes
 from the linking number: a split link has linking number <code class="language-math math-inline">0</code>, and the two
 components of the witness have linking number <code class="language-math math-inline">-1</code>. The energy comes from the
 signs of the crossings.</p>
 <p>The <a href="../../../../../en/quantum-observable-universe/#def:crossing-energy">crossing energy</a> adds one term per crossing of the
-linking braid, <code class="language-math math-inline">q</code> for a positive crossing and <code class="language-math math-inline">-q^{-1}</code> for a negative one.
-A linking with only negative crossings therefore has energy
+braid word, <code class="language-math math-inline">q</code> for a positive crossing and <code class="language-math math-inline">-q^{-1}</code> for a negative one.
+A word with only negative crossings therefore has energy
 <code class="language-math math-inline">-n_-\,q^{-1}</code>, a negative multiple of <code class="language-math math-inline">q^{-1}</code>, and <code class="language-math math-inline">q^{-1}</code> is positive
-whenever <code class="language-math math-inline">q</code> is. So any composite whose linking has at least one crossing, all
+whenever <code class="language-math math-inline">q</code> is. So any composite whose word has at least one crossing, all
 negative, has negative crossing energy, and the smallest example is enough.</p>
-<p><em>The energy of an all-negative linking.</em> Summing the per-crossing weights over a
+<p><em>The energy of an all-negative word.</em> Summing the per-crossing weights over a
 braid word whose <code class="language-math math-inline">n_-</code> crossings are all negative gives
 <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = -n_-\,q^{-1}</code>; this is an identity in the
 Laurent ring and needs no ordering (with <code class="language-math math-inline">q^{-1}</code> carried as a second parameter
 <code class="language-math math-inline">q'</code> satisfying <code class="language-math math-inline">q q' = 1</code>).</p>
 <p><em>Its sign.</em> If <code class="language-math math-inline">q > 0</code> then <code class="language-math math-inline">q^{-1} > 0</code>, since <code class="language-math math-inline">q \cdot q^{-1} = 1 > 0</code>; with
 <code class="language-math math-inline">n_- \geq 1</code> the energy <code class="language-math math-inline">-n_-\,q^{-1}</code> is negative.</p>
-<p><em>The witness.</em> Let <code class="language-math math-inline">\mathfrak{H}_p</code> be the composite of two left-handed trefoils
-<code class="language-math math-inline">K_1 = K_2 = 3_1^{*}</code>, each the closure of <code class="language-math math-inline">\sigma_1^{-3} \in B_2</code>, linked by the
-negative Hopf link, with linking braid word <code class="language-math math-inline">\beta = \sigma_1^{-2} \in B_2</code>, one
-strand for each constituent; the closure of <code class="language-math math-inline">\beta</code> has two components, one for
-each trefoil. Both crossings of <code class="language-math math-inline">\beta</code> are negative, so</p>
+<p><em>The witness.</em> Let <code class="language-math math-inline">\mathfrak{H}_p</code> be the closure of the braid word
+<code class="language-math math-inline">\beta = \sigma_0^{-2} \in B_2</code>, the negative Hopf link. Each crossing of <code class="language-math math-inline">\beta</code>
+exchanges the two strands, so after its two crossings each strand is back in the
+position where it started: <code class="language-math math-inline">\beta</code> is pure. Its closure therefore has two
+components, one for each strand, and each component, taken alone, is the closure
+of a braid on one strand, an unknot. So <code class="language-math math-inline">\mathfrak{H}_p</code> has the form of a
+<a href="../../../../../en/quantum-observable-universe/#def:hadron">hadron</a> with two unknotted constituents, provided it is non-split,
+which is shown below. Both crossings of <code class="language-math math-inline">\beta</code> are negative, so</p>
 <pre><code class="language-math math-display">  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) = -2\,q^{-1} &#x3C; 0,</code></pre>
-<p>and <code class="language-math math-inline">\mathfrak{H}_p</code> has negative crossing energy. The constituents' words
-<code class="language-math math-inline">\sigma_1^{-3}</code> are all-negative as well, so the same two steps give each of them
-energy <code class="language-math math-inline">-3\,q^{-1} &#x3C; 0</code>: counting their crossings too would not change the sign.</p>
-<p><em>The link is non-split.</em> Realise the closed braids as polygons in
+<p>and <code class="language-math math-inline">\mathfrak{H}_p</code> has negative crossing energy.</p>
+<p><em>The link is non-split.</em> Realise the closed braid as polygons in
 <code class="language-math math-inline">\mathbb{R}^3</code>: the strands run along a strip, each crossing is a small
 over/under bump, and each strand closes up around a rectangle. The linking
 number of two disjoint polygons <code class="language-math math-inline">P</code> and <code class="language-math math-inline">Q</code> is the signed number of times <code class="language-math math-inline">Q</code>
@@ -102,7 +103,7 @@ crosses a surface bounded by <code class="language-math math-inline">P</code>; t
 surface. After an infinitesimal move of all vertices into general position,
 this count does not depend on <code class="language-math math-inline">o</code> and does not change under the
 Δ-moves of the link, so it is an invariant of the link type.</p>
-<p>For the closure of <code class="language-math math-inline">\sigma_1^{-2}</code> take <code class="language-math math-inline">o = (-3, -3, -11)</code>, below the
+<p>For the closure of <code class="language-math math-inline">\sigma_0^{-2}</code> take <code class="language-math math-inline">o = (-3, -3, -11)</code>, below the
 diagram. Almost every pair of an edge of <code class="language-math math-inline">Q</code> and a cone triangle
 <code class="language-math math-inline">o\,P_i\,P_{i+1}</code> is separated by a plane, with the edge on one side and the
 triangle on the other, so it contributes nothing whether or not the points are
@@ -113,32 +114,12 @@ leaves them alone. All vertices are half-integers, so these signs are signs of
 integer determinants. Exactly one pair crosses, with sign <code class="language-math math-inline">-1</code>, so
 <code class="language-math math-inline">\mathrm{lk} = -1</code>: half the signed count of the two negative crossings between
 the components, as the diagram formula says.</p>
-<p>The trefoils do not change this. The composite itself is the closure of
-<code class="language-math math-inline">\sigma_1^{-3}\sigma_2^{-2}\sigma_3^{-3} \in B_4</code>: the strands <code class="language-math math-inline">1, 2</code> close to one
-component through <code class="language-math math-inline">\sigma_1^{-3}</code>, the strands <code class="language-math math-inline">3, 4</code> to the other through
-<code class="language-math math-inline">\sigma_3^{-3}</code>, and the two components meet only in the clasp <code class="language-math math-inline">\sigma_2^{-2}</code>.
-The same cone count, from the same point, has again a single crossing pair, of
-sign <code class="language-math math-inline">-1</code>, among its <code class="language-math math-inline">42 \times 42</code> pairs.</p>
-<p>Each component, taken alone, is a left-handed trefoil. The component through
-strands <code class="language-math math-inline">1, 2</code> consists of exactly the pieces of those two strands and their
-closing arcs. Through the clasp <code class="language-math math-inline">\sigma_2^{-2}</code>, strand <code class="language-math math-inline">2</code> makes a short
-excursion to position <code class="language-math math-inline">3</code> and back, and once the other component is
-removed nothing stands in its way. Pull that excursion straight while every
-other vertex stays fixed. On each piece of the braid the two strands either
-move by a common translation or keep their order in depth, so they never meet
-along the way. The end of the motion is the closure of <code class="language-math math-inline">\sigma_1^{-3}</code> on two
-strands, the left-handed trefoil. The component through strands <code class="language-math math-inline">3, 4</code> is
-treated in the same way, with its closing arcs lowered to the levels of
-strands <code class="language-math math-inline">1, 2</code> during the same straight-line motion, which carries
-<code class="language-math math-inline">\sigma_3^{-3}</code> onto <code class="language-math math-inline">\sigma_1^{-3}</code>. A straight-line motion of a polygonal
-link that stays embedded is a sequence of Δ-moves, so the components have the
-constituents' knot type.</p>
 <p>A split link has linking number <code class="language-math math-inline">0</code>. Suppose the link is Δ-equivalent to one
 whose components lie on the two sides of a horizontal plane. Coning from a point
 below the plane, the cone over the lower component stays below it, so the upper
 component never crosses it, and the count is <code class="language-math math-inline">0</code>. The linking number is
 invariant, so it would be <code class="language-math math-inline">0</code> for the original link too, while it is <code class="language-math math-inline">-1</code>. Hence
-neither closure is split. This is the sense of non-split in the formal
+the closure is not split. This is the sense of non-split in the formal
 statement: no Δ-equivalent link has its components in two groups on the two
 sides of a plane. It agrees with the sphere wording of the <a href="../../../../../en/quantum-observable-universe/#def:hadron">definition</a>.
 One direction is immediate: if a plane separates the groups, the surface of a
@@ -154,27 +135,6 @@ part of the link by a motion whose displacement shortens distances. Each edge
 then moves along straight lines without meeting another edge, which is a
 sequence of Δ-moves. Carried back, the link is Δ-equivalent to one that a
 horizontal plane splits.</p>
-<p><em>The constituents are prime.</em> The trefoil <code class="language-math math-inline">T(2, 3)</code> has
-<a href="../../../../../en/quantum-observable-universe/#prop:positive-braid-genus">genus one</a>, and its mirror image <code class="language-math math-inline">3_1^{*}</code> has the same genus,
-since a reflection carries surfaces to surfaces. So it is enough that every knot <code class="language-math math-inline">K</code> of
-genus one is prime.</p>
-<p>Let <code class="language-math math-inline">K</code> be the connected sum of <code class="language-math math-inline">K_1</code> and <code class="language-math math-inline">K_2</code>: a plane meets <code class="language-math math-inline">K</code> in two points, and <code class="language-math math-inline">K_1</code>
-and <code class="language-math math-inline">K_2</code> are the two parts of <code class="language-math math-inline">K</code>, each closed by a segment in the plane. Let <code class="language-math math-inline">K</code> bound a
-connected surface <code class="language-math math-inline">S</code> of genus <code class="language-math math-inline">g</code>. After a small move of the plane it cuts <code class="language-math math-inline">S</code> in finitely
-many circles and in one arc, which joins the two points of <code class="language-math math-inline">K</code>. Each circle bounds a disc in
-the plane. Cut <code class="language-math math-inline">S</code> along the circles and close every cut with a copy of its disc, an
-innermost one first and the copies at different heights, so that they are disjoint. Each
-circle raises the Euler characteristic by two. Then cut along the arc, which raises it by one.
-Each side of the plane now has one piece that contains the arc, and these two pieces are
-bounded by knots of the types of <code class="language-math math-inline">K_1</code> and <code class="language-math math-inline">K_2</code>: the arc may be pulled to the segment in the
-plane without meeting the knot, which lies on one side. The other pieces are closed surfaces.
-There are at most as many of them as circles, because <code class="language-math math-inline">S</code> is connected, and each has Euler
-characteristic at most two. So <code class="language-math math-inline">K_1</code> and <code class="language-math math-inline">K_2</code> bound connected surfaces with
-<code class="language-math math-inline">\chi_1 + \chi_2 \geq \chi(S) + 1</code>, that is, with genera <code class="language-math math-inline">g_1 + g_2 \leq g</code>.</p>
-<p>For <code class="language-math math-inline">g = 1</code> one of the two genera is zero. A knot that bounds a disc is trivial, since the
-triangles of the disc can be removed one at a time. So one of <code class="language-math math-inline">K_1</code>, <code class="language-math math-inline">K_2</code> is trivial. The
-knot <code class="language-math math-inline">K</code> itself is not trivial, because the trivial knot has genus zero. Hence <code class="language-math math-inline">K</code> is
-prime.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -185,7 +145,7 @@ prime.</p>
 <dt>label</dt><dd>prf:hadron-exists</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that a crossing-stable hadron exists</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-hadron-exists</li><li>papers/quantum-observable-universe/blocks/prop-positive-braid-genus</li><li>papers/quantum-observable-universe/blocks/def-hadron</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-hadron-exists</li><li>papers/quantum-observable-universe/blocks/def-hadron</li></ul></dd>
 <dt>cites</dt><dd>references/alexander1924</dd>
 <dt>leanRef</dt><dd>qou:QOU.HadronExists.hadron_exists_stable</dd>
 <dt>text</dt><dd>hadron-exists-proof.md</dd>

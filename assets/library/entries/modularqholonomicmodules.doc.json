@@ -467,11 +467,11 @@
           "heading": false
         },
         {
-          "term": "q2c",
+          "term": "qbc",
           "heading": false
         },
         {
-          "term": "qbc",
+          "term": "q2c",
           "heading": false
         },
         {
@@ -1121,11 +1121,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "q2b",
+          "term": "modular q-holonomic",
           "heading": false
         },
         {
-          "term": "modular q-holonomic",
+          "term": "q2b",
           "heading": false
         },
         {
@@ -1576,15 +1576,15 @@
           "heading": false
         },
         {
-          "term": "πiξ",
-          "heading": false
-        },
-        {
           "term": "q2t lim",
           "heading": false
         },
         {
           "term": "lim det",
+          "heading": false
+        },
+        {
+          "term": "πiξ",
           "heading": false
         },
         {

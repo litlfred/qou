@@ -134,11 +134,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "diff text",
+          "term": "field mathbf",
           "heading": false
         },
         {
-          "term": "field mathbf",
+          "term": "diff text",
           "heading": false
         },
         {
@@ -346,11 +346,11 @@
           "heading": false
         },
         {
-          "term": "omega wedge",
+          "term": "mathcal widetilde",
           "heading": false
         },
         {
-          "term": "mathcal widetilde",
+          "term": "omega wedge",
           "heading": false
         },
         {

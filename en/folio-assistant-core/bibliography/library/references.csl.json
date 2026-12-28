@@ -166,6 +166,30 @@
     "note": "arXiv:0911.3693"
   },
   {
+    "id": "arxiv-1203.5425v1",
+    "type": "article-journal",
+    "title": "CODATA Recommended Values of the Fundamental Physical Cons tants: 2010∗",
+    "author": [
+      {
+        "family": "†",
+        "given": "Peter J. Mohr"
+      },
+      {
+        "family": "‡",
+        "given": "Barry N. Taylor"
+      },
+      {
+        "family": "§",
+        "given": "David B. Newell"
+      }
+    ],
+    "issued": {
+      "raw": "D:20241127"
+    },
+    "URL": "https://arxiv.org/abs/1203.5425",
+    "note": "arXiv:1203.5425"
+  },
+  {
     "id": "arxiv-0911.1038v2",
     "type": "article-journal",
     "title": "ASYMPTOTICS OF CHARACTERS OF SYMMETRIC GROUPS: STRUCTURE OF KEROV CHARACTER POLYNOMIALS",
@@ -8007,6 +8031,30 @@
     "note": "arXiv:1107.5588"
   },
   {
+    "id": "arxiv-1309.4434v1",
+    "type": "article-journal",
+    "title": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+    "author": [
+      {
+        "family": "González-Alonso1",
+        "given": "M."
+      },
+      {
+        "family": "2"
+      },
+      {
+        "family": "Camalich3",
+        "given": "J. Martin"
+      }
+    ],
+    "issued": {
+      "raw": "D:20180825"
+    },
+    "DOI": "10.1103/PhysRevLett.112.042501",
+    "URL": "https://arxiv.org/abs/1309.4434",
+    "note": "arXiv:1309.4434"
+  },
+  {
     "id": "arxiv-1202.4556v2",
     "type": "article-journal",
     "title": "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature",
@@ -9953,6 +10001,24 @@
     "note": "arXiv:math/0203273"
   },
   {
+    "id": "arxiv-nucl-th-0105043v1",
+    "type": "article-journal",
+    "title": "Isospin Breaking in Neutron β-decay and SU(3) Violation in Semi-leptonic Hyperon Decays",
+    "author": [
+      {
+        "family": "Kaiser",
+        "given": "N."
+      }
+    ],
+    "issued": {
+      "raw": "D:20210623"
+    },
+    "DOI": "10.1103/PhysRevC.64.028201",
+    "URL": "https://arxiv.org/abs/nucl-th/0105043",
+    "abstract": "Present precision measurements of the neutron life time lead to a CKM matrix element |Vud| which is three standard deviations oﬀthe value inferred from heavy quark decays etc. We investigate the possibility whether isospin-breaking eﬀects in the neutron-to-proton vector current transition matrix element ⟨p|V + 0 |n⟩= 1 + δgV could eventually close this gap. For that we calculate in chiral perturbation theory the eﬀect of pion and kaon loops on the matrix element ⟨p|V + 0 |n⟩taking into account the mass diﬀerences of the charged and neutral mesons. We ﬁnd a negligibly small isospin-breaking eﬀect of δgV ≃−4·10−5. The crucial quantity in the analysis of neutron beta-decay precision measurements is thus the radiative correction term ∆R. Furthermore, we calculate in heavy baryon chiral perturbation theory the SU(3) breaking eﬀects on the vector transition charges of weak semi-leptonic hyperon decays. We ﬁnd for these quantities channel-dependent relative deviations from the SU(3) limit which range from −10% to +1%. PACS: 12.15.-y, 12.20.Ds, 13.40.Dk, 13.40.Ks Accepted for publication in: Physical Review C (Brief report) In the framework of the electroweak standard model the neutron beta-decay n →p e−¯νe is described by only two parameters. These are the quark-mixing (CKM) matrix element Vud and the ratio of the axial-vector and vector coupling constants gA/gV . The (unitary) 3 × 3 CKM-matrix appears already at the fundamental level of the weak interaction of quarks and it expresses the fact that weak eigenstates and mass eigenstates of quarks are not identical. The ratio gA/gV̸ = 1 on the other hand reﬂects non-trivial nucleon structure which has its origin in the strong interaction (i.e. QCD). Experimentally, both parameters can be determined from the observables in polarized neutron beta-decay. The count rates of electrons with momentum parallel or anti-parallel to the neutron spin deﬁne the (experimental) asymmetry of the electron spectrum, A = (N↑−N↓)/(N↑+ N↓). In a",
+    "note": "arXiv:nucl-th/0105043"
+  },
+  {
     "id": "arxiv-1501.01574v3",
     "type": "article-journal",
     "title": "KNOT CABLING AND THE DEGREE OF THE COLORED JONES POLYNOMIAL",
@@ -11407,6 +11473,31 @@
     "title": "Low-dimensional lattices. VII. Coordination sequences"
   },
   {
+    "id": "arxiv-nucl-th-9706019v2",
+    "type": "article-journal",
+    "title": "arXiv:nucl-th/9706019v2 8 Dec 1997",
+    "author": [
+      {
+        "family": "Lu",
+        "given": "D. H."
+      },
+      {
+        "family": "Thomas",
+        "given": "A. W."
+      },
+      {
+        "family": "Williams",
+        "given": "A. G."
+      }
+    ],
+    "issued": {
+      "raw": "D:20211113"
+    },
+    "URL": "https://arxiv.org/abs/nucl-th/9706019",
+    "abstract": "Nucleon electromagnetic form factors are studied in the clo udy bag model (CBM) with center-of-mass and recoil corrections. This is t he ﬁrst presenta- tion of a full set of nucleon form factors using the CBM. The ce nter of mass motion is eliminated via several diﬀerent momentum projecti on techniques and the results are compared. It is found that the shapes of th ese form fac- tors are signiﬁcantly improved with respect to the experime ntal data if the Lorentz contraction of the internal structure of the baryon is also appropri- ately taken into account. I. INTRODUCTION Form factors characterise the internal structure of subatomic particles and, in partic- ular, electromagnetic probes of hadrons provide important inform ation on the underlying quark and gluon degrees of freedom. In the nonperturbative reg ime (i.e., at low momentum transfer), QCD-motivated, eﬀective hadronic models continue to play an important role in analyzing and understanding a wealth of experimental data. The MI T bag model [1] was",
+    "note": "arXiv:nucl-th/9706019"
+  },
+  {
     "id": "arxiv-math-0110119v1",
     "type": "article-journal",
     "title": "Idempotents of the Hecke algebra become Schur functions in the skein of the annulus",
@@ -11863,6 +11954,23 @@
     "URL": "https://arxiv.org/abs/0709.3157",
     "abstract": "The implementation of tensor sources in Chiral Lagrangians allows the computation of Green functions and form factors involving tensor currents, that is, quark bilinears of the form ¯qi σ µν q j. Whereas only four new terms show up at O(p4), we ﬁnd around a hundred of them at O(p6). So it becomes essential to ensure that this set o operators is indeed minimal and non– redundant (i.e., it is a basis). We discuss two phenomenological applications in the context of vector meson resonances and the radiative pion decay.",
     "note": "arXiv:0709.3157"
+  },
+  {
+    "id": "arxiv-nucl-th-0501044v2",
+    "type": "article-journal",
+    "title": "NT@UW-04-030 Comparison of Nucleon Form Factors from Lattice QCD Against the Light Front Cloudy Bag Model and Extrapolation to the Physical Mass Regime",
+    "author": [
+      {
+        "family": "Matevosyan",
+        "given": "Hrayr H."
+      }
+    ],
+    "issued": {
+      "raw": "D:20210801"
+    },
+    "URL": "https://arxiv.org/abs/nucl-th/0501044",
+    "abstract": "We explore the possibility of extrapolating state of the art lattice QCD calculations of nucleon form factors to the physical regime. We ﬁnd that the lattice r esults can be reproduced using the Light Front Cloudy Bag Model by letting its parameters be ana lytic functions of the quark mass. We then use the model to extend the lattice calculations to la rge values of Q2 of interest to current and planned experiments. These functions are also used to de ﬁne extrapolations to the physical value of the pion mass, thereby allowing us to study how the pr edicted zero in GE(Q2)/GM (Q2) varies as a function of quark mass. PACS numbers: 13.40.Gp; 11.15.Ha; 12.38.Gc",
+    "note": "arXiv:nucl-th/0501044"
   },
   {
     "id": "lin-wang-1999-on-ohtsukis-invariants-of-integral-homology-3",
@@ -12554,6 +12662,22 @@
     "URL": "https://arxiv.org/abs/1404.2541",
     "abstract": "We show connection formulae of local solutions of the Ramanu- jan equation between the origin and the inﬁnity. These solutions are given by the Ramanujan function, the q-Airy function and the diver- gent basic hypergeometric series 2ϕ0(0, 0; −; q, x). We use two diﬀerent q-Borel-Laplace resummation methods to obtain our connection for- mulae. We also introduce the q-Borel-Laplace transformation of level r−1, which are higher order extension of these transformations. These methods are useful to obtain an asymptotic formula of a divergent se- ries rϕ0(0, 0, . . . , 0; −; q, x).",
     "note": "arXiv:1404.2541"
+  },
+  {
+    "id": "arxiv-0704.1503v2",
+    "type": "article-journal",
+    "title": "A Diagrammatic Category for the Representation Theory of Uq(sln)",
+    "author": [
+      {
+        "family": "Morrison",
+        "given": "Kim"
+      }
+    ],
+    "issued": {
+      "raw": "D:20261202"
+    },
+    "URL": "https://arxiv.org/abs/0704.1503",
+    "note": "arXiv:0704.1503"
   },
   {
     "id": "arxiv-1002.0168v2",

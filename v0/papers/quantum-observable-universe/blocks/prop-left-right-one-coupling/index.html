@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:left-right-one-coupling</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:left-right-one-coupling",
+  "kind": "proposition",
+  "title": "One symmetry between a colour and an isospin strand leaves one coupling in the left--right stage",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-one-more-strand-symmetry"
+  ],
+  "cites": [
+    "references/pati-salam1974",
+    "references/senjanovic-mohapatra1975",
+    "references/mohapatra-senjanovic1980",
+    "references/bertolini-diluzio-malinsky2009"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "unification",
+    "left-right"
+  ],
+  "leanRef": "qou:QOU.StandardModel.LeftRightOneCoupling.left_right_one_coupling",
+  "text": "left-right-one-coupling.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-left-right-one-coupling/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:left-right-one-coupling</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-left-right-one-coupling</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:left-right-one-coupling">en/quantum-observable-universe/#prop:left-right-one-coupling</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.91</span> <strong>One symmetry between a colour and an isospin strand leaves one coupling in the left--right stage.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring in which <code class="language-math math-inline">2</code> is not a zero divisor, and let <code class="language-math math-inline">e_0, \dots, e_4</code> be the standard basis of <code class="language-math math-inline">R^5</code>. The coordinates <code class="language-math math-inline">0, 1, 2</code> belong to the colour strands and <code class="language-math math-inline">3, 4</code> to the isospin strands. A permutation <code class="language-math math-inline">g</code> of the strands acts by <code class="language-math math-inline">e_i \mapsto e_{g(i)}</code>. Take these charges, written free of fractions:</p>
+<pre><code class="language-math math-display">2C = e_0 - e_1, \quad 2T_3^L = e_3 - e_4, \quad 2T_3^R = e_3 + e_4, \quad 3X = -(e_0 + e_1 + e_2), \quad 6Y = 3\,(2T_3^R) + 2\,(3X).</code></pre>
+<p>Here <code class="language-math math-inline">C</code> is a colour charge, <code class="language-math math-inline">T_3^L</code> and <code class="language-math math-inline">T_3^R</code> are left and right isospin, and <code class="language-math math-inline">X = \tfrac12(B - L)</code>, so that <code class="language-math math-inline">Y = T_3^R + X</code> is hypercharge. A coordinate vector here is a direction in the space of charges. The values of <code class="language-math math-inline">T_3^R</code> and <code class="language-math math-inline">X</code> on the coordinates are not the left--right charges of the <code class="language-math math-inline">\bar{\mathbf 5}</code> of matter, which has the opposite <code class="language-math math-inline">Y</code> and other values of <code class="language-math math-inline">T_3^R</code> and <code class="language-math math-inline">X</code>. The coordinates of <code class="language-math math-inline">T_3^R</code> and of <code class="language-math math-inline">X</code> do not add up to zero. So they are not among the charge vectors of <a href="../../../../../en/quantum-observable-universe/#prop:one-more-strand-symmetry">the proposition on one more symmetry</a>, and the forms here live on all of <code class="language-math math-inline">R^5</code>.</p>
+<p>Let <code class="language-math math-inline">\rho</code> be the reflection <code class="language-math math-inline">e_3 \mapsto -e_4</code>, <code class="language-math math-inline">e_4 \mapsto -e_3</code>, which fixes <code class="language-math math-inline">e_0, e_1, e_2</code>. It changes the sign of <code class="language-math math-inline">T_3^R</code> and fixes <code class="language-math math-inline">C</code>, <code class="language-math math-inline">T_3^L</code> and <code class="language-math math-inline">X</code>. Let <code class="language-math math-inline">B</code> be a symmetric bilinear form on <code class="language-math math-inline">R^5</code> that does not change under <code class="language-math math-inline">\rho</code>, nor under the permutations that keep colour strands colour and isospin strands isospin. These are the symmetries that the gauge group <code class="language-math math-inline">\mathrm{SU}(3) \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R \times \mathrm{U}(1)_{B-L}</code> supplies: its Weyl group.</p>
+<ol>
+<li><strong>Four numbers.</strong> Write <code class="language-math math-inline">p = B(e_0, e_0)</code>, <code class="language-math math-inline">r = B(e_0, e_1)</code>, <code class="language-math math-inline">s = B(e_3, e_3)</code> and <code class="language-math math-inline">t = B(e_3, e_4)</code>. Then <code class="language-math math-inline">B(2T_3^R, 3X) = 0</code> and
+<pre><code class="language-math math-display">\begin{aligned}
+  B(2C, 2C) &#x26;= 2(p - r), &#x26; B(2T_3^L, 2T_3^L) &#x26;= 2(s - t),\\
+  B(2T_3^R, 2T_3^R) &#x26;= 2(s + t), &#x26; B(3X, 3X) &#x26;= 3(p + 2r).
+\end{aligned}</code></pre>
+For all <code class="language-math math-inline">p, r, s, t \in R</code> there is such a form.</li>
+<li><strong>One more symmetry leaves one number.</strong> Suppose that <code class="language-math math-inline">B</code> also does not change under one permutation that takes some colour strand to an isospin strand. Then <code class="language-math math-inline">B(x, y) = p \sum_i x_i y_i</code>. So <code class="language-math math-inline">B(2C, 2C) = B(2T_3^L, 2T_3^L) = B(2T_3^R, 2T_3^R)</code>, and
+<pre><code class="language-math math-display">  2\,B(3X, 3X) = 3\,B(2T_3^R, 2T_3^R), \qquad B(6Y, 6Y) = 15\,B(2T_3^R, 2T_3^R).</code></pre>
+</li>
+<li><strong>The permutations alone do not suffice.</strong> For all <code class="language-math math-inline">a, b \in R</code> the form <code class="language-math math-inline">a \sum_i x_i y_i + b\,\bigl(\sum_i x_i\bigr)\bigl(\sum_i y_i\bigr)</code> is unchanged by every permutation of the five strands. It has <code class="language-math math-inline">B(2T_3^L, 2T_3^L) = 2a</code> and <code class="language-math math-inline">B(2T_3^R, 2T_3^R) = 2a + 4b</code>, while <code class="language-math math-inline">B(6Y, 6Y) = 30a</code>.</li>
+</ol>
+<p>Now let the norms be positive real numbers, and read the squared couplings as one over the norms of the charges in <code class="language-math math-inline">B</code>. By item 1 gauge symmetry leaves the four couplings <code class="language-math math-inline">g_3</code>, <code class="language-math math-inline">g_L</code>, <code class="language-math math-inline">g_R</code> and <code class="language-math math-inline">g_X</code> free. By item 2 one further symmetry leaves one. In that case <code class="language-math math-inline">g_3 = g_L = g_R</code>, and <code class="language-math math-inline">B(X, X) = \tfrac23 B(T_3^R, T_3^R)</code> gives <code class="language-math math-inline">g_X^2 = \tfrac32 g_R^2</code>. Since <code class="language-math math-inline">Y = T_3^R + X</code> with orthogonal parts, <code class="language-math math-inline">B(Y, Y) = \tfrac53 B(T_3^L, T_3^L)</code>, which is again <code class="language-math math-inline">\sin^2\theta_W = \tfrac38</code>.</p>
+<p>Left--right models <span class="cite" data-keys="pati-salam1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pati-salam1974/">Pati and Salam 1974</a>]</span> usually take <code class="language-math math-inline">g_L = g_R</code> from a parity symmetry <span class="cite" data-keys="senjanovic-mohapatra1975">[<a href="../../../../../en/folio-assistant-core/bibliography/references/senjanovic-mohapatra1975/">Senjanovic and Mohapatra 1975</a>]</span>, <span class="cite" data-keys="mohapatra-senjanovic1980">[<a href="../../../../../en/folio-assistant-core/bibliography/references/mohapatra-senjanovic1980/">Mohapatra and Senjanović 1980</a>]</span>, or from a larger gauge group such as <code class="language-math math-inline">\mathrm{SO}(10)</code> <span class="cite" data-keys="bertolini-diluzio-malinsky2009">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bertolini-diluzio-malinsky2009/">Bertolini et al. 2009</a>]</span>. Here it follows from one strand symmetry, assumed on all five coordinates. That is more than the symmetry behind <code class="language-math math-inline">\tfrac38</code>, which concerns only the coordinates that add up to zero. It is also as much as <code class="language-math math-inline">\mathrm{SO}(10)</code> asks of the charges. The one extra permutation and those that keep the kinds generate all permutations of the five strands. With <code class="language-math math-inline">\rho</code> they generate every permutation combined with an even number of sign changes. This is the Weyl group of <code class="language-math math-inline">\mathrm{SO}(10)</code>.</p>
+<p>Item 3 shows that the permutations without <code class="language-math math-inline">\rho</code> do not suffice. Gauge symmetry supplies <code class="language-math math-inline">\rho</code> only where <code class="language-math math-inline">\mathrm{SU}(2)_R</code> is gauged. The proposition does not say that such a stage exists, and it does not fix the energy at which it begins.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/left-right-one-coupling.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/left-right-one-coupling.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:left-right-one-coupling</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>One symmetry between a colour and an isospin strand leaves one coupling in the left--right stage</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-one-more-strand-symmetry</dd>
+<dt>cites</dt><dd><ul><li>references/pati-salam1974</li><li>references/senjanovic-mohapatra1975</li><li>references/mohapatra-senjanovic1980</li><li>references/bertolini-diluzio-malinsky2009</li></ul></dd>
+<dt>tags</dt><dd><ul><li>electroweak</li><li>weinberg-angle</li><li>unification</li><li>left-right</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.LeftRightOneCoupling.left_right_one_coupling</dd>
+<dt>text</dt><dd>left-right-one-coupling.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

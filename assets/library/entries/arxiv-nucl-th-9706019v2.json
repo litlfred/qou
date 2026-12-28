@@ -1,0 +1,63 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-nucl-th-9706019v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-nucl-th-9706019v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Abstract",
+      "pageStart": 1,
+      "pageEnd": 18,
+      "target": "../sections/sec-000-abstract.md",
+      "narrative": null,
+      "content": "Nucleon electromagnetic form factors are studied in the clo udy bag model\n(CBM) with center-of-mass and recoil corrections. This is t he ﬁrst presenta-\ntion of a full set of nucleon form factors using the CBM. The ce nter of mass\nmotion is eliminated via several diﬀerent momentum projecti on techniques\nand the results are compared. It is found that the shapes of th ese form fac-\ntors are signiﬁcantly improved with respect to the experime ntal data if the\nLorentz contraction of the internal structure of the baryon is also appropri-\nately taken into account.\nI. INTRODUCTION\nForm factors characte",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-9706019v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:nucl-th/9706019v2  8 Dec 1997\nElectromagnetic Form Factors of the Nucleon in\nan Improved Quark Model\nD. H. Lu, A. W. Thomas, and A. G. Williams\nDepartment of Physics and Mathematical Physics\nand\nSpecial Research Centre for the Subatomic Structure of Matte r,\nUniversity of Adelaide, Australia 5005\nADP-97-16/T253",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-9706019v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "REFERENCES",
+      "pageStart": 18,
+      "pageEnd": 28,
+      "target": "../sections/sec-001-references.md",
+      "narrative": null,
+      "content": "[1] A. Chodos, R. L. Jaﬀe, K. Johnson, C. B. Thorn and V. F. Weissk opf, Phys. Rev. D 9,\n3471 (1974); A. Chodos, R. L. Jaﬀe, K. Johnson and C. B. Thorn, ibid. 10, 2599 (1974);\nT. A. DeGrand, R. L. Jaﬀe, K. Johnson and J. Kiskis, ibid. 12, 2060 (1975).\n[2] A. W. Thomas, Adv. Nucl. Phys. 13, 1 (1984); G. A. Miller, Int. Rev. Nucl. Phys., 2, 190\n(1984).\n[3] D. H. Lu, A. W. Thomas, K. Tsushima, A. G. Williams, and K. Saito, nu cl-th/9706043,\nto appear in Phys. Lett. B.\n[4] L. Wilets, Non-Topological Solitons(World Scientiﬁc, Singapore, 1989); M. C. Birse, Prog.\nPart. Nucl. Phys. 25, 1 (1990).\n[5]",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

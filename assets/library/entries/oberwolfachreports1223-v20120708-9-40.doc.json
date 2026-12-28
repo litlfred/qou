@@ -1431,11 +1431,11 @@
           "heading": false
         },
         {
-          "term": "khovanov homology",
+          "term": "dotted foams",
           "heading": false
         },
         {
-          "term": "dotted foams",
+          "term": "khovanov homology",
           "heading": false
         },
         {
@@ -1559,19 +1559,19 @@
           "heading": false
         },
         {
-          "term": "gauge theoretical",
-          "heading": true
-        },
-        {
           "term": "weak parities",
           "heading": false
         },
         {
-          "term": "twisted reductions",
-          "heading": false
+          "term": "gauge theoretical",
+          "heading": true
         },
         {
           "term": "mst",
+          "heading": false
+        },
+        {
+          "term": "twisted reductions",
           "heading": false
         }
       ],

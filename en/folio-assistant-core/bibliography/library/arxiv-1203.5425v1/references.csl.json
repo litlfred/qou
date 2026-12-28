@@ -1,0 +1,26 @@
+[
+  {
+    "id": "arxiv-1203.5425v1",
+    "type": "article-journal",
+    "title": "CODATA Recommended Values of the Fundamental Physical Cons tants: 2010∗",
+    "author": [
+      {
+        "family": "†",
+        "given": "Peter J. Mohr"
+      },
+      {
+        "family": "‡",
+        "given": "Barry N. Taylor"
+      },
+      {
+        "family": "§",
+        "given": "David B. Newell"
+      }
+    ],
+    "issued": {
+      "raw": "D:20241127"
+    },
+    "URL": "https://arxiv.org/abs/1203.5425",
+    "note": "arXiv:1203.5425"
+  }
+]

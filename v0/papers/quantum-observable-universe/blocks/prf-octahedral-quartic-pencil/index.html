@@ -26,7 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-octahedral-quartic-pencil"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.OctahedralQuartics.no_stable_pair",
+  "leanRef": "qou:QOU.EightfoldWay.OctahedralQuartics.octahedral_quartic_pencil",
   "text": "octahedral-quartic-pencil-proof.md",
   "provenance": "authored"
 }
@@ -63,6 +63,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:octahedral-quartic-pencil">en/quantum-observable-universe/#prf:octahedral-quartic-pencil</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>for the quartics with the symmetry of the cube.</strong> <em>Item 1.</em> Look at the coefficient <code class="language-math math-inline">c_{ijk}</code> of <code class="language-math math-inline">x^iy^jz^k</code>, with <code class="language-math math-inline">i + j + k = 4</code>. The first sign change multiplies it by <code class="language-math math-inline">(-1)^{i+j}</code> and the second by <code class="language-math math-inline">(-1)^{j+k}</code>. Since <code class="language-math math-inline">2</code> is not a zero divisor, an invariant form has <code class="language-math math-inline">c_{ijk} = 0</code> unless <code class="language-math math-inline">i</code>, <code class="language-math math-inline">j</code>, <code class="language-math math-inline">k</code> have the same parity. They cannot all be odd, because their sum is <code class="language-math math-inline">4</code>. So only the exponents <code class="language-math math-inline">(4,0,0)</code>, <code class="language-math math-inline">(2,2,0)</code> and their permutations remain. In both cases the cyclic permutation moves the three exponents around, so the three coefficients are equal. Conversely, both forms are symmetric in <code class="language-math math-inline">x, y, z</code> and contain only even powers, so they are invariant under all signed permutations.</p>
+<p><em>Item 1, the group.</em> The four diagonals of the cube are permuted by its rotations, and a rotation is determined by the permutation: six of the permutations are cycles of length four, and they are the quarter turns about the six signed axes, so conjugation by a permutation tells where each axis goes. The two sign changes are half turns, and they give two of the three products of disjoint transpositions; the cyclic permutation of the coordinates gives a cycle of length three. Products of these three make all <code class="language-math math-inline">2 \cdot 2 \cdot 3 = 12</code> even permutations, so the group is <code class="language-math math-inline">A_4</code>. The quarter turn <code class="language-math math-inline">(x,y,z) \mapsto (-y,x,z)</code> is a cycle of length four, which is odd, so with it one gets all of <code class="language-math math-inline">S_4</code>. If <code class="language-math math-inline">2 \neq 0</code> in <code class="language-math math-inline">R</code>, different permutations give different substitutions.</p>
 <p><em>Item 2.</em> The derivative in <code class="language-math math-inline">x</code> is <code class="language-math math-inline">2x\,(2x^2 + t(y^2+z^2))</code>. If all three factors in the brackets vanished, we would have three linear equations for <code class="language-math math-inline">x^2, y^2, z^2</code> whose determinant is <code class="language-math math-inline">2(t+1)(t-2)^2</code>. The coordinates in front of the brackets can vanish too, so we go in three steps. Each step uses only multiples of the three equations.</p>
 <ul>
 <li><em>All three coordinates.</em> Multiply the three equations by <code class="language-math math-inline">yz</code>, <code class="language-math math-inline">zx</code>, <code class="language-math math-inline">xy</code>. Solving the linear system gives that <code class="language-math math-inline">(t+1)(t-2)\,xyz \cdot x^2</code> is killed by a power of <code class="language-math math-inline">2</code>, and the same for <code class="language-math math-inline">y^2</code> and <code class="language-math math-inline">z^2</code>.</li>
@@ -84,7 +85,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof for the quartics with the symmetry of the cube</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-octahedral-quartic-pencil</dd>
-<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.OctahedralQuartics.no_stable_pair</dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.OctahedralQuartics.octahedral_quartic_pencil</dd>
 <dt>text</dt><dd>octahedral-quartic-pencil-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

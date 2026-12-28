@@ -92,11 +92,11 @@
           "heading": false
         },
         {
-          "term": "scat tering",
+          "term": "σtot",
           "heading": false
         },
         {
-          "term": "σtot",
+          "term": "scat tering",
           "heading": false
         },
         {
@@ -132,11 +132,11 @@
           "heading": false
         },
         {
-          "term": "circular polarization",
+          "term": "colliding axis",
           "heading": false
         },
         {
-          "term": "colliding axis",
+          "term": "circular polarization",
           "heading": false
         },
         {
@@ -241,11 +241,11 @@
           "heading": false
         },
         {
-          "term": "thomson scattering",
+          "term": "lbw process",
           "heading": false
         },
         {
-          "term": "lbw process",
+          "term": "thomson scattering",
           "heading": false
         },
         {
@@ -351,11 +351,11 @@
           "heading": false
         },
         {
-          "term": "electron beam",
+          "term": "astron",
           "heading": false
         },
         {
-          "term": "astron",
+          "term": "electron beam",
           "heading": false
         },
         {
@@ -404,12 +404,12 @@
       "heading": false
     },
     {
-      "term": "electron beam",
-      "heading": false
-    },
-    {
       "term": "colliding γ-photon",
       "heading": true
+    },
+    {
+      "term": "electron beam",
+      "heading": false
     },
     {
       "term": "photon beam",
@@ -420,12 +420,12 @@
       "heading": false
     },
     {
-      "term": "positron helicity",
-      "heading": true
-    },
-    {
       "term": "γ-photon sources",
       "heading": false
+    },
+    {
+      "term": "positron helicity",
+      "heading": true
     }
   ],
   "pageLabels": [

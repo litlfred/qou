@@ -462,12 +462,12 @@
           "heading": true
         },
         {
-          "term": "reversal invariant",
-          "heading": true
-        },
-        {
           "term": "tilde theta",
           "heading": false
+        },
+        {
+          "term": "reversal invariant",
+          "heading": true
         },
         {
           "term": "theta angles",
@@ -550,11 +550,11 @@
           "heading": false
         },
         {
-          "term": "minimum magnetic",
+          "term": "hooft line",
           "heading": false
         },
         {
-          "term": "hooft line",
+          "term": "minimum magnetic",
           "heading": false
         },
         {
@@ -732,11 +732,11 @@
       "heading": false
     },
     {
-      "term": "magnetic charge",
+      "term": "frac theta",
       "heading": false
     },
     {
-      "term": "frac theta",
+      "term": "magnetic charge",
       "heading": false
     },
     {

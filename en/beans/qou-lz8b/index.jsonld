@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lz8b",
+  "dcterms:title": "GAP: volume of the modular canonical-lift complement S³ minus (K ∪ trefoil) for Lorenz words",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T00:00:00Z",
+  "dcterms:modified": "2026-12-28T00:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lz8b--canonical-lift-link-k-union-trefoil-volume.md"
+  },
+  "dcterms:description": "Ghys: T¹(modular orbifold) = S³ minus the trefoil. The complement of the canonical lift of a modular geodesic is S³ minus (K ∪ trefoil), not S³ minus K. The probe for #21080 computed only Vol(S³ ∖ K), which is at most the volume of S³ ∖ (K ∪ trefoil) by Thurston's Dehn filling.\n\nTo do: build the two-component link from the Lorenz template, compute its volume, and compare with the Bergeron–Pinsky–Silberman and Rodríguez-Migueles bounds (arXiv 1711.10757) in terms of the word. This is the model case for Bring route 1 (bean qou-lz9c). Literature first: ingest the canonical-lift volume papers into library/ (arxiv.org access may be needed)."
+}

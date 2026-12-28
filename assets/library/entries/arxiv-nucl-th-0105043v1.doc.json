@@ -1,0 +1,272 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-nucl-th-0105043v1",
+  "title": "arxiv-nucl-th-0105043v1",
+  "variant": "pdf",
+  "pages": 6,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 6,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-000-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 2881,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neutron beta-decay",
+          "heading": false
+        },
+        {
+          "term": "strangeness-changing semi-leptonic",
+          "heading": false
+        },
+        {
+          "term": "beta-decay precision",
+          "heading": false
+        },
+        {
+          "term": "semi-leptonic hyperon",
+          "heading": false
+        },
+        {
+          "term": "element vud",
+          "heading": false
+        },
+        {
+          "term": "isospin-breaking eﬀects",
+          "heading": false
+        },
+        {
+          "term": "πfπ",
+          "heading": false
+        },
+        {
+          "term": "hyperon decays",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:nucl-th/0105043v1 18 May 2001 Isospin Breaking in Neutron β-decay and SU(3) Violation in Semi-leptonic Hyperon Decays N. Kaiser Physik Department T39, Technische Universit¨at M¨unchen, D-85747 Garching, Germany Abstract Present precision measurements of the neutron life time lead to a CKM matrix element |Vud| which is three standard deviations oﬀthe value inferred from heavy quark decays etc. We investigate",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-nucl-th-0105043v1/blocks/prose-sec-front-matter"
+      ]
+    },
+    {
+      "id": "sec-000-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 189,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "physica scripta",
+          "heading": false
+        },
+        {
+          "term": "instr",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "sirlin",
+          "heading": false
+        }
+      ],
+      "extract": "[1] J. Reich et al., Nucl. Instr. Meth. A440 (2000) 535. [2] H. Abele, Nucl. Instr. Meth. A440 (2000) 499. [3] I.S. Towner and J.C. Hardy, “Currents and their Couplings in the Weak Sector of the Standard Model”, in: E.M. Henley and W.C. Haxton (eds.), Symmetries and Fundamental Interactions in Nuclei, World-Scientiﬁc, Singapore, and nucl-th/9504015. [4] Particle Data Group, D.E. Groom et al., Eur. Phys. J. C15",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "neutron beta-decay",
+      "heading": false
+    },
+    {
+      "term": "strangeness-changing semi-leptonic",
+      "heading": false
+    },
+    {
+      "term": "beta-decay precision",
+      "heading": false
+    },
+    {
+      "term": "semi-leptonic hyperon",
+      "heading": false
+    },
+    {
+      "term": "element vud",
+      "heading": false
+    },
+    {
+      "term": "isospin-breaking eﬀects",
+      "heading": false
+    },
+    {
+      "term": "πfπ",
+      "heading": false
+    },
+    {
+      "term": "hyperon decays",
+      "heading": false
+    },
+    {
+      "term": "vus vub",
+      "heading": false
+    },
+    {
+      "term": "cloud eﬀect",
+      "heading": false
+    },
+    {
+      "term": "neutron life",
+      "heading": false
+    },
+    {
+      "term": "pion cloud",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "One-loop diagrams for δgV . Dashed lines represent pions, kaons or etas. The wiggly",
+      "page": 4,
+      "pageLabel": null,
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 1,
+      "note": "contents from inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 2
+    },
+    {
+      "kind": "figures",
+      "state": "partial",
+      "note": "0 kept (0 raster, 0 vector); 1 vector render(s) not yet inspected; 1 caption(s) read off the pages"
+    },
+    {
+      "kind": "tables",
+      "state": "none",
+      "count": 0,
+      "note": "backend pdfplumber 0.11.11; 6 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)"
+    },
+    {
+      "kind": "references",
+      "state": "found",
+      "count": 15
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "count": 0
+    },
+    {
+      "kind": "footnotes",
+      "state": "partial",
+      "note": "no footnote linked to a mark; 182 mark(s) with no note found, kept for a reader to judge"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 2 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-nucl-th-0105043v1"
+  }
+}

@@ -696,11 +696,11 @@
           "heading": false
         },
         {
-          "term": "researchers",
+          "term": "end equation",
           "heading": false
         },
         {
-          "term": "end equation",
+          "term": "researchers",
           "heading": false
         }
       ],
@@ -1170,7 +1170,7 @@
       "heading": false
     },
     {
-      "term": "cdot big",
+      "term": "frac mathcal",
       "heading": false
     }
   ],

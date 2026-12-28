@@ -1240,7 +1240,7 @@
           "heading": false
         },
         {
-          "term": "coefﬁcients",
+          "term": "kerov",
           "heading": false
         }
       ],
@@ -1523,11 +1523,11 @@
           "heading": false
         },
         {
-          "term": "tag tau",
+          "term": "rho left",
           "heading": false
         },
         {
-          "term": "rho left",
+          "term": "tag tau",
           "heading": false
         }
       ],
@@ -2078,11 +2078,11 @@
           "heading": false
         },
         {
-          "term": "atop tiny",
+          "term": "frac alpha",
           "heading": false
         },
         {
-          "term": "frac alpha",
+          "term": "atop tiny",
           "heading": false
         },
         {
@@ -2807,11 +2807,11 @@
       "heading": false
     },
     {
-      "term": "lambda sum",
+      "term": "lambda leq",
       "heading": false
     },
     {
-      "term": "lambda leq",
+      "term": "lambda sum",
       "heading": false
     },
     {

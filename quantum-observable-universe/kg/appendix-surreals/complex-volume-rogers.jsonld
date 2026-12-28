@@ -13,6 +13,10 @@
   "label": "thm:complex-volume-rogers",
   "kind": "theorem",
   "title": "The complex volume is a value of the Rogers dilogarithm",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-special-singular-frame-field",
+    "papers/quantum-observable-universe/blocks/thm-chern-simons-exists"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-complex-volume-rogers"
   ],

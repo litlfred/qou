@@ -993,11 +993,11 @@
           "heading": false
         },
         {
-          "term": "table vii",
+          "term": "dic",
           "heading": false
         },
         {
-          "term": "dic",
+          "term": "table vii",
           "heading": false
         }
       ],
@@ -1037,15 +1037,15 @@
           "heading": true
         },
         {
-          "term": "energy levels",
-          "heading": false
-        },
-        {
           "term": "black diamonds",
           "heading": false
         },
         {
-          "term": "assumed uncertainty",
+          "term": "energy levels",
+          "heading": false
+        },
+        {
+          "term": "partial waves",
           "heading": false
         }
       ],
@@ -1125,11 +1125,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "richards",
           "heading": false
         },
         {
-          "term": "richards",
+          "term": "rev",
           "heading": false
         },
         {
@@ -1184,11 +1184,11 @@
           "heading": false
         },
         {
-          "term": "subduction coeﬃcients",
+          "term": "ojp",
           "heading": false
         },
         {
-          "term": "ojp",
+          "term": "subduction coeﬃcients",
           "heading": false
         },
         {
@@ -1402,7 +1402,7 @@
       "heading": false
     },
     {
-      "term": "target irrep",
+      "term": "dimensional irrep",
       "heading": false
     }
   ],

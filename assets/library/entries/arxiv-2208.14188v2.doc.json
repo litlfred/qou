@@ -597,11 +597,11 @@
           "heading": false
         },
         {
-          "term": "begin subequations",
+          "term": "align end",
           "heading": false
         },
         {
-          "term": "align end",
+          "term": "begin subequations",
           "heading": false
         }
       ],
@@ -848,7 +848,7 @@
           "heading": false
         },
         {
-          "term": "stokes constants",
+          "term": "chern-simons theory",
           "heading": false
         }
       ],

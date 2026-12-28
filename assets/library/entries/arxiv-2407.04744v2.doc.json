@@ -1209,11 +1209,11 @@
           "heading": false
         },
         {
-          "term": "magnetic densities",
+          "term": "two-body contributions",
           "heading": false
         },
         {
-          "term": "two-body contributions",
+          "term": "magnetic densities",
           "heading": false
         },
         {
@@ -1424,11 +1424,11 @@
           "heading": false
         },
         {
-          "term": "nuclear magnetic",
+          "term": "light nuclei",
           "heading": false
         },
         {
-          "term": "light nuclei",
+          "term": "nuclear magnetic",
           "heading": false
         },
         {
@@ -1458,11 +1458,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "two-body magnetic",
+      "term": "n3lo two-body",
       "heading": true
     },
     {
-      "term": "n3lo two-body",
+      "term": "two-body magnetic",
       "heading": true
     },
     {
@@ -1478,19 +1478,19 @@
       "heading": false
     },
     {
-      "term": "gfmc magnetic",
-      "heading": true
-    },
-    {
       "term": "mff iib",
       "heading": false
     },
     {
-      "term": "magnetic moments",
+      "term": "gfmc magnetic",
       "heading": true
     },
     {
       "term": "n3lo contributions",
+      "heading": true
+    },
+    {
+      "term": "magnetic moments",
       "heading": true
     },
     {

@@ -29,11 +29,11 @@
           "heading": false
         },
         {
-          "term": "dipole approximation",
+          "term": "retardation effects",
           "heading": false
         },
         {
-          "term": "retardation effects",
+          "term": "dipole approximation",
           "heading": false
         },
         {
@@ -229,11 +229,11 @@
           "heading": false
         },
         {
-          "term": "photon frequencies",
+          "term": "lie algebraso",
           "heading": false
         },
         {
-          "term": "lie algebraso",
+          "term": "photon frequencies",
           "heading": false
         },
         {
@@ -453,11 +453,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dipole approximation",
+          "term": "lamb shift",
           "heading": false
         },
         {
-          "term": "lamb shift",
+          "term": "dipole approximation",
           "heading": false
         },
         {
@@ -473,11 +473,11 @@
           "heading": false
         },
         {
-          "term": "radiative decay",
+          "term": "mec2α",
           "heading": false
         },
         {
-          "term": "mec2α",
+          "term": "radiative decay",
           "heading": false
         },
         {
@@ -565,11 +565,11 @@
           "heading": false
         },
         {
-          "term": "radiative decay",
+          "term": "quantum numbersn",
           "heading": false
         },
         {
-          "term": "quantum numbersn",
+          "term": "radiative decay",
           "heading": false
         },
         {
@@ -597,11 +597,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dipole approximation",
+          "term": "lamb shifts",
           "heading": false
         },
         {
-          "term": "lamb shifts",
+          "term": "dipole approximation",
           "heading": false
         },
         {
@@ -617,11 +617,11 @@
           "heading": false
         },
         {
-          "term": "hydrogenic energy",
+          "term": "real-time evolution",
           "heading": false
         },
         {
-          "term": "real-time evolution",
+          "term": "hydrogenic energy",
           "heading": false
         },
         {
@@ -1015,11 +1015,11 @@
       "heading": false
     },
     {
-      "term": "hydrogenic energy",
+      "term": "lamb shifts",
       "heading": false
     },
     {
-      "term": "lamb shifts",
+      "term": "hydrogenic energy",
       "heading": false
     },
     {
@@ -1043,15 +1043,15 @@
       "heading": false
     },
     {
+      "term": "eiφg nlm",
+      "heading": false
+    },
+    {
       "term": "hydrogenic hamiltonianh",
       "heading": false
     },
     {
       "term": "hydrogenic resolvent",
-      "heading": false
-    },
-    {
-      "term": "eiφg nlm",
       "heading": false
     }
   ],

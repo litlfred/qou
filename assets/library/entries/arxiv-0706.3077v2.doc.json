@@ -169,11 +169,11 @@
           "heading": false
         },
         {
-          "term": "boltzmann weight",
+          "term": "star-triangle relation",
           "heading": false
         },
         {
-          "term": "star-triangle relation",
+          "term": "boltzmann weight",
           "heading": false
         },
         {
@@ -275,12 +275,12 @@
       "heading": false
     },
     {
-      "term": "square lattice",
-      "heading": true
-    },
-    {
       "term": "deﬁnes discrete",
       "heading": false
+    },
+    {
+      "term": "square lattice",
+      "heading": true
     },
     {
       "term": "star-triangle relation",

@@ -4,6 +4,51 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "arxiv-math-0405508v1#definition:4.1",
+   "kind": "definition",
+   "number": "4.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TypeBMarkov.isMarkovTrace_iff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov/Definition.lean",
+      "line": 26
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.TypeBMarkov.Definition",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.TypeBMarkov.Definition/TypeBMarkov.isMarkovTrace_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**The definition of a Markov trace.** A linear map `τ : H → R` is a Markov trace with the\nparameter `z` exactly when it is a trace function, `τ(1) = 1`, and `τ(h g_n) = z τ(h)` for all\n`n ≥ 1` and all `h` in the Hecke algebra `H_n`."
+     },
+     "usedBy": [
+      {
+       "label": "conj:type-b-folding-cpt",
+       "title": "Type-B Coxeter folding realises CPT via Hecke-algebra $\\\\mathbb{Z}/2$ fixed points",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:type-b-folding-cpt"
+      }
+     ]
+    }
+   ],
+   "name": "Markov trace of type B",
+   "pages": "12-20",
+   "section": "Markov traces for Iwahori-Hecke algebras of type $B$",
+   "sectionFile": "sections/sec-003-4-markov-traces-for-iwahori-hecke-algebras-of-ty.md",
+   "excerpt": {
+    "text": "A linear map tau from the union H of the Hecke algebras of type B to the base ring is a Markov trace with the parameter z if it is a trace function, tau(1) = 1, and tau(h g_n) = z tau(h) for all n >= 1 and all h in H_n.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "arxiv-math-0405508v1#theorem:4.3",
    "kind": "theorem",
    "number": "4.3",
@@ -64,39 +109,53 @@
       "href": "en/lean/qou/#/m/BraidKnotOctonion.TypeBMarkov.Unique/TypeBMarkov.geck_lambropoulou_theorem_4_3"
      }
     ]
+   },
+   {
+    "claim": "arxiv-math-0405508v1#definition:4.1",
+    "kind": "definition",
+    "status": "proved",
+    "number": "4.1",
+    "pages": "12-20",
+    "lean": [
+     {
+      "name": "TypeBMarkov.isMarkovTrace_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.TypeBMarkov.Definition/TypeBMarkov.isMarkovTrace_iff"
+     }
+    ]
    }
   ],
   "tally": {
-   "proved": 1
+   "proved": 2
   },
   "notListed": {},
   "citedBy": {
-   "files": 11,
+   "files": 12,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov",
-     "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov"
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/nuclear-interactions"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

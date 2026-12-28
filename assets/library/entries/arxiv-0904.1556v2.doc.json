@@ -320,7 +320,7 @@
           "heading": false
         },
         {
-          "term": "particle physics",
+          "term": "gauge theory",
           "heading": false
         }
       ],
@@ -543,11 +543,11 @@
           "heading": false
         },
         {
-          "term": "left-handed electron",
+          "term": "weak isospin",
           "heading": false
         },
         {
-          "term": "weak isospin",
+          "term": "left-handed electron",
           "heading": false
         },
         {
@@ -674,11 +674,11 @@
           "heading": false
         },
         {
-          "term": "right-handed neutrino",
+          "term": "mathbb frac",
           "heading": false
         },
         {
-          "term": "mathbb frac",
+          "term": "right-handed neutrino",
           "heading": false
         }
       ],
@@ -770,12 +770,12 @@
           "heading": false
         },
         {
-          "term": "electron white",
-          "heading": false
-        },
-        {
           "term": "color",
           "heading": true
+        },
+        {
+          "term": "electron white",
+          "heading": false
         }
       ],
       "extract": "[]{#sec:color label=\"sec:color\"} There is one more fundamental force in the Standard Model: the **strong force**. We have already met this force, as the force that keeps the nucleus together, but we discussed it before we knew that protons and neutrons are made of quarks. Now we need a force to keep quarks together inside the nucleons, and quark confinement tells us it must be a very strong force indeed. It is this",
@@ -1106,11 +1106,11 @@
           "heading": true
         },
         {
-          "term": "pati--salam label",
+          "term": "mathbb otimes",
           "heading": false
         },
         {
-          "term": "mathbb otimes",
+          "term": "pati--salam label",
           "heading": false
         }
       ],
@@ -1236,11 +1236,11 @@
       "heading": false
     },
     {
-      "term": "right-handed particles",
+      "term": "mathbb times",
       "heading": false
     },
     {
-      "term": "mathbb times",
+      "term": "right-handed particles",
       "heading": false
     },
     {
@@ -1248,15 +1248,7 @@
       "heading": false
     },
     {
-      "term": "electron mathbb",
-      "heading": false
-    },
-    {
       "term": "cong mathbb",
-      "heading": false
-    },
-    {
-      "term": "mathbb rep",
       "heading": false
     },
     {
@@ -1264,11 +1256,19 @@
       "heading": false
     },
     {
+      "term": "mathbb rep",
+      "heading": false
+    },
+    {
+      "term": "electron mathbb",
+      "heading": false
+    },
+    {
       "term": "left-handed particles",
       "heading": false
     },
     {
-      "term": "right-handed fermions",
+      "term": "frac mathbb",
       "heading": false
     }
   ],

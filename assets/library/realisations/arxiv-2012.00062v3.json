@@ -183,7 +183,7 @@
        "label": "prop:ggm-figure-eight-wronskian-all-indices",
        "title": "The $4_1$ Wronskian for every integer index: the three-term recurrence, $\\\\det W_m = 2$, the cocycle $W_m J W_\\\\ell^{\\\\mathsf T} = 2P_{m,\\\\ell}$ with $P_{m,\\\\ell} \\\\in \\\\mathrm{SL}(2, \\\\mathbb{Z}[T^{\\\\pm 1}])$, and the symmetry $q \\\\mapsto q^{-1}$",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/ggm-figure-eight-wronskian-all-indices.ts",
+       "path": "folio/quantum-observable-universe/appendix-knot-stokes-data/ggm-figure-eight-wronskian-all-indices.ts",
        "how": "formalises",
        "href": "en/quantum-observable-universe/#prop:ggm-figure-eight-wronskian-all-indices"
       }
@@ -323,42 +323,42 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 21,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GGMFigureEightNumeric",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GGMFigureEightNumeric"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GGMFigureEightNumeric"
     },
     {
-     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "path": "folio/quantum-observable-universe/appendix-knot-stokes-data",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/appendix-knot-stokes-data"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

@@ -301,11 +301,11 @@
           "heading": false
         },
         {
-          "term": "ribbons",
+          "term": "caption footnotesize",
           "heading": false
         },
         {
-          "term": "caption footnotesize",
+          "term": "ribbons",
           "heading": false
         },
         {
@@ -456,12 +456,12 @@
           "heading": false
         },
         {
-          "term": "trivalent",
-          "heading": true
-        },
-        {
           "term": "topological excitations",
           "heading": false
+        },
+        {
+          "term": "trivalent",
+          "heading": true
         },
         {
           "term": "braid feynman",
@@ -672,8 +672,8 @@
           "heading": false
         },
         {
-          "term": "symbol theta",
-          "heading": false
+          "term": "isotopy",
+          "heading": true
         }
       ],
       "extract": "The fact that isotopy classes of trivalent braided networks are used in the scheme described above implicitly raises two important issues. The first relates to the possibility of associating conserved quantities to particles embedded in braided networks. Secondly, we ideally want to consider invariants that distinguish different particles in Bilson-Thompson's model, and different configurations of particle networks.",
@@ -862,12 +862,12 @@
       "heading": false
     },
     {
-      "term": "ribbon graphs",
-      "heading": true
-    },
-    {
       "term": "bilson-thompson model",
       "heading": false
+    },
+    {
+      "term": "ribbon graphs",
+      "heading": true
     },
     {
       "term": "matsuzaki moves",

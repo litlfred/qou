@@ -581,12 +581,12 @@
           "heading": false
         },
         {
-          "term": "haar measure",
-          "heading": true
-        },
-        {
           "term": "nonumber end",
           "heading": false
+        },
+        {
+          "term": "haar measure",
+          "heading": true
         }
       ],
       "extract": "Let us define the linear map ${\\hat \\Phi}[X_0X_1,Y_0Y_1]:V(X_0X_1)\\otimes V(Y_0Y_1)\\rightarrow \\int^{\\oplus} d(Z_0Z_1)H(Z_0Z_1)$ where $\\forall w\\in V(X_0X_1)\\otimes V(Y_0Y_1) ,{\\hat \\Phi}[X_0X_1,Y_0Y_1](w)$ is the family of functions defined by ${\\hat \\Phi}[X_0X_1,Y_0Y_1](w)(Z_0Z_1)=N^{{}_{(X_0X_1)\\;(Y_0Y_1)}}_{\\;\\;\\;{}_{(Z_0Z_1)}}\\GPhin{X_0X_1}{Y_0Y_1}{Z_0Z_1}(w),$ and",

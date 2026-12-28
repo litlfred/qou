@@ -26,7 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-standard-part-functor",
     "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation",
-    "papers/quantum-observable-universe/blocks/conj-kashaev-surreal"
+    "papers/quantum-observable-universe/blocks/prop-kashaev-standard-part"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation",
   "cites": [
@@ -81,13 +81,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-st-is-median-resummation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:st-is-median-resummation">en/quantum-observable-universe/#rem:st-is-median-resummation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark D.77</span> <strong>The standard-part map acts as Écalle median resummation on transseries values.</strong> <strong>Archimedean specialisation.</strong> The standard-part map <code class="language-math math-inline">\mathrm{st}</code>
+<p><span class="fa-block-kind">Remark D.80</span> <strong>The standard-part map acts as Écalle median resummation on transseries values.</strong> <strong>Archimedean specialisation.</strong> The standard-part map <code class="language-math math-inline">\mathrm{st}</code>
 (<a href="../../../../../en/quantum-observable-universe/#def:standard-part-functor">standard-part functor</a>) and the median
 resummation <code class="language-math math-inline">\mathcal{L}^{\mathrm{med}}</code> of
 <a href="../../../../../en/quantum-observable-universe/#def:ecalle-borel-resummation">Écalle–Borel resummation</a> compute the
 same value wherever both are defined. The identification
-is stated here; elsewhere it appears only in
-passing inside the <a href="../../../../../en/quantum-observable-universe/#conj:kashaev-surreal">surreal Kashaev reformulation</a>.</p>
+is stated here.</p>
 <p>Concretely: let <code class="language-math math-inline">\tilde f</code> be a Gevrey-1 transseries whose Borel
 transform admits lateral Laplace sums along a Stokes ray. The two
 lateral sums <code class="language-math math-inline">\mathcal{L}^{\theta^\pm}\tilde f</code> disagree by exponentially
@@ -114,13 +113,11 @@ witnesses (the alien datum, Borel-singularity probes, saddle
 transseries) may cite this result when they take a real value of a
 resummed series; the surreal appendix does not restate the
 analytic machinery.</li>
-<li><strong>The Kashaev application.</strong> In the
-<a href="../../../../../en/quantum-observable-universe/#conj:kashaev-surreal">surreal Kashaev statement</a> the map
-<code class="language-math math-inline">\mathrm{st}</code> applied to
-<code class="language-math math-inline">2\pi \log |J_K(\zeta_\omega, \omega)| / \omega</code> is the median
-resummation of the Kashaev transseries at the root of unity. This is the
-asymptotic-limit content of the volume conjecture in resummation
-form.</li>
+<li><strong>The Kashaev application.</strong> The volume conjecture is equivalent to
+<a href="../../../../../en/quantum-observable-universe/#prop:kashaev-standard-part">a standard-part identity at every infinite index</a>.
+Where the Kashaev invariants have a transseries expansion, the identification
+above reads that standard part as the leading term of the median
+resummation.</li>
 <li><strong>Scope.</strong> The identification is language-level: it names one
 operation consistently across the two vocabularies. It does not
 enlarge the class of summable series and does not touch the genuinely
@@ -135,7 +132,7 @@ geometric inputs (hyperbolic volume).</li>
 <dt>label</dt><dd>rem:st-is-median-resummation</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The standard-part map acts as Écalle median resummation on transseries values</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-standard-part-functor</li><li>papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation</li><li>papers/quantum-observable-universe/blocks/conj-kashaev-surreal</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-standard-part-functor</li><li>papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation</li><li>papers/quantum-observable-universe/blocks/prop-kashaev-standard-part</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation</dd>
 <dt>cites</dt><dd><ul><li>references/berarducci-mantova2019</li><li>references/crew2023</li><li>references/ecalle1981</li><li>references/berarducci-mantova2018</li><li>references/arxiv-2302.08363v2</li><li>references/mcspirit-rolen2025</li></ul></dd>
 <dt>tags</dt><dd><ul><li>archimedean-bridge</li><li>surreal-numbers</li><li>standard-part</li><li>median-resummation</li><li>resurgence</li><li>transseries</li><li>archimedean</li></ul></dd>

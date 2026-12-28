@@ -513,11 +513,11 @@
           "heading": false
         },
         {
-          "term": "fiber functor",
+          "term": "prod gamma",
           "heading": false
         },
         {
-          "term": "prod gamma",
+          "term": "fiber functor",
           "heading": false
         },
         {
@@ -1034,11 +1034,11 @@
       "heading": false
     },
     {
-      "term": "mathfrak sigma",
+      "term": "prod sigma",
       "heading": false
     },
     {
-      "term": "prod sigma",
+      "term": "mathfrak sigma",
       "heading": false
     },
     {

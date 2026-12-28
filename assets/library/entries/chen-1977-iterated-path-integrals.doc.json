@@ -142,11 +142,11 @@
           "heading": false
         },
         {
-          "term": "iterated integrals",
+          "term": "differentiable space",
           "heading": false
         },
         {
-          "term": "differentiable space",
+          "term": "iterated integrals",
           "heading": false
         },
         {
@@ -518,15 +518,15 @@
           "heading": false
         },
         {
-          "term": "english transi",
-          "heading": false
-        },
-        {
           "term": "iterated path",
           "heading": false
         },
         {
           "term": "massey products",
+          "heading": false
+        },
+        {
+          "term": "english transi",
           "heading": false
         }
       ],
@@ -576,12 +576,12 @@
       "heading": false
     },
     {
-      "term": "differentiable subspace",
-      "heading": false
-    },
-    {
       "term": "differential graded",
       "heading": true
+    },
+    {
+      "term": "differentiable subspace",
+      "heading": false
     },
     {
       "term": "differentiable version",

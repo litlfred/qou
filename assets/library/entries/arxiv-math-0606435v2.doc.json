@@ -780,11 +780,11 @@
           "heading": false
         },
         {
-          "term": "coefﬁcient",
+          "term": "writhe",
           "heading": false
         },
         {
-          "term": "writhe",
+          "term": "coefﬁcient",
           "heading": false
         },
         {
@@ -1708,11 +1708,11 @@
           "heading": false
         },
         {
-          "term": "end corr",
+          "term": "cite murasugi",
           "heading": false
         },
         {
-          "term": "cite murasugi",
+          "term": "end corr",
           "heading": false
         }
       ],
@@ -1880,11 +1880,11 @@
           "heading": true
         },
         {
-          "term": "table",
+          "term": "bound",
           "heading": false
         },
         {
-          "term": "bound",
+          "term": "table",
           "heading": false
         }
       ],
@@ -2346,7 +2346,7 @@
           "heading": false
         },
         {
-          "term": "a-decomposition",
+          "term": "jones polynomial",
           "heading": false
         }
       ],

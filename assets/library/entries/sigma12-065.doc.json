@@ -641,11 +641,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "polygon edges",
+          "term": "hyperbolic edges",
           "heading": false
         },
         {
-          "term": "hyperbolic edges",
+          "term": "polygon edges",
           "heading": false
         },
         {

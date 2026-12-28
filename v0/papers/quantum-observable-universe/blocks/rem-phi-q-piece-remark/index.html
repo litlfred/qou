@@ -25,7 +25,7 @@
   "title": "Properties and motivic interpretation of the Φ_q-pieces",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-phi-q-piece",
-    "papers/quantum-observable-universe/blocks/def-quantum-bloch-group"
+    "papers/quantum-observable-universe/blocks/prop-short-smoothings-volume-zero"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-phi-q-piece",
   "text": "phi-q-piece-remark.md",
@@ -69,8 +69,8 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>Subset compatibility:</strong> <code class="language-math math-inline">K_S = (K_T)_S</code> for <code class="language-math math-inline">S \subseteq T</code>.</li>
 <li><strong>Categorical interpretation:</strong> The pieces <code class="language-math math-inline">K_S</code> constitute the geometric shadow of the Wedderburn-block stratification. The algebraic spectral coordinate <code class="language-math math-inline">\prod_{i \in S} \hat{V}_i</code> localizes geometrically to <code class="language-math math-inline">K_S</code>.</li>
 </ol>
-<p>The piece <code class="language-math math-inline">K_S</code> acts as the geometric carrier of the per-<code class="language-math math-inline">S</code> summand <code class="language-math math-inline">\Phi_q\bigl(\bigl\lvert\prod_{i \in S} \hat{V}_i^{\mathrm{full}}\bigr\rvert\bigr)</code>. The empty piece is the descended level-zero carrier. All others are transient carriers. The <code class="language-math math-inline">\Phi_q</code>-piece serves as the discrete unit on which archimedean realization evaluates the tower.</p>
-<p>The quantum dilogarithm <code class="language-math math-inline">\Phi_q</code> is a <code class="language-math math-inline">q</code>-deformation of the Bloch-Wigner dilogarithm. The per-piece summand <code class="language-math math-inline">\Phi_q(\lvert V_S\rvert)</code> represents a class in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-bloch-group">quantum Bloch group</a>. The family <code class="language-math math-inline">\{K_S\}_S</code> provides the geometric stratification along which the regulator decomposes, solidifying the bridge to hyperbolic volume as a strict regulator statement.</p>
+<p>The piece <code class="language-math math-inline">K_S</code> is the link attached to the per-<code class="language-math math-inline">S</code> summand <code class="language-math math-inline">-\mathrm{Li}_2^q\bigl(-\bigl\lvert\prod_{i \in S} \hat{V}_i^{\mathrm{full}}\bigr\rvert\bigr)</code> of the tower. The empty piece is the descended level-zero carrier. All others are transient carriers.</p>
+<p>There is no constant <code class="language-math math-inline">\rho</code> such that the summand is <code class="language-math math-inline">\rho \cdot \operatorname{Vol}(K_S)</code> for every <code class="language-math math-inline">S</code>. For <code class="language-math math-inline">S = \{i\}</code> the piece <code class="language-math math-inline">K_S</code> is the closure of a power of <code class="language-math math-inline">\sigma_i</code>, which <a href="../../../../../en/quantum-observable-universe/#prop:short-smoothings-volume-zero">has volume zero</a>, while the summand is positive whenever its argument is not zero and its series converges.</p>
 </div>
 
 </section>
@@ -80,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:phi-q-piece-remark</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Properties and motivic interpretation of the Φ_q-pieces</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-phi-q-piece</li><li>papers/quantum-observable-universe/blocks/def-quantum-bloch-group</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-phi-q-piece</li><li>papers/quantum-observable-universe/blocks/prop-short-smoothings-volume-zero</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-phi-q-piece</dd>
 <dt>text</dt><dd>phi-q-piece-remark.md</dd>
 <dt>provenance</dt><dd>authored</dd>

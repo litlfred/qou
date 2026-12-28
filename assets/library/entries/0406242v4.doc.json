@@ -424,12 +424,12 @@
           "heading": false
         },
         {
-          "term": "standard transvection",
-          "heading": false
-        },
-        {
           "term": "farey",
           "heading": true
+        },
+        {
+          "term": "standard transvection",
+          "heading": false
         },
         {
           "term": "word",
@@ -1511,11 +1511,11 @@
           "heading": false
         },
         {
-          "term": "ford domains",
+          "term": "punctured torus",
           "heading": false
         },
         {
-          "term": "punctured torus",
+          "term": "ford domains",
           "heading": false
         },
         {

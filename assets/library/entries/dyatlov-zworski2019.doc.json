@@ -1304,11 +1304,11 @@
           "heading": false
         },
         {
-          "term": "wave equation",
+          "term": "meromorphic continuation",
           "heading": false
         },
         {
-          "term": "meromorphic continuation",
+          "term": "wave equation",
           "heading": false
         },
         {
@@ -1695,7 +1695,7 @@
           "heading": false
         },
         {
-          "term": "outgoing",
+          "term": "iλx",
           "heading": false
         }
       ],
@@ -2275,11 +2275,11 @@
           "heading": false
         },
         {
-          "term": "incoming",
+          "term": "stationary phase",
           "heading": false
         },
         {
-          "term": "stationary phase",
+          "term": "incoming",
           "heading": false
         }
       ],
@@ -3378,7 +3378,7 @@
           "heading": false
         },
         {
-          "term": "χph",
+          "term": "threshold regularity",
           "heading": false
         }
       ],
@@ -3518,11 +3518,11 @@
           "heading": false
         },
         {
-          "term": "pressure condition",
+          "term": "resonance free",
           "heading": false
         },
         {
-          "term": "resonance free",
+          "term": "pressure condition",
           "heading": false
         }
       ],
@@ -3566,11 +3566,11 @@
           "heading": false
         },
         {
-          "term": "geodesic ﬂow",
+          "term": "meromorphic continuation",
           "heading": false
         },
         {
-          "term": "meromorphic continuation",
+          "term": "geodesic ﬂow",
           "heading": false
         }
       ],
@@ -3665,11 +3665,11 @@
           "heading": false
         },
         {
-          "term": "incoming outgoing",
+          "term": "thp",
           "heading": false
         },
         {
-          "term": "thp",
+          "term": "incoming outgoing",
           "heading": false
         },
         {
@@ -5098,11 +5098,11 @@
           "heading": false
         },
         {
-          "term": "kix",
+          "term": "dimensional subspace",
           "heading": false
         },
         {
-          "term": "dimensional subspace",
+          "term": "fredholm operators",
           "heading": false
         }
       ],

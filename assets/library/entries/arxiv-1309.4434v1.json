@@ -1,0 +1,171 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1309.4434v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-1309.4434v1/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "arXiv:1309.4434v1  [hep-ph]  17 Sep 2013\nIsospin breaking in the nucleon mass and the sensitivity of β decays to new physics\nM. Gonz´alez-Alonso1,2 and J. Martin Camalich3\n1Department of Physics, University of Wisconsin-Madison, 1150 University Ave., Madison, WI, 53706, USA\n2INFN, Laboratori Nazionali di Frascati, I-00044 Frascati, Italy\n3Department of Physics and Astronomy, University of Sussex, BN1 9QH, Brighton, UK\nWe discuss the consequences of the approximate conservation of the vector and axial currents for the hadronic\nmatrix elements appearing in β decay if non-standard interactions ar",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1309.4434v1/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "⟨p(pp)|¯uγµd|n(pn)⟩= ¯up(pp)\n\u0014\ngV (q2)γµ + ˜gT (V )(q2)\n2MN\nσµνqν + ˜gS(q2)\n2MN\nqµ\n\u0015\nun(pn),\n(3)\n⟨p(pp)|¯uγµγ5d|n(pn)⟩= ¯up(pp)\n\u0014\ngA(q2)γµ + ˜gT (A)(q2)\n2M N\nσµνqν + ˜gP (q2)\n2MN\nqµ\n\u0015\nγ5un(pn),\n(4)\nwhere up,n are the proton and neutron spinor amplitudes, MN\nthe average nucleon mass and q the difference between the\nneutron and the proton momenta, q = pn −pp. The vec-\ntor and axial charges, gV and gA respectively, are responsi-\nble for the leading contributions to the decay rate due to the\nrelatively small energies (q2 ≃0) involved in the process.\nWe have gV = 1 up to second order isospin-breaki",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1309.4434v1/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "TABLE I: Summary of results for the isospin breaking contribution\nto the nucleon mass difference in QCD δM QCD\nN . For comparison, we\nalso show the results obtained using Eq. (8) (CVC) with the quark\nmass difference reported by FLAG [35] and the LQCD calculations\nof gS by the LHPC [15] and PNDME [14] collaborations.\nType\nLabel\nδM QCD\nN\n[MeV]\nPheno\nWLCM [16]\n2.59(47)\nLQCD\nNPLQCD [17]\n2.26(57)(42)\nLQCD\nQCDSF-UKQCD [18]\n3.13(15)(16)(53)\nLQCD\nSTY [19]\n2.9(4)\nLQCD\nRM123 [24]\n2.9(6)(2)\nLQCD\nBMW [25]\n2.28(25)(7)(9)\nLQCD+CVC\nLHPC [15]\n2.72(83)\nLQCD+CVC\nPNDME [14]\n1.66(62)\nmass difference δmq, and its",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1309.4434v1/blocks/table-001",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "FIG.1:(Coloron-line)Graphicrepresentationofthedifferentresults",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../tables/table-1.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1309.4434v1/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "to the direct calculations of δM\nQCD\nN\nand that the result from the\nPNDME collaboration marginally disagrees with the average\nin Eq. (11).\nLikewise, the application of PCAC through Eq. (10) yields\nthe following result for the pseudoscalar charge\ngP = 349(9) ,\n(13)\nwhere the error is entirely dominated by the error in mq =\n3.42(9) MeV, value that is taken from the Nf = 2 + 1 FLAG\naverage [35]. Notice the large enhancement experienced by\nthis form factor that diverges in the chiral limit. This effect is\ndue to the pole of a charged pion present in the coupling of a\npseudoscalar ﬁeld to the d u v",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1309.4434v1/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "-0.01\n-0.005\n0\n0.005\n0.01\n0.015\n ε s\nThis work\nPNDME’11\nPNDME’13\nLHPC’12\nLHC’12\nFIG. 2: (Color on-line) Bounds on ǫS at 90% CL from the measure-\nment of bF in super-allowed pure Fermi transitions [43], Eq. (15)\nusing different values for the scalar form factor gS [12, 14, 15]. For\ncomparison we show also the bound obtained from the analysis of\nLHC data carried out in Ref. [44].\ndoscalar terms can be safely neglected in the analysis because\nthe associated hadronic bilinear ¯upγ5un is of order q/MN,\nwhich represents a suppression of order ∼103. However, we\nshowed in the previous section how the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1309.4434v1/blocks/table-002",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "FIG.2: (Coloron-line)BoundsonǫS at90%CLfromthemeasure- P",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../tables/table-2.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1309.4434v1/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "[1] M. Gell-Mann and M. Levy, Nuovo Cim. 16, 705 (1960).\n[2] M. Gell-Mann, Physics 1, 63 (1964).\n[3] S. Glashow and S. Weinberg, Phys.Rev.Lett. 20, 224 (1968).\n[4] H. Pagels, Phys.Rept. 16, 219 (1975).\n[5] J. Gasser and H. Leutwyler, Ann. Phys. 158, 142 (1984).\n[6] V. Cirigliano, G. Ecker, H. Neufeld, A. Pich, and J. Portoles,\nRev.Mod.Phys. 84, 399 (2012), 1107.6001.\n[7] M. Goldberger and S. Treiman, Phys.Rev. 111, 354 (1958).\n[8] J. Gasser, M. Sainio, and A. Svarc, Nucl.Phys. B307, 779\n(1988).\n[9] S. Weinberg, The quantum theory of ﬁelds. Vol. 2, Cambridge,\nUK: Univ. Pr., (1996).\n[10] P. Herc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1309.4434v1/blocks/table-003",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../tables/table-3.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    }
+  ]
+}

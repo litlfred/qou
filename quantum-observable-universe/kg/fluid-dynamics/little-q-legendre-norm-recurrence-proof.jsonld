@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-little-q-legendre-norm-recurrence",
     "papers/quantum-observable-universe/blocks/prop-weight-block-ladder-q-laplacian"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.QLegendreNorm.H_eq_prod",
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreRecurrence.little_q_legendre_norm_recurrence",
   "text": "little-q-legendre-norm-recurrence-proof.md",
   "provenance": "authored"
 }

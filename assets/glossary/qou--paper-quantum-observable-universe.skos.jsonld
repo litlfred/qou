@@ -38831,7 +38831,7 @@
       ],
       "skos:notation": "witness-12c",
       "skos:scopeNote": "Defined at def:witness-12c (definition) in \"Computational, Dual-Certificate, and Transfer-Matrix Algorithms\", section \"Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses\"; Lean: qou:QOU.MassTheory.PauliWitness.witness_12C.",
-      "dcterms:source": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/witness-12c.md#def:witness-12c"
+      "dcterms:source": "folio/quantum-observable-universe/appendix-transfer-matrices/witness-12c.md#def:witness-12c"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/witness-4he",
@@ -38890,7 +38890,7 @@
       ],
       "skos:notation": "witness-4he",
       "skos:scopeNote": "Defined at def:witness-4he (definition) in \"Computational, Dual-Certificate, and Transfer-Matrix Algorithms\", section \"Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses\"; Lean: qou:QOU.MassTheory.PauliWitness.witness_4He.",
-      "dcterms:source": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/witness-4he.md#def:witness-4he"
+      "dcterms:source": "folio/quantum-observable-universe/appendix-transfer-matrices/witness-4he.md#def:witness-4he"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/witness-4he#label-ar",
@@ -38957,7 +38957,7 @@
       ],
       "skos:notation": "witness-8be",
       "skos:scopeNote": "Defined at def:witness-8be (definition) in \"Computational, Dual-Certificate, and Transfer-Matrix Algorithms\", section \"Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses\"; Lean: qou:QOU.MassTheory.PauliWitness.witness_8Be.",
-      "dcterms:source": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/witness-8be.md#def:witness-8be"
+      "dcterms:source": "folio/quantum-observable-universe/appendix-transfer-matrices/witness-8be.md#def:witness-8be"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/witt-vector-lift",

@@ -1794,11 +1794,11 @@
           "heading": false
         },
         {
-          "term": "story",
+          "term": "nsf",
           "heading": false
         },
         {
-          "term": "nsf",
+          "term": "story",
           "heading": false
         },
         {
@@ -2643,8 +2643,8 @@
           "heading": false
         },
         {
-          "term": "number",
-          "heading": true
+          "term": "polyg",
+          "heading": false
         }
       ],
       "extract": "Leti(N) and e(N) be the number of interior and exterior points for the Newton polyg on N. Pick’s formula plus Proposition 3.15 gives 2i(N) +e(N)− 2 = 2(area of N ) = B. (27) Observe that i(N) is the number of Hamiltonians, and e(N) is the number of Casimirs plus one, that is the dimension of center of the Poisson algebra O(LΓ ) minus one. On the other hand, B is the number of faces minus one, and rk H1(S, Z) = 2. So",
@@ -2941,11 +2941,11 @@
           "heading": false
         },
         {
-          "term": "spider move",
+          "term": "face weights",
           "heading": false
         },
         {
-          "term": "face weights",
+          "term": "spider move",
           "heading": false
         },
         {
@@ -3316,11 +3316,11 @@
           "heading": false
         },
         {
-          "term": "conductance",
+          "term": "detk",
           "heading": false
         },
         {
-          "term": "detk",
+          "term": "conductance",
           "heading": false
         },
         {

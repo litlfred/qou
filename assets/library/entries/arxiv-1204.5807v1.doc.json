@@ -895,7 +895,7 @@
           "heading": false
         },
         {
-          "term": "underline corep",
+          "term": "operatorname underline",
           "heading": false
         },
         {
@@ -1215,11 +1215,11 @@
           "heading": false
         },
         {
-          "term": "tensor categories",
+          "term": "modular categories",
           "heading": false
         },
         {
-          "term": "modular categories",
+          "term": "tensor categories",
           "heading": false
         },
         {

@@ -1398,11 +1398,11 @@
           "heading": false
         },
         {
-          "term": "chapter",
+          "term": "transseries",
           "heading": false
         },
         {
-          "term": "transseries",
+          "term": "chapter",
           "heading": false
         }
       ],
@@ -1446,11 +1446,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnal segment",
+          "term": "accumulation-free",
           "heading": false
         },
         {
-          "term": "accumulation-free",
+          "term": "r-ﬁnite",
           "heading": false
         }
       ],
@@ -1989,11 +1989,11 @@
           "heading": false
         },
         {
-          "term": "dominant monomials",
+          "term": "asymptotic basis",
           "heading": false
         },
         {
-          "term": "asymptotic basis",
+          "term": "dominant monomials",
           "heading": false
         }
       ],
@@ -2943,15 +2943,15 @@
           "heading": false
         },
         {
-          "term": "atomic unravelling",
-          "heading": false
-        },
-        {
           "term": "m-linear grid-based",
           "heading": false
         },
         {
           "term": "strong exp-log",
+          "heading": false
+        },
+        {
+          "term": "atomic unravelling",
           "heading": false
         }
       ],

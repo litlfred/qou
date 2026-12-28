@@ -139,11 +139,11 @@
           "heading": false
         },
         {
-          "term": "functor",
+          "term": "identity map",
           "heading": false
         },
         {
-          "term": "identity map",
+          "term": "functor",
           "heading": false
         },
         {
@@ -186,11 +186,11 @@
           "heading": false
         },
         {
-          "term": "reduced expansions",
+          "term": "iterates",
           "heading": false
         },
         {
-          "term": "iterates",
+          "term": "reduced expansions",
           "heading": false
         },
         {
@@ -847,11 +847,11 @@
       "heading": false
     },
     {
-      "term": "iterated functor",
+      "term": "iterated natural",
       "heading": false
     },
     {
-      "term": "iterated natural",
+      "term": "iterated functor",
       "heading": false
     }
   ],

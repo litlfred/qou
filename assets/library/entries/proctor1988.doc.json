@@ -84,11 +84,11 @@
           "heading": false
         },
         {
-          "term": "vandermonde",
+          "term": "lie group",
           "heading": false
         },
         {
-          "term": "lie group",
+          "term": "vandermonde",
           "heading": false
         },
         {
@@ -538,15 +538,15 @@
           "heading": false
         },
         {
-          "term": "prc",
-          "heading": false
-        },
-        {
           "term": "kot",
           "heading": false
         },
         {
           "term": "free tensor",
+          "heading": false
+        },
+        {
+          "term": "prc",
           "heading": false
         }
       ],
@@ -569,7 +569,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gelfand patterns",
+          "term": "gelfand pattern",
           "heading": false
         },
         {
@@ -620,7 +620,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gelfand patterns",
+          "term": "gelfand pattern",
           "heading": false
         },
         {

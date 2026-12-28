@@ -510,11 +510,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mathtt adj",
+          "term": "mathtt asm",
           "heading": false
         },
         {
-          "term": "mathtt asm",
+          "term": "mathtt adj",
           "heading": false
         },
         {
@@ -566,11 +566,11 @@
           "heading": true
         },
         {
-          "term": "adj",
+          "term": "asm",
           "heading": false
         },
         {
-          "term": "asm",
+          "term": "hsk",
           "heading": false
         }
       ],
@@ -1278,11 +1278,11 @@
           "heading": false
         },
         {
-          "term": "khovanov polynomials",
+          "term": "rozansky superpolynomials",
           "heading": false
         },
         {
-          "term": "rozansky superpolynomials",
+          "term": "khovanov polynomials",
           "heading": false
         },
         {
@@ -1326,11 +1326,11 @@
           "heading": false
         },
         {
-          "term": "adj",
+          "term": "vertical framing",
           "heading": false
         },
         {
-          "term": "vertical framing",
+          "term": "adj",
           "heading": false
         },
         {
@@ -1604,12 +1604,12 @@
       "heading": false
     },
     {
-      "term": "khovanov polynomials",
-      "heading": true
-    },
-    {
       "term": "satellite polynomials",
       "heading": false
+    },
+    {
+      "term": "khovanov polynomials",
+      "heading": true
     },
     {
       "term": "mathtt sgn",

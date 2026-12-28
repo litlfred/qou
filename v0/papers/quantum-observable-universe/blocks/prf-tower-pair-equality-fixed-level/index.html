@@ -80,7 +80,7 @@ generator <code class="language-math math-inline">\sigma_j</code> does not occur
 peels it off as a factor <code class="language-math math-inline">z</code>, and <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i) = z</code> supplies the
 other. This holds whether or not <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code> are adjacent, so every pair in
 <code class="language-math math-inline">\mathcal{P}_n</code> carries the same weight. Hypothesis (I) says that the rest
-of the pair term is <code class="language-math math-inline">\Phi_q(|\hat V_i^{(n)} \hat V_j^{(n)}|)</code>; the proof
+of the pair term is <code class="language-math math-inline">-\mathrm{Li}_2^q(-|\hat V_i^{(n)} \hat V_j^{(n)}|)</code>; the proof
 uses this as given and does not derive it.</p>
 <p><em>Each unordered pair once.</em> By
 <a href="../../../../../en/quantum-observable-universe/#lem:vhat-pair-commutation-trace">pair commutation at the traced-volume level</a>,
@@ -91,8 +91,8 @@ and indexing by <code class="language-math math-inline">i &#x3C; j</code> counts
 from (I) and adding gives</p>
 <pre><code class="language-math math-display">  \mathrm{pairs}_n
   \;=\;
-  z^2 \sum_{(i, j) \in \mathcal{P}_n}
-    \Phi_q\!\bigl(\bigl|\hat V_i^{(n)} \hat V_j^{(n)}\bigr|\bigr).</code></pre>
+  -z^2 \sum_{(i, j) \in \mathcal{P}_n}
+    \mathrm{Li}_2^q\!\bigl(-\bigl|\hat V_i^{(n)} \hat V_j^{(n)}\bigr|\bigr).</code></pre>
 <p>Each step is an equality: the decomposition of the trace, the Markov
 peeling, the identification (I) and a finite sum. This is why the formula
 is an equality rather than a bound.</p>

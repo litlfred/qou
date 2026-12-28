@@ -327,12 +327,12 @@
       "heading": false
     },
     {
-      "term": "descent data",
-      "heading": true
-    },
-    {
       "term": "groupoids gerbe",
       "heading": false
+    },
+    {
+      "term": "descent data",
+      "heading": true
     },
     {
       "term": "cosimplicial object",

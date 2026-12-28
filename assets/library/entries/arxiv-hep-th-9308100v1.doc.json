@@ -340,11 +340,11 @@
           "heading": false
         },
         {
-          "term": "planck unit",
+          "term": "messages sent",
           "heading": false
         },
         {
-          "term": "messages sent",
+          "term": "planck unit",
           "heading": false
         }
       ],
@@ -480,11 +480,11 @@
           "heading": false
         },
         {
-          "term": "planck scale",
+          "term": "time reversed",
           "heading": false
         },
         {
-          "term": "time reversed",
+          "term": "planck scale",
           "heading": false
         },
         {
@@ -568,11 +568,11 @@
           "heading": false
         },
         {
-          "term": "university preprint",
+          "term": "hepth",
           "heading": false
         },
         {
-          "term": "hepth",
+          "term": "university preprint",
           "heading": false
         }
       ],
@@ -606,12 +606,12 @@
       "heading": true
     },
     {
-      "term": "hawking radiation",
-      "heading": true
-    },
-    {
       "term": "hole complementarity",
       "heading": false
+    },
+    {
+      "term": "hawking radiation",
+      "heading": true
     },
     {
       "term": "rindler observer",
@@ -634,7 +634,7 @@
       "heading": true
     },
     {
-      "term": "thermal radiation",
+      "term": "infalling information",
       "heading": false
     }
   ],

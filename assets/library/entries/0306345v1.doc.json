@@ -238,7 +238,7 @@
           "heading": false
         },
         {
-          "term": "e2n",
+          "term": "submodule generated",
           "heading": false
         }
       ],
@@ -310,11 +310,11 @@
           "heading": false
         },
         {
-          "term": "banded trivalent",
+          "term": "gregor masbaum",
           "heading": false
         },
         {
-          "term": "gregor masbaum",
+          "term": "banded trivalent",
           "heading": false
         },
         {
@@ -374,12 +374,12 @@
           "heading": false
         },
         {
-          "term": "coeﬃcients",
-          "heading": true
-        },
-        {
           "term": "geometric topology",
           "heading": false
+        },
+        {
+          "term": "coeﬃcients",
+          "heading": true
         },
         {
           "term": "a2j",

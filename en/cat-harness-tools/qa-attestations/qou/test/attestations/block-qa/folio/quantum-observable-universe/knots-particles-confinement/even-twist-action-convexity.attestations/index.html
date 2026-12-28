@@ -237,6 +237,22 @@
       &quot;reviewed_sha&quot;: &quot;b62da73b189aae61c3199fdd2370df6e9d40ec16&quot;,
       &quot;evidence&quot;: &quot;Items 1-7 match QOU.ParticleInteractions.EvenTwistActionConvexity at b62da73b18 (R comm ring, q*qi=1, A R-algebra, T*T=(q-qi)•T+1, tr : A -&gt;l[R] R, f k = tr(T^(2k))): 1 sq_hecke_quadratic; 2 even_twist_trace_recurrence (all k : N); 3 even_twist_trace_second_difference; 4 even_twist_triple_excess (lean.ref); 5 even_twist_triple_excess_pos over R (q != qi with q*qi=1 iff q != +-1; f 3 &gt; 0); 6 even_twist_trace_strictMono (qi &lt; q, tr 1 &gt; 0, tr T &gt; 0 =&gt; forall k, 0 &lt; f k and f k &lt; f (k+1)); 7 bring_budget_three_slots (omega) and ew_triple_unique_maximiser (&lt;= and equality =&gt; (1,2,3)) with k = g+1. Narrative proof hand-checked: both sides of item 1 equal (h^3+2h)T + h^2+1; item 6 d(0) = (q-qi) tr T, d(k+1) = d(k) + h^2 f(k+1) induction, same as Lean. Reviewer compiled with lean-direct (exit 0), #print axioms on all 8 theorems = [propext, Classical.choice, Quot.sound], no sorry. Non-vacuous: A = R, T = q, tr = id, q = 2.&quot;,
       &quot;notes&quot;: &quot;Non-blocking: the Lean module docstring lists results only through even_twist_triple_excess_pos (not strictMono, bring_budget_three_slots, ew_triple_unique_maximiser); proof paragraph 5 restates item 5 as a (3,3,3) minimisation, interpretive but correct.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;837189519ff8&quot;,
+        &quot;ts&quot;: &quot;79a1d676c174&quot;,
+        &quot;lean&quot;: &quot;e81aba087126&quot;,
+        &quot;lean_statement&quot;: &quot;73e431d8be4e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;1ebdfd3bceb0debcd0acbca149413e1779e8a720&quot;,
+      &quot;evidence&quot;: &quot;Read the statement and proof against the Lean theorem named in lean.ref: every item of the page is a conjunct of that theorem, compiled with no sorry and standard axioms only (2026-12-27, bean qou-evtw).&quot;
     }
   ]
 }</pre></dd>

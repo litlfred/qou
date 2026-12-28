@@ -27,7 +27,8 @@
     "papers/quantum-observable-universe/blocks/ex-yekutieli-lifting-condition-su2"
   ],
   "cites": [
-    "references/yekutieli2010"
+    "references/yekutieli2010",
+    "references/milne2013"
   ],
   "tags": [
     "yekutieli",
@@ -82,9 +83,9 @@ addEventListener("DOMContentLoaded", () => {
    \longrightarrow  1</code></pre>
 <p>be a central extension of gerbes on a site <code class="language-math math-inline">\mathcal{S}</code>, banded by an abelian sheaf <code class="language-math math-inline">\mathcal{B}</code>. One says that <code class="language-math math-inline">\mathbf{C}</code> satisfies the <strong><dfn class="defterm" id="term-yekutieli-lifting-condition">Quantum Lifting Condition</dfn></strong> with respect to <code class="language-math math-inline">(\mathfrak{G}', \mathfrak{G}, \mathcal{B})</code> if, for every object <code class="language-math math-inline">x \in \mathrm{Ob}(\mathfrak{G})</code>, the obstruction to lifting <code class="language-math math-inline">x</code> to an object <code class="language-math math-inline">x' \in \mathrm{Ob}(\mathfrak{G}')</code> is classified by a single cohomology class</p>
 <pre><code class="language-math math-display">  \kappa(x)  \in  H^2(\mathcal{S}, \mathcal{B}),</code></pre>
-<p>and <code class="language-math math-inline">x</code> admits a lift if and only if <code class="language-math math-inline">\kappa(x) = 0</code>.</p>
+<p>and <code class="language-math math-inline">x</code> admits a lift if and only if <code class="language-math math-inline">\kappa(x) = 0</code>. The condition <em>holds at <code class="language-math math-inline">x</code></em> if this is so for the object <code class="language-math math-inline">x</code>.</p>
 <p>This is the categorical form of the gerbe central-extension obstruction of Yekutieli <span class="cite" data-keys="yekutieli2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>]</span>; one adopts the name <em>Quantum Lifting Condition</em> to emphasise its role in specialising the categorical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>.</p>
-<p>For central extensions of groups the condition holds, with both directions proved; for central extensions of gerbes on sites it holds, with the class in Čech cohomology of a covering, under local-lift, descent and local-comparison hypotheses, by Yekutieli's Theorem 4.17 (<a href="../../../../../en/quantum-observable-universe/#rem:yekutieli-lifting-condition-cases">the group and gerbe cases</a>).</p>
+<p>For central extensions of groups the condition holds, with both directions proved; for central extensions of gerbes on a site with a final object it holds, with the class in Čech cohomology, for the objects that have local lifts with isomorphisms on the overlaps of some cover, by the <a href="../../../../../en/quantum-observable-universe/#prop:yekutieli-lifting">lifting criterion</a> (<a href="../../../../../en/quantum-observable-universe/#rem:yekutieli-lifting-condition-cases">the group and gerbe cases</a>). The natural map <code class="language-math math-inline">\check{H}^2 \to H^2</code> is injective, because every class in <code class="language-math math-inline">H^1</code> vanishes on some cover <span class="cite" data-keys="milne2013">[<a href="../../../../../en/folio-assistant-core/bibliography/references/milne2013/">Milne 2013</a>, §10]</span>, so such a class vanishes in one exactly when it vanishes in the other.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -96,7 +97,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Quantum Lifting Condition</dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-yekutieli-lifting-condition-su2</dd>
-<dt>cites</dt><dd>references/yekutieli2010</dd>
+<dt>cites</dt><dd><ul><li>references/yekutieli2010</li><li>references/milne2013</li></ul></dd>
 <dt>tags</dt><dd><ul><li>yekutieli</li><li>gerbe</li><li>cohomology</li><li>lifting</li></ul></dd>
 <dt>defines</dt><dd>yekutieli-lifting-condition</dd>
 <dt>leanRef</dt><dd>qou:QOU.YekutieliLiftingCondition</dd>

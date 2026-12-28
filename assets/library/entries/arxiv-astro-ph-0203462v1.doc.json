@@ -331,7 +331,7 @@
           "heading": false
         },
         {
-          "term": "wavelength",
+          "term": "end resolving",
           "heading": false
         }
       ],
@@ -462,12 +462,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "neutron capture",
-          "heading": false
-        },
-        {
           "term": "neutron-capture",
           "heading": true
+        },
+        {
+          "term": "neutron capture",
+          "heading": false
         },
         {
           "term": "peak",
@@ -502,11 +502,11 @@
           "heading": false
         },
         {
-          "term": "abundances",
+          "term": "oscillator strengths",
           "heading": false
         },
         {
-          "term": "oscillator strengths",
+          "term": "abundances",
           "heading": false
         },
         {
@@ -550,11 +550,11 @@
           "heading": false
         },
         {
-          "term": "total uncertainties",
+          "term": "delta log",
           "heading": false
         },
         {
-          "term": "delta log",
+          "term": "total uncertainties",
           "heading": false
         },
         {
@@ -893,11 +893,11 @@
       "heading": true
     },
     {
-      "term": "abundance ratio",
+      "term": "observed abundances",
       "heading": false
     },
     {
-      "term": "observed abundances",
+      "term": "abundance ratio",
       "heading": false
     },
     {

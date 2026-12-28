@@ -291,11 +291,11 @@
           "heading": false
         },
         {
-          "term": "rec",
+          "term": "frac mathbb",
           "heading": false
         },
         {
-          "term": "frac mathbb",
+          "term": "rec",
           "heading": false
         },
         {
@@ -409,11 +409,11 @@
       "heading": false
     },
     {
-      "term": "horizon degrees",
+      "term": "classical horizon",
       "heading": false
     },
     {
-      "term": "classical horizon",
+      "term": "horizon degrees",
       "heading": false
     },
     {

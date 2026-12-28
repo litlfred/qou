@@ -27,7 +27,7 @@
     "enriched-category",
     "provable"
   ],
-  "leanRef": "qou:QOU.LeastAction.MaxPlusComposition.mul_entry_maxPlus",
+  "leanRef": "qou:QOU.LeastAction.MaxPlusComposition.max_plus_composition",
   "text": "max-plus-composition.md",
   "leanSource": "max-plus-composition.lean",
   "provenance": "authored"

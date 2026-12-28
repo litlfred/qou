@@ -25,7 +25,9 @@
   "title": "Calibration inputs and predictive content",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
-    "papers/quantum-observable-universe/blocks/def-categorical-action"
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+    "papers/quantum-observable-universe/blocks/def-f-bor-borromean-observable"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-mass-identity",
   "tags": [
@@ -73,7 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-calibration-inputs</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:calibration-inputs">en/quantum-observable-universe/#rem:calibration-inputs</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.9.15</span> <strong>Calibration inputs and predictive content.</strong> The QOU framework requires three calibration inputs from experiment, denoted <code class="language-math math-inline">(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)</code>: the leptonic mass scale <code class="language-math math-inline">m_e</code> (<code class="language-math math-inline">\mathrm{Cal}_e</code>), the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">\beta</code>-sector bar-skew channel <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (<code class="language-math math-inline">\mathrm{Cal}_q</code>), and the pion-sector bar-even channel <code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code> (<code class="language-math math-inline">\mathrm{Cal}_\pi</code>). Their numerical proxies are <code class="language-math math-inline">m_e</code>, the dimensionless ratio <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> in active evaluations (or <code class="language-math math-inline">m_\mu/m_e</code> in the on-hold ideal formulation, pinning <code class="language-math math-inline">q_0</code>), and <code class="language-math math-inline">m_\pi</code>. These inputs match the three real degrees of freedom of the sign-twisted first cohomology <code class="language-math math-inline">H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})</code>. All other masses, binding energies, Q-values, and coupling constants are predictions. <code class="language-math math-inline">\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}</code> serves as the <code class="language-math math-inline">\mathrm{Cal}_q</code> proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> (<a href="../../../../../en/quantum-observable-universe/#rem:energy-scale-planck">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>).</p>
+<p><span class="fa-block-kind">Remark II.9.15</span> <strong>Calibration inputs and predictive content.</strong> The QOU framework requires three calibration inputs from experiment, denoted <code class="language-math math-inline">(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)</code>: the leptonic mass scale <code class="language-math math-inline">m_e</code> (<code class="language-math math-inline">\mathrm{Cal}_e</code>), the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">\beta</code>-sector bar-skew channel <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (<code class="language-math math-inline">\mathrm{Cal}_q</code>), and the pion-sector bar-even channel <code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code> (<code class="language-math math-inline">\mathrm{Cal}_\pi</code>). Their numerical proxies are <code class="language-math math-inline">m_e</code>, the dimensionless ratio <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> (which pins <code class="language-math math-inline">q_0</code>; the alternative pin <code class="language-math math-inline">m_\mu/m_e</code> is on hold), and <code class="language-math math-inline">m_\pi</code>. These inputs match the three real degrees of freedom of the sign-twisted first cohomology <code class="language-math math-inline">H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})</code>. All other masses, binding energies, Q-values, and coupling constants are predictions. <code class="language-math math-inline">\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}</code> serves as the <code class="language-math math-inline">\mathrm{Cal}_q</code> proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> (<a href="../../../../../en/quantum-observable-universe/#rem:energy-scale-planck">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>).</p>
 <p><strong>The three inputs</strong></p>
 <table>
 <thead>
@@ -94,11 +96,11 @@ addEventListener("DOMContentLoaded", () => {
 <td align="center"><code class="language-math math-inline">2.9 \times 10^{-10}</code></td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">m_\mu / m_e = 206.7682830 \pm 0.0000045</code></td>
+<td><code class="language-math math-inline">m_{\mathfrak{p}} / m_e = 1836.152673426 \pm 0.000000032</code></td>
 <td align="center"><code class="language-math math-inline">\mathrm{Cal}_q</code></td>
 <td><code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (<code class="language-math math-inline">n</code> <code class="language-math math-inline">\beta</code>-sector bar-skew channel)</td>
 <td>aether <code class="language-math math-inline">q_0</code> (<code class="language-math math-inline">W</code>-plane modulus)</td>
-<td align="center"><code class="language-math math-inline">2.2 \times 10^{-8}</code></td>
+<td align="center"><code class="language-math math-inline">1.7 \times 10^{-11}</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">m_\pi = 139.57039 \pm 0.00018</code> MeV</td>
@@ -124,18 +126,18 @@ The same trace on the nucleon difference <code class="language-math math-inline"
 an unscored comparison. Either way it is a cross-check, not a
 fourth calibration.</p>
 </blockquote>
-<p>The first input is a <strong>dimensionless ratio</strong>. It fixes <code class="language-math math-inline">q_0</code>
-via the <strong>leading-order aether-truncation</strong> of the canonical
-operator-valued mass formula (see the note on the aether density refinement
-below):</p>
-<pre><code class="language-math math-display">\frac{m_\mu}{m_e} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}</code></pre>
-<p>This relation is a <strong>calibration</strong>, not a derivation: it is the equation solved for <code class="language-math math-inline">q_0</code> under <code class="language-math math-inline">\mathrm{Cal}_q</code>. It does not come from the muon word: the muon closes to <code class="language-math math-inline">T(2,4)</code> and <code class="language-math math-inline">4_1</code> is the neutral word, and no result in this paper derives the relation.</p>
+<p>The <code class="language-math math-inline">\mathrm{Cal}_q</code> input is a <strong>dimensionless ratio</strong>. It fixes <code class="language-math math-inline">q_0</code>
+as the root <code class="language-math math-inline">q > 1</code> of the <a href="../../../../../en/quantum-observable-universe/#def:three-calibration-discipline">proton relation</a></p>
+<pre><code class="language-math math-display">\frac{m_{\mathfrak{p}}}{m_e} \;=\; \frac{2\,\mathrm{Vol}(4_1)}{\hbar_q^2}\,F_{\mathrm{Bor}}(q) - 12 .</code></pre>
+<p>This relation is a <strong>calibration</strong>, not a derivation: it is the equation solved for <code class="language-math math-inline">q_0</code> under <code class="language-math math-inline">\mathrm{Cal}_q</code>. The integer <code class="language-math math-inline">12</code> in it is a fitted input, and the factor <code class="language-math math-inline">2</code> and the normaliser of <code class="language-math math-inline">F_{\mathrm{Bor}}</code> are readings.</p>
 <p>Here
 <code class="language-math math-inline">\mathrm{Vol}(4_1) \approx 2.0299</code> is the topological constant
-(hyperbolic volume of the figure-eight knot) and
-<code class="language-math math-inline">\hbar_q = (q-1)/q</code>.  No units are involved.  The precision
-is limited by the muon mass (<code class="language-math math-inline">2.2 \times 10^{-8}</code>), not
-the electron (<code class="language-math math-inline">2.9 \times 10^{-10}</code>).</p>
+(hyperbolic volume of the figure-eight knot),
+<code class="language-math math-inline">\hbar_q = (q-1)/q</code>, and <code class="language-math math-inline">F_{\mathrm{Bor}}</code> is the
+<a href="../../../../../en/quantum-observable-universe/#def:f-bor-borromean-observable">Borromean observable</a> of the proton's word.  No units are involved.</p>
+<p>The muon ratio gives an alternative pin, which is on hold: the <strong>leading-order aether-truncation</strong> of the canonical operator-valued mass formula,</p>
+<pre><code class="language-math math-display">\frac{m_\mu}{m_e} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2} .</code></pre>
+<p>It does not come from the muon word: the muon closes to <code class="language-math math-inline">T(2,4)</code> and <code class="language-math math-inline">4_1</code> is the neutral word, and no result in this paper derives the relation.</p>
 <blockquote>
 <p><strong>Aether density refinement.</strong>
 The dimensional factor <code class="language-math math-inline">1/\hbar_q^2</code> forms the leading-order scalar aether density.
@@ -256,8 +258,8 @@ orthogonality.</li>
 <li>Muon mass: <code class="language-math math-inline">m_\mu = m_e \times \mathrm{Vol}(4_1)/\hbar_q^2</code>
 (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on the <a href="../../../../../en/quantum-observable-universe/#conj:muon-lepton-relation">lepton relation</a>; at the proton pin it is
 <code class="language-math math-inline">211</code> ppb above the measured value)</li>
-<li>Proton mass: via Skein pair formula + dressed quark masses
-from Skein resolution tree (tractable computation)</li>
+<li>Proton mass: not a prediction, since <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> is the <code class="language-math math-inline">\mathrm{Cal}_q</code> input; the Skein pair
+formula with dressed quark masses would be a cross-check (tractable computation)</li>
 <li>Neutron mass: <code class="language-math math-inline">m_n = m_p + \mathfrak{Q}_\beta</code> (Hecke engine)</li>
 <li>Deuteron binding energy: <code class="language-math math-inline">\Delta E_D \approx 2.224</code> MeV</li>
 <li>Beta decay Q-values: 6 benchmarks at 4.4% MAE</li>
@@ -281,7 +283,7 @@ each requiring a hyperbolic volume computation)</li>
 </ul>
 <p><strong>Comparison with the Standard Model</strong></p>
 <p>The Standard Model has nineteen free parameters if the neutrinos are massless. Adding neutrino masses and lepton mixing raises the count to twenty-six, and twenty-six is the count used throughout this paper (<a href="../../../../../en/quantum-observable-universe/#tbl:intro-sm-26-parameters">parameter ledger</a>). Every one of them is an input that the Standard Model does not explain.</p>
-<p>The framework starts from fewer numbers because three kinds of quantity that the Standard Model chooses are here not chosen at all. First, the particle content is topological: it comes from the Euler characteristic <code class="language-math math-inline">\chi = -6</code> of the Bring surface <code class="language-math math-inline">\Sigma_4</code>, so the list of species is not a free choice. Second, mass ratios are values of the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>, so a ratio is computed rather than measured; the ratio <code class="language-math math-inline">m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2</code> is the exception, a calibration and not a computed ratio. Third, couplings are eigenvalues of the <code class="language-math math-inline">R</code>-matrix of the Iwahori--Hecke algebra <code class="language-math math-inline">H_n(R, q)</code>, so they are fixed once <code class="language-math math-inline">q</code> is fixed. In the same way, mixing angles are meant to arise as Clebsch--Gordan coefficients of the knot eigenbasis.</p>
+<p>The framework starts from fewer numbers because three kinds of quantity that the Standard Model chooses are here not chosen at all. First, the particle content is topological: it comes from the Euler characteristic <code class="language-math math-inline">\chi = -6</code> of the Bring surface <code class="language-math math-inline">\Sigma_4</code>, so the list of species is not a free choice. Second, mass ratios are values of the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>, so a ratio is computed rather than measured; the ratio <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> is the exception, a calibration and not a computed ratio. Third, couplings are eigenvalues of the <code class="language-math math-inline">R</code>-matrix of the Iwahori--Hecke algebra <code class="language-math math-inline">H_n(R, q)</code>, so they are fixed once <code class="language-math math-inline">q</code> is fixed. In the same way, mixing angles are meant to arise as Clebsch--Gordan coefficients of the knot eigenbasis.</p>
 <p>What remains is a single dimensionless ratio and two scales: the three calibration inputs above. How far each of the twenty-six parameters has actually been derived from them is recorded sector by sector in the parameter ledger; several sectors, including quark and lepton mixing, are still open.</p>
 <p>This gives the framework a sharp test. Its claim is that three calibrations suffice. Any observable that needs a fourth calibration would falsify it.</p>
 </div>
@@ -294,7 +296,7 @@ each requiring a hyperbolic volume computation)</li>
 <dt>label</dt><dd>rem:calibration-inputs</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Calibration inputs and predictive content</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li><li>papers/quantum-observable-universe/blocks/def-categorical-action</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li><li>papers/quantum-observable-universe/blocks/def-categorical-action</li><li>papers/quantum-observable-universe/blocks/def-three-calibration-discipline</li><li>papers/quantum-observable-universe/blocks/def-f-bor-borromean-observable</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-mass-identity</dd>
 <dt>tags</dt><dd><ul><li>calibration</li><li>mass</li><li>prediction</li><li>endomorphism</li><li>substrate-parameter</li><li>falsifiability</li><li>fitted-input</li><li>named-reading</li></ul></dd>
 <dt>text</dt><dd>calibration-inputs.md</dd>

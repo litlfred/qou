@@ -354,12 +354,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "charge solitons",
-      "heading": true
-    },
-    {
       "term": "energy soliton",
       "heading": false
+    },
+    {
+      "term": "charge solitons",
+      "heading": true
     },
     {
       "term": "knot solitons",

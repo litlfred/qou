@@ -228,12 +228,12 @@
       "heading": false
     },
     {
-      "term": "poisson bivector",
-      "heading": false
-    },
-    {
       "term": "monodromy map",
       "heading": true
+    },
+    {
+      "term": "poisson bivector",
+      "heading": false
     },
     {
       "term": "formal monodromy",
@@ -252,11 +252,11 @@
       "heading": false
     },
     {
-      "term": "monodromy data",
+      "term": "poisson structure",
       "heading": false
     },
     {
-      "term": "poisson structure",
+      "term": "monodromy data",
       "heading": false
     }
   ],

@@ -544,15 +544,15 @@
           "heading": true
         },
         {
-          "term": "principal gamma",
-          "heading": false
-        },
-        {
           "term": "circ gamma",
           "heading": false
         },
         {
           "term": "gamma bundles",
+          "heading": false
+        },
+        {
+          "term": "principal gamma",
           "heading": false
         }
       ],

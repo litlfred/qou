@@ -2228,11 +2228,11 @@
           "heading": false
         },
         {
-          "term": "auto qed",
+          "term": "assms unfolding",
           "heading": false
         },
         {
-          "term": "assms unfolding",
+          "term": "auto qed",
           "heading": false
         },
         {
@@ -2364,11 +2364,11 @@
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "of-complez unit-disc",
           "heading": false
         },
         {
-          "term": "of-complez unit-disc",
+          "term": "simp qed",
           "heading": false
         },
         {
@@ -2851,15 +2851,15 @@
           "heading": false
         },
         {
+          "term": "is-poincare-line perpendicular",
+          "heading": false
+        },
+        {
           "term": "assumes is-poincare-line",
           "heading": false
         },
         {
           "term": "simp add",
-          "heading": false
-        },
-        {
-          "term": "subst cmod-square",
           "heading": false
         }
       ],
@@ -3407,11 +3407,11 @@
           "heading": false
         },
         {
-          "term": "auto qed",
+          "term": "poincare-ray-meets-line-def poincare-on-line-def",
           "heading": false
         },
         {
-          "term": "poincare-ray-meets-line-def poincare-on-line-def",
+          "term": "auto qed",
           "heading": false
         },
         {

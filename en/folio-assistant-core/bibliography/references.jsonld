@@ -156,6 +156,23 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0911.3693v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1203.5425v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "CODATA Recommended Values of the Fundamental Physical Cons tants: 2010∗",
+      "dcterms:creator": [
+        "†, Peter J. Mohr",
+        "‡, Barry N. Taylor",
+        "§, David B. Newell"
+      ],
+      "dcterms:issued": "D:20241127",
+      "dcterms:identifier": "https://arxiv.org/abs/1203.5425",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1203.5425v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1203.5425v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0911.1038v2",
       "@type": [
         "fabio:Work",
@@ -9675,6 +9692,26 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0601019"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/borodin-corwin-sasamoto2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "From duality to determinants for q-TASEP and ASEP",
+      "dcterms:creator": [
+        "Borodin, Alexei",
+        "Corwin, Ivan",
+        "Sasamoto, Tomohiro"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Annals of Probability",
+      "bibo:volume": "42",
+      "bibo:issue": "6",
+      "bibo:pages": "2314-2382",
+      "bibo:doi": "10.1214/13-AOP868",
+      "dcterms:identifier": "https://arxiv.org/abs/1207.5035"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0707.3910v1",
       "@type": [
         "fabio:Work",
@@ -12052,6 +12089,25 @@
       "bibo:pages": "876-905"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/cantini-degier-wheeler2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Matrix product formula for Macdonald polynomials",
+      "dcterms:creator": [
+        "Cantini, Luigi",
+        "Gier, Jan de",
+        "Wheeler, Michael"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Journal of Physics A: Mathematical and Theoretical",
+      "bibo:volume": "48",
+      "bibo:pages": "384001",
+      "bibo:doi": "10.1088/1751-8113/48/38/384001",
+      "dcterms:identifier": "https://arxiv.org/abs/1505.00287"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/cap-gover2006",
       "@type": [
         "fabio:Work",
@@ -12191,6 +12247,21 @@
       ],
       "dcterms:issued": "1914",
       "dcterms:publisher": "Uppsala University"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/carlson1916",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Arkiv för matematik, astronomi och fysik 11, no. 21 (title not verified)",
+      "dcterms:creator": [
+        "Carlson, Fritz"
+      ],
+      "dcterms:issued": "1916",
+      "dcterms:isPartOf": "Arkiv för matematik, astronomi och fysik",
+      "bibo:volume": "11",
+      "bibo:issue": "21"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/carney2025",
@@ -15371,6 +15442,21 @@
         "Corteel, Sylvie",
         "Mallet, Olivier"
       ]
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/corteel-williams2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Tableaux combinatorics for the asymmetric exclusion process and Askey-Wilson polynomials",
+      "dcterms:creator": [
+        "Corteel, Sylvie",
+        "Williams, Lauren"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "Duke Mathematical Journal",
+      "dcterms:identifier": "https://arxiv.org/abs/0910.1858"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cortinas2000",
@@ -26514,6 +26600,24 @@
       "dcterms:identifier": "https://doi.org/10.1016/0370-2693(79)90842-6"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/georgi1979-flavor",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Towards a grand unified theory of flavor",
+      "dcterms:creator": [
+        "Georgi, Howard"
+      ],
+      "dcterms:issued": "1979-08",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "156",
+      "bibo:issue": "1",
+      "bibo:pages": "126-134",
+      "bibo:doi": "10.1016/0550-3213(79)90497-8",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(79)90497-8"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/gerasimov2018",
       "@type": [
         "fabio:Work",
@@ -27355,6 +27459,42 @@
       "dcterms:publisher": "Cambridge University Press",
       "bibo:doi": "10.1017/CBO9780511629143",
       "bibo:isbn": "978-0521312059"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gonzalez-alonso-martin-camalich2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+      "dcterms:creator": [
+        "González-Alonso, Martín",
+        "Martin Camalich, Jorge"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "112",
+      "bibo:pages": "042501",
+      "bibo:doi": "10.1103/PhysRevLett.112.042501",
+      "dcterms:identifier": "https://arxiv.org/abs/1309.4434"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1309.4434v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+      "dcterms:creator": [
+        "González-Alonso1, M.",
+        "2",
+        "Camalich3, J. Martin"
+      ],
+      "dcterms:issued": "D:20180825",
+      "bibo:doi": "10.1103/PhysRevLett.112.042501",
+      "dcterms:identifier": "https://arxiv.org/abs/1309.4434",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1309.4434v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1309.4434v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/gonzalez-meneses-wiest2004",
@@ -29514,6 +29654,23 @@
       "bibo:pages": "597-651",
       "bibo:doi": "10.1090/S0894-0347-97-00235-X",
       "dcterms:identifier": "https://arxiv.org/abs/alg-geom/9512001"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/hain1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Classical Polylogarithms",
+      "dcterms:creator": [
+        "Hain, Richard M."
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Motives (Seattle, WA, 1991), Part 2",
+      "bibo:volume": "55",
+      "bibo:pages": "3-42",
+      "dcterms:identifier": "https://arxiv.org/abs/alg-geom/9202022"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/hajac-majid1999",
@@ -34011,6 +34168,40 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0203273",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0203273v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0203273v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-nucl-th-0105043v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Isospin Breaking in Neutron β-decay and SU(3) Violation in Semi-leptonic Hyperon Decays",
+      "dcterms:creator": [
+        "Kaiser, N."
+      ],
+      "dcterms:issued": "D:20210623",
+      "bibo:doi": "10.1103/PhysRevC.64.028201",
+      "dcterms:identifier": "https://arxiv.org/abs/nucl-th/0105043",
+      "dcterms:abstract": "Present precision measurements of the neutron life time lead to a CKM matrix element |Vud| which is three standard deviations oﬀthe value inferred from heavy quark decays etc. We investigate the possibility whether isospin-breaking eﬀects in the neutron-to-proton vector current transition matrix element ⟨p|V + 0 |n⟩= 1 + δgV could eventually close this gap. For that we calculate in chiral perturbation theory the eﬀect of pion and kaon loops on the matrix element ⟨p|V + 0 |n⟩taking into account the mass diﬀerences of the charged and neutral mesons. We ﬁnd a negligibly small isospin-breaking eﬀect of δgV ≃−4·10−5. The crucial quantity in the analysis of neutron beta-decay precision measurements is thus the radiative correction term ∆R. Furthermore, we calculate in heavy baryon chiral perturbation theory the SU(3) breaking eﬀects on the vector transition charges of weak semi-leptonic hyperon decays. We ﬁnd for these quantities channel-dependent relative deviations from the SU(3) limit which range from −10% to +1%. PACS: 12.15.-y, 12.20.Ds, 13.40.Dk, 13.40.Ks Accepted for publication in: Physical Review C (Brief report) In the framework of the electroweak standard model the neutron beta-decay n →p e−¯νe is described by only two parameters. These are the quark-mixing (CKM) matrix element Vud and the ratio of the axial-vector and vector coupling constants gA/gV . The (unitary) 3 × 3 CKM-matrix appears already at the fundamental level of the weak interaction of quarks and it expresses the fact that weak eigenstates and mass eigenstates of quarks are not identical. The ratio gA/gV̸ = 1 on the other hand reﬂects non-trivial nucleon structure which has its origin in the strong interaction (i.e. QCD). Experimentally, both parameters can be determined from the observables in polarized neutron beta-decay. The count rates of electrons with momentum parallel or anti-parallel to the neutron spin deﬁne the (experimental) asymmetry of the electron spectrum, A = (N↑−N↓)/(N↑+ N↓). In a",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-0105043v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-0105043v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kaiser2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Isospin breaking in neutron β-decay and SU(3) violation in semi-leptonic hyperon decays",
+      "dcterms:creator": [
+        "Kaiser, N."
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "Physical Review C",
+      "bibo:volume": "64",
+      "bibo:pages": "028201",
+      "bibo:doi": "10.1103/PhysRevC.64.028201",
+      "dcterms:identifier": "https://arxiv.org/abs/nucl-th/0105043"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2209.06973v1",
@@ -40690,6 +40881,24 @@
       "dcterms:issued": "2019"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-nucl-th-9706019v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:nucl-th/9706019v2 8 Dec 1997",
+      "dcterms:creator": [
+        "Lu, D. H.",
+        "Thomas, A. W.",
+        "Williams, A. G."
+      ],
+      "dcterms:issued": "D:20211113",
+      "dcterms:identifier": "https://arxiv.org/abs/nucl-th/9706019",
+      "dcterms:abstract": "Nucleon electromagnetic form factors are studied in the clo udy bag model (CBM) with center-of-mass and recoil corrections. This is t he ﬁrst presenta- tion of a full set of nucleon form factors using the CBM. The ce nter of mass motion is eliminated via several diﬀerent momentum projecti on techniques and the results are compared. It is found that the shapes of th ese form fac- tors are signiﬁcantly improved with respect to the experime ntal data if the Lorentz contraction of the internal structure of the baryon is also appropri- ately taken into account. I. INTRODUCTION Form factors characterise the internal structure of subatomic particles and, in partic- ular, electromagnetic probes of hadrons provide important inform ation on the underlying quark and gluon degrees of freedom. In the nonperturbative reg ime (i.e., at low momentum transfer), QCD-motivated, eﬀective hadronic models continue to play an important role in analyzing and understanding a wealth of experimental data. The MI T bag model [1] was",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-9706019v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-9706019v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lu-liu-ding2020-modular-texture-zeros",
       "@type": [
         "fabio:Work",
@@ -42513,6 +42722,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/0709.3157"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-nucl-th-0501044v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "NT@UW-04-030 Comparison of Nucleon Form Factors from Lattice QCD Against the Light Front Cloudy Bag Model and Extrapolation to the Physical Mass Regime",
+      "dcterms:creator": [
+        "Matevosyan, Hrayr H."
+      ],
+      "dcterms:issued": "D:20210801",
+      "dcterms:identifier": "https://arxiv.org/abs/nucl-th/0501044",
+      "dcterms:abstract": "We explore the possibility of extrapolating state of the art lattice QCD calculations of nucleon form factors to the physical regime. We ﬁnd that the lattice r esults can be reproduced using the Light Front Cloudy Bag Model by letting its parameters be ana lytic functions of the quark mass. We then use the model to extend the lattice calculations to la rge values of Q2 of interest to current and planned experiments. These functions are also used to de ﬁne extrapolations to the physical value of the pion mass, thereby allowing us to study how the pr edicted zero in GE(Q2)/GM (Q2) varies as a function of quark mass. PACS numbers: 13.40.Gp; 11.15.Ha; 12.38.Gc",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-0501044v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-0501044v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/mathas1999",
       "@type": [
         "fabio:Work",
@@ -44324,6 +44549,25 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/revmodphys97025002pdf"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/codata2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "CODATA Recommended Values of the Fundamental Physical Constants: 2010",
+      "dcterms:creator": [
+        "Mohr, Peter J.",
+        "Taylor, Barry N.",
+        "Newell, David B."
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "Reviews of Modern Physics",
+      "bibo:volume": "84",
+      "bibo:pages": "1527-1605",
+      "bibo:doi": "10.1103/RevModPhys.84.1527",
+      "dcterms:identifier": "https://arxiv.org/abs/1203.5425"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/moise1952",
       "@type": [
         "fabio:Work",
@@ -44664,6 +44908,21 @@
       "bibo:pages": "1-55",
       "bibo:doi": "10.1070/PU1994v037n01ABEH000001",
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9303139"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0704.1503v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A Diagrammatic Category for the Representation Theory of Uq(sln)",
+      "dcterms:creator": [
+        "Morrison, Kim"
+      ],
+      "dcterms:issued": "D:20261202",
+      "dcterms:identifier": "https://arxiv.org/abs/0704.1503",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0704.1503v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0704.1503v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/morrison2007-thesis",
@@ -46321,6 +46580,21 @@
       "bibo:pages": "479-496",
       "bibo:doi": "10.1007/BF02096616",
       "dcterms:identifier": "https://doi.org/10.1007/BF02096616"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/neshveyev-tuset2010-autoequivalences",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Autoequivalences of the tensor category of $U_q\\mathfrak{g}$-modules",
+      "dcterms:creator": [
+        "Neshveyev, Sergey",
+        "Tuset, Lars"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1012.4700"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/neshveyev-tuset2014-cqg",
@@ -50595,6 +50869,21 @@
       "bibo:pages": "185-231",
       "bibo:doi": "10.1007/s102400200004",
       "dcterms:identifier": "https://arxiv.org/abs/math/0202142"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/radford1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The trace function and Hopf algebras",
+      "dcterms:creator": [
+        "Radford, David E."
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Journal of Algebra",
+      "bibo:volume": "163",
+      "bibo:pages": "583-622"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ram1991",
@@ -58213,6 +58502,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9304063"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/tracy-widom2008-asep",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Integral formulas for the asymmetric simple exclusion process",
+      "dcterms:creator": [
+        "Tracy, Craig A.",
+        "Widom, Harold"
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "279",
+      "bibo:pages": "815-844",
+      "bibo:doi": "10.1007/s00220-008-0443-3",
+      "dcterms:identifier": "https://arxiv.org/abs/0704.2633"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/traczyk1991",
       "@type": [
         "fabio:Work",
@@ -60315,6 +60622,24 @@
       "dcterms:identifier": "https://doi.org/10.1088/1674-1137/abddaf"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/ward1950",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "An Identity in Quantum Electrodynamics",
+      "dcterms:creator": [
+        "Ward, J. C."
+      ],
+      "dcterms:issued": "1950",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "78",
+      "bibo:issue": "2",
+      "bibo:pages": "182",
+      "bibo:doi": "10.1103/PhysRev.78.182",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRev.78.182"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0703096v1",
       "@type": [
         "fabio:Work",
@@ -60656,6 +60981,25 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/suzuki2026-screw"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/weinberg-treiman1959",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Electromagnetic Corrections to Isotopic Spin Conservation",
+      "dcterms:creator": [
+        "Weinberg, S.",
+        "Treiman, S. B."
+      ],
+      "dcterms:issued": "1959",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "116",
+      "bibo:issue": "2",
+      "bibo:pages": "465-468",
+      "bibo:doi": "10.1103/PhysRev.116.465",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRev.116.465"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/weinberg1967-sum-rules",
       "@type": [
         "fabio:Work",
@@ -60706,6 +61050,24 @@
       "bibo:pages": "185-201",
       "bibo:doi": "10.1111/j.2164-0947.1977.tb02958.x",
       "dcterms:identifier": "https://doi.org/10.1111/j.2164-0947.1977.tb02958.x"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/weinberg1979",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Baryon- and Lepton-Nonconserving Processes",
+      "dcterms:creator": [
+        "Weinberg, Steven"
+      ],
+      "dcterms:issued": "1979",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "43",
+      "bibo:issue": "21",
+      "bibo:pages": "1566-1570",
+      "bibo:doi": "10.1103/PhysRevLett.43.1566",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.43.1566"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/weinberg1980",
@@ -60895,6 +61257,22 @@
       "dcterms:identifier": "https://doi.org/10.1112/plms/s2-16.1.301"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/whitney1937",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On regular closed curves in the plane",
+      "dcterms:creator": [
+        "Whitney, Hassler"
+      ],
+      "dcterms:issued": "1937",
+      "dcterms:isPartOf": "Compositio Mathematica",
+      "bibo:volume": "4",
+      "bibo:pages": "276-284",
+      "dcterms:identifier": "http://www.numdam.org/item/CM_1937__4__276_0/"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/wick-wightman-wigner1952",
       "@type": [
         "fabio:Work",
@@ -60940,6 +61318,24 @@
       "dcterms:issued": "1978",
       "dcterms:isPartOf": "Mathematical Proceedings of the Cambridge Philosophical Society",
       "bibo:volume": "84"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/wigner1934",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the Interaction of Electrons in Metals",
+      "dcterms:creator": [
+        "Wigner, E."
+      ],
+      "dcterms:issued": "1934",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "46",
+      "bibo:issue": "11",
+      "bibo:pages": "1002-1011",
+      "bibo:doi": "10.1103/PhysRev.46.1002",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRev.46.1002"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/wigner1960",
@@ -61212,6 +61608,24 @@
       "dcterms:abstract": "The title of this article refers to analytic continuation of three-dimensional Chern\u0002Simons gauge theory away from integer values of the usual coupling parameter k, to explore questions such as the volume conjecture, or analytic continuation of three\u0002dimensional quantum gravity (to the extent that it can be described by gauge theory) from Lorentzian to Euclidean signature. Such analytic continuation can be carried out by generalizing the usual integration cycle of the Feynman path integral. Morse theory or Picard-Lefschetz theory gives a natural framework for describing the appropriate integration cycles. An important part of the analysis involves flow equations that turn out to have a surprising four-dimensional symmetry. After developing a general framework, we describe some specific examples (involving the trefoil and figure-eight knots in S 3 ). We also find that the space of possible integration cycles for Chern\u0002Simons theory can be interpreted as the “physical Hilbert space” of a twisted version of N = 4 super Yang-Mills theory in four dimensions.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1001.2933v4/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1001.2933v4"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/witten1982",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "An SU(2) anomaly",
+      "dcterms:creator": [
+        "Witten, Edward"
+      ],
+      "dcterms:issued": "1982",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "117",
+      "bibo:issue": "5",
+      "bibo:pages": "324-328",
+      "bibo:doi": "10.1016/0370-2693(82)90728-6",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-2693(82)90728-6"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/witten1984",
@@ -62530,6 +62944,23 @@
       "bibo:pages": "222501",
       "bibo:doi": "10.1103/PhysRevLett.111.222501",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.111.222501"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/yukawa1935",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the Interaction of Elementary Particles. I",
+      "dcterms:creator": [
+        "Yukawa, Hideki"
+      ],
+      "dcterms:issued": "1935",
+      "dcterms:isPartOf": "Proceedings of the Physico-Mathematical Society of Japan. 3rd Series",
+      "bibo:volume": "17",
+      "bibo:pages": "48-57",
+      "bibo:doi": "10.11429/ppmsj1919.17.0_48",
+      "dcterms:identifier": "https://doi.org/10.11429/ppmsj1919.17.0_48"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0804.0917v1",

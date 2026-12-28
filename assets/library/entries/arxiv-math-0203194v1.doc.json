@@ -2712,11 +2712,11 @@
           "heading": false
         },
         {
-          "term": "mathrm crys",
+          "term": "otimes ovl",
           "heading": false
         },
         {
-          "term": "otimes ovl",
+          "term": "mathrm crys",
           "heading": false
         },
         {
@@ -3062,10 +3062,6 @@
           "heading": false
         },
         {
-          "term": "crystal",
-          "heading": true
-        },
-        {
           "term": "dieudonn crystal",
           "heading": false
         },
@@ -3087,6 +3083,10 @@
         },
         {
           "term": "begin para",
+          "heading": false
+        },
+        {
+          "term": "rightarrow mathcal",
           "heading": false
         }
       ],
@@ -3325,11 +3325,11 @@
           "heading": false
         },
         {
-          "term": "quasi-isogeny rho",
+          "term": "cong hat",
           "heading": false
         },
         {
-          "term": "cong hat",
+          "term": "quasi-isogeny rho",
           "heading": false
         },
         {
@@ -3549,7 +3549,7 @@
           "heading": false
         },
         {
-          "term": "label para",
+          "term": "mathcal vee",
           "heading": false
         }
       ],
@@ -4545,11 +4545,11 @@
           "heading": false
         },
         {
-          "term": "end para",
+          "term": "adic exponents",
           "heading": false
         },
         {
-          "term": "adic exponents",
+          "term": "end para",
           "heading": false
         },
         {
@@ -5053,11 +5053,11 @@
           "heading": false
         },
         {
-          "term": "connection hgpc",
+          "term": "adic triangle",
           "heading": false
         },
         {
-          "term": "adic triangle",
+          "term": "connection hgpc",
           "heading": false
         },
         {
@@ -5781,8 +5781,8 @@
           "heading": false
         },
         {
-          "term": "aiei",
-          "heading": false
+          "term": "symmetric space",
+          "heading": true
         }
       ],
       "extract": "To each lattice M in V we associate an R-scheme P(M): = Proj(SymRM). Obviously the scheme P(M) depends only on the similarity class; so we should write as P(Λ), where Λ = [M]. The scheme P(M) is isomorphic to Pn R; but the isomorphism cannot be taken canonically, while there exists the 2. DRINFELD SYMMETRIC SPACE. 223 canonical isomorphism V ∼= P(M) ⊗R K due to the canonical isomorphism M ⊗R K ∼= V . So we get a",
@@ -6049,11 +6049,11 @@
           "heading": false
         },
         {
-          "term": "van der",
+          "term": "one-parameter subgroups",
           "heading": false
         },
         {
-          "term": "one-parameter subgroups",
+          "term": "van der",
           "heading": false
         }
       ],

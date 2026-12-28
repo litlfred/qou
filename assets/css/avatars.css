@@ -605,6 +605,13 @@
   mask-image: var(--fa-avatar-glyph);
 }
 
+.fa-avatar[data-fa-kind="simulations"] {
+  /* a screen with a wave on it: a model running in the browser */
+  --fa-avatar-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H4zM8 20h8M12 16v4M7 12c1.5-4 3-4 4.5 0s3 4 4.5 0' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--fa-avatar-glyph);
+  mask-image: var(--fa-avatar-glyph);
+}
+
 .fa-avatar[data-fa-kind="trace-cache"] {
   /* a stack of stored rows: exact values already computed, kept so they are read rather than recomputed */
   --fa-avatar-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v4H4zM4 10h16v4H4zM4 15h16v4H4zM7 7h2M7 12h2M7 17h2' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -849,6 +856,7 @@
   .fa-avatar[data-fa-kind="software-library"] { background-color: hsl(60 46% 34%); }
   .fa-avatar[data-fa-kind="figure-provenance"] { background-color: hsl(200 46% 34%); }
   .fa-avatar[data-fa-kind="mn-chi-cache"] { background-color: hsl(40 46% 34%); }
+  .fa-avatar[data-fa-kind="simulations"] { background-color: hsl(160 46% 34%); }
   .fa-avatar[data-fa-kind="trace-cache"] { background-color: hsl(40 46% 34%); }
   .fa-avatar[data-fa-kind="wheel-cache"] { background-color: hsl(40 46% 34%); }
   .fa-avatar[data-fa-kind="xbot-relaxation-ckpt"] { background-color: hsl(40 46% 34%); }
@@ -957,6 +965,7 @@
     .fa-avatar[data-fa-kind="software-library"] { background-color: hsl(60 46% 34%); }
     .fa-avatar[data-fa-kind="figure-provenance"] { background-color: hsl(200 46% 34%); }
     .fa-avatar[data-fa-kind="mn-chi-cache"] { background-color: hsl(40 46% 34%); }
+    .fa-avatar[data-fa-kind="simulations"] { background-color: hsl(160 46% 34%); }
     .fa-avatar[data-fa-kind="trace-cache"] { background-color: hsl(40 46% 34%); }
     .fa-avatar[data-fa-kind="wheel-cache"] { background-color: hsl(40 46% 34%); }
     .fa-avatar[data-fa-kind="xbot-relaxation-ckpt"] { background-color: hsl(40 46% 34%); }
@@ -1066,6 +1075,7 @@
   .fa-avatar[data-fa-kind="software-library"] { background-color: hsl(60 42% 72%); }
   .fa-avatar[data-fa-kind="figure-provenance"] { background-color: hsl(200 42% 72%); }
   .fa-avatar[data-fa-kind="mn-chi-cache"] { background-color: hsl(40 42% 72%); }
+  .fa-avatar[data-fa-kind="simulations"] { background-color: hsl(160 42% 72%); }
   .fa-avatar[data-fa-kind="trace-cache"] { background-color: hsl(40 42% 72%); }
   .fa-avatar[data-fa-kind="wheel-cache"] { background-color: hsl(40 42% 72%); }
   .fa-avatar[data-fa-kind="xbot-relaxation-ckpt"] { background-color: hsl(40 42% 72%); }
@@ -1174,6 +1184,7 @@
     .fa-avatar[data-fa-kind="software-library"] { background-color: hsl(60 42% 72%); }
     .fa-avatar[data-fa-kind="figure-provenance"] { background-color: hsl(200 42% 72%); }
     .fa-avatar[data-fa-kind="mn-chi-cache"] { background-color: hsl(40 42% 72%); }
+    .fa-avatar[data-fa-kind="simulations"] { background-color: hsl(160 42% 72%); }
     .fa-avatar[data-fa-kind="trace-cache"] { background-color: hsl(40 42% 72%); }
     .fa-avatar[data-fa-kind="wheel-cache"] { background-color: hsl(40 42% 72%); }
     .fa-avatar[data-fa-kind="xbot-relaxation-ckpt"] { background-color: hsl(40 42% 72%); }
@@ -1285,6 +1296,7 @@
   .fa-avatar[data-fa-kind="software-library"][data-fa-trash="true"] { background-color: hsl(60 16% 52%); }
   .fa-avatar[data-fa-kind="figure-provenance"][data-fa-trash="true"] { background-color: hsl(200 16% 52%); }
   .fa-avatar[data-fa-kind="mn-chi-cache"][data-fa-trash="true"] { background-color: hsl(40 16% 52%); }
+  .fa-avatar[data-fa-kind="simulations"][data-fa-trash="true"] { background-color: hsl(160 16% 52%); }
   .fa-avatar[data-fa-kind="trace-cache"][data-fa-trash="true"] { background-color: hsl(40 16% 52%); }
   .fa-avatar[data-fa-kind="wheel-cache"][data-fa-trash="true"] { background-color: hsl(40 16% 52%); }
   .fa-avatar[data-fa-kind="xbot-relaxation-ckpt"][data-fa-trash="true"] { background-color: hsl(40 16% 52%); }
@@ -1392,6 +1404,7 @@
     .fa-avatar[data-fa-kind="software-library"][data-fa-trash="true"] { background-color: hsl(60 16% 52%); }
     .fa-avatar[data-fa-kind="figure-provenance"][data-fa-trash="true"] { background-color: hsl(200 16% 52%); }
     .fa-avatar[data-fa-kind="mn-chi-cache"][data-fa-trash="true"] { background-color: hsl(40 16% 52%); }
+    .fa-avatar[data-fa-kind="simulations"][data-fa-trash="true"] { background-color: hsl(160 16% 52%); }
     .fa-avatar[data-fa-kind="trace-cache"][data-fa-trash="true"] { background-color: hsl(40 16% 52%); }
     .fa-avatar[data-fa-kind="wheel-cache"][data-fa-trash="true"] { background-color: hsl(40 16% 52%); }
     .fa-avatar[data-fa-kind="xbot-relaxation-ckpt"][data-fa-trash="true"] { background-color: hsl(40 16% 52%); }
@@ -1499,6 +1512,7 @@
   .fa-avatar[data-fa-kind="software-library"][data-fa-trash="true"] { background-color: hsl(60 14% 56%); }
   .fa-avatar[data-fa-kind="figure-provenance"][data-fa-trash="true"] { background-color: hsl(200 14% 56%); }
   .fa-avatar[data-fa-kind="mn-chi-cache"][data-fa-trash="true"] { background-color: hsl(40 14% 56%); }
+  .fa-avatar[data-fa-kind="simulations"][data-fa-trash="true"] { background-color: hsl(160 14% 56%); }
   .fa-avatar[data-fa-kind="trace-cache"][data-fa-trash="true"] { background-color: hsl(40 14% 56%); }
   .fa-avatar[data-fa-kind="wheel-cache"][data-fa-trash="true"] { background-color: hsl(40 14% 56%); }
   .fa-avatar[data-fa-kind="xbot-relaxation-ckpt"][data-fa-trash="true"] { background-color: hsl(40 14% 56%); }
@@ -1606,6 +1620,7 @@
     .fa-avatar[data-fa-kind="software-library"][data-fa-trash="true"] { background-color: hsl(60 14% 56%); }
     .fa-avatar[data-fa-kind="figure-provenance"][data-fa-trash="true"] { background-color: hsl(200 14% 56%); }
     .fa-avatar[data-fa-kind="mn-chi-cache"][data-fa-trash="true"] { background-color: hsl(40 14% 56%); }
+    .fa-avatar[data-fa-kind="simulations"][data-fa-trash="true"] { background-color: hsl(160 14% 56%); }
     .fa-avatar[data-fa-kind="trace-cache"][data-fa-trash="true"] { background-color: hsl(40 14% 56%); }
     .fa-avatar[data-fa-kind="wheel-cache"][data-fa-trash="true"] { background-color: hsl(40 14% 56%); }
     .fa-avatar[data-fa-kind="xbot-relaxation-ckpt"][data-fa-trash="true"] { background-color: hsl(40 14% 56%); }

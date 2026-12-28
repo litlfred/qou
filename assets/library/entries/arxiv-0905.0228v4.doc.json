@@ -308,11 +308,11 @@
           "heading": false
         },
         {
-          "term": "right rfloor",
+          "term": "left lfloor",
           "heading": false
         },
         {
-          "term": "left lfloor",
+          "term": "right rfloor",
           "heading": false
         },
         {

@@ -870,11 +870,11 @@
           "heading": false
         },
         {
-          "term": "divisible distribution",
+          "term": "ref def",
           "heading": false
         },
         {
-          "term": "ref def",
+          "term": "divisible distribution",
           "heading": false
         },
         {
@@ -1992,16 +1992,16 @@
           "heading": false
         },
         {
-          "term": "probability measure",
-          "heading": true
-        },
-        {
           "term": "mathbb theta",
           "heading": false
         },
         {
           "term": "esper theta",
           "heading": false
+        },
+        {
+          "term": "probability measure",
+          "heading": true
         },
         {
           "term": "dfrac right",
@@ -3096,11 +3096,11 @@
       "heading": false
     },
     {
-      "term": "bigskip subsubsection",
+      "term": "frac kappa",
       "heading": false
     },
     {
-      "term": "frac kappa",
+      "term": "bigskip subsubsection",
       "heading": false
     },
     {

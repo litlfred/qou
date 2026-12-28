@@ -586,20 +586,20 @@
           "heading": false
         },
         {
-          "term": "stokes line",
-          "heading": false
-        },
-        {
           "term": "stokes automorphism",
           "heading": false
         },
         {
-          "term": "diﬀerent asymptotic",
+          "term": "stokes line",
           "heading": false
         },
         {
           "term": "partition function",
           "heading": true
+        },
+        {
+          "term": "diﬀerent asymptotic",
+          "heading": false
         }
       ],
       "extract": "Asymptotics and Large-Order Behaviour: Partition Function As we already made clear in the introduction, one very important physical outcome of resurgence is the capability it gives us to completely understand the asymptotics of some given perturbative 16One way to obtain this result is via a strong-coupling analysis, as in appendix C. – 17 – S0 S0 S0 S0 SΠ SΠ SΠ SΠ 5 5 50 50 400 400 400 400 50 50 5 5 0.384 0.390",
@@ -1158,11 +1158,11 @@
           "heading": true
         },
         {
-          "term": "stokes identiﬁcations",
+          "term": "three-parameter transseries",
           "heading": false
         },
         {
-          "term": "three-parameter transseries",
+          "term": "stokes identiﬁcations",
           "heading": false
         },
         {
@@ -1594,11 +1594,11 @@
           "heading": false
         },
         {
-          "term": "numerical borel",
+          "term": "strong-weak coupling",
           "heading": false
         },
         {
-          "term": "strong-weak coupling",
+          "term": "numerical borel",
           "heading": false
         },
         {
@@ -1678,11 +1678,11 @@
           "heading": true
         },
         {
-          "term": "annals phys",
+          "term": "anharmonic oscillator",
           "heading": false
         },
         {
-          "term": "anharmonic oscillator",
+          "term": "annals phys",
           "heading": false
         },
         {

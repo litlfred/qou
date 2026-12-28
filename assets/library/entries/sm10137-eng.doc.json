@@ -614,15 +614,15 @@
       "heading": false
     },
     {
-      "term": "hilbert schmidt",
-      "heading": true
-    },
-    {
       "term": "integral operator",
       "heading": false
     },
     {
-      "term": "web exp",
+      "term": "hilbert schmidt",
+      "heading": true
+    },
+    {
+      "term": "lim det",
       "heading": false
     }
   ],

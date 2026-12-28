@@ -439,12 +439,12 @@
           "heading": true
         },
         {
-          "term": "primary",
-          "heading": true
-        },
-        {
           "term": "schomerus",
           "heading": false
+        },
+        {
+          "term": "primary",
+          "heading": true
         }
       ],
       "extract": "AQFT. In low-dimensional quantum field theories (specifically in two and three space- time dimensions), the categories of superselection sectors naturally admit a braided tensor structure rather than a symmetric one. Consequently, the standard DHR Bose-Fermi alter- native does not hold any longer, allowing for the existence of non-integer statistics. Early models exhibiting such behavior were first constructed by",
@@ -511,11 +511,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "braided tensor",
+          "term": "affine lie",
           "heading": false
         },
         {
-          "term": "affine lie",
+          "term": "braided tensor",
           "heading": false
         },
         {
@@ -679,11 +679,11 @@
           "heading": false
         },
         {
-          "term": "coboundary weak",
+          "term": "drinfeld-kohno theorem",
           "heading": false
         },
         {
-          "term": "drinfeld-kohno theorem",
+          "term": "coboundary weak",
           "heading": false
         }
       ],
@@ -991,11 +991,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "group duality",
+          "term": "braid group",
           "heading": true
         },
         {
-          "term": "braid group",
+          "term": "group duality",
           "heading": true
         },
         {
@@ -1195,11 +1195,11 @@
           "heading": false
         },
         {
-          "term": "vertex tensor",
+          "term": "selecta math",
           "heading": false
         },
         {
-          "term": "selecta math",
+          "term": "vertex tensor",
           "heading": false
         },
         {
@@ -1265,15 +1265,15 @@
       "heading": true
     },
     {
-      "term": "weak quasi-hopf",
-      "heading": false
-    },
-    {
-      "term": "vertex tensor",
+      "term": "drinfeld quasi-hopf",
       "heading": false
     },
     {
       "term": "tensor equivalence",
+      "heading": false
+    },
+    {
+      "term": "vertex tensor",
       "heading": false
     }
   ],

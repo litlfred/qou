@@ -233,11 +233,11 @@
           "heading": false
         },
         {
-          "term": "pseudo-goldstone boson",
+          "term": "bare neutrino",
           "heading": false
         },
         {
-          "term": "bare neutrino",
+          "term": "pseudo-goldstone boson",
           "heading": false
         },
         {
@@ -649,11 +649,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "phys",
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "rev",
           "heading": false
         },
         {
@@ -711,11 +711,11 @@
       "heading": false
     },
     {
-      "term": "neutrino masses",
+      "term": "relic neutrino",
       "heading": false
     },
     {
-      "term": "relic neutrino",
+      "term": "neutrino masses",
       "heading": false
     },
     {

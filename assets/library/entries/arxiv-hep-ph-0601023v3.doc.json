@@ -2035,15 +2035,15 @@
           "heading": false
         },
         {
-          "term": "proton decay",
-          "heading": false
-        },
-        {
           "term": "plet representation",
           "heading": false
         },
         {
           "term": "cite dermisek",
+          "heading": false
+        },
+        {
+          "term": "proton decay",
           "heading": false
         },
         {
@@ -2439,8 +2439,8 @@
           "heading": false
         },
         {
-          "term": "proton",
-          "heading": true
+          "term": "matter parity",
+          "heading": false
         }
       ],
       "extract": "We begin with a discussion of a class of heterotic string models which on compactifications maintain $N=1$ supersymmetry~\\cite{Candelas:1985en}. These compactifications are of the type $M_4\\times K$ where $M_4$ is the four dimensional Minkowski space and $K$ is a compact six-dimensional Calabi-Yau manifold~\\cite{yau}. The fact that one has residual $N=1$ supersymmetry after compactification is attractive for model",
@@ -2631,7 +2631,7 @@
           "heading": false
         },
         {
-          "term": "decay mode",
+          "term": "cite friedmann",
           "heading": false
         }
       ],
@@ -3290,11 +3290,11 @@
           "heading": false
         },
         {
-          "term": "planck",
+          "term": "during",
           "heading": false
         },
         {
-          "term": "during",
+          "term": "planck",
           "heading": false
         },
         {
@@ -3797,12 +3797,12 @@
       "heading": true
     },
     {
-      "term": "proton lifetime",
-      "heading": true
-    },
-    {
       "term": "eeqn beqn",
       "heading": false
+    },
+    {
+      "term": "proton lifetime",
+      "heading": true
     },
     {
       "term": "decay cite",

@@ -558,7 +558,7 @@
           "heading": false
         },
         {
-          "term": "brake",
+          "term": "sits",
           "heading": false
         }
       ],
@@ -664,11 +664,11 @@
           "heading": false
         },
         {
-          "term": "coeﬃcient",
+          "term": "indexed",
           "heading": false
         },
         {
-          "term": "indexed",
+          "term": "coeﬃcient",
           "heading": false
         },
         {
@@ -1220,11 +1220,11 @@
           "heading": false
         },
         {
-          "term": "hand side",
+          "term": "lim",
           "heading": false
         },
         {
-          "term": "lim",
+          "term": "hand side",
           "heading": false
         }
       ],

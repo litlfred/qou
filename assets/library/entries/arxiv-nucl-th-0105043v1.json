@@ -1,0 +1,44 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-nucl-th-0105043v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-nucl-th-0105043v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 6,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:nucl-th/0105043v1  18 May 2001\nIsospin Breaking in Neutron β-decay and SU(3) Violation in\nSemi-leptonic Hyperon Decays\nN. Kaiser\nPhysik Department T39, Technische Universit¨at M¨unchen,\nD-85747 Garching, Germany\nAbstract\nPresent precision measurements of the neutron life time lead to a CKM matrix element\n|Vud| which is three standard deviations oﬀthe value inferred from heavy quark decays etc.\nWe investigate the possibility whether isospin-breaking eﬀects in the neutron-to-proton\nvector current transition matrix element ⟨p|V +\n0 |n⟩= 1 + δgV could eventually close this\ngap. For that we c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-nucl-th-0105043v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-000-references.md",
+      "narrative": null,
+      "content": "[1] J. Reich et al., Nucl. Instr. Meth. A440 (2000) 535.\n[2] H. Abele, Nucl. Instr. Meth. A440 (2000) 499.\n[3] I.S. Towner and J.C. Hardy, “Currents and their Couplings in the Weak Sector of the\nStandard Model”, in: E.M. Henley and W.C. Haxton (eds.), Symmetries and Fundamental\nInteractions in Nuclei, World-Scientiﬁc, Singapore, and nucl-th/9504015.\n[4] Particle Data Group, D.E. Groom et al., Eur. Phys. J. C15 (2000) 1.\n[5] V. Bernard, N. Kaiser and Ulf-G. Meißner, Int. J. Mod. Phys. E4 (1995) 193.\n[6] M.M. Pavan et al., Physica Scripta T87 (2000) 65.\n[7] W-Y.P. Hwang et al., Phys. Rev. C57 (1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

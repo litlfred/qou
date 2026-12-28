@@ -35,7 +35,7 @@
     "centre",
     "trace"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverse.Higman.norm_comm_of_casimir",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Higman.higman_norm_map",
   "text": "higman-norm-map.md",
   "provenance": "authored"
 }
@@ -76,8 +76,13 @@ addEventListener("DOMContentLoaded", () => {
 <ol>
 <li>If <code class="language-math math-inline">\sum_i a\,e_i \otimes f_i = \sum_i e_i \otimes f_i\,a</code> in <code class="language-math math-inline">A \otimes_R A</code> for every <code class="language-math math-inline">a \in A</code>, then <code class="language-math math-inline">N(x)</code> is central for every <code class="language-math math-inline">x</code>: <code class="language-math math-inline">a\,N(x) = N(x)\,a</code>.</li>
 <li>If <code class="language-math math-inline">\sum_i e_i \otimes a\,f_i = \sum_i e_i\,a \otimes f_i</code> for every <code class="language-math math-inline">a \in A</code>, then <code class="language-math math-inline">N(xy) = N(yx)</code> for all <code class="language-math math-inline">x, y</code>, so <code class="language-math math-inline">N</code> vanishes on commutators and factors through <code class="language-math math-inline">A/[A, A]</code>.</li>
+<li>Let <code class="language-math math-inline">\lambda \colon A \to R</code> be an <code class="language-math math-inline">R</code>-linear form for which these elements are dual bases, that is, <code class="language-math math-inline">\sum_i \lambda(a\,e_i)\,f_i = a</code> and <code class="language-math math-inline">\sum_i \lambda(f_i\,a)\,e_i = a</code> for every <code class="language-math math-inline">a \in A</code>. Let <code class="language-math math-inline">\nu \colon A \to A</code> be a map with <code class="language-math math-inline">\lambda(ab) = \lambda(b\,\nu(a))</code> for all <code class="language-math math-inline">a, b</code>. Then the condition of part 1 holds, and for all <code class="language-math math-inline">a, x \in A</code></li>
 </ol>
-<p>The first condition says that <code class="language-math math-inline">\sum_i e_i \otimes f_i</code> is a Casimir element; for a symmetric Frobenius algebra with dual bases <code class="language-math math-inline">e_i</code>, <code class="language-math math-inline">f_i</code> both conditions hold <span class="cite" data-keys="higman1955">[<a href="../../../../../en/folio-assistant-core/bibliography/references/higman1955/">Higman 1955</a>]</span>. Here they are hypotheses and are not derived from a form.</p>
+<pre><code class="language-math math-display">  \sum_i e_i \otimes a\,f_i = \sum_i e_i\,\nu(a) \otimes f_i ,
+  \qquad
+  N(x a) = N(\nu(a)\,x) .</code></pre>
+<p>If <code class="language-math math-inline">\lambda</code> is symmetric, <code class="language-math math-inline">\lambda(ab) = \lambda(ba)</code>, then the conditions of parts 1 and 2 both hold.</p>
+<p>The first condition says that <code class="language-math math-inline">\sum_i e_i \otimes f_i</code> is a Casimir element. Part 3 says that the dual bases of every Frobenius form give one. The second condition can fail for a form that is not symmetric, and the <a href="../../../../../en/quantum-observable-universe/#lem:nakayama-twist-properties">Nakayama twist</a> measures how: <code class="language-math math-inline">N</code> is a trace up to <code class="language-math math-inline">\nu</code>. The symmetric case goes back to Higman <span class="cite" data-keys="higman1955">[<a href="../../../../../en/folio-assistant-core/bibliography/references/higman1955/">Higman 1955</a>]</span>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -91,7 +96,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-higman-norm-map</dd>
 <dt>cites</dt><dd>references/higman1955</dd>
 <dt>tags</dt><dd><ul><li>casimir-element</li><li>higman-norm</li><li>centre</li><li>trace</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverse.Higman.norm_comm_of_casimir</dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverse.Higman.higman_norm_map</dd>
 <dt>text</dt><dd>higman-norm-map.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

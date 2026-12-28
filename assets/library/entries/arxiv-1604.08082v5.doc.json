@@ -842,7 +842,7 @@
           "heading": false
         },
         {
-          "term": "scale dependence",
+          "term": "landau pole",
           "heading": false
         }
       ],
@@ -902,11 +902,11 @@
           "heading": false
         },
         {
-          "term": "mass scale",
+          "term": "gluon ﬁeld",
           "heading": false
         },
         {
-          "term": "gluon ﬁeld",
+          "term": "mass scale",
           "heading": false
         },
         {
@@ -1234,7 +1234,7 @@
           "heading": true
         },
         {
-          "term": "eﬀective charge",
+          "term": "eﬀective charges",
           "heading": false
         },
         {
@@ -1394,7 +1394,7 @@
           "heading": false
         },
         {
-          "term": "scale dependence",
+          "term": "perturbative expansion",
           "heading": false
         }
       ],
@@ -1482,11 +1482,11 @@
           "heading": false
         },
         {
-          "term": "dis data",
+          "term": "bjorken integral",
           "heading": false
         },
         {
-          "term": "bjorken integral",
+          "term": "dis data",
           "heading": false
         },
         {
@@ -2381,11 +2381,11 @@
           "heading": false
         },
         {
-          "term": "sde calculations",
+          "term": "scaling scenario",
           "heading": false
         },
         {
-          "term": "scaling scenario",
+          "term": "sde calculations",
           "heading": false
         }
       ],
@@ -3512,11 +3512,11 @@
           "heading": false
         },
         {
-          "term": "vacuum expectation",
+          "term": "decoupling solution",
           "heading": false
         },
         {
-          "term": "decoupling solution",
+          "term": "vacuum expectation",
           "heading": false
         },
         {
@@ -3816,7 +3816,7 @@
           "heading": false
         },
         {
-          "term": "chetyrkin",
+          "term": "leroy",
           "heading": false
         }
       ],
@@ -3956,11 +3956,11 @@
           "heading": false
         },
         {
-          "term": "pineda",
+          "term": "smirnov",
           "heading": false
         },
         {
-          "term": "smirnov",
+          "term": "pineda",
           "heading": false
         }
       ],
@@ -4004,11 +4004,11 @@
           "heading": false
         },
         {
-          "term": "uraltsev",
+          "term": "rev",
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "uraltsev",
           "heading": false
         }
       ],
@@ -4196,11 +4196,11 @@
           "heading": false
         },
         {
-          "term": "baikov",
+          "term": "reya",
           "heading": false
         },
         {
-          "term": "reya",
+          "term": "braaten",
           "heading": false
         }
       ],
@@ -4244,11 +4244,11 @@
           "heading": false
         },
         {
-          "term": "axial vector",
+          "term": "diberder",
           "heading": false
         },
         {
-          "term": "eur",
+          "term": "axial vector",
           "heading": false
         }
       ],
@@ -4292,11 +4292,11 @@
           "heading": false
         },
         {
-          "term": "gev",
+          "term": "mateu",
           "heading": false
         },
         {
-          "term": "mateu",
+          "term": "gev",
           "heading": false
         }
       ],
@@ -4392,7 +4392,7 @@
           "heading": false
         },
         {
-          "term": "hep-lat",
+          "term": "hep-ph",
           "heading": false
         }
       ],
@@ -4416,11 +4416,11 @@
           "heading": false
         },
         {
-          "term": "cou pling",
+          "term": "dynamical charm",
           "heading": false
         },
         {
-          "term": "dynamical charm",
+          "term": "cou pling",
           "heading": false
         },
         {
@@ -4580,11 +4580,11 @@
           "heading": false
         },
         {
-          "term": "eur",
+          "term": "remains true",
           "heading": false
         },
         {
-          "term": "remains true",
+          "term": "eur",
           "heading": false
         }
       ],
@@ -4624,15 +4624,15 @@
           "heading": false
         },
         {
-          "term": "nakamura",
-          "heading": false
-        },
-        {
           "term": "yang mills",
           "heading": false
         },
         {
           "term": "saito",
+          "heading": false
+        },
+        {
+          "term": "nakamura",
           "heading": false
         }
       ],
@@ -4672,11 +4672,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "arbuzov",
           "heading": false
         },
         {
-          "term": "arbuzov",
+          "term": "rev",
           "heading": false
         },
         {
@@ -5044,11 +5044,11 @@
           "heading": false
         },
         {
-          "term": "relativistic quark",
+          "term": "running coupling",
           "heading": false
         },
         {
-          "term": "running coupling",
+          "term": "relativistic quark",
           "heading": false
         },
         {
@@ -5524,11 +5524,11 @@
           "heading": false
         },
         {
-          "term": "gluon vertex",
+          "term": "landau gauge",
           "heading": false
         },
         {
-          "term": "landau gauge",
+          "term": "gluon vertex",
           "heading": false
         },
         {
@@ -5544,7 +5544,7 @@
           "heading": false
         },
         {
-          "term": "fischer",
+          "term": "extended iterative",
           "heading": false
         }
       ],
@@ -5716,11 +5716,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "wetterich",
           "heading": false
         },
         {
-          "term": "wetterich",
+          "term": "phys",
           "heading": false
         },
         {
@@ -6024,7 +6024,7 @@
           "heading": false
         },
         {
-          "term": "nonperturbative contributions",
+          "term": "arbuzov",
           "heading": false
         }
       ],
@@ -6188,11 +6188,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "jeﬀerson lab",
+          "term": "deep inelastic",
           "heading": false
         },
         {
-          "term": "deep inelastic",
+          "term": "jeﬀerson lab",
           "heading": false
         },
         {
@@ -6260,11 +6260,11 @@
           "heading": false
         },
         {
-          "term": "pineda",
+          "term": "kataev",
           "heading": false
         },
         {
-          "term": "kataev",
+          "term": "pineda",
           "heading": false
         }
       ],

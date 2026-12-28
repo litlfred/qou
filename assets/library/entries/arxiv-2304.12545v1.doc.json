@@ -129,11 +129,11 @@
           "heading": false
         },
         {
-          "term": "eqref edge",
+          "term": "complete hyperbolic",
           "heading": false
         },
         {
-          "term": "complete hyperbolic",
+          "term": "eqref edge",
           "heading": false
         },
         {
@@ -237,11 +237,11 @@
           "heading": false
         },
         {
-          "term": "functional equation",
+          "term": "pachner moves",
           "heading": false
         },
         {
-          "term": "pachner moves",
+          "term": "functional equation",
           "heading": false
         }
       ],
@@ -377,11 +377,11 @@
           "heading": false
         },
         {
-          "term": "half-symplectic matrix",
+          "term": "smallskip noindent",
           "heading": false
         },
         {
-          "term": "smallskip noindent",
+          "term": "half-symplectic matrix",
           "heading": false
         },
         {
@@ -463,19 +463,19 @@
       "heading": false
     },
     {
-      "term": "bloch group",
-      "heading": true
-    },
-    {
       "term": "extended bloch",
       "heading": true
     },
     {
-      "term": "equations eqref",
-      "heading": false
+      "term": "bloch group",
+      "heading": true
     },
     {
       "term": "cite thurston",
+      "heading": false
+    },
+    {
+      "term": "equations eqref",
       "heading": false
     },
     {

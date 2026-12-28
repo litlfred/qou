@@ -403,7 +403,7 @@
           "heading": false
         },
         {
-          "term": "deuterium",
+          "term": "isotopes",
           "heading": false
         }
       ],
@@ -597,7 +597,7 @@
       "heading": false
     },
     {
-      "term": "theoretical uncertainties",
+      "term": "data energy",
       "heading": false
     }
   ],

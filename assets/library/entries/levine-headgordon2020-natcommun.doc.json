@@ -239,19 +239,19 @@
           "heading": false
         },
         {
-          "term": "electron kinetic",
-          "heading": false
-        },
-        {
           "term": "origin",
           "heading": true
         },
         {
-          "term": "h3c",
+          "term": "electron kinetic",
           "heading": false
         },
         {
           "term": "kinetic energy",
+          "heading": false
+        },
+        {
+          "term": "h3c",
           "heading": false
         },
         {
@@ -594,10 +594,6 @@
           "heading": false
         },
         {
-          "term": "electron bonded",
-          "heading": false
-        },
-        {
           "term": "virtual orbitals",
           "heading": false
         },
@@ -606,11 +602,15 @@
           "heading": false
         },
         {
-          "term": "electron bonds",
+          "term": "electron bonded",
           "heading": false
         },
         {
           "term": "prepared fragments",
+          "heading": false
+        },
+        {
+          "term": "electron bonds",
           "heading": false
         },
         {

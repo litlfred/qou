@@ -965,11 +965,11 @@
           "heading": false
         },
         {
-          "term": "inner products",
+          "term": "gate",
           "heading": false
         },
         {
-          "term": "gate",
+          "term": "inner products",
           "heading": false
         }
       ],
@@ -1252,15 +1252,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "posit",
-          "heading": false
-        },
-        {
           "term": "deploy",
           "heading": false
         },
         {
           "term": "pipeline",
+          "heading": false
+        },
+        {
+          "term": "posit",
           "heading": false
         },
         {
@@ -1292,11 +1292,11 @@
           "heading": true
         },
         {
-          "term": "single-quaternionic qubit",
+          "term": "qubit gates",
           "heading": false
         },
         {
-          "term": "qubit gates",
+          "term": "single-quaternionic qubit",
           "heading": false
         },
         {
@@ -1656,11 +1656,11 @@
           "heading": false
         },
         {
-          "term": "topological quantum",
+          "term": "quaternionic",
           "heading": false
         },
         {
-          "term": "quaternionic",
+          "term": "topological quantum",
           "heading": false
         },
         {
@@ -2367,7 +2367,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "das sarma",
           "heading": false
         }
       ],

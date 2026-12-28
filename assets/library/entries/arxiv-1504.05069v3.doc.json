@@ -447,12 +447,12 @@
           "heading": false
         },
         {
-          "term": "right-hand side",
-          "heading": false
-        },
-        {
           "term": "super",
           "heading": true
+        },
+        {
+          "term": "right-hand side",
+          "heading": false
         },
         {
           "term": "tubbenhauer",
@@ -1061,23 +1061,23 @@
       "heading": false
     },
     {
-      "term": "green webs",
-      "heading": false
-    },
-    {
       "term": "q-howe duality",
       "heading": true
+    },
+    {
+      "term": "green webs",
+      "heading": false
     },
     {
       "term": "category webgr",
       "heading": false
     },
     {
-      "term": "web edges",
+      "term": "glm n-weights",
       "heading": false
     },
     {
-      "term": "glm n-weights",
+      "term": "web edges",
       "heading": false
     },
     {

@@ -50,27 +50,60 @@
    }
   },
   {
-   "claim": "arxiv-math-0009181v3#lemma:6.1",
+   "claim": "arxiv-math-0009181v3#lemma:5.2",
    "kind": "lemma",
-   "number": "6.1",
-   "rung": "partial",
+   "number": "5.2",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Mass.QuantumSl2.Alg.highest_iff",
+     "name": "QMat.split_comodule",
      "keyword": "theorem",
-     "status": "partial",
+     "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumMatrixHighestWeight.lean",
-      "line": 231
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat/Coaction.lean",
+      "line": 351
      },
      "package": "qou",
-     "module": "BraidKnotOctonion.QuantumMatrixHighestWeight",
-     "href": "en/lean/qou/#/m/BraidKnotOctonion.QuantumMatrixHighestWeight/QOU.Mass.QuantumSl2.Alg.highest_iff",
+     "module": "MathlibExt.QMat.Coaction",
+     "href": "en/lean/qou/#/m/MathlibExt.QMat.Coaction/QMat.split_comodule",
      "description": {
       "layer": "L2",
-      "text": "**Toledano Laredo, Lemma 6.1**, the highest weight vectors. Let `i ≤ min(μ₁, μ₂)`. A vector of\nweight `(μ₁ + μ₂ - i, i, 0, …, 0)` in the tensor product `S^{μ₁} ⊗ S^{μ₂}` of quantum symmetric\npowers is killed by every `E_p` if and only if it is a multiple of `highVec`. That vector has this\nweight and is not zero.\n\nProved in part. Missing: the direct sum decomposition."
+      "text": "**Toledano Laredo, Lemma 5.2.** The isomorphism `Φ : p₁ ⊗ ⋯ ⊗ p_n ↦ c₁(p₁) ⋯ c_n(p_n)` from the\n`n`-th tensor power of the functions on one column to the functions on `k × n` quantum matrices is a\nmap of left comodules over the functions on `k × k` quantum matrices. The isomorphism\n`Ψ : q₁ ⊗ ⋯ ⊗ q_k ↦ r₁(q₁) ⋯ r_k(q_k)` from the `k`-th tensor power of the functions on one row is a\nmap of right comodules over the functions on `n × n` quantum matrices. Both preserve the degree."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§5",
+   "excerpt": {
+    "text": "The functions on quantum k x n matrices are the n-th tensor power of the functions on one column, as graded left comodules over the functions on quantum k x k matrices, by the ordered product of the columns; and they are the k-th tensor power of the functions on one row, as graded right comodules over the functions on quantum n x n matrices.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#lemma:6.1",
+   "kind": "lemma",
+   "number": "6.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Mass.QuantumSl2.Alg.pair_decomposition",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumPairDecomposition.lean",
+      "line": 322
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.QuantumPairDecomposition",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.QuantumPairDecomposition/QOU.Mass.QuantumSl2.Alg.pair_decomposition",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo, Lemma 6.1.** Let the quantum integers be units in the commutative ring `R`,\nand let the values of `χ` differ by units. Then `S^{μ₁} ⊗ S^{μ₂}` is the direct sum of the\nsubmodules that the vectors `v_i = highVec i`, `0 ≤ i ≤ min(μ₁, μ₂)`, generate. The vector `v_i` has\nthe weight `(μ₁ + μ₂ - i, i, 0, …, 0)`, and every `E_p` kills it. The summand of `v_i` is simple\nmodulo every maximal ideal `I` of `R`."
      },
      "usedBy": []
     }
@@ -177,6 +210,72 @@
    "section": "§3",
    "excerpt": {
     "text": "On the vectors of highest weight lambda in the tensor product of the symmetric powers of degrees mu_1, ..., mu_n, a function f is a horizontal section of the Knizhnik-Zamolodchikov connection of sl_k with parameter 2h exactly when f times the product of (z_i - z_j)^(h (mu_i + mu_j + 2 mu_i mu_j / k)) is one of the Casimir connection of gl_n with parameter h.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:5.1",
+   "kind": "theorem",
+   "number": "5.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QMat.exists_homogBasis",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat/GlGraded.lean",
+      "line": 111
+     },
+     "package": "qou",
+     "module": "MathlibExt.QMat.GlGraded",
+     "href": "en/lean/qou/#/m/MathlibExt.QMat.GlGraded/QMat.exists_homogBasis",
+     "description": {
+      "layer": "L2",
+      "text": "**Parshall–Wang**: the ordered monomials of degree `d` are a basis of the component of\ndegree `d`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§5",
+   "excerpt": {
+    "text": "Parshall and Wang: the ordered monomials in the entries of a quantum k x n matrix are linearly independent; those of degree d are a basis of the homogeneous component of degree d.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:5.4",
+   "kind": "theorem",
+   "number": "5.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QMat.dualPair",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat/DualPair.lean",
+      "line": 59
+     },
+     "package": "qou",
+     "module": "MathlibExt.QMat.DualPair",
+     "href": "en/lean/qou/#/m/MathlibExt.QMat.DualPair/QMat.dualPair",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo, the dual pair.**\n\n1. `U_q(𝔤𝔩_k) ⊗ U_q(𝔤𝔩_n)` acts on the functions on quantum `k × n` matrices. Both factors act on a\n   product by their coproduct and on `1` by their counit, and the homogeneous components are\n   invariant.\n2. `p₁ ⊗ ⋯ ⊗ p_n ↦ c₁(p₁) ⋯ c_n(p_n)` is an isomorphism of graded `U_q(𝔤𝔩_k)`-modules from the\n   `n`-th tensor power of the functions on a column, and `q₁ ⊗ ⋯ ⊗ q_k ↦ r₁(q₁) ⋯ r_k(q_k)` is an\n   isomorphism of graded `U_q(𝔤𝔩_n)`-modules from the `k`-th tensor power of the functions on a row.\n3. The generators act on the ordered monomials by (5.17)–(5.22)."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§5",
+   "excerpt": {
+    "text": "Functions on quantum k x n matrices are an algebra module over the quantum groups of gl_k and gl_n; as modules they are tensor products of the functions on the columns and on the rows; the generators act on monomials by explicit formulas.",
     "truncated": false,
     "layer": "L1"
    }
@@ -312,21 +411,54 @@
     ]
    },
    {
+    "claim": "arxiv-math-0009181v3#theorem:5.1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "5.1",
+    "lean": [
+     {
+      "name": "QMat.exists_homogBasis",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QMat.GlGraded/QMat.exists_homogBasis"
+     }
+    ]
+   },
+   {
     "claim": "arxiv-math-0009181v3#theorem:5.4",
     "kind": "theorem",
-    "status": "none",
-    "number": "5.4"
+    "status": "proved",
+    "number": "5.4",
+    "lean": [
+     {
+      "name": "QMat.dualPair",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QMat.DualPair/QMat.dualPair"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#lemma:5.2",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "5.2",
+    "lean": [
+     {
+      "name": "QMat.split_comodule",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QMat.Coaction/QMat.split_comodule"
+     }
+    ]
    },
    {
     "claim": "arxiv-math-0009181v3#lemma:6.1",
     "kind": "lemma",
-    "status": "stated",
+    "status": "proved",
     "number": "6.1",
     "lean": [
      {
-      "name": "QOU.Mass.QuantumSl2.Alg.highest_iff",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/BraidKnotOctonion.QuantumMatrixHighestWeight/QOU.Mass.QuantumSl2.Alg.highest_iff"
+      "name": "QOU.Mass.QuantumSl2.Alg.pair_decomposition",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.QuantumPairDecomposition/QOU.Mass.QuantumSl2.Alg.pair_decomposition"
      }
     ]
    },
@@ -358,43 +490,46 @@
    }
   ],
   "tally": {
-   "proved": 6,
-   "stated": 1,
-   "none": 1
+   "proved": 10
   },
   "notListed": {},
   "citedBy": {
-   "files": 62,
+   "files": 84,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy",
      "files": 28,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
-     "files": 19,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "files": 24,
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat",
+     "files": 17,
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/MathlibExt/QMat"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots"
     },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
+     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
     }
    ]
   }

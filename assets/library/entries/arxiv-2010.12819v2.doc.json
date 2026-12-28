@@ -895,12 +895,12 @@
           "heading": false
         },
         {
-          "term": "temperley-lieb",
-          "heading": true
-        },
-        {
           "term": "eiφ",
           "heading": false
+        },
+        {
+          "term": "temperley-lieb",
+          "heading": true
         }
       ],
       "extract": "Following the original work in [1] we now consider systems with Hamiltonians H =− γ π sinγ N∑ j=1 (ej−e∞). (15) Here, the prefactor is chosen to ensure relativistic invariance at low energy (see the next section), and we recall that γ∈ [0,π ] is deﬁned through q =eiγ, so m∈ [−2, 2]. e∞ is a constant energy density added to cancel out extensive contributions to the ground state. Its value (as discussed below) is",
@@ -1481,12 +1481,12 @@
           "heading": false
         },
         {
-          "term": "bethe",
-          "heading": false
-        },
-        {
           "term": "non-degenerate",
           "heading": true
+        },
+        {
+          "term": "bethe",
+          "heading": false
         }
       ],
       "extract": "In this section we give a ﬁrst example of the numerical results obtained in the XXZ spin-chain representation by the Bethe ansatz. We consider matrix elements of the Koo-Saleur generator L−1 in the basis of Bethe states, in the non-degenerate case where neither α nor ¯α leads to a degenerate conformal weight hr,s. We begin by some general considerations with regard to lattice momentum, which also carry over to the",
@@ -1797,11 +1797,11 @@
           "heading": false
         },
         {
-          "term": "parasitic matrix",
+          "term": "lattice virasoro",
           "heading": false
         },
         {
-          "term": "lattice virasoro",
+          "term": "parasitic matrix",
           "heading": false
         }
       ],
@@ -1845,11 +1845,11 @@
           "heading": false
         },
         {
-          "term": "bethe",
+          "term": "anomalous",
           "heading": false
         },
         {
-          "term": "anomalous",
+          "term": "bethe",
           "heading": false
         }
       ],
@@ -2017,11 +2017,11 @@
           "heading": true
         },
         {
-          "term": "right eigenstates",
+          "term": "conformal scalar",
           "heading": false
         },
         {
-          "term": "conformal scalar",
+          "term": "right eigenstates",
           "heading": false
         },
         {
@@ -2224,7 +2224,7 @@
           "heading": false
         },
         {
-          "term": "column",
+          "term": "det",
           "heading": false
         }
       ],
@@ -2552,11 +2552,11 @@
           "heading": false
         },
         {
-          "term": "energy state",
+          "term": "lattice parameters",
           "heading": false
         },
         {
-          "term": "lattice parameters",
+          "term": "energy state",
           "heading": false
         },
         {
@@ -2931,7 +2931,7 @@
       "heading": false
     },
     {
-      "term": "bethe roots",
+      "term": "virasoro algebra",
       "heading": true
     }
   ],

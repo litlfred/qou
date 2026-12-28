@@ -1094,11 +1094,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "square minor",
+          "term": "jacobian matrix",
           "heading": false
         },
         {
-          "term": "jacobian matrix",
+          "term": "square minor",
           "heading": false
         },
         {
@@ -1701,11 +1701,11 @@
           "heading": false
         },
         {
-          "term": "sign term",
+          "term": "dimr",
           "heading": false
         },
         {
-          "term": "dimr",
+          "term": "sign term",
           "heading": false
         },
         {
@@ -1841,12 +1841,12 @@
           "heading": false
         },
         {
-          "term": "sign term",
-          "heading": true
-        },
-        {
           "term": "alexander invariants",
           "heading": false
+        },
+        {
+          "term": "sign term",
+          "heading": true
         },
         {
           "term": "short exact",

@@ -305,15 +305,15 @@
           "heading": false
         },
         {
-          "term": "suitable adjustment",
-          "heading": false
-        },
-        {
           "term": "quantum matrix",
           "heading": false
         },
         {
           "term": "spin chain",
+          "heading": false
+        },
+        {
+          "term": "suitable adjustment",
           "heading": false
         }
       ],
@@ -615,7 +615,7 @@
           "heading": false
         },
         {
-          "term": "arrays",
+          "term": "homogeneous choice",
           "heading": false
         }
       ],

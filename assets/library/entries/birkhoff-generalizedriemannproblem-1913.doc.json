@@ -699,7 +699,7 @@
           "heading": false
         },
         {
-          "term": "length",
+          "term": "variable",
           "heading": false
         }
       ],
@@ -2227,11 +2227,11 @@
           "heading": false
         },
         {
-          "term": "half",
+          "term": "determinant",
           "heading": false
         },
         {
-          "term": "determinant",
+          "term": "half",
           "heading": false
         },
         {
@@ -2607,11 +2607,11 @@
           "heading": false
         },
         {
-          "term": "harvard",
+          "term": "utc",
           "heading": false
         },
         {
-          "term": "utc",
+          "term": "harvard",
           "heading": false
         }
       ],

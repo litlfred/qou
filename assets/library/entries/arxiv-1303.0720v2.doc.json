@@ -848,15 +848,15 @@
           "heading": false
         },
         {
-          "term": "bergman kernel",
-          "heading": false
-        },
-        {
           "term": "weight omega",
           "heading": false
         },
         {
           "term": "cdots bar",
+          "heading": false
+        },
+        {
+          "term": "bergman kernel",
           "heading": false
         }
       ],

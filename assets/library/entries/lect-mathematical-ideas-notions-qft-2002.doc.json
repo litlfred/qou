@@ -254,11 +254,11 @@
           "heading": false
         },
         {
-          "term": "taylor",
+          "term": "smooth",
           "heading": false
         },
         {
-          "term": "smooth",
+          "term": "taylor",
           "heading": false
         }
       ],
@@ -596,11 +596,11 @@
           "heading": false
         },
         {
-          "term": "factor",
+          "term": "theorem",
           "heading": false
         },
         {
-          "term": "theorem",
+          "term": "factor",
           "heading": false
         }
       ],
@@ -968,11 +968,11 @@
           "heading": false
         },
         {
-          "term": "bridges",
+          "term": "tree",
           "heading": false
         },
         {
-          "term": "tree",
+          "term": "bridges",
           "heading": false
         },
         {
@@ -1403,7 +1403,7 @@
           "heading": false
         },
         {
-          "term": "tio",
+          "term": "rng",
           "heading": false
         }
       ],
@@ -2403,11 +2403,11 @@
           "heading": false
         },
         {
-          "term": "internal",
+          "term": "variables",
           "heading": false
         },
         {
-          "term": "variables",
+          "term": "internal",
           "heading": false
         },
         {
@@ -2451,11 +2451,11 @@
           "heading": false
         },
         {
-          "term": "external",
+          "term": "connected",
           "heading": false
         },
         {
-          "term": "connected",
+          "term": "external",
           "heading": false
         },
         {
@@ -3641,10 +3641,6 @@
           "heading": false
         },
         {
-          "term": "field theory",
-          "heading": false
-        },
-        {
           "term": "field theories",
           "heading": false
         },
@@ -3654,6 +3650,10 @@
         },
         {
           "term": "str",
+          "heading": false
+        },
+        {
+          "term": "partition function",
           "heading": false
         }
       ],

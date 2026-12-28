@@ -413,11 +413,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "clifford algebras",
+          "term": "hurwitz algebras",
           "heading": true
         },
         {
-          "term": "hurwitz algebras",
+          "term": "clifford algebras",
           "heading": true
         },
         {
@@ -819,20 +819,20 @@
           "heading": false
         },
         {
-          "term": "charge",
-          "heading": true
-        },
-        {
           "term": "because sigma",
           "heading": false
+        },
+        {
+          "term": "charge",
+          "heading": true
         },
         {
           "term": "helon model",
           "heading": false
         },
         {
-          "term": "braid generators",
-          "heading": false
+          "term": "mathbb",
+          "heading": true
         }
       ],
       "extract": "One speculative idea is that the lack of faithfulness of the representations of the braid groups $B_2$ and $B_3^c$ using $\\mathbb{C}$ and $\\mathbb{H}$ respectively naturally places a restriction on the number of distinct braided physical states that can be represented. The Helon model has no mechanism in place to restrict the number of allowable physical states. One could add more twisting to the ribbons and",

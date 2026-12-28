@@ -636,7 +636,7 @@
           "heading": false
         },
         {
-          "term": "symmetric pairs",
+          "term": "cylinder twist",
           "heading": false
         }
       ],
@@ -787,12 +787,12 @@
           "heading": true
         },
         {
-          "term": "datum",
-          "heading": true
-        },
-        {
           "term": "bilinear form",
           "heading": false
+        },
+        {
+          "term": "datum",
+          "heading": true
         },
         {
           "term": "realization",
@@ -1087,11 +1087,11 @@
           "heading": true
         },
         {
-          "term": "graphical calculus",
+          "term": "coideal subalgebra",
           "heading": false
         },
         {
-          "term": "coideal subalgebra",
+          "term": "graphical calculus",
           "heading": false
         },
         {
@@ -1151,11 +1151,11 @@
           "heading": false
         },
         {
-          "term": "braided tensor",
+          "term": "cylinder twist",
           "heading": false
         },
         {
-          "term": "cylinder twist",
+          "term": "braided tensor",
           "heading": false
         }
       ],
@@ -1799,7 +1799,7 @@
           "heading": false
         },
         {
-          "term": "henc",
+          "term": "candi",
           "heading": false
         }
       ],
@@ -2002,11 +2002,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "qai",
+          "term": "mxu",
           "heading": false
         },
         {
-          "term": "mxu",
+          "term": "qai",
           "heading": false
         },
         {

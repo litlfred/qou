@@ -79,6 +79,16 @@ AB  - We study geometric consistency relations between angles of 3-dime nsional 
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-1203.5425v1
+AU  - †, Peter J. Mohr
+AU  - ‡, Barry N. Taylor
+AU  - §, David B. Newell
+TI  - CODATA Recommended Values of the Fundamental Physical Cons tants: 2010∗
+DA  - D:20241127
+UR  - https://arxiv.org/abs/1203.5425
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-0911.1038v2
 AU  - ˛EGA, MACIEJ DOŁ
 AU  - ŚNIADY, PIOTR
@@ -4038,6 +4048,17 @@ AB  - We show that the dimer model on a bipartite graph Γ on a torus gi ves ris
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-1309.4434v1
+AU  - González-Alonso1, M.
+AU  - 2
+AU  - Camalich3, J. Martin
+TI  - Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics
+DA  - D:20180825
+DO  - 10.1103/PhysRevLett.112.042501
+UR  - https://arxiv.org/abs/1309.4434
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1202.4556v2
 AU  - Goryachev, Maxim
 AU  - 1
@@ -5039,6 +5060,16 @@ UR  - https://arxiv.org/abs/math/0203273
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-nucl-th-0105043v1
+AU  - Kaiser, N.
+TI  - Isospin Breaking in Neutron β-decay and SU(3) Violation in Semi-leptonic Hyperon Decays
+DA  - D:20210623
+DO  - 10.1103/PhysRevC.64.028201
+UR  - https://arxiv.org/abs/nucl-th/0105043
+AB  - Present precision measurements of the neutron life time lead to a CKM matrix element |Vud| which is three standard deviations oﬀthe value inferred from heavy quark decays etc. We investigate the possibility whether isospin-breaking eﬀects in the neutron-to-proton vector current transition matrix element ⟨p|V + 0 |n⟩= 1 + δgV could eventually close this gap. For that we calculate in chiral perturbation theory the eﬀect of pion and kaon loops on the matrix element ⟨p|V + 0 |n⟩taking into account the mass diﬀerences of the charged and neutral mesons. We ﬁnd a negligibly small isospin-breaking eﬀect of δgV ≃−4·10−5. The crucial quantity in the analysis of neutron beta-decay precision measurements is thus the radiative correction term ∆R. Furthermore, we calculate in heavy baryon chiral perturbation theory the SU(3) breaking eﬀects on the vector transition charges of weak semi-leptonic hyperon decays. We ﬁnd for these quantities channel-dependent relative deviations from the SU(3) limit which range from −10% to +1%. PACS: 12.15.-y, 12.20.Ds, 13.40.Dk, 13.40.Ks Accepted for publication in: Physical Review C (Brief report) In the framework of the electroweak standard model the neutron beta-decay n →p e−¯νe is described by only two parameters. These are the quark-mixing (CKM) matrix element Vud and the ratio of the axial-vector and vector coupling constants gA/gV . The (unitary) 3 × 3 CKM-matrix appears already at the fundamental level of the weak interaction of quarks and it expresses the fact that weak eigenstates and mass eigenstates of quarks are not identical. The ratio gA/gV̸ = 1 on the other hand reﬂects non-trivial nucleon structure which has its origin in the strong interaction (i.e. QCD). Experimentally, both parameters can be determined from the observables in polarized neutron beta-decay. The count rates of electrons with momentum parallel or anti-parallel to the neutron spin deﬁne the (experimental) asymmetry of the electron spectrum, A = (N↑−N↓)/(N↑+ N↓). In a
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1501.01574v3
 AU  - KALFAGIANNI, EFSTRATIA
 AU  - TRAN, ANH T.
@@ -5774,6 +5805,17 @@ TI  - Low-dimensional lattices. VII. Coordination sequences
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-nucl-th-9706019v2
+AU  - Lu, D. H.
+AU  - Thomas, A. W.
+AU  - Williams, A. G.
+TI  - arXiv:nucl-th/9706019v2 8 Dec 1997
+DA  - D:20211113
+UR  - https://arxiv.org/abs/nucl-th/9706019
+AB  - Nucleon electromagnetic form factors are studied in the clo udy bag model (CBM) with center-of-mass and recoil corrections. This is t he ﬁrst presenta- tion of a full set of nucleon form factors using the CBM. The ce nter of mass motion is eliminated via several diﬀerent momentum projecti on techniques and the results are compared. It is found that the shapes of th ese form fac- tors are signiﬁcantly improved with respect to the experime ntal data if the Lorentz contraction of the internal structure of the baryon is also appropri- ately taken into account. I. INTRODUCTION Form factors characterise the internal structure of subatomic particles and, in partic- ular, electromagnetic probes of hadrons provide important inform ation on the underlying quark and gluon degrees of freedom. In the nonperturbative reg ime (i.e., at low momentum transfer), QCD-motivated, eﬀective hadronic models continue to play an important role in analyzing and understanding a wealth of experimental data. The MI T bag model [1] was
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0110119v1
 AU  - Lukac, Sascha G.
 TI  - Idempotents of the Hecke algebra become Schur functions in the skein of the annulus
@@ -5998,6 +6040,15 @@ TI  - Chiral Lagrangians with tensor sources
 DA  - D:20210720
 UR  - https://arxiv.org/abs/0709.3157
 AB  - The implementation of tensor sources in Chiral Lagrangians allows the computation of Green functions and form factors involving tensor currents, that is, quark bilinears of the form ¯qi σ µν q j. Whereas only four new terms show up at O(p4), we ﬁnd around a hundred of them at O(p6). So it becomes essential to ensure that this set o operators is indeed minimal and non– redundant (i.e., it is a basis). We discuss two phenomenological applications in the context of vector meson resonances and the radiative pion decay.
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-nucl-th-0501044v2
+AU  - Matevosyan, Hrayr H.
+TI  - NT@UW-04-030 Comparison of Nucleon Form Factors from Lattice QCD Against the Light Front Cloudy Bag Model and Extrapolation to the Physical Mass Regime
+DA  - D:20210801
+UR  - https://arxiv.org/abs/nucl-th/0501044
+AB  - We explore the possibility of extrapolating state of the art lattice QCD calculations of nucleon form factors to the physical regime. We ﬁnd that the lattice r esults can be reproduced using the Light Front Cloudy Bag Model by letting its parameters be ana lytic functions of the quark mass. We then use the model to extend the lattice calculations to la rge values of Q2 of interest to current and planned experiments. These functions are also used to de ﬁne extrapolations to the physical value of the pion mass, thereby allowing us to study how the pr edicted zero in GE(Q2)/GM (Q2) varies as a function of quark mass. PACS numbers: 13.40.Gp; 11.15.Ha; 12.38.Gc
 ER  - 
 
 TY  - GEN
@@ -6372,6 +6423,14 @@ TI  - The Stokes phenomenon for the Ramanujan’s q -diﬀerence equation and it
 DA  - D:20220422
 UR  - https://arxiv.org/abs/1404.2541
 AB  - We show connection formulae of local solutions of the Ramanu- jan equation between the origin and the inﬁnity. These solutions are given by the Ramanujan function, the q-Airy function and the diver- gent basic hypergeometric series 2ϕ0(0, 0; −; q, x). We use two diﬀerent q-Borel-Laplace resummation methods to obtain our connection for- mulae. We also introduce the q-Borel-Laplace transformation of level r−1, which are higher order extension of these transformations. These methods are useful to obtain an asymptotic formula of a divergent se- ries rϕ0(0, 0, . . . , 0; −; q, x).
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-0704.1503v2
+AU  - Morrison, Kim
+TI  - A Diagrammatic Category for the Representation Theory of Uq(sln)
+DA  - D:20261202
+UR  - https://arxiv.org/abs/0704.1503
 ER  - 
 
 TY  - JOUR

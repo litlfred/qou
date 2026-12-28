@@ -812,11 +812,11 @@
           "heading": false
         },
         {
-          "term": "derivative equivalence",
+          "term": "lorentz singlets",
           "heading": false
         },
         {
-          "term": "lorentz singlets",
+          "term": "derivative equivalence",
           "heading": false
         },
         {
@@ -876,7 +876,7 @@
           "heading": false
         },
         {
-          "term": "little group",
+          "term": "lorentz",
           "heading": false
         }
       ],
@@ -1172,11 +1172,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "haar measure",
+          "term": "half-integer scaling",
           "heading": false
         },
         {
-          "term": "half-integer scaling",
+          "term": "haar measure",
           "heading": false
         },
         {
@@ -1656,12 +1656,12 @@
           "heading": false
         },
         {
-          "term": "tree-level",
-          "heading": false
-        },
-        {
           "term": "operators",
           "heading": true
+        },
+        {
+          "term": "tree-level",
+          "heading": false
         },
         {
           "term": "operator basis",
@@ -2976,11 +2976,11 @@
           "heading": false
         },
         {
-          "term": "onr mod",
+          "term": "spinors inso",
           "heading": false
         },
         {
-          "term": "spinors inso",
+          "term": "onr mod",
           "heading": false
         },
         {
@@ -3076,7 +3076,7 @@
           "heading": false
         },
         {
-          "term": "polarization tensors",
+          "term": "momentum conservation",
           "heading": false
         }
       ],
@@ -3116,11 +3116,11 @@
           "heading": false
         },
         {
-          "term": "conformal collider",
+          "term": "conformal ﬁeld",
           "heading": false
         },
         {
-          "term": "conformal ﬁeld",
+          "term": "conformal collider",
           "heading": false
         },
         {

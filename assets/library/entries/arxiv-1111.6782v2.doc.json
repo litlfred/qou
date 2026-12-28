@@ -161,10 +161,6 @@
           "heading": false
         },
         {
-          "term": "int dgt",
-          "heading": false
-        },
-        {
           "term": "rangle abs",
           "heading": false
         },
@@ -174,6 +170,10 @@
         },
         {
           "term": "abs frac",
+          "heading": false
+        },
+        {
+          "term": "abs int",
           "heading": false
         },
         {
@@ -291,10 +291,6 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "abs dgt",
-      "heading": false
-    },
-    {
       "term": "abs frac",
       "heading": false
     },
@@ -304,6 +300,10 @@
     },
     {
       "term": "abs alpha",
+      "heading": false
+    },
+    {
+      "term": "abs dgt",
       "heading": false
     },
     {

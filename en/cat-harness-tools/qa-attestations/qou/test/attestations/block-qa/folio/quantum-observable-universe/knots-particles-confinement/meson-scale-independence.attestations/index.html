@@ -602,6 +602,22 @@
     },
     {
       &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3121a0199396&quot;,
+        &quot;ts&quot;: &quot;19673d1f708e&quot;,
+        &quot;lean&quot;: &quot;a83d414de067&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e4875da52a90d240c82457172a7ab13e45501e4&quot;,
+      &quot;evidence&quot;: &quot;Re-reviewed after the meson wording sync with #20780 (def:categorical-meson now names sigma_0^{±2} the mass word of a charged meson). Only two non-statement paragraphs changed: &#39;adding crossings to the meson word&#39; -&gt; &#39;to the mass word of a charged meson&#39;, and &#39;the Hopf link L_+, the binding topology of the meson&#39; -&gt; &#39;the closure of the mass word of a charged meson&#39;. The italic statement is unchanged. Lean QOU.ParticleInteractions.meson_scale_independence (meson-scale-independence.lean) proves over an ordered CommRing that for any positive assignment m satisfying a set of homogeneous ratio constraints b*m_i = a*m_j, every c&gt;0 gives a positive rescaled assignment satisfying them, and some positive assignment satisfying them has a different pion mass (c=2, linear_combination); this is exactly the narrative statement. The Hopf-volume paragraph is labelled in both the .md and the Lean docstring as a cited fact not formalised. No sorry; Lean unchanged.&quot;,
+      &quot;notes&quot;: &quot;Meson definition sync (#20780), defsync-meson PR&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
         &quot;md&quot;: &quot;5ee4ea81a952&quot;,
         &quot;ts&quot;: &quot;19673d1f708e&quot;
       },
@@ -615,6 +631,23 @@
         &quot;id&quot;: &quot;agent:author-session&quot;,
         &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;97f485f2d8ff&quot;,
+        &quot;ts&quot;: &quot;19673d1f708e&quot;,
+        &quot;lean&quot;: &quot;a83d414de067&quot;,
+        &quot;lean_statement&quot;: &quot;0471b3ba8d96&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;f09a881c4fa232506991ca5a03299542491fa5d7&quot;,
+      &quot;evidence&quot;: &quot;Read on the merge of #20854 with main. The italic statement matches QOU.ParticleInteractions.meson_scale_independence over an ordered commutative ring: item 1 (rescaling by any c &gt; 0 keeps positivity and every homogeneous ratio condition) and item 2 (some positive assignment satisfying them has a different pion mass, c = 2). The merge joins two edits outside the statement: main&#39;s volume-normalisation paragraph and this branch&#39;s phrase &#39;mass word of a charged meson&#39;. Statement and Lean unchanged. Not compiled here.&quot;,
+      &quot;notes&quot;: &quot;By the session that merged main into #20854; not the author of either edit.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

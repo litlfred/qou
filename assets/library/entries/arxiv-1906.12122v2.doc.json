@@ -1862,11 +1862,11 @@
           "heading": false
         },
         {
-          "term": "textcite ando",
+          "term": "textcite butler",
           "heading": false
         },
         {
-          "term": "textcite butler",
+          "term": "textcite ando",
           "heading": false
         },
         {
@@ -1998,12 +1998,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "triton",
-          "heading": true
-        },
-        {
           "term": "doublet channel",
           "heading": false
+        },
+        {
+          "term": "triton",
+          "heading": true
         },
         {
           "term": "eﬁmov",
@@ -2193,11 +2193,11 @@
           "heading": true
         },
         {
-          "term": "experimental data",
+          "term": "n3lo",
           "heading": false
         },
         {
-          "term": "n3lo",
+          "term": "experimental data",
           "heading": false
         },
         {
@@ -2901,11 +2901,11 @@
           "heading": false
         },
         {
-          "term": "excited state",
+          "term": "cdot mathbf",
           "heading": false
         },
         {
-          "term": "cdot mathbf",
+          "term": "excited state",
           "heading": false
         },
         {
@@ -3201,11 +3201,11 @@
           "heading": false
         },
         {
-          "term": "textcite zhang",
+          "term": "lattice eft",
           "heading": false
         },
         {
-          "term": "lattice eft",
+          "term": "textcite zhang",
           "heading": false
         }
       ],
@@ -3248,11 +3248,11 @@
           "heading": false
         },
         {
-          "term": "simeq mev",
+          "term": "delta simeq",
           "heading": false
         },
         {
-          "term": "delta simeq",
+          "term": "simeq mev",
           "heading": false
         },
         {
@@ -3260,11 +3260,11 @@
           "heading": false
         },
         {
-          "term": "nucleon mass",
+          "term": "mqcd",
           "heading": false
         },
         {
-          "term": "mqcd",
+          "term": "nucleon mass",
           "heading": false
         },
         {
@@ -4576,11 +4576,11 @@
           "heading": true
         },
         {
-          "term": "nuclear physics",
+          "term": "efts",
           "heading": false
         },
         {
-          "term": "efts",
+          "term": "nuclear physics",
           "heading": false
         },
         {
@@ -4672,7 +4672,7 @@
           "heading": false
         },
         {
-          "term": "meißner",
+          "term": "hammer",
           "heading": false
         }
       ],
@@ -4712,11 +4712,11 @@
       "heading": true
     },
     {
-      "term": "nuclear eft",
+      "term": "eft cite",
       "heading": false
     },
     {
-      "term": "eft cite",
+      "term": "nuclear eft",
       "heading": false
     },
     {

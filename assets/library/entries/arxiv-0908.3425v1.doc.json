@@ -972,11 +972,11 @@
           "heading": false
         },
         {
-          "term": "singlet axial-vector",
+          "term": "cal partial",
           "heading": false
         },
         {
-          "term": "cal partial",
+          "term": "singlet axial-vector",
           "heading": false
         },
         {
@@ -1084,8 +1084,8 @@
           "heading": false
         },
         {
-          "term": "pcac",
-          "heading": true
+          "term": "adler",
+          "heading": false
         }
       ],
       "extract": "[]{#subsec_pcacpeef label=\"subsec_pcacpeef\"} Finally, the technique of coupling the QCD Lagrangian to external fields also allows us to determine the current divergences for rigid external fields, i.e., fields which are *not* simultaneously transformed. For the sake of simplicity we restrict ourselves to the two-flavor sector. (The generalization to the three-flavor case is straightforward.) Consider a *global*",
@@ -1219,10 +1219,6 @@
           "heading": true
         },
         {
-          "term": "scalar quark",
-          "heading": true
-        },
-        {
           "term": "singlet scalar",
           "heading": true
         },
@@ -1244,6 +1240,10 @@
         },
         {
           "term": "quark densities",
+          "heading": false
+        },
+        {
+          "term": "pseudoscalar quark",
           "heading": false
         }
       ],
@@ -2250,11 +2250,11 @@
           "heading": false
         },
         {
-          "term": "nucleon self",
+          "term": "frac mbox",
           "heading": false
         },
         {
-          "term": "frac mbox",
+          "term": "nucleon self",
           "heading": false
         },
         {
@@ -2541,11 +2541,11 @@
           "heading": true
         },
         {
-          "term": "πnn",
+          "term": "blobs",
           "heading": false
         },
         {
-          "term": "blobs",
+          "term": "πnn",
           "heading": false
         }
       ],

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:one-more-strand-symmetry</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-one-more-strand-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:one-more-strand-symmetry",
+  "kind": "proposition",
+  "title": "One symmetry between a colour and an isospin strand leaves one coupling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weak-charge-lengths"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "unification",
+    "brings-surface"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OneMoreSymmetry.one_more_symmetry",
+  "text": "one-more-strand-symmetry.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-one-more-strand-symmetry/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:one-more-strand-symmetry</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-one-more-strand-symmetry</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:one-more-strand-symmetry">en/quantum-observable-universe/#prop:one-more-strand-symmetry</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.90</span> <strong>One symmetry between a colour and an isospin strand leaves one coupling.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. A <em>charge vector</em> is a <code class="language-math math-inline">y \in R^5</code> with <code class="language-math math-inline">\sum_i y_i = 0</code>. Its coordinates <code class="language-math math-inline">0, 1, 2</code> belong to the colour strands and <code class="language-math math-inline">3, 4</code> to the isospin strands. A permutation <code class="language-math math-inline">g</code> of the strands acts by <code class="language-math math-inline">g \cdot y = y \circ g^{-1}</code>. An extra sign of <code class="language-math math-inline">g</code>, as in <a href="../../../../../en/quantum-observable-universe/#prop:weak-charge-lengths">the lengths of the charges</a>, would cancel in <code class="language-math math-inline">B</code>. Let <code class="language-math math-inline">B</code> be a symmetric bilinear form on the charge vectors, and write <code class="language-math math-inline">\ell_{ij} = B(e_i - e_j, e_i - e_j)</code>.</p>
+<p>Suppose that <code class="language-math math-inline">B</code> does not change under the permutations that keep colour strands colour and isospin strands isospin. These are the permutations that gauge symmetry supplies: the Weyl group <code class="language-math math-inline">S_3 \times S_2</code> of colour and weak isospin.</p>
+<ol>
+<li><strong>Three numbers.</strong> <code class="language-math math-inline">\ell_{ij}</code> has one value <code class="language-math math-inline">a</code> on all pairs of colour strands, one value <code class="language-math math-inline">b</code> on the pair of isospin strands, and one value <code class="language-math math-inline">m</code> on all mixed pairs. They determine <code class="language-math math-inline">2B</code>, by <code class="language-math math-inline">2B(x, y) = -\sum_{i,j} x_i y_j\, \ell_{ij}</code>. With <code class="language-math math-inline">C = \tfrac12(e_0 - e_1)</code>, <code class="language-math math-inline">T_3 = \tfrac12(e_3 - e_4)</code> and hypercharge <code class="language-math math-inline">Y = (-\tfrac13, -\tfrac13, -\tfrac13, \tfrac12, \tfrac12)</code>, read free of fractions for <code class="language-math math-inline">2C</code>, <code class="language-math math-inline">2T_3</code> and <code class="language-math math-inline">6Y</code>,
+<pre><code class="language-math math-display">  B(2C, 2C) = a, \qquad B(2T_3, 2T_3) = b, \qquad 2B(6Y, 6Y) = 2\,(36m - 12a - 9b).</code></pre>
+</li>
+<li><strong>All three are free.</strong> For all <code class="language-math math-inline">a, b, m \in R</code> there is such a form with the values <code class="language-math math-inline">2a</code>, <code class="language-math math-inline">2b</code> and <code class="language-math math-inline">2m</code>.</li>
+<li><strong>One more symmetry leaves one number.</strong> Suppose that <code class="language-math math-inline">B</code> also does not change under one permutation that takes some colour strand to an isospin strand. Then <code class="language-math math-inline">a = b = m</code>, so <code class="language-math math-inline">B(2C, 2C) = B(2T_3, 2T_3)</code>. If <code class="language-math math-inline">2</code> is not a zero divisor, then also <code class="language-math math-inline">B(6Y, 6Y) = 15\,B(2T_3, 2T_3)</code>. In a ring where <code class="language-math math-inline">36</code> is a unit this says <code class="language-math math-inline">B(C, C) = B(T_3, T_3)</code> and <code class="language-math math-inline">3\,B(Y, Y) = 5\,B(T_3, T_3)</code>.</li>
+<li><strong>Sums over a surface.</strong> Let <code class="language-math math-inline">B = \sum_c F_c</code> be a finite sum of forms, one for each cell <code class="language-math math-inline">c</code> of a surface. Let <code class="language-math math-inline">g</code> permute the strands, and let a bijection <code class="language-math math-inline">e</code> of the cells satisfy <code class="language-math math-inline">F_{e(c)}(g \cdot x, g \cdot y) = F_c(x, y)</code> for all <code class="language-math math-inline">c, x, y</code>. Then <code class="language-math math-inline">B</code> does not change under <code class="language-math math-inline">g</code>. The single <code class="language-math math-inline">F_c</code> may weigh the strands unequally.</li>
+</ol>
+<p>Now let the norms be positive real numbers, and read the squared couplings as one over the norms of the charges in <code class="language-math math-inline">B</code>. <code class="language-math math-inline">T_3</code> and <code class="language-math math-inline">Y</code> are orthogonal, because the swap of the two isospin strands changes the sign of <code class="language-math math-inline">T_3</code> and fixes <code class="language-math math-inline">Y</code>. Three free norms are equivalent to three free couplings, so items 1 and 2 say that gauge symmetry leaves the couplings free. Item 3 says that a single further symmetry leaves one coupling, with <code class="language-math math-inline">g'^2/g^2 = \tfrac35</code> and so <code class="language-math math-inline">\sin^2\theta_W = \tfrac38</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/one-more-strand-symmetry.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/one-more-strand-symmetry.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:one-more-strand-symmetry</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>One symmetry between a colour and an isospin strand leaves one coupling</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-weak-charge-lengths</dd>
+<dt>tags</dt><dd><ul><li>electroweak</li><li>weinberg-angle</li><li>unification</li><li>brings-surface</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.OneMoreSymmetry.one_more_symmetry</dd>
+<dt>text</dt><dd>one-more-strand-symmetry.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -351,7 +351,7 @@
           "heading": false
         },
         {
-          "term": "textbf",
+          "term": "leq exp",
           "heading": false
         }
       ],
@@ -443,11 +443,11 @@
           "heading": false
         },
         {
-          "term": "hardy type",
+          "term": "vdh",
           "heading": false
         },
         {
-          "term": "vdh",
+          "term": "hardy type",
           "heading": false
         }
       ],

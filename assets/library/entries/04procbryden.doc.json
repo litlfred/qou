@@ -225,11 +225,11 @@
           "heading": false
         },
         {
-          "term": "ohtsuki series",
+          "term": "clebsch-gordan constraint",
           "heading": false
         },
         {
-          "term": "clebsch-gordan constraint",
+          "term": "ohtsuki series",
           "heading": false
         },
         {
@@ -237,11 +237,11 @@
           "heading": false
         },
         {
-          "term": "relative orientations",
+          "term": "knot diagram",
           "heading": false
         },
         {
-          "term": "knot diagram",
+          "term": "relative orientations",
           "heading": false
         },
         {
@@ -533,7 +533,7 @@
       "heading": false
     },
     {
-      "term": "numerical precision",
+      "term": "integer homology",
       "heading": false
     }
   ],
