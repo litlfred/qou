@@ -16,12 +16,14 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-higgs-pair-scale",
     "papers/quantum-observable-universe/blocks/rem-left-right-one-coupling-comparison",
-    "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling"
+    "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling",
+    "papers/quantum-observable-universe/blocks/rem-higgs-pair-fermion-masses"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-higgs-pair-scale",
   "cites": [
     "references/pdg2024",
     "references/hall-harigaya2018",
+    "references/hall-harigaya2019",
     "references/buttazzo-etal2013"
   ],
   "tags": [
