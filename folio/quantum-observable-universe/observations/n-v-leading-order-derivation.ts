@@ -2,8 +2,8 @@ import { conjecture } from "../../schema/builders";
 
 // Demoted from `proposition` to `conjecture` per AGENTS.md §3b
 // (conjectural propagation): the leading-order closed form
-// `N_v = |S_5| · q_0^{90}` depends on two upstream `conj:` blocks
-// (`conj:n-v-bring-action` and `conj:n-v-tower-depth-ninety`),
+// `N_v = |S_5| · q_0^{90}` depends on two open assumptions, the
+// prefactor 120 and `conj:n-v-tower-depth-ninety`,
 // hence the conditional result is itself conjectural.  The prose
 // already acknowledges "Conditional theorem"; the block kind now
 // matches.  See `docs/audits/conjecture-cones.md` (`conj:mass-
@@ -13,12 +13,17 @@ export default conjecture({
   title: "Leading-order $N_v = |S_5| \\cdot q_0^{90}$ ($= 120 \\cdot q_0^{90}$)",
   cites: ["codata2022"],
   uses: [
-    "conj:n-v-bring-action",
+    "prop:trace-fixing-symmetric-group-action",
     "conj:n-v-tower-depth-ninety",
     "ex:hadron-half-life-verification",
   ],
   defines: [],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-28",
+      body: "Bean qou-uuqg. `conj:n-v-bring-action` is retired; its well-defined part is `prop:trace-fixing-symmetric-group-action`, which holds for every $S_k$ with $k < n!$. So assumption (i) of the sketch, that the prefactor is $120$, is now stated here as an assumption of its own. It stays open (bean qou-5lib).",
+    },
     {
       kind: "status",
       date: "2026-12-11",
