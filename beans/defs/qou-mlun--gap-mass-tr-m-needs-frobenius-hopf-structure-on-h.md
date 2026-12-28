@@ -1,12 +1,11 @@
 ---
 # qou-mlun
-$schema: bean/1.0.0
 title: 'GAP: mass = |tr_M| needs Frobenius-Hopf structure on H_n/rad'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-04T07:53:54Z
-updated_at: 2026-12-14T23:38:54Z
+updated_at: 2026-12-28T05:17:38Z
 parent: qou-mfx1
 ---
 
@@ -31,3 +30,8 @@ Claimed as backup after qou-694w. First step: re-measure which OPEN items are st
 BraidKnotOctonion/BraidTraceWtrace.lean, sorry-free, standard axioms, lean-direct exit 0, strangler clean. braidTrace_eq_jimboTraceOf (any CommRing, q*qi=1, Ring.inverse(1+q^2)): braidTrace at Jimbo weight (1,q^2) = jimboTraceOf of heckeImageOf beta (skeinCoxAEquivOf.symm of heckeRep beta). braidTrace_eq_wtrace and abs_braidTrace_eq_singleLevelMass over R (generic q). Remaining OPEN: why mass is the modulus of a linear link-invariant amplitude (M1-M5 reading); modulus=bar-even excision consent. Math PR waits on an owner card. Keep open.
 
 2026-12-19 15:45Z: owner tapped Open the PR; PR #16012 (issue #16011) handed to the merge steward. Claim released; bean stays open (M1-M5 reading).
+
+
+
+## 2026-12-28 05:18Z claimed
+Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).
