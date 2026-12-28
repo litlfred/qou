@@ -6,4 +6,4 @@ A one-dimensional character is a ring map, so it is enough to know it on the gen
 
 *The products.* For the proton, $\chi_{(3)}$ gives $q (q+q^{-1})^2$ and $\chi_{(1^3)}$ gives $(-q^{-1})(q+q^{-1})^2$. For the neutron, $\chi_{(3)}$ gives $q^{-1}(q+q^{-1})^2$ and $\chi_{(1^3)}$ gives $(-q)(q+q^{-1})^2$. Reading off the four values proves the two equalities and the two sign relations, and $q^2 \cdot q^{-1} = q$ gives the ratio.
 
-The Lean theorem `four_term_pair_nucleon` checks each step over any commutative ring, with $q^{-1}$ a second element satisfying $q q^{-1} = 1$.
+Each step holds over any commutative ring, with $q^{-1}$ a second element satisfying $q q^{-1} = 1$.

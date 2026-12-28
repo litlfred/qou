@@ -6,4 +6,4 @@ The ratio has two classical inputs, and the rest is arithmetic.
 
 *The ratio.* Dividing gives $2g/(4\pi(g-1))$. At $g = 4$ this is $8/(12\pi) = 2/(3\pi)$.
 
-The Lean declarations `photonZeroModeShiftP_eq` and `photonZeroModeShiftP_at_g4` carry out the arithmetic over any commutative ring, with a symbol $p$ standing for $\pi$. The two inputs $b_1 = 2g$ and $\mathrm{Area} = -2p\chi$ enter there as the definitions `betti1` and `areaP`; `areaP_eq_neg_two_p_chi` checks the second against the Euler characteristic.
+The arithmetic holds over any commutative ring, with a symbol $p$ standing for $\pi$; the two inputs $b_1 = 2g$ and $\mathrm{Area} = -2p\chi$ are the only facts taken from geometry.
