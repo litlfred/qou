@@ -267,4 +267,67 @@ theorem Rc_ge_before {δ M : K} {m k n : ℕ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
         linarith
     _ ≤ Rcz (1 + δ) ((1 + δ) ^ n) := hlo
 
+section Statement
+
+open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
+
+/-- **Transfer against dissipation on one link, all parts.** `linkRate c A b a ν l` is the
+energy rate `2cAba - 2νl a²` of the receiving mode, `Rc q s = R_s(q)`, `lam q n = λ_n`, and for
+`n = s + 1` the number `ρ_n` is `R_s(q) / (ν λ_{s+2})²`.
+(a) A nonnegative rate bounds the receiving amplitude. For `q > 1`, `δ = q² - 1 ≤ 1`:
+(b) the bounds on `(nδ)⁴ρ_n` and on `(nδ)²ρ_n`;
+(c) the size of the dissipation rate `ν λ_n`;
+(d) `ν_q = (1 - q⁻¹)/2` satisfies the hypotheses, so (b) holds for it with `ℓ = 12`. -/
+theorem one_link_transfer_dissipation :
+    (∀ c A b a ν l : K, 0 < ν → 0 < l → 0 ≤ 2 * (c * A * b * a) - 2 * (ν * l) * a ^ 2 →
+      a ^ 2 ≤ c ^ 2 / (ν * l) ^ 2 * (A ^ 2 * b ^ 2)) ∧
+    (∀ (q : Kˣ) (ν : K) (l s : ℕ), 1 < (q : K) → (q : K) * q - 1 ≤ 1 → 0 < ν →
+      (q : K) * q - 1 ≤ l * ν → ν ≤ l * ((q : K) * q - 1) →
+      (((s + 1 : ℕ) : K) * ((q : K) * q - 1)) ^ 4 * (Rc q s / (ν * lam q (s + 2)) ^ 2) ≤
+          36 * (l : K) ^ 2 ∧
+        (((s + 1 : ℕ) : K) * ((q : K) * q - 1) ≤ 1 / 2 →
+          1 / (9144576 * (l : K) ^ 2) ≤
+              (((s + 1 : ℕ) : K) * ((q : K) * q - 1)) ^ 2 *
+                (Rc q s / (ν * lam q (s + 2)) ^ 2) ∧
+            (((s + 1 : ℕ) : K) * ((q : K) * q - 1)) ^ 2 *
+                (Rc q s / (ν * lam q (s + 2)) ^ 2) ≤ 9 * (l : K) ^ 2)) ∧
+    (∀ (q : Kˣ) (ν : K) (n : ℕ), 1 < (q : K) → (q : K) * q - 1 ≤ 1 → 1 ≤ n →
+      ν ≤ (q : K) * q - 1 → (q : K) * q - 1 ≤ 12 * ν → (n : K) * ((q : K) * q - 1) ≤ 1 / 2 →
+      (n : K) ^ 2 * ((q : K) * q - 1) / 24 ≤ ν * lam q n ∧
+        ν * lam q n ≤ 24 * ((n : K) ^ 2 * ((q : K) * q - 1))) ∧
+    (∀ q : K, 1 < q → q * q ≤ 2 →
+      0 < (1 - q⁻¹) / 2 ∧ (1 - q⁻¹) / 2 ≤ q * q - 1 ∧ q * q - 1 ≤ 12 * ((1 - q⁻¹) / 2) ∧
+        (1 - q⁻¹) / 2 ≤ 12 * (q * q - 1)) := by
+  have hx : ∀ q : Kˣ, 1 < (q : K) → 0 < (q : K) * q - 1 := fun q h => by nlinarith
+  have hp : ∀ q : Kˣ, 1 < (q : K) → ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1 := fun q h m =>
+    (one_lt_pow₀ (by linarith [hx q h]) (Nat.succ_ne_zero m)).ne'
+  refine ⟨fun c A b a ν l hν hl h => sq_le_of_linkRate_nonneg (mul_pos hν hl) h, ?_, ?_, ?_⟩
+  · intro q ν l s hq h1 hν hl1 hl2
+    have h0 := hx q hq
+    have e : 1 + ((q : K) * q - 1) = (q : K) * q := by ring
+    have hr := rhoz_pow_eq q (hp q hq) ν s
+    refine ⟨?_, fun hn => ?_⟩
+    · have h := rho_tail_bound l (s + 1) h0 h1 hν hl1 hl2 (by omega)
+      rwa [e, hr] at h
+    · have h := rho_crossover_bounds l (s + 1) h0 h1 hν hl1 hl2 (by omega) hn
+      rw [e, hr] at h
+      refine ⟨?_, h.2⟩
+      have hl0 : (0 : K) < l := by
+        rcases Nat.eq_zero_or_pos l with rfl | h'
+        · exfalso; rw [Nat.cast_zero, zero_mul] at hl1; linarith
+        · exact_mod_cast h'
+      rw [div_le_iff₀ (by positivity)]
+      calc (1 : K) ≤ _ := h.1
+        _ = _ := by ring
+  · intro q ν n hq h1 hn hν1 hν2 hnδ
+    have h0 := hx q hq
+    have h := nu_lam_window_bounds n h0 h1 hν1 hν2 hn hnδ
+    rwa [show 1 + ((q : K) * q - 1) = (q : K) * q by ring, lamz_pow_eq_lam q h0.ne'] at h
+  · intro q hq hq2
+    obtain ⟨h1, h2⟩ := nuq_comparable hq hq2
+    have h3 : 0 < (1 - q⁻¹) / 2 := by linarith [inv_lt_one_of_one_lt₀ hq]
+    exact ⟨h3, h2, h1, by linarith⟩
+
+end Statement
+
 end QOU.FluidDynamics.QLegendreClassical

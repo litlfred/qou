@@ -59,6 +59,22 @@
         "reviewed_tree": "70c06b3a8d4d3f05e9e4854d6f87298ade9e6488",
         "evidence": "Item 1 now reads Y_Q ≡ ±1/6 modulo 1. glue_iff and glue_iff_of_level state n = 5 ∨ n = -5 for n : ZMod 30; with n = 30 Y that is exactly Y ≡ ±1/6 mod 1. 25 = -5 in ZMod 30, so Y = 5/6 passes, as the consequence now says.",
         "notes": "Re-review after the wording change in PR 18542, by the agent that made the change. The .md and the full HyperchargeWittClass.lean were read. Items 2 and 3 and the proof are unchanged, and the .lean is untouched, so the 2026-12-07 verdict on them carries over. The old item 1 was weaker in agreement: it dropped the modulus."
+      },
+      {
+        "field_hash": {
+          "md": "be2e80c83505",
+          "ts": "c8b8fc0f5ad0",
+          "lean": "3457bc18afbc",
+          "lean_statement": "25a71e0c939d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e70d73ba12093ec851a62b91bf966875cc2e914a",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21150): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Axioms propext, Classical.choice, Quot.sound at most."
       }
     ]
   }

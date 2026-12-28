@@ -26,7 +26,8 @@ given by the q-binomial theorem.
 
 Every commutative ring with a unit `q`; roots of unity included.
 
--- Ref: [kuniba-okado2012] eq. (2.20); [kuniba-okado-yamada2013] Thm 5.
+-- Ref: [kuniba-okado2012] eq. (2.20)
+-- Ref: [kuniba-okado-yamada2013] Thm 5.
 -/
 
 set_option autoImplicit false

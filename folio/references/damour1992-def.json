@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "damour1992-def",
+  "type": "article-journal",
+  "title": "Tensor-multi-scalar theories of gravitation",
+  "author": [
+    {
+      "family": "Damour",
+      "given": "T."
+    },
+    {
+      "family": "Esposito-Farèse",
+      "given": "G."
+    }
+  ],
+  "container-title": "Classical and Quantum Gravity",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "volume": "9",
+  "issue": "9",
+  "page": "2093-2176",
+  "DOI": "10.1088/0264-9381/9/9/015",
+  "URL": "https://doi.org/10.1088/0264-9381/9/9/015",
+  "note": "verified 2026-12-27 on Scilit record (title, issue, pages, DOI); the page lists no authors, so the author names are taken from the Lean citation"
+}

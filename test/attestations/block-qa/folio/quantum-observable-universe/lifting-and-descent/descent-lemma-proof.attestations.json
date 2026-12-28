@@ -703,6 +703,50 @@
         "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
         "evidence": "Read block in full; no non-speakable noun-chain syntax present."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3598277e9fc2",
+          "ts": "6e25454feecb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a59596cc2d5275b59fa5a9f16ced7477fff19a2d",
+        "evidence": "Isotypic step read against biproductUnits, postComp, homBasis, MatrixUnits.powEquiv and dvd_rankAtStalk; same argument in the same order."
+      },
+      {
+        "field_hash": {
+          "md": "3598277e9fc2",
+          "ts": "7e089d3c86b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "69fdf3c41af073a81d644acf0185a95ed0ca53f2",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "3598277e9fc2",
+          "ts": "7e089d3c86b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e670439216423f2a1de14bc5241ccb94a544db01",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

@@ -12,7 +12,7 @@
   ],
   "label": "tbl:mass-formula-validation-table2-data",
   "kind": "table",
-  "title": "Single-operator gluon budgets and confinement LP stability across mass-number ranges",
+  "title": "Single-operator stabiliser budgets and confinement LP stability across mass-number ranges",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-formula-validation"
   ],

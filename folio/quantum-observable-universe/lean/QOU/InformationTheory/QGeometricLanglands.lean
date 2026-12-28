@@ -395,19 +395,16 @@ theorem kummer_no_universal_lift :
     AND for any `χ ≠ 0` the obstruction persists at infinitely many
     levels (no `n ≥ 2` divides every nonzero `χ`). This packages the
     arithmetic core of the Kummer filtration claim from
-    `conj:q-gl-kummer-filtration`; the categorical statement (level-n
-    sublocus + restriction of `𝕃_q`) is not encoded anywhere.
+    `prop:q-gl-kummer-filtration`; the levels of systems of rank one are computed in
+    `QOU.QGeometricLanglands.RankOne.level_iff_dvd`.
 
-    LaTeX: `\label{conj:q-gl-kummer-filtration}`
+    LaTeX: `\label{prop:q-gl-kummer-filtration}`
     uses: `prop:q-gl-obstruction-calc`, `conj:q-geometric-langlands` -/
 -- Ref: [yekutieli2010] Yekutieli, "Central Extensions of Gerbes," Adv. Math. 225 (2010), arXiv:0801.0083
 -- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
 -- Renamed 2026-08-09 (`q_gl_kummer_filtration` → `…_arithmetic`): same
--- duplicate fully-qualified-name clash, here with the §3b carrier
--- `QOU/QGeometricLanglands/q_gl_kummer_filtration.lean`.  The suffix states
--- what this declaration actually is — the ℤ-arithmetic core (divisibility +
--- cofinite persistence), not the categorical filtration claim, which is the
--- carrier's job.  Statement unchanged.
+-- duplicate fully-qualified-name clash, The suffix states
+-- what this declaration is: the arithmetic of the divisibility.
 theorem q_gl_kummer_filtration_arithmetic (χ : ℤ) (hχ : χ ≠ 0) :
     -- (1) Divisibility criterion at every level
     (∀ (n : ℕ), n ≥ 1 → ((↑n : ℤ) ∣ χ ↔ χ % ↑n = 0))

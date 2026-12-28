@@ -125,4 +125,31 @@ theorem fibreFunctors_gerbe_iff {C : Type u₁} [Category.{v₁} C] [MonoidalCat
     (gerbeFunctor τ).IsEquivalence ↔ ∀ τ' : P.FullSubcategory, Nonempty (τ ≅ τ') :=
   ⟨fun _ => nonempty_iso_of_isEquivalence τ, gerbeFunctor_isEquivalence τ⟩
 
+/-- **Transitions of fibre functors and the gerbe they form**, every item of `prop:fibre-functor-gerbe`. Let `P` single out
+the fibre functors among the monoidal functors `C ⥤ D`, with monoidal natural transformations as maps, and `τ` one of them.
+(1) A monoidal isomorphism `η : τ ≅ τ'` gives `Aut τ ≃* Aut τ'` by conjugation, and another `η'` changes it by an inner
+automorphism. (2) The cocycle condition for the transitions is the compatibility of the changes of chart; if it holds the
+cocycle is a coboundary; and it fails for some changes of chart when `Aut τ` is not trivial. (3) The inclusion of the
+one-object groupoid of `Aut τ` is an equivalence exactly when every fibre functor is isomorphic to `τ`. -/
+theorem fibre_functor_gerbe {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+    {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
+    (P : ObjectProperty (LaxMonoidalFunctor C D)) (τ : P.FullSubcategory) :
+    (∀ (τ' : P.FullSubcategory) (η : τ ≅ τ'), ∃ φ : Aut τ ≃* Aut τ', (∀ g : Aut τ, φ g = η.symm ≪≫ g ≪≫ η) ∧
+      ∀ η' : τ ≅ τ', ∃ h : Aut τ, ∀ g : Aut τ, η'.symm ≪≫ g ≪≫ η' = φ (h * g * h⁻¹)) ∧
+    (∀ (I : Type u) (x : I → P.FullSubcategory) (θ : ∀ i, τ ≅ x i) (α : ∀ i j, x i ≅ x j),
+      (∀ i j k, transition θ α i k = transition θ α j k * transition θ α i j ↔ α i j ≪≫ α j k = α i k) ∧
+      ((∀ i j k, transition θ α i k = transition θ α j k * transition θ α i j) →
+        ∀ o i j, transition θ α i j = transition θ α o j * (transition θ α o i)⁻¹)) ∧
+    (∀ (I : Type u), Nonempty I → Nontrivial (Aut τ) →
+      ∃ (x : I → P.FullSubcategory) (θ : ∀ i, τ ≅ x i) (α : ∀ i j, x i ≅ x j) (i j k : I),
+        transition θ α i k ≠ transition θ α j k * transition θ α i j) ∧
+    ((gerbeFunctor τ).IsEquivalence ↔ ∀ τ' : P.FullSubcategory, Nonempty (τ ≅ τ')) := by
+  refine ⟨fun τ' η => ⟨η.conjAut, fun g => ?_, fun η' => ?_⟩, fun I x θ α => ⟨transition_cocycle_iff θ α,
+    fun h o i j => cocycle_eq_coboundary _ h o i j⟩, fun I ⟨i⟩ _ => ?_, fibreFunctors_gerbe_iff P τ⟩
+  · ext; simp [Iso.conjAut_apply]
+  · obtain ⟨h, hh⟩ := exists_conjAut_eq η η'
+    exact ⟨h, fun g => by rw [← hh g]; ext; simp [Iso.conjAut_apply]⟩
+  · obtain ⟨α, hα⟩ := exists_transition_not_cocycle (t := τ) i
+    exact ⟨fun _ => τ, fun _ => Iso.refl τ, α, i, i, i, hα⟩
+
 end MathlibExt.ConnectedGroupoidGerbe

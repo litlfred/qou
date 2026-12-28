@@ -1,26 +1,6 @@
-**Axiomatic Markov-closure map**, reducing the open content to two atomic axioms.
+The value $-2$ attached to the two-crossing braid $\sigma_1^2 \in B_2$ rests on two facts:
 
-As set out in [the exact-arithmetic lemma for the leading $\varepsilon^6$ coefficient of $F_3$](#rem:F3-eps6-leading-eq-neg-2b-cubed), the substantive open content of $c_3 = J_{\text{Hopf}}(q=1) = -2$ lives in the 3-fold Markov closure $\to$ Hopf-link substructure identification.
+1. the closure of $\sigma_1^2$ is the Hopf link;
+2. the Jones polynomial of the Hopf link, with the unknot normalised to $1$, takes the value $-2$ at $q = 1$ \cite{jones1985}.
 
-That content factorises into two atomic axioms:
-
-**The two atomic axioms**
-
-1. **Markov-closure of a 2-strand 2-crossing braid is the Hopf link**:
-   $$\widehat{\sigma_1^2 \in B_2} \;=\; \text{Hopf link}$$
-   This is the Alexander-Markov closure theorem applied to a specific case.
-
-2. **Classical Jones value of the Hopf link**:
-   $$J_{\text{Hopf}}(q{=}1) \;=\; -2$$
-   Already proved, by direct evaluation.
-
-**Result**
-
-The three-fold Markov Hopf extraction was previously a single broad hypothesis. Now, that content is split into two atomic axioms, each representing a recorded knot-theoretic result:
-
-| atomic axiom | known result | status |
-|---|---|---|
-| $\widehat{\sigma_1^2} =$ Hopf link | Alexander-Markov | assumed |
-| $J_{\text{Hopf}}(q{=}1) = -2$ | Jones 1985 | proved |
-
-A full proof therefore targets only the first atom; the second is already closed.
+The second is a direct evaluation: at $q = 1$ the Jones polynomial of a link with $n$ components is $(-2)^{n-1}$, and the Hopf link has two components.

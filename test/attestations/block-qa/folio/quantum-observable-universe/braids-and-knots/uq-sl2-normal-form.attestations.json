@@ -22,6 +22,22 @@
         "reviewed_at": "2026-12-26T08:15:25.847618Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "QOU/LiftingDescent/UqSl2Center.lean:297 normalForm_unique: every u in Uq q c is, for exactly one f : Z ->0 Cartan R, the sum of cartan(f j) * word E F j (word j = E^j for j>=0, F^{-j} for j<0), with Cartan R = R[T;T^-1][X] (:85) and cartan the algebra map K^{+-1} -> K^{+-1}, X -> FE (:173). That is item 2. Item 1 (cartan is an injective algebra map) is cartan_injective (:290); it follows from item 2 in one line (apply uniqueness to single 0 x), and cartan's type is an AlgHom, so the referenced theorem carries the whole statement. Relations of Uq (UqSl2Bialgebra.lean: K Kinv = Kinv K = 1, KE = q^2 EK, KF = q^-2 FK, EF - FE = c(K - Kinv)) match the md; no hypothesis on R, q (unit), c, as the md says. Proof explains the generalized Weyl algebra structure, spanning by left-ideal stability, and independence via the module Z ->0 A. Compiled with lean -DautoImplicit=false (GeneralizedWeylAlgebra olean built in a private overlay), exit 0; #print axioms: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "39e6d6cf7078",
+          "ts": "0ceb298dec2f",
+          "lean": "c58a2d30e024",
+          "lean_statement": "ecbae52627c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e6c16fcac3e67bfe2cae5d1552fb368ba139651",
+        "evidence": "lean.ref now names one theorem that states every item of the page; compared item by item; compiled with lean-direct, standard axioms only"
       }
     ]
   }

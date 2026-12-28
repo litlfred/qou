@@ -1,6 +1,6 @@
 **Archimedean specialisation.** ## What "separated by birthday trajectory" can and cannot mean
 
-The appendix carries a conjecture that algebraic and transcendental numbers are separated by *birthday trajectory*, motivated by Liouville and Roth. Taken literally as a statement about the birthday of the number, it is not open — it is **impossible**.
+Liouville and Roth separate many transcendental numbers from the algebraic ones by how well rationals approximate them. Can the surreal birthday do the same? As a statement about the birthday of the number itself, this is **impossible**.
 
 The axiom $\mathrm{birthday}(\iota r) \le \omega$ places every real, algebraic and transcendental alike, inside $[0,\omega]$. In Conway's surreals the collapse is total: the dyadic rationals are born strictly before day $\omega$ and **every other real is born exactly on day $\omega$**, so
 
@@ -10,7 +10,19 @@ $$
 
 Two numbers with equal birthday are indistinguishable to every predicate of the birthday, so no criterion phrased in $\mathrm{birthday} \circ \iota$ can separate them, however cleverly chosen.
 
-The conjecture's own wording already said where to look. The word *trajectory* matters: Liouville and Roth are about how fast rationals approximate $\alpha$, which in surreal terms is the shape of the **sign expansion** — the path — not the ordinal at which it terminates.
+**The birthdays of the approximants do not separate either**
+
+The next candidate is the growth of the birthdays of the dyadic rationals nearest to $\alpha$. A dyadic rational $a/2^k$ with $a$ odd, $k \ge 1$ and $j < a/2^k < j+1$, where $j \ge 0$ is an integer, is born exactly on day $j + k + 1$: the integer part costs $j+1$ days, and each binary digit one more. By symmetry the same holds for $-a/2^k$. If $|\alpha| \le j$ and $a/2^k$ is a dyadic of level $k$ nearest to $\alpha$, then
+
+$$
+  \mathrm{birthday}\!\left(\frac{a}{2^k}\right) \;\le\; j + k .
+$$
+
+So among denominators up to $n$ the birthday is at most $j + \log_2 n$, for every real $\alpha$. The bound depends on the size of $\alpha$ and on nothing else: a Liouville number obeys the same bound as $\sqrt{2}$.
+
+**Where the information is**
+
+Liouville and Roth are about how fast rationals approximate $\alpha$, which in surreal terms is the shape of the **sign expansion** — the path — not the ordinal at which it terminates.
 
 **The obstruction does not transfer**
 
@@ -25,11 +37,11 @@ It survives, and for a reason that is a theorem:
 
 Approximability to order $p$ is invariant under a rational shift *and* takes both truth values. So the redirection moves to a criterion that survives the invariance its own encoding forces.
 
-**⚠ Two things the conjecture's framing gets wrong**
+**What Liouville and Roth give**
 
-**One direction is already a theorem.** Liouville's theorem — a real approximable to every order is transcendental — is a classical theorem, with $\sum 2^{-n!}$ as a concrete example. Presenting the separation as wholly open overstates what is open.
+**One direction is Liouville's theorem.** Liouville's theorem — a real approximable to every order is transcendental — is a classical theorem, with $\sum 2^{-n!}$ as a concrete example.
 
-**Roth does not help, though the motivation cites it.** Roth sharpens the direction that is *already closed*: an algebraic irrational has approximation exponent exactly $2$, so approximability to any order $p>2$ already forces transcendence, improving Liouville's degree-dependent bound. It says nothing about reals that approximate *slowly*. The naive converse — that slow approximation implies algebraicity — is **false at every $p$**, since almost every real is transcendental with exponent exactly $2$.
+**Roth sharpens the same direction, not the converse.** An algebraic irrational has approximation exponent exactly $2$, so approximability to any order $p>2$ already forces transcendence, improving Liouville's degree-dependent bound. It says nothing about reals that approximate *slowly*. The naive converse — that slow approximation implies algebraicity — is **false at every $p$**, since almost every real is transcendental with exponent exactly $2$.
 
 **The bridge, and where the exponent actually lives**
 
@@ -61,7 +73,7 @@ $$
 
 So the trajectory picture's central assertion — that run structure in the sign expansion controls the Diophantine exponent — is a proved implication. Irrationality is not a technicality here: a rational $\alpha$ eventually *is* one of its own dyadic approximants, and the standard predicate excludes that case by definition.
 
-**⚠ The remaining input is a theorem, not a conjecture**
+**The remaining input is Roth's theorem**
 
 What makes the criterion separate is **Thue–Siegel–Roth**: an algebraic irrational has approximation exponent exactly $2$, hence is not approximable to any order $p > 2$. Granting that, "approximable to order $3$" does what a separation must — it fails on *every* algebraic irrational and holds on an exhibited transcendental:
 
@@ -75,8 +87,8 @@ $$
 
 The second conjunct is unconditional; the first is exactly Roth.
 
-**So this should not be recorded as an open conjecture.** Roth proved it in 1955; it is a theorem, not an open problem — and the distinction matters here, because this conjecture has already carried three separate epistemic mislabelings: an "honest open state" that encoded nothing, a separation impossible as stated, and a direction already proved elsewhere.
+Roth proved it in 1955.
 
-⚠ A name collision makes the opposite error easy too. Searching a formal library for "Roth's theorem" *succeeds* — and returns the **additive-combinatorics** result on three-term arithmetic progressions, an unrelated theorem sharing the name. Thue–Siegel–Roth is absent, and a search by name says otherwise.
+A name collision needs care. Searching a formal library for "Roth's theorem" *succeeds* — and returns the **additive-combinatorics** result on three-term arithmetic progressions, an unrelated theorem sharing the name. Thue–Siegel–Roth is absent, and a search by name says otherwise.
 
-So the surreal side is not the obstacle, which is the opposite of what this conjecture's placement suggests. One genuine gap does remain on that side and should not be confused with the above: lifting any of this to *birthday* needs a per-step bound on $\mathrm{birthday}(x/2)$, which the axioms neither supply nor imply.
+So the surreal side is not the obstacle. The birthday bound above is proved in Conway's surreals. It does not follow from the birthday axioms alone: it needs a per-step bound on $\mathrm{birthday}(x/2)$, which the axioms neither supply nor imply.

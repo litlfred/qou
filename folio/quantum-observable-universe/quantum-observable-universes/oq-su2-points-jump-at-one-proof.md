@@ -1,4 +1,4 @@
-*For $q \neq \pm 1$.* In a field, $q^2 - 1 = (q - 1)(q + 1)$ is a product of two non-zero elements, hence a unit, and so is $q - 1$. Let $\chi$ be a character and write $a, b, c, d$ for its values on $\alpha, \beta, \gamma, \delta$. Since $K$ is commutative, the relations of $\mathcal{O}_q(\mathrm{SU}(2))$ become scalar equations.
+*For $q^2 - 1$ a unit.* Since $q^2 - 1 = (q - 1)(q + 1)$, also $q - 1$ is a unit. Let $\chi$ be a character and write $a, b, c, d$ for its values on $\alpha, \beta, \gamma, \delta$. Since $K$ is commutative, the relations of $\mathcal{O}_q(\mathrm{SU}(2))$ become scalar equations.
 
 - The two determinant relations give $ad - qbc = 1 = ad - q^{-1}bc$. Subtracting, $(q - q^{-1})bc = 0$. Multiplying by $q$ gives $(q^2 - 1)bc = 0$, so $bc = 0$, and then $ad = 1$.
 - The relation $\alpha\beta = q\beta\alpha$ gives $ab = qab$, that is $(q - 1)ab = 0$, so $ab = 0$.

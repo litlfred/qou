@@ -17,6 +17,7 @@ import sys
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 from mpmath import mp, mpf, zeta
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 mp.dps = 40
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -107,7 +108,7 @@ def main():
                          "Z2_times_residual": mp.nstr(Z * Z * (obs - ip3), 5)})
     out["comparison"] = rows
     json.dump(q0_stamped(out, "independent",
-        reason="reads no value of q0: third-order 1/Z lithium-like Coulomb perturbation coefficients scored against NIST ASD"), sys.stdout, indent=1, sort_keys=True)
+        reason="reads no value of q0: third-order 1/Z lithium-like Coulomb perturbation coefficients scored against NIST ASD"), sys.stdout, indent=1, sort_keys=True, default=_mpf_strict_json_default)
     print()
 
 

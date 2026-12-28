@@ -25,7 +25,7 @@
     "hecke-algebra",
     "lattice-gas"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.LatticeBondNoGo.bound_weight_negative",
+  "leanRef": "qou:QOU.FluidDynamics.BoundKnotWeightLinear.bound_state_needs_negative_weight",
   "text": "bound-state-needs-negative-weight.md",
   "provenance": "authored"
 }

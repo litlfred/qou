@@ -1,5 +1,5 @@
 **Spectral form (canonical).**
-In the spectral coordinates — the Lagrange resolvents $w_k$, $k \in \{0,\dots,4\}$, of [color tube coordinates](#def:color-tube-coordinates) — the :refterm[Bring's surface]{#brings-surface} constraints are simply the vanishing of the first three power sums,
+In the spectral coordinates (the Lagrange resolvents $w_k$, $k \in \{0,\dots,4\}$, of [color tube coordinates](#def:color-tube-coordinates)), the :refterm[Bring's surface]{#brings-surface} constraints are the vanishing of the first three power sums,
 
 ```tex
 \begin{equation}\label{eq:spectral-power-sums}
@@ -60,7 +60,7 @@ Eliminating $h_2(c)$ via the shifted quadric yields the *reduced cubic*:
 All three equations are polynomials over $\mathbb{Z}$ in $z, r, g, b, \sigma$. They define affine varieties over $\mathbb{Z}$ and descend to $\mathbb{F}_\mathfrak{p}$ for every prime $\mathfrak{p} \ne 5$.
 
 **The same three equations in spectral coordinates.**
-Transported to the resolvents $w_k$ via $c_k = w_k - z$ (with $(\sigma, c_r, c_g, c_b) = (w_1 - z, w_2 - z, w_3 - z, w_4 - z)$), each equation becomes **$z$-free** — every $z$ above cancels identically:
+Transported to the resolvents $w_k$ via $c_k = w_k - z$ (with $(\sigma, c_r, c_g, c_b) = (w_1 - z, w_2 - z, w_3 - z, w_4 - z)$), each equation becomes **$z$-free**, since every $z$ above cancels identically:
 
 | tube-chart equation | spectral form |
 |---|---|
@@ -68,7 +68,7 @@ Transported to the resolvents $w_k$ via $c_k = w_k - z$ (with $(\sigma, c_r, c_g
 | [shifted quadric](#eq:shifted-quadric) | $H_2(w) = w_1w_4 + w_2w_3 = 0$ |
 | [shifted cubic](#eq:shifted-cubic) | $H_3(w) = w_1^2w_3 + w_2^2w_1 + w_4^2w_2 + w_3^2w_4 = 0$ |
 
-Here $H_2$ and $H_3$ are the spectral Hermitian quadric and cubic — the unshifted counterparts of $h_2$ and $h_3$ of [aggregate color quantities](#rem:aggregate-color-quantities), with $H_2$ pairing conjugate resolvents $w_k \leftrightarrow w_{5-k}$ exactly as $h_2$ does. The weak-ratio recovery row reproduces [$z = S/D$](#eq:z-from-SD) identically, so that equation carries no content beyond the definition of $z$.
+Here $H_2$ and $H_3$ are the spectral Hermitian quadric and cubic, the unshifted counterparts of $h_2$ and $h_3$ of [aggregate color quantities](#rem:aggregate-color-quantities), with $H_2$ pairing conjugate resolvents $w_k \leftrightarrow w_{5-k}$ exactly as $h_2$ does. The weak-ratio recovery row reproduces [$z = S/D$](#eq:z-from-SD) identically, so that equation carries no content beyond the definition of $z$.
 
 Each identity is proved. The $z$-dependence visible in the tube chart is therefore a shift artifact throughout, not structure of the constraints.
 

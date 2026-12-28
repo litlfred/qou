@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "waterhouse1979",
+  "type": "book",
+  "title": "Introduction to Affine Group Schemes",
+  "author": [
+    {
+      "family": "Waterhouse",
+      "given": "William C."
+    }
+  ],
+  "publisher": "Springer",
+  "publisher-place": "New York",
+  "collection-title": "Graduate Texts in Mathematics",
+  "collection-number": "66",
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "ISBN": "978-0-387-90421-4",
+  "DOI": "10.1007/978-1-4612-6217-6",
+  "URL": "https://doi.org/10.1007/978-1-4612-6217-6",
+  "note": "verified 2026-12-27 on the Springer book page (title, author, series, publisher, 1979, ISBNs, DOI). The series number 66 is the widely used GTM number and was not shown on that page."
+}

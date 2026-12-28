@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free, over any CommRing: `AetherTLCellStates` (`act_isLS`), `AetherTLCellModule` (`rep`, `cellRep`, `cellChar`), `AetherTLCellBranching` (`res_act`, `extD_isLS`, `extP_isLS`), `AetherTLCellTower` (`cellChar_incl`, `tl_trace_incl`, `tlTower_chi_one`), `AetherTLCellMarkov` (`markovTr_comm`, `markovTr_incl`, `tl_markov`), `AetherTLCellMarkovJW` (`jw_cellChar`, `tl_weights_unique'`), `AetherJonesTrace` (`markov_weights_unique`, the abstract branching tower). Lean indexes TLFin by the number n of generators, so M = n + 1."
+      },
+      {
+        "field_hash": {
+          "md": "64c42558481e",
+          "ts": "9d1fd810447f",
+          "lean": "c75ac336072e",
+          "lean_statement": "df03ad69a210"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ebdfd3bceb0debcd0acbca149413e1779e8a720",
+        "evidence": "Read the statement and proof against the Lean theorem named in lean.ref: every item of the page is a conjunct of that theorem, compiled with no sorry and standard axioms only (2026-12-27, bean qou-evtw)."
       }
     ]
   }

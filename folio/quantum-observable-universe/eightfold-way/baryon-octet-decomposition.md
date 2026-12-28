@@ -53,20 +53,16 @@ and two stacked at the centre.
 
 **The degeneracy is a constraint**
 
-Every other eightfold relation this chapter examines --- [Gell-Mann--Okubo](#rem:meson-mass-splitting),
+Every other eightfold relation this chapter examines, namely [Gell-Mann--Okubo](#rem:meson-mass-splitting),
 [the decuplet equal-spacing rule](#rem:decuplet-equal-spacing) and
-[Coleman--Glashow](#rem:u-spin-coleman-glashow) --- turns out to be an identity
+[Coleman--Glashow](#rem:u-spin-coleman-glashow), is an identity
 of its first-order ansatz, true for all parameter values and therefore evidence
 for no mechanism.  This one is different, and the difference is proved:
 
-- The decuplet's ten weights are pairwise distinct
-; the octet's eight are not
-, with exactly one collision, at the origin
-.
+- The decuplet's ten weights are pairwise distinct; the octet's eight are not, with exactly one collision, at the origin.
 - Hence **no** function of the weight alone can separate $\Lambda$ from
   $\Sigma^0$.  The statement holds for an arbitrary target, not for
-  real-valued masses alone
-.  Any mass formula built
+  real-valued masses alone.  Any mass formula built
   from $(2I_3, Y_s)$ predicts $\mathfrak{m}_\Lambda = \mathfrak{m}_{\Sigma^0}$.
 
 Experiment gives $\mathfrak{m}_\Lambda \approx 1115.7$ MeV against
@@ -76,11 +72,9 @@ The class is excluded outright.
 
 This is a structural exclusion, and the invariant justifying it is
 proved rather than asserted: non-injectivity of the weight map on the octet.
-The obligation it creates falls on every framework, this one included --- a
+The obligation it creates falls on every framework, this one included: a
 label beyond $(2I_3, Y_s)$ must be supplied.  Physically that label is isospin,
-which is demonstrably not a function of the weight
-.  The decuplet incurs no such obligation
-, which is precisely why its
+which is not a function of the weight.  The decuplet incurs no such obligation, which is why its
 equal-spacing rule runs on $Y_s$ alone while Gell-Mann--Okubo needs the isospin
 Casimir as well.
 

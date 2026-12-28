@@ -20,5 +20,10 @@
     ]
   },
   "DOI": "10.1515/9783110883275",
-  "URL": "https://doi.org/10.1515/9783110883275"
+  "URL": "https://doi.org/10.1515/9783110883275",
+  "library": {
+    "docId": "turaev2010",
+    "dir": "library/turaev2010",
+    "stage": "candidates"
+  }
 }

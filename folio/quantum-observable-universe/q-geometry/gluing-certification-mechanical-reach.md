@@ -1,4 +1,4 @@
-**How far the exact gluing verification actually reaches**
+**How far the exact gluing verification reaches**
 
 Shape fields identified from a triangulation give the edge and cusp equations a purely algebraic form: with $P$ the minimal polynomial and each shape $z_j = Q_j(\theta)$ an explicit element of $\mathbb{Q}(\theta)$, the verification lives in $\mathbb{Q}[x]/(P)$ and no numerics enter at any step.
 
@@ -8,7 +8,7 @@ The shape-field degrees in the list run from $2$ to $14$ and the tetrahedron cou
 
 Two consequences make the whole thing mechanical.
 
-**Every identity holds at an arbitrary root.** Because the computation is in the quotient ring, each equation holds at *every* root of $P$, not merely the geometric one. This removes the root-selection problem entirely — otherwise one would have to prove that a quartic or a degree-14 polynomial has a root in the upper half plane before saying anything at all. Which root is geometric is a separate, numerical question.
+**Every identity holds at an arbitrary root.** Because the computation is in the quotient ring, each equation holds at *every* root of $P$, not merely the geometric one. This removes the root-selection problem; otherwise one would have to prove that a quartic or a degree-14 polynomial has a root in the upper half plane before saying anything at all. Which root is geometric is a separate, numerical question.
 
 **Every proof is a single deterministic step.** Clearing denominators turns $\prod z^{a} (z')^{b} (z'')^{c} = 1$ into the polynomial identity
 
@@ -20,9 +20,9 @@ $$
 
 whose difference is divisible by $P$ *exactly*. The cofactor comes from exact polynomial division and the proof is one linear-combination step; non-vanishing of each $z_j$ and $1-z_j$ comes from a Bézout certificate. Nothing is guessed, and a wrong candidate fails at generation rather than producing an unprovable claim.
 
-**Cusp equations were expected to be harder and are not**
+**Cusp equations reduce to the edge case**
 
-Cusp equations carry **negative** exponents, which suggests they need each parameter's inverse as an explicit polynomial plus integer-power bookkeeping threaded through every statement. They do not. Every edge parameter is a unit, so
+Cusp equations carry **negative** exponents. Every edge parameter is a unit, so
 
 $$
   \prod \mathrm{param}^{e} = 1
@@ -46,8 +46,8 @@ Net reach: shape-field degrees $2$ through $14$, triangulations of $2$ through $
 
 **What this does not establish**
 
-The identities hold at an **arbitrary root**, so flat shapes are permitted throughout and **hyperbolicity is not established anywhere** — that needs $\mathrm{Im} z > 0$, which is a genuinely separate condition and is exactly the gap the trefoil exhibits: its flat shapes satisfy the edge equations exactly.
+The identities hold at an **arbitrary root**, so flat shapes are permitted throughout and **hyperbolicity is not established anywhere**. That needs $\mathrm{Im} z > 0$, which is a separate condition and is exactly the gap the trefoil exhibits: its flat shapes satisfy the edge equations exactly.
 
 Nothing here says any of these triangulations is a triangulation *of* a knot complement. That is Thurston hyperbolisation together with Mostow rigidity, and it needs a theory of hyperbolic 3-manifolds that this development does not have.
 
-**None of the underlying mathematics is new.** What is contributed is the exact, mechanically checked form, and the measurement of how far it reaches before anything breaks.
+The underlying mathematics is classical. What is contributed is the exact, mechanically checked form, and the measurement of how far it reaches before anything breaks.

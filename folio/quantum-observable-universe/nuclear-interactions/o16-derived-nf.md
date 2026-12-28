@@ -2,7 +2,7 @@ Oxygen-16 ($Z = 8$, $N = 8$, $A = 16$) is the first doubly-magic :refterm[nucleu
 
 **Construction**
 
-Build the derived atom $\mathcal{A}(8, 8)$ via the following four steps:
+Build the derived atom $\mathcal{A}^{\mathrm{der}}(8, 8)$ via the following four steps:
 
 1. **48 pair productions** yield 16 quark triples.
 2. **16 Borromean confinements** yield 8 proton normal forms and 8 neutron normal forms.
@@ -19,4 +19,4 @@ The inductive reduction for $A = 16$ requires at most 15 Hecke multiplications. 
 
 **Doubly magic prediction**
 
-The periodic table deficit conjecture predicts that $\mathcal{A}(8, 8)$ minimizes $|\mathrm{dem}|$ among all $A = 16$ isotopes. Testing this requires computing $\mathcal{A}(Z, 16 - Z)$ for all $0 \leq Z \leq 16$ and comparing deficit magnitudes. If both the proton and neutron shells independently achieve deficit closure, the doubly-magic nucleus attains $|\mathrm{dem}| = 0$, indicating complete stability.
+The periodic table deficit conjecture predicts that $\mathcal{A}^{\mathrm{der}}(8, 8)$ minimizes $|\mathrm{dem}|$ among all $A = 16$ isotopes. Testing this requires computing $\mathcal{A}^{\mathrm{der}}(Z, 16 - Z)$ for all $0 \leq Z \leq 16$ and comparing deficit magnitudes. If both the proton and neutron shells independently achieve deficit closure, the doubly-magic nucleus attains $|\mathrm{dem}| = 0$, indicating complete stability.

@@ -46,16 +46,12 @@ usable form" — which this header carried until 2026-08-09 — is out of date:
     `MathlibExt.hasSum_gaussian_theta` and `…_tilt` — an EXACT Jacobi-theta
     identity for the Gaussian sum, so sum/integral `= 1 + O(e^{−π²/a})`.
 
-WHAT IS STILL ASSUMED, as of 2026-08-09, is `hτ` ONLY.  `hc` is now DERIVED,
-in `QOU.Knot.FigureEightVolume.cSigma_sq_mul_abs_cot`: the asymptotics produce
-the constant in the shape `c_σ(θ) = (2 sin θ)·|cot θ|^{−1/2}` — Stirling factor
-over square-rooted Hessian — and squaring that and multiplying by `|cot θ|` is
-`hc`.  `cSigma_saddle_pow_four` and `k_sq_eq_half` below are re-proved there
-with `hc` supplied rather than assumed, so the chain from the Kashaev sum to
-`c_σ = 3^{−1/4}` no longer passes through an assumption.
-
-The text here read "nobody has yet derived `hc` and `hτ`" until that date; that
-was true when written and is now half out of date.  `hτ` remains open.
+Both hypotheses are PROVED for the figure-eight knot, in later files.  `hc` is
+`QOU.Knot.FigureEightVolume.cSigma_sq_mul_abs_cot`: the asymptotics produce the
+constant in the shape `c_σ(θ) = (2 sin θ)·|cot θ|^{−1/2}`, Stirling factor over
+square-rooted Hessian, and squaring that and multiplying by `|cot θ|` is `hc`.
+`hτ` is `QOU.Knot.FigureEightVolume.norm_oneLoop_figureEight`, for the 1-loop
+invariant of an ideal triangulation.  For other manifolds they are hypotheses.
 
 What is proved here is the algebra, which is where the whole surprise lives:
 

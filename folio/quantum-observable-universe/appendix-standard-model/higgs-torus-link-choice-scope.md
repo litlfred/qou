@@ -4,4 +4,4 @@
 
 *A trace inequality is not a value.* With $h = q - q^{-1}$ and $q > 1$, the trace polynomials $2P_2 = 1 + 3h^2 + h^4$ and $2P_4 = 1 + 10h^2 + 15h^4 + 7h^6 + h^8$ of $T(2, 4)$ and $T(2, 8)$ satisfy $2P_4 - 2P_2 = h^2(7 + 14h^2 + 7h^4 + h^6) > 0$ (`plancherelTwoP_steps_and_strict_monotonicity_2_4_6_8`). This orders the two carriers and fixes no coupling.
 
-> **Scope.** The tree-level relations are assumed. The map from a carrier to a value of $\lambda$ is recorded in the Lean development as a premise class holding an unspecified level of at least $2$ and an unspecified coupling, with no instance.
+> **Scope.** The tree-level relations are assumed. The map from a carrier to a value of $\lambda$ is a named premise holding an unspecified level of at least $2$ and an unspecified coupling, and no instance of it is given.

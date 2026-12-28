@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ihara-bass-formula",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ihara-bass-formula",
+  "kind": "proof",
+  "title": "Proof of the Ihara–Bass determinant formula",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ihara-bass-formula"
+  ],
+  "text": "ihara-bass-formula-proof.md",
+  "provenance": "authored"
+}

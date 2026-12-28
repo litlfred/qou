@@ -14,7 +14,8 @@
   "kind": "prose",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter"
   ],
   "text": "qou-existence-intro.md",
   "provenance": "authored"

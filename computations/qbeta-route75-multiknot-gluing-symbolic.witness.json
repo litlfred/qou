@@ -903,5 +903,14 @@
     "negative_control": "3_1 (torus knot) admits no positively-oriented solution",
     "method": "shape field identified by precision-stable, height-gated LLL; gluing equations then verified EXACTLY over Q[x]/(P) with integer exponents",
     "not_established": "that any of these is a triangulation of the knot complement"
-  }
+  },
+  "scriptFile": "qbeta_route75_multiknot_gluing_symbolic_probe.py",
+  "scriptHash": "f643ef038639",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "commitSha": "cf417d5c26b6fde480815e20b1d459727b1481b5",
+  "engine": "python",
+  "computedAt": "2026-12-27T17:28:45.239144+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -22,9 +22,9 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity` | beck-robins2015#theorem:4.1 | open | 0 | none |
 | `MathlibExt.CitedLattice.EhrhartTheorem` | beck-robins2015#theorem:3.8 | open | 0 | none |
 | `MathlibExt.CitedLattice.WatsonFCC` | arxiv-1004.1435v1#display:p4-watson | open | 0 | none |
-| `MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25` | helicity03mmj#theorem:2.5 | open for a general 3-manifold; proved on ℝ³ (`MathlibExt.AsymptoticLinking.asymptotic_linking`) and on S³ with any volume form (`MathlibExt.ArnoldSphere.arnold_sphere_paths`), 2026-12-23; on a closed 3-manifold with a given map to S³ (`MathlibExt.ArnoldSphere.arnold_closed_manifold`). As stated it leaves the linking number free and fails for some choice (`MathlibExt.KhesinAsymptoticLinking.not_forall_setup`), 2026-12-23. Corrected statement, not proved: `MathlibExt.KhesinCorrected.KhesinTheorem25Closed` | 0 | none |
+| `MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25` | helicity03mmj#theorem:2.5 | proved in corrected form on every closed simply connected 3-manifold (see below), on ℝ³ (`MathlibExt.AsymptoticLinking.asymptotic_linking`) and on S³ with any volume form (`MathlibExt.ArnoldSphere.arnold_sphere_paths`), 2026-12-23; on a closed 3-manifold with a given map to S³ (`MathlibExt.ArnoldSphere.arnold_closed_manifold`). As stated it leaves the linking number free and fails for some choice (`MathlibExt.KhesinAsymptoticLinking.not_forall_setup`), 2026-12-23. Corrected statement: `MathlibExt.KhesinCorrected.KhesinTheorem25Closed`, proved 2026-12-27 on every closed simply connected 3-manifold (`MathlibExt.KhesinClosed.khesin_theorem_2_5`). 2026-12-26: the version of it that asked for linking numbers of almost all pairs of orbits closed by shortest geodesics is false (counterexample on S³ in the module docstring), and was replaced by one with a suitable system of paths | 0 | none |
 | `MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22` | helicity03mmj#theorem:2.2 | concluded | 0 | none |
-| `QOU.HyperbolicVolume.Neumann.NeumannTheorem1` (was `MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1`) | cspaper#theorem:1 | open; the volume half is proved (`Surgery.volume`), the Chern–Simons half is not | 0 | none |
+| `QOU.HyperbolicVolume.Neumann.NeumannTheorem1` (was `MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1`) | cspaper#theorem:1 | concluded: proved, `QOU.HyperbolicVolume.Neumann.neumannTheorem1`, 2026-12-27 | 0 | none |
 | `MathlibExt.Tetrahedron.KunibaOkado.KOQuantumTetrahedron` | arxiv-1208.1586v4#equation:2.40 | concluded | 0 | none |
 | `MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi` | arxiv-1302.6298v3#theorem:5 | open | 0 | none |
 | `QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36` | arxiv-hep-th-9310164v2#proposition:3.6 | concluded | 0 | none |
@@ -64,7 +64,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 |---|---|---|---|---|
 | `MonoidalCalcVar.HasMonoidalEOM` | kobayashi1963, wald1984 | open | 2 | none |
 | `PNeqNpEquivalence.WenzlCriterion` | wenzl1988 | open | 2 | none |
-| `QOU.AlgebraicSubstrate.BlowupYekutieli` | yekutieli2010 | open | 4 | none |
+| `QOU.AlgebraicSubstrate.BlowupYekutieli` | yekutieli2010 | derived if the obstructions do not depend on the lifts (`blowupYekutieli_of_independent`) | 4 | `prop:tower-lifting-obstruction` |
 | `QOU.AlgebraicSubstrate.IsTannakaKreinDual` | deligne1990, tannaka1939 | concluded | 1 | none |
 | `QOU.AlgebraicSubstrate.IsWeilZeta` | milne2013, rosen2002, weil1948 | concluded | 30 | `thm:hasse-weil-bound` |
 | `QOU.AlgebraicSubstrate.WignerAxiom` | wigner1960 | open | 3 | none |
@@ -76,7 +76,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.Archimedean.BlochSuslinUniqueness` | bloch2000, suslin1991 | concluded | 1 | `conj:archimedean-functor-uniqueness` |
 | `QOU.Archimedean.BringZeroModeBlochClass` | suslin1991 | concluded | 1 | `conj:em-coupling-bring-zero-mode`, `prf:em-coupling-bring-zero-mode-sketch` |
 | `QOU.Archimedean.CrystalBasisCorrespondence` | brundankleshchev2009, lecouvey2007 | open | 1 | `conj:crystal-basis-resolves-mass-tower-open-problems` |
-| `QOU.Archimedean.DeeperFillers.Cl_2_PentagonIdentity` | zagier1986 | open | 2 | none |
+| `QOU.Archimedean.DeeperFillers.Cl_2_PentagonIdentity` | zagier1986 | concluded in corrected form (`instCl_2_PentagonIdentity`) | 2 | `prop:cl2-pentagon-unit-circle` |
 | `QOU.Archimedean.SubstantiveFillers.Cl_2_PentagonHolds` | zagier1986 | concluded | 4 | none |
 | `QOU.Archimedean.SymCharacterEqual` | murphy1992 | concluded | 1 | none |
 | `QOU.Archimedean.UpstreamAdditions.Cl_2_DoubleAngle` | zagier1986 | concluded | 1 | none |
@@ -98,13 +98,13 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence` | ivanov-olshanski2003, johansson2001 | open | 2 | none |
 | `QOU.BraidsAndKnots.MarkovTraceCyclic` | jones1987 | open | 3 | none |
 | `QOU.BraidsAndKnots.PoincareLefschetzBorromean` | lefschetz1926, neumann-zagier1985 | concluded | 3 | none |
-| `QOU.BraidsAndKnots.TypeBFoldingCpt` | lusztig2003 | open | 7 | none |
+| `QOU.BraidsAndKnots.TypeBFoldingCpt` | lusztig2003 | concluded in type A (`TypeBFold.instTypeBFoldingCpt`) | 7 | `prop:diagram-fold-fixed-subgroup` |
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | jones1987 | open | 1 | `conj:categorical-higgs-mechanism` |
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | jones1987 | open | 1 | none |
 | `QOU.BraidsAndKnots.WenzlRecipeSpec` | wenzl1988 | open | 1 | none |
 | `QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition` | donagi-markman1994, donagi1997 | open | 2 | none |
-| `QOU.BringsSurface.MISWAbelianisation` | yekutieli2015 | open | 1 | `conj:mi-sw-abelianisation` |
-| `QOU.Machinery.StrongAJFigureEight.TransferLemmas` | nguyen-tran-2021 | open | 1 | none |
+| `QOU.BringsSurface.MISWAbelianisation` | yekutieli2015 | derived for ordered products and along paths (`misw_abelianisation_path`) | 1 | `prop:mi-sw-abelianisation` |
+| `QOU.Machinery.StrongAJFigureEight.TransferLemmas` | nguyen-tran-2021 | concluded over a localisation of the coefficients: `QOU.BraidsAndKnots.FigureEightJones.transferLemmas_recOp`, 2026-12-28; over the Laurent polynomials it fails for this operator (`not_transferLemmas_recOp`) | 1 | none |
 | `QOU.MassTheory.NucleonSplittingLegendreCoulomb.TwoChannelNucleonSplittingHypothesis` | cottingham1963 | open | 1 | none |
 | `QOU.MathlibExt.SDPRealUniqueness.SDPSlaterUniqueness` | alizadeh-haeberly-overton-1997, boyd-vandenberghe-2004 | concluded | 2 | none |
 | `QOU.MathlibExt.WenzlSchurElement.SchurElementCriterion` | geckpfeiffer2000 | open | 1 | none |

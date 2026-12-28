@@ -5,5 +5,3 @@ $$
 $$
 
 *for every $k \in \mathbb{N}$ (recovering $c_k^{\mathrm{alg}}$ up to the single quadratic residual $-c_{k+2}^{\mathrm{alg}}\,u_0^2$, and recovering $c_k^{\mathrm{alg}}$ exactly whenever $c_{k+2}^{\mathrm{alg}} = 0$).*
-
-Its application to the coefficients extracted from data is recorded in [the extraction check](#rem:q-beta-c-k-leading-bias-correction-identity-extraction-check).

@@ -44,7 +44,7 @@
     "observer-colimit",
     "counting-ring"
   ],
-  "leanRef": "qou:QOU.Core.ObserverCoendColimit.aether_as_observer_colimit",
+  "leanRef": "qou:QOU.Core.ObserverCoendColimit.aether_as_observer_colimit_every_item",
   "text": "aether-as-observer-colimit.md",
   "provenance": "authored"
 }

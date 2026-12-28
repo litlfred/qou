@@ -26,7 +26,7 @@ Consequently, francium exhibits:
 - One open linking site, which couples to neighbours at low crossing cost.
 
 **The alkali series.**
-The alkali metals possess $|R| = 1$ at increasing shell depth:
+The alkali metals possess $|R| = 1$ at increasing shell depth.
 
 See [Table](#tbl:francium-extremal-metal-table-data).
 

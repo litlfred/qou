@@ -16,8 +16,8 @@ Preregistered in `computations/eightfold_way/PREREGISTRATION_flavour_level_four.
 * **Conformality.** With `k = 4ℓ`, the central charges `3k/(k+2)` and `8ℓ/(ℓ+3)` agree iff `ℓ = 1`.
   In cleared form: `3·(4ℓ)·(ℓ+3) = 8ℓ·(4ℓ+2) ↔ ℓ = 1` for positive `ℓ`.
 * **Real q.** Over an ordered ring with `1 < q`, the twist square `q^{j(j+2)}` of `L_j` exceeds `1`
-  for every `j ≥ 1`. So no `L_j` with `j ≥ 1` can be a summand of a connected étale algebra
-  (Kirillov–Ostrik, cited), and the D₄ algebra `L₀ ⊕ L₄` has no analogue at real `q₀`. For the
+  for every `j ≥ 1`. So no `L_j` with `j ≥ 1` can be a summand of a connected commutative separable
+  algebra (`HeckeTemperleyLieb/TLGenericCommAlgebra.lean`), and the D₄ algebra `L₀ ⊕ L₄` has no analogue at real `q₀`. For the
   simple current `L₄` itself, `q⁴·[5]_q > 5q⁴`, so it is not invertible either.
 
 All results are ring-first: generic `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` or `ℕ`,

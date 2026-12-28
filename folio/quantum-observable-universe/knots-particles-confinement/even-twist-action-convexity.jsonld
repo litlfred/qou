@@ -29,7 +29,7 @@
     "convexity",
     "provable"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.EvenTwistActionConvexity.even_twist_triple_excess",
+  "leanRef": "qou:QOU.ParticleInteractions.EvenTwistActionConvexity.even_twist_action_convexity",
   "text": "even-twist-action-convexity.md",
   "leanSource": "even-twist-action-convexity.lean",
   "provenance": "authored"

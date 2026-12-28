@@ -34,8 +34,8 @@ the bar involution acts on the period side by:
  — bar-INVARIANT (orientation-reversal preserves the metric).
  Lives in $\mathcal{P}_2^+$ (real, bar-fixed).
 - **Chern–Simons**: $\mathrm{CS}(K) = -\mathrm{CS}(\overline{K})$ mod
- $\pi^2 \mathbb{Z}$ — bar-ANTI-INVARIANT (CS picks up the
- orientation sign). Lives in $\mathcal{P}_2^-$: the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}.
+ $\pi^2 \mathbb{Z}$ — bar-ANTI-INVARIANT ([CS picks up the
+ orientation sign](#prop:chern-simons-orientation)). Lives in $\mathcal{P}_2^-$: the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#thm:complex-volume-finite-volume).
 
 Both bar-types occur at depth 2, so the depth of a period does not fix its
 sign. For odd depth the argument below assumes (H-parity), that every
@@ -77,9 +77,8 @@ and none is known.
 **Scope of the argument.** Steps 2 and 3 assume that $\#$ on the
 Hecke side matches orientation reversal on the period side, and that "pairing
 with a depth-$n$ grouplike" lands in the matching eigenspace. Neither is proved
-here, and $d_{\mathrm{II}}$ itself is defined only through
-[Two-filtration bridge: iterated-integral depth $\leftrightarrow$ partition-cellular GB-depth via $e_\lambda$](#conj:two-filtration-bridge). The argument is
-therefore a heuristic, conditional on that conjecture and on this matching. The
+here, and the values of $d_{\mathrm{II}}$ are a definition by cases. The argument is
+therefore a heuristic, conditional on this matching. The
 part that is a theorem is item 4 of
 [Cell-depth filtration of $Z(H_n(q))$](#prop:cellular-depth-filtration): under
 (H-match) and (H-parity) it gives the vanishing and antisymmetry of odd-depth
@@ -96,9 +95,9 @@ The argument is *structural*, not case-by-case:
  of $n$ are exactly those with bar-fixed Young diagram (a
  well-defined combinatorial property).
 3. **Depth assignment is binary by definition.** The values 2 and 3 come
- from the definition of $d_{\mathrm{II}}$, whose third branch is empty.
+ from the definition of $d_{\mathrm{II}}$.
 
 See [Table](#tbl:two-filtration-bridge-general-table-data).
 
 (Self-conjugate partitions of $n$ are in bijection with partitions of
-$n$ into distinct odd parts — a classical result.)
+$n$ into distinct odd parts, a classical result.)

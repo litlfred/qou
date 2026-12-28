@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ihara-euler-product",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ihara-euler-product",
+  "kind": "proposition",
+  "title": "The Euler product of the Ihara zeta function",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ihara-bass-formula",
+    "papers/quantum-observable-universe/blocks/prop-hashimoto-trace-walk-count",
+    "papers/quantum-observable-universe/blocks/prop-ihara-newton-identities"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ihara-euler-product"
+  ],
+  "cites": [
+    "references/ihara1966",
+    "references/bass1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "ihara-zeta",
+    "non-backtracking",
+    "euler-product",
+    "determinant"
+  ],
+  "leanRef": "qou:IharaBass.euler_product",
+  "text": "ihara-euler-product.md",
+  "provenance": "authored"
+}

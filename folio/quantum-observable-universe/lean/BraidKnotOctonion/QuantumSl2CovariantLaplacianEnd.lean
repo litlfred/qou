@@ -46,7 +46,7 @@ truncated `q`-exponential (`QuantumSl2YangBaxterRing.qexp_mul`).
 Ring arithmetic only. No measured value enters.
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VI–VII
--- Ref: [pasquiersaleur1990] Pasquier, Saleur, Nucl. Phys. B 330 (1990) 523–556
+-- Ref: [pasquier-saleur1990] Pasquier, Saleur, Nucl. Phys. B 330 (1990) 523–556
 -/
 
 namespace QOU.QuantumGroup.CovariantQLaplacian

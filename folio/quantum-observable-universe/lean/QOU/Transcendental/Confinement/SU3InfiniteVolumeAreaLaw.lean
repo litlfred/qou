@@ -7,7 +7,7 @@ set_option linter.unusedSectionVars false
 /-!
 # The area law for `SU(3)` in infinite volume
 
-For `0 ≤ β < 2 / 27` the Wilson loop of the `Rt × Rx` rectangle has a limit `w` as the finite set of
+For `0 ≤ β ≤ 1 / 12` the Wilson loop of the `Rt × Rx` rectangle has a limit `w` as the finite set of
 plaquettes grows to the whole four-dimensional lattice, and
 
   `|w| ≤ 3 · 2 ^ (2 (Rt + Rx)) · ((50/7) (exp (3β/2) - 1)) ^ (Rt Rx)`
@@ -28,13 +28,13 @@ open QOU.Transcendental.Confinement.HeatBath
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [FiniteDimensional ℂ V]
 
-/-- **Area law for `SU(3)` on the infinite lattice**, for `0 ≤ β < 2 / 27`. -/
+/-- **Area law for `SU(3)` on the infinite lattice**, for `0 ≤ β ≤ 1 / 12`. -/
 theorem su3_infinite_volume_area_law (h3 : Module.finrank ℂ V = 3) {T : Type*} [AddCommGroup T]
-    [DecidableEq T] [Countable T] (ε : Fin 2 → T) (Rt Rx : ℕ) {β : ℝ} (hβ : 0 ≤ β)
-    (hβ' : β < 2 / 27) :
+    [DecidableEq T] [Countable T] {ε : Fin 2 → T} (hε : ∀ k, ε k ≠ 0) (Rt Rx : ℕ)
+    {β : ℝ} (hβ : 0 ≤ β) (hβ' : β ≤ 1 / 12) :
     ∃ w, Tendsto (wilsonMean ε β (ofHol (reTr V) (rword T (Fin 2) Rt Rx))) atTop (𝓝 w) ∧
       |w| ≤ 3 * (2 ^ (2 * (Rt + Rx)) * (50 / 7 * (Real.exp (3 * β / 2) - 1)) ^ (Rt * Rx)) := by
-  obtain ⟨w, hw, -⟩ := su3_infinite_volume h3 ε hβ hβ' (ofHol (reTr V) (rword T (Fin 2) Rt Rx))
+  obtain ⟨w, hw, -⟩ := su3_infinite_volume h3 hε hβ (by linarith) (ofHol (reTr V) (rword T (Fin 2) Rt Rx))
     (letters (rword T (Fin 2) Rt Rx)) fun U U' h => congrArg (reTr V) (hol_congr h)
   refine ⟨w, hw, le_of_tendsto hw.abs (Eventually.of_forall fun Λ => ?_)⟩
   have h := su3_wilson_area_law h3 ε (ordered_cells Λ) Rt Rx hβ (by linarith)

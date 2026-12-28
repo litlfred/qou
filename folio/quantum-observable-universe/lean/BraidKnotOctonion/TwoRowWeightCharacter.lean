@@ -20,7 +20,7 @@ Proof. By Ram's Theorem 3.8 (`trace_diag_eq`) in two letters `1, t`,
 `W_w` is the sum of the characters of the `(a, b)` with `b ≤ w ≤ a` (`weightTr_eq`). This also gives
 the mirror symmetry `W_w = W_{n+1−w}` (`weightTr_symm`).
 
--- Ref: [ram1991-frobenius-formula] Theorem 3.8; [jimbo1986].
+-- Ref: [ram1991] Theorem 3.8; [jimbo1986].
 -/
 
 set_option autoImplicit false

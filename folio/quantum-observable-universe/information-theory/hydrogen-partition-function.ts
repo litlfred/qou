@@ -13,5 +13,5 @@ export default example({
     "knot-gas",
     "borromean",
   ],
-  uses: ["prop:quantum-ideal-gas-law"],
+  uses: ["prop:site-count-power-law", "prop:quantum-ideal-gas-law"],
 });

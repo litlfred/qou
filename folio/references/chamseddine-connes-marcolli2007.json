@@ -29,5 +29,10 @@
   "issue": "6",
   "page": "991-1089",
   "DOI": "10.4310/ATMP.2007.v11.n6.a3",
-  "URL": "https://doi.org/10.4310/ATMP.2007.v11.n6.a3"
+  "URL": "https://doi.org/10.4310/ATMP.2007.v11.n6.a3",
+  "library": {
+    "docId": "arxiv-hep-th-0610241v1",
+    "dir": "library/arxiv-hep-th-0610241v1",
+    "stage": "candidates"
+  }
 }
