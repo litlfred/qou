@@ -771,8 +771,9 @@ theorem schottky_ne_zero : norm3 r₁ r₂ r₃ ≠ 0 := fun h => by
 /-- No choice of square roots satisfies the Schottky relation `√r₁ = √r₂ + √r₃` identically
 in `τ`, in any commutative ring that contains the series.
 
-Cited result: pjm-v154-n1-p09-s#theorem:3 (part; missing: the convergence of the series on the
-half-plane, and that the differential form has one zero modulo the group N) -/
+Cited result: pjm-v154-n1-p09-s#theorem:3 (part; `BringSchottkyZeros.schottky_ne` and
+`schottky_zeros` give the statement on the half-plane, with one zero modulo `Γ₀(5)`; missing: the
+subgroup `N` of index 4 and the behaviour of the relation with square roots under it) -/
 theorem sqrt_relation_ne {R : Type*} [CommRing R] (φ : PowerSeries ℤ →+* R)
     (hφ : Function.Injective φ) {x y z : R} (hx : x ^ 2 = φ r₁) (hy : y ^ 2 = φ r₂)
     (hz : z ^ 2 = φ r₃) : x ≠ y + z := by
