@@ -23,6 +23,9 @@ Factors in the table are the size of the effect divided by the size needed. PR n
 | a small offset from a ruled word | 33 times too large at best | PR #19812 |
 | positive dressings of the muon | wrong sign | `2026-12-05-mu-p-positive-dressing-no-go` |
 | the next term of a general lepton rule | no such rule in seven classes | PR #19836 |
+| mixing with the tau (the law as a diagonal entry) | no non-zero map joins the two words (Lean) | `2026-12-28-muon-five-leads` |
+| a premise that needs an arithmetic connector | fixes ratios only, and makes the proton three muons | `2026-12-28-muon-five-leads` |
+| the five-fold turn of the muon's strip | does not select one block | `2026-12-28-muon-five-leads` |
 
 ## On the proton side, or shared
 
@@ -40,6 +43,7 @@ Factors in the table are the size of the effect divided by the size needed. PR n
 | route | outcome | source |
 |---|---|---|
 | muonium hyperfine theory | 916 Hz short; no term or input supplies it | PR #19827 |
+| a force between electron and muon in the model's own muonium | the pairings on main have no energy | `2026-12-28-muon-five-leads` |
 | other measurements | moment ratio 2.1σ, 1S–2S 0.3σ: they neither confirm nor remove the gap | `2026-12-26-muon-nonperturbative-sectors` |
 
 ## Near misses not to be rediscovered
@@ -53,6 +57,7 @@ Factors in the table are the size of the effect divided by the size needed. PR n
 
 ## What is not excluded
 
+- Six routes that fail only because they move the proton. That limit assumes Form C for α, which has underived terms. The list is in `2026-12-28-muon-five-leads`.
 - A premise that singles out the muon and is not a function of its word, its trace, its volume or the invariants of 4₁. None is known.
 - A change in the measured value. A better muon to proton moment ratio (MuSEUM) tests this without bound-state theory.
 - Failure of the muon law itself: it holds only as a leading term by definition.

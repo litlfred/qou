@@ -1464,6 +1464,7 @@ import MathlibExt.CurveDifferential.Points
 import MathlibExt.CurveDifferential.Residue
 import MathlibExt.GromovSingularChains
 import MathlibExt.GroupAlgebraCenter
+import MathlibExt.GroupRingIntertwiner
 import MathlibExt.GroupCohomologyDuality
 import MathlibExt.GroupCohomologyNaturality
 import MathlibExt.GroupCohomologyResolution
@@ -4953,6 +4954,7 @@ import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.LeptonBundleNahmTauSelector
 import QOU.MassTheory.LeptonTwoRuleReading
+import QOU.MassTheory.LeptonWordIntertwiner
 import QOU.MassTheory.LevelSelectionLogarithmic
 import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.LevelWeightOrder

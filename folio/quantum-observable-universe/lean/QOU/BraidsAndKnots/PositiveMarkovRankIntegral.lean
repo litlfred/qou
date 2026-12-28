@@ -35,7 +35,6 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 zero. -/
 theorem exists_factor_zero {f : ℕ → R} (hprod : ∀ k, 0 ≤ ∏ j ∈ Finset.range k, f j)
     (hneg : ∃ m, f m < 0) : ∃ N, f N = 0 := by
-  classical
   by_contra hne
   push_neg at hne
   have hpos : 0 < ∏ j ∈ Finset.range (Nat.find hneg), f j := by
