@@ -128,7 +128,6 @@ theorem cartan_e (q : Rˣ) (a b x y : Fin n) :
   · rw [e, if_neg h, mul_zero, mul_zero]
 
 /-- A submodule that `ΔE` and `ΔF` preserve is preserved by `ΔK`. -/
-
 theorem Stable.cartan_mem {m : ℕ} {q : Rˣ} (hq : IsUnit ((q : R) ^ 2 + 1)) {M : Submodule R (Fin (m + 2) → Fin (m + 2) → R)}
     (hM : Stable q M) (a b : Fin (m + 2)) {v : Fin (m + 2) → Fin (m + 2) → R} (hv : v ∈ M) : cartan q a b v ∈ M := by
   obtain ⟨p, hp⟩ := hq.exists_left_inv
