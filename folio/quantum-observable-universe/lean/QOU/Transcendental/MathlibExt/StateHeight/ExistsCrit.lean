@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.StateHeight.LogOneAddExp
-import Mathlib.Analysis.Real.Pi.Bounds
+import QOU.Transcendental.MathlibExt.StateHeight.CritAngle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # The critical point of the mirror image of 5_2
@@ -15,13 +16,15 @@ namespace Complex.StateHeight
 
 open MeasureTheory Set Filter Topology
 
-/-- **The critical point.** The action of `φ_b(w)³ e^{−πi(w² − Qw)}` has a critical point `z` with `−1 < Re z < 0` and
-`0 < Im z ≤ 1/6`. Here `Y = 1 + e^{πiz}` is the root of `Y³ − Y + 1 = 0` in the lower half plane. -/
-theorem exists_crit : ∃ z : ℂ, -1 < z.re ∧ z.re < 0 ∧ 0 < z.im ∧ z.im ≤ 1 / 6 ∧ actionDer 1 2 0 z = 0 ∧
+/-- **The critical point.** The action of `φ_b(w)³ e^{−πi(w² − Qw)}` has a critical point `z` with
+`−7/10 < Re z < −2/3` and `Im z = 3 log p/(2π)`, where `p³ = p + 1`, `1.32 < p < 1.33`. Here `Y = 1 + e^{πiz}` is the root of
+`Y³ − Y + 1 = 0` in the lower half plane, and `−p` is the real root. -/
+theorem exists_crit : ∃ (z : ℂ) (p : ℝ), p ^ 3 = p + 1 ∧ 1.32 < p ∧ p < 1.33 ∧ z.im = 3 / (2 * Real.pi) * Real.log p ∧
+    -(7 / 10) < z.re ∧ z.re < -(2 / 3) ∧ actionDer 1 2 0 z = 0 ∧
     (1 + exp (Real.pi * I * z)) ^ 3 = exp (Real.pi * I * z) := by
   have pi := Real.pi_pos
-  obtain ⟨p, ⟨p1, p2⟩, hp⟩ : ∃ p ∈ Set.Icc (1 : ℝ) 1.33, p ^ 3 - p = 1 :=
-    intermediate_value_Icc (f := fun p : ℝ => p ^ 3 - p) (by norm_num) (by fun_prop) ⟨by norm_num, by norm_num⟩
+  obtain ⟨p, ⟨p1, p2⟩, hp⟩ : ∃ p ∈ Set.Ioo (1.32 : ℝ) 1.33, p ^ 3 - p = 1 :=
+    intermediate_value_Ioo (f := fun p : ℝ => p ^ 3 - p) (by norm_num) (by fun_prop) ⟨by norm_num, by norm_num⟩
   have p0 : 0 < p := by linarith
   have hp' : p * (p ^ 2 - 1) = 1 := by linear_combination hp
   have q : 3 / 4 ≤ p ^ 2 - 1 := by nlinarith
@@ -61,16 +64,21 @@ theorem exists_crit : ∃ z : ℂ, -1 < z.re ∧ z.re < 0 ∧ 0 < z.im ∧ z.im 
     rw [hz]; push_cast; field_simp; linear_combination (-log Y) * I_sq
   have ez : exp (Real.pi * I * z) = Y - 1 := by
     rw [pz, ← cub, show (3 * log Y : ℂ) = ((3 : ℕ) : ℂ) * log Y by norm_num, exp_nat_mul, exp_log Y0]
+  -- the angle of `Y - 1`
   have r1 : -1 < z.re := by
     rw [zr, div_mul_eq_mul_div, lt_div_iff₀ pi]; linarith
   have r2 : z.re < 0 := by rw [zr]; exact mul_neg_of_pos_of_neg (by positivity) a1
-  have lp : Real.log p ≤ 0.33 := by linarith [Real.log_le_sub_one_of_pos p0]
-  have p11 : 1 < p := by
-    refine lt_of_le_of_ne p1 fun h => ?_
-    rw [← h] at hp; norm_num at hp
-  refine ⟨z, r1, r2, ?_, ?_, ?_, ?_⟩
-  · rw [zi]; have := Real.log_pos p11; positivity
-  · rw [zi, div_mul_eq_mul_div, div_le_iff₀ pi]; linarith [Real.pi_gt_three]
+  have nE : ‖Y - 1‖ ^ 2 = p ^ 2 - p := by
+    rw [← normSq_eq_norm_sq, normSq_apply, sub_re, sub_im, Yr, Yi, one_re, one_im]; linear_combination hs
+  have cE : (Y - 1).re = ‖Y - 1‖ * Real.cos (Real.pi * z.re) := by
+    rw [← ez, norm_exp, show (Real.pi * I * z : ℂ) = ((-(Real.pi * z.im) : ℝ) : ℂ) + ((Real.pi * z.re : ℝ) : ℂ) * I by
+      conv_lhs => rw [← re_add_im z]
+      push_cast; linear_combination Real.pi * z.im * I_sq, exp_add, ← ofReal_exp, re_ofReal_mul, exp_ofReal_mul_I_re, add_re,
+      ofReal_re, re_ofReal_mul, I_re, mul_zero, add_zero]
+  rw [sub_re, Yr, one_re] at cE
+  obtain ⟨lo, hi⟩ := crit_angle p1 p2 (by rw [← ez]; exact norm_pos_iff.2 (exp_ne_zero _)) nE r1 r2 cE
+  refine ⟨z, p, by linarith, p1, p2, ?_, lo, hi, ?_, ?_⟩
+  · rw [zi]; field_simp
   · have l := log_one_add_exp (z := z) (abs_lt.2 ⟨r1, by linarith⟩)
     rw [ez, add_sub_cancel] at l
     rw [actionDer]; push_cast

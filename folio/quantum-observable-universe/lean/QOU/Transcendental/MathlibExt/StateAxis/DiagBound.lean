@@ -38,7 +38,7 @@ theorem diag_bound {A D : ℕ} (hAD : A + D = 3) {m : ℝ} {z₀ : ℂ} (h1 : -1
   have mid : ∀ s : ℝ, z₀.re ≤ s → s < 1 + z₀.re → (0 ≤ (z₀ + s * (-1 + I)).im → upper A m (z₀ + s * (-1 + I)) ≤ M) ∧
       ((z₀ + s * (-1 + I)).im ≤ 0 → lower D m (z₀ + s * (-1 + I)) ≤ M) := fun s s1 s2 => by
     have e := upper_eq_action hAD m (z := z₀ + s * (-1 + I)) (by rw [re, abs_lt]; constructor <;> linarith)
-    have t := strip_max hAD h1 h2 crit s1 s2
+    have t := strip_max hAD h1 h2 (m := m) s1 s2 (fun _ => by simp [crit]) fun _ => by simp [crit]
     exact ⟨fun h => by rw [e.1 h, hM]; linarith, fun h => by rw [e.2 h, hM]; linarith⟩
   rcases le_total s z₀.re with s1 | s1
   · refine ⟨fun h => ?_, fun _ => ?_⟩

@@ -16,10 +16,12 @@ namespace Complex.StateAxis
 open MeasureTheory Filter Topology Set
 
 open Complex.StateHeight in
-/-- **On the diagonal `z₀ + s(−1 + i)` through a critical point `z₀`** with `−1 < Re z₀ < 0` the function `Re(−i action)` has its
-maximum at `z₀`, as long as `−1 < Re z ≤ 0`. The second derivative is `(3π/2) Re tan(πz/2) < 0`. -/
+/-- **On the diagonal `z₀ + s(−1 + i)` through a point `z₀`** with `−1 < Re z₀ < 0` the function `Re(−i action)` is at most its value
+at `z₀`, on each side on which its slope at `z₀` has the right sign, as long as `−1 < Re z ≤ 0`. At a critical point this holds on
+both sides. The second derivative is `(3π/2) Re tan(πz/2) < 0`. -/
 theorem strip_max {A D : ℕ} (hAD : A + D = 3) {m : ℝ} {z₀ : ℂ} (h1 : -1 < z₀.re) (h2 : z₀.re < 0)
-    (crit : actionDer A D m z₀ = 0) {s : ℝ} (s1 : z₀.re ≤ s) (s2 : s < 1 + z₀.re) :
+    {s : ℝ} (s1 : z₀.re ≤ s) (s2 : s < 1 + z₀.re) (c1 : 0 ≤ s → ((1 + I) * actionDer A D m z₀).re ≤ 0)
+    (c2 : s ≤ 0 → 0 ≤ ((1 + I) * actionDer A D m z₀).re) :
     (-I * action A D m (z₀ + s * (-1 + I))).re ≤ (-I * action A D m z₀).re := by
   have pi := Real.pi_pos
   have hs3 : (A : ℂ) + D = 3 := by exact_mod_cast hAD
@@ -55,7 +57,7 @@ theorem strip_max {A D : ℕ} (hAD : A + D = 3) {m : ℝ} {z₀ : ℂ} (h1 : -1 
       ((3 * Real.pi / 2 : ℝ) : ℂ) * T + ((Real.pi * (A - D) / 2 : ℝ) : ℂ) * I by
         push_cast; linear_combination (-(3 * Real.pi / 4 * T) - Real.pi * I * (A - D) / 4) * I_sq, add_re, re_ofReal_mul,
       re_ofReal_mul, I_re, mul_zero, add_zero]
-  have z' : f' 0 = 0 := by rw [hf']; simp [crit]
+  have z' : f' 0 = ((1 + I) * actionDer A D m z₀).re := by rw [hf']; simp
   have f0 : f 0 = (-I * action A D m z₀).re := by rw [hf]; simp
   have anti : ∀ x y : ℝ, z₀.re ≤ x → x ≤ y → y < 1 + z₀.re → f' y ≤ f' x := fun x y hx hxy hy => by
     refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc x y)
@@ -72,12 +74,12 @@ theorem strip_max {A D : ℕ} (hAD : A + D = 3) {m : ℝ} {z₀ : ℂ} (h1 : -1 
       (fun t ht => (d1 t (by linarith [(interior_subset ht).1]) ((interior_subset ht).2.trans_lt s2)).hasDerivWithinAt)
       (fun t ht => ?_) ⟨le_rfl, h⟩ ⟨h, le_rfl⟩ h
     have ht := interior_subset ht
-    rw [← z']; exact anti 0 t h2.le ht.1 (ht.2.trans_lt s2)
+    exact (anti 0 t h2.le ht.1 (ht.2.trans_lt s2)).trans (z' ▸ c1 h)
   · refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc s 0)
       (fun t ht => (d1 t (s1.trans ht.1) (by linarith [ht.2])).continuousAt.continuousWithinAt)
       (fun t ht => (d1 t (s1.trans (interior_subset ht).1) (by linarith [(interior_subset ht).2])).hasDerivWithinAt)
       (fun t ht => ?_) ⟨le_rfl, h⟩ ⟨h, le_rfl⟩ h
     have ht := interior_subset ht
-    rw [← z']; exact anti t 0 (s1.trans ht.1) ht.2 (by linarith)
+    exact (z' ▸ c2 h).trans (anti t 0 (s1.trans ht.1) ht.2 (by linarith))
 
 end Complex.StateAxis
