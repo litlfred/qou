@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling"
   ],
   "cites": [
-    "references/baez-huerta2010"
+    "references/baez-huerta2010",
+    "references/hall-harigaya2018"
   ],
   "tags": [
     "electroweak",

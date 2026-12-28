@@ -12,6 +12,7 @@ export default conjecture({
     "prop:swap-pair-flat-direction",
     "prop:left-right-one-coupling",
     "conj:majorana-condensate-scale",
+    "def:higgs-bidoublet-vacuum",
   ],
   cites: ["hall-harigaya2018", "hall-harigaya2019"],
   tracking: ["qou-hgpr"],

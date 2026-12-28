@@ -61,8 +61,16 @@ theorem charges : ∀ (k : Fin 3 → Bool) (a b : Bool),
 
 /-- The four sets without colour strand: a left doublet and a right doublet. -/
 theorem pair : ∀ (k : Fin 3 → Bool) (a b : Bool), X6 k = 3 →
-    (TR2 a b = 0 ↔ a ≠ b) ∧ (TL2 a b = 0 ↔ a = b) ∧
-    (a ≠ b → Y6 k a b = 3) ∧ (Y6 k a b = 0 ↔ a = false ∧ b = false) := by
+    (a ≠ b → TR2 a b = 0 ∧ TL2 a b = (if a then 1 else -1) ∧ Y6 k a b = 3) ∧
+    (a = b → TL2 a b = 0 ∧ TR2 a b = if a then 1 else -1) ∧
+    (Y6 k a b = 0 ↔ a = false ∧ b = false) := by
+  decide
+
+/-- Changing the presence of the three colour strands and of the last strand, an even number of
+changes: it exchanges the two isospins, reverses `X`, and keeps the parity of the number of strands. -/
+theorem four_changes : ∀ (k : Fin 3 → Bool) (a b : Bool),
+    TL2 a (!b) = TR2 a b ∧ TR2 a (!b) = TL2 a b ∧ X6 (fun i => !k i) = -X6 k ∧
+    (∑ i, n (!k i) + n a + n (!b)) % 2 = (∑ i, n (k i) + n a + n b) % 2 := by
   decide
 
 /-- The charge `∑ yᵢ (2 nᵢ - 1)` of a strand set, twice the charge measured from the middle. -/
@@ -80,7 +88,7 @@ def vX6 (s : ℤ) (i : Fin 5) : ℤ := s * (if i < 3 then -2 else 0)
 /-- **The other reading.** A strand or its dual with `Y = ±1/2` has `X = 0` and right isospin. -/
 theorem vector_reading : ∀ i : Fin 5, ∀ s : ℤ, s = 1 ∨ s = -1 →
     (3 * vTR s i + vX6 s i = 3 ∨ 3 * vTR s i + vX6 s i = -3) →
-    vX6 s i = 0 ∧ (vTR s i = 1 ∨ vTR s i = -1) ∧ (vTL s i = 1 ∨ vTL s i = -1) := by
+    vX6 s i = 0 ∧ 3 * vTR s i = 3 * vTR s i + vX6 s i ∧ (vTL s i = 1 ∨ vTL s i = -1) := by
   rintro i s (rfl | rfl) <;> revert i <;> decide
 
 /-- All items of the first proposition. -/
@@ -95,13 +103,17 @@ theorem higgs_pair :
       Y6 k a b = -2 * ∑ i, n (k i) + 3 * n a + 3 * n b ∧ TL2 a (!b) = TR2 a b ∧
       (X6 k = 3 ↔ ∀ i, k i = false)) ∧
     (∀ (k : Fin 3 → Bool) (a b : Bool), X6 k = 3 →
-      (TR2 a b = 0 ↔ a ≠ b) ∧ (TL2 a b = 0 ↔ a = b) ∧
-      (a ≠ b → Y6 k a b = 3) ∧ (Y6 k a b = 0 ↔ a = false ∧ b = false)) ∧
+      (a ≠ b → TR2 a b = 0 ∧ TL2 a b = (if a then 1 else -1) ∧ Y6 k a b = 3) ∧
+      (a = b → TL2 a b = 0 ∧ TR2 a b = if a then 1 else -1) ∧
+      (Y6 k a b = 0 ↔ a = false ∧ b = false)) ∧
+    (∀ (k : Fin 3 → Bool) (a b : Bool),
+      TL2 a (!b) = TR2 a b ∧ TR2 a (!b) = TL2 a b ∧ X6 (fun i => !k i) = -X6 k ∧
+      (∑ i, n (!k i) + n a + n (!b)) % 2 = (∑ i, n (k i) + n a + n b) % 2) ∧
     (∀ y : Fin 5 → R, twice y (fun _ => false) = 0 ↔ ∑ i, y i = 0) ∧
     (∀ i : Fin 5, ∀ s : ℤ, s = 1 ∨ s = -1 →
       (3 * vTR s i + vX6 s i = 3 ∨ 3 * vTR s i + vX6 s i = -3) →
-      vX6 s i = 0 ∧ (vTR s i = 1 ∨ vTR s i = -1) ∧ (vTL s i = 1 ∨ vTL s i = -1)) :=
-  ⟨isospins, charges, pair, empty_neutral, vector_reading⟩
+      vX6 s i = 0 ∧ 3 * vTR s i = 3 * vTR s i + vX6 s i ∧ (vTL s i = 1 ∨ vTL s i = -1)) :=
+  ⟨isospins, charges, pair, four_changes, empty_neutral, vector_reading⟩
 
 /-- Twice the potential, `-2lv(a+b) + l(a+b)² + 2yab`. -/
 def V2 (l v y a b : R) : R := -2 * l * v * (a + b) + l * (a + b) ^ 2 + 2 * y * a * b

@@ -6,6 +6,8 @@ Only the presence of the two isospin strands matters to $L_\pm$, $D_\pm$ and $S$
 
 *Item 4.* $X = \tfrac12$ says that the number of colour strands is zero. The table of the four remaining sets is then item 1, and $Y = T_3^R + \tfrac12$ is $0$, $\tfrac12$, $\tfrac12$, $1$ for zero, one, one and two strands.
 
-*Item 5.* On the empty set every factor $2n_i - 1$ is $-1$, so the charge is $-\sum_i y_i$.
+*Item 5.* Changing strand $4$ is the exchange of item 2, so the two isospins trade places. Changing all three colour strands replaces their number $m$ by $3 - m$, and $\tfrac12 - \tfrac13(3 - m) = -(\tfrac12 - \tfrac13 m)$. Four changes of $\pm 1$ add up to an even number.
 
-*Item 6.* A colour strand has $Y = \mp\tfrac13$, so $Y = \pm\tfrac12$ leaves $\pm e_3$ and $\pm e_4$. On these $X$, which counts colour strands only, is zero, and $T_3^L$ and $T_3^R$ are $\pm\tfrac12$. $\square$
+*Item 6.* On the empty set every factor $2n_i - 1$ is $-1$, so the charge is $-\sum_i y_i$.
+
+*Item 7.* A colour strand has $Y = \mp\tfrac13$, so $Y = \pm\tfrac12$ leaves $\pm e_3$ and $\pm e_4$. On these $X$, which counts colour strands only, is zero. So $T_3^R = Y$, while $T_3^L$ is $\tfrac12$ on $e_3$ and $-e_4$, and $-\tfrac12$ on the other two. $\square$
