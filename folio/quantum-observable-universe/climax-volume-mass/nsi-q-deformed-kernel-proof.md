@@ -39,7 +39,7 @@ $$
   \qquad (r \to \hbar_q).
 $$
 
-So the kernel has a simple pole at $r = \hbar_q$ (for $q < 1$ the pole sits at
+So the kernel has a simple pole at $r = \hbar_q$ (for $0 < q < 1$ the pole sits at
 $r = \lvert \hbar_q \rvert$, the same argument applying to the factor
 $r + \hbar_q$). The pole is simple, so the kernel changes sign across it. The
 product of the kernel with $[2]_q$ is $[2]_q^2 / (r^2 - \hbar_q^2)$, which has the sign of
