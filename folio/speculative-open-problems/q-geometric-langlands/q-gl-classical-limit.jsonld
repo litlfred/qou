@@ -15,12 +15,16 @@
   "title": "Classical limit of the $q$-Geometric Langlands correspondence",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-geometric-langlands",
-    "papers/speculative-open-problems/blocks/prop-q-gl-rank-one",
+    "papers/speculative-open-problems/blocks/prop-q-gl-torus-line",
+    "papers/speculative-open-problems/blocks/thm-q-gl-betti-torus",
+    "papers/speculative-open-problems/blocks/prop-linear-deformation-equivalence",
     "papers/speculative-open-problems/blocks/prop-normalised-linear-equivalence"
   ],
   "cites": [
     "references/arinkin-gaitsgory2015",
-    "references/gaitsgory-raskin2024-glc1"
+    "references/gaitsgory-raskin2024-glc1",
+    "references/benzvi-nadler2016-betti",
+    "references/bogdanova2026-quantum-betti"
   ],
   "tags": [
     "geometric-langlands",
