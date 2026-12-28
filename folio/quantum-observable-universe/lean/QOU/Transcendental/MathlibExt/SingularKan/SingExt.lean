@@ -19,6 +19,6 @@ open SSet
 variable {n : ℕ}
 
 theorem sing_ext {Y : TopCat.{u}} {s s' : (toSSet.obj Y) _⦋n⦌} (h : ∀ t, ofSing s t = ofSing s' t) :
-    s = s' := ULift.ext (TopCat.hom_ext (ContinuousMap.ext h))
+    s = s' := ULift.ext _ _ (TopCat.hom_ext (ContinuousMap.ext h))
 
 end TopCat
