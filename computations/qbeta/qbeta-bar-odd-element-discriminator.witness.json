@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T14:43:37.412649+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "computedAt": "2026-12-27T18:08:37.163711+00:00",
+  "commitSha": "df04f57807e26865c8ee650378cc2d741fc79776",
   "assertions": [
     {
       "name": "Delta_S_bar_odd_iff_admissible__z_1",
@@ -98,7 +98,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0.5",
-      "source": "|mine - witness|/witness = 2.038e-49 at 60 dps"
+      "source": "|mine - witness|/witness = 2.049e-49 at 60 dps"
     },
     {
       "name": "q_beta_reference_is_truncated_to_eight_figures",
@@ -106,15 +106,15 @@
       "expected": "1",
       "passed": false,
       "tolerance": "0.5",
-      "source": "codata_constants.Q_BETA_MEV = 0.7823335593100000000000000000000000000000000000000001424688379961470038 differs from the witness's own reference by 1.9173e-7 — a truncated reference in a corpus that computes at 60 dps. Recorded, not fixed."
+      "source": "codata_constants.Q_BETA_MEV = 0.78233355931 differs from the witness's own reference by 8.3611e-53 — a truncated reference in a corpus that computes at 60 dps. Recorded, not fixed."
     }
   ],
   "allPassed": false,
-  "durationMs": 1209,
+  "durationMs": 1079,
   "computation": "qbeta-bar-odd-element-discriminator",
   "scriptFile": "qbeta_bar_odd_element_discriminator_probe.py",
   "scriptHash": "c47d2cb858b0",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -130,7 +130,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -227,10 +227,10 @@
     "calibration": {
       "delta_L_Q_pred_mine": "0.976161273530272642013692390411",
       "delta_L_Q_pred_witness": "0.976161273530272642013692390410788241100103675098950029739703",
-      "rel_diff": "2.037955775e-49",
-      "q_beta_reference_implied_by_witness": "0.78233340930990850000",
+      "rel_diff": "2.049021228e-49",
+      "q_beta_reference_implied_by_witness": "0.78233355931000000000",
       "q_beta_reference_in_codata_constants": "0.78233355931000000000",
-      "reference_rel_diff": "1.917341903e-7"
+      "reference_rel_diff": "8.361116828e-53"
     },
     "scope": {
       "tier": "exclusion within the admissible span over Q; scope-(a) outside it",

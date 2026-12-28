@@ -15,13 +15,12 @@
   "title": "Chirality structure on Goncharov period classes via the bar involution",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-bring-trilog-depth-3-witness",
-    "papers/quantum-observable-universe/blocks/thm-complex-volume-rogers",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume",
     "papers/quantum-observable-universe/blocks/prop-chern-simons-orientation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic",
   "cites": [
-    "references/bloch2000",
-    "references/neumann2004"
+    "references/bloch2000"
   ],
   "tags": [
     "chirality",
