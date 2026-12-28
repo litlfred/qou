@@ -86,3 +86,7 @@ The rest of Theorem 3 is proved. It shares an owner card with qou-my13.
 
 ## 2026-12-28 17:40Z
 PR #21354 (Theorem 3, owner card, DR-3660) is with the merge manager. Left for Theorems 1, 2, 3 and Prop. 4.6 of s40879-023-00706-0: the period matrix of Bring's curve is τ₀P. Thread "Complete the mass theory results, I–P" takes this next.
+
+
+## 2026-12-28 18:57Z
+Next target for 'Complete the mass theory results, I–P': prove that the period matrix of Bring's curve is the known multiple of the matrix P. That one statement closes Riera–Rodríguez Theorems 1, 2 and 3 and Proposition 4.6 of s40879-023-00706-0.

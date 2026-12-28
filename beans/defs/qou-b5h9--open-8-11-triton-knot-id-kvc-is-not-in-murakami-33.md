@@ -1,13 +1,13 @@
 ---
 # qou-b5h9
 title: '8_11 Kashaev volume conjecture: pure KVC question (the triton role was ruled out 2026-09-05)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T19:18:13Z
-updated_at: 2026-12-27T18:25:06Z
+updated_at: 2026-12-28T18:54:20Z
 parent: qou-r9ih
 ---
 
@@ -297,3 +297,8 @@ litlfred/qou#20884 is in the merge queue. The link complement for 2-bridge words
 
 ## 2026-12-27 18:25Z
 litlfred/qou#20884 and litlfred/qou#20904 are merged. The complement of 8₁₁ and its hyperbolic volume are proved in Lean, and the volume conjecture for 8₁₁ is stated with both sides defined. The limit is open research, so the bean stays open for it. Claim released.
+
+
+
+## 2026-12-28 18:54Z claimed: the limit
+Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE), after the table refresh. The limit is open research; the attempt is a saddle-point analysis of the state integral, in the style of Ohtsuki.
