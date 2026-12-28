@@ -18,7 +18,7 @@ Pages: brings-surface/bring-symmetry-character-table, mass-endomorphism/markov-t
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading (read 2026-12-28 at ea72e55b1bff, two clauses open); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 172e43c043c4); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -47,3 +47,9 @@ Small, no signature waits on these:
   2 is a unit. The factorisation holds without this, since it is an identity of polynomials.
 
 The decimals on the spectra page: `b` was recomputed here from the given `a(q_0)` and agrees. They are outside Lean, as the page says.
+
+Settled at 172e43c043c4, no open clause. I read the difference from ea72e55b1bff in the texts and the Lean files. Both sentences
+are corrected and the three small points are done. For these six pages the only Lean change is the header comment of
+`BringSymmetryRepresentations.lean`. The merge also moves `chainAt`, `chainMat`, `chainMat_eq` and `three` of qou-elwq to
+`HeckeTemperleyLieb/ChainedTransfer.lean`, with no change of statement; that file and `wedderburn_functional_every_item`
+compile here, on the standard axioms only.
