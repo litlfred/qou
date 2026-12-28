@@ -1,6 +1,6 @@
 ---
 title: 'Habiro (math/0605314) section 6.2: Proposition 6.5 in Lean, and the wrong locator "Theorem 3.1"'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,5 @@ Seven Lean files cite Habiro 2008 "Theorem 3.1" (one "Theorem 4.2") for the cycl
 2026-12-27: Proposition 6.5 (`jonesV_congr`) and formula (6.5) (`reduced_expansion`) are proved in `BraidKnotOctonion/HabiroReducedJones.lean`; nine references corrected; audit: proposition 6.5 proved, no claim 3.1 or 4.2 left. Local commit 4830ea689b, same PR as qou-lk41.
 
 2026-12-28: PR #21137, head 0d1edfb371 (DR-3407), handed to the merge steward.
+
+2026-12-28: closed. PR #21137 merged 02:35:22Z (729bc19a6d): Habiro, Proposition 6.5, Hatcher, Proposition 1.12, and the six definitions are on main and listed as proved by the cited-result audit.
