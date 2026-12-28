@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T01:11:35Z",
- "generatedBy": "preview-index.yml run 52200207987",
+ "generatedAt": "2026-12-28T01:31:30Z",
+ "generatedBy": "preview-index.yml run 52202686944",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,16 +30,270 @@
  },
  "prs": [
   {
+   "number": 21122,
+   "title": "Notes: sector tilings, special values of q, and FCC",
+   "stage": "draft",
+   "labels": [],
+   "head": "4e27a3d2b2fcbbe968ff901f247cf4efbe234e92",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-28T01:31:21Z",
+   "createdAt": "2026-12-28T01:31:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21120,
+   "title": "Prove Yekutieli's Lemma 4.4.13 and add eight cited definitions in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "02738992df63eb22ff2fd72717bbee21cc02fef1",
+   "branch": "claude/cited-results-neumann-zagier-datum",
+   "updatedAt": "2026-12-28T01:29:38Z",
+   "createdAt": "2026-12-28T01:29:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
    "number": 21108,
    "title": "One Lean theorem stating every item for ten pages (max-plus degree, q-exponential, hook block, Fano lifts, type E algebras)",
    "stage": "draft",
    "labels": [],
-   "head": "efca4d82b55d29d2775bf3bfa744c9033274d565",
+   "head": "fdb852097bec7903ff57071ab0812032632cb900",
    "branch": "claude/ten-pages-g0novz",
-   "updatedAt": "2026-12-28T01:10:34Z",
+   "updatedAt": "2026-12-28T01:28:09Z",
    "createdAt": "2026-12-28T01:10:32Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 21112,
+   "title": "Prove that the Whitehead link complement is one regular ideal octahedron",
+   "stage": "draft",
+   "labels": [],
+   "head": "fdabe6b24f26dd48c263681585bc6a46b92470a8",
+   "branch": "claude/project-thread-fe0777",
+   "updatedAt": "2026-12-28T01:28:07Z",
+   "createdAt": "2026-12-28T01:15:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
+   }
+  },
+  {
+   "number": 21091,
+   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
+   "stage": "ready",
+   "labels": [],
+   "head": "ede6a4575773645d4374dfb22091a5bc4a19ada1",
+   "branch": "claude/project-thread-qyour9",
+   "updatedAt": "2026-12-28T01:26:45Z",
+   "createdAt": "2026-12-28T00:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
+  {
+   "number": 21101,
+   "title": "Correct the Garside volume claims (the closure is the Hopf link) and the faithfulness of the braid action",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6017f31b54b203323990bb1e4e7fdaf945cce6a1",
+   "branch": "claude/garside-hopf-link-g0novz",
+   "updatedAt": "2026-12-28T01:25:27Z",
+   "createdAt": "2026-12-28T01:05:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21077,
+   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
+   "stage": "ready",
+   "labels": [],
+   "head": "e0991d3d1d3e8409278cc9a8cdcc8e71929f3de5",
+   "branch": "claude/project-thread-0b94ow",
+   "updatedAt": "2026-12-28T01:22:55Z",
+   "createdAt": "2026-12-27T23:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
+   }
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "b283a3a288391cc0471f175d9e6e2367b4f8ff85",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-28T01:22:25Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21118,
+   "title": "The derived atom lies on 3A+Z strands",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "9ff2d5451e3b0c39f99e2ae571be1debc472dde1",
+   "branch": "claude/derived-atom-strands",
+   "updatedAt": "2026-12-28T01:22:03Z",
+   "createdAt": "2026-12-28T01:21:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21116,
+   "title": "Use one two-variable quantum integer in eleven more files",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f8dfd81cca5a99da6180f0cb42e9431d1b172851",
+   "branch": "claude/project-thread-eajhj5",
+   "updatedAt": "2026-12-28T01:19:24Z",
+   "createdAt": "2026-12-28T01:19:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21115,
+   "title": "Prove that photon weights cannot absorb a local charge phase",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1d2f8bea6578fdfc684ca192026118153fd7496a",
+   "branch": "claude/project-thread-7slu9k",
+   "updatedAt": "2026-12-28T01:18:35Z",
+   "createdAt": "2026-12-28T01:18:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21114,
+   "title": "Retire the false Reeb-bundle volume conjecture to fsh-guts",
+   "stage": "draft",
+   "labels": [],
+   "head": "267cdc69c50e2ded13993011fe387bfdaad3ab9e",
+   "branch": "claude/retire-reeb-volume-g0novz",
+   "updatedAt": "2026-12-28T01:17:53Z",
+   "createdAt": "2026-12-28T01:17:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21104,
+   "title": "The first terms of the mass tower are not volumes: replace the false bridge conjecture",
+   "stage": "ready",
+   "labels": [],
+   "head": "d73805e147d296b691e990bfec688cc3239f3b64",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T01:17:36Z",
+   "createdAt": "2026-12-28T01:07:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "36af01e1517c8a6a7cee07b09d16a793305135b3",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T01:16:31Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21081,
+   "title": "Exchange in a trace action: one factor for like pairs means equal weights",
+   "stage": "ready",
+   "labels": [],
+   "head": "50434ebdf8b8834b03b8549ec3353eb4a81047b3",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T01:13:45Z",
+   "createdAt": "2026-12-27T23:43:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21110,
+   "title": "One Lean theorem stating every item for ten pages (chirality roots, closed chains, quantum Hodge square, sign channel, Dirac propagator)",
+   "stage": "draft",
+   "labels": [],
+   "head": "a47b117d63bda899edbbc981440f4f6dc765e9e5",
+   "branch": "claude/ten-more-pages-g0novz",
+   "updatedAt": "2026-12-28T01:12:05Z",
+   "createdAt": "2026-12-28T01:12:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "25116fa9c8a1bcaff3880da8c9939e994c740a29",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-28T01:11:50Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 19854,
+   "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dfbdd65c5f9722de32017bcce2ca77dc5963353e",
+   "branch": "claude/project-thread-6y4fbw",
+   "updatedAt": "2026-12-28T01:11:33Z",
+   "createdAt": "2026-12-26T12:28:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9zU5au7xcvGupEUnKLxcSe"
+   }
   },
   {
    "number": 21107,
@@ -100,67 +354,6 @@
    }
   },
   {
-   "number": 21101,
-   "title": "Correct the Garside volume claims (the closure is the Hopf link) and the faithfulness of the braid action",
-   "stage": "draft",
-   "labels": [],
-   "head": "6017f31b54b203323990bb1e4e7fdaf945cce6a1",
-   "branch": "claude/garside-hopf-link-g0novz",
-   "updatedAt": "2026-12-28T01:09:21Z",
-   "createdAt": "2026-12-28T01:05:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21104,
-   "title": "The first terms of the mass tower are not volumes: replace the false bridge conjecture",
-   "stage": "draft",
-   "labels": [],
-   "head": "d73805e147d296b691e990bfec688cc3239f3b64",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T01:07:53Z",
-   "createdAt": "2026-12-28T01:07:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 21086,
-   "title": "Prove that the complex volume of every hyperbolic manifold of finite volume is a value of the Rogers dilogarithm",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3915a4d7778363a4226cfb93defbb0a1be33ba02",
-   "branch": "claude/complex-volume-all-triangulations-2026-12-27",
-   "updatedAt": "2026-12-28T01:07:17Z",
-   "createdAt": "2026-12-27T23:53:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
-   "number": 21102,
-   "title": "Lie algebras of transitive groups on nearly K\u00e4hler 6-manifolds (Butruille, Theorem 1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4443ac8e6fbbc2ae58d055b62545d9d2a33b7880",
-   "branch": "claude/project-thread-e5cdx0-nk18",
-   "updatedAt": "2026-12-28T01:07:08Z",
-   "createdAt": "2026-12-28T01:07:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
    "number": 21100,
    "title": "ex:crossing-energy-trefoil: hadron binding on the pure-braid rule",
    "stage": "merge",
@@ -173,40 +366,6 @@
    "createdAt": "2026-12-28T01:02:36Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "475b02ed872cb09d69a56c51da32dfa0e32fba1f",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T01:01:09Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   }
-  },
-  {
-   "number": 21054,
-   "title": "Row F35: the sign of q\u2080 follows from the lepton relation",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2ca2dadfdd83c5f982c09a9218630b92a0a7ae1c",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T00:55:11Z",
-   "createdAt": "2026-12-27T22:48:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   }
   },
   {
    "number": 21097,
@@ -254,49 +413,6 @@
    }
   },
   {
-   "number": 19854,
-   "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "108543242f2d04c22efc3df853f20799ad4ebaf2",
-   "branch": "claude/project-thread-6y4fbw",
-   "updatedAt": "2026-12-28T00:48:12Z",
-   "createdAt": "2026-12-26T12:28:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9zU5au7xcvGupEUnKLxcSe"
-   }
-  },
-  {
-   "number": 20973,
-   "title": "Bring wording in line with nuclear isospin and the log-mass slope",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2e596a177496f5b6adc7aa0e7f5273da15edf8c5",
-   "branch": "claude/defsync-isospin-2026-12-27",
-   "updatedAt": "2026-12-28T00:46:01Z",
-   "createdAt": "2026-12-27T19:22:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21096,
-   "title": "Name the proton ratio as CAL 2 on the 11 other pages",
-   "stage": "ready",
-   "labels": [],
-   "head": "96e1ef9b2d2268d47d50e8fd534073e90799f536",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-28T00:45:52Z",
-   "createdAt": "2026-12-28T00:45:50Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21095,
    "title": "Probe: Lorenz (modular) knots, Markov-trace Jones vs hyperbolic volume (Bring tiling route)",
    "stage": "ready",
@@ -309,23 +425,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PRkctqhpxLtkwexu37SZD"
-   }
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8e8a6474e334fca06a3b73f3450c000feb548094",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-28T00:34:56Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
    }
   },
   {
@@ -377,48 +476,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWN5K7AQwGmkCJqtCN86SkS"
-   }
-  },
-  {
-   "number": 21091,
-   "title": "Lean placement by LCC Subclass QA: owner ruling, skill and requirement",
-   "stage": "ready",
-   "labels": [],
-   "head": "422e736f59962c60397b13fffdb8b97c50de9485",
-   "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-28T00:04:54Z",
-   "createdAt": "2026-12-28T00:04:54Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21077,
-   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
-   "stage": "ready",
-   "labels": [],
-   "head": "e3fbc26939ccff8ab15f742b7dd067f57d5ed152",
-   "branch": "claude/project-thread-0b94ow",
-   "updatedAt": "2026-12-27T23:48:54Z",
-   "createdAt": "2026-12-27T23:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
-   }
-  },
-  {
-   "number": 21081,
-   "title": "Exchange in a trace action: one factor for like pairs means equal weights",
-   "stage": "draft",
-   "labels": [],
-   "head": "6fd5f86d7af718750a6d7617fe7396cb13b7a4d8",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-27T23:46:43Z",
-   "createdAt": "2026-12-27T23:43:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
    }
   },
   {
@@ -798,27 +855,6 @@
    "createdAt": "2026-12-27T11:14:14Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "daf6df386202132c66b43ff8b73e87f7703ed8b8",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-27T11:09:25Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
