@@ -21,7 +21,7 @@
     "symmetric-group",
     "commutative-ring"
   ],
-  "leanRef": "qou:QOU.BraidKnot.SpechtSign.iso_specht_of_signVec_ring",
+  "leanRef": "qou:QOU.BraidKnot.SpechtHook.specht_recognition_every_item",
   "text": "specht-module-recognition.md",
   "provenance": "authored"
 }
