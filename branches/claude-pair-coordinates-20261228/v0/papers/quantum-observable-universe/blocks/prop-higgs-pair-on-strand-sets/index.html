@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:higgs-pair-on-strand-sets</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-pair-on-strand-sets",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-pair-on-strand-sets",
+  "kind": "proposition",
+  "title": "A left and a right doublet on the sets of isospin strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling"
+  ],
+  "cites": [
+    "references/baez-huerta2010",
+    "references/hall-harigaya2018"
+  ],
+  "tags": [
+    "electroweak",
+    "left-right",
+    "higgs",
+    "strand-sets"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsPairOnStrandSets.higgs_pair",
+  "text": "higgs-pair-on-strand-sets.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-higgs-pair-on-strand-sets/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:higgs-pair-on-strand-sets</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-higgs-pair-on-strand-sets</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:higgs-pair-on-strand-sets">en/quantum-observable-universe/#prop:higgs-pair-on-strand-sets</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.94</span> <strong>A left and a right doublet on the sets of isospin strands.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. Take the free module on the <code class="language-math math-inline">32</code> <a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">sets of strands</a>, with the colour strands <code class="language-math math-inline">0, 1, 2</code> and the isospin strands <code class="language-math math-inline">3, 4</code>, and let <code class="language-math math-inline">n_i</code> be <code class="language-math math-inline">1</code> if strand <code class="language-math math-inline">i</code> is present and <code class="language-math math-inline">0</code> if not. Let <code class="language-math math-inline">L_+</code> move strand <code class="language-math math-inline">4</code> to the place of strand <code class="language-math math-inline">3</code>, and let <code class="language-math math-inline">L_-</code> move it back. Let <code class="language-math math-inline">D_+</code> add both isospin strands to a state that has neither, and let <code class="language-math math-inline">D_-</code> remove both. Each operator is zero on every other state. Let <code class="language-math math-inline">S</code> add strand <code class="language-math math-inline">4</code> if it is absent and remove it if it is present. In adding or removing the pair, and in <code class="language-math math-inline">S</code>, signs are chosen so that no sign appears.</p>
+<ol>
+<li><strong>Two isospins.</strong> <code class="language-math math-inline">[L_+, L_-] = n_3 - n_4 = 2T_3^L</code> and <code class="language-math math-inline">[D_+, D_-] = n_3 + n_4 - 1 = 2T_3^R</code>. The operators <code class="language-math math-inline">L_\pm</code> commute with <code class="language-math math-inline">D_\pm</code>.</li>
+<li><strong>The exchange.</strong> <code class="language-math math-inline">S^2 = 1</code>, <code class="language-math math-inline">S L_\pm S = D_\pm</code>, and <code class="language-math math-inline">S</code> exchanges the values of <code class="language-math math-inline">T_3^L</code> and <code class="language-math math-inline">T_3^R</code>.</li>
+<li><strong>The charges.</strong> Put <code class="language-math math-inline">X = \tfrac12 - \tfrac13(n_0 + n_1 + n_2)</code> and <code class="language-math math-inline">Y = T_3^R + X</code>, read free of fractions for <code class="language-math math-inline">6X</code> and <code class="language-math math-inline">6Y</code>. Then <code class="language-math math-inline">Y = -\tfrac13(n_0 + n_1 + n_2) + \tfrac12(n_3 + n_4)</code>, the sum of the hypercharges of the strands.</li>
+<li><strong>The pair.</strong> <code class="language-math math-inline">X = \tfrac12</code> exactly for the four states without a colour strand. Among these, the two states with one isospin strand have <code class="language-math math-inline">T_3^R = 0</code>, <code class="language-math math-inline">T_3^L = \pm\tfrac12</code> and <code class="language-math math-inline">Y = \tfrac12</code>. The empty set and the set <code class="language-math math-inline">\{3, 4\}</code>, in this order, have <code class="language-math math-inline">T_3^L = 0</code> and <code class="language-math math-inline">T_3^R = \mp\tfrac12</code>. The empty set is the only one of the four with <code class="language-math math-inline">Y = 0</code>.</li>
+<li><strong>The conjugate exchange.</strong> Changing the presence of the four strands <code class="language-math math-inline">0, 1, 2, 4</code> exchanges <code class="language-math math-inline">T_3^L</code> and <code class="language-math math-inline">T_3^R</code> and replaces <code class="language-math math-inline">X</code> by <code class="language-math math-inline">-X</code>. It keeps the parity of the number of strands.</li>
+<li><strong>What the empty set leaves unbroken.</strong> For <code class="language-math math-inline">y \in R^5</code> the charge <code class="language-math math-inline">\sum_i y_i\,(2n_i - 1)</code> vanishes on the empty set if and only if <code class="language-math math-inline">\sum_i y_i = 0</code>.</li>
+<li><strong>A strand and its dual.</strong> Take instead a single strand or its dual as a weight <code class="language-math math-inline">\pm e_i</code> of the charges in <a href="../../../../../en/quantum-observable-universe/#prop:left-right-one-coupling">the left--right proposition</a>. If <code class="language-math math-inline">Y = \pm\tfrac12</code>, then <code class="language-math math-inline">X = 0</code>, <code class="language-math math-inline">T_3^R = Y</code>, and <code class="language-math math-inline">T_3^L</code> is <code class="language-math math-inline">\tfrac12</code> or <code class="language-math math-inline">-\tfrac12</code>.</li>
+</ol>
+<p>By item 4 the exterior algebra of the two isospin strands, <code class="language-math math-inline">\Lambda^\bullet V = \Lambda^1 V \oplus (\Lambda^0 V \oplus \Lambda^2 V)</code>, is a left doublet together with a right doublet. The left one has the charges of the Higgs doublet of the Standard Model. The <code class="language-math math-inline">-1</code> in <code class="language-math math-inline">2T_3^R</code> is not a choice: the commutator in item 1 produces it.</p>
+<p>If the empty set condenses, item 6 says which charges survive: those that add up to zero over the strands. Hypercharge is one of them, and <code class="language-math math-inline">B - L</code> is not. No permutation of the strands moves the empty set.</p>
+<p>Items 4 and 7 are two readings of a doublet with <code class="language-math math-inline">Y = \tfrac12</code>. Below the left--right stage they have the same charges. As a set of strands the doublet has a partner. As a strand with its dual it is part of a bidoublet of the two isospins, which contains no partner and does not break <code class="language-math math-inline">B - L</code>. The proposition does not say which reading the Higgs field follows.</p>
+<p>The exchange <code class="language-math math-inline">S</code> changes the number of strands by one. The gauge transformations of <code class="language-math math-inline">\mathrm{SO}(10)</code> are generated by products of two operators that each add or remove a strand <span class="cite" data-keys="baez-huerta2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baez-huerta2010/">Baez and Huerta 2010</a>]</span>, so they never do this. So <code class="language-math math-inline">S</code> itself is not a gauge transformation. The change in item 5 is one, up to phases of the states: it reverses the signs of four of the five coordinates, an even number, and such changes belong to the Weyl group of <code class="language-math math-inline">\mathrm{SO}(10)</code>. It takes <code class="language-math math-inline">\{3\}</code> and <code class="language-math math-inline">\{4\}</code> to the complements of <code class="language-math math-inline">\varnothing</code> and <code class="language-math math-inline">\{3, 4\}</code>. A complement carries the opposite charges, so <code class="language-math math-inline">H_L</code> goes to the conjugate of <code class="language-math math-inline">H_R</code>, and the lengths <code class="language-math math-inline">|H_L|^2</code> and <code class="language-math math-inline">|H_R|^2</code> are exchanged. This is the charge conjugation inside <code class="language-math math-inline">\mathrm{SO}(10)</code> that Hall and Harigaya use <span class="cite" data-keys="hall-harigaya2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hall-harigaya2018/">Hall and Harigaya 2018</a>]</span>. The gauge group of the left--right stage does not contain it.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/higgs-pair-on-strand-sets.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/higgs-pair-on-strand-sets.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:higgs-pair-on-strand-sets</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A left and a right doublet on the sets of isospin strands</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li><li>papers/quantum-observable-universe/blocks/prop-left-right-one-coupling</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/baez-huerta2010</li><li>references/hall-harigaya2018</li></ul></dd>
+<dt>tags</dt><dd><ul><li>electroweak</li><li>left-right</li><li>higgs</li><li>strand-sets</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.HiggsPairOnStrandSets.higgs_pair</dd>
+<dt>text</dt><dd>higgs-pair-on-strand-sets.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

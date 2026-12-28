@@ -1,0 +1,496 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0611181v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0611181v2#definition:1",
+   "kind": "definition",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.framedValue_eq_chainJones",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/WhiteheadChainLink.lean",
+      "line": 204
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.WhiteheadChainLink",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.WhiteheadChainLink/QOU.Knot.WhiteheadChain.framedValue_eq_chainJones",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen's formula is the coloured Jones polynomial of the Whitehead chain.** Let `w` be any\ncomposition of tangles with at least one belt and one clasp, and `W_{a,b,c,d}` its closure, with\n`a` twists (counted with sign), `b` belts, `c` clasps and `d` mirror clasps. The state sum of the diagram\nin the `N`-coloured `U_q(sl₂)` model, with framing zero on every component, is `[N] · chainJones`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "Introduction",
+   "sectionFile": "sections/sec-000-introduction.md",
+   "excerpt": {
+    "text": "For integers a, b, c, d with b >= 1 and c, d >= 0, the Whitehead chain W_{a,b,c,d} is the closure of a composition of a twists (mirror twists if a < 0), b belts, c clasps and d mirror clasps.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0611181v2#lemma:1",
+   "kind": "lemma",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.lemma_1_one_belt",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma1OneBelt.lean",
+      "line": 20
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma1OneBelt",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma1OneBelt/QOU.Knot.WhiteheadChain.lemma_1_one_belt",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 1, one belt.** For every `a ∈ ℤ` and `c, d ≥ 0`,\n`J_N(W_{a,1,c,d})(e^{2πi/N}) = φ_N Σ_{n<N} (2n+1) χ_{N,n}^{4a−c+d} (Σ_{k<N−n} S_{n,k})^{c+d}`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.lemma_1_odd",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma1Odd.lean",
+      "line": 21
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma1Odd",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma1Odd/QOU.Knot.WhiteheadChain.lemma_1_odd",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 1, at least two belts, `N = 2M + 1`**:\n`J_N(W_{a,b,c,d})(e^{2πi/N}) = φ_N N^b χ_{N,M}^{4a−c+d} (Σ_{k≤M} S_{M,k})^{c+d}`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.lemma_1_even",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma1Even.lean",
+      "line": 20
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma1Even",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma1Even/QOU.Knot.WhiteheadChain.lemma_1_even",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 1, at least two belts, `N` even**: the value is zero."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "Proof of the main theorem",
+   "sectionFile": "sections/sec-001-proof-of-the-main-theorem.md",
+   "excerpt": {
+    "text": "At exp(2 pi i/N) the coloured Jones polynomial of W_{a,1,c,d} is an explicit phase times a sum over n of (2n+1) chi^(4a-c+d) (sum over k of S_{n,k})^(c+d); for b >= 2 it is zero for even N and one such term for odd N.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0611181v2#lemma:2",
+   "kind": "lemma",
+   "number": "2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.lemma_2b",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma2b.lean",
+      "line": 26
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2b",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2b/QOU.Knot.WhiteheadChain.lemma_2b",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 2 (b).** Let `1/2 < δ < 1`. There are `C, ε > 0` such that\n`S_{n,k} / S̃_N < C exp(−ε N^{2δ−1})` for all large `N` and all `n`, `k` with\n`|n − ⌊N/2⌋| + |k − ⌊N/4⌋| ≥ N^δ`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.lemma_2a",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma2a.lean",
+      "line": 29
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a/QOU.Knot.WhiteheadChain.lemma_2a",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 2 (a).** Let `1/2 < δ < 2/3`, and let `x = n − ⌊N/2⌋`, `y = k − ⌊N/4⌋` be\nthe signed distances from the centre. If `|x| + |y| < N^δ`, then `S_{n,k} / S̃_N = exp(−(π/N)(x² +\n2xy + 2y²)) + O(N^{3δ−2})`, uniformly in `n` and `k`.\n\nThe source writes this with the absolute values of `x` and `y`. That is correct only if `xy ≥ 0`:\nthe second derivative at the centre gives the term `2xy` with its sign."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "Proof of the main theorem",
+   "sectionFile": "sections/sec-001-proof-of-the-main-theorem.md",
+   "excerpt": {
+    "text": "(a) Within distance N^delta of the centre (N/2, N/4), S_{n,k} divided by its central value is a Gaussian up to O(N^(3 delta - 2)). (b) Outside, it is at most C exp(-epsilon N^(2 delta - 1)).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0611181v2#lemma:3",
+   "kind": "lemma",
+   "number": "3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.lemma_3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma3.lean",
+      "line": 24
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma3",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma3/QOU.Knot.WhiteheadChain.lemma_3",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 3, with its constant.** The central term\n`S̃_N = S_{⌊N/2⌋,⌊N/4⌋}` satisfies `log S̃_N = (4N/π) Λ(π/4) − ½ log(2N) + o(1)`; here\n`4 Λ(π/4) = 2 Cl₂(π/2)`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "Proof of the main theorem",
+   "sectionFile": "sections/sec-001-proof-of-the-main-theorem.md",
+   "excerpt": {
+    "text": "The central value of S_{n,k} is asymptotic to exp((4N/pi) Lambda(pi/4) - (1/2) log 2N).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0611181v2#lemma:4",
+   "kind": "lemma",
+   "number": "4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.lemma_4",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma4.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma4",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma4/QOU.Knot.WhiteheadChain.lemma_4",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 4.** For every `a ∈ ℤ` and `c + d ≥ 1` there is a constant `C ≠ 0` with\n`J_N(W_{a,1,c,d})(e^{2πi/N}) ∼ C N^{(c+d+3)/2} S̃_N^{c+d} e^{i CS N/(2π)}`. The source leaves out\nthe factor `N` in the last exponent, which its main theorem has."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "Proof of the main theorem",
+   "sectionFile": "sections/sec-001-proof-of-the-main-theorem.md",
+   "excerpt": {
+    "text": "For one belt the coloured Jones polynomial is asymptotic to a nonzero constant times N^((c+d+3)/2), the (c+d)-th power of the central value, and the phase of CS.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0611181v2#lemma:5",
+   "kind": "lemma",
+   "number": "5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.lemma_5",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma5.lean",
+      "line": 26
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma5",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma5/QOU.Knot.WhiteheadChain.lemma_5",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 5.** For `b ≥ 2` and odd `N`, `J_N(W_{a,b,c,d})(e^{2πi/N}) ∼ exp(−(c+d)\nlog √2 + (4a+3c−3d)πi/4) N^{(c+d+2b)/2} S̃_N^{c+d} e^{i CS N/(2π)}`. The source leaves out the\nfactor `N` in the last exponent, which its main theorem has."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "Proof of the main theorem",
+   "sectionFile": "sections/sec-001-proof-of-the-main-theorem.md",
+   "excerpt": {
+    "text": "For b >= 2 and odd N the same holds with the power N^((c+d+2b)/2) and an explicit constant.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0611181v2#theorem:1",
+   "kind": "theorem",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.main_theorem_many_belts",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/MainTheoremManyBelts.lean",
+      "line": 30
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremManyBelts",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremManyBelts/QOU.Knot.WhiteheadChain.main_theorem_many_belts",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 5 and the main theorem for at least two belts.** For `b ≥ 2`, every\n`a ∈ ℤ` and `c, d ≥ 0`, along the odd numbers `N = 2M + 1`,\n`J_N(W_{a,b,c,d})(e^{2πi/N}) = E' N^b exp((Vol + i CS) N/(2π)) (1 + o(1))` with the constant\n`E' = constMany a c d ≠ 0`. For even `N` the value is zero (`lemma_1_even`)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.main_theorem_one_belt",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/MainTheoremOneBelt.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremOneBelt",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremOneBelt/QOU.Knot.WhiteheadChain.main_theorem_one_belt",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 4 and the main theorem for one belt.** For every `a ∈ ℤ` and `c + d ≥ 1`,\n`J_N(W_{a,1,c,d})(e^{2πi/N}) = E' N^{3/2} exp((Vol + i CS) N/(2π)) (1 + o(1))` with the constant\n`E' = constOne a c d ≠ 0`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Main theorem (without a number in the source)",
+   "section": "Introduction",
+   "sectionFile": "sections/sec-000-introduction.md",
+   "excerpt": {
+    "text": "The normalised N-coloured Jones polynomial of W_{a,b,c,d} at exp(2 pi i/N) is asymptotic to exp((1/(2 pi)) ((Vol + i CS) N + D log N + E)); for b >= 2 along odd N. So the volume conjecture holds for b = 1, and along odd N for b >= 2.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0611181v2#definition:1",
+    "kind": "definition",
+    "status": "proved",
+    "number": "1",
+    "lean": [
+     {
+      "name": "QOU.Knot.WhiteheadChain.framedValue_eq_chainJones",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.WhiteheadChainLink/QOU.Knot.WhiteheadChain.framedValue_eq_chainJones"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0611181v2#theorem:1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1",
+    "lean": [
+     {
+      "name": "QOU.Knot.WhiteheadChain.main_theorem_many_belts",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremManyBelts/QOU.Knot.WhiteheadChain.main_theorem_many_belts"
+     },
+     {
+      "name": "QOU.Knot.WhiteheadChain.main_theorem_one_belt",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremOneBelt/QOU.Knot.WhiteheadChain.main_theorem_one_belt"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0611181v2#lemma:1",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "1",
+    "lean": [
+     {
+      "name": "QOU.Knot.WhiteheadChain.lemma_1_one_belt",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma1OneBelt/QOU.Knot.WhiteheadChain.lemma_1_one_belt"
+     },
+     {
+      "name": "QOU.Knot.WhiteheadChain.lemma_1_odd",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma1Odd/QOU.Knot.WhiteheadChain.lemma_1_odd"
+     },
+     {
+      "name": "QOU.Knot.WhiteheadChain.lemma_1_even",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma1Even/QOU.Knot.WhiteheadChain.lemma_1_even"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0611181v2#lemma:2",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "2",
+    "lean": [
+     {
+      "name": "QOU.Knot.WhiteheadChain.lemma_2b",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2b/QOU.Knot.WhiteheadChain.lemma_2b"
+     },
+     {
+      "name": "QOU.Knot.WhiteheadChain.lemma_2a",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a/QOU.Knot.WhiteheadChain.lemma_2a"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0611181v2#lemma:3",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "3",
+    "lean": [
+     {
+      "name": "QOU.Knot.WhiteheadChain.lemma_3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma3/QOU.Knot.WhiteheadChain.lemma_3"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0611181v2#lemma:4",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "4",
+    "lean": [
+     {
+      "name": "QOU.Knot.WhiteheadChain.lemma_4",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma4/QOU.Knot.WhiteheadChain.lemma_4"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0611181v2#lemma:5",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "5",
+    "lean": [
+     {
+      "name": "QOU.Knot.WhiteheadChain.lemma_5",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma5/QOU.Knot.WhiteheadChain.lemma_5"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 41,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 16,
+     "href": "https://github.com/litlfred/qou/tree/479dc8a542be90b072358ca9a9642a78e92f6dcc/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 14,
+     "href": "https://github.com/litlfred/qou/tree/479dc8a542be90b072358ca9a9642a78e92f6dcc/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/479dc8a542be90b072358ca9a9642a78e92f6dcc/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/479dc8a542be90b072358ca9a9642a78e92f6dcc/folio/quantum-observable-universe/mass-archimedean-realisation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/479dc8a542be90b072358ca9a9642a78e92f6dcc/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadVolumeConjecture",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/479dc8a542be90b072358ca9a9642a78e92f6dcc/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadVolumeConjecture"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/479dc8a542be90b072358ca9a9642a78e92f6dcc/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/479dc8a542be90b072358ca9a9642a78e92f6dcc/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Proof of the volume conjecture for Whitehead chains",
+  "reference": "vanderveen2008",
+  "authors": [
+   "Roland van der Veen"
+  ],
+  "issued": "2008",
+  "container": "Algebraic & Geometric Topology",
+  "url": "https://arxiv.org/abs/math/0611181"
+ }
+}

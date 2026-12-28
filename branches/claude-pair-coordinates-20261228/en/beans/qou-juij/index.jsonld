@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-juij",
+  "dcterms:title": "Settle the surreal-appendix premises (Conway/Ehrlich/Robinson/Kashaev) and the Reeb ε premises",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-28T13:27:34Z",
+  "dcterms:modified": "2026-12-28T13:27:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-juij--settle-the-surreal-appendix-premises-conwayehrlich.md"
+  },
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are open and name a source:\n- QOU.AppendixSurreals.{ArchimedeanIsStandardPart, HahnSubstrate, KashaevSurreal, OnPModularHecke}: 2 users each, in QOU/Observations/Conjectures.lean.\n- QOU.AlgebraicSubstrate.{ReebPositive, ArchimedeanInfinitesimal}: 0 users, in reeb-epsilon.lean and QOU/BringsSurface/ReebEpsilon.lean.\nFor each one, decide whether it states a published theorem (then prove it in Lean and discharge it) or is a conjecture of this paper (then derive or refute it, or mark it as a conjecture with a tracking bean).\n\n## 2026-12-28 13:28Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo)."
+}
