@@ -35,7 +35,7 @@ the proton–muon–`alpha` triangle (see `docs/audits/2026-12-15-proton-law-pla
    `t(z) = 1 - p * (2 + p^2) * z + p^2 * (1 + p^2) * z^2 = (1 - p * z) * (1 - p * (1 + p^2) * z)`.
    At the Jones–Markov point `z_D = q^3 / (q^2 + 1)` (`p * (1 + p^2) * z_D = 1`), proves
    **simultaneously** that `t(z_D) = 0` (the open tension `y_{(1^3)}(z_D) = 0`) AND
-   `t'(z_D) = -p^3 = -q^{-3}` (the exact derivative of `conj:proton-normaliser-kl-coordinate`).
+   `t'(z_D) = -p^3 = -q^{-3}` (the exact derivative of the sign-block trace).
    At the `sl_3` colour skein point `z_col = q^3 / [3]_q` (`p * (1 + p^2 + p^4) * z_col = 1`),
    proves `[3]_q^3 * t(z_col) = P_{S_3}(p^2) = c_sign(q)` (exact colour-factor closure).
 4. **Pillar 4 (`dglz_amphicheiral_parity_projection_and_s2_bracket`):**
@@ -194,7 +194,7 @@ theorem c_sign_poincare_and_inverse_plancherel
       _ = q ^ 6 * poincareS3 p := by rw [h1]
   exact ⟨h1, h2, h3, h4, h5, h6⟩
 
-/-- **Pillar 2 (Uniqueness of Exponent `k = -3` & Bar-Involution Split in `conj:proton-normaliser-kl-coordinate`):**
+/-- **Pillar 2 (Uniqueness of Exponent `k = -3` & Bar-Involution Split, compare `prop:sign-line-bar-normaliser`):**
 In every strictly ordered commutative ring `R` with `q * p = 1` and `1 < q`:
 1. At `k = -3`, `P_{S_3}(p^2) = p^3 * [3]_q!` has unit constant term `P_{S_3}(0) = 1` and lies
    strictly inside `(1, 6)` (`1 < P_{S_3}(p^2) < 6`).
@@ -300,7 +300,7 @@ Over every commutative ring `R` with `q * p = 1`:
    `signAntisymMarkovTrace q p z = (1 - p * z) * (1 - p * (1 + p^2) * z)`.
 2. **At the Jones–Markov point `z_D = q^3 / (q^2 + 1)`** (cleared `p * (1 + p^2) * z_D = 1`):
    - `signAntisymMarkovTrace q p z_D = 0` (**exact `y_{(1^3)}(z_D) = 0` vanishing tension!**),
-   - `signAntisymMarkovDeriv p z_D = -p^3` (**exact `-q^{-3}` slope of `conj:proton-normaliser-kl-coordinate`!**).
+   - `signAntisymMarkovDeriv p z_D = -p^3` (**exact `-q^{-3}` slope of the sign-block trace!**).
 3. **At the `sl_3` colour skein point `z_col = q^3 / [3]_q`** (cleared `p * (1 + p^2 + p^4) * z_col = 1`):
    `(q^2 + 1 + p^2)^3 * signAntisymMarkovTrace q p z_col = poincareS3 p`
    (i.e. `[3]_q^3 * tr_{z_col}(x_-) = c_sign(q) = [3]_q! / q^3`, exact colour-factor closure!). -/
