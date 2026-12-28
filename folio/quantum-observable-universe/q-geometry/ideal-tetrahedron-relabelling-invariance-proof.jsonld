@@ -18,8 +18,7 @@
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
   ],
   "cites": [
-    "references/thurston1978",
-    "references/milnor1982"
+    "references/thurston1978"
   ],
   "text": "ideal-tetrahedron-relabelling-invariance-proof.md",
   "provenance": "authored"

@@ -10,4 +10,4 @@ $$
   \mathcal{L}_q\big|_{\text{instanton}} = c_2(A) + \psi^* \otimes \mathcal{D}_\nabla\psi.
 $$
 
-There are no dynamical gauge degrees of freedom beyond topology. All physics lies in the matter equation $\mathcal{D}_\nabla\psi = 0$. The wavefront is determined by the background topology, dictating the Green's function of $\mathcal{D}_\nabla$.
+There are no dynamical gauge degrees of freedom beyond topology, so the dynamics lies in the matter equation $\mathcal{D}_\nabla\psi = 0$. The background topology determines the wavefront and the Green's function of $\mathcal{D}_\nabla$.

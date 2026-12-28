@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gluing-criterion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gluing-criterion",
+  "kind": "proposition",
+  "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gluing-criterion"
+  ],
+  "cites": [
+    "references/futer-gueritaud-angled",
+    "references/martelli2016",
+    "references/thurston1978"
+  ],
+  "tags": [
+    "gluing-equations",
+    "ideal-triangulation",
+    "hyperbolic-structure",
+    "completeness",
+    "holonomy",
+    "five-two"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.Angled.gluing_criterion",
+  "text": "gluing-criterion.md",
+  "provenance": "authored"
+}

@@ -91,4 +91,36 @@ theorem mixed_chirality_obstruction_delta_sq {A₁ A₂ B : Type*} [CommRing A�
     rw [map_pow, h, map_sub, map_pow, map_ofNat] at this
     linear_combination -this
 
+/-- **Chirality per component, and the gluing obstruction.**
+1. A pair is a root of `δ` in `A₁ × A₂` exactly when each entry is a root of the entry of `δ`.
+2. If `u` is a root, `-u - δ` is a root and is inverse to `u`; over a domain there is no third.
+3. A ring map from `A₁ × A₂` to a domain kills one factor.
+4. If two roots `u`, `v` over a domain agree on the first component and are partners on the second,
+   then `2u + δ = u - u⁻¹` restricts to `0` on one component, and `δ² = 4` there. -/
+theorem component_chirality_gluing {A₁ A₂ : Type*} [CommRing A₁] [CommRing A₂] :
+    (∀ δ u : A₁ × A₂, IsRoot δ u ↔ IsRoot δ.1 u.1 ∧ IsRoot δ.2 u.2) ∧
+    ((∀ {T : Type*} [CommRing T] {δ u : T}, IsRoot δ u → IsRoot δ (-u - δ) ∧ u * (-u - δ) = 1) ∧
+      ∀ {B : Type*} [CommRing B] [IsDomain B] {δ u v : B}, IsRoot δ u →
+        (IsRoot δ v ↔ v = u ∨ v = -u - δ)) ∧
+    (∀ {D : Type*} [CommRing D] [IsDomain D] (f : A₁ × A₂ →+* D), f (1, 0) = 0 ∨ f (0, 1) = 0) ∧
+    ∀ {B : Type*} [CommRing B] [IsDomain B] (g₁ : B →+* A₁) (g₂ : B →+* A₂) {δ u v : B},
+      IsRoot δ u → IsRoot δ v → g₁ v = g₁ u → g₂ v = g₂ (-u - δ) →
+        2 * u + δ = u - (-u - δ) ∧
+        (g₁ (2 * u + δ) = 0 ∧ g₁ δ ^ 2 = 4 ∨ g₂ (2 * u + δ) = 0 ∧ g₂ δ ^ 2 = 4) := by
+  refine ⟨root_prod_iff, ⟨fun {T _ δ u} h => ⟨partner_isRoot h, ?_⟩, fun {B _ _ δ u v} hu =>
+    ⟨root_eq_or_partner hu, ?_⟩⟩, fun f => ringHom_prod_kills_factor f, ?_⟩
+  · unfold IsRoot at h
+    linear_combination -h
+  · rintro (rfl | rfl)
+    · exact hu
+    · exact partner_isRoot hu
+  · intro B _ _ g₁ g₂ δ u v hu hv h₁ h₂
+    have key : δ ^ 2 = (2 * u + δ) ^ 2 + 4 := by
+      unfold IsRoot at hu
+      linear_combination -4 * hu
+    refine ⟨by ring, (mixed_chirality_obstruction g₁ g₂ hu hv h₁ h₂).imp (fun h => ⟨h, ?_⟩)
+      fun h => ⟨h, ?_⟩⟩
+    · rw [← map_pow, key, map_add, map_pow, h, map_ofNat]; ring
+    · rw [← map_pow, key, map_add, map_pow, h, map_ofNat]; ring
+
 end QOU.Core.ComponentChirality

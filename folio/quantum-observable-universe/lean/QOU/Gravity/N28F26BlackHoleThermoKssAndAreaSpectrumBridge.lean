@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
 
 set_option autoImplicit false
 
@@ -43,9 +44,9 @@ zero global instances, `fake_retirements = 0`).
    Penrose rotational extraction bound `M_g² ≤ 2 M_irr² ≤ 2 M_g²` (`2 M_irr² = M_g² ↔ a = M_g`),
    and `G_N`-free Hawking binary merger area theorem `A_f ≥ A_1 + A_2 ↔ M_f² ≥ M_1² + M_2²`.
 5. **`suq2_all_spin_bar_even_monotonicity_and_universal_area_gap`** (`[IsStrictOrderedRing K]`):
-   Using the exact Chebyshev recurrence `qNat q qi (n + 2) = [2]_q qNat q qi (n + 1) - qNat q qi n`
-   for ALL `n = 2j + 1 ∈ ℕ`: proves exact `N32` bar-evenness `qNat qi q n = qNat q qi n`, classical
-   limit `qNat 1 1 n = n`, telescoping increment `Δ_{n+1} = Δ_n + |Q| [n+1]_q`, universal lower
+   Using the exact Chebyshev recurrence `qInt (q + qi) (n + 2) = [2]_q qInt (q + qi) (n + 1) - qInt (q + qi) n`
+   for ALL `n = 2j + 1 ∈ ℕ`: proves exact `N32` bar-evenness `qInt (qi + q) n = qInt (q + qi) n`, classical
+   limit `qInt (1 + 1) n = n`, telescoping increment `Δ_{n+1} = Δ_n + |Q| [n+1]_q`, universal lower
    bounds `2 (Δ_n - 1) ≥ n(n+1) |Q|`, `6 ([n]_q - n) ≥ n(n² - 1) |Q|`, and universal strict
    `SU_q(2)` quantum-area excess `3 (([n]_q² - 1) - (n² - 1)) ≥ n² (n² - 1) |Q| > 0` for ALL `n ≥ 2` (`j ≥ 1/2`) and ALL `q > 1`.
 6. **`suq2_low_spin_exact_h2_area_polynomials_and_f5_n64_lock`** (`[CommRing R]`):
@@ -82,6 +83,8 @@ zero global instances, `fake_retirements = 0`).
 
 namespace QOU.Gravity.N28F26BlackHoleThermoKssAndAreaSpectrumBridge
 
+open MathlibExt.QuantumSixJ (qInt)
+
 /-! ## §0. Constructive `SU_q(2)` Chebyshev Quantum Integers & Algebraic Helpers -/
 
 section Helpers
@@ -89,22 +92,11 @@ section Helpers
 /-- Skein deformation parameter `h = q - qi`. -/
 def hSkein {R : Type*} [CommRing R] (q qi : R) : R := q - qi
 
-/-- Quantum two `[2]_q = q + qi`. -/
-def qTwo {R : Type*} [CommRing R] (q qi : R) : R := q + qi
-
 /-- `N64` bulk gap `|Q| = q + qi - 2`. -/
 def bulkGap {R : Type*} [CommRing R] (q qi : R) : R := q + qi - 2
 
 /-- `F14` gravity cell `S_cell = qi³ (q - 1)²`. -/
 def sCell {R : Type*} [CommRing R] (q qi : R) : R := qi ^ 3 * (q - 1) ^ 2
-
-/-- Chebyshev quantum integer `[n]_q` defined constructively over any `[CommRing R]` by
-`[0]_q = 0`, `[1]_q = 1`, `[n + 2]_q = [2]_q [n + 1]_q - [n]_q`.
-Automatically satisfies `N32` bar-evenness `[n]_{qi} = [n]_q` for all `n : ℕ`. -/
-def qNat {R : Type*} [CommRing R] (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => qTwo q qi * qNat q qi (n + 1) - qNat q qi n
 
 /-- Left cancellation by a strictly positive element in `[IsStrictOrderedRing K]`. -/
 private lemma pos_mul_cancel_left {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -130,57 +122,46 @@ private lemma hSkein_pos_of_gt_one {K : Type*} [CommRing K] [LinearOrder K] [IsS
   have hpos : 0 < q ^ 2 - 1 := by nlinarith only [hq1]
   exact pos_of_mul_pos_right (by rw [hmul]; exact hpos) hq0.le
 
-/-- Exact `N32` bar-evenness of `qNat q qi n` for every `n : ℕ`. -/
-private lemma qNat_bar_even {R : Type*} [CommRing R] (q qi : R) :
-    ∀ n : ℕ, qNat qi q n = qNat q qi n
-  | 0 => rfl
-  | 1 => rfl
+/-- Classical limit `qInt (1 + 1) n = n` for every `n : ℕ`. -/
+private lemma qInt_classical {R : Type*} [CommRing R] :
+    ∀ n : ℕ, qInt ((1 : R) + 1) n = (n : R)
+  | 0 => by simp [qInt]
+  | 1 => by simp [qInt]
   | n + 2 => by
-      simp only [qNat, qNat_bar_even q qi n, qNat_bar_even q qi (n + 1)]
-      have hcomm : qTwo qi q = qTwo q qi := by unfold qTwo; ring
-      rw [hcomm]
-
-/-- Classical limit `qNat 1 1 n = n` for every `n : ℕ`. -/
-private lemma qNat_classical {R : Type*} [CommRing R] :
-    ∀ n : ℕ, qNat (1 : R) 1 n = (n : R)
-  | 0 => by simp [qNat]
-  | 1 => by simp [qNat]
-  | n + 2 => by
-      simp only [qNat, qNat_classical n, qNat_classical (n + 1)]
-      unfold qTwo
+      simp only [qInt, qInt_classical n, qInt_classical (n + 1)]
       push_cast
       ring
 
 /-- Telescoping increment identity:
 `([n + 2]_q - [n + 1]_q) = ([n + 1]_q - [n]_q) + |Q| * [n + 1]_q`. -/
-private lemma qNat_step_recurrence {R : Type*} [CommRing R] (q qi : R) (n : ℕ) :
-    qNat q qi (n + 2) - qNat q qi (n + 1) =
-      (qNat q qi (n + 1) - qNat q qi n) + bulkGap q qi * qNat q qi (n + 1) := by
-  simp only [qNat]; unfold qTwo bulkGap; ring
+private lemma qInt_step_recurrence {R : Type*} [CommRing R] (q qi : R) (n : ℕ) :
+    qInt (q + qi) (n + 2) - qInt (q + qi) (n + 1) =
+      (qInt (q + qi) (n + 1) - qInt (q + qi) n) + bulkGap q qi * qInt (q + qi) (n + 1) := by
+  simp only [qInt]; unfold bulkGap; ring
 
 /-- Mutual induction for `[n]_q ≥ n`, `2 * (([n + 1]_q - [n]_q) - 1) ≥ n * (n + 1) * |Q|`,
 and `6 * ([n]_q - n) ≥ n * (n² - 1) * |Q|` for all `n : ℕ` whenever `0 ≤ |Q|`. -/
-private lemma qNat_universal_bounds_aux {K : Type*} [CommRing K] [LinearOrder K]
+private lemma qInt_universal_bounds_aux {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] {q qi : K} (hQnn : 0 ≤ bulkGap q qi) :
     ∀ n : ℕ,
-      (n : K) ≤ qNat q qi n ∧
-      (n : K) * ((n : K) + 1) * bulkGap q qi ≤ 2 * (qNat q qi (n + 1) - qNat q qi n - 1) ∧
-      (n : K) * ((n : K) ^ 2 - 1) * bulkGap q qi ≤ 6 * (qNat q qi n - (n : K))
+      (n : K) ≤ qInt (q + qi) n ∧
+      (n : K) * ((n : K) + 1) * bulkGap q qi ≤ 2 * (qInt (q + qi) (n + 1) - qInt (q + qi) n - 1) ∧
+      (n : K) * ((n : K) ^ 2 - 1) * bulkGap q qi ≤ 6 * (qInt (q + qi) n - (n : K))
   | 0 => by
-      simp only [qNat, Nat.cast_zero, zero_mul, sub_zero, sub_self, mul_zero, le_refl, and_self]
+      simp only [qInt, Nat.cast_zero, zero_mul, sub_zero, sub_self, mul_zero, le_refl, and_self]
   | n + 1 => by
-      obtain ⟨hge, hstep, hval⟩ := qNat_universal_bounds_aux hQnn n
+      obtain ⟨hge, hstep, hval⟩ := qInt_universal_bounds_aux hQnn n
       have hn1_nn : (0 : K) ≤ (n : K) + 1 := add_nonneg (Nat.cast_nonneg n) zero_le_one
       have hnn : (0 : K) ≤ (n : K) * ((n : K) + 1) * bulkGap q qi :=
         mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hn1_nn) hQnn
-      have hge1 : ((n + 1 : ℕ) : K) ≤ qNat q qi (n + 1) := by
+      have hge1 : ((n + 1 : ℕ) : K) ≤ qInt (q + qi) (n + 1) := by
         push_cast; linarith
-      have hrec := qNat_step_recurrence q qi n
-      have hmul_Q : ((n + 1 : ℕ) : K) * bulkGap q qi ≤ qNat q qi (n + 1) * bulkGap q qi :=
+      have hrec := qInt_step_recurrence q qi n
+      have hmul_Q : ((n + 1 : ℕ) : K) * bulkGap q qi ≤ qInt (q + qi) (n + 1) * bulkGap q qi :=
         mul_le_mul_of_nonneg_right hge1 hQnn
       have hstep1 :
           ((n + 1 : ℕ) : K) * (((n + 1 : ℕ) : K) + 1) * bulkGap q qi ≤
-            2 * (qNat q qi (n + 2) - qNat q qi (n + 1) - 1) := by
+            2 * (qInt (q + qi) (n + 2) - qInt (q + qi) (n + 1) - 1) := by
         push_cast at hmul_Q ⊢
         have hid : ((n : K) + 1) * ((n : K) + 1 + 1) * bulkGap q qi =
             (n : K) * ((n : K) + 1) * bulkGap q qi + 2 * (((n : K) + 1) * bulkGap q qi) := by ring
@@ -188,7 +169,7 @@ private lemma qNat_universal_bounds_aux {K : Type*} [CommRing K] [LinearOrder K]
         linarith
       have hval1 :
           ((n + 1 : ℕ) : K) * (((n + 1 : ℕ) : K) ^ 2 - 1) * bulkGap q qi ≤
-            6 * (qNat q qi (n + 1) - ((n + 1 : ℕ) : K)) := by
+            6 * (qInt (q + qi) (n + 1) - ((n + 1 : ℕ) : K)) := by
         push_cast
         have hid : ((n : K) + 1) * (((n : K) + 1) ^ 2 - 1) * bulkGap q qi =
             (n : K) * ((n : K) ^ 2 - 1) * bulkGap q qi +
@@ -558,52 +539,52 @@ section SUq2AreaSpectrum
 /-- **Theorem 5 (All-Spin `SU_q(2)` `N32` Bar-Evenness, Monotonicity & Universal Non-Asymptotic Area Gap):**
 Over ANY `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]` with `1 < q` (`q * qi = 1`):
 1. For EVERY `n : ℕ` (`n = 2j + 1`):
-   - **Exact `N32` bar-evenness:** `qNat qi q n = qNat q qi n`;
-   - **Exact classical limit:** `qNat 1 1 n = n`;
+   - **Exact `N32` bar-evenness:** `qInt (qi + q) n = qInt (q + qi) n`;
+   - **Exact classical limit:** `qInt (1 + 1) n = n`;
    - **Telescoping increment:** `[n + 2]_q - [n + 1]_q = ([n + 1]_q - [n]_q) + |Q| [n + 1]_q`;
    - **Universal lower bounds:** `[n]_q ≥ n`, `2 ([n + 1]_q - [n]_q - 1) ≥ n (n + 1) |Q|`, and
      `6 ([n]_q - n) ≥ n (n² - 1) |Q|`;
 2. **Universal Strict `SU_q(2)` Quantum-Area Excess (ALL spins `j ≥ 1/2`, i.e. ALL `n ≥ 2`):**
    `3 * (([n]_q² - 1) - (n² - 1)) ≥ n² * (n² - 1) * |Q|`, and strictly
-   **`(n : K)² - 1 < qNat q qi n ^ 2 - 1`** (`4 j(j+1) < [2j+1]_q² - 1`) for EVERY `n ≥ 2` and EVERY `q > 1`! -/
+   **`(n : K)² - 1 < qInt (q + qi) n ^ 2 - 1`** (`4 j(j+1) < [2j+1]_q² - 1`) for EVERY `n ≥ 2` and EVERY `q > 1`! -/
 theorem suq2_all_spin_bar_even_monotonicity_and_universal_area_gap
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {q qi : K} (hq : q * qi = 1) (hq1 : 1 < q) :
     (∀ n : ℕ,
-      qNat qi q n = qNat q qi n ∧
-      qNat (1 : K) 1 n = (n : K) ∧
-      qNat q qi (n + 2) - qNat q qi (n + 1) =
-        (qNat q qi (n + 1) - qNat q qi n) + bulkGap q qi * qNat q qi (n + 1) ∧
-      (n : K) ≤ qNat q qi n ∧
-      (n : K) * ((n : K) + 1) * bulkGap q qi ≤ 2 * (qNat q qi (n + 1) - qNat q qi n - 1) ∧
-      (n : K) * ((n : K) ^ 2 - 1) * bulkGap q qi ≤ 6 * (qNat q qi n - (n : K))) ∧
+      qInt (qi + q) n = qInt (q + qi) n ∧
+      qInt ((1 : K) + 1) n = (n : K) ∧
+      qInt (q + qi) (n + 2) - qInt (q + qi) (n + 1) =
+        (qInt (q + qi) (n + 1) - qInt (q + qi) n) + bulkGap q qi * qInt (q + qi) (n + 1) ∧
+      (n : K) ≤ qInt (q + qi) n ∧
+      (n : K) * ((n : K) + 1) * bulkGap q qi ≤ 2 * (qInt (q + qi) (n + 1) - qInt (q + qi) n - 1) ∧
+      (n : K) * ((n : K) ^ 2 - 1) * bulkGap q qi ≤ 6 * (qInt (q + qi) n - (n : K))) ∧
     (∀ n : ℕ, 2 ≤ n →
       (n : K) ^ 2 * ((n : K) ^ 2 - 1) * bulkGap q qi ≤
-        3 * ((qNat q qi n ^ 2 - 1) - ((n : K) ^ 2 - 1)) ∧
-      (n : K) ^ 2 - 1 < qNat q qi n ^ 2 - 1) := by
+        3 * ((qInt (q + qi) n ^ 2 - 1) - ((n : K) ^ 2 - 1)) ∧
+      (n : K) ^ 2 - 1 < qInt (q + qi) n ^ 2 - 1) := by
   have hQpos : 0 < bulkGap q qi := bulkGap_pos_of_gt_one hq hq1
   have hQnn : 0 ≤ bulkGap q qi := le_of_lt hQpos
   refine ⟨fun n => ?_, fun n hn => ?_⟩
-  · obtain ⟨hge, hstep, hval⟩ := qNat_universal_bounds_aux hQnn n
-    exact ⟨qNat_bar_even q qi n, qNat_classical n, qNat_step_recurrence q qi n, hge, hstep, hval⟩
-  · obtain ⟨hge, _, hval⟩ := qNat_universal_bounds_aux hQnn n
+  · obtain ⟨hge, hstep, hval⟩ := qInt_universal_bounds_aux hQnn n
+    exact ⟨by rw [add_comm], qInt_classical n, qInt_step_recurrence q qi n, hge, hstep, hval⟩
+  · obtain ⟨hge, _, hval⟩ := qInt_universal_bounds_aux hQnn n
     have hn2 : (2 : K) ≤ (n : K) := by exact_mod_cast hn
-    have hsum_ge : 2 * (n : K) ≤ qNat q qi n + (n : K) := by linarith
-    have hdiff_nn : 0 ≤ qNat q qi n - (n : K) := sub_nonneg.mpr hge
+    have hsum_ge : 2 * (n : K) ≤ qInt (q + qi) n + (n : K) := by linarith
+    have hdiff_nn : 0 ≤ qInt (q + qi) n - (n : K) := sub_nonneg.mpr hge
     have hprod_ge :
-        2 * (n : K) * (qNat q qi n - (n : K)) ≤ (qNat q qi n + (n : K)) * (qNat q qi n - (n : K)) :=
+        2 * (n : K) * (qInt (q + qi) n - (n : K)) ≤ (qInt (q + qi) n + (n : K)) * (qInt (q + qi) n - (n : K)) :=
       mul_le_mul_of_nonneg_right hsum_ge hdiff_nn
-    have hsq_id : (qNat q qi n + (n : K)) * (qNat q qi n - (n : K)) =
-        (qNat q qi n ^ 2 - 1) - ((n : K) ^ 2 - 1) := by ring
+    have hsq_id : (qInt (q + qi) n + (n : K)) * (qInt (q + qi) n - (n : K)) =
+        (qInt (q + qi) n ^ 2 - 1) - ((n : K) ^ 2 - 1) := by ring
     have hmul_n : (n : K) * ((n : K) * ((n : K) ^ 2 - 1) * bulkGap q qi) ≤
-        (n : K) * (6 * (qNat q qi n - (n : K))) :=
+        (n : K) * (6 * (qInt (q + qi) n - (n : K))) :=
       mul_le_mul_of_nonneg_left hval (by linarith)
     have h3bound : (n : K) ^ 2 * ((n : K) ^ 2 - 1) * bulkGap q qi ≤
-        3 * ((qNat q qi n ^ 2 - 1) - ((n : K) ^ 2 - 1)) := by
+        3 * ((qInt (q + qi) n ^ 2 - 1) - ((n : K) ^ 2 - 1)) := by
       have h1 : (n : K) ^ 2 * ((n : K) ^ 2 - 1) * bulkGap q qi =
           (n : K) * ((n : K) * ((n : K) ^ 2 - 1) * bulkGap q qi) := by ring
-      have h2 : (n : K) * (6 * (qNat q qi n - (n : K))) =
-          3 * (2 * (n : K) * (qNat q qi n - (n : K))) := by ring
+      have h2 : (n : K) * (6 * (qInt (q + qi) n - (n : K))) =
+          3 * (2 * (n : K) * (qInt (q + qi) n - (n : K))) := by ring
       rw [h1, ← hsq_id]
       linarith
     have hcoeff_pos : 0 < (n : K) ^ 2 * ((n : K) ^ 2 - 1) := by
@@ -630,46 +611,46 @@ Over ANY `[CommRing R]` (`q * qi = 1`):
    - Exact `F14` discrete horizon cell density lock: `q³ (S_cell * N_cells - 4) = (q - 1)² * N_cells - 4 q³`
      (so `S_cell * N_cells = 4 ↔ (q - 1)² * N_cells = 4 q³`). -/
 theorem suq2_low_spin_exact_h2_area_polynomials_and_f5_n64_lock {R : Type*} [CommRing R]
-    {q qi w1 N_cells : R} (hq : q * qi = 1) (hw1 : qNat q qi 2 ^ 2 * w1 = qNat q qi 3) :
-    (qNat q qi 2 ^ 2 - 1 = 3 + hSkein q qi ^ 2 ∧
-     qNat q qi 3 = qNat q qi 2 ^ 2 - 1 ∧
-     qNat q qi 3 ^ 2 - 1 = 8 + 6 * hSkein q qi ^ 2 + hSkein q qi ^ 4 ∧
-     qNat q qi 4 ^ 2 - 1 = 15 + 20 * hSkein q qi ^ 2 + 8 * hSkein q qi ^ 4 + hSkein q qi ^ 6 ∧
-     qNat q qi 5 ^ 2 - 1 =
+    {q qi w1 N_cells : R} (hq : q * qi = 1) (hw1 : qInt (q + qi) 2 ^ 2 * w1 = qInt (q + qi) 3) :
+    (qInt (q + qi) 2 ^ 2 - 1 = 3 + hSkein q qi ^ 2 ∧
+     qInt (q + qi) 3 = qInt (q + qi) 2 ^ 2 - 1 ∧
+     qInt (q + qi) 3 ^ 2 - 1 = 8 + 6 * hSkein q qi ^ 2 + hSkein q qi ^ 4 ∧
+     qInt (q + qi) 4 ^ 2 - 1 = 15 + 20 * hSkein q qi ^ 2 + 8 * hSkein q qi ^ 4 + hSkein q qi ^ 6 ∧
+     qInt (q + qi) 5 ^ 2 - 1 =
        24 + 50 * hSkein q qi ^ 2 + 35 * hSkein q qi ^ 4 + 10 * hSkein q qi ^ 6 + hSkein q qi ^ 8) ∧
-    (3 * (qNat q qi 3 ^ 2 - 1) - 8 * (qNat q qi 2 ^ 2 - 1) =
+    (3 * (qInt (q + qi) 3 ^ 2 - 1) - 8 * (qInt (q + qi) 2 ^ 2 - 1) =
        hSkein q qi ^ 2 * (10 + 3 * hSkein q qi ^ 2)) ∧
-    (qNat q qi 2 ^ 2 - 1 = 3 + bulkGap q qi * (bulkGap q qi + 4) ∧
-     qNat q qi 2 ^ 2 - 1 = 3 + (q ^ 2 * sCell q qi) * (q ^ 2 * sCell q qi + 4) ∧
-     qNat q qi 2 ^ 2 * w1 = qNat q qi 2 ^ 2 - 1 ∧
+    (qInt (q + qi) 2 ^ 2 - 1 = 3 + bulkGap q qi * (bulkGap q qi + 4) ∧
+     qInt (q + qi) 2 ^ 2 - 1 = 3 + (q ^ 2 * sCell q qi) * (q ^ 2 * sCell q qi + 4) ∧
+     qInt (q + qi) 2 ^ 2 * w1 = qInt (q + qi) 2 ^ 2 - 1 ∧
      q ^ 3 * (sCell q qi * N_cells - 4) = (q - 1) ^ 2 * N_cells - 4 * q ^ 3) := by
-  have h2 : qNat q qi 2 = qTwo q qi := by simp [qNat]
-  have h2sq : qNat q qi 2 ^ 2 = 4 + hSkein q qi ^ 2 := by
-    rw [h2]; unfold qTwo hSkein; linear_combination 4 * hq
-  have h3_eq : qNat q qi 3 = qNat q qi 2 ^ 2 - 1 := by
-    simp only [qNat]; ring
-  have h3_h2 : qNat q qi 3 = 3 + hSkein q qi ^ 2 := by rw [h3_eq, h2sq]; ring
-  have h4_eq : qNat q qi 4 = qNat q qi 2 * (2 + hSkein q qi ^ 2) := by
-    simp only [qNat]; rw [h2] at h2sq; linear_combination qTwo q qi * h2sq
-  have h5_eq : qNat q qi 5 = 5 + 5 * hSkein q qi ^ 2 + hSkein q qi ^ 4 := by
-    have hrec : qNat q qi 5 = qNat q qi 2 * qNat q qi 4 - qNat q qi 3 := by
-      simp only [qNat]; ring
+  have h2 : qInt (q + qi) 2 = q + qi := by simp [qInt]
+  have h2sq : qInt (q + qi) 2 ^ 2 = 4 + hSkein q qi ^ 2 := by
+    rw [h2]; unfold hSkein; linear_combination 4 * hq
+  have h3_eq : qInt (q + qi) 3 = qInt (q + qi) 2 ^ 2 - 1 := by
+    simp only [qInt]; ring
+  have h3_h2 : qInt (q + qi) 3 = 3 + hSkein q qi ^ 2 := by rw [h3_eq, h2sq]; ring
+  have h4_eq : qInt (q + qi) 4 = qInt (q + qi) 2 * (2 + hSkein q qi ^ 2) := by
+    simp only [qInt]; rw [h2] at h2sq; linear_combination (q + qi) * h2sq
+  have h5_eq : qInt (q + qi) 5 = 5 + 5 * hSkein q qi ^ 2 + hSkein q qi ^ 4 := by
+    have hrec : qInt (q + qi) 5 = qInt (q + qi) 2 * qInt (q + qi) 4 - qInt (q + qi) 3 := by
+      simp only [qInt]; ring
     rw [hrec, h4_eq, h3_h2]
-    have hmul : qNat q qi 2 * (qNat q qi 2 * (2 + hSkein q qi ^ 2)) =
-        qNat q qi 2 ^ 2 * (2 + hSkein q qi ^ 2) := by ring
+    have hmul : qInt (q + qi) 2 * (qInt (q + qi) 2 * (2 + hSkein q qi ^ 2)) =
+        qInt (q + qi) 2 ^ 2 * (2 + hSkein q qi ^ 2) := by ring
     rw [hmul, h2sq]; ring
-  have hp2 : qNat q qi 2 ^ 2 - 1 = 3 + hSkein q qi ^ 2 := by rw [h2sq]; ring
-  have hp3 : qNat q qi 3 ^ 2 - 1 = 8 + 6 * hSkein q qi ^ 2 + hSkein q qi ^ 4 := by
+  have hp2 : qInt (q + qi) 2 ^ 2 - 1 = 3 + hSkein q qi ^ 2 := by rw [h2sq]; ring
+  have hp3 : qInt (q + qi) 3 ^ 2 - 1 = 8 + 6 * hSkein q qi ^ 2 + hSkein q qi ^ 4 := by
     rw [h3_h2]; ring
-  have hp4 : qNat q qi 4 ^ 2 - 1 = 15 + 20 * hSkein q qi ^ 2 + 8 * hSkein q qi ^ 4 + hSkein q qi ^ 6 := by
+  have hp4 : qInt (q + qi) 4 ^ 2 - 1 = 15 + 20 * hSkein q qi ^ 2 + 8 * hSkein q qi ^ 4 + hSkein q qi ^ 6 := by
     rw [h4_eq]
-    have hmul : (qNat q qi 2 * (2 + hSkein q qi ^ 2)) ^ 2 =
-        qNat q qi 2 ^ 2 * (2 + hSkein q qi ^ 2) ^ 2 := by ring
+    have hmul : (qInt (q + qi) 2 * (2 + hSkein q qi ^ 2)) ^ 2 =
+        qInt (q + qi) 2 ^ 2 * (2 + hSkein q qi ^ 2) ^ 2 := by ring
     rw [hmul, h2sq]; ring
-  have hp5 : qNat q qi 5 ^ 2 - 1 =
+  have hp5 : qInt (q + qi) 5 ^ 2 - 1 =
       24 + 50 * hSkein q qi ^ 2 + 35 * hSkein q qi ^ 4 + 10 * hSkein q qi ^ 6 + hSkein q qi ^ 8 := by
     rw [h5_eq]; ring
-  have hratio : 3 * (qNat q qi 3 ^ 2 - 1) - 8 * (qNat q qi 2 ^ 2 - 1) =
+  have hratio : 3 * (qInt (q + qi) 3 ^ 2 - 1) - 8 * (qInt (q + qi) 2 ^ 2 - 1) =
       hSkein q qi ^ 2 * (10 + 3 * hSkein q qi ^ 2) := by
     rw [hp3, hp2]; ring
   have hh2Q : hSkein q qi ^ 2 = bulkGap q qi * (bulkGap q qi + 4) := by
@@ -708,16 +689,16 @@ theorem n28_area_spectrum_barbero_immirzi_and_gn_independence_nogos
     (lam ≠ 1 → lam ^ 2 * A_H ≠ A_H ∧ lami * T_H ≠ T_H) ∧
     -- No-Go B: Barbero-Immirzi gamma freedom
     ((∀ n1 n2 : ℕ,
-        (gam1 ^ 2 * (qNat q qi n1 ^ 2 - 1)) * (gam2 ^ 2 * (qNat q qi n2 ^ 2 - 1)) =
-          (gam2 ^ 2 * (qNat q qi n1 ^ 2 - 1)) * (gam1 ^ 2 * (qNat q qi n2 ^ 2 - 1))) ∧
-     (gam1 ≠ gam2 → gam1 ^ 2 * (qNat q qi 2 ^ 2 - 1) ≠ gam2 ^ 2 * (qNat q qi 2 ^ 2 - 1))) ∧
+        (gam1 ^ 2 * (qInt (q + qi) n1 ^ 2 - 1)) * (gam2 ^ 2 * (qInt (q + qi) n2 ^ 2 - 1)) =
+          (gam2 ^ 2 * (qInt (q + qi) n1 ^ 2 - 1)) * (gam1 ^ 2 * (qInt (q + qi) n2 ^ 2 - 1))) ∧
+     (gam1 ≠ gam2 → gam1 ^ 2 * (qInt (q + qi) 2 ^ 2 - 1) ≠ gam2 ^ 2 * (qInt (q + qi) 2 ^ 2 - 1))) ∧
     -- No-Go C: classical q = 1 zero quantum shift
-    (∀ n : ℕ, (qNat (1 : K) 1 n ^ 2 - 1) - ((n : K) ^ 2 - 1) = 0) := by
+    (∀ n : ℕ, (qInt ((1 : K) + 1) n ^ 2 - 1) - ((n : K) ^ 2 - 1) = 0) := by
   have hQpos : 0 < bulkGap q qi := bulkGap_pos_of_gt_one hq hq1
-  have ha2pos : 0 < qNat q qi 2 ^ 2 - 1 := by
-    have h2 : qNat q qi 2 = 2 + bulkGap q qi := by simp [qNat]; unfold qTwo bulkGap; ring
+  have ha2pos : 0 < qInt (q + qi) 2 ^ 2 - 1 := by
+    have h2 : qInt (q + qi) 2 = 2 + bulkGap q qi := by simp [qInt]; unfold bulkGap; ring
     rw [h2]; nlinarith only [hQpos]
-  refine ⟨?_, ⟨fun n1 n2 => by ring, ?_⟩, fun n => by rw [qNat_classical]; ring⟩
+  refine ⟨?_, ⟨fun n1 n2 => by ring, ?_⟩, fun n => by rw [qInt_classical]; ring⟩
   · intro hne
     refine ⟨fun heq => ?_, fun heq => ?_⟩
     · have h1 : A_H * lam ^ 2 = A_H * 1 := by linear_combination heq
@@ -730,7 +711,7 @@ theorem n28_area_spectrum_barbero_immirzi_and_gn_independence_nogos
       have hlam1 : lam = 1 := by linear_combination hlam - lam * hlami1
       exact hne hlam1
   · intro hne heq
-    have h1 : (qNat q qi 2 ^ 2 - 1) * gam1 ^ 2 = (qNat q qi 2 ^ 2 - 1) * gam2 ^ 2 := by
+    have h1 : (qInt (q + qi) 2 ^ 2 - 1) * gam1 ^ 2 = (qInt (q + qi) 2 ^ 2 - 1) * gam2 ^ 2 := by
       linear_combination heq
     have hsq : gam1 ^ 2 = gam2 ^ 2 := pos_mul_cancel_left ha2pos h1
     have hfac : (gam1 + gam2) * (gam1 - gam2) = 0 := by linear_combination hsq
@@ -781,19 +762,19 @@ Over any strictly ordered commutative ring, with `q * qi = 1` and `1 < q`:
 theorem suq2_area_ratio_excess_and_horizon_cell_threshold
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {q qi : K} (hq : q * qi = 1) (hq1 : 1 < q) :
-    (8 * (qNat q qi 2 ^ 2 - 1) < 3 * (qNat q qi 3 ^ 2 - 1)) ∧
-    (3 < qNat q qi 2 ^ 2 - 1 ∧ 8 < qNat q qi 3 ^ 2 - 1) ∧
+    (8 * (qInt (q + qi) 2 ^ 2 - 1) < 3 * (qInt (q + qi) 3 ^ 2 - 1)) ∧
+    (3 < qInt (q + qi) 2 ^ 2 - 1 ∧ 8 < qInt (q + qi) 3 ^ 2 - 1) ∧
     (∀ N : K, (N * sCell q qi < 4 ↔ N * (q - 1) ^ 2 < 4 * q ^ 3) ∧
       (4 < N * sCell q qi ↔ 4 * q ^ 3 < N * (q - 1) ^ 2)) := by
   have hq0 : 0 < q := by linarith
   have hq3 : 0 < q ^ 3 := pow_pos hq0 3
   have hh2pos : 0 < hSkein q qi ^ 2 := sq_pos_of_pos (hSkein_pos_of_gt_one hq hq1)
-  have h2 : qNat q qi 2 = qTwo q qi := by simp [qNat]
-  have h2sq : qNat q qi 2 ^ 2 - 1 = 3 + hSkein q qi ^ 2 := by
-    rw [h2]; unfold qTwo hSkein; linear_combination 4 * hq
-  have h3sq : qNat q qi 3 ^ 2 - 1 = 8 + 6 * hSkein q qi ^ 2 + hSkein q qi ^ 4 := by
-    have h3 : qNat q qi 3 = 3 + hSkein q qi ^ 2 := by
-      simp only [qNat]; rw [h2] at h2sq; linear_combination h2sq
+  have h2 : qInt (q + qi) 2 = q + qi := by simp [qInt]
+  have h2sq : qInt (q + qi) 2 ^ 2 - 1 = 3 + hSkein q qi ^ 2 := by
+    rw [h2]; unfold hSkein; linear_combination 4 * hq
+  have h3sq : qInt (q + qi) 3 ^ 2 - 1 = 8 + 6 * hSkein q qi ^ 2 + hSkein q qi ^ 4 := by
+    have h3 : qInt (q + qi) 3 = 3 + hSkein q qi ^ 2 := by
+      simp only [qInt]; rw [h2] at h2sq; linear_combination h2sq
     rw [h3]; ring
   have hq3S : q ^ 3 * sCell q qi = (q - 1) ^ 2 := by
     have hq2S : q ^ 2 * sCell q qi = bulkGap q qi := by
@@ -885,7 +866,7 @@ derives simultaneously:
 2. Kerr rotating Smarr, cosmic censorship & Penrose bound: `a ≤ M_g`, `2 (T_K S_K + Ω_H J) = M`,
    `M_g² ≤ 2 M_irr² ≤ 2 M_g²`, `κ = 0 ↔ a = M_g`;
 3. All-spin `SU_q(2)` `N32` bar-even quantum-area positivity: for EVERY `n ≥ 2` (`j ≥ 1/2`),
-   `γ² ((n : K)² - 1) < γ² ([n]_q² - 1)` and `qNat qi q n = qNat q qi n`! -/
+   `γ² ((n : K)² - 1) < γ² ([n]_q² - 1)` and `qInt (qi + q) n = qInt (q + qi) n`! -/
 theorem n28_f26_bh_thermo_area_spectrum_conditional_capstone
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (P : N28F26BlackHoleThermoAndAreaPremise K) :
@@ -895,8 +876,8 @@ theorem n28_f26_bh_thermo_area_spectrum_conditional_capstone
      P.M_g ^ 2 ≤ 2 * P.M_irr ^ 2 ∧ 2 * P.M_irr ^ 2 ≤ 2 * P.M_g ^ 2 ∧
      (P.kappa = 0 ↔ P.a = P.M_g)) ∧
     (∀ n : ℕ, 2 ≤ n →
-      qNat P.qi P.q n = qNat P.q P.qi n ∧
-      P.gamma_BI ^ 2 * ((n : K) ^ 2 - 1) < P.gamma_BI ^ 2 * (qNat P.q P.qi n ^ 2 - 1)) := by
+      qInt (P.qi + P.q) n = qInt (P.q + P.qi) n ∧
+      P.gamma_BI ^ 2 * ((n : K) ^ 2 - 1) < P.gamma_BI ^ 2 * (qInt (P.q + P.qi) n ^ 2 - 1)) := by
   have h1 := schwarzschild_smarr_gn_invariance_and_kss_universal_lock (lam := 1) (lami := 1)
     (by norm_num) P.hRs P.hA P.hlP P.hS P.hTH P.heta P.hs
   have h2 := schwarzschild_first_law_negative_heat_capacity_and_evaporation_law
@@ -923,15 +904,15 @@ theorem nonvacuous_bh_thermo_kerr_int_model :
   norm_num
 
 /-- **Theorem 12 (`Int` consistency check: `SU_q(2)` Area Spectrum at `q = 1` & Cleared `q = 2`):**
-Certifies classical limit `qNat 1 1 n = n` for `n = 2, 3, 4, 5` AND cleared deformed `q = 2`
+Certifies classical limit `qInt (1 + 1) n = n` for `n = 2, 3, 4, 5` AND cleared deformed `q = 2`
 (`2 [2]_2 = 5`, `4 ([2]_2² - 1) = 21 = 12 + 9`, `4 [3]_2 = 21`, `16 ([3]_2² - 1) = 425 > 128`,
 and `γ`-free ratio shift `3 * 425 - 8 * (4 * 21) = 603 = 9 * (40 + 27) > 0`) directly over `Int`. -/
 theorem nonvacuous_suq2_area_spectrum_int_q2 :
-    (qNat (1 : Int) 1 2 = 2 ∧ qNat (1 : Int) 1 3 = 3 ∧
-     qNat (1 : Int) 1 4 = 4 ∧ qNat (1 : Int) 1 5 = 5) ∧
+    (qInt ((1 : Int) + 1) 2 = 2 ∧ qInt ((1 : Int) + 1) 3 = 3 ∧
+     qInt ((1 : Int) + 1) 4 = 4 ∧ qInt ((1 : Int) + 1) 5 = 5) ∧
     ((5 : Int) ^ 2 - 4 = 21 ∧ (21 : Int) ^ 2 - 16 = 425 ∧
      3 * (425 : Int) - 8 * (4 * 21) = 603 ∧ (603 : Int) = 9 * (40 + 27)) := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, by norm_num⟩ <;> simp [qNat, qTwo]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, by norm_num⟩ <;> simp [qInt]
 
 end AreaExcessAndCapstone
 

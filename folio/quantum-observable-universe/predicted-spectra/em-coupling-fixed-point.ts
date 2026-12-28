@@ -7,7 +7,7 @@ export default proposition({
   uses: [
     "prop:em-coupling-projection",
     "conj:em-coupling-bring-zero-mode",
-    "conj:photon-ir-zero-mode-bring",
+    "prop:bring-harmonic-area-ratio",
   ],
   cites: ["jones1987", "suslin1991", "bloch2000"],
   tags: [

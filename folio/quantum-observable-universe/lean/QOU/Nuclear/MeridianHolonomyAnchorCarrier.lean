@@ -70,7 +70,7 @@ no perturbative odd phase at the meridian).
 **Scope.** This is a **scope-(a)** magnitude/anchor-behaviour negative on the
 deformation-magnitude channel — NOT a structural exclusion of the meridian
 deformation (whose phase channel remains the open
-`conj:algebraic-geometric-dilog-equivalence`). No `c_k` value is produced;
+`rem:faddeev-function-decay-phase`). No `c_k` value is produced;
 nothing inverts `Q_β`/CODATA; nothing is wired.
 
 Base ring: `sensitivity_sq` is generic `Field R` (§7c-clean, no ordering); the

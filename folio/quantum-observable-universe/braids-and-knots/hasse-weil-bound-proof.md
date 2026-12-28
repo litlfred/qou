@@ -98,7 +98,7 @@ For (4), the Cauchy--Schwarz inequality and (3) give $\bigl|\sum_i \alpha_i^r\bi
 
 *The curve is smooth.* On $\mathcal{B}$ the partial derivatives of $e_1, e_2, e_3$ with respect to $z_i$ are $1$, $-z_i$ and $z_i^2$, in every characteristic. By the Vandermonde determinant the three gradients are independent when the $z_i$ take at least three distinct values. If they took at most two, some value $a$ would be a root of $T^5 + e_4T - e_5$ of multiplicity at least $3$. The second derivative $20T^3$ would vanish at $a$, so $a = 0$, then $e_4 = e_5 = 0$, and all $z_i$ would be zero.
 
-*The genus is $4$.* Extending the constants, which changes neither the genus nor the smoothness, we may assume that $\mathbb{F}_q$ contains a primitive fifth root of unity $\zeta$. Put $u_j = \sum_i \zeta^{ij} z_i$. Then $e_1 = u_0$, and on $u_0 = 0$ the functions $e_2$ and $e_3$ are, up to the units $-1/5$ and $1/25$,
+*The genus is $4$.* Extending the constants, which changes neither the genus nor the smoothness, one may assume that $\mathbb{F}_q$ contains a primitive fifth root of unity $\zeta$. Put $u_j = \sum_i \zeta^{ij} z_i$. Then $e_1 = u_0$, and on $u_0 = 0$ the functions $e_2$ and $e_3$ are, up to the units $-1/5$ and $1/25$,
 
 $$
 u_1u_4 + u_2u_3 \qquad\text{and}\qquad u_1^2u_3 + u_2^2u_1 + u_3^2u_4 + u_4^2u_2 .

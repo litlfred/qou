@@ -1,4 +1,4 @@
-**Proof.** The pressure is a ratio, $-(\Delta_U a)_A / a_A$, so anything that multiplies the numerator and the denominator at $A$ by the same unit leaves it alone. Every item comes from that observation together with one computation at a single edge.
+The pressure is a ratio, $-(\Delta_U a)_A / a_A$, so anything that multiplies the numerator and the denominator at $A$ by the same unit leaves it alone. Every item comes from that observation together with one computation at a single edge.
 
 **(a)** With $U_{AB} = 1$ the edge term $U_{AB} a_B - a_A$ is the untwisted difference $a_B - a_A$, so the two Laplacians agree term by term, and so do the pressures.
 

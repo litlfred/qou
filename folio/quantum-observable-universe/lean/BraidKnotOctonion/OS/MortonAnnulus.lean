@@ -433,7 +433,9 @@ def dualW (w : Word) : Σ' v : Word, ExactPairing (⟨w⟩ : OSCat q qi t δ) �
   ⟨_, Letters.pairW hg w⟩
 
 include hg in
-/-- **Morton 2001, Theorem 4.1: the algebra `𝒜` is commutative.** -/
+/-- **Morton 2001, Theorem 4.1: the algebra `𝒜` is commutative.**
+
+Cited result: arxiv-math-0102098v1#theorem:4.1 -/
 theorem morton_annulus_comm
     (x y : End (⟨OSCat.E q qi t δ⟩ : _root_.MathlibExt.HTr R (OSCat q qi t δ))) : x * y = y * x := by
   letI := Letters.braided hg

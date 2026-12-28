@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.ParticleInteractions.su2L_nonabelianness_not_in_slot_subalgebra",
     validation: "not_checked",
   },
-  // NB: cites conj:categorical-linking-operation and the group-assignment
+  // NB: cites prop:categorical-linking-operation and the group-assignment
   // postulate only in PROSE (they are where the non-abelianness must instead
   // live) — this proposition does NOT logically depend on them, so they are
   // NOT in uses[] (no conjectural propagation). The result is pure algebra:
@@ -45,7 +45,7 @@ export default proposition({
         "(thm:ew-triplet-charge-spin-from-involution): the non-abelian gauge " +
         "structure is localized to the inter-slot linking — σ₂,σ₄ (which do NOT " +
         "far-commute, `interSlot_not_farApart`) and the categorical linking " +
-        "operation Lk_R (conj:categorical-linking-operation). Base ring generic " +
+        "operation Lk_R (prop:categorical-linking-operation). Base ring generic " +
         "(no ℝ, §7c). lean-direct exit 0 on lake-cache/qou-v4-24-0.",
     },
     {

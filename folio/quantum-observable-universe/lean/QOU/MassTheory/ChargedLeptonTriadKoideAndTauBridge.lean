@@ -41,17 +41,6 @@ private theorem pos_mul_cancel_left
   · exact heq
   · exact absurd h.symm (ne_of_lt (mul_lt_mul_of_pos_left hgt ha))
 
-/-- Constructive `a < b` from `0 ≤ a`, `0 < b`, and `a^2 < b^2` (no `Classical`). -/
-private theorem lt_of_sq_lt_sq_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  have hsum : 0 < b + a := add_pos hb ha
-  have hfac : 0 < (b + a) * (b - a) := by
-    have heq : (b + a) * (b - a) = b ^ 2 - a ^ 2 := by ring
-    linarith
-  have hdiff : 0 < b - a := pos_of_mul_pos_right hfac hsum.le
-  linarith
-
 /-- Cleared Koide `Q = 2/3` quadratic in `s_τ`:
 `koideQuad se sm st = st² - 4 (se + sm) st + (se² - 4 se sm + sm²)`. -/
 def koideQuad {R : Type*} [CommRing R] (se sm st : R) : R :=
@@ -146,7 +135,7 @@ theorem charged_lepton_koide_cone_quadratic_and_discriminant
       linarith
     have ha : 0 < 5 * (se + sm) := by linarith
     have hb : 0 < 3 * st - 6 * (se + sm) := by linarith
-    have hlt := lt_of_sq_lt_sq_pos ha hb hsq_lt
+    have hlt := lt_of_pow_lt_pow_left₀ 2 hb.le hsq_lt
     linarith
   exact ⟨⟨hcone, hquad⟩, ⟨hdisc_eq, hdisc_pos⟩, hvieta, h11⟩
 

@@ -48,7 +48,7 @@ theorem rForm_gamma_right : (rForm s).flip (γ (s ^ 2)) = 0 := by
   | hadd y z hy hz => rw [map_add]; exact (congrArg₂ (· + ·) hy hz).trans (add_zero (0 : K))
   | hmul y z hy hz =>
     rw [map_mul]
-    change ∑ j, lam s y 1 j * lam s z j 0 = 0
+    change ∑ j, lamHom s y 1 j * lamHom s z j 0 = 0
     rw [Fin.sum_univ_two, hy, hz, zero_mul, mul_zero, add_zero]
 
 theorem Xop_gamma : Xop s 0 0 (γ (s ^ 2)) = (s : K) • γ (s ^ 2) ∧

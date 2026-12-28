@@ -78,8 +78,9 @@ theorem qIntU_succ_succ_sub (q : Rˣ) (N : ℕ) :
 theorem qIntU_two_mul_succ (q : Rˣ) (N : ℕ) :
     qIntU q (2 * N + 2) =
       qIntU q (N + 1) * ((q : R) ^ (N + 1) + ((q⁻¹ : Rˣ) : R) ^ (N + 1)) := by
-  unfold qIntU
-  rw [show 2 * N + 2 = (N + 1) + (N + 1) by omega, sum_range_add, mul_add, sum_mul, sum_mul]
+  unfold qIntU QStep.qIntSym
+  rw [show 2 * N + 2 = (N + 1) + (N + 1) by omega, add_comm ((q : R) ^ (N + 1)), sum_range_add,
+    mul_add, sum_mul, sum_mul]
   congr 1
   · refine sum_congr rfl fun j hj => ?_
     have hj : j < N + 1 := mem_range.mp hj
@@ -158,5 +159,32 @@ theorem mesonCore_ne_alphaEm_tree [CharZero R] :
     pairProduct (1 : Rˣ) 3 ≠ pairProduct (1 : Rˣ) 9 := by
   intro h
   exact absurd (pairProduct_at_one_injective (R := R) h) (by norm_num)
+
+/-- **The parabolic pair family `P_N = [N]_q [N+1]_q`, all items**, over a commutative ring `R`
+and a unit `q`:
+(1) `P_N` is the sum of the first `N` even `q`-integers;
+(2) `[N+2]_q! = [N]_q! P_{N+1}` and `[2]_q dim_q Sym² V_N = P_N`;
+(3) `P_N = N(N+1)` at `q = 1`, and the index is determined by this number, also in a ring of
+characteristic zero;
+(4) the two members `P_9` and `P_3`, with their values `90` and `12` at `q = 1`, which differ in
+characteristic zero. -/
+theorem parabolic_pair_family (q : Rˣ) :
+    (∀ N : ℕ, ∑ m ∈ range N, qIntU q (2 * (m + 1)) = qIntU q N * qIntU q (N + 1)) ∧
+    ((∀ N : ℕ, qFactU q (N + 2) = qFactU q N * (qIntU q (N + 1) * qIntU q (N + 2))) ∧
+      (∀ N : ℕ, qIntU q 2 * qSym2Dim q N = qIntU q N * qIntU q (N + 1))) ∧
+    ((∀ N : ℕ, qIntU (1 : Rˣ) N * qIntU (1 : Rˣ) (N + 1) = ((N * (N + 1) : ℕ) : R)) ∧
+      (∀ N M : ℕ, N * (N + 1) = M * (M + 1) → N = M) ∧
+      (∀ [CharZero R], ∀ N M : ℕ, qIntU (1 : Rˣ) N * qIntU (1 : Rˣ) (N + 1) =
+        qIntU (1 : Rˣ) M * qIntU (1 : Rˣ) (M + 1) → N = M)) ∧
+    ((qIntU q 9 * qIntU q 10 = ∑ m ∈ range 9, qIntU q (2 * (m + 1)) ∧
+        qIntU (1 : Rˣ) 9 * qIntU (1 : Rˣ) 10 = (90 : R)) ∧
+      (qIntU q 3 * qIntU q 4 = qIntU q 2 + qIntU q 4 + qIntU q 6 ∧
+        qIntU (1 : Rˣ) 3 * qIntU (1 : Rˣ) 4 = (12 : R)) ∧
+      (∀ [CharZero R], qIntU (1 : Rˣ) 3 * qIntU (1 : Rˣ) 4 ≠
+        qIntU (1 : Rˣ) 9 * qIntU (1 : Rˣ) 10)) :=
+  ⟨sum_qIntU_even_eq_pairProduct q, ⟨pairProduct_parabolic q, pairProduct_sym2 q⟩,
+    ⟨pairProduct_at_one, fun _ _ h => pairProduct_index_injective h,
+      fun _ _ h => pairProduct_at_one_injective h⟩,
+    alphaEm_tree_is_P9 q, mesonCore_is_P3 q, mesonCore_ne_alphaEm_tree⟩
 
 end QOU.EightfoldWay.ParabolicPairFamily

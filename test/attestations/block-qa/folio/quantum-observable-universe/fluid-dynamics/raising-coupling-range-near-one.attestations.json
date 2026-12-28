@@ -40,6 +40,22 @@
         "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
         "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.FluidDynamics.QLegendreClassical.Rcz_bounds) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
         "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "aed4cf1987fc",
+          "ts": "0cb55edd3901",
+          "lean": "510b9c71c943",
+          "lean_statement": "ed35f62f579c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1912f6bb7d20f6f5f227ff99ad5309339f880201",
+        "evidence": "The named Lean theorem states every item of the block, with the page's hypotheses; compiled in this checkout; axioms propext, Classical.choice, Quot.sound at most (issue #21134)"
       }
     ]
   }

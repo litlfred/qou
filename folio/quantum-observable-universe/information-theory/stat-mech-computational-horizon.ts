@@ -14,7 +14,7 @@ export default remark({
     "degree-0-opacity",
     "incompleteness",
   ],
-  uses: [
+  uses: ["prop:site-count-power-law", 
     "def:phase-transition-boundary",
     "rem:incompleteness-horizon",
   ],

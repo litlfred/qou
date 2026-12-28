@@ -1,6 +1,12 @@
-Over the coordinate ring $R[i, q^{\pm 1}]$, the Wick rotation $\mathcal{F}[f](\xi) := \mathcal{L}[f](-i\xi)$ of the :refterm[categorical Laplace transform]{#categorical-laplace} is well defined and equals the :refterm[categorical Fourier transform]{#categorical-fourier} $\mathrm{tr}_M\bigl(\exp_q(i\xi\cdot)\cdot f\bigr)$. If $\mathcal{L}$ is a :refterm[monoidal functor]{#monoidal-functor}, as [conjectured](#conj:categorical-laplace-monoidal), then $\mathcal{F}$ intertwines the $q$-convolution with the pointwise product,
+Let $R$ be a commutative ring with a unit $q$ in which the Jackson integers $[n]_q$, $n \ge 1$, are invertible, and let $i \in R$ with $i^2 = -1$; such a ring is $R[i, q^{\pm 1}]$ with the Jackson integers inverted. Let $\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(A) \to R$ be an $R$-linear trace, and $X \in \mathrm{End}_{\mathbf{C}}(A)$ the generator through which $\exp_q$ acts. Then:
+
+1. For every $f \in \mathrm{End}_{\mathbf{C}}(A)$ the :refterm[categorical Fourier transform]{#categorical-fourier} is a formal power series in $\xi$, and it is the Wick rotation of the :refterm[categorical Laplace transform]{#categorical-laplace}:
 $$
-  \mathcal{F}(f \ast_q g) = \mathcal{F}(f) \cdot \mathcal{F}(g).
+  \mathcal{F}[f](\xi) = \mathrm{tr}\bigl(\exp_q(i\xi X)\, f\bigr) = \sum_{n \ge 0} \frac{i^n\,\mathrm{tr}(X^n f)}{[n]_q!}\,\xi^n = \mathcal{L}[f](-i\xi).
+$$
+2. On [sequences of moments](#prop:categorical-laplace-dual) $\mathcal{F}[m](\xi) = \mathcal{L}[m](-i\xi)$ is a bijection onto $R[\![\xi]\!]$, and it turns the product $\ast_q$ dual to $\Delta_q$ into the product of power series,
+$$
+  \mathcal{F}[m \ast_q m'] = \mathcal{F}[m] \cdot \mathcal{F}[m'].
 $$
 
-The expected mechanism is the substitution $s = -i\xi$: pairing against $\exp_q(i\xi\cdot)$ in place of $\exp_q(-s\cdot)$ evaluates $\mathcal{L}$ on the imaginary axis, which needs a square root of $-1$ in the coefficients, and each value $\mathcal{F}[\,\cdot\,](\xi)$ is a value of $\mathcal{L}$ at one point, so a convolution property of $\mathcal{L}$ at every point passes to $\mathcal{F}$. The statement is open because the $q$-convolution $\ast_q$ has not been fixed as a single product, the product dual to the coproduct $\Delta_q$, and without that fixed product the convolution property cannot be stated with content.
+On endomorphisms of finite rank there is [no product](#prop:categorical-laplace-obstruction) with this property, as for $\mathcal{L}$.

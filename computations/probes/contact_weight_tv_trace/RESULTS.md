@@ -97,3 +97,25 @@ is a defect of the class or a property of N44 is not settled here.
 1. Which factor is the tetrahedron's. Neither the window nor the classical limit decides it.
 2. Why the cell factors should be single trace weights at all (the class of T3/T4 is an assumption).
 3. The energy reading: why binding should be proportional to a trace weight.
+
+## T6 (2026-12-27): bar invariance orients the pair, conditionally
+
+Preregistered in Addendum T6 before computing. Prediction held.
+
+- `[2]²/[4] = (q³+q)/(q⁴+1)` is fixed by `q ↦ q⁻¹`.
+- `[4]/(q[2]²) = (q⁴+1)/(q⁴+q²)` is not: its bar image is `q²` times itself.
+- Report only: no symmetric quantum 6j symbol with spins ≤ 3/2 (181 nonzero), nor its square,
+  equals either member up to sign.
+- Lean (`ContactWeightWenzlTrace.lean`, section BarOrientation, sorry-free): `tetraCandidate_bar`,
+  `octaCandidate_bar_denom`, `octaCandidate_not_bar_invariant`.
+
+Reading: Turaev–Viro local weights are bar-invariant (literature premise), so only `[2]²/[4]` can be
+one. If the tetrahedron's factor is a Turaev–Viro weight, it is `[2]²/[4]`, and the other cell takes
+`q⁻¹·[4]/[2]²`, a braiding-type factor. Open item 1 is now conditional on open item 2 rather than
+open on its own. The factor is not a single 6j symbol, so how `[2]²/[4]` arises inside a state sum
+is still to be shown.
+
+## T7 (2026-12-27): S-matrix reading, preregistered (Addendum T7)
+- P7a holds: [2]^2/[4] = S_{0,1/2}^2/(S_{00} S_{1/2,1/2}), so it is <unknot>^2/<Hopf> for spin 1/2, exactly.
+- P7b holds: [4]/(q[2]^2) is q^-1 times the inverse ratio. q^-1 is not an integer power of the spin-1/2 twist q^{3/2} (in the q^{1/2} normalisation used here), so no single framing change produces it.
+- Scope: an identification, not a derivation. Nothing here shows why N44's tetrahedron carries the inverse spin-1/2 linking factor. Witness: smatrix-reading.json.

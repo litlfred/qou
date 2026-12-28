@@ -11,4 +11,4 @@
             {q_0 - \zeta_\ell}.
    $$
 
-These identifications replace dead-end Hochschild cup-product frameworks with rigorous Wedderburn limits.
+These identifications use Wedderburn limits rather than Hochschild cup products.

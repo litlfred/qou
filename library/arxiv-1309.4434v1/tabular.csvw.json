@@ -1,0 +1,159 @@
+{
+  "$schema": "folio-tabular-csvw/v1",
+  "doc_id": "arxiv-1309.4434v1",
+  "source": {
+    "file": "arxiv-1309.4434v1.pdf",
+    "sha256": "cd528af63d9c525a4d6510048f290f8534dafec727695dcc7871a41aba8d79a0",
+    "bytes": 143139,
+    "pages": 6,
+    "text_source": "embedded",
+    "extractor": "pymupdf",
+    "mtime": "2026-12-27T22:52:55Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "note": "tables extracted from the PDF pages by pdf-tables.py — drafts, not checked against the page"
+  },
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  },
+  "tables": [
+    {
+      "url": "tables/table-1.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "col-1",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "col-2",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "wlcm-12",
+            "titles": "WLCM’12",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 5,
+        "columns": 3,
+        "source": "measured"
+      },
+      "fac:label": "Table 1",
+      "fac:caption": "FIG.1:(Coloron-line)Graphicrepresentationofthedifferentresults",
+      "fac:pages": [
+        3
+      ],
+      "fac:extracted": {
+        "tool": "pdf-tables.py",
+        "version": "b3b9e4012c21",
+        "backend": "pdfplumber",
+        "backendVersion": "0.11.11",
+        "confidence": null,
+        "id": "tab-p003-003",
+        "at": "2026-12-27"
+      }
+    },
+    {
+      "url": "tables/table-2.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "col-1",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "pndme-11-lhpc-12-pndme-13-this-work",
+            "titles": "PNDME’11 LHPC’12 PNDME’13 This work",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 1,
+        "columns": 2,
+        "source": "measured"
+      },
+      "fac:label": "Table 2",
+      "fac:caption": "FIG.2: (Coloron-line)BoundsonǫS at90%CLfromthemeasure- P",
+      "fac:pages": [
+        5
+      ],
+      "fac:extracted": {
+        "tool": "pdf-tables.py",
+        "version": "b3b9e4012c21",
+        "backend": "pdfplumber",
+        "backendVersion": "0.11.11",
+        "confidence": null,
+        "id": "tab-p005-005",
+        "at": "2026-12-27"
+      }
+    },
+    {
+      "url": "tables/table-3.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "1",
+            "titles": "[1]",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "m-gell-mannandm-levy-nuovocim-16-705-1960",
+            "titles": "M.Gell-MannandM.Levy,NuovoCim.16,705(1960).",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "29",
+            "titles": "[29]",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "j-beringeretal-particledatagroup-phys-rev-d86-01",
+            "titles": "J.Beringeretal.(ParticleDataGroup),Phys.Rev.D86,010001",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 46,
+        "columns": 4,
+        "source": "measured"
+      },
+      "fac:label": "Table 3",
+      "fac:pages": [
+        6
+      ],
+      "fac:extracted": {
+        "tool": "pdf-tables.py",
+        "version": "b3b9e4012c21",
+        "backend": "pdfplumber",
+        "backendVersion": "0.11.11",
+        "confidence": null,
+        "id": "tab-p006-006",
+        "at": "2026-12-27"
+      }
+    }
+  ]
+}

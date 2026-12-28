@@ -1,4 +1,4 @@
-The QOU production stack computes $\mathrm{tr}_M$ on the canonical atomic word (11 letters on 3 strands for the two $A = 1$ atoms, 23 on 6 strands for the deuteron) through two independent colour-weighted paths: the Gröbner-Shirshov reduction and the Frobenius combiner $\sum_\lambda y_\lambda \chi^\lambda$. At the proton-anchored $q_0$, for the SU(2)/Temperley–Lieb (Jones) Markov trace at $z = q^3/(q^2+1)$:
+We compute $\mathrm{tr}_M$ on the canonical atomic word (11 letters on 3 strands for the two $A = 1$ atoms, 23 on 6 strands for the deuteron) through two independent colour-weighted paths: the Gröbner-Shirshov reduction and the Frobenius combiner $\sum_\lambda y_\lambda \chi^\lambda$. At the proton-anchored $q_0$, for the SU(2)/Temperley–Lieb (Jones) Markov trace at $z = q^3/(q^2+1)$:
 
 | atom | $\mathrm{tr}_M(\beta_{\rm atom}, q_0)$ | peel vs combiner |
 |---|---:|---:|

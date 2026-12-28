@@ -67,6 +67,54 @@
         "reviewed_at": "2026-12-26T13:13:22.279283Z",
         "reviewed_sha": "a542213507835b2f3f46d4d7130743e9452d437d",
         "evidence": "w2 blocker resolved: md:23-24 now ends after 'image of PGL(2,C)', the false real-form clause is gone. KnotHolonomySelfDualRoutes.lean:44-56 matches md:1-7: hypotheses (a)-(d) are hsrc (scoped to src), hc SymSquareDualCompatible (commutes, congr and iso an equivalence), hread (only on sym V for src V), hq; no other hypotheses. The conclusion dim!=3 is not vacuous: Passes plus even dim is satisfiable. The 'Sym^2 V self-dual' conclusion is proved by symSquare_selfDual_of_selfDual (SymSquareHolonomyIsRealType.lean:99-108), and proof.md:6-10 says so (resolves the w2 nit). The proof explains the parity bottleneck and matches sym2Singlets (Sym2GateFSTrichotomy.lean:126-130). Compiled under overlay /tmp/x1 with rc=0; axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "2111b290f4c7",
+          "ts": "f5f7028c492a",
+          "lean": "3c643cd6246c",
+          "lean_statement": "01e70f5e608d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2187845384841b06c1cfcb2a8595dc4942e99304",
+        "evidence": "Item 1 is SymSq.exists_symm_invariant_form (rank at least 2, epsilon squared 1, surjectivity of the flipped form, invariance), item 2 SymSq.exists_symm_invariant_form_of_rank_two (determinant 1, rank 3), item 3 traceForm_symm_invariant_ne_zero (rank plus 1 is the square, conjugation by every automorphism). R is any nonzero commutative ring in all three. Read in full."
+      },
+      {
+        "field_hash": {
+          "md": "12ceae1dab1e",
+          "ts": "2a109af893e0",
+          "lean": "5429463c7ef3",
+          "lean_statement": "4661f2eb66b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c2a6cc3bacea6e535c23ed59ceda9bc06ac98f65",
+        "evidence": "Compared items 1-4 with MathlibExt.SymSq.exists_symm_invariant_form, exists_symm_invariant_form_of_rank_two, traceForm_symm_invariant_ne_zero, no_invariant_form_twist and twist_rank_two: same ring generality (nonzero commutative ring), same hypotheses (epsilon^2=1, perfect form, rank two and determinant 1, unipotent g with chi(g)^2-1 a non-zero-divisor), same conclusions, determinant chi^3."
+      },
+      {
+        "field_hash": {
+          "md": "12ceae1dab1e",
+          "ts": "43c439f68791",
+          "lean": "abb0fbe47f67",
+          "lean_statement": "f8629a1702bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7dde70d4b820a4e2f5e545bda3d0ae5fc4ce6523",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

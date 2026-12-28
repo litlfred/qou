@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/ex-yekutieli-lifting-condition-su2"
   ],
   "cites": [
-    "references/yekutieli2010"
+    "references/yekutieli2010",
+    "references/milne2013"
   ],
   "tags": [
     "yekutieli",

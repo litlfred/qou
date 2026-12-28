@@ -31,7 +31,7 @@
     "normal-form",
     "basis"
   ],
-  "leanRef": "qou:QOU.GrobnerShirshov.HeckeCommRing.completed_isGrobnerShirshovBasis",
+  "leanRef": "qou:QOU.GrobnerShirshov.HeckeCommRing.hecke_groebner_shirshov_basis",
   "text": "hecke-groebner-shirshov-basis.md",
   "provenance": "authored"
 }

@@ -39,9 +39,9 @@ The proof consists of two purely algebraic identities at the symbolic level:
 
    Both steps operate as pure polynomial identities in $\mathbb{Z}[q, q^{-1}]$. They hold once the $q^{-1}$ denominators are cleared.
 
-**q-usage discipline**
+**Range of $q$**
 
-This holds over real $q > 0$ (the aether-anchor regime). Both identities are q-rational, fibre-level constructs. The c=1 case holds for ALL $q > 0$ (an infinite set of constraints, not a single point).
+This holds over real $q > 0$ (the aether-anchor regime). Both identities are q-rational, fibre-level constructs. The $c=1$ case holds for all $q > 0$, not only at a single point.
 
 **Cross-references**
 

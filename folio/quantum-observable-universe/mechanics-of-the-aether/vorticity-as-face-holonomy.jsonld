@@ -28,7 +28,7 @@
     "discrete-exterior-calculus",
     "nonabelian-stokes"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.DECYekutieli.faceHolonomy_eq_vort",
+  "leanRef": "qou:QOU.FluidDynamics.DECYekutieli.vorticity_as_face_holonomy",
   "text": "vorticity-as-face-holonomy.md",
   "provenance": "authored"
 }

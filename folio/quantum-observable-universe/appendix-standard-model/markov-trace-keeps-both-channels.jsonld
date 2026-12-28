@@ -23,7 +23,7 @@
     "markov-trace",
     "fermi-statistics"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.MarkovTraceKeepsBothChannels.zD_keeps_both",
+  "leanRef": "qou:QOU.EightfoldWay.MarkovTraceKeepsBothChannels.markov_trace_keeps_both_channels",
   "text": "markov-trace-keeps-both-channels.md",
   "provenance": "authored"
 }

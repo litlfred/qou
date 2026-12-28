@@ -1,4 +1,4 @@
-This remark describes the two axes of the [bi-filtration](#def:hq-bi-filtration) and its behaviour under the existing structures.
+The [bi-filtration](#def:hq-bi-filtration) has two axes. Below are the axes, how the bi-filtration meets the Hopf and braid structures, and its first entries.
 
 **Axes and refinements**
 
@@ -37,7 +37,7 @@ The bi-filtration interacts with the existing structures on $\mathcal{H}_q$:
 | figure-8 $4_1$ | $(2,2)$ | **self-conj** | $e_{(2,2)}$ | $2\,\mathrm{Cl}_2(\pi/3)$ (confirmed) | (none known) |
 | Bring trilog input | abstract / virtual | (lifted from $\zeta_5$) | scalars | weight-2 extension | $\mathrm{Li}_3(\zeta_5)$ (confirmed) |
 
-**The bi-filtration as a tooling unification**
+**The bi-filtration as a common framework**
 
 This is the **definition layer** for the framework the
 depth correspondence implies but does not name.

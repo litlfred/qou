@@ -1,6 +1,6 @@
 The Wedderburn 3-term correction is the paper's
-[three-invariant atomic mass](#rem:wedderburn-functional-atomic-reading) with $\alpha = m_e \cdot 8G$ from
-[binding scale](#conj:binding-scale-catalan).
+[three-invariant atomic mass](#rem:wedderburn-functional-atomic-reading) with the chosen scale
+$\alpha = m_e \cdot 8G$ ([Borromean energy scale](#def:binding-scale-catalan)).
 The functionals $\Phi_1, \Phi_2, \Phi_3$ are evaluated using only
 inter-nucleon generators of the :refterm[atomic braid]{#atomic-braid}: this convention isolates
 inter-nucleon interactions, and ensures free nucleons ($A = 1$)

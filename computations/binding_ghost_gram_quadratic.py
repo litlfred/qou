@@ -46,26 +46,35 @@ sys.path.insert(0, str(HERE.parent / "tools" / "pyhecke" / "python"))
 def main() -> int:
     print("=== binding = negative-norm ghost QUADRATIC Gram form (coordination = cross-terms) ===\n")
     try:
-        import numpy as np
+        import mpmath as mp
         from pyhecke import gram as G
+        from _precision import set_compute_dps
     except Exception as e:
         print(f"(pyhecke unavailable: {e}) — verdict from main a44296db: binding is quadratic Gram, LP-invisible.")
         return 0
 
-    Gm = np.array(G.G, dtype=float)
-    t = np.array(G.TR_M, dtype=float)
+    # Exact-precision path (qou-gjkv): the Gram matrix and Markov weights are
+    # taken at COMPUTE_DPS from the mpmath mirrors, not from the float64 G/TR_M.
+    dps = set_compute_dps()
+    Gm = G.gram_matrix_mp(dps)
+    t = G.tr_m_mp(dps)
     print(f"NF basis: {G.NF_NAMES}")
-    g = np.zeros(6); g[3] = 0.5; g[4] = -0.5          # ghost/decay mode ½(L₊−L₋)
-    s = np.zeros(6); s[1] = 0.5; s[2] = 0.5           # bar-even mass mode ½(σ₀+σ₁)
+    half = mp.mpf(1) / 2
+    g = [mp.mpf(0)] * 6; g[3] = half; g[4] = -half    # ghost/decay mode ½(L₊−L₋)
+    s = [mp.mpf(0)] * 6; s[1] = half; s[2] = half     # bar-even mass mode ½(σ₀+σ₁)
 
-    tr_g = float(t @ g)
-    norm_g = float(g @ Gm @ g)
-    cross_gm = float(g @ Gm @ s)
-    print(f"  tr_M(ghost)        = {tr_g:+.6f}   (traceless ⇒ LP-invisible)")
-    print(f"  ⟨ghost⟩²_G         = {norm_g:+.4f}   (NEGATIVE ⇒ binding is QUADRATIC/SDP)")
-    print(f"  ⟨ghost, mass⟩_G    = {cross_gm:+.4f}   (binding ⊥ mass — Gram-signature split)")
+    def _bil(a, b):
+        return mp.fsum(a[i] * Gm[i][j] * b[j] for i in range(6) for j in range(6))
 
-    ok = abs(tr_g) < 1e-9 and norm_g < 0 and abs(cross_gm) < 1e-9
+    tr_g = mp.fsum(t[i] * g[i] for i in range(6))
+    norm_g = _bil(g, g)
+    cross_gm = _bil(g, s)
+    print(f"  tr_M(ghost)        = {mp.nstr(tr_g, 6)}   (traceless ⇒ LP-invisible)")
+    print(f"  ⟨ghost⟩²_G         = {mp.nstr(norm_g, 6)}   (NEGATIVE ⇒ binding is QUADRATIC/SDP)")
+    print(f"  ⟨ghost, mass⟩_G    = {mp.nstr(cross_gm, 6)}   (binding ⊥ mass — Gram-signature split)")
+
+    tol = mp.mpf(10) ** (-(dps - 10))
+    ok = abs(tr_g) < tol and norm_g < 0 and abs(cross_gm) < tol
     print(f"\n  {'✓' if ok else '✗'} corroborates main a44296db (decay=binding quadratic, traceless, LP-invisible).")
     print("  ⇒ coordination graph M_n(K) = CROSS-TERMS ⟨g_i,g_j⟩_G of the multi-nucleon")
     print("     binding quadratic form (H₆⁺ Gram) — a Gram evaluation, not the degenerate LP.")
@@ -73,7 +82,7 @@ def main() -> int:
 
     try:
         from witness_base import WitnessBuilder
-        wb = WitnessBuilder("binding-ghost-gram-quadratic", engine="numpy")
+        wb = WitnessBuilder("binding-ghost-gram-quadratic", engine="mpmath")
         wb.set_description(
             "EXPLORATORY: reproduces the main-landed decay=binding finding (ghost ½(L₊−L₋) "
             "traceless ⇒ LP-invisible; Gram norm −0.4275 < 0 ⇒ binding is quadratic Gram/SDP; "
@@ -81,7 +90,8 @@ def main() -> int:
             "cross-term structure ⟨g_i,g_j⟩_G of the multi-nucleon binding quadratic form "
             "(H₆⁺ Gram), not an LP active set (degenerate) nor an ad-hoc chain. Corroborates "
             "commit a44296db. No fit.")
-        wb.add_data("ghost_h3", {"tr_M": tr_g, "gram_norm": norm_g, "cross_with_mass": cross_gm})
+        wb.add_data("ghost_h3", {"tr_M": mp.nstr(tr_g, 60), "gram_norm": mp.nstr(norm_g, 60),
+                                 "cross_with_mass": mp.nstr(cross_gm, 60)})
         wb.add_assertion(
             name="binding_is_negative_norm_ghost_quadratic",
             computed=str(int(ok)), expected="1", tolerance=0,

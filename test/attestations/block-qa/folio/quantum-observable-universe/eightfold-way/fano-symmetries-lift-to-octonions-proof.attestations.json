@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/fano-symmetries-lift-to-octonions-proof",
+    "path": "folio/quantum-observable-universe/eightfold-way/fano-symmetries-lift-to-octonions-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2c0adc3caa18",
+          "ts": "79278b6c7a1c",
+          "lean": "0ad027748882",
+          "lean_statement": "045f94bc4146"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8fa26cde0f76d39b536f7b846d9d9889e29e72a3",
+        "evidence": "Follows the Lean step by step: F_diag, F_comm, F_coboundary and det3_map; split through the extension group; isSign_iff; symmEquiv; isSign_of_multiplicative; orbit_sum and orbit_value; no_section with the same g; exists_symm_of_det, card_stab, eq_refl_of_fix_lines."
+      },
+      {
+        "field_hash": {
+          "md": "2c0adc3caa18",
+          "ts": "79278b6c7a1c",
+          "lean": "0ad027748882",
+          "lean_statement": "045f94bc4146"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "da8c88c547c7eee1a0b0f638af445147d285760c",
+        "evidence": "Unchanged text, read against the changed statement: the count of sign systems and the converse with 2 != 0 agree."
+      }
+    ]
+  }
+}

@@ -76,6 +76,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "642e7b162d07",
+          "ts": "02a47a6710c8",
+          "lean": "a55331585e6c",
+          "lean_statement": "4863d5b26572"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fee2da2b9a5de3bae92550cba17e7b334a9257f3",
+        "evidence": "Compared statement, proof and Lean again after this change, which only links the paper's own proof of quantum Schur-Weyl duality in an explanatory sentence outside the statement.  Lean sig_comm_skewPow has the three hypotheses (c commutes with the coproduct of P, with l tensor l and with r tensor r) and concludes that every sigma_i commutes with the iterated coproduct for all i and n, by the same induction on i as the narrative."
       }
     ]
   }

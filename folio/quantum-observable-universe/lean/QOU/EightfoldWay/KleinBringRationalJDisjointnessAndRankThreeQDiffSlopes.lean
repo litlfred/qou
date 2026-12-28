@@ -77,7 +77,7 @@ Across the framework `q(x) > 1` varies locally across spacetime patches; `q_0` e
 companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 
 -- Ref: [klein1879] F. Klein, Math. Ann. 14 (1879), 428–471
--- Ref: [riera-rodriguez1992] G. Riera & R. E. Rodríguez, Pacific J. Math. 154 (1992), 179–200
+-- Ref: [riera-rodriguez-1992] G. Riera & R. E. Rodríguez, Pacific J. Math. 154 (1992), 179–200
 -- Ref: [braden-northover2012] H. W. Braden & T. P. Northover, SIGMA 8 (2012), 065
 -- Ref: [rsz2013] J.-P. Ramis, J. Sauloy & C. Zhang, Astérisque 355 (2013)
 -- Ref: [garoufalidis-le2005] S. Garoufalidis & T. T. Q. Lê, Invent. Math. 161 (2005), 579–615

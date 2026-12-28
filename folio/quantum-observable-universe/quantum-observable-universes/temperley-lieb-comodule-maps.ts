@@ -5,13 +5,14 @@ export default proposition({
   title: "The Temperley--Lieb diagrams are a basis of the maps that commute with quantum $\\mathrm{SL}_2$, over any commutative ring",
   proofs: ["prf:temperley-lieb-comodule-maps"],
   lean: {
-    ref: "qou:QOU.HeckeTemperleyLieb.TLRectFibre.comodMaps_basis",
+    ref: "qou:QOU.HeckeTemperleyLieb.TLRectFibre.temperley_lieb_comodule_maps_every_item",
     validation: "leanok",
   },
   cites: ["du-parshall-scott1998"],
   uses: [],
   tags: ["temperley-lieb", "schur-weyl", "quantum-group", "invariant-theory", "root-of-unity"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.HeckeTemperleyLieb.TLRectFibre.temperley_lieb_comodule_maps_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21214." },
     {
       kind: "status",
       date: "2026-12-23",

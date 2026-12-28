@@ -4,7 +4,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 
 /-!
-# QOU.TopologicalMass.cat_eigenspace_decomposition — orthogonal mass decomposition
+# QOU.TopologicalMass.cat_eigenspace_decomposition — orthogonal decomposition of the mass integrand
 
 **Lemma** ([`lem:topological-mass-cat-eigenspace`](../../../mass-endomorphism/topological-mass-cat-eigenspace.md)).
 
@@ -17,9 +17,10 @@ Under
 
 `α = τ̂α + (α − τ̂α)` is an orthogonal decomposition and
 `‖α‖² = ‖τ̂α‖² + ‖α − τ̂α‖²` (`cat_eigenspace_decomposition`).  For a linear
-trace `tr : E → ℂ` and `m(ρ) = ‖tr α‖`, if in addition
+trace `tr : E → ℂ`, if in addition
 `Re(tr(τ̂α) · conj(tr(α − τ̂α))) = 0` then
-`m(ρ)² = ‖tr(τ̂α)‖² + ‖tr(α − τ̂α)‖²` (`cat_eigenspace_mass_sq`).
+`‖tr α‖² = ‖tr(τ̂α)‖² + ‖tr(α − τ̂α)‖²` (`cat_eigenspace_trace_sq`). The number `tr α` is
+the categorical trace of the integrand, in general not the mass.
 Orthogonality in `E` alone does not give the second identity
 (`trace_orthogonality_needed`).
 
@@ -41,8 +42,8 @@ theorem split_eq (tau_hat : ℝ → ℝ) (α : ℝ) :
     α = tau_hat α + (α - tau_hat α) := by
   ring
 
-/-- **The transient component is anti-invariant** — the eigenspace content of
-the lemma's name, derived.
+/-- **The transient component of an involution is anti-invariant.** The lemma
+does not use this: its `τ̂` is idempotent, and the transient part is its kernel.
 
 If the descent map is additive on differences and involutive, then
 `τ̂(α − τ̂α) = −(α − τ̂α)`: the transient part lies in the `−1` eigenspace of
@@ -85,17 +86,17 @@ theorem cat_eigenspace_decomposition (ℓ : F →ₗ[ℂ] E) (𝔡 : E →ₗ[�
   rw [sq, sq, sq]
   exact h
 
-/-- **Mass in quadrature** (second identity).  With `m = ‖tr α‖` for a
-linear `tr`, and `Re(tr(τ̂α) · conj tr(α − τ̂α)) = 0`,
-`m² = ‖tr(τ̂α)‖² + ‖tr(α − τ̂α)‖²`. -/
+/-- **The trace in quadrature** (second identity).  For a linear `tr` with
+`Re(tr(τ̂α) · conj tr(α − τ̂α)) = 0`,
+`‖tr α‖² = ‖tr(τ̂α)‖² + ‖tr(α − τ̂α)‖²`. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-endomorphism/topological-mass-cat-eigenspace.md
-theorem cat_eigenspace_mass_sq (ℓ : F →ₗ[ℂ] E) (𝔡 : E →ₗ[ℂ] F) (tr : E →ₗ[ℂ] ℂ)
-    (α : E) (m : ℝ) (hm : m = ‖tr α‖)
+theorem cat_eigenspace_trace_sq (ℓ : F →ₗ[ℂ] E) (𝔡 : E →ₗ[ℂ] F) (tr : E →ₗ[ℂ] ℂ)
+    (α : E)
     (hre : (tr (ℓ (𝔡 α)) * conj (tr (α - ℓ (𝔡 α)))).re = 0) :
-    m ^ 2 = ‖tr (ℓ (𝔡 α))‖ ^ 2 + ‖tr (α - ℓ (𝔡 α))‖ ^ 2 := by
+    ‖tr α‖ ^ 2 = ‖tr (ℓ (𝔡 α))‖ ^ 2 + ‖tr (α - ℓ (𝔡 α))‖ ^ 2 := by
   have hsplit : tr α = tr (ℓ (𝔡 α)) + tr (α - ℓ (𝔡 α)) := by
     rw [← map_add, add_sub_cancel]
-  rw [hm, hsplit, Complex.sq_norm, Complex.sq_norm, Complex.sq_norm,
+  rw [hsplit, Complex.sq_norm, Complex.sq_norm, Complex.sq_norm,
     Complex.normSq_add, hre]
   ring
 

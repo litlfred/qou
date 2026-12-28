@@ -6,6 +6,7 @@ export default remark({
   interprets: "def:q-pochhammer-partial-product",
   uses: [
     "def:q-pochhammer-partial-product",
-    "conj:quantum-dilogarithm-stratified",
+    "prop:q-product-zeros-not-cusps",
+    "def:quantum-dilogarithm-disambiguation",
   ],
 });

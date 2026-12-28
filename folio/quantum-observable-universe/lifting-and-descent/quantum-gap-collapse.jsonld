@@ -28,7 +28,7 @@
     "collapse",
     "braiding-trivialization"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.quantum_gap_collapse",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.quantum_gap_collapse_every_item",
   "text": "quantum-gap-collapse.md",
   "leanSource": "quantum-gap-collapse.lean",
   "provenance": "authored"

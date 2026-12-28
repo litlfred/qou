@@ -9,6 +9,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 LV = json.load(open(os.path.join(ROOT, "computations/data/nist-asd-h-i/levels-labelled.json")))["levels"]
@@ -84,5 +85,5 @@ for k, fz in Z.items():
     R = (fz(H2) - fz(D2)) / (fz(D2) - fz(T2))
     out["F5"][k] = {"R": S(R), "dev_from_3": S(R / 3 - 1), "held": bool(abs(R / 3 - 1) < mp.mpf("0.02")),
                     "closer_to_mass_3.00556": bool(abs(R - mp.mpf("3.00556")) < abs(R - 3))}
-json.dump(out, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1)
-print(json.dumps({k: (v if k in ("F5", "F3", "F4", "bethe_l3_bound", "n_levels") else {a: b for a, b in v.items() if a != "rows"}) for k, v in out.items()}, indent=1))
+json.dump(out, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps({k: (v if k in ("F5", "F3", "F4", "bethe_l3_bound", "n_levels") else {a: b for a, b in v.items() if a != "rows"}) for k, v in out.items()}, indent=1, default=_mpf_strict_json_default))

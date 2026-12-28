@@ -20,7 +20,7 @@ Lam–Pylyavskyy holds exactly when `d = 0` (their electrical case), and for `d 
 it holds on the locus `D = b` (for `abc ≠ 0`). With `a = b = c` that locus is
 `1 + d a + a² = 0`, the uniform crossing `1 + a e` of the Kauffman bracket.
 
--- Ref: [lampylyavskyy2015] https://doi.org/10.2140/ant.2015.9.1401
+-- Ref: [lam-pylyavskyy2015] https://doi.org/10.2140/ant.2015.9.1401
 -/
 
 namespace QOU.GrobnerShirshov.ElectricalTL

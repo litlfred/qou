@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.QIntPolyBasic
 import QOU.StandardModel.ColourHaarDegreeThree
 
 set_option autoImplicit false
@@ -31,18 +32,17 @@ where `G(n) = 1 + t + ⋯ + t^{n-1}`. `weylNum` is the right-hand side.
 
 namespace QOU.StandardModel.ColourHaarBalancedAllDegrees
 
+open QOU.Mass.QHookDimensionBalanced (qIntPoly)
+
 open Finset
 open QOU.SchurWeyl HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower QOU.MassTheory.BridgeASl3Tower
   HeckeTemperleyLieb.Sl3JimboTower HeckeTemperleyLieb.Sl3ThreeBoxWeights
 
 variable {R : Type*} [CommRing R]
 
-/-- `G(n) = 1 + t + ⋯ + t^{n-1}`. -/
-def G (t : R) (n : ℕ) : R := ∑ i ∈ range n, t ^ i
-
 /-- Weyl numerator of the principal specialisation `s_λ(1, t, t²)`, times `[2]_t`. -/
 def weylNum (t : R) (l₁ l₂ l₃ : ℕ) : R :=
-  t ^ (l₂ + 2 * l₃) * G t (l₁ - l₂ + 1) * G t (l₂ - l₃ + 1) * G t (l₁ - l₃ + 2)
+  t ^ (l₂ + 2 * l₃) * qIntPoly t (l₁ - l₂ + 1) * qIntPoly t (l₂ - l₃ + 1) * qIntPoly t (l₁ - l₃ + 2)
 
 /-- **A column multiplies the raw weight by `t³`.** -/
 theorem weylNum_column (t : R) (l₁ l₂ l₃ : ℕ) :
@@ -74,7 +74,7 @@ theorem deg3_sym :
     (1 + q ^ 2) * jTrace R hqi 2 3 (sym3 R q qi) =
       (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) * weylNum (q ^ 2) 3 0 0 := by
   rw [jTrace_sym3 hqi]
-  simp [weylNum, G, Finset.sum_range_succ]
+  simp [weylNum, qIntPoly, Finset.sum_range_succ]
   ring
 
 include hqi in
@@ -83,7 +83,7 @@ theorem deg3_alt :
     (1 + q ^ 2) * jTrace R hqi 2 3 (alt3 R q qi) =
       (1 + 2 * qi ^ 2 + 2 * qi ^ 4 + qi ^ 6) * weylNum (q ^ 2) 1 1 1 := by
   rw [jTrace_alt3 hqi]
-  simp [weylNum, G, Finset.sum_range_succ]
+  simp [weylNum, qIntPoly, Finset.sum_range_succ]
   ring
 
 include hqi in
@@ -96,7 +96,7 @@ theorem deg3_hook :
       2 * P * Q * weylNum (q ^ 2) 2 1 0 := by
   intro P Q
   rw [jTrace_hook3 hqi]
-  simp [weylNum, G, Finset.sum_range_succ]
+  simp [weylNum, qIntPoly, Finset.sum_range_succ]
   ring
 
 end QOU.StandardModel.ColourHaarBalancedAllDegrees

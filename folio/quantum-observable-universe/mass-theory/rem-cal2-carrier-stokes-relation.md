@@ -154,7 +154,10 @@ derivation, not a fact. It needs three things.
 1. **The mass functional.** A proof that $M = -\partial\log Z/\partial
    \hbar_q$, for an identified $Z$, is the mass of the categorical
    construction. Otherwise $\mathrm{Vol}(4_1)/\hbar_q^{2}$ needs its own
-   derivation.
+   derivation. Here $Z$ cannot be the mass of one fixed braid, with or
+   without a power of $\hbar_q$ in front: for such a $Z$ the slope is a
+   volume over $\hbar_q^{2}$ only when the volume is zero
+   ([the log-mass slope](#prop:log-mass-slope-not-volume)).
 2. **The discrete action.** A proof that the categorical action, built by
    non-abelian Stokes at finite step $\hbar_q$, has leading term exactly
    $\mathrm{Vol}(4_1)/\hbar_q$, with no Todd corrections.

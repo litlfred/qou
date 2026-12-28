@@ -881,4 +881,54 @@ theorem shaped_tetrahedra_qsc_and_nonabelian_stokes
       newton_hensel_sqZero_inv a_nh u₀⟩,
     ⟨h4a.1, h4a.2, h4b.1, h4b.2.2.1, h4b.2.2.2.2⟩⟩
 
+/-- **Every item of `prop:shaped-tetrahedra-qsc-and-nonabelian-stokes` in one statement.** It adds to
+`shaped_tetrahedra_qsc_and_nonabelian_stokes` two clauses. A shape triple lifts uniquely across a surjective ring homomorphism with
+square-zero kernel once the lift of `z` is chosen. If the two slots of the transport relation at `t = 0` are equal to one element
+`W`, the relation says `(1 - q_a) W = 0`. -/
+theorem shaped_tetrahedra_every_item :
+    (∀ {G : Type*} [Group G] (g01 g02 g03 g12 g13 g23 sig012 sig023 sig123w sig013 : G),
+      let face012 := g01 * g12 * g02⁻¹
+      let face013 := g01 * g13 * g03⁻¹
+      let face023 := g02 * g23 * g03⁻¹
+      let face123w := g01 * (g12 * g23 * g13⁻¹) * g01⁻¹
+      (face012 * face023 = face123w * face013 ∧ face123w⁻¹ * face012 * face023 * face013⁻¹ = 1) ∧
+        threeCurvatureDefect sig012 sig023 sig123w sig013 = sig123w⁻¹ * sig012 * sig023 * sig013⁻¹ ∧
+        (threeCurvatureDefect sig012 sig023 sig123w sig013 = 1 ↔ sig012 * sig023 = sig123w * sig013)) ∧
+    (∀ {R : Type*} [CommRing R] (x y w δ : R),
+      stokesE12 x * stokesE23 y = stokesE23 y * stokesE13 (x * y) * stokesE12 x ∧
+      (stokesE23 y * stokesE13 (x * y + δ) * stokesE12 x)⁻¹ * (stokesE12 x * stokesE23 y) = stokesE13 (-δ) ∧
+      (stokesE13 (-δ) = 1 ↔ δ = 0) ∧ ⁅u4E12 x, ⁅u4E23 y, u4E34 w⁆⁆ = u4E14 (x * y * w)) ∧
+    ((∀ {R : Type*} [CommRing R] (S : ThurstonShapeTriple R),
+        S.z * S.zPrime * S.zDoublePrime = -1 ∧ (1 - (S.zPrime : R)) * (S.zDoublePrime : R) = 1 ∧
+        (S.zPrime : R) * (S.z : R) = (S.zPrime : R) - 1 ∧ (S.z : R) + (↑S.zPrime⁻¹ : R) = 1 ∧
+        (S.zPrime : R) + (↑S.zDoublePrime⁻¹ : R) = 1 ∧ (S.zDoublePrime : R) + (↑S.z⁻¹ : R) = 1) ∧
+      (∀ {R : Type*} [CommRing R] (a u₀ : R), (1 - a * u₀) ^ 2 = 0 → a * (u₀ * (2 - a * u₀)) = 1) ∧
+      ∀ {R Q : Type*} [CommRing R] [CommRing Q] (π : R →+* Q), Function.Surjective π →
+        (∀ x y : R, π x = 0 → π y = 0 → x * y = 0) → ∀ (S : ThurstonShapeTriple Q) (z₀ : R), π z₀ = (S.z : Q) →
+          ∃! L : ThurstonShapeTriple R, (L.z : R) = z₀ ∧ π (L.zPrime : R) = (S.zPrime : Q) ∧
+            π (L.zDoublePrime : R) = (S.zDoublePrime : Q)) ∧
+    ∀ {R : Type*} [CommRing R] (q qa qb qc : Rˣ), qa * qb * qc = q → ∀ t Wt Wqt W0 WInf : R,
+      qc = q * (qa * qb)⁻¹ ∧
+      ((1 - (q : R) * t) * Wqt = (qa : R) * (1 - (qa : R) * (qb : R) * t) * Wt ↔
+        (qc : R) * (1 - (q : R) * t) * Wqt = (qa : R) * ((qc : R) - (q : R) * t) * Wt) ∧
+      (IsQSchwarzChristoffelStep q qa qb 0 Wt W0 ↔ W0 = (qa : R) * Wt) ∧
+      (IsQSchwarzChristoffelStep q qa qb 0 W0 W0 ↔ (1 - (qa : R)) * W0 = 0) ∧
+      (IsHomogQSchwarzChristoffelStep q qa qb 1 0 Wt WInf ↔ WInf = (qa : R) * (↑qc⁻¹ : R) * Wt) ∧
+      qa * qb * (q * qc⁻¹)⁻¹ = 1 := by
+  refine ⟨fun g01 g02 g03 g12 g13 g23 s1 s2 s3 s4 => ⟨tetrahedron_nonabelian_bianchi_stokes g01 g02 g03 g12 g13 g23, rfl,
+      flat_three_holonomy_iff_two_to_two_facet_exchange s1 s2 s3 s4⟩, fun x y w δ => ?_,
+    ⟨fun S => S.thurston_shape_triple_prod_and_cycle, fun a u₀ => newton_hensel_sqZero_inv a u₀, fun π hπ hI S z₀ hz => ?_⟩,
+    fun q qa qb qc hc t Wt Wqt W0 WInf => ?_⟩
+  · have k := shaped_pachner_stokes_defect_eq_central_regge x y δ
+    refine ⟨(unipotent_stokes_two_to_three_pentagon x y).1, k.1, ?_, u4_iterated_commutator_right x y w⟩
+    rw [← k.1]
+    exact k.2
+  · obtain ⟨u₀, hu⟩ := hπ (-(S.zDoublePrime : _) * (S.zPrime : _) ^ 2)
+    exact ThurstonShapeTriple.lift_across_sqZero π hI S z₀ u₀ hz hu
+  · have h4a := qsc_step_iff_third_cusp_form q qa qb qc hc t Wt Wqt
+    have h4b := qsc_cusp_specializations_and_facet_holonomy q qa qb qc hc t Wt W0 Wt WInf
+    have h4c := qsc_cusp_specializations_and_facet_holonomy q qa qb qc hc t W0 W0 Wt WInf
+    refine ⟨h4a.1, h4a.2, h4b.1, h4c.1.trans ⟨fun h => by linear_combination h, fun h => by linear_combination h⟩, h4b.2.2.1,
+      h4b.2.2.2.2⟩
+
 end QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes

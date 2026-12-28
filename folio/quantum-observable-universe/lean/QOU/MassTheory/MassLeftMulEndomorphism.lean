@@ -6,7 +6,7 @@ import Mathlib.Algebra.Module.End
 
 The chapter names its central object "the mass endomorphism", yet the Hecke
 mass element `Φ_mass(β) ∈ H_n(R, q)` is an **element** of the Hecke algebra,
-not a map (see `MassEndomorphismConjecture.lean`, where `Phi_mass : A`).  This
+not a map.  This
 file supplies the minimal, always-available bridge that earns the name: the
 **faithful left-regular representation** of a unital `R`-algebra.
 

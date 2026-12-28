@@ -21,9 +21,8 @@ the measured `μ̄_4 = (3/4)(−2)^{4−3} = −3/2` (relerr 2.6e-7, #4480) and 
 the `(−1)^{A−1}` parity law (A=4 ⇒ `τ_4 > 1`, deficit `< 0`).
 
 **Scope (STRICT).** This is the A=4 *slice*, exactly as `borromean_tight_slice` is the A=3
-slice — NOT an instance of `MilnorExactOrderConjecture` (∀A), which stays open and needs the
-Bar-Natan / Habegger–Masbaum weight-system bridge Mathlib lacks. Two proved points do not make
-a universal law; no instance is fabricated. The convention-D value `τ_4(q₀) = 1.0001284…`
+slice of the real-valued convention-D deficit. The exact law for every A ≥ 3 is proved at ring
+level as `MilnorOrderLawGeneral.milnor_exact_order`; this file is the A = 4 real slice. The convention-D value `τ_4(q₀) = 1.0001284…`
 differs from the production `|χ|`-convention measurement `1.000145898` at subleading order —
 they agree at the leading Milnor order/coefficient (the topological μ̄), which is what the
 slice claims.
@@ -55,7 +54,7 @@ theorem borromean4_cofactor_ne_zero_at_zero :
 /-- **A=4 exact-order slice, PROVED.**  The A=4 slice of the general exact-order conjecture
 (`MilnorOrderLawGeneral §5`) holds: a nonzero leading coefficient `r = −3/2` and a cofactor
 with `D_4 h = h^{2(4−1)}·cofactor h`, `cofactor 0 = r ≠ 0`.  Same shape as `borromean_tight_slice`
-(A=3); together they are the two proved points of the still-open `MilnorExactOrderConjecture`. -/
+(A=3); together they are the A = 3 and A = 4 real slices of `MilnorOrderLawGeneral.milnor_exact_order`. -/
 theorem borromean4_tight_slice :
     ∃ (cofactor : ℝ → ℝ) (r : ℝ), r ≠ 0 ∧ cofactor 0 = r ∧
       ∀ h, (1 - tauL4 h) = h ^ (2 * (4 - 1)) * cofactor h := by

@@ -78,7 +78,7 @@ from codata_constants import (  # noqa: E402
     _ame_entry,
 )
 from q_parameter import q_at  # noqa: E402
-from tetrahedral_3d_simplicial_binding import solve_form_b_alpha  # noqa: E402
+from tetrahedral_3d_simplicial_binding import solve_form_c_alpha  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 OUT_DPS = 85
@@ -242,7 +242,7 @@ def run_probe() -> tuple[dict, list[dict]]:
     m_pi_mev = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
     hbar_c = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c / m_pi_mev
-    alpha_em = solve_form_b_alpha(q0)
+    alpha_em = solve_form_c_alpha(q0)
 
     # Framing Thomas-Dirac spin-orbit scale:
     eta_td = (hq ** 2) * (hbar_c ** 2) / (mp.mpf(2) * (m_p_pred ** 2) * (lam_pi_fm ** 2))
@@ -422,82 +422,96 @@ def run_probe() -> tuple[dict, list[dict]]:
     )
     mirrored_ar40_ti40_gap = abs(strong_mir_ar40 - strong_mir_ti40)
 
-    nuclide_rows = []
-    for entry in ame_entries:
-        z_val = int(entry["Z"])
-        a_val = int(entry["A"])
-        n_val = a_val - z_val
-        if (
-            a_val < 2
-            or entry.get("binding_energy_per_A_estimated")
-            or (z_val, n_val) not in pred_map
-        ):
-            continue
-        pr = pred_map[(z_val, n_val)]
-        b_ame = mp.mpf(str(entry["binding_energy_total_keV"])) / mp.mpf(1000)
-        b_cap_unmir = mp.mpf(pr["B_pred_cap_rule_MeV"])
-        b_prod = mp.mpf(pr["B_pred_MeV"])
-        b_sh_fy = (
-            mp.mpf(pr["B_shell_MeV"]) if pr.get("B_shell_MeV") is not None else mp.mpf(0)
-        )
-        b_pre_mir = b_prod - b_sh_fy
-        so_z = cum_so4[z_val] if z_val < len(cum_so4) else 0
-        so_n = cum_so4[n_val] if n_val < len(cum_so4) else 0
-        delta_b_td = e_td_mev * mp.mpf(so_z + so_n) / mp.mpf(4)
-        b_td_shell = b_pre_mir + delta_b_td
-        nuclide_rows.append(
-            {
-                "Z": z_val,
-                "N": n_val,
-                "A": a_val,
-                "atom": pr["atom"],
-                "B_AME_MeV": b_ame,
-                "B_cap_unmirrored_MeV": b_cap_unmir,
-                "B_pre_mirror_no_shell_MeV": b_pre_mir,
-                "B_prod_fy_shell_MeV": b_prod,
-                "delta_B_thomas_dirac_SO_MeV": delta_b_td,
-                "B_thomas_dirac_SO_MeV": b_td_shell,
+    def shell_table_metrics(pred_map: dict) -> tuple[list, dict, dict, dict, dict]:
+        """Part 3 cohort metrics on one mass table: production (claim) or the frozen
+        2026-12-15 table (comparison arm, owner card 2026-12-27)."""
+        nuclide_rows = []
+        for entry in ame_entries:
+            z_val = int(entry["Z"])
+            a_val = int(entry["A"])
+            n_val = a_val - z_val
+            if (
+                a_val < 2
+                or entry.get("binding_energy_per_A_estimated")
+                or (z_val, n_val) not in pred_map
+            ):
+                continue
+            pr = pred_map[(z_val, n_val)]
+            b_ame = mp.mpf(str(entry["binding_energy_total_keV"])) / mp.mpf(1000)
+            b_cap_unmir = mp.mpf(pr["B_pred_cap_rule_MeV"])
+            b_prod = mp.mpf(pr["B_pred_MeV"])
+            b_sh_fy = (
+                mp.mpf(pr["B_shell_MeV"]) if pr.get("B_shell_MeV") is not None else mp.mpf(0)
+            )
+            b_pre_mir = b_prod - b_sh_fy
+            so_z = cum_so4[z_val] if z_val < len(cum_so4) else 0
+            so_n = cum_so4[n_val] if n_val < len(cum_so4) else 0
+            delta_b_td = e_td_mev * mp.mpf(so_z + so_n) / mp.mpf(4)
+            b_td_shell = b_pre_mir + delta_b_td
+            nuclide_rows.append(
+                {
+                    "Z": z_val,
+                    "N": n_val,
+                    "A": a_val,
+                    "atom": pr["atom"],
+                    "B_AME_MeV": b_ame,
+                    "B_cap_unmirrored_MeV": b_cap_unmir,
+                    "B_pre_mirror_no_shell_MeV": b_pre_mir,
+                    "B_prod_fy_shell_MeV": b_prod,
+                    "delta_B_thomas_dirac_SO_MeV": delta_b_td,
+                    "B_thomas_dirac_SO_MeV": b_td_shell,
+                }
+            )
+
+        def _cohort_metrics(key: str, nuclide_rows: list = nuclide_rows) -> dict[str, mp.mpf]:
+            rel_errs = [
+                abs(r[key] - r["B_AME_MeV"]) / r["B_AME_MeV"] * mp.mpf(100)
+                for r in nuclide_rows
+            ]
+            design = []
+            targets = []
+            for r in nuclide_rows:
+                if r["A"] >= 16:
+                    am = mp.mpf(r["A"])
+                    zv, nv = r["Z"], r["N"]
+                    par = (
+                        mp.mpf(1)
+                        if (zv % 2 == 0 and nv % 2 == 0)
+                        else (mp.mpf(-1) if (zv % 2 == 1 and nv % 2 == 1) else mp.mpf(0))
+                    )
+                    design.append(
+                        [
+                            am,
+                            am ** (mp.mpf(2) / mp.mpf(3)),
+                            mp.mpf((nv - zv) ** 2) / am,
+                            mp.mpf(zv * (zv - 1)) / mp.cbrt(am),
+                            par / mp.sqrt(am),
+                            mp.mpf(_magic_dist(zv) + _magic_dist(nv)),
+                        ]
+                    )
+                    targets.append(r["B_AME_MeV"] - r[key])
+            coefs = _normal_eq_projection(design, targets)
+            return {
+                "mean_abs_rel_pct": _avg(rel_errs),
+                "median_abs_rel_pct": _med(rel_errs),
+                "magic_distance_slope_MeV_per_step": coefs[5],
             }
-        )
 
-    def _cohort_metrics(key: str) -> dict[str, mp.mpf]:
-        rel_errs = [
-            abs(r[key] - r["B_AME_MeV"]) / r["B_AME_MeV"] * mp.mpf(100)
-            for r in nuclide_rows
-        ]
-        design = []
-        targets = []
-        for r in nuclide_rows:
-            if r["A"] >= 16:
-                am = mp.mpf(r["A"])
-                zv, nv = r["Z"], r["N"]
-                par = (
-                    mp.mpf(1)
-                    if (zv % 2 == 0 and nv % 2 == 0)
-                    else (mp.mpf(-1) if (zv % 2 == 1 and nv % 2 == 1) else mp.mpf(0))
-                )
-                design.append(
-                    [
-                        am,
-                        am ** (mp.mpf(2) / mp.mpf(3)),
-                        mp.mpf((nv - zv) ** 2) / am,
-                        mp.mpf(zv * (zv - 1)) / mp.cbrt(am),
-                        par / mp.sqrt(am),
-                        mp.mpf(_magic_dist(zv) + _magic_dist(nv)),
-                    ]
-                )
-                targets.append(r["B_AME_MeV"] - r[key])
-        coefs = _normal_eq_projection(design, targets)
-        return {
-            "mean_abs_rel_pct": _avg(rel_errs),
-            "median_abs_rel_pct": _med(rel_errs),
-            "magic_distance_slope_MeV_per_step": coefs[5],
-        }
+        m_unmir = _cohort_metrics("B_cap_unmirrored_MeV")
+        m_pre = _cohort_metrics("B_pre_mirror_no_shell_MeV")
+        m_prod = _cohort_metrics("B_prod_fy_shell_MeV")
+        m_td = _cohort_metrics("B_thomas_dirac_SO_MeV")
+        return nuclide_rows, m_unmir, m_pre, m_prod, m_td
 
-    m_unmir = _cohort_metrics("B_cap_unmirrored_MeV")
-    m_pre = _cohort_metrics("B_pre_mirror_no_shell_MeV")
-    m_prod = _cohort_metrics("B_prod_fy_shell_MeV")
-    m_td = _cohort_metrics("B_thomas_dirac_SO_MeV")
+    nuclide_rows, m_unmir, m_pre, m_prod, m_td = shell_table_metrics(pred_map)
+    pred_map_cmp = {
+        (int(r["Z"]), int(r["N"])): r
+        for r in json.loads(
+            (HERE / "comparison_bases" / "mass-table-2026-12-15-pre-site-sum.json").read_text(encoding="utf-8")
+        )["rows"]
+        if r.get("B_pred_MeV") is not None
+    }
+    nuclide_rows_cmp, m_unmir_cmp, m_pre_cmp, m_prod_cmp, m_td_cmp = shell_table_metrics(pred_map_cmp)
 
     benchmark_pairs = ((8, 8), (20, 20), (26, 30), (50, 70), (82, 126))
     benchmarks_out = {}
@@ -524,6 +538,19 @@ def run_probe() -> tuple[dict, list[dict]]:
                 ),
             }
 
+    _prod_td_ok = bool(
+        len(nuclide_rows) == 2542
+        and m_td["mean_abs_rel_pct"] < m_pre["mean_abs_rel_pct"]
+        and m_td["mean_abs_rel_pct"] < m_prod["mean_abs_rel_pct"]
+        and abs(m_td["magic_distance_slope_MeV_per_step"]) < abs(m_pre["magic_distance_slope_MeV_per_step"])
+    )
+    _cmp_td_ok = bool(
+        len(nuclide_rows_cmp) == 2542
+        and m_td_cmp["mean_abs_rel_pct"] < m_pre_cmp["mean_abs_rel_pct"]
+        and m_td_cmp["mean_abs_rel_pct"] < m_prod_cmp["mean_abs_rel_pct"]
+        and m_td_cmp["median_abs_rel_pct"] < mp.mpf(4)
+        and abs(m_td_cmp["magic_distance_slope_MeV_per_step"]) < abs(m_pre_cmp["magic_distance_slope_MeV_per_step"])
+    )
     tol_exact = mp.mpf(10) ** (-75)
     tol_witness = mp.mpf(10) ** (-5)
 
@@ -605,19 +632,40 @@ def run_probe() -> tuple[dict, list[dict]]:
             "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.yukawaSingle_strictly_brackets_double_and_bare_and_regularizes",
         },
         {
-            "name": "thomas_dirac_spin_orbit_improves_2542_binding_and_magic_slope",
-            "computed": fmt(m_td["median_abs_rel_pct"], 15),
-            "expected": "0",
-            "tolerance": fmt(mp.mpf(4), 10),
+            # Production arm (the claim), current mass table: relative only. Absolute levels are
+            # reported in cohort_summary, not gated; a threshold re-sized to today's table would be a
+            # fit (owner card 2026-12-27, "Two arms: production + old basis", issue #20862).
+            "name": "production_thomas_dirac_spin_orbit_improves_2542_binding_and_magic_slope",
+            "computed": "1" if _prod_td_ok else "0",
+            "expected": "1",
+            "tolerance": "0",
             "passed": bool(
                 len(nuclide_rows) == 2542
                 and m_td["mean_abs_rel_pct"] < m_pre["mean_abs_rel_pct"]
                 and m_td["mean_abs_rel_pct"] < m_prod["mean_abs_rel_pct"]
-                and m_td["median_abs_rel_pct"] < mp.mpf(4)
                 and abs(m_td["magic_distance_slope_MeV_per_step"])
                 < abs(m_pre["magic_distance_slope_MeV_per_step"])
             ),
             "source": "QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package",
+        },
+        {
+            # Comparison arm: the original claim, unchanged, on the 2026-12-15 mass table it was
+            # written on (frozen in comparison_bases/). Not the production table, not a prediction.
+            "name": "comparison_2026_12_15_table_thomas_dirac_spin_orbit_improves_2542_binding_and_magic_slope",
+            # Boolean, so the WitnessBuilder check honours every conjunct (the median < 4 % level
+            # is one of them); the median itself is in comparison_2026_12_15_table_cohort_summary.
+            "computed": "1" if _cmp_td_ok else "0",
+            "expected": "1",
+            "tolerance": "0",
+            "passed": bool(
+                len(nuclide_rows_cmp) == 2542
+                and m_td_cmp["mean_abs_rel_pct"] < m_pre_cmp["mean_abs_rel_pct"]
+                and m_td_cmp["mean_abs_rel_pct"] < m_prod_cmp["mean_abs_rel_pct"]
+                and m_td_cmp["median_abs_rel_pct"] < mp.mpf(4)
+                and abs(m_td_cmp["magic_distance_slope_MeV_per_step"])
+                < abs(m_pre_cmp["magic_distance_slope_MeV_per_step"])
+            ),
+            "source": "COMPARISON arm on the 2026-12-15 mass table: original 2,542-nuclide spin-orbit claim",
         },
     ]
 
@@ -633,7 +681,7 @@ def run_probe() -> tuple[dict, list[dict]]:
             "m_pi_pm_MeV_cal3": fmt(m_pi_mev, 30),
             "hbar_c_MeV_fm": fmt(hbar_c, 30),
             "lambda_bar_pi_fm_85dps": fmt(lam_pi_fm, OUT_DPS),
-            "alpha_em_inv_form_b_85dps": fmt(mp.mpf(1) / alpha_em, OUT_DPS),
+            "alpha_em_inv_form_c_85dps": fmt(mp.mpf(1) / alpha_em, OUT_DPS),
         },
         "framing_thomas_dirac_spin_orbit": {
             "eta_TD_dimensionless_85dps": fmt(eta_td, OUT_DPS),
@@ -739,6 +787,14 @@ def run_probe() -> tuple[dict, list[dict]]:
                 "reference_accuracy_md_frontier_slope_MeV_per_step": "-0.58",
             },
             "benchmarks_16O_40Ca_56Fe_120Sn_208Pb": benchmarks_out,
+        },
+        "comparison_2026_12_15_table_cohort_summary": {
+            "ruling": "owner card 2026-12-27 'Two arms: production + old basis' (issue #20862)",
+            "table": "mass table at 3751cff62b (2026-12-15), comparison_bases/mass-table-2026-12-15-pre-site-sum.json",
+            "unmirrored_capped_no_shell": {k: fmt(v, 15) for k, v in m_unmir_cmp.items()},
+            "a10_mirror_contact_no_shell": {k: fmt(v, 15) for k, v in m_pre_cmp.items()},
+            "production_float64_folded_yukawa_shell": {k: fmt(v, 15) for k, v in m_prod_cmp.items()},
+            "a10_mirror_plus_85dps_thomas_dirac_spin_orbit": {k: fmt(v, 15) for k, v in m_td_cmp.items()},
         },
     }
     return data, assertions

@@ -183,4 +183,27 @@ theorem skewC_sel (sel : ℕ → ℕ → ℕ → Prop) (hsym : ∀ n p r, sel n 
 
 end Modal
 
+/-- **The skew-symmetrised advection.**
+1. A trilinear coupling `t` is the sum of its skew part and its symmetric remainder. The skew part
+   vanishes on equal last arguments, the remainder carries `t u v v`, and a skew `t` is its own
+   skew part.
+2. The skew modal couplings are pairwise skew for the weights `w`, conserve the energy of every
+   finite set of modes, agree with `C` when `C` is pairwise skew, and vanish where `C` does on a
+   support that is symmetric in the output and the advected mode. -/
+theorem skew_symmetrised_advection {V : Type*} (t : V → V → V → K) (w : ℕ → Kˣ)
+    (C : ℕ → ℕ → ℕ → K) :
+    ((∀ u v z, t u v z = skewForm t u v z + symForm t u v z) ∧
+      (∀ u v, skewForm t u v v = 0) ∧ (∀ u v, symForm t u v v = t u v v) ∧
+      ((∀ u v z, t u v z = -t u z v) → ∀ u v z, skewForm t u v z = t u v z)) ∧
+    ((∀ n p r, (w n : K) * skewC w C n p r + (w r : K) * skewC w C r p n = 0) ∧
+      (∀ (S : Finset ℕ) (a : ℕ → K),
+        ∑ n ∈ S, (w n : K) * a n * ∑ p ∈ S, ∑ r ∈ S, skewC w C n p r * a p * a r = 0) ∧
+      ((∀ n p r, (w n : K) * C n p r + (w r : K) * C r p n = 0) →
+        ∀ n p r, skewC w C n p r = C n p r) ∧
+      ∀ sel : ℕ → ℕ → ℕ → Prop, (∀ n p r, sel n p r → sel r p n) →
+        (∀ n p r, ¬ sel n p r → C n p r = 0) → ∀ n p r, ¬ sel n p r → skewC w C n p r = 0) :=
+  ⟨⟨skew_add_sym t, skewForm_diag t, symForm_diag t, fun h => skewForm_eq_of_skew t fun u v z =>
+      by rw [h u v z, neg_add_cancel]⟩,
+    skewC_pairwise C, skewC_energy C, skewC_eq_of_pairwise C, skewC_sel C⟩
+
 end QOU.FluidDynamics.SkewAdvection

@@ -2,6 +2,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import QOU.FluidDynamics.AetherNetworkShunt
 
 /-!
 # Aether fusion: q-Clebsch–Gordan for quantum dimensions and Jones's trace in path form
@@ -273,5 +274,48 @@ theorem vk_wall_sources {q t : K} (hqt : q * t = 1) (k n : ℕ) :
 the quantum dimension is then the dimension. -/
 theorem vk_shunt_classical (k : ℕ) : qd (1 : K) 1 k - ((k + 1 : ℕ) : K) = 0 := by
   simp [qd]
+
+/-! ### Every item of the proposition in one statement -/
+
+open QOU.FluidDynamics.AetherNetworkShunt in
+/-- **Every item of `prop:aether-shunt-forced`**, over a commutative ring. (a) The defect law on a finite network. (b) The shunt that
+makes the amplitude source-free at a vertex is unique, and one shunt serves two vertices only if they have the same degree. (c) On
+the half-line of `V₁` the forced shunt is `[2] - 2 = t (q - 1)²`, and with it the unit object is the only source, of charge `-1`.
+(d) The decaying solution of a unit source at `V₀`. (e) The pairing of the sources with the quantum dimensions, read from the field
+outside. (f) For `V_k`: the fusion rule for the quantum dimensions, the defect law with degree `min n k + 1`, the forced shunt
+`[k+1] - (k+1)` in the bulk, the charges at the wall, and that the shunt is `0` at `q = 1`. -/
+theorem aether_shunt_forced_every_item :
+    (∀ {V : Type*} [Fintype V] (κ : V → V → K) (m2 dX : K) (d : V → K) (A : V), ∑ B, κ A B * d B = dX * d A →
+      shuntedOp κ m2 d A = (deg κ A + m2 - dX) * d A) ∧
+    (∀ {V : Type*} [Fintype V] (κ : V → V → K) (m2 dX : K) (d : V → K) (A : V), ∑ B, κ A B * d B = dX * d A →
+      (∀ x : K, x * d A = 0 → x = 0) →
+      (shuntedOp κ m2 d A = 0 ↔ m2 = dX - deg κ A) ∧
+      ∀ A' : V, ∑ B, κ A' B * d B = dX * d A' → (∀ x : K, x * d A' = 0 → x = 0) →
+        shuntedOp κ m2 d A = 0 → shuntedOp κ m2 d A' = 0 → deg κ A = deg κ A') ∧
+    ∀ {q t : K}, q * t = 1 →
+      (∀ d : ℕ → K, d 0 = 1 → d 1 = q + t → (∀ n, d (n + 2) = (q + t) * d (n + 1) - d n) →
+        ((q + t) - 2 = t * (q - 1) ^ 2 ∧
+          (∀ (m2 : K) (n : ℕ), (∀ x : K, x * d (n + 1) = 0 → x = 0) → (halfLineOp m2 d (n + 1) = 0 ↔ m2 = (q + t) - 2)) ∧
+          halfLineOp ((q + t) - 2) d 0 = -1 ∧ ∀ n, halfLineOp ((q + t) - 2) d (n + 1) = 0) ∧
+        ∀ (P J : ℕ → K) (C : K) (N : ℕ), (∀ n, halfLineOp ((q + t) - 2) P n = J n) → P N = C * t ^ N →
+          P (N + 1) = C * t ^ (N + 1) → ∑ n ∈ range (N + 1), d n * J n = q * C - P 0) ∧
+      (∀ c : K, c * (q - 1) = 1 → halfLineOp ((q + t) - 2) (fun n => c * t ^ n) 0 = 1 ∧
+        (∀ n, halfLineOp ((q + t) - 2) (fun n => c * t ^ n) (n + 1) = 0) ∧ ∀ n : ℕ, c * t ^ (n + 1) = t * (c * t ^ n)) ∧
+      ∀ k : ℕ, (∀ n, ∑ j ∈ range (min n k + 1), qd q t (n + k - 2 * j) = qd q t k * qd q t n) ∧
+        (∀ (m2 : K) (n : ℕ), vkOp k m2 (qd q t) n = (((min n k + 1 : ℕ) : K) + m2 - qd q t k) * qd q t n) ∧
+        (∀ (m2 : K) (n : ℕ), k ≤ n → (∀ x : K, x * qd q t n = 0 → x = 0) →
+          (vkOp k m2 (qd q t) n = 0 ↔ m2 = qd q t k - ((k + 1 : ℕ) : K))) ∧
+        (∀ n, n < k → vkOp k (qd q t k - ((k + 1 : ℕ) : K)) (qd q t) n = -((k - n : ℕ) : K) * qd q t n) ∧
+        (∀ n, k ≤ n → vkOp k (qd q t k - ((k + 1 : ℕ) : K)) (qd q t) n = 0) ∧
+        qd (1 : K) 1 k - ((k + 1 : ℕ) : K) = 0 := by
+  refine ⟨fun κ m2 dX d A h => fieldSum_fusion_defect κ m2 dX d A h, fun κ m2 dX d A h r =>
+      ⟨shunt_unique κ m2 dX d A h r, fun A' h' r' z z' => shunt_not_uniform κ m2 dX d A A' h h' r r' z z'⟩,
+    fun {q t} hqt => ⟨fun d h0 h1 hr => ⟨⟨sl2_shunt q t hqt, fun m2 n r => sl2_shunt_unique q t m2 d hr n r,
+      sl2_quantumDim_source q t d h0 h1 hr⟩, fun P J C N hP hN hN' => ?_⟩, fun c hc => ?_, fun k => ⟨qd_clebschGordan hqt k,
+      vk_defect hqt k, vk_shunt_unique hqt k, fun n hn => ?_, fun n hn => ?_, vk_shunt_classical k⟩⟩⟩
+  · exact eq_sub_of_add_eq (source_pairing_far_field q t C hqt d P J h0 h1 hr hP N hN hN')
+  · exact ⟨(sl2_vacuum_green q t c hqt hc).1, (sl2_vacuum_green q t c hqt hc).2, sl2_vacuum_green_step t c⟩
+  · rw [vk_wall_sources hqt, min_eq_left hn.le]
+  · rw [vk_wall_sources hqt, min_eq_right hn, Nat.sub_self, Nat.cast_zero, neg_zero, zero_mul]
 
 end QOU.FluidDynamics.AetherFusionCited
