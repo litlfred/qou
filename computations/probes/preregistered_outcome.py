@@ -24,3 +24,19 @@ def record_predictions(w, preds: dict, prereg: Path, source: str) -> None:
     named = sum(1 for k in preds if re.search(rf"\b{re.escape(str(k))}\b", text))
     w.add_assertion("predictions_named_in_preregistration", named, len(preds),
                     tolerance=0, source=source)
+
+
+def record_outcomes(w, outcomes: dict, prereg: Path, ids, source: str) -> None:
+    """Write ``outcomes`` (name -> held?) as a verdict; check the registered ``ids`` are named.
+
+    For probes whose outcome names are per arm (``B1_beats_control``) while the
+    preregistration names the criterion once (``P1``): the verdict keeps the arm
+    names, and the assertion checks that each criterion id in ``ids`` is in the
+    preregistration file.
+    """
+    w.add_data("preregistered_outcome", {str(k): bool(v) for k, v in outcomes.items()})
+    text = Path(prereg).read_text(encoding="utf-8")
+    ids = list(ids)
+    named = sum(1 for k in ids if re.search(rf"\b{re.escape(str(k))}\b", text))
+    w.add_assertion("criteria_named_in_preregistration", named, len(ids),
+                    tolerance=0, source=source)
