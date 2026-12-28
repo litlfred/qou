@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T19:25:23Z",
- "generatedBy": "preview-index.yml run 52367767519",
+ "generatedAt": "2026-12-28T19:40:49Z",
+ "generatedBy": "preview-index.yml run 52370717910",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,16 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-dhqf0z": {
+   "commit": "cff710590025ffa970e43f00d93c7ac9f1749cdf",
+   "builtAt": "2026-12-28T19:36:20Z",
+   "newPages": 123
+  },
+  "claude-project-thread-4gtp9r": {
+   "commit": "c90a2bf4adf19e8cac1823269723c5f3e117ca63",
+   "builtAt": "2026-12-28T19:26:56Z",
+   "newPages": 69
+  },
   "claude-project-thread-0h1f1l": {
    "commit": "c61da98300c241db631f9a5fd2d8867e14389489",
    "builtAt": "2026-12-28T19:22:09Z",
@@ -40,15 +50,59 @@
  },
  "prs": [
   {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "28c398d5a5c52b018c962ed869f694399b24f11e",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T19:39:43Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21384,
+   "title": "Super time: the square of the q-deformed Dirac operator under a third relation",
+   "stage": "draft",
+   "labels": [],
+   "head": "933f975fe5f133a503073bf76c07c81b0c51f034",
+   "branch": "claude/project-thread-xf5u5g",
+   "updatedAt": "2026-12-28T19:39:37Z",
+   "createdAt": "2026-12-28T19:30:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
+   }
+  },
+  {
+   "number": 21374,
+   "title": "Borromean word has least action among linking-free three-braids",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "198df05f816bd05fafbd908f7a95f198b3e14039",
+   "branch": "claude/borromean-least-action-2026-12-28",
+   "updatedAt": "2026-12-28T19:38:39Z",
+   "createdAt": "2026-12-28T18:38:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21369,
    "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "ccbc0b9cbd5dc12012e7875f1e3166082e2b055f",
+   "head": "fd63c84ecb0e174ce26a5252180dd05350d70d26",
    "branch": "claude/three-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T19:20:32Z",
+   "updatedAt": "2026-12-28T19:36:23Z",
    "createdAt": "2026-12-28T18:31:38Z",
    "author": "litlfred",
    "thread": {
@@ -57,16 +111,37 @@
    }
   },
   {
-   "number": 21382,
-   "title": "Lean 4.35 port: second round of repairs, batch 2 (39 files)",
-   "stage": "draft",
+   "number": 21380,
+   "title": "Refresh the audit of published theorems that Lean assumes",
+   "stage": "ready",
    "labels": [],
-   "head": "5ad9c54882f78df4655aa52e52ed4a5dc5ae2b1e",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T19:20:25Z",
-   "createdAt": "2026-12-28T19:20:25Z",
+   "head": "78be844bfaa5ccf208d150f251c454b1c58f9285",
+   "branch": "claude/refresh-lean-external-inputs-2026-12-28",
+   "updatedAt": "2026-12-28T19:35:57Z",
+   "createdAt": "2026-12-28T19:02:21Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 21360,
+   "title": "The pairing of two particles, and the observation chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "6f6aa60ea56a44c87550ac035c64dc73de9e8909",
+   "branch": "claude/project-thread-4gtp9r",
+   "updatedAt": "2026-12-28T19:35:07Z",
+   "createdAt": "2026-12-28T17:51:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
+   },
+   "preview": "claude-project-thread-4gtp9r"
   },
   {
    "number": 21378,
@@ -77,7 +152,7 @@
    ],
    "head": "975c7d158636b3260e719501b40b9e6af7978902",
    "branch": "claude/project-thread-ll301m",
-   "updatedAt": "2026-12-28T19:14:10Z",
+   "updatedAt": "2026-12-28T19:25:59Z",
    "createdAt": "2026-12-28T18:56:46Z",
    "author": "litlfred",
    "thread": {
@@ -114,21 +189,6 @@
    "author": "litlfred",
    "thread": {},
    "preview": "claude-project-thread-0h1f1l"
-  },
-  {
-   "number": 21380,
-   "title": "Refresh the audit of published theorems that Lean assumes",
-   "stage": "ready",
-   "labels": [],
-   "head": "17b325bb562916262a2fae20529466d1f7948e1c",
-   "branch": "claude/refresh-lean-external-inputs-2026-12-28",
-   "updatedAt": "2026-12-28T19:02:36Z",
-   "createdAt": "2026-12-28T19:02:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
   },
   {
    "number": 21341,
@@ -225,52 +285,6 @@
    "preview": "claude-project-thread-5nyo59"
   },
   {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1d79739736a87b42e6f4e1bb16cc9f3b54138cfc",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T18:46:00Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
-   "number": 21360,
-   "title": "The pairing of two particles, and the observation chapter",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "877907e3999283a6536e5d82503b05d5605bce6c",
-   "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2026-12-28T18:43:51Z",
-   "createdAt": "2026-12-28T17:51:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
-   }
-  },
-  {
-   "number": 21374,
-   "title": "Borromean word has least action among linking-free three-braids",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "04294e3f2f01f4fe9950d0ade791036344b98cab",
-   "branch": "claude/borromean-least-action-2026-12-28",
-   "updatedAt": "2026-12-28T18:39:01Z",
-   "createdAt": "2026-12-28T18:38:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21368,
    "title": "Six pages: every item proved in one Lean theorem, meander determinant for every n",
    "stage": "merge",
@@ -302,7 +316,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5CAiiFetNVDG3hE1ZM3EWA"
-   }
+   },
+   "preview": "claude-project-thread-dhqf0z"
   },
   {
    "number": 21367,
