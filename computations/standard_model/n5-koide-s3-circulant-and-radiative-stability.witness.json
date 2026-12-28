@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T21:32:56.954032+00:00",
-  "commitSha": "6b7974ce7641b33a8fd0f5994d0f13f80eb852b3",
+  "computedAt": "2026-12-27T13:42:43.795621+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_all_eight_lean_theorems_zero_defects",
@@ -54,7 +54,7 @@
     },
     {
       "name": "qed_1l_linear_and_rg_resummed_exact_scale_invariance_four_scales",
-      "computed": "1.66141821017348634e-160",
+      "computed": "1.05726613374676403e-160",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-105",
@@ -62,7 +62,7 @@
     },
     {
       "name": "passarino_veltman_vector_boson_formula_reproduces_exact_qed",
-      "computed": "1.73233625860912277e-161",
+      "computed": "0.0",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-105",
@@ -86,7 +86,7 @@
     },
     {
       "name": "dual_engine_mpmath_vs_flint_arb_global_agreement",
-      "computed": "1.46772729534717787e-129",
+      "computed": "3.2733399009502331e-129",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-105",
@@ -94,7 +94,7 @@
     },
     {
       "name": "flint_arb_certified_ball_radii_below_1e_minus_100",
-      "computed": "9.65780062098088272e-161",
+      "computed": "9.57887075457817583e-161",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-100",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 12,
   "computation": "n5-koide-s3-circulant-and-radiative-stability",
   "scriptFile": "n5_koide_s3_circulant_and_radiative_stability_probe.py",
   "scriptHash": "bc5ba9a582f6",
-  "scriptCommitSha": "6bd35d84bdf15cc262e08aadee5bc8f6ba65a483",
+  "scriptCommitSha": "62b9e4dab375b9fb657076b71f799d0343afd3d7",
   "precisionMetadata": {
     "compute_dps": 160,
     "output_dps": 60,
@@ -118,9 +118,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -138,9 +137,9 @@
       "selected": "none",
       "fake_retirements": 0,
       "measurement_based_assertions": 0,
-      "global_max_algebraic_residual": "1.6614182101735e-160",
-      "global_max_dual_mp_vs_arb_rel_diff": "1.4677272953472e-129",
-      "global_max_flint_arb_radius": "9.6578006209809e-161"
+      "global_max_algebraic_residual": "1.0572661337468e-160",
+      "global_max_dual_mp_vs_arb_rel_diff": "3.2733399009502e-129",
+      "global_max_flint_arb_radius": "9.5788707545782e-161"
     },
     "sympy_exact_verification": {
       "total_checks": 8,
@@ -195,15 +194,15 @@
     },
     "part_b_qed_four_scale_invariance_and_1l_ew_audit_85dps": {
       "pure_qou_ew_scales_GeV": {
-        "M_Z_QOU": "91.0565418184780593056391266175",
-        "M_W_Plancherel_QOU": "80.2396723974222433159779787556",
+        "M_Z_QOU": "91.0565418017866584686119696332",
+        "M_W_Plancherel_QOU": "80.2396723827136621611275266889",
         "M_H_Plancherel_QOU": "124.903376313982767137381071977",
         "v_weak_QOU": "246.219643598656821606506880688",
         "sin2_thetaW_Plancherel": "0.223474022802106031261328447423",
         "inv_alpha_EM_0_FormC": "137.035999173695760684870828882"
       },
       "dQ_1L_QED_analytical_scale_invariant_rel_ppm": "1724.5958500773",
-      "max_1L_linear_scale_spread_across_4_scales": "1.6614182101735e-160",
+      "max_1L_linear_scale_spread_across_4_scales": "1.0572661337468e-160",
       "exact_1L_RG_resummed_scale_invariance_residual": "0.0",
       "four_scale_qed_table": [
         {
@@ -238,46 +237,46 @@
         },
         {
           "scale_name": "M_Z",
-          "mu_GeV_30dps": "91.0565418184780593056391266175",
+          "mu_GeV_30dps": "91.0565418017866584686119696332",
           "dQ_1L_linear_rel_ppm": "1724.5958500773",
-          "dQ_1L_linear_scale_spread": "1.6614182101735e-160",
-          "Q_1L_nonlinear_fixed_order_85dps": "0.6677894033691666179579187331706026139916430086249002571804380609806554400189059189924",
-          "dQ_1L_nonlinear_fixed_order_rel_ppm": "1684.1050537499",
+          "dQ_1L_linear_scale_spread": "1.0572661337468e-160",
+          "Q_1L_nonlinear_fixed_order_85dps": "0.6677894033691673182336163834540606040395110220804883206428667118479462336567710282296",
+          "dQ_1L_nonlinear_fixed_order_rel_ppm": "1684.105053751",
           "Q_1L_RG_resummed_85dps": "0.6678151085542314185847728862676901887780711927070350406572957045030994935141316619064",
           "dQ_1L_RG_resummed_rel_ppm": "1722.6628313471"
         }
       ],
       "qed_2L_reference_from_n5_running_witness": {
-        "Q_2L_at_m_tau_85dps": "0.6678283613736230004915129935985692985318223578777140562887437691385874975488971367013",
-        "Q_2L_at_M_Z_85dps": "0.6678283613736230004915129935985692985318223578777140562887437691385874975488971367013",
-        "dQ_2L_M_Z_rel_ppm": "1742.5420604345",
+        "Q_2L_at_m_tau_85dps": "0.6678283613736229270400408274193356900046690441414440093381583936709416918342191200241",
+        "Q_2L_at_M_Z_85dps": "0.6678283613736229270400408274193356900046690441414440093381583936709416918342191200241",
+        "dQ_2L_M_Z_rel_ppm": "1742.5420604344",
         "abs_diff_M_Z_minus_m_tau": "0.0"
       },
-      "passarino_veltman_qed_limit_reproduction_residual": "1.7323362586091e-161",
+      "passarino_veltman_qed_limit_reproduction_residual": "0.0",
       "ew_1L_nonuniversal_lepton_breakdown_at_MZ": {
         "e": {
-          "delta_H_chi_phi_Yukawa": "-2.531951503867239756048954e-14",
-          "delta_W_nonuniversal": "-1.75646253535944594390348e-14",
-          "delta_Z_nonuniversal": "9.279398373663691695932081e-13",
-          "delta_EW_total_nonuniversal": "8.850556969741023125936838e-13"
+          "delta_H_chi_phi_Yukawa": "-2.531951502367286307252399e-14",
+          "delta_W_nonuniversal": "-1.7564625360033935319825e-14",
+          "delta_Z_nonuniversal": "9.279398376921324808388851e-13",
+          "delta_EW_total_nonuniversal": "8.850556973084256824465361e-13"
         },
         "mu": {
-          "delta_H_chi_phi_Yukawa": "-1.082478320375122304711382e-9",
-          "delta_W_nonuniversal": "-7.509433889360037334787074e-10",
-          "delta_Z_nonuniversal": "2.172324696677643690607548e-8",
-          "delta_EW_total_nonuniversal": "1.988982525746531086788539e-8"
+          "delta_H_chi_phi_Yukawa": "-1.082478319733845533911938e-9",
+          "delta_W_nonuniversal": "-7.50943389211311910438767e-10",
+          "delta_Z_nonuniversal": "2.17232469741234336960127e-8",
+          "delta_EW_total_nonuniversal": "1.988982526517827625166199e-8"
         },
         "tau": {
-          "delta_H_chi_phi_Yukawa": "-0.0000003057177124104081149542985",
-          "delta_W_nonuniversal": "-0.0000002124411500357336299606135",
-          "delta_Z_nonuniversal": "0.000003459486389569803069210658",
-          "delta_EW_total_nonuniversal": "0.000002941327527123661324295746"
+          "delta_H_chi_phi_Yukawa": "-0.0000003057177122290596934569686",
+          "delta_W_nonuniversal": "-0.0000002124411501136323220513758",
+          "delta_Z_nonuniversal": "0.000003459486390664420982461909",
+          "delta_EW_total_nonuniversal": "0.000002941327528321728966953565"
         }
       },
-      "Q_1L_EW_flavor_breaking_85dps": "0.6666663734235103166911550419667143188307449122980318219638659623300746919114920788312",
-      "dQ_1L_EW_abs": "-2.9324315634997551162e-7",
-      "dQ_1L_EW_rel_ppm": "-0.43986473452496",
-      "ratio_1L_QED_over_abs_1L_EW": "3920.74134322"
+      "Q_1L_EW_flavor_breaking_85dps": "0.6666663734235101972113434520980917151443831145832006175708477440171535555480336106305",
+      "dQ_1L_EW_abs": "-2.9324315646945532321e-7",
+      "dQ_1L_EW_rel_ppm": "-0.43986473470418",
+      "ratio_1L_QED_over_abs_1L_EW": "3920.74134162"
     },
     "honest_section_3b_cond_status": {
       "N5_status": "ACTIVE_OPEN_NARROWED_TO_IR_EQUIPARTITION_AND_PHASE",
@@ -353,8 +352,8 @@
           "Q_pole_exp_1sigma_rel_ppm": "7.621429798",
           "Q_pole_exp_pull_vs_2over3_sigma": "-0.43363129",
           "ratio_exp_offset_over_muon_211ppb_shift": "114.9691504",
-          "ratio_abs_Q_exp_offset_over_1L_EW_shift": "7.513424385",
-          "ratio_Q_1sigma_over_1L_EW_shift": "17.32675798",
+          "ratio_abs_Q_exp_offset_over_1L_EW_shift": "7.513424382",
+          "ratio_Q_1sigma_over_1L_EW_shift": "17.32675797",
           "QED_2L_MZ_exclusion_sigma": "229.07079"
         },
         "PDG_2022": {
@@ -367,7 +366,7 @@
           "Q_pole_exp_1sigma_rel_ppm": "10.16230673",
           "Q_pole_exp_pull_vs_2over3_sigma": "-0.9085335",
           "ratio_exp_offset_over_muon_211ppb_shift": "319.3864558",
-          "ratio_abs_Q_exp_offset_over_1L_EW_shift": "20.99008029",
+          "ratio_abs_Q_exp_offset_over_1L_EW_shift": "20.99008028",
           "ratio_Q_1sigma_over_1L_EW_shift": "23.10325409",
           "QED_2L_MZ_exclusion_sigma": "172.37965"
         },
@@ -381,8 +380,8 @@
           "Q_pole_exp_1sigma_rel_ppm": "11.51703549",
           "Q_pole_exp_pull_vs_2over3_sigma": "0.88943855",
           "ratio_exp_offset_over_muon_211ppb_shift": "352.2704047",
-          "ratio_abs_Q_exp_offset_over_1L_EW_shift": "23.28828508",
-          "ratio_Q_1sigma_over_1L_EW_shift": "26.18312991",
+          "ratio_abs_Q_exp_offset_over_1L_EW_shift": "23.28828507",
+          "ratio_Q_1sigma_over_1L_EW_shift": "26.1831299",
           "QED_2L_MZ_exclusion_sigma": "150.41183"
         },
         "BESIII_2014": {
@@ -395,8 +394,8 @@
           "Q_pole_exp_1sigma_rel_ppm": "13.22798658",
           "Q_pole_exp_pull_vs_2over3_sigma": "-0.37787708",
           "ratio_exp_offset_over_muon_211ppb_shift": "173.3740948",
-          "ratio_abs_Q_exp_offset_over_1L_EW_shift": "11.3638411",
-          "ratio_Q_1sigma_over_1L_EW_shift": "30.0728509",
+          "ratio_abs_Q_exp_offset_over_1L_EW_shift": "11.36384109",
+          "ratio_Q_1sigma_over_1L_EW_shift": "30.07285089",
           "QED_2L_MZ_exclusion_sigma": "132.10934"
         }
       }

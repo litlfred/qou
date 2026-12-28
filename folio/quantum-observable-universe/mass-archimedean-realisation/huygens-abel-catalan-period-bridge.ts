@@ -28,6 +28,7 @@ export default theorem({
   uses: [
     "thm:ideal-tetrahedron-law-of-sines",
     "thm:state-integral-residue-holomorphic-blocks",
+    "thm:figure-eight-complement",
   ],
   proofs: ["prf:huygens-abel-catalan-period-bridge"],
   cites: [

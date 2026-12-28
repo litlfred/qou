@@ -29,7 +29,7 @@
     "divided-powers",
     "length-spectrum"
   ],
-  "leanRef": "qou:QOU.BringSelbergZetaFormal.sum_logTerm_eulerFactor",
+  "leanRef": "qou:QOU.BringSelbergZetaFormal.bring_selberg_zeta_formal",
   "text": "bring-selberg-zeta-formal.md",
   "provenance": "authored"
 }

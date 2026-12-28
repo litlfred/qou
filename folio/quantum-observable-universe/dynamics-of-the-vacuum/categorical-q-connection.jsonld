@@ -26,6 +26,5 @@
   ],
   "leanRef": "qou:QOU.CategoricalQConnection",
   "text": "categorical-q-connection.md",
-  "leanSource": "categorical-q-connection.lean",
   "provenance": "authored"
 }

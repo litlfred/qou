@@ -31,7 +31,7 @@
     "integral",
     "sweedler-algebra"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Sweedler.antipode_eq_frobenius",
+  "leanRef": "qou:QOU.LiftingDescent.Sweedler.sweedler_antipode_from_frobenius",
   "text": "sweedler-antipode-from-frobenius.md",
   "provenance": "authored"
 }

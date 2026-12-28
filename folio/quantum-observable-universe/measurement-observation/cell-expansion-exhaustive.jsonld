@@ -22,7 +22,7 @@
     "completeness",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.Core.CellExpansion.sum_cellTerm",
+  "leanRef": "qou:QOU.Core.CellExpansion.cell_expansion_exhaustive",
   "text": "cell-expansion-exhaustive.md",
   "provenance": "authored"
 }

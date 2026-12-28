@@ -78,7 +78,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     belt_roof_bonuses,
     build_fcc_shell_ordering,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -203,7 +203,7 @@ def main() -> int:
     set_compute_dps(WORK_DPS)
     hbar_c = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c
 
     h_j_s = codata("Planck constant").value

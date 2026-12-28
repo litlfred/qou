@@ -15,7 +15,8 @@
   "title": "The Dolbeault reading is the twist that cancels the curvature term",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-dolbeault",
-    "papers/quantum-observable-universe/blocks/conj-categorical-lichnerowicz"
+    "papers/quantum-observable-universe/blocks/conj-categorical-lichnerowicz",
+    "papers/quantum-observable-universe/blocks/prop-twisted-dolbeault-square"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-dolbeault",
   "cites": [

@@ -29,7 +29,7 @@
     "fusion-graph",
     "aether"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.AetherNetworkShunt.shunt_unique",
+  "leanRef": "qou:QOU.FluidDynamics.AetherFusionCited.aether_shunt_forced_every_item",
   "text": "aether-shunt-forced.md",
   "provenance": "authored"
 }

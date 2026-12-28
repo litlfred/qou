@@ -100,7 +100,7 @@ theorem tetV_zero_pi : tetV 0 π = 0 := by
 /-- `tetV a b > 0` on the open triangle `0 < a, 0 < b, a + b < π`. -/
 theorem tetV_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a + b < π) :
     0 < tetV a b :=
-  lob_sum_pos hb (by linarith) ha (by linarith)
+  lob_add_sub_pos hb (by linarith) ha (by linarith)
 
 
 /-- **Infinite inward boundary slope of `Lob` at `0⁺`:** for `u > 0`,

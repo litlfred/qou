@@ -7,25 +7,8 @@
     "total_fields": 0,
     "lp_dual_carved_out_fields": 0,
     "lp_dual_carved_out_by_file": {},
-    "lp_dual_carved_out_field_names": [
-      "dual_obj",
-      "duality_gap",
-      "primal_obj",
-      "u_lambda_star",
-      "x_star",
-      "y0_star",
-      "y_star"
-    ],
-    "lp_dual_name_collisions": {
-      "computations/probes/borromean-angle-structure-lp-probe.witness.json": {
-        "path": "/data/comparison_table/sdp_side/beta_bor_nf_lp/duality_gap",
-        "reason": "copy of borromean-axial-coupling's exact duality gap 0 (Q(q) certificate)"
-      },
-      "computations/whitehead-saddle.witness.json": {
-        "path": "/saddle_location/x_star",
-        "reason": "saddle coordinate x* = 1/4 of the Whitehead volume integral, not LP output"
-      }
-    },
+    "lp_dual_carved_out_field_names": [],
+    "lp_dual_name_collisions": {},
     "ephemeral_duration_carved_out_fields": 0,
     "ephemeral_duration_carved_out_by_file": {},
     "ephemeral_duration_field_names": [
@@ -48,11 +31,11 @@
     "drained_files": 0
   },
   "scriptFile": "witness_raw_float64_audit.py",
-  "scriptHash": "c313e794515a",
-  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
-  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
+  "scriptHash": "27cd9764a027",
+  "scriptCommitSha": "f3e4033e7585bb020380bce36203320a2d629f56",
+  "commitSha": "e6496f58a40c1e8a86b12bbae210912eb7252643",
   "engine": "python",
-  "computedAt": "2026-12-19T16:30:14.594463+00:00",
+  "computedAt": "2026-12-27T23:53:00.649173+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

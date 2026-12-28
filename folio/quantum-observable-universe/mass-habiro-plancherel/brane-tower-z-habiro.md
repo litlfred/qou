@@ -1,4 +1,4 @@
-The mass-endomorphism conjecture states that the :refterm[Hecke mass element]{#hecke-mass-element} $\Phi_{\mathrm{mass}}$ admits a closed-form NF decomposition. Its **transient (brane-tower) component** is the sum
+The brane-tower model represents the **transient component** of the :refterm[Hecke mass element]{#hecke-mass-element} $\Phi_{\mathrm{mass}}$ by the sum
 
 $$
   \Phi_{\mathrm{mass}}^{\mathrm{trans}}(\beta)
@@ -8,7 +8,7 @@ $$
 
 where $z_i = |\hat{V}_i^{\mathrm{full}}|$ are the per-generator additive Wedderburn traced-volume magnitudes, and $\Phi_q$ is the quantum dilogarithm.
 
-For low :refterm[isotopes]{#isotope-word} $\{D, T, {}^3\mathrm{He}\}$, the per-generator volumes satisfy $z_i \in [0.85, 1.0]$—just below the first pole of $\Phi_q$ at $z = q_0 \approx 1.11$. Numerical evaluations $\Phi_q(0.989) \approx 6.7 \times 10^5$ and $\Phi_q(1) \approx 9 \times 10^5$ show each summand is enormous; the analytic :refterm[brane]{#brane} tower dominates the mass formula by orders of magnitude beyond the empirical binding.
+For low :refterm[isotopes]{#isotope-word} $\{D, T, {}^3\mathrm{He}\}$, the per-generator volumes satisfy $z_i \in [0.85, 1.0]$, just below the first pole of $\Phi_q$ at $z = q_0 \approx 1.11$. Numerical evaluations $\Phi_q(0.989) \approx 6.7 \times 10^5$ and $\Phi_q(1) \approx 9 \times 10^5$ show each summand is enormous; the analytic :refterm[brane]{#brane} tower dominates the mass formula by orders of magnitude beyond the empirical binding.
 
 Two regularizations exist but neither uniformly closes the gap:
 1. **Yekutieli truncation** at GB filtration depth $k_{\max}$ (empirical, not structural).
@@ -59,15 +59,15 @@ The conjecture is falsifiable by computation:
 
 A candidate rule closing all three to within $\sim 5\%$ without per-atom retuning constitutes the empirical signature.
 
-**Surviving claims after closure attempts**
+**Status of the two claims**
 
-Six candidate families have been probed and refuted. The remaining claims are:
-1. **Algebraic Cauchy-limit claim**: Remains untouched and open. The analytic prerequisite is proved. The sole algebraic gap is identifying which coefficient family reproduces $\Phi_q$.
+Six candidate families have been tested, and none closes. The two claims stand as follows:
+1. **Algebraic Cauchy-limit claim**: Open. The analytic prerequisite is proved. The sole algebraic gap is identifying which coefficient family reproduces $\Phi_q$.
 2. **$n_\star$ existence claim**: Refuted across probed forms; remains open.
 
 **Structural finding: pair-knot operators are selected at closed shells**
 
-Independent of the refuted forms, the LP dual active set distinguishes the pair-knot composites $\sigma_{pp}, \sigma_{nn}$ from per-generator operators exactly at magic configurations, exposing the operator-level signature of shell closure.
+Independently of these candidate forms, the LP dual active set distinguishes the pair-knot composites $\sigma_{pp}, \sigma_{nn}$ from per-generator operators exactly at magic configurations, exposing the operator-level signature of shell closure.
 
 **Structural finding: $Z \leftrightarrow N$ isospin symmetry**
 
@@ -75,4 +75,4 @@ At the canonical Markov-trace operator-volume level, the two magic-shell sub-bra
 
 **Structural conclusion**
 
-No probed choice recovers the light-isotope binding uniformly; the ${}^3\mathrm{He}$ gap represents a structural deficit at $A=3$, not an operator-volume choice.
+No tested choice recovers the light-isotope binding uniformly; the ${}^3\mathrm{He}$ gap represents a structural deficit at $A=3$, not an operator-volume choice.

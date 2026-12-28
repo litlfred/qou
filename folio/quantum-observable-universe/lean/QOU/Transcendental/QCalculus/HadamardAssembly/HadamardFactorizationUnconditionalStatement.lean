@@ -1,9 +1,8 @@
-import QOU.Transcendental.QCalculus.HadamardAssembly.ExistsPolynomialOfEqExpMulCanonicalProduct
 import QOU.Transcendental.QCalculus.HadamardMinimumModulus.SummableSqRpowNeg
-import QOU.Transcendental.QCalculus.HadamardQuotient
+import QOU.Transcendental.QCalculus.HadamardQuotient.HadamardQuotientSpecOfOrder
 
 /-!
-# `HadamardAssembly`, step 6 of 7: `hadamard_factorization_unconditional_statement`
+# `HadamardAssembly`, `hadamard_factorization_unconditional_statement`
 
 Split from `QOU.Transcendental.QCalculus.HadamardAssembly` so that each module carries one archimedean step
 (strangler ratchet `transcendental-per-theorem`). The overview is in the root file.
@@ -15,13 +14,7 @@ Archimedean step: T3 hadamard_factorization_unconditional_statement
 open Filter Topology Set Function
 namespace QOU.Mathlib.HadamardAssembly
 open HadamardFactorization
-open QOU.Mathlib.HadamardMinimumModulus (minModConst two_le_minModConst
-  exp_neg_le_norm_weierstrassFactor_div growthD growthD_nonneg exponent_le_growthD
-  add_rpow_le_two_rpow_mul)
-section General
-variable {ι : Type*} {a : ι → ℂ}
-
-end General
+open QOU.Mathlib.HadamardMinimumModulus (exists_polynomial_of_eq_exp_mul_canonicalProduct)
 
 /-! ## The assembly -/
 

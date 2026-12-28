@@ -15,7 +15,7 @@ $$
   \Phi_k \in \{L_+ = \sigma_0\sigma_1,\; L_- = \sigma_1\sigma_0\}
 $$
 
-*The $L_\pm$ operators, whose closures are the unknot, achieve demand closure at magic shell boundaries.*
+*For ${}^4\mathrm{He}$ the closure of demand is proved for a small parameter. Put $h = q - q^{-1}$, over any ordered commutative ring that contains $h/2$. With the selected operators $(\sigma_0\sigma_1)^2\sigma_0, L_+, L_+$, the normal form of the product has no negative coefficient if $h \ge 0$ and $5h^2 \le 2$, and it has one if $h > 0$ and $3h^2 \ge 2$. With $L_+$ at all three steps it has one whenever $h > 0$ and $7h^2 \le 1$. So the first operator matters. Demand closure at the other shell boundaries is not proved.*
 
 *(Regime III — Open shell.) Beyond a closed magic shell, the selected operator reverts to the bare typed crossing:*
 

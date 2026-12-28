@@ -4,12 +4,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:temperley-lieb-sum-open-xxz-chain",
   title: "The sum of the Temperley--Lieb generators is the open $\\mathrm{XXZ}$ chain",
-  lean: { ref: "qou:QOU.Braiding.XXZChain.neg_two_sum_tlGen", validation: "leanok" },
+  lean: { ref: "qou:QOU.Braiding.XXZChain.temperley_lieb_sum_open_xxz_chain", validation: "leanok" },
   uses: ["prop:aether-massive-regime", "prop:jimbo-braiding-commutes-with-coproducts"],
   cites: ["jones1985", "jimbo1986"],
   proofs: ["prf:temperley-lieb-sum-open-xxz-chain"],
   tags: ["temperley-lieb", "spin-chain", "two-row-markov-trace", "one-dimensional", "ring-first"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Bean qou-crqg. lean.ref now names one theorem that states every item, in lean/BraidKnotOctonion/XXZChainStatements.lean; no sorry, standard axioms only." },
     {
       kind: "status",
       date: "2026-12-23",

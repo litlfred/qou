@@ -41,13 +41,14 @@ section MatrixSchurBlock
 
 variable {R : Type*} [CommRing R]
 variable {n : Type*} [Fintype n] [DecidableEq n]
+variable (M : Matrix n n R)
 
 /-- Standard `(i, j)` elementary matrix unit `E_{i,j}` on `Matrix n n R`. -/
 def matUnit (i j : n) : Matrix n n R :=
   Matrix.single i j 1
 
 /-- Entrywise formula for the sandwich `E_{i,j} * M * E_{j,i}`. -/
-theorem matUnit_mul_mat_mul_matUnit_apply (M : Matrix n n R) (i j p q : n) :
+theorem matUnit_mul_mat_mul_matUnit_apply (i j p q : n) :
     (matUnit (R := R) i j * M * matUnit (R := R) j i) p q =
       if p = i ∧ q = i then M j j else 0 := by
   simp only [matUnit, Matrix.mul_apply, Matrix.single, Matrix.of_apply, boole_mul, mul_boole]
@@ -62,7 +63,7 @@ theorem matUnit_mul_mat_mul_matUnit_apply (M : Matrix n n R) (i j p q : n) :
     simp [hpi, hip]
 
 /-- **Higman Matrix Sandwich Identity:** `∑_{i,j} E_{i,j} * M * E_{j,i} = (tr M) • 1`. -/
-theorem higman_matrix_sandwich_eq_trace_smul_one (M : Matrix n n R) :
+theorem higman_matrix_sandwich_eq_trace_smul_one :
     (∑ i : n, ∑ j : n, matUnit (R := R) i j * M * matUnit (R := R) j i) =
       (Matrix.trace M) • (1 : Matrix n n R) := by
   ext p q
@@ -77,7 +78,7 @@ theorem higman_matrix_sandwich_eq_trace_smul_one (M : Matrix n n R) :
     simp [hpq, hno]
 
 /-- Trace of `M * E_{j,i}` extracts entry `M i j`. -/
-theorem trace_mul_matUnit (M : Matrix n n R) (i j : n) :
+theorem trace_mul_matUnit (i j : n) :
     Matrix.trace (M * matUnit (R := R) j i) = M i j := by
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, matUnit, Matrix.single,
     Matrix.of_apply, mul_boole]
@@ -90,7 +91,7 @@ theorem trace_mul_matUnit (M : Matrix n n R) (i j : n) :
     exact absurd (Finset.mem_univ i) hi
 
 /-- Trace of `E_{i,j} * M` extracts entry `M j i`. -/
-theorem trace_matUnit_mul (M : Matrix n n R) (i j : n) :
+theorem trace_matUnit_mul (i j : n) :
     Matrix.trace (matUnit (R := R) i j * M) = M j i := by
   rw [Matrix.trace_mul_comm, trace_mul_matUnit]
 
@@ -201,7 +202,7 @@ theorem dualBasis_higmanNorm_one_eq (u : Rˣ) :
   exact schurWeightedNorm_one_eq_schur_mul_dim (((u⁻¹ : Rˣ) : R))
 
 /-- Root-of-unity / singular Schur vanishing: when `c_λ = 0`, `N_0(M) = 0`. -/
-theorem schurWeightedNorm_zero_left (M : Matrix n n R) :
+theorem schurWeightedNorm_zero_left :
     schurWeightedNorm (0 : R) M = 0 := by
   rw [schurWeightedNorm_eq_trace_smul_one, zero_mul, zero_smul]
 
@@ -211,6 +212,28 @@ theorem schurWeightedNorm_one_eq_zero_of_card_eq_zero (c : R)
     (hchar : (Fintype.card n : R) = 0) :
     schurWeightedNorm c (1 : Matrix n n R) = 0 := by
   rw [schurWeightedNorm_one_eq_schur_mul_dim, hchar, mul_zero, zero_smul]
+
+/-- **The Higman norm on a matrix block**, every item of `lem:matrix-block-higman-norm`.
+(1) `∑ E_{ij} M E_{ji} = tr(M) 1`. (2) `τ_u = u tr` is symmetric and `E_{pq}`, `u⁻¹ E_{qp}` are dual
+bases for it. (3) `N_c(M) = ∑ E_{ij} M (c E_{ji}) = c tr(M) 1`, with its values at `M = 1`, at `c = 0`,
+and when `n = 0` in `R`. -/
+theorem matrix_block_higman_norm :
+    (∑ i : n, ∑ j : n, matUnit i j * M * matUnit j i = Matrix.trace M • 1) ∧
+    (∀ u : Rˣ, scaledMatrixTrace u M = u * Matrix.trace M ∧
+      (∀ N, scaledMatrixTrace u (M * N) = scaledMatrixTrace u (N * M)) ∧
+      (∑ pq : n × n, scaledMatrixTrace u (M * (((u⁻¹ : Rˣ) : R) • matUnit pq.2 pq.1)) •
+        matUnit pq.1 pq.2 = M) ∧
+      ∑ pq : n × n, scaledMatrixTrace u (matUnit pq.1 pq.2 * M) •
+        (((u⁻¹ : Rˣ) : R) • matUnit pq.2 pq.1) = M) ∧
+    ∀ c : R, schurWeightedNorm c M = ∑ i : n, ∑ j : n, matUnit i j * M * (c • matUnit j i) ∧
+      schurWeightedNorm c M = (c * Matrix.trace M) • 1 ∧
+      schurWeightedNorm (n := n) c 1 = (c * (Fintype.card n : R)) • 1 ∧
+      schurWeightedNorm (0 : R) M = 0 ∧
+      ((Fintype.card n : R) = 0 → schurWeightedNorm (n := n) c 1 = 0) :=
+  ⟨higman_matrix_sandwich_eq_trace_smul_one M, fun u => ⟨rfl, scaledMatrixTrace_mul_comm u M,
+    scaledMatrix_dual_left u M, scaledMatrix_dual_right u M⟩, fun c => ⟨rfl,
+    schurWeightedNorm_eq_trace_smul_one c M, schurWeightedNorm_one_eq_schur_mul_dim c,
+    schurWeightedNorm_zero_left M, schurWeightedNorm_one_eq_zero_of_card_eq_zero c⟩⟩
 
 end MatrixSchurBlock
 

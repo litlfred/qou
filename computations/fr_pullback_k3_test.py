@@ -2,7 +2,7 @@
 fr_pullback_k3_test.py — empirical test of conj:depth-stratified-
 frobenius-reciprocity at k=3 (chirality channel).
 
-Per prop:plancherel-term-7-formulation, "at low strata k ≤ 3 the
+Per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E), "at low strata k ≤ 3 the
 restricted Frobenius integral factors through specific hyperbolic-knot
 ideals (e.g. 6_1 at k=3, the chirality channel)."
 
@@ -30,7 +30,7 @@ This script tests the FR pullback at k=3 with candidate distinguished
 knots K_3* ∈ {4_1, 5_2, 6_1} using the repo's canonical braid words
 from `_deprecated/hyperbolic_knot_db_extended.py`.
 
-Reference: prop:plancherel-term-7-formulation,
+Reference: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E),
            conj:depth-stratified-frobenius-reciprocity.
 """
 
@@ -107,7 +107,7 @@ def vanishing_threshold() -> mp.mpf:
 
 
 def alpha_k(k: int) -> mp.mpf:
-    """Structural prefactor per prop:plancherel-term-7-formulation."""
+    """Structural prefactor per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)."""
     z_mark = Q0**3 / (Q0**2 + 1)
     G = mp.catalan
     if k in (0, 1, 3):

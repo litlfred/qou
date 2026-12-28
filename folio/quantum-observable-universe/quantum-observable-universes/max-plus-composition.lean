@@ -135,4 +135,25 @@ theorem trace_maxPlus (A : n → n → R[X]) (hA : ∀ i, PosOrZero (A i i))
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
   exact pos_of_posOrZero_ne (hA i) hi
 
+/-- **The degree sends composition to max-plus composition and the trace to the best loop**, for
+arrays whose entries are `0` or have positive leading coefficient. -/
+theorem max_plus_composition (A B : n → n → R[X]) (hA : ∀ i k, PosOrZero (A i k))
+    (hB : ∀ k j, PosOrZero (B k j)) :
+    (∀ i j, PosOrZero (∑ k, A i k * B k j)) ∧
+    (∀ i j, (∀ k, ¬ (A i k ≠ 0 ∧ B k j ≠ 0)) → ∑ k, A i k * B k j = 0) ∧
+    (∀ i j, ∀ hs : (pathSupport A B i j).Nonempty,
+      (∀ k, k ∈ pathSupport A B i j ↔ A i k ≠ 0 ∧ B k j ≠ 0) ∧
+      (∑ k, A i k * B k j).natDegree =
+        (pathSupport A B i j).sup' hs fun k => (A i k).natDegree + (B k j).natDegree) ∧
+    ∀ C : n → n → R[X], (∀ i, PosOrZero (C i i)) →
+      ∀ hs : (Finset.univ.filter fun i => C i i ≠ 0).Nonempty,
+        (∑ i, C i i).natDegree =
+          (Finset.univ.filter fun i => C i i ≠ 0).sup' hs fun i => (C i i).natDegree := by
+  have hm : ∀ i j k, k ∈ pathSupport A B i j ↔ A i k ≠ 0 ∧ B k j ≠ 0 := fun i j k => by
+    simp [pathSupport]
+  refine ⟨fun i j => (mul_entry_maxPlus A B hA hB i j).1, fun i j h =>
+    (mul_entry_maxPlus A B hA hB i j).2.1 (Finset.eq_empty_iff_forall_notMem.2 fun k hk =>
+      h k ((hm i j k).1 hk)), fun i j hs => ⟨hm i j, (mul_entry_maxPlus A B hA hB i j).2.2 hs⟩,
+    fun C hC hs => trace_maxPlus C hC hs⟩
+
 end QOU.LeastAction.MaxPlusComposition

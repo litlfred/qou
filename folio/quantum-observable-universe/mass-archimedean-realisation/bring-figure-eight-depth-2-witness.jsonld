@@ -15,15 +15,15 @@
   "title": "Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-gb-depth-period-correspondence",
-    "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring"
+    "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume"
   ],
   "cites": [
     "references/thurston1978",
     "references/neumann-zagier1985",
     "references/bloch2000",
     "references/suslin1991",
-    "references/kashaev1997",
-    "references/neumann2004"
+    "references/kashaev1997"
   ],
   "tags": [
     "depth-2",

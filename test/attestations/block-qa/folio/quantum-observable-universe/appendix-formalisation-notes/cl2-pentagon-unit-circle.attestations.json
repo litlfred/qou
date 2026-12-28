@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-formalisation-notes/cl2-pentagon-unit-circle",
+    "path": "folio/quantum-observable-universe/appendix-formalisation-notes/cl2-pentagon-unit-circle"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9dafb252eb64",
+          "ts": "74fbe35dfa41",
+          "lean": "c54ab102c36e",
+          "lean_statement": "69c3814fb5db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "37180f4b3b036cff7b0d41fc5a8070304fb0484c",
+        "evidence": "Cl2PentagonUnitCircle.pentagonSum_eq (and closure_iff for item 1 of the Cl2 block); axioms propext, Classical.choice, Quot.sound",
+        "notes": "Every item of the statement compared with the Lean statement; the narrative proof follows the same steps."
+      }
+    ]
+  }
+}

@@ -62,7 +62,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator,
     precompute_complex_for_a,
     radical_sum_ball,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -434,7 +434,7 @@ def main() -> int:
     c_fm_s = c_m_s * (mp.mpf(10) ** 15)
     u_mev = codata("atomic mass constant energy equivalent in mev").value
 
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     alpha_q_inv = one / alpha_q
     r_pi_fm = hbar_c_mev_fm / m_pi_pm_mev
     l_bond_fm = (three / two) * r_pi_fm
@@ -732,7 +732,7 @@ def main() -> int:
     wb.add_parameter("work_dps", WORK_DPS)
     wb.add_parameter("output_dps", OUT_DPS)
     wb.add_parameter("q0", fmt(q0, dps=OUT_DPS))
-    wb.add_parameter("alpha_EM_inv_FormB", fmt(alpha_q_inv, dps=OUT_DPS))
+    wb.add_parameter("alpha_EM_inv_FormC", fmt(alpha_q_inv, dps=OUT_DPS))
     wb.add_parameter("hbar_c_MeV_fm", fmt(hbar_c_mev_fm, dps=OUT_DPS))
     wb.add_parameter("r_pi_fm", fmt(r_pi_fm, dps=OUT_DPS))
     wb.add_parameter("l_bond_FCC_fm", fmt(l_bond_fm, dps=OUT_DPS))

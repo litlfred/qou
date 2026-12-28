@@ -1,4 +1,4 @@
-The many-body magnitude leg of $\Delta_\lambda$ ([Per-partition $\Delta_\lambda$ value versus open super-pairwise many-body binding magnitude](#rem:delta-lambda-value-vs-magnitude)) is scored against an external observable—the empirical correlation between three-body and four-body binding energies, known in nuclear physics as the *Tjon line*. Separating what the effective-field-theory literature establishes from the inclusion--exclusion simplex expansion prevents an analogy from being misread as a derived premise.
+The many-body magnitude leg of $\Delta_\lambda$ ([Per-partition $\Delta_\lambda$ value versus open super-pairwise many-body binding magnitude](#rem:delta-lambda-value-vs-magnitude)) is scored against an external observable: the empirical correlation between three-body and four-body binding energies, known in nuclear physics as the *Tjon line*. Separating what the effective-field-theory literature establishes from the inclusion--exclusion simplex expansion prevents an analogy from being misread as a derived premise.
 
 **The external results**
 

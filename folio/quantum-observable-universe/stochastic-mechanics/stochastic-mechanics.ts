@@ -63,6 +63,7 @@ export default chapter({
       blocks: [
         "canonical-basis-reverse-limits-intro",
         "lusztig-canonical-basis-q-eq-1",
+        "lusztig-canonical-basis-q-eq-1-proof",
         "phi-q-aj-machinery-identification",
         "phi-q-aj-machinery-identification-details",
         "reverse-limit-q-to-infinity",

@@ -24,6 +24,7 @@ from pathlib import Path
 
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 WORK_DPS = 85
 ROOT = Path(__file__).resolve().parents[3]
@@ -146,8 +147,8 @@ def main() -> None:
     out["reproduces_old"] = all(checks)
     out["n_checks"] = len(checks)
     path = Path(__file__).with_name("current_rho_rows.json")
-    path.write_text(json.dumps(out, indent=2) + "\n")
-    print(json.dumps(out, indent=2))
+    path.write_text(json.dumps(out, indent=2, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps(out, indent=2, default=_mpf_strict_json_default))
     assert out["reproduces_old"]
 
 

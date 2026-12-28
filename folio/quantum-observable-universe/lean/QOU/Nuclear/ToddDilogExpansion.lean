@@ -579,4 +579,203 @@ theorem dyadicCayleyKummer_bernoulli'_int_through_12 :
 
 end BernoulliRecursionBridge
 
+section Tangent
+
+/-- `e^{ix} = cos x + i sin x` for formal power series. -/
+theorem rescale_I_exp : rescale Complex.I (exp ℂ) = cos ℂ + C Complex.I * sin ℂ := by
+  ext n
+  rw [coeff_rescale, coeff_exp, map_add, coeff_C_mul, cos, sin, coeff_mk, coeff_mk]
+  rcases Nat.even_or_odd n with h | h
+  · obtain ⟨k, rfl⟩ := h
+    have e : (k + k) / 2 = k := by omega
+    have hI : Complex.I ^ (k + k) = (-1) ^ k := by rw [← two_mul, pow_mul, Complex.I_sq]
+    simp [e, hI, div_eq_mul_inv]
+  · have h' := Nat.not_even_iff_odd.mpr h
+    obtain ⟨k, rfl⟩ := h
+    have e : (2 * k + 1) / 2 = k := by omega
+    have hI : Complex.I ^ (2 * k + 1) = Complex.I * (-1) ^ k := by
+      rw [pow_succ, pow_mul, Complex.I_sq, mul_comm]
+    simp [e, hI, h', div_eq_mul_inv, mul_assoc]
+
+/-- `e^{-ix} = cos x - i sin x`. -/
+theorem rescale_neg_I_exp : rescale (-Complex.I) (exp ℂ) = cos ℂ - C Complex.I * sin ℂ := by
+  ext n
+  rw [coeff_rescale, coeff_exp, map_sub, coeff_C_mul, cos, sin, coeff_mk, coeff_mk]
+  rcases Nat.even_or_odd n with h | h
+  · obtain ⟨k, rfl⟩ := h
+    have e : (k + k) / 2 = k := by omega
+    have hI : (-Complex.I) ^ (k + k) = (-1) ^ k := by
+      rw [← two_mul, pow_mul, neg_sq, Complex.I_sq]
+    simp [e, hI, div_eq_mul_inv]
+  · have h' := Nat.not_even_iff_odd.mpr h
+    obtain ⟨k, rfl⟩ := h
+    have e : (2 * k + 1) / 2 = k := by omega
+    have hI : (-Complex.I) ^ (2 * k + 1) = -(Complex.I * (-1) ^ k) := by
+      rw [pow_succ, pow_mul, neg_sq, Complex.I_sq]; ring
+    simp [e, hI, h', div_eq_mul_inv, mul_assoc]
+
+/-- The exponential generating series of `d_n` is `Todd(4x) - Todd(2x)`. -/
+theorem coeff_dyadicDiff (n : ℕ) :
+    coeff n (rescale (4 : ℚ) (todd ℚ) - rescale (2 : ℚ) (todd ℚ)) = (dyadicToddInt n : ℚ) / n ! := by
+  rw [dyadicToddInt_eq_dyadicCayleyKummer, map_sub, coeff_rescale, coeff_rescale, todd,
+    bernoulli'PowerSeries, coeff_mk, dyadicCayleyKummerTodd]
+  have h4 : (4 : ℚ) ^ n = 2 ^ n * 2 ^ n := by rw [← mul_pow]; norm_num
+  rw [h4]; simp only [Algebra.algebraMap_self, RingHom.id_apply]; ring
+
+/-- `iⁿ dₙ / n! = i [n = 1] - tₙ₋₁`, with `t` the coefficients of `tan`. -/
+theorem dyadicDiff_tan {T : PowerSeries ℚ} (hT : cos ℚ * T = sin ℚ) :
+    rescale Complex.I (map (algebraMap ℚ ℂ)
+        (rescale (4 : ℚ) (todd ℚ) - rescale (2 : ℚ) (todd ℚ))) =
+      C Complex.I * X - X * map (algebraMap ℚ ℂ) T := by
+  set D := rescale (4 : ℚ) (todd ℚ) - rescale (2 : ℚ) (todd ℚ)
+  have h := congrArg (fun f => rescale Complex.I (map (algebraMap ℚ ℂ) f))
+    dyadicToddDiff_mul_one_add_exp_neg_two
+  have hv : rescale Complex.I (map (algebraMap ℚ ℂ) (rescale (2 : ℚ) (evalNegHom (exp ℚ)))) =
+      rescale (-Complex.I) (exp ℂ) * rescale (-Complex.I) (exp ℂ) := by
+    rw [exp_mul_exp_eq_exp_add]
+    ext n
+    rw [coeff_rescale, coeff_map, coeff_rescale, evalNegHom, coeff_rescale, coeff_rescale,
+      coeff_exp, coeff_exp]
+    have : (-Complex.I + -Complex.I) = Complex.I * (2 * (-1)) := by ring
+    rw [this, mul_pow, mul_pow]
+    simp only [map_mul, map_pow, map_neg, map_one, map_ofNat, Algebra.algebraMap_self,
+      RingHom.id_apply]
+    ring
+  have hT' : cos ℂ * map (algebraMap ℚ ℂ) T = sin ℂ := by
+    have := congrArg (map (algebraMap ℚ ℂ)) hT
+    rwa [map_mul, map_cos, map_sin] at this
+  have hc : cos ℂ ≠ 0 := by
+    intro h0
+    have := congrArg (coeff 0) h0
+    simp [cos] at this
+  simp only [map_mul, map_add, map_one, map_ofNat, hv, map_X, rescale_X'] at h
+  have huv : rescale Complex.I (exp ℂ) * rescale (-Complex.I) (exp ℂ) = 1 := by
+    rw [exp_mul_exp_eq_exp_add, add_neg_cancel]
+    ext n
+    rw [coeff_rescale, coeff_exp, coeff_one]
+    rcases n with _ | n <;> simp
+  rw [rescale_neg_I_exp] at h huv
+  rw [rescale_I_exp] at huv
+  have hI : (C Complex.I : PowerSeries ℂ) * C Complex.I = -1 := by
+    rw [← map_mul, Complex.I_mul_I, map_neg, map_one]
+  have h2 : (2 : PowerSeries ℂ) ≠ 0 := fun h0 => by
+    have := congrArg (constantCoeff (R := ℂ)) h0
+    rw [map_ofNat, map_zero] at this
+    norm_num at this
+  apply mul_right_cancel₀ hc
+  apply mul_left_cancel₀ h2
+  linear_combination (cos ℂ + C Complex.I * sin ℂ) * h + 2 * X * hT' +
+    2 * X * sin ℂ * hI -
+    rescale Complex.I (map (algebraMap ℚ ℂ) D) * (cos ℂ - C Complex.I * sin ℂ) * huv
+
+/-- **The integers `d_n` and the tangent numbers.** For the power series `tan`: `d_n = 0` for odd
+`n ≥ 3`, and `d_{2k} = (-1)^{k-1} 2k · (2k-1)! t_{2k-1}`. -/
+theorem dyadicToddInt_tan {T : PowerSeries ℚ} (hT : cos ℚ * T = sin ℚ) (k : ℕ) (hk : 1 ≤ k) :
+    dyadicToddInt (2 * k + 1) = 0 ∧
+      (dyadicToddInt (2 * k) : ℚ) =
+        (-1) ^ (k - 1) * (2 * k) * ((2 * k - 1)! * coeff (2 * k - 1) T) := by
+  have key : ∀ n, Complex.I ^ n * algebraMap ℚ ℂ ((dyadicToddInt n : ℚ) / n !) =
+      Complex.I * coeff n (X : PowerSeries ℂ) - coeff n (X * map (algebraMap ℚ ℂ) T) := fun n => by
+    have h := congrArg (coeff n) (dyadicDiff_tan hT)
+    rwa [coeff_rescale, coeff_map, coeff_dyadicDiff, map_sub, coeff_C_mul] at h
+  constructor
+  · have h := key (2 * k + 1)
+    rw [coeff_X, if_neg (by omega), coeff_succ_X_mul, coeff_map, pow_succ, pow_mul,
+      Complex.I_sq] at h
+    have h2 := congrArg Complex.im h
+    have e : ((-1 : ℂ) ^ k * Complex.I * (algebraMap ℚ ℂ) (dyadicToddInt (2 * k + 1) / (2 * k + 1)!)) =
+        ((((-1 : ℚ) ^ k * (dyadicToddInt (2 * k + 1) / (2 * k + 1)!) : ℚ) : ℝ) : ℂ) * Complex.I := by
+      simp only [eq_ratCast]; push_cast; ring
+    rw [e] at h2
+    simp only [mul_zero, zero_sub, Complex.neg_im, eq_ratCast,
+      Complex.im_ofReal_mul, Complex.I_im, mul_one, Complex.ratCast_im, neg_zero] at h2
+    have h3 : (-1 : ℚ) ^ k * (dyadicToddInt (2 * k + 1) / (2 * k + 1)!) = 0 := by exact_mod_cast h2
+    have h4 : ((2 * k + 1)! : ℚ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
+    rcases mul_eq_zero.mp h3 with h5 | h5
+    · exact absurd h5 (pow_ne_zero _ (by norm_num))
+    · exact_mod_cast (div_eq_zero_iff.mp h5).resolve_right h4
+  · obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    have h := key (2 * j + 1 + 1)
+    rw [coeff_X, if_neg (by omega), coeff_succ_X_mul, coeff_map] at h
+    have hp : Complex.I ^ (2 * j + 1 + 1) = (-1) ^ (j + 1) := by
+      rw [show 2 * j + 1 + 1 = 2 * (j + 1) by ring, pow_mul, Complex.I_sq]
+    rw [hp] at h
+    have h3 : (-1 : ℚ) ^ (j + 1) * (dyadicToddInt (2 * j + 1 + 1) / (2 * j + 1 + 1)!) =
+        -coeff (2 * j + 1) T := by
+      have : (algebraMap ℚ ℂ) ((-1 : ℚ) ^ (j + 1) * (dyadicToddInt (2 * j + 1 + 1) / (2 * j + 1 + 1)!)) =
+          (algebraMap ℚ ℂ) (-coeff (2 * j + 1) T) := by
+        simpa only [map_mul, map_pow, map_neg, map_one, mul_zero, zero_sub] using h
+      exact (algebraMap ℚ ℂ).injective this
+    have hf : ((2 * j + 1 + 1)! : ℚ) = (2 * j + 2) * (2 * j + 1)! := by
+      rw [Nat.factorial_succ]; push_cast; ring
+    have h4 : ((2 * j + 1 + 1)! : ℚ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
+    have hs : (-1 : ℚ) ^ j * (-1) ^ j = 1 := by rw [← mul_pow]; norm_num
+    obtain ⟨x, hx⟩ : ∃ x : ℚ, x = dyadicToddInt (2 * j + 1 + 1) / (2 * j + 1 + 1)! := ⟨_, rfl⟩
+    have e : (dyadicToddInt (2 * j + 1 + 1) : ℚ) = x * ((2 * j + 2) * (2 * j + 1)!) := by
+      rw [hx, ← hf, div_mul_cancel₀ _ h4]
+    have e1 : 2 * (j + 1) = 2 * j + 1 + 1 := by ring
+    have e2 : 2 * j + 1 + 1 - 1 = 2 * j + 1 := by omega
+    have e3 : j + 1 - 1 = j := by omega
+    rw [← hx, pow_succ] at h3
+    rw [e1, e2, e3, e]
+    push_cast
+    linear_combination (-(-1 : ℚ) ^ j * ((2 * j + 2) * (2 * j + 1)!)) * h3 -
+      x * ((2 * j + 2) * (2 * j + 1)!) * hs
+
+end Tangent
+
+/-- **Every item of the Bernoulli page.** The integers `d_n` are fixed by `d_0 = 0` and the
+division-free recursion; `2ⁿ (2ⁿ - 1) B'_n = d_n` with `B'_n = (-1)ⁿ B_n`; so
+`2ⁿ (2ⁿ - 1) B'_n` is an integer and one division gives `B'_n`; and `d_1 = 1`, `d_n = 0` for odd
+`n ≥ 3`, `d_{2k} = (-1)^{k-1} 2k (2k-1)! t_{2k-1}` for the power series `tan = ∑ t_n xⁿ`. The first
+values are `0, 1, 2, 0, -8, 0, 96, 0, -2176`. The last clause clears the denominators `n!` of the
+coefficients `B'_n / n!`. -/
+theorem bernoulli_integer_recursion_every_item :
+    (dyadicToddInt 0 = 0 ∧ ∀ n, dyadicToddInt (n + 1) = (if n = 0 then 1 else 0) +
+      ∑ i ∈ Finset.range (n + 1), (Nat.choose (n + 1) i : ℤ) * (-2) ^ (n - i) * dyadicToddInt i) ∧
+    (∀ d : ℕ → ℤ, (d 0 = 0 ∧ ∀ n, d (n + 1) = (if n = 0 then 1 else 0) +
+      ∑ i ∈ Finset.range (n + 1), (Nat.choose (n + 1) i : ℤ) * (-2) ^ (n - i) * d i) →
+      d = dyadicToddInt) ∧
+    (bernoulli' 1 = 1 / 2 ∧ ∀ n, bernoulli' n = (-1) ^ n * bernoulli n) ∧
+    (∀ n, (2 : ℚ) ^ n * (2 ^ n - 1) * bernoulli' n = dyadicToddInt n) ∧
+    (∀ n, 1 ≤ n → bernoulli' n = dyadicToddInt n / ((2 : ℚ) ^ n * (2 ^ n - 1))) ∧
+    (List.range 9).map dyadicToddInt = [0, 1, 2, 0, -8, 0, 96, 0, -2176] ∧
+    (∃! T : PowerSeries ℚ, cos ℚ * T = sin ℚ) ∧
+    (∀ T : PowerSeries ℚ, cos ℚ * T = sin ℚ → ∀ k, 1 ≤ k → dyadicToddInt (2 * k + 1) = 0 ∧
+      (dyadicToddInt (2 * k) : ℚ) =
+        (-1) ^ (k - 1) * (2 * k) * ((2 * k - 1)! * coeff (2 * k - 1) T)) ∧
+    ∀ n, (n ! * (2 ^ n * (2 ^ n - 1)) : ℚ) * (bernoulli' n / n !) = dyadicToddInt n := by
+  have h1 : ∀ n, (2 : ℚ) ^ n * (2 ^ n - 1) * bernoulli' n = dyadicToddInt n := fun n => by
+    rw [dyadicToddInt_eq_dyadicCayleyKummer]; rfl
+  have hc : constantCoeff (cos ℚ) ≠ 0 := by simp [cos, ← coeff_zero_eq_constantCoeff_apply]
+  have hc0 : cos ℚ ≠ 0 := fun h => hc (by rw [h, map_zero])
+  refine ⟨⟨dyadicToddInt_zero, dyadicToddInt_succ⟩, fun d hd => funext fun n => ?_,
+    ⟨by norm_num [bernoulli'_one], fun n => ?_⟩, h1, fun n hn => bernoulli'_eq_dyadicToddInt_div hn,
+    ?_, ⟨(cos ℚ)⁻¹ * sin ℚ, ?_, fun T hT => ?_⟩, fun T hT k hk => dyadicToddInt_tan hT k hk,
+    fun n => ?_⟩
+  · induction n using Nat.strong_induction_on with
+    | h n ih =>
+      cases n with
+      | zero => rw [hd.1, dyadicToddInt_zero]
+      | succ m =>
+        rw [hd.2, dyadicToddInt_succ]
+        congr 1
+        exact Finset.sum_congr rfl fun i hi => by rw [ih i (Finset.mem_range.mp hi)]
+  · rw [bernoulli, ← mul_assoc, ← mul_pow]; norm_num
+  · have h := dyadicCayleyKummer_bernoulli'_int_through_12
+    have e : ∀ n ≤ 12, dyadicToddInt n = dyadicCayleyKummerIntTable n := fun n hn => by
+      have := h n hn
+      rw [← dyadicToddInt_eq_dyadicCayleyKummer] at this
+      exact_mod_cast this
+    simp only [List.range_succ, List.range_zero, List.nil_append, List.map_cons,
+      List.map_nil, List.cons_append]
+    rw [e 0 (by omega), e 1 (by omega), e 2 (by omega), e 3 (by omega), e 4 (by omega),
+      e 5 (by omega), e 6 (by omega), e 7 (by omega), e 8 (by omega)]
+    rfl
+  · show cos ℚ * ((cos ℚ)⁻¹ * sin ℚ) = sin ℚ
+    rw [← mul_assoc, PowerSeries.mul_inv_cancel _ hc, one_mul]
+  · exact mul_left_cancel₀ hc0 (by rw [hT, ← mul_assoc, PowerSeries.mul_inv_cancel _ hc, one_mul])
+  · have h4 : (n ! : ℚ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
+    rw [← h1 n, mul_comm (n ! : ℚ), mul_assoc, mul_div_cancel₀ _ h4]
+
 end QOU.QBeta.ToddDilogExpansion

@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-library-extraction/v1",
+  "doc_id": "arxiv-0704.1503v2",
+  "kinds": {
+    "contents": {
+      "state": "found",
+      "count": 42,
+      "note": "contents from outline",
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-28"
+    },
+    "sections": {
+      "state": "found",
+      "count": 43,
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-28"
+    },
+    "figures": {
+      "state": "found",
+      "count": 1,
+      "note": "1 raster, 0 vector; 0 caption(s) read off the pages",
+      "tool": "pdf-images.py+pdf-vector-figures.py",
+      "at": "2026-12-28"
+    },
+    "tables": {
+      "state": "found",
+      "count": 17,
+      "note": "drafts; backend pdfplumber 0.11.10; 17 candidate(s) dropped: under two columns or no row under the header; 36 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)",
+      "tool": "pdf-tables.py",
+      "version": "b3b9e4012c21",
+      "at": "2026-12-28"
+    },
+    "footnotes": {
+      "state": "found",
+      "count": 14,
+      "note": "called from the text; also kept: 1 foot-of-page line(s) no mark calls, 2246 mark(s) with no note found",
+      "tool": "pdf-footnotes.py",
+      "at": "2026-12-28"
+    }
+  }
+}

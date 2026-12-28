@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "takahashi2001",
+  "type": "article-journal",
+  "title": "Observation of a ⁶_ΛΛHe double hypernucleus",
+  "author": [
+    {
+      "family": "Takahashi",
+      "given": "H."
+    },
+    {
+      "literal": "others"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "volume": "87",
+  "issue": "21",
+  "page": "212502",
+  "DOI": "10.1103/PhysRevLett.87.212502",
+  "URL": "https://doi.org/10.1103/PhysRevLett.87.212502",
+  "note": "verified 2026-12-27 on the Korea University research portal record (title, first author Takahashi, volume, issue 21, article number, date 19 Nov 2001). The DOI follows the APS scheme and appeared as a doi.org search result; it was not resolved separately. KEK E373 collaboration."
+}

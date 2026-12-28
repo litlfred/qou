@@ -28,5 +28,10 @@
     ]
   },
   "DOI": "10.1016/j.physletb.2021.136087",
-  "URL": "https://doi.org/10.1016/j.physletb.2021.136087"
+  "URL": "https://doi.org/10.1016/j.physletb.2021.136087",
+  "library": {
+    "docId": "arxiv-2003.13612v3",
+    "dir": "library/arxiv-2003.13612v3",
+    "stage": "candidates"
+  }
 }

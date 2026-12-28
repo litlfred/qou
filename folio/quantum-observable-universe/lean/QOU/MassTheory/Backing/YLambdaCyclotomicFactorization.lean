@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.OcneanuWeightBranching
+import BraidKnotOctonion.MarkovConventionD
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
 /-!
@@ -20,18 +21,6 @@ the two-row shape `(a, b)` it is `ť^{4b}(1 + ť⁴ + ⋯ + ť^{4(a−b)}) = s_�
 namespace QOU.MassTheory.Backing.YLambdaCyclotomicFactorization
 
 open QOU.SchurWeyl QOU.QBeta.WenzlWeight Polynomial
-
-/-- A Young diagram with empty third row is the two-row diagram of its first two row lengths. -/
-theorem eq_twoRow_of_rowLen_two (μ : YoungDiagram) (h2 : μ.rowLen 2 = 0) :
-    μ = twoRow (μ.rowLen 0) (μ.rowLen 1) (μ.rowLen_anti 0 1 (by omega)) := by
-  ext ⟨i, j⟩
-  rw [YoungDiagram.mem_cells, YoungDiagram.mem_cells, mem_twoRow, YoungDiagram.mem_iff_lt_rowLen]
-  constructor
-  · intro hj
-    rcases Nat.lt_or_ge i 2 with hi | hi
-    · interval_cases i <;> simp [hj]
-    · have := μ.rowLen_anti 2 i hi; omega
-  · rintro (⟨rfl, h⟩ | ⟨rfl, h⟩) <;> exact h
 
 /-- `Φ₈ = X⁴ + 1`. -/
 theorem cyclotomic_eight : cyclotomic 8 ℤ = X ^ 4 + 1 := by
@@ -72,7 +61,7 @@ theorem y_lambda_cyclotomic_factorization (t : K) (ht : IsUnit t) (hΦ : IsUnit 
     set a := μ.rowLen 0
     set b := μ.rowLen 1
     have hba : b ≤ a := μ.rowLen_anti 0 1 (by omega)
-    have hμ := eq_twoRow_of_rowLen_two μ h2
+    have hμ := eq_twoRow_of_rowLen_two_eq_zero μ h2
     refine ⟨X ^ (4 * b) * ∑ i ∈ Finset.range (a - b + 1), X ^ (4 * i), ?_⟩
     have hgen' : ∀ i : ℕ, 0 < i → IsUnit (1 - ((t ^ 2) ^ 2) ^ i) := fun i hi => by
       rw [show ((t ^ 2) ^ 2) ^ i = (t ^ 4) ^ i by ring]; exact hgen i hi

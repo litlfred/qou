@@ -31,7 +31,7 @@
     "cocycle",
     "gerbe"
   ],
-  "leanRef": "qou:MathlibExt.ConnectedGroupoidGerbe.fibreFunctors_gerbe_iff",
+  "leanRef": "qou:MathlibExt.ConnectedGroupoidGerbe.fibre_functor_gerbe",
   "text": "fibre-functor-gerbe.md",
   "provenance": "authored"
 }

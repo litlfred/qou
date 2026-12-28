@@ -1,4 +1,4 @@
-Classical Chern--Simons theory does not serve as the bulk :refterm[categorical action]{#categorical-action} ([comparison](#rem:categorical-action-vs-chern-simons)). That role belongs to $\mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q)$. Its archimedean image recovers Einstein--Hilbert, Yang--Mills, and Dirac. The Chern--Simons functional enters strictly as a geometric knot invariant. The commensurability class of the knot complement selects it.
+Classical Chern--Simons theory does not serve as the bulk :refterm[categorical action]{#categorical-action} ([comparison](#rem:categorical-action-vs-chern-simons)). That role belongs to $\mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q)$. Its archimedean image recovers Einstein--Hilbert, Yang--Mills, and Dirac. The Chern--Simons functional enters only as a geometric knot invariant. The commensurability class of the knot complement selects it.
 
 The mechanism proceeds as follows:
 
@@ -12,6 +12,6 @@ The mechanism proceeds as follows:
      \frac{\pi^2\, (m^2 - 1)(n^2 - 1)}{12\, m\, n}.
    $$
 
-4. The determinant ratio $\kappa = \det G_{\mathrm{CS}}^{\mathrm{cl}} / \det G_{\mathrm{CS}}^{q}$ appears in the fine-structure correction $1/\alpha = q \cdot [9]_q [10]_q (1 + \delta_{\mathrm{CS}} + \delta_{\mathrm{CS}}^2 \kappa)$. It exactly measures the classical-vs-$q$-deformed ratio of Chern--Simons pairings \cite{witten2011}.
+4. The determinant ratio $\kappa = \det G_{\mathrm{CS}}^{\mathrm{cl}} / \det G_{\mathrm{CS}}^{q}$ appears in the fine-structure correction $1/\alpha = q \cdot [9]_q [10]_q (1 + \delta_{\mathrm{CS}} + \delta_{\mathrm{CS}}^2 \kappa)$. It measures the classical-vs-$q$-deformed ratio of Chern--Simons pairings \cite{witten2011}.
 
 Classical Chern--Simons is a derived geometric invariant, invoked only when the knot complement fails to be hyperbolic. Analytic continuation of Chern--Simons theory supplies its $q$-deformed counterpart $G_{\mathrm{CS}}^{q}$ \cite{witten2011}.

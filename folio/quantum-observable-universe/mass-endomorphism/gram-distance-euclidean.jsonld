@@ -26,7 +26,7 @@
     "inner-product-space",
     "sdp"
   ],
-  "leanRef": "qou:QOU.Optimization.GramNearness.gramDistSq_eq",
+  "leanRef": "qou:QOU.Optimization.GramNearness.gram_distance_euclidean",
   "text": "gram-distance-euclidean.md",
   "provenance": "authored"
 }

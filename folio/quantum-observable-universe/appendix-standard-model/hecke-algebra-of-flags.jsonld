@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-algebra-of-flags",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-algebra-of-flags",
+  "kind": "proposition",
+  "title": "The Hecke algebra is the algebra of operators on complete flags",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-algebra-of-flags"
+  ],
+  "cites": [
+    "references/iwahori1964"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "bruhat-decomposition",
+    "flags",
+    "modular-lattice"
+  ],
+  "leanRef": "qou:QOU.FlagHecke.hecke_algebra_of_flags",
+  "text": "hecke-algebra-of-flags.md",
+  "provenance": "authored"
+}
