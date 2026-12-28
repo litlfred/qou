@@ -683,17 +683,22 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     }
     // ---------- every pentagon cut into its 10 flag triangles: a spoke from the centre to each corner and to the
     // middle of each side. Drawn once per tile of the surface, so it shows on every copy.
-    let flagCache = null;
-    function flagPaths() {
-      if (flagCache) return flagCache;
+    // With finer=k each flag triangle is split again k times by spokes, so the tile has 10·2^k cells round its
+    // centre: the flag layout picks k so that every crossing gets a cell of its own.
+    const flagCache = {};
+    let flagLevel = 0;
+    const kin = Math.tanh(B.inR),
+      rPent = (th) => kin / Math.cos((((th + PI / 5) % ((2 * PI) / 5)) + (2 * PI) / 5) % ((2 * PI) / 5) - PI / 5);
+    function flagPaths(k = 0) {
+      if (flagCache[k]) return flagCache[k];
       const lift = (x, y) => [x, y, Math.sqrt(1 + x * x + y * y)],
         GREY = [0.42, 0.45, 0.5],
         out = [];
       for (let p = 0; p < 24; p++)
-        for (let m = 0; m < 10; m++) {
-          const end = m % 2 ? B.outR : B.inR,
-            th = (m * Math.PI) / 5,
-            w = 0.0045,
+        for (let m = 0; m < 10 << k; m++) {
+          const th = (m * Math.PI) / (5 << k),
+            end = Math.atanh(rPent(th)),
+            w = m % (1 << k) ? 0.0028 : 0.0045,
             o = [-Math.sin(th) * w, Math.cos(th) * w],
             l = [],
             r = [],
@@ -706,9 +711,9 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           }
           out.push({ l, r, col });
         }
-      return (flagCache = out);
+      return (flagCache[k] = out);
     }
-    const withOutline = (paths) => [...(S.flags ? flagPaths() : []), ...paths, ...(S.outline ? outlinePaths().paths : [])];
+    const withOutline = (paths) => [...(S.flags ? flagPaths(flagLevel) : []), ...paths, ...(S.outline ? outlinePaths().paths : [])];
     function dessinPaths(w) {
       const D = globalThis.BringDessin,
         legs = D.legs(w, dartTable);
@@ -774,6 +779,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       return { paths, legs };
     }
     function braid() {
+      flagLevel = 0;
       drop(ribs.braid);
       ribs.braid = null;
       if (S.dict === "fcc") {
@@ -809,22 +815,25 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       // the centre out to A. Strand j sits on its own nested triangle, all of them meeting at the centre.
       // Positions are in the Klein model of the tile, where the sides and spokes are straight.
       const K0 = Math.tanh(B.outR),
-        fS = (j) => 0.95 - (0.22 * j) / Math.max(1, n - 1 || 1),
-        fA = (j) => (PI / 5) * (0.96 - (0.3 * j) / Math.max(1, n - 1 || 1)),
+        fS = (j) => 0.95 - (0.4 * j) / Math.max(1, n - 1 || 1),
+        dA = (j) => 0.05 + (0.14 * j) / Math.max(1, n - 1 || 1),
+        th0 = PI, // a corner of the tile
         KL = (x, y) => {
           const z = 1 / Math.sqrt(Math.max(1e-9, 1 - x * x - y * y));
           return [x * z, y * z, z];
         },
         flagPt = (u, j) => {
-          const r = fS(j) * K0,
-            a = fA(j);
-          return [r * Math.cos(a), r * Math.sin(a) * (2 * u - 1)];
+          const th = th0 + dA(j) + u * (2 * PI - 2 * dA(j)),
+            r = fS(j) * rPent(th);
+          return [r * Math.cos(th), r * Math.sin(th)];
         };
       if (flag) {
-        const x0 = flagPt(0, 0)[0],
-          x1 = flagPt(0, Math.max(1, n - 1))[0];
-        step = (n > 1 ? (x0 - x1) / (n - 1) : 0.12) / (1 - x0 * x0);
-        colLen = Math.acosh(-B.lor(KL(...flagPt(0, 0)), KL(...flagPt(1, 0)))) / st.n;
+        // cut the flag triangles again until there are at least as many cells round the centre as crossings
+        flagLevel = Math.max(0, Math.ceil(Math.log2(shown.letters.length / 10)));
+        step = Math.min(0.06, (n > 1 ? (kin * 0.4) / (n - 1) : 0.1) / (1 - kin * kin));
+        let len0 = 0;
+        for (let i = 0; i < 200; i++) len0 += Math.acosh(Math.max(1, -B.lor(KL(...flagPt(i / 200, 0)), KL(...flagPt((i + 1) / 200, 0)))));
+        colLen = len0 / st.n;
         at = (u, j) => KL(...flagPt(u, j));
       } else if (box) {
         step = Math.min(0.12 * sp, 0.26 / Math.max(1, n - 1));
@@ -1593,7 +1602,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           ? `Derived, and proved in Lean with no sorry (hurwitz-dart-walk-and-chevalley-weil-a5, item 2). The sides of the tiling, each with a direction, are the 120 elements of S₅: the dessin of Bring's surface. The word acts on the triple (A, S, L⁻¹) by Hurwitz moves and gives three sides h₀, h₁, h₂; each has one shortest walk (straight on, a turn round a pentagon, or back). Blue, orange, green and purple are the walks of h₀, h₁, h₂ and (h₀h₁h₂)⁻¹, which is always 1 because Hurwitz moves keep the product, so its walk is empty. Together they come back, on Bring's surface, to the side they started on, marked with a ring; in this covering picture the end can land on another copy of that side, so the drawing need not close up here. Moves: ${b.legs.map((x) => x || "none").join(" · ")}. Only the starting side is free, and every side is like every other. A side gone along twice is drawn twice, side by side. The paper does not say which part is a cap or a cup, and this walk is not a drawing of the link.`
           : `The walk is proved for words on three strands only; this word has ${b ? b.strands : "more"} strands.`
         : S.where === "flag"
-        ? "Your proposal, drawn as asked; not derived and not in the paper. The pentagon is cut into its flag triangles. The braid runs along one side of the tile, from one corner to the next, one crossing per tick. Each strand then closes through the centre: a spoke from the far corner in to the centre (the cup, open ring) and a spoke from the centre out to the near corner (the cap, filled dot). Every strand sits on its own triangle with its corner at the centre, nested so they do not overlap. Which side, and the sizes, are choices."
+        ? "Your proposal, drawn as asked; not derived and not in the paper. The pentagon is cut into its flag triangles, and cut again when the word has more crossings than cells, so that each crossing has a cell of its own. Each strand starts at the centre and goes out along a spoke to the edge (the cap, filled dot), runs all the way round the five sides, one crossing per cell, and comes back in along a spoke to the centre (the cup, open ring). Every strand has its own loop, nested inside the one before, and all of them meet at the centre. Where the loops start, and the sizes, are choices."
         : S.where === "box"
         ? "The braid runs left to right across the middle of the tile, one crossing per tick. Each strand closes up round the outside: down round the right end, back along the bottom, up round the left end. The turn at each end is a cap and a cup. With Fewest strands on, the strands a Markov move takes away are kept, with larger marks: that strand's cup, its one crossing and its cap form a curl, and removing it leaves the smaller braid. Closing the braid adds a cap (filled dot, an evaluation) and a cup (open ring, a coevaluation) to every strand and no crossing. Derived: the strand offsets and one crossing per tick. A choice, not fixed by the paper: which tile, the shape of the return arcs, and the size."
         : S.dict === "fcc"
