@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:55:16.968525+00:00",
-  "commitSha": "426cdac2ca39b632e89d90b1739db740063be857",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T14:23:01.894148+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "qou_k4l2_t29_three_colour_tube_harmonic_continuant_and_route_comparison",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 10,
   "computation": "eightfold-t29tube-3genfilters-qbring",
   "scriptFile": "eightfold_t29tube_3genfilters_qbring_probe.py",
   "scriptHash": "7ae1af4841d7",
-  "scriptCommitSha": "426cdac2ca39b632e89d90b1739db740063be857",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -42,15 +42,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

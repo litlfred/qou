@@ -16,7 +16,7 @@ Units (per nat): E0 = m_e/(q(q-1)) (mass-formula), E0/R (trace), and the DERIVED
   The derived unit is the settled one; E0 and E0/R are kept for comparison only.
   Gaps: Casimir C ([3]_q) and h^2 C read per nat (as #9708; that reading is not derived),
   and the beta-dictionary isospin block gap ln(q^2 + q^-2), a trace-derived energy.
-alpha_em^-1 is solved from the Form-B cubic at q0 (hab_norm = [2]_q / (8*pi), fixing an
+alpha_em^-1 is solved from the Form-C cubic at q0 (hab_norm = [2]_q / (8*pi), fixing an
 earlier (8*pi)^2 typo; conditional on the unproved CS Gram-ratio identification, bean qou-wkgp).
 Measured values are printed last, under the comparison boundary only. mpmath 85 dps, proton pin.
 """
@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
 
 from qou_substrate.constants import q_at  # noqa: E402
-from tetrahedral_3d_simplicial_binding import solve_form_b_alpha  # noqa: E402
+from tetrahedral_3d_simplicial_binding import solve_form_c_alpha  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
@@ -65,16 +65,17 @@ def _run_probe() -> dict:
         q * ((q**9 - q ** (-9)) / h) * ((q**10 - q ** (-10)) / h)
         + mpf(2) / (mpf(3) * pi)
     )
-    # Exact Form-B Habiro self-energy normalization: [2]_q / (8 * pi)
+    # Exact Form-C Habiro self-energy normalization: [2]_q / (8 * pi)
     hab_norm = ((q**2 - q ** (-2)) / h) / (mpf(8) * pi)
-    # The Form-B cubic a^3 - T a^2 - H a + h^2 H = 0 for a = alpha^-1, as a certified cut:
-    # the root is algebraic over Q(q, 1/pi), isolated by interval Newton on Arb balls
-    # (solve_form_b_alpha; was mp.findroot from T, bean qou-sdx5).
-    alpha = solve_form_b_alpha(q)
+    # The Form C cubic (c2 - H h^2) alpha^3 + H alpha^2 + T alpha - 1 = 0, c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi),
+    # as a certified cut (solve_form_c_alpha). Form C replaced Form B here on owner tap
+    # "Move them all to Form C" (2026-12-27).
+    c2_bloch = hab_norm * (mp.zeta(3) - mp.polylog(3, q ** (-2))) / (mpf(8) * pi)
+    alpha = solve_form_c_alpha(q)
     alpha_inv = mpf(1) / alpha
-    fp_resid = abs(alpha_inv - (t0_em + hab_norm * alpha * (mpf(1) - h**2 * alpha)))
+    fp_resid = abs(alpha_inv - (t0_em + hab_norm * alpha * (mpf(1) - h**2 * alpha) + c2_bloch * alpha**2))
     assert fp_resid < mpf(10) ** (-80)
-    assert abs(alpha_inv - mpf("137.03599912695091242")) < mpf("1e-16")
+    assert abs(alpha_inv - mpf("137.03599917369576068")) < mpf("1e-16")
 
     M = mpf(_codata_value("proton-electron mass ratio"))  # model m_p / m_e under the proton pin
     E0 = mpf(1) / (q * (q - mpf(1)))  # m_e units
@@ -102,7 +103,7 @@ def _run_probe() -> dict:
 
     print("derived unit |c|/m_e", mp.nstr(cder, 12), " |c|/E0", mp.nstr(cder / E0, 12))
     print("q0", mp.nstr(q, 20), " log q", mp.nstr(L, 20))
-    print("Form-B alpha_em^-1", mp.nstr(alpha_inv, 20))
+    print("Form-C alpha_em^-1", mp.nstr(alpha_inv, 20))
     print("flavour 2 log q |c| / m_e (derived unit)", mp.nstr(flavour, 15))
     print()
     print(f"{'route':42s} {'D':>10s} {'EM n-p / m_e':>14s} {'flavour/|EM|':>13s}")
@@ -163,10 +164,10 @@ def _run_probe() -> dict:
         "lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/NucleonSplitTwoScale.lean",
         "work_dps": WORK_DPS,
         "q0_proton_50dps": mp.nstr(q, 50),
-        "alpha_em_inv_form_b_50dps": mp.nstr(alpha_inv, 50),
+        "alpha_em_inv_form_c_50dps": mp.nstr(alpha_inv, 50),
         "hab_norm_formula": "((q**2 - q**(-2)) / h) / (8 * pi)",
         "checks": {
-            "form_b_alpha_em_inv_matches_8pi_normalization": True,
+            "form_c_alpha_em_inv_matches_8pi_normalization": True,
             "casimir_geometric_mean_identity_all_9_rows": bool(casimir_checks_ok),
         },
         "flavour_mev": {u: mp.nstr(flav[u] * me, 30) for u, _ in UNITS},
