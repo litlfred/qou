@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uuqg",
+  "dcterms:title": "Settle the Donagi–Markman cubic, NV Bring action, quantum-volume specialisation and categorical linking premises",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T16:02:55Z",
+  "dcterms:modified": "2026-12-28T16:45:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uuqg--settle-the-donagimarkman-cubic-nv-bring-action-qua.md"
+  },
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are open:\n- QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition (donagi-markman1994, donagi1997): 2 users.\n- QOU.Observations.NVBringAction (bring1786).\n- QOU.BraidKnot.AlgebraicQuantumVolumeSpecialization (jones1987).\n- QOU.BraidsAndKnots.CategoricalLinkingOperation (kassel1995): 1 user.\nFor each, decide whether it is a published result or a conjecture of this paper. Prove the published ones and discharge them. Derive, refute or track the conjectures. Retire nothing without fsh-guts.\n\n## 2026-12-28 16:03Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).\n\n\n\n## 2026-12-28 16:45Z: settled on claude/four-premises (bundle in /mnt/project-files/work/four-premises/; owner card pending)\n- NVBringAction becomes a theorem on trace-fixing actions. It does not single out S5.\n- CategoricalLinkingOperation becomes a proposition.\n- The Donagi–Markman criterion is proved.\n- The uniform Jones constant is refuted.\nThe prefactor 120 stays open under qou-5lib."
+}

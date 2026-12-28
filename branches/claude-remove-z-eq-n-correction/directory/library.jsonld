@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/directory/library.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/remove-z-eq-n-correction",
+    "sha": "066ddf8cdd9b1cddab84ff494f02fe43472ba10e",
+    "pr": "claude/remove-z-eq-n-correction",
+    "run": "52332812008"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/directory/library",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "library",
+      "path": "library/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/library"
+      ],
+      "description": "L1 source content: one directory per ingested document, and reference DATASETS (e.g. CODATA) whose values are addressable as {{ qou.library.<entry>.<slug> }}.",
+      "fileCount": 104839,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/library"
+    }
+  ]
+}
