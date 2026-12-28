@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T19:18:13Z
-updated_at: 2026-12-28T18:54:20Z
+updated_at: 2026-12-28T19:02:38Z
 parent: qou-r9ih
 ---
 
@@ -302,3 +302,5 @@ litlfred/qou#20884 and litlfred/qou#20904 are merged. The complement of 8₁₁ 
 
 ## 2026-12-28 18:54Z claimed: the limit
 Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE), after the table refresh. The limit is open research; the attempt is a saddle-point analysis of the state integral, in the style of Ohtsuki.
+
+Claimed by thread 'Clear stalled milestone items, part 1' 2026-12-28: literature check and what can be proved. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE

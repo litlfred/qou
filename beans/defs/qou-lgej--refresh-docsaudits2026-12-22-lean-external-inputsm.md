@@ -4,7 +4,7 @@ title: Refresh docs/audits/2026-12-22-lean-external-inputs.md from the current i
 status: in-progress
 type: task
 created_at: 2026-12-28T18:54:20Z
-updated_at: 2026-12-28T18:54:20Z
+updated_at: 2026-12-28T19:02:38Z
 parent: qou-5vkl
 ---
 
@@ -12,3 +12,5 @@ About twenty results that the table lists as open are now concluded by theorems 
 
 ## 2026-12-28 18:54Z claimed
 Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE).
+
+Audit refreshed on 3a75027f21 in PR 21380 (issue 21379): 46 linked hypotheses, 44 concluded, the other two proved in corrected or expanded form; 23 of 47 assumed unlinked candidates still open for the script. Complete when the PR is merged.
