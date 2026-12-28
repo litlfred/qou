@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/q-geometry/ideal-q-tetrahedron-figure-eight",
+    "path": "folio/quantum-observable-universe/q-geometry/ideal-q-tetrahedron-figure-eight"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ddda20d35849",
+          "ts": "72ce8bd2d29b",
+          "lean": "ad5b9a5ec3f6",
+          "lean_statement": "0596a32585e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d7e76d268360bcbef12681dae88f9cde0409a20",
+        "evidence": "The page states the two clauses of QOU.HyperbolicVolume.QTetrahedron.figure_eight_only_at_one: for q>0 the figure-eight edge equation holds for some choice of edge parameters of tetrahedra at q or 1/q exactly when q=1, and the volume is below the regular ideal tetrahedron exactly when q is not 1. Compiled lean-direct exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

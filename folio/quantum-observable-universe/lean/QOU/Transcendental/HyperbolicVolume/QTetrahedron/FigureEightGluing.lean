@@ -15,7 +15,7 @@ Archimedean step: T3 `figure_eight_only_at_one`
 -- Ref: [thurston1978] eq. 4.6.1
 -/
 
-open MeasureTheory Complex QOU.Archimedean.FiveTermProof
+open MeasureTheory Complex QOU.FluidDynamics QOU.Archimedean.FiveTermProof
 open scoped Real
 
 namespace QOU.HyperbolicVolume.QTetrahedron

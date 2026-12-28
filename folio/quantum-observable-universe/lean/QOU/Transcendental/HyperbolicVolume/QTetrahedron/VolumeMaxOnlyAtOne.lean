@@ -28,7 +28,7 @@ theorem blochD_qShape_lt_iff {q : ℝ} (hq : 0 < q) :
     have nq : normSq (qShape q) = q⁻¹ := by
       have := (qShapePair hq).norm
       rw [mul_conj] at this
-      exact_mod_cast this
+      exact Complex.ofReal_injective this
     rintro (h | h)
     · rw [h, nω] at nq; exact (inv_eq_one.mp nq.symm)
     · rw [h, normSq_conj, nω] at nq; exact (inv_eq_one.mp nq.symm)
