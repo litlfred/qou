@@ -109,16 +109,58 @@ theorem symSpan_isCompl_altSpan (hp : p * ((q : R) ^ 2 + 1) = 1) : IsCompl (symS
   · have : v ∈ piece q p (⊤ : Ideal R) ⊤ := ⟨fun _ _ _ => trivial, fun _ _ _ => trivial⟩
     rwa [piece_eq hp, Submodule.top_smul, Submodule.top_smul] at this
 
+section Cartan
+
+variable {R : Type*} [CommRing R] {n : ℕ}
+
+/-- `K ⊗ K` for the neighbouring colours `a` and `b`. -/
+def cartan (q : Rˣ) (a b : Fin n) : (Fin n → Fin n → R) →ₗ[R] (Fin n → Fin n → R) where
+  toFun v u w := ((wt q a b u * wt q a b w : Rˣ) : R) * v u w
+  map_add' v v' := by funext u w; exact mul_add _ _ _
+  map_smul' c v := by funext u w; exact mul_left_comm _ _ _
+
+theorem cartan_e (q : Rˣ) (a b x y : Fin n) :
+    cartan (R := R) q a b (e x y) = ((wt q a b x * wt q a b y : Rˣ) : R) • (e x y : Fin n → Fin n → R) := by
+  funext u w
+  change ((wt q a b u * wt q a b w : Rˣ) : R) * e x y u w = ((wt q a b x * wt q a b y : Rˣ) : R) * e x y u w
+  by_cases h : u = x ∧ w = y
+  · rw [h.1, h.2]
+  · rw [e, if_neg h, mul_zero, mul_zero]
+
+/-- A submodule that `ΔE` and `ΔF` preserve is preserved by `ΔK`. -/
+
+theorem Stable.cartan_mem {m : ℕ} {q : Rˣ} (hq : IsUnit ((q : R) ^ 2 + 1)) {M : Submodule R (Fin (m + 2) → Fin (m + 2) → R)}
+    (hM : Stable q M) (a b : Fin (m + 2)) {v : Fin (m + 2) → Fin (m + 2) → R} (hv : v ∈ M) : cartan q a b v ∈ M := by
+  obtain ⟨p, hp⟩ := hq.exists_left_inv
+  obtain ⟨I, J, rfl⟩ := (stable_iff hp M).1 hM
+  refine ⟨fun x y h => ?_, fun x y h => ?_⟩
+  · have : symCoeff q p (cartan q a b v) x y =
+        ((wt q a b x * wt q a b y : Rˣ) : R) * symCoeff q p v x y := by
+      simp only [symCoeff, cartan, LinearMap.coe_mk, AddHom.coe_mk, Units.val_mul]
+      split_ifs with hxy
+      · subst hxy; rfl
+      · ring
+    rw [this]; exact I.mul_mem_left _ (hv.1 x y h)
+  · have : altCoeff q p (cartan q a b v) x y =
+        ((wt q a b x * wt q a b y : Rˣ) : R) * altCoeff q p v x y := by
+      simp only [altCoeff, cartan, LinearMap.coe_mk, AddHom.coe_mk, Units.val_mul]
+      ring
+    rw [this]; exact J.mul_mem_left _ (hv.2 x y h)
+
+end Cartan
+
 /-- **Every item of `prop:strand-pair-submodules`.** Let `q` and `q² + 1` be units of `R` and let there be `n = m + 2 ≥ 2` colours; a
 vector of `V ⊗ V` is the table of its coefficients, and `e x y` is `e_x ⊗ e_y`. (0) On these the operators of the neighbouring colours
-`b` and `a` are `ΔE = E ⊗ K + 1 ⊗ E` and `ΔF = F ⊗ 1 + K⁻¹ ⊗ F`. The vectors `s_{xy}` and `a_{xy}` are linearly independent, and their
+`b` and `a` are `ΔE = E ⊗ K + 1 ⊗ E` and `ΔF = F ⊗ 1 + K⁻¹ ⊗ F`, and `ΔK = K ⊗ K`. The vectors `s_{xy}` and `a_{xy}` are linearly independent, and their
 spans `Sym²` and `Λ²` are complementary. (1) A submodule is stable under all these operators exactly when it is `I • Sym² ⊕ J • Λ²` for
 two ideals. (2) The ideals are determined by it, and inclusions correspond to inclusions of the ideals. (3) If the only ideals of `R`
-are `0` and `R`, the stable submodules are `0`, `Sym²`, `Λ²` and `V ⊗ V`. -/
+are `0` and `R`, the stable submodules are `0`, `Sym²`, `Λ²` and `V ⊗ V`. (4) `ΔK` preserves every
+stable submodule. -/
 theorem strand_pair_submodules_every_item {m : ℕ} (hq : IsUnit ((q : R) ^ 2 + 1)) :
     (∀ a b x y : Fin (m + 2),
       raise q a b (e x y) = (if x = b then (wt q a b y : R) • e a y else 0) + (if y = b then e x a else 0) ∧
-      lower q a b (e x y) = (if x = a then e b y else 0) + if y = a then (((wt q a b x)⁻¹ : Rˣ) : R) • e x b else 0) ∧
+      lower q a b (e x y) = (if x = a then e b y else 0) + (if y = a then (((wt q a b x)⁻¹ : Rˣ) : R) • e x b else 0) ∧
+      cartan q a b (e x y) = ((wt q a b x * wt q a b y : Rˣ) : R) • (e x y : Fin (m + 2) → Fin (m + 2) → R)) ∧
     (LinearIndependent R (fun i : {i : Fin (m + 2) × Fin (m + 2) // i.1 ≤ i.2} => sym q i.1.1 i.1.2) ∧
       LinearIndependent R (fun i : {i : Fin (m + 2) × Fin (m + 2) // i.1 < i.2} => alt q i.1.1 i.1.2) ∧
       IsCompl (symSpan q (m + 2)) (altSpan q (m + 2) : Submodule R _)) ∧
@@ -128,7 +170,8 @@ theorem strand_pair_submodules_every_item {m : ℕ} (hq : IsUnit ((q : R) ^ 2 + 
       (I • symSpan q (m + 2) ⊔ J • altSpan q (m + 2) ≤ I' • symSpan q (m + 2) ⊔ J' • altSpan q (m + 2) ↔ I ≤ I' ∧ J ≤ J') ∧
       (I • symSpan q (m + 2) ⊔ J • altSpan q (m + 2) = I' • symSpan q (m + 2) ⊔ J' • altSpan q (m + 2) ↔ I = I' ∧ J = J')) ∧
     ((∀ I : Ideal R, I = ⊥ ∨ I = ⊤) → ∀ M : Submodule R (Fin (m + 2) → Fin (m + 2) → R),
-      Stable q M ↔ M = ⊥ ∨ M = symSpan q (m + 2) ∨ M = altSpan q (m + 2) ∨ M = ⊤) := by
+      Stable q M ↔ M = ⊥ ∨ M = symSpan q (m + 2) ∨ M = altSpan q (m + 2) ∨ M = ⊤) ∧
+    ∀ M : Submodule R (Fin (m + 2) → Fin (m + 2) → R), Stable q M → ∀ a b, ∀ v ∈ M, cartan q a b v ∈ M := by
   obtain ⟨p, hp⟩ := hq.exists_left_inv
   have hc := symSpan_isCompl_altSpan (n := m + 2) hp
   have hle : ∀ I J I' J' : Ideal R,
@@ -137,10 +180,11 @@ theorem strand_pair_submodules_every_item {m : ℕ} (hq : IsUnit ((q : R) ^ 2 + 
   have hst : ∀ M : Submodule R (Fin (m + 2) → Fin (m + 2) → R), Stable q M ↔
       ∃ I J : Ideal R, M = I • symSpan q (m + 2) ⊔ J • altSpan q (m + 2) := fun M => by
     simp only [← piece_eq hp]; exact stable_iff hp M
-  refine ⟨fun a b x y => ⟨raise_e q a b x y, lower_e q a b x y⟩, ⟨sym_linearIndependent hp, alt_linearIndependent hp, hc⟩,
+  refine ⟨fun a b x y => ⟨raise_e q a b x y, lower_e q a b x y, cartan_e q a b x y⟩, ⟨sym_linearIndependent hp, alt_linearIndependent hp, hc⟩,
     fun M => (hst M).trans ⟨fun ⟨I, J, h⟩ => ⟨I, J, h, hc.disjoint.mono Submodule.smul_le_right Submodule.smul_le_right⟩,
       fun ⟨I, J, h, _⟩ => ⟨I, J, h⟩⟩, fun I J I' J' => ⟨hle I J I' J', ⟨fun h => ?_, fun h => by rw [h.1, h.2]⟩⟩,
-    fun hs M => (hst M).trans ⟨fun ⟨I, J, h⟩ => ?_, fun h => ?_⟩⟩
+    fun hs M => (hst M).trans ⟨fun ⟨I, J, h⟩ => ?_, fun h => ?_⟩,
+    fun M hM a b v hv => hM.cartan_mem hq a b hv⟩
   · have h1 := (hle I J I' J').1 h.le
     have h2 := (hle I' J' I J).1 h.ge
     exact ⟨le_antisymm h1.1 h2.1, le_antisymm h1.2 h2.2⟩
