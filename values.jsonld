@@ -9846,6 +9846,150 @@
    }
   },
   {
+   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.one_sigma_total",
+   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.one_sigma_total | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "0.0034",
+   "value": "0.00335339544054432",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-scale.witness.json",
+    "path": "data.runs.1loop.one_sigma_total",
+    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+    "scriptHash": "dd9987b50f7c"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.sin2_max",
+   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.sin2_max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "0.2298",
+   "value": "0.229753954569270",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-scale.witness.json",
+    "path": "data.runs.1loop.sin2_max",
+    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+    "scriptHash": "dd9987b50f7c"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.sin2_min",
+   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.1loop.sin2_min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "0.2278",
+   "value": "0.227815735835983",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-scale.witness.json",
+    "path": "data.runs.1loop.sin2_min",
+    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+    "scriptHash": "dd9987b50f7c"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.log10_MR_needed_by_measured_angle",
+   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.log10_MR_needed_by_measured_angle | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "10.52",
+   "value": "10.5169071845972",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-scale.witness.json",
+    "path": "data.runs.2loop.log10_MR_needed_by_measured_angle",
+    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+    "scriptHash": "dd9987b50f7c"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.one_sigma_total",
+   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.one_sigma_total | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "0.0034",
+   "value": "0.00335284077159218",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-scale.witness.json",
+    "path": "data.runs.2loop.one_sigma_total",
+    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+    "scriptHash": "dd9987b50f7c"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.rows.arm_cks_as_0_117702_2L.log10_MR_GeV",
+   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.rows.arm_cks_as_0_117702_2L.log10_MR_GeV | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "10.42",
+   "value": "10.4151905196270",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-scale.witness.json",
+    "path": "data.runs.2loop.rows.arm_cks_as_0_117702_2L.log10_MR_GeV",
+    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+    "scriptHash": "dd9987b50f7c"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.rows.arm_upward_as_0_11795_3L_NNLO_est.log10_MR_GeV",
+   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.rows.arm_upward_as_0_11795_3L_NNLO_est.log10_MR_GeV | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "10.79",
+   "value": "10.7926042744506",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-scale.witness.json",
+    "path": "data.runs.2loop.rows.arm_upward_as_0_11795_3L_NNLO_est.log10_MR_GeV",
+    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+    "scriptHash": "dd9987b50f7c"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.sin2_max",
+   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.sin2_max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "0.2318",
+   "value": "0.231783722572764",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-scale.witness.json",
+    "path": "data.runs.2loop.sin2_max",
+    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+    "scriptHash": "dd9987b50f7c"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.sin2_min",
+   "reference": "qou.computations.standard_model.higgs-pair-scale.data.runs.2loop.sin2_min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/higgs-pair-scale-comparison.md"
+   ],
+   "formatted": "0.2298",
+   "value": "0.229844381342812",
+   "provenance": {
+    "file": "computations/standard_model/higgs-pair-scale.witness.json",
+    "path": "data.runs.2loop.sin2_min",
+    "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+    "scriptHash": "dd9987b50f7c"
+   }
+  },
+  {
    "key": "qou.computations.standard_model.n28-palatini-ppn-and-central-soldering.data.part_a_brans_dicke_varying_q_diagnostics_vs_cassini.cassini_implied_min_omega_BD",
    "reference": "qou.computations.standard_model.n28-palatini-ppn-and-central-soldering.data.part_a_brans_dicke_varying_q_diagnostics_vs_cassini.cassini_implied_min_omega_BD | precision: 5",
    "state": "resolved",

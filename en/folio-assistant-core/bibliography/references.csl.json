@@ -46770,6 +46770,62 @@
     "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
   },
   {
+    "id": "hall-harigaya2018",
+    "type": "article-journal",
+    "title": "Implications of Higgs Discovery for the Strong CP Problem and Unification",
+    "author": [
+      {
+        "family": "Hall",
+        "given": "Lawrence J."
+      },
+      {
+        "family": "Harigaya",
+        "given": "Keisuke"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Journal of High Energy Physics",
+    "volume": "10",
+    "page": "130",
+    "DOI": "10.1007/JHEP10(2018)130",
+    "URL": "https://doi.org/10.1007/JHEP10(2018)130",
+    "note": "arXiv:1803.08119"
+  },
+  {
+    "id": "hall-harigaya2019",
+    "type": "article-journal",
+    "title": "Higgs Parity Grand Unification",
+    "author": [
+      {
+        "family": "Hall",
+        "given": "Lawrence J."
+      },
+      {
+        "family": "Harigaya",
+        "given": "Keisuke"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Journal of High Energy Physics",
+    "volume": "11",
+    "page": "033",
+    "DOI": "10.1007/JHEP11(2019)033",
+    "URL": "https://doi.org/10.1007/JHEP11(2019)033",
+    "note": "arXiv:1905.12722"
+  },
+  {
     "id": "hall-post1967",
     "type": "article-journal",
     "title": "Many-particle systems: IV. Short-range interactions",

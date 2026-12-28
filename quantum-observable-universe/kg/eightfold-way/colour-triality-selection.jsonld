@@ -22,7 +22,7 @@
     "triality",
     "confinement"
   ],
-  "leanRef": "qou:QOU.Eightfold.TrialitySelectionRule.neutral_iff_decomposition",
+  "leanRef": "qou:QOU.Eightfold.TrialitySelectionRule.colour_triality_selection",
   "text": "colour-triality-selection.md",
   "provenance": "authored"
 }

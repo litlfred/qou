@@ -22,12 +22,13 @@
   ],
   "label": "prf:topological-mass",
   "kind": "proof",
-  "title": "Proof of Topological Decomposition of Mass",
+  "title": "Proof of the archimedean form of the bound on the mass",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-topological-mass-upper-bound",
-    "papers/quantum-observable-universe/blocks/conj-topological-mass-dilogarithm"
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-holonomy",
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-eigenspace-decomp",
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-transient-localisation"
   ],
-  "proofSketch": true,
+  "leanVerified": true,
   "text": "topological-mass-proof.md",
   "provenance": "authored"
 }
@@ -63,44 +64,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-topological-mass</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:topological-mass">en/quantum-observable-universe/#prf:topological-mass</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof (sketch)</span> <strong>of Topological Decomposition of Mass.</strong> The argument below proves the archimedean inequality <code class="language-math math-inline">\mathfrak{m}(\varrho) \le \lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert + \sum_i \lVert \mathrm{MI}\!\int_{E_i} (\nabla_A q, L \wedge F^+) \rVert</code>. What is missing, mathematically, is the passage to the stated categorical form: the identities <code class="language-math math-inline">\lVert \mathrm{tr}_{\mathrm{desc}}(\varrho) \rVert = \lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert</code> and <code class="language-math math-inline">\lVert \mathrm{MI}\!\int_{E_i}(\cdots) \rVert \le \lVert \mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) \rVert</code> are not proved.</p>
-<p>The proof proceeds in four steps: decomposition of the mass integral
-using the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a>, identification of the descended term
-with the unknot-core holonomy, localisation of the transient terms to
-exceptional divisors, and evaluation via the symmetric <code class="language-math math-inline">q</code>-dilogarithm.</p>
-<p>By
-(<a href="../../../../../en/quantum-observable-universe/#lem:topological-mass-eigenspace-decomp">eigenspace decomposition of the mass integrand</a>),
-the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_n</code> produces an orthogonal
-Killing-form decomposition of the multiplicative integral. Orthogonality makes
-squared norms add, not norms; for the norms themselves the triangle inequality gives</p>
-<pre><code class="language-math math-display">  \mathfrak{m}(\varrho)
-  \le
-  \bigl\lVert \mathrm{MI}\!\!\int_\Sigma \hat{\tau}_n(\alpha) \bigr\rVert +
-  \bigl\lVert \mathrm{MI}\!\!\int_\Sigma (\alpha - \hat{\tau}_n(\alpha)) \bigr\rVert.</code></pre>
-<p>By
-(<a href="../../../../../en/quantum-observable-universe/#lem:topological-mass-holonomy">descended term is the unknot-core holonomy</a>),
-the first summand equals
-<code class="language-math math-inline">\lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert</code>.  By
-(<a href="../../../../../en/quantum-observable-universe/#lem:topological-mass-transient-localisation">transient terms are bounded by exceptional-divisor contributions</a>),
-the second summand is at most
-<code class="language-math math-inline">\sum_{i=1}^{N} \lVert \mathrm{MI}\!\!\int_{E_i} (\nabla_A q, L \wedge F^+) \rVert</code>.
-Combining these yields</p>
-<pre><code class="language-math math-display">  \mathfrak{m}(\varrho)
-  \le
-  \bigl\lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \bigr\rVert +
-  \sum_{i=1}^{N}
-  \bigl\lVert \mathrm{MI}\!\!\int_{E_i} (\nabla_A q, L \wedge F^+) \bigr\rVert,</code></pre>
-<p>the upper bound of <a href="../../../../../en/quantum-observable-universe/#prop:topological-mass-upper-bound">the topological-mass upper bound</a> in its archimedean form, and an upper bound for the conjectured decomposition
-<a href="../../../../../en/quantum-observable-universe/#eq:topological-mass-decomp">the topological mass decomposition</a>.  Equality, and hence the conjectured decomposition itself, would need equality
-in both inequalities above. Both are open: neither is forced by the disc
-splitting and support hypotheses.  If each
-exceptional-divisor summand equals the symmetric <code class="language-math math-inline">q</code>-dilogarithm
-<code class="language-math math-inline">-\mathrm{Li}_2^q(-z_i)</code>, as the
-<a href="../../../../../en/quantum-observable-universe/#conj:topological-mass-dilogarithm">symmetric <code class="language-math math-inline">q</code>-dilogarithm evaluation</a> conjectures,
-then the bound reads
-<code class="language-math math-inline">\mathfrak{m}(\varrho) \le \lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert + \sum_{i=1}^{N} \bigl(-\mathrm{Li}_2^q(-z_i)\bigr)</code>.</p>
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of the archimedean form of the bound on the mass.</strong> The integral splits twice: first into a descended and a transient part, then each part into the pieces that the blow-ups create. The pieces that survive are the core holonomy and one integral for each exceptional divisor. The triangle inequality for a length function does the rest.</p>
+<p><strong>The descended part.</strong> Hypotheses (a) to (e) are those of the <a href="../../../../../en/quantum-observable-universe/#lem:topological-mass-holonomy">holonomy lemma</a>. The descended integrand contributes nothing over the exceptional discs, and on <code class="language-math math-inline">\Sigma_0</code> it agrees with <code class="language-math math-inline">\alpha</code>, because the transient part lives at the centres, which are not on <code class="language-math math-inline">\Sigma_0</code>. Stokes' theorem turns the remaining integral into the holonomy around the boundary, so <code class="language-math math-inline">\mathrm{MI}\!\int_\Sigma \hat{\tau}_n(\alpha) = \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G})</code>.</p>
+<p><strong>The product formula.</strong> By (f) the integral of <code class="language-math math-inline">\alpha</code> is the descended integral times the transient one. By (g) the transient one is the ordered product of the divisor integrals. This is the first claim.</p>
+<p><strong>The inequality.</strong> A length function satisfies <code class="language-math math-inline">\lVert g h \rVert \leq \lVert g \rVert + \lVert h \rVert</code>, and by induction <code class="language-math math-inline">\lVert g_1 \cdots g_N \rVert \leq \sum_i \lVert g_i \rVert</code>; the empty product has length <code class="language-math math-inline">0</code>. Applied to the product formula, with the holonomy as the first factor, this gives the bound.</p>
+<p><strong>A strict case.</strong> Let the surface consist of two points, a core point and a centre, and let the integral of a real function be the sum of its values. Take <code class="language-math math-inline">\alpha = 1</code> on the core and <code class="language-math math-inline">-1</code> at the centre, and let <code class="language-math math-inline">\hat{\tau}_n(\alpha)</code> be <code class="language-math math-inline">1</code> on the core and <code class="language-math math-inline">0</code> at the centre. The disc <code class="language-math math-inline">\Sigma_0</code> is the core point, and <code class="language-math math-inline">D_1 = E_1</code> is the centre. The integral is additive and local, the descended part vanishes on <code class="language-math math-inline">D_1</code>, and the transient part vanishes on the core, so (a) to (g) hold with holonomy <code class="language-math math-inline">1</code> and divisor integral <code class="language-math math-inline">-1</code>. The left side is <code class="language-math math-inline">\lvert 1 - 1 \rvert = 0</code> and the right side is <code class="language-math math-inline">1 + 1 = 2</code>.</p>
 </div>
-<div class="fa-block fa-block-definition" markdown="1">
+<div class="fa-block fa-block-conjecture" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/topological-mass-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/topological-mass-proof.md</a>.</p>
@@ -108,9 +78,9 @@ then the bound reads
 <dl>
 <dt>label</dt><dd>prf:topological-mass</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of Topological Decomposition of Mass</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-topological-mass-upper-bound</li><li>papers/quantum-observable-universe/blocks/conj-topological-mass-dilogarithm</li></ul></dd>
-<dt>proofSketch</dt><dd>true</dd>
+<dt>title</dt><dd>Proof of the archimedean form of the bound on the mass</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-topological-mass-holonomy</li><li>papers/quantum-observable-universe/blocks/lem-topological-mass-eigenspace-decomp</li><li>papers/quantum-observable-universe/blocks/lem-topological-mass-transient-localisation</li></ul></dd>
+<dt>leanVerified</dt><dd>true</dd>
 <dt>text</dt><dd>topological-mass-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

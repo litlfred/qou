@@ -232,6 +232,23 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;evidence&quot;: &quot;S↔L: the ref resolves to the library lean/QOU/Braiding/hecke_mass_trace.lean:88, which is self-assuming. Both claims are class fields (`claim_cat_mass_eq_norm_trace`, `claim_trace_decomposition`, l.70-82) and are returned as a pair, with `cat_mass` and `norm` free. The sibling .lean differs: it has no `hecke_mass_trace`, it *defines* the mass as |markovTrace| (lean:127-128), the decomposition is a structure field (l.66-67, 108), and it adds ℝ positivity variants. S↔P: steps 1-4 (prf:1-20) are assertions about τ (\&quot;exact and monoidal … norm preservation\&quot;) rather than an argument. \&quot;|·|\&quot; on the Laurent ring R is never defined, which is the point the sibling&#39;s own two-tier note raises (lean:16-21). The decomposition needs Φ_mass = Φ^desc + ΣΦ^trans_i, which is asserted (\&quot;τ … preserves the idempotent splitting\&quot;, prf:27-28), not shown. Quantum Schur–Weyl gives End_{U_q}(V^⊗n) as a quotient of H_n (TL), not H_n itself (prf:10-11).&quot;,
       &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4d0b723fef6e&quot;,
+        &quot;ts&quot;: &quot;ecb822908aef&quot;,
+        &quot;lean&quot;: &quot;7e8881d213d0&quot;,
+        &quot;lean_statement&quot;: &quot;c7461e88a500&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;a80f84d7672cc39490461f721337238fe96904a5&quot;,
+      &quot;evidence&quot;: &quot;hecke_mass_trace&quot;,
+      &quot;notes&quot;: &quot;Statement and proof agree with the Lean, with the same hypotheses.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

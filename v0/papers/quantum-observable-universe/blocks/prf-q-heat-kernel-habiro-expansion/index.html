@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:q-heat-kernel-habiro-expansion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-heat-kernel-habiro-expansion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-heat-kernel-habiro-expansion",
+  "kind": "proof",
+  "title": "Proof that the $q$-heat kernel has a unique expansion in the basis $(q;q)_n$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-habiro-expansion"
+  ],
+  "leanRef": "qou:QOU.QBeta.HabiroDigitExpansion.laurent_weight_pow_expansion",
+  "leanVerified": true,
+  "text": "q-heat-kernel-habiro-expansion-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-q-heat-kernel-habiro-expansion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:q-heat-kernel-habiro-expansion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-heat-kernel-habiro-expansion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-heat-kernel-habiro-expansion">en/quantum-observable-universe/#prf:q-heat-kernel-habiro-expansion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>that the <code class="language-math math-inline">q</code>-heat kernel has a unique expansion in the basis <code class="language-math math-inline">(q;q)_n</code>.</strong> Write <code class="language-math math-inline">m_n = q^{n+1} - 1</code> and <code class="language-math math-inline">M_N = \prod_{n&#x3C;N} m_n = (-1)^N (q;q)_N</code>. Since the sign is a unit, divisibility by <code class="language-math math-inline">M_N</code> and by <code class="language-math math-inline">(q;q)_N</code> are the same, and <code class="language-math math-inline">c_n (q;q)_n = \bigl((-1)^n c_n\bigr) M_n</code>. So it is enough to expand in the <code class="language-math math-inline">M_n</code>. Each <code class="language-math math-inline">m_n</code> is monic of degree <code class="language-math math-inline">n + 1</code>, which is what makes division with remainder work over any commutative ring.</p>
+<p><strong>Digits.</strong> Divide repeatedly: put <code class="language-math math-inline">r_0 = f</code>, and let <code class="language-math math-inline">a_n</code> and <code class="language-math math-inline">r_{n+1}</code> be the remainder and quotient of <code class="language-math math-inline">r_n</code> by <code class="language-math math-inline">m_n</code>, so <code class="language-math math-inline">r_n = a_n + m_n r_{n+1}</code> with <code class="language-math math-inline">\deg a_n &#x3C; n + 1</code>. Substituting each equation into the previous one gives <code class="language-math math-inline">f = \sum_{n&#x3C;N} a_n M_n + M_N r_N</code> for every <code class="language-math math-inline">N</code>. This is a mixed-radix expansion, like writing an integer in a number system whose <code class="language-math math-inline">n</code>-th digit runs modulo <code class="language-math math-inline">m_n</code>.</p>
+<p><strong>Uniqueness.</strong> Suppose <code class="language-math math-inline">\sum_{n&#x3C;N} b_n M_n</code> is divisible by <code class="language-math math-inline">M_N</code> and <code class="language-math math-inline">\deg b_n &#x3C; n + 1</code>. Every term except <code class="language-math math-inline">b_0</code> contains the factor <code class="language-math math-inline">m_0</code>, and so does <code class="language-math math-inline">M_N</code>, so <code class="language-math math-inline">m_0</code> divides <code class="language-math math-inline">b_0</code>. A monic polynomial cannot divide a non-zero polynomial of smaller degree, so <code class="language-math math-inline">b_0 = 0</code>. Now every remaining term and <code class="language-math math-inline">M_N</code> carry the factor <code class="language-math math-inline">m_0</code>. Multiplication by a monic polynomial is injective, so <code class="language-math math-inline">m_0</code> can be cancelled, and the same argument applies to the shifted sequence <code class="language-math math-inline">m_1, m_2, \dots</code>. By induction every <code class="language-math math-inline">b_n</code> is zero. Applied to the difference of two expansions, this says that the digits below <code class="language-math math-inline">N</code> are determined by <code class="language-math math-inline">f</code> modulo <code class="language-math math-inline">M_N</code>. In particular <code class="language-math math-inline">a_n</code> depends only on <code class="language-math math-inline">f</code> modulo <code class="language-math math-inline">M_{n+1}</code>.</p>
+<p><strong>The completion (item 1).</strong> Let <code class="language-math math-inline">(f_N)</code> be a compatible family. Then <code class="language-math math-inline">M_{n+1}</code> divides <code class="language-math math-inline">f_N - f_{n+1}</code> for every <code class="language-math math-inline">N \ge n + 1</code>, because the successive differences are divisible by <code class="language-math math-inline">M_k</code> with <code class="language-math math-inline">k \ge n + 1</code>, and <code class="language-math math-inline">M_{n+1} \mid M_k</code>. So the <code class="language-math math-inline">n</code>-th digit of <code class="language-math math-inline">f_N</code> is the same for all <code class="language-math math-inline">N > n</code>. Call it <code class="language-math math-inline">a_n</code>. The digit expansion of <code class="language-math math-inline">f_N</code> then reads <code class="language-math math-inline">f_N = \sum_{n&#x3C;N} a_n M_n + M_N r_N</code>, which is existence. If <code class="language-math math-inline">b</code> is a second sequence with the same property, then at level <code class="language-math math-inline">n + 1</code> the two finite sums agree modulo <code class="language-math math-inline">M_{n+1}</code>, so <code class="language-math math-inline">b_n = a_n</code> by uniqueness.</p>
+<p><strong><code class="language-math math-inline">q</code> is a unit (item 2).</strong> Families multiply termwise, and <code class="language-math math-inline">f_{N+1}g_{N+1} - f_N g_N = f_{N+1}(g_{N+1} - g_N) + (f_{N+1} - f_N) g_N</code> shows that the product of compatible families is compatible. For the inverse of <code class="language-math math-inline">q</code>, take <code class="language-math math-inline">L = N!</code>. Each <code class="language-math math-inline">k + 1 \le N</code> divides <code class="language-math math-inline">L</code>, so <code class="language-math math-inline">q^{k+1} - 1</code> divides <code class="language-math math-inline">q^L - 1</code>, and hence <code class="language-math math-inline">M_N</code> divides <code class="language-math math-inline">(q^L - 1)^N</code>. Modulo <code class="language-math math-inline">q</code>, <code class="language-math math-inline">(q^L - 1)^N</code> is <code class="language-math math-inline">(-1)^N</code>, so <code class="language-math math-inline">(q^L - 1)^N = (-1)^N + q v</code> for a polynomial <code class="language-math math-inline">v</code>. Then <code class="language-math math-inline">u_N = -(-1)^N v</code> satisfies <code class="language-math math-inline">q u_N \equiv 1</code> modulo <code class="language-math math-inline">M_N</code>. These inverses are compatible, since <code class="language-math math-inline">u_{N+1} - u_N = u_N (q u_{N+1} - 1) - u_{N+1}(q u_N - 1)</code> and both brackets are divisible by <code class="language-math math-inline">M_N</code>. A Laurent polynomial is <code class="language-math math-inline">q^{-D} P</code> with <code class="language-math math-inline">P \in R[q]</code>, so it is represented by the compatible family <code class="language-math math-inline">u_N^D P</code>, and so are its powers. Item 1 expands each of them uniquely.</p>
+<p><strong>The heat kernel (item 3).</strong> Expanding the exponential in divided powers, the coefficient of <code class="language-math math-inline">s^{[k]}</code> is <code class="language-math math-inline">(-\mu_\lambda)^k</code>, which item 2 expands uniquely. For <code class="language-math math-inline">(1-q)^k</code>, a polynomial of degree <code class="language-math math-inline">k</code>, each division lowers the degree of the quotient <code class="language-math math-inline">r_n</code> by at least one, since <code class="language-math math-inline">\deg m_n \ge 1</code>. After <code class="language-math math-inline">k + 1</code> steps the quotient is zero, so <code class="language-math math-inline">(1 - q)^k = \sum_{n \le k} a_n M_n</code> exactly and its digits vanish for <code class="language-math math-inline">n > k</code>. Summing <code class="language-math math-inline">\alpha^{[k]}(1-q)^k</code> over <code class="language-math math-inline">k</code> and collecting the coefficient of <code class="language-math math-inline">M_n</code> therefore uses only <code class="language-math math-inline">k \ge n</code>. Every step is an identity of polynomials over <code class="language-math math-inline">R</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-habiro-expansion-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-habiro-expansion-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:q-heat-kernel-habiro-expansion</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the $q$-heat kernel has a unique expansion in the basis $(q;q)_n$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-q-heat-kernel-habiro-expansion</dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.HabiroDigitExpansion.laurent_weight_pow_expansion</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>q-heat-kernel-habiro-expansion-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

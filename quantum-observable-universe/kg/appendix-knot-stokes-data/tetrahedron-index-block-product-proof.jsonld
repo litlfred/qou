@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-block-product"
   ],
-  "leanRef": "qou:QOU.QBeta.TetBlockFactorisation.tet_block",
+  "leanRef": "qou:QOU.QBeta.TetBlockFactorisation.tetrahedron_index_block_product",
   "text": "tetrahedron-index-block-product-proof.md",
   "provenance": "authored"
 }

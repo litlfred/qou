@@ -144,17 +144,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/1b20f9d17b9994930a4aa6e5694d7d5ae96c3dfd/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/1b20f9d17b9994930a4aa6e5694d7d5ae96c3dfd/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/1b20f9d17b9994930a4aa6e5694d7d5ae96c3dfd/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

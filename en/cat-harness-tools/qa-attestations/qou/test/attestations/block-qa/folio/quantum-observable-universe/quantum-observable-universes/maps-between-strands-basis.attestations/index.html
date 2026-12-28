@@ -233,6 +233,22 @@
       },
       &quot;result&quot;: &quot;pass&quot;,
       &quot;evidence&quot;: &quot;Renewal of the verdict given at 973387d28c. Only the author note in the .ts changed since then; the .md, the -proof.md, the block .lean and the Lean files named in the note are unchanged (git diff). The Lean was compiled again at this commit (105 modules, no error, no sorry); card_noncrossing_diagrams, noncrossing_diagrams_independent, maps_between_strands_basis, maps_between_fundamental_strands and maps_between_strands_basis_example depend only on propext, Classical.choice and Quot.sound. The changed note: the witness QFaithfulObservableUniverseWitness has loop value -2, so delta^2 - 4 = 0 there. Models that satisfy the hypotheses of item 4 are given by thm:universe-with-given-loop-value: its Lean example over the rationals with a = 2 has delta = -17/4 and delta^2 - 4 not a zero divisor, its fundamental fibre has a basis of two elements, and by hand every S_j(delta) = (-1)^j (4^j + ... + 4^-j) and S_j(delta) - S_{j-1}(delta) is nonzero. So item 4 is not vacuous for any m, n. The conditions on S_j for this example are checked by hand, not in Lean, and the note does not claim otherwise.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4214a172f237&quot;,
+        &quot;ts&quot;: &quot;5c4df9bcf795&quot;,
+        &quot;lean&quot;: &quot;3ce809d2a813&quot;,
+        &quot;lean_statement&quot;: &quot;ba9a7a11f35d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;e70d73ba12093ec851a62b91bf966875cc2e914a&quot;,
+      &quot;evidence&quot;: &quot;Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21150): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Axioms propext, Classical.choice, Quot.sound at most.&quot;
     }
   ]
 }</pre></dd>

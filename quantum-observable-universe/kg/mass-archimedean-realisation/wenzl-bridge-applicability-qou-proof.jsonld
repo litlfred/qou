@@ -5,19 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-wenzl-bridge-applicability-qou-sketch",
+  "@id": "papers/quantum-observable-universe/blocks/prf-wenzl-bridge-applicability-qou",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
   ],
-  "label": "prf:wenzl-bridge-applicability-qou-sketch",
+  "label": "prf:wenzl-bridge-applicability-qou",
   "kind": "proof",
-  "title": "Proof of Applicability of the Wenzl-bridge $y_\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
+  "title": "Proof that the Markov trace of a quantum observable universe is Wenzl's trace at rank two",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou",
-    "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-ribbon-trace"
+    "papers/quantum-observable-universe/blocks/thm-crossing-from-loop-value",
+    "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-jimbo-model"
   ],
-  "proofSketch": true,
+  "leanVerified": true,
   "text": "wenzl-bridge-applicability-qou-proof.md",
   "provenance": "authored"
 }

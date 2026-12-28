@@ -204,6 +204,23 @@
   &quot;proof-narrative-lean-equiv&quot;: [
     {
       &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a3a9d9c2046e&quot;,
+        &quot;ts&quot;: &quot;a1b4a5b71d93&quot;,
+        &quot;lean&quot;: &quot;a06ebde7277d&quot;,
+        &quot;lean_statement&quot;: &quot;27afc264d781&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5.5-braid-interactions&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T17:12:19.885Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ad88935341366607cc38b599213c8cf97e70f312&quot;,
+      &quot;notes&quot;: &quot;Item 1: DL_poly (polynomial values), T_add, T_esymm_mul. Item 2: T_quadratic ((C Q - 1) T + C Q), T_braid (i : Fin 3), T_far_comm (i+2 &lt;= j). Item 3: T_bringIdeal for span{e1,e2,e3}. Item 4: T_classical (T at Q = 1 is rename (swap i i+1)). R an integral domain, Q in R, 5 variables, as in the narrative. Lean is substantive (abstract dl relations proved by expansion, divisibility by induction), sorry-free, axioms propext/choice/Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
         &quot;md&quot;: &quot;cd38642ed703&quot;,
         &quot;ts&quot;: &quot;30113b42de82&quot;
       },
@@ -217,6 +234,38 @@
       &quot;reviewed_sha&quot;: &quot;fe2371e4125ce21ecbce1966475c3294fca72a97&quot;,
       &quot;evidence&quot;: &quot;Read statement, narrative proof and QOU/BringsSurface/DemazureLusztigBring.lean, MathlibExt/MvPolynomialSubRegular.lean side by side.&quot;,
       &quot;notes&quot;: &quot;Reviewed by the agent that edited the block. Any commutative ring: DL_poly, T_add, T_esymm_mul (item 1), T_quadratic, T_braid, T_far_comm (item 2, in the localisation, disc_mem_nonZeroDivisors), T_symmIdeal and T_bringIdeal (item 3), T_classical (item 4).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cd38642ed703&quot;,
+        &quot;ts&quot;: &quot;7ce05e78c491&quot;,
+        &quot;lean&quot;: &quot;4aaf61477dca&quot;,
+        &quot;lean_statement&quot;: &quot;3eefd669079c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;89af11ab449ff4cbb24a8304e5cd226571e8f957&quot;,
+      &quot;evidence&quot;: &quot;Read page, proof page and Lean statement side by side on 2026-12-28: the theorem named by lean.ref states every numbered item under the hypotheses of the page, and the narrative proof follows the same steps as the lemmas it combines&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cd38642ed703&quot;,
+        &quot;ts&quot;: &quot;7ce05e78c491&quot;,
+        &quot;lean&quot;: &quot;8ea0f5d64303&quot;,
+        &quot;lean_statement&quot;: &quot;23eabf56b16a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;d62f2706e78811909493c679c217b1acb1aefb93&quot;,
+      &quot;evidence&quot;: &quot;The theorem in lean.ref states every statement of the page as one conjunction, including the one the second reader asked for; the proof page names the same theorem. I compared each statement with its conjunct and the proof steps with the lemmas used. Compiled with lean-direct; axioms propext, Classical.choice, Quot.sound only.&quot;
     }
   ]
 }</pre></dd>
