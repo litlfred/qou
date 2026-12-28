@@ -2,7 +2,7 @@
 # qou-frbn
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:

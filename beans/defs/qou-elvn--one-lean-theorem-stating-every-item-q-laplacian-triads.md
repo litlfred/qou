@@ -2,7 +2,7 @@
 # qou-elvn
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: nine pages (q-Laplacian, triad signs over commutative rings, shell collapse, Baer-*)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:

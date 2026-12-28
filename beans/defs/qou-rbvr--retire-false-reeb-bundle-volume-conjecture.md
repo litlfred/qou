@@ -2,7 +2,7 @@
 # qou-rbvr
 $schema: bean/1.0.0
 title: "Retire the false conjecture that the Markov trace is a sum of hyperbolic volumes"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:

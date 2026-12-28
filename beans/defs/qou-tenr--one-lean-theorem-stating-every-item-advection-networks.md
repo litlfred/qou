@@ -2,7 +2,7 @@
 # qou-tenr
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: nine pages (advection, triads, network principles, viscosity)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
