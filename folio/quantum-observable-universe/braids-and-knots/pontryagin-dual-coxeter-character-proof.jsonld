@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-pontryagin-dual-coxeter-character"
   ],
+  "leanRef": "qou:MathlibExt.SymmetricSignCharacter.pontryagin_dual_coxeter_character_every_item",
   "text": "pontryagin-dual-coxeter-character-proof.md",
   "provenance": "authored"
 }

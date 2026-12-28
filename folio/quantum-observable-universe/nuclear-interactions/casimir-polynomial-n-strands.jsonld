@@ -28,7 +28,7 @@
     "idempotents",
     "quantum-group"
   ],
-  "leanRef": "qou:QOU.Nuclear.JimboEveryN.tower_cas_nodal",
+  "leanRef": "qou:QOU.Nuclear.JimboEveryN.casimir_polynomial_every_item",
   "text": "casimir-polynomial-n-strands.md",
   "provenance": "authored"
 }

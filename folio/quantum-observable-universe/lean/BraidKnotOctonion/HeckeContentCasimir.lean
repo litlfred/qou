@@ -180,6 +180,18 @@ theorem content_casimir_every_item :
     abel
   · exact Subalgebra.sum_mem _ fun lam _ => Subalgebra.smul_mem _ (blockIdem_mem_center h lam) _
 
+/-- The element acts on a combination of the parts `e_λ u` by its eigenvalues. -/
+theorem casimir_mul_sum (a : Nat.Partition (m + 1) → R) (u : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) :
+    casimir h * ∑ lam, a lam • (blockIdem h lam * u) = ∑ lam, (a lam * eig q (partitionShape lam)) • (blockIdem h lam * u) := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun lam _ => ?_
+  rw [mul_smul_comm, ← mul_assoc, casimir_mul_blockIdem, smul_mul_assoc, smul_smul]
+
 end Blocks
+
+/-- In an ordered ring whose positive elements are units, a positive `q` has invertible quantum integers. -/
+theorem qIntUnits_of_pos [LinearOrder R] [IsStrictOrderedRing R] (hu : ∀ x : R, 0 < x → IsUnit x) {q : Rˣ} (hq : 0 < (q : R)) (n : ℕ) :
+    QIntUnits q n := fun k hk _ =>
+  hu _ (Finset.sum_pos (fun i _ => pow_pos (pow_pos hq 2) i) (Finset.nonempty_range_iff.mpr (by omega)))
 
 end QOU.SchurWeyl.ContentCasimir
