@@ -22,7 +22,7 @@ The sum is finite, because long words act by `0`.
 sums with `E_i E'_{b_u}` and `E'_{b_u} E_i`. The relation for `F_i` is the one for `E_i` after exchange of `E` and `F`
 and of the two factors, where the canonical element is the same (`DualSystem.sum_swap`). ∎
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Thm. 4.1.2
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Thm. 4.1.2
 -/
 
 open TensorProduct

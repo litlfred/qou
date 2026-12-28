@@ -63,7 +63,7 @@ strictly at pre-transcription Stage `T2` (`[CommRing R]` and
 
 -- Ref: [thooft1976] G. 't Hooft, Phys. Rev. Lett. 37 (1976), 8–11
 -- Ref: [pusz-woronowicz1978] W. Pusz & S. L. Woronowicz, Comm. Math. Phys. 58 (1978), 273–290
--- Ref: [geck-pfeiffer2000] M. Geck & G. Pfeiffer, Characters of Finite Coxeter Groups and Iwahori–Hecke Algebras, OUP (2000)
+-- Ref: [geckpfeiffer2000] M. Geck & G. Pfeiffer, Characters of Finite Coxeter Groups and Iwahori–Hecke Algebras, OUP (2000)
 -- Ref: [macdonald1995] I. G. Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., OUP (1995)
 -- Ref: [dolgachev2012] I. V. Dolgachev, Classical Algebraic Geometry: A Modern View, CUP (2012), Ch. 6
 -/

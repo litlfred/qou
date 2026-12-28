@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yoshida1985",
+  "type": "article-journal",
+  "title": "The η-invariant of hyperbolic 3-manifolds",
+  "author": [
+    {
+      "family": "Yoshida",
+      "given": "Tomoyoshi"
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "volume": "81",
+  "page": "473-514",
+  "DOI": "10.1007/BF01388583",
+  "URL": "https://doi.org/10.1007/BF01388583",
+  "note": "verified 2026-12-27 on EuDML (doc 143269) and the mathdoc geodesic record (author, title, volume, pages, year, Zbl 0594.58012). The DOI came from a search result and was not resolved separately."
+}

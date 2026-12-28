@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-colour-weighted-channel-collapse"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ColourWeightedChannelCollapse.two_smul_colourWeighted",
+  "leanRef": "qou:QOU.BraidsAndKnots.ColourWeightedChannelCollapse.colour_weighted_collapse",
   "text": "colour-weighted-channel-collapse-proof.md",
   "provenance": "authored"
 }

@@ -22,7 +22,7 @@
     "standard-model",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.StandardModel.StrandQuotients.alt0_invariants",
+  "leanRef": "qou:QOU.StandardModel.StrandQuotients.strands_are_elliptic_quotients",
   "text": "strands-are-bring-elliptic-quotients.md",
   "provenance": "authored"
 }

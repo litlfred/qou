@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lamotke1981",
+  "type": "article-journal",
+  "title": "The topology of complex projective varieties after S. Lefschetz",
+  "author": [
+    {
+      "family": "Lamotke",
+      "given": "Klaus"
+    }
+  ],
+  "container-title": "Topology",
+  "issued": {
+    "date-parts": [
+      [
+        1981,
+        1,
+        1
+      ]
+    ]
+  },
+  "volume": "20",
+  "issue": "1",
+  "page": "15-51",
+  "DOI": "10.1016/0040-9383(81)90013-6",
+  "URL": "https://doi.org/10.1016/0040-9383(81)90013-6",
+  "note": "verified 2026-12-27 on the Scilit record (title, author, volume, issue, pages, 1 Jan 1981, DOI)."
+}

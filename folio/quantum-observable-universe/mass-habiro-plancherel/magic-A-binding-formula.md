@@ -1,5 +1,4 @@
-**Conjecture (conditional on
-[Catalan's $G$ as the universal-residue prefactor of the unified mass formula](../information-theory/gravity-spectral-prefactor.md)).**
+**Conjecture (with the [Borromean energy scale](#def:binding-scale-catalan) as the unit of energy).**
 *For a light :refterm[nucleus]{#stable-nucleus} $^A_Z\mathfrak{X}$ that is doubly magic
 (both $Z \in \mathfrak{M}$ and $N \in \mathfrak{M}$, with
 $\mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}$), the binding energy
@@ -10,8 +9,8 @@ $$
 $$
 
 *where $G$ is Catalan's constant, $8G = \mathrm{Vol}(L6a4) =
-\mathrm{Vol}(\mathrm{Borromean})$ is the universal residue prefactor
-([Catalan's $G$ as the universal-residue prefactor of the unified mass formula](../information-theory/gravity-spectral-prefactor.md)),
+\mathrm{Vol}(\mathrm{Borromean})$ is the volume in the
+[Borromean energy scale](#def:binding-scale-catalan) $\mathfrak{m}_e \cdot 8G$,
 and $\rho_F \in \mathbb{R}$ is the aether-determined structural
 prefactor for the doubly-magic regime.*
 
