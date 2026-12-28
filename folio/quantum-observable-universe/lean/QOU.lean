@@ -17954,6 +17954,7 @@ import QOU.Transcendental.BringsSurface.BringForms.IsPrimAlongVal
 import QOU.Transcendental.BringsSurface.BringForms.MidTSelf
 import QOU.Transcendental.BringsSurface.BringForms.NbEq
 import QOU.BringsSurface.CurveTriangulation.ChamberAcross
+import QOU.Core.FigureEightHolonomy
 import QOU.Transcendental.BringsSurface.BringForms.ValNb
 import QOU.Transcendental.BringsSurface.BringOrientation.BringSetupCoordOneNe
 import QOU.Transcendental.BringsSurface.BringOrientation.BringSetupExistsConj
@@ -17969,6 +17970,9 @@ import QOU.Transcendental.BringsSurface.BringPeriods.BringSetupFormSum
 import QOU.Transcendental.BringsSurface.ExistsBringPeriodMatrix
 import QOU.Transcendental.BringsSurface.ExistsBringRiemannMatrix
 import QOU.Transcendental.BringsSurface.ExistsBringSchottky
+import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.DeformationIff
+import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.SimplicialSumEq
+import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.SurgeryChernSimons
 import QOU.Transcendental.MathlibExt.EllipticUniformization.EisEqOfRange
 import QOU.Transcendental.MathlibExt.FormPrimitive.HasIntegralCast
 import QOU.Transcendental.MathlibExt.FormPrimitive.HasIntegralRefl
@@ -17987,4 +17991,17 @@ import QOU.Transcendental.MathlibExt.FormPrimitive.IsPrimNhdsLeMap
 import QOU.Transcendental.MathlibExt.FormPrimitive.IsTorusMapMemOfClosed
 import QOU.Transcendental.MathlibExt.GammaIff
 import QOU.Transcendental.MathlibExt.JInvMoebius
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.ChernSimons.ContinuousAtCosRoot
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.ChernSimons.EventuallyLogEq
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.ChernSimons.Inversion
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.ChernSimons.LogNegDown
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.ChernSimons.LogNegUp
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.ChernSimons.SumDilog
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.ChernSimonsSZero
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.EventuallyHasDerivAt
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.EventuallyShapes
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.HasDerivAtClosedForm
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.HasDerivAtDilog
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.IsFlatSection
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.Theorem
 import QOU.Transcendental.MathlibExt.StrictOfLocallyInjective

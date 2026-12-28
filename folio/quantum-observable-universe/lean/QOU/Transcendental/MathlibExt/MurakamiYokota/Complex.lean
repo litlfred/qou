@@ -45,8 +45,12 @@ namespace MathlibExt.MurakamiYokota
 The theorem as printed claims a limit for every `u` in 2; `murakami_yokota_corrected` gives a
 counterexample in every neighbourhood of `0`.
 
-Cited result: arxiv-1102.3530v1#theorem:1.2 (part; missing: that `S(u)` is the `SL(2; ℂ)`
-Chern-Simons invariant, in the sense of Kirk and Klassen, of the representation given by `u`) -/
+By `kirkKlassen_section`, `S(u)` gives the only section over the path of representations which
+satisfies the variation formula of Kirk and Klassen and has the right value at `u = 0`.
+
+Cited result: arxiv-1102.3530v1#theorem:1.2 (part; missing: that the `SL(2; ℂ)` Chern-Simons
+invariant of Kirk and Klassen, defined by the integral of the Chern-Simons form, satisfies this
+variation formula) -/
 theorem murakami_yokota : ∃ ε : ℝ, 0 < ε ∧ ∀ u : ℂ, ‖u‖ < ε →
     let J : ℕ → ℂ := fun N => coloredJones41 (exp ((u + 2 * Real.pi * I) / N)) N
     (u.re ≠ 0 → ∃ l : ℕ → ℂ, (∀ᶠ N in atTop, exp (l N) = J N) ∧
