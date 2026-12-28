@@ -1,0 +1,21 @@
+{
+  "branch": "claude/link-complement-first-homology",
+  "sha": "f4b3e1d",
+  "built": "2026-12-28T23:16:46Z (built locally by an agent)",
+  "pr": "21425",
+  "prUrl": "https://github.com/litlfred/qou/pull/21425",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/link-complement-first-homology",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/link-complement-first-homology.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/link-complement-first-homology.attestations/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-link-complement-first-homology/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-link-complement-first-homology/index.html"
+  ]
+}

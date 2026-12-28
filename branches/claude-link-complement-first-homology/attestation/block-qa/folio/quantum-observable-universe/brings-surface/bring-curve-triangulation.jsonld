@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/brings-surface/bring-curve-triangulation.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/link-complement-first-homology",
+    "sha": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
+    "pr": "claude/link-complement-first-homology",
+    "run": "52392745054"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/brings-surface/bring-curve-triangulation",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/brings-surface/bring-curve-triangulation",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/brings-surface/bring-curve-triangulation (folio/quantum-observable-universe/brings-surface/bring-curve-triangulation), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-curve-triangulation.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}
