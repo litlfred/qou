@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Core.CategoricalFoundations
+import QOU.Core.FibreRankChirality
 import MathlibExt.VacuumAlgebra
 import QOU.Core.FreeFinRigid
 import Mathlib.CategoryTheory.Monoidal.Linear
@@ -15,11 +16,11 @@ import Mathlib.Tactic.Ring
 # A `q`-Faithful Non-Symmetric Quantum Observable Universe over `[CommRing R]` (`qou-6qbv`, `qou-b5w7`)
 
 This module constructs a genuine, non-vacuous, **`q`-faithful** witness of
-`QOU.QuantumObservableUniverse.{w + 1, w, w} R` over **any** commutative ring `R` satisfying the
-ring-genericity hypotheses of `prop:quantum-observable-universe-exists` (`q * qinv = 1`,
-`IsUnit (q - qinv)`, `IsUnit (6 : R)`, and `∀ k ≥ 2, q ^ k ≠ 1`), closing the **last remaining
-`sorry`** across all `.lean` files in `folio/quantum-observable-universe/` (`0 sorry`, standard 3
-axioms only, **`0 Real.*`**, **`0` `[Field]` / `field_simp`**).
+`QOU.QuantumObservableUniverse.{w + 1, w, w} R` over **any** nontrivial commutative
+Noetherian ring `R` with a unit `q` (`unitQOU`).  For `q ^ 2 ≠ 1` its fundamental object is
+two-strand chiral (`QOU.Core.QuantumObservableUniverse.exists_instance`).  The Hopf–Haar object `M₂(R)`
+has a Frobenius form, and no invariant integral; `prop:quantum-observable-universe-exists`, which asks for
+one, is `QOU.GroupAlgebraObservableUniverse.exists_qouModel`.
 
 ## Resolution of the Four `2026-11-27` Structural Obstructions
 
@@ -2428,20 +2429,11 @@ lemma transcribedCoformC_eq (u : Rˣ) :
 
 /-! ### Assembling `qFaithfulQOU` & Proving Strict Non-Symmetry and `V`–`Ad(A)` Monodromy -/
 
-/-- **The `q`-Faithful Non-Symmetric Quantum Observable Universe Witness (`0 sorry`):**
-With finite Wedderburn semisimplicity factored into `SemisimpleBlockData` (`qou-ig2d`), the
-3-axiom `QuantumObservableUniverse` witness requires only `q * qinv = 1` and `∀ k ≥ 2, q ^ k ≠ 1`
-(kept at the 4-hypothesis signature below for exact compatibility with `exists_instance`, while
-`qFaithfulSemisimpleBlockData` discharges `SemisimpleBlockData` from `IsUnit (q - qinv)` and
-`IsUnit (6 : R)`). -/
-noncomputable def qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
-    (hq : q * qinv = 1)
-    (_hcasimir : IsUnit (q - qinv))
-    (_hsix : IsUnit (6 : R))
-    (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1) :
+/-- **The finite model over a ring with a unit.**  For a nontrivial commutative Noetherian ring `R`
+and any unit `u`, the category `CartanCat R u` with Haar object `End(U) ≅ M₂(R)` and fundamental
+doublet `Vf` is a quantum observable universe with twist `u` on `Vf`. -/
+noncomputable def unitQOU (R : Type w) [CommRing R] [IsNoetherianRing R] [Nontrivial R] (u : Rˣ) :
     QOU.QuantumObservableUniverse.{w + 1, w, w} R :=
-  let u : Rˣ := ⟨q, qinv, hq, mul_comm q qinv ▸ hq⟩
-  haveI _hNontriv : Nontrivial R := ⟨⟨q ^ 2, 1, hgeneric 2 (by omega)⟩⟩
   { C := CartanCat R u
     frobHopf := frobHopfM2 u
     fibreFunctor := CartanCat.fibreFunctorC R u
@@ -2460,9 +2452,9 @@ noncomputable def qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q
     exteriorSquareProj := detVC u
     exteriorSquare_epi := detVC_epi u
     volumeIso := Iso.refl _
-    twistScalar := q
-    twistScalarInv := qinv
-    twistScalar_mul_inv := hq
+    twistScalar := (u : R)
+    twistScalarInv := ((u⁻¹ : Rˣ) : R)
+    twistScalar_mul_inv := u.mul_inv
     twist_fundamental := twist_objVf u
     exteriorSquare_antisym := detVC_antisym u
     coform := coformVC u
@@ -2473,6 +2465,18 @@ noncomputable def qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q
         (MathlibExt.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u)))
       rw [transcribedCoformC_eq]
       exact MathlibExt.VacuumAlgebra.isNoetherianAlg_det R }
+
+/-- `unitQOU` for a parameter `q` with named inverse `qinv` and `q ^ k ≠ 1` for `k ≥ 2`.  Only
+`q ^ 2 ≠ 1` is used, for `R ≠ 0`.  `IsUnit (q - qinv)` and `IsUnit (6 : R)` are arguments because
+`qFaithfulSemisimpleBlockData` needs them. -/
+noncomputable def qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
+    (hq : q * qinv = 1)
+    (_hcasimir : IsUnit (q - qinv))
+    (_hsix : IsUnit (6 : R))
+    (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1) :
+    QOU.QuantumObservableUniverse.{w + 1, w, w} R :=
+  haveI _hNontriv : Nontrivial R := ⟨⟨q ^ 2, 1, hgeneric 2 (by omega)⟩⟩
+  unitQOU R ⟨q, qinv, hq, mul_comm q qinv ▸ hq⟩
 
 /-- **Companion `SemisimpleBlockData` on `qFaithfulQOU` (`qou-ig2d`, `0 sorry`):**
 Discharges the single simple matrix block `A = End(U) ≅ M₂(R)` with Frobenius weight `4`
@@ -2502,9 +2506,10 @@ noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] [IsNoet
     dimQ := fun _ => q - qinv
     dimQ_isUnit := fun _ => hcasimir }
 
-/-- **Main Existence Theorem (`nonempty_qFaithfulQOU`, `0 sorry`):**
-Inhabits `QOU.QuantumObservableUniverse.{w + 1, w, w} R` under the ring-genericity hypotheses of
-`prop:quantum-observable-universe-exists`. -/
+/-- **Existence, in the form with a named inverse (`nonempty_qFaithfulQOU`):**
+Inhabits `QOU.QuantumObservableUniverse.{w + 1, w, w} R` for a parameter `q` with named inverse
+`qinv` under the hypotheses of `qFaithfulQOU`.  `QOU.Core.QuantumObservableUniverse.exists_instance`
+assumes less. -/
 theorem nonempty_qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
@@ -2546,6 +2551,19 @@ theorem braiding_not_symmetric_on_Vf {R : Type w} [CommRing R] (u : Rˣ)
     simp [sq]
   rw [smul_eq_mul, hsq] at heval
   exact hq2 heval
+
+/-- **Two-strand chirality of the finite model** (condition 5): for `u ^ 2 ≠ 1` the transcribed
+braiding on `V ⊗ V` differs from its inverse. -/
+theorem unitQOU_twoStrandChiral (R : Type w) [CommRing R] [IsNoetherianRing R] [Nontrivial R] (u : Rˣ)
+    (hu : (u : R) ^ 2 ≠ 1) : (unitQOU R u).TwoStrandChiral := by
+  let Q := unitQOU R u
+  letI := Q.catInst; letI := Q.monInst; letI := Q.braidedInst; letI := Q.fibreFaithful
+  intro h
+  have h' : (β_ (objVf (R := R) u) (objVf u)).hom = (β_ (objVf u) (objVf u)).inv :=
+    Q.fibreFunctor.map_injective h
+  refine braiding_not_symmetric_on_Vf u hu ?_
+  nth_rewrite 2 [h']
+  exact Iso.hom_inv_id _
 
 /-- **Non-Trivial Mutual Braiding Monodromy Between `Vf` and `Ad(A)` (`q⁴ ≠ 1`):**
 Whenever `q ^ 4 ≠ 1` (`hgeneric 4`), `(β_ Vf (Ad A)).hom ≫ (β_ (Ad A) Vf).hom ≠ 𝟙 (Vf ⊗ Ad A)`,
@@ -2778,16 +2796,16 @@ end QOU.QFaithfulWitness
 
 namespace QOU.Core
 
-/-- Compiled library entry point for `qou:QOU.Core.QuantumObservableUniverse.exists_instance`
-(`quantum-observable-universe-exists.ts`). -/
+/-- **Existence of a quantum observable universe.**  Over a commutative Noetherian ring `R` with a
+unit `q` such that `q ^ 2 ≠ 1`, the model `QOU.QFaithfulWitness.unitQOU R q` is a quantum observable
+universe with twist `q` on its fundamental object, and it is two-strand chiral (condition 5).
+The model with an invariant Haar integral is `QOU.GroupAlgebraObservableUniverse.exists_qouModel`. -/
 theorem QuantumObservableUniverse.exists_instance
-    (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
-    (hq : q * qinv = 1)
-    (hcasimir : IsUnit (q - qinv))
-    (hsix : IsUnit (6 : R))
-    (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1) :
-    Nonempty (QOU.QuantumObservableUniverse.{w + 1, w, w} R) :=
-  QOU.QFaithfulWitness.nonempty_qFaithfulQOU R q qinv hq hcasimir hsix hgeneric
+    (R : Type w) [CommRing R] [IsNoetherianRing R] (q : Rˣ) (hq : (q : R) ^ 2 ≠ 1) :
+    ∃ Q : QOU.QuantumObservableUniverse.{w + 1, w, w} R,
+      Q.twistScalar = (q : R) ∧ Q.TwoStrandChiral :=
+  haveI : Nontrivial R := ⟨⟨_, _, hq⟩⟩
+  ⟨QOU.QFaithfulWitness.unitQOU R q, rfl, QOU.QFaithfulWitness.unitQOU_twoStrandChiral R q hq⟩
 
 end QOU.Core
 
