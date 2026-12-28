@@ -4060,6 +4060,7 @@ import QOU.GrobnerShirshov.UqSu2PBWCorollary
 import QOU.GrothendieckChern
 import QOU.Information.AdjointTraceSpinOne
 import QOU.Information.IdealGasSiteCounting
+import QOU.Information.SiteCountPowerLaw
 import QOU.Information.VacuumZeroPoint
 import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
 import QOU.InformationTheory.AeonInheritance
@@ -6033,6 +6034,7 @@ import QOU.StandardModel.LambVermaContinuum
 import QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge
 import QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
 import QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge
+import QOU.StandardModel.LeftRightOneCoupling
 import QOU.StandardModel.LeptonAnomalousMagneticMomentBridge
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
 import QOU.StandardModel.LeptonGFactorClass
@@ -16432,3 +16434,4 @@ import HeckeTemperleyLieb.TLModularStatements
 import MathlibExt.IharaBass.EulerStatements
 import QCalculus.HabiroCyclotomicStatements
 import MathlibExt.RibbonScaledTwist
+import MathlibExt.VerticalConnection

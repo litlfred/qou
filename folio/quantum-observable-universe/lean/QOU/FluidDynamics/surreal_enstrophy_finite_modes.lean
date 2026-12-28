@@ -1,3 +1,4 @@
+import QOU.FluidDynamics.low_mode_block_global
 import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Abs
@@ -828,14 +829,8 @@ analytic content; not proved here. -/
 /-- **Discrete Gronwall.** `Ω_{n+1} ≤ G·Ω_n` with `G ≥ 0`, non-negative
     states ⇒ `Ω_n ≤ G^n·Ω_0`. -/
 theorem discrete_gronwall {G : K} (Ω : ℕ → K) (hG : 0 ≤ G)
-    (hstep : ∀ n, Ω (n + 1) ≤ G * Ω n) : ∀ n, Ω n ≤ G ^ n * Ω 0 := by
-  intro n
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      calc Ω (n + 1) ≤ G * Ω n := hstep n
-        _ ≤ G * (G ^ n * Ω 0) := mul_le_mul_of_nonneg_left ih hG
-        _ = G ^ (n + 1) * Ω 0 := by rw [pow_succ]; ring
+    (hstep : ∀ n, Ω (n + 1) ≤ G * Ω n) : ∀ n, Ω n ≤ G ^ n * Ω 0 :=
+  (LowModeBlock.enstrophy_step_bounds_rate Ω hG hstep)
 
 /-- Finites are closed under powers. -/
 theorem IsFinite.pow {x : K} (h : IsFinite x) (n : ℕ) : IsFinite (x ^ n) := by
@@ -948,42 +943,8 @@ theorem local_bootstrap {δ c : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c)
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)
     (hstep : ∀ n, Ω (n + 1) ≤ Ω n + δ * c * (Ω n) ^ 2)
     (N : ℕ) (hhor : (N : K) * (δ * c * Ω 0) ≤ 1 / 4) :
-    ∀ n ≤ N, Ω n ≤ 2 * Ω 0 := by
-  have hΩ00 : 0 ≤ Ω 0 := hnn 0
-  have hδc : 0 ≤ δ * c := mul_nonneg hδ hc
-  have hdc0 : (0 : K) ≤ δ * c * Ω 0 := mul_nonneg hδc hΩ00
-  -- envelope-to-2Ω₀ conversion, used at every horizon step
-  have envelope_le : ∀ n : ℕ, n ≤ N →
-      Ω 0 + (n : K) * (4 * (δ * c) * (Ω 0) ^ 2) ≤ 2 * Ω 0 := by
-    intro n hn
-    have hcast : (n : K) ≤ (N : K) := by exact_mod_cast hn
-    have hmul1 : (n : K) * (δ * c * Ω 0) ≤ (N : K) * (δ * c * Ω 0) :=
-      mul_le_mul_of_nonneg_right hcast hdc0
-    have hmul1' : Ω 0 * ((n : K) * (δ * c * Ω 0))
-        ≤ Ω 0 * ((N : K) * (δ * c * Ω 0)) :=
-      mul_le_mul_of_nonneg_left hmul1 hΩ00
-    have hmul2 : Ω 0 * ((N : K) * (δ * c * Ω 0)) ≤ Ω 0 * (1 / 4) :=
-      mul_le_mul_of_nonneg_left hhor hΩ00
-    nlinarith [hmul1', hmul2]
-  -- strengthened linear-in-n envelope
-  have key : ∀ n, n ≤ N → Ω n ≤ Ω 0 + (n : K) * (4 * (δ * c) * (Ω 0) ^ 2) := by
-    intro n
-    induction n with
-    | zero => intro _; simp
-    | succ n ih =>
-        intro hn1
-        have hnN : n ≤ N := Nat.le_of_succ_le hn1
-        have hSn := ih hnN
-        have h2B : Ω n ≤ 2 * Ω 0 := le_trans hSn (envelope_le n hnN)
-        have hstepn := hstep n
-        have hsq : (Ω n) ^ 2 ≤ (2 * Ω 0) ^ 2 := by nlinarith [hnn n]
-        have hsq' : δ * c * (Ω n) ^ 2 ≤ δ * c * (2 * Ω 0) ^ 2 :=
-          mul_le_mul_of_nonneg_left hsq hδc
-        have hpush : ((n + 1 : ℕ) : K) = (n : K) + 1 := by push_cast; ring
-        rw [hpush]
-        nlinarith [hstepn, hSn, hsq']
-  intro n hn
-  exact le_trans (key n hn) (envelope_le n hn)
+    ∀ n ≤ N, Ω n ≤ 2 * Ω 0 :=
+  ((LowModeBlock.enstrophy_step_bounds Ω hnn).2 δ c hδ hc).1 N hstep (by linarith)
 
 /-- **Local persistence, finiteness form.** Under the bootstrap hypotheses with
     finite initial enstrophy, the low-mode block is finite at every step of the
@@ -1032,20 +993,8 @@ theorem global_persistence_subthreshold {δ c ν μ : K}
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)
     (hstep : ∀ n, Ω (n + 1) ≤ Ω n + δ * (c * (Ω n) ^ 2 - ν * μ * Ω n))
     (hsub : c * Ω 0 ≤ ν * μ) :
-    ∀ n, Ω n ≤ Ω 0 := by
-  intro n
-  induction n with
-  | zero => exact le_refl _
-  | succ n ih =>
-      have hstepn := hstep n
-      have hΩn := hnn n
-      -- c·Ω_n ≤ c·Ω₀ ≤ ν·μ, so the production−dissipation term is ≤ 0
-      have hcΩ : c * Ω n ≤ ν * μ :=
-        le_trans (mul_le_mul_of_nonneg_left ih hc) hsub
-      have hneg : c * (Ω n) ^ 2 - ν * μ * Ω n ≤ 0 := by nlinarith
-      have hδneg : δ * (c * (Ω n) ^ 2 - ν * μ * Ω n) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos hδ hneg
-      linarith
+    ∀ n, Ω n ≤ Ω 0 :=
+  ((LowModeBlock.enstrophy_step_bounds Ω hnn).2 δ c hδ hc).2.1 ν μ hstep hsub
 
 /-- **Small-data global finiteness.** Sub-threshold finite data stays finite at
     every step, globally. -/
@@ -1083,29 +1032,10 @@ in-QOU residue of the millennium problem); not asserted. -/
 theorem riccati_lower_growth {δ c' : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c')
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)
     (hstep : ∀ n, Ω n + δ * c' * (Ω n) ^ 2 ≤ Ω (n + 1)) :
-    ∀ n : ℕ, Ω 0 + (n : K) * (δ * c' * (Ω 0) ^ 2) ≤ Ω n := by
-  have hδc : 0 ≤ δ * c' := mul_nonneg hδ hc
-  -- monotonicity
-  have hmono : ∀ n, Ω 0 ≤ Ω n := by
-    intro n
-    induction n with
-    | zero => exact le_refl _
-    | succ n ih =>
-        have h1 := hstep n
-        have h2 : 0 ≤ δ * c' * (Ω n) ^ 2 := by positivity
-        linarith
-  intro n
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      have h1 := hstep n
-      have h0n := hmono n
-      have hsq : (Ω 0) ^ 2 ≤ (Ω n) ^ 2 := by nlinarith [hnn 0]
-      have hsq' : δ * c' * (Ω 0) ^ 2 ≤ δ * c' * (Ω n) ^ 2 :=
-        mul_le_mul_of_nonneg_left hsq hδc
-      have hpush : ((n + 1 : ℕ) : K) = (n : K) + 1 := by push_cast; ring
-      rw [hpush]
-      linarith
+    ∀ n : ℕ, Ω 0 + (n : K) * (δ * c' * (Ω 0) ^ 2) ≤ Ω n :=
+  fun n => by
+    have h := ((LowModeBlock.enstrophy_step_bounds Ω hnn).2 δ c' hδ hc).2.2 hstep n
+    linarith
 
 /-! ### PC5 — the overlap race, Lean brick
 

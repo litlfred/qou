@@ -23,7 +23,7 @@
     "chirality",
     "hypercharge"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.ChiralitySignIsHyperchargeSign.even_neg_alpha_eq_odd",
+  "leanRef": "qou:QOU.EightfoldWay.ChiralitySignIsHyperchargeSign.chirality_sign_is_hypercharge_sign",
   "text": "chirality-sign-is-hypercharge-sign.md",
   "provenance": "authored"
 }
