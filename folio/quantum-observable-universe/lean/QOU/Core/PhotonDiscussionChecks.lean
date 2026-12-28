@@ -119,8 +119,8 @@ theorem commutator_ne_combination [Nontrivial R] (h x y z t : R) :
     pres h 0 * pres h 1 - pres h 1 * pres h 0 ≠
       x • 1 + y • pres h 0 + z • pres h 1 + t • vertex h (pres h 0) (pres h 1) := fun e => by
   obtain ⟨f, f0, f1⟩ := exists_hom (QOU.HeckeH3Model.model_rel h)
-  have k := congrArg (fun u => QOU.HeckeH3Model.coord (f u) 4) e
-  simp [f0, f1, vertex, QOU.HeckeH3Model.coord, QOU.HeckeH3Model.te, Module.End.mul_apply] at k
+  refine QOU.HeckeH3Model.commutator_not_mem_F1 h x y z t ?_
+  simpa only [map_sub, map_add, map_mul, map_smul, map_one, vertex, f0, f1] using congrArg f e
 
 /-- **Every item of `prop:photon-lie-closure`.** Let `σ₀, σ₁` in an `R`-algebra satisfy
 `σ_i² = h σ_i + 1` and the braid relation, and `V = σ₀ (σ₁ - h)`. (1) `σ₁ - h` is the inverse of
