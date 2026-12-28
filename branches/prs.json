@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T00:19:31Z",
- "generatedBy": "preview-index.yml run 52193776103",
+ "generatedAt": "2026-12-28T00:34:11Z",
+ "generatedBy": "preview-index.yml run 52195694511",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,68 @@
   }
  },
  "prs": [
+  {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "001b2c232076f104be0227d93b9e59f1c80f724c",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-28T00:31:25Z",
+   "createdAt": "2026-12-27T14:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "46a6f36838ac5292dfacbd87ff554a92bc941e67",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-28T00:30:52Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21062,
+   "title": "One Lean theorem stating every item for thirteen pages on quantum groups, braids and the Habiro ring",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0272d455924af8a44a4f6f6fe775bdef9f9b62a2",
+   "branch": "claude/thirteen-pages-g0novz",
+   "updatedAt": "2026-12-28T00:30:48Z",
+   "createdAt": "2026-12-27T23:06:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21073,
+   "title": "One Lean theorem stating every item for ten pages: torus links, zeta products, modular categories, Hecke trace",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "701357b1e27400b0b1f494cdfb30906aaebb421c",
+   "branch": "claude/torus-links-hecke-trace-g0novz",
+   "updatedAt": "2026-12-28T00:26:51Z",
+   "createdAt": "2026-12-27T23:24:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 20785,
    "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
@@ -78,35 +140,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWN5K7AQwGmkCJqtCN86SkS"
-   }
-  },
-  {
-   "number": 21062,
-   "title": "One Lean theorem stating every item for thirteen pages on quantum groups, braids and the Habiro ring",
-   "stage": "draft",
-   "labels": [],
-   "head": "0272d455924af8a44a4f6f6fe775bdef9f9b62a2",
-   "branch": "claude/thirteen-pages-g0novz",
-   "updatedAt": "2026-12-28T00:11:52Z",
-   "createdAt": "2026-12-27T23:06:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "1bced388fc352451b48cf5b4f5c292b445226ffd",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T00:10:24Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
    }
   },
   {
@@ -297,18 +330,6 @@
    }
   },
   {
-   "number": 21073,
-   "title": "One Lean theorem stating every item for ten pages: torus links, zeta products, modular categories, Hecke trace",
-   "stage": "draft",
-   "labels": [],
-   "head": "701357b1e27400b0b1f494cdfb30906aaebb421c",
-   "branch": "claude/torus-links-hecke-trace-g0novz",
-   "updatedAt": "2026-12-27T23:43:24Z",
-   "createdAt": "2026-12-27T23:24:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 19854,
    "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
    "stage": "merge",
@@ -397,23 +418,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
-   }
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f179763fd0a40739d496369aeb38b227723b9add",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-27T23:26:20Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
   },
   {
