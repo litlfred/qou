@@ -37,7 +37,7 @@ The last section builds the Wess–Zumino first-order calculus itself (forms `du
 bimodule relations, the Leibniz rule) and shows that at `q² = −1` the two-form `du ∧ du` survives
 in the maximal prolongation (`wedge_prolongation`, `wedge_du_du`).
 
--- Ref: [wesszumino1991] Wess, Zumino, Nucl. Phys. B Proc. Suppl. 18 (1991) 302–312
+-- Ref: [wess-zumino1991] Wess, Zumino, Nucl. Phys. B Proc. Suppl. 18 (1991) 302–312
 -/
 
 namespace QOU.QuantumGroup.QuantumPlaneWZ

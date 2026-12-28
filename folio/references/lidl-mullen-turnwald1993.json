@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lidl-mullen-turnwald1993",
+  "type": "book",
+  "title": "Dickson Polynomials",
+  "author": [
+    {
+      "family": "Lidl",
+      "given": "Rudolf"
+    },
+    {
+      "family": "Mullen",
+      "given": "Gary L."
+    },
+    {
+      "family": "Turnwald",
+      "given": "G."
+    }
+  ],
+  "collection-title": "Pitman Monographs and Surveys in Pure and Applied Mathematics",
+  "collection-number": "65",
+  "publisher": "Longman Scientific & Technical",
+  "publisher-place": "Harlow",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "ISBN": "0582091195",
+  "note": "verified 2026-12-27 on the Texas A&M library catalogue record (title, authors, publisher, place, 1993, series number 65, ISBN)."
+}

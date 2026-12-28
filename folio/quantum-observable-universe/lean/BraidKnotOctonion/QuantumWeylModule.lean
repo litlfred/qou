@@ -9,7 +9,7 @@ on `N` once `E_i^N = 0` (`lusztigT_stable`), and maps of modules commute with it
 
 Base ring: any commutative ring.
 
--- Ref: [lusztig1993introduction] Lusztig, Introduction to Quantum Groups, §5.2.
+-- Ref: [lusztig1993] Lusztig, Introduction to Quantum Groups, §5.2.
 -/
 
 set_option autoImplicit false

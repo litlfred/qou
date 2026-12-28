@@ -24,7 +24,7 @@ the words in `I` there is one bilinear form with `(∅, ∅) = 1`, `(∅, w) = 0
 For `χ_{ij} = q^{(α_i, α_j)}` the quotient of `V` by the radical of the form is Lusztig's algebra `𝐟`,
 the lower half of the quantum group. Neither the Serre relations nor any division is used.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Ch. 1
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Ch. 1
 -/
 
 namespace QuantumWeight.WordForm

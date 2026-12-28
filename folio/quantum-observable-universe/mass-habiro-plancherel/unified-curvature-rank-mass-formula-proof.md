@@ -1,46 +1,9 @@
-*Sketch (not a proof).* The argument below assumes the depth identification and does not determine the $\alpha_k$.
+A logarithm turns the value $1$ into $0$, while a trace adds the values up. An argument whose block values are all $1$ therefore separates the two.
 
-By [spectral sequence collapse](#prop:spectral-sequence-collapse),
-$\mathrm{HH}^k(H_n(R, q)) = 0$ for $k \geq 1$ at generic $q$, so only
-$\mathrm{HH}^0 = Z(H_n(R, q)) = \bigoplus_\lambda R \cdot e_\lambda$
-survives the GB-filtration spectral sequence.
-The :refterm[curvature rank]{#curvature-rank} of **words** does not
-stratify $H_n(R, q)$: [every standard basis word has rank $\infty$](#prop:curvature-rank-no-gb-stratification).
-That $e_\lambda$ carries a GB-depth $\mathrm{depth}(\lambda)$ indexed by the
-*partition* is therefore an identification of its own, assumed here.
-Granting it, the centre splits as $Z = \bigoplus_{k} Z_k$ with $Z_k$ the
-depth-$k$ direct summand. The block-restricted Frobenius integral
-$\int_{A_\lambda} = \int_A \circ\, e_\lambda$
-([Markov–Frobenius pairing](#conj:knot-factor-frobenius-pairing))
-extracts the $\lambda$-component. Wedderburn-weighted logarithms of
-those components, binned by depth, give the $\mathfrak{m}^{(k)}$
-functionals.
+**Every family of block values occurs.** Let $(P_\lambda)$ be any family in $R$. Let $u_\lambda$ be the inverse of $\tau(e_\lambda)$ and put $\mathcal{T} = \rho(\beta_\mathcal{K})^{-1} \sum_\mu P_\mu u_\mu e_\mu$; the image of a braid is invertible. Then $x = \sum_\mu P_\mu u_\mu e_\mu$. Since the idempotents are orthogonal, $e_\lambda x = P_\lambda u_\lambda e_\lambda$, so $\tau(e_\lambda x) = P_\lambda u_\lambda \tau(e_\lambda) = P_\lambda$.
 
-**Mapping to the "six terms + Term 7" labelling.**
-*The seven named terms each map to a :refterm[curvature-rank]{#curvature-rank} stratum or
-partial sum:*
+**Item 1.** Choose $\mathcal{T}$ with $P_\lambda = 1$ for every $\lambda$. The sum of the block values is $\lvert\Lambda\rvert$. Every term of the curvature-rank mass has the factor $L(1) = 0$, whatever the depth, the weights and the coefficients are.
 
-See [Table](#tbl:unified-curvature-rank-mass-formula-table-data).
+**Item 2.** Let $\mathrm{depth}(\lambda) = k$, and let $c$ be such that $w_\lambda L(c)$ is not a zero divisor. Choose $\mathcal{T}$ with $P_\lambda = c$ and all other block values $1$. Only the term of $\lambda$ survives, so the two masses are $\alpha_k w_\lambda L(c)$ and $\alpha'_k w_\lambda L(c)$. They are equal, and the common factor can be cancelled. $\square$
 
-*In the unified picture, Term 6 $=
-\mathfrak{m}^{(3)}$ and Term 7 $= \mathfrak{m}^{\geq 4}$ are two
-adjacent strata of the same tower.*
-
-**Chirality / non-chirality refinement.**
-
-*Per [the chiral/non-chiral mass split](#conj:chirality-residue-mass-term),
-the mass tower further splits along the signed-content predicate
-$c_\lambda = 0$ (chirality cells, where $D_q^2(\lambda) = 0$):*
-
-$$
-  \mathfrak{m}_{q,\mathcal{K}}(\mathcal{T})
-  \;=\;
-  \mathfrak{m}^{\mathrm{chir}}_{q,\mathcal{K}}(\mathcal{T})
-  \;+\;
-  \mathfrak{m}^{\neg\mathrm{chir}}_{q,\mathcal{K}}(\mathcal{T}).
-$$
-
-*The chirality part is the gauge-invariant background contribution;
-empirically it accounts for $\sim 3\%$ of the binding energy of $^4$He
-(the formal derivation witness) and dominates the deepest
-curvature-rank strata.*
+The seven terms by which the parts of this sum are named are listed in the [table of strata](#tbl:unified-curvature-rank-mass-formula-table-data). The [curvature rank of words](#prop:curvature-rank-no-gb-stratification) does not supply a depth function, because every standard basis word has rank $\infty$.
