@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-remove-knot-weight-conjecture",
+  "branch": "claude/remove-knot-weight-conjecture",
+  "pr": 21284,
+  "prClosedAt": "2026-12-28T13:39:23Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T14:17:22Z",
+    "commit": "f5f112037cfadafb1d347c5e23c0b0c7b5adf947",
+    "base": "36aa86ff591b4bd7f6e621b095a38c79b810929b",
+    "builder": "agent"
+  }
+}

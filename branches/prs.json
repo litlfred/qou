@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T14:12:30Z",
- "generatedBy": "preview-index.yml run 52311799302",
+ "generatedAt": "2026-12-28T14:31:03Z",
+ "generatedBy": "preview-index.yml run 52315591370",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-time-step-counts-20261228": {
+   "commit": "2a23eb455c0a9d4fa500dc83e14794c236165ab4",
+   "builtAt": "2026-12-28T14:19:11Z",
+   "newPages": 17
+  },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
    "builtAt": "2026-12-27T20:41:39Z",
@@ -30,58 +35,44 @@
  },
  "prs": [
   {
-   "number": 21244,
-   "title": "Time 2 of 4: the fibre loop is the shadow of time; the thermal circle is a second circle",
+   "number": 21245,
+   "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two",
    "stage": "merge",
    "labels": [
     "ready-to-merge",
     "preview"
    ],
-   "head": "45824c1f1f7c77a8fdd9433d2070e3a8989457c5",
-   "branch": "claude/time-loop-shadow-20261228",
-   "updatedAt": "2026-12-28T14:11:37Z",
-   "createdAt": "2026-12-28T07:18:10Z",
+   "head": "ff07d77cefacff22b61cf84cb42925cf4c96012e",
+   "branch": "claude/time-step-counts-20261228",
+   "updatedAt": "2026-12-28T14:30:12Z",
+   "createdAt": "2026-12-28T07:18:12Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "preview": "claude-time-step-counts-20261228"
   },
   {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "748c407e9dd37e657f7c6863b05db296144984bc",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T14:09:49Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "number": 21296,
+   "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
    "stage": "draft",
    "labels": [],
-   "head": "cdd124c499fb96c07c4b82307cd734ef1cecce74",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T14:08:48Z",
-   "createdAt": "2026-12-28T13:10:03Z",
+   "head": "2e56f228ec10ed9538e579e264a1efec1bad4031",
+   "branch": "claude/project-thread-8i0qd2",
+   "updatedAt": "2026-12-28T14:29:39Z",
+   "createdAt": "2026-12-28T13:26:15Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
    }
   },
   {
    "number": 21295,
-   "title": "Lean 4.35 port: repair endomorphism, functor and tensor files",
+   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
    "stage": "draft",
    "labels": [],
-   "head": "0c3f7c9bd419260630b9a8062390e680a3fa663b",
+   "head": "1095da07daf5fc6efca17521a4eae440ea5dff6d",
    "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T14:01:19Z",
+   "updatedAt": "2026-12-28T14:28:41Z",
    "createdAt": "2026-12-28T13:25:40Z",
    "author": "litlfred",
    "thread": {
@@ -90,28 +81,13 @@
    }
   },
   {
-   "number": 21297,
-   "title": "Lean v4.35 port: simplicial homology and group homology files",
-   "stage": "draft",
-   "labels": [],
-   "head": "1156dbe8dd4c01f4155b5b492f7db01ebae25fcb",
-   "branch": "claude/project-thread-qmp2wr",
-   "updatedAt": "2026-12-28T14:00:06Z",
-   "createdAt": "2026-12-28T13:33:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
-   }
-  },
-  {
    "number": 21294,
    "title": "Lean 4.35 port: fix parked analysis files, second half",
    "stage": "draft",
    "labels": [],
-   "head": "2876a3ed23e840e735a87abe966c9dcd31bef407",
+   "head": "1272ec6063d6f110edc35b99e38b03788b7b9513",
    "branch": "claude/project-thread-n18hsm",
-   "updatedAt": "2026-12-28T13:59:33Z",
+   "updatedAt": "2026-12-28T14:28:38Z",
    "createdAt": "2026-12-28T13:25:36Z",
    "author": "litlfred",
    "thread": {
@@ -120,18 +96,48 @@
    }
   },
   {
-   "number": 21296,
-   "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
    "stage": "draft",
    "labels": [],
-   "head": "6b8202292c0b689c702d0d5654ff6546ad93da06",
-   "branch": "claude/project-thread-8i0qd2",
-   "updatedAt": "2026-12-28T13:52:24Z",
-   "createdAt": "2026-12-28T13:26:15Z",
+   "head": "10c4fb58866e0fbedf4ba6c5118337d353495c9b",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T14:27:28Z",
+   "createdAt": "2026-12-28T13:10:03Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
+   "number": 21297,
+   "title": "Lean v4.35 port: simplicial homology and group homology files",
+   "stage": "draft",
+   "labels": [],
+   "head": "1225e80cd0f3210e7f4039e359aea3dc2aa3941a",
+   "branch": "claude/project-thread-qmp2wr",
+   "updatedAt": "2026-12-28T14:25:40Z",
+   "createdAt": "2026-12-28T13:33:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "167f368559a98c07a664b6eb594a9f2b1c879441",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T14:21:33Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
   },
   {
@@ -145,20 +151,6 @@
    "branch": "claude/pair-coordinates-20261228",
    "updatedAt": "2026-12-28T13:15:58Z",
    "createdAt": "2026-12-28T07:18:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21245,
-   "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "ff07d77cefacff22b61cf84cb42925cf4c96012e",
-   "branch": "claude/time-step-counts-20261228",
-   "updatedAt": "2026-12-28T13:15:55Z",
-   "createdAt": "2026-12-28T07:18:12Z",
    "author": "litlfred",
    "thread": {}
   },

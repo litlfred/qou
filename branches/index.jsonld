@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T14:12:30Z",
+  "prov:generatedAtTime": "2026-12-28T14:31:03Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-time-step-counts-20261228/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-time-step-counts-20261228/_build-record.json"
+      },
+      "slug": "claude-time-step-counts-20261228",
+      "branch": "claude/time-step-counts-20261228",
+      "commit": "2a23eb455c0a9d4fa500dc83e14794c236165ab4",
+      "builtAt": "2026-12-28T14:19:11Z",
+      "newPages": 17,
+      "pr": 21245,
+      "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two"
+    },
     {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [

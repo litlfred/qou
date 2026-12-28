@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-time-loop-shadow-20261228",
+  "branch": "claude/time-loop-shadow-20261228",
+  "pr": 21244,
+  "prClosedAt": "2026-12-28T14:29:46Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T14:16:44Z",
+    "commit": "025c4dba9e28a9de81e00d7f3824b0c9255a2bcb",
+    "base": "af80e27d5e98fc2c7477a43a544a3ae4c4838567",
+    "builder": "agent"
+  }
+}
