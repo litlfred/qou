@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/72cbf1274d070629fbbfabf924b8552580837e6d",
-  "sourceCommitSha": "72cbf1274d070629fbbfabf924b8552580837e6d",
-  "sourceTree": "0d2d9d1f8906bf7011e0a0c925d756470a287078",
-  "sourceCommitAt": "2026-12-28T21:02:35Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
+  "sourceCommitSha": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
+  "sourceTree": "fc50af30fd62dd986d9ff16d4543919b2203b2d6",
+  "sourceCommitAt": "2026-12-28T21:18:06Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -70647,8 +70647,8 @@
   ],
   "staging": {
     "branch": "claude/borromean-least-action-2026-12-28",
-    "sha": "72cbf1274d070629fbbfabf924b8552580837e6d",
+    "sha": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
     "pr": "claude/borromean-least-action-2026-12-28",
-    "run": "52385410345"
+    "run": "52387667481"
   }
 }
