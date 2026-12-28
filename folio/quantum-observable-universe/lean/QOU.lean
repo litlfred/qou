@@ -1904,6 +1904,11 @@ import MathlibExt.ThreeSymmetricRotationForm
 import MathlibExt.ThreeSymmetricSymmetryAlgebra
 import MathlibExt.ThreeSymmetricStandardForm
 import MathlibExt.ThreeSymmetricClassification
+import MathlibExt.ThreeSymmetricComplement
+import MathlibExt.ThreeSymmetricJet
+import MathlibExt.KillingRigidity
+import MathlibExt.LocalActionJet
+import MathlibExt.ThreeSymmetricAction
 import MathlibExt.ThreeSymmetricIdentification
 import MathlibExt.ThreeSymmetricModelFlag
 import MathlibExt.ThreeSymmetricModelTwistor
