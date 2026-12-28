@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-3642",
+  "id": "DR-3658",
   "status": "decided",
   "kind": "change-set",
   "title": "Separate draft for the hidden-coordinate loops and the aether ring volume",
