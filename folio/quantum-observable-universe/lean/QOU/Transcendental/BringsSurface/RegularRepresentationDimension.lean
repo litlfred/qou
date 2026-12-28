@@ -25,6 +25,11 @@ theorem regular_representation_every_item :
     -- the generating function converges up to its first pole `q⁻² < 1`
     (∀ q : ℝ, 1 < q → (0 < (q⁻¹) ^ 2 ∧ (q⁻¹) ^ 2 < 1) ∧ ∀ t : ℝ, |t| < (q⁻¹) ^ 2 →
       HasSum (fun m => qn q q⁻¹ m ^ 2 * t ^ m) (t * (1 + t) / ((1 - q ^ 2 * t) * (1 - t) * (1 - (q⁻¹) ^ 2 * t)))) ∧
+    -- real `q > 1`: the poles are exactly `q⁻² < 1 < q²`, and simple because the numerator is not zero there
+    (∀ q : ℝ, 1 < q → 1 < q ^ 2 ∧ ∀ t : ℝ, (1 - q ^ 2 * t) * (1 - t) * (1 - (q⁻¹) ^ 2 * t) = 0 ↔
+      (t = (q⁻¹) ^ 2 ∨ t = 1 ∨ t = q ^ 2) ∧ t * (1 + t) ≠ 0) ∧
+    -- the finite part `-1/u²` is `-6` exactly when `u² = 1/6`, and `1/u²` is positive
+    (∀ q : ℝ, 1 < q → 0 < 1 / (q - q⁻¹) ^ 2 ∧ (-1 / (q - q⁻¹) ^ 2 = -6 ↔ (q - q⁻¹) ^ 2 = 1 / 6)) ∧
     -- the algebra over every commutative ring
     (∀ (R : Type v) [CommRing R] (q qi : R), q * qi = 1 →
       (∀ m, (q - qi) * qn q qi m = q ^ m - qi ^ m) ∧
@@ -50,7 +55,7 @@ theorem regular_representation_every_item :
     have h2 : 0 < q⁻¹ := inv_pos.2 h0
     exact ⟨⟨by positivity, by nlinarith⟩, mul_inv_cancel₀ h0.ne', by linarith⟩
   refine ⟨fun q hq hs => ?_, fun q hq => ⟨(qpos q hq).1, fun t ht => ?_⟩,
-    fun R _ q qi h => regular_representation_algebra h, fun q h0 h2 => ?_, ?_⟩
+    fun q hq => ⟨by nlinarith, fun t => ?_⟩, fun q hq => ?_, fun R _ q qi h => regular_representation_algebra h, fun q h0 h2 => ?_, ?_⟩
   · obtain ⟨-, hi, -⟩ := qpos q hq
     have h1 : q⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hq.le
     have mono : ∀ m, 0 ≤ qn q q⁻¹ m ∧ qn q q⁻¹ m + 1 ≤ qn q q⁻¹ (m + 1) := fun m => by
@@ -94,6 +99,21 @@ theorem regular_representation_every_item :
       set j := q⁻¹
       field_simp
       linear_combination (t * (1 + t) * (-2) + 2 * t) * hi - 2 * t * hi + 2 * t ^ 2 * hi2
+  · have q0 : q ≠ 0 := by positivity
+    have key : (1 - q ^ 2 * t) * (1 - t) * (1 - (q⁻¹) ^ 2 * t) = 0 ↔ (t = (q⁻¹) ^ 2 ∨ t = 1 ∨ t = q ^ 2) := by
+      simp only [mul_eq_zero, sub_eq_zero, or_assoc]
+      refine or_congr ?_ (or_congr eq_comm ?_) <;> constructor <;> intro h
+      · field_simp; linarith
+      · rw [h]; field_simp
+      · field_simp at h; linarith
+      · rw [h]; field_simp
+    refine key.trans ⟨fun h => ⟨h, ?_⟩, fun h => h.1⟩
+    have : 0 < t := by rcases h with h | h | h <;> rw [h] <;> positivity
+    positivity
+  · have h2 : 0 < (q - q⁻¹) ^ 2 := pow_pos (qpos q hq).2.2 2
+    refine ⟨by positivity, ?_⟩
+    rw [div_eq_iff h2.ne']
+    constructor <;> intro h <;> linarith
   · have hi2 : q ^ 2 * (q⁻¹) ^ 2 = 1 := by rw [← mul_pow, mul_inv_cancel₀ h0, one_pow]
     have a : 1 - q ^ 2 ≠ 0 := fun h => h2 (by linear_combination -h)
     have b : 1 - (q⁻¹) ^ 2 ≠ 0 := fun h => h2 (by linear_combination q ^ 2 * h + hi2)

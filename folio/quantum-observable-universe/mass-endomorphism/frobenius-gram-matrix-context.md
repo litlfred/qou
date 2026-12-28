@@ -1,4 +1,4 @@
-The Markov trace gives $H_3(q)$ the symmetric bilinear pairing $\langle a, b\rangle_F = \mathrm{tr}_M(ab)$, and the **Gram matrix** $G_{ij} = \mathrm{tr}_M(b_i \cdot b_j)$ lists its values on the NF basis. At $z = q^3/(q^2+1)$ the determinant of $G$ is $0$, so $G$ has no inverse there. The radical is the $(1^3)$ block, a two-sided ideal, and the pairing descends to $H_3(q)/\mathrm{rad} \cong \mathrm{TL}_3(q)$, where it is non-degenerate ([the Gram spectra remark](#rem:frobenius-gram-matrix-spectra)).
+The Markov trace gives $H_3(q)$ the symmetric bilinear pairing $\langle a, b\rangle_F = \mathrm{tr}_M(ab)$, and the **Gram matrix** $G_{ij} = \mathrm{tr}_M(b_i \cdot b_j)$ lists its values on the NF basis. At $z = q^3/(q^2+1)$ the determinant of $G$ is $0$, so $G$ has no inverse there. The radical is the $(1^3)$ block, a two-sided ideal, and the pairing descends to $H_3(q)/\mathrm{rad} \cong \mathrm{TL}_3(q)$, where it is non-degenerate for real $q \neq 0$ ([the Gram spectra remark](#rem:frobenius-gram-matrix-spectra)).
 
 **Markov trace of NF basis elements**
 
