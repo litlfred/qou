@@ -11,4 +11,4 @@ $$
 2. If $\lambda$ has three or more rows, then $P_\lambda = 0$.
 3. The $y_\lambda$ are the weights of the Markov trace with parameter $z$: $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda\,\chi_\lambda$ on $H_n(R, q)$, with $\chi_\lambda$ the character of the block $\lambda$.
 
-So the denominator depends only on $n$, and the numerator is a power of $X$ times cyclotomic polynomials at $X^4$.
+So in this form the denominator depends only on $n$, and the numerator is a power of $X$ times cyclotomic polynomials at $X^4$.
