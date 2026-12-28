@@ -2521,7 +2521,7 @@
         "computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/qvalue-derivation-chain.ts",
+        "folio/quantum-observable-universe/appendix-transfer-matrices/qvalue-derivation-chain.ts",
         "folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts",
         "folio/quantum-observable-universe/observations/qvalue-observation-table-data.ts",
         "folio/quantum-observable-universe/observations/qvalue-observation.ts"

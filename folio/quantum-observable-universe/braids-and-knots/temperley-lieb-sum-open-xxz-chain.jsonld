@@ -31,7 +31,7 @@
     "one-dimensional",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.Braiding.XXZChain.neg_two_sum_tlGen",
+  "leanRef": "qou:QOU.Braiding.XXZChain.temperley_lieb_sum_open_xxz_chain",
   "text": "temperley-lieb-sum-open-xxz-chain.md",
   "provenance": "authored"
 }

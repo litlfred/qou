@@ -1,0 +1,104 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-0704.1503v2",
+ "source": {
+  "file": "0704.1503v2.pdf (not committed; fetch https://arxiv.org/pdf/0704.1503v2)",
+  "sha256": "47347b0245fb35c7e040294acc69568cdaaf6feab5a0ac0ae4c7807816a461ec",
+  "bytes": 1564474,
+  "text_source": "embedded",
+  "extractor": "pdftotext (poppler), split by hand at 'Chapter N' headings; not the platform pdf-structure.py",
+  "math_source": "text"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "0704.1503",
+   "version": "2",
+   "primary_class": "math.QA"
+  },
+  "title": "A Diagrammatic Category for the Representation Theory of U_q(sl_n)",
+  "authors": [
+   "Kim Morrison"
+  ],
+  "year": 2007,
+  "note": "PhD thesis, UC Berkeley, 2007. Bibliography key morrison2007-thesis."
+ },
+ "toc_source": "chapter headings",
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "n_chars": 7311,
+   "n_words": 1854
+  },
+  {
+   "id": "sec-001-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "n_chars": 7985,
+   "n_words": 1467
+  },
+  {
+   "id": "sec-002-the-diagrammatic-category-sym-n",
+   "number": "2",
+   "title": "The diagrammatic category Sym_n",
+   "level": 1,
+   "n_chars": 17213,
+   "n_words": 3198
+  },
+  {
+   "id": "sec-003-just-enough-representation-theory",
+   "number": "3",
+   "title": "Just enough representation theory",
+   "level": 1,
+   "n_chars": 31904,
+   "n_words": 6601
+  },
+  {
+   "id": "sec-004-the-diagrammatic-gel-fand-tsetlin-functor",
+   "number": "4",
+   "title": "The diagrammatic Gel'fand-Tsetlin functor",
+   "level": 1,
+   "n_chars": 13097,
+   "n_words": 2801
+  },
+  {
+   "id": "sec-005-describing-the-kernel",
+   "number": "5",
+   "title": "Describing the kernel",
+   "level": 1,
+   "n_chars": 42577,
+   "n_words": 9458
+  },
+  {
+   "id": "sec-006-relationships-with-previous-work",
+   "number": "6",
+   "title": "Relationships with previous work",
+   "level": 1,
+   "n_chars": 12707,
+   "n_words": 2131
+  },
+  {
+   "id": "sec-007-future-directions",
+   "number": "7",
+   "title": "Future directions",
+   "level": 1,
+   "n_chars": 4057,
+   "n_words": 705
+  },
+  {
+   "id": "sec-bibliography",
+   "number": null,
+   "title": "Bibliography",
+   "level": 1,
+   "n_chars": 15052,
+   "n_words": 2995
+  }
+ ],
+ "diagnostics": {
+  "written_by": "light-ingest thread 2026-12-27",
+  "caveat": "Hand split; no candidates.json, no blocks, no figures. Re-run the platform pdf-structure.py to replace this."
+ }
+}

@@ -40,4 +40,4 @@ for $i = 0, 1$, and $P$ is invertible with inverse $\mathrm{diag}(1, q^{-2})$. B
 
 **Remark (all irreducible characters).** Over a field in which $q$ is not a root of unity, the $\rho_\lambda$, $\lambda \vdash n$, are all the irreducible representations of $H_n(q)$, by the proof of (i) of the [seminormal form](#prop:hoefsmit-seminormal-form), which uses only that. So $C = \mathrm{bar}$ holds on every irreducible character, and the identity does not single out $H_2(q)$.
 
-**Remark (the :refterm[meson]{#categorical-meson} word).** On the meson word in $H_3(q)$, the character $\chi^{(2,1)}$ takes the value $-(q^4 - q^2 + 1)/q^2$ for the word, its charge conjugate, and its bar image alike. The identity does not separate a lepton level from a meson level.
+**Remark (the :refterm[meson]{#categorical-meson} mass word).** On the mass word of a charged meson in $H_3(q)$, the character $\chi^{(2,1)}$ takes the value $-(q^4 - q^2 + 1)/q^2$ for the word, its charge conjugate, and its bar image alike. The identity does not separate a lepton level from a meson level.

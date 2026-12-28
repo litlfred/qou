@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "7a1195275246fb59b9b1c7d50d6dec025b930852",
         "evidence": "Statement unchanged since the last comparison, which found: item 1 is det_kernel_eq_prod (coefficients up to N of det(1 - uK) and of the product over any finite set of periodic orbits of the shift that contains all of length at most N, any commutative ring), item 2 is Graph.ihara_euler_product, item 3 is detPoly_eq_exp and Graph.ihara_exp over a Q-algebra. Compared again after three changes of wording: the reverse of a primitive walk is a different one when no edge is its own reverse (commentary, elementary), the history of the theorem, and that the coefficients of the product do not depend on S, which follows from the theorem."
+      },
+      {
+        "field_hash": {
+          "md": "80681427a5fb",
+          "ts": "51fcf345a53f",
+          "lean": "84722efcceb2",
+          "lean_statement": "2f0ef491c00b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b76772b59d84492717b85c061e5043863ab8685",
+        "evidence": "lean.ref names one theorem that states every item of the page, read conjunct by conjunct against the statement; compiled from source with axioms propext, Classical.choice, Quot.sound only. The narrative proof establishes the same items."
       }
     ]
   }

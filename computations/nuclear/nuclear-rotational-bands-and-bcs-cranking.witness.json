@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:39:07.479489+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-27T12:42:02.963523+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "all_6_rotors_strictly_inside_superfluid_sandwich_both_MB_and_exp",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "nuclear-rotational-bands-and-bcs-cranking",
   "scriptFile": "nuclear_rotational_bands_and_bcs_cranking_probe.py",
   "scriptHash": "d1c2a96122bb",
-  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -75,7 +75,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -1865,7 +1866,7 @@
       "max_stage_t2_identity_resid": "0",
       "max_flint_vs_mpmath_rel_diff": "1.88806003053e-85",
       "walecka_qhd1_self_consistency_resid": "9.58807317441e-94",
-      "elapsed_seconds_str": "24.74"
+      "elapsed_seconds_str": "12.50"
     },
     "comparison_boundary_experimental": {
       "provenance_note": "Published experimental yrast level energies, B(E2) transition strengths, quadrupole deformations beta_2, and backbending transition energies recorded strictly for zero-fit comparison (Owner Ruling #23).",

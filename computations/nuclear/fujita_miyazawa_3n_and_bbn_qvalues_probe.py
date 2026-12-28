@@ -75,7 +75,7 @@ from collision_and_network_predictions_scorecard import (  # noqa: E402
 from deuteron_triton_coupled_tensor_probe import (  # noqa: E402
     dipole_y0_sub,
     dipole_y2_reg,
-    solve_form_b_alpha_em,
+    solve_form_c_alpha_em,
     watson_fcc_3he_coulomb_mev,
 )
 from qou_substrate.codata import codata  # noqa: E402
@@ -424,7 +424,7 @@ def main() -> int:
     hbar_ev_s = h_j_s / (two * mp.pi * e_c)
     hbar_c_mev_fm = (hbar_ev_s / (mp.mpf(10) ** 6)) * (c_m_s * (mp.mpf(10) ** 15))
 
-    alpha_em_q0 = solve_form_b_alpha_em(q0)
+    alpha_em_q0 = solve_form_c_alpha_em(q0)
     e2_mev_fm = alpha_em_q0 * hbar_c_mev_fm
     watson_coul = watson_fcc_3he_coulomb_mev(q0, alpha_em_q0, m_p_mev)
     ec_3he_watson_cont = watson_coul["delta_E_C_3He_Watson_FCC_continuum_MeV"]
@@ -1002,7 +1002,7 @@ def main() -> int:
             "Y0_sub_at_x_3_2_Reeb": fmt(y0_reeb, OUT_DPS),
             "Y2_reg_at_x_3_2_Reeb": fmt(y2_reeb, OUT_DPS),
             "T_cent_l2_at_l_bond_MeV": fmt(e_cent_l2_mev, OUT_DPS),
-            "alpha_EM_inv_FormB_q0": fmt(one / alpha_em_q0, OUT_DPS),
+            "alpha_EM_inv_FormC_q0": fmt(one / alpha_em_q0, OUT_DPS),
             "b_pair_simplicial_MeV": fmt(b_pair, OUT_DPS),
             "b_like_simplicial_MeV": fmt(b_like, OUT_DPS),
             "w_face_simplicial_MeV": fmt(w_face, OUT_DPS),

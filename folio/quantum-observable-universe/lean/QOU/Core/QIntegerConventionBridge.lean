@@ -12,7 +12,7 @@ import MathlibExt.HomogeneousCoordinates
 import HeckeTemperleyLieb.GroundRing
 import HeckeTemperleyLieb.TLRootOfUnitySMatrixNondegenerate
 import QOU.Core.QGaussianMoments
-import MathlibExt.QStep
+import MathlibExt.QStepBasic
 
 /-!
 # Unifying `[CommRing R]` Quantum-Integer Convention Bridge (`D1`–`D4`, Bean `qou-qint`)
@@ -24,15 +24,15 @@ distinguish and relate the corpus's two quantum-integer conventions:
 
 * **`qIntPoly (q : R) (k : ℕ)`:** geometric bracket `[k]_q^geo = ∑_{m=0}^{k-1} q^m`
   (definitionally equal to `QOU.QInteger.qIntGeo q k`);
-* **`qIntBalHom (q qi : R) (k : ℕ)`:** homogeneous 2-variable balanced bracket
-  `∑_{m=0}^{k-1} q^{k - 1 - m} qi^m`;
+* **`QStep.qIntSym (q qi : R) (k : ℕ)`:** homogeneous 2-variable balanced bracket
+  `∑_{m=0}^{k-1} q^m qi^{k - 1 - m}`;
 * **`qIntBalUnit (q : Rˣ) (k : ℕ)`:** division-free balanced quantum integer over `Rˣ`, defined as
   the symmetric $\mathfrak{sl}_2$ weight sum `∑_{m=0}^{k-1} q^{k - 1 - 2m}`.
 
 ## Main Theorems (`[CommRing R]`)
 
 1. **`D4` — Symmetric $\mathfrak{sl}_2$ Weight Sum & Division-Free Skein Quotient (`§1`):**
-   - `qIntBalUnit_eq_qIntBalHom` & `qIntBalUnit_eq_qIntHom`: the symmetric $\mathfrak{sl}_2$ weight
+   - `qIntBalUnit_eq_qIntHom`: the symmetric $\mathfrak{sl}_2$ weight
      sum `∑_{m=0}^{k-1} q^{k - 1 - 2m}` coincides over any `[CommRing R]` with the homogeneous
      binary form `qIntSym (q : R) (↑q⁻¹ : R) k`.
    - `skein_mul_qIntBalUnit`: exact division-free quotient identity
@@ -43,7 +43,7 @@ distinguish and relate the corpus's two quantum-integer conventions:
      `qIntBalUnit q k * (q : R) ^ (k - 1) = qIntPoly ((q : R) ^ 2) k`, proving over `[CommRing R]`
      that `[k]_Q^geo` agrees with `[k]_q^bal` (up to `q^{k-1}`) precisely when `Q = q^2`.
    - `qIntBal_eq_inv_pow_mul_qIntGeo_sq`: `qIntBalUnit q k = (↑q⁻¹ : R) ^ (k - 1) * qIntPoly ((q : R) ^ 2) k`.
-   - `qIntBalHom_mul_pow_eq_qIntGeo_sq`: cleared 2-variable version for any `q qi : R` with `q * qi = 1`.
+   - `qIntSym_mul_pow_eq_qIntGeo_sq`: cleared 2-variable version for any `q qi : R` with `q * qi = 1`.
 
 3. **`D2` — Bar-Even (`qIntBal`) vs Bar-Covariant (`qIntPoly`) Parity Separation (`§3`):**
    - `qIntBalUnit_bar_invariant`: `qIntBalUnit q⁻¹ k = qIntBalUnit q k` unconditionally.
@@ -85,11 +85,6 @@ section CommRingCore
 
 variable {R : Type*} [CommRing R]
 
-/-- Homogeneous 2-variable balanced quantum integer `∑_{m=0}^{k-1} q^{k - 1 - m} qi^m` over any
-`[CommRing R]`. -/
-def qIntBalHom (q qi : R) (k : ℕ) : R :=
-  ∑ m ∈ Finset.range k, q ^ (k - 1 - m) * qi ^ m
-
 /-- **Balanced quantum integer (`D4` symmetric $\mathfrak{sl}_2$ weight sum) over `[CommRing R]`:**
 `[k]_q^bal = ∑_{m=0}^{k-1} q^{k - 1 - 2m}` for any unit `q : Rˣ`. -/
 def qIntBalUnit (q : Rˣ) (k : ℕ) : R :=
@@ -97,45 +92,16 @@ def qIntBalUnit (q : Rˣ) (k : ℕ) : R :=
 
 /-! ## §1. `D4`: Symmetric $\mathfrak{sl}_2$ Weight Sum & Division-Free Skein Quotient -/
 
-/-- Each $\mathfrak{sl}_2$ weight `q^{k - 1 - 2m}` (`m < k`) factors over `Rˣ` as
-`q^{k - 1 - m} · (q⁻¹)^m`. -/
-theorem unit_zpow_weight_eq_mul_pow (q : Rˣ) {k m : ℕ} (hm : m < k) :
-    ((q ^ ((k : ℤ) - 1 - 2 * (m : ℤ)) : Rˣ) : R) =
-      (q : R) ^ (k - 1 - m) * (↑q⁻¹ : R) ^ m := by
-  have hexp : (k : ℤ) - 1 - 2 * (m : ℤ) = ((k - 1 - m : ℕ) : ℤ) + -(m : ℤ) := by omega
-  rw [hexp, zpow_add, zpow_natCast, zpow_neg, ← inv_zpow, zpow_natCast,
-    Units.val_mul, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val]
-
-/-- **`D4` (`sl₂` symmetric weight sum = homogeneous balanced sum):**
-`∑_{m=0}^{k-1} q^{k - 1 - 2m} = ∑_{m=0}^{k-1} q^{k - 1 - m} (q⁻¹)^m`. -/
-theorem qIntBalUnit_eq_qIntBalHom (q : Rˣ) (k : ℕ) :
-    qIntBalUnit q k = qIntBalHom (q : R) (↑q⁻¹ : R) k := by
-  unfold qIntBalUnit qIntBalHom
-  refine Finset.sum_congr rfl fun m hm => ?_
-  exact unit_zpow_weight_eq_mul_pow q (Finset.mem_range.mp hm)
-
-/-- `qIntBalHom` coincides with `QStep.qIntSym`. -/
-theorem qIntBalHom_eq_qIntHom (q qi : R) (k : ℕ) :
-    qIntBalHom q qi k = qIntSym q qi k := by
-  rw [qIntHom_symm]
-  unfold qIntBalHom qIntSym
-  refine Finset.sum_congr rfl fun m _ => mul_comm _ _
-
 /-- `qIntBalUnit` coincides with `qIntSym (q : R) (↑q⁻¹ : R) k`. -/
 theorem qIntBalUnit_eq_qIntHom (q : Rˣ) (k : ℕ) :
-    qIntBalUnit q k = qIntSym (q : R) (↑q⁻¹ : R) k := by
-  rw [qIntBalUnit_eq_qIntBalHom, qIntBalHom_eq_qIntHom]
+    qIntBalUnit q k = qIntSym (q : R) (↑q⁻¹ : R) k :=
+  (QStep.qIntSym_eq_sum_zpow q k).symm
 
 /-- `qIntPoly` coincides with the `w = 1` affine chart `qIntSym q 1 k`. -/
 theorem qIntGeo_eq_qIntHom (q : R) (k : ℕ) :
     qIntPoly q k = qIntSym q 1 k := by
   rw [qIntHom_one]
   rfl
-
-/-- Two-variable telescoping identity `(q - qi) * qIntBalHom q qi k = q^k - qi^k`. -/
-theorem skein_mul_qIntBalHom (q qi : R) (k : ℕ) :
-    (q - qi) * qIntBalHom q qi k = q ^ k - qi ^ k := by
-  rw [qIntBalHom_eq_qIntHom, sub_mul_qIntHom]
 
 /-- **Division-free balanced quotient (`[CommRing R]`):**
 `(q - q⁻¹) · [k]_q^bal = q^k - (q⁻¹)^k` for every `q : Rˣ` and `k : ℕ`. -/
@@ -147,13 +113,12 @@ theorem skein_mul_qIntBalUnit (q : Rˣ) (k : ℕ) :
 @[simp] theorem qIntBalUnit_one (q : Rˣ) : qIntBalUnit q 1 = 1 := by simp [qIntBalUnit]
 
 theorem qIntBalUnit_two (q : Rˣ) : qIntBalUnit q 2 = (q : R) + (↑q⁻¹ : R) := by
-  rw [qIntBalUnit_eq_qIntBalHom]
-  simp [qIntBalHom, Finset.sum_range_succ]
+  rw [qIntBalUnit_eq_qIntHom, QStep.qIntSym_two]
 
 theorem qIntBalUnit_three (q : Rˣ) :
     qIntBalUnit q 3 = (q : R) ^ 2 + 1 + (↑q⁻¹ : R) ^ 2 := by
-  rw [qIntBalUnit_eq_qIntBalHom]
-  simp only [qIntBalHom, Finset.sum_range_succ, Finset.sum_range_zero]
+  rw [qIntBalUnit_eq_qIntHom]
+  simp only [qIntSym, Finset.sum_range_succ, Finset.sum_range_zero]
   have h1 : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
   linear_combination h1
 
@@ -161,8 +126,8 @@ theorem qIntBalUnit_three (q : Rˣ) :
 theorem classical_limit_both_eq_natCast (k : ℕ) :
     qIntBalUnit (1 : Rˣ) k = (k : R) ∧ qIntPoly (1 : R) k = (k : R) := by
   refine ⟨?_, by simp [qIntPoly]⟩
-  rw [qIntBalUnit_eq_qIntBalHom]
-  simp [qIntBalHom]
+  rw [qIntBalUnit_eq_qIntHom]
+  simp [qIntSym]
 
 /-! ## §2. `D1`: Cleared & Unit Laurent Reparametrization over `[CommRing R]` -/
 
@@ -185,31 +150,12 @@ theorem pow_mul_qIntBal_eq_qIntGeo_sq (q : Rˣ) (k : ℕ) :
   rw [mul_comm, qIntBal_mul_pow_eq_qIntGeo_sq]
 
 /-- Cleared 2-variable `D1` bridge for any `q qi : R` satisfying `q * qi = 1` (no `Rˣ` needed):
-`qIntBalHom q qi k * q^{k-1} = qIntPoly (q^2) k`. -/
-theorem qIntBalHom_mul_pow_eq_qIntGeo_sq {q qi : R} (hinv : q * qi = 1) (k : ℕ) :
-    qIntBalHom q qi k * q ^ (k - 1) = qIntPoly (q ^ 2) k := by
-  unfold qIntBalHom qIntPoly
-  rw [Finset.sum_mul]
-  conv_rhs => rw [← Finset.sum_range_reflect]
-  refine Finset.sum_congr rfl fun m hm => ?_
-  have hmk : m < k := Finset.mem_range.mp hm
-  have hsplit : q ^ (k - 1) = q ^ m * q ^ (k - 1 - m) := by
-    rw [← pow_add]; congr 1; omega
-  have hcancel : qi ^ m * q ^ m = 1 := by
-    rw [← mul_pow, mul_comm, hinv, one_pow]
-  calc
-    q ^ (k - 1 - m) * qi ^ m * q ^ (k - 1)
-        = q ^ (k - 1 - m) * (qi ^ m * q ^ m) * q ^ (k - 1 - m) := by
-          rw [hsplit]; ring
-    _ = (q ^ 2) ^ (k - 1 - m) := by
-          rw [hcancel, mul_one, ← pow_add, ← two_mul, pow_mul]
+`qIntSym q qi k * q^{k-1} = qIntPoly (q^2) k`. -/
+theorem qIntSym_mul_pow_eq_qIntGeo_sq {q qi : R} (hinv : q * qi = 1) (k : ℕ) :
+    qIntSym q qi k * q ^ (k - 1) = qIntPoly (q ^ 2) k :=
+  (mul_comm _ _).trans (QStep.pow_mul_qIntSym hinv k)
 
 /-! ## §3. `D2`: Bar-Invariance of `qIntBal` vs Bar-Covariance of `qIntPoly` over `[CommRing R]` -/
-
-/-- Two-variable bar symmetry: swapping `q ↔ qi` leaves `qIntBalHom` invariant. -/
-theorem qIntBalHom_bar_invariant (q qi : R) (k : ℕ) :
-    qIntBalHom qi q k = qIntBalHom q qi k := by
-  rw [qIntBalHom_eq_qIntHom, qIntBalHom_eq_qIntHom, qIntHom_symm]
 
 /-- **`D2` Part 1 (`qIntBal` is unconditionally bar-invariant over `[CommRing R]`):**
 `[k]_{q⁻¹}^bal = [k]_q^bal`. -/
@@ -316,16 +262,8 @@ section CorpusBridges
 theorem qIntBalUnit_succ {R : Type*} [CommRing R] (q : Rˣ) (n : ℕ) :
     qIntBalUnit q (n + 1) =
       ((q ^ (n : ℤ) : Rˣ) : R) + (↑q⁻¹ : R) * qIntBalUnit q n := by
-  rw [qIntBalUnit_eq_qIntBalHom, qIntBalUnit_eq_qIntBalHom]
-  unfold qIntBalHom
-  rw [Finset.sum_range_succ', Finset.mul_sum, zpow_natCast, Units.val_pow_eq_pow_val]
-  simp only [Nat.sub_zero, pow_zero, mul_one, add_comm]
-  congr 1
-  refine Finset.sum_congr rfl fun m hm => ?_
-  have hmn : m < n := Finset.mem_range.mp hm
-  have hexp : n + 1 - 1 - (m + 1) = n - 1 - m := by omega
-  rw [hexp, pow_succ]
-  ring
+  rw [qIntBalUnit_eq_qIntHom, qIntBalUnit_eq_qIntHom, ← QStep.qIntSym_swap, QStep.qIntSym_succ,
+    QStep.qIntSym_swap, zpow_natCast, Units.val_pow_eq_pow_val, add_comm]
 
 /-- **Exact `[CommRing R]` Bridge to `TLRootOfUnity.qIntBal`:**
 The root-of-unity division-free recurrence in `TLRootOfUnitySMatrixNondegenerate` is

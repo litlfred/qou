@@ -227,7 +227,8 @@ weight `(μ₁ + μ₂ - i, i, 0, …, 0)` in the tensor product `S^{μ₁} ⊗ 
 powers is killed by every `E_p` if and only if it is a multiple of `highVec`. That vector has this
 weight and is not zero.
 
-Cited result: arxiv-math-0009181v3#lemma:6.1 (part; missing: the direct sum decomposition) -/
+The direct sum decomposition of the lemma is `pair_decomposition` in
+`BraidKnotOctonion/QuantumPairDecomposition.lean`. -/
 theorem highest_iff (hq : q * qi = 1) (hu : ∀ r, IsUnit (qintOf q qi (r + 1))) (hn : 1 ≤ n)
     {μ₁ μ₂ i : ℕ} (h1 : i ≤ μ₁) (h2 : i ≤ μ₂) :
     (highVec q qi n μ₁ μ₂ i ∈ pairWeight R n μ₁ μ₂ i ∧

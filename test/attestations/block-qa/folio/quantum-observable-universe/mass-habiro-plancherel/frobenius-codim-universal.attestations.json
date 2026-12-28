@@ -290,6 +290,22 @@
         "reviewed_sha": "9806a6c5c4a13af76b6c01acbf53655c8cf989b3",
         "evidence": "frobenius_codim_central_trace: for central p_lam in an R-algebra A, R-linear tau, c_lam inverse to d_lam*tau(p_lam) and u_lam inverse to d_lam, sum c_lam p_lam is in the centre and tau of it equals sum u_lam; compiles, axioms propext/Quot.sound",
         "notes": "Fraction-free restatement is equivalent under the hypothesis tau(p_lam) != 0 (and dim_q invertible); narrative is the same linearity argument."
+      },
+      {
+        "field_hash": {
+          "md": "b4c39214568c",
+          "ts": "cf75bbd84c07",
+          "lean": "8201fc09efc1",
+          "lean_statement": "95e2b4fe2ab8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "091bbd466cf1795ef6754bc6a5ab9ea9fdc9c141",
+        "notes": "Reviewed 2026-12-28 after the tower terms were written with Li_2^q: statement, proof and Lean agree (bean qou-qz4w)."
       }
     ],
     "proof-rater-strategy-clarity": [

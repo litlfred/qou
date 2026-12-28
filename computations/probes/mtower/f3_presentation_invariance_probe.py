@@ -28,6 +28,13 @@ prod_k R_k = tau(x^+ x)/|tau(x)|^2.
 Run from the repository root:
     python3 computations/probes/mtower/f3_presentation_invariance_probe.py
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from pathlib import Path
 
