@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T20:32:31Z",
- "generatedBy": "preview-index.yml run 52379691814",
+ "generatedAt": "2026-12-28T20:40:16Z",
+ "generatedBy": "preview-index.yml run 52380963302",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,16 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-0h1f1l": {
+   "commit": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
+   "builtAt": "2026-12-28T20:34:25Z",
+   "newPages": 103
+  },
+  "claude-project-thread-kgqssd": {
+   "commit": "733307e8148deaf65d84253cc2cc388ffe9b0d32",
+   "builtAt": "2026-12-28T20:31:58Z",
+   "newPages": 28
+  },
   "claude-project-thread-5nyo59": {
    "commit": "64fb58dcfa9347c62f658b5dac9fe0fc960f2577",
    "builtAt": "2026-12-28T20:28:06Z",
@@ -37,11 +47,6 @@
    "builtAt": "2026-12-28T19:26:56Z",
    "newPages": 69
   },
-  "claude-project-thread-0h1f1l": {
-   "commit": "c61da98300c241db631f9a5fd2d8867e14389489",
-   "builtAt": "2026-12-28T19:22:09Z",
-   "newPages": 103
-  },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
    "builtAt": "2026-12-27T20:41:39Z",
@@ -60,13 +65,31 @@
  },
  "prs": [
   {
+   "number": 21350,
+   "title": "Define intention and observation in the category",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "65891b629f9a1c4cb6d60457497d09a20f508ef6",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2026-12-28T20:39:02Z",
+   "createdAt": "2026-12-28T17:24:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
+   },
+   "preview": "claude-project-thread-kgqssd"
+  },
+  {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "4090528962f8b334df523b473ca9b95b318454cb",
+   "head": "ba699fe649386523a17b0fa4d4b41f22c5e36d7f",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T20:31:47Z",
+   "updatedAt": "2026-12-28T20:38:52Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
@@ -292,23 +315,6 @@
    "author": "litlfred",
    "thread": {},
    "preview": "claude-project-thread-0h1f1l"
-  },
-  {
-   "number": 21350,
-   "title": "Define intention and observation in the category",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "733307e8148deaf65d84253cc2cc388ffe9b0d32",
-   "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2026-12-28T19:00:33Z",
-   "createdAt": "2026-12-28T17:24:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
-   }
   },
   {
    "number": 21317,

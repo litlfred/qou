@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T20:32:31Z",
+  "prov:generatedAtTime": "2026-12-28T20:40:16Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-0h1f1l/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-0h1f1l/_build-record.json"
+      },
+      "slug": "claude-project-thread-0h1f1l",
+      "branch": "claude/project-thread-0h1f1l",
+      "commit": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
+      "builtAt": "2026-12-28T20:34:25Z",
+      "newPages": 103,
+      "pr": 21365,
+      "title": "New chapter: two photons make a particle pair"
+    },
+    {
+      "@id": "./claude-project-thread-kgqssd/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-kgqssd/_build-record.json"
+      },
+      "slug": "claude-project-thread-kgqssd",
+      "branch": "claude/project-thread-kgqssd",
+      "commit": "733307e8148deaf65d84253cc2cc388ffe9b0d32",
+      "builtAt": "2026-12-28T20:31:58Z",
+      "newPages": 28,
+      "pr": 21350,
+      "title": "Define intention and observation in the category"
+    },
     {
       "@id": "./claude-project-thread-5nyo59/",
       "@type": [
@@ -120,23 +154,6 @@
       "newPages": 69,
       "pr": 21360,
       "title": "The pairing of two particles, and the observation chapter"
-    },
-    {
-      "@id": "./claude-project-thread-0h1f1l/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-0h1f1l/_build-record.json"
-      },
-      "slug": "claude-project-thread-0h1f1l",
-      "branch": "claude/project-thread-0h1f1l",
-      "commit": "c61da98300c241db631f9a5fd2d8867e14389489",
-      "builtAt": "2026-12-28T19:22:09Z",
-      "newPages": 103,
-      "pr": 21365,
-      "title": "New chapter: two photons make a particle pair"
     },
     {
       "@id": "./claude-project-thread-l02lr3/",
