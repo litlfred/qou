@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.JensenZeroCounting.LogCountingZeroEq
 import Mathlib.Analysis.Complex.JensenFormula
-import Mathlib.Analysis.Complex.ValueDistribution.CountingFunction
+import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrability.Log
 
 /-!
@@ -28,7 +28,7 @@ theorem jensen_entire_le {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hf0 : f 
       ≤ log M - log ‖f 0‖ := by
   rw [jensen_entire hf hf0 hR]
   have hint : CircleIntegrable (log ‖f ·‖) 0 R :=
-    circleIntegrable_log_norm_meromorphicOn (fun z _ => (hf.analyticAt z).meromorphicAt)
+    MeromorphicOn.circleIntegrable_log_norm (fun z _ => (hf.analyticAt z).meromorphicAt)
   have hle : circleAverage (log ‖f ·‖) 0 R ≤ log M := by
     refine circleAverage_mono_on_of_le_circle hint fun z hz => ?_
     by_cases hz0 : f z = 0

@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Schoenflies.ClosedCut
 import BraidKnotOctonion.Topology.PL.Schoenflies.GlueDisc
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.LocallyConvex.Separation
 
 set_option autoImplicit false
 

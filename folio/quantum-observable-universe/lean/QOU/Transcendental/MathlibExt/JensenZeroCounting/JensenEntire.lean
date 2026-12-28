@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.JensenZeroCounting
 import Mathlib.Analysis.Complex.JensenFormula
-import Mathlib.Analysis.Complex.ValueDistribution.CountingFunction
+import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrability.Log
 
 /-!

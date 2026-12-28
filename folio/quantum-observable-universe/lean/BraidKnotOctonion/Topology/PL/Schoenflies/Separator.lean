@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Seifert.Complex
 import BraidKnotOctonion.Topology.PL.Schoenflies.LatticeShift
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Convex.StdSimplex
 
 set_option autoImplicit false
