@@ -120,4 +120,47 @@ theorem det_square_three_generations (m : Fin 3 → R) (q : Rˣ) :
   rw [massUp_eq_massUpGen_const, massDown_eq_massDownGen_const]
   exact det_square_three_generations_of_generation_weights m _
 
+/-- **Every item of the page on the top row.** The fibre is `R²` with weight basis `v₊, v₋`, on which
+`K` acts by `q, q⁻¹`, `E v₋ = v₊`, `F v₊ = v₋` and `E v₊ = F v₋ = 0`. (1) An `E`-stable part that
+contains `v₋` contains `v₊`, the same with `F`, and the line of `v₋` is not `E`-stable when `1 ≠ 0`.
+(2) Inversion exchanges the two weights. (3) If the strand of each of `n` generations carries an
+`E`-stable part that contains `v₋`, then it carries both lines, and each line occurs `n` times.
+(4) The product of the two determinants is `(m₀ m₁ m₂)²` for any dual weights, in particular for
+`q, q⁻¹`, and it is not negative over an ordered ring. -/
+theorem top_row_every_item (q : Rˣ) :
+    (opK q *ᵥ vPlus = (q : R) • (vPlus : Fin 2 → R) ∧
+      opK q *ᵥ vMinus = ((q⁻¹ : Rˣ) : R) • (vMinus : Fin 2 → R) ∧
+      opE *ᵥ (vMinus : Fin 2 → R) = vPlus ∧ opF *ᵥ (vPlus : Fin 2 → R) = vMinus ∧
+      opE *ᵥ (vPlus : Fin 2 → R) = 0 ∧ opF *ᵥ (vMinus : Fin 2 → R) = 0) ∧
+    ((∀ W : Submodule R (Fin 2 → R), (∀ v ∈ W, opE *ᵥ v ∈ W) → vMinus ∈ W → vPlus ∈ W) ∧
+      (∀ W : Submodule R (Fin 2 → R), (∀ v ∈ W, opF *ᵥ v ∈ W) → vPlus ∈ W → vMinus ∈ W) ∧
+      ((1 : R) ≠ 0 →
+        ¬ ∀ v ∈ Submodule.span R {(vMinus : Fin 2 → R)}, opE *ᵥ v ∈ Submodule.span R {vMinus})) ∧
+    (let wt : Fin 2 → Rˣ := ![q, q⁻¹]
+      ∀ i, (wt i)⁻¹ = wt (Equiv.swap 0 1 i)) ∧
+    (∀ (n : ℕ) (W : Fin n → Submodule R (Fin 2 → R)),
+      (∀ k, ∀ v ∈ W k, opE *ᵥ v ∈ W k) → (∀ k, vMinus ∈ W k) →
+      (∀ k (i : Fin 2), (![vPlus, vMinus] : Fin 2 → Fin 2 → R) i ∈ W k) ∧
+      ∀ i : Fin 2, (Finset.univ.filter (fun p : Fin n × Fin 2 => p.2 = i)).card = n) ∧
+    (∀ (m : Fin 3 → R) (x : Fin 3 → Rˣ),
+      (massUpGen m x).det * (massDownGen m x).det = (m 0 * m 1 * m 2) ^ 2) ∧
+    (∀ m : Fin 3 → R,
+      (massUp m (q : R)).det * (massDown m ((q⁻¹ : Rˣ) : R)).det = (m 0 * m 1 * m 2) ^ 2) ∧
+    ∀ {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] (m : Fin 3 → S)
+      (x : Fin 3 → Sˣ), 0 ≤ (massUpGen m x).det * (massDownGen m x).det := by
+  refine ⟨⟨K_vPlus q, K_vMinus q, E_vMinus, F_vPlus, ?_, ?_⟩,
+    ⟨up_mem_of_down_mem, down_mem_of_up_mem, fun h => ?_⟩, ?_, fun n W hE hd => ⟨fun k i => ?_, ?_⟩,
+    det_square_three_generations_of_generation_weights, fun m => det_square_three_generations m q,
+    fun m x => ?_⟩
+  · ext i; fin_cases i <;> simp [opE, vPlus, dotProduct, Fin.sum_univ_two, mulVec]
+  · ext i; fin_cases i <;> simp [opF, vMinus, dotProduct, Fin.sum_univ_two, mulVec]
+  · haveI : Nontrivial R := ⟨1, 0, h⟩
+    exact down_line_not_E_stable
+  · intro wt i; fin_cases i <;> simp [wt]
+  · fin_cases i
+    · exact up_mem_of_down_mem (W k) (hE k) (hd k)
+    · exact hd k
+  · exact flavour_counts_equal n
+  · rw [det_square_three_generations_of_generation_weights]; exact sq_nonneg _
+
 end QOU.StandardModel.QuarkWords

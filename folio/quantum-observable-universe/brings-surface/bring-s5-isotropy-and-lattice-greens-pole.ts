@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:bring-s5-isotropy-and-lattice-greens-pole",
   lean: {
-    ref: "qou:QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64.joint_n64_n65_w4_isotropic_dispersion_and_pole",
+    ref: "qou:QOU.StandardModel.BringS5IsotropyEveryItem.bring_isotropy_green_every_item",
     validation: "leanok",
   },
   title:
@@ -36,6 +36,7 @@ export default theorem({
     "correlation-length",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.BringS5IsotropyEveryItem.bring_isotropy_green_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21250." },
     {
       kind: "status",
       date: "2026-12-17",

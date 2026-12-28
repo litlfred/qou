@@ -489,4 +489,48 @@ theorem rydberg_scale_balance_statement
     rwa [← mul_assoc] at this
   · rw [scaleEnergy_at_min _ _ h2 hK hκu, mul_assoc]
 
+/-- **Every item of the page on the content ladder.** Let `F` be a field, `q ≠ 0` not a root of
+unity, and `a ≥ b ≥ 0` with `a + b = n + 1`. In the Hecke algebra on `n + 1` strands the product of
+the Murphy elements `L 0 = 1`, `L (i + 1) = σ i · L i · σ i` is the full twist, it is central, and it
+acts on the seminormal representation of the diagram `(a, b)` by `q ^ (2 c)`, with `c` the sum of the
+contents. With `k = a + b` and `m = a − b + 1`: `4 c − k² + 4 k + 1 = m²`; and every `m ≥ 1` occurs,
+at the diagram `(m − 1)`. -/
+theorem content_ladder_every_item :
+    (∀ {F : Type*} [CommRing F] (hF : IsField F),
+      letI := hF.toField
+      ∀ (q : F) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
+        (a b n : ℕ) (hab : b ≤ a), a + b = n + 1 →
+        ∃ hN : (YoungDiagram.ofRowLens [a, b] (by simpa using hab)).cells.card = n + 1,
+        (QOU.SchurWeyl.qJM F q q⁻¹ n 0 = 1 ∧ ∀ i : Fin n, QOU.SchurWeyl.qJM F q q⁻¹ n (i + 1) =
+          QOU.SchurWeyl.Hecke.σ F q q⁻¹ n i * QOU.SchurWeyl.qJM F q q⁻¹ n i *
+            QOU.SchurWeyl.Hecke.σ F q q⁻¹ n i) ∧
+        QOU.SchurWeyl.murphyProd F q q⁻¹ n n = QOU.SchurWeyl.FullTwist.fullTwist F q q⁻¹ n n ∧
+        (∀ x, Commute (QOU.SchurWeyl.murphyProd F q q⁻¹ n n) x) ∧
+        QOU.SchurWeyl.SeminormalRep.seminormalRep q hq0 hq2 n hN
+          (QOU.SchurWeyl.murphyProd F q q⁻¹ n n) = (q ^ (2 * contentSum a b)) • 1) ∧
+    (∀ a b : ℕ, contentSum a b = ∑ j ∈ range a, (j : ℤ) + ∑ j ∈ range b, ((j : ℤ) - 1) ∧
+      4 * contentSum a b - ((a : ℤ) + b) ^ 2 + 4 * ((a : ℤ) + b) + 1 = ((a : ℤ) - b + 1) ^ 2) ∧
+    ∀ m : ℕ, 1 ≤ m →
+      4 * contentSum (m - 1) 0 - ((m - 1 : ℕ) : ℤ) ^ 2 + 4 * ((m - 1 : ℕ) : ℤ) + 1 = (m : ℤ) ^ 2 := by
+  refine ⟨fun {F} _ hF => ?_, fun a b => ⟨rfl, four_contentSum_two_row a b⟩, fun m hm => ?_⟩
+  · letI := hF.toField
+    intro q hq0 hq2 a b n hab h
+    have hN : (YoungDiagram.ofRowLens [a, b] (by simpa using hab)).cells.card = n + 1 := by
+      have h0 := QOU.SchurWeyl.MurphyTwoRow.sum_cellsOfRowLens [a, b] 0
+      have h1 := QOU.SchurWeyl.MurphyTwoRow.sum_cellsOfRowLens [a, b] 1
+      simp [List.mapIdx_cons, Finset.sum_sub_distrib] at h0 h1
+      change (YoungDiagram.cellsOfRowLens [a, b]).card = n + 1
+      have h2 : ((YoungDiagram.cellsOfRowLens [a, b]).card : ℤ) = n + 1 := by
+        linarith
+      exact_mod_cast h2
+    have e := QOU.SchurWeyl.FullTwist.fullTwist_eq_murphyProd F q q⁻¹ n n le_rfl
+    refine ⟨hN, ⟨?_, fun i => ?_⟩, e.symm, fun x => ?_, ?_⟩
+    · rw [QOU.SchurWeyl.qJM]
+    · rw [QOU.SchurWeyl.qJM, dif_pos i.2]
+    · rw [← e]; exact QOU.SchurWeyl.FullTwist.fullTwist_central F q q⁻¹ n x
+    · exact (murphyProd_twoRow_pauli q hq0 hq2 a b n hab hN).1
+  · have := four_contentSum_two_row (m - 1) 0
+    push_cast [Nat.cast_sub hm] at this ⊢
+    linear_combination this
+
 end QOU.Observations.RydbergContentLadder
