@@ -10,7 +10,7 @@ tags:
     - dirac
     - time
 created_at: 2026-12-28T17:35:00Z
-updated_at: 2026-12-28T18:14:00Z
+updated_at: 2026-12-28T19:31:41Z
 parent: b9cj
 targets:
     - 'def:super-time'
@@ -30,3 +30,5 @@ Open:
 Do not close while any of these is open.
 
 2026-12-28, item 1, partial answer (Lean in the project folder supertime-2026-12-28/QKostantClock.lean, not on main): the block's hypotheses do not relate D₊D₋ to D₋D₊. With q₂⁻¹D₊D₋ − q₂D₋D₊ = 4∂(1 + k), k = 1 − (q₂ − q₂⁻¹)∂, and only then, the two blocks agree after the weights q₂^(±1) are removed, and D² − 1 = 4·(Casimir)·(total weight). A relation linear in ∂ fails on label 2. Open: whether the paper adopts this relation (owner); the Casimir value for every label (checked for labels 0 to 3).
+
+2026-12-28 19:35Z: #21358 merged. Item 1: the owner chose "Add it as a new result" (card, 18:28Z). prop:q-kostant-square-casimir states the square with the relation as a hypothesis, and the Casimir value for every label is proved (QKostantSquare.lean); draft PR #21384. Still open in item 1: deriving the relation from the calculus or the Lagrangian.
