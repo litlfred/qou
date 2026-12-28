@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/pair-production/pair-transcription",
+    "path": "folio/quantum-observable-universe/pair-production/pair-transcription"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "00dcf3295e97",
+          "ts": "88a97e4f58c4",
+          "lean": "862a45d30088",
+          "lean_statement": "730b913413bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c73554f445c3129eca321c93ea37802ae9cd495",
+        "evidence": "map_pairOf: same equation with the oplax structure map delta, for a strong monoidal functor."
+      }
+    ]
+  }
+}
