@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-covariant-laplacian-multiplicity"
   ],
+  "leanRef": "qou:Coalgebra.covariant_every_item",
   "text": "p1-spectral-sobolev-proof.md",
   "provenance": "authored"
 }

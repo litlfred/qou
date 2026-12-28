@@ -874,6 +874,24 @@
         "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
         "evidence": "Proof prose parses aloud."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1ab1245bd7f8",
+          "ts": "19c22ef3a625",
+          "lean": "36db5c96ce1a",
+          "lean_statement": "c338ae127dc1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0804733f3edd338a969f76e3b1a08d78fc5550e9",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

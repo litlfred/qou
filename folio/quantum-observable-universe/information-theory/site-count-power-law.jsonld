@@ -25,7 +25,7 @@
     "equation-of-state",
     "obstruction"
   ],
-  "leanRef": "qou:QOU.Information.SiteCountPowerLaw.power_law",
+  "leanRef": "qou:QOU.Information.SiteCountPowerLaw.power_law_every_item",
   "text": "site-count-power-law.md",
   "provenance": "authored"
 }

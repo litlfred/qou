@@ -32,7 +32,7 @@
     "component",
     "filtration"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.ComponentVacuum.component_vacuum",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.ComponentVacuum.component_vacuum_every_item",
   "text": "component-vacuum-sheaf.md",
   "provenance": "authored"
 }
