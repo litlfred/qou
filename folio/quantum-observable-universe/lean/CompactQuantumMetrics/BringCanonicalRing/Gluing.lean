@@ -42,7 +42,7 @@ theorem param_X_pow_mul_injective (i : Fin 2) (n : ℕ) {r s : BringRing k}
     funext p q
     have e := congrFun (congrFun h' p) q
     ext d
-    have := congrArg (coeff (Finsupp.single i n + d)) e
+    have := congrArg (fun r => r.coeff (Finsupp.single i n + d)) e
     simpa [X_pow_eq_monomial, coeff_monomial_mul] using this
   rw [this]
 
@@ -148,7 +148,7 @@ theorem exists_clear (f : BringRing k →ₐ[k] Polynomial (Chart k)) (z : Bring
     | add p q hp hq => rw [map_add, map_add]; exact add _ _ hp hq
     | mul_X p i hp =>
       rw [map_mul, map_mul]
-      exact mul _ _ hp ⟨1, x i, by rw [hx, pow_one, mul_comm]; rfl⟩
+      exact mul _ _ hp ⟨1, x i, by rw [hx, pow_one]; exact mul_comm (Polynomial.C (cx k i)) Polynomial.X⟩
   induction F using Polynomial.induction_on' with
   | add p q hp hq => exact add _ _ hp hq
   | monomial n c =>
