@@ -1,6 +1,9 @@
 import BraidKnotOctonion.TorusKnotColouredJones.TorusTrace
 import MathlibExt.TorusJones.Morton
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The coloured Jones polynomial of a torus knot: the formula of Rosso-Jones and Morton
 
@@ -142,7 +145,6 @@ theorem jonesPoly_mul_qdim (d n : ℕ) (b : BraidGroup n) :
     spec sU (jonesPoly (d + 1) ⟨n, b⟩ * qdim (d + 1)) =
       spec sU (T (-(cas d * writhe n b))) * tr ((rp d n b).1 * tens (slEnh d).mu (n + 1)) := by
   have h1 := congrArg (fun f => tr (f * tens (slEnh d).mu 1)) (slEnh_openInv d n b)
-  dsimp only at h1
   rw [smul_mul_assoc, one_mul, map_smul, tr_slMu, smul_eq_mul, Enhanced.openInv, smul_mul_assoc, map_smul, smul_eq_mul, ← tr_openTr] at h1
   rw [map_mul]
   refine Eq.trans ?_ (h1.symm.trans ?_)
@@ -207,9 +209,9 @@ theorem sum_rj {s t : ℕ} (h : Good s t) (d n m : ℕ) (hs : n + 1 = s ∧ m = 
   rw [sum_congr rfl fun x _ => hr x]
   obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := hs
   · exact sum_exp h d (fun y => ex d n m y + (2 - 2 * (n + 1) * y)) (fun y => ex d n m y + (2 * (n + 1) * y - 2)) _
-      (fun y => by dsimp only; rw [ex]; push_cast; ring) (.inl fun y => by dsimp only; rw [ex]; push_cast; ring)
+      (fun y => by rw [ex]; push_cast; ring) (.inl fun y => by rw [ex]; push_cast; ring)
   · exact sum_exp h d (fun y => ex d n m y + (2 - 2 * (n + 1) * y)) (fun y => ex d n m y + (2 * (n + 1) * y - 2)) _
-      (fun y => by dsimp only; rw [ex]; push_cast; ring) (.inr fun y => by dsimp only; rw [ex]; push_cast; ring)
+      (fun y => by rw [ex]; push_cast; ring) (.inr fun y => by rw [ex]; push_cast; ring)
 
 /-- **The coloured Jones polynomial of the torus knot `T(s,t)`, `1 < s < t` coprime, is Morton's polynomial at `q = T^4`**, for the
 closed braid on `s` strands and for the one on `t` strands, in every colour `d + 1`. -/
@@ -229,7 +231,7 @@ theorem jonesPoly_eq_torusJones {s t : ℕ} (h : Good s t) (d n m : ℕ) (hs : n
       T (-(2 * ((d + 1 : ℕ) : ℤ))) * (T (4 * ((d + 1 : ℕ) : ℤ)) - 1) := by
     rw [mul_sub, ← T_add, mul_one]; congr 2; ring
   have h6 : (T (2 * ((d + 1 : ℕ) : ℤ)) : ℤ[T;T⁻¹]) - T (-(2 * ((d + 1 : ℕ) : ℤ))) ≠ 0 := fun h0 => by
-    have h7 := Finsupp.single_left_injective (one_ne_zero (α := ℤ)) (sub_eq_zero.1 h0)
+    have h7 := AddMonoidAlgebra.single_left_injective (one_ne_zero (α := ℤ)) (sub_eq_zero.1 h0 : T _ = T _)
     omega
   refine spec_injective (mul_right_cancel₀ ((map_ne_zero_iff _ spec_injective).2 h6) ?_)
   rw [← map_mul, ← map_mul, h3, h5]

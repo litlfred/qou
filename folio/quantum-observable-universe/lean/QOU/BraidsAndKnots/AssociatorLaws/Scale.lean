@@ -2,6 +2,9 @@ import MathlibExt.TranscendentalAdjoint
 import QOU.BraidsAndKnots.AssociatorLaws.Nilpotent
 import QOU.BraidsAndKnots.AssociatorLaws.Twist
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Deforming along a multiple of an infinitesimal braiding
 
@@ -84,30 +87,33 @@ def AdmFamily.ofScale {Ψ : CatAssociator C} {I : InfBraiding C} (F : TensorFami
   t_mem X Y := ⟨I.t X Y, F.t_mem X Y, rfl⟩
   right_mem Z _ h := by
     obtain ⟨A, hA, rfl⟩ := h
-    exact ⟨_, F.right_mem Z hA, (MonoidalLinear.smul_whiskerRight c _ Z).symm⟩
+    exact ⟨_, F.right_mem Z hA, End.ext (MonoidalLinear.smul_whiskerRight c _ Z).symm⟩
   left_mem W _ _ h := by
     obtain ⟨A, hA, rfl⟩ := h
-    exact ⟨_, F.left_mem W hA, (MonoidalLinear.whiskerLeft_smul W c _).symm⟩
+    exact ⟨_, F.left_mem W hA, End.ext (MonoidalLinear.whiskerLeft_smul W c _).symm⟩
   assoc_mem {X Y Z} _ h := by
     obtain ⟨A, hA, rfl⟩ := h
     refine ⟨_, F.assoc_mem hA, ?_⟩
-    change c • ((α_ X Y Z).hom ≫ (show X ⊗ Y ⊗ Z ⟶ X ⊗ Y ⊗ Z from A) ≫ (α_ X Y Z).inv) =
-      (α_ X Y Z).hom ≫ (c • (show X ⊗ Y ⊗ Z ⟶ X ⊗ Y ⊗ Z from A)) ≫ (α_ X Y Z).inv
+    refine End.ext ?_
+    change c • ((α_ X Y Z).hom ≫ A.asHom ≫ (α_ X Y Z).inv) =
+      (α_ X Y Z).hom ≫ (c • A.asHom) ≫ (α_ X Y Z).inv
     rw [Linear.smul_comp, Linear.comp_smul]
 
 /-- A multiple of an infinitesimal twist is an infinitesimal twist of the multiple. -/
 def InfTwist.scale {I : InfBraiding C} (T : InfTwist I) (c : R) : InfTwist (I.scale c) where
-  c X := c • (show X ⟶ X from T.c X)
+  c X := c • T.c X
   natural f := by
     change (c • _) ≫ f = f ≫ (c • _)
-    rw [Linear.smul_comp, Linear.comp_smul, T.natural]
+    rw [Linear.smul_comp, Linear.comp_smul]
+    exact congrArg (c • ·) (T.natural f)
   tensor X Y := by
-    have h : (show X ⊗ Y ⟶ X ⊗ Y from T.c (X ⊗ Y)) = (show X ⟶ X from T.c X) ▷ Y +
-        X ◁ (show Y ⟶ Y from T.c Y) + ((show X ⊗ Y ⟶ X ⊗ Y from I.t X Y) +
-          (show X ⊗ Y ⟶ X ⊗ Y from I.t X Y)) := T.tensor X Y
-    change c • (show X ⊗ Y ⟶ X ⊗ Y from T.c (X ⊗ Y)) =
-      (c • (show X ⟶ X from T.c X)) ▷ Y + X ◁ (c • (show Y ⟶ Y from T.c Y)) +
-        (c • (show X ⊗ Y ⟶ X ⊗ Y from I.t X Y) + c • (show X ⊗ Y ⟶ X ⊗ Y from I.t X Y))
+    have h : (T.c (X ⊗ Y)).asHom = (T.c X).asHom ▷ Y +
+        X ◁ (T.c Y).asHom + ((I.t X Y).asHom +
+          (I.t X Y).asHom) := congrArg End.asHom (T.tensor X Y)
+    refine End.ext ?_
+    change c • (T.c (X ⊗ Y)).asHom =
+      (c • (T.c X).asHom) ▷ Y + X ◁ (c • (T.c Y).asHom) +
+        (c • (I.t X Y).asHom + c • (I.t X Y).asHom)
     rw [h, smul_add, smul_add, smul_add, MonoidalLinear.smul_whiskerRight,
       MonoidalLinear.whiskerLeft_smul]
 
