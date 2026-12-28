@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/wilf-zeilberger-1992",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "An algorithmic proof theory for hypergeometric (ordinary and \"q\") multisum/integral identities",
+  "dcterms:creator": [
+    "Wilf, Herbert S.",
+    "Zeilberger, Doron"
+  ],
+  "dcterms:issued": "1992",
+  "dcterms:isPartOf": "Inventiones Mathematicae",
+  "bibo:volume": "108",
+  "bibo:issue": "2",
+  "bibo:pages": "575-634",
+  "dcterms:identifier": "https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/multiwz.html"
+}

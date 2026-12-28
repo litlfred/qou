@@ -1,0 +1,21 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-valley-stability.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-1luign",
+    "sha": "78ac8fdfff13076169a15213ee05712f74e70f43",
+    "pr": "claude/project-thread-1luign",
+    "run": "52233710874"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-valley-stability",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-valley-stability",
+      "path": "simulators/valley_stability.html",
+      "assetRole": "simulator",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/simulators"
+    }
+  ]
+}

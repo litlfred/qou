@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/rothe2012",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Lattice Gauge Theories: An Introduction",
+  "dcterms:creator": [
+    "Rothe, Heinz J."
+  ],
+  "dcterms:issued": "2012",
+  "dcterms:publisher": "World Scientific",
+  "bibo:doi": "10.1142/8229",
+  "dcterms:identifier": "https://library.oapen.org/handle/20.500.12657/50492"
+}

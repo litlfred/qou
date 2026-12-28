@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/oganessian2006",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Synthesis of the isotopes of elements 118 and 116 in the 249Cf and 245Cm+48Ca fusion reactions",
+  "dcterms:creator": [
+    "Oganessian, Yu. Ts."
+  ],
+  "dcterms:issued": "2006-10-09",
+  "dcterms:isPartOf": "Physical Review C",
+  "bibo:volume": "74",
+  "bibo:issue": "4",
+  "bibo:pages": "044602",
+  "dcterms:identifier": "https://www.osti.gov/biblio/936490"
+}

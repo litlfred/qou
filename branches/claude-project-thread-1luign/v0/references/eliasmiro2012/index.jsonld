@@ -1,0 +1,33 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/eliasmiro2012",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Stabilization of the electroweak vacuum by a scalar threshold effect",
+  "dcterms:creator": [
+    "Elias-Miró, Joan",
+    "Espinosa, José R.",
+    "Giudice, Gian F.",
+    "Lee, Hyun Min",
+    "Strumia, Alessandro"
+  ],
+  "dcterms:issued": "2012",
+  "dcterms:isPartOf": "Journal of High Energy Physics",
+  "bibo:volume": "2012",
+  "bibo:issue": "06",
+  "bibo:pages": "031",
+  "bibo:doi": "10.1007/JHEP06(2012)031",
+  "dcterms:identifier": "https://doi.org/10.1007/JHEP06(2012)031"
+}
