@@ -110,6 +110,23 @@
         "reviewed_at": "2026-12-07T18:49:42.701Z",
         "reviewed_sha": "c225f16096f509bfaf74e38fb46aa7f35d437791",
         "notes": "Narrative proof rewritten to follow the lean.ref declaration step by step; Lean verified sorry-free (PR #13059)."
+      },
+      {
+        "field_hash": {
+          "md": "daf5425d8cfc",
+          "ts": "aafb2a8d9d3c",
+          "lean": "1d8949545791",
+          "lean_statement": "5820a5cd2421"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "02f09f2f47c5f24aeb738dec39a5f690bd19f600",
+        "evidence": "adelic_reeb_order_additive",
+        "notes": "Only the setup sentence changed: the local order is taken with respect to a scalar. The Lean theorem is over an abstract value group."
       }
     ],
     "proof-statement-integrity": [
