@@ -14,7 +14,7 @@ canonical element (`DualSystem.sum_cp`) turns `∑_w Δ(F_w) ⊗ E'_{b_w}` into 
 up to the powers of `q` that `κ⁻¹` produces when it passes `E'_{b_v}`. For the second statement, `R₁₂` turns
 `Δ(F_x)` into `Δ^op(F_x)`, so it turns `R_{ρ⊗σ,τ} = R₁₃ R₂₃` into `R₂₃ R₁₃`. ∎
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §4.2, §32.2
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §4.2, §32.2
 -/
 
 open TensorProduct

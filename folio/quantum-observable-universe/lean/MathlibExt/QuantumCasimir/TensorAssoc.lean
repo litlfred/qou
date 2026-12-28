@@ -9,7 +9,7 @@ import MathlibExt.QuantumCasimir.RMatrixFiniteType
 * `QWt.Comm`, `Comm.left`, `Comm.right`, `Comm.conj`: operators that commute with the action of the quantum group, on
   tensor products and along isomorphisms.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §3.1
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §3.1
 -/
 
 open TensorProduct
