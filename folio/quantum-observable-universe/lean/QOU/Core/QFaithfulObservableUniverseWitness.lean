@@ -18,8 +18,9 @@ import Mathlib.Tactic.Ring
 This module constructs a genuine, non-vacuous, **`q`-faithful** witness of
 `QOU.QuantumObservableUniverse.{w + 1, w, w} R` over **any** nontrivial commutative
 Noetherian ring `R` with a unit `q` (`unitQOU`).  For `q ^ 2 ≠ 1` its fundamental object is
-two-strand chiral, which gives `prop:quantum-observable-universe-exists`
-(`QOU.Core.QuantumObservableUniverse.exists_instance`).
+two-strand chiral (`QOU.Core.QuantumObservableUniverse.exists_instance`).  The Hopf–Haar object `M₂(R)`
+has a Frobenius form, and no invariant integral; `prop:quantum-observable-universe-exists`, which asks for
+one, is `QOU.GroupAlgebraObservableUniverse.exists_qouModel`.
 
 ## Resolution of the Four `2026-11-27` Structural Obstructions
 
@@ -2798,7 +2799,7 @@ namespace QOU.Core
 /-- **Existence of a quantum observable universe.**  Over a commutative Noetherian ring `R` with a
 unit `q` such that `q ^ 2 ≠ 1`, the model `QOU.QFaithfulWitness.unitQOU R q` is a quantum observable
 universe with twist `q` on its fundamental object, and it is two-strand chiral (condition 5).
-Library entry point for `quantum-observable-universe-exists.ts`. -/
+The model with an invariant Haar integral is `QOU.GroupAlgebraObservableUniverse.exists_qouModel`. -/
 theorem QuantumObservableUniverse.exists_instance
     (R : Type w) [CommRing R] [IsNoetherianRing R] (q : Rˣ) (hq : (q : R) ^ 2 ≠ 1) :
     ∃ Q : QOU.QuantumObservableUniverse.{w + 1, w, w} R,
