@@ -34,7 +34,7 @@ So an amplitude `A` of braid words is `singleLevelMass` as soon as it is
 `[2]^n`, the mass of `def:mass-identity` is the Markov trace, which has these properties: on the Frobenius algebra
 `V^{⊗n} ⊗ (V^{⊗n})*` the mass of the cycle that names an operator is its closed trace
 (`MathlibExt.InternalEndFrobenius.mass_is_closed_trace`), and for a braid this is `[2]^n` times the
-Markov trace (`QOU.PreTranscription.T3BraidMassTrace.mass_eq_markov`).
+Markov trace (`BraidKnotOctonion.BraidMassTrace.mass_eq_markov`).
 
 No Hopf or weak Hopf counit is used: `MarkovQuotientCounit.no_algHom_eq_quotTrace` rules out the
 trace being a bialgebra counit on `H_n/rad`.  No order and no absolute value enters.

@@ -23,7 +23,7 @@ stated that the two agree on a braid. This file states and proves it.
   image.
 
 That the mass is linear in the operator of the braid, being its closed trace, is
-`QOU.PreTranscription.T3BraidMassTrace.mass_name`. The site weight `(1, q²)` is the Jimbo weight that the peel forces (`peel_forces_physical_weight`), not a choice
+`BraidKnotOctonion.BraidMassTrace.mass_name`. The site weight `(1, q²)` is the Jimbo weight that the peel forces (`peel_forces_physical_weight`), not a choice
 made here.
 
 Base ring (§7c): the identification with the Jimbo trace is stated over any commutative ring

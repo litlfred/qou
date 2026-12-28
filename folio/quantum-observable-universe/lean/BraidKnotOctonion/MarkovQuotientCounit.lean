@@ -49,7 +49,7 @@ mass integrand `Ψ = (∫ ⊗ id) ∘ Δ` is the identity by the counit law
 
 `singleLevelMass` is the descended trace on `H_n/rad`.  It is a **definition**, with values in the
 field: no absolute value is taken.  Up to the factor `[2]^n` it is the mass of the cycle that names
-the operator of the braid (`QOU.PreTranscription.T3BraidMassTrace.mass_eq_markov`).  The lemmas below say
+the operator of the braid (`BraidKnotOctonion.BraidMassTrace.mass_eq_markov`).  The lemmas below say
 that it agrees with `wtrace` on representatives and does not see the radical.
 
 ## What this file does NOT do
