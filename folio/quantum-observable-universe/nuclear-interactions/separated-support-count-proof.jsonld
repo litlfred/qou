@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-separated-support-count"
   ],
-  "leanRef": "qou:QOU.Interactions.SeparatedSupportCount.word_injOn",
+  "leanRef": "qou:QOU.Interactions.SeparatedSupportCount.separated_support_every_item",
   "text": "separated-support-count-proof.md",
   "provenance": "authored"
 }

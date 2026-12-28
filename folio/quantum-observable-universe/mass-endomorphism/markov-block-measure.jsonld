@@ -25,7 +25,7 @@
     "block-measure",
     "normalisation"
   ],
-  "leanRef": "qou:QOU.MassTheory.BlockMeasure.FrobeniusPairingData.trM_eq_expectation",
+  "leanRef": "qou:QOU.MassTheory.BlockMeasure.FrobeniusPairingData.block_measure_every_item",
   "text": "markov-block-measure.md",
   "provenance": "authored"
 }

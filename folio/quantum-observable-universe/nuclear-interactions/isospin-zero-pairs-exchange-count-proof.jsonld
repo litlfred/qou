@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-isospin-zero-pairs-exchange-count"
   ],
-  "leanRef": "qou:QOU.Nuclear.IsospinExchange.pairDefect_of_lowerOp_eq_zero",
+  "leanRef": "qou:QOU.Nuclear.IsospinExchange.isospin_pairs_every_item",
   "text": "isospin-zero-pairs-exchange-count-proof.md",
   "provenance": "authored"
 }
