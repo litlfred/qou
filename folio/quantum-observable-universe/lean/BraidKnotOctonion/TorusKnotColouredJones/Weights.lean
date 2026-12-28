@@ -2,6 +2,9 @@ import BraidKnotOctonion.TorusKnotColouredJones.LaurentTrace
 import BraidKnotOctonion.TorusKnotColouredJones.Transport
 import BraidKnotOctonion.TorusKnotColouredJones.WeightTraces
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Torus braids are maps of modules, and their weight traces are Laurent polynomials
 
