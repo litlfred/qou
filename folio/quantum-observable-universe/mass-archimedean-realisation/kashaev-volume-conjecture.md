@@ -8,25 +8,24 @@ $$
   2\pi \cdot \lim_{N \to \infty}
   \frac{\log \lvert J_N(K)\rvert}{N},
   \qquad
-  J_N(K)\big\vert_{q = \exp(2\pi i / N)},
+  J_N(K)\big\vert_{q = \exp(2\pi i / N)}.
 $$
 
-with the convention that the right-hand side vanishes when $K$ is not
-hyperbolic. KVC was conjectured by Kashaev [`kashaev1997`] and reformulated
+The conjecture says nothing about knots that are not hyperbolic. Their hyperbolic volume is $0$ by convention, but the limit need not be $0$: for a
+[connected sum of $d$ figure-eight knots](#thm:coloured-jones-connected-sum-volume) it is $d\,\mathrm{Vol}(4_1)$. KVC was conjectured by Kashaev [`kashaev1997`] and reformulated
 in terms of the colored Jones polynomial by Murakami–Murakami
 [`murakami-murakami2001`]. It is **open in general**. For the Kashaev invariant it is proved for
 the figure-eight knot $4_1$ \cite{andersen-hansen2006} and the Borromean
 rings \cite{garoufalidis-le-2011, vanderveen2008},
-for $5_2$ \cite{ohtsuki2016}, for the knots $6_1, 6_2, 6_3$
+for $5_2$ (\cite{ohtsuki2016}, with [another proof here](#thm:volume-conjecture-five-two)), for the knots $6_1, 6_2, 6_3$
 \cite{ohtsuki-yokota2018}, for the hyperbolic knots with seven crossings
 \cite{ohtsuki2017-seven-crossings}, and for the twist knots
 $\mathcal{K}_p$ with $p \geq 6$ \cite[Cor. 1.4]{chen-zhu-twist-knots-ii-2023}.
-These proofs give a full asymptotic expansion whose leading term is the
+The cited proofs give a full asymptotic expansion whose leading term is the
 volume together with the Chern–Simons invariant, modulo
 $\pi^2\sqrt{-1}\,\mathbb{Z}$. Torus knots are not hyperbolic; for them the
 Kashaev invariant [grows at most like $N^{3/2}$](#thm:torus-knot-kashaev-invariants)
-\cite{kashaev-tirkkonen2014}, so the limit is $0$, which is the vanishing
-right-hand side.
+\cite{kashaev-tirkkonen2014}, so the limit is $0$.
 
 Inside QOU, KVC is the consistency statement that the archimedean
 realisation functor $\tau_{\mathrm{arch}} = \pi_\infty \circ \tau$
