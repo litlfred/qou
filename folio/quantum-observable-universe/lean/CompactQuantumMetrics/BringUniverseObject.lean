@@ -1,11 +1,13 @@
 import CompactQuantumMetrics.OqSU2ObservableUniverse
 import QOU.BringsSurface.DescartesTheorem
+import QOU.MathlibExt.BringGenus.Coordinate
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
 /-!
 # The Bring universe exists
 
 `bring_curve_exists`: over an algebraically closed field of characteristic zero the function field
-`k(x)(t)`, `t⁵ x² (x - 1) = -(x + 1)`, has genus 4 and a faithful action of `S₅`, so the category of the
+of Bring's curve has genus 4 and a faithful action of `S₅`, so the category of the
 Descartes theorem is not empty.
 
 `descartes_every_item`: the Descartes theorem for universes over `O_q(SU(2))`, together with the existence of
@@ -22,56 +24,16 @@ namespace QOU.BringsSurface.BringUniverseObject
 
 open DescartesTheorem UniverseGaugeCategory
 
-/-- The function field `k(x)(t)` with `t⁵ x² (x - 1) = -(x + 1)`. -/
-theorem exists_model (k : Type u) [Field k] :
-    ∃ (F : Type u) (_ : Field F) (_ : Algebra k F) (x t : F), IsBringModel k x t := by
-  haveI : Fact (Irreducible (X ^ 5 - C (bringFun k))) := ⟨irreducible_bring k⟩
-  let F := AdjoinRoot (X ^ 5 - C (bringFun k))
-  letI : Algebra k F := ((algebraMap (RatFunc k) F).comp (algebraMap k (RatFunc k))).toAlgebra
-  haveI : IsScalarTower k (RatFunc k) F := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let j := algebraMap (RatFunc k) F
-  let t : F := AdjoinRoot.root _
-  have ht : t ^ 5 = j (bringFun k) := by
-    have h := AdjoinRoot.eval₂_root (X ^ 5 - C (bringFun k))
-    rw [eval₂_sub, eval₂_X_pow, eval₂_C] at h
-    exact sub_eq_zero.1 h
-  refine ⟨F, inferInstance, inferInstance, j RatFunc.X, t, ?_, ?_, ?_⟩
-  · exact (transcendental_algebraMap_iff j.injective).2 RatFunc.transcendental_X
-  · rw [ht, ← map_one j, ← map_sub, ← map_pow, ← map_mul, ← map_mul, bringFun_mul, map_neg, map_add]
-  · rw [eq_top_iff]
-    set E := IntermediateField.adjoin k {j RatFunc.X, t} with hE
-    have hx : j RatFunc.X ∈ E := IntermediateField.subset_adjoin _ _ (by simp)
-    have htE : t ∈ E := IntermediateField.subset_adjoin _ _ (by simp)
-    have hp : ∀ p : k[X], j (algebraMap k[X] (RatFunc k) p) ∈ E := fun p => by
-      induction p using Polynomial.induction_on' with
-      | add p q hp hq => rw [map_add, map_add]; exact add_mem hp hq
-      | monomial n a =>
-        rw [← C_mul_X_pow_eq_monomial, map_mul, map_mul, map_pow, map_pow, RatFunc.algebraMap_X]
-        refine mul_mem ?_ (pow_mem hx n)
-        rw [RatFunc.algebraMap_C]
-        exact E.algebraMap_mem a
-    have hr : ∀ r : RatFunc k, j r ∈ E := fun r => by
-      rw [← RatFunc.num_div_denom r, map_div₀]
-      exact div_mem (hp _) (hp _)
-    intro y _
-    induction y using AdjoinRoot.induction_on with
-    | ih p =>
-      induction p using Polynomial.induction_on' with
-      | add p q hp hq => rw [map_add]; exact add_mem (hp trivial) (hq trivial)
-      | monomial n a =>
-        rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow, AdjoinRoot.mk_C, AdjoinRoot.mk_X]
-        exact mul_mem (hr a) (pow_mem htE n)
-
 /-- **Bring's curve is a curve of genus 4 with a faithful action of `S₅`.** -/
 theorem bring_curve_exists (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] :
     Nonempty (SymmetricFiveCurve.{u, u} k) := by
-  obtain ⟨F, _, _, x, t, hm⟩ := exists_model k
+  obtain ⟨F, _, _, z, hz⟩ := exists_isBring k
   have h2 : (2 : k) ≠ 0 := two_ne_zero
-  have h3 : (3 : k) ≠ 0 := three_ne_zero
   have h5 : (5 : k) ≠ 0 := by norm_num
   haveI : NeZero ((5 : ℕ) : k) := ⟨by exact_mod_cast h5⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot k 5
-  obtain ⟨φ, -⟩ := IsBring.autEquivPerm' (hm.isBring hζ h2 h3 h5) (by norm_num)
+  obtain ⟨φ, -⟩ := IsBring.autEquivPerm' hz (by norm_num)
+  obtain ⟨x, t, hm, -⟩ := hz.exists_model hζ h2 h5
   obtain ⟨i1, i2, i3, i4, i5, i6, i7, -, hg, -⟩ := hm.exists_functionField hζ h2 h5
   exact ⟨{ K := F, genus_eq := hg, ρ := φ.toMonoidHom, faithful := φ.injective }⟩
 
