@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T12:27:29Z",
- "generatedBy": "preview-index.yml run 52294288404",
+ "generatedAt": "2026-12-28T13:18:39Z",
+ "generatedBy": "preview-index.yml run 52303078948",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -40,19 +40,277 @@
  },
  "prs": [
   {
+   "number": 21243,
+   "title": "Time 1 of 4: the order of the braid word is the arrow; the mirror reverses the clock",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "84f636d1bb70529870c04ebc9d2c2acf5f77ec96",
+   "branch": "claude/project-thread-woydgz",
+   "updatedAt": "2026-12-28T13:15:59Z",
+   "createdAt": "2026-12-28T07:18:09Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-project-thread-woydgz"
+  },
+  {
+   "number": 21246,
+   "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "c9fb70a7b44050cf426673d6162d3095ac878436",
+   "branch": "claude/pair-coordinates-20261228",
+   "updatedAt": "2026-12-28T13:15:58Z",
+   "createdAt": "2026-12-28T07:18:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21245,
+   "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "ff07d77cefacff22b61cf84cb42925cf4c96012e",
+   "branch": "claude/time-step-counts-20261228",
+   "updatedAt": "2026-12-28T13:15:55Z",
+   "createdAt": "2026-12-28T07:18:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21244,
+   "title": "Time 2 of 4: the fibre loop is the shadow of time; the thermal circle is a second circle",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "45824c1f1f7c77a8fdd9433d2070e3a8989457c5",
+   "branch": "claude/time-loop-shadow-20261228",
+   "updatedAt": "2026-12-28T13:15:52Z",
+   "createdAt": "2026-12-28T07:18:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21288,
+   "title": "Prove the coinvariant Euler characteristic of V_\u03bb is concentrated only for (2,2)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "5cc253c5ef6303e5154c3d0c790f035d6cc3d478",
+   "branch": "claude/fake-degree-parity",
+   "updatedAt": "2026-12-28T13:14:41Z",
+   "createdAt": "2026-12-28T13:14:30Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "stage": "draft",
+   "labels": [],
+   "head": "9c7976488e4d07f1be754f8fc010c05f176bc386",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T13:14:34Z",
+   "createdAt": "2026-12-28T13:10:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
+   "number": 21271,
+   "title": "Triangle surfaces: one-dimensional representations in the first eigenspace, from Courant's theorem",
+   "stage": "draft",
+   "labels": [],
+   "head": "46cabf688ccb9db00ae084cd0462dc04187f8d48",
+   "branch": "claude/triangle-surface-courant",
+   "updatedAt": "2026-12-28T13:14:27Z",
+   "createdAt": "2026-12-28T13:04:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21274,
+   "title": "q-geometric Langlands: the correspondence for tori, what fixes the normalisation, and formal families",
+   "stage": "draft",
+   "labels": [],
+   "head": "b2e62b9b214b47797c65ecc84212f1abaa3a5fe2",
+   "branch": "claude/q-gl-torus-limit",
+   "updatedAt": "2026-12-28T13:14:01Z",
+   "createdAt": "2026-12-28T13:07:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21286,
+   "title": "Type B folding: the fold on Hecke algebras, and the fixed subgroup of a diagram involution",
+   "stage": "draft",
+   "labels": [],
+   "head": "6583823c80111b57793ff65d41821bab539a0241",
+   "branch": "claude/type-b-fold",
+   "updatedAt": "2026-12-28T13:13:18Z",
+   "createdAt": "2026-12-28T13:13:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21284,
+   "title": "Remove the conjecture that special knots weight the low-rank mass terms",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "f5f112037cfadafb1d347c5e23c0b0c7b5adf947",
+   "branch": "claude/remove-knot-weight-conjecture",
+   "updatedAt": "2026-12-28T13:13:08Z",
+   "createdAt": "2026-12-28T13:13:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21282,
+   "title": "Splitting the mass, the Kazhdan\u2013Lusztig basis, and four Hecke-algebra facts proved",
+   "stage": "draft",
+   "labels": [],
+   "head": "0b3dbf42b217f874f3ebbfea5c59a206177f1bd0",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T13:12:56Z",
+   "createdAt": "2026-12-28T13:12:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21268,
+   "title": "Row F32: the powers q\u207b\u00b3 and q\u207a\u00b3 are one normaliser at the two roots of N32",
+   "stage": "ready",
+   "labels": [],
+   "head": "493b48816e5119c7945304157de49a35a96234b3",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-28T13:11:57Z",
+   "createdAt": "2026-12-28T13:02:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 21280,
+   "title": "Brane tower smoothness by successive lifts; the five-term relation on the unit circle; the dilogarithm series",
+   "stage": "draft",
+   "labels": [],
+   "head": "0b10feb9081596db7cc8314ec03de3155967ff1f",
+   "branch": "claude/three-premises",
+   "updatedAt": "2026-12-28T13:10:38Z",
+   "createdAt": "2026-12-28T13:10:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21275,
+   "title": "One Lean theorem for every item on 147 pages",
+   "stage": "draft",
+   "labels": [],
+   "head": "9605260e7dc14f101d2683472fb61b6c25049359",
+   "branch": "claude/every-item-147-pages-g0novz",
+   "updatedAt": "2026-12-28T13:08:54Z",
+   "createdAt": "2026-12-28T13:07:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21276,
+   "title": "Lean: quote one proof where a whole proof was written out twice (Refs #18078)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d4a2c74eaeb22d68e12c1665e9317fe581ae8073",
+   "branch": "claude/project-thread-eajhj5",
+   "updatedAt": "2026-12-28T13:08:38Z",
+   "createdAt": "2026-12-28T13:08:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21272,
+   "title": "Figure-eight knot: the transfer lemmas are proved, in a corrected form",
+   "stage": "draft",
+   "labels": [],
+   "head": "f018c16ec0db2fdbff544912985c6915aefd074b",
+   "branch": "claude/figure-eight-transfer",
+   "updatedAt": "2026-12-28T13:04:44Z",
+   "createdAt": "2026-12-28T13:04:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21267,
+   "title": "Lean: Butruille's Theorem 1, the classification of homogeneous nearly K\u00e4hler 6-manifolds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c62d505681820f3cc6ad87fef04fadc218788473",
+   "branch": "claude/project-thread-e5cdx0-nk26",
+   "updatedAt": "2026-12-28T12:59:41Z",
+   "createdAt": "2026-12-28T12:59:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "85ba7a7a3d24c2431db5a3dbc45d12e47f28206c",
+   "head": "a16a6f366f66c8f60daf5f13315d2eb477a01bee",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T12:15:19Z",
+   "updatedAt": "2026-12-28T12:58:02Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
+  },
+  {
+   "number": 21233,
+   "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "fbb0e9e654d561472d0047be7d4cfc07585217f8",
+   "branch": "claude/project-thread-3gjr5m",
+   "updatedAt": "2026-12-28T12:57:20Z",
+   "createdAt": "2026-12-28T06:35:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5D51DN39cqQszEG1XVnCnj"
+   },
+   "preview": "claude-project-thread-3gjr5m"
   },
   {
    "number": 21261,
@@ -84,96 +342,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   }
-  },
-  {
-   "number": 21233,
-   "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "fbb0e9e654d561472d0047be7d4cfc07585217f8",
-   "branch": "claude/project-thread-3gjr5m",
-   "updatedAt": "2026-12-28T10:38:57Z",
-   "createdAt": "2026-12-28T06:35:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5D51DN39cqQszEG1XVnCnj"
-   },
-   "preview": "claude-project-thread-3gjr5m"
-  },
-  {
-   "number": 21246,
-   "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "bac73722536583a5b958420b0d80650eb90bc358",
-   "branch": "claude/pair-coordinates-20261228",
-   "updatedAt": "2026-12-28T08:31:16Z",
-   "createdAt": "2026-12-28T07:18:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21245,
-   "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "17519ab3f4a34e0437ae673235ad5d7beb7e97c2",
-   "branch": "claude/time-step-counts-20261228",
-   "updatedAt": "2026-12-28T08:30:13Z",
-   "createdAt": "2026-12-28T07:18:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21244,
-   "title": "Time 2 of 4: the fibre loop is the shadow of time; the thermal circle is a second circle",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "70859c4a8e9f296b7c258363262315fd608d58fe",
-   "branch": "claude/time-loop-shadow-20261228",
-   "updatedAt": "2026-12-28T08:24:25Z",
-   "createdAt": "2026-12-28T07:18:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21243,
-   "title": "Time 1 of 4: the order of the braid word is the arrow; the mirror reverses the clock",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "d27809c83b6fd0d734319917cb52bf50259cbd0e",
-   "branch": "claude/project-thread-woydgz",
-   "updatedAt": "2026-12-28T07:34:51Z",
-   "createdAt": "2026-12-28T07:18:09Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-woydgz"
-  },
-  {
-   "number": 21238,
-   "title": "The colour-free projector as the source of the exchange symmetry",
-   "stage": "draft",
-   "labels": [],
-   "head": "46c3061e9e1aeff6b5d3fd22072ae9ad1f051e60",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T06:56:28Z",
-   "createdAt": "2026-12-28T06:47:11Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
    }
   },
   {
@@ -320,29 +488,6 @@
    }
   },
   {
-   "number": 21129,
-   "title": "Register 4 bibliography entries for dangling Lean -- Ref: keys (qou-m8gh)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dec17e123d64b5c0e88ae0db02288699bd7fb3bf",
-   "branch": "claude/cite-queue-2026-12-28-c",
-   "updatedAt": "2026-12-28T02:03:16Z",
-   "createdAt": "2026-12-28T01:53:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21112,
    "title": "Prove that the Whitehead link complement is one regular ideal octahedron",
    "stage": "draft",
@@ -355,46 +500,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
-   }
-  },
-  {
-   "number": 21115,
-   "title": "Prove that photon weights cannot absorb a local charge phase",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1d2f8bea6578fdfc684ca192026118153fd7496a",
-   "branch": "claude/project-thread-7slu9k",
-   "updatedAt": "2026-12-28T01:18:35Z",
-   "createdAt": "2026-12-28T01:18:32Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21100,
-   "title": "ex:crossing-energy-trefoil: hadron binding on the pure-braid rule",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "df62ceee3b0061c2ed3de46cf415edf97fecf8f6",
-   "branch": "claude/hadron-binding-example-2026-12-28",
-   "updatedAt": "2026-12-28T01:02:43Z",
-   "createdAt": "2026-12-28T01:02:36Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
@@ -565,26 +670,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21020,
-   "title": "Atomic braid mass: fix the section bridge left by the crossing-expansion retirement",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "290342c71304599c7ef705d3d7973a30c6798fd7",
-   "branch": "claude/defsync-crossing-expansion-2026-12-27",
-   "updatedAt": "2026-12-27T21:21:51Z",
-   "createdAt": "2026-12-27T21:20:59Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
