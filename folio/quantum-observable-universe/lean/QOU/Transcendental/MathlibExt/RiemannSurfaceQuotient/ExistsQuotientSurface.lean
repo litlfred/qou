@@ -42,7 +42,7 @@ theorem exists_quotient_surface (X : CompactRiemannSurface) [Algebra ℂ[X] (Mer
   haveI : IsManifold 𝓘(ℂ) 1 X.X := X.manifold.of_le (by exact_mod_cast le_top)
   obtain ⟨Y, π, Θ, h1, h2, h3, h4, h5⟩ := exists_projection X H
   have hord : ∀ (φ : biholo X.X) p f, MeroFun.ordAt (φ • p) (Ψ φ f) = MeroFun.ordAt p f := fun φ p f => by
-    rw [← hpt, ← hpt, hΨ, smul_apply, AlgEquiv.symm_apply_apply]
+    rw [← hpt, ← hpt, hΨ, RiemannRoch.smul_apply, AlgEquiv.symm_apply_apply]
   have h6 : ∀ f, f ∈ Set.range Θ ↔ ∀ φ ∈ H, Ψ φ f = f := fun f =>
     (h4 f).trans (forall₂_congr fun φ _ => (fixes_iff φ (Ψ φ) (hord φ) f).symm)
   exact ⟨Y, π, Θ, h1, h2, h3, h6, h5, exists_isCanonical_quotient hpt hΨ hq h2 h3 Θ h6 h5⟩
