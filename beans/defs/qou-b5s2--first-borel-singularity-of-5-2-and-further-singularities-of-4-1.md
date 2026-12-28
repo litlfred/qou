@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T05:34:55Z
-updated_at: 2026-12-28T07:55:16Z
+updated_at: 2026-12-28T08:06:04Z
 parent: qou-rtxm
 ---
 
@@ -33,3 +33,5 @@ Plan for the 5_2 connection theorem in Lean (branch to be made: claude/five-two-
 2026-12-28 (agent, thread Clear stalled milestone items 1): 5_2 connection theorem for the whole 3x3 matrix S+ proved in Lean (QOU.QCalculus.FiveTwoConnection.fiveTwo_connection), mirror conjugation for real b too, paper block thm:fivetwo-stokes-connection written; branch claude/five-two-connection-2026-12-28 (contains the 4_1 theorem branch). Waits for a decision card after the open 4_1 card. Still open: Borel theorem of 5_2 (three vertical towers).
 
 2026-12-28 (agent, thread Clear stalled milestone items 1), route for the 5_2 Borel theorem, from an EXPLORATORY numerical check (not a proof): in the upper half plane tau=b^2 the three functions f1=J(b;0), f2=J(b;1/b)-3J(b;0)+3J(b;-1/b), f3=J(b;-1/b) each show one pure exponential rate, for angles 0.1pi to 0.9pi: log|f| * 2pi|tau| = -v cos + c sin, +v cos + c sin, c3 sin with v=2.828 (hyperbolic volume), c=6.3216, c3=2.1927. The constants -3, 3, 1 in f2 come from S+(0)=[[1,4,0],[0,1,0],[-3,-9,1]] (exact, power series mod q^6), first column of the connection theorem. Exact recurrence at m=-2 gives f2=J(b;-2/b)-J(b;0). So the plan: (1) saddle-point bounds for f1,f2,f3 on the closed upper half plane near 0 (tilted lines), lower half plane by conjugation; (2) the relation across R+ and R- : constant matrix on R+ , the q~-series matrix S+ on the other side (already proved: fiveTwo_connection); (3) a Cauchy-Heine lemma for a vector of functions on two half planes, generalising Complex.CauchyHeine (now three sectors, one function).
+
+2026-12-28 (agent, thread Clear stalled milestone items 1): both theorems (4_1 all singularities, 5_2 connection) are now one branch, claude/five-two-connection-2026-12-28, all gates pass, one decision card open. NEW, branch claude/five-two-three-saddles-2026-12-28: the general Cauchy-Heine theorem for several functions, Complex.CauchyHeine.borel_eq_sum_slit, with exists_isSlitContinuation and IsSlitContinuation.local_eq (all compile). What is left for 5_2 are the growth bounds, as in the 4_1 proof (real axis, imaginary axis, crude bound in between, then QuadrantBound by Phragmen-Lindelof). Suggested route: real axis: on a vertical line log|phi_b(h+iy)| is concave in y and the Gaussian is linear in y, so the size has one maximum, at the saddle; f2 by a path with a horizontal segment as for J_{-1} of 4_1. Imaginary axis (tau=it, q real): phi_b is 1/(X;q)_infinity up to e^{-2pi/t}, bound the integral of e^{quadratic}/(X;q)^3 on a line through the saddle; termwise bounds of the alternating q-series are NOT sharp enough (H^- series). For phi_3 the jump on R+ should vanish, for phi_1 use tau -> -tau.
