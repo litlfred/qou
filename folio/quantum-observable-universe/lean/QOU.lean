@@ -6600,6 +6600,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNCut
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNFullSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNLog
 import QOU.Transcendental.BraidKnotOctonion.KashaevLogRemainderSecond
+import QOU.Transcendental.BraidKnotOctonion.KashaevInfiniteIndex
 import QOU.Transcendental.BraidKnotOctonion.KashaevLogRemainderLimit
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNWide
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
@@ -11355,6 +11356,7 @@ import QOU.Transcendental.MathlibExt.HomogeneousForms
 import QOU.Transcendental.MathlibExt.HomogeneousRepresentation
 import QOU.Transcendental.MathlibExt.HyperbolicAngle
 import QOU.Transcendental.MathlibExt.HyperbolicAngle.Napier
+import QOU.Transcendental.MathlibExt.HyperrealInfiniteIndex
 import QOU.Transcendental.MathlibExt.IdealLimit
 import QOU.Transcendental.MathlibExt.IdealLimit.CoeActPt
 import QOU.Transcendental.MathlibExt.IdealLimit.ColVecMkU
@@ -14023,6 +14025,7 @@ import QOU.Transcendental.Observations.BetheLogTail.TailBracket
 import QOU.Transcendental.Observations.BetheLogTail.TailBracketAt
 import QOU.Transcendental.Observations.BetheLogTail.TkExact
 import QOU.Transcendental.MathlibExt.PiecewiseSmooth.BadIndices
+import QOU.Transcendental.MathlibExt.SuperpolynomialOfLogRate
 import QOU.Transcendental.Observations.BianeConcentration.InFSquared
 import QOU.Transcendental.Observations.BianeConcentration
 import QOU.Transcendental.Observations.BianeConcentration.BoundaryExcessDeriv
