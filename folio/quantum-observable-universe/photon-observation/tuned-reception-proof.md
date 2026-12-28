@@ -1,0 +1,1 @@
+Item 1 is the filter form of [sending and receiving](#prop:photon-sending-receiving) with $F_R = e$. Passing a second time composes with $e$ once more, and $e \circ e = e$, which is item 2. Item 3 is item 1 written for the two photons: whatever $\gamma$ does outside the channel has been removed before anything is compared.

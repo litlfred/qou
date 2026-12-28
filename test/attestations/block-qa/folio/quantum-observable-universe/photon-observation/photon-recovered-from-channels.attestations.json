@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/photon-observation/photon-recovered-from-channels",
+    "path": "folio/quantum-observable-universe/photon-observation/photon-recovered-from-channels"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e2a9440c20ef",
+          "ts": "9d6fa3ea61e2",
+          "lean": "1c020539fed3",
+          "lean_statement": "c4aea166251b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e86d0d1c111c6bdeb4479a4beb708277a0348e1",
+        "evidence": "recovered_statement: T=1 on the plane and the trace formula; injectivity of the three numbers iff [2][3] is a non zero divisor. Proof: subtract outer numbers; converse kernel vector s=r[3], phi01=-r[2], w=r[2]-qr[3], and [2]^2-[3]=1."
+      }
+    ]
+  }
+}

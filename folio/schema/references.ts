@@ -963,6 +963,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Jaeger-Vertigan-Welsh 1990: complexity of Jones/Tutte ─────
   { id: "jaeger1990" },
+  { id: "vertigan2005" },
 
   // ── Complexity-theoretic barriers ─────────────────────────────
   // The three classical barriers plus the algebraic-natural-proofs
@@ -1094,6 +1095,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Kitaev 2006 ───────────────────────────────────────────────
   { id: "kitaev2006" },
+  { id: "bonderson-shtengel-slingerland2008" },
 
   // ── Nayak et al. 2008 ─────────────────────────────────────────
   { id: "nayak2008" },

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-reeb-derivation-weights",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:reeb-derivation-weights",
+  "kind": "proposition",
+  "title": "The Reeb derivation at an infinitesimal step",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-reeb-epsilon",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
+    "papers/quantum-observable-universe/blocks/def-standard-part-functor"
+  ],
+  "tags": [
+    "reeb",
+    "infinitesimal",
+    "derivation",
+    "surreal"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.ReebEpsilon.derivation_weights",
+  "text": "reeb-derivation-weights.md",
+  "provenance": "authored"
+}
