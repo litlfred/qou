@@ -8,7 +8,7 @@ tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-28T06:29:35Z
+updated_at: 2026-12-28T07:14:01Z
 parent: qou-uisz
 ---
 
@@ -232,3 +232,14 @@ litlfred/qou#21187 (slice 2) is merged. Slice 3 is litlfred/qou#21218, approved 
 
 ## 2026-12-28 06:30Z
 Slices 1 (litlfred/qou#21181) and 3 (litlfred/qou#21218) are with the merge manager. Next for session_01Qmmkt96R8sZagXRxRgRnJo: the open construction that q-gl-classical-limit and q-gl-fiber-functor need. The missing step is recorded on each block.
+
+
+
+## 2026-12-28 07:14Z
+Slice 3 (litlfred/qou#21218) merged at 07:08Z. Slice 1 (litlfred/qou#21181) is still open, updated with main at head 53b82caba8.
+
+The two q-geometric Langlands sketches are done on a local branch, and the owner card is pending:
+- Fibre functor: a construction from the category and its Hecke action alone is impossible once the spectral side has a nontrivial line bundle. That impossibility is proved, together with a classification of the normalising objects, so conj:q-gl-fiber-functor becomes a proposition.
+- Classical limit: the rank-one torus case on the projective line is proved for every unit q, including q = 1 and roots of unity. The general statement stays a conjecture under cj1f2, and its sketch is retired.
+
+All 16 ratchets are clean.
