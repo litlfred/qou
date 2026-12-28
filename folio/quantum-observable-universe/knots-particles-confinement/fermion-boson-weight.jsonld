@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Fermions are knots, bosons are antiparallel links in the $T(2,n)$ family",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-reeb-time-loop",
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
     "papers/quantum-observable-universe/blocks/prop-closure-winding-weight",
     "papers/quantum-observable-universe/blocks/prop-winding-form",

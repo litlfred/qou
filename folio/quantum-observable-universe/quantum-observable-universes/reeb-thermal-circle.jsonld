@@ -15,7 +15,9 @@
   "title": "Thermal circle of the Reeb grading",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
-    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group",
+    "papers/quantum-observable-universe/blocks/prop-haar-modular-automorphism-pivotal",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
   "tags": [
     "reeb",

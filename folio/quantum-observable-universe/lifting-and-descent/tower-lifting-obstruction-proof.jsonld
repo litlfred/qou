@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tower-lifting-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tower-lifting-obstruction",
+  "kind": "proof",
+  "title": "Proof: lifting through a tower and its obstructions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tower-lifting-obstruction"
+  ],
+  "text": "tower-lifting-obstruction-proof.md",
+  "provenance": "authored"
+}

@@ -19,6 +19,7 @@ export default remark({
   ],
   uses: [
     "rem:discrete-planck-step",
+    "def:information-theoretic-time",
     "prop:jet-prolongation",
     "def:recursive-brane-tower",
     "prop:color-elliptic",

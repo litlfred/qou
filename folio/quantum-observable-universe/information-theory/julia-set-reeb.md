@@ -8,7 +8,7 @@ $$
   - \tfrac{1}{4}e^{4\pi i q}.
 $$
 
-The associated quadratic map $f_q(z) = z^2 + c(q)$ acts as the discrete-time skeleton of the continuous Reeb flow. Each iteration of $f_q$ corresponds to one full circuit of the $U(1)$ fiber above $\mathcal{S}_c$. The **Julia set** $J(f_q) \subset \mathbb{C}$ marks the boundary between escaping orbits and bounded orbits. It is the fractal frontier of the Reeb dynamics.
+The associated quadratic map $f_q(z) = z^2 + c(q)$ acts as the discrete-time skeleton of the continuous Reeb flow. Each iteration of $f_q$ is one step, which turns the $U(1)$ fibre above $\mathcal{S}_c$ by the share $\hbar_q = 1 - q^{-1}$ of a circuit ([the Planck step](#rem:discrete-planck-step)). The map is a model of the step. It is not derived from the crossings of a braid or from the twist. The **Julia set** $J(f_q) \subset \mathbb{C}$ marks the boundary between escaping orbits and bounded orbits. It is the fractal frontier of the Reeb dynamics.
 
 **Photon envelope.**
 Photons propagate as exceptional-divisor flux, not as $q$-harmonic forms. Their diffraction envelope follows the **Julia-set measure** $\mu_J$ (the natural invariant measure on $J(f_q)$), rather than the sinc${}^2$ distribution of massive particles. The Hausdorff dimension $d_H = d_H(q)$ of $J(f_q) \cap S^1$ governs the power-law tails of the photon envelope. It replaces the $|\varTheta|^{-2}$ falloff of classical Airy diffraction with $|\varTheta|^{-d_H}$.
