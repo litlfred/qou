@@ -8,8 +8,8 @@ import QOU.Transcendental.BringsSurface.BringForms.BringSetup
 # The normalized basis of the holomorphic forms on Bring's curve
 
 The forms with the coefficients `normCoeff β⁻¹ c`, `c < 4`, are a basis of the holomorphic forms.
-Over the curves with the integrals `β (a k - a 4)` they have the identity matrix, and over the curves
-with the integrals `α (5 a k - Σ a)` they have the matrix `(α / β) P`, `P = 5 - e eᵀ`,
+Over the curves with the integrals `β (a k - a 4)` they have the identity matrix, and over the
+curves with the integrals `α (5 a k - Σ a)` they have the matrix `(α / β) P`, `P = 5 - e eᵀ`,
 `e = (1, -1, -1, 1)`.
 
 Archimedean step: T3 `BringSetup.normBasis_apply`
