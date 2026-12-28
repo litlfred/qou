@@ -4458,6 +4458,7 @@ import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.PairEnergy
+import QOU.Electromagnetism.PhotonInField
 import QOU.Electromagnetism.PhotonLocalPhase
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.FluidDynamics.FrozenVorticityAlgebra
