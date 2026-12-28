@@ -15,7 +15,7 @@ export default proposition({
     "def:descent-involution",
     "lem:topological-mass-cat-transient",
   ],
-  proofs: ["prf:topological-mass-categorical", "prf:topological-mass"],
+  proofs: ["prf:topological-mass-categorical"],
   authorNotes: [
     {
       kind: "note",

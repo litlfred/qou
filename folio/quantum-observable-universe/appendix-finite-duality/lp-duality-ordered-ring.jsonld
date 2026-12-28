@@ -30,7 +30,7 @@
     "lp-dual",
     "strict-complementarity"
   ],
-  "leanRef": "qou:ToricConicOpt.OrderedRing.strong_duality",
+  "leanRef": "qou:ToricConicOpt.OrderedRing.lp_duality_ordered_ring",
   "text": "lp-duality-ordered-ring.md",
   "provenance": "authored"
 }

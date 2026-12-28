@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-lp-strong-duality",
     "papers/quantum-observable-universe/blocks/prop-lp-weak-duality-ordered-ring"
   ],
+  "leanRef": "qou:QOU.Optimization.lp_strong_duality_items",
   "text": "lp-strong-duality-proof.md",
   "provenance": "authored"
 }
