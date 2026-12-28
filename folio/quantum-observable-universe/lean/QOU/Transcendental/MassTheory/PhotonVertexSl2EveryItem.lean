@@ -52,7 +52,7 @@ theorem photon_vertex_sl2_every_item :
   refine ⟨fun hq => ⟨⟨PhotonVertexSl2.spechtBlock hq⟩, fun B => ⟨det_vertex B, trace_vertex B,
       PhotonVertexSl2.trace_vertex_eq_two_sub_qint hq B⟩, PhotonVertexSl2.one_dim_chars_vertex hq⟩,
     fun hq => ⟨fun B => PhotonVertexSl2.vertex_trace_trichotomy B, PhotonVertexSl2.h_lt_one_iff' hq⟩,
-    fun {h} B => ⟨fun hh => ?_, fun hh => ?_, fun hh => ?_⟩, fun {q q'} hq hh => ⟨fun h1 => ?_, ?_⟩,
+    fun {h} B => ⟨fun hh => ?_, fun hh => ?_, fun hh => ?_⟩, fun {q q'} hq hh => ⟨PhotonVertexRoots.specht_vertex_ne hq, ?_⟩,
     fun x => -1 - 4 * Real.sinh x ^ 2, fun x B => ?_, fun x => ⟨?_, rfl, ?_⟩, ?_⟩
   · obtain ⟨θ, J, h1, h2, h3, h4, h5, h6, h7, h8⟩ := vertex_eq_exp B hh
     refine ⟨θ, J, h1, h2, h3, h6, h7, h8, fun h0 => ⟨?_, ?_⟩⟩
@@ -68,15 +68,10 @@ theorem photon_vertex_sl2_every_item :
   · have h1 := (PhotonVertexRoots.cayley B).2
     rw [hh, sub_self, zero_smul] at h1
     rw [← h1]; noncomm_ring
-  · rw [Matrix.trace_neg, trace_vertex B]; linarith
-  · have h1 := congrFun (congrFun h1 0) 1
-    simp [vertex, PhotonVertexSl2.spechtBlock, PhotonVertexSl2.S0, PhotonVertexSl2.S1,
-      Matrix.mul_apply, Fin.sum_univ_two] at h1
-    rw [h1, mul_zero] at hq
-    exact zero_ne_one hq
+  · rw [(vertex B).trace_neg, trace_vertex B]; linarith
   · rintro ⟨X, hX⟩
     refine (PhotonVertexRoots.no_square_root (K := ℝ)).2 hq hh ⟨NormedSpace.exp ℝ ((2 : ℝ)⁻¹ • X), ?_⟩
-    rw [hX, ← Matrix.exp_add_of_commute ℝ _ _ (Commute.refl _), ← add_smul]
+    rw [hX, ← ((2 : ℝ)⁻¹ • X).exp_add_of_commute ℝ _ (Commute.refl _), ← add_smul]
     norm_num
   · show _ = -1 - 4 * Real.sinh x ^ 2
     rw [trace_vertex B, Real.sinh_eq]; ring

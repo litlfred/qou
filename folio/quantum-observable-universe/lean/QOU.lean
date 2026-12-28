@@ -11,6 +11,7 @@ import BraidKnotOctonion.BMWAlgebra
 import BraidKnotOctonion.BMWClassicalGenerators
 import BraidKnotOctonion.BarAntiInvolutionLaurent
 import BraidKnotOctonion.BarrettWestburyBorel
+import BraidKnotOctonion.BlockRigidityHecke
 import BraidKnotOctonion.BorromeanCableChebyshev
 import BraidKnotOctonion.BorromeanCanonicalTraceDerivation
 import BraidKnotOctonion.BorromeanClosedBraidTrace
@@ -9300,7 +9301,6 @@ import QOU.BraidsAndKnots.NeumannFrames.Transl
 import QOU.BraidsAndKnots.ThreeStrandRings
 import QOU.Core.AngledGluingAlternating
 import QOU.Core.AngledGluingDual
-import QOU.Core.BlockRigidityHecke
 import QOU.Core.BratteliWalkOrdered
 import QOU.Core.FigureEightCusp
 import QOU.Core.FigureEightSigns
@@ -16791,6 +16791,7 @@ import QOU.Transcendental.MassTheory.QProductZerosNotCusps
 import QOU.Transcendental.MassTheory.TendstoBlochD
 import QOU.Transcendental.MassTheory.TorusInflectionCount
 import QOU.Transcendental.MassTheory.TorusKnotInflectionsReal
+import QOU.Transcendental.MassTheory.EulerImaginaryUnit
 import QOU.Transcendental.MassTheory.VertexExponential
 import MathlibExt.QuantumTensorSquare.Basic
 import MathlibExt.QuantumTensorSquare.Classification
