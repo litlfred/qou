@@ -74,6 +74,57 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "lean.ref is a def (the weighted sum), not a theorem. The md says the categorical mass 'decomposes perfectly' as sum alpha_k m^(k); with arbitrary alpha_k this is a regrouping only when alpha_k = 1, and alpha_k and depth(lambda) are not defined in the md."
+      },
+      {
+        "field_hash": {
+          "md": "73f2069f5988",
+          "ts": "e17356530865",
+          "lean": "8aba57851774",
+          "lean_statement": "83a8437190fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "eff1cc2282d6925144be030b9d2a9b6e4c26bdca",
+        "evidence": "QOU/MassTheory/StratifiedMass.lean stratified_mass, exists_block_values",
+        "notes": "Items 1 and 2 are the two conjuncts, same proofs. The closing paragraph over the reals is a consequence in prose."
+      },
+      {
+        "field_hash": {
+          "md": "73f2069f5988",
+          "ts": "e17356530865",
+          "lean": "8aba57851774",
+          "lean_statement": "83a8437190fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "53a757d42160de0953648077660224cfb6dd1043",
+        "evidence": "QOU/MassTheory/StratifiedMass.lean stratified_mass, exists_block_values",
+        "notes": "Items 1 and 2 are the two conjuncts, same proofs. Lean needs only that tau is homogeneous, the text says linear. The closing paragraph over the reals is a consequence in prose."
+      },
+      {
+        "field_hash": {
+          "md": "73f2069f5988",
+          "ts": "e17356530865",
+          "lean": "8aba57851774",
+          "lean_statement": "83a8437190fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9e9cba318f28405dd2d6e966b428c56f0c184962",
+        "evidence": "QOU/MassTheory/StratifiedMass.lean stratified_mass, exists_block_values",
+        "notes": "Items 1 and 2 are the two conjuncts, same proofs. Lean needs only that tau is homogeneous, the text says linear. The closing paragraph over the reals is a consequence in prose."
       }
     ],
     "milnor-amalgamated-flow": [

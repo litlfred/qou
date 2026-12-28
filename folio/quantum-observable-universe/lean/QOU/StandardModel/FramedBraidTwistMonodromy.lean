@@ -62,7 +62,7 @@ without altering or duplicating `ComponentFraming`, `SignCoherentTwist`, or queu
 ## References
 - [ko-smolinski1992] K. H. Ko & L. Smolinski, *A combinatorial matrix in 3-manifold theory*,
   Pacific J. Math. 149 (1991), 319–336 (framed braid monoid / semidirect presentation).
-- [kassel-turaev2008] C. Kassel & V. Turaev, *Braid Groups*, GTM 247, Springer (2008).
+- [kassel2008] C. Kassel & V. Turaev, *Braid Groups*, GTM 247, Springer (2008).
 -/
 
 namespace QOU.StandardModel.FramedBraidTwistMonodromy

@@ -64,7 +64,7 @@ Pure Stage-T2 constructive ring-first formalization (`[CommRing R]` and `[CommRi
 
 -- Ref: [jarlskog1985] C. Jarlskog, Phys. Rev. Lett. 55 (1985) 1039.
 -- Ref: [gatto-sartori-tonin1968] R. Gatto, G. Sartori & M. Tonin, Phys. Lett. B 28 (1968) 128.
--- Ref: [harrison-perkins-scott2002] P. F. Harrison, D. H. Perkins & W. G. Scott, Phys. Lett. B 530 (2002) 167.
+-- Ref: [harrison2002] P. F. Harrison, D. H. Perkins & W. G. Scott, Phys. Lett. B 530 (2002) 167.
 -- Ref: [king2005] S. F. King, JHEP 08 (2005) 105, hep-ph/0506297.
 -- Ref: [albright-rodejohann2009] C. H. Albright & W. Rodejohann, Eur. Phys. J. C 62 (2009) 599.
 -/

@@ -242,6 +242,16 @@ def _write_chi_cache(
     # writer escapes the χ/λ/β in its own description to χλβ on
     # every regeneration, so a cache rebuild shows up as a spurious text diff
     # against the WitnessBuilder-written files beside it.
+    #
+    # Provenance (bean qou-7aum): this writer bypasses WitnessBuilder, so
+    # nothing recorded which script built the cache or at which commit. Stamp
+    # it here. The anchor stays the declared "independent" with its reason;
+    # engine is sympy because every chi entry is a sympy expression string.
+    WitnessBuilder.stamp_staleness_metadata(
+        cache_payload, script_path=__file__, engine="sympy",
+        q0_anchor="independent",
+        q0_anchor_reason=cache_payload["q0AnchorReason"],
+    )
     atomic_write_json(cache_path, cache_payload, indent=2, ensure_ascii=False)
 
 

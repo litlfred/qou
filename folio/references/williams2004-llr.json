@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "williams2004-llr",
+  "type": "article-journal",
+  "title": "Progress in Lunar Laser Ranging Tests of Relativistic Gravity",
+  "author": [
+    {
+      "family": "Williams",
+      "given": "James G."
+    },
+    {
+      "family": "Turyshev",
+      "given": "Slava G."
+    },
+    {
+      "family": "Boggs",
+      "given": "Dale H."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "volume": "93",
+  "page": "261101",
+  "DOI": "10.1103/PhysRevLett.93.261101",
+  "URL": "https://arxiv.org/abs/gr-qc/0411113",
+  "note": "verified 2026-12-27 on the arXiv record gr-qc/0411113 (title, three authors, journal-ref PRL 93:261101, DOI)."
+}

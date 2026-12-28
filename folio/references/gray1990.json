@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gray1990",
+  "type": "article-journal",
+  "title": "Three-loop relation of quark MS-bar and pole masses",
+  "author": [
+    {
+      "family": "Gray",
+      "given": "N."
+    },
+    {
+      "family": "Broadhurst",
+      "given": "D. J."
+    },
+    {
+      "family": "Grafe",
+      "given": "W."
+    },
+    {
+      "family": "Schilcher",
+      "given": "K."
+    }
+  ],
+  "container-title": "Zeitschrift für Physik C Particles and Fields",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "volume": "48",
+  "issue": "4",
+  "page": "673-679",
+  "DOI": "10.1007/BF01614703",
+  "URL": "https://doi.org/10.1007/BF01614703",
+  "note": "verified 2026-12-27 on University of Glasgow eprints record 273623 (authors, issue, pages, DOI)"
+}
