@@ -11,9 +11,9 @@ Archimedean step: T3 norm_const_sq
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
-open Complex Filter Topology Finset
+open QOU.MathlibExt Complex Filter Topology Finset
 
 /-- If `interp z = c exp (upperLog z)` on the upper half of the strip, then `|c|² = N`: let `y → ∞` in `norm_interp_edge`. -/
 theorem norm_const_sq {N : ℕ} (hN : N ≠ 0) {c : ℂ} (hc : ∀ z : ℂ, -1 < z.re → z.re < 1 → 0 < z.im → interp N z = c * cexp (upperLog N z)) :
@@ -75,4 +75,4 @@ theorem norm_const_sq {N : ℕ} (hN : N ≠ 0) {c : ℂ} (hc : ∀ z : ℂ, -1 <
   filter_upwards [eventually_gt_atTop 0] with y hy
   rw [← hc _ (by norm_num) (by norm_num) (by simpa using hy), norm_interp_edge hN]
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

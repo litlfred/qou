@@ -8,7 +8,7 @@ Archimedean step: T3 upperLog_add_one
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex Finset
 
@@ -32,4 +32,4 @@ theorem upperLog_add_one {N : ℕ} (hN : N ≠ 0) (z : ℂ) :
   unfold upperLog
   linear_combination h1 - h2 + h3
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

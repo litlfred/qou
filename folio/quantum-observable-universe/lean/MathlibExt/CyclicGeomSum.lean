@@ -10,7 +10,7 @@ Let `p ^ N = 1` in a commutative ring, with `1 - pᵐ` regular for `0 < m < N`. 
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Finset
 
@@ -32,4 +32,4 @@ theorem cyclic_geom_sum {p : R} {N : ℕ} (hN : N ≠ 0) (hp : p ^ N = 1) (hr : 
     rw [← mul_sum, sum_congr rfl fun k _ => show (p ^ k) ^ (m + 1) = (p ^ (m + 1)) ^ k by rw [← pow_mul, ← pow_mul, mul_comm], h7, mul_zero]
   · intro h; exact absurd (mem_range.2 (by omega)) h
 
-end QOU.MathlibExt
+end MathlibExt

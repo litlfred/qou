@@ -29,7 +29,7 @@ theorem tendsto_phase_quad {τ : ℂ} (hτ : 0 < τ.im) (hX : (cexp (2 * Real.pi
     simpa using this
   have hev : ∀ᶠ z in 𝓝 τ, HasDerivAt phase (Real.pi * I * (1 - 2 * z) + 3 * log (1 - cexp (2 * Real.pi * I * z))) z := by
     filter_upwards [(isOpen_lt continuous_const continuous_im).mem_nhds hτ] with z hz using hasDerivAt_phase hz
-  have h2 := QOU.MathlibExt.tendsto_second_order hev hs d
+  have h2 := MathlibExt.tendsto_second_order hev hs d
   refine ⟨_, ?_, h2.comp (tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩)⟩
   · have hn : 0 < normSq (1 - X) := normSq_pos.2 h1
     have e : (Real.pi * I * -2 + 3 * (-(X * (2 * Real.pi * I)) / (1 - X))) / 2 = ((-Real.pi : ℝ) : ℂ) * (I * ((1 + 2 * X) / (1 - X))) := by

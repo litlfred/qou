@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex QOU.MathlibExt.CyclicPoch
+open Complex _root_.MathlibExt.CyclicPoch
 
 /-- On `Re z = -1/2` the difference of the integrand at `z + 1` and `z` is at most `2 N^{3/2} (1 + e^{2πy})^{1/2}`, with no exponential
 growth in `N`; here in squared form. -/

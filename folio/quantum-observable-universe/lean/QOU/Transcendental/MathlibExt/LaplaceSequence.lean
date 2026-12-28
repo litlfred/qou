@@ -14,7 +14,7 @@ Archimedean step: T3 laplace_seq
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open MeasureTheory Filter Topology Set
 
@@ -99,4 +99,4 @@ theorem laplace_seq {φ : ℝ → ℂ} {B : ℕ → ℝ → ℂ} {κ M l r l' r'
     simp only [G]
     rw [indicator_of_mem hN]
 
-end QOU.MathlibExt
+end MathlibExt

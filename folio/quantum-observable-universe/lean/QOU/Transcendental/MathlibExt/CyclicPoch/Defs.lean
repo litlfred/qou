@@ -22,9 +22,9 @@ Archimedean step: none.
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
-open Complex Finset
+open QOU.MathlibExt Complex Finset
 
 /-- `qᵘ` for `q = exp (2πi/N)`. -/
 noncomputable def Q (N : ℕ) (u : ℂ) : ℂ := cexp (2 * Real.pi * I / N * u)
@@ -45,4 +45,4 @@ noncomputable def tau (N : ℕ) (u : ℂ) : ℂ := (u - N) / N * log (1 - Q N u)
 /-- The primitive of `B` on the upper half plane that vanishes at `i∞`. -/
 noncomputable def upperLog (N : ℕ) (z : ℂ) : ℂ := ∑ k ∈ range N, tau N (z + (k + 1))
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

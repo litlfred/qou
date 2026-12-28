@@ -9,9 +9,9 @@ Archimedean step: T3 hasDerivAt_upperLog
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
-open Complex Finset
+open QOU.MathlibExt Complex Finset
 
 /-- `upperLog' = B` on `Im z > 0`. -/
 theorem hasDerivAt_upperLog {N : ℕ} (hN : N ≠ 0) {z : ℂ} (hz : 0 < z.im) : HasDerivAt (upperLog N) (B N z) z := by
@@ -48,4 +48,4 @@ theorem hasDerivAt_upperLog {N : ℕ} (hN : N ≠ 0) {z : ℂ} (hz : 0 < z.im) :
   refine h.congr_deriv ?_
   ring
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

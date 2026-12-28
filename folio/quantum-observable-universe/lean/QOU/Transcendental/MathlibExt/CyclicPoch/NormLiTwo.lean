@@ -9,7 +9,9 @@ Archimedean step: T3 norm_cLiTwo_le_geom
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
+
+open QOU.MathlibExt
 
 /-- `|Li₂ z| ≤ |z|/(1 - |z|)` for `|z| < 1`. -/
 theorem norm_cLiTwo_le_geom {z : ℂ} (hz : ‖z‖ < 1) : ‖cLiTwo z‖ ≤ ‖z‖ / (1 - ‖z‖) := by
@@ -22,4 +24,4 @@ theorem norm_cLiTwo_le_geom {z : ℂ} (hz : ‖z‖ < 1) : ‖cLiTwo z‖ ≤ �
   rw [this]
   exact one_le_pow₀ (by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)])
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

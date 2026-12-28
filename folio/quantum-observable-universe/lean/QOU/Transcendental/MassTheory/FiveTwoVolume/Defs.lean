@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex Finset QOU.MathlibExt.CyclicPoch
+open Complex Finset _root_.MathlibExt.CyclicPoch
 
 /-- `(-1)^z q^{-z(z+1)/2}`. -/
 noncomputable def gauss (N : ℕ) (z : ℂ) : ℂ := cexp (Real.pi * I * z - 2 * Real.pi * I / N * (z * (z + 1) / 2))

@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex QOU.MathlibExt QOU.MathlibExt.CyclicPoch ComplexConjugate
+open Complex QOU.MathlibExt _root_.MathlibExt.CyclicPoch ComplexConjugate
 
 /-- For every `δ > 0` the lower side can be placed at a height `-βN` where the integral is at most `C N e^{δN}`: the elementary factors are bounded
 there, and the dilogarithm of `e^{-2πβ}` is small. -/

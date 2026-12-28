@@ -9,7 +9,7 @@ Archimedean step: T3 hasDerivAt_interp
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex
 
@@ -21,4 +21,4 @@ theorem hasDerivAt_interp {N : ℕ} (hN : N ≠ 0) {z : ℂ} (hz : -1 < z.re ∧
   have cS : Convex ℝ {s : ℂ | -1 < s.re ∧ s.re < 1} := (convex_halfSpace_re_gt _).inter (convex_halfSpace_re_lt _)
   exact (Complex.StateHeight.hasDerivAt_radial oS (cS.starConvex (by simp)) (differentiableOn_B hN) hz).cexp
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

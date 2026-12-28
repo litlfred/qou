@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex QOU.MathlibExt.CyclicPoch ComplexConjugate MathlibExt.FigureEightGrowth
+open Complex _root_.MathlibExt.CyclicPoch ComplexConjugate MathlibExt.FigureEightGrowth
 
 /-- `poly 0 = c̄³ ∫ lower/(w - 1) - c³ ∫ upper/(w - 1) + R` over horizontal segments of length `N` at the heights `-b` and `a`, with `|c|² = N` and
 `|R| ≤ 3 N² (a + b) e^{πa}`. -/

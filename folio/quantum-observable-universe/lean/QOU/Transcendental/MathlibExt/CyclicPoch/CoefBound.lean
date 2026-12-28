@@ -11,7 +11,7 @@ Archimedean step: T3 coef_bound
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex Finset
 
@@ -94,4 +94,4 @@ theorem coef_bound {N m : ℕ} (hN : N ≠ 0) (hm : m ≠ 0) :
     calc _ ≤ (2.5 * (N : ℝ)) * N := by gcongr; linarith
       _ ≤ _ := by nlinarith
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex QOU.MathlibExt.CyclicPoch
+open Complex _root_.MathlibExt.CyclicPoch
 
 /-- `integrand (z + 1) - integrand z = edge z ((1 - w)³ + w)/(w (1 - w))` with `w = e^{2πiz}`, for `-1 < Re z < 0`. The sum `poly` drops out. -/
 theorem integrand_shift {N : ℕ} (hN : N ≠ 0) {z : ℂ} (h1 : -1 < z.re) (h2 : z.re < 0) :

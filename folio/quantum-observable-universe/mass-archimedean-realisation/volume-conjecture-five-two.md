@@ -1,4 +1,4 @@
-*Let $J_N(q) \in \mathbb{Z}[q^{\pm 1/2}]$ be the coloured Jones polynomial of the standard diagram of the knot $5_2$ in the $N$-dimensional representation, with
+*Let $J_N(q) \in \mathbb{Z}[q^{\pm 1}]$ be the coloured Jones polynomial of the standard diagram of the knot $5_2$ in the $N$-dimensional representation, with
 value $1$ at the unknot. Let $\mathrm{Vol}(5_2)$ be the volume of [the hyperbolic structure on its complement](#thm:five-two-complement).*
 
 1. *There is a number $C > 0$ with*

@@ -12,9 +12,9 @@ Archimedean step: T3 upperLog_asymp
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
-open Complex Finset
+open QOU.MathlibExt Complex Finset
 
 /-- **The interpolation for large `N`**: `upperLog z = -(N/2πi) Li₂(x) + log(1 - x)/2 + O(1/N)` with `x = e^{2πiz/N}`, uniformly for
 `|x| ≤ r < 1` and `|z| ≤ A N`. Every term of the power series in `x` is estimated by `coef_bound`. -/
@@ -111,4 +111,4 @@ theorem upperLog_asymp {r : ℝ} (hr0 : 0 ≤ r) (hr : r < 1) {A : ℝ} (hA : 0 
   calc _ ≤ r ^ (m + 1) * ((121 + A) / N * ((m + 1 : ℕ) : ℝ) ^ 2) := mul_le_mul b6 b5 (norm_nonneg _) (by positivity)
     _ = _ := by ring
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

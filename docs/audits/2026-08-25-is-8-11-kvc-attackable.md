@@ -190,7 +190,7 @@ seven crossings are listed in [the statement of the conjecture](../../folio/quan
 | Explicit sum for `J_N` | the twist-knot formula of Masbaum (`eval_cj_fiveTwo`) | **missing.** 8₁₁ is not a twist knot. The corpus has the state sum of a diagram, but no sum over `q`-factorials for it |
 | Double sum to a product `S (T - φ) + E` | `q`-Vandermonde at a root of unity (`fiveTwo_sum`, `fiveTwo_single`) | **missing.** The step works because the inner sum of the formula for 5₂ is a `q`-Vandermonde sum. Already the twist knots with more twists have further inner sums, and no reduction to one variable is known here |
 | `E` is negligible | the figure-eight invariant bounds it, and `Vol(4₁) < Vol(5₂)` | depends on the first two steps |
-| Contour integral in one variable | `contour_formula`, for the recursion of `S` | the interpolation of `(q)_l` in `QOU.MathlibExt.CyclicPoch` holds for every `N` and can be reused; a sum in several variables needs a contour in several variables |
+| Contour integral in one variable | `contour_formula`, for the recursion of `S` | the interpolation of `(q)_l` in `MathlibExt.CyclicPoch` holds for every `N` and can be reused; a sum in several variables needs a contour in several variables |
 | One maximum on a horizontal line | the derivative of `Re Ψ` is explicit (`re_phase_lt`) | this replaces the homotopy of Ohtsuki and Yokota for 5₂. It is special to one variable |
 | Critical value is the volume | `two_pi_re_phase` | the volume of 8₁₁ is defined (`IsFoldedVolume`), but no phase function is available to compare it with |
 

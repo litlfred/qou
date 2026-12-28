@@ -8,7 +8,7 @@ Archimedean step: T3 shift_ne_one
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex
 
@@ -22,4 +22,4 @@ theorem shift_ne_one {N k : ℕ} (hk : k < N) {z : ℂ} (h1 : -1 < z.re) (h2 : z
   have h2 : (n * N - (k + 1) : ℤ) < 1 := by exact_mod_cast h2
   exact h0 (by rw [e, show (n * N - (k + 1) : ℤ) = 0 by omega, Int.cast_zero])
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

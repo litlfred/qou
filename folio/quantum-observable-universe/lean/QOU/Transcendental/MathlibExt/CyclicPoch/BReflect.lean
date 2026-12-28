@@ -11,7 +11,7 @@ Archimedean step: T3 B_reflect
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex Finset ComplexConjugate
 
@@ -66,7 +66,7 @@ theorem B_reflect {N : ℕ} (hN : N ≠ 0) {z : ℂ} (h1 : -1 < z.re) (h2 : z.re
       linear_combination -X k * this
     rw [sum_congr rfl t, ← sum_div]
     congr 1
-    have h7 := QOU.MathlibExt.cyclic_geom_sum hN hp.pow_eq_one
+    have h7 := MathlibExt.cyclic_geom_sum hN hp.pow_eq_one
       (fun m h0 hm => fun a b h => mul_left_cancel₀ (sub_ne_zero.2 (hp.pow_ne_one_of_pos_of_lt h0.ne' hm).symm) h) (cexp (-(c * (z + 1))))
     simp only [← hXp] at h7
     rw [h7, ← hXN 0, hXp, pow_zero, mul_one]
@@ -87,4 +87,4 @@ theorem B_reflect {N : ℕ} (hN : N ≠ 0) {z : ℂ} (h1 : -1 < z.re) (h2 : z.re
   field_simp
   ring
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

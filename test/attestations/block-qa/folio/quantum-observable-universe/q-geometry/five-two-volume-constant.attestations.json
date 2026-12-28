@@ -170,6 +170,22 @@
         },
         "reviewed_tree": "a59145a9d42920146d9b71a1e86aecd771cee3d0",
         "evidence": "Read the Lean statement fiveTwo_complement and its cone against the page; compiled with lean-direct, standard axioms; the pairings of the four and three tetrahedra checked by a program and by hand"
+      },
+      {
+        "field_hash": {
+          "md": "a4b5fb4c66e9",
+          "ts": "256bcbdb7306",
+          "lean": "a08387a9eddd",
+          "lean_statement": "170deda5c010"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c5cb80cae4b1902087984a2f2c9c802b5d3c342",
+        "evidence": "Only the last sentence changed: the volume conjecture for 5_2 is now a theorem of the paper and no longer cited. The statement and the proof are unchanged and agree with the Lean declaration as before."
       }
     ]
   }
