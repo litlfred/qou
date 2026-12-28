@@ -7750,6 +7750,7 @@ import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
 import QOU.Transcendental.Confinement.SU3AStarAreaLaw
+import QOU.Transcendental.Confinement.SU3AStarAreaLawExplicit
 import QOU.Transcendental.Confinement.SU3WilsonRatio
 import QOU.Transcendental.Confinement.SecondMomentPositive
 import QOU.Transcendental.Confinement.TorusChargeExact

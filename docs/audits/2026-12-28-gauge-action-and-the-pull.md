@@ -15,7 +15,7 @@ Action: b ∑ (dA)² over plaquettes, b = 1/g². Source: a charge g at x and −
 
 | Step | Status |
 |---|---|
-| The energy of the pair is at most 8 g²/b per time step, for all x and y (g is the charge here) | **Proved in Lean**, `StaticEnergyQuadraticAction.static_pair_le` |
+| The energy of the pair is at most 8 g²/b per time step, for all x and y (g is the charge here) | **Proved in Lean**, `StaticEnergyQuadraticAction.static_pair_le`, over any ordered commutative ring and multiplied through by b |
 | It covers ℤ⁴ and A₄*: any four of the five neighbour vectors of A₄* are a basis, and plaquettes with the fifth only add nonnegative terms | **Proved** (`pt_injective`; the second half is a one-line argument by hand) |
 | A mass term changes nothing: it is one more nonnegative term | By hand, same argument |
 | With one space dimension the same action gives at least g² R/b at distance R, so there the pull exists | **Proved in Lean**, `ramp_energy` |
@@ -75,4 +75,4 @@ One of these:
 I see no route from the present axioms to 1. I looked at N64 and at the axiom table of the FCC thread, not at every page of the paper.
 
 ## Files
-`StaticEnergyQuadraticAction.lean` (Mathlib only), `AStarAreaLaw.lean`, `SU3AStarAreaLaw.lean`: no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`. `coupling.py` computes the heat-kernel threshold. No measured number enters a proof. The paper is unchanged.
+`StaticEnergyQuadraticAction.lean` (Mathlib only), `AStarAreaLaw.lean`, `SU3AStarAreaLaw.lean`, `SU3AStarAreaLawExplicit.lean`: no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`. The heat-kernel threshold comes from a throwaway script that is not in the repository. No measured number enters a proof. The paper is unchanged.

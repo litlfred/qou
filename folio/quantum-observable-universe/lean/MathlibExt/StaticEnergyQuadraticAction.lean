@@ -1,13 +1,12 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Bounds.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -17,7 +16,7 @@ set_option autoImplicit false
 /-!
 # A gauge action quadratic in the field gives no pull in three space dimensions
 
-Links carry a field with values in an ordered field `K`. Time is a finite set `τ` with a cyclic
+Links carry a field with values in an ordered commutative ring `K`. Time is a finite set `τ` with a cyclic
 shift `σ`; space is an abelian group `G` with steps `s 0`, `s 1`, `s 2`. The field strength of the
 plaquette spanned by the time step and the step `s i` is
 
@@ -40,7 +39,8 @@ Send a unit of flux from the charge outwards along the steps `s 0`, `s 1`, `s 2`
 the point `(a, b, c)` a part `(a + 1) / (n + 3)` goes on along `s 0`, where `n = a + b + c`, and
 similarly for the others. Then the flux is spread evenly over the `(n + 1)(n + 2) / 2` points of the
 layer `n`, so the sum of its squares over the layer is at most `2 / ((n + 1)(n + 2))`. These numbers
-add up to at most `2` (`urn_bound`). In one dimension the flux cannot spread.
+add up to at most `2` (`urn_bound`). The proof uses whole multiples of these shares, so `K` needs
+no division, and the bounds are stated after multiplying by `b`. In one dimension the flux cannot spread.
 
 No measured value and no analysis enters.
 -/
@@ -49,7 +49,7 @@ namespace StaticEnergyQuadraticAction
 
 open Finset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The sum over the points with `a + b + c = n`. -/
 def layer (n : ℕ) (φ : ℕ → ℕ → ℕ → K) : K :=
@@ -121,39 +121,38 @@ theorem two_mul_layer_one (n : ℕ) : 2 * layer n (fun _ _ _ => (1 : K)) = (n + 
       rw [Nat.sum_antidiagonal_succ]; push_cast; ring
     rw [h, mul_add, ih]; push_cast; ring
 
+/-- Whole numbers proportional to `1 / ((n + 1)(n + 2)(n + 3))` for all `n ≤ N`. -/
+theorem exists_weights (N : ℕ) :
+    ∃ (D : ℕ) (k : ℕ → ℕ), 0 < D ∧ ∀ n ≤ N, k n * ((n + 1) * (n + 2) * (n + 3)) = 2 * D := by
+  refine ⟨(N + 3).factorial, fun n => 2 * ((N + 3).factorial / ((n + 1) * (n + 2) * (n + 3))),
+    Nat.factorial_pos _, fun n hn => ?_⟩
+  have h1 : (n + 1) * (n + 2) * (n + 3) ∣ (n + 3).factorial :=
+    ⟨n.factorial, by simp only [Nat.factorial_succ]; ring⟩
+  rw [mul_assoc, Nat.div_mul_cancel (h1.trans (Nat.factorial_dvd_factorial (by omega)))]
+
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- The mean over a layer changes by the urn flux times the differences. -/
-theorem mean_step [CharZero K] (n : ℕ) (φ : ℕ → ℕ → ℕ → K) {k : K}
-    (hk : k * ((n + 1) * (n + 2) * (n + 3)) = 2) :
-    2 / (((n : K) + 1) * (n + 2)) * layer n φ -
-        2 / (((n : K) + 1 + 1) * (n + 1 + 2)) * layer (n + 1) φ =
+/-- The weighted sum over a layer changes by the urn flux times the differences. -/
+theorem mean_step (n : ℕ) (φ : ℕ → ℕ → ℕ → K) (k : K) :
+    k * (n + 3) * layer n φ - k * (n + 1) * layer (n + 1) φ =
       layer n fun a b c => k * (a + 1) * (φ a b c - φ (a + 1) b c) +
         k * (b + 1) * (φ a b c - φ a (b + 1) c) + k * (c + 1) * (φ a b c - φ a b (c + 1)) := by
-  have n1 : (n : K) + 1 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
-  have n2 : (n : K) + 2 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero (n + 1)
-  have n3 : (n : K) + 3 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero (n + 2)
-  have n2' : (n : K) + 1 + 1 ≠ 0 := by rwa [add_assoc, one_add_one_eq_two]
-  have n3' : (n : K) + 1 + 2 ≠ 0 := by rwa [add_assoc, show (1 : K) + 2 = 3 by norm_num]
-  have c1 : 2 / (((n : K) + 1) * (n + 2)) = k * (n + 3) := by
-    rw [div_eq_iff (mul_ne_zero n1 n2)]; linear_combination -hk
-  have c2 : 2 / (((n : K) + 1 + 1) * (n + 1 + 2)) = k * (n + 1) := by
-    rw [div_eq_iff (mul_ne_zero n2' n3')]; linear_combination -hk
-  rw [c1, c2, mul_assoc k ((n : K) + 1), ← layer_succ, ← layer_mul, ← layer_mul,
-    sub_eq_iff_eq_add, ← layer_add]
+  rw [mul_assoc k ((n : K) + 1), ← layer_succ, ← layer_mul, ← layer_mul, sub_eq_iff_eq_add,
+    ← layer_add]
   refine layer_congr fun a b c h => ?_
   have : (n : K) = a + b + c := by rw [← h]; push_cast; ring
   rw [this]; ring
 
 /-- The cost of one layer. -/
 theorem layer_cost {C : K} (hC : 0 ≤ C) (φ q₀ q₁ q₂ : ℕ → ℕ → ℕ → K)
-    (h₀ : ∀ a b c f, 2 * f * (φ a b c - φ (a + 1) b c) ≤ C * f ^ 2 + q₀ a b c)
-    (h₁ : ∀ a b c f, 2 * f * (φ a b c - φ a (b + 1) c) ≤ C * f ^ 2 + q₁ a b c)
-    (h₂ : ∀ a b c f, 2 * f * (φ a b c - φ a b (c + 1)) ≤ C * f ^ 2 + q₂ a b c) (n : ℕ) (k : K) :
-    2 * layer n (fun a b c => k * (a + 1) * (φ a b c - φ (a + 1) b c) +
+    (h₀ : ∀ a b c f d, 2 * f * d * (φ a b c - φ (a + 1) b c) ≤ C * f ^ 2 + d ^ 2 * q₀ a b c)
+    (h₁ : ∀ a b c f d, 2 * f * d * (φ a b c - φ a (b + 1) c) ≤ C * f ^ 2 + d ^ 2 * q₁ a b c)
+    (h₂ : ∀ a b c f d, 2 * f * d * (φ a b c - φ a b (c + 1)) ≤ C * f ^ 2 + d ^ 2 * q₂ a b c)
+    (n : ℕ) (k d : K) :
+    2 * d * layer n (fun a b c => k * (a + 1) * (φ a b c - φ (a + 1) b c) +
         k * (b + 1) * (φ a b c - φ a (b + 1) c) + k * (c + 1) * (φ a b c - φ a b (c + 1))) ≤
       C * k ^ 2 * (n + 3) ^ 2 * layer n (fun _ _ _ => (1 : K)) +
-        layer n fun a b c => q₀ a b c + q₁ a b c + q₂ a b c := by
-  rw [← layer_mul, ← layer_mul, ← layer_add]
+        d ^ 2 * layer n fun a b c => q₀ a b c + q₁ a b c + q₂ a b c := by
+  rw [← layer_mul, ← layer_mul, ← layer_mul, ← layer_add]
   refine layer_le fun a b c h => ?_
   have hab : (n : K) = a + b + c := by rw [← h]; push_cast; ring
   have ha : (0 : K) ≤ a := Nat.cast_nonneg a
@@ -162,58 +161,68 @@ theorem layer_cost {C : K} (hC : 0 ≤ C) (φ q₀ q₁ q₂ : ℕ → ℕ → �
   have hsq : ((a : K) + 1) ^ 2 + (b + 1) ^ 2 + (c + 1) ^ 2 ≤ ((n : K) + 3) ^ 2 := by
     rw [hab]; nlinarith [mul_nonneg ha hb, mul_nonneg ha hc, mul_nonneg hb hc]
   have hw := mul_le_mul_of_nonneg_left hsq (mul_nonneg hC (sq_nonneg k))
-  have t₀ := h₀ a b c (k * (a + 1))
-  have t₁ := h₁ a b c (k * (b + 1))
-  have t₂ := h₂ a b c (k * (c + 1))
+  have t₀ := h₀ a b c (k * (a + 1)) d
+  have t₁ := h₁ a b c (k * (b + 1)) d
+  have t₂ := h₂ a b c (k * (c + 1)) d
   linear_combination hw + t₀ + t₁ + t₂
 
 /-- **Urn bound.** Let `q₀`, `q₁`, `q₂` bound the differences of `φ` along the three steps in the sense
-that `2 f (difference) ≤ C f² + q` for every `f`. If `φ` vanishes on the layer `N`, then `2 φ(0)` is at
-most `2 C` plus the total of the `q`. -/
+that `2 f d (difference) ≤ C f² + d² q` for all `f` and `d`. If `φ` vanishes on the layer `N`, then
+`2 φ(0)` is at most `2 C` plus the total of the `q`. -/
 theorem urn_bound {C : K} (hC : 0 ≤ C) (φ q₀ q₁ q₂ : ℕ → ℕ → ℕ → K)
-    (h₀ : ∀ a b c f, 2 * f * (φ a b c - φ (a + 1) b c) ≤ C * f ^ 2 + q₀ a b c)
-    (h₁ : ∀ a b c f, 2 * f * (φ a b c - φ a (b + 1) c) ≤ C * f ^ 2 + q₁ a b c)
-    (h₂ : ∀ a b c f, 2 * f * (φ a b c - φ a b (c + 1)) ≤ C * f ^ 2 + q₂ a b c)
+    (h₀ : ∀ a b c f d, 2 * f * d * (φ a b c - φ (a + 1) b c) ≤ C * f ^ 2 + d ^ 2 * q₀ a b c)
+    (h₁ : ∀ a b c f d, 2 * f * d * (φ a b c - φ a (b + 1) c) ≤ C * f ^ 2 + d ^ 2 * q₁ a b c)
+    (h₂ : ∀ a b c f d, 2 * f * d * (φ a b c - φ a b (c + 1)) ≤ C * f ^ 2 + d ^ 2 * q₂ a b c)
     {N : ℕ} (hN : ∀ a b c, a + b + c = N → φ a b c = 0) :
     2 * φ 0 0 0 ≤ 2 * C + ∑ n ∈ range N, layer n fun a b c => q₀ a b c + q₁ a b c + q₂ a b c := by
-  have key : ∀ M : ℕ, 2 * φ 0 0 0 ≤ 2 * C * (1 - 1 / (M + 1)) +
-      ∑ n ∈ range M, layer n (fun a b c => q₀ a b c + q₁ a b c + q₂ a b c) +
-        2 * (2 / ((M + 1) * (M + 2)) * layer M φ) := by
+  obtain ⟨D, k, hD, hk⟩ := exists_weights N
+  have hkK : ∀ n ≤ N, (k n : K) * ((n + 1) * (n + 2) * (n + 3)) = 2 * D := fun n hn => by
+    exact_mod_cast congrArg (Nat.cast (R := K)) (hk n hn)
+  have key : ∀ M ≤ N, 2 * (D : K) ^ 2 * φ 0 0 0 ≤
+      C * D * (2 * D - (M + 2) * (M + 3) * k M) +
+        D ^ 2 * ∑ n ∈ range M, layer n (fun a b c => q₀ a b c + q₁ a b c + q₂ a b c) +
+          2 * D * (k M * (M + 3) * layer M φ) := by
     intro M
     induction M with
-    | zero => simp [layer]
+    | zero =>
+      intro h
+      have h0 := hkK 0 h
+      have hl : layer 0 φ = φ 0 0 0 := by simp [layer]
+      simp only [Nat.cast_zero, zero_add, one_mul] at h0
+      simp only [range_zero, sum_empty, hl, Nat.cast_zero, zero_add]
+      refine le_of_eq ?_
+      linear_combination (C * D - D * φ 0 0 0) * h0
     | succ n ih =>
-      refine ih.trans ?_
-      have n1 : (n : K) + 1 ≠ 0 := by positivity
-      have n2 : (n : K) + 2 ≠ 0 := by positivity
-      have n3 : (n : K) + 3 ≠ 0 := by positivity
-      have n2' : (n : K) + 1 + 1 ≠ 0 := by positivity
-      obtain ⟨k, hk⟩ : ∃ k : K, k * ((n + 1) * (n + 2) * (n + 3)) = 2 :=
-        ⟨2 / ((n + 1) * (n + 2) * (n + 3)), div_mul_cancel₀ _ (by positivity)⟩
-      have hpt := layer_cost hC φ q₀ q₁ q₂ h₀ h₁ h₂ n k
-      rw [← mean_step n φ hk] at hpt
-      have hcount : C * k ^ 2 * (n + 3) ^ 2 * layer n (fun _ _ _ => (1 : K)) =
-          2 * C * (1 / (n + 1) - 1 / (n + 1 + 1)) := by
-        have h2 := two_mul_layer_one (K := K) n
-        have e : (1 : K) / (n + 1) - 1 / (n + 1 + 1) = 1 / ((n + 1) * (n + 2)) := by
-          rw [div_sub_div _ _ n1 n2', div_eq_div_iff (mul_ne_zero n1 n2') (mul_ne_zero n1 n2)]; ring
-        rw [e, mul_one_div, eq_div_iff (mul_ne_zero n1 n2)]
-        have hk2 : k ^ 2 * (n + 3) ^ 2 * ((n + 1) * (n + 2)) ^ 2 = 4 := by
-          linear_combination (k * ((n + 1) * (n + 2) * (n + 3)) + 2) * hk
-        have : 2 * (C * k ^ 2 * (n + 3) ^ 2 * layer n (fun _ _ _ => (1 : K)) *
-            ((n + 1) * (n + 2))) = 2 * (2 * C) := by
-          linear_combination C * k ^ 2 * (n + 3) ^ 2 * ((n + 1) * (n + 2)) * h2 + C * hk2
-        exact mul_left_cancel₀ two_ne_zero this
-      rw [hcount] at hpt
+      intro h
+      refine (ih (by omega)).trans ?_
+      have hs : (k (n + 1) : K) * (n + 4) = k n * (n + 1) := by
+        have h1 := (hk (n + 1) h).trans (hk n (by omega)).symm
+        have h2 : k (n + 1) * (n + 4) * ((n + 2) * (n + 3)) =
+            k n * (n + 1) * ((n + 2) * (n + 3)) := by linarith
+        have h3 := Nat.eq_of_mul_eq_mul_right (by positivity) h2
+        exact_mod_cast congrArg (Nat.cast (R := K)) h3
+      have hpt := layer_cost hC φ q₀ q₁ q₂ h₀ h₁ h₂ n (k n) D
+      rw [← mean_step] at hpt
+      have hcount : 2 * (C * (k n : K) ^ 2 * (n + 3) ^ 2 * layer n (fun _ _ _ => (1 : K))) =
+          2 * (C * D * (k n * (n + 3))) := by
+        linear_combination C * (k n : K) ^ 2 * (n + 3) ^ 2 * two_mul_layer_one (K := K) n +
+          C * k n * (n + 3) * hkK n (by omega)
+      rw [mul_left_cancel₀ two_ne_zero hcount] at hpt
       rw [sum_range_succ]
       push_cast
+      have e1 : ((n : K) + 1 + 2) * (n + 1 + 3) * k (n + 1) = (n + 3) * (k n * (n + 1)) := by
+        rw [← hs]; ring
+      have e2 : (k (n + 1) : K) * (n + 1 + 3) = k n * (n + 1) := by rw [← hs]; ring
+      rw [e1, e2]
       linarith
-  have h := key N
+  have h := key N le_rfl
   have h0 : layer N φ = 0 := by
     have : layer N φ = layer N fun _ _ _ => 0 := layer_congr hN
     rw [this]; simp [layer]
   rw [h0, mul_zero, mul_zero, add_zero] at h
-  have hp : 0 ≤ C * (1 / ((N : K) + 1)) := by positivity
+  have hp : 0 ≤ C * D * (((N : K) + 2) * (N + 3) * k N) := by positivity
+  have hD' : (0 : K) < (D : K) ^ 2 := by positivity
+  refine le_of_mul_le_mul_left ?_ hD'
   linarith
 
 /-! ### The gauge field -/
@@ -241,25 +250,20 @@ theorem static_charge_le [DecidableEq τ] [DecidableEq G] (A₀ : τ → G → K
     (σ : Equiv.Perm τ) (s : Fin 3 → G) (x : G)
     (hs : ∀ a b c a' b' c', pt s x a b c = pt s x a' b' c' → a = a' ∧ b = b' ∧ c = c')
     (hfin : {y | ∃ t, A₀ t y ≠ 0}.Finite) (Λ : Finset (G × Fin 3))
-    (hΛ : ∀ t y i, elec A₀ A σ s t y i ≠ 0 → (y, i) ∈ Λ) {b : K} (hb : 0 < b) (g : K) :
-    2 * g * ∑ t, A₀ t x ≤ 2 * (g ^ 2 / b * Fintype.card τ) +
-      b * ∑ t, ∑ p ∈ Λ, elec A₀ A σ s t p.1 p.2 ^ 2 := by
-  classical
-  set q : Fin 3 → ℕ → ℕ → ℕ → K := fun i k l m => b * ∑ t, elec A₀ A σ s t (pt s x k l m) i ^ 2
-  have hedge : ∀ i y f, 2 * f * (g * ∑ t, A₀ t y - g * ∑ t, A₀ t (y + s i)) ≤
-      g ^ 2 / b * Fintype.card τ * f ^ 2 + b * ∑ t, elec A₀ A σ s t y i ^ 2 := by
-    intro i y f
+    (hΛ : ∀ t y i, elec A₀ A σ s t y i ≠ 0 → (y, i) ∈ Λ) (b g : K) :
+    2 * (b * g * ∑ t, A₀ t x) ≤ 2 * (g ^ 2 * Fintype.card τ) +
+      b ^ 2 * ∑ t, ∑ p ∈ Λ, elec A₀ A σ s t p.1 p.2 ^ 2 := by
+  set q : Fin 3 → ℕ → ℕ → ℕ → K := fun i k l m => b ^ 2 * ∑ t, elec A₀ A σ s t (pt s x k l m) i ^ 2
+  have hedge : ∀ i y f d, 2 * f * d * (b * g * ∑ t, A₀ t y - b * g * ∑ t, A₀ t (y + s i)) ≤
+      g ^ 2 * Fintype.card τ * f ^ 2 + d ^ 2 * (b ^ 2 * ∑ t, elec A₀ A σ s t y i ^ 2) := by
+    intro i y f d
     rw [← mul_sub, ← sum_elec A₀ A σ s]
-    have : ∀ t, 2 * f * g * elec A₀ A σ s t y i ≤
-        g ^ 2 / b * f ^ 2 + b * elec A₀ A σ s t y i ^ 2 := by
-      intro t
-      have h := mul_nonneg hb.le (sq_nonneg (g * f / b - elec A₀ A σ s t y i))
-      have e : b * (g * f / b - elec A₀ A σ s t y i) ^ 2 = g ^ 2 / b * f ^ 2 +
-          b * elec A₀ A σ s t y i ^ 2 - 2 * f * g * elec A₀ A σ s t y i := by field_simp; ring
-      linarith
+    have : ∀ t, 2 * f * d * b * g * elec A₀ A σ s t y i ≤
+        g ^ 2 * f ^ 2 + d ^ 2 * b ^ 2 * elec A₀ A σ s t y i ^ 2 := fun t => by
+      linear_combination sq_nonneg (g * f - d * b * elec A₀ A σ s t y i)
     have h := sum_le_sum fun t (_ : t ∈ (univ : Finset τ)) => this t
     rw [← mul_sum, sum_add_distrib, sum_const, card_univ, nsmul_eq_mul, ← mul_sum] at h
-    linarith
+    linear_combination h
   obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ k l m, k + l + m = N → ∀ t, A₀ t (pt s x k l m) = 0 := by
     have hinj : Function.Injective fun v : ℕ × ℕ × ℕ => pt s x v.1 v.2.1 v.2.2 := by
       rintro ⟨a, b, c⟩ ⟨a', b', c'⟩ h
@@ -272,25 +276,25 @@ theorem static_charge_le [DecidableEq τ] [DecidableEq G] (A₀ : τ → G → K
     have := hB ⟨(k, l, m), ⟨t, hne⟩, rfl⟩
     simp only at this
     omega
-  have hC : 0 ≤ g ^ 2 / b * Fintype.card τ := by positivity
-  have h := urn_bound hC (fun k l m => g * ∑ t, A₀ t (pt s x k l m)) (q 0) (q 1) (q 2)
-    (fun k l m f => by
+  have hC : 0 ≤ g ^ 2 * (Fintype.card τ : K) := by positivity
+  have h := urn_bound hC (fun k l m => b * g * ∑ t, A₀ t (pt s x k l m)) (q 0) (q 1) (q 2)
+    (fun k l m f d => by
       have e : pt s x (k + 1) l m = pt s x k l m + s 0 := by simp only [pt, add_smul, one_smul]; abel
-      simpa only [e] using hedge 0 (pt s x k l m) f)
-    (fun k l m f => by
+      simpa only [e] using hedge 0 (pt s x k l m) f d)
+    (fun k l m f d => by
       have e : pt s x k (l + 1) m = pt s x k l m + s 1 := by simp only [pt, add_smul, one_smul]; abel
-      simpa only [e] using hedge 1 (pt s x k l m) f)
-    (fun k l m f => by
+      simpa only [e] using hedge 1 (pt s x k l m) f d)
+    (fun k l m f d => by
       have e : pt s x k l (m + 1) = pt s x k l m + s 2 := by simp only [pt, add_smul, one_smul]; abel
-      simpa only [e] using hedge 2 (pt s x k l m) f)
+      simpa only [e] using hedge 2 (pt s x k l m) f d)
     (N := N) (fun k l m h => by simp [hN k l m h])
   have hx : pt s x 0 0 0 = x := by simp [pt]
   simp only [hx] at h
   -- the plaquettes of the urn are distinct
   have hcost : ∑ n ∈ range N, layer n (fun k l m => q 0 k l m + q 1 k l m + q 2 k l m) ≤
-      b * ∑ t, ∑ p ∈ Λ, elec A₀ A σ s t p.1 p.2 ^ 2 := by
-    set F : G × Fin 3 → K := fun p => b * ∑ t, elec A₀ A σ s t p.1 p.2 ^ 2
-    have hF : ∀ p, 0 ≤ F p := fun p => mul_nonneg hb.le (sum_nonneg fun t _ => sq_nonneg _)
+      b ^ 2 * ∑ t, ∑ p ∈ Λ, elec A₀ A σ s t p.1 p.2 ^ 2 := by
+    set F : G × Fin 3 → K := fun p => b ^ 2 * ∑ t, elec A₀ A σ s t p.1 p.2 ^ 2
+    have hF : ∀ p, 0 ≤ F p := fun p => mul_nonneg (sq_nonneg b) (sum_nonneg fun t _ => sq_nonneg _)
     have hF0 : ∀ p ∉ Λ, F p = 0 := fun p hp => by
       simp only [F]
       rw [sum_eq_zero fun t _ => ?_, mul_zero]
@@ -334,17 +338,13 @@ theorem static_pair_le [DecidableEq τ] [DecidableEq G] (A₀ : τ → G → K) 
     (σ : Equiv.Perm τ) (s : Fin 3 → G) (x y : G)
     (hs : ∀ z a b c a' b' c', pt s z a b c = pt s z a' b' c' → a = a' ∧ b = b' ∧ c = c')
     (hfin : {y | ∃ t, A₀ t y ≠ 0}.Finite) (Λ : Finset (G × Fin 3))
-    (hΛ : ∀ t y i, elec A₀ A σ s t y i ≠ 0 → (y, i) ∈ Λ) {b : K} (hb : 0 < b) (g : K) :
-    2 * g * (∑ t, A₀ t x - ∑ t, A₀ t y) - b * ∑ t, ∑ p ∈ Λ, elec A₀ A σ s t p.1 p.2 ^ 2 ≤
-      8 * g ^ 2 / b * Fintype.card τ := by
-  have h1 := static_charge_le A₀ A σ s x (hs x) hfin Λ hΛ (half_pos hb) g
-  have h2 := static_charge_le A₀ A σ s y (hs y) hfin Λ hΛ (half_pos hb) (-g)
-  have e : g ^ 2 / (b / 2) = 2 * g ^ 2 / b := by field_simp
-  have e' : 8 * g ^ 2 / b * (Fintype.card τ : K) = 4 * (2 * g ^ 2 / b * Fintype.card τ) := by ring
-  rw [neg_sq, e] at h2
-  rw [e] at h1
-  rw [e']
-  linarith
+    (hΛ : ∀ t y i, elec A₀ A σ s t y i ≠ 0 → (y, i) ∈ Λ) (b g : K) :
+    b * (2 * g * (∑ t, A₀ t x - ∑ t, A₀ t y) - b * ∑ t, ∑ p ∈ Λ, elec A₀ A σ s t p.1 p.2 ^ 2) ≤
+      8 * g ^ 2 * Fintype.card τ := by
+  have h1 := static_charge_le A₀ A σ s x (hs x) hfin Λ hΛ b (2 * g)
+  have h2 := static_charge_le A₀ A σ s y (hs y) hfin Λ hΛ b (-(2 * g))
+  refine le_of_mul_le_mul_left ?_ (two_pos (α := K))
+  linear_combination h1 + h2
 
 /-- The steps `e₁, e₂, e₃` of `ℤ³`. With the time step they span the lattice `ℤ⁴`, and equally the
 lattice `A₄*`, whose five neighbour vectors add up to zero: any four of them are a basis. The
@@ -383,24 +383,24 @@ theorem ramp_step (h : K) (R : ℕ) (x : ℤ) :
       simp only [natEmb_apply]; omega
     rw [ramp, ramp, this, sub_self]
 
-omit [IsStrictOrderedRing K] in
-/-- **With one space dimension there is a pull.** The same action allows a field whose value of
-(source - action) is `g² R / b` per time step at distance `R`. -/
-theorem ramp_energy (σ : Equiv.Perm τ) (R : ℕ) {b : K} (hb : 0 < b) (g : K) :
-    2 * g * (∑ _t : τ, ramp (g / b) R 0 - ∑ _t : τ, ramp (g / b) R R) -
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- **With one space dimension there is a pull.** For a charge `g = b h` the same action allows a field
+with `b (source - action) = g² R` per time step at distance `R`. -/
+theorem ramp_energy (σ : Equiv.Perm τ) (R : ℕ) {b g h : K} (hg : g = b * h) :
+    b * (2 * g * (∑ _t : τ, ramp h R 0 - ∑ _t : τ, ramp h R R) -
       b * ∑ t, ∑ x ∈ (range R).map natEmb,
-        elec (fun _ => ramp (g / b) R) (fun _ _ _ => 0) σ (fun _ : Unit => (1 : ℤ)) t x () ^ 2 =
-      g ^ 2 * R / b * Fintype.card τ := by
-  have h0 : ramp (g / b) R 0 = g / b * R := by simp [ramp]
-  have hR : ramp (g / b) R R = 0 := by simp [ramp]
+        elec (fun _ => ramp h R) (fun _ _ _ => 0) σ (fun _ : Unit => (1 : ℤ)) t x () ^ 2) =
+      g ^ 2 * R * Fintype.card τ := by
+  have h0 : ramp h R 0 = h * R := by simp [ramp]
+  have hR : ramp h R R = 0 := by simp [ramp]
   have hE : ∀ t : τ, ∑ x ∈ (range R).map natEmb,
-      elec (fun _ => ramp (g / b) R) (fun _ _ _ => 0) σ (fun _ : Unit => (1 : ℤ)) t x () ^ 2 =
-        R * (g / b) ^ 2 := by
+      elec (fun _ => ramp h R) (fun _ _ _ => 0) σ (fun _ : Unit => (1 : ℤ)) t x () ^ 2 =
+        R * h ^ 2 := by
     intro t
     rw [sum_congr rfl fun x hx => by
       rw [elec, add_zero, sub_zero, ramp_step, if_pos hx], sum_const, card_map, card_range,
       nsmul_eq_mul]
-  simp only [hE, h0, hR, sum_const, card_univ, nsmul_eq_mul]
-  field_simp; ring
+  simp only [hE, h0, hR, sum_const, card_univ, nsmul_eq_mul, hg]
+  ring
 
 end StaticEnergyQuadraticAction
