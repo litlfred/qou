@@ -15,7 +15,8 @@
   "title": "Hydrogen orbitals: the electron word around the Borromean anchor",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-hydrogen-knot-structure",
-    "papers/quantum-observable-universe/blocks/conj-hydrogen-shell-writhe"
+    "papers/quantum-observable-universe/blocks/conj-hydrogen-shell-writhe",
+    "papers/quantum-observable-universe/blocks/prop-circle-modes-miss-atomic-shells"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-hydrogen-shell-writhe",
   "tags": [
