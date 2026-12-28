@@ -5,5 +5,5 @@ export default proof({
   of: "prop:colour-triality-selection",
   title: "Proof of the triality selection rule",
   uses: ["prop:colour-triality-selection"],
-  lean: { ref: "qou:QOU.Eightfold.TrialitySelectionRule.identification_invisible_to_selection_rule" },
+  lean: { ref: "qou:QOU.Eightfold.TrialitySelectionRule.colour_triality_selection" },
 });

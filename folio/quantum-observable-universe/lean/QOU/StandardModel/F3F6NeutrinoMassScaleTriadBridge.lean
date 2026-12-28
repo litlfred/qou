@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Active `F3` + `F6` + `F10` — Complete Neutrino Mass-Scale Triad (`Σm_ν`, `m_β`, `|m_{ββ}|`) & `NO` vs `IO` Bounds
@@ -58,15 +59,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma lt_of_sq_lt_sq_nonneg {a b : R} (hb : 0 ≤ b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  rcases lt_or_ge a b with hlt | hge
-  · exact hlt
-  · have hsum : 0 ≤ a + b := by linarith
-    have hdiff : 0 ≤ a - b := by linarith
-    have hmul : 0 ≤ (a + b) * (a - b) := mul_nonneg hsum hdiff
-    have hfac : a ^ 2 - b ^ 2 = (a + b) * (a - b) := by ring
-    linarith
-
 private lemma le_of_sq_le_sq_nonneg {a b : R} (hb : 0 ≤ b) (hsq : a ^ 2 ≤ b ^ 2) : a ≤ b := by
   rcases le_or_gt a b with hle | hgt
   · exact hle
@@ -75,13 +67,6 @@ private lemma le_of_sq_le_sq_nonneg {a b : R} (hb : 0 ≤ b) (hsq : a ^ 2 ≤ b 
     have hmul : 0 < (a + b) * (a - b) := mul_pos hsum hdiff
     have hfac : a ^ 2 - b ^ 2 = (a + b) * (a - b) := by ring
     linarith
-
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    linarith
-  · exact hpos
 
 end Helpers
 
@@ -136,7 +121,7 @@ theorem neutrino_mass_sum_no_vs_io_gap_theorem
   have hsr2_pos : 0 < s_r ^ 2 := by nlinarith only [hsr_pos]
   have hsr2_lt1 : s_r ^ 2 < 1 := by nlinarith only [hsr_pos, hsr_lt1]
   have hm_io1_gt : m_atm * (1 - s_r ^ 2) < m_io1 := by
-    apply lt_of_sq_lt_sq_nonneg (le_of_lt hm_io1_pos)
+    apply lt_of_pow_lt_pow_left₀ 2 (le_of_lt hm_io1_pos)
     have hdiff : m_io1 ^ 2 - (m_atm * (1 - s_r ^ 2)) ^ 2 =
         m_atm ^ 2 * (s_r ^ 2 * (1 - s_r ^ 2)) := by
       rw [hm_io1_sq]; ring
@@ -159,7 +144,7 @@ theorem neutrino_mass_sum_no_vs_io_gap_theorem
   have hgap_half : 2 * s_r ^ 2 < 1 → s_r * m_atm + m_atm < m_io1 + m_atm := by
     intro h2
     have hlt : s_r * m_atm < m_io1 := by
-      apply lt_of_sq_lt_sq_nonneg (le_of_lt hm_io1_pos)
+      apply lt_of_pow_lt_pow_left₀ 2 (le_of_lt hm_io1_pos)
       have hdiff : m_io1 ^ 2 - (s_r * m_atm) ^ 2 = m_atm ^ 2 * (1 - 2 * s_r ^ 2) := by
         rw [hm_io1_sq]; ring
       have hm_atm2 : 0 < m_atm ^ 2 := by nlinarith only [hm_atm]
@@ -300,10 +285,10 @@ theorem majorana_mbb_envelope_and_io_unconditional_floor
     have : 0 ≤ m3 ^ 2 := sq_nonneg m3
     linarith
   have hm3_lt : m3 < m1 := by
-    apply lt_of_sq_lt_sq_nonneg (le_of_lt hm1)
+    apply lt_of_pow_lt_pow_left₀ 2 (le_of_lt hm1)
     linarith
   have hm1_lt_m2 : m1 < m2 := by
-    apply lt_of_sq_lt_sq_nonneg (le_of_lt hm2)
+    apply lt_of_pow_lt_pow_left₀ 2 (le_of_lt hm2)
     linarith
   -- Key step: (m1 + m2) * (m2 - m1) = D2 and 2 * m_io1 <= m1 + m2 => 2 * m_io1 * (m2 - m1) <= D2
   have hm_diff_bound : 2 * m_io1 * (m2 - m1) ≤ D2 := by
@@ -392,7 +377,7 @@ theorem f3_rinv_below_fifth_on_proton_bracket
     (hsr : (q + qi) ^ 2 * s_r = 16 * (q - qi) ^ 2) :
     0 < s_r ∧ 5 * s_r < 1 ∧ 25 * s_r ^ 2 < 1 := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hq2pos : 0 < q + qi := by linarith
   have hq2sq : 0 < (q + qi) ^ 2 := by nlinarith only [hq2pos]
   have hqilt : qi < 1 := by

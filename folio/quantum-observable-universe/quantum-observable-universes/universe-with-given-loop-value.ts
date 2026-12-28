@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:universe-with-given-loop-value",
   title: "A quantum observable universe with the loop value of any unit",
   proofs: ["prf:universe-with-given-loop-value"],
-  lean: { ref: "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value",
+  lean: { ref: "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value_items",
     validation: "not_checked",
   },
   uses: [
@@ -17,6 +17,7 @@ export default theorem({
   cites: ["kauffman1987", "joyal1993"],
   tags: ["existence", "quantum-observable-universe", "temperley-lieb", "loop-value", "fundamental-object"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.QuantumObservableUniverses.universe_with_given_loop_value_items. Axioms propext, Classical.choice, Quot.sound at most. Issue #21160." },
     {
       kind: "status",
       date: "2026-12-26",
