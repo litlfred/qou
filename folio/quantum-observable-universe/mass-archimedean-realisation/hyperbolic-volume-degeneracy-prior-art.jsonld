@@ -14,9 +14,10 @@
   "kind": "remark",
   "title": "Prior art: hyperbolic volume does not determine the manifold",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
     "papers/quantum-observable-universe/blocks/rem-hyperbolic-knot-positive-volume-via-reeb"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/thm-borromean-complement",
+  "interprets": "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
   "cites": [
     "references/hodgson2012"
   ],
