@@ -69,6 +69,26 @@ theorem mulAL_units (i j k l : Fin 2) :
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     (ext m; fin_cases m <;> simp [unitIdx, eb, mulAL_tmul])
 
+/-- If `q² = 1`, the braiding of the fundamental object with itself is an involution. -/
+theorem braiding_symmetric_on_Vf (q : Rˣ) (hq2 : (q : R) ^ 2 = 1) :
+    (β_ (objVf (R := R) q) (objVf q)).hom ≫ (β_ (objVf q) (objVf q)).hom = 𝟙 (objVf q ⊗ objVf q) := by
+  have hu : q * q = 1 := Units.ext (by rw [Units.val_mul, Units.val_one, ← pow_two, hq2])
+  have hw : ∀ i j : Fin 2, lorentzForm (wtV i) (wtV j) = 1 ∨ lorentzForm (wtV i) (wtV j) = -1 := by decide
+  have hz : ∀ i j : Fin 2, q ^ lorentzForm (wtV j) (wtV i) * q ^ lorentzForm (wtV i) (wtV j) = 1 := fun i j => by
+    have hi : q⁻¹ = q := inv_eq_of_mul_eq_one_left hu
+    rcases hw i j with h | h <;> rcases hw j i with h' | h' <;> simp [h, h', hi, hu]
+  let b := (Pi.basisFun R (Fin 2)).tensorProduct (Pi.basisFun R (Fin 2))
+  let β : (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) := (braidRaw q (mkBasisObj q wtV) (mkBasisObj q wtV)).hom
+  have hb : ∀ i j : Fin 2, β (eb i ⊗ₜ[R] eb j) = ((q ^ lorentzForm (wtV i) (wtV j) : Rˣ) : R) • (eb j ⊗ₜ[R] eb i) := fun i j =>
+    braidRaw_eb_tmul q wtV wtV i j
+  have key : β ∘ₗ β = LinearMap.id := b.ext fun ⟨i, j⟩ => by
+    have he : b (i, j) = eb i ⊗ₜ[R] eb j := by
+      rw [Module.Basis.tensorProduct_apply, Pi.basisFun_apply, Pi.basisFun_apply]; rfl
+    rw [he, LinearMap.comp_apply, hb, map_smul, hb, smul_smul, ← Units.val_mul, mul_comm, hz, Units.val_one, one_smul, LinearMap.id_apply]
+  apply CartanCat.hom_ext
+  rw [CartanCat.comp_hom, CartanCat.braiding_hom_hom, CartanCat.id_hom]
+  exact ModuleCat.hom_ext key
+
 /-- **The existence of a quantum observable universe, every item.** Let `R` be a nonzero commutative Noetherian ring
 and `q` a unit. `cartanUniverse R q` is a quantum observable universe over `R` such that:
 (1) its category is that of the finite free `R`-modules with a complete finite family of orthogonal weight idempotents
@@ -80,7 +100,7 @@ the flip on weights `a`, `b`, and the twist is `q^{B(a,a)}` on weight `a`, where
 (3) The Haar object is the algebra of `2 × 2` matrices, with `E_{ij}` in the weight `uᵢ - uⱼ`, `u = ±(1,1)`, the
 trace as counit and the adjugate as antipode, an involution.
 (4) The adjoint object has weights `±(2,2)` and receives no nonzero morphism from the unit.
-(5) If `q² ≠ 1`, the braiding of the fundamental object with itself is not an involution. -/
+(5) The braiding of the fundamental object with itself is an involution exactly when `q² = 1`. -/
 theorem universe_exists_every_item [IsNoetherianRing R] [Nontrivial R] (q : Rˣ) :
     ((cartanUniverse R q).C = CartanCat R q ∧
       (∀ a b : Wt, lorentzForm a b = a.1.1 * b.1.1 - a.1.2 * b.1.2 +
@@ -108,7 +128,7 @@ theorem universe_exists_every_item [IsNoetherianRing R] [Nontrivial R] (q : Rˣ)
       (frobHopfM2 (R := R) q).antipode ≫ (frobHopfM2 q).antipode = 𝟙 _) ∧
     ((cartanUniverse R q).adjointObj = mkBasisObj q ![((2, 2), (0, 0)), ((-2, -2), (0, 0))] ∧
       Subsingleton (𝟙_ (CartanCat R q) ⟶ adObj q)) ∧
-    ((q : R) ^ 2 ≠ 1 → (β_ (objVf (R := R) q) (objVf q)).hom ≫ (β_ (objVf q) (objVf q)).hom ≠
+    ((q : R) ^ 2 ≠ 1 ↔ (β_ (objVf (R := R) q) (objVf q)).hom ≫ (β_ (objVf q) (objVf q)).hom ≠
       𝟙 (objVf q ⊗ objVf q)) :=
   ⟨⟨rfl, fun _ _ => rfl, fun X Y f => ⟨fun ⟨g, hg⟩ a => hg ▸ g.comm a, fun h => ⟨⟨f, h⟩, rfl⟩⟩,
       fun X Y a b => by rw [braiding_hom_hom]; exact braidRaw_on_proj q X Y a b,
@@ -117,6 +137,6 @@ theorem universe_exists_every_item [IsNoetherianRing R] [Nontrivial R] (q : Rˣ)
       change coformVL (R := R) 1 = _
       rw [coformVL_apply, one_smul], rfl⟩,
     ⟨rfl, rfl, by decide, mulAL_units, fun _ => rfl, fun _ => rfl, frobHopfM2_antipode_involutive q⟩,
-    ⟨rfl, unit_to_adObj_subsingleton q⟩, braiding_not_symmetric_on_Vf q⟩
+    ⟨rfl, unit_to_adObj_subsingleton q⟩, braiding_not_symmetric_on_Vf q, fun h h2 => h (braiding_symmetric_on_Vf q h2)⟩
 
 end QOU.CartanUniverse

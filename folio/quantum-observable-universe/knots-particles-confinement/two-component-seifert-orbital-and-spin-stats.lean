@@ -1,4 +1,5 @@
 import BraidKnotOctonion.ElectronShellSurface
+import BraidKnotOctonion.SpinTensorParity
 import QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats
 
 /-!
@@ -194,7 +195,8 @@ Let `n ≥ 1`, let `t` be a list of `ℓ` generators and let `w = decorated n t`
    over `ℓ < n`. For two positive words on the same strands with two components, the numbers of letters differ by two exactly when
    the genera differ by one, and then `(-1)^g` changes its sign.
 3. The identities of the transfer matrix over a commutative ring.
-4. The sign of the `2π` twist of every summand of a product of spinors and integer spins. -/
+4. The sign of the `2π` twist of every spin allowed by the coupling rule for spinors and integer spins, and, over a domain in which `q` is
+   not a root of unity, of every spin module that occurs in the tensor product of the modules. -/
 theorem two_component_seifert_every_item {R : Type*} [CommRing R] (q : Rˣ) (v₀ : Fin 2 → R) (k : ℕ)
     (n : ℕ) (hn : 1 ≤ n) (t : List (Fin (n + 1))) :
     ((decorated n t).length = n + 2 + 2 * t.length ∧
@@ -234,13 +236,17 @@ theorem two_component_seifert_every_item {R : Type*} [CommRing R] (q : Rˣ) (v�
         IteratedClebschGordanSpin
           (List.replicate mMatter 1 ++ bosonSpins.map (2 * ·)) twoJ →
           ribbon2PiSign R twoJ = (-1 : R) ^ mMatter) ∧
+      (IsDomain R → (∀ m : ℤ, q ^ m = 1 → m = 0) → ∀ (mMatter : ℕ) (bosonSpins : List ℕ) (twoJ : ℕ),
+        BraidKnotOctonion.SpinTensorParity.Occurs q (List.replicate mMatter 1 ++ bosonSpins.map (2 * ·)) twoJ →
+          ribbon2PiSign R twoJ = (-1 : R) ^ mMatter) ∧
       ((-1 : ℤ) ^ (3 : ℕ) = -1 ∧ (-1 : ℤ) ^ (9 : ℕ) = -1 ∧ (-1 : ℤ) ^ (27 : ℕ) = -1) ∧
       ((-1 : ℤ) ^ (0 : ℕ) = 1 ∧ (-1 : ℤ) ^ (6 : ℕ) = 1 ∧ (-1 : ℤ) ^ (12 : ℕ) = 1 ∧
         (-1 : ℤ) ^ (18 : ℕ) = 1 ∧ (-1 : ℤ) ^ (36 : ℕ) = 1)) := by
   obtain ⟨h, hs⟩ := shell_surface_every_item
   obtain ⟨⟨a1, a2, a3, a4, a5, a6, a7⟩, b1, b2, b3, b4, b5, b6⟩ := h n hn t
   obtain ⟨⟨-, -, c, -⟩, ⟨-, -, -, d, -⟩, h3, h4⟩ := two_component_seifert_orbital_and_spin_stats_complete.{_, 0, 0} q v₀ k n hn t t.length
-  refine ⟨⟨a1, a2, a3, a4, a5, a6, c, a7⟩, ⟨b1, b2, b3, b4, b5, b6, ?_, d, hs⟩, h3, h4⟩
+  refine ⟨⟨a1, a2, a3, a4, a5, a6, c, a7⟩, ⟨b1, b2, b3, b4, b5, b6, ?_, d, hs⟩, h3, h4.1,
+    fun _ hq m bosons _ hj => BraidKnotOctonion.SpinTensorParity.twist_sign hq m bosons hj, h4.2⟩
   rw [Int.card_Icc]
   omega
 
