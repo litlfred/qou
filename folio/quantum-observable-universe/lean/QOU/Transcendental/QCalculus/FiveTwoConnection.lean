@@ -37,34 +37,35 @@ open Complex.Faddeev
 open QOU.QCalculus.GaroufalidisWheelerSlash (e)
 open QCalculus.FiveTwoStokesQSeries (stokesPlus)
 
-/-- **The first column of `S⁺` connects the state integral of `5₂` with that of its mirror image.** Here
-`powLine 2 1 h b ζ = ∫ φ_b(w)³ e^{−2πi(w² − Qw)} e^{2πiζw} dw` over `Re w = h`, and `powLine 1 2 h' b' 0` is the
-integral of `φ_{b'}(w)³ e^{−πi(w² − Q'w)}`, which belongs to the mirror image, at `b' = i/b`. The coefficients are the
-power series `−S⁺₃₁`, `S⁺₂₁ − 3S⁺₁₁`, `S⁺₁₁` at `q̃ = e^{−2πi/b²}`. The line exists for all three values of `ζ` when
-`Re b⁻¹ < Re b`. -/
-theorem fiveTwo_connection {b : ℂ} (hb : 0 < b.re) (hi : 0 < b.im) {h h' : ℝ} (h0 : 0 < h) (h1 : h < b⁻¹.re)
-    (h2 : 2 * h < b.re - b⁻¹.re) (h0' : 0 < h') (h1' : h' < b.im) (h2' : h' < (I / b).re) : ∃ s₁ s₂ s₃ : ℂ,
-    HasSum (fun n => ((PowerSeries.coeff n (stokesPlus ℤ).a00 : ℤ) : ℂ) * e (-1 / b ^ 2) ^ n) s₁ ∧
-    HasSum (fun n => ((PowerSeries.coeff n (stokesPlus ℤ).a10 : ℤ) : ℂ) * e (-1 / b ^ 2) ^ n) s₂ ∧
-    HasSum (fun n => ((PowerSeries.coeff n (stokesPlus ℤ).a20 : ℤ) : ℂ) * e (-1 / b ^ 2) ^ n) s₃ ∧
-    powLine 1 2 h' (I / b) 0 = e (-((b - b⁻¹) ^ 2 / 4)) *
-      (-s₃ * powLine 2 1 h b (-b⁻¹) + (s₂ - 3 * s₁) * powLine 2 1 h b 0 + s₁ * powLine 2 1 h b b⁻¹) := by
-  have b0 : b ≠ 0 := by rintro rfl; simp at hb
-  have bb : 0 < normSq b := normSq_pos.2 b0
-  have ci : 0 < (I / b).im := by
-    rw [div_im]; simp only [I_re, I_im, zero_mul, zero_div, one_mul, sub_zero]; positivity
-  have iv : (I / b)⁻¹.re = b.im := by rw [inv_div, div_re]; simp
-  have Q : (b + b⁻¹).re = b.re + b⁻¹.re := add_re _ _
-  have Q' : (I / b + (I / b)⁻¹).re = (I / b).re + b.im := by rw [add_re, iv]
-  obtain ⟨s₁, s₂, s₃, H1, H2, H3, E⟩ := residue_connection hb hi
-  refine ⟨s₁, s₂, s₃, H1, H2, H3, ?_⟩
-  have R := fun ζ hζ => powLine_eq (A := 2) (D := 1) (b := b) (ζ := ζ) rfl two_ne_zero one_ne_zero hb hi h0 (by linarith)
-    h1 hζ
-  rw [R (-b⁻¹) ⟨by rw [Q, neg_re]; push_cast; linarith, by rw [Q, neg_re]; push_cast; linarith⟩,
-    R 0 ⟨by rw [Q, zero_re]; push_cast; linarith, by rw [Q, zero_re]; push_cast; linarith⟩,
-    R b⁻¹ ⟨by rw [Q]; push_cast; linarith, by rw [Q]; push_cast; linarith⟩,
-    powLine_eq (A := 1) (D := 2) rfl one_ne_zero two_ne_zero (h0'.trans h2') ci h0' h2' (by rwa [iv])
+/-- **The first column of `S⁺` connects the state integral of `5₂` with that of its mirror image.**
+`powLine 2 1 h b ζ = ∫ φ_b(w)³ e^{−2πi(w² − Qw)} e^{2πiζw} dw` over `Re w = h`. It extends to an entire function
+`J b` of `ζ`, for every `b` with `Re b, Im b > 0`. The integral of the mirror image, `powLine 1 2`, at `i/b` and
+`ζ = 0` is a combination of `J b (−b⁻¹)`, `J b 0` and `J b b⁻¹`. The coefficients are the power series
+`−S⁺₃₁`, `S⁺₂₁ − 3S⁺₁₁`, `S⁺₁₁` at `q̃ = e^{−2πi/b²}`. -/
+theorem fiveTwo_connection : ∃ J : ℂ → ℂ → ℂ,
+    (∀ b : ℂ, 0 < b.re → 0 < b.im → Differentiable ℂ (J b)) ∧
+    (∀ (b ζ : ℂ) (h : ℝ), 0 < b.re → 0 < b.im → 0 < h → h < b.re → h < b⁻¹.re → InStrip 2 1 h b ζ →
+      powLine 2 1 h b ζ = J b ζ) ∧
+    ∀ (b : ℂ) (h : ℝ), 0 < b.re → 0 < b.im → 0 < h → h < b.im → h < (I / b).re → ∃ s₁ s₂ s₃ : ℂ,
+      HasSum (fun n => ((PowerSeries.coeff n (stokesPlus ℤ).a00 : ℤ) : ℂ) * e (-1 / b ^ 2) ^ n) s₁ ∧
+      HasSum (fun n => ((PowerSeries.coeff n (stokesPlus ℤ).a10 : ℤ) : ℂ) * e (-1 / b ^ 2) ^ n) s₂ ∧
+      HasSum (fun n => ((PowerSeries.coeff n (stokesPlus ℤ).a20 : ℤ) : ℂ) * e (-1 / b ^ 2) ^ n) s₃ ∧
+      powLine 1 2 h (I / b) 0 = e (-((b - b⁻¹) ^ 2 / 4)) *
+        (-s₃ * J b (-b⁻¹) + (s₂ - 3 * s₁) * J b 0 + s₁ * J b b⁻¹) := by
+  refine ⟨fun b ζ => 2 * Real.pi * coef2 (resFun 2 1 b ζ), fun b hb hi ζ => ?_, fun b ζ h hb hi h0 h1 h2 hζ =>
+    powLine_eq rfl two_ne_zero one_ne_zero hb hi h0 h1 h2 hζ, fun b h hb hi h0 h1 h2 => ?_⟩
+  · exact (analyticAt_const.fun_mul
+      (coef2_resFun_analyticAt two_ne_zero one_ne_zero analyticAt_const analyticAt_id hb hi)).differentiableAt
+  · have b0 : b ≠ 0 := by rintro rfl; simp at hb
+    have bb : 0 < normSq b := normSq_pos.2 b0
+    have ci : 0 < (I / b).im := by
+      rw [div_im]; simp only [I_re, I_im, zero_mul, zero_div, one_mul, sub_zero]; positivity
+    have iv : (I / b)⁻¹.re = b.im := by rw [inv_div, div_re]; simp
+    have Q' : (I / b + (I / b)⁻¹).re = (I / b).re + b.im := by rw [add_re, iv]
+    obtain ⟨s₁, s₂, s₃, H1, H2, H3, E⟩ := residue_connection hb hi
+    refine ⟨s₁, s₂, s₃, H1, H2, H3, ?_⟩
+    rw [powLine_eq (A := 1) (D := 2) rfl one_ne_zero two_ne_zero (h0.trans h2) ci h0 h2 (by rwa [iv])
       ⟨by rw [Q', zero_re]; push_cast; linarith, by rw [Q', zero_re]; push_cast; linarith⟩, E]
-  ring
+    ring
 
 end QOU.QCalculus.FiveTwoConnection

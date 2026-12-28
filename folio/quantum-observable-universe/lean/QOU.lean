@@ -15026,6 +15026,7 @@ import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsSmul
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsTail
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsWeight
 import QOU.Transcendental.QCalculus.FiveTwoConnection.HalfConj
+import QOU.Transcendental.QCalculus.FiveTwoConnection.Line
 import QOU.Transcendental.QCalculus.FiveTwoConnection.MirrorConj
 import QOU.Transcendental.QCalculus.FiveTwoConnection.PoleConstant
 import QOU.Transcendental.QCalculus.FiveTwoConnection.ResidueConnection
