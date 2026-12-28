@@ -67,6 +67,22 @@ theorem exists_two_steps (M : Fin 2 → Fin 2 → R) :
   ⟨![1, 0], ![0, 1], M 0, M 1, by
     ext i j; fin_cases i <;> simp [step]⟩
 
+/-- A passage of discriminant `0` with a unit weight is one step. Over a field this is every passage
+of discriminant `0`. -/
+theorem exists_step (M : Fin 2 → Fin 2 → R) (hM : disc M = 0) (i j : Fin 2)
+    (hu : IsUnit (M i j)) : ∃ a b : Fin 2 → R, M = step a b := by
+  obtain ⟨u, hu⟩ := hu
+  have e : (↑u⁻¹ : R) * M i j = 1 := by rw [← hu]; exact u.inv_mul
+  have hd : M 0 0 * M 1 1 - M 0 1 * M 1 0 = 0 := hM
+  refine ⟨fun k => M k j, fun l => ↑u⁻¹ * M i l, ?_⟩
+  have key : ∀ k l, M k l * M i j = M k j * M i l := by
+    intro k l
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp <;>
+      first | ring1 | linear_combination (exp := 1) hd | linear_combination (exp := 1) -hd
+  ext k l
+  simp only [step]
+  linear_combination (-(M k l)) * e + (↑u⁻¹ : R) * key k l
+
 /-- A change of outcomes: `P` at the first exchange and `Q` at the second. The new weight of the
 pair of outcomes `i, j` is the sum over the old pairs `k, l`. -/
 def change (P Q M : Fin 2 → Fin 2 → R) : Fin 2 → Fin 2 → R := fun i j =>
@@ -163,15 +179,27 @@ theorem disc_smul_sq (l : R) (c : Fin 2 → Fin 2 → R) :
     disc (l • c) ^ 2 = l ^ 4 * disc c ^ 2 := by
   simp only [disc, vol, Pi.smul_apply, smul_eq_mul]; ring
 
-/-- **The volume form of the projective space of passages is natural.** Where `disc c` has inverse
-`d`, the value `d ^ 2 · form` is unchanged when either exchange is written with `σ⁻¹` in place of
-`σ`. -/
-theorem volume_flip (h k d : R) (c t₁ t₂ t₃ : Fin 2 → Fin 2 → R) (hd : disc c * d = 1) :
-    disc (change (flipChange h) (flipChange k) c) * d = 1 ∧
-    d ^ 2 * form (change (flipChange h) (flipChange k) c) (change (flipChange h) (flipChange k) t₁)
-        (change (flipChange h) (flipChange k) t₂) (change (flipChange h) (flipChange k) t₃)
+/-- **The quotient `form / disc ^ 2` depends only on the point of projective space.** Let `disc c`
+have inverse `d` and let `l` have inverse `k`. Then `disc (l • c)` has inverse `k ^ 2 * d`, and the
+quotient does not change when the four vectors are rescaled by `l` and multiples of `c` are added
+to the tangent vectors. -/
+theorem volume_smul_add {l k d : R} (hl : l * k = 1) (m₁ m₂ m₃ : R)
+    (c t₁ t₂ t₃ : Fin 2 → Fin 2 → R) (hd : disc c * d = 1) :
+    disc (l • c) * (k ^ 2 * d) = 1 ∧
+    (k ^ 2 * d) ^ 2 * form (l • c) (l • t₁ + m₁ • c) (l • t₂ + m₂ • c) (l • t₃ + m₃ • c)
       = d ^ 2 * form c t₁ t₂ t₃ := by
-  rw [disc_change, form_change]; simp [disc_flipChange, hd]
+  have e : disc (l • c) = l ^ 2 * disc c := by
+    simp only [disc, vol, Pi.smul_apply, smul_eq_mul]; ring
+  have p₂ : l ^ 2 * k ^ 2 = 1 := by rw [← mul_pow, hl, one_pow]
+  have p₄ : l ^ 4 * k ^ 4 = 1 := by rw [← mul_pow, hl, one_pow]
+  constructor
+  · rw [e]; linear_combination (l ^ 2 * k ^ 2) * hd + p₂
+  · rw [form_smul_add]; linear_combination (d ^ 2 * form c t₁ t₂ t₃) * p₄
+
+/-- `flip` is the change of outcomes `flipChange`. -/
+theorem flip_eq (h : R) (a : Fin 2 → R) (i : Fin 2) :
+    flip h a i = flipChange h i 0 * a 0 + flipChange h i 1 * a 1 := by
+  fin_cases i <;> simp [flip, flipChange]
 
 /-- Braid conjugation identifies photons with different weights: for the half twist
 `D = s₀ s₁ s₀`, conjugation exchanges `φ₀` and `φ₁` when `φ₀₁ = 0`. -/

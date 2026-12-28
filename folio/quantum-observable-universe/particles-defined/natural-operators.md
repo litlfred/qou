@@ -10,4 +10,4 @@ $$
   \mu \circ P(M)_{F(X)} \;=\; F\bigl(P(M)_X\bigr) \circ \mu .
 $$
 
-So a braid word and a photon are attached to every particle at once, and a change of model by a braided functor changes neither the word nor the weights.
+So braid words and photons are attached to every particle at once, and a change of model by a linear braided functor changes none of the weights of a passage.

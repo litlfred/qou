@@ -6589,6 +6589,7 @@ import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonWaveTangent
 import QOU.StandardModel.PhotonU1NeutralCut
+import QOU.StandardModel.PhotonScale
 import QOU.StandardModel.PhotonVolume
 import QOU.StandardModel.BraidWordNatural
 import QOU.StandardModel.OperatorChart

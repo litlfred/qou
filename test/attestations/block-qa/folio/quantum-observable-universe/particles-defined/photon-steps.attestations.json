@@ -41,6 +41,23 @@
         "reviewed_tree": "dcf269d9f7f2e44ad2f46ff4eee595f15888e66f",
         "evidence": "OperatorChart.photon_steps: step a b i j = a i * b j; disc M = M00 M11 - M01 M10 is the page's determinant; clauses 1 to 5 are items 1, 2 (with the single-step case), 3 and 4.",
         "notes": "Written by the author of the text, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "56a06669bd44",
+          "ts": "7712b6f7a646",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "8534c69a4dc25d33765398a7741d1ba72435b88d",
+        "evidence": "All items are clauses of OperatorChart.photon_steps, with the converse for a unit weight (PhotonVolume.exists_step) and the form (f + h f g, g, f g). The counterexample over Z[sqrt -5] is prose with its reason and is not in Lean.",
+        "notes": "Page, proof and Lean statement read clause by clause by the author of the change."
       }
     ]
   }

@@ -4,7 +4,7 @@ $$
   \gamma(\varphi) \;=\; \mathbf{1} + \varphi_0\,\sigma_0 + \varphi_1\,\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1} \;\in\; H_3(R,q).
 $$
 
-The photon with colour weights $\varphi$ is the [photon](#def:photon) represented by $\gamma(\varphi)$. The normalisation "weight $1$ on $\mathbf{1}$" fixes its scale, and what is left is the class under conjugation,
+The photon with colour weights $\varphi$ is the [photon](#def:photon) represented by $\gamma(\varphi)$. In this form the coefficient of $\mathbf{1}$ is $1$ and fixes the scale: braid conjugation does not change that coefficient, so two such elements that differ by a braid and a unit [differ by the braid alone](#prop:photon-chart-coordinates). What is left is the class under conjugation,
 
 $$
   [\gamma(\varphi)] \;=\; \{\, u\,\gamma(\varphi)\,u^{-1} \;:\; u \in B \,\},

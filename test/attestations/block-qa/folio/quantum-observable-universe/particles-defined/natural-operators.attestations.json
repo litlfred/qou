@@ -41,6 +41,23 @@
         "reviewed_tree": "dcf269d9f7f2e44ad2f46ff4eee595f15888e66f",
         "evidence": "Item 1 (braid words) and items 2, 3 (passages, and linear braided functors) are the clauses of OperatorChart.natural_operators; weights are functions Fin 2 -> Fin 2 -> R, read as the page's M.",
         "notes": "Written by the author of the text, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "fed7c8eba1a9",
+          "ts": "1228c1d434b3",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "8534c69a4dc25d33765398a7741d1ba72435b88d",
+        "evidence": "Items are the clauses of the bundled theorem; the closing sentence now claims only that a linear braided functor keeps the weights of a passage.",
+        "notes": "Page, proof and Lean statement read clause by clause by the author of the change."
       }
     ]
   }

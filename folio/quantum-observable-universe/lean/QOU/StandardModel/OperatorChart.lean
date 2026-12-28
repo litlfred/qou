@@ -1,5 +1,6 @@
 import QOU.StandardModel.BraidWordNatural
 import QOU.StandardModel.PhotonNatural
+import QOU.StandardModel.PhotonScale
 import QOU.StandardModel.PhotonVolume
 
 /-!
@@ -26,7 +27,8 @@ open CategoryTheory MonoidalCategory
 open QOU.MathlibExt.Braid QOU.MassTheory.BridgeAHeckeNStrand
 open QOU.StandardModel.BraidWordNatural
 open QOU.StandardModel.PhotonNatural (mixed)
-open QOU.StandardModel.PhotonVolume (vol vol₃ flip step disc change form)
+open QOU.TwoPhotonExchange (H3Elem)
+open QOU.StandardModel.PhotonVolume (vol vol₃ flip flipChange step disc change form)
 
 /-- An operator on `n + 1` copies of a particle: a natural endomorphism of the copies functor. -/
 abbrev CopiesOperator (C : Type*) [Category C] [MonoidalCategory C] (n : ℕ) :=
@@ -114,17 +116,31 @@ def chartWeights (h : R) (φ : R × R × R) : Fin 2 → Fin 2 → R :=
 /-- **The colour weights are coordinates.** On a particle whose exchange and inverse exchange
 differ by `h`: the photon with colour weights `φ` is the passage with weights `chartWeights h φ`;
 a passage whose weight `M₀₀ - h M₀₁` on "nothing happens" is a unit is that unit times the photon
-of exactly one `φ`; and the half twist identifies `(φ₀, φ₁, 0)` with `(φ₁, φ₀, 0)`. -/
+of exactly one `φ`; conjugation by the half twist `s₀ s₁ s₀` takes `(φ₀, φ₁, 0)` to `(φ₁, φ₀, 0)`,
+so these are the same photon; and in `H₃(q)`, if one passage is `r` times a conjugate of
+another, their weights `M₀₀ - h M₀₁` differ by the factor `r`. -/
 theorem photon_chart [MonoidalPreadditive C] [MonoidalLinear R C] (h : R) (X : C)
     (hs : (PhotonNatural.s₁ C).hom.app X = (PhotonNatural.s₁ C).inv.app X
       + h • 𝟙 ((PhotonNatural.tripod C).obj X)) :
     (∀ φ : R × R × R, ((photonChart R).operator C φ).app X = (mixed C (chartWeights h φ)).app X) ∧
     (∀ M : Fin 2 → Fin 2 → R, IsUnit (M 0 0 - h * M 0 1) →
       ∃! φ : R × R × R, M = (M 0 0 - h * M 0 1) • chartWeights h φ) ∧
-    (∀ φ₀ φ₁ : R, PhotonNatural.Same (R := R) C (PhotonNatural.photon C φ₀ φ₁ 0)
-      (PhotonNatural.photon C φ₁ φ₀ 0)) := by
+    (∀ φ₀ φ₁ : R,
+      (PhotonNatural.s₀ C ≪≫ PhotonNatural.s₁ C ≪≫ PhotonNatural.s₀ C).inv
+          ≫ PhotonNatural.photon C φ₀ φ₁ 0
+          ≫ (PhotonNatural.s₀ C ≪≫ PhotonNatural.s₁ C ≪≫ PhotonNatural.s₀ C).hom
+        = PhotonNatural.photon C φ₁ φ₀ 0 ∧
+      PhotonNatural.Same (R := R) C (PhotonNatural.photon C φ₀ φ₁ 0)
+        (PhotonNatural.photon C φ₁ φ₀ 0)) ∧
+    (∀ (u v : H3Elem R), H3Elem.mul h v u = H3Elem.one →
+      ∀ (r : R) (M N : Fin 2 → Fin 2 → R),
+      PhotonScale.passage h N
+        = H3Elem.smul r (H3Elem.mul h (H3Elem.mul h u (PhotonScale.passage h M)) v) →
+      N 0 0 - h * N 0 1 = r * (M 0 0 - h * M 0 1)) := by
   refine ⟨fun φ => (photonChart_app C φ X).trans
-    (PhotonNatural.photon_app_eq_mixed C h _ _ _ X hs), ?_, PhotonNatural.same_swap C⟩
+    (PhotonNatural.photon_app_eq_mixed C h _ _ _ X hs), ?_,
+    fun φ₀ φ₁ => ⟨PhotonNatural.half_twist_photon C φ₀ φ₁, PhotonNatural.same_swap C φ₀ φ₁⟩,
+    fun _ _ huv r M N e => PhotonScale.photon_scale h huv r M N e⟩
   rintro M ⟨u, hu⟩
   have e : (M 0 0 - h * M 0 1) * (↑u⁻¹ : R) = 1 := by rw [← hu]; exact u.mul_inv
   refine ⟨(↑u⁻¹ * M 1 0, ↑u⁻¹ * M 0 1, ↑u⁻¹ * M 1 1), ?_, ?_⟩
@@ -147,19 +163,25 @@ theorem photon_chart [MonoidalPreadditive C] [MonoidalLinear R C] (h : R) (X : C
 
 /-- **Single steps.** The passage with weights `a bᵀ` is outcome `a` at the first exchange
 followed by outcome `b` at the second; the discriminant of a sum of two steps is the product of
-two volumes, so a single step has discriminant `0`; every passage is a sum of two steps; and the
-photon with colour weights `φ` is a single step iff `φ₀₁ = (φ₀ - h φ₀₁) φ₁`. -/
+two volumes, so a single step has discriminant `0`, and a passage of discriminant `0` with a unit
+weight is a single step; every passage is a sum of two steps; and the photon with colour weights `φ`
+is a single step iff `φ₀₁ = (φ₀ - h φ₀₁) φ₁`, that is, iff `φ = (f + h f g, g, f g)` for some
+`f, g`, the colour weights of the ordered wave step `(1 + f σ₀)(1 + g σ₁)`. -/
 theorem photon_steps [MonoidalPreadditive C] [MonoidalLinear R C] (h : R) :
     (∀ a b : Fin 2 → R, mixed C (step a b)
       = (a 0 • 𝟙 (PhotonNatural.tripod C) + a 1 • (PhotonNatural.s₀ C).hom)
         ≫ (b 0 • 𝟙 (PhotonNatural.tripod C) + b 1 • (PhotonNatural.s₁ C).inv)) ∧
     (∀ a a' b b' : Fin 2 → R, disc (step a b + step a' b') = vol a a' * vol b b') ∧
     (∀ a b : Fin 2 → R, disc (step a b) = 0) ∧
+    (∀ M : Fin 2 → Fin 2 → R, disc M = 0 → ∀ i j, IsUnit (M i j) → ∃ a b, M = step a b) ∧
     (∀ M : Fin 2 → Fin 2 → R, ∃ a a' b b' : Fin 2 → R, M = step a b + step a' b') ∧
     (∀ φ : R × R × R, (∃ a b, chartWeights h φ = step a b)
-      ↔ φ.2.2 = (φ.1 - h * φ.2.2) * φ.2.1) := by
+      ↔ φ.2.2 = (φ.1 - h * φ.2.2) * φ.2.1) ∧
+    (∀ φ : R × R × R, φ.2.2 = (φ.1 - h * φ.2.2) * φ.2.1
+      ↔ ∃ f g : R, φ = (f + h * (f * g), g, f * g)) := by
   refine ⟨PhotonNatural.mixed_step C, PhotonVolume.disc_step_add_step, PhotonVolume.disc_step,
-    PhotonVolume.exists_two_steps, fun φ => ⟨?_, fun hd => ?_⟩⟩
+    PhotonVolume.exists_step, PhotonVolume.exists_two_steps, fun φ => ⟨?_, fun hd => ?_⟩,
+    fun φ => ⟨fun hd => ⟨φ.1 - h * φ.2.2, φ.2.1, ?_⟩, ?_⟩⟩
   · rintro ⟨a, b, hab⟩
     have := PhotonVolume.disc_step a b
     rw [← hab] at this
@@ -170,6 +192,8 @@ theorem photon_steps [MonoidalPreadditive C] [MonoidalLinear R C] (h : R) :
     fin_cases i <;> fin_cases j <;> simp [chartWeights, step]
     · linear_combination h * hd
     · linear_combination hd
+  · rw [← hd]; ext <;> simp
+  · rintro ⟨f, g, rfl⟩; ring
 
 end Category
 
@@ -190,17 +214,25 @@ theorem photon_volume (h : R) :
     (∀ P Q c t₁ t₂ t₃ : Fin 2 → Fin 2 → R, disc P = 1 → disc Q = 1 →
       disc (change P Q c) = disc c ∧
       form (change P Q c) (change P Q t₁) (change P Q t₂) (change P Q t₃) = form c t₁ t₂ t₃) ∧
+    (disc (flipChange h) = 1 ∧ ∀ (a : Fin 2 → R) (i : Fin 2),
+      flip h a i = flipChange h i 0 * a 0 + flipChange h i 1 * a 1) ∧
     (∀ (l m₁ m₂ m₃ : R) (c t₁ t₂ t₃ : Fin 2 → Fin 2 → R),
       disc (l • c) ^ 2 = l ^ 4 * disc c ^ 2 ∧
       form (l • c) (l • t₁ + m₁ • c) (l • t₂ + m₂ • c) (l • t₃ + m₃ • c)
         = l ^ 4 * form c t₁ t₂ t₃) ∧
+    (∀ (l k d m₁ m₂ m₃ : R) (c t₁ t₂ t₃ : Fin 2 → Fin 2 → R), l * k = 1 → disc c * d = 1 →
+      disc (l • c) * (k ^ 2 * d) = 1 ∧
+      (k ^ 2 * d) ^ 2 * form (l • c) (l • t₁ + m₁ • c) (l • t₂ + m₂ • c) (l • t₃ + m₃ • c)
+        = d ^ 2 * form c t₁ t₂ t₃) ∧
     (∀ (φ : R × R × R) (x y z : Fin 3 → R),
       form (chartWeights h φ) (chartTangent h (x 0) (x 1) (x 2))
           (chartTangent h (y 0) (y 1) (y 2)) (chartTangent h (z 0) (z 1) (z 2)) = vol₃ x y z ∧
       disc (chartWeights h φ) = φ.2.2 - (φ.1 - h * φ.2.2) * φ.2.1) := by
   refine ⟨PhotonVolume.vol_flip h, fun P Q c t₁ t₂ t₃ hP hQ => ⟨?_, ?_⟩,
-    fun l m₁ m₂ m₃ c t₁ t₂ t₃ => ⟨PhotonVolume.disc_smul_sq l c,
-      PhotonVolume.form_smul_add l m₁ m₂ m₃ c t₁ t₂ t₃⟩, fun φ x y z => ⟨?_, ?_⟩⟩
+    ⟨PhotonVolume.disc_flipChange h, PhotonVolume.flip_eq h⟩, fun l m₁ m₂ m₃ c t₁ t₂ t₃ => ⟨PhotonVolume.disc_smul_sq l c,
+      PhotonVolume.form_smul_add l m₁ m₂ m₃ c t₁ t₂ t₃⟩,
+    fun l k d m₁ m₂ m₃ c t₁ t₂ t₃ hl hd =>
+      PhotonVolume.volume_smul_add hl m₁ m₂ m₃ c t₁ t₂ t₃ hd, fun φ x y z => ⟨?_, ?_⟩⟩
   · rw [PhotonVolume.disc_change, hP, hQ, one_mul, one_mul]
   · rw [PhotonVolume.form_change, hP, hQ]; ring
   · simp [PhotonVolume.form_eq, vol₃, chartWeights, chartTangent]; ring

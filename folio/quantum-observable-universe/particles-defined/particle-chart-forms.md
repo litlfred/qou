@@ -1,4 +1,4 @@
-The other particles and interaction operators of this paper on their [charts](#def:operator-chart). A particle with one word has no parameters. Its antiparticle has the mirror word, with every $\sigma_i$ replaced by $\sigma_i^{-1}$.
+The other particles and interaction operators of this paper on their [charts](#def:operator-chart). A particle with one word has no parameters. Its [antiparticle](#def:antiparticle) has the mirror word, with every $\sigma_i$ replaced by $\sigma_i^{-1}$, and the dual weights on the strands.
 
 | Operator | Copies | Words | Weights |
 |---|---|---|---|
@@ -12,4 +12,4 @@ The other particles and interaction operators of this paper on their [charts](#d
 | [photon](#def:photon-chart) | 3 | $\mathbf{1},\ \sigma_0,\ \sigma_1,\ \sigma_0\sigma_1^{-1}$ | $1,\ \varphi_0,\ \varphi_1,\ \varphi_{01}$ |
 | [typed crossing](#def:typed-crossing-operator) | 3 | $\sigma_k,\ \sigma_k^{-1}$ | $(1, 0)$ for two up quarks, $(0, 1)$ for two down quarks, $(\tfrac12, \tfrac12)$ for a mixed pair |
 
-The last row uses $\sigma_k - \sigma_k^{-1} = q - q^{-1}$. It turns the three formulas of the typed crossing into the crossing, its inverse and their average, with no $q$ in the weights. The strand labels that tell an up quark from a down quark are extra data: a word alone does not carry them.
+The last row needs $2$ to be a unit in $R$ and uses $\sigma_k - \sigma_k^{-1} = q - q^{-1}$. It turns the three formulas of the typed crossing into the crossing, its inverse and their average, with no $q$ in the weights. The strand labels that tell an up quark from a down quark are extra data: a word alone does not carry them.

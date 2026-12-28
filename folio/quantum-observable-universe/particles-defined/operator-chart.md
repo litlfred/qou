@@ -1,4 +1,4 @@
-Let $n \ge 1$ and let $P$ be a set of parameters. A :defterm[chart]{#operator-chart} of operators on $n$ copies consists of finitely many braid words $w_1, \dots, w_m$ on $n$ strands and a weight $c_i(p) \in R$ for each word and each $p \in P$. The operator with parameter $p$ on the chart is
+Let $n \ge 2$ and let $P$ be a set of parameters. A :defterm[chart]{#operator-chart} of operators on $n$ copies consists of finitely many braid words $w_1, \dots, w_m$ on $n$ strands and a weight $c_i(p) \in R$ for each word and each $p \in P$. The operator with parameter $p$ on the chart is
 
 $$
   T_p \;=\; \sum_{i=1}^{m} c_i(p)\, w_i ,

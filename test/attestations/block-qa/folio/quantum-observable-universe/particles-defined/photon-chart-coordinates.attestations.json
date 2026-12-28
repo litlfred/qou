@@ -41,6 +41,23 @@
         "reviewed_tree": "dcf269d9f7f2e44ad2f46ff4eee595f15888e66f",
         "evidence": "OperatorChart.photon_chart: gamma(phi) at X is the passage with weights chartWeights h phi = [[1+h phi1, phi1],[phi0, phi01]]; for M00 - h M01 a unit there is a unique phi with M = m M_phi; the swap of phi0, phi1 at phi01 = 0 is the same photon.",
         "notes": "Written by the author of the text, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "c463b2d96eb9",
+          "ts": "1ce356148cf4",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "8534c69a4dc25d33765398a7741d1ba72435b88d",
+        "evidence": "Items 1 to 4 are the four clauses of OperatorChart.photon_chart. Item 4: PhotonScale.ce_mul_comm (trace), ce_conj, ce_passage, photon_scale; the Lean covers any invertible u, as the page does.",
+        "notes": "Page, proof and Lean statement read clause by clause by the author of the change."
       }
     ]
   }

@@ -176,16 +176,26 @@ theorem half_twist_conj₁ :
   simp only [Iso.trans_hom, Category.assoc]
   exact (reassoc_of% braid C) (s₀ C).hom |>.symm
 
+/-- Conjugation by the half twist `s₀ s₁ s₀` takes the weights `(φ₀, φ₁, 0)` to `(φ₁, φ₀, 0)`. No
+relation on the exchange is assumed. -/
+theorem half_twist_photon (φ₀ φ₁ : R) :
+    (s₀ C ≪≫ s₁ C ≪≫ s₀ C).inv ≫ photon C φ₀ φ₁ 0 ≫ (s₀ C ≪≫ s₁ C ≪≫ s₀ C).hom
+      = photon C φ₁ φ₀ 0 := by
+  have h₀ := half_twist_conj₀ C
+  have h₁ := half_twist_conj₁ C
+  generalize s₀ C ≪≫ s₁ C ≪≫ s₀ C = D at h₀ h₁ ⊢
+  simp only [photon, passage, one_smul, zero_smul, add_zero, Preadditive.add_comp,
+    Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul, Category.id_comp, Iso.inv_hom_id,
+    h₀, h₁]
+  abel
+
 /-- The photons with colour weights `(φ₀, φ₁, 0)` and `(φ₁, φ₀, 0)` are the same. -/
 theorem same_swap (φ₀ φ₁ : R) : Same (R := R) C (photon C φ₀ φ₁ 0) (photon C φ₁ φ₀ 0) := by
   have h₀ : (s₀ C : Aut (tripod C)) ∈ braids C := Subgroup.subset_closure (Or.inl rfl)
   have h₁ : (s₁ C : Aut (tripod C)) ∈ braids C := Subgroup.subset_closure (Or.inr rfl)
   refine ⟨_, Subgroup.mul_mem _ (Subgroup.mul_mem _ h₀ h₁) h₀, 1, ?_⟩
-  change _ = ((1 : Rˣ) : R) • ((s₀ C ≪≫ s₁ C ≪≫ s₀ C).inv ≫ _ ≫ (s₀ C ≪≫ s₁ C ≪≫ s₀ C).hom)
-  simp only [photon, passage, Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp,
-    Linear.comp_smul, half_twist_conj₀, half_twist_conj₁, zero_smul, Category.id_comp,
-    Iso.inv_hom_id, Units.val_one, one_smul, add_zero]
-  abel
+  rw [Units.val_one, one_smul]
+  exact (half_twist_photon C φ₀ φ₁).symm
 
 section Functor
 

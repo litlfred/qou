@@ -41,6 +41,23 @@
         "reviewed_tree": "dcf269d9f7f2e44ad2f46ff4eee595f15888e66f",
         "evidence": "OperatorChart.photon_volume: vol_flip is item 1; change P Q M is A M C^T written as a sum over outcomes and disc P = 1, disc Q = 1 are the determinant-one hypotheses of item 2; the scaling clause is item 3; the chart clause is item 4. form is the 4x4 determinant of the page expanded along its first row in the order 00, 10, 01, 11. Lean proves item 2 one meeting at a time, as the narrative proof does.",
         "notes": "Written by the author of the text, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "3912b767f5a3",
+          "ts": "378c86ae100e",
+          "lean": "10ec28ebb764",
+          "lean_statement": "31ba1add1c4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "8534c69a4dc25d33765398a7741d1ba72435b88d",
+        "evidence": "Items 1 to 4 are the clauses of OperatorChart.photon_volume, with the shear as flipChange h of determinant 1 and the quotient form as volume_smul_add. The reading as a form on projective space is stated after the items as their consequence.",
+        "notes": "Page, proof and Lean statement read clause by clause by the author of the change."
       }
     ]
   }

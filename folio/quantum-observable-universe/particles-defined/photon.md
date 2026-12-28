@@ -14,7 +14,7 @@ $$
   x \;\sim\; r\,u\,x\,u^{-1}, \qquad r \in R^\times,\; u \in B .
 $$
 
-So photons are the points of the projective space of passages, up to conjugation by braids. No basis is chosen and no relation on the crossings is assumed.
+No basis is chosen and no relation on the crossings is assumed. Where the four operators $\mathbf{1}, \sigma_0, \sigma_1^{-1}, \sigma_0\sigma_1^{-1}$ are linearly independent, as in $H_3(R,q)$, the operator determines its weights, and photons are the points of the projective space of weights up to conjugation by braids. On a particle where they are dependent, different weights can give the same operator, and then they give the same photon.
 
 The term $V = \sigma_0\sigma_1^{-1}$, in which something happens at both meetings, is the chiral pair-production vertex, the $\gamma\bar\gamma$ vertex: one positive crossing on the strands $(0,1)$ and one negative crossing on the strands $(1,2)$.
 
@@ -33,4 +33,4 @@ its [form on a chart](#def:photon-chart), with three colour weights. The calcula
 Two consequences fix how the word is used elsewhere.
 
 1. A crossing $\sigma_0$ or $\sigma_1^{-1}$, and the vertex $V$, are passages with one nonzero weight, so each represents a photon. They are special: they are [single steps](#prop:photon-steps), and a general photon is a sum of two steps, not one.
-2. A cyclic trace takes the same value on $x$ and $u x u^{-1}$, and scales with $r$. So on a photon a trace is defined up to a unit, and quotients of two traces of the same degree in $x$ are defined exactly. The form $\gamma(\varphi)$ fixes the scale.
+2. A cyclic trace takes the same value on $x$ and $u x u^{-1}$, and scales with $r$. So on a photon a trace is defined up to a unit, and the quotient of two traces of the same degree in $x$ is defined exactly where the denominator is a unit. The form $\gamma(\varphi)$ fixes the scale.

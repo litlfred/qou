@@ -8,11 +8,13 @@ $$
 $$
   \det\bigl(ab^{\mathsf T} + a'b'^{\mathsf T}\bigr) \;=\; \operatorname{vol}(a, a')\,\operatorname{vol}(b, b') .
 $$
-*In particular a single step has determinant $0$.*
+*In particular a single step has determinant $0$. Conversely, a passage of determinant $0$ with a weight that is a unit is a single step.*
 3. *Every matrix of weights is a sum of two steps.*
 4. *On the [chart of the photon](#prop:photon-chart-coordinates), the weights $M_\varphi$ are those of a single step exactly when*
 $$
   \varphi_{01} \;=\; (\varphi_0 - h\varphi_{01})\,\varphi_1 .
 $$
 
-So the determinant measures how far a passage is from happening in one ordered step. Its zero set is the quadric $M_{00}M_{11} = M_{10}M_{01}$ in the space of passages. The [ordered wave steps](#def:wave-step) are the points of this quadric on the chart.
+*Equivalently, $\varphi = (f + hfg,\; g,\; fg)$ for some $f, g \in R$.*
+
+Over a field the passages of determinant $0$ are therefore exactly the single steps: they form the quadric $M_{00}M_{11} = M_{10}M_{01}$ in the space of passages. Over a ring, away from the chart, the determinant can vanish for a passage that is not a single step. An example over $\mathbb{Z}[\sqrt{-5}]$ is $M_{00} = 2$, $M_{01} = 1 + \sqrt{-5}$, $M_{10} = 1 - \sqrt{-5}$, $M_{11} = 3$, because $2$ is irreducible there and divides neither $M_{01}$ nor $M_{10}$. On the chart, item 4 holds over every ring, and the single steps on it are the [ordered wave steps](#def:wave-step) $S(f, g)$.
