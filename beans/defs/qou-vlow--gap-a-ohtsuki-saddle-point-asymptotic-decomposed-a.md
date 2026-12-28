@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-12-28T19:30:48Z
+updated_at: 2026-12-28T20:21:45Z
 parent: qou-r9ih
 ---
 
@@ -159,3 +159,5 @@ The identities in A were checked numerically for N = 5, 8, 11 (40 digits).
 Simpler step C, replacing the contour integral for the interpolation: with psi(u) = d/du log(1-q^u) put B(s) = sum_{k=1..N} ((k+s-N)/N) psi(s+k). psi is N-periodic, so B(s+1)-B(s) = psi(s+1), and the pole of the k=N term at s=0 cancels, so B is analytic for |Re s|<1. Then g(z) = exp(int_0^z B) satisfies g(z+1) = g(z)(1-q^{z+1}) exactly (the constant is 1 because both sides tend to g(i infinity)), g(0)=1, |g(i infinity)| = sqrt N, and for Im z>0 log g(z) - log g(i infinity) = -sum_m c_m q^{mz}/m with c_m = sum_{k=1..N} ((k-N)/N) q^{km} up to O(e^{-2 pi Im z}). Checked numerically at N=12.
 Contour: only a strip of width one is needed. P(x) = sum_l R_l(x) is a Laurent polynomial and S_N = P(1) is the residue at 0 of F(z)P(q^z)/(e^{2 pi i z}-1) over |Re z|<=1/2; the vertical sides telescope by the functional equation, and the top side unfolds to one integral of length N on a line Im z = const N.
 Step B: 1/(p)_s = (q)_{N-1-s}/N turns phi into sum_{j<J0 N} (q)_j -> 1, so D - phi/N is governed by the trefoil sum, which grows as N^(3/2).
+
+2026-12-28: DONE in Lean. `QOU.Mass.FiveTwoVolume.volume_conjecture_fiveTwo_diagram` (branch claude/volume-conjecture-five-two-2026-12-28, backup): |J_N(5_2; e^{2 pi i/N})| ~ C N^{3/2} e^{N Vol/2pi} with C > 0 and the volume limit, standard axioms only, OhtsukiAsymptotic not used. Route: N^2 q J_N = S (T - phi) + E, S a single sum, T the trefoil invariant, |E| <= 2 N^5 <4_1>_N. Paper block thm:volume-conjecture-five-two written. Next: ratchets, preflight, one card (with the connected sums), PR after the Lean 4.35 port.
