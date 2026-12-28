@@ -2609,6 +2609,7 @@ import QOU.Confinement.RankGroupLieCompactSp
 import QOU.Confinement.RankGroupLieCompactSU
 import QOU.Confinement.RankGroupLieCompactSU3
 import QOU.Confinement.RankGroupLieQuaternion
+import QOU.Confinement.SeparatedSupportCount
 import QOU.Confinement.SkewAdjointRankEnd
 import QOU.Confinement.SkewAdjointRankHyperbolic
 import QOU.Confinement.RankGroupLieEnd
