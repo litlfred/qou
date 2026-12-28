@@ -19,6 +19,8 @@ namespace CompactSurface
 variable {X : CompactRiemannSurface} {n : ℕ}
 variable {z : Fin (n + 1) → Mero X.X} {j : X.X → Fin (n + 1)}
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **The lift is an immersion.** -/
 theorem lift_independent (hj : ∀ x, IsMin z x (j x)) (hE : Embeds ℂ z) (x : X.X) :
     LinearIndependent ℂ ![lift z j x x,
