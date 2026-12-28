@@ -1,6 +1,8 @@
 import BraidKnotOctonion.RossoJonesTwoRow
 import BraidKnotOctonion.QuantumGLHWSpechtId
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The standard modules `W_{r,j}` of the Rosso–Jones split are Specht modules
 

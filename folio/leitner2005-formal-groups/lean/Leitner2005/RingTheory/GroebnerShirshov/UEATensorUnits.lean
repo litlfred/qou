@@ -15,6 +15,8 @@ namespace GroebnerShirshov.PBW
 
 open scoped TensorProduct DirectSum
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u v w
 
 variable {k : Type v} [CommRing k] {L : Type w} [LieRing L] [LieAlgebra k L]
