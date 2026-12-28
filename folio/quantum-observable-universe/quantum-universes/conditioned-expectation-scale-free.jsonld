@@ -25,7 +25,7 @@
     "normalisation",
     "scale"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.expectation_framing_invariant",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.conditioned_expectation_scale_free",
   "text": "conditioned-expectation-scale-free.md",
   "provenance": "authored"
 }

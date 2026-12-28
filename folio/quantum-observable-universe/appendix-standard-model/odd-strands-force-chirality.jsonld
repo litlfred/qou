@@ -22,7 +22,7 @@
     "chirality",
     "anomaly"
   ],
-  "leanRef": "qou:QOU.StandardModel.OddStrands.evenPart_dichotomy",
+  "leanRef": "qou:QOU.StandardModel.OddStrands.odd_strands_force_chirality",
   "text": "odd-strands-force-chirality.md",
   "provenance": "authored"
 }

@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Period depths at the torus-knot rows",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-b1-figure-8-row-depth-reading",
     "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic",
     "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume",
     "papers/quantum-observable-universe/blocks/thm-torus-knot-kashaev-invariants"

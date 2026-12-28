@@ -116,6 +116,8 @@ export default chapter({
         "em-bring-zero-mode-fixed-point-intro",
         "em-coupling-bring-zero-mode",
         "em-coupling-bring-zero-mode-proof",
+        "bring-harmonic-area-ratio",
+        "bring-harmonic-area-ratio-proof",
         "photon-ir-zero-mode-bring",
         "photon-ir-zero-mode-bring-proof",
         "photon-ir-zero-mode-bring-mechanism",
@@ -148,14 +150,6 @@ export default chapter({
         "e-hartree-categorical-derivation-table13-data",
         "bohr-radius-categorical",
         "bohr-radius-categorical-interpretation",
-      ],
-    }),
-    section({
-      title: "Archimedean Hartree and crystal basis",
-      label: "sec:archimedean-hartree-crystal",
-      blocks: [
-        "intro-archimedean-hartree-crystal",
-        "bring-hyperbolic-knot-bloch-decomposition",
       ],
     }),
     section({

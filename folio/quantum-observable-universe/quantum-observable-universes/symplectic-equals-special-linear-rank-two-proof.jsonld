@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-symplectic-equals-special-linear-rank-two"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.inSp2Group_iff_det_eq_one",
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.symplectic_eq_special_linear",
   "text": "symplectic-equals-special-linear-rank-two-proof.md",
   "provenance": "authored"
 }
