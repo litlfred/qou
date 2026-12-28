@@ -51,7 +51,7 @@ This file proves, with no physical input:
 | `arxiv-1208.1586v4#equation:2.41` | tetrahedron equation of the combinatorial R | proved on `ℤ⁶` (`combR_tetrahedron`) |
 | `arxiv-1208.1586v4#equation:2.40` | tetrahedron equation of the quantum R (2.20) | statement `KOQuantumTetrahedron` below; proved over every commutative ring with a unit `q` in `QuantumRClosedForm` (`QuantumR.quantumTetrahedron`, matrix elements (2.20) by `QuantumR.col_apply`) |
 | `arxiv-1208.1586v4#theorem:2.3` | the quantum R is the unique solution of the intertwining relation (2.15), with matrix elements (2.19), (2.20) | proved in `QuantumRIntertwiner` (`QuantumR.theorem_2_3`) over every commutative ring in which no `qⁿ − 1`, `n ≥ 1`, is a zero divisor |
-| `arxiv-1302.6298v3#theorem:5` | γ = Φ (PBW transition = intertwiner) | statement `KOYGammaEqPhi` below; the A₂ case, with `Φ` given by (2.20), is proved in `QuantumRSymmetry` (`QuantumR.koy_gamma_eq_phi`); the other types are open here |
+| `arxiv-1302.6298v3#theorem:5` | γ = Φ (PBW transition = intertwiner) | statement `KOYGammaEqPhi` below; the A₂ case, with `Φ` given by (2.20), is proved in `QuantumRSymmetry` (`QuantumR.koy_gamma_eq_phi`). For all types `A` to `F` the intertwiner exists, is unique, and has the matrix `γ`: `existsUnique_phi`, `gamma_eq_phi` in `MathlibExt/QuantumCoordinate/GammaPhi.lean`, over a commutative ring in which `q − q⁻¹` and the quantum integers are units; type `C₂` with explicit labels in `QuantumCoordinate/GammaPhiC2.lean`. Type `G₂` is open here |
 
 ## References
 
@@ -217,7 +217,8 @@ theorem combR_KOQuantumTetrahedron_shape : KOQuantumTetrahedron R6 := combR_tetr
 /-- **KOY Thm 5 (γ = Φ)**, the statement: the PBW transition matrix `γ` between two
 reduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated
 index identification `ι`. The `A₂` instance, with `Φ` given by (2.20), is proved in
-`QuantumR.koy_gamma_eq_phi`.
+`QuantumR.koy_gamma_eq_phi`. For all types `A` to `F` see `MathlibExt/QuantumCoordinate/GammaPhi.lean`; there the labels of the
+two words have different types, so the statement does not use this definition.
 Ref: [kuniba-okado-yamada2013] Thm 5. Cited result: arxiv-1302.6298v3#theorem:5 -/
 def KOYGammaEqPhi {I C : Type*} (γ Φ : I → I → C) (ι : I → I) : Prop :=
   ∀ A B, γ A B = Φ (ι A) B

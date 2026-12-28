@@ -9,9 +9,9 @@ Let the Cartan matrix `C` have only simple and double bonds (`Laced`), and `U = 
   three identities (`Der`) that say that the quantum Serre relations are respected. The proof is the usual one:
   `F_j ↦ (χ_j F_j, δ_{ij}D; 0, F_j)` is an algebra map from `U` to the operators on `U × U`.
 * With `D = 1` this is Kashiwara's `e'_i` (`eK`).
-* With `D = r_i(K_i − K_i⁻¹)` this is the action of `E_i` on the Verma module of highest weight `−ρ`, realised on `U`
-  (`verma`). Every `F_j` acts by left multiplication, so `U → U_q(C)`, `F_j ↦ F_j` is injective (`ι_injective`).
-* The weight `−ρ` is chosen because `E_i F_i^{n+1} · 1 = −[n+1]² F_i^n · 1`, a unit multiple of `F_i^n · 1`.
+* With `D = r_i(K_i − K_i⁻¹)` this is the action of `E_i` on the Verma module, realised on `U` (`verma`). The highest weight
+  `K_i ↦ c_i` is arbitrary. Every `F_j` acts by left multiplication, so `U → U_q(C)`, `F_j ↦ F_j` is injective (`ι_injective`).
+* For the injectivity and for `sep` the highest weight is `−ρ` (`rho`), because `E_i F_i^{n+1} · 1 = −[n+1]² F_i^n · 1`, a unit multiple of `F_i^n · 1`.
   So `U_q^-` is independent over the powers of `T_i(F_i) = −K_i⁻¹E_i` (`sep`).
 
 -- Ref: Kashiwara 1991, §3.4; Lusztig, *Introduction to quantum groups*, 3.4.5; Jantzen, *Lectures on quantum groups*, 5.5, 8.14
@@ -230,7 +230,7 @@ theorem eK_F_mul (hC : Laced C) (i j : I) (x : U) :
     eK hC i (𝐅 j * x) = (if i = j then x else 0) + (chiU C q i j : K) • (𝐅 j * eK hC i x) := by
   rw [eK, der_F_mul, add_comm]; rfl
 
-/-! ### The Verma module of highest weight `−ρ` -/
+/-! ### The Verma module -/
 
 omit [DecidableEq I] in
 theorem serreElt_smul (i j : I) {A : Type*} [Ring A] [Algebra K A] (a b : K) (x y : A) :
@@ -256,52 +256,54 @@ theorem scal_scal {c c' : I → Kˣ} (h : ∀ i, c i * c' i = 1) (x : U) : scal 
 
 variable (C q)
 
+variable (c : I → Kˣ)
+
 /-- The action of `K_i`. -/
-noncomputable def kO (i : I) : Module.End K U := pp C q i • (scal (chiU C q i)).toLinearMap
+noncomputable def kO (i : I) : Module.End K U := (c i : K) • (scal (chiU C q i)).toLinearMap
 /-- The action of `K_i⁻¹`. -/
-noncomputable def lO (i : I) : Module.End K U := ((q ^ C.d i : Kˣ) : K) • (scal fun j => (chiU C q i j)⁻¹).toLinearMap
+noncomputable def lO (i : I) : Module.End K U := (((c i)⁻¹ : Kˣ) : K) • (scal fun j => (chiU C q i j)⁻¹).toLinearMap
 
 /-- `K_i` as a unit. -/
 noncomputable def kV (i : I) : (Module.End K U)ˣ where
-  val := kO C q i
-  inv := lO C q i
+  val := kO C q c i
+  inv := lO C q c i
   val_inv := LinearMap.ext fun x => by
     simp only [kO, lO, Module.End.mul_apply, LinearMap.smul_apply, map_smul, AlgHom.toLinearMap_apply]
-    rw [scal_scal (by simp), smul_smul, q_pp, one_smul]; rfl
+    rw [scal_scal (by simp), smul_smul, Units.inv_mul, one_smul]; rfl
   inv_val := LinearMap.ext fun x => by
     simp only [kO, lO, Module.End.mul_apply, LinearMap.smul_apply, map_smul, AlgHom.toLinearMap_apply]
-    rw [scal_scal (by simp), smul_smul, mul_comm, q_pp, one_smul]; rfl
+    rw [scal_scal (by simp), smul_smul, Units.mul_inv, one_smul]; rfl
 
 /-- `[E_i, F_i]` on the Verma module. -/
-noncomputable def hV (i : I) : Module.End K U := r i • (kO C q i - lO C q i)
+noncomputable def hV (i : I) : Module.End K U := r i • (kO C q c i - lO C q c i)
 
-variable {C q}
+variable {C q c}
 
 omit [DecidableEq I] in
-theorem kO_one (i : I) : kO C q i 1 = pp C q i • 1 := by simp [kO]
+theorem kO_one (i : I) : kO C q c i 1 = (c i : K) • 1 := by simp [kO]
 omit [DecidableEq I] in
-theorem lO_one (i : I) : lO C q i 1 = ((q ^ C.d i : Kˣ) : K) • 1 := by simp [lO]
+theorem lO_one (i : I) : lO C q c i 1 = (((c i)⁻¹ : Kˣ) : K) • 1 := by simp [lO]
 omit [DecidableEq I] in
-theorem kO_F (i j : I) (x : U) : kO C q i (𝐅 j * x) = (chiU C q i j : K) • (𝐅 j * kO C q i x) := by
+theorem kO_F (i j : I) (x : U) : kO C q c i (𝐅 j * x) = (chiU C q i j : K) • (𝐅 j * kO C q c i x) := by
   simp only [kO, LinearMap.smul_apply, AlgHom.toLinearMap_apply, map_mul]
   rw [show scal (chiU C q i) (𝐅 j) = (chiU C q i j : K) • 𝐅 j by simp [scal], smul_mul_assoc, mul_smul_comm, smul_comm]
 omit [DecidableEq I] in
-theorem lO_F (i j : I) (x : U) : lO C q i (𝐅 j * x) = (((chiU C q i j)⁻¹ : Kˣ) : K) • (𝐅 j * lO C q i x) := by
+theorem lO_F (i j : I) (x : U) : lO C q c i (𝐅 j * x) = (((chiU C q i j)⁻¹ : Kˣ) : K) • (𝐅 j * lO C q c i x) := by
   simp only [lO, LinearMap.smul_apply, AlgHom.toLinearMap_apply, map_mul]
   rw [show scal (fun j => (chiU C q i j)⁻¹) (𝐅 j) = (((chiU C q i j)⁻¹ : Kˣ) : K) • 𝐅 j by simp [scal], smul_mul_assoc,
     mul_smul_comm, smul_comm]
 omit [DecidableEq I] in
-theorem kV_comm (i j : I) : Commute (kV C q i) (kV C q j) := by
+theorem kV_comm (i j : I) : Commute (kV C q c i) (kV C q c j) := by
   refine Units.ext (linear_ext C q ?_ fun m x hx => ?_)
-  · change kO C q i (kO C q j 1) = kO C q j (kO C q i 1)
+  · change kO C q c i (kO C q c j 1) = kO C q c j (kO C q c i 1)
     simp only [kO_one, map_smul]; rw [smul_comm]
-  · change kO C q i (kO C q j x) = kO C q j (kO C q i x) at hx
-    change kO C q i (kO C q j (𝐅 m * x)) = kO C q j (kO C q i (𝐅 m * x))
+  · change kO C q c i (kO C q c j x) = kO C q c j (kO C q c i x) at hx
+    change kO C q c i (kO C q c j (𝐅 m * x)) = kO C q c j (kO C q c i (𝐅 m * x))
     simp only [kO_F, map_smul, hx]; rw [smul_comm]
 omit [DecidableEq I] in
-theorem kO_hV (i j : I) : kO C q i * hV C q r j = hV C q r j * kO C q i := by
-  have h1 : kO C q i * kO C q j = kO C q j * kO C q i := congrArg Units.val (kV_comm i j)
-  have h2 : kO C q i * lO C q j = lO C q j * kO C q i := congrArg Units.val (kV_comm i j).inv_right
+theorem kO_hV (i j : I) : kO C q c i * hV C q r c j = hV C q r c j * kO C q c i := by
+  have h1 : kO C q c i * kO C q c j = kO C q c j * kO C q c i := congrArg Units.val (kV_comm i j)
+  have h2 : kO C q c i * lO C q c j = lO C q c j * kO C q c i := congrArg Units.val (kV_comm i j).inv_right
   refine LinearMap.ext fun x => ?_
   have h1 := LinearMap.congr_fun h1 x
   have h2 := LinearMap.congr_fun h2 x
@@ -309,7 +311,7 @@ theorem kO_hV (i j : I) : kO C q i * hV C q r j = hV C q r j * kO C q i := by
   simp only [hV, Module.End.mul_apply, LinearMap.smul_apply, LinearMap.sub_apply, map_smul, map_sub, h1, h2]
 
 omit [DecidableEq I] in
-theorem der_eV (i : I) : Der (C := C) (q := q) i (fun _ => 1) (hV C q r i) where
+theorem der_eV (i : I) : Der (C := C) (q := q) i (fun _ => 1) (hV C q r c i) where
   zero k h v := by
     simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_zero h, chiU_inv_zero h, mul_smul_comm, mul_sub,
       one_smul]
@@ -317,8 +319,8 @@ theorem der_eV (i : I) : Der (C := C) (q := q) i (fun _ => 1) (hV C q r i) where
     have hq := q_pp (C := C) (q := q) i
     simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_one h, chiU_inv_one h, chiU_self,
       chiU_inv_self, mul_smul_comm, mul_sub]
-    generalize kO C q i v = a
-    generalize lO C q i v = b
+    generalize kO C q c i v = a
+    generalize lO C q c i v = b
     generalize ((q ^ C.d i : Kˣ) : K) = u at *
     generalize pp C q i = p at *
     linear_combination (norm := module) (r i * (1 + p ^ 2)) • (hq • (𝐅 i * (𝐅 k * a)))
@@ -328,8 +330,8 @@ theorem der_eV (i : I) : Der (C := C) (q := q) i (fun _ => 1) (hV C q r i) where
     have hq := q_pp (C := C) (q := q) i
     simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_two h, chiU_inv_two h, chiU_self,
       chiU_inv_self, mul_smul_comm, mul_sub]
-    generalize kO C q i v = a
-    generalize lO C q i v = b
+    generalize kO C q c i v = a
+    generalize lO C q c i v = b
     generalize ((q ^ C.d i : Kˣ) : K) = u at *
     generalize pp C q i = p at *
     linear_combination (norm := module) (u*p^5*r i + u*p^3*r i + u*p*r i + p^4*r i + p^2*r i + r i) • (hq • (𝐅 i * (𝐅 i * (𝐅 k * a)))) + (-u^3*p^3*r i - u^2*p^2*r i - u*p^3*r i - u*p*r i - p^2*r i - r i) • (hq • (𝐅 i * (𝐅 i * (𝐅 k * b)))) + (-u*p^7*r i - 2*u*p^5*r i - 2*u*p^3*r i - u*p*r i - p^6*r i - 2*p^4*r i - 2*p^2*r i - r i) • (hq • (𝐅 i * (𝐅 k * (𝐅 i * a)))) + (u^3*p^5*r i + u^3*p^3*r i + u^3*p*r i + u^2*p^4*r i + u^2*p^2*r i + u^2*r i + u*p^5*r i + u*p^3*r i + u*p*r i + p^4*r i + p^2*r i + r i) • (hq • (𝐅 i * (𝐅 k * (𝐅 i * b)))) + (u*p^7*r i + u*p^5*r i + u*p^3*r i + p^6*r i + p^4*r i + p^2*r i) • (hq • (𝐅 k * (𝐅 i * (𝐅 i * a)))) + (-u^3*p^5*r i - u^3*p^3*r i - u^2*p^4*r i - u^2*p^2*r i - u*p^3*r i - p^2*r i) • (hq • (𝐅 k * (𝐅 i * (𝐅 i * b))))
@@ -337,8 +339,8 @@ theorem der_eV (i : I) : Der (C := C) (q := q) i (fun _ => 1) (hV C q r i) where
     have hq := q_pp (C := C) (q := q) j
     simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_symm i j, chiU_one h, chiU_inv_one h,
       mul_smul_comm, mul_sub]
-    generalize kO C q i v = a
-    generalize lO C q i v = b
+    generalize kO C q c i v = a
+    generalize lO C q c i v = b
     generalize ((q ^ C.d j : Kˣ) : K) = u at *
     generalize pp C q j = p at *
     linear_combination (norm := module) (r i * (u - p)) • (hq • (𝐅 j * (𝐅 j * a)))
@@ -346,24 +348,24 @@ theorem der_eV (i : I) : Der (C := C) (q := q) i (fun _ => 1) (hV C q r i) where
     have hq := q_pp (C := C) (q := q) j
     simp only [hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_F, lO_F, chiU_symm i j, chiU_two h, chiU_inv_two h,
       mul_smul_comm, mul_sub]
-    generalize kO C q i v = a
-    generalize lO C q i v = b
+    generalize kO C q c i v = a
+    generalize lO C q c i v = b
     generalize ((q ^ C.d j : Kˣ) : K) = u at *
     generalize pp C q j = p at *
     linear_combination (norm := module) (-u^5*p*r i - u^4*r i + u^3*p^3*r i + u^3*p*r i + u^2*p^2*r i + u^2*r i - u*p^3*r i - p^2*r i) • (hq • (𝐅 j * (𝐅 j * (𝐅 j * a))))
 
-variable (q) in
+variable (q c) in
 /-- The action of `E_i`. -/
-noncomputable def eV (hC : Laced C) (i : I) : Module.End K U := der hC (der_eV r i)
+noncomputable def eV (hC : Laced C) (i : I) : Module.End K U := der hC (der_eV (c := c) r i)
 
-theorem eV_one (hC : Laced C) (i : I) : eV q r hC i 1 = 0 := der_one _ _
+theorem eV_one (hC : Laced C) (i : I) : eV q r c hC i 1 = 0 := der_one _ _
 theorem eV_F (hC : Laced C) (i j : I) (x : U) :
-    eV q r hC i (𝐅 j * x) = 𝐅 j * eV q r hC i x + if i = j then hV C q r i x else 0 := by
+    eV q r c hC i (𝐅 j * x) = 𝐅 j * eV q r c hC i x + if i = j then hV C q r c i x else 0 := by
   rw [eV, der_F_mul, one_smul]
 
-variable (q) in
+variable (q c) in
 /-- The operators of the Verma module. -/
-noncomputable def gV (hC : Laced C) : Gens I (Module.End K U) := ⟨eV q r hC, fun i => LinearMap.mulLeft K (𝐅 i), kV C q⟩
+noncomputable def gV (hC : Laced C) : Gens I (Module.End K U) := ⟨eV q r c hC, fun i => LinearMap.mulLeft K (𝐅 i), kV C q c⟩
 
 section SerreE
 
@@ -422,31 +424,31 @@ theorem S4_comm_two (hu : u * p = 1) (h1 : y * f = f * y + c • (k - l)) (h2 : 
 
 end SerreE
 
-theorem k_eV (hC : Laced C) (i j : I) : Wt (kV C q i) (chiU C q i j)⁻¹ (eV q r hC j) := by
+theorem k_eV (hC : Laced C) (i j : I) : Wt (kV C q c i) (chiU C q i j)⁻¹ (eV q r c hC j) := by
   refine linear_ext C q ?_ fun m x hx => ?_
-  · change kO C q i (eV q r hC j 1) = (((chiU C q i j)⁻¹ : Kˣ) : K) • eV q r hC j (kO C q i 1)
+  · change kO C q c i (eV q r c hC j 1) = (((chiU C q i j)⁻¹ : Kˣ) : K) • eV q r c hC j (kO C q c i 1)
     rw [eV_one, kO_one, map_zero, map_smul, eV_one, smul_zero, smul_zero]
-  · change kO C q i (eV q r hC j x) = (((chiU C q i j)⁻¹ : Kˣ) : K) • eV q r hC j (kO C q i x) at hx
-    change kO C q i (eV q r hC j (𝐅 m * x)) = (((chiU C q i j)⁻¹ : Kˣ) : K) • eV q r hC j (kO C q i (𝐅 m * x))
+  · change kO C q c i (eV q r c hC j x) = (((chiU C q i j)⁻¹ : Kˣ) : K) • eV q r c hC j (kO C q c i x) at hx
+    change kO C q c i (eV q r c hC j (𝐅 m * x)) = (((chiU C q i j)⁻¹ : Kˣ) : K) • eV q r c hC j (kO C q c i (𝐅 m * x))
     rw [kO_F, map_smul, eV_F, eV_F, map_add, kO_F, hx]
     by_cases hjm : j = m
     · subst hjm
-      have h0 : kO C q i (hV C q r j x) = hV C q r j (kO C q i x) := LinearMap.congr_fun (kO_hV r i j) x
+      have h0 : kO C q c i (hV C q r c j x) = hV C q r c j (kO C q c i x) := LinearMap.congr_fun (kO_hV r i j) x
       have h1 : (((chiU C q i j)⁻¹ : Kˣ) : K) * (chiU C q i j : K) = 1 := Units.inv_mul _
       rw [if_pos rfl, if_pos rfl, h0]
       simp only [mul_smul_comm]
-      linear_combination (norm := module) -h1 • hV C q r j (kO C q i x)
+      linear_combination (norm := module) -h1 • hV C q r c j (kO C q c i x)
     · rw [if_neg hjm, if_neg hjm]
       simp only [mul_smul_comm, map_zero, add_zero]
       rw [smul_comm]
 
-theorem ef_eV (hC : Laced C) (i j : I) : eV q r hC i * LinearMap.mulLeft K (𝐅 j) =
-    LinearMap.mulLeft K (𝐅 j) * eV q r hC i + if i = j then hV C q r i else 0 := by
+theorem ef_eV (hC : Laced C) (i j : I) : eV q r c hC i * LinearMap.mulLeft K (𝐅 j) =
+    LinearMap.mulLeft K (𝐅 j) * eV q r c hC i + if i = j then hV C q r c i else 0 := by
   refine LinearMap.ext fun x => ?_
   simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.mulLeft_apply, eV_F]
   split_ifs <;> rfl
 
-theorem serre_eV (hC : Laced C) (i j : I) (hij : i ≠ j) : serreElt C q i j (eV q r hC i) (eV q r hC j) = 0 := by
+theorem serre_eV (hC : Laced C) (i j : I) (hij : i ≠ j) : serreElt C q i j (eV q r c hC i) (eV q r c hC j) = 0 := by
   -- an element that commutes with all `F_m` and kills `1` is zero
   have key : ∀ Z : Module.End K U, Z 1 = 0 → (∀ m, Z * LinearMap.mulLeft K (𝐅 m) = LinearMap.mulLeft K (𝐅 m) * Z) → Z = 0 := by
     intro Z h1 h2
@@ -454,19 +456,19 @@ theorem serre_eV (hC : Laced C) (i j : I) (hij : i ≠ j) : serreElt C q i j (eV
     have := LinearMap.congr_fun (h2 m) x
     simp only [Module.End.mul_apply, LinearMap.mulLeft_apply] at this
     rw [this, hx]; simp
-  have hk : ∀ a b, kO C q a * eV q r hC b = (((chiU C q a b)⁻¹ : Kˣ) : K) • (eV q r hC b * kO C q a) := fun a b => k_eV r hC a b
-  have hl : ∀ a b, lO C q a * eV q r hC b = (chiU C q a b : K) • (eV q r hC b * lO C q a) := fun a b => by
-    have := (k_eV (q := q) r hC a b).inv; rwa [inv_inv] at this
-  have hself : ∀ a, eV q r hC a * LinearMap.mulLeft K (𝐅 a) = LinearMap.mulLeft K (𝐅 a) * eV q r hC a + r a • (kO C q a - lO C q a) := by
+  have hk : ∀ a b, kO C q c a * eV q r c hC b = (((chiU C q a b)⁻¹ : Kˣ) : K) • (eV q r c hC b * kO C q c a) := fun a b => k_eV r hC a b
+  have hl : ∀ a b, lO C q c a * eV q r c hC b = (chiU C q a b : K) • (eV q r c hC b * lO C q c a) := fun a b => by
+    have := (k_eV (q := q) (c := c) r hC a b).inv; rwa [inv_inv] at this
+  have hself : ∀ a, eV q r c hC a * LinearMap.mulLeft K (𝐅 a) = LinearMap.mulLeft K (𝐅 a) * eV q r c hC a + r a • (kO C q c a - lO C q c a) := by
     intro a
-    have := ef_eV (q := q) r hC a a
+    have := ef_eV (q := q) (c := c) r hC a a
     rwa [if_pos rfl] at this
-  have hne : ∀ a b, a ≠ b → eV q r hC a * LinearMap.mulLeft K (𝐅 b) = LinearMap.mulLeft K (𝐅 b) * eV q r hC a := fun a b h => by
+  have hne : ∀ a b, a ≠ b → eV q r c hC a * LinearMap.mulLeft K (𝐅 b) = LinearMap.mulLeft K (𝐅 b) * eV q r c hC a := fun a b h => by
     rw [ef_eV, if_neg h, add_zero]
   rcases hC.entry i j hij with h | h | ⟨h, -⟩
   · rw [ser_zero h, ← sub_eq_zero]
     have h' := zero_symm h
-    have c0 : ∀ a b, C.A a b = 0 → ∀ x, hV C q r a (eV q r hC b x) = eV q r hC b (hV C q r a x) := fun a b h x => by
+    have c0 : ∀ a b, C.A a b = 0 → ∀ x, hV C q r c a (eV q r c hC b x) = eV q r c hC b (hV C q r c a x) := fun a b h x => by
       have h1 := LinearMap.congr_fun (hk a b) x
       have h2 := LinearMap.congr_fun (hl a b) x
       rw [chiU_inv_zero h, one_smul] at h1
@@ -486,8 +488,8 @@ theorem serre_eV (hC : Laced C) (i j : I) (hij : i ≠ j) : serreElt C q i j (eV
   · rw [ser_one h]
     have hq := q_pp (C := C) (q := q) i
     refine key _ ?_ fun m => ?_
-    · change pp C q i • eV q r hC i (eV q r hC i (eV q r hC j 1)) - (1 + pp C q i ^ 2) • eV q r hC i (eV q r hC j (eV q r hC i 1))
-        + pp C q i • eV q r hC j (eV q r hC i (eV q r hC i 1)) = 0
+    · change pp C q i • eV q r c hC i (eV q r c hC i (eV q r c hC j 1)) - (1 + pp C q i ^ 2) • eV q r c hC i (eV q r c hC j (eV q r c hC i 1))
+        + pp C q i • eV q r c hC j (eV q r c hC i (eV q r c hC i 1)) = 0
       simp only [eV_one, map_zero, smul_zero, sub_zero, add_zero]
     by_cases hi : i = m
     · subst hi
@@ -500,10 +502,10 @@ theorem serre_eV (hC : Laced C) (i j : I) (hij : i ≠ j) : serreElt C q i j (eV
   · rw [ser_two h]
     have hq := q_pp (C := C) (q := q) i
     refine key _ ?_ fun m => ?_
-    · change pp C q i ^ 2 • eV q r hC i (eV q r hC i (eV q r hC i (eV q r hC j 1)))
-        - (1 + pp C q i ^ 2 + pp C q i ^ 4) • eV q r hC i (eV q r hC i (eV q r hC j (eV q r hC i 1)))
-        + (1 + pp C q i ^ 2 + pp C q i ^ 4) • eV q r hC i (eV q r hC j (eV q r hC i (eV q r hC i 1)))
-        - pp C q i ^ 2 • eV q r hC j (eV q r hC i (eV q r hC i (eV q r hC i 1))) = 0
+    · change pp C q i ^ 2 • eV q r c hC i (eV q r c hC i (eV q r c hC i (eV q r c hC j 1)))
+        - (1 + pp C q i ^ 2 + pp C q i ^ 4) • eV q r c hC i (eV q r c hC i (eV q r c hC j (eV q r c hC i 1)))
+        + (1 + pp C q i ^ 2 + pp C q i ^ 4) • eV q r c hC i (eV q r c hC j (eV q r c hC i (eV q r c hC i 1)))
+        - pp C q i ^ 2 • eV q r c hC j (eV q r c hC i (eV q r c hC i (eV q r c hC i 1))) = 0
       simp only [eV_one, map_zero, smul_zero, sub_zero, add_zero]
     by_cases hi : i = m
     · subst hi
@@ -514,16 +516,16 @@ theorem serre_eV (hC : Laced C) (i j : I) (hij : i ≠ j) : serreElt C q i j (eV
       exact S4_comm_two hq (hself j) (hne i j hij) (by rw [hk, chiU_symm, chiU_inv_two h]) (by rw [hl, chiU_symm, chiU_two h])
     · exact S4_comm_two (c := (0 : K)) (k := (0 : Module.End K U)) (l := (0 : Module.End K U)) hq (by rw [hne j m hj]; simp) (hne i m hi) (by simp) (by simp)
 
-/-- **The Verma module of highest weight `−ρ`** is a module over the quantum group. -/
-theorem isUq_gV (hC : Laced C) : IsUq (A := Module.End K (UqMinus C q)) C q r (gV q r hC) where
+/-- **The Verma module with highest weight vector `K_i ↦ c_i`** is a module over the quantum group. -/
+theorem isUq_gV (hC : Laced C) : IsUq (A := Module.End K (UqMinus C q)) C q r (gV q r c hC) where
   kk i j := kV_comm i j
   ke i j := by
-    have := k_eV (q := q) r hC i j
+    have := k_eV (q := q) (c := c) r hC i j
     rwa [chiU, ← zpow_neg, neg_neg] at this
   kf i j := LinearMap.ext fun x => kO_F i j x
   ef i j := by
     refine LinearMap.ext fun x => ?_
-    change eV q r hC i (𝐅 j * x) - 𝐅 j * eV q r hC i x = _
+    change eV q r c hC i (𝐅 j * x) - 𝐅 j * eV q r c hC i x = _
     rw [eV_F, add_sub_cancel_left]
     split_ifs <;> rfl
   se := serre_eV r hC
@@ -531,19 +533,23 @@ theorem isUq_gV (hC : Laced C) : IsUq (A := Module.End K (UqMinus C q)) C q r (g
     have := congrArg (Algebra.lmul K U) (UqMinus.serre C q h)
     simpa only [serreElt, QuantumWeight.serre, map_sum, map_smul, map_mul, map_pow, map_zero] using this
 
-variable (q) in
+variable (q c) in
 /-- The Verma module. -/
-noncomputable def verma (hC : Laced C) : UqG C q r →ₐ[K] Module.End K U := UqG.lift (isUq_gV r hC)
+noncomputable def verma (hC : Laced C) : UqG C q r →ₐ[K] Module.End K U := UqG.lift (isUq_gV (c := c) r hC)
 
-theorem verma_F (hC : Laced C) (i : I) : verma q r hC ((UqG.gen C q r).f i) = LinearMap.mulLeft K (𝐅 i) :=
-  congrFun (congrArg Gens.f (UqG.map_lift (isUq_gV r hC))) i
-theorem verma_E (hC : Laced C) (i : I) : verma q r hC ((UqG.gen C q r).e i) = eV q r hC i :=
-  congrFun (congrArg Gens.e (UqG.map_lift (isUq_gV r hC))) i
-theorem verma_K (hC : Laced C) (i : I) : verma q r hC (((UqG.gen C q r).k i)⁻¹ : (UqG C q r)ˣ) = lO C q i :=
+theorem verma_F (hC : Laced C) (i : I) : verma q r c hC ((UqG.gen C q r).f i) = LinearMap.mulLeft K (𝐅 i) :=
+  congrFun (congrArg Gens.f (UqG.map_lift (isUq_gV (c := c) r hC))) i
+theorem verma_E (hC : Laced C) (i : I) : verma q r c hC ((UqG.gen C q r).e i) = eV q r c hC i :=
+  congrFun (congrArg Gens.e (UqG.map_lift (isUq_gV (c := c) r hC))) i
+theorem verma_K (hC : Laced C) (i : I) : verma q r c hC (((UqG.gen C q r).k i)⁻¹ : (UqG C q r)ˣ) = lO C q c i :=
   congrArg (fun u : (Module.End K U)ˣ => ((u⁻¹ : (Module.End K U)ˣ) : Module.End K U))
-    (congrFun (congrArg Gens.k (UqG.map_lift (isUq_gV r hC))) i)
+    (congrFun (congrArg Gens.k (UqG.map_lift (isUq_gV (c := c) r hC))) i)
 
 /-! ### The negative half -/
+
+variable (C q) in
+/-- The weight `−ρ`: `K_i ↦ q_i⁻¹`. -/
+def rho (i : I) : Kˣ := (q ^ C.d i)⁻¹
 
 variable (C q) in
 /-- `U_q^- → U_q`. -/
@@ -551,15 +557,20 @@ noncomputable def ι : U →ₐ[K] UqG C q r := UqMinus.lift C q (UqG.gen C q r)
 
 @[simp] theorem ι_F (i : I) : ι C q r (𝐅 i) = (UqG.gen C q r).f i := lift_F ..
 
-theorem verma_ι (hC : Laced C) (x : U) : verma q r hC (ι C q r x) = LinearMap.mulLeft K x := by
-  have : (verma q r hC).comp (ι C q r) = Algebra.lmul K U := UqMinus.hom_ext C q fun i => by
+theorem verma_ι (hC : Laced C) (x : U) : verma q r (rho C q) hC (ι C q r x) = LinearMap.mulLeft K x := by
+  have : (verma q r (rho C q) hC).comp (ι C q r) = Algebra.lmul K U := UqMinus.hom_ext C q fun i => by
     rw [AlgHom.comp_apply, ι_F, verma_F]; rfl
   exact AlgHom.congr_fun this x
 
 /-- **`U_q^-` embeds in the quantum group.** -/
 theorem ι_injective (hC : Laced C) : Function.Injective (ι C q r) := fun x y h => by
-  have := congrArg (fun z => verma q r hC z 1) h
+  have := congrArg (fun z => verma q r (rho C q) hC z 1) h
   simpa [verma_ι] using this
+
+omit [DecidableEq I] in
+theorem kO_rho (i : I) : kO C q (rho C q) i 1 = pp C q i • 1 := kO_one i
+omit [DecidableEq I] in
+theorem lO_rho (i : I) : lO C q (rho C q) i 1 = ((q ^ C.d i : Kˣ) : K) • 1 := by rw [lO_one, rho, inv_inv]
 
 /-! ### Independence over the powers of `T_i(F_i)` -/
 
@@ -597,21 +608,21 @@ theorem qInt_sq (i : I) (n : ℕ) : qInt (q ^ C.d i) (n + 1) ^ 2 - qInt (q ^ C.d
 
 variable (hC : Laced C) (i : I)
 
-theorem eV_pow (n : ℕ) : eV q r hC i (𝐅 i ^ (n + 1)) = -(qInt (q ^ C.d i) (n + 1) ^ 2) • 𝐅 i ^ n := by
-  have hk : ∀ n, kO C q i (𝐅 i ^ n) = pp C q i ^ (2 * n + 1) • 𝐅 i ^ n := by
+theorem eV_pow (n : ℕ) : eV q r (rho C q) hC i (𝐅 i ^ (n + 1)) = -(qInt (q ^ C.d i) (n + 1) ^ 2) • 𝐅 i ^ n := by
+  have hk : ∀ n, kO C q (rho C q) i (𝐅 i ^ n) = pp C q i ^ (2 * n + 1) • 𝐅 i ^ n := by
     intro n
     induction n with
-    | zero => rw [pow_zero, kO_one]; simp
+    | zero => rw [pow_zero, kO_rho]; simp
     | succ n ih => rw [pow_succ', kO_F, ih, chiU_self, mul_smul_comm, smul_smul]; congr 1; ring
-  have hl : ∀ n, lO C q i (𝐅 i ^ n) = ((q ^ C.d i : Kˣ) : K) ^ (2 * n + 1) • 𝐅 i ^ n := by
+  have hl : ∀ n, lO C q (rho C q) i (𝐅 i ^ n) = ((q ^ C.d i : Kˣ) : K) ^ (2 * n + 1) • 𝐅 i ^ n := by
     intro n
     induction n with
-    | zero => rw [pow_zero, lO_one]; simp
+    | zero => rw [pow_zero, lO_rho]; simp
     | succ n ih => rw [pow_succ', lO_F, ih, chiU_inv_self, mul_smul_comm, smul_smul]; congr 1; ring
   induction n with
   | zero =>
-    have := eV_F r hC i i (1 : U)
-    rw [mul_one, eV_one, mul_zero, zero_add, if_pos rfl, hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_one, lO_one] at this
+    have := eV_F (c := rho C q) r hC i i (1 : U)
+    rw [mul_one, eV_one, mul_zero, zero_add, if_pos rfl, hV, LinearMap.smul_apply, LinearMap.sub_apply, kO_rho, lO_rho] at this
     rw [zero_add, pow_one, this, pow_zero]
     have h1 := G.hr i
     change r i * (_ - pp C q i) = 1 at h1
@@ -627,11 +638,11 @@ include hu hC
 
 /-- `T_i(F_i)` on the Verma module lowers the powers of `F_i`. -/
 theorem verma_TF (n : ℕ) : ∃ c : K, IsUnit c ∧
-    verma q r hC (tF C q (UqG.gen C q r) i i) (𝐅 i ^ (n + 1)) = c • 𝐅 i ^ n := by
-  have hl : ∀ n, ∃ c : K, IsUnit c ∧ lO C q i (𝐅 i ^ n) = c • 𝐅 i ^ n := by
+    verma q r (rho C q) hC (tF C q (UqG.gen C q r) i i) (𝐅 i ^ (n + 1)) = c • 𝐅 i ^ n := by
+  have hl : ∀ n, ∃ c : K, IsUnit c ∧ lO C q (rho C q) i (𝐅 i ^ n) = c • 𝐅 i ^ n := by
     intro n
     induction n with
-    | zero => exact ⟨_, Units.isUnit (q ^ C.d i), by rw [pow_zero, lO_one]⟩
+    | zero => exact ⟨_, Units.isUnit (q ^ C.d i), by rw [pow_zero, lO_rho]⟩
     | succ n ih =>
       obtain ⟨c, hc, h⟩ := ih
       exact ⟨_, (Units.isUnit (chiU C q i i)⁻¹).mul hc, by rw [pow_succ', lO_F, h, mul_smul_comm, smul_smul]⟩
@@ -642,7 +653,7 @@ theorem verma_TF (n : ℕ) : ∃ c : K, IsUnit c ∧
 
 omit hu in
 set_option linter.unusedSectionVars false in
-theorem verma_TF_one : verma q r hC (tF C q (UqG.gen C q r) i i) 1 = 0 := by
+theorem verma_TF_one : verma q r (rho C q) hC (tF C q (UqG.gen C q r) i i) 1 = 0 := by
   rw [tF_self, map_neg, map_mul, verma_E, LinearMap.neg_apply, Module.End.mul_apply, eV_one, map_zero, neg_zero]
 
 /-- **`U_q^-` is independent over the powers of `T_i(F_i)`**: an element of `U_q^-` written as `∑ b_n T_i(F_i)^n` with `b_n` in
@@ -650,7 +661,7 @@ theorem verma_TF_one : verma q r hC (tF C q (UqG.gen C q r) i i) 1 = 0 := by
 theorem sep (N : ℕ) (b : ℕ → U) (c : U)
     (h : ι C q r c = ∑ n ∈ Finset.range N, ι C q r (b n) * tF C q (UqG.gen C q r) i i ^ n) :
     ∀ n, 0 < n → n < N → b n = 0 := by
-  set X := verma q r hC (tF C q (UqG.gen C q r) i i) with hX
+  set X := verma q r (rho C q) hC (tF C q (UqG.gen C q r) i i) with hX
   have h0 : ∀ m n, n < m → (X ^ m) (𝐅 i ^ n) = 0 := by
     intro m
     induction m with
@@ -673,7 +684,7 @@ theorem sep (N : ℕ) (b : ℕ → U) (c : U)
       exact ⟨c * c', hc.mul hc', by rw [pow_succ, Module.End.mul_apply, hX, h, map_smul, ← hX, h', smul_smul]⟩
   have h2 : ∀ x, c * x = ∑ n ∈ Finset.range N, b n * (X ^ n) x := by
     intro x
-    have := congrArg (fun z => verma q r hC z x) h
+    have := congrArg (fun z => verma q r (rho C q) hC z x) h
     simpa only [map_sum, map_mul, map_pow, verma_ι, LinearMap.sum_apply, Module.End.mul_apply, LinearMap.mulLeft_apply] using this
   intro n
   induction n using Nat.strong_induction_on with
