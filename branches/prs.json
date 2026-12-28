@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T03:43:33Z",
- "generatedBy": "preview-index.yml run 52218749601",
+ "generatedAt": "2026-12-28T04:04:01Z",
+ "generatedBy": "preview-index.yml run 52221232995",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,155 @@
   }
  },
  "prs": [
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "14b0711ddbacd24360c7c389e2ebc1a491cf93bf",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-28T04:03:49Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21077,
+   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
+   "stage": "ready",
+   "labels": [],
+   "head": "84ef8e52de4a8b08e3649466b3180cfc571b2dd5",
+   "branch": "claude/project-thread-0b94ow",
+   "updatedAt": "2026-12-28T04:03:22Z",
+   "createdAt": "2026-12-27T23:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
+   }
+  },
+  {
+   "number": 21114,
+   "title": "Retire the false Reeb-bundle volume conjecture to fsh-guts",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8d93fecee3af4da9a6943e831129b7d9de3849e2",
+   "branch": "claude/retire-reeb-volume-g0novz",
+   "updatedAt": "2026-12-28T04:00:24Z",
+   "createdAt": "2026-12-28T01:17:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21091,
+   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
+   "stage": "ready",
+   "labels": [],
+   "head": "4661444691886b8544ac2522853f31305b77764d",
+   "branch": "claude/project-thread-qyour9",
+   "updatedAt": "2026-12-28T03:59:19Z",
+   "createdAt": "2026-12-28T00:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
+  {
+   "number": 21140,
+   "title": "One Lean theorem stating every item for nine pages: q-Laplacian, triad signs over commutative rings, shell collapse, Baer-*",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bb354d5fd4c0acae47371ea12b0e46d494ddac37",
+   "branch": "claude/nine-pages-q-laplacian-g0novz",
+   "updatedAt": "2026-12-28T03:53:14Z",
+   "createdAt": "2026-12-28T02:15:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21124,
+   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "95bb2df4bda6e3189dd2456c09a01e44986e133e",
+   "branch": "claude/ten-pages-fermi-kron-g0novz",
+   "updatedAt": "2026-12-28T03:53:13Z",
+   "createdAt": "2026-12-28T01:43:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21106,
+   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8524df87b364d2d2ddd0825303734ab411a8239a",
+   "branch": "claude/eleven-pages-g0novz",
+   "updatedAt": "2026-12-28T03:52:54Z",
+   "createdAt": "2026-12-28T01:10:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21153,
+   "title": "One Lean theorem for every item of eight pages (Haar energy budget for every q > 0, enstrophy bounds, twisted Dolbeault)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "27c15f836c5fd13142b19321dc34da5c82337cfe",
+   "branch": "claude/eight-pages-haar-energy-g0novz",
+   "updatedAt": "2026-12-28T03:48:22Z",
+   "createdAt": "2026-12-28T03:16:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21164,
+   "title": "Add the missing blocks and manifests to three library entries",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "2b2c73be6802eaf3319513087ee80f0d335da337",
+   "branch": "claude/library-blocks-three-entries",
+   "updatedAt": "2026-12-28T03:48:03Z",
+   "createdAt": "2026-12-28T03:47:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
   {
    "number": 21159,
    "title": "Give the connection on the first jets of the projective state bundle",
@@ -74,69 +223,6 @@
    "thread": {}
   },
   {
-   "number": 21130,
-   "title": "One Lean theorem stating every item for nine pages (advection, triads, network principles, viscosity, quantum pressure)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e4657d99560acc4a4efaec8ea45bd4a600c3139f",
-   "branch": "claude/nine-pages-advection-g0novz",
-   "updatedAt": "2026-12-28T03:33:58Z",
-   "createdAt": "2026-12-28T01:58:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "eb8feaf983a69dd905eb7e632b3b0e51592a6e00",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T03:33:48Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   }
-  },
-  {
-   "number": 21077,
-   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
-   "stage": "ready",
-   "labels": [],
-   "head": "31308f262eee5ca6826163dbc8c23101b78b7912",
-   "branch": "claude/project-thread-0b94ow",
-   "updatedAt": "2026-12-28T03:28:15Z",
-   "createdAt": "2026-12-27T23:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
-   }
-  },
-  {
-   "number": 21106,
-   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b64206c3e7f67ca3cfccd780044fb0acb631eb93",
-   "branch": "claude/eleven-pages-g0novz",
-   "updatedAt": "2026-12-28T03:24:43Z",
-   "createdAt": "2026-12-28T01:10:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21154,
    "title": "One Lean theorem for every item of eleven pages (quantum-integer bounds, live blocks, Bring twist, Heisenberg relation)",
    "stage": "draft",
@@ -145,18 +231,6 @@
    "branch": "claude/eleven-pages-growth-bounds-g0novz",
    "updatedAt": "2026-12-28T03:16:27Z",
    "createdAt": "2026-12-28T03:16:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21153,
-   "title": "One Lean theorem for every item of eight pages (Haar energy budget for every q > 0, enstrophy bounds, twisted Dolbeault)",
-   "stage": "draft",
-   "labels": [],
-   "head": "27c15f836c5fd13142b19321dc34da5c82337cfe",
-   "branch": "claude/eight-pages-haar-energy-g0novz",
-   "updatedAt": "2026-12-28T03:16:11Z",
-   "createdAt": "2026-12-28T03:16:09Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -171,21 +245,6 @@
    "createdAt": "2026-12-28T01:58:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21114,
-   "title": "Retire the false Reeb-bundle volume conjecture to fsh-guts",
-   "stage": "draft",
-   "labels": [],
-   "head": "8d93fecee3af4da9a6943e831129b7d9de3849e2",
-   "branch": "claude/retire-reeb-volume-g0novz",
-   "updatedAt": "2026-12-28T03:15:40Z",
-   "createdAt": "2026-12-28T01:17:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
   },
   {
    "number": 21151,
@@ -206,23 +265,6 @@
    }
   },
   {
-   "number": 21140,
-   "title": "One Lean theorem stating every item for nine pages: q-Laplacian, triad signs over commutative rings, shell collapse, Baer-*",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8da87baea1b4d848433f2ade0f3deb32cf3fee1f",
-   "branch": "claude/nine-pages-q-laplacian-g0novz",
-   "updatedAt": "2026-12-28T03:06:49Z",
-   "createdAt": "2026-12-28T02:15:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 20804,
    "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
    "stage": "merge",
@@ -237,38 +279,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
-   }
-  },
-  {
-   "number": 21124,
-   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e9d1ba7cb28edf63aa5bfa7cc79de2bf170d764f",
-   "branch": "claude/ten-pages-fermi-kron-g0novz",
-   "updatedAt": "2026-12-28T03:02:16Z",
-   "createdAt": "2026-12-28T01:43:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21091,
-   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
-   "stage": "ready",
-   "labels": [],
-   "head": "22aba088e4044bc8e22d2181371b82eba4b3ac75",
-   "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-28T02:55:42Z",
-   "createdAt": "2026-12-28T00:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
    }
   },
   {
