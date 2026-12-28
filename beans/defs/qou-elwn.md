@@ -18,7 +18,7 @@ Pages whose Lean reference named one part only: nuclear-interactions/vertex-word
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading (read 2026-12-28 at 33b67a2e93, three clauses open); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 21cc4110e2); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -42,3 +42,8 @@ Lean proofs for 2 and 3 (`screen_counterexample`, `divisible_to_finite`, standar
 
 Optional: item 1 of the q-beta page, "then this is impossible: no such pair exists", can be one phrase; item 6 of the
 Dirac page defines `T_q` twice; in part 5 of the octet proof the targets `p, h, k` are 16 times the masses.
+
+Settled at 21cc4110e2, no open clause (same reader). I read the difference from e10551b7a2 in the texts and Lean files. The
+three changes and the three optional wordings are done. The two changed Lean files compile here; `color_pair_every_item`
+(finite groups that need not be commutative) and `order_of_magnitude_screen_every_item` (counterexample over the ring of
+the page) use only the three standard axioms.
