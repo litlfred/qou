@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T04:25:05Z",
- "generatedBy": "preview-index.yml run 52223851791",
+ "generatedAt": "2026-12-28T04:27:06Z",
+ "generatedBy": "preview-index.yml run 52223879421",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,38 @@
   }
  },
  "prs": [
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "b2fe5a02f2ed7c52fb69c8a4e4f8cd6ad38e927c",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-28T04:25:58Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21175,
+   "title": "Row F35: q\u2080 is real by the lepton relation",
+   "stage": "ready",
+   "labels": [],
+   "head": "28fae805e22348759640c83535b53905c4ba811c",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-28T04:25:34Z",
+   "createdAt": "2026-12-28T04:17:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
   {
    "number": 21179,
    "title": "A constant correction to the ideal gas law needs a power law in the site count",
@@ -121,23 +153,6 @@
    "thread": {}
   },
   {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "c2ed5ce4d9a3a153338baf7e940dffa92eba183f",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T04:21:30Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   }
-  },
-  {
    "number": 21166,
    "title": "Wick-step quantum pressure between linked components in the q-ILP",
    "stage": "ready",
@@ -151,18 +166,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
    }
-  },
-  {
-   "number": 21175,
-   "title": "Row F35: q\u2080 is real by the lepton relation",
-   "stage": "draft",
-   "labels": [],
-   "head": "28fae805e22348759640c83535b53905c4ba811c",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T04:17:05Z",
-   "createdAt": "2026-12-28T04:17:05Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21161,
