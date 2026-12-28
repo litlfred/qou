@@ -29,7 +29,8 @@ theorem real_axis {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → ℂ �
       t ^ 10 * (‖st G' 0 (√t : ℝ)‖ * Real.exp (-(expo z).re / t)) ≤ C ∧
       t ^ 10 * (‖st G' (-1) (√t : ℝ)‖ * Real.exp ((expo z).re / t)) ≤ C ∧
       t ^ 10 * ‖st G (-1) (√t : ℝ)‖ ≤ C ∧
-      ∀ m : ℤ, ‖st G (-m) (√t : ℝ)‖ = ‖st G' m (√t : ℝ)‖ := by
+      (∀ m : ℤ, ‖st G (-m) (√t : ℝ)‖ = ‖st G' m (√t : ℝ)‖) ∧
+      ‖st G' 0 (√t : ℝ)‖ * Real.exp (-(expo z).re / t) ≤ C := by
   have ev : (expo z).re = (action 1 2 0 z).re := by simp [expo]
   obtain ⟨y1, y2⟩ := Complex.StateAxis.crit_im h.p1 h.p2 h.im
   have x1 := h.re1
@@ -56,19 +57,20 @@ theorem real_axis {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → ℂ �
   have cancel : ∀ v : ℝ, Real.exp (v / t) * Real.exp (-v / t) = 1 := fun v => by
     rw [← Real.exp_add, ← Real.exp_zero]; congr 1; ring
   rw [← hb, ev]
-  refine ⟨?_, ?_, ?_, fun m => ?_⟩
-  · have s : InStrip 1 2 ((1 + b ^ 2 + z.re) / (2 * b)) b 0 := by
+  have main : ‖st G' 0 b‖ * Real.exp (-(action 1 2 0 z).re / t) ≤ C₀ := by
+    have s : InStrip 1 2 ((1 + b ^ 2 + z.re) / (2 * b)) b 0 := by
       have : (b + b⁻¹) / 2 - (1 + b ^ 2 + z.re) / (2 * b) = -z.re / (2 * b) := by field_simp; ring
       have k : 0 < -z.re / (2 * b) := by apply div_pos <;> linarith
       constructor <;> rw [Q, this, zero_re] <;> push_cast <;> linarith
     have k := h₀ b b0 (by linarith)
     rw [ofReal_zero, zero_div, ← isPower_eq hG' bre bn (div_pos (by nlinarith) (by linarith)) s, b2] at k
     rw [st, Int.cast_zero, zero_mul, norm_mul, hh, one_mul]
-    calc _ ≤ t ^ 10 * (C₀ * Real.exp ((action 1 2 0 z).re / t) * Real.exp (-(action 1 2 0 z).re / t)) := by gcongr
-      _ = t ^ 10 * C₀ := by rw [mul_assoc C₀, cancel, mul_one]
-      _ ≤ 1 * |C₀| := (mul_le_mul_of_nonneg_left (le_abs_self C₀) (by positivity)).trans
-          (mul_le_mul_of_nonneg_right (t10.trans t41) a0)
-      _ ≤ _ := by linarith
+    calc _ ≤ C₀ * Real.exp ((action 1 2 0 z).re / t) * Real.exp (-(action 1 2 0 z).re / t) := by gcongr
+      _ = C₀ := by rw [mul_assoc C₀, cancel, mul_one]
+  have la := le_abs_self C₀
+  refine ⟨?_, ?_, ?_, fun m => ?_, by linarith⟩
+  · refine (mul_le_mul (t10.trans t41) (main.trans la) (by positivity) zero_le_one).trans ?_
+    linarith
   · have k := h₁ b b0 (by rw [b2]; linarith) (by rw [b2]; linarith)
     rw [b2] at k
     rw [st, Int.cast_neg, Int.cast_one, neg_one_mul, norm_mul, hh, one_mul]

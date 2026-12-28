@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.StateAxis.Defs
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.Defs
 import QOU.Transcendental.MathlibExt.StateHeight.Defs
 
 /-!
@@ -42,6 +43,17 @@ def expo (z : ℂ) : ℂ := action 1 2 0 z - (Real.pi / 8 : ℝ) * I
 
 /-- The exponent at the third saddle: `st G (−1) b ≈ e^{i thirdExpo c/b²}`. -/
 def thirdExpo (c : ℝ) : ℝ := upper 2 (-1) (-1 + c * I) - Real.pi / 4
+
+/-- The function on the left half plane that belongs to an integral with exponent `w`: `st G m (√(−τ)) e^{w/τ}`. -/
+def lf (G : ℂ → ℂ → ℂ) (m : ℤ) (w τ : ℂ) : ℂ := st G m (FigureEightResurgence.csq (-τ)) * exp (w / τ)
+
+/-- The function on the upper right quadrant that belongs to the mirror image at `ζ = 0`. -/
+def secU (G : ℂ → ℂ → ℂ) (w τ : ℂ) : ℂ :=
+  (3 * st G 0 (FigureEightResurgence.csq τ) - st G 1 (FigureEightResurgence.csq τ)) * exp (w / τ)
+
+/-- The function on the lower right quadrant that belongs to the mirror image at `ζ = 0`. -/
+def secD (G : ℂ → ℂ → ℂ) (w τ : ℂ) : ℂ :=
+  -(st G 0 (FigureEightResurgence.csq τ) + st G 1 (FigureEightResurgence.csq τ)) * exp (w / τ)
 
 end
 

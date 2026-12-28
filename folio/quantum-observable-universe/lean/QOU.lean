@@ -10973,6 +10973,9 @@ import QOU.Transcendental.MathlibExt.CauchyHeine.SeveralSaddles
 import QOU.Transcendental.MathlibExt.CauchyHeine.ShiftedPieces
 import QOU.Transcendental.MathlibExt.CauchyHeine.SlitContinuation
 import QOU.Transcendental.MathlibExt.CauchyHeine.SlitLocal
+import QOU.Transcendental.MathlibExt.CauchyHeine.SectorsConj
+import QOU.Transcendental.MathlibExt.CauchyHeine.SeriesTail
+import QOU.Transcendental.MathlibExt.CauchyHeine.SeveralSeries
 import QOU.Transcendental.MathlibExt.StateHeight.ActionLine
 import QOU.Transcendental.MathlibExt.StateHeight.ConcaveBound
 import QOU.Transcendental.MathlibExt.StateHeight.Defs
@@ -17005,3 +17008,16 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.ImagRest
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.MatrixNear
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.QuadAll
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ScaleThree
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.Absorb
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.AxisJump
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.AxisPoints
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.FiveTwoSectors
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpDown
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpNum
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpReal
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpUp
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.LeftHalf
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.LfConj
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.QuotientSeries
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.Rates
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.RightHalf

@@ -38,7 +38,7 @@ theorem quad_all {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → ℂ �
   have B3 : N ≤ B := hB ▸ (le_max_right _ _).trans (le_max_right _ _)
   have r2 : r < 1 := by linarith
   have nz : ∀ m : ℤ, ∀ t : ℝ, 0 < t → t ≤ r → ‖st G m (√t : ℝ)‖ = ‖st G' (-m) (√t : ℝ)‖ := fun m t t0 t1 => by
-    have := (hR t t0 (t1.trans r1)).2.2.2 (-m); rwa [neg_neg] at this
+    have := (hR t t0 (t1.trans r1)).2.2.2.1 (-m); rwa [neg_neg] at this
   obtain ⟨C₁, h₁⟩ := quad (by norm_num) one_ne_zero two_ne_zero hG' hG (m := 0) (by norm_num) (-expo z) (C := B) (N := 10) r0 r2
     (fun t t0 t1 => (by simpa using (hR t t0 (t1.trans r1)).1 : _ ≤ R).trans B1)
     (fun t b t0 t1 hr hb => (by simpa using (hM t b t0 (t1.trans r1) hr hb).1 : _ ≤ M).trans B2)
