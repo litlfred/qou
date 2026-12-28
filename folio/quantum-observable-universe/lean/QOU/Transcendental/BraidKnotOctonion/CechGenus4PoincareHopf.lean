@@ -27,7 +27,8 @@ surface `S.Surf` on its open-star cover and computes its first Chern degree
 
 The genus-4 surface (`Genus4.genus4`, 19 vertices) and Bring's surface (`Bring.bring`,
 24 vertices, 60 triangles) both have face sum `−6`; the examples at the end apply the
-results to them. That `Bring.bring.Surf` is Bring's curve is a citation, not proved here.
+results to them. `Bring.bring.Surf` is homeomorphic to Bring's curve by
+`QOU.Brings.CurveChambers.bring_curve_homeo`.
 
 Archimedean step: T3 tangentRealLift (the continuous real lift of the tangent cocycle
 on the open diamonds; the degree then reduces to the integer face sum).

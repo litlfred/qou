@@ -2,13 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-3643",
   "status": "decided",
-  "kind": "ruling",
-  "title": "N48 is stated through the nucleon: its contacts are kept by the point reflection of its Borromean rings. This gives FCC sites and stays a choice.",
-  "decides": "Open a pull request with which wording for N48?",
-  "statement": "N48 is stated through the nucleon: its contacts are kept by the point reflection of its Borromean rings. This gives FCC sites and stays a choice. The merge is a separate question.",
+  "kind": "change-set",
+  "title": "Merge the Bring's curve results in Lean",
+  "decides": "Open and merge the pull request that proves the Bring's curve results?",
+  "statement": "The pull request with the Lean proofs of the results of Riera and Rodríguez and of Braden and Disney-Hogg on Bring's curve is opened and merged.",
   "topics": [
     "decision-cards",
-    "named-choices"
+    "lean"
   ],
   "participants": [
     {
@@ -18,36 +18,31 @@
       "role": "decider"
     },
     {
-      "id": "agent:fcc-bring-thread",
-      "name": "Combine FCC with Bring's surface thread agent",
+      "id": "agent:mass-theory-i-p-thread",
+      "name": "Mass theory I–P thread agent",
       "kind": "agent",
       "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "Point reflection of the rings",
+      "label": "Open and merge it",
       "chosen": true
     },
     {
-      "label": "Twelve turns from Bring",
+      "label": "Open it, don't merge",
       "chosen": false
     },
     {
-      "label": "Leave the paper as is",
+      "label": "Hold it",
       "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
-      "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2644",
-      "quote": "Point reflection of the rings"
-    },
-    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPxirUGhrzJWJ9aBYSa2PuZ"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQosSwGsAmMejkyzkcyiNC9"
     }
   ],
   "effects": [],
@@ -61,11 +56,10 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "N48 is stated through the nucleon: its contacts are kept by the point reflection of its Borromean rings. This gives FCC sites and stays a choice.",
+  "summary": "Merge the Bring's curve results in Lean",
   "createdAt": "2026-12-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2644",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,8 +77,8 @@
       },
       {
         "provider": "agent",
-        "id": "fcc-bring-thread",
-        "displayName": "Combine FCC with Bring's surface thread agent"
+        "id": "mass-theory-i-p-thread",
+        "displayName": "Mass theory I–P thread agent"
       }
     ],
     "references": [],

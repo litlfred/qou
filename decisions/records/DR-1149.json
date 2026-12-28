@@ -52,7 +52,7 @@
       "transition": "clean",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "reworded, DR-3643; issue #21336"
+      "note": "reworded, DR-3644; issue #21336"
     }
   ],
   "extensions": {
