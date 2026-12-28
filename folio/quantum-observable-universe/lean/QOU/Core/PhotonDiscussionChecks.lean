@@ -1,4 +1,6 @@
 import QOU.StandardModel.HeckeH3Model
+import Mathlib.Algebra.RingQuot
+import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Tactic
 /-
   Checks of three assertions in the external discussion reviewed in
@@ -79,6 +81,64 @@ theorem model_bracket_lands_in_W {R : Type*} [CommRing R] (h : R) :
   bracket_lands_in_W (model_rel h)
 
 end Model
+
+section Presented
+
+variable {R : Type*} [CommRing R]
+
+/-- The relations of `H₃(q)`, with `h = q - q⁻¹`. -/
+inductive PresRel (h : R) : FreeAlgebra R (Fin 2) → FreeAlgebra R (Fin 2) → Prop
+  | quad (i : Fin 2) : PresRel h (FreeAlgebra.ι R i * FreeAlgebra.ι R i) (h • FreeAlgebra.ι R i + 1)
+  | braid : PresRel h (FreeAlgebra.ι R 0 * FreeAlgebra.ι R 1 * FreeAlgebra.ι R 0)
+      (FreeAlgebra.ι R 1 * FreeAlgebra.ι R 0 * FreeAlgebra.ι R 1)
+
+/-- The algebra `H₃(q)`, presented by `σ₀`, `σ₁` and the two kinds of relations. -/
+abbrev Pres (h : R) : Type _ := RingQuot (PresRel h)
+
+/-- The generator `σ_i` of `H₃(q)`. -/
+def pres (h : R) (i : Fin 2) : Pres h := RingQuot.mkAlgHom R (PresRel h) (FreeAlgebra.ι R i)
+
+theorem pres_rel (h : R) : HeckeH3Rel h (pres h 0) (pres h 1) where
+  quad_a := by simpa [pres] using RingQuot.mkAlgHom_rel R (PresRel.quad (h := h) 0)
+  quad_b := by simpa [pres] using RingQuot.mkAlgHom_rel R (PresRel.quad (h := h) 1)
+  braid := by simpa [pres] using RingQuot.mkAlgHom_rel R (PresRel.braid (h := h))
+
+/-- `H₃(q)` is universal among the algebras with two elements that satisfy its relations. -/
+theorem exists_hom {A : Type*} [Ring A] [Algebra R A] {h : R} {a b : A} (H : HeckeH3Rel h a b) :
+    ∃ f : Pres h →ₐ[R] A, f (pres h 0) = a ∧ f (pres h 1) = b := by
+  refine ⟨RingQuot.liftAlgHom R ⟨FreeAlgebra.lift R ![a, b], fun x y r => ?_⟩, ?_, ?_⟩
+  · cases r with
+    | quad i => fin_cases i <;> simp [H.quad_a, H.quad_b]
+    | braid => simp [H.braid]
+  · simp [pres]
+  · simp [pres]
+
+/-- **Every item of `prop:photon-lie-closure`.** Let `σ₀, σ₁` in an `R`-algebra satisfy `σ_i² = h σ_i + 1` and the braid relation, and put
+`V = σ₀ (σ₁ - h)`. (1) `σ₁ - h` is the inverse of `σ₁`. (2) `[σ₀ + σ₁, V - h σ₁] = σ₁ - σ₀`. The two elements and their commutator lie in
+the span `W` of `σ₀`, `σ₁`, `V`. (3) In the presented algebra `H₃(q)` over a nontrivial ring, `σ₁ - σ₀ ≠ 0`; so the two elements do not
+commute there. -/
+theorem photon_lie_closure_every_item (h : R) :
+    (∀ {A : Type*} [Ring A] [Algebra R A] {a b : A}, HeckeH3Rel h a b →
+      (b * (b - h • 1) = 1 ∧ (b - h • 1) * b = 1) ∧ vertex h a b = a * (b - h • 1) ∧
+      (a + b) * (vertex h a b - h • b) - (vertex h a b - h • b) * (a + b) = b - a ∧
+      a + b ∈ Submodule.span R {a, b, vertex h a b} ∧ vertex h a b - h • b ∈ Submodule.span R {a, b, vertex h a b} ∧
+      b - a ∈ Submodule.span R {a, b, vertex h a b}) ∧
+    HeckeH3Rel h (pres h 0) (pres h 1) ∧
+    (Nontrivial R → pres h 1 - pres h 0 ≠ 0 ∧
+      (pres h 0 + pres h 1) * (vertex h (pres h 0) (pres h 1) - h • pres h 1)
+        ≠ (vertex h (pres h 0) (pres h 1) - h • pres h 1) * (pres h 0 + pres h 1)) := by
+  refine ⟨fun {A} _ _ a b H => ?_, pres_rel h, fun _ => ?_⟩
+  · have ha : a ∈ Submodule.span R {a, b, vertex h a b} := Submodule.subset_span (by simp)
+    have hb : b ∈ Submodule.span R {a, b, vertex h a b} := Submodule.subset_span (by simp)
+    have hv : vertex h a b ∈ Submodule.span R {a, b, vertex h a b} := Submodule.subset_span (by simp)
+    exact ⟨⟨H.mul_inv, H.inv_mul⟩, rfl, bracket_lands_in_W H, add_mem ha hb, sub_mem hv (Submodule.smul_mem _ _ hb), sub_mem hb ha⟩
+  · have h0 : pres h 1 - pres h 0 ≠ 0 := fun e => by
+      obtain ⟨f, f0, f1⟩ := exists_hom (QOU.HeckeH3Model.model_rel h)
+      refine model_s1_sub_s0_ne_zero h ?_
+      rw [← f0, ← f1, ← map_sub, e, map_zero]
+    exact ⟨h0, fun e => h0 (by rw [← bracket_lands_in_W (pres_rel h), e, sub_self])⟩
+
+end Presented
 
 section Scalars
 
