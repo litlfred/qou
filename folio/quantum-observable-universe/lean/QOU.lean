@@ -1298,6 +1298,7 @@ import MathlibExt.LineInjectivity
 import MathlibExt.LineInjectivityTwo
 import MathlibExt.LinePlanes
 import MathlibExt.LineTower
+import MathlibExt.NearestInteger
 import MathlibExt.OnePointInversion
 import MathlibExt.PlaneBloch
 import MathlibExt.PlaneBlochImage
@@ -2061,10 +2062,6 @@ import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.Interpolation.XiCRe
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.Laplace.LaplaceComplexPhase
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.LargestProduct.AbsCosFLeMul
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.LargestProduct.DistZEq
-import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.LargestProduct.DistZIntSub
-import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.LargestProduct.DistZLe
-import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.LargestProduct.DistZNeg
-import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.LargestProduct.DistZPos
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.LargestProduct.LogDivTendstoZero
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.LargestProduct.LogTopProd
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.LeadingTerm.IntegralLimit
@@ -2096,7 +2093,6 @@ import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OffAxis.JonesConj
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OffAxis.LimitOffAxis
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OffAxis.PhiCConj
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OffAxis.PhiCNeg
-import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OnAxis.DistZSubLe
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OnAxis.ExistsTopAngle
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OnAxis.GrowthOfTop
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OnAxis.JonesEqSumF

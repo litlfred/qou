@@ -17,6 +17,8 @@ open QOU.MathlibExt (cLiTwo cLiTwoExt)
 open BlochWignerLobachevsky (Cl_2_neg)
 open QOU.BraidKnot.HabiroNewtonLadder (coloredJones41)
 
+open MathlibExt.NearestInteger
+
 namespace MathlibExt.MurakamiYokota
 
 /-- **The limit for small imaginary `u = ib`**, `b/π` irrational: it exists exactly when the
@@ -51,7 +53,7 @@ theorem limit_on_axis : ∃ ε : ℝ, 0 < ε ∧ ∀ b : ℝ, b ≠ 0 → |b| < 
   have hA0 : ∀ᶠ N : ℕ in atTop, 0 < |topProd b y N| := hne.mono fun N h1 => abs_pos.2 h1
   have hc0 : ∀ N : ℕ, c N ≤ 0 := fun N =>
     div_nonpos_of_nonpos_of_nonneg (Real.log_nonpos (abs_nonneg _)
-      ((distZ_le _).trans (by norm_num))) (Nat.cast_nonneg _)
+      (by linarith [two_mul_distZ_le (N * (2 * Real.pi / (2 * Real.pi + b)))])) (Nat.cast_nonneg _)
   have along : ∀ l : Filter ℕ, l ≤ atTop → Tendsto c l (𝓝 0) → Tendsto J l (𝓝 H) :=
     fun l hl hc => by
       have h1 := (hlog.mono_left hl).add hc
@@ -62,7 +64,7 @@ theorem limit_on_axis : ∃ ε : ℝ, 0 < ε ∧ ∀ b : ℝ, b ≠ 0 → |b| < 
   -- the limit is `H`, along the `N` with `N · 2π/(2π + b)` not near an integer
   set γ := 2 * Real.pi / (2 * Real.pi + b) with hγ
   set d := distZ γ with hd
-  have hd0 : 0 < d := distZ_pos hirr
+  have hd0 : 0 < d := distZ_pos hirr.ne_int
   have hfreq : ∃ᶠ N : ℕ in atTop, d / 2 ≤ distZ (N * γ) := by
     rw [frequently_atTop]
     intro a

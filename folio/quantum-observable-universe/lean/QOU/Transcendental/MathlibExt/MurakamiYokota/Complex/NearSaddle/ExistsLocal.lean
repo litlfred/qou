@@ -48,7 +48,7 @@ theorem exists_local : ∃ r : ℝ, 0 < r ∧ ∀ u w : ℂ, ‖u‖ < r → ‖
     have : ((√3 : ℝ) : ℂ) * I / xiC 0 = ((√3 / (2 * Real.pi) : ℝ) : ℂ) := by
       rw [xiC, zero_add]; push_cast; field_simp
     rw [this, Complex.ofReal_re, div_lt_div_iff₀ (by norm_num) (by positivity)]
-    have : (1.7 : ℝ) < √3 := Real.lt_sqrt_of_sq_lt (by norm_num)
+    have : (17 / 10 : ℝ) < √3 := Real.lt_sqrt_of_sq_lt (by norm_num)
     linarith
   have e4 := c1.eventually (isOpen_slitPlane.mem_nhds slit_top.1)
   have e5 := c2.eventually (isOpen_slitPlane.mem_nhds slit_top.2)

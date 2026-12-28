@@ -93,7 +93,7 @@ theorem jones_sub_integral {u : ℂ} {δ : ℝ} (hδ : 0 < δ) (hd : SmallData u
   have hc2 : c ≤ 3 := by
     have h1 : c ≤ (N / 3 + 1) * (θ / N) := by rw [hc]; gcongr
     have h2 : (N / 3 + 1) * (θ / N) = θ / 3 + θ / N := by field_simp
-    have h3 : θ / N ≤ 6.4 / 20 := by gcongr; linarith
+    have h3 : θ / N ≤ 32 / 5 / 20 := by gcongr
     norm_num at h3; linarith
   set X := Real.exp (N * (H - d)) with hX
   have hX0 : 0 < X := Real.exp_pos _

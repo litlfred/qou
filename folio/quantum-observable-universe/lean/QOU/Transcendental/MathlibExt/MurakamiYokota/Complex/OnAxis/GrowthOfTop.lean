@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OnAxis.DistZSubLe
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.OnAxis.RateCImagEq
 
 /-!
 # The limit on the imaginary axis: `growth_of_top`

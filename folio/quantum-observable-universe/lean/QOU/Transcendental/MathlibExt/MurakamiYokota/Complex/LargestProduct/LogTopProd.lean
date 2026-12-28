@@ -13,6 +13,8 @@ set_option autoImplicit false
 
 open Filter Topology Set
 
+open MathlibExt.NearestInteger
+
 namespace MathlibExt.MurakamiYokota
 
 /-- **The size of the largest partial product**: its logarithm is `N` times the integral of
@@ -50,7 +52,7 @@ theorem log_topProd {b y : ℝ} (h : TopAngle b y) (hirr : Irrational (2 * Real.
     congr 1; field_simp
   have hp2 : ∀ᶠ N : ℕ in atTop, |(p N : ℝ) * s N - (|b|)| ≤ s N / 2 := by
     filter_upwards [hpd, hs0] with N h1 h2
-    rw [h1]; nlinarith [distZ_le (N * (2 * Real.pi / θ))]
+    rw [h1]; nlinarith [two_mul_distZ_le (N * (2 * Real.pi / θ))]
   have hpl : Tendsto (fun N => (p N : ℝ) * s N) atTop (𝓝 (|b|)) := by
     rw [tendsto_iff_dist_tendsto_zero]
     refine squeeze_zero' (Eventually.of_forall fun _ => dist_nonneg) hp2 ?_
@@ -71,7 +73,7 @@ theorem log_topProd {b y : ℝ} (h : TopAngle b y) (hirr : Irrational (2 * Real.
   have hirrN : ∀ N : ℕ, 0 < N → Irrational (N * (2 * Real.pi / θ)) := fun N hN =>
     hirr.natCast_mul hN.ne'
   have hd0 : ∀ N : ℕ, 0 < N → 0 < distZ (N * (2 * Real.pi / θ)) := fun N hN =>
-    distZ_pos (hirrN N hN)
+    distZ_pos (hirrN N hN).ne_int
   have hne : ∀ᶠ N : ℕ in atTop, ∀ j ∈ Finset.Icc 1 (K N), cosF b (j * s N) ≠ 0 := by
     filter_upwards [hs0, hKi, eventually_gt_atTop 0] with N h1 h2 hN j hj
     have h3 := (h2 j).1 (Finset.mem_Icc.1 hj).2

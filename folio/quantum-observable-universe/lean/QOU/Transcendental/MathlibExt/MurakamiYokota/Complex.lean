@@ -27,6 +27,8 @@ open Complex Filter Topology Set
 open MathlibExt.FigureEightGrowth
 open QOU.BraidKnot.HabiroNewtonLadder (coloredJones41)
 
+open MathlibExt.NearestInteger
+
 namespace MathlibExt.MurakamiYokota
 
 /-- **The theorem of Murakami and Yokota on the figure-eight knot, corrected.** Let `J N` be the
