@@ -44,3 +44,8 @@ In work: (1) the Frobenius object V^n ⊗ (V^n)* of a pivotal category: its form
 Commit 78ed48828b0 (local, PR to follow after the tap): MathlibExt.InternalEndFrobenius.mass_is_closed_trace, QOU.MassTheory.BraidMassTrace.mass_of_closed_braid, BraidKnotOctonion.QuantumTraceWeakCounit.exists_isWeakBialgebra_iff_quantumDim. Sorry-free; propext, Classical.choice, Quot.sound.
 Answer: the mass of the cycle named by an operator on V^n is its closed trace, so it is linear, cyclic and a link invariant after the framing factor; a counit on H_n/rad exists only if [d-1][d+1] = 0.
 Still open: prop:categorical-mass-markov defines the single-level mass with a modulus, against def:mass-identity. On the owner's card.
+
+## 2026-12-28: PR 21221 open; second PR drafted
+PR 21221 (issue #21220) carries the three results. Lean now: MathlibExt/FreeFiniteDual.lean, BraidKnotOctonion/BraidMassTrace.lean (BraidKnotOctonion.BraidMassTrace.mass_of_closed_braid).
+The change "single-level mass = trace, no absolute value" is written and reviewed, and is on the owner's card. Open it only after a tap and after PR 21221 merges.
+Follow-on, not in either PR: prop:topological-mass-cat-eigenspace says "by the mass identity, m = |tr(alpha)|", against def:mass-identity (no trace, no absolute value). Restate it for the number |tr(alpha)|.
