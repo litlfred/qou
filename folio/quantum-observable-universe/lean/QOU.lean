@@ -132,6 +132,7 @@ import BraidKnotOctonion.KeystoneDefectGeneral
 import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
+import BraidKnotOctonion.BraidActionEveryItem
 import BraidKnotOctonion.BraidTraceNeverZero
 import BraidKnotOctonion.HabiroColourSum
 import BraidKnotOctonion.HabiroElementOfKnot
@@ -14189,6 +14190,7 @@ import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge.LogRelOfRoot
 import QOU.Transcendental.Nuclear.FiveTwoPairSaddle
 import QOU.Transcendental.Nuclear.FiveTwoRootLabelling
 import QOU.Transcendental.Nuclear.FiveTwoRootStructure
+import QOU.Transcendental.Nuclear.FiveTwoSaddleIntegralEveryItem
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal.IntervalIntegrableLogRecipCubicDiv
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal.SumReCLiTwoExtEqIntegral
@@ -16772,6 +16774,7 @@ import MathlibExt.EndCocycleTransfer
 import MathlibExt.LaurentGroupLike
 import MathlibExt.FibredGerbe.ClassUnique
 import QOU.LiftingDescent.ChenSignatureStatements
+import QOU.LiftingDescent.GluingEveryItem
 import HeckeTemperleyLieb.FlagStatements
 import HeckeTemperleyLieb.GradedHecke
 import HeckeTemperleyLieb.HeckeNoScalarEveryItem
@@ -16816,9 +16819,12 @@ import HeckeTemperleyLieb.VertexOperatorPathAction
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.BringThetaOrbits
 import BraidKnotOctonion.ColourPointEveryItem
+import BraidKnotOctonion.ColourRelabelEveryItem
 import BraidKnotOctonion.ConfinementLevelOfBlocks
+import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MurphySimpleEveryItem
+import BraidKnotOctonion.QuantumPlaneDilatationEveryItem
 import BraidKnotOctonion.QuantumPlaneWZEveryItem
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import BraidKnotOctonion.SlNFramingEveryItem
@@ -16833,3 +16839,4 @@ import QOU.Transcendental.Nuclear.FiveTwoCollisionExact.EveryItem
 import QOU.Transcendental.Nuclear.FiveTwoTransport.EveryItem
 import QOU.Transcendental.BraidKnotOctonion.FigureEightTriangulation.EveryItem
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.EveryItem
+import MathlibExt.RingTheory.DividedPowers.GeneratingFunctionsEveryItem

@@ -291,4 +291,19 @@ theorem degenerate_not_nondegenerate (R : Type u) [CommRing R] (F : Type v)
 
 end ContactFormAlgebra
 
+/-- **Every item of the proposition on the `q`-codifferential**, over any commutative ring `R` and unit
+`q`. For `d_q = q⁻¹ d + (1 - q⁻¹) θ ∧ L_ξ` the operator `δ_q = q⁻¹ δ + (1 - q⁻¹) L_ξ* ∘ ι_ξ` satisfies
+`⟨d_q α, β⟩ = ⟨α, δ_q β⟩` for all forms; and when the pairing is non-degenerate, it is the only function on
+forms that does. -/
+theorem q_codifferential_every_item (A : ContactFormAlgebra R F) (q : Rˣ) :
+    (∀ α : F, A.dq q α = ((q⁻¹ : Rˣ) : R) • A.d α
+      + (1 - ((q⁻¹ : Rˣ) : R)) • A.thetaWedge (A.lieReeb α)) ∧
+    (∀ β : F, A.δq q β = ((q⁻¹ : Rˣ) : R) • A.δ β
+      + (1 - ((q⁻¹ : Rˣ) : R)) • A.lieReebStar (A.iotaReeb β)) ∧
+    (∀ α β : F, A.inner (A.dq q α) β = A.inner α (A.δq q β)) ∧
+    ((∀ x y : F, (∀ z : F, A.inner z x = A.inner z y) → x = y) →
+      ∀ L : F → F, (∀ α β : F, A.inner (A.dq q α) β = A.inner α (L β)) ↔ L = A.δq q) :=
+  ⟨A.dq_apply q, A.δq_apply q, A.inner_dq_eq_inner_δq q, fun hnd L =>
+    ⟨fun hL => funext (A.δq_unique hnd q L hL), fun h => h ▸ A.inner_dq_eq_inner_δq q⟩⟩
+
 end QOU.QuantumGeometry

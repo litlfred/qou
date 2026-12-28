@@ -5,7 +5,7 @@ export default proposition({
   title: "Closed formula for the $q$-codifferential $\\delta_q$",
   tags: ["codifferential", "reeb", "adjoint", "webster"],
   proofs: ["prf:q-codifferential-formula"],
-  lean: { ref: "qou:QOU.QuantumGeometry.q_codifferential_formula",
+  lean: { ref: "qou:QOU.QuantumGeometry.q_codifferential_every_item",
     validation: "not_checked",
   },
   uses: [
@@ -13,6 +13,7 @@ export default proposition({
     "ex:reeb-decomposition",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.QuantumGeometry.q_codifferential_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21257." },
     {
       kind: "status",
       date: "2026-09-04",

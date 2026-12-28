@@ -117,5 +117,42 @@ theorem kirillovOstrik_list_of_twist {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (h
   replace e1 : f = ζ ^ (j * (j + 2)) • f := e1.trans (congrArg _ (Category.id_comp f))
   have e2 : (ζ ^ (j * (j + 2)) - 1) • f = 0 := by rw [sub_smul, one_smul, ← e1, sub_self]
   exact hζ.dvd_of_pow_eq_one _ (sub_eq_zero.mp ((smul_eq_zero.mp e2).resolve_right hf))
+/-- **Every item of the list of Kirillov and Ostrik.** For a connected separable algebra `A` in a category
+with the fusion rules of quantum `SU(2)` at level `k ≥ 1`: if `L j` occurs in `A` only when
+`4 (k + 2) ∣ j (j + 2)`, then every multiplicity is `0` or `1` and the set of labels is one of the four of
+the table; and the condition holds when there is a twist that acts on `L j` by `ζ ^ (j (j + 2))`, `ζ` a
+primitive root of unity of order `4 (k + 2)`, and is the identity on `A`. -/
+theorem kirillovOstrik_every_item {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (hL : LevelRules L k)
+    (hC : Regular C) (A : C) [MonObj A] (hA : Separable A) (h1 : finrank K (𝟙_ C ⟶ A) = 1) :
+    ((∀ j ≤ k, finrank K (L j ⟶ A) ≠ 0 → 4 * (k + 2) ∣ j * (j + 2)) →
+      (∀ j ≤ k, finrank K (L j ⟶ A) = 0 ∨ finrank K (L j ⟶ A) = 1) ∧
+      ((∀ j ≤ k, finrank K (L j ⟶ A) = 1 ↔ j = 0) ∨
+       (4 ∣ k ∧ ∀ j ≤ k, finrank K (L j ⟶ A) = 1 ↔ j = 0 ∨ j = k) ∨
+       (k = 10 ∧ ∀ j ≤ k, finrank K (L j ⟶ A) = 1 ↔ j = 0 ∨ j = 6) ∨
+       (k = 28 ∧ ∀ j ≤ k, finrank K (L j ⟶ A) = 1 ↔ j = 0 ∨ j = 10 ∨ j = 18 ∨ j = 28))) ∧
+    ∀ (θ : 𝟭 C ⟶ 𝟭 C) (ζ : K), IsPrimitiveRoot ζ (4 * (k + 2)) →
+      (∀ j ≤ k, θ.app (L j) = ζ ^ (j * (j + 2)) • 𝟙 (L j)) → θ.app A = 𝟙 A →
+      ∀ j ≤ k, finrank K (L j ⟶ A) ≠ 0 → 4 * (k + 2) ∣ j * (j + 2) := by
+  refine ⟨fun tw => ?_, fun θ ζ hζ hθ hθA j hj h0 => ?_⟩
+  · have cl : ∀ {p : ℕ → Prop} [DecidablePred p],
+        (∀ j ≤ k, finrank K (L j ⟶ A) = if p j then 1 else 0) →
+        (∀ j ≤ k, finrank K (L j ⟶ A) = 0 ∨ finrank K (L j ⟶ A) = 1) ∧
+          ∀ j ≤ k, finrank K (L j ⟶ A) = 1 ↔ p j := fun {p} _ h =>
+      ⟨fun j hj => by rw [h j hj]; split_ifs <;> simp, fun j hj => by rw [h j hj]; split_ifs with c <;> simp [c]⟩
+    rcases kirillovOstrik_list (K := K) hk hL hC A hA h1 tw with h | ⟨e, h⟩ | ⟨e, h⟩ | ⟨e, h⟩
+    · exact ⟨(cl h).1, .inl (cl h).2⟩
+    · exact ⟨(cl h).1, .inr (.inl ⟨e, (cl h).2⟩)⟩
+    · exact ⟨(cl h).1, .inr (.inr (.inl ⟨e, (cl h).2⟩))⟩
+    · exact ⟨(cl h).1, .inr (.inr (.inr ⟨e, (cl h).2⟩))⟩
+  · obtain ⟨f, hf⟩ : ∃ f : L j ⟶ A, f ≠ 0 := by
+      by_contra hc
+      push_neg at hc
+      have : Subsingleton (L j ⟶ A) := subsingleton_of_forall_eq 0 hc
+      exact h0 finrank_zero_of_subsingleton
+    have e1 : f ≫ θ.app A = θ.app (L j) ≫ f := θ.naturality f
+    rw [hθA, hθ j hj, Category.comp_id, Linear.smul_comp] at e1
+    replace e1 : f = ζ ^ (j * (j + 2)) • f := e1.trans (congrArg _ (Category.id_comp f))
+    have e2 : (ζ ^ (j * (j + 2)) - 1) • f = 0 := by rw [sub_smul, one_smul, ← e1, sub_self]
+    exact hζ.dvd_of_pow_eq_one _ (sub_eq_zero.mp ((smul_eq_zero.mp e2).resolve_right hf))
 
 end HeckeTemperleyLieb.KirillovOstrik
