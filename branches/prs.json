@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T03:00:37Z",
- "generatedBy": "preview-index.yml run 52213360512",
+ "generatedAt": "2026-12-28T03:02:42Z",
+ "generatedBy": "preview-index.yml run 52213506384",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,57 @@
   }
  },
  "prs": [
+  {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bf044ee933a1bc18034795994add3ba7c3af2097",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-28T03:02:19Z",
+   "createdAt": "2026-12-27T14:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
+   "number": 21124,
+   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e9d1ba7cb28edf63aa5bfa7cc79de2bf170d764f",
+   "branch": "claude/ten-pages-fermi-kron-g0novz",
+   "updatedAt": "2026-12-28T03:02:16Z",
+   "createdAt": "2026-12-28T01:43:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20787,
+   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "841e54310a24d56e39f9341f79e31fabc2823f75",
+   "branch": "claude/project-thread-0vpsrx",
+   "updatedAt": "2026-12-28T03:02:02Z",
+   "createdAt": "2026-12-27T14:15:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
+   }
+  },
   {
    "number": 21091,
    "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
@@ -160,40 +211,6 @@
    }
   },
   {
-   "number": 21124,
-   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "07e5d756297c30c06c2631ff0832f57ef8f776a8",
-   "branch": "claude/ten-pages-fermi-kron-g0novz",
-   "updatedAt": "2026-12-28T02:32:05Z",
-   "createdAt": "2026-12-28T01:43:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b9188ad72bc112b97a08004bdc4421ed280e4ddc",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-28T02:31:53Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
-   }
-  },
-  {
    "number": 20831,
    "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
    "stage": "owner",
@@ -284,23 +301,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
-   }
-  },
-  {
-   "number": 20787,
-   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4fcbf4b113a38b671350b6133e3d6e53608db99a",
-   "branch": "claude/project-thread-0vpsrx",
-   "updatedAt": "2026-12-28T01:57:00Z",
-   "createdAt": "2026-12-27T14:15:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
    }
   },
   {
