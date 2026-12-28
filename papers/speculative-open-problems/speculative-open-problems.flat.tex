@@ -307,7 +307,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/c25bb58da15ac370b82f62fcc0b458cb8b85a12d}{\texttt{c25bb58da}})}
+\date{2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/067df501f84742a9c1654ab69fe8dd63e57c9443}{\texttt{067df501f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/c25bb58da15ac370b82f62fcc0b458cb8b85a12d}{\texttt{c25bb58da}})}
+{\large 2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/067df501f84742a9c1654ab69fe8dd63e57c9443}{\texttt{067df501f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -508,7 +508,7 @@ Status & Proved contraction for $q > 3/4$ & Heuristic only; does not constrain p
 \begin{enumerate}
   \item \emph{Hochschild cocenter and Wedderburn block rigidity (block rigidity).} Every cyclic trace vanishes on the commutator submodule $[A, A]$, every derivation annihilates central idempotents and preserves each Wedderburn block, and inner automorphisms fix central idempotents whereas the Goldman--Iwahori involution $\theta(\sigma_i) = -\sigma_i^{-1}$ is outer for $n \ge 2$ and $q + q^{-1} \neq 0$.
   \item \emph{Bounded-width linear trace evaluation (bounded-width trace cost).} Evaluating the trace of a product of $c$ matrices of size $d \times d$ requires at most $d^3 c$ ring multiplications, so any family of braids on a bounded strand count $n$ has $O(c)$ trace evaluation cost and an empty skein-tree horizon; super-polynomial skein-trace cost requires unbounded braid index $n \to \infty$ (matching the classical $q = 1$ reversible Toffoli universality of three-dimensional Reeb flows).
-  \item \emph{Jaeger--Vertigan--Welsh root-of-unity tractability mismatch (tractable orders).} Exact evaluation of the Jones polynomial $V_L(t)$ is $\#\mathrm{P}$-hard outside six roots of unity of orders $\{1, 2, 3, 4\}$ \cite{jaeger1990} (corresponding under $t = q^{\pm 2}$ to orders $\{1, 2, 3, 4, 6, 8\}$, which is distinct from the Kummer divisibility set $\{n : n \mid 6\} = \{1, 2, 3, 6\}$).
+  \item \emph{Jaeger--Vertigan--Welsh root-of-unity tractability mismatch (tractable orders).} Exact evaluation of the Jones polynomial $V_L(t)$ is $\#\mathrm{P}$-hard outside eight roots of unity of orders $\{1, 2, 3, 4, 6\}$ \cite{jaeger1990,vertigan2005} (corresponding under $t = q^{\pm 2}$ to orders $\{1, 2, 3, 4, 6, 8, 12\}$, which is distinct from the Kummer divisibility set $\{n : n \mid 6\} = \{1, 2, 3, 6\}$).
   \item \emph{Exponential skein-tree bandwidth horizon (geometry of incompleteness).} Because $2^n$ dominates every polynomial and $2^n \le 3^{3n}$, any restricted procedure forced to inspect all $3^{3n}$ leaves of a skein resolution tree at bounded channel bandwidth runs in super-polynomial time.
 \end{enumerate}
 
@@ -631,10 +631,10 @@ Mapping internal QOU braid evaluation onto a classical or quantum complexity cla
   \uses{conj:p-vs-np-boundary, rem:pnp-hochschild-two-axis-split, rem:pnp-toda-valiant-counting-barriers, ident:pnp-cost-model-identification, quantum-observable-universe:conj:wigner-axiom, quantum-observable-universe:prop:jvw-tractable-orders, quantum-observable-universe:conj:qou-obstruction-reduction}
 \emph{Conditional on an unproved faithfulness postulate linking the resolution-tree residue $\mathrm{res}_{\mathcal{R}}(\chi(A))$ to the classical decision boundary, non-vanishing $\mathrm{res}_{\mathcal{R}}(\chi(A)) \neq\allowbreak{} 0$ at a non-torsion real parameter $q_0 > 1$ is proposed as a QOU-internal counterpart of $\mathrm{P} \neq \mathrm{NP}$ \cite{cook1971} (\hyperref[conj:p-vs-np-boundary]{boundary conjecture}).}
 
-\textbf{Cited complexity theorems versus speculative gaps.} For the Jones polynomial $V_L(t)$, exact evaluation is $\#\mathrm{P}$-hard outside six roots of unity of orders $\{1, 2, 3, 4\}$ \cite{jaeger1990}, while additive approximation at primitive roots of unity of orders outside the tractable set is $\mathrm{BQP}$-complete \cite{freedman2003,aharonov2009}. Three structural gaps separate those theorems from the conjecture above:
+\textbf{Cited complexity theorems versus speculative gaps.} For the Jones polynomial $V_L(t)$, exact evaluation is $\#\mathrm{P}$-hard outside eight roots of unity of orders $\{1, 2, 3, 4, 6\}$ \cite{jaeger1990,vertigan2005}, while additive approximation at primitive roots of unity of orders outside the tractable set is $\mathrm{BQP}$-complete \cite{freedman2003,aharonov2009}. Three structural gaps separate those theorems from the conjecture above:
 
 \begin{enumerate}
-  \item \textbf{Mismatch with $n \mid 6$ Kummer divisibility.} Under $t = q$ the tractable orders of \cite{jaeger1990} are $\{1, 2, 3, 4\}$, and under $t = q^{\pm 2}$ the orders of $q$ are $\{1, 2, 3, 4, 6, 8\}$; neither set equals $\{n : n \mid 6\}$, so Kummer divisibility of $\chi_{\mathrm{eu}}(\Sigma_4) = -6$ does not match the Jaeger--Vertigan--Welsh tractable locus.
+  \item \textbf{Mismatch with $n \mid 6$ Kummer divisibility.} Under $t = q$ the tractable orders of \cite{jaeger1990} are $\{1, 2, 3, 4, 6\}$, and under $t = q^{\pm 2}$ the orders of $q$ are $\{1, 2, 3, 4, 6, 8, 12\}$; neither set equals $\{n : n \mid 6\}$, so Kummer divisibility of $\chi_{\mathrm{eu}}(\Sigma_4) = -6$ does not match the Jaeger--Vertigan--Welsh tractable locus.
   \item \textbf{Zariski genericity of polynomial residues.} A nonzero polynomial or integer constant ($-6 \neq 0$) is non-vanishing on a cofinite parameter set for purely algebraic reasons having nothing to do with computational complexity. Consequently, the entire complexity-theoretic burden sits in the unproved faithfulness implication $\mathrm{res}_{\mathcal{R}}(\chi(A)) \neq\allowbreak{} 0 \Rightarrow \mathrm{P} \neq\allowbreak{} \mathrm{NP}$, which enters only as an uninstantiated hypothesis.
   \item \textbf{Counting-to-decision gap.} Even given semisimplicity of $H_n(q_0)$ for real $q_0 > 1$ and the cited implication $\mathrm{P} \neq\allowbreak{} \mathrm{NP} \Rightarrow \mathrm{FP} \neq\allowbreak{} \#\mathrm{P}$, deducing $\mathrm{P} \neq \mathrm{NP}$ from $\#\mathrm{P}$-hardness of exact trace evaluation requires an unproved counting-to-decision transfer. What \emph{is} proved unconditionally is the restricted bandwidth statement: any procedure that must inspect all $3^{3n}$ leaves of the skein tree at bounded information rate per step runs in super-polynomial time, which constrains naive tree expansion rather than general Turing machines.
 \end{enumerate}
@@ -2527,6 +2527,11 @@ N.~Reshetikhin and V.~G. Turaev.
 John Tate.
 \newblock {The Arithmetic of Elliptic Curves}.
 \newblock {\em Inventiones Mathematicae}, 23:179--206, 1974.
+
+\bibitem{vertigan2005}
+Dirk Vertigan.
+\newblock {The computational complexity of Tutte invariants for planar graphs}.
+\newblock {\em SIAM Journal on Computing}, 35(3):690--712, 2005.
 
 \bibitem{vonkoch1901}
 Helge von Koch.
