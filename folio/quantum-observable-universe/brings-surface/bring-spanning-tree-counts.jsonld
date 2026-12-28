@@ -26,7 +26,7 @@
     "matrix-tree-theorem",
     "graph-laplacian"
   ],
-  "leanRef": "qou:QOU.Brings.SpanningTreeCount.bring_spanningTrees",
+  "leanRef": "qou:QOU.Brings.SpanningTreeCount.spanning_trees_every_item",
   "text": "bring-spanning-tree-counts.md",
   "provenance": "authored"
 }

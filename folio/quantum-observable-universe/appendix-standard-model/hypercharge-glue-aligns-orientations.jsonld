@@ -23,7 +23,7 @@
     "braided-fusion",
     "witt-group"
   ],
-  "leanRef": "qou:QOU.StandardModel.HyperchargeWitt.glue_orientations_iff",
+  "leanRef": "qou:QOU.StandardModel.HyperchargeWitt.glue_every_item",
   "text": "hypercharge-glue-aligns-orientations.md",
   "provenance": "authored"
 }
