@@ -7,7 +7,7 @@ priority: high
 tags:
     - coordinate-free
 created_at: 2026-12-28T20:57:59Z
-updated_at: 2026-12-28T22:47:50Z
+updated_at: 2026-12-28T22:48:54Z
 parent: qou-x2v3
 ---
 
@@ -28,3 +28,5 @@ Evidence: `docs/audits/2026-12-28-coordinate-free-networks-analysis.md`.
 - Basis or section choice: curvature-rank, quaternionic-spectral-resolvents, frobenius-dual-h3, gs-quotient-ideals-I8-I9, brings-coordinate-ring. To be examined next.
 
 2026-12-28: lp-stable, stable-atom, unstable-atom are sound (f66ec2a6e9); 15 choice-dependent definitions left. Next: confined-particle, demand-profile, lepton-number-categorical, q-energy, beta-decay-skein, breit-wheeler-pair-production; then the four on nucleon order (wording, rulings 12-19/12-24/12-27); then curvature-rank, quaternionic-spectral-resolvents, frobenius-dual-h3, gs-quotient-ideals-I8-I9, brings-coordinate-ring. Then the 12 to restate.
+
+2026-12-28, first reading of the six: (1) lepton-number-categorical: card posted (sum over particles recommended / count for a named route / nothing), msg cmsg_01H9cBvdoT3vcjHkS7QAyTqg13phCJ9nveEVZMGQj89YGz. The page counts one beta decay as 1, the table in rem:lepton-number-categorical-properties adds to 0. (2) demand-profile: signs of coefficients c_w in the standard basis; prop:knot-operator-selection item 3 solves G x = c, i.e. treats demand as a vector of trace pairings, so a basis-free candidate is the negative pairings tr(T_v x); but clause 2 of prop:demand-stability, knot-operator-lp-selection (n_T = max(0,-c)) and the nuclide sweep use coefficients, and the values would change: needs a card. (3) q-energy: exponent sum and strand number are of the word, not of the knot; say so, together with q-momentum (restate list). (4) confined-particle: block characters are conjugation invariant for fixed n_0, not Markov invariant across n_0; n_0 is already data; check the last sentence (equal names iff equal normal forms). (5) breit-wheeler: one coefficient in the standard basis of a product of representatives; not checked under conjugation. (6) beta-decay-skein: choice of the crossing; not examined.
