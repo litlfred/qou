@@ -72,11 +72,11 @@ def toTsze (D : Derivation R A M) : A →+* TrivSqZeroExt B M where
   map_one' := by ext <;> simp
   map_mul' a b := by
     ext
-    · simp
+    · exact map_mul (algebraMap A B) a b
     · change D (a * b) = algebraMap A B a • D b + algebraMap A B b • D a
       rw [leibniz, algebraMap_smul, algebraMap_smul]
   map_zero' := by ext <;> simp
-  map_add' a b := by ext <;> simp
+  map_add' a b := Prod.ext (map_add (algebraMap A B) a b) (map_add D a b)
 
 variable {S}
 
@@ -92,8 +92,8 @@ theorem liftTsze_algebraMap (D : Derivation R A M) (a : A) :
 omit [Algebra R B] [IsScalarTower R A B] [IsScalarTower R B M] in
 theorem fst_liftTsze (D : Derivation R A M) (b : B) : (D.liftTsze (S := S) b).fst = b := by
   have h : (fstHom B B M).toRingHom.comp (D.liftTsze (S := S)) = RingHom.id B :=
-    IsLocalization.ringHom_ext S (RingHom.ext fun a => by
-      simp [liftTsze_algebraMap, toTsze])
+    IsLocalization.ringHom_ext S (RingHom.ext fun a =>
+      congrArg TrivSqZeroExt.fst (D.liftTsze_algebraMap (S := S) a))
   exact congrArg (fun f : B →+* B => f b) h
 
 variable (S) in
