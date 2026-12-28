@@ -51,7 +51,7 @@ set_option synthInstance.maxHeartbeats 400000
 
 open Finset
 
-open scoped Manifold
+open scoped Manifold ComplexOrder
 
 open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
     CompactSurface
