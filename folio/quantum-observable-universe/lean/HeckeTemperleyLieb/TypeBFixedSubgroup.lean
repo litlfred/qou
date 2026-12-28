@@ -351,14 +351,14 @@ theorem sq_last_ne {k l : Fin ((N + 1) / 2)} (h : (k : ℕ) + 1 = l)
 
 /-- **The matrix of the fixed subgroup is the Coxeter matrix of type `B`.** -/
 theorem orderMatrix_eq : (isLengthSystem_fixed cs (An_rev N) (rev_rev N)
-    (isOrbitList_orbitRep N)).orderMatrix = Bₙ ((N + 1) / 2) := by
+    (isOrbitList_orbitRep N)).orderMatrix = CoxeterMatrix.B ((N + 1) / 2) := by
   set S := isLengthSystem_fixed cs (An_rev N) (rev_rev N) (isOrbitList_orbitRep N) with hS
-  have hB : ∀ k l : Fin ((N + 1) / 2), Bₙ ((N + 1) / 2) k l
+  have hB : ∀ k l : Fin ((N + 1) / 2), CoxeterMatrix.B ((N + 1) / 2) k l
       = if k = l then 1 else if (k : ℕ) = (N + 1) / 2 - 1 ∧ (l : ℕ) = (N + 1) / 2 - 2
         ∨ (l : ℕ) = (N + 1) / 2 - 1 ∧ (k : ℕ) = (N + 1) / 2 - 2 then 4
         else if (l : ℕ) + 1 = k ∨ (k : ℕ) + 1 = l then 3 else 2 := fun _ _ => rfl
   have key : ∀ k l : Fin ((N + 1) / 2), (k : ℕ) < l →
-      S.orderMatrix k l = Bₙ ((N + 1) / 2) k l := by
+      S.orderMatrix k l = CoxeterMatrix.B ((N + 1) / 2) k l := by
     intro k l hkl
     have hk := k.2; have hl := l.2
     have hne : k ≠ l := fun h => by rw [h] at hkl; omega
@@ -390,8 +390,8 @@ theorem orderMatrix_eq : (isLengthSystem_fixed cs (An_rev N) (rev_rev N)
   rcases lt_trichotomy (k : ℕ) l with h | h | h
   · exact key k l h
   · obtain rfl := Fin.ext h
-    exact (S.orderMatrix.diagonal k).trans ((Bₙ _).diagonal k).symm
-  · exact (S.orderMatrix.symmetric k l).trans ((key l k h).trans ((Bₙ _).symmetric l k))
+    exact (S.orderMatrix.diagonal k).trans ((CoxeterMatrix.B _).diagonal k).symm
+  · exact (S.orderMatrix.symmetric k l).trans ((key l k h).trans ((CoxeterMatrix.B _).symmetric l k))
 
 /-! ## The theorems -/
 
@@ -405,7 +405,7 @@ theorem castSystem_simple {B W : Type*} [Group W] {M M' : CoxeterMatrix B} (h : 
 
 /-- **Theorem.** The centraliser of the longest element of `S_{N+1}` is a Coxeter group of type
 `B_m`, `m = ⌊(N+1)/2⌋`. -/
-noncomputable def typeB : CoxeterSystem (Bₙ ((N + 1) / 2))
+noncomputable def typeB : CoxeterSystem (CoxeterMatrix.B ((N + 1) / 2))
     (Subgroup.centralizer {(Fin.revPerm : Equiv.Perm (Fin (N + 1)))}) :=
   (castSystem (orderMatrix_eq N) (fixedCoxeterSystem cs (An_rev N) (rev_rev N)
     (isOrbitList_orbitRep N))).map (MulEquiv.subgroupCongr (fixedW_eq_centralizer N))
@@ -432,7 +432,8 @@ theorem length_eq_sum_typeB {l : List (Fin ((N + 1) / 2))} (hl : (typeB N).IsRed
     | nil => simp
     | cons k l ih => rw [CoxeterSystem.wordProd_cons, ih, hs, ← map_mul, F.wordProd_cons]
   have hred : F.IsReduced l := by
-    obtain ⟨l', hl', he⟩ := F.exists_reduced_word (F.wordProd l)
+    obtain ⟨l', hr', he⟩ := F.exists_isReduced (F.wordProd l)
+    have hl' : l'.length = F.length (F.wordProd l) := by rw [he]; exact hr'.symm
     have h1 := (typeB N).length_wordProd_le l'
     rw [hw, ← he, ← hw, hl] at h1
     have h2 := F.length_wordProd_le l
@@ -464,7 +465,7 @@ theorem fixed_subgroup_of_diagram_involution :
           = (l.map fun k => M (r k) (f (r k))).sum) ∧
     ∀ N : ℕ, (∀ x, foldW (permCoxeterSystem N) (An_rev N) x
         = Fin.revPerm * x * Fin.revPerm⁻¹) ∧
-      ∃ c' : CoxeterSystem (Bₙ ((N + 1) / 2))
+      ∃ c' : CoxeterSystem (CoxeterMatrix.B ((N + 1) / 2))
           (Subgroup.centralizer {(Fin.revPerm : Equiv.Perm (Fin (N + 1)))}),
         (∀ k, (c'.simple k : Equiv.Perm (Fin (N + 1)))
           = longest (permCoxeterSystem N) Fin.revPerm (orbitRep N k)) ∧
