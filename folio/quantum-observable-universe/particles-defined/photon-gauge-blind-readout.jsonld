@@ -28,7 +28,7 @@
     "conjugation",
     "tangent-space"
   ],
-  "leanRef": "qou:QOU.StandardModel.PhotonGaugeBlindReadout.trace_photon_vertex_gauge",
+  "leanRef": "qou:QOU.StandardModel.PhotonGaugeBlindReadout.photon_gauge_blind",
   "text": "photon-gauge-blind-readout.md",
   "provenance": "authored"
 }
