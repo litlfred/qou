@@ -625,8 +625,7 @@ theorem berry_holonomy_nonvanishing_iff {R : Type*} [CommRing R] (h : R) :
       (h • M₁) * (h • M₂) - (h • M₂) * (h • M₁) =
         (h ^ 2) • (M₁ * M₂ - M₂ * M₁) := by
     intro M₁ M₂
-    rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul,
-      Matrix.smul_mul, Matrix.mul_smul, smul_smul, ← sq, ← smul_sub]
+    rw [smul_mul_smul_comm, smul_mul_smul_comm, ← sq, ← smul_sub]
   have huniv : (Finset.univ : Finset (Fin 2)) = {0, 1} := by decide
   have h01 : (0 : Fin 2) ≠ 1 := by decide
   have hentry :
@@ -753,6 +752,53 @@ theorem h3_rho_commutator {R : Type*} [CommRing R] (q s : Rˣ) (β : R)
   · linear_combination β * hsi - ((s⁻¹ : Rˣ) : R) * β * hs
   · linear_combination -(β * hsi) + ((s⁻¹ : Rˣ) : R) * β * hs
 
+/-- **The two matrices satisfy the relations of `H₃(q)`**, over a commutative ring: both quadratic relations and the braid
+relation. -/
+theorem h3_relations {R : Type*} [CommRing R] (q s : Rˣ) (β : R) (hs : (s : R) = q + ((q⁻¹ : Rˣ) : R))
+    (hβ : β ^ 2 = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2) :
+    h3RhoSigma0 q * h3RhoSigma0 q = ((q : R) - ((q⁻¹ : Rˣ) : R)) • h3RhoSigma0 q + 1 ∧
+    h3RhoSigma1 q s β * h3RhoSigma1 q s β = ((q : R) - ((q⁻¹ : Rˣ) : R)) • h3RhoSigma1 q s β + 1 ∧
+    h3RhoSigma0 q * h3RhoSigma1 q s β * h3RhoSigma0 q = h3RhoSigma1 q s β * h3RhoSigma0 q * h3RhoSigma1 q s β := by
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have ht : ((s⁻¹ : Rˣ) : R) * (q + ((q⁻¹ : Rˣ) : R)) = 1 := by rw [← hs]; exact s.inv_mul
+  unfold h3RhoSigma0 h3RhoSigma1
+  generalize ((q⁻¹ : Rˣ) : R) = p at *
+  generalize ((s⁻¹ : Rˣ) : R) = t at *
+  generalize (q : R) = q at *
+  refine ⟨?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  all_goals grind
+
+/-- **There is no invariant line.** Over an ordered commutative ring with `1 < q`, a common eigenvector of the two matrices is
+zero. -/
+theorem h3_no_common_eigenvector {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q s : Rˣ) (β : R)
+    (hq : 1 < (q : R)) (hβ : β ^ 2 = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2) (v : Fin 2 → R) (a b : R)
+    (h0 : ∀ i, ∑ j, h3RhoSigma0 q i j * v j = a * v i) (h1 : ∀ i, ∑ j, h3RhoSigma1 q s β i j * v j = b * v i) : v = 0 := by
+  have hp : 0 < ((q⁻¹ : Rˣ) : R) := by
+    have : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+    exact pos_of_mul_pos_right (a := (q : R)) (by rw [this]; exact one_pos) (by linarith)
+  have b0 : β ≠ 0 := by
+    rintro rfl
+    have := sq_nonneg ((q⁻¹ : Rˣ) : R)
+    have := sq_nonneg (q : R)
+    norm_num at hβ
+    linarith
+  have tb : ((s⁻¹ : Rˣ) : R) * β ≠ 0 := mul_ne_zero (Units.ne_zero _) b0
+  have e0 := h0 0
+  have e1 := h0 1
+  have f0 := h1 0
+  have f1 := h1 1
+  simp [h3RhoSigma0, h3RhoSigma1, Fin.sum_univ_two] at e0 e1 f0 f1
+  have k : v 0 * v 1 = 0 := by
+    have h2 : ((q : R) + ((q⁻¹ : Rˣ) : R)) * (v 0 * v 1) = 0 := by linear_combination v 1 * e0 - v 0 * e1
+    exact (mul_eq_zero.1 h2).resolve_left (by linarith)
+  rcases mul_eq_zero.1 k with k | k
+  · rw [k] at f0
+    have : v 1 = 0 := (mul_eq_zero.1 (by linear_combination f0 : ((s⁻¹ : Rˣ) : R) * β * v 1 = 0)).resolve_left tb
+    ext i; fin_cases i <;> simp [k, this]
+  · rw [k] at f1
+    have : v 0 = 0 := (mul_eq_zero.1 (by linear_combination f1 : ((s⁻¹ : Rˣ) : R) * β * v 0 = 0)).resolve_left tb
+    ext i; fin_cases i <;> simp [k, this]
+
 /-- **Berry curvature floor of `H_3(q)` computed from the representation.**  With
     `h = q − q⁻¹` and `β² = q² + 1 + q⁻²`, the squared Frobenius norm of
     `[h ρ(σ₀), h ρ(σ₁)]` is `2 (q − q⁻¹)⁴ (q² + 1 + q⁻²) = 2 · halfH3BerryNormSq q`. -/
@@ -766,7 +812,7 @@ theorem h3_berry_frobenius_norm_sq {R : Type*} [CommRing R] (q s : Rˣ) (β : R)
   intro h C
   have hC : C = (h ^ 2) • (h3RhoSigma0 q * h3RhoSigma1 q s β -
       h3RhoSigma1 q s β * h3RhoSigma0 q) := by
-    simp only [C, Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_sub, pow_two]
+    simp only [C, smul_mul_smul_comm, smul_sub, pow_two]
   rw [hC, h3_rho_commutator q s β hs]
   simp only [Fin.sum_univ_two, Matrix.smul_apply, Matrix.of_apply, smul_eq_mul, halfH3BerryNormSq]
   simp
@@ -777,12 +823,13 @@ end H3BerryCommutator
 
 section EveryItem
 
-/-- **Every item of `prop:adiabatic-boundary-observational-uncertainty`.** (1) The telescoping identity, and that the boundary sum
+/-- **Every item of `thm:adiabatic-boundary-observational-uncertainty`.** (1) The telescoping identity, and that the boundary sum
 vanishes if all differences up to order `k` vanish at `0` and `N`. (2) Too many boundary conditions force the window to vanish. The
 binomial window meets them if `2(k + 1) ≤ N`, and is positive at `k + 1`. (3) The sequence `k! Λ^(M-k)` decreases strictly below
 `Λ - 1`, has its positive minimum there and at `Λ`, and increases strictly above. (4) The product of the two truncated exponentials
 and their loop. The commutator scales by `h²`, in every algebra, and on the elementary pair it vanishes exactly when `h² = 0`. The
-squared Frobenius norm for the representation of `H₃(q)`. The total uncertainty does not increase, is at least the floor, and equals
+two matrices satisfy the relations of `H₃(q)`, and for `1 < q` they have no common eigenvector other than `0`. The squared Frobenius
+norm of their scaled commutator. The total uncertainty does not increase, is at least the floor, and equals
 it exactly when the dynamical error is `0`. -/
 theorem adiabatic_boundary_observational_uncertainty :
     (∀ {R : Type*} [CommRing R] (k N : ℕ) (V u : ℕ → R) (lam : R), (∀ t : ℕ, u (t + 1) - u t = lam * u t) →
@@ -812,6 +859,14 @@ theorem adiabatic_boundary_observational_uncertainty :
       (∀ {A : Type*} [Ring A] [Algebra R A] (X Y : A), (h • X) * (h • Y) - (h • Y) * (h • X) = h ^ 2 • (X * Y - Y * X)) ∧
       ((h • probeGenDiag R) * (h • probeGenRaise R) - (h • probeGenRaise R) * (h • probeGenDiag R) = 0 ↔ h ^ 2 = 0) ∧
       (IsReduced R → (h ^ 2 = 0 ↔ h = 0))) ∧
+    (∀ {R : Type*} [CommRing R] (q s : Rˣ) (β : R), (s : R) = q + ((q⁻¹ : Rˣ) : R) →
+      β ^ 2 = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2 →
+      h3RhoSigma0 q * h3RhoSigma0 q = ((q : R) - ((q⁻¹ : Rˣ) : R)) • h3RhoSigma0 q + 1 ∧
+      h3RhoSigma1 q s β * h3RhoSigma1 q s β = ((q : R) - ((q⁻¹ : Rˣ) : R)) • h3RhoSigma1 q s β + 1 ∧
+      h3RhoSigma0 q * h3RhoSigma1 q s β * h3RhoSigma0 q = h3RhoSigma1 q s β * h3RhoSigma0 q * h3RhoSigma1 q s β) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q s : Rˣ) (β : R), 1 < (q : R) →
+      β ^ 2 = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2 → ∀ (v : Fin 2 → R) (a b : R),
+      (∀ i, ∑ j, h3RhoSigma0 q i j * v j = a * v i) → (∀ i, ∑ j, h3RhoSigma1 q s β i j * v j = b * v i) → v = 0) ∧
     (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q s : Rˣ) (β : R), 1 < (q : R) →
       (s : R) = q + ((q⁻¹ : Rˣ) : R) → β ^ 2 = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2 →
       let h : R := (q : R) - ((q⁻¹ : Rˣ) : R)
@@ -824,8 +879,10 @@ theorem adiabatic_boundary_observational_uncertainty :
     fun {R} _ N k => ⟨fun V h1 h2 h3 => (window_vanishes_of_oversmoothed_boundaries N k V h1 h2 h3).1,
       ⟨fun t ht => if_pos ht, fun t ht => if_neg (not_le.2 ht)⟩, fun hN => ?_⟩,
     fun {R} _ _ _ Λ M h0 hM => ?_, fun X Y => ⟨rfl, rfl, exp2_mul_inv_eq_four X, observation_parallelogram_berry_commutator X Y⟩,
-    fun h => ⟨fun X Y => ?_, (berry_holonomy_nonvanishing_iff h).2.2, fun hr => ⟨fun k => hr.eq_zero _ ⟨2, k⟩, fun k => by rw [k, sq, zero_mul]⟩⟩,
-    fun q s β hq hs hβ => ?_, fun dyn B _ hm _ => ⟨fun N M h => by have := hm h; linarith, fun N => ⟨?_, by simp⟩⟩⟩
+    fun h => ⟨fun X Y => ?_, (berry_holonomy_nonvanishing_iff h).2.2,
+      fun hr => ⟨fun k => hr.eq_zero _ ⟨2, k⟩, fun k => by rw [k, sq, zero_mul]⟩⟩,
+    h3_relations, h3_no_common_eigenvector, fun q s β hq hs hβ => ?_,
+    fun dyn B _ hm _ => ⟨fun N M h => by have := hm h; linarith, fun N => ⟨?_, by simp⟩⟩⟩
   · refine Finset.sum_eq_zero fun r hr => ?_
     have := hv r (Nat.lt_succ_iff.1 (Finset.mem_range.1 hr))
     rw [this.1, this.2]
