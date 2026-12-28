@@ -12,7 +12,7 @@
   ],
   "label": "prf:particle-word-mirrors",
   "kind": "proof",
-  "title": "Proof of which words are conjugate to their mirrors",
+  "title": "Writhe as a conjugacy invariant, and the conjugator of the vertex",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-particle-word-mirrors"
   ],

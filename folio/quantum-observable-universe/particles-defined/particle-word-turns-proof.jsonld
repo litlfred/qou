@@ -12,7 +12,7 @@
   ],
   "label": "prf:particle-word-turns",
   "kind": "proof",
-  "title": "Proof of the turns of the particle words",
+  "title": "Counting crossings, and the square of the electron word",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-particle-word-turns"
   ],

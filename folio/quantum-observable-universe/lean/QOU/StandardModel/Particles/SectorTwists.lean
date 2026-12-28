@@ -176,75 +176,150 @@ theorem turn_scalar_mirror {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {g 
   calc g' * x = c' • (g' * (c • x)) := by rw [mul_smul_comm, smul_smul, hc, one_smul]
     _ = c' • x := by rw [← h, ← mul_assoc, hg, one_mul]
 
-/-! ## The image in `SL(2, ℤ)` and the letters `V` -/
+/-! ## The action on `ℤ × ℤ` and the letters `V`
 
-/-- The trace of a braid of three strands in `SL(2, ℤ)`. -/
-def tr (g : BraidGroup 2) : ℤ := (burauNeg g : Matrix (Fin 2) (Fin 2) ℤ).trace
+`SL(2, ℤ)` is used through its action on `ℤ × ℤ`: a matrix is the additive automorphism whose values
+at `(1, 0)` and `(0, 1)` are its columns. -/
+
+/-- `R^n`: `(x, y) ↦ (x + n y, y)`. -/
+def shearR (n : ℤ) : AddAut (ℤ × ℤ) where
+  toFun v := (v.1 + n * v.2, v.2)
+  invFun v := (v.1 - n * v.2, v.2)
+  left_inv v := by simp
+  right_inv v := by simp
+  map_add' v w := by ext <;> simp; ring
+
+/-- `L^n`: `(x, y) ↦ (x, n x + y)`. -/
+def shearL (n : ℤ) : AddAut (ℤ × ℤ) where
+  toFun v := (v.1, n * v.1 + v.2)
+  invFun v := (v.1, v.2 - n * v.1)
+  left_inv v := by simp
+  right_inv v := by simp
+  map_add' v w := by ext <;> simp; ring
+
+@[simp] theorem shearR_apply (n x y : ℤ) : shearR n (x, y) = (x + n * y, y) := rfl
+
+@[simp] theorem shearL_apply (n x y : ℤ) : shearL n (x, y) = (x, n * x + y) := rfl
+
+/-- The images of the generators: `σ₀ ↦ R`, `σ₁ ↦ L⁻¹`. -/
+def gen : Fin 2 → AddAut (ℤ × ℤ)
+  | 0 => shearR 1
+  | 1 => shearL (-1)
+
+theorem gen_relators : ∀ r ∈ braidRelators 2, (FreeGroup.lift gen) r = 1 := by
+  rintro r (⟨i, j, hij, rfl⟩ | ⟨i, h, rfl⟩)
+  · exfalso; have := i.isLt; have := j.isLt; omega
+  · have hi : i = 0 := by ext; have := i.isLt; simp at h ⊢; omega
+    subst hi
+    simp only [map_mul, map_inv, FreeGroup.lift_apply_of, mul_inv_eq_one]
+    ext ⟨x, y⟩ <;> simp [gen, AddAut.mul_apply]
+
+/-- The action `ρ` of `B₃` on `ℤ × ℤ`, the integer Burau representation at `t = -1`
+(`burauNeg` in `QOU.Mass.BorromeanWordForcing`, written without a matrix). -/
+def ρ : BraidGroup 2 →* AddAut (ℤ × ℤ) := PresentedGroup.toGroup gen_relators
+
+theorem ρ_σ (i : Fin 2) : ρ (σ i) = gen i := PresentedGroup.toGroup.of _
+
+/-- An additive automorphism is determined by its values at `(1, 0)` and `(0, 1)`. -/
+theorem apply_eq (f : AddAut (ℤ × ℤ)) (x y : ℤ) :
+    f (x, y) = (x * (f (1, 0)).1 + y * (f (0, 1)).1, x * (f (1, 0)).2 + y * (f (0, 1)).2) := by
+  have h : ((x, y) : ℤ × ℤ) = x • (1, 0) + y • (0, 1) := by simp
+  rw [h, map_add, map_zsmul, map_zsmul]
+  ext <;> simp
+
+/-- The trace of an additive automorphism of `ℤ × ℤ`. -/
+def trace (f : AddAut (ℤ × ℤ)) : ℤ := (f (1, 0)).1 + (f (0, 1)).2
+
+theorem trace_mul_comm (f g : AddAut (ℤ × ℤ)) : trace (f * g) = trace (g * f) := by
+  simp only [trace, AddAut.mul_apply]
+  rw [apply_eq f (g (1, 0)).1 (g (1, 0)).2, apply_eq f (g (0, 1)).1 (g (0, 1)).2,
+    apply_eq g (f (1, 0)).1 (f (1, 0)).2, apply_eq g (f (0, 1)).1 (f (0, 1)).2]
+  ring
+
+/-- The trace of a braid of three strands. -/
+def tr (g : BraidGroup 2) : ℤ := trace (ρ g)
 
 theorem tr_conj {g h : BraidGroup 2} (hc : IsConj g h) : tr g = tr h := by
   obtain ⟨c, rfl⟩ := isConj_iff.mp hc
-  simp only [tr, map_mul, Matrix.SpecialLinearGroup.coe_mul]
-  rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← Matrix.SpecialLinearGroup.coe_mul, ← map_mul]
-  simp
+  rw [tr, tr, map_mul, trace_mul_comm, ← map_mul]
+  congr 2; group
 
-theorem image_fullTwist :
-    (burauNeg fullTwist : Matrix (Fin 2) (Fin 2) ℤ) = -1 := by
-  have h : (burauNeg (σ 0 * σ 1) : Matrix (Fin 2) (Fin 2) ℤ) = !![0, 1; -1, 1] := by
-    simp [burauNeg_σ, burauGen]
-  rw [fullTwist, map_pow, Matrix.SpecialLinearGroup.coe_pow, h]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [pow_succ]
+/-- The full twist of three strands acts as `-1`. -/
+theorem image_fullTwist (v : ℤ × ℤ) : ρ fullTwist v = -v := by
+  obtain ⟨x, y⟩ := v
+  simp only [fullTwist, map_mul, ρ_σ, gen, pow_succ, pow_zero, one_mul, AddAut.mul_apply,
+    shearL_apply, shearR_apply, Prod.neg_mk, Prod.mk.injEq]
+  constructor <;> ring
 
 /-- **Full twists change the trace only by a sign**, so they neither make nor remove a letter `V`. -/
 theorem turned_trace (g : BraidGroup 2) (k : ℕ) : tr (g * fullTwist ^ k) = (-1) ^ k * tr g := by
-  rw [tr, map_mul, Matrix.SpecialLinearGroup.coe_mul, map_pow, Matrix.SpecialLinearGroup.coe_pow,
-    image_fullTwist, tr]
-  rcases Nat.even_or_odd k with h | h <;> simp [h.neg_one_pow]
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have e : tr (g * fullTwist ^ (k + 1)) = -tr (g * fullTwist ^ k) := by
+      rw [pow_succ, ← mul_assoc, tr, map_mul]
+      simp only [tr, trace, AddAut.mul_apply, image_fullTwist, map_neg, Prod.fst_neg, Prod.snd_neg]
+      ring
+    rw [e, ih, pow_succ]; ring
 
 /-- The image of the block `σ₀^a σ₁^{-b}`, that is `R^a L^b`. -/
-def block (p : ℕ × ℕ) : Matrix (Fin 2) (Fin 2) ℤ := !![1 + p.1 * p.2, p.1; p.2, 1]
+def block (p : ℕ × ℕ) : AddAut (ℤ × ℤ) := shearR p.1 * shearL p.2
+
+theorem block_apply (p : ℕ × ℕ) (x y : ℤ) :
+    block p (x, y) = (x + p.1 * (p.2 * x + y), p.2 * x + y) := rfl
 
 /-- The product of a list of blocks. -/
-def blocks (l : List (ℕ × ℕ)) : Matrix (Fin 2) (Fin 2) ℤ := (l.map block).prod
+def blocks (l : List (ℕ × ℕ)) : AddAut (ℤ × ℤ) := (l.map block).prod
 
-theorem image_run (n : ℕ) :
-    (burauNeg (σ 0 ^ n) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, (n : ℤ); 0, 1] := by
+theorem image_run (n : ℕ) : ρ (σ 0 ^ n) = shearR n := by
   induction n with
-  | zero => simp [Matrix.one_fin_two]
+  | zero => ext ⟨x, y⟩ <;> simp
   | succ n ih =>
-    rw [pow_succ, map_mul, Matrix.SpecialLinearGroup.coe_mul, ih, burauNeg_σ]
-    simp [burauGen]; ring
+    rw [pow_succ, map_mul, ih, ρ_σ]
+    ext ⟨x, y⟩ <;> simp [gen, AddAut.mul_apply]
+    ring
 
-theorem image_run' (n : ℕ) :
-    (burauNeg ((σ 1)⁻¹ ^ n) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; (n : ℤ), 1] := by
+theorem image_run_inv (n : ℕ) : ρ (σ 0 ^ n)⁻¹ = shearR (-n) := by
+  rw [map_inv, image_run, inv_eq_iff_mul_eq_one]
+  ext ⟨x, y⟩ <;> simp [AddAut.mul_apply]
+
+theorem image_run' (n : ℕ) : ρ ((σ 1)⁻¹ ^ n) = shearL n := by
+  rw [inv_pow, map_inv, inv_eq_iff_mul_eq_one]
   induction n with
-  | zero => simp [Matrix.one_fin_two]
+  | zero => ext ⟨x, y⟩ <;> simp
   | succ n ih =>
-    rw [pow_succ, map_mul, Matrix.SpecialLinearGroup.coe_mul, ih, map_inv, burauNeg_σ]
-    simp [burauGen, Matrix.adjugate_fin_two]
+    have e : shearL ((n + 1 : ℕ) : ℤ) = shearL 1 * shearL n := by
+      ext ⟨x, y⟩ <;> simp [AddAut.mul_apply]
+      ring
+    have e1 : ρ (σ 1) * shearL 1 = 1 := by
+      rw [ρ_σ]; ext ⟨x, y⟩ <;> simp [gen, AddAut.mul_apply]
+    rw [e, pow_succ, map_mul, mul_assoc, ← mul_assoc (ρ (σ 1)), e1, one_mul, ih]
 
-theorem image_block (a b : ℕ) :
-    (burauNeg (σ 0 ^ a * (σ 1)⁻¹ ^ b) : Matrix (Fin 2) (Fin 2) ℤ) = block (a, b) := by
-  rw [map_mul, Matrix.SpecialLinearGroup.coe_mul, image_run, image_run']
-  simp [block]
+theorem image_block (a b : ℕ) : ρ (σ 0 ^ a * (σ 1)⁻¹ ^ b) = block (a, b) := by
+  rw [map_mul, image_run, image_run']; rfl
 
 /-- Every block has both runs non-empty. -/
 def Full (l : List (ℕ × ℕ)) : Prop := ∀ p ∈ l, 1 ≤ p.1 ∧ 1 ≤ p.2
 
-/-- Entrywise lower bound for a product of blocks. -/
-def Above (M : Matrix (Fin 2) (Fin 2) ℤ) (a b c d : ℤ) : Prop :=
-  a ≤ M 0 0 ∧ b ≤ M 0 1 ∧ c ≤ M 1 0 ∧ d ≤ M 1 1
+/-- Lower bounds for the values at `(1, 0)` and `(0, 1)`. -/
+def Above (f : AddAut (ℤ × ℤ)) (a b c d : ℤ) : Prop :=
+  a ≤ (f (1, 0)).1 ∧ b ≤ (f (0, 1)).1 ∧ c ≤ (f (1, 0)).2 ∧ d ≤ (f (0, 1)).2
 
-theorem above_mul {p : ℕ × ℕ} (hp : 1 ≤ p.1 ∧ 1 ≤ p.2) {M : Matrix (Fin 2) (Fin 2) ℤ}
-    {a b c d : ℤ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (h : Above M a b c d) :
-    Above (block p * M) (2 * a + c) (2 * b + d) (a + c) (b + d) := by
+theorem above_mul {p : ℕ × ℕ} (hp : 1 ≤ p.1 ∧ 1 ≤ p.2) {f : AddAut (ℤ × ℤ)}
+    {a b c d : ℤ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (h : Above f a b c d) :
+    Above (block p * f) (2 * a + c) (2 * b + d) (a + c) (b + d) := by
   obtain ⟨h0, h1, h2, h3⟩ := h
   have h4 : (1 : ℤ) ≤ p.1 := by exact_mod_cast hp.1
   have h5 : (1 : ℤ) ≤ p.2 := by exact_mod_cast hp.2
-  have h6 : (1 : ℤ) ≤ p.1 * p.2 := by nlinarith
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp only [block, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val', Matrix.cons_val_fin_one] <;>
-    nlinarith
+  have key : ∀ (v : ℤ × ℤ) (x y : ℤ), 0 ≤ x → 0 ≤ y → x ≤ v.1 → y ≤ v.2 →
+      2 * x + y ≤ (block p v).1 ∧ x + y ≤ (block p v).2 := by
+    rintro ⟨s, t⟩ x y hx hy hs ht
+    simp only at hs ht
+    have h6 : x + y ≤ p.2 * s + t := by nlinarith
+    rw [block_apply]
+    exact ⟨by nlinarith, h6⟩
+  exact ⟨(key _ _ _ ha hc h0 h2).1, (key _ _ _ hb hd h1 h3).1, (key _ _ _ ha hc h0 h2).2,
+    (key _ _ _ hb hd h1 h3).2⟩
 
 theorem above_one {l : List (ℕ × ℕ)} (hl : Full l) (h : l ≠ []) : Above (blocks l) 2 1 1 1 := by
   induction l with
@@ -255,23 +330,23 @@ theorem above_one {l : List (ℕ × ℕ)} (hl : Full l) (h : l ≠ []) : Above (
     have e : blocks (p :: l) = block p * blocks l := by simp [blocks]
     rw [e]
     rcases eq_or_ne l [] with rfl | hne
-    · have := above_mul hp (M := 1) (a := 1) (b := 0) (c := 0) (d := 1)
+    · have := above_mul hp (f := 1) (a := 1) (b := 0) (c := 0) (d := 1)
         (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by simp [Above])
       simpa [blocks] using this
     · have := above_mul hp (by norm_num) (by norm_num) (by norm_num) (by norm_num) (ih hl' hne)
       obtain ⟨h0, h1, h2, h3⟩ := this
       exact ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-theorem trace_one_block (a b : ℕ) : (blocks [(a, b)]).trace = 2 + a * b := by
-  simp [blocks, block, Matrix.trace_fin_two]; ring
+theorem trace_one_block (a b : ℕ) : trace (blocks [(a, b)]) = 2 + a * b := by
+  simp [blocks, trace, block_apply]; ring
 
 theorem trace_two_blocks (a b c d : ℕ) :
-    (blocks [(a, b), (c, d)]).trace = 2 + (a + c) * (b + d) + a * b * c * d := by
-  simp [blocks, block, Matrix.trace_fin_two]; ring
+    trace (blocks [(a, b), (c, d)]) = 2 + (a + c) * (b + d) + a * b * c * d := by
+  simp [blocks, trace, block_apply, AddAut.mul_apply]; ring
 
 /-- Three blocks or more have trace at least 18, the trace of `V³`. -/
 theorem trace_three_blocks {l : List (ℕ × ℕ)} (hl : Full l) (h : 3 ≤ l.length) :
-    18 ≤ (blocks l).trace := by
+    18 ≤ trace (blocks l) := by
   match l, h with
   | p :: r :: s :: l, _ =>
     have h1 : Above (blocks (s :: l)) 2 1 1 1 :=
@@ -279,20 +354,20 @@ theorem trace_three_blocks {l : List (ℕ × ℕ)} (hl : Full l) (h : 3 ≤ l.le
     have h2 := above_mul (hl r (by simp)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) h1
     have h3 := above_mul (hl p (by simp)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) h2
     have e : blocks (p :: r :: s :: l) = block p * (block r * blocks (s :: l)) := by simp [blocks]
-    rw [e, Matrix.trace_fin_two]
+    rw [e, trace]
     linarith [h3.1, h3.2.2.2]
 
 /-- Any list of at least one full block has trace at least 3, the trace of `V`. -/
-theorem trace_blocks {l : List (ℕ × ℕ)} (hl : Full l) (h : l ≠ []) : 3 ≤ (blocks l).trace := by
+theorem trace_blocks {l : List (ℕ × ℕ)} (hl : Full l) (h : l ≠ []) : 3 ≤ trace (blocks l) := by
   have := above_one hl h
-  rw [Matrix.trace_fin_two]; linarith [this.1, this.2.2.2]
+  rw [trace]; linarith [this.1, this.2.2.2]
 
 /-- **A block word of trace 6 or 8 has exactly one block.** Two blocks have trace 7 or at least 10,
 three or more at least 18. -/
 theorem one_block_of_trace {l : List (ℕ × ℕ)} (hl : Full l)
-    (h : (blocks l).trace = 6 ∨ (blocks l).trace = 8) : l.length = 1 := by
+    (h : trace (blocks l) = 6 ∨ trace (blocks l) = 8) : l.length = 1 := by
   match l with
-  | [] => simp [blocks] at h
+  | [] => simp [blocks, trace] at h
   | [_] => rfl
   | [(a, b), (c, d)] =>
     exfalso
@@ -323,9 +398,9 @@ theorem one_block_of_trace {l : List (ℕ × ℕ)} (hl : Full l)
 image is conjugate in `SL(2, ℤ)` to a product of `n` full blocks, and every such product has `n`. -/
 def HoldsV (g : BraidGroup 2) (n : ℕ) : Prop :=
   (∃ (l : List (ℕ × ℕ)) (h : BraidGroup 2), Full l ∧ l.length = n ∧ IsConj g h ∧
-    (burauNeg h : Matrix (Fin 2) (Fin 2) ℤ) = blocks l) ∧
+    ρ h = blocks l) ∧
   ∀ (l : List (ℕ × ℕ)) (h : BraidGroup 2), Full l → IsConj g h →
-    (burauNeg h : Matrix (Fin 2) (Fin 2) ℤ) = blocks l → l.length = n
+    ρ h = blocks l → l.length = n
 
 /-- A braid conjugate to `σ₀^a σ₁^{-b}` with trace 6 or 8 holds exactly one `V`. -/
 theorem holds_one {g : BraidGroup 2} {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
@@ -373,7 +448,7 @@ theorem tau_one_V :
 /-- A braid of trace below 3 is conjugate to no block word, so it holds no `V`. -/
 theorem no_V {g : BraidGroup 2} (ht : tr g < 3) (l : List (ℕ × ℕ)) (h : BraidGroup 2)
     (hl : Full l) (hne : l ≠ []) (hc : IsConj g h) :
-    (burauNeg h : Matrix (Fin 2) (Fin 2) ℤ) ≠ blocks l := by
+    ρ h ≠ blocks l := by
   intro hi
   have := trace_blocks hl hne
   rw [← hi] at this
@@ -382,29 +457,40 @@ theorem no_V {g : BraidGroup 2} (ht : tr g < 3) (l : List (ℕ × ℕ)) (h : Bra
 
 theorem tr_run (k : ℕ) : tr (σ 0 ^ k) = 2 ∧ tr ((σ 0 ^ k)⁻¹) = 2 := by
   constructor
-  · rw [tr, image_run]; simp [Matrix.trace_fin_two]
-  · rw [tr, map_inv, Matrix.SpecialLinearGroup.coe_inv, image_run]
-    simp [Matrix.trace_fin_two, Matrix.adjugate_fin_two]
+  · rw [tr, image_run]; simp [trace]
+  · rw [tr, image_run_inv]; simp [trace]
 
 theorem tr_electron :
     tr (toBraid electronWord) = 0 ∧ tr (toBraid (crossingReversal electronWord)) = 0 := by
-  constructor <;>
-    simp [tr, toBraid, electronWord, letter, flipSign, burauNeg_σ, burauGen,
-      Matrix.trace_fin_two, Matrix.adjugate_fin_two]
+  have h : ∀ v : ℤ × ℤ, ρ (σ 0 * σ 1 * σ 0) v = (v.2, -v.1) := by
+    rintro ⟨x, y⟩
+    simp only [map_mul, ρ_σ, gen, AddAut.mul_apply, shearL_apply, shearR_apply, Prod.mk.injEq]
+    constructor <;> ring
+  have h' : ∀ v : ℤ × ℤ, ρ (σ 0 * σ 1 * σ 0)⁻¹ v = (-v.2, v.1) := by
+    intro v
+    apply (ρ (σ 0 * σ 1 * σ 0)).injective
+    rw [← AddAut.mul_apply, ← map_mul, mul_inv_cancel, map_one, h]; simp
+  have e1 : toBraid electronWord = σ 0 * σ 1 * σ 0 := by
+    simp [toBraid, electronWord, letter, mul_assoc]
+  have e2 : toBraid (crossingReversal electronWord) = (σ 0 * σ 1 * σ 0)⁻¹ := by
+    simp [toBraid, electronWord, letter, flipSign, mul_assoc]
+  constructor
+  · rw [e1, tr, trace, h, h]; simp
+  · rw [e2, tr, trace, h', h']; simp
 
 /-- **A run `σ₀^k` holds no `V`, and neither does its mirror**, for every `k`. The words of the
 mesons, `W`, `Z` and Higgs carrier become these runs when a third strand is added. -/
 theorem run_no_V (k : ℕ) (l : List (ℕ × ℕ)) (h : BraidGroup 2) (hl : Full l) (hne : l ≠ []) :
-    (IsConj (σ 0 ^ k) h → (burauNeg h : Matrix (Fin 2) (Fin 2) ℤ) ≠ blocks l) ∧
-    (IsConj (σ 0 ^ k)⁻¹ h → (burauNeg h : Matrix (Fin 2) (Fin 2) ℤ) ≠ blocks l) :=
+    (IsConj (σ 0 ^ k) h → ρ h ≠ blocks l) ∧
+    (IsConj (σ 0 ^ k)⁻¹ h → ρ h ≠ blocks l) :=
   ⟨no_V (by rw [(tr_run k).1]; norm_num) l h hl hne,
     no_V (by rw [(tr_run k).2]; norm_num) l h hl hne⟩
 
 /-- **The electron and the positron hold no `V`.** -/
 theorem electron_no_V (l : List (ℕ × ℕ)) (h : BraidGroup 2) (hl : Full l) (hne : l ≠ []) :
-    (IsConj (toBraid electronWord) h → (burauNeg h : Matrix (Fin 2) (Fin 2) ℤ) ≠ blocks l) ∧
+    (IsConj (toBraid electronWord) h → ρ h ≠ blocks l) ∧
     (IsConj (toBraid (crossingReversal electronWord)) h →
-      (burauNeg h : Matrix (Fin 2) (Fin 2) ℤ) ≠ blocks l) :=
+      ρ h ≠ blocks l) :=
   ⟨no_V (by rw [tr_electron.1]; norm_num) l h hl hne,
     no_V (by rw [tr_electron.2]; norm_num) l h hl hne⟩
 
@@ -469,7 +555,7 @@ theorem particle_turns {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {q qi :
 image. -/
 def HoldsNoV (g : BraidGroup 2) : Prop :=
   ∀ (l : List (ℕ × ℕ)) (h : BraidGroup 2), Full l → l ≠ [] → IsConj g h →
-    (burauNeg h : Matrix (Fin 2) (Fin 2) ℤ) ≠ blocks l
+    ρ h ≠ blocks l
 
 /-- **The letters `V` of the particle words** (`prop:particle-word-vertex-letters`).
 Item 1: runs `σ₀^k` and their inverses hold none. Item 2: neither do the electron and the positron.

@@ -12,7 +12,7 @@
   ],
   "label": "prf:particle-word-vertex-letters",
   "kind": "proof",
-  "title": "Proof of the count of vertex letters",
+  "title": "Traces of products of blocks",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-particle-word-vertex-letters"
   ],

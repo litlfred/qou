@@ -2,7 +2,7 @@ A word is read as a braid by multiplying its crossings, and the mirror replaces 
 
 *Items 1 and 2.* The four words are $\sigma_0^{2k}$ with $k = 1, 2, 3, 4$, which is $(\sigma_0^2)^k$. Their mirrors are $\sigma_0^{-2k} = ((\sigma_0^2)^k)^{-1}$. The neutrino word is a single crossing, half a turn, so two of them make one.
 
-*Item 3.* The muon is $\sigma_0^4\sigma_1^{-1}$ and the tau is $\sigma_0^6\sigma_1^{-1}$. The even power of $\sigma_0$ is two or three turns, and the last crossing is left over. The mirror keeps the letters in order, so the inverse turns still come first and $\sigma_1$ last.
+*Item 3.* The :refterm[muon]{#muon} is $\sigma_0^4\sigma_1^{-1}$ and the tau is $\sigma_0^6\sigma_1^{-1}$. The even power of $\sigma_0$ is two or three turns, and the last crossing is left over. The mirror keeps the letters in order, so the inverse turns still come first and $\sigma_1$ last.
 
 *Item 4.* Here the braid relation $\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1$ is needed. Use it on the second of two electron words:
 $$
