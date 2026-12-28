@@ -4,7 +4,7 @@ title: 'Complex volume as a Rogers dilogarithm for compact hyperbolic manifolds'
 status: in-progress
 type: task
 created_at: 2026-12-27T23:43:05Z
-updated_at: 2026-12-27T23:43:05Z
+updated_at: 2026-12-28T00:18:45Z
 parent: qou-rtxm
 ---
 
@@ -14,3 +14,5 @@ Plan: take S = the free orbit of one ideal point that no element of the group fi
 
 ## Done when
 The theorem is proved in Lean for compact M, the block covers every hyperbolic 3-manifold of finite volume, and the citation of neumann2004 is attribution only.
+
+2026-12-28: compact case proved in Lean (exists_idealCycle, exists_rogers_eq_complexVolume without the hypothesis hnc). Goes into PR 21086 (issue 21048) as one theorem thm:complex-volume-finite-volume, after checks. Session session_01Qmmkt7PMZNBmBucEeLrTrE.
