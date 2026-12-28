@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T05:34:55Z
-updated_at: 2026-12-28T07:32:31Z
+updated_at: 2026-12-28T07:49:09Z
 parent: qou-rtxm
 ---
 
@@ -29,3 +29,5 @@ Plan for the 5_2 connection theorem in Lean (branch to be made: claude/five-two-
 2026-12-28 progress on branch claude/five-two-connection-2026-12-28 (head 36abfba226, not yet for review): Lean, folder QOU/Transcendental/MathlibExt/PowerStateIntegral, for the integrand phi_b(w)^3 e^{-A pi i(w^2-Qw)} e^{2 pi i zeta w} with A=1 or 2 (5_2 is A=2, its mirror A=1): line shift past the triple pole, difference equations of the integral and of the sum of all residues, decay, and equality on a narrow strip for |b|=1 near e^{pi i/4} (powLine_eq_near). Remaining: (P1) Taylor jets of the residue series resSer as series with explicit weights (majorant uniform in q); (P2) jets of regExtension at 0 (E1, E2 terms); (P3) the S-transformation of E2, from euler_cube_S by logarithmic derivative: E2t/tau - tau E2 = 6/(pi i); (P4) J(b;j/b) = const*(1/2)[tau H2-(q)H0+_j(qt) - 2 H1- H1+_j + tau^-1 H0- H2+_j], J*(i/b;0) = -const'*(1/2)[tau H2- H0+_0 + 2 H1- H1+_0 + tau^-1 H0- H2+_0] with H-+ as in prop:fivetwo-stokes-unimodular; (P5) values of the integer series; (P6) linear algebra from source_orthogonality in QCalculus/FiveTwoStokesSource.lean; (P7) from the arc |b|=1 to the quadrant along zeta(b)=c(b+1/b)+iy, by the identity theorem.
 
 2026-12-28: the connection theorem for 5_2 is proved in Lean on branch claude/five-two-connection-2026-12-28 (not yet for review): QOU/Transcendental/QCalculus/FiveTwoConnection/Connection.lean, fiveTwo_connection. For Re b, Im b > 0 and Re(1/b) < Re b: J*(i/b;0) = e(-(b-1/b)^2/4) (-S+_31(qt) J(b;-1/b) + (S+_21-3S+_11)(qt) J(b;0) + S+_11(qt) J(b;1/b)), with the S+ of prop:fivetwo-stokes-unimodular. residue_connection is the same relation for the residue series, for all b in the quadrant. Also: powLine_eq (integral = sum of residues on the quadrant), coef2_resFun_eq (bilinear formula, all A+D=3), stokesPlus_column (formal, any commutative ring). Remaining: identify the integrand A=1,D=2 with the conjugate of the 5_2 integrand; ratchets, paper text and card; then the continuation to |b| <= 1 and the Borel statement.
+
+2026-12-28 (agent, thread Clear stalled milestone items 1): 5_2 connection theorem for the whole 3x3 matrix S+ proved in Lean (QOU.QCalculus.FiveTwoConnection.fiveTwo_connection), mirror conjugation for real b too, paper block thm:fivetwo-stokes-connection written; branch claude/five-two-connection-2026-12-28 (contains the 4_1 theorem branch). Waits for a decision card after the open 4_1 card. Still open: Borel theorem of 5_2 (three vertical towers).
