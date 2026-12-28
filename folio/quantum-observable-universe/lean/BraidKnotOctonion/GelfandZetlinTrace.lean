@@ -160,11 +160,21 @@ omit [CharZero k] in
 theorem trace_of_diag {M ι : Type*} [AddCommGroup M] [Module k M] (V : Submodule k M) [Fintype ι]
     (b : Basis ι k V) (f : End k V) (c : ι → k) (h : ∀ i, f (b i) = c i • b i) :
     LinearMap.trace k V f = ∑ i, c i := by
-  classical
-  rw [LinearMap.trace_eq_matrix_trace k b]
+  haveI := Module.Finite.of_basis b
+  have hf : f = ∑ i, c i • (b.coord i).smulRight (b i) := by
+    refine b.ext fun i => ?_
+    rw [LinearMap.sum_apply, sum_eq_single i]
+    · rw [LinearMap.smul_apply, LinearMap.smulRight_apply, Basis.coord_apply, Basis.repr_self,
+        Finsupp.single_eq_same, one_smul]
+      exact h i
+    · intro j _ hj
+      rw [LinearMap.smul_apply, LinearMap.smulRight_apply, Basis.coord_apply, Basis.repr_self,
+        Finsupp.single_eq_of_ne hj, zero_smul, smul_zero]
+    · exact fun h => absurd (mem_univ i) h
+  rw [hf, map_sum]
   refine sum_congr rfl fun i _ => ?_
-  rw [Matrix.diag_apply, LinearMap.toMatrix_apply, h, map_smul, Basis.repr_self,
-    Finsupp.smul_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+  rw [map_smul, LinearMap.trace_smulRight, Basis.coord_apply, Basis.repr_self,
+    Finsupp.single_eq_same, smul_eq_mul, mul_one]
 
 /-- The trace on one Specht module. -/
 theorem ActsBy.trace {n : ℕ} {z : MonoidAlgebra k (Perm (Fin n))} {φ : (ℕ → ℤ) → k}
