@@ -1914,6 +1914,7 @@ import MathlibExt.LocalActionRank
 import MathlibExt.ConstantRank
 import BraidKnotOctonion.ButruilleTransitive
 import BraidKnotOctonion.ButruilleTransitiveSpan
+import BraidKnotOctonion.ButruilleTransitiveProduct
 import MathlibExt.ThreeSymmetricIdentification
 import MathlibExt.ThreeSymmetricModelFlag
 import MathlibExt.ThreeSymmetricModelTwistor
