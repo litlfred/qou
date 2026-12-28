@@ -22,18 +22,14 @@
   ],
   "label": "rem:information-theoretic-time-properties",
   "kind": "remark",
-  "title": "Reeb time coordinate, three regimes, and the arrow of time",
+  "title": "Step count, phase, and the continuous limit",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
     "papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck",
     "papers/quantum-observable-universe/blocks/prop-local-aether-q",
     "papers/quantum-observable-universe/blocks/def-planck-time",
-    "papers/quantum-observable-universe/blocks/ex-q-reeb-flow",
-    "papers/quantum-observable-universe/blocks/rem-information-theoretic-time-julia-microscopic",
-    "papers/quantum-observable-universe/blocks/rem-information-theoretic-time-arrow"
-  ],
-  "foreshadows": [
-    "papers/quantum-observable-universe/blocks/rem-information-theoretic-time-julia-microscopic",
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
+    "papers/quantum-observable-universe/blocks/rem-jet-planck-steps",
     "papers/quantum-observable-universe/blocks/rem-information-theoretic-time-arrow"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
@@ -80,34 +76,63 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-information-theoretic-time-properties</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:information-theoretic-time-properties">en/quantum-observable-universe/#rem:information-theoretic-time-properties</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.18.107</span> <strong>Reeb time coordinate, three regimes, and the arrow of time.</strong> The information-theoretic time <code class="language-math math-inline">\mathcal{T}(q)</code> (<a href="../../../../../en/quantum-observable-universe/#def:information-theoretic-time">information-theoretic time</a>) rescales to the continuous Reeb time coordinate. It passes through three regimes, discrete, statistical and continuous, and the passage between them is a statistical-mechanical coarse-graining.</p>
-<p><strong>Reeb time coordinate.</strong>
-The continuous time coordinate <code class="language-math math-inline">t</code> of the <code class="language-math math-inline">q</code>-Reeb flow (<a href="../../../../../en/quantum-observable-universe/#ex:q-reeb-flow"><code class="language-math math-inline">q</code>-Reeb flow</a>) is the rescaled operation count:</p>
-<pre><code class="language-math math-display">  t =  \frac{\mathcal{T}}{t_P(q)}
-  =  \hbar_q \cdot \mathcal{T}</code></pre>
-<p>where <code class="language-math math-inline">t_P(q) = q/(q-1)</code> is the Planck time (<a href="../../../../../en/quantum-observable-universe/#def:planck-time">Planck time</a>). The denominator <code class="language-math math-inline">t_P(q)</code> is the number of discrete <code class="language-math math-inline">f_q</code> iterations per Reeb circuit (<a href="../../../../../en/quantum-observable-universe/#prop:reeb-operations-per-planck">iterations per Reeb circuit</a>). Dividing by it converts the integer step count <code class="language-math math-inline">\mathcal{T}</code> into a continuous flow parameter.</p>
+<p><span class="fa-block-kind">Remark II.18.105</span> <strong>Step count, phase, and the continuous limit.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:information-theoretic-time">step count</a> <code class="language-math math-inline">\mathcal{T}</code> is a whole number. Dividing it by the number of steps in one Reeb circuit gives the <strong>phase</strong>, and for <code class="language-math math-inline">q</code> near <code class="language-math math-inline">1</code> the phase behaves as a continuous variable.</p>
+<p><strong>Step count and phase.</strong>
+The phase <code class="language-math math-inline">s</code> after <code class="language-math math-inline">\mathcal{T}</code> steps, measured in circuits, is</p>
+<pre><code class="language-math math-display">  s \;=\; \frac{\mathcal{T}}{t_P(q)} \;=\; \hbar_q \cdot \mathcal{T},</code></pre>
+<p>where <code class="language-math math-inline">t_P(q) = q/(q-1)</code> is the <a href="../../../../../en/quantum-observable-universe/#def:planck-time">Planck time</a>, the number of <a href="../../../../../en/quantum-observable-universe/#prop:reeb-operations-per-planck">steps in one circuit</a>. Each step adds the share <code class="language-math math-inline">\hbar_q</code>. Both numbers belong to the circuit of the fibre. The <a href="../../../../../en/quantum-observable-universe/#def:categorical-time">clock</a> of the category, the twist, counts whole turns without steps, and the direction of time is the order of the braid word (<a href="../../../../../en/quantum-observable-universe/#rem:information-theoretic-time-arrow">the arrow</a>), not a property of <code class="language-math math-inline">s</code> or <code class="language-math math-inline">\mathcal{T}</code>.</p>
 <p><strong>Three regimes.</strong></p>
 <ol>
 <li>
-<p><strong>Discrete regime</strong> (<code class="language-math math-inline">q \to \infty</code>, deep-quantum).
-<code class="language-math math-inline">t_P \to 1</code>, so <code class="language-math math-inline">t = \mathcal{T}</code>. The Reeb time coordinate equals the integer step count. Each tick represents one braiding, one jet prolongation, or one link resolved in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a>. There is no sub-step structure and no averaging. Time is a natural number.</p>
+<p><strong>Discrete</strong> (<code class="language-math math-inline">q \to \infty</code>). Here <code class="language-math math-inline">t_P \to 1</code> and <code class="language-math math-inline">s = \mathcal{T}</code>. One step is a whole circuit.</p>
 </li>
 <li>
-<p><strong>Statistical regime</strong> (<code class="language-math math-inline">q = q_0</code> (<a href="../../../../../en/quantum-observable-universe/#prop:local-aether-q">local aether <code class="language-math math-inline">q</code></a>), the observed universe).
-<code class="language-math math-inline">t_P \approx 10</code>. Approximately <code class="language-math math-inline">10</code> Reeb operations compose each Planck unit. Individual operations are not separately resolvable at the Planck scale. We observe their aggregate: the statistical average of <code class="language-math math-inline">\sim 10</code> braiding evaluations. The Reeb flow parameter <code class="language-math math-inline">t</code> becomes a coarse-grained time that smooths over discrete steps, just as thermodynamic quantities smooth over microscopic states.</p>
+<p><strong>Coarse-grained</strong> (<code class="language-math math-inline">q = q_0</code>, <a href="../../../../../en/quantum-observable-universe/#prop:local-aether-q">local aether <code class="language-math math-inline">q</code></a>). Here <code class="language-math math-inline">t_P \approx 10.1</code>. About ten steps make one circuit, and an observable read once per circuit sees only their average.</p>
 </li>
 <li>
-<p><strong>Continuous regime</strong> (<code class="language-math math-inline">q \to 1</code>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a>).
-<code class="language-math math-inline">t_P \to \infty</code>. Infinitely many operations occur per unit. The discrete structure vanishes. The parameter <code class="language-math math-inline">t</code> is a smooth real variable and the Reeb flow <code class="language-math math-inline">\phi_t^q</code> is a genuine one-parameter group of diffeomorphisms. Time is <code class="language-math math-inline">\mathbb{R}</code>-valued.</p>
+<p><strong>Continuous</strong> (<code class="language-math math-inline">q \to 1</code>, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a>). Here <code class="language-math math-inline">t_P \to \infty</code>, the steps become arbitrarily fine, and <code class="language-math math-inline">s</code> is a real variable that parametrises the Reeb flow.</p>
 </li>
 </ol>
-<p><strong>The thermodynamic bridge.</strong>
-The passage from regime 1 to regime 3 is the statistical mechanical coarse-graining of time. For any smooth observable <code class="language-math math-inline">g</code> on the Reeb flow, the discrete time-average over one circuit (<code class="language-math math-inline">t_P</code> steps) is a Riemann sum:</p>
-<pre><code class="language-math math-display">  \frac{1}{t_P} \sum_{n=0}^{t_P - 1} g\!\left(\frac{n}{t_P}\right)
-  \xrightarrow{t_P \to \infty}
-  \int_0^1 g(s)ds.</code></pre>
-<p>The left side is the average of <code class="language-math math-inline">g</code> over <code class="language-math math-inline">t_P</code> discrete Reeb operations. The right side is the continuous-flow time-average. They agree to <code class="language-math math-inline">O(1/t_P) = O(\hbar_q)</code>. The error vanishes precisely as the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-planck-constant">quantum Planck constant</a> goes to zero.</p>
-<p>At <code class="language-math math-inline">q = q_0</code> (<a href="../../../../../en/quantum-observable-universe/#prop:local-aether-q">local aether <code class="language-math math-inline">q</code></a>), one has <code class="language-math math-inline">t_P \approx 10</code>. The Riemann approximation has <code class="language-math math-inline">O(1/10) \approx 10\%</code> relative error. This marks the scale where discreteness is marginally detectable, aligning with quantum-gravitational corrections as <code class="language-math math-inline">O(\hbar_q)</code> effects.</p>
+<p><strong>The passage to continuous phase.</strong>
+Let <code class="language-math math-inline">N \ge 2</code> be an integer and take <code class="language-math math-inline">q = N/(N-1)</code>, so that <code class="language-math math-inline">t_P(q) = N</code>. For a continuously differentiable observable <code class="language-math math-inline">g</code> on one circuit, the average over the <code class="language-math math-inline">N</code> steps is a Riemann sum,</p>
+<pre><code class="language-math math-display">  \frac{1}{N} \sum_{n=0}^{N - 1} g\!\left(\frac{n}{N}\right)
+  \;\xrightarrow{\;N \to \infty\;}\;
+  \int_0^1 g(s)\,ds,</code></pre>
+<p>and the two sides differ by <code class="language-math math-inline">O(1/N) = O(\hbar_q)</code>. The error goes to zero with the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-planck-constant">quantum Planck constant</a>. With about ten steps in a circuit it is of the order of a tenth of the variation of <code class="language-math math-inline">g</code>.</p>
+<p><strong>The analogy with statistical mechanics.</strong>
+A sum over many small steps is replaced by an integral, as when a thermodynamic average replaces a sum over microstates. The correspondence is an analogy, and no equilibrium of the steps is claimed.</p>
+<table>
+<thead>
+<tr>
+<th>Statistical mechanics</th>
+<th>Reeb circuit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microstates</td>
+<td>Single steps</td>
+</tr>
+<tr>
+<td>Macrostate</td>
+<td>Phase <code class="language-math math-inline">s</code></td>
+</tr>
+<tr>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-boltzmann-constant">Boltzmann constant</a> <code class="language-math math-inline">k_B</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-planck-constant">Quantum Planck constant</a> <code class="language-math math-inline">\hbar_q</code></td>
+</tr>
+<tr>
+<td>Inverse temperature <code class="language-math math-inline">\beta</code></td>
+<td>Steps in a circuit, <code class="language-math math-inline">t_P = 1/\hbar_q</code></td>
+</tr>
+<tr>
+<td>Thermodynamic limit</td>
+<td>Classical limit <code class="language-math math-inline">q \to 1</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What one step does.</strong>
+Two readings of a step are used in this chapter. In one, a step applies the map <code class="language-math math-inline">f_q(z) = z^2 + c(q)</code> on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a>. In the other, a step evaluates one crossing, which is one <a href="../../../../../en/quantum-observable-universe/#rem:jet-planck-steps">jet order</a>. No result here links the map to the crossings, or either of them to the twist. In the second reading, the steps of one circuit resolve about <code class="language-math math-inline">t_P(q)</code> orders together, and as <code class="language-math math-inline">q \to 1</code> the orders resolved in one circuit grow without bound.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -117,9 +142,8 @@ The passage from regime 1 to regime 3 is the statistical mechanical coarse-grain
 <dl>
 <dt>label</dt><dd>rem:information-theoretic-time-properties</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Reeb time coordinate, three regimes, and the arrow of time</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-information-theoretic-time</li><li>papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck</li><li>papers/quantum-observable-universe/blocks/prop-local-aether-q</li><li>papers/quantum-observable-universe/blocks/def-planck-time</li><li>papers/quantum-observable-universe/blocks/ex-q-reeb-flow</li><li>papers/quantum-observable-universe/blocks/rem-information-theoretic-time-julia-microscopic</li><li>papers/quantum-observable-universe/blocks/rem-information-theoretic-time-arrow</li></ul></dd>
-<dt>foreshadows</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-information-theoretic-time-julia-microscopic</li><li>papers/quantum-observable-universe/blocks/rem-information-theoretic-time-arrow</li></ul></dd>
+<dt>title</dt><dd>Step count, phase, and the continuous limit</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-information-theoretic-time</li><li>papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck</li><li>papers/quantum-observable-universe/blocks/prop-local-aether-q</li><li>papers/quantum-observable-universe/blocks/def-planck-time</li><li>papers/quantum-observable-universe/blocks/def-categorical-time</li><li>papers/quantum-observable-universe/blocks/rem-jet-planck-steps</li><li>papers/quantum-observable-universe/blocks/rem-information-theoretic-time-arrow</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-information-theoretic-time</dd>
 <dt>tags</dt><dd><ul><li>information-theory</li><li>planck-time</li><li>discrete-time</li><li>statistical-mechanics</li><li>reeb-flow</li><li>julia-set</li></ul></dd>
 <dt>text</dt><dd>information-theoretic-time-properties.md</dd>

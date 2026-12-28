@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1520,
+      "count": 1522,
       "unit": "open beans"
     }
   },
@@ -23892,12 +23892,12 @@
       "title": "Prove the Hecke representation premises PanelRankDecomposition and CrystalBasisCorrespondence",
       "status": "in-progress",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T13:15:30Z",
-      "updatedAt": "2026-12-28T13:15:30Z",
+      "updatedAt": "2026-12-28T16:17:15Z",
       "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these are open Prop premises, each with 1 user:\n- QOU.BraidKnot.PanelRankDecomposition (geckpfeiffer2000, hu-mathas2012graded, mathas2004mackey).\n- QOU.Archimedean.CrystalBasisCorrespondence (brundankleshchev2009, lecouvey2007).\nProve each one in Lean over a commutative ring and discharge it in its user, or correct the statement.\n",
       "file": "beans/defs/qou-5qgy--prove-the-hecke-representation-premises-panelrankd.md",
       "page": "qou-5qgy/"
@@ -32305,14 +32305,14 @@
     {
       "id": "qou-8tjd",
       "title": "Compare the coinvariant and the concentrated Euler characteristics of Δ_λ for every n",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "08a2",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T06:52:59Z",
-      "updatedAt": "2026-12-28T13:15:30Z",
+      "updatedAt": "2026-12-28T16:17:15Z",
       "preview": "Split from qou-71ma (PR 21241). The a-function cannot select a degree. What remains open is how the Euler characteristic of the coinvariant (graded Springer) grading compares with that of the concentrated grading, with V_λ in degree n(λ), for every n.\n\n## 2026-12-28 06:53Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).\n\n\n\n# qou-8tjd: is the coinvaria",
       "file": "beans/defs/qou-8tjd--compare-the-coinvariant-and-the-concentrated-euler.md",
       "page": "qou-8tjd/"
@@ -40391,7 +40391,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T05:34:55Z",
-      "updatedAt": "2026-12-28T13:17:56Z",
+      "updatedAt": "2026-12-28T16:20:27Z",
       "preview": "Follow-on to qou-3jgd (PR #21151). Done: figureEight_borel_singularity, the first singularity of 4_1 with Stokes constant 3. Open: (1) the further singularities of 4_1 and their constants (coefficients of S^+-(q), GGM Conjecture 10); (2) the same theorem for 5_2. Reusable: Complex.CauchyHeine.exists_borel_singularity, Complex.HalfStrip.eq_broken, Complex.CuspGrowth.norm_le_of_axes. Known in the li",
       "file": "beans/defs/qou-b5s2--first-borel-singularity-of-5-2-and-further-singularities-of-4-1.md",
       "page": "qou-b5s2/"
@@ -52822,7 +52822,7 @@
     },
     {
       "id": "qou-elwm",
-      "title": "One Lean theorem for every item: Wigner coefficient from the channel split",
+      "title": "One Lean theorem for every item: Wigner coefficient from the channel split and 15 more pages",
       "status": "in-progress",
       "type": "task",
       "priority": "normal",
@@ -52830,10 +52830,25 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T15:05:00Z",
-      "updatedAt": "2026-12-28T15:05:00Z",
-      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21304\n\nPage: nuclear-interactions/wigner-coefficient-from-channel-split. Missing: four equal rows force S = T = 0; existence of the state with rows (m+T, m+T, m, m).\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged",
+      "updatedAt": "2026-12-28T15:58:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21304\n\nPages: mass-archimedean-realisation/y-lambda-cyclotomic-factorization; mass-archimedean-realisation/mass-categorical-descent; nuclear-interactions/wigner-coefficient-from-channel-split. nuclear-interactions/chiral-holonomy-charge-symmetry; mass-archimedean-realisation/mass-states",
       "file": "beans/defs/qou-elwm.md",
       "page": "qou-elwm/"
+    },
+    {
+      "id": "qou-elwn",
+      "title": "One Lean theorem for every item: 29 pages, from vertex words to the tritangent planes of Bring's curve",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T16:05:00Z",
+      "updatedAt": "2026-12-28T16:20:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21321\n\nPages whose Lean reference named one part only: nuclear-interactions/vertex-words-carry-no-strand-sign, nuclear-interactions/strand-merges-of-bond-words, nuclear-interactions/reversal-forces-bar-invariant-factor, nuclear-interactions/no-positive-basis-for-bond-letter, nuclear-int",
+      "file": "beans/defs/qou-elwn.md",
+      "page": "qou-elwn/"
     },
     {
       "id": "qou-em1j",
@@ -53659,6 +53674,21 @@
       "preview": "From the CONTENT migration analysis (2026-10-04), story C2. Full report: docs/audits/2026-10-04-workplan-and-migration/CONTENT_report.md.\n\n2. C2: Shim conformance (S; S2). - Route 9 simulator imports through `../../schema/builders` (one import line each). - Add `figure` to the shim. - Done when: `grep \"folio-assistant/\" folio//*.ts` hits only the shim and `pipeline/`; P-C holds with an exception f",
       "file": "beans/defs/qou-evxz--content-c2-2-c2-shim-conformance-s-s2-route-9-simu.md",
       "page": "qou-evxz/"
+    },
+    {
+      "id": "qou-ew5q",
+      "title": "Settle the q-beta structural-form, archimedean-remainder, scalar-LP and A3 cross-term premises",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T16:17:16Z",
+      "updatedAt": "2026-12-28T16:17:16Z",
+      "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are open:\n- QOU.BraidKnot.QbetaC3StructuralFormClass and QbetaC4StructuralFormClass (jones1985): 1 user each.\n- QOU.Interactions.ArchimedeanRemainderExponentialDecay (jones1987).\n- QOU.Interactions.ScalarLPProjection (boyd-vandenberghe-2004).\n- QOU.QBeta.SuperBerezinianA3Magnitude.A3CrossTermMagnitudeClosed (do",
+      "file": "beans/defs/qou-ew5q--settle-the-q-beta-structural-form-archimedean-rema.md",
+      "page": "qou-ew5q/"
     },
     {
       "id": "qou-ew8h",
@@ -63220,7 +63250,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-28T15:01:36Z",
+      "updatedAt": "2026-12-28T16:22:40Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -70051,7 +70081,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T13:27:34Z",
-      "updatedAt": "2026-12-28T14:27:46Z",
+      "updatedAt": "2026-12-28T16:02:54Z",
       "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are open and name a source:\n- QOU.AppendixSurreals.{ArchimedeanIsStandardPart, HahnSubstrate, KashaevSurreal, OnPModularHecke}: 2 users each, in QOU/Observations/Conjectures.lean.\n- QOU.AlgebraicSubstrate.{ReebPositive, ArchimedeanInfinitesimal}: 0 users, in reeb-epsilon.lean and QOU/BringsSurface/ReebEpsilon.l",
       "file": "beans/defs/qou-juij--settle-the-surreal-appendix-premises-conwayehrlich.md",
       "page": "qou-juij/"
@@ -103278,7 +103308,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T06:25:00Z",
-      "updatedAt": "2026-12-28T06:25:00Z",
+      "updatedAt": "2026-12-28T15:08:00Z",
       "preview": "Issue #21231. Four drafts in order, each opened after #21201 is in main: (1) direction and reversal, (2) fibre loop as the shadow of time, charge open, thermal circle, (3) step counts and Planck time with two merges, (4) names (pair coordinates). List of pages: https://claude.ai/artifact/98AUYnV2gKoBA3W1nozxMd\n\nStep 1 is on claude/project-thread-woydgz: lem:full-turn-reversal and nine pages.\n\n## D",
       "file": "beans/defs/qou-tcl4--time-clean-ups-follow-the-definitions-of-time-and-interaction.md",
       "page": "qou-tcl4/"
@@ -103400,7 +103430,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T01:32:09Z",
-      "updatedAt": "2026-12-28T01:32:09Z",
+      "updatedAt": "2026-12-28T16:10:00Z",
       "preview": "Owner, 2026-12-28 (QOU project chat, verbatim): \"Keep lean hierarchy and themes=lean package with extended mathlib contrib thematic areasa. add LCC as secondary hierarchy. Support multiple. And then write the human narrative like litlfred/marthlib for each lean package for the core library\", \"And do lean recactor so paper content is light\", \"Add as epic under stabilizer milestone\", \"(allow multipl",
       "file": "beans/defs/qou-tcvs--lean-refactor-light-papers-core-and-theme-packages.md",
       "page": "qou-tcvs/"
@@ -108799,6 +108829,21 @@
       "preview": "## Measured, on a CLEAN tree\n\nFound while draining `atom_orbit_reduction` under `qou-t29k`. Verified by\nstashing my own edits and re-running, so this is not from that work:\n\n    N1 ³He |orbit|-guard: via=0.0585962536544363 direct=0.0585962536544363\n                          Δ=0.0e+00  [✓]\n    N2 ⁴He value smoke:   tr_M=0.011237417659767421\n                          (pin 0.0553483351637685668, Δ=4.",
       "file": "beans/defs/qou-uujo--orbit-reduction-crosscheck-is-red-on-main-its-4he.md",
       "page": "qou-uujo/"
+    },
+    {
+      "id": "qou-uuqg",
+      "title": "Settle the Donagi–Markman cubic, NV Bring action, quantum-volume specialisation and categorical linking premises",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T16:02:55Z",
+      "updatedAt": "2026-12-28T16:02:55Z",
+      "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are open:\n- QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition (donagi-markman1994, donagi1997): 2 users.\n- QOU.Observations.NVBringAction (bring1786).\n- QOU.BraidKnot.AlgebraicQuantumVolumeSpecialization (jones1987).\n- QOU.BraidsAndKnots.CategoricalLinkingOperation (kassel1995): 1 user.\nFor e",
+      "file": "beans/defs/qou-uuqg--settle-the-donagimarkman-cubic-nv-bring-action-qua.md",
+      "page": "qou-uuqg/"
     },
     {
       "id": "qou-uv1k",
@@ -120642,12 +120687,12 @@
       "title": "Prove the DPP descent, Bring triangulation and SU(2)-emergence premises",
       "status": "in-progress",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T14:27:47Z",
-      "updatedAt": "2026-12-28T14:27:47Z",
+      "updatedAt": "2026-12-28T16:02:55Z",
       "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are still open:\n- QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence (ivanov-olshanski2003, johansson2001): 2 users.\n- CentralExtension.Cech.TriSurface.BringCurveRealisesTriangulation (broughton1991, edge1978).\n- QOU.SU2EmergenceDaggerUnitarity (woronowicz1987).\n- QOU.SU2EmergenceVolumeDeter",
       "file": "beans/defs/qou-yoqw--prove-the-dpp-descent-bring-triangulation-and-su2.md",
       "page": "qou-yoqw/"
@@ -131155,13 +131200,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 884,
-        "closed": 753,
-        "open": 131,
-        "inProgress": 55,
+        "closed": 754,
+        "open": 130,
+        "inProgress": 54,
         "todo": 75,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.8518099547511312,
+        "share": 0.8529411764705882,
         "page": "qou-rtxm/"
       },
       {
@@ -131202,14 +131247,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 20,
-        "total": 867,
+        "total": 869,
         "closed": 741,
-        "open": 126,
-        "inProgress": 89,
+        "open": 128,
+        "inProgress": 91,
         "todo": 31,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8546712802768166,
+        "share": 0.8527042577675489,
         "page": "qou-5vkl/"
       },
       {
@@ -131229,9 +131274,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 44,
-    "openTotal": 1519,
-    "coveredOpen": 1468,
+    "orphanOpen": 45,
+    "openTotal": 1521,
+    "coveredOpen": 1469,
     "duplicateIds": 2
   }
 }

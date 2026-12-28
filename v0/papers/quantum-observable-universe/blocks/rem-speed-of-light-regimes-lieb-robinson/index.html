@@ -72,7 +72,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-speed-of-light-regimes-lieb-robinson</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:speed-of-light-regimes-lieb-robinson">en/quantum-observable-universe/#rem:speed-of-light-regimes-lieb-robinson</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark I.12.99</span> <strong>Regime behaviour and Lieb--Robinson decay for <code class="language-math math-inline">c_q</code>.</strong> The speed of light <code class="language-math math-inline">c_q = 1/(q-1)</code>
+<p><span class="fa-block-kind">Remark I.12.100</span> <strong>Regime behaviour and Lieb--Robinson decay for <code class="language-math math-inline">c_q</code>.</strong> The speed of light <code class="language-math math-inline">c_q = 1/(q-1)</code>
 (<a href="../../../../../en/quantum-observable-universe/#def:information-speed-of-light">speed of light</a>) is a derived,
 <code class="language-math math-inline">q</code>-dependent quantity. This remark gives the <code class="language-math math-inline">q</code>-connection
 decomposition that produces it, its regime behaviour, the
@@ -95,8 +95,8 @@ coupling strength <code class="language-math math-inline">q^{-1}</code>.</p>
 <p><strong>Physical meaning.</strong>
 In each discrete <code class="language-math math-inline">f_q</code>-iteration:</p>
 <ul>
-<li>The Reeb flow advances the fibre phase by <code class="language-math math-inline">\hbar_q</code> (temporal
-information: one tick of the internal clock).</li>
+<li>The Reeb flow advances the fibre phase by <code class="language-math math-inline">\hbar_q</code> of a circuit
+(temporal information: one step of the step count).</li>
 <li>The <code class="language-math math-inline">q</code>-connection correlates the current fibre with adjacent
 fibres at coupling <code class="language-math math-inline">q^{-1}</code> (spatial information: one step of
 horizontal propagation).</li>
@@ -166,7 +166,8 @@ coupling) emerges. This is the Newtonian limit. To recover finite
 <code class="language-math math-inline">c</code> in SI units, one rescales by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-planck-time">Planck time</a>
 <code class="language-math math-inline">t_P^{\mathrm{SI}} = \sqrt{\hbar G / c_{\mathrm{SI}}^5}</code>, which
 absorbs the divergence into the ratio of human-scale seconds to
-Reeb ticks.</p>
+Reeb ticks. This is the gravitational Planck time in seconds, which is
+not the count <code class="language-math math-inline">t_P(q)</code>.</p>
 <p><strong>Connection to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-contact-affine-chart">contact affine chart</a>.</strong>
 The light cone of an affine chart
 (<a href="../../../../../en/quantum-observable-universe/#rem:light-cone-affine">light cone</a>) is the locus <code class="language-math math-inline">|Z| = c_q</code>:
@@ -201,12 +202,12 @@ units of base-manifold distance.</p>
 <tr>
 <td>Margolus--Levitin (1998)</td>
 <td><code class="language-math math-inline">\leq 2E/\pi\hbar</code> ops/sec</td>
-<td><code class="language-math math-inline">n_R(q) = 1/\hbar_q</code> ops per Planck time</td>
+<td><code class="language-math math-inline">n_R(q) = 1/\hbar_q</code> steps per circuit</td>
 </tr>
 <tr>
 <td>Bremermann (1962)</td>
 <td><code class="language-math math-inline">\leq mc^2/h</code> bits/sec/kg</td>
-<td><code class="language-math math-inline">\mathfrak{B}(q) = q\eta_q / (q-1)^2</code> bits per Planck time</td>
+<td><code class="language-math math-inline">\mathfrak{B}(q) = q\eta_q / (q-1)^2</code> bits per circuit</td>
 </tr>
 <tr>
 <td>Bekenstein (1981)</td>

@@ -24,6 +24,7 @@
   "kind": "remark",
   "title": "Julia set of the Reeb flow on the exceptional divisor",
   "uses": [
+    "papers/quantum-observable-universe/blocks/rem-discrete-planck-step",
     "papers/quantum-observable-universe/blocks/rem-reeb-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/rem-golden-ratio-degeneration"
   ],
@@ -77,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q</code> drives the main-cardioid parameterization of the Mandelbrot set:</p>
 <pre><code class="language-math math-display">  c(q) =  \tfrac{1}{2}e^{2\pi i q}
   - \tfrac{1}{4}e^{4\pi i q}.</code></pre>
-<p>The associated quadratic map <code class="language-math math-inline">f_q(z) = z^2 + c(q)</code> acts as the discrete-time skeleton of the continuous Reeb flow. Each iteration of <code class="language-math math-inline">f_q</code> corresponds to one full circuit of the <code class="language-math math-inline">U(1)</code> fiber above <code class="language-math math-inline">\mathcal{S}_c</code>. The <strong>Julia set</strong> <code class="language-math math-inline">J(f_q) \subset \mathbb{C}</code> marks the boundary between escaping orbits and bounded orbits. It is the fractal frontier of the Reeb dynamics.</p>
+<p>The associated quadratic map <code class="language-math math-inline">f_q(z) = z^2 + c(q)</code> acts as the discrete-time skeleton of the continuous Reeb flow. Each iteration of <code class="language-math math-inline">f_q</code> is one step, which turns the <code class="language-math math-inline">U(1)</code> fibre above <code class="language-math math-inline">\mathcal{S}_c</code> by the share <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> of a circuit (<a href="../../../../../en/quantum-observable-universe/#rem:discrete-planck-step">the Planck step</a>). The map is a model of the step. It is not derived from the crossings of a braid or from the twist. The <strong>Julia set</strong> <code class="language-math math-inline">J(f_q) \subset \mathbb{C}</code> marks the boundary between escaping orbits and bounded orbits. It is the fractal frontier of the Reeb dynamics.</p>
 <p><strong>Photon envelope.</strong>
 Photons propagate as exceptional-divisor flux, not as <code class="language-math math-inline">q</code>-harmonic forms. Their diffraction envelope follows the <strong>Julia-set measure</strong> <code class="language-math math-inline">\mu_J</code> (the natural invariant measure on <code class="language-math math-inline">J(f_q)</code>), rather than the sinc<code class="language-math math-inline">{}^2</code> distribution of massive particles. The Hausdorff dimension <code class="language-math math-inline">d_H = d_H(q)</code> of <code class="language-math math-inline">J(f_q) \cap S^1</code> governs the power-law tails of the photon envelope. It replaces the <code class="language-math math-inline">|\varTheta|^{-2}</code> falloff of classical Airy diffraction with <code class="language-math math-inline">|\varTheta|^{-d_H}</code>.</p>
 <p><strong>Julia set at the golden ratio.</strong>
@@ -147,7 +148,7 @@ The Hausdorff dimension <code class="language-math math-inline">d_H(q)</code> me
 <dt>label</dt><dd>rem:julia-set-reeb</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Julia set of the Reeb flow on the exceptional divisor</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-reeb-exceptional-divisor</li><li>papers/quantum-observable-universe/blocks/rem-golden-ratio-degeneration</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-discrete-planck-step</li><li>papers/quantum-observable-universe/blocks/rem-reeb-exceptional-divisor</li><li>papers/quantum-observable-universe/blocks/rem-golden-ratio-degeneration</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-reeb-exceptional-divisor</dd>
 <dt>tags</dt><dd><ul><li>julia-set</li><li>reeb</li><li>exceptional-divisor</li><li>golden-ratio</li><li>hausdorff-dimension</li><li>information-theory</li><li>photon</li></ul></dd>
 <dt>text</dt><dd>julia-set-reeb.md</dd>

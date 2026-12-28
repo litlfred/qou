@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/36aa86ff591b4bd7f6e621b095a38c79b810929b",
-  "sourceCommitSha": "36aa86ff591b4bd7f6e621b095a38c79b810929b",
-  "sourceTree": "a1b4bb0228a83c4a69b334f47d11457e0f1d0d2c",
-  "sourceCommitAt": "2026-12-28T09:08:43-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/272540aa11797bef04e36190bd5b4801e2206438",
+  "sourceCommitSha": "272540aa11797bef04e36190bd5b4801e2206438",
+  "sourceTree": "fb95c9344bf5a40c73a1fee126612f6ccc79ee8d",
+  "sourceCommitAt": "2026-12-28T10:06:27-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5252,
+    "QaAttestation": 5248,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -22215,15 +22215,6 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/information-theory/discrete-planck-step",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/information-theory/discrete-planck-step",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/information-theory/discrete-planck-step (folio/quantum-observable-universe/information-theory/discrete-planck-step), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/discrete-planck-step.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/information-theory/dispersion-suppression-scale",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/information-theory/dispersion-suppression-scale",
@@ -22854,15 +22845,6 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/information-theory/planck-time-interpretation",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/information-theory/planck-time-interpretation",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/information-theory/planck-time-interpretation (folio/quantum-observable-universe/information-theory/planck-time-interpretation), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/planck-time-interpretation.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/information-theory/polynomial-observable-subcategory",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/information-theory/polynomial-observable-subcategory",
@@ -23112,24 +23094,6 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/information-theory/stat-mech-computational-horizon (folio/quantum-observable-universe/information-theory/stat-mech-computational-horizon), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/stat-mech-computational-horizon.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/information-theory/statistical-mechanical-time-table-data",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/information-theory/statistical-mechanical-time-table-data",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/information-theory/statistical-mechanical-time-table-data (folio/quantum-observable-universe/information-theory/statistical-mechanical-time-table-data), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/statistical-mechanical-time-table-data.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/information-theory/statistical-mechanical-time",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/information-theory/statistical-mechanical-time",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/information-theory/statistical-mechanical-time (folio/quantum-observable-universe/information-theory/statistical-mechanical-time), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/statistical-mechanical-time.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -31503,21 +31467,21 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization-derivation",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization-derivation",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization-derivation",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization-derivation (folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization-derivation), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization-derivation",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization-derivation (folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization-derivation), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization-derivation.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization-derivation.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization (folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization (folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/color-spacetime-s5-factorization.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/color-pair-s5-factorization.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -37497,6 +37461,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/discrete-planck-step",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mechanics-of-the-aether/discrete-planck-step",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mechanics-of-the-aether/discrete-planck-step (folio/quantum-observable-universe/mechanics-of-the-aether/discrete-planck-step), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/discrete-planck-step.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/discrete-quantum-pressure",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/mechanics-of-the-aether/discrete-quantum-pressure",
@@ -38754,15 +38727,6 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mechanics-of-the-aether/surreal-notation-cheat-sheet (folio/quantum-observable-universe/mechanics-of-the-aether/surreal-notation-cheat-sheet), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/surreal-notation-cheat-sheet.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/time-info",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mechanics-of-the-aether/time-info",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mechanics-of-the-aether/time-info (folio/quantum-observable-universe/mechanics-of-the-aether/time-info), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/time-info.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54276,7 +54240,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 58019,
+      "fileCount": 58007,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54507,7 +54471,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5252,
+      "fileCount": 5248,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {

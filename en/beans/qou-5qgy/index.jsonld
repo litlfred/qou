@@ -9,8 +9,9 @@
   "dcterms:title": "Prove the Hecke representation premises PanelRankDecomposition and CrystalBasisCorrespondence",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-28T13:15:30Z",
-  "dcterms:modified": "2026-12-28T13:15:30Z",
+  "dcterms:modified": "2026-12-28T16:17:15Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5qgy--prove-the-hecke-representation-premises-panelrankd.md"
   },
-  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these are open Prop premises, each with 1 user:\n- QOU.BraidKnot.PanelRankDecomposition (geckpfeiffer2000, hu-mathas2012graded, mathas2004mackey).\n- QOU.Archimedean.CrystalBasisCorrespondence (brundankleshchev2009, lecouvey2007).\nProve each one in Lean over a commutative ring and discharge it in its user, or correct the statement.\n\n## 2026-12-28 13:15Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw)."
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these are open Prop premises, each with 1 user:\n- QOU.BraidKnot.PanelRankDecomposition (geckpfeiffer2000, hu-mathas2012graded, mathas2004mackey).\n- QOU.Archimedean.CrystalBasisCorrespondence (brundankleshchev2009, lecouvey2007).\nProve each one in Lean over a commutative ring and discharge it in its user, or correct the statement.\n\n## 2026-12-28 13:15Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).\n\n\n\n# qou-5qgy: two assumed representation-theory premises\n\n2026-12-28, owner card tap 15:52:36Z \"Correct the docstring, note crystal\".\n- PanelRankDecomposition: within-mu nesting is false on a spanning panel (Lean counterexample `no_panelImageStructure_trivial_sign`, lambda = (2,1)); a property of the probe's test panel only. Docstring corrected in PR https://github.com/litlfred/qou/pull/21319 (issue #21318).\n- CrystalBasisCorrespondence: conjecture over undefined model quantities (chirality factor, Term 7, z-Habiro); nothing to prove until those are defined. Left as is.\nClose the bean when PR 21319 merges.\n\n## 2026-12-28 16:17Z\nIn litlfred/qou#21319, approved by the owner and with the merge manager. The panel-rank nesting is false on a spanning panel: a Lean counterexample is proved and the docstring corrected. The crystal-basis class relates undefined model quantities, so it stays a conjecture. Close this bean when the PR merges."
 }

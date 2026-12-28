@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-closure-winding-weight",
     "papers/quantum-observable-universe/blocks/def-fermion-boson-decomposition",
-    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle",
+    "papers/quantum-observable-universe/blocks/def-reeb-time-loop",
     "papers/quantum-observable-universe/blocks/def-reeb-thermal-circle"
   ],
   "proofs": [

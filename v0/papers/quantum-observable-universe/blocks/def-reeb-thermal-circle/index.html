@@ -25,7 +25,9 @@
   "title": "Thermal circle of the Reeb grading",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
-    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group",
+    "papers/quantum-observable-universe/blocks/prop-haar-modular-automorphism-pivotal",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
   "tags": [
     "reeb",
@@ -78,7 +80,8 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \sigma_q \;=\; \varphi_{q^{-2}}, \qquad \sigma_q(a) = q^{-2n}\,a \quad (a \in A_n).</code></pre>
 <p>On <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> the matrix generators <code class="language-math math-inline">\alpha, \beta, \gamma, \delta</code> have <code class="language-math math-inline">(\ell, r) = (1,1), (1,-1), (-1,1), (-1,-1)</code>, so <code class="language-math math-inline">n = 1, 0, 0, -1</code> and the thermal step fixes <code class="language-math math-inline">\beta</code> and <code class="language-math math-inline">\gamma</code>. It is the modular automorphism of the Haar state <code class="language-math math-inline">h</code>, the point <code class="language-math math-inline">\chi_{q^{-1}}</code> of the maximal torus acting on both sides, and it satisfies the twisted trace identity</p>
 <pre><code class="language-math math-display">  h(xy) = h\bigl(y\,\sigma_q(x)\bigr)</code></pre>
-<p>(<a href="../../../../../en/quantum-observable-universe/#def:quantum-gauge-group">quantum gauge group</a>). This identity is the KMS condition at unit inverse temperature: the thermal circle is the imaginary-time continuation <code class="language-math math-inline">t \mapsto -i\tau</code> of the Reeb flow, closed by <code class="language-math math-inline">\sigma_q</code> after one unit of <code class="language-math math-inline">\tau</code>.</p>
+<p>(<a href="../../../../../en/quantum-observable-universe/#def:quantum-gauge-group">quantum gauge group</a>). This identity is the KMS condition at unit inverse temperature. The parameter <code class="language-math math-inline">\tau</code> below is the imaginary-time parameter of the flow of this two-sided grading, closed by <code class="language-math math-inline">\sigma_q</code> after one unit.</p>
+<p><strong>A second circle.</strong> This is not the circle of the Hopf fibre, on which the torus acts from the right only. It appears after transcription, with the pivotal character <code class="language-math math-inline">\chi_{q^{-1}}</code> <a href="../../../../../en/quantum-observable-universe/#prop:haar-modular-automorphism-pivotal">acting on both sides</a>; that character is also the weight with which a cap closes a strand. The <a href="../../../../../en/quantum-observable-universe/#def:categorical-time">clock</a>, the twist, is there before transcription and carries no temperature.</p>
 <p><strong>Reading.</strong> In physical language, <code class="language-math math-inline">\tau</code> is Euclidean time, the period of the thermal circle is the inverse temperature, and Osterwalder--Schrader reflection is the reversal <code class="language-math math-inline">\tau \mapsto -\tau</code> of this circle, which inverts the flow and is not one of its steps. These are readings, not hypotheses of the definition.</p>
 <p><strong>Not periodic.</strong> For <code class="language-math math-inline">q > 1</code> in an ordered ground field, <code class="language-math math-inline">\sigma_q</code> is never periodic on a nonzero element of nonzero weight. A step of finite order is periodic, so no such step is the thermal step on these elements.</p>
 </div>
@@ -91,7 +94,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:reeb-thermal-circle</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Thermal circle of the Reeb grading</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation</li><li>papers/quantum-observable-universe/blocks/def-quantum-gauge-group</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation</li><li>papers/quantum-observable-universe/blocks/def-quantum-gauge-group</li><li>papers/quantum-observable-universe/blocks/prop-haar-modular-automorphism-pivotal</li><li>papers/quantum-observable-universe/blocks/def-categorical-time</li></ul></dd>
 <dt>tags</dt><dd><ul><li>reeb</li><li>wick-rotation</li><li>kms</li><li>modular-automorphism</li><li>grading</li></ul></dd>
 <dt>defines</dt><dd>reeb-thermal-circle</dd>
 <dt>leanRef</dt><dd>qou:QOU.Core.ReebStepReadings.thermalStep</dd>

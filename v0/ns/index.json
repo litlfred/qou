@@ -2440,8 +2440,8 @@
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time",
       "@type": "skos:Concept",
       "inScheme": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe",
-      "prefLabel": "information-theoretic time",
-      "definition": "The **information-theoretic time** at aether deformation parameter $q$ is the cumulative Reeb operation count:",
+      "prefLabel": "step count",
+      "definition": "The **step count**, also called information-theoretic time, at aether deformation parameter $q$ is the number of Reeb operations:",
       "isDefinedBy": "https://litlfred.github.io/qou/v0/ns/",
       "seeAlso": "../../en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/information-theoretic-time/"
     },
@@ -3790,8 +3790,8 @@
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/observed-value",
       "@type": "skos:Concept",
       "inScheme": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe",
-      "prefLabel": "observed spacetime value",
-      "definition": "Let $\\mathbf{r}_z, \\mathbf{g}_z, \\mathbf{b}_z$ be the color tube coordinates at a point of Bring's surface. The **observed spacetime value** is the element of $\\mathbb{A}^1$ recovered from the color tube coordinates by the Vieta identity:",
+      "prefLabel": "observed pair ratio",
+      "definition": "Let $\\mathbf{r}_z, \\mathbf{g}_z, \\mathbf{b}_z$ be the color tube coordinates at a point of Bring's surface. The **observed pair ratio** is the element of $\\mathbb{A}^1$ recovered from the color tube coordinates by the Vieta identity:",
       "isDefinedBy": "https://litlfred.github.io/qou/v0/ns/",
       "seeAlso": "../../en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/observed-value/"
     },
@@ -4624,13 +4624,13 @@
       "seeAlso": "../../en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/reeb-bundle/"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/reeb-charge-circle",
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/reeb-time-loop",
       "@type": "skos:Concept",
       "inScheme": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe",
-      "prefLabel": "charge circle",
-      "definition": "The **charge circle** of the Reeb grading is the cyclic group of **charge steps**",
+      "prefLabel": "time loop",
+      "definition": "The **time loop** of the Reeb grading is the cyclic group of **loop steps**",
       "isDefinedBy": "https://litlfred.github.io/qou/v0/ns/",
-      "seeAlso": "../../en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/reeb-charge-circle/"
+      "seeAlso": "../../en/folio-assistant-core/glossary/instance/qou/paper-quantum-observable-universe/reeb-time-loop/"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/reeb-epsilon",

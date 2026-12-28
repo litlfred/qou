@@ -75,14 +75,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>What matches and what does not.</strong>
 The labels match: two control strands, one target strand, and the states <code class="language-math math-inline">6 = \mathfrak{p}\mathfrak{p}\mathfrak{n}</code> and <code class="language-math math-inline">7 = \mathfrak{p}\mathfrak{p}\mathfrak{p}</code>. The gate does not. By <a href="../../../../../en/quantum-observable-universe/#prop:flip-amplitude-and-part">the flip amplitude and its two-control part</a> the target also flips when one or both controls are neutrons. The part of the flip that needs both controls is <code class="language-math math-inline">-\hbar_\times^3/4</code>, with <code class="language-math math-inline">\hbar_\times = q - q^{-1}</code>, and at <code class="language-math math-inline">q = 1</code> the braid is the exchange of two strands. The name <em><code class="language-math math-inline">q</code>-Toffoli braid</em> refers to the labels only.</p>
 <p><strong>Three Planck steps.</strong>
-The <code class="language-math math-inline">3</code>-strand braid contains <code class="language-math math-inline">\binom{3}{2} = 3</code> crossings, one for each pair of strands. With one crossing per step it takes exactly <strong><code class="language-math math-inline">3</code> Planck steps</strong>.</p>
+The <code class="language-math math-inline">3</code>-strand braid contains <code class="language-math math-inline">\binom{3}{2} = 3</code> crossings, one for each pair of strands. Counting one crossing for each step, it takes <strong><code class="language-math math-inline">3</code> Planck steps</strong>, which is <code class="language-math math-inline">3\hbar_q = 3/t_P</code> of a circuit.</p>
 <table>
 <thead>
 <tr>
 <th>Epoch</th>
 <th align="center"><code class="language-math math-inline">q</code></th>
-<th align="center"><code class="language-math math-inline">t_P(q)</code></th>
-<th align="center">Braid (<code class="language-math math-inline">3</code> steps)</th>
+<th align="center">Steps in a circuit <code class="language-math math-inline">t_P(q)</code></th>
+<th align="center">Braid (<code class="language-math math-inline">3</code> steps), in circuits</th>
 <th align="center"><code class="language-math math-inline">P_{7,6}</code></th>
 </tr>
 </thead>
@@ -91,26 +91,26 @@ The <code class="language-math math-inline">3</code>-strand braid contains <code
 <td>Big Bang</td>
 <td align="center"><code class="language-math math-inline">\to \infty</code></td>
 <td align="center"><code class="language-math math-inline">\to 1</code></td>
-<td align="center"><code class="language-math math-inline">3</code> units</td>
+<td align="center"><code class="language-math math-inline">\to 3</code></td>
 <td align="center"><code class="language-math math-inline">\to -\infty</code></td>
 </tr>
 <tr>
 <td>Physical</td>
 <td align="center"><code class="language-math math-inline">q_0</code></td>
-<td align="center"><code class="language-math math-inline">10.11</code></td>
-<td align="center"><code class="language-math math-inline">30.3</code> units</td>
+<td align="center"><code class="language-math math-inline">\approx 10.09</code></td>
+<td align="center"><code class="language-math math-inline">\approx 0.297</code></td>
 <td align="center"><code class="language-math math-inline">-0.1438</code></td>
 </tr>
 <tr>
 <td>Classical</td>
 <td align="center"><code class="language-math math-inline">\to 1</code></td>
 <td align="center"><code class="language-math math-inline">\to \infty</code></td>
-<td align="center"><code class="language-math math-inline">\infty</code></td>
+<td align="center"><code class="language-math math-inline">\to 0</code></td>
 <td align="center"><code class="language-math math-inline">0</code></td>
 </tr>
 </tbody>
 </table>
-<p>At the Big Bang, each Planck step equals one unit of time and the braid takes the shortest possible time. Near the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a> the Planck step diverges, and all flip amplitudes vanish with <code class="language-math math-inline">q - 1</code>.</p>
+<p>At the Big Bang each step is a whole circuit. Near the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a> the braid covers a vanishing part of a circuit, and all flip amplitudes vanish with <code class="language-math math-inline">q - 1</code>.</p>
 <p><strong>Factor anatomy.</strong>
 With Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>,</p>
 <pre><code class="language-math math-display">  P_{7,6}(q) = -\,\frac{(q-1)(q+1)\bigl(q^{6} + q^{4} + 2q^{2} + 1\bigr)}{2q\,(q^{2}+1)^{2}} .</code></pre>

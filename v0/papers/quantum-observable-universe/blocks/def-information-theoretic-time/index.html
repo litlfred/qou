@@ -22,10 +22,11 @@
   ],
   "label": "def:information-theoretic-time",
   "kind": "definition",
-  "title": "Information-Theoretic Time",
+  "title": "Step Count (Information-Theoretic Time)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck",
-    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility"
+    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
   "tags": [
     "information-theory",
@@ -75,11 +76,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-information-theoretic-time</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:information-theoretic-time">en/quantum-observable-universe/#def:information-theoretic-time</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.12.91</span> <strong>Information-Theoretic Time.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with braiding-induced ordering <code class="language-math math-inline">\prec_c</code> (<a href="../../../../../en/quantum-observable-universe/#prop:ordering-jet-compatibility">ordering–jet compatibility</a>). Let <code class="language-math math-inline">f_q(z) = z^2 + c(q)</code> be the Julia set iteration on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a>.</p>
-<p>The <strong><dfn class="defterm" id="term-information-theoretic-time">information-theoretic time</dfn></strong> at <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q</code> is the cumulative Reeb operation count:</p>
+<p><span class="fa-block-kind">Definition I.12.91</span> <strong>Step Count (Information-Theoretic Time).</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with braiding-induced ordering <code class="language-math math-inline">\prec_c</code> (<a href="../../../../../en/quantum-observable-universe/#prop:ordering-jet-compatibility">ordering–jet compatibility</a>). Let <code class="language-math math-inline">f_q(z) = z^2 + c(q)</code> be the Julia set iteration on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a>.</p>
+<p>The <strong><dfn class="defterm" id="term-information-theoretic-time">step count</dfn></strong>, also called information-theoretic time, at <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q</code> is the number of Reeb operations:</p>
 <pre><code class="language-math math-display">  \mathcal{T}(q)  :=  \sum_{n=0}^{N-1} 1
   =  N</code></pre>
-<p>where <code class="language-math math-inline">N</code> is the total number of iterations of <code class="language-math math-inline">f_q</code> applied since a reference configuration <code class="language-math math-inline">\mathcal{S}_0</code>. Each iteration advances the admissible ordering by one step. The count <code class="language-math math-inline">\mathcal{T}</code> determines the position in the braiding-induced ordering <code class="language-math math-inline">\prec_c</code> propagated through the jet tower.</p>
+<p>where <code class="language-math math-inline">N</code> is the total number of iterations of <code class="language-math math-inline">f_q</code> applied since a reference configuration <code class="language-math math-inline">\mathcal{S}_0</code>. Each iteration is taken to advance the ordering <code class="language-math math-inline">\prec_c</code> by one step, so <code class="language-math math-inline">\mathcal{T}</code> is the position reached in that ordering. The step count is not the <a href="../../../../../en/quantum-observable-universe/#def:categorical-time">clock</a> of the category, which counts whole turns.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -89,8 +90,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>def:information-theoretic-time</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>Information-Theoretic Time</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck</li><li>papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility</li></ul></dd>
+<dt>title</dt><dd>Step Count (Information-Theoretic Time)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck</li><li>papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility</li><li>papers/quantum-observable-universe/blocks/def-categorical-time</li></ul></dd>
 <dt>tags</dt><dd><ul><li>information-theory</li><li>planck-time</li><li>discrete-time</li><li>statistical-mechanics</li><li>reeb-flow</li><li>julia-set</li></ul></dd>
 <dt>defines</dt><dd>information-theoretic-time</dd>
 <dt>leanRef</dt><dd>qou:QOU.informationTheoreticTime</dd>

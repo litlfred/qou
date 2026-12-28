@@ -26,7 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-closure-winding-weight",
     "papers/quantum-observable-universe/blocks/def-fermion-boson-decomposition",
-    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle",
+    "papers/quantum-observable-universe/blocks/def-reeb-time-loop",
     "papers/quantum-observable-universe/blocks/def-reeb-thermal-circle"
   ],
   "proofs": [
@@ -81,7 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <li>Let <code class="language-math math-inline">r + s \neq 0</code>. For odd <code class="language-math math-inline">n</code> the winding form of <code class="language-math math-inline">T(2,n)</code> has <code class="language-math math-inline">\alpha_{\neq 0} \neq 0</code>, for either orientation. For even <code class="language-math math-inline">n</code> it has <code class="language-math math-inline">\alpha_{\neq 0} = 0</code> exactly for the two antiparallel orientations.</li>
 <li>Let <code class="language-math math-inline">r + s \neq 0</code> and <code class="language-math math-inline">m \ge 1</code>, and let <code class="language-math math-inline">B</code> be an operator on <code class="language-math math-inline">V^{\otimes m}</code> that preserves the weight and does not kill the highest weight vector. Then the trace over all labels <code class="language-math math-inline">\sum_{c,d} B_{c,d} \prod_k t_{c(k)\,d(k)}</code> has a part of non-zero weight.</li>
 </ol>
-<p>The <a href="../../../../../en/quantum-observable-universe/#def:reeb-charge-circle">charge circle</a> has <code class="language-math math-inline">(r,s) = (0,1)</code>, so there the weight of <code class="language-math math-inline">\alpha</code> is the winding. The <a href="../../../../../en/quantum-observable-universe/#def:reeb-thermal-circle">thermal weight</a> is half the weight with <code class="language-math math-inline">(r,s) = (1,1)</code>, and gives the winding too. By the third clause the orientation cannot be left out: a sum over all labels is never of weight zero.</p>
+<p>The <a href="../../../../../en/quantum-observable-universe/#def:reeb-time-loop">time loop</a> has <code class="language-math math-inline">(r,s) = (0,1)</code>, so there the weight of <code class="language-math math-inline">\alpha</code> is the winding. The <a href="../../../../../en/quantum-observable-universe/#def:reeb-thermal-circle">thermal weight</a> is half the weight with <code class="language-math math-inline">(r,s) = (1,1)</code>, and gives the winding too. By the third clause the orientation cannot be left out: a sum over all labels is never of weight zero.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -92,7 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:winding-form</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The winding form of a closed braid</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-closure-winding-weight</li><li>papers/quantum-observable-universe/blocks/def-fermion-boson-decomposition</li><li>papers/quantum-observable-universe/blocks/def-reeb-charge-circle</li><li>papers/quantum-observable-universe/blocks/def-reeb-thermal-circle</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-closure-winding-weight</li><li>papers/quantum-observable-universe/blocks/def-fermion-boson-decomposition</li><li>papers/quantum-observable-universe/blocks/def-reeb-time-loop</li><li>papers/quantum-observable-universe/blocks/def-reeb-thermal-circle</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-winding-form</dd>
 <dt>tags</dt><dd><ul><li>torus-weight</li><li>winding</li><li>closed-braid</li><li>torus-knot</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.WindingForm.winding_form</dd>

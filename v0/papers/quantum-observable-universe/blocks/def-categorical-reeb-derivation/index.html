@@ -24,7 +24,8 @@
   "kind": "definition",
   "title": "Categorical Reeb derivation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether"
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-categorical-reeb-derivation-su2"
@@ -81,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>Algebra automorphism:</strong> <code class="language-math math-inline">\varphi_u \circ \mu = \mu \circ (\varphi_u \otimes \varphi_u)</code>, <code class="language-math math-inline">\varphi_u \circ \eta = \eta</code>, and <code class="language-math math-inline">\varphi_u</code> is invertible.</li>
 <li><strong>Normalization:</strong> the step preserves the contact form, <code class="language-math math-inline">\varTheta \circ \varphi_u = \varTheta</code>.</li>
 </ol>
-<p>The subscript <code class="language-math math-inline">u</code> names the unit by which the step acts on the weight grading: on a weight-<code class="language-math math-inline">n</code> element, <code class="language-math math-inline">\varphi_u</code> multiplies by <code class="language-math math-inline">u^{n}</code>. No periodicity is required. The two definitions that follow name two specialisations: the thermal step <code class="language-math math-inline">\varphi_{q^{-2}}</code>, which is never periodic on a nonzero element of nonzero weight when <code class="language-math math-inline">q > 1</code>, and the charge step <code class="language-math math-inline">\varphi_\zeta</code> with <code class="language-math math-inline">\zeta</code> of finite order <code class="language-math math-inline">\Omega</code>, for which <code class="language-math math-inline">\varphi_\zeta^{\Omega} = \mathrm{id}_A</code>. They use different weight gradings of <code class="language-math math-inline">A</code>.</p>
+<p>The subscript <code class="language-math math-inline">u</code> names the unit by which the step acts on the weight grading: on a weight-<code class="language-math math-inline">n</code> element, <code class="language-math math-inline">\varphi_u</code> multiplies by <code class="language-math math-inline">u^{n}</code>. No periodicity is required. The two definitions that follow name two specialisations: the thermal step <code class="language-math math-inline">\varphi_{q^{-2}}</code>, which is never periodic on a nonzero element of nonzero weight when <code class="language-math math-inline">q > 1</code>, and the loop step <code class="language-math math-inline">\varphi_\zeta</code> with <code class="language-math math-inline">\zeta</code> of finite order <code class="language-math math-inline">\Omega</code>, for which <code class="language-math math-inline">\varphi_\zeta^{\Omega} = \mathrm{id}_A</code>. They use different weight gradings of <code class="language-math math-inline">A</code>. The steps act on <code class="language-math math-inline">A</code>, so they belong to the picture after transcription; the <a href="../../../../../en/quantum-observable-universe/#def:categorical-time">clock</a> of the category is the twist and needs neither <code class="language-math math-inline">A</code> nor a grading.</p>
 <p>When <code class="language-math math-inline">\mathbf{C}</code> is preadditive and <code class="language-math math-inline">\otimes</code> is additive in each variable, the <strong><dfn class="defterm" id="term-categorical-reeb-derivation">categorical Reeb derivation</dfn></strong> of <code class="language-math math-inline">\varphi_u</code> is the difference</p>
 <pre><code class="language-math math-display">\xi_u = \varphi_u - \mathrm{id}_A .</code></pre>
 <p>It kills the unit, <code class="language-math math-inline">\xi_u \circ \eta = 0</code>, annihilates the contact form, <code class="language-math math-inline">\varTheta \circ \xi_u = 0</code>, and satisfies the <strong>twisted Leibniz rule</strong></p>
@@ -98,7 +99,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:categorical-reeb-derivation</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Categorical Reeb derivation</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether</li><li>papers/quantum-observable-universe/blocks/def-categorical-time</li></ul></dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-categorical-reeb-derivation-su2</dd>
 <dt>tags</dt><dd><ul><li>reeb</li><li>derivation</li><li>observer-drift</li><li>contact-geometry</li></ul></dd>
 <dt>defines</dt><dd>categorical-reeb-derivation</dd>

@@ -17380,101 +17380,19 @@
       },
       "skos:prefLabel": [
         {
-          "@value": "information-theoretic time",
+          "@value": "step count",
           "@language": "en"
-        },
-        {
-          "@value": "الزمن المعلوماتي",
-          "@language": "ar"
-        },
-        {
-          "@value": "tiempo informacional",
-          "@language": "es"
-        },
-        {
-          "@value": "temps informationnel",
-          "@language": "fr"
-        },
-        {
-          "@value": "информационное время",
-          "@language": "ru"
-        },
-        {
-          "@value": "信息论时间",
-          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
-          "@value": "The **information-theoretic time** at aether deformation parameter $q$ is the cumulative Reeb operation count:",
+          "@value": "The **step count**, also called information-theoretic time, at aether deformation parameter $q$ is the number of Reeb operations:",
           "@language": "en"
-        }
-      ],
-      "skosxl:prefLabel": [
-        {
-          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-ar"
-        },
-        {
-          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-es"
-        },
-        {
-          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-fr"
-        },
-        {
-          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-ru"
-        },
-        {
-          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-zh"
         }
       ],
       "skos:notation": "information-theoretic-time",
       "skos:scopeNote": "Defined at def:information-theoretic-time (definition) in \"Mechanics of the Aether\", section \"The Reeb clock\"; Lean: qou:QOU.informationTheoreticTime.",
       "dcterms:source": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.md#def:information-theoretic-time"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-ar",
-      "@type": "skosxl:Label",
-      "skosxl:literalForm": {
-        "@value": "الزمن المعلوماتي",
-        "@language": "ar"
-      },
-      "fa:translationStatus": "unofficial"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-es",
-      "@type": "skosxl:Label",
-      "skosxl:literalForm": {
-        "@value": "tiempo informacional",
-        "@language": "es"
-      },
-      "fa:translationStatus": "unofficial"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-fr",
-      "@type": "skosxl:Label",
-      "skosxl:literalForm": {
-        "@value": "temps informationnel",
-        "@language": "fr"
-      },
-      "fa:translationStatus": "unofficial"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-ru",
-      "@type": "skosxl:Label",
-      "skosxl:literalForm": {
-        "@value": "информационное время",
-        "@language": "ru"
-      },
-      "fa:translationStatus": "unofficial"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/information-theoretic-time#label-zh",
-      "@type": "skosxl:Label",
-      "skosxl:literalForm": {
-        "@value": "信息论时间",
-        "@language": "zh"
-      },
-      "fa:translationStatus": "unofficial"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/inner-product-space",
@@ -25041,13 +24959,13 @@
       },
       "skos:prefLabel": [
         {
-          "@value": "observed spacetime value",
+          "@value": "observed pair ratio",
           "@language": "en"
         }
       ],
       "skos:definition": [
         {
-          "@value": "Let $\\mathbf{r}_z, \\mathbf{g}_z, \\mathbf{b}_z$ be the color tube coordinates at a point of Bring's surface. The **observed spacetime value** is the element of $\\mathbb{A}^1$ recovered from the color tube coordinates by the Vieta identity:",
+          "@value": "Let $\\mathbf{r}_z, \\mathbf{g}_z, \\mathbf{b}_z$ be the color tube coordinates at a point of Bring's surface. The **observed pair ratio** is the element of $\\mathbb{A}^1$ recovered from the color tube coordinates by the Vieta identity:",
           "@language": "en"
         }
       ],
@@ -31823,26 +31741,26 @@
       "fa:translationStatus": "unofficial"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/reeb-charge-circle",
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/reeb-time-loop",
       "@type": "skos:Concept",
       "skos:inScheme": {
         "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe"
       },
       "skos:prefLabel": [
         {
-          "@value": "charge circle",
+          "@value": "time loop",
           "@language": "en"
         }
       ],
       "skos:definition": [
         {
-          "@value": "The **charge circle** of the Reeb grading is the cyclic group of **charge steps**",
+          "@value": "The **time loop** of the Reeb grading is the cyclic group of **loop steps**",
           "@language": "en"
         }
       ],
-      "skos:notation": "reeb-charge-circle",
-      "skos:scopeNote": "Defined at def:reeb-charge-circle (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.Core.ReebStepReadings.chargeStep.",
-      "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-charge-circle.md#def:reeb-charge-circle"
+      "skos:notation": "reeb-time-loop",
+      "skos:scopeNote": "Defined at def:reeb-time-loop (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.Core.ReebStepReadings.chargeStep.",
+      "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-time-loop.md#def:reeb-time-loop"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/reeb-epsilon",

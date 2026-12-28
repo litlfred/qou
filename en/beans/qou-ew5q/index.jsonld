@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ew5q",
+  "dcterms:title": "Settle the q-beta structural-form, archimedean-remainder, scalar-LP and A3 cross-term premises",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-28T16:17:16Z",
+  "dcterms:modified": "2026-12-28T16:17:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ew5q--settle-the-q-beta-structural-form-archimedean-rema.md"
+  },
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are open:\n- QOU.BraidKnot.QbetaC3StructuralFormClass and QbetaC4StructuralFormClass (jones1985): 1 user each.\n- QOU.Interactions.ArchimedeanRemainderExponentialDecay (jones1987).\n- QOU.Interactions.ScalarLPProjection (boyd-vandenberghe-2004).\n- QOU.QBeta.SuperBerezinianA3Magnitude.A3CrossTermMagnitudeClosed (donagi-markman1994).\nFor each, decide whether it is a published result or a conjecture of this paper. Prove the published ones and discharge them. Derive, refute or track the conjectures. No measured values in proofs. Anything retired goes to fsh-guts.\n\n## 2026-12-28 16:17Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw)."
+}
