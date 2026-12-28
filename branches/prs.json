@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T08:18:39Z",
- "generatedBy": "preview-index.yml run 52254797684",
+ "generatedAt": "2026-12-28T08:35:55Z",
+ "generatedBy": "preview-index.yml run 52257807699",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-woydgz": {
+   "commit": "d27809c83b6fd0d734319917cb52bf50259cbd0e",
+   "builtAt": "2026-12-28T08:27:33Z",
+   "newPages": 48
+  },
   "claude-project-thread-3gjr5m": {
    "commit": "0329b68f76d4306f74feb316adf7948aed00f504",
    "builtAt": "2026-12-28T07:39:25Z",
@@ -34,6 +39,48 @@
   }
  },
  "prs": [
+  {
+   "number": 21246,
+   "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "bac73722536583a5b958420b0d80650eb90bc358",
+   "branch": "claude/pair-coordinates-20261228",
+   "updatedAt": "2026-12-28T08:31:16Z",
+   "createdAt": "2026-12-28T07:18:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21245,
+   "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "17519ab3f4a34e0437ae673235ad5d7beb7e97c2",
+   "branch": "claude/time-step-counts-20261228",
+   "updatedAt": "2026-12-28T08:30:13Z",
+   "createdAt": "2026-12-28T07:18:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21244,
+   "title": "Time 2 of 4: the fibre loop is the shadow of time; the thermal circle is a second circle",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "70859c4a8e9f296b7c258363262315fd608d58fe",
+   "branch": "claude/time-loop-shadow-20261228",
+   "updatedAt": "2026-12-28T08:24:25Z",
+   "createdAt": "2026-12-28T07:18:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
@@ -68,48 +115,6 @@
    "preview": "claude-project-thread-3gjr5m"
   },
   {
-   "number": 21246,
-   "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "bac73722536583a5b958420b0d80650eb90bc358",
-   "branch": "claude/pair-coordinates-20261228",
-   "updatedAt": "2026-12-28T07:34:54Z",
-   "createdAt": "2026-12-28T07:18:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21245,
-   "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "17519ab3f4a34e0437ae673235ad5d7beb7e97c2",
-   "branch": "claude/time-step-counts-20261228",
-   "updatedAt": "2026-12-28T07:34:53Z",
-   "createdAt": "2026-12-28T07:18:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21244,
-   "title": "Time 2 of 4: the fibre loop is the shadow of time; the thermal circle is a second circle",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "70859c4a8e9f296b7c258363262315fd608d58fe",
-   "branch": "claude/time-loop-shadow-20261228",
-   "updatedAt": "2026-12-28T07:34:52Z",
-   "createdAt": "2026-12-28T07:18:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21243,
    "title": "Time 1 of 4: the order of the braid word is the arrow; the mirror reverses the clock",
    "stage": "draft",
@@ -121,7 +126,8 @@
    "updatedAt": "2026-12-28T07:34:51Z",
    "createdAt": "2026-12-28T07:18:09Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "preview": "claude-project-thread-woydgz"
   },
   {
    "number": 21238,
@@ -311,20 +317,6 @@
    "branch": "claude/hadron-binding-example-2026-12-28",
    "updatedAt": "2026-12-28T01:02:43Z",
    "createdAt": "2026-12-28T01:02:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21097,
-   "title": "Annex re-audit: withdraw the unresolved-Lean-ref flag (qou-mba8)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6a83fc0a81b56ebe6941cb4495df24fd1d1ec529",
-   "branch": "claude/project-thread-7h87pd",
-   "updatedAt": "2026-12-28T00:50:35Z",
-   "createdAt": "2026-12-28T00:50:20Z",
    "author": "litlfred",
    "thread": {}
   },

@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T08:18:39Z",
+  "prov:generatedAtTime": "2026-12-28T08:35:55Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-woydgz/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-woydgz/_build-record.json"
+      },
+      "slug": "claude-project-thread-woydgz",
+      "branch": "claude/project-thread-woydgz",
+      "commit": "d27809c83b6fd0d734319917cb52bf50259cbd0e",
+      "builtAt": "2026-12-28T08:27:33Z",
+      "newPages": 48,
+      "pr": 21243,
+      "title": "Time 1 of 4: the order of the braid word is the arrow; the mirror reverses the clock"
+    },
     {
       "@id": "./claude-project-thread-3gjr5m/",
       "@type": [

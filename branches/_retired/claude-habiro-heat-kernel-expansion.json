@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-habiro-heat-kernel-expansion",
+  "branch": "claude/habiro-heat-kernel-expansion",
+  "pr": 21229,
+  "prClosedAt": "2026-12-28T07:10:02Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T08:28:21Z",
+    "commit": "7fce3166fa268c481af650b8187c580ce6b86764",
+    "base": "518facb83cf84eb86d7c93d57f285a65300a76bf",
+    "builder": "agent"
+  }
+}
