@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/docs-generation.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-kgqssd",
+    "sha": "2dfd6d25d1daf04ab9eac50e4031c13784fde016",
+    "pr": "claude/project-thread-kgqssd",
+    "run": "52245652190"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/docs-generation",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "docs-generation",
+      "title": "Documentation Generation Skill",
+      "description": "Generate and deploy documentation artifacts: TypeDoc schema docs, Lean doc-gen4, dependency graphs, schema manifests, and per-paper HTML/PDF/Markdown outputs.",
+      "instructionsPath": "skills/local/docs-generation.md",
+      "instructionLines": 259,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
