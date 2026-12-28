@@ -9,7 +9,8 @@ import Mathlib.Tactic.Linarith
 # Exactly one of a positive unit and its inverse exceeds one
 
 In a strictly ordered commutative ring, if `u * ui = 1`, `0 < u` and `u ≠ 1`, then exactly one
-of `u`, `ui` is `> 1`. Ring-first: no field, no division.
+of `u`, `ui` is `> 1`. When `1 < u`, the inverse lies in `(0, 1)` and `u - ui` is
+positive. Ring-first: no field, no division.
 -/
 
 namespace UnitGtOneDichotomy
@@ -30,6 +31,23 @@ theorem lt_one_of_one_lt {u ui : R} (h : u * ui = 1) (hu : 1 < u) : ui < 1 := by
   by_contra hn
   push_neg at hn
   nlinarith
+
+/-- If `1 < u` then `0 < ui`. -/
+theorem pos_of_one_lt {u ui : R} (h : u * ui = 1) (hu : 1 < u) : 0 < ui :=
+  inv_pos_of_mul h (one_pos.trans hu)
+
+/-- If `1 < u` then `0 < u - ui`. -/
+theorem sub_pos_of_one_lt {u ui : R} (h : u * ui = 1) (hu : 1 < u) : 0 < u - ui :=
+  sub_pos.mpr ((lt_one_of_one_lt h hu).trans hu)
+
+/-- If `1 < u` then `0 < ui < 1`. -/
+theorem pos_and_lt_one {u ui : R} (h : u * ui = 1) (hu : 1 < u) : 0 < ui ∧ ui < 1 :=
+  ⟨pos_of_one_lt h hu, lt_one_of_one_lt h hu⟩
+
+/-- If `1 < u` then `0 < ui < 1` and `0 < u - ui`. -/
+theorem bounds_of_one_lt {u ui : R} (h : u * ui = 1) (hu : 1 < u) :
+    0 < ui ∧ ui < 1 ∧ 0 < u - ui :=
+  ⟨pos_of_one_lt h hu, lt_one_of_one_lt h hu, sub_pos_of_one_lt h hu⟩
 
 /-- **Dichotomy.** Exactly one of `u` and `ui` exceeds `1`. -/
 theorem exactly_one_gt_one {u ui : R} (h : u * ui = 1) (hu : 0 < u) (h1 : u ≠ 1) :
