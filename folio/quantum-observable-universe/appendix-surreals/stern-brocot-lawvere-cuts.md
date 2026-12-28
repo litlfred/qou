@@ -16,6 +16,10 @@ the translation $x \mapsto 1 + x$, the mediant step $x \mapsto x/(1+x)$, and the
 2. *$\mathsf{J}^2 = 1$ and $\mathsf{J}\mathsf{L}\mathsf{J} = \mathsf{R}$.*
 3. *$\mathsf{R}_q \mathsf{L}_q^{\natural} \mathsf{R}_q = \mathsf{L}_q^{\natural} \mathsf{R}_q \mathsf{L}_q^{\natural}$ and $\mathsf{L}_q \mathsf{L}_q^{\natural} = q \cdot 1$.*
 
+4. *Start with the pair $(1, 1)$. A finite word in the letters $\mathsf{R}, \mathsf{L}$ is a product of these matrices, and it takes $(1,1)$ to a pair of coprime positive integers. For all integers $m, n \geq 1$ there is exactly one finite word whose pair $(a, b)$ satisfies $a/b = m/n$.*
+5. *Replace $\mathsf{R}, \mathsf{L}$ by $\mathsf{R}_q, \mathsf{L}_q$ with $q$ the variable of the ring $R[[q]]$ of power series. The word $w$ now gives a pair $(a_w, b_w)$ of polynomials, $b_w$ has constant term $1$, and $[w]_q = a_w / b_w \in R[[q]]$ is the $q$-deformed rational number of $w$. If two words begin with the same $N$ letters, their power series agree modulo $q^N$.*
+6. *Let $x, y > 0$ be elements of a linearly ordered commutative ring whose ratio is irrational: $nx = my$ for integers $m, n \geq 0$ only if $m = n = 0$. Then there is exactly one power series $[x/y]_q \in R[[q]]$ with this property: for every $N$ there is an interval with rational or infinite endpoints that contains $x/y$, such that $[w]_q \equiv [x/y]_q$ modulo $q^N$ for every word $w$ whose rational number lies in the interval.*
+
 *Over $\mathbb{Q}$, let $w \in \{\mathsf{L}, \mathsf{R}\}^{\mathbb{N}}$ be an infinite word and let $\begin{pmatrix} a_N & b_N \\ c_N & d_N \end{pmatrix} = \mathsf{L}\,w_0 \cdots w_{N-1}$. Then $a_N d_N - b_N c_N = 1$, the brackets $b_N/d_N$ are non-decreasing and the brackets $a_N/c_N$ are non-increasing in $N$ (at each step one of them is unchanged), and*
 
 $$
@@ -32,6 +36,6 @@ The staged cut of the second part is a [staged rational Lawvere cut](#thm:staged
 
 Stern–Brocot birthdays are not compatible with Conway's genetic arithmetic \cite{conway1976}. In the Stern–Brocot tree $1/3 = \{0 \mid 1/2\}$, so the genetic sum $1/3 + 1/3 = \{1/3 \mid 5/6\}$; the interval $(1/3, 5/6)$ contains no integer and contains $1/2$, while $2/3$ has no representation with denominator at most $2$. The least-denominator filler of the genetic gap is therefore $1/2 \neq 2/3$. Arithmetic on Stern–Brocot words requires a bilinear rather than genetic recursion.
 
-**Scope**
+**Sources**
 
-Enriched cuts are due to Lawvere \cite{lawvere1973}, the tree to Stern and Brocot, and the $q$-matrices to Morier-Genoud and Ovsienko. What is established here is the division-free matrix package over an arbitrary commutative ring, the counterexample, and the locatedness of every Stern–Brocot cut. That every positive rational is reached by exactly one finite word, and the stabilisation of $q$-deformed limits for irrational arguments, lie outside the results of this section.
+Enriched cuts are due to Lawvere \cite{lawvere1973}, the tree to Stern and Brocot, and the $q$-matrices, the $q$-deformed rational numbers and their stabilisation at irrational numbers to Morier-Genoud and Ovsienko. Items 1–6 hold over every commutative ring $R$ and use no division.

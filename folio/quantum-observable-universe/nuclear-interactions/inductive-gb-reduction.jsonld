@@ -23,7 +23,7 @@
     "normal-form",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.Interactions.inductive_gb_reduction_bound",
+  "leanRef": "qou:QOU.Interactions.inductive_gb_reduction_every_item",
   "text": "inductive-gb-reduction.md",
   "provenance": "authored"
 }
