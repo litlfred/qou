@@ -1,6 +1,5 @@
 ---
 # qou-h315
-$schema: bean/1.0.0
 title: Analytic machinery to discharge the M1>0 (CS)-margin input (hCS)
 status: todo
 type: feature
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T01:33:54Z
-updated_at: 2026-11-29T10:25:48Z
+updated_at: 2026-12-28T06:42:02Z
 parent: qou-m6dn
 ---
 
@@ -57,3 +56,8 @@ P(n) = (n(n−1)(n−2)/3)·[(1 2 n)]|J_n| (single JM element; P>0 ⇔ that coef
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-28 06:42Z: proposal to retire the Cauchy–Schwarz route (not yet done)
+'Prove Bloch group and Borel regulator results' found qou-tvok superseded. It only fed M_1 > 0, which is proved for every n ≥ 3 (m1_pos, litlfred/qou#20618, qou-k5r5 closed), and it would not prove qou-085a. It proposes scrapping qou-tvok and the other children of this bean that serve the same route. Scrapping waits for the owner's consent; nothing is scrapped yet.
