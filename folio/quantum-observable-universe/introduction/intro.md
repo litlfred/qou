@@ -181,7 +181,7 @@ exact algebra.
 Once the universe is written down, the everyday observations come back
 as precise requirements. Strands can be turned back on themselves,
 running backwards in time, and that becomes the requirement that every
-written-down object have a *dual*; a monoidal category in which every
+written-down object of finite rank have a *dual*; a monoidal category in which every
 object has one is called *rigid*, and a
 :refterm[rigid monoidal category]{#rigid-monoidal-category} is the
 setting the rest of the paper works in. Consistent
