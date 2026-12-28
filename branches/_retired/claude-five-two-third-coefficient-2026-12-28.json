@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-five-two-third-coefficient-2026-12-28",
+  "branch": "claude/five-two-third-coefficient-2026-12-28",
+  "pr": 21335,
+  "prClosedAt": "2026-12-28T18:21:22Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T18:54:55Z",
+    "commit": "bc087c3ce802f942a5cf4914a09108009ccc773a",
+    "base": "3a75027f2181c1c973e48796a3ff64efb42e0a7f",
+    "builder": "agent"
+  }
+}

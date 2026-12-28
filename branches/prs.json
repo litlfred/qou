@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T18:57:10Z",
- "generatedBy": "preview-index.yml run 52362948175",
+ "generatedAt": "2026-12-28T19:22:39Z",
+ "generatedBy": "preview-index.yml run 52367534724",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -35,20 +35,154 @@
  },
  "prs": [
   {
+   "number": 21358,
+   "title": "Super time: the Dirac operator that generates the clock, and when least action selects",
+   "stage": "ready",
+   "labels": [],
+   "head": "15299749c397490602dd576103ada2cdea7075e1",
+   "branch": "claude/project-thread-xf5u5g",
+   "updatedAt": "2026-12-28T19:22:22Z",
+   "createdAt": "2026-12-28T17:50:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
+   }
+  },
+  {
+   "number": 21369,
+   "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ccbc0b9cbd5dc12012e7875f1e3166082e2b055f",
+   "branch": "claude/three-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T19:20:32Z",
+   "createdAt": "2026-12-28T18:31:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21382,
+   "title": "Lean 4.35 port: second round of repairs, batch 2 (39 files)",
+   "stage": "draft",
+   "labels": [],
+   "head": "5ad9c54882f78df4655aa52e52ed4a5dc5ae2b1e",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T19:20:25Z",
+   "createdAt": "2026-12-28T19:20:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21378,
    "title": "Define the photon as a natural operator, with chart forms in one section",
    "stage": "draft",
    "labels": [
     "preview"
    ],
-   "head": "92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd",
+   "head": "975c7d158636b3260e719501b40b9e6af7978902",
    "branch": "claude/project-thread-ll301m",
-   "updatedAt": "2026-12-28T18:56:49Z",
+   "updatedAt": "2026-12-28T19:14:10Z",
    "createdAt": "2026-12-28T18:56:46Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
+   }
+  },
+  {
+   "number": 21334,
+   "title": "Use MathlibContrib for 268 more general Lean files",
+   "stage": "draft",
+   "labels": [],
+   "head": "ee10a07d7cde42b51b4d3bcf49ad3f37e51e4941",
+   "branch": "claude/project-thread-jap8e4-batch-2",
+   "updatedAt": "2026-12-28T19:14:08Z",
+   "createdAt": "2026-12-28T16:57:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
+   }
+  },
+  {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2026-12-28T19:06:33Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21380,
+   "title": "Refresh the audit of published theorems that Lean assumes",
+   "stage": "ready",
+   "labels": [],
+   "head": "17b325bb562916262a2fae20529466d1f7948e1c",
+   "branch": "claude/refresh-lean-external-inputs-2026-12-28",
+   "updatedAt": "2026-12-28T19:02:36Z",
+   "createdAt": "2026-12-28T19:02:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 21341,
+   "title": "N48 through the nucleon: the point reflection of the Borromean rings gives FCC",
+   "stage": "ready",
+   "labels": [],
+   "head": "4fc9024da93fd18a07cc64eef93264e2fa13dc38",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-28T19:01:46Z",
+   "createdAt": "2026-12-28T17:07:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
+   }
+  },
+  {
+   "number": 21311,
+   "title": "Surreal universes and the Reeb infinitesimal: a theorem, a corrected definition, and Conway's power series",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2d38acb32f81ec3f1db939c786b6b15cb5d69772",
+   "branch": "claude/surreal-premises",
+   "updatedAt": "2026-12-28T19:01:42Z",
+   "createdAt": "2026-12-28T16:01:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21350,
+   "title": "Define intention and observation in the category",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "733307e8148deaf65d84253cc2cc388ffe9b0d32",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2026-12-28T19:00:33Z",
+   "createdAt": "2026-12-28T17:24:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
    }
   },
   {
@@ -115,21 +249,6 @@
    }
   },
   {
-   "number": 21334,
-   "title": "Use MathlibContrib for 268 more general Lean files",
-   "stage": "draft",
-   "labels": [],
-   "head": "54756bc2c3abc9dc106127b9e1d356a40d905882",
-   "branch": "claude/project-thread-jap8e4-batch-2",
-   "updatedAt": "2026-12-28T18:43:59Z",
-   "createdAt": "2026-12-28T16:57:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
-   }
-  },
-  {
    "number": 21360,
    "title": "The pairing of two particles, and the observation chapter",
    "stage": "draft",
@@ -147,32 +266,6 @@
    }
   },
   {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2026-12-28T18:40:29Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21369,
-   "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
-   "stage": "draft",
-   "labels": [],
-   "head": "d5d74b1ee4b3ed28fbecd14ceae2e4f4c41c511b",
-   "branch": "claude/three-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T18:39:21Z",
-   "createdAt": "2026-12-28T18:31:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21374,
    "title": "Borromean word has least action among linking-free three-braids",
    "stage": "draft",
@@ -185,21 +278,6 @@
    "createdAt": "2026-12-28T18:38:59Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21343,
-   "title": "Existence of quantum observable universes for every unit q with q\u00b2 \u2260 1, with a finite model that has an invariant Haar integral",
-   "stage": "ready",
-   "labels": [],
-   "head": "19a66db93a65ce452be074685b8688b1057f0928",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T18:38:01Z",
-   "createdAt": "2026-12-28T17:08:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
   },
   {
    "number": 21368,
@@ -216,55 +294,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21370,
-   "title": "Prove Leitner's Definition 4.1.1 and Proposition 6.2.13 completely",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ecba56018877cbc02f1a81f5772ae02cc3e16843",
-   "branch": "claude/project-thread-e5cdx0-nk31",
-   "updatedAt": "2026-12-28T18:31:59Z",
-   "createdAt": "2026-12-28T18:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
-   "number": 21354,
-   "title": "Lean: the Murakami\u2013Yokota limit for complex u, and Theorem 3 of Riera\u2013Rodr\u00edguez",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "72a57da5e32ed2bcfc91884991e1cede1d83a96b",
-   "branch": "claude/project-thread-e5cdx0-nk29",
-   "updatedAt": "2026-12-28T18:31:28Z",
-   "createdAt": "2026-12-28T17:28:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
-   "number": 21358,
-   "title": "Super time: the Dirac operator that generates the clock, and when least action selects",
-   "stage": "ready",
-   "labels": [],
-   "head": "519b46e8362ed985b332597cbde3abfa361c85e2",
-   "branch": "claude/project-thread-xf5u5g",
-   "updatedAt": "2026-12-28T18:29:01Z",
-   "createdAt": "2026-12-28T17:50:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
    }
   },
   {
@@ -349,23 +378,6 @@
    }
   },
   {
-   "number": 21350,
-   "title": "Define intention and observation in the category",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "d68983ea248351e666ed1eb8ed3359c5e1ef4602",
-   "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2026-12-28T17:33:23Z",
-   "createdAt": "2026-12-28T17:24:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
-   }
-  },
-  {
    "number": 21320,
    "title": "Sixteen pages: one Lean theorem for every item",
    "stage": "merge",
@@ -429,35 +441,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21341,
-   "title": "N48 through the nucleon: the point reflection of the Borromean rings gives FCC",
-   "stage": "ready",
-   "labels": [],
-   "head": "5be457fe1f28400fb780a130a57f1a00452057d0",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-28T17:20:29Z",
-   "createdAt": "2026-12-28T17:07:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
-   }
-  },
-  {
-   "number": 21311,
-   "title": "Surreal universes and the Reeb infinitesimal: a theorem, a corrected definition, and Conway's power series",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "710199bcf7e11f8432b7df19cdc19d745aee234a",
-   "branch": "claude/surreal-premises",
-   "updatedAt": "2026-12-28T17:11:58Z",
-   "createdAt": "2026-12-28T16:01:55Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21346,
