@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-coloured-jones-connected-sum-volume",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:coloured-jones-connected-sum-volume",
+  "kind": "theorem",
+  "title": "Coloured Jones polynomials and the volume conjecture for connected sums",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",
+    "papers/quantum-observable-universe/blocks/thm-volume-conjecture-figure-eight-borromean",
+    "papers/quantum-observable-universe/blocks/thm-torus-knot-kashaev-invariants",
+    "papers/quantum-observable-universe/blocks/thm-volume-conjecture-five-two",
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-five-two-braid",
+    "papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity",
+    "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum"
+  ],
+  "cites": [
+    "references/murakami-murakami2001"
+  ],
+  "tags": [
+    "volume-conjecture",
+    "kashaev",
+    "coloured-jones",
+    "connected-sum",
+    "hyperbolic-volume"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.KashaevJones.volume_conjecture_connectedSums",
+  "text": "coloured-jones-connected-sum-volume.md",
+  "provenance": "authored"
+}

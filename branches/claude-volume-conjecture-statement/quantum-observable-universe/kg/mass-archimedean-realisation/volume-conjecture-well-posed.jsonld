@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-volume-conjecture-well-posed",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:volume-conjecture-well-posed",
+  "kind": "theorem",
+  "title": "The volume conjecture compares two invariants of a link, and it holds for the Borromean rings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hyperbolic-volume-topological-invariant",
+    "papers/quantum-observable-universe/blocks/thm-borromean-complement",
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-borromean-rings",
+    "papers/quantum-observable-universe/blocks/thm-volume-conjecture-figure-eight-borromean"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture"
+  ],
+  "cites": [
+    "references/garoufalidis-le-2011",
+    "references/vanderveen2008",
+    "references/culler1986"
+  ],
+  "tags": [
+    "volume-conjecture",
+    "hyperbolic-volume",
+    "borromean-rings",
+    "coloured-jones"
+  ],
+  "leanRef": "qou:QOU.VolumeConjecture.volume_conjecture_wellPosed",
+  "text": "volume-conjecture-well-posed.md",
+  "provenance": "authored"
+}
