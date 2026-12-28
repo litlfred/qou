@@ -61,8 +61,9 @@ separable algebra with the multiplication given by the evaluation, and `dim Hom(
 pairing and a copairing have loop `1` and the partial trace of the braiding is the identity. Second, over a commutative ring in which
 `2` is invertible, for an isomorphism `φ : g ⊗ g ⟶ 1`: if `g` braids trivially with itself, `φ` is associative and `1 ⊕ g` is a
 commutative separable algebra; if `φ` is associative, `1 ⊕ g` is a separable algebra, and it is commutative exactly when `g` braids
-trivially with itself. Third, in the Temperley–Lieb category at level `k`, `4 ∣ k`, over a commutative ring, `V_0 ⊕ V_k` exists and is
-a commutative separable algebra. -/
+trivially with itself. Third, in the Temperley–Lieb category at level `k`, `4 ∣ k`, over a commutative ring, the twist of `V_k` is the
+scalar `ι^(k²) A^(k(k+2)) = 1`, and `V_0 ⊕ V_k` exists and is a commutative separable algebra. The category is built from a Markov tower
+`T`; `TLSpinChainMarkovTrace.spinMarkovTower` is one for every invertible `q` with `δ = q + q⁻¹`. -/
 theorem type_d_algebra_level_k_every_item :
     (∀ {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C] [MonoidalPreadditive C] {K : Type w} [CommRing K] [Linear K C]
       [MonoidalLinear K C] [∀ X Y : C, Module.Finite K (X ⟶ Y)] [BraidedCategory C] {L : ℕ → C} {k : ℕ}, IsField K → 1 ≤ k →
@@ -85,6 +86,8 @@ theorem type_d_algebra_level_k_every_item :
       {A ι : K} (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (hι : ι ^ 2 = -1), 1 ≤ k → qint δ (k + 2) = 0 →
       (-A ^ 2) ^ (k + 2) = -1 → IsUnit (2 * ((k : K) + 2)) → 4 ∣ k →
       letI := braidedCategory (T := T) (hε := hε) hA hδ hι
+      (letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
+       BalancedCategory.twist (obj T hε hU k (by omega)) = (ι ^ (k * k) * A ^ (k * (k + 2))) • 𝟙 (obj T hε hU k (by omega))) ∧
       ι ^ (k * k) * A ^ (k * (k + 2)) = 1 ∧
       ∃ (B : TLMonObj T hε) (_ : MonObj B), IsCommMonObj B ∧ Separable B ∧
         IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega)) B fun l => if l = 0 ∨ l = Fin.last k then 1 else 0 := by
@@ -110,6 +113,6 @@ theorem type_d_algebra_level_k_every_item :
     exact ⟨OrderTwo.algebra φ hb ha, isPairingMul φ hb ha, OrderTwo.isCommMonObj φ hb ha (by rw [hβ, Category.id_comp]),
       OrderTwo.separable φ R hb ha⟩
   · intro K _ δ ε T hε k hU A ι hA hδ hι h1 h0 hz hℓ hk
-    exact ⟨twist_last hι hz hk, typeD_obj hU hA hδ hι h1 h0 hz hℓ hk⟩
+    exact ⟨twist_obj hA hδ hι hU k le_rfl, twist_last hι hz hk, typeD_obj hU hA hδ hι h1 h0 hz hℓ hk⟩
 
 end HeckeTemperleyLieb.KirillovOstrik
