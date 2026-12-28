@@ -2466,6 +2466,7 @@ import QCalculus.FaddeevSolutionSet
 import QCalculus.FigureEightRotated3DIndexConvention
 import QCalculus.FigureEightJumpConstants
 import QCalculus.FigureEightJumpSeries
+import QCalculus.FiveTwoJumpSeries
 import QCalculus.FigureEightStokesDeterminant
 import QCalculus.FiveTwoStokesColumn
 import QCalculus.FiveTwoStokesDeterminant
@@ -10976,6 +10977,7 @@ import QOU.Transcendental.MathlibExt.CauchyHeine.SlitLocal
 import QOU.Transcendental.MathlibExt.CauchyHeine.SectorsConj
 import QOU.Transcendental.MathlibExt.CauchyHeine.SeriesTail
 import QOU.Transcendental.MathlibExt.CauchyHeine.SeveralSeries
+import QOU.Transcendental.MathlibExt.CauchyHeine.BorelDefs
 import QOU.Transcendental.MathlibExt.StateHeight.ActionLine
 import QOU.Transcendental.MathlibExt.StateHeight.ConcaveBound
 import QOU.Transcendental.MathlibExt.StateHeight.Defs
@@ -17021,3 +17023,13 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.LfConj
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.QuotientSeries
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.Rates
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.RightHalf
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelMinus
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelPlus
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.CenterIm
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.FamilyReg
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpFamilies
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpMinus
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpPhase
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpPlus
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpSum
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.SmallNome
