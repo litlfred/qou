@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "0918ec96e5b21c74e5624e97091a0a5f025a0b88",
         "evidence": "Statement read against stable_iff and piece_le_iff (Fin (m+2), p(q^2+1)=1); proof steps follow raise/lower lemmas, sym_zero, alt_zero, sym_extract, alt_extract"
+      },
+      {
+        "field_hash": {
+          "md": "8b819c1db66e",
+          "ts": "c58e6c8be381",
+          "lean": "0c1f3d72afad",
+          "lean_statement": "71888ce90050"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }
