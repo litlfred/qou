@@ -77,6 +77,30 @@ theorem boundary_eq_surface (m n : ℕ) : boundary h v m n = surface h v m n := 
   | zero => simp [boundary, surface, col]
   | succ n ih => rw [surface, ← ih, strip_eq, boundary, boundary, col, col]; group
 
+section Map
+
+variable {H : Type*} [Group H] (f : G →* H)
+
+lemma map_row (j m : ℕ) : f (row h j m) = row (fun i j => f (h i j)) j m := by
+  induction m with
+  | zero => exact map_one f
+  | succ m ih => rw [row, row, map_mul, ih]
+
+lemma map_col (i n : ℕ) : f (col v i n) = col (fun i j => f (v i j)) i n := by
+  induction n with
+  | zero => exact map_one f
+  | succ n ih => rw [col, col, map_mul, ih]
+
+lemma map_cell (i j : ℕ) : f (cell h v i j) = cell (fun i j => f (h i j)) (fun i j => f (v i j)) i j := by
+  simp only [cell, map_mul, map_inv]
+
+/-- A homomorphism carries the boundary holonomy to the boundary holonomy of the image edges. -/
+lemma map_boundary (m n : ℕ) :
+    f (boundary h v m n) = boundary (fun i j => f (h i j)) (fun i j => f (v i j)) m n := by
+  simp only [boundary, map_mul, map_inv, map_row, map_col]
+
+end Map
+
 /-- If every cell has trivial holonomy, so does the boundary. -/
 theorem boundary_eq_one_of_flat (hf : ∀ i j, cell h v i j = 1) (m n : ℕ) :
     boundary h v m n = 1 := by

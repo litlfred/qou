@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-exchange-stokes-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:exchange-stokes-reading",
+  "kind": "remark",
+  "title": "Meetings as curvature, edges of a triangulation, and the Borromean word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exchange-stokes",
+    "papers/quantum-observable-universe/blocks/prop-braiding-dirac-twist-defect",
+    "papers/quantum-observable-universe/blocks/prop-crossed-module-inertia-central",
+    "papers/quantum-observable-universe/blocks/prop-gluing-criterion",
+    "papers/quantum-observable-universe/blocks/thm-borromean-word-minimal"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-exchange-stokes",
+  "cites": [
+    "references/yekutieli2015"
+  ],
+  "tags": [
+    "braiding",
+    "non-abelian-stokes",
+    "gluing-equations",
+    "borromean"
+  ],
+  "text": "exchange-stokes-reading.md",
+  "provenance": "authored"
+}
