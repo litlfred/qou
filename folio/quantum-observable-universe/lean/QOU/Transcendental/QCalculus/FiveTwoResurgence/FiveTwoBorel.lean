@@ -1,3 +1,4 @@
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.VolumeExpo
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdLead
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelPlus
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.BorelMinus
@@ -51,6 +52,8 @@ theorem fiveTwo_borel {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → �
       -- complex conjugation
       (∀ ζ ∈ Metric.ball (0 : ℂ) δ, B₂ ((starRingEnd ℂ) ζ) = (starRingEnd ℂ) (B₁ ζ) ∧
         B₄ ((starRingEnd ℂ) ζ) = (starRingEnd ℂ) (B₃ ζ)) ∧
+      -- the first singular point on the real axis is the volume of the knot complement, divided by `π`
+      -(2 * (expo z).re) = QOU.Knot.FiveTwoVolume.VOL_5_2 / Real.pi ∧
       -- the leading coefficient at the complex saddle point
       ((1 + exp (Real.pi * I * z)) ^ 3 = (1 + exp (Real.pi * I * z)) - 1 ∧
         b₁ 0 ^ 2 * (3 - 2 * (1 + exp (Real.pi * I * z))) = 1 + exp (Real.pi * I * z) ∧ b₁ 0 ≠ 0) ∧
@@ -88,7 +91,7 @@ theorem fiveTwo_borel {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → �
   obtain rfl : b₂ = _ := funext c2
   obtain rfl : b₄ = _ := funext c4
   refine ⟨r, Φ₁, Φ₂, Φ₃, Φ₄, B₁, B₂, B₃, B₄, b₁, b₃, r0, ⟨⟨f1, f2⟩, f3, f4⟩, ⟨g1, g2⟩, ⟨g3, g4⟩, fun ζ hζ => ⟨d2 ζ hζ, d4 ζ hζ⟩,
-    lead_coeff h hG' r0 g1.asymptotic, third_lead h hG hG' r0 g3.asymptotic,
+    expo_volume h, lead_coeff h hG' r0 g1.asymptotic, third_lead h hG hG' r0 g3.asymptotic,
     ⟨fun n => ?_, ?_⟩, fun s₀ s0 s1 => ?_⟩
   · obtain ⟨j1, ⟨j2, j3⟩, ⟨j4, j5⟩, j6, j7⟩ := QCalculus.FiveTwoStokesQSeries.jump_relations ℤ
     refine ⟨?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;>
