@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T18:54:16Z",
- "generatedBy": "preview-index.yml run 52362513035",
+ "generatedAt": "2026-12-28T18:57:10Z",
+ "generatedBy": "preview-index.yml run 52362948175",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-5nyo59": {
+   "commit": "8a727c9f15fc32385d33281df531cc34f0db9517",
+   "builtAt": "2026-12-28T18:53:05Z",
+   "newPages": 42
+  },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
    "builtAt": "2026-12-27T20:41:39Z",
@@ -30,6 +35,53 @@
  },
  "prs": [
   {
+   "number": 21378,
+   "title": "Define the photon as a natural operator, with chart forms in one section",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd",
+   "branch": "claude/project-thread-ll301m",
+   "updatedAt": "2026-12-28T18:56:49Z",
+   "createdAt": "2026-12-28T18:56:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
+   }
+  },
+  {
+   "number": 21376,
+   "title": "Which heavy partner of the top quark the strands allow",
+   "stage": "draft",
+   "labels": [],
+   "head": "79969ffc4a03516447f2b4235f310622e24191f4",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T18:55:56Z",
+   "createdAt": "2026-12-28T18:55:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21317,
+   "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
+   "stage": "ready",
+   "labels": [],
+   "head": "42b6e7812bdaadbc8ffcb2950aac2309b1580075",
+   "branch": "claude/project-thread-jap8e4",
+   "updatedAt": "2026-12-28T18:55:51Z",
+   "createdAt": "2026-12-28T16:07:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
+   }
+  },
+  {
    "number": 21352,
    "title": "Particle words: turns, photon vertices, and antiparticles",
    "stage": "draft",
@@ -44,7 +96,8 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
-   }
+   },
+   "preview": "claude-project-thread-5nyo59"
   },
   {
    "number": 20482,
@@ -70,21 +123,6 @@
    "branch": "claude/project-thread-jap8e4-batch-2",
    "updatedAt": "2026-12-28T18:43:59Z",
    "createdAt": "2026-12-28T16:57:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
-   }
-  },
-  {
-   "number": 21317,
-   "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
-   "stage": "draft",
-   "labels": [],
-   "head": "42b6e7812bdaadbc8ffcb2950aac2309b1580075",
-   "branch": "claude/project-thread-jap8e4",
-   "updatedAt": "2026-12-28T18:43:58Z",
-   "createdAt": "2026-12-28T16:07:44Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
