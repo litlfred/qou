@@ -32,7 +32,7 @@
     "generations",
     "galois"
   ],
-  "leanRef": "qou:QOU.StandardModel.CkmCouplingLinePositivity.marks_one_line",
+  "leanRef": "qou:QOU.Transcendental.StandardModel.CkmCouplingLine.ckm_positivity_bit_every_item",
   "text": "ckm-coupling-line-positivity-bit.md",
   "provenance": "authored"
 }

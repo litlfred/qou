@@ -29,7 +29,7 @@
     "ring-first",
     "key-result"
   ],
-  "leanRef": "qou:QOU.Observations.TauConnectorMonodromy.rho_tauR_einv_isConj_R3L",
+  "leanRef": "qou:QOU.Observations.TauConnectorMonodromy.lepton_connector_every_item",
   "text": "lepton-connector-monodromy.md",
   "provenance": "authored"
 }

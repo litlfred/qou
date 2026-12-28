@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/lem-topological-mass-eigenspace-decomp",
     "papers/quantum-observable-universe/blocks/lem-topological-mass-transient-localisation"
   ],
+  "leanRef": "qou:MathlibExt.AugmentedMassSplit.topological_mass_every_item",
   "leanVerified": true,
   "text": "topological-mass-proof.md",
   "provenance": "authored"

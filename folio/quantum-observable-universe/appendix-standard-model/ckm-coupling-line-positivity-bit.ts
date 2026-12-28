@@ -5,7 +5,7 @@ export default proposition({
   title: "Labelled weak strands, a positivity bit and an orientation mark exactly one coupling line",
   tracking: ["qou-juqp"],
   lean: {
-    ref: "qou:QOU.StandardModel.CkmCouplingLinePositivity.marks_one_line",
+    ref: "qou:QOU.Transcendental.StandardModel.CkmCouplingLine.ckm_positivity_bit_every_item",
     validation: "leanok",
   },
   uses: [
@@ -24,6 +24,7 @@ export default proposition({
     "galois",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.Transcendental.StandardModel.CkmCouplingLine.ckm_positivity_bit_every_item (QOU/Transcendental/StandardModel/CkmCouplingLineEveryItem.lean); before, it named marks_one_line only. The traces now lie in an ordered ring K and the root of unity in a ring that contains K. The older lemma positivity_not_galois_invariant asks for the root of unity inside the ordered ring, where there is none, so it says nothing and is not used. New: exactly two lines remain without one of the data, and the values at exp(2 pi i/5). Axioms propext, Classical.choice, Quot.sound at most. Issue #21388." },
     {
       kind: "status",
       date: "2026-12-28",

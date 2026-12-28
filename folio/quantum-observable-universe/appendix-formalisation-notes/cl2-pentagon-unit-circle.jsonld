@@ -24,7 +24,7 @@
     "clausen",
     "five-term-relation"
   ],
-  "leanRef": "qou:QOU.Archimedean.Cl2PentagonUnitCircle.pentagonSum_eq",
+  "leanRef": "qou:QOU.Archimedean.Cl2PentagonUnitCircle.cl2_pentagon_every_item",
   "text": "cl2-pentagon-unit-circle.md",
   "provenance": "authored"
 }
