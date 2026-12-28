@@ -12,3 +12,10 @@ The class WenzlCriterion in MathlibExt/PNeqNpEquivalence.lean (wenzl1988; 2 user
 
 ## 2026-12-28 14:01Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).
+
+## 2026-12-28: done on a local branch, waiting for the owner's card (session_01Qmmkt9PdEQ9PEGgumienYD)
+- WenzlCriterion had a free predicate. Removed with semisimple_of_one_lt, wenzlCriterion_of_one_lt, semisimple_of_one_lt_unconditional, wenzlCriterion_hecke.
+- New: isSemisimpleRing_hecke_of_isUnit (commutative ring), isSemisimpleRing_hecke_of_wenzlGeneric (field), counting_faithfulness_hecke; counting_faithfulness_of_one_lt moves to HeckeSemisimpleReal, about the Hecke algebras themselves.
+- Review PASS after comment corrections; ratchet clean one comment-only commit earlier; Lean builds. Patch: project files wenzl-criterion/wenzl-criterion.patch.
+- On approval: owner-rulings row, issue, merge main, rerun ratchet, KG and preflight, PR.
+- Seen, not done: stale comments in SkeinObservationBridge, QIntegerFactorial, HeckeH3Characters, HeckeH3BlockRep, HeckeH3Wedderburn; quantum-observable-universe-exists.lean equates WenzlGeneric over a ring with semisimplicity (needs units).
