@@ -15,7 +15,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-28",
-      body: "Bean qou-8tjd. Lean: `QOU/BraidsAndKnots/FakeDegreeParity.lean` (`exists_completion`, `opposite_parity_tableaux`, `abs_sum_sign_lt_card`, `euler_ne_concentrated`, `mem_tableaux`, `euler_tableaux_ne_concentrated`, `two_two_euler_tableaux`), sorry-free, axioms propext, Classical.choice, Quot.sound. The statement also follows from the classification of realised major index values in billey-konvalinka-swanson2020; the proof here is independent of it.",
+      body: "Added on owner card 2026-12-28 12:56:11Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgDXLkrLuwNJmC1NLLJthseM), verbatim option \"Open it, update remark later\" on \"Add the fake-degree parity proposition to the paper?\"; docs/coordination/owner-rulings.md. Bean qou-8tjd. Lean: `QOU/BraidsAndKnots/FakeDegreeParity.lean` (`exists_completion`, `opposite_parity_tableaux`, `abs_sum_sign_lt_card`, `euler_ne_concentrated`, `mem_tableaux`, `euler_tableaux_ne_concentrated`, `two_two_euler_tableaux`), sorry-free, axioms propext, Classical.choice, Quot.sound. The statement also follows from the classification of realised major index values in billey-konvalinka-swanson2020; the proof here is independent of it.",
     },
   ],
 });
