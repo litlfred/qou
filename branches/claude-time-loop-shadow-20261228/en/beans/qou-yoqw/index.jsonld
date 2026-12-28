@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yoqw",
+  "dcterms:title": "Prove the DPP descent, Bring triangulation and SU(2)-emergence premises",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-28T14:27:47Z",
+  "dcterms:modified": "2026-12-28T14:27:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yoqw--prove-the-dpp-descent-bring-triangulation-and-su2.md"
+  },
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are still open:\n- QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence (ivanov-olshanski2003, johansson2001): 2 users.\n- CentralExtension.Cech.TriSurface.BringCurveRealisesTriangulation (broughton1991, edge1978).\n- QOU.SU2EmergenceDaggerUnitarity (woronowicz1987).\n- QOU.SU2EmergenceVolumeDeterminant (maclane1971).\nFor each, prove it in Lean and discharge it in its users, or correct or refute the statement.\n\n## 2026-12-28 14:28Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo)."
+}

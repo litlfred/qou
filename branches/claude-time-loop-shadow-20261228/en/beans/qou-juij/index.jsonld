@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-juij",
+  "dcterms:title": "Settle the surreal-appendix premises (Conway/Ehrlich/Robinson/Kashaev) and the Reeb ε premises",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T13:27:34Z",
+  "dcterms:modified": "2026-12-28T14:27:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-juij--settle-the-surreal-appendix-premises-conwayehrlich.md"
+  },
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are open and name a source:\n- QOU.AppendixSurreals.{ArchimedeanIsStandardPart, HahnSubstrate, KashaevSurreal, OnPModularHecke}: 2 users each, in QOU/Observations/Conjectures.lean.\n- QOU.AlgebraicSubstrate.{ReebPositive, ArchimedeanInfinitesimal}: 0 users, in reeb-epsilon.lean and QOU/BringsSurface/ReebEpsilon.lean.\nFor each one, decide whether it states a published theorem (then prove it in Lean and discharge it) or is a conjecture of this paper (then derive or refute it, or mark it as a conjecture with a tracking bean).\n\n## 2026-12-28 13:28Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).\n\n\n\n## 2026-12-28 14:28Z: done (owner card pending)\nOn branch claude/surreal-premises, not pushed; bundle in /mnt/project-files/work/surreal-premises/.\n- HahnSubstrate: a published result (Conway), proved for the surreal numbers.\n- ArchimedeanIsStandardPart: false near q = 1. It is replaced by a theorem, and the class is to be retired.\n- ReebPositive and ArchimedeanInfinitesimal: their fields never mention ε, and the paper's claims behind them are false. ε is now defined as a scalar, with a proved proposition on how the derivation acts.\n- KashaevSurreal: this is the volume conjecture. It is proved for the figure-eight expansion and open in general, so it needs no new bean.\n- OnPModularHecke: refuted whenever there is one cell on one strand.\nClose this bean when the PR merges."
+}
