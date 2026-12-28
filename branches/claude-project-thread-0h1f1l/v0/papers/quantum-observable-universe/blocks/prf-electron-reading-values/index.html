@@ -71,7 +71,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   \mathrm{tr}_M(\sigma_0\sigma_1\sigma_0^2) = \mathrm{tr}_M(\sigma_0^3\,\sigma_1) .</code></pre>
 <p>The quadratic relation reduces the powers to <code class="language-math math-inline">\sigma_0^2 = h\,\sigma_0 + 1</code> and <code class="language-math math-inline">\sigma_0^3 = (h^2 + 1)\,\sigma_0 + h</code>, and the Markov rules then remove <code class="language-math math-inline">\sigma_1</code> at the cost of a factor <code class="language-math math-inline">z</code>. This gives</p>
 <pre><code class="language-math math-display">  \mathrm{tr}_M(\Delta) = z\,(h z + 1), \qquad \mathrm{tr}_M(\Delta\,\sigma_0) = z\,\bigl( (h^2 + 1)\,z + h \bigr) .</code></pre>
-<p>With <code class="language-math math-inline">z = q^3/(q^2+1)</code> one has <code class="language-math math-inline">h z = q^2(q^2-1)/(q^2+1)</code>, so <code class="language-math math-inline">h z + 1 = (q^4+1)/(q^2+1)</code>, which is the first value. For the second, <code class="language-math math-inline">(h^2 + 1)\,z + h = \bigl( q(q^4 - q^2 + 1) + q^{-1}(q^4 - 1) \bigr)/(q^2+1) = (q^6 + q^2 - 1)/(q\,(q^2+1))</code>, and multiplying by <code class="language-math math-inline">z</code> gives the stated fraction.</p>
+<p>It remains to clear <code class="language-math math-inline">q^2+1</code>, using <code class="language-math math-inline">(q^2+1)\,z = q^3</code> and <code class="language-math math-inline">q\,q^{-1} = 1</code>. Multiplying the two brackets by <code class="language-math math-inline">q^2+1</code> gives</p>
+<pre><code class="language-math math-display">  (q^2+1)(h z + 1) = q^3 h + q^2 + 1 = q^4 + 1, \qquad
+  (q^2+1)\bigl( (h^2+1)\,z + h \bigr) = q^3 (h^2+1) + (q^2+1)\,h = q^{-1}\,(q^6 + q^2 - 1) .</code></pre>
+<p>The remaining factor <code class="language-math math-inline">z</code> takes the second copy of <code class="language-math math-inline">q^2+1</code> and becomes <code class="language-math math-inline">q^3</code>. The products are <code class="language-math math-inline">q^3 (q^4+1)</code> and <code class="language-math math-inline">q^2 (q^6 + q^2 - 1)</code>, as stated.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwu",
+  "dcterms:title": "Conway's rule as a circuit of Toffoli gates; one Lean theorem for the q-Game of Life",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T19:45:00Z",
+  "dcterms:modified": "2026-12-28T19:45:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwu.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21385\n\nPages: information-theory/q-game-of-life.\n\n## Done when\n- [ ] The page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged."
+}

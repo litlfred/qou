@@ -25976,8 +25976,8 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-matrices-proof.md",
-          "bytes": 774,
-          "size": "774 B"
+          "bytes": 789,
+          "size": "789 B"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-matrices-proof.ts",
@@ -25986,18 +25986,18 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-matrices.jsonld",
-          "bytes": 879,
-          "size": "879 B"
+          "bytes": 881,
+          "size": "881 B"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-matrices.md",
-          "bytes": 718,
-          "size": "718 B"
+          "bytes": 754,
+          "size": "754 B"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing-matrices.ts",
-          "bytes": 437,
-          "size": "437 B"
+          "bytes": 439,
+          "size": "439 B"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/categorical-pairing.jsonld",
@@ -35611,12 +35611,12 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.md",
-          "bytes": 1081,
-          "size": "1.1 KB"
+          "bytes": 1811,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.ts",
-          "bytes": 2295,
+          "bytes": 2297,
           "size": "2.2 KB"
         },
         {
@@ -59535,6 +59535,11 @@
           "size": "4.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/HeckePlaneReading.lean",
+          "bytes": 5838,
+          "size": "5.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/HermiteFract.lean",
           "bytes": 6941,
           "size": "6.8 KB"
@@ -61390,6 +61395,11 @@
           "size": "13.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/MarkovTraceReading.lean",
+          "bytes": 7535,
+          "size": "7.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/MatrixCoefficientBialgebra.lean",
           "bytes": 6754,
           "size": "6.6 KB"
@@ -62475,9 +62485,9 @@
           "size": "10.0 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/MathlibExt/PairingMatrix.lean",
-          "bytes": 3580,
-          "size": "3.5 KB"
+          "path": "quantum-observable-universe/lean/MathlibExt/PairingInBases.lean",
+          "bytes": 7187,
+          "size": "7.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/PairwiseCumulantVanishing.lean",
@@ -65766,8 +65776,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/ThreeStrandPairs.lean",
-          "bytes": 9866,
-          "size": "9.6 KB"
+          "bytes": 15023,
+          "size": "14.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/ThreeSymmetric.lean",
@@ -67351,7 +67361,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1076295,
+          "bytes": 1076342,
           "size": "1.0 MB"
         },
         {
@@ -80365,11 +80375,6 @@
           "size": "5.7 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/ElectronReading.lean",
-          "bytes": 7748,
-          "size": "7.6 KB"
-        },
-        {
           "path": "quantum-observable-universe/lean/QOU/FieldWithOneElement/ProjectiveCount.lean",
           "bytes": 3117,
           "size": "3.0 KB"
@@ -83296,8 +83301,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BreitWheelerProduct.lean",
-          "bytes": 31453,
-          "size": "30.7 KB"
+          "bytes": 32197,
+          "size": "31.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BridgeAActionSector.lean",
@@ -94736,8 +94741,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/PhotonReading.lean",
-          "bytes": 7000,
-          "size": "6.8 KB"
+          "bytes": 2192,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/BarInvolutionCosymmetryFolding.lean",
@@ -248656,8 +248661,8 @@
         },
         {
           "path": "quantum-observable-universe/pair-production/electron-reads-photon-pair-proof.md",
-          "bytes": 1619,
-          "size": "1.6 KB"
+          "bytes": 3611,
+          "size": "3.5 KB"
         },
         {
           "path": "quantum-observable-universe/pair-production/electron-reads-photon-pair-proof.ts",
@@ -248671,8 +248676,8 @@
         },
         {
           "path": "quantum-observable-universe/pair-production/electron-reads-photon-pair.md",
-          "bytes": 1428,
-          "size": "1.4 KB"
+          "bytes": 1842,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/pair-production/electron-reads-photon-pair.ts",
@@ -249036,8 +249041,8 @@
         },
         {
           "path": "quantum-observable-universe/pair-production/photon-pair-words-proof.md",
-          "bytes": 1393,
-          "size": "1.4 KB"
+          "bytes": 1714,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/pair-production/photon-pair-words-proof.ts",
@@ -251271,8 +251276,8 @@
         },
         {
           "path": "quantum-observable-universe/photon-observation/electron-photon-reading.jsonld",
-          "bytes": 896,
-          "size": "896 B"
+          "bytes": 906,
+          "size": "906 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/electron-photon-reading.md",
@@ -251281,8 +251286,8 @@
         },
         {
           "path": "quantum-observable-universe/photon-observation/electron-photon-reading.ts",
-          "bytes": 435,
-          "size": "435 B"
+          "bytes": 445,
+          "size": "445 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/electron-reading-values-proof.jsonld",
@@ -251291,8 +251296,8 @@
         },
         {
           "path": "quantum-observable-universe/photon-observation/electron-reading-values-proof.md",
-          "bytes": 908,
-          "size": "908 B"
+          "bytes": 1038,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/photon-observation/electron-reading-values-proof.ts",
@@ -251301,23 +251306,23 @@
         },
         {
           "path": "quantum-observable-universe/photon-observation/electron-reading-values.jsonld",
-          "bytes": 980,
-          "size": "980 B"
+          "bytes": 990,
+          "size": "990 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/electron-reading-values.md",
-          "bytes": 595,
-          "size": "595 B"
+          "bytes": 656,
+          "size": "656 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/electron-reading-values.ts",
-          "bytes": 473,
-          "size": "473 B"
+          "bytes": 483,
+          "size": "483 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/joined-photon-representative.jsonld",
-          "bytes": 974,
-          "size": "974 B"
+          "bytes": 985,
+          "size": "985 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/joined-photon-representative.md",
@@ -251326,8 +251331,8 @@
         },
         {
           "path": "quantum-observable-universe/photon-observation/joined-photon-representative.ts",
-          "bytes": 468,
-          "size": "468 B"
+          "bytes": 479,
+          "size": "479 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/observation-by-a-photon.jsonld",
@@ -251486,18 +251491,18 @@
         },
         {
           "path": "quantum-observable-universe/photon-observation/photon-seen-by-some-reading.jsonld",
-          "bytes": 920,
-          "size": "920 B"
+          "bytes": 931,
+          "size": "931 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/photon-seen-by-some-reading.md",
-          "bytes": 543,
-          "size": "543 B"
+          "bytes": 527,
+          "size": "527 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/photon-seen-by-some-reading.ts",
-          "bytes": 451,
-          "size": "451 B"
+          "bytes": 462,
+          "size": "462 B"
         },
         {
           "path": "quantum-observable-universe/photon-observation/photon-visibility-intro.jsonld",

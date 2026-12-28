@@ -38,7 +38,7 @@
     "electron",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.ElectronReading.electron_values",
+  "leanRef": "qou:MathlibExt.MarkovTraceReading.electron_values",
   "text": "electron-reading-values.md",
   "provenance": "authored"
 }
@@ -82,11 +82,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-electron-reading-values</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:electron-reading-values">en/quantum-observable-universe/#prop:electron-reading-values</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.2.5</span> <strong>The two numbers for the Markov trace.</strong> Let <code class="language-math math-inline">K</code> be a field with an element <code class="language-math math-inline">q</code> such that <code class="language-math math-inline">q \neq 0</code> and <code class="language-math math-inline">q^2 + 1 \neq 0</code>, and put <code class="language-math math-inline">z = q^3/(q^2+1)</code>. Let <code class="language-math math-inline">\mathrm{tr}_M</code> be a cyclic linear functional on a <code class="language-math math-inline">K</code>-algebra containing <code class="language-math math-inline">\sigma_0, \sigma_1</code>, with</p>
+<p><span class="fa-block-kind">Proposition II.2.5</span> <strong>The two numbers for the Markov trace.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with a unit <code class="language-math math-inline">q</code>, and let <code class="language-math math-inline">z \in R</code> satisfy <code class="language-math math-inline">(q^2+1)\,z = q^3</code>. Let <code class="language-math math-inline">\mathrm{tr}_M</code> be a cyclic linear functional on an <code class="language-math math-inline">R</code>-algebra containing <code class="language-math math-inline">\sigma_0, \sigma_1</code>, with</p>
 <pre><code class="language-math math-display">  \sigma_0^2 = (q - q^{-1})\,\sigma_0 + 1, \qquad \mathrm{tr}_M(\sigma_0) = \mathrm{tr}_M(\sigma_1) = z, \qquad \mathrm{tr}_M(\sigma_0\sigma_1) = z\,\mathrm{tr}_M(\sigma_0) .</code></pre>
 <p>Then for <code class="language-math math-inline">\Delta = \sigma_0\sigma_1\sigma_0</code>,</p>
-<pre><code class="language-math math-display">  \mathrm{tr}_M(\Delta) = \frac{q^3\,(q^4 + 1)}{(q^2+1)^2} , \qquad
-  \mathrm{tr}_M(\Delta\,\sigma_0) = \frac{q^2\,(q^6 + q^2 - 1)}{(q^2+1)^2} .</code></pre>
+<pre><code class="language-math math-display">  (q^2+1)^2\,\mathrm{tr}_M(\Delta) = q^3\,(q^4 + 1) , \qquad
+  (q^2+1)^2\,\mathrm{tr}_M(\Delta\,\sigma_0) = q^2\,(q^6 + q^2 - 1) .</code></pre>
+<p>When <code class="language-math math-inline">q^2+1</code> is a unit, <code class="language-math math-inline">z = q^3/(q^2+1)</code> and both values may be divided by <code class="language-math math-inline">(q^2+1)^2</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -100,7 +101,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-electron-photon-reading</li><li>papers/quantum-observable-universe/blocks/def-electron-knot</li><li>papers/quantum-observable-universe/blocks/rem-markov-disambiguation</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-electron-reading-values</dd>
 <dt>tags</dt><dd><ul><li>photon</li><li>observation</li><li>pairing</li><li>electron</li><li>markov-trace</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.ElectronReading.electron_values</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.MarkovTraceReading.electron_values</dd>
 <dt>text</dt><dd>electron-reading-values.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

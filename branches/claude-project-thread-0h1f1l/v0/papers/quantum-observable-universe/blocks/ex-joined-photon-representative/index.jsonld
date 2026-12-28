@@ -25,7 +25,7 @@
     "pairing",
     "electron"
   ],
-  "leanRef": "qou:QOU.PhotonReading.representative_matters",
+  "leanRef": "qou:MathlibExt.HeckePlaneReading.representative_matters",
   "text": "joined-photon-representative.md",
   "provenance": "authored"
 }

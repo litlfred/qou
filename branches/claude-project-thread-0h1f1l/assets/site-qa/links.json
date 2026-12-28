@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 19776,
+ "pages": 19805,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -171,6 +171,38 @@
    "href": "../assets/bean-page.js"
   },
   {
+   "page": "en/beans/qou-elws/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-elws/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-elwt/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-elwt/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-elwu/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-elwu/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-elwv/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-elwv/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
    "page": "en/beans/qou-jn16/index.html",
    "href": "../assets/bean-page.css"
   },
@@ -195,6 +227,14 @@
    "href": "../qou-imr0/"
   },
   {
+   "page": "en/beans/qou-kvok/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-kvok/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
    "page": "en/beans/qou-lei1/index.html",
    "href": "../assets/bean-page.css"
   },
@@ -216,6 +256,30 @@
   },
   {
    "page": "en/beans/qou-lei1/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-lgej/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-lgej/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-lgej/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-lgej/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-lgej/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-lgej/index.html",
    "href": "../qou-5vkl/"
   },
   {

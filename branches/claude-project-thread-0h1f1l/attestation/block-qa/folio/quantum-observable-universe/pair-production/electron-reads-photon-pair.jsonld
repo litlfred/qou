@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/electron-reads-photon-pair.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-0h1f1l",
+    "sha": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
+    "pr": "claude/project-thread-0h1f1l",
+    "run": "52360347095"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/electron-reads-photon-pair",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/electron-reads-photon-pair",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/electron-reads-photon-pair (folio/quantum-observable-universe/pair-production/electron-reads-photon-pair), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/electron-reads-photon-pair.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

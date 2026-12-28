@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/c61da98300c241db631f9a5fd2d8867e14389489",
-  "sourceCommitSha": "c61da98300c241db631f9a5fd2d8867e14389489",
-  "sourceTree": "0c73554f445c3129eca321c93ea37802ae9cd495",
-  "sourceCommitAt": "2026-12-28T17:58:41Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
+  "sourceCommitSha": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
+  "sourceTree": "461b2d728f9dbe23d0d754906f83c8a433688874",
+  "sourceCommitAt": "2026-12-28T18:39:59Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5256,
+    "QaAttestation": 5267,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -45651,6 +45651,96 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/bent-process-bijection",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/bent-process-bijection",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/bent-process-bijection (folio/quantum-observable-universe/pair-production/bent-process-bijection), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/bent-process-bijection.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/electron-reads-photon-pair",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/electron-reads-photon-pair",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/electron-reads-photon-pair (folio/quantum-observable-universe/pair-production/electron-reads-photon-pair), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/electron-reads-photon-pair.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/exchange-parity",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/exchange-parity",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/exchange-parity (folio/quantum-observable-universe/pair-production/exchange-parity), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/exchange-parity.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/pair-absorption",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/pair-absorption",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/pair-absorption (folio/quantum-observable-universe/pair-production/pair-absorption), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/pair-absorption.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/pair-carries-product",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/pair-carries-product",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/pair-carries-product (folio/quantum-observable-universe/pair-production/pair-carries-product), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/pair-carries-product.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/pair-inactive",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/pair-inactive",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/pair-inactive (folio/quantum-observable-universe/pair-production/pair-inactive), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/pair-inactive.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/pair-partner-inverse",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/pair-partner-inverse",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/pair-partner-inverse (folio/quantum-observable-universe/pair-production/pair-partner-inverse), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/pair-partner-inverse.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/pair-total-charge",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/pair-total-charge",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/pair-total-charge (folio/quantum-observable-universe/pair-production/pair-total-charge), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/pair-total-charge.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/pair-transcription",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/pair-transcription",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/pair-transcription (folio/quantum-observable-universe/pair-production/pair-transcription), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/pair-transcription.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/pair-production/photon-pair-words",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/pair-production/photon-pair-words",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/pair-production/photon-pair-words (folio/quantum-observable-universe/pair-production/photon-pair-words), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/pair-production/photon-pair-words.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/particles-defined/archimedean-chirality",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/particles-defined/archimedean-chirality",
@@ -46116,6 +46206,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/photon-observation/electron-reading-values (folio/quantum-observable-universe/photon-observation/electron-reading-values), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/photon-observation/electron-reading-values.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/photon-observation/joined-photon-representative",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/photon-observation/joined-photon-representative",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/photon-observation/joined-photon-representative (folio/quantum-observable-universe/photon-observation/joined-photon-representative), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/photon-observation/joined-photon-representative.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54312,7 +54411,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 58343,
+      "fileCount": 58344,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54543,7 +54642,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5256,
+      "fileCount": 5267,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54717,7 +54816,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 31100,
+      "fileCount": 31101,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -70575,8 +70674,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-0h1f1l",
-    "sha": "c61da98300c241db631f9a5fd2d8867e14389489",
+    "sha": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
     "pr": "claude/project-thread-0h1f1l",
-    "run": "52354085786"
+    "run": "52360347095"
   }
 }
