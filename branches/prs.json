@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T14:31:03Z",
- "generatedBy": "preview-index.yml run 52315591370",
+ "generatedAt": "2026-12-28T14:43:02Z",
+ "generatedBy": "preview-index.yml run 52317732865",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-pair-coordinates-20261228": {
+   "commit": "479dc8a542be90b072358ca9a9642a78e92f6dcc",
+   "builtAt": "2026-12-28T14:32:28Z",
+   "newPages": 24
+  },
   "claude-time-step-counts-20261228": {
    "commit": "2a23eb455c0a9d4fa500dc83e14794c236165ab4",
    "builtAt": "2026-12-28T14:19:11Z",
@@ -35,6 +40,81 @@
  },
  "prs": [
   {
+   "number": 21296,
+   "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
+   "stage": "draft",
+   "labels": [],
+   "head": "6d3803aa16b178b467e454be261e3fef1f99a7c2",
+   "branch": "claude/project-thread-8i0qd2",
+   "updatedAt": "2026-12-28T14:40:31Z",
+   "createdAt": "2026-12-28T13:26:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
+   }
+  },
+  {
+   "number": 21294,
+   "title": "Lean 4.35 port: fix parked analysis files, second half",
+   "stage": "draft",
+   "labels": [],
+   "head": "54fb69fa480bdec8b6ed7f8b4eba34972eeb3301",
+   "branch": "claude/project-thread-n18hsm",
+   "updatedAt": "2026-12-28T14:39:16Z",
+   "createdAt": "2026-12-28T13:25:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
+   }
+  },
+  {
+   "number": 21295,
+   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
+   "stage": "draft",
+   "labels": [],
+   "head": "23eba1d650824f0c3b606ef51626114f1b09758e",
+   "branch": "claude/lean435-endo-categories-2026-12-28",
+   "updatedAt": "2026-12-28T14:37:51Z",
+   "createdAt": "2026-12-28T13:25:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
+  {
+   "number": 20368,
+   "title": "pre-transcription baseline: record the 15 card-admitted modules, shrink 25 drained rows",
+   "stage": "ready",
+   "labels": [],
+   "head": "c99cc475350b0e17b4fd56a7b766922d1b81b0c5",
+   "branch": "claude/pretx-admitted-rows-2026-12-27",
+   "updatedAt": "2026-12-28T14:36:59Z",
+   "createdAt": "2026-12-27T02:42:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "stage": "draft",
+   "labels": [],
+   "head": "31204eff3985e07525d8c142e2430484367e58bb",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T14:36:47Z",
+   "createdAt": "2026-12-28T13:10:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
    "number": 21245,
    "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two",
    "stage": "merge",
@@ -49,66 +129,6 @@
    "author": "litlfred",
    "thread": {},
    "preview": "claude-time-step-counts-20261228"
-  },
-  {
-   "number": 21296,
-   "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
-   "stage": "draft",
-   "labels": [],
-   "head": "2e56f228ec10ed9538e579e264a1efec1bad4031",
-   "branch": "claude/project-thread-8i0qd2",
-   "updatedAt": "2026-12-28T14:29:39Z",
-   "createdAt": "2026-12-28T13:26:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
-   }
-  },
-  {
-   "number": 21295,
-   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
-   "stage": "draft",
-   "labels": [],
-   "head": "1095da07daf5fc6efca17521a4eae440ea5dff6d",
-   "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T14:28:41Z",
-   "createdAt": "2026-12-28T13:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
-   }
-  },
-  {
-   "number": 21294,
-   "title": "Lean 4.35 port: fix parked analysis files, second half",
-   "stage": "draft",
-   "labels": [],
-   "head": "1272ec6063d6f110edc35b99e38b03788b7b9513",
-   "branch": "claude/project-thread-n18hsm",
-   "updatedAt": "2026-12-28T14:28:38Z",
-   "createdAt": "2026-12-28T13:25:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
-   }
-  },
-  {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
-   "stage": "draft",
-   "labels": [],
-   "head": "10c4fb58866e0fbedf4ba6c5118337d353495c9b",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T14:27:28Z",
-   "createdAt": "2026-12-28T13:10:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
-   }
   },
   {
    "number": 21297,
@@ -152,7 +172,8 @@
    "updatedAt": "2026-12-28T13:15:58Z",
    "createdAt": "2026-12-28T07:18:13Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "preview": "claude-pair-coordinates-20261228"
   },
   {
    "number": 21268,
@@ -1330,27 +1351,6 @@
    "thread": {},
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20368,
-   "title": "pre-transcription baseline: record the 15 card-admitted modules, shrink 25 drained rows",
-   "stage": "ready",
-   "labels": [],
-   "head": "9f49ce04a5c5b9f1ead456ad63c1d907d8e8cb95",
-   "branch": "claude/pretx-admitted-rows-2026-12-27",
-   "updatedAt": "2026-12-27T04:19:58Z",
-   "createdAt": "2026-12-27T02:42:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false

@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T14:31:03Z",
+  "prov:generatedAtTime": "2026-12-28T14:43:02Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-pair-coordinates-20261228/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-pair-coordinates-20261228/_build-record.json"
+      },
+      "slug": "claude-pair-coordinates-20261228",
+      "branch": "claude/pair-coordinates-20261228",
+      "commit": "479dc8a542be90b072358ca9a9642a78e92f6dcc",
+      "builtAt": "2026-12-28T14:32:28Z",
+      "newPages": 24,
+      "pr": 21246,
+      "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime"
+    },
     {
       "@id": "./claude-time-step-counts-20261228/",
       "@type": [
