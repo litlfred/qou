@@ -17942,6 +17942,8 @@ import BraidKnotOctonion.SlNFramingEveryItem
 import BraidKnotOctonion.TransferCommutesEveryItem
 import BraidKnotOctonion.VacuumRingModule
 import BraidKnotOctonion.TorusEvaluationRanks
+import MathlibExt.HochschildCategoryZero
+import CompactQuantumMetrics.HochschildLowDegrees
 import BraidKnotOctonion.BorromeanNormaliser
 import QOU.VariationalBicomplex.ObservabilityDualityEveryItem
 import BraidKnotOctonion.FrobeniusPairingHypotheses

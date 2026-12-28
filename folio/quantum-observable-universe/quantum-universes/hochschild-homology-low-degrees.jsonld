@@ -27,6 +27,7 @@
     "cocenter",
     "kahler-differentials"
   ],
+  "leanRef": "qou:QOU.QuantumUniverses.HochschildLowDegrees.low_degrees_every_item",
   "text": "hochschild-homology-low-degrees.md",
   "provenance": "authored"
 }
