@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tuned-reception",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tuned-reception",
+  "kind": "proposition",
+  "title": "A tuned receptor passes one channel",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-tuned-receptor",
+    "papers/quantum-observable-universe/blocks/prop-photon-sending-receiving"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tuned-reception"
+  ],
+  "tags": [
+    "photon",
+    "observation",
+    "receptor"
+  ],
+  "leanRef": "qou:MathlibExt.PhotonReception.tuned_statement",
+  "text": "tuned-reception.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xcpn",
+  "dcterms:title": "Prove in Lean that eliminating any set of interior vertices is independent of the order",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-28T20:57:57Z",
+  "dcterms:modified": "2026-12-28T21:36:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-x2v3/",
+    "dcterms:identifier": "qou-x2v3",
+    "dcterms:title": "Epic: coordinate-free definitions, charts only for computation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xcpn--prove-in-lean-that-eliminating-any-set-of-interior.md"
+  },
+  "dcterms:description": "Known: `kron_trans` (connected, non-negative conductances, ordered field) and `elim_comm` (two vertices, invertible pivots). Wanted: for `Response` over any commutative ring and any finite set of interior vertices, with no pivot hypothesis; then the Schur chart when the interior block is invertible. The elimination-ideal statement needs care over a ring.\n\nWaits for the Lean 4.35 port (PR #20482).\n\nEvidence: `docs/audits/2026-12-28-coordinate-free-networks-analysis.md`.\n\n\n2026-12-28: MathlibExt/Electrical/ResistanceReading.lean proves it over any commutative ring with no pivot hypothesis (RingNet.boundaryResponse_of_subset, eliminate_comm), and the grounded matrix as a chart (isResistance_effResUnit). PR #21410. Not done: the elimination-ideal statement."
+}
