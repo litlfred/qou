@@ -14,7 +14,7 @@ where $y v$ is the light mass, to first order in $v$. In the second case $v$ and
 
 *The top quark.* The running top coupling at the start of the stage is between ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.top_coupling_at_stage.min | precision: 3 }}$ and ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.top_coupling_at_stage.max | precision: 3 }}$. So $x$ must be at least about one half, which is not large, and in this mechanism there is a heavy partner of the top quark with a mass of at least about $\tfrac12 v_R$. This passes the test: the conjecture allows the mass of the top quark. It does not predict it.
 
-*The partner needs its multiplet.* If only a part of the $45$ is light, and the rest is as heavy as the energy $M_U$ where the couplings meet, the mixing angle changes. The table uses the running of [the comparison](#rem:higgs-pair-scale-comparison), with $1.01 \le x/y_t \le 2$. Each row has its own correction to the self-coupling. The light part enters the running at $M_R$ instead of at its own mass, so the last three rows are estimates.
+*The partner needs its multiplet.* If only a part of the $45$ is light, and the rest is as heavy as the energy $M_U$ where the couplings meet, the mixing angle changes. The table uses the running of [the comparison](#rem:higgs-pair-scale-comparison), with $1.01 \le x/y_t \le 2$. Each row uses the correction to the self-coupling from its own light part. For the first and the last row it is the same. The light part enters the running at $M_R$ instead of at its own mass, so the last three rows are estimates.
 
 | Light part of the $45$, as (colour, left, right) | $\sin^2\theta_W(M_Z)$ | $\log_{10}(M_U/\mathrm{GeV})$ |
 |---|---|---|
