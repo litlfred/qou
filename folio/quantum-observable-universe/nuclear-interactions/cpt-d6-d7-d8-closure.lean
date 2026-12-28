@@ -95,7 +95,6 @@ action.  All three are **parameters**, so a `[CPTClosure R B tr cpt]` binder
 is a hypothesis about the caller's trace and action.
 
 No instance is supplied; the class *is* the conjecture. -/
--- Ref: [leitner2026] prop:cpt-orbit-closure-density (substrate-side density)
 -- Ref: [leitner2026] def:bar-involution (categorical CPT building block)
 -- Ref: [wigner1937], [jones1987], [kassel1995]
 class CPTClosure (R : Type*) [CommRing R] (B : Type*)

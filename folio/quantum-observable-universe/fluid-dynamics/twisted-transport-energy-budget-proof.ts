@@ -5,5 +5,5 @@ export default proof({
   of: "prop:twisted-transport-energy-budget",
   title: "Proof: A twisted transport has a first-order energy defect; the balanced difference has none",
   uses: ["prop:twisted-transport-energy-budget", "prop:oq-su2-haar-positive"],
-  lean: { ref: "qou:QOU.FluidDynamics.ModalTriad.twisted_energy_budget" },
+  lean: { ref: "qou:QOU.FluidDynamics.ModalTriad.twisted_transport_energy_budget" },
 });

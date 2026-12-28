@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/thm-crossing-from-loop-value",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.channel_ranks_items",
   "text": "channel-ranks-proof.md",
   "provenance": "authored"
 }

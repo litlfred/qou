@@ -39,7 +39,6 @@ export default conjecture({
   uses: [
     "prop:cpt-d6-d7-d8-closure",
     "conj:inter-nucleon-channel-color-tube",
-    "conj:cpt-orbit-closure-density",
     "def:bar-involution",
   ],
   cites: [

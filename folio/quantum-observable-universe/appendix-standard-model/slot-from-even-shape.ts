@@ -12,10 +12,11 @@ export default proposition({
   uses: ["prop:even-strand-generation", "prop:strand-slot-separates-gen1"],
   cites: ["baez-huerta2010"],
   lean: {
-    ref: "qou:QOU.EightfoldWay.SlotFromEvenShape.slot_forced",
+    ref: "qou:QOU.EightfoldWay.SlotFromEvenShape.slot_from_even_shape",
   },
   tags: ["appendix", "standard-model", "chirality", "charge-quantisation"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.EightfoldWay.SlotFromEvenShape.slot_from_even_shape. Axioms propext, Classical.choice, Quot.sound at most. Issue #21150." },
     {
       kind: "status",
       date: "2026-11-27",
