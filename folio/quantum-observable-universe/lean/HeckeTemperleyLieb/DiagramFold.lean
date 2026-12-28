@@ -21,7 +21,7 @@ parameters, Sec. 16.
   of `foldW` on `W`.
 * `fold_gen_eq_self_iff`: over a nonzero ring `T_i` is fixed exactly when `f i = i`.
 
-The last three need parameters that agree on conjugate simple reflections, since they use the
+The last two need parameters that agree on conjugate simple reflections, since they use the
 basis `T_w`.
 
 -- Ref: [lusztig2003] Sec. 16.2
