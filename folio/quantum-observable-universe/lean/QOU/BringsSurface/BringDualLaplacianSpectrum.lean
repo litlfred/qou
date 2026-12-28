@@ -114,7 +114,8 @@ theorem lap2_offDiag (f g : Fin 24) (h : f ≠ g) : ent lap2 f g = if ∃ d ∈ 
   simp [ent, List.getD, h']
 
 /-- **Every item of `prop:bring-face-laplacian-spectrum`.** The entries of `Δ₂`: `5` on the diagonal, `-1` for two pentagons that
-share an edge (a dart of the one is the reverse of a dart of the other) and `0` for two that do not. `Δ₂` is symmetric. The product of its five factors is `0`, and no product with one factor
+share an edge (a dart of the one is the reverse of a dart of the other) and `0` for two that do not.
+`Δ₂` is symmetric. The product of its five factors is `0`, and no product with one factor
 left out is. The traces of the powers. The power sums of `5 ± r` with `r² = 5`, over every commutative ring. The five linear equations
 have only the solution `1, 5, 5, 1, 6`. -/
 theorem bring_face_laplacian_spectrum_every_item :
