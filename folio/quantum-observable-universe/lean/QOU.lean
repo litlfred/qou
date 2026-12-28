@@ -5932,6 +5932,7 @@ import QOU.StandardModel.LambVermaContinuum
 import QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge
 import QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
 import QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge
+import QOU.StandardModel.LeftRightOneCoupling
 import QOU.StandardModel.LeptonAnomalousMagneticMomentBridge
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
 import QOU.StandardModel.LeptonGFactorClass
