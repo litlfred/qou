@@ -963,6 +963,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Jaeger-Vertigan-Welsh 1990: complexity of Jones/Tutte ─────
   { id: "jaeger1990" },
+  { id: "vertigan2005" },
 
   // ── Complexity-theoretic barriers ─────────────────────────────
   // The three classical barriers plus the algebraic-natural-proofs

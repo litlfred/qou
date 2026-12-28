@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-dirac-action-minimum",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dirac-action-minimum",
+  "kind": "proof",
+  "title": "Proof of the criterion for least action",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dirac-action-minimum"
+  ],
+  "text": "dirac-action-minimum-proof.md",
+  "provenance": "authored"
+}
