@@ -30,10 +30,6 @@ theorem lt_of_sq_gt_of_neg {u v : K} (hu : u < 0) (hv : v < 0) (h : v ^ 2 < u ^ 
   nlinarith [mul_nonneg (neg_nonneg.mpr hu.le) (sub_nonneg.mpr hcon),
              mul_nonneg (neg_nonneg.mpr hv.le) (sub_nonneg.mpr hcon)]
 
-/-- From `u² < v²` with `0 < u`, `0 < v`, conclude `u < v`. -/
-theorem lt_of_sq_lt_of_pos {u v : K} (hu : 0 < u) (hv : 0 < v) (h : u ^ 2 < v ^ 2) : u < v := by
-  nlinarith
-
 set_option maxHeartbeats 800000 in
 /-- **`‖y₂‖² > 1` for the conjugate pair** — equivalently, the real root `1/R` is
 below `1`.
@@ -135,7 +131,7 @@ theorem sa_lt_cb {a b c s R : K} (hb : 0 < b) (hs : 0 < s)
       by_contra hcon
       push_neg at hcon
       nlinarith [mul_le_mul_of_nonneg_left hcon (by linarith : (0:K) ≤ 4 * R)]
-    exact lt_of_sq_lt_of_pos (mul_pos hs ha) (mul_pos hc0 hb) (by linarith)
+    exact lt_of_pow_lt_pow_left₀ 2 (mul_pos hc0 hb).le (by linarith)
 
 
 end QOU.QBeta.FiveTwoDeformedSaddle
