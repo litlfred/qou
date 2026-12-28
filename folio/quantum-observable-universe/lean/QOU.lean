@@ -17971,6 +17971,13 @@ import QOU.Transcendental.BraidKnotOctonion.HaarMeanSU2
 import QOU.Transcendental.BraidKnotOctonion.FrobeniusPairingSU2
 import QOU.Transcendental.BraidKnotOctonion.FrobeniusRelationSU2
 import BraidKnotOctonion.SU2CoordinateRing
+import MathlibExt.TangentTowerPolynomial
+import MathlibExt.SL2SymPowerSpinOne
+import MathlibExt.SL2SymPowerGroup
+import BraidKnotOctonion.SU2PeterWeylDecomposition
+import BraidKnotOctonion.SL2RightTranslation
+import BraidKnotOctonion.SL2BraneTower
+import QOU.Transcendental.BraidKnotOctonion.BraneTowerSU2
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem
