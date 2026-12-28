@@ -27,7 +27,7 @@ theorem convergent_pi {X : ℤ → ι → ι → R} (h : ∀ i j, Convergent fun
         (Finset.mem_univ j)
     have h2 := Finset.single_le_sum (f := fun i => ∑ j, r₀ i j)
       (fun i _ => Finset.sum_nonneg fun j _ => (h0 i j).le) (Finset.mem_univ i)
-    simp only at h1 h2; linarith
+    try simp only at h1 h2; linarith
   have hr0 : 0 < r := by
     have : 0 ≤ ∑ i, ∑ j, r₀ i j := Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
         (h0 i j).le
@@ -41,7 +41,7 @@ theorem convergent_pi {X : ℤ → ι → ι → R} (h : ∀ i j, Convergent fun
     have h2 := Finset.single_le_sum (f := fun i => ∑ j, |N i j|)
       (fun i _ => Finset.sum_nonneg fun j _ => abs_nonneg _) (Finset.mem_univ i)
     have h3 := neg_abs_le (N i j)
-    simp only at h1 h2; linarith
+    try simp only at h1 h2; linarith
   · have hS : 0 ≤ ∑ i, ∑ j, C i j := Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
       hC0 i j
     refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i =>
@@ -49,7 +49,7 @@ theorem convergent_pi {X : ℤ → ι → ι → R} (h : ∀ i j, Convergent fun
     have h1 := Finset.single_le_sum (f := fun j => C i j) (fun j _ => hC0 i j) (Finset.mem_univ j)
     have h2 := Finset.single_le_sum (f := fun i => ∑ j, C i j)
       (fun i _ => Finset.sum_nonneg fun j _ => hC0 i j) (Finset.mem_univ i)
-    simp only at h1 h2
+    try simp only at h1 h2
     gcongr; linarith
 
 end MathlibExt.BirkhoffGuenther

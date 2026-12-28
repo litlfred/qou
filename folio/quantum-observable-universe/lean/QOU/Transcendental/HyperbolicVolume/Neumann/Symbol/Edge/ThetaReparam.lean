@@ -47,7 +47,7 @@ theorem integral_theta_reparam {u v : ℝ} (hu : 0 < u) (hv : 0 < v) : (∀ t �
   have hDc : Continuous D := by fun_prop
   have hτc : ContinuousOn τ' (Icc 0 1) := continuousOn_const.div (hDc.pow 2).continuousOn fun t ht => (pow_pos (hD t ht) 2).ne'
   have hd : ∀ {k : ℝ → ℂ}, ContDiffOn ℝ 1 k W → ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt k (deriv k t) t :=
-    fun hk t ht => ((hk.contDiffAt (hW.mem_nhds (hS ht))).differentiableAt le_rfl).hasDerivAt
+    fun hk t ht => ((hk.contDiffAt (hW.mem_nhds (hS ht))).differentiableAt (by simp)).hasDerivAt
   have hdc : ∀ {k : ℝ → ℂ}, ContDiffOn ℝ 1 k W → ContinuousOn (deriv k) (Icc 0 1) := fun hk => (hk.continuousOn_deriv_of_isOpen hW le_rfl).mono hS
   let G : ℝ → ℂ := theta f g
   have hG : ContinuousOn G (Icc 0 1) :=

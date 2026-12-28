@@ -49,7 +49,7 @@ theorem exists_slab_quotient (ψ : Z ≃ₜ Z) {f : Z → ℝ} (hc : Continuous 
       induction h with
       | rel p q h => exact ⟨1, by rw [zpow_one]; exact h.symm⟩
       | refl p => exact ⟨0, rfl⟩
-      | symm p q _ ih => obtain ⟨k, hk⟩ := ih; exact ⟨-k, by rw [zpow_neg, ← hk, Equiv.Perm.inv_apply_self]⟩
+      | symm p q _ ih => obtain ⟨k, hk⟩ := ih; exact ⟨-k, by rw [zpow_neg, ← hk, Equiv.Perm.inv_def, Equiv.symm_apply_apply]⟩
       | trans p q r _ _ h1 h2 =>
         obtain ⟨k, hk⟩ := h1; obtain ⟨l, hl⟩ := h2
         exact ⟨l + k, by rw [zpow_add, Equiv.Perm.mul_apply, hk, hl]⟩
@@ -60,7 +60,7 @@ theorem exists_slab_quotient (ψ : Z ≃ₜ Z) {f : Z → ℝ} (hc : Continuous 
       rintro ⟨k | k, rfl⟩
       · simpa using hn k p
       · have := hn (k + 1) ((T ^ Int.negSucc k) p)
-        rw [zpow_negSucc, Equiv.Perm.apply_inv_self] at this
+        rw [zpow_negSucc, Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
         rw [zpow_negSucc]
         exact .symm _ _ this
   -- every orbit meets the slab
@@ -85,7 +85,7 @@ theorem exists_slab_quotient (ψ : Z ≃ₜ Z) {f : Z → ℝ} (hc : Continuous 
     rw [hk, pow_succ', Equiv.Perm.mul_apply] at h2
     have h3 : (T ((T ^ k) r)).2 = ((T ^ k) r).2 - f ((T ^ k) r).1 := rfl
     refine ⟨⟨(T ^ k) r, h1, by linarith⟩, ((M * a : ℕ) : ℤ) - k, ?_⟩
-    rw [zpow_sub, Equiv.Perm.mul_apply, zpow_natCast, zpow_natCast, Equiv.Perm.inv_apply_self, hr]
+    rw [zpow_sub, Equiv.Perm.mul_apply, zpow_natCast, zpow_natCast, Equiv.Perm.inv_def, Equiv.symm_apply_apply, hr]
   -- the map
   let φ : Quot (SlabGlue ψ.toEquiv f) → Quot rel := Quot.map Subtype.val fun p q h => (slide_of_glue h).symm
   have hφ : Continuous φ := continuous_quot_lift _ (continuous_quot_mk.comp continuous_subtype_val)
@@ -122,7 +122,7 @@ theorem exists_slab_quotient (ψ : Z ≃ₜ Z) {f : Z → ℝ} (hc : Continuous 
     · by_contra hlt
       obtain ⟨j, hj⟩ : ∃ j : ℕ, k = -((j + M * B : ℕ) : ℤ) := ⟨(-k - (M * B : ℕ)).toNat, by omega⟩
       have h1 : (T ^ (j + M * B)) ((T ^ k) q.1) = q.1 := by
-        rw [hj, zpow_neg, zpow_natCast, Equiv.Perm.apply_inv_self]
+        rw [hj, zpow_neg, zpow_natCast, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
       have h2 := slide_pow_snd_anti (ψ := ψ.toEquiv) hf j ((T ^ (M * B)) ((T ^ k) q.1))
       have h3 := slide_pow_snd_le (ψ := ψ.toEquiv) hM B ((T ^ k) q.1)
       rw [← Equiv.Perm.mul_apply, ← pow_add] at h2

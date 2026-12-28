@@ -69,7 +69,7 @@ theorem vform_flow {B : E →L[ℝ] E →L[ℝ] ℝ} (hB : ∀ a b, B a b = B b 
       hasDerivAt_space (hU r hr x) c
     -- the force is a gradient
     have hh1 : DifferentiableAt ℝ (fderiv ℝ h) (q (r, x)) :=
-      ((hh r hr (φ (r, x))).fderiv_right (m := 1) one_add_one_eq_two.le).differentiableAt le_rfl
+      ((hh r hr (φ (r, x))).fderiv_right (m := 1) one_add_one_eq_two.le).differentiableAt (by simp)
     have hU1 : DifferentiableAt ℝ (fderiv ℝ U) (r, x) :=
       ((hU r hr x).fderiv_right (m := 1) one_add_one_eq_two.le).differentiableAt le_rfl
     have force : ∀ c d, B (fderiv ℝ (fun z => fderiv ℝ U z (1, 0)) (r, x) (0, c)) d
