@@ -1909,6 +1909,8 @@ import MathlibExt.ThreeSymmetricJet
 import MathlibExt.KillingRigidity
 import MathlibExt.LocalActionJet
 import MathlibExt.ThreeSymmetricAction
+import BraidKnotOctonion.ButruilleHomogeneousNearlyKahler
+import BraidKnotOctonion.ButruilleTransitive
 import MathlibExt.ThreeSymmetricIdentification
 import MathlibExt.ThreeSymmetricModelFlag
 import MathlibExt.ThreeSymmetricModelTwistor

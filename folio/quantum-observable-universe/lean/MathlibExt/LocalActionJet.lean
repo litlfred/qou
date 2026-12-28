@@ -7,8 +7,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 Let `m : V × V → V` be a product near `0` with unit `0`, and `A : V × E → E` an action near
 `(0, o)`. These are the multiplication of a Lie group and its action on a manifold, in charts. An
-element `a` of `V` gives the vector field `a* u = ∂_a A(0, u)` (`field`), with the derivative `D a` at `o`
-(`fieldDeriv`). The mixed second derivative of `m` gives the bracket `⁅a, b⁆ = M a b - M b a`
+element `a` of `V` gives the vector field `a* u = ∂_a A(0, u)` (`field`), with the derivative
+`D a` at `o` (`fieldDeriv`). The mixed second derivative of `m` gives the bracket `⁅a, b⁆ = M a b - M b a`
 (`mixed`).
 
 * `field_mixed`: `⁅a, b⁆* = D a (b*) - D b (a*)` at `o`.
