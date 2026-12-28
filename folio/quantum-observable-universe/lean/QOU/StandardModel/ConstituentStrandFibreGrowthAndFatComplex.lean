@@ -1,4 +1,5 @@
 import MathlibExt.PolynomialLtTwoPow
+import QOU.BraidsAndKnots.FibreRankGrowth
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
@@ -463,40 +464,7 @@ end RootN26ConstituentRule
 
 section RootN46FibreGrowth
 
-/-- Clebsch–Gordan rank sequence `d_k = rank τ(V_k)` of a Bichon fibre functor of fundamental rank
-`n = rank τ(V₁)` (`V₁ ⊗ V_{k+1} ≅ V_k ⊕ V_{k+2}`, `V₀ = 𝟙`). -/
-structure FibreRanks (n : ℤ) (d : ℕ → ℤ) : Prop where
-  zero : d 0 = 1
-  one : d 1 = n
-  step : ∀ k, d (k + 2) = n * d (k + 1) - d k
-
-/-- Polynomial growth of the simple-object fibre ranks. -/
-def PolyBounded (d : ℕ → ℤ) : Prop :=
-  ∃ C m : ℕ, ∀ k : ℕ, d k ≤ (C : ℤ) * ((k : ℤ) + 1) ^ m
-
-theorem two_le_of_nonneg {n : ℤ} {d : ℕ → ℤ} (h : FibreRanks n d) (hd : ∀ k, 0 ≤ d k) :
-    2 ≤ n := by
-  by_contra hn
-  have h1 := hd 1
-  rw [h.one] at h1
-  have h2 := h.step 0
-  have h3 := h.step 1
-  rw [h.zero, h.one] at h2
-  rw [h2, h.one] at h3
-  have hn0 : n = 0 ∨ n = 1 := by omega
-  rcases hn0 with rfl | rfl
-  · have := hd 2; rw [h2] at this; norm_num at this
-  · have := hd 3; rw [h3] at this; norm_num at this
-
-theorem eq_succ_of_two {d : ℕ → ℤ} (h : FibreRanks 2 d) (k : ℕ) : d k = (k : ℤ) + 1 := by
-  have key : ∀ k : ℕ, d k = (k : ℤ) + 1 ∧ d (k + 1) = (k : ℤ) + 2 := by
-    intro j
-    induction j with
-    | zero => exact ⟨by simp [h.zero], by simp [h.one]⟩
-    | succ m ih =>
-        refine ⟨by rw [ih.2]; push_cast; ring, ?_⟩
-        rw [h.step m, ih.1, ih.2]; push_cast; ring
-  exact (key k).1
+open QOU.BraidsAndKnots.FibreRankGrowth (FibreRanks PolyBounded two_le_of_nonneg eq_succ_of_two)
 
 /-- For `3 ≤ n`, each simple-object fibre rank strictly exceeds twice the preceding rank. -/
 theorem strict_double_of_three_le {n : ℤ} {d : ℕ → ℤ} (h : FibreRanks n d) (hn : 3 ≤ n) (k : ℕ) :

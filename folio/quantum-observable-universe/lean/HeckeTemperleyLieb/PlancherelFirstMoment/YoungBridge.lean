@@ -236,10 +236,10 @@ theorem corr_eq_sum (n : ℕ) (hN : n < N) (g : (Fin N → ℕ) → R) (hg : Alt
             (numStandardYoungTableaux (eraseCorner x.1.1 x.2.1 x.2.2) : R) * g (beta x.1.1) := by
           refine (Fintype.sum_equiv (rankExchange n) _ _ ?_).symm
           rintro ⟨⟨μ, hμ⟩, ⟨c, hc⟩⟩
-          have e := addCell_eraseCorner' c hc (isAddableCell_eraseCorner' c hc)
+          have e := addCell_eraseCorner c hc (isAddableCell_eraseCorner c hc)
           show (numStandardYoungTableaux (eraseCorner μ c hc) : R) * g (beta μ) =
             (numStandardYoungTableaux (eraseCorner μ c hc) : R) *
-              g (beta (addCell (eraseCorner μ c hc) c (isAddableCell_eraseCorner' c hc)))
+              g (beta (addCell (eraseCorner μ c hc) c (isAddableCell_eraseCorner c hc)))
           rw [e]
       _ = _ := by
           rw [Fintype.sum_sigma fun x : (Σ μ : {μ : YoungDiagram // μ.cells.card = n + 1},
