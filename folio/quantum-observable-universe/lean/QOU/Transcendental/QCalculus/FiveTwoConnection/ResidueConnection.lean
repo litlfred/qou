@@ -1,4 +1,4 @@
-import QOU.Transcendental.QCalculus.FiveTwoConnection.ColumnValue
+import QOU.Transcendental.QCalculus.FiveTwoConnection.ConnectionValue
 import QOU.Transcendental.MathlibExt.PowerStateIntegral.Coef2ResFunEq
 import QOU.Transcendental.QCalculus.FiveTwoConnection.PoleConstant
 
@@ -16,17 +16,20 @@ namespace QOU.QCalculus.FiveTwoConnection
 
 open Complex Set Filter Topology
 
-open Complex.Faddeev
+open Complex.Faddeev ArrayThree
 open QOU.QCalculus.GaroufalidisWheelerSlash (e e_add)
 open QCalculus.FiveTwoStokesQSeries (stokesPlus)
 
 /-- **The connection formula**, for the sums of residues and all `b` with `Re b, Im b > 0`. -/
-theorem residue_connection {b : ℂ} (hb : 0 < b.re) (hi : 0 < b.im) : ∃ s₁ s₂ s₃ : ℂ,
-    HasSum (fun n => ((PowerSeries.coeff n (stokesPlus ℤ).a00 : ℤ) : ℂ) * e (-1 / b ^ 2) ^ n) s₁ ∧
-    HasSum (fun n => ((PowerSeries.coeff n (stokesPlus ℤ).a10 : ℤ) : ℂ) * e (-1 / b ^ 2) ^ n) s₂ ∧
-    HasSum (fun n => ((PowerSeries.coeff n (stokesPlus ℤ).a20 : ℤ) : ℂ) * e (-1 / b ^ 2) ^ n) s₃ ∧
-    coef2 (resFun 1 2 (I / b) 0) = e (-((b - b⁻¹) ^ 2 / 4)) *
-      (-s₃ * coef2 (resFun 2 1 b (-b⁻¹)) + (s₂ - 3 * s₁) * coef2 (resFun 2 1 b 0) + s₁ * coef2 (resFun 2 1 b b⁻¹)) := by
+theorem residue_connection {b : ℂ} (hb : 0 < b.re) (hi : 0 < b.im) : ∃ s : Mat3 ℂ,
+    HasValue (e (-1 / b ^ 2)) (stokesPlus ℤ) s ∧
+    coef2 (resFun 1 2 (I / b) 0) = e (-((b - b⁻¹) ^ 2 / 4)) * (-s.a20 * coef2 (resFun 2 1 b (-b⁻¹)) +
+      (s.a10 - 3 * s.a00) * coef2 (resFun 2 1 b 0) + s.a00 * coef2 (resFun 2 1 b b⁻¹)) ∧
+    coef2 (resFun 1 2 (I / b) 0) + coef2 (resFun 1 2 (I / b) (-(I / b))) =
+      e (-((b - b⁻¹) ^ 2 / 4)) * (-s.a21 * coef2 (resFun 2 1 b (-b⁻¹)) +
+        (s.a11 - 3 * s.a01) * coef2 (resFun 2 1 b 0) + s.a01 * coef2 (resFun 2 1 b b⁻¹)) ∧
+    -coef2 (resFun 1 2 (I / b) (I / b)) = e (-((b - b⁻¹) ^ 2 / 4)) * (-s.a22 * coef2 (resFun 2 1 b (-b⁻¹)) +
+      (s.a12 - 3 * s.a02) * coef2 (resFun 2 1 b 0) + s.a02 * coef2 (resFun 2 1 b b⁻¹)) := by
   have b0 : b ≠ 0 := by rintro rfl; simp at hb
   have bb : 0 < normSq b := normSq_pos.2 b0
   have cr : 0 < (I / b).re := by
@@ -38,30 +41,54 @@ theorem residue_connection {b : ℂ} (hb : 0 < b.re) (hi : 0 < b.im) : ∃ s₁ 
   have h1 : ‖e (-1 / b ^ 2)‖ < 1 := by
     have : dualNome b = e (-1 / b ^ 2) := by unfold dualNome e; congr 1; field_simp
     exact this ▸ norm_dualNome_lt_one hb hi
-  have hq : ‖e (b ^ 2)‖ < 1 := by
-    have : nome b = e (b ^ 2) := by unfold nome e; rw [sq]
-    exact this ▸ norm_nome_lt_one hb hi
   have h0 : e (-1 / b ^ 2) ≠ 0 := by unfold e; exact exp_ne_zero _
-  obtain ⟨s₁, s₂, s₃, H1, H2, H3, E0, E1, E2⟩ := column_value h0 h1
-  refine ⟨s₁, s₂, s₃, H1, H2, H3, ?_⟩
-  have F := fun c => coef2_resFun_eq (A := 2) (D := 1) rfl two_ne_zero one_ne_zero hb hi c
+  obtain ⟨s, H, M⟩ := connection_value h0 h1
+  refine ⟨s, H, ?_⟩
+  have x0 : e 0 = 1 := by unfold e; simp
+  have x1 : e 1 = 1 := by unfold e; rw [mul_one, exp_two_pi_mul_I]
+  have xm : e (-1) = 1 := by unfold e; rw [mul_neg_one, exp_neg, exp_two_pi_mul_I, inv_one]
+  have ym : e (1 / b ^ 2) = (e (-1 / b ^ 2))⁻¹ := by unfold e; rw [← exp_neg]; congr 1; ring
+  have F := fun c => coef2_resFun_eq (A := 2) (D := 1) rfl two_ne_zero one_ne_zero hb hi c 0
+  have G := fun d => coef2_resFun_eq (A := 1) (D := 2) rfl one_ne_zero two_ne_zero cr ci 0 d
   have Fm := F (-1)
   have F0 := F 0
   have F1 := F 1
-  have G := coef2_resFun_eq (A := 1) (D := 2) rfl one_ne_zero two_ne_zero cr ci 0
-  have x1 : e (-1) = 1 := by unfold e; rw [mul_neg_one, exp_neg, exp_two_pi_mul_I, inv_one]
-  have x1' : e (- -1) = 1 := by unfold e; rw [neg_neg, mul_one, exp_two_pi_mul_I]
-  have x0 : e (-0) = 1 := by unfold e; simp
-  have ym : e (-(-1 / b ^ 2)) = (e (-1 / b ^ 2))⁻¹ := by unfold e; rw [mul_neg, exp_neg]
-  have y1 : e (-(1 / b ^ 2)) = e (-1 / b ^ 2) := by congr 1; ring
-  rw [x1', ym, neg_one_mul] at Fm
-  rw [x0, zero_div, x0, zero_mul] at F0
-  rw [x1, y1, one_mul] at F1
-  rw [c2', x0, zero_div, x0, zero_mul, c2] at G
-  rw [Fm, F0, F1, G]
-  rw [pole_constant hb hi, inv_div]
-  linear_combination -((2 * Real.pi * I) ^ 2 * (e (-((b - b⁻¹) ^ 2 / 4)) * regExtension b 0 ^ 3) / 2) *
-    (b ^ 2 * serTwo 1 0 (e (b ^ 2)) 1 * E0 - 2 * serOne 1 0 (e (b ^ 2)) 1 * E1 +
-      (b ^ 2)⁻¹ * jetZero 1 (e (b ^ 2)) 1 * E2)
+  have Gm := G (-1)
+  have G0 := G 0
+  have G1 := G 1
+  rw [show -1 * b⁻¹ - 0 * b = -b⁻¹ by ring, show 0 * b ^ 2 - -1 = (1 : ℂ) by ring, x1,
+    show 0 - -1 / b ^ 2 = 1 / b ^ 2 by ring, ym] at Fm
+  rw [show 0 * b⁻¹ - 0 * b = 0 by ring, show 0 * b ^ 2 - 0 = (0 : ℂ) by ring, x0,
+    show 0 - 0 / b ^ 2 = 0 by ring, x0] at F0
+  rw [show 1 * b⁻¹ - 0 * b = b⁻¹ by ring, show 0 * b ^ 2 - 1 = (-1 : ℂ) by ring, xm,
+    show 0 - 1 / b ^ 2 = -1 / b ^ 2 by ring] at F1
+  rw [c2', c2, show 0 * (I / b)⁻¹ - -1 * (I / b) = I / b by ring, show -1 * (-1 / b ^ 2) - 0 = 1 / b ^ 2 by ring, ym,
+    zero_div, sub_zero, xm] at Gm
+  rw [c2', c2, show 0 * (I / b)⁻¹ - 0 * (I / b) = 0 by ring, show 0 * (-1 / b ^ 2) - 0 = 0 by ring, x0,
+    zero_div, sub_zero, x0] at G0
+  rw [c2', c2, show 0 * (I / b)⁻¹ - 1 * (I / b) = -(I / b) by ring, show 1 * (-1 / b ^ 2) - 0 = -1 / b ^ 2 by ring,
+    zero_div, sub_zero, x1] at G1
+  rw [Fm, F0, F1, Gm, G0, G1, pole_constant hb hi, inv_div]
+  have m := fun f : Mat3 ℂ → ℂ => congrArg f M
+  have m00 := m Mat3.a00
+  have m01 := m Mat3.a01
+  have m02 := m Mat3.a02
+  have m10 := m Mat3.a10
+  have m11 := m Mat3.a11
+  have m12 := m Mat3.a12
+  have m20 := m Mat3.a20
+  have m21 := m Mat3.a21
+  have m22 := m Mat3.a22
+  simp only [Mat3.mul, Mat3.tr, serMatrix] at m00 m01 m02 m10 m11 m12 m20 m21 m22
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination -((2 * Real.pi * I) ^ 2 * (e (-((b - b⁻¹) ^ 2 / 4)) * regExtension b 0 ^ 3) / 2) *
+      (b ^ 2 * serTwo 1 0 (e (b ^ 2)) 1 * m00 - 2 * serOne 1 0 (e (b ^ 2)) 1 * m01 +
+        (b ^ 2)⁻¹ * jetZero 1 (e (b ^ 2)) 1 * m02)
+  · linear_combination -((2 * Real.pi * I) ^ 2 * (e (-((b - b⁻¹) ^ 2 / 4)) * regExtension b 0 ^ 3) / 2) *
+      (b ^ 2 * serTwo 1 0 (e (b ^ 2)) 1 * m10 - 2 * serOne 1 0 (e (b ^ 2)) 1 * m11 +
+        (b ^ 2)⁻¹ * jetZero 1 (e (b ^ 2)) 1 * m12)
+  · linear_combination -((2 * Real.pi * I) ^ 2 * (e (-((b - b⁻¹) ^ 2 / 4)) * regExtension b 0 ^ 3) / 2) *
+      (b ^ 2 * serTwo 1 0 (e (b ^ 2)) 1 * m20 - 2 * serOne 1 0 (e (b ^ 2)) 1 * m21 +
+        (b ^ 2)⁻¹ * jetZero 1 (e (b ^ 2)) 1 * m22)
 
 end QOU.QCalculus.FiveTwoConnection

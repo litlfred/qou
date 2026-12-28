@@ -15016,7 +15016,7 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.SumCLiTwoExtOfBranch
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.SumCLiTwoExtRootData
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.SumLogMulLogOneSub
 import QOU.Transcendental.QCalculus.FiveTwoConnection
-import QOU.Transcendental.QCalculus.FiveTwoConnection.ColumnValue
+import QOU.Transcendental.QCalculus.FiveTwoConnection.ConnectionValue
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsMinus
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsPlus
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsQSum
@@ -15027,6 +15027,7 @@ import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsTail
 import QOU.Transcendental.QCalculus.FiveTwoConnection.EvalsWeight
 import QOU.Transcendental.QCalculus.FiveTwoConnection.HalfConj
 import QOU.Transcendental.QCalculus.FiveTwoConnection.Line
+import QOU.Transcendental.QCalculus.FiveTwoConnection.MatrixDefs
 import QOU.Transcendental.QCalculus.FiveTwoConnection.MirrorConj
 import QOU.Transcendental.QCalculus.FiveTwoConnection.PoleConstant
 import QOU.Transcendental.QCalculus.FiveTwoConnection.ResidueConnection
