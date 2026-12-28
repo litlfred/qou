@@ -37,6 +37,8 @@ export default chapter({
             "chern-simons-exists-proof",
             "complex-volume-rogers",
             "complex-volume-rogers-proof",
+            "complex-volume-finite-volume",
+            "complex-volume-finite-volume-proof",
             "chern-simons-exact-constant",
             "chern-simons-exact-constant-proof",
             "figure-eight-chern-simons-zero",

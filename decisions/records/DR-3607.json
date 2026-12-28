@@ -1,87 +1,83 @@
 {
- "$schema": "decision-record/1.0.0",
- "id": "DR-3607",
- "status": "decided",
- "kind": "change-set",
- "title": "Draft pull request with the Whitehead octahedron proof",
- "decides": "Open a draft pull request with the octahedron proof?",
- "statement": "Open a draft pull request with the Lean proof that the Whitehead link complement is one regular ideal octahedron; Lean only, no paper passage.",
- "topics": [
-  "decision-cards",
-  "lean"
- ],
- "participants": [
-  {
-   "id": "github:litlfred",
-   "name": "Carl",
-   "kind": "person",
-   "role": "decider"
-  },
-  {
-   "id": "agent:torus-knot-tilings-thread",
-   "name": "Torus knot tilings thread agent",
-   "kind": "agent",
-   "role": "recommender"
-  }
- ],
- "options": [
-  {
-   "label": "Draft PR, Lean only",
-   "chosen": true
-  },
-  {
-   "label": "Draft PR with a paper passage",
-   "chosen": false
-  },
-  {
-   "label": "Keep it in the project folder",
-   "chosen": false
-  }
- ],
- "authority": "own-tap",
- "sources": [
-  {
-   "kind": "card",
-   "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQWTwc2H4AzJjpLYvCbDJFo"
-  }
- ],
- "effects": [],
- "decidedAt": "2026-12-28",
- "raisedAt": "2026-12-28",
- "history": [
-  {
-   "at": "2026-12-28",
-   "transition": "decide",
-   "by": "github:litlfred",
-   "task": "Process_DecisionLog#Task_Decide"
-  }
- ],
- "summary": "Draft pull request with the Whitehead octahedron proof",
- "createdAt": "2026-12-28",
- "priority": "high",
- "origin": "human",
- "tags": {
-  "roles": [
-   "adjudicator",
-   "reviewer"
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3607",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "First manifold step of Butruille's Theorem 1",
+  "decides": "Open and merge the first manifold step?",
+  "statement": "Open the pull request with the first manifold step of Butruille's Theorem 1 (the Lie algebras of transitive groups on strict nearly Kähler 6-manifolds, Lean only), and merge it when green.",
+  "topics": [
+    "decision-cards",
+    "lean"
   ],
-  "processes": [
-   "Process_DecisionLog"
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:mass-theory-i-p-thread",
+      "name": "Mass theory I–P thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
   ],
-  "tasks": [],
-  "identities": [
-   {
-    "provider": "github",
-    "id": "litlfred",
-    "displayName": "Carl"
-   },
-   {
-    "provider": "agent",
-    "id": "torus-knot-tilings-thread",
-    "displayName": "Torus knot tilings thread agent"
-   }
+  "options": [
+    {
+      "label": "Open and merge it",
+      "chosen": true
+    },
+    {
+      "label": "Do not merge",
+      "chosen": false
+    }
   ],
-  "references": [],
-  "artefacts": []
- }
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3G9gBdkzXcZ9EMkM1wZLLm"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "First manifold step of Butruille's Theorem 1",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "mass-theory-i-p-thread",
+        "displayName": "Mass theory I–P thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
 }
