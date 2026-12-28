@@ -18,9 +18,6 @@
     "papers/quantum-observable-universe/blocks/prop-beta-stability"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-chiral-holonomy-charge-symmetry",
-  "cites": [
-    "references/kassel2008"
-  ],
   "tags": [
     "isospin",
     "charge-symmetry",
