@@ -131,3 +131,8 @@ Plan for the local map (not proved yet). Let 𝔤 be the Lie algebra of a model 
 - Frobenius gives ψ : 𝔤 → Γ near 0 with Dψ(a)k = λ(θ(a)k) · ψ(a). By uniqueness Ad ψ(a) λξ = λ Ad exp(a) ξ.
 - f₀(exp(a) o) := ψ(a) x is a local homothety, and f₀ ∘ exp(a) and ψ(a) ∘ f₀ have the same first jet at o, so they agree near o.
 Then Myers-Steenrod for X.
+
+2026-12-28 (18): PR #21235 (four models simply connected, finite quotient step; DR-3615) is merged. On branch claude/project-thread-e5cdx0-nk26 the classification clause is proved, so all of Theorem 1: `butruilleThm1_fourModels` (`QOU/Transcendental/BraidKnotOctonion/ButruilleClassification.lean`), axioms propext, Classical.choice, Quot.sound. Not merged yet; the owner is asked on a card.
+- The proof does not need Myers-Steenrod. The infinitesimal automorphisms of the unit frame at a point of X form a Lie algebra of finite dimension (`InvariantFrames`, `exists_algebra`). It is a nearly Kähler pair, and `IsNearlyKahlerPair.classification` gives isotropy of dimension 0, 1, 2, 3, 4 or 8.
+- The Lie algebra of each model acts in the same way (`exists_model_algebra`). Equal pairs give germs of homotheties that extend to domains of a uniform size, so X is a finite quotient of the model (`isFiniteQuotientOf_of_algebra`).
+- Reading of the source: strict nearly Kähler, and homogeneous under automorphisms of the nearly Kähler structure (errata (a) and (b) in `ButruilleHomogeneousNearlyKahler.lean`).
