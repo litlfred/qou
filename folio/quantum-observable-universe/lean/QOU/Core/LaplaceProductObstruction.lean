@@ -191,7 +191,7 @@ theorem rank_one_fails [IsDomain R] (e : ℕ → R) (h0 : e 0 = 1) (h1 : e 1 ≠
   have k0 := congrArg (coeff 0) H
   have k1 := congrArg (coeff 1) H
   have hs : antidiagonal 1 = {((0 : ℕ), 1), (1, 0)} := rfl
-  rw [coeff_mul, antidiagonal_zero, sum_singleton] at k0
+  rw [coeff_mul, Finset.Nat.antidiagonal_zero, sum_singleton] at k0
   rw [coeff_mul, hs, sum_pair (by simp)] at k1
   simp only [laplace, coeff_mk, pow_zero, pow_one, one_mul, mul_one, h0] at k0 k1
   apply mul_ne_zero h1 hx

@@ -5,6 +5,7 @@ Released under CC BY 4.0 license as described in the file LICENSE.
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Fin
 
 /-!
 # The algebra behind frozen vortex lines
