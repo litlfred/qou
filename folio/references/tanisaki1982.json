@@ -9,7 +9,7 @@
       "given": "Toshiyuki"
     }
   ],
-  "container-title": "Tôhoku Mathematical Journal",
+  "container-title": "Tôhoku Mathematical Journal (2)",
   "volume": "34",
   "page": "575-585",
   "issued": {
@@ -18,5 +18,7 @@
         1982
       ]
     ]
-  }
+  },
+  "issue": "4",
+  "DOI": "10.2748/tmj/1178229158"
 }
