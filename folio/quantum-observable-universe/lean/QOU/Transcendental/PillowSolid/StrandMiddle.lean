@@ -2,6 +2,7 @@ import QOU.Core.WordPolygon
 import QOU.Transcendental.PillowSolid.BridgeSpace
 import QOU.Transcendental.PillowSolid.CornerCoord
 import QOU.Transcendental.PillowSolid.CornerValues
+import QOU.Transcendental.PillowSolid.CrossPoint
 
 /-!
 # The strands of a word in the middle
@@ -58,26 +59,19 @@ theorem strand_middle {n : ℕ} (w : Word n) (i : Fin (n + 1)) (j : Fin 4) {k : 
       unfold endVertex
       rw [if_neg (by omega), if_neg fun h' => he ⟨h'.1, by omega, h⟩]
   rw [v1, vertex, v0]
-  set τ : ℝ := 4 * (i.val : ℝ) + k + u with τdef
-  have m3 : τ * (1 - d) = τ - τ * d := by ring
+  obtain ⟨τ, τdef⟩ : ∃ τ : ℝ, τ = 4 * (i.val : ℝ) + k + u := ⟨_, rfl⟩
+  rw [← τdef] at m1 m2 ⊢
+  obtain ⟨A0, A1, A2⟩ := cross_point j hk τdef m1 m2
   unfold solidMap
   rw [hz]
-  interval_cases k
-  · change τ * c = 4 * (i.val : ℝ) + u at m1
-    change τ * d = 4 * (i.val : ℝ) + u at m2
-    cases w.letter i <;> funext m <;> fin_cases j <;> fin_cases m <;>
-      simp [cornerCoord, flipPt, crossVertex, pt, m1, m2, m3, τdef] <;> ring
-  · change τ * c = (4 * (i.val : ℝ) + 1) * (1 - u) at m1
-    change τ * d = (4 * (i.val : ℝ) + 1) * (1 - u) + u * (2 * i.val + 1) at m2
-    cases w.letter i <;> funext m <;> fin_cases j <;> fin_cases m <;>
-      simp [cornerCoord, flipPt, crossVertex, pt, m1, m2, m3, τdef] <;> ring
-  · change τ * c = -(u * (4 * (i.val : ℝ) + 3)) at m1
-    change τ * d = (1 - u) * (2 * (i.val : ℝ) + 1) + u * (4 * i.val + 3) at m2
-    cases w.letter i <;> funext m <;> fin_cases j <;> fin_cases m <;>
-      simp [cornerCoord, flipPt, crossVertex, pt, m1, m2, m3, τdef] <;> ring
-  · change τ * c = -(4 * (i.val : ℝ) + 3 + u) at m1
-    change τ * d = 4 * (i.val : ℝ) + 3 + u at m2
-    cases w.letter i <;> funext m <;> fin_cases j <;> fin_cases m <;>
-      simp [cornerCoord, flipPt, crossVertex, pt, m1, m2, m3, τdef] <;> ring
+  cases w.letter i
+  · rw [if_neg Bool.false_ne_true]
+    funext m
+    fin_cases m
+    exacts [A1, A0, A2]
+  · rw [if_pos rfl]
+    funext m
+    fin_cases m
+    exacts [A0, A1, A2]
 
 end QOU.Core.OctahedralGluing.Word

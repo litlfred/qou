@@ -36,7 +36,8 @@ theorem exists_link_polygon {n : ℕ} (w : Word n) {Ψ : Bool → ℝ → Pillow
     · exact strand_end w i j hk u0 u1 x ht hx he
     · exact strand_middle w i j hk u0 u1 x ht hx hs he
   refine ⟨e.trans f, ?_⟩
-  rw [Homeomorph.coe_trans, image_comp, he]
+  change (f ∘ e) '' _ = _
+  rw [image_comp, he]
   ext y
   constructor
   · rintro ⟨_, ⟨i, j, x, h0, h1, hx, rfl⟩, rfl⟩
@@ -63,10 +64,10 @@ theorem exists_link_polygon {n : ℕ} (w : Word n) {Ψ : Bool → ℝ → Pillow
     have e1 : ((n : ℝ) + 1) * ((i.val + (k + u) / 4) / (n + 1)) = i.val + (k + u) / 4 := mul_div_cancel₀ _ n0.ne'
     let x : Under fun _ : Pillowcase ℝ => (1 : ℝ) := ⟨(slideStrand (w.letter i) (4 * i.val + 1) ((k + u) / 4) j, (i.val + (k + u) / 4) / (n + 1)),
       div_nonneg (by positivity) n0.le, (div_le_one n0).2 (by linarith)⟩
-    obtain ⟨X', hX, hX'⟩ := strand i j hk u0 u1 x e1 rfl
+    obtain ⟨X', hY, hX'⟩ := strand i j hk u0 u1 x e1 rfl
     have : X' = X := smul_right_injective _ two_ne_zero (hX'.trans hu)
     subst this
-    refine ⟨_, ⟨i, j, x, ?_, ?_, ?_, rfl⟩, (hf x).trans hX⟩
+    refine ⟨_, ⟨i, j, x, ?_, ?_, ?_, rfl⟩, (hf x).trans hY⟩
     · change (i.val : ℝ) ≤ (n + 1) * ((i.val + (k + u) / 4) / (n + 1))
       rw [e1]; linarith
     · change ((n : ℝ) + 1) * ((i.val + (k + u) / 4) / (n + 1)) ≤ i.val + 1
