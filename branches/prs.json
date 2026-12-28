@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T20:43:11Z",
- "generatedBy": "preview-index.yml run 52381168440",
+ "generatedAt": "2026-12-28T20:59:57Z",
+ "generatedBy": "preview-index.yml run 52384295000",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,16 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-borromean-least-action-2026-12-28": {
+   "commit": "198df05f816bd05fafbd908f7a95f198b3e14039",
+   "builtAt": "2026-12-28T20:50:40Z",
+   "newPages": 59
+  },
+  "claude-project-thread-4gtp9r": {
+   "commit": "877907e3999283a6536e5d82503b05d5605bce6c",
+   "builtAt": "2026-12-28T20:46:26Z",
+   "newPages": 63
+  },
   "claude-project-thread-0h1f1l": {
    "commit": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
    "builtAt": "2026-12-28T20:34:25Z",
@@ -32,20 +42,10 @@
    "builtAt": "2026-12-28T20:17:16Z",
    "newPages": 36
   },
-  "claude-borromean-least-action-2026-12-28": {
-   "commit": "04294e3f2f01f4fe9950d0ade791036344b98cab",
-   "builtAt": "2026-12-28T19:44:52Z",
-   "newPages": 48
-  },
   "claude-project-thread-dhqf0z": {
    "commit": "cff710590025ffa970e43f00d93c7ac9f1749cdf",
    "builtAt": "2026-12-28T19:36:20Z",
    "newPages": 123
-  },
-  "claude-project-thread-4gtp9r": {
-   "commit": "c90a2bf4adf19e8cac1823269723c5f3e117ca63",
-   "builtAt": "2026-12-28T19:26:56Z",
-   "newPages": 69
   },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
@@ -64,6 +64,145 @@
   }
  },
  "prs": [
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "abb7a87228b2cdb6c7e542d1efbd17fe218dc34d",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T20:58:50Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21410,
+   "title": "Analyse which network calculations depend on the order",
+   "stage": "draft",
+   "labels": [],
+   "head": "2af0415e43a58547ccdac1205146c70c50ab22d4",
+   "branch": "claude/project-thread-iep7t7",
+   "updatedAt": "2026-12-28T20:58:42Z",
+   "createdAt": "2026-12-28T20:58:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
+   }
+  },
+  {
+   "number": 21408,
+   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
+   "stage": "ready",
+   "labels": [],
+   "head": "0cec30740f9d087e13f3d66781da59586f3c035e",
+   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
+   "updatedAt": "2026-12-28T20:58:06Z",
+   "createdAt": "2026-12-28T20:58:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 21403,
+   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
+   "stage": "draft",
+   "labels": [],
+   "head": "484fa39c33afb030fdb4a0f9216d75c3a817f25c",
+   "branch": "claude/fifteen-pages-traces-duals-g0novz",
+   "updatedAt": "2026-12-28T20:58:03Z",
+   "createdAt": "2026-12-28T20:51:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21406,
+   "title": "Score quartet rows with cell share exactly \u00bd (probe only)",
+   "stage": "ready",
+   "labels": [],
+   "head": "0948b34c9cca6480cad764443b7b0a0115d540e5",
+   "branch": "claude/h1e0-quartet-half-score",
+   "updatedAt": "2026-12-28T20:57:43Z",
+   "createdAt": "2026-12-28T20:57:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21405,
+   "title": "Core/HorizonCorpusArea: ordered section over a comm ring with unit hypotheses (clears new T4 crossing)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b6a859dbf1817657dda52d04f27dd9a7e7e7e213",
+   "branch": "claude/horizon-corpus-area-ring-2026-12-28",
+   "updatedAt": "2026-12-28T20:53:31Z",
+   "createdAt": "2026-12-28T20:53:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 21404,
+   "title": "Lean: the period matrix and the Jacobian of Bring's curve",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "44a648432c804d9144c0b779e6a55fdb107a6edd",
+   "branch": "claude/project-thread-e5cdx0-nk32",
+   "updatedAt": "2026-12-28T20:53:02Z",
+   "createdAt": "2026-12-28T20:52:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21352,
+   "title": "Particle words: turns, photon vertices, and antiparticles",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "a12c08f1c556328354061bea31ddebfdad540a53",
+   "branch": "claude/project-thread-5nyo59",
+   "updatedAt": "2026-12-28T20:52:09Z",
+   "createdAt": "2026-12-28T17:25:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
+   },
+   "preview": "claude-project-thread-5nyo59"
+  },
+  {
+   "number": 21391,
+   "title": "Nine pages: every item proved in Lean, Gram matrices to the q-Game of Life",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "38c21dbe74f4d8186203b217d02f2a9ae2f4fcf1",
+   "branch": "claude/nine-pages-gram-torus-life-g0novz",
+   "updatedAt": "2026-12-28T20:50:52Z",
+   "createdAt": "2026-12-28T20:00:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
   {
    "number": 21365,
    "title": "New chapter: two photons make a particle pair",
@@ -96,21 +235,6 @@
     "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
    },
    "preview": "claude-project-thread-kgqssd"
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ba699fe649386523a17b0fa4d4b41f22c5e36d7f",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T20:38:52Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
   },
   {
    "number": 21338,
@@ -155,21 +279,6 @@
    "createdAt": "2026-12-28T20:01:31Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21391,
-   "title": "Nine pages: every item proved in Lean, Gram matrices to the q-Game of Life",
-   "stage": "draft",
-   "labels": [],
-   "head": "38c21dbe74f4d8186203b217d02f2a9ae2f4fcf1",
-   "branch": "claude/nine-pages-gram-torus-life-g0novz",
-   "updatedAt": "2026-12-28T20:04:32Z",
-   "createdAt": "2026-12-28T20:00:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
   },
   {
    "number": 21395,
@@ -315,24 +424,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
    }
-  },
-  {
-   "number": 21352,
-   "title": "Particle words: turns, photon vertices, and antiparticles",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "64fb58dcfa9347c62f658b5dac9fe0fc960f2577",
-   "branch": "claude/project-thread-5nyo59",
-   "updatedAt": "2026-12-28T18:46:57Z",
-   "createdAt": "2026-12-28T17:25:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
-   },
-   "preview": "claude-project-thread-5nyo59"
   },
   {
    "number": 21368,

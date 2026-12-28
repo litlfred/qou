@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T20:43:11Z",
+  "prov:generatedAtTime": "2026-12-28T20:59:57Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-borromean-least-action-2026-12-28/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-borromean-least-action-2026-12-28/_build-record.json"
+      },
+      "slug": "claude-borromean-least-action-2026-12-28",
+      "branch": "claude/borromean-least-action-2026-12-28",
+      "commit": "198df05f816bd05fafbd908f7a95f198b3e14039",
+      "builtAt": "2026-12-28T20:50:40Z",
+      "newPages": 59,
+      "pr": 21374,
+      "title": "Borromean word has least action among linking-free three-braids"
+    },
+    {
+      "@id": "./claude-project-thread-4gtp9r/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
+      },
+      "slug": "claude-project-thread-4gtp9r",
+      "branch": "claude/project-thread-4gtp9r",
+      "commit": "877907e3999283a6536e5d82503b05d5605bce6c",
+      "builtAt": "2026-12-28T20:46:26Z",
+      "newPages": 63,
+      "pr": 21360,
+      "title": "The pairing of two particles, and the observation chapter"
+    },
     {
       "@id": "./claude-project-thread-0h1f1l/",
       "@type": [
@@ -105,23 +139,6 @@
       "title": "Define the photon as a natural operator, with chart forms in one section"
     },
     {
-      "@id": "./claude-borromean-least-action-2026-12-28/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-borromean-least-action-2026-12-28/_build-record.json"
-      },
-      "slug": "claude-borromean-least-action-2026-12-28",
-      "branch": "claude/borromean-least-action-2026-12-28",
-      "commit": "04294e3f2f01f4fe9950d0ade791036344b98cab",
-      "builtAt": "2026-12-28T19:44:52Z",
-      "newPages": 48,
-      "pr": 21374,
-      "title": "Borromean word has least action among linking-free three-braids"
-    },
-    {
       "@id": "./claude-project-thread-dhqf0z/",
       "@type": [
         "prov:Entity",
@@ -137,23 +154,6 @@
       "newPages": 123,
       "pr": 21364,
       "title": "Two particles: interaction, the nucleon bond and the cost of joining"
-    },
-    {
-      "@id": "./claude-project-thread-4gtp9r/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
-      },
-      "slug": "claude-project-thread-4gtp9r",
-      "branch": "claude/project-thread-4gtp9r",
-      "commit": "c90a2bf4adf19e8cac1823269723c5f3e117ca63",
-      "builtAt": "2026-12-28T19:26:56Z",
-      "newPages": 69,
-      "pr": 21360,
-      "title": "The pairing of two particles, and the observation chapter"
     },
     {
       "@id": "./claude-project-thread-l02lr3/",
