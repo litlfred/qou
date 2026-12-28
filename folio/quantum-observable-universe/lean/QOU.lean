@@ -365,6 +365,7 @@ import BraidKnotOctonion.Topology.ClosedBraidGroup.ColouringCocycle
 import BraidKnotOctonion.Topology.ClosedBraidGroup.CoverCocycle
 import BraidKnotOctonion.Topology.ClosedBraidGroup.CoverTransport
 import BraidKnotOctonion.Topology.ClosedBraidGroup.Diagram
+import BraidKnotOctonion.Topology.ClosedBraidGroup.FirstHomology
 import BraidKnotOctonion.Topology.ClosedBraidGroup.LoopClass
 import BraidKnotOctonion.Topology.ClosedBraidGroup.PolygonalClosure
 import BraidKnotOctonion.Topology.ClosedBraidGroup.Presentations
@@ -3104,6 +3105,7 @@ import QOU.BraidsAndKnots.WritheNormalised
 import QOU.BraidsAndKnots.LinkCarrierComponents
 import QOU.BraidsAndKnots.LinkCarrierConway
 import QOU.BraidsAndKnots.LinkCarrierLinking
+import QOU.BraidsAndKnots.LinkGroupAbelianization
 import QOU.BraidsAndKnots.LinkGroupArtin
 import QOU.BraidsAndKnots.LongestWordNotTwoPhoton
 import QOU.BraidsAndKnots.LongestWordNotTwoPhotonHecke

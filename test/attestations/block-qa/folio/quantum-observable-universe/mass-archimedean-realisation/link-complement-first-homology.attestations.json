@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/link-complement-first-homology",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/link-complement-first-homology"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8de2484d4c1e",
+          "ts": "1f977b3ad1ff"
+        },
+        "result": "pass",
+        "evidence": "Against link_complement_first_homology. Item 1, freeness and rank: conjunct 1, for the fundamental group of the complement of the polygonal closure at every base point; the rank is the number of components (closureLink w).k. Item 1, basis in Artin's presentation: exists_abelianizationEquiv, which sends the class of x_j to the basis element of the cycle of j; that the cycles are the components is nonempty_cycles_equiv_components. Item 2: conjunct 2 with conjunct 1, both closures have three components. Item 3: conjunct 3, at all base points. H_1 is defined on the page as the abelianised fundamental group, so no Hurewicz step is hidden. The discussion below the items cites other blocks and is not claimed as an item.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T21:33:14.000Z",
+        "reviewed_sha": "7e2bf902d8f34db60ea026b49dc1ad422954af03",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8de2484d4c1e",
+          "ts": "1f977b3ad1ff"
+        },
+        "result": "pass",
+        "evidence": "Against link_complement_first_homology. Item 1, freeness and rank: conjunct 1, for the fundamental group of the complement of the polygonal closure at every base point; the rank is the number of components (closureLink w).k. Item 1, basis in Artin's presentation: exists_abelianizationEquiv, which sends the class of x_j to the basis element of the cycle of j; that the cycles are the components is nonempty_cycles_equiv_components. Item 2: conjunct 2 with conjunct 1, both closures have three components. Item 3: conjunct 3, at all base points. H_1 is defined on the page as the abelianised fundamental group, so no Hurewicz step is hidden. The discussion below the items cites other blocks and is not claimed as an item.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T21:33:14.000Z",
+        "reviewed_sha": "7e2bf902d8f34db60ea026b49dc1ad422954af03",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
