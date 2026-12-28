@@ -17,4 +17,26 @@ Pages: hochschild-homology-low-degrees.
 
 ## Done when
 - [ ] The page has one Lean theorem that states all of its claims.
-- [ ] Second reading; owner card (wording change: the twisted bimodule is 1_A_nu); merged.
+- [ ] Second reading (read 2026-12-28 at b2a157e00b1c, one clause open); owner card (wording change: the twisted bimodule is 1_A_nu); merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at b2a157e00b1c, `hochschild-homology-low-degrees` against `low_degrees_every_item`. The theorem compiles here and uses only
+`propext`, `Classical.choice`, `Quot.sound`.
+
+The correction is right: with right action `x . a = x nu(a)` the relations `am - ma` of the coinvariants are `ab - b nu(a)`. It is also
+the bimodule of `prop:frobenius-dual-twisted-bimodule`.
+
+Agree: degree zero and the factorisation of traces, the ribbon trace, the character of a representation, the twisted group, the Haar
+state (over every ring in which the quantum integers are units; it vanishes on commutators only if `q^2 = 1`), degree one with
+`a_0 (x) a_1 -> a_0 da_1`, and the category version. The higher degrees are cited, and the page says so.
+
+One clause:
+
+1. "the Markov trace of the later knot chapters on the Cartan weight centralizer". The theorem proves the trace property on the Hecke
+   algebra `H_n(q)`, and no page defines "Cartan weight centralizer". Write "on the Hecke algebras", with a link, or define the
+   centralizer and prove the property there.
+
+Outside this bean: `def:hochschild-homology` says that the Hochschild complex computes `Tor` over `A^e` for every algebra over a
+commutative ring. The usual theorem (Loday, Proposition 1.1.13) assumes that `A` is projective over `R`. Degree zero, and degree one for
+commutative `A`, do not need it. That page should state the condition.

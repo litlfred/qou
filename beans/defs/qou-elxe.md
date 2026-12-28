@@ -17,7 +17,7 @@ Pages: observability-duality-degree-one-remark, frobenius-pairing-unique-hypothe
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at c4cbbaef600c, two clauses open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at b2a157e00b1c); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -55,3 +55,8 @@ Read at c4cbbaef600c, the difference from afac38bfdb3b. `normaliser_every_item` 
 
 The rest of the normaliser page agrees: the three Schur elements and their uniqueness, the antisymmetriser, the exponent `k`, the Jones
 normalisation, the weights, the relabelled root, the bar-invariant generator, the expansion to order six and the two integers.
+
+Settled at b2a157e00b1c. Clause 1: `Ad` is the reduced adjoint object of the observability axiom, and a perfect invariant pairing on each
+truncation is a stated hypothesis, as in the theorem. Clause 2: `normaliser_every_item` now states the dual bases, that the trace form
+is perfect, and that the three characters come from multiplicative maps. It compiles here on `propext`, `Classical.choice`,
+`Quot.sound`. All five pages of this bean are read.
