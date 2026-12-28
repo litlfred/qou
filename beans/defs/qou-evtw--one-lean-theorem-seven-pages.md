@@ -34,3 +34,5 @@ Notes, no change asked:
 - `jones_trace_from_link_states`: `card_walk` counts what the page says, `IsWalk` is on natural numbers with steps ±1, and `qd q t j` is [j + 1]. The step from 0 to 1 strand is included.
 - `electrical_braid_relation`: vertex 3 is the centre and 0 the ground; the minus sign turns an off-diagonal entry of the Laplacian into a conductance.
 - `even_twist_action_convexity`: q ≠ ±1 is used as on the page, and the uniqueness of the maximiser is stated.
+
+**Both clauses settled, read at 1727f29b88b01214b07da2b05cd0ef12f1d583e0.** Clause 1: the theorem now says that b is in im₄ exactly when b c is in im₄ for all c in im₄, and that for every integer n, b is in im₃ n exactly when b c is in im₃ 0 for all c in im₃ (−n). Clause 2: there is a T such that every T' agrees with T on every level. I compiled both files from source; both theorems depend on at most propext, Classical.choice and Quot.sound.
