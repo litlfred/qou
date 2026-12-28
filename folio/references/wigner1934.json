@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wigner1934",
+  "type": "article-journal",
+  "title": "On the Interaction of Electrons in Metals",
+  "author": [
+    {
+      "family": "Wigner",
+      "given": "E."
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1934
+      ]
+    ]
+  },
+  "volume": "46",
+  "issue": "11",
+  "page": "1002-1011",
+  "DOI": "10.1103/PhysRev.46.1002",
+  "URL": "https://doi.org/10.1103/PhysRev.46.1002",
+  "note": "Title, volume, issue, pages, date (1 Dec 1934) and DOI verified 2026-12-27 on the Scilit record; the APS issue index (journals.aps.org/pr/issues/46/11) lists the paper. The APS abstract page itself was not reachable from this session."
+}
