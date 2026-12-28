@@ -25,6 +25,7 @@
     "central-idempotent",
     "bar-involution"
   ],
+  "leanRef": "qou:QOU.BraidKnot.CentralProjections.central_projections_every_item",
   "text": "hecke-baer-star-generic-corollary.md",
   "provenance": "authored"
 }
