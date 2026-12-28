@@ -5963,7 +5963,6 @@ import QOU.QuantumObservableUniverses.HilbertSeriesSymmetricPowers
 import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
 import QOU.QuantumObservableUniverses.HqMarkovTowerPremises
 import QOU.QuantumObservableUniverses.HqTfRecip
-import QOU.QuantumObservableUniverses.VertexOperatorPathAction
 import QOU.RealAlgebraic.Definable
 import QOU.RealAlgebraic.SignFamilies
 import QOU.RealAlgebraic.SignMatching
@@ -16815,6 +16814,7 @@ import MathlibExt.FreeFiniteDual
 import HeckeTemperleyLieb.MarkovQuotientWeakCounit
 import HeckeTemperleyLieb.ProductCrossingEveryItem
 import HeckeTemperleyLieb.TLRectFibreFusionEveryItem
+import HeckeTemperleyLieb.VertexOperatorPathAction
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.BringThetaOrbits
 import BraidKnotOctonion.ColourPointEveryItem
