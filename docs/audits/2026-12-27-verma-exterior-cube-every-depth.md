@@ -147,15 +147,26 @@ Three facts reduce the reflection of the determinant to one identity for C.
 At t = q^n and t = q^{−1} every entry of C is nonzero, and (1) holds there (same depths and primes),
 so for those depths BZ at λ = n carries over to λ = −1.
 
-**What a proof of (1) needs.** The entries of C are q-Racah polynomials in the recoupling index, with
-γq = q^{−n}. For that family, the reversal x ↦ n − x is the standard consequence of Sears' transformation
-of a balanced terminating 4φ3, and the reversal of the degree follows from the duality
-R_y(μ(x)) = R_x(μ̃(y)). The open step is to write C's entries as q-Racah polynomials with explicit
-parameters, and then check that the composite of the two reversals acts on the parameters as
-λ ↦ n − 1 − λ. The parameters were first guessed from Groenevelt's classical formula. That guess
-does not reproduce the depth-5 quartic, so the normalised entries are now being extracted from the
-probe directly.
+**The entries are q-Racah polynomials (identified exactly).** Normalise C at row 0 and column 0,
+N_{j,i} = C_{j,i}C_{0,0}/(C_{j,0}C_{0,i}). Then, exactly mod 10⁹+7 at random t and q = 2, for n = 4 and 5
+(`integral_weights/qracah_identify_*.py`; the search over monomial parameters found exactly one hit):
 
+N_{j,i} = R_j(μ(i); α, β, γ, δ | b) = ₄φ₃(b^{−j}, αβb^{j+1}, b^{−i}, γδb^{i+1}; αb, βδb, γb; b, b),
+
+with base b = q², α = β = b^{−λ−1}, γ = b^{−n−1} and δ = b^{n−1−2λ}. This is the q-analogue of
+Groenevelt's classical parameters (2k−1, 2k−1, −n−1, 4k+n−1) with λ = −2k. My first attempt used the
+same parameters but compared the wrong variable: the intrinsic depth-5 factor is the quartic in
+s = t^{−2} that it produced, 65536s⁴ − 108800s³ − 4112s² − 425s + 1, which vanishes at both exceptional
+roots t ≈ 0.767 and t ≈ 20.857.
+
+**What remains for every depth.** Identity (1) is now the following statement about terminating,
+balanced ₄φ₃ series in base b. The series with upper parameters
+(b^{j−n}, b^{2λ−n−j+1}, b^{i−n}, b^{2λ−n−i+1}) and lower parameters (b^{λ−n+1}, b^{3λ−2n+2}, b^{−n}) equals,
+up to a factor depending on i alone times a factor depending on j alone, the series with upper parameters
+(b^{−j}, b^{j−1−2λ}, b^{−i}, b^{i−1−2λ}) and lower parameters (b^{−λ}, b^{n−1−3λ}, b^{−n}). Both series
+are balanced. The natural tools are Sears' transformation (Gasper–Rahman (2.10.4)) and reversing the
+order of a terminating sum. Composing them should give this identity, but I have not yet carried
+that out; it is the one step left.
 Tracked in bean `qou-vm1x`.
 
 ## Status
