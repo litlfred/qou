@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-results
 created_at: 2026-12-27T19:55:00Z
-updated_at: 2026-12-28T17:21:16Z
+updated_at: 2026-12-28T17:40:00Z
 parent: qou-sfms
 ---
 
@@ -51,3 +51,7 @@ One local branch (claude/project-thread-e5cdx0-nk29) now holds this theorem and 
 
 ## 2026-12-28 17:21Z
 Proved in Lean. The owner card for the PR is pending, together with the rest of Riera–Rodríguez Theorem 3 (qou-brw5).
+
+
+## 2026-12-28 17:40Z
+PR #21354 (owner card, DR-3660) is with the merge manager. Left: S(u) is the Kirk–Klassen Chern–Simons invariant.
