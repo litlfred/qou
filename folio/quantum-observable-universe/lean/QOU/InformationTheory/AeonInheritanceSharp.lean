@@ -148,10 +148,10 @@ theorem aeon_ne : aeon hU true ≠ aeon hU false := by
       rcases c with (c | c) | _
       · rcases d with (d | d) | _
         · rfl
-        · exact PEmpty.elim g
+        · exact PEmpty.elim g.hom
         · exact (hd (isZero_zero D)).elim
       · rcases d with (d | d) | _
-        · exact PEmpty.elim g
+        · exact PEmpty.elim g.hom
         · rfl
         · rfl
       · exact (hc (isZero_zero D)).elim
@@ -198,13 +198,13 @@ noncomputable def isColimit_datum (X X' : D) (f : X' ⟶ X) (b : Bool) :
   · exact
     { desc := fun s => s.ι.app (0 : ℕ)
       fac := fun s n => by
-        have := s.w (j := (0 : ℕ)) (j' := n) (up hU _ (Nat.zero_le n))
+        have := s.w (j := n) (j' := (0 : ℕ)) (up hU _ (Nat.zero_le n))
         exact (Category.id_comp _).trans (this.symm.trans (Category.id_comp _))
       uniq := fun s m hm => (Category.id_comp _).symm.trans (hm (0 : ℕ)) }
   · exact
     { desc := fun s => s.ι.app (0 : ℕ)
       fac := fun s n => by
-        have := s.w (j := (0 : ℕ)) (j' := n) (up hU _ (Nat.zero_le n))
+        have := s.w (j := n) (j' := (0 : ℕ)) (up hU _ (Nat.zero_le n))
         exact (Category.id_comp _).trans (this.symm.trans (Category.id_comp _))
       uniq := fun s m hm => (Category.id_comp _).symm.trans (hm (0 : ℕ)) }
 
@@ -216,9 +216,9 @@ theorem preserves_sum {C : Type*} [Category C] {J : Type*} [Category J] {F : J �
   have hP := isColimitOfPreserves P hc
   have hQ := isColimitOfPreserves Q hc
   let sP : Cocone (F ⋙ S) → Cocone (F ⋙ P) :=
-    (Cocones.precompose (Functor.whiskerLeft F l)).obj
+    (Cocone.precompose (Functor.whiskerLeft F l)).obj
   let sQ : Cocone (F ⋙ S) → Cocone (F ⋙ Q) :=
-    (Cocones.precompose (Functor.whiskerLeft F r)).obj
+    (Cocone.precompose (Functor.whiskerLeft F r)).obj
   have dl : ∀ s, l.app c.pt ≫
       (h c.pt).desc (BinaryCofan.mk (hP.desc (sP s)) (hQ.desc (sQ s))) =
       hP.desc (sP s) := fun s => (h c.pt).fac _ ⟨WalkingPair.left⟩
@@ -252,9 +252,9 @@ theorem continuous_one (X : D) (b : Bool) : (cone hU b).Preserves (A₁ U X X (�
       (by
         cases b
         · exact (isColimit_datum hU X X (𝟙 X) false).ofIsoColimit
-            (Cocones.ext (Iso.refl X) fun _ => Category.comp_id _)
+            (Cocone.ext (Iso.refl X) fun _ => Category.comp_id _)
         · exact (isColimit_datum hU X X (𝟙 X) true).ofIsoColimit
-            (Cocones.ext (Iso.refl X) fun _ => Category.comp_id _))
+            (Cocone.ext (Iso.refl X) fun _ => Category.comp_id _))
   exact preserves_sum (cone hU b).isColimit (incl U X X (𝟙 X))
     { app := fun _ => biprod.inr, naturality := fun _ _ _ => (biprod.inr_map _ _).symm }
     fun x => BinaryBiproduct.isColimit _ _
@@ -275,8 +275,7 @@ theorem inheritance_fails (X X' : D) :
     aeon hU false, bd, cone hU true, cone hU false, datum hU X X' 0 true, datum hU X X' 0 false,
     aeon_ne hU, fun _ => inferInstanceAs (Mono biprod.inl), continuous_zero hU true,
     continuous_zero hU false,
-    (have := quotient_iso (quot U X X' 0) (cone hU true).horizon
-     ⟨asIso ((quot U X X' 0).p.app bd)⟩),
+    (⟨@asIso _ _ _ _ _ (quotient_iso (quot U X X' 0) (cone hU true).horizon)⟩),
     ⟨isColimit_datum hU X X' 0 true⟩, ⟨isColimit_datum hU X X' 0 false⟩, rfl, rfl⟩
 
 include hU in
@@ -302,8 +301,7 @@ theorem aeon_boundary_inheritance :
         t.pt = X ∧ t'.pt = X' :=
   ⟨fun L L' q _ _ _ ht _ ht' => ⟨quotient_iso q L.horizon, inheritance L L' q ht ht'⟩,
     fun X => ⟨aeon_ne hU, fun b => ⟨continuous_one hU X b,
-      have := quotient_iso (quot U X X (𝟙 X)) (cone hU true).horizon
-      ⟨asIso ((quot U X X (𝟙 X)).p.app bd)⟩⟩⟩,
+      ⟨@asIso _ _ _ _ _ (quotient_iso (quot U X X (𝟙 X)) (cone hU true).horizon)⟩⟩⟩,
     inheritance_fails hU⟩
 
 end QOU.AeonInheritance.Sharp

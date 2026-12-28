@@ -305,8 +305,8 @@ theorem exists_scalar {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ) :
       show SpechtBaseChange.mapRing (Int.castRingHom R) (c • polytabloid (k := ℤ) t) =
         (c : R) • polytabloid (k := R) t
       rw [SpechtBaseChange.mapRing_smul, SpechtBaseChange.mapRing_polytabloid, eq_intCast]
-    refine LinearMap.congr_fun (specht_hom_ext h t (φ := (act (spechtRepAt (k := R) h) (zen (colFn h t)) :
-      Module.End R (SpechtSubmodule (k := R) μ)))
+    refine LinearMap.congr_fun (specht_hom_ext (W := SpechtSubmodule (k := R) μ) h t
+      (φ := act (V := SpechtSubmodule (k := R) μ) (spechtRepAt (k := R) h) (zen (colFn h t)))
       (ψ := (c : R) • LinearMap.id) fun g => ?_) x
     have := map_act (n := n) (ρ := spechtRepAt (k := R) h) (σ := spechtRepAt (k := R) h)
       (act (spechtRepAt (k := R) h) (zen (colFn h t))) (fun g v => by
@@ -478,7 +478,7 @@ theorem exists_signVec_ne_bot (hR : IsUnit (n.factorial : R))
   rw [map_one] at this
   exact hv (LinearMap.congr_fun this v)
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 1600000 in
 /-- **Sign vectors come from maps of Specht modules.** Let `n!` be a unit in `R`, and let `V`
 have no non-zero sign vector for the columns of any `ν ≠ μ` dominated by `μ`. For every sign
 vector `v` for the columns of `t` there is an equivariant `φ : S^μ → V` with `φ e_t = v`. It is
@@ -515,9 +515,10 @@ theorem exists_hom_of_signVec (hR : IsUnit (n.factorial : R))
     rw [Equiv.coe_mulLeft, mul_inv_rev, inv_inv, ← Module.End.mul_apply, ← map_mul,
       ← Module.End.mul_apply (β g), ← map_mul, mul_inv_cancel_left]
   let L : SpechtSubmodule (k := R) μ →ₗ[R] R := coef R t ∘ₗ
-    (act (spechtRepAt (k := R) h) (kap f) : Module.End R (SpechtSubmodule (k := R) μ))
+    act (V := SpechtSubmodule (k := R) μ) (spechtRepAt (k := R) h) (kap f)
   have hL : ∀ x, act (spechtRepAt h) (kap f) x = L x • poly R t := act_kap_specht h t
-  let ψ : SpechtSubmodule (k := R) μ →ₗ[R] V := avg (spechtRepAt h) ρ (L.smulRight v)
+  let ψ : SpechtSubmodule (k := R) μ →ₗ[R] V :=
+    avg (A := SpechtSubmodule (k := R) μ) (spechtRepAt (k := R) h) ρ (L.smulRight v)
   have hψ : ∀ x, ψ x = ∑ g : Perm (Fin n), L (spechtRepAt h g⁻¹ x) • ρ g v := by
     intro x
     simp only [ψ, avg, LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.smulRight_apply,
@@ -562,10 +563,12 @@ theorem exists_hom_of_signVec (hR : IsUnit (n.factorial : R))
     exact Finset.sum_congr rfl fun g _ => by rw [← hLS R g]; rfl
   have hz : ∀ x, ∑ g : Perm (Fin n), L (spechtRepAt h g⁻¹ x) • spechtRepAt h g (poly R t) =
       (c : R) • x := fun x => (act_zen_specht h t x).symm.trans (hcz R x)
-  have hψe : ∀ g x, ψ (spechtRepAt h g x) = ρ g (ψ x) := havg _ _ _
+  have hψe : ∀ g x, ψ (spechtRepAt h g x) = ρ g (ψ x) :=
+    havg (A := SpechtSubmodule (k := R) μ) (spechtRepAt (k := R) h) ρ (L.smulRight v)
   have hκ : ∀ g x, act ρ (kap f) (ρ g (ψ x)) = L (spechtRepAt h g x) • (c : R) • v := by
     intro g x
-    rw [← hψe, ← map_act ψ hψe, hL, map_smul, hψt]
+    rw [← hψe, ← map_act (n := n) (V := SpechtSubmodule (k := R) μ)
+      (ρ := spechtRepAt (k := R) h) (σ := ρ) ψ hψe, hL, map_smul, hψt]
   refine ⟨((u⁻¹ : Rˣ) : R) • ψ, fun g x => ?_, ?_, fun ha => ?_, ?_⟩
   · rw [LinearMap.smul_apply, LinearMap.smul_apply, hψe, map_smul]
   · rw [LinearMap.smul_apply, hψt, smul_smul, ← hu, Units.inv_mul, one_smul]
@@ -580,8 +583,12 @@ theorem exists_hom_of_signVec (hR : IsUnit (n.factorial : R))
     rw [Finset.sum_eq_zero fun g _ => by rw [h4, zero_smul], ← hu] at this
     exact u.isUnit.smul_eq_zero.1 this.symm
   · rintro ⟨l, hl⟩
-    let r := avg ρ (spechtRepAt h) ((l ∘ₗ act ρ (kap f)).smulRight (poly R t))
-    have hr : ∀ g x, r (ρ g x) = spechtRepAt h g (r x) := havg _ _ _
+    let r : V →ₗ[R] SpechtSubmodule (k := R) μ :=
+      avg (B := SpechtSubmodule (k := R) μ) ρ (spechtRepAt (k := R) h)
+        ((l ∘ₗ act ρ (kap f)).smulRight (poly R t))
+    have hr : ∀ g x, r (ρ g x) = spechtRepAt h g (r x) :=
+      havg (B := SpechtSubmodule (k := R) μ) ρ (spechtRepAt (k := R) h)
+        ((l ∘ₗ act ρ (kap f)).smulRight (poly R t))
     refine ⟨((u⁻¹ : Rˣ) : R) • r, fun g x => ?_, fun x => ?_⟩
     · rw [LinearMap.smul_apply, LinearMap.smul_apply, hr, map_smul]
     · have h5 : r (ψ x) = (c : R) • (c : R) • x := by

@@ -85,6 +85,19 @@ noncomputable def one' : ℤ[T;T⁻¹] →+* ℤ := LaurentPolynomial.eval₂ (R
 
 section Main
 
+/-- The trace of an endomorphism on a generalised eigenspace is the eigenvalue times the dimension. -/
+theorem trace_restrict_maxGenEigenspace {L V : Type*} [Field L] [AddCommGroup V] [Module L V]
+    [FiniteDimensional L V] (B : End L V) (μ : L)
+    (hf : Set.MapsTo B (B.maxGenEigenspace μ) (B.maxGenEigenspace μ)) :
+    LinearMap.trace L _ (B.restrict hf) = μ * finrank L (B.maxGenEigenspace μ) := by
+  have hg := End.mapsTo_maxGenEigenspace_of_comm (Algebra.mul_sub_algebraMap_commutes B μ) μ
+  have h2 := LinearMap.isNilpotent_trace_of_isNilpotent
+    (End.isNilpotent_restrict_maxGenEigenspace_sub_algebraMap B μ hg)
+  rw [isNilpotent_iff_eq_zero] at h2
+  have h3 : B.restrict hf = (B - algebraMap L (End L V) μ).restrict hg + μ • LinearMap.id :=
+    LinearMap.ext fun x => Subtype.ext (sub_add_cancel (B x) (μ • (x : V))).symm
+  rw [h3, map_add, h2, zero_add, map_smul, smul_eq_mul, LinearMap.trace_id]
+
 variable {K W : Type*} [CommRing K] [AddCommGroup W] [Module K W] [Module.Free K W] [Module.Finite K W] {φ : ℤ[T;T⁻¹] →+* K}
   (hφ : Function.Injective φ) {τ : ℤ[T;T⁻¹]} {G : End K W} {p : ℕ} {n : ℤ}
 include hφ
@@ -141,15 +154,8 @@ theorem exists_const (hp : 0 < p) (hG : G ^ (p + 1) = φ (T n) • G) (hτ : Lin
     have hfin : {μ | B.maxGenEigenspace μ ≠ ⊥}.Finite := WellFoundedGT.finite_ne_bot_of_iSupIndep B.independent_maxGenEigenspace
     rw [LinearMap.trace_eq_sum_trace_restrict' hint hfin hf]
     refine IsIntegral.sum _ fun μ hμ => ?_
-    have h1 : LinearMap.trace L _ (B.restrict (hf μ)) = μ * finrank L (B.maxGenEigenspace μ) := by
-      have hn : IsNilpotent ((B.restrict (hf μ) : Module.End L (B.maxGenEigenspace μ)) - algebraMap L (Module.End L (B.maxGenEigenspace μ)) μ) := by
-        have := End.isNilpotent_restrict_maxGenEigenspace_sub_algebraMap B μ
-        convert this using 1
-      have h2 := LinearMap.isNilpotent_trace_of_isNilpotent hn
-      rw [isNilpotent_iff_eq_zero] at h2
-      have h3 := congrArg (LinearMap.trace L _) (sub_add_cancel (B.restrict (hf μ)) (algebraMap L _ μ))
-      rw [LinearMap.map_add, h2, zero_add] at h3
-      rw [← h3, Algebra.algebraMap_eq_smul_one, map_smul, smul_eq_mul, LinearMap.trace_one]
+    have h1 : LinearMap.trace L _ (B.restrict (hf μ)) = μ * finrank L (B.maxGenEigenspace μ) :=
+      trace_restrict_maxGenEigenspace B μ (hf μ)
     have h3 : B.HasEigenvalue μ := (show B.HasUnifEigenvalue μ ⊤ from hfin.mem_toFinset.1 hμ).lt zero_lt_one
     obtain ⟨v, hv⟩ := h3.exists_hasEigenvector
     have h4 : μ ^ (p + 1) = μ := by
