@@ -610,7 +610,6 @@ export default chapter({
         "wenzl-bridge-cyclotomic-lr-tensor-character-intro",
         "lr-tensor-character-bridge",
         "lr-tensor-character-bridge-proof",
-        "depth-stratified-frobenius-reciprocity",
         "wenzl-qmn-synergy",
         "wenzl-qmn-synergy-proof",
         "explicit-alpha-k-h3",
