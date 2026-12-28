@@ -192,7 +192,7 @@ theorem sq_eq_qRoot_iff (δ : K) (u : AetherExt K δ) :
 /-- **When the aether ring contains a square root of `q`.** The two square identities, the
 criterion in the vacuum ring with the form of every square root, the case of a domain, the
 Kauffman loop value, and the value at `A = 2` over `ℚ`. -/
-theorem vacuum_ring_sqrt_q (δ : K) :
+theorem vacuum_ring_root_criterion (δ : K) :
     ((1 + qRoot δ) * (1 + qRoot δ) = AetherExt.ofBase K δ (δ + 2) * qRoot δ ∧
       (qRoot δ - 1) * (qRoot δ - 1) = AetherExt.ofBase K δ (δ - 2) * qRoot δ) ∧
     (((∃ u : AetherExt K δ, u * u = qRoot δ) ↔
