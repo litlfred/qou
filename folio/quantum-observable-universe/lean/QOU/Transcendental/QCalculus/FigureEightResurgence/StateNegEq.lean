@@ -84,7 +84,6 @@ theorem state_neg_eq {G : ℂ → ℂ → ℂ} (hG : IsState G) {b h : ℝ} (hb 
       rw [norm_div, norm_mul, norm_mul, norm_I, mul_one, Complex.norm_ofNat, norm_real, Real.norm_of_nonneg pi.le,
         div_lt_iff₀ (by positivity)]
       linarith
-    simp only
     rw [state_eq_line hG hbc h0 (by rw [Q, q]; exact z1), Complex.Faddeev.lineState]
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
     simp only [Complex.Faddeev.stateKernel, mul_zero, zero_mul, exp_zero, mul_one]

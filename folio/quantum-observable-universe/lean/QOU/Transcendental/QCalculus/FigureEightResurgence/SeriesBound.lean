@@ -134,7 +134,6 @@ theorem series_bound {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) {q x : ℂ} (hq0 : q
       _ ≤ ‖q‖ * E ^ 2 * (16 * (1 / y) ^ 3) := by
           gcongr
           · exact one_le_pow₀ hE1
-          · exact yi
           · norm_num
       _ ≤ _ := big _ (by positivity) (by apply le_of_eq; ring)
 

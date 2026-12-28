@@ -26,7 +26,6 @@ theorem exists_maurerCartan_form_normed {𝔸 W : Type*} [NormedRing 𝔸] [Norm
       ∀ a h k, v (fderiv ℝ ϑ a h k - fderiv ℝ ϑ a k h) =
         -(v (ϑ a h) * v (ϑ a k) - v (ϑ a k) * v (ϑ a h)) := by
   haveI := FiniteDimensional.complete ℝ 𝔸
-  let _ : NormedAlgebra ℚ 𝔸 := NormedAlgebra.restrictScalars ℚ ℝ 𝔸
   obtain ⟨p', hp'⟩ := v.toLinearMap.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr hv)
   let p : 𝔸 →L[ℝ] W := LinearMap.toContinuousLinearMap p'
   have hp (a : W) : p (v a) = a := LinearMap.congr_fun hp' a
