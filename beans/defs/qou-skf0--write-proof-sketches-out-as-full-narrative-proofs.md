@@ -8,7 +8,7 @@ tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-28T03:45:23Z
+updated_at: 2026-12-28T03:45:38Z
 parent: qou-uisz
 ---
 
@@ -175,3 +175,6 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 - origin/main:folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.ts
 - origin/main:folio/speculative-open-problems/q-geometric-langlands/q-oper-hecke-proof.ts
 The other chapters stay free.
+
+
+Correction: there is no 'origin' chapter. The five origin/main:… paths above are folio/speculative-open-problems/q-geometric-langlands/.
