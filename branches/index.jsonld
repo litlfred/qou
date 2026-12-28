@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T20:23:19Z",
+  "prov:generatedAtTime": "2026-12-28T20:32:31Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-5nyo59/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-5nyo59/_build-record.json"
+      },
+      "slug": "claude-project-thread-5nyo59",
+      "branch": "claude/project-thread-5nyo59",
+      "commit": "64fb58dcfa9347c62f658b5dac9fe0fc960f2577",
+      "builtAt": "2026-12-28T20:28:06Z",
+      "newPages": 20,
+      "pr": 21352,
+      "title": "Particle words: turns, photon vertices, and antiparticles"
+    },
     {
       "@id": "./claude-project-thread-ll301m/",
       "@type": [
@@ -120,23 +137,6 @@
       "newPages": 103,
       "pr": 21365,
       "title": "New chapter: two photons make a particle pair"
-    },
-    {
-      "@id": "./claude-project-thread-5nyo59/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-5nyo59/_build-record.json"
-      },
-      "slug": "claude-project-thread-5nyo59",
-      "branch": "claude/project-thread-5nyo59",
-      "commit": "8a727c9f15fc32385d33281df531cc34f0db9517",
-      "builtAt": "2026-12-28T18:53:05Z",
-      "newPages": 42,
-      "pr": 21352,
-      "title": "Particle words: turns, photon vertices, and antiparticles"
     },
     {
       "@id": "./claude-project-thread-l02lr3/",

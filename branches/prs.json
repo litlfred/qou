@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T20:23:19Z",
- "generatedBy": "preview-index.yml run 52377696028",
+ "generatedAt": "2026-12-28T20:32:31Z",
+ "generatedBy": "preview-index.yml run 52379691814",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-5nyo59": {
+   "commit": "64fb58dcfa9347c62f658b5dac9fe0fc960f2577",
+   "builtAt": "2026-12-28T20:28:06Z",
+   "newPages": 20
+  },
   "claude-project-thread-ll301m": {
    "commit": "92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd",
    "builtAt": "2026-12-28T20:17:16Z",
@@ -37,11 +42,6 @@
    "builtAt": "2026-12-28T19:22:09Z",
    "newPages": 103
   },
-  "claude-project-thread-5nyo59": {
-   "commit": "8a727c9f15fc32385d33281df531cc34f0db9517",
-   "builtAt": "2026-12-28T18:53:05Z",
-   "newPages": 42
-  },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
    "builtAt": "2026-12-27T20:41:39Z",
@@ -64,9 +64,9 @@
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "b995bbb07782d40dd9d6028f130a6e08373623cb",
+   "head": "4090528962f8b334df523b473ca9b95b318454cb",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T20:21:30Z",
+   "updatedAt": "2026-12-28T20:31:47Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
@@ -83,18 +83,6 @@
    "branch": "claude/project-thread-he1xi8",
    "updatedAt": "2026-12-28T20:14:20Z",
    "createdAt": "2026-12-28T17:02:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21398,
-   "title": "Lean 4.35 port: second round of repairs, batch 3 (85 files, with main merged in)",
-   "stage": "draft",
-   "labels": [],
-   "head": "976d7f612b43fd66901bbe38c5add5614200360f",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T20:12:04Z",
-   "createdAt": "2026-12-28T20:12:04Z",
    "author": "litlfred",
    "thread": {}
   },
