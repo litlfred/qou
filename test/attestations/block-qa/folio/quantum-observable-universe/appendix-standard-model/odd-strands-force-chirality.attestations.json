@@ -78,6 +78,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "3ebe6964b722",
+          "ts": "4270dd9683bc",
+          "lean": "8a7497202a57",
+          "lean_statement": "5d3197701b02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
+        "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
       }
     ]
   }

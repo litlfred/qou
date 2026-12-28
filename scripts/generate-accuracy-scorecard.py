@@ -246,6 +246,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/lepton-gminus2-and-top-width-bridge.witness.json", "§3.3a, §4 (zero-fit 5-loop QED + 1L EW electron g-2 a_e -0.564 sigma / -0.063 ppb vs Fan 2023, muon a_mu^EW -0.007 sigma, & NNLO top width Gamma_t -0.18 sigma, selected = none, conditional)"),
     ("computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json", "§3.3a, §4 (zero-fit custodial G_F muon lifetime tau_mu +0.054 sigma / +54 ppb, 4L tau_tau +0.32 sigma, weak running sin^2 theta_W(0) +0.10 sigma, & proton weak charge Q_W(p) -0.19 sigma, selected = none, conditional)"),
     ("computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag muonic-H Lamb shift strictly enclosing CREMA -0.0024%, electronic-H Lamb shift +0.00055 sigma, & positronium o-Ps -0.218 sigma / p-Ps, selected = none, conditional)"),
+    ("computations/standard_model/lamb-derived-chain.witness.json", "§3.3a, §4 (H Lamb shift along the derived chain: leading Bethe term + alpha(Z alpha)^5 vacuum polarisation 5 pi/48 + real-state self-energy (139/32 - 2 ln 2) pi, conditional on RealStateCutMoment)"),
+    ("computations/standard_model/lamb-higher-order-terms.witness.json", "§3.3a, §4 (H Lamb shift, all orders: derived chain + recoil, (Z alpha)^6, two-loop, finite size; cited CODATA 2010 coefficients, conditional on CitedClosedFormCoefficients and TabulatedLambCoefficients)"),
     ("computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json", "§3.3a, §4 (zero-fit SI-2019 quantum metrology ladder Z_0 / m_e / mu_N within 0.16 sigma CODATA-22 & 4-experiment alpha-recoil discriminator disfavouring Berkeley Cs-2018 at 4.73 sigma, selected = none, conditional)"),
     ("computations/probes/alpha_arm_spread_vs_recoil/alpha-arm-spread-vs-recoil.witness.json", "§3.3a (spread of 1/alpha over the four two-loop slots on record, 0.42 ppb structural uncertainty; Rb-vs-Cs preference is slot-dependent)"),
     ("computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json", "§3.1a, §4 (zero-fit 2L/3L SM RGE Higgs metastability scale log10(Lambda_inst) = 10.80 coinciding with custodial LR breaking scale M_R to -0.0066 dex, selected = none, conditional)"),
@@ -1434,6 +1436,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     lgmt = loaded["computations/standard_model/lepton-gminus2-and-top-width-bridge.witness.json"]["data"]
     wrtl = loaded["computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json"]["data"]
     bsql = loaded["computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json"]["data"]
+    ldch = loaded["computations/standard_model/lamb-derived-chain.witness.json"]
+    lhot = loaded["computations/standard_model/lamb-higher-order-terms.witness.json"]
     qmar = loaded["computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json"]["data"]
     _aas = loaded["computations/probes/alpha_arm_spread_vs_recoil/alpha-arm-spread-vs-recoil.witness.json"]["data"]
     hvst = loaded["computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json"]["data"]
@@ -4243,9 +4247,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     )
     charge_rows.append(
         f"| Bound-state QED: muonic/electronic H Lamb shifts & positronium ($o\\text{{-}}\\mathrm{{Ps}}, p\\text{{-}}\\mathrm{{Ps}}$) | "
-        f"`202.3657 meV` ($\\mu\\mathrm{{H}}$); `1057.845 MHz` (H) | "
+        f"`[{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_lo_meV_hbar_q']), 4)}, {_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_hi_meV_GT']), 4)}] meV` ($\\mu\\mathrm{{H}}$, bracket); `1057.845 MHz` (H) | "
         f"`202.3706(23) meV` (CREMA); `1057.845(9) MHz`; `o-Ps 7.0401(7) μs⁻¹` | "
-        f"**`{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['mid_rel_pct']), 4, signed=True)}%`** ($\\mu\\mathrm{{H}}$) | `{_fmt_ppq(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['mid_rel_pct']) / HUNDRED)}` | "
+        f"**`±{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_half_width_rel_pct']), 4)}%`** ($\\mu\\mathrm{{H}}$ bracket half-width; ends `{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_lo_pull_sigma']), 1, signed=True)}σ` / `{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_hi_pull_sigma']), 1, signed=True)}σ`, CREMA inside) | `{_fmt_ppq(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_half_width_rel_pct']) / HUNDRED)}` | "
         f"**`{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['electronic_hydrogen_2S2P_PDG2024']['mid_pull_sigma']), 5, signed=True)}σ`** (H); **`{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['positronium']['oPs_pull_sigma']), 3, signed=True)}σ`** ($o\\text{{-}}\\mathrm{{Ps}}$) | "
         f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.BoundStateQEDPositroniumLambBridge`, [witness](computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json)): "
         f"Cloudy Bag $r_E^p$ bracket strictly encloses CREMA-2013 muonic-H Lamb shift (`{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['collapse_vs_old_CODATA14_factor']), 1)}x` collapse vs CODATA-14), "
@@ -4253,6 +4257,26 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$o\\text{{-}}\\mathrm{{Ps}}$ `{_fmt_fixed(_m(bsql['positronium_decays_85dps']['Gamma_oPs_2L_3Llog_us_inv']), 4)}\\;\\mu\\mathrm{{s}}^{{-1}}$ (**`{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['positronium']['oPs_pull_sigma']), 3, signed=True)}σ`**), "
         f"$p\\text{{-}}\\mathrm{{Ps}}$ `{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['positronium']['pPs_pull_sigma']), 2, signed=True)}σ`; "
         f"agreement {_ag(None, _m(bsql['comparison_boundary_experimental']['positronium']['oPs_pull_sigma']))} |"
+    )
+    charge_rows.append(
+        f"| H Lamb shift $2S_{{1/2}}-2P_{{1/2}}$, derived chain (leading + $\\alpha(Z\\alpha)^5$) | "
+        f"`{_fmt_fixed(_m(ldch['lamb_derived_MHz']), 4)} MHz` | `1057.845(9) MHz` | "
+        f"**`{_fmt_fixed(_m(ldch['residual_rel_pct']), 4, signed=True)}%`** | `{_fmt_ppq(_m(ldch['residual_rel_pct']) / HUNDRED)}` | "
+        f"**`{_fmt_fixed(_m(ldch['residual_sigma_exp']), 2, signed=True)}σ`** | "
+        f"{_st('h_lamb_derived_chain')} ([witness](computations/standard_model/lamb-derived-chain.witness.json)): "
+        f"leading Bethe term plus vacuum polarisation $5\\pi/48$ and real-state self-energy $(139/32 - 2\\ln 2)\\pi$ in units $\\alpha(Z\\alpha)^5$; "
+        f"recoil, $(Z\\alpha)^6$, proton size and two-loop terms not yet added; "
+        f"agreement {_ag('h_lamb_derived_chain', _m(ldch['residual_sigma_exp']))} |"
+    )
+    charge_rows.append(
+        f"| H Lamb shift $2S_{{1/2}}-2P_{{1/2}}$, all orders (derived chain + recoil, $(Z\\alpha)^6$, two-loop, size) | "
+        f"`{_fmt_fixed(_m(lhot['lamb_total_MHz']), 4)} MHz` | `1057.845(9) MHz` | "
+        f"**`{_fmt_fixed(_m(lhot['residual_MHz']) / _m('1057.845') * HUNDRED, 5, signed=True)}%`** | `{_fmt_ppq(_m(lhot['residual_MHz']) / _m('1057.845'))}` | "
+        f"**`{_fmt_fixed(_m(lhot['residual_sigma_exp']), 2, signed=True)}σ`** | "
+        f"{_st('h_lamb_all_orders')} ([witness](computations/standard_model/lamb-higher-order-terms.witness.json)): "
+        f"closed-form coefficients `{_fmt_fixed(_m(lhot['sum_by_class_MHz']['closed-form']), 3, signed=True)} MHz`, tabulated `{_fmt_fixed(_m(lhot['sum_by_class_MHz']['tabulated']), 3, signed=True)} MHz`, "
+        f"model proton size `{_fmt_fixed(_m(lhot['sum_by_class_MHz']['model']), 3, signed=True)} MHz`; "
+        f"agreement {_ag('h_lamb_all_orders', _m(lhot['residual_sigma_exp']))} |"
     )
     charge_rows.append(
         f"| Quantum metrology SI-2019 web & 4-experiment $\\alpha$-recoil discriminator (`Cs-2018` vs `Rb-2020`) | "
@@ -7253,7 +7277,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "tau_tau_4loop_sigma": _hv(abs(_m(wrtl["comparison_boundary_experimental"]["tau_PDG2024"]["tau_tau_pull_4L_pert_sigma"]))),
         "sin2_thetaW_0_pull_sigma": _hv(abs(_m(wrtl["comparison_boundary_experimental"]["low_energy_weak_charges_PDG2024"]["sin2_thetaW_0_pull_sigma"]))),
         "Q_W_proton_pull_sigma": _hv(abs(_m(wrtl["comparison_boundary_experimental"]["low_energy_weak_charges_PDG2024"]["Q_W_proton_pull_sigma"]))),
-        "muonic_H_lamb_shift_mid_rel_pct": _hv(abs(_m(bsql["comparison_boundary_experimental"]["muonic_hydrogen_CREMA2013"]["mid_rel_pct"]))),
+        "muonic_H_lamb_shift_bracket_half_width_rel_pct": _hv(abs(_m(bsql["comparison_boundary_experimental"]["muonic_hydrogen_CREMA2013"]["bracket_half_width_rel_pct"]))),
         "electronic_H_lamb_shift_mid_sigma": _hv(abs(_m(bsql["comparison_boundary_experimental"]["electronic_hydrogen_2S2P_PDG2024"]["mid_pull_sigma"]))),
         "oPs_decay_rate_pull_sigma": _hv(abs(_m(bsql["comparison_boundary_experimental"]["positronium"]["oPs_pull_sigma"]))),
         "alpha_recoil_cs2018_exclusion_sigma": _hv(abs(_m(qmar["comparison_boundary_experimental"]["alpha_inv_four_experiments"]["Parker_2018_Berkeley_Cs_recoil"]["pull_sigma"]))),

@@ -15,6 +15,8 @@ by `def:dequantised-action`.
 Mathlib-only, standalone. LaTeX label: `lem:degree-max-plus-homomorphism`.
 -/
 
+universe u v
+
 namespace QOU.LeastAction.DegreeMaxPlus
 
 open Polynomial
@@ -65,5 +67,22 @@ theorem natDegree_sum_of_pos {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (f :
     rw [Finset.sum_cons, Finset.sup'_cons ht]
     obtain ⟨h1, h2⟩ := natDegree_add_of_pos (f a) _ hfa ih'.2
     exact ⟨by rw [h1, ih'.1], h2⟩
+
+/-- **The degree is a map to the max-plus semiring** on polynomials with positive leading
+coefficient: sums and products stay in this set, the degree of a sum is the maximum, the degree of a
+product is the sum, and the same holds for a finite nonempty family. -/
+theorem degree_max_plus_homomorphism (R : Type u) [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] :
+    (∀ f g : R[X], 0 < f.leadingCoeff → 0 < g.leadingCoeff →
+      0 < (f + g).leadingCoeff ∧ (f + g).natDegree = max f.natDegree g.natDegree) ∧
+    (∀ f g : R[X], 0 < f.leadingCoeff → 0 < g.leadingCoeff →
+      0 < (f * g).leadingCoeff ∧ (f * g).natDegree = f.natDegree + g.natDegree) ∧
+    ∀ (ι : Type v) (s : Finset ι) (hs : s.Nonempty) (f : ι → R[X]),
+      (∀ i ∈ s, 0 < (f i).leadingCoeff) →
+      0 < (∑ i ∈ s, f i).leadingCoeff ∧
+        (∑ i ∈ s, f i).natDegree = s.sup' hs fun i => (f i).natDegree :=
+  ⟨fun f g hf hg => (natDegree_add_of_pos f g hf hg).symm,
+    fun f g hf hg => (natDegree_mul_of_pos f g hf hg).symm,
+    fun _ s hs f hf => (natDegree_sum_of_pos s hs f hf).symm⟩
 
 end QOU.LeastAction.DegreeMaxPlus

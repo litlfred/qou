@@ -114,4 +114,53 @@ theorem heckeH3Rel_of_braiding (V : C) (h : R)
 
 end Braided
 
+/-- **A Hecke self-braiding gives the relations of `H₃(q)`, with `q` in a quadratic extension.**
+For a commutative ring `k`, `δ ∈ k` and `k_q = k[x]/(x² - δx + 1)`, `q = [x]`:
+1. `q⁻¹ = δ - q`, and `h = q - q⁻¹ = 2q - δ` has `h² = δ² - 4 ∈ k`; the exchange `q ↔ q⁻¹` is an
+   involution of the `k`-algebra `k_q`.
+2. In a `k_q`-linear braided monoidal category, the condition `(c - q)(c + q⁻¹) = 0` on the
+   self-braiding `c` of `V` is `c ∘ c = h c + 1`, and then `σ₀ = c ⊗ 1` and `σ₁ = 1 ⊗ c` (carried by
+   the associator) satisfy both quadratic relations and the braid relation on `(V ⊗ V) ⊗ V`. -/
+theorem hecke_relations_from_braiding {k : Type*} [CommRing k] (δ : k) :
+    let q := qRoot δ
+    let qi := algebraMap k (QuadExt δ) δ - qRoot δ
+    (q * qi = 1 ∧ q - qi = 2 * q - algebraMap k (QuadExt δ) δ ∧
+      (q - qi) ^ 2 = algebraMap k (QuadExt δ) (δ ^ 2 - 4) ∧
+      ∃ τ : QuadExt δ →ₐ[k] QuadExt δ, τ q = qi ∧ τ qi = q ∧ ∀ x, τ (τ x) = x) ∧
+    ∀ {C : Type*} [Category C] [Preadditive C] [Linear (QuadExt δ) C] [MonoidalCategory C]
+      [MonoidalPreadditive C] [MonoidalLinear (QuadExt δ) C] [BraidedCategory C] (V : C),
+      ((((β_ V V).hom - q • 𝟙 (V ⊗ V)) ≫ ((β_ V V).hom + qi • 𝟙 (V ⊗ V)) = 0) ↔
+        (β_ V V).hom ≫ (β_ V V).hom = (q - qi) • (β_ V V).hom + 𝟙 (V ⊗ V)) ∧
+      ((β_ V V).hom ≫ (β_ V V).hom = (q - qi) • (β_ V V).hom + 𝟙 (V ⊗ V) →
+        genA V * genA V = (q - qi) • genA V + 1 ∧ genB V * genB V = (q - qi) • genB V + 1 ∧
+        genA V * genB V * genA V = genB V * genA V * genB V) := by
+  intro q qi
+  have hq : q * qi = 1 := qRoot_mul_inv δ
+  refine ⟨⟨hq, by simp only [qi, q]; ring, h_sq δ, ?_⟩, fun {C _ _ _ _ _ _ _} V =>
+    ⟨?_, fun hc => ?_⟩⟩
+  · have hr : Polynomial.aeval qi (Polynomial.X ^ 2 - Polynomial.C δ * Polynomial.X + 1) = 0 := by
+      simp only [map_add, map_sub, map_mul, map_pow, map_one, Polynomial.aeval_X,
+        Polynomial.aeval_C]
+      have h2 := qRoot_sq δ
+      simp only [qi]
+      linear_combination h2
+    let τ : QuadExt δ →ₐ[k] QuadExt δ := AdjoinRoot.liftHom _ qi hr
+    have h1 : τ q = qi := AdjoinRoot.liftHom_root _ hr
+    have h2 : τ qi = q := by
+      simp only [qi, map_sub, AlgHom.commutes]
+      rw [show τ (qRoot δ) = qi from h1]
+      simp only [qi, q, sub_sub_cancel]
+    refine ⟨τ, h1, h2, fun x => ?_⟩
+    have h3 : τ.comp τ = AlgHom.id k _ := AdjoinRoot.algHom_ext (by
+      rw [AlgHom.comp_apply, show τ (AdjoinRoot.root _) = qi from h1, h2]; rfl)
+    exact DFunLike.congr_fun h3 x
+  · clear_value qi q
+    rw [Preadditive.sub_comp, Preadditive.comp_add, Preadditive.comp_add, Linear.smul_comp,
+      Linear.smul_comp, Linear.comp_smul, Linear.comp_smul, Category.id_comp, Category.id_comp,
+      Category.comp_id, smul_smul, hq, one_smul, sub_smul, ← sub_eq_zero (b := _ + 𝟙 (V ⊗ V))]
+    refine Eq.congr_left ?_
+    abel
+  · have H := heckeH3Rel_of_braiding V (q - qi) hc
+    exact ⟨H.quad_a, H.quad_b, H.braid⟩
+
 end QOU.StandardModel.HeckeRelationsFromBraiding
