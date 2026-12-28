@@ -35,3 +35,6 @@ the page. `yekutieli-lifting-condition-cases`: the theorem covers the propositio
 This text replaces a copy of the reading of qou-elwx that stood here since the bean was made; that reading was never about these pages.
 
 The signature also holds at 484fa39c33af (head of PR 21403): no page or Lean file of this bean changed since 2376bba3ef.
+
+Read also at 8ec04bb46897: two proof steps in `ColourRatioBranchPoint.lean` changed, no statement. The theorem compiles with them on the
+standard axioms only (built at c3c80005317c, which has the same file).
