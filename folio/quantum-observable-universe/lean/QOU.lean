@@ -16091,6 +16091,7 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
+import MathlibExt.LaurentGroupLike
 import MathlibExt.FibredGerbe.ClassUnique
 import QOU.LiftingDescent.ChenSignatureStatements
 import HeckeTemperleyLieb.FlagStatements
