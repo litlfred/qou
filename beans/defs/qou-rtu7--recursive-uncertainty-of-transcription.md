@@ -18,3 +18,8 @@ Open, do not close: the size of delta_n (delta_n = D hbar^n is a choice), the va
 
 ## Done when
 delta_n and L_n are derived from the paper's transcription or shown to be free, and litlfred has decided whether the definition enters the paper.
+
+
+## 2026-12-28: observation defined in the category
+
+Draft PR #21350 (issue #21349) defines intention and observation by cup, wrapping and cap, and renames the old pair to def:probe-increment. Not merged; merging needs litlfred's approval. Still open: deriving psi -> e^w psi e^(-w) from the new definition, and the step size of the recursive uncertainty.
