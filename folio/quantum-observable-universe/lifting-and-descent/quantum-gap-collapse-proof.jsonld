@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/prop-aether-classical-limit-canonical-ring",
     "papers/quantum-observable-universe/blocks/prop-bring-canonical-ring-serre-duality"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.quantum_gap_collapse_every_item",
   "text": "quantum-gap-collapse-proof.md",
   "provenance": "authored"
 }

@@ -21,6 +21,7 @@
   "cites": [
     "references/kirillov-reshetikhin1989"
   ],
+  "leanRef": "qou:QOU.StandardModel.NucleonQTensorElement.nucleon_q_tensor_element",
   "text": "nucleon-q-tensor-element-proof.md",
   "provenance": "authored"
 }
