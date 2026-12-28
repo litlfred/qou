@@ -5,9 +5,10 @@ export default proposition({
   title: "One-dimensional characters of the proton and neutron words in $H_3(q)$",
   proofs: ["prf:nucleon-word-characters"],
   uses: ["def:quark-antiquark-production"],
-  lean: { ref: "qou:QOU.Confinement.four_term_pair_nucleon", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Confinement.nucleon_characters_every_item", validation: "not_checked" },
   tags: ["nucleon", "proton", "neutron", "hecke-characters", "borromean"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Confinement.nucleon_characters_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21242." },
     {
       kind: "status",
       date: "2026-12-27",

@@ -57,4 +57,19 @@ theorem net_qpGrad_flux_eq_boundary_flux (κ : V → V → K) (hκ : ∀ A B, κ
     ∑ A ∈ s, ∑ B, κ A B * qpGrad κ a A B = ∑ A ∈ s, ∑ B ∈ sᶜ, κ A B * qpGrad κ a A B :=
   net_flux_eq_boundary_flux κ hκ (qp κ a) s
 
+/-- **Every item of the page.** For symmetric weights the forces between two vertices of `U`
+cancel, and the total force on `U` is read off its boundary; in particular for the
+quantum-pressure gradient `Q_B - Q_A` of an amplitude with unit values. -/
+theorem boundary_flux_every_item (κ : V → V → K) (hκ : ∀ A B, κ A B = κ B A) (U : Finset V) :
+    (∀ Φ : V → K, ∑ A ∈ U, ∑ B ∈ U, κ A B * (Φ B - Φ A) = 0 ∧
+      ∑ A ∈ U, ∑ B, κ A B * (Φ B - Φ A) = ∑ A ∈ U, ∑ B ∈ Uᶜ, κ A B * (Φ B - Φ A)) ∧
+    ∀ a : V → Kˣ, (∀ A B, qpGrad κ (fun x => (a x : K)) A B =
+        qp κ (fun x => (a x : K)) B - qp κ (fun x => (a x : K)) A) ∧
+      ∑ A ∈ U, ∑ B ∈ U, κ A B * qpGrad κ (fun x => (a x : K)) A B = 0 ∧
+      ∑ A ∈ U, ∑ B, κ A B * qpGrad κ (fun x => (a x : K)) A B =
+        ∑ A ∈ U, ∑ B ∈ Uᶜ, κ A B * qpGrad κ (fun x => (a x : K)) A B :=
+  ⟨fun Φ => ⟨interior_flux_eq_zero κ hκ Φ U, net_flux_eq_boundary_flux κ hκ Φ U⟩, fun a =>
+    ⟨fun _ _ => rfl, interior_flux_eq_zero κ hκ (qp κ fun x => (a x : K)) U,
+      net_qpGrad_flux_eq_boundary_flux κ hκ (fun x => (a x : K)) U⟩⟩
+
 end QOU.FluidDynamics.CausalConeBoundaryFlux

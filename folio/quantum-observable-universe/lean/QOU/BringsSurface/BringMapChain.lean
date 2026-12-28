@@ -237,4 +237,23 @@ theorem dual_agrees_with_VEF :
   exact QOU.Brings.bring_VEF _ _ _ (by rw [hF, hE]; norm_num)
     (by rw [hV, hE]; norm_num) (by rw [hV, hE, hF]; norm_num)
 
+/-- **Every item of the page.** The darts are the `120` elements of `S₅`, `σ` and `α` are right
+multiplication by `S = (1 2 3 4)` and `A = (0 1)`. This is a map (`α` is an involution with no fixed
+dart), it is connected, `S₅` acts on it by left multiplication and freely on darts, the cycles are
+`30`, `60` and `24`, so `χ = -6` and the genus is `4`; and these are the counts of
+`BringRegularMap`. -/
+theorem bring_map_every_item :
+    Fintype.card Dart = 120 ∧ (∀ x, σ x = x * S ∧ α x = x * A) ∧
+    (α * α = 1 ∧ ∀ x, α x ≠ x) ∧ orbits σ α = 1 ∧
+    ((∀ g x : Dart, σ (g * x) = g * σ x ∧ α (g * x) = g * α x) ∧ ∀ g x : Dart, g * x = x → g = 1) ∧
+    (numCycles σ = 30 ∧ numCycles α = 60 ∧ numCycles (σ * α) = 24) ∧
+    (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) = -6 ∧
+    (∀ g : ℤ, (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) = 2 - 2 * g ↔ g = 4) ∧
+    (numCycles σ = (Subgroup.zpowers S).index ∧ numCycles α = (Subgroup.zpowers A).index ∧
+      numCycles (σ * α) = (Subgroup.zpowers (S * A)).index) :=
+  ⟨by rw [Fintype.card_perm, Fintype.card_fin]; rfl, fun _ => ⟨rfl, rfl⟩, bring_isMap,
+    bring_connected, ⟨fun g x => ⟨mul_assoc g x S, mul_assoc g x A⟩, bring_S5_free⟩,
+    ⟨numCycles_σ, numCycles_α, numCycles_σα⟩, bring_chi,
+    fun g => by rw [bring_chi]; omega, agrees_with_regularMap⟩
+
 end QOU.BringsSurface.BringMapChain

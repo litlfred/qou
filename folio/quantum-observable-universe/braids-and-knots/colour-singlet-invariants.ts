@@ -4,13 +4,14 @@ export default proposition({
   label: "prop:colour-singlet-invariants",
   title: "The colour singlets of $V^{\\otimes 3}$ are exactly the $U_q(\\mathfrak{gl}_3)$-invariants",
   lean: {
-    ref: "qou:QOU.Braiding.JimboGl3Invariants.invariants_eq_line",
+    ref: "qou:QOU.Braiding.JimboGl3Invariants.singlet_every_item",
     validation: "not_checked",
   },
   uses: ["prop:colour-singlet-flavour-generator"],
   cites: ["jimbo1986"],
   proofs: ["prf:colour-singlet-invariants"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Braiding.JimboGl3Invariants.singlet_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21242." },
     {
       kind: "status",
       date: "2026-12-11",

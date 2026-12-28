@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import QOU.MassTheory.BorromeanPhotonFactorisation
 
 /-!
 # QOU.Confinement.four_term_pair_nucleon
@@ -114,5 +115,60 @@ theorem four_term_pair_nucleon (hq : q * qi = 1) :
   ⟨symProton4_eq q qi hq, symNeutron4_eq q qi hq,
     altNeutron4_eq_neg_symProton4 q qi hq, altProton4_eq_neg_symNeutron4 q qi hq,
     sq_mul_symNeutron4 q qi hq⟩
+
+section Words
+open QOU.Mass.BorromeanPhotonFactorisation
+
+variable {A : Type*} [Ring A] [Algebra R A]
+
+/-- The confinement word `(σ₀ σ₁⁻¹)³`, with `σ₁⁻¹ = σ₁ - h`. -/
+def wordB3 (h : R) (s : Fin 2 → A) : A := (s 0 * (s 1 - h • 1)) ^ 3
+/-- `4𝔭 = 𝓑₃ · σᵢ · (2σⱼ - h) · (2σₖ - h)`. -/
+def wordProton4 (h : R) (s : Fin 2 → A) (i j k : Fin 2) : A :=
+  wordB3 h s * s i * (2 * s j - h • 1) * (2 * s k - h • 1)
+/-- `4𝔫 = 𝓑₃ · (2σᵢ - h) · (2σⱼ - h) · (σₖ - h)`. -/
+def wordNeutron4 (h : R) (s : Fin 2 → A) (i j k : Fin 2) : A :=
+  wordB3 h s * (2 * s i - h • 1) * (2 * s j - h • 1) * (s k - h • 1)
+
+/-- **Every item of the page.** Let `σ₀, σ₁` satisfy the relations of `H₃(q)` in an `R`-algebra, with
+`h = q - q⁻¹`. Then `σ₁ - h` is the inverse of `σ₁`. The numbers `q, q` and `-q⁻¹, -q⁻¹` satisfy the
+relations, so `σᵢ ↦ q` and `σᵢ ↦ -q⁻¹` define the two characters. For every pair of characters with
+these values and all `i, j, k` the values on the words are as on the page. -/
+theorem nucleon_characters_every_item (hq : q * qi = 1) :
+    (HeckeH3Rel (q - qi) q q ∧ HeckeH3Rel (q - qi) (-qi) (-qi)) ∧
+    ∀ {A : Type*} [Ring A] [Algebra R A] (s : Fin 2 → A), HeckeH3Rel (q - qi) (s 0) (s 1) →
+      (s 1 * (s 1 - (q - qi) • 1) = 1 ∧ (s 1 - (q - qi) • 1) * s 1 = 1) ∧
+      ∀ χ₃ χ₁ : A →ₐ[R] R, (∀ i, χ₃ (s i) = q) → (∀ i, χ₁ (s i) = -qi) → ∀ i j k i' j' k' : Fin 2,
+        χ₃ (wordProton4 (q - qi) s i j k) = q * (q + qi) ^ 2 ∧
+        χ₃ (wordNeutron4 (q - qi) s i j k) = qi * (q + qi) ^ 2 ∧
+        χ₁ (wordNeutron4 (q - qi) s i j k) = -χ₃ (wordProton4 (q - qi) s i' j' k') ∧
+        χ₁ (wordProton4 (q - qi) s i j k) = -χ₃ (wordNeutron4 (q - qi) s i' j' k') ∧
+        q ^ 2 * χ₃ (wordNeutron4 (q - qi) s i j k) = χ₃ (wordProton4 (q - qi) s i' j' k') := by
+  refine ⟨⟨⟨?_, ?_, rfl⟩, ⟨?_, ?_, rfl⟩⟩, fun {A} _ _ s H => ⟨⟨H.mul_inv, H.inv_mul⟩,
+    fun χ₃ χ₁ h3 h1 i j k i' j' k' => ?_⟩⟩
+  · rw [smul_eq_mul]; linear_combination hq
+  · rw [smul_eq_mul]; linear_combination hq
+  · rw [smul_eq_mul]; linear_combination hq
+  · rw [smul_eq_mul]; linear_combination hq
+  have e3p : ∀ i j k, χ₃ (wordProton4 (q - qi) s i j k) = symProton4 q qi := fun i j k => by
+    simp only [wordProton4, wordB3, map_mul, map_pow, map_sub, map_smul, map_one, h3, smul_eq_mul,
+      map_ofNat, symProton4, symB3, symUp, symMixed2]
+    ring
+  have e3n : ∀ i j k, χ₃ (wordNeutron4 (q - qi) s i j k) = symNeutron4 q qi := fun i j k => by
+    simp only [wordNeutron4, wordB3, map_mul, map_pow, map_sub, map_smul, map_one, h3, smul_eq_mul,
+      map_ofNat, symNeutron4, symB3, symDown, symMixed2]
+    ring
+  have e1p : χ₁ (wordProton4 (q - qi) s i j k) = altProton4 q qi := by
+    simp only [wordProton4, wordB3, map_mul, map_pow, map_sub, map_smul, map_one, h1, smul_eq_mul,
+      map_ofNat, altProton4, altB3, altUp, altMixed2]
+    ring
+  have e1n : χ₁ (wordNeutron4 (q - qi) s i j k) = altNeutron4 q qi := by
+    simp only [wordNeutron4, wordB3, map_mul, map_pow, map_sub, map_smul, map_one, h1, smul_eq_mul,
+      map_ofNat, altNeutron4, altB3, altDown, altMixed2]
+    ring
+  rw [e3p, e3n, e3p, e3n, e1p, e1n]
+  exact four_term_pair_nucleon q qi hq
+
+end Words
 
 end QOU.Confinement
