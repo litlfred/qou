@@ -1,0 +1,39 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/qou/branches/claude-project-thread-woydgz/en/cat-harness/harness/qou/",
+  "url": "https://litlfred.github.io/qou/branches/claude-project-thread-woydgz/en/cat-harness/harness/qou/",
+  "@type": "WebPage",
+  "name": "Quantum Observable Universe on Quantum Observable Universe",
+  "about": {
+    "@id": "https://litlfred.github.io/qou/",
+    "@type": "SoftwareSourceCode",
+    "identifier": "qou",
+    "name": "Quantum Observable Universe",
+    "description": "Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/qou",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/folio-assistant-sci/"
+      }
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/qou/qou.jsonld",
+      "@type": "Dataset",
+      "name": "Quantum Observable Universe knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/qou/branches/claude-project-thread-woydgz/",
+    "name": "Quantum Observable Universe"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/qou/qou.jsonld",
+    "https://github.com/litlfred/qou/tree/af80e27d5e98fc2c7477a43a544a3ae4c4838567",
+    "https://github.com/litlfred/qou/blob/af80e27d5e98fc2c7477a43a544a3ae4c4838567/README.md",
+    "https://github.com/litlfred/qou/blob/af80e27d5e98fc2c7477a43a544a3ae4c4838567/AGENTS.md"
+  ]
+}
