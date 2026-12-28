@@ -17,7 +17,7 @@ Pages: valuation-ring-finite-surreals, fundamental-object-su2, chern-character-d
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (signed 2026-12-28 at b3319f405729); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at b3319f405729, also valid at 43ce1591e00b); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -63,3 +63,6 @@ Settled at b3319f405729. Clause 5: the theorem now states that the projections o
 idempotent, pairwise orthogonal, commute with every endomorphism and have the class of `id_{V_lambda}`; the page says "A second pivotal
 structure". `chern_dimension_every_item` compiles here on `propext`, `Classical.choice`, `Quot.sound`. The other four pages did not
 change since ea38864cc264.
+
+Also valid at 43ce1591e00b: since b3319f405729 only `UnitarianTrick.lean` changed (the lemma `finrank_plain` is written into the one proof
+that used it). No statement and no page changed, and `positive_dagger_every_item` compiles here with that file, on the standard axioms.
