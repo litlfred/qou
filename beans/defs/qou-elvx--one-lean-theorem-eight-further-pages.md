@@ -29,3 +29,5 @@ Signed on one clause:
 1. **Covariant operators, the paragraph on the `q`-Laplacian.** The page concludes that a symmetric left-covariant operator has an eigenvalue of multiplicity at least `2j + 1` for every `j`, and is not unitarily equivalent to an operator whose multiplicities are at most two. The theorem has items 1 and 2 only. `covariant-symmetric-multiplicity.lean` proves both conclusions over the reals, from the page's hypotheses: an inner product on the forms, `T` symmetric and covariant, and corepresentations of every size with linearly independent entries. The second is proved for every injective linear map that intertwines, not only a unitary one. Add it. If the model is taken over the complex numbers, state that part for the complexified operator.
 
 The file is in the project folder `second-readings/`, with the same three axioms.
+
+**Clause settled, read at 3b80f336e7.** `covariant_multiplicity_every_item` has the multiplicity of at least `2j + 1` for every `j` and the statement that no injective intertwiner goes to an operator with bounded multiplicities, also in the complex model. Compiled here; axioms propext, Classical.choice, Quot.sound.

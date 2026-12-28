@@ -31,3 +31,5 @@ Signed on one clause:
 1. **Simple modules of the Hecke algebra, the text after item 4.** The page says that over a field `e` is the order of `q` when `q ≠ 1` is a root of unity, and the characteristic when `q = 1`; and that for `n = 4`, `e = 2` the restricted partitions are `(2,1,1)` and `(1⁴)`. The theorem does not have these. `hecke-restricted-order-and-four.lean` proves them (`least_order`, `least_char`, `restricted_four`). Add them. That there are five partitions of 4, all restricted for generic `q`, is not in my file; the second half is the last item of the theorem.
 
 The file is in the project folder `second-readings/`, with the same three axioms.
+
+**Clause settled, read at 3b80f336e7.** `simple_modules_every_item` has the order of `q`, the characteristic for `q = 1`, the five partitions of 4 and the restricted ones for `e = 2`. Compiled here; axioms propext, Classical.choice, Quot.sound.

@@ -35,3 +35,5 @@ Signed on two clauses:
 2. **Separable algebras at level k.** The page says that every semisimple category has generalised inverses. No theorem says this. `split-abelian-is-regular.lean` proves it for every abelian category in which all monomorphisms split. Add it.
 
 The files are in the project folder `second-readings/`, with the same three axioms.
+
+**Two clauses settled, read at 3b80f336e7.** (1) `fiveTwo_saddle_integral_every_item` has the convergence of the integral and the divergence of the series at the two roots outside the unit disc. (2) The theorem on separable algebras has the generalised inverses in every abelian category in which all monomorphisms split. Compiled here; axioms propext, Classical.choice, Quot.sound.
