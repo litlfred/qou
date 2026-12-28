@@ -170,12 +170,13 @@ weights exchanged and vertex `σ₁σ₀⁻¹`; if `A` is `H₃(R, q)`, the univ
 and `R` is nontrivial, `σ₁σ₀⁻¹` is not in `W`.
 (2) A trace takes one value on `σ₀` and `σ₁`, one value on the four neutral vertices, does not see the
 exchange of the crossing weights, and does not see which of the four vertices the photon has. -/
-theorem photon_gauge_blind (H : HeckeH3Rel h a b) :
+theorem photon_gauge_blind.{u, v} {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
+    {h : R} {a b : A} (H : HeckeH3Rel h a b) :
     (((delta H : Aˣ) : A) = a * b * a ∧
       (∀ c : Colour R, (delta H : A) * photon a H.unitB c * ((delta H)⁻¹ : Aˣ)
         = 1 + c.phi0 • b + c.phi1 • a + c.phi01 • (b * ((unitA H)⁻¹ : Aˣ))) ∧
       (Nontrivial R →
-        (∀ {B : Type _} [Ring B] [Algebra R B] (x y : B), HeckeH3Rel h x y →
+        (∀ (B : Type u) [Ring B] [Algebra R B] (x y : B), HeckeH3Rel h x y →
           ∃ f : A →ₐ[R] B, f a = x ∧ f b = y) →
         ∀ c₁ c₂ c₃ : R,
           b * ((unitA H)⁻¹ : Aˣ) ≠ c₁ • a + c₂ • b + c₃ • (a * ((H.unitB)⁻¹ : Aˣ)))) ∧
@@ -187,7 +188,7 @@ theorem photon_gauge_blind (H : HeckeH3Rel h a b) :
         ∀ c : Colour R, τ (1 + c.phi0 • a + c.phi1 • b + c.phi01 • v) = τ (photon a H.unitB c)) ∧
       ∀ c : Colour R, τ (photon a H.unitB c) = τ (photon a H.unitB ⟨c.phi1, c.phi0, c.phi01⟩) := by
   refine ⟨⟨rfl, delta_conj_photon H, fun _ hu => mirror_not_mem_W_universal H
-      (hu _ _ (QOU.HeckeH3Model.model_rel h))⟩, fun τ hadd hsmul hτ =>
+      (hu _ _ _ (QOU.HeckeH3Model.model_rel h))⟩, fun τ hadd hsmul hτ =>
     ⟨trace_s0_eq_s1 H τ hτ, ?_, trace_photon_swap H τ hτ hadd hsmul⟩⟩
   obtain ⟨h1, h2, h3⟩ := trace_vertex_gauge H τ hτ
   have key : ∀ v : A, τ (QOU.Photon.vertex a H.unitB) = τ v →
