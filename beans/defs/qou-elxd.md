@@ -17,7 +17,7 @@ Pages: observations/virtual-subword-remark.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at b087f638d44d, two clauses open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at ef04d62e1b9c); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -36,3 +36,9 @@ Two clauses:
    write `4y = 3u^2 + u^3/(u+4)`.
 2. The page uses the Jones polynomial of the Borromean rings without writing it down and without a source. State it, and cite Jones's
    formula for closed three-strand braids, or link the page that has it.
+
+Settled at ef04d62e1b9c, no open clause. I read the difference from b087f638d44d. The page displays the Jones polynomial of the
+Borromean rings and cites jones1987 for the formula. The theorem now proves this value over every commutative ring, for every function
+with the skein rules on closed braids, and has existence and uniqueness of that function. The forms of `y` hold where `u + 4` is
+invertible, and the page names `2` for the last form. The theorem compiles here on the standard axioms only. The proofs are the author's
+own, not the file I supplied.
