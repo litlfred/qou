@@ -29,7 +29,7 @@
     "q-deformation",
     "self-duality"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.QuantumHodgeSquare.star_star",
+  "leanRef": "qou:QOU.QuantumGroup.QuantumHodgeSquare.quantum_hodge_square",
   "text": "quantum-hodge-square.md",
   "provenance": "authored"
 }

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hook-block-of-three-strands"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.HookBlock.models_equivalent_iff",
+  "leanRef": "qou:QOU.EightfoldWay.HookBlock.hook_block_of_three_strands",
   "text": "hook-block-of-three-strands-proof.md",
   "provenance": "authored"
 }

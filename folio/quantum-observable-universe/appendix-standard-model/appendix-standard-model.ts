@@ -178,6 +178,8 @@ export default chapter({
         "wz-carrier-fibre-surface-mass",
         "weak-charge-lengths",
         "weak-charge-lengths-proof",
+        "one-more-strand-symmetry",
+        "one-more-strand-symmetry-proof",
         "stokes-area-on-bring",
         "stokes-area-on-bring-proof",
         "weak-triplet-quadratic-extension",

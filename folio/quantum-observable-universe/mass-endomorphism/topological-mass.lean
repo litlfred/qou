@@ -139,4 +139,34 @@ theorem idempotent_gives_mass_decomposition
     tr x = tr (τ x) + tr (x - τ x) := by
   rw [map_sub, add_sub_cancel]
 
+/-- **Conjecture carrier** for `conj:topological-mass` (draft for owner
+    review, bean qou-prop3b).
+
+    Data: an idempotent descent projection `τ` on `M`, a trace `tr`, and
+    `N` localisations `loc i` of the transient complement at the blow-up
+    centres `p_i`, which together recover the transient part. The open
+    claim, for a GIVEN cycle `x`: the norm of its trace is exactly the
+    descended norm plus the per-centre transient norms. The triangle
+    inequality (`prop:topological-mass-upper-bound`) gives `≤`; equality
+    is the conjecture, and it fails for general data, so the class is not
+    vacuous. -/
+-- Ref: [leitner2026] conj:topological-mass
+class TopologicalMassExact {M : Type*} [AddCommGroup M] [Module R M]
+    (τ : M →ₗ[R] M) (tr : M →ₗ[R] R) {N : ℕ} (loc : Fin N → M →ₗ[R] M)
+    (x : M) : Prop where
+  idempotent : τ ∘ₗ τ = τ
+  localises : (Finset.univ.sum fun i => loc i (x - τ x)) = x - τ x
+  norm_additive : ‖tr x‖ = ‖tr (τ x)‖ +
+    Finset.univ.sum (fun i => ‖tr (loc i (x - τ x))‖)
+
+/-- Under the conjecture, the mass of `x` is at least its descended
+    (base-level) mass. -/
+theorem TopologicalMassExact.descended_le {M : Type*} [AddCommGroup M] [Module R M]
+    (τ : M →ₗ[R] M) (tr : M →ₗ[R] R) {N : ℕ} (loc : Fin N → M →ₗ[R] M)
+    (x : M) [h : TopologicalMassExact τ tr loc x] :
+    categoricalMass (tr (τ x)) ≤ categoricalMass (tr x) := by
+  unfold categoricalMass
+  rw [h.norm_additive]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => norm_nonneg _)
+
 end QOU.Torsion
