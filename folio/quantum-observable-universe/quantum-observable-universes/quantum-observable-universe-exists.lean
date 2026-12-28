@@ -8,7 +8,8 @@ set_option autoImplicit false
 /-!
 # QOU.QuantumObservableUniverse.exists_instance — existence of QOU
 
-A QOU structure exists over every commutative ring `R` carrying a generic unit `q`:
+A QOU structure exists over every commutative Noetherian ring `R` carrying a unit `q` that
+satisfies the hypotheses below:
 constructed explicitly (`0 sorry`, standard 3 axioms only) in
 [`QOU/Core/QFaithfulObservableUniverseWitness.lean`](../lean/QOU/Core/QFaithfulObservableUniverseWitness.lean)
 via the Lorentzian Cartan–torus ribbon category `CartanCat R u` (`u = q`), with
@@ -25,28 +26,30 @@ monodromy against `V`.
 This statement asked for `[Field k]` and quantified over **every** field until
 2026-08-16.  Both halves were wrong, in opposite directions.
 
-*Too strong*, because the field is not load-bearing.  Reading the corpus for
-what the cited construction actually needs:
+*Too strong*, because the field is not load-bearing.  The conditions on `R` and `q` in the
+constructions related to this one are:
 
 | ingredient | condition | source |
 |---|---|---|
 | `U_q(sl₂)` Hopf algebra | `q − q⁻¹` invertible in `R` | `prop:q-casimir-exists` |
-| `H_n(q)` semisimple | `6 ∈ R^×`, `q` not a root of unity | `descartes-knot-eigenbasis-derivation` (Jimbo) |
-| the same, formally | `WenzlGeneric q n` | `PNeqNpEquivalence.WenzlGeneric` |
+| `H_n(q)` semisimple | `R` semisimple, `q^(2k) − 1` a unit for `1 ≤ k ≤ n` (sufficient) | `SemisimpleCriterion.isSemisimpleRing_hecke_of_isUnit` |
+| the same over a field | `WenzlGeneric (q²) n` (sufficient) | `SemisimpleCriterion.isSemisimpleRing_hecke_of_wenzlGeneric` |
 | the algebra's home | Lusztig integral form over `ℤ[q,q⁻¹]` | `substrate-parameter-limits-and-lusztig` |
 
-Every one is a **unit or genericity condition on a commutative ring**.  None
-asks for a field.  Only complete reducibility of *every* `R`-module would, and
-`QuantumUniverse` never requires that — its axiom 4 constrains the blocks of
-`A`, not the ambient category.
+None of the constructions needs a field; the third row is the field case of the second.
+Semisimplicity of `H_n(q)` does ask that `R` be a semisimple ring, since `R` is a quotient of
+`H_n(q)`; over such a ring it is not enough that `q` is no root of unity: the elements
+`1 + q² + ⋯ + q^(2(k−1))`, `2 ≤ k ≤ n`, must be units.  It suffices that the `q^(2k) − 1`,
+`1 ≤ k ≤ n`, are units.  The theorem below neither assumes nor concludes that `H_n(q)` is
+semisimple, and `QuantumUniverse` does not require it.
+
+Of the hypotheses below, the proof uses `q * qinv = 1`, that `R` is Noetherian, and `q² ≠ 1`
+(which gives `R ≠ 0`).  The hypotheses `hcasimir`, `hsix` and the cases `k ≥ 3` of `hgeneric` are
+not used by it; `hcasimir` and `hsix` serve the block data
+`QOU.QFaithfulWitness.qFaithfulSemisimpleBlockData` of the same witness.
 
 *Too weak*, because `∀ k, [Field k]` is false where no generic `q` exists —
-`𝔽₂` has no `q ∉ {0, 1}` at all, so the cited witness cannot be built there.
-Quantifying over all fields asserted more than the citation supports while
-excluding `ℤ[q,q⁻¹]`, the framework's own ground ring.
-
-The hypotheses below are the honest replacement: narrower than "every field",
-broader than "some field".
+the only unit of `𝔽₂` is `1`, so there is no unit `q` with `q² ≠ 1` there.
 
 ## Resolution of Prior Structural Obstructions (`qou-6qbv`, `qou-b5w7`)
 
@@ -77,14 +80,14 @@ universe w
 
 /-- **Existence of a quantum observable universe over a commutative ring.**
 
-    `R` is a commutative ring carrying a substrate parameter `q` with named
-    inverse `qinv`, subject to the three conditions the cited construction
-    needs: `q − qinv` invertible (for the `q`-Casimir), `6` invertible and `q`
-    Wenzl-generic at every rank (for semisimplicity of `H_n(q)` via Jimbo).
+    `R` is a commutative Noetherian ring carrying a parameter `q` with named
+    inverse `qinv`, such that `q − qinv` and `6` are invertible and `q ^ k ≠ 1` for `k ≥ 2`.
+    The proof uses `hgeneric` only at `k = 2`, and does not use `hcasimir` or `hsix`.
 
-    `hgeneric` is `∀ n, WenzlGeneric q n` written out — that definition
-    (`PNeqNpEquivalence.WenzlGeneric`, `∀ k, 2 ≤ k → k ≤ n → q ^ k ≠ 1`) is
-    already stated over a generic monoid, so it applies to `R` unchanged.
+    `hgeneric` is `∀ n, PNeqNpEquivalence.WenzlGeneric q n` written out.  Together with `hsix`
+    it does not make `H_n(q)` semisimple over a ring: that needs `R` semisimple, and
+    `q^(2k) − 1` a unit for `1 ≤ k ≤ n` suffices
+    (`QOU.SchurWeyl.SemisimpleCriterion.isSemisimpleRing_hecke_of_isUnit`).
 
     Proved sorry-free in `QOU.QFaithfulWitness.nonempty_qFaithfulQOU`
     (`QOU/Core/QFaithfulObservableUniverseWitness.lean`); `#print axioms`
