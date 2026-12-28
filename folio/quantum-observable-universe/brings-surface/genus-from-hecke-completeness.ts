@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:genus-from-hecke-completeness",
-  lean: { ref: "qou:QOU.Archimedean.genus_from_hecke_completeness",
+  lean: { ref: "qou:QOU.Archimedean.genus_from_hecke_every_item",
     validation: "leanok",
   },
   title: "Genus from Hecke completeness for torus knots",
@@ -10,6 +10,7 @@ export default lemma({
   uses: ["prop:cohomological-embedding"],
   proofs: ["prf:genus-from-hecke-completeness"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Archimedean.genus_from_hecke_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21254." },
     {
       kind: "refined-framing",
       date: "2026-09-15",

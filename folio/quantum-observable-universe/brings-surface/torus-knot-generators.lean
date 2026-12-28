@@ -150,4 +150,30 @@ theorem torus_knot_generators :
   refine ⟨fun g => (torus_knot_generators_finite g).1, fun pq => ?_, h7⟩
   rw [← mem_torusKnotFinset_iff, hEq]
 
+/-- **`prop:torus-knot-generators`, every item.** For coprime `m, n` the genus bound
+`g(T_{m,n}) ≤ g` is the constraint `(m − 1)(n − 1) ≤ 2g`; only finitely many pairs `2 ≤ m < n`
+satisfy it. At `g = 4` it reads `(m − 1)(n − 1) ≤ 8`, and the coprime pairs `2 ≤ m < n` that satisfy
+it are exactly `(2,3), (2,5), (2,7), (2,9), (3,4), (3,5)`: six pairs. The unknot `(1, 0)` is not
+among them and has genus `0`, so with it there are seven generators. Genus `4` is
+Euler characteristic `2 − 2g = −6`. -/
+theorem torus_knot_generators_every_item :
+    (∀ g m n : ℕ, Nat.Coprime m n → (seifertGenus m n ≤ g ↔ (m - 1) * (n - 1) ≤ 2 * g)) ∧
+    (∀ g : ℕ, (torusKnotPairs g).Finite) ∧
+    (∀ m n : ℕ, (2 ≤ m ∧ m < n ∧ Nat.Coprime m n ∧ (m - 1) * (n - 1) ≤ 8) ↔
+      (m, n) ∈ ({(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)} : Finset (ℕ × ℕ))) ∧
+    ({(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)} : Finset (ℕ × ℕ)).card = 6 ∧
+    seifertGenus 1 0 = 0 ∧
+    (insert (1, 0) (torusKnotFinset 4)).card = 7 ∧
+    ∀ g : ℕ, (2 - 2 * (g : ℤ) = -6 ↔ g = 4) := by
+  have key : ∀ g m n : ℕ, Nat.Coprime m n →
+      (seifertGenus m n ≤ g ↔ (m - 1) * (n - 1) ≤ 2 * g) := fun g m n h => by
+    have := two_mul_seifertGenus_of_coprime h; omega
+  refine ⟨key, fun g => (torus_knot_generators_finite g).1, fun m n => ?_, by decide, by decide,
+    brings_torus_knot_generators_eq.2.2.2, fun g => by omega⟩
+  have h := torus_knot_generators.2.1 (m, n)
+  rw [show ({(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)} : Finset (ℕ × ℕ)) =
+    bringsTorusKnotFinset from rfl, ← h]
+  exact ⟨fun ⟨a, b, c, d⟩ => ⟨a, b, c, (key 4 m n c).2 d⟩,
+    fun ⟨a, b, c, d⟩ => ⟨a, b, c, (key 4 m n c).1 d⟩⟩
+
 end QOU.Torsion

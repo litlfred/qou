@@ -9,10 +9,11 @@ export default proposition({
   title: "Hopf trace formula for a two-step complex",
   uses: ["prop:bring-harmonic-types"],
   lean: {
-    ref: "qou:QOU.Core.HopfTrace.ChainEnd.hopf_trace",
+    ref: "qou:QOU.Core.HopfTrace.hopf_trace_every_item",
   },
   tags: ["brings-surface", "homology", "linear-algebra"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Core.HopfTrace.hopf_trace_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21254." },
     {
       kind: "status",
       date: "2026-11-28",

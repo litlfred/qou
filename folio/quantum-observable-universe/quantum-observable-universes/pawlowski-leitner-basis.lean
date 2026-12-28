@@ -171,7 +171,8 @@ theorem card_ballotSeqs (a b : ℕ) : (ballotSeqs a b).card = ballot a b := by
 /-- **Every item of the page.** `ballot a b` counts the sequences of `a` up-steps and `b` down-steps
 whose running height never goes below `0` (each prefix has at least as many up-steps as
 down-steps); it satisfies the recursion by the last step; and for `b ≤ a` the hook-length formula,
-also as a quotient with `n = a + b` strands and spin `2j = a - b`. -/
+also with `n = a + b` strands and spin `2j = a - b = d`: the dimension is the only number `x` with
+`x (k + d + 1)! k! = (d + 1) n!`, which is the displayed quotient without a division. -/
 theorem ballot_every_item :
     (∀ a b : ℕ, ∃ S : Finset (List Bool), S.card = ballot a b ∧ ∀ l, l ∈ S ↔
       l.count true = a ∧ l.count false = b ∧ ∀ p, p <+: l → p.count false ≤ p.count true) ∧
@@ -179,8 +180,8 @@ theorem ballot_every_item :
       if b ≤ a then ballot a (b + 1) + ballot (a + 1) b else 0) ∧
     (∀ a b : ℕ, b ≤ a →
       ballot a b * ((a + 1).factorial * b.factorial) = (a - b + 1) * (a + b).factorial) ∧
-    ∀ n d k : ℕ, n = d + 2 * k → (ballot (k + d) k : ℚ) =
-      (d + 1) * n.factorial / ((k + d + 1).factorial * k.factorial) := by
+    ∀ n d k : ℕ, n = d + 2 * k → ∀ x : ℕ,
+      x * ((k + d + 1).factorial * k.factorial) = (d + 1) * n.factorial ↔ x = ballot (k + d) k := by
   refine ⟨fun a b => ⟨(ballotSeqs a b).image List.reverse, ?_, fun l => ?_⟩, fun a b =>
     ⟨ballot_zero_right a, by rw [ballot], ?_⟩, fun a b h => pawLei_dim a b h, ?_⟩
   · rw [Finset.card_image_of_injective _ List.reverse_injective, card_ballotSeqs]
@@ -197,15 +198,13 @@ theorem ballot_every_item :
       have := h3 s.reverse (by rw [← List.reverse_suffix, List.reverse_reverse]; exact hs)
       rwa [List.count_reverse, List.count_reverse] at this
   · rw [ballot]; simp only [Nat.add_le_add_iff_right]
-  · rintro n d k rfl
+  · rintro n d k rfl x
     have h := pawLei_dim (k + d) k (by omega)
     have e1 : k + d - k + 1 = d + 1 := by omega
     have e2 : k + d + k = d + 2 * k := by ring
     rw [e1, e2] at h
-    have h' : (ballot (k + d) k : ℚ) * ((k + d + 1).factorial * k.factorial) =
-        (d + 1) * (d + 2 * k).factorial := by exact_mod_cast h
-    have hne : (((k + d + 1).factorial * k.factorial : ℕ) : ℚ) ≠ 0 := by
-      exact_mod_cast (Nat.mul_pos (Nat.factorial_pos _) (Nat.factorial_pos _)).ne'
-    rw [eq_div_iff (by exact_mod_cast hne), h']
+    rw [← h]
+    exact ⟨Nat.eq_of_mul_eq_mul_right (Nat.mul_pos (Nat.factorial_pos _) (Nat.factorial_pos _)),
+      fun e => e ▸ rfl⟩
 
 end QOU.PawLeiBasis

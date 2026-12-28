@@ -5,10 +5,11 @@ export default proposition({
   title:
     "Closed form of the sinh-channel factor $1 + \\hbar_q - \\hbar_q^2/2 = (3q^2 - 1)/(2q^2)$",
   lean: {
-    ref: "qou:QOU.BraidKnot.meson_EM_closed_form",
+    ref: "qou:QOU.BraidKnot.meson_EM_every_item",
   },
   uses: [],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidKnot.meson_EM_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21254." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): The meson mass ratio this identity was once read into, and its comparison with measurement, are in [the meson ratio remark](#rem:meson-em-sinh-ratio-reading)." },
   ],
   computation: {
