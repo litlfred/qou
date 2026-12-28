@@ -28,7 +28,7 @@
     "linearisation-coefficient",
     "quantum-su2"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.GammaSignLaw.gamma_pos_top",
+  "leanRef": "qou:QOU.FluidDynamics.GammaSignLaw.triad_coupling_sign_law",
   "text": "triad-coupling-spectral-sign-law.md",
   "provenance": "authored"
 }

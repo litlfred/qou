@@ -29,7 +29,7 @@
     "quantum-su2",
     "ladder-operator"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.BlockLadder.lap_block",
+  "leanRef": "qou:QOU.FluidDynamics.BlockLadder.weight_block_ladder",
   "text": "weight-block-ladder-q-laplacian.md",
   "provenance": "authored"
 }
