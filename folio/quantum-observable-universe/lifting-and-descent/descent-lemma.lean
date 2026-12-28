@@ -552,32 +552,39 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] {S : Type*} [CommRing S] 
 
 /-- The compression `𝔡(φ) = r ∘ φ ∘ ℓ` along `ℓ : Y ⟶ X`, `r : X ⟶ Y` in a linear category. -/
 def compress : End X →ₗ[S] End Y where
-  toFun φ := l ≫ φ ≫ r
-  map_add' φ ψ := (by simp : ∀ φ ψ : X ⟶ X, l ≫ (φ + ψ) ≫ r = l ≫ φ ≫ r + l ≫ ψ ≫ r) φ ψ
-  map_smul' s φ := (by simp : ∀ φ : X ⟶ X, l ≫ (s • φ) ≫ r = s • (l ≫ φ ≫ r)) φ
+  toFun φ := End.of (l ≫ φ.asHom ≫ r)
+  map_add' φ ψ := End.ext ((by simp : ∀ φ ψ : X ⟶ X, l ≫ (φ + ψ) ≫ r = l ≫ φ ≫ r + l ≫ ψ ≫ r)
+    φ.asHom ψ.asHom)
+  map_smul' s φ := End.ext ((by simp : ∀ φ : X ⟶ X, l ≫ (s • φ) ≫ r = s • (l ≫ φ ≫ r)) φ.asHom)
 
 /-- The endomorphisms that commute with `e = ℓ ∘ r`. -/
 def block (S : Type*) [CommRing S] [Linear S C] (l : Y ⟶ X) (r : X ⟶ Y) : Subalgebra S (End X) :=
-  Subalgebra.centralizer S {(r ≫ l : End X)}
+  Subalgebra.centralizer S {End.of (r ≫ l)}
 
-theorem mem_block {φ : End X} : φ ∈ block S l r ↔ (r ≫ l) ≫ φ = φ ≫ r ≫ l := by
+theorem mem_block {φ : End X} : φ ∈ block S l r ↔ (r ≫ l) ≫ φ.asHom = φ.asHom ≫ r ≫ l := by
   rw [block, Subalgebra.mem_centralizer_iff]
   simp only [Set.mem_singleton_iff, forall_eq]
+  rw [End.ext_iff, End.mul_asHom, End.mul_asHom]
   exact eq_comm
 
 /-- **Descent in a linear category.** For a split pair `ℓ ≫ r = 𝟙` compression is a surjective linear map on the endomorphisms, and
 on those that commute with `e` it is a surjective algebra homomorphism. -/
 theorem descent (h : l ≫ r = 𝟙 Y) :
     Function.Surjective (compress (S := S) l r) ∧
-    ∃ F : block S l r →ₐ[S] End Y, (∀ φ, F φ = l ≫ (φ : End X) ≫ r) ∧ Function.Surjective F := by
+    ∃ F : block S l r →ₐ[S] End Y, (∀ φ, (F φ).asHom = l ≫ (φ : End X).asHom ≫ r) ∧
+      Function.Surjective F := by
   have hs : ∀ ψ : Y ⟶ Y, l ≫ (r ≫ ψ ≫ l) ≫ r = ψ := fun ψ => by
     simp only [Category.assoc, h, Category.comp_id]; rw [← Category.assoc, h, Category.id_comp]
-  refine ⟨fun ψ => ⟨(r ≫ ψ ≫ l : X ⟶ X), hs ψ⟩, AlgHom.ofLinearMap ((compress (S := S) l r).comp (block S l r).val.toLinearMap)
-    ?_ ?_, fun _ => rfl, fun ψ => ⟨⟨(r ≫ ψ ≫ l : X ⟶ X), (mem_block l r).2 ?_⟩, hs ψ⟩⟩
-  · change l ≫ 𝟙 X ≫ r = 𝟙 Y
+  refine ⟨fun ψ => ⟨End.of (r ≫ ψ.asHom ≫ l), End.ext (hs ψ.asHom)⟩,
+    AlgHom.ofLinearMap ((compress (S := S) l r).comp (block S l r).val.toLinearMap)
+    ?_ ?_, fun _ => rfl, fun ψ => ⟨⟨End.of (r ≫ ψ.asHom ≫ l), (mem_block l r).2 ?_⟩,
+      End.ext (hs ψ.asHom)⟩⟩
+  · apply End.ext
+    change l ≫ 𝟙 X ≫ r = 𝟙 Y
     rw [Category.id_comp, h]
-  · rintro ⟨φ, hφ⟩ ⟨ψ, hψ⟩
+  · rintro ⟨⟨φ⟩, hφ⟩ ⟨⟨ψ⟩, hψ⟩
     have hψ' := (mem_block l r).1 hψ
+    apply End.ext
     change l ≫ (ψ ≫ φ) ≫ r = (l ≫ ψ ≫ r) ≫ l ≫ φ ≫ r
     have : (l ≫ ψ ≫ r) ≫ l ≫ φ ≫ r = l ≫ (ψ ≫ r ≫ l) ≫ φ ≫ r := by simp only [Category.assoc]
     rw [this, ← hψ']
@@ -638,12 +645,12 @@ theorem descent_lemma_every_item :
       ∀ x, Coalgebra.counit (R := R) (towerRetr A n x) = Coalgebra.counit (R := R) x) ∧
     (∀ {C : Type w} [Category.{v} C] [Preadditive C] {S : Type v} [CommRing S] [Linear S C]
       {X Y : C} (ℓ : Y ⟶ X) (r : X ⟶ Y), ℓ ≫ r = 𝟙 Y →
-      (∀ φ : CategoryTheory.End X, QOU.DescentCategory.compress (S := S) ℓ r φ = ℓ ≫ (φ : X ⟶ X) ≫ r) ∧
+      (∀ φ : CategoryTheory.End X, (QOU.DescentCategory.compress (S := S) ℓ r φ).asHom = ℓ ≫ φ.asHom ≫ r) ∧
       Function.Surjective (QOU.DescentCategory.compress (S := S) ℓ r) ∧
       (∀ φ : CategoryTheory.End X, φ ∈ QOU.DescentCategory.block S ℓ r ↔
-        (r ≫ ℓ) ≫ (φ : X ⟶ X) = (φ : X ⟶ X) ≫ r ≫ ℓ) ∧
+        (r ≫ ℓ) ≫ φ.asHom = φ.asHom ≫ r ≫ ℓ) ∧
       ∃ F : QOU.DescentCategory.block S ℓ r →ₐ[S] CategoryTheory.End Y,
-        (∀ φ, F φ = ℓ ≫ ((φ : CategoryTheory.End X) : X ⟶ X) ≫ r) ∧ Function.Surjective F) ∧
+        (∀ φ, (F φ).asHom = ℓ ≫ (φ : CategoryTheory.End X).asHom ≫ r) ∧ Function.Surjective F) ∧
     (∃ (ℓ : ℤ →ₗ[ℤ] ℤ × ℤ) (r : ℤ × ℤ →ₗ[ℤ] ℤ) (φ : Module.End ℤ (ℤ × ℤ)), r ∘ₗ ℓ = LinearMap.id ∧
       descentCompression ℓ r (φ * φ) ≠ descentCompression ℓ r φ * descentCompression ℓ r φ) ∧
     (∀ {C : Type w} [Category.{v} C] [Preadditive C] {S : Type v} [CommRing S] [Nontrivial S]
