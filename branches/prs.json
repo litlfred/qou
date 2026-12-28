@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T04:04:01Z",
- "generatedBy": "preview-index.yml run 52221232995",
+ "generatedAt": "2026-12-28T04:25:05Z",
+ "generatedBy": "preview-index.yml run 52223851791",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,52 +30,65 @@
  },
  "prs": [
   {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
+   "number": 21179,
+   "title": "A constant correction to the ideal gas law needs a power law in the site count",
+   "stage": "merge",
    "labels": [
-    "needs-owner-merge"
+    "ready-to-merge",
+    "preview"
    ],
-   "head": "14b0711ddbacd24360c7c389e2ebc1a491cf93bf",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T04:03:49Z",
-   "createdAt": "2026-12-27T15:11:15Z",
+   "head": "cedcca1db9389666c64685c30c542879fd4d0b11",
+   "branch": "claude/site-count-power-law",
+   "updatedAt": "2026-12-28T04:24:49Z",
+   "createdAt": "2026-12-28T04:24:30Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21178,
+   "title": "The volume conjecture at infinite indices: a theorem in place of the surreal restatement",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "61252190a1631c60313ffdcfc5789276ac44e970",
+   "branch": "claude/kashaev-standard-part",
+   "updatedAt": "2026-12-28T04:23:32Z",
+   "createdAt": "2026-12-28T04:23:28Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    }
   },
   {
-   "number": 21077,
-   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
-   "stage": "ready",
-   "labels": [],
-   "head": "84ef8e52de4a8b08e3649466b3180cfc571b2dd5",
-   "branch": "claude/project-thread-0b94ow",
-   "updatedAt": "2026-12-28T04:03:22Z",
-   "createdAt": "2026-12-27T23:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
-   }
-  },
-  {
-   "number": 21114,
-   "title": "Retire the false Reeb-bundle volume conjecture to fsh-guts",
+   "number": 21131,
+   "title": "The closure of sigma_1 sigma_2 is the unknot, not the trefoil",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "8d93fecee3af4da9a6943e831129b7d9de3849e2",
-   "branch": "claude/retire-reeb-volume-g0novz",
-   "updatedAt": "2026-12-28T04:00:24Z",
-   "createdAt": "2026-12-28T01:17:52Z",
+   "head": "5fa2d5c7c0e3562af4510faf17e77948665ae0c2",
+   "branch": "claude/unknot-closure-g0novz",
+   "updatedAt": "2026-12-28T04:22:57Z",
+   "createdAt": "2026-12-28T01:58:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21159,
+   "title": "Give the connection on the first jets of the projective state bundle",
+   "stage": "ready",
+   "labels": [],
+   "head": "e6dae308aed235c7e5145b0d79955a43306401af",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T04:22:56Z",
+   "createdAt": "2026-12-28T03:26:32Z",
    "author": "litlfred",
    "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
    }
   },
   {
@@ -83,9 +96,9 @@
    "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
    "stage": "ready",
    "labels": [],
-   "head": "4661444691886b8544ac2522853f31305b77764d",
+   "head": "666af4c3cca8c2f217d79040fb3aa00d83f9663b",
    "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-28T03:59:19Z",
+   "updatedAt": "2026-12-28T04:22:25Z",
    "createdAt": "2026-12-28T00:04:54Z",
    "author": "litlfred",
    "thread": {
@@ -94,21 +107,121 @@
    }
   },
   {
-   "number": 21140,
-   "title": "One Lean theorem stating every item for nine pages: q-Laplacian, triad signs over commutative rings, shell collapse, Baer-*",
+   "number": 21173,
+   "title": "The trace of a hadron does not depend on the embeddings of its constituents",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "bb354d5fd4c0acae47371ea12b0e46d494ddac37",
-   "branch": "claude/nine-pages-q-laplacian-g0novz",
-   "updatedAt": "2026-12-28T03:53:14Z",
-   "createdAt": "2026-12-28T02:15:01Z",
+   "head": "943998e42934d2e54e434085a19f6fbaab89b516",
+   "branch": "claude/pawlei-embedding-independence",
+   "updatedAt": "2026-12-28T04:21:32Z",
+   "createdAt": "2026-12-28T04:15:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "c2ed5ce4d9a3a153338baf7e940dffa92eba183f",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-28T04:21:30Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21166,
+   "title": "Wick-step quantum pressure between linked components in the q-ILP",
+   "stage": "ready",
+   "labels": [],
+   "head": "33682aaa21f69ce09fd645c1311f99fca1895996",
+   "branch": "claude/project-thread-lptahd",
+   "updatedAt": "2026-12-28T04:21:05Z",
+   "createdAt": "2026-12-28T04:08:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
+   }
+  },
+  {
+   "number": 21175,
+   "title": "Row F35: q\u2080 is real by the lepton relation",
+   "stage": "draft",
+   "labels": [],
+   "head": "28fae805e22348759640c83535b53905c4ba811c",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-28T04:17:05Z",
+   "createdAt": "2026-12-28T04:17:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21161,
+   "title": "One coupling in the left\u2013right stage, and what the running of 3/8 needs",
+   "stage": "ready",
+   "labels": [],
+   "head": "d749df3134dfc64fff42712bff924bc9ccb2b246",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T04:14:52Z",
+   "createdAt": "2026-12-28T03:37:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21170,
+   "title": "Butruille Theorem 1: the model S\u2076 = G\u2082/SU(3) and its uniqueness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fd711af75b1e894679263c9ecaec2f97c94f0c96",
+   "branch": "claude/project-thread-e5cdx0-nk22",
+   "updatedAt": "2026-12-28T04:13:27Z",
+   "createdAt": "2026-12-28T04:13:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21077,
+   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
+   "stage": "ready",
+   "labels": [],
+   "head": "d0755699ef29470090ee5d2ca12dc99f531af966",
+   "branch": "claude/project-thread-0b94ow",
+   "updatedAt": "2026-12-28T04:13:27Z",
+   "createdAt": "2026-12-27T23:28:14Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
    }
+  },
+  {
+   "number": 21168,
+   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
+   "stage": "ready",
+   "labels": [],
+   "head": "2a9be24b521b3bdfd4c16ae91eebd24a33a89c17",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-28T04:09:26Z",
+   "createdAt": "2026-12-28T04:09:26Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21124,
@@ -121,23 +234,6 @@
    "branch": "claude/ten-pages-fermi-kron-g0novz",
    "updatedAt": "2026-12-28T03:53:13Z",
    "createdAt": "2026-12-28T01:43:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21106,
-   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8524df87b364d2d2ddd0825303734ab411a8239a",
-   "branch": "claude/eleven-pages-g0novz",
-   "updatedAt": "2026-12-28T03:52:54Z",
-   "createdAt": "2026-12-28T01:10:17Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -162,67 +258,6 @@
    }
   },
   {
-   "number": 21164,
-   "title": "Add the missing blocks and manifests to three library entries",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "2b2c73be6802eaf3319513087ee80f0d335da337",
-   "branch": "claude/library-blocks-three-entries",
-   "updatedAt": "2026-12-28T03:48:03Z",
-   "createdAt": "2026-12-28T03:47:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
-   "number": 21159,
-   "title": "Give the connection on the first jets of the projective state bundle",
-   "stage": "ready",
-   "labels": [],
-   "head": "3b7180ed7357233a94dc24b6ae00d096159f8f6d",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T03:37:41Z",
-   "createdAt": "2026-12-28T03:26:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 21161,
-   "title": "One coupling in the left\u2013right stage, and what the running of 3/8 needs",
-   "stage": "draft",
-   "labels": [],
-   "head": "0ed66b8c004b8882d3eb09f7b76f15dd8de5f502",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T03:37:34Z",
-   "createdAt": "2026-12-28T03:37:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 21156,
-   "title": "Bring's quantum observable universe exists",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5242edb5f155ddae31728e18b23445941d559ff2",
-   "branch": "claude/bring-universe-exists",
-   "updatedAt": "2026-12-28T03:34:28Z",
-   "createdAt": "2026-12-28T03:19:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21154,
    "title": "One Lean theorem for every item of eleven pages (quantum-integer bounds, live blocks, Bring twist, Heisenberg relation)",
    "stage": "draft",
@@ -231,18 +266,6 @@
    "branch": "claude/eleven-pages-growth-bounds-g0novz",
    "updatedAt": "2026-12-28T03:16:27Z",
    "createdAt": "2026-12-28T03:16:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21131,
-   "title": "The closure of sigma_1 sigma_2 is the unknot, not the trefoil",
-   "stage": "draft",
-   "labels": [],
-   "head": "5fa2d5c7c0e3562af4510faf17e77948665ae0c2",
-   "branch": "claude/unknot-closure-g0novz",
-   "updatedAt": "2026-12-28T03:15:55Z",
-   "createdAt": "2026-12-28T01:58:37Z",
    "author": "litlfred",
    "thread": {}
   },
