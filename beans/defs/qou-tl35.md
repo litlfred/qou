@@ -1,6 +1,6 @@
 ---
 title: "Toledano Laredo, A Kohno-Drinfeld theorem for quantum Weyl groups: library entry and the four cited results without a Lean tag"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -36,3 +36,5 @@ Main already proves Theorems 2.2, 6.5, 7.1 and Proposition 3.3 with claim tags, 
 2026-12-28: Lemma 5.2 is proved too (`QMat.split_comodule`, `MathlibExt/QMat/Coaction.lean`). Both lemmas are on the local branch `claude/cited-results-toledano-laredo-6-1` at 57326f4020; 16 ratchets clean against 731c3648f5, paper-preflight pass, KG check pass. A decision card is open; the pull request waits for the answer.
 
 2026-12-28: PR #21107, head ec7eadcb0f, handed to the merge steward (DR-3408).
+
+2026-12-28: closed. PR #21107 merged at 01:51:28Z (merge commit debb456832). Evidence: `split_comodule` (Lemma 5.2) and `pair_decomposition` (Lemma 6.1) are on main, with the standard axioms only; the cited-result audit lists both as proved.
