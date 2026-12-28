@@ -48,3 +48,7 @@ Every open box above is either proved, refuted with its scope, or put to the own
 - Boundary from two braid words: values vs currents are different problems unless a Dirichlet-to-Neumann map is chosen (owner choice, open).
 - Open: walk end point = tetrahedral folding (class WalkFoldingAgreement, no instance). Still open: where pressure enters the cost (owner choice).
 - 2026-12-28 later (2e6deec2d2): neighbour-walk failure = scale mismatch. Chebyshev rows force each strand count into 3Z (pure braid, ruleQ_pure_iff); with pure-braid steps V^{±3}, 0 false local minima (vs 14). Ribbon flip per step = non-abelian Stokes spoke cancellation (RibbonFlipStokes.lean). WalkFoldingAgreement still open; braid-word avenue untested.
+
+2026-12-28: Yekutieli 3D Stokes on one tetrahedron, discrete (YekutieliTetrahedronStokes.lean, no sorry): balloon value inert, central, additive under edge splits (balloon_split); shared face cancels up to Peiffer twist; need not be 1. Exact check: photon commutes with sigma0 iff phi1=phi01=0, so phi01 always leaves a flip leftover. Pentagon/photon-loop reading is the owner choice, not derived. Open: 2-3 and 1-4 Pachner moves; Lean version of the commutator check; WalkFoldingAgreement. PR 21166, audit section 10.
+
+2026-12-28 06:1xZ: owner chose twisted Dirac per sector. Derived: Bring quadric smooth so even theta chars have no harmonic spinors; odd have 2-dim kernel; zero-mode twists = odd S5 orbits 20,20,20,60. Open: stabiliser characters on H0(theta); sector assignment is a choice. Audit section 11.

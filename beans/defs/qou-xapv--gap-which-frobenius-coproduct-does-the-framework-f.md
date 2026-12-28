@@ -52,3 +52,6 @@ Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bea
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-28: answered by the work on qou-mlun
+The object with Frobenius-compatible coproduct is V^n (x) (V^n)*; its form is its counit, so the density is u = 1. The forms are eps'(g (x) 1) for a unique g, perfect iff g is invertible; those compatible with adding strands are scalar multiples of the closed trace when End V is scalar (mass_is_closed_trace). Close when the PR for qou-mlun merges.

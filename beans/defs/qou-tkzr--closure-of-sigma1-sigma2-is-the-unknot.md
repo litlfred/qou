@@ -2,7 +2,7 @@
 # qou-tkzr
 $schema: bean/1.0.0
 title: "The closure of sigma_1 sigma_2 is the unknot T(3,1), not the trefoil"
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
@@ -27,3 +27,5 @@ Read at 5be58474c9. The new sentences are correct. With T(n,k) the closure of (Ï
 Remark, no change needed: `thm:torus-knot-kashaev-invariants` is for 1 < s < t. For the unknot the normalised coloured Jones polynomials are all 1, so the statement on the growth holds there too.
 
 **Clause settled, read at f6b39a0a55.** The page has the proposed words "no complete hyperbolic structure of finite volume".
+
+2026-12-28: merged, PR #21131.

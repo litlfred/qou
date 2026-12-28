@@ -8,7 +8,7 @@ tags:
     - part-1-foundations
     - quantum-universe-axioms
 created_at: 2026-11-20T17:30:00Z
-updated_at: 2026-12-28T05:08:41Z
+updated_at: 2026-12-28T05:36:05Z
 parent: qou-d4kh
 ---
 
@@ -33,3 +33,8 @@ Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded pr
 
 ## 2026-12-28 05:09Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).
+
+
+
+## 2026-12-28 05:37Z
+The contradiction was already resolved on main: both blocks say the flip satisfies all four axioms, because axiom 1 needs only a well-founded order on braid words, and the Lean witness exists. The owner chose 'Fix the note, close the bean' (card in 'Prove so(N) and sp(N) braid relations', 05:25Z). litlfred/qou#21208 corrects the stale 2026-09-15 author note. Close this bean when that PR merges.

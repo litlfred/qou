@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-28T01:56:06Z
+updated_at: 2026-12-28T05:31:23Z
 parent: qou-1qhv
 ---
 
@@ -126,3 +126,6 @@ Registered 4 keys that neither #21032 nor #20804 adds: grojnowski-vazirani2001 (
 Comment-only. Repointed duplicate aliases to existing entries: biane2001 -> biane2000 (11 Ref + 3 docstring), bakalov-kirillov2001 -> bakalovkirillov2001 (4 + 2), dglz2009 -> dimofte-gukov-lenells-zagier-2009 (4), buttazzo2013 -> buttazzo-etal2013 (3), riera-rodriguez1992 -> riera-rodriguez-1992 (3), andersen-kashaev2011 -> andersen-kashaev2014 (3), kassel-turaev2008 -> kassel2008 (2; #20804 has the third). Split georgi1979: 2 PLB 86 sites -> existing georgi-jarlskog1979, 1 NPB 156 site -> new georgi1979-flavor (Crossref). mohapatra-senjanovic1975: PRD 12 site -> existing senjanovic-mohapatra1975; 3 "PRL 34 (1975) 962" sites left dangling (Crossref: that page is a gadolinium paper; no paper to verify; author call). Skipped as already repointed in #20804: ram1991-frobenius-formula, ram1997-seminormal-representations, lusztig1993introduction, franks-williams1987, klein1884, rolfsen1976, faddeev-kashaev1994, reshetikhinturaev1991. #21032/#20804 alias entries (bakalov-kirillov2001, buttazzo2013, andersen-kashaev2011, biane2001, dglz2009, riera-rodriguez1992, georgi1979, mohapatra-senjanovic1975) duplicate existing entries and can be dropped. check-citation-keys.py at main b23cce2519: 450 keys / 1416 sites -> 443 / 1382.
 
 2026-12-28 follow-up on PR #21144 (head 9970982c48): the three "PRL 34 (1975) 962" mohapatra-senjanovic1975 sites are settled from context. F6UvCouplingAndChiRMajoranaMediatorBridge (seesaw) -> mohapatra-senjanovic1980 (PRL 44 912). TwoStageWeinbergThresholdRG and N20F5KoszulTotalityAndWeinbergPeriodRootBridge (two-stage LR threshold) -> senjanovic-mohapatra1975 (PRD 12 1502); this is a best fit, the other candidate being Mohapatra-Pati PRD 11 (1975). The journal text in each comment is corrected. Dangling: 450/1416 -> 442/1379.
+
+## 2026-12-28T05:31:23Z — PR #20804 merged (thread "Drain public release and backlog epics")
+My commits for this bean are on main.

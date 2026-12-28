@@ -34,5 +34,5 @@ Done when: each of the 17 lives under `QOU/` (or `QOU/Transcendental/`) with str
 
 ## 2026-12-28 05:20Z (slice 4): A+B
 - FacetSqrt3Flip restated over a commutative ring (quotients as `Ring.inverse`, `p, n, m` units) and moved to `QOU/Electrical/`; strangler-ratchet-diff vs 350d13a2e1 clean on all 16 ratchets. PR #21168, commits a830398af4, c546b2a364.
-- FacetStellarCotan: ring-first restatement in progress (the `grind` ring solver discharges the cleared identities).
+- FacetStellarCotan restated over a commutative ring (divisors as units; grind plus two linear_combination certificates from computations/probes/facet-q-spiral/stellar_cotan_ring_certificates.py) and moved to `QOU/Electrical/`; strangler diff clean, KG check PASS. Commit a5a2feeab7.
 - The other eight are held in bean qou-en18 with the reason for each.

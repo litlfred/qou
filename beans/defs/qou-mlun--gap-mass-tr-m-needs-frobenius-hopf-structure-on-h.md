@@ -39,3 +39,8 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 ## 2026-12-28 05:30Z: plan (thread "Correct the q-dilogarithm tower results")
 Re-measured on main 30b6beaa4d1: the sentence "modulus = bar-even" is already gone; rem:categorical-mass-markov-framing says the modulus is not the bar-even part. def:mass-identity is ring-valued (owner ruling 2026-11-27), so the modulus belongs to the comparison only; prop:categorical-mass-markov still defines the mass with it.
 In work: (1) the Frobenius object V^n ⊗ (V^n)* of a pivotal category: its form is the counit, density u = 1, and the mass of the cycle named by f is the quantum trace of f, so M1-M5 follow; (2) the forms compatible with adding strands are the scalar multiples of this one (answers qou-xapv); (3) for every Markov trace with parameter z, n >= 2, any commutative ring: the descended trace is not the counit of a weak bialgebra either, unless (z-q)(z+1/q) = 0.
+
+## 2026-12-28: done in Lean, text reviewed, waiting for the owner's tap (thread "Correct the q-dilogarithm tower results")
+Commit 78ed48828b0 (local, PR to follow after the tap): MathlibExt.InternalEndFrobenius.mass_is_closed_trace, QOU.MassTheory.BraidMassTrace.mass_of_closed_braid, BraidKnotOctonion.QuantumTraceWeakCounit.exists_isWeakBialgebra_iff_quantumDim. Sorry-free; propext, Classical.choice, Quot.sound.
+Answer: the mass of the cycle named by an operator on V^n is its closed trace, so it is linear, cyclic and a link invariant after the framing factor; a counit on H_n/rad exists only if [d-1][d+1] = 0.
+Still open: prop:categorical-mass-markov defines the single-level mass with a modulus, against def:mass-identity. On the owner's card.

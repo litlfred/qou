@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:32:11Z
-updated_at: 2026-12-28T04:31:45Z
+updated_at: 2026-12-28T05:54:36Z
 parent: b9cj
 ---
 
@@ -56,3 +56,8 @@ Torus O(T), V = L ⊕ L⁻¹, braiding q^{ab}·flip. End(V⊗V) has rank 6, so i
 
 ## 2026-12-28 04:32Z claimed
 Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo) as part of the qou-skf0 third slice. The conjecture looks settled by two theorems already on main: crossing-from-loop-value and the existence model.
+
+
+
+## 2026-12-28 05:54Z
+Answered in litlfred/qou#21218: fullness holds for the aether itself when the loop value is a unit and δ² − 4 is not a zero divisor. It fails for the finite model with δ = −2. Close this bean when that PR merges.

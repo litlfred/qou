@@ -2,7 +2,7 @@
 # qou-tenq
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -29,3 +29,5 @@ Assignments that the pages call inputs (lepton charges, slots of the quark state
 2026-12-28: vertex_operator_kron_tower now takes E as an additive map with E (r • x) = r • E x in place of a linear map (a ratchet reads the linear-map type); same content. Owner card approved 01:42Z ("Open it, merge when checks pass"). Head 07e5d756297c30c06c2631ff0832f57ef8f776a8.
 
 **Read again at 07e5d75629.** In `vertex_operator_kron_tower`, E is now an additive map with E(r • x) = r • E(x). This is the same hypothesis as a linear map, written out. The file compiles; axioms propext, Quot.sound. The signature stands.
+
+2026-12-28: merged, PR #21124.

@@ -17,3 +17,5 @@ Open problem; this bean records what is known not to work. A fixed decay rate up
 Done when: a statement at weak coupling is proved, or a precise reduction to a named conjecture is recorded.
 
 Owner thread: "Prove confinement beyond strong coupling". Note: docs/audits/2026-12-26-confinement-volume-uniform-area-law.md. Rules: no fitting, no measured values, literature first.
+
+- 2026-12-28: two results that narrow the question, in Lean, with no claim at weak coupling. An action quadratic in the field gives no pull in three space dimensions (`StaticEnergyQuadraticAction.static_pair_le`), so a proof has to use the terms beyond quadratic order. The strong-coupling area law holds on the lattice A₄* of row N64 for 0 ≤ beta ≤ 1/18 (`SU3AStarAreaLaw.su3_astar_area_law`). Note: docs/audits/2026-12-28-gauge-action-and-the-pull.md.
