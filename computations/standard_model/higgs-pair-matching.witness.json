@@ -1,0 +1,1228 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-28T15:54:53.733166+00:00",
+  "commitSha": "272540aa11797bef04e36190bd5b4801e2206438",
+  "assertions": [
+    {
+      "name": "uncorrected_zero_agrees_with_upstream",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "higgs-vacuum-stability-and-rge-bridge"
+    },
+    {
+      "name": "every_case_has_a_solution",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "crossing below 10^12.6 GeV"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 518,
+  "computation": "higgs-pair-matching",
+  "scriptFile": "higgs_pair_matching_probe.py",
+  "scriptHash": "c2f93ca79586",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 12,
+    "guard_digits": 3,
+    "truncation_bound": "1e-12"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/higgs_pair_matching_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/higgs_pair_matching_probe.py"
+  },
+  "description": "sin^2 theta_W at M_Z when the left-right stage of the Higgs pair begins where the self-coupling equals its one-loop matching value, with and without the top quark and its partner.",
+  "contentBlock": "rem:higgs-pair-scale-comparison",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "summary": {
+      "uncorrected": {
+        "min": "0.229844381385300",
+        "max": "0.231783722601593"
+      },
+      "gauge_only": {
+        "min": "0.233571414294282",
+        "max": "0.235445714229779"
+      },
+      "top_54": {
+        "min": "0.229885450237168",
+        "max": "0.234984551138304"
+      },
+      "top_45": {
+        "min": "0.228257574313527",
+        "max": "0.235460205986927"
+      },
+      "with_top": {
+        "min": "0.228257574313527",
+        "max": "0.235460205986927"
+      },
+      "log10_MR": {
+        "uncorrected": {
+          "min": "10.4151905138860",
+          "max": "10.7926042659901"
+        },
+        "gauge_only": {
+          "min": "9.68591543383673",
+          "max": "10.0504070056215"
+        },
+        "with_top": {
+          "min": "9.68302932339329",
+          "max": "11.1085809862813"
+        }
+      },
+      "delta_lambda_gauge": {
+        "min": "0.00145989540980821",
+        "max": "0.00146675685179061"
+      },
+      "partial_45": {
+        "singlet": {
+          "sin2": {
+            "min": "0.218281123088348",
+            "max": "0.221445267102989"
+          },
+          "log10_MU": {
+            "min": "16.2265204603154",
+            "max": "16.8695101601004"
+          }
+        },
+        "bidoublet": {
+          "sin2": {
+            "min": "0.236828938363170",
+            "max": "0.247499135534369"
+          },
+          "log10_MU": {
+            "min": "15.4641503410886",
+            "max": "15.8003475806477"
+          }
+        },
+        "both": {
+          "sin2": {
+            "min": "0.228334152453476",
+            "max": "0.235559857751236"
+          },
+          "log10_MU": {
+            "min": "15.4776862449479",
+            "max": "15.8202419030926"
+          }
+        },
+        "complete": {
+          "sin2": {
+            "min": "0.228257574313527",
+            "max": "0.235460205986927"
+          },
+          "log10_MU": {
+            "min": "16.2088458200889",
+            "max": "16.8442145398287"
+          }
+        }
+      },
+      "top_coupling_at_stage": {
+        "min": "0.504573191990194",
+        "max": "0.532485873633695"
+      }
+    },
+    "rows": [
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "none",
+        "ratio": null,
+        "order": "2L",
+        "delta_lambda": "0",
+        "log10_vR_GeV": "10.5426042659901",
+        "log10_MR_GeV": "10.5426042659901",
+        "complete": {
+          "sin2": "0.231099820464509",
+          "log10_MU_GeV": "16.4642655260946"
+        }
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "none",
+        "ratio": null,
+        "order": "3L",
+        "delta_lambda": "0",
+        "log10_vR_GeV": "10.7926042659901",
+        "log10_MR_GeV": "10.7926042659901",
+        "complete": {
+          "sin2": "0.229844381385300",
+          "log10_MU_GeV": "16.3514357457166"
+        }
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "gauge",
+        "ratio": null,
+        "order": "2L",
+        "delta_lambda": "0.00145989540980821",
+        "log10_vR_GeV": "10.1974307679590",
+        "log10_MR_GeV": "9.80040700562147",
+        "complete": {
+          "sin2": "0.234826750305724",
+          "log10_MU_GeV": "16.7992992051739"
+        }
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "gauge",
+        "ratio": null,
+        "order": "3L",
+        "delta_lambda": "0.00145989540980821",
+        "log10_vR_GeV": "10.4474307679590",
+        "log10_MR_GeV": "10.0504070056215",
+        "complete": {
+          "sin2": "0.233571414294282",
+          "log10_MU_GeV": "16.6864363745089"
+        }
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.01",
+        "order": "2L",
+        "delta_lambda": "-8.88922702462863e-5",
+        "log10_vR_GeV": "10.5646712958169",
+        "log10_MR_GeV": "10.1653249075097",
+        "complete": {
+          "sin2": "0.232994360196699",
+          "log10_MU_GeV": "16.6345602164947"
+        },
+        "log10_partner_GeV": "10.2894689632061"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.01",
+        "order": "3L",
+        "delta_lambda": "-8.88922702462863e-5",
+        "log10_vR_GeV": "10.8146712958169",
+        "log10_MR_GeV": "10.4153249075097",
+        "complete": {
+          "sin2": "0.231738973174262",
+          "log10_MU_GeV": "16.5217134771028"
+        },
+        "log10_partner_GeV": "10.5394689632061"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.1",
+        "order": "2L",
+        "delta_lambda": "-0.00150916556834356",
+        "log10_vR_GeV": "10.9360973957190",
+        "log10_MR_GeV": "10.5344261891107",
+        "complete": {
+          "sin2": "0.231140888193354",
+          "log10_MU_GeV": "16.4679566399647"
+        },
+        "log10_partner_GeV": "10.7279249292644"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.1",
+        "order": "3L",
+        "delta_lambda": "-0.00150916556834356",
+        "log10_vR_GeV": "11.1860973957190",
+        "log10_MR_GeV": "10.7844261891107",
+        "complete": {
+          "sin2": "0.229885450237168",
+          "log10_MU_GeV": "16.3551264879943"
+        },
+        "log10_partner_GeV": "10.9779249292644"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.25",
+        "order": "2L",
+        "delta_lambda": "-0.00124839109647960",
+        "log10_vR_GeV": "10.8650668891241",
+        "log10_MR_GeV": "10.4638384080298",
+        "complete": {
+          "sin2": "0.231495356287020",
+          "log10_MU_GeV": "16.4998164080427"
+        },
+        "log10_partner_GeV": "10.7692769936156"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.25",
+        "order": "3L",
+        "delta_lambda": "-0.00124839109647960",
+        "log10_vR_GeV": "11.1150668891241",
+        "log10_MR_GeV": "10.7138384080298",
+        "complete": {
+          "sin2": "0.230239928032587",
+          "log10_MU_GeV": "16.3869830564277"
+        },
+        "log10_partner_GeV": "11.0192769936156"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.5",
+        "order": "2L",
+        "delta_lambda": "-0.000486477843163711",
+        "log10_vR_GeV": "10.6649837545212",
+        "log10_MR_GeV": "10.2650071065459",
+        "complete": {
+          "sin2": "0.232493805400242",
+          "log10_MU_GeV": "16.5895636394786"
+        },
+        "log10_partner_GeV": "10.7313843460057"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.5",
+        "order": "3L",
+        "delta_lambda": "-0.000486477843163711",
+        "log10_vR_GeV": "10.9149837545212",
+        "log10_MR_GeV": "10.5150071065459",
+        "complete": {
+          "sin2": "0.231238404568117",
+          "log10_MU_GeV": "16.4767213460377"
+        },
+        "log10_partner_GeV": "10.9813843460057"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.75",
+        "order": "2L",
+        "delta_lambda": "0.000288596177584659",
+        "log10_vR_GeV": "10.4718375492533",
+        "log10_MR_GeV": "10.0730760187191",
+        "complete": {
+          "sin2": "0.233457583642270",
+          "log10_MU_GeV": "16.6762029603668"
+        },
+        "log10_partner_GeV": "10.6758717765645"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "1.75",
+        "order": "3L",
+        "delta_lambda": "0.000288596177584659",
+        "log10_vR_GeV": "10.7218375492533",
+        "log10_MR_GeV": "10.3230760187191",
+        "complete": {
+          "sin2": "0.232202209442685",
+          "log10_MU_GeV": "16.5633521269691"
+        },
+        "log10_partner_GeV": "10.9258717765645"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "2",
+        "order": "2L",
+        "delta_lambda": "0.00103071308505674",
+        "log10_vR_GeV": "10.2957013984224",
+        "log10_MR_GeV": "9.89805375463711",
+        "complete": {
+          "sin2": "0.234336436579133",
+          "log10_MU_GeV": "16.7552151503173"
+        },
+        "log10_partner_GeV": "10.6191698897943"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "54",
+        "ratio": "2",
+        "order": "3L",
+        "delta_lambda": "0.00103071308505674",
+        "log10_vR_GeV": "10.5457013984224",
+        "log10_MR_GeV": "10.1480537546371",
+        "complete": {
+          "sin2": "0.233081086838115",
+          "log10_MU_GeV": "16.6423565993258"
+        },
+        "log10_partner_GeV": "10.8691698897943"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.01",
+        "order": "2L",
+        "delta_lambda": "-0.00264402314854633",
+        "log10_vR_GeV": "11.2622740205366",
+        "log10_MR_GeV": "10.8585809862813",
+        "complete": {
+          "sin2": "0.229513056655889",
+          "log10_MU_GeV": "16.3216610927823"
+        },
+        "singlet": {
+          "sin2": "0.218826060622836",
+          "log10_MU_GeV": "16.3406515326063"
+        },
+        "bidoublet": {
+          "sin2": "0.238694737628363",
+          "log10_MU_GeV": "15.5241986290996"
+        },
+        "both": {
+          "sin2": "0.229594237910041",
+          "log10_MU_GeV": "15.5388053026222"
+        },
+        "log10_partner_GeV": "11.1528789754200"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.01",
+        "order": "3L",
+        "delta_lambda": "-0.00264402314854633",
+        "log10_vR_GeV": "11.5122740205366",
+        "log10_MR_GeV": "11.1085809862813",
+        "complete": {
+          "sin2": "0.228257574313527",
+          "log10_MU_GeV": "16.2088458200889"
+        },
+        "singlet": {
+          "sin2": "0.218281123088348",
+          "log10_MU_GeV": "16.2265204603154"
+        },
+        "bidoublet": {
+          "sin2": "0.236828938363170",
+          "log10_MU_GeV": "15.4641503410886"
+        },
+        "both": {
+          "sin2": "0.228334152453476",
+          "log10_MU_GeV": "15.4776862449479"
+        },
+        "log10_partner_GeV": "11.4028789754200"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.1",
+        "order": "2L",
+        "delta_lambda": "-0.00206069623686697",
+        "log10_vR_GeV": "11.0909879525274",
+        "log10_MR_GeV": "10.6883543627485",
+        "complete": {
+          "sin2": "0.230367903167305",
+          "log10_MU_GeV": "16.3984843387782"
+        },
+        "singlet": {
+          "sin2": "0.219196986367289",
+          "log10_MU_GeV": "16.4183766568760"
+        },
+        "bidoublet": {
+          "sin2": "0.239965200040943",
+          "log10_MU_GeV": "15.5651137736543"
+        },
+        "both": {
+          "sin2": "0.230452104220601",
+          "log10_MU_GeV": "15.5804605041206"
+        },
+        "log10_partner_GeV": "11.1060340380908"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.1",
+        "order": "3L",
+        "delta_lambda": "-0.00206069623686697",
+        "log10_vR_GeV": "11.3409879525274",
+        "log10_MR_GeV": "10.9383543627485",
+        "complete": {
+          "sin2": "0.229112444104172",
+          "log10_MU_GeV": "16.2856612130857"
+        },
+        "singlet": {
+          "sin2": "0.218652198101353",
+          "log10_MU_GeV": "16.3042306834909"
+        },
+        "bidoublet": {
+          "sin2": "0.238099367826796",
+          "log10_MU_GeV": "15.5050324055810"
+        },
+        "both": {
+          "sin2": "0.229192177508644",
+          "log10_MU_GeV": "15.5192953658064"
+        },
+        "log10_partner_GeV": "11.3560340380908"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.25",
+        "order": "2L",
+        "delta_lambda": "-0.00133047650434621",
+        "log10_vR_GeV": "10.8872789765418",
+        "log10_MR_GeV": "10.4859119555839",
+        "complete": {
+          "sin2": "0.231384510651166",
+          "log10_MU_GeV": "16.4898534244335"
+        },
+        "singlet": {
+          "sin2": "0.219637972842726",
+          "log10_MU_GeV": "16.5108248770948"
+        },
+        "bidoublet": {
+          "sin2": "0.241476127529187",
+          "log10_MU_GeV": "15.6138028438732"
+        },
+        "both": {
+          "sin2": "0.231472171398696",
+          "log10_MU_GeV": "15.6300418758074"
+        },
+        "log10_partner_GeV": "11.0436419474441"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.25",
+        "order": "3L",
+        "delta_lambda": "-0.00133047650434621",
+        "log10_vR_GeV": "11.1372789765418",
+        "log10_MR_GeV": "10.7359119555839",
+        "complete": {
+          "sin2": "0.230129079361196",
+          "log10_MU_GeV": "16.3770210719117"
+        },
+        "singlet": {
+          "sin2": "0.219093368326440",
+          "log10_MU_GeV": "16.3966609263684"
+        },
+        "bidoublet": {
+          "sin2": "0.239610258490297",
+          "log10_MU_GeV": "15.5536806480209"
+        },
+        "both": {
+          "sin2": "0.230212446579625",
+          "log10_MU_GeV": "15.5688197003894"
+        },
+        "log10_partner_GeV": "11.2936419474441"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.5",
+        "order": "2L",
+        "delta_lambda": "-0.000297757607242463",
+        "log10_vR_GeV": "10.6170351597107",
+        "log10_MR_GeV": "10.2173595494584",
+        "complete": {
+          "sin2": "0.232733068601121",
+          "log10_MU_GeV": "16.6110715424869"
+        },
+        "singlet": {
+          "sin2": "0.220222728299943",
+          "log10_MU_GeV": "16.6334861127834"
+        },
+        "bidoublet": {
+          "sin2": "0.243480508377871",
+          "log10_MU_GeV": "15.6784455613334"
+        },
+        "both": {
+          "sin2": "0.232825078226280",
+          "log10_MU_GeV": "15.6958898806118"
+        },
+        "log10_partner_GeV": "10.9558170636317"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.5",
+        "order": "3L",
+        "delta_lambda": "-0.000297757607242463",
+        "log10_vR_GeV": "10.8670351597107",
+        "log10_MR_GeV": "10.4673595494584",
+        "complete": {
+          "sin2": "0.231477674364269",
+          "log10_MU_GeV": "16.4982271209647"
+        },
+        "singlet": {
+          "sin2": "0.219678378442224",
+          "log10_MU_GeV": "16.5192978367467"
+        },
+        "bidoublet": {
+          "sin2": "0.241614594685725",
+          "log10_MU_GeV": "15.6182665600642"
+        },
+        "both": {
+          "sin2": "0.231565644628064",
+          "log10_MU_GeV": "15.6345880498724"
+        },
+        "log10_partner_GeV": "11.2058170636317"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.75",
+        "order": "2L",
+        "delta_lambda": "0.000615617661413169",
+        "log10_vR_GeV": "10.3932143120238",
+        "log10_MR_GeV": "9.99494931077609",
+        "complete": {
+          "sin2": "0.233849889497587",
+          "log10_MU_GeV": "16.7114718795489"
+        },
+        "singlet": {
+          "sin2": "0.220706795446964",
+          "log10_MU_GeV": "16.7350921559361"
+        },
+        "bidoublet": {
+          "sin2": "0.245140532834628",
+          "log10_MU_GeV": "15.7320300603648"
+        },
+        "both": {
+          "sin2": "0.233945273213161",
+          "log10_MU_GeV": "15.7504923851996"
+        },
+        "log10_partner_GeV": "10.8794123966111"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "1.75",
+        "order": "3L",
+        "delta_lambda": "0.000615617661413169",
+        "log10_vR_GeV": "10.6432143120238",
+        "log10_MR_GeV": "10.2449493107761",
+        "complete": {
+          "sin2": "0.232594526193537",
+          "log10_MU_GeV": "16.5986175933931"
+        },
+        "singlet": {
+          "sin2": "0.220162666372413",
+          "log10_MU_GeV": "16.6208832752960"
+        },
+        "bidoublet": {
+          "sin2": "0.243274586026055",
+          "log10_MU_GeV": "15.6718015785407"
+        },
+        "both": {
+          "sin2": "0.232686102441663",
+          "log10_MU_GeV": "15.6891208930680"
+        },
+        "log10_partner_GeV": "11.1294123966111"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "2",
+        "order": "2L",
+        "delta_lambda": "0.00145214565337387",
+        "log10_vR_GeV": "10.1991830716875",
+        "log10_MR_GeV": "9.80214816943350",
+        "complete": {
+          "sin2": "0.234818007445281",
+          "log10_MU_GeV": "16.7985131167177"
+        },
+        "singlet": {
+          "sin2": "0.221126253717474",
+          "log10_MU_GeV": "16.8231867297057"
+        },
+        "bidoublet": {
+          "sin2": "0.246579582153684",
+          "log10_MU_GeV": "15.7785182929555"
+        },
+        "both": {
+          "sin2": "0.234916133915311",
+          "log10_MU_GeV": "15.7978785291001"
+        },
+        "log10_partner_GeV": "10.8105325805302"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "case": "45",
+        "ratio": "2",
+        "order": "3L",
+        "delta_lambda": "0.00145214565337387",
+        "log10_vR_GeV": "10.4491830716875",
+        "log10_MR_GeV": "10.0521481694335",
+        "complete": {
+          "sin2": "0.233562671188450",
+          "log10_MU_GeV": "16.6856503622124"
+        },
+        "singlet": {
+          "sin2": "0.220582323647441",
+          "log10_MU_GeV": "16.7089596153968"
+        },
+        "bidoublet": {
+          "sin2": "0.244713609658488",
+          "log10_MU_GeV": "15.7182450137648"
+        },
+        "both": {
+          "sin2": "0.233657207984220",
+          "log10_MU_GeV": "15.7364437498421"
+        },
+        "log10_partner_GeV": "11.0605325805302"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "none",
+        "ratio": null,
+        "order": "2L",
+        "delta_lambda": "0",
+        "log10_vR_GeV": "10.4151905138860",
+        "log10_MR_GeV": "10.4151905138860",
+        "complete": {
+          "sin2": "0.231783722601593",
+          "log10_MU_GeV": "16.5136952367696"
+        }
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "none",
+        "ratio": null,
+        "order": "3L",
+        "delta_lambda": "0",
+        "log10_vR_GeV": "10.6651905138860",
+        "log10_MR_GeV": "10.6651905138860",
+        "complete": {
+          "sin2": "0.230528301118841",
+          "log10_MU_GeV": "16.4008596458390"
+        }
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "gauge",
+        "ratio": null,
+        "order": "2L",
+        "delta_lambda": "0.00146675685179061",
+        "log10_vR_GeV": "10.0822065518239",
+        "log10_MR_GeV": "9.68591543383673",
+        "complete": {
+          "sin2": "0.235445714229779",
+          "log10_MU_GeV": "16.8429114795344"
+        }
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "gauge",
+        "ratio": null,
+        "order": "3L",
+        "delta_lambda": "0.00146675685179061",
+        "log10_vR_GeV": "10.3322065518239",
+        "log10_MR_GeV": "9.93591543383673",
+        "complete": {
+          "sin2": "0.234190394564195",
+          "log10_MU_GeV": "16.7300435891563"
+        }
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.01",
+        "order": "2L",
+        "delta_lambda": "-0.000104960119733929",
+        "log10_vR_GeV": "10.4401679763758",
+        "log10_MR_GeV": "10.0416052201796",
+        "complete": {
+          "sin2": "0.233659686069479",
+          "log10_MU_GeV": "16.6823309420154"
+        },
+        "log10_partner_GeV": "10.1680060899025"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.01",
+        "order": "3L",
+        "delta_lambda": "-0.000104960119733929",
+        "log10_vR_GeV": "10.6901679763758",
+        "log10_MR_GeV": "10.2916052201796",
+        "complete": {
+          "sin2": "0.232404316375047",
+          "log10_MU_GeV": "16.5694786630919"
+        },
+        "log10_partner_GeV": "10.4180060899025"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.1",
+        "order": "2L",
+        "delta_lambda": "-0.00156725736656183",
+        "log10_vR_GeV": "10.8064888744701",
+        "log10_MR_GeV": "10.4056250626756",
+        "complete": {
+          "sin2": "0.231831756608076",
+          "log10_MU_GeV": "16.5180127536566"
+        },
+        "log10_partner_GeV": "10.6014126691716"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.1",
+        "order": "3L",
+        "delta_lambda": "-0.00156725736656183",
+        "log10_vR_GeV": "11.0564888744701",
+        "log10_MR_GeV": "10.6556250626756",
+        "complete": {
+          "sin2": "0.230576336444018",
+          "log10_MU_GeV": "16.4051767311346"
+        },
+        "log10_partner_GeV": "10.8514126691716"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.25",
+        "order": "2L",
+        "delta_lambda": "-0.00129864068115461",
+        "log10_vR_GeV": "10.7364669454988",
+        "log10_MR_GeV": "10.3360411515753",
+        "complete": {
+          "sin2": "0.232181178645462",
+          "log10_MU_GeV": "16.5494210393944"
+        },
+        "log10_partner_GeV": "10.6437621076522"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.25",
+        "order": "3L",
+        "delta_lambda": "-0.00129864068115461",
+        "log10_vR_GeV": "10.9864669454988",
+        "log10_MR_GeV": "10.5860411515753",
+        "complete": {
+          "sin2": "0.230925768084421",
+          "log10_MU_GeV": "16.4365818844323"
+        },
+        "log10_partner_GeV": "10.8937621076522"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.5",
+        "order": "2L",
+        "delta_lambda": "-0.000514149656473016",
+        "log10_vR_GeV": "10.5391425650661",
+        "log10_MR_GeV": "10.1399557589923",
+        "complete": {
+          "sin2": "0.233165825089516",
+          "log10_MU_GeV": "16.6379332932455"
+        },
+        "log10_partner_GeV": "10.6085979988370"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.5",
+        "order": "3L",
+        "delta_lambda": "-0.000514149656473016",
+        "log10_vR_GeV": "10.7891425650661",
+        "log10_MR_GeV": "10.3899557589923",
+        "complete": {
+          "sin2": "0.231910441697937",
+          "log10_MU_GeV": "16.5250853757957"
+        },
+        "log10_partner_GeV": "10.8585979988370"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.75",
+        "order": "2L",
+        "delta_lambda": "0.000283445694253961",
+        "log10_vR_GeV": "10.3485456656935",
+        "log10_MR_GeV": "9.95056215757211",
+        "complete": {
+          "sin2": "0.234116848185505",
+          "log10_MU_GeV": "16.7234313483036"
+        },
+        "log10_partner_GeV": "10.5556074697589"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "1.75",
+        "order": "3L",
+        "delta_lambda": "0.000283445694253961",
+        "log10_vR_GeV": "10.5985456656935",
+        "log10_MR_GeV": "10.2005621575721",
+        "complete": {
+          "sin2": "0.232861491218379",
+          "log10_MU_GeV": "16.6105750503754"
+        },
+        "log10_partner_GeV": "10.8056074697589"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "2",
+        "order": "2L",
+        "delta_lambda": "0.00104677290342014",
+        "log10_vR_GeV": "10.1746379212776",
+        "log10_MR_GeV": "9.77775801964358",
+        "complete": {
+          "sin2": "0.234984551138304",
+          "log10_MU_GeV": "16.8014458986087"
+        },
+        "log10_partner_GeV": "10.5011107870517"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "54",
+        "ratio": "2",
+        "order": "3L",
+        "delta_lambda": "0.00104677290342014",
+        "log10_vR_GeV": "10.4246379212776",
+        "log10_MR_GeV": "10.0277580196436",
+        "complete": {
+          "sin2": "0.233729218471629",
+          "log10_MU_GeV": "16.6885820171051"
+        },
+        "log10_partner_GeV": "10.7511107870517"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.01",
+        "order": "2L",
+        "delta_lambda": "-0.00273705039647087",
+        "log10_vR_GeV": "11.1278334840001",
+        "log10_MR_GeV": "10.7249704636925",
+        "complete": {
+          "sin2": "0.230228099888409",
+          "log10_MU_GeV": "16.3738800996784"
+        },
+        "singlet": {
+          "sin2": "0.219177123762890",
+          "log10_MU_GeV": "16.3935469055953"
+        },
+        "bidoublet": {
+          "sin2": "0.239722382973126",
+          "log10_MU_GeV": "15.5494049216617"
+        },
+        "both": {
+          "sin2": "0.230311556259573",
+          "log10_MU_GeV": "15.5645661164018"
+        },
+        "log10_partner_GeV": "11.0215893317324"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.01",
+        "order": "3L",
+        "delta_lambda": "-0.00273705039647087",
+        "log10_vR_GeV": "11.3778334840001",
+        "log10_MR_GeV": "10.9749704636925",
+        "complete": {
+          "sin2": "0.228972635851100",
+          "log10_MU_GeV": "16.2610586231775"
+        },
+        "singlet": {
+          "sin2": "0.218632298240954",
+          "log10_MU_GeV": "16.2794044647773"
+        },
+        "bidoublet": {
+          "sin2": "0.237856560449350",
+          "log10_MU_GeV": "15.4893317192914"
+        },
+        "both": {
+          "sin2": "0.229051590246813",
+          "log10_MU_GeV": "15.5034125215165"
+        },
+        "log10_partner_GeV": "11.2715893317324"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.1",
+        "order": "2L",
+        "delta_lambda": "-0.00213559173962844",
+        "log10_vR_GeV": "10.9591262862400",
+        "log10_MR_GeV": "10.5573106264053",
+        "complete": {
+          "sin2": "0.231070044258026",
+          "log10_MU_GeV": "16.4495490249096"
+        },
+        "singlet": {
+          "sin2": "0.219542379156536",
+          "log10_MU_GeV": "16.4701077099045"
+        },
+        "bidoublet": {
+          "sin2": "0.240973702838018",
+          "log10_MU_GeV": "15.5897203578050"
+        },
+        "both": {
+          "sin2": "0.231156401670964",
+          "log10_MU_GeV": "15.6056171865062"
+        },
+        "log10_partner_GeV": "10.9772939246612"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.1",
+        "order": "3L",
+        "delta_lambda": "-0.00213559173962844",
+        "log10_vR_GeV": "11.2091262862400",
+        "log10_MR_GeV": "10.8073106264053",
+        "complete": {
+          "sin2": "0.229814603218454",
+          "log10_MU_GeV": "16.3367198755327"
+        },
+        "singlet": {
+          "sin2": "0.218997704140433",
+          "log10_MU_GeV": "16.3559504498098"
+        },
+        "bidoublet": {
+          "sin2": "0.239107849208622",
+          "log10_MU_GeV": "15.5296137473567"
+        },
+        "both": {
+          "sin2": "0.229896599310511",
+          "log10_MU_GeV": "15.5444169649684"
+        },
+        "log10_partner_GeV": "11.2272939246612"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.25",
+        "order": "2L",
+        "delta_lambda": "-0.00138318789832341",
+        "log10_vR_GeV": "10.7583652948200",
+        "log10_MR_GeV": "10.3578024248177",
+        "complete": {
+          "sin2": "0.232071902689997",
+          "log10_MU_GeV": "16.5395984992465"
+        },
+        "singlet": {
+          "sin2": "0.219976880843178",
+          "log10_MU_GeV": "16.5612250515428"
+        },
+        "bidoublet": {
+          "sin2": "0.242462746290530",
+          "log10_MU_GeV": "15.6377245509337"
+        },
+        "both": {
+          "sin2": "0.232161577788580",
+          "log10_MU_GeV": "15.6545089711333"
+        },
+        "log10_partner_GeV": "10.9178168000255"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.25",
+        "order": "3L",
+        "delta_lambda": "-0.00138318789832341",
+        "log10_vR_GeV": "11.0083652948200",
+        "log10_MR_GeV": "10.6078024248177",
+        "complete": {
+          "sin2": "0.230816489123794",
+          "log10_MU_GeV": "16.4267603225637"
+        },
+        "singlet": {
+          "sin2": "0.219432391123898",
+          "log10_MU_GeV": "16.4470498923201"
+        },
+        "bidoublet": {
+          "sin2": "0.240596858018222",
+          "log10_MU_GeV": "15.5775766920512"
+        },
+        "both": {
+          "sin2": "0.230901983363644",
+          "log10_MU_GeV": "15.5932510144318"
+        },
+        "log10_partner_GeV": "11.1678168000255"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.5",
+        "order": "2L",
+        "delta_lambda": "-0.000319907319108938",
+        "log10_vR_GeV": "10.4918372092141",
+        "log10_MR_GeV": "10.0929484534497",
+        "complete": {
+          "sin2": "0.233401869962296",
+          "log10_MU_GeV": "16.6591532371321"
+        },
+        "singlet": {
+          "sin2": "0.220553457532867",
+          "log10_MU_GeV": "16.6822089971218"
+        },
+        "bidoublet": {
+          "sin2": "0.244439541023227",
+          "log10_MU_GeV": "15.7015052424265"
+        },
+        "both": {
+          "sin2": "0.233495703870096",
+          "log10_MU_GeV": "15.7194896440153"
+        },
+        "log10_partner_GeV": "10.8336670110215"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.5",
+        "order": "3L",
+        "delta_lambda": "-0.000319907319108938",
+        "log10_vR_GeV": "10.7418372092141",
+        "log10_MR_GeV": "10.3429484534497",
+        "complete": {
+          "sin2": "0.232146493110998",
+          "log10_MU_GeV": "16.5463032324281"
+        },
+        "singlet": {
+          "sin2": "0.220009224673363",
+          "log10_MU_GeV": "16.5680095845672"
+        },
+        "bidoublet": {
+          "sin2": "0.242573610983052",
+          "log10_MU_GeV": "15.6412999649063"
+        },
+        "both": {
+          "sin2": "0.232236409072936",
+          "log10_MU_GeV": "15.6581510177488"
+        },
+        "log10_partner_GeV": "11.0836670110215"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.75",
+        "order": "2L",
+        "delta_lambda": "0.000619852705539701",
+        "log10_vR_GeV": "10.2709284581020",
+        "log10_MR_GeV": "9.87343683147979",
+        "complete": {
+          "sin2": "0.234504120358316",
+          "log10_MU_GeV": "16.7582498795515"
+        },
+        "singlet": {
+          "sin2": "0.221031109910072",
+          "log10_MU_GeV": "16.7825007181117"
+        },
+        "bidoublet": {
+          "sin2": "0.246077943114971",
+          "log10_MU_GeV": "15.7544153140308"
+        },
+        "both": {
+          "sin2": "0.234601169097064",
+          "log10_MU_GeV": "15.7734141662582"
+        },
+        "log10_partner_GeV": "10.7601435642648"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "1.75",
+        "order": "3L",
+        "delta_lambda": "0.000619852705539701",
+        "log10_vR_GeV": "10.5209284581020",
+        "log10_MR_GeV": "10.1234368314798",
+        "complete": {
+          "sin2": "0.233248774212361",
+          "log10_MU_GeV": "16.6453901900210"
+        },
+        "singlet": {
+          "sin2": "0.220487099807354",
+          "log10_MU_GeV": "16.6682807330357"
+        },
+        "bidoublet": {
+          "sin2": "0.244211982348480",
+          "log10_MU_GeV": "15.6941599961085"
+        },
+        "both": {
+          "sin2": "0.233342144474301",
+          "log10_MU_GeV": "15.7120049552863"
+        },
+        "log10_partner_GeV": "11.0101435642648"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "2",
+        "order": "2L",
+        "delta_lambda": "0.00148011853531281",
+        "log10_vR_GeV": "10.0793019138978",
+        "log10_MR_GeV": "9.68302932339329",
+        "complete": {
+          "sin2": "0.235460205986927",
+          "log10_MU_GeV": "16.8442145398287"
+        },
+        "singlet": {
+          "sin2": "0.221445267102989",
+          "log10_MU_GeV": "16.8695101601004"
+        },
+        "bidoublet": {
+          "sin2": "0.247499135534369",
+          "log10_MU_GeV": "15.8003475806477"
+        },
+        "both": {
+          "sin2": "0.235559857751236",
+          "log10_MU_GeV": "15.8202419030926"
+        },
+        "log10_partner_GeV": "10.6936437698182"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "case": "45",
+        "ratio": "2",
+        "order": "3L",
+        "delta_lambda": "0.00148011853531281",
+        "log10_vR_GeV": "10.3293019138978",
+        "log10_MR_GeV": "9.93302932339329",
+        "complete": {
+          "sin2": "0.234204886730944",
+          "log10_MU_GeV": "16.7313465236987"
+        },
+        "singlet": {
+          "sin2": "0.220901457843821",
+          "log10_MU_GeV": "16.7552719486705"
+        },
+        "bidoublet": {
+          "sin2": "0.245633151159832",
+          "log10_MU_GeV": "15.7400469382293"
+        },
+        "both": {
+          "sin2": "0.234301084660005",
+          "log10_MU_GeV": "15.7587685373985"
+        },
+        "log10_partner_GeV": "10.9436437698182"
+      }
+    ],
+    "upstream_witness_hashes": [
+      {
+        "path": "higgs-vacuum-stability-and-rge-bridge.witness.json",
+        "sha256": "a99bbc8c7bfed76adf5ef8ed6a46e74a0f58127608ecc855ed2205f76b7353aa",
+        "size_bytes": 14184,
+        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+        "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+        "computedAt": "2026-12-26T16:38:43.933246+00:00"
+      }
+    ]
+  },
+  "caveats": [
+    "Measured alpha_EM and M_Z; m_H, m_t and alpha_s are the paper's values. Not a prediction from q0.",
+    "The ratio x/y_t of the partner's coupling to the top coupling is free; six values from 1.01 to 2 are run.",
+    "For the 45 the second solution, with m < x v_R, is not run; it widens the range further.",
+    "The running of the self-coupling uses midpoints of Runge-Kutta steps, checked against the upstream zero."
+  ],
+  "q0Anchor": "proton",
+  "work_dps": 40,
+  "out_dps": 12,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
