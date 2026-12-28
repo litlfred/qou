@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T19:22:39Z",
+  "prov:generatedAtTime": "2026-12-28T19:25:23Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-0h1f1l/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-0h1f1l/_build-record.json"
+      },
+      "slug": "claude-project-thread-0h1f1l",
+      "branch": "claude/project-thread-0h1f1l",
+      "commit": "c61da98300c241db631f9a5fd2d8867e14389489",
+      "builtAt": "2026-12-28T19:22:09Z",
+      "newPages": 103,
+      "pr": 21365,
+      "title": "New chapter: two photons make a particle pair"
+    },
     {
       "@id": "./claude-project-thread-5nyo59/",
       "@type": [

@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T19:22:39Z",
- "generatedBy": "preview-index.yml run 52367534724",
+ "generatedAt": "2026-12-28T19:25:23Z",
+ "generatedBy": "preview-index.yml run 52367767519",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-0h1f1l": {
+   "commit": "c61da98300c241db631f9a5fd2d8867e14389489",
+   "builtAt": "2026-12-28T19:22:09Z",
+   "newPages": 103
+  },
   "claude-project-thread-5nyo59": {
    "commit": "8a727c9f15fc32385d33281df531cc34f0db9517",
    "builtAt": "2026-12-28T18:53:05Z",
@@ -34,21 +39,6 @@
   }
  },
  "prs": [
-  {
-   "number": 21358,
-   "title": "Super time: the Dirac operator that generates the clock, and when least action selects",
-   "stage": "ready",
-   "labels": [],
-   "head": "15299749c397490602dd576103ada2cdea7075e1",
-   "branch": "claude/project-thread-xf5u5g",
-   "updatedAt": "2026-12-28T19:22:22Z",
-   "createdAt": "2026-12-28T17:50:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
-   }
-  },
   {
    "number": 21369,
    "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
@@ -122,7 +112,8 @@
    "updatedAt": "2026-12-28T19:06:33Z",
    "createdAt": "2026-12-28T18:04:44Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "preview": "claude-project-thread-0h1f1l"
   },
   {
    "number": 21380,
@@ -410,20 +401,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21329,
-   "title": "Settle four assumed results: trace-fixing actions, linking, the Donagi\u2013Markman cubic, the quantum volume",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ecd54ee61eecbb27086643d312b06ec1397d9f49",
-   "branch": "claude/four-premises",
-   "updatedAt": "2026-12-28T17:25:56Z",
-   "createdAt": "2026-12-28T16:49:14Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21275,
