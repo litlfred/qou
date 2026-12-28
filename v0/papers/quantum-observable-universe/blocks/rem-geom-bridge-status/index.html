@@ -24,7 +24,8 @@
   "kind": "remark",
   "title": "Logical status of the algebraic → geometric → boundary chain",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic"
+    "papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic",
+    "papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic",
   "tags": [
@@ -73,12 +74,12 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>Algebraic trace:</strong> <code class="language-math math-inline">\mathrm{tr}(h^2\text{ curvature}) = -12</code>. (Proved).</li>
 <li><strong>Geometric volume bridge:</strong> <code class="language-math math-inline">-12 \cdot (2G/3) = -8G</code>. (Proved).</li>
 <li><strong>Topological volume:</strong> <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8G</code>. (Proved).</li>
-<li><strong>Boundary normalisation:</strong> Division by <code class="language-math math-inline">-64</code> to reach <code class="language-math math-inline">\kappa = 3/16</code>. (<strong>Disproved as structural</strong>).</li>
-<li><strong>Categorical alignment:</strong> The fibre functor <code class="language-math math-inline">\tau</code> maps the algebraic Euler count to the geometric volume. (<strong>Open conjecture</strong>).</li>
+<li><strong>Boundary normalisation:</strong> No constant, and no polynomial in <code class="language-math math-inline">h</code>, multiplies the algebraic trace into the <a href="../../../../../en/quantum-observable-universe/#prop:borromean-markov-trace-closed-form">Markov trace</a> of the braid. (<strong>Proved</strong>, <a href="../../../../../en/quantum-observable-universe/#prop:borromean-trace-convolution">the convolution between the two traces</a>.)</li>
+<li><strong>Categorical alignment:</strong> The fibre functor <code class="language-math math-inline">\tau</code> maps the algebraic Euler count to the geometric volume. (<strong>Open</strong>).</li>
 </ol>
-<p>The constant <code class="language-math math-inline">-64</code> normalization fails at the <code class="language-math math-inline">h^4</code> order, proving the <code class="language-math math-inline">\Phi_0</code> feedback map cannot act by constant scalar division across all orders. The open challenge remains determining whether <code class="language-math math-inline">\tau</code> bridges the algebraic and boundary <code class="language-math math-inline">h</code>-expansions via an order-mixing relation, or if the two sides track distinct invariants.</p>
+<p>The two <code class="language-math math-inline">h</code>-expansions are related by exactly one convolution, whose kernel has infinite support. At order <code class="language-math math-inline">h^2</code> the algebraic trace has coefficient <code class="language-math math-inline">-12</code> and the Markov trace has coefficient <code class="language-math math-inline">0</code>, so the two differ at the first order where the braid enters. What remains open is step 5.</p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/geom-bridge-status.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/geom-bridge-status.md</a>.</p>
@@ -87,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:geom-bridge-status</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Logical status of the algebraic → geometric → boundary chain</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic</li><li>papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic</dd>
 <dt>tags</dt><dd><ul><li>geom</li><li>non-abelian-stokes</li><li>open-problem</li><li>bring-surface</li></ul></dd>
 <dt>text</dt><dd>geom-bridge-status.md</dd>

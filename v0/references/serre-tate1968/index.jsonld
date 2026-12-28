@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/serre-tate1968",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Good reduction of abelian varieties",
+  "dcterms:creator": [
+    "Serre, Jean-Pierre",
+    "Tate, John"
+  ],
+  "dcterms:issued": "1968",
+  "dcterms:isPartOf": "Annals of Mathematics",
+  "bibo:volume": "88",
+  "bibo:pages": "492-517"
+}

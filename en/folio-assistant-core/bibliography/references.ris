@@ -1,3 +1,18 @@
+TY  - JOUR
+ID  - thooft1976
+AU  - 't Hooft, Gerard
+TI  - Symmetry Breaking through Bell-Jackiw Anomalies
+T2  - Physical Review Letters
+PY  - 1976
+DA  - 1976
+VL  - 37
+IS  - 1
+SP  - 8
+EP  - 11
+DO  - 10.1103/PhysRevLett.37.8
+UR  - https://doi.org/10.1103/PhysRevLett.37.8
+ER  - 
+
 TY  - BOOK
 ID  - thooft2016
 AU  - 't Hooft, Gerard
@@ -200,12 +215,6 @@ TI  - Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal
 DA  - D:20181128
 UR  - https://arxiv.org/abs/hep-th/0703041
 AB  - The Faddeev-Volkov solution of the star-triangle relation is connec ted with the modular double of the quantum group Uq(sl2). It deﬁnes an Ising-type lattice model with positive Boltzmann weights where the spin variables take continuous values o n the real line. The free energy of the model is exactly calculated in the thermodynamic limit. T he model describes quantum ﬂuctuations of circle patterns and the associated discre te conformal transformations connected with the Thurston’s discrete analogue of the Riemann ma ppings theorem. In particular, in the quasi-classical limit the model precisely describe th e geometry of integrable circle patterns with prescribed intersection angles. 1email: Vladimir.Bazhanov@anu.edu.au 2email: Vladimir.Mangazeev@anu.edu.au 3email: Sergey.Sergeev@anu.edu.au 1
-ER  - 
-
-TY  - GEN
-ID  - 2023unat1343
-TI  - 2023-UNAT-1343, Ann-Christin Raschdorf UNAT Held or UNDT Pronouncements The UNAT dismissed the appeal. The UNAT held that the UNDT correctly found not receivable Ms. Raschdorf's application with respect to the non-renewal decision and
-DA  - D:20260831
 ER  - 
 
 TY  - JOUR
@@ -440,6 +449,19 @@ UR  - https://arxiv.org/abs/1805.04163
 ER  - 
 
 TY  - JOUR
+ID  - kamlandzen2024
+AU  - Abe, S.
+AU  - Araki, T.
+AU  - Chiba, K.
+TI  - Search for Majorana neutrinos with the complete KamLAND-Zen dataset
+T2  - Physical Review Letters
+PY  - 2025
+DA  - 2025
+VL  - 135
+SP  - 262501
+ER  - 
+
+TY  - JOUR
 ID  - abel2020-nedm
 AU  - Abel, C.
 AU  - nEDM Collaboration
@@ -663,6 +685,20 @@ UR  - https://doi.org/10.1103/PhysRevLett.126.172502
 ER  - 
 
 TY  - JOUR
+ID  - prex2-2021
+AU  - Adhikari, D.
+AU  - PREX Collaboration
+TI  - Accurate determination of the neutron skin thickness of ²⁰⁸Pb through parity-violation in electron scattering
+T2  - Physical Review Letters
+PY  - 2021
+DA  - 2021
+VL  - 126
+SP  - 172502
+DO  - 10.1103/PhysRevLett.126.172502
+UR  - https://doi.org/10.1103/PhysRevLett.126.172502
+ER  - 
+
+TY  - JOUR
 ID  - adhikari2022-crex
 AU  - Adhikari, D.
 AU  - CREX Collaboration
@@ -672,6 +708,20 @@ PY  - 2022
 DA  - 2022
 VL  - 129
 IS  - 4
+SP  - 042501
+DO  - 10.1103/PhysRevLett.129.042501
+UR  - https://doi.org/10.1103/PhysRevLett.129.042501
+ER  - 
+
+TY  - JOUR
+ID  - crex-2022
+AU  - Adhikari, D.
+AU  - others (CREX Collaboration)
+TI  - Precision determination of the neutral weak form factor of ⁴⁸Ca
+T2  - Physical Review Letters
+PY  - 2022
+DA  - 2022
+VL  - 129
 SP  - 042501
 DO  - 10.1103/PhysRevLett.129.042501
 UR  - https://doi.org/10.1103/PhysRevLett.129.042501
@@ -990,6 +1040,22 @@ UR  - https://doi.org/10.1038/s41567-021-01463-1
 ER  - 
 
 TY  - JOUR
+ID  - katrin2024
+AU  - Aker, M.
+AU  - Batzler, D.
+AU  - Beglarian, A.
+TI  - Direct neutrino-mass measurement based on 259 days of KATRIN data
+T2  - Science
+PY  - 2025
+DA  - 2025
+VL  - 388
+SP  - 180
+EP  - 185
+DO  - 10.1126/science.adq9592
+UR  - https://doi.org/10.1126/science.adq9592
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1908.07065v3
 AU  - Alba Grassia, Jie Gub
 AU  - Mariñob, Marcos
@@ -1132,6 +1198,20 @@ TI  - Hadron Structure in Chiral Perturbation Theory
 PY  - 2013
 DA  - 2013
 UR  - https://arxiv.org/abs/1309.3313
+ER  - 
+
+TY  - JOUR
+ID  - lep-ewg2006
+AU  - ALEPH, DELPHI, L3, OPAL and SLD Collaborations; LEP Electroweak Working Group; SLD Electroweak and Heavy Flavour Groups
+TI  - Precision electroweak measurements on the Z resonance
+T2  - Physics Reports
+PY  - 2006
+DA  - 2006
+VL  - 427
+SP  - 257
+EP  - 454
+DO  - 10.1016/j.physrep.2005.12.006
+UR  - https://doi.org/10.1016/j.physrep.2005.12.006
 ER  - 
 
 TY  - JOUR
@@ -8711,6 +8791,19 @@ SP  - 639
 UR  - https://arxiv.org/abs/hep-ph/0112110
 ER  - 
 
+TY  - JOUR
+ID  - calugareanu1961
+AU  - Călugăreanu, G.
+TI  - Sur les classes d'isotopie des nœuds tridimensionnels et leurs invariants
+T2  - Czechoslovak Mathematical Journal
+PY  - 1961
+DA  - 1961
+VL  - 11
+IS  - 4
+SP  - 588
+EP  - 625
+ER  - 
+
 TY  - GEN
 ID  - arxiv-hep-ph-9806462v1
 TI  - Can the QCD running coupling have a causal analyticity structure?
@@ -8853,6 +8946,38 @@ SP  - 50
 EP  - 81
 DO  - 10.1016/j.matpur.2022.11.005
 UR  - https://doi.org/10.1016/j.matpur.2022.11.005
+ER  - 
+
+TY  - JOUR
+ID  - cardoso2009
+AU  - Cardoso, Vitor
+AU  - Miranda, Alex S.
+AU  - Berti, Emanuele
+AU  - Witek, Helvi
+AU  - Zanchin, Vilson T.
+TI  - Geodesic stability, Lyapunov exponents and quasinormal modes
+T2  - Physical Review D
+PY  - 2009
+DA  - 2009
+VL  - 79
+SP  - 064016
+DO  - 10.1103/PhysRevD.79.064016
+UR  - https://doi.org/10.1103/PhysRevD.79.064016
+ER  - 
+
+TY  - JOUR
+ID  - cardoso2016
+AU  - Cardoso, Vitor
+AU  - Franzin, Edgardo
+AU  - Pani, Paolo
+TI  - Is the gravitational-wave ringdown a probe of the event horizon?
+T2  - Physical Review Letters
+PY  - 2016
+DA  - 2016
+VL  - 116
+SP  - 171101
+DO  - 10.1103/PhysRevLett.116.171101
+UR  - https://doi.org/10.1103/PhysRevLett.116.171101
 ER  - 
 
 TY  - JOUR
@@ -9139,6 +9264,22 @@ TI  - Fermion mass relations in one-parameter modular models
 PY  - 2026
 DA  - 2026
 UR  - https://arxiv.org/abs/2606.25027
+ER  - 
+
+TY  - JOUR
+ID  - centelles2009
+AU  - Centelles, M.
+AU  - Roca-Maza, X.
+AU  - Viñas, X.
+AU  - Warda, M.
+TI  - Nuclear symmetry energy probed by neutron skin thickness of nuclei
+T2  - Physical Review Letters
+PY  - 2009
+DA  - 2009
+VL  - 102
+SP  - 122502
+DO  - 10.1103/PhysRevLett.102.122502
+UR  - https://doi.org/10.1103/PhysRevLett.102.122502
 ER  - 
 
 TY  - GEN
@@ -9866,6 +10007,21 @@ UR  - https://arxiv.org/abs/hep-ph/9607254
 ER  - 
 
 TY  - JOUR
+ID  - cheng-ge-xue1991
+AU  - Cheng, Y.
+AU  - Ge, M.-L.
+AU  - Xue, K.
+TI  - Yang-Baxterization of braid group representations
+T2  - Communications in Mathematical Physics
+PY  - 1991
+DA  - 1991
+VL  - 136
+IS  - 1
+SP  - 195
+EP  - 208
+ER  - 
+
+TY  - JOUR
 ID  - chenier2026
 AU  - Chénier, A.
 AU  - d'Aligny, B.
@@ -9979,6 +10135,22 @@ SP  - 2184
 EP  - 2187
 DO  - 10.1103/PhysRevLett.79.2184
 UR  - https://doi.org/10.1103/PhysRevLett.79.2184
+ER  - 
+
+TY  - JOUR
+ID  - chetyrkin1998
+AU  - Chetyrkin, K. G.
+AU  - Kniehl, B. A.
+AU  - Steinhauser, M.
+TI  - Decoupling relations to O(αs³) and their connection to low-energy theorems
+T2  - Nuclear Physics B
+PY  - 1998
+DA  - 1998
+VL  - 510
+SP  - 61
+EP  - 87
+DO  - 10.1016/S0550-3213(97)00649-4
+UR  - https://doi.org/10.1016/S0550-3213(97)00649-4
 ER  - 
 
 TY  - JOUR
@@ -10155,6 +10327,20 @@ SP  - 515
 EP  - 530
 DO  - 10.1016/0550-3213(93)90082-Z
 UR  - https://arxiv.org/abs/hep-ph/9205202
+ER  - 
+
+TY  - JOUR
+ID  - choudhury2024
+AU  - Choudhury, Devarshi
+AU  - others
+TI  - A NICER view of the nearest and brightest millisecond pulsar: PSR J0437−4715
+T2  - The Astrophysical Journal Letters
+PY  - 2024
+DA  - 2024
+VL  - 971
+SP  - L20
+DO  - 10.3847/2041-8213/ad5a6f
+UR  - https://doi.org/10.3847/2041-8213/ad5a6f
 ER  - 
 
 TY  - JOUR
@@ -10505,6 +10691,17 @@ VL  - 82
 IS  - 3
 SP  - 527
 EP  - 541
+ER  - 
+
+TY  - BOOK
+ID  - cochran1990
+AU  - Cochran, Tim D.
+TI  - Derivatives of links: Milnor's concordance invariants and Massey's products
+PY  - 1990
+DA  - 1990
+PB  - American Mathematical Society
+VL  - 84
+SN  - 9780821824894
 ER  - 
 
 TY  - GEN
@@ -11170,6 +11367,21 @@ DO  - 10.1145/800157.805047
 ER  - 
 
 TY  - JOUR
+ID  - coon-barrett1987
+AU  - Coon, Sidney A.
+AU  - Barrett, Roger C.
+TI  - ρ-ω mixing in nuclear charge asymmetry
+T2  - Physical Review C
+PY  - 1987
+DA  - 1987
+VL  - 36
+IS  - 6
+SP  - 2189
+DO  - 10.1103/PhysRevC.36.2189
+UR  - https://doi.org/10.1103/PhysRevC.36.2189
+ER  - 
+
+TY  - JOUR
 ID  - cooper-rivin1996
 AU  - Cooper, Daryl
 AU  - Rivin, Igor
@@ -11232,6 +11444,23 @@ T2  - arXiv
 PY  - 2024
 DA  - 2024
 UR  - https://arxiv.org/abs/2402.12453
+ER  - 
+
+TY  - JOUR
+ID  - cornwall-levin-tiktopoulos1974
+AU  - Cornwall, John M.
+AU  - Levin, David N.
+AU  - Tiktopoulos, George
+TI  - Derivation of gauge invariance from high-energy unitarity bounds on the S-matrix
+T2  - Physical Review D
+PY  - 1974
+DA  - 1974
+VL  - 10
+IS  - 4
+SP  - 1145
+EP  - 1167
+DO  - 10.1103/PhysRevD.10.1145
+UR  - https://doi.org/10.1103/PhysRevD.10.1145
 ER  - 
 
 TY  - JOUR
@@ -11903,6 +12132,22 @@ AB  - We compute the low-lying spectrum of the staggered Dirac operator above an
 ER  - 
 
 TY  - JOUR
+ID  - damour1992-def
+AU  - Damour, T.
+AU  - Esposito-Farèse, G.
+TI  - Tensor-multi-scalar theories of gravitation
+T2  - Classical and Quantum Gravity
+PY  - 1992
+DA  - 1992
+VL  - 9
+IS  - 9
+SP  - 2093
+EP  - 2176
+DO  - 10.1088/0264-9381/9/9/015
+UR  - https://doi.org/10.1088/0264-9381/9/9/015
+ER  - 
+
+TY  - JOUR
 ID  - damour1993
 AU  - Damour, Thibault
 AU  - Deser, Stanley
@@ -12143,6 +12388,21 @@ DA  - 2023
 ER  - 
 
 TY  - JOUR
+ID  - davidson-ibarra2002
+AU  - Davidson, Sacha
+AU  - Ibarra, Alejandro
+TI  - A lower bound on the right-handed neutrino mass from leptogenesis
+T2  - Physics Letters B
+PY  - 2002
+DA  - 2002
+VL  - 535
+SP  - 25
+EP  - 32
+DO  - 10.1016/S0370-2693(02)01735-5
+UR  - https://doi.org/10.1016/S0370-2693(02)01735-5
+ER  - 
+
+TY  - JOUR
 ID  - davies-nix1976
 AU  - Davies, K. T. R.
 AU  - Nix, J. R.
@@ -12318,6 +12578,23 @@ ER  -
 
 TY  - JOUR
 ID  - de-rujula-georgi-glashow1975
+AU  - De Rújula, A.
+AU  - Georgi, Howard
+AU  - Glashow, S. L.
+TI  - Hadron masses in a gauge theory
+T2  - Physical Review D
+PY  - 1975
+DA  - 1975
+VL  - 12
+IS  - 1
+SP  - 147
+EP  - 162
+DO  - 10.1103/PhysRevD.12.147
+UR  - https://doi.org/10.1103/PhysRevD.12.147
+ER  - 
+
+TY  - JOUR
+ID  - derujula-georgi-glashow1975
 AU  - De Rújula, A.
 AU  - Georgi, Howard
 AU  - Glashow, S. L.
@@ -12551,6 +12828,21 @@ ID  - deligne-mostow-1986
 AU  - DELIGNE, PIERRE
 TI  - Monodromy of hypergeometric functions and non-lattice integral monodromy
 DA  - D:20260116
+ER  - 
+
+TY  - JOUR
+ID  - deligne-mumford1969
+AU  - Deligne, Pierre
+AU  - Mumford, David
+TI  - The irreducibility of the space of curves of given genus
+T2  - Publications Mathématiques de l'IHÉS
+PY  - 1969
+DA  - 1969
+VL  - 36
+SP  - 75
+EP  - 109
+DO  - 10.1007/BF02684599
+UR  - https://doi.org/10.1007/BF02684599
 ER  - 
 
 TY  - BOOK
@@ -12788,6 +13080,20 @@ SP  - 2892
 EP  - 2896
 DO  - 10.1103/PhysRevD.47.2892
 UR  - https://doi.org/10.1103/PhysRevD.47.2892
+ER  - 
+
+TY  - JOUR
+ID  - desi2024-bao
+AU  - DESI Collaboration
+TI  - DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations
+T2  - Journal of Cosmology and Astroparticle Physics
+PY  - 2025
+DA  - 2025
+VL  - 2025
+IS  - 02
+SP  - 021
+DO  - 10.1088/1475-7516/2025/02/021
+UR  - https://doi.org/10.1088/1475-7516/2025/02/021
 ER  - 
 
 TY  - JOUR
@@ -13233,6 +13539,21 @@ UR  - https://arxiv.org/abs/0903.2472
 ER  - 
 
 TY  - JOUR
+ID  - dglz2009
+AU  - Dimofte, Tudor
+AU  - Gukov, Sergei
+AU  - Lenells, Jonatan
+AU  - Zagier, Don
+TI  - Exact results for perturbative Chern–Simons theory with complex gauge group
+T2  - Communications in Number Theory and Physics
+PY  - 2009
+DA  - 2009
+VL  - 3
+SP  - 363
+EP  - 443
+ER  - 
+
+TY  - JOUR
 ID  - dimofte-gukov2010
 AU  - Dimofte, Tudor
 AU  - Gukov, Sergei
@@ -13461,6 +13782,20 @@ PB  - Springer
 DO  - 10.1007/978-1-4757-2315-1
 SN  - 978-1-4757-2315-1
 UR  - https://doi.org/10.1007/978-1-4757-2315-1
+ER  - 
+
+TY  - JOUR
+ID  - djouadi2008
+AU  - Djouadi, Abdelhak
+TI  - The anatomy of electro-weak symmetry breaking. I: The Higgs boson in the Standard Model
+T2  - Physics Reports
+PY  - 2008
+DA  - 2008
+VL  - 457
+SP  - 1
+EP  - 216
+DO  - 10.1016/j.physrep.2007.10.004
+UR  - https://doi.org/10.1016/j.physrep.2007.10.004
 ER  - 
 
 TY  - JOUR
@@ -14528,6 +14863,20 @@ UR  - https://arxiv.org/abs/2305.18229
 AB  - Understanding the hydrogen atom has been at the heart of modern physics. Exploring the symmetry of the most fundamental two body system has led to advances in atomic physics, quantum mechanics, quantum electrodynamics, and elementary particle physics. In this pedagogic review we present an integrated treatment of the symmetries of the Schrodinger hydrogen atom, including the classical atom, the SO(4) degeneracy group, the non-invariance group or spectrum generating group SO(4,1) and the expanded group SO(4,2). After giving a brief history of these discoveries, most of which took place from 1935-1975, we focus on the physics of the hydrogen atom, providing a background discussion of the symmetries, providing explicit expressions for all the manifestly Hermitian generators in terms of position and momenta operators in a Cartesian space, explaining the action of the generators on the basis states, and giving a unified treatment of the bound and continuum states in terms of eigenfunctions that have the same quantum numbers as the ordinary bound states. We present some new results from SO(4,2) group theory that are useful in a practical application, the computation of the first order Lamb shift in the hydrogen atom. By using SO(4,2) methods, we are able to obtain a generating function for the radiative shift for all levels. Students, non-experts and the new generation of scientists may find the clearer, integrated presentation of the symmetries of the hydrogen atom helpful and illuminating. Experts will find new perspectives, even some surprises.
 ER  - 
 
+TY  - JOUR
+ID  - dyson1949
+AU  - Dyson, F. J.
+TI  - The S matrix in quantum electrodynamics
+T2  - Physical Review
+PY  - 1949
+DA  - 1949
+VL  - 75
+IS  - 11
+SP  - 1736
+DO  - 10.1103/PhysRev.75.1736
+UR  - https://doi.org/10.1103/PhysRev.75.1736
+ER  - 
+
 TY  - BOOK
 ID  - earman1989
 AU  - Earman, John
@@ -14909,6 +15258,24 @@ DA  - 2016
 ER  - 
 
 TY  - JOUR
+ID  - eliasmiro2012
+AU  - Elias-Miró, Joan
+AU  - Espinosa, José R.
+AU  - Giudice, Gian F.
+AU  - Lee, Hyun Min
+AU  - Strumia, Alessandro
+TI  - Stabilization of the electroweak vacuum by a scalar threshold effect
+T2  - Journal of High Energy Physics
+PY  - 2012
+DA  - 2012
+VL  - 2012
+IS  - 06
+SP  - 031
+DO  - 10.1007/JHEP06(2012)031
+UR  - https://doi.org/10.1007/JHEP06(2012)031
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1309.0865v1
 AU  - ELIAS, BEN
 AU  - WILLIAMSON, GEORDIE
@@ -15003,6 +15370,22 @@ DA  - 1953
 VL  - 218
 SP  - 345
 EP  - 370
+ER  - 
+
+TY  - JOUR
+ID  - elliott-skyrme1955
+AU  - Elliott, J. P.
+AU  - Skyrme, T. H. R.
+TI  - Centre-of-mass effects in the nuclear shell-model
+T2  - Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences
+PY  - 1955
+DA  - 1955
+VL  - 232
+IS  - 1191
+SP  - 561
+EP  - 566
+DO  - 10.1098/rspa.1955.0239
+UR  - https://doi.org/10.1098/rspa.1955.0239
 ER  - 
 
 TY  - JOUR
@@ -15797,6 +16180,21 @@ SN  - 9780387977034
 ER  - 
 
 TY  - JOUR
+ID  - fattoyev2018
+AU  - Fattoyev, F. J.
+AU  - Piekarewicz, J.
+AU  - Horowitz, C. J.
+TI  - Neutron skins and neutron stars in the multimessenger era
+T2  - Physical Review Letters
+PY  - 2018
+DA  - 2018
+VL  - 120
+SP  - 172702
+DO  - 10.1103/PhysRevLett.120.172702
+UR  - https://doi.org/10.1103/PhysRevLett.120.172702
+ER  - 
+
+TY  - JOUR
 ID  - fayache1999
 AU  - Fayache, M. S.
 AU  - Zamick, L.
@@ -16228,6 +16626,22 @@ EP  - 387
 DO  - 10.1103/RevModPhys.20.367
 ER  - 
 
+TY  - JOUR
+ID  - feynman-gellmann1958
+AU  - Feynman, R. P.
+AU  - Gell-Mann, M.
+TI  - Theory of the Fermi interaction
+T2  - Physical Review
+PY  - 1958
+DA  - 1958
+VL  - 109
+IS  - 1
+SP  - 193
+EP  - 198
+DO  - 10.1103/PhysRev.109.193
+UR  - https://doi.org/10.1103/PhysRev.109.193
+ER  - 
+
 TY  - CHAP
 ID  - feynman1963
 AU  - Feynman, R. P.
@@ -16584,6 +16998,36 @@ DO  - 10.1023/A:1022412010826
 ER  - 
 
 TY  - JOUR
+ID  - fonseca2021
+AU  - Fonseca, Emmanuel
+AU  - others
+TI  - Refined mass and geometric measurements of the high-mass PSR J0740+6620
+T2  - The Astrophysical Journal Letters
+PY  - 2021
+DA  - 2021
+VL  - 915
+SP  - L12
+DO  - 10.3847/2041-8213/ac03b8
+UR  - https://doi.org/10.3847/2041-8213/ac03b8
+ER  - 
+
+TY  - JOUR
+ID  - foot-lew-volkas1993
+AU  - Foot, R.
+AU  - Lew, H.
+AU  - Volkas, R. R.
+TI  - Electric charge quantization
+T2  - Journal of Physics G: Nuclear and Particle Physics
+PY  - 1993
+DA  - 1993
+VL  - 19
+SP  - 361
+EP  - 372
+DO  - 10.1088/0954-3899/19/3/005
+UR  - https://doi.org/10.1088/0954-3899/19/3/005
+ER  - 
+
+TY  - JOUR
 ID  - foot1994
 AU  - Foot, Robert
 TI  - A note on Koide's lepton mass relation
@@ -16797,6 +17241,22 @@ TI  - Fourth order vacuum polarization
 ER  - 
 
 TY  - JOUR
+ID  - frame-robinson-thrall-1954
+AU  - Frame, J. S.
+AU  - Robinson, G. de B.
+AU  - Thrall, R. M.
+TI  - The hook graphs of the symmetric group
+T2  - Canadian Journal of Mathematics
+PY  - 1954
+DA  - 1954
+VL  - 6
+SP  - 316
+EP  - 324
+DO  - 10.4153/CJM-1954-030-1
+UR  - https://doi.org/10.4153/CJM-1954-030-1
+ER  - 
+
+TY  - JOUR
 ID  - francaviglia2003
 AU  - Francaviglia, Stefano
 TI  - Hyperbolic volume of representations of fundamental groups of cusped 3-manifolds
@@ -16948,6 +17408,22 @@ EP  - 253
 DO  - 10.1007/BF01857727
 ER  - 
 
+TY  - JOUR
+ID  - freedgompf1991
+AU  - Freed, D.
+AU  - Gompf, R.
+TI  - Computer calculation of Witten's 3-manifold invariant
+T2  - Communications in Mathematical Physics
+PY  - 1991
+DA  - 1991
+VL  - 141
+IS  - 1
+SP  - 79
+EP  - 117
+DO  - 10.1007/BF02100006
+UR  - https://doi.org/10.1007/BF02100006
+ER  - 
+
 TY  - CHAP
 ID  - freed2010
 AU  - Freed, Daniel S.
@@ -17041,6 +17517,38 @@ SP  - 177
 EP  - 199
 DO  - 10.1007/s002200200636
 UR  - https://doi.org/10.1007/s002200200636
+ER  - 
+
+TY  - JOUR
+ID  - freedman-gukelberger-hastings-trebst-troyer-wang2012
+AU  - Freedman, Michael H.
+AU  - Gukelberger, Jan
+AU  - Hastings, Matthew B.
+AU  - Trebst, Simon
+AU  - Troyer, Matthias
+AU  - Wang, Zhenghan
+TI  - Galois Conjugates of Topological Phases
+T2  - Physical Review B
+PY  - 2012
+DA  - 2012
+VL  - 85
+SP  - 045414
+DO  - 10.1103/PhysRevB.85.045414
+UR  - https://arxiv.org/abs/1106.3267
+ER  - 
+
+TY  - JOUR
+ID  - freitas2014
+AU  - Freitas, A.
+TI  - Higher-order electroweak corrections to the partial widths and branching ratios of the Z boson
+T2  - Journal of High Energy Physics
+PY  - 2014
+DA  - 2014
+VL  - 2014
+IS  - 04
+SP  - 070
+DO  - 10.1007/JHEP04(2014)070
+UR  - https://doi.org/10.1007/JHEP04(2014)070
 ER  - 
 
 TY  - JOUR
@@ -17149,6 +17657,20 @@ TI  - A survey of twisted Alexander polynomials
 PY  - 2010
 DA  - 2010
 UR  - https://arxiv.org/abs/0905.0591
+ER  - 
+
+TY  - JOUR
+ID  - friedman2021
+AU  - Friedman, E.
+AU  - Gal, A.
+TI  - Constraints on Ξ⁻ nuclear interactions from capture events in emulsion
+T2  - Physics Letters B
+PY  - 2021
+DA  - 2021
+VL  - 820
+SP  - 136555
+DO  - 10.1016/j.physletb.2021.136555
+UR  - https://doi.org/10.1016/j.physletb.2021.136555
 ER  - 
 
 TY  - JOUR
@@ -17352,6 +17874,19 @@ DO  - 10.1007/978-3-030-56409-4_2
 UR  - https://arxiv.org/abs/1905.06603
 ER  - 
 
+TY  - JOUR
+ID  - frohman-gelca2000
+AU  - Frohman, Charles
+AU  - Gelca, Răzvan
+TI  - Skein modules and the noncommutative torus
+T2  - Transactions of the American Mathematical Society
+PY  - 2000
+DA  - 2000
+VL  - 352
+SP  - 4877
+EP  - 4888
+ER  - 
+
 TY  - GEN
 ID  - rowell2005-unitary-mtc
 TI  - From quantum groups to unitary modular tensor categories
@@ -17487,6 +18022,20 @@ AU  - Fukuda, Motohisa
 AU  - Śniady, Piotr
 TI  - Partial transpose of random quantum states: exact formulas and meanders
 UR  - https://arxiv.org/abs/1211.1525
+ER  - 
+
+TY  - JOUR
+ID  - fukuda2004
+AU  - Fukuda, N.
+AU  - others
+TI  - Coulomb and nuclear breakup of a halo nucleus ¹¹Be
+T2  - Physical Review C
+PY  - 2004
+DA  - 2004
+VL  - 70
+SP  - 054606
+DO  - 10.1103/PhysRevC.70.054606
+UR  - https://doi.org/10.1103/PhysRevC.70.054606
 ER  - 
 
 TY  - JOUR
@@ -17974,6 +18523,21 @@ UR  - https://arxiv.org/abs/2405.03599
 ER  - 
 
 TY  - JOUR
+ID  - gal2016
+AU  - Gal, A.
+AU  - Hungerford, E. V.
+AU  - Millener, D. J.
+TI  - Strangeness in nuclear physics
+T2  - Reviews of Modern Physics
+PY  - 2016
+DA  - 2016
+VL  - 88
+SP  - 035004
+DO  - 10.1103/RevModPhys.88.035004
+UR  - https://doi.org/10.1103/RevModPhys.88.035004
+ER  - 
+
+TY  - JOUR
 ID  - galindo-gallego-morales2026
 AU  - Galindo, César
 AU  - Gallego, Claudia
@@ -18231,6 +18795,21 @@ UR  - https://doi.org/10.1088/1126-6708/1998/07/007
 ER  - 
 
 TY  - JOUR
+ID  - garg2018
+AU  - Garg, Umesh
+AU  - Colò, Gianluca
+TI  - The compression-mode giant resonances and nuclear incompressibility
+T2  - Progress in Particle and Nuclear Physics
+PY  - 2018
+DA  - 2018
+VL  - 101
+SP  - 55
+EP  - 95
+DO  - 10.1016/j.ppnp.2018.03.001
+UR  - https://doi.org/10.1016/j.ppnp.2018.03.001
+ER  - 
+
+TY  - JOUR
 ID  - garland1973
 AU  - Garland, Howard
 TI  - p-adic curvature and the cohomology of discrete subgroups of p-adic groups
@@ -18483,6 +19062,19 @@ UR  - https://arxiv.org/abs/1005.4580
 ER  - 
 
 TY  - JOUR
+ID  - garoufalidis-sun2010
+AU  - Garoufalidis, Stavros
+AU  - Sun, Xinyu
+TI  - The non-commutative A-polynomial of twist knots
+T2  - Journal of Knot Theory and Its Ramifications
+PY  - 2010
+DA  - 2010
+VL  - 19
+SP  - 1571
+EP  - 1595
+ER  - 
+
+TY  - JOUR
 ID  - garoufalidis-le-2011
 AU  - Garoufalidis, Stavros
 AU  - Lê, Thang T. Q.
@@ -18647,6 +19239,16 @@ UR  - https://arxiv.org/abs/1201.3314
 ER  - 
 
 TY  - JOUR
+ID  - garoufalidis-kashaev2021
+AU  - Garoufalidis, Stavros
+AU  - Kashaev, Rinat
+TI  - Resurgence of Faddeev's quantum dilogarithm
+PY  - 2020
+DA  - 2020
+UR  - https://arxiv.org/abs/2008.12465
+ER  - 
+
+TY  - JOUR
 ID  - garoufalidis-gu-marino2021
 AU  - Garoufalidis, Stavros
 AU  - Gu, Jie
@@ -18738,6 +19340,20 @@ VL  - 20
 SP  - 055
 DO  - 10.3842/SIGMA.2024.055
 UR  - https://arxiv.org/abs/2111.06645
+ER  - 
+
+TY  - JOUR
+ID  - garoufalidis-zagier2021
+AU  - Garoufalidis, Stavros
+AU  - Zagier, Don
+TI  - Knots, perturbative series and quantum modularity
+T2  - SIGMA. Symmetry, Integrability and Geometry: Methods and Applications
+PY  - 2024
+DA  - 2024
+VL  - 20
+SP  - 055
+DO  - 10.3842/SIGMA.2024.055
+UR  - https://doi.org/10.3842/SIGMA.2024.055
 ER  - 
 
 TY  - JOUR
@@ -19343,6 +19959,22 @@ EP  - 696
 DO  - 10.1103/PhysRevD.39.693
 ER  - 
 
+TY  - JOUR
+ID  - gengmarshak1989
+AU  - Geng, C. Q.
+AU  - Marshak, R. E.
+TI  - Uniqueness of quark and lepton representations in the standard model from the anomalies viewpoint
+T2  - Physical Review D
+PY  - 1989
+DA  - 1989
+VL  - 39
+IS  - 2
+SP  - 693
+EP  - 696
+DO  - 10.1103/PhysRevD.39.693
+UR  - https://doi.org/10.1103/PhysRevD.39.693
+ER  - 
+
 TY  - GEN
 ID  - van-meel-frenkel-charbonneau2008
 TI  - Geometrical frustration: a study of 4d hard spheres
@@ -19626,6 +20258,21 @@ DO  - 10.1016/j.jcta.2006.03.010
 ER  - 
 
 TY  - JOUR
+ID  - gilkey1975
+AU  - Gilkey, Peter B.
+TI  - The spectral geometry of a Riemannian manifold
+T2  - Journal of Differential Geometry
+PY  - 1975
+DA  - 1975
+VL  - 10
+IS  - 4
+SP  - 601
+EP  - 618
+DO  - 10.4310/jdg/1214433164
+UR  - https://doi.org/10.4310/jdg/1214433164
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1007.2335v1
 AU  - Gillard, Mike
 AU  - Sutcliffe, Paul
@@ -19804,6 +20451,23 @@ UR  - https://doi.org/10.1016/0370-2693(91)91289-8
 ER  - 
 
 TY  - JOUR
+ID  - glashow-iliopoulos-maiani1970
+AU  - Glashow, S. L.
+AU  - Iliopoulos, J.
+AU  - Maiani, L.
+TI  - Weak interactions with lepton-hadron symmetry
+T2  - Physical Review D
+PY  - 1970
+DA  - 1970
+VL  - 2
+IS  - 7
+SP  - 1285
+EP  - 1292
+DO  - 10.1103/PhysRevD.2.1285
+UR  - https://doi.org/10.1103/PhysRevD.2.1285
+ER  - 
+
+TY  - JOUR
 ID  - glauber1951
 AU  - Glauber, Roy J.
 TI  - Some Notes on Multiple-Boson Processes
@@ -19815,6 +20479,22 @@ IS  - 3
 SP  - 395
 EP  - 400
 DO  - 10.1103/PhysRev.84.395
+ER  - 
+
+TY  - JOUR
+ID  - glendenning1991
+AU  - Glendenning, N. K.
+AU  - Moszkowski, S. A.
+TI  - Reconciliation of neutron-star masses and binding of the Λ in hypernuclei
+T2  - Physical Review Letters
+PY  - 1991
+DA  - 1991
+VL  - 67
+IS  - 18
+SP  - 2414
+EP  - 2417
+DO  - 10.1103/PhysRevLett.67.2414
+UR  - https://doi.org/10.1103/PhysRevLett.67.2414
 ER  - 
 
 TY  - BOOK
@@ -19945,6 +20625,23 @@ PY  - 2003
 DA  - 2003
 DO  - 10.1016/S0370-2693(03)00564-1
 UR  - https://doi.org/10.1016/S0370-2693(03)00564-1
+ER  - 
+
+TY  - JOUR
+ID  - goldhaber1958
+AU  - Goldhaber, M.
+AU  - Grodzins, L.
+AU  - Sunyar, A. W.
+TI  - Helicity of neutrinos
+T2  - Physical Review
+PY  - 1958
+DA  - 1958
+VL  - 109
+IS  - 3
+SP  - 1015
+EP  - 1017
+DO  - 10.1103/PhysRev.109.1015
+UR  - https://doi.org/10.1103/PhysRev.109.1015
 ER  - 
 
 TY  - CHAP
@@ -20403,6 +21100,19 @@ TI  - Cellular algebras and diagram algebras in representation theory
 ER  - 
 
 TY  - JOUR
+ID  - grahamlehrer1996
+AU  - Graham, J. J.
+AU  - Lehrer, G. I.
+TI  - Cellular algebras
+T2  - Inventiones mathematicae
+PY  - 1996
+DA  - 1996
+VL  - 123
+SP  - 1
+EP  - 34
+ER  - 
+
+TY  - JOUR
 ID  - grandis2026
 AU  - Grandis, Marco
 TI  - Enriched categories, real metrics and Lorentz manifolds
@@ -20514,6 +21224,24 @@ SP  - 233
 EP  - 248
 DO  - 10.1007/BF01360955
 UR  - https://doi.org/10.1007/BF01360955
+ER  - 
+
+TY  - JOUR
+ID  - gray1990
+AU  - Gray, N.
+AU  - Broadhurst, D. J.
+AU  - Grafe, W.
+AU  - Schilcher, K.
+TI  - Three-loop relation of quark MS-bar and pole masses
+T2  - Zeitschrift für Physik C Particles and Fields
+PY  - 1990
+DA  - 1990
+VL  - 48
+IS  - 4
+SP  - 673
+EP  - 679
+DO  - 10.1007/BF01614703
+UR  - https://doi.org/10.1007/BF01614703
 ER  - 
 
 TY  - JOUR
@@ -20935,6 +21663,17 @@ DA  - 1969
 PB  - Oxford University Press
 SP  - 193
 EP  - 199
+ER  - 
+
+TY  - CHAP
+ID  - sga7-ix
+AU  - Grothendieck, Alexander
+TI  - Modèles de Néron et monodromie
+T2  - Groupes de monodromie en géométrie algébrique. I (SGA 7 I)
+PY  - 1972
+DA  - 1972
+PB  - Springer-Verlag
+UR  - https://stacks.math.columbia.edu/bibliography/SGA7-I
 ER  - 
 
 TY  - JOUR
@@ -21606,6 +22345,24 @@ UR  - https://arxiv.org/abs/math/0408078
 ER  - 
 
 TY  - JOUR
+ID  - haensel2009
+AU  - Haensel, P.
+AU  - Zdunik, J. L.
+AU  - Bejger, M.
+AU  - Lattimer, J. M.
+TI  - Keplerian frequency of uniformly rotating neutron stars and strange stars
+T2  - Astronomy & Astrophysics
+PY  - 2009
+DA  - 2009/08
+VL  - 502
+IS  - 2
+SP  - 605
+EP  - 610
+DO  - 10.1051/0004-6361/200811605
+UR  - https://doi.org/10.1051/0004-6361/200811605
+ER  - 
+
+TY  - JOUR
 ID  - hafstad-teller1938
 AU  - Hafstad, L. R.
 AU  - Teller, E.
@@ -21971,6 +22728,22 @@ UR  - https://doi.org/10.1103/PhysRev.139.B1006
 ER  - 
 
 TY  - JOUR
+ID  - hansen1987
+AU  - Hansen, P. G.
+AU  - Jonson, B.
+TI  - The neutron halo of extremely neutron-rich nuclei
+T2  - Europhysics Letters
+PY  - 1987
+DA  - 1987/08/15
+VL  - 4
+IS  - 4
+SP  - 409
+EP  - 414
+DO  - 10.1209/0295-5075/4/4/005
+UR  - https://doi.org/10.1209/0295-5075/4/4/005
+ER  - 
+
+TY  - JOUR
 ID  - hardouin-singer2008
 AU  - Hardouin, Charlotte
 AU  - Singer, Michael F.
@@ -21998,6 +22771,15 @@ IS  - 1
 SP  - 75
 EP  - 115
 DO  - 10.1112/plms/s2-17.1.75
+ER  - 
+
+TY  - BOOK
+ID  - hardy1940
+AU  - Hardy, G. H.
+TI  - Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work
+PY  - 1940
+DA  - 1940
+PB  - Cambridge University Press
 ER  - 
 
 TY  - JOUR
@@ -22045,6 +22827,19 @@ AB  - This w ork b egins with a review of complexi cation and reali cation of Ho
 ER  - 
 
 TY  - JOUR
+ID  - harris-mumford1982
+AU  - Harris, Joe
+AU  - Mumford, David
+TI  - On the Kodaira dimension of the moduli space of curves
+T2  - Inventiones mathematicae
+PY  - 1982
+DA  - 1982
+VL  - 67
+SP  - 23
+EP  - 86
+ER  - 
+
+TY  - JOUR
 ID  - harrison2002
 AU  - Harrison, P. F.
 AU  - Perkins, D. H.
@@ -22059,6 +22854,20 @@ SP  - 167
 EP  - 173
 DO  - 10.1016/S0370-2693(02)01336-9
 UR  - https://doi.org/10.1016/S0370-2693(02)01336-9
+ER  - 
+
+TY  - JOUR
+ID  - harterich1999
+AU  - Härterich, M.
+TI  - Murphy bases of generalized Temperley-Lieb algebras
+T2  - Archiv der Mathematik
+PY  - 1999
+DA  - 1999
+VL  - 72
+SP  - 337
+EP  - 345
+DO  - 10.1007/s000130050341
+UR  - https://doi.org/10.1007/s000130050341
 ER  - 
 
 TY  - BOOK
@@ -22125,6 +22934,18 @@ VL  - 32
 SP  - 456
 EP  - 464
 DO  - 10.1007/BF01194645
+ER  - 
+
+TY  - JOUR
+ID  - hasse1936
+AU  - Hasse, Helmut
+TI  - Theorie der höheren Differentiale in einem algebraischen Funktionenkörper
+T2  - Journal für die reine und angewandte Mathematik
+PY  - 1936
+DA  - 1936
+VL  - 175
+SP  - 50
+EP  - 54
 ER  - 
 
 TY  - BOOK
@@ -22210,6 +23031,21 @@ DO  - 10.1103/PhysRev.75.1766.2
 ER  - 
 
 TY  - JOUR
+ID  - hayakawa2021
+AU  - Hayakawa, S. H.
+AU  - Agari, K.
+AU  - Ahn, J. K.
+TI  - Observation of Coulomb-assisted nuclear bound state of Ξ−–14N system
+T2  - Physical Review Letters
+PY  - 2021
+DA  - 2021
+VL  - 126
+SP  - 062501
+DO  - 10.1103/PhysRevLett.126.062501
+UR  - https://doi.org/10.1103/PhysRevLett.126.062501
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1301.4504v4
 AU  - Haydenb, Daniel Harlowa Patrick
 TI  - Quantum Computation vs. Firewalls
@@ -22243,6 +23079,19 @@ DA  - 2018
 VL  - 90
 SP  - 015008
 UR  - https://arxiv.org/abs/1709.07530
+ER  - 
+
+TY  - JOUR
+ID  - hayen2021
+AU  - Hayen, Leendert
+TI  - Standard Model O(α) renormalization of g_A and its impact on new physics searches
+T2  - Physical Review D
+PY  - 2021
+DA  - 2021
+VL  - 103
+SP  - 113001
+DO  - 10.1103/PhysRevD.103.113001
+UR  - https://doi.org/10.1103/PhysRevD.103.113001
 ER  - 
 
 TY  - BOOK
@@ -22612,6 +23461,22 @@ DO  - 10.1146/annurev-nucl-102422-040841
 UR  - https://arxiv.org/abs/2512.16980
 ER  - 
 
+TY  - JOUR
+ID  - hessels2006
+AU  - Hessels, Jason W. T.
+AU  - Ransom, Scott M.
+AU  - Stairs, Ingrid H.
+TI  - A radio pulsar spinning at 716 Hz
+T2  - Science
+PY  - 2006
+DA  - 2006
+VL  - 311
+SP  - 1901
+EP  - 1904
+DO  - 10.1126/science.1123430
+UR  - https://doi.org/10.1126/science.1123430
+ER  - 
+
 TY  - BOOK
 ID  - hewitt-ross1979
 AU  - Hewitt, Edwin
@@ -22620,6 +23485,22 @@ TI  - Abstract Harmonic Analysis I: Structure of Topological Groups, Integration
 PY  - 1979
 DA  - 1979
 PB  - Springer
+ER  - 
+
+TY  - JOUR
+ID  - heyde2010
+AU  - Heyde, Kris
+AU  - von Neumann-Cosel, Peter
+AU  - Richter, Achim
+TI  - Magnetic dipole excitations in nuclei: elementary modes of nucleonic motion
+T2  - Reviews of Modern Physics
+PY  - 2010
+DA  - 2010
+VL  - 82
+SP  - 2365
+EP  - 2419
+DO  - 10.1103/RevModPhys.82.2365
+UR  - https://doi.org/10.1103/RevModPhys.82.2365
 ER  - 
 
 TY  - JOUR
@@ -22820,6 +23701,20 @@ SP  - 560
 EP  - 579
 DO  - 10.1051/0004-6361:20020434
 UR  - https://arxiv.org/abs/astro-ph/0203462
+ER  - 
+
+TY  - JOUR
+ID  - hinderer2008
+AU  - Hinderer, T.
+TI  - Tidal Love numbers of neutron stars
+T2  - The Astrophysical Journal
+PY  - 2008
+DA  - 2008
+VL  - 677
+SP  - 1216
+EP  - 1220
+DO  - 10.1086/533487
+UR  - https://doi.org/10.1086/533487
 ER  - 
 
 TY  - THES
@@ -23115,6 +24010,20 @@ UR  - https://arxiv.org/abs/physics/0203048
 ER  - 
 
 TY  - JOUR
+ID  - horowitz-piekarewicz2001
+AU  - Horowitz, C. J.
+AU  - Piekarewicz, J.
+TI  - Neutron star structure and the neutron radius of 208Pb
+T2  - Physical Review Letters
+PY  - 2001
+DA  - 2001
+VL  - 86
+SP  - 5647
+DO  - 10.1103/PhysRevLett.86.5647
+UR  - https://doi.org/10.1103/PhysRevLett.86.5647
+ER  - 
+
+TY  - JOUR
 ID  - horowitz-schwenk2006
 AU  - Horowitz, C. J.
 AU  - Schwenk, A.
@@ -23315,6 +24224,20 @@ UR  - https://arxiv.org/abs/1008.1462
 ER  - 
 
 TY  - JOUR
+ID  - huang2021
+AU  - Huang, Guo-yuan
+AU  - Zhou, Shun
+TI  - Precise values of running quark and lepton masses in the standard model
+T2  - Physical Review D
+PY  - 2021
+DA  - 2021
+VL  - 103
+SP  - 016010
+DO  - 10.1103/PhysRevD.103.016010
+UR  - https://doi.org/10.1103/PhysRevD.103.016010
+ER  - 
+
+TY  - JOUR
 ID  - ame2020
 AU  - Huang, W. J.
 AU  - Wang, Meng
@@ -23375,6 +24298,22 @@ UR  - https://arxiv.org/abs/2602.03763
 ER  - 
 
 TY  - JOUR
+ID  - hugenholtz-vanhove1958
+AU  - Hugenholtz, N. M.
+AU  - Van Hove, L.
+TI  - A theorem on the single particle energy in a Fermi gas with interaction
+T2  - Physica
+PY  - 1958
+DA  - 1958
+VL  - 24
+IS  - 1-5
+SP  - 363
+EP  - 376
+DO  - 10.1016/S0031-8914(58)95281-9
+UR  - https://doi.org/10.1016/S0031-8914(58)95281-9
+ER  - 
+
+TY  - JOUR
 ID  - huke2007
 AU  - Huke, A.
 AU  - Czerski, K.
@@ -23407,6 +24346,17 @@ AU  - Hulst, Rolf van der
 TI  - Folding Mixed-Integer Linear Programs and Reflection Symmetries
 UR  - https://arxiv.org/abs/2603.12136
 AB  - For mixed-integer linear programming and linear programming it is well known that symmetries can have a negative impact on the performance of branch- and-bound and linear optimization algorithms. A common strategy to handle symmetries in linear programs is to reduce the dimension of the linear program by aggregating symmetric variables and solving a linear program of reduced dimen- sion. In their work Dimension Reduction via Color Refinement (DRCR), Grohe, Kersting, Mladenov and Selman show that it is sufficient to run a fast color refinement algorithm to detect permutation symmetries and reduce the dimen- sion of the linear program. We extend DRCR in two directions. First, we show that DRCR can be extended to reflection symmetries, which generalize permuta- tion symmetries. Second, we show the folklore result that DRCR can be applied to the continuous columns of mixed-integer linear programs. In order to derive additional reductions on the integer variables we use affine totally unimodular decompositions to reformulate mixed-integer linear programs into mixed-integer linear programs with fewer integer variables. Computational experiments on MIPLIB 2017 collection set using SCIP 10 show that DRCR is an effective tool for handling symmetries. For the linear programming relaxations, DRCR with reflection symmetries yields a modest reduction in running time compared to the original DRCR procedure. For mixed-integer linear programming models, DRCR is very effective at reducing the solution time compared to the default configura- tion of SCIP. Moreover, the developed DRCR detection algorithms are fast and scale well to large problem instances.
+ER  - 
+
+TY  - BOOK
+ID  - humphreys1972introduction
+AU  - Humphreys, James E.
+TI  - Introduction to Lie Algebras and Representation Theory
+PY  - 1972
+DA  - 1972
+PB  - Springer
+DO  - 10.1007/978-1-4612-6398-2
+UR  - https://doi.org/10.1007/978-1-4612-6398-2
 ER  - 
 
 TY  - BOOK
@@ -23601,6 +24551,23 @@ AB  - We continue our study of the degree of the colored Jones polynomial under 
 ER  - 
 
 TY  - JOUR
+ID  - ikeda1963
+AU  - Ikeda, K.
+AU  - Fujii, S.
+AU  - Fujita, J. I.
+TI  - The (p,n) reactions and beta decays
+T2  - Physics Letters
+PY  - 1963
+DA  - 1963/02/01
+VL  - 3
+IS  - 6
+SP  - 271
+EP  - 272
+DO  - 10.1016/0031-9163(63)90255-5
+UR  - https://doi.org/10.1016/0031-9163(63)90255-5
+ER  - 
+
+TY  - JOUR
 ID  - ikeda-takigawa-horiuchi1968
 AU  - Ikeda, Kiyomi
 AU  - Takigawa, Noboru
@@ -23627,6 +24594,20 @@ VL  - 64
 IS  - 1
 SP  - 313
 EP  - 319
+ER  - 
+
+TY  - JOUR
+ID  - inglis1954
+AU  - Inglis, D. R.
+TI  - Particle derivation of nuclear rotation properties associated with a surface wave
+T2  - Physical Review
+PY  - 1954
+DA  - 1954
+VL  - 96
+SP  - 1059
+EP  - 1065
+DO  - 10.1103/PhysRev.96.1059
+UR  - https://doi.org/10.1103/PhysRev.96.1059
 ER  - 
 
 TY  - JOUR
@@ -24211,6 +25192,18 @@ UR  - https://www.claymath.org/millennium/yang-mills-the-maths-gap/
 ER  - 
 
 TY  - BOOK
+ID  - james1978
+AU  - James, G. D.
+TI  - The Representation Theory of the Symmetric Groups
+PY  - 1978
+DA  - 1978
+PB  - Springer
+DO  - 10.1007/BFb0067708
+SN  - 9783540357117
+UR  - https://doi.org/10.1007/BFb0067708
+ER  - 
+
+TY  - BOOK
 ID  - james1984representation
 AU  - James, Gordon
 AU  - Kerber, Adalbert
@@ -24218,6 +25211,22 @@ TI  - The Representation Theory of the Symmetric Group
 PY  - 1984
 DA  - 1984
 PB  - Cambridge University Press
+ER  - 
+
+TY  - JOUR
+ID  - jaminon1989
+AU  - Jaminon, M.
+AU  - Mahaux, C.
+TI  - Effective masses in relativistic approaches to the nucleon-nucleus mean field
+T2  - Physical Review C
+PY  - 1989
+DA  - 1989/07/01
+VL  - 40
+IS  - 1
+SP  - 354
+EP  - 367
+DO  - 10.1103/PhysRevC.40.354
+UR  - https://doi.org/10.1103/PhysRevC.40.354
 ER  - 
 
 TY  - JOUR
@@ -24308,6 +25317,21 @@ UR  - https://doi.org/10.1063/1.1329659
 ER  - 
 
 TY  - JOUR
+ID  - jeffrey1992
+AU  - Jeffrey, Lisa C.
+TI  - Chern-Simons-Witten invariants of lens spaces and torus bundles, and the semiclassical approximation
+T2  - Communications in Mathematical Physics
+PY  - 1992
+DA  - 1992
+VL  - 147
+IS  - 3
+SP  - 563
+EP  - 604
+DO  - 10.1007/BF02097243
+UR  - https://doi.org/10.1007/BF02097243
+ER  - 
+
+TY  - JOUR
 ID  - jelassi2025
 AU  - Jelassi, Haikel
 AU  - Horchani, Ridha
@@ -24345,6 +25369,23 @@ IS  - 10
 SP  - 094
 DO  - 10.1088/1126-6708/2009/10/094
 UR  - https://arxiv.org/abs/0907.4763
+ER  - 
+
+TY  - JOUR
+ID  - jensen2004
+AU  - Jensen, A. S.
+AU  - Riisager, K.
+AU  - Fedorov, D. V.
+AU  - Garrido, E.
+TI  - Structure and reactions of quantum halos
+T2  - Reviews of Modern Physics
+PY  - 2004
+DA  - 2004
+VL  - 76
+SP  - 215
+EP  - 261
+DO  - 10.1103/RevModPhys.76.215
+UR  - https://doi.org/10.1103/RevModPhys.76.215
 ER  - 
 
 TY  - GEN
@@ -24621,6 +25662,23 @@ UR  - https://arxiv.org/abs/math/9906120
 ER  - 
 
 TY  - JOUR
+ID  - johnson1971
+AU  - Johnson, A.
+AU  - Ryde, H.
+AU  - Sztarkier, J.
+TI  - Evidence for a "singularity" in the nuclear rotational band structure
+T2  - Physics Letters B
+PY  - 1971
+DA  - 1971/04/12
+VL  - 34
+IS  - 7
+SP  - 605
+EP  - 608
+DO  - 10.1016/0370-2693(71)90150-X
+UR  - https://doi.org/10.1016/0370-2693(71)90150-X
+ER  - 
+
+TY  - JOUR
 ID  - johnson1980
 AU  - Johnson, Dennis
 TI  - Spin structures and quadratic forms on surfaces
@@ -24744,6 +25802,19 @@ IS  - 2
 SP  - 335
 EP  - 388
 DO  - 10.2307/1971403
+ER  - 
+
+TY  - JOUR
+ID  - jones1990
+AU  - Jones, V. F. R.
+TI  - Baxterization
+T2  - International Journal of Modern Physics B
+PY  - 1990
+DA  - 1990
+VL  - 4
+IS  - 5
+SP  - 701
+EP  - 713
 ER  - 
 
 TY  - JOUR
@@ -25168,6 +26239,22 @@ UR  - https://arxiv.org/abs/1801.05145
 ER  - 
 
 TY  - JOUR
+ID  - kani-rosen1989
+AU  - Kani, E.
+AU  - Rosen, M.
+TI  - Idempotent relations and factors of Jacobians
+T2  - Mathematische Annalen
+PY  - 1989
+DA  - 1989
+VL  - 284
+IS  - 4
+SP  - 307
+EP  - 328
+DO  - 10.1007/BF01442878
+UR  - https://doi.org/10.1007/BF01442878
+ER  - 
+
+TY  - JOUR
 ID  - kantorovich1942
 AU  - Kantorovich, Leonid V.
 TI  - On the translocation of masses
@@ -25438,6 +26525,21 @@ UR  - https://arxiv.org/abs/1110.6264
 ER  - 
 
 TY  - JOUR
+ID  - kashiwara-miwa-stern1995
+AU  - Kashiwara, M.
+AU  - Miwa, T.
+AU  - Stern, E.
+TI  - Decomposition of q-deformed Fock spaces
+T2  - Selecta Mathematica (New Series)
+PY  - 1995
+DA  - 1995/12/01
+VL  - 1
+SP  - 787
+DO  - 10.1007/BF01587910
+UR  - https://doi.org/10.1007/BF01587910
+ER  - 
+
+TY  - JOUR
 ID  - kashiwara1990
 AU  - Kashiwara, Masaki
 TI  - Crystalizing the q-analogue of universal enveloping algebras
@@ -25592,6 +26694,35 @@ T2  - arXiv
 PY  - 2021
 DA  - 2021
 UR  - https://arxiv.org/abs/2103.00651
+ER  - 
+
+TY  - JOUR
+ID  - katsura1971
+AU  - Katsura, Shigetoshi
+AU  - Morita, Tohru
+AU  - Inawashiro, Sakari
+AU  - Horiguchi, Tsuyoshi
+AU  - Abe, Yoshihiko
+TI  - Lattice Green's function. Introduction
+T2  - Journal of Mathematical Physics
+PY  - 1971
+DA  - 1971/05/01
+VL  - 12
+IS  - 5
+SP  - 892
+EP  - 895
+DO  - 10.1063/1.1665662
+UR  - https://doi.org/10.1063/1.1665662
+ER  - 
+
+TY  - JOUR
+ID  - kattan-singerman2024
+AU  - Kattan, Doha
+AU  - Singerman, David
+TI  - Hecke-Farey coordinates for Bring's curve that gives Bring's surface
+PY  - 2024
+DA  - 2024/02/13
+UR  - https://arxiv.org/abs/2402.08782
 ER  - 
 
 TY  - JOUR
@@ -26112,12 +27243,43 @@ UR  - https://www.ams.org/tran/1959-092-02/S0002-9947-1959-0109367-6/
 ER  - 
 
 TY  - JOUR
+ID  - keung-marciano1984
+AU  - Keung, Wai-Yee
+AU  - Marciano, William J.
+TI  - Higgs-scalar decays: H→W±+X
+T2  - Physical Review D
+PY  - 1984
+DA  - 1984/07/01
+VL  - 30
+IS  - 1
+SP  - 248
+EP  - 250
+DO  - 10.1103/PhysRevD.30.248
+UR  - https://doi.org/10.1103/PhysRevD.30.248
+ER  - 
+
+TY  - JOUR
 ID  - khalkhali2007
 AU  - Khalkhali, M.
 TI  - Lectures on Noncommutative Geometry
 PY  - 2007
 DA  - 2007
 UR  - https://arxiv.org/abs/math/0702140
+ER  - 
+
+TY  - JOUR
+ID  - khaustov2000
+AU  - Khaustov, P.
+AU  - Alburger, D. E.
+AU  - Barnes, P. D.
+TI  - Evidence of Ξ hypernuclear production in the 12C(K−,K+)12ΞBe reaction
+T2  - Physical Review C
+PY  - 2000
+DA  - 2000
+VL  - 61
+SP  - 054603
+DO  - 10.1103/PhysRevC.61.054603
+UR  - https://doi.org/10.1103/PhysRevC.61.054603
 ER  - 
 
 TY  - GEN
@@ -26422,6 +27584,20 @@ DO  - 10.1016/S0021-8693(03)00138-8
 ER  - 
 
 TY  - JOUR
+ID  - king2005
+AU  - King, S. F.
+TI  - Predicting neutrino parameters from SO(3) family symmetry and quark-lepton unification
+T2  - Journal of High Energy Physics
+PY  - 2005
+DA  - 2005
+VL  - 2005
+IS  - 08
+SP  - 105
+DO  - 10.1088/1126-6708/2005/08/105
+UR  - https://doi.org/10.1088/1126-6708/2005/08/105
+ER  - 
+
+TY  - JOUR
 ID  - king2012-tbc
 AU  - King, S. F.
 TI  - Tri-bimaximal-Cabibbo Mixing
@@ -26575,6 +27751,21 @@ UR  - http://hdl.handle.net/2433/64455
 ER  - 
 
 TY  - JOUR
+ID  - klahn2006
+AU  - Klähn, T.
+AU  - Blaschke, D.
+AU  - Typel, S.
+TI  - Constraints on the high-density nuclear equation of state from the phenomenology of compact stars and heavy-ion collisions
+T2  - Physical Review C
+PY  - 2006
+DA  - 2006
+VL  - 74
+SP  - 035802
+DO  - 10.1103/PhysRevC.74.035802
+UR  - https://doi.org/10.1103/PhysRevC.74.035802
+ER  - 
+
+TY  - JOUR
 ID  - kleckner2013
 AU  - Kleckner, Dustin
 AU  - Irvine, William T. M.
@@ -26618,6 +27809,18 @@ TI  - The q-deformed quark model : quantum isospin and q-hadrons
 UR  - https://arxiv.org/abs/hep-ph/9612303
 ER  - 
 
+TY  - JOUR
+ID  - klein1879
+AU  - Klein, Felix
+TI  - Ueber die Transformation siebenter Ordnung der elliptischen Functionen
+T2  - Mathematische Annalen
+PY  - 1879
+DA  - 1879
+VL  - 14
+SP  - 428
+EP  - 471
+ER  - 
+
 TY  - BOOK
 ID  - klein1888
 AU  - Klein, Felix
@@ -26641,6 +27844,28 @@ TY  - THES
 ID  - klein-fewbody
 AU  - Klein, Nico
 TI  - Few-body systems in lattice effective field theory
+ER  - 
+
+TY  - BOOK
+ID  - kleshchev2005linear
+AU  - Kleshchev, Alexander
+TI  - Linear and Projective Representations of Symmetric Groups
+PY  - 2005
+DA  - 2005
+PB  - Cambridge University Press
+SN  - 0521837030
+ER  - 
+
+TY  - JOUR
+ID  - kleshchev1995
+AU  - Kleshchev, Alexander S.
+TI  - Branching rules for modular representations of symmetric groups, II
+T2  - Journal für die reine und angewandte Mathematik
+PY  - 1995
+DA  - 1995
+VL  - 459
+SP  - 163
+EP  - 212
 ER  - 
 
 TY  - BOOK
@@ -27515,6 +28740,21 @@ UR  - https://arxiv.org/abs/math/0305071
 ER  - 
 
 TY  - JOUR
+ID  - kramer2021
+AU  - Kramer, M.
+AU  - Stairs, I. H.
+AU  - Manchester, R. N.
+TI  - Strong-field gravity tests with the double pulsar
+T2  - Physical Review X
+PY  - 2021
+DA  - 2021
+VL  - 11
+SP  - 041050
+DO  - 10.1103/PhysRevX.11.041050
+UR  - https://doi.org/10.1103/PhysRevX.11.041050
+ER  - 
+
+TY  - JOUR
 ID  - kraemer-dissertation
 AU  - Krämer, Thomas
 TI  - Tannakian categories of perverse sheaves on abelian varieties
@@ -27532,6 +28772,23 @@ IS  - 1
 SP  - 131
 EP  - 156
 UR  - https://annals.math.princeton.edu/2002/155-1/p03
+ER  - 
+
+TY  - JOUR
+ID  - krappe-nix-sierk1979
+AU  - Krappe, H. J.
+AU  - Nix, J. R.
+AU  - Sierk, A. J.
+TI  - Unified nuclear potential for heavy-ion elastic scattering, fusion, fission, and ground-state masses and deformations
+T2  - Physical Review C
+PY  - 1979
+DA  - 1979/09/01
+VL  - 20
+IS  - 3
+SP  - 992
+EP  - 1013
+DO  - 10.1103/PhysRevC.20.992
+UR  - https://doi.org/10.1103/PhysRevC.20.992
 ER  - 
 
 TY  - JOUR
@@ -27600,6 +28857,19 @@ DA  - 1979
 VL  - 107
 SP  - 179
 EP  - 202
+ER  - 
+
+TY  - JOUR
+ID  - kubis2007
+AU  - Kubis, Sebastian
+TI  - The nuclear symmetry energy and stability of matter in neutron star
+T2  - Physical Review C
+PY  - 2007
+DA  - 2007
+VL  - 76
+SP  - 025801
+DO  - 10.1103/PhysRevC.76.025801
+UR  - https://doi.org/10.1103/PhysRevC.76.025801
 ER  - 
 
 TY  - JOUR
@@ -27897,6 +29167,20 @@ EP  - 151
 ER  - 
 
 TY  - JOUR
+ID  - kuperberg2003
+AU  - Kuperberg, Greg
+TI  - What is a virtual link?
+T2  - Algebraic & Geometric Topology
+PY  - 2003
+DA  - 2003
+VL  - 3
+SP  - 587
+EP  - 591
+DO  - 10.2140/agt.2003.3.587
+UR  - https://doi.org/10.2140/agt.2003.3.587
+ER  - 
+
+TY  - JOUR
 ID  - kustermans-murphy-tuset2001
 AU  - Kustermans, Johan
 AU  - Murphy, Gerard J.
@@ -28115,6 +29399,15 @@ DO  - 10.1103/PhysRevLett.101.121602
 UR  - https://doi.org/10.1103/PhysRevLett.101.121602
 ER  - 
 
+TY  - BOOK
+ID  - lam2005
+AU  - Lam, T. Y.
+TI  - Introduction to Quadratic Forms over Fields
+PY  - 2005
+DA  - 2005
+PB  - American Mathematical Society
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-1103.3475v3
 AU  - LAM, THOMAS
@@ -28141,6 +29434,37 @@ DO  - 10.2140/ant.2015.9.1401
 UR  - https://arxiv.org/abs/1103.3475
 ER  - 
 
+TY  - BOOK
+ID  - lam2006
+AU  - Lam, Tsit Yuen
+TI  - Serre's Problem on Projective Modules
+PY  - 2006
+DA  - 2006
+PB  - Springer
+DO  - 10.1007/978-3-540-34575-6
+SN  - 978-3-540-23317-6
+UR  - https://doi.org/10.1007/978-3-540-34575-6
+ER  - 
+
+TY  - JOUR
+ID  - lam2013
+AU  - Lam, Yi Hua
+AU  - Blank, Bertram
+AU  - Smirnova, Nadezda A.
+AU  - Bueb, Jean Bernard
+AU  - Antony, Maria Susai
+TI  - The isobaric multiplet mass equation for A≤71 revisited
+T2  - Atomic Data and Nuclear Data Tables
+PY  - 2013
+DA  - 2013/11
+VL  - 99
+IS  - 6
+SP  - 680
+EP  - 703
+DO  - 10.1016/j.adt.2012.11.002
+UR  - https://doi.org/10.1016/j.adt.2012.11.002
+ER  - 
+
 TY  - JOUR
 ID  - lamoreaux1997
 AU  - Lamoreaux, Steve K.
@@ -28153,6 +29477,21 @@ IS  - 1
 SP  - 5
 EP  - 8
 DO  - 10.1103/PhysRevLett.78.5
+ER  - 
+
+TY  - JOUR
+ID  - lamotke1981
+AU  - Lamotke, Klaus
+TI  - The topology of complex projective varieties after S. Lefschetz
+T2  - Topology
+PY  - 1981
+DA  - 1981/01/01
+VL  - 20
+IS  - 1
+SP  - 15
+EP  - 51
+DO  - 10.1016/0040-9383(81)90013-6
+UR  - https://doi.org/10.1016/0040-9383(81)90013-6
 ER  - 
 
 TY  - BOOK
@@ -28443,6 +29782,54 @@ DA  - 2000
 UR  - https://arxiv.org/abs/astro-ph/0002232
 ER  - 
 
+TY  - JOUR
+ID  - lattimer2004
+AU  - Lattimer, J. M.
+AU  - Prakash, M.
+TI  - The physics of neutron stars
+T2  - Science
+PY  - 2004
+DA  - 2004
+VL  - 304
+SP  - 536
+EP  - 542
+DO  - 10.1126/science.1090720
+UR  - https://doi.org/10.1126/science.1090720
+ER  - 
+
+TY  - JOUR
+ID  - lattimer2005
+AU  - Lattimer, J. M.
+AU  - Schutz, B. F.
+TI  - Constraining the equation of state with moment of inertia measurements
+T2  - The Astrophysical Journal
+PY  - 2005
+DA  - 2005
+VL  - 629
+SP  - 979
+EP  - 984
+DO  - 10.1086/431543
+UR  - https://doi.org/10.1086/431543
+ER  - 
+
+TY  - JOUR
+ID  - lattimer1991
+AU  - Lattimer, James M.
+AU  - Pethick, C. J.
+AU  - Prakash, Madappa
+AU  - Haensel, Pawel
+TI  - Direct URCA process in neutron stars
+T2  - Physical Review Letters
+PY  - 1991
+DA  - 1991/05/27
+VL  - 66
+IS  - 21
+SP  - 2701
+EP  - 2704
+DO  - 10.1103/PhysRevLett.66.2701
+UR  - https://doi.org/10.1103/PhysRevLett.66.2701
+ER  - 
+
 TY  - GEN
 ID  - ds15v1-2008
 AU  - Laughlin, James Mc
@@ -28538,6 +29925,19 @@ IS  - 1
 SP  - 93
 EP  - 108
 DO  - 10.4310/AJM.1999.v3.n1.a5
+ER  - 
+
+TY  - JOUR
+ID  - lawrencerozansky1999
+AU  - Lawrence, Ruth
+AU  - Rozansky, Lev
+TI  - Witten-Reshetikhin-Turaev invariants of Seifert manifolds
+T2  - Communications in Mathematical Physics
+PY  - 1999
+DA  - 1999
+VL  - 205
+SP  - 287
+EP  - 314
 ER  - 
 
 TY  - JOUR
@@ -28781,6 +30181,21 @@ UR  - https://arxiv.org/abs/1706.06168
 ER  - 
 
 TY  - JOUR
+ID  - leaver1985
+AU  - Leaver, E. W.
+TI  - An analytic representation for the quasi-normal modes of Kerr black holes
+T2  - Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences
+PY  - 1985
+DA  - 1985/12/09
+VL  - 402
+IS  - 1823
+SP  - 285
+EP  - 298
+DO  - 10.1098/rspa.1985.0119
+UR  - https://doi.org/10.1098/rspa.1985.0119
+ER  - 
+
+TY  - JOUR
 ID  - lebed2013-braided-systems
 AU  - Lebed, Victoria
 TI  - Braided Systems: a Unified Treatment of Algebraic Structures with Several Operations
@@ -28865,6 +30280,23 @@ UR  - https://arxiv.org/abs/2311.02632
 ER  - 
 
 TY  - JOUR
+ID  - lee2020-eotwash
+AU  - Lee, J. G.
+AU  - Adelberger, E. G.
+AU  - Cook, T. S.
+AU  - Fleischer, S. M.
+AU  - Heckel, B. R.
+TI  - New test of the gravitational 1/r^2 law at separations down to 52 μm
+T2  - Physical Review Letters
+PY  - 2020
+DA  - 2020
+VL  - 124
+SP  - 101101
+DO  - 10.1103/PhysRevLett.124.101101
+UR  - https://doi.org/10.1103/PhysRevLett.124.101101
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1809.08419v1
 AU  - LEE, JEONG-YUP
 AU  - LEE∗, DONG-IL
@@ -28940,6 +30372,19 @@ TI  - Intersections and transformations of complexes and manifolds
 T2  - Transactions of the American Mathematical Society
 PY  - 1926
 DA  - 1926
+ER  - 
+
+TY  - JOUR
+ID  - lehrer-zhang
+AU  - Lehrer, Gus I.
+AU  - Zhang, R. B.
+TI  - Strongly multiplicity free modules for Lie algebras and quantum groups
+T2  - Journal of Algebra
+PY  - 2006
+DA  - 2006/12/07
+VL  - 306
+DO  - 10.1016/j.jalgebra.2006.03.043
+UR  - https://doi.org/10.1016/j.jalgebra.2006.03.043
 ER  - 
 
 TY  - BOOK
@@ -29273,6 +30718,17 @@ DA  - 2026
 UR  - https://arxiv.org/abs/2605.19310
 ER  - 
 
+TY  - RPRT
+ID  - lhchwg2016
+AU  - LHC Higgs Cross Section Working Group
+TI  - Handbook of LHC Higgs Cross Sections: 4. Deciphering the Nature of the Higgs Sector
+PY  - 2016
+DA  - 2016
+PB  - CERN
+DO  - 10.23731/CYRM-2017-002
+UR  - https://doi.org/10.23731/CYRM-2017-002
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-math-0005296v1
 AU  - Li, Bang-He
@@ -29328,6 +30784,35 @@ TI  - Noncommutative Gröbner Bases and Filtered-Graded Transfer
 PY  - 2002
 DA  - 2002
 PB  - Springer-Verlag
+ER  - 
+
+TY  - JOUR
+ID  - li2007
+AU  - Li, T.
+AU  - Garg, U.
+AU  - Liu, Y.
+AU  - Marks, R.
+TI  - Isotopic dependence of the giant monopole resonance in the even-A 112-124Sn isotopes and the asymmetry term in nuclear incompressibility
+T2  - Physical Review Letters
+PY  - 2007
+DA  - 2007
+VL  - 99
+SP  - 162503
+DO  - 10.1103/PhysRevLett.99.162503
+UR  - https://doi.org/10.1103/PhysRevLett.99.162503
+ER  - 
+
+TY  - JOUR
+ID  - li2010
+AU  - Li, T.
+AU  - Garg, U.
+TI  - Isoscalar giant resonances in the Sn nuclei and implications for the asymmetry term in the nuclear-matter incompressibility
+T2  - Physical Review C
+PY  - 2010
+DA  - 2010
+VL  - 81
+IS  - 3
+SP  - 034309
 ER  - 
 
 TY  - JOUR
@@ -29435,6 +30920,18 @@ DA  - 1997
 PB  - Springer
 DO  - 10.1007/978-1-4612-0691-0
 SN  - 978-0-387-98254-0
+ER  - 
+
+TY  - BOOK
+ID  - lidl-mullen-turnwald1993
+AU  - Lidl, Rudolf
+AU  - Mullen, Gary L.
+AU  - Turnwald, G.
+TI  - Dickson Polynomials
+PY  - 1993
+DA  - 1993
+PB  - Longman Scientific & Technical
+SN  - 0582091195
 ER  - 
 
 TY  - JOUR
@@ -29554,6 +31051,22 @@ AB  - We investigate the action of discretized Virasoro generators, built out of
 ER  - 
 
 TY  - JOUR
+ID  - lipparini1989
+AU  - Lipparini, E.
+AU  - Stringari, S.
+TI  - Sum rules and giant resonances in nuclei
+T2  - Physics Reports
+PY  - 1989
+DA  - 1989
+VL  - 175
+IS  - 3-4
+SP  - 103
+EP  - 261
+DO  - 10.1016/0370-1573(89)90029-X
+UR  - https://doi.org/10.1016/0370-1573(89)90029-X
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2208.12678v4
 AU  - LIPTON, MAX
 AU  - NAIR, GOKUL G.
@@ -29649,6 +31162,22 @@ SP  - 1047
 EP  - 1054
 DO  - 10.1038/35023282
 UR  - https://arxiv.org/abs/quant-ph/9908043
+ER  - 
+
+TY  - JOUR
+ID  - loiudice1993
+AU  - Lo Iudice, N.
+AU  - Richter, A.
+TI  - Scissors mode and nuclear deformation. A phenomenological model independent analysis
+T2  - Physics Letters B
+PY  - 1993
+DA  - 1993/04/01
+VL  - 304
+IS  - 3-4
+SP  - 193
+EP  - 197
+DO  - 10.1016/0370-2693(93)90281-L
+UR  - https://doi.org/10.1016/0370-2693(93)90281-L
 ER  - 
 
 TY  - JOUR
@@ -30299,6 +31828,21 @@ DO  - 10.2140/ant.2020.14.1791
 UR  - https://doi.org/10.2140/ant.2020.14.1791
 ER  - 
 
+TY  - JOUR
+ID  - maas2011
+AU  - Maas, Jan
+TI  - Gradient flows of the entropy for finite Markov chains
+T2  - Journal of Functional Analysis
+PY  - 2011
+DA  - 2011
+VL  - 261
+IS  - 8
+SP  - 2250
+EP  - 2292
+DO  - 10.1016/j.jfa.2011.06.009
+UR  - https://doi.org/10.1016/j.jfa.2011.06.009
+ER  - 
+
 TY  - BOOK
 ID  - maclane1971
 AU  - Mac Lane, Saunders
@@ -30333,6 +31877,21 @@ EP  - 96
 DO  - 10.1017/S2040618500034365
 ER  - 
 
+TY  - JOUR
+ID  - maccormick-audi2014
+AU  - MacCormick, M.
+AU  - Audi, G.
+TI  - Evaluated experimental isobaric analogue states from T = 1/2 to T = 3 and associated IMME coefficients
+T2  - Nuclear Physics A
+PY  - 2014
+DA  - 2014
+VL  - 925
+SP  - 61
+EP  - 95
+DO  - 10.1016/j.nuclphysa.2014.01.007
+UR  - https://doi.org/10.1016/j.nuclphysa.2014.01.007
+ER  - 
+
 TY  - BOOK
 ID  - macdonald1995
 AU  - Macdonald, I. G.
@@ -30350,6 +31909,22 @@ TI  - Spherical Functions on a Group of p-adic Type
 PY  - 1971
 DA  - 1971
 PB  - Ramanujan Institute, University of Madras
+ER  - 
+
+TY  - JOUR
+ID  - macdowell-mansouri1977
+AU  - MacDowell, S. W.
+AU  - Mansouri, F.
+TI  - Unified geometric theory of gravity and supergravity
+T2  - Physical Review Letters
+PY  - 1977
+DA  - 1977/04/04
+VL  - 38
+IS  - 14
+SP  - 739
+EP  - 742
+DO  - 10.1103/PhysRevLett.38.739
+UR  - https://doi.org/10.1103/PhysRevLett.38.739
 ER  - 
 
 TY  - JOUR
@@ -30871,6 +32446,22 @@ UR  - https://arxiv.org/abs/2406.18369
 ER  - 
 
 TY  - JOUR
+ID  - mares1994
+AU  - Mareš, J.
+AU  - Jennings, B. K.
+TI  - Relativistic description of Λ, Σ, and Ξ hypernuclei
+T2  - Physical Review C
+PY  - 1994
+DA  - 1994/05/01
+VL  - 49
+IS  - 5
+SP  - 2472
+EP  - 2478
+DO  - 10.1103/PhysRevC.49.2472
+UR  - https://doi.org/10.1103/PhysRevC.49.2472
+ER  - 
+
+TY  - JOUR
 ID  - margolus1998
 AU  - Margolus, Norman
 AU  - Levitin, Lev B.
@@ -30949,6 +32540,23 @@ AU  - Mariño, Marcos
 AU  - Rella, Claudia
 TI  - On the structure of wave functions in complex Chern–Simons theory
 UR  - https://arxiv.org/abs/2312.00624
+ER  - 
+
+TY  - JOUR
+ID  - mariscotti1969
+AU  - Mariscotti, M. A. J.
+AU  - Scharff-Goldhaber, Gertrude
+AU  - Buck, Brian
+TI  - Phenomenological analysis of ground-state bands in even-even nuclei
+T2  - Physical Review
+PY  - 1969
+DA  - 1969/02/20
+VL  - 178
+IS  - 4
+SP  - 1864
+EP  - 1886
+DO  - 10.1103/PhysRev.178.1864
+UR  - https://doi.org/10.1103/PhysRev.178.1864
 ER  - 
 
 TY  - JOUR
@@ -32086,6 +33694,20 @@ AB  - We construct stable domain walls in a shape of a torus in the Faddeev-Skyr
 ER  - 
 
 TY  - JOUR
+ID  - migdal1959
+AU  - Migdal, A. B.
+TI  - Superfluidity and the moments of inertia of nuclei
+T2  - Nuclear Physics
+PY  - 1959
+DA  - 1959
+VL  - 13
+SP  - 655
+EP  - 674
+DO  - 10.1016/0029-5582(59)90264-0
+UR  - https://doi.org/10.1016/0029-5582(59)90264-0
+ER  - 
+
+TY  - JOUR
 ID  - migdal1975
 AU  - Migdal, Alexander A.
 TI  - Recursion equations in gauge field theories
@@ -32105,6 +33727,40 @@ TI  - A $(q,\gamma)$ analog of the $W_{1+\infty}$ algebra
 T2  - Journal of Mathematical Physics
 PY  - 2007
 DA  - 2007
+ER  - 
+
+TY  - JOUR
+ID  - millener1988
+AU  - Millener, D. J.
+AU  - Dover, C. B.
+AU  - Gal, A.
+TI  - Λ-nucleus single-particle potentials
+T2  - Physical Review C
+PY  - 1988
+DA  - 1988
+VL  - 38
+IS  - 6
+SP  - 2700
+EP  - 2708
+DO  - 10.1103/PhysRevC.38.2700
+UR  - https://doi.org/10.1103/PhysRevC.38.2700
+ER  - 
+
+TY  - JOUR
+ID  - miller-nefkens-slaus1990
+AU  - Miller, G. A.
+AU  - Nefkens, B. M. K.
+AU  - Šlaus, I.
+TI  - Charge symmetry, quarks and mesons
+T2  - Physics Reports
+PY  - 1990
+DA  - 1990/10/01
+VL  - 194
+IS  - 1-2
+SP  - 1
+EP  - 116
+DO  - 10.1016/0370-1573(90)90102-8
+UR  - https://doi.org/10.1016/0370-1573(90)90102-8
 ER  - 
 
 TY  - JOUR
@@ -32157,6 +33813,21 @@ PB  - Princeton University Press
 SP  - 280
 EP  - 306
 DO  - 10.1515/9781400879915-016
+ER  - 
+
+TY  - JOUR
+ID  - milnor1962-duality-torsion
+AU  - Milnor, John
+TI  - A duality theorem for Reidemeister torsion
+T2  - Annals of Mathematics
+PY  - 1962
+DA  - 1962/07/01
+VL  - 76
+IS  - 1
+SP  - 137
+EP  - 147
+DO  - 10.2307/1970268
+UR  - https://doi.org/10.2307/1970268
 ER  - 
 
 TY  - BOOK
@@ -32236,6 +33907,22 @@ IS  - 2
 SP  - 715
 EP  - 716
 DO  - 10.1103/PhysRevD.41.715
+ER  - 
+
+TY  - JOUR
+ID  - minakshisundaram-pleijel1949
+AU  - Minakshisundaram, S.
+AU  - Pleijel, Å.
+TI  - Some properties of the eigenfunctions of the Laplace-operator on Riemannian manifolds
+T2  - Canadian Journal of Mathematics
+PY  - 1949
+DA  - 1949
+VL  - 1
+IS  - 3
+SP  - 242
+EP  - 256
+DO  - 10.4153/CJM-1949-021-5
+UR  - https://doi.org/10.4153/CJM-1949-021-5
 ER  - 
 
 TY  - JOUR
@@ -33263,6 +34950,19 @@ ID  - arxiv-1609.05557v1
 TI  - Multiple polylogarithms in weight 4
 ER  - 
 
+TY  - JOUR
+ID  - mumford1972
+AU  - Mumford, David
+TI  - An analytic construction of degenerating curves over complete local rings
+T2  - Compositio Mathematica
+PY  - 1972
+DA  - 1972
+VL  - 24
+IS  - 2
+SP  - 129
+EP  - 174
+ER  - 
+
 TY  - CHAP
 ID  - mumford1974
 AU  - Mumford, David
@@ -33472,6 +35172,19 @@ DA  - 2013
 ER  - 
 
 TY  - JOUR
+ID  - murakami1987
+AU  - Murakami, Jun
+TI  - The Kauffman polynomial of links and representation theory
+T2  - Osaka Journal of Mathematics
+PY  - 1987
+DA  - 1987
+VL  - 24
+IS  - 4
+SP  - 745
+EP  - 758
+ER  - 
+
+TY  - JOUR
 ID  - murakami-double-twist-2025
 AU  - Murakami, Jun
 TI  - Complexified tetrahedrons, fundamental groups, and volume conjecture for double twist knots
@@ -33677,6 +35390,22 @@ UR  - https://escholarship.org/uc/item/0db3d50j
 ER  - 
 
 TY  - JOUR
+ID  - myers-swiatecki1980
+AU  - Myers, W. D.
+AU  - Swiatecki, W. J.
+TI  - Droplet-model theory of the neutron skin
+T2  - Nuclear Physics A
+PY  - 1980
+DA  - 1980/03/01
+VL  - 336
+IS  - 2
+SP  - 267
+EP  - 278
+DO  - 10.1016/0375-9474(80)90623-5
+UR  - https://doi.org/10.1016/0375-9474(80)90623-5
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0605242v1
 TI  - N-Fold Integer Programming
 DA  - D:20181029
@@ -33708,6 +35437,20 @@ SP  - 67
 EP  - 132
 DO  - 10.1007/978-3-540-30308-4_2
 UR  - https://doi.org/10.1007/978-3-540-30308-4_2
+ER  - 
+
+TY  - JOUR
+ID  - nakamura2006
+AU  - Nakamura, T.
+TI  - Observation of strong low-lying E1 strength in the two-neutron halo nucleus 11Li
+T2  - Physical Review Letters
+PY  - 2006
+DA  - 2006
+VL  - 96
+IS  - 25
+SP  - 252502
+DO  - 10.1103/PhysRevLett.96.252502
+UR  - https://doi.org/10.1103/PhysRevLett.96.252502
 ER  - 
 
 TY  - JOUR
@@ -34043,6 +35786,20 @@ DO  - 10.1070/SM1996v187n09ABEH000158
 UR  - https://doi.org/10.1070/SM1996v187n09ABEH000158
 ER  - 
 
+TY  - JOUR
+ID  - neubert1994
+AU  - Neubert, Matthias
+TI  - Heavy quark symmetry
+T2  - Physics Reports
+PY  - 1994
+DA  - 1994
+VL  - 245
+SP  - 259
+EP  - 396
+DO  - 10.1016/0370-1573(94)90091-4
+UR  - https://doi.org/10.1016/0370-1573(94)90091-4
+ER  - 
+
 TY  - GEN
 ID  - hyperbolicandneumann
 AU  - NEUMANN, AND THE WORK OF WALTER
@@ -34129,6 +35886,22 @@ IS  - 3
 SP  - 307
 EP  - 332
 DO  - 10.1016/0040-9383(85)90004-7
+ER  - 
+
+TY  - JOUR
+ID  - neumann-yang1999
+AU  - Neumann, Walter D.
+AU  - Yang, Jun
+TI  - Bloch invariants of hyperbolic 3-manifolds
+T2  - Duke Mathematical Journal
+PY  - 1999
+DA  - 1999/01/15
+VL  - 96
+IS  - 1
+SP  - 29
+EP  - 59
+DO  - 10.1215/S0012-7094-99-09602-3
+UR  - https://doi.org/10.1215/S0012-7094-99-09602-3
 ER  - 
 
 TY  - JOUR
@@ -34277,6 +36050,27 @@ IS  - 16
 ER  - 
 
 TY  - JOUR
+ID  - nilsson1969
+AU  - Nilsson, Sven Gösta
+AU  - Tsang, Chin Fu
+AU  - Sobiczewski, Adam
+AU  - Szymanski, Zdzislaw
+AU  - Wycech, Slawomir
+AU  - Gustafson, Christer
+AU  - Lamm, Inger-Lena
+AU  - Möller, Peter
+AU  - Nilsson, Björn
+TI  - On the nuclear structure and stability of heavy and superheavy elements
+T2  - Nuclear Physics A
+PY  - 1969
+DA  - 1969
+VL  - 131
+SP  - 1
+EP  - 66
+UR  - https://lup.lub.lu.se/record/2966407
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2108.09349v2
 AU  - NIMERSHIEM, BARBARA
 TI  - GEOMETRIC TRIANGULATIONS OF A FAMILY OF HYPERBOLIC 3-BRAIDS
@@ -34341,6 +36135,21 @@ DA  - D:20181027
 UR  - https://arxiv.org/abs/hep-th/9803007
 ER  - 
 
+TY  - JOUR
+ID  - nishijima1955
+AU  - Nishijima, Kazuhiko
+TI  - Charge independence theory of V particles
+T2  - Progress of Theoretical Physics
+PY  - 1955
+DA  - 1955/03/01
+VL  - 13
+IS  - 3
+SP  - 285
+EP  - 304
+DO  - 10.1143/PTP.13.285
+UR  - https://doi.org/10.1143/PTP.13.285
+ER  - 
+
 TY  - GEN
 ID  - nist-asd-2026-12
 TI  - nist-asd-2026-12
@@ -34367,6 +36176,29 @@ TI  - Stability of Strutinsky shell correction energy in relativistic mean field
 PY  - 2009
 DA  - 2009
 UR  - https://arxiv.org/abs/0910.4463
+ER  - 
+
+TY  - JOUR
+ID  - niven1947
+AU  - Niven, Ivan
+TI  - A simple proof that π is irrational
+T2  - Bulletin of the American Mathematical Society
+PY  - 1947
+DA  - 1947
+VL  - 53
+IS  - 6
+SP  - 509
+UR  - https://heuklyd.github.io/papers/pdf/Niven-1947.pdf
+ER  - 
+
+TY  - BOOK
+ID  - niven1956
+AU  - Niven, Ivan
+TI  - Irrational numbers
+PY  - 1956
+DA  - 1956
+PB  - Mathematical Association of America
+UR  - https://ci.nii.ac.jp/ncid/BA06896556
 ER  - 
 
 TY  - GEN
@@ -34430,9 +36262,38 @@ ID  - arxiv-1310.7477v2
 TI  - Non-commutative integration, zeta functions and the Haar state for SU_q(2)
 ER  - 
 
+TY  - JOUR
+ID  - nortershauser2009
+AU  - Nörtershäuser, W.
+TI  - Nuclear charge radii of 7,9,10Be and the one-neutron halo nucleus 11Be
+T2  - Physical Review Letters
+PY  - 2009
+DA  - 2009
+VL  - 102
+SP  - 062503
+DO  - 10.1103/PhysRevLett.102.062503
+UR  - https://doi.org/10.1103/PhysRevLett.102.062503
+ER  - 
+
 TY  - GEN
 ID  - hatcher-3manifolds-notes
 TI  - Notes on basic 3-manifold topology
+ER  - 
+
+TY  - JOUR
+ID  - noumi2002
+AU  - Noumi, H.
+AU  - Saha, P. K.
+AU  - Abe, D.
+TI  - Sigma-nucleus potential in A=28
+T2  - Physical Review Letters
+PY  - 2002
+DA  - 2002/08
+VL  - 89
+IS  - 7
+SP  - 072301
+DO  - 10.1103/PhysRevLett.89.072301
+UR  - https://doi.org/10.1103/PhysRevLett.89.072301
 ER  - 
 
 TY  - GEN
@@ -34587,6 +36448,22 @@ DA  - 2018
 UR  - https://arxiv.org/abs/1608.03227
 ER  - 
 
+TY  - CHAP
+ID  - ocneanu1987
+AU  - Ocneanu, A.
+ED  - Evans, David E.
+ED  - Takesaki, Masamichi
+TI  - Quantized groups, string algebras, and Galois theory for algebras
+T2  - Operator Algebras and Applications
+PY  - 1989
+DA  - 1989
+PB  - Cambridge University Press
+SP  - 119
+EP  - 172
+DO  - 10.1017/CBO9780511662287.008
+UR  - https://doi.org/10.1017/CBO9780511662287.008
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-math-9201302v1
 AU  - October 7, 1991
@@ -34621,6 +36498,28 @@ TI  - Decimal expansion of Catalan's constant
 PY  - 2024
 DA  - 2024
 UR  - https://oeis.org/A006752
+ER  - 
+
+TY  - ELEC
+ID  - oeis-A000111
+AU  - OEIS Foundation
+TI  - Euler or up/down numbers: e.g.f. sec(x) + tan(x)
+PY  - 2026
+DA  - 2026
+UR  - https://oeis.org/A000111
+ER  - 
+
+TY  - JOUR
+ID  - oganessian2006
+AU  - Oganessian, Yu. Ts.
+TI  - Synthesis of the isotopes of elements 118 and 116 in the 249Cf and 245Cm+48Ca fusion reactions
+T2  - Physical Review C
+PY  - 2006
+DA  - 2006/10/09
+VL  - 74
+IS  - 4
+SP  - 044602
+UR  - https://www.osti.gov/biblio/936490
 ER  - 
 
 TY  - GEN
@@ -34968,6 +36867,20 @@ DO  - 10.1007/s00454-017-9948-x
 UR  - https://doi.org/10.1007/s00454-017-9948-x
 ER  - 
 
+TY  - JOUR
+ID  - oppenheimer-volkoff1939
+AU  - Oppenheimer, J. R.
+AU  - Volkoff, G. M.
+TI  - On massive neutron cores
+T2  - Physical Review
+PY  - 1939
+DA  - 1939/02/15
+VL  - 55
+SP  - 374
+EP  - 381
+UR  - https://jila.colorado.edu/~ajsh/courses/astr1120_03/text/chapter7/oppenheimer.html
+ER  - 
+
 TY  - GEN
 ID  - 1172-5
 TI  - Optimistic calculations about the Witten-Reshetikhin-Turaev invariants of closed three-manifolds obtained from the figure-eight knot by integral Dehn surgeries
@@ -35056,6 +36969,21 @@ UR  - https://arxiv.org/abs/2404.13618
 ER  - 
 
 TY  - JOUR
+ID  - osterfeld1992
+AU  - Osterfeld, Franz
+TI  - Nuclear spin and isospin excitations
+T2  - Reviews of Modern Physics
+PY  - 1992
+DA  - 1992
+VL  - 64
+IS  - 2
+SP  - 491
+EP  - 557
+DO  - 10.1103/RevModPhys.64.491
+UR  - https://doi.org/10.1103/RevModPhys.64.491
+ER  - 
+
+TY  - JOUR
 ID  - osterwalder1973
 AU  - Osterwalder, Konrad
 AU  - Schrader, Robert
@@ -35099,6 +37027,19 @@ TI  - Module categories over representations of $SL_q(2)$ in the non-semisimple 
 PY  - 2005
 DA  - 2005
 UR  - https://arxiv.org/abs/math/0509530
+ER  - 
+
+TY  - JOUR
+ID  - ostrik2003
+AU  - Ostrik, Viktor
+TI  - Module categories, weak Hopf algebras and modular invariants
+T2  - Transformation Groups
+PY  - 2003
+DA  - 2003
+SP  - 177
+EP  - 206
+DO  - 10.1007/s00031-003-0515-6
+UR  - https://doi.org/10.1007/s00031-003-0515-6
 ER  - 
 
 TY  - JOUR
@@ -35788,6 +37729,17 @@ DO  - 10.1007/JHEP12(2015)156
 UR  - https://arxiv.org/abs/1504.07260
 ER  - 
 
+TY  - BOOK
+ID  - peskin-schroeder1995
+AU  - Peskin, Michael E.
+AU  - Schroeder, Daniel V.
+TI  - An Introduction to Quantum Field Theory
+PY  - 1995
+DA  - 1995
+PB  - Addison-Wesley
+UR  - https://physics.weber.edu/schroeder/qftbook.html
+ER  - 
+
 TY  - JOUR
 ID  - petcov-tanimoto2023
 AU  - Petcov, S. T.
@@ -36131,6 +38083,17 @@ TI  - Quantifying mixed-state entanglement via partial transpose and realignment
 UR  - https://arxiv.org/abs/2507.13840
 ER  - 
 
+TY  - BOOK
+ID  - polishchuk-positselski2005
+AU  - Polishchuk, Alexander
+AU  - Positselski, Leonid
+TI  - Quadratic Algebras
+PY  - 2005
+DA  - 2005
+PB  - American Mathematical Society
+UR  - https://bookstore.ams.org/ULECT/37
+ER  - 
+
 TY  - JOUR
 ID  - politzer1973
 AU  - Politzer, H. David
@@ -36382,6 +38345,22 @@ TI  - Weak Proregularity, Derived Completion, Adic Flatness, and Prisms
 DA  - D:20210510
 UR  - https://arxiv.org/abs/2002.04901
 AB  - We begin by recalling the role that weak proregularity of an ideal in a commu- tative ring has in derived completion and adic ﬂatness. We also introduce the new concepts of idealistic and sequential derived completion, and prove a few results about them, includ- ing the fact that these two concepts agree iﬀthe ideal is weakly proregular. Next we study the local nature of weak proregularity, and its behavior w.r.t. ring quotients. These results allow us to prove our main theorem, which states that weak proregularity occurs in the context of bounded prisms. Prisms belong to the new groundbreaking theory of perfectoid rings, developed by Scholze and his collaborators. Since perfectoid ring theory makes heavy use of derived completion and adic ﬂatness, we anticipate that our results shall help simplify and improve some of the more technical aspects of this theory.
+ER  - 
+
+TY  - JOUR
+ID  - pritychenko2016
+AU  - Pritychenko, B.
+AU  - Birch, M.
+AU  - Singh, B.
+AU  - Horoi, M.
+TI  - Tables of E2 transition probabilities from the first 2⁺ states in even-even nuclei
+T2  - Atomic Data and Nuclear Data Tables
+PY  - 2016
+DA  - 2016
+VL  - 107
+SP  - 1
+DO  - 10.1016/j.adt.2015.10.001
+UR  - https://doi.org/10.1016/j.adt.2015.10.001
 ER  - 
 
 TY  - JOUR
@@ -37053,6 +39032,18 @@ UR  - https://arxiv.org/abs/math/0401323
 ER  - 
 
 TY  - JOUR
+ID  - ram2003
+AU  - Ram, Arun
+TI  - Affine Hecke algebras and generalized standard Young tableaux
+T2  - Journal of Algebra
+PY  - 2003
+DA  - 2003
+SP  - 367
+EP  - 415
+UR  - https://arxiv.org/abs/math/0401329
+ER  - 
+
+TY  - JOUR
 ID  - ram2006
 AU  - Ram, Arun
 TI  - Alcove Walks, Hecke Algebras, Spherical Functions, Crystals and Column Strict Tableaux
@@ -37077,6 +39068,22 @@ DA  - 1989
 PB  - American Mathematical Society
 SP  - 183
 EP  - 310
+ER  - 
+
+TY  - JOUR
+ID  - raman2001
+AU  - Raman, S.
+AU  - Nestor, C. W.
+AU  - Tikkanen, P.
+TI  - Transition probability from the ground to the first-excited 2⁺ state of even-even nuclides
+T2  - Atomic Data and Nuclear Data Tables
+PY  - 2001
+DA  - 2001
+VL  - 78
+IS  - 1
+SP  - 1
+EP  - 128
+UR  - https://www.nndc.bnl.gov/be2/indexpr.html
 ER  - 
 
 TY  - JOUR
@@ -37118,6 +39125,18 @@ PY  - 2013
 DA  - 2013
 VL  - 355
 UR  - https://arxiv.org/abs/0903.0853
+ER  - 
+
+TY  - BOOK
+ID  - rsz2013
+AU  - Ramis, Jean-Pierre
+AU  - Sauloy, Jacques
+AU  - Zhang, Changgui
+TI  - Local analytic classification of q-difference equations
+PY  - 2013
+DA  - 2013
+PB  - Société mathématique de France
+UR  - https://numdam.org/item/AST_2013__355__R1_0/
 ER  - 
 
 TY  - JOUR
@@ -37247,6 +39266,20 @@ VL  - 95
 IS  - 6
 SP  - 062344
 DO  - 10.1103/PhysRevA.95.062344
+ER  - 
+
+TY  - JOUR
+ID  - raynaud1970
+AU  - Raynaud, Michel
+TI  - Spécialisation du foncteur de Picard
+T2  - Publications Mathématiques de l'IHÉS
+PY  - 1970
+DA  - 1970
+VL  - 38
+SP  - 27
+EP  - 76
+DO  - 10.1007/BF02684651
+UR  - https://www.numdam.org/item/PMIHES_1970__38__27_0
 ER  - 
 
 TY  - JOUR
@@ -37382,6 +39415,21 @@ PY  - 1932
 DA  - 1932
 PB  - Julius Springer
 SN  - 978-3-540-06297-4
+ER  - 
+
+TY  - JOUR
+ID  - reinhard2022
+AU  - Reinhard, Paul-Gerhard
+AU  - Roca-Maza, Xavier
+AU  - Nazarewicz, Witold
+TI  - Combined theoretical analysis of the parity-violating asymmetry for ⁴⁸Ca and ²⁰⁸Pb
+T2  - Physical Review Letters
+PY  - 2022
+DA  - 2022
+VL  - 129
+SP  - 232501
+DO  - 10.1103/PhysRevLett.129.232501
+UR  - https://doi.org/10.1103/PhysRevLett.129.232501
 ER  - 
 
 TY  - GEN
@@ -37591,6 +39639,39 @@ UR  - https://doi.org/10.2140/pjm.1992.154.179
 ER  - 
 
 TY  - JOUR
+ID  - riera-rodriguez1992
+AU  - Riera, Gonzalo
+AU  - Rodríguez, Rubí E.
+TI  - The period matrix of Bring's curve
+T2  - Pacific Journal of Mathematics
+PY  - 1992
+DA  - 1992/05/01
+VL  - 154
+IS  - 1
+SP  - 179
+EP  - 200
+DO  - 10.2140/pjm.1992.154.179
+UR  - https://doi.org/10.2140/pjm.1992.154.179
+ER  - 
+
+TY  - JOUR
+ID  - riisager1992
+AU  - Riisager, K.
+AU  - Jensen, A. S.
+AU  - Møller, P.
+TI  - Two-body halos
+T2  - Nuclear Physics A
+PY  - 1992
+DA  - 1992
+VL  - 548
+IS  - 3
+SP  - 393
+EP  - 413
+DO  - 10.1016/0375-9474(92)90691-C
+UR  - https://doi.org/10.1016/0375-9474(92)90691-C
+ER  - 
+
+TY  - JOUR
 ID  - riley1972
 AU  - Riley, Robert
 TI  - Parabolic Representations of Knot Groups, I
@@ -37603,6 +39684,85 @@ SP  - 217
 EP  - 242
 DO  - 10.1112/plms/s3-24.2.217
 UR  - https://doi.org/10.1112/plms/s3-24.2.217
+ER  - 
+
+TY  - JOUR
+ID  - riley1975
+AU  - Riley, Robert
+TI  - A quadratic parabolic group
+T2  - Mathematical Proceedings of the Cambridge Philosophical Society
+PY  - 1975
+DA  - 1975
+VL  - 77
+IS  - 2
+SP  - 281
+EP  - 288
+DO  - 10.1017/S0305004100051094
+UR  - https://doi.org/10.1017/S0305004100051094
+ER  - 
+
+TY  - JOUR
+ID  - riley2019
+AU  - Riley, Thomas E.
+AU  - Watts, Anna L.
+AU  - Bogdanov, Slavko
+AU  - et al.
+TI  - A NICER view of PSR J0030+0451: millisecond pulsar parameter estimation
+T2  - The Astrophysical Journal Letters
+PY  - 2019
+DA  - 2019
+VL  - 887
+SP  - L21
+DO  - 10.3847/2041-8213/ab481c
+UR  - https://doi.org/10.3847/2041-8213/ab481c
+ER  - 
+
+TY  - JOUR
+ID  - riley2021
+AU  - Riley, Thomas E.
+AU  - Watts, Anna L.
+AU  - Ray, Paul S.
+AU  - et al.
+TI  - A NICER view of the massive pulsar PSR J0740+6620 informed by radio timing and XMM-Newton spectroscopy
+T2  - The Astrophysical Journal Letters
+PY  - 2021
+DA  - 2021
+VL  - 918
+IS  - 2
+SP  - L27
+DO  - 10.3847/2041-8213/ac0a81
+UR  - https://doi.org/10.3847/2041-8213/ac0a81
+ER  - 
+
+TY  - JOUR
+ID  - ring2001
+AU  - Ring, P.
+AU  - Ma, Zhong-yu
+AU  - Van Giai, Nguyen
+AU  - Vretenar, D.
+AU  - Wandelt, A.
+AU  - Cao, Li-gang
+TI  - The time-dependent relativistic mean-field theory and the random phase approximation
+T2  - Nuclear Physics A
+PY  - 2001
+DA  - 2001
+VL  - 694
+SP  - 249
+EP  - 268
+DO  - 10.1016/S0375-9474(01)00986-1
+UR  - https://doi.org/10.1016/S0375-9474(01)00986-1
+ER  - 
+
+TY  - BOOK
+ID  - ring-schuck1980
+AU  - Ring, Peter
+AU  - Schuck, Peter
+TI  - The Nuclear Many-Body Problem
+PY  - 1980
+DA  - 1980
+PB  - Springer-Verlag
+SN  - 3-540-09820-8
+UR  - https://ci.nii.ac.jp/ncid/BA0058942X
 ER  - 
 
 TY  - JOUR
@@ -37634,6 +39794,21 @@ SP  - 87
 EP  - 93
 DO  - 10.1016/j.ijms.2013.04.001
 UR  - https://doi.org/10.1016/j.ijms.2013.04.001
+ER  - 
+
+TY  - JOUR
+ID  - ritt1922
+AU  - Ritt, J. F.
+TI  - Prime and composite polynomials
+T2  - Transactions of the American Mathematical Society
+PY  - 1922
+DA  - 1922
+VL  - 23
+IS  - 1
+SP  - 51
+EP  - 66
+DO  - 10.1090/S0002-9947-1922-1501189-9
+UR  - https://doi.org/10.1090/S0002-9947-1922-1501189-9
 ER  - 
 
 TY  - JOUR
@@ -37771,6 +39946,27 @@ TI  - Non-standard Analysis
 PY  - 1966
 DA  - 1966
 PB  - North-Holland
+ER  - 
+
+TY  - JOUR
+ID  - roca-maza2013
+AU  - Roca-Maza, X.
+AU  - Centelles, M.
+AU  - Viñas, X.
+AU  - Brenna, M.
+AU  - Colò, G.
+AU  - Agrawal, B. K.
+AU  - Paar, N.
+AU  - Piekarewicz, J.
+AU  - Vretenar, D.
+TI  - Electric dipole polarizability in ²⁰⁸Pb: insights from the droplet model
+T2  - Physical Review C
+PY  - 2013
+DA  - 2013
+VL  - 88
+SP  - 024316
+DO  - 10.1103/PhysRevC.88.024316
+UR  - https://doi.org/10.1103/PhysRevC.88.024316
 ER  - 
 
 TY  - JOUR
@@ -38010,6 +40206,17 @@ ID  - rothlemma-chapter
 TI  - Roth's Lemma
 ER  - 
 
+TY  - BOOK
+ID  - rothe2012
+AU  - Rothe, Heinz J.
+TI  - Lattice Gauge Theories: An Introduction
+PY  - 2012
+DA  - 2012
+PB  - World Scientific
+DO  - 10.1142/8229
+UR  - https://library.oapen.org/handle/20.500.12657/50492
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-math-0409593v1
 AU  - ROUQUIER, RAPHAËL
@@ -38035,6 +40242,15 @@ T2  - Trends in Representation Theory of Algebras and Related Topics
 PY  - 2006
 DA  - 2006
 UR  - https://arxiv.org/abs/math/0409593
+ER  - 
+
+TY  - JOUR
+ID  - rouquier2008
+AU  - Rouquier, Raphaël
+TI  - 2-Kac-Moody algebras
+PY  - 2008
+DA  - 2008
+UR  - https://arxiv.org/abs/0812.5023
 ER  - 
 
 TY  - JOUR
@@ -38240,6 +40456,21 @@ UR  - https://doi.org/10.1063/5.0124417
 ER  - 
 
 TY  - JOUR
+ID  - ruelle1976
+AU  - Ruelle, David
+TI  - Zeta-functions for expanding maps and Anosov flows
+T2  - Inventiones Mathematicae
+PY  - 1976
+DA  - 1976
+VL  - 34
+IS  - 3
+SP  - 231
+EP  - 242
+DO  - 10.1007/BF01403069
+UR  - https://doi.org/10.1007/BF01403069
+ER  - 
+
+TY  - JOUR
 ID  - ruelle1982
 AU  - Ruelle, David
 TI  - Repellers for Real Analytic Maps and Topological Pressure
@@ -38250,6 +40481,26 @@ VL  - 2
 SP  - 99
 EP  - 107
 DO  - 10.1017/S0143385700009603
+ER  - 
+
+TY  - JOUR
+ID  - rufa1990
+AU  - Rufa, M.
+AU  - Schaffner, J.
+AU  - Maruhn, J.
+AU  - Stöcker, H.
+AU  - Greiner, W.
+AU  - Reinhard, P.-G.
+TI  - Multi-lambda hypernuclei and the equation of state of hypermatter
+T2  - Physical Review C
+PY  - 1990
+DA  - 1990/12/01
+VL  - 42
+IS  - 6
+SP  - 2469
+EP  - 2478
+DO  - 10.1103/PhysRevC.42.2469
+UR  - https://doi.org/10.1103/PhysRevC.42.2469
 ER  - 
 
 TY  - JOUR
@@ -38482,6 +40733,23 @@ AB  - We construct new solutions of the Faddeev-Skyrme model with a symmetry bre
 ER  - 
 
 TY  - JOUR
+ID  - sanchez2006
+AU  - Sánchez, R.
+AU  - Nörtershäuser, W.
+AU  - Ewald, G.
+AU  - et al.
+TI  - Nuclear charge radii of ⁹,¹¹Li: the influence of halo neutrons
+T2  - Physical Review Letters
+PY  - 2006
+DA  - 2006/01/27
+VL  - 96
+IS  - 3
+SP  - 033002
+DO  - 10.1103/PhysRevLett.96.033002
+UR  - https://doi.org/10.1103/PhysRevLett.96.033002
+ER  - 
+
+TY  - JOUR
 ID  - sandulescu-negrea-dukelsky-johnson2012
 AU  - Sandulescu, N.
 AU  - Negrea, D.
@@ -38688,6 +40956,22 @@ UR  - https://arxiv.org/abs/1405.0356
 ER  - 
 
 TY  - JOUR
+ID  - savran2013
+AU  - Savran, D.
+AU  - Aumann, T.
+AU  - Zilges, A.
+TI  - Experimental studies of the pygmy dipole resonance
+T2  - Progress in Particle and Nuclear Physics
+PY  - 2013
+DA  - 2013
+VL  - 70
+SP  - 210
+EP  - 245
+DO  - 10.1016/j.ppnp.2013.02.003
+UR  - https://doi.org/10.1016/j.ppnp.2013.02.003
+ER  - 
+
+TY  - JOUR
 ID  - savrasov1996
 AU  - Savrasov, Sergey Y.
 AU  - Savrasov, Dmitry Y.
@@ -38728,6 +41012,25 @@ ER  -
 TY  - GEN
 ID  - pavlov-faddeev1972
 TI  - Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)
+ER  - 
+
+TY  - JOUR
+ID  - schaffner1994
+AU  - Schaffner, Jürgen
+AU  - Dover, Carl B.
+AU  - Gal, Avraham
+AU  - Greiner, Carsten
+AU  - Millener, D. John
+AU  - Stöcker, Horst
+TI  - Multiply strange nuclear systems
+T2  - Annals of Physics
+PY  - 1994
+DA  - 1994/10
+VL  - 235
+IS  - 1
+SP  - 35
+EP  - 76
+UR  - https://www.osti.gov/biblio/6807008
 ER  - 
 
 TY  - JOUR
@@ -39117,6 +41420,21 @@ DO  - 10.1103/PhysRev.73.416
 UR  - https://doi.org/10.1103/PhysRev.73.416
 ER  - 
 
+TY  - JOUR
+ID  - schwinger1951
+AU  - Schwinger, Julian
+TI  - On gauge invariance and vacuum polarization
+T2  - Physical Review
+PY  - 1951
+DA  - 1951/06/01
+VL  - 82
+IS  - 5
+SP  - 664
+EP  - 679
+DO  - 10.1103/PhysRev.82.664
+UR  - https://doi.org/10.1103/PhysRev.82.664
+ER  - 
+
 TY  - GEN
 ID  - afst-2007-6-16-3-665-0
 AU  - SCIENCES, DES
@@ -39198,6 +41516,22 @@ AU  - Seiberg, N.
 TI  - Monopoles, duality and chiral symmetry breaking in N=2 supersymmetric QCD
 DA  - D:20241126
 UR  - https://arxiv.org/abs/hep-th/9408099
+ER  - 
+
+TY  - JOUR
+ID  - seiberg-witten1994
+AU  - Seiberg, N.
+AU  - Witten, E.
+TI  - Electric-magnetic duality, monopole condensation, and confinement in N=2 supersymmetric Yang-Mills theory
+T2  - Nuclear Physics B
+PY  - 1994
+DA  - 1994
+VL  - 426
+IS  - 1
+SP  - 19
+EP  - 52
+DO  - 10.1016/0550-3213(94)90124-4
+UR  - https://doi.org/10.1016/0550-3213(94)90124-4
 ER  - 
 
 TY  - JOUR
@@ -39481,6 +41815,19 @@ DA  - 1965
 PB  - W. A. Benjamin
 ER  - 
 
+TY  - JOUR
+ID  - serre-tate1968
+AU  - Serre, Jean-Pierre
+AU  - Tate, John
+TI  - Good reduction of abelian varieties
+T2  - Annals of Mathematics
+PY  - 1968
+DA  - 1968
+VL  - 88
+SP  - 492
+EP  - 517
+ER  - 
+
 TY  - BOOK
 ID  - serre1977
 AU  - Serre, Jean-Pierre
@@ -39488,6 +41835,18 @@ TI  - Linear Representations of Finite Groups
 PY  - 1977
 DA  - 1977
 PB  - Springer
+ER  - 
+
+TY  - BOOK
+ID  - serre1980
+AU  - Serre, Jean-Pierre
+TI  - Trees
+PY  - 1980
+DA  - 1980
+PB  - Springer-Verlag
+DO  - 10.1007/978-3-642-61856-7
+SN  - 3-540-10103-9
+UR  - https://doi.org/10.1007/978-3-642-61856-7
 ER  - 
 
 TY  - JOUR
@@ -39653,6 +42012,21 @@ UR  - https://arxiv.org/abs/math/9201282
 ER  - 
 
 TY  - JOUR
+ID  - shlomo1978
+AU  - Shlomo, S.
+TI  - Nuclear Coulomb energies
+T2  - Reports on Progress in Physics
+PY  - 1978
+DA  - 1978
+VL  - 41
+IS  - 7
+SP  - 957
+EP  - 1026
+DO  - 10.1088/0034-4885/41/7/001
+UR  - https://doi.org/10.1088/0034-4885/41/7/001
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1909.06744v1
 AU  - Shoji, Toshiaki
 TI  - Springer correspondence for symmetric spaces
@@ -39764,6 +42138,24 @@ EP  - 207
 ER  - 
 
 TY  - JOUR
+ID  - sikivie1980
+AU  - Sikivie, P.
+AU  - Susskind, L.
+AU  - Voloshin, M.
+AU  - Zakharov, V.
+TI  - Isospin breaking in technicolor models
+T2  - Nuclear Physics B
+PY  - 1980
+DA  - 1980
+VL  - 173
+IS  - 2
+SP  - 189
+EP  - 207
+DO  - 10.1016/0550-3213(80)90214-X
+UR  - https://doi.org/10.1016/0550-3213(80)90214-X
+ER  - 
+
+TY  - JOUR
 ID  - silkowski2021
 AU  - Siłkowski, Michał
 AU  - Zientkiewicz, Magdalena
@@ -39819,6 +42211,41 @@ IS  - 2
 SP  - 158
 EP  - 165
 DO  - 10.1511/2006.58.158
+ER  - 
+
+TY  - BOOK
+ID  - silverman1986
+AU  - Silverman, Joseph H.
+TI  - The Arithmetic of Elliptic Curves
+PY  - 1986
+DA  - 1986
+PB  - Springer
+DO  - 10.1007/978-1-4757-1920-8
+SN  - 978-1-4757-1920-8
+UR  - https://doi.org/10.1007/978-1-4757-1920-8
+ER  - 
+
+TY  - BOOK
+ID  - silverman1994
+AU  - Silverman, Joseph H.
+TI  - Advanced Topics in the Arithmetic of Elliptic Curves
+PY  - 1994
+DA  - 1994
+PB  - Springer-Verlag
+SN  - 978-0-387-94328-2
+UR  - https://www.math.brown.edu/~jhs/ATAECHome.html
+ER  - 
+
+TY  - BOOK
+ID  - silverman2009
+AU  - Silverman, Joseph H.
+TI  - The Arithmetic of Elliptic Curves
+PY  - 2009
+DA  - 2009
+PB  - Springer
+DO  - 10.1007/978-0-387-09494-6
+SN  - 978-0-387-09493-9
+UR  - https://doi.org/10.1007/978-0-387-09494-6
 ER  - 
 
 TY  - GEN
@@ -40119,6 +42546,22 @@ DA  - 2009
 ER  - 
 
 TY  - JOUR
+ID  - snyder-tingley2009
+AU  - Snyder, Noah
+AU  - Tingley, Peter
+TI  - The half-twist for U_q(g) representations
+T2  - Algebra & Number Theory
+PY  - 2009
+DA  - 2009
+VL  - 3
+IS  - 7
+SP  - 809
+EP  - 834
+DO  - 10.2140/ant.2009.3.809
+UR  - https://doi.org/10.2140/ant.2009.3.809
+ER  - 
+
+TY  - JOUR
 ID  - soibelman1991
 AU  - Soibelman, Ya. S.
 TI  - The algebra of functions on a compact quantum group and its representations
@@ -40355,6 +42798,18 @@ SP  - 173
 EP  - 207
 ER  - 
 
+TY  - BOOK
+ID  - springer2009
+AU  - Springer, T. A.
+TI  - Linear Algebraic Groups
+PY  - 2009
+DA  - 2009
+PB  - Birkhäuser
+DO  - 10.1007/978-0-8176-4840-4
+SN  - 978-0-8176-4840-4
+UR  - https://doi.org/10.1007/978-0-8176-4840-4
+ER  - 
+
 TY  - JOUR
 ID  - squier1984
 AU  - Squier, Craig C.
@@ -40407,6 +42862,15 @@ SP  - 175
 EP  - 188
 DO  - 10.1007/BF00406546
 UR  - https://doi.org/10.1007/BF00406546
+ER  - 
+
+TY  - JOUR
+ID  - stanford1999
+AU  - Stanford, Theodore
+TI  - Brunnian braids and some of their generalizations
+PY  - 1999
+DA  - 1999
+UR  - https://arxiv.org/abs/math/9907072
 ER  - 
 
 TY  - BOOK
@@ -40531,12 +42995,41 @@ EP  - 400
 ER  - 
 
 TY  - JOUR
+ID  - steinitz1910
+AU  - Steinitz, Ernst
+TI  - Algebraische Theorie der Körper
+T2  - Journal für die reine und angewandte Mathematik
+PY  - 1910
+DA  - 1910
+VL  - 137
+SP  - 167
+EP  - 309
+UR  - http://geodesic.mathdoc.fr/item/JRAM_1910__137_149323/
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2604.16077v1
 AU  - STÉPHANE BASEILHAC1, FATHI BEN ARIBI2
 TI  - Volume Conjecture and quantum hyperbolic invariants: the figure eight knot complement
 DA  - D:20260420
 UR  - https://arxiv.org/abs/2604.16077
 AB  - We compute the real part of the semi-classical limit of the sequence of quantum hyperbolic invariants (QHI) of the ﬁgure-eight knot complement M. We show that it is rigid, in the sense that it does not depend on the choice of holonomy representation of M, and it is either 0 or equal to the hyperbolic volume of M divided by 2π, depending on a parity condition satisﬁed by logarithms of the holonomy eigenvalues on the canonical longitude, where the logarithms are parameters of the QHI of M. Along the way we also survey some relevant general features of the QHI.
+ER  - 
+
+TY  - JOUR
+ID  - stephens-simon1972
+AU  - Stephens, F. S.
+AU  - Simon, R. S.
+TI  - Coriolis effects in the yrast states
+T2  - Nuclear Physics A
+PY  - 1972
+DA  - 1972
+VL  - 183
+IS  - 2
+SP  - 257
+EP  - 284
+DO  - 10.1016/0375-9474(72)90658-6
+UR  - https://doi.org/10.1016/0375-9474(72)90658-6
 ER  - 
 
 TY  - JOUR
@@ -40638,6 +43131,21 @@ UR  - https://arxiv.org/abs/1010.4527
 ER  - 
 
 TY  - JOUR
+ID  - stone2014
+AU  - Stone, J. R.
+AU  - Stone, N. J.
+AU  - Moszkowski, S. A.
+TI  - Incompressibility in finite nuclei and nuclear matter
+T2  - Physical Review C
+PY  - 2014
+DA  - 2014
+VL  - 89
+SP  - 044316
+DO  - 10.1103/PhysRevC.89.044316
+UR  - https://doi.org/10.1103/PhysRevC.89.044316
+ER  - 
+
+TY  - JOUR
 ID  - strohmaier-uski2013
 AU  - Strohmaier, Alexander
 AU  - Uski, Ville
@@ -40716,6 +43224,22 @@ ER  -
 TY  - GEN
 ID  - habbestad-neshveyev2021-subproduct
 TI  - Subproduct systems with quantum group symmetry
+ER  - 
+
+TY  - JOUR
+ID  - sugahara-toki1994
+AU  - Sugahara, Y.
+AU  - Toki, H.
+TI  - Relativistic mean-field theory for unstable nuclei with non-linear σ and ω terms
+T2  - Nuclear Physics A
+PY  - 1994
+DA  - 1994
+VL  - 579
+IS  - 3-4
+SP  - 557
+EP  - 572
+DO  - 10.1016/0375-9474(94)90923-7
+UR  - https://doi.org/10.1016/0375-9474(94)90923-7
 ER  - 
 
 TY  - JOUR
@@ -40902,6 +43426,18 @@ UR  - https://arxiv.org/abs/2606.09096
 ER  - 
 
 TY  - JOUR
+ID  - swan1971
+AU  - Swan, Richard G.
+TI  - Generators and relations for certain special linear groups
+T2  - Advances in Mathematics
+PY  - 1971
+DA  - 1971
+VL  - 6
+DO  - 10.1016/0001-8708(71)90027-2
+UR  - https://doi.org/10.1016/0001-8708(71)90027-2
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1703.10007v5
 AU  - Swart, Jan M.
 TI  - A Course in Interacting Particle Systems
@@ -40926,6 +43462,36 @@ TI  - Hopf Algebras
 PY  - 1969
 DA  - 1969
 PB  - W. A. Benjamin
+ER  - 
+
+TY  - JOUR
+ID  - sylvester1852
+AU  - Sylvester, J. J.
+TI  - XIX. A demonstration of the theorem that every homogeneous quadratic polynomial is reducible by real orthogonal substitutions to the form of a sum of positive and negative squares
+T2  - The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science
+PY  - 1852
+DA  - 1852
+VL  - 4
+IS  - 23
+SP  - 138
+EP  - 142
+DO  - 10.1080/14786445208647087
+UR  - https://doi.org/10.1080/14786445208647087
+ER  - 
+
+TY  - JOUR
+ID  - symanzik1983
+AU  - Symanzik, K.
+TI  - Continuum limit and improved action in lattice theories: (I). Principles and φ⁴ theory
+T2  - Nuclear Physics B
+PY  - 1983
+DA  - 1983
+VL  - 226
+IS  - 1
+SP  - 187
+EP  - 204
+DO  - 10.1016/0550-3213(83)90468-6
+UR  - https://doi.org/10.1016/0550-3213(83)90468-6
 ER  - 
 
 TY  - JOUR
@@ -41057,6 +43623,21 @@ EP  - 3519
 DO  - 10.1143/JPSJ.59.3514
 ER  - 
 
+TY  - JOUR
+ID  - takahashi2001
+AU  - Takahashi, H.
+AU  - others
+TI  - Observation of a ⁶_ΛΛHe double hypernucleus
+T2  - Physical Review Letters
+PY  - 2001
+DA  - 2001
+VL  - 87
+IS  - 21
+SP  - 212502
+DO  - 10.1103/PhysRevLett.87.212502
+UR  - https://doi.org/10.1103/PhysRevLett.87.212502
+ER  - 
+
 TY  - GEN
 ID  - kmj-48-2-255
 AU  - Takata, Toshie
@@ -41120,6 +43701,20 @@ DO  - 10.1103/PhysRevD.102.112011
 UR  - https://doi.org/10.1103/PhysRevD.102.112011
 ER  - 
 
+TY  - JOUR
+ID  - super-kamiokande2020
+AU  - Takenaka, A.
+AU  - Super-Kamiokande Collaboration
+TI  - Search for proton decay via p→e⁺π⁰ and p→μ⁺π⁰ with an enlarged fiducial volume in Super-Kamiokande I-IV
+T2  - Physical Review D
+PY  - 2020
+DA  - 2020
+VL  - 102
+SP  - 112011
+DO  - 10.1103/PhysRevD.102.112011
+UR  - https://doi.org/10.1103/PhysRevD.102.112011
+ER  - 
+
 TY  - BOOK
 ID  - takesaki1970
 AU  - Takesaki, M.
@@ -41168,6 +43763,22 @@ PB  - Harwood Academic Publishers
 SN  - 9783718605507
 ER  - 
 
+TY  - JOUR
+ID  - tamii2011
+AU  - Tamii, A.
+AU  - Poltoratska, I.
+AU  - von Neumann-Cosel, P.
+AU  - others
+TI  - Complete electric dipole response and the neutron skin in ²⁰⁸Pb
+T2  - Physical Review Letters
+PY  - 2011
+DA  - 2011
+VL  - 107
+SP  - 062502
+DO  - 10.1103/PhysRevLett.107.062502
+UR  - https://arxiv.org/abs/1104.5431
+ER  - 
+
 TY  - GEN
 ID  - yuasa-rims-kokyuroku-2163-05
 AU  - tamura
@@ -41208,6 +43819,29 @@ DA  - 1975
 PB  - Kinokuniya Book-Store Co.
 VL  - 9
 UR  - https://zbmath.org/?q=an:0331.53025
+ER  - 
+
+TY  - JOUR
+ID  - tanihata1985
+AU  - Tanihata, I.
+AU  - Hamagaki, H.
+AU  - Hashimoto, O.
+AU  - Shida, Y.
+AU  - Yoshikawa, N.
+AU  - Sugimoto, K.
+AU  - Yamakawa, O.
+AU  - Kobayashi, T.
+AU  - Takahashi, N.
+TI  - Measurements of Interaction Cross Sections and Nuclear Radii in the Light p-Shell Region
+T2  - Physical Review Letters
+PY  - 1985
+DA  - 1985
+VL  - 55
+IS  - 24
+SP  - 2676
+EP  - 2679
+DO  - 10.1103/PhysRevLett.55.2676
+UR  - https://doi.org/10.1103/PhysRevLett.55.2676
 ER  - 
 
 TY  - JOUR
@@ -41275,6 +43909,21 @@ IS  - 2
 SP  - 022501
 DO  - 10.1103/PhysRevLett.121.022501
 UR  - https://doi.org/10.1103/PhysRevLett.121.022501
+ER  - 
+
+TY  - JOUR
+ID  - tarski1955
+AU  - Tarski, Alfred
+TI  - A lattice-theoretical fixpoint theorem and its applications
+T2  - Pacific Journal of Mathematics
+PY  - 1955
+DA  - 1955
+VL  - 5
+IS  - 2
+SP  - 285
+EP  - 309
+DO  - 10.2140/pjm.1955.5.285
+UR  - https://doi.org/10.2140/pjm.1955.5.285
 ER  - 
 
 TY  - JOUR
@@ -41716,6 +44365,22 @@ TI  - The Yang-Baxter equation and invariants of links
 ER  - 
 
 TY  - JOUR
+ID  - theberge-thomas1983
+AU  - Théberge, S.
+AU  - Thomas, A. W.
+TI  - Magnetic moments of the nucleon octet calculated in the cloudy bag model
+T2  - Nuclear Physics A
+PY  - 1983
+DA  - 1983
+VL  - 393
+IS  - 3
+SP  - 252
+EP  - 282
+DO  - 10.1016/0375-9474(83)90142-2
+UR  - https://doi.org/10.1016/0375-9474(83)90142-2
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2605.19310v1
 AU  - THEOREM, ROTH’S
 TI  - A Fourier-Free Density-Increment Proof of Roth's Theorem
@@ -41861,6 +44526,23 @@ DO  - 10.1016/0040-9383(87)90003-6
 ER  - 
 
 TY  - JOUR
+ID  - thomas-theberge-miller1981
+AU  - Thomas, A. W.
+AU  - Théberge, S.
+AU  - Miller, Gerald A.
+TI  - Cloudy bag model of the nucleon
+T2  - Physical Review D
+PY  - 1981
+DA  - 1981
+VL  - 24
+IS  - 1
+SP  - 216
+EP  - 229
+DO  - 10.1103/PhysRevD.24.216
+UR  - https://doi.org/10.1103/PhysRevD.24.216
+ER  - 
+
+TY  - JOUR
 ID  - thomas1926
 AU  - Thomas, L. H.
 TI  - The motion of the spinning electron
@@ -41982,6 +44664,26 @@ DO  - 10.1103/RevModPhys.93.025010
 UR  - https://doi.org/10.1103/RevModPhys.93.025010
 ER  - 
 
+TY  - JOUR
+ID  - tilley2002
+AU  - Tilley, D. R.
+AU  - Cheves, C. M.
+AU  - Godwin, J. L.
+AU  - Hale, G. M.
+AU  - Hofmann, H. M.
+AU  - Kelley, J. H.
+AU  - Sheu, C. G.
+AU  - Weller, H. R.
+TI  - Energy levels of light nuclei A = 5, 6, 7
+T2  - Nuclear Physics A
+PY  - 2002
+DA  - 2002
+VL  - 708
+SP  - 3
+EP  - 163
+UR  - https://nucldata.tunl.duke.edu/nucldata/ourpubs/2002TI10.shtml
+ER  - 
+
 TY  - BOOK
 ID  - titchmarsh1986
 AU  - Titchmarsh, Edward Charles
@@ -42039,6 +44741,20 @@ IS  - 9
 SP  - 5736
 EP  - 5749
 DO  - 10.1109/TIT.2014.2333734
+ER  - 
+
+TY  - JOUR
+ID  - todd-rutel-piekarewicz2005
+AU  - Todd-Rutel, B. G.
+AU  - Piekarewicz, J.
+TI  - Neutron-Rich Nuclei in Heaven and Earth
+T2  - Physical Review Letters
+PY  - 2005
+DA  - 2005
+VL  - 95
+SP  - 122501
+DO  - 10.1103/PhysRevLett.95.122501
+UR  - https://arxiv.org/abs/nucl-th/0504034
 ER  - 
 
 TY  - JOUR
@@ -42168,6 +44884,21 @@ SP  - 1
 EP  - 10
 DO  - 10.1017/S0017089526101050
 UR  - https://doi.org/10.1017/S0017089526101050
+ER  - 
+
+TY  - JOUR
+ID  - tolman1939
+AU  - Tolman, Richard C.
+TI  - Static Solutions of Einstein's Field Equations for Spheres of Fluid
+T2  - Physical Review
+PY  - 1939
+DA  - 1939
+VL  - 55
+IS  - 4
+SP  - 364
+EP  - 373
+DO  - 10.1103/PhysRev.55.364
+UR  - https://doi.org/10.1103/PhysRev.55.364
 ER  - 
 
 TY  - JOUR
@@ -43033,6 +45764,22 @@ UR  - https://arxiv.org/abs/math/0611181
 ER  - 
 
 TY  - JOUR
+ID  - vanisacker1992
+AU  - Van Isacker, P.
+AU  - Nagarajan, M. A.
+AU  - Warner, D. D.
+TI  - Effect of the neutron skin on collective states of nuclei
+T2  - Physical Review C
+PY  - 1992
+DA  - 1992/01/01
+VL  - 45
+IS  - 1
+SP  - R13
+DO  - 10.1103/PhysRevC.45.R13
+UR  - https://doi.org/10.1103/PhysRevC.45.R13
+ER  - 
+
+TY  - JOUR
 ID  - van-meel-frenkel-charbonneau2008
 AU  - van Meel, J. A.
 AU  - Frenkel, D.
@@ -43622,6 +46369,31 @@ UR  - https://arxiv.org/abs/2510.04782
 ER  - 
 
 TY  - JOUR
+ID  - wakasa1997
+AU  - Wakasa, T.
+AU  - Sakai, H.
+AU  - Okamura, H.
+AU  - Otsu, H.
+AU  - Fujita, S.
+AU  - Ishida, S.
+AU  - Sakamoto, N.
+AU  - Uesaka, T.
+AU  - Satou, Y.
+AU  - Greenfield, M. B.
+AU  - Hatanaka, K.
+TI  - Gamow-Teller strength of ⁹⁰Nb in the continuum studied via multipole decomposition analysis of the ⁹⁰Zr(p,n) reaction at 295 MeV
+T2  - Physical Review C
+PY  - 1997
+DA  - 1997
+VL  - 55
+IS  - 6
+SP  - 2909
+EP  - 2922
+DO  - 10.1103/PhysRevC.55.2909
+UR  - https://doi.org/10.1103/PhysRevC.55.2909
+ER  - 
+
+TY  - JOUR
 ID  - wakayama-yamasaki2005
 AU  - Wakayama, Masato
 AU  - Yamasaki, Yoshinori
@@ -43747,6 +46519,16 @@ DA  - D:20190714
 UR  - https://arxiv.org/abs/1907.05459
 ER  - 
 
+TY  - BOOK
+ID  - wall1948
+AU  - Wall, H. S.
+TI  - Analytic Theory of Continued Fractions
+PY  - 1948
+DA  - 1948
+PB  - D. Van Nostrand
+UR  - https://mathshistory.st-andrews.ac.uk/Extras/Wall_Continued_fractions
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-cond-mat-0407325v1
 AU  - Wallraff, A.
@@ -43807,6 +46589,18 @@ UR  - https://tf.nist.gov/general/pdf/1086.pdf
 ER  - 
 
 TY  - JOUR
+ID  - walsh1975
+AU  - Walsh, Timothy R. S.
+TI  - Hypermaps versus bipartite maps
+T2  - Journal of Combinatorial Theory, Series B
+PY  - 1975
+DA  - 1975
+VL  - 18
+DO  - 10.1016/0095-8956(75)90042-8
+UR  - https://doi.org/10.1016/0095-8956(75)90042-8
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1508.05448v1
 AU  - Walters, Meg
 TI  - Concentration of Measure Techniques and Applications
@@ -43848,6 +46642,33 @@ T2  - arXiv
 PY  - 2023
 DA  - 2023
 UR  - https://arxiv.org/abs/2312.14928
+ER  - 
+
+TY  - JOUR
+ID  - wang2004
+AU  - Wang, L.-B.
+AU  - Mueller, P.
+AU  - Bailey, K.
+AU  - Drake, G. W. F.
+AU  - Greene, J. P.
+AU  - Henderson, D.
+AU  - Holt, R. J.
+AU  - Janssens, R. V. F.
+AU  - Jiang, C. L.
+AU  - Lu, Z.-T.
+AU  - O'Connor, T. P.
+AU  - Pardo, R. C.
+AU  - Rehm, K. E.
+AU  - Schiffer, J. P.
+AU  - Tang, X. D.
+TI  - Laser Spectroscopic Determination of the ⁶He Nuclear Charge Radius
+T2  - Physical Review Letters
+PY  - 2004
+DA  - 2004
+VL  - 93
+SP  - 142501
+DO  - 10.1103/PhysRevLett.93.142501
+UR  - https://arxiv.org/abs/nucl-ex/0408008
 ER  - 
 
 TY  - JOUR
@@ -43903,6 +46724,18 @@ DA  - 1997
 PB  - Springer
 DO  - 10.1007/978-1-4612-1934-7
 SN  - 978-0-387-94762-4
+ER  - 
+
+TY  - BOOK
+ID  - waterhouse1979
+AU  - Waterhouse, William C.
+TI  - Introduction to Affine Group Schemes
+PY  - 1979
+DA  - 1979
+PB  - Springer
+DO  - 10.1007/978-1-4612-6217-6
+SN  - 978-0-387-90421-4
+UR  - https://doi.org/10.1007/978-1-4612-6217-6
 ER  - 
 
 TY  - JOUR
@@ -44145,6 +46978,21 @@ UR  - https://doi.org/10.1103/PhysRev.116.465
 ER  - 
 
 TY  - JOUR
+ID  - weinberg1967
+AU  - Weinberg, Steven
+TI  - A Model of Leptons
+T2  - Physical Review Letters
+PY  - 1967
+DA  - 1967
+VL  - 19
+IS  - 21
+SP  - 1264
+EP  - 1266
+DO  - 10.1103/PhysRevLett.19.1264
+UR  - https://doi.org/10.1103/PhysRevLett.19.1264
+ER  - 
+
+TY  - JOUR
 ID  - weinberg1967-sum-rules
 AU  - Weinberg, Steven
 TI  - Precise Relations between the Spectra of Vector and Axial-Vector Mesons
@@ -44237,6 +47085,22 @@ TI  - Feynman Integrals
 PY  - 2022
 DA  - 2022
 UR  - https://arxiv.org/abs/2201.03593
+ER  - 
+
+TY  - JOUR
+ID  - weissenborn2012
+AU  - Weissenborn, Simon
+AU  - Chatterjee, Debarati
+AU  - Schaffner-Bielich, Jürgen
+TI  - Hyperons and massive neutron stars: the role of hyperon potentials
+T2  - Nuclear Physics A
+PY  - 2012
+DA  - 2012
+VL  - 881
+SP  - 62
+EP  - 77
+DO  - 10.1016/j.nuclphysa.2012.02.012
+UR  - https://arxiv.org/abs/1111.6049
 ER  - 
 
 TY  - JOUR
@@ -44346,6 +47210,21 @@ SP  - 301
 EP  - 314
 DO  - 10.1112/plms/s2-16.1.301
 UR  - https://doi.org/10.1112/plms/s2-16.1.301
+ER  - 
+
+TY  - JOUR
+ID  - white1969
+AU  - White, James H.
+TI  - Self-Linking and the Gauss Integral in Higher Dimensions
+T2  - American Journal of Mathematics
+PY  - 1969
+DA  - 1969
+VL  - 91
+IS  - 3
+SP  - 693
+EP  - 728
+DO  - 10.2307/2373348
+UR  - https://doi.org/10.2307/2373348
 ER  - 
 
 TY  - JOUR
@@ -44485,6 +47364,21 @@ UR  - https://doi.org/10.2307/2118559
 ER  - 
 
 TY  - JOUR
+ID  - wilf-zeilberger-1992
+AU  - Wilf, Herbert S.
+AU  - Zeilberger, Doron
+TI  - An algorithmic proof theory for hypergeometric (ordinary and "q") multisum/integral identities
+T2  - Inventiones Mathematicae
+PY  - 1992
+DA  - 1992
+VL  - 108
+IS  - 2
+SP  - 575
+EP  - 634
+UR  - https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/multiwz.html
+ER  - 
+
+TY  - JOUR
 ID  - wilke-guhr-wettig1998
 AU  - Wilke, T.
 AU  - Guhr, T.
@@ -44525,6 +47419,19 @@ DO  - 10.1016/0375-9474(82)90051-3
 ER  - 
 
 TY  - JOUR
+ID  - will2014-livingrev
+AU  - Will, Clifford M.
+TI  - The Confrontation between General Relativity and Experiment
+T2  - Living Reviews in Relativity
+PY  - 2014
+DA  - 2014
+VL  - 17
+SP  - 4
+DO  - 10.12942/lrr-2014-4
+UR  - https://arxiv.org/abs/1403.7377
+ER  - 
+
+TY  - JOUR
 ID  - willand2013
 AU  - Willand, Alex
 AU  - Kvashnin, Yaroslav O.
@@ -44557,6 +47464,21 @@ TI  - On minimal ideal triangulations of cusped hyperbolic 3–manifolds Introdu
 DA  - D:20190909
 UR  - https://arxiv.org/abs/1808.02836
 AB  - Previous work of the authors studies minimal triangulations of closed 3–manifolds using a characterisation of low degree edges, embedded layered solid torus subcomplexes and 1–dimensional Z2–cohomology. The underlying blueprint is now used in the study of minimal ideal triangulations. As an application, it is shown that the monodromy ideal triangulations of the hyperbolic once-punctured torus bundles are minimal.
+ER  - 
+
+TY  - JOUR
+ID  - williams2004-llr
+AU  - Williams, James G.
+AU  - Turyshev, Slava G.
+AU  - Boggs, Dale H.
+TI  - Progress in Lunar Laser Ranging Tests of Relativistic Gravity
+T2  - Physical Review Letters
+PY  - 2004
+DA  - 2004
+VL  - 93
+SP  - 261101
+DO  - 10.1103/PhysRevLett.93.261101
+UR  - https://arxiv.org/abs/gr-qc/0411113
 ER  - 
 
 TY  - JOUR
@@ -44938,6 +47860,21 @@ TI  - Cellular algebras
 ER  - 
 
 TY  - JOUR
+ID  - xing2006
+AU  - Xing, Zhi-zhong
+AU  - Zhang, He
+TI  - On the Koide-like relations for the running masses of charged leptons, neutrinos and quarks
+T2  - Physics Letters B
+PY  - 2006
+DA  - 2006
+VL  - 635
+SP  - 107
+EP  - 111
+DO  - 10.1016/j.physletb.2006.02.051
+UR  - https://arxiv.org/abs/hep-ph/0602134
+ER  - 
+
+TY  - JOUR
 ID  - xu-li-chen-ko2010
 AU  - Xu, Chang
 AU  - Li, Bao-An
@@ -44978,6 +47915,24 @@ TI  - Mass probe of tetrahedral symmetry in atomic nuclei
 PY  - 2026
 DA  - 2026
 UR  - https://arxiv.org/abs/2606.17728
+ER  - 
+
+TY  - JOUR
+ID  - xu2009
+AU  - Xu, Jun
+AU  - Chen, Lie-Wen
+AU  - Li, Bao-An
+AU  - Ma, Hong-Ru
+TI  - Nuclear constraints on properties of neutron star crusts
+T2  - The Astrophysical Journal
+PY  - 2009
+DA  - 2009
+VL  - 697
+IS  - 2
+SP  - 1549
+EP  - 1568
+DO  - 10.1088/0004-637X/697/2/1549
+UR  - https://arxiv.org/abs/0901.2309
 ER  - 
 
 TY  - JOUR
@@ -45075,6 +48030,54 @@ PY  - 2026
 DA  - 2026
 DO  - 10.1038/s41467-026-79731-y
 UR  - https://doi.org/10.1038/s41467-026-79731-y
+ER  - 
+
+TY  - JOUR
+ID  - yagi2013
+AU  - Yagi, Kent
+AU  - Yunes, Nicolás
+TI  - I-Love-Q: Unexpected Universal Relations for Neutron Stars and Quark Stars
+T2  - Science
+PY  - 2013
+DA  - 2013
+VL  - 341
+SP  - 365
+EP  - 368
+DO  - 10.1126/science.1236462
+UR  - https://arxiv.org/abs/1302.4499
+ER  - 
+
+TY  - JOUR
+ID  - yako2005
+AU  - Yako, K.
+AU  - Sakai, H.
+AU  - Greenfield, M. B.
+AU  - Hatanaka, K.
+AU  - Hatano, M.
+AU  - Kamiya, J.
+AU  - Kato, H.
+AU  - Kitamura, Y.
+AU  - Maeda, Y.
+AU  - Morris, C. L.
+AU  - Okamura, H.
+AU  - Rapaport, J.
+AU  - Saito, T.
+AU  - Sakemi, Y.
+AU  - Sekiguchi, K.
+AU  - Shimizu, Y.
+AU  - Suda, K.
+AU  - Tamii, A.
+AU  - Uchigashima, N.
+AU  - Wakasa, T.
+TI  - Determination of the Gamow–Teller quenching factor from charge exchange reactions on ⁹⁰Zr
+T2  - Physics Letters B
+PY  - 2005
+DA  - 2005
+VL  - 615
+SP  - 193
+EP  - 199
+DO  - 10.1016/j.physletb.2005.04.032
+UR  - https://arxiv.org/abs/nucl-ex/0411011
 ER  - 
 
 TY  - JOUR
@@ -45545,6 +48548,35 @@ UR  - https://arxiv.org/abs/2103.01105
 ER  - 
 
 TY  - JOUR
+ID  - yoshida1985
+AU  - Yoshida, Tomoyoshi
+TI  - The η-invariant of hyperbolic 3-manifolds
+T2  - Inventiones Mathematicae
+PY  - 1985
+DA  - 1985
+VL  - 81
+SP  - 473
+EP  - 514
+DO  - 10.1007/BF01388583
+UR  - https://doi.org/10.1007/BF01388583
+ER  - 
+
+TY  - JOUR
+ID  - yoshimoto2021
+AU  - Yoshimoto, M.
+AU  - J-PARC E07 Collaboration
+TI  - First observation of a nuclear s-state of Ξ hypernucleus, ¹⁵_ΞC
+T2  - Progress of Theoretical and Experimental Physics
+PY  - 2021
+DA  - 2021
+VL  - 2021
+IS  - 7
+SP  - 073D02
+DO  - 10.1093/ptep/ptab073
+UR  - https://arxiv.org/abs/2103.08793
+ER  - 
+
+TY  - JOUR
 ID  - young1901
 AU  - Young, Alfred
 TI  - On quantitative substitutional analysis
@@ -45554,6 +48586,41 @@ DA  - 1901
 VL  - s1-33
 SP  - 97
 EP  - 145
+ER  - 
+
+TY  - JOUR
+ID  - youngblood1999
+AU  - Youngblood, D. H.
+AU  - Clark, H. L.
+AU  - Lui, Y.-W.
+TI  - Incompressibility of Nuclear Matter from the Giant Monopole Resonance
+T2  - Physical Review Letters
+PY  - 1999
+DA  - 1999
+VL  - 82
+IS  - 4
+SP  - 691
+EP  - 694
+DO  - 10.1103/PhysRevLett.82.691
+UR  - https://doi.org/10.1103/PhysRevLett.82.691
+ER  - 
+
+TY  - JOUR
+ID  - youngblood2004
+AU  - Youngblood, D. H.
+AU  - Lui, Y.-W.
+AU  - Clark, H. L.
+AU  - John, B.
+AU  - Tokimoto, Y.
+AU  - Chen, X.
+TI  - Isoscalar E0–E3 strength in ¹¹⁶Sn, ¹⁴⁴Sm, ¹⁵⁴Sm, and ²⁰⁸Pb
+T2  - Physical Review C
+PY  - 2004
+DA  - 2004
+VL  - 69
+SP  - 034315
+DO  - 10.1103/PhysRevC.69.034315
+UR  - https://doi.org/10.1103/PhysRevC.69.034315
 ER  - 
 
 TY  - JOUR
@@ -45752,6 +48819,24 @@ TY  - CHAP
 ID  - zagier-dilogarithm
 AU  - Zagier, Don
 TI  - The dilogarithm function
+T2  - Frontiers in Number Theory, Physics, and Geometry II
+PY  - 2007
+DA  - 2007
+PB  - Springer
+SP  - 3
+EP  - 65
+DO  - 10.1007/978-3-540-30308-4_1
+UR  - https://doi.org/10.1007/978-3-540-30308-4_1
+ER  - 
+
+TY  - CHAP
+ID  - zagier2007
+AU  - Zagier, Don
+ED  - Cartier, Pierre
+ED  - Moussa, Pierre
+ED  - Julia, Bernard
+ED  - Vanhove, Pierre
+TI  - The Dilogarithm Function
 T2  - Frontiers in Number Theory, Physics, and Geometry II
 PY  - 2007
 DA  - 2007
@@ -46106,6 +49191,26 @@ UR  - https://arxiv.org/abs/0907.4143
 ER  - 
 
 TY  - JOUR
+ID  - zhukov1993
+AU  - Zhukov, M. V.
+AU  - Danilin, B. V.
+AU  - Fedorov, D. V.
+AU  - Bang, J. M.
+AU  - Thompson, I. J.
+AU  - Vaagen, J. S.
+TI  - Bound state properties of Borromean halo nuclei: ⁶He and ¹¹Li
+T2  - Physics Reports
+PY  - 1993
+DA  - 1993
+VL  - 231
+IS  - 4
+SP  - 151
+EP  - 199
+DO  - 10.1016/0370-1573(93)90141-Y
+UR  - https://doi.org/10.1016/0370-1573(93)90141-Y
+ER  - 
+
+TY  - JOUR
 ID  - zickert2009
 AU  - Zickert, Christian K.
 TI  - The volume and Chern-Simons invariant of a representation
@@ -46118,6 +49223,40 @@ SP  - 489
 EP  - 532
 DO  - 10.1215/00127094-2009-058
 UR  - https://doi.org/10.1215/00127094-2009-058
+ER  - 
+
+TY  - JOUR
+ID  - ziegler1990
+AU  - Ziegler, W.
+AU  - Rangacharyulu, C.
+AU  - Richter, A.
+AU  - Spieler, C.
+TI  - Orbital magnetic dipole strength in ¹⁴⁸,¹⁵⁰,¹⁵²,¹⁵⁴Sm and nuclear deformation
+T2  - Physical Review Letters
+PY  - 1990
+DA  - 1990
+VL  - 65
+IS  - 20
+SP  - 2515
+EP  - 2518
+DO  - 10.1103/PhysRevLett.65.2515
+UR  - https://doi.org/10.1103/PhysRevLett.65.2515
+ER  - 
+
+TY  - JOUR
+ID  - zimanyi-moszkowski1990
+AU  - Zimanyi, J.
+AU  - Moszkowski, S. A.
+TI  - Nuclear equation of state with derivative scalar coupling
+T2  - Physical Review C
+PY  - 1990
+DA  - 1990
+VL  - 42
+IS  - 4
+SP  - 1416
+EP  - 1421
+DO  - 10.1103/PhysRevC.42.1416
+UR  - https://doi.org/10.1103/PhysRevC.42.1416
 ER  - 
 
 TY  - JOUR

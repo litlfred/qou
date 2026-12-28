@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/raman2001",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Transition probability from the ground to the first-excited 2⁺ state of even-even nuclides",
+  "dcterms:creator": [
+    "Raman, S.",
+    "Nestor, C. W.",
+    "Tikkanen, P."
+  ],
+  "dcterms:issued": "2001",
+  "dcterms:isPartOf": "Atomic Data and Nuclear Data Tables",
+  "bibo:volume": "78",
+  "bibo:issue": "1",
+  "bibo:pages": "1-128",
+  "dcterms:identifier": "https://www.nndc.bnl.gov/be2/indexpr.html"
+}

@@ -367,12 +367,12 @@
     {
      "path": "folio/quantum-observable-universe/appendix-standard-model",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/1b20f9d17b9994930a4aa6e5694d7d5ae96c3dfd/folio/quantum-observable-universe/appendix-standard-model"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/2a4181bd8dd7d00ffa915f04b969f882ebfbf4c1/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/1b20f9d17b9994930a4aa6e5694d7d5ae96c3dfd/folio/quantum-observable-universe/lean/QOU/StandardModel"
     }
    ]
   }

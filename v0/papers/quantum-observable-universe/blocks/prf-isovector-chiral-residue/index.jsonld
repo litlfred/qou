@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-isovector-chiral-residue",
     "papers/quantum-observable-universe/blocks/prop-mirror-baseline-cancellation",
-    "papers/quantum-observable-universe/blocks/conj-chirality-residue-mass-term"
+    "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term"
   ],
   "text": "isovector-chiral-residue-proof.md",
   "provenance": "authored"

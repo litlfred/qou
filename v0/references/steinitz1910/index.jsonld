@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/steinitz1910",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Algebraische Theorie der Körper",
+  "dcterms:creator": [
+    "Steinitz, Ernst"
+  ],
+  "dcterms:issued": "1910",
+  "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
+  "bibo:volume": "137",
+  "bibo:pages": "167-309",
+  "dcterms:identifier": "http://geodesic.mathdoc.fr/item/JRAM_1910__137_149323/"
+}
