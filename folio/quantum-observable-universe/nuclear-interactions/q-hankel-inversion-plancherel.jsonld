@@ -19,6 +19,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-q-hankel-inversion-plancherel"
   ],
+  "cites": [
+    "references/koornwinderswarttouw1992"
+  ],
   "tags": [
     "q-bessel",
     "q-hankel-transform",

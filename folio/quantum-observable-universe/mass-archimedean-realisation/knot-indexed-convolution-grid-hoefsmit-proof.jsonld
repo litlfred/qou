@@ -20,6 +20,7 @@
   "cites": [
     "references/hoefsmit1974"
   ],
+  "leanRef": "qou:QOU.BraidKnot.HoefsmitEveryItem.hoefsmit_grid_every_item",
   "text": "knot-indexed-convolution-grid-hoefsmit-proof.md",
   "provenance": "authored"
 }

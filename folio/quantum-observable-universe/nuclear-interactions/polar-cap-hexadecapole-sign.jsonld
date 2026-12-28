@@ -21,7 +21,7 @@
     "hexadecapole",
     "legendre-polynomial"
   ],
-  "leanRef": "qou:QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha.kramers_polar_cap_p4_sign_transition",
+  "leanRef": "qou:QOU.Nuclear.PolarCap.polar_cap_every_item",
   "text": "polar-cap-hexadecapole-sign.md",
   "provenance": "authored"
 }
