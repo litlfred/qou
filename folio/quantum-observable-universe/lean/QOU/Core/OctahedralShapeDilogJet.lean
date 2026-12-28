@@ -42,7 +42,7 @@ shape-parameter choice per tetrahedron come from the gluing and are not derived 
 
 -- Ref: [andersen-kashaev2014] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
 -- Ref: [garoufalidis-kashaev2021] S. Garoufalidis, R. Kashaev, Resurgence of Faddeev's quantum dilogarithm, arXiv:2008.12465.
--- Ref: [thurston1979] W. P. Thurston, The Geometry and Topology of Three-Manifolds, ch. 6 (Whitehead link and Borromean rings as octahedra).
+-- Ref: [thurston1978] W. P. Thurston, The Geometry and Topology of Three-Manifolds, ch. 6 (Whitehead link and Borromean rings as octahedra).
 -- Ref: [oeis-A000111] Euler zigzag numbers, https://oeis.org/A000111
 -/
 

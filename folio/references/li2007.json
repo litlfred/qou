@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "li2007",
+  "type": "article-journal",
+  "title": "Isotopic dependence of the giant monopole resonance in the even-A 112-124Sn isotopes and the asymmetry term in nuclear incompressibility",
+  "author": [
+    {
+      "family": "Li",
+      "given": "T."
+    },
+    {
+      "family": "Garg",
+      "given": "U."
+    },
+    {
+      "family": "Liu",
+      "given": "Y."
+    },
+    {
+      "family": "Marks",
+      "given": "R."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "volume": "99",
+  "page": "162503",
+  "DOI": "10.1103/PhysRevLett.99.162503",
+  "URL": "https://doi.org/10.1103/PhysRevLett.99.162503",
+  "note": "verified 2026-12-27 on the arXiv API record 0709.0567 (title, journal reference Phys. Rev. Lett. 99:162503, 2007, DOI). First 4 of 26 authors transcribed."
+}

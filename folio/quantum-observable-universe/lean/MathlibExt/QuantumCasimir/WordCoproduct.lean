@@ -16,7 +16,7 @@ coproduct `cp : V → V ⊗ V` is defined on words by
 
 The second statement is what the coproduct rules of the R-matrix rest on.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Prop. 1.2.3, §4.2
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Prop. 1.2.3, §4.2
 -/
 
 open TensorProduct
