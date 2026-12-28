@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3613",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "N28 says that gravity's time and the twist clock read the same label",
+  "decides": "Should N28 say that gravity's time reads the twist clock?",
+  "statement": "N28 gains the statement that the theta-part of dx is the quantum Casimir less its vacuum value, that for q > 1 it and the twist each determine the spin label, and that the diagonal loop need not be timelike. Both real forms stay listed, with no preference. Added to the open draft pull request; nothing is merged.",
+  "topics": [
+    "named-choices",
+    "gravity"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:gravity-on-cover-thread",
+      "name": "Gravity on the universal cover thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add the link",
+      "chosen": true
+    },
+    {
+      "label": "Add it and prefer SU_q(2)",
+      "chosen": false
+    },
+    {
+      "label": "Leave it out",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV6bEyAeKcepPpQBvys1uCr"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-3612"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "N28 says that gravity's time and the twist clock read the same label",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "gravity-on-cover-thread",
+        "displayName": "Gravity on the universal cover thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
