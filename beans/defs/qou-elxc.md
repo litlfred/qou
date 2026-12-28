@@ -17,7 +17,7 @@ Pages: braids-and-knots/hecke-normal-form-completion, mass-habiro-plancherel/bri
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at c3c80005317c, two clauses open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at b087f638d44d); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -41,3 +41,7 @@ Small, no signature waits on them: in the depth-omega page say "every sequence o
 `Z/n`. In item 2 of the divided-power page the series needs `p^n` different from 1, and the recurrence is over `Z[p, z]`.
 `motivic-perpetual-obstruction-euler` cites "summary item 6" of the Kummer tower, whose summary has four items. In the Kummer page the
 two vanishing statements for a curve and for `H^2(S, O_S)` are standard and not in Lean; the author note should say so.
+
+Settled at b087f638d44d, no open clause. I read the difference from c3c80005317c: the introduction says that no single surreal grade
+records the perpetual obstruction, the unsupported sentence on crystal traversal is removed, and the four small points are done. No Lean
+file of this bean changed. The removal is on the page of an unchanged statement, so it belongs on the owner's card.
