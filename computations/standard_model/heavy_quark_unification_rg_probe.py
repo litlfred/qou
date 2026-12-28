@@ -834,9 +834,10 @@ def _derive_qou_scales_and_couplings(
     # Closed-form Cardano/Vieta electroweak VEV, M_W, M_Z, and alpha_EM(M_Z)
     h_hab = q2 / (eight * pi)
     t_em = qv * _qbal(9, qv) * _qbal(10, qv) + two / (three * pi)
-    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    # Form-C alpha cubic (owner tap "Move them all to Form C", 2026-12-27): the Form-B coefficient
+    # h^2 H minus c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi), q^-2 = (1 - hbar_q)^2.
     alpha_em_0 = _solve_real_cubic_closed_form(
-        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab - h_hab * (mp.zeta(3) - mp.polylog(3, (1 - hb) ** 2)) / (8 * mp.pi), -h_hab, -t_em, one, two / t_em
     )
     inv_aem_0 = one / alpha_em_0
 

@@ -10,6 +10,13 @@ so the F column carries ~8 digits; D and B_D are exact negations of the 10-digit
 Run from the repository root (after f10h_fidelity_chart_probe.py):
     python3 computations/probes/mtower/f10i_defect_sign_probe.py
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import re
 import sys
 from pathlib import Path
