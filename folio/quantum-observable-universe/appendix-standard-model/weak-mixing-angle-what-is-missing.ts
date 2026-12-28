@@ -18,6 +18,7 @@ export default remark({
     "prop:fermi-pair-wedge",
     "prop:jimbo-braiding-commutes-with-coproducts",
     "prop:weak-charge-lengths",
+    "prop:one-more-strand-symmetry",
     "prop:stokes-area-on-bring",
     "prop:weak-triplet-quadratic-extension",
     "prop:qou-canonical-action",
