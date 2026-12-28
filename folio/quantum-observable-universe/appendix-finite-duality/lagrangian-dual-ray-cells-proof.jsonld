@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-lagrangian-dual-ray-cells",
     "papers/quantum-observable-universe/blocks/prop-lagrangian-dual-function"
   ],
+  "leanRef": "qou:QOU.Optimization.EDMultiplier.lagrangian_dual_ray_cells",
   "text": "lagrangian-dual-ray-cells-proof.md",
   "provenance": "authored"
 }

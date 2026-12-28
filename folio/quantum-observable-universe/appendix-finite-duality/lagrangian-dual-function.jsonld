@@ -26,7 +26,7 @@
     "concavity",
     "ordered-ring"
   ],
-  "leanRef": "qou:QOU.Optimization.LagrangianCollisionFlow.step_shrinks_distance",
+  "leanRef": "qou:QOU.Optimization.LagrangianCollisionFlow.lagrangian_dual_function",
   "text": "lagrangian-dual-function.md",
   "provenance": "authored"
 }

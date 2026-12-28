@@ -157,4 +157,33 @@ theorem light_cone (adj : ι → ι → Prop) (F : (ι → α) → (ι → α))
 
 end LightCone
 
+/-- **Cascades end, and changes spread one step at a time**, every item of `prop:cascade-termination-light-cone`. With a
+potential: (1) every state reaches a stable one, (2) a stable state admits no first move, (3) no cascade is infinite and
+(5) a cascade from `s` has at most `E s` moves. (4) The light cone of a local update. (6) On a finite set a potential
+exists exactly when no cascade returns, in particular when every move goes down in a strict order. -/
+theorem cascade_termination_light_cone {S : Type*} (step : S → S → Prop) :
+    (∀ E : S → ℕ, (∀ s t, step s t → E t < E s) →
+      (∀ s, ∃ t, Relation.ReflTransGen step s t ∧ Stable step t) ∧
+      (∀ f : ℕ → S, (∀ k, step (f k) (f (k + 1))) → ∀ k, E (f k) + k ≤ E (f 0)) ∧
+      (¬ ∃ f : ℕ → S, ∀ k, step (f k) (f (k + 1))) ∧
+      ∀ (f : ℕ → S) (n : ℕ), (∀ k < n, step (f k) (f (k + 1))) → E (f n) + n ≤ E (f 0) ∧ n ≤ E (f 0)) ∧
+    (∀ s, Stable step s → (∀ t, Relation.ReflTransGen step s t → t = s) ∧ ∀ t, ¬ Relation.TransGen step s t) ∧
+    (∀ {ι α : Type*} (adj : ι → ι → Prop) (F : (ι → α) → (ι → α)),
+      (∀ x y i, (∀ j, adj i j → x j = y j) → F x i = F y i) → ∀ (D : ι → Prop) (x y : ι → α),
+        (∀ i, ¬ D i → x i = y i) → ∀ t i, ¬ Reach adj D t i → F^[t] x i = F^[t] y i) ∧
+    ∀ [Finite S], ((∃ E : S → ℕ, ∀ s t, step s t → E t < E s) ↔ ∀ s, ¬ Relation.TransGen step s s) ∧
+      ∀ (lt : S → S → Prop) [IsStrictOrder S lt], (∀ s t, step s t → lt t s) →
+        ∃ E : S → ℕ, ∀ s t, step s t → E t < E s := by
+  refine ⟨fun E hE => ⟨exists_stable_of_potential step E hE, potential_drop step E hE,
+      fun ⟨f, hf⟩ => no_infinite_cascade step E hE f hf, fun f n hf => ?_⟩, fun s hs => ⟨fun t h => ?_, fun t h => ?_⟩,
+    fun adj F hloc D x y => light_cone adj F hloc D x y,
+    ⟨exists_potential_iff step, fun lt _ => exists_potential_of_strictOrder step lt⟩⟩
+  · have := cascade_length_le step E hE f n hf
+    exact ⟨this, by omega⟩
+  · rcases h.cases_head with h' | ⟨u, hu, _⟩
+    · exact h'.symm
+    · exact absurd hu (hs u)
+  · obtain ⟨u, hu, _⟩ := Relation.TransGen.head'_iff.1 h
+    exact hs u hu
+
 end QOU.Optimization.ChainReaction
