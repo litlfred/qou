@@ -18,6 +18,13 @@
     "papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges",
     "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
     "papers/quantum-observable-universe/blocks/prop-strand-order-coupling-ratio",
+    "papers/quantum-observable-universe/blocks/prop-label-trading-one-factor",
+    "papers/quantum-observable-universe/blocks/prop-exchange-from-trace-action",
+    "papers/quantum-observable-universe/blocks/prop-kz-flat-every-n",
+    "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-theorem",
+    "papers/quantum-observable-universe/blocks/prop-dirac-power-expansion",
+    "papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi",
+    "papers/quantum-observable-universe/blocks/prop-fermi-pair-wedge",
     "papers/quantum-observable-universe/blocks/prop-jimbo-braiding-commutes-with-coproducts",
     "papers/quantum-observable-universe/blocks/prop-weak-charge-lengths",
     "papers/quantum-observable-universe/blocks/prop-stokes-area-on-bring",
@@ -29,7 +36,8 @@
   "interprets": "papers/quantum-observable-universe/blocks/prop-weak-mixing-bidoublet",
   "cites": [
     "references/watts1997",
-    "references/farkas-kra1992"
+    "references/farkas-kra1992",
+    "references/witten1989"
   ],
   "tags": [
     "electroweak",

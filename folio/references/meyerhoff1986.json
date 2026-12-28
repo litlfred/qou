@@ -9,10 +9,11 @@
       "given": "Robert"
     }
   ],
-  "container-title": "Low dimensional topology and Kleinian groups (Warwick and Durham 1984)",
+  "container-title": "Low-dimensional Topology and Kleinian Groups (Coventry/Durham, 1984)",
   "collection-title": "London Mathematical Society Lecture Note Series",
   "volume": "112",
-  "page": "217-239",
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
   "issued": {
     "date-parts": [
       [
@@ -20,5 +21,5 @@
       ]
     ]
   },
-  "note": "Checked against zbMATH (Zbl 0622.57008): title, author, volume, pages and year on 2026-12-27. Not ingested into library/."
+  "page": "217-239"
 }

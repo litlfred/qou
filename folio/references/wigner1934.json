@@ -10,9 +10,6 @@
     }
   ],
   "container-title": "Physical Review",
-  "volume": "46",
-  "issue": "11",
-  "page": "1002-1011",
   "issued": {
     "date-parts": [
       [
@@ -20,6 +17,10 @@
       ]
     ]
   },
-  "DOI": "10.1103/physrev.46.1002",
-  "note": "Checked against Crossref (doi:10.1103/physrev.46.1002) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+  "volume": "46",
+  "issue": "11",
+  "page": "1002-1011",
+  "DOI": "10.1103/PhysRev.46.1002",
+  "URL": "https://doi.org/10.1103/PhysRev.46.1002",
+  "note": "Title, volume, issue, pages, date (1 Dec 1934) and DOI verified 2026-12-27 on the Scilit record; the APS issue index (journals.aps.org/pr/issues/46/11) lists the paper. The APS abstract page itself was not reachable from this session."
 }

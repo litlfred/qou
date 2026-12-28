@@ -10,8 +10,6 @@
     }
   ],
   "container-title": "Compositio Mathematica",
-  "volume": "4",
-  "page": "276-284",
   "issued": {
     "date-parts": [
       [
@@ -19,6 +17,8 @@
       ]
     ]
   },
+  "volume": "4",
+  "page": "276-284",
   "URL": "http://www.numdam.org/item/CM_1937__4__276_0/",
-  "note": "Checked against Numdam (CM_1937__4__276_0) on 2026-12-27: title, author, journal, volume and pages. Not ingested into library/."
+  "note": "Metadata verified 2026-12-27 on Numdam (numdam.org/item/CM_1937__4__276_0/); no DOI is registered there. Open access on Numdam."
 }

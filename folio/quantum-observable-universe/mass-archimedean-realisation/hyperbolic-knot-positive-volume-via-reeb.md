@@ -1,6 +1,6 @@
-The Garside element $\Delta_3$ and the Borromean braid $(\sigma_1\sigma_2^{-1})^3$ form non-torus Reeb-flow trajectories with positive hyperbolic volume.
+The Borromean braid $(\sigma_1\sigma_2^{-1})^3$ forms a non-torus Reeb-flow trajectory with positive hyperbolic volume. The Garside element $\Delta_3$ does not: its closure is the Hopf link, and its volume is zero.
 
-The Garside flow swaps the red and blue tubes across three sub-intervals. It crosses between the two Heegaard tori. Its complement is not Seifert-fibered, and its JSJ decomposition contains a hyperbolic piece with a strictly positive Bloch–Wigner sum.
+The Garside flow swaps the red and blue tubes across three sub-intervals and crosses between the two Heegaard tori. Crossing between the tori does not make the closure hyperbolic. The braid $\Delta_3 = \sigma_1\sigma_2\sigma_1$ is conjugate to $\sigma_1^2\sigma_2$, and removing the single crossing $\sigma_2$ by a Markov move leaves $\sigma_1^2$, whose closure is the Hopf link. The complement of the Hopf link is $T^2 \times (0,1)$. It is Seifert-fibered, and its JSJ decomposition has no hyperbolic piece.
 
 The Borromean braid traces the Borromean rings. Their complement is [two regular ideal octahedra](#thm:borromean-complement), and its hyperbolic volume is $V_{\mathrm{hyp}} = 8\,G$.
 

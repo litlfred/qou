@@ -10,4 +10,5 @@ export default proof({
     "thm:kummer-bloch-wigner-identity",
   ],
   cites: ["ratcliffe"],
+  citedSteps: [{ cite: "ratcliffe" }],
 });

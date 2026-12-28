@@ -24,7 +24,9 @@ open Real Filter Topology QOU.Knot.FigureEightVolume QOU.Knot.WhiteheadInner
 /-- **van der Veen, Lemma 5 and the main theorem for at least two belts.** For `b ≥ 2`, every
 `a ∈ ℤ` and `c, d ≥ 0`, along the odd numbers `N = 2M + 1`,
 `J_N(W_{a,b,c,d})(e^{2πi/N}) = E' N^b exp((Vol + i CS) N/(2π)) (1 + o(1))` with the constant
-`E' = constMany a c d ≠ 0`. For even `N` the value is zero (`lemma_1_even`). -/
+`E' = constMany a c d ≠ 0`. For even `N` the value is zero (`lemma_1_even`).
+
+Cited result: arxiv-math-0611181v2#theorem:1 -/
 theorem main_theorem_many_belts (a : ℤ) {b : ℕ} (hb : 2 ≤ b) (c d : ℕ) :
     Tendsto (fun M : ℕ => chainJones (rootPoint (2 * M + 1)) (2 * M + 1) a b c d
         / (((2 * M + 1 : ℕ) : ℂ) ^ b * lead (2 * M + 1) a c d))

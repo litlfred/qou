@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-nucl-th-0501044v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "f4e73e2cbfb26ef7545ebf205d46c302102a76db3d5ccb5e585416de693311ec",
+  "file": "nucl-th-0501044v2.pdf"
+ },
+ "provenance": {
+  "title": "NT@UW-04-030 Comparison of Nucleon Form Factors from Lattice QCD Against the Light Front Cloudy Bag Model and Extrapolation to the Physical Mass Regime",
+  "authors": "Hrayr H. Matevosyan",
+  "arxiv": {
+   "id": "nucl-th/0501044",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "25 May 2005"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

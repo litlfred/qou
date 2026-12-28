@@ -12,10 +12,11 @@
   ],
   "label": "lem:tower-pair-equality-fixed-level",
   "kind": "lemma",
-  "title": "Pair-contribution equality at a fixed jet level: $z^2 \\sum_{(i,j) \\in \\mathcal{P}_n} \\Phi_q(|\\hat V_i^{(n)} \\hat V_j^{(n)}|)$ is an exact identity",
+  "title": "Pair-contribution equality at a fixed jet level: $-z^2 \\sum_{(i,j) \\in \\mathcal{P}_n} \\mathrm{Li}_2^q(-|\\hat V_i^{(n)} \\hat V_j^{(n)}|)$ is an exact identity",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-vhat-pair-commutation-trace",
-    "papers/quantum-observable-universe/blocks/prop-markov-pair-z2"
+    "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"
   ],
   "cites": [
     "references/kassel1995",

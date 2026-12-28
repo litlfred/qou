@@ -7,6 +7,13 @@ This probe (1) checks the closed form against the H_{3A} character sum where tha
 Phi_q form on p, n, 2H, 4He, and (3) times the closed form on 56Fe, 208Pb, 238U.
 No measured value is used. Run: python3 computations/probes/heavy_atoms/convention_d_tower_heavy_atoms.py
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 import time
 from pathlib import Path

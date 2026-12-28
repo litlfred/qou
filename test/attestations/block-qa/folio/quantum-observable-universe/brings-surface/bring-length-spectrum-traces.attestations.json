@@ -90,6 +90,22 @@
         },
         "reviewed_tree": "9c9ce26c1f006a4b3ee15bcc967e930cc18b7f0a",
         "evidence": "Re-read after a wording change: the groups are taken modulo plus or minus 1, and the proof of W writes gamma = 1 + sqrt5 mu, as systole_witness_nrd and second_witness_nrd do in doubled coordinates. T is takeuchi_lambda_eq and takeuchi_signs; C5 is trace_congr_five; C2 is trace_ne_one_mod_two; S is systole_trace_min; P is principal_traces with dbl_cong, eq_sign_of_conj_trace and conj_trace_le. The identification with Bring's surface group is cited."
+      },
+      {
+        "field_hash": {
+          "md": "728260c2bbc5",
+          "ts": "7a4d4e14d1e3",
+          "lean": "6875a5ca0840",
+          "lean_statement": "23c434386f47"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e99540b4640a211e617ff50f2c31da4410bc376f",
+        "evidence": "The Lean reference names one theorem that states every part of the page; page, proof and Lean compared part by part"
       }
     ],
     "proof-substantive": [

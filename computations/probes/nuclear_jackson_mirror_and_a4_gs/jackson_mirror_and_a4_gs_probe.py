@@ -6,7 +6,7 @@ Pre-registration: PREREGISTRATION.md (committed prior to computing any number).
 Lean companion: QOU/Nuclear/K2TensorSquareGGMGauge.lean.
 
 Zero free parameters, zero CODATA alpha, zero float64. Uses proton-pinned q_0 = q_at(80),
-Form-B derived alpha_q(q_0), CAL-1 m_e, derived m_p(q_0), and CAL-3 m_pi.
+Form C derived alpha_q(q_0), CAL-1 m_e, derived m_p(q_0), and CAL-3 m_pi.
 """
 from __future__ import annotations
 
@@ -43,12 +43,14 @@ def fmt50(x: mpf) -> str:
     return mp.nstr(x, 50, strip_zeros=False)
 
 
-def alpha_form_b_at(qv: mpf, dps: int = 80) -> mpf:
-    """Form-B Bring-surface derived alpha_q(q) = (q [9]_q [10]_q + 2/(3 pi))^-1."""
-    q9 = q_int_at(9, q=qv, dps=dps)
-    q10 = q_int_at(10, q=qv, dps=dps)
-    alpha_inv = qv * q9 * q10 + mpf(2) / (mpf(3) * mp.pi)
-    return mpf(1) / alpha_inv
+def alpha_form_c_at(qv: mpf, dps: int = 80) -> mpf:
+    """Bring-surface alpha_q(q) on the Form C cubic, at dps digits. Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger).
+    Was the tree-only Form B (q [9]_q [10]_q + 2/(3 pi))^-1 until 2026-12-27."""
+    from alpha_em_form_c import alpha_form_c
+
+    with mp.workdps(dps):
+        a = alpha_form_c(qv)
+    return a
 
 
 def derived_mp_mev(qv: mpf, me: mpf, dps: int = 80) -> mpf:
@@ -79,7 +81,7 @@ def main() -> int:
         me = mpf(M_E_MEV_STR)
         mpi = +M_PI_PM_MEV_VALIDATION
         mp_q0 = derived_mp_mev(q0, me, dps=80)
-        alpha_q0 = alpha_form_b_at(q0, dps=80)
+        alpha_q0 = alpha_form_c_at(q0, dps=80)
 
         wb = WitnessBuilder(
             "jackson-mirror-and-a4-gs",
@@ -93,7 +95,7 @@ def main() -> int:
         )
         wb.add_parameter("workdps", 80)
         wb.add_parameter("q0_proton_50dps", fmt50(q0))
-        wb.add_parameter("alpha_FormB_inv_q0", fmt50(mpf(1) / alpha_q0))
+        wb.add_parameter("alpha_FormC_inv_q0", fmt50(mpf(1) / alpha_q0))
         wb.add_parameter("m_p_derived_MeV", fmt50(mp_q0))
         wb.add_parameter("m_pi_CAL3_MeV", fmt50(mpi))
 

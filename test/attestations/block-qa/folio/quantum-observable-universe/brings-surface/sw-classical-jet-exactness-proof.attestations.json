@@ -257,6 +257,22 @@
         "severity": "minor",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean declaration names were removed from the prose and '(positive)' was added before 'involution numbers'; the binding period is still compared only at q = 1, so gap (2) remains. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Lean is genuine and sorry-free: `fresidue_fderiv` (t⁻¹ coefficient of a termwise derivative is 0, generic ring) composed with the residue-sum hypothesis. Two gaps: (1) the local model iterates t-derivatives (`jet`), not z-derivatives; at a branch point z = z_c + t² the correct operator is `ddz` (residue slot e = −2). The conclusion only needs exactness, so this is notational. (2) The md states the binding period as (1/m)Σ_λ dim_q(λ); Lean and prf compare against I(m)/m, the q = 1 value. The statement's q-generic claim is therefore proved only at q = 1 (any nonzero target suffices, but positivity of Σ dim_q at q₀ is not cited). The prf's exactness and Stokes argument is correct."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "008338eeda2c",
+          "ts": "00e2e185453e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ac08ba0bf0aa93c897a5fb5b7ef13f29e4980111",
+        "evidence": "Lean QOU.Transcendental.BringsSurface.classical_jet_exactness compiled with standard axioms (propext, Classical.choice, Quot.sound); its four parts match exactness, residues, periods over cycles and the comparison with I(m)/m."
+      }
     ]
   }
 }

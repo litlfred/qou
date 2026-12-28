@@ -14,16 +14,14 @@
   "kind": "remark",
   "title": "Geometric realisation of $\\mathrm{Cl}_3(2\\pi/5)$ as a Bring-natural depth-3 invariant",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-joint-galois-braid-action",
     "papers/quantum-observable-universe/blocks/rem-transcendental-accounting",
-    "papers/quantum-observable-universe/blocks/thm-complex-volume-rogers"
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume"
   ],
   "cites": [
     "references/bloch2000",
     "references/kontsevich1995",
     "references/zagier1986",
-    "references/zhao2010-standard-relations",
-    "references/neumann2004"
+    "references/zhao2010-standard-relations"
   ],
   "tags": [
     "tier:S",
