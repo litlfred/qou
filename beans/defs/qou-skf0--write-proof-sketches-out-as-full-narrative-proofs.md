@@ -8,7 +8,7 @@ tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-28T03:45:38Z
+updated_at: 2026-12-28T04:10:08Z
 parent: qou-uisz
 ---
 
@@ -178,3 +178,19 @@ The other chapters stay free.
 
 
 Correction: there is no 'origin' chapter. The five origin/main:… paths above are folio/speculative-open-problems/q-geometric-langlands/.
+
+
+
+## 2026-12-28 04:10Z first slice status (session_01Qmmkt96R8sZagXRxRgRnJo)
+Five are proved, with Lean and narrative proofs, on the unpushed branch claude/langlands-sketches (backup in /mnt/project-files/proof-sketches/): q-hecke-eigenvalue, q-oper-hecke, q-gl-obstruction-calc, mi-sw-abelianisation and p1-spectral-sobolev. All five statements changed, and the owner card about opening the PR is pending. qou-mgbh and qou-9li9 close with that merge.
+Three stay sketches:
+- q-gl-classical-limit and q-gl-fiber-functor need an open construction; the missing step is recorded in each block.
+- qou-obstruction-reduction rests on the open Wigner axiom.
+
+## 2026-12-28 04:10Z second slice claimed (same session)
+- information-theory/gravity-spectral-prefactor-proof.ts
+- mass-habiro-plancherel/calibration-cohomology-alignment-proof.ts
+- mass-habiro-plancherel/chirality-residue-mass-term-proof.ts
+- mass-habiro-plancherel/unified-curvature-rank-mass-formula-proof.ts
+- predicted-spectra/em-coupling-bring-zero-mode-proof.ts
+- predicted-spectra/photon-ir-zero-mode-bring-proof.ts
