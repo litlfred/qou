@@ -134,3 +134,18 @@ framing is removed (§8)". Still open: why the charge is a character, i.e. why i
 with #21329 (`prop:categorical-linking-operation`): a general linking rule on H_n(q), n ≥ 2, does not survive the
 trace, so linearity must come from a character. Cross-check still to run: #21216's positivity bit against the T(2,8)
 rung of §3.
+
+## 10. Update 2026-12-28: rung against positivity bit, and what forces stacking
+
+Owner tap 2026-12-28 21:13:50Z, "Add to PR 20390, ready". Lean: `QOU/StandardModel/RungPositivityCompat.lean` (no
+sorry; Mathlib only).
+- **Cross-check with #21216** (`prop:ckm-coupling-line-positivity-bit`). The rung rule marks the line −u; the
+  positivity bit with orientation o = ±1 marks e with t·e = o, where t is the weak offset. `rung_eq_positivity_iff`:
+  they agree for some orientation exactly when u·t = ±1. For each t, two of the four u pass (`two_compatible`). So the
+  rules are compatible, neither implies the other, and together they fix the electron's C₅ charge up to the
+  orientation. They give the same texture.
+- **Stacking.** #21329 (`prop:categorical-linking-operation`, item 3): linking adds up after the trace exactly when the
+  braiding is a scalar. Axiom 5 makes it a scalar on Λ²V (π ∘ β_{V,V} = −s⁻¹π). So a charge read through the Λ²V
+  channel adds up under stacking, which is derived. On the full fibre it does not. The last premise is restated as
+  "the C₅ charge is read through the Λ²V channel". The map ⟨−s⁻¹⟩ → ℤ/5 (the u of the bridge) stays free unless the
+  positivity bit is adopted.
