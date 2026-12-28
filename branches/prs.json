@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T02:15:03Z",
- "generatedBy": "preview-index.yml run 52207775219",
+ "generatedAt": "2026-12-28T02:17:22Z",
+ "generatedBy": "preview-index.yml run 52208003734",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,82 @@
   }
  },
  "prs": [
+  {
+   "number": 21143,
+   "title": "Call the muon relation the alternative CAL 2 pin on the proton page",
+   "stage": "draft",
+   "labels": [],
+   "head": "33b3a10eff4ff92ea187cabd2e04b6dc19dbd201",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-28T02:16:20Z",
+   "createdAt": "2026-12-28T02:16:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21141,
+   "title": "Butruille Theorem 1: the homogeneous nearly K\u00e4hler manifold S\u00b3 \u00d7 S\u00b3",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7ae64fe61e01cd9752f6c7ab090e9bb019b14e78",
+   "branch": "claude/project-thread-e5cdx0-nk20",
+   "updatedAt": "2026-12-28T02:15:32Z",
+   "createdAt": "2026-12-28T02:15:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21110,
+   "title": "One Lean theorem stating every item for ten pages (chirality roots, closed chains, quantum Hodge square, sign channel, Dirac propagator)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a47b117d63bda899edbbc981440f4f6dc765e9e5",
+   "branch": "claude/ten-more-pages-g0novz",
+   "updatedAt": "2026-12-28T02:15:12Z",
+   "createdAt": "2026-12-28T01:12:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21140,
+   "title": "One Lean theorem stating every item for nine pages: q-Laplacian, triad signs over commutative rings, shell collapse, Baer-*",
+   "stage": "draft",
+   "labels": [],
+   "head": "7717cbd337e7becb394df5082e0f08ec2c457668",
+   "branch": "claude/nine-pages-q-laplacian-g0novz",
+   "updatedAt": "2026-12-28T02:15:03Z",
+   "createdAt": "2026-12-28T02:15:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21139,
+   "title": "Remove the conjecture that 2/(3\u03c0) is a sum of knot volumes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "df68368da4334a041ae1dd8d058f849ea2e7ec89",
+   "branch": "claude/remove-knot-volume-sum-conjecture",
+   "updatedAt": "2026-12-28T02:15:02Z",
+   "createdAt": "2026-12-28T02:14:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
   {
    "number": 21128,
    "title": "Row F35: q\u2080 > 1 follows from the lepton and proton relations",
@@ -365,18 +441,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
-  },
-  {
-   "number": 21110,
-   "title": "One Lean theorem stating every item for ten pages (chirality roots, closed chains, quantum Hodge square, sign channel, Dirac propagator)",
-   "stage": "draft",
-   "labels": [],
-   "head": "a47b117d63bda899edbbc981440f4f6dc765e9e5",
-   "branch": "claude/ten-more-pages-g0novz",
-   "updatedAt": "2026-12-28T01:12:05Z",
-   "createdAt": "2026-12-28T01:12:03Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21100,
