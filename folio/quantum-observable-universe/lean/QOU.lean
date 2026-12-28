@@ -2767,6 +2767,7 @@ import QOU.BraidsAndKnots.Drinfeld.TwistAlgebra
 import QOU.BraidsAndKnots.ElectronLevelWord
 import QOU.BraidsAndKnots.ElectronPositronWrithe
 import QOU.BraidsAndKnots.ElectronWordCandidates
+import QOU.BraidsAndKnots.FakeDegreeParity
 import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
 import QOU.BraidsAndKnots.FigureEightJones

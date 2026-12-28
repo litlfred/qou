@@ -3362,6 +3362,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "majid2017-hodge-braided-fourier" },
   { id: "zampini2012-hodge-quantum-spheres" },
   { id: "freedman-gukelberger-hastings-trebst-troyer-wang2012" },
+  { id: "billey-konvalinka-swanson2020" },
   { id: "obuachalla2016" },
   { id: "landi-zampini2011" },
   { id: "chakraborty-pal2003" },
