@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/conj-qbeta-per-block-chi-closed-forms"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-qbeta-per-block-chi-closed-forms",
+  "leanRef": "qou:QCalculus.PerBlockTraceExtensions.per_block_extensions_every_item",
   "text": "qbeta-per-block-chi-closed-forms-extensions.md",
   "provenance": "authored"
 }
