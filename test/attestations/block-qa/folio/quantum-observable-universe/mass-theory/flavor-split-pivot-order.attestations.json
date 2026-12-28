@@ -57,6 +57,22 @@
         },
         "reviewed_tree": "731add82c10e9f0398eaa388ccfd335902354ac5",
         "notes": "(a) items 1-3 match perQuark_split_of_nucleon_ratioR/perQuark_split_pivotR, pivotSplit_bar_oddR/ansatz_eq_factorsR/ansatz_barR, ansatz_ne_pivotSplit/ansatz_numerator_factor/derivative_eval_one_of_sq_dvd; h²ħ_q t^{-1}=(t⁴−1)²(t²−1)/t⁷ under t²=q checked; derivative cm at t=1 checked. (b) 'h²ħ_q/√q, t=√q' -> 'h²ħ_q t^{-1}, t unit, t²=q, t>0 for real q>0' names the same quantity; all three statements are identities valid for either root, so nothing weakened; Lean docstrings: dropped q-form f(q^{-1})=−q²f(q) was an abuse of f, the t-form is kept; c=±6 -> c=∓6 is a correct sign fix (ρ=q^k gives −6(t^m−1)/(t^m+1)) matching the md; 'M ∝ T^s, T the restricted trace, ρ=q^{2s} since T_p=q²T_n' restores the reason. Renames K->R, h->hab/hsplit/hdvd, e->hinvq/hinvt, g->cof, m_p->M_p, T³->I₃ are binder/label renames, statements unchanged. (c) independent table: q,t,h,ħ_q,μ_u/μ_d/μ_avg,U,D,A,ρ,g,f,c,m,k,M_p/M_n,T,I₃,s,R,K,X,w,u/e₁,a,b each one meaning; earlier m/T/f/g/K clashes are gone. (d) remark with no proof file; item 3 gives the reason (triple zero of the ansatz vs simple zero of every pivot split at t=1). Advisory: binder p (polynomial over ℚ, derivative_eval_one_of_sq_dvd) vs subscript p (proton, M_p, T_p), and Polynomial.C vs 'convention C' in Scope — not confusable in context; 'a unit' in the md intro names no ring (harmless). Lean not rebuilt by this reviewer (no local Mathlib oleans)."
+      },
+      {
+        "field_hash": {
+          "md": "2adb2b871848",
+          "ts": "6d057ff0f017",
+          "lean": "5d31b4ace83b",
+          "lean_statement": "24023ecd2512"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e93b5c4d5be33aa041f2d40701689bb1c3c7dcf4",
+        "evidence": "Independent re-review at 8ec35e8868 (confirms earlier PASS). Read .md, .ts and lean/QOU/EightfoldWay/PivotSplitOrder.lean. Item 1 = perQuark_split_of_nucleon_ratioR (CommRing; A, 1+rho units; 2(D-U)/(U+D) = (D-U)*2*inverse(U+D)) and pivot form perQuark_split_pivotR with rho=q^2. Item 2 = pivotSplit_bar_oddR (q, 1+q^2 units) and ansatz_barR (t unit): f(t^-1) = -t^4 f(t); ansatz_eq_factorsR confirms f = h^2 hbar_q t^-1 with h=(t^4-1)/t^2, hbar_q=(t^2-1)/t^2. Item 3 = ansatz_ne_pivotSplit over Q[X]: (X-1)^3 factor via ansatz_numerator_factor, derivative at 1 of C c (X^m-1) X^7 is c*m != 0. Coverage paragraph rho=q^{+-k}, m=2k, c=-+6 checked by hand. No overclaim: scope limited to additive strands with power-of-q ratio, matching Lean header Scope. Letters: t unit with t^2=q, q, rho, c, m, k (exponent only) each single meaning; no measured value. Sorry-free."
       }
     ]
   }

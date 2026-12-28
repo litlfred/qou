@@ -56,6 +56,22 @@
         },
         "reviewed_tree": "99e7d439050b5de9c1e24b4e714fdb25cfaa4bd6",
         "evidence": "The four items are unchanged and agree with QOU.Brings.GraphRamanujan.ramanujan: the polynomial identity for A, the eigenvalues on vectors of sum 0, constancy of the eigenvectors for 4, and |u|^2 = 1/3 for the roots of 1 - mu u + 3u^2. Only the commentary changed: the Euler product over primitive closed walks is now a proved proposition instead of a citation."
+      },
+      {
+        "field_hash": {
+          "md": "c857cfb44296",
+          "ts": "1c865424f63b",
+          "lean": "a97ceb00b4a7",
+          "lean_statement": "28f06086a028"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e93b5c4d5be33aa041f2d40701689bb1c3c7dcf4",
+        "evidence": "Independent re-review at 8ec35e8868 of the two earlier FAIL reasons, both fixed. (1) Orthogonality step restored in the .md: an eigenvector for mu != 4 is orthogonal to the all-ones vector (A symmetric, row sums 4), so its entries sum to 0 and item (2) applies; with item (3) (eigen_four_const) this gives connected + Ramanujan; correct and matches the hsum hypothesis of eigen_mean_zero/ramanujan. (2) Lean docstrings now read r>0, r^2=k, k+1=4, matching the .md's (k+1)-regular, r^2=k, k=3. Statement items 1-4 match adj_annihilator/prod1-4 (Q(A)=56J), eigen_mean_zero + ramanujan (mu^2<=9 and 9<12), eigen_four_const, ihara_rh/ihara_factor_rh (|u|^2=1/3); -proof.md explains each step (Q(mu) v_i = 56 sum v; discriminant mu^2-12<0 forces y!=0, 6x=mu, x^2+y^2=1/3). Letters k, r, u, mu each single meaning; no q in block. Ihara-Bass factor cited to prop:ihara-bass-formula, not claimed proved here. Notes, not blocking: item 2 writes 12=(2 sqrt 3)^2 (the number sqrt 3, pre-existing); the Lean module docstring writes exponent |E|-|V| with |E| undirected (60) while the .md writes |E|/2-|V| with |E| directed, same value 30."
       }
     ],
     "proof-substantive": [
