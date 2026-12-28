@@ -21,8 +21,10 @@ open MeasureTheory Filter Topology Set
 
 open Complex.Faddeev in
 /-- On the upper half line the exponent falls linearly. -/
-theorem bent_high {c : ℝ} (c0 : 0.257 < c) (c1 : c < 0.2745) (crit : upperDer 2 (-1) (-1 + c * I) = 0) {K : ℝ}
-    (hK : K = Real.exp 54 + 8 * Real.exp 49) {M : ℝ} (hM : M = upper 2 (-1) (-1 + c * I)) {t : ℝ} {b : ℂ} (ht : 0 < t)
+theorem bent_high {c : ℝ} (c0 : 0.257 < c) (c1 : c < 0.2745) (crit : upperDer 2 (-1) (-1 + c * I) = 0) {s₀ : ℝ}
+    (h0 : 0 ≤ s₀) (h0' : s₀ ≤ 1 / 4) {K : ℝ}
+    (hK : K = Real.exp 54 + 8 * Real.exp 49) {M : ℝ}
+    (hM : M = upper 2 (-1) (-1 + c * I + s₀ * (-1 - I))) {t : ℝ} {b : ℂ} (ht : 0 < t)
     (t1 : 2 * Real.pi * t ≤ 1) (hr : 0 < b.re) (hb : b ^ 2 = t * I) {h₁ h₂ : ℝ} (e1 : h₁ = (t + c - 1 / 2) / (4 * b.re))
     (e2 : h₂ = (t + c) / (4 * b.re)) :
     ‖∫ y in Ioi h₂, powKernel 2 1 b (((-1 : ℝ) : ℂ) / b) (h₁ + y * I)‖ ≤ K * Real.exp 1 * Real.exp (M / t) * (10 * b.re⁻¹) := by
@@ -57,7 +59,7 @@ theorem bent_high {c : ℝ} (c0 : 0.257 < c) (c1 : c < 0.2745) (crit : upperDer 
     have hw : 2 * b * (h₁ + y * I) = 1 + b ^ 2 + (-1 + c * I + ((1 / 4 : ℝ) : ℂ) * (-1 - I) + s * (-1 + I)) := by
       rw [hb, eb, hs]; push_cast
       linear_combination (2 * β * (y : ℂ)) * I_sq + (1 + I) / 2 * f1' - (1 - I) / 2 * f2'
-    have B := (bent_left c0 c1 crit s0).2
+    have B := (bent_left c0 c1 crit h0 h0' s0).2
     rw [← hM] at B
     have im : (-1 + c * I + ((1 / 4 : ℝ) : ℂ) * (-1 - I) + s * (-1 + I)).im = c - 1 / 4 + s := by simp; ring
     have re : (-1 + c * I + ((1 / 4 : ℝ) : ℂ) * (-1 - I) + s * (-1 + I)).re = -(5 / 4) - s := by simp; ring

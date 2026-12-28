@@ -21,25 +21,24 @@ namespace Complex.StateAxis
 open MeasureTheory Filter Topology Set
 
 open Complex.StateHeight in
-/-- **The half line from the saddle `r = −1 + ic` to the lower right**, for the knot `5₂` at `ζ = −1/b`: the exponent is at most
-its value at `r`, and it decays linearly. -/
-theorem bent_right {c : ℝ} (c0 : 0 < c) (c1 : c < 0.2745) (crit : upperDer 2 (-1) (-1 + c * I) = 0) {s : ℝ} (hs : 0 ≤ s) :
+/-- **The half line from the saddle `r = −1 + ic` to the lower right**, for the knot `5₂` at `ζ = −1/b`: beyond a point near `r` the
+exponent is at most its value at this point, and it decays linearly. -/
+theorem bent_right {c : ℝ} (c0 : 0 < c) (c1 : c < 0.2745) (crit : upperDer 2 (-1) (-1 + c * I) = 0) {s₀ : ℝ} (h0 : 0 ≤ s₀)
+    (h1 : s₀ ≤ c / 2) {s : ℝ} (hs : s₀ ≤ s) :
     (0 ≤ (-1 + c * I + s * (1 - I)).im →
-      upper 2 (-1) (-1 + c * I + s * (1 - I)) ≤ upper 2 (-1) (-1 + c * I) - max (s - 1) 0) ∧
+      upper 2 (-1) (-1 + c * I + s * (1 - I)) ≤ upper 2 (-1) (-1 + c * I + s₀ * (1 - I)) - max (s - 1) 0) ∧
     ((-1 + c * I + s * (1 - I)).im ≤ 0 →
-      lower 1 (-1) (-1 + c * I + s * (1 - I)) ≤ upper 2 (-1) (-1 + c * I) - max (s - 1) 0) := by
+      lower 1 (-1) (-1 + c * I + s * (1 - I)) ≤ upper 2 (-1) (-1 + c * I + s₀ * (1 - I)) - max (s - 1) 0) := by
   have pi := Real.pi_pos
   have pi1 := Real.pi_gt_d2
   have re : ∀ s : ℝ, (-1 + c * I + s * (1 - I)).re = -1 + s := fun s => by simp
   have im : ∀ s : ℝ, (-1 + c * I + s * (1 - I)).im = c - s := fun s => by simp; ring
-  obtain ⟨M, hM⟩ : ∃ M, M = upper 2 (-1) (-1 + c * I) := ⟨_, rfl⟩
+  obtain ⟨M, hM⟩ : ∃ M, M = upper 2 (-1) (-1 + c * I + s₀ * (1 - I)) := ⟨_, rfl⟩
   rw [← hM]
   -- the part next to the saddle
   have V2 : (1 - I) ^ 2 = -2 * I := by linear_combination I_sq
-  have near : ∀ s : ℝ, 0 ≤ s → s ≤ c / 2 → ((1 - I) * upperDer 2 (-1) (-1 + c * I + s * (1 - I))).re ≤ 0 ∧
-      upper 2 (-1) (-1 + c * I + s * (1 - I)) ≤ M := fun s s0 s1 => by
-    rw [hM]
-    refine arc_max 2 (-1) (V := 1 - I) (L := c / 2) (by rw [V2]; simp) (by rw [crit]; simp) (fun s s0 s1 => ?_) s0 s1
+  have side : ∀ s : ℝ, 0 ≤ s → s ≤ c / 2 → 0 < (-1 + c * I + s * (1 - I)).im ∧
+      0 ≤ ((1 - I) ^ 2).im * Real.sin (Real.pi * (-1 + c * I + s * (1 - I)).re) := fun s s0 s1 => by
     rw [im, re, V2]
     refine ⟨by linarith, ?_⟩
     have : Real.sin (Real.pi * (-1 + s)) = -Real.sin (Real.pi * s) := by
@@ -47,7 +46,16 @@ theorem bent_right {c : ℝ} (c0 : 0 < c) (c1 : c < 0.2745) (crit : upperDer 2 (
     rw [this]
     have p := Real.sin_nonneg_of_nonneg_of_le_pi (x := Real.pi * s) (by positivity) (by nlinarith)
     simp; linarith
-  obtain ⟨n1, n2⟩ := near (c / 2) (by positivity) le_rfl
+  have near₀ : ∀ s : ℝ, 0 ≤ s → s ≤ c / 2 → ((1 - I) * upperDer 2 (-1) (-1 + c * I + s * (1 - I))).re ≤ 0 := fun s s0 s1 => by
+    refine (arc_max 2 (-1) (V := 1 - I) (L := c / 2) (by rw [V2]; simp) (by rw [crit]; simp) side s0 s1).1
+  have near : ∀ s : ℝ, s₀ ≤ s → s ≤ c / 2 → ((1 - I) * upperDer 2 (-1) (-1 + c * I + s * (1 - I))).re ≤ 0 ∧
+      upper 2 (-1) (-1 + c * I + s * (1 - I)) ≤ M := fun s s0 s1 => by
+    have mv : ∀ u : ℝ, -1 + c * I + s₀ * (1 - I) + u * (1 - I) = -1 + c * I + ((s₀ + u : ℝ) : ℂ) * (1 - I) := fun u => by
+      push_cast; ring
+    have := arc_max 2 (-1) (V := 1 - I) (z₀ := -1 + c * I + s₀ * (1 - I)) (L := c / 2 - s₀) (by rw [V2]; simp) (near₀ s₀ h0 h1)
+      (fun u u0 u1 => by rw [mv]; exact side _ (by linarith) (by linarith)) (s := s - s₀) (by linarith) (by linarith)
+    rwa [mv, add_sub_cancel, ← hM] at this
+  obtain ⟨n1, n2⟩ := near (c / 2) h1 le_rfl
   obtain ⟨p, hp⟩ : ∃ p, p = -1 + c * I + ((c / 2 : ℝ) : ℂ) * (1 - I) := ⟨_, rfl⟩
   have pr : p.re = -1 + c / 2 := by rw [hp, re]
   have pim : p.im = c / 2 := by rw [hp, im]; ring
@@ -77,9 +85,7 @@ theorem bent_right {c : ℝ} (c0 : 0 < c) (c1 : c < 0.2745) (crit : upperDer 2 (
   · rw [max_eq_right (by linarith), sub_zero]
     rcases le_total s (c / 2) with s2 | s2
     · refine ⟨fun _ => (near s hs s2).2, fun h => ?_⟩
-      rw [im] at h
-      have : s = 0 ∧ c = 0 := by constructor <;> linarith
-      linarith [this.2]
+      rw [im] at h; linarith
     · exact mid s s2 s1
   · refine ⟨fun h => ?_, fun _ => ?_⟩
     · rw [im] at h; linarith

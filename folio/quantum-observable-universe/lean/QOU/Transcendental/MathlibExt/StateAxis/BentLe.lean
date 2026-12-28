@@ -47,9 +47,10 @@ theorem bent_le {G : ℂ → ℂ → ℂ} (hG : IsPower 2 1 G) {c : ℝ} (c0 : 0
   simp only [ker]
   obtain ⟨R, hR⟩ : ∃ R, R = Real.exp (M / t) := ⟨_, rfl⟩
   have R0 : 0 < R := hR ▸ Real.exp_pos _
-  have p1 := bent_low c0 c1 crit hK hM ht t1 hr hb e1 e2
-  have p2 := bent_high c0 c1 crit hK hM ht t1 hr hb e1 e2
-  have p3 := bent_seg c0 c1 crit hK hM ht t1 hr hb e1 e2
+  have p1 := (bent_low c0 c1 crit le_rfl (by linarith) hK (by simpa using hM) ht t1 hr hb e1 e2).2
+  have p2 := bent_high c0 c1 crit le_rfl (by norm_num) hK (by simpa using hM) ht t1 hr hb e1 e2
+  have p3 := bent_seg c0 c1 crit le_rfl (by norm_num) hK (by simpa using hM) ht t1 hr hb e1 e2
+  rw [zero_div, sub_zero] at p1 p3
   rw [← hR] at p1 p2 p3 ⊢
   have hr' := hr
   obtain ⟨β, hβ⟩ : ∃ β, β = b.re := ⟨_, rfl⟩

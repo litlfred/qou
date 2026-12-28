@@ -21,11 +21,13 @@ open MeasureTheory Filter Topology Set
 
 open Complex.Faddeev in
 /-- On the segment the exponent is at most its value at the saddle. -/
-theorem bent_seg {c : ℝ} (c0 : 0.257 < c) (c1 : c < 0.2745) (crit : upperDer 2 (-1) (-1 + c * I) = 0) {K : ℝ}
-    (hK : K = Real.exp 54 + 8 * Real.exp 49) {M : ℝ} (hM : M = upper 2 (-1) (-1 + c * I)) {t : ℝ} {b : ℂ} (ht : 0 < t)
+theorem bent_seg {c : ℝ} (c0 : 0.257 < c) (c1 : c < 0.2745) (crit : upperDer 2 (-1) (-1 + c * I) = 0) {s₀ : ℝ}
+    (h0 : 0 ≤ s₀) (h0' : s₀ ≤ 1 / 4) {K : ℝ}
+    (hK : K = Real.exp 54 + 8 * Real.exp 49) {M : ℝ}
+    (hM : M = upper 2 (-1) (-1 + c * I + s₀ * (-1 - I))) {t : ℝ} {b : ℂ} (ht : 0 < t)
     (t1 : 2 * Real.pi * t ≤ 1) (hr : 0 < b.re) (hb : b ^ 2 = t * I) {h₁ h₂ : ℝ} (e1 : h₁ = (t + c - 1 / 2) / (4 * b.re))
     (e2 : h₂ = (t + c) / (4 * b.re)) :
-    ‖I * ∫ x in h₁..h₂, powKernel 2 1 b (((-1 : ℝ) : ℂ) / b) (x + h₂ * I)‖ ≤ K * Real.exp (M / t) * (8 * b.re)⁻¹ := by
+    ‖I * ∫ x in h₁..(h₂ - s₀ / (2 * b.re)), powKernel 2 1 b (((-1 : ℝ) : ℂ) / b) (x + h₂ * I)‖ ≤ K * Real.exp (M / t) * (8 * b.re)⁻¹ := by
   have pi := Real.pi_pos
   have K1 : Real.exp 54 ≤ K := by rw [hK]; linarith [Real.exp_pos 49]
   have K2 : 8 * Real.exp 49 ≤ K := by rw [hK]; linarith [Real.exp_pos 54]
@@ -48,21 +50,25 @@ theorem bent_seg {c : ℝ} (c0 : 0.257 < c) (c1 : c < 0.2745) (crit : upperDer 2
   have R0 : 0 < R := hR ▸ Real.exp_pos _
   rw [← hR]
   have len : h₂ - h₁ = (8 * β)⁻¹ := by rw [e1, e2]; field_simp; ring
+  have q0 : 0 ≤ s₀ / (2 * β) := by positivity
+  have q1 : s₀ / (2 * β) ≤ (8 * β)⁻¹ := by
+    rw [div_le_iff₀ (by positivity)]; field_simp; linarith
   rw [norm_mul, norm_I, one_mul]
   refine (intervalIntegral.norm_integral_le_of_norm_le_const (C := K * R) fun x hx => ?_).trans
-    (le_of_eq (by rw [len, abs_of_pos (by positivity)]))
-  have l : 0 < (8 * β)⁻¹ := by positivity
+    (mul_le_mul_of_nonneg_left (by rw [abs_of_nonneg (by linarith)]; linarith) (by positivity))
   rw [uIoc_of_le (by linarith)] at hx
   obtain ⟨s, hs⟩ : ∃ s, s = 2 * β * (h₂ - x) := ⟨_, rfl⟩
-  have s0 : 0 ≤ s := by rw [hs]; have : 0 ≤ h₂ - x := by linarith [hx.2]
-                        positivity
+  have s0 : s₀ ≤ s := by
+    have h3 : s₀ / (2 * β) ≤ h₂ - x := by linarith [hx.2]
+    rw [div_le_iff₀ (by positivity)] at h3
+    rw [hs]; linarith
   have s1 : s ≤ 1 / 4 := by
     have : 2 * β * (h₂ - x) ≤ 2 * β * (h₂ - h₁) := by gcongr; exact hx.1.le
     rw [hs]; linarith
   have hw : 2 * b * (x + h₂ * I) = 1 + b ^ 2 + (-1 + c * I + s * (-1 - I)) := by
     rw [hb, eb, hs]; push_cast
     linear_combination (2 * β * (h₂ : ℂ)) * I_sq + I * f2'
-  have B := (bent_left c0 c1 crit s0).1 s1
+  have B := (bent_left c0 c1 crit h0 h0' (h0.trans s0)).1 s0 s1
   rw [← hM] at B
   have im : (-1 + c * I + s * (-1 - I)).im = c - s := by simp; ring
   have re : (-1 + c * I + s * (-1 - I)).re = -1 - s := by simp; ring
