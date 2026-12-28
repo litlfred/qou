@@ -307,7 +307,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/e60cc03a97796f01f5bc3cca35364efeaf284d4d}{\texttt{e60cc03a9}})}
+\date{2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/dd655eb74aa920fba6d136d9a28d37a0c160cc07}{\texttt{dd655eb74}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/e60cc03a97796f01f5bc3cca35364efeaf284d4d}{\texttt{e60cc03a9}})}
+{\large 2026-12-28 (commit \href{https://github.com/litlfred/qou/commit/dd655eb74aa920fba6d136d9a28d37a0c160cc07}{\texttt{dd655eb74}})}
 \end{center}
 
 \vspace{0.8em}
@@ -821,7 +821,7 @@ The aether deformation parameter $q \in \mathbb{G}_m^{\mathrm{nt}}(k) =\allowbre
 
 These structures assemble into a $q$-deformed Geometric Langlands correspondence. The proposed equivalence is a $\mathbb{G}_m$-family of functors. The automorphic side consists of $q$-$\mathcal{D}$-modules on the moduli of $G_q$-bundles. The spectral side consists of quasi-coherent sheaves on the moduli of $q$-local systems for the Langlands dual $\check{G}_q$. The rigid fibre functor $\tau$ (fibre-functor rigidity) mediates the equivalence via Tannaka--Krein reconstruction. This family is well-defined on the non-torsion locus $\mathbb{G}_m^{\mathrm{nt}}$ but degenerates at roots of unity where $[n]_q = 0$. The perpetual obstruction (Kummer filtration) ensures the correspondence remains intrinsically non-torsion.
 
-\textbf{Relation to the established correspondence.} Nothing in this chapter is a proved Langlands result, and its main statement differs from the established theory in three places:
+\textbf{Relation to the established correspondence.} Apart from the correspondence for a \hyperref[thm:q-gl-betti-torus]{torus}, which is elementary, nothing in this chapter is a proved Langlands result, and its main statement differs from the established theory in three places:
 
 \begin{itemize}
   \item The quasi-coherent form of the spectral side is false already at $q = 1$: the correct target is ind-coherent sheaves with nilpotent singular support \cite{arinkin-gaitsgory2015}, and in that form the geometric Langlands conjecture has been proved \cite{gaitsgory-raskin2024-glc1}.
@@ -1001,15 +1001,15 @@ the conjecture: they compute the Yekutieli obstruction classes and
 exhibit them as the precise aether-theoretic measure of the failure
 of $d_q^2 = 0$.
 
-The section closes with two structural conjectures organised by this
-obstruction. The Conjecture: Kummer filtration on $q$-local systems
+The section then turns to the levels organised by this
+obstruction. The Proposition: Kummer filtration on $q$-local systems
 reads the Kummer reduction as the level-$n$ lifting obstruction of
 $q$-local systems through the brane tower, pinning the correspondence
 to the arithmetic locus where the quantum integer $[n]_q$ is nonzero.
-The Conjecture: Normalisation of the $q$-Langlands correspondence asks
-for the object that fixes the equivalence. Two propositions before it
-show that such a normalisation makes the equivalence unique, and that
-the fibre functor alone does not.
+Three propositions on the normalisation close the section. A normalised
+equivalence is unique, the fibre functor alone does not normalise it,
+and the last one names the datum that does: the functor that the
+normalising object represents.
 
 \begin{definition}[{$q$-Langlands dual group}]
   \label{def:q-langlands-dual}
@@ -1211,38 +1211,38 @@ It is linear because the tensor product is associative, and it is an equivalence
 An isomorphism from $T$ to the identity would give an isomorphism between $T(\mathbf{1}) = R_\lambda$ and $\mathbf{1} = R_0$. But $\lambda \neq 0$, so every morphism between these lines is zero, and in a non-zero ring zero is not invertible.
 \end{proof}
 
-\begin{conjecture}[{Normalisation of the $q$-Langlands correspondence}]
-  \label{conj:q-gl-fiber-functor}
-  \blockannot[drafted]{conj:q-gl-fiber-functor}{}{speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor.md}
-  \uses{conj:q-geometric-langlands, prop:normalised-linear-equivalence, prop:fibre-functor-not-normalisation}
-Assume the \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands conjecture}, and let $\mathbb{L}_q$ be linear for the Hecke action of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$. There is an object $\mathcal{P}_q$ of $\mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q}(X))$, constructed from the automorphic side alone, with
-\[
-  \mathbb{L}_q(\mathcal{P}_q) \simeq \mathcal{O}_{\mathrm{LocSys}_{\check{G}_q}(X)}.
-\]
+\begin{proposition}[{What fixes the normalisation of the $q$-Langlands correspondence}]
+  \label{prop:q-gl-fiber-functor}
+  \blockannot[compiled]{prop:q-gl-fiber-functor}{MathlibExt.ModuleCategoryRigidity.normalising_objects}{speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor.md}
+  \uses{prop:normalised-linear-equivalence}
+Let $\mathcal{A}$ be a monoidal category that acts on a category $\mathcal{D}$. An object $P$ of $\mathcal{D}$ is \emph{normalising} if there is a linear equivalence $L \colon \mathcal{D} \to\allowbreak{} \mathcal{A}$ with $L(P) \simeq \mathbf{1}$.
 
-At $q = 1$ the corresponding object is the vacuum Poincaré sheaf, which normalises the Langlands functor by its first Whittaker coefficient \cite{gaitsgory-raskin2024-glc1}.
+\begin{enumerate}
+  \item \emph{(Without an equivalence.) $P$ is normalising if and only if the functor $\mathcal{A} \to \mathcal{D}$, $E \mapsto E \cdot P$, is an equivalence.}
+  \item \emph{(How many there are.) Let $P$ be normalising. The normalising objects are the objects isomorphic to $E \cdot P$ for an invertible object $E$ of $\mathcal{A}$, and $E$ is unique up to isomorphism.}
+  \item \emph{(The action does not single one out.) For any two normalising objects some linear self-equivalence of $\mathcal{D}$ sends one to an object isomorphic to the other. So if $\mathcal{A}$ has an invertible object that is not isomorphic to $\mathbf{1}$, then every normalising object is sent by some linear self-equivalence to an object that is not isomorphic to it.}
+  \item \emph{(What singles one out.) Let $L \colon \mathcal{D} \to\allowbreak{} \mathcal{A}$ be an equivalence. Then $L(P) \simeq \mathbf{1}$ if and only if $P$ represents the functor $\mathcal{M} \mapsto\allowbreak{} \mathrm{Hom}(\mathbf{1}, L(\mathcal{M}))$, that is, $\mathrm{Hom}(P, \mathcal{M}) \simeq\allowbreak{} \mathrm{Hom}(\mathbf{1}, L(\mathcal{M}))$ naturally in $\mathcal{M}$.}
+\end{enumerate}
 
-\textbf{What follows.} Given $\mathcal{P}_q$, the equivalence is determined by its values:
-\[
-  \mathrm{Hom}\bigl(\mathcal{E},\, \mathbb{L}_q(\mathcal{M})\bigr)
-  \simeq
-  \mathrm{Hom}\bigl(\mathcal{E} \cdot \mathcal{P}_q,\, \mathcal{M}\bigr),
-\]
-where $\mathcal{E} \cdot \mathcal{P}_q$ is the Hecke action of $\mathcal{E} \in \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$. On underlying ordinary categories, two equivalences with the same normalisation are isomorphic by exactly one isomorphism that respects it (\hyperref[prop:normalised-linear-equivalence]{uniqueness}).
+\textbf{For the $q$-Langlands correspondence.} Assume the \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands conjecture} with $\mathbb{L}_q$ linear for the Hecke action of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$, and read the statement on underlying ordinary categories. A normalising object $\mathcal{P}_q$ exists, namely $\mathbb{L}_q^{-1}(\mathcal{O})$. By item 1 it can be recognised on the automorphic side alone. But by item 3 it cannot be constructed there from the category and the Hecke action alone, as soon as $\mathrm{LocSys}_{\check{G}_q}(X)$ has a line bundle that is not trivial. By item 4 the datum that is missing is the functor $\mathcal{M} \mapsto\allowbreak{} \Gamma(\mathbb{L}_q(\mathcal{M}))$. At $q = 1$ this functor is known on the automorphic side: it is the first Whittaker coefficient, and the vacuum Poincaré sheaf represents it \cite{gaitsgory-raskin2024-glc1}. For $q \neq 1$ the choice of such a functor is part of the data of the correspondence. In \hyperref[prop:q-gl-rank-one]{rank one} it is the choice of a point.
 
-\textbf{The fibre functor is not enough.} Compatibility with the Hecke action and with the fibre functor $\tau$ does not determine $\mathbb{L}_q$. Already for a torus, the tensor product with a character of non-zero weight respects both and is \hyperref[prop:fibre-functor-not-normalisation]{not isomorphic to the identity}.
-\end{conjecture}
+Given $\mathcal{P}_q$, the equivalence is \hyperref[prop:normalised-linear-equivalence]{determined up to a unique isomorphism}, and $\mathrm{Hom}(\mathcal{E}, \mathbb{L}_q(\mathcal{M})) \simeq\allowbreak{} \mathrm{Hom}(\mathcal{E} \cdot \mathcal{P}_q, \mathcal{M})$, because $\mathbb{L}_q(\mathcal{E} \cdot \mathcal{P}_q) \simeq\allowbreak{} \mathcal{E}$.
+\end{proposition}
 
-\begin{proof}[{Proof (sketch): Sketch: the normalisation determines the equivalence}]
-  \label{prf:q-gl-fiber-functor-sketch}
-  \blockannot[drafted]{prf:q-gl-fiber-functor-sketch}{}{speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor-proof.md}
-This is a sketch of how the normalisation determines the equivalence. The existence of $\mathcal{P}_q$ is open.
+\begin{proof}[{Proof (Lean verified): the normalising objects and the functor they represent}]
+  \label{prf:q-gl-fiber-functor}
+  \blockannot[drafted]{prf:q-gl-fiber-functor}{}{speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor-proof.md}
+A linear equivalence that sends $P$ to $\mathbf{1}$ is forced to send $E \cdot P$ to $E$. So it is the inverse of the functor $E \mapsto E \cdot P$, and all four items are statements about this functor. Write $o_P(E) = E \cdot P$.
 
-\textbf{Step 1: The spectral action.} At $q = 1$ the Hecke functors at all points of $X$ combine into an action of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}}(X))$ on the automorphic category \cite{gaitsgory-raskin2024-glc1}. The sketch assumes the same for $q$.
+\textbf{Item 1.} Let $L$ be linear with $L(P) \simeq \mathbf{1}$. Then $L(o_P(E)) \simeq\allowbreak{} E \otimes L(P) \simeq\allowbreak{} E$ naturally in $E$. So $L \circ o_P$ is isomorphic to the identity, and if $L$ is an equivalence, so is $o_P$. Conversely let $o_P$ be an equivalence. It is linear, by the associativity of the action. The inverse of a linear equivalence is linear: for an inverse $K$ of a linear equivalence $o$ the isomorphisms $E \cdot K(M) \simeq K(E \cdot M)$ are those that become the linearity of $o$ after $o$ is applied, and their coherence can be checked there, because $o$ is faithful. So the inverse of $o_P$ is a linear equivalence, and it sends $P \simeq \mathbf{1} \cdot P$ to $\mathbf{1}$.
 
-\textbf{Step 2: The normalisation.} If $\mathbb{L}_q$ is a linear equivalence and $\mathcal{P}_q =\allowbreak{} \mathbb{L}_q^{-1}(\mathcal{O})$, then $\mathbb{L}_q(\mathcal{E} \cdot \mathcal{P}_q) \simeq\allowbreak{} \mathcal{E}$ for every $\mathcal{E}$. So $\mathcal{P}_q$ generates the automorphic category under the action. Such an object exists for every $\mathbb{L}_q$. What is missing is a construction of it that does not use $\mathbb{L}_q$.
+\textbf{Item 2.} Let $E$ be invertible with inverse $E'$. The functor $F \mapsto F \otimes E$ is an equivalence with inverse $F \mapsto F \otimes E'$. Since $o_{E \cdot P}(F) \simeq\allowbreak{} (F \otimes E) \cdot P$, the functor $o_{E \cdot P}$ is a composite of equivalences, and $E \cdot P$ is normalising by item 1.
 
-\textbf{Step 3: Uniqueness.} Two equivalences that send $\mathcal{P}_q$ to $\mathcal{O}$ agree by the \hyperref[prop:normalised-linear-equivalence]{uniqueness of a normalised linear equivalence}.
+Conversely let $P'$ be normalising. Both $o_P$ and $o_{P'}$ are equivalences, so there are $E$ and $E'$ with $E \cdot P \simeq P'$ and $E' \cdot P' \simeq P$. Then $(E' \otimes E) \cdot P \simeq\allowbreak{} P \simeq\allowbreak{} \mathbf{1} \cdot P$, and because $o_P$ is an equivalence, $E' \otimes E \simeq \mathbf{1}$. In the same way $E \otimes E' \simeq \mathbf{1}$, from $o_{P'}$. So $E$ is invertible. If $E \cdot P \simeq F \cdot P$, then $E \simeq F$, again because $o_P$ is an equivalence.
+
+\textbf{Item 3.} Let $L$ and $L'$ be linear equivalences with $L(P) \simeq \mathbf{1}$ and $L'(P') \simeq \mathbf{1}$. Then $L'^{-1} \circ L$ is a linear self-equivalence, and it sends $P$ to $L'^{-1}(\mathbf{1}) \simeq P'$. For an invertible $E \not\simeq \mathbf{1}$ take $P' = E \cdot P$. It is normalising, and it is not isomorphic to $P = \mathbf{1} \cdot P$, by the uniqueness in item 2.
+
+\textbf{Item 4.} Let $K$ be an inverse of $L$. The adjunction gives $\mathrm{Hom}(\mathbf{1}, L(\mathcal{M})) \simeq\allowbreak{} \mathrm{Hom}(K(\mathbf{1}), \mathcal{M})$, so $K(\mathbf{1})$ represents the functor. By the Yoneda lemma $P$ represents it too exactly when $P \simeq K(\mathbf{1})$, and this means $L(P) \simeq \mathbf{1}$.
 \end{proof}
 
 \section{$q$-Opers and the spectral side}
@@ -1293,7 +1293,11 @@ An equivalence transports every property that is stated in terms of maps. So eac
 \phantomsection\label{sec:q-gl-classical-limit-intro}
 With the conjecture stated on the non-torsion locus, this section
 checks that the $q \to 1$ degeneration recovers familiar geometry and
-reads the resulting structure physically. The classical-limit conjecture asserts that
+reads the resulting structure physically. For a torus the correspondence is a theorem for every
+unit $q$, in two forms. On the \hyperref[prop:q-gl-torus-line]{projective line} its value
+at $q = 1$ is the Mellin transform. On a \hyperref[thm:q-gl-betti-torus]{curve of any genus}
+its topological form is a statement about the quantum torus, and it shows that
+the classical side is larger than the limit of the family. The classical-limit conjecture asserts that
 specialising at $q = 1$ recovers the classical Geometric Langlands
 equivalence of Beilinson–Drinfeld, and an accompanying remark sketches how the degeneration of $q$-opers and
 $q$-Hecke eigensheaves recovers their classical counterparts. A further remark refines this picture: the
@@ -1304,10 +1308,185 @@ closes with two interpretive remarks, which read the equivalence as the observab
 condition that the fibre functor $\tau$ supplies for a quantum
 observable universe.
 
+\begin{proposition}[{The rank one correspondence for every unit $q$}]
+  \label{prop:q-gl-rank-one}
+  \blockannot[compiled]{prop:q-gl-rank-one}{MathlibExt.QMellin.rank_one_correspondence}{speculative-open-problems/q-geometric-langlands/q-gl-rank-one.md}
+Let $R$ be a commutative ring and $q \in R$ a unit.
+
+\textbf{The automorphic side.} Let $\mathcal{D}_q$ be the $R$-algebra generated by an invertible element $x$ and an element $D$ with
+\[
+  D\,x = x\,(q D + 1) .
+\]
+It acts on $R[x, x^{-1}]$, with $D\,x^n = [n]\,x^n$ and $[n] = 1 + q + \dots + q^{n-1}$ for $n \geq 0$. It is the algebra of $q$-difference operators on $\mathbb{G}_m$. At $q = 1$ the relation reads $D x = x D + x$. This is the algebra of differential operators, with $D = x\,\tfrac{d}{dx}$.
+
+\textbf{The spectral side.} The equation $D f = s f$ of order one has a parameter $s$. If $f$ solves it, then $x f$ solves the equation with parameter $q s + 1$. So $\mathbb{Z}$ acts on the line $\mathbb{A}^1$ with coordinate $s$, and the generator acts by $\sigma(s) = q s + 1$. A quasi-coherent sheaf on the quotient $[\mathbb{A}^1/\mathbb{Z}]$ is an $R[s]$-module $M$ with an additive automorphism $x$ such that $p \cdot x m = x(\sigma(p) \cdot m)$ for $p \in R[s]$. For a unit $a \in R$ let $\mathcal{O}(a)$ be the line bundle given by $R[s]$ with $x\,p = a\,\sigma^{-1}(p)$. So $\mathcal{O}(1)$ is the structure sheaf $\mathcal{O}$.
+
+\begin{enumerate}
+  \item \emph{(The equivalence.) Reading $D$ as $s$ is an equivalence}
+\end{enumerate}
+\[
+  \mathbb{L}_q \colon \mathcal{D}_q\text{-}\mathrm{mod} \xrightarrow{\ \sim\ } \mathrm{QCoh}([\mathbb{A}^1/\mathbb{Z}]) .
+\]
+
+\begin{enumerate}
+  \item \emph{(Delta modules.) $\mathbb{L}_q(\delta_a) \simeq\allowbreak{} \mathcal{O}(a)$ for the module $\delta_a =\allowbreak{} \mathcal{D}_q / \mathcal{D}_q (x -\allowbreak{} a)$ of delta functions at a unit $a$. In particular $\mathbb{L}_q(\delta_1) \simeq\allowbreak{} \mathcal{O}$.}
+  \item \emph{(Hecke compatibility.) For a unit $b$ let $t_b^* M$ be the module $M$ on which $x$ acts as $b x$ and $D$ as before. Then $\mathbb{L}_q(t_b^* M) \simeq\allowbreak{} \mathcal{O}(b) \otimes \mathbb{L}_q(M)$.}
+  \item \emph{(The normalisation is a choice of a point.) If $R$ is a domain, $\delta_a \simeq \delta_b$ only for $a = b$.}
+  \item \emph{(The family.) A ring homomorphism $f \colon R \to R'$ induces a homomorphism $\mathcal{D}_q \to\allowbreak{} \mathcal{D}_{f(q)}$, which sends $x$ to $x$ and a polynomial in $D$ to the same polynomial with $f$ applied to the coefficients. So for a $\mathcal{D}_{f(q)}$-module $M$ the module $\mathbb{L}_{f(q)}(M)$, seen over $R$, is $\mathbb{L}_q(M)$.}
+\end{enumerate}
+
+\textbf{The value at $q = 1$.} Take $R = k[q, q^{-1}]$ and let $f$ put $q = 1$. The family $\mathbb{L}_q$ is defined over all of $\mathbb{G}_m$. Its value at $q = 1$ is an equivalence between $\mathcal{D}$-modules on $\mathbb{G}_m$ and sheaves on $\mathbb{A}^1/\mathbb{Z}$ with the action $s \mapsto s + 1$. This is the Mellin transform of $\mathcal{D}$-modules on a torus \cite{laumon1996}. Its value at a root of unity is an equivalence too. So in this case the correspondence does not degenerate, and $q$ need not be restricted to the non-torsion locus.
+
+\textbf{Why this is Langlands in rank one.} Line bundles on $\mathbb{P}^1$ with a trivialisation at $0$ and at $\infty$ form the space $\mathbb{Z} \times \mathbb{G}_m$: the degree, and the ratio of the two trivialisations. Modifying a line bundle at a point $b \in \mathbb{G}_m$ changes the degree by one and multiplies the ratio by $(-b)^{\pm 1}$, so in each degree the Hecke functor is a translation as in item 3. On the other side, connections of rank one on $\mathbb{G}_m$ with at most simple poles at $0$ and $\infty$ are $d - s\,\tfrac{dx}{x}$, and a gauge transformation $x^n$ shifts $s$ by $n$. The constant gauge transformations contribute a grading, which corresponds to the degree. So at $q = 1$ this is geometric Langlands for $\mathbb{G}_m$ on $\mathbb{P}^1$ with these conditions at two points. For other $q$ the connections are replaced by $q$-difference equations of order one. The curve is $\mathbb{P}^1$, not the brane of the \hyperref[conj:q-geometric-langlands]{conjecture}, because it has the shift $x \mapsto q x$.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the rank one correspondence}]
+  \label{prf:q-gl-rank-one}
+  \blockannot[drafted]{prf:q-gl-rank-one}{}{speculative-open-problems/q-geometric-langlands/q-gl-rank-one-proof.md}
+The two sides are the same modules, described in two ways. A $\mathcal{D}_q$-module is an $R$-module with an operator $D$ and an invertible operator $x$. The operator $D$ alone makes it an $R[s]$-module, and the relation says how $x$ moves the polynomials in $D$.
+
+\textbf{Moving $x$ past a polynomial.} For every $p \in R[s]$
+\[
+  p(D)\, x = x\, \sigma(p)(D) .
+\]
+This is the defining relation for $p = s$. It is clear for constants, it is additive in $p$, and it passes to products, so it holds for all $p$.
+
+\textbf{Item 1.} By this formula a $\mathcal{D}_q$-module, with $s$ acting as $D$, is an $R[s]$-module with an automorphism $x$ of the required kind. A map between two such modules commutes with $s$ and $x$ exactly when it commutes with $D$, $x$ and $x^{-1}$, and these generate $\mathcal{D}_q$ over $R$. So the functor is fully faithful. Given $(M, x)$ on the spectral side, let $D$ act as $s$. Then $D(x m) =\allowbreak{} x(\sigma(s) \cdot m) =\allowbreak{} x(q D +\allowbreak{} 1) m$, so $M$ is a $\mathcal{D}_q$-module, and its image is $(M, x)$. So the functor is an equivalence.
+
+\textbf{Item 2.} Consider $R[s] \to \delta_a$, $p \mapsto [p(D)]$. In $\delta_a$ we have $[c\,x] = a\,[c]$ for every operator $c$. With the formula, applied to $\sigma^{-1}(p)$,
+\[
+  x\,[p(D)] = [\sigma^{-1}(p)(D)\, x] = a\,[\sigma^{-1}(p)(D)] ,
+\]
+so the map is a map $\mathcal{O}(a) \to\allowbreak{} \mathbb{L}_q(\delta_a)$. In the same way $x^{-1}[p(D)] = a^{-1}[\sigma(p)(D)]$. So the image is stable under $x$, $x^{-1}$ and $D$. It contains $[1]$, and hence it is all of $\delta_a$. For injectivity let $\mathcal{D}_q$ act on $\mathcal{O}(a)$ by item 1. The operator $x - a$ sends the section $1$ to $a\,\sigma^{-1}(1) - a = 0$. So $c \mapsto c \cdot 1$ is defined on $\delta_a$, and it sends $[p(D)]$ to $p$. This is a left inverse of the map.
+
+\textbf{Item 3.} Translation does not change $D$, and it multiplies $x$ by $b$. On the other side $\mathcal{O}(b) \otimes M \to M$, $p \otimes m \mapsto p\,m$, is an isomorphism of $R[s]$-modules. It takes $x \otimes x$ to $b\,\sigma^{-1}(p)\,x m = b\,x(p\,m)$. So the tensor product is $M$ with $x$ multiplied by $b$, and the two sides agree.
+
+\textbf{Item 4.} By items 1 and 2 it is enough to show that $\mathcal{O}(a) \simeq\allowbreak{} \mathcal{O}(b)$ only for $a = b$. An isomorphism is multiplication by a unit $u$ of $R[s]$, and over a domain $u$ is a constant. That it commutes with $x$ means $a\,u = b\,\sigma^{-1}(u) = b\,u$. Since $u \neq 0$, we get $a = b$.
+
+\textbf{Item 5.} The elements $x$ and $D$ of $\mathcal{D}_{f(q)}$ satisfy the relation of $\mathcal{D}_q$ over $R$, because $q$ acts there as $f(q)$. This gives the homomorphism, and $D^n \mapsto D^n$ gives its values on polynomials. On a $\mathcal{D}_{f(q)}$-module $M$ the operators $x$ and $D$ are the same over $R$ and over $R'$, and $\mathbb{L}$ only reads them.
+\end{proof}
+
+\begin{proposition}[{Tori of any rank on the projective line}]
+  \label{prop:q-gl-torus-line}
+  \blockannot[compiled]{prop:q-gl-torus-line}{MathlibExt.QMellin.Torus.torus_correspondence}{speculative-open-problems/q-geometric-langlands/q-gl-torus-line.md}
+  \uses{prop:q-gl-rank-one}
+Let $T$ be a split torus with coordinates $x_i$, $i \in I$, over a commutative ring $R$, and let $q_i \in R$ be units. A module over the $q$-difference operators on $T$ is an $R$-module with commuting automorphisms $x_i$ and commuting operators $D_i$ such that
+\[
+  D_i\,x_i = x_i\,(q_i D_i + 1), \qquad D_i\,x_j = x_j\,D_i \quad (i \neq j) .
+\]
+Let $\sigma_j$ be the automorphism of the polynomial ring $R[s_i : i \in I]$ with $\sigma_j(s_j) = q_j s_j + 1$ and $\sigma_j(s_i) = s_i$ for $i \neq j$. The $\sigma_j$ commute, so the free abelian group $\mathbb{Z}^{(I)}$ acts on the affine space $\mathbb{A}^I$.
+
+\begin{enumerate}
+  \item \emph{Reading $D_i$ as $s_i$ is an equivalence from the modules over the $q$-difference operators on $T$ to the quasi-coherent sheaves on $[\mathbb{A}^I / \mathbb{Z}^{(I)}]$.}
+  \item \emph{For units $a_i$ let $\mathcal{O}(a)$ be the line bundle given by $R[s_i]$ with $x_i\,p = a_i\,\sigma_i^{-1}(p)$. It represents the functor $N \mapsto\allowbreak{} \{ n \in N : x_i\,n =\allowbreak{} a_i\,n \text{ for all } i \}$. So it is the transform of the module $\delta_a$ of delta functions at the point $a \in T(R)$, and $\mathcal{O} = \mathcal{O}(1)$ is the transform of $\delta_1$.}
+  \item \emph{Translation by $b \in T(R)$ corresponds to the tensor product with $\mathcal{O}(b)$.}
+\end{enumerate}
+
+As in \hyperref[prop:q-gl-rank-one]{rank one}, this is the correspondence for $T$ on $\mathbb{P}^1$ with trivialisations at $0$ and $\infty$, in each degree. It holds for every choice of units $q_i$, so it includes $q_i = 1$ and roots of unity. At $q_i = 1$ it is the Mellin transform for $\mathcal{D}$-modules on $T$ \cite{laumon1996}.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) for tori of any rank on the projective line}]
+  \label{prf:q-gl-torus-line}
+  \blockannot[drafted]{prf:q-gl-torus-line}{}{speculative-open-problems/q-geometric-langlands/q-gl-torus-line-proof.md}
+The coordinates do not interact, so the argument of \hyperref[prop:q-gl-rank-one]{rank one} works in each of them. The new point is that the operators $D_i$ together act through a polynomial ring.
+
+\textbf{Item 1.} The $D_i$ commute, so $s_i \mapsto D_i$ makes a module over the $q$-difference operators into a module over $R[s_i : i \in I]$. The formula
+\[
+  p(D)\,x_j = x_j\,\sigma_j(p)(D)
+\]
+holds for $p = s_i$ by the relations, both for $i = j$ and for $i \neq j$. It passes to sums and products, so it holds for all polynomials $p$. It says that $x_j$ is an automorphism over $\sigma_j$, which is what a sheaf on the quotient requires, and the $x_j$ commute. A linear map commutes with all $D_i$ and $x_j$ exactly when it commutes with the polynomials in the $s_i$ and with the $x_j$. So the functor is fully faithful. From a sheaf on the quotient one gets the operators back by letting $D_i$ act as $s_i$, and the relations are the formula for $p = s_i$. So the functor is an equivalence.
+
+\textbf{Item 2.} Because $q_i$ is a unit, $\sigma_i$ is invertible. The $\sigma_i^{-1}$ commute, so $\mathcal{O}(a)$ is a sheaf on the quotient. Let $f \colon \mathcal{O}(a) \to N$ be a map and $n = f(1)$. In $\mathcal{O}(a)$ we have $x_i\,1 = a_i$, so $x_i\,n = a_i\,n$, and $f(p) = p\,n$. Conversely, let $x_i\,n = a_i\,n$ for all $i$. Then $p \mapsto p\,n$ commutes with $x_i$, because
+\[
+  x_i\,(p\,n) = \sigma_i^{-1}(p)\,x_i\,n = a_i\,\sigma_i^{-1}(p)\,n .
+\]
+On the other side, maps from $\delta_a$ to a module $M$ are the elements $m \in M$ with $x_i\,m = a_i\,m$. The transform does not change the elements or the $x_i$. So it sends $\delta_a$ to the object that represents the same functor, and this is $\mathcal{O}(a)$.
+
+\textbf{Item 3.} Translation by $b$ replaces $x_i$ by $b_i\,x_i$ and keeps $D_i$. So does the tensor product with $\mathcal{O}(b)$, by the computation in rank one.
+\end{proof}
+
+\begin{theorem}[{The topological correspondence for a torus on a curve of any genus}]
+  \label{thm:q-gl-betti-torus}
+  \blockannot[compiled]{thm:q-gl-betti-torus}{MathlibExt.BettiTorus.betti_correspondence}{speculative-open-problems/q-geometric-langlands/q-gl-betti-torus.md}
+  \uses{prop:q-gl-rank-one}
+Let $X$ be a smooth projective curve of genus $g$ over $\mathbb{C}$. Let $T$ be a torus with cocharacter lattice $\Lambda$ and dual torus $\check T$, and let $\kappa$ be an even symmetric bilinear form on $\Lambda$, the \emph{level}. Put $L =\allowbreak{} H_1(X, \mathbb{Z}) \otimes \Lambda$ and let $\omega$ be the tensor product of the intersection form with $\kappa$. Let $R$ be a commutative ring and $q \in R$ a unit.
+
+\textbf{The automorphic side.} The level gives a line bundle on $\mathrm{Bun}_T(X)$. The objects are the local systems of $R$-modules on the complement of its zero section that have monodromy $q$ along the fibre \cite{benzvi-nadler2016-betti}. Both sides are taken as ordinary categories, not derived ones. The components of $\mathrm{Bun}_T(X)$ are indexed by the degree $\lambda \in \Lambda$, and each is, up to homotopy, a torus with fundamental group $L$ times $BT$. So an object is a family of $R$-modules $M_\lambda$ with two properties.
+
+\begin{itemize}
+  \item \emph{The group $E$ acts on $M_\lambda$, and its central element $1 \in \mathbb{Z}$ acts as $q$.} Here $E$ is the central extension of $L$ by $\mathbb{Z}$ with commutator $\omega$, the fundamental group of the complement of the zero section over the torus.
+  \item \emph{For every $\mu \in \Lambda$ the scalar $q^{\kappa(\lambda, \mu)}$ acts on $M_\lambda$ as $1$.} This is the condition from $BT$, because the line bundle has weight $\kappa(\lambda, \cdot)$ there in degree $\lambda$.
+\end{itemize}
+
+\textbf{The spectral side.} Fix a bilinear form $c$ on $L$ with $c(v, w) - c(w, v) = \omega(v, w)$. The \emph{quantum torus} $\mathcal{O}_q$ is the free $R$-module on $X_v$, $v \in L$, with
+\[
+  X_v\,X_w = q^{c(v, w)}\,X_{v + w} .
+\]
+The objects are the $\Lambda$-graded $\mathcal{O}_q$-modules on which $q^{\kappa(\lambda, \mu)}$ acts as $1$ in degree $\lambda$, for all $\mu$. The grading is the action of $\check T$, and the condition says that the quantum moment map is trivial.
+
+\begin{enumerate}
+  \item \emph{(The correspondence.) The two sides are equivalent, for every unit $q$. If $q^{\kappa(\lambda_0, \mu)} = 1$ for all $\mu$, the equivalence takes the shift of the degree by $\lambda_0$, a Hecke operator, to the tensor product with the character $\lambda_0$ of $\check T$.}
+  \item \emph{(The value at $q = 1$.) At $q = 1$ the condition on the degrees is empty, and $\mathcal{O}_1$ is the group ring $R[L]$, the ring of functions on $\mathrm{Hom}(H_1(X, \mathbb{Z}), \check T)$. So the spectral side is the category of quasi-coherent sheaves on $\mathrm{Hom}(H_1(X, \mathbb{Z}), \check T) \times B\check T$, the classical stack of $\check T$-local systems on $X$.}
+  \item \emph{(What a limit can reach.) Let $R$ be a domain, and let $M$ be an object whose $M_\lambda$ have no $R$-torsion. Then $M_\lambda = 0$ for every $\lambda$ with $q^{\kappa(\lambda, \mu)} \neq 1$ for some $\mu$.}
+\end{enumerate}
+
+The construction commutes with ring homomorphisms $R \to R'$. So over $R = \mathbb{Z}[q, q^{-1}]$ it is one family, and its value at $q = 1$ is an equivalence. By item 3 the family is not constant in a strong sense. If $\kappa$ is non-degenerate and $q$ is not a root of unity in a domain $R$, only the degree $0$ remains. All other degrees appear only over roots of unity, and at $q = 1$ all of them are present. An object at $q = 1$ of degree $\lambda \neq 0$ is therefore not the limit of a torsion-free family.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of the topological correspondence for a torus}]
+  \label{prf:q-gl-betti-torus}
+  \blockannot[drafted]{prf:q-gl-betti-torus}{}{speculative-open-problems/q-geometric-langlands/q-gl-betti-torus-proof.md}
+Local systems are representations of the fundamental group. When the centre of $E$ acts by powers of $q$, the group ring of $E$ becomes the quantum torus. This gives the equivalence in each degree, and the condition on the degrees is the same on both sides.
+
+\textbf{The group $E$.} Write $E$ as $L \times \mathbb{Z}$ with
+\[
+  (v, m)(w, n) = (v + w,\ m + n + c(v, w)) .
+\]
+This is a group because $c$ is bilinear, and its commutator is $c(v, w) - c(w, v) = \omega(v, w)$. A central extension of a free abelian group by $\mathbb{Z}$ is determined by its commutator, so this is the group $E$ of the statement. A form $c$ exists: write the elements of $L$ in a symplectic basis of $H_1(X, \mathbb{Z})$ as $(a_i, b_i)_{i \leq g}$ with $a_i, b_i \in \Lambda$ and take $c(v, v') = \sum_i \kappa(a_i, b_i')$. Its commutator is $\sum_i \bigl( \kappa(a_i, b_i') -\allowbreak{} \kappa(b_i, a_i') \bigr) =\allowbreak{} \omega(v, v')$.
+
+\textbf{Item 1.} Let $M$ be an $\mathcal{O}_q$-module. Let $(v, n) \in E$ act as $q^n X_v$. The product of the actions of $(v, m)$ and $(w, n)$ is $q^{m + n} X_v X_w =\allowbreak{} q^{m + n + c(v, w)} X_{v + w}$, so this is an action of $E$, and $(0, 1)$ acts as $q$. An $R$-linear map commutes with the action of $E$ exactly when it commutes with all $X_v$, because the powers of $q$ are scalars. The $X_v$ span $\mathcal{O}_q$. So this functor is fully faithful. Conversely let $E$ act on $M$ with $(0, 1)$ acting as $q$, and let $X_v$ act as $(v, 0)$. Since $(v, 0)(w, 0) =\allowbreak{} (0, c(v, w))(v +\allowbreak{} w, 0)$, the relation $X_v X_w = q^{c(v, w)} X_{v + w}$ holds, and $M$ is an $\mathcal{O}_q$-module. So the functor is an equivalence. Take it in every degree. The condition that $q^{\kappa(\lambda, \mu)}$ acts as $1$ on $M_\lambda$ is about scalars, so it holds on one side exactly when it holds on the other.
+
+The shift by $\lambda_0$ replaces $M_\lambda$ by $M_{\lambda - \lambda_0}$ on both sides. It keeps the condition, because $q^{\kappa(\lambda, \mu)} =\allowbreak{} q^{\kappa(\lambda - \lambda_0, \mu)}$ when $q^{\kappa(\lambda_0, \mu)} = 1$.
+
+\textbf{Item 2.} For $q = 1$ all scalars $q^{\kappa(\lambda, \mu)}$ are $1$. The relation becomes $X_v X_w = X_{v + w}$, which is the group ring of $L$. Its spectrum is $\mathrm{Hom}(L, \mathbb{G}_m) =\allowbreak{} \mathrm{Hom}(H_1(X, \mathbb{Z}), \check T)$. A $\Lambda$-grading is an action of $\check T$, so graded modules are sheaves on the product with $B\check T$.
+
+\textbf{Item 3.} Choose $\mu$ with $q^{\kappa(\lambda, \mu)} \neq 1$. The element $r = q^{\kappa(\lambda, \mu)} - 1$ of $R$ is not zero, and it acts on $M_\lambda$ as $0$. Since $M_\lambda$ has no torsion, $M_\lambda = 0$.
+\end{proof}
+
+\begin{proposition}[{A formal family of functors is an equivalence if its value at $q = 1$ is}]
+  \label{prop:linear-deformation-equivalence}
+  \blockannot[compiled]{prop:linear-deformation-equivalence}{MathlibExt.LinearDeformation.isEquivalence_iff_equivMod}{speculative-open-problems/q-geometric-langlands/linear-deformation-equivalence.md}
+Let $R$ be a commutative ring and $t \in R$, for example $R = k[[q - 1]]$ and $t = q - 1$. Let $\mathcal{C}$ and $\mathcal{D}$ be $R$-linear categories whose modules of morphisms are $t$-adically complete and separated, and let the modules of morphisms of $\mathcal{D}$ have no $t$-torsion. Let $F \colon \mathcal{C} \to\allowbreak{} \mathcal{D}$ be an $R$-linear functor.
+
+\emph{$F$ is an equivalence if and only if it is an equivalence modulo $t$.}
+
+Here $F$ is an equivalence \emph{modulo $t$} if it is bijective on morphisms modulo $t$ and every object of $\mathcal{D}$ is isomorphic modulo $t$ to some $F(C)$.
+
+For the correspondence this means that near $q = 1$ the classical value decides. A formal family of functors that satisfies these conditions and is the classical equivalence at $q = 1$ is an equivalence. The converse question, whether equivalences for $q \neq 1$ have a limit, is different. The \hyperref[thm:q-gl-betti-torus]{torus} shows that the objects at $q = 1$ need not be limits.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) by successive approximation}]
+  \label{prf:linear-deformation-equivalence}
+  \blockannot[drafted]{prf:linear-deformation-equivalence}{}{speculative-open-problems/q-geometric-langlands/linear-deformation-equivalence-proof.md}
+An equivalence is an equivalence modulo $t$. For the converse, solve each problem modulo $t$, correct the error, which is a multiple of $t$, and repeat. Completeness makes the corrections converge.
+
+\textbf{Surjective on morphisms.} Let $g \colon F(A) \to F(B)$. Modulo $t$ it comes from a morphism of $\mathcal{C}$, so $g = F(f_0) + t\,g_1$. The same holds for $g_1$, and so on. After $n$ steps
+\[
+  g = F(f_0 + t f_1 + \dots + t^{n-1} f_{n-1}) + t^n g_n .
+\]
+The partial sums converge to a morphism $f$, because $\mathrm{Hom}(A, B)$ is complete. For every $n$ the difference $g - F(f)$ is divisible by $t^n$. Since $\mathrm{Hom}(F(A), F(B))$ is separated, $g = F(f)$.
+
+\textbf{Injective on morphisms.} Let $F(f) = 0$. Then $f$ is zero modulo $t$, so $f = t f_1$. Now $t F(f_1) = 0$, and there is no $t$-torsion, so $F(f_1) = 0$. Repeating this shows that $f$ is divisible by every power of $t$, and $f = 0$ because $\mathrm{Hom}(A, B)$ is separated.
+
+\textbf{Invertible morphisms.} An endomorphism $e = 1 + t\,b$ of an object of $\mathcal{D}$ is invertible. Every endomorphism $n$ satisfies $n = e\,n - t\,b\,n$, so multiplication by $e$ from the left is surjective modulo $t$. By the first step, applied to this linear map, it is surjective. So $e$ has a right inverse, in the same way a left inverse, and the two agree.
+
+\textbf{Every object is reached.} Let $D$ be an object of $\mathcal{D}$. There are an object $C$ and morphisms $u \colon F(C) \to D$ and $v \colon D \to F(C)$ whose two composites are $1$ modulo $t$. By the previous step both composites are invertible, so $u$ is an isomorphism.
+\end{proof}
+
 \begin{conjecture}[{Classical limit of the $q$-Geometric Langlands correspondence}]
   \label{conj:q-gl-classical-limit}
   \blockannot[drafted]{conj:q-gl-classical-limit}{}{speculative-open-problems/q-geometric-langlands/q-gl-classical-limit.md}
-  \uses{conj:q-geometric-langlands}
+  \uses{conj:q-geometric-langlands, prop:q-gl-torus-line, thm:q-gl-betti-torus, prop:linear-deformation-equivalence, prop:normalised-linear-equivalence}
 Let $G$ be the classical group of $G_q$. As $q \to 1$ in the $\mathbb{G}_m$-family, the \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands correspondence} specialises to the classical one.
 
 \begin{enumerate}
@@ -1317,13 +1496,14 @@ Let $G$ be the classical group of $G_q$. As $q \to 1$ in the $\mathbb{G}_m$-fami
   \xrightarrow{ \sim }
   \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}}(X)).
 \]
+In two settings this is proved: on $\mathbb{P}^1$ \hyperref[prop:q-gl-torus-line]{with conditions at $0$ and $\infty$}, where the value at $q = 1$ is the Mellin transform, and on a curve of any genus \hyperref[thm:q-gl-betti-torus]{for local systems instead of $\mathcal{D}$-modules}. In both the family is defined at every unit $q$.
   \item \textbf{General $G$.} If $G$ is not a torus, $\mathbb{L}_q$ cannot specialise to an equivalence with $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}}(X))$ in general, because there is none: it already fails for $\mathrm{SL}_2$ on $\mathbb{P}^1$ \cite{arinkin-gaitsgory2015}. The spectral side of $\mathbb{L}_q$ must first be enlarged to a $q$-version of ind-coherent sheaves with nilpotent singular support. The family then specialises to
 \[
   \mathbb{L}_1 \colon \mathcal{D}\text{-}\mathrm{mod}_{1/2}(\mathrm{Bun}_G(X))
   \xrightarrow{ \sim }
   \mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\check{G}}(X)),
 \]
-the equivalence of the geometric Langlands theorem \cite{gaitsgory-raskin2024-glc1}.
+the equivalence of the geometric Langlands theorem \cite{gaitsgory-raskin2024-glc1}. For local systems instead of $\mathcal{D}$-modules, a $q$-version of the spectral side is known: it is glued from the representations of the quantum group of $\check{G}$ along $X$ \cite{benzvi-nadler2016-betti}. A functor to it has been constructed \cite{bogdanova2026-quantum-betti}, and it is expected to be an equivalence.
 \end{enumerate}
 
 The degeneration has three parts:
@@ -1334,24 +1514,8 @@ The degeneration has three parts:
   \item \textbf{Dual group limit}: $\check{G}_q \to \check{G}$ as the deformation vanishes.
 \end{enumerate}
 
-The limit is a separate statement and not a value of the family: the point $q = 1$ is torsion, so it lies outside the locus on which $\mathbb{L}_q$ is defined.
+These limits concern the ingredients one at a time. They do not show that the family $\mathbb{L}_q$ has a limit. The point $q = 1$ is torsion, so it lies outside the locus on which the \hyperref[conj:q-geometric-langlands]{conjecture} defines $\mathbb{L}_q$, and the limit is a separate statement. If a limit exists, is linear for the Hecke action and sends the vacuum Poincaré sheaf to $\mathcal{O}$, then for a torus it is the classical equivalence, by the \hyperref[prop:normalised-linear-equivalence]{uniqueness of a normalised linear equivalence}. In the other direction, a formal family of functors around $q = 1$ is \hyperref[prop:linear-deformation-equivalence]{an equivalence as soon as its value at $q = 1$ is one}, under conditions on its morphisms.
 \end{conjecture}
-
-\begin{proof}[{Proof (sketch): Classical recovery}]
-  \label{prf:q-gl-classical-limit-sketch}
-  \blockannot[drafted]{prf:q-gl-classical-limit-sketch}{}{speculative-open-problems/q-geometric-langlands/q-gl-classical-limit-proof.md}
-Each component of the $q$-Geometric Langlands correspondence represents a continuous deformation in $q$. The $q \to 1$ limit of each yields its classical counterpart.
-
-\textbf{$q$-Local systems.} At $q = 1$, the $q$-monodromy condition (\hyperref[def:q-local-system]{q-local system}) becomes $\mathcal{L}_1(\varrho) =\allowbreak{} \mathrm{id}$ for contractible $\varrho$. This is the classical condition that monodromy depends only on the homotopy class. Hence $\mathrm{LocSys}_{G_1}(X) =\allowbreak{} \mathrm{LocSys}_G(X)$.
-
-\textbf{$q$-$\mathcal{D}$-modules.} The $q$-flatness equation $\nabla_q^2 = (q-1)\mathcal{F}_q$ becomes $\nabla^2 = 0$ at $q=1$. The category $\mathcal{D}_q\text{-}\mathrm{mod}$ specialises to the classical category of $\mathcal{D}$-modules.
-
-\textbf{$q$-Hecke operators.} The eigenvalues $q$ and $-q^{-1}$ degenerate to $1$ and $-1$. The $q$-Hecke correspondence degenerates to the classical Hecke correspondence, and the factorisation defect $[\mathbf{T}_x, \mathbf{T}_y] =\allowbreak{} O(q-\allowbreak{}1)$ vanishes.
-
-\textbf{$q$-Opers.} The transversality condition is $q$-independent and persists at $q = 1$, where $q$-opers become classical opers.
-
-These limits concern the ingredients one at a time. They do not show that the family $\mathbb{L}_q$ itself has a limit. If a limit exists, is linear for the Hecke action and sends the vacuum Poincaré sheaf to $\mathcal{O}$, then for a torus it is the classical equivalence, by the \hyperref[prop:normalised-linear-equivalence]{uniqueness of a normalised linear equivalence}.
-\end{proof}
 
 \phantomsection\label{rem:q-gl-obstruction-classical-compatibility}\phantomsection\label{rem:q-gl-physical-interpretation}\phantomsection\label{rem:q-gl-automorphic-observability}\section{Spectral trace and Tannaka--Krein duality}
 \label{sec:q-gl-spectral-trace-tannaka}
@@ -2162,12 +2326,22 @@ David Ben-Zvi, Adrien Brochier, and David Jordan.
 \newblock {Quantum character varieties and braided module categories}.
 \newblock {\em Selecta Mathematica, New Series}, 24:4711--4748, 2018.
 
+\bibitem{benzvi-nadler2016-betti}
+David Ben-Zvi and David Nadler.
+\newblock {Betti geometric Langlands}.
+\newblock 2016.
+
 \bibitem{bloch2000}
 Spencer~J. Bloch.
 \newblock {\em {Higher Regulators, Algebraic K-Theory, and Zeta Functions of
   Elliptic Curves}}.
 \newblock Number~11 in CRM Monograph Series. American Mathematical Society,
   2000.
+
+\bibitem{bogdanova2026-quantum-betti}
+Ekaterina Bogdanova.
+\newblock {Quantum Betti geometric Langlands functor}.
+\newblock 2026.
 
 \bibitem{bost-connes1995}
 Jean-Benoît Bost and Alain Connes.
@@ -2305,6 +2479,11 @@ Peter Koroteev and Anton~M. Zeitlin.
 Jeffrey~C. Lagarias.
 \newblock {\em {The Ultimate Challenge: The $3x+1$ Problem}}.
 \newblock American Mathematical Society, 2010.
+
+\bibitem{laumon1996}
+G{\'{e}}rard Laumon.
+\newblock {Transformation de Fourier g{\'{e}}n{\'{e}}ralis{\'{e}}e}.
+\newblock 1996.
 
 \bibitem{leitner2026}
 Frederick Leitner.
