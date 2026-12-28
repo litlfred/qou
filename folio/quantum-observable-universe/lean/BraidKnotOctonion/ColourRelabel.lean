@@ -90,5 +90,14 @@ theorem swap_braid_commuting_imp (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1
     (h23 : ∀ w, R23 q (swapT w) = swapT (R23 q w)) : q ^ 2 = 1 :=
   swap01_eps_proportional q hq _
     (braid_commuting_fixes_singlet q hq h2 swapL h12 h23)
+/-- **`prop:colour-braid-commuting-singlet`, every item.** A linear map that commutes with both
+braidings multiplies the singlet by a scalar; if the colour swap commutes with both, then `q² = 1`. -/
+theorem braid_commuting_every_item (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    (∀ Φ : T3 K →ₗ[K] T3 K, (∀ w, R12 q (Φ w) = Φ (R12 q w)) → (∀ w, R23 q (Φ w) = Φ (R23 q w)) →
+      ∃ c : K, Φ (eps q) = c • eps q) ∧
+    ((∀ w, R12 q (swapT w) = swapT (R12 q w)) → (∀ w, R23 q (swapT w) = swapT (R23 q w)) →
+      q ^ 2 = 1) :=
+  ⟨fun Φ h12 h23 => ⟨Φ (eps q) 0 1 2, braid_commuting_fixes_singlet q hq h2 Φ h12 h23⟩,
+    swap_braid_commuting_imp q hq h2⟩
 
 end QOU.Braiding.ColourRelabel

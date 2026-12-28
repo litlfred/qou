@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Van der Waals as the bar-odd ($P_{\\mathrm{skew}}$, sinh) channel",
   lean: {
-    ref: "qou:QOU.VdwPskew.hopf_bar_even_odd_decomposition",
+    ref: "qou:QOU.VdwPskew.vdw_pskew_every_item",
     validation: "not_checked",
   },
   computation: {
@@ -34,5 +34,8 @@ export default proposition({
     "hopf-link",
     "rapidity",
     "narrowed-probe",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.VdwPskew.vdw_pskew_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21256." },
   ],
 });

@@ -30,7 +30,7 @@
     "loop-value",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T2SelfDualLoopSign.self_dual_loop_sign",
+  "leanRef": "qou:QOU.PreTranscription.T2SelfDualLoopSign.self_dual_loop_every_item",
   "text": "self-dual-loop-sign.md",
   "provenance": "authored"
 }

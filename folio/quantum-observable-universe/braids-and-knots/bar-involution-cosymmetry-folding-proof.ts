@@ -7,6 +7,6 @@ export default proof({
     "Proof of Involutive Block-Folding, Eightfold Cubic Complexity Reduction, and Cosymmetry Kernel-Face Certificates",
   uses: ["thm:bar-involution-cosymmetry-folding"],
   lean: {
-    ref: "qou:QOU.PreTranscription.BarInvolutionCosymmetryFolding.bar_involution_cosymmetry_folding_package",
+    ref: "qou:QOU.PreTranscription.BarInvolutionCosymmetryFolding.bar_involution_every_item",
   },
 });

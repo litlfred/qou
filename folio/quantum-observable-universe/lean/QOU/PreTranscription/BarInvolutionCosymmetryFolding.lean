@@ -6,6 +6,8 @@ import Mathlib.Logic.Equiv.Defs
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.Finset.Sort
 
 /-!
 # Stage `T0`/`T2` Karapetiants–Samko Bar-Involution `2×` Basis Folding & Yudovich Cosymmetry Face Quotient
@@ -620,5 +622,146 @@ theorem bar_involution_cosymmetry_folding_package
   · intro εMin hNeg
     have ⟨_, _, hSat, hAll⟩ := yudovich_active_face_psd_mixing_cleared εMin hNeg
     exact ⟨hSat, hAll⟩
+
+/-! ## Section 6: every item of the statement -/
+
+section EveryItem
+
+open Finset
+
+/-- **Orbits of an involution.** Let `σ` be an involution of `Fin d` with `f` fixed points. Then
+`d = f + 2 m`, and there are `f + m` indices on which a `σ`-invariant vector can be prescribed freely
+and which determine it: the invariant sector has dimension `f + m`. -/
+theorem invariant_sector_dim {d : ℕ} (σ : Fin d → Fin d) (hσ : Function.Involutive σ) :
+    ∃ m : ℕ, d = fullOrbitDim (univ.filter fun i => σ i = i).card m ∧
+      ∃ g : Fin (foldedOrbitDim (univ.filter fun i => σ i = i).card m) → Fin d,
+        ∀ {R : Type*} (y : Fin (foldedOrbitDim (univ.filter fun i => σ i = i).card m) → R),
+          ∃! x : Fin d → R, (∀ i, x (σ i) = x i) ∧ ∀ k, x (g k) = y k := by
+  set F := univ.filter fun i : Fin d => σ i = i with hF
+  set L := univ.filter fun i : Fin d => i < σ i with hL
+  set U := univ.filter fun i : Fin d => σ i < i with hU
+  set T := univ.filter fun i : Fin d => i ≤ σ i with hT
+  have hLU : L.card = U.card := by
+    refine card_bij (fun i _ => σ i) (fun i hi => ?_) (fun i _ j _ h => hσ.injective h)
+      fun i hi => ⟨σ i, ?_, hσ i⟩
+    · rw [hU, mem_filter]; rw [hL, mem_filter] at hi
+      exact ⟨mem_univ _, by rw [hσ i]; exact hi.2⟩
+    · rw [hL, mem_filter]; rw [hU, mem_filter] at hi
+      exact ⟨mem_univ _, by rw [hσ i]; exact hi.2⟩
+  have hTc : T.card = F.card + L.card := by
+    rw [← card_union_of_disjoint]
+    · congr 1
+      ext i
+      simp only [hT, hF, hL, mem_filter, mem_union, mem_univ, true_and]
+      rw [le_iff_eq_or_lt, eq_comm]
+    · refine disjoint_left.2 fun i hi hj => ?_
+      rw [hF, mem_filter] at hi; rw [hL, mem_filter] at hj
+      exact absurd hj.2 (by rw [hi.2]; exact lt_irrefl _)
+  have hTU : T.card + U.card = d := by
+    rw [← card_union_of_disjoint]
+    · have : T ∪ U = univ := by
+        ext i
+        simp only [hT, hU, mem_filter, mem_union, mem_univ, true_and, iff_true]
+        exact le_or_gt i (σ i)
+      rw [this, card_univ, Fintype.card_fin]
+    · refine disjoint_left.2 fun i hi hj => ?_
+      rw [hT, mem_filter] at hi; rw [hU, mem_filter] at hj
+      exact absurd hi.2 (not_le.2 hj.2)
+  refine ⟨L.card, by unfold fullOrbitDim; omega, fun k => T.orderEmbOfFin hTc k, ?_⟩
+  intro R y
+  have hmem : ∀ i, i ∈ T ↔ i ≤ σ i := fun i => by simp [hT]
+  let e := T.orderIsoOfFin hTc
+  have hor : ∀ i, ¬ i ≤ σ i → σ i ∈ T := fun i hi => by
+    rw [hmem, hσ i]; exact (not_le.1 hi).le
+  let x : Fin d → R := fun i =>
+    if h : i ≤ σ i then y (e.symm ⟨i, (hmem i).2 h⟩) else y (e.symm ⟨σ i, hor i h⟩)
+  have hx1 : ∀ i (h : i ∈ T), x i = y (e.symm ⟨i, h⟩) := fun i h => dif_pos ((hmem i).1 h)
+  have hx2 : ∀ i (h : ¬ i ≤ σ i), x i = y (e.symm ⟨σ i, hor i h⟩) := fun i h => dif_neg h
+  refine ⟨x, ⟨fun i => ?_, fun k => ?_⟩, fun z ⟨hz1, hz2⟩ => ?_⟩
+  · rcases lt_trichotomy i (σ i) with h | h | h
+    · have h1 : ¬ σ i ≤ σ (σ i) := by rw [hσ i]; exact not_le.2 h
+      show (if h : σ i ≤ σ (σ i) then _ else _) = _
+      rw [dif_neg h1, hx1 i ((hmem i).2 h.le)]
+      congr 2; exact Subtype.ext (hσ i)
+    · rw [← h]
+    · have h1 : ¬ i ≤ σ i := not_le.2 h
+      rw [hx1 (σ i) (hor i h1)]
+      exact (hx2 i h1).symm
+  · have h1 : T.orderEmbOfFin hTc k ∈ T := T.orderEmbOfFin_mem hTc k
+    rw [hx1 _ h1]
+    congr 1
+    exact e.symm_apply_apply k
+  · have hz : ∀ i (h : i ∈ T), z i = x i := fun i h => by
+      rw [hx1 i h, ← hz2 (e.symm ⟨i, h⟩)]
+      congr 1
+      exact (congrArg Subtype.val (e.apply_symm_apply ⟨i, h⟩)).symm
+    funext i
+    by_cases h : i ≤ σ i
+    · exact hz i ((hmem i).2 h)
+    · rw [← hz1 i, hz _ (hor i h), hx1 _ (hor i h)]
+      exact (hx2 i h).symm
+
+/-- **`prop:bar-involution-cosymmetry-folding`, every item.** Item 1 for every invariant biadditive
+pairing, item 2 for every involution of a finite index set, items 3 and 4 for vectors over a strictly
+ordered commutative ring. -/
+theorem bar_involution_every_item
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    (∀ {E : Type*} [AddCommGroup E] (Q : AdditiveInvolution E),
+      (∀ x : E, 2 • x = Q.symPart x + Q.skewPart x ∧ Q.app (Q.symPart x) = Q.symPart x ∧
+        Q.app (Q.skewPart x) = -Q.skewPart x) ∧
+      ∀ B : E → E → R, (∀ x₁ x₂ y, B (x₁ + x₂) y = B x₁ y + B x₂ y) →
+        (∀ x y₁ y₂, B x (y₁ + y₂) = B x y₁ + B x y₂) →
+        (∀ x y, B (Q.app x) (Q.app y) = B x y) → ∀ x y : E,
+          B (Q.symPart x) (Q.skewPart y) = 0 ∧ B (Q.skewPart x) (Q.symPart y) = 0 ∧
+          B (2 • x) (2 • y) = B (Q.symPart x) (Q.symPart y) + B (Q.skewPart x) (Q.skewPart y)) ∧
+    ((∀ {d : ℕ} (σ : Fin d → Fin d), Function.Involutive σ →
+        ∃ m : ℕ, d = fullOrbitDim (univ.filter fun i => σ i = i).card m ∧
+          ∃ g : Fin (foldedOrbitDim (univ.filter fun i => σ i = i).card m) → Fin d,
+            ∀ y : Fin (foldedOrbitDim (univ.filter fun i => σ i = i).card m) → R,
+              ∃! x : Fin d → R, (∀ i, x (σ i) = x i) ∧ ∀ k, x (g k) = y k) ∧
+      (∀ f m : ℕ, 2 * foldedOrbitDim f m = fullOrbitDim f m + f ∧
+        (foldedOrbitDim f m = (fullOrbitDim f m + 1) / 2 ↔ f ≤ 1)) ∧
+      ∀ m : ℕ, fullOrbitDim 0 m = 2 * m ∧ foldedOrbitDim 0 m = m ∧
+        (2 * m) ^ 3 = 8 * m ^ 3 ∧ (2 * m) ^ 3 = 4 * (m ^ 3 + m ^ 3)) ∧
+    (∀ {d : ℕ} (σ : Fin d → Fin d), Function.Involutive σ → ∀ t : Fin d → R, (∀ i, t (σ i) = t i) →
+      ∀ G : Fin d → Fin d → R, (∀ i j, G (σ i) (σ j) = G i j) → ∀ (ν M : R) (x : Fin d → R),
+        (∑ i, x i) = ν → (∀ i, 0 ≤ ∑ j, G i j * x j) → (∀ i, -M ≤ x i) →
+        (∀ i, symVec σ x (σ i) = symVec σ x i) ∧ (∑ i, symVec σ x i) = 2 * ν ∧
+        (∀ i, 0 ≤ ∑ j, G i j * symVec σ x j) ∧ (∀ i, -(2 * M) ≤ symVec σ x i) ∧
+        (∑ i, t i * symVec σ x i) = 2 * ∑ i, t i * x i ∧ (∑ i, t i * skewVec σ x i) = 0) ∧
+    (∀ {d : ℕ} (t : Fin d → R) (G : Fin d → Fin d → R) (r₀ : Fin d) (v : Fin d → R),
+      (∀ j, G r₀ j = t j) → (∀ j, G j r₀ = t j) → (∀ i, (∑ j, G i j * v j) = 0) →
+      (∑ j, t j * v j) = 0 ∧ ∀ ν M : R,
+        (∀ i, (∑ j, G i j * (ν * v j)) = 0) ∧
+        (∀ j, t j - 0 - (∑ i, G i j * (if i = r₀ then 1 else 0)) - 0 = 0) ∧
+        (∑ j, t j * (ν * v j)) - ((ν * ∑ j, v j) * 0 - M * ∑ _j : Fin d, (0 : R)) = 0) ∧
+    ∀ εMin : R, εMin < 0 → 1 < 1 - εMin ∧ 1 * εMin + ((1 - εMin) - 1) = 0 ∧
+      ∀ ε : R, εMin ≤ ε → 0 ≤ 1 * ε + ((1 - εMin) - 1) := by
+  refine ⟨fun {E} _ Q => ⟨fun x => ⟨Q.two_nsmul_eq_symPart_add_skewPart x, Q.app_symPart x,
+      Q.app_skewPart x⟩, fun B hL hR hI x y => ?_⟩,
+    ⟨fun {d} σ hσ => ?_, fun f m => ?_, fun m => ?_⟩,
+    fun {d} σ hσ t ht G hG ν M x h1 h2 h3 => ?_,
+    fun {d} t G r₀ v hr hc hk => ⟨(yudovich_identity_row_kernel_certificate t G r₀ hr hc v hk 0 0).1,
+      fun ν M => ?_⟩,
+    fun εMin h => ?_⟩
+  · have z1 : ∀ y, B 0 y = 0 := fun y => by have := hL 0 0 y; rw [add_zero] at this; simpa using this
+    have z2 : ∀ x, B x 0 = 0 := fun x => by have := hR x 0 0; rw [add_zero] at this; simpa using this
+    have n1 : ∀ x y, B (-x) y = -B x y := fun x y => by
+      rw [eq_neg_iff_add_eq_zero, ← hL, neg_add_cancel, z1]
+    have n2 : ∀ x y, B x (-y) = -B x y := fun x y => by
+      rw [eq_neg_iff_add_eq_zero, ← hR, neg_add_cancel, z2]
+    have ho := AdditiveInvolution.biadditive_orthogonality_symPart_skewPart Q B hL hR n1 n2 hI x y
+    exact ⟨ho.1, ho.2, AdditiveInvolution.biadditive_block_diagonalization Q B hL hR n1 n2 hI x y⟩
+  · obtain ⟨m, hm, g, hg⟩ := invariant_sector_dim σ hσ
+    exact ⟨m, hm, g, fun y => hg y⟩
+  · unfold foldedOrbitDim fullOrbitDim; omega
+  · refine ⟨by unfold fullOrbitDim; omega, by unfold foldedOrbitDim; omega, by ring, by ring⟩
+  · obtain ⟨a1, ⟨a2, a3, a4⟩, a5⟩ :=
+      symVec_conic_admissible_and_optimal σ hσ t ht G hG ν M x ⟨h1, h2, h3⟩
+    exact ⟨a1, a2, a3, a4, a5, (objective_and_net_folding_identities σ hσ t x ht).1⟩
+  · exact (yudovich_identity_row_kernel_certificate t G r₀ hr hc v hk ν M).2.2
+  · exact (yudovich_active_face_psd_mixing_cleared εMin h).2
+
+end EveryItem
 
 end QOU.PreTranscription.BarInvolutionCosymmetryFolding

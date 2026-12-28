@@ -23,6 +23,22 @@
         "reviewed_sha": "f1dc54db75f141409bce929e801483caba71091f",
         "evidence": "Read statement, narrative proof and BraidKnotOctonion/MurphyRestricted.lean, MurphySimpleAnyRing.lean, MurphyWordVector.lean and HeckeTemperleyLieb/RowWords*.lean side by side.",
         "notes": "Reviewed by the agent that wrote the block. Item 1 is gram_eq_zero, item 2 exists_isUnit_gram, item 3 simple_classification, item 4 simple_classification_anyRing; the remark on e is restricted_iff. n in the text is n+1 in Lean. The proof paragraphs follow RowWords.rep, rep_xComp_single, rep_idealAbove, gw_mul_kappa, pair_eq_zero (headPair_eq), gather_eval, isUnit_value, scalarAnn_isMaximal. Satisfiable: R = C, q = -1, n = 4, partition (2,1,1)."
+      },
+      {
+        "field_hash": {
+          "md": "659be9cfa0a0",
+          "ts": "8e93a1867eb4",
+          "lean": "583eaed741d1",
+          "lean_statement": "e9b4ed4ec20d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2d4ad4dc1099d8621b2524934ca2bfedda904f53",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

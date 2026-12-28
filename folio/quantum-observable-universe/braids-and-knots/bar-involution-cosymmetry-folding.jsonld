@@ -27,7 +27,7 @@
     "conic-duality",
     "complexity"
   ],
-  "leanRef": "qou:QOU.PreTranscription.BarInvolutionCosymmetryFolding.bar_involution_cosymmetry_folding_package",
+  "leanRef": "qou:QOU.PreTranscription.BarInvolutionCosymmetryFolding.bar_involution_every_item",
   "text": "bar-involution-cosymmetry-folding.md",
   "leanSource": "bar-involution-cosymmetry-folding.lean",
   "provenance": "authored"

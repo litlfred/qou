@@ -8,6 +8,8 @@ By [the symmetric decomposition](#prop:hopf-link-symmetric-decomposition),
 $\sigma_1^2 = q^2e_+ + q^{-2}e_-$. Write $q^2 = a + b$ and $q^{-2} = a - b$ with
 $a = \tfrac12(q^2 + q^{-2})$ and $b = \tfrac12(q^2 - q^{-2})$. Then
 $2\sigma_1^2 = 2a(e_+ + e_-) + 2b(e_+ - e_-) = (q^2 + q^{-2})\mathbf 1 + (q^2 - q^{-2})(e_+ - e_-)$.
+The bar also sends $\sigma_1$ to $\sigma_1^{-1} = \sigma_1 - (q - q^{-1})$. This fixes $e_+ = (\sigma_1 + q^{-1})/[2]_q$,
+because $\sigma_1^{-1} + q = \sigma_1 + q^{-1}$, and in the same way it fixes $e_-$.
 Under $q \mapsto q^{-1}$ the first coefficient is fixed and the second changes
 sign, so the two terms are the bar-even and bar-odd parts. With
 $\lambda = \ln q$ (for real $q > 0$), $q^2 + q^{-2} = 2\cosh 2\lambda$ and

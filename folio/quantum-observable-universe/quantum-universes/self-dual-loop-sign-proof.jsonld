@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-self-dual-loop-sign"
   ],
+  "leanRef": "qou:QOU.PreTranscription.T2SelfDualLoopSign.self_dual_loop_every_item",
   "text": "self-dual-loop-sign-proof.md",
   "provenance": "authored"
 }

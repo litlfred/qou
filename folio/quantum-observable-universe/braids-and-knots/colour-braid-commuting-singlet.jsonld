@@ -22,7 +22,7 @@
     "quantum-group",
     "braid-group"
   ],
-  "leanRef": "qou:QOU.Braiding.ColourRelabel.braid_commuting_fixes_singlet",
+  "leanRef": "qou:QOU.Braiding.ColourRelabel.braid_commuting_every_item",
   "text": "colour-braid-commuting-singlet.md",
   "provenance": "authored"
 }
