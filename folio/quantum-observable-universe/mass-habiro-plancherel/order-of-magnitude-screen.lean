@@ -302,6 +302,16 @@ theorem eventually_not_screen_pow [Archimedean K] {lam t B z : K}
     (by positivity : (0 : K) ≤ 1 + n * (1 - z))
   nlinarith
 
+/-- The value `-19` passes the screen of `2` at threshold `10` and fails the additive test, over
+    every linearly ordered commutative ring. -/
+theorem screen_counterexample : Screen (10 : K) 2 (-19) ∧ ¬ AdditiveScreen (10 : K) 2 (-19) := by
+  have h1 : |(-19 : K)| = 19 := by rw [abs_neg]; exact abs_of_nonneg (by norm_num)
+  have h2 : |(-19 : K) - 2| = 21 := by
+    rw [show (-19 : K) - 2 = -21 by norm_num, abs_neg]; exact abs_of_nonneg (by norm_num)
+  unfold Screen AdditiveScreen
+  rw [h1, h2]
+  exact ⟨⟨by norm_num, by norm_num⟩, by norm_num⟩
+
 /-- **The order-of-magnitude screen**, every item of the page. -/
 theorem order_of_magnitude_screen_every_item :
     ((∀ lam lam' t x : K, 0 ≤ t → lam ≤ lam' → Screen lam t x → Screen lam' t x) ∧
@@ -322,7 +332,7 @@ theorem order_of_magnitude_screen_every_item :
     (∀ lam t : K, 1 ≤ lam → 0 ≤ t → AdditiveScreen lam t 0 ∧
       ∀ x, 0 ≤ x → (AdditiveScreen lam t x ↔ x ≤ (lam + 1) * t) ∧
         (Screen lam t x → AdditiveScreen lam t x)) ∧
-    Screen (10 : ℚ) 1 (-19 / 2) ∧ ¬ AdditiveScreen (10 : ℚ) 1 (-19 / 2) :=
+    Screen (10 : K) 2 (-19) ∧ ¬ AdditiveScreen (10 : K) 2 (-19) :=
   ⟨⟨fun _ _ _ _ ht hl h => screen_mono hl ht h, fun _ _ ht hl => screen_refl hl ht,
       fun _ _ _ ht => ⟨screen_abs_iff.symm, screen_abs_iff.trans (screen_symm ht)⟩,
       fun _ _ _ _ _ hl hm hb h1 h2 => screen_trans hl hm hb h1 h2,
@@ -333,7 +343,7 @@ theorem order_of_magnitude_screen_every_item :
       fun _ h1 ht => eventually_not_screen_pow hl ht hB h0 h1⟩,
     fun _ _ hl ht => ⟨additive_admits_zero hl ht, fun _ hx =>
       ⟨additive_iff_le_of_nonneg hl ht hx, additive_of_screen_of_nonneg hl ht hx⟩⟩,
-    operational_test_not_sufficient⟩
+    screen_counterexample⟩
 
 end QOU.MassCore.OrderOfMagnitudeScreen
 

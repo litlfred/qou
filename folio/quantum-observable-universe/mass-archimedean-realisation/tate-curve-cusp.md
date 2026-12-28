@@ -10,6 +10,6 @@ Then:
 
 1. $12 \mid 5d^3 + 7d^5$ for every integer $d$, so $a_6$ has integer coefficients;
 2. $c_4(E_q) = 1 + 240 \sum \sigma_3(n) q^n = E_4$ and $c_6(E_q) = -(1 - 504 \sum \sigma_5(n) q^n) = -E_6$;
-3. the discriminant has $q^0$ coefficient $0$ and $q^1$ coefficient $1$, so $q$ is a uniformiser of $\Delta(E_q)$;
+3. the discriminant has $q^0$ coefficient $0$ and $q^1$ coefficient $1$, so $\Delta(E_q)$ is $q$ times a unit of $\mathbb{Z}[[q]]$;
 4. at $q = 0$ the curve is the nodal cubic $y^2 + xy = x^3$, with $\Delta = 0$;
 5. over any commutative ring, for $t$ with $1 - t$ a unit, the point $x = t/(1-t)^2$, $y = t^2/(1-t)^3$ lies on the nodal cubic, and the invariant differential $dx/(2y + x)$ pulls back to $dt/t$, the invariant differential of the multiplicative group.

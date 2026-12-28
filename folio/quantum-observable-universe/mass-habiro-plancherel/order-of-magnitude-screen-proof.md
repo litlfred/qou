@@ -8,7 +8,7 @@
 
 **Item 5.** $z^m\le z^n$ for $m\ge n$, so $t\le\lambda Bz^m$ would give $t\le\lambda Bz^n<t$. In the Archimedean case put $\delta=1-z>0$. By induction $z^n(1+n\delta)\le1$, because $z\,(1+(n+1)\delta)=1+n\delta-(n+1)\delta^2$. Choose $n$ with $n\,t\delta\ge\lambda B$. If $\lambda Bz^n\ge t$, then $t(1+n\delta)\le\lambda Bz^n(1+n\delta)\le\lambda B\le n\,t\delta$, which contradicts $t>0$. So $\lambda Bz^n<t$.
 
-**Item 6.** $|x-t|\le\lambda t$ is $x-t\le\lambda t$ and $t-x\le\lambda t$; the second holds automatically for $x\ge0$, $\lambda\ge1$. For the counterexample, $|-19/2|=19/2$ lies in $[1/10,10]$, while $|-19/2-1|=21/2>10$.
+**Item 6.** $|x-t|\le\lambda t$ is $x-t\le\lambda t$ and $t-x\le\lambda t$; the second holds automatically for $x\ge0$, $\lambda\ge1$. For the counterexample, $|-19|=19\le20$ and $2\le190$, so $\mathrm{Scr}_{10}(2,-19)$ holds, while $|-19-2|=21>20$.
 
 No item needs a division, so all of them hold over any linearly ordered commutative ring; the eventual statement in item 5 additionally needs the ring to be Archimedean.
 

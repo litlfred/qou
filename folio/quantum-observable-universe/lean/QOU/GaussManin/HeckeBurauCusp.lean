@@ -21,8 +21,10 @@ which is `q` times the reduced Burau representation of `B₃` at `t = q⁻²`. P
   `B₃ → SL(2, ℤ)` is onto, with kernel `⟨Δ⁴⟩`.
 
 **Why this matters for Φ.** `[[1,1],[0,1]]` and `[[1,0],[−1,1]]` are the Picard–Lefschetz
-monodromies of `H¹` of the Legendre elliptic family `y² = x(x−1)(x−λ)` around two of its nodes,
-i.e. the Gauss–Manin monodromy of the family whose cusp `TateCurveCusp` models. So at `q² = −1`
+monodromies of `H¹` of the elliptic curves `y² = (x−a)(x−b)(x−c)` when two neighbouring roots
+change places by a half turn. A loop of `λ` around `0` or `1` in the Legendre family
+`y² = x(x−1)(x−λ)` is a full turn, so its monodromy is the square, `[[1,2],[0,1]]` or
+`[[1,0],[−2,1]]`. The cusp of the family is the one `TateCurveCusp` models. So at `q² = −1`
 the Hecke representation *is* the elliptic Gauss–Manin local system, up to the scalar `q`. Here
 `q² = −1` is a root-of-unity condition, stated algebraically. It is also the locus where
 `[2]_q = 0` (`EmGermMomentVanishing.qInt2_eq_zero_iff`), which matches the fact that this
