@@ -37,5 +37,6 @@
       ],
       "chi_q_symbolic": "(-q**4 - 2*q**2 - 1)/(4*q**5)"
     }
-  ]
+  ],
+  "scriptFile": "per_irrep_pole_atom.py"
 }
