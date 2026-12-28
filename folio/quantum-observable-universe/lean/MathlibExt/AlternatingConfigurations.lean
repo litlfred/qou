@@ -3,6 +3,9 @@ import MathlibExt.GroupCohomologyResolution
 import MathlibExt.GroupHomologyOrbit
 import MathlibExt.RepExactSequence
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The complex of alternating chains on configurations
 
@@ -27,9 +30,9 @@ universe u
 namespace AlternatingChains
 
 /-- The representation on a stable submodule. -/
-noncomputable def subRep {k G M : Type u} [CommRing k] [Group G] [AddCommGroup M] [Module k M]
+noncomputable abbrev subRep {k G M : Type u} [CommRing k] [Group G] [AddCommGroup M] [Module k M]
     (ρ : Representation k G M) (W : Submodule k M) (h : ∀ g, ∀ z ∈ W, ρ g z ∈ W) : Rep k G :=
-  Rep.of (V := W)
+  Rep.of (X := W)
     { toFun g := (ρ g).restrict (h g)
       map_one' := LinearMap.ext fun z => Subtype.ext (by
         rw [LinearMap.restrict_coe_apply, map_one]; rfl)
@@ -106,19 +109,18 @@ abbrev C (n : ℕ) : Rep k G := subRep (rep k G V) (X.chains k n) (X.rep_mem k n
 abbrev Z (n : ℕ) : Rep k G := subRep (rep k G V) (X.cycles k n) (X.rep_mem_cycles k n)
 
 /-- The inclusion of the cycles. -/
-def incl (n : ℕ) : X.Z k n ⟶ X.C k n where
-  hom := ModuleCat.ofHom (Submodule.inclusion inf_le_left)
-  comm _ := rfl
+def incl (n : ℕ) : X.Z k n ⟶ X.C k n :=
+  Rep.ofHom ⟨(Submodule.inclusion inf_le_left), fun _ => rfl⟩
 
 /-- The boundary map to the cycles. -/
-def toZ (n : ℕ) : X.C k (n + 1) ⟶ X.Z k n where
-  hom := ModuleCat.ofHom ((bd k).restrict fun z hz => ⟨X.bd_mem k n z hz, bd_bd k z⟩)
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (bd_rep g z.1))
+def toZ (n : ℕ) : X.C k (n + 1) ⟶ X.Z k n :=
+  Rep.ofHom ⟨(bd k).restrict fun z hz => ⟨X.bd_mem k n z hz, bd_bd k z⟩,
+    fun g => LinearMap.ext fun z => Subtype.ext (bd_rep g z.1)⟩
 
 /-- `0 → Z_{n+1} → C_{n+1} → Z_n → 0`. -/
 abbrev sequence (n : ℕ) : ShortComplex (Rep k G) :=
   ShortComplex.mk (X.incl k (n + 1)) (X.toZ k n)
-    (Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext z.2.2)))
+    (Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z => Subtype.ext z.2.2)))
 
 /-- For every finite set of configurations of `n` points there is a point that can be added to each. -/
 def GeneralPosition : Prop := ∀ (n : ℕ) (s : Set (Fin n → V)), s.Finite → s ⊆ X.S n →
@@ -158,15 +160,14 @@ instance (n : ℕ) : MulAction G (X.S n) where
   mul_smul g h x := Subtype.ext (mul_smul g h x.1)
 
 /-- From ordered to alternating chains. -/
-def ofOrdered (n : ℕ) : Rep.ofMulActionFinsupp k G (X.S n) ⟶ X.C k n where
-  hom := ModuleCat.ofHom (linearCombination k fun x : X.S n => (⟨wedge k x.1, wedge_mem k x.2⟩ : X.chains k n))
-  comm g := ModuleCat.hom_ext (lhom_ext fun x c => Subtype.ext (by
+def ofOrdered (n : ℕ) : Rep.ofMulActionFinsupp k G (X.S n) ⟶ X.C k n :=
+  Rep.ofHom ⟨(linearCombination k fun x : X.S n => (⟨wedge k x.1, wedge_mem k x.2⟩ : X.chains k n)), fun g => (lhom_ext fun x c => Subtype.ext (by
     change (linearCombination k (fun x : X.S n => (⟨wedge k x.1, wedge_mem k x.2⟩ : X.chains k n))
       (Representation.ofMulActionFinsupp k G _ g (single x c))).1 = rep k G V g
         (linearCombination k (fun x : X.S n => (⟨wedge k x.1, wedge_mem k x.2⟩ : X.chains k n)) (single x c)).1
     rw [Representation.ofMulActionFinsupp_single, linearCombination_single, linearCombination_single]
     change c • wedge k (g • x.1) = rep k G V g (c • wedge k x.1)
-    rw [map_smul, rep_wedge]))
+    rw [map_smul, rep_wedge]))⟩
 
 /-- The alternating sum over the orderings, on configurations. -/
 def orderedLinear (n : ℕ) : X.chains k n →ₗ[k] (X.S n →₀ k) :=
@@ -200,9 +201,8 @@ theorem chains_ext {n : ℕ} {M : Type*} [AddCommMonoid M] [Module k M] {f g : X
     exact (congrArg (c • ·) h₁).trans (map_smul g c ⟨x, hx⟩).symm
 
 /-- From alternating to ordered chains. -/
-def toOrdered (n : ℕ) : X.C k n ⟶ Rep.ofMulActionFinsupp k G (X.S n) where
-  hom := ModuleCat.ofHom (X.orderedLinear k n)
-  comm g := ModuleCat.hom_ext (X.chains_ext k fun x hx => by
+def toOrdered (n : ℕ) : X.C k n ⟶ Rep.ofMulActionFinsupp k G (X.S n) :=
+  Rep.ofHom ⟨(X.orderedLinear k n), fun g => (X.chains_ext k fun x hx => by
     change X.orderedLinear k n ⟨rep k G V g (wedge k x), _⟩ =
       Representation.ofMulActionFinsupp k G _ g (X.orderedLinear k n ⟨wedge k x, _⟩)
     have h : (⟨rep k G V g (wedge k x), X.rep_mem k n g _ (wedge_mem k hx)⟩ : X.chains k n) =
@@ -211,10 +211,10 @@ def toOrdered (n : ℕ) : X.C k n ⟶ Rep.ofMulActionFinsupp k G (X.S n) where
     refine Finset.sum_congr rfl fun σ _ => ?_
     refine Eq.symm (((Representation.ofMulActionFinsupp k G _ g).map_smul_of_tower (Equiv.Perm.sign σ) _).trans
       (congrArg _ ?_))
-    exact Representation.ofMulActionFinsupp_single g _ 1)
+    exact Representation.ofMulActionFinsupp_single g _ 1)⟩
 
 theorem toOrdered_ofOrdered (n : ℕ) : X.toOrdered k n ≫ X.ofOrdered k n = (n.factorial : k) • 𝟙 (X.C k n) :=
-  Action.Hom.ext (ModuleCat.hom_ext (X.chains_ext k fun x hx => Subtype.ext (by
+  Rep.hom_ext (Representation.IntertwiningMap.ext (X.chains_ext k fun x hx => Subtype.ext (by
     have h := wedge_unwedge k x
     change ((linearCombination k fun x : X.S n => (⟨wedge k x.1, wedge_mem k x.2⟩ : X.chains k n))
       (X.orderedLinear k n ⟨wedge k x, _⟩)).1 = (n.factorial : k) • wedge k x

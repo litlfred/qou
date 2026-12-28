@@ -2,6 +2,9 @@ import MathlibExt.GroupHomologyOrbit
 import MathlibExt.OrderedCliqueComplex
 import MathlibExt.RepExactSequence
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A criterion for homological stability
 
@@ -330,17 +333,15 @@ theorem toLists_ρ {N l : ℕ} (g : F.G N) (y : F.Simp N l →₀ k) :
       Finsupp.mapDomain_single, coe_smul]
 
 /-- The boundary map as a map of representations. -/
-def d (N l : ℕ) : F.C k N (l + 1) ⟶ F.C k N l where
-  hom := ModuleCat.ofHom (F.bd k N l)
-  comm g := ModuleCat.hom_ext <| LinearMap.ext fun y => by
+def d (N l : ℕ) : F.C k N (l + 1) ⟶ F.C k N l :=
+  Rep.ofHom ⟨(F.bd k N l), fun g => LinearMap.ext fun y => by
     refine F.toLists_injective k N l ?_
     change F.toLists k N l (F.bd k N l (Representation.ofMulActionFinsupp k _ _ g y)) =
       F.toLists k N l (Representation.ofMulActionFinsupp k _ _ g (F.bd k N l y))
-    rw [toLists_bd, toLists_ρ, toLists_ρ, toLists_bd, bdry_mapDomain]
+    rw [toLists_bd, toLists_ρ, toLists_ρ, toLists_bd, bdry_mapDomain]⟩
 
 theorem d_comp_d (N l : ℕ) : F.d k N (l + 1) ≫ F.d k N l = 0 := by
-  ext1
-  refine ModuleCat.hom_ext <| LinearMap.ext fun y => F.toLists_injective k N l ?_
+  refine Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext fun y => F.toLists_injective k N l ?_
   change F.toLists k N l (F.bd k N l (F.bd k N (l + 1) y)) = F.toLists k N l 0
   rw [toLists_bd, toLists_bd, bdry_bdry, map_zero]
 
