@@ -34,3 +34,5 @@ Signed on two clauses:
 2. **Electron shells, item 4.** The page speaks of every irreducible summand of the tensor product. The theorem speaks of spins reached by the admissibility rule `IteratedClebschGordanSpin`; that every summand is of this kind is cited. `spin-tensor-parity.lean` proves it for the tensor product itself: over a domain with `q` not a root of unity, a nonzero linear map from `V_{j/2}` to the tensor product that commutes with the weight operator `K` forces `(-1)^j = (-1)^m`. Add it, with the condition on `q` for this item, or say on the page that `V_j` runs over the spins allowed by the rule.
 
 The files are in the project folder `second-readings/`, with no other axioms than these three.
+
+**Two clauses settled, read at f372c8d51f (these files are the same at f555ee2c6d).** (1) `assembly_projector_every_item` has uniqueness from the page's own properties. (2) `two_component_seifert_every_item` has the sign for every spin module that occurs in the tensor product, over a domain with `q` not a root of unity, and the page states this condition. All seven pages are signed. Compiled here; axioms propext, Classical.choice, Quot.sound.

@@ -18,4 +18,16 @@ Pages: bring-harmonic-types (any module over a commutative ring with 30 a unit);
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at f372c8d51f, on 1 clause); owner card; merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at f372c8d51f: the two page texts with their proofs, the two theorems named by `lean.ref`, and the main definitions they use. The changed files and everything they import were compiled here without errors (oleans reused only for byte-identical files, all sources equal the commit). Each theorem depends only on propext, Classical.choice and Quot.sound.
+
+The page on the harmonic types is signed as it stands. One remark, not a clause: the rank formula `d_H = ∑ dim ρ^H m_ρ` is the separate theorem `fixed_rank_eq`; it could be an item.
+
+Signed on one clause:
+
+1. **Reflection parity, the curve.** The page says that `S₅` permutes the coordinates and that `c̄` is their complex conjugation. In `bring_reflection_parity_every_item` the isomorphism `Φ` and the antiholomorphic involution `c` have no relation to the coordinates. `bring_conjugation` has both relations, for the embedding `F`. Take them into the item.
+
+Beardon's result on isometries is now in a remark outside the statement, which is right.
