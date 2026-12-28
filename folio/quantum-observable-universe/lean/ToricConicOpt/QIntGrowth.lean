@@ -24,11 +24,10 @@
   it as the latter is the open conjecture of the analysis doc.
 -/
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Push
-import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
@@ -36,94 +35,108 @@ namespace QOU.Optimization.QIntGrowth
 
 open Finset
 
-/-- The balanced quantum integer `[n]_q = Σ_{k<n} q^{(n−1−2k)}`. -/
-noncomputable def qint (n : ℕ) (q : ℝ) : ℝ :=
-  ∑ k ∈ range n, q ^ ((n : ℤ) - 1 - 2 * k)
+variable {R : Type*} [CommRing R]
+
+/-- The balanced quantum integer `[n]_q = Σ_{k<n} q^{(n−1−2k)}`, for a unit `q` of a commutative ring. -/
+def qint (n : ℕ) (q : Rˣ) : R :=
+  ∑ k ∈ range n, ((q ^ ((n : ℤ) - 1 - 2 * k) : Rˣ) : R)
 
 /-- Reflection `k ↦ n−1−k` negates the exponent. -/
-theorem qint_reflect (n : ℕ) (q : ℝ) :
-    qint n q = ∑ k ∈ range n, q ^ (-((n : ℤ) - 1 - 2 * k)) := by
+theorem qint_reflect (n : ℕ) (q : Rˣ) :
+    qint n q = ∑ k ∈ range n, ((q ^ (-((n : ℤ) - 1 - 2 * k)) : Rˣ) : R) := by
   unfold qint
   rw [← sum_range_reflect]
   refine sum_congr rfl (fun k hk => ?_)
   have hk' : k < n := mem_range.mp hk
-  congr 1
+  congr 2
   rw [show ((n - 1 - k : ℕ) : ℤ) = (n : ℤ) - 1 - k by omega]
   ring
 
-/-- `x + x⁻¹ ≥ 2` for `x > 0`. -/
-theorem add_inv_ge_two {x : ℝ} (hx : 0 < x) : 2 ≤ x + x⁻¹ := by
-  have h : 0 ≤ (x - 1) ^ 2 / x := by positivity
-  have e : (x - 1) ^ 2 / x = x + x⁻¹ - 2 := by
-    have hx0 : x ≠ 0 := hx.ne'
-    rw [div_eq_iff hx0]
-    linear_combination -mul_inv_cancel₀ hx0
-  linarith
+variable [LinearOrder R] [IsStrictOrderedRing R]
+
+theorem inv_pos_of_pos {x : Rˣ} (hx : 0 < (x : R)) : 0 < ((x⁻¹ : Rˣ) : R) :=
+  (pos_iff_pos_of_mul_pos (by rw [Units.mul_inv]; exact one_pos)).1 hx
+
+theorem zpow_val_pos {x : Rˣ} (hx : 0 < (x : R)) (n : ℤ) : 0 < ((x ^ n : Rˣ) : R) := by
+  obtain ⟨m, rfl | rfl⟩ := n.eq_nat_or_neg
+  · rw [zpow_natCast, Units.val_pow_eq_pow_val]; exact pow_pos hx m
+  · rw [zpow_neg, zpow_natCast]
+    exact inv_pos_of_pos (by rw [Units.val_pow_eq_pow_val]; exact pow_pos hx m)
+
+/-- `x + x⁻¹ ≥ 2` for a unit `x > 0`. -/
+theorem add_inv_ge_two {x : Rˣ} (hx : 0 < (x : R)) : 2 ≤ (x : R) + ((x⁻¹ : Rˣ) : R) := by
+  have h : 0 ≤ ((x : R) - 1) ^ 2 * ((x⁻¹ : Rˣ) : R) :=
+    mul_nonneg (sq_nonneg _) (inv_pos_of_pos hx).le
+  linear_combination h + ((x : R) - 2) * x.mul_inv
 
 /-- **`n ≤ [n]_q`** for `q > 0`. -/
-theorem qint_ge_n (n : ℕ) {q : ℝ} (hq : 0 < q) : (n : ℝ) ≤ qint n q := by
+theorem qint_ge_n (n : ℕ) {q : Rˣ} (hq : 0 < (q : R)) : (n : R) ≤ qint n q := by
   have h2 : 2 * qint n q = ∑ k ∈ range n,
-      (q ^ ((n : ℤ) - 1 - 2 * k) + q ^ (-((n : ℤ) - 1 - 2 * k))) := by
+      (((q ^ ((n : ℤ) - 1 - 2 * k) : Rˣ) : R) + ((q ^ (-((n : ℤ) - 1 - 2 * k)) : Rˣ) : R)) := by
     rw [sum_add_distrib, ← qint_reflect]
     unfold qint
     ring
-  have hterm : ∀ k ∈ range n,
-      (2 : ℝ) ≤ q ^ ((n : ℤ) - 1 - 2 * k) + q ^ (-((n : ℤ) - 1 - 2 * k)) := by
-    intro k _
-    rw [zpow_neg]
-    exact add_inv_ge_two (zpow_pos hq _)
-  have hsum : ∑ _k ∈ range n, (2 : ℝ) ≤ ∑ k ∈ range n,
-      (q ^ ((n : ℤ) - 1 - 2 * k) + q ^ (-((n : ℤ) - 1 - 2 * k))) :=
-    sum_le_sum hterm
+  have hsum : ∑ _k ∈ range n, (2 : R) ≤ ∑ k ∈ range n,
+      (((q ^ ((n : ℤ) - 1 - 2 * k) : Rˣ) : R) + ((q ^ (-((n : ℤ) - 1 - 2 * k)) : Rˣ) : R)) :=
+    sum_le_sum fun k _ => by rw [zpow_neg]; exact add_inv_ge_two (zpow_val_pos hq _)
   simp only [sum_const, card_range, nsmul_eq_mul] at hsum
   linarith
 
 /-- **`[n]_q ≤ n · q^{n−1}`** for `q ≥ 1`. -/
-theorem qint_le (n : ℕ) {q : ℝ} (hq : 1 ≤ q) :
-    qint n q ≤ n * q ^ ((n : ℤ) - 1) := by
-  unfold qint
-  have hterm : ∀ k ∈ range n, q ^ ((n : ℤ) - 1 - 2 * k) ≤ q ^ ((n : ℤ) - 1) := by
+theorem qint_le (n : ℕ) {q : Rˣ} (hq : 1 ≤ (q : R)) :
+    qint n q ≤ n * ((q ^ ((n : ℤ) - 1) : Rˣ) : R) := by
+  have hq0 : 0 < (q : R) := one_pos.trans_le hq
+  have hterm : ∀ k ∈ range n,
+      ((q ^ ((n : ℤ) - 1 - 2 * k) : Rˣ) : R) ≤ ((q ^ ((n : ℤ) - 1) : Rˣ) : R) := by
     intro k _
-    exact zpow_le_zpow_right₀ hq (by omega)
-  calc ∑ k ∈ range n, q ^ ((n : ℤ) - 1 - 2 * k)
-      ≤ ∑ _k ∈ range n, q ^ ((n : ℤ) - 1) := sum_le_sum hterm
-    _ = n * q ^ ((n : ℤ) - 1) := by simp [sum_const, card_range, nsmul_eq_mul]
+    have e : q ^ ((n : ℤ) - 1) = q ^ ((n : ℤ) - 1 - 2 * k) * q ^ (2 * k) := by
+      rw [← zpow_natCast, ← zpow_add]; congr 1; push_cast; ring
+    rw [e, Units.val_mul, Units.val_pow_eq_pow_val]
+    exact le_mul_of_one_le_right (zpow_val_pos hq0 _).le (one_le_pow₀ hq)
+  calc qint n q ≤ ∑ _k ∈ range n, ((q ^ ((n : ℤ) - 1) : Rˣ) : R) := sum_le_sum hterm
+    _ = n * ((q ^ ((n : ℤ) - 1) : Rˣ) : R) := by simp [sum_const, card_range, nsmul_eq_mul]
 
 /-- **`q^{n−1} ≤ [n]_q`** for `q > 0` and `n ≥ 1` (the `k = 0` term). -/
-theorem qint_ge_pow {n : ℕ} (hn : 1 ≤ n) {q : ℝ} (hq : 0 < q) :
-    q ^ ((n : ℤ) - 1) ≤ qint n q := by
-  unfold qint
+theorem qint_ge_pow {n : ℕ} (hn : 1 ≤ n) {q : Rˣ} (hq : 0 < (q : R)) :
+    ((q ^ ((n : ℤ) - 1) : Rˣ) : R) ≤ qint n q := by
   have h0 : (0 : ℕ) ∈ range n := mem_range.mpr (by omega)
-  have := single_le_sum (f := fun k : ℕ => q ^ ((n : ℤ) - 1 - 2 * k))
-    (fun k _ => (zpow_pos hq _).le) h0
-  simpa using this
+  have := single_le_sum (f := fun k : ℕ => ((q ^ ((n : ℤ) - 1 - 2 * k) : Rˣ) : R))
+    (fun k _ => (zpow_val_pos hq _).le) h0
+  simpa [qint] using this
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- The Plancherel volume of the label ball of radius `n`. -/
-noncomputable def vol (n : ℕ) (q : ℝ) : ℝ := ∑ m ∈ range n, qint (m + 1) q ^ 2
+def vol (n : ℕ) (q : Rˣ) : R := ∑ m ∈ range n, qint (m + 1) q ^ 2
 
 /-- **Cubic floor**: `V(n) ≥ Σ_{m ≤ n} m²`, the `q = 1` (Euclidean, Kirillov)
 volume, which grows like `n³/3`. -/
-theorem vol_ge_classical (n : ℕ) {q : ℝ} (hq : 0 < q) :
-    ∑ m ∈ range n, ((m : ℝ) + 1) ^ 2 ≤ vol n q := by
-  unfold vol
+theorem vol_ge_classical (n : ℕ) {q : Rˣ} (hq : 0 < (q : R)) :
+    ∑ m ∈ range n, ((m : R) + 1) ^ 2 ≤ vol n q := by
   refine sum_le_sum (fun m _ => ?_)
   have h := qint_ge_n (m + 1) hq
   push_cast at h
-  have h0 : (0 : ℝ) ≤ (m : ℝ) + 1 := by positivity
-  exact pow_le_pow_left₀ h0 h 2
+  exact pow_le_pow_left₀ (by positivity) h 2
 
 /-- **Exponential floor** for `q > 1`: `V(n) ≥ q^{2(n−1)}`. -/
-theorem vol_ge_exp {n : ℕ} (hn : 1 ≤ n) {q : ℝ} (hq : 0 < q) :
-    (q ^ ((n : ℤ) - 1)) ^ 2 ≤ vol n q := by
-  unfold vol
-  have hmem : n - 1 ∈ range n := mem_range.mpr (by omega)
-  have hle := single_le_sum (f := fun m : ℕ => qint (m + 1) q ^ 2)
-    (fun m _ => sq_nonneg _) hmem
-  have hq1 := qint_ge_pow (n := n - 1 + 1) (by omega) hq
-  have hcast : ((n - 1 + 1 : ℕ) : ℤ) - 1 = (n : ℤ) - 1 := by omega
-  rw [hcast] at hq1
-  have hpos : 0 ≤ q ^ ((n : ℤ) - 1) := (zpow_pos hq _).le
-  calc (q ^ ((n : ℤ) - 1)) ^ 2 ≤ qint (n - 1 + 1) q ^ 2 := pow_le_pow_left₀ hpos hq1 2
-    _ ≤ _ := hle
+theorem vol_ge_exp {n : ℕ} (hn : 1 ≤ n) {q : Rˣ} (hq : 0 < (q : R)) :
+    ((q ^ ((n : ℤ) - 1) : Rˣ) : R) ^ 2 ≤ vol n q := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
+  exact (pow_le_pow_left₀ (zpow_val_pos hq _).le (qint_ge_pow hn hq) 2).trans
+    (single_le_sum (f := fun m : ℕ => qint (m + 1) q ^ 2) (fun m _ => sq_nonneg _)
+      (mem_range.mpr m.lt_succ_self))
+
+/-- **Growth bounds for the symmetric `q`-integers**, every item of
+`prop:quantum-integer-growth-bounds`, for a positive unit `q` of an ordered commutative ring. -/
+theorem quantum_integer_growth_bounds {q : Rˣ} (hq : 0 < (q : R)) :
+    (∀ n : ℕ, (n : R) ≤ qint n q) ∧
+    (1 ≤ (q : R) → ∀ n : ℕ, qint n q ≤ n * ((q ^ ((n : ℤ) - 1) : Rˣ) : R)) ∧
+    (∀ n : ℕ, 1 ≤ n → ((q ^ ((n : ℤ) - 1) : Rˣ) : R) ≤ qint n q) ∧
+    (∀ n : ℕ, ∑ m ∈ range n, ((m : R) + 1) ^ 2 ≤ ∑ m ∈ range n, qint (m + 1) q ^ 2) ∧
+    ∀ n : ℕ, 1 ≤ n →
+      ((q ^ (2 * ((n : ℤ) - 1)) : Rˣ) : R) ≤ ∑ m ∈ range n, qint (m + 1) q ^ 2 := by
+  refine ⟨fun n => qint_ge_n n hq, fun h n => qint_le n h, fun n hn => qint_ge_pow hn hq,
+    fun n => vol_ge_classical n hq, fun n hn => ?_⟩
+  have h := vol_ge_exp hn hq
+  rwa [← Units.val_pow_eq_pow_val, ← zpow_natCast, ← zpow_mul, mul_comm] at h
 
 end QOU.Optimization.QIntGrowth
