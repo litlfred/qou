@@ -122,3 +122,12 @@ Plan for the rest (not proved yet):
 - The germs of local nearly Kähler maps from a model Y to a homogeneous X form a covering space of Y. Y is simply connected, so a germ extends to a map Y → X (`exists_label_of_cocycle` in `SimplyConnectedCocycle`, or `IsCoveringMap.existsUnique_continuousMap_lifts`). Y is compact, so the map is a finite covering. The same argument for Y → Y gives the finite group of automorphisms.
 - A local nearly Kähler map near one point: from the list of Lie algebras (`lieAlgebra_of_transitive_action`, `exists_so3_prod_of_finrank_le_seven`) and the uniqueness on each model.
 - The group of automorphisms of X is a Lie group that acts transitively (Myers-Steenrod). Not in Mathlib.
+
+2026-12-28 (17): PR #21204 (all four models, `butruilleThm1_iff`) is merged. On branch claude/project-thread-e5cdx0-nk25:
+- `isFiniteQuotientOf_of_local` (`ButruilleFiniteQuotient`): a locally equivariant local homothety from an open set of a compact simply connected model to X makes X a finite quotient of the model. It uses `exists_equivariant_extension`, `IsNKHomothetyNear.eq_of_frequently` (unique continuation, from `isometry_eq_id`) and `IsLocalHomeomorph.exists_finite_deck`.
+On branch claude/project-thread-e5cdx0-nk26: the theorem of Frobenius for total differential equations, `MathlibExt.TotalDifferential.exists_solution`, with `solution_unique` and `contDiffAt_solution`.
+Plan for the local map (not proved yet). Let 𝔤 be the Lie algebra of a model group G inside a matrix algebra, L' the Lie algebra of a Lie group Γ acting on X, λ : 𝔤 → L' the homomorphism from the classification.
+- exp : 𝔤 → G has D exp(a) k = θ(a)k · exp(a) with θ(a)k in 𝔤, and θ satisfies the Maurer-Cartan equation.
+- Frobenius gives ψ : 𝔤 → Γ near 0 with Dψ(a)k = λ(θ(a)k) · ψ(a). By uniqueness Ad ψ(a) λξ = λ Ad exp(a) ξ.
+- f₀(exp(a) o) := ψ(a) x is a local homothety, and f₀ ∘ exp(a) and ψ(a) ∘ f₀ have the same first jet at o, so they agree near o.
+Then Myers-Steenrod for X.
