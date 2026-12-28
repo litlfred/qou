@@ -3,12 +3,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-reflection-parity",
   title: "Reflection parity of the harmonics of Bring's surface",
-  lean: { ref: "qou:QOU.Brings.ReflectionParity.reflection_parity_statement" },
-  uses: ["prop:bring-harmonic-types", "lem:bring-map-euler-characteristic"],
-  cites: ["edge1978", "riera-rodriguez-1992"],
+  lean: { ref: "qou:QOU.BraidKnotOctonion.BringReflection.bring_reflection_parity_every_item" },
+  uses: ["prop:bring-harmonic-types", "lem:bring-map-euler-characteristic", "prop:bring-weierstrass-point-orbits"],
+  cites: ["edge1978", "riera-rodriguez-1992", "beardon1983"],
   tags: ["brings-surface", "harmonics", "representation-theory", "maass", "reflection", "combinatorial-map"],
   proofs: ["prf:bring-reflection-parity"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidKnotOctonion.BringReflection.bring_reflection_parity_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21277." },
     {
       kind: "status",
       date: "2026-12-11",

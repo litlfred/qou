@@ -7918,6 +7918,7 @@ import QOU.Transcendental.BringsSurface.SmoothProjectiveCurve
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.AevalEqZero
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.AevalOfMap
+import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringConjugation
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringFixedPoints
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringOrbits
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringTheta
@@ -16842,6 +16843,11 @@ import HeckeTemperleyLieb.VertexOperatorPathAction
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.BringCover
 import BraidKnotOctonion.BringEulerEveryItem
+import BraidKnotOctonion.BringHarmonicCochains
+import BraidKnotOctonion.BringHarmonicTypesEveryItem
+import BraidKnotOctonion.BringReflectionCochains
+import BraidKnotOctonion.BringReflectionParityEveryItem
+import BraidKnotOctonion.BringReflectionQuotient
 import BraidKnotOctonion.BringSmoothRing
 import BraidKnotOctonion.BringThetaOrbits
 import BraidKnotOctonion.CartanUniverse
@@ -16853,6 +16859,7 @@ import BraidKnotOctonion.ColourRelabelEveryItem
 import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
 import BraidKnotOctonion.ElectronShellSurface
+import BraidKnotOctonion.ForceCarrierEveryItem
 import BraidKnotOctonion.SpinTensorParity
 import BraidKnotOctonion.FourierEveryItem
 import BraidKnotOctonion.LaplaceDualEveryItem
@@ -16865,11 +16872,18 @@ import BraidKnotOctonion.QuantumPlaneDilatationEveryItem
 import BraidKnotOctonion.QuantumPlaneWZEveryItem
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import BraidKnotOctonion.QuinticBringWeight
+import BraidKnotOctonion.S5FixedRanks
+import BraidKnotOctonion.S5IntegralSplitting
 import BraidKnotOctonion.SlNFramingEveryItem
 import BraidKnotOctonion.TransferCommutesEveryItem
 import BraidKnotOctonion.VacuumRingModule
 import MathlibExt.CategoricalTime
 import MathlibExt.ExteriorSquareRank
+import MathlibExt.IntegralSplitting
+import MathlibExt.IntegralSplittingInvariants
+import MathlibExt.IntegralSplittingSigned
+import MathlibExt.IntegralSplittingSignedMult
+import MathlibExt.IntegralSplittingSimple
 import MathlibExt.InvariantQuadraticFormZeroSum
 import MathlibExt.QuantumDecuplet
 import MathlibExt.SixBranchPoints
@@ -16895,3 +16909,5 @@ import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierSummable
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierConstant
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel
 import QOU.Transcendental.QuantumObservableUniverses.EquivariantReduction
+import QOU.Transcendental.MathlibExt.RiemannSurfaceField.AntiholoComp
+import QOU.Transcendental.MathlibExt.RiemannSurfaceField.AntiholoOfCoords

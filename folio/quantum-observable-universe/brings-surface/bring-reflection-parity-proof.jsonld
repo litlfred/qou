@@ -14,8 +14,10 @@
   "kind": "proof",
   "title": "Proof of the reflection parity of the harmonics of Bring's surface",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bring-reflection-parity"
+    "papers/quantum-observable-universe/blocks/prop-bring-reflection-parity",
+    "papers/quantum-observable-universe/blocks/prop-bring-weierstrass-point-orbits"
   ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.BringReflection.bring_reflection_parity_every_item",
   "text": "bring-reflection-parity-proof.md",
   "provenance": "authored"
 }
