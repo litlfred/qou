@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. A model of pairwise forward transfers, not a term of def:q-navier-stokes. Lean, sorry-free: `q_ns_chain_cut_flux` (`cut_balance`, `transfer_conserves`, `deep_balance`, `cutFlux_nonneg`, `flux_ge_of_shallow_loss`, `flux_not_infinitesimal`, `flux_not_infinitesimal_window`)."
+      },
+      {
+        "field_hash": {
+          "md": "6a421e796997",
+          "ts": "ffdfe2e8a434",
+          "lean": "5867a36d98c4",
+          "lean_statement": "469c7e197dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f0ea52165ed206a9b5d554eb1f52ff63f8fb52c",
+        "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
       }
     ]
   }
