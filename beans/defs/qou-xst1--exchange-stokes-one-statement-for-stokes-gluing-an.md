@@ -3,7 +3,7 @@
 $schema: bean/1.0.0
 title: 'Exchange Stokes: one statement for non-abelian Stokes, edge gluing and the folding, from the D² pairing'
 status: in-progress
-type: task
+type: epic
 priority: normal
 created_at: 2026-12-28T17:27:40Z
 updated_at: 2026-12-28T17:27:40Z
