@@ -1252,6 +1252,7 @@ import MathlibExt.PlaneCrossRatio
 import MathlibExt.PlaneFiveTerm
 import MathlibExt.PlaneLines
 import MathlibExt.PlaneTorus
+import MathlibExt.RetractEndomorphisms
 import MathlibExt.ReversibleGates.Basic
 import MathlibExt.ReversibleGates.Edges
 import MathlibExt.ReversibleGates.ExtraWire
@@ -3905,6 +3906,7 @@ import QOU.LiftingDescent.UqSl2Casimir
 import QOU.LiftingDescent.UqSl2Center
 import QOU.LiftingDescent.UqSl2InvariantForm
 import QOU.LiftingDescent.YekutieliGerbeTower
+import QOU.LiftingDescent.GerbeLiftingCriterion
 import QOU.LiftingDescent.algebraic_filter_classification
 import QOU.LiftingDescent.ccg_cosimplicial_identities
 import QOU.LiftingDescent.ccg_crossed_module_structure
@@ -12996,13 +12998,6 @@ import QOU.Transcendental.MathlibExt.SaddleExpansion.VerticalSegment
 import QOU.Transcendental.MathlibExt.ScaledGroup
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayNorm
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayStart
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayU
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousWCoord
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePhiApply
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiApply
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiCompCubePhi
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge.IsSerreFibrationPiRangeEqKer
 import QOU.Transcendental.MathlibExt.SiegelBump
 import QOU.Transcendental.MathlibExt.SiegelComparison
@@ -16096,6 +16091,7 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
+import MathlibExt.FibredGerbe.ClassUnique
 import QOU.LiftingDescent.ChenSignatureStatements
 import HeckeTemperleyLieb.FlagStatements
 import MathlibExt.HabiroKnot.ColourSum
