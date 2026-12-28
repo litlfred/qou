@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:q-ns-wellposedness",
   renamedFrom: ["thm:q-ns-wellposedness"],
   tracking: ["qou-innq"],
-  lean: { ref: "qou:QOU.FluidDynamics.q_ns_wellposedness", validation: "not_checked" },
+  lean: { ref: "qou:QOU.FluidDynamics.QNsWellposednessContext", validation: "not_checked" },
   title: "Global regularity of the $q$-deformed Navier--Stokes equation",
   uses: [
     "prop:kelvin-dispersion-derivation",

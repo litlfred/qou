@@ -4341,6 +4341,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-09: Pendleton-Ross / Hill gauge-Yukawa IR fixed-point focusing & Georgi-Jarlskog / Fritzsch B-L Clebsch ratios (qou-w6s4).
   { id: "pendleton-ross1981" },
   { id: "georgi-jarlskog1979" },
+  { id: "georgi1979-flavor" },
   { id: "hill1981" },
   { id: "zimmermann1985" },
   { id: "kubo-sibold-zimmermann1985" },
@@ -4664,6 +4665,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "brochier-jordan-snyder2018" },
   { id: "etingof-geer2006" },
   { id: "gasser-rusetsky-scimemi2003" },
+  { id: "gonzalez-alonso-martin-camalich2014" },
+  { id: "kaiser2001" },
   { id: "geer-patureau-mirand-virelizier2011" },
   { id: "itoh2015-q-schur-weyl" },
   { id: "koelink1996lectures" },

@@ -23,6 +23,22 @@
           "id": "agent:independent-review-a2229c52",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f87387e64dd1",
+          "ts": "9bb9dfddb58a",
+          "lean": "92b9736ed0b1",
+          "lean_statement": "babe82dcc7d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17d8146c599bda8c43acf8086af8b9b649cb7f02",
+        "evidence": "lean.ref names one theorem that states every item; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
       }
     ],
     "proof-substantive": [

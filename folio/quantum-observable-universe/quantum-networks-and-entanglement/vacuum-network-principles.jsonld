@@ -31,7 +31,7 @@
     "maximum-principle",
     "semifield"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.VacuumPrinciples.thomson_min",
+  "leanRef": "qou:MathlibExt.Electrical.VacuumPrinciples.vacuum_network_principles",
   "text": "vacuum-network-principles.md",
   "provenance": "authored"
 }

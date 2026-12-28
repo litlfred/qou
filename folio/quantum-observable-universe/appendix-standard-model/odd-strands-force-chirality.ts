@@ -10,10 +10,11 @@ export default proposition({
   title: "Chiral matter forces an odd number of strands",
   uses: ["prop:even-strand-generation"],
   lean: {
-    ref: "qou:QOU.StandardModel.OddStrands.evenPart_dichotomy",
+    ref: "qou:QOU.StandardModel.OddStrands.odd_strands_force_chirality",
   },
   tags: ["appendix", "standard-model", "chirality", "anomaly"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.OddStrands.odd_strands_force_chirality. Axioms propext, Classical.choice, Quot.sound at most. Issue #21094." },
     {
       kind: "status",
       date: "2026-11-27",
