@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-exchange-statistics-at-one",
+  "branch": "claude/exchange-statistics-at-one",
+  "pr": 21348,
+  "prClosedAt": "2026-12-28T18:52:58Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T18:39:40Z",
+    "commit": "5befea0ac5b1983c5698103c18a9d667564f0431",
+    "base": "067df501f84742a9c1654ab69fe8dd63e57c9443",
+    "builder": "agent"
+  }
+}

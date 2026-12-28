@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-five-two-gap-is-volume-2026-12-28",
+  "branch": "claude/five-two-gap-is-volume-2026-12-28",
+  "pr": 21353,
+  "prClosedAt": "2026-12-28T18:52:49Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T18:48:00Z",
+    "commit": "9dccd08eac688b106d24d09f4e31fb756e7bf14c",
+    "base": "067df501f84742a9c1654ab69fe8dd63e57c9443",
+    "builder": "agent"
+  }
+}

@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T18:47:11Z",
- "generatedBy": "preview-index.yml run 52361327869",
+ "generatedAt": "2026-12-28T18:54:16Z",
+ "generatedBy": "preview-index.yml run 52362513035",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,11 +12,6 @@
  },
  "mergeTrain": null,
  "previews": {
-  "claude-exchange-statistics-at-one": {
-   "commit": "5befea0ac5b1983c5698103c18a9d667564f0431",
-   "builtAt": "2026-12-28T18:39:40Z",
-   "newPages": 26
-  },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
    "builtAt": "2026-12-27T20:41:39Z",
@@ -333,24 +328,6 @@
    }
   },
   {
-   "number": 21353,
-   "title": "First Borel singularity of 5\u2082 on the real axis is volume/\u03c0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "9dccd08eac688b106d24d09f4e31fb756e7bf14c",
-   "branch": "claude/five-two-gap-is-volume-2026-12-28",
-   "updatedAt": "2026-12-28T17:27:39Z",
-   "createdAt": "2026-12-28T17:27:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
    "number": 21320,
    "title": "Sixteen pages: one Lean theorem for every item",
    "stage": "merge",
@@ -416,42 +393,6 @@
    }
   },
   {
-   "number": 21339,
-   "title": "Test the mixing angle with the bottom and tau masses",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6b3454090fc9635a014c018c1e82d1a995be6a42",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T17:23:05Z",
-   "createdAt": "2026-12-28T17:05:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 21348,
-   "title": "Replace the Bose and Fermi conjecture by a theorem on the Hecke algebra",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "5befea0ac5b1983c5698103c18a9d667564f0431",
-   "branch": "claude/exchange-statistics-at-one",
-   "updatedAt": "2026-12-28T17:21:29Z",
-   "createdAt": "2026-12-28T17:21:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-exchange-statistics-at-one"
-  },
-  {
    "number": 21341,
    "title": "N48 through the nucleon: the point reflection of the Borromean rings gives FCC",
    "stage": "ready",
@@ -465,20 +406,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
    }
-  },
-  {
-   "number": 21332,
-   "title": "Link three cited results to their proofs and fix the external-input inventory",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5be63a4f2aee1f0eabd2707dabbabd9f1b86a2d4",
-   "branch": "claude/cited-result-links",
-   "updatedAt": "2026-12-28T17:11:58Z",
-   "createdAt": "2026-12-28T16:54:10Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21311,
