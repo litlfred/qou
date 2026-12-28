@@ -7,7 +7,8 @@ import Mathlib.Algebra.Module.BigOperators
 # A sum of block logarithms over strata is not a function of the trace
 
 Let `e i` be orthogonal idempotents of an algebra `A` over a commutative ring `R`, `τ` a
-function to `R` with `τ (r • a) = r * τ a`, such as a linear form, whose values `τ (e i)` are units, and `b` a unit of `A`. The block values of `t` are
+function to `R` with `τ (r • a) = r * τ a`, such as a linear form, whose values
+`τ (e i)` are units, and `b` a unit of `A`. The block values of `t` are
 `P i = τ (e i * (b * t))`. For a function `L : R → R` with `L 1 = 0`, such as `x ↦ log |x|`, a
 grading `d` of the blocks, weights `w` and coefficients `α`, the stratified sum is
 `∑ k, α k * ∑ (d i = k), w i * L (P i)`.
@@ -45,7 +46,8 @@ theorem stratified_eq (L : R → R) (n : ℕ) (α : ℕ → R) (w : ι → R) (d
 /-- **Every family of block values occurs.** -/
 theorem exists_block_values (e : ι → A) (he : ∀ i j, e i * e j = if i = j then e i else 0)
     (τ : A → R)
-    (hs : ∀ (r : R) (a : A), τ (r • a) = r * τ a) (hτ : ∀ i, IsUnit (τ (e i))) (b : Aˣ) (P : ι → R) :
+    (hs : ∀ (r : R) (a : A), τ (r • a) = r * τ a) (hτ : ∀ i, IsUnit (τ (e i)))
+    (b : Aˣ) (P : ι → R) :
     ∃ t : A, ∀ i, τ (e i * (b * t)) = P i := by
   choose u hu using fun i => (hτ i).exists_left_inv
   refine ⟨b⁻¹ * ∑ j, (P j * u j) • e j, fun i => ?_⟩
@@ -61,7 +63,8 @@ theorem exists_block_values (e : ι → A) (he : ∀ i j, e i * e j = if i = j t
 -- Ref: [leitner2026] mass-habiro-plancherel/unified-curvature-rank-mass-formula
 theorem stratified_mass (e : ι → A) (he : ∀ i j, e i * e j = if i = j then e i else 0)
     (τ : A → R)
-    (hs : ∀ (r : R) (a : A), τ (r • a) = r * τ a) (hτ : ∀ i, IsUnit (τ (e i))) (b : Aˣ) (L : R → R) (hL : L 1 = 0) :
+    (hs : ∀ (r : R) (a : A), τ (r • a) = r * τ a) (hτ : ∀ i, IsUnit (τ (e i)))
+    (b : Aˣ) (L : R → R) (hL : L 1 = 0) :
     (∃ t : A, ∑ i, τ (e i * (b * t)) = Fintype.card ι ∧
       ∀ (n : ℕ) (α : ℕ → R) (w : ι → R) (d : ι → ℕ),
         stratified L n α w d (fun i => τ (e i * (b * t))) = 0) ∧
