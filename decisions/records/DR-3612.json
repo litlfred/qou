@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3612",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open and merge the finite quotient step for Butruille's Theorem 1",
+  "decides": "Open and merge the finite quotient step together with simply connected models?",
+  "statement": "The finite quotient step for Butruille's Theorem 1 and the simply connected models are opened and merged.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:mass-theory-i-p-thread",
+      "name": "Mass theory I–P thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open and merge it",
+      "chosen": true
+    },
+    {
+      "label": "Open it, don't merge",
+      "chosen": false
+    },
+    {
+      "label": "Wait for the full list",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPHE5vJn9CZPhDWgGqWbURD"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge the finite quotient step for Butruille's Theorem 1",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "mass-theory-i-p-thread",
+        "displayName": "Mass theory I–P thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
