@@ -25,7 +25,7 @@ $\varepsilon^{\omega} < \varepsilon^{\omega - 1} < \varepsilon^{\omega - 2} < \c
 largest grade beneath the tower.
 
 **The coefficient at depth $\omega$ does not detect perpetuity.** The coefficients of a Hahn series at different exponents are
-independent. For every sequence $(\kappa_n)$ and every value $c$ there is a surreal lift $\widehat{\kappa}$ with
+independent. For every sequence $(\kappa_n)$ of real numbers, for instance representatives of the classes in $\mathbb{Z}/n$, and every real $c$ there is a surreal lift $\widehat{\kappa}$ with
 
 $$
   [\varepsilon^{n}]\,\widehat{\kappa} = \kappa_n \ \ (\forall\, n \in \mathbb{N})
