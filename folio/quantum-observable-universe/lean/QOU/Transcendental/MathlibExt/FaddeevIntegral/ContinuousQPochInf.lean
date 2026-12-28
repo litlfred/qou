@@ -29,7 +29,8 @@ theorem continuous_qPochInf {q : ℂ} (hq : ‖q‖ < 1) : Continuous fun x => q
       have h1 := norm_sub_norm_le x x₀
       rw [mem_ball, dist_eq_norm] at hx
       exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)) (fun n => by fun_prop)
-  have h2 := (hasProdLocallyUniformlyOn_iff_tendstoLocallyUniformlyOn.1 h).continuousOn (Eventually.of_forall fun s => by fun_prop)
+  have h2 := (hasProdLocallyUniformlyOn_iff_tendstoLocallyUniformlyOn.1 h).continuousOn
+    (Frequently.of_forall fun s => by fun_prop)
   have h3 := h2.continuousAt (isOpen_ball.mem_nhds (mem_ball_self one_pos))
   exact h3.congr (Eventually.of_forall fun x => by simp only [qPochInf, sub_eq_add_neg])
 

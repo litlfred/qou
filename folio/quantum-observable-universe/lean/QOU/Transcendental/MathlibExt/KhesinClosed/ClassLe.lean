@@ -97,12 +97,12 @@ theorem Net.class_le {K' : ℕ} {hK' : 0 < K'} {d' δ' ε' : ℝ} {x' : Fin K' �
     ((hFb v h1).trans h4)).trans ?_)
   have h6 : 2 * (C₁ * (1 + X) + 1) / g ≤ 2 * (C₁ + 1) / g * (1 + X) := by
     rw [div_eq_mul_inv, div_eq_mul_inv, mul_right_comm (2 * (C₁ + 1))]
-    refine mul_le_mul_right' ?_ _
+    refine mul_le_mul_left ?_ _
     rw [mul_assoc, add_mul, one_mul]
-    exact mul_le_mul_left' (add_le_add le_rfl le_self_add) _
+    exact mul_le_mul_right (add_le_add le_rfl le_self_add) _
   calc C₀ + 2 * (C₁ * (1 + X) + 1) / g ≤ C₀ * (1 + X) + 2 * (C₁ + 1) / g * (1 + X) :=
         add_le_add (le_mul_of_one_le_right (zero_le _) le_self_add) h6
-    _ ≤ _ := by rw [← add_mul]; exact mul_le_mul_right' le_self_add _
+    _ ≤ _ := by rw [← add_mul]; exact mul_le_mul_left le_self_add _
 
 end
 

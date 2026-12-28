@@ -38,7 +38,7 @@ theorem hasDerivAt_singleIntegral (hg : LineBelow c a) (h0 : 0 < w.re) (h1 : w.r
   refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (F := fun z x => exp (z * contour c x) * (expInv a (contour c x) * (contour c x)⁻¹))
     (F' := fun z x => exp (z * contour c x) * expInv a (contour c x))
-    (bound := fun x => C * Real.exp (-(ε * |x|))) hr
+    (bound := fun x => C * Real.exp (-(ε * |x|))) (ball_mem_nhds _ hr)
     (Eventually.of_forall fun z => Continuous.aestronglyMeasurable (by fun_prop))
     ((kernelFamily_expInv_div hg).integrable c h0 h1) (Continuous.aestronglyMeasurable (by fun_prop))
     (Eventually.of_forall fun x z hz => (hrU (hin z hz)).2.2 x)

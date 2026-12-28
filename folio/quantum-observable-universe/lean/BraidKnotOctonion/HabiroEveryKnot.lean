@@ -139,7 +139,7 @@ theorem symmetric (hb : KnotBraid b) {J : ℕ → 𝔸} (hJ : IsColoured b J) : 
   symm
   refine colouredJones_symm ρ (d + 1) (d' + 1) ?_ (fun a h1 h2 => ?_) hb
   · rw [hsum, zp, show (4 : ℤ) * r = (4 * r : ℕ) by push_cast; ring, zpow_natCast, hρ'.pow_eq_one]; rfl
-  · refine (isRegular_of_ne_zero fun h => ?_).left
+  · refine (IsRegular.of_ne_zero fun h => ?_).left
     rw [num, sub_eq_zero, zp, zp] at h
     have h3 := Units.ext h
     rw [← mul_inv_eq_one, ← zpow_neg, ← zpow_add, show (2 : ℤ) * a + -(-2 * a) = (4 * a : ℕ) by push_cast; ring,

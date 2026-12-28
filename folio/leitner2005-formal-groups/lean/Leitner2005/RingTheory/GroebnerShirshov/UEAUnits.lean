@@ -148,7 +148,7 @@ theorem LowDeg.mul {m n : ℕ} {p q : MvPolynomial A k} (hp : p ∈ LowDeg A k m
   obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 (support_mul p q hx)
   have h1 := hp a ha
   have h2 := hq b hb
-  rw [Finsupp.degree_add]
+  rw [map_add]
   omega
 
 theorem mem_short (B : Module.Basis A k L) {n : ℕ} {x : UniversalEnvelopingAlgebra k L}

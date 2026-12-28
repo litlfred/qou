@@ -95,10 +95,10 @@ theorem swing_geodesic (hG : IsMetric G) {k : OpenPartialHomeomorph M R3} (hk : 
         refine add_le_add ?_ ?_
         · exact le_mul_of_one_le_left (zero_le _) (by
             rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hK)
-        · exact mul_le_mul_right' (ENNReal.ofReal_le_ofReal (hT.bu σ hσ)) _
+        · exact mul_le_mul_left (ENNReal.ofReal_le_ofReal (hT.bu σ hσ)) _
     _ ≤ _ := by
         rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-        exact mul_le_mul_left' h3 _
+        exact mul_le_mul_right h3 _
 
 end
 

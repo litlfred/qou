@@ -35,7 +35,7 @@ lemma chart_speed {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {R C :
   rw [chartGauge_of_mem hs hR] at h4
   simp only [mem_insert_iff, mem_singleton_iff, not_or] at h3
   have h5 : MDifferentiableAt I 𝓘(ℝ, R3) k (c t) :=
-    (hk.smooth.contMDiffAt (k.open_source.mem_nhds hs)).mdifferentiableAt le_rfl
+    (hk.smooth.contMDiffAt (k.open_source.mem_nhds hs)).mdifferentiableAt one_ne_zero
   have h7 := (h5.hasMFDerivAt.comp t (h2 ht).hasMFDerivAt).hasFDerivAt.hasDerivAt.deriv
   change deriv (fun t => k (c t)) t = _ at h7
   rw [h7]

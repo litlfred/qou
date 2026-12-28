@@ -58,12 +58,12 @@ theorem mean_link [SimplyConnectedSpace M] [IsFiniteMeasure ν]
       Finset.sum_le_sum fun i _ => by
         rw [lintegral_add_right _ (m2 i)]
         exact add_le_add (i1 i) (i2 i)
-    exact mul_le_mul_left' (add_le_add le_rfl h1) _
+    exact mul_le_mul_right (add_le_add le_rfl h1) _
   · refine (hle _ ⟨p, w.1, rfl⟩ _ ⟨q, w.2, rfl⟩ n hn).trans ?_
     have h1 : ∑ i, (dG (l i) (R i) (X p w.1) (Y q w.2) +
         swingAt (κ i) r (X p w.1) (Y q w.2 (t i))) ≤ ∑ i, (F₁ i w + F₂ i w) :=
       Finset.sum_le_sum fun i _ => add_le_add (e1 i w hn.1) (e2 i w hn.1)
-    exact mul_le_mul_left' (add_le_add le_rfl h1) _
+    exact mul_le_mul_right (add_le_add le_rfl h1) _
 
 end
 

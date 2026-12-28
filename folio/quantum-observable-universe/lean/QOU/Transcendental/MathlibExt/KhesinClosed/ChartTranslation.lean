@@ -123,7 +123,7 @@ theorem exists_translation (hI : ∀ x : M, extChartAt I x x ∈ interior (range
     calc ν (V ∩ shift I x₀ v s ⁻¹' A) ≤ ν (e.source ∩ e ⁻¹' B) := measure_mono h1
       _ ≤ C * volume B := (hcmp B inter_subset_left hB).1
       _ ≤ C * volume A' := by
-          refine mul_le_mul_left' ?_ C
+          refine mul_le_mul_right ?_ C
           refine (measure_mono (t := (fun u => u + s • v) ⁻¹' A') inter_subset_right).trans
               (le_of_eq ?_)
           exact measure_preimage_add_right (volume : Measure E3) (s • v) A'

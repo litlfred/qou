@@ -51,7 +51,7 @@ theorem exists_chart_potential {μ : ThreeForm I M} {ξ : Field I M} {α : OneFo
   have hcA : ∀ z, curl A (Ψ z) = Q (Ψ z) := fun z => by
     have e : toR3.symm (Ψ z) = φ (k.symm z) := toR3.symm_apply_apply _
     have h1 : DifferentiableAt ℝ (coeffVec α x₀) (toR3.symm (Ψ z)) := by
-      rw [e]; exact ((contDiffOn_coeffVec hα.1 x₀).contDiffAt (htn z)).differentiableAt le_rfl
+      rw [e]; exact ((contDiffOn_coeffVec hα.1 x₀).contDiffAt (htn z)).differentiableAt one_ne_zero
     rw [curl_toR3 h1, curlE_coeff hα (by rw [e]; exact htn z)]
   have hD : ∀ z v, fderiv ℝ Ψ z v = toR3 (fderiv ℝ (fun z => φ (k.symm z)) z v) := fun z v => by
     have h := (toR3.toContinuousLinearMap.hasFDerivAt (x := φ (k.symm z))).comp z
@@ -65,7 +65,7 @@ theorem exists_chart_potential {μ : ThreeForm I M} {ξ : Field I M} {α : OneFo
     simp only [Q, Ψ, ρ, v, φ, ContinuousLinearEquiv.symm_apply_apply, map_smul]
     rw [coord_inChart hk hx]
   have hc : ∀ z, curl (pullCov Ψ A) z = (fderiv ℝ Ψ z).det • ρ z • v z := fun z =>
-    curl_pullCov_apply hΨ.contDiffAt ((hA z).differentiableAt le_rfl) ((hv z).trans (hcA z).symm)
+    curl_pullCov_apply hΨ.contDiffAt ((hA z).differentiableAt one_ne_zero) ((hv z).trans (hcA z).symm)
   have hQΨ : ContDiff ℝ 1 fun z => Q (Ψ z) := contDiff_iff_contDiffAt.2 fun z =>
     (hQ z).comp z (hΨ.of_le (by norm_num)).contDiffAt
   have hAΨ : ContDiff ℝ 1 fun z => A (Ψ z) := contDiff_iff_contDiffAt.2 fun z =>

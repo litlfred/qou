@@ -77,15 +77,15 @@ theorem offFam_rung : OffFam ν m fun q y => cseg k (k (u q y)) (k p) := by
                 have hx' : cseg k (k (u q x)) (k p) t ∈ A := hx
                 rwa [mem_singleton_iff.1 h, cseg_self, k.left_inv hp.1] at hx')⟩
       _ ≤ c * (C * volume Z) := (hc q _ hZm (diff_subset.trans inter_subset_right)
-            fun h => h.2 rfl).trans (mul_le_mul_left' ((measure_mono
+            fun h => h.2 rfl).trans (mul_le_mul_right ((measure_mono
               (diff_subset.trans inter_subset_left)).trans (h1 Z hZ)) _)
       _ ≤ c * (C * (ENNReal.ofReal ((1 - t) ^ 3)⁻¹ * (D * ν A))) := by
-          refine mul_le_mul_left' (mul_le_mul_left' ?_ _) _
-          refine le_trans ?_ (mul_le_mul_left' (h2 A hA) _)
+          refine mul_le_mul_right (mul_le_mul_right ?_ _) _
+          refine le_trans ?_ (mul_le_mul_right (h2 A hA) _)
           rw [← volume_homothety (by linarith) (k p)]
           exact measure_mono fun z hz => ⟨hz.1, nrm_segment_le hz.2 hp.2 ht⟩
       _ ≤ c * (C * (ENNReal.ofReal (l ^ 3)⁻¹ * (D * ν A))) := by
-          refine mul_le_mul_left' (mul_le_mul_left' (mul_le_mul_right' ?_ _) _) _
+          refine mul_le_mul_right (mul_le_mul_right (mul_le_mul_left ?_ _) _) _
           refine ENNReal.ofReal_le_ofReal (inv_anti₀ (by positivity) ?_)
           exact pow_le_pow_left₀ hl.le h3.le 3
       _ = _ := by ring

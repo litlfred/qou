@@ -92,8 +92,8 @@ theorem setIntegral_div_of_poles {Γ : Subgroup SL2C} [Countable Γ] {D : Set (F
     rw [cutoff_of_ge (by linarith), mul_one_div_cancel (by linarith)]
   let f : t → (Fin 3 → ℝ) → ℂ := fun p => Λᶜ.indicator (div fun x i => (G p x : ℂ) * W x i)
   have hWd : ∀ x ∈ upperHalfSpace \ Λ, ∀ i, DifferentiableAt ℝ (fun q => W q i) x := fun x hx i =>
-    ((hW i).contDiffAt (hΛo.mem_nhds hx)).differentiableAt le_rfl
-  have hGd : ∀ p, ∀ x ∈ upperHalfSpace, DifferentiableAt ℝ (G p) x := fun p x hx => ((hG p).contDiffAt (hUo.mem_nhds hx)).differentiableAt le_rfl
+    ((hW i).contDiffAt (hΛo.mem_nhds hx)).differentiableAt one_ne_zero
+  have hGd : ∀ p, ∀ x ∈ upperHalfSpace, DifferentiableAt ℝ (G p) x := fun p x hx => ((hG p).contDiffAt (hUo.mem_nhds hx)).differentiableAt one_ne_zero
   -- the terms
   have hstep : ∀ p : t, IntegrableOn (f p) (ball (q p) (r p)) ∧ ∫ x in ball (q p) (r p), f p x =
       -∑ j, ∫ x in (0 : ℝ)..1, (G p (c j x) : ℂ) * ρ j x := fun p =>

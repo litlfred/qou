@@ -65,10 +65,10 @@ lemma random_rung_point {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤
           m2.lintegral_prod_right']
     _ ≤ C * ENNReal.ofReal (‖E ⨯₃ v‖ / ‖E‖ ^ 2) +
           ENNReal.ofReal ‖v‖ * (D * ENNReal.ofReal (√‖E‖)⁻¹) :=
-        add_le_add (h1 E v hE) (mul_le_mul_left' (h2 E hE) _)
+        add_le_add (h1 E v hE) (mul_le_mul_right (h2 E hE) _)
     _ ≤ _ := by
         rw [turnJ, mul_add, mul_left_comm]
-        exact add_le_add (mul_le_mul_right' le_self_add _) (mul_le_mul_right' le_add_self _)
+        exact add_le_add (mul_le_mul_left le_self_add _) (mul_le_mul_left le_add_self _)
 
 end
 
