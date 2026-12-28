@@ -25,7 +25,8 @@ theorem exists_finite_deck {E X : Type*} [TopologicalSpace E] [TopologicalSpace 
     [ConnectedSpace X] {p : E → X} (hp : IsLocalHomeomorph p) :
     Function.Surjective p ∧ ∃ F : Set (E ≃ₜ E), F.Finite ∧ (∀ f ∈ F, ∀ y, p (f y) = p y) ∧
       ∀ a b, p a = p b → ∃ f ∈ F, f a = b := by
-  obtain ⟨cov, fin⟩ := hp.isCoveringMap_of_compact
+  have cov : IsCoveringMap p := fun x => (hp.isCoveringMap_of_compact x).2
+  have fin (x : X) := (hp.isCoveringMap_of_compact x).1
   have e₀ : E := Classical.arbitrary E
   refine ⟨Set.range_eq_univ.mp (IsClopen.eq_univ
     ⟨(isCompact_range hp.continuous).isClosed, hp.isOpenMap.isOpen_range⟩ ⟨p e₀, e₀, rfl⟩),

@@ -2376,6 +2376,8 @@ import QOU.Transcendental.MathlibExt.DotSphereSimplyConnected
 import QOU.Transcendental.BraidKnotOctonion.ChartedActionSimplyConnected
 import QOU.Transcendental.BraidKnotOctonion.ButruilleTwistorSimplyConnected
 import QOU.Transcendental.BraidKnotOctonion.ButruilleFlagSimplyConnected
+import QOU.Transcendental.BraidKnotOctonion.ButruilleGermRigid
+import QOU.Transcendental.BraidKnotOctonion.ButruilleFiniteQuotient
 import QOU.Transcendental.BraidKnotOctonion.ButruilleS6SimplyConnected
 import QOU.Transcendental.BraidKnotOctonion.ButruilleS3S3SimplyConnected
 import MathlibExt.SmoothnessOrder

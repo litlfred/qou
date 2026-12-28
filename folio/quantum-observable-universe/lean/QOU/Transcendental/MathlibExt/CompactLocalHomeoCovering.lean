@@ -4,7 +4,8 @@ import Mathlib.Topology.Covering
 # A local homeomorphism from a compact space to a Hausdorff space is a covering map
 
 Let `E` be compact and Hausdorff, let `X` be Hausdorff, and let `p : E → X` be a local
-homeomorphism. Then each fibre is finite, and `p` is a covering map (`isCoveringMap_of_compact`).
+homeomorphism. Then each fibre is finite, and each point of `X` has a neighbourhood `V` whose
+preimage is the product of `V` and the fibre (`isCoveringMap_of_compact`). So `p` is a covering map.
 
 Around a point `x`, take disjoint open sets around the finitely many points of the fibre on which
 `p` is injective. Outside their union `p` has a closed image that does not contain `x`.
@@ -20,7 +21,9 @@ namespace IsLocalHomeomorph
 map**, with finite fibres. -/
 theorem isCoveringMap_of_compact {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
     [CompactSpace E] [T2Space E] [T2Space X] {p : E → X} (hp : IsLocalHomeomorph p) :
-    IsCoveringMap p ∧ ∀ x, (p ⁻¹' {x}).Finite := by
+    ∀ x, (p ⁻¹' {x}).Finite ∧ DiscreteTopology (p ⁻¹' {x}) ∧
+      ∃ V : Set X, x ∈ V ∧ IsOpen V ∧ IsOpen (p ⁻¹' V) ∧
+        ∃ H : p ⁻¹' V ≃ₜ V × (p ⁻¹' {x}), ∀ y, (H y).1.1 = p y := by
   have disc (x : X) : DiscreteTopology (p ⁻¹' {x}) := by
     refine discreteTopology_iff_isOpen_singleton.mpr fun e => ?_
     obtain ⟨φ, h1, h2⟩ := hp e.1
@@ -36,7 +39,7 @@ theorem isCoveringMap_of_compact {E X : Type*} [TopologicalSpace E] [Topological
       isCompact_iff_compactSpace.mp (isClosed_singleton.preimage hp.continuous).isCompact
     haveI : Finite (p ⁻¹' {x}) := finite_of_compact_of_discrete
     exact Set.toFinite _
-  refine ⟨fun x => ⟨disc x, ?_⟩, fin⟩
+  refine fun x => ⟨fin x, disc x, ?_⟩
   haveI := disc x
   haveI : Finite (p ⁻¹' {x}) := fin x
   choose φ hφ1 hφ2 using hp
