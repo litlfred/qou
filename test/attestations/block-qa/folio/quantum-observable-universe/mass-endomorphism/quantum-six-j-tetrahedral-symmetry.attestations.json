@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-tetrahedral-symmetry",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-tetrahedral-symmetry"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c87c64aac28c",
+          "ts": "a76c0cdaf4e4",
+          "lean": "e02676290af8",
+          "lean_statement": "3d38262b2494"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "503f9fd9a0a5eb3aae5804aed3da2a843b0c9771",
+        "evidence": "Independent reviewer (2026-12-28) read the statement and proof against the Lean theorem named in lean.ref and its module. Review findings were fixed afterwards and each fix was checked against the Lean before applying (batch-2 fixes commit 146ef82f60)."
+      }
+    ]
+  }
+}
