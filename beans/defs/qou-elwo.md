@@ -18,4 +18,27 @@ Pages whose Lean reference named one part only: observations/two-ended-share-hal
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (read 2026-12-28 at 24444db6d4, two clauses open); owner card; merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at 24444db6d4: the 19 pages (statement, proof, note of today) against the theorem that each page names. All 19 theorems
+compile here, and each uses only `propext`, `Classical.choice`, `Quot.sound`. The four changed wordings of issue 21324
+are included.
+
+17 pages are signed as they stand. Two need a change:
+
+1. `staircase-shell-weight`, item 2. The page asks that `q^2 + 1` and the products of the `[h]_q` are units. This allows
+   `q = 1`, for example over the rationals. The Lean weight `ocneanuWeight` divides by `prod (q^(2h) - 1)` with
+   `Ring.inverse`, so at `q = 1` it is `0` by convention only, and the theorem says nothing about the weight of the page
+   there. The cited formula for `y_lambda` also needs `1 - q^m` to be units. The general statement is true: cancel
+   `q^2 - 1` in every cell. Say on the page that `q` is a unit and that `y_lambda` is a power of `q` times
+   `prod P_(j-i)(z) / prod [h]_q`, with `P_s` from the page on the vanishing order, and add
+   `prod P_(j-i)(z) = 0` to the Lean theorem. Lean for this (`cell_numerator`, `reduced_numerator_eq_zero`, standard
+   axioms) is in the project file `second-readings/reduced-markov-weight.lean`. The narrower way is to ask that
+   the numbers `q^(2h) - 1` are units.
+2. `selection-rule-anchors-c1-c3`, proof. `[m]_q` is given as `(q^m - q^(-m))/(q - q^(-1))`. This has no value at `q = 1`,
+   which the statement includes, and `q - q^(-1)` need not be a unit in the ring. Write
+   `[m]_q = q^(m-1) + q^(m-3) + ... + q^(1-m)`, as in Lean, and take `[4]_q = [2]_q (q^2 + q^(-2))` from this form.
+
+Optional, same page: "Range of q" and "They hold once the q^(-1) denominators are cleared" still speak of real `q` only.
