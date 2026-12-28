@@ -2,7 +2,7 @@
 # qou-tnps
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: ten pages (chirality roots, closed chains, quantum Hodge square, sign channel, Dirac propagator)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -16,7 +16,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21094.
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items. Head 34938c2f58bd872f867df126941a86635e4c3f0e.
-- [ ] Second reading (signed 2026-12-28, on one clause); owner card; merged.
+- [x] Second reading (signed 2026-12-28, on one clause); owner card; merged.
 
 Head of the work: see branch store; ten theorems compile, standard axioms.
 

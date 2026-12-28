@@ -30,3 +30,7 @@ The other changed hypotheses are right:
 - Live blocks, R nonzero: over the zero ring every weight is 0 and also a non-zero-divisor, so item 4 fails there. The hypothesis is on item 4 only.
 - q-integer growth: x + x⁻¹ − 2 = (x − 1)²x⁻¹ holds for a positive unit of an ordered commutative ring, and no other step divides. The changed proof text agrees.
 - Bring twist: item 3 uses only that −r = r gives r = 0. Items 1 and 2 hold over every commutative ring.
+
+## Both clauses applied, 2026-12-28
+
+Head d3bdf0aa8c. Item 5 of `live_blocks_audible` no longer assumes non-degeneracy (`live_character_mod_radical` lost the hypothesis), and the written proof uses the proposed argument. `markov_trace_keeps_both_channels` now begins with `channel_idempotents` and `trace_on_idempotents`. Both compile with the same axioms.
