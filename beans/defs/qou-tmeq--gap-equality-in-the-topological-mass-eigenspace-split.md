@@ -1,18 +1,12 @@
 ---
 # qou-tmeq
-$schema: bean/1.0.0
 title: 'GAP: equality in lem:topological-mass-eigenspace-decomp (norm additivity of the multiplicative integral over the descent split)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-20T16:45:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-28T08:28:34Z
 parent: qou-ncxf
-targets:
-    - 'lem:topological-mass-eigenspace-decomp'
-    - 'conj:topological-mass'
-    - 'lem:descent'
-    - 'def:descent-involution'
 ---
 
 Opened by tm on owner approval of D3 (2026-11-20, relayed by the coordinator on #8526). Do NOT close while the equality is open.
@@ -46,3 +40,8 @@ Three defects in mass-endomorphism/topological-mass.md on main 518facb83cf. All 
 2. "This equals the mass of the base-level cycle rho_0" is false in general: rem:topological-mass-cat-descended-mass-reading gives the dual numbers as a counterexample.
 3. The upper bound is quoted without the ring homomorphism phi and without hypothesis (T), that the mass is the trace of the integrand.
 Smaller, same topic: topological-mass-eigenspace-decomp-proof.md says "by the mass identity" where the statement has it as a hypothesis.
+
+
+
+## 2026-12-28 08:28Z claimed
+Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD), to restate conj:topological-mass to fit the closed-trace mass (PRs 21221, 21248). Note: litlfred/qou#20881 (merged) retired conj:topological-mass-formula, so restate on top of it.
