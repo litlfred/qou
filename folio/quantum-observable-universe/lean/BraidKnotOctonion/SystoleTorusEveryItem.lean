@@ -23,7 +23,10 @@ def cl (u v : Kˣ) : K := u * v + ((u * v)⁻¹ : Kˣ) + (v / u : Kˣ)
 set_option maxHeartbeats 1000000 in
 /-- **Bring's square-root shears.** They are explicit in one square root `p` of the boundary multiplier. -/
 theorem shears {φ p : K} (hφ : φ ^ 2 = φ + 1) (hp : (p ^ 2) ^ 2 - (648 + 1050 * φ) * p ^ 2 + 1 = 0) (hu : IsUnit (6270 : K)) :
-    ∃ u v w : Kˣ, cl u v = 2 + 5 * φ ∧ cl v w = 2 + 5 * φ ∧ cl w u = 12 + 20 * φ ∧ (u : K) * v * w = p := by
+    ∃ u v w : Kˣ, cl u v = 2 + 5 * φ ∧ cl v w = 2 + 5 * φ ∧ cl w u = 12 + 20 * φ ∧ (u : K) * v * w = p ∧
+      285 * (u : K) = p * (481 + 1439 * φ + (79 * φ - 129) * p ^ 2) ∧
+      285 * (v : K) = p * (3131 + 5564 * φ + (24 * φ - 44) * p ^ 2) ∧
+      110 * (w : K) = p * (99 + 319 * φ + (19 * φ - 31) * p ^ 2) := by
   obtain ⟨t, ht⟩ := hu.exists_right_inv
   obtain ⟨c, hc⟩ : ∃ c : K, 285 * c = 1 := ⟨22 * t, by linear_combination ht⟩
   obtain ⟨d, hd⟩ : ∃ d : K, 110 * d = 1 := ⟨57 * t, by linear_combination ht⟩
@@ -61,6 +64,7 @@ theorem shears {φ p : K} (hφ : φ ^ 2 = φ + 1) (hp : (p ^ 2) ^ 2 - (648 + 105
       66075926366250*φ^2 - 40424730905750*φ - 29552527654750) * hm +
       (19073307330000000*m*φ^4 - 37998573297300000*m*φ^3 - 19297677645970500*m*φ^2 + 38074839504216000*m*φ +
       19149909227790500*m - 18165054600000*φ^3 + 47399551122000*φ^2 - 10873570267750*φ - 29549945512000) * hφ
+  have hA0 := hA; have hB0 := hB; have hR0 := hR
   clear hA hB hR hm hp
   -- `u = p a`, `v = p b`, `w = p r`
   obtain ⟨a, ha⟩ : ∃ a, a = c * A := ⟨_, rfl⟩
@@ -86,7 +90,7 @@ theorem shears {φ p : K} (hφ : φ ^ 2 = φ + 1) (hp : (p ^ 2) ^ 2 - (648 + 105
   let u : Kˣ := ⟨p * a, p * b * r, by linear_combination P', by linear_combination P'⟩
   let v : Kˣ := ⟨p * b, p * a * r, by linear_combination P', by linear_combination P'⟩
   let w : Kˣ := ⟨p * r, p * a * b, by linear_combination P', by linear_combination P'⟩
-  refine ⟨u, v, w, ?_, ?_, ?_, ?_⟩
+  refine ⟨u, v, w, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · change p * a * (p * b) + p * a * r * (p * b * r) + p * b * (p * b * r) = _
     linear_combination F1 + r * P'
   · change p * b * (p * r) + p * a * b * (p * a * r) + p * r * (p * a * r) = _
@@ -95,6 +99,12 @@ theorem shears {φ p : K} (hφ : φ ^ 2 = φ + 1) (hp : (p ^ 2) ^ 2 - (648 + 105
     linear_combination F3 + b * P'
   · change p * a * (p * b) * (p * r) = p
     linear_combination p * P'
+  · change 285 * (p * a) = _
+    linear_combination -p * hA + p * hA0
+  · change 285 * (p * b) = _
+    linear_combination -p * hB + p * hB0
+  · change 110 * (p * r) = _
+    linear_combination -p * hR + p * hR0
 
 end Shears
 
@@ -239,7 +249,10 @@ theorem systole_torus_every_item :
     -- Bring's square-root shears, from a square root `p` of the boundary multiplier; every solution has this boundary multiplier
     ∀ φ : K, φ ^ 2 = φ + 1 →
       (IsUnit (6270 : K) → ∀ p : K, (p ^ 2) ^ 2 - (648 + 1050 * φ) * p ^ 2 + 1 = 0 →
-        ∃ u v w : Kˣ, cl u v = 2 + 5 * φ ∧ cl v w = 2 + 5 * φ ∧ cl w u = 12 + 20 * φ ∧ (u : K) * v * w = p) ∧
+        ∃ u v w : Kˣ, cl u v = 2 + 5 * φ ∧ cl v w = 2 + 5 * φ ∧ cl w u = 12 + 20 * φ ∧ (u : K) * v * w = p ∧
+          285 * (u : K) = p * (481 + 1439 * φ + (79 * φ - 129) * p ^ 2) ∧
+          285 * (v : K) = p * (3131 + 5564 * φ + (24 * φ - 44) * p ^ 2) ∧
+          110 * (w : K) = p * (99 + 319 * φ + (19 * φ - 31) * p ^ 2)) ∧
       ∀ u v w : Kˣ, cl u v = 2 + 5 * φ → cl v w = 2 + 5 * φ → cl w u = 12 + 20 * φ →
         (((u : K) * v * w) ^ 2) ^ 2 - (648 + 1050 * φ) * ((u : K) * v * w) ^ 2 + 1 = 0 := by
   refine ⟨fun φ hφ => ?_, fun h => ⟨⟨model h, model_independent h⟩, fun A _ _ W => ⟨relations W,
