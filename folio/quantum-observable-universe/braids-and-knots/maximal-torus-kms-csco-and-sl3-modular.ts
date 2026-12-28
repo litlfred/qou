@@ -7,7 +7,7 @@ export default theorem({
     validation: "leanok",
   },
   title:
-    "Intrinsic KMS modular clock $U_* = E^{-\\mathsf{T}} E$ Cayley--Hamilton span at $n = 2, 3$, two-strand process-times-clock dimension count selecting $n = 2$, Reeb spinor neutral-vector obstruction at $n = 3$, and division-free $\\mathrm{SL}_3(\\mathbb{Z}[q, q^{-1}])$ companion independence",
+    "Inverse modular operator $U_* = E^{-\\mathsf{T}} E$: Cayley--Hamilton span at $n = 2, 3$, two-strand dimension count selecting $n = 2$, Reeb spinor neutral-vector obstruction at $n = 3$, and division-free $\\mathrm{SL}_3(\\mathbb{Z}[q, q^{-1}])$ companion independence",
   uses: [
     "def:aether-parameter",
     "def:bar-involution",

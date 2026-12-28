@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:information-theoretic-time-julia-microscopic",
   interprets: "def:information-theoretic-time",
-  title: "Julia-set iteration as the microscopic theory of time",
+  title: "The Julia-set iteration as a model of the steps",
   tags: [
     "information-theory",
     "julia-set",

@@ -6,7 +6,7 @@ $$
   V = \bigoplus_{n \geq 0} V_n, \qquad V_n = H_n,
 $$
 
-where $H_n = H_n(q)$ is the Hecke algebra on $n$ strands ($H_0 = H_1$ is the ground ring), and consecutive levels are joined by the inclusions $\iota \colon H_n \hookrightarrow H_{n+1}$. The grading $n$ is the conformal weight, defined as the eigenvalue of the zero-mode Reeb charge operator $L_0 = \xi_q^{(0)}$, the weight derivation of the grading; its eigenvalue is the charge in the reading of the [charge circle](#def:reeb-charge-circle).
+where $H_n = H_n(q)$ is the Hecke algebra on $n$ strands ($H_0 = H_1$ is the ground ring), and consecutive levels are joined by the inclusions $\iota \colon H_n \hookrightarrow H_{n+1}$. The grading $n$ is the conformal weight, defined as the eigenvalue of the zero-mode Reeb weight operator $L_0 = \xi_q^{(0)}$, the weight derivation of the grading. Its eigenvalue is a weight, as on the [time loop](#def:reeb-time-loop), and is not read as electric charge.
 
 The map $Y$ assigns to each state $a$ the **vertex operator**
 
