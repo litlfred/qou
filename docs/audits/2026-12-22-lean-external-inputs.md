@@ -93,7 +93,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.BraidKnot.QbetaC4StructuralFormClass` | jones1985 | open | 1 | none |
 | `QOU.BraidKnot.SnWedderburnPartitionBridge.SnIsotypicSpechtSplit` | vershik-kerov1977 | concluded | 17 | none |
 | `QOU.BraidsAndKnots.BorromeanBlochGroupElement` | neumann-zagier1985 | concluded | 3 | none |
-| `QOU.BraidsAndKnots.CategoricalLinkingOperation` | kassel1995 | open | 1 | none |
+| `QOU.BraidsAndKnots.CategoricalLinkingOperation` | kassel1995 | retired 2026-12-28: `linking_operation_properties` proves when each property holds | 0 | `prop:categorical-linking-operation` |
 | `QOU.BraidsAndKnots.LusztigCanonicalBasisQEq1` | kazhdan-lusztig1979, lusztig1990 | open | 3 | none |
 | `QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence` | ivanov-olshanski2003, johansson2001 | open | 2 | none |
 | `QOU.BraidsAndKnots.MarkovTraceCyclic` | jones1987 | open | 3 | none |
@@ -102,7 +102,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | jones1987 | open | 1 | `conj:categorical-higgs-mechanism` |
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | jones1987 | open | 1 | none |
 | `QOU.BraidsAndKnots.WenzlRecipeSpec` | wenzl1988 | open | 1 | none |
-| `QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition` | donagi-markman1994, donagi1997 | open | 2 | none |
+| `QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition` | donagi-markman1994, donagi1997 | retired 2026-12-28: the criterion is proved, `QOU.DividedPowerPotential.donagi_markman_tfae` | 0 | none |
 | `QOU.BringsSurface.MISWAbelianisation` | yekutieli2015 | derived for ordered products and along paths (`misw_abelianisation_path`) | 1 | `prop:mi-sw-abelianisation` |
 | `QOU.Machinery.StrongAJFigureEight.TransferLemmas` | nguyen-tran-2021 | concluded over a localisation of the coefficients: `QOU.BraidsAndKnots.FigureEightJones.transferLemmas_recOp`, 2026-12-28; over the Laurent polynomials it fails for this operator (`not_transferLemmas_recOp`) | 1 | none |
 | `QOU.MassTheory.NucleonSplittingLegendreCoulomb.TwoChannelNucleonSplittingHypothesis` | cottingham1963 | open | 1 | none |
@@ -110,7 +110,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.MathlibExt.WenzlSchurElement.SchurElementCriterion` | geckpfeiffer2000 | open | 1 | none |
 | `QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass` | behrens-buhring1971 | open | 1 | none |
 | `QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass` | behrens-buhring1982 | open | 1 | none |
-| `QOU.Observations.NVBringAction` | bring1786 | open | 1 | none |
+| `QOU.Observations.NVBringAction` | bring1786 | retired 2026-12-28: replaced by `exists_traceFixing_action` | 0 | `prop:trace-fixing-symmetric-group-action` |
 | `QOU.QBeta.DirectionSanityGate.DirectionSanityGateClass` | pr1850 | open | 1 | `rem:q-beta-direction-sanity-gate` |
 | `QOU.QBeta.QOneShadowGate.QOneShadowGateClass` | pr1786 | open | 1 | none |
 | `QOU.QBeta.RadiusOfConvergenceGate.RadiusOfConvergenceGateClass` | pr1727 | open | 1 | `conj:q-beta-radius-of-convergence-gate` |

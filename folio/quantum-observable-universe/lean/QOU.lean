@@ -3560,6 +3560,7 @@ import QOU.Core.DiprotonSecondOrder
 import QOU.Core.DiracHorizontalVerticalWeights
 import QOU.Core.DiracOperatorBridges
 import QOU.Core.DividedPowerGrowth
+import QOU.Core.DividedPowerPotential
 import QOU.Core.E0PlanckReading
 import QOU.Core.E0ReductionWordCount
 import QOU.Core.E0TowerWordWeights
@@ -9494,6 +9495,7 @@ import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
 import QOU.BraidsAndKnots.NeumannFrames.Tilt
 import QOU.BraidsAndKnots.NeumannFrames.Transl
 import QOU.BraidsAndKnots.ThreeStrandRings
+import QOU.BraidsAndKnots.algebraic_quantum_volume_specialization
 import QOU.Core.AngledGluingAlternating
 import QOU.Core.AngledGluingDual
 import QOU.Core.FigureEightCusp
