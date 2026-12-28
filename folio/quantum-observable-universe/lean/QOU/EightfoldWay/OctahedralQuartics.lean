@@ -507,7 +507,7 @@ theorem octahedral_quartic_pencil :
   · obtain ⟨a, b, c⟩ := hd t v h
     obtain ⟨x, y, z⟩ := smooth_of_isUnit h2 h1 hp hm a b c
     funext i; fin_cases i <;> assumption
-  · simp [pencil]; ring
+  · simp [pencil]; (try ring)
   · obtain ⟨a, b, c⟩ := eval_pderiv_pencil (-1 : R) fun _ => 1
     fin_cases i
     · exact a.trans singular_neg_one.2

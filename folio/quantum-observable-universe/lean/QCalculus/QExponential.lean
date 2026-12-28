@@ -455,9 +455,9 @@ theorem formal_q_exponential_psi (A : Type*) [CommRing A] :
       (∀ N : ℕ, (∏ a ∈ range N, (1 + C q ^ (2 * a + 1) * X)) * psi q =
           rescale (q ^ (2 * N)) (psi q) ∧
         C (q ^ (2 * N)) ∣ (∏ a ∈ range N, (1 + C q ^ (2 * a + 1) * X)) - psiInv q) ∧
-      X * d⁄dX A (psi q) = psi q * logDerivSeries q ∧
+      X * d⁄dX (psi q) = psi q * logDerivSeries q ∧
       ((∀ m : ℕ, 1 ≤ m → ∀ a : A, (m : A) * a = 0 → a = 0) →
-        ∀ f : A⟦X⟧, constantCoeff f = 1 → X * d⁄dX A f = f * logDerivSeries q → f = psi q)) ∧
+        ∀ f : A⟦X⟧, constantCoeff f = 1 → X * d⁄dX f = f * logDerivSeries q → f = psi q)) ∧
     (∀ q : A, (∀ k : ℕ, IsLeftRegular (1 - q ^ (2 * (k + 1)))) → ∀ f g : A⟦X⟧,
       rescale (q ^ 2) f = (1 + C q * X) * f → rescale (q ^ 2) g = (1 + C q * X) * g →
         constantCoeff f = constantCoeff g → f = g) ∧

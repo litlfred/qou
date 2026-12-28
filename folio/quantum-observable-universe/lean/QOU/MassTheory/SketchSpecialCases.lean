@@ -35,7 +35,7 @@ theorem qInt_four (q : Rˣ) :
     QStep.qIntSym (q : R) (↑q⁻¹ : R) 4 = (q : R) ^ 3 + q + ((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 := by
   rw [QStep.qIntSym_eq_sum_zpow]
   simp [sum_range_succ]
-  simp only [zpow_ofNat, ← inv_pow, Units.val_pow_eq_pow_val]
+  all_goals simp only [zpow_ofNat, ← inv_pow, Units.val_pow_eq_pow_val]
 
 /-! ### `prf:hook-weight-derivation-sketch`
 

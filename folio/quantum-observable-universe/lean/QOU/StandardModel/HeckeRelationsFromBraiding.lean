@@ -153,8 +153,9 @@ theorem hecke_relations_from_braiding {k : Type*} [CommRing k] (δ : k) :
       have h2 := qRoot_sq δ
       simp only [qi]
       linear_combination h2
-    let τ : QuadExt δ →ₐ[k] QuadExt δ := AdjoinRoot.liftHom _ qi hr
-    have h1 : τ q = qi := AdjoinRoot.liftHom_root _ hr
+    let τ : QuadExt δ →ₐ[k] QuadExt δ := AdjoinRoot.liftAlgHom _ (Algebra.ofId k (QuadExt δ)) qi
+      (by rwa [Polynomial.aeval_def] at hr)
+    have h1 : τ q = qi := AdjoinRoot.liftAlgHom_root _ _ _ _
     have h2 : τ qi = q := by
       simp only [qi, map_sub, AlgHom.commutes]
       rw [show τ (qRoot δ) = qi from h1]
