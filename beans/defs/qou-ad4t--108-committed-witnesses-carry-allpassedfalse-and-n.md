@@ -570,3 +570,6 @@ Do NOT refresh probe-4c as it stands. Owner card raised in the slice-3 thread.
 ## 2026-12-28 — pinned preregistered group done (slice 1 thread)
 All 17 preregistered probes from the owner's 2026-12-27 pin ruling are green on PR #20831. They were re-run on their registered inputs and give identical data and identical outcomes, with three cosmetic exceptions noted in the commits: an eigensolver residual in deformed-well, a 12th digit in depth-and-deformation, and a tie in square-well's closures list. deformed_well had a moved-file path; it now reads D18 at e8060d8c32. Helper: computations/probes/pinned_inputs.py. agvb: 5 more scriptFile entries (b283a3a288); 6 remain with producers outside computations/, which the scriptFile convention cannot express.
 Next: remaining ad4t reds from /tmp/reds.tsv (excluding the a-K group and the qbeta research reds).
+
+## 2026-12-28 group claimed (thread "Drain stability beans, slice 1 of 5")
+Slice 1 takes the 14 reds outside the claimed folders: computations/{alpha_em, habiro (3), meson, nuclear (4), phase5 (4), substrate}. Method is the same as the other slices: re-run on the branch (merged with main), then classify each as honest red, stale or bug. Plain bugs go to PR #20831; value changes go to the owner.
