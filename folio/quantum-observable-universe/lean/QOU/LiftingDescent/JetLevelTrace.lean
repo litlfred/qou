@@ -7,7 +7,7 @@ import QOU.LiftingDescent.TransientTraceNotDilog
 /-!
 # On a jet level the transient trace is a multiple of the descended trace
 
-Bean `tmvac`, `conj:topological-mass`. One step of the brane tower, cut at first order, adds to an
+Bean `tmvac`, `prop:topological-mass-jet-level`. One step of the brane tower, cut at first order, adds to an
 algebra `A` a square-zero module of differentials. Suppose the differentials at the `i`-th blow-up
 centre are free over `A` of rank `d i`. Then the new level is `A ⊕ ⨁_i A^{d i}`, and the trace of
 left

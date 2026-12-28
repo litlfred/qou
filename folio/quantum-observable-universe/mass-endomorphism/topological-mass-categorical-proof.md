@@ -26,4 +26,4 @@ $$
 
 By ([the trace of the descended term](#lem:topological-mass-cat-descended)) the descended summand is the level-$n$ trace $\mathrm{tr}_n(\mathfrak{d}_{n+1}(\alpha))$; the bound does not use this identification.
 
-Why only an inequality: orthogonality of the splitting with respect to the Frobenius norm would add squared norms, not norms, so it does not upgrade the bound to the equality of [the topological decomposition of mass](#conj:topological-mass). For $K = \mathbb{R}$ or $\mathbb{C}$, equality holds exactly when the transcribed summands lie on a common ray. $\square$
+Why only an inequality: orthogonality of the splitting with respect to the Frobenius norm would add squared norms, not norms, so it does not upgrade the bound to an equality. For $K = \mathbb{R}$ or $\mathbb{C}$, equality holds exactly when the transcribed summands lie on a common ray. $\square$
