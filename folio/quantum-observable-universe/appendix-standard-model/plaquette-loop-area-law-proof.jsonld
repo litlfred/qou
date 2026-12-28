@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-plaquette-loop-area-law"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.wilsonRectAreaExpectation_eq_pow_area",
+  "leanRef": "qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.plaquette_loop_every_item",
   "text": "plaquette-loop-area-law-proof.md",
   "provenance": "authored"
 }

@@ -11,4 +11,5 @@ export default proof({
     "khovanovlauda2009",
   ],
   citedSteps: [{ cite: "khovanovlauda2009" }],
+  lean: { ref: "qou:QOU.BraidsAndKnots.CemeteryGroupInduction.cemetery_group_every_item" },
 });
