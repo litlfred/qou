@@ -5,9 +5,10 @@ export default proposition({
   title: "The enveloping algebra of the Drinfeld-Kohno Lie algebra has the universal property of its relations",
   lean: { ref: "qou:QOU.QFTMath.InfPureBraid.enveloping_universal" },
   uses: ["prop:kz-flat-every-n"],
-  cites: ["kohno1987"],
+  cites: ["kohno1985"],
   tags: ["drinfeld-kohno", "lie-algebra", "enveloping-algebra", "pure-braid"],
   authorNotes: [
+    { kind: "note", date: "2026-12-28", body: "Kohno's theorem for n = 3, over every commutative ring, is proved in Lean: HeckeTemperleyLieb.KohnoThree.kohno_three. For general n it is cited (kohno1985; the earlier citation kohno1987 is the paper on monodromy). Issue #21302." },
     {
       kind: "status",
       date: "2026-11-28",
