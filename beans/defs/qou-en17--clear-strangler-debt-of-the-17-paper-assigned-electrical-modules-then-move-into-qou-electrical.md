@@ -24,3 +24,10 @@ Done when: each of the 17 lives under `QOU/` (or `QOU/Transcendental/`) with str
 
 
 ## 2026-12-28T03:52Z claimed by slice 4 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ, branch claude/project-thread-ss4mbr, on top of #21091)
+
+
+## 2026-12-28 measurement (slice 4)
+- 7 crossing-free modules moved to QOU/Electrical on PR 21168 (stacked on 21091); strangler diff clean vs 21091 head.
+- Held 10, tested with MarkovKronBlock: into QOU/Electrical = pre-transcription crossing (0 -> 3); into QOU/Transcendental/Electrical = transcendental-per-theorem crossing (0 -> 4). No destination is free.
+- Causes: MarkovKron x3 carry a genuine conditional expectation `E : A →ₗ[k] B` (unbundling it would be a strangler dodge). TetFlipWindow, CartanMaxwell, ConstructiveStrata, ElectricalCollisionSaddle use Matrix as subject matter. FacetSqrt3Flip / FacetStellarCotan are T4 only via [Field]/field_simp but carry ~320 inverses and division in their defs (ring-first restatement = ~1,200-line rewrite). TopologicalFoldingRebound: Field + LinearMap.
+- Owner card raised in thread "Drain stability beans, slice 4 of 5" on how to proceed.
