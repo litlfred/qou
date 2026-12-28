@@ -93,7 +93,7 @@ theorem jmp_nb (a : Fin 5 → ℂ) (i : Fin 240) (e : Fin 3) : I.jmp a (nb e i) 
 theorem jmp_orb (a : Fin 5 → ℂ) (i : Fin 240) (f e : Fin 3) (he : e ≠ f) :
     ∑ n ∈ Finset.range (nc e), I.jmp a (orb e i f n).1 (orb e i f n).2 = 0 :=
   orb_sum (T := fun i e => I.val a i (cor e))
-    (fun i f e hf => I.val_nb a i (corner_ne hf)) i f e he
+    (fun i _ _ hf => I.val_nb a i (corner_ne hf)) i f e he
 
 theorem sum_jmp (a : Fin 5 → ℂ) (o t : Bool) (k : Fin 4) :
     ∑ j ∈ Finset.range (len t), I.jmp a (leave o t k j).1 (leave o t k j).2 =

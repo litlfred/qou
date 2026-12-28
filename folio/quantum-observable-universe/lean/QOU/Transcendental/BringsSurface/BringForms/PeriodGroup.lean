@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Transcendental.BringsSurface.BringForms.ChamberValues
+import QOU.Transcendental.BringsSurface.CurveTriangulation.ExistsCurvePoint
 import QOU.Transcendental.MathlibExt.FormPrimitive.Glue
 
 /-!
@@ -51,9 +52,10 @@ theorem exists_isTorusMap {a : Fin 5 → ℂ} {Λ : AddSubgroup ℂ}
   have hs : ∀ (N : ℕ) (g : ℕ → ℂ), ∑ j ∈ range N, ((g j : ℂ) : ℂ ⧸ Λ) =
       ((∑ j ∈ range N, g j : ℂ) : ℂ ⧸ Λ) := fun N g => (map_sum (QuotientAddGroup.mk' Λ) g _).symm
   obtain ⟨k, hk⟩ := exists_potential_of_loops (fun i f => ((I.jmp a i f : ℂ) : ℂ ⧸ Λ))
-    (fun i f => by rw [I.jmp_nb]; rfl)
-    (fun i f e he => by rw [hs, I.jmp_orb a i f e he]; rfl)
+    (fun i f => by dsimp only; rw [I.jmp_nb]; rfl)
+    (fun i f e he => by dsimp only; rw [hs, I.jmp_orb a i f e he]; rfl)
     (fun t c => by
+      dsimp only
       rw [hs, I.sum_jmp, QuotientAddGroup.eq_zero_iff, neg_mem_iff]
       cases t
       · exact hA c
@@ -76,8 +78,10 @@ theorem exists_isTorusMap {a : Fin 5 → ℂ} {Λ : AddSubgroup ℂ}
       obtain rfl : z = w := Subtype.ext h1
       have h3 := eq_of_wt (fun i => ((I.val a i z + -m i : ℂ) : ℂ ⧸ Λ)) z.2 (fun e he i => by
         rw [QuotientAddGroup.eq, neg_add_eq_sub, I.val_nb a i he]
-        refine (show _ = -(I.jmp a i e - (m (nb e i) - m i)) from ?_) ▸ Λ.neg_mem (hm' i e)
-        ring) h2
+        have h4 : I.val a i z + -m i - (I.val a i z + I.jmp a i e + -m (nb e i)) =
+            -(I.jmp a i e - (m (nb e i) - m i)) := by ring
+        rw [h4]
+        exact Λ.neg_mem (hm' i e)) h2
       rw [eq_comm, QuotientAddGroup.eq, neg_add_eq_sub] at h3
       exact h3
   exact ⟨u, hu⟩
@@ -97,20 +101,26 @@ theorem period_mem {a : Fin 5 → ℂ} {Λ : AddSubgroup ℂ} {u : X.X → ℂ}
       filter_upwards [e, hc.eventually e', hc.eventually (hW.eventually_sub_eq hW')] with w h3 h4 h5
       rw [eq_comm, QuotientAddGroup.eq, neg_add_eq_sub]
       have h6 := Λ.sub_mem e'.self_of_nhds h4
-      refine (show _ = _ from ?_) ▸ h6
-      rw [h3, e.self_of_nhds]
-      linear_combination -h5
+      have h7 : I.val a i w - u (B.S.curvePoint B.s i w) - (I.val a i z - u (B.S.curvePoint B.s i z)) =
+          u (B.S.curvePoint B.s i z) - W' (B.S.curvePoint B.s i z) -
+            (u (B.S.curvePoint B.s i w) - W' (B.S.curvePoint B.s i w)) := by
+        rw [h3, e.self_of_nhds]
+        linear_combination h5
+      rw [h7]
+      exact h6
     exact h2.apply_eq_of_preconnectedSpace
   have h2 : ∀ i f, ((I.jmp a i f : ℂ) : ℂ ⧸ Λ) = κ (nb f i) (cor 0) - κ i (cor 0) := fun i f => by
     obtain ⟨e, he⟩ : ∃ e : Fin 3, f ≠ e := (by decide : ∀ f : Fin 3, ∃ e, f ≠ e) f
     have h0 : (cor e).1 f = 0 := corner_ne he
     rw [h1 _ (cor 0) (cor e), h1 i (cor 0) (cor e), ← QuotientAddGroup.mk_sub]
-    rw [I.val_nb a i h0, B.model.curvePoint_nb B.S B.std (cor e).2 h0]
+    have h7 : B.S.curvePoint B.s (nb f i) (cor e) = B.S.curvePoint B.s i (cor e) :=
+      B.model.curvePoint_nb B.S B.std (cor e).2 h0 i
+    rw [I.val_nb a i h0, h7]
     congr 1
     ring
   have h3 : ((∑ j ∈ range (len t), I.jmp a (leave false t k j).1 (leave false t k j).2 : ℂ) : ℂ ⧸ Λ) =
       0 := by
-    rw [← map_sum (QuotientAddGroup.mk' Λ) (fun j => I.jmp a (leave false t k j).1 (leave false t k j).2)]
+    refine (map_sum (QuotientAddGroup.mk' Λ) _ _).trans ?_
     have h4 : ∀ j ∈ range (len t), (QuotientAddGroup.mk' Λ)
         (I.jmp a (leave false t k j).1 (leave false t k j).2) =
           κ (enter false t k (j + 1)).1 (cor 0) - κ (enter false t k j).1 (cor 0) := fun j hj => by

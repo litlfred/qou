@@ -61,10 +61,14 @@ theorem ChamberIntegrals.exists_lattice_B {X : CompactRiemannSurface} {B : Bring
         (c := -B.F x x 4 * (cb (B.F x x))⁻¹) (c' := -B.F y y 4 * (cb (B.F y y))⁻¹)
         (by rw [cb_smul]; field_simp) (by rw [cb_smul]; field_simp)).1 (by
           rw [cy_smul, cy_smul]
-          field_simp at e1 e2 ⊢
+          have h7 := inv_mul_cancel₀ x4
+          have h8 := inv_mul_cancel₀ y4
+          simp only [div_eq_mul_inv] at e1 e2 ⊢
           constructor
-          · linear_combination -100 * e1
-          · linear_combination -e2)
+          · linear_combination -e1
+          · linear_combination -(1 / 2) * e2 +
+              400 * cy (B.F y y) * (cb (B.F y y))⁻¹ ^ 2 * ((B.F y y 4)⁻¹ * B.F y y 4 + 1) * h8 -
+              400 * cy (B.F x x) * (cb (B.F x x))⁻¹ ^ 2 * ((B.F x x 4)⁻¹ * B.F x x 4 + 1) * h7)
       -- the double transpositions `dbl` and `pairs` generate the fibres
       have hI : Complex.I * Complex.I = -1 := Complex.I_mul_I
       have hd : ∀ x, u' (B.S.act dbl⁻¹ x) - u' x ∈ Λ' := fun x => by
@@ -119,9 +123,12 @@ theorem ChamberIntegrals.exists_lattice_B {X : CompactRiemannSurface} {B : Bring
     rw [if_neg Bool.false_ne_true, a0, a4] at p2
     have q1 := AddSubgroup.zsmul_mem _ p1 (-m)
     have q2 := AddSubgroup.zsmul_mem _ p2 (-n)
-    refine (show _ = _ from ?_) ▸ AddSubgroup.add_mem _ q1 q2
-    rw [zsmul_eq_mul, zsmul_eq_mul]
-    push_cast
-    ring
+    have e : (m : ℂ) * (I.α / 2) + n * (I.β / 2) =
+        (-m) • (I.α * (5 * 0 - 1 / 2)) + (-n) • (I.β * (0 - 1 / 2)) := by
+      rw [zsmul_eq_mul, zsmul_eq_mul]
+      push_cast
+      ring
+    rw [e]
+    exact AddSubgroup.add_mem _ q1 q2
 
 end RiemannSurfaceField

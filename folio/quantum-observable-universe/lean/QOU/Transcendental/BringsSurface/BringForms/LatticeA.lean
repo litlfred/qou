@@ -61,7 +61,7 @@ theorem ChamberIntegrals.exists_lattice_A {X : CompactRiemannSurface} {B : Bring
         ((B.curve y).smul (-(B.F y y 4)⁻¹)) (by simp [x4]) (by simp [y4])
         (by rw [cb_smul]; exact mul_ne_zero (neg_ne_zero.2 (inv_ne_zero x4)) xb)).1 (by
           rw [cb_smul, cb_smul, cy_smul, cy_smul]
-          simp only [div_eq_mul_inv, inv_pow] at e1 e2 ⊢
+          simp only [div_eq_mul_inv] at e1 e2 ⊢
           constructor
           · linear_combination -e1
           · linear_combination -(1 / 2) * e2)
@@ -112,10 +112,11 @@ theorem ChamberIntegrals.exists_lattice_A {X : CompactRiemannSurface} {B : Bring
     rw [if_neg Bool.false_ne_true] at p2
     have q1 := AddSubgroup.zsmul_mem _ p1 m
     have q2 := AddSubgroup.zsmul_mem _ p2 n
-    refine (show _ = _ from ?_) ▸ AddSubgroup.add_mem _ q1 q2
-    rw [zsmul_eq_mul, zsmul_eq_mul]
-    show (m : ℂ) * (I.α * (5 * coeffA 2 - 0)) + n * (I.β * (coeffA 2 - coeffA 4)) = _
-    rw [a2, a4]
-    ring
+    have e : (m : ℂ) * (5 * I.α / 2) + n * (I.β / 2) =
+        m • (I.α * (5 * coeffA 2 - 0)) + n • (I.β * (coeffA 2 - coeffA 4)) := by
+      rw [zsmul_eq_mul, zsmul_eq_mul, a2, a4]
+      ring
+    rw [e]
+    exact AddSubgroup.add_mem _ q1 q2
 
 end RiemannSurfaceField

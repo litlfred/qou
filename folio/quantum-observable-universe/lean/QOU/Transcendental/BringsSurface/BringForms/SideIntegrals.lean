@@ -47,11 +47,13 @@ theorem BringSetup.exists_side_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscret
     (B.model.continuous_symmetries B.S).2.comp B.cont
   obtain ⟨P, hP, hP0⟩ := B.exists_integrals hΛ hu B.cont (cor 0)
   obtain ⟨Q, hQ, hQ0⟩ := B.exists_integrals hΛ hu hk (cor 0)
+  haveI : PreconnectedSpace Tri :=
+    isPreconnected_iff_preconnectedSpace.1 (convex_stdSimplex ℝ (Fin 3)).isPreconnected
   have hsum := B.sum_integrals B.cont hP hP0
   -- the two primitives on a side
-  have side : ∀ e : Fin 3, ∀ j, ∀ t t' : Tri, t.1 e = 0 → t'.1 e = 0 →
-      Q j t - ((Perm.sign (std e) : ℤ) : ℂ) * P (std e j) t =
-        Q j t' - ((Perm.sign (std e) : ℤ) : ℂ) * P (std e j) t' := fun e j t t' ht ht' => by
+  have side : ∀ e : Fin 3, ∀ j : Fin 5, ∀ t t' : Tri, t.1 e = 0 → t'.1 e = 0 →
+      Q j t - ((Perm.sign (QOU.Brings.ChamberTable.std e) : ℤ) : ℂ) * P (QOU.Brings.ChamberTable.std e j) t =
+        Q j t' - ((Perm.sign (QOU.Brings.ChamberTable.std e) : ℤ) : ℂ) * P (QOU.Brings.ChamberTable.std e j) t' := fun e j t t' ht ht' => by
     let D := {t : Tri // t.1 e = 0}
     haveI : PreconnectedSpace D := by
       have h1 : Convex ℝ {t : Fin 3 → ℝ | t ∈ Tri ∧ t e = 0} := by
@@ -60,18 +62,19 @@ theorem BringSetup.exists_side_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscret
       have h2 := isPreconnected_iff_preconnectedSpace.1 h1.isPreconnected
       let φ : {t : Fin 3 → ℝ | t ∈ Tri ∧ t e = 0} → D := fun t => ⟨⟨t.1, t.2.1⟩, t.2.2⟩
       have hφ : Continuous φ := by fun_prop
-      exact Function.Surjective.preconnectedSpace (f := φ) (fun t => ⟨⟨t.1.1, t.1.2, t.2⟩, rfl⟩) hφ
+      have h3 : Function.Surjective φ := fun t => ⟨⟨t.1.1, t.1.2, t.2⟩, rfl⟩
+      exact ⟨h3.range_eq ▸ isPreconnected_range hφ⟩
     have hv : Continuous (Subtype.val : D → Tri) := continuous_subtype_val
     have h1 := (hQ j).comp hv
-    have h2 := (B.isPrimAlong_act hP (std e) (Pi.single j 1)).comp hv
-    have h3 : (fun z => B.S.act (std e) (B.s z)) ∘ (Subtype.val : D → Tri) =
-        (fun t : Tri => B.S.kappa (B.s t)) ∘ Subtype.val :=
-      funext fun z => (B.std e z.1 z.1.2 z.2).symm
+    have h2 := (B.isPrimAlong_act hP (QOU.Brings.ChamberTable.std e) (Pi.single j 1)).comp hv
+    have h3 : (fun z : Tri => B.S.act (QOU.Brings.ChamberTable.std e) (B.s z)) ∘ (Subtype.val : D → Tri) =
+        (fun t : Tri => B.S.kappa (B.s t)) ∘ (Subtype.val : D → Tri) :=
+      funext fun z : D => (B.std e z.1 z.1.2 z.2).symm
     rw [h3] at h2
     have h4 := h1.sub_eq (hk.comp hv) h2 ⟨t, ht⟩ ⟨t', ht'⟩
-    have h5 : ∀ t : Tri, ∑ i, (Pi.single j 1 : Fin 5 → ℂ) (std e i) * P i t = P (std e j) t := by
+    have h5 : ∀ t : Tri, ∑ i, (Pi.single j 1 : Fin 5 → ℂ) (QOU.Brings.ChamberTable.std e i) * P i t = P (QOU.Brings.ChamberTable.std e j) t := by
       intro t
-      rw [Finset.sum_eq_single (std e j)]
+      rw [Finset.sum_eq_single (QOU.Brings.ChamberTable.std e j)]
       · rw [← Perm.mul_apply, std_sq, Perm.one_apply, Pi.single_eq_same, one_mul]
       · intro i _ hi
         rw [Pi.single_eq_of_ne, zero_mul]
@@ -80,12 +83,12 @@ theorem BringSetup.exists_side_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscret
       · simp
     simpa only [Function.comp_apply, h5] using h4
   have c0 : ∀ k e : Fin 3, e ≠ k → (cor k).1 e = 0 := fun k e h => corner_ne h
-  have sg0 : ((Perm.sign (std 0) : ℤ) : ℂ) = -1 := by
-    rw [show Perm.sign (std 0) = -1 by decide]; simp
-  have sg1 : ((Perm.sign (std 1) : ℤ) : ℂ) = 1 := by
-    rw [show Perm.sign (std 1) = 1 by decide]; simp
-  have sg2 : ((Perm.sign (std 2) : ℤ) : ℂ) = 1 := by
-    rw [show Perm.sign (std 2) = 1 by decide]; simp
+  have sg0 : ((Perm.sign (QOU.Brings.ChamberTable.std 0) : ℤ) : ℂ) = -1 := by
+    rw [show Perm.sign (QOU.Brings.ChamberTable.std 0) = -1 by decide]; simp
+  have sg1 : ((Perm.sign (QOU.Brings.ChamberTable.std 1) : ℤ) : ℂ) = 1 := by
+    rw [show Perm.sign (QOU.Brings.ChamberTable.std 1) = 1 by decide]; simp
+  have sg2 : ((Perm.sign (QOU.Brings.ChamberTable.std 2) : ℤ) : ℂ) = 1 := by
+    rw [show Perm.sign (QOU.Brings.ChamberTable.std 2) = 1 by decide]; simp
   have h1 : ∀ t : Tri, t.1 1 = 0 → ∀ j, Q j t = P (s4 j) t := fun t ht j => by
     have h := side 1 j t (cor 0) ht (c0 0 1 (by decide))
     rw [hQ0, hP0, sg1] at h
@@ -118,7 +121,7 @@ theorem BringSetup.exists_side_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscret
   rw [show s2 2 = 4 by decide, show s5 2 = 2 by decide, show s4 2 = 1 by decide] at k2
   rw [show s2 3 = 0 by decide, show s5 3 = 4 by decide, show s4 3 = 4 by decide] at k3
   rw [show s2 4 = 2 by decide, show s5 4 = 3 by decide, show s4 4 = 3 by decide] at k4
-  refine ⟨P, Q, P 1 (cor 1) + 2 * (P 0 (cor 1) + P 4 (cor 1)), 
+  refine ⟨P, Q, P 1 (cor 1) + 2 * (P 0 (cor 1) + P 4 (cor 1)),
     5 * (P 0 (cor 1) + P 4 (cor 1)) - 5 * P 1 (cor 1),
     hP, hQ, h1, h2, fun t ht j => ?_⟩
   rw [h3 t ht j]
