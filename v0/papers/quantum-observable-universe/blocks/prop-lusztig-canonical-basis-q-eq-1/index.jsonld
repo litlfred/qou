@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lusztig-canonical-basis-q-eq-1",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lusztig-canonical-basis-q-eq-1",
+  "kind": "proposition",
+  "title": "The Kazhdan–Lusztig basis of the Hecke algebra and its value at $q = 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis",
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lusztig-canonical-basis-q-eq-1"
+  ],
+  "cites": [
+    "references/kazhdan-lusztig1979",
+    "references/lusztig1990"
+  ],
+  "tags": [
+    "lusztig-canonical-basis",
+    "duality-d24",
+    "kazhdan-lusztig",
+    "classical-limit",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.KazhdanLusztigSn.kazhdanLusztig_basis",
+  "text": "lusztig-canonical-basis-q-eq-1.md",
+  "provenance": "authored"
+}

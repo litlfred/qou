@@ -39,7 +39,7 @@
     "gerbe",
     "millennium-problem"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.BlowupYekutieli",
+  "leanRef": "qou:QOU.LiftingDescent.TowerLifting.LiftsThrough",
   "text": "p3-blowup-yekutieli.md",
   "leanSource": "p3-blowup-yekutieli.lean",
   "provenance": "authored"
@@ -82,13 +82,11 @@ addEventListener("DOMContentLoaded", () => {
   \to \mathfrak{G}_{n+1}
   \to \mathfrak{G}_n
   \to 1,</code></pre>
-<p>each with obstruction class <code class="language-math math-inline">\kappa_n \in H^2(\mathcal{S}, \mathcal{B})</code> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-characteristic-classes">quantum characteristic classes</a>).</p>
-<p>A velocity field <code class="language-math math-inline">v</code> on the state bundle <code class="language-math math-inline">\mathcal{S}</code> is <strong>smooth through the tower</strong> if it lifts through the entire tower, that is, if it admits a compatible representative at every level <code class="language-math math-inline">A_n</code>. The <strong>obstruction level</strong> of <code class="language-math math-inline">v</code> is</p>
-<pre><code class="language-math math-display">  n^*(v) = \min\{\, n \geq 0 : \kappa_n(v) \neq 0 \,\},</code></pre>
-<p>with <code class="language-math math-inline">n^*(v) = \infty</code> when no such <code class="language-math math-inline">n</code> exists. By <a href="../../../../../en/quantum-observable-universe/#prop:yekutieli-lifting">quantum lifting</a>, applied level by level, <code class="language-math math-inline">v</code> is smooth through the tower exactly when <code class="language-math math-inline">\kappa_n(v) = 0</code> for all <code class="language-math math-inline">n \geq 0</code>, that is, when <code class="language-math math-inline">n^*(v) = \infty</code>:</p>
-<pre><code class="language-math math-display">  v \text{ smooth through the tower}
-  \quad\Longleftrightarrow\quad
-  \kappa_n(v) = 0 \ \ \forall n \geq 0.</code></pre>
+<p>so that every object <code class="language-math math-inline">x</code> of level <code class="language-math math-inline">n</code> has an obstruction class <code class="language-math math-inline">\kappa_n(x) \in H^2(\mathcal{S}, \mathcal{B})</code> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-characteristic-classes">quantum characteristic classes</a>). By <a href="../../../../../en/quantum-observable-universe/#prop:yekutieli-lifting">quantum lifting</a>, <code class="language-math math-inline">\kappa_n(x) = 0</code> exactly when <code class="language-math math-inline">x</code> lifts to an object of level <code class="language-math math-inline">n+1</code>.</p>
+<p>A velocity field <code class="language-math math-inline">v</code> on the state bundle <code class="language-math math-inline">\mathcal{S}</code>, that is, an object of level <code class="language-math math-inline">0</code>, is <strong>smooth through the tower</strong> if there is a compatible sequence <code class="language-math math-inline">v = v_0, v_1, v_2, \dots</code> in which <code class="language-math math-inline">v_{n+1}</code> is a lift of <code class="language-math math-inline">v_n</code> for every <code class="language-math math-inline">n</code>. The <strong>obstruction level</strong> of <code class="language-math math-inline">v</code> is</p>
+<pre><code class="language-math math-display">  n^*(v) = \min\{\, n \geq 0 : v \text{ has no lift to level } n+1 \,\},</code></pre>
+<p>with <code class="language-math math-inline">n^*(v) = \infty</code> when no such <code class="language-math math-inline">n</code> exists.</p>
+<p>The class <code class="language-math math-inline">\kappa_n(v_n)</code> is a function of <code class="language-math math-inline">v_n</code>, that is, of <code class="language-math math-inline">v</code> and of the lifts chosen at the levels <code class="language-math math-inline">1, \dots, n</code>. It can vanish for one choice and not for another. <a href="../../../../../en/quantum-observable-universe/#prop:tower-lifting-obstruction">Lifting through a tower</a> says when the classes decide smoothness, and when <code class="language-math math-inline">n^*(v) = \infty</code> implies it.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -101,7 +99,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Smoothness through the brane tower and obstruction level</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-yekutieli-lifting</li><li>papers/quantum-observable-universe/blocks/prop-tangent-torsor-lifting</li><li>papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes</li><li>papers/quantum-observable-universe/blocks/prop-descent-condition</li><li>papers/quantum-observable-universe/blocks/def-local-cohomology-group</li></ul></dd>
 <dt>tags</dt><dd><ul><li>blowup</li><li>yekutieli</li><li>obstruction</li><li>cohomology</li><li>brane-tower</li><li>gerbe</li><li>millennium-problem</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.BlowupYekutieli</dd>
+<dt>leanRef</dt><dd>qou:QOU.LiftingDescent.TowerLifting.LiftsThrough</dd>
 <dt>text</dt><dd>p3-blowup-yekutieli.md</dd>
 <dt>leanSource</dt><dd>p3-blowup-yekutieli.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

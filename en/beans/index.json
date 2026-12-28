@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1522,
+      "count": 1520,
       "unit": "open beans"
     }
   },
@@ -3794,7 +3794,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-05T13:20:00Z",
-      "updatedAt": "2026-12-28T13:27:14Z",
+      "updatedAt": "2026-12-28T14:27:46Z",
       "preview": "§3b conjecture-class Lean carrier `instance : q_gl_classical_limit := sorry` at folio/quantum-observable-universe/lean/QOU/QGeometricLanglands/q_gl_classical_limit.lean:50. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed ref",
       "file": "beans/defs/cj1f2--conjecture-q-gl-classical-limit.md",
       "page": "cj1f2/"
@@ -22075,6 +22075,21 @@
       "page": "qou-569e/"
     },
     {
+      "id": "qou-56m5",
+      "title": "Replace the WenzlCriterion premise with isSemisimpleRing_hecke_iff_schur",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T14:01:08Z",
+      "updatedAt": "2026-12-28T14:01:08Z",
+      "preview": "The class WenzlCriterion in MathlibExt/PNeqNpEquivalence.lean (wenzl1988; 2 users, per the inventory script on main) takes its semisimplicity predicate as a free parameter. PR 21282 (qou-ptah) proved isSemisimpleRing_hecke_iff_schur. Replace the premise with that theorem, discharge it in both users, and correct the statement if it differs.\n\n## 2026-12-28 14:01Z claimed\nClaimed by 'Prove Bloch grou",
+      "file": "beans/defs/qou-56m5--replace-the-wenzlcriterion-premise-with-issemisimp.md",
+      "page": "qou-56m5/"
+    },
+    {
       "id": "qou-56qy",
       "title": "lean-direct exit 0 is a claim about the olean snapshot, not about the library source (305 modules stale)",
       "status": "completed",
@@ -24462,14 +24477,14 @@
     {
       "id": "qou-5zag",
       "title": "Carry the corrected Habiro ladder recursion into KernelConstraints and the q-Bessel table row",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T11:10:25Z",
-      "updatedAt": "2026-12-28T13:27:12Z",
+      "updatedAt": "2026-12-28T14:27:44Z",
       "preview": "Follow-up to qou-xpmj. QBetaCKRecursionKernelConstraints.lean still uses the old constant-coefficient form of HabiroLadderRecursion. The 'Hahn–Exton q-Bessel' row of notation-register-table4-data.md says the ladder coefficients are the q-Bessel coefficients, which is not proved. Restate both on top of habiroLadderRecursion_heat. Prove the q-Bessel identification, or mark it conjectural with a trac",
       "file": "beans/defs/qou-5zag--carry-the-corrected-habiro-ladder-recursion-into-k.md",
       "page": "qou-5zag/"
@@ -26943,12 +26958,12 @@
       "title": "Prove Khesin's helicity results on closed 3-manifolds (helicity03mmj definition 2.1, theorem 2.2)",
       "status": "in-progress",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T13:41:11Z",
-      "updatedAt": "2026-12-28T13:41:11Z",
+      "updatedAt": "2026-12-28T14:36:00Z",
       "preview": "The cited-results audit lists these as proved in Lean only on ℝ³ (KhesinTheorem22 is concluded there). Extend definition 2.1 and theorem 2.2 to closed 3-manifolds, as generally as possible, building on KhesinClosed (qou-uw6v, PR 20814), and leave theorem 2.5 to qou-uw6v.\n\n## 2026-12-28 13:42Z claimed\nClaimed by session_01Qmmkt4y4ks9fy9jda4aR4p, which the coordinator assigned to the partly-proved c",
       "file": "beans/defs/qou-6v7u--prove-khesins-helicity-results-on-closed-3-manifol.md",
       "page": "qou-6v7u/"
@@ -35703,14 +35718,14 @@
     {
       "id": "qou-9zkw",
       "title": "Discharge the RSK premises RSKInjective and RSKSurjective (Sagan 2001)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T12:28:30Z",
-      "updatedAt": "2026-12-28T13:27:13Z",
+      "updatedAt": "2026-12-28T14:27:45Z",
       "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28): QOU.Archimedean.RSK.RSKInjective and RSKSurjective are open Prop premises with 0 users. The repository already proves both directions of the correspondence (the Schensted modules). RSKSurjective as written ranges over every pair of lists, not just the standard pairs of one shape, so it is false for the actual RSK map and needs a c",
       "file": "beans/defs/qou-9zkw--discharge-the-rsk-premises-rskinjective-and-rsksur.md",
       "page": "qou-9zkw/"
@@ -42707,7 +42722,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T23:50:00Z",
-      "updatedAt": "2026-12-23T04:50:00Z",
+      "updatedAt": "2026-12-28T14:36:00Z",
       "preview": "The library links of these results pointed at unrelated theorems (qou-ld71). Prove them: pjm-v154-n1-p09-s Theorems 1, 2, 3; s40879-023-00706-0 Theorems 2.12 and 3.4, Propositions 3.3, 3.9, 4.6.\n\n## Done when\n\nEach is proved in Lean on main with its library entry linked, or its `Cited result:` line says which part is missing and why.\n\nClaimed 2026-12-22 by thread \"Prove cited descent and Bring res",
       "file": "beans/defs/qou-brw5--prove-the-cited-bring-curve-results-of-riera-rodrig.md",
       "page": "qou-brw5/"
@@ -49185,14 +49200,14 @@
     {
       "id": "qou-dlx3",
       "title": "Prove the dilogarithm and Yekutieli premises: Cl₂ pentagon, complex Li₂ summability, BlowupYekutieli",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T11:26:10Z",
-      "updatedAt": "2026-12-28T13:27:12Z",
+      "updatedAt": "2026-12-28T14:27:44Z",
       "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), open Prop premises:\n- QOU.Archimedean.DeeperFillers.Cl_2_PentagonIdentity (zagier1986), 2 users.\n- QOU.Archimedean.UpstreamAdditions.ComplexLiTwoSummable (zagier1986).\n- QOU.AlgebraicSubstrate.BlowupYekutieli (yekutieli2010), 4 users.\nProve each in Lean as generally as possible and discharge it in its users, or correct the stateme",
       "file": "beans/defs/qou-dlx3--prove-the-dilogarithm-and-yekutieli-premises-cl-pe.md",
       "page": "qou-dlx3/"
@@ -51583,7 +51598,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T08:17:30Z",
-      "updatedAt": "2026-12-28T13:27:13Z",
+      "updatedAt": "2026-12-28T14:27:45Z",
       "preview": "qou-ctit stated QOU.BringsSurface.TriangleSurface.NoOneDimensionalRep (arXiv 2302.02540v3, Lemma 9.2) as a cited result. The proof stayed cited because it needs Courant's nodal domain theorem and analytic nodal sets, and neither is in Mathlib. The inventory script on main (2026-12-28) still lists it as open. Prove it in Lean, building the nodal-domain input as generally as possible, or reduce it t",
       "file": "beans/defs/qou-eezr--prove-lemma-92-of-fortier-bourque-2023-in-lean-noo.md",
       "page": "qou-eezr/"
@@ -52726,7 +52741,7 @@
       "blockedBy": [],
       "createdAt": "2026-12-28T13:20:09Z",
       "updatedAt": "2026-12-28T13:20:09Z",
-      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21289\n\nPages: variational-equations; substrate-parameter-unique; q-heat-kernel-spectral-decomposition; b1-figure-8-row-theorem.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged.",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21289\n\nPages: variational-equations; substrate-parameter-unique; q-heat-kernel-spectral-decomposition; b1-figure-8-row-theorem.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading (signed 2026-12-28 at cf79d2d2b0, on 2 clauses); owner ca",
       "file": "beans/defs/qou-elwg--one-lean-theorem-for-every-item-variational-equatio.md",
       "page": "qou-elwg/"
     },
@@ -52756,9 +52771,69 @@
       "blockedBy": [],
       "createdAt": "2026-12-28T14:40:00Z",
       "updatedAt": "2026-12-28T14:40:00Z",
-      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21299\n\nPages: pontryagin-dual-coxeter-character; photon-filtration-depth-bounds; hecke-markov-transition.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged.",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21299\n\nPages: pontryagin-dual-coxeter-character; hecke-markov-transition; macdonald-hook-telescope; fcc-up-tetrahedra-count; casimir-polynomial-n-strands.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading (signed 2026-12-28 at c648136a",
       "file": "beans/defs/qou-elwi--one-lean-theorem-sign-character-photon-depth-hecke-markov.md",
       "page": "qou-elwi/"
+    },
+    {
+      "id": "qou-elwj",
+      "title": "One Lean theorem for every item: golden quartet, dihedral symmetry, bar duality, pair sums, q-Hankel",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T14:40:00Z",
+      "updatedAt": "2026-12-28T14:40:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21300\n\nPages: golden-quartet-galois; moduli-symmetry-d4; bar-t-duality-substrate; two-weight-pair-sum-casimir; q-hankel-inversion-plancherel.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading (signed 2026-12-28 at c648136afd, on 4 clau",
+      "file": "beans/defs/qou-elwj--one-lean-theorem-golden-quartet-dihedral-bar-duality-pair-sums.md",
+      "page": "qou-elwj/"
+    },
+    {
+      "id": "qou-elwk",
+      "title": "One Lean theorem for every item: Hecke identities, level filling, polar cap, Hoefsmit, degree-one braids, genus filtration",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T14:45:00Z",
+      "updatedAt": "2026-12-28T14:45:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21301\n\nPages: q-zero-complex-extension; level-filling-symmetry-energy; polar-cap-hexadecapole-sign; knot-indexed-convolution-grid-hoefsmit; degree-one-braid-trivial-volume; genus-filtration-ideal.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Sec",
+      "file": "beans/defs/qou-elwk--one-lean-theorem-hecke-any-ring-level-filling-hoefsmit-genus.md",
+      "page": "qou-elwk/"
+    },
+    {
+      "id": "qou-elwl",
+      "title": "One Lean theorem for every item: photon vertex pages and block rigidity",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T15:20:00Z",
+      "updatedAt": "2026-12-28T15:20:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21302\n\nPages: photon-vertex-lie-invisible; photon-vertex-sl2; block-rigidity; photon-vertex-cube-commutator.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading (signed 2026-12-28 at c5b2991188, on 3 clauses); owner card; merged.\n\n## Sec",
+      "file": "beans/defs/qou-elwl--one-lean-theorem-photon-vertex-pages-block-rigidity.md",
+      "page": "qou-elwl/"
+    },
+    {
+      "id": "qou-elwm",
+      "title": "One Lean theorem for every item: Wigner coefficient from the channel split",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T15:05:00Z",
+      "updatedAt": "2026-12-28T15:05:00Z",
+      "preview": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21304\n\nPage: nuclear-interactions/wigner-coefficient-from-channel-split. Missing: four equal rows force S = T = 0; existence of the state with rows (m+T, m+T, m, m).\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged",
+      "file": "beans/defs/qou-elwm.md",
+      "page": "qou-elwm/"
     },
     {
       "id": "qou-em1j",
@@ -63145,7 +63220,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-28T13:40:53Z",
+      "updatedAt": "2026-12-28T15:01:36Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -69971,12 +70046,12 @@
       "title": "Settle the surreal-appendix premises (Conway/Ehrlich/Robinson/Kashaev) and the Reeb ε premises",
       "status": "in-progress",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T13:27:34Z",
-      "updatedAt": "2026-12-28T13:27:34Z",
+      "updatedAt": "2026-12-28T14:27:46Z",
       "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are open and name a source:\n- QOU.AppendixSurreals.{ArchimedeanIsStandardPart, HahnSubstrate, KashaevSurreal, OnPModularHecke}: 2 users each, in QOU/Observations/Conjectures.lean.\n- QOU.AlgebraicSubstrate.{ReebPositive, ArchimedeanInfinitesimal}: 0 users, in reeb-epsilon.lean and QOU/BringsSurface/ReebEpsilon.l",
       "file": "beans/defs/qou-juij--settle-the-surreal-appendix-premises-conwayehrlich.md",
       "page": "qou-juij/"
@@ -75743,14 +75818,14 @@
     {
       "id": "qou-lodm",
       "title": "Prove the type-B folding premise TypeBFoldingCpt (Lusztig 2003)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T11:44:20Z",
-      "updatedAt": "2026-12-28T13:27:13Z",
+      "updatedAt": "2026-12-28T14:27:45Z",
       "preview": "QOU.BraidsAndKnots.TypeBFoldingCpt (lusztig2003) is the open Prop premise with the most users, 7, in scripts/lean-external-input-inventory.py on main (2026-12-28). Prove it in Lean over a commutative ring, with unequal parameters as Lusztig has them, and discharge it in all 7 users, or correct the statement.\n\n## 2026-12-28 11:44Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01",
       "file": "beans/defs/qou-lodm--prove-the-type-b-folding-premise-typebfoldingcpt-l.md",
       "page": "qou-lodm/"
@@ -89941,7 +90016,7 @@
     {
       "id": "qou-ptah",
       "title": "Prove the four Hecke-algebra premises Lean assumes from the literature (Lusztig q=1, Markov cyclicity, Schur criterion, Wenzl recipe)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
@@ -104368,7 +104443,7 @@
     {
       "id": "qou-tmeq",
       "title": "GAP: equality in lem:topological-mass-eigenspace-decomp (norm additivity of the multiplicative integral over the descent split)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ncxf",
@@ -105448,7 +105523,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-29T01:34:20Z",
-      "updatedAt": "2026-12-28T06:35:16Z",
+      "updatedAt": "2026-12-28T14:01:09Z",
       "preview": "SCOPE UPDATE (2026-08-29): 'kink cancels => clean theta^{-1} bulk' is RETRACTED (qou-8quz refuted).\nHandle the Airy-EDGE contribution explicitly (plausibly theta^{-5/6}); sub-leading exponent open\n(best single power ~0.94). Robust: correction small (|coeff|~0.05) => any rate >= theta^{-1/2}\nsuffices for closure. Bulk via CompositeEulerMaclaurin; edge via GaussianTailBound/GaussianSumBound.\n\nSTEP 1",
       "file": "beans/defs/qou-tvok--m1-machinery-explicit-theta-1-euler-maclaurin-cons.md",
       "page": "qou-tvok/"
@@ -117471,14 +117546,14 @@
     {
       "id": "qou-xpmj",
       "title": "Discharge the MISWAbelianisation and HabiroLadderRecursion premises",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T10:51:20Z",
-      "updatedAt": "2026-12-28T13:27:12Z",
+      "updatedAt": "2026-12-28T14:27:43Z",
       "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these are open Prop premises, each with 1 user:\n- QOU.BringsSurface.MISWAbelianisation (yekutieli2015, QOU/BringsSurface/BringsSurfaceRoot.lean). PR 21181 proved the mi-sw-abelianisation sketch; check whether that discharges it.\n- QOU.QBeta.CKRecursion.HabiroLadderRecursion (habiro2004, mass-habiro-plancherel/q-beta-c-k-recursion-",
       "file": "beans/defs/qou-xpmj--discharge-the-miswabelianisation-and-habiroladderr.md",
       "page": "qou-xpmj/"
@@ -120115,14 +120190,14 @@
     {
       "id": "qou-yj8o",
       "title": "Prove the transfer lemmas of Nguyen–Tran 2021 that StrongAJFigureEight assumes",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T10:21:50Z",
-      "updatedAt": "2026-12-28T13:27:11Z",
+      "updatedAt": "2026-12-28T14:27:43Z",
       "preview": "QOU.Machinery.StrongAJFigureEight.TransferLemmas (refs nguyen-tran-2021, QOU/BraidsAndKnots/StrongAJFigureEight.lean) is an open Prop premise with 1 user, per scripts/lean-external-input-inventory.py on main (2026-12-28). Prove it in Lean over a commutative ring and discharge the premise, or give the corrected statement.\n\n## 2026-12-28 10:22Z claimed\nClaimed by 'Prove volume additivity over blocks",
       "file": "beans/defs/qou-yj8o--prove-the-transfer-lemmas-of-nguyentran-2021-that.md",
       "page": "qou-yj8o/"
@@ -120561,6 +120636,21 @@
       "preview": "",
       "file": "beans/defs/qou-yop7--t3-rho-equivariance-theorem-conjugation-swaps-chi.md",
       "page": "qou-yop7/"
+    },
+    {
+      "id": "qou-yoqw",
+      "title": "Prove the DPP descent, Bring triangulation and SU(2)-emergence premises",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T14:27:47Z",
+      "updatedAt": "2026-12-28T14:27:47Z",
+      "preview": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these Prop premises are still open:\n- QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence (ivanov-olshanski2003, johansson2001): 2 users.\n- CentralExtension.Cech.TriSurface.BringCurveRealisesTriangulation (broughton1991, edge1978).\n- QOU.SU2EmergenceDaggerUnitarity (woronowicz1987).\n- QOU.SU2EmergenceVolumeDeter",
+      "file": "beans/defs/qou-yoqw--prove-the-dpp-descent-bring-triangulation-and-su2.md",
+      "page": "qou-yoqw/"
     },
     {
       "id": "qou-yos9",
@@ -131065,13 +131155,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 884,
-        "closed": 752,
-        "open": 132,
-        "inProgress": 56,
+        "closed": 753,
+        "open": 131,
+        "inProgress": 55,
         "todo": 75,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.8506787330316742,
+        "share": 0.8518099547511312,
         "page": "qou-rtxm/"
       },
       {
@@ -131112,14 +131202,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 20,
-        "total": 865,
-        "closed": 734,
-        "open": 131,
-        "inProgress": 94,
+        "total": 867,
+        "closed": 741,
+        "open": 126,
+        "inProgress": 89,
         "todo": 31,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8485549132947977,
+        "share": 0.8546712802768166,
         "page": "qou-5vkl/"
       },
       {
@@ -131139,9 +131229,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 40,
-    "openTotal": 1521,
-    "coveredOpen": 1474,
+    "orphanOpen": 44,
+    "openTotal": 1519,
+    "coveredOpen": 1468,
     "duplicateIds": 2
   }
 }

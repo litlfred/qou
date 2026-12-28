@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:lusztig-canonical-basis-q-eq-1</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-lusztig-canonical-basis-q-eq-1",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lusztig-canonical-basis-q-eq-1",
+  "kind": "proof",
+  "title": "Proof of the Kazhdan–Lusztig basis theorem and its value at $q = 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lusztig-canonical-basis-q-eq-1",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis",
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.KazhdanLusztigSn.kazhdanLusztig_basis",
+  "leanVerified": true,
+  "text": "lusztig-canonical-basis-q-eq-1-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-lusztig-canonical-basis-q-eq-1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:lusztig-canonical-basis-q-eq-1</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-lusztig-canonical-basis-q-eq-1</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:lusztig-canonical-basis-q-eq-1">en/quantum-observable-universe/#prf:lusztig-canonical-basis-q-eq-1</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of the Kazhdan–Lusztig basis theorem and its value at <code class="language-math math-inline">q = 1</code>.</strong> The idea is that the bar involution changes <code class="language-math math-inline">T_w</code> only by shorter terms, so <code class="language-math math-inline">C_w</code> can be found one length at a time. At each length the equation to solve is an equation between Laurent polynomials, and asking for negative powers of <code class="language-math math-inline">q</code> only makes its solution unique.</p>
+<p><strong>Step 1: the bar involution is triangular.</strong> For every <code class="language-math math-inline">w</code>, <code class="language-math math-inline">\overline{T_w} = T_w + (\text{a combination of the } T_y \text{ with } \ell(y) &#x3C; \ell(w))</code>. Take a reduced word <code class="language-math math-inline">w = s_{i_1} \cdots s_{i_k}</code>, <code class="language-math math-inline">k = \ell(w)</code>. Then <code class="language-math math-inline">T_w = \sigma_{i_1} \cdots \sigma_{i_k}</code> and <code class="language-math math-inline">\overline{T_w} = \sigma_{i_1}^{-1} \cdots \sigma_{i_k}^{-1}</code>, with <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - (q - q^{-1})</code>. By item 3 of <a href="../../../../../en/quantum-observable-universe/#prop:hecke-standard-basis">the standard basis</a>, multiplying <code class="language-math math-inline">T_y</code> by <code class="language-math math-inline">\sigma_i</code> gives terms of length at most <code class="language-math math-inline">\ell(y) + 1</code>. So a product of <code class="language-math math-inline">j</code> generators has terms of length at most <code class="language-math math-inline">j</code> only. Expanding <code class="language-math math-inline">\overline{T_w}</code>, the term without a factor <code class="language-math math-inline">q - q^{-1}</code> is <code class="language-math math-inline">T_w</code>, and every other term is a multiple of a product of fewer than <code class="language-math math-inline">k</code> generators.</p>
+<p>It follows that for <code class="language-math math-inline">x = \sum_{\ell(y) \le m} a_y T_y</code> the coefficient of <code class="language-math math-inline">\bar x</code> at a <code class="language-math math-inline">T_y</code> with <code class="language-math math-inline">\ell(y) = m</code> is <code class="language-math math-inline">\overline{a_y}</code>. Shorter terms of <code class="language-math math-inline">x</code> do not contribute to it, and neither do the other terms of length <code class="language-math math-inline">m</code>.</p>
+<p><strong>Step 2: uniqueness.</strong> Let <code class="language-math math-inline">C</code> and <code class="language-math math-inline">C'</code> both have the properties in item 1 for the same <code class="language-math math-inline">w</code>, and <code class="language-math math-inline">x = C - C'</code>. Then <code class="language-math math-inline">\bar x = x</code> and all coefficients of <code class="language-math math-inline">x</code> lie in <code class="language-math math-inline">q^{-1}R[q^{-1}]</code>. If <code class="language-math math-inline">x \ne 0</code>, let <code class="language-math math-inline">m</code> be the greatest length that occurs in it, and <code class="language-math math-inline">a_y \neq 0</code> a coefficient with <code class="language-math math-inline">\ell(y) = m</code>. By Step 1, <code class="language-math math-inline">\overline{a_y} = a_y</code>. But <code class="language-math math-inline">a_y</code> has only negative powers of <code class="language-math math-inline">q</code> and <code class="language-math math-inline">\overline{a_y}</code> only positive ones, so <code class="language-math math-inline">a_y = 0</code>, a contradiction. Hence <code class="language-math math-inline">C = C'</code>.</p>
+<p><strong>Step 3: existence over <code class="language-math math-inline">\mathbb{Z}</code>.</strong> Let <code class="language-math math-inline">x = \overline{T_w} - T_w</code>. By Step 1 its terms have length less than <code class="language-math math-inline">\ell(w)</code>, and <code class="language-math math-inline">\bar x = -x</code>. We show that every <code class="language-math math-inline">x</code> with <code class="language-math math-inline">\bar x = -x</code> is <code class="language-math math-inline">y - \bar y</code>, where the coefficients of <code class="language-math math-inline">y</code> lie in <code class="language-math math-inline">q^{-1}\mathbb{Z}[q^{-1}]</code> and the terms of <code class="language-math math-inline">y</code> are no longer than those of <code class="language-math math-inline">x</code>. We use induction on the greatest length <code class="language-math math-inline">m</code> in <code class="language-math math-inline">x</code>. A coefficient <code class="language-math math-inline">a</code> of <code class="language-math math-inline">x</code> at length <code class="language-math math-inline">m</code> satisfies <code class="language-math math-inline">\bar a = -a</code> by Step 1. So the coefficients of <code class="language-math math-inline">a</code> at <code class="language-math math-inline">q^j</code> and <code class="language-math math-inline">q^{-j}</code> are opposite, and the constant term <code class="language-math math-inline">a_0</code> satisfies <code class="language-math math-inline">2a_0 = 0</code>, hence <code class="language-math math-inline">a_0 = 0</code> in <code class="language-math math-inline">\mathbb{Z}</code>. With <code class="language-math math-inline">b</code> the part of <code class="language-math math-inline">a</code> in negative powers, <code class="language-math math-inline">a = b - \bar b</code>. Let <code class="language-math math-inline">y_0</code> be the sum of these <code class="language-math math-inline">b\,T_z</code> over the <code class="language-math math-inline">z</code> of length <code class="language-math math-inline">m</code>. Then <code class="language-math math-inline">x - (y_0 - \overline{y_0})</code> has only terms of length less than <code class="language-math math-inline">m</code> and changes sign under the bar involution, and the induction hypothesis applies to it.</p>
+<p>Now put <code class="language-math math-inline">C_w = T_w + y</code> for this <code class="language-math math-inline">x</code>. Since <code class="language-math math-inline">\overline{T_w} = T_w + y - \bar y</code>,</p>
+<pre><code class="language-math math-display">  \overline{C_w} = \overline{T_w} + \bar y = T_w + y = C_w ,</code></pre>
+<p>and <code class="language-math math-inline">C_w</code> has the form asked for in item 1.</p>
+<p><strong>Step 4: existence over <code class="language-math math-inline">R</code>.</strong> The argument of Step 3 for <code class="language-math math-inline">a_0</code> fails if <code class="language-math math-inline">2</code> is a zero divisor in <code class="language-math math-inline">R</code>, so we use the result over <code class="language-math math-inline">\mathbb{Z}</code>. The ring map <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}] \to R[q, q^{-1}]</code> and <code class="language-math math-inline">\sigma_i \mapsto \sigma_i</code> give a ring map between the two Hecke algebras. It sends <code class="language-math math-inline">T_w</code> to <code class="language-math math-inline">T_w</code> and commutes with the bar involutions, because both composites agree on scalars and on generators. So the image of <code class="language-math math-inline">C_w</code> over <code class="language-math math-inline">\mathbb{Z}</code> has the properties in item 1 over <code class="language-math math-inline">R</code>. By Step 2 it is the only element that has them. This proves item 1, and shows that the <code class="language-math math-inline">p_{y,w}</code> come from <code class="language-math math-inline">\mathbb{Z}</code>.</p>
+<p><strong>Step 5: bases.</strong> For a unit <code class="language-math math-inline">u</code> of <code class="language-math math-inline">R</code>, the matrix that expresses the <code class="language-math math-inline">C_w(u)</code> through the <code class="language-math math-inline">T_y</code> has the entry <code class="language-math math-inline">1</code> at <code class="language-math math-inline">y = w</code> and the entry <code class="language-math math-inline">0</code> at <code class="language-math math-inline">y \ne w</code> with <code class="language-math math-inline">\ell(y) \ge \ell(w)</code>. Ordered by length, it is triangular with <code class="language-math math-inline">1</code> on the diagonal, so it is invertible over <code class="language-math math-inline">R</code>. This proves item 2.</p>
+<p><strong>Step 6: the value at <code class="language-math math-inline">q = 1</code>.</strong> For <code class="language-math math-inline">u = 1</code> the quadratic relation reads <code class="language-math math-inline">\sigma_i^2 = 1</code>, so <code class="language-math math-inline">\sigma_i \mapsto s_i</code> defines a map <code class="language-math math-inline">H_n(1) \to R[S_n]</code>. It sends <code class="language-math math-inline">T_w</code> to <code class="language-math math-inline">w</code>, by a reduced word. So it maps a basis to a basis and is an isomorphism. It sends <code class="language-math math-inline">C_w(1)</code> to <code class="language-math math-inline">\sum_y p_{y,w}(1)\,y</code>, and by item 2 these elements form a basis of <code class="language-math math-inline">R[S_n]</code>. The numbers <code class="language-math math-inline">p_{y,w}(1)</code> are integers because <code class="language-math math-inline">p_{y,w}</code> has integer coefficients.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/lusztig-canonical-basis-q-eq-1-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/lusztig-canonical-basis-q-eq-1-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:lusztig-canonical-basis-q-eq-1</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the Kazhdan–Lusztig basis theorem and its value at $q = 1$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-lusztig-canonical-basis-q-eq-1</li><li>papers/quantum-observable-universe/blocks/prop-hecke-standard-basis</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.SchurWeyl.KazhdanLusztigSn.kazhdanLusztig_basis</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>lusztig-canonical-basis-q-eq-1-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

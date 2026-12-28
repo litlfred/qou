@@ -24,7 +24,8 @@
   "kind": "remark",
   "title": "The temporal ordering through the jet tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility"
+    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility",
   "tags": [
@@ -66,11 +67,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-ordering-jet-compatibility-time</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:ordering-jet-compatibility-time">en/quantum-observable-universe/#rem:ordering-jet-compatibility-time</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark I.5.132</span> <strong>The temporal ordering through the jet tower.</strong> By <a href="../../../../../en/quantum-observable-universe/#prop:ordering-jet-compatibility">the extension of the admissible ordering through the jet tower</a>, the braiding-induced ordering <code class="language-math math-inline">\prec_c</code> on
+<p><span class="fa-block-kind">Remark I.5.133</span> <strong>The temporal ordering through the jet tower.</strong> By <a href="../../../../../en/quantum-observable-universe/#prop:ordering-jet-compatibility">the extension of the admissible ordering through the jet tower</a>, the braiding-induced ordering <code class="language-math math-inline">\prec_c</code> on
 <code class="language-math math-inline">A_0</code>, read on words in its generators, propagates to the words of every level of the jet tower. At every
-<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> level, "forward time" (Gröbner--Shirshov reduction, braiding)
-and "backward time" (anti-involution, unbraiding) are
-well-defined on words and compatible with their multiplication.
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> level, "later" is therefore well-defined on words and compatible with their
+multiplication: appending a letter gives a later word. Gröbner--Shirshov reduction goes down in the
+order; it evaluates a word and is not a direction of time. Word reversal carries the order to the one
+that compares letters from the right, and so reverses the arrow. The <a href="../../../../../en/quantum-observable-universe/#def:categorical-time">clock</a>,
+the twist, is separate and can be run either way.
 The arrow of time is inherited from the initial ordering;
 it does not need to be re-imposed at each level.</p>
 </div>
@@ -83,7 +86,7 @@ it does not need to be re-imposed at each level.</p>
 <dt>label</dt><dd>rem:ordering-jet-compatibility-time</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The temporal ordering through the jet tower</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility</li><li>papers/quantum-observable-universe/blocks/def-categorical-time</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility</dd>
 <dt>tags</dt><dd><ul><li>time</li><li>physical-interpretation</li></ul></dd>
 <dt>text</dt><dd>ordering-jet-compatibility-time.md</dd>

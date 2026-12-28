@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-dlx3",
   "dcterms:title": "Prove the dilogarithm and Yekutieli premises: Cl₂ pentagon, complex Li₂ summability, BlowupYekutieli",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-28T11:26:10Z",
-  "dcterms:modified": "2026-12-28T13:27:12Z",
+  "dcterms:modified": "2026-12-28T14:27:44Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dlx3--prove-the-dilogarithm-and-yekutieli-premises-cl-pe.md"
   },
-  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), open Prop premises:\n- QOU.Archimedean.DeeperFillers.Cl_2_PentagonIdentity (zagier1986), 2 users.\n- QOU.Archimedean.UpstreamAdditions.ComplexLiTwoSummable (zagier1986).\n- QOU.AlgebraicSubstrate.BlowupYekutieli (yekutieli2010), 4 users.\nProve each in Lean as generally as possible and discharge it in its users, or correct the statement.\n\n## 2026-12-28 11:26Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).\n\n\n\n## 2026-12-28 11:44Z: done on a local branch (owner card pending)\n(1) Cl_2_PentagonIdentity was false for arbitrary angles. It is restated with the pentagon closure condition, and the restatement has an instance; on the unit circle the relation is the duplication formula of Cl_2.\n(2) ComplexLiTwoSummable z is proved equivalent to ‖z‖ ≤ 1.\n(3) BlowupYekutieli is derived when the obstruction does not depend on the lifts chosen below it. A counterexample shows that independence fails in general, and def:blowup-yekutieli is corrected to match.\nAll 16 ratchets, the KG check and the paper preflight pass, with no growth in the transcendental ratchets. Close this bean when the PR merges.\n\n\n\n## 2026-12-28 13:27Z\nThe owner approved the card. litlfred/qou#21280 is open, ready and with the merge manager."
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), open Prop premises:\n- QOU.Archimedean.DeeperFillers.Cl_2_PentagonIdentity (zagier1986), 2 users.\n- QOU.Archimedean.UpstreamAdditions.ComplexLiTwoSummable (zagier1986).\n- QOU.AlgebraicSubstrate.BlowupYekutieli (yekutieli2010), 4 users.\nProve each in Lean as generally as possible and discharge it in its users, or correct the statement.\n\n## 2026-12-28 11:26Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).\n\n\n\n## 2026-12-28 11:44Z: done on a local branch (owner card pending)\n(1) Cl_2_PentagonIdentity was false for arbitrary angles. It is restated with the pentagon closure condition, and the restatement has an instance; on the unit circle the relation is the duplication formula of Cl_2.\n(2) ComplexLiTwoSummable z is proved equivalent to ‖z‖ ≤ 1.\n(3) BlowupYekutieli is derived when the obstruction does not depend on the lifts chosen below it. A counterexample shows that independence fails in general, and def:blowup-yekutieli is corrected to match.\nAll 16 ratchets, the KG check and the paper preflight pass, with no growth in the transcendental ratchets. Close this bean when the PR merges.\n\n\n\n## 2026-12-28 13:27Z\nThe owner approved the card. litlfred/qou#21280 is open, ready and with the merge manager.\n\n\n\n## 2026-12-28 14:28Z: litlfred/qou#21280 merged\nClosed."
 }

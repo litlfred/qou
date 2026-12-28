@@ -6416,6 +6416,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/1305.7175"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/benzvi-nadler2016-betti",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Betti geometric Langlands",
+      "dcterms:creator": [
+        "Ben-Zvi, David",
+        "Nadler, David"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:identifier": "https://arxiv.org/abs/1606.08523"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/ben-zvi-brochier-jordan2018-integrating",
       "@type": [
         "fabio:Work",
@@ -7711,6 +7725,22 @@
       "bibo:issue": "1",
       "bibo:pages": "70-83",
       "bibo:doi": "10.1016/0095-8956(90)90098-K"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/billey-konvalinka-swanson2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Tableau posets and the fake degrees of coinvariant algebras",
+      "dcterms:creator": [
+        "Billey, Sara C.",
+        "Konvalinka, Matjaž",
+        "Swanson, Joshua P."
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Advances in Mathematics",
+      "dcterms:identifier": "https://arxiv.org/abs/1809.07386"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/billeyswanson2023",
@@ -9136,6 +9166,19 @@
       ],
       "dcterms:issued": "2017",
       "dcterms:identifier": "https://arxiv.org/abs/1702.01289"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bogdanova2026-quantum-betti",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Quantum Betti geometric Langlands functor",
+      "dcterms:creator": [
+        "Bogdanova, Ekaterina"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://arxiv.org/abs/2606.29585"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bogdanova2008",
@@ -13722,6 +13765,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9607254"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/cheng1976",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Eigenfunctions and nodal sets",
+      "dcterms:creator": [
+        "Cheng, Shiu-Yuen"
+      ],
+      "dcterms:issued": "1976",
+      "dcterms:isPartOf": "Commentarii Mathematici Helvetici",
+      "bibo:volume": "51",
+      "bibo:pages": "43-55",
+      "bibo:doi": "10.1007/BF02568142"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/cheng-ge-xue1991",
       "@type": [
         "fabio:Work",
@@ -15873,6 +15932,20 @@
       "dcterms:abstract": "We present a survey of recent developments of the Beilinson–Lusztig–MacPherson approach in the study of quantum gln, inﬁnitesimal quantum gln, quantum gl∞and their associated q-Schur algebras, little q-Schur algebras and inﬁnite q-Schur algebras. We also use the relationship between quantum gl∞and inﬁnite q-Schur algebras to discuss their representations.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/du-fu-quantum-gln-qschur-survey/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/du-fu-quantum-gln-qschur-survey"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/courant-hilbert1953",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Methods of Mathematical Physics, Vol. 1",
+      "dcterms:creator": [
+        "Courant, Richard",
+        "Hilbert, David"
+      ],
+      "dcterms:issued": "1953",
+      "dcterms:publisher": "Wiley-Interscience"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cox-little-schenck2011",
@@ -40697,6 +40770,19 @@
       "dcterms:abstract": "In this survey article, we present an expanded version of Lucy Slater’s famous list of identities of the Rogers-Ramanujan type, including identities of similar type, which were discovered after the publication of Slater’s papers, and older identities (such as those in Ramanujan’s lost notebook) which were not included in Slater’s papers. We attempt to supply the earliest known reference for each identity. Also in- cluded are identities of false theta functions, along with their relationship to Rogers- Ramanujan type identities. We also describe several ways in which pairs/larger sets of identities may be related, as well as dependence relationships between identities.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/ds15v1-2008/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/ds15v1-2008"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/laumon1996",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Transformation de Fourier généralisée",
+      "dcterms:creator": [
+        "Laumon, Gérard"
+      ],
+      "dcterms:issued": "1996",
+      "dcterms:identifier": "https://arxiv.org/abs/alg-geom/9603004"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/laurence-stredulinsky2000cras",

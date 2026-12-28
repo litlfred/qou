@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-topological-mass",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:topological-mass",
+  "kind": "proposition",
+  "title": "How the mass splits along the brane tower",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-topological-mass-splitting"
+  ],
+  "tags": [
+    "mass",
+    "topological-decomposition",
+    "descent-involution"
+  ],
+  "leanRef": "qou:MathlibExt.AugmentedMassSplit.mass_split",
+  "text": "topological-mass.md",
+  "leanSource": "topological-mass.lean",
+  "provenance": "authored"
+}

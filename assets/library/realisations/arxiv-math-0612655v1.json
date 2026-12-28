@@ -7,8 +7,27 @@
    "claim": "arxiv-math-0612655v1#theorem:1",
    "kind": "theorem",
    "number": "1",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/ButruilleClassification.lean",
+      "line": 46
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.ButruilleClassification",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.ButruilleClassification/QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels",
+     "description": {
+      "layer": "L2",
+      "text": "**Butruille's Theorem 1.** Each homogeneous strict nearly Kähler 6-manifold is a finite quotient\nof `S³ × S³`, `S⁶`, `ℂP³` or the flag manifold, and the invariant structure of each model is unique\nup to homothety."
+     },
+     "usedBy": []
+    },
     {
      "layer": "L3",
      "form": "lean",
@@ -17,14 +36,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ButruilleHomogeneousNearlyKahler.lean",
-      "line": 341
+      "line": 343
      },
      "package": "qou",
      "module": "BraidKnotOctonion.ButruilleHomogeneousNearlyKahler",
      "href": "en/lean/qou/#/m/BraidKnotOctonion.ButruilleHomogeneousNearlyKahler/QOU.Eightfold.ButruilleNK.ButruilleThm1",
      "description": {
       "layer": "L2",
-      "text": "**Butruille, Theorem 1** (named hypothesis): every homogeneous strict nearly Kähler\n6-manifold is a finite quotient of one of the four models, and each model's invariant nearly\nKähler structure is unique up to homothety."
+      "text": "**Butruille, Theorem 1** (the statement; `butruilleThm1_fourModels` is the proof): every\nhomogeneous strict nearly Kähler 6-manifold is a finite quotient of one of the four models, and each\nmodel's invariant nearly Kähler structure is unique up to homothety."
      },
      "usedBy": []
     }
@@ -205,10 +224,15 @@
    {
     "claim": "arxiv-math-0612655v1#theorem:1",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "1",
     "pages": "1-4",
     "lean": [
+     {
+      "name": "QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.ButruilleClassification/QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels"
+     },
      {
       "name": "QOU.Eightfold.ButruilleNK.ButruilleThm1",
       "status": "stated",
@@ -232,7 +256,7 @@
    }
   ],
   "tally": {
-   "stated": 1,
+   "proved": 1,
    "none": 25
   },
   "notListed": {
@@ -244,7 +268,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c21370044419a2e5edfb3f692254b4078e1166a3/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/36aa86ff591b4bd7f6e621b095a38c79b810929b/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     }
    ]
   }

@@ -127,7 +127,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>for <code class="language-math math-inline">(\alpha, \beta, \gamma, \delta, \varepsilon)</code> satisfying the pentagon closure relation: the five points <code class="language-math math-inline">e^{i\alpha}, \dots, e^{i\varepsilon}</code> are the five arguments <code class="language-math math-inline">x,\ y,\ y/x,\ (1-x^{-1})/(1-y^{-1}),\ (1-x)/(1-y)</code> of Suslin's five-term relation. The file provides:</p>
 <ul>
 <li><code>cl2PentagonClosure</code>, that closure condition as a definition.</li>
-<li><code>Cl_2_PentagonHolds</code>, a typeclass with one field asserting the pentagon on that condition. It is inhabited by <code>instCl_2_PentagonHolds</code> (<code>Cl2PentagonFromBlochWigner.lean</code>). That instance restricts the proved five-term relation of the Bloch–Wigner function <code class="language-math math-inline">D</code> to the unit circle, where <code class="language-math math-inline">D(e^{i\theta}) = \mathrm{Cl}_2(\theta)</code>.</li>
+<li><code>Cl_2_PentagonHolds</code>, a typeclass with one field asserting the pentagon on that condition. It is inhabited by <code>instCl_2_PentagonHolds</code> (<code>Cl2PentagonFromBlochWigner.lean</code>). That instance restricts the proved five-term relation of the Bloch–Wigner function <code class="language-math math-inline">D</code> to the unit circle, where <code class="language-math math-inline">D(e^{i\theta}) = \mathrm{Cl}_2(\theta)</code>. The closure condition leaves one free angle, and the relation is then <a href="../../../../../en/quantum-observable-universe/#prop:cl2-pentagon-unit-circle">the duplication formula of <code class="language-math math-inline">\mathrm{Cl}_2</code></a>.</li>
 <li><code>Cl_2_pentagon_at_zero</code>, a theorem showing the pentagon holds at the boundary <code class="language-math math-inline">\mathrm{Cl}_2(0) = 0</code>.</li>
 </ul>
 <p><strong>(3) Faddeev-Kashaev quasi-classical limit</strong></p>
@@ -148,7 +148,7 @@ addEventListener("DOMContentLoaded", () => {
 </ol>
 <p>The structural scaffolding for these tasks is complete.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md</a>.</p>

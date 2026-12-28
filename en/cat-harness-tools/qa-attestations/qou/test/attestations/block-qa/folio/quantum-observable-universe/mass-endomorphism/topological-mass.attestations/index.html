@@ -312,6 +312,22 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Ref resolves to library `QOU.Torsion.mass_decomposition_categorical` (lean/QOU/Torsion/mass_decomposition_categorical.lean:51). Its context class carries `mass_decomposes : Prop`, `decomposition_active : mass_decomposes` and `impl_… : mass_decomposes → mass = Σ_{n&lt;N} mass_level n`, so it is self-assuming with a free-Prop carrier. It also states a different decomposition (a sum over tower levels) from the theorem&#39;s ‖tr_desc‖ + Σᵢ‖tr_trans(ϱ,pᵢ)‖. The sibling `.lean` proves only the triangle inequality, and equality under non-negativity hypotheses. prf:topological-mass says itself that it gives only an upper bound, and that equality is \&quot;open\&quot;. prf:topological-mass-categorical cites lem:topological-mass-cat-eigenspace as an additive split ‖tr τα‖ + ‖tr(α−τα)‖, but that lemma states the Pythagorean m² = a² + b² and stresses \&quot;not additively\&quot;. So the proof contradicts the lemma it cites. Its transient step uses the false \&quot;disjoint supports ⇒ norm of sum = sum of norms\&quot;. The statement also says the orthogonal splitting makes the mass \&quot;decompose additively\&quot;, which is the same error (Pythagoras gives √(a²+b²))&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5d2b335f531a&quot;,
+        &quot;ts&quot;: &quot;401c122cd8ab&quot;,
+        &quot;lean&quot;: &quot;2a2ffa6faff2&quot;,
+        &quot;lean_statement&quot;: &quot;9a8c94565f6c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-ab121d28&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;81bf583e6731f8f9396874bd2c8624abbca80f35&quot;,
+      &quot;notes&quot;: &quot;Reviewed with the replacement of conj:topological-mass by prop:topological-mass: statement, narrative proof and Lean agree, and the edited sentences hold.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

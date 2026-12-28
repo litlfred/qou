@@ -4186,6 +4186,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/1305.7175"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/benzvi-nadler2016-betti",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Betti geometric Langlands",
+      "dcterms:creator": [
+        "Ben-Zvi, David",
+        "Nadler, David"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:identifier": "https://arxiv.org/abs/1606.08523"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/ben-zvi-brochier-jordan2018-integrating",
       "@type": [
         "fabio:Work",
@@ -5273,6 +5287,22 @@
       "bibo:doi": "10.1016/0095-8956(90)90098-K"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/billey-konvalinka-swanson2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Tableau posets and the fake degrees of coinvariant algebras",
+      "dcterms:creator": [
+        "Billey, Sara C.",
+        "Konvalinka, Matjaž",
+        "Swanson, Joshua P."
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Advances in Mathematics",
+      "dcterms:identifier": "https://arxiv.org/abs/1809.07386"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/billeyswanson2023",
       "@type": [
         "fabio:Work",
@@ -6351,6 +6381,19 @@
       ],
       "dcterms:issued": "2017",
       "dcterms:identifier": "https://arxiv.org/abs/1702.01289"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bogdanova2026-quantum-betti",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Quantum Betti geometric Langlands functor",
+      "dcterms:creator": [
+        "Bogdanova, Ekaterina"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://arxiv.org/abs/2606.29585"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bogdanova2008",
@@ -10049,6 +10092,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9607254"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/cheng1976",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Eigenfunctions and nodal sets",
+      "dcterms:creator": [
+        "Cheng, Shiu-Yuen"
+      ],
+      "dcterms:issued": "1976",
+      "dcterms:isPartOf": "Commentarii Mathematici Helvetici",
+      "bibo:volume": "51",
+      "bibo:pages": "43-55",
+      "bibo:doi": "10.1007/BF02568142"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/cheng-ge-xue1991",
       "@type": [
         "fabio:Work",
@@ -11666,6 +11725,20 @@
       "bibo:pages": "424-432",
       "bibo:doi": "10.1016/0003-4916(63)90023-X",
       "dcterms:identifier": "https://doi.org/10.1016/0003-4916(63)90023-X"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/courant-hilbert1953",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Methods of Mathematical Physics, Vol. 1",
+      "dcterms:creator": [
+        "Courant, Richard",
+        "Hilbert, David"
+      ],
+      "dcterms:issued": "1953",
+      "dcterms:publisher": "Wiley-Interscience"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cox-little-schenck2011",
@@ -30946,6 +31019,19 @@
       "bibo:pages": "2701-2704",
       "bibo:doi": "10.1103/PhysRevLett.66.2701",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.66.2701"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/laumon1996",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Transformation de Fourier généralisée",
+      "dcterms:creator": [
+        "Laumon, Gérard"
+      ],
+      "dcterms:issued": "1996",
+      "dcterms:identifier": "https://arxiv.org/abs/alg-geom/9603004"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/laurence-stredulinsky2000cras",

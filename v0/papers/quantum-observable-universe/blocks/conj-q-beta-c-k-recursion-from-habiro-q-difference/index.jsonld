@@ -12,8 +12,9 @@
   ],
   "label": "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   "kind": "conjecture",
-  "title": "$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation — depth-$d$ linear recursion on $c_k$ from the $q$-shift kernel $R(q,\\xi)$ acting on $F(\\xi)$",
+  "title": "$c_k$ precision-ladder recursion: the ladder as a finite sum of $q$-exponentials",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ladder-recursion-from-q-difference",
     "papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference",
     "papers/quantum-observable-universe/blocks/prop-q-beta-over-e0-classical-vanishing",
     "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse",
@@ -40,7 +41,7 @@
     "scaffolding",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.QBeta.CKRecursion.CKRecursion",
+  "leanRef": "qou:QOU.QBeta.CKRecursion.HabiroLadderRecursion",
   "text": "q-beta-c-k-recursion-from-habiro-q-difference.md",
   "leanSource": "q-beta-c-k-recursion-from-habiro-q-difference.lean",
   "provenance": "authored"

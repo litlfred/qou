@@ -9270,6 +9270,30 @@
     "note": "arXiv:1305.7175. PDF library/arxiv-1305.7175v4/1305.7175v4.pdf (ingested 2026-09-05, owner upload a7d6a3b5). Traces and dimensions of dualizable objects in higher algebra identified with derived loop spaces / fixed-point loci in correspondence categories; nonlinear GRR, Atiyah–Bott–Lefschetz."
   },
   {
+    "id": "benzvi-nadler2016-betti",
+    "type": "article",
+    "title": "Betti geometric Langlands",
+    "author": [
+      {
+        "family": "Ben-Zvi",
+        "given": "David"
+      },
+      {
+        "family": "Nadler",
+        "given": "David"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1606.08523",
+    "number": "arXiv:1606.08523"
+  },
+  {
     "id": "ben-zvi-brochier-jordan2018-integrating",
     "type": "article-journal",
     "title": "Integrating quantum groups over surfaces",
@@ -11288,6 +11312,35 @@
     "issue": "1",
     "page": "70-83",
     "DOI": "10.1016/0095-8956(90)90098-K"
+  },
+  {
+    "id": "billey-konvalinka-swanson2020",
+    "type": "article-journal",
+    "title": "Tableau posets and the fake degrees of coinvariant algebras",
+    "author": [
+      {
+        "family": "Billey",
+        "given": "Sara C."
+      },
+      {
+        "family": "Konvalinka",
+        "given": "Matjaž"
+      },
+      {
+        "family": "Swanson",
+        "given": "Joshua P."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Advances in Mathematics",
+    "URL": "https://arxiv.org/abs/1809.07386",
+    "note": "VERIFIED 2026-12-28 against the arXiv API record for 1809.07386 (title, authors, journal comment 'To appear in Advances in Mathematics'). Used: classification of the major index values realised by standard tableaux of a straight shape, equivalently which homogeneous components of the coinvariant algebra contain V_lambda (Lusztig-Stanley). The parity statement prop:fake-degree-euler-not-concentrated follows from that classification; the Lean proof here is independent of it. Light ingest: metadata only."
   },
   {
     "id": "billeyswanson2023",
@@ -13387,6 +13440,26 @@
     },
     "URL": "https://arxiv.org/abs/1702.01289",
     "note": "arXiv:1702.01289 (v3, 2019)"
+  },
+  {
+    "id": "bogdanova2026-quantum-betti",
+    "type": "article",
+    "title": "Quantum Betti geometric Langlands functor",
+    "author": [
+      {
+        "family": "Bogdanova",
+        "given": "Ekaterina"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2606.29585",
+    "number": "arXiv:2606.29585"
   },
   {
     "id": "bogdanova2008",
@@ -20563,6 +20636,29 @@
     "note": "arXiv:hep-ph/9607254. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Int. J. Mod. Phys. A (inferred from DOI 10.1142/S0217751X)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
   },
   {
+    "id": "cheng1976",
+    "type": "article",
+    "title": "Eigenfunctions and nodal sets",
+    "author": [
+      {
+        "family": "Cheng",
+        "given": "Shiu-Yuen"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "container-title": "Commentarii Mathematici Helvetici",
+    "volume": "51",
+    "page": "43-55",
+    "DOI": "10.1007/BF02568142",
+    "note": "Metadata from the bibliography of arXiv:2302.02540v3 ([Che76]) and the EuDML record 139642, 2026-12-28. EuDML gives the last page as 56. The text of the article was not read."
+  },
+  {
     "id": "cheng-ge-xue1991",
     "type": "article-journal",
     "title": "Yang-Baxterization of braid group representations",
@@ -23764,6 +23860,30 @@
       "raw": "D:20071012"
     },
     "abstract": "We present a survey of recent developments of the Beilinson–Lusztig–MacPherson approach in the study of quantum gln, inﬁnitesimal quantum gln, quantum gl∞and their associated q-Schur algebras, little q-Schur algebras and inﬁnite q-Schur algebras. We also use the relationship between quantum gl∞and inﬁnite q-Schur algebras to discuss their representations."
+  },
+  {
+    "id": "courant-hilbert1953",
+    "type": "book",
+    "title": "Methods of Mathematical Physics, Vol. 1",
+    "author": [
+      {
+        "family": "Courant",
+        "given": "Richard"
+      },
+      {
+        "family": "Hilbert",
+        "given": "David"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1953
+        ]
+      ]
+    },
+    "publisher": "Wiley-Interscience",
+    "note": "Metadata from the bibliography of arXiv:2008.00677, 2026-12-28. The text of the book was not read."
   },
   {
     "id": "cox-little-schenck2011",
@@ -61397,6 +61517,26 @@
       ]
     },
     "abstract": "In this survey article, we present an expanded version of Lucy Slater’s famous list of identities of the Rogers-Ramanujan type, including identities of similar type, which were discovered after the publication of Slater’s papers, and older identities (such as those in Ramanujan’s lost notebook) which were not included in Slater’s papers. We attempt to supply the earliest known reference for each identity. Also in- cluded are identities of false theta functions, along with their relationship to Rogers- Ramanujan type identities. We also describe several ways in which pairs/larger sets of identities may be related, as well as dependence relationships between identities."
+  },
+  {
+    "id": "laumon1996",
+    "type": "article",
+    "title": "Transformation de Fourier généralisée",
+    "author": [
+      {
+        "family": "Laumon",
+        "given": "Gérard"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/alg-geom/9603004",
+    "number": "arXiv:alg-geom/9603004"
   },
   {
     "id": "laurence-stredulinsky2000cras",
