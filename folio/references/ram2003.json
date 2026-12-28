@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ram2003",
+  "type": "article-journal",
+  "title": "Affine Hecke algebras and generalized standard Young tableaux",
+  "author": [
+    {
+      "family": "Ram",
+      "given": "Arun"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "page": "367-415",
+  "URL": "https://arxiv.org/abs/math/0401329",
+  "note": "verified 2026-12-27 on the ISC record 696129 (title, author, journal, 2003, pages 367-415) and arXiv math/0401329. The volume is left out: the Lean sites give 260 and the arXiv journal reference gives 230, and neither page settled it."
+}

@@ -18,7 +18,7 @@ in opposite directions, so the polygons around the vertices cancel in pairs.
 
 -- Ref: [neumann-cspaper] Neumann, *Combinatorics of triangulations and the Chern–Simons invariant for
 --   hyperbolic 3-manifolds*, Lemma 3.2 and Theorem 4.1.
--- Ref: [neumann-zagier-1985] Neumann, Zagier, *Volumes of hyperbolic three-manifolds*, Corollary 2.4.
+-- Ref: [neumann-zagier1985] Neumann, Zagier, *Volumes of hyperbolic three-manifolds*, Corollary 2.4.
 -/
 
 set_option autoImplicit false

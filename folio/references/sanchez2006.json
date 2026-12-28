@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sanchez2006",
+  "title": "Nuclear charge radii of ⁹,¹¹Li: the influence of halo neutrons",
+  "author": [
+    {
+      "family": "Sánchez",
+      "given": "R."
+    },
+    {
+      "family": "Nörtershäuser",
+      "given": "W."
+    },
+    {
+      "family": "Ewald",
+      "given": "G."
+    },
+    {
+      "literal": "et al."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2006,
+        1,
+        27
+      ]
+    ]
+  },
+  "volume": "96",
+  "issue": "3",
+  "page": "033002",
+  "DOI": "10.1103/PhysRevLett.96.033002",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1103/PhysRevLett.96.033002",
+  "container-title": "Physical Review Letters",
+  "note": "verified 2026-12-27 on the PNNL publication page PNNL-SA-45883 (title, authors, journal, volume, issue, article number, 27 Jan 2006, DOI)."
+}
