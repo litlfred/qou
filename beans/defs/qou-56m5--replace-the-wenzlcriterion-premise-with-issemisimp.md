@@ -19,3 +19,5 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 - Review PASS after comment corrections; ratchet clean one comment-only commit earlier; Lean builds. Patch: project files wenzl-criterion/wenzl-criterion.patch.
 - On approval: owner-rulings row, issue, merge main, rerun ratchet, KG and preflight, PR.
 - Seen, not done: stale comments in SkeinObservationBridge, QIntegerFactorial, HeckeH3Characters, HeckeH3BlockRep, HeckeH3Wedderburn; quantum-observable-universe-exists.lean equates WenzlGeneric over a ring with semisimplicity (needs units).
+
+2026-12-28: owner approved (15:53Z). PR 21313 ready, checks green on 658fbbb9cff, with the merge manager. Close when it merges.
