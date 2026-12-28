@@ -15,6 +15,8 @@ namespace QOU.Eightfold.ButruilleNK.S6
 
 open MathlibExt.CrossSeven NormedSpace
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- The algebra of the continuous linear maps of `ℝ⁷`. -/
 abbrev End7 := V7 ℝ →L[ℝ] V7 ℝ
 

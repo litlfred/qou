@@ -214,11 +214,10 @@ theorem FrameSystem.exists_level [CompleteSpace N] (S : FrameSystem E 𝓕 I) {u
         (0 : L →L[ℝ] ℝ) x := by
       have h2 := (((S.smooth φ hφ).contDiffAt (S.isOpen.mem_nhds (hB x hx).2)).differentiableAt
         (by simp)).hasFDerivAt.comp x ((hB x hx).1.2.differentiableAt (by simp)).hasFDerivAt
-      convert h2 using 1
-      refine ContinuousLinearMap.ext fun h => ?_
+      refine h2.congr_fderiv (ContinuousLinearMap.ext fun h => ?_)
       obtain ⟨ξ, h3, h4⟩ := (hB x hx).1.1 h
       rw [ContinuousLinearMap.comp_apply, h4]
-      exact (h3 φ hφ).symm
+      exact h3 φ hφ
     have h2 := (convex_ball (0 : L) r).is_const_of_fderivWithin_eq_zero (𝕜 := ℝ)
       (fun x hx => (h1 x hx).differentiableAt.differentiableWithinAt)
       (fun x hx => (h1 x hx).hasFDerivWithinAt.fderivWithin

@@ -34,7 +34,7 @@ theorem mul_eq_one_swap {R : Type*} [Ring R] [Algebra ℝ R] [FiniteDimensional 
     ext z
     change x * (y * z) = z
     rw [← mul_assoc, h, one_mul]
-  have h2 := DFunLike.congr_fun (LinearMap.mul_eq_one_comm.mp h1) 1
+  have h2 := DFunLike.congr_fun (mul_eq_one_comm.mp h1) 1
   change y * (x * 1) = 1 at h2
   rwa [mul_one] at h2
 
