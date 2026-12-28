@@ -59,3 +59,11 @@ PR #21354 (owner card, DR-3660) is with the merge manager. Left: S(u) is the Kir
 
 ## 2026-12-28 20:10Z
 PR #21354 merged 19:21Z. Still open: S(u) is the Kirk-Klassen Chern-Simons invariant.
+
+## 2026-12-28 22:10Z
+session_01Qmmkt4y4ks9fy9jda4aR4p, branch claude/project-thread-e5cdx0-nk33 (155f6b5f4c), owner card posted. Proved in Lean, u near 0:
+- `eventually_deformation_iff`: exactly one deformation of the hyperbolic structure with meridian holonomy u.
+- `eventually_hasDerivAt`: S'(u) = pi i + v/2, and CS_u = S(u) - pi i u - uv/4 has derivative (v - u v')/4.
+- `kirkKlassen_section`: exp(2/(pi i) CS_u) is the only section with the Kirk-Klassen variation formula and the value given by i Vol at u = 0.
+- `figureEight_surgery_chernSimons`: i(Vol + i CS) = CS_u - (pi i/2) lambda mod pi^2 for every hyperbolic surgery with small u.
+Still missing: (1) the variation formula for the invariant defined by the integral of the Chern-Simons form over a manifold with torus boundary; (2) existence of hyperbolic surgeries for u != 0 near 0.
