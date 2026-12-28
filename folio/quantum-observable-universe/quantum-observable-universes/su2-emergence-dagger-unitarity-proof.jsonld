@@ -12,7 +12,7 @@
   ],
   "label": "prf:su2-emergence-dagger-unitarity",
   "kind": "proof",
-  "title": "Proof: Frobenius dagger forces $G \\subseteq \\mathrm{U}(2)$",
+  "title": "Proof: Matrices that preserve the standard pairing are unitary",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity"
   ],
