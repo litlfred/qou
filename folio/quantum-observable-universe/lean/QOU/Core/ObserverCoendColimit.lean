@@ -1753,8 +1753,11 @@ theorem aether_as_observer_colimit_every_item :
       fun S T U h c => by subst h; exact (LinearMap.congr_fun (coendTransport_trans S T) c).symm⟩,
     fun Net a b c => ⟨rfl, aether_as_observer_colimit Net a b c⟩, fun Red => ⟨fun X φ x => ?_, coendTowerMap_counit Red⟩⟩
   have hmk : coendTowerMap Red (coendMk _ X φ x) = coendTowerBil Red X φ x := by
-    unfold coendTowerMap coendLift coendMk rawLof
-    erw [Submodule.liftQ_apply, DFinsupp.lsingle_apply, DFinsupp.lsum_single, TensorProduct.lift.tmul, LinearMap.flip_apply]
+    exact @coendLift_mk C _ _ _ _ _
+      (RestrictScalars _ _ (MatrixCoeffCoend _)) _
+      (RestrictScalars.module _ _ (MatrixCoeffCoend _))
+      (fun X => coendTowerBil Red X)
+      (fun {_ _} f φ x => coendTowerBil_dinat Red f φ x) X φ x
   rw [hmk]
   rfl
 

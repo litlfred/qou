@@ -786,7 +786,7 @@ theorem h3_no_common_eigenvector {R : Type*} [CommRing R] [LinearOrder R] [IsStr
   have e1 := h0 1
   have f0 := h1 0
   have f1 := h1 1
-  simp [h3RhoSigma0, h3RhoSigma1, Fin.sum_univ_two] at e0 e1 f0 f1
+  simp [h3RhoSigma0, h3RhoSigma1, Fin.sum_univ_two, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff] at e0 e1 f0 f1
   have k : v 0 * v 1 = 0 := by
     have h2 : ((q : R) + ((q⁻¹ : Rˣ) : R)) * (v 0 * v 1) = 0 := by linear_combination v 1 * e0 - v 0 * e1
     exact (mul_eq_zero.1 h2).resolve_left (by linarith)
