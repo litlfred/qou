@@ -60,7 +60,7 @@ F18[d≤4], F19, F21`).
    (`F1, F2, F3, F4, F6, F7, F9, F10, F15, F16, F20`) simultaneously!
 
 -- Ref: [frohman-gelca2000] C. Frohman & R. Gelca, Trans. Amer. Math. Soc. 352 (2000) 4877–4888.
--- Ref: [buttazzo2013] D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536.
+-- Ref: [buttazzo-etal2013] D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536.
 -- Ref: [davidson-ibarra2002] S. Davidson & A. Ibarra, Phys. Lett. B 535 (2002) 25–32.
 -- Ref: [aoki2017] Y. Aoki, T. Izubuchi, E. Shintani & A. Soni, Phys. Rev. D 96 (2017) 014506.
 -- Ref: [roca-maza2013] X. Roca-Maza et al., Phys. Rev. C 88 (2013) 024316.
