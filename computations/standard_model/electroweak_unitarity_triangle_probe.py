@@ -52,6 +52,7 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from named_inputs import NI as _NI  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -81,12 +82,12 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "wilkinson1982_neutron_fC": "1.6887",
     "marciano_sirlin2006_delta_rv": "0.02361",
     "marciano_sirlin2006_delta_rv_unc": "0.00038",
-    "pdg2024_sin2_msbar_mz": "0.23122",
-    "pdg2024_sin2_msbar_mz_unc": "0.00004",
+    "pdg2024_sin2_msbar_mz": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
+    "pdg2024_sin2_msbar_mz_unc": _NI.uncertainty("SIN2_THETA_W_MSBAR_PDG2024"),
     "pdg2024_mw_gev": "80.3692",
     "pdg2024_mw_unc_gev": "0.0133",
-    "pdg2024_mz_gev": "91.1876",
-    "pdg2024_mz_unc_gev": "0.0021",
+    "pdg2024_mz_gev": _NI.str("M_Z_GEV_PDG2024"),
+    "pdg2024_mz_unc_gev": _NI.uncertainty("M_Z_GEV_PDG2024"),
     "pdg2024_alpha_em_inv_mz_msbar": "127.951",
     "pdg2024_alpha_s_mz": "0.1180",
     "pdg2024_alpha_s_mz_unc": "0.0009",
@@ -668,6 +669,12 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     pdg_mz = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mz_gev"])
     pdg_s2_onshell = one - (pdg_mw / pdg_mz) ** 2
     pdg_s2_msbar = mp.mpf(COMPARISON_BOUNDARY["pdg2024_sin2_msbar_mz"])
+
+    def _pct_vs_pdg_msbar(x: Any) -> str:
+        """Signed relative difference to the PDG 2024 MS-bar value, display only (mpf, no float)."""
+        rel = ((x - pdg_s2_msbar) / pdg_s2_msbar) * 100
+        return ("+" if rel >= 0 else "-") + mp.nstr(abs(rel), 3) + "%"
+
     pdg_s2_msbar_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_sin2_msbar_mz_unc"])
     pdg_inv_aem_mz = mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_em_inv_mz_msbar"])
     pdg_alpha_s_mz = mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_mz"])
@@ -932,10 +939,14 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "honest_non_susy_desert_verdict": (
                 "Eliminating external empirical alpha_EM(M_Z) via the exact two-coupling projective "
                 "ratio (3 inv_aU + 3 b_2 L)/(8 inv_aU + (5 b_1 + 3 b_2) L) keeps sin^2 theta_W(M_Z)_MSbar "
-                "strictly separated from on-shell 1 - M_W^2/M_Z^2 = 0.223474 (+0.122% vs PDG on-shell). "
-                "Across Sweedler integer thresholds k = 17..18, Route B brackets PDG MS-bar 0.23122(4) "
-                "between 0.23531 (+1.77%) and 0.22710 (-1.78%) while Route A (T_EW/(2*pi), k=17) gives "
-                "0.23239 (+0.50%), and the Stage-T2 coupling-triangle theorem 115 invA1 - 333 invA2 + "
+                f"strictly separated from on-shell 1 - M_W^2/M_Z^2 = {mp.nstr(s2_w_os, 6)} "
+                f"({'+' if s2_os_rel_pct >= 0 else '-'}{mp.nstr(abs(s2_os_rel_pct), 3)}% vs PDG on-shell). "
+                f"Across Sweedler integer thresholds k = 17..18, Route B brackets PDG MS-bar "
+                f"{COMPARISON_BOUNDARY['pdg2024_sin2_msbar_mz']}(4) "
+                f"between {mp.nstr(s2_route_b_k17, 5)} ({_pct_vs_pdg_msbar(s2_route_b_k17)}) and "
+                f"{mp.nstr(s2_route_b_k18, 5)} ({_pct_vs_pdg_msbar(s2_route_b_k18)}) while Route A "
+                f"(T_EW/(2*pi), k=17) gives {mp.nstr(s2_route_a_tew_k17, 5)} "
+                f"({_pct_vs_pdg_msbar(s2_route_a_tew_k17)}), and the Stage-T2 coupling-triangle theorem 115 invA1 - 333 invA2 + "
                 "218 invA3 = 0 proves that any single-scale 1-loop non-SUSY minimal-SM desert flow in "
                 "this window forces invA3(M_Z) > 13 (alpha_s^1-loop(M_Z) in [0.0663, 0.0761] < 0.1180)."
             ),
@@ -1043,7 +1054,7 @@ def main() -> int:
                     "V_ub": {"value": "0.00382", "uncertainty": "0.00020", "unit": "dimensionless", "citation": "PDG 2024 / HFLAV 2024"},
                     "Ft_superallowed_s": {"value": "3072.24", "uncertainty": "1.85", "unit": "s", "citation": "Hardy & Towner (2020) PRC 102, 045501"},
                     "tau_neutron_s": {"value": "878.4", "uncertainty": "0.5", "unit": "s", "citation": "PDG 2024"},
-                    "sin2_thetaW_MSbar_MZ": {"value": "0.23122", "uncertainty": "0.00004", "unit": "dimensionless", "citation": "PDG 2024 / LEP-SLD"},
+                    "sin2_thetaW_MSbar_MZ": {"value": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"), "uncertainty": _NI.uncertainty("SIN2_THETA_W_MSBAR_PDG2024"), "unit": "dimensionless", "citation": "PDG 2024 electroweak review (named input SIN2_THETA_W_MSBAR_PDG2024)"},
                 },
             },
         )
