@@ -28,6 +28,10 @@ Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg
 - 7,052 labelled blocks, 12,387 `uses` edges inside the paper; about **2,800 cross the planned paper boundaries** (II->I 1,329; III->II 539; annex->I 241; annex->II 193; III->I 135). These become `paper-dir:label` references; the sibling paper speculative-open-problems already uses that form (221 refs, `uses` and `[text](#paper:label)` links), so the pipeline supports it today.
 - Lean: the library `folio/quantum-observable-universe/lean` (package `qou`, namespace `QOU.*`) can stay one package; `lean.ref` is `qou:QOU.X` whatever paper holds the block. Only content-block sibling `.lean` files move with their chapters. No namespace rename needed, so the mathlib4 split thread is not touched.
 
+## Constraint from the mathlib4 Lean split (2026-12-29 20:46Z)
+
+The Lean split thread moves library files into litlfred/mathlib4 and leaves one-line import shims at the old paths; its batch script and pins assume `folio/quantum-observable-universe/lean/`. **Do not move or rename that directory.** Keep it where it is whatever the Vol 0 paper directory is called (the Vol 0 paper can keep the `quantum-observable-universe` directory, or the lean/ tree stays there as a shared package). Ask that thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuAwmKLv9xqSwTv24WgxeghS) before any change.
+
 ## Steps (one PR each, owner sees each before merge)
 
 - [x] Owner decisions: numbering mapping and front matter; real paper directories
