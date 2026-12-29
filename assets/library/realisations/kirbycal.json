@@ -58,17 +58,17 @@
    "remark": 6
   },
   "citedBy": {
-   "files": 3,
+   "files": 2,
    "places": [
-    {
-     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/BraidKnotOctonion"
-    },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     }
    ]
   }

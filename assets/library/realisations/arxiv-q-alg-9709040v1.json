@@ -151,22 +151,17 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 4,
+   "files": 3,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lifting-and-descent",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lifting-and-descent"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/mechanics-of-the-aether"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/mechanics-of-the-aether"
     }
    ]
   }

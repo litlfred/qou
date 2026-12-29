@@ -166,58 +166,6 @@
        "href": "en/quantum-observable-universe/#rem:helicity-physical"
       }
      ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.KhesinHelicityInvariance.VF",
-     "keyword": "abbrev",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
-      "line": 82
-     },
-     "package": "qou",
-     "module": "MathlibExt.KhesinHelicityInvariance",
-     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.VF",
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
-      "line": 164
-     },
-     "package": "qou",
-     "module": "MathlibExt.KhesinHelicityInvariance",
-     "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
-     "description": {
-      "layer": "L2",
-      "text": "**Theorem 2.2** (Khesin, after Arnold): helicity is invariant under volume-preserving"
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
     }
    ],
    "name": "1",
@@ -351,16 +299,6 @@
       "name": "MathlibExt.HelicityManifold.khesin_theorem_2_2",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.HelicityManifold.KhesinTheorem22/MathlibExt.HelicityManifold.khesin_theorem_2_2"
-     },
-     {
-      "name": "MathlibExt.KhesinHelicityInvariance.VF",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.VF"
-     },
-     {
-      "name": "MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.KhesinHelicityInvariance/MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22"
      }
     ]
    },
@@ -490,27 +428,22 @@
    "remark": 15
   },
   "citedBy": {
-   "files": 5,
+   "files": 4,
    "places": [
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/fluid-dynamics"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/fluid-dynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

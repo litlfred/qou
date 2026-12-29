@@ -18,37 +18,32 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 17,
+   "files": 13,
    "places": [
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/MathlibExt"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/QOU/Observations"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/CompactQuantumMetrics",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/CompactQuantumMetrics"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

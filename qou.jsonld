@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/a431aa7ebf258da878e44378075c3d4a2047dd6e",
-  "sourceCommitSha": "a431aa7ebf258da878e44378075c3d4a2047dd6e",
-  "sourceTree": "b58c226cb78afc7ec01267e1b140f0618b195375",
-  "sourceCommitAt": "2026-12-29T12:01:58Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/1f5239588a5f4727818548e31c714c1b2e4cc3ac",
+  "sourceCommitSha": "1f5239588a5f4727818548e31c714c1b2e4cc3ac",
+  "sourceTree": "263d6b8660e22ccc4f861ab5ce7158088c415376",
+  "sourceCommitAt": "2026-12-29T10:16:43-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -492,7 +492,7 @@
       "title": "Two-Tier `Mathlib4` & Lean Reservoir Community Curator (`lean-mathlibext-curator`)",
       "description": "Curate QOU's non-QOU-specific Lean 4 mathematics under the Two-Tier Community Contribution Architecture: Tier A (`MathlibExt` selective `mathlib4` core PR candidates) and Tier B (6 standalone Lean Reservoir `lean_lib` community packages: `HeckeTemperleyLieb`, `TwistedFrobeniusHopf`, `ToricConicOpt`, `CompactQuantumMetrics`, `QCalculus`, `BraidKnotOctonion`). Enforces strict zero-`QOU.*` upward imports, §7c base-ring generality, and Mathlib4 style via `scripts/lean-best-practices-lint.py` and `scripts/lean-kg-detangler.py`.",
       "instructionsPath": "skills/local/lean-mathlibext-curator.md",
-      "instructionLines": 170,
+      "instructionLines": 201,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
@@ -54486,7 +54486,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 17919,
+      "fileCount": 17922,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {

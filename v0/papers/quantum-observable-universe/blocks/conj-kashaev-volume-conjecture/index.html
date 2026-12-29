@@ -25,7 +25,8 @@
   "title": "Kashaev–Murakami–Murakami volume conjecture",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
-    "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization"
+    "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization",
+    "papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero"
   ],
   "cites": [
     "references/kashaev1997",
@@ -97,8 +98,10 @@ Jones polynomial computes the hyperbolic volume of the complement,</p>
   \frac{\log \lvert J_N(K)\rvert}{N},
   \qquad
   J_N(K)\big\vert_{q = \exp(2\pi i / N)},</code></pre>
-<p>with the convention that the right-hand side vanishes when <code class="language-math math-inline">K</code> is not
-hyperbolic. KVC was conjectured by Kashaev [<code>kashaev1997</code>] and reformulated
+<p>For every knot, the left-hand side is taken to be
+<code class="language-math math-inline">\mathrm{Vol}(K) = v_3 \lVert S^3 \setminus K \rVert</code> <span class="cite" data-keys="murakami-murakami2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-murakami2001/">Murakami and Murakami 2001</a>]</span>,
+which equals <code class="language-math math-inline">\mathrm{Vol}_{\mathrm{hyp}}</code> on hyperbolic knots and is <code class="language-math math-inline">0</code> on
+torus knots (<a href="../../../../../en/quantum-observable-universe/#prop:torus-link-simplicial-volume-zero">simplicial volume zero</a>). KVC was conjectured by Kashaev [<code>kashaev1997</code>] and reformulated
 in terms of the colored Jones polynomial by Murakami–Murakami
 [<code>murakami-murakami2001</code>]. It is <strong>open in general</strong>. For the Kashaev invariant it is proved for
 the figure-eight knot <code class="language-math math-inline">4_1</code> <span class="cite" data-keys="andersen-hansen2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/andersen-hansen2006/">Andersen and Hansen 2006</a>]</span> and the Borromean
@@ -111,8 +114,8 @@ These proofs give a full asymptotic expansion whose leading term is the
 volume together with the Chern–Simons invariant, modulo
 <code class="language-math math-inline">\pi^2\sqrt{-1}\,\mathbb{Z}</code>. Torus knots are not hyperbolic; for them the
 Kashaev invariant <a href="../../../../../en/quantum-observable-universe/#thm:torus-knot-kashaev-invariants">grows at most like <code class="language-math math-inline">N^{3/2}</code></a>
-<span class="cite" data-keys="kashaev-tirkkonen2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev-tirkkonen2014/">Kashaev and Tirkkonen 2003</a>]</span>, so the limit is <code class="language-math math-inline">0</code>, which is the vanishing
-right-hand side.</p>
+<span class="cite" data-keys="kashaev-tirkkonen2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev-tirkkonen2014/">Kashaev and Tirkkonen 2003</a>]</span>, so the limit is <code class="language-math math-inline">0</code>, which is
+<code class="language-math math-inline">v_3 \lVert S^3 \setminus K \rVert</code>.</p>
 <p>Inside QOU, KVC is the consistency statement that the archimedean
 realisation functor <code class="language-math math-inline">\tau_{\mathrm{arch}} = \pi_\infty \circ \tau</code>
 (<a href="../../../../../en/quantum-observable-universe/#def:archimedean-realization-functor">archimedean realization functor</a>)
@@ -155,7 +158,7 @@ given there.</p>
 <dt>label</dt><dd>conj:kashaev-volume-conjecture</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Kashaev–Murakami–Murakami volume conjecture</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-archimedean-realization-functor</li><li>papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-archimedean-realization-functor</li><li>papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization</li><li>papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kashaev1997</li><li>references/murakami-murakami2001</li><li>references/zagier1986</li><li>references/neumann-zagier1985</li><li>references/arxiv-hep-th-0306165v1</li><li>references/baseilhac2026</li><li>references/andersen-hansen2006</li><li>references/garoufalidis-le-2011</li><li>references/vanderveen2008</li><li>references/ohtsuki2016</li><li>references/ohtsuki-yokota2018</li><li>references/ohtsuki2017-seven-crossings</li><li>references/chen-zhu-twist-knots-ii-2023</li><li>references/kashaev-tirkkonen2014</li></ul></dd>
 <dt>tags</dt><dd><ul><li>tier:famous</li><li>kashaev</li><li>volume-conjecture</li><li>archimedean</li><li>phi-q</li><li>axiom-class</li><li>open-problem</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Kashaev.VolumeConjecture</dd>

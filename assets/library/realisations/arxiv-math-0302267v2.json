@@ -171,27 +171,22 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 4,
+   "files": 3,
    "places": [
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/appendix-surreals"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/speculative-open-problems/riemann-hypothesis-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/speculative-open-problems/riemann-hypothesis-framing"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/speculative-open-problems/riemann-hypothesis-framing"
     }
    ]
   }

@@ -23,6 +23,9 @@
   "label": "prop:torus-links-not-hyperbolic",
   "kind": "proposition",
   "title": "Torus links are not hyperbolic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero"
+  ],
   "tags": [
     "torus-link",
     "hyperbolic-volume",
@@ -71,7 +74,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  T(p, q) = \{(z, w) \in S^3 \subset \mathbb{C}^2 : z^p = w^q\}</code></pre>
 <p><em>be the torus link, with <code class="language-math math-inline">\gcd(p, q)</code> components.</em></p>
 <ol>
-<li><em>The complement of <code class="language-math math-inline">T(p, q)</code> in <code class="language-math math-inline">S^3</code> has no complete hyperbolic structure of finite volume. So <code class="language-math math-inline">\mathrm{Vol}(T(p, q)) = 0</code>, by the convention for links that are not hyperbolic.</em></li>
+<li><em>The complement of <code class="language-math math-inline">T(p, q)</code> in <code class="language-math math-inline">S^3</code> has no complete hyperbolic structure of finite volume. So its hyperbolic volume, which is set to <code class="language-math math-inline">0</code> for links that are not hyperbolic, is <code class="language-math math-inline">0</code>; this agrees with <code class="language-math math-inline">\mathrm{Vol}(T(p, q)) = v_3 \lVert T(p, q) \rVert = 0</code>, since every torus link has <a href="../../../../../en/quantum-observable-universe/#prop:torus-link-simplicial-volume-zero">simplicial volume zero</a>.</em></li>
 <li><em>More generally, let <code class="language-math math-inline">f \colon \mathbb{C}^2 \to \mathbb{C}</code> be continuous, and let <code class="language-math math-inline">a, b, d</code> be integers with <code class="language-math math-inline">d \neq 0</code> and
 <code class="language-math math-inline">f(\lambda^a z, \lambda^b w) = \lambda^d f(z, w)</code> for all <code class="language-math math-inline">\lvert \lambda \rvert = 1</code>. Then the complement in <code class="language-math math-inline">S^3</code> of the zero set of <code class="language-math math-inline">f</code> has no complete hyperbolic structure of finite volume.</em></li>
 <li><em>Let <code class="language-math math-inline">E \to X</code> be a covering by a simply connected, locally path connected space, whose fibres are the orbits of a free action of a group <code class="language-math math-inline">G</code> by homeomorphisms of <code class="language-math math-inline">E</code>. If the centre of <code class="language-math math-inline">G</code> is
@@ -89,6 +92,7 @@ not trivial, then <code class="language-math math-inline">X</code> has no comple
 <dt>label</dt><dd>prop:torus-links-not-hyperbolic</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Torus links are not hyperbolic</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero</dd>
 <dt>tags</dt><dd><ul><li>torus-link</li><li>hyperbolic-volume</li><li>circle-action</li><li>trefoil</li><li>archimedean</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.TorusLinks.torus_links_not_hyperbolic</dd>
 <dt>text</dt><dd>torus-links-not-hyperbolic.md</dd>

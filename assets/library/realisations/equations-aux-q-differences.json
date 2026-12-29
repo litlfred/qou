@@ -107,34 +107,6 @@
        "href": "en/quantum-observable-universe/#rem:square-series-multisummability-prior-art"
       }
      ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.TwoLevel.operator_factor",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/EulerSeriesSquare.lean",
-      "line": 59
-     },
-     "package": "qou",
-     "module": "MathlibExt.EulerSeriesSquare",
-     "href": "en/lean/qou/#/m/MathlibExt.EulerSeriesSquare/MathlibExt.TwoLevel.operator_factor",
-     "description": {
-      "layer": "L2",
-      "text": "**Theorem 4.13, first statement**: `Δ = (x σ_q - 1)(x² σ_q - 1)`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:square-series-multisummability-prior-art",
-       "title": "Prior art: the square of a single-slope $q$-series needs two levels of summation",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/square-series-multisummability-prior-art.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:square-series-multisummability-prior-art"
-      }
-     ]
     }
    ],
    "name": "Summability of the square at the levels 1 and 1/2",
@@ -171,11 +143,6 @@
       "name": "MathlibExt.TwoLevel.square_summable_ray",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.TwoLevelSummation.Summable.SquareSummableRay/MathlibExt.TwoLevel.square_summable_ray"
-     },
-     {
-      "name": "MathlibExt.TwoLevel.operator_factor",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.EulerSeriesSquare/MathlibExt.TwoLevel.operator_factor"
      }
     ]
    }
@@ -193,7 +160,7 @@
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }

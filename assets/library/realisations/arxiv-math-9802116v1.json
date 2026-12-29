@@ -27,25 +27,6 @@
       "text": "**Albuquerque–Majid, Corollary 2.4**, as an instance of Definition 2.3: `R_F[G]` is a `G`-graded\nquasialgebra for the coboundary of `F`."
      },
      "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.mul_assoc_of_homogeneous",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean",
-      "line": 314
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.Basic",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Basic/TwistedGroupAlgebra.mul_assoc_of_homogeneous",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Corollary 2.4.** `R_F[G]` is a `G`-graded quasialgebra with the coboundary\nassociator: `(a b) c = φ(|a|, |b|, |c|) a (b c)` for homogeneous `a`, `b`, `c`."
-     },
-     "usedBy": []
     }
    ],
    "pages": "2-7",
@@ -1719,44 +1700,6 @@
       "text": "**Albuquerque–Majid, Proposition 7.2**, in any monoidal category. If `V` is rigid with dual `V*`,\nthen `End(V) = V ⊗ V*` is an algebra with the product\n`(id ⊗ (ev ⊗ id)) ∘ (id ⊗ Φ⁻¹) ∘ Φ` and the unit `coev`. For every algebra `A` the formulas\n`ρ = (▷ ⊗ id) ∘ Φ⁻¹ ∘ (id ⊗ coev)` and `▷ = (id ⊗ ev) ∘ Φ ∘ (ρ ⊗ id)` are inverse bijections between the\nactions `▷` of `A` on `V` and the algebra maps `ρ : A ⟶ End(V)`. The formula of the paper on homogeneous\nelements is `QuasiMatrix.mul_apply`, and the correspondence there is `QuasiMatrix.equivRep`."
      },
      "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "CategoryTheory.ExactPairing.endMonObj",
-     "keyword": "abbrev",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/InternalEnd.lean",
-      "line": 54
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.InternalEnd",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.InternalEnd/CategoryTheory.ExactPairing.endMonObj",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 7.2**, first part, in any monoidal category: `X ⊗ Y` is an\nalgebra when `Y` is a dual of `X`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "CategoryTheory.ExactPairing.actEquivRep",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/InternalEnd.lean",
-      "line": 135
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.InternalEnd",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.InternalEnd/CategoryTheory.ExactPairing.actEquivRep",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 7.2**, second part, in any monoidal category: the actions of an\nalgebra `A` on `X` correspond bijectively to the algebra maps `A ⟶ X ⊗ Y`."
-     },
-     "usedBy": []
     }
    ],
    "pages": "30-33",
@@ -1885,11 +1828,6 @@
       "name": "TwistedGroupAlgebra.isGradedQuasialgebra",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/TwistedGroupAlgebra.isGradedQuasialgebra"
-     },
-     {
-      "name": "TwistedGroupAlgebra.mul_assoc_of_homogeneous",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Basic/TwistedGroupAlgebra.mul_assoc_of_homogeneous"
      }
     ]
    },
@@ -2406,16 +2344,6 @@
       "name": "CategoryTheory.ExactPairing.exists_endAlgebra",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/CategoryTheory.ExactPairing.exists_endAlgebra"
-     },
-     {
-      "name": "CategoryTheory.ExactPairing.endMonObj",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.InternalEnd/CategoryTheory.ExactPairing.endMonObj"
-     },
-     {
-      "name": "CategoryTheory.ExactPairing.actEquivRep",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.InternalEnd/CategoryTheory.ExactPairing.actEquivRep"
      }
     ]
    },
@@ -2447,17 +2375,12 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 2,
+   "files": 1,
    "places": [
     {
      "path": "folio/quantum-observable-universe/eightfold-way",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/eightfold-way"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/a431aa7ebf258da878e44378075c3d4a2047dd6e/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/eightfold-way"
     }
    ]
   }
