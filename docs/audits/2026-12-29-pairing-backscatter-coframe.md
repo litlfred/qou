@@ -109,3 +109,34 @@ the measured ratio to D1 (0.38 → 0.22) is what it would have to supply.
 Next candidates, none started: the overlap of two through-strands carrying different orbital labels
 (a Markov-trace share over the shell's labels, which would bring an A-dependence through the shell
 capacity), and the spin channel of the T = 0 pair (the deuteron pair is a spin triplet).
+
+## Part 3: orbital matching for the pn cup (owner card 2026-12-29 19:15Z)
+
+Preregistration: [`PREREGISTRATION_ORBITAL.md`](../../computations/probes/pairing_backscatter_coframe/PREREGISTRATION_ORBITAL.md),
+committed before the run; it declares in advance that the ratio to D1 had been seen to track `A^{-1/3}`
+(1.18, 1.36, 1.25, 1.29 times `A^{-1/3}`), which no reading uses. Probe `probe_orbital.py`, witness
+`pairing-backscatter-coframe-orbital.witness.json`. Labels are harmonic-oscillator major shells.
+
+| Band | n | measured | same-shell share | O1 median (mean) | O3 median (mean) |
+|---|---|---|---|---|---|
+| A<40 | 44 | 0.377 | 0.75 | 0.992 (0.740) | 0.152 (0.140) |
+| 40–100 | 117 | 0.327 | 0.56 | 0.992 (0.544) | 0.051 (0.035) |
+| 100–150 | 128 | 0.246 | 0.40 | −0.016 (0.385) | −0.016 (0.010) |
+| ≥150 | 197 | 0.218 | 0.31 | −0.016 (0.296) | −0.016 (−0.001) |
+
+Both readings **fail**, as predicted. O1 (same major shell) is all-or-nothing per nucleus, so its medians
+jump between 0.99 and −0.02. O3 (same orbital label) is far too small.
+
+**Diagnostic, not preregistered.** Measured `r/Δ` split by whether the odd p and odd n share a major shell:
+
+| Band | same shell (n, median) | different shells (n, median) |
+|---|---|---|
+| A<40 | 33, 0.477 | 11, 0.215 |
+| 40–100 | 65, 0.350 | 52, 0.324 |
+| 100–150 | 51, 0.251 | 77, 0.240 |
+| ≥150 | 61, 0.210 | 136, 0.223 |
+
+The oscillator shell matters in light nuclei and not at all from A ≈ 40 on, where the spin-orbit force
+mixes oscillator shells. So oscillator major shells are not the label the pn cup needs in heavy nuclei.
+The attraction in heavy nuclei is about 0.22 Δ whether or not the shells match, which points to a smooth,
+label-blind suppression rather than a matching rule. Open; not derived; nothing fitted.
