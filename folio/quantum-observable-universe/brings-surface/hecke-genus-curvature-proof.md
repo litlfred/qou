@@ -21,3 +21,5 @@ Both are Pascal's rule. At $u^0$ both sides of the second equation are $1$.
 *Non-vanishing.* Since $q$ is a unit, $-q^2 \cdot q^{-1}(1 - q^{-1}) = 1 - q$. So if $\kappa_k(T_{2,p}) = 0$, then $(1 - q)\,k\,c_k\,\omega_V \wedge \beta_k = 0$. As $1 - q$ and $k\,c_k$ act injectively, $\omega_V \wedge \beta_k = 0$. This contradicts the hypothesis.
 
 *Level $5$.* If $m \le 4$, then $m + 5 < 10$ and $\binom{m+5}{10} = 0$. For $m \ge 5$ the first part applies with $k = 5$: the coefficient is $1$ exactly for $m = 5$, that is, for $p = 11$. For $p = 13$ it is $\binom{11}{10} = 11$. $\square$
+
+*Historical note.* Pascal's triangle is much older than Pascal. It was known in India \cite{edwards1987-pascal}, to al-Karaji about the year 1000 \cite{mactutor-al-karaji}, and in China to Jia Xian in the eleventh century \cite{mactutor-jia-xian}.

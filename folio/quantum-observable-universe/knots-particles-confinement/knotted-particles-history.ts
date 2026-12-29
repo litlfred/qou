@@ -28,5 +28,7 @@ export default prose({
     "bilson-thompson2005",
     "bilsonthompson2007",
     "bilson-thompson-hackett-kauffman2009",
+    "haseman1918",
+    "moreau1961",
   ],
 });

@@ -15,7 +15,10 @@
   "title": "W and Z",
   "cites": [
     "references/klute2020-mit-8701",
-    "references/tong-sm-lectures"
+    "references/tong-sm-lectures",
+    "references/glashow1961",
+    "references/weinberg1967",
+    "references/salam1968"
   ],
   "text": "sm-wk-carriers.md",
   "provenance": "authored"

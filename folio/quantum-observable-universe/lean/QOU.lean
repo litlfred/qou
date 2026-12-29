@@ -203,6 +203,7 @@ import BraidKnotOctonion.OS.LukacIdempotent
 import BraidKnotOctonion.HabiroReducedJones
 import MathlibExt.CoxeterChamber.Tits
 import MathlibExt.CoxeterChamber.TwoInvolutions
+import MathlibExt.DualTrace
 import MathlibExt.HyperbolicReflection.Wall
 import MathlibExt.HyperbolicReflection.Triangle
 import MathlibExt.CrossedGroupoidDefinitions
@@ -1348,6 +1349,7 @@ import MathlibExt.LineConfiguration
 import MathlibExt.LineHomology
 import MathlibExt.LineStabilizer
 import MathlibExt.ManyUnits
+import MathlibExt.CellSplit
 import MathlibExt.StableBlochMap
 import MathlibExt.StrandRootOfQ
 import MathlibExt.SuslinTheorem
@@ -1488,6 +1490,7 @@ import MathlibExt.HadamardRecurrence
 import MathlibExt.HalfOpenSimplexCount
 import MathlibExt.HbarQCanonical
 import MathlibExt.HermitianPart
+import MathlibExt.HiddenCharge
 import MathlibExt.HiggsZOrdering
 import MathlibExt.HigherKGroup
 import MathlibExt.HochschildChainComplexAndHKR
@@ -1923,6 +1926,8 @@ import MathlibExt.Sl2WeightBound
 import MathlibExt.SlicePerturbation
 import MathlibExt.SlotFockTrace
 import MathlibExt.SlotLevelSkewExterior
+import MathlibExt.HeckeLineDegree
+import MathlibExt.VacuumLevelPolynomial
 import MathlibExt.SmallCentredSimplex
 import MathlibExt.SmallChainsRetraction
 import MathlibExt.SmallSingularChains
@@ -6292,6 +6297,7 @@ import QOU.StandardModel.AnnularLabelUniversalTrace
 import QOU.StandardModel.AnomalousMomentSumRule
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
+import QOU.StandardModel.AntiparticleDual
 import QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge
 import QOU.StandardModel.AxialVectorCoincidence
 import QOU.StandardModel.BBNFreezeoutDeuteriumBottleneckAndHelium4Bridge
@@ -17750,7 +17756,9 @@ import HeckeTemperleyLieb.MarkovQuotientWeakCounit
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
+import MathlibExt.LanternRelation
 import MathlibExt.TimeDifference
+import MathlibExt.TimeCommutator
 import MathlibExt.GammaZeroFiveQuotient
 import QOU.Transcendental.MathlibExt.StateAxis.AxisLineLe
 import MathlibExt.ImaginarySquareRoot

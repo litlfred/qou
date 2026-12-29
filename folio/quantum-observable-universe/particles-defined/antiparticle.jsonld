@@ -14,6 +14,9 @@
   "kind": "definition",
   "title": "Antiparticle",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin",
     "papers/quantum-observable-universe/blocks/def-positron-knot",
     "papers/quantum-observable-universe/blocks/def-categorical-proton",
     "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
@@ -26,7 +29,7 @@
   "defines": [
     "antiparticle"
   ],
-  "leanRef": "qou:QOU.StandardModel.Particles.antiparticleCP",
+  "leanRef": "qou:QOU.StandardModel.Particles.antiparticleDual",
   "text": "antiparticle.md",
   "provenance": "authored"
 }
