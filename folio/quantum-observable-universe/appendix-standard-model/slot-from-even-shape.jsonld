@@ -26,7 +26,7 @@
     "chirality",
     "charge-quantisation"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.SlotFromEvenShape.slot_forced",
+  "leanRef": "qou:QOU.EightfoldWay.SlotFromEvenShape.slot_from_even_shape",
   "text": "slot-from-even-shape.md",
   "provenance": "authored"
 }

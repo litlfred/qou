@@ -1,0 +1,177 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1110.4055v2",
+ "source": {
+  "file": "frodden-ghosh-perez-2011-local-first-law.pdf",
+  "sha256": "07c405290c607af9c18cef4e742ee2dc34edcf93a140de2cdf0e6075c68c245e",
+  "bytes": 149275,
+  "pages": 5,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-27T18:21:17Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1110.4055",
+   "version": "2",
+   "primary_class": "gr-qc",
+   "stamp_date": "16 Dec 2011"
+  },
+  "doi": null,
+  "title": "A local \ufb01rst law for black hole thermodynamics",
+  "authors_raw": "Ernesto Frodden1,3, Amit Ghosh2, and Alejandro Perez3",
+  "title_lines": [
+   "A local first law for black hole thermodynamics"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20181029071145-04'00'"
+  },
+  "title_raw": "A local first law for black hole thermodynamics",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "A local \ufb01rst law for black hole thermodynamics",
+   "text": "A local first law for black hole thermodynamics",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [],
+ "toc_source": "undetermined",
+ "toc_undetermined_reason": "5 inferred entries, 80% of them starting on page(s) 1, 2 of 5 \u2014 a list found ON a page, not the document's structure",
+ "granularity": "page",
+ "structure_note": "No outline, and no inferred contents could be trusted (5 inferred entries, 80% of them starting on page(s) 1, 2 of 5 \u2014 a list found ON a page, not the document's structure): one section per page.",
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "page-001",
+   "number": null,
+   "title": "Page 1",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 4494,
+   "n_words": 737,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "page-002",
+   "number": null,
+   "title": "Page 2",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 3996,
+   "n_words": 762,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "page-003",
+   "number": null,
+   "title": "Page 3",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 4451,
+   "n_words": 816,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "page-004",
+   "number": null,
+   "title": "Page 4",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 4706,
+   "n_words": 858,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "page-005",
+   "number": null,
+   "title": "Page 5",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 453,
+   "n_words": 77,
+   "label_start": "5",
+   "label_end": "5"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 0,
+  "toc_inferred_entries": 5,
+  "toc_inferred_mean_confidence": 0.0,
+  "toc_inferred_empty_share": 0.2,
+  "toc_inferred_method": "regex",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 5,
+  "chars_total": 18100,
+  "furniture_lines_stripped": 4
+ }
+}

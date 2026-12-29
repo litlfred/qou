@@ -70,4 +70,4 @@ The symbolic engine computes exact evaluations in $\mathbb{Z}[\check{q}, \check{
 
 For $A > 9$, the integer coefficients grow as $O(q^{A^2})$. This growth requires either larger integer types or modular arithmetic for exact computation. The float engine serves as a cross-check at $q_0$.
 
-The polynomial coefficients grow following the Kummer tower. At level $n$, the coefficients involve the $q$-factorial $[n]_q!$. This possesses $O(n^2)$ digits. At $A = 16$, the maximum coefficient is approximately $10^{18}$. This fits within a 128-bit integer. At $A = 40$, the maximum coefficient reaches approximately $10^{100}$. This exceeds the 128-bit integer range and requires arbitrary-precision arithmetic or modular reduction.
+The polynomial coefficients grow following the Kummer tower. At level $n$, the coefficients involve the $q$-factorial $[n]_q!$. This has $O(n^2)$ digits. At $A = 16$, the maximum coefficient is approximately $10^{18}$. This fits within a 128-bit integer. At $A = 40$, the maximum coefficient reaches approximately $10^{100}$. This exceeds the 128-bit integer range and requires arbitrary-precision arithmetic or modular reduction.

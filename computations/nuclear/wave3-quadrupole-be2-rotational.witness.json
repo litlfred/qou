@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:42:06.977421+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-27T12:46:53.328243+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "doubly_magic_6_of_6_exact_spherical",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "wave3-quadrupole-be2-rotational",
   "scriptFile": "wave3_quadrupole_be2_rotational_probe.py",
   "scriptHash": "25905d4b1ab7",
-  "scriptCommitSha": "4751c6602abe37c6dc951de50b875f5641c0fc49",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -47,7 +47,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -2112,7 +2113,7 @@
       "walecka_qhd1_saturation_resid_MeV": "9.588073174409622174e-94",
       "mpmath_95dps_crosscheck_max_BE2_diff_e2b2": "1.273167927525143812e-84",
       "prolate_ldm_cubic_lowering_all_14_deformed": true,
-      "elapsed_seconds_str": "64.88"
+      "elapsed_seconds_str": "50.55"
     }
   },
   "q0Anchor": "proton",

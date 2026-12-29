@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Lifting criterion for central extensions of gerbes",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-characteristic-classes-unique",
     "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
     "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition"
   ],
@@ -31,7 +32,7 @@
     "lifting",
     "gerbes"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff",
+  "leanRef": "qou:QOU.LiftingDescent.gerbe_lifting_criterion",
   "text": "yekutieli-lifting.md",
   "leanSource": "yekutieli-lifting.lean",
   "provenance": "authored"

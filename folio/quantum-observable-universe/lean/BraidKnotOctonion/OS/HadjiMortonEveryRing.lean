@@ -203,7 +203,9 @@ theorem Q_independent (hc : ∀ n, IsUnit (cc ((s⁻¹ : Rˣ) : R) (n + 1))) :
   exact Q_independent_map ψ (UR.rel hD) hK hH hc b (fun q => Module.Basis.mk_apply _ _ q)
 
 /-- **Hadji–Morton, Theorem 3.4, over every commutative ring** in which the quantum integers are invertible: the
-elements `Q_{λ,μ}` are a basis of the Homfly skein of the annulus, and they are eigenvectors of both meridian maps. -/
+elements `Q_{λ,μ}` are a basis of the Homfly skein of the annulus, and they are eigenvectors of both meridian maps.
+
+Cited result: arxiv-math-0408078v2#theorem:3.4 -/
 theorem hadji_morton_basis_every_ring (hc : ∀ n, IsUnit (cc ((s⁻¹ : Rˣ) : R) (n + 1))) :
     ∃ H, RowIdempotents R (s : R) ((s⁻¹ : Rˣ) : R) s.mul_inv H ∧
       ∃ b : Module.Basis (YoungDiagram × YoungDiagram) R (Annulus hδ), ∀ lam mu, b (lam, mu) = Q hδ H lam mu ∧

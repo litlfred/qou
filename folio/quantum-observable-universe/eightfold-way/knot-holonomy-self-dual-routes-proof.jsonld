@@ -12,11 +12,11 @@
   ],
   "label": "prf:knot-holonomy-self-dual-routes",
   "kind": "proof",
-  "title": "Proof that the symmetric square of an SL(2) holonomy fails the gate",
+  "title": "Proof that the symmetric square of a knot holonomy fails the gate",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-holonomy-self-dual-routes"
   ],
-  "leanRef": "qou:QOU.Eightfold.KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes",
+  "leanRef": "qou:MathlibExt.SymSq.knot_holonomy_self_dual_routes_every_item",
   "text": "knot-holonomy-self-dual-routes-proof.md",
   "provenance": "authored"
 }

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-commutative-algebras-away-from-roots",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:commutative-algebras-away-from-roots",
+  "kind": "proof",
+  "title": "Proof that the unit object is the only connected commutative separable algebra away from roots of unity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-commutative-algebras-away-from-roots"
+  ],
+  "text": "commutative-algebras-away-from-roots-proof.md",
+  "provenance": "authored"
+}

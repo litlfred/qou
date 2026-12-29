@@ -4,7 +4,7 @@ $$
   X = \tfrac{1}{2}H, \qquad Y = \tfrac{1}{2}(E + F), \qquad V = \tfrac{1}{2}(E - F),
 $$
 
-so that $[X, Y] = V$, $[X, V] = Y$ and $[Y, V] = -X$. The left-invariant extensions of $X$, $Y$, $V$ descend to $M$, and $V$ generates the rotation of the circle fibres of $M \to \Sigma_4$. For $s > 0$ let $g_s$ be the left-invariant metric whose matrix in the frame $(X, Y, V)$ is $\mathrm{diag}(1, 1, s^2)$. Orient $M$ by $(X, Y, V)$ and define $\mathrm{curl}\,u$ by $(\mathrm{curl}\,u)^\flat = \star\,d u^\flat$. Computed on the left-invariant model, that is, for left-invariant fields on $\mathrm{PSL}_2(\mathbb{R})$ with every operator of $g_s$ expressed in the Lie algebra:
+so that $[X, Y] = V$, $[X, V] = Y$ and $[Y, V] = -X$. The left-invariant extensions of $X$, $Y$, $V$ descend to $M$, and $V$ generates the rotation of the circle fibres of $M \to \Sigma_4$. For $s > 0$ let $g_s$ be the left-invariant metric whose matrix in the frame $(X, Y, V)$ is $\mathrm{diag}(1, 1, s^2)$. Orient $M$ by $(X, Y, V)$ and define $\mathrm{curl}\,u$ by $(\mathrm{curl}\,u)^\flat = \star\,d u^\flat$. Every vector field on $M$ is $a\,X + b\,Y + c\,V$ with smooth functions $a, b, c$ on $M$; call it *left-invariant* if $a, b, c$ are constant. Then:
 
 1. $V$ is a Killing field of $g_s$, with $\mathrm{div}\,V = 0$, $\nabla_V V = 0$ and $\mathrm{curl}\,V = -s\,V$. The unit field $V/s$ satisfies the same Beltrami equation $\mathrm{curl}(V/s) = -s\,(V/s)$.
 2. $\mathrm{curl}\,\mathrm{curl}\,V = s^2 V$, $\mathrm{Ric}(V) = \tfrac{s^2}{2} V$ and $\nabla^*\nabla V = \tfrac{s^2}{2} V$.
@@ -14,7 +14,7 @@ so that $[X, Y] = V$, $[X, V] = Y$ and $[Y, V] = -X$. The left-invariant extensi
      \partial_t u + \nabla_u u + \mathrm{grad}\,p = \nu\,L u, \qquad \mathrm{div}\,u = 0, \qquad \nu \geq 0,
    $$
 
-   with one of three viscous operators: the deformation operator $L_{\mathrm{Def}} = -(\Delta_H - 2\,\mathrm{Ric})$, which equals $2\,\mathrm{div}\,\mathrm{Def}$ on divergence-free fields \cite{ebin-marsden1970}; the Hodge operator $L_H = -\Delta_H$; or the Bochner operator $L_B = -\nabla^*\nabla$. Here $\Delta_H$ is the Hodge Laplacian transported to vector fields by $g_s$, which equals $\mathrm{curl}\,\mathrm{curl}$ on divergence-free fields. For every $a \in \mathbb{R}$ and every $\nu \geq 0$, with constant pressure $p$, the field
+   with one of three viscous operators: the deformation operator $L_{\mathrm{Def}} = -(\Delta_H - 2\,\mathrm{Ric})$, which equals $2\,\mathrm{div}\,\mathrm{Def}$ on divergence-free fields (item 4; \cite{ebin-marsden1970}); the Hodge operator $L_H = -\Delta_H$; or the Bochner operator $L_B = -\nabla^*\nabla$. Here $\Delta_H$ is the Hodge Laplacian transported to vector fields by $g_s$, which equals $\mathrm{curl}\,\mathrm{curl}$ on divergence-free fields (item 4). For every $a \in \mathbb{R}$ and every $\nu \geq 0$, with constant pressure $p$, the field
 
    $$
      u(t) = a\,V \;\;(L = L_{\mathrm{Def}}), \qquad
@@ -24,4 +24,9 @@ so that $[X, Y] = V$, $[X, V] = Y$ and $[Y, V] = -X$. The left-invariant extensi
 
    is a smooth solution on $M \times [0, \infty)$. Under $L_{\mathrm{Def}}$ it is steady and extends to $M \times \mathbb{R}$. At $\nu = 0$ all three reduce to the steady Euler solution $u \equiv a\,V$.
 
-Items 1–3 are computations on the left-invariant model. They hold on $M = \Gamma\backslash\mathrm{PSL}_2(\mathbb{R})$ by two standard facts, which are cited inputs, used as hypotheses: left-invariant vector fields, forms and metrics on $\mathrm{PSL}_2(\mathbb{R})$ descend to the quotient by the left action of $\Gamma$; and on left-invariant fields the operators $\nabla$, $\mathrm{Ric}$, $\nabla^*\nabla$ and $\Delta_H$ of $(M, g_s)$ are given by their Lie-algebra formulas, with $\Delta_H = \mathrm{curl}\,\mathrm{curl}$ on divergence-free fields.
+4. The operators on $(M, g_s)$ are the following.
+   - *(Connection.)* On left-invariant fields the Levi-Civita connection is given by the Koszul formula of the Lie algebra, and it is the only torsion-free metric connection. The curvature, $\mathrm{Ric}$, $\nabla^*\nabla$ and $\mathrm{curl}$ of left-invariant fields are left-invariant too and are given by their Lie-algebra formulas, and left-invariant fields are divergence-free.
+   - *(Hodge Laplacian.)* For every vector field $z$ on $M$, $\delta d(z^\flat) = (\mathrm{curl}\,\mathrm{curl}\,z)^\flat$, so $\Delta_H z = \mathrm{curl}\,\mathrm{curl}\,z - \mathrm{grad}\,\mathrm{div}\,z$, and $\Delta_H z = \nabla^*\nabla z + \mathrm{Ric}\,z$.
+   - *(Deformation operator.)* For every vector field $z$ on $M$, $2\,\mathrm{div}\,\mathrm{Def}\,z = -\nabla^*\nabla z + \mathrm{Ric}\,z + \mathrm{grad}\,\mathrm{div}\,z$. If $\mathrm{div}\,z = 0$, this is $-(\Delta_H z - 2\,\mathrm{Ric}\,z)$.
+
+Items 1, 2 and 4 use only that $X$, $Y$, $V$ are a frame of $M$ with these brackets and that $g_s$ is constant in it. They hold for every ring of functions in which $2$ and $s$ are units, with three derivations that have the brackets of $X$, $Y$, $V$ and kill $s$. The group $\Gamma$ enters only through the fact that $X$, $Y$, $V$ descend to $M$, which is proved with the proposition.

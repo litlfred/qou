@@ -111,4 +111,68 @@ theorem cumulative_enstrophy_bound (E Ω : ℕ → K) (δν : K)
   have := hEnonneg n
   linarith
 
+/-- Discrete Gronwall: `Ω_{n+1} ≤ G Ω_n` with `G ≥ 0` gives `Ω_n ≤ Gⁿ Ω_0`. -/
+theorem enstrophy_step_bounds_rate (Ω : ℕ → K) {G : K} (hG : 0 ≤ G)
+    (hs : ∀ n, Ω (n + 1) ≤ G * Ω n) (n : ℕ) : Ω n ≤ G ^ n * Ω 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    calc Ω (n + 1) ≤ G * Ω n := hs n
+      _ ≤ G * (G ^ n * Ω 0) := mul_le_mul_of_nonneg_left ih hG
+      _ = G ^ (n + 1) * Ω 0 := by ring
+
+/-- **Growth bounds for the enstrophy in discrete time**, every item of `prop:enstrophy-step-bounds`,
+over an ordered commutative ring: (a) linear growth, (b) quadratic growth up to the time where
+`4 N δ c Ω₀ ≤ 1`, (c) quadratic growth against damping, (d) the lower bound for quadratic growth. -/
+theorem enstrophy_step_bounds (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n) :
+    (∀ G : K, 0 ≤ G → (∀ n, Ω (n + 1) ≤ G * Ω n) → ∀ n, Ω n ≤ G ^ n * Ω 0) ∧
+    ∀ δ c : K, 0 ≤ δ → 0 ≤ c →
+      (∀ N : ℕ, (∀ n, Ω (n + 1) ≤ Ω n + δ * c * Ω n ^ 2) → 4 * N * (δ * c) * Ω 0 ≤ 1 →
+        ∀ n ≤ N, Ω n ≤ 2 * Ω 0) ∧
+      (∀ ν μ : K, (∀ n, Ω (n + 1) ≤ Ω n + δ * (c * Ω n ^ 2 - ν * μ * Ω n)) → c * Ω 0 ≤ ν * μ →
+        ∀ n, Ω n ≤ Ω 0) ∧
+      ((∀ n, Ω n + δ * c * Ω n ^ 2 ≤ Ω (n + 1)) → ∀ n : ℕ, Ω 0 + n * (δ * c) * Ω 0 ^ 2 ≤ Ω n) := by
+  refine ⟨fun G hG hs n => ?_, fun δ c hδ hc => ?_⟩
+  · exact enstrophy_step_bounds_rate Ω hG hs n
+  have hδc : 0 ≤ δ * c := mul_nonneg hδ hc
+  refine ⟨fun N hs hN n hn => ?_, fun ν μ hs h0 n => ?_, fun hs n => ?_⟩
+  · have env : ∀ n ≤ N, 4 * n * (δ * c) * Ω 0 ^ 2 ≤ Ω 0 := fun n hn => by
+      have h1 : (n : K) ≤ N := by exact_mod_cast hn
+      have h2 : 4 * (n : K) * (δ * c) * Ω 0 ≤ 1 := le_trans (by
+        have := mul_le_mul_of_nonneg_right h1 (mul_nonneg hδc (hnn 0))
+        nlinarith) hN
+      calc 4 * (n : K) * (δ * c) * Ω 0 ^ 2 = 4 * n * (δ * c) * Ω 0 * Ω 0 := by ring
+        _ ≤ 1 * Ω 0 := mul_le_mul_of_nonneg_right h2 (hnn 0)
+        _ = Ω 0 := one_mul _
+    have key : ∀ n ≤ N, Ω n ≤ Ω 0 + 4 * n * (δ * c) * Ω 0 ^ 2 := by
+      intro n
+      induction n with
+      | zero => intro _; simp
+      | succ n ih =>
+        intro h
+        have hn' := Nat.le_of_succ_le h
+        have h1 := ih hn'
+        have h2 : Ω n ≤ 2 * Ω 0 := by linarith [env n hn']
+        have h3 : Ω n ^ 2 ≤ (2 * Ω 0) ^ 2 := pow_le_pow_left₀ (hnn n) h2 2
+        have h4 := mul_le_mul_of_nonneg_left h3 hδc
+        push_cast
+        linarith [hs n]
+    linarith [key n hn, env n hn]
+  · induction n with
+    | zero => exact le_refl _
+    | succ n ih =>
+      have h1 : c * Ω n ≤ ν * μ := (mul_le_mul_of_nonneg_left ih hc).trans h0
+      have h2 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h1 (hnn n)) hδ
+      linarith [hs n]
+  · have mono : ∀ n, Ω 0 ≤ Ω n := fun n => by
+      induction n with
+      | zero => exact le_refl _
+      | succ n ih => linarith [hs n, mul_nonneg hδc (sq_nonneg (Ω n))]
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have h1 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (hnn 0) (mono n) 2) hδc
+      push_cast
+      linarith [hs n]
+
 end QOU.FluidDynamics.LowModeBlock

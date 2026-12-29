@@ -265,6 +265,22 @@
         "reviewed_at": "2026-12-26T13:39:13.812318Z",
         "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
         "evidence": "Statement (md:1-12) vs folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/GramDegeneracyBlocksConnes.lean connes_sup_unbounded: L subadditive and absolutely homogeneous, phi/psi linear, L k = 0, phi k != psi k => for every M exists b with L b <= 1 and |phi b - psi b| > M. The extra Lean hypotheses hunit (positive elements of K are units) and hscale (abv unbounded) hold for scalars R or C with K = R, the setting the proof names. Proof steps 1-2 explain translation invariance of the unit ball along ker L (admissible_add_smul_kernel) and linear growth; the Markov-Gram paragraph is application, not part of the Lean claim. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "f2192b93f2e5",
+          "ts": "4fef058d3a9f",
+          "lean": "fbb73ea9ed5d",
+          "lean_statement": "d3da4d48f295"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-followon-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "255cebff061f5a0e14f706b72a8d6d3cdf9786bb",
+        "evidence": "Re-review after PR 20540 corrected the illustrative star-form spectrum to 0, 0.752702^x4, 4.230339 and named the null direction as the q-antisymmetriser, per rem:frobenius-gram-matrix-spectra (char poly lambda(lambda-a)^4(lambda-b), null vector (-q^3,q^2,q^2,-q,-q,1)) and prop:frobenius-gram-matrix. The proved statement is unchanged and still matches connes_sup_unbounded (L subadditive, homogeneous, L k = 0, phi k != psi k => unbounded |phi b - psi b| on L b <= 1)."
       }
     ]
   }

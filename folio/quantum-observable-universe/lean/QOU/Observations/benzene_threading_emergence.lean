@@ -6,8 +6,9 @@ import Mathlib.Tactic.Linarith
 /-!
 # QOU.Molecular.benzene_threading_emergence
 
-**Conjecture (conditional on [`conj:q-integer-mass-formula`])**
-([`conj:benzene-threading-emergence`](../../../quantum-observable-universe/molecular-construction/benzene-threading-emergence.md)):
+**Conditional form.** The paper's statement `prop:benzene-threading-emergence` is
+`QOU.Molecular.SelectionStatements.benzene_ring_below_pairs`, which needs no selection hypothesis.
+This file keeps the consequences of an assumed selection:
 *The LP dual of the benzene molecular braid in `H₁₂₀(q)` selects the
 threading link `T(2,6) = (σ₁σ₂⋯σ₅)²` as the optimal π-electron
 configuration.*

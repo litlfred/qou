@@ -24,8 +24,7 @@ open Set MeasureTheory QOU.FluidDynamics MathlibExt.StraightDegree MathlibExt.Or
 variable {Γ S : Type} [Group Γ] [MulAction Γ S] [MulAction Γ H3] {φ : Γ → SL2} {pt : S → Option ℂ}
   {κ : S → ℝ}
 
-/-- **The cusps as ideal vertices.** -/
-def CuspSystem.ideal (h : CuspSystem φ pt κ) : Hyperbolic.geom.Ideal H3.vol Γ S where
+/-- **Ideal points as ideal vertices**, for a group that acts through `SL₂(ℂ)`. -/def idealVertices (act : ∀ γ y, smulH (φ γ) y = γ • y) (hpt : ∀ γ c, pt (γ • c) = smulB (φ γ) (pt c)) : Hyperbolic.geom.Ideal H3.vol Γ S where
   b := fun c => liftB (pt c)
   ψ := LinearMap.fst ℝ ℝ (ℂ × ℝ) + (LinearMap.snd ℝ ℂ ℝ).comp (LinearMap.snd ℝ ℝ (ℂ × ℝ))
   ψ_L y := by
@@ -49,15 +48,15 @@ def CuspSystem.ideal (h : CuspSystem φ pt κ) : Hyperbolic.geom.Ideal H3.vol Γ
     congr 1
     show Sum.elim liftH (fun c => liftB (pt c)) (w i) = lift (Sum.map id pt (w i))
     cases w i <;> rfl
-  symm γ := ⟨Hyperbolic.act (φ γ), fun y => h.act γ y, (Hyperbolic.sym (φ γ)).1⟩
+  symm γ := ⟨Hyperbolic.act (φ γ), fun y => act γ y, (Hyperbolic.sym (φ γ)).1⟩
   deg_smul γ w y := by
     have hr : ∀ x : H3 ⊕ S, ∃ r : ℝ, 0 < r ∧ Sum.elim liftH (fun c => liftB (pt c)) (γ • x) =
         r • hermAct (ent (φ γ)) (Sum.elim liftH (fun c => liftB (pt c)) x) := by
       rintro (y | c)
       · obtain ⟨r, hr, e⟩ := liftH_smulH (φ γ) y
-        exact ⟨r, hr, (congrArg liftH (h.act γ y)).symm.trans e⟩
+        exact ⟨r, hr, (congrArg liftH (act γ y)).symm.trans e⟩
       · obtain ⟨r, hr, e⟩ := liftB_smulB (φ γ) (pt c)
-        exact ⟨r, hr, (congrArg liftB (h.toHoro.2.1 γ c)).trans e⟩
+        exact ⟨r, hr, (congrArg liftB (hpt γ c)).trans e⟩
     choose r hr hv using fun i => hr (w i)
     obtain ⟨s, hs, hy⟩ := liftH_smulH (φ γ) y
     have e := deg_smul_map (A := Hyperbolic.hermLin (φ γ)) (ω := Hyperbolic.volForm) (ω' := Hyperbolic.volForm)
@@ -66,10 +65,13 @@ def CuspSystem.ideal (h : CuspSystem φ pt κ) : Hyperbolic.geom.Ideal H3.vol Γ
       (fun i => Sum.elim liftH (fun c => liftB (pt c)) (w i)) (liftH y) hr hs
     refine Eq.trans ?_ e
     show deg Hyperbolic.volForm (fun i => Sum.elim liftH (fun c => liftB (pt c)) (γ • w i)) (liftH (γ • y)) = _
-    rw [← h.act, hy]
+    rw [← act, hy]
     congr 1
     funext i
     exact hv i
+
+/-- **The cusps as ideal vertices.** -/
+def CuspSystem.ideal (h : CuspSystem φ pt κ) : Hyperbolic.geom.Ideal H3.vol Γ S := idealVertices h.act h.toHoro.2.1
 
 /-- **The signed volume of a simplex on the cusps** is that of the ideal tetrahedron. -/
 theorem CuspSystem.vol_ideal (h : CuspSystem φ pt κ) (s : Fin 4 → S) :

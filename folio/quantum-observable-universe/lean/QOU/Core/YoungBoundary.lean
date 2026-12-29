@@ -21,7 +21,7 @@ not, and the row of the point decides.
 It follows that `|ω(u) - ω(u')| ≤ |u - u'|` (`abs_boundary_sub_le`), so `ω` is a continuous diagram in Biane's sense. All statements hold
 over any ordered commutative ring with a floor function.
 
--- Ref: [biane2001] §1.1 (arXiv math/0006111v2)
+-- Ref: [biane2000] §1.1 (arXiv math/0006111v2)
 -/
 
 set_option autoImplicit false

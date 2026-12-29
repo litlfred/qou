@@ -23,6 +23,39 @@
         "reviewed_at": "2026-12-18T21:07:59Z",
         "reviewed_sha": "27c938299848f3f132e60534f1b0e7ec6288d284",
         "notes": "Independent agreement review (reviewers did not author). First pass FAILED the old statement: it claimed a TL_n(delta) action on V^{⊗n} for all n, but the Lean proves only e∘e = coev∘delta∘ev and the two Jones relations on (V⊗V)⊗V. The md was corrected (statement now: TL relations on V^{⊗3}; TL_n action, far commutativity and delta·e via unitors moved to an unformalised remark), and a second independent pass on the corrected md is PASS. Translations checked: e = ev ≫ coev = coev∘ev; e_sq RHS ev ≫ (coev ≫ ev) ≫ coev = coev∘delta∘ev; e1 = e ▷ V; e2 = α.hom ≫ V ◁ e ≫ α.inv; snake1 coev▷V ≫ α ≫ V◁ev = λ.hom ≫ ρ.inv = rho^-1 lambda; snake2 V◁coev ≫ α^-1 ≫ ev▷V = ρ.hom ≫ λ.inv = lambda^-1 rho; zig-zag order in the narrative matches the Lean `key` lemmas. Not vacuous; e_sq is associativity, as the md says. Axioms: e_sq [propext]; e₁_e₂_e₁, e₂_e₁_e₂ [propext, Quot.sound]. Compiled here: lean exits 0, no sorry, no warnings."
+      },
+      {
+        "field_hash": {
+          "md": "7f4fa831b393",
+          "ts": "02011d3f2ad9",
+          "lean": "01379a102bbf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.DynamicsOfTheVacuum.TLStrand.e₁_e₂_e₁ (with e₂_e₁_e₂) (read from folio/quantum-observable-universe/dynamics-of-the-vacuum/tl-relations-from-self-dual-strand.lean). Lean proves the n = 3 Jones relations from the snake identities. The edit replaces 'only the n = 3 relations above are formalised' with 'proved here'; that is exactly what the sibling Lean proves, and the statement is unchanged.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "7f4fa831b393",
+          "ts": "25492445d04a",
+          "lean": "d9933e480245",
+          "lean_statement": "d9f446f69c67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "152198cac7b704eb58d6de4cc2cee76c41360018",
+        "evidence": "Read each statement and proof against its Lean theorem: sdp_weak_duality (three parts and optimality, the same completion of squares), torus_knot_inflections (derivatives, cross product, velocity, zero set, number), inertia_central (four parts), tl_relations (three relations)."
       }
     ]
   }

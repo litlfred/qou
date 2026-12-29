@@ -12,7 +12,7 @@ Each amplitude $c_w \in \mathbb{Z}[q^{1/2}, q^{-1/2}]$ is an exact Laurent polyn
 
 Each reduced word $w$ of length $\ell(w)$ represents a configuration of $\ell(w)$ simultaneously active crossings in the nuclear braid. The amplitude of this configuration is $c_w$.
 
-The word length $\ell$ has a direct physical interpretation:
+The word length $\ell$ has a direct physical interpretation.
 
 See [Table 1](#tbl:groebner-nf-computation-table1-data).
 
@@ -42,7 +42,7 @@ For proton–proton crossings, $d = 0$. Without the prefix, $I_9$ lacks an ancho
 
 The term-count histogram $h(\ell) = \#\{w : |w| = \ell\}$ tallies reduced words at each length. This is verified for $A \leq 8$. The histogram is identical for all $(Z, N)$ at the same $A$, such as ${}^8\mathrm{Be}(4,4)$ and ${}^8\mathrm{Li}(3,5)$.
 
-The histogram depends only on the Iwahori--Hecke algebra $H_A(q)$. It factors as a product of $q$-integers:
+The histogram depends only on the Iwahori--Hecke algebra $H_A(q)$. It factors as a product of $q$-integers.
 
 See [Table 2](#tbl:groebner-nf-computation-table2-data).
 

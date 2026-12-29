@@ -15,7 +15,7 @@ $$
   \mathrm{Binding}(K) = m_e \sum_{\lambda \vdash 3A} y_\lambda(q) \chi^\lambda(\mathcal{B}_K) \Delta_\lambda(K).
 $$
 
-This direct form supersedes the equivalent factorisation $\mathfrak{m}(K) = \rho_K m_e |\mathrm{tr}_M(K)|$, where $\rho_K = \rho_K^{\mathrm{LO}} + (\Sigma_\lambda y_\lambda \chi^\lambda \Delta_\lambda)/|\mathrm{tr}_M|$. In the factorisation, the leading-order term $\rho_K^{\mathrm{LO}} = (Z m_p + N m_n)/(m_e |\mathrm{tr}_M|)$ forces the $|\mathrm{tr}_M|$ factor to cancel identically against the outer multiplier, recovering the constituent mass $Z m_p + N m_n$. While $\rho_K$ packages constituent and binding masses into a single symbol, the sole physical content resides in the $\Delta_\lambda$ correction. One therefore writes the constituent sum and binding terms side by side.
+This direct form is equivalent to the factorisation $\mathfrak{m}(K) = \rho_K m_e |\mathrm{tr}_M(K)|$, where $\rho_K = \rho_K^{\mathrm{LO}} + (\Sigma_\lambda y_\lambda \chi^\lambda \Delta_\lambda)/|\mathrm{tr}_M|$. In the factorisation, the leading-order term $\rho_K^{\mathrm{LO}} = (Z m_p + N m_n)/(m_e |\mathrm{tr}_M|)$ forces the $|\mathrm{tr}_M|$ factor to cancel identically against the outer multiplier, recovering the constituent mass $Z m_p + N m_n$. While $\rho_K$ packages constituent and binding masses into a single symbol, the sole physical content resides in the $\Delta_\lambda$ correction. One therefore writes the constituent sum and binding terms side by side.
 
 **Calibrated form**
 
@@ -39,9 +39,9 @@ $$
 }
 $$
 
-This yields a $+18.80\%$ residual ($+147.1$ keV) against the CODATA value of $0.7823$ MeV. No $c_k$ precision ladder has yet been derived at $z = q^3/(q^2+1)$, so the residual is reported directly. With the tower-summed $E_0$ the value is $0.9386$ MeV ($+19.98\%$). The scored $\mathfrak{Q}_\beta$ applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$, giving $\mathfrak{Q}_\beta \approx 0.3254$ MeV ($-58.40\%$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)); the $\Delta$ trace above is retained as an unscored comparison.
+This yields a $+18.80\%$ residual ($+147.1$ keV) against the CODATA value of $0.7823$ MeV. No correction factor is applied, so the residual is reported directly. With the tower-summed $E_0$ the value is $0.9386$ MeV ($+19.98\%$). The scored $\mathfrak{Q}_\beta$ applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$, giving $\mathfrak{Q}_\beta \approx 0.3254$ MeV ($-58.40\%$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)); the $\Delta$ trace above is retained as an unscored comparison.
 
-Each nucleon is the fifteen-crossing word of [the counit closed form](#prop:qbeta-counit-closed-form): the Borromean core $(\sigma_0(\sigma_1 - h))^3$, the three typed quark-pair crossings, and the full twist $(\sigma_0\sigma_1)^3$, the gluon on all three strand pairs. The Markov trace of their difference is $\mathrm{tr}_M(\Delta) = \tfrac{h}{4}\bigl(2h^4 + h^2 - 2 + (h^5 - 5h^3 - 10h)z - (h^6 + 9h^4 + 14h^2 + 2)z^2\bigr)$ with $h = q_0 - q_0^{-1}$, multiplied by $E_0 = m_e/(q_0(q_0-1))$. All six normal-form coordinates of $\Delta$ contribute, the $e^-$ coordinate included.
+Each nucleon is the fifteen-crossing word of [the counit closed form](#prop:qbeta-counit-closed-form): the Borromean core $(\sigma_0(\sigma_1 - h))^3$, the three typed quark-pair crossings, and the full twist $(\sigma_0\sigma_1)^3$, a wrap of all three strand pairs. The Markov trace of their difference is $\mathrm{tr}_M(\Delta) = \tfrac{h}{4}\bigl(2h^4 + h^2 - 2 + (h^5 - 5h^3 - 10h)z - (h^6 + 9h^4 + 14h^2 + 2)z^2\bigr)$ with $h = q_0 - q_0^{-1}$, multiplied by $E_0 = m_e/(q_0(q_0-1))$. All six normal-form coordinates of $\Delta$ contribute, the $e^-$ coordinate included.
 
 See [Table 3](#tbl:recomputed-low-isotope-mass-table-table3-data).
 
@@ -49,17 +49,9 @@ See [Table 3](#tbl:recomputed-low-isotope-mass-table-table3-data).
 
 The trace of $\Delta$ is a class function, so it splits over characters rather than over basis words: $\mathrm{tr}_M(\Delta) = y_{(3)}\chi_{(3)}(\Delta) + y_{(2,1)}\chi_{(2,1)}(\Delta)$, since $y_{(1,1,1)} = 0$. Both remaining characters are non-zero: $\chi_{(3)}(\Delta) = -q^3(q^2-1)(q^2+1)^2/4$ is the augmentation value of [the counit closed form](#prop:qbeta-counit-closed-form), and $\chi_{(2,1)}(\Delta) = (q^2-1)(q^{12} - 2q^{10} + 2q^8 - 3q^6 + 2q^4 - 2q^2 + 1)/(2q^7)$. The symmetric channel carries ${{ qou.computations.low-isotope-np-channel-table.data.partition_rows.0.y_chi_times_E0_MeV | precision: 4 }}$ MeV and the mixed channel ${{ qou.computations.low-isotope-np-channel-table.data.partition_rows.1.y_chi_times_E0_MeV | precision: 3 }}$ MeV. For the single-wrap words, by contrast, $\chi_{(2,1)}$ of the difference vanishes ([the neutron–proton difference in characters](#prop:deuteron-binding-dressing-proton-net)); that vanishing does not carry over to the fifteen-crossing words.
 
-**Atomic-mass chain**
-
-The canonical values are rigorously evaluated via formal trace definitions.
-
 **Structural notes**
 
-The canonical values are rigorously evaluated via formal trace definitions.
-
-**2. The $\Delta$ column is the prediction target.** The mass differences ($+2.225$ MeV, $+8.482$ MeV, $+7.718$ MeV) represent the actual nuclear binding energies for the [deuteron](https://en.wikipedia.org/wiki/Deuterium), [tritium](https://en.wikipedia.org/wiki/Tritium), and [${}^{3}$He](https://en.wikipedia.org/wiki/Helium-3). Predicting these directly from the categorical structure, rather than adopting CODATA values, remains the primary objective.
-
-The canonical values are rigorously evaluated via formal trace definitions.
+**The $\Delta$ column is the prediction target.** The mass differences ($+2.225$ MeV, $+8.482$ MeV, $+7.718$ MeV) represent the actual nuclear binding energies for the [deuteron](https://en.wikipedia.org/wiki/Deuterium), [tritium](https://en.wikipedia.org/wiki/Tritium), and [${}^{3}$He](https://en.wikipedia.org/wiki/Helium-3). Predicting these directly from the categorical structure, rather than adopting CODATA values, remains the primary objective.
 
 **Performance summary**
 

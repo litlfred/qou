@@ -35,7 +35,7 @@ the proton–muon–`alpha` triangle (see `docs/audits/2026-12-15-proton-law-pla
    `t(z) = 1 - p * (2 + p^2) * z + p^2 * (1 + p^2) * z^2 = (1 - p * z) * (1 - p * (1 + p^2) * z)`.
    At the Jones–Markov point `z_D = q^3 / (q^2 + 1)` (`p * (1 + p^2) * z_D = 1`), proves
    **simultaneously** that `t(z_D) = 0` (the open tension `y_{(1^3)}(z_D) = 0`) AND
-   `t'(z_D) = -p^3 = -q^{-3}` (the exact derivative of `conj:proton-normaliser-kl-coordinate`).
+   `t'(z_D) = -p^3 = -q^{-3}` (the exact derivative of the sign-block trace).
    At the `sl_3` colour skein point `z_col = q^3 / [3]_q` (`p * (1 + p^2 + p^4) * z_col = 1`),
    proves `[3]_q^3 * t(z_col) = P_{S_3}(p^2) = c_sign(q)` (exact colour-factor closure).
 4. **Pillar 4 (`dglz_amphicheiral_parity_projection_and_s2_bracket`):**
@@ -74,19 +74,6 @@ private lemma lt_of_mul_lt_mul_left_pos {R : Type*} [CommRing R] [LinearOrder R]
   · subst heq
     linarith
   · have hrev : c * b < c * a := mul_lt_mul_of_pos_left hgt hc
-    linarith
-
-/-- Strict monotonicity of the square map on positive ring elements. -/
-private lemma lt_of_sq_lt {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (h : a ^ 2 < b ^ 2) : a < b := by
-  have hsum : 0 < b + a := by linarith
-  have hfac : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  have hprod : 0 < (b - a) * (b + a) := by linarith
-  rcases lt_trichotomy a b with hlt | heq | hgt
-  · exact hlt
-  · subst heq
-    linarith
-  · have hneg : (b - a) * (b + a) < 0 := mul_neg_of_neg_of_pos (by linarith) hsum
     linarith
 
 /-- Balanced quantum factorial `[3]_q! = [2]_q * [3]_q = (q + p) * (q^2 + 1 + p^2)`. -/
@@ -194,7 +181,7 @@ theorem c_sign_poincare_and_inverse_plancherel
       _ = q ^ 6 * poincareS3 p := by rw [h1]
   exact ⟨h1, h2, h3, h4, h5, h6⟩
 
-/-- **Pillar 2 (Uniqueness of Exponent `k = -3` & Bar-Involution Split in `conj:proton-normaliser-kl-coordinate`):**
+/-- **Pillar 2 (Uniqueness of Exponent `k = -3` & Bar-Involution Split, compare `prop:sign-line-bar-normaliser`):**
 In every strictly ordered commutative ring `R` with `q * p = 1` and `1 < q`:
 1. At `k = -3`, `P_{S_3}(p^2) = p^3 * [3]_q!` has unit constant term `P_{S_3}(0) = 1` and lies
    strictly inside `(1, 6)` (`1 < P_{S_3}(p^2) < 6`).
@@ -300,7 +287,7 @@ Over every commutative ring `R` with `q * p = 1`:
    `signAntisymMarkovTrace q p z = (1 - p * z) * (1 - p * (1 + p^2) * z)`.
 2. **At the Jones–Markov point `z_D = q^3 / (q^2 + 1)`** (cleared `p * (1 + p^2) * z_D = 1`):
    - `signAntisymMarkovTrace q p z_D = 0` (**exact `y_{(1^3)}(z_D) = 0` vanishing tension!**),
-   - `signAntisymMarkovDeriv p z_D = -p^3` (**exact `-q^{-3}` slope of `conj:proton-normaliser-kl-coordinate`!**).
+   - `signAntisymMarkovDeriv p z_D = -p^3` (**exact `-q^{-3}` slope of the sign-block trace!**).
 3. **At the `sl_3` colour skein point `z_col = q^3 / [3]_q`** (cleared `p * (1 + p^2 + p^4) * z_col = 1`):
    `(q^2 + 1 + p^2)^3 * signAntisymMarkovTrace q p z_col = poincareS3 p`
    (i.e. `[3]_q^3 * tr_{z_col}(x_-) = c_sign(q) = [3]_q! / q^3`, exact colour-factor closure!). -/
@@ -419,14 +406,14 @@ theorem dglz_amphicheiral_parity_projection_and_s2_bracket
       rw [hr, hb2_sq]
       norm_num
     have hsq : (88 : R) ^ 2 < (1000 * b_2) ^ 2 := lt_of_mul_lt_mul_left_pos h15552 hm
-    exact lt_of_sq_lt (by norm_num) (mul_pos (by norm_num) hb2_pos) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (mul_pos (by norm_num) hb2_pos).le hsq
   have hb2_hi : 1000 * b_2 < (89 : R) := by
     have hm : 15552 * (1000 * b_2) ^ 2 < 15552 * (89 : R) ^ 2 := by
       have hl : 15552 * (1000 * b_2) ^ 2 = 1000 ^ 2 * (15552 * b_2 ^ 2) := by ring
       rw [hl, hb2_sq]
       norm_num
     have hsq : (1000 * b_2) ^ 2 < (89 : R) ^ 2 := lt_of_mul_lt_mul_left_pos h15552 hm
-    exact lt_of_sq_lt (mul_pos (by norm_num) hb2_pos) (by norm_num) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
   exact ⟨hodd_re, heven_im, hb2_lo, hb2_hi⟩
 
 /-- **Pillar 5 (Sizes of the figure-eight series terms):**

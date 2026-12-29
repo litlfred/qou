@@ -458,11 +458,11 @@ def main() -> int:
     acc_wit = _load_json(
         _ROOT / "computations" / "probes" / "accuracy-conditional-discharge-probe.witness.json"
     )["data"]
-    alpha_inv_form_b = mp.mpf(
-        acc_wit["proton_pinned_observables_80dps"]["alpha_EM_inv_FormB_pred"]
+    alpha_inv_form_c = mp.mpf(
+        acc_wit["proton_pinned_observables_80dps"]["alpha_EM_inv_FormC_pred"]
     )
     alpha_inv_codata = one / codata("fine-structure constant").value
-    alpha_inv_ppb_err = abs(alpha_inv_form_b - alpha_inv_codata) / alpha_inv_codata * mp.mpf(10**9)
+    alpha_inv_ppb_err = abs(alpha_inv_form_c - alpha_inv_codata) / alpha_inv_codata * mp.mpf(10**9)
 
     # qou-zlra on the ruled gamma-gamma chain (light-nuclei-a2-a3.witness.json)
     gg_sym = _load_json(
@@ -722,7 +722,7 @@ def main() -> int:
             "coulomb_over_nuclear_req_qhankel_median": fmt85(coulomb_over_nuc_req),
             "yao_knuth_vs_alpha_slope_rel_miss": fmt85(yk_vs_slope_rel_miss),
             "levy_vs_qhankel_ratio_rel_miss": fmt85(levy_vs_qhankel_rel_miss),
-            "alpha_em_form_b_proton_ppb_residual": fmt85(alpha_inv_ppb_err),
+            "alpha_em_form_c_proton_ppb_residual": fmt85(alpha_inv_ppb_err),
             "gg_chain_h4_coeff_p": str(poly_p.nth(4)),
             "gg_chain_h5_coeff_p": str(poly_p.nth(5)),
             "gg_chain_h4_coeff_n": str(poly_n.nth(4)),

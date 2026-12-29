@@ -1,4 +1,5 @@
 import QOU.FluidDynamics.q_ns_triad_raising_coupling
+import QOU.FluidDynamics.q_ns_qlegendre_norm
 import QOU.FluidDynamics.q_ns_haar_field_invariance_full
 
 /-!
@@ -74,7 +75,7 @@ namespace QOU.FluidDynamics.TriadEigenSigns
 open Polynomial
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- The pair coupling `Π(a, b) = X₊a · X₋b`. -/
 noncomputable def pairC (a b : OqSU2 K q) : OqSU2 K q := fieldPlus q a * fieldMinus q b
@@ -109,20 +110,20 @@ local notation "Pj" n => ev q (jacobiPoly q n)
 
 section Law
 
-variable (hq : ∀ n, qSqNum q n ≠ 0)
-include hq
+variable (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1)))
+include hu
 
 /-- `h(P_k · L f) = λ_k h(P_k f)` for `f ∈ K[ζ]`. -/
 theorem haarState_jacobi_mul_lap (k : ℕ) (F : K[X]) :
     haarState q ((Pj k) * lap q (ev q F)) = lam q k * haarState q ((Pj k) * ev q F) := by
-  rw [haarState_poly_lap_symm q (fun n => (hq n).isUnit), lap_ev_jacobiPoly, mul_smul_comm, map_smul, smul_eq_mul,
+  rw [haarState_poly_lap_symm q (fun n => by rw [qSqNum_eq_jk]; exact hu n), lap_ev_jacobiPoly, mul_smul_comm, map_smul, smul_eq_mul,
     ev_comm]
 
 /-- **Exact triad law.** `h(P_k Γ(P_m, P_n)) = (λ_k − λ_m − λ_n) h(P_k P_m P_n)`. -/
 theorem haarState_gamma_jacobi (k m n : ℕ) :
     haarState q ((Pj k) * gammaC q (Pj m) (Pj n)) =
       (lam q k - lam q m - lam q n) * haarState q ((Pj k) * ((Pj m) * (Pj n))) := by
-  have hL := haarState_jacobi_mul_lap q hq k (jacobiPoly q m * jacobiPoly q n)
+  have hL := haarState_jacobi_mul_lap q hu k (jacobiPoly q m * jacobiPoly q n)
   rw [map_mul (ev q)] at hL
   rw [gammaC_ev, lap_ev_jacobiPoly, lap_ev_jacobiPoly, smul_mul_assoc, mul_smul_comm,
     mul_sub, mul_sub, map_sub, map_sub, hL, mul_smul_comm, mul_smul_comm, map_smul, map_smul,
@@ -132,18 +133,18 @@ theorem haarState_gamma_jacobi (k m n : ℕ) :
 /-- `h(Π(P_n, P_n)) = −q⁻² λ_n h(P_n²)`: the lowest-mode component of `Π(P_n, P_n)`. -/
 theorem haarState_pair_jacobi_self (n : ℕ) :
     haarState q (pairC q (Pj n) (Pj n)) =
-      -((q : K)⁻¹ * (q : K)⁻¹) * (lam q n * haarState q ((Pj n) * (Pj n))) := by
-  rw [pairC, haarState_budget_poly q (fun n => (hq n).isUnit), lap_ev_jacobiPoly, mul_smul_comm,
-    map_smul, smul_eq_mul, qi_eq_inv]
+      -(((q⁻¹ : Kˣ) : K) * ((q⁻¹ : Kˣ) : K)) * (lam q n * haarState q ((Pj n) * (Pj n))) := by
+  rw [pairC, haarState_budget_poly q (fun n => by rw [qSqNum_eq_jk]; exact hu n),
+    lap_ev_jacobiPoly, mul_smul_comm, map_smul, smul_eq_mul]
 
 end Law
 
 section Triangle
 
-variable (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1)
-include hp
+variable (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1)))
+include hu
 
-omit hp in
+omit hu in
 theorem jacobi_mul_mem (k m : ℕ) :
     jacobiPoly q k * jacobiPoly q m ∈ degreeLT K (k + m + 1) := by
   rw [degreeLT_succ_eq_degreeLE, mem_degreeLE]
@@ -159,50 +160,54 @@ theorem jacobi_mul_mem (k m : ℕ) :
 theorem haarState_triple_eq_zero {k m n : ℕ} (h : k + m < n) :
     haarState q ((Pj n) * ((Pj k) * (Pj m))) = 0 := by
   rw [← map_mul]
-  exact TriadRaising.haarState_jacobiPoly_mul_eq_zero_of_mem q hp (j := k + m + 1) (by omega)
+  exact TriadRaising.haarState_jacobiPoly_mul_eq_zero_of_mem q hu (j := k + m + 1) (by omega)
     (jacobi_mul_mem q k m)
 
 /-- **Triangle rule, low side.** No coupling into `k` when `k + m < n`. -/
 theorem haarState_gamma_jacobi_eq_zero_of_lt {k m n : ℕ} (h : k + m < n) :
     haarState q ((Pj k) * gammaC q (Pj m) (Pj n)) = 0 := by
-  have hq : ∀ n, qSqNum q n ≠ 0 := qSqNum_ne_zero_of_not_root q hp
   have e : (Pj k) * ((Pj m) * (Pj n)) = (Pj n) * ((Pj m) * (Pj k)) := by
     simp only [← map_mul (ev q)]; congr 1; ring
-  rw [haarState_gamma_jacobi q hq, e, haarState_triple_eq_zero q hp (by omega : m + k < n),
+  rw [haarState_gamma_jacobi q hu, e, haarState_triple_eq_zero q hu (by omega : m + k < n),
     mul_zero]
 
 /-- **Triangle rule, high side.** No coupling into `k` when `m + n < k`. -/
 theorem haarState_gamma_jacobi_eq_zero_of_gt {k m n : ℕ} (h : m + n < k) :
     haarState q ((Pj k) * gammaC q (Pj m) (Pj n)) = 0 := by
-  have hq : ∀ n, qSqNum q n ≠ 0 := qSqNum_ne_zero_of_not_root q hp
-  rw [haarState_gamma_jacobi q hq, haarState_triple_eq_zero q hp h, mul_zero]
+  rw [haarState_gamma_jacobi q hu, haarState_triple_eq_zero q hu h, mul_zero]
 
-/-- **Backscatter of `Π`.** For `n ≥ 1`, `Π(P_n, P_n)` has a nonzero lowest-mode component. -/
-theorem haarState_pair_jacobi_self_ne_zero {n : ℕ} (hn : 0 < n) :
-    haarState q (pairC q (Pj n) (Pj n)) ≠ 0 := by
-  have hq : ∀ n, qSqNum q n ≠ 0 := qSqNum_ne_zero_of_not_root q hp
-  rw [haarState_pair_jacobi_self q hq]
-  have hq0 : (q : K)⁻¹ ≠ 0 := inv_ne_zero q.ne_zero
-  have hl : lam q n ≠ 0 := by
-    have := lam_injective_of_not_root q hp hn
-    rwa [lam_zero] at this
-  exact mul_ne_zero (neg_ne_zero.mpr (mul_ne_zero hq0 hq0))
-    (mul_ne_zero hl (haarState_jacobiPoly_sq_ne_zero q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) n))
+/-- **Backscatter of `Π`.** For `n ≥ 1`, the lowest-mode component of `Π(P_n, P_n)` is a unit. -/
+theorem haarState_pair_jacobi_self_isUnit {n : ℕ} (hn : 0 < n) :
+    IsUnit (haarState q (pairC q (Pj n) (Pj n))) := by
+  rw [haarState_pair_jacobi_self q hu]
+  have hl : IsUnit (lam q n) := by
+    have := TriadRaising.lam_sub_isUnit_of_jk q hu hn
+    rwa [lam_zero, sub_zero] at this
+  have hH : IsUnit (haarState q ((Pj n) * (Pj n))) := by
+    have h := (QLegendreNorm.H_isUnit q hu n)
+    rw [QLegendreNorm.H_eq_prod q hu] at h
+    rw [QLegendreNorm.haarState_jacobiPoly_sq_eq q hu]
+    exact ((TriadRaising.coeff_jacobiPoly_isUnit q hu n).pow 2).mul h
+  exact (((q⁻¹).isUnit.mul (q⁻¹).isUnit).neg).mul (hl.mul hH)
+
+theorem haarState_pair_jacobi_self_ne_zero [Nontrivial K] {n : ℕ} (hn : 0 < n) :
+    haarState q (pairC q (Pj n) (Pj n)) ≠ 0 :=
+  (haarState_pair_jacobi_self_isUnit q hu hn).ne_zero
 
 end Triangle
 
 section Sign
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
-variable (hq : ∀ n, qSqNum q n ≠ 0)
-include hq
+variable (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1)))
+include hu
 
 /-- **Sign rule, gain.** If `h(P_k P_m P_n) > 0`, the pair `(m, n)` feeds `k` positively exactly
 when `λ_m + λ_n < λ_k`. -/
 theorem gamma_coupling_pos_iff {k m n : ℕ}
     (hG : 0 < haarState q ((Pj k) * ((Pj m) * (Pj n)))) :
     0 < haarState q ((Pj k) * gammaC q (Pj m) (Pj n)) ↔ lam q m + lam q n < lam q k := by
-  rw [haarState_gamma_jacobi q hq, mul_pos_iff_of_pos_right hG]
+  rw [haarState_gamma_jacobi q hu, mul_pos_iff_of_pos_right hG]
   constructor <;> intro h <;> linarith
 
 /-- **Sign rule, loss.** If `h(P_k P_m P_n) > 0`, the coefficient is negative exactly when
@@ -210,7 +215,7 @@ theorem gamma_coupling_pos_iff {k m n : ℕ}
 theorem gamma_coupling_neg_iff {k m n : ℕ}
     (hG : 0 < haarState q ((Pj k) * ((Pj m) * (Pj n)))) :
     haarState q ((Pj k) * gammaC q (Pj m) (Pj n)) < 0 ↔ lam q k < lam q m + lam q n := by
-  rw [haarState_gamma_jacobi q hq, mul_neg_iff]
+  rw [haarState_gamma_jacobi q hu, mul_neg_iff]
   constructor
   · rintro (⟨-, h⟩ | ⟨h, -⟩)
     · exact absurd hG (not_lt.mpr h.le)

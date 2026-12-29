@@ -42,7 +42,6 @@ pathologies).  `li2q` here is abstract — its bounded sign is carried as
 the `MassPositivityHyp` hypothesis, not by formalising the series.
 
 Content blocks: ident:mass-endomorphism-tower,
-     conj:mass-endomorphism-conjecture,
      thm:topological-mass (decomposition theorem),
      def:hecke-mass-element (categorical definition)
 -/

@@ -80,7 +80,7 @@ with zero fitted parameters beyond `(Cal_e, Cal_q, Cal_pi)` (`selected = "none"`
 -- Ref: [peskin-schroeder1995] Ch. 20
 -- Ref: [georgi-quinn-weinberg1974]
 -- Ref: [wenzl1988]
--- Ref: [geck-pfeiffer2000] Ch. 8-9
+-- Ref: [geckpfeiffer2000] Ch. 8-9
 -/
 
 set_option autoImplicit false

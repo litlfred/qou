@@ -1,11 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Cusped.RelativeNorm
-import QOU.Transcendental.HyperbolicVolume.Cusped.CuspCore
-import QOU.Transcendental.HyperbolicVolume.Cusped.HoroHull
-import QOU.Transcendental.HyperbolicVolume.Cusped.IdealVertices
-import QOU.Transcendental.MathlibExt.StraightDegree.Cusped.FundamentalCusps
-import QOU.Transcendental.MathlibExt.StraightDegree.Hyperbolic.NullPlanes
-import QOU.Transcendental.MathlibExt.StraightDegree.Hyperbolic.FinHull
-import QOU.Transcendental.MathlibExt.CuspSmearing.CuspMap
+import QOU.Transcendental.HyperbolicVolume.Cusped.SumVolume
 
 /-!
 # The theorem of Gromov and Thurston for hyperbolic 3-manifolds with cusps
@@ -18,7 +12,7 @@ boundaries and chains off `K`, the relative simplicial volume of `M`, is `Vol(M)
 volume of the regular ideal tetrahedron.
 
 **Why.** The infimum is `|vol u| / v₃`, where `vol u` is the volume of the ideal tetrahedra on the cusps of the
-vertices of `u` (`CuspSystem.isGLB_relative`). And `vol u` is the volume of `M` (`Geom.Quot.sum_vol_cusps`).
+vertices of `u` (`CuspSystem.isGLB_relative`). And `vol u` is the volume of `M` (`CuspSystem.exists_cuspMap_sum_iVol`).
 
 Archimedean step: T3 CuspSystem.relative_simplicialVolume
 -/
@@ -53,67 +47,16 @@ theorem CuspSystem.relative_simplicialVolume {Γ S M : Type} [Group Γ] [MulActi
   haveI : IsIsometricSMul Γ H3 := ⟨fun γ => Isometry.of_dist_eq fun y y' => by
     rw [← h.act, ← h.act, dist_smulH]⟩
   have hinv : ∀ (γ : Γ) y, p (γ • y) = p y := fun γ y => ((hp y _).2 ⟨γ, rfl⟩).symm
-  have hq : Hyperbolic.geom.Quot H3.vol p :=
-    { cov := hc, surj := hs
-      deck := fun y y' he => by
-        obtain ⟨γ, hγ⟩ := (hp y y').1 he
-        exact ⟨Hyperbolic.act (φ γ), Hyperbolic.sym (φ γ),
-          fun z => (congrArg p (h.act γ z)).trans (hinv γ z), (h.act γ y).trans hγ⟩ }
-  have hH := h.toHoro.1
-  have hcau : ∀ c, Causal (cuspVec pt κ c) := fun c => (causal_liftB _).smul (h.pos c).le
-  have hne : ∀ c, cuspVec pt κ c ≠ 0 := fun c => smul_ne_zero (h.pos c).ne' (liftB_ne_zero _)
-  have hnull : ∀ c, Q (cuspVec pt κ c) = 0 := fun c => by rw [cuspVec, Q_smul, Q_liftB, mul_zero]
-  have hcont : ∀ c, Continuous (horo (cuspVec pt κ c)) := fun c =>
-    (LipschitzWith.of_le_add fun y y' => hH.lip c y y').continuous
   have hinj : ∀ y, ∃ r > 0, InjOn p (Metric.ball y r) := fun y => by
     obtain ⟨e, hy, he⟩ := hc.isLocalHomeomorph y
     obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.1 e.open_source y hy
     exact ⟨r, hr, by rw [he]; exact e.injOn.mono hsub⟩
   have hd := MathlibExt.Smearing.finite_dist_le hinj hinv hfree basePt
-  -- the group and the set of cusps are countable
-  haveI : Countable Γ := by
-    refine countable_univ_iff.1 ((countable_iUnion fun n : ℕ => (hd n).countable).mono fun γ _ => ?_)
-    obtain ⟨n, hn⟩ := exists_nat_ge (dist basePt (γ • basePt))
-    exact mem_iUnion.2 ⟨n, hn⟩
-  haveI : Countable S := by
-    refine countable_univ_iff.1 ((countable_iUnion fun n : ℕ =>
-      (hH.finite_of_isCompact (isCompact_closedBall basePt n)).countable).mono fun c _ => ?_)
-    obtain ⟨y, -, hy⟩ := hH.ray c basePt (-1 - horo (cuspVec pt κ c) basePt)
-    obtain ⟨n, hn⟩ := exists_nat_ge (dist y basePt)
-    exact mem_iUnion.2 ⟨n, y, hn, by rw [hy]; linarith⟩
-  haveI : Nonempty H3 := ⟨basePt⟩
-  obtain ⟨k, hk, hkB, -⟩ := hH.exists_cuspMap hinj hinv hfree fun c => (hcont c).measurable
-  obtain ⟨H, hκ, hB, hQ, hP⟩ := h.exists_levels hfree hc hs hp hk hkB
-  let P := fun r => (hP r).some
-  obtain ⟨c1, c2, c3, c4⟩ := h.cuspCore_props hc hs hp
+  obtain ⟨k, hk, hkB, hv⟩ := h.exists_cuspMap_sum_iVol hfree hc hs hp hμ ho
+  obtain ⟨c1, -⟩ := h.cuspCore_props hc hs hp
   choose l hl using fun σ : C(Δ 3, M) =>
     MathlibExt.LinearSimplices.exists_lift hc hs σ
-  have hvol : ∀ u : relCyc (onSetCpx ℝ (inS (cuspCore p pt κ 0)ᶜ)) 2,
-      (∀ (x : M) (hx : x ∈ cuspCore p pt κ 0),
-        restrictHS ℝ (singleton_subset_iff.2 hx) 3 (relCls _ 2 u) = o.μ x) →
-      (u.1.sum fun σ a => a * iVol (pt ∘ k ∘ vts (l σ))) = (μ univ).toReal ∧ μ univ ≠ ⊤ := by
-    let K : ℕ → Set M := fun r => cuspCore p pt κ r
-    have h0 : K 0 = cuspCore p pt κ 0 := by simp only [K, Nat.cast_zero]
-    rw [← h0]
-    rintro ⟨u, hu⟩ hcl
-    have := hq.sum_vol_cusps Hyperbolic.full Hyperbolic.nullPlanes Hyperbolic.finHull hμ h.ideal ho hκ
-      (K := K) hQ P (fun r => c1 r) (fun r r' hr => c2 (Nat.cast_le.2 hr)) c3
-      (fun r c => by rw [hB]; exact c4 r c)
-      (fun r c ι _ v hv y hy => by
-        rw [hB] at hv ⊢
-        exact horo_lt_of_mem_cone (hcau c) (hne c) (hnull c) (fun i => Or.inl ⟨v i, hv i, rfl⟩) hy)
-      (fun r c w hw y hy => by
-        rw [hB] at hw ⊢
-        refine horo_lt_of_mem_cone (hcau c) (hne c) (hnull c) (fun i => ?_) hy
-        rcases hw i with ⟨z, hz, e⟩ | e
-        · exact Or.inl ⟨z, hz, by rw [Function.comp_apply, ← e]; rfl⟩
-        · refine Or.inr ⟨(κ c)⁻¹, (inv_pos.2 (h.pos c)).le, ?_⟩
-          rw [Function.comp_apply, mem_singleton_iff.1 e, cuspVec, inv_smul_smul₀ (h.pos c).ne']
-          rfl)
-      hl hu hcl
-    refine ⟨?_, this.2⟩
-    rw [← this.1]
-    exact Finset.sum_congr rfl fun σ _ => congrArg _ (h.vol_ideal _).symm
+  have hvol := hv l hl
   have hex : ∃ u : relCyc (onSetCpx ℝ (inS (cuspCore p pt κ 0)ᶜ)) 2,
       ∀ (x : M) (hx : x ∈ cuspCore p pt κ 0),
         restrictHS ℝ (singleton_subset_iff.2 hx) 3 (relCls _ 2 u) = o.μ x := by

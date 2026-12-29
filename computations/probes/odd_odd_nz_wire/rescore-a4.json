@@ -3,44 +3,44 @@
  "before_T": {
   "A>=4": {
    "n": 2540,
-   "mean_abs_pct": "10.35859",
-   "median_abs_pct": "9.437044",
-   "rms_MeV": "103.3615"
+   "mean_abs_pct": "20.48244",
+   "median_abs_pct": "20.38593",
+   "rms_MeV": "256.1459"
   },
   "4<=A<=16": {
    "n": 63,
-   "mean_abs_pct": "29.91788",
-   "median_abs_pct": "22.70673",
-   "rms_MeV": "17.1817"
+   "mean_abs_pct": "30.10043",
+   "median_abs_pct": "23.53042",
+   "rms_MeV": "17.56888"
   }
  },
  "after_P": {
   "A>=4": {
    "n": 2540,
-   "mean_abs_pct": "10.37504",
-   "median_abs_pct": "9.44141",
-   "rms_MeV": "103.3648"
+   "mean_abs_pct": "20.49889",
+   "median_abs_pct": "20.39425",
+   "rms_MeV": "256.1477"
   },
   "4<=A<=16": {
    "n": 63,
-   "mean_abs_pct": "30.46902",
-   "median_abs_pct": "23.90945",
-   "rms_MeV": "17.40434"
+   "mean_abs_pct": "30.65162",
+   "median_abs_pct": "24.00537",
+   "rms_MeV": "17.78618"
   }
  },
  "nz_odd_odd": {
   "n": 13,
   "AME": "-1.85376",
-  "before_T": "0.0489002",
-  "after_P": "-1.75154"
+  "before_T": "0.0717856",
+  "after_P": "-1.72883"
  },
  "qbeta_A>=4_before_T": {
   "n": 1009,
-  "mean_abs_pct": "382.9755"
+  "mean_abs_pct": "221.432"
  },
  "qbeta_A>=4_after_P": {
   "n": 1009,
-  "mean_abs_pct": "386.0782"
+  "mean_abs_pct": "224.5015"
  },
  "predictions": {
   "W3'": false,

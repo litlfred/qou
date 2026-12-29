@@ -10,22 +10,23 @@ set_option autoImplicit false
 open scoped BigOperators
 
 /-!
-# Complete Peter–Weyl Step 3 on `O_q(SU(2))`: Diagonal Haar Non-Vanishing & Full 4-Quadrant Basis (`qou-kdh5`)
+# Complete Peter–Weyl Step 3 on `O_q(SU(2))`: Unit Haar Pairings & Full 4-Quadrant Basis (`qou-kdh5`)
 
-Closes the remaining obligations of bean `qou-kdh5` over an arbitrary field `K` and non-torsion
-unit `q : Kˣ` (`∀ n > 0, (q : K)^n ≠ 1`), with zero empirical values, zero `Real.*`, and zero
-`sorry`:
+Closes the remaining obligations of bean `qou-kdh5` over a commutative ring `K` and a
+unit `q : Kˣ` with every `(q : K)^n − 1`, `n > 0`, a unit. Over a field this says that `q` is not a
+root of unity.
 
-1. **Cartan Reduction & Two-Sided Non-Degeneracy of Both Dual Component Pairings:**
+1. **Cartan Reduction & Non-Degeneracy Modulo Every Ideal:**
    - Proves `α^a * δ^a = ev q (weightPolyAD q a)` with `weightPolyAD q a = ∏_{j < a} (1 + q^{2j+1} X) ≠ 0`,
      reducing both `(α^a β^m P(ζ)) * (δ^a γ^m Q(ζ))` and `(α^a γ^m P(ζ)) * (δ^a β^m Q(ζ))` to
      `q^{am} • ev q (weightPolyAD q a * X^m * scalePoly (q^{2a}) P * Q)` inside the Cartan block `K[ζ]`.
-   - Deduces two-sided non-degeneracy from `cartan_pairing_nondegenerate'` and modular symmetry
-     `h((δ^a γ^m Q(ζ)) * (α^a β^m P(ζ))) = (q⁻²)^a⁻¹ · h((α^a β^m P(ζ)) * (δ^a γ^m Q(ζ)))`.
+   - `coeff_mem_of_weight_pairing_mem`: if every pairing of `P` lies in an ideal, so does every
+     coefficient of `P` (`cartan_pairing_nondegenerate` over the quotient ring).
 
-2. **Unconditional Non-Zero Diagonal Haar Pairings (`∀ a m n : ℕ`) in Both Orders:**
-   - `haarState_compPoly_compPolyDG_diag_ne_zero` & `haarState_compPolyDG_compPoly_diag_ne_zero`
-   - `haarState_compPolyAG_compPolyDB_diag_ne_zero` & `haarState_compPolyDB_compPolyAG_diag_ne_zero`
+2. **The Diagonal Haar Pairings are Units (`∀ a m n : ℕ`), in Both Orders:** the ideal that a
+   diagonal pairing generates contains the leading coefficient, a unit.
+   - `haarState_compPoly_compPolyDG_diag_isUnit` & `haarState_compPolyDG_compPoly_diag_isUnit`
+   - `haarState_compPolyAG_compPolyDB_diag_isUnit` & `haarState_compPolyDB_compPolyAG_diag_isUnit`
    - Plus reverse-order biorthogonality (`n ≠ n' → h(y_n * x_{n'}) = 0`).
 
 3. **Full 4-Quadrant Peter–Weyl Basis & Haar Coordinate Formula (`peterWeylBasis`):**
@@ -49,7 +50,7 @@ open QOU.FluidDynamics.HaarFieldInvariance QOU.FluidDynamics.HaarFieldInvariance
 
 section CartanReductionAndDiagonal
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -70,23 +71,26 @@ theorem scalePoly_one (P : K[X]) : scalePoly (1 : K) P = P := by
     simp [scalePoly]
   exact AlgHom.congr_fun h P
 
-theorem scalePoly_injective {c : K} (hc : c ≠ 0) :
-    Function.Injective (scalePoly c) := by
-  intro P Q hPQ
-  have hinv := congrArg (scalePoly c⁻¹) hPQ
-  rw [scalePoly_comp, scalePoly_comp, inv_mul_cancel₀ hc, scalePoly_one, scalePoly_one] at hinv
-  exact hinv
+theorem coeff_scalePoly (c : K) (P : K[X]) (j : ℕ) : (scalePoly c P).coeff j = P.coeff j * c ^ j := by
+  induction P using Polynomial.induction_on' with
+  | add P₁ P₂ h₁ h₂ => rw [map_add, coeff_add, h₁, h₂, coeff_add, add_mul]
+  | monomial k a =>
+      have h : scalePoly c (monomial k a) = monomial k (a * c ^ k) := by
+        rw [← C_mul_X_pow_eq_monomial, ← C_mul_X_pow_eq_monomial]
+        simp only [scalePoly, map_mul, map_pow, aeval_C, Polynomial.algebraMap_eq, aeval_X]
+        ring
+      rw [h, coeff_monomial, coeff_monomial]
+      split_ifs with hk
+      · rw [hk]
+      · rw [zero_mul]
 
 /-- Polynomial weight `W_{AD}(X) = ∏_{j < a} (1 + q^{2j+1} X)` such that `α^a δ^a = W_{AD}(ζ)`. -/
 noncomputable def weightPolyAD (a : ℕ) : K[X] :=
   ∏ j ∈ range a, (1 + C ((q : K) ^ (2 * j + 1)) * X)
 
-theorem weightPolyAD_ne_zero (a : ℕ) : weightPolyAD q a ≠ 0 := by
-  unfold weightPolyAD
-  rw [prod_ne_zero_iff]
-  intro j _ h0
-  have hev := congrArg (eval 0) h0
-  simp at hev
+theorem coeff_zero_weightPolyAD (a : ℕ) : (weightPolyAD q a).coeff 0 = 1 := by
+  rw [coeff_zero_eq_eval_zero, weightPolyAD, eval_prod]
+  simp
 
 /-- `ζ * δ^a = (q²)^a • (δ^a * ζ)`. -/
 theorem zeta_delta_pow (a : ℕ) :
@@ -236,45 +240,22 @@ theorem dualProduct_AG_DB_eq_ev (a m : ℕ) (P Q : K[X]) :
           ev q (weightPolyAD q a * X ^ m * scalePoly (((q : K) * q) ^ a) P * Q) := by
           rw [hhead, smul_mul_assoc, smul_mul_assoc, ← map_mul, ← map_mul]
 
-/-- Left non-degeneracy of the `AB ↔ DG` Haar pairing. -/
-theorem dualPairing_AB_DG_nondegenerate_left (hp : ∀ k : ℕ, ((q : K) * q) ^ (k + 1) ≠ 1)
-    (a m : ℕ) {P : K[X]}
-    (h : ∀ Q : K[X], haarState q ((α q ^ a * β q ^ m * ev q P) * (δ q ^ a * γ q ^ m * ev q Q)) = 0) :
-    P = 0 := by
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
-  have hqa : (q : K) ^ (a * m) ≠ 0 := pow_ne_zero _ hq0
-  have hc : (((q : K) * q) ^ a) ≠ 0 := pow_ne_zero _ (mul_ne_zero hq0 hq0)
-  have hcart : ∀ Q : K[X],
-      haarState q (ev q (weightPolyAD q a * X ^ m * scalePoly (((q : K) * q) ^ a) P) * ev q Q) = 0 := by
-    intro Q
-    have hQ := h Q
-    rw [dualProduct_AB_DG_eq_ev, map_smul, smul_eq_mul, map_mul] at hQ
-    exact (mul_eq_zero.mp hQ).resolve_left hqa
-  have hzero := cartan_pairing_nondegenerate' q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) _ hcart
-  have hw0 : weightPolyAD q a * (X : K[X]) ^ m ≠ 0 :=
-    mul_ne_zero (weightPolyAD_ne_zero q a) (pow_ne_zero m X_ne_zero)
-  have hsc0 : scalePoly (((q : K) * q) ^ a) P = 0 := (mul_eq_zero.mp hzero).resolve_left hw0
-  exact scalePoly_injective hc (hsc0.trans (map_zero _).symm)
-
-/-- Left non-degeneracy of the `AG ↔ DB` Haar pairing. -/
-theorem dualPairing_AG_DB_nondegenerate_left (hp : ∀ k : ℕ, ((q : K) * q) ^ (k + 1) ≠ 1)
-    (a m : ℕ) {P : K[X]}
-    (h : ∀ Q : K[X], haarState q ((α q ^ a * γ q ^ m * ev q P) * (δ q ^ a * β q ^ m * ev q Q)) = 0) :
-    P = 0 := by
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
-  have hqa : (q : K) ^ (a * m) ≠ 0 := pow_ne_zero _ hq0
-  have hc : (((q : K) * q) ^ a) ≠ 0 := pow_ne_zero _ (mul_ne_zero hq0 hq0)
-  have hcart : ∀ Q : K[X],
-      haarState q (ev q (weightPolyAD q a * X ^ m * scalePoly (((q : K) * q) ^ a) P) * ev q Q) = 0 := by
-    intro Q
-    have hQ := h Q
-    rw [dualProduct_AG_DB_eq_ev, map_smul, smul_eq_mul, map_mul] at hQ
-    exact (mul_eq_zero.mp hQ).resolve_left hqa
-  have hzero := cartan_pairing_nondegenerate' q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) _ hcart
-  have hw0 : weightPolyAD q a * (X : K[X]) ^ m ≠ 0 :=
-    mul_ne_zero (weightPolyAD_ne_zero q a) (pow_ne_zero m X_ne_zero)
-  have hsc0 : scalePoly (((q : K) * q) ^ a) P = 0 := (mul_eq_zero.mp hzero).resolve_left hw0
-  exact scalePoly_injective hc (hsc0.trans (map_zero _).symm)
+/-- If `h` maps `W_a X^m P(cX) Q` into an ideal for every `Q`, with `c` a unit, then the
+coefficients of `P` lie in that ideal: `W_a` has constant coefficient `1`. -/
+theorem coeff_mem_of_weight_pairing_mem (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
+    (I : Ideal K) (a m : ℕ) (P : K[X])
+    (h : ∀ Q : K[X], haarState q
+      (ev q (weightPolyAD q a * X ^ m * scalePoly (((q : K) * q) ^ a) P * Q)) ∈ I) (j : ℕ) :
+    P.coeff j ∈ I := by
+  have h1 := coeff_mem_of_haarState_mem q hu I
+    (weightPolyAD q a * X ^ m * scalePoly (((q : K) * q) ^ a) P) fun i => by
+      simpa [ev, map_mul, map_pow] using h (X ^ i)
+  have h2 := coeff_mem_of_mul_mem I (W := weightPolyAD q a * X ^ m) (n := m)
+    (fun k hk => by rw [coeff_mul_X_pow', if_neg (by omega)])
+    (by simp [coeff_mul_X_pow', coeff_zero_weightPolyAD])
+    (P := scalePoly (((q : K) * q) ^ a) P) (fun k => by rw [mul_comm]; exact h1 k) j
+  rw [coeff_scalePoly] at h2
+  exact (Ideal.mul_unit_mem_iff_mem I (((q.isUnit.mul q.isUnit).pow a).pow j)).1 h2
 
 /-- Torus invariance of `ev q P`. -/
 theorem torus_ev (u v : Kˣ) (P : K[X]) :
@@ -300,19 +281,24 @@ theorem modularAut_ag_ev (a m : ℕ) (P : K[X]) :
   rw [map_mul, map_mul, map_pow, map_pow, torus_ev]
   simp [torusScaleAlgHom, smul_pow]
 
-section NonZeroDiagonal
+section UnitDiagonal
 
-variable (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
+variable (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
 include hq
 
+/-- Every `1 − q^{2(m+1)}` is a unit. -/
+theorem one_sub_sq_pow_isUnit (m : ℕ) : IsUnit (1 - ((q : K) * q) ^ (m + 1)) := by
+  have h := (hq (2 * (m + 1)) (by omega)).neg
+  rwa [neg_sub, pow_mul, pow_two] at h
+
 /-- **Modular swap identity for `AB ↔ DG`:** reversing multiplication order multiplies `haarState`
-by the non-zero scalar `(q²)^a`. -/
+by the unit `(q²)^a`. -/
 theorem haarState_AB_DG_comm (a m : ℕ) (P Q : K[X]) :
     haarState q ((α q ^ a * β q ^ m * ev q P) * (δ q ^ a * γ q ^ m * ev q Q)) =
       (((q⁻¹ ^ 2 : Kˣ) : K) ^ a) *
         haarState q ((δ q ^ a * γ q ^ m * ev q Q) * (α q ^ a * β q ^ m * ev q P)) := by
   have hmod := haarState_modular q
-    (fun k => (qSqNum_ne_zero_of_not_root q (sq_pow_ne_one q hq) k).isUnit)
+    (qSqNum_isUnit_of_not_root q hq)
     (α q ^ a * β q ^ m * ev q P) (δ q ^ a * γ q ^ m * ev q Q)
   rw [modularAut_ab_ev, mul_smul_comm, map_smul, smul_eq_mul] at hmod
   exact hmod
@@ -323,7 +309,7 @@ theorem haarState_AG_DB_comm (a m : ℕ) (P Q : K[X]) :
       (((q⁻¹ ^ 2 : Kˣ) : K) ^ a) *
         haarState q ((δ q ^ a * β q ^ m * ev q Q) * (α q ^ a * γ q ^ m * ev q P)) := by
   have hmod := haarState_modular q
-    (fun k => (qSqNum_ne_zero_of_not_root q (sq_pow_ne_one q hq) k).isUnit)
+    (qSqNum_isUnit_of_not_root q hq)
     (α q ^ a * γ q ^ m * ev q P) (δ q ^ a * β q ^ m * ev q Q)
   rw [modularAut_ag_ev, mul_smul_comm, map_smul, smul_eq_mul] at hmod
   exact hmod
@@ -334,8 +320,7 @@ theorem haarState_compPolyDG_compPoly (a m : ℕ) {n n' : ℕ} (hnn : n ≠ n') 
       (α q ^ a * β q ^ m * ev q (compPoly q a m n'))) = 0 := by
   have hcomm := haarState_AB_DG_comm q hq a m (compPoly q a m n') (compPolyDG q a m n)
   rw [haarState_compPoly_compPolyDG q hq a m hnn] at hcomm
-  have hu : (((q⁻¹ ^ 2 : Kˣ) : K) ^ a) ≠ 0 := pow_ne_zero _ (Units.ne_zero _)
-  exact (mul_eq_zero.mp hcomm.symm).resolve_left hu
+  exact ((q⁻¹ ^ 2 : Kˣ).isUnit.pow a).mul_right_eq_zero.1 hcomm.symm
 
 /-- **Reverse-order Haar biorthogonality, `δ^a β^m ↔ α^a γ^m` (`n ≠ n'`).** -/
 theorem haarState_compPolyDB_compPolyAG (a m : ℕ) {n n' : ℕ} (hnn : n ≠ n') :
@@ -343,76 +328,79 @@ theorem haarState_compPolyDB_compPolyAG (a m : ℕ) {n n' : ℕ} (hnn : n ≠ n'
       (α q ^ a * γ q ^ m * ev q (compPolyAG q a m n'))) = 0 := by
   have hcomm := haarState_AG_DB_comm q hq a m (compPolyAG q a m n') (compPolyDB q a m n)
   rw [haarState_compPolyAG_compPolyDB q hq a m hnn] at hcomm
-  have hu : (((q⁻¹ ^ 2 : Kˣ) : K) ^ a) ≠ 0 := pow_ne_zero _ (Units.ne_zero _)
-  exact (mul_eq_zero.mp hcomm.symm).resolve_left hu
+  exact ((q⁻¹ ^ 2 : Kˣ).isUnit.pow a).mul_right_eq_zero.1 hcomm.symm
 
-/-- **Non-zero diagonal Haar pairing, `α^a β^m ↔ δ^a γ^m`, for ALL `a, m, n : ℕ` (`qou-kdh5`).** -/
-theorem haarState_compPoly_compPolyDG_diag_ne_zero (a m n : ℕ) :
-    haarState q ((α q ^ a * β q ^ m * ev q (compPoly q a m n)) *
-      (δ q ^ a * γ q ^ m * ev q (compPolyDG q a m n))) ≠ 0 := by
-  have hp := sq_pow_ne_one q hq
-  intro h0
+/-- **Unit diagonal Haar pairing, `α^a β^m ↔ δ^a γ^m`, for ALL `a, m, n : ℕ` (`qou-kdh5`).** -/
+theorem haarState_compPoly_compPolyDG_diag_isUnit (a m n : ℕ) :
+    IsUnit (haarState q ((α q ^ a * β q ^ m * ev q (compPoly q a m n)) *
+      (δ q ^ a * γ q ^ m * ev q (compPolyDG q a m n)))) := by
+  refine isUnit_of_forall_ideal fun I h0 => ?_
   have hall : ∀ Q : K[X],
       haarState q ((α q ^ a * β q ^ m * ev q (compPoly q a m n)) *
-        (δ q ^ a * γ q ^ m * ev q Q)) = 0 := by
+        (δ q ^ a * γ q ^ m * ev q Q)) ∈ I := by
     intro Q
     have hQ : Q ∈ Submodule.span K (Set.range (compPolyDG q a m)) := by
-      rw [compPolyDG_span q hp a m]; trivial
+      rw [compPolyDG_span q (jk_sq_isUnit q hq) a m]; trivial
     induction hQ using Submodule.span_induction with
     | mem x hx =>
         obtain ⟨k, rfl⟩ := hx
         by_cases hkn : k = n
         · subst hkn; exact h0
-        · exact haarState_compPoly_compPolyDG q hq a m hkn
+        · rw [haarState_compPoly_compPolyDG q hq a m hkn]; exact I.zero_mem
     | zero => simp
-    | add x y _ _ hx hy => rw [map_add, mul_add, mul_add, map_add, hx, hy, add_zero]
-    | smul c x _ hx => rw [map_smul, mul_smul_comm, mul_smul_comm, map_smul, hx, smul_zero]
-  have hpz := dualPairing_AB_DG_nondegenerate_left q hp a m hall
-  exact coeff_compPoly_ne_zero q hp a m n (by rw [hpz, coeff_zero])
+    | add x y _ _ hx hy => rw [map_add, mul_add, mul_add, map_add]; exact I.add_mem hx hy
+    | smul c x _ hx => rw [map_smul, mul_smul_comm, mul_smul_comm, map_smul]; exact I.mul_mem_left c hx
+  have hmem := coeff_mem_of_weight_pairing_mem q (one_sub_sq_pow_isUnit q hq) I a m (compPoly q a m n)
+    (fun Q => by
+      have hQ := hall Q
+      rw [dualProduct_AB_DG_eq_ev, map_smul, smul_eq_mul] at hQ
+      exact (Ideal.unit_mul_mem_iff_mem I (q.isUnit.pow _)).1 hQ) n
+  exact ⟨_, hmem, coeff_compPoly_isUnit q (jk_sq_isUnit q hq) a m n⟩
 
-/-- **Non-zero reverse-order diagonal Haar pairing, `δ^a γ^m ↔ α^a β^m`, for ALL `a, m, n : ℕ`.** -/
-theorem haarState_compPolyDG_compPoly_diag_ne_zero (a m n : ℕ) :
-    haarState q ((δ q ^ a * γ q ^ m * ev q (compPolyDG q a m n)) *
-      (α q ^ a * β q ^ m * ev q (compPoly q a m n))) ≠ 0 := by
-  intro h0
-  have hcomm := haarState_AB_DG_comm q hq a m (compPoly q a m n) (compPolyDG q a m n)
-  rw [h0, mul_zero] at hcomm
-  exact haarState_compPoly_compPolyDG_diag_ne_zero q hq a m n hcomm
+/-- **Unit reverse-order diagonal Haar pairing, `δ^a γ^m ↔ α^a β^m`, for ALL `a, m, n : ℕ`.** -/
+theorem haarState_compPolyDG_compPoly_diag_isUnit (a m n : ℕ) :
+    IsUnit (haarState q ((δ q ^ a * γ q ^ m * ev q (compPolyDG q a m n)) *
+      (α q ^ a * β q ^ m * ev q (compPoly q a m n)))) := by
+  refine isUnit_of_mul_isUnit_right (x := ((q⁻¹ ^ 2 : Kˣ) : K) ^ a) ?_
+  rw [← haarState_AB_DG_comm q hq]
+  exact haarState_compPoly_compPolyDG_diag_isUnit q hq a m n
 
-/-- **Non-zero diagonal Haar pairing, `α^a γ^m ↔ δ^a β^m`, for ALL `a, m, n : ℕ` (`qou-kdh5`).** -/
-theorem haarState_compPolyAG_compPolyDB_diag_ne_zero (a m n : ℕ) :
-    haarState q ((α q ^ a * γ q ^ m * ev q (compPolyAG q a m n)) *
-      (δ q ^ a * β q ^ m * ev q (compPolyDB q a m n))) ≠ 0 := by
-  have hp := sq_pow_ne_one q hq
-  intro h0
+/-- **Unit diagonal Haar pairing, `α^a γ^m ↔ δ^a β^m`, for ALL `a, m, n : ℕ` (`qou-kdh5`).** -/
+theorem haarState_compPolyAG_compPolyDB_diag_isUnit (a m n : ℕ) :
+    IsUnit (haarState q ((α q ^ a * γ q ^ m * ev q (compPolyAG q a m n)) *
+      (δ q ^ a * β q ^ m * ev q (compPolyDB q a m n)))) := by
+  refine isUnit_of_forall_ideal fun I h0 => ?_
   have hall : ∀ Q : K[X],
       haarState q ((α q ^ a * γ q ^ m * ev q (compPolyAG q a m n)) *
-        (δ q ^ a * β q ^ m * ev q Q)) = 0 := by
+        (δ q ^ a * β q ^ m * ev q Q)) ∈ I := by
     intro Q
     have hQ : Q ∈ Submodule.span K (Set.range (compPolyDB q a m)) := by
-      rw [compPolyDB_span q hp a m]; trivial
+      rw [compPolyDB_span q (jk_sq_isUnit q hq) a m]; trivial
     induction hQ using Submodule.span_induction with
     | mem x hx =>
         obtain ⟨k, rfl⟩ := hx
         by_cases hkn : k = n
         · subst hkn; exact h0
-        · exact haarState_compPolyAG_compPolyDB q hq a m hkn
+        · rw [haarState_compPolyAG_compPolyDB q hq a m hkn]; exact I.zero_mem
     | zero => simp
-    | add x y _ _ hx hy => rw [map_add, mul_add, mul_add, map_add, hx, hy, add_zero]
-    | smul c x _ hx => rw [map_smul, mul_smul_comm, mul_smul_comm, map_smul, hx, smul_zero]
-  have hpz := dualPairing_AG_DB_nondegenerate_left q hp a m hall
-  exact coeff_compPolyAG_ne_zero q hp a m n (by rw [hpz, coeff_zero])
+    | add x y _ _ hx hy => rw [map_add, mul_add, mul_add, map_add]; exact I.add_mem hx hy
+    | smul c x _ hx => rw [map_smul, mul_smul_comm, mul_smul_comm, map_smul]; exact I.mul_mem_left c hx
+  have hmem := coeff_mem_of_weight_pairing_mem q (one_sub_sq_pow_isUnit q hq) I a m (compPolyAG q a m n)
+    (fun Q => by
+      have hQ := hall Q
+      rw [dualProduct_AG_DB_eq_ev, map_smul, smul_eq_mul] at hQ
+      exact (Ideal.unit_mul_mem_iff_mem I (q.isUnit.pow _)).1 hQ) n
+  exact ⟨_, hmem, coeff_compPolyAG_isUnit q (jk_sq_isUnit q hq) a m n⟩
 
-/-- **Non-zero reverse-order diagonal Haar pairing, `δ^a β^m ↔ α^a γ^m`, for ALL `a, m, n : ℕ`.** -/
-theorem haarState_compPolyDB_compPolyAG_diag_ne_zero (a m n : ℕ) :
-    haarState q ((δ q ^ a * β q ^ m * ev q (compPolyDB q a m n)) *
-      (α q ^ a * γ q ^ m * ev q (compPolyAG q a m n))) ≠ 0 := by
-  intro h0
-  have hcomm := haarState_AG_DB_comm q hq a m (compPolyAG q a m n) (compPolyDB q a m n)
-  rw [h0, mul_zero] at hcomm
-  exact haarState_compPolyAG_compPolyDB_diag_ne_zero q hq a m n hcomm
+/-- **Unit reverse-order diagonal Haar pairing, `δ^a β^m ↔ α^a γ^m`, for ALL `a, m, n : ℕ`.** -/
+theorem haarState_compPolyDB_compPolyAG_diag_isUnit (a m n : ℕ) :
+    IsUnit (haarState q ((δ q ^ a * β q ^ m * ev q (compPolyDB q a m n)) *
+      (α q ^ a * γ q ^ m * ev q (compPolyAG q a m n)))) := by
+  refine isUnit_of_mul_isUnit_right (x := ((q⁻¹ ^ 2 : Kˣ) : K) ^ a) ?_
+  rw [← haarState_AG_DB_comm q hq]
+  exact haarState_compPolyAG_compPolyDB_diag_isUnit q hq a m n
 
-end NonZeroDiagonal
+end UnitDiagonal
 
 /-! ## Boundary Coincidences & Full 4-Quadrant Peter–Weyl Basis Assembly (`qou-kdh5`) -/
 
@@ -630,25 +618,8 @@ private lemma mul_ev_mem_peterWeyl_span {u : OqSU2 K q} {F : ℕ → K[X]}
 
 section FullPeterWeylAssembly
 
-variable (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
+variable (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
 include hq
-
-private lemma q_zpow_ne_one {z : ℤ} (hz : z ≠ 0) : ((q ^ z : Kˣ) : K) ≠ 1 := by
-  rcases lt_trichotomy z 0 with hlt | rfl | hgt
-  · have hp : 0 < (-z).toNat := by omega
-    have hz_eq : z = -((-z).toNat : ℤ) := by omega
-    intro h1
-    have hinv : ((q ^ ((-z).toNat : ℤ) : Kˣ) : K) = 1 := by
-      have hu : q ^ z = 1 := Units.ext h1
-      rw [hz_eq, zpow_neg, inv_eq_one] at hu
-      exact congrArg Units.val hu
-    rw [zpow_natCast, Units.val_pow_eq_pow_val] at hinv
-    exact hq _ hp hinv
-  · exact absurd rfl hz
-  · have hp : 0 < z.toNat := by omega
-    have hz_eq : z = (z.toNat : ℤ) := by omega
-    rw [hz_eq, zpow_natCast, Units.val_pow_eq_pow_val]
-    exact hq _ hp
 
 /-- **Full Peter–Weyl Schur Biorthogonality (`idx' ≠ peterWeylDualIdx idx`):**
 any two `peterWeylVec` modes that are not exact duals (`(-w₁, -w₂, n)`) have zero Haar product. -/
@@ -665,7 +636,7 @@ theorem haarState_peterWeylVec_eq_zero_of_ne_dual {idx idx' : PWIdx}
     have hlin : (((q ^ (w₁ + w₁') : Kˣ) : K) - 1) *
         haarState q (peterWeylVec q (w₁, w₂, n) * peterWeylVec q (w₁', w₂', n')) = 0 := by
       linear_combination ht
-    exact (mul_eq_zero.mp hlin).resolve_left (sub_ne_zero.mpr (q_zpow_ne_one q hq hw₁_sum))
+    exact (zpow_sub_one_isUnit q hq hw₁_sum).mul_right_eq_zero.1 hlin
   · push_neg at hw₁_sum
     by_cases hw₂_sum : w₂ + w₂' ≠ 0
     · have ht := haarState_torus q 1 q (peterWeylVec q (w₁, w₂, n) * peterWeylVec q (w₁', w₂', n'))
@@ -675,7 +646,7 @@ theorem haarState_peterWeylVec_eq_zero_of_ne_dual {idx idx' : PWIdx}
       have hlin : (((q ^ (w₂ + w₂') : Kˣ) : K) - 1) *
           haarState q (peterWeylVec q (w₁, w₂, n) * peterWeylVec q (w₁', w₂', n')) = 0 := by
         linear_combination ht
-      exact (mul_eq_zero.mp hlin).resolve_left (sub_ne_zero.mpr (q_zpow_ne_one q hq hw₂_sum))
+      exact (zpow_sub_one_isUnit q hq hw₂_sum).mul_right_eq_zero.1 hlin
     · push_neg at hw₂_sum
       have hw₁_eq : w₁' = -w₁ := by omega
       have hw₂_eq : w₂' = -w₂ := by omega
@@ -703,33 +674,33 @@ theorem haarState_peterWeylVec_eq_zero_of_ne_dual {idx idx' : PWIdx}
         unfold peterWeylVec; simp only [if_neg h1, if_neg h2]
         exact haarState_compPolyDG_compPoly q hq w₁.natAbs w₂.natAbs hnn.symm
 
-/-- **Full Peter–Weyl Diagonal Non-Vanishing (`∀ idx : PWIdx`):**
-every `peterWeylVec q idx` has non-zero Haar pairing with `peterWeylVec q (peterWeylDualIdx idx)`. -/
-theorem haarState_peterWeylVec_dual_ne_zero (idx : PWIdx) :
-    haarState q (peterWeylVec q idx * peterWeylVec q (peterWeylDualIdx idx)) ≠ 0 := by
+/-- **Full Peter–Weyl Diagonal Pairings are Units (`∀ idx : PWIdx`):**
+every `peterWeylVec q idx` has a unit Haar pairing with `peterWeylVec q (peterWeylDualIdx idx)`. -/
+theorem haarState_peterWeylVec_dual_isUnit (idx : PWIdx) :
+    IsUnit (haarState q (peterWeylVec q idx * peterWeylVec q (peterWeylDualIdx idx))) := by
   rcases idx with ⟨w₁, w₂, n⟩
   unfold peterWeylDualIdx; dsimp only
   rcases peterWeylVec_dual_cases q w₁ w₂ n with ⟨c1, c2, c3, c4⟩
   by_cases h1 : 0 ≤ w₁ <;> by_cases h2 : 0 ≤ w₂
   · rw [c1 ⟨h1, h2⟩]
     unfold peterWeylVec; simp only [if_pos h1, if_pos h2]
-    exact haarState_compPoly_compPolyDG_diag_ne_zero q hq w₁.natAbs w₂.natAbs n
+    exact haarState_compPoly_compPolyDG_diag_isUnit q hq w₁.natAbs w₂.natAbs n
   · have h2lt : w₂ < 0 := not_le.mp h2
     rw [c2 ⟨h1, h2lt⟩]
     unfold peterWeylVec; simp only [if_pos h1, if_neg h2]
-    exact haarState_compPolyAG_compPolyDB_diag_ne_zero q hq w₁.natAbs w₂.natAbs n
+    exact haarState_compPolyAG_compPolyDB_diag_isUnit q hq w₁.natAbs w₂.natAbs n
   · have h1lt : w₁ < 0 := not_le.mp h1
     rw [c3 ⟨h1lt, h2⟩]
     unfold peterWeylVec; simp only [if_neg h1, if_pos h2]
-    exact haarState_compPolyDB_compPolyAG_diag_ne_zero q hq w₁.natAbs w₂.natAbs n
+    exact haarState_compPolyDB_compPolyAG_diag_isUnit q hq w₁.natAbs w₂.natAbs n
   · have h1lt : w₁ < 0 := not_le.mp h1
     have h2lt : w₂ < 0 := not_le.mp h2
     rw [c4 ⟨h1lt, h2lt⟩]
     unfold peterWeylVec; simp only [if_neg h1, if_neg h2]
-    exact haarState_compPolyDG_compPoly_diag_ne_zero q hq w₁.natAbs w₂.natAbs n
+    exact haarState_compPolyDG_compPoly_diag_isUnit q hq w₁.natAbs w₂.natAbs n
 
 /-- **Linear independence of the full 4-quadrant Peter–Weyl family**, proved directly from
-Haar Schur biorthogonality and diagonal non-vanishing. -/
+Haar Schur biorthogonality and the unit diagonal pairings. -/
 theorem peterWeyl_linearIndependent :
     LinearIndependent K (peterWeylVec q) := by
   rw [linearIndependent_iff']
@@ -737,7 +708,7 @@ theorem peterWeyl_linearIndependent :
   have hpair := congrArg (fun x => haarState q (x * peterWeylVec q (peterWeylDualIdx i))) hsum
   simp only [sum_mul, map_sum, smul_mul_assoc, map_smul, smul_eq_mul, zero_mul, map_zero] at hpair
   rw [sum_eq_single i] at hpair
-  · exact (mul_eq_zero.mp hpair).resolve_right (haarState_peterWeylVec_dual_ne_zero q hq i)
+  · exact (haarState_peterWeylVec_dual_isUnit q hq i).mul_left_eq_zero.1 hpair
   · intro j _ hji
     have hne : peterWeylDualIdx i ≠ peterWeylDualIdx j := by
       intro heq
@@ -754,7 +725,7 @@ theorem peterWeyl_linearIndependent :
 /-- **Spanning of `O_q(SU(2))` by the full 4-quadrant Peter–Weyl family (`peterWeyl_span`).** -/
 theorem peterWeyl_span :
     Submodule.span K (Set.range (peterWeylVec q)) = ⊤ := by
-  have hp := sq_pow_ne_one q hq
+  have hp := jk_sq_isUnit q hq
   rw [eq_top_iff, ← pbwMono_span (R := K) q, Submodule.span_le]
   rintro _ ⟨⟨a_int, b, c⟩, rfl⟩
   rw [SetLike.mem_coe]
@@ -826,11 +797,11 @@ theorem peterWeylBasis_apply (idx : PWIdx) :
 
 /-- **Explicit Haar Fourier–Peter–Weyl Coordinate Projection Formula:**
 every element `f ∈ O_q(SU(2))` expands in `peterWeylBasis` with `idx`-th coordinate equal to
-`h(f * ψ_{dual(idx)}) / h(ψ_{idx} * ψ_{dual(idx)})`. -/
+`h(f * ψ_{dual(idx)}) · h(ψ_{idx} * ψ_{dual(idx)})⁻¹`. -/
 theorem peterWeylBasis_repr_apply (f : OqSU2 K q) (idx : PWIdx) :
     (peterWeylBasis q hq).repr f idx =
-      haarState q (f * peterWeylVec q (peterWeylDualIdx idx)) /
-        haarState q (peterWeylVec q idx * peterWeylVec q (peterWeylDualIdx idx)) := by
+      haarState q (f * peterWeylVec q (peterWeylDualIdx idx)) *
+        Ring.inverse (haarState q (peterWeylVec q idx * peterWeylVec q (peterWeylDualIdx idx))) := by
   have hrepr : ∑ i ∈ ((peterWeylBasis q hq).repr f).support,
       (peterWeylBasis q hq).repr f i • peterWeylVec q i = f := by
     have h := (peterWeylBasis q hq).linearCombination_repr f
@@ -840,7 +811,7 @@ theorem peterWeylBasis_repr_apply (f : OqSU2 K q) (idx : PWIdx) :
   simp only [sum_mul, map_sum, smul_mul_assoc, map_smul, smul_eq_mul] at hpair
   by_cases hmem : idx ∈ ((peterWeylBasis q hq).repr f).support
   · rw [sum_eq_single idx] at hpair
-    · exact eq_div_of_mul_eq (haarState_peterWeylVec_dual_ne_zero q hq idx) hpair.symm
+    · rw [hpair, Ring.mul_inverse_cancel_right _ _ (haarState_peterWeylVec_dual_isUnit q hq idx)]
     · intro j _ hji
       have hne : peterWeylDualIdx idx ≠ peterWeylDualIdx j := by
         intro heq
@@ -869,7 +840,7 @@ theorem peterWeylBasis_repr_apply (f : OqSU2 K q) (idx : PWIdx) :
         rfl
       rw [haarState_peterWeylVec_eq_zero_of_ne_dual q hq hne, mul_zero]
     rw [hsum0] at hpair
-    rw [hzero, hpair, zero_div]
+    rw [hzero, hpair, zero_mul]
 
 end FullPeterWeylAssembly
 

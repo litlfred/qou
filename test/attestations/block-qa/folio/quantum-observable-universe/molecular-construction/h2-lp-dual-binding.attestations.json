@@ -191,6 +191,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "445f1c58b0d5",
+          "ts": "5246b580b434",
+          "lean": "ebcd84b172cf",
+          "lean_statement": "ebe768f5586f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "395fb669f0ce3cc76412ba639574d9d80bc009ec",
+        "evidence": "QOU.Molecular.SelectionStatements.h2_interleaved_least",
+        "notes": "Same hypotheses (q>1, z(q^2+1)=q^3), constrained minimum, value z^2 tr5, below (tr5)^2, constraint needed. The prose takes logarithms of positive values."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -24,7 +24,7 @@ what the proposition claims. They are replaced here by:
 * `QOU.YekutieliLifting.no_lift_of_persistent`: the two combined.
 
 The gerbe-level criterion over a site (Thm 4.17) is
-`QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff`, in `YekutieliGerbeTower.lean`.
+`QOU.LiftingDescent.gerbe_lifting_criterion`, in `GerbeLiftingCriterion.lean`.
 
 The brane tower itself has no such class: its transitions are split extensions, and every torsor
 lifts (`QOU.LiftingDescent.tower_torsor_lifting`, `prop:tangent-torsor-lifting`).

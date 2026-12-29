@@ -1,46 +1,9 @@
-The argument below proves the archimedean inequality $\mathfrak{m}(\varrho) \le \lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert + \sum_i \lVert \mathrm{MI}\!\int_{E_i} (\nabla_A q, L \wedge F^+) \rVert$. What is missing, mathematically, is the passage to the stated categorical form: the identities $\lVert \mathrm{tr}_{\mathrm{desc}}(\varrho) \rVert = \lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert$ and $\lVert \mathrm{MI}\!\int_{E_i}(\cdots) \rVert \le \lVert \mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) \rVert$ are not proved.
+The integral splits twice: first into a descended and a transient part, then each part into the pieces that the blow-ups create. The pieces that survive are the core holonomy and one integral for each exceptional divisor. The triangle inequality for a length function does the rest.
 
-The proof proceeds in four steps: decomposition of the mass integral
-using the :refterm[descent projection]{#descent-involution}, identification of the descended term
-with the unknot-core holonomy, localisation of the transient terms to
-exceptional divisors, and evaluation via the symmetric $q$-dilogarithm.
+**The descended part.** Hypotheses (a) to (e) are those of the [holonomy lemma](#lem:topological-mass-holonomy). The descended integrand contributes nothing over the exceptional discs, and on $\Sigma_0$ it agrees with $\alpha$, because the transient part lives at the centres, which are not on $\Sigma_0$. Stokes' theorem turns the remaining integral into the holonomy around the boundary, so $\mathrm{MI}\!\int_\Sigma \hat{\tau}_n(\alpha) = \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G})$.
 
-By
-([eigenspace decomposition of the mass integrand](#lem:topological-mass-eigenspace-decomp)),
-the :refterm[descent projection]{#descent-involution} $\hat{\tau}_n$ produces an orthogonal
-Killing-form decomposition of the multiplicative integral. Orthogonality makes
-squared norms add, not norms; for the norms themselves the triangle inequality gives
+**The product formula.** By (f) the integral of $\alpha$ is the descended integral times the transient one. By (g) the transient one is the ordered product of the divisor integrals. This is the first claim.
 
-$$
-  \mathfrak{m}(\varrho)
-  \le
-  \bigl\lVert \mathrm{MI}\!\!\int_\Sigma \hat{\tau}_n(\alpha) \bigr\rVert +
-  \bigl\lVert \mathrm{MI}\!\!\int_\Sigma (\alpha - \hat{\tau}_n(\alpha)) \bigr\rVert.
-$$
+**The inequality.** A length function satisfies $\lVert g h \rVert \leq \lVert g \rVert + \lVert h \rVert$, and by induction $\lVert g_1 \cdots g_N \rVert \leq \sum_i \lVert g_i \rVert$; the empty product has length $0$. Applied to the product formula, with the holonomy as the first factor, this gives the bound.
 
-By
-([descended term is the unknot-core holonomy](#lem:topological-mass-holonomy)),
-the first summand equals
-$\lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert$.  By
-([transient terms are bounded by exceptional-divisor contributions](#lem:topological-mass-transient-localisation)),
-the second summand is at most
-$\sum_{i=1}^{N} \lVert \mathrm{MI}\!\!\int_{E_i} (\nabla_A q, L \wedge F^+) \rVert$.
-Combining these yields
-
-$$
-  \mathfrak{m}(\varrho)
-  \le
-  \bigl\lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \bigr\rVert +
-  \sum_{i=1}^{N}
-  \bigl\lVert \mathrm{MI}\!\!\int_{E_i} (\nabla_A q, L \wedge F^+) \bigr\rVert,
-$$
-
-the upper bound of [the topological-mass upper bound](#prop:topological-mass-upper-bound) in its archimedean form, and an upper bound for the conjectured decomposition
-[the topological mass decomposition](#eq:topological-mass-decomp).  Equality, and hence the conjectured decomposition itself, would need equality
-in both inequalities above. Both are open: neither is forced by the disc
-splitting and support hypotheses.  If each
-exceptional-divisor summand equals the symmetric $q$-dilogarithm
-$-\mathrm{Li}_2^q(-z_i)$, as the
-[symmetric $q$-dilogarithm evaluation](#conj:topological-mass-dilogarithm) conjectures,
-then the bound reads
-$\mathfrak{m}(\varrho) \le \lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert + \sum_{i=1}^{N} \bigl(-\mathrm{Li}_2^q(-z_i)\bigr)$.  $\square$
+**A strict case.** Let the surface consist of two points, a core point and a centre, and let the integral of a real function be the sum of its values. Take $\alpha = 1$ on the core and $-1$ at the centre, and let $\hat{\tau}_n(\alpha)$ be $1$ on the core and $0$ at the centre. The disc $\Sigma_0$ is the core point, and $D_1 = E_1$ is the centre. The integral is additive and local, the descended part vanishes on $D_1$, and the transient part vanishes on the core, so (a) to (g) hold with holonomy $1$ and divisor integral $-1$. The left side is $\lvert 1 - 1 \rvert = 0$ and the right side is $1 + 1 = 2$. $\square$

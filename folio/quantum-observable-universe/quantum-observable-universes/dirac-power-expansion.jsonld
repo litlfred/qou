@@ -28,7 +28,7 @@
     "trace",
     "action"
   ],
-  "leanRef": "qou:QOU.DiracPowerExpansion.trace_twoTerm_pow_four",
+  "leanRef": "qou:QOU.DiracPowerExpansion.dirac_power_expansion",
   "text": "dirac-power-expansion.md",
   "provenance": "authored"
 }

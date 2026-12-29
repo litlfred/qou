@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kashaev-standard-part",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kashaev-standard-part",
+  "kind": "proposition",
+  "title": "The volume conjecture at infinite indices",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",
+    "papers/quantum-observable-universe/blocks/thm-volume-conjecture-figure-eight-borromean",
+    "papers/quantum-observable-universe/blocks/conj-surreal-limit-transfer"
+  ],
+  "cites": [
+    "references/kashaev1997",
+    "references/murakami-murakami2001"
+  ],
+  "tags": [
+    "surreal-numbers",
+    "kashaev",
+    "volume-conjecture",
+    "hyperbolic-volume",
+    "standard-part",
+    "asymptotics"
+  ],
+  "leanRef": "qou:QOU.Knot.FigureEightVolume.kashaev_infinite_index",
+  "text": "kashaev-standard-part.md",
+  "provenance": "authored"
+}

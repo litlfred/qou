@@ -6,9 +6,9 @@ quadratic in the breaking, $eY^2 + f d^2 + g\,Yd$. Then:*
 2. *The two second differences of the decuplet are each $\tfrac12(4e + 9f + 6g)$, so they stay equal to each other.*
 3. *These two constraints are independent: some coefficients give zero Gell-Mann–Okubo deviation and a nonzero
    decuplet deviation, and others give the reverse.*
-4. *Over a field of characteristic $0$, $g$ is absorbed exactly by the lower-order coefficients, on the octet and on the
+4. *If $2$ is a unit in the commutative ring of coefficients, $g$ is absorbed exactly by the lower-order coefficients, on the octet and on the
    decuplet.*
-5. *Over a field of characteristic $0$, any three meson-octet masses $(m_\pi, m_\eta, m_K)$ and any four baryon-octet masses
+5. *If $2$ is a unit in the commutative ring of coefficients, any three meson-octet masses $(m_\pi, m_\eta, m_K)$ and any four baryon-octet masses
    $(m_N, m_\Lambda, m_\Sigma, m_\Xi)$ are attained. So each Gell-Mann–Okubo combination takes every value.*
 
 So at second order neither octet relation is a prediction: the structure space spans every octet spectrum. On the decuplet

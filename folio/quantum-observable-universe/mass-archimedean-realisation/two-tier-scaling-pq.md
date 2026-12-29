@@ -70,10 +70,10 @@ Mixing the two — for instance, by absorbing a power of $[N]_q$ into
 $m_0$ — would make $m_0$ depend on the local Wedderburn channel and
 break the parameter count of [three calibration inputs](#conj:three-calibration-inputs).
 The volume-density factorisation
-$\mathfrak{m}(K) = \mathrm{Vol}(K) \cdot \rho_q$
+$\mathfrak{v}_q(K) = \mathrm{Vol}(K) \cdot \rho_q$
 ([Kashaev volume density](#rem:kashaev-volume-density)) inherits the
 same separation: $\rho_q = 1/\hbar_q^2$ is Tier-1 (topological,
-aether-only), while the conversion of $\mathfrak{m}$ to MeV is
+aether-only), while the conversion to MeV is
 Tier-2 (physical, set by $m_e$).
 
 **Summary**

@@ -185,6 +185,25 @@ theorem multiplicativePt_iso (R : Type*) [CommRing R] (τ : Type*) :
       ∀ a, (e a : MvPowerSeries τ R) = 1 + a.val () :=
   ⟨multiplicativePtEquiv R τ, fun _ => rfl⟩
 
+/-- **`prop:gm-formal-group-law`**, all items. The points of a formal group law form a monoid,
+commutative if the law is; `X + Y + X Y` is a commutative formal group law with
+`(1 + X)(1 + Y) = 1 + F(X, Y)`; and `a ↦ 1 + a` identifies its points with the series of constant
+term `1`. -/
+theorem gm_formal_group_law (R : Type*) [CommRing R] (τ : Type*) :
+    (∀ {ι : Type*} [Finite ι] (G : FormalGroupLaw R ι),
+      ((∀ (a b : Pt G τ) (j : ι), (a * b).val j = subst2 a.val b.val (G.F j)) ∧
+        (1 : Pt G τ).val = 0 ∧ (∀ a b c : Pt G τ, a * b * c = a * (b * c)) ∧
+        (∀ a : Pt G τ, 1 * a = a ∧ a * 1 = a)) ∧
+      (G.IsComm → ∀ a b : Pt G τ, a * b = b * a)) ∧
+    ((multiplicative (R := R)).F () = X (0, ()) + X (1, ()) + X (0, ()) * X (1, ()) ∧
+      (multiplicative (R := R)).IsComm ∧
+      (1 + X (0, ()) : MvPowerSeries (Fin 2 × Unit) R) * (1 + X (1, ())) =
+        1 + (multiplicative (R := R)).F ()) ∧
+    ∃ e : Pt (multiplicative (R := R)) τ ≃* onePlusMax R τ,
+      ∀ a, (e a : MvPowerSeries τ R) = 1 + a.val () :=
+  ⟨fun G => ⟨⟨fun _ _ _ => rfl, rfl, mul_assoc, fun a => ⟨one_mul a, mul_one a⟩⟩, Pt.mul_comm'⟩,
+    ⟨rfl, multiplicative_isComm, one_add_mul_one_add ()⟩, multiplicativePt_iso R τ⟩
+
 end
 
 end FormalGroups

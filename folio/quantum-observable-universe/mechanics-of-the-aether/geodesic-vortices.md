@@ -24,7 +24,7 @@ $$
   = -\nabla^\perp Q_q - \iota_{\dot\varrho}{*F_A}.
 $$
 
-As $q \to 1$, $Q_q \to 0$ and the gauge term simplifies into Biot--Savart self-induction (the classical Hasimoto soliton).
+As $q \to 1$, $Q_q \to 0$ and the gauge term reduces to Biot--Savart self-induction (the classical Hasimoto soliton).
 
 **Stability.**
 The second variation $\delta^2\mathcal{E}_q$ resolves via the [weight-space decomposition](#def:weight-decomposition):
@@ -37,4 +37,4 @@ The second variation $\delta^2\mathcal{E}_q$ resolves via the [weight-space deco
 The Morse index of the fundamental vortex ($j = 1/2$) evaluates to zero: no subordinate energy state exists. The lightest fermion acts as the absolute minimum of $\mathcal{E}_q$ within its topological class.
 
 **Connection to mass.**
-$\mathcal{E}_q[\gamma_0] = \oint_{\gamma_0} \lVert\nabla_A q\rVert \cdot \lVert L \wedge F^+\rVert \propto m$ explicitly generates the [mass identity](#def:mass-identity). The static limit of $\mathcal{E}_q$ functions as the [geometric drag](#rem:geometric-drag).
+$\mathcal{E}_q[\gamma_0] = \oint_{\gamma_0} \lVert\nabla_A q\rVert \cdot \lVert L \wedge F^+\rVert \propto m$ gives the [mass identity](#def:mass-identity). The static limit of $\mathcal{E}_q$ is the [geometric drag](#rem:geometric-drag).

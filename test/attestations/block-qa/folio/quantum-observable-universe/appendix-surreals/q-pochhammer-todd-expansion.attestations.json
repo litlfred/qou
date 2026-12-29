@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/q-pochhammer-todd-expansion",
+    "path": "folio/quantum-observable-universe/appendix-surreals/q-pochhammer-todd-expansion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2dad28a1a5c8",
+          "ts": "7b569c0cea07",
+          "lean": "c0bf84d32859",
+          "lean_statement": "ded2b1f2fbc3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e7f04ecd48175052bfd935b7bb7ef84b5477a06",
+        "evidence": "Independent review agent, 2026-12-26: statement and written proof correct, complete and matching the Lean theorems (no Lean build run in the review). It asked for clearer wording of the formal versus asymptotic sense and a source locator; done by the author, not re-reviewed."
+      }
+    ]
+  }
+}

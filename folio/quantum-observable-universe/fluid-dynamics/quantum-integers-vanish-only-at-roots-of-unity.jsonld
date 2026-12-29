@@ -25,7 +25,7 @@
     "truncation",
     "scope"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.real_saddle_clearedQInt_strictly_positive_and_increasing",
+  "leanRef": "qou:QCalculus.QuantumIntegerZeros.quantum_integers_every_item",
   "text": "quantum-integers-vanish-only-at-roots-of-unity.md",
   "provenance": "authored"
 }

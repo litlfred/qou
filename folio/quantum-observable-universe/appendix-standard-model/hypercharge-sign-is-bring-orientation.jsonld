@@ -22,7 +22,7 @@
     "standard-model",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.StandardModel.BringOrientation.minus_copy_restores_colour_isospin",
+  "leanRef": "qou:QOU.StandardModel.BringOrientation.hypercharge_sign_is_bring_orientation_every_item",
   "text": "hypercharge-sign-is-bring-orientation.md",
   "provenance": "authored"
 }

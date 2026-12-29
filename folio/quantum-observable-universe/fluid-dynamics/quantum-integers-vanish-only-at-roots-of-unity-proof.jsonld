@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-integers-vanish-only-at-roots-of-unity"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.root_of_unity_clearedQInt_vanishes",
+  "leanRef": "qou:QCalculus.QuantumIntegerZeros.quantum_integers_every_item",
   "text": "quantum-integers-vanish-only-at-roots-of-unity-proof.md",
   "provenance": "authored"
 }

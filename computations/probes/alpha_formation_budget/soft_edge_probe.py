@@ -17,10 +17,11 @@ for _p in ("tools/qou-substrate/python", "computations", "computations/probes/al
 import mpmath as mp  # noqa: E402
 from alpha_decay_n126_qalpha_probe import (  # noqa: E402
     AME_JSON_PATH, M_PI_CHARGED_MEV, NUBASE2020_ALPHA_EMITTERS, gamow_wkb_half_life_s,
-    load_ame2020_by_za, solve_form_b_alpha_inv)
+    load_ame2020_by_za, solve_form_c_alpha_inv)
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 DPS = 30
 SHARP = {"210Po": "0.0091", "212Po": "0.118", "214Po": "0.172", "222Rn": "0.235", "226Ra": "0.217",
@@ -51,7 +52,7 @@ def sqrt_quad(g, lo: mp.mpf, hi: mp.mpf, low_end: bool, n: int = 160) -> mp.mpf:
 
 def main() -> int:
     with mp.workdps(DPS):
-        alpha = 1 / solve_form_b_alpha_inv(q_at(dps=DPS))
+        alpha = 1 / solve_form_c_alpha_inv(q_at(dps=DPS))
         c = codata("speed of light in vacuum").value
         hc = codata("Planck constant").value / (2 * mp.pi) * c / codata("elementary charge").value * mp.mpf(10) ** 9
         c_fm = c * mp.mpf(10) ** 15
@@ -122,8 +123,8 @@ def main() -> int:
         out = {"id": "alpha-needed-S-soft-edge", "bean": "qou-o6v0", "prereg": "PREREGISTRATION-soft-edge.md",
                "half_pion_fm": mp.nstr(half_pion, 8), "rows": rows, "checks": {k: bool(v) for k, v in checks.items()}}
         (_HERE / "soft-edge.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
-        print(json.dumps(out, indent=1))
+            json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
         return 0
 
 if __name__ == "__main__":

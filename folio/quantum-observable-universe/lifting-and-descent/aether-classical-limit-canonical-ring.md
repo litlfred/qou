@@ -23,7 +23,7 @@ $$
 
 **Proof.** *The classical limit.* At $q = 1$ the commutation relations of $\mathcal{O}_q(M_2)$ say that the four entries commute, and the quantum determinant becomes $ad - bc$.
 
-*The canonical ring lies on the cone.* The five coordinates are permuted cyclically, so we take their Fourier transform. Put
+*The canonical ring lies on the cone.* The five coordinates are permuted cyclically, so one takes their Fourier transform. Put
 $$
 x_j \;=\; a\, \zeta^{j} - b\, \zeta^{2j} + c\, \zeta^{3j} + d\, \zeta^{4j}, \qquad j = 0, \dots, 4 .
 $$

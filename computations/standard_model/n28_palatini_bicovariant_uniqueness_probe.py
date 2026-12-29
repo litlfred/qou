@@ -51,6 +51,7 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 WORK_DPS = 115
 OUT_DPS = 85
@@ -830,7 +831,7 @@ def main() -> None:
     )
     parser.parse_args()
     res = run_probe()
-    print(json.dumps(res, indent=2))
+    print(json.dumps(res, indent=2, default=_mpf_strict_json_default))
     if not res["all_passed"]:
         sys.exit(1)
 

@@ -39,7 +39,7 @@ second argument with the same values on generators. For the Jacobi identity both
 derivations of `R` (`comm_tder`), so it is enough that `R` is a function or a vector; anti-symmetry
 moves the generator to the front, and three rounds reduce to generators.
 
--- Ref: [fothleitner2003, Prop. 3.2], recalled there from [vaisman1994].
+-- Ref: [fothleitner2003] Prop. 3.2, recalled there from [vaisman1994].
 -/
 
 namespace FothLeitner2003.Multivector
