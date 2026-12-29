@@ -20,9 +20,9 @@ open TopCat
 variable {F K : SSet.{u}} {n m l : ℕ}
 
 /-- The factor of the radial projection from the centre. -/
-noncomputable def scale (t : simplex.{u} m) : NNReal := ∑ i : Fin (m + 1), (t.down.1 i - minCoord t)
+noncomputable def scale (t : simplex.{u} m) : ℝ := ∑ i : Fin (m + 1), (t.down.1 i - minCoord t)
 
-theorem continuous_scale : Continuous (scale (m := m) : simplex.{u} m → NNReal) :=
-  continuous_finset_sum _ fun i _ => (continuous_coord i).sub continuous_minCoord
+theorem continuous_scale : Continuous (scale (m := m) : simplex.{u} m → ℝ) :=
+  continuous_finsetSum _ fun i _ => (continuous_coord i).sub continuous_minCoord
 
 end SSet

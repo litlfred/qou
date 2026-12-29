@@ -34,8 +34,8 @@ variable {P E G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 instance (X : Type*) [TopologicalSpace X] : IsOrderedRing C(X, ℝ) where
   add_le_add_left _ _ h c x := add_le_add_left (h x) (c x)
   zero_le_one _ := zero_le_one
-  mul_le_mul_of_nonneg_left _ _ _ h hc x := mul_le_mul_of_nonneg_left (h x) (hc x)
-  mul_le_mul_of_nonneg_right _ _ _ h hc x := mul_le_mul_of_nonneg_right (h x) (hc x)
+  mul_le_mul_of_nonneg_left _ hc _ _ h x := mul_le_mul_of_nonneg_left (h x) (hc x)
+  mul_le_mul_of_nonneg_right _ hc _ _ h x := mul_le_mul_of_nonneg_right (h x) (hc x)
 
 /-- A continuous function of the holonomy along `w`. -/
 def ofHol (f : C(G, ℝ)) (w : List (E × Bool)) : C(E → G, ℝ) :=

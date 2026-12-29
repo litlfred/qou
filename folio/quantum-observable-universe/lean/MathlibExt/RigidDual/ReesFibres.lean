@@ -48,7 +48,7 @@ section Eval
 
 /-- Evaluation at a point `s` of `R`. -/
 def evalAt (s : R) : Φ.Rees →ₐ[R] A :=
-  (eval₂AlgHom' (AlgHom.id R A) (algebraMap R A s) fun a => (Algebra.commutes s a).symm).comp Φ.poly
+  (eval₂AlgHom (AlgHom.id R A) (algebraMap R A s) fun a => (Algebra.commutes s a).symm).comp Φ.poly
 
 theorem evalAt_eq_sum (s : R) (x : Φ.Rees) {d : ℕ} (hd : (Φ.poly x).natDegree < d) :
     Φ.evalAt s x = ∑ n ∈ Finset.range d, s ^ n • Φ.cf x n := by
@@ -59,7 +59,7 @@ theorem evalAt_eq_sum (s : R) (x : Φ.Rees) {d : ℕ} (hd : (Φ.poly x).natDegre
   rfl
 
 theorem evalAt_smul (s : R) (p : R[X]) (x : Φ.Rees) : Φ.evalAt s (p • x) = eval s p • Φ.evalAt s x := by
-  let E := eval₂AlgHom' (AlgHom.id R A) (algebraMap R A s) fun a => (Algebra.commutes s a).symm
+  let E := eval₂AlgHom (AlgHom.id R A) (algebraMap R A s) fun a => (Algebra.commutes s a).symm
   change E (Φ.poly (p • x)) = eval s p • E (Φ.poly x)
   rw [poly_smul, map_mul, Algebra.smul_def]
   congr 1
@@ -225,6 +225,8 @@ theorem exists_grMk_eq (z : ⨁ n, Φ.Piece n) : ∃ x : Φ.Rees, Φ.grMk x = Di
 
 open DirectSum in
 theorem grSum_bijective : Function.Bijective (DirectSum.toModule R ℕ Φ.Gr Φ.grOf) := by
+  letI : ∀ n, AddCommGroup (Φ.F n) := fun n => Submodule.addCommGroup _
+  letI : ∀ i, AddCommGroup (Φ.Piece i) := fun i => Submodule.Quotient.addCommGroup _
   constructor
   · rw [injective_iff_map_eq_zero]
     intro z hz

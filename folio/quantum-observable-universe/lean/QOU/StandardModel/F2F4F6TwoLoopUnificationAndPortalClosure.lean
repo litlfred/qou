@@ -220,12 +220,6 @@ section OrderedPortalAndProtonDecay
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hle
-  push_neg at hle
-  have hnp : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-  linarith only [hab, hnp]
-
 private lemma sq_pos_of_ne_zero {x : R} (hx : x ≠ 0) : 0 < x ^ 2 := by
   rcases lt_trichotomy x 0 with h | h | h
   · have : 0 < (-x) * (-x) := mul_pos (by linarith only [h]) (by linarith only [h])
@@ -255,14 +249,14 @@ theorem f4_f6_portal_stability_window_and_lift
   · intro hne
     have hsq : 0 < lamHS ^ 2 := sq_pos_of_ne_zero hne
     have hdiff : 4 * lamS * (lamUV - lamIR) = lamHS ^ 2 := by linarith only [hmatch]
-    have hpos : 0 < lamUV - lamIR := pos_of_mul_pos_left h4S (by linarith only [hdiff, hsq])
+    have hpos : 0 < lamUV - lamIR := pos_of_mul_pos_right (by linarith only [hdiff, hsq]) h4S.le
     linarith only [hpos]
   · constructor
     · intro hUV
       have hp : 0 < 4 * lamS * lamUV := mul_pos h4S hUV
       linarith only [hmatch, hp]
     · intro hpos
-      exact pos_of_mul_pos_left h4S (by linarith only [hmatch, hpos])
+      exact pos_of_mul_pos_right (by linarith only [hmatch, hpos]) h4S.le
   · constructor
     · intro hlt
       have hp : 0 < 4 * lamS * (lamPert - lamUV) := mul_pos h4S (by linarith only [hlt])
@@ -272,7 +266,7 @@ theorem f4_f6_portal_stability_window_and_lift
     · intro hlt
       have hdiff : 4 * lamS * (lamPert - lamUV) = 4 * lamS * (lamPert - lamIR) - lamHS ^ 2 := by
         linarith only [hmatch]
-      have hpos : 0 < lamPert - lamUV := pos_of_mul_pos_left h4S (by linarith only [hdiff, hlt])
+      have hpos : 0 < lamPert - lamUV := pos_of_mul_pos_right (by linarith only [hdiff, hlt]) h4S.le
       linarith only [hpos]
 
 /-- **Theorem 6 (`f4_f6_portal_copositivity_dichotomy`):**
@@ -314,7 +308,7 @@ theorem f4_f6_portal_copositivity_dichotomy
     rcases hne with hh | hs
     · have hh2 : 0 < h ^ 2 := sq_pos_of_ne_zero hh
       have hterm2 : 0 < 4 * lamS * lamIR * h ^ 2 := mul_pos (mul_pos h4S hIR) hh2
-      exact pos_of_mul_pos_left h4S (by linarith only [h4Q, hterm1_nn, hterm2])
+      exact pos_of_mul_pos_right (by linarith only [h4Q, hterm1_nn, hterm2]) h4S.le
     · by_cases hh : h = 0
       · subst hh
         have hnz : 2 * lamS * s + lamHS * 0 ≠ 0 := by
@@ -329,10 +323,10 @@ theorem f4_f6_portal_copositivity_dichotomy
             linarith only [h2s, this]
         have hpos1 : 0 < (2 * lamS * s + lamHS * 0) ^ 2 := sq_pos_of_ne_zero hnz
         have hterm2_zero : 4 * lamS * lamIR * (0 : R) ^ 2 = 0 := by ring
-        exact pos_of_mul_pos_left h4S (by linarith only [h4Q, hpos1, hterm2_zero])
+        exact pos_of_mul_pos_right (by linarith only [h4Q, hpos1, hterm2_zero]) h4S.le
       · have hh2 : 0 < h ^ 2 := sq_pos_of_ne_zero hh
         have hterm2 : 0 < 4 * lamS * lamIR * h ^ 2 := mul_pos (mul_pos h4S hIR) hh2
-        exact pos_of_mul_pos_left h4S (by linarith only [h4Q, hterm1_nn, hterm2])
+        exact pos_of_mul_pos_right (by linarith only [h4Q, hterm1_nn, hterm2]) h4S.le
   · intro hIR hHS
     refine ⟨by linarith only [hS], by linarith only [hHS], ?_⟩
     have h4Q := hsq_id (2 * lamS) (-lamHS)
@@ -438,7 +432,7 @@ theorem f6_d5_seesaw_mediator_scale_monotone_lock
   have hPl : 0 < lamPl := by linarith only [hMed, hLlt]
   have hmPl_pos : 0 < mPl := by
     have hsw : lamPl * mPl = c5 * vR ^ 2 := by linarith only [hmPl]
-    exact pos_of_mul_pos_left hPl (by linarith only [hsw, hnum])
+    exact pos_of_mul_pos_right (by linarith only [hsw, hnum]) hPl.le
   refine ⟨?_, ?_, ?_⟩
   · by_contra hle
     push_neg at hle
@@ -451,7 +445,7 @@ theorem f6_d5_seesaw_mediator_scale_monotone_lock
       linarith only [hmMed, this]
     · intro hlt
       have hd : lamMed * (mMed - mDI) = c5 * vR ^ 2 - mDI * lamMed := by linarith only [hmMed]
-      have hp : 0 < mMed - mDI := pos_of_mul_pos_left hMed (by linarith only [hd, hlt])
+      have hp : 0 < mMed - mDI := pos_of_mul_pos_right (by linarith only [hd, hlt]) hMed.le
       linarith only [hp]
   · constructor
     · intro hlt
@@ -459,7 +453,7 @@ theorem f6_d5_seesaw_mediator_scale_monotone_lock
       linarith only [hmPl, this]
     · intro hlt
       have hd : lamPl * (mPl - mDI) = c5 * vR ^ 2 - mDI * lamPl := by linarith only [hmPl]
-      have hp : 0 < mPl - mDI := pos_of_mul_pos_left hPl (by linarith only [hd, hlt])
+      have hp : 0 < mPl - mDI := pos_of_mul_pos_right (by linarith only [hd, hlt]) hPl.le
       linarith only [hp]
 
 end OrderedPortalAndProtonDecay

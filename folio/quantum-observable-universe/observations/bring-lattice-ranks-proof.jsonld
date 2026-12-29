@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-lattice-ranks",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-lattice-ranks",
+  "kind": "proof",
+  "title": "Proof that symmetric sublattices in the homology of Bring's surface have rank divisible by four",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-lattice-ranks"
+  ],
+  "cites": [
+    "references/riera-rodriguez-1992"
+  ],
+  "text": "bring-lattice-ranks-proof.md",
+  "provenance": "authored"
+}

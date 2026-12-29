@@ -77,7 +77,7 @@ def selfDualityMorphism {C : Type u} [Category.{v} C]
 theorem not_selfDualityMorphism_isIso_unconstrained :
     ¬ ∀ S : SelfDualPairingData (Type), IsIso (selfDualityMorphism S) := by
   intro h
-  let S : SelfDualPairingData (Type) := ⟨Bool, fun b => (true, b), fun _ => PUnit.unit⟩
+  let S : SelfDualPairingData (Type) := ⟨Bool, TypeCat.ofHom fun b => (true, b), TypeCat.ofHom fun _ => PUnit.unit⟩
   have hb : Function.Bijective (selfDualityMorphism S) := (isIso_iff_bijective _).mp (h S)
   exact Bool.noConfusion (hb.1 (a₁ := true) (a₂ := false) rfl)
 

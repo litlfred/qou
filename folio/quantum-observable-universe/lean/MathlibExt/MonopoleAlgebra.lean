@@ -90,7 +90,7 @@ theorem curl_eq {N r : Fin 3 → R} {p u v : R} (hN : N ⬝ᵥ N = 1) (hs : p ^ 
       r ⬝ᵥ (a ⨯₃ b) * u ^ 3 := by
   have key := curl_key hN hs a b
   have hp : IsUnit (p ^ 3 * (p + N ⬝ᵥ r) ^ 2) := by
-    refine isUnit_of_mul_eq_one _ (u ^ 3 * v ^ 2) ?_
+    refine IsUnit.of_mul_eq_one (a := _) (u ^ 3 * v ^ 2) ?_
     calc _ = (u * p) ^ 3 * (v * (p + N ⬝ᵥ r)) ^ 2 := by ring
       _ = 1 := by rw [hu, hv]; ring
   refine hp.mul_left_cancel ?_

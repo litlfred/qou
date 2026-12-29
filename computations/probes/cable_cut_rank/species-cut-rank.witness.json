@@ -1,4 +1,5 @@
 {
+ "scriptFile": "species_rank_probe.py",
  "issue": 12702,
  "bean": "qou-sv7h",
  "hypothesis": "H4s (PREREGISTRATION.md addendum 2)",

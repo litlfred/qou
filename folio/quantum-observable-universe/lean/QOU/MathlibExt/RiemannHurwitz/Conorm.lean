@@ -14,7 +14,7 @@ identity `Σ_{P ∣ v} e f = [L : K]` gives `deg (conorm D) = [L : K] deg D` (`d
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-open IsDedekindDomain Ideal UniqueFactorizationMonoid
+open _root_.IsDedekindDomain Ideal UniqueFactorizationMonoid
 
 namespace RiemannRoch
 
@@ -40,14 +40,14 @@ variable {k}
 
 variable [NoZeroSMulDivisors A B]
 
-theorem mem_primesOver (v : HeightOneSpectrum A) (P : {P // P ∈ primesOverFinset v.asIdeal B}) :
+theorem mem_primesOver (v : HeightOneSpectrum A) (P : {P // P ∈ IsDedekindDomain.primesOverFinset v.asIdeal B}) :
     P.1 ∈ v.asIdeal.primesOver B := by
   haveI := v.isMaximal
-  exact coe_primesOverFinset v.ne_bot B ▸ Finset.mem_coe.2 P.2
+  exact IsDedekindDomain.coe_primesOverFinset v.ne_bot B ▸ Finset.mem_coe.2 P.2
 
 /-- A prime factor of the extension of a prime, as a point of the spectrum of `B`. -/
 noncomputable def factorPrime (v : HeightOneSpectrum A)
-    (P : {P // P ∈ primesOverFinset v.asIdeal B}) : HeightOneSpectrum B where
+    (P : {P // P ∈ IsDedekindDomain.primesOverFinset v.asIdeal B}) : HeightOneSpectrum B where
   asIdeal := P.1
   isPrime := (mem_primesOver v P).1
   ne_bot := fun h => v.ne_bot <| by
@@ -56,8 +56,8 @@ noncomputable def factorPrime (v : HeightOneSpectrum A)
 
 /-- The extension `Σ_{P ∣ v} e(P | v) P` of a prime `v` of `A`. -/
 noncomputable def liftPrime (v : HeightOneSpectrum A) : HeightOneSpectrum B →₀ ℤ :=
-  ∑ P ∈ (primesOverFinset v.asIdeal B).attach,
-    Finsupp.single (factorPrime v P) (ramificationIdx (algebraMap A B) v.asIdeal P.1 : ℤ)
+  ∑ P ∈ (IsDedekindDomain.primesOverFinset v.asIdeal B).attach,
+    Finsupp.single (factorPrime v P) (ramificationIdx' v.asIdeal P.1 : ℤ)
 
 /-- The conorm of a divisor on `A`. -/
 noncomputable def conorm (D : HeightOneSpectrum A →₀ ℤ) : HeightOneSpectrum B →₀ ℤ :=
@@ -76,7 +76,7 @@ theorem conorm_zero : conorm (B := B) (0 : HeightOneSpectrum A →₀ ℤ) = 0 :
 
 
 /-- The prime factors of `v B` lie over `v`. -/
-theorem comap_factorPrime (v : HeightOneSpectrum A) (P : {P // P ∈ primesOverFinset v.asIdeal B}) :
+theorem comap_factorPrime (v : HeightOneSpectrum A) (P : {P // P ∈ IsDedekindDomain.primesOverFinset v.asIdeal B}) :
     (factorPrime v P).asIdeal.comap (algebraMap A B) = v.asIdeal := by
   exact (mem_primesOver v P).2.over.symm
 
@@ -86,7 +86,7 @@ variable [∀ v : HeightOneSpectrum A, FiniteDimensional k (A ⧸ v.asIdeal)]
 /-- **Residue degrees multiply.** `deg_k P = f(P | v) deg_k v`. -/
 theorem primeDeg_of_comap (v : HeightOneSpectrum A) (P : HeightOneSpectrum B)
     (hP : P.asIdeal.comap (algebraMap A B) = v.asIdeal) [Module.Finite A B] :
-    primeDeg k P = inertiaDeg v.asIdeal P.asIdeal * primeDeg k v := by
+    primeDeg k P = inertiaDeg' v.asIdeal P.asIdeal * primeDeg k v := by
   haveI := v.isMaximal
   haveI : P.asIdeal.LiesOver v.asIdeal := ⟨hP.symm⟩
   letI : Field (A ⧸ v.asIdeal) := Ideal.Quotient.field _
@@ -95,7 +95,7 @@ theorem primeDeg_of_comap (v : HeightOneSpectrum A) (P : HeightOneSpectrum B)
       change _ = Ideal.Quotient.mk P.asIdeal (algebraMap A B (algebraMap k A c))
       rw [← IsScalarTower.algebraMap_apply k A B]
       rfl
-  rw [inertiaDeg_algebraMap, primeDeg, primeDeg, mul_comm,
+  rw [inertiaDeg'_algebraMap, primeDeg, primeDeg, mul_comm,
     Module.finrank_mul_finrank k (A ⧸ v.asIdeal) (B ⧸ P.asIdeal)]
 
 variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [Algebra B L]
@@ -108,15 +108,15 @@ theorem deg₁_liftPrime (v : HeightOneSpectrum A) :
   haveI := v.isMaximal
   have hsum := sum_ramification_inertia (R := A) (S := B) K L v.ne_bot
   rw [liftPrime]
-  rw [show ∀ s : Finset {P // P ∈ primesOverFinset v.asIdeal B},
+  rw [show ∀ s : Finset {P // P ∈ IsDedekindDomain.primesOverFinset v.asIdeal B},
       deg₁ k (∑ P ∈ s, Finsupp.single (factorPrime v P)
-        (ramificationIdx (algebraMap A B) v.asIdeal P.1 : ℤ)) =
-      ∑ P ∈ s, (ramificationIdx (algebraMap A B) v.asIdeal P.1 : ℤ) *
+        (ramificationIdx' v.asIdeal P.1 : ℤ)) =
+      ∑ P ∈ s, (ramificationIdx' v.asIdeal P.1 : ℤ) *
         primeDeg k (factorPrime v P) from fun s => by
     induction s using Finset.cons_induction with
     | empty => simp [deg₁]
     | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, deg₁_add, ih, deg₁_single]]
-  rw [← hsum, ← Finset.sum_attach (primesOverFinset v.asIdeal B)]
+  rw [← hsum, ← Finset.sum_attach (IsDedekindDomain.primesOverFinset v.asIdeal B)]
   push_cast
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun P _ => ?_

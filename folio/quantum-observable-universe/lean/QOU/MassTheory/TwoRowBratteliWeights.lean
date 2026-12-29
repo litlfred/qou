@@ -65,7 +65,7 @@ theorem qIntBalZ_succ_eq (q : K) (hq : IsUnit q) (h1 : IsUnit (q ^ 2 - 1)) (d : 
   have e : q * u = 1 := Ring.mul_inverse_cancel q hq
   have hqu : IsUnit (q - u) := by
     have : q - u = (q ^ 2 - 1) * u := by linear_combination (-q) * e
-    rw [this]; exact h1.mul hq.ring_inverse
+    rw [this]; exact h1.mul hq.ringInverse
   have eI := Ring.mul_inverse_cancel _ hqu
   have hpos : ringZpow q ((d : ℤ) + 1) = q ^ (d + 1) := by
     rw [show ((d : ℤ) + 1) = ((d + 1 : ℕ) : ℤ) by push_cast; ring, ringZpow_natCast]

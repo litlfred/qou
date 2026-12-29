@@ -8,6 +8,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Order.Field.Basic
+import QOU.Core.RingInverse
 
 /-
 Copyright (c) 2026 QOU Contributors. All rights reserved.
@@ -313,15 +314,9 @@ section RingFormsComm
 
 variable {R : Type*} [CommRing R]
 
-/-- `Ring.inverse a = b` whenever `a * b = 1`. -/
-theorem ringInverse_eq_of_mul_eq_oneR {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
-
 /-- `Ring.inverse` is an involution on units. -/
 theorem ringInverse_ringInverseR {a : R} (ha : IsUnit a) : Ring.inverse (Ring.inverse a) = a :=
-  ringInverse_eq_of_mul_eq_oneR (Ring.inverse_mul_cancel a ha)
+  QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel a ha)
 
 /-- `q + q⁻¹ = (q² + 1)·q⁻¹` is a unit when `q` and `q² + 1` are. -/
 theorem isUnit_q_add_invR {q : R} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :

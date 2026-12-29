@@ -4,10 +4,13 @@ import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.Analysis.Complex.Basic
 import QOU.Core.VanDerPutReversatAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # van der Put–Reversat, Prop. 1.3: the irreducible `q`-difference modules over `ℂ((z))`
 
--- Ref: [afst-2007-6-16-3-665-0] van der Put, Reversat, *Galois theory of q-difference
+-- Ref: [vanderput-reversat2007] van der Put, Reversat, *Galois theory of q-difference
 --   equations*, Ann. Fac. Sci. Toulouse Math. (6) XVI:3 (2007) 665–718,
 --   Prop. 1.3 (§1.4, p. 670 = paper p. 7), Cor. 1.5 (p. 671); notation §1.1 (p. 667).
 
@@ -110,8 +113,8 @@ def Prop1_3_part2 : Prop :=
   ∀ (q : ℂ) (hq : q ≠ 0), ‖q‖ < 1 →
   ∀ (n : ℕ) (hn : n ≠ 0) (t : ℤ), Int.gcd t n = 1 →
   ∀ (p c : ℂ) (hp : p ≠ 0) (hc : c ≠ 0), p ^ n = q →
-    IsIrreducible (resE q hq n hn t p c hp hc) ∧
-    HasCyclicSlope (resE q hq n hn t p c hp hc) t n ∧
+    IsIrreducible (R := Khat) (M := Fin n → Khat) (resE q hq n hn t p c hp hc) ∧
+    HasCyclicSlope (M := Fin n → Khat) (resE q hq n hn t p c hp hc) t n ∧
     ∀ f : DiffHom (resE q hq n hn t p c hp hc) (resE q hq n hn t p c hp hc),
       ∃ a : ℂ, ∀ v, f.toAddHom v = (C a : Khat) • v
 

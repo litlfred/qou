@@ -72,20 +72,10 @@ namespace QOU.StandardModel.N28PalatiniPpnAndCentralSolderingBridge
 
 /-! ## §0. Shared Ordered-Ring Positivity Helpers -/
 
-private lemma pos_of_mul_pos_left
-    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {a b : K} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul
-    exact not_lt_of_ge hmul hab
-
 private lemma lt_of_mul_pos_sub
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b c : K} (ha : 0 < a) (h : 0 < a * (c - b)) : b < c := by
-  have hcb : 0 < c - b := pos_of_mul_pos_left ha h
+  have hcb : 0 < c - b := pos_of_mul_pos_right h ha.le
   linarith
 
 private lemma nonneg_of_mul_pos_nonneg
@@ -226,7 +216,7 @@ theorem brans_dicke_ppn_and_cassini_llr_bounds
     rw [h1mg]; exact zero_lt_one
   have h1mg_pos : 0 < 1 - gamma := by linarith
   have ha0_pos : 0 < alpha0Sq := by
-    apply pos_of_mul_pos_left hom3
+    refine pos_of_mul_pos_right ?_ hom3.le
     have heq : (2 * om + 3) * alpha0Sq = 1 := by linear_combination halpha
     rw [heq]; exact zero_lt_one
   have hdef : (1 + alpha0Sq) * (1 - gamma) = 2 * alpha0Sq := by
@@ -319,7 +309,7 @@ theorem a4_star_newtonian_uv_potential_solar_system_closure
     linarith
   have hdV_pos : 0 < dVfrac := by
     have hden : 0 < 6 * S2 ^ 2 * r ^ 2 := mul_pos (by linarith) hr2
-    apply pos_of_mul_pos_left hden
+    refine pos_of_mul_pos_right ?_ hden.le
     rw [hdV]; exact mul_pos ha2 hI4_pos
   have hlo : 7 * a ^ 2 ≤ 180 * r ^ 2 * dVfrac := by
     have hsub : 0 ≤ 180 * r ^ 2 * dVfrac - 7 * a ^ 2 := by
@@ -485,7 +475,7 @@ theorem central_metric_soldering_ordered_properties
     0 < normFac ∧ normFac < 1 := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
   have hqi_pos : 0 < qi := by
-    apply pos_of_mul_pos_left hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [hq]; exact zero_lt_one
   have hqi_lt1 : qi < 1 := by
     apply lt_of_mul_pos_sub hq_pos
@@ -498,7 +488,7 @@ theorem central_metric_soldering_ordered_properties
   have hquad_pos : 0 < diag3NormSq (diag3Quad3 (woronowiczKSp q qi)) := by
     rw [hring.2.1]; exact mul_pos (by linarith) (by linarith)
   have hnorm_pos : 0 < normFac := by
-    apply pos_of_mul_pos_left h3H
+    refine pos_of_mul_pos_right ?_ h3H.le
     rw [hnorm]; norm_num
   have hnorm_lt1 : normFac < 1 := by
     apply lt_of_mul_pos_sub h3H

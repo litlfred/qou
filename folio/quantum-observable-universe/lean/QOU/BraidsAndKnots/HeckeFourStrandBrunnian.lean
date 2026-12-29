@@ -1,7 +1,8 @@
 import QOU.BraidsAndKnots.HeckeAugmentationFiltrationBorromean
 import QOU.BraidsAndKnots.HeckeWordTransferBraid
 import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
+import Mathlib.Algebra.Polynomial.Degree.Operations
 
 /-!
 Copyright (c) 2026 litlfred. All rights reserved.

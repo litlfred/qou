@@ -20,6 +20,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "59efc8b8d0b1",
+          "ts": "059f69c426ac",
+          "lean": "e088ea894fca",
+          "lean_statement": "b0ffb242e531"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-reader-2026-12-26c",
+          "version": "v1"
+        },
+        "reviewed_tree": "f4d953e94d832542712e985ec5d038901a0eb423",
+        "evidence": "Statement, narrative proof and Lean generator_choice say the same; the counterexample in the editorial note is correct."
       }
     ],
     "voice-statement-no-interpretation": [

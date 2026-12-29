@@ -634,7 +634,7 @@ theorem exists_developingMap [DecidablePred w.Removed]
       have b1 := c.flat z' y g' f σ' hz' hy (t.row h).2.2.1 _ he he2
       have b2 := c.flat y z' f g' τ hy hz' hτ1 (Sym2.map σ' s(k', l))
         (fun e => he ((Sym2.isDiag_map hinj).1 e)) (fun e => by
-          rw [Sym2.map_pair_eq, Sym2.mem_iff, ← t.map_face] at e
+          rw [Sym2.map_mk, Sym2.mem_iff, ← t.map_face] at e
           rcases e with e | e
           · exact hk2 (hinj e).symm
           · exact hl2 (hinj e).symm)

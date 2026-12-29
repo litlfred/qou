@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Photon IR zero-mode on Bring's surface: $\\delta(1/\\alpha_{EM})_{\\mathrm{IR}} = b_1/\\mathrm{Area} = 2g/(4\\pi(g-1))$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-area-ratio",
     "papers/quantum-observable-universe/blocks/conj-em-coupling-bring-zero-mode",
     "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness",
     "papers/quantum-observable-universe/blocks/prop-jet-sw-tau-decomposition",
@@ -31,7 +32,6 @@
     "harmonic-forms",
     "from-lagrangian"
   ],
-  "leanRef": "qou:QOU.Archimedean.PhotonIRZeroMode.photonZeroModeShiftP_eq",
   "text": "photon-ir-zero-mode-bring.md",
   "provenance": "authored"
 }

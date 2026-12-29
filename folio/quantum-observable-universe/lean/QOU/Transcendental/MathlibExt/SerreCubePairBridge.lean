@@ -32,6 +32,9 @@ For nonempty finite `N`, write `Q := N → I` (`I = [0, 1]`). Rescaling time `t 
      `Φ` yields `H' := G' ∘ Φ : C(I × Q, E)` satisfying `p ∘ H' = H`, `H'(0, y) = f y`, and
      `H'(t, a) = f a` for all `a ∈ Cube.boundary N` (since `M(z(t, a)) = 2 / (2 - t/2)` forces
      `u₀(z(t, a)) = t/2`, hence `s(t, a) = 0`)!
+
+Archimedean step: T3 `HasHomotopyLiftingProperty.of_homeomorph`. The last statement, `IsSerreFibration.pi_range_eq_ker`, is in `QOU.Transcendental.MathlibExt.SerreCubePairBridge.IsSerreFibrationPiRangeEqKer`; import that module for everything.
+
 -/
 
 namespace HomotopyLifting
@@ -467,20 +470,5 @@ theorem serreCubePairBridge {E B : Type*} [TopologicalSpace E] [TopologicalSpace
       exact isEmptyElim i
     rw [hemp] at hstat ⊢
     exact (hasHomotopyLiftingPropertyRel_empty p (N → I)).mpr hp H f hf hstat
-
-/-! ## §3 — Automatic Middle-Spot Homotopy Exactness for Every `IsSerreFibration` -/
-
-/-- **Serre-Fibration Exactness at `π_{n+1}(E, e)` (`range = ker`, `0 sorry`):**
-Combines `serreCubePairBridge` with `FibrationExactness.pi_range_eq_ker`, eliminating the manual
-`HasHomotopyLiftingPropertyRel` hypothesis for every `IsSerreFibration p`! -/
-theorem IsSerreFibration.pi_range_eq_ker
-    {E B : Type*} [TopologicalSpace E] [TopologicalSpace B]
-    {p : C(E, B)} (hserre : IsSerreFibration p)
-    {e : E} {b : B} (he : p e = b) (n : ℕ) :
-    (homotopyGroupHom (N := Fin (n + 1)) (x := (⟨e, he⟩ : Fibre p b)) (y := e)
-        (fibreIncl p b) rfl).range =
-      (homotopyGroupHom (N := Fin (n + 1)) p he).ker :=
-  FibrationExactness.pi_range_eq_ker p he
-    (serreCubePairBridge p (Fin (n + 1)) (hserre (n + 1)))
 
 end HomotopyLifting

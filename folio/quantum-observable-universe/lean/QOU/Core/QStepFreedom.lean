@@ -81,10 +81,10 @@ end Three
 section Laurent
 
 /-- The slope at `q = 1` of `Σ aₙ qⁿ`, namely `Σ n aₙ`. -/
-def slope {R : Type*} [CommRing R] (f : R[T;T⁻¹]) : R := f.sum fun n a => (n : R) * a
+def slope {R : Type*} [CommRing R] (f : R[T;T⁻¹]) : R := f.coeff.sum fun n a => (n : R) * a
 
 /-- **A bar-odd integral step has even slope.** -/
-theorem slope_even_of_bar_odd (f : ℤ[T;T⁻¹]) (hf : ∀ n : ℤ, f (-n) = -f n) :
+theorem slope_even_of_bar_odd (f : ℤ[T;T⁻¹]) (hf : ∀ n : ℤ, f.coeff (-n) = -f.coeff n) :
     Even (slope f) := by
   rw [← ZMod.intCast_zmod_eq_zero_iff_dvd _ 2 |>.trans (even_iff_two_dvd).symm]
   unfold slope Finsupp.sum
@@ -105,7 +105,7 @@ theorem slope_even_of_bar_odd (f : ℤ[T;T⁻¹]) (hf : ∀ n : ℤ, f (-n) = -f
 
 /-- No Laurent polynomial over `ℤ` is both bar-odd and of slope `1` at `q = 1`. -/
 theorem no_bar_odd_normalised_step :
-    ¬ ∃ f : ℤ[T;T⁻¹], (∀ n : ℤ, f (-n) = -f n) ∧ slope f = 1 := by
+    ¬ ∃ f : ℤ[T;T⁻¹], (∀ n : ℤ, f.coeff (-n) = -f.coeff n) ∧ slope f = 1 := by
   rintro ⟨f, hf, h1⟩
   have h := slope_even_of_bar_odd f hf
   rw [h1] at h
@@ -115,8 +115,8 @@ theorem no_bar_odd_normalised_step :
 `2 f(q)` agree (an additive step satisfies `f(xy) = f(x) + f(y)`, so `f(q²) = 2 f(q)`), then
 `f = 0`, over any commutative ring. -/
 theorem eq_zero_of_additive_step {R : Type*} [CommRing R] (f : R[T;T⁻¹])
-    (hf : ∀ n : ℤ, f n = 2 * f (2 * n)) : f = 0 := by
-  have hpow : ∀ (k : ℕ) (n : ℤ), f n = 2 ^ k * f (2 ^ k * n) := by
+    (hf : ∀ n : ℤ, f.coeff n = 2 * f.coeff (2 * n)) : f = 0 := by
+  have hpow : ∀ (k : ℕ) (n : ℤ), f.coeff n = 2 ^ k * f.coeff (2 ^ k * n) := by
     intro k
     induction k with
     | zero => intro n; simp
@@ -124,21 +124,21 @@ theorem eq_zero_of_additive_step {R : Type*} [CommRing R] (f : R[T;T⁻¹])
       intro n
       rw [ih n, hf (2 ^ k * n), pow_succ, pow_succ, ← mul_assoc, ← mul_assoc]
       congr 2; ring
-  ext n
+  refine AddMonoidAlgebra.ext (Finsupp.ext fun n => ?_)
   by_cases hn : n = 0
   · subst hn
     have h := hf 0
     rw [mul_zero] at h
-    show f 0 = 0
+    show f.coeff 0 = 0
     linear_combination -h
-  · obtain ⟨k, hk⟩ : ∃ k : ℕ, (2 : ℤ) ^ k * n ∉ f.support := by
+  · obtain ⟨k, hk⟩ : ∃ k : ℕ, (2 : ℤ) ^ k * n ∉ f.coeff.support := by
       by_contra hall
       push_neg at hall
       refine Set.infinite_of_injective_forall_mem (f := fun k : ℕ => (2 : ℤ) ^ k * n) ?_ hall
-        f.support.finite_toSet
+        f.coeff.support.finite_toSet
       intro a b hab
       exact pow_right_injective₀ (by norm_num) (by norm_num) (mul_right_cancel₀ hn hab)
-    show f n = 0
+    show f.coeff n = 0
     rw [hpow k n, Finsupp.notMem_support_iff.1 hk, mul_zero]
 
 end Laurent

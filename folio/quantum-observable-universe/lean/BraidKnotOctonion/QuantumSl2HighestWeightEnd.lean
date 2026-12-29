@@ -261,7 +261,7 @@ theorem hw_unique (hqi : q * qi = 1) (j : ℕ) (hj : j ≤ m)
       have h1 := dE_gv_rec q qi m c j hj h p (by omega)
       have h2 := hwB_rec q qi m j hqi (p := p) (by omega)
       have hA : IsUnit (qintOf q qi (m - p) * kap q qi m (j - 1 - p)) :=
-        (hint p (by omega)).mul (isUnit_of_mul_eq_one _ _ (kap_mul_kapInv q qi m hqi _))
+        (hint p (by omega)).mul (IsUnit.of_mul_eq_one (a := _) _ (kap_mul_kapInv q qi m hqi _))
       refine hA.mul_left_cancel ?_
       linear_combination hwB q qi m j 0 * h1 - c 0 * h2 - qintOf q qi (m - j + p + 1) * IH
   rw [smul_gv, hwV, smul_gv]
@@ -370,7 +370,7 @@ theorem InG_rSum (p r : ℕ) : InG m (p + r)
     (emb m m (rSum s si (irrepE (s ^ 2) (si ^ 2) m) (irrepF (s ^ 2) (si ^ 2) m) m)
       (vbN m p ⊗ₜ vbN m r)) := by
   unfold rSum
-  rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply]
+  rw [map_sum, LinearMap.coe_sum, Finset.sum_apply]
   refine InG_sum m _ _ fun n _ => ?_
   rw [map_smul, LinearMap.smul_apply, emb_tmul_apply]
   refine InG_smul m _ ?_
@@ -489,7 +489,7 @@ theorem crd_rSum_zero (y : V R m ⊗[R] V R m) (a : ℕ) :
   | zero => simp [crd]
   | tmul x z =>
     unfold rSum
-    rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply, crd_sum, Finset.sum_range_succ']
+    rw [map_sum, LinearMap.coe_sum, Finset.sum_apply, crd_sum, Finset.sum_range_succ']
     rw [Finset.sum_eq_zero, zero_add, rcoefOf_zero, one_smul, pow_zero, pow_zero, emb_tmul_apply,
       Module.End.one_apply, Module.End.one_apply]
     intro n _

@@ -20,9 +20,7 @@ variable {K : SSet.{u}} {n m : ℕ}
 
 variable {D : Type u}
 
-theorem sum_coords (t : simplex.{u} n) : ∑ i, coords t i = 1 := by
-  have h : ∑ i : Fin (n + 1), t.down.1 i = 1 := t.down.2
-  have := congrArg NNReal.toReal h
-  rwa [NNReal.coe_sum] at this
+theorem sum_coords (t : simplex.{u} n) : ∑ i, coords t i = 1 :=
+  TopCat.sum_coords t
 
 end SSet

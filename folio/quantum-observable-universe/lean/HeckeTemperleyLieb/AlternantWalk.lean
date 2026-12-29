@@ -20,7 +20,7 @@ step of content `c'` after a step of content `c` has the weight `u (c' − c)`.
 
 This is the combinatorial half of the Frobenius formula for the characters of the Hecke algebra.
 
--- Ref: [ram1991-frobenius-formula] A. Ram, *A Frobenius formula for the characters of the Hecke
+-- Ref: [ram1991] A. Ram, *A Frobenius formula for the characters of the Hecke
 -- algebras*, Invent. Math. 106 (1991), Thm. 4.14.
 -/
 

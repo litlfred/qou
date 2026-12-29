@@ -14,10 +14,10 @@
   "kind": "proof",
   "title": "Proof of the exact edge equations over the shape fields of $4_1$, $5_2$, $6_1$, $7_2$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
+    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields",
+    "papers/quantum-observable-universe/blocks/prop-gluing-criterion"
   ],
   "cites": [
-    "references/martelli2016",
     "references/neumann-zagier1985"
   ],
   "text": "hyperbolic-knot-shape-fields-proof.md",

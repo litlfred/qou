@@ -69,18 +69,27 @@ built from `cellularAlgQHarmonicForm triangleCycleCochain` (`cV : ℚ`). -/
 def cellularQHarmonicFormReal (cV : ℚ) : QOU.QHarmonicForm (Fin 3 × Bool) :=
   algQHarmonicFormToReal (cellularAlgQHarmonicForm triangleCycleCochain triangleHarmonicOne cV)
 
-/-- **Genuine non-toy inhabitant of `QOU.Boson`** (`cV = 0`, purely horizontal cellular harmonic
-1-cochain). -/
+/-- An inhabitant of `QOU.Boson` with eigenvalue `0`: the harmonic 1-cochain of the `3`-cycle,
+with no vertical part. -/
 def cellularBosonReal : QOU.Boson (Fin 3 × Bool) where
-  toQHarmonicForm := cellularQHarmonicFormReal 0
+  toQEigenform := (cellularQHarmonicFormReal 0).toQEigenform ⟨(0, true), by
+    simp [cellularQHarmonicFormReal, algQHarmonicFormToReal, cellularAlgQHarmonicForm,
+      triangleHarmonicOne]⟩
   purely_horizontal p := by
-    cases p.2 <;> simp [cellularQHarmonicFormReal, algQHarmonicFormToReal, cellularAlgQHarmonicForm]
+    cases p.2 <;> simp [QOU.QHarmonicForm.toQEigenform, cellularQHarmonicFormReal,
+      algQHarmonicFormToReal, cellularAlgQHarmonicForm]
 
-/-- **Genuine non-toy inhabitant of `QOU.Fermion`** (`cV = 1`, non-trivial Reeb-vertical harmonic
-mode paired with horizontal harmonic 1-cochain). -/
+/-- An inhabitant of `QOU.Fermion` with eigenvalue `2`: the alternating function on a two-point fibre.
+The graph Laplacian `f p - f p'` doubles it. -/
 def cellularFermionReal : QOU.Fermion (Fin 3 × Bool) where
-  toQHarmonicForm := cellularQHarmonicFormReal 1
-  vertical_nontrivial := ⟨(0, true), by
-    simp [cellularQHarmonicFormReal, algQHarmonicFormToReal, cellularAlgQHarmonicForm]⟩
+  total p := if p.2 then 1 else -1
+  horizontal _ := 0
+  vertical p := if p.2 then 1 else -1
+  decomp _ := (zero_add _).symm
+  q_laplacian p := (if p.2 then 1 else -1) - if !p.2 then 1 else -1
+  eigenvalue := 2
+  q_laplacian_eq p := by cases p.2 <;> norm_num
+  nontrivial := ⟨(0, true), by simp⟩
+  vertical_nontrivial := ⟨(0, true), by simp⟩
 
 end ConstructiveRRAndHodgeRealisations

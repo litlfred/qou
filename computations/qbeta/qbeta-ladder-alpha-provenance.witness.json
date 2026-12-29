@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_ladder_alpha_provenance_probe.py",
   "probe": "qbeta_ladder_alpha_provenance_probe",
   "bean": "qou-cds1",
   "question": "does prop:q-beta-spectral-bridge derive the ladder phase alpha = (z-1)h/2, as the precision-ladder block claims?",

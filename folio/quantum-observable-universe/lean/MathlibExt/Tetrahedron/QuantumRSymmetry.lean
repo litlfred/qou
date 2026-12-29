@@ -26,7 +26,8 @@ for its adjoint, and at `a = 0` both are a single term of the closed form.
 Every commutative ring with a unit `q`; `koy_gamma_eq_phi` divides by q-factorials and needs all
 `1 - q^{2n}`, `n ≥ 1`, to be units, as in `ℚ(q)`.
 
--- Ref: [kuniba-okado2012] eq. (2.20); [kuniba-okado-yamada2013] Thm 5.
+-- Ref: [kuniba-okado2012] eq. (2.20)
+-- Ref: [kuniba-okado-yamada2013] Thm 5.
 -/
 
 set_option autoImplicit false

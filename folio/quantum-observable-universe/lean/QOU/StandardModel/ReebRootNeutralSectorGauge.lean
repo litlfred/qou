@@ -3,9 +3,9 @@ import QOU.Core.ChargeStepRootGauge
 set_option autoImplicit false
 
 /-!
-# N29: what the charge step fixes does not depend on which primitive root is taken
+# N29: what the loop step fixes does not depend on which primitive root is taken
 
-Named choice N29 reads a root `ζ`, `ζ^Ω = 1`, of the charge step `χ_ζ` (weight `n` scaled by
+Named choice N29 reads a root `ζ`, `ζ^Ω = 1`, of the loop step `χ_ζ` (weight `n` scaled by
 `ζⁿ`). `QOU.Core.ChargeStepRootGauge` shows that two primitive `Ω`-th roots generate the same
 cyclic group of steps and that the step sees a weight only modulo `Ω`. This file adds the
 statement that makes the choice a gauge on everything the step is used for: the **fixed
@@ -35,7 +35,7 @@ open QOU.Core.ReebWeightGrading QOU.Core.ReebStepReadings
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 variable (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜]
 
-/-- On a homogeneous element of weight `n`, the charge step is the scalar `ζⁿ`. -/
+/-- On a homogeneous element of weight `n`, the loop step is the scalar `ζⁿ`. -/
 theorem chargeStep_of_mem (ζ : Rˣ) {n : ℤ} {a : A} (ha : a ∈ 𝒜 n) :
     chargeStep 𝒜 ζ a = ((ζ ^ n : Rˣ) : R) • a := by
   rw [chargeStep, step_apply, stepMap_of_mem 𝒜 _ ha]
@@ -49,7 +49,7 @@ theorem chargeStep_fixed_iff [NoZeroSMulDivisors R A] {Ω : ℕ} {ζ : Rˣ}
   constructor
   · intro h
     have h' : (((ζ ^ n : Rˣ) : R) - 1) • a = 0 := by rw [sub_smul, one_smul, h, sub_self]
-    rcases smul_eq_zero.mp h' with h'' | h''
+    rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h' with h'' | h''
     · exact Units.val_eq_one.mp (sub_eq_zero.mp h'')
     · exact absurd h'' ha0
   · intro h

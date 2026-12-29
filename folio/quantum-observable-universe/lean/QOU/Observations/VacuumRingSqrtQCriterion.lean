@@ -126,7 +126,7 @@ theorem loopSquare_iff_of_isDomain [IsDomain K] (δ : K) :
 
 /-- `q` is a unit of the aether ring, with inverse `qiRoot δ`. -/
 theorem qRoot_isUnit (δ : K) : IsUnit (qRoot δ) :=
-  isUnit_of_mul_eq_one _ (qiRoot δ) (by ext <;> simp [qRoot, qiRoot])
+  IsUnit.of_mul_eq_one (a := _) (qiRoot δ) (by ext <;> simp [qRoot, qiRoot])
 
 /-- The same criterion for the conjecture class `VacuumRingSqrtQ`. -/
 theorem vacuumRingSqrtQ_iff (δ : K) :
@@ -153,5 +153,88 @@ theorem not_vacuumRingSqrtQ_at_A_two :
   fun h => not_loopSquare_at_A_two ((vacuumRingSqrtQ_iff _).mp h)
 
 end Counterexample
+
+section Statement
+
+variable {K : Type*} [CommRing K]
+
+/-- Every square root of `q` has the form `t⁻¹ (q + ε)`, and every such element is one. -/
+theorem sq_eq_qRoot_iff (δ : K) (u : AetherExt K δ) :
+    u * u = qRoot δ ↔ ∃ ε t ti : K, ε * ε = 1 ∧ t * ti = 1 ∧ t * t = δ + 2 * ε ∧
+      u = AetherExt.ofBase K δ ti * (qRoot δ + AetherExt.ofBase K δ ε) := by
+  constructor
+  · intro hu
+    have h0 : u.fst * u.fst - u.snd * u.snd = 0 := by
+      simpa [qRoot] using congrArg AetherExt.fst hu
+    have h1 : u.fst * u.snd + u.snd * u.fst + δ * u.snd * u.snd = 1 := by
+      simpa [qRoot] using congrArg AetherExt.snd hu
+    refine ⟨(2 * u.fst + δ * u.snd) * u.fst, 2 * u.fst + δ * u.snd, u.snd, ?_, ?_, ?_, ?_⟩
+    · linear_combination
+        (2 * u.fst + δ * u.snd) ^ 2 * h0 + ((2 * u.fst + δ * u.snd) * u.snd + 1) * h1
+    · linear_combination h1
+    · linear_combination δ * h1
+    · ext
+      · simp only [AetherExt.ofBase, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, qRoot,
+          AetherExt.mul_fst, AetherExt.add_fst, AetherExt.add_snd]
+        linear_combination -u.fst * h1
+      · simp only [AetherExt.ofBase, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, qRoot,
+          AetherExt.mul_snd, AetherExt.add_fst, AetherExt.add_snd]
+        ring
+  · rintro ⟨ε, t, ti, hε, ht, htt, rfl⟩
+    ext
+    · simp only [AetherExt.ofBase, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, qRoot,
+        AetherExt.mul_fst, AetherExt.mul_snd, AetherExt.add_fst, AetherExt.add_snd]
+      linear_combination (ti * ti) * hε
+    · simp only [AetherExt.ofBase, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, qRoot,
+        AetherExt.mul_fst, AetherExt.mul_snd, AetherExt.add_fst, AetherExt.add_snd]
+      linear_combination -(ti * ti) * htt + (t * ti + 1) * ht
+
+/-- **When the aether ring contains a square root of `q`.** The two square identities, the
+criterion in the vacuum ring with the form of every square root, the case of a domain, the
+Kauffman loop value, and the value at `A = 2` over `ℚ`. -/
+theorem vacuum_ring_root_criterion (δ : K) :
+    ((1 + qRoot δ) * (1 + qRoot δ) = AetherExt.ofBase K δ (δ + 2) * qRoot δ ∧
+      (qRoot δ - 1) * (qRoot δ - 1) = AetherExt.ofBase K δ (δ - 2) * qRoot δ) ∧
+    (((∃ u : AetherExt K δ, u * u = qRoot δ) ↔
+        ∃ ε t ti : K, ε * ε = 1 ∧ t * ti = 1 ∧ t * t = δ + 2 * ε) ∧
+      ∀ u : AetherExt K δ, (u * u = qRoot δ ↔ ∃ ε t ti : K, ε * ε = 1 ∧ t * ti = 1 ∧
+        t * t = δ + 2 * ε ∧ u = AetherExt.ofBase K δ ti * (qRoot δ + AetherExt.ofBase K δ ε)) ∧
+        (u * u = qRoot δ → IsUnit u)) ∧
+    (IsDomain K →
+      (∀ ε : K, ε * ε = 1 → ε = 1 ∨ ε = -1) ∧
+      ((∃ u : AetherExt K δ, u * u = qRoot δ) ↔
+        ∃ b : K, b * b * (δ + 2) = 1 ∨ b * b * (δ - 2) = 1) ∧
+      ∀ b : K,
+        (b * b * (δ + 2) = 1 → (AetherExt.ofBase K δ b * (1 + qRoot δ)) *
+          (AetherExt.ofBase K δ b * (1 + qRoot δ)) = qRoot δ) ∧
+        (b * b * (δ - 2) = 1 → (AetherExt.ofBase K δ b * (qRoot δ - 1)) *
+          (AetherExt.ofBase K δ b * (qRoot δ - 1)) = qRoot δ)) ∧
+    (∀ A Ai : K, A * Ai = 1 → δ = -(A * A) - Ai * Ai →
+      (-(A * A)) * (-(A * A)) - δ * (-(A * A)) + 1 = 0 ∧
+        δ + 2 = -((A - Ai) * (A - Ai)) ∧ δ - 2 = -((A + Ai) * (A + Ai))) ∧
+    ((-17 / 4 : ℚ) = -(2 * 2) - 1 / 2 * (1 / 2) ∧
+      ¬ ∃ u : AetherExt ℚ (-17 / 4), u * u = qRoot (-17 / 4 : ℚ)) := by
+  have e1 : (1 + qRoot δ) * (1 + qRoot δ) = AetherExt.ofBase K δ (δ + 2) * qRoot δ := by
+    rw [map_add, map_ofNat]; exact one_add_sq (qRoot_relation δ)
+  have e2 : (qRoot δ - 1) * (qRoot δ - 1) = AetherExt.ofBase K δ (δ - 2) * qRoot δ := by
+    rw [map_sub, map_ofNat]; exact sub_one_sq (qRoot_relation δ)
+  refine ⟨⟨e1, e2⟩, ⟨(exists_mul_self_eq_qRoot_iff δ).trans ⟨fun h => h.1, fun h => ⟨h⟩⟩,
+    fun u => ⟨sq_eq_qRoot_iff δ u, fun h => ?_⟩⟩, fun _ => ⟨fun ε h => ?_, ?_, fun b =>
+      ⟨fun h => ?_, fun h => ?_⟩⟩, fun A Ai h hδ => ?_, by norm_num, ?_⟩
+  · exact isUnit_of_mul_isUnit_left (h ▸ qRoot_isUnit δ)
+  · exact mul_self_eq_one_iff.1 h
+  · exact (exists_mul_self_eq_qRoot_iff δ).trans (loopSquare_iff_of_isDomain δ)
+  · have hb := congrArg (AetherExt.ofBase K δ) h
+    rw [map_mul, map_mul, map_one] at hb
+    linear_combination (AetherExt.ofBase K δ b * AetherExt.ofBase K δ b) * e1 + qRoot δ * hb
+  · have hb := congrArg (AetherExt.ofBase K δ) h
+    rw [map_mul, map_mul, map_one] at hb
+    linear_combination (AetherExt.ofBase K δ b * AetherExt.ofBase K δ b) * e2 + qRoot δ * hb
+  · subst hδ
+    exact ⟨kauffman_root h, kauffman_add_two h, kauffman_sub_two h⟩
+  · rw [exists_mul_self_eq_qRoot_iff]
+    exact not_loopSquare_at_A_two
+
+end Statement
 
 end QOU.Observations.VacuumRingSqrtQCriterion

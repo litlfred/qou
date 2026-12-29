@@ -25,6 +25,8 @@ Archimedean step: T3 `solovay_kitaev`
 
 namespace QOU.InformationTheory
 
+open scoped commutatorElement
+
 /-- The Solovay–Kitaev theorem in abstract form. Let `ρ` be a homomorphism from a group into the unit
 ball of a normed ring, and `L n` the elements given by words of length at most `n`. Suppose that
 words form nets at every scale, and that every element at distance `δ ^ 2` from the identity is, up

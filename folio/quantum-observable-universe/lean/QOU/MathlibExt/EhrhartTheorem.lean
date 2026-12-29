@@ -228,7 +228,9 @@ theorem exists_count (S : Finset (Fin d → ℤ))
     exact (mem_interior_iff hS hc ht z).symm
 
 /-- **Ehrhart's theorem**: the number of lattice points of the `t`-fold dilate of a full-dimensional
-integral polytope in `ℝᵈ` is a polynomial of degree `d` in `t ≥ 1`. -/
+integral polytope in `ℝᵈ` is a polynomial of degree `d` in `t ≥ 1`.
+
+Cited result: beck-robins2015#theorem:3.8 -/
 theorem ehrhartTheorem (d : ℕ) : EhrhartTheorem d := fun S hS => by
   obtain ⟨p, hd, h, -⟩ := exists_count S hS
   exact ⟨p, hd, h⟩

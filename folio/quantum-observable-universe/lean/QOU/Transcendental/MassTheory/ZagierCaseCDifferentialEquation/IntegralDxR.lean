@@ -103,11 +103,13 @@ theorem integral_DxR {x : ℝ} (hx : x < 1 / 9) :
           (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1)).sub
           ((hasDerivAt_id t).const_mul 7)).add_const 1
         convert this using 1
+        · first | rfl | (funext y; simp only [Pi.add_apply, Pi.mul_apply, Pi.sub_apply, id]; ring)
         simp only [Pi.add_apply, id, Nat.cast_ofNat]
         ring
       have hd : HasDerivAt (fun t : ℝ => 12 * (t ^ 2 + t + 1)) (12 * (2 * t + 1)) t := by
         have := (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1).const_mul 12
         convert this using 1
+        · first | rfl | (funext y; simp only [Pi.add_apply, Pi.mul_apply, Pi.sub_apply, id]; ring)
         simp only [Pi.add_apply, id, Nat.cast_ofNat]
         ring
       have := hn.div hd (mul_ne_zero (by norm_num) h)

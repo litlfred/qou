@@ -519,7 +519,9 @@ def main() -> int:
         "muon": Q0_MUON_STR, "proton": Q0_PROTON_STR,
         "source": "computations/q-pinning-50-digit.witness.json (muon); "
                   "qou_substrate.constants.Q_50_DIGIT_STR (proton)"})
-    wb.save()
+    wb.save({"q0Anchor": "comparison", "q0AnchorReason": (
+        "evaluates at both the muon and the proton pin (data.q0_pins); "
+        "bean qou-6irj: the witness carries several q values, so the payload-first resolver cannot pick one; declared here")})
     print("\nwitness saved; all assertions passed.")
     return 0
 

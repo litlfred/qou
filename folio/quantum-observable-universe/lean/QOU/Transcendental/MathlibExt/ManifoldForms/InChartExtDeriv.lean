@@ -62,7 +62,9 @@ theorem inChart_extDeriv {r : WithTop ℕ∞} [IsManifold I r M] (hr : minSmooth
   change _root_.extDeriv (ω.inChart p) (extChartAt I p p)
     (fun i ↦ mfderiv I 𝓘(𝕜, E) (extChartAt I p) p
       (mfderiv 𝓘(𝕜, E) I (extChartAt I x₀).symm y (w i))) = _
-  rw [key, pullback_apply, hτ]
+  rw [key]
+  refine (pullback_apply _ _ _ _).trans ?_
+  rw [hτ]
   congr 1
   funext i
   exact DFunLike.congr_fun hD (w i)

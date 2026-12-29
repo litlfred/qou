@@ -105,7 +105,7 @@ the augmentation (`z = q`) or the Markov trace at `z_D` — and no third. -/
 theorem admissible_markov_param_iff {R : Type*} [CommRing R] [IsDomain R] {q zD : R} (z : R)
     (hq2 : q ^ 2 + 1 ≠ 0) (hD : IsZD q zD) :
     wtNumer q z = 0 ↔ z = q ∨ z = zD := by
-  rw [wtNumer_eq_zero_iff, second_root_eq_zD z (isRegular_of_ne_zero hq2).left hD]
+  rw [wtNumer_eq_zero_iff, second_root_eq_zD z (IsRegular.of_ne_zero hq2).left hD]
 
 /-! ### Ordered rings: exclusion of the coordinate-sum evaluation `z = 1` -/
 

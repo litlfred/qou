@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.LiftingDescent.GluedDeformation
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Twisted gauge equivalence: composition, inverses, and passage to a finer cover
 
@@ -27,7 +30,7 @@ open CategoryTheory Opposite TopologicalSpace CentralExtension.Cech MathlibExt.A
 
 variable {X : Type u} [TopologicalSpace X] {I J : Type w} {R : Type w} [CommRing R]
   {𝔞 : Ideal R} {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} R}
-  {U : I → Opens X} {D D' D'' : ∀ i, Deformation 𝔞 𝒪 (U i)}
+  {B : Set (Opens X)} {U : I → Opens X} {D D' D'' : ∀ i, Deformation 𝔞 𝒪 (U i) B}
 
 namespace LocalIso
 
@@ -156,12 +159,12 @@ end TwistedGaugeEquiv
 variable {W : J → Opens X} (ρ : J → I) (hρ : ∀ j, W j ⟶ U (ρ j))
 
 /-- A deformation over `V` restricts to a smaller open set. -/
-def Deformation.restrict {V V' : Opens X} (D : Deformation 𝔞 𝒪 V) (f : V' ⟶ V) :
-    Deformation 𝔞 𝒪 V' where
+def Deformation.restrict {V V' : Opens X} (D : Deformation 𝔞 𝒪 V B) (f : V' ⟶ V) :
+    Deformation 𝔞 𝒪 V' B where
   A := D.A
   π := D.π
   π_map := D.π_map
-  formal a := D.formal (a ≫ f)
+  formal hT a := D.formal hT (a ≫ f)
 
 /-- A gauge cochain restricts to a finer cover. -/
 def restrictCochain (b : GaugeCochain U fun i => (D i).gauges) :
@@ -175,6 +178,7 @@ def TwistedDeformation.restrict (G : TwistedDeformation U D) :
   ψ i j _ p q := G.ψ (ρ i) (ρ j) (p ≫ hρ i) (q ≫ hρ j)
   π_ψ i j _ p q := G.π_ψ (ρ i) (ρ j) (p ≫ hρ i) (q ≫ hρ j)
   map_ψ i j _ _ f p q := G.map_ψ (ρ i) (ρ j) f (p ≫ hρ i) (q ≫ hρ j)
+  ψ_injective i j _ p q := G.ψ_injective (ρ i) (ρ j) (p ≫ hρ i) (q ≫ hρ j)
   g i j k _ p q r := G.g (ρ i) (ρ j) (ρ k) (p ≫ hρ i) (q ≫ hρ j) (r ≫ hρ k)
   map_g i j k _ _ f p q r := G.map_g (ρ i) (ρ j) (ρ k) f (p ≫ hρ i) (q ≫ hρ j) (r ≫ hρ k)
   ψ_ψ i j k _ p q r := G.ψ_ψ (ρ i) (ρ j) (ρ k) (p ≫ hρ i) (q ≫ hρ j) (r ≫ hρ k)
@@ -190,5 +194,116 @@ def TwistedGaugeEquiv.restrict {G : TwistedDeformation U D} {G' : TwistedDeforma
   b := restrictCochain ρ hρ e.b
   ψ_θ i j _ p q := e.ψ_θ (ρ i) (ρ j) (p ≫ hρ i) (q ≫ hρ j)
   g_θ i j k _ p q r := e.g_θ (ρ i) (ρ j) (ρ k) (p ≫ hρ i) (q ≫ hρ j) (r ≫ hρ k)
+
+/-! ### Independence of the refinement map -/
+
+namespace TwistedDeformation
+
+variable (G : TwistedDeformation U D)
+
+theorem onGauge_onGauge (i j k : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (c : T ⟶ U k)
+    (u : (D k).gauges.obj (op T)) : G.onGauge i j a b (G.onGauge j k b c u) =
+      G.g i j k a b c * G.onGauge i k a c u * (G.g i j k a b c)⁻¹ :=
+  G.toTwistedGluing.φ_φ i j k a b c u
+
+theorem tetrahedron_gauge (i j k l : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (c : T ⟶ U k)
+    (d : T ⟶ U l) : G.g i j k a b c * G.g i k l a c d =
+      G.onGauge i j a b (G.g j k l b c d) * G.g i j l a b d :=
+  G.toTwistedGluing.tetrahedron i j k l a b c d
+
+/-- The gluing map from `D i` to itself is the conjugation by `g i i i`. -/
+theorem ψ_self (i : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (x : (D i).A.obj (op T)) :
+    G.ψ i i a a x = (D i).conj (G.g i i i a a a) x := by
+  have h : G.onGauge i i a a (G.g i i i a a a) = G.g i i i a a a :=
+    (mul_right_cancel (G.tetrahedron_gauge i i i i a a a a)).symm
+  refine G.ψ_injective i i a a ((G.ψ_ψ i i i a a a x).trans ?_)
+  rw [Deformation.conj_apply, map_mul, map_mul, ← G.val_onGauge, ← G.val_onGauge, map_inv, h]
+
+theorem ψ_bijective (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) :
+    Function.Bijective (G.ψ i j a b) := by
+  refine ⟨G.ψ_injective i j a b, fun y => ?_⟩
+  obtain ⟨x, hx⟩ := ((D i).conjEquiv (G.g i j i a b a * G.g i i i a a a)).surjective y
+  refine ⟨G.ψ j i b a x, (G.ψ_ψ i j i a b a x).trans (Eq.trans ?_ hx)⟩
+  rw [G.ψ_self]
+  change _ = (D i).val _ * x * (D i).val _
+  rw [mul_inv_rev, Deformation.val_mul, Deformation.val_mul, Deformation.conj_apply]
+  simp only [mul_assoc]
+
+variable {ρ} (ρ' : J → I) (hρ' : ∀ j, W j ⟶ U (ρ' j))
+
+/-- The local isomorphisms between the restrictions along two refinement maps. -/
+noncomputable def refineIso : LocalIso W (fun j => (D (ρ j)).restrict (hρ j))
+    (fun j => (D (ρ' j)).restrict (hρ' j)) where
+  θ j _ a := AlgEquiv.ofBijective (G.ψ (ρ' j) (ρ j) (a ≫ hρ' j) (a ≫ hρ j)) (G.ψ_bijective _ _ _ _)
+  π_θ j _ a := G.π_ψ (ρ' j) (ρ j) (a ≫ hρ' j) (a ≫ hρ j)
+  map_θ j _ _ f a := G.map_ψ (ρ' j) (ρ j) f (a ≫ hρ' j) (a ≫ hρ j)
+
+theorem refineIso_onGauge (i : J) ⦃T : Opens X⦄ (p : T ⟶ W i) (u : (D (ρ i)).gauges.obj (op T)) :
+    (G.refineIso hρ ρ' hρ').onGauge i p u =
+      G.onGauge (ρ' i) (ρ i) (p ≫ hρ' i) (p ≫ hρ i) u := rfl
+
+/-- The gauge cochain between the restrictions along two refinement maps. -/
+noncomputable def refineCochain :
+    GaugeCochain W fun j => ((D (ρ j)).restrict (hρ j)).gauges where
+  ev i j _ p q := (G.refineIso hρ ρ' hρ').symm.onGauge i p
+    (G.g (ρ' i) (ρ' j) (ρ j) (p ≫ hρ' i) (q ≫ hρ' j) (q ≫ hρ j) *
+      (G.g (ρ' i) (ρ i) (ρ j) (p ≫ hρ' i) (p ≫ hρ i) (q ≫ hρ j))⁻¹)
+  map_ev i j _ _ f p q := by
+    refine ((G.refineIso hρ ρ' hρ').symm.map_onGauge i f p _).trans (congrArg _ ?_)
+    rw [map_mul, map_inv]
+    exact congrArg₂ (fun u v => u * v⁻¹) (G.map_g _ _ _ f _ _ _) (G.map_g _ _ _ f _ _ _)
+
+theorem onGauge_refineCochain (i j : J) ⦃T : Opens X⦄ (p : T ⟶ W i) (q : T ⟶ W j) :
+    G.onGauge (ρ' i) (ρ i) (p ≫ hρ' i) (p ≫ hρ i) ((G.refineCochain hρ ρ' hρ').ev i j p q) =
+      G.g (ρ' i) (ρ' j) (ρ j) (p ≫ hρ' i) (q ≫ hρ' j) (q ≫ hρ j) *
+        (G.g (ρ' i) (ρ i) (ρ j) (p ≫ hρ' i) (p ≫ hρ i) (q ≫ hρ j))⁻¹ :=
+  (G.refineIso hρ ρ' hρ').onGauge_symm i p _
+
+private theorem refine_aux {Γ : Type*} [Group Γ] {P A c Y G₀ E F M N H K : Γ}
+    (t₁ : c * M = G₀ * F) (t₂ : A * M = K * N) (t₃ : P * E = H * N) (h : H * K⁻¹ = A * Y * A⁻¹) :
+    P = A * c⁻¹ * (c * Y * c⁻¹) * G₀ * (E * F⁻¹)⁻¹ := by
+  obtain rfl := eq_mul_inv_of_mul_eq t₃
+  obtain rfl := eq_mul_inv_of_mul_eq t₁.symm
+  obtain rfl := eq_mul_inv_of_mul_eq t₂.symm
+  obtain rfl : Y = A⁻¹ * (H * (A * M * N⁻¹)⁻¹) * A := by rw [h]; group
+  group
+
+/-- **The restriction to a finer cover does not depend on the refinement map**, up to twisted
+gauge equivalence. -/
+noncomputable def refineEquiv : TwistedGaugeEquiv (G.restrict ρ hρ) (G.restrict ρ' hρ') where
+  toLocalIso := G.refineIso hρ ρ' hρ'
+  b := G.refineCochain hρ ρ' hρ'
+  ψ_θ i j T p q x := by
+    refine Eq.trans ?_ (TwistedGaugeEquiv.θ_conj (G.refineIso hρ ρ' hρ') i p _ _).symm
+    rw [G.refineIso_onGauge, G.onGauge_refineCochain]
+    refine (G.ψ_ψ (ρ' i) (ρ' j) (ρ j) (p ≫ hρ' i) (q ≫ hρ' j) (q ≫ hρ j) x).trans ?_
+    refine Eq.trans ?_ (congrArg ((D (ρ' i)).conj _)
+      (G.ψ_ψ (ρ' i) (ρ i) (ρ j) (p ≫ hρ' i) (p ≫ hρ i) (q ≫ hρ j) x)).symm
+    generalize G.g (ρ' i) (ρ i) (ρ j) _ _ _ = v
+    rw [Deformation.conj_apply, mul_inv_rev, inv_inv, Deformation.val_mul, Deformation.val_mul]
+    simp only [mul_assoc]
+    rw [← mul_assoc ((D (ρ' i)).val v⁻¹), Deformation.val_inv_mul, one_mul,
+      ← mul_assoc ((D (ρ' i)).val v⁻¹), Deformation.val_inv_mul, one_mul]
+  g_θ i j k T p q r := by
+    let β : ∀ (i j : J) ⦃T : Opens X⦄ (_ : T ⟶ W i) (_ : T ⟶ W j), (D (ρ i)).gauges.obj (op T) :=
+      (G.refineCochain hρ ρ' hρ').ev
+    refine congrArg (D (ρ' i)).val (?_ : G.g (ρ' i) (ρ' j) (ρ' k) _ _ _ =
+      G.onGauge (ρ' i) (ρ i) (p ≫ hρ' i) (p ≫ hρ i) (β i j p q *
+        G.onGauge (ρ i) (ρ j) (p ≫ hρ i) (q ≫ hρ j) (β j k q r) *
+          G.g (ρ i) (ρ j) (ρ k) (p ≫ hρ i) (q ≫ hρ j) (r ≫ hρ k) * (β i k p r)⁻¹))
+    have t1 := G.tetrahedron_gauge (ρ' i) (ρ i) (ρ j) (ρ k) (p ≫ hρ' i) (p ≫ hρ i) (q ≫ hρ j)
+      (r ≫ hρ k)
+    have t2 := G.tetrahedron_gauge (ρ' i) (ρ' j) (ρ j) (ρ k) (p ≫ hρ' i) (q ≫ hρ' j) (q ≫ hρ j)
+      (r ≫ hρ k)
+    have t3 := G.tetrahedron_gauge (ρ' i) (ρ' j) (ρ' k) (ρ k) (p ≫ hρ' i) (q ≫ hρ' j) (r ≫ hρ' k)
+      (r ≫ hρ k)
+    have h := G.onGauge_onGauge (ρ' i) (ρ' j) (ρ j) (p ≫ hρ' i) (q ≫ hρ' j) (q ≫ hρ j)
+      ((G.refineCochain hρ ρ' hρ').ev j k q r)
+    rw [G.onGauge_refineCochain, map_mul, map_inv] at h
+    refine Eq.trans (refine_aux t1 t2 t3 h) ?_
+    rw [← G.onGauge_refineCochain hρ ρ' hρ' i j p q, ← G.onGauge_refineCochain hρ ρ' hρ' i k p r,
+      ← G.onGauge_onGauge, ← map_mul, ← map_mul, ← map_inv, ← map_mul]
+
+end TwistedDeformation
 
 end QOU.LiftingDescent

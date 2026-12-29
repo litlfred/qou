@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-no-volume-mass-element",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-volume-mass-element",
+  "kind": "proposition",
+  "title": "No Hecke element completes the mass to a vacuum volume scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-mass-element",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-volume-scale-not-mass",
+    "papers/quantum-observable-universe/blocks/prop-braid-trace-never-zero"
+  ],
+  "tags": [
+    "mass",
+    "hecke-algebra",
+    "markov-trace",
+    "hyperbolic-volume"
+  ],
+  "leanRef": "qou:QOU.Torsion.NoVolumeMassElement.mass_add_trace_ne",
+  "text": "no-volume-mass-element.md",
+  "provenance": "authored"
+}

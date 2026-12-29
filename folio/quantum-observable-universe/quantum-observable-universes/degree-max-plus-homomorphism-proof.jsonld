@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-degree-max-plus-homomorphism"
   ],
+  "leanRef": "qou:QOU.LeastAction.DegreeMaxPlus.degree_max_plus_homomorphism",
   "text": "degree-max-plus-homomorphism-proof.md",
   "provenance": "authored"
 }

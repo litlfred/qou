@@ -30,8 +30,8 @@ This script:
 
 DISCIPLINE: the candidate scalings (cos eigenphase, geometric tower,
 Li_2^q tower) are all canonical objects already in the framework
-(prop:q-beta-categorical-precision-ladder, conj:alpha-k-categorical-
-closure). Zero free parameters; each is evaluated, not fitted.
+(`q-beta-categorical-precision-ladder` (retired; record docs/audits/2026-10-11-retired-label-records.md §E), and the posited E_0
+towers, cf. prop:markov-prefactor-resummation). Zero free parameters; each is evaluated, not fitted.
 """
 from __future__ import annotations
 
@@ -131,7 +131,7 @@ def main() -> int:
     needed_factor = Q_codata / Q_A      # what the total scaling must be
     geom = 1 / (1 - hbar2)              # geometric tower 1/(1-ℏ²)
     li2q = 1 + (-li2q_symmetric(-hbar2, q))   # bounded Li_2^q tower
-    print("  CLOSED-FORM E_0 TOWER CANDIDATES (conj:alpha-k-categorical-closure):")
+    print("  CLOSED-FORM E_0 TOWER CANDIDATES (posited):")
     print(f"    needed total scaling Q_codata/Q_A = {mp.nstr(needed_factor, 12)}  (<1 ⟹ NEGATIVE correction)")
     print(f"    geometric 1/(1−ℏ²)               = {mp.nstr(geom, 12)}  (>1 ⟹ WRONG direction)")
     print(f"    Li_2^q 1+(−Li_2^q(−ℏ²))          = {mp.nstr(li2q, 12)}  ({'>1 WRONG dir' if li2q>1 else '<1 ok dir'})")

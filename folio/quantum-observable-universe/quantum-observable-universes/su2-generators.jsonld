@@ -24,7 +24,7 @@
   "defines": [
     "su2-generators"
   ],
-  "leanRef": "qou:QOU.StandardModel.Su2Generators",
+  "leanRef": "qou:QOU.Su2Generators",
   "text": "su2-generators.md",
   "leanSource": "su2-generators.lean",
   "provenance": "authored"

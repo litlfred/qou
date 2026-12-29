@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ihara-newton-identities",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ihara-newton-identities",
+  "kind": "proposition",
+  "title": "Newton's identities for the Ihara determinant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ihara-bass-formula",
+    "papers/quantum-observable-universe/blocks/prop-hashimoto-trace-walk-count"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ihara-newton-identities"
+  ],
+  "cites": [
+    "references/ihara1966",
+    "references/bass1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "ihara-zeta",
+    "non-backtracking",
+    "newton-identities",
+    "determinant"
+  ],
+  "leanRef": "qou:IharaBass.Graph.ihara_newton",
+  "text": "ihara-newton-identities.md",
+  "provenance": "authored"
+}

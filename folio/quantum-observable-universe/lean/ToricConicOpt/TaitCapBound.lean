@@ -4,23 +4,33 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.FinCases
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The Tait bond cap is the maximal size of a properly 3-edge-coloured graph
 
 `ToricConicOpt.FusionResonance.nTait A = min (A choose 2) (3 * (A / 2))` was introduced as a
-definition. This file proves the upper half of what it is meant to be: any simple graph on `A`
-vertices whose edges carry a proper colouring with three colours has at most `nTait A` edges.
+definition. This file proves that it is the maximal number of edges of a simple graph on `A`
+vertices with a proper colouring of the edges in three colours, for every `A` (`tait_cap`).
 
 A bond set is a finset `E` of two-element vertex sets, coloured by `c : Finset (Fin A) → Fin 3`;
-properness says two distinct bonds of the same colour share no vertex. Each colour class is then
-a matching, so it has at most `A / 2` bonds (`matching_two_mul_card_le`), and there are three
-colours; independently `E` lies in the two-element subsets, so `|E| ≤ A choose 2`.
+properness says two distinct bonds of the same colour share no vertex.
+
+*Upper bound.* Each colour class is a matching, so it has at most `A / 2` bonds
+(`matching_two_mul_card_le`), and there are three colours; independently `E` lies in the
+two-element subsets, so `|E| ≤ A choose 2`.
+
+*Attainment.* Induction in steps of four. For `A ≥ 4` one has `nTait (A + 4) = nTait A + 6`, and
+six is the number of edges of `K₄`, which is the union of three perfect matchings. So a witness
+on `A` vertices beside a separate `K₄` is a witness on `A + 4` vertices
+(`ThreeMatchings.beside`). The sizes `0, …, 7` are finite checks.
 
 Reading for the scorecard (identification versus choice, owner 2026-12-13): the identification is
 "a bond joins equal-colour ports, one port per colour per nucleon", which is exactly a proper
 3-edge-colouring. The remaining choice is saturation, that the ground state attains the bound.
-Attainment at the sizes used by the fusion table is `nTait_attained_four` and friends.
 -/
 
 set_option autoImplicit false
@@ -90,13 +100,12 @@ theorem card_le_nTait {A : ℕ} (E : Finset (Finset (Fin A)))
   rw [FusionResonance.nTait_eq_choose]
   exact le_min (card_le_choose_two E h2) (card_le_three_mul_half E h2 c hc)
 
-/-! ### Attainment at the sizes used by the fusion table
+/-! ### Witnesses on one to seven vertices
 
 Three explicit matchings `M₀, M₁, M₂` give a bond set `M₀ ∪ M₁ ∪ M₂` coloured by which matching a
-bond lies in. `K₄` attains the cap at `A = 4`; the bipartite circulant `aᵢ – b_{i+k}`, `k = 0, 1, 2`,
-attains it at `A = 6, 8, 10, 12`; an isolated vertex added to `K₄` attains it at `A = 5`, and to the
-circulants at `A = 9, 11`. Small cases: no bond at `A = 1`, one at `A = 2`, the triangle at `A = 3`,
-and `K₄` beside a triangle at `A = 7`. So the cap is attained for every `A ≤ 12`. -/
+bond lies in: no bond at `A = 1`, one at `A = 2`, the triangle at `A = 3`, `K₄` at `A = 4`, `K₄`
+with an isolated vertex at `A = 5`, the bipartite graph `aᵢ – b_{i+k}`, `k = 0, 1, 2`, at
+`A = 6`, and `K₄` beside a triangle at `A = 7`. -/
 
 /-- Colour of a bond: the index of the first of three matchings containing it. -/
 def colourOf {A : ℕ} (M₀ M₁ : Finset (Finset (Fin A))) (e : Finset (Fin A)) : Fin 3 :=
@@ -133,29 +142,6 @@ def circ6 : Finset (Finset (Fin 6)) := circ6M0 ∪ circ6M1 ∪ circ6M2
 theorem nTait_attained_six :
     (∀ e ∈ circ6, e.card = 2) ∧ ProperThreeColouring circ6 (colourOf circ6M0 circ6M1) ∧
       circ6.card = FusionResonance.nTait 6 := by
-  refine ⟨by decide +kernel, by unfold ProperThreeColouring; decide +kernel, by decide +kernel⟩
-
-def circ8M0 : Finset (Finset (Fin 8)) := {{0, 4}, {1, 5}, {2, 6}, {3, 7}}
-def circ8M1 : Finset (Finset (Fin 8)) := {{0, 5}, {1, 6}, {2, 7}, {3, 4}}
-def circ8M2 : Finset (Finset (Fin 8)) := {{0, 6}, {1, 7}, {2, 4}, {3, 5}}
-def circ8 : Finset (Finset (Fin 8)) := circ8M0 ∪ circ8M1 ∪ circ8M2
-
-/-- The bipartite circulant `aᵢ – b_(i+k mod 4)`, `k = 0, 1, 2`, attains the cap at `A = 8`. -/
-theorem nTait_attained_eight :
-    (∀ e ∈ circ8, e.card = 2) ∧ ProperThreeColouring circ8 (colourOf circ8M0 circ8M1) ∧
-      circ8.card = FusionResonance.nTait 8 := by
-  refine ⟨by decide +kernel, by unfold ProperThreeColouring; decide +kernel, by decide +kernel⟩
-
-def circ12M0 : Finset (Finset (Fin 12)) := {{0, 6}, {1, 7}, {2, 8}, {3, 9}, {4, 10}, {5, 11}}
-def circ12M1 : Finset (Finset (Fin 12)) := {{0, 7}, {1, 8}, {2, 9}, {3, 10}, {4, 11}, {5, 6}}
-def circ12M2 : Finset (Finset (Fin 12)) := {{0, 8}, {1, 9}, {2, 10}, {3, 11}, {4, 6}, {5, 7}}
-def circ12 : Finset (Finset (Fin 12)) := circ12M0 ∪ circ12M1 ∪ circ12M2
-
-set_option maxHeartbeats 2000000 in
-/-- The bipartite circulant `aᵢ – b_(i+k mod 6)`, `k = 0, 1, 2`, attains the cap at `A = 12`. -/
-theorem nTait_attained_twelve :
-    (∀ e ∈ circ12, e.card = 2) ∧ ProperThreeColouring circ12 (colourOf circ12M0 circ12M1) ∧
-      circ12.card = FusionResonance.nTait 12 := by
   refine ⟨by decide +kernel, by unfold ProperThreeColouring; decide +kernel, by decide +kernel⟩
 
 /-- No bond on one vertex: the cap `0` at `A = 1`. -/
@@ -196,40 +182,164 @@ theorem nTait_attained_seven :
       k4tri.card = FusionResonance.nTait 7 := by
   refine ⟨by decide +kernel, by unfold ProperThreeColouring; decide +kernel, by decide +kernel⟩
 
-/-- The circulant on `0..7` with the isolated vertex `8`: the cap `12` at `A = 9`. -/
-def circ8p1M0 : Finset (Finset (Fin 9)) := {{0, 4}, {1, 5}, {2, 6}, {3, 7}}
-def circ8p1M1 : Finset (Finset (Fin 9)) := {{0, 5}, {1, 6}, {2, 7}, {3, 4}}
-def circ8p1M2 : Finset (Finset (Fin 9)) := {{0, 6}, {1, 7}, {2, 4}, {3, 5}}
-def circ8p1 : Finset (Finset (Fin 9)) := circ8p1M0 ∪ circ8p1M1 ∪ circ8p1M2
+/-! ### Attainment for every number of vertices -/
 
-set_option maxHeartbeats 2000000 in
-theorem nTait_attained_nine :
-    (∀ e ∈ circ8p1, e.card = 2) ∧ ProperThreeColouring circ8p1 (colourOf circ8p1M0 circ8p1M1) ∧
-      circ8p1.card = FusionResonance.nTait 9 := by
-  refine ⟨by decide +kernel, by unfold ProperThreeColouring; decide +kernel, by decide +kernel⟩
+/-- Three pairwise disjoint families `M 0, M 1, M 2` of edges on `A` vertices, each of them a
+matching: the three colour classes of a properly coloured simple graph. -/
+structure ThreeMatchings (A : ℕ) (M : Fin 3 → Finset (Finset (Fin A))) : Prop where
+  two : ∀ k, ∀ e ∈ M k, e.card = 2
+  matching : ∀ k, ∀ e ∈ M k, ∀ f ∈ M k, e ≠ f → Disjoint e f
+  classes : ∀ k l, k ≠ l → Disjoint (M k) (M l)
 
-/-- The bipartite circulant `aᵢ – b_(i+k mod 5)`, `k = 0, 1, 2`: the cap `15` at `A = 10`. -/
-def circ10M0 : Finset (Finset (Fin 10)) := {{0, 5}, {1, 6}, {2, 7}, {3, 8}, {4, 9}}
-def circ10M1 : Finset (Finset (Fin 10)) := {{0, 6}, {1, 7}, {2, 8}, {3, 9}, {4, 5}}
-def circ10M2 : Finset (Finset (Fin 10)) := {{0, 7}, {1, 8}, {2, 9}, {3, 5}, {4, 6}}
-def circ10 : Finset (Finset (Fin 10)) := circ10M0 ∪ circ10M1 ∪ circ10M2
+/-- The union of three disjoint matchings, coloured by the matching an edge lies in, is a
+properly coloured graph whose number of edges is the sum of the three sizes. -/
+theorem ThreeMatchings.coloured {A : ℕ} {M : Fin 3 → Finset (Finset (Fin A))}
+    (h : ThreeMatchings A M) :
+    (∀ e ∈ M 0 ∪ M 1 ∪ M 2, e.card = 2) ∧
+      ProperThreeColouring (M 0 ∪ M 1 ∪ M 2) (colourOf (M 0) (M 1)) ∧
+      (M 0 ∪ M 1 ∪ M 2).card = ∑ k, (M k).card := by
+  have hc : ∀ k, ∀ e ∈ M k, colourOf (M 0) (M 1) e = k := by
+    intro k e he
+    have h0 : k ≠ 0 → e ∉ M 0 := fun hk h' => disjoint_left.1 (h.classes k 0 hk) he h'
+    have h1 : k ≠ 1 → e ∉ M 1 := fun hk h' => disjoint_left.1 (h.classes k 1 hk) he h'
+    fin_cases k
+    · simp only [Fin.zero_eta] at he
+      simp [colourOf, he]
+    · simp only [Fin.mk_one] at he
+      simp [colourOf, he, h0 (by decide)]
+    · simp [colourOf, h0 (by decide), h1 (by decide)]
+  have hm : ∀ e ∈ M 0 ∪ M 1 ∪ M 2, e ∈ M (colourOf (M 0) (M 1) e) := by
+    intro e he
+    simp only [mem_union] at he
+    rcases he with (he | he) | he <;> rw [hc _ e he] <;> exact he
+  refine ⟨fun e he => h.two _ e (hm e he), fun e he f hf hne hcol => ?_, ?_⟩
+  · exact h.matching _ e (hm e he) f (hcol ▸ hm f hf) hne
+  · rw [card_union_of_disjoint, card_union_of_disjoint (h.classes 0 1 (by decide)),
+      Fin.sum_univ_three]
+    exact disjoint_union_left.2 ⟨h.classes 0 2 (by decide), h.classes 1 2 (by decide)⟩
 
-set_option maxHeartbeats 2000000 in
-theorem nTait_attained_ten :
-    (∀ e ∈ circ10, e.card = 2) ∧ ProperThreeColouring circ10 (colourOf circ10M0 circ10M1) ∧
-      circ10.card = FusionResonance.nTait 10 := by
-  refine ⟨by decide +kernel, by unfold ProperThreeColouring; decide +kernel, by decide +kernel⟩
+/-- Two graphs side by side: `M` on the first `A` vertices and `N` on the last `B`. -/
+def beside {A B : ℕ} (M : Fin 3 → Finset (Finset (Fin A))) (N : Fin 3 → Finset (Finset (Fin B)))
+    (k : Fin 3) : Finset (Finset (Fin (A + B))) :=
+  (M k).map (mapEmbedding (Fin.castAddEmb B)).toEmbedding ∪
+    (N k).map (mapEmbedding (Fin.natAddEmb A)).toEmbedding
 
-/-- The same circulant with the isolated vertex `10`: the cap `15` at `A = 11`. -/
-def circ10p1M0 : Finset (Finset (Fin 11)) := {{0, 5}, {1, 6}, {2, 7}, {3, 8}, {4, 9}}
-def circ10p1M1 : Finset (Finset (Fin 11)) := {{0, 6}, {1, 7}, {2, 8}, {3, 9}, {4, 5}}
-def circ10p1M2 : Finset (Finset (Fin 11)) := {{0, 7}, {1, 8}, {2, 9}, {3, 5}, {4, 6}}
-def circ10p1 : Finset (Finset (Fin 11)) := circ10p1M0 ∪ circ10p1M1 ∪ circ10p1M2
+theorem disjoint_left_right {A B : ℕ} (e : Finset (Fin A)) (f : Finset (Fin B)) :
+    Disjoint (e.map (Fin.castAddEmb B)) (f.map (Fin.natAddEmb A)) := by
+  rw [disjoint_left]
+  intro x hx hy
+  obtain ⟨i, -, rfl⟩ := mem_map.1 hx
+  obtain ⟨j, -, hj⟩ := mem_map.1 hy
+  have := congrArg Fin.val hj
+  simp only [Fin.natAddEmb_apply, Fin.castAddEmb_apply, Fin.coe_natAdd, Fin.coe_castAdd] at this
+  omega
 
-set_option maxHeartbeats 2000000 in
-theorem nTait_attained_eleven :
-    (∀ e ∈ circ10p1, e.card = 2) ∧ ProperThreeColouring circ10p1 (colourOf circ10p1M0 circ10p1M1) ∧
-      circ10p1.card = FusionResonance.nTait 11 := by
-  refine ⟨by decide +kernel, by unfold ProperThreeColouring; decide +kernel, by decide +kernel⟩
+theorem mem_beside {A B : ℕ} {M : Fin 3 → Finset (Finset (Fin A))}
+    {N : Fin 3 → Finset (Finset (Fin B))} {k : Fin 3} {x : Finset (Fin (A + B))} :
+    x ∈ beside M N k ↔ (∃ e ∈ M k, e.map (Fin.castAddEmb B) = x) ∨
+      ∃ f ∈ N k, f.map (Fin.natAddEmb A) = x := by
+  simp only [beside, mem_union, mem_map]
+  rfl
+
+/-- Three matchings beside three matchings are three matchings, and the sizes add. -/
+theorem ThreeMatchings.beside {A B : ℕ} {M : Fin 3 → Finset (Finset (Fin A))}
+    {N : Fin 3 → Finset (Finset (Fin B))} (hM : ThreeMatchings A M) (hN : ThreeMatchings B N) :
+    ThreeMatchings (A + B) (beside M N) ∧
+      ∑ k, (TaitCapBound.beside M N k).card = ∑ k, (M k).card + ∑ k, (N k).card := by
+  have hne : ∀ k, ∀ e ∈ M k, ∀ f : Finset (Fin B),
+      e.map (Fin.castAddEmb B) ≠ f.map (Fin.natAddEmb A) := by
+    intro k e he f heq
+    have hd := disjoint_left_right e f
+    rw [← heq, disjoint_self_iff_empty, map_eq_empty] at hd
+    have := hM.two k e he
+    simp [hd] at this
+  refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
+  · intro k x hx
+    rcases mem_beside.1 hx with ⟨e, he, rfl⟩ | ⟨f, hf, rfl⟩
+    · rw [card_map, hM.two k e he]
+    · rw [card_map, hN.two k f hf]
+  · intro k x hx y hy hxy
+    rcases mem_beside.1 hx with ⟨e, he, rfl⟩ | ⟨e, he, rfl⟩ <;>
+      rcases mem_beside.1 hy with ⟨f, hf, rfl⟩ | ⟨f, hf, rfl⟩
+    · exact (disjoint_map _).2 (hM.matching k e he f hf fun h => hxy (by rw [h]))
+    · exact disjoint_left_right e f
+    · exact (disjoint_left_right f e).symm
+    · exact (disjoint_map _).2 (hN.matching k e he f hf fun h => hxy (by rw [h]))
+  · intro k l hkl
+    rw [disjoint_left]
+    intro x hx hy
+    rcases mem_beside.1 hx with ⟨e, he, rfl⟩ | ⟨e, he, rfl⟩ <;>
+      rcases mem_beside.1 hy with ⟨f, hf, h⟩ | ⟨f, hf, h⟩
+    · rw [map_inj] at h
+      exact disjoint_left.1 (hM.classes k l hkl) he (h ▸ hf)
+    · exact hne k e he f h.symm
+    · exact hne l f hf e h
+    · rw [map_inj] at h
+      exact disjoint_left.1 (hN.classes k l hkl) he (h ▸ hf)
+  · rw [← sum_add_distrib]
+    refine sum_congr rfl fun k _ => ?_
+    rw [TaitCapBound.beside, card_union_of_disjoint, card_map, card_map]
+    rw [disjoint_left]
+    intro x hx hy
+    obtain ⟨e, he, rfl⟩ := mem_map.1 hx
+    obtain ⟨f, -, h⟩ := mem_map.1 hy
+    exact hne k e he f h.symm
+
+/-- `K₄` as three perfect matchings. -/
+def k4Classes : Fin 3 → Finset (Finset (Fin 4)) := ![k4M₀, k4M₁, k4M₂]
+
+theorem k4Classes_threeMatchings : ThreeMatchings 4 k4Classes :=
+  ⟨by decide, by decide, by decide⟩
+
+/-- Four more vertices raise the cap by the six edges of `K₄`. -/
+theorem nTait_add_four {A : ℕ} (hA : 4 ≤ A) :
+    FusionResonance.nTait (A + 4) = FusionResonance.nTait A + 6 := by
+  have key : ∀ n : ℕ, 4 ≤ n → FusionResonance.nTait n = 3 * (n / 2) := by
+    intro n hn
+    refine min_eq_right ((Nat.le_div_iff_mul_le (by norm_num)).2 ?_)
+    have h1 : 3 * (n / 2) * 2 ≤ 3 * n := by omega
+    exact h1.trans (by rw [mul_comm]; exact Nat.mul_le_mul_left n (by omega))
+  rw [key _ hA, key _ (by omega)]
+  omega
+
+/-- For every `A` there are three disjoint matchings on `A` vertices with `nTait A` edges. -/
+theorem exists_threeMatchings : ∀ A : ℕ, ∃ M : Fin 3 → Finset (Finset (Fin A)),
+    ThreeMatchings A M ∧ ∑ k, (M k).card = FusionResonance.nTait A
+  | 0 => ⟨fun _ => ∅, ⟨by decide, by decide, by decide⟩, by decide⟩
+  | 1 => ⟨fun _ => ∅, ⟨by decide, by decide, by decide⟩, by decide⟩
+  | 2 => ⟨![two, ∅, ∅], ⟨by decide, by decide, by decide⟩, by decide⟩
+  | 3 => ⟨![triM₀, triM₁, triM₂], ⟨by decide, by decide, by decide⟩, by decide⟩
+  | 4 => ⟨k4Classes, k4Classes_threeMatchings, by decide⟩
+  | 5 => ⟨![k4p1M₀, k4p1M₁, k4p1M₂], ⟨by decide, by decide, by decide⟩, by decide⟩
+  | 6 => ⟨![circ6M0, circ6M1, circ6M2],
+      ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩, by decide +kernel⟩
+  | 7 => ⟨![k4triM₀, k4triM₁, k4triM₂],
+      ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩, by decide +kernel⟩
+  | A + 8 => by
+      obtain ⟨M, hM, hs⟩ := exists_threeMatchings (A + 4)
+      obtain ⟨h, hc⟩ := hM.beside k4Classes_threeMatchings
+      refine ⟨_, h, ?_⟩
+      rw [hc, hs, show A + 8 = A + 4 + 4 from rfl, nTait_add_four (A := A + 4) (by omega)]
+      rfl
+
+/-- **The Tait bond cap is the exact maximum.** For every `A`: in a properly 3-edge-coloured
+simple graph on `A` vertices each colour class has at most `A / 2` edges, so there are at most
+`3 * (A / 2)` edges, and there are at most `A choose 2`; hence at most `nTait A`. Some properly
+3-edge-coloured simple graph on `A` vertices has exactly `nTait A` edges. -/
+theorem tait_cap (A : ℕ) :
+    (∀ (E : Finset (Finset (Fin A))) (c : Finset (Fin A) → Fin 3), (∀ e ∈ E, e.card = 2) →
+      ProperThreeColouring E c →
+        (∀ k, (E.filter fun e => c e = k).card ≤ A / 2) ∧ E.card ≤ 3 * (A / 2) ∧
+          E.card ≤ A.choose 2 ∧ E.card ≤ FusionResonance.nTait A) ∧
+    ∃ (E : Finset (Finset (Fin A))) (c : Finset (Fin A) → Fin 3), (∀ e ∈ E, e.card = 2) ∧
+      ProperThreeColouring E c ∧ E.card = FusionResonance.nTait A := by
+  refine ⟨fun E c h2 hc => ⟨fun k => ?_, card_le_three_mul_half E h2 c hc,
+    card_le_choose_two E h2, card_le_nTait E h2 c hc⟩, ?_⟩
+  · refine matching_card_le _ (fun e he => h2 e (mem_filter.1 he).1) fun e he f hf hne => ?_
+    exact hc e (mem_filter.1 he).1 f (mem_filter.1 hf).1 hne
+      ((mem_filter.1 he).2.trans (mem_filter.1 hf).2.symm)
+  · obtain ⟨M, hM, hs⟩ := exists_threeMatchings A
+    obtain ⟨h2, hp, hcard⟩ := hM.coloured
+    exact ⟨_, _, h2, hp, hcard.trans hs⟩
 
 end ToricConicOpt.TaitCapBound

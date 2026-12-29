@@ -13,7 +13,7 @@ transport equation?
 Let `X = (id ⊗ c⁻¹(ε − χ_{s²}))Δ` be the Cartan left-invariant field and `h` the Haar state.
 
 * `haarState_cartan_div_free`: `h(X f) = 0` for every `f`.
-* `haarState_cartan_transport_energy`: for `c⁻¹ ≠ 0` and every `u`,
+* `haarState_cartan_transport_energy`: for a unit `c⁻¹` and every `u`,
   `h(X u · u) + h(u · X u) = c · h(X u · X u)`.
   The left side is the rate of change of the quadratic energy `h(u²)` along `u̇ = X u`.
   So the budget integrand is that energy rate, up to the step `c`.
@@ -47,9 +47,9 @@ namespace QOU.FluidDynamics.ModalTriad
 
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 
-section Field
+section CommRing
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- The Cartan left-invariant field `(id ⊗ c⁻¹(ε − χ_{s²}))Δ`. -/
 noncomputable abbrev cartanX (s : Kˣ) (cinv : K) : OqSU2 K q →ₗ[K] OqSU2 K q :=
@@ -63,21 +63,21 @@ theorem haarState_cartan_div_free (s : Kˣ) (cinv : K) (f : OqSU2 K q) :
 
 /-- **The Cartan budget integrand is the transport energy rate.** Along `u̇ = X u`,
     `h(X u · u) + h(u · X u) = c · h(X u · X u)`, with `c = (c⁻¹)⁻¹`. -/
-theorem haarState_cartan_transport_energy (s : Kˣ) (cinv : K) (hc : cinv ≠ 0)
+theorem haarState_cartan_transport_energy (s : Kˣ) (cinv : Kˣ)
     (u : OqSU2 K q) :
     haarState q (cartanX q s cinv u * u) + haarState q (u * cartanX q s cinv u) =
-      cinv⁻¹ * haarState q (cartanX q s cinv u * cartanX q s cinv u) := by
+      (↑cinv⁻¹ : K) * haarState q (cartanX q s cinv u * cartanX q s cinv u) := by
   rw [twisted_energy_budget (cartanX q s cinv)
       (torusScaleAlgHom q (s ^ 2) (s ^ 2)⁻¹).toLinearMap
       (fun f g => (cartanField q (s ^ 2) cinv f g).2) (haarState q)
       (haarState_cartan_div_free q s cinv) u]
   have hu : u - (torusScaleAlgHom q (s ^ 2) (s ^ 2)⁻¹).toLinearMap u =
-      cinv⁻¹ • cartanX q s cinv u := by
-    rw [(cartanField q (s ^ 2) cinv u u).1 u, smul_smul, inv_mul_cancel₀ hc, one_smul,
+      (↑cinv⁻¹ : K) • cartanX q s cinv u := by
+    rw [(cartanField q (s ^ 2) cinv u u).1 u, smul_smul, Units.inv_mul, one_smul,
       AlgHom.toLinearMap_apply]
   rw [hu, mul_smul_comm, map_smul, smul_eq_mul]
 
-end Field
+end CommRing
 
 section Ordered
 
@@ -88,9 +88,34 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
 theorem haarState_cartan_transport_dissipates (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1)
     (s : Kˣ) (cinv : K) (hc : 0 < cinv) (u : OqSU2 K q) (hu : compactStar q u = u) :
     haarState q (cartanX q s cinv u * u) + haarState q (u * cartanX q s cinv u) ≤ 0 := by
-  rw [haarState_cartan_transport_energy q s cinv hc.ne' u]
-  exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.2 hc.le)
+  refine (haarState_cartan_transport_energy q s (Units.mk0 cinv hc.ne') u).trans_le ?_
+  exact mul_nonpos_of_nonneg_of_nonpos (by simpa using hc.le)
     (haarState_cartan_nonpos q hq0 hq1 s cinv u hu)
+
+/-- **The energy budget of a twisted transport**, every item of `prop:twisted-transport-energy-budget`.
+(a) The exact budget. (b) The one-sided difference `c⁻¹(θ - 1)`. (c) The balanced difference. (d) On
+`O_q(SU(2))` with the Haar functional, the field `c⁻¹(1 - θ)` loses energy on self-adjoint elements. -/
+theorem twisted_transport_energy_budget {k A : Type*} [CommRing k] [Ring A] [Algebra k A]
+    (φ : A →ₗ[k] k) :
+    (∀ X θ : A →ₗ[k] A, (∀ f g, X (f * g) = X f * θ g + f * X g) → (∀ f, φ (X f) = 0) →
+      ∀ u, φ (X u * u) + φ (u * X u) = φ (X u * (u - θ u))) ∧
+    (∀ θ : A →ₐ[k] A, (∀ f, φ (θ f) = φ f) → ∀ c : kˣ, ∃ D : A →ₗ[k] A,
+      (∀ f, D f = ((c⁻¹ : kˣ) : k) • (θ f - f)) ∧ (∀ f g, D (f * g) = D f * θ g + f * D g) ∧
+      (∀ f, φ (D f) = 0) ∧ ∀ u, φ (D u * u) + φ (u * D u) = -(c : k) * φ (D u * D u)) ∧
+    (∀ θ : A ≃ₐ[k] A, (∀ f, φ (θ f) = φ f) → ∀ c : kˣ, ∃ C : A →ₗ[k] A,
+      (∀ f, C f = ((c⁻¹ : kˣ) : k) • (θ f - θ.symm f)) ∧ ∀ u, φ (C u * u) + φ (u * C u) = 0) ∧
+    (0 < (q : K) → (q : K) ≠ 1 → ∀ (s : Kˣ) (c : K), 0 < c → ∃ X : OqSU2 K q →ₗ[K] OqSU2 K q,
+      (∀ f, X f = c⁻¹ • (f - torusScaleAlgHom q (s ^ 2) (s ^ 2)⁻¹ f)) ∧
+      (∀ f, haarState q (X f) = 0) ∧
+      (∀ u, haarState q (X u * u) + haarState q (u * X u) = c * haarState q (X u * X u)) ∧
+      ∀ u, compactStar q u = u → haarState q (X u * u) + haarState q (u * X u) ≤ 0) := by
+  refine ⟨fun X θ hl hd u => twisted_energy_budget X θ hl φ hd u, fun θ hθ c => ⟨qDiff θ c,
+    qDiff_apply θ c, qDiff_leibniz θ c, qDiff_div_free θ c φ hθ, qDiff_energy_budget θ c φ hθ⟩,
+    fun θ hθ c => ⟨qCen θ c, qCen_apply θ c, qCen_energy_conserving θ c φ hθ⟩,
+    fun hq0 hq1 s c hc => ⟨cartanX q s c⁻¹, (cartanField q (s ^ 2) c⁻¹ 0 0).1,
+      haarState_cartan_div_free q s c⁻¹, fun u => ?_, fun u hu =>
+      haarState_cartan_transport_dissipates q hq0 hq1 s c⁻¹ (inv_pos.2 hc) u hu⟩⟩
+  simpa using haarState_cartan_transport_energy q s (Units.mk0 c⁻¹ (inv_ne_zero hc.ne')) u
 
 end Ordered
 

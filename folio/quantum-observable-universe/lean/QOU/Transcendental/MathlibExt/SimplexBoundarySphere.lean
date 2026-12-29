@@ -94,14 +94,14 @@ theorem nonempty_homeomorph_sphere :
     induction j using Fin.lastCases with
     | last =>
       refine ⟨EuclideanSpace.single 0 1, fun t => ?_⟩
-      simp only [bwd_last, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single_apply,
+      simp only [bwd_last, PiLp.add_apply, PiLp.smul_apply, PiLp.single_apply,
         smul_eq_mul, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
         Finset.mem_univ, if_true]
       ring
     | cast i =>
       refine ⟨-EuclideanSpace.single i 1, fun t => ?_⟩
       simp only [bwd_cast, PiLp.add_apply, PiLp.smul_apply, PiLp.neg_apply,
-        EuclideanSpace.single_apply, smul_eq_mul, if_true]
+        PiLp.single_apply, smul_eq_mul, if_true]
       ring
   have hclosed : IsClosed (K n) := by
     simp only [K, setOf_forall]
@@ -152,7 +152,7 @@ theorem nonempty_homeomorph_sphere :
       exact hx0 j
   have hbdd : Bornology.IsBounded (K n) := by
     rw [himg]
-    exact ((isCompact_stdSimplex _).image hfwd).isBounded
+    exact ((isCompact_stdSimplex _ _).image hfwd).isBounded
   have hne : (interior (K n)).Nonempty := ⟨0, by
     rw [hint]
     intro j

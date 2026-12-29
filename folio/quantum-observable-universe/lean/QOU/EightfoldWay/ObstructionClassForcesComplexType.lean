@@ -1,4 +1,6 @@
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.Abel
+import Mathlib.GroupTheory.QuotientGroup.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Group
@@ -63,11 +65,9 @@ acts on the Ptolemy variety exactly as `u ↦ u²`, the nontrivial automorphism 
 independently by snappy, whose enumeration quotients `H²` by the units of `ℤ/N` —
 at `N = 3` the units are `{1,2}` and `2 = -1`, which is why 27 classes present as 14.
 
-**NOT YET FORMALISED.**  The class is still carried as hypotheses here because turning
-the two derivations into Lean needs an explicit cocycle model over Mathlib's group theory,
-and the container that derived them could not restore a Mathlib cache to check it.  So
-this is a statement about what is now PROVED ON PAPER, not about what Lean has verified —
-the declarations below are unchanged and still assume the class.
+**Formalised elsewhere.** `ObstructionH2` proves both hypotheses for classes of cocycles, and
+`SelfDualProjectiveLift` proves the conclusion for representations with no class carried as
+data: a self-dual projective representation lifts. The declarations below keep the abstract form.
 
 Empirically consistent: for `4₁` at `n = 3`, obstruction class 0 has 6 solutions of which
 4 are self-dual, while the non-trivial class has 2 solutions and **none** are self-dual.
@@ -193,5 +193,64 @@ theorem obs_neg_of_inv {Z : Type*} [Group Z] (e : Z ≃* Multiplicative (ZMod 3)
   rw [map_inv]; rfl
 
 end CocycleModel
+
+section Classes
+
+variable (Γ A : Type*) [Group Γ] [AddCommGroup A]
+
+/-- The `2`-cocycles of `Γ` with values in `A`, on which `Γ` acts trivially. -/
+def twoCocycles : AddSubgroup (Γ → Γ → A) where
+  carrier := {c | ∀ g h k, c h k + c g (h * k) = c (g * h) k + c g h}
+  zero_mem' := fun _ _ _ => rfl
+  add_mem' {c d} hc hd := fun g h k => by
+    change c h k + d h k + (c g (h * k) + d g (h * k)) = c (g * h) k + d (g * h) k + (c g h + d g h)
+    rw [add_add_add_comm, hc, hd, add_add_add_comm]
+  neg_mem' {c} hc := fun g h k => by
+    change -c h k + -c g (h * k) = -c (g * h) k + -c g h
+    rw [← neg_add, ← neg_add, add_comm, add_comm (c g (h * k)), hc, add_comm]
+
+/-- The coboundary `b(g) + b(h) - b(g h)` of a function `b` on `Γ`. -/
+def coboundary : (Γ → A) →+ twoCocycles Γ A where
+  toFun b := ⟨fun g h => b g + b h - b (g * h), fun g h k => by simp only [mul_assoc]; abel⟩
+  map_zero' := Subtype.ext (funext fun _ => funext fun _ => by simp)
+  map_add' b b' := Subtype.ext (funext fun g => funext fun h => by
+    change b g + b' g + (b h + b' h) - (b (g * h) + b' (g * h)) = b g + b h - b (g * h) + (b' g + b' h - b' (g * h))
+    abel)
+
+/-- The second cohomology group of `Γ` with values in `A`, on which `Γ` acts trivially. -/
+abbrev HTwo : Type _ := twoCocycles Γ A ⧸ (coboundary Γ A).range
+
+end Classes
+
+/-- **Every item of `prop:obstruction-class-forces-complex-type`.** (1) Let duality negate the class in `ℤ/3` and let isomorphic
+representations have equal classes. A self-dual representation has class `0`, and a representation with a class that is not `0` is not
+isomorphic to its dual. (2) Let `Γ` act trivially on `ℤ/3`. If a `2`-cocycle `c` is cohomologous to `-c`, that is, if `c - (-c)` is a
+coboundary, then the class of `c` in `H²(Γ; ℤ/3)` is `0`: `c` is a coboundary. -/
+theorem obstruction_class_every_item :
+    (∀ {Rep : Type*} (Iso : Rep → Rep → Prop) (dual : Rep → Rep) (obs : Rep → ZMod 3), (∀ ρ, obs (dual ρ) = -obs ρ) →
+      (∀ ρ τ, Iso ρ τ → obs ρ = obs τ) → ∀ ρ, (Iso ρ (dual ρ) → obs ρ = 0) ∧ (obs ρ ≠ 0 → ¬ Iso ρ (dual ρ))) ∧
+    ∀ {Γ : Type*} [Group Γ] (c : twoCocycles Γ (ZMod 3)),
+      ((QuotientAddGroup.mk c : HTwo Γ (ZMod 3)) = QuotientAddGroup.mk (-c) ↔
+        ∃ b : Γ → ZMod 3, ∀ g h, c.1 g h - -c.1 g h = b g + b h - b (g * h)) ∧
+      ((QuotientAddGroup.mk c : HTwo Γ (ZMod 3)) = 0 ↔ ∃ b : Γ → ZMod 3, ∀ g h, c.1 g h = b g + b h - b (g * h)) ∧
+      ((QuotientAddGroup.mk c : HTwo Γ (ZMod 3)) = QuotientAddGroup.mk (-c) → (QuotientAddGroup.mk c : HTwo Γ (ZMod 3)) = 0) := by
+  refine ⟨fun Iso dual obs h1 h2 ρ => ?_, fun {Γ} _ c => ?_⟩
+  · have h : Iso ρ (dual ρ) → obs ρ = 0 := fun hi => eq_zero_of_eq_neg_zmod_three _ ((h2 _ _ hi).trans (h1 ρ))
+    exact ⟨h, fun h0 hi => h0 (h hi)⟩
+  · have key : ∀ d : twoCocycles Γ (ZMod 3), (QuotientAddGroup.mk d : HTwo Γ (ZMod 3)) = 0 ↔
+        ∃ b : Γ → ZMod 3, ∀ g h, d.1 g h = b g + b h - b (g * h) := fun d => by
+      rw [QuotientAddGroup.eq_zero_iff]
+      exact ⟨fun ⟨b, hb⟩ => ⟨b, fun g h => (congrFun (congrFun (congrArg Subtype.val hb) g) h).symm⟩,
+        fun ⟨b, hb⟩ => ⟨b, Subtype.ext (funext fun g => funext fun h => (hb g h).symm)⟩⟩
+    have e : (QuotientAddGroup.mk c : HTwo Γ (ZMod 3)) = QuotientAddGroup.mk (-c) ↔
+        (QuotientAddGroup.mk (c - -c) : HTwo Γ (ZMod 3)) = 0 := by
+      rw [QuotientAddGroup.mk_sub, sub_eq_zero]
+    have k1 := e.trans (key (c - -c))
+    refine ⟨k1, key c, fun h => (key c).2 ?_⟩
+    obtain ⟨b, hb⟩ := k1.1 h
+    refine ⟨fun g => -b g, fun g h => ?_⟩
+    have three : (3 : ZMod 3) = 0 := rfl
+    have hb' : c.1 g h - -c.1 g h = b g + b h - b (g * h) := hb g h
+    linear_combination -hb' + c.1 g h * three
 
 end QOU.Eightfold

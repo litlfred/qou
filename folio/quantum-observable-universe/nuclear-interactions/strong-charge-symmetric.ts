@@ -10,7 +10,7 @@ export default conjecture({
   label: "conj:strong-charge-symmetric",
   title: "The strong part of the binding is charge symmetric",
   lean: { ref: "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric" },
-  uses: [],
+  uses: ["prop:quantum-schur-weyl-duality"],
   tags: ["nuclear-binding"],
   authorNotes: [
     { kind: "status", date: "2026-12-13", body: "Owner card 2026-12-13 (13:03Z) \"Relabel (Recommended)\": the premise is recorded as an identification (the strong part is a weight-space readout) plus one named choice (the neutron-rich side of the placement). Charge symmetry of a readout is proved in `QOU/Nuclear/StrongChargeSymmetryFromWeightMirror.lean`; audit docs/audits/2026-12-13-g4-production-binding-identification-vs-choice.md." },

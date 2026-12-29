@@ -73,15 +73,6 @@ private lemma nonneg_of_pos_mul_nonneg
     have hneg : a * b < 0 := mul_neg_of_pos_of_neg ha h
     linarith
 
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases le_or_gt b 0 with h | h
-  · exfalso
-    have hnp : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le h
-    linarith
-  · exact h
-
 /-! ## Section 1: `N18` (`qou-68ys`) — Product Extensivity vs Kron–Schur & Markov–Kron Defects -/
 
 /-- Factorised product amplitude `(a ⊗ b)(u, v) = a(u) · b(v)` on `V₁ × V₂`. -/
@@ -218,7 +209,7 @@ theorem markov_kron_peel_defect_pos
     have hp : 0 < q ^ 2 + 1 := by linarith
     rw [sq]
     exact mul_pos hp hp
-  apply pos_of_pos_mul_pos hden_pos
+  refine pos_of_mul_pos_right ?_ hden_pos.le
   rw [hcyc]
   have _ := hq0
   linarith
@@ -286,7 +277,7 @@ theorem n43_radial_classes_ordering_and_window_discrimination
   have h4q2_pos : 0 < 4 * q ^ 2 := by linarith
   have h2q2_pos : 0 < 2 * q ^ 2 := by linarith
   have hqi_pos : 0 < qi := by
-    apply pos_of_pos_mul_pos hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [hq]
     exact h1
   have hd_pos : 0 < q + qi := by linarith
@@ -295,7 +286,7 @@ theorem n43_radial_classes_ordering_and_window_discrimination
     have heq : (4 * q ^ 2) * (C_raw - D_Thomas) = q - 1 := by
       linear_combination 2 * hCr - hDT
     have hsub : 0 < C_raw - D_Thomas := by
-      apply pos_of_pos_mul_pos h4q2_pos
+      refine pos_of_mul_pos_right ?_ h4q2_pos.le
       rw [heq]
       exact hqm1_pos
     linarith
@@ -310,7 +301,7 @@ theorem n43_radial_classes_ordering_and_window_discrimination
     have hrhs_pos : 0 < (q - 1) ^ 2 * (2 * q ^ 2 + q + 1) :=
       mul_pos (by rw [sq]; exact mul_pos hqm1_pos hqm1_pos) (by linarith)
     have hsub : 0 < C_curl - C_raw := by
-      apply pos_of_pos_mul_pos hfac_pos
+      refine pos_of_mul_pos_right ?_ hfac_pos.le
       rw [heq]
       exact hrhs_pos
     linarith
@@ -323,7 +314,7 @@ theorem n43_radial_classes_ordering_and_window_discrimination
       rw [show (q - 1) ^ 3 = (q - 1) * ((q - 1) * (q - 1)) by ring]
       exact mul_pos hqm1_pos (mul_pos hqm1_pos hqm1_pos)
     have hsub : 0 < C_kin - C_curl := by
-      apply pos_of_pos_mul_pos hfac_pos
+      refine pos_of_mul_pos_right ?_ hfac_pos.le
       rw [heq]
       exact hrhs_pos
     linarith
@@ -339,13 +330,13 @@ theorem n43_radial_classes_ordering_and_window_discrimination
       linear_combination -16 * hρ_sq
     have hsq_nn : 0 ≤ (q ^ 2 - 1) ^ 2 := sq_nonneg (q ^ 2 - 1)
     have hprod : 0 < (5 - 4 * ρ) * (5 + 4 * ρ) := by
-      apply pos_of_pos_mul_pos hq4p1_pos
+      refine pos_of_mul_pos_right ?_ hq4p1_pos.le
       rw [hρ_hi_eq]
       linarith
     have hsum_pos : 0 < 5 + 4 * ρ := by linarith
     have hcomm : (5 + 4 * ρ) * (5 - 4 * ρ) = (5 - 4 * ρ) * (5 + 4 * ρ) := by ring
     rw [← hcomm] at hprod
-    have hsub : 0 < 5 - 4 * ρ := pos_of_pos_mul_pos hsum_pos hprod
+    have hsub : 0 < 5 - 4 * ρ := pos_of_mul_pos_right hprod hsum_pos.le
     linarith
   have hρ_lo : 6 < 5 * ρ := by
     have hρ_lo_eq :
@@ -361,14 +352,14 @@ theorem n43_radial_classes_ordering_and_window_discrimination
       have hnn : 0 ≤ (111 - 100 * q) * (111 + 100 * q) := mul_nonneg (by linarith) (by linarith)
       linarith
     have hprod : 0 < (5 * ρ - 6) * (5 * ρ + 6) := by
-      apply pos_of_pos_mul_pos (by linarith : 0 < 2 * (q ^ 4 + 1))
+      refine pos_of_mul_pos_right ?_ (le_of_lt (by linarith : 0 < 2 * (q ^ 4 + 1)))
       rw [hρ_lo_eq]
       have hp1 : 0 < (3 - 2 * q ^ 2) * (11 * q ^ 2 - 7) := mul_pos (by linarith) (by linarith)
       linarith
     have hsum_pos : 0 < 5 * ρ + 6 := by linarith
     have hcomm : (5 * ρ + 6) * (5 * ρ - 6) = (5 * ρ - 6) * (5 * ρ + 6) := by ring
     rw [← hcomm] at hprod
-    have hsub : 0 < 5 * ρ - 6 := pos_of_pos_mul_pos hsum_pos hprod
+    have hsub : 0 < 5 * ρ - 6 := pos_of_mul_pos_right hprod hsum_pos.le
     linarith
   -- 4. C_kin < C_K and 5. C_K < κ_kin
   have hlt4 : C_kin < C_K := by
@@ -588,12 +579,12 @@ theorem c2_cleared_form_factors_signs
     rw [show q ^ 3 = q * (q * q) by ring]
     exact mul_pos hq0 (mul_pos hq0 hq0)
   have hF1_pos : 0 < F₁ := by
-    apply pos_of_pos_mul_pos hden2
+    refine pos_of_mul_pos_right ?_ hden2.le
     rw [hF1]
     exact mul_pos hq3 (by linarith)
   have hF2_neg : F₂_ext < 0 := by
     have hneg_pos : 0 < -F₂_ext := by
-      apply pos_of_pos_mul_pos hden3
+      refine pos_of_mul_pos_right ?_ hden3.le
       have heq : (q ^ 2 + 1) ^ 3 * (-F₂_ext) = q := by linear_combination -hF2
       rw [heq]
       exact hq0

@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:bring-figure-eight-depth-2-witness",
   title:
     "Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness)",
-  lean: { ref: "qou:BraidKnotOctonion.BringFigureEightDepth2Witness", validation: "stub" },
+  lean: { ref: "qou:QOU.BraidKnot.BringFigureEightDepth2Witness", validation: "stub" },
   computation: {
     engine: "mpmath",
     script: "computations/gb_depth_period_bring_fig8.py",
@@ -15,6 +15,7 @@ export default conjecture({
   uses: [
     "conj:gb-depth-period-correspondence",
     "def:brings-coordinate-ring",
+    "thm:complex-volume-finite-volume",
   ],
   cites: [
     "thurston1978",
@@ -22,7 +23,6 @@ export default conjecture({
     "bloch2000",
     "suslin1991",
     "kashaev1997",
-    "neumann2004",
   ],
   tags: [
     "depth-2",

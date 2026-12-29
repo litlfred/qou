@@ -637,12 +637,12 @@ def CoboundAnnulus (P Q : Polygon ℝ (Fin 3 → ℝ)) : Prop :=
 variable (w : BraidWord 2) (hw : endPerm w = 1)
 
 include hw in
-lemma period_eq_one (r : Fin 2) : period w r = 1 := by
+lemma period_of_pure (r : Fin 2) : period w r = 1 := by
   unfold period; rw [hw, Equiv.Perm.coe_one]; exact Function.minimalPeriod_id
 
 include hw in
 lemma closureComp_card (r : Fin 2) : (closureComp w r).n + 1 = passLen w := by
-  rw [closureComp_N, period_eq_one w hw, one_mul]
+  rw [closureComp_N, period_of_pure w hw, one_mul]
 
 include hw in
 lemma closureComp_v_eq (r : Fin 2) (k : Fin (passLen w)) :

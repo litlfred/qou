@@ -9,6 +9,9 @@ import MathlibExt.KummerAdams
 import Mathlib.RingTheory.DividedPowers.RatAlgebra
 import Mathlib.RingTheory.PowerSeries.WellKnown
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The `SL₂(ℤ)` divided-power tower and the Eisenstein period cocycle
 
@@ -121,7 +124,7 @@ lemma mem_top_pol (P : Pol) : P ∈ (⊤ : Ideal Pol) := Submodule.mem_top
 noncomputable def dp (w i : ℕ) : Pol := dpPol.dpow i (X 0) * dpPol.dpow (w - i) (X 1)
 
 /-- The divided-power lattice `Γ^w(ℤ²)`: the `ℤ`-span of the `dp w i`, `i ≤ w`. -/
-def lattice (w : ℕ) : Submodule ℤ Pol := Submodule.span ℤ {P | ∃ i ≤ w, P = dp w i}
+noncomputable def lattice (w : ℕ) : Submodule ℤ Pol := Submodule.span ℤ {P | ∃ i ≤ w, P = dp w i}
 
 lemma dp_mem (w i : ℕ) (hi : i ≤ w) : dp w i ∈ lattice w :=
   Submodule.subset_span ⟨i, hi, rfl⟩
@@ -589,26 +592,26 @@ open Finset QuantumModular
 
 section BernoulliValues
 
-theorem bernoulli'_five : bernoulli' 5 = 0 := bernoulli'_odd_eq_zero (by decide) (by norm_num)
+theorem bernoulli'_five : bernoulli' 5 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 theorem bernoulli'_six : bernoulli' 6 = 1 / 42 := by
   rw [bernoulli'_def]
   simp only [sum_range_succ, sum_range_zero, bernoulli'_zero, bernoulli'_one, bernoulli'_two,
     bernoulli'_three, bernoulli'_four, bernoulli'_five]
   norm_num [Nat.choose]
-theorem bernoulli'_seven : bernoulli' 7 = 0 := bernoulli'_odd_eq_zero (by decide) (by norm_num)
+theorem bernoulli'_seven : bernoulli' 7 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 theorem bernoulli'_eight : bernoulli' 8 = -1 / 30 := by
   rw [bernoulli'_def]
   simp only [sum_range_succ, sum_range_zero, bernoulli'_zero, bernoulli'_one, bernoulli'_two,
     bernoulli'_three, bernoulli'_four, bernoulli'_five, bernoulli'_six, bernoulli'_seven]
   norm_num [Nat.choose]
-theorem bernoulli'_nine : bernoulli' 9 = 0 := bernoulli'_odd_eq_zero (by decide) (by norm_num)
+theorem bernoulli'_nine : bernoulli' 9 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 theorem bernoulli'_ten : bernoulli' 10 = 5 / 66 := by
   rw [bernoulli'_def]
   simp only [sum_range_succ, sum_range_zero, bernoulli'_zero, bernoulli'_one, bernoulli'_two,
     bernoulli'_three, bernoulli'_four, bernoulli'_five, bernoulli'_six, bernoulli'_seven,
     bernoulli'_eight, bernoulli'_nine]
   norm_num [Nat.choose]
-theorem bernoulli'_eleven : bernoulli' 11 = 0 := bernoulli'_odd_eq_zero (by decide) (by norm_num)
+theorem bernoulli'_eleven : bernoulli' 11 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 theorem bernoulli'_twelve : bernoulli' 12 = -691 / 2730 := by
   rw [bernoulli'_def]
   simp only [sum_range_succ, sum_range_zero, bernoulli'_zero, bernoulli'_one, bernoulli'_two,
@@ -678,9 +681,9 @@ lemma bernoulli_mul_eq_zero_of_odd {k n : ℕ} (hk : Even k) (hk4 : 4 ≤ k) (hn
   · have hodd : Odd (k - 1) := by
       obtain ⟨j, rfl⟩ := hk; exact ⟨j - 1, by omega⟩
     rw [bernoulli_eq_bernoulli'_of_ne_one (n := k - 1) (by omega),
-      bernoulli'_odd_eq_zero hodd (by omega), mul_zero]
+      bernoulli'_eq_zero_of_odd hodd (by omega), mul_zero]
   · have : 1 < n := by obtain ⟨j, rfl⟩ := ho; omega
-    rw [bernoulli_eq_bernoulli'_of_ne_one h1, bernoulli'_odd_eq_zero ho this, zero_mul]
+    rw [bernoulli_eq_bernoulli'_of_ne_one h1, bernoulli'_eq_zero_of_odd ho this, zero_mul]
 
 lemma eisCoeff_symm (k n : ℕ) (hn : n ≤ k) : eisCoeff k (k - n) = eisCoeff k n := by
   simp only [eisCoeff, Nat.sub_sub_self hn]; ring
@@ -890,7 +893,7 @@ lemma beta_three_term (a b c : ℚ) (habc : a + b + c = 0) :
 
 lemma bernoulli_pred_eq_zero {k : ℕ} (hk : Even k) (hk4 : 4 ≤ k) : bernoulli (k - 1) = 0 := by
   have hodd : Odd (k - 1) := by obtain ⟨j, rfl⟩ := hk; exact ⟨j - 1, by omega⟩
-  rw [bernoulli_eq_bernoulli'_of_ne_one (by omega), bernoulli'_odd_eq_zero hodd (by omega)]
+  rw [bernoulli_eq_bernoulli'_of_ne_one (by omega), bernoulli'_eq_zero_of_odd hodd (by omega)]
 
 /-- **The cyclic identity** `a G_k(b, c) + b G_k(c, a) + c G_k(a, b) = 0` for `a + b + c = 0`
 and every even `k ≥ 4`: the degree-`(k+1)` coefficient of `beta_three_term`. -/

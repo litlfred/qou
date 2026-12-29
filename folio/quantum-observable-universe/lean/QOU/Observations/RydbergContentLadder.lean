@@ -10,6 +10,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.FinCases
+import QOU.Core.RingInverse
 
 /-!
 # QOU.Observations.RydbergContentLadder — where an exact `n²` lives in the Hecke setting
@@ -58,10 +59,6 @@ namespace QOU.Observations.RydbergContentLadder
 open Finset
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- `Ring.inverse a = b` once `a * b = 1`. -/
-private lemma inv_eq {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Rˣ)
 
 /-- `Ring.inverse` is injective at a unit (in a nontrivial ring). -/
 private lemma eq_of_inverse_eq {R : Type*} [CommRing R] [Nontrivial R] {a b : R} (hb : IsUnit b)
@@ -138,7 +135,7 @@ theorem rydberg_ratio_of_pauli (κ : K) (hκ : IsUnit κ) (E : ℕ → K)
   rw [rydberg_of_pauli κ E pauli n hn hu, rydberg_of_pauli κ E pauli 1 le_rfl (by simp)]
   have hk : κ * Ring.inverse κ = 1 := Ring.mul_inverse_cancel κ hκ
   rw [show Ring.inverse (-κ * Ring.inverse (((1 : ℕ) : K) ^ 2)) = -Ring.inverse κ from
-    inv_eq (by push_cast; simp only [one_pow, Ring.inverse_one]; linear_combination hk)]
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by push_cast; simp only [one_pow, Ring.inverse_one]; linear_combination hk)]
   linear_combination Ring.inverse ((n : K) ^ 2) * hk
 
 /-- **No-go for the quantum-dimension route.**  The quantum-dimension ladder
@@ -226,7 +223,7 @@ representation by the scalar `q^{2 c}`, and its integer exponent `c` satisfies
 is the dimension of the `sl₂` irrep, and every `n ≥ 1` occurs. -/
 theorem murphyProd_twoRow_pauli {F : Type*} [Field F] (q : F) (hq0 : q ≠ 0)
     (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (a b n : ℕ) (hab : b ≤ a)
-    (hN : (YoungDiagram.ofRowLens [a, b] (by simpa using hab)).cells.card = n + 1) :
+    (hN : (YoungDiagram.ofRowLens [a, b] (List.sortedGE_iff_pairwise.mpr (by simpa using hab))).cells.card = n + 1) :
     QOU.SchurWeyl.SeminormalRep.seminormalRep q hq0 hq2 n hN
         (QOU.SchurWeyl.murphyProd F q q⁻¹ n n)
       = (q ^ (2 * contentSum a b)) • (1 : Matrix _ _ F)
@@ -399,8 +396,8 @@ theorem scaleEnergy_at_min {K' : Type*} [CommRing K'] (K κ : K') (h2 : IsUnit (
   set cI := Ring.inverse κ
   clear_value tI kI cI
   rw [← Ring.inverse_pow,
-    inv_eq (b := κ * tI * kI) (by linear_combination K * cI * kI * κ * ht + cI * κ * hk + hc),
-    inv_eq (b := tI ^ 2 * kI) (by linear_combination K * kI * (2 * tI + 1) * ht + hk)]
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (b := κ * tI * kI) (by linear_combination K * cI * kI * κ * ht + cI * κ * hk + hc),
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (b := tI ^ 2 * kI) (by linear_combination K * kI * (2 * tI + 1) * ht + hk)]
   linear_combination κ ^ 2 * tI ^ 2 * kI * hk + κ ^ 2 * tI * kI * ht
 
 /-- **Rydberg from scale balance.**  With the degree `−2` coefficient `τ (4C + 1)` of the
@@ -437,8 +434,8 @@ theorem fock_coulomb_eigenvalue {K' : Type*} [CommRing K'] [LinearOrder K']
   have h2 : ω * n = 1 := by
     have hp : 0 < ω * n := mul_pos hω hnpos
     nlinarith [h1, hp]
-  refine ⟨(inv_eq (by linear_combination h2)).symm, ?_⟩
-  rw [inv_eq (b := ω ^ 2) (by linear_combination (ω * n + 1) * h2)]
+  refine ⟨(QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination h2)).symm, ?_⟩
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (b := ω ^ 2) (by linear_combination (ω * n + 1) * h2)]
 
 /-- **Statement of `prop:rydberg-scale-balance`.**  Let `J : Fin 3 → R` in a `k`-algebra `R`
 (for instance `R = End(V_j)`) have Casimir `Σ J_a² = C = j(j+1)`, and let `n = 2j + 1`.

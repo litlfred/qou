@@ -11,6 +11,7 @@ import BraidKnotOctonion.RegularRepBlockTrace
 import BraidKnotOctonion.OVTopAssembly
 import BraidKnotOctonion.SnIsotypicSpechtSplitInstance
 
+
 /-!
 # Piece A: Specht Module Character Evaluation
 
@@ -66,7 +67,12 @@ theorem trace_centralC2_specht_module (μ : YoungDiagram) :
         Submodule.coe_smul,
         centralC2_acts_by_contentSqSum (k := k) μ (x : Specht.Mtab (k := k) μ) x.2,
         ← Int.cast_smul_eq_zsmul k]
-  rw [hg, map_smul, LinearMap.trace_id, smul_eq_mul]
+  rw [hg, map_smul]
+  simp only [smul_eq_mul]
+  rw [mul_eq_mul_left_iff]
+  left
+  convert LinearMap.trace_id k (SpechtSubmodule (k := k) μ)
+  exact Module.Free.of_divisionRing k (SpechtSubmodule (k := k) μ)
 
 /-- The central element `C_2` evaluated on the full group algebra is given by 
 a sum of dimensions and squared contents, bridging representation theory to hooks. -/
@@ -125,14 +131,14 @@ theorem centralC2_trace_specht_and_regular :
 Here we state the equivalence between the representation-theoretic evaluation
 and the combinatorial formula `sumSqHooks_eq_sumSqContents_add_sq`. 
 The list `l` corresponds to the row lengths of the partition. -/
-lemma pieceA_hook_sq_eq_content_sq_add_n_sq (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+lemma pieceA_hook_sq_eq_content_sq_add_n_sq (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     IdentityI.sumSqHooks l = IdentityI.sumSqContents l + (IdentityI.sz l : ℤ) ^ 2 :=
   -- The combinatorial route already proves this outright (the representation-theoretic
   -- trace route and the combinatorial route converge on the same identity).
   IdentityI.sumSqHooks_eq_sumSqContents_add_sq l hl
 
 /-- Subtracting the sum of squared contents and squared size from the sum of squared hooks yields zero. -/
-theorem pieceA_hook_sq_sub_content_sq_add_n_sq_eq_zero (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem pieceA_hook_sq_sub_content_sq_add_n_sq_eq_zero (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     IdentityI.sumSqHooks l - (IdentityI.sumSqContents l + (IdentityI.sz l : ℤ) ^ 2) = 0 := by
   rw [pieceA_hook_sq_eq_content_sq_add_n_sq l hl, sub_self]
 

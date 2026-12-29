@@ -140,7 +140,7 @@ theorem d4_orbit_injective (x : ℝ) (hx : 0 < x) (hx1 : x ≠ 1) :
   have hne : x⁻¹ ≠ x := by
     intro h
     have : x * x = 1 := by
-      have := congrArg (· * x) h; simp only at this
+      have := congrArg (· * x) h; (try simp only at this)
       rw [inv_mul_cancel₀ hx.ne'] at this; exact this.symm
     have : (x - 1) * (x + 1) = 0 := by nlinarith
     rcases mul_eq_zero.mp this with h' | h'

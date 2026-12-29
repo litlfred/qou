@@ -1,8 +1,9 @@
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcave.IsOpenLineGood
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcave.HasDerivAtLineVol
+import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.HasDerivAtNegLogTwoSin
 import Mathlib.Tactic
 import Mathlib.Analysis.Calculus.MeanValue
-import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
+import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.HasDerivAtNegLogTwoSin
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
 import QOU.Core.OrderedRingConvexity
 

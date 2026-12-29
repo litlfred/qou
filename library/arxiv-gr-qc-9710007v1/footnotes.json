@@ -1,0 +1,150 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-gr-qc-9710007v1",
+ "status": "determined",
+ "body_size": 12.0,
+ "footnotes": [],
+ "uncalled_notes": [],
+ "unlinked_marks": [
+  {
+   "page": 1,
+   "mark": "1",
+   "context": "A.Ashtekar"
+  },
+  {
+   "page": 1,
+   "mark": "2",
+   "context": "A.Ashtekar1,J.Baez"
+  },
+  {
+   "page": 1,
+   "mark": "1",
+   "context": "A.Ashtekar1,J.Baez2,A.Corichi"
+  },
+  {
+   "page": 1,
+   "mark": "3",
+   "context": "A.Ashtekar1,J.Baez2,A.Corichi1,"
+  },
+  {
+   "page": 1,
+   "mark": "1",
+   "context": "A.Ashtekar1,J.Baez2,A.Corichi1,3,K.Krasnov"
+  },
+  {
+   "page": 1,
+   "mark": "2",
+   "context": "S=A/4ℓ"
+  },
+  {
+   "page": 2,
+   "mark": "1",
+   "context": "2,"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": ", 1, . . .andverticeslabelledbyintertwiningoperators[6,7].If"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "OnM,AcanbeexpressedintermsofrealﬁeldsasA"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "OnM,AcanbeexpressedintermsofrealﬁeldsasAa=Γ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "OnM,AcanbeexpressedintermsofrealﬁeldsasAa=Γa−iK"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "ofM.Thissuggests[16]thatweintroducerealphasespacevariablesγA"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "hissuggests[16]thatweintroducerealphasespacevariablesγAa:= Γ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "ggests[16]thatweintroducerealphasespacevariablesγAa:= Γa −γK"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "heareaofthehorizonofblackholemeasuredintheunitsofPlanckareaℓ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "8πℓ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "jiδ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "jiδ2(x, pi)ηab ℓ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "forsomepointspionS,wherejiarehalf-integers,δ"
+  },
+  {
+   "page": 5,
+   "mark": "1",
+   "context": "P= {(p"
+  },
+  {
+   "page": 5,
+   "mark": "p",
+   "context": "P= {(p1, j"
+  },
+  {
+   "page": 5,
+   "mark": "1",
+   "context": "P= {(p1, jp"
+  },
+  {
+   "page": 5,
+   "mark": "n",
+   "context": "P= {(p1, jp1), . . . , (p"
+  },
+  {
+   "page": 5,
+   "mark": "p",
+   "context": "P= {(p1, jp1), . . . , (pn, j"
+  },
+  {
+   "page": 5,
+   "mark": "n",
+   "context": "P= {(p1, jp1), . . . , (pn, jp"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "horizonliesintherangeAS± ℓ"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "8πγℓ"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "4ℓ"
+  }
+ ]
+}

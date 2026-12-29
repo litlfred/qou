@@ -21,6 +21,6 @@ theorem hasDerivAt_vseg (a b t : ℝ) :
   have h1 : HasDerivAt (fun s => single2CLM (heightProfile a b s))
       (single2CLM ((Real.log b - Real.log a) * heightProfile a b t)) t :=
     single2CLM.hasFDerivAt.comp_hasDerivAt t (hasDerivAt_heightProfile a b t)
-  simpa [vseg] using h1
+  first | exact h1 | simpa [vseg, Function.comp_def] using h1 | (convert h1 using 2 <;> simp [vseg, Function.comp_def])
 
 end QOU.Archimedean

@@ -62,7 +62,7 @@ theorem symJackson_unique {q : ℝ} (hq : 1 < q) (G : ℝ → ℝ)
     simpa [div_eq_mul_inv, inv_pow] using this
   have hG : Tendsto (fun n : ℕ => G (x / (q ^ 2) ^ n)) atTop (𝓝 0) := by
     have := hcont.tendsto.comp hlim
-    simpa [h0] using this
+    simpa [h0, Function.comp_def] using this
   have hconst : Tendsto (fun _ : ℕ => G x) atTop (𝓝 (G x)) := tendsto_const_nhds
   have heq : (fun n : ℕ => G (x / (q ^ 2) ^ n)) = fun _ => G x := by
     funext n; exact (iter n).symm

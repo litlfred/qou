@@ -12,9 +12,9 @@
   ],
   "label": "conj:vacuum-epsilon",
   "kind": "conjecture",
-  "title": "Infinitesimal vacuum: $\\mathrm{Geom}(\\bigcirc) = \\varepsilon$",
+  "title": "Infinitesimal vacuum: $E(\\bigcirc) = \\varepsilon$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-archimedean-stpart",
+    "papers/quantum-observable-universe/blocks/prop-standard-part-of-universe",
     "papers/quantum-observable-universe/blocks/def-surreal-blowup-calculus"
   ],
   "cites": [

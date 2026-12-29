@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:39:54.329197+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-27T12:42:17.656633+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "dynamic_range_exceeds_24_decades_flagship_and_29_decades_with_148Sm",
@@ -83,11 +83,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "nuclear-wave12-alpha-decay-wkb-gamow",
   "scriptFile": "nuclear_wave12_alpha_decay_wkb_gamow_probe.py",
   "scriptHash": "2b9d593a05db",
-  "scriptCommitSha": "8d3f3eaad3157f76ca6b8d176ea135aced9b365c",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -96,7 +96,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -123,7 +124,7 @@
       "output_dps": 85,
       "quadrature_calls": 0,
       "lean_module": "QOU.Nuclear.AlphaDecayWKBGamowAndGeigerNuttallBridge",
-      "elapsed_seconds": "2313560349/50000000"
+      "elapsed_seconds": "27222000103/1000000000"
     },
     "derived_qou_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",

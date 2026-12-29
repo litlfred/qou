@@ -20,19 +20,19 @@ define the **:defterm[quaternionic spectral resolvents]{#quaternionic-spectral-r
   \omega_1 &= 
     \frac{\mathbf{i}}{\ln_q(1+r)}
     \Bigl(\tfrac{1}{\sqrt{5}}\!\sum_{j=0}^{4}\zeta^{j}x_j+i\Bigr)
-    &&\text{(space-like),}
+    &&\text{(longitudinal mode),}
     \label{eq:omega-1}\\[4pt]
   \omega_2 &= 
     \mathbf{j}
     \Bigl(\tfrac{1}{\sqrt{5}}\!\sum_{j=0}^{4}\zeta^{2j}x_j+i\Bigr)
     \bigl(\exp_q(r)-1\bigr)
-    &&\text{(time-like),}
+    &&\text{(ladder mode),}
     \label{eq:omega-2}\\[4pt]
   \omega_3 &= 
     \mathbf{k}
     \Bigl(\tfrac{1}{\sqrt{5}}\!\sum_{j=0}^{4}\zeta^{3j}x_j+i\Bigr)
     \bigl(\exp_q(r)-1\bigr)
-    &&\text{(time-like).}
+    &&\text{(ladder mode).}
     \label{eq:omega-3}
 \end{align}
 ```

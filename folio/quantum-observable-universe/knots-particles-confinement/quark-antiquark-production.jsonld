@@ -25,7 +25,7 @@
   "defines": [
     "quark-antiquark-production"
   ],
-  "leanRef": "qou:QOU.MassTheory.QuarkAntiquarkProduction",
+  "leanRef": "qou:QOU.Archimedean.QuarkAntiquarkProduction",
   "text": "quark-antiquark-production.md",
   "leanSource": "quark-antiquark-production.lean",
   "provenance": "authored"

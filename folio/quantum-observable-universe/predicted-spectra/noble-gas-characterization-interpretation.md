@@ -5,5 +5,4 @@ This yields:
 
 A shell fills by exhausting available linking sites at its level, not by reaching a numerical threshold. In this picture no crossing remains available for a new electron; how this relates to chemical inertness is the open step described in [the comparison](#rem:noble-gas-characterization).
 
-**Remark (mathematical novelty).**
 This reading describes a closed shell by a sub-Hopf link invariant. Linking it to ionization-energy peaks would need a crossing-energy computation that is not yet done.

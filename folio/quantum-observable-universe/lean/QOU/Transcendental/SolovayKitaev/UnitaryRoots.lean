@@ -24,7 +24,7 @@ theorem exists_near_one_prod_eq {A : Type*} [CStarAlgebra A] {u : A} (hu : u ∈
   have hn1 : 2 * Real.pi / r < n := by linarith
   have hn2 : Real.pi < n := lt_of_le_of_lt (by linarith [show 0 ≤ 2 * Real.pi / r by positivity]) hn
   have hn0 : (0 : ℝ) < n := hp.trans hn2
-  have : IsStarNormal u := ⟨by rw [Commute, SemiconjBy, (unitary.mem_iff.1 hu).1, (unitary.mem_iff.1 hu).2]⟩
+  have : IsStarNormal u := ⟨by rw [Commute, SemiconjBy, (Unitary.mem_iff.1 hu).1, (Unitary.mem_iff.1 hu).2]⟩
   let f : ℂ → ℂ := fun z => Complex.exp (Complex.I * ((z.arg / n : ℝ) : ℂ))
   have hf : ContinuousOn f (spectrum ℂ u) := hfin.continuousOn f
   have hf1 : ∀ z, ‖f z - 1‖ ≤ r := by

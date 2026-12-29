@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.NumberField.Embeddings
+import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
 /-!
 # Axiomatic Borel rank infrastructure
@@ -9,7 +10,7 @@ number field `F` is not in Mathlib.  This file packages the rank
 formula as a typeclass `BorelRank` together with the explicit
 dimension constants used in
 `prop:borel-partial-resolution` and
-`conj:depth-2-identification-bloch-suslin`.
+`prop:depth-2-identification-bloch-suslin`.
 
 References:
 - Borel (1977), *Cohomologie réelle stable de groupes

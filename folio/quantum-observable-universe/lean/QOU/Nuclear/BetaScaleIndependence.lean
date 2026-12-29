@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import HeckeTemperleyLieb.QIntPolyBasic
 import HeckeTemperleyLieb.BraidGroup
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Algebra.Order.Ring.Defs
@@ -34,6 +35,8 @@ two pairings agree only at `k = 1` (`hbar_mul_log_one`).
 set_option autoImplicit false
 
 namespace QOU.Nuclear.BetaScaleIndependence
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly one_sub_mul_qIntPoly)
 
 open QOU.MathlibExt.Braid
 
@@ -126,12 +129,9 @@ section Pairing
 
 variable {K : Type*} [CommRing K]
 
-/-- The `q`-logarithm `[k]_x = 1 + x + ⋯ + x^{k−1}` of `q^k`, with `x = q⁻¹`. -/
-def qlog (x : K) (k : ℕ) : K := ∑ j ∈ Finset.range k, x ^ j
-
 /-- **`ħ_q` times the `q`-logarithm of `r = q^k` is `1 − r⁻¹`.** -/
-theorem hbar_mul_qlog (x : K) (k : ℕ) : (1 - x) * qlog x k = 1 - x ^ k :=
-  mul_neg_geom_sum x k
+theorem hbar_mul_qlog (x : K) (k : ℕ) : (1 - x) * qIntPoly x k = 1 - x ^ k :=
+  one_sub_mul_qIntPoly x k
 
 /-- At one step the two pairings agree. -/
 theorem hbar_mul_log_one (x : K) : (1 - x) * (1 : ℕ) = 1 - x ^ 1 := by simp
@@ -144,7 +144,7 @@ theorem hbar_mul_log_gt {L : Type*} [CommRing L] [LinearOrder L] [IsStrictOrdere
   apply mul_lt_mul_of_pos_left _ (by linarith)
   have hlt : ∀ j ∈ Finset.range k, x ^ j ≤ 1 := fun j _ => pow_le_one₀ hx0.le hx1.le
   have h1 : x ^ 1 < 1 := by simpa using hx1
-  calc qlog x k = ∑ j ∈ Finset.range k, x ^ j := rfl
+  calc qIntPoly x k = ∑ j ∈ Finset.range k, x ^ j := rfl
     _ < ∑ _j ∈ Finset.range k, (1 : L) :=
         Finset.sum_lt_sum hlt ⟨1, Finset.mem_range.2 (by omega), h1⟩
     _ = k := by simp

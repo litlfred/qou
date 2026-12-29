@@ -12,10 +12,13 @@
   ],
   "label": "rem:complex-aether-interpretation",
   "kind": "remark",
-  "title": "Complex aether deformation parameter and the observability constraint",
+  "title": "Complex aether deformation parameter and positivity of the trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-aether-parameter-su2",
-    "papers/quantum-observable-universe/blocks/rem-q-laplacian-interpretation"
+    "papers/quantum-observable-universe/blocks/rem-q-laplacian-interpretation",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/thm-universe-with-given-loop-value",
+    "papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-aether-parameter",
   "cites": [

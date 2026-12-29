@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Non-Circular Strong-CP `θ̄_QCD = 0` Bar-Involution Protection (`N26 + N37` / `n2EDM` Falsifier) & `α_s(M_Z)` Structural Bridge
@@ -83,34 +84,11 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le hle
-    rw [hq] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hmul : q * (1 - qi) = q - 1 := by linear_combination -hq
-  rcases le_or_gt (1 - qi) 0 with hle | hpos
-  · have h1 : q * (1 - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le hle
-    rw [hmul] at h1
-    linarith
-  · linarith
-
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma lt_of_pos_mul_lt_left {a x y : R} (ha : 0 < a) (h : a * x < a * y) : x < y := by
   have hpos : 0 < a * (y - x) := by
     calc a * (y - x) = a * y - a * x := by ring
       _ > 0 := sub_pos.mpr h
-  have hyx : 0 < y - x := pos_of_mul_pos_left ha hpos
+  have hyx : 0 < y - x := pos_of_mul_pos_right hpos ha.le
   linarith
 
 end Helpers
@@ -640,11 +618,11 @@ theorem alphas_asymptotic_freedom_and_threshold_bracketing
       0 < x2 ∧ x2 < x1 := by
     intro u1 u2 x1 x2 hu1 h12 hx1 hx2
     have hu2 : 0 < u2 := lt_trans hu1 h12
-    have hx2_pos : 0 < x2 := pos_of_mul_pos_left hu2 (by rw [hx2]; exact zero_lt_one)
+    have hx2_pos : 0 < x2 := pos_of_mul_pos_right (by rw [hx2]; exact zero_lt_one) hu2.le
     have hdiff : u1 * (u2 * (x1 - x2)) = u2 - u1 := by
       linear_combination u2 * hx1 - u1 * hx2
     have hsub : 0 < x1 - x2 :=
-      pos_of_mul_pos_left hu2 (pos_of_mul_pos_left hu1 (by rw [hdiff]; linarith))
+      pos_of_mul_pos_right (pos_of_mul_pos_right (by rw [hdiff]; linarith) hu1.le) hu2.le
     exact ⟨hx2_pos, by linarith⟩
   have hb2 : qcdBeta0x3 (2 : R) 5 = 12 := by unfold qcdBeta0x3; norm_num
   have hb3 : qcdBeta0x3 (3 : R) 5 = 23 := by unfold qcdBeta0x3; norm_num
@@ -657,20 +635,20 @@ theorem alphas_asymptotic_freedom_and_threshold_bracketing
     (lt_trans hu_IR hu2_gt) hu3_gt ha2 ha3
   have hs3 := inv_lt (u_IR + qcdBeta0x3 3 5 * L) (u_IR + qcdBeta0x3 4 5 * L) a_3 a_4
     (lt_trans (lt_trans hu_IR hu2_gt) hu3_gt) hu4_gt ha3 ha4
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hq hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hq3_gt3 : 3 < qDim3 q qi := by
     rw [hcas.2.2.1]
     have hh : 0 < (q - qi) ^ 2 := pow_pos (by linarith) 2
     linarith
   have hq3_pos : 0 < qDim3 q qi := by linarith
-  have hLam0_pos : 0 < Lam0 := pos_of_mul_pos_left hq3_pos (by rw [hLam0]; exact hmp)
+  have hLam0_pos : 0 < Lam0 := pos_of_mul_pos_right (by rw [hLam0]; exact hmp) hq3_pos.le
   have h1mqi2 : 0 < 1 - qi ^ 2 := by
     have : qi ^ 2 < 1 := by nlinarith
     linarith
   have hLam_lt : Lam0 < LamB := by
     have hdiff := hcas.2.2.2.2
-    have hpos := pos_of_mul_pos_left (pow_pos hq3_pos 2) (by rw [hdiff]; exact mul_pos h1mqi2 hmp)
+    have hpos := pos_of_mul_pos_right (by rw [hdiff]; exact mul_pos h1mqi2 hmp) (le_of_lt (pow_pos hq3_pos 2))
     linarith
   exact ⟨⟨hbr1, hbr2⟩, ⟨hs3.1, hs3.2, hs2.2, hs1.2⟩, ⟨hq3_gt3, hLam0_pos, hLam_lt⟩⟩
 
@@ -744,12 +722,11 @@ theorem strong_cp_and_alphas_conditional_master_and_int_nonvacuity
     have hmul := mul_pos P.hMu_pos P.hMd_pos
     linarith
   have hq3_pos : 0 < P.q3 := by linarith [P.hq3_gt3]
-  have hLam0_pos : 0 < P.Lam0 := pos_of_mul_pos_left hq3_pos (by rw [P.hLam0_lock]; exact P.hmp_pos)
+  have hLam0_pos : 0 < P.Lam0 := pos_of_mul_pos_right (by rw [P.hLam0_lock]; exact P.hmp_pos) hq3_pos.le
   have hdiff : P.q3 ^ 2 * (P.LamB - P.Lam0) = (P.q2p2 - P.q3) * P.m_p := by
     linear_combination P.hLamB_lock - P.q3 * P.hLam0_lock
   have hLam_lt : P.Lam0 < P.LamB := by
-    have hsub := pos_of_mul_pos_left (pow_pos hq3_pos 2)
-      (by rw [hdiff]; exact mul_pos (sub_pos.mpr P.hq2p2_gt) P.hmp_pos)
+    have hsub := pos_of_mul_pos_right (by rw [hdiff]; exact mul_pos (sub_pos.mpr P.hq2p2_gt) P.hmp_pos) (le_of_lt (pow_pos hq3_pos 2))
     linarith
   exact ⟨⟨hwit⟩, ⟨hth0, him0, hre_pos⟩, ⟨hLam0_pos, hLam_lt⟩⟩
 

@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Active Roots `N18` + `N32` — Unified KMS / Woronowicz Modular Positivity & Verma `q⁻²` Lock
@@ -169,20 +170,6 @@ section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    linarith
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hmul : qi < q * qi := by
-    have : 1 * qi < q * qi := mul_lt_mul_of_pos_right hq1 hqipos
-    simpa using this
-  linarith
-
 private lemma pow_pos_of_pos {a : R} (ha : 0 < a) : ∀ n : ℕ, 0 < a ^ n
   | 0 => by simp
   | n + 1 => by
@@ -266,12 +253,6 @@ private lemma eq_of_pos_mul_eq {a x y : R} (ha : 0 < a) (h : a * x = a * y) : x 
   · rfl
   · have : a * y < a * x := mul_lt_mul_of_pos_left hyx ha
     linarith
-
-private lemma pos_of_pos_mul_pos {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    linarith
-  · exact hpos
 
 end OrderedHelpers
 
@@ -408,8 +389,8 @@ theorem woronowicz_haar_state_kms_asymmetry_and_n28_f3_lock
     mk1 < mk ∧
     1 - qi ^ 2 < mk := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hq2gt1 : 1 < q ^ 2 := by nlinarith only [hq1]
   have hq2p1 : 0 < q ^ 2 + 1 := by linarith
   have hq2u : q ^ 2 * qi ^ 2 = 1 := by
@@ -432,7 +413,7 @@ theorem woronowicz_haar_state_kms_asymmetry_and_n28_f3_lock
       _ = q ^ 2 + 1 := by rw [hpPlus, hpMinus]
       _ = (q ^ 2 + 1) * 1 := by ring
   have hdiff_pos : 0 < pPlus - pMinus := by
-    apply pos_of_pos_mul_pos hq2p1
+    refine pos_of_mul_pos_right ?_ hq2p1.le
     calc
       (q ^ 2 + 1) * (pPlus - pMinus)
           = (q ^ 2 + 1) * pPlus - (q ^ 2 + 1) * pMinus := by ring
@@ -473,10 +454,10 @@ theorem woronowicz_haar_state_kms_asymmetry_and_n28_f3_lock
   have hZk_pos : 0 < kmsPartSum (qi ^ 2) k := kmsPartSum_pos_of_pos hu_pos k
   have hZk1_pos : 0 < kmsPartSum (qi ^ 2) (k + 1) := kmsPartSum_pos_of_pos hu_pos (k + 1)
   have hmk_pos : 0 < mk := by
-    apply pos_of_pos_mul_pos hZk_pos
+    refine pos_of_mul_pos_right ?_ hZk_pos.le
     linarith
   have hmk1_pos : 0 < mk1 := by
-    apply pos_of_pos_mul_pos hZk1_pos
+    refine pos_of_mul_pos_right ?_ hZk1_pos.le
     linarith
   have hmk_dec : mk1 < mk := by
     have hZ_lt : kmsPartSum (qi ^ 2) k < kmsPartSum (qi ^ 2) (k + 1) := by
@@ -486,7 +467,7 @@ theorem woronowicz_haar_state_kms_asymmetry_and_n28_f3_lock
     have hprod_pos : 0 < kmsPartSum (qi ^ 2) k * kmsPartSum (qi ^ 2) (k + 1) :=
       mul_pos hZk_pos hZk1_pos
     have hsub : 0 < mk - mk1 := by
-      apply pos_of_pos_mul_pos hprod_pos
+      refine pos_of_mul_pos_right ?_ hprod_pos.le
       calc
         kmsPartSum (qi ^ 2) k * kmsPartSum (qi ^ 2) (k + 1) * (mk - mk1)
             = kmsPartSum (qi ^ 2) (k + 1) * (kmsPartSum (qi ^ 2) k * mk) -
@@ -497,7 +478,7 @@ theorem woronowicz_haar_state_kms_asymmetry_and_n28_f3_lock
     linarith
   have hmk_gt : 1 - qi ^ 2 < mk := by
     have hsub : 0 < mk - (1 - qi ^ 2) := by
-      apply pos_of_pos_mul_pos hZk_pos
+      refine pos_of_mul_pos_right ?_ hZk_pos.le
       have htel := one_sub_mul_kmsPartSum (qi ^ 2) k
       have hpow_pos : 0 < (qi ^ 2) ^ (k + 1) := pow_pos_of_pos hu_pos (k + 1)
       calc
@@ -543,8 +524,8 @@ theorem kms_partition_reflection_monotone_weights_and_thermodynamic_dichotomy
     q ^ (2 * N) ≤ kmsPartSum (q ^ 2) N ∧
     1 + (2 * N : R) * (q - 1) ≤ kmsPartSum (q ^ 2) N := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hq2gt1 : 1 < q ^ 2 := by nlinarith only [hq1]
   have hq2m1 : 0 < q ^ 2 - 1 := by linarith
   have hu_pos : 0 < qi ^ 2 := by nlinarith only [hqipos]
@@ -588,7 +569,7 @@ theorem kms_partition_reflection_monotone_weights_and_thermodynamic_dichotomy
   have hstrict_gap : 0 < N → kmsPartSum (qi ^ 2) N < kmsPartSum (q ^ 2) N := by
     intro hN
     have hsub : 0 < kmsPartSum (q ^ 2) N - kmsPartSum (qi ^ 2) N := by
-      apply pos_of_pos_mul_pos hq2m1
+      refine pos_of_mul_pos_right ?_ hq2m1.le
       rw [hgap]
       have h2Npos : 0 < 2 * N := by omega
       have h1 : 1 < q ^ (2 * N) := pow_gt_one_of_gt_one hq1 (2 * N) h2Npos
@@ -675,7 +656,7 @@ theorem woronowicz_kms_exponent_s_eq_two_uniqueness_no_go
     intro h1
     have hlt : q ^ s < q ^ 2 := by rw [h1]; exact pow_strict_mono_of_gt_one hq1 (by omega)
     have hpos : 0 < zs - z2 := by
-      apply pos_of_pos_mul_pos hprod_pos
+      refine pos_of_mul_pos_right ?_ hprod_pos.le
       calc
         (q ^ s - 1) * (q ^ 2 - 1) * (zs - z2)
             = -((q ^ s - 1) * (q ^ 2 - 1) * (z2 - zs)) := by ring
@@ -694,7 +675,7 @@ theorem woronowicz_kms_exponent_s_eq_two_uniqueness_no_go
     have hgt : q ^ 2 < q ^ s := pow_strict_mono_of_gt_one hq1 (by omega)
     have h1_lt : 1 < zs := by
       have : 0 < zs - 1 := by
-        apply pos_of_pos_mul_pos hqsm1
+        refine pos_of_mul_pos_right ?_ hqsm1.le
         calc
           (q ^ s - 1) * (zs - 1) = (q ^ s - 1) * zs - (q ^ s - 1) := by ring
           _ = q ^ s - (q ^ s - 1) := by rw [hzs]
@@ -703,7 +684,7 @@ theorem woronowicz_kms_exponent_s_eq_two_uniqueness_no_go
       linarith
     have hlt_z2 : zs < z2 := by
       have : 0 < z2 - zs := by
-        apply pos_of_pos_mul_pos hprod_pos
+        refine pos_of_mul_pos_right ?_ hprod_pos.le
         rw [hdiff]
         linarith
       linarith
@@ -738,8 +719,8 @@ theorem kms_pusz_woronowicz_passivity_sign_dichotomy
     trPivotalV qi q = trPivotalV q qi ∧
     bulkGap qi q = bulkGap q qi ∧
     (qi - q) = -(q - qi) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hu_pos : 0 < qi ^ 2 := by nlinarith only [hqipos]
   have hu_lt1 : qi ^ 2 < 1 := by nlinarith only [hqipos, hqilt]
   have hq2gt1 : 1 < q ^ 2 := by nlinarith only [hq1]
@@ -815,7 +796,7 @@ theorem f7_schwinger_bose_einstein_and_n70_fugacity_lock
     have := pow_gt_one_of_gt_one hq1 (2 * (n + 1)) (by omega)
     linarith
   have hpos_n1 : 0 < nBEn1 := by
-    apply pos_of_pos_mul_pos hd2
+    refine pos_of_mul_pos_right ?_ hd2.le
     linarith
   have hstep :
       (q ^ (2 * (n + 1)) - 1) * (q ^ (2 * n) - 1) * (nBEn - nBEn1) =
@@ -832,7 +813,7 @@ theorem f7_schwinger_bose_einstein_and_n70_fugacity_lock
   have hdec : nBEn1 < nBEn := by
     have hprod : 0 < (q ^ (2 * (n + 1)) - 1) * (q ^ (2 * n) - 1) := mul_pos hd2 hd1
     have hdiff_pos : 0 < nBEn - nBEn1 := by
-      apply pos_of_pos_mul_pos hprod
+      refine pos_of_mul_pos_right ?_ hprod.le
       rw [hstep]
       exact mul_pos (pow_pos_of_pos hqpos (2 * n)) hq2m1
     linarith

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "minakshisundaram-pleijel1949",
+  "type": "article-journal",
+  "title": "Some properties of the eigenfunctions of the Laplace-operator on Riemannian manifolds",
+  "author": [
+    {
+      "family": "Minakshisundaram",
+      "given": "S."
+    },
+    {
+      "family": "Pleijel",
+      "given": "Å."
+    }
+  ],
+  "container-title": "Canadian Journal of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1949
+      ]
+    ]
+  },
+  "volume": "1",
+  "page": "242-256",
+  "issue": "3",
+  "DOI": "10.4153/CJM-1949-021-5",
+  "URL": "https://doi.org/10.4153/CJM-1949-021-5",
+  "note": "verified 2026-12-27 on the Cambridge Core article page (title, authors, volume, issue, pages, 1949, DOI)."
+}

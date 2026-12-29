@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-knot-stokes-data/ggm-figure-eight-wronskian-all-indices",
+    "path": "folio/quantum-observable-universe/appendix-knot-stokes-data/ggm-figure-eight-wronskian-all-indices"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c71d94843250",
+          "ts": "03634c8419b6",
+          "lean": "70208484ac5a",
+          "lean_statement": "824fce23ade8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-3cqv) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "c71d94843250",
+          "ts": "906d144094d8",
+          "lean": "061caf0dc264",
+          "lean_statement": "27c5098e6bed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44e6d8da981977896994b381d0e8475f484f6167",
+        "evidence": "Read page, proof page and Lean statement item by item on 2026-12-28: the named theorem states every item, same hypotheses and constants; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
+      }
+    ]
+  }
+}

@@ -38,8 +38,8 @@ Over a field `K`, with the Haar state `h` of `OqSU2HaarState`:
 * `haarState_lap_const`: `h(L ζ^k) = 0`.
 * `haarState_lap_symm`: `h(ζ^j L ζ^n) = h(ζ^n L ζ^j)`. So `L` is symmetric for `h` on
   the block. With `haarState_poly_lap_symm`, this holds for all polynomials in `ζ`.
-* `haarState_eigen_orthogonal`: eigenpolynomials of `L` with different eigenvalues are
-  `h`-orthogonal.
+* `haarState_eigen_orthogonal`: eigenpolynomials of `L` whose eigenvalues differ by a unit
+  are `h`-orthogonal.
 * `haarState_budget_zeta_pow` and `haarState_budget_poly`: the integration-by-parts
   identity `h(X₊ a · X₋ b) = −q⁻² h(a · L b)` for `a, b ∈ K[ζ]`.
 * `torus_zeta`, `cartanField_ev`: every torus scaling fixes `ζ`, so the Cartan field
@@ -422,19 +422,16 @@ theorem haarState_poly_lap_symm (hq : ∀ n, IsUnit (qSqNum q n)) (P Q : Polynom
       rw [haarState_lap_symm q hq n m]
       ring
 
-/-- **Orthogonality.** Eigenpolynomials of `L` whose eigenvalues differ by a non-zero-divisor
-are orthogonal for the Haar state (over a domain: different eigenvalues). -/
-theorem haarState_eigen_orthogonal [IsDomain K] (hq : ∀ n, IsUnit (qSqNum q n))
+/-- **Orthogonality.** Eigenpolynomials of `L` whose eigenvalues differ by a unit are
+orthogonal for the Haar state (over a field: different eigenvalues). -/
+theorem haarState_eigen_orthogonal (hq : ∀ n, IsUnit (qSqNum q n))
     {P Q : Polynomial K} {l m : K}
-    (hP : lap q (ev q P) = l • ev q P) (hQ : lap q (ev q Q) = m • ev q Q) (hne : l ≠ m) :
+    (hP : lap q (ev q P) = l • ev q P) (hQ : lap q (ev q Q) = m • ev q Q) (hne : IsUnit (l - m)) :
     haarState q (ev q P * ev q Q) = 0 := by
   have s := haarState_poly_lap_symm q hq P Q
   rw [hP, hQ, mul_smul_comm, mul_smul_comm, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
     ev_comm q Q P] at s
-  have h0 : (m - l) * haarState q (ev q P * ev q Q) = 0 := by linear_combination s
-  rcases mul_eq_zero.mp h0 with h | h
-  · exact absurd (sub_eq_zero.mp h).symm hne
-  · exact h
+  exact hne.mul_right_eq_zero.1 (by linear_combination -s)
 
 /-- **Integration by parts on the block.** `h(X₊ ζ^j · X₋ ζ^k) = −q⁻² h(ζ^j · L ζ^k)`. -/
 theorem haarState_budget_zeta_pow (hq : ∀ n, IsUnit (qSqNum q n)) (j k : ℕ) :

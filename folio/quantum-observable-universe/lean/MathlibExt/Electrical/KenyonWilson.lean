@@ -313,8 +313,8 @@ variable {n : ℕ}
 /-- The graph of the edges with nonzero conductance. -/
 def support (N : RNetwork V R) : SimpleGraph V where
   Adj x y := x ≠ y ∧ N.c x y ≠ 0
-  symm x y h := ⟨h.1.symm, by rw [N.symm]; exact h.2⟩
-  loopless := fun _ h => h.1 rfl
+  symm := ⟨fun x y h => ⟨h.1.symm, by rw [N.symm]; exact h.2⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
 
 /-- Two paths that join interlaced pairs of nodes meet. A network drawn in a disc, with its nodes in
 order on the boundary circle, has this property. -/

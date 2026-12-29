@@ -167,7 +167,7 @@ theorem xComp_mul_Tw_mem_spanStd_sup (h : Specht.nOf μ = n + 1)
   · -- the Garnir-composition terms
     exact Submodule.mem_sup_right (hN i j hg _ _)
   · -- the dominating terms: Corollary 3.8, then the induction hypothesis
-    obtain ⟨t', hdt', hrs', hdom', hne'⟩ := hE e he
+    obtain ⟨t', hdt', hrs', hdom', hne'⟩ := (hE e).1 he
     have h38 := corollary_3_8 K q h hrs' hgrs ht hdom' hne' w hwg hlen
     rw [← hdt']
     refine (Submodule.span_le.2 ?_) h38

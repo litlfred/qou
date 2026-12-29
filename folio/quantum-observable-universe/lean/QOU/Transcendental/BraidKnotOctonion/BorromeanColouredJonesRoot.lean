@@ -82,7 +82,7 @@ theorem borJones_quarterRoot {N : ℕ} (hN : 0 < N) {A : ℂˣ} (h0 : (A : ℂ) 
   -- the summands
   have hlow : ∀ i, i < N → i ∉ Icc (N / 2) (N - 1) → borTerm A N i = 0 := fun i hi h => by
     rw [mem_Icc] at h
-    exact borTerm_root_low hA (by omega) (isRegular_of_ne_zero (hFne _ (by omega)))
+    exact borTerm_root_low hA (by omega) (IsRegular.of_ne_zero (hFne _ (by omega)))
   have hhigh : ∀ i ∈ Icc (N / 2) (N - 1), borTerm A N i = (borromeanTerm N i : ℂ) := fun i hi => by
     rw [mem_Icc] at hi
     have h2 : N ≤ 2 * i + 1 := by omega

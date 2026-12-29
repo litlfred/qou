@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route38_hej_pair_wrap_probe.py",
   "probe": "qbeta_5two_route38_hej_pair_wrap",
   "bean": "qou-glbl",
   "dps": 70,

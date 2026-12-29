@@ -206,7 +206,8 @@ theorem ncard_slice (A : Finset I) (hf : (boxPts L A).Finite) {t : ℕ} (ht1 : 1
     simp only [g]
     split_ifs with hle
     · rw [card_image_of_injective _ (hinj b), card_piAntidiag_univ hI,
-        preHilbertPoly_eq_choose_sub_add ℚ d hle]
+        preHilbertPoly_eq_choose_sub_add ℚ d (hle.trans (Nat.le_add_right _ _))]
+      congr 2; omega
     · have := ht_le hI hint hb
       rw [eval_preHilbertPoly_of_lt (by omega) (by omega)]; simp
   · intro b hb b' hb' hne
@@ -227,7 +228,7 @@ include hI hint hnat in
 /-- **Reflection.** Evaluating at `-t` exchanges `A` with its complement. -/
 theorem countPoly_eval_neg (A : Finset I) (hf : (boxPts L A).Finite) (hf' : (boxPts L Aᶜ).Finite)
     (x : ℚ) : (countPoly d A hf).eval (-x) = (-1) ^ d * (countPoly d Aᶜ hf').eval x := by
-  have h1 : (1 : I → ℚ) ∈ L := by simpa using hnat fun _ => 1
+  have h1 : (1 : I → ℚ) ∈ L := by simpa [← Pi.one_def] using hnat fun _ => 1
   have hmap : ∀ {B : Finset I} {b : I → ℚ}, b ∈ boxPts L B → 1 - b ∈ boxPts L Bᶜ :=
     fun hb => ⟨L.sub_mem h1 hb.1, inBox_compl.2 hb.2⟩
   rw [countPoly, countPoly, eval_finset_sum, eval_finset_sum, mul_sum]

@@ -33,7 +33,7 @@ STRICT CALIBRATION, ANTI-FITTING & 80-DPS PROTON-PIN DISCIPLINE
      (`q0Anchor = "proton"`; the muon pin is on hold per 2026-11-28 owner ruling until rederivation),
    - charged-pion mass `m_{pi^+-} = 13957039 / 100000 MeV` (PDG exact rational scale setting
      the one-pion-exchange FCC lattice spacing `r_{0,FCC}` and pion-Compton quantum `2 m_{pi}^2 / m_p^{pred}`).
-2. Zero upstream validation-mass leakage: `m_p^{pred}(q_0, m_e)` and `alpha_EM^{FormB}(q_0)`
+2. Zero upstream validation-mass leakage: `m_p^{pred}(q_0, m_e)` and `alpha_EM^{FormC}(q_0)`
    are computed purely from `(q_0, m_e)` in natural units (`hbar = c = 1`). CODATA `m_p`, `m_n`,
    and `ame2020.json` enter exclusively in downstream residual comparisons.
 3. Working precision `COMPUTE_DPS = 125`, serialized output precision `OUTPUT_DPS = 80`
@@ -180,21 +180,19 @@ def q_int(n: int, q: mp.mpf) -> mp.mpf:
     return (q**n - q ** (-n)) / (q - mp.mpf(1) / q)
 
 
-def solve_alpha_form_b(q: mp.mpf) -> mp.mpf:
-    """4-topology Form-B alpha_EM(q) (EmFermionLoopFourTopology #9360; Conditional)."""
-    h2 = (q - mp.mpf(1) / q) ** 2
-    t_term = q * q_int(9, q) * q_int(10, q) + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-    h_term = q_int(2, q) / (mp.mpf(8) * mp.pi)
-    a_val = mp.mpf(1) / t_term
-    tol = mp.mpf(10) ** (-115)
-    for _ in range(60):
-        f_val = -h_term * h2 * (a_val**3) + h_term * (a_val**2) + t_term * a_val - mp.mpf(1)
-        fp_val = -mp.mpf(3) * h_term * h2 * (a_val**2) + mp.mpf(2) * h_term * a_val + t_term
-        step = f_val / fp_val
-        a_val -= step
-        if abs(step) < tol:
-            break
-    return a_val
+def solve_alpha_form_c(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 95 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 95)):
+        return alpha_form_c(q_val)
 
 
 def eval_p4_alpha_quartet(q: mp.mpf) -> tuple[mp.mpf, mp.mpf, int]:
@@ -341,7 +339,7 @@ def build_anchor_scales(q: mp.mpf) -> dict[str, object]:
     eps_flav_v3 = abs((q - mp.mpf(1) / q) * tr_v3 / ((q + mp.mpf(1) / q) ** 3))
     qbeta_n_scored = eps_flav_v3 * e0_twr
 
-    alpha_em = solve_alpha_form_b(q)
+    alpha_em = solve_alpha_form_c(q)
     dt_raw_all_pairs = -eps_flav_v3 / (mp.mpf(3) * (q**2 - mp.mpf(1)))
     dm_horiz_12me = (mp.mpf(1) - q ** (-2)) * mp.mpf(12) * M_E_MEV
     dm_em_all_pairs = alpha_em * m_p_pred * dt_raw_all_pairs
@@ -389,8 +387,8 @@ def build_anchor_scales(q: mp.mpf) -> dict[str, object]:
 
     return {
         "q": q,
-        "alpha_em_form_b": alpha_em,
-        "alpha_inv_form_b": mp.mpf(1) / alpha_em,
+        "alpha_em_form_c": alpha_em,
+        "alpha_inv_form_c": mp.mpf(1) / alpha_em,
         "m_p_pred_MeV": m_p_pred,
         "e0_ord0_MeV": e0_ord0,
         "e0_twr_MeV": e0_twr,
@@ -732,7 +730,7 @@ def evaluate_scorecards_at_proton_pin(
     return {
         "scales": {
             "q": fmt(sc["q"]),
-            "alpha_inv_form_b": fmt(sc["alpha_inv_form_b"]),
+            "alpha_inv_form_c": fmt(sc["alpha_inv_form_c"]),
             "m_p_pred_MeV": fmt(sc["m_p_pred_MeV"]),
             "e0_twr_MeV": fmt(sc["e0_twr_MeV"]),
             "e0_tower_pauli_MeV": fmt(sc["e0_tower_pauli_MeV"]),

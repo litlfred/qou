@@ -1,4 +1,5 @@
 {
+  "scriptFile": "milnor_tiling_certificate_probe.py",
   "name": "milnor-tiling-certificate-probe",
   "description": "Certificate probe for H4-5c-ii(b): every algebraic fact the Lean tiling proof rests on -- the two subset identities, the sign relation and the all-same-sign exclusion it buys, the vertex incidence anchoring the triangle's definition, and the set-level tiling itself.",
   "assertions": [

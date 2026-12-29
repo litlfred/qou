@@ -28,11 +28,8 @@ variable {E P G : Type*} [DecidableEq E] [DecidableEq P] [Group G] [TopologicalS
 /-- **Exponential decay of correlations, uniformly in the volume.** -/
 theorem clustering (M : LinkAverage E G) {edges : P → Finset E} {star : E → Finset P}
     (hstar : ∀ k p, k ∈ edges p → p ∈ star k) {m s : ℕ} (hm : ∀ k, (star k).card ≤ m)
-    (hs : ∀ p, (edges p).card ≤ s + 1) {hol : P → (E → G) → G}
-    (hhol : ∀ p U U', (∀ j ∈ edges p, U j = U' j) → hol p U = hol p U') {f : G → ℝ} {r : ℝ}
-    (hf : ∀ a, 0 < f a) (hr0 : 0 < r) (hr1 : r ≤ 1) (hr : ∀ a b, r * f a ≤ f b)
-    (hα : (1 - r) / (1 + r) * (m * s) < 1) {w : P → C(E → G, ℝ)}
-    (hw : ∀ p U, w p U = f (hol p U)) {F : C(E → G, ℝ)} {S₀ : Finset E} {D : ℝ} (hD : 0 ≤ D)
+    (hs : ∀ p, (edges p).card ≤ s + 1) {w : P → C(E → G, ℝ)} {c : ℝ} (B : Coupling M edges w c)
+    (hα : c * (m * s) < 1) {F : C(E → G, ℝ)} {S₀ : Finset E} {D : ℝ} (hD : 0 ≤ D)
     (hF0 : ∀ U U', (∀ j ∈ S₀, U j = U' j) → F U = F U')
     (hF : ∀ k U U', (∀ j, j ≠ k → U j = U' j) → |F U - F U'| ≤ D) (n : ℕ) (Λ : Finset P)
     {K : C(E → G, ℝ)} {b : ℝ} (hb : 0 < b) (hK : ∀ U, |K U| ≤ b)
@@ -41,20 +38,20 @@ theorem clustering (M : LinkAverage E G) {edges : P → Finset E} {star : E → 
         M.I.mean ((∏ p ∈ Λ, w p) * F) / M.I.mean (∏ p ∈ Λ, w p) *
           (M.I.mean ((∏ p ∈ Λ, w p) * K) / M.I.mean (∏ p ∈ Λ, w p))| ≤
       3 * b * (S₀.card * D *
-        (((1 - r) / (1 + r) * (m * s)) ^ n / (1 - (1 - r) / (1 + r) * (m * s)))) := by
+        ((c * (m * s)) ^ n / (1 - c * (m * s)))) := by
   let H : C(E → G, ℝ) := K + algebraMap ℝ C(E → G, ℝ) (2 * b)
   have hH1 : ∀ U, 0 < H U := fun U => by
     change 0 < K U + 2 * b
     linarith [(abs_le.1 (hK U)).1]
-  have h := tilt_decay M hstar hm hs hhol hf hr0 hr1 hr hα hw hD hF0 hF n Λ hH1
+  have h := tilt_decay M hstar hm hs B hα hD hF0 hF n Λ hH1
     fun l hl U U' hU => by
       change K U + 2 * b = K U' + 2 * b
       rw [hK0 l hl U U' hU]
-  set t := (S₀.card : ℝ) * D * (((1 - r) / (1 + r) * (m * s)) ^ n / (1 - (1 - r) / (1 + r) * (m * s)))
+  set t := (S₀.card : ℝ) * D * ((c * (m * s)) ^ n / (1 - c * (m * s)))
   set W : C(E → G, ℝ) := ∏ p ∈ Λ, w p with hWdef
   have hW : ∀ U, 0 < W U := fun U => by
     rw [hWdef, ContinuousMap.coe_prod, Finset.prod_apply]
-    exact prod_pos fun p _ => by rw [hw]; exact hf _
+    exact prod_pos fun p _ => B.pos p U
   have hZ : 0 < M.I.mean W := M.I_pos W hW
   have hZ' : 0 < M.I.mean (W * H) := M.I_pos _ fun U => mul_pos (hW U) (hH1 U)
   have e1 : M.I.mean (W * H) = M.I.mean (W * K) + 2 * b * M.I.mean W := by

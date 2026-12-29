@@ -41,15 +41,12 @@ theorem rightAct_tmul (x z : A) (y : B) (m : M) :
 theorem rightAct_mul (s t : A ⊗[R] Aᵐᵒᵖ) (v : B ⊗[R] M) :
     rightAct e (s * t) v = rightAct e t (rightAct e s v) := by
   induction s with
-  | zero => rw [zero_mul, map_zero, LinearMap.zero_apply, map_zero]
   | add s s' h h' => rw [add_mul, map_add, LinearMap.add_apply, h, h', map_add, LinearMap.add_apply, map_add]
   | tmul x z =>
     induction t with
-    | zero => rw [mul_zero, map_zero, LinearMap.zero_apply, LinearMap.zero_apply]
     | add t t' h h' => rw [mul_add, map_add, LinearMap.add_apply, h, h', map_add, LinearMap.add_apply]
     | tmul x' z' =>
       induction v with
-      | zero => simp only [map_zero]
       | add v v' h h' => simp only [map_add, h, h']
       | tmul y m =>
         obtain ⟨z, rfl⟩ := op_surjective z
@@ -68,11 +65,10 @@ theorem deltaOp_one (v : B ⊗[R] M) : deltaOp e 1 v = v := by
   change rightAct e (envDelta R A 1) v = _
   rw [map_one]
   induction v with
-  | zero => rw [map_zero]
   | add v v' h h' => rw [map_add, h, h']
   | tmul y m => exact (rightAct_tmul e 1 1 y m).trans (by rw [map_one, mul_one, one_smul])
 
-theorem deltaOp_eq {x : A} (r : Repr R x) (y : B) (m : M) :
+theorem deltaOp_eq {x : A} {ι : Type*} (r : Coalgebra.Repr R x ι) (y : B) (m : M) :
     deltaOp e x (y ⊗ₜ m) = ∑ i ∈ r.index, (y * e (r.left i)) ⊗ₜ[R] (e (antipode R (r.right i)) • m) := by
   change rightAct e (envDelta R A x) _ = _
   rw [envDelta_eq r, map_sum, LinearMap.sum_apply]
@@ -108,25 +104,22 @@ def rmulFirst (x : A) : A ⊗[R] M →ₗ[R] A ⊗[R] M := LinearMap.rTensor M (
 
 theorem actOn_mul (m : M) (s : A ⊗[R] A) (z : A) : actOn e m (s * ((1 : A) ⊗ₜ z)) = actOn e (e z • m) s := by
   induction s with
-  | zero => rw [zero_mul, map_zero, map_zero]
   | add s t h h' => rw [add_mul, map_add, map_add, h, h']
   | tmul x y => rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, actOn_tmul, actOn_tmul, map_mul, mul_smul]
 
 /-- `unroll` turns the operator of `x` into right multiplication by `x` on the first factor. -/
 theorem unroll_deltaOp (x : A) (v : B ⊗[R] M) : unroll M e (deltaOp e x v) = rmulFirst x (unroll M e v) := by
   induction v with
-  | zero => simp only [map_zero]
   | add v v' h h' => simp only [map_add, h, h']
   | tmul y m =>
     obtain ⟨y, rfl⟩ := e.surjective y
-    have r := Repr.arbitrary R x
+    have r := Coalgebra.Repr.arbitrary R x
     have h1 : ∀ i ∈ r.index, unroll M e ((e y * e (r.left i)) ⊗ₜ[R] (e (antipode R (r.right i)) • m)) =
         actOn e m (comul (R := R) y * (comul (R := R) (r.left i) * ((1 : A) ⊗ₜ[R] antipode R (r.right i)))) :=
       fun i _ => by rw [← map_mul, unroll_tmul, Bialgebra.comul_mul, ← mul_assoc, actOn_mul]
     rw [deltaOp_eq e r, map_sum, Finset.sum_congr rfl h1, ← map_sum, ← Finset.mul_sum, comul_mul_antipode, unroll_tmul]
     generalize comul (R := R) y = t
     induction t with
-    | zero => simp only [zero_mul, map_zero]
     | add s t h h' => simp only [add_mul, map_add, h, h']
     | tmul u w => rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, actOn_tmul, actOn_tmul]; rfl
 
@@ -142,17 +135,15 @@ theorem roll_tmul (x : A) (m : M) : roll M e (x ⊗ₜ m) = deltaOp e x ((1 : B)
 
 theorem roll_rmulFirst (x : A) (t : A ⊗[R] M) : roll M e (rmulFirst x t) = deltaOp e x (roll M e t) := by
   induction t with
-  | zero => simp only [map_zero]
   | add s t h h' => simp only [map_add, h, h']
   | tmul y m => exact deltaOp_mul e y x _
 
 theorem roll_unroll (v : B ⊗[R] M) : roll M e (unroll M e v) = v := by
   induction v with
-  | zero => simp only [map_zero]
   | add v v' h h' => simp only [map_add, h, h']
   | tmul y m =>
     obtain ⟨x, rfl⟩ := e.surjective y
-    have r := Repr.arbitrary R x
+    have r := Coalgebra.Repr.arbitrary R x
     have h2 := congrArg (fun t => rightAct (M := M) e t ((1 : B) ⊗ₜ m)) (op_mul_envDelta r)
     simp only [map_sum, LinearMap.sum_apply, rightAct_mul] at h2
     rw [unroll_tmul, ← r.eq, map_sum, map_sum]
@@ -168,32 +159,31 @@ theorem deltaOp_algebraMap (r : R) (v : B ⊗[R] M) : deltaOp e (algebraMap R A 
 
 /-- Coefficients of `B ⊗ M` in a free right `A`-module, by a section `s` of the free cover of `M`. -/
 def moduleCoords [DecidableEq M] (s : M →ₗ[R] M →₀ R) : B ⊗[R] M →ₗ[R] (M →₀ A) :=
-  (TensorProduct.finsuppScalarRight R A M).toLinearMap ∘ₗ LinearMap.lTensor A s ∘ₗ unroll M e
+  (TensorProduct.finsuppScalarRight R R A M).toLinearMap ∘ₗ LinearMap.lTensor A s ∘ₗ unroll M e
 
 /-- The retraction `f ↦ ∑ (1 ⊗ m) · δ (f m)`. -/
 def moduleRetract [DecidableEq M] : (M →₀ A) →ₗ[R] B ⊗[R] M :=
   roll M e ∘ₗ LinearMap.lTensor A (Finsupp.linearCombination R id) ∘ₗ
-    (TensorProduct.finsuppScalarRight R A M).symm.toLinearMap
+    (TensorProduct.finsuppScalarRight R R A M).symm.toLinearMap
 
 theorem moduleRetract_coords [DecidableEq M] (s : M →ₗ[R] M →₀ R)
     (hs : Finsupp.linearCombination R id ∘ₗ s = LinearMap.id) (v : B ⊗[R] M) :
     moduleRetract e (moduleCoords e s v) = v := by
-  change roll M e (LinearMap.lTensor A _ ((TensorProduct.finsuppScalarRight R A M).symm
-    (TensorProduct.finsuppScalarRight R A M (LinearMap.lTensor A s (unroll M e v))))) = v
+  change roll M e (LinearMap.lTensor A _ ((TensorProduct.finsuppScalarRight R R A M).symm
+    (TensorProduct.finsuppScalarRight R R A M (LinearMap.lTensor A s (unroll M e v))))) = v
   rw [LinearEquiv.symm_apply_apply, ← LinearMap.lTensor_comp_apply, hs, LinearMap.lTensor_id,
     LinearMap.id_apply, roll_unroll]
 
 theorem moduleCoords_deltaOp [DecidableEq M] (s : M →ₗ[R] M →₀ R) (x : A) (v : B ⊗[R] M) (i : M) :
     moduleCoords e s (deltaOp e x v) i = moduleCoords e s v i * x := by
-  change TensorProduct.finsuppScalarRight R A M (LinearMap.lTensor A s (unroll M e (deltaOp e x v))) i =
-    TensorProduct.finsuppScalarRight R A M (LinearMap.lTensor A s (unroll M e v)) i * x
+  change TensorProduct.finsuppScalarRight R R A M (LinearMap.lTensor A s (unroll M e (deltaOp e x v))) i =
+    TensorProduct.finsuppScalarRight R R A M (LinearMap.lTensor A s (unroll M e v)) i * x
   rw [unroll_deltaOp]
   induction unroll M e v with
-  | zero => simp only [map_zero, Finsupp.zero_apply, zero_mul]
   | add t t' h h' => simp only [map_add, Finsupp.add_apply, h, h', add_mul]
   | tmul y m =>
-    change TensorProduct.finsuppScalarRight R A M ((y * x) ⊗ₜ s m) i =
-      TensorProduct.finsuppScalarRight R A M (y ⊗ₜ s m) i * x
+    change TensorProduct.finsuppScalarRight R R A M ((y * x) ⊗ₜ s m) i =
+      TensorProduct.finsuppScalarRight R R A M (y ⊗ₜ s m) i * x
     rw [TensorProduct.finsuppScalarRight_apply_tmul_apply, TensorProduct.finsuppScalarRight_apply_tmul_apply,
       smul_mul_assoc]
 
@@ -204,7 +194,7 @@ theorem moduleRetract_mapRange [DecidableEq M] (x : A) (f : M →₀ A) :
   | add f g hf hg => rw [Finsupp.mapRange_add fun a b => add_mul a b x, map_add, hf, hg, map_add, map_add]
   | single m a =>
     have h : ∀ y : A, moduleRetract (B := B) e (Finsupp.single m y) = roll M e (y ⊗ₜ m) := fun y => by
-      change roll M e (LinearMap.lTensor A _ ((TensorProduct.finsuppScalarRight R A M).symm (Finsupp.single m y))) = _
+      change roll M e (LinearMap.lTensor A _ ((TensorProduct.finsuppScalarRight R R A M).symm (Finsupp.single m y))) = _
       rw [TensorProduct.finsuppScalarRight_symm_apply_single, LinearMap.lTensor_tmul, Finsupp.linearCombination_single,
         one_smul]
       rfl
@@ -216,7 +206,7 @@ variable {q : Rˣ} {l : R} {b c a : A}
 /-- The operators of `b, c, a` on `B ⊗ M` are regular if `M` is projective over `R`. -/
 theorem deltaOp_regular [DecidableEq M] [Module.Projective R M] (h : QTriple q b c a) (hr : RightRegular l b c a) :
     OpRegular (V := B ⊗[R] M) q l (deltaOp e b) (deltaOp e c) (deltaOp e a) := by
-  obtain ⟨s, hs⟩ := Module.projective_def'.1 (inferInstanceAs (Module.Projective R M))
+  obtain ⟨s, hs⟩ := Module.projective_def'.1 (inferInstance : Module.Projective R M)
   have hψ := moduleCoords_deltaOp (B := B) e s
   have hrψ := moduleRetract_coords (B := B) e s hs
   have hsub : ∀ v : B ⊗[R] M, shiftOp (deltaOp e a) l v = deltaOp e (a - algebraMap R A l) v := fun v => by
@@ -264,10 +254,9 @@ theorem moduleAug_tmul (y : B) (m : M) : moduleAug (R := R) B M (y ⊗ₜ m) = y
 theorem moduleAug_deltaOp (x : A) (v : B ⊗[R] M) :
     moduleAug B M (deltaOp e x v) = counit (R := R) x • moduleAug B M v := by
   induction v with
-  | zero => simp only [map_zero, smul_zero]
   | add v v' h h' => simp only [map_add, h, h', smul_add]
   | tmul y m =>
-    have r := Repr.arbitrary R x
+    have r := Coalgebra.Repr.arbitrary R x
     rw [deltaOp_eq e r, map_sum]
     have h1 : ∀ i ∈ r.index, moduleAug B M ((y * e (r.left i)) ⊗ₜ[R] (e (antipode R (r.right i)) • m)) =
         y • e (r.left i * antipode R (r.right i)) • m := fun i _ => by
@@ -284,7 +273,6 @@ theorem koszul_exact₀ (hg : GeneratesLeft l b c a) (v : B ⊗[R] M) :
   · have key : ∀ t : A ⊗[R] M, ∃ w, o₁ l (deltaOp e b) (deltaOp e c) (deltaOp e a) w =
         roll M e t - (1 : B) ⊗ₜ moduleAug B M (roll M e t) := fun t => by
       induction t with
-      | zero => exact ⟨0, by simp only [map_zero, tmul_zero, sub_zero]⟩
       | add s t hs ht =>
         obtain ⟨w, hw⟩ := hs
         obtain ⟨w', hw'⟩ := ht

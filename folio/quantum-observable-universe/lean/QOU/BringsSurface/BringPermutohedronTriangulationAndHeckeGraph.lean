@@ -8,6 +8,7 @@ import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
+
 /-!
 # Bring-Map `S₄` Permutohedron `45`-Placement Orbits, `60`-Triangle Dart Isomorphism, and Graph Hecke Basis Theorem
 
@@ -215,7 +216,7 @@ lemma nodup_idxOf_getD {α : Type*} [BEq α] [LawfulBEq α] :
     have hmem : as.getD k d ∈ as := list_getD_mem_of_lt as d hk
     have hne : a ≠ as.getD k d := fun heq => hnot (heq ▸ hmem)
     have hbeq : (a == as.getD k d) = false := beq_false_of_ne hne
-    simp only [List.getD_cons_succ, List.idxOf_cons, hbeq, cond_false]
+    simp only [List.getD_cons_succ, List.idxOf_cons, hbeq, cond_false, Bool.false_eq_true, if_false]
     rw [nodup_idxOf_getD d hnd_tail hk]
 
 /-- LSB-first C-GMP integer encoding of a `List Bool` indicator (`0` `Nat.bitwise`, `O(n)` `Nat.mul`/`Nat.add`). -/

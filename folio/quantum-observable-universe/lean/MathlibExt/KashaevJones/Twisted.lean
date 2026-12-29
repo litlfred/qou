@@ -75,7 +75,7 @@ theorem tw_yb (hDS : Commute (ampL D.1 * ampR D.1) S.br.1) :
     have h : Commute (ampR (P.1 * D.1) : Op R ((ι × ι) × ι)) (ampL (ampR D.1)) := (ampL_comm_ampR _ _).symm
     simp only [mul_assoc]
     rw [← mul_assoc (ampR (P.1 * D.1)) (ampL (ampR D.1)), h.eq, mul_assoc]
-  refine braid_of_conj (Z := Z) (c : R) ?_ ?_ S.yb
+  refine braid_of_conj (A := Module.End R (((ι × ι) × ι) →₀ R)) (Z := Z) (c : R) ?_ ?_ S.yb
   · rw [hZ, ← mul_assoc, ← map_mul, twBr_mul, map_smul, map_mul, smul_mul_assoc, mul_assoc (ampL _),
       ampL_comm_ampR, mul_assoc (ampL _)]
   · have h1 : (twBr S P D c).1 * ((twU P D).1 * (ampL D.1 * ampR D.1)) =

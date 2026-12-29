@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
+import QOU.Core.RingInverse
 
 /-!
 # The Chern–Simons Gram ratio `κ` is algebraic: `π` cancels
@@ -41,10 +42,6 @@ namespace QOU.StandardModel.CSGramKappa
 open Matrix
 
 variable {K : Type*} [CommRing K]
-
-/-- `Ring.inverse a = b` once `a * b = 1`. -/
-private lemma inv_eq {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
 
 /-- The `π`-free part of the CS Gram matrix of a pair of torus knots `T(m₁,n₁)`, `T(m₂,n₂)`
 (`x / y` is `x * Ring.inverse y`). -/
@@ -92,37 +89,37 @@ theorem detA_classical (h2 : IsUnit (2 : K)) (h3 : IsUnit (3 : K)) (h5 : IsUnit 
   rw [det_fin_two]
   simp only [gramA, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val',
     cons_val_fin_one]
-  rw [inv_eq (a := (12 : K) * 2 * 9) (b := i2 ^ 3 * i3 ^ 3) (by
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := (12 : K) * 2 * 9) (b := i2 ^ 3 * i3 ^ 3) (by
       linear_combination (27*i3^3*(4*i2^2 +
         2*i2 +
         1)) * e2 +
         (9*i3^2 +
         3*i3 +
         1) * e3),
-    inv_eq (a := ((2 : K) * 9) ^ 2) (b := i2 ^ 2 * i3 ^ 4) (by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := ((2 : K) * 9) ^ 2) (b := i2 ^ 2 * i3 ^ 4) (by
       linear_combination (81*i3^4*(2*i2 +
         1)) * e2 +
         ((3*i3 +
         1)*(9*i3^2 +
         1)) * e3),
-    inv_eq (a := (2 : K) * 9 * 3 * 5) (b := i2 * i3 ^ 3 * i5) (by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := (2 : K) * 9 * 3 * 5) (b := i2 * i3 ^ 3 * i5) (by
       linear_combination (135*i3^3*i5) * e2 +
         (5*i5*(9*i3^2 +
         3*i3 +
         1)) * e3 +
         (1) * e5),
-    inv_eq (a := (12 : K) * 3 * 5) (b := i2 ^ 2 * i3 ^ 2 * i5) (by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := (12 : K) * 3 * 5) (b := i2 ^ 2 * i3 ^ 2 * i5) (by
       linear_combination (45*i3^2*i5*(2*i2 +
         1)) * e2 +
         (5*i5*(3*i3 +
         1)) * e3 +
         (1) * e5),
-    inv_eq (a := ((3 : K) * 5) ^ 2) (b := i3 ^ 2 * i5 ^ 2) (by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := ((3 : K) * 5) ^ 2) (b := i3 ^ 2 * i5 ^ 2) (by
       linear_combination (25*i5^2*(3*i3 +
         1)) * e3 +
         (5*i5 +
         1) * e5),
-    inv_eq (a := (972 : K)) (b := i2 ^ 2 * i3 ^ 5) (by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := (972 : K)) (b := i2 ^ 2 * i3 ^ 5) (by
       linear_combination (243*i3^5*(2*i2 +
         1)) * e2 +
         (81*i3^4 +

@@ -73,7 +73,7 @@ noncomputable def gmExpDPUnit {a : A} (ha : a ∈ I) : (PowerSeries A)ˣ where
 
 /-- **Formal differential equation over `[CommRing A]`:** `d/dX (gmExpDP hI a) = a · gmExpDP hI a`. -/
 theorem derivative_gmExpDP {a : A} (ha : a ∈ I) :
-    d⁄dX A (gmExpDP hI a) = C a * gmExpDP hI a :=
+    d⁄dX (gmExpDP hI a) = C a * gmExpDP hI a :=
   DividedPowers.derivative_exp hI ha
 
 /-- **`ℚ`-algebra specialization (`qou-a2ea`):** when `A` is a `ℚ`-algebra, `gmExpDP hI a` coincides
@@ -90,11 +90,13 @@ noncomputable section
 
 variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
+local instance hasUniqueDiv_of_rat_exp : HasUniqueDiv K := HasUniqueDiv.of_module_rat K
+
 attribute [local instance] noZeroSMulDivisors_nat
 
 /-! #### Derivative zero means constant; `log` is injective on `1 + t K⟦t⟧` -/
 
-theorem eq_C_of_derivative_eq_zero {f : K⟦X⟧} (h : d⁄dX K f = 0) : f = C (constantCoeff f) := by
+theorem eq_C_of_derivative_eq_zero {f : K⟦X⟧} (h : d⁄dX f = 0) : f = C (constantCoeff f) := by
   apply derivative.ext
   · rw [h, derivative_C]
   · rw [constantCoeff_C]
@@ -128,10 +130,10 @@ theorem formalLog_injective {f g : K⟦X⟧} (hf : constantCoeff f = 1) (hg : co
   have hu0 : IsUnit (constantCoeff u) := by rw [hu1]; exact isUnit_one
   have hlog : formalLog u = 0 := by
     rw [hu, formalLog_mul hf0 hgi, formalLog_inv hg0, h, add_neg_cancel]
-  have hd : d⁄dX K u = 0 := by
+  have hd : d⁄dX u = 0 := by
     have h1 := derivative_formalLog u
     rw [hlog, map_zero] at h1
-    have h2 : d⁄dX K u = d⁄dX K u * Ring.inverse u * u := by
+    have h2 : d⁄dX u = d⁄dX u * Ring.inverse u * u := by
       rw [mul_assoc, mul_comm (Ring.inverse u) u, mul_inverse_eq_one hu0, mul_one]
     rw [h2, ← h1, zero_mul]
   have huC := eq_C_of_derivative_eq_zero hd
@@ -147,7 +149,7 @@ acts through the `ℚ`-algebra structure. -/
 def expCoeff (h : K⟦X⟧) : ℕ → K
   | 0 => 1
   | n + 1 => ((n + 1 : ℕ) : ℚ)⁻¹ •
-      ∑ i ∈ Finset.range (n + 1), coeff i (d⁄dX K h) * expCoeff h (n - i)
+      ∑ i ∈ Finset.range (n + 1), coeff i (d⁄dX h) * expCoeff h (n - i)
 decreasing_by omega
 
 /-- **The formal exponential** of `G_m`. -/
@@ -160,7 +162,7 @@ theorem isUnit_constantCoeff_gmExp (h : K⟦X⟧) : IsUnit (constantCoeff (gmExp
   rw [constantCoeff_gmExp]; exact isUnit_one
 
 /-- **`exp h` solves `E′ = h′ E`.** -/
-theorem derivative_gmExp (h : K⟦X⟧) : d⁄dX K (gmExp h) = d⁄dX K h * gmExp h := by
+theorem derivative_gmExp (h : K⟦X⟧) : d⁄dX (gmExp h) = d⁄dX h * gmExp h := by
   ext n
   rw [coeff_derivative, gmExp, coeff_mk, expCoeff, coeff_mul,
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, natCast_succ_mul_inv_smul]
@@ -180,7 +182,7 @@ theorem gmExp_formalLog {f : K⟦X⟧} (hf : constantCoeff f = 1) : gmExp (forma
 for `h` with constant term `0`. (Its logarithm has constant term `0` and derivative `h′`, so it is
 `h`; then `E = exp (log E) = exp h`.) -/
 theorem eq_gmExp_of_derivative {h E : K⟦X⟧} (h0 : constantCoeff h = 0)
-    (hE0 : constantCoeff E = 1) (hE : d⁄dX K E = d⁄dX K h * E) : E = gmExp h := by
+    (hE0 : constantCoeff E = 1) (hE : d⁄dX E = d⁄dX h * E) : E = gmExp h := by
   have hlog : formalLog E = h := by
     apply derivative.ext
     · rw [derivative_formalLog, hE, mul_assoc,
@@ -200,7 +202,7 @@ theorem gmExp_add {h₁ h₂ : K⟦X⟧} (h₁0 : constantCoeff h₁ = 0) (h₂0
 /-! #### `exp (a t)` bridges `gmExpDP hI a` to Mathlib's `rescale a (exp K)` and `exp(t/2)` -/
 
 theorem derivative_rescale_exp (a : K) :
-    d⁄dX K (rescale a (exp K)) = C a * rescale a (exp K) := by
+    d⁄dX (rescale a (exp K)) = C a * rescale a (exp K) := by
   have e : ∀ n : ℕ, coeff (n + 1) (exp K) * ((n : K) + 1) = coeff n (exp K) := by
     intro n
     rw [coeff_exp, coeff_exp, show ((n : K) + 1) = algebraMap ℚ K ((n : ℚ) + 1) by simp,
@@ -260,10 +262,10 @@ containing `a`, by the uniqueness in (2): both sides have constant term `1` and 
 theorem gm_formal_exponential {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I) :
     ((∀ a ∈ I, constantCoeff (gmExpDP hI a) = 1) ∧
       (∀ a ∈ I, ∀ b ∈ I, gmExpDP hI (a + b) = gmExpDP hI a * gmExpDP hI b) ∧
-      (∀ a ∈ I, d⁄dX A (gmExpDP hI a) = C a * gmExpDP hI a)) ∧
+      (∀ a ∈ I, d⁄dX (gmExpDP hI a) = C a * gmExpDP hI a)) ∧
     ((∀ h : K⟦X⟧, constantCoeff h = 0 →
-        constantCoeff (gmExp h) = 1 ∧ d⁄dX K (gmExp h) = d⁄dX K h * gmExp h ∧
-        (∀ E : K⟦X⟧, constantCoeff E = 1 → d⁄dX K E = d⁄dX K h * E → E = gmExp h) ∧
+        constantCoeff (gmExp h) = 1 ∧ d⁄dX (gmExp h) = d⁄dX h * gmExp h ∧
+        (∀ E : K⟦X⟧, constantCoeff E = 1 → d⁄dX E = d⁄dX h * E → E = gmExp h) ∧
         formalLog (gmExp h) = h) ∧
       (∀ f : K⟦X⟧, constantCoeff f = 1 → gmExp (formalLog f) = f)) ∧
     (∀ {J : Ideal K} (hJ : DividedPowers J) {a : K}, a ∈ J → gmExp (C a * X) = gmExpDP hJ a) :=

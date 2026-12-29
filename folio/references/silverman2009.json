@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "silverman2009",
+  "type": "book",
+  "title": "The Arithmetic of Elliptic Curves",
+  "author": [
+    {
+      "family": "Silverman",
+      "given": "Joseph H."
+    }
+  ],
+  "edition": "2",
+  "publisher": "Springer",
+  "publisher-place": "New York",
+  "collection-title": "Graduate Texts in Mathematics",
+  "collection-number": "106",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "number-of-pages": "xx+513",
+  "ISBN": "978-0-387-09493-9",
+  "DOI": "10.1007/978-0-387-09494-6",
+  "URL": "https://doi.org/10.1007/978-0-387-09494-6",
+  "note": "verified 2026-12-27 on the Springer book page (title, author, second edition, GTM 106, 2009, xx+513 pp., ISBNs, DOI)."
+}

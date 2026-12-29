@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fonseca2021",
+  "type": "article-journal",
+  "title": "Refined mass and geometric measurements of the high-mass PSR J0740+6620",
+  "author": [
+    {
+      "family": "Fonseca",
+      "given": "Emmanuel"
+    },
+    {
+      "literal": "others"
+    }
+  ],
+  "container-title": "The Astrophysical Journal Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "915",
+  "page": "L12",
+  "DOI": "10.3847/2041-8213/ac03b8",
+  "URL": "https://doi.org/10.3847/2041-8213/ac03b8",
+  "arxiv": "2104.00880",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:2104.00880 (title, first author of 45, DOI). Volume and article number are as on the Lean site."
+}

@@ -8,10 +8,10 @@ export default conjecture({
     ref: "qou:QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.GBDepthPeriodCorrespondence",
     validation: "not_checked",
   },
-  uses: [
+  uses: ["prop:curvature-rank-no-gb-stratification", 
     "prop:q-dilogarithm-exists",
-    "conj:categorical-laplace-unique",
-    "conj:categorical-laplace-monoidal",
+    "prop:categorical-laplace-unique",
+    "prop:categorical-laplace-dual",
     "def:q-resolvent",
     "lem:surreal-squeeze",
     "rem:figure-8-archimedean-illustration",

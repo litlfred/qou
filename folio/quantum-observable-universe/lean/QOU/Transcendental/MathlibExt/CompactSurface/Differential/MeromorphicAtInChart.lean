@@ -21,7 +21,7 @@ namespace CompactSurface
 variable {X : CompactRiemannSurface}
 
 /-- A function in the chart at `x`. -/
-def inChart (f : X.X → ℂ) (x : X.X) (w : ℂ) : ℂ := f ((chartAt ℂ x).symm w)
+noncomputable def inChart (f : X.X → ℂ) (x : X.X) (w : ℂ) : ℂ := f ((chartAt ℂ x).symm w)
 
 theorem meromorphicAt_inChart (f : merFun X.X) (x : X.X) {u : ℂ} (hu : u ∈ (chartAt ℂ x).target) :
     MeromorphicAt (inChart (f : X.X → ℂ) x) u := by

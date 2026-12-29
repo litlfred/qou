@@ -4,6 +4,7 @@ import Mathlib.Tactic.NoncommRing
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import QOU.Observations.TwistedCellDirac
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 
 /-!
 # QOU.Observations.DiracCoulombReduction — the Dirac operator with a mass and a potential,

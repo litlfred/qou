@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fundamental-object-simple-observable-quotient",
   lean: {
-    ref: "qou:QOU.StandardModel.n68_iff_transcription_faithful",
+    ref: "qou:QOU.StandardModel.fundamental_object_simple_observable_quotient",
     validation: "leanok",
   },
   title:
@@ -19,6 +19,7 @@ export default proposition({
   proofs: ["prf:fundamental-object-simple-observable-quotient"],
   tags: ["fundamental-object", "braiding", "schur-simplicity", "transcription"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.fundamental_object_simple_observable_quotient. Axioms propext, Classical.choice, Quot.sound at most. Issue #21160." },
     {
       kind: "status",
       date: "2026-12-18",

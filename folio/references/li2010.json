@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "li2010",
+  "type": "article-journal",
+  "title": "Isoscalar giant resonances in the Sn nuclei and implications for the asymmetry term in the nuclear-matter incompressibility",
+  "author": [
+    {
+      "family": "Li",
+      "given": "T."
+    },
+    {
+      "family": "Garg",
+      "given": "U."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "volume": "81",
+  "page": "034309",
+  "issue": "3",
+  "note": "verified 2026-12-27 on the arXiv API record 1002.0896 (title, journal reference Phys. Rev. C 81:034309, 2010) and OSTI 21386675 (issue 3). First 2 authors transcribed; no DOI was given on either page."
+}

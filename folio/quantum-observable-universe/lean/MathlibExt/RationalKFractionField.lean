@@ -168,8 +168,8 @@ theorem stable_of_arithmeticStability (hS : ArithmeticStability R K) {m N : ℕ}
       (hH : H.Commensurable (Γ₀ R ∅ (def0 N))) :
       (H.map (T R K N).toMonoidHom).Commensurable (integerGroup R K N) := by
     rw [← map_T_Γ₀]
-    exact ⟨by rw [Subgroup.relIndex_map_map_of_injective _ _ hinj]; exact hH.1,
-      by rw [Subgroup.relIndex_map_map_of_injective _ _ hinj]; exact hH.2⟩
+    exact ⟨⟨by rw [Subgroup.relIndex_map_map_of_injective _ _ hinj]; exact hH.1.relIndex_ne_zero⟩,
+      ⟨by rw [Subgroup.relIndex_map_map_of_injective _ _ hinj]; exact hH.2.relIndex_ne_zero⟩⟩
   have h' : Γ'.map (T R K N).toMonoidHom ≤ Γ.map (T R K N).toMonoidHom := Subgroup.map_mono h
   have hb := hS N t _ _ (comm Γ hΓ) (comm Γ' hΓ') ht1 (by omega) h'
   let e (H : Subgroup ((Fin N → K') ≃ₗ[K'] (Fin N → K'))) : H ≃* H.map (T R K N).toMonoidHom :=

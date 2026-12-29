@@ -6,9 +6,10 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.Normed
+import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.SummableInvSuccSq
 
 /-!
 # Hyperbolic Volume Transcendence: Conjectures and Propositions
@@ -16,8 +17,8 @@ import Mathlib.Analysis.SpecificLimits.Normed
 Formalizes the chain of results connecting the cosimplicial brane tower
 to algebraic independence of hyperbolic volumes:
 
-1. `VolumeTowerDecomposition` — Vol(K) = Σ_n Φ_n(K) (proposition)
-2. `CSEvaluationFaithful` — κ_n ≠ 0 ⟹ Φ_n(K) ≠ 0 (proposition)
+1. `VolumeTowerDecomposition` — a volume with a series Σ_n Φ_n that sums to it (data)
+2. `CSEvaluationFaithful` — such a series with κ_n ≠ 0 ⟹ Φ_n ≠ 0 (data)
 3. `SingleVolumeIrrational` — Vol(4₁) ∉ ℚ (conjecture)
 4. `BorelZagierQOU` — ℚ-linear independence (conjecture)
 5. `HyperbolicVolumeIndependence` — algebraic independence (conjecture)
@@ -73,12 +74,12 @@ remains on the Catalan side). -/
     Functions", North-Holland, eq. 1.7.8.
 
     Not yet in Mathlib (verified via `lean_loogle`, `lean_leansearch`
-    queries on 2026-05-25); introduced here as a noncomputable def
-    pending upstream contribution. -/
+    queries on 2026-05-25). A definitional alias of the one series
+    definition `QOU.Transcendental.Volumes.catalanConstant`. -/
 -- Ref: [lewin1981] Lewin, "Polylogarithms and Associated Functions",
 --        North-Holland (1981), §1.7.8.
 noncomputable def catalan_G : ℝ :=
-  ∑' (k : ℕ), ((-1 : ℝ) ^ k) / ((2 * k + 1 : ℝ) ^ 2)
+  QOU.Transcendental.Volumes.catalanConstant
 
 set_option maxHeartbeats 4000000 in
 /-- Numerical bounds on Catalan's constant: `0.915 < G < 0.916`.
@@ -116,7 +117,7 @@ theorem catalan_G_numerical_bounds :
     all_goals first | positivity | nlinarith [hk]
   have hfl := hfs.tendsto_alternating_series_tsum
   have hGeq : (∑' k : ℕ, (-1 : ℝ) ^ k * f k) = catalan_G := by
-    unfold catalan_G
+    unfold catalan_G QOU.Transcendental.Volumes.catalanConstant
     congr 1
   rw [hGeq] at hfl
   have hf_anti : Antitone f := by
@@ -260,9 +261,9 @@ symbolic bound `0.915 < G < 0.916` into the concrete numerical
 gap `vol_B3 ∈ (7.32, 7.328)` separating it from the 4₁ / 5₂
 literals. -/
 
-/-! ## §5  Tower-level volume decomposition (Conjecture, bean qou-12ge)
+/-! ## §5  Tower-level volume decomposition (hypothesis)
 
-Conjecturally, Vol(K) decomposes as a convergent series over tower levels, each
+Suppose Vol(K) decomposes as a convergent series over tower levels, each
 controlled by a Yekutieli triple.  This is the structural statement
 that would connect the cosimplicial tower to the volume. The structure
 below carries the decomposition as data; it does not prove it. -/
@@ -271,7 +272,8 @@ below carries the decomposition as data; it does not prove it. -/
     The hyperbolic volume of a knot K decomposes as a convergent sum
     of Chern–Simons period integrals, one per tower level.
 
-    LaTeX: `\label{conj:volume-tower-decomposition}` -/
+    The series is data. The brane tower does not supply one: over it every natural evaluation is
+    concentrated at level 0 (`TangentTower.contribution_const`, `prop:tangent-tower-evaluation`). -/
 structure VolumeTowerDecomposition where
   /-- The brane tower providing the cosimplicial structure. -/
   tower : QOU.Torsion.RecursiveBraneTower
@@ -327,13 +329,15 @@ noncomputable def baselineDecomposition
    witnesses `csFaithfulOfGeometric`, `csFaithful_4_1/5_2/B3` were moved to the Recycle Bin
    (fsh-guts retired-lean/2026-12-22-stale-carriers; owner card 2026-12-22, "All three"):
    the split was not built from Chern–Simons integrals, so it filled the conjecture with no
-   content. `CSEvaluationFaithful` has no instance: the honest open state (bean qou-s4xp). -/
+   content. `CSEvaluationFaithful` has no instance: the series
+   of the figure-eight knot by powers of its shape parameter does not satisfy it for the Kummer classes
+   (`QOU.MassTheory.WindingSectors.figureEight_windingSectors`). -/
 
 /-- **CS evaluation faithfulness.**
     If the Yekutieli obstruction class κ_n is non-trivial, then
     the Chern–Simons period integral at level n is non-zero.
 
-    LaTeX: `\label{conj:cs-evaluation-faithfulness}` -/
+    This is a hypothesis on the data, not a statement that the paper makes. -/
 structure CSEvaluationFaithful where
   /-- The lifting condition with obstruction classes. -/
   ylc : QOU.Torsion.YekutieliLiftingCondition ℝ
@@ -402,16 +406,5 @@ class BorelZagierQOU where
     ∀ (a₁ a₂ a₃ : ℚ),
       (a₁ : ℝ) * vol_4_1 + (a₂ : ℝ) * vol_5_2 + (a₃ : ℝ) * vol_B3 = 0 →
       a₁ = 0 ∧ a₂ = 0 ∧ a₃ = 0
-
-/-- **Tower-noncollapse → independence — typeclass.**
-
-    Conjectural Nesterenko-type bridge: any Yekutieli lifting
-    condition implies algebraic independence of hyperbolic volumes.
-    Bound to a specific Yekutieli witness so the conjectural
-    content is visible at the call site. -/
-class TowerNoncollapseImpliesIndependence
-    (_ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : Prop where
-  /-- The independence witness produced by the bridge. -/
-  independence : HyperbolicVolumeIndependence
 
 end QOU.Archimedean

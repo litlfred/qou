@@ -23,7 +23,7 @@
     "hecke-algebra",
     "R5-full"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AtomBraidWord.adjoin_singleton_mul_comm",
+  "leanRef": "qou:QOU.Hecke.TwBasis.atom_braid_exterior_every_item",
   "text": "conj-atom-braid-exterior-algebra.md",
   "leanSource": "conj-atom-braid-exterior-algebra.lean",
   "provenance": "authored"
