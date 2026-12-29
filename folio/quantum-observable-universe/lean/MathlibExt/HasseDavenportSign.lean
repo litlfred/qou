@@ -230,7 +230,7 @@ theorem R_double (f k : ℕ) : R f (2 * k) = R f k := by
     push_cast
     rw [div_add' _ _ _ hN, div_left_inj' hN]
     ring
-  simp only at h1 h2
+  (try simp only at h1 h2)
   rw [e, Φ_add_int] at h1
   simp only [pow_zero, one_mul] at h2
   rw [R, R]

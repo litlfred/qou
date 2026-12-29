@@ -117,16 +117,15 @@ theorem exists_embedding (p : ℕ) [Fact p.Prime] [CharP F p]
   have hr : IsPrimitiveRoot (residue O ζ) (Fintype.card F - 1) := by
     rw [← Polynomial.isRoot_cyclotomic_iff, ← Polynomial.map_cyclotomic _ (residue O)]
     exact (hζ.isRoot_cyclotomic (by omega)).map
-  have hs : ((Polynomial.X ^ Fintype.card F - Polynomial.X : Polynomial (ZMod p))).Splits
-      (algebraMap (ZMod p) (ResidueField O)) := by
+  have hs : (((Polynomial.X ^ Fintype.card F - Polynomial.X : Polynomial (ZMod p))).map
+      (algebraMap (ZMod p) (ResidueField O))).Splits := by
     have h2 : (Polynomial.X ^ Fintype.card F - Polynomial.X : Polynomial (ZMod p))
         = Polynomial.X * (Polynomial.X ^ (Fintype.card F - 1) - 1) := by
       rw [mul_sub, mul_one, ← pow_succ', Nat.sub_add_cancel h1q.le]
-    rw [h2]
-    refine Polynomial.splits_mul _ (Polynomial.splits_X _) ?_
-    rw [← Polynomial.splits_id_iff_splits, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X,
-      Polynomial.map_one]
-    exact Polynomial.X_pow_sub_one_splits hr
+    rw [h2, Polynomial.map_mul]
+    refine Polynomial.Splits.mul (by simpa using Polynomial.Splits.X) ?_
+    rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_one]
+    simpa using Polynomial.X_pow_sub_one_splits hr
   let ι : F →+* ResidueField O :=
     (Polynomial.IsSplittingField.lift F (Polynomial.X ^ Fintype.card F - Polynomial.X) hs).toRingHom
   obtain ⟨g₀, hg₀⟩ := IsCyclic.exists_generator (α := Fˣ)

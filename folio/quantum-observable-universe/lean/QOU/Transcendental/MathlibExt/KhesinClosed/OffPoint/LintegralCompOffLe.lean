@@ -31,7 +31,7 @@ lemma lintegral_comp_off_le {f : M → M} (hf : Measurable f) {U : Set M} (hU : 
     rw [Measure.restrict_apply hA, Measure.map_apply hf (hA.inter hU), Measure.smul_apply,
       smul_eq_mul]
     exact (hc _ (hA.inter hU) inter_subset_right).trans
-      (mul_le_mul_left' (measure_mono inter_subset_left) _)
+      (mul_le_mul_right (measure_mono inter_subset_left) _)
   calc ∫⁻ y, g (f y) ∂ν ≤ ∫⁻ y, (U.indicator g (f y) + B) ∂ν := by
         refine lintegral_mono fun y => ?_
         by_cases h : f y ∈ U

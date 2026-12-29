@@ -17,7 +17,7 @@ namespace MathlibExt.UpperHalfPlaneWall
 open UpperHalfPlane
 
 /-- The Laplacian on the plane as a sum of two second derivatives. -/
-theorem laplacian_eq (f : ℂ → ℝ) (z : ℂ) : InnerProductSpace.laplacian f z =
+theorem laplacian_eq (f : ℂ → ℝ) (z : ℂ) : Laplacian.laplacian f z =
     fderiv ℝ (fderiv ℝ f) z 1 1 + fderiv ℝ (fderiv ℝ f) z Complex.I Complex.I := by
   rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane]
   simp [iteratedFDeriv_two_apply]

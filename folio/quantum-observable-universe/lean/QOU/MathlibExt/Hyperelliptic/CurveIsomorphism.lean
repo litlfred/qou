@@ -163,8 +163,8 @@ theorem exists_curveIso [DecidableEq k] (h2 : (2 : k) ≠ 0)
         ((τ : L →ₐ[k] L).comp (IsScalarTower.toAlgHom k k[X] L)) (dehom G) := by
       rw [hGf]; rfl
     rw [e1, algHom_dehom, AlgHom.comp_apply, IsScalarTower.toAlgHom_apply, RatFunc.algebraMap_X]
-    simp only [AlgHom.coe_coe]
-    rw [hM, aeval_div hG _ hq]
+    (try simp only [AlgHom.coe_coe])
+    erw [hM]; rw [aeval_div hG _ hq]
     have e2 : algebraMap k[X] L P = (IsScalarTower.toAlgHom k k[X] L) P := rfl
     rw [e2, show P = dehom (subst a b c d G) from rfl, dehom_subst, algHom_aeval]
     have hv : (fun i => (IsScalarTower.toAlgHom k k[X] L) (![C a * X + C b, C c * X + C d] i)) =

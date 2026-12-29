@@ -160,6 +160,7 @@ theorem mem_of_lie_eq_zero [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
     | add x y hx hy =>
       simp only [map_add, DirectSum.decompose_add, DirectSum.add_apply, AddSubgroup.coe_add,
         smul_add, hx, hy]
+  have : HasUniqueDiv M := ⟨fun _ hn a b h => ((AddCommute.all a b).nsmul_right_inj hn).mp h⟩
   have h0 : DirectSum.decompose 𝒜 α = DirectSum.of (fun n => 𝒜 n) (-k)
       (DirectSum.decompose 𝒜 α (-k)) := by
     refine DFinsupp.ext fun n => ?_

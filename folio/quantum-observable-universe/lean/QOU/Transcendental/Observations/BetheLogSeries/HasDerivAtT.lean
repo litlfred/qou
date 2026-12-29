@@ -23,6 +23,7 @@ lemma hasDerivAt_T {y : ℝ} (h1 : -1 < y) (h2 : y < 1) : HasDerivAt T (1 / (1 -
     simpa [div_eq_mul_inv] using this
   have := (a.sub b).div_const 2
   convert this using 1
+  · funext z; simp only [T, Pi.sub_apply]
   have : 1 + y ≠ 0 := by linarith
   have : 1 - y ≠ 0 := by linarith
   have : 1 - y ^ 2 ≠ 0 := by nlinarith

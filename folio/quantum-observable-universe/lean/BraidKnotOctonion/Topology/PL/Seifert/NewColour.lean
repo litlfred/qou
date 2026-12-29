@@ -89,7 +89,7 @@ lemma nondeg (f : V × Bool) : S.t f ≠ S.h f := by
     obtain ⟨ρ, h, e⟩ := H.straight v
     intro h'
     rw [e] at h'
-    have := (smul_eq_zero.1 (left_eq_add.1 h')).resolve_left h.ne'
+    have := (eq_zero_or_eq_zero_of_smul_eq_zero (left_eq_add.1 h')).resolve_left h.ne'
     exact H.ne v (sub_eq_zero.1 (neg_eq_zero.1 this))
 
 /-- The direction from the start of a strand. -/
@@ -106,7 +106,7 @@ lemma exists_inner_of {f : V × Bool} {p α : ℝ × ℝ}
   have hα' : 0 < ‖α‖ := norm_pos_iff.2 hα
   set e := min (e₀ / 2) (r / (2 * ‖α‖)) with hee
   have he0 : 0 < e := lt_min (by linarith) (by positivity)
-  have hne : p + e • α ≠ p := fun h => hα ((smul_eq_zero.1 (add_eq_left.1 h)).resolve_left he0.ne')
+  have hne : p + e • α ≠ p := fun h => hα ((eq_zero_or_eq_zero_of_smul_eq_zero (add_eq_left.1 h)).resolve_left he0.ne')
   have hm : p + e • α ∈ Metric.ball p r := by
     rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos he0]
     calc e * ‖α‖ ≤ r / (2 * ‖α‖) * ‖α‖ := mul_le_mul_of_nonneg_right (min_le_right _ _) hα'.le
@@ -225,7 +225,7 @@ lemma corner_m (v : V) {Ab : Set (V × Bool)} (hv : ∀ k ∈ Ab, H.m v ∈ segm
   have hne : H.r v - H.m v ≠ 0 := sub_ne_zero.2 (H.ne v)
   refine exists_beside_corner (H.ray0 v) (H.ray1 v) hU hne (fun l hl e => ?_) fun k hkA h1 h2 hk => ?_
   · have : (l + 1) • (H.r v - H.m v) = 0 := by rw [add_smul, ← e]; module
-    exact hne ((smul_eq_zero.1 this).resolve_left (by linarith))
+    exact hne ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (by linarith))
   · obtain ⟨w, i⟩ := k
     obtain rfl : w = v := hv _ hkA hk
     cases i

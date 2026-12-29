@@ -19,41 +19,42 @@ finite-dimensional algebra that is closed under commutators with `a`. Then
 `exp(-t a) h exp(t a) ∈ S` for `h ∈ S`. -/
 theorem exp_conj_mem [FiniteDimensional ℝ 𝔸] {S : Submodule ℝ 𝔸} {a : 𝔸}
     (hS : ∀ h ∈ S, h * a - a * h ∈ S) {h : 𝔸} (hh : h ∈ S) (t : ℝ) :
-    exp ℝ (-(t • a)) * h * exp ℝ (t • a) ∈ S := by
+    exp (-(t • a)) * h * exp (t • a) ∈ S := by
   haveI := FiniteDimensional.complete ℝ 𝔸
   let D : 𝔸 →L[ℝ] 𝔸 := (ContinuousLinearMap.mul ℝ 𝔸).flip a - ContinuousLinearMap.mul ℝ 𝔸 a
   have hD (x : 𝔸) : D x = x * a - a * x := rfl
-  let w (t : ℝ) : 𝔸 := exp ℝ (-(t • a)) * h * exp ℝ (t • a)
-  have d1 (t : ℝ) : HasDerivAt (fun t : ℝ => exp ℝ (t • a)) (a * exp ℝ (t • a)) t :=
+  let w (t : ℝ) : 𝔸 := exp (-(t • a)) * h * exp (t • a)
+  have d1 (t : ℝ) : HasDerivAt (fun t : ℝ => exp (t • a)) (a * exp (t • a)) t :=
     hasDerivAt_exp_smul_const' a t
-  have d2 (t : ℝ) : HasDerivAt (fun t : ℝ => exp ℝ (-(t • a))) (-(exp ℝ (-(t • a)) * a)) t := by
+  have d2 (t : ℝ) : HasDerivAt (fun t : ℝ => exp (-(t • a))) (-(exp (-(t • a)) * a)) t := by
     have := hasDerivAt_exp_smul_const (𝕂 := ℝ) (-a) t
     simpa only [smul_neg, mul_neg] using this
   have dw (t : ℝ) : HasDerivAt w (D (w t)) t := by
     refine (((d2 t).mul_const h).mul (d1 t)).congr_deriv ?_
-    have c : a * exp ℝ (t • a) = exp ℝ (t • a) * a :=
-      (((Commute.refl a).smul_right t).exp_right ℝ).eq
-    have c' : a * exp ℝ (-(t • a)) = exp ℝ (-(t • a)) * a :=
-      (((Commute.refl a).smul_right t).neg_right.exp_right ℝ).eq
+    have c : a * exp (t • a) = exp (t • a) * a :=
+      (((Commute.refl a).smul_right t).exp_right).eq
+    have c' : a * exp (-(t • a)) = exp (-(t • a)) * a :=
+      (((Commute.refl a).smul_right t).neg_right.exp_right).eq
     rw [hD, c]
-    change _ = exp ℝ (-(t • a)) * h * exp ℝ (t • a) * a - a * (exp ℝ (-(t • a)) * h * exp ℝ (t • a))
+    change _ = exp (-(t • a)) * h * exp (t • a) * a - a * (exp (-(t • a)) * h * exp (t • a))
     rw [← mul_assoc a, ← mul_assoc a, c']
     noncomm_ring
   -- the solution of the linear equation is `exp (t D) h`
-  have dE (t : ℝ) : HasDerivAt (fun t : ℝ => exp ℝ (t • -D) (w t)) 0 t := by
+  have dE (t : ℝ) : HasDerivAt (fun t : ℝ => exp (t • -D) (w t)) 0 t := by
     refine ((hasDerivAt_exp_smul_const (𝕂 := ℝ) (-D) t).clm_apply (dw t)).congr_deriv ?_
-    change exp ℝ (t • -D) (-D (w t)) + exp ℝ (t • -D) (D (w t)) = 0
+    change exp (t • -D) (-D (w t)) + exp (t • -D) (D (w t)) = 0
     rw [map_neg, neg_add_cancel]
-  have e1 : exp ℝ (t • -D) (w t) = h := by
+  have e1 : exp (t • -D) (w t) = h := by
     have := is_const_of_deriv_eq_zero (fun t => (dE t).differentiableAt) (fun t => (dE t).deriv) t 0
-    have z : exp ℝ ((0 : ℝ) • -D) = 1 := (congrArg (exp ℝ) (zero_smul ℝ (-D))).trans exp_zero
+    have z : exp ((0 : ℝ) • -D) = 1 := (congrArg exp (zero_smul ℝ (-D))).trans exp_zero
     have z' : w 0 = h := by simp only [w, zero_smul, neg_zero, exp_zero, one_mul, mul_one]
     beta_reduce at this
     rw [z, z'] at this
     exact this
-  have e2 : w t = exp ℝ (t • D) h := by
-    have h1 : exp ℝ (t • D) * exp ℝ (t • -D) = 1 := by
-      rw [smul_neg, ← exp_add_of_commute (Commute.refl (t • D)).neg_right, add_neg_cancel, exp_zero]
+  have e2 : w t = exp (t • D) h := by
+    have h1 : exp (t • D) * exp (t • -D) = 1 := by
+      rw [smul_neg, ← exp_add_of_commute_of_mem_ball (𝕂 := ℝ) (Commute.refl (t • D)).neg_right
+        (by simp [expSeries_radius_eq_top]) (by simp [expSeries_radius_eq_top]), add_neg_cancel, exp_zero]
     rw [← e1]
     exact (DFunLike.congr_fun h1 (w t)).symm
   change w t ∈ S

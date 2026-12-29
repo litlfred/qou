@@ -93,15 +93,15 @@ def reverseOn (σ : Perm α) (T : Finset α) (hT : ∀ a, σ a ∈ T ↔ a ∈ T
   toFun a := if a ∈ T then σ⁻¹ a else σ a
   invFun a := if a ∈ T then σ a else σ⁻¹ a
   left_inv a := by
-    have h : σ⁻¹ a ∈ T ↔ a ∈ T := by rw [← hT, apply_inv_self]
+    have h : σ.symm a ∈ T ↔ a ∈ T := by rw [← hT, Equiv.apply_symm_apply]
     by_cases ha : a ∈ T
-    · simp [ha, h]
-    · simp [ha, hT]
+    · simp [ha, h, Equiv.Perm.inv_def]
+    · simp [ha, hT, Equiv.Perm.inv_def]
   right_inv a := by
-    have h : σ⁻¹ a ∈ T ↔ a ∈ T := by rw [← hT, apply_inv_self]
+    have h : σ.symm a ∈ T ↔ a ∈ T := by rw [← hT, Equiv.apply_symm_apply]
     by_cases ha : a ∈ T
-    · simp [ha, hT]
-    · simp [ha, h]
+    · simp [ha, hT, Equiv.Perm.inv_def]
+    · simp [ha, h, Equiv.Perm.inv_def]
 
 omit [Fintype α] in
 theorem reverseOn_apply (σ : Perm α) (T : Finset α) (hT : ∀ a, σ a ∈ T ↔ a ∈ T) (a : α) :
@@ -113,7 +113,7 @@ theorem reverseOn_mul {σ ρ : Perm α} (h : Disjoint σ ρ) (T : Finset α)
     reverseOn (σ * ρ) T h₃ = reverseOn σ T h₁ * reverseOn ρ T h₂ := by
   ext a
   have hc : σ * ρ = ρ * σ := h.commute.eq
-  have hi : ρ⁻¹ a ∈ T ↔ a ∈ T := by rw [← h₂, apply_inv_self]
+  have hi : ρ⁻¹ a ∈ T ↔ a ∈ T := by rw [← h₂, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
   rw [Perm.mul_apply, reverseOn_apply, reverseOn_apply, reverseOn_apply]
   by_cases ha : a ∈ T
   · rw [if_pos ha, if_pos ha, if_pos (hi.mpr ha), hc, mul_inv_rev, Perm.mul_apply]
@@ -138,7 +138,7 @@ theorem exists_even_conj_reverseOn (σ : Perm α) (h4 : ∀ k ∈ σ.cycleType, 
       | succ n ih => intro a; rw [zpow_add_one, Perm.mul_apply, ih, hT]
       | pred n ih =>
         intro a
-        rw [zpow_sub_one, Perm.mul_apply, ih, ← hT, apply_inv_self]
+        rw [zpow_sub_one, Perm.mul_apply, ih, ← hT, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
     by_cases hxT : x ∈ T
     · obtain ⟨τ, hs, hsgn, hτ⟩ := exists_reflection hσ (Nat.odd_iff.mpr (by omega))
       refine ⟨τ, hs, ?_, ?_⟩
@@ -239,7 +239,7 @@ theorem exists_numInvariant_eq (σ : Perm α) : ∃ r : ℕ, numInvariant σ = 2
     induction n with
     | zero => intro a; simp
     | succ n ih => intro a; rw [zpow_add_one, Perm.mul_apply, ih, hT]
-    | pred n ih => intro a; rw [zpow_sub_one, Perm.mul_apply, ih, ← hT, apply_inv_self]
+    | pred n ih => intro a; rw [zpow_sub_one, Perm.mul_apply, ih, ← hT, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
   refine ⟨Fintype.card Q, ?_⟩
   rw [numInvariant, ← Fintype.card_finset, ← Finset.card_univ]
   refine Finset.card_nbij' (fun T => T.image fun a => (Quotient.mk _ a : Q))

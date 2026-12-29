@@ -23,7 +23,7 @@ def staircase (k : ℕ) : Finset (ℕ × ℕ) :=
 theorem row_card (k i : ℕ) :
     ((staircase k).filter fun c => c.1 = i).card = k - i := by
   have : (staircase k).filter (fun c => c.1 = i)
-      = (Finset.range (k - i)).map ⟨fun j => (i, j), fun a b h => by simpa using h⟩ := by
+      = (Finset.range (k - i)).map ⟨fun j => (i, j), Prod.mk_right_injective i⟩ := by
     ext ⟨a, b⟩
     simp only [staircase, Finset.mem_filter, Finset.mem_product, Finset.mem_range,
       Finset.mem_map, Function.Embedding.coeFn_mk, Prod.mk.injEq]
@@ -45,7 +45,7 @@ def cornerHook (k : ℕ) : ℕ := cornerArm k + cornerLeg k + 1
 
 theorem cornerArm_eq (k : ℕ) : cornerArm k = k - 1 := by
   have : (staircase k).filter (fun c => c.1 = 0 ∧ 0 < c.2)
-      = (Finset.Ioo 0 k).map ⟨fun j => (0, j), fun a b h => by simpa using h⟩ := by
+      = (Finset.Ioo 0 k).map ⟨fun j => (0, j), Prod.mk_right_injective 0⟩ := by
     ext ⟨a, b⟩
     simp only [staircase, Finset.mem_filter, Finset.mem_product, Finset.mem_range,
       Finset.mem_map, Finset.mem_Ioo, Function.Embedding.coeFn_mk, Prod.mk.injEq]
@@ -56,7 +56,7 @@ theorem cornerArm_eq (k : ℕ) : cornerArm k = k - 1 := by
 
 theorem cornerLeg_eq (k : ℕ) : cornerLeg k = k - 1 := by
   have : (staircase k).filter (fun c => c.2 = 0 ∧ 0 < c.1)
-      = (Finset.Ioo 0 k).map ⟨fun i => (i, 0), fun a b h => by simpa using h⟩ := by
+      = (Finset.Ioo 0 k).map ⟨fun i => (i, 0), Prod.mk_left_injective 0⟩ := by
     ext ⟨a, b⟩
     simp only [staircase, Finset.mem_filter, Finset.mem_product, Finset.mem_range,
       Finset.mem_map, Finset.mem_Ioo, Function.Embedding.coeFn_mk, Prod.mk.injEq]

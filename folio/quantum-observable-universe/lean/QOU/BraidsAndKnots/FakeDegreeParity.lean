@@ -11,6 +11,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Algebra.Order.Ring.Abs
 
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

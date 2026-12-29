@@ -27,7 +27,7 @@ lemma curlE_coeff {μ : ThreeForm I M} {ξ : Field I M} {α : OneForm I M} (h : 
   have hut := mem_of_mem_nhds hu
   have hr : range I ∈ 𝓝 u := mem_of_superset hu (extChartAt_target_subset_range x₀)
   have hd : DifferentiableAt ℝ (coeffVec α x₀) u :=
-    ((contDiffOn_coeffVec h.1 x₀).contDiffAt hu).differentiableAt le_rfl
+    ((contDiffOn_coeffVec h.1 x₀).contDiffAt hu).differentiableAt one_ne_zero
   have hp : ∀ j k, pd (coeffVec α x₀) j k u =
       fderivWithin ℝ (coeff1 α x₀ (ee k)) (range I) u (ee j) := by
     intro j k
@@ -43,7 +43,7 @@ lemma curlE_coeff {μ : ThreeForm I M} {ξ : Field I M} {α : OneForm I M} (h : 
         c 0 * μ _ ![b 0, v, w] + c 1 * μ _ ![b 1, v, w] + c 2 * μ _ ![b 2, v, w] := by
     intro c v w
     have e : ∀ z, ![z, v, w] = Function.update ![b 0, v, w] 0 z := fun z => by
-      ext i; fin_cases i <;> simp
+      ext i; fin_cases i <;> simp <;> rfl
     rw [e, (μ _).map_update_add, (μ _).map_update_add, (μ _).map_update_smul,
       (μ _).map_update_smul, (μ _).map_update_smul, ← e, ← e, ← e]
     simp only [smul_eq_mul]

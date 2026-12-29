@@ -28,6 +28,12 @@ open Module Domain
 variable {K V : Type*} [CommRing K] [IsDomain K] [AddCommGroup V] [Module K V] [Module.Free K V]
   [Module.Finite K V]
 
+-- Lean v4.35 port: `Module.IsTorsionFree` replaced `NoZeroSMulDivisors` in Mathlib.
+omit [Module.Free K V] [Module.Finite K V] in
+/-- Over a domain, a torsion-free module has no zero scalar divisors. -/
+local instance (priority := 50) instNoZeroSMulDivisors [IsTorsionFree K V] :
+    NoZeroSMulDivisors K V := ⟨fun h => smul_eq_zero.1 h⟩
+
 omit [IsDomain K] [Module.Free K V] [Module.Finite K V] in
 theorem exists_smul_of_not_li [NoZeroSMulDivisors K V] {a b : V} (hb : b ≠ 0)
     (h : ¬ LinearIndependent K ![a, b]) : ∃ d c : K, d ≠ 0 ∧ d • a = c • b := by
@@ -37,7 +43,7 @@ theorem exists_smul_of_not_li [NoZeroSMulDivisors K V] {a b : V} (hb : b ≠ 0)
     by_contra hr
     exact H r (-s) hr (by rw [neg_smul]; exact eq_neg_of_add_eq_zero_left hrs)
   rw [h1, zero_smul, zero_add] at hrs
-  exact ⟨h1, (smul_eq_zero.1 hrs).resolve_right hb⟩
+  exact ⟨h1, (eq_zero_or_eq_zero_of_smul_eq_zero hrs).resolve_right hb⟩
 
 /-- A map for which every vector is an eigenvector is a scalar, up to a non-zero factor. -/
 theorem exists_eq_smul_one {p : End K V} (h : ∀ v, ¬ LinearIndependent K ![p v, v]) :

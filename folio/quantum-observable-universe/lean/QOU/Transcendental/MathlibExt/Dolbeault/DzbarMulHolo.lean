@@ -22,7 +22,7 @@ theorem dzbar_mul_holo {f h : ℂ → ℂ} {h' z : ℂ} (hf : DifferentiableAt �
   rw [(dz_dzbar_of_hasFDerivAt (f := fun w => f w * h w) H).2]
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.one_apply, smul_eq_mul, one_mul, fderiv_eq_dz_add_dzbar f z, map_one,
+    ContinuousLinearMap.one_apply, ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, one_mul, fderiv_eq_dz_add_dzbar f z, map_one,
     conj_I]
   ring_nf
   rw [I_sq]

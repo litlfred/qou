@@ -25,7 +25,7 @@ open scoped Quaternion
 namespace QOU.TripleLinking
 
 lemma isIm_logR {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 1 f) (h1 : ∀ x, ‖f x‖ = 1) (i : Fin 3) (x : E3) : IsIm (logR f i x) := by
-  have hd := hf.differentiable le_rfl x
+  have hd := hf.differentiable one_ne_zero x
   have := pDer_const_eq (fun y => mul_star_self_of_norm (h1 y)) i x
   rw [pDer_mul hd (differentiableAt_star hd), pDer_star hd] at this
   have h2 := congrArg QuaternionAlgebra.re this

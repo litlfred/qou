@@ -25,6 +25,7 @@ theorem qcdTwoLoopExactPotential_integrated {r β₀ : ℝ} (hr : 0 < r) (u : �
     have h1 := (qcdTwoLoopExactPotential_hasDerivAt hr (hu t)).comp t (hode t)
     have h2 := h1.sub ((hasDerivAt_id t).const_mul β₀)
     convert h2 using 1
+    all_goals try (funext w; rfl)
     have hut : u t ≠ 0 := (hu t).ne'
     have hur : u t + r ≠ 0 := (add_pos (hu t) hr).ne'
     field_simp
@@ -32,7 +33,7 @@ theorem qcdTwoLoopExactPotential_integrated {r β₀ : ℝ} (hr : 0 < r) (u : �
   have hdiff : Differentiable ℝ (fun s => qcdTwoLoopPotential r (u s) - β₀ * s) :=
     fun t => (hd t).differentiableAt
   have hconst := is_const_of_deriv_eq_zero hdiff (fun t => (hd t).deriv) t₂ t₁
-  simp only at hconst
+  try simp only at hconst
   linarith
 
 end QOU.Transcendental.StandardModel

@@ -236,8 +236,13 @@ def main():
                                  frac_beta_star_at_grid_edge=mp.mpf(edge) / nb)
         print(lo, hi, P._fmt(M1[f"A{lo}-{hi}"]), flush=True)
     import json as _json
-    _oes = _json.loads((Path(__file__).resolve().parent / "light_band_oes"
-                        / "light-band-oes-smooth-curvature.witness.json").read_text())["data"]
+    # D18's witness as committed beside the registered run (e8060d8c32; the light-band probes
+    # have since moved to computations/probes/light_band_oes/). Owner ruling 2026-12-27.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import pinned_inputs  # noqa: E402
+    _oes = _json.loads(pinned_inputs.text_at(
+        "e8060d8c325b47c33fc0e39198f8dd047aba255c",
+        "computations/probes/light_band_oes/light-band-oes-smooth-curvature.witness.json"))["data"]
     d17 = {k: mp.mpf(_oes[k]["ame_mean"]) for k in ("A17-56", "A57-150", "A151-300")}
 
     # M2: beta* for doubly magic nuclei and the rare-earth band
@@ -280,9 +285,9 @@ def main():
     w.add_data("M1_D17_ame_diff_mean", P._fmt(d17))
     w.add_data("M2_beta_star", P._fmt(M2))
     w.add_data("M3_D15a_refit", P._fmt(M3))  # float64-intentional: dB inputs are float64 level positions from numpy eigh (diagnostic, see module docstring); statistics are mpmath
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,
-                        source="PREREGISTRATION.md addendum D18")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md addendum D18")
     w.save()
     print(f"done in {time.time() - t0:.0f}s")
 

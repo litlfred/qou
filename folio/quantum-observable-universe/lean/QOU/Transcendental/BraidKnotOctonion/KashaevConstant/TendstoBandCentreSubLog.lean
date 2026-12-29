@@ -21,7 +21,7 @@ theorem tendsto_bandCentre_sub_log :
   have hlog : Tendsto (fun N : ℕ => Real.log (2 * Real.sin (saddleAngle N))) atTop (𝓝 0) := by
     have := ((Real.continuousAt_log (by norm_num : (2 * (1 / 2 : ℝ)) ≠ 0)).tendsto).comp
       (hs.const_mul 2)
-    simpa using this
+    simpa [Function.comp_def] using this
   have hcot := ((tendsto_const_div_atTop_nhds_zero_nat (π / 6)).mul
     (hc.div hs (by norm_num)))
   rw [zero_mul] at hcot

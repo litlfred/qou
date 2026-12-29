@@ -1,4 +1,5 @@
 {
+ "scriptFile": "spelling_invariance.py",
  "checks": {
   "E11.ef_forced_zero": {
    "pass": false,

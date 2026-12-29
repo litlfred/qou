@@ -48,7 +48,7 @@ theorem infinite_ladder_screen :
       nlinarith
     have h7 : ∏' k, (1 + a k) ≤ ∏' k, (1 + 2 * |a k|) :=
       le_of_tendsto_of_tendsto' h1.hasProd h2.hasProd fun s =>
-        Finset.prod_le_prod (fun k _ => (hpos k).le) fun k _ => by
+        Finset.prod_le_prod₀ (fun k _ => (hpos k).le) fun k _ => by
           have := le_abs_self (a k); have := abs_nonneg (a k); linarith
     have h8 : 0 ≤ ∏' k, (1 + a k) :=
       ge_of_tendsto h1.hasProd (Eventually.of_forall fun s => Finset.prod_nonneg fun k _ => (hpos k).le)
@@ -56,7 +56,7 @@ theorem infinite_ladder_screen :
     · rw [← h, mul_zero] at h3; linarith
     · refine le_of_tendsto h2.hasProd (Eventually.of_forall fun s => ?_)
       calc ∏ k ∈ s, (1 + 2 * |a k|) ≤ ∏ k ∈ s, Real.exp (2 * |a k|) :=
-            Finset.prod_le_prod (fun k _ => by positivity) fun k _ => by
+            Finset.prod_le_prod₀ (fun k _ => by positivity) fun k _ => by
               have := Real.add_one_le_exp (2 * |a k|); linarith
         _ = Real.exp (2 * ∑ k ∈ s, |a k|) := by rw [← Real.exp_sum, Finset.mul_sum]
         _ ≤ _ := Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left

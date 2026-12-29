@@ -272,8 +272,8 @@ theorem x_mul_hermite (k : ℕ) :
 theorem sum_close {N : ℕ} (s : Finset (Fin N)) :
     ∑ i ∈ s, q ^ (s.filter (i < ·)).card = ∑ i ∈ range s.card, q ^ i := by
   induction s using Finset.induction_on_min with
-  | h0 => simp
-  | step a s ha ih =>
+  | empty => simp
+  | insert a s ha ih =>
     have has : a ∉ s := fun h => lt_irrefl _ (ha a h)
     rw [sum_insert has, card_insert_of_notMem has, sum_range_succ, add_comm]
     congr 1

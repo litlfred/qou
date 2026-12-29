@@ -71,7 +71,7 @@ theorem Carries.triangle (h : Carries M M₁ N a b z) (hN : N \ {(a, b)} = {(b, 
     ((convexHull ℝ {w', b, c} ∪ convexHull ℝ {c, w', a}) ∪
       (convexHull ℝ {c', b, w} ∪ convexHull ℝ {w, c', a}))
   have cl : ∀ u v w : E, IsClosed (convexHull ℝ {u, v, w}) := fun u v w =>
-    (((finite_singleton w).insert v).insert u).isCompact_convexHull.isClosed
+    ((((finite_singleton w).insert v).insert u).isCompact_convexHull (𝕜 := ℝ)).isClosed
   have hZ : IsClosed Z := ((cl _ _ _).union (cl _ _ _)).union
     (((cl _ _ _).union (cl _ _ _)).union ((cl _ _ _).union (cl _ _ _)))
   have swap : ∀ u v w : E, ({u, v, w} : Set E) = {u, w, v} := fun u v w => by

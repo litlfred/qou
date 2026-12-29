@@ -35,7 +35,7 @@ theorem act_natural (u : A →ₗ[R] A) (f : X →ₗ[R] Y) :
     act Y u ∘ₗ (f.lTensor A).lTensor A = f.lTensor A ∘ₗ act X u := by
   apply TensorProduct.ext'
   intro a s
-  refine TensorProduct.induction_on s (by simp) (fun b x => by simp [act]) (fun s t hs ht => by
+  refine TensorProduct.inductionOn s (fun b x => by simp [act]) (fun s t hs ht => by
     rw [tmul_add, map_add, map_add, hs, ht])
 
 /-- **`T` commutes with every map that respects the coactions.** -/
@@ -80,7 +80,7 @@ theorem labelled_natural {M : Type*} [AddCommGroup M] [Module R M] (ρ : Y →�
   intro y m
   simp only [labelled, LinearMap.comp_apply, LinearMap.lTensor_tmul, LinearMap.rTensor_tmul,
     LinearEquiv.coe_coe]
-  refine TensorProduct.induction_on (ρ y) (by simp) (fun b x => by simp) (fun s t hs ht => by
+  refine TensorProduct.inductionOn (ρ y) (fun b x => by simp) (fun s t hs ht => by
     simp only [add_tmul, map_add, hs, ht])
 
 end CoactionOperator
