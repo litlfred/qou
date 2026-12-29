@@ -360,7 +360,8 @@ def main() -> int:
         "q0Anchor='proton'")
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor="proton")
-    out.write_text(json.dumps(sanitize_nan(witness), indent=2) + "\n")
+    from qou_substrate.witness import atomic_write_json as _atomic
+    _atomic(out, sanitize_nan(witness), indent=2)
 
     print(f"{atom}: {n_blocks} blocks @ H_{meta['n_strands']}  "
           f"(partial table: {meta['partial']}, conjugates present: {conjugates_present})")

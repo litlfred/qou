@@ -1,7 +1,7 @@
 {
   "engine": "nucleus_real_sdp_barfold",
   "engineVersion": "0.1.0",
-  "computation": "he4 real-SDP with bar-fold symmetry reduction \u2014 bounded positive-norm-subspace operator-selection. operator-selection-lp / lp-dual.",
+  "computation": "he4 real-SDP with bar-fold symmetry reduction — bounded positive-norm-subspace operator-selection. operator-selection-lp / lp-dual.",
   "scriptFile": "nucleus_real_sdp.py",
   "lean_uniqueness_ref": "qou:QOU.BraidKnot.he4_uniqueness_closed",
   "data": {
@@ -101,13 +101,13 @@
       "backend": "clarabel-mpfr",
       "precision_bits": 167
     },
-    "note": "Full real SDP needs Phase B color-flavor constraints (LR branching H_{3A} \u2283 (H_3)^Z\u00d7(H_3)^N); this is the bar-fold symmetry-reduced bounded baseline. Partial character tables cannot close the fold (conjugates absent) \u2014 see conjugates_all_present."
+    "note": "Full real SDP needs Phase B color-flavor constraints (LR branching H_{3A} ⊃ (H_3)^Z×(H_3)^N); this is the bar-fold symmetry-reduced bounded baseline. Partial character tables cannot close the fold (conjugates absent) — see conjugates_all_present."
   },
   "q0AnchorReason": "inherited: no q0 arithmetic in this producer; all chi inputs (NUCLEI[*]['chi']) are q0-evaluated witnesses declaring q0Anchor='proton'",
-  "scriptHash": "cab8d93266c4",
-  "scriptCommitSha": "de7bdedfde59fcffd04e6a9af6f60e08b01d5481",
-  "commitSha": "a6d8f4f46743f567b8b08f77e36a5992a30b0e90",
-  "computedAt": "2026-12-29T09:54:02.708262+00:00",
+  "scriptHash": "efb66523a823",
+  "scriptCommitSha": "9788db3d0837a0691d77168c506ef9ecdaa5e1a3",
+  "commitSha": "9788db3d0837a0691d77168c506ef9ecdaa5e1a3",
+  "computedAt": "2026-12-29T10:05:28.525375+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
