@@ -3,9 +3,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:mtower-q-base",
   title: "The $q$-base expansion of $1/(n\\,[n]_q)$, the radial weights and the two-row Markov parameter",
-  lean: { ref: "qou:QOU.Transcendental.MassTheory.Backing.MtowerQBase.mtower_q_base", validation: "validated" },
+  lean: { ref: "qou:QOU.Transcendental.MassTheory.Backing.MtowerQBase.mtower_q_base", validation: "trivial" },
   tags: ["mass-tower", "markov-trace"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean `mtower_q_base` is three standard facts at real `q > 1`: a geometric-series sum for each `n ≥ 1`, the sum `Σ_m q^{−(2m+1)} = 1/(q − q⁻¹)`, and the rational identity `q − 1/(q + q⁻¹) = q³/(q² + 1)`. Marked trivial under the owner ruling of 2026-12-22 (RT-3 rank 3, owner card 2026-12-29); bean qou-da6d." },
     {
       kind: "status",
       date: "2026-12-07",
