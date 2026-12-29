@@ -17,7 +17,7 @@ Pages: haar-integral-hypotheses.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at 2a34fcd3941f, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at 2f74af4a2257); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -39,3 +39,7 @@ Open:
 `SU(2)` the sum of simple subcoalgebras is the Peter-Weyl decomposition. In characteristic `p` this is false: by the last bullet with
 `q = 1`, `[p] = p = 0`, so that algebra is not cosemisimple. The linked example is over the complex numbers. Say "over `C`" (or
 "in characteristic zero" only if that is what is proved) in this sentence. No change in Lean is needed.
+
+Settled at 2f74af4a2257. Clause 1: the Peter-Weyl sentence now says "over C", which is the case of the linked example. The next sentence
+is general again, "the Haar integral of a cosemisimple `A` is the projection onto `k 1`", and that is the item on kernels and complements
+together with uniqueness. No Lean file of this bean changed since 2a34fcd3941f, where the theorem compiled here on the standard axioms.
