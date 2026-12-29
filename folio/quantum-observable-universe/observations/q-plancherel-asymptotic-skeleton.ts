@@ -13,6 +13,7 @@ export default conjecture({
     "dolega-feray2014",
     "dolega-sniady2018",
     "biane2000",
+    "vershik-kerov1977-plancherel",
   ],
   tags: [
     "causal-fermion-systems",

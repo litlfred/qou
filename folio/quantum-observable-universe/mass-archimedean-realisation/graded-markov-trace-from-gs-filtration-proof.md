@@ -11,8 +11,8 @@ vanishes on $J^{\ell+1}$, the universal property of the quotient gives a
 unique linear $f$ with $f \circ \pi = \mathrm{tr}_M|_{J^\ell}$; uniqueness
 holds because $\pi$ is surjective. This $f$ is a trace: for
 $x \in J^\ell$ and $y \in H_n(q)$, both $xy$ and $yx$ lie in $J^\ell$
-because the filtration is by two-sided ideals
-\cite{geckpfeiffer2000, mathas1999}, and
+because the filtration is by two-sided ideals (by hypothesis; compare the
+cell-ideal filtrations of \cite[Ch.~2]{mathas1999} and \cite{geckpfeiffer2000}), and
 $f(\pi(xy)) - f(\pi(yx)) = \mathrm{tr}_M(xy) - \mathrm{tr}_M(yx) = 0$
 since $\mathrm{tr}_M$ is a trace
 ([Jones–Markov trace](#thm:jones-markov-trace)).

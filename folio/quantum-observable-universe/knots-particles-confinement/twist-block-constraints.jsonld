@@ -22,7 +22,8 @@
     "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks"
   ],
   "cites": [
-    "references/wenzl1988"
+    "references/wenzl1988",
+    "references/morton-2001-skein-murphy"
   ],
   "tags": [
     "confinement",

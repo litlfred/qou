@@ -24,7 +24,7 @@
      `hom_restrict_leptonAnti_equiv` (`Hom_{H₂}(Res(V_(2,1)), V_μ) ≃ₗ[K] K`
      for `μ ∈ {(2), (1,1)}` when `[2]_q ≠ 0`).
 
-  -- Ref: [wenzl1988c] https://doi.org/10.1007/BF01388470
+  -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 

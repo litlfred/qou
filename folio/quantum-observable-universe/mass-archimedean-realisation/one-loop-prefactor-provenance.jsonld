@@ -13,6 +13,9 @@
   "label": "prop:one-loop-prefactor-provenance",
   "kind": "proposition",
   "title": "The 1-loop prefactor law: the exponent is normalisation-invariant, constancy of $k$ is $p = -1/2$, and the saddle condition forces $k = 2^{-1/2}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-one-loop-asymptotics"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-one-loop-prefactor-provenance"
   ],

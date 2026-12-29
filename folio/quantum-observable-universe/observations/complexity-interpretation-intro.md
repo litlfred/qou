@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
+
 Several questions that field theory answers with added structure have geometric answers in the knot picture. This section collects those answers and states their status. Most are interpretations. Three are proved.
 
 **Spin and chirality.** [The chart localisation](#rem:fermion-boson-chart-localization) reads the fermion–boson decomposition on the quantum projective line. [The mirror on the unit circle](#prop:mirror-conjugation-unit-circle) proves that for $|q| = 1$ the mirror $q \mapsto q^{-1}$ acts as complex conjugation.

@@ -54,7 +54,7 @@ Catalan scale it uses is itself conjectural.
 **Comparison boundary.** The measured inputs enter here and only here.
 
 The comparison evaluates the assembly with the
-constants $E_{0,\beta} = 0.78233356$ MeV (CODATA \cite{codata2022} β-decay $Q$),
+constants $E_{0,\beta} = 0.78233356$ MeV (the β-decay $Q$-value $(m_{\mathfrak n}-m_{\mathfrak p}-m_e)c^2$ computed from CODATA \cite{codata2022} masses),
 $\alpha = m_e \cdot 8G = 3.74446989$ MeV, $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$.
 Across the :refterm[proton]{#categorical-proton}..${}^{9}$Be spectrum (12 atoms):
 

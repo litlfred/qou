@@ -15,14 +15,7 @@ export default theorem({
     "prop:baryon-octet-decomposition",
     "prop:nonet-annular-singlet-and-borromean-discharge",
   ],
-  cites: [
-    "cottingham1963",
-    "kaplan-manohar1986",
-    "jucys1974",
-    "murphy1992",
-    "kazhdan-lusztig1979",
-    "de-rujula-georgi-glashow1975",
-  ],
+  cites: ["cottingham1963", "kaplan-manohar1986", "jucys1974", "murphy1992", "kazhdan-lusztig1979", "de-rujula-georgi-glashow1975", "leutwyler1996-ratios"],
   computation: {
     engine: "mpmath",
     script:

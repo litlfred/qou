@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/prf-alpha-cluster-activation-gate"
   ],
   "cites": [
-    "references/ame2020"
+    "references/ame2020",
+    "references/ame2020tables"
   ],
   "tags": [
     "binding",

@@ -35,7 +35,9 @@
     "references/bichon2003",
     "references/baez2002",
     "references/kleinkreisler1996",
-    "references/muger2000-galois"
+    "references/muger2000-galois",
+    "references/gavrilik2001",
+    "references/greenberg1964"
   ],
   "leanRef": "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
   "text": "eightfold-open-problems.md",

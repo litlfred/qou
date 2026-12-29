@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
   lean: {
     ref: "qou:QOU.StandardModel.TransferChannelCalculus.tetrahedral_sweedler_euler_package",
-    validation: "leanok",
+    validation: "trivial",
   },
   title:
     "Tetrahedral drift cancellation with isotropic second moment, uniqueness of the Sweedler geometric mean, and the Euler derivation $q\\,\\partial_q$ on $R[q, q^{-1}]$",
@@ -30,6 +30,7 @@ export default proposition({
     "laurent-polynomial",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean `tetrahedral_sweedler_euler_package` collects ring identities on the four tetrahedral bond vectors (the drift sum vanishes, the second moment is isotropic), uniqueness of a positive square root under stated hypotheses, the Leibniz rule for the Euler derivation on Laurent polynomials, and four identities in `R[T, T⁻¹]`; the vanishing off-diagonal moment is a property of the chosen vectors, and the drift and pressure readings are names on these identities. Marked trivial under the owner ruling of 2026-12-22 (RT-3 rank 3, owner card 2026-12-29); bean qou-da6d." },
     {
       kind: "status",
       date: "2026-12-10",

@@ -5,7 +5,7 @@ export default proposition({
   title: "Molecular bond binding energy from inverse-trefoil insertion",
   lean: {
     ref: "qou:QOU.BraidKnot.bondEnergy_n_scaling",
-    validation: "not_checked",
+    validation: "trivial",
   },
   uses: ["prop:confined-knot-binding"],
   proofs: ["prf:molecular-bond-binding-from-trefoil-insertion"],
@@ -17,5 +17,8 @@ export default proposition({
     "inverse-trefoil",
     "hartree-energy",
     "wedderburn",
+  ],
+  authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean `bondEnergy_n_scaling` is linearity of the weighted channel sum in a common factor `n`, proved by `ring`; the identification of the sum with a bond energy and of the per-channel shifts with trefoil insertions is not derived. Marked trivial under the owner ruling of 2026-12-22 (RT-3 rank 3, owner card 2026-12-29); bean qou-da6d." },
   ],
 });

@@ -1,3 +1,5 @@
+This section uses [*Quantum Networks and Entanglement*](#chap:quantum-networks-entanglement) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+
 The binding Lagrangian of [the previous section](#sec:beta-stability-closure) is global. This section asks which parts of binding are extensive and which finite differences of binding energies isolate pairing, Wigner and shell effects exactly.
 
 Extensivity comes first. [The pair-weight theorem](#thm:color-tube-extensive-channel-and-spectral-pair-weight) proves a two-endpoint spectral pair weight, the tetrahedral and octahedral void identities of the face-centred cubic complex, a four-hinge triangulation and flavour-blind invariance of $Q_{\beta^-}$; that the inter-nucleon colour tube is the extensive strong channel is [a conjecture](#conj:inter-nucleon-color-tube). [The difference-law theorem](#thm:bstarstar-exact-difference-laws) then proves, for an orthogonal five-channel binding functional $B^{**}$, exact mirror Coulomb isolation, bulk cancellation along isobars, Kramers parity invariance in $\alpha$ decay and zero-mean shell bands.

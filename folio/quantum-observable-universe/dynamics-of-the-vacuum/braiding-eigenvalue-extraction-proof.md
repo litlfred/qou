@@ -1,6 +1,6 @@
 The eigenvalues are read off the braiding through the one relation it satisfies. The element $\beta^2$ is a combination of the basis $1, \beta$, so $\beta^2 = a\beta + b$; with $b = 1$ the scalar polynomial $X^2 - aX - 1$ controls everything. Its value at $\lambda$ decides whether $\lambda - \beta$ is invertible, because $\lambda - \beta$ multiplied by $\beta + (\lambda - a)$ is the scalar $\lambda^2 - a\lambda - 1$. A root is automatically invertible, because the constant term is $-1$.
 
-*The relation.* The coordinates of $\beta^2$ in the basis $1, \beta$ are $b$ and $a$, so they are unique (\cite{kassel1995}, Ch. VIII). Over a field, if $\beta$ is not a scalar then $1$ and $\beta$ are linearly independent, and in dimension $2$ they form a basis. The normalisation sets $b = 1$.
+*The relation.* The coordinates of $\beta^2$ in the basis $1, \beta$ are $b$ and $a$, so they are unique (cf. \cite{kassel1995}, Ch. VIII). Over a field, if $\beta$ is not a scalar then $1$ and $\beta$ are linearly independent, and in dimension $2$ they form a basis. The normalisation sets $b = 1$.
 
 *Step 1.* From $q^2 = aq + 1$, $q(q - a) = 1$, so $q$ is a unit with inverse $q - a$; then $a = q - q^{-1}$ and the relation reads $\beta^2 = (q - q^{-1})\beta + 1$. No inverse was assumed: it is forced by the constant term $-1$ of the relation.
 

@@ -12,7 +12,9 @@
 #                       (fail-fast if ACCURACY.md drifted or an upstream witness failed)
 #   0b. qa-publish      scripts/qa-publish-local.sh: the QA writers qou.json
 #                       declares, published to qa-reports as main/<sha> for the
-#                       integrated QA page (with --deploy; without, writers only)
+#                       integrated QA page (with --deploy; without, writers only).
+#                       Runs BESIDE step 1, into build/qa-run (QOU_QA_OVERLAP=0:
+#                       before it, into test/results, as until 2026-12-29)
 #   1. build            scripts/build-site.sh: the platform's build-instance-site.ts
 #                       on index.config.json's recipe (qou is a platform layer,
 #                       owner ruling 2026-11-24): Documents landing, papers at
@@ -82,19 +84,47 @@ fi
 python3 scripts/generate-accuracy-scorecard.py --check --qa-report
 
 export PLATFORM_DIR=$PLAT
-if [ "$DEPLOY" = 1 ]; then bash scripts/qa-publish-local.sh; else bash scripts/qa-publish-local.sh --no-publish; fi
-
+QA_ARGS=(); [ "$DEPLOY" = 1 ] || QA_ARGS=(--no-publish)
+QA_DIR=test/results
 rm -rf "$SITE"
-SITE_DIR="$SITE" bash scripts/build-site.sh
+if [ "${QOU_QA_OVERLAP:-1}" = 1 ]; then
+  # The QA writers (about an hour on 2026-12-29) and the site build run AT THE
+  # SAME TIME (owner, 2026-12-29, card "Both"). The site reads only the
+  # PUBLISHED QA: its /en/qa/ page loads qa-reports main/<HEAD> in the browser,
+  # so it shows this commit's results once the writers publish them, whichever
+  # finished first. To keep the two apart on disk:
+  #   1. the published QA is fetched into test/results ONCE, here, before the
+  #      writers start (the site's own qa-fetch step is then a no-op);
+  #   2. the writers' results go to build/qa-run (QA_HOME), which is what is
+  #      published and what the block panel's qa-data copy below reads.
+  # A failed writer run still stops the publish, as before. QOU_QA_OVERLAP=0
+  # restores the old order (writers, then the site).
+  bash scripts/site-step.sh qa-fetch
+  QA_DIR=build/qa-run
+  rm -rf "$QA_DIR"; mkdir -p "$QA_DIR"
+  echo "== publish-main-local: QA writers running beside the site build (log build/qa-run.log)"
+  QA_HOME=$QA_DIR bash scripts/qa-publish-local.sh "${QA_ARGS[@]}" > build/qa-run.log 2>&1 &
+  QA_PID=$!
+  SITE_DIR="$SITE" QOU_QA_FETCHED=1 bash scripts/build-site.sh || { kill "$QA_PID" 2>/dev/null; exit 1; }
+  echo "== publish-main-local: site built; waiting for the QA writers"
+  if ! wait "$QA_PID"; then
+    tail -n 30 build/qa-run.log >&2
+    echo "publish-main-local: the QA writers failed (build/qa-run.log); not publishing." >&2; exit 1
+  fi
+  tail -n 5 build/qa-run.log
+else
+  bash scripts/qa-publish-local.sh "${QA_ARGS[@]}"
+  SITE_DIR="$SITE" bash scripts/build-site.sh
+fi
 # Per-block QA for the site's block panel (docs/qa/block-qa-format.md): the same
 # tree qa-publish-local.sh wrote to the qa-reports branch.
-if [ -d test/results/block-qa ]; then
-  mkdir -p "$SITE/qa-data" && rm -rf "$SITE/qa-data/block-qa" && cp -r test/results/block-qa "$SITE/qa-data/block-qa"
+if [ -d "$QA_DIR/block-qa" ]; then
+  mkdir -p "$SITE/qa-data" && rm -rf "$SITE/qa-data/block-qa" && cp -r "$QA_DIR/block-qa" "$SITE/qa-data/block-qa"
 fi
 # Glossary coverage (skills/local/glossary-coverage.md): per-paper term counts,
 # per-block gaps and the Mathlib / litlfred/mathlib4 link of each term.
-if [ -d test/results/glossary-coverage ]; then
-  mkdir -p "$SITE/qa-data" && rm -rf "$SITE/qa-data/glossary-coverage" && cp -r test/results/glossary-coverage "$SITE/qa-data/glossary-coverage"
+if [ -d "$QA_DIR/glossary-coverage" ]; then
+  mkdir -p "$SITE/qa-data" && rm -rf "$SITE/qa-data/glossary-coverage" && cp -r "$QA_DIR/glossary-coverage" "$SITE/qa-data/glossary-coverage"
 fi
 
 git worktree remove --force "$PAGES" 2>/dev/null || true

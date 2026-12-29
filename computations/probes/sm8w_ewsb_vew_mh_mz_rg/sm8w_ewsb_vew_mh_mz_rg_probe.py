@@ -21,6 +21,9 @@ Precision & anti-fit discipline:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -49,11 +52,11 @@ PDG_GF_GEV_INV2 = mp.mpf("1.1663787e-5")
 PDG_GF_SIG_GEV_INV2 = mp.mpf("0.0000006e-5")
 PDG_MW_GEV = mp.mpf("80.3692")
 PDG_MW_SIG_GEV = mp.mpf("0.0133")
-PDG_MZ_GEV = mp.mpf("91.1876")
-PDG_MZ_SIG_GEV = mp.mpf("0.0021")
+PDG_MZ_GEV = mp.mpf(_NI.str("M_Z_GEV_PDG2024"))
+PDG_MZ_SIG_GEV = mp.mpf(_NI.uncertainty("M_Z_GEV_PDG2024"))
 PDG_MH_GEV = mp.mpf("125.20")
 PDG_MH_SIG_GEV = mp.mpf("0.11")
-PDG_SIN2_THETAW_MSBAR = mp.mpf("0.23122")
+PDG_SIN2_THETAW_MSBAR = mp.mpf(_NI.str("SIN2_THETA_W_MSBAR_PDG2024"))
 PDG_SIN2_THETAW_SIG = mp.mpf("0.00004")
 PDG_ALPHA_EM_INV_MZ_MSBAR = mp.mpf("127.951")
 PDG_ALPHA_EM_INV_MZ_SIG = mp.mpf("0.009")
@@ -591,7 +594,7 @@ def main() -> int:
                 }
             rg_threshold_results[th_name] = entry
 
-        # Inverse diagnostic: exact `L*` required for `sin^2 theta_W(M_Z) = 0.23122` at 1-loop & 2-loop,
+        # Inverse diagnostic: exact `L*` required for `sin^2 theta_W(M_Z) = 0.23129` at 1-loop & 2-loop,
         # and minimal-SM coupling triangle mismatch at PDG `(alpha_EM, sin^2 theta_W, alpha_s)`:
         l_star_1loop_pdg = (
             (three_eighths - PDG_SIN2_THETAW_MSBAR)
@@ -697,8 +700,8 @@ def main() -> int:
                 f"PDG-aEM 2L sin^2={p_res['sin2_thetaW_2loop_gauge'][:10]} ({p_res['sin2_thetaW_2loop_gauge_err_pct'][:7]}%), a_s={p_res['alpha_s_2loop_gauge_unified'][:9]} | "
                 f"QOU-aEM 2L sin^2={q_res['sin2_thetaW_2loop_gauge'][:10]}"
             )
-        print(f"  1-loop target L*(sin^2=0.23122)      = {fmt(l_star_1loop_pdg, dps=12)} (k_eff = {fmt(k_eff_1loop_pdg, dps=10)}, unified a_s = {fmt(alpha_s_at_lstar_1l, dps=10)})")
-        print(f"  2-loop target L*(sin^2=0.23122)      = {fmt(l_star_2loop_pdg, dps=12)} (k_eff = {fmt(k_eff_2loop_pdg, dps=10)}, unified a_s = {fmt(alpha_s_at_lstar_2l, dps=10)})")
+        print(f"  1-loop target L*(sin^2=0.23129)      = {fmt(l_star_1loop_pdg, dps=12)} (k_eff = {fmt(k_eff_1loop_pdg, dps=10)}, unified a_s = {fmt(alpha_s_at_lstar_1l, dps=10)})")
+        print(f"  2-loop target L*(sin^2=0.23129)      = {fmt(l_star_2loop_pdg, dps=12)} (k_eff = {fmt(k_eff_2loop_pdg, dps=10)}, unified a_s = {fmt(alpha_s_at_lstar_2l, dps=10)})")
         print(f"  Minimal-SM triangle inv at PDG M_Z   = {fmt(sm_triangle_pdg_mz, dps=12)} (!= 0)")
         print()
         print("  -- Part B.3: Zero-Parameter IR QCD Lambda -> alpha_s(M_Z) --")
@@ -846,7 +849,7 @@ def main() -> int:
             "slot of EwVevGaps escapes su2_coupling_not_selfConsistent (< 1/30) and lands at +81.13 ppb "
             "(+0.32 sigma) vs PDG v_EW (still conditional on T_EW's 3 open slots). (2) Low Sweedler "
             "threshold mu_UV/M_Z = (q0^2 - 1)^(-4) (L = 5.843) only runs sin^2 theta_W from 0.375 to "
-            "0.3420 (2-loop, +47.9% above 0.23122), whereas matching sin^2 theta_W(M_Z) = 0.23122 "
+            "0.3420 (2-loop, +47.9% above 0.23129), whereas matching sin^2 theta_W(M_Z) = 0.23129 "
             "requires L* = 25.45 (1-loop, k_eff = 17.42) / ~25.33 (2-loop, straddled by k = 17 and "
             "k = 18), where single-step minimal-SM unification undershoots alpha_s(M_Z) (~0.071-0.074 "
             "vs 0.1180) because smTriangleInv = -1217.03 != 0; thresholds L >= 35 (k = 24, 12*pi) hit "

@@ -226,7 +226,7 @@ fits the exact cubic and checks it on held-out t (residual below 1e-40 from t = 
 reads off the constant term of the energy in powers of A^{1/3} with
 `C = f0 − e3 r/a3 − 2 f2 p/(3 a3)`. That formula is proved, with exact remainders, in
 `QOU/Nuclear/LeptodermousConstantTerm.lean` (`cubic_inversion`, `cubic_constant_term`,
-`constant_coeff_eq`; lean-direct exit 0; axioms propext, Classical.choice, Quot.sound). The
+`constant_coeff_eq`; ring-first over any commutative ring with every denominator cleared; lean-direct exit 0; axioms propext, Quot.sound). The
 verdict rule, written into the script before it was committed, was: the term is
 topological only if it agrees across shapes to 1e-6 MeV.
 

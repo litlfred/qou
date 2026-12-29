@@ -48,7 +48,7 @@
   ],
   "sweedler_note": "t_S = 4 ln(1/(q^2-1))/(2 pi) diverges as q -> 1; not pruned here (premise not assumed)",
   "verdict": "conditional on P-gen, P-dim, P-bar: t = [4]_q (c = 5/2); G is its q=1 shadow, F excluded (F is the q-dimension of no 4-dimensional S5-module). P-gen itself is not derived.",
-  "comparison_only_sin2_MZ_vs_PDG_0.23122": {
+  "comparison_only_sin2_MZ_vs_PDG_0.23129": {
     "G_bring_genus": {
       "mesonic_2mpi": "0.2327307742",
       "baryonic_mp_q0": "0.2337822461"

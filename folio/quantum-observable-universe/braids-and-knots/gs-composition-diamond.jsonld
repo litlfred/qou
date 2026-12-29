@@ -21,7 +21,8 @@
     "papers/quantum-observable-universe/blocks/prf-gs-composition-diamond"
   ],
   "cites": [
-    "references/bokutchenli2011"
+    "references/bokutchenli2011",
+    "references/bergman1978"
   ],
   "tags": [
     "groebner-shirshov",

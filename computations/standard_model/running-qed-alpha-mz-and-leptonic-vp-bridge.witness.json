@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T13:42:59.146970+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-29T18:11:53.065958+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 15,
   "computation": "running-qed-alpha-mz-and-leptonic-vp-bridge",
   "scriptFile": "running_qed_alpha_mz_and_leptonic_vp_probe.py",
-  "scriptHash": "cdc860d0cf9f",
-  "scriptCommitSha": "73c7674050329dd78f572c01b8b1c51b0feaaa1e",
+  "scriptHash": "c2336df75c81",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -97,7 +97,7 @@
     "output_dps": 85,
     "max_flint_vs_mpmath_rel_diff": "1.11415115235522831119822e-102",
     "dyson_resummation_rel_residual": "0e-102",
-    "elapsed_ms": 206
+    "elapsed_ms": 322
   },
   "sympy_stage_t2_defects": {
     "dyson_inverse_linearity_defect": "0",
@@ -147,7 +147,7 @@
   },
   "comparison_boundary_experimental": {
     "source": "M. Steinhauser (Phys. Lett. B 429 (1998) 158, hep-ph/9803313); C. Sturm (Nucl. Phys. B 874 (2013) 698, arXiv:1305.0581); PDG 2024 (PRD 110, 030001); CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002)",
-    "M_Z_GeV": "91.1876",
+    "M_Z_GeV": "91.1880",
     "M_Pl_GeV": "1.220890e19",
     "m_e_GeV": "0.00051099895069",
     "m_mu_GeV": "0.1056583755",

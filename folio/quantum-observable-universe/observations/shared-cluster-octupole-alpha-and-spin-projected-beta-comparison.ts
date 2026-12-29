@@ -21,7 +21,6 @@ export default remark({
     "gallagher-moszkowski1958",
     "cottingham1963",
     "sirlin1967",
-    "strutinsky1967",
     "nolen-schiffer1969",
     "behrens-buhring1971",
     "davies-nix1976",

@@ -7,7 +7,7 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidsAndKnots.pion_half_figure_eight" },
   uses: ["prop:figure-eight-reeb-rotation"],
   cites: [
-    "wenzl1988c",
+    "wenzl1988",
     "jones1987",
   ],
   authorNotes: [

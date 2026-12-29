@@ -5,7 +5,7 @@ $$
         \;=\; 120 \cdot q_0^{90}.
 $$
 
-*The corresponding electroweak scale prediction is $v = 244.79 \;\mathrm{GeV}$, matching CODATA \cite{codata2022} to $-0.58\%$.*
+*The corresponding electroweak scale prediction is $v = 244.79 \;\mathrm{GeV}$, matching $v = (\sqrt{2}\,G_F)^{-1/2}$ from the CODATA Fermi constant \cite{codata2022} to $-0.58\%$.*
 
 **Derivation sketch, conditional on two assumptions**
 

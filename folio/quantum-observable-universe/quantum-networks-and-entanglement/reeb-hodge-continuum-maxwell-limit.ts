@@ -5,7 +5,7 @@ export default theorem({
   lean: { ref: "qou:QOU.QuantumNetworks.reeb_hodge_continuum_maxwell_limit" },
   title: "Discrete exterior Maxwell laws on cell complexes and the $O(a^2)$ Reeb--Hodge continuum limit",
   uses: ["prop:twisted-discrete-quantum-pressure", "def:electrical-network"],
-  cites: ["weyl1923", "maxwell1873treatise2", "dorfler-bullo2013"],
+  cites: ["weyl1923", "dorfler-bullo2013"],
   proofs: ["prf:reeb-hodge-continuum-maxwell-limit"],
   tags: [
     "electrical-network",

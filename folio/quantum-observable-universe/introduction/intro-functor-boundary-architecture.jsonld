@@ -28,16 +28,15 @@
     "references/littelmann1995",
     "references/kostant1999",
     "references/bruguieres2000",
-    "references/bressler-nest-tsygan2002a",
     "references/bichon2003",
     "references/habiro2004cyclotomic",
-    "references/habiro2002",
     "references/bressler-gorokhovsky-nest-tsygan2007",
     "references/bruguieres-virelizier2008",
     "references/goswami2009",
     "references/bressler-gorokhovsky-nest-tsygan2008",
     "references/bruguieres-natale2011",
-    "references/schappi2011"
+    "references/schappi2011",
+    "references/habiro2002-sl2"
   ],
   "text": "intro-functor-boundary-architecture.md",
   "provenance": "authored"

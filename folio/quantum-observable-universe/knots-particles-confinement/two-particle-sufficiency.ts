@@ -13,5 +13,5 @@ export default remark({
     "two-body",
   ],
   uses: ["prop:pairwise-interaction-decomposition"],
-  cites: ["kauffman1991", "kleckner2013"],
+  cites: ["kauffman1991", "kleckner2013", "yang1967", "zamolodchikov-zamolodchikov1979"],
 });

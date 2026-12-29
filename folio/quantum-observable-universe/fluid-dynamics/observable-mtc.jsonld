@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/rem-berry-vortex-moduli"
   ],
   "cites": [
-    "references/moore-seiberg1989",
+    "references/andersen1992",
+    "references/turaev1994",
     "references/kitaev2006"
   ],
   "tags": [

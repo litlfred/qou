@@ -23,6 +23,7 @@ export default remark({
     "esteban-nufit2024",
     "juno2026",
     "pdg2024",
+    "mohapatra-senjanovic1980",
   ],
   computation: {
     engine: "mpmath",

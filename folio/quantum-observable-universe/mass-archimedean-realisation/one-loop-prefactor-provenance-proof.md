@@ -10,7 +10,7 @@ $$
   \iff \log c_1 + \tfrac12\log t_1 = \log c_2 + \tfrac12\log t_2
   \iff \log c_1 - \log c_2 = -\tfrac12(\log t_1 - \log t_2).
 $$
-Dividing by $\log t_1 - \log t_2 \neq 0$ shows that this is exactly $p_{12} = -\tfrac12$. So a check that $k = c_\sigma|\tau|^{1/2}$ agrees between two manifolds with distinct $|\tau|$ is a measurement of the exponent, and nothing more. The same algebra settles the residual-risk remark. If $k_{\mathrm{meas}}(c) = k_{\mathrm{true}}\,g(c)$ with $k_{\mathrm{true}} \neq 0$, then $k_{\mathrm{meas}}(c_1) = k_{\mathrm{meas}}(c_2)$ forces $g(c_1) = g(c_2)$, which rules out every cusp factor with $g(1) \neq g(2)$.
+Dividing by $\log t_1 - \log t_2 \neq 0$ shows that this is exactly $p_{12} = -\tfrac12$. So a check that $k = c_\sigma|\tau|^{1/2}$ agrees between two manifolds with distinct $|\tau|$ says only that the slope between them is $-\tfrac12$, and nothing more. The same algebra settles the residual-risk remark. If $k_{\mathrm{meas}}(c) = k_{\mathrm{true}}\,g(c)$ with $k_{\mathrm{true}} \neq 0$, then $k_{\mathrm{meas}}(c_1) = k_{\mathrm{meas}}(c_2)$ forces $g(c_1) = g(c_2)$, which rules out every cusp factor with $g(1) \neq g(2)$.
 
 **Item 3: the constant from the saddle.** Assume the two saddle-point formulas of item 3. Then
 $$

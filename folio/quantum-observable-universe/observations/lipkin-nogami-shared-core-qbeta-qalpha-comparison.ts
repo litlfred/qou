@@ -24,10 +24,11 @@ export default remark({
     "nilsson1955",
     "strutinsky1967",
     "mayer1955",
-    "thomas1927",
     "nolen-schiffer1969",
     "davies-nix1976",
     "froman1957",
+    "thomas1927-tf",
+    "ame2020tables",
   ],
   computation: {
     engine: "mpmath",
