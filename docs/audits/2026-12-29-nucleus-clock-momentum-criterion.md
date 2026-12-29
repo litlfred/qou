@@ -50,7 +50,7 @@ trivial clock) or ω = 1. So P fixes ω = 1, that is Π = 2a₂ + a₁, and the 
 (`rate_one_is_velocity_form`). `unit_momentum_rate_off_step`: the unit momentum Π = 2a₂ is on-shell only if a₁ = 0
 or a₁ = 2a₂, so under P the definition's own evaluation point is off-shell whenever the gyroscopic term is present.
 
-P is not on main. It would be a change to a core definition, so it needs the owner's tap.
+P is not on main. Owner card 2026-12-29 08:23Z: "Keep it open, record the premise". P stays a recorded candidate.
 
 **Consequence under P, reported and not used to choose (C5).** By `2026-12-26-two-nucleon-hamiltonian-levels.md`,
 at L₂ − L₀ an isospin-1 pair lies below an isospin-0 pair on both levels. That audit's other open items (which level a
