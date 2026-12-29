@@ -6,7 +6,6 @@ export default proof({
   uses: [
     "prop:explicit-central-idempotent",
     "thm:explicit-central-idempotent-cross-checks",
-    "prop:jucys-murphy-central-elements-qou",
   ],
   authorNotes: [
     {

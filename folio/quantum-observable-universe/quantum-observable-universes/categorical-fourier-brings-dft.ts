@@ -7,8 +7,5 @@ export default remark({
   tags: ["fourier", "dft", "bring-surface", "briggs-klein", "lagrange-resolvent"],
   uses: [
     "def:categorical-fourier",
-    "def:briggs-klein-chart",
-    "rem:lagrange-resolvents",
-    "rem:brings-smoothness",
   ],
 });

@@ -5,9 +5,7 @@ export default remark({
   title: "Legacy empirical $\\alpha_{EM}$ forms (deprecated — superseded by the pre-archimedean trace-ratio)",
   interprets: "thm:em-spectral-completeness",
   uses: [
-    "prop:alpha-em-categorical-trace-ratio",
     "cor:gauge-coupling-uniqueness",
-    "conj:em-coupling-bring-zero-mode",
   ],
   cites: [
     "alvarez-gaume-moore-vafa1986",

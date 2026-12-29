@@ -7,7 +7,6 @@ export default remark({
     "The Frobenius–Hopf contact structure is a universal computer",
   uses: [
     "rem:reeb-flow-bridge",
-    "rem:reeb-turing-completeness",
   ],
   cites: ["cardona2021"],
   tags: [

@@ -5,5 +5,5 @@ export default remark({
   title: "The probe space $W_1$",
   tags: ["observation", "photon"],
   interprets: "def:observation",
-  uses: ["def:observation", "def:photon"],
+  uses: ["def:observation"],
 });

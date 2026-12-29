@@ -14,7 +14,6 @@ export default conjecture({
   },
   uses: [
     "prop:categorical-mass-markov",
-    "prop:block-multiplicativity-v-free",
   ],
   cites: [
     "neumann-cspaper",

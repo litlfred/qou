@@ -16,7 +16,6 @@ export default remark({
     "prop:categorical-mass-markov",
     "rem:rho-k-graded-expansion",
     "prop:alpha-shift-torus-knot",
-    "prop:alpha-em-shift-multiplicative-chain",
     "def:binding-scale-catalan",
     "sec:atomic-braid-mass-foundations",
     "prop:per-nucleon-shift-additive-linearity",

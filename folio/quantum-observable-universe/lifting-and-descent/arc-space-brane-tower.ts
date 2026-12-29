@@ -8,7 +8,6 @@ export default remark({
   uses: [
     "def:arc-space",
     "def:recursive-brane-tower",
-    "def:algebraic-quantum-volume",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): This algebraic evaluation grounds the [motivic mass measure](#def:motivic-mass-measure), predictably assigning a finite volume to subsets of $\\mathcal{L}(X)$ even when $X$ inherently lacks a smooth volume form." },

@@ -9,10 +9,6 @@ export default remark({
     "lem:crossing-application-chains",
     "lem:full-turn-reversal",
     "def:categorical-time",
-    "prop:antiparticle-crossing-reversal",
-    "prop:p-from-braid-mirror",
-    "prop:t-from-trace-cyclicity",
-    "def:antiparticle",
   ],
   cites: [
     "bombelli-lee-meyer-sorkin1987",

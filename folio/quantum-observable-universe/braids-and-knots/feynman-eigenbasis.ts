@@ -22,7 +22,6 @@ export default remark({
   uses: [
     "prop:quantum-schur-weyl-duality",
     "prop:knot-eigenbasis-complete",
-    "rem:skein-mass-relation",
     "rem:r-matrix-braiding",
     "prop:alexander-theorem",
   ],

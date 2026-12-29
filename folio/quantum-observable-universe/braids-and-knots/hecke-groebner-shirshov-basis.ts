@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.GrobnerShirshov.HeckeCommRing.hecke_groebner_shirshov_basis",
     validation: "not_checked",
   },
-  uses: ["prop:gs-composition-diamond", "def:hecke-normal-form", "prop:shell-closure-normal-form"],
+  uses: ["prop:gs-composition-diamond", "def:hecke-normal-form"],
   cites: ["bokut2001", "kangleeleeoh2002"],
   proofs: ["prf:hecke-groebner-shirshov-basis"],
   tags: ["groebner-shirshov", "hecke-algebra", "normal-form", "basis"],

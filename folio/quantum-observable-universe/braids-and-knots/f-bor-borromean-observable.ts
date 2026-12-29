@@ -45,10 +45,7 @@ export default definition({
   title:
     "Borromean categorical observable",
   lean: { ref: "qou:QOU.BraidsAndKnots.F_Bor" },
-  uses: [
-    "prop:borromean-markov-trace-closed-form",
-    "prop:y-lambda-closed-form-wenzl-bridge",
-  ],
+  uses: [],
   cites: [],
   tags: [
     "borromean",

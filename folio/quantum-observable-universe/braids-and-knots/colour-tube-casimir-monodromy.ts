@@ -4,7 +4,7 @@ export default definition({
   label: "def:colour-tube-casimir-monodromy",
   defines: ["colour-tube-casimir-monodromy"],
   title: "Branch-point monodromy of the colour tube",
-  uses: ["def:color-tube-fibers", "rem:color-tube-cubic"],
+  uses: ["def:color-tube-fibers"],
   cites: ["toledano-laredo2000"],
   tags: ["colour", "color-tube", "monodromy", "casimir-connection", "quantum-weyl-group"],
   authorNotes: [

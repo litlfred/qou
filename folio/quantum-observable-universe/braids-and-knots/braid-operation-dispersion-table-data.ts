@@ -7,8 +7,6 @@ export default table({
     "rem:braid-group-n-strand",
     "def:q-casimir",
     "rem:r-matrix-braiding",
-    "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
-    "prop:discrete-quantum-pressure",
     "rem:tl-is-the-xxz-chain",
     "rem:channel-rotation-askey-lit",
     "lem:hahn-exton-second-order-qdifference",

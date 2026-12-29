@@ -5,7 +5,7 @@ export default proposition({
   title: "Colour-tube monodromy commutes with the colour braiding",
   cites: ["toledano-laredo2000", "lusztig1993", "kohno1987", "drinfeld1990"],
   tags: ["colour", "quantum-group", "brings-surface", "monodromy"],
-  uses: ["def:color-tube-fibers", "def:colour-tube-casimir-monodromy", "prop:drinfeld-kohno-theorem", "prop:colour-tube-monodromy-quantum-weyl", "prop:colour-braid-commuting-singlet", "prop:quantum-weyl-colour-swap", "prop:quantum-weyl-colour-swap-is-lusztig"],
+  uses: ["def:colour-tube-casimir-monodromy", "prop:drinfeld-kohno-theorem", "prop:colour-tube-monodromy-quantum-weyl", "prop:colour-braid-commuting-singlet", "prop:quantum-weyl-colour-swap", "prop:quantum-weyl-colour-swap-is-lusztig"],
   lean: {
     ref: "qou:KZHolonomy.colour_tube_monodromy",
     validation: "leanok",

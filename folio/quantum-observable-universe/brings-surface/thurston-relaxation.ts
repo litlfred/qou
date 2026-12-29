@@ -4,7 +4,6 @@ export default prose({
   label: "sec:thurston-relaxation",
   uses: [
     "prop:q-product-zeros-not-cusps",
-    "def:archimedean-realization-functor",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): This identification is asserted, not established: no block states it and no witness checks it, and clause (1) of the [algebraic--geometric dilogarithm conjecture](#conj:algebraic-geometric-dilog-equivalence) rests on it, so it carries that conjecture's tier." },

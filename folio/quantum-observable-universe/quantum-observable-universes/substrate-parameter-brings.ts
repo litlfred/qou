@@ -7,8 +7,5 @@ export default example({
   title:
     "Constructive extraction of $q$ on Bring's surface",
   tags: ["brings-surface", "substrate-parameter", "constructive", "hecke"],
-  uses: [
-    "ex:brings-surface-concrete",
-    "rem:skein-mass-relation",
-  ],
+  uses: [],
 });

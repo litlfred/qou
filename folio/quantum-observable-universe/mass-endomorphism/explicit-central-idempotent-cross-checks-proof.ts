@@ -6,7 +6,6 @@ export default proof({
   title: "Proof of The Murphy–Lagrange elements $e_\\lambda$ are the central primitive idempotents of $H_n(q)$",
   uses: [
     "thm:explicit-central-idempotent-cross-checks",
-    "prop:jucys-murphy-central-elements-qou",
     "prop:hoefsmit-seminormal-form",
   ],
   authorNotes: [

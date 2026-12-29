@@ -6,5 +6,5 @@ export default remark({
   title:
     "Realisations of $\\exp_q$: universal property, base rings, the Habiro ring, and the Reeb flow",
   tags: ["hopf-algebra", "grouplike", "q-exponential", "reeb-flow"],
-  uses: ["def:q-exponential", "def:categorical-laplace", "def:habiro-ring"],
+  uses: ["def:q-exponential", "def:categorical-laplace"],
 });

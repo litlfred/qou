@@ -7,5 +7,5 @@ export default proposition({
   },
   title: "The physically normalised gap vanishes linearly at $q = 1$",
   tags: ["symmetric-point", "mass-gap", "crossing-energy"],
-  uses: ["def:crossing-energy"],
+  uses: [],
 });

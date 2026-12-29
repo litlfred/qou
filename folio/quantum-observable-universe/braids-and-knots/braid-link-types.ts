@@ -5,7 +5,7 @@ export default remark({
   title:
     "Two-strand braid closure $\\widehat{\\sigma^2}$ as the Hopf link with classical Jones value $-2$",
   interprets: "rem:markov-closure-map-axiomatic",
-  uses: ["rem:markov-closure-map-axiomatic"],
+  uses: [],
   cites: ["jones1985"],
   tags: [
     "lean-infrastructure",

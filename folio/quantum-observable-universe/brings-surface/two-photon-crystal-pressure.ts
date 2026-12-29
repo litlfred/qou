@@ -7,7 +7,6 @@ export default example({
   lean: { ref: "qou:QOU.FluidDynamics.ElectronPhotonCrystalPressure.two_photon_pressure", validation: "leanok" },
   uses: [
     "ex:electron-photon-crystal-pressure",
-    "def:photon",
     "def:quantum-pressure",
     "prop:crystal-photon-collision-invariant",
     "prop:relational-quantum-pressure-gradient",

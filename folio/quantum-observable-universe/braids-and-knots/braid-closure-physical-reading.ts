@@ -8,9 +8,6 @@ export default remark({
   interprets: "prop:closure-unseen-subword",
   uses: [
     "prop:closure-unseen-subword",
-    "rem:categorical-trace-is-the-markov-trace",
-    "rem:observation-braid",
-    "conj:helicity-conservation",
   ],
   cites: ["reshetikhin-turaev1990", "komendarczyk2008"],
   tags: [

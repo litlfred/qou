@@ -18,7 +18,6 @@ export default remark({
     "prop:vertex-algebra-jet-relations",
     "rem:vertex-algebra-jet-relations-catalogue",
     "conj:vertex-algebra-jet-presentation",
-    "prop:shell-structure-eigenvalues",
     "prop:x5-bring-weight-identification",
     "thm:hyperelliptic-z5-classification",
   ],

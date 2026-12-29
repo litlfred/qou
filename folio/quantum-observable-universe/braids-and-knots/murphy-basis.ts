@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:murphy-basis",
   title: "The Murphy basis of the Iwahori–Hecke algebra $H_n(q)$",
   lean: { ref: "qou:QOU.BraidKnot.MurphyBasisCanonical.murphy_elements_isBasis", validation: "leanok" },
-  uses: ["prop:hecke-relations-from-braiding", "def:parabolic-hecke-subalgebra"],
+  uses: ["prop:hecke-relations-from-braiding"],
   cites: ["murphy1995", "murphy1992", "mathas1999"],
   tags: ["hecke-algebra", "murphy-basis", "cellular", "young-tableaux", "ring-first"],
   authorNotes: [

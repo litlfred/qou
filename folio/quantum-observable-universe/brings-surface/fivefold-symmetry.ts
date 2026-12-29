@@ -11,8 +11,5 @@ export default remark({
     "S5",
   ],
   interprets: "def:quantum-universe",
-  uses: [
-    "rem:force-knot-identification",
-    "prop:skein-finiteness-bound",
-  ],
+  uses: [],
 });

@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.SkewHowe.quantum_skew_howe_duality",
     validation: "leanok",
   },
-  uses: ["prop:explicit-central-idempotent", "prop:hoefsmit-seminormal-form"],
+  uses: ["prop:hoefsmit-seminormal-form"],
   cites: ["cautis-kamnitzer-morrison2014", "jimbo1986"],
   tags: ["braid-group", "colour", "hecke-algebra", "quantum-group", "howe-duality"],
 });

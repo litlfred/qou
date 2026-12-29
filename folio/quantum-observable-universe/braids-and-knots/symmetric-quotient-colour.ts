@@ -7,6 +7,5 @@ export default remark({
   tags: ["braid-group", "colour", "symmetric-group"],
   uses: [
     "prop:braid-action-tensor",
-    "def:color-sector-coords",
   ],
 });

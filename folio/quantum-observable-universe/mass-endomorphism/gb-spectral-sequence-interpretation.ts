@@ -15,8 +15,6 @@ export default remark({
   ],
   uses: [
     "prop:gb-spectral-sequence",
-    "thm:frobenius-codim-universal",
-    "conj:mass-formula-regime-switching",
   ],
   cites: ["lux-szoke2003", "lux-pahlings2010"],
   authorNotes: [

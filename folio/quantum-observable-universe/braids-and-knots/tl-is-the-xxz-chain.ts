@@ -5,7 +5,7 @@ export default remark({
   title:
     "The production trace computes in the algebra of a one-dimensional spin chain",
   interprets: "prop:aether-massive-regime",
-  uses: ["prop:aether-massive-regime", "prop:temperley-lieb-sum-open-xxz-chain", "def:two-row-stratum"],
+  uses: ["prop:aether-massive-regime", "prop:temperley-lieb-sum-open-xxz-chain"],
   cites: ["jones1985", "jimbo1986"],
   computation: {
     script: "computations/onedim/tl_is_the_xxz_chain_probe.py",

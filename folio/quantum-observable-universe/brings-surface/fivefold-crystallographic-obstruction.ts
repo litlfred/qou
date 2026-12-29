@@ -12,10 +12,7 @@ export default remark({
     "parity-violation",
   ],
   interprets: "def:quantum-universe",
-  uses: [
-    "rem:force-knot-identification",
-    "prop:skein-finiteness-bound",
-  ],
+  uses: [],
   cites: [
     "bourbaki1968",
     "humphreys1990",

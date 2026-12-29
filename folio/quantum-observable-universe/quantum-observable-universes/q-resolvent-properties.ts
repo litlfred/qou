@@ -9,6 +9,5 @@ export default remark({
     "def:q-resolvent",
     "def:categorical-laplace",
     "def:categorical-fourier",
-    "prop:q-heat-kernel-peter-weyl",
   ],
 });

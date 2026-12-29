@@ -11,7 +11,6 @@ export default conjecture({
     // transitively reachable, so it is not redundant under `prune-transitive-deps.ts`.
     "def:binding-scale-catalan",
     "rem:binding-alpha-shift-extension",
-    "rem:strutinsky-from-graded-trace",
   ],
   defines: [],
   tags: [
