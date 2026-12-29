@@ -61,13 +61,19 @@ because the current weights of a spinless strand are positive. This includes all
 
     M ≤ M_obs ≤ M + t σ(M).
 
-`tσ` is the first-order shift, so that shift is also the ceiling. Put `M_- = inf{ M > 0 : M + tσ(M) ≥ M_obs }`. Since `X`, `g`, `β` decrease with the gap, for `t g(M_-) < 1`
+This is of no use for a light strand, since `σ(M)` grows like `1/M`. Jensen's inequality with the walks of a different, free reference gap `M'`, `m'² = 4 sinh²(M'/2)`, is better:
+
+    M_obs ≤ U(M) = inf_{M'>0} [ M' - (2d + m'²)/(2 sinh M') · log( (2d + m'²)/(2d + m²) ) + t σ(M') ].
+
+(The mean length of a walk is `n (2d + m'²)/(2 sinh M')`.) `U` increases with the bare gap and is finite at `M = 0`. For small gaps it says `m²_obs ≤ m² + (d-1) G(0) t` to leading order, `G(0) = 0.1549` in four dimensions. Put `M_- = inf{ M ≥ 0 : U(M) ≥ M_obs }`, a lower bound for the bare gap. Since `X`, `g`, `β` decrease with the gap, for `M_- > 0` and `t g(M_-) < 1`
 
     X(M_obs) - t ( ½β(M_-) + g(M_-)²/(1 - t g(M_-)) )  ≤  P  ≤  X(M_-).
 
-Both sides are stated with the observed gap and do not see the volume. The width is of order `t`. **It says nothing when `M_- = 0`.** For a massless strand the shift of `m²` is `(d-1) G(0) t = 0.465 t` in four dimensions (`G(0) = 0.1549`), so the bound needs an observed `m²` above about `0.465 t`.
+Both sides are stated with the observed gap and do not see the volume. The width is of order `t`. **It says nothing when `M_obs ≤ U(0)`**, that is for `m²_obs` below about `0.465 t`.
 
-This section has not been checked independently. That `σ` is finite, and equal to the usual first-order formula, is taken from perturbation theory. It covers one order only.
+This holds for `d ≥ 4`, where `σ` is finite (`2026-12-29-fine-structure-dressed-bound.md`, section 4). It covers one order only.
+
+**Independent check.** An earlier version defined `M_-` from `M + tσ(M)`; a separate reader (another AI agent) showed that this gives `M_- = 0` always, and supplied the reference gap. The other steps were found correct. The corrected version was rederived here, not checked a second time.
 
 ## 3b. Numbers at q₀, spinless, infinite lattice
 
@@ -83,13 +89,13 @@ This section has not been checked independently. That `σ` is finite, and equal 
 | bound on the error after two orders, relative to `X` | 91% |
 | shift of `m²` by the photon, first order | 0.0432, twice `m²` |
 
-So the bound applies at q₀ and is not sharp there. The reason is visible in the last line: with the bare gap at q₀'s value the photon triples `m²`. With the observed gap at q₀'s value, `m²` lies below the threshold `0.465 t = 0.0427`, so the bare `m²` would have to be negative and section 3a gives nothing. At first order, holding the observed gap fixed removes about three quarters of the correction: the coefficient of the shift of `1/(4πt)` goes from -0.057 to about -0.014.
+So the bound applies at q₀ and is not sharp there. The reason is visible in the last line: with the bare gap at q₀'s value the photon triples `m²`. With the observed gap at q₀'s value, `m²` lies below the threshold, 0.0427 to leading order, so the bare `m²` would have to be negative and section 3a gives nothing. At first order, holding the observed gap fixed removes about three quarters of the correction: the coefficient of the shift of `1/(4πt)` goes from -0.057 to about -0.014.
 
 ## 4. Tests
 
 Rules: `computations/probes/fine_structure_bound/uniform-rules.md`; Tests 1 and 2 were fixed before any run, Test 3 after seeing Tests 1 and 2 and before its own run. Test 1: 60 cases of the bound in section 2, no violation; the true error is between 0.5% and 34% of the bound.
 
-**Independent check.** A separate reader rederived sections 1 to 3 (not 3a, 3b, nor the Lean files) and found no wrong step and no wrong constant. It asked for the arguments and conventions now added in the setting, step 3 and section 3. Its own test on 300 random two-dimensional models, with weights of both signs and `s` from 0.02 to 0.9, gave no violation. The reader was another AI agent, not a person.
+**Independent check.** A separate reader rederived sections 1 to 3 (not 3b, nor the Lean files; for 3a see there) and found no wrong step and no wrong constant. It asked for the arguments and conventions now added in the setting, step 3 and section 3. Its own test on 300 random two-dimensional models, with weights of both signs and `s` from 0.02 to 0.9, gave no violation. The reader was another AI agent, not a person.
 
 ## 5. Literature
 

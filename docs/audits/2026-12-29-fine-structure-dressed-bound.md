@@ -47,22 +47,26 @@ The sampling error of `D_t` itself, 0.6%, is now the larger one. Cutting the ser
 
 Use the decay of the bare propagator, `G_0(z) ≈ |z|^{-(d-1)/2} exp(-‖z‖)` with `‖·‖` the decay norm and `‖e_1‖ = M`, and `G_0^{*k}(x) ≤ C n^{k-1} G_0(x)` (derivatives in `m²`).
 
-- `|y| ≤ n/2`: `(G_0*G_0)(x-y) ≤ C n G_0(x) exp(M y_1)`, and `Σ_y G(y) G_0(y) exp(M y_1)` behaves like `Σ_{y_1} y_1^{-(d-2)}`: the transverse spread cancels the prefactor. It converges for `d ≥ 4`.
+The decay law is needed uniformly in the direction, with `1+|z|` in place of `|z|`.
+
+- `|y| ≤ n/2`: by convexity and reflection symmetry of the norm `‖x-y‖ ≥ M(n - y_1)`, so `(G_0*G_0)(x-y) ≤ C n G_0(x) exp(M y_1)`, and `Σ_y G(y) G_0(y) exp(M y_1)` behaves like `Σ_{y_1} y_1^{-(d-2)}`: the transverse spread cancels the prefactor. It converges for `d ≥ 4`.
 - `|y| > n/2`: `G(y) ≤ C n^{-(d-2)}`, and the remaining sum is at most `G_0^{*3}(x) ≤ C n² G_0(x)`. Total `C n^{4-d}`.
 
-So `E|ω|² ≤ C n` and `σ < ∞` for every `M > 0`. In three dimensions the first sum diverges like `log n`, the known infrared growth.
+So `E|ω|² ≤ C n` and `σ < ∞` for every `M > 0`; the constant is not uniform as `M → 0`. In three dimensions the first sum diverges like `log n`, the known infrared growth.
 
 ## 5. The observed gap at q₀: what stops it
 
 For a spinless strand, holding the observed gap at q₀'s value would need a bare `m² < 0` at first order. In a large box **that model does not exist.** For `m²` below minus the lowest eigenvalue of the bare box, which tends to 0 as the box grows, the quadratic form of the charged field is negative in some direction at `A = 0`, hence for all `A` in a neighbourhood. The integral over the charged field is infinite there, the neighbourhood has positive photon weight, and the integrand is positive, so `Z = ∞`.
 
-So for a spinless strand with nothing but the photon, the observed gap has a floor in the limit of large boxes. At first order the floor is `m²_obs = (d-1) G(0) t = 0.0427` in four dimensions at this `t`, about twice q₀'s value 0.0218. If that estimate is right, q₀ cannot be the observed gap of such a strand. We have proved that the floor exists only in the sense that `m² ≥ 0` is forced; a **proved positive lower bound** on it is missing, the first-order number is an upper bound for the floor.
+So in the limit of large boxes a spinless strand with nothing but the photon must have a bare `m² ≥ 0`. Its observed gap at `m² = 0` is, to leading order, `m²_obs = (d-1) G(0) t = 0.0427` in four dimensions at this `t`, about twice q₀'s value 0.0218. If that estimate is right, q₀ cannot be the observed gap of such a strand. **This is not proved.** What we have is a ceiling, `U(0)`, about 0.043 with `σ` taken numerically from the first-order formula (`observed_gap.py`); a ceiling cannot exclude a smaller value. Missing is a positive lower bound for the observed gap at `m² = 0`.
 
 Ways out, each a change of the model and so not taken here: a repulsion of the charged field with itself, or spin 1/2, where the determinant stands in the numerator and negative bare masses are allowed. For spin 1/2 the obstruction is a different one: near the critical mass the sum of `|w_J|` that defines `g` is not known to be finite.
 
 ## 6. Tests
 
 Rules in `uniform-rules.md`, Tests 4 and 4b, each written before its run; 60 cases each, no violation. Test 4 says little: its couplings are so large that both sides nearly vanish. Test 4b has `t` of order 0.02 to 5; there the rest reaches 91% of the lower limit `-s g`, so the lower side is close to sharp.
+
+**Independent check.** A separate reader (another AI agent) rederived sections 1, 2, 4 and 5. Sections 2 and 4 were found correct, 300 further random models gave no violation, and section 5 was cut back to what is proved. The Lean files and the numbers of section 3 were not part of that check.
 
 ## 7. Literature
 
