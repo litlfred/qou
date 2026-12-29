@@ -21,7 +21,8 @@ field `A` is `exp (W A)`, where `W A = ∑ᵢ wᵢ cos (ℓᵢ A)` runs over the
 * `order_n_envelope`: for a sum of loop weights damped by the photon, cutting the series in the coupling
   after `n` orders makes an error with a known sign, no larger than the next term.
 * `response_le_one_loop`: the cost of a background field lies between zero and its one-loop value. All
-  higher orders together can only lower it, and the bound does not grow with the volume.
+  higher orders together can only lower it, and the bound does not grow with the volume. The upper side
+  (`one_loop_ceiling`) also holds for loops of either sign, with the sizes of the weights.
 * `shift_le`: the shift of the inverse strength that follows.
 * `formula_exceeds_ceiling`: the coefficients `2/(3π)` and `[2]_q/(8π)` do not fit that ceiling.
 
@@ -207,42 +208,60 @@ theorem cos_semiconvex (u v a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + 
   subst hb'
   nlinarith [h]
 
+/-- The same for a weight of either sign: its size enters. -/
+theorem signed_semiconvex (w u v a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    w * Real.cos (a * u + b * v)
+      ≤ w * (a * Real.cos u + b * Real.cos v) + |w| * (a * b * (u - v) ^ 2 / 2) := by
+  rcases le_total 0 w with h | h
+  · rw [abs_of_nonneg h, ← mul_add]
+    exact mul_le_mul_of_nonneg_left (cos_semiconvex u v a b ha hb hab) h
+  · have k := cos_semiconvex (u + Real.pi) (v + Real.pi) a b ha hb hab
+    have e : a * (u + Real.pi) + b * (v + Real.pi) = a * u + b * v + Real.pi := by
+      linear_combination Real.pi * hab
+    rw [e, Real.cos_add_pi, Real.cos_add_pi, Real.cos_add_pi] at k
+    rw [abs_of_nonpos h]
+    have := mul_le_mul_of_nonneg_left k (neg_nonneg.2 h)
+    have e2 : (u + Real.pi - (v + Real.pi)) = u - v := by ring
+    rw [e2] at this
+    linarith
+
 variable {ι Ω : Type*}
 
 /-- The loop sum in the field `ω` shifted by `s` units of a background. -/
 noncomputable def loopSum (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (ω : Ω) (s : ℝ) : ℝ :=
   ∑' i, w i * Real.cos (ℓ i ω + s * β i)
 
-theorem summable_loop (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (hw : ∀ i, 0 ≤ w i) (h0 : Summable w) (ω : Ω)
+theorem summable_loop (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (h0 : Summable fun i => |w i|) (ω : Ω)
     (s : ℝ) : Summable fun i => w i * Real.cos (ℓ i ω + s * β i) :=
   Summable.of_norm_bounded h0 fun i => by
-    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hw i)]
-    exact mul_le_of_le_one_right (hw i) (Real.abs_cos_le_one _)
+    rw [Real.norm_eq_abs, abs_mul]
+    exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_cos_le_one _)
 
-theorem loopSum_le (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (hw : ∀ i, 0 ≤ w i) (h0 : Summable w) (ω : Ω)
-    (s : ℝ) : loopSum w β ℓ ω s ≤ ∑' i, w i :=
-  (summable_loop w β ℓ hw h0 ω s).tsum_le_tsum
-    (fun i => mul_le_of_le_one_right (hw i) (Real.cos_le_one _)) h0
+theorem loopSum_le (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (h0 : Summable fun i => |w i|) (ω : Ω)
+    (s : ℝ) : loopSum w β ℓ ω s ≤ ∑' i, |w i| :=
+  (summable_loop w β ℓ h0 ω s).tsum_le_tsum
+    (fun i => (le_abs_self _).trans (by
+      rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_cos_le_one _))) h0
 
 /-- In every field the loop sum bends down no faster than at zero field. -/
-theorem loopSum_semiconvex (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (hw : ∀ i, 0 ≤ w i) (h0 : Summable w)
-    (h2 : Summable fun i => w i * β i ^ 2) (ω : Ω) (x y a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+theorem loopSum_semiconvex (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (h0 : Summable fun i => |w i|)
+    (h2 : Summable fun i => |w i| * β i ^ 2) (ω : Ω) (x y a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hab : a + b = 1) :
     loopSum w β ℓ ω (a * x + b * y) ≤ a * loopSum w β ℓ ω x + b * loopSum w β ℓ ω y
-      + a * b * (x - y) ^ 2 / 2 * ∑' i, w i * β i ^ 2 := by
-  have hx := (summable_loop w β ℓ hw h0 ω x).mul_left a
-  have hy := (summable_loop w β ℓ hw h0 ω y).mul_left b
+      + a * b * (x - y) ^ 2 / 2 * ∑' i, |w i| * β i ^ 2 := by
+  have hx := (summable_loop w β ℓ h0 ω x).mul_left a
+  have hy := (summable_loop w β ℓ h0 ω y).mul_left b
   have hq := h2.mul_left (a * b * (x - y) ^ 2 / 2)
   unfold loopSum
   rw [← tsum_mul_left, ← tsum_mul_left, ← tsum_mul_left, ← hx.tsum_add hy, ← (hx.add hy).tsum_add hq]
-  refine (summable_loop w β ℓ hw h0 ω _).tsum_le_tsum (fun i => ?_) ((hx.add hy).add hq)
-  have h := cos_semiconvex (ℓ i ω + x * β i) (ℓ i ω + y * β i) a b ha hb hab
+  refine (summable_loop w β ℓ h0 ω _).tsum_le_tsum (fun i => ?_) ((hx.add hy).add hq)
+  have h := signed_semiconvex (w i) (ℓ i ω + x * β i) (ℓ i ω + y * β i) a b ha hb hab
   have e : a * (ℓ i ω + x * β i) + b * (ℓ i ω + y * β i) = ℓ i ω + (a * x + b * y) * β i := by
     have : ℓ i ω = (a + b) * ℓ i ω := by rw [hab, one_mul]
     linear_combination -this
   rw [e] at h
-  calc _ ≤ w i * _ := mul_le_mul_of_nonneg_left h (hw i)
-    _ = _ := by ring
+  refine h.trans (le_of_eq ?_)
+  ring
 
 variable [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
 
@@ -250,8 +269,8 @@ variable [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
 noncomputable def vac (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (s : ℝ) : ℝ :=
   ∫ ω, Real.exp (loopSum w β ℓ ω s) ∂μ
 
-theorem integrable_loop [Countable ι] (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (hw : ∀ i, 0 ≤ w i)
-    (h0 : Summable w) (hℓ : ∀ i, Measurable (ℓ i)) (s : ℝ) :
+theorem integrable_loop [Countable ι] (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) 
+    (h0 : Summable fun i => |w i|) (hℓ : ∀ i, Measurable (ℓ i)) (s : ℝ) :
     Integrable (fun ω => Real.exp (loopSum w β ℓ ω s)) μ := by
   have hm : Measurable fun ω => loopSum w β ℓ ω s := by
     refine measurable_of_tendsto_metrizable' (Filter.atTop : Filter (Finset ι))
@@ -259,20 +278,22 @@ theorem integrable_loop [Countable ι] (w β : ι → ℝ) (ℓ : ι → Ω → 
     · exact Finset.measurable_sum _ fun i _ =>
         (Real.measurable_cos.comp ((hℓ i).add_const _)).const_mul _
     · rw [tendsto_pi_nhds]
-      exact fun ω => (summable_loop w β ℓ hw h0 ω s).hasSum
+      exact fun ω => (summable_loop w β ℓ h0 ω s).hasSum
   refine ⟨(Real.measurable_exp.comp hm).aestronglyMeasurable,
-    HasFiniteIntegral.of_bounded (C := Real.exp (∑' i, w i)) (Filter.Eventually.of_forall fun ω => ?_)⟩
+    HasFiniteIntegral.of_bounded (C := Real.exp (∑' i, |w i|)) (Filter.Eventually.of_forall fun ω => ?_)⟩
   rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-  exact Real.exp_le_exp.2 (loopSum_le w β ℓ hw h0 ω s)
+  exact Real.exp_le_exp.2 (loopSum_le w β ℓ h0 ω s)
 
-/-- **The one-loop ceiling.** If turning the photon field around turns every loop phase around, the average
-weight in a background of strength `s` is at least the weight without it, times the one-loop factor. All
+/-- **The ceiling.** The loop weights may have either sign, as they do for spin 1/2; their sizes enter. If
+all are nonnegative, as for a spinless strand, the ceiling is the one-loop value. If turning the photon
+field around turns every loop phase around, the average weight in a background of strength `s` is at least
+the weight without it, times the factor below. All
 orders in the coupling are in the average. -/
-theorem one_loop_ceiling [Countable ι] (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (hw : ∀ i, 0 ≤ w i)
-    (h0 : Summable w) (h2 : Summable fun i => w i * β i ^ 2) (hℓ : ∀ i, Measurable (ℓ i))
+theorem one_loop_ceiling [Countable ι] (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) 
+    (h0 : Summable fun i => |w i|) (h2 : Summable fun i => |w i| * β i ^ 2) (hℓ : ∀ i, Measurable (ℓ i))
     (r : Ω → Ω) (hr : MeasurePreserving r μ μ) (hodd : ∀ i ω, ℓ i (r ω) = -ℓ i ω) (s : ℝ) :
-    vac μ w β ℓ 0 * Real.exp (-(s ^ 2 / 2 * ∑' i, w i * β i ^ 2)) ≤ vac μ w β ℓ s := by
-  have hi := integrable_loop μ w β ℓ hw h0 hℓ
+    vac μ w β ℓ 0 * Real.exp (-(s ^ 2 / 2 * ∑' i, |w i| * β i ^ 2)) ≤ vac μ w β ℓ s := by
+  have hi := integrable_loop μ w β ℓ h0 hℓ
   have heven : vac μ w β ℓ (-s) = vac μ w β ℓ s := by
     unfold vac
     rw [← hr.map_eq, integral_map hr.measurable.aemeasurable (by
@@ -282,10 +303,10 @@ theorem one_loop_ceiling [Countable ι] (w β : ι → ℝ) (ℓ : ι → Ω →
     congr 1
     refine tsum_congr fun i => ?_
     rw [← Real.cos_neg]; ring_nf
-  have hp : ∀ ω, Real.exp (loopSum w β ℓ ω 0) * Real.exp (-(s ^ 2 / 2 * ∑' i, w i * β i ^ 2))
+  have hp : ∀ ω, Real.exp (loopSum w β ℓ ω 0) * Real.exp (-(s ^ 2 / 2 * ∑' i, |w i| * β i ^ 2))
       ≤ (1 / 2) * Real.exp (loopSum w β ℓ ω s) + (1 / 2) * Real.exp (loopSum w β ℓ ω (-s)) := by
     intro ω
-    have h := loopSum_semiconvex w β ℓ hw h0 h2 ω s (-s) (1 / 2) (1 / 2) (by norm_num) (by norm_num)
+    have h := loopSum_semiconvex w β ℓ h0 h2 ω s (-s) (1 / 2) (1 / 2) (by norm_num) (by norm_num)
       (by norm_num)
     have e0 : (1 / 2 : ℝ) * s + 1 / 2 * -s = 0 := by ring
     rw [e0] at h
@@ -304,21 +325,21 @@ theorem one_loop_ceiling [Countable ι] (w β : ι → ℝ) (ℓ : ι → Ω →
   rw [heven] at hI
   linarith
 
-theorem vac_pos [Countable ι] (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (hw : ∀ i, 0 ≤ w i) (h0 : Summable w)
+theorem vac_pos [Countable ι] (w β : ι → ℝ) (ℓ : ι → Ω → ℝ) (h0 : Summable fun i => |w i|)
     (hℓ : ∀ i, Measurable (ℓ i)) (s : ℝ) : 0 < vac μ w β ℓ s :=
-  integral_exp_pos (integrable_loop μ w β ℓ hw h0 hℓ s)
+  integral_exp_pos (integrable_loop μ w β ℓ h0 hℓ s)
 
-/-- **Between zero and one loop.** The cost `log Z(0) - log Z(s)` of a background is at most its one-loop
-value. If moreover the average weight is a sum of nonnegative currents `c j` damped by the photon, which is
-what a Gaussian photon field gives, the cost is at least zero. The bound has no volume in it. -/
+/-- **Between zero and one loop.** The cost `log Z(0) - log Z(s)` of a background is at most the sum
+of the sizes of its loops, which is the one-loop value when no loop weight is negative. If moreover the
+average weight is a sum of nonnegative currents `c j` damped by the photon, which is what a Gaussian photon field gives, the cost is at least zero. The bound has no volume in it. -/
 theorem response_le_one_loop [Countable ι] {κ : Type*} (w β : ι → ℝ) (ℓ : ι → Ω → ℝ)
-    (hw : ∀ i, 0 ≤ w i) (h0 : Summable w) (h2 : Summable fun i => w i * β i ^ 2)
+    (h0 : Summable fun i => |w i|) (h2 : Summable fun i => |w i| * β i ^ 2)
     (hℓ : ∀ i, Measurable (ℓ i)) (r : Ω → Ω) (hr : MeasurePreserving r μ μ)
     (hodd : ∀ i ω, ℓ i (r ω) = -ℓ i ω) (c a : κ → ℝ) (hc : ∀ j, 0 ≤ c j) (hcs : Summable c)
     (hZ : ∀ s, vac μ w β ℓ s = ∑' j, c j * Real.cos (s * a j)) (s : ℝ) :
     0 ≤ Real.log (vac μ w β ℓ 0) - Real.log (vac μ w β ℓ s) ∧
-      Real.log (vac μ w β ℓ 0) - Real.log (vac μ w β ℓ s) ≤ s ^ 2 / 2 * ∑' i, w i * β i ^ 2 := by
-  have p := vac_pos μ w β ℓ hw h0 hℓ
+      Real.log (vac μ w β ℓ 0) - Real.log (vac μ w β ℓ s) ≤ s ^ 2 / 2 * ∑' i, |w i| * β i ^ 2 := by
+  have p := vac_pos μ w β ℓ h0 hℓ
   constructor
   · rw [sub_nonneg]
     refine Real.log_le_log (p s) ?_
@@ -329,7 +350,7 @@ theorem response_le_one_loop [Countable ι] {κ : Type*} (w β : ι → ℝ) (�
       rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hc j)]
       exact mul_le_of_le_one_right (hc j) (Real.abs_cos_le_one _)
   · have h := Real.log_le_log (mul_pos (p 0) (Real.exp_pos _))
-      (one_loop_ceiling μ w β ℓ hw h0 h2 hℓ r hr hodd s)
+      (one_loop_ceiling μ w β ℓ h0 h2 hℓ r hr hodd s)
     rw [Real.log_mul (p 0).ne' (Real.exp_pos _).ne', Real.log_exp] at h
     linarith
 

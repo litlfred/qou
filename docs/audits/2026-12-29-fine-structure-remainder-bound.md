@@ -2,7 +2,7 @@
 
 **Question** (owner, 2026-12-29): the corrections to the fine-structure constant are a list at each order that never ends. Can the rest be bounded? First route to try: treat a loop as a term in a normal form reduction that appears and disappears.
 
-**Answer.** Yes, for one exactly stated quantity: the change of strength between the lattice scale and far away, for spinless charged strands on a finite lattice with an open gap. All orders together change it by an amount between zero and the one-loop value, up to a factor `1/(1 - αC)`. The bound does not grow with the volume. It is not sharp enough to test the measured value, and it does not cover spin 1/2.
+**Answer.** Yes, for one exactly stated quantity: the change of strength between the lattice scale and far away, for spinless charged strands on a finite lattice with an open gap. All orders together change it by an amount between zero and the one-loop value, up to a factor `1/(1 - αC)`. The bound does not grow with the volume. It is not sharp enough to test the measured value, and for spin 1/2 only a weaker upper side is proved.
 
 ## Setting
 
@@ -25,6 +25,7 @@ The bare value enters once, at one scale, and drops out of the change. The corre
 | Removing `m` sites that do not touch each other leaves `δ^m`, which does not see the photon field; the field passes to the new links | `site_elimination` |
 | Cut the series in `t` after `n` orders: the error has the sign of the next term and is no larger | `order_n_envelope` |
 | The cost of a background, all orders, is at most its one-loop value; it is at least zero when the averaged weight is a sum of positive currents | `response_le_one_loop` |
+| The upper side for loops of either sign: the ceiling is the sum of the sizes of the loops | `one_loop_ceiling` |
 | `P` between `0` and `X` puts the shift between `0` and `X/(1 - tX)` | `shift_le` |
 | `[2]_q/(8π) > (2/(3π))^2` for every `q > 0` | `formula_exceeds_ceiling` |
 
@@ -43,7 +44,7 @@ By hand, not in Lean: that `-log det` is such a sum over loops; that a Gaussian 
 1. **The series in the number of photons does not converge.** A loop run `k` times has weight about `r^k` and damping `exp(-t k² Q/2)`. For `t < 0` the sum diverges, so the radius is zero, as Dyson argued in 1952. `order_n_envelope` is still true at each `n`, but the error cannot be made as small as one likes.
 2. **`order_n_envelope` grows with the volume.** It bounds the averaged weight and its currents, not their ratio. Only the ceiling is uniform in the volume.
 3. **The lower side is weak.** By hand (Brascamp–Lieb), `P ≥ X - tB/2 - tg²/(1 - tg)`, with `B` the two-loop sum and `g` the largest one-loop response, if `tg < 1`. The crude estimate of `B` at `q₀` is much larger than `X`: loops are about 120 links long there and the photon shifts the gap. A useful lower side needs the observed gap held fixed.
-4. **Spin 1/2 is not covered.** Those loops carry signs, so the ceiling argument stops.
+4. **Spin 1/2 is covered on one side only.** Its loops carry signs. An upper side still holds in every order and every volume (`one_loop_ceiling`), with the sum of the sizes of the loops in place of the one-loop value. It needs that sum to be finite, and it is larger than one loop. The lower side is open, and no number was computed.
 
 ## Size
 
