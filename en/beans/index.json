@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1549,
+      "count": 1551,
       "unit": "open beans"
     }
   },
@@ -53541,6 +53541,21 @@
       "page": "qou-erp1/"
     },
     {
+      "id": "qou-es2v",
+      "title": "Move information and computation to two closing chapters of Volume I (issue 21446)",
+      "status": "in-progress",
+      "type": "feature",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T22:38:53Z",
+      "updatedAt": "2026-12-28T22:38:53Z",
+      "preview": "Owner approval 2026-12-28 22:32Z, card cmsg_01H9cBvdoT3vcjHkS7QAyTqg2WBYQMLBgGLBzVLuhquEaC, option 'Approve, Information first'. Issue https://github.com/litlfred/qou/issues/21446. Plan https://claude.ai/artifact/SEqREPDFXzyFf2VELnRRhh.\n\n- [ ] Information chapter (16 results), branch claude/project-thread-wzqxy9\n- [ ] Computation: normal forms, confinement, binding, circuits\n- [ ] Computation: ele",
+      "file": "beans/defs/qou-es2v--move-information-and-computation-to-two-closing-ch.md",
+      "page": "qou-es2v/"
+    },
+    {
       "id": "qou-ese5",
       "title": "Result-completeness: main-equivalence (Leitner Thm 1.0.1) needs the two natural isomorphisms written and formalised",
       "status": "completed",
@@ -54876,6 +54891,21 @@
       "preview": "No ref() entry exists (grep 'Besser' in content/schema/references.ts returns 0). Needed before the block can cite it.\n\nSource: `library/arxiv-math-0006051v1/0006051v1.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nRESOLVED 2026-08-21 (bean qo",
       "file": "beans/defs/qou-f8v6--add-reference-for-0006051v1pdf-at-contentschemaref.md",
       "page": "qou-f8v6/"
+    },
+    {
+      "id": "qou-f96s",
+      "title": "A cup and a cap give the Markov trace and the Jones polynomial",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-rp3g",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-28T22:26:28Z",
+      "updatedAt": "2026-12-28T22:26:28Z",
+      "preview": "Issue #21438, draft PR #21439, branch claude/cup-cap-jones-2026-12-28. Owner card 2026-12-28: 'Yes, its own draft PR'. Page dynamics-of-the-vacuum/jones-from-cup-and-cap; Lean HeckeTemperleyLieb/CupCapClosure.lean, BraidKnotOctonion/CupCapJones.lean (cup_cap_jones). Next: compile, checks, verdict.",
+      "file": "beans/defs/qou-f96s--a-cup-and-a-cap-give-the-markov-trace-and-the-jone.md",
+      "page": "qou-f96s/"
     },
     {
       "id": "qou-f9mv",
@@ -63520,7 +63550,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-28T22:15:56Z",
+      "updatedAt": "2026-12-28T23:54:43Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -73732,7 +73762,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T18:56:56Z",
-      "updatedAt": "2026-12-28T22:03:00Z",
+      "updatedAt": "2026-12-28T22:47:50Z",
       "preview": "Each asks that the coordinates of G·x be non-negative in the normal-form basis of the Hecke algebra: x pairs non-negatively with every basis element. Another basis can give a different answer. Open: name a natural family of operators to pair with, so the condition is stated for any particle of the braided category, or say the basis is a choice. Found while surveying chart-only definitions (owner 2",
       "file": "beans/defs/qou-kvok--give-defstable-atom-defunstable-atom-and-deflp-sta.md",
       "page": "qou-kvok/"
@@ -77019,7 +77049,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T20:57:59Z",
-      "updatedAt": "2026-12-28T22:03:21Z",
+      "updatedAt": "2026-12-28T22:48:54Z",
       "preview": "First count by words: 95 of 375 definitions. This is not a count of faults. Read each and sort into: a declared chart (keep); answer independent of the basis but defined through it (restate, add a chart theorem); answer depends on the basis or path (repair). Known so far: `def:stable-atom`, `def:unstable-atom`, `def:lp-stable` (bean `qou-kvok`), `def:demand-profile`, `def:lepton-number-categorical",
       "file": "beans/defs/qou-lvlf--sort-the-definitions-that-mention-a-basis-matrix-o.md",
       "page": "qou-lvlf/"
@@ -110586,7 +110616,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T21:43:42Z",
-      "updatedAt": "2026-12-28T22:05:59Z",
+      "updatedAt": "2026-12-28T23:30:52Z",
       "preview": "Item 2 of qou-k7rb. The class QOU.Kashaev.VolumeConjecture (Transcendental/BraidKnotOctonion/Kashaev.lean) carries the invariant and the volume as free data except on 4_1 and the Borromean rings, and it quantifies over all braids, although the conjecture is about hyperbolic knots only (a sum of two figure-eight knots has the limit 2 Vol(4_1), not 0).\n\nThe corpus now has both sides: colouredJonesR3",
       "file": "beans/defs/qou-vcdf--volume-conjecture-general-statement.md",
       "page": "qou-vcdf/"
@@ -131692,14 +131722,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 33,
-        "total": 1056,
+        "total": 1057,
         "closed": 590,
-        "open": 466,
-        "inProgress": 56,
+        "open": 467,
+        "inProgress": 57,
         "todo": 409,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5587121212121212,
+        "share": 0.5581835383159887,
         "page": "qou-10v9/"
       },
       {
@@ -131799,9 +131829,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 57,
-    "openTotal": 1548,
-    "coveredOpen": 1484,
+    "orphanOpen": 58,
+    "openTotal": 1550,
+    "coveredOpen": 1485,
     "duplicateIds": 2
   }
 }

@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-28T18:56:56Z",
-  "dcterms:modified": "2026-12-28T22:03:00Z",
+  "dcterms:modified": "2026-12-28T22:47:50Z",
   "dcterms:isPartOf": {
     "@id": "../qou-x2v3/",
     "dcterms:identifier": "qou-x2v3",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kvok--give-defstable-atom-defunstable-atom-and-deflp-sta.md"
   },
-  "dcterms:description": "Each asks that the coordinates of G·x be non-negative in the normal-form basis of the Hecke algebra: x pairs non-negatively with every basis element. Another basis can give a different answer. Open: name a natural family of operators to pair with, so the condition is stated for any particle of the braided category, or say the basis is a choice. Found while surveying chart-only definitions (owner 2026-12-28 18:28Z). Issue #21377, PR #21378.\n\n\n2026-12-28: the basis goes away (pair with every permutation braid), the word does not: at q=13/10 the proton's word B passes and s0^3 B s0^-3 fails (exact, analysis section 8, commit 1fb8bf1994). Owner card posted: by the word, same test (recommended) / by the closed braid, block characters / nothing."
+  "dcterms:description": "Each asks that the coordinates of G·x be non-negative in the normal-form basis of the Hecke algebra: x pairs non-negatively with every basis element. Another basis can give a different answer. Open: name a natural family of operators to pair with, so the condition is stated for any particle of the braided category, or say the basis is a choice. Found while surveying chart-only definitions (owner 2026-12-28 18:28Z). Issue #21377, PR #21378.\n\n\n2026-12-28: the basis goes away (pair with every permutation braid), the word does not: at q=13/10 the proton's word B passes and s0^3 B s0^-3 fails (exact, analysis section 8, commit 1fb8bf1994). Owner card posted: by the word, same test (recommended) / by the closed braid, block characters / nothing.\n\n2026-12-28: owner tap 22:26:50Z 'By the word, same test'. DONE on PR 21410, commit f66ec2a6e9: three definitions restated by trace pairings with permutation braids; prop:stability-matrix-form; prop:stability-depends-on-word; Lean QOU/Confinement/WordStability.lean (sorry-free). Close when the PR merges."
 }
