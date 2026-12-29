@@ -1,0 +1,24 @@
+---
+# qou-afb0
+$schema: bean/1.0.0
+title: 'EPIC: fine-structure constant, corrections complete to order n plus a proved bound on the rest'
+status: in-progress
+type: epic
+priority: high
+created_at: 2026-12-29T21:10:00Z
+updated_at: 2026-12-29T21:10:00Z
+parent: qou-0uga
+---
+
+Owner, 2026-12-29 20:42Z: "start working on this.. put as epic under SM/phys mileston". 20:44Z: "go" on the normal form route.
+
+Aim: say "complete up to order n, with a proved error" for the strength of the electric force, for an exactly stated quantity.
+
+The quantity is the change of strength between two scales. The bare value is one number at one scale and drops out of that change.
+
+Children: qou-afb1 (bound), qou-afb2 (elimination of sites), qou-afb3 (match with the formula), qou-afb4 (spin 1/2), qou-afb5 (weak and strong), qou-afb6 (gap held fixed).
+
+Related: qou-3l2l (accuracy of the formula, under qou-10v9), qou-bqtl (lists of terms). No measured value in a proof, no fitting, q0 from axioms alone is off limits. Branch claude/fine-structure-remainder-bound-2026-12-29. Thread "Bound the fine-structure constant's correction series". Notes: /mnt/project-files/fine-structure-bound-2026-12-29/.
+
+## 2026-12-29
+First result: for spinless charged strands on a finite lattice with an open gap, all orders together shift the inverse strength by an amount between 0 and C/(1 - alpha C), with C the one-loop value; uniform in the volume. Audit docs/audits/2026-12-29-fine-structure-remainder-bound.md on the branch. Lean QOU/Transcendental/StandardModel/ChargedLoopBound.lean. No PR open; it needs the owner's tap.
