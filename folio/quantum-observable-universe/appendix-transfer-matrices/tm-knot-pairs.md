@@ -2,7 +2,7 @@ A :refterm[transfer matrix]{#transfer-matrix-operator} records how a single cros
 
 **1. Trivial transfer matrices**
 
-**1a. Unknot--unknot (vacuum--vacuum)**
+**1a. Unknot--unknot (two vacuum loops)**
 Knots: $K_1 = \unknot$, $K_2 = \unknot$.
 Jones polynomials: $J_{\unknot}(q) = 1$, $J_{\unknot \# \unknot}(q) = 1$.
 Crossing coefficients: $c = 1$, $d = 0$.

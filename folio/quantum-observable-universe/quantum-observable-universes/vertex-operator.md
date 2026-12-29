@@ -22,4 +22,4 @@ $$
 
 for $m \in \mathbb{Z}$. By the Hecke relation, every mode is a combination of the two channel modes $a_0$ and $a_1$ ([properties of the modes](#rem:vertex-operator-modes)).
 
-The vacuum vector is the unknot unit $v_{\mathrm{vac}} \in \operatorname{Hom}_{\mathbf{C}}(\emptystrand, V_0)$, transporting under the fibre functor to $1 \in H_0$. The translation operator $T = L_{-1} = \iota \colon V_n \to V_{n+1}$ advances one level in the tower.
+The vacuum vector is the unit $v_{\mathrm{vac}} \in \operatorname{Hom}_{\mathbf{C}}(\emptystrand, V_0)$, transporting under the fibre functor to $1 \in H_0$. The translation operator $T = L_{-1} = \iota \colon V_n \to V_{n+1}$ advances one level in the tower.

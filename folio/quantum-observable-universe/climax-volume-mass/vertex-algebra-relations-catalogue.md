@@ -128,7 +128,7 @@ $$
   \qquad\text{(from the Hecke relation)}.
 $$
 
-The Hopf relation states that closing a braid word against its reverse yields the unknot (vacuum):
+The Hopf relation states that closing a braid word against its reverse yields the unknot (the vacuum loop):
 
 $$
   \mathrm{tr}_M\!\bigl(
@@ -224,7 +224,7 @@ $$
   L_{-1}\,v_{\mathrm{vac}} =  0.
 $$
 
-The unknot ($v_{\mathrm{vac}} = 1 \in A_0$) produces the identity operator; translation annihilates the vacuum.
+The unit $v_{\mathrm{vac}} = 1 \in A_0$, the empty strand, produces the identity operator; translation annihilates the vacuum.
 
 ***
 
