@@ -22,5 +22,5 @@ Thread "Prove colour gives a cube root of q". Branch claude/cube-root-of-q-2026-
 - [x] N44 narrowed: branch claude/n44-narrowing-2026-12-29, Lean MathlibExt/CellSplit, audit docs/audits/2026-12-29-n44-narrowed.md. PR https://github.com/litlfred/qou/pull/21570 (owner tap 18:03Z).
 
 ## Not done
-- [x] PR 21567: reviewed by two fresh reviewers, record in the block attestations. Waits on the merge manager.
+- [x] PR 21567: reviewed by two fresh reviewers, record in the block attestations. Merged 2026-12-29 18:24Z.
 - [ ] The unit value of the volume form is derived from N0 by hand, not in Lean.
