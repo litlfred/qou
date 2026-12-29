@@ -65,7 +65,7 @@ This is of no use for a light strand, since `σ(M)` grows like `1/M`. Jensen's i
 
     M_obs ≤ U(M) = inf_{M'>0} [ M' - (2d + m'²)/(2 sinh M') · log( (2d + m'²)/(2d + m²) ) + t σ(M') ].
 
-(The mean length of a walk is `n (2d + m'²)/(2 sinh M')`.) `U` increases with the bare gap and is finite at `M = 0`. For small gaps it says `m²_obs ≤ m² + (d-1) G(0) t` to leading order, `G(0) = 0.1549` in four dimensions. Put `M_- = inf{ M ≥ 0 : U(M) ≥ M_obs }`, a lower bound for the bare gap. Since `X`, `g`, `β` decrease with the gap, for `M_- > 0` and `t g(M_-) < 1`
+(The mean length of a walk is `n (2d + m'²)/(2 sinh M')`.) `U` increases with the bare gap and is finite at `M = 0`. For small gaps it says `m²_obs ≤ m² + (d-1) G(0) t` to leading order in `t` and `m`, `G(0) = 0.1549` in four dimensions. Put `M_- = inf{ M ≥ 0 : U(M) ≥ M_obs }`, a lower bound for the bare gap. Since `X`, `g`, `β` decrease with the gap, for `M_- > 0` and `t g(M_-) < 1`
 
     X(M_obs) - t ( ½β(M_-) + g(M_-)²/(1 - t g(M_-)) )  ≤  P  ≤  X(M_-).
 
@@ -73,7 +73,7 @@ Both sides are stated with the observed gap and do not see the volume. The width
 
 This holds for `d ≥ 4`, where `σ` is finite (`2026-12-29-fine-structure-dressed-bound.md`, section 4). It covers one order only.
 
-**Independent check.** An earlier version defined `M_-` from `M + tσ(M)`; a separate reader (another AI agent) showed that this gives `M_- = 0` always, and supplied the reference gap. The other steps were found correct. The corrected version was rederived here, not checked a second time.
+**Independent check.** An earlier version defined `M_-` from `M + tσ(M)`; a separate reader (another AI agent) showed that this gives `M_- = 0` always, and supplied the reference gap. The other steps were found correct. The corrected version was checked by a second reader and found correct, given `m² ≥ 0` for the bare strand and `σ` finite. Existence of the infinite-volume limit and independence of the gauge were not checked.
 
 ## 3b. Numbers at q₀, spinless, infinite lattice
 
