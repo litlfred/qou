@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-time-difference-related-work-2026-12-29",
+  "branch": "claude/time-difference-related-work-2026-12-29",
+  "pr": 21547,
+  "prClosedAt": "2026-12-29T18:51:55Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T16:26:37Z",
+    "commit": "ef50d6de4d7bd6b491fa79a8dd1828ba0f958086",
+    "base": "a2e371e9d9fd35cec7c368e35dfdb02bb044ec73",
+    "builder": "agent"
+  }
+}

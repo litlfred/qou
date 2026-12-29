@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-completeness-remark-2026-12-29",
+  "branch": "claude/completeness-remark-2026-12-29",
+  "pr": 21558,
+  "prClosedAt": "2026-12-29T18:51:29Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T17:32:51Z",
+    "commit": "7880d14574cb49ecbcb543a6e51330c040b66147",
+    "base": "d14556ea7344419e917c2461c357489aedb192f6",
+    "builder": "agent"
+  }
+}

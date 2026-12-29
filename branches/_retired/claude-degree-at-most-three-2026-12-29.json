@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-degree-at-most-three-2026-12-29",
+  "branch": "claude/degree-at-most-three-2026-12-29",
+  "pr": 21546,
+  "prClosedAt": "2026-12-29T18:51:31Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T17:31:14Z",
+    "commit": "67dd683f9c2c531bb67958be5de54a185091e4ab",
+    "base": "d14556ea7344419e917c2461c357489aedb192f6",
+    "builder": "agent"
+  }
+}

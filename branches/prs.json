@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T18:50:33Z",
- "generatedBy": "preview-index.yml run 52589665607",
+ "generatedAt": "2026-12-29T18:53:49Z",
+ "generatedBy": "preview-index.yml run 52590150884",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,31 +12,6 @@
  },
  "mergeTrain": null,
  "previews": {
-  "claude-one-noether-axiom-2026-12-29": {
-   "commit": "cc965f9900324b518dd581d7c36449ffa2381953",
-   "builtAt": "2026-12-29T17:57:09Z",
-   "newPages": 27
-  },
-  "claude-completeness-remark-2026-12-29": {
-   "commit": "7880d14574cb49ecbcb543a6e51330c040b66147",
-   "builtAt": "2026-12-29T17:32:51Z",
-   "newPages": 72
-  },
-  "claude-degree-at-most-three-2026-12-29": {
-   "commit": "67dd683f9c2c531bb67958be5de54a185091e4ab",
-   "builtAt": "2026-12-29T17:31:14Z",
-   "newPages": 17
-  },
-  "claude-widen-credits-2026-12-29": {
-   "commit": "7bed96edf955c1f5fff95c75e7c4cae42054bb1d",
-   "builtAt": "2026-12-29T17:23:46Z",
-   "newPages": 133
-  },
-  "claude-time-difference-related-work-2026-12-29": {
-   "commit": "ef50d6de4d7bd6b491fa79a8dd1828ba0f958086",
-   "builtAt": "2026-12-29T16:26:37Z",
-   "newPages": 35
-  },
   "claude-project-thread-4gtp9r": {
    "commit": "e2441b845437c5390907ba267d62237b7bab3aac",
    "builtAt": "2026-12-29T02:12:58Z",
@@ -135,33 +110,33 @@
  },
  "prs": [
   {
+   "number": 21572,
+   "title": "Three Noether axioms and strands of degree k",
+   "stage": "draft",
+   "labels": [],
+   "head": "286de70ce5d90b6d2e8239cb5f6abaecd1233347",
+   "branch": "claude/strands-of-degree-k-2026-12-29",
+   "updatedAt": "2026-12-29T18:51:30Z",
+   "createdAt": "2026-12-29T18:10:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
+   }
+  },
+  {
    "number": 21575,
    "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
    "stage": "draft",
    "labels": [],
-   "head": "2b6ad6a63b25a7e7c6c60471e6e96eaf07a1da44",
+   "head": "8f3e1a0d2a80bd051cdff746e742aa18f179ed51",
    "branch": "claude/ew-pdg2024-sweep-2026-12-29",
-   "updatedAt": "2026-12-29T18:49:04Z",
+   "updatedAt": "2026-12-29T18:51:24Z",
    "createdAt": "2026-12-29T18:22:52Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
-   }
-  },
-  {
-   "number": 21582,
-   "title": "Eight of today's PRs joined without conflicts (merge after 21558)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2749cb10344a020ad17930d570067d13f06e819f",
-   "branch": "claude/todays-prs-combined-2026-12-29",
-   "updatedAt": "2026-12-29T18:42:42Z",
-   "createdAt": "2026-12-29T18:42:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVQyfNo2tHYQZHstYkNQrzh"
    }
   },
   {
@@ -207,103 +182,6 @@
    }
   },
   {
-   "number": 21557,
-   "title": "Axioms split three ways: universe, fundamental strand, and a second strand",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "33bc3614abd280893a3381e4abd6fe6f4f7456f5",
-   "branch": "claude/one-noether-axiom-2026-12-29",
-   "updatedAt": "2026-12-29T18:37:30Z",
-   "createdAt": "2026-12-29T16:26:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
-   },
-   "preview": "claude-one-noether-axiom-2026-12-29"
-  },
-  {
-   "number": 21515,
-   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
-   "stage": "ready",
-   "labels": [],
-   "head": "7a919dbde395e7ef196ba3969b1298b9db61b994",
-   "branch": "claude/forces-and-sectors-2026-12-29",
-   "updatedAt": "2026-12-29T18:37:29Z",
-   "createdAt": "2026-12-29T09:31:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
-   }
-  },
-  {
-   "number": 21546,
-   "title": "A volume form's first derivatives bound its degree by three",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "b0872897adc98fd4d364f4c49210bce430250830",
-   "branch": "claude/degree-at-most-three-2026-12-29",
-   "updatedAt": "2026-12-29T18:37:28Z",
-   "createdAt": "2026-12-29T14:54:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
-   },
-   "preview": "claude-degree-at-most-three-2026-12-29"
-  },
-  {
-   "number": 21558,
-   "title": "What a new observation would change, given the three strands",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "ae772fc895811cc1ddf5b46be4188e8e4a3cc4fb",
-   "branch": "claude/completeness-remark-2026-12-29",
-   "updatedAt": "2026-12-29T18:37:27Z",
-   "createdAt": "2026-12-29T16:30:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
-   },
-   "preview": "claude-completeness-remark-2026-12-29"
-  },
-  {
-   "number": 21569,
-   "title": "RT-3 ranks 5 and 6A: trivial marks and corpus-decided text fixes",
-   "stage": "ready",
-   "labels": [],
-   "head": "55c2751ad9c87b4c8e4825eb2ec3e21fb3a1e21a",
-   "branch": "claude/rt3-rank5-6a-2026-12-29",
-   "updatedAt": "2026-12-29T18:36:24Z",
-   "createdAt": "2026-12-29T18:02:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21572,
-   "title": "Three Noether axioms and strands of degree k",
-   "stage": "draft",
-   "labels": [],
-   "head": "ed459abc1386d82b1a94fa9482d10d23ae124753",
-   "branch": "claude/strands-of-degree-k-2026-12-29",
-   "updatedAt": "2026-12-29T18:36:01Z",
-   "createdAt": "2026-12-29T18:10:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
-   }
-  },
-  {
    "number": 21346,
    "title": "QA: per-Lean-block Mathlib reuse / contribute audit",
    "stage": "merge",
@@ -318,36 +196,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
-   }
-  },
-  {
-   "number": 21577,
-   "title": "Antiparticle is the dual strand; N32 becomes a convention, N71 loses its weight clause (to main)",
-   "stage": "ready",
-   "labels": [],
-   "head": "eb48c915e7edbb14598748f7a932abb2e89ba9e8",
-   "branch": "claude/antiparticle-dual-to-main-2026-12-29",
-   "updatedAt": "2026-12-29T18:28:43Z",
-   "createdAt": "2026-12-29T18:28:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTURxouGr3V5nuBoWnDLV6p"
-   }
-  },
-  {
-   "number": 21570,
-   "title": "N44 states a smaller choice: the ring of the end shares, and each cell lowers the share",
-   "stage": "ready",
-   "labels": [],
-   "head": "cd4e92854e274b31c74b8a598dec3bdb0437e094",
-   "branch": "claude/n44-narrowing-2026-12-29",
-   "updatedAt": "2026-12-29T18:28:26Z",
-   "createdAt": "2026-12-29T18:06:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJBEiW7tohKDd5t2eDTAb2q"
    }
   },
   {
@@ -380,63 +228,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
-  },
-  {
-   "number": 21566,
-   "title": "beans: qou-f32q, narrow the q^-3 power in F32",
-   "stage": "ready",
-   "labels": [],
-   "head": "9110d92b4a0f100ca70b6dca2b5ab23a45fc3101",
-   "branch": "claude/bean-f32-normaliser-2026-12-29",
-   "updatedAt": "2026-12-29T18:24:40Z",
-   "createdAt": "2026-12-29T17:49:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJDd9as1dav4EUuY5siw9tV"
-   }
-  },
-  {
-   "number": 21576,
-   "title": "Lean: hidden charges of a strand, and the charge that a line counts",
-   "stage": "ready",
-   "labels": [],
-   "head": "49041aa5d3d3a9387aa3bfca7722ba09f0825e1a",
-   "branch": "claude/model-v-w-l-2026-12-29",
-   "updatedAt": "2026-12-29T18:24:13Z",
-   "createdAt": "2026-12-29T18:24:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM15DETXEGtKU1a7w2276SpY"
-   }
-  },
-  {
-   "number": 21560,
-   "title": "beans: recast the F and N tables on the Standard Model axioms (qou-f2dd)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1e1063b0fd02f2bb3dcafe2a44fe392e2ceb2387",
-   "branch": "claude/bean-recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T18:14:35Z",
-   "createdAt": "2026-12-29T16:38:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21568,
-   "title": "N20: one choice, a slot level has a finite degree (Lean HeckeLineDegree)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7ce183f188af70bc04d2eab9ef1185f188ff9dd8",
-   "branch": "claude/n20-strand-finite-degree",
-   "updatedAt": "2026-12-29T18:13:42Z",
-   "createdAt": "2026-12-29T18:01:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
   },
   {
@@ -474,89 +265,6 @@
    "createdAt": "2026-12-29T09:51:03Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21565,
-   "title": "Correct the neutrino pages: squared splitting ratio, neutrino-side 1/3 column, JUNO comparison",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "c9fc45ea22e64381698fcad85e8004b137b64e71",
-   "branch": "claude/neutrino-page-errors-2026-12-29",
-   "updatedAt": "2026-12-29T17:30:09Z",
-   "createdAt": "2026-12-29T17:27:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
-   }
-  },
-  {
-   "number": 21563,
-   "title": "beans: qou-nurv, critical review of the neutrino probes",
-   "stage": "ready",
-   "labels": [],
-   "head": "d5138f8683e0a966cb1b672bc6e46e319c9bb6ed",
-   "branch": "claude/bean-neutrino-probe-review-2026-12-29",
-   "updatedAt": "2026-12-29T17:27:54Z",
-   "createdAt": "2026-12-29T17:07:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
-   }
-  },
-  {
-   "number": 21555,
-   "title": "Credit people who did the same work: 40 names and notes, all volumes",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "428a93f12cf4d48b6434477d4f3b3d721150a253",
-   "branch": "claude/widen-credits-2026-12-29",
-   "updatedAt": "2026-12-29T16:36:10Z",
-   "createdAt": "2026-12-29T16:16:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBpNrDZwCVh1qC6r6aq4bo6"
-   },
-   "preview": "claude-widen-credits-2026-12-29"
-  },
-  {
-   "number": 21547,
-   "title": "Time difference: a product rule with the commutator, and related work",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "ef50d6de4d7bd6b491fa79a8dd1828ba0f958086",
-   "branch": "claude/time-difference-related-work-2026-12-29",
-   "updatedAt": "2026-12-29T15:04:27Z",
-   "createdAt": "2026-12-29T15:04:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMMDytVUxR1XjhQ1REyNN1cv"
-   },
-   "preview": "claude-time-difference-related-work-2026-12-29"
-  },
-  {
-   "number": 21543,
-   "title": "Time as a Dehn twist, and the lantern relation for any number of strands",
-   "stage": "ready",
-   "labels": [],
-   "head": "c9135c561a2dd221935f1656e4908f89969742d7",
-   "branch": "claude/dehn-twist-lantern-2026-12-29",
-   "updatedAt": "2026-12-29T14:40:01Z",
-   "createdAt": "2026-12-29T14:40:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMM4HWoDJC3oMRa7hF2AoksK"
-   }
   },
   {
    "number": 21423,

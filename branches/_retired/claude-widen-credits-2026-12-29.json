@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-widen-credits-2026-12-29",
+  "branch": "claude/widen-credits-2026-12-29",
+  "pr": 21555,
+  "prClosedAt": "2026-12-29T18:51:56Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T17:23:46Z",
+    "commit": "7bed96edf955c1f5fff95c75e7c4cae42054bb1d",
+    "base": "d14556ea7344419e917c2461c357489aedb192f6",
+    "builder": "agent"
+  }
+}
