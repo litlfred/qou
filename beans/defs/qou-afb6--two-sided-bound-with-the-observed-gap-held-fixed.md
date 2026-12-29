@@ -18,3 +18,6 @@ By hand (Brascamp-Lieb): P >= X - tB/2 - t g^2/(1 - t g) when t g < 1. Useless a
 ## 2026-12-29 (from the afb6 thread, appended by the afb4 thread)
 
 PR 21622. Proved: dressed ceiling and lower-side algebra. By hand: Mecke loop-soup identity and remainder bound R_ν. Negative at q0: the e^{tQ/2} factor makes the lower side useless for long loops, and it is not uniform in volume. Open conjecture (grid-observed): P ≥ X̂ − t<K̂,CK̂> with X̂ = Σ wβ² e^{−tQ/2}, K̂ = Σ wβ e^{−tQ/2} J. Audit: docs/audits/2026-12-29-fine-structure-two-sided-bound.md.
+
+## 2026-12-29 (PR https://github.com/litlfred/qou/pull/21618, uniform-bound audit, sections 3a and 3b)
+Spinless, all orders: M <= M_obs <= M + t sigma(M), and from it a two-sided bound on the response with the observed gap, uniform in the volume, width of order t. By hand, not independently checked. It is empty when the observed m² is below about 0.465 t; at q0 it is (0.0218 against 0.0427). Open: a bound that works when the photon makes most of the gap; spin 1/2.
