@@ -2066,6 +2066,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "berger-marconnet2006" },
   { id: "stephenson-zhang1997" },
   { id: "artin-tate-vandenbergh1991" },
+  { id: "artin-tate-vandenbergh1990" },
+  { id: "bocklandt-schedler-wemyss2010" },
+  { id: "lu-palmieri-wu-zhang2007" },
   { id: "bichon-dubois-violette2013" },
 
   { id: "etingof-ostrik2004" },
@@ -2250,6 +2253,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Furey 2016 — SM from ℂ⊗𝕆 ──────────────────────────────────
   { id: "furey2016" },
+  { id: "furey2015" },
 
   // ── Hikami 2004 — colored Jones difference equation (torus knots) ──
   { id: "hikami2004torus" },
@@ -4508,6 +4512,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gannon-negron2021-quantum-sl2-log-voa" },
   { id: "alqady2026-drinfeld-center-tl" },
   { id: "phung-ho-hai2003-homological-determinant" },
+  { id: "phung-ho-hai1997-poincare" },
+  { id: "ohn2005" },
   { id: "gurevich-saponov2012-braided-algebras" },
   { id: "banica-vergnioux2008-growth-estimates" },
   { id: "kyed2008-l2-betti-coamenable" },
@@ -4612,6 +4618,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gonzalez-meneses-wiest2004" },
   { id: "birman-gebhardt-gonzalez-meneses2007" },
   { id: "georgi-glashow1974" },
+  { id: "bouchiat-iliopoulos-meyer1972" },
   { id: "fritzsch-minkowski1975" },
   { id: "slansky1981" },
   { id: "giveon-hall-sarid1991" },

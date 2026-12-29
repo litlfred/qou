@@ -120,6 +120,21 @@
         },
         "reviewed_tree": "317d22eb7e5c24aaaae82e747ad67e530369bfbc",
         "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. The only change is the name of a cited axiom (condition 3(b) is now axiom N0). Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "b195a286ba15",
+          "ts": "029823d14c19",
+          "lean": "4f9f56219caf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-delta",
+          "version": "v1"
+        },
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the name of axiom N0 in a pointer changed (continuum instead of Noetherian). The equivalence with polynomial growth is unchanged."
       }
     ]
   }

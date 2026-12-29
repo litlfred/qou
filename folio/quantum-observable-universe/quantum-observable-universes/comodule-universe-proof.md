@@ -40,14 +40,14 @@ $$
 $$
 as the four basis vectors show. Since $\omega(\eta) = -(q + q^{-1})$, this gives $\omega \circ c_{V,V} = -s^{-3}\, \omega$. The functional $t$ takes the value $s^3 \delta_{ij}$ on $u_{ij}$, so $T_V = s^3$. Hence the braiding acts on the volume form by minus the inverse of that scalar, as the condition asks. By (2) the braiding multiplies $e_0 \otimes e_0$ by $s$ and its inverse multiplies it by $s^{-1}$. These differ because $s^2 = q \neq 1$, and this is chirality.
 
-**No hidden symmetry (axiom N1).** Let $\mathrm{Ad} \subset V \otimes V$ be the kernel of $\omega$. The scalar $\omega(\eta) = -(q + q^{-1})$ is a unit, because $q^4 - 1 = (q^2 - 1)(q^2 + 1)$ is one. So $\mathrm{Ad}$ is a direct summand of $V \otimes V$. The map
+**No hidden symmetry (axiom N1).** The strand $V$ is its own dual by $\omega$ and $\eta$, so $\mathrm{Ad}(V)$ is the kernel $\mathrm{Ad} \subset V \otimes V$ of $\omega$. The scalar $\omega(\eta) = -(q + q^{-1})$ is a unit, because $q^4 - 1 = (q^2 - 1)(q^2 + 1)$ is one. So $\mathrm{Ad}$ is a direct summand of $V \otimes V$. The map
 $$
   V \otimes V \to A, \qquad e_i \otimes e_j \mapsto \sum_m \omega(e_i \otimes e_m)\, u_{mj}
 $$
-is a map of comodules, it is injective because the four generators are linearly independent, and its composite with the counit is $\omega$. So $\mathrm{Ad}$ is a nonzero subobject of $A$ on which the counit vanishes.
+is a map of comodules, it is injective because the four generators are linearly independent, and its composite with the counit is $\omega$. So $\mathrm{Ad}$ is not zero, and it lies in the aether $A$, in the part where the counit vanishes.
 
 It has no nonzero invariant vector. By (2) the braiding is multiplication by $s$ on $\mathrm{Ad}$. The balancing identity gives $T$ there: $s^2$ from the square of the braiding and $s^6$ from the two copies of $V$, so $s^8 = q^4$. An invariant vector $x$ is the image of a map from the unit object, where $T$ is $1$. The time operator is natural, so $q^4 x = x$, and $x = 0$ because $q^4 - 1$ is a unit.
 
-**The vacuum algebra (axiom N0).** The transcribed [vacuum algebra](#def:fundamental-object) is the free algebra on two generators $x_0, x_1$ modulo the one relation $\eta = 0$, that is, $x_1 x_0 = q^{-1} x_0 x_1$. This is the quantum plane, an iterated skew polynomial ring over $R$, and it is Noetherian because $R$ is. The fibre of $V$ has rank two, so all other vacuum rings of $V$ are [Noetherian as well](#prop:fundamental-strand-degree).
+**The vacuum algebra (axioms N0 and N2).** The transcribed [vacuum algebra](#def:fundamental-object) is the free algebra on two generators $x_0, x_1$ modulo the one relation $\eta = 0$, that is, $x_1 x_0 = q^{-1} x_0 x_1$. This is the quantum plane, an iterated skew polynomial ring over $R$. Its part of degree $n$ has rank $n + 1$. The volume form has degree two. By the argument for N1 every invariant vector of $V \otimes V$ is a multiple of $\eta$, since $\omega(\eta)$ is a unit, so every coform of $V$ is $u\,x_0 \otimes x_1 + v\,x_1 \otimes x_0$ for some $u, v \in R$. So [N0 and N2 hold](#prop:fundamental-strand-degree) for $V$.
 
 This proves item 2. For $R = \mathbb{Q}$ and $s = 2$, every $4^n - 1$ is a nonzero rational number. $\square$

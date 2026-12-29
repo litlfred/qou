@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
         "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. positive_trace_and_real_parameter has the page's hypotheses; the iff is item 2; estimates checked."
+      },
+      {
+        "field_hash": {
+          "md": "666ee58b1daf",
+          "ts": "482b090388ad",
+          "lean": "54ec287d7f6a",
+          "lean_statement": "b3e6a785add0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-delta",
+          "version": "v1"
+        },
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the motivating paragraph changed: the cited models need a^4 different from -1. The statement and its Lean are unchanged."
       }
     ],
     "proof-substantive": [

@@ -7,7 +7,7 @@ export default theorem({
   lean: { ref: "qou:QOU.QuantumObservableUniverses.vacuum_ring_square_root",
     validation: "not_checked",
   },
-  uses: ["def:snake-identity", "def:aether-parameter", "prop:quantum-observable-universe-exists", "prop:vacuum-ring-sqrt-q-criterion"],
+  uses: ["def:snake-identity", "def:aether-parameter", "prop:weight-model", "prop:vacuum-ring-sqrt-q-criterion"],
   tags: ["vacuum-ring", "aether-ring", "braiding", "inertia", "ribbon"],
   authorNotes: [
     {

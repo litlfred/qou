@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Terms of a pair of bodies",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-standard-model-sectors",
+    "papers/quantum-observable-universe/blocks/def-standard-model",
+    "papers/quantum-observable-universe/blocks/prop-independent-strands-meet",
     "papers/quantum-observable-universe/blocks/prop-sector-independence",
     "papers/quantum-observable-universe/blocks/prop-sm-constituents-complete",
     "papers/quantum-observable-universe/blocks/def-strand-force"
