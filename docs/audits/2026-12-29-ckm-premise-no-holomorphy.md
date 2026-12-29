@@ -47,3 +47,28 @@ The first independent review (2026-12-29) failed the block on four points. All f
 2. The narrative's non-zero condition is now in the Lean as μ ≠ 0.
 3. The block Lean header has been restated around the new class.
 4. "q ≠ ±1" now reads "q > 0, q ≠ 1", which matches the Lean.
+
+## Is the up coupling forced onto the second null line? (follow-up, same day)
+
+No. Nothing on main forces it, so the step is free. Lean: `QOU/StandardModel/CkmFlipWeylCoset.lean`
+(Mathlib only, no sorry). Throughout, q > 0 and q ≠ 1, so s² ≠ 1.
+
+- `preserving_is_diagonal`: the invertible maps with Xᵀ E_s X = λ E_s are diagonal. They form a torus T
+  whose eigenlines are the cup's two null lines.
+- `reversing_is_antidiagonal`: the maps with Xᵀ E_s X = μ E_sᵀ are antidiagonal. This is the Weyl coset
+  of T in its normaliser. So the premise says that the up/down flip lies in the Weyl coset.
+- Free:
+  - Main's only maps of the fibre are the Bring isometries, which act as 1 or σ. Both lie in T,
+    including the weak-strand swap paired with orientation reversal (rem:ckm-bridge-one-no-go).
+  - A torus flip gives no phase (`torus_flip_no_phase`).
+  - A generic flip leaves the null lines (`generic_flip_off_null`).
+  - The hop, positivity and orientation data allow all three cases.
+- `weight_shift_is_lowering`: a one-unit weight shift is the nilpotent F. It is degenerate (μ = 0), so
+  it is not the premise.
+- **The statement that would settle it.** The cup, read as a map, is in the Weyl coset and sends e₁ to
+  the second null line (`cup_map_in_weyl_coset`). At q = 1 it is ε = iσ₂, the map of the conjugate
+  Higgs H̃ = iσ₂ H* in the up-type Yukawa Q̄_L Y_u H̃ u_R. Main already uses that Yukawa
+  (intro-sm-26-parameters row 25; the operator exhaustion's Q_L H̃ u_R^c). So the premise would follow
+  from the identification *the up/down flip on τ(V) is the Higgs conjugation H ↦ τ(coev)·H̄*. This is a
+  modelling choice and is not adopted here. The premise wording is unchanged.
+- Literature: automorphisms of the quantum plane at generic q (Alev–Chamarie, Comm. Algebra 20 (1992)).
