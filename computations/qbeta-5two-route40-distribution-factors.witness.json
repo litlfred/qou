@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route40_distribution_factors_probe.py",
   "probe": "qbeta_5two_route40_distribution_factors",
   "bean": "qou-0yqu",
   "dps": 70,
