@@ -26,7 +26,7 @@ Let $R$ be a commutative ring (an algebraic system with associative addition and
      \qquad
      R_0 - (A + D) D\,\delta_{\mathrm{skin}} < R_0.
    $$
-3. **Orthogonal $k \in \{1, 2\}$ polynomials and discrete Hellmann--Feynman midpoint cancellation.** The endpoint values satisfy $P_1(0) = P_1(1) = 1$ and $P_2(0) = P_2(1) = 0$. The Taylor remainders satisfy $F_1(f + h) - F_1(f) \equiv h\,P_1(f) \pmod{h^2}$, $F_2(f + h) - F_2(f) \equiv h\,P_2(f) \pmod{h^2}$, and $F_{12}(f + h) - F_{12}(f) \equiv h\,P_1(f)P_2(f) \pmod{h^2}$, with
+3. **Orthogonality of $P_1, P_2$ (index $k \in \{1, 2\}$) and discrete Hellmann--Feynman midpoint cancellation.** The endpoint values satisfy $P_1(0) = P_1(1) = 1$ and $P_2(0) = P_2(1) = 0$. The Taylor remainders satisfy $F_1(f + h) - F_1(f) \equiv h\,P_1(f) \pmod{h^2}$, $F_2(f + h) - F_2(f) \equiv h\,P_2(f) \pmod{h^2}$, and $F_{12}(f + h) - F_{12}(f) \equiv h\,P_1(f)P_2(f) \pmod{h^2}$, with
    $$
      F_1(1) - F_1(0) = 0,
      \qquad
