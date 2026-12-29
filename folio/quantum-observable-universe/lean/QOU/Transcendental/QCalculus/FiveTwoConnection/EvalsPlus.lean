@@ -73,7 +73,7 @@ theorem evals_plus {ρ : ℝ} {κ : ℂ} (hρ : 0 ≤ ρ) (h1 : ρ < 1) (hκ : �
     rw [w1]; ring
   have v2 := (s2.add ((s1.mul_left (serShift 2 (m - 1) κ - 1 / 2)).add
     (s0.mul_left ((serShift 2 (m - 1) κ ^ 2 - serShift 2 (m - 1) κ - 3 * lamTwoInf κ) / 2)))).congr_fun
-    (g := fun n => (κ ^ m * κ⁻¹) ^ n * (resCoef 2 κ 1 n * weightVal κ 2 n (2 * n + m))) fun n => by dsimp only; rw [w2]; ring
+    (g := fun n => (κ ^ m * κ⁻¹) ^ n * (resCoef 2 κ 1 n * weightVal κ 2 n (2 * n + m))) fun n => by rw [w2]; ring
   rw [v0] at k0
   rw [v1.tsum_eq] at k1
   have mono : ∀ {p M v}, Evals ρ κ p M v → M ≤ |M0| + |M1| + |M2| → Evals ρ κ p (|M0| + |M1| + |M2|) v := fun h l => by

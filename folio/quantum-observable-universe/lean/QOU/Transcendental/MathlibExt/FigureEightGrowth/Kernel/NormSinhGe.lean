@@ -3,6 +3,7 @@ import QOU.Transcendental.MathlibExt.QPochhammerTheta
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # The kernel `1/(2 sinh (s/2)) - 1/s`: `norm_sinh_ge`

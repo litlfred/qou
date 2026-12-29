@@ -1,6 +1,9 @@
 import QOU.Core.ExteriorAntisymmetryDerivation
 import QOU.Core.QFaithfulObservableUniverseWitness
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The sign on `Λ²V` is independent of the other axioms
 

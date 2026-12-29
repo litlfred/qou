@@ -138,7 +138,11 @@ def run(rows, rt, C):
     )
 
 
+REGISTERED_INPUTS = "2c857ac5c129c43551ee61c9a21f0219ed653135"  # commit of the registered run (owner ruling 2026-12-27)
+
+
 def main():
+    P.pin_inputs(REGISTERED_INPUTS)
     global ZEROS
     ZEROS = bessel_zeros()
     rows = P.load_rows()
@@ -166,9 +170,9 @@ def main():
                       "at the production radius, with and without the corpus C premise; nothing wired.")
     for k, v in P._fmt(out).items():
         w.add_data(k, v)
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,
-                        source="PREREGISTRATION.md addendum D7/D8")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md addendum D7/D8")
     w.save()
 
 if __name__ == "__main__":

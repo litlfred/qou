@@ -6,6 +6,9 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.Algebra.Group.End
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Crossed groupoids
 
@@ -49,9 +52,9 @@ structure CrossedGroupoid where
   /-- The feedback. -/
   D : ∀ x : Ob, two x →* End x
   /-- The feedback is equivariant. -/
-  D_tw : ∀ {x y : Ob} (g : x ⟶ y) (a : two x), D y (tw g a) = (inv g ≫ D x a ≫ g : y ⟶ y)
+  D_tw : ∀ {x y : Ob} (g : x ⟶ y) (a : two x), (D y (tw g a)).asHom = inv g ≫ (D x a).asHom ≫ g
   /-- The Peiffer identity. -/
-  peiffer : ∀ {x : Ob} (a b : two x), tw (D x a) b = a * b * a⁻¹
+  peiffer : ∀ {x : Ob} (a b : two x), tw (D x a).asHom b = a * b * a⁻¹
 
 namespace CrossedGroupoid
 
@@ -60,11 +63,13 @@ attribute [instance] CrossedGroupoid.grpd CrossedGroupoid.grp
 variable {G H K : CrossedGroupoid.{u, v, w}}
 
 /-- The feedback, as a 1-morphism. -/
-def dd {x : G.Ob} (a : G.two x) : x ⟶ x := G.D x a
+def dd {x : G.Ob} (a : G.two x) : x ⟶ x := (G.D x a).asHom
 
-@[simp] theorem dd_one (x : G.Ob) : dd (1 : G.two x) = 𝟙 x := (G.D x).map_one
+@[simp] theorem dd_one (x : G.Ob) : dd (1 : G.two x) = 𝟙 x := by
+  simp [dd, End.one_asHom]
 
-@[simp] theorem dd_mul {x : G.Ob} (a b : G.two x) : dd (a * b) = dd b ≫ dd a := (G.D x).map_mul a b
+@[simp] theorem dd_mul {x : G.Ob} (a b : G.two x) : dd (a * b) = dd b ≫ dd a := by
+  simp [dd, End.mul_asHom]
 
 @[simp] theorem dd_inv {x : G.Ob} (a : G.two x) : dd a⁻¹ = inv (dd a) := by
   refine (IsIso.eq_inv_of_hom_inv_id ?_)
@@ -167,13 +172,15 @@ structure CrossedModuleOn (N P : Type*) [Group N] [Group P] where
 /-- A crossed groupoid gives a crossed module at every object `x`. -/
 def crossedModuleAt (G : CrossedGroupoid.{u, v, w}) (x : G.Ob) : CrossedModuleOn (G.two x) (End x) where
   bd := G.D x
-  act := { toFun := fun g => G.tw g, map_one' := MulEquiv.ext fun a => G.tw_id x a,
-           map_mul' := fun f g => MulEquiv.ext fun a => G.tw_comp g f a }
+  act := { toFun := fun g => G.tw g.asHom, map_one' := MulEquiv.ext fun a => G.tw_id x a,
+           map_mul' := fun f g => MulEquiv.ext fun a => G.tw_comp g.asHom f.asHom a }
   equivariant g n := by
-    refine (G.D_tw g n).trans ?_
-    rw [End.mul_def, End.mul_def]
-    congr 1
-    exact (IsIso.eq_inv_of_hom_inv_id (inv_mul_cancel (g : End x))).symm
+    apply End.ext
+    refine (G.D_tw g.asHom n).trans ?_
+    rw [End.mul_asHom, End.mul_asHom]
+    have : inv g.asHom = (g⁻¹).asHom := IsIso.inv_eq_of_hom_inv_id (by
+      rw [← End.mul_asHom, inv_mul_cancel, End.one_asHom])
+    rw [this]
   peiffer := G.peiffer
 
 /-- The crossed groupoid with one object of a crossed module. -/
@@ -183,8 +190,9 @@ def ofCrossedModule {N : Type w} {P : Type v} [Group N] [Group P] (C : CrossedMo
   tw g := C.act g
   tw_id _ a := by show C.act (1 : P) a = a; rw [map_one]; rfl
   tw_comp f g a := by show C.act ((g : P) * f) a = _; rw [map_mul]; rfl
-  D _ := C.bd
+  D _ := (SingleObj.toEnd P).toMonoidHom.comp C.bd
   D_tw {x y} g a := by
+    show C.bd (C.act g a) = inv g ≫ C.bd a ≫ g
     refine (C.equivariant g a).trans ?_
     show (g : P) * C.bd a * (g : P)⁻¹ = _
     rw [show (inv g : y ⟶ x) = ((g : P)⁻¹ : P) from IsIso.inv_eq_of_hom_inv_id (inv_mul_cancel (g : P))]
@@ -193,8 +201,11 @@ def ofCrossedModule {N : Type w} {P : Type v} [Group N] [Group P] (C : CrossedMo
 
 /-- The crossed module of the crossed groupoid of a crossed module is the given one. -/
 theorem crossedModuleAt_ofCrossedModule {N : Type w} {P : Type v} [Group N] [Group P] (C : CrossedModuleOn N P) :
-    (crossedModuleAt (ofCrossedModule C) (SingleObj.star P)).bd = C.bd ∧
-      ∀ (g : P) (n : N), (crossedModuleAt (ofCrossedModule C) (SingleObj.star P)).act g n = C.act g n := ⟨rfl, fun _ _ => rfl⟩
+    (crossedModuleAt (ofCrossedModule C) (SingleObj.star P)).bd =
+        (SingleObj.toEnd P).toMonoidHom.comp C.bd ∧
+      ∀ (g : P) (n : N),
+        (crossedModuleAt (ofCrossedModule C) (SingleObj.star P)).act (SingleObj.toEnd P g) n =
+          C.act g n := ⟨rfl, fun _ _ => rfl⟩
 
 /-- **Yekutieli, Remark 1.3**: a crossed groupoid `G` with a single object `x` is the crossed groupoid of its crossed module
 at `x`: the morphism below is a bijection on objects, on 1-morphisms and on 2-morphisms.
@@ -206,8 +217,9 @@ Cited result: arxiv-1109.1919v3#remark:1.3 -/
 theorem exists_hom_ofCrossedModule (G : CrossedGroupoid.{0, v, w}) (x : G.Ob) (hx : ∀ y : G.Ob, y = x) :
     ∃ Φ : ofCrossedModule (crossedModuleAt G x) ⟶ G, Function.Bijective (Hom.ob Φ) ∧
       (∀ y z, Function.Bijective fun g : y ⟶ z => (Hom.F Φ).map g) ∧ ∀ y, Function.Bijective (Hom.two Φ y) := by
-  refine ⟨⟨⟨fun _ => x, fun g => g, fun _ => rfl, fun _ _ => rfl⟩, fun _ => MonoidHom.id _, fun _ _ => rfl, fun _ => rfl⟩,
-    ⟨fun _ _ _ => rfl, fun y => ⟨SingleObj.star (End x), (hx y).symm⟩⟩, fun _ _ => Function.bijective_id, fun _ => Function.bijective_id⟩
+  refine ⟨⟨⟨fun _ => x, fun g => End.asHom g, fun _ => rfl, fun _ _ => rfl⟩, fun _ => MonoidHom.id _, fun _ _ => rfl,
+    fun _ => rfl⟩, ⟨fun _ _ _ => rfl, fun y => ⟨SingleObj.star (End x), (hx y).symm⟩⟩,
+    fun _ _ => ⟨fun _ _ h => End.ext h, fun f => ⟨End.of f, rfl⟩⟩, fun _ => Function.bijective_id⟩
 
 end CrossedGroupoid
 

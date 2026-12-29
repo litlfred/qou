@@ -37,7 +37,8 @@ theorem lowerWronsk_dual {z τ : ℂ} (h : τ.im < 0) {p : Param n} (hr : Regula
   have hi : 0 < (-τ).im := by rw [neg_im]; linarith
   have h1 := inverse_eq_of_mul_eq_one (wronskCont_inv hi hr.pd (hE.pd.en hi hr.pd))
   rw [inverseWronsk, h1, mul_assoc, show ratMatrix z (inverseParam τ p) (-τ) = inverseRat z p τ from rfl, Ring.inverse_mul_cancel _ (show IsUnit (inverseRat z p τ) from inverseRat_unit h hr), mul_one, transp_mul, transp_scale, mul_assoc, scale_mul, lowerWronsk]
-  congr 2; funext j
+  congr 1
+  refine congrArg scale (funext fun j => ?_)
   rw [div_mul_eq_div_div, div_right_comm, div_eq_inv_mul (dualitySign ℂ j / _)]; ring
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

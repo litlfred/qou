@@ -27,11 +27,11 @@ lemma measurable_kap (k : OpenPartialHomeomorph M R3) (R : ℝ) :
   have hS := measurableSet_chartCBall k R
   have h1 : Measurable ((chartCBall k R).indicator k) := by
     refine measurable_of_restrict_of_restrict_compl hS ?_ ?_
-    · have h3 : (chartCBall k R).restrict ((chartCBall k R).indicator k) =
-          (chartCBall k R).restrict k := funext fun x => indicator_of_mem x.2 _
+    · have h3 : (chartCBall k R).domRestrict ((chartCBall k R).indicator k) =
+          (chartCBall k R).domRestrict k := funext fun x => indicator_of_mem x.2 _
       rw [h3]
-      exact (k.continuousOn.mono inter_subset_left).restrict.measurable
-    · have h3 : (chartCBall k R)ᶜ.restrict ((chartCBall k R).indicator k) = fun _ => 0 :=
+      exact (k.continuousOn.mono inter_subset_left).domRestrict.measurable
+    · have h3 : (chartCBall k R)ᶜ.domRestrict ((chartCBall k R).indicator k) = fun _ => 0 :=
         funext fun x => indicator_of_notMem x.2 _
       rw [h3]
       exact measurable_const

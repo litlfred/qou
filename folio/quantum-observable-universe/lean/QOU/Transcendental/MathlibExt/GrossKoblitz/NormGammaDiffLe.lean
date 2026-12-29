@@ -19,7 +19,7 @@ theorem norm_gammaDiff_le (hp2 : p ≠ 2) (a : ℕ) {k : ℕ} (hk : k ≠ 0) :
     ‖gammaDiff (p := p) hp2 a k‖ ≤ (p : ℝ)⁻¹ := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk
   let g : C(ℤ_[p], ℤ_[p]) :=
-    (gammaShift hp2 a).comp ⟨fun z => z + 1, continuous_add_right 1⟩ - gammaShift hp2 a
+    (gammaShift hp2 a).comp ⟨fun z => z + 1, continuous_id.add continuous_const⟩ - gammaShift hp2 a
   have hg : (Δ_[1] (fun z : ℤ_[p] => gammaZp hp2 (-(a : ℤ_[p]) - p * z)) : ℤ_[p] → ℤ_[p]) = g := rfl
   rw [gammaDiff, Function.iterate_succ_apply, hg]
   refine (IsUltrametricDist.norm_fwdDiff_iter_apply_le 1 g 0 k).trans

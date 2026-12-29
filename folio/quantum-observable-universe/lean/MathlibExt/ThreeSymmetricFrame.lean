@@ -43,7 +43,7 @@ theorem exists_eigen {A : Module.End ℝ V} (hA : ∀ x y, g (A x) y = -g x (A y
     (hAJ : ∀ x, A (J x) = J (A x)) {W : Submodule ℝ V} (hW : W ≠ ⊥) (hWA : ∀ x ∈ W, A x ∈ W)
     (hWJ : ∀ x ∈ W, J x ∈ W) : ∃ v ∈ W, g v v = 1 ∧ ∃ α : ℝ, A v = α • J v := by
   letI := (coreOfForm g hsymm hpos).toNormedAddCommGroup
-  letI := InnerProductSpace.ofCore (coreOfForm g hsymm hpos)
+  letI := InnerProductSpace.ofCore (coreOfForm g hsymm hpos).toCore
   have := Submodule.nontrivial_iff_ne_bot.2 hW
   let T : W →ₗ[ℝ] W := (J ∘ₗ A).restrict fun x hx => hWJ _ (hWA _ hx)
   have hT : T.IsSymmetric := fun x y => by
@@ -111,7 +111,10 @@ theorem IsAdapted.exists_of_pair {x y : V} (hx : g x x = 1) (hy : g y y = 1) (hx
   have z1' : ∀ x y, g (J x) (P x y) = 0 := fun x y => by rw [hP, map_neg, z2', neg_zero]
   have n : g (P x y) (P x y) = μ ^ 2 := by
     have k := hPg x y (P x y)
-    rw [cross_cross h hJ hgJ hP (fun w => (self_eq_neg ℝ V).1 (hP w w)) hPJ x x y, hxy, hxy', hx,
+    rw [cross_cross h hJ hgJ hP (fun w => by
+        have h2 : (2 : ℝ) • P w w = 0 := by
+          rw [two_smul]; exact add_eq_zero_iff_eq_neg.2 (hP w w)
+        exact (smul_eq_zero.1 h2).resolve_left two_ne_zero) hPJ x x y, hxy, hxy', hx,
       hgJ, s0] at k
     simp only [map_smul, map_sub, map_add, LinearMap.smul_apply, LinearMap.sub_apply,
       LinearMap.add_apply, hy, smul_eq_mul, zero_smul, neg_zero, LinearMap.zero_apply,

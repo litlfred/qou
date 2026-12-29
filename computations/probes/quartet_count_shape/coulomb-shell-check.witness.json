@@ -1,4 +1,5 @@
 {
+ "scriptFile": "coulomb_shell_check.py",
  "all": {
   "A": "-0.855199586981599",
   "coulomb": "-0.7240626741851661",

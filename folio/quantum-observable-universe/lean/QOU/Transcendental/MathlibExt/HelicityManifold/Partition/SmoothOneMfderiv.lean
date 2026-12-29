@@ -38,8 +38,8 @@ lemma smoothOne_mfderiv {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) 2 g) :
     (h1.fderivWithin hU (by norm_num)).clm_apply contDiffOn_const
   refine h2.congr fun u hu => ?_
   have h3 := (hasFDerivWithinAt_chart hd x₀ hu).mono (extChartAt_target_subset_range x₀)
-  rw [h3.fderivWithin (hU u hu), rowForm_apply, ← form_chartVec]
-  rfl
+  rw [h3.fderivWithin (hU u hu), rowForm_apply]
+  exact form_chartVec (fun x => mfderiv I 𝓘(ℝ, ℝ) g x) x₀ u v
 
 end
 

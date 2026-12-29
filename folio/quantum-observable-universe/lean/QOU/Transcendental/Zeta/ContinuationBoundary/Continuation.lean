@@ -38,6 +38,7 @@ theorem continuation {s : ℂ} (hs : s ≠ 1) :
     filter_upwards [this] with z hz using (I.dirichlet hz).tsum_eq
   have := I.identity _ _ _ _ isOpen_compl_singleton hU (by norm_num)
     I.differentiable.differentiableOn hg hev hs
+  beta_reduce at this
   rw [← this]
   exact (I.summable s).of_norm.hasSum
 

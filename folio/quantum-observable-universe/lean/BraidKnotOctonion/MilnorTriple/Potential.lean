@@ -74,6 +74,6 @@ theorem eq_of_sameCycle {C : Type*} {f : α → C} (hf : ∀ p, f (π p) = f p) 
   | ofNat n => simpa using (h1 n p).symm
   | negSucc n =>
     have := h1 (n + 1) ((π ^ Int.negSucc n) p)
-    rwa [zpow_negSucc, Equiv.Perm.apply_inv_self] at this
+    rwa [zpow_negSucc, Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
 
 end BraidKnotOctonion.MilnorTriple

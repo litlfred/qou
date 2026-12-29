@@ -63,7 +63,7 @@ theorem vorticity_flow {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) (h0
         ((0 : (Fin 3 → ℝ) →L[ℝ] ℝ).prod (ContinuousLinearMap.id ℝ (Fin 3 → ℝ))) x :=
       (hasFDerivAt_const (0 : ℝ) x).prodMk (hasFDerivAt_id x)
     have e : HasFDerivAt (fun y : Fin 3 → ℝ => φ (0, y)) _ x :=
-      ((hφ 0 h0 x).differentiableAt one_le_two).hasFDerivAt.comp x l
+      ((hφ 0 h0 x).differentiableAt two_ne_zero).hasFDerivAt.comp x l
     have e' : HasFDerivAt (fun y : Fin 3 → ℝ => φ (0, y)) (ContinuousLinearMap.id ℝ (Fin 3 → ℝ)) x := by
       simp only [start]; exact hasFDerivAt_id x
     simpa using congrArg (fun L => L a) (e.unique e')
@@ -77,7 +77,7 @@ theorem vorticity_flow {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) (h0
         rw [dotL_apply, split c, map_add, map_add, map_smul, map_smul, map_smul]
         simp only [dot, euler t ht y, smul_eq_mul]; ring) h0 ht x a b
     rwa [form, form, id0, id0, start] at this
-  have vol := mass_flow hI hc hφ (fun t ht y => (hV t ht y).differentiableAt one_le_two) hρ flow mass
+  have vol := mass_flow hI hc hφ (fun t ht y => (hV t ht y).differentiableAt two_ne_zero) hρ flow mass
     h0 ht x (Pi.single 0 1) (Pi.single 1 1) (Pi.single 2 1)
   rw [id0, id0, id0, start] at vol
   have unit : triple (Pi.single 0 1) (Pi.single 1 1) (Pi.single 2 (1 : ℝ)) = 1 := by

@@ -50,6 +50,7 @@ set_option autoImplicit false
 namespace QOU.PreTranscription.T2BorromeanLowerCentralRank
 
 open QOU.PreTranscription.T2BorromeanHeisenbergMilnor
+open scoped commutatorElement
 
 /-- The free group on two generators. -/
 abbrev F2 := FreeGroup (Fin 2)

@@ -22,7 +22,7 @@ theorem borelTransformValue_eq_tsum (a : ℕ → ℝ) (z : ℝ)
     (hs : Summable (fun n => borelCoeff a n * z ^ n)) :
     borelTransformValue a z = ∑' n, borelCoeff a n * z ^ n :=
   tendsto_nhds_unique (borelTransform_tendsto a z)
-    (by simpa only [partialBorel] using
+    (by simpa only [partialBorel, Function.comp_def] using
       hs.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1))
 
 end Borel

@@ -16,7 +16,7 @@ open NormedSpace
 
 /-- **A subalgebra of an algebra of finite dimension contains `exp a` for each element `a`.** -/
 theorem exp_mem_subalgebra {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸]
-    (S : Subalgebra ℝ 𝔸) {a : 𝔸} (ha : a ∈ S) : exp ℝ a ∈ S := by
+    (S : Subalgebra ℝ 𝔸) {a : 𝔸} (ha : a ∈ S) : exp a ∈ S := by
   haveI := FiniteDimensional.complete ℝ 𝔸
   have hc : IsClosed (S : Set 𝔸) := (Subalgebra.toSubmodule S).closed_of_finiteDimensional
   refine hc.mem_of_tendsto (exp_series_hasSum_exp' (𝕂 := ℝ) a)

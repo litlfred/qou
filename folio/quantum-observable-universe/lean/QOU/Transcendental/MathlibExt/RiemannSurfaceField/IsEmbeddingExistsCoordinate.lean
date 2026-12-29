@@ -37,7 +37,7 @@ theorem IsEmbedding.exists_coordinate (p : Y) : ∃ i j, G p p j ≠ 0 ∧ ∃ d
   have hB0 : coordFun p (fun x => G p x j) (chartAt ℂ p p) ≠ 0 := by rwa [hB]
   rw [← hA, ← hB] at hd
   exact ⟨i, j, hj, _, div_ne_zero hd (pow_ne_zero 2 hB0),
-    ((hG.holo p i).contDiffAt.hasStrictDerivAt le_rfl).div ((hG.holo p j).contDiffAt.hasStrictDerivAt le_rfl) hB0⟩
+    ((hG.holo p i).contDiffAt.hasStrictDerivAt one_ne_zero).div ((hG.holo p j).contDiffAt.hasStrictDerivAt one_ne_zero) hB0⟩
 
 end maps
 

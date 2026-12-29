@@ -43,8 +43,8 @@ noncomputable def unl (f : Op R (Strand ι 1)) : Op R ι :=
 theorem lst_unl (f : Op R (Strand ι 1)) : lst (unl f) = f := by
   refine op_ext fun ⟨u, i⟩ => ?_
   refine (ampR_single (J := Strand ι 0) (unl f) u i).trans ?_
-  rw [unl, linearCombination_single, one_smul, ← Finsupp.mapDomain_comp]
-  exact Finsupp.mapDomain_id
+  rw [unl, linearCombination_single, one_smul]
+  exact Finsupp.mapDomain_comp.symm.trans Finsupp.mapDomain_id
 
 theorem lst_injective : Function.Injective (lst (R := R) (ι := ι) (n := 0)) := by
   intro f g h
@@ -54,7 +54,7 @@ theorem lst_injective : Function.Injective (lst (R := R) (ι := ι) (n := 0)) :=
       f (single i 1) := fun f => by
     refine (congrArg _ (ampR_single (J := Strand ι 0) f PUnit.unit i)).trans ?_
     rw [← Finsupp.mapDomain_comp]; exact Finsupp.mapDomain_id
-  rw [← h2 f, ← h2 g, h1]
+  exact (h2 f).symm.trans ((congrArg _ h1).trans (h2 g))
 
 end OneStrand
 
@@ -83,7 +83,6 @@ theorem scalar_of_comm (hz : Function.Injective (zp r)) {f : Op R (Fin N)} (hX :
     · subst h; simp
     rw [Finsupp.smul_apply, Finsupp.single_apply, if_neg h, smul_zero]
     have h2 := congrArg (fun v : Fin N →₀ R => v j) (LinearMap.congr_fun hK.eq (single k 1))
-    dsimp only at h2
     rw [Module.End.mul_apply, Module.End.mul_apply, hw, ← e_fin, wt_e, map_smul, Finsupp.smul_apply, one_mul, smul_eq_mul,
       e_fin, ← sub_eq_zero, ← sub_mul] at h2
     refine (mul_eq_zero.mp h2).resolve_left fun h3 => h (Fin.ext ?_)
@@ -94,7 +93,6 @@ theorem scalar_of_comm (hz : Function.Injective (zp r)) {f : Op R (Fin N)} (hX :
     intro k hk
     have h3 := congrArg (fun v : Fin N →₀ R => v ⟨k + 1, hk⟩)
       (LinearMap.congr_fun hX.eq (single ⟨k, by omega⟩ 1))
-    dsimp only at h3
     have h4 : raise r N (single (⟨k, by omega⟩ : Fin N) 1) = wn r N k • single ⟨k + 1, hk⟩ 1 := by
       have := raise_e r N k
       rwa [e, e, dif_pos (by omega : k < N), dif_pos hk] at this

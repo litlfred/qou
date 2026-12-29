@@ -44,7 +44,7 @@ theorem integral_exp_two_mul_cos (t : ℝ) :
     · exact ae_of_all _ (fun _ _ => Real.summable_pow_div_factorial _)
     · exact intervalIntegrable_const
     · refine ae_of_all _ (fun k _ => ?_)
-      have := NormedSpace.expSeries_div_hasSum_exp ℝ (2 * t * cos k)
+      have := NormedSpace.expSeries_div_hasSum_exp (2 * t * cos k)
       rwa [← Real.exp_eq_exp_ℝ] at this
   have hterm : ∀ m : ℕ, ∫ k in (-π)..π, (2 * t * cos k) ^ m / (m ! : ℝ) =
       (2 * t) ^ m / (m ! : ℝ) * ∫ k in (-π)..π, cos k ^ m := by
@@ -66,6 +66,7 @@ theorem integral_exp_two_mul_cos (t : ℝ) :
       have h2 : ((j)! : ℝ) ≠ 0 := by positivity
       field_simp
       ring
+      try rfl
     · simp only [wallis_odd, mul_zero]; exact hasSum_zero
   rw [add_zero] at hb
   exact hs.unique hb

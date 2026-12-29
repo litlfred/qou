@@ -50,7 +50,7 @@ theorem exists_norm_resolvent_le {q : ℂ} (hq : 1 < ‖q‖) (M : Aˣ) {R : ℤ
       have h5 : ‖R (-m)‖ ≤ (‖q‖⁻¹ ^ m * ‖R (-m)‖ + ‖(1 : A)‖) * ‖((M⁻¹ : Aˣ) : A)‖ := by
         conv_lhs => rw [h4]
         refine (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
-        refine (norm_sub_le _ _).trans (add_le_add_right ?_ _)
+        refine (norm_sub_le _ _).trans (add_le_add ?_ le_rfl)
         rw [norm_smul, hz]
       nlinarith [norm_nonneg (R (-m))]
     · obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = (m : ℤ) := ⟨n.natAbs, by omega⟩
@@ -63,7 +63,7 @@ theorem exists_norm_resolvent_le {q : ℂ} (hq : 1 < ‖q‖) (M : Aˣ) {R : ℤ
         conv_lhs => rw [h4]
         rw [norm_smul, hz]
         exact mul_le_mul_of_nonneg_left
-          ((norm_add_le _ _).trans (add_le_add_right (norm_mul_le _ _) _)) (by positivity)
+          ((norm_add_le _ _).trans (add_le_add (norm_mul_le _ _) le_rfl)) (by positivity)
       have h6 : ‖q‖⁻¹ ^ m ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ hq.le)
       nlinarith [norm_nonneg (R m), norm_nonneg (1 : A),
         mul_le_mul_of_nonneg_right h6 (norm_nonneg (1 : A))]

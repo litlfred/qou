@@ -2,6 +2,9 @@ import QOU.Transcendental.BraidKnotOctonion.KohnoBCDVectorTangle
 import QOU.Transcendental.BraidKnotOctonion.LocalMonodromyOf.DifferentiableKzBraidRepOfSigma
 import Mathlib.Analysis.Complex.RemovableSingularity
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The KZ monodromy with its tangle generators is analytic at zero coupling
 
@@ -39,8 +42,8 @@ theorem analyticAt_kzFam (h : IsVectorFamily ε d) (n : ℕ)
     differentiable_kzBraidRepOf_σ (hB.brauerRes_fourT (2 : ℂ)⁻¹) (hB.brauerRes_equivariant _) j
   induction x using FreeAlgebra.induction with
   | grade0 r => simpa only [AlgHom.commutes] using analyticAt_const
-  | add x y hx hy => simpa only [map_add] using hx.add hy
-  | mul x y hx hy => simpa only [map_mul] using hx.mul hy
+  | add x y hx hy => simp only [map_add]; exact hx.add hy
+  | mul x y hx hy => simp only [map_mul]; exact hx.mul hy
   | grade1 i =>
     rcases i with j | j
     · simp only [kzFam, FreeAlgebra.lift_ι_apply, Sum.elim_inl]

@@ -39,6 +39,9 @@ further Möbius inversion over the subgraph lattice, not done here.
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import BraidKnotOctonion.GradedGeneratingFunction
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.Knot.BodyOrderExpansion
 
 open Polynomial

@@ -208,7 +208,7 @@ theorem voltage_ratio_rank_one {M : Matrix n n ℝ} (hM : M.PosDef) (e g : n →
       (A - 1) * (2 / (R M (vecMulVec g g) e 0 + R M (vecMulVec g g) e (2 * c)) -
         1 / R M (vecMulVec g g) e 0) := by
   have hR0e : R M (vecMulVec g g) e 0 = e ⬝ᵥ (M⁻¹ *ᵥ e) := by simp [R]
-  have hR0 : 0 < e ⬝ᵥ (M⁻¹ *ᵥ e) := by simpa using hM.inv.2 e he
+  have hR0 : 0 < e ⬝ᵥ (M⁻¹ *ᵥ e) := by simpa using hM.inv.dotProduct_mulVec_pos he
   rw [sherman_morrison_R hM e g (by positivity : 0 ≤ A * c),
     sherman_morrison_R hM e g (by positivity : 0 ≤ 2 * c), hR0e]
   have hcs := cauchy_schwarz_inv hM e g

@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Core.OneCellEdgeShareRule — the one-cell-edge share rule (hypothesis class only, NO instance claimed)

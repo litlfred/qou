@@ -127,16 +127,15 @@ theorem cls_eq_zero_iff {i : ℕ} (y : relCycles P i) :
     refine ⟨w, (toRel_eq_zero P).1 ?_⟩
     rw [map_sub, sub_eq_zero, ← hz, ← d_toRel]
     refine (congrArg (K.iCycles i) hw').symm.trans ?_
-    change K.iCycles i (K.toCycles (i + 1) i (toRel P (i + 1) w)) = _
-    rw [← ConcreteCategory.comp_apply, HomologicalComplex.toCycles_i]
+    exact ConcreteCategory.congr_hom (K.toCycles_i (i + 1) i) (toRel P (i + 1) w)
   · rintro ⟨w, hw⟩
     have h1 : z = K.toCycles (i + 1) i (toRel P (i + 1) w) := iCycles_injective _ i (by
-      rw [hz, ← ConcreteCategory.comp_apply, HomologicalComplex.toCycles_i]
+      refine hz.trans (Eq.trans ?_
+        (ConcreteCategory.congr_hom (K.toCycles_i (i + 1) i) (toRel P (i + 1) w)).symm)
       refine Eq.trans ?_ (d_toRel P i w).symm
       exact sub_eq_zero.1 ((map_sub (toRel P i) _ _).symm.trans ((toRel_eq_zero P).2 hw)))
-    rw [cls_eq P y z hz, h1, ← ConcreteCategory.comp_apply,
-      HomologicalComplex.toCycles_comp_homologyπ]
-    rfl
+    rw [cls_eq P y z hz, h1]
+    exact ConcreteCategory.congr_hom (K.toCycles_comp_homologyπ (i + 1) i) (toRel P (i + 1) w)
 
 /-- A chain of `P` has class zero. -/
 theorem cls_eq_zero_of_mem {i : ℕ} (y : relCycles P i) (hy : (y : SC Y k i) ∈ P.N i) :
@@ -152,12 +151,11 @@ theorem relH_cls {P' : SubCpx k Y} (h : Le P P') {i : ℕ} (y : relCycles P i) :
   let K := relCpx P (topCpx k Y)
   let z : K.cycles i := cyc P i y
   have hz : K.iCycles i z = toRel P i y := iCycles_cyc P y
-  rw [cls_eq P y z hz, relH, ← ConcreteCategory.comp_apply,
-    HomologicalComplex.homologyπ_naturality, ConcreteCategory.comp_apply]
+  rw [cls_eq P y z hz, relH]
+  refine (ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality _ i) z).trans ?_
   refine (cls_eq P' _ _ ?_).symm
-  rw [← ConcreteCategory.comp_apply, HomologicalComplex.cyclesMap_i, ConcreteCategory.comp_apply,
-    hz, relMap, ChainComplex.ofHom_f]
-  rfl
+  refine (ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i _ i) z).trans ?_
+  exact congrArg ((relMap h (le_refl' (topCpx k Y))).f i) hz
 
 end MathlibExt.RelativeCycles
 

@@ -84,7 +84,7 @@ theorem maximal_inequality (hF : Measurable F) (l : ENNReal) (M : ℕ) :
         Finset.sum_congr rfl fun g hg => lintegral_lastExceed ν hF l M N hg (hg0 hc),
         Finset.sum_const, nsmul_eq_mul]
     rw [h2, mul_comm l, mul_assoc] at h1
-    exact (ENNReal.mul_le_mul_left hc' (ENNReal.natCast_ne_top _)).1 h1
+    exact (ENNReal.mul_le_mul_iff_right hc' (ENNReal.natCast_ne_top _)).1 h1
   calc l * arrayLaw ν {y | ∃ N ≤ M, (injections I N).card ≠ 0 ∧ l * (injections I N).card ≤ injSum F N y}
       ≤ l * arrayLaw ν (⋃ N ∈ Ns, lastExceed F l M N) := by gcongr
     _ ≤ l * ∑ N ∈ Ns, arrayLaw ν (lastExceed F l M N) := by gcongr; exact measure_biUnion_finset_le _ _
@@ -96,6 +96,6 @@ theorem maximal_inequality (hF : Measurable F) (l : ENNReal) (M : ℕ) :
     _ ≤ ∫⁻ y, F (fun e => y (edgeLabel g0 e)) ∂(arrayLaw ν) := setLIntegral_le_lintegral _ _
     _ = ∫⁻ z, F z ∂(Measure.pi fun _ : Edge I => ν) := by
         rw [← map_reindex_arrayLaw ν (edgeLabel g0) (edgeLabel_injective g0), lintegral_map hF
-          (measurable_pi_lambda _ fun _ => measurable_pi_apply _)]
+          (Measurable.of_eval fun _ => measurable_pi_apply _)]
 
 end InjectionStrongLaw

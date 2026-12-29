@@ -26,19 +26,19 @@ theorem exists_extension {n : ℕ} {B : Set ℂ} {β : ℂ → ℂ} {a : ℕ →
   -- the reflected recurrence
   let a' : ℕ → ℂ → ℂ → ℂ := fun k ζ b => if k = 0 then σ⁻¹ else -σ⁻¹ * a (n - k) (-ζ - n * β b) b
   have aβ : ∀ ζ, ∀ b ∈ B, AnalyticAt ℂ (fun p : ℂ × ℂ => β p.2) (ζ, b) := fun ζ b hb =>
-    AnalyticAt.comp' (g := β) (f := fun p : ℂ × ℂ => p.2) (hβ b hb) analyticAt_snd
+    AnalyticAt.fun_comp (g := β) (f := fun p : ℂ × ℂ => p.2) (hβ b hb) analyticAt_snd
   have ha' : ∀ k ζ, ∀ b ∈ B, AnalyticAt ℂ (fun p : ℂ × ℂ => a' k p.1 p.2) (ζ, b) := fun k ζ b hb => by
     rcases eq_or_ne k 0 with hk | hk
     · simp only [a', hk, if_true]; exact analyticAt_const
     · simp only [a', hk, if_false]
-      exact analyticAt_const.fun_mul (AnalyticAt.comp' (g := fun p : ℂ × ℂ => a (n - k) p.1 p.2)
+      exact analyticAt_const.fun_mul (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => a (n - k) p.1 p.2)
         (f := fun p : ℂ × ℂ => (-p.1 - n * β p.2, p.2)) (ha (n - k) _ b hb)
         ((analyticAt_fst.neg.sub (analyticAt_const.mul (aβ ζ b hb))).prod analyticAt_snd))
   have h' : Good n B β a' (fun b => -u b) (fun b => -l b) (fun ζ b => F (-ζ) b) := by
     refine ⟨fun b hb => (h.contu b hb).neg, fun b hb => (h.contl b hb).neg, fun b hb => ?_, fun ζ b hb h1 h2 => ?_,
       fun ζ b hb h1 h2 => ?_⟩
     · have := h.wide b hb; show -u b + _ < -l b; linarith
-    · exact AnalyticAt.comp' (g := fun p : ℂ × ℂ => F p.1 p.2) (f := fun p : ℂ × ℂ => (-p.1, p.2))
+    · exact AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => F p.1 p.2) (f := fun p : ℂ × ℂ => (-p.1, p.2))
         (h.an (-ζ) b hb (by rw [neg_re]; linarith) (by rw [neg_re]; linarith)) (analyticAt_fst.neg.prod analyticAt_snd)
     · have s := h.step (-ζ - n * β b) b hb (by simp; linarith) (by simp; linarith)
       obtain ⟨N, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
@@ -68,7 +68,7 @@ theorem exists_extension {n : ℕ} {B : Set ℂ} {β : ℂ → ℂ} {a : ℕ →
       ContinuousAt.comp (g := l) (f := fun p : ℂ × ℂ => p.2) (h.contl b hb) continuousAt_snd
     have cz : ContinuousAt (fun p : ℂ × ℂ => p.1.re) (ζ, b) := continuous_re.continuousAt.comp continuousAt_fst
     rcases lt_or_ge ζ.re (u b) with h1 | h1
-    · refine (AnalyticAt.comp' (g := fun p : ℂ × ℂ => H p.1 p.2) (f := fun p : ℂ × ℂ => (-p.1, p.2))
+    · refine (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => H p.1 p.2) (f := fun p : ℂ × ℂ => (-p.1, p.2))
         (aH (-ζ) b hb (by simpa using h1)) (analyticAt_fst.neg.prod analyticAt_snd)).congr ?_
       filter_upwards [cz.eventually_lt cu h1] with p hp
       exact (if_pos hp).symm

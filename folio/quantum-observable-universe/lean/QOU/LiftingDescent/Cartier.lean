@@ -276,13 +276,13 @@ def join (A B : ι →₀ ℕ) : Fin 2 × ι →₀ ℕ :=
 
 @[simp] lemma join_apply_zero (A B : ι →₀ ℕ) (i : ι) : join A B (0, i) = A i := by
   rw [join, Finsupp.add_apply, show ((0 : Fin 2), i) = blk 0 i from rfl,
-    Finsupp.mapDomain_apply (blk_injective 0),
+    Finsupp.mapDomain_apply_of_injective (blk_injective 0),
     Finsupp.mapDomain_notin_range _ _ (by rintro ⟨x, hx⟩; exact blk_disjoint (by decide) x i hx),
     add_zero]
 
 @[simp] lemma join_apply_one (A B : ι →₀ ℕ) (i : ι) : join A B (1, i) = B i := by
   rw [join, Finsupp.add_apply, show ((1 : Fin 2), i) = blk 1 i from rfl,
-    Finsupp.mapDomain_apply (blk_injective 1),
+    Finsupp.mapDomain_apply_of_injective (blk_injective 1),
     Finsupp.mapDomain_notin_range _ _ (by rintro ⟨x, hx⟩; exact blk_disjoint (by decide) x i hx),
     zero_add]
 

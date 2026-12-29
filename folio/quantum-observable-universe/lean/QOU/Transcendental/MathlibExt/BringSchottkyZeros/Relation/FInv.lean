@@ -25,7 +25,7 @@ theorem F_inv {y x : ℂ} (hy : y ≠ 0) (hx : x ≠ 0) (i : Fin 3) :
   obtain ⟨w, hw, a1, a2, a3⟩ := th_inv hy
   obtain ⟨v, hv, b1, b2, b3⟩ := th_inv hx
   rw [F, a1, a2, a3, b1, b2, b3, rels_smul, rels_inv, F]
-  congr 1
+  refine congrArg (· * _) ?_
   rw [show (w ^ 3 * v) ^ 16 = ((w ^ 2) ^ 4) ^ 6 * ((v ^ 2) ^ 4) ^ 2 by ring, hw, hv]
   simp only [mul_pow, neg_pow I, I_pow_four]; ring
 

@@ -81,7 +81,7 @@ theorem finite_obstruction (Ω : ℕ → ι → ℂ → ℂ) (hΩ : ∀ n, C.Com
           ContinuousAt.comp (g := fun w => C.e l ((C.e i).symm w))
             (transition (C.md i) (C.md l) hw hs).continuousAt hfst
         refine hθ.mul (continuousAt_const.mul ((hτ.sub (by fun_prop)).inv₀ fun h => ?_))
-        rw [sub_eq_zero] at h
+        (try simp only [Pi.sub_apply] at h); rw [sub_eq_zero] at h
         rw [h] at h3
         linarith [mem_closedBall_zero_iff.1 p.2.2]
     have h3 : Continuous fun q : (ι × ι) × (B × B) => κ ((q.1.1, q.2.1), (q.1.2, q.2.2)) :=
@@ -103,7 +103,7 @@ theorem finite_obstruction (Ω : ℕ → ι → ℂ → ℂ) (hΩ : ∀ n, C.Com
   let b : ℕ → C(ι × B, ℂ) := fun n =>
     ⟨fun p => ψ p.1 p.2 * Ω n p.1 p.2, continuous_prod_of_discrete_left.2 (hbc n)⟩
   haveI := hfin
-  refine (SequenceSpan.finite_new_mod (LinearMap.range ((1 : C(ι × B, ℂ) →L[ℂ] C(ι × B, ℂ)) + A)) b).subset fun
+  refine (SequenceSpan.finite_new_mod (LinearMap.range ((((1 : C(ι × B, ℂ) →L[ℂ] C(ι × B, ℂ)) + A : C(ι × B, ℂ) →L[ℂ] C(ι × B, ℂ))) : C(ι × B, ℂ) →ₗ[ℂ] C(ι × B, ℂ))) b).subset fun
       n hn h => hn ?_
   obtain ⟨a, G, hG⟩ := h
   refine ⟨a, ?_⟩
@@ -117,7 +117,7 @@ theorem finite_obstruction (Ω : ℕ → ι → ℂ → ℂ) (hΩ : ∀ n, C.Com
       exact absurd (mem_closedBall_zero_iff.1 v.2) (not_le.2 hw))
   have hgc : ∀ i, ContinuousOn (g i) (closedBall 0 1) := fun i => by
     rw [continuousOn_iff_continuous_restrict]
-    have : (closedBall (0 : ℂ) 1).restrict (g i) = fun w : B => G (i, w) := funext (hgB i)
+    have : (closedBall (0 : ℂ) 1).domRestrict (g i) = fun w : B => G (i, w) := funext (hgB i)
     rw [this]
     fun_prop
   have hint : ∀ i (w : B), A G (i, w) = ψ i w * ∑ l, C.θ χ i l w *

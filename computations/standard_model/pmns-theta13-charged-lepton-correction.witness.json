@@ -1,4 +1,5 @@
 {
+ "scriptFile": "pmns_theta13_charged_lepton_correction_probe.py",
  "arms": {
   "a_gj": {
    "sin2_theta13": "0.00233123425458254",

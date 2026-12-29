@@ -52,7 +52,7 @@ theorem factor_eq {n₁ n₂ : Form} (h1 : n₁.pair n₁ = 1) (h2 : n₂.pair n
         (((m.u * m'.v - m.v * m'.u : ℝ) : ℂ) * z + ((m.v * m'.v - m.u * m'.w : ℝ) : ℂ)) := by
     intro m m' hm hm' z
     obtain ⟨e1, e2, e3, e4⟩ := entries m m' hm hm'
-    rw [← MulAction.mul_smul, coe_smul_of_det_pos (hpos m m' hm hm'), num, denom, e1, e2, e3, e4]
+    rw [← mul_smul, coe_smul_of_det_pos (hpos m m' hm hm'), num, denom, e1, e2, e3, e4]
   refine ⟨_, _, _, _, act n₁ n₂ h1 h2, ?_, ?_, ?_, ?_⟩
   · intro z
     rw [act n₂ n₁ h2 h1]

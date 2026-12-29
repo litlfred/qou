@@ -76,8 +76,8 @@ theorem proj_of_inner {V I : Type*} [NormedAddCommGroup V] [InnerProductSpace �
 theorem exists_proj [FiniteDimensional ℂ V] {c : P → ℝ} (hc : ∀ p, 0 < c p) {l : P → V →ₗ[ℂ] ℂ} (hl : ∀ v, (∀ p, l p v = 0) → v = 0)
     {a : I → Module.End ℂ V} (h : ∀ i, ∃ r : ℕ, ∀ v w, herm c l (a i v) w = herm c l v ((a i ^ r) w)) (U : Submodule ℂ V) (hU : ∀ i, ∀ v ∈ U, a i v ∈ U) :
     ∃ e : Module.End ℂ V, (∀ i, Commute e (a i)) ∧ (∀ v, e v ∈ U) ∧ ∀ v ∈ U, e v = v :=
-  letI : NormedAddCommGroup V := @InnerProductSpace.Core.toNormedAddCommGroup ℂ V _ _ _ (core hc hl)
-  letI : InnerProductSpace ℂ V := InnerProductSpace.ofCore (core hc hl)
+  letI : NormedAddCommGroup V := InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ) (F := V) (cd := core hc hl)
+  letI : InnerProductSpace ℂ V := InnerProductSpace.ofCore (core hc hl).toCore
   proj_of_inner h U hU
 
 end StableProjection

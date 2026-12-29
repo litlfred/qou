@@ -4,6 +4,9 @@ import Mathlib.CategoryTheory.Monoidal.Preadditive
 import Mathlib.Tactic.NoncommRing
 import MathlibExt.TruncatedLog
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The logarithm of a comonoid map is primitive
 
@@ -50,8 +53,8 @@ variable {C A : 𝒞} [ComonObj C] [MonObj A]
 
 /-- Under convolution, the maps from a comonoid to a monoid form a ring. -/
 instance : Ring (Conv C A) where
-  __ := inferInstanceAs (AddCommGroup (C ⟶ A))
-  __ := inferInstanceAs (Monoid (Conv C A))
+  __ := (inferInstanceAs (AddCommGroup (C ⟶ A)) : AddCommGroup (C ⟶ A))
+  __ := (inferInstanceAs (Monoid (Conv C A)) : Monoid (Conv C A))
   zero_mul f := by
     change Δ[C] ≫ (0 : C ⟶ A) ▷ C ≫ A ◁ f ≫ μ[A] = (0 : C ⟶ A); simp
   mul_zero f := by

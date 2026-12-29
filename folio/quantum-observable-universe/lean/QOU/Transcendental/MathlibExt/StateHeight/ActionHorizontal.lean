@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import QOU.Transcendental.MathlibExt.StateHeight.ReHeightDer
 import QOU.Transcendental.MathlibExt.StateHeight.HeightSymm
 import QOU.Transcendental.MathlibExt.StateHeight.ReHeightLe

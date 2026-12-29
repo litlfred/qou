@@ -376,9 +376,9 @@ def surjIsoSieve {ObjE ObjG : Type w'} {IsoE : ObjE → ObjE → (Cᵒᵖ ⥤ Ty
   downward_closed := by
     rintro V W f ⟨g, hg⟩ k
     refine ⟨(IsoE i₁ i₂).map k.op g, ?_⟩
-    have nat := congr_fun (mapIso.naturality k.op) g
-    simp only [types_comp_apply] at nat
-    rw [nat, hg, ← FunctorToTypes.map_comp_apply, ← op_comp]
+    have nat := NatTrans.naturality_apply mapIso k.op g
+    try simp only [types_comp_apply] at nat
+    rw [nat, hg, ← types_comp_apply, ← Functor.map_comp, ← op_comp]
 
 /-- **Stack-level abelian-banded central extension of gerbes (Yekutieli 2010, Def 3.21):**
 over a Grothendieck site `(C, J)` and commutative group presheaf `𝒜 : Cᵒᵖ ⥤ GrpCat.{w}`,
@@ -680,7 +680,7 @@ noncomputable def obsCochain : TwoCochain U 𝒜 where
   ev k₀ k₁ k₂ _ a b d := (D.defect_mem_band k₀ k₁ k₂ a b d).choose
   ev_precomp k₀ k₁ k₂ T T' φ a b d := by
     apply E.bandInl_injective (D.locObj k₀) (op T)
-    have nat := congr_fun ((E.bandInl (D.locObj k₀)).naturality φ.op)
+    have nat := NatTrans.naturality_apply (E.bandInl (D.locObj k₀)) φ.op
       (D.defect_mem_band k₀ k₁ k₂ a b d).choose
     change (E.bandInl (D.locObj k₀)).app (op T)
         (𝒜.map φ.op (D.defect_mem_band k₀ k₁ k₂ a b d).choose) =
@@ -805,7 +805,7 @@ theorem obstructionClass_indep_of_overlapLift (D' : LocalLiftDatum E U j)
     { ev := fun k₀ k₁ _ a b => (hdiff k₀ k₁ a b).choose
       ev_precomp := fun k₀ k₁ T T' φ a b => by
         apply E.bandInl_injective (locObj₁ k₀) (op T)
-        have nat := congr_fun ((E.bandInl (locObj₁ k₀)).naturality φ.op) (hdiff k₀ k₁ a b).choose
+        have nat := NatTrans.naturality_apply (E.bandInl (locObj₁ k₀)) φ.op (hdiff k₀ k₁ a b).choose
         change (E.bandInl (locObj₁ k₀)).app (op T) (𝒜.map φ.op (hdiff k₀ k₁ a b).choose) =
           (E.IsoE (locObj₁ k₀) (locObj₁ k₀)).map φ.op
             ((E.bandInl (locObj₁ k₀)).app (op T') (hdiff k₀ k₁ a b).choose) at nat
@@ -865,7 +865,7 @@ theorem obstructionClass_indep_of_overlapLift (D' : LocalLiftDatum E U j)
   change d₁.obsCochain.ev k₀ k₁ k₂ a b d =
     d₀.obsCochain.ev k₀ k₁ k₂ a b d * (t.ev k₀ k₁ a b * t.ev k₁ k₂ b d * (t.ev k₀ k₂ a d)⁻¹)
   rw [eq_mul_inv_of_mul_eq heq]
-  simp only [mul_comm, mul_left_comm]
+  ac_rfl
 
 /-- Push a `LocalLiftDatum` along a global 1-isomorphism `ψ : j ≅ j'` in `𝒢`, keeping the same
 `locObj` and `overlapLift` (Yekutieli Prop 4.14).
@@ -942,9 +942,9 @@ theorem gerbeLiftExists_iff_obstructionClass_eq_one
         E.mapIso.app (op T) (η k₀ k₁ a b) = D.targetTrans k₀ k₁ a b := by
       intro k₀ k₁ T a b
       dsimp only [η, targetTrans]
-      have nat₀ := congr_fun (E.mapIso.naturality a.op) (h k₀)
-      have nat₁ := congr_fun (E.mapIso.naturality b.op) (h k₁)
-      simp only [types_comp_apply] at nat₀ nat₁
+      have nat₀ := NatTrans.naturality_apply E.mapIso a.op (h k₀)
+      have nat₁ := NatTrans.naturality_apply E.mapIso b.op (h k₁)
+      try simp only [types_comp_apply] at nat₀ nat₁
       rw [E.mapIso_comp, E.mapIso_inv, nat₀, nat₁, hh k₀, hh k₁,
         E.map_compG, E.map_compG, E.map_invG, E.map_invG,
         φ.natural a, φ.natural b, E.invG_compG, E.invG_invG, E.compG_assoc,
@@ -960,7 +960,7 @@ theorem gerbeLiftExists_iff_obstructionClass_eq_one
       { ev := fun k₀ k₁ _ a b => (hmem k₀ k₁ a b).choose
         ev_precomp := fun k₀ k₁ T T' ψ a b => by
           apply E.bandInl_injective (D.locObj k₀) (op T)
-          have nat := congr_fun ((E.bandInl (D.locObj k₀)).naturality ψ.op)
+          have nat := NatTrans.naturality_apply (E.bandInl (D.locObj k₀)) ψ.op
             (hmem k₀ k₁ a b).choose
           change (E.bandInl (D.locObj k₀)).app (op T)
               (𝒜.map ψ.op (hmem k₀ k₁ a b).choose) =
@@ -969,8 +969,8 @@ theorem gerbeLiftExists_iff_obstructionClass_eq_one
           have hη_pre : (E.IsoE (D.locObj k₀) (D.locObj k₁)).map ψ.op (η k₀ k₁ a b) =
               η k₀ k₁ (ψ ≫ a) (ψ ≫ b) := by
             dsimp only [η]
-            rw [E.map_compE, E.map_invE, ← FunctorToTypes.map_comp_apply,
-              ← FunctorToTypes.map_comp_apply, ← op_comp, ← op_comp]
+            rw [E.map_compE, E.map_invE, ← types_comp_apply, ← Functor.map_comp,
+              ← types_comp_apply, ← Functor.map_comp, ← op_comp, ← op_comp]
           rw [nat, (hmem k₀ k₁ a b).choose_spec, (hmem k₀ k₁ (ψ ≫ a) (ψ ≫ b)).choose_spec,
             E.map_compE, E.map_invE, D.overlapLift_precomp, hη_pre] }
     have hα_lift : ∀ (k₀ k₁ : I) ⦃T : C⦄ (a : T ⟶ U k₀) (b : T ⟶ U k₁),
@@ -1031,7 +1031,7 @@ theorem gerbeLiftExists_iff_obstructionClass_eq_one
           g' k₀ k₁ (φ ≫ a) (φ ≫ b) := by
       intro k₀ k₁ T T' φ a b
       dsimp only [g']
-      have nat := congr_fun ((E.bandInl (D.locObj k₀)).naturality φ.op)
+      have nat := NatTrans.naturality_apply (E.bandInl (D.locObj k₀)) φ.op
         ((α.ev k₀ k₁ a b : 𝒜.obj (op T'))⁻¹)
       change (E.bandInl (D.locObj k₀)).app (op T)
           (𝒜.map φ.op ((α.ev k₀ k₁ a b : 𝒜.obj (op T'))⁻¹)) =
@@ -1099,9 +1099,9 @@ theorem gerbeLiftExists_iff_obstructionClass_eq_one
           (E.IsoG (E.mapObj i) j).map b.op (θ k₁) := by
       intro k₀ k₁ V a b
       dsimp only [θ]
-      have nat₀ := congr_fun (E.mapIso.naturality a.op) (ψ k₀)
-      have nat₁ := congr_fun (E.mapIso.naturality b.op) (ψ k₁)
-      simp only [types_comp_apply] at nat₀ nat₁
+      have nat₀ := NatTrans.naturality_apply E.mapIso a.op (ψ k₀)
+      have nat₁ := NatTrans.naturality_apply E.mapIso b.op (ψ k₁)
+      try simp only [types_comp_apply] at nat₀ nat₁
       have hloc : (E.IsoG (E.mapObj (D.locObj k₀)) j).map a.op (D.locIso k₀) =
           E.compG (D.targetTrans k₀ k₁ a b)
             ((E.IsoG (E.mapObj (D.locObj k₁)) j).map b.op (D.locIso k₁)) := by
@@ -1124,13 +1124,13 @@ theorem gerbeLiftExists_iff_obstructionClass_eq_one
       intro V W h φ hh
       obtain ⟨k, ⟨a⟩⟩ := hh
       rw [hfam_eq T (φ ≫ h) ⟨k, ⟨φ ≫ a⟩⟩ k (φ ≫ a), hfam_eq T h ⟨k, ⟨a⟩⟩ k a,
-        ← FunctorToTypes.map_comp_apply, ← op_comp]
+        ← types_comp_apply, ← Functor.map_comp, ← op_comp]
     refine ⟨i, ⟨{
       app := fun T => (hSheaf _ (hU T)).amalgamate (fam T) (hfam_comp T)
       natural := fun T T' f => by
         refine (hSheaf _ (hU T)).isSeparatedFor.ext ?_
         rintro V h ⟨k, ⟨a⟩⟩
-        rw [← FunctorToTypes.map_comp_apply, ← op_comp,
+        rw [← types_comp_apply, ← Functor.map_comp, ← op_comp,
           (hSheaf _ (hU T')).valid_glue (hfam_comp T') (h ≫ f) ⟨k, ⟨a⟩⟩,
           (hSheaf _ (hU T)).valid_glue (hfam_comp T) h ⟨k, ⟨a⟩⟩] }⟩⟩
 

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "qbeta_bound_neutron_error_budget_probe.py",
  "probe": "qbeta-bound-neutron-error-budget",
  "adopts": "nothing",
  "frame": "Q(A,Z) = Q_n - [B(A,Z) - B(A,Z+1)], exact; weak vertex enters only via Q_n",

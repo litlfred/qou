@@ -20,10 +20,10 @@ open SSet
 variable {n : ℕ} {Z : TopCat.{u}} {z : Z}
 
 /-- The point of the segment with given first coordinate. -/
-def segPoint (s : I) : simplex.{u} 1 := ⟨⟨![⟨s, s.2.1⟩, ⟨1 - s, sub_nonneg.mpr s.2.2⟩], by
-  change ∑ i : Fin 2, _ = _
-  rw [Fin.sum_univ_two]
-  exact Subtype.ext (add_sub_cancel (s : ℝ) 1)⟩⟩
+noncomputable def segPoint (s : I) : simplex.{u} 1 :=
+  ofCoords (![(s : ℝ), 1 - s] : Fin 2 → ℝ)
+    (Fin.forall_fin_two.mpr ⟨s.2.1, sub_nonneg.mpr s.2.2⟩) <|
+    (Fin.sum_univ_two _).trans (add_sub_cancel (s : ℝ) 1)
 
 theorem coordI_segPoint (s : I) : coordI 0 (segPoint.{u} s) = s := rfl
 

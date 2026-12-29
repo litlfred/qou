@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.Algebra.Lie.Abelian
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.QuantumObservableUniverse.exists_axiom_2_observability
@@ -11,6 +12,8 @@ over a commutative ring, the adjoint representation of `𝔰𝔩₂` has no inva
 -/
 
 namespace QOU.QuantumObservableUniverse
+
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 open LieAlgebra.SpecialLinear
 

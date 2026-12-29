@@ -32,6 +32,6 @@ noncomputable def mixed (m : V × V → V) (a b : V) : V :=
 
 theorem differentiableAt_fderiv {f : V × E → F} {p : V × E} (hf : ContDiffAt ℝ 2 f p) :
     DifferentiableAt ℝ (fderiv ℝ f) p :=
-  (hf.fderiv_right (m := 1) le_rfl).differentiableAt le_rfl
+  (hf.fderiv_right (m := 1) le_rfl).differentiableAt one_ne_zero
 
 end MathlibExt.LocalAction

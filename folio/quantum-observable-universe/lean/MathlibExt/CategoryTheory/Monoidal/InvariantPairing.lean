@@ -31,11 +31,11 @@ open CategoryTheory MonoidalCategory SeparableAlgebra MonObj
 variable {C : Type*} [Category C] [MonoidalCategory C] [BraidedCategory C]
 
 /-- `p (a m, n) = p (m, a n)`, with `a` moved past `m` by the braiding. -/
-def Invariant {A : C} [MonObj A] (M N : Mod_ C A) (p : M.X ⊗ N.X ⟶ 𝟙_ C) : Prop :=
+def Invariant {A : C} [MonObj A] (M N : Mod C A) (p : M.X ⊗ N.X ⟶ 𝟙_ C) : Prop :=
   act M ▷ N.X ≫ p = (β_ A M.X).hom ▷ N.X ≫ (α_ M.X A N.X).hom ≫ M.X ◁ act N ≫ p
 
 /-- `N` is dual to `M`: there is an invariant pairing of `M` with `N` that is perfect. -/
-def IsDual {A : C} [MonObj A] (M N : Mod_ C A) : Prop :=
+def IsDual {A : C} [MonObj A] (M N : Mod C A) : Prop :=
   ∃ E : ExactPairing N.X M.X, Invariant M N E.evaluation'
 
 variable {K : Type*} [CommRing K] [Preadditive C] [Linear K C] [MonoidalPreadditive C] [MonoidalLinear K C]
@@ -63,11 +63,11 @@ theorem slide {J W : C} (g : J ⊗ W ⟶ W) (ev : W ⊗ W ⟶ 𝟙_ C) {r t : K}
 variable {A J W : C} [MonObj A] {u : J ⟶ A}
 
 /-- `J` acts on `M`, transported to `W` by `e`, as `a` times the isomorphism `g`. -/
-def Acts (u : J ⟶ A) (g : J ⊗ W ≅ W) (M : Mod_ C A) (e : M.X ≅ W) (a : K) : Prop :=
+def Acts (u : J ⟶ A) (g : J ⊗ W ≅ W) (M : Mod C A) (e : M.X ≅ W) (a : K) : Prop :=
   u ▷ M.X ≫ act M = a • J ◁ e.hom ≫ g.hom ≫ e.inv
 
 omit [BraidedCategory C] [MonoidalPreadditive C] [MonoidalLinear K C] in
-theorem exists_acts (hW : Function.Bijective fun x : K => x • 𝟙 W) (g : J ⊗ W ≅ W) (M : Mod_ C A)
+theorem exists_acts (hW : Function.Bijective fun x : K => x • 𝟙 W) (g : J ⊗ W ≅ W) (M : Mod C A)
     (e : M.X ≅ W) : ∃ a : K, Acts u g M e a := by
   obtain ⟨a, ha⟩ := hW.2 (g.inv ≫ J ◁ e.inv ≫ u ▷ M.X ≫ act M ≫ e.hom)
   refine ⟨a, ?_⟩
@@ -92,12 +92,12 @@ theorem ext_sum {X Y : C} {f f' : A ⊗ X ⟶ Y} (h1 : η[A] ▷ X ≫ f = η[A]
       ← MonoidalPreadditive.add_whiskerRight, h, id_whiskerRight, Category.id_comp]
   rw [key f, key f', h1, h2]
 
-variable {g : J ⊗ W ≅ W} {M N : Mod_ C A} {e : M.X ≅ W} {e' : N.X ≅ W} {a a' : K}
+variable {g : J ⊗ W ≅ W} {M N : Mod C A} {e : M.X ≅ W} {e' : N.X ≅ W} {a a' : K}
 
 include hA in
 omit [BraidedCategory C] in
 /-- The square of the scalar is fixed by the multiplication of `A`. -/
-theorem acts_sq (hJ : ∀ f : J ⊗ J ⟶ J, f = 0) : ∃ t : J ⊗ J ⟶ 𝟙_ C, ∀ (M : Mod_ C A) (e : M.X ≅ W) (a : K),
+theorem acts_sq (hJ : ∀ f : J ⊗ J ⟶ J, f = 0) : ∃ t : J ⊗ J ⟶ 𝟙_ C, ∀ (M : Mod C A) (e : M.X ≅ W) (a : K),
     Acts u g M e a → (a * a) • J ◁ g.hom ≫ g.hom = (α_ J J W).inv ≫ t ▷ W ≫ (λ_ W).hom := by
   obtain ⟨s, q, h⟩ := hA
   refine ⟨(u ⊗ₘ u) ≫ μ[A] ≫ s, fun M e a hM => ?_⟩
@@ -108,7 +108,7 @@ theorem acts_sq (hJ : ∀ f : J ⊗ J ⟶ J, f = 0) : ∃ t : J ⊗ J ⟶ 𝟙_ 
     rw [show (u ⊗ₘ u) ≫ μ[A] ≫ q ≫ u = ((u ⊗ₘ u) ≫ μ[A] ≫ q) ≫ u by simp only [Category.assoc], this,
       Limits.zero_comp, add_zero]
   have h2 := congrArg (fun x => (u ⊗ₘ u) ▷ M.X ≫ x) (mul_act M)
-  dsimp only at h2
+  try dsimp only at h2
   rw [← comp_whiskerRight_assoc, h1, comp_whiskerRight_assoc, one_act] at h2
   have h3 : (u ⊗ₘ u) ▷ M.X ≫ (α_ A A M.X).hom ≫ A ◁ act M ≫ act M =
       (α_ J J M.X).hom ≫ J ◁ (u ▷ M.X ≫ act M) ≫ u ▷ M.X ≫ act M := by
@@ -116,7 +116,7 @@ theorem acts_sq (hJ : ∀ f : J ⊗ J ⟶ J, f = 0) : ∃ t : J ⊗ J ⟶ 𝟙_ 
       ← whisker_exchange_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc]
   rw [h3, hM] at h2
   have h4 := congrArg (fun x => (J ⊗ J) ◁ e.inv ≫ x ≫ e.hom) h2
-  dsimp only at h4
+  try dsimp only at h4
   have h5 : (J ⊗ J) ◁ e.inv ≫ (((u ⊗ₘ u) ≫ μ[A] ≫ s) ▷ M.X ≫ (λ_ M.X).hom) ≫ e.hom =
       ((u ⊗ₘ u) ≫ μ[A] ≫ s) ▷ W ≫ (λ_ W).hom := by
     rw [Category.assoc, ← leftUnitor_naturality, whisker_exchange_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc,
@@ -146,7 +146,7 @@ theorem zero_of_acts (hW : Function.Bijective fun x : K => x • 𝟙 W) (hM : A
         MonoidalCategory.whiskerLeft_comp, Category.assoc, Iso.inv_hom_id_assoc]
       rw [← MonoidalCategory.whiskerLeft_comp_assoc J e'.inv, Iso.inv_hom_id, MonoidalCategory.whiskerLeft_id,
         Category.id_comp, hy, mul_comm y a']
-  have h2 := congrArg (fun f => e.inv ≫ Mod_.Hom.hom f ≫ e'.hom) (h0 (homMk _ h1))
+  have h2 := congrArg (fun f => e.inv ≫ Mod.Hom.hom f ≫ e'.hom) (h0 (homMk _ h1))
   simp only [homMk_hom, Linear.smul_comp, Linear.comp_smul, Category.assoc, Iso.inv_hom_id, Category.comp_id] at h2
   refine hW.1 ?_
   show y • 𝟙 W = (0 : K) • 𝟙 W

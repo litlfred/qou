@@ -166,7 +166,7 @@ theorem existsUnique_hom {G : Type*} [Group G] {s t : G} (h4 : s ^ 4 = 1) (h3 : 
   have r3 := PresentedGroup.one_of_mem (rels := rels) (Or.inr rfl)
   have gen : Subgroup.closure ({ModularGroup.S, ModularGroup.T} : Set SL(2, ℤ)) = ⊤ := SpecialLinearGroup.SL2Z_generators
   have inj : Function.Injective π := injective_of_relations (s := PresentedGroup.of true) (t := PresentedGroup.of false) r4
-    (by simpa [mul_inv_eq_one] using r3) (by
+    (by simpa [mul_inv_eq_one, PresentedGroup.of] using r3) (by
       rw [← PresentedGroup.closure_range_of rels]; congr 1; ext x; simp [or_comm]) π πS πT
   have sur : Function.Surjective π := by
     rw [← MonoidHom.range_eq_top, eq_top_iff, ← gen, Subgroup.closure_le]

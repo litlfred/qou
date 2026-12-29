@@ -74,7 +74,6 @@ theorem bcT_stack {V W : OSCat q qi t δ} (f : A ⊗ W ⟶ W ⊗ B) (g : B ⊗ V
   unfold bcT stack
   simp only [bc_comp, bc_whiskerRight, bc_whiskerLeft]
   simp only [associator_hom, associator_inv, bc_canon]
-  rfl
 
 theorem bcS_comp (x : HTr.Skein P A B) (y : HTr.Skein P B D) :
     bcS ψ A D (HTr.comp x y) = HTr.comp (bcS ψ A B x) (bcS ψ B D y) := by

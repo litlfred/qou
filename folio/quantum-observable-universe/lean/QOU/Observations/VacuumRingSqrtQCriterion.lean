@@ -126,7 +126,7 @@ theorem loopSquare_iff_of_isDomain [IsDomain K] (δ : K) :
 
 /-- `q` is a unit of the aether ring, with inverse `qiRoot δ`. -/
 theorem qRoot_isUnit (δ : K) : IsUnit (qRoot δ) :=
-  isUnit_of_mul_eq_one _ (qiRoot δ) (by ext <;> simp [qRoot, qiRoot])
+  IsUnit.of_mul_eq_one (a := _) (qiRoot δ) (by ext <;> simp [qRoot, qiRoot])
 
 /-- The same criterion for the conjecture class `VacuumRingSqrtQ`. -/
 theorem vacuumRingSqrtQ_iff (δ : K) :

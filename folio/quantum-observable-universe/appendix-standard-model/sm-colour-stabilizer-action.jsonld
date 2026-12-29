@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
     "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation",
-    "papers/quantum-observable-universe/blocks/prop-sm-colour-schur-weyl-commutant"
+    "papers/quantum-observable-universe/blocks/prop-sm-colour-schur-weyl-commutant",
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin",
+    "papers/quantum-observable-universe/blocks/def-labelled-mass-trace"
   ],
   "cites": [
     "references/baez2002",
