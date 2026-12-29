@@ -13,7 +13,7 @@ updated_at: 2026-12-29T01:17:00Z
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21467
 
-Pages: torus-knot-prime-powers.
+Pages: torus-knot-prime-powers, torus-knot-genus-four-unique, torus-embeddable-complete.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
