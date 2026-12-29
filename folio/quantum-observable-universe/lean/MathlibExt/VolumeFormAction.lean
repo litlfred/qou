@@ -252,33 +252,24 @@ lemma ev_scale (c : R) (x : X → B) (n : ℕ) (t : List X → R) :
   | zero => simp [ev]
   | succ n ih => simp [ev, ih, smul_sum, smul_smul, pow_succ, mul_comm]
 
-/-- If a real reading `ℓ` of the action is negative at one point, it has no lower bound. -/
-theorem unbounded_below {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A]
-    [Algebra K A] (ℓ : A →ₗ[K] K) (ω : List X → K) {k : ℕ} (hk : k ≠ 0) (x : X → A)
-    (h : ℓ (ev x k ω) < 0) (m : K) : ∃ y : X → A, ℓ (ev y k ω) < m := by
-  set v := ℓ (ev x k ω) with hv
-  have h1 : (1 : K) ≤ 1 + |m| / (-v) := by
-    have : 0 ≤ |m| / (-v) := div_nonneg (abs_nonneg m) (by linarith)
-    linarith
-  refine ⟨fun a => (1 + |m| / (-v)) • x a, ?_⟩
-  rw [ev_scale, map_smul, smul_eq_mul, ← hv]
-  have h2 : 1 + |m| / (-v) ≤ (1 + |m| / (-v)) ^ k := le_self_pow₀ h1 hk
-  have h3 : (1 + |m| / (-v)) * v = v - |m| := by
-    have : v ≠ 0 := ne_of_lt h
-    field_simp
-    ring
-  nlinarith [neg_abs_le m, mul_le_mul_of_nonpos_right h2 h.le]
-
-/-- In odd degree the action has no lower bound unless its reading vanishes everywhere. -/
-theorem no_minimum_of_odd {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Ring A]
-    [Algebra K A] (ℓ : A →ₗ[K] K) (ω : List X → K) {k : ℕ} (hk : Odd k) (x : X → A)
-    (h : ℓ (ev x k ω) ≠ 0) (m : K) : ∃ y : X → A, ℓ (ev y k ω) < m := by
+/-- If a reading `ℓ` of the action in an ordered ring is nonzero at one point and the degree is
+odd, it has no least value. -/
+theorem no_least_of_odd {S A : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] [Ring A]
+    [Algebra S A] (ℓ : A →ₗ[S] S) (ω : List X → S) {k : ℕ} (hk : Odd k) (x : X → A)
+    (h : ℓ (ev x k ω) ≠ 0) (z : X → A) : ∃ y : X → A, ℓ (ev y k ω) < ℓ (ev z k ω) := by
   have h0 : k ≠ 0 := by rintro rfl; simp at hk
-  rcases lt_or_gt_of_ne h with h | h
-  · exact unbounded_below ℓ ω h0 x h m
-  · refine unbounded_below ℓ ω h0 (fun a => (-1 : K) • x a) ?_ m
-    rw [ev_scale, hk.neg_one_pow, map_smul]
-    simpa using h
+  have key : ∀ (c : S) (w : X → A), ℓ (ev (fun a => c • w a) k ω) = c ^ k * ℓ (ev w k ω) :=
+    fun c w => by rw [ev_scale, map_smul, smul_eq_mul]
+  rcases lt_or_ge (ℓ (ev z k ω)) 0 with hz | hz
+  · refine ⟨fun a => (2 : S) • z a, ?_⟩
+    rw [key]
+    have h2 : (1 : S) < 2 ^ k := one_lt_pow₀ one_lt_two h0
+    nlinarith [mul_lt_mul_of_neg_right h2 hz]
+  · rcases lt_or_gt_of_ne h with h | h
+    · exact ⟨x, h.trans_le hz⟩
+    · refine ⟨fun a => (-1 : S) • x a, ?_⟩
+      rw [key, hk.neg_one_pow]
+      linarith
 
 /-! ## The ring of the form -/
 
@@ -354,7 +345,7 @@ theorem mem_of_obeys {Q : ℕ → Submodule R (List X → R)} {n : ℕ} (hn : 2 
       exact ht.2 [] s (by simp; omega)
 
 /-- With an exact chain, the laws taken from the left hold in every pair of slots. -/
-theorem laws_of_exact {ω : List X → R} {k : ℕ} (hk : 2 ≤ k)
+theorem laws_of_exact {ω : List X → R} {k : ℕ} (_hk : 2 ≤ k)
     (hE : ∀ m, 2 ≤ m → m < k → ExactAt (L ω k) m) (hd : Deg k ω) : P ω k 2 = L ω k 2 := by
   refine le_antisymm (Submodule.span_le.mpr ?_) (L_le_P ω k 2)
   rintro _ ⟨p, s, h, rfl⟩
@@ -377,7 +368,7 @@ theorem eq_smul_of_same_laws {ω ω' : List X → R} {k : ℕ} (hk : 2 ≤ k)
   rw [L_top, Submodule.mem_span_singleton] at h
   exact h.imp fun _ h => h.symm
 
-/-- Over a ring, two forms with the same laws and exact chains differ by a unit, as soon as one
+/-- Two forms with the same laws and exact chains differ by a unit, as soon as one
 of them has a coefficient that is not a zero divisor. -/
 theorem unit_of_same_laws {ω ω' : List X → R} {k : ℕ} (hk : 2 ≤ k)
     (hE : ∀ m, 2 ≤ m → m < k → ExactAt (L ω k) m) (hE' : ∀ m, 2 ≤ m → m < k → ExactAt (L ω' k) m)
@@ -406,11 +397,11 @@ lemma eq_zero_of_laws_eq_bot {ω : List X → R} {k : ℕ} (hk : 2 ≤ k) (hd : 
     simpa [win] using this
   · exact hd w hw
 
-/-- Over a field, a form with the same laws as a nonzero form with an exact chain is a nonzero
+/-- A form with the same laws as a nonzero form with an exact chain is a nonzero
 multiple of it. -/
-theorem ne_zero_smul_of_same_laws {K : Type*} [Field K] {ω ω' : List X → K} {k : ℕ} (hk : 2 ≤ k)
+theorem ne_zero_smul_of_same_laws {ω ω' : List X → R} {k : ℕ} (hk : 2 ≤ k)
     (hE : ∀ m, 2 ≤ m → m < k → ExactAt (L ω k) m) (hd : Deg k ω) (hd' : Deg k ω') (h0 : ω ≠ 0)
-    (h : P ω' k 2 = P ω k 2) : ∃ c : K, c ≠ 0 ∧ ω' = c • ω := by
+    (h : P ω' k 2 = P ω k 2) : ∃ c : R, c ≠ 0 ∧ ω' = c • ω := by
   obtain ⟨c, hc⟩ := eq_smul_of_same_laws hk hE hd' h.le hd
   refine ⟨c, ?_, hc⟩
   rintro rfl

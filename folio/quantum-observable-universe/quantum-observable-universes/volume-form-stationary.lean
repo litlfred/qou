@@ -21,7 +21,7 @@ many letters, and let `P ω k m` be spanned by its partials of length `m`, taken
 3. The laws do not change when `ω` is multiplied by a unit, and an invertible change of letters
    carries them to the laws of the new form.
 4. Every form gives one identity among its partials.
-5. Over a field, if the chain of `ω ≠ 0` is exact in its lowest degree, then partials from the left
+5. If the chain of `ω ≠ 0` is exact in its lowest degree, then partials from the left
    suffice, the laws determine `ω` up to a nonzero scalar, and no form of degree `k + 1` obeys the
    laws in every two neighbouring slots.
 6. `x³ + y³` and `x³ - y³` have the same laws over `ℤ`, and neither is a multiple of the other. -/
@@ -38,11 +38,10 @@ theorem volume_form_stationary {R X : Type*} [CommRing R] [Fintype X] [Decidable
       (∀ a b, ∑ c, g a c * h c b = if a = b then 1 else 0) →
       (∀ a b, ∑ c, h a c * g c b = if a = b then 1 else 0) →
       ∀ m, P (chart g ω) k m = (P ω k m).map (chartL g)) ∧
-    (∀ {K : Type*} [Field K] (η : List X → K), Deg k η → η ≠ 0 →
-      (∀ m, 2 ≤ m → m ≤ k → ExactAt (L η k) m) →
-      (∀ m, 2 ≤ m → m ≤ k → P η k m = L η k m) ∧
-      (∀ η' : List X → K, Deg k η' → P η' k 2 = P η k 2 → ∃ c : K, c ≠ 0 ∧ η' = c • η) ∧
-      ∀ t : List X → K, Obeys (P η k 2) (k + 1) t → t = 0) ∧
+    (Deg k ω → ω ≠ 0 → (∀ m, 2 ≤ m → m ≤ k → ExactAt (L ω k) m) →
+      (∀ m, 2 ≤ m → m ≤ k → P ω k m = L ω k m) ∧
+      (∀ ω' : List X → R, Deg k ω' → P ω' k 2 = P ω k 2 → ∃ c : R, c ≠ 0 ∧ ω' = c • ω) ∧
+      ∀ t : List X → R, Obeys (P ω k 2) (k + 1) t → t = 0) ∧
     (P (cubes (-1)) 3 2 = P (cubes 1) 3 2 ∧
       (¬ ∃ c : ℤ, cubes (-1) = c • cubes 1) ∧ ¬ ∃ c : ℤ, cubes 1 = c • cubes (-1)) := by
   refine ⟨fun x => ⟨fun m hm => holds_iff_stationary ω hm x, ?_, ?_, noether_identity x⟩,
@@ -50,10 +49,10 @@ theorem volume_form_stationary {R X : Type*} [CommRing R] [Fintype X] [Decidable
     cubes_same_laws, cubes_not_multiple, cubes_not_multiple'⟩
   · rw [tower_iff_holds ω x _ (by omega), show k - (k - 2) = 2 by omega]
   · exact (existsUnique_hom_iff_tower ω hk x).symm
-  · intro K _ η hd h0 hE
-    have hE' : ∀ m, 2 ≤ m → m < k → ExactAt (L η k) m := fun m h1 h2 => hE m h1 h2.le
+  · intro hd h0 hE
+    have hE' : ∀ m, 2 ≤ m → m < k → ExactAt (L ω k) m := fun m h1 h2 => hE m h1 h2.le
     refine ⟨fun m h1 h2 => P_eq_L hE' hd h1 h2,
-      fun η' hd' h => ne_zero_smul_of_same_laws hk hE' hd hd' h0 h, fun t ht => ?_⟩
+      fun ω' hd' h => ne_zero_smul_of_same_laws hk hE' hd hd' h0 h, fun t ht => ?_⟩
     rw [laws_of_exact hk hE' hd] at ht
     exact eq_zero_above hk hE ht
 

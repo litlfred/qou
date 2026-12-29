@@ -9,9 +9,9 @@ A *point* of $\omega$ in an $R$-algebra $B$ is a linear map $x \colon M \to B$. 
 $$
   \sum_a x(e_a)\, (\partial_a t)(x) = \sum_a (t \partial_a)(x)\, x(e_a) .
 $$
-5. ***(What exactness adds.)*** Let $R$ be a field and $\omega \ne 0$, and let $\partial_m\omega$ be the span of the mixed partials of length $m$ taken from the first factors only. Suppose that for $2 \le m \le k$ a tensor $t \in M^{\otimes (m+1)}$ lies in $\partial_{m+1}\omega$ exactly when $t \in M \otimes \partial_m\omega$ and $t \in \partial_2\omega \otimes M^{\otimes (m-1)}$, where $\partial_{k+1}\omega = 0$. Then:
+5. ***(What exactness adds.)*** Let $\omega \ne 0$, and let $\partial_m\omega$ be the span of the mixed partials of length $m$ taken from the first factors only. Suppose that for $2 \le m \le k$ a tensor $t \in M^{\otimes (m+1)}$ lies in $\partial_{m+1}\omega$ exactly when $t \in M \otimes \partial_m\omega$ and $t \in \partial_2\omega \otimes M^{\otimes (m-1)}$, where $\partial_{k+1}\omega = 0$. Then:
    - $P_m = \partial_m\omega$ for $2 \le m \le k$;
-   - every $\omega' \in M^{\otimes k}$ with the same laws as $\omega$ is a nonzero multiple of $\omega$;
+   - every $\omega' \in M^{\otimes k}$ with the same laws as $\omega$ is $c\,\omega$ with $c \in R$ and $c \ne 0$, so over a field a unit multiple;
    - no nonzero $t \in M^{\otimes (k+1)}$ has $t \in M^{\otimes i} \otimes P_2 \otimes M^{\otimes (k-1-i)}$ for all $0 \le i \le k - 1$.
 6. ***(It can fail without exactness.)*** On two letters $x, y$ over $\mathbb{Z}$, the forms $x \otimes x \otimes x + y \otimes y \otimes y$ and $x \otimes x \otimes x - y \otimes y \otimes y$ have the same laws, and neither is a multiple of the other.
 
