@@ -12,7 +12,7 @@
   ],
   "label": "prf:qou-exists-axiom-3",
   "kind": "proof",
-  "title": "Proof of axiom 3 (Chern classes) for QOU existence",
+  "title": "Proof of axiom W4 (Chern classes) for QOU existence",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3"
   ],

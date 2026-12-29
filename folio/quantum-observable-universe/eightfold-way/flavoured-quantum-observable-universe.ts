@@ -4,7 +4,7 @@ import { definition } from "../../schema/builders";
  * The rank-three (colour) fundamental W as an axiom datum.
  *
  * Owner ruling 2026-11-27 (bean qou-j3w6, option A; supersedes owner
- * decision 4d of 2026-10-10): keep condition (iii) of
+ * decision 4d of 2026-10-10): keep axiom W5 of
  * def:quantum-observable-universe (Λ²V ≅ 1, N = 2) and add a second
  * fundamental W with Λ³W ≅ 1 and no invariant self-pairing.
  *

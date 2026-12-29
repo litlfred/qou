@@ -21,6 +21,7 @@ export default definition({
   ],
   cites: ["reshetikhin-turaev1990", "zhang1998", "walton-wang2016", "bichon2003"],
   examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],  authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Labels (owner, 2026-12-29 09:02Z, verbatim: \"I want the QOU observerbailiy axioms to be subtitled (Wigner) and labeled like W0, W1, W2....\"). Old number to new label: 1 = W0, 2 = W1, 3(a) = W2, 3(b) = W3, 4 = W4, 5 = W5. Earlier notes below, and Lean comments, use the old numbers." },
     { kind: "status", date: "2026-12-28", body: "Condition 1 (owner card 2026-12-28 01:07Z, \"Limit rigidity to finite objects\"; bean qou-z3rb): it read \"Every object W has left and right duals\". With that wording no model over a nonzero ring has the fibre O_q(SU(2)) for its Hopf–Haar object (prop:objects-with-duals). lean.ref moved from QOU.QuantumObservableUniverse, whose Hopf object has a global coevaluation and so always finite rank, to QOU.Core.FunctorialModels.QOUModel, which states the condition as here and now also carries condition 3(b). Results in Lean about QOU.QuantumObservableUniverse are about the universes of finite rank." },
     {
       kind: "status",

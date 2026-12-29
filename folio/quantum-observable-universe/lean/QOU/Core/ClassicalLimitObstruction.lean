@@ -20,12 +20,12 @@ scalar `χ(A)`.
 > cohomology-to-homology with a Nakayama twist (Brown–Zhang), the
 > "unique deformation direction" is a class in `HH¹` not `HH²`, and at
 > `q = 1` Whitehead's lemma gives `HH²(U(𝔤), M) = 0`.  One-dimensionality is
-> now the hypothesis **(W1) of the Wigner axiom**
+> now the hypothesis **(E1) of the Wigner axiom**
 > (`QOU.AlgebraicSubstrate.WignerAxiom`, `conj:wigner-axiom`), and the
 > scalar is `χ_eu(M₀) = 2 − 2g`, the Euler characteristic of the BASE
 > CURVE (formerly written `χ(A)`; the trace of the identity of `A` is a
 > quantum dimension, `dim_q`, a different object).  `ofQOU` below sets
-> `dim := 1` BY CONSTRUCTION and must be read as *assuming* (W1).  See
+> `dim := 1` BY CONSTRUCTION and must be read as *assuming* (E1).  See
 > `docs/audits/2026-09-15-chi-as-a-component-of-the-chern-character.md`.
 
 ## References
@@ -71,7 +71,7 @@ def ClassicalLimitObstruction.ofQOU
     {k : Type*} [CommRing k]
     (_QOU : QuantumObservableUniverse.{u, v} k)
     (eulerChar : ℤ) : ClassicalLimitObstruction k where
-  dim := 1  -- ASSUMED: clause (W1) of conj:wigner-axiom, not derived (2026-09-15)
+  dim := 1  -- ASSUMED: clause (E1) of conj:wigner-axiom, not derived (2026-09-15)
   eulerChar := eulerChar
 
 /-- In a QOU, the obstruction space constructed via `ofQOU` is

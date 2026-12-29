@@ -30,14 +30,14 @@ instance is supplied** (the honest open state).
 
 ## What the two clauses say
 
-* **(W1)** `Module.finrank k Obs = 1`: the obstruction space is a line.
-* **(W2)** the Euler class `euler` of the tangent bundle of the base lies in
+* **(E1)** `Module.finrank k Obs = 1`: the obstruction space is a line.
+* **(E2)** the Euler class `euler` of the tangent bundle of the base lies in
   the image of the archimedean realisation `realise : Obs →ₗ[k] H`, and is
   non-zero.  So a generator of the line maps ONTO the Euler class, whose
   integral over the base is `χ_eu(M₀) = 2 − 2g` (Poincaré–Hopf, cited, not
   formalised here: the pairing enters the theorem below as a hypothesis).
 
-## Why (W2) has this shape and not another
+## Why (E2) has this shape and not another
 
 The measured `S₅`-equivariance of Bring's surface leaves no other target
 (`QOU.Brings.S5Char.hochschild_invariants_of_base`, sorry-free): the
@@ -52,8 +52,8 @@ other.
 ## What would refute it
 
 A computation of `HH²(𝒰_q(𝔰𝔩₂), Ad)` at generic `q` with dimension `≠ 1`
-refutes (W1); an equivariant realisation whose image of the obstruction line
-is `0 ∈ H²(M₀; k)` refutes (W2).  Neither computation exists in the corpus.
+refutes (E1); an equivariant realisation whose image of the obstruction line
+is `0 ∈ H²(M₀; k)` refutes (E2).  Neither computation exists in the corpus.
 
 Companion blocks: `conj:wigner-axiom` (this class), `thm:qou-obstruction-reduction`
 (conditional on it, proved below as `pairing_of_generator`),
@@ -70,7 +70,7 @@ obstruction space (`HH²(𝒰_q, Ad)` of `def:classical-limit-obstruction`) as a
 base curve), `realise` is the tower comparison map and `euler` is the Euler
 class of the tangent bundle of the base.
 
-(W1) the obstruction space is one-dimensional; (W2) the Euler class is a
+(E1) the obstruction space is one-dimensional; (E2) the Euler class is a
 non-zero element of the image of `realise`.  No instance is provided. -/
 -- Ref: [wigner1960] https://doi.org/10.1002/cpa.3160130102
 -- Ref: [leitner2026] stochastic-mechanics/wigner-axiom
@@ -78,7 +78,7 @@ class WignerAxiom (k : Type*) [CommRing k]
     (Obs : Type*) [AddCommGroup Obs] [Module k Obs]
     (H : Type*) [AddCommGroup H] [Module k H]
     (realise : Obs →ₗ[k] H) (euler : H) : Prop where
-  /-- (W1) the classical-limit obstruction space is a line. -/
+  /-- (E1) the classical-limit obstruction space is a line. -/
   finrank_obs_eq_one : Module.finrank k Obs = 1
   /-- (W2a) the Euler class of the base is realised by an obstruction class. -/
   euler_mem_range : euler ∈ LinearMap.range realise
@@ -111,7 +111,7 @@ variable {k : Type*} [Field k]
   {H : Type*} [AddCommGroup H] [Module k H]
   (realise : Obs →ₗ[k] H) (euler : H)
 
-/-- Under (W1) every obstruction class is a scalar multiple of any non-zero one:
+/-- Under (E1) every obstruction class is a scalar multiple of any non-zero one:
 the obstruction is "a single scalar". -/
 theorem WignerAxiom.eq_smul_of_ne_zero [WignerAxiom k Obs H realise euler]
     {w : Obs} (hw : w ≠ 0) (v : Obs) : ∃ c : k, c • w = v :=

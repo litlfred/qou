@@ -10,7 +10,7 @@ export default lemma({
   lean: { ref: "qou:UqSl2Mod.spin_one_invariants",
     validation: "leanok",
   },
-  title: "Axiom 2 — the invariants of the spin-1 module, classical and quantum",
+  title: "Axiom W2 — the invariants of the spin-1 module, classical and quantum",
   tags: ["observability", "adjoint-action", "lie-algebra", "sl2", "quantum-group"],
   uses: [],
   proofs: ["prf:qou-exists-axiom-2"],

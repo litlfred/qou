@@ -6,14 +6,14 @@ data:*
 1. *an antisymmetrisation $\pi_3 \colon W \otimes W \otimes W \twoheadrightarrow \Lambda^3 W$,
    an epimorphism;*
 2. *a flavour volume constraint, an isomorphism $\varepsilon_3 \colon \Lambda^3 W \cong \mathbf{1}$;*
-3. *(generator observability, the quadratic case of condition 3(b) for $W$) for every non-degenerate coform
+3. *(generator observability, the quadratic case of axiom W3 for $W$) for every non-degenerate coform
    $\eta_W \colon \mathbf{1} \to W \otimes W$, the vacuum algebra $R\langle \tau(W)\rangle/(\tau(\eta_W))$ is Noetherian;*
-4. *(colour vacuum ring, the colour case of condition 3(b)) with $w = \tau(\varepsilon_3^{-1}) \in \tau(W)^{\otimes 3}$ the
+4. *(colour vacuum ring, the colour case of axiom W3) with $w = \tau(\varepsilon_3^{-1}) \in \tau(W)^{\otimes 3}$ the
    transcribed volume form, the :defterm[colour vacuum ring]{#colour-vacuum-ring}
    $R\langle \tau(W)\rangle/(\partial_1 w, \dots, \partial_n w)$, the derivation-quotient algebra of $w$
    \cite{dubois-violette2007-multilinear}, is Noetherian.*
 
-*Condition (iii) of the definition of a quantum observable universe, $\Lambda^2 V \cong \mathbf{1}$,
+*Axiom W5 of a quantum observable universe, $\Lambda^2 V \cong \mathbf{1}$,
 is kept unchanged for the fundamental $V$.*
 
 > **Scope.** This is an **axiom datum**, not a derivation. Nothing in the framework produces
@@ -26,7 +26,7 @@ is kept unchanged for the fundamental $V$.*
 
 **Why each clause is there.** At the level of a fibre of dimension $n$, the volume constraint
 $\Lambda^3 W \cong \mathbf{1}$ is consistent only with $n = 3$ under the classical count, as $\Lambda^2 V \cong \mathbf{1}$ is
-with $\dim V = 2$ (for $V$ the rank is carried by the [Noetherian vacuum algebra](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}), for $W$ by clause 4, as explained below); the two constraints cannot hold on one fibre, so $V$ and $W$ are different
+with $\dim V = 2$ (for $V$ the rank is carried by the [Noetherian vacuum algebra](#def:quantum-observable-universe) (axiom W3, former :refterm[N46]{#named-choice-n46}), for $W$ by clause 4, as explained below); the two constraints cannot hold on one fibre, so $V$ and $W$ are different
 objects. The constraint alone is not enough: inside the fibre's own category the spin-$1$
 object $\mathrm{Sym}^2 V$ is, at $q = 1$, three-dimensional with $\Lambda^3 \cong \mathbf{1}$, but it is
 self-dual and yields $\mathrm{SO}(3)$, not $\mathrm{SU}(3)$. Non-self-duality, derived below from clause 3, excludes it, and since
@@ -34,7 +34,7 @@ every $\mathrm{SU}(2)$ irrep is self-dual, it excludes every object of the singl
 category. So the datum asks for
 genuinely new structure, which is the content of the $N = 3$ problem.
 
-**Non-self-duality from clause 3.** Clause 4 fixes $\mathrm{rank}_R\,\tau(W) = 3$. A non-degenerate coform $\eta_W$ would make $R\langle \tau(W)\rangle/(\tau(\eta_W))$ a cup algebra $R\langle x_1, x_2, x_3\rangle/(\sum E_{ij} x_i x_j)$, and over every non-zero commutative ring a cup algebra on three or more generators is neither left nor right Noetherian, whatever the coefficients: an isotropic flag, found over the algebraic closure of a residue field and pulled back, separates an infinite ascending chain of one-sided ideals \cite{zhang1998}. So clause 3 holds only when $W$ carries no non-degenerate coform, and for the simple object $W$ every non-zero morphism $\mathbf{1} \to W \otimes W$ is one: $\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0$. The spin-one object $\mathrm{Sym}^2 V$ satisfies clauses 1, 2 and 4 and is self-dual, so clause 4 alone does not give non-self-duality; clause 3 excludes it. The same clause read on $V$ is condition 3(b) itself, which holds at rank two, so clause 3 is the one observability condition applied to both generators.
+**Non-self-duality from clause 3.** Clause 4 fixes $\mathrm{rank}_R\,\tau(W) = 3$. A non-degenerate coform $\eta_W$ would make $R\langle \tau(W)\rangle/(\tau(\eta_W))$ a cup algebra $R\langle x_1, x_2, x_3\rangle/(\sum E_{ij} x_i x_j)$, and over every non-zero commutative ring a cup algebra on three or more generators is neither left nor right Noetherian, whatever the coefficients: an isotropic flag, found over the algebraic closure of a residue field and pulled back, separates an infinite ascending chain of one-sided ideals \cite{zhang1998}. So clause 3 holds only when $W$ carries no non-degenerate coform, and for the simple object $W$ every non-zero morphism $\mathbf{1} \to W \otimes W$ is one: $\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0$. The spin-one object $\mathrm{Sym}^2 V$ satisfies clauses 1, 2 and 4 and is self-dual, so clause 4 alone does not give non-self-duality; clause 3 excludes it. The same clause read on $V$ is axiom W3 itself, which holds at rank two, so clause 3 is the one observability condition applied to both generators.
 
 **A model of non-self-duality.** The octonionic colour triple realises non-self-duality at the level of linear
 algebra: the stabilizer $\mathfrak{su}(3) \subset \mathrm{Der}(\mathbb{O})$ of a unit imaginary
