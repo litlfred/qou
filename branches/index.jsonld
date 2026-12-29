@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-29T16:18:10Z",
+  "prov:generatedAtTime": "2026-12-29T16:41:13Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-isospin-from-colour-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-isospin-from-colour-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-isospin-from-colour-2026-12-29",
+      "branch": "claude/isospin-from-colour-2026-12-29",
+      "commit": "cd4c88da4afbbfa08e244535abc4ab6764c9b88d",
+      "builtAt": "2026-12-29T16:27:24Z",
+      "newPages": 56,
+      "pr": 21544,
+      "title": "Isospin from colour, and the q of the nuclear bond"
+    },
+    {
+      "@id": "./claude-time-difference-related-work-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-time-difference-related-work-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-time-difference-related-work-2026-12-29",
+      "branch": "claude/time-difference-related-work-2026-12-29",
+      "commit": "ef50d6de4d7bd6b491fa79a8dd1828ba0f958086",
+      "builtAt": "2026-12-29T16:26:37Z",
+      "newPages": 35,
+      "pr": 21547,
+      "title": "Time difference: a product rule with the commutator, and related work"
+    },
     {
       "@id": "./claude-degree-at-most-three-2026-12-29/",
       "@type": [

@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T16:18:10Z",
- "generatedBy": "preview-index.yml run 52561675550",
+ "generatedAt": "2026-12-29T16:41:13Z",
+ "generatedBy": "preview-index.yml run 52566005697",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,16 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-isospin-from-colour-2026-12-29": {
+   "commit": "cd4c88da4afbbfa08e244535abc4ab6764c9b88d",
+   "builtAt": "2026-12-29T16:27:24Z",
+   "newPages": 56
+  },
+  "claude-time-difference-related-work-2026-12-29": {
+   "commit": "ef50d6de4d7bd6b491fa79a8dd1828ba0f958086",
+   "builtAt": "2026-12-29T16:26:37Z",
+   "newPages": 35
+  },
   "claude-degree-at-most-three-2026-12-29": {
    "commit": "4ce6196ead5d6511955eeb71e62e9c312a18197f",
    "builtAt": "2026-12-29T16:02:12Z",
@@ -125,33 +135,110 @@
  },
  "prs": [
   {
-   "number": 21550,
-   "title": "RT-3 rank 3: fix twelve results that overclaim their Lean",
+   "number": 21560,
+   "title": "beans: recast the F and N tables on the Standard Model axioms (qou-f2dd)",
    "stage": "ready",
    "labels": [],
-   "head": "a0710d49ba548b860c745754b001030fad7e6617",
-   "branch": "claude/rt3-rank3-overclaims-2026-12-29",
-   "updatedAt": "2026-12-29T16:16:39Z",
-   "createdAt": "2026-12-29T15:31:02Z",
+   "head": "fd44388e18aa872f43a7172acf9847b80d92c13d",
+   "branch": "claude/bean-recast-fn-tables-2026-12-29",
+   "updatedAt": "2026-12-29T16:38:48Z",
+   "createdAt": "2026-12-29T16:38:48Z",
    "author": "litlfred",
    "thread": {}
   },
   {
    "number": 21555,
-   "title": "Credit people who did the same work: 32 names and notes, all volumes",
+   "title": "Credit people who did the same work: 40 names and notes, all volumes",
    "stage": "ready",
    "labels": [
     "preview"
    ],
-   "head": "7bed96edf955c1f5fff95c75e7c4cae42054bb1d",
+   "head": "428a93f12cf4d48b6434477d4f3b3d721150a253",
    "branch": "claude/widen-credits-2026-12-29",
-   "updatedAt": "2026-12-29T16:16:23Z",
+   "updatedAt": "2026-12-29T16:36:10Z",
    "createdAt": "2026-12-29T16:16:20Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBpNrDZwCVh1qC6r6aq4bo6"
    }
+  },
+  {
+   "number": 21559,
+   "title": "Independent strands: the definition and the splitting theorem",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "b1365fbaa509efc0ec5bc38c70b09260d16c84f9",
+   "branch": "claude/independent-strands-split-2026-12-29",
+   "updatedAt": "2026-12-29T16:35:55Z",
+   "createdAt": "2026-12-29T16:35:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPZm4WB5xGWPDtEnyZvRNip"
+   }
+  },
+  {
+   "number": 21558,
+   "title": "What a new observation would change, given the three strands",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "7880d14574cb49ecbcb543a6e51330c040b66147",
+   "branch": "claude/completeness-remark-2026-12-29",
+   "updatedAt": "2026-12-29T16:30:48Z",
+   "createdAt": "2026-12-29T16:30:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
+   }
+  },
+  {
+   "number": 21550,
+   "title": "RT-3 rank 3: fix twelve results that overclaim their Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "11587f7749b5fbd8c79c5225b822cc536e6a25dc",
+   "branch": "claude/rt3-rank3-overclaims-2026-12-29",
+   "updatedAt": "2026-12-29T16:30:00Z",
+   "createdAt": "2026-12-29T15:31:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21557,
+   "title": "Axioms split three ways: universe, fundamental strand, and a second strand",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "cc965f9900324b518dd581d7c36449ffa2381953",
+   "branch": "claude/one-noether-axiom-2026-12-29",
+   "updatedAt": "2026-12-29T16:26:09Z",
+   "createdAt": "2026-12-29T16:26:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
+   }
+  },
+  {
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
+   "labels": [],
+   "head": "55d3973bf0a814fecc598cae6c8ccc92ff6ed117",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T16:20:54Z",
+   "createdAt": "2026-12-29T09:51:03Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21515,
@@ -188,18 +275,6 @@
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
    },
    "preview": "claude-degree-at-most-three-2026-12-29"
-  },
-  {
-   "number": 21524,
-   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e22c480450cd8705cc550f9f637527c6790f056f",
-   "branch": "claude/citation-audit-1798537797",
-   "updatedAt": "2026-12-29T15:59:34Z",
-   "createdAt": "2026-12-29T09:51:03Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21525,
@@ -249,7 +324,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMMDytVUxR1XjhQ1REyNN1cv"
-   }
+   },
+   "preview": "claude-time-difference-related-work-2026-12-29"
   },
   {
    "number": 21544,
@@ -266,7 +342,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
-   }
+   },
+   "preview": "claude-isospin-from-colour-2026-12-29"
   },
   {
    "number": 21543,
