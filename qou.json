@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/f936da8a1f412c274ae965ac4535ffbf49693302",
-  "sourceCommitSha": "f936da8a1f412c274ae965ac4535ffbf49693302",
-  "sourceTree": "31708714c9508d695c4f7f6281c6254de04bd0d2",
-  "sourceCommitAt": "2026-12-29T06:15:15-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/a431aa7ebf258da878e44378075c3d4a2047dd6e",
+  "sourceCommitSha": "a431aa7ebf258da878e44378075c3d4a2047dd6e",
+  "sourceTree": "b58c226cb78afc7ec01267e1b140f0618b195375",
+  "sourceCommitAt": "2026-12-29T12:01:58Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5265,
+    "QaAttestation": 5268,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -50259,6 +50259,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time (folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/harmonic-forms-weight-zero-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/harmonic-forms-weight-zero-proof",
@@ -52914,6 +52923,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/haar-integral-facts",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/haar-integral-facts",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/haar-integral-facts (folio/quantum-observable-universe/quantum-universes/haar-integral-facts), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/haar-integral-facts.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/higher-forms-su2",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/higher-forms-su2",
@@ -52965,6 +52983,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/involutive-structure (folio/quantum-observable-universe/quantum-universes/involutive-structure), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/involutive-structure.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace (folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54393,7 +54420,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 59315,
+      "fileCount": 59339,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54624,7 +54651,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5265,
+      "fileCount": 5268,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54798,7 +54825,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 32124,
+      "fileCount": 32127,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

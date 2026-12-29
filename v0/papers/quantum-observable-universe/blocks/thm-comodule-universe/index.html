@@ -31,8 +31,10 @@
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1",
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
     "papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-haar-pairing-time"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-comodule-universe"
@@ -90,9 +92,9 @@ addEventListener("DOMContentLoaded", () => {
 <li>Suppose that <code class="language-math math-inline">R</code> is nonzero and Noetherian and that every <code class="language-math math-inline">q^n - 1</code>, <code class="language-math math-inline">n \geq 1</code>, is a unit of <code class="language-math math-inline">R</code>. Then <code class="language-math math-inline">h</code> exists, and <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> with fundamental object <code class="language-math math-inline">V</code> satisfies axioms N0, N1 and W0 to W3 of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>. The volume form <code class="language-math math-inline">\omega \colon V \otimes V \to \mathbf{1}</code> is</li>
 </ol>
 <pre><code class="language-math math-display">  \omega(e_0 \otimes e_1) = 1, \qquad \omega(e_1 \otimes e_0) = -q, \qquad \omega(e_0 \otimes e_0) = \omega(e_1 \otimes e_1) = 0,</code></pre>
-<p>and the twist of <code class="language-math math-inline">V</code> is the scalar <code class="language-math math-inline">s^3</code>.</p>
+<p>and the time operator acts on <code class="language-math math-inline">V</code> by the scalar <code class="language-math math-inline">s^3</code>.</p>
 <p>For example, <code class="language-math math-inline">R = \mathbb{Q}</code> and <code class="language-math math-inline">s = 2</code> satisfy the hypotheses of item 2.</p>
-<p><strong>Remark.</strong> The other conditions on a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> are met as follows. The <a href="../../../../../en/quantum-observable-universe/#prop:braiding-induced-ordering">order on braid words</a> is well-founded for every braiding. The vacuum rings on causal prefixes are <a href="../../../../../en/quantum-observable-universe/#prop:component-vacuum-sheaf">one copy of <code class="language-math math-inline">R</code> for each connected component</a>, and with this choice chirality descent holds. The finite truncations are the <a href="../../../../../en/quantum-observable-universe/#thm:aether-filtration">levels of <code class="language-math math-inline">A</code></a>, on which the Haar pairing is perfect; the left and right traces for this pairing differ by the square of the Nakayama automorphism, as the definition states for a braided Haar state.</p>
+<p><strong>Remark.</strong> The other conditions on a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> and on its <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">models</a> are met as follows. The time conditions on the Haar pairing <a href="../../../../../en/quantum-observable-universe/#prop:haar-pairing-time">hold on all of <code class="language-math math-inline">A</code></a>. The vacuum rings on causal prefixes are <a href="../../../../../en/quantum-observable-universe/#prop:component-vacuum-sheaf">one copy of <code class="language-math math-inline">R</code> for each connected component</a>, and with this choice chirality descent holds. The finite truncations are the <a href="../../../../../en/quantum-observable-universe/#thm:aether-filtration">levels of <code class="language-math math-inline">A</code></a>. Under the hypotheses of item 2 the Haar pairing is perfect on them, so the left and right traces of an endomorphism of a level in <code class="language-math math-inline">\mathbf{C}</code> <a href="../../../../../en/quantum-observable-universe/#prop:left-trace-equals-right-trace">agree</a>.</p>
 <p><strong>Remark.</strong> Measurability, the condition <code class="language-math math-inline">c_1 = c_2 = 0</code>, refers to a realisation of the adjoint object as a bundle and is not part of the statement (<a href="../../../../../en/quantum-observable-universe/#lem:qou-exists-axiom-3">measurability condition</a>).</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -104,7 +106,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>thm:comodule-universe</dd>
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>The comodules of $\mathcal{O}_q(\mathrm{SU}(2))$ form a quantum observable universe</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-universe-model</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-fundamental-object</li><li>papers/quantum-observable-universe/blocks/prop-objects-with-duals</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3</li><li>papers/quantum-observable-universe/blocks/def-quantum-universe</li><li>papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering</li><li>papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-universe-model</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-fundamental-object</li><li>papers/quantum-observable-universe/blocks/prop-objects-with-duals</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3</li><li>papers/quantum-observable-universe/blocks/def-quantum-universe</li><li>papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf</li></ul></dd>
+<dt>foreshadows</dt><dd>papers/quantum-observable-universe/blocks/prop-haar-pairing-time</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-comodule-universe</dd>
 <dt>cites</dt><dd>references/majid1995</dd>
 <dt>tags</dt><dd><ul><li>existence</li><li>quantum-observable-universe</li><li>braided-group</li><li>transmutation</li><li>comodule</li><li>haar-state</li></ul></dd>

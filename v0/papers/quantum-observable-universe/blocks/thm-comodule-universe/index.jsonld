@@ -21,8 +21,10 @@
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1",
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
     "papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-haar-pairing-time"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-comodule-universe"
