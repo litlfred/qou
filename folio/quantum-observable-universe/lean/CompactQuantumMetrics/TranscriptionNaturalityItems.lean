@@ -65,6 +65,24 @@ def comp (σ : QUModelSpecialization M N F φ) (ρ : QUModelSpecialization N P G
 
 end QUModelSpecialization
 
+/-- A linear map of `R²` keeps the volume form exactly when its determinant is `1`. -/
+theorem preserves_volume_iff_det {R : Type*} [CommRing R] (f : Module.End R (Fin 2 → R)) :
+    (∀ p q : Fin 2 → R, altVolume2 (f p) (f q) = altVolume2 p q) ↔ LinearMap.det f = 1 := by
+  rw [← LinearMap.det_toMatrix', ← preserves_altVolume2_iff_det_eq_one]
+  simp only [LinearMap.toMatrix'_mulVec]
+
+/-- A linear map of `R²` with determinant `1` has an image under a ring homomorphism, again with determinant `1`. -/
+theorem exists_baseChange {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (f : Module.End R (Fin 2 → R))
+    (hf : LinearMap.det f = 1) :
+    ∃ g : Module.End S (Fin 2 → S), LinearMap.det g = 1 ∧ ∀ p, g (φ ∘ p) = φ ∘ f p := by
+  refine ⟨LinearMap.toMatrix'.symm ((LinearMap.toMatrix' f).map φ), ?_, fun p => ?_⟩
+  · rw [← LinearMap.det_toMatrix', LinearEquiv.apply_symm_apply, ← RingHom.mapMatrix_apply,
+      ← RingHom.map_det, LinearMap.det_toMatrix', hf, map_one]
+  · funext i
+    have h := congrFun (LinearMap.toMatrix'_mulVec f p) i
+    rw [Function.comp_apply, ← h, RingHom.map_mulVec]
+    rfl
+
 /-- **Transcription naturality and Tannakian comparison.** The four items of the paper's proposition.
 
 1. `τ` is a full projection onto the observable quotient followed by a faithful functor; and a faithful braided functor
@@ -72,8 +90,8 @@ end QUModelSpecialization
 2. The convolution action gives the linear comparison map `τ A → End τ` with the stated value, and the matrix
    coefficients of the transcribed frame satisfy the wedge identity.
 3. A monoidal automorphism of `τ` is the identity on `τ ∅` and fixes every endomorphism of `τ ∅` under conjugation; a
-   `2 × 2` matrix keeps the volume form exactly when its determinant is `1`.
-4. Specialisations compose, associatively; the vacuum readouts, volume-preserving matrices and rational observables are
+   linear map of `R²` keeps the volume form exactly when its determinant is `1`.
+4. Specialisations compose, associatively; the vacuum readouts, volume-preserving maps of `R²` and rational observables are
    compatible with composition of ring homomorphisms. -/
 theorem transcription_naturality_items {R : Type w} [CommRing R] (M : QUModel.{u, v, u', v', w} R) :
     ((ObservableQuotient.observableProj M.compositeFibre ⋙ ObservableQuotient.observableBarFibre M.compositeFibre =
@@ -94,8 +112,8 @@ theorem transcription_naturality_items {R : Type w} [CommRing R] (M : QUModel.{u
         g.hom.app (𝟙_ M.base.C) = 𝟙 (M.compositeFibre.obj (𝟙_ M.base.C)) ∧
         ∀ e : M.compositeFibre.obj (𝟙_ M.base.C) ⟶ M.compositeFibre.obj (𝟙_ M.base.C),
           g.inv.app (𝟙_ M.base.C) ≫ e ≫ g.hom.app (𝟙_ M.base.C) = e) ∧
-      ∀ B : Matrix (Fin 2) (Fin 2) R,
-        (∀ p q : Fin 2 → R, altVolume2 (B.mulVec p) (B.mulVec q) = altVolume2 p q) ↔ B.det = 1) ∧
+      ∀ f : Module.End R (Fin 2 → R),
+        (∀ p q : Fin 2 → R, altVolume2 (f p) (f q) = altVolume2 p q) ↔ LinearMap.det f = 1) ∧
     (∀ {S : Type w'} {T : Type w₂} [CommRing S] [CommRing T] (φ : R →+* S) (ψ : S →+* T),
       (∀ {V : Type w₃} [CommRing V] (χ : T →+* V) (N : QUModel.{u, v, u', v', w'} S) (P : QUModel.{u, v, u', v', w₂} T)
           (L : QUModel.{u, v, u', v', w₃} V) (F : M.base.C ⥤ N.base.C) (G : N.base.C ⥤ P.base.C)
@@ -103,19 +121,23 @@ theorem transcription_naturality_items {R : Type w} [CommRing R] (M : QUModel.{u
           (κ : QUModelSpecialization P L H χ), (σ.comp ρ).comp κ = σ.comp (ρ.comp κ)) ∧
       baseChangeVacuumReadout M (ψ.comp φ) = ψ.comp (baseChangeVacuumReadout M φ) ∧
       (∀ e : End (𝟙_ M.D), baseChangeVacuumReadout M φ e = φ (M.unitEndEquiv.symm e)) ∧
-      (∀ B : Matrix (Fin 2) (Fin 2) R, B.det = 1 → (B.map φ).det = 1 ∧ B.map (ψ.comp φ) = (B.map φ).map ψ) ∧
+      (∀ f : Module.End R (Fin 2 → R), LinearMap.det f = 1 → ∃ (g : Module.End S (Fin 2 → S))
+          (h : Module.End T (Fin 2 → T)), LinearMap.det g = 1 ∧ LinearMap.det h = 1 ∧
+          (∀ p, g (φ ∘ p) = φ ∘ f p) ∧ (∀ p, h (ψ ∘ p) = ψ ∘ g p) ∧ ∀ p, h (ψ.comp φ ∘ p) = ψ.comp φ ∘ f p) ∧
       ∀ {n : Type*} (p : MvPolynomial n ℤ) (x : n → R),
         ψ (φ (MvPolynomial.aeval x p)) = MvPolynomial.aeval (fun i => ψ (φ (x i))) p) := by
   refine ⟨⟨⟨rfl, inferInstance, inferInstance⟩, ?_⟩, ⟨⟨tannakianEndComparison M, fun _ _ _ => rfl⟩, ?_⟩,
     ⟨fun g _ => ⟨(monoidalAut_app_unit_eq_id _ g).1, monoidalAut_conj_unitEnd_eq_self _ g⟩,
-      preserves_altVolume2_iff_det_eq_one⟩, ?_⟩
+      preserves_volume_iff_det⟩, ?_⟩
   · intro E _ _ _ F _ μ h
     exact symmetric_braided_fibre_forces_involutive_braiding F μ h
   · intro X Y f ψ x
     exact matrixCoeffMap_dinatural _ _ _ (fibreCoaction_naturality M f) ψ x
   · intro S T _ _ φ ψ
-    refine ⟨fun χ N P L F G H σ ρ κ => rfl, rfl, fun _ => rfl, fun B hB => ⟨?_, rfl⟩, fun p x => ?_⟩
-    · rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, hB, map_one]
+    refine ⟨fun χ N P L F G H σ ρ κ => rfl, rfl, fun _ => rfl, fun f hf => ?_, fun p x => ?_⟩
+    · obtain ⟨g, hg, h1⟩ := exists_baseChange φ f hf
+      obtain ⟨h, hh, h2⟩ := exists_baseChange ψ g hg
+      exact ⟨g, h, hg, hh, h1, h2, fun p => (h2 (φ ∘ p)).trans (congrArg (fun z => ψ ∘ z) (h1 p))⟩
     · have h : (ψ.comp φ).comp (algebraMap ℤ R) = algebraMap ℤ T := RingHom.ext_int _ _
       have k := MvPolynomial.hom_eval₂ p (algebraMap ℤ R) (ψ.comp φ) x
       rw [h] at k

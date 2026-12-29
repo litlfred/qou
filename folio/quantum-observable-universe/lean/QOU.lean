@@ -794,6 +794,8 @@ import CompactQuantumMetrics.OqSU2TimeSymmetricHaar
 import QOU.Core.QuantumUniverseThreeAxioms
 import MathlibExt.UniversalFrame
 import QOU.Core.UniverseFromStrands
+import CompactQuantumMetrics.HopfLagrangian
+import CompactQuantumMetrics.TranscriptionNaturalityItems
 import CompactQuantumMetrics.UniverseModels
 import CompactQuantumMetrics.GradedModulesQuantumUniverse
 import CompactQuantumMetrics.OqSU2UniversalFrame
@@ -3780,7 +3782,6 @@ import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.FreeEnergyReadingIsSignedAlgebra
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
 import QOU.Core.FunctorialQOUModelsAndNaturality
-import QOU.Core.TranscriptionNaturalityItems
 import QOU.Core.GeodesicArc
 import QOU.Core.GammaAtlas
 import QOU.Core.GammaEulerSequenceReindex

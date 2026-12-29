@@ -3,16 +3,16 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:categorical-lagrangian-exists",
   title: "Existence of the categorical Lagrangian",
-  lean: { ref: "qou:QOU.CategoricalLagrangian.exists",
+  lean: { ref: "qou:QOU.HopfLagrangian.exists_lagrangian",
     validation: "not_checked",
   },
   uses: [
     "def:categorical-lagrangian",
-    "prop:categorical-dirac-operator-exists",
+    "def:categorical-dirac-operator",
   ],
   proofs: ["prf:categorical-lagrangian-exists"],
   tags: ["existence", "lagrangian"],
   authorNotes: [
-    { kind: "caveat", date: "2026-12-29", body: "Lean takes FrobeniusHopfData, which asks for a perfect pairing on all of A and the relation between product and coproduct of a Frobenius algebra. Most Hopf objects fail that relation, for example a group algebra R[G] with G nontrivial. The proof uses only the product, the antipode and the map A → unit, so it holds for every quantum universe with an invariant integral, as on the page." },
+    { kind: "status", date: "2026-12-29", body: "Lean now states the result for a Hopf object with any map A → ∅ in an R-linear braided category (CompactQuantumMetrics/HopfLagrangian.lean), with the Dirac operator given by its formula. The earlier theorem QOU.CategoricalLagrangian.exists is about a Frobenius object, whose coproduct satisfies the Frobenius relation; a Hopf coproduct does that only for A = ∅. ∇ and N are arbitrary maps in Lean, and neither the invariance of the integral nor the Leibniz rule is used." },
   ],
 });

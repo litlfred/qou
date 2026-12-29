@@ -11,6 +11,6 @@ export default example({
     "ex:quantum-universe-su2",
   ],
   authorNotes: [
-    { kind: "caveat", date: "2026-12-29", body: "The Lean declaration su2Observable records the dimensions 2, 3 and 1 of the fundamental, adjoint and trivial representations. It does not prove the axioms." },
+    { kind: "caveat", date: "2026-12-29", body: "The Lean declaration su2Observable records the dimensions 2, 3 and 1 of V, the adjoint representation and Λ²V. It does not prove the axioms." },
   ],
 });
