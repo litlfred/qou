@@ -1,0 +1,2445 @@
+{
+ "def:Q-value-transition": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "915c030605d4"
+ },
+ "def:adelic-base-ring": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "d3c911e1f192"
+ },
+ "def:aeon": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "927cc4182e57"
+ },
+ "def:aeon-adjacency": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "45926d7f9246"
+ },
+ "def:aeon-boundary": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "a4ec1a94a37b"
+ },
+ "def:aether-line-bundle": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "reason": "the first half is the units of End(1); the weight projection enters only in the second sentence",
+  "sha": "e35e246d0165",
+  "unused": true
+ },
+ "def:aether-parameter": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "cdabfd96068a"
+ },
+ "def:aether-parameter-planck": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "reason": "any unit of a commutative ring, not a complex number",
+  "sha": "1bb7174feac5"
+ },
+ "def:algebraic-filter-classification": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "6192118dd009"
+ },
+ "def:algebraic-primality": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "df0191331981"
+ },
+ "def:algebraic-quantum-volume": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "56436ee77452"
+ },
+ "def:alpha-particle": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "b9262c709c1f"
+ },
+ "def:annular-particle-label": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "7ef7c55b0245"
+ },
+ "def:antineutrino-knot": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "ac7c9678ae14"
+ },
+ "def:antiparticle": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "5c408fdc5fe8"
+ },
+ "def:antiparticle-mass-readout": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "97e537257d28"
+ },
+ "def:arc-space": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "db2698d4d332"
+ },
+ "def:archimedean-condition": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "0f4ce2b7e24f",
+  "unused": true
+ },
+ "def:archimedean-realization-functor": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "1297d3a6745b"
+ },
+ "def:atom-word": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "624baeaecdea"
+ },
+ "def:atomic-braid": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "e5bdd201392c"
+ },
+ "def:atomic-mass-gb-nf": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "b9df6b9fc930"
+ },
+ "def:atomic-valence-open-sites": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "e8b3515fc37c"
+ },
+ "def:bar-involution": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "cf7fadd99afc"
+ },
+ "def:benzene-molecular-braid": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "75be478a4835"
+ },
+ "def:beta-decay-skein": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "f154a7586b7b"
+ },
+ "def:big-bang-state": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "f2cb281dff94"
+ },
+ "def:binding-scale-catalan": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "da8a275558ce"
+ },
+ "def:birthday-grading": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "a58fb8f077ec"
+ },
+ "def:blowup-yekutieli": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "2993103a37ed"
+ },
+ "def:boltzmann-constant": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "10f705c7c192"
+ },
+ "def:borromean-baryon": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "701be52d38b1"
+ },
+ "def:borromean-quark": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "fe6fa3996cd4"
+ },
+ "def:braid-closure": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "ba7e114e48c8"
+ },
+ "def:braid-group": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "99fd0240f252"
+ },
+ "def:braid-inertial-mass": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "a0909f2de7ee",
+  "unused": true
+ },
+ "def:braid-twist-flip": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "0e0ffa96fd41"
+ },
+ "def:brane-boundary": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "d099b16743ab",
+  "unused": true
+ },
+ "def:breit-wheeler-pair-production": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "69bb2a58db61"
+ },
+ "def:briggs-klein-chart": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "177b297587fc"
+ },
+ "def:bring-cone-tetraplectic-structure": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "3138a558135e"
+ },
+ "def:bring-resolvent": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "f08855f7ec22"
+ },
+ "def:brings-coordinate-ring": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "684404dfc884"
+ },
+ "def:brings-surface": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "61b83005a492"
+ },
+ "def:bundle-initial-conditions": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "145f94ca1fe8"
+ },
+ "def:bundle-isotopy-equivalence": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "bc0963854d21"
+ },
+ "def:canonical-braid-interface-composition": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "9564d7fc60d0"
+ },
+ "def:categorical-action": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none; uses axiom 1 (dual of A)",
+  "sha": "ff4e23f48621"
+ },
+ "def:categorical-bra-ket": {
+  "earliest": "category",
+  "now": "category",
+  "observability": "none",
+  "sha": "2fc9bb378a4a"
+ },
+ "def:categorical-connection": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "5c2be0e52250"
+ },
+ "def:categorical-dirac-operator": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "caa7f508d5c1"
+ },
+ "def:categorical-fourier": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "a6782d9ec97e"
+ },
+ "def:categorical-hamiltonian": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "7329828b00ff",
+  "unused": true
+ },
+ "def:categorical-hodge-star": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "4d041400ab12"
+ },
+ "def:categorical-instanton": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "f15169e1e707",
+  "unused": true
+ },
+ "def:categorical-interaction": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "93962ba9ce66"
+ },
+ "def:categorical-jet": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "4bc4a48366c5"
+ },
+ "def:categorical-lagrangian": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "6ea768cf0d81"
+ },
+ "def:categorical-laplace": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "205aea70bce2"
+ },
+ "def:categorical-meson": {
+  "earliest": "strands",
+  "now": "transcription",
+  "observability": "through rank two and rank three, 3(b) and its colour version",
+  "reason": "the colour singlet is the cup of W with its dual. The electric charges stay in tau",
+  "sha": "f4d05d2e9771"
+ },
+ "def:categorical-module-connection": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "ce497ca46f5b"
+ },
+ "def:categorical-mordell-weil": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "3(a), in the statement about Ad(A)",
+  "sha": "5cd61a438569"
+ },
+ "def:categorical-neutron": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "42806a6acbb8"
+ },
+ "def:categorical-point": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "96c25f31af43"
+ },
+ "def:categorical-proton": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "db91e7b56e52"
+ },
+ "def:categorical-q-connection": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "eb4b7967a5ce"
+ },
+ "def:categorical-q-ext-deriv": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "aab1a3588f97"
+ },
+ "def:categorical-q-lie-bracket": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "1d650c17f480",
+  "unused": true
+ },
+ "def:categorical-q-reeb-flow": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "89c4256d91c2"
+ },
+ "def:categorical-reeb": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "5db6c1f4e1ba"
+ },
+ "def:categorical-reeb-derivation": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "defa940c5723"
+ },
+ "def:categorical-time": {
+  "earliest": "category",
+  "now": "category",
+  "observability": "none",
+  "sha": "1e083ee6eeba"
+ },
+ "def:categorical-trace": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "58edb2fc65d5"
+ },
+ "def:categorical-transfer-matrix": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "3825561898e5"
+ },
+ "def:ccg-cosimplicial-identities": {
+  "earliest": "category",
+  "now": "category",
+  "observability": "none",
+  "sha": "7f6d9391ee35"
+ },
+ "def:cell-term": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "01dca4143e23"
+ },
+ "def:cemetery-group": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "4200038094cf"
+ },
+ "def:ch4-molecular-braid": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "fa70173ccbd3"
+ },
+ "def:chebyshev-torus-coefficients": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "e0f98295b283"
+ },
+ "def:chern-character": {
+  "earliest": "category",
+  "now": "aether",
+  "observability": "none",
+  "reason": "the aether A is not used; any additive category",
+  "sha": "d973bc11af24"
+ },
+ "def:classical-limit-functor": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "7d29b540d5fd"
+ },
+ "def:classical-limit-obstruction": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "19b09196ece3"
+ },
+ "def:classical-riemann-zeta": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "9dc8ea6ba463"
+ },
+ "def:cluster-n-body-term": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "333894189436"
+ },
+ "def:cmb-boundary-datum": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "bdae645c593f"
+ },
+ "def:cmb-functor": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "0609f03a4fe1"
+ },
+ "def:co-molecular-braid": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "c665f22639cc"
+ },
+ "def:co2-molecular-braid": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "492bf9ae2c25"
+ },
+ "def:collision-transition": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "c6d9676fd516"
+ },
+ "def:color-sector-coords": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "4ce070f0199c"
+ },
+ "def:color-tube-coordinates": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "027484611a86"
+ },
+ "def:color-tube-fibers": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "e478001acf8f"
+ },
+ "def:colour-tube-casimir-monodromy": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "fdecbf50ee8a"
+ },
+ "def:commutative-qou": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "231ab614a523",
+  "unused": true
+ },
+ "def:computational-boundary": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "2fa9ea7a83e8"
+ },
+ "def:computational-horizon": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "9ee8609e8705"
+ },
+ "def:confined-particle": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "d7204387ec31"
+ },
+ "def:confinement-category": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "7a83b079ecc2"
+ },
+ "def:confinement-ilp": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "faa1d8dbd9f0"
+ },
+ "def:confinement-level": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "33d9a2ede4fa"
+ },
+ "def:connected-sum-links": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "6bc5c18510e9"
+ },
+ "def:constituent-magnetic-moment": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "d35788217746"
+ },
+ "def:contact-affine-chart": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "bafd1d2da82c"
+ },
+ "def:coulomb-charge": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "bb270b4e537c"
+ },
+ "def:covalent-bond-shared-trefoil": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "3ae1a08b4229"
+ },
+ "def:covalent-bond-types": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "94562603f807"
+ },
+ "def:covariant-q-laplacian": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "3171f42dec6b"
+ },
+ "def:crossing-energy": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "67143ab2562b"
+ },
+ "def:cs-gram-determinant-ratio": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "5c63bc7c5268"
+ },
+ "def:curvature-rank": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "7ecd6e29417c"
+ },
+ "def:cyclotomic-principal-part": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "0fc9ccc0b13b"
+ },
+ "def:decay-functional-weight-trace": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "466b405c537c"
+ },
+ "def:deep-block-trace-mass": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "3733d5a1017f"
+ },
+ "def:degree-two-baryon-weight": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "bd41207f748d"
+ },
+ "def:delta-q-decoration": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "01d20a75afff"
+ },
+ "def:demand-profile": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "d8e9cb74bd98"
+ },
+ "def:depth-one-transseries": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "0ae915f76979"
+ },
+ "def:dequantised-action": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "e356b1e2bfd1",
+  "unused": true
+ },
+ "def:derived-atom": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "b9fa838688ed"
+ },
+ "def:derived-mass-formula-light-isotopes": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "eb4473df28de"
+ },
+ "def:descent-involution": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "8cb5769ae20c"
+ },
+ "def:deuteron": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "1629ece8a0fa"
+ },
+ "def:direct-limit-algebra": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "03cfd7fc9f8b",
+  "unused": true
+ },
+ "def:dominant-blocks": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "e43aa667ad40"
+ },
+ "def:double-slit-q-phase": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "614b2c1f0765",
+  "unused": true
+ },
+ "def:down-quark": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "121431c6a1e3"
+ },
+ "def:dressed-particle": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "67f93c994504"
+ },
+ "def:ecalle-borel-resummation": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "9a407431401d"
+ },
+ "def:electrical-network": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "06ece2122e3c"
+ },
+ "def:electron-knot": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "ee0a3dfc8f98"
+ },
+ "def:electron-shell-braid-capacity": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "dbf54060f13c"
+ },
+ "def:embeddable-knot-operator": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "033b2b001ab7"
+ },
+ "def:equivariant-polarised-hodge-datum": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "beba6010fc58"
+ },
+ "def:exceptional-divisor": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "69fbe83a08f9"
+ },
+ "def:f-bor-borromean-observable": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "b5d6b54b6e2c"
+ },
+ "def:fermion-boson-decomposition": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "4deb94f624c3"
+ },
+ "def:feynman-trace-collapse": {
+  "earliest": "ring",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "reason": "a weighted sum of traces over two-row Hecke blocks",
+  "sha": "3257c3614129"
+ },
+ "def:filtered-dynamical-slice": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "eaab6a8bbc96"
+ },
+ "def:fixed-strand-q-ilp": {
+  "earliest": "strands",
+  "now": "strands",
+  "observability": "through rank three, colour version of 3(b)",
+  "sha": "d63b660e13a2"
+ },
+ "def:flavor-dressing-functor": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "baeccf1f2944"
+ },
+ "def:flavoured-quantum-observable-universe": {
+  "earliest": "observability",
+  "now": "observability",
+  "observability": "states both colour versions (clauses 3 and 4)",
+  "sha": "f81ec4272b12"
+ },
+ "def:four-strand-octet-operators": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "e0fc6649b19c"
+ },
+ "def:frobenius-dual-h3": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "7be67bca81db"
+ },
+ "def:frobenius-hopf-aether": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "cbcc70f1f1f9"
+ },
+ "def:frobenius-pairing": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "00bb5f12bf75"
+ },
+ "def:frobenius-self-pairing-chirality": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "3b408e7f2c01"
+ },
+ "def:fundamental-object": {
+  "earliest": "strands",
+  "now": "strands",
+  "observability": "none",
+  "sha": "e416afd5a2df"
+ },
+ "def:fusion-process": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "0af8656f442c"
+ },
+ "def:gauge-action-groupoid": {
+  "earliest": "category",
+  "now": "category",
+  "observability": "none",
+  "sha": "60ed948349e3"
+ },
+ "def:gibbs-weight": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "555283a36f0e"
+ },
+ "def:gluon": {
+  "earliest": "strands",
+  "now": "transcription",
+  "observability": "through rank three, colour version of 3(b)",
+  "reason": "carrier of the colour strand W: the part of the pair with no vacuum. The weights of the eight gluons stay in tau",
+  "sha": "c2f0577b69e9"
+ },
+ "def:graded-dualizing-complexes": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "f389ac190b04"
+ },
+ "def:gravitational-constant": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "7d916b6b30e0"
+ },
+ "def:graviton": {
+  "earliest": "category",
+  "now": "category",
+  "observability": "none",
+  "sha": "e4434a260621"
+ },
+ "def:grothendieck-group-of-a-qou": {
+  "earliest": "category",
+  "now": "aether",
+  "observability": "none",
+  "reason": "the aether A is not used; any additive category",
+  "sha": "3adcee9af074"
+ },
+ "def:gs-quotient-ideals-I8-I9": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "4909c688438c"
+ },
+ "def:h2-molecular-braid": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "50f55e161df4"
+ },
+ "def:h2o-molecular-braid": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "f24ef72b2e30"
+ },
+ "def:habiro-ring": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "ccf289f30b19"
+ },
+ "def:hadron": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "c77bfd76fe0a"
+ },
+ "def:hadron-fibre-embedding": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "cc59355ee7d2"
+ },
+ "def:hadron-half-life": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "bbd9bc9eec5a"
+ },
+ "def:hadron-q-self-correction": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "5918decf8389"
+ },
+ "def:hecke-curvature-2-cocycle": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "e780d0dcc1ef"
+ },
+ "def:hecke-mass-element": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "9af0c1bae49e",
+  "unused": true
+ },
+ "def:hecke-normal-form": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "a2e3bb970864"
+ },
+ "def:helion": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "75d52dc28e23"
+ },
+ "def:higgs-bidoublet-vacuum": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "eeaabb74e1b7"
+ },
+ "def:higgs-boson": {
+  "earliest": "strands",
+  "now": "strands",
+  "observability": "none",
+  "sha": "0986eefab1e9"
+ },
+ "def:higgs-field": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "f4f1863bcb96"
+ },
+ "def:higher-forms": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "c5586e1f50b8"
+ },
+ "def:hochschild-homology": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "58de3c011a9e"
+ },
+ "def:hopf-diquark": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "e1a41ae2c598"
+ },
+ "def:horizon-functor": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "3da19485f6ca"
+ },
+ "def:hq-bi-filtration": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "c24fb34d690b"
+ },
+ "def:hyperbolic-coordinate-o": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "d03b1dbca4cd"
+ },
+ "def:hyperelliptic-quintic": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "8d7357c8ad18"
+ },
+ "def:information-bandwidth": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "31bdc1a7a227"
+ },
+ "def:information-speed-of-light": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "509b384ee129"
+ },
+ "def:information-theoretic-time": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "f0758ac57fff",
+  "unused": true
+ },
+ "def:inter-shell-operator": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "6d9420113ff8"
+ },
+ "def:interaction-sector-taxonomy": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "a33808ae3c90"
+ },
+ "def:involutive-structure": {
+  "earliest": "category",
+  "now": "duals",
+  "observability": "none",
+  "reason": "duals are not used in the four conditions",
+  "sha": "f5134adb2992"
+ },
+ "def:isotope-word": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "c79e74c3fdb3"
+ },
+ "def:iterated-confinement-layer": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "4c3173ba0673"
+ },
+ "def:jackson-depth-filtration": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "f4b631ea7704"
+ },
+ "def:jet-degree-operator": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "58651ad74f5e"
+ },
+ "def:jet-horizon": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "11ebe7276b33"
+ },
+ "def:jet-prefix-block-idempotent": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "6c28dc107ab4"
+ },
+ "def:jet-stratified-reduction": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "ca3617fed660"
+ },
+ "def:kaon": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "5ef9307fdbb2"
+ },
+ "def:knot-operator-energy": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "a2f642c4690f"
+ },
+ "def:knot-particle-generation": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "1c12222d067e"
+ },
+ "def:kz-connection-sl2": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "90231801d9a6"
+ },
+ "def:labelled-mass-trace": {
+  "earliest": "strands",
+  "now": "transcription",
+  "observability": "through rank two and rank three, 3(b) and its colour version",
+  "reason": "the closed diagram exists in any category with labelled strands and duals. Reading a flavour weight stays in tau",
+  "sha": "ea98b3efa1ae"
+ },
+ "def:lepton": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "7b6978029825"
+ },
+ "def:lepton-meson-torus-knot-dictionary": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "4727263a5dc1"
+ },
+ "def:lepton-number-categorical": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "fb816b37eb36"
+ },
+ "def:leray-profile": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "efa58de3d8eb",
+  "unused": true
+ },
+ "def:levi-form-defect": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "872084d9e0e8"
+ },
+ "def:linking-operations": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "b147351230e8"
+ },
+ "def:local-cohomology-group": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "4d3c793a886c"
+ },
+ "def:local-q-zeta-function": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "d02b4224f0c4"
+ },
+ "def:local-shadow-ordering": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "cb2257ed23a2"
+ },
+ "def:localized-hadron": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "da87a3462de2"
+ },
+ "def:localized-knot": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "1e9573598352"
+ },
+ "def:lp-confined": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "a71f10363e44"
+ },
+ "def:lp-duality-hypothesis-class": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "6f763b17e72d"
+ },
+ "def:lp-stable": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "69e04ca3ebcf"
+ },
+ "def:magic-shell-coupling-kappa": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "efd8c8224314"
+ },
+ "def:markov-axiom-recursive-ascent": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "260de960b0ae"
+ },
+ "def:mass-identity": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "e923c63b0c66",
+  "unused": true
+ },
+ "def:mass-identity-C": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "4b7ee98031b0",
+  "unused": true
+ },
+ "def:mass-side-kernel-formalize-first-gates": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "ad9205071625"
+ },
+ "def:mass-tower-colour-fidelity": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "c60dea792cb9"
+ },
+ "def:mass-tower-su-q2-valued": {
+  "earliest": "ring",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "reason": "the ring is a polynomial ring in one variable with its Chebyshev basis",
+  "sha": "f3c3ca379cfa"
+ },
+ "def:maximal-ideal-defect": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "4924225c407e"
+ },
+ "def:maximal-torus": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "81efaa266d49"
+ },
+ "def:molecular-assembly-projector": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "5b01e7610ed6"
+ },
+ "def:molecular-braid": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "6d75a7091182"
+ },
+ "def:molecular-hopf-chain": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "d23f4f167f59"
+ },
+ "def:molecular-hopf-ring": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "169de5e2a45d"
+ },
+ "def:molecular-strand-partition": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "0e0cecbeb655"
+ },
+ "def:motivic-base-ring": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "aafdb312fb65"
+ },
+ "def:motivic-galois-character": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "0cc6b0b759fe",
+  "unused": true
+ },
+ "def:motivic-mass-measure": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "2eb3b0593f67"
+ },
+ "def:mtower-slot-ratio": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "0c73f9456cdb"
+ },
+ "def:muon": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "6005ebe2bae7"
+ },
+ "def:neutrino-knot": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "9069977049c7"
+ },
+ "def:neutron-proton-mass-splitting": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "e2d4431ceae4"
+ },
+ "def:ns-obstruction": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "8178129a5f1f"
+ },
+ "def:ns-regular-qou": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "3(a), as an open hypothesis in the text",
+  "sha": "fc60101c35cb"
+ },
+ "def:nuclear-isospin": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "eb5f00135967"
+ },
+ "def:nucleon-elements-gamma-gamma-base": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "1c94cbc95ef2"
+ },
+ "def:nucleon-hecke-element": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "fa24e9ceed1c"
+ },
+ "def:nucleon-pair-isospin-channel": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "918f9063a030"
+ },
+ "def:nuclide": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "67972c5edf47"
+ },
+ "def:observable-mtc": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "2ac1889a8cfc"
+ },
+ "def:observable-subcategory": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "1cfc4f58c690"
+ },
+ "def:observation": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "70cb519b305d",
+  "unused": true
+ },
+ "def:octonion-algebra": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "1721fce3cd59"
+ },
+ "def:odd-dirac-operator": {
+  "earliest": "category",
+  "now": "category",
+  "observability": "none",
+  "sha": "d7b14f1d0d43"
+ },
+ "def:one-dim-qou-channel": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "b0a0bb228421"
+ },
+ "def:operational-entropy": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "7b6f13ca784d"
+ },
+ "def:orientation-annulus-index": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "885e7f6a2a1a"
+ },
+ "def:parabolic-hecke-subalgebra": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "5a247f69805f"
+ },
+ "def:particle-conjugacy-class": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "93786f860cff"
+ },
+ "def:per-nucleon-channel-decomposition": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "845f523aff0c"
+ },
+ "def:phase-transition-boundary": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "ad55bfa4f179",
+  "unused": true
+ },
+ "def:phi-q-piece": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "30c9eaca2519"
+ },
+ "def:photon": {
+  "earliest": "category",
+  "now": "ring",
+  "observability": "none",
+  "reason": "natural operator on three copies of any object (PR 21378)",
+  "sha": "28bdbfa86fdd"
+ },
+ "def:photon-pair-transfer": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "274134ae4c6a"
+ },
+ "def:pion": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "9f4ba9cef705"
+ },
+ "def:planck-time": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "reason": "needs q - 1 to be a unit, not a field",
+  "sha": "23be33726453"
+ },
+ "def:poisson-object": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "aba3fba80de6"
+ },
+ "def:polygonal-link-type": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "ef6e083cedf0"
+ },
+ "def:polynomial-observable-subcategory": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "2d8cafc463d8"
+ },
+ "def:positron-knot": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "ca960881899e"
+ },
+ "def:projective-line-object": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "dd0bc97ffc14"
+ },
+ "def:q-angular-momentum": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "bbf28cf8f820"
+ },
+ "def:q-casimir": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "223af84d5266"
+ },
+ "def:q-deformed-commutator": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "5909ed71b0b0"
+ },
+ "def:q-dilogarithm": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "3ac80402ea8d"
+ },
+ "def:q-dimension-layer": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "a680a83d68fb"
+ },
+ "def:q-energy": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "70e9eb049c8d"
+ },
+ "def:q-exponential": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "6608b0fb4d1b"
+ },
+ "def:q-fourier-model": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "d37e3a4cb033"
+ },
+ "def:q-from-epsilon": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "0111721e85da"
+ },
+ "def:q-harmonic-form": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "a9dcfea276f8",
+  "unused": true
+ },
+ "def:q-heat-equation": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "7dc3133480a4",
+  "unused": true
+ },
+ "def:q-hodge-star": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "bdca62bf4bb0"
+ },
+ "def:q-logarithm": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "b7d9d7548600"
+ },
+ "def:q-momentum": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "fe58d8687d3f"
+ },
+ "def:q-navier-stokes": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "3(a), in a closing comment only",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "9decf0c7f15f",
+  "unused": true
+ },
+ "def:q-normal": {
+  "earliest": "category",
+  "now": "classical",
+  "observability": "none",
+  "reason": "T - T^-1 needs an invertible endomorphism in an additive category, not a vector space",
+  "sha": "b05f48eec2cb"
+ },
+ "def:q-pochhammer-partial-product": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "16139fc6866b"
+ },
+ "def:q-reeb-flow-on-color-coords": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "be59e933b76c"
+ },
+ "def:q-resolvent": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "87099654ef8b"
+ },
+ "def:q-step": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "656c3489a407"
+ },
+ "def:q-yang-mills-levi": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "d95c65a4f4bc",
+  "unused": true
+ },
+ "def:qbeta-d-frame-ck-ladder": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "76555c54e75f"
+ },
+ "def:qns-unit-layers": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "da3cf3d27111"
+ },
+ "def:quantum-bloch-group": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "60fea90764c9"
+ },
+ "def:quantum-characteristic-classes": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "0d9cdcf4da2e"
+ },
+ "def:quantum-dilogarithm-disambiguation": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "5a91944f084f"
+ },
+ "def:quantum-dilogarithm-volume": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "6fbce56527a2"
+ },
+ "def:quantum-entropy": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "a8ab84619f78",
+  "unused": true
+ },
+ "def:quantum-flatness": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "eb17cf114837"
+ },
+ "def:quantum-gauge-group": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "3(b): rank two gives SU_q(2)",
+  "sha": "9065b602645d"
+ },
+ "def:quantum-observable-universe": {
+  "earliest": "observability",
+  "now": "observability",
+  "observability": "states 3(a) and 3(b)",
+  "sha": "43dd48106242"
+ },
+ "def:quantum-planck-constant": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "e19d49ab0bbf"
+ },
+ "def:quantum-plane-covariant-action": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "6f43b911a947"
+ },
+ "def:quantum-pressure": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "97715aa6ac7e",
+  "unused": true
+ },
+ "def:quantum-su2": {
+  "earliest": "ring",
+  "now": "classical",
+  "observability": "none",
+  "reason": "generators and relations over any commutative ring with q - q^-1 a unit",
+  "sha": "46307bcbf439"
+ },
+ "def:quantum-temperature": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "0ccd599f07d3",
+  "unused": true
+ },
+ "def:quantum-universe": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "11bc9d211e75"
+ },
+ "def:quantum-universe-model": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "none",
+  "sha": "26aa1bba9d3a"
+ },
+ "def:quantum-volume": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none; uses axiom 5 (volume form)",
+  "sha": "23650fcbf16b"
+ },
+ "def:quark": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "43f6712d81d6"
+ },
+ "def:quark-antiquark-production": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "7fea4b83c6d7"
+ },
+ "def:quaternionic-spectral-resolvents": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "2b972886a8ef"
+ },
+ "def:qz-bicompletion": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "f0536c31d456"
+ },
+ "def:recursive-atom-atlas": {
+  "earliest": "ring",
+  "now": "input",
+  "observability": "none",
+  "reason": "the index q0 can be any unit q",
+  "sha": "4453ee8f3600"
+ },
+ "def:recursive-brane-tower": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "52fa3cacbb0a",
+  "unused": true
+ },
+ "def:reeb-bundle": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "b25a0087a092",
+  "unused": true
+ },
+ "def:reeb-epsilon": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "6a6fa5d97a5d"
+ },
+ "def:reeb-residue": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "48d918a82172"
+ },
+ "def:reeb-thermal-circle": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "6d2389fbfb32"
+ },
+ "def:reeb-time-loop": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "5e27b0f0720d"
+ },
+ "def:rigid-dualizing-complex": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "30429e22ec7e"
+ },
+ "def:rigid-monoidal-category": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "da8cdd6874ab"
+ },
+ "def:schwinger-measure-unit": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "344b7631d405"
+ },
+ "def:sector-labelled-mass": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "ce8482117897"
+ },
+ "def:sign-sequence-of-braid": {
+  "earliest": "ring",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "reason": "only the two-row Hecke block is used; SU_q(2) just names V",
+  "sha": "2b060b123894"
+ },
+ "def:six-term-mass-expression": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "d29a125017b3"
+ },
+ "def:skein-binding-lagrangian": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "397b391aec9e"
+ },
+ "def:skein-resolution-obstruction": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "6e2f034fe5e5"
+ },
+ "def:snake-identity": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "545ad5dba183"
+ },
+ "def:so3-generators": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "44874eb530ce"
+ },
+ "def:sorting-color-energy-gap": {
+  "earliest": "ring",
+  "now": "input",
+  "observability": "none",
+  "reason": "the gap q + q^-1 holds at every unit q; the number at q0 is an example",
+  "sha": "d1cd9c5e8459"
+ },
+ "def:spatial-realization-functor": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "9cff2382def6"
+ },
+ "def:special-singular-frame-field": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "f87a25a33f6c"
+ },
+ "def:spectator-normalization": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "73766b83fa50"
+ },
+ "def:spin-involution": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "49b0daf70b58"
+ },
+ "def:stable-atom": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "4cbca28b43fd"
+ },
+ "def:stable-nucleus": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "d833df02e072"
+ },
+ "def:staircase-partition": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "10383b618f22"
+ },
+ "def:standard-part-functor": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "a1bd47ba1bd5"
+ },
+ "def:strand-twist-datum": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "fa058b7df57a"
+ },
+ "def:strange-quark": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "63a598cc84cb"
+ },
+ "def:su2-basis": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "24d36f99465b"
+ },
+ "def:su2-generators": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "0cc7b85d8896"
+ },
+ "def:super-time": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "9ea3b58b00f8"
+ },
+ "def:surreal-blowup-calculus": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "d964dba5bccd"
+ },
+ "def:tannaka-dual": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "none",
+  "sha": "22efbb1979c3"
+ },
+ "def:tau-decay-q-value": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "12eb0d49c9eb"
+ },
+ "def:tau-lepton": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "6a8e60387f98"
+ },
+ "def:thermal-reflection-positivity": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "3e47b30bb539"
+ },
+ "def:threading-link": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "84a439865a7c"
+ },
+ "def:three-calibration-discipline": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "28a5fe7cc467"
+ },
+ "def:torsion-knot-flow": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "0039958d5032"
+ },
+ "def:torus-knot-top-channel-decoration": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "f869e46c550b"
+ },
+ "def:transfer-matrix-operator": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "643e9148d389"
+ },
+ "def:triton": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "b8135fb4a077"
+ },
+ "def:truncated-action": {
+  "earliest": "aether",
+  "now": "aether",
+  "observability": "none",
+  "sha": "2d786bd23cd4"
+ },
+ "def:twisted-associative-deformation": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "0da3aa5715fc"
+ },
+ "def:two-q-adic-valuation": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "b8f23d72a7ed"
+ },
+ "def:two-row-projection": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "cdc2dbfd9967"
+ },
+ "def:two-row-stratum": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "086196b98e16"
+ },
+ "def:typed-crossing-operator": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "2cff30aac02a"
+ },
+ "def:typed-garside-element": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "26600804782e"
+ },
+ "def:unit-particle-state": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "d4ef2f8a85fd"
+ },
+ "def:unstable-atom": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "0b2ddd5c3aa2"
+ },
+ "def:up-quark": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "ad20f84a6da3"
+ },
+ "def:vacuum-volume-scale": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "sha": "ae8fd379cd5e"
+ },
+ "def:van-der-waals-hopf-channel": {
+  "earliest": "category",
+  "now": "ring",
+  "observability": "none",
+  "reason": "an idempotent made from one crossing, once q + q^-1 is a unit",
+  "sha": "63ee7779df30"
+ },
+ "def:vertex-factor": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "99dcd8dea735"
+ },
+ "def:vertex-operator": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "ad884b0d0f0d",
+  "unused": true
+ },
+ "def:virtual-subword": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "f854e9ebba4d"
+ },
+ "def:vortex-q-rotor": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "14920f5058b5"
+ },
+ "def:w-boson": {
+  "earliest": "strands",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "reason": "the triplet is the carrier of the weak strand V. The split into W+, W- and W3 stays in tau",
+  "sha": "a51a62f0c468"
+ },
+ "def:wave-step": {
+  "earliest": "category",
+  "now": "ring",
+  "observability": "none",
+  "reason": "built from the identity and two crossings; natural on three copies",
+  "sha": "a0cd0f00178c"
+ },
+ "def:weak-symmetric-normalization": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "29fa8dd87925"
+ },
+ "def:weight-decomposition": {
+  "earliest": "transcription",
+  "now": "transcription",
+  "observability": "through rank two, 3(b)",
+  "sha": "7f448fe990f8"
+ },
+ "def:weight-two-dilogarithm-model": {
+  "earliest": "classical",
+  "now": "classical",
+  "observability": "none",
+  "sha": "61f72ab82d8c"
+ },
+ "def:wenzl-A-operator": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "65ce31ab73bf"
+ },
+ "def:wess-zumino-derivatives": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "b273c60d45a8"
+ },
+ "def:witness-12c": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "36f739786fd5"
+ },
+ "def:witness-4he": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "4632f0ebd811"
+ },
+ "def:witness-8be": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "c8f01b4ef30e"
+ },
+ "def:witt-vector-lift": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "00677499819e"
+ },
+ "def:yekutieli-lifting-condition": {
+  "earliest": "duals",
+  "now": "duals",
+  "observability": "none",
+  "sha": "3c9bcb20f522"
+ },
+ "def:yekutieli-triple": {
+  "earliest": "geometry",
+  "now": "geometry",
+  "observability": "none",
+  "reason": "assumes a whole observable universe; its observability axioms are not used",
+  "sha": "85e243c8090b",
+  "unused": true
+ },
+ "def:z-boson": {
+  "earliest": "braid",
+  "now": "braid",
+  "observability": "none",
+  "sha": "95bf032e6830"
+ },
+ "def:z-habiro-ring": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "91c67267e9ad"
+ },
+ "ident:borromean-baryon-mass-formula": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "a9826146eef9"
+ },
+ "ident:borromean-diquark-quadrupole-split": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "df5f6bbb62ad"
+ },
+ "ident:bring-a4-seesaw-pmns-weinberg-lock": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "d2ebc2130287"
+ },
+ "ident:cabibbo-flavor-breaking-and-exchange-moment": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "190d75d992dc"
+ },
+ "ident:colour-fidelity-bond-premise": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "a2146283b5e6"
+ },
+ "ident:confinement-frobenius-reciprocity": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "054bb7a51317"
+ },
+ "ident:electroweak-higgs-torus-link-triplet": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "dcf62d29429c"
+ },
+ "ident:electroweak-unitarity-triangle-and-weinberg-rg": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "b1d52d247ccd"
+ },
+ "ident:electroweak-vev-fixed-point": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "7ce8c5b4d2d2"
+ },
+ "ident:flavor-split-aether-mass": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "d3ec1cd757c2"
+ },
+ "ident:flavor-split-habiro-derivation": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "7fdf1bf9a556"
+ },
+ "ident:frobenius-antipode-unifies-chirality-and-tower": {
+  "earliest": "ring",
+  "now": "ring",
+  "observability": "none",
+  "sha": "eaa80b5091f1"
+ },
+ "ident:lepton-bring-surface-h3-3channel": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "3f350bddff6d"
+ },
+ "ident:lepton-mass-tower-canonical": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "82603a6b43c1"
+ },
+ "ident:lepton-tower-h-n-plus-1-branching": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "1ebc7866c490"
+ },
+ "ident:mass-endomorphism-tower": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "4e69bfaa24a2"
+ },
+ "ident:strong-cp-nearest-neighbor-su3-coupling": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "d24cc3cb81ad"
+ },
+ "ident:two-stage-weinberg-chiral-threshold-rg": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "493d935b995f"
+ },
+ "ident:type-b-higgs-pole-split": {
+  "earliest": "input",
+  "now": "input",
+  "observability": "none",
+  "sha": "4deaad8a758c"
+ }
+}

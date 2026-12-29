@@ -138,6 +138,18 @@ the backstop either way.
   `ModuleCat` (`T3`) and `Matrix`/`[Field]` (`T4`) in post-transcription modules.
   After uplifting an existing module to a lower stage, lock in the gain with
   `python3 scripts/pre-transcription-audit.py --shrink`.
+- **axiom-level** (owner 2026-12-29, *"what needs observability axioms?"*; epic
+  `qou-x2v3`): `scripts/axiom-level-audit.py --check`. Every `def:` and `ident:`
+  page is read once, and its entry in `docs/audits/definition-level-verdicts.json`
+  says the level it is worded at, the earliest level it could live at, and the
+  observability axiom it uses. A new or changed page prints `UNREAD` or
+  `EXPIRED`: read it and write the entry (the levels are in the script's
+  docstring). `axioms-not-in-lean` and `tau-not-in-lean` name pages that assume
+  more than the Lean they cite; drop the assumption from the page (content, so
+  it needs the owner's card) or cite the Lean that uses it. Warns only. After a
+  drop, `--shrink`.
+- **vacuum-aether** (epic `qou-dq3c`): `scripts/vacuum-aether-axiom-audit.py
+  --check` counts over-hypotheses in Lean and on pages. Warns only.
 - **matrix-use** (owner 2026-12-12, *"change all lean Matrix uses to End() uses
   where possible"*): restate structural statements over a `Monoid` / `Module.End`
   and keep entry literals in a thin concrete file. Technique, applicability test,
