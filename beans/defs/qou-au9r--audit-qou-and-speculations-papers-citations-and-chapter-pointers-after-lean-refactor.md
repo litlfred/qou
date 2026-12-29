@@ -32,3 +32,7 @@ Done when:
 
 ## 2026-12-29 10:3xZ claimed (part)
 Thread "Drain work items on epics" (session_01VQDpPgC7vfZYWKm3GpA2b3). Unblocked: qou #21091 merged 09:29Z. Item 3 done in PR litlfred/qou#21526 (16 references). Items 1 (citation round-trip QA of both papers) and 2 (section pointers to library chapters) are next; item 2 changes paper text, so it needs an owner card before a PR.
+
+## 2026-12-29 11:0xZ
+Item 2: only the Electrical Networks volume exists; 13 QOU blocks (networks section, Bring Ihara run, colour-tower-ladder) have Lean in it, none in Speculations. Proposal /mnt/project-files/citation-audit-2026-12-29/section-pointers-proposal.md, owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMGbyRMKnqF6h1d6hMXbY2sT.
+Item 1: 4,453 \cite uses in the two papers; check-citation-keys.py finds no dangling key in either paper. Sample 1 (60 uses, sha256 order): 4 doubtful attributions, all in physics blocks (/mnt/project-files/citation-audit-2026-12-29/sample-1.md). Scope card cmsg_01CLiYvjTLE97k3bqmy2GDQMJmrcHNrmu6S2EC9mf75JWv.
