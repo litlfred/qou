@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:12:02.776894+00:00",
-  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
+  "computedAt": "2026-12-29T18:11:49.111331+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_sweedler_factorization_and_low_rung_polynomials",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24,
+  "durationMs": 15,
   "computation": "n70-bring-tower-ceiling-and-majorana-parity",
   "scriptFile": "n70_bring_tower_ceiling_and_majorana_parity_probe.py",
-  "scriptHash": "2bc3df4ba96b",
-  "scriptCommitSha": "57aafc20fe9578b396037fa693bde6d967182662",
+  "scriptHash": "e92d4318cb84",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -347,60 +347,60 @@
         "parity": "even",
         "n70_pole_safe_at_q0": true,
         "optionA_M_U_gt_M_R_consistent": true,
-        "log10_M_R_GeV": "9.57227716239",
-        "log10_M_U_GeV_1loop_1110": "18.2077794870",
-        "M_U_over_M_R_ratio": "432018480.060",
-        "alpha_s_MZ_1loop_1110_diag": "0.171345277135",
-        "u_U_1loop_1110_diag": "47.5179520746",
-        "naive_mt2_over_MR_typeI_eV_diag": "7968.36476191",
-        "naive_mt2_over_MNR_d5_eV_diag": "34338.6360231",
-        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "0.432700536328",
-        "optionA_E871_quartic_suppression_vs_M7": "1.69936230949e+47"
+        "log10_M_R_GeV": "9.57227716231",
+        "log10_M_U_GeV_1loop_1110": "18.2077794974",
+        "M_U_over_M_R_ratio": "432018490.511",
+        "alpha_s_MZ_1loop_1110_diag": "0.171345277296",
+        "u_U_1loop_1110_diag": "47.5179520961",
+        "naive_mt2_over_MR_typeI_eV_diag": "7968.36476337",
+        "naive_mt2_over_MNR_d5_eV_diag": "34338.6360294",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "0.432700536288",
+        "optionA_E871_quartic_suppression_vs_M7": "1.69936247392e+47"
       },
       {
         "k_R": 13,
         "parity": "odd",
         "n70_pole_safe_at_q0": true,
         "optionA_M_U_gt_M_R_consistent": true,
-        "log10_M_R_GeV": "10.2066909966",
-        "log10_M_U_GeV_1loop_1110": "17.2705772320",
-        "M_U_over_M_R_ratio": "11584738.5125",
-        "alpha_s_MZ_1loop_1110_diag": "0.136152105906",
-        "u_U_1loop_1110_diag": "46.6223285525",
-        "naive_mt2_over_MR_typeI_eV_diag": "1849.07859870",
-        "naive_mt2_over_MNR_d5_eV_diag": "7968.36476191",
-        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "0.898244053058",
-        "optionA_E871_quartic_suppression_vs_M7": "3.03023954633e+43"
+        "log10_M_R_GeV": "10.2066909965",
+        "log10_M_U_GeV_1loop_1110": "17.2705772424",
+        "M_U_over_M_R_ratio": "11584738.7928",
+        "alpha_s_MZ_1loop_1110_diag": "0.136152106007",
+        "u_U_1loop_1110_diag": "46.6223285740",
+        "naive_mt2_over_MR_typeI_eV_diag": "1849.07859904",
+        "naive_mt2_over_MNR_d5_eV_diag": "7968.36476337",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "0.898244052975",
+        "optionA_E871_quartic_suppression_vs_M7": "3.03023983953e+43"
       },
       {
         "k_R": 14,
         "parity": "even",
         "n70_pole_safe_at_q0": true,
         "optionA_M_U_gt_M_R_consistent": true,
-        "log10_M_R_GeV": "10.8411048307",
-        "log10_M_U_GeV_1loop_1110": "16.3333749770",
-        "M_U_over_M_R_ratio": "310649.133307",
-        "alpha_s_MZ_1loop_1110_diag": "0.112952433330",
-        "u_U_1loop_1110_diag": "45.7267050303",
-        "naive_mt2_over_MR_typeI_eV_diag": "429.083226775",
-        "naive_mt2_over_MNR_d5_eV_diag": "1849.07859870",
-        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "1.86466692577",
-        "optionA_E871_quartic_suppression_vs_M7": "5.40341024209e+39"
+        "log10_M_R_GeV": "10.8411048306",
+        "log10_M_U_GeV_1loop_1110": "16.3333749874",
+        "M_U_over_M_R_ratio": "310649.140822",
+        "alpha_s_MZ_1loop_1110_diag": "0.112952433400",
+        "u_U_1loop_1110_diag": "45.7267050518",
+        "naive_mt2_over_MR_typeI_eV_diag": "429.083226854",
+        "naive_mt2_over_MNR_d5_eV_diag": "1849.07859904",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "1.86466692560",
+        "optionA_E871_quartic_suppression_vs_M7": "5.40341076492e+39"
       },
       {
         "k_R": 15,
         "parity": "odd",
         "n70_pole_safe_at_q0": true,
         "optionA_M_U_gt_M_R_consistent": true,
-        "log10_M_R_GeV": "11.4755186649",
-        "log10_M_U_GeV_1loop_1110": "15.3961727220",
-        "M_U_over_M_R_ratio": "8330.17369535",
-        "alpha_s_MZ_1loop_1110_diag": "0.0965079386723",
-        "u_U_1loop_1110_diag": "44.8310815082",
-        "naive_mt2_over_MR_typeI_eV_diag": "99.5698158149",
-        "naive_mt2_over_MNR_d5_eV_diag": "429.083226775",
-        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "3.87086642235",
-        "optionA_E871_quartic_suppression_vs_M7": "9.63515979444e+35"
+        "log10_M_R_GeV": "11.4755186648",
+        "log10_M_U_GeV_1loop_1110": "15.3961727324",
+        "M_U_over_M_R_ratio": "8330.17389686",
+        "alpha_s_MZ_1loop_1110_diag": "0.0965079387233",
+        "u_U_1loop_1110_diag": "44.8310815297",
+        "naive_mt2_over_MR_typeI_eV_diag": "99.5698158332",
+        "naive_mt2_over_MNR_d5_eV_diag": "429.083226854",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "3.87086642199",
+        "optionA_E871_quartic_suppression_vs_M7": "9.63516072674e+35"
       },
       {
         "k_R": 16,
@@ -408,14 +408,14 @@
         "n70_pole_safe_at_q0": false,
         "optionA_M_U_gt_M_R_consistent": true,
         "log10_M_R_GeV": "12.1099324990",
-        "log10_M_U_GeV_1loop_1110": "14.4589704670",
-        "M_U_over_M_R_ratio": "223.376750020",
-        "alpha_s_MZ_1loop_1110_diag": "0.0842431630969",
-        "u_U_1loop_1110_diag": "43.9354579860",
-        "naive_mt2_over_MR_typeI_eV_diag": "23.1054201208",
-        "naive_mt2_over_MNR_d5_eV_diag": "99.5698158149",
-        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "8.03554063870",
-        "optionA_E871_quartic_suppression_vs_M7": "1.71810579070e+32"
+        "log10_M_U_GeV_1loop_1110": "14.4589704774",
+        "M_U_over_M_R_ratio": "223.376755423",
+        "alpha_s_MZ_1loop_1110_diag": "0.0842431631358",
+        "u_U_1loop_1110_diag": "43.9354580075",
+        "naive_mt2_over_MR_typeI_eV_diag": "23.1054201250",
+        "naive_mt2_over_MNR_d5_eV_diag": "99.5698158332",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "8.03554063797",
+        "optionA_E871_quartic_suppression_vs_M7": "1.71810595694e+32"
       }
     ],
     "sympy_exact_checks": {
@@ -434,7 +434,7 @@
       "flint_dps": 115,
       "out_dps": 85,
       "max_flint_vs_mpmath_rel_diff": "1.93399303814e-109",
-      "elapsed_ms": 767
+      "elapsed_ms": 323
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
@@ -442,7 +442,7 @@
       "owner_ruling": "#23 & #19239 §4 (explicit published citations on every experimental benchmark; zero measurement-based pass/fail gates; diagnostic comparisons only)",
       "benchmarks": {
         "M_Z_GeV": {
-          "value": "91.1876",
+          "value": "91.1880",
           "uncertainty": "0.0021",
           "unit": "GeV",
           "citation": "PDG 2024 / LEP Z-boson mass"
@@ -454,7 +454,7 @@
           "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"
         },
         "sin2_theta_W_MZ_MSbar": {
-          "value": "0.23122",
+          "value": "0.23129",
           "uncertainty": "0.00004",
           "unit": "dimensionless",
           "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"
@@ -506,35 +506,35 @@
     "upstream_witness_hashes": [
       {
         "path": "higgs-quartic-plancherel-rg.witness.json",
-        "sha256": "8bc4505852d0a2b7a462c8c7e30890d6468a62d45f2a92eb6e63e4d80a2dd864",
-        "size_bytes": 23771,
-        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
-        "scriptCommitSha": "adb1bedd8a7c95b7969154bd712c0b4b5ae93887",
-        "computedAt": "2026-12-26T16:37:34.475177+00:00"
+        "sha256": "2869ba57e352357c100d41f24cdc31662881cbce4264e06e979f10d65f0fe506",
+        "size_bytes": 23666,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "scriptCommitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "computedAt": "2026-12-27T13:14:02.726436+00:00"
       },
       {
         "path": "bring-curve-cp-and-heavy-quark-bridge.witness.json",
-        "sha256": "e549a2ddb210b6f0fdbfe6a361601609b9a3d454acdbe1625da10f9021286594",
-        "size_bytes": 49888,
-        "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+        "sha256": "e4fed6374e6a5780142bd79cdbbde7a785f0821bdb7e4040bd5e23baadda933c",
+        "size_bytes": 49889,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
         "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
-        "computedAt": "2026-12-26T14:07:39.971483+00:00"
+        "computedAt": "2026-12-27T13:42:01.204698+00:00"
       },
       {
         "path": "strong-coupling-upward-rg-audit.witness.json",
-        "sha256": "3c48ca268836cb3606f0dbdf11cf174a261dd2514e215962a1e912b148c4c2e7",
+        "sha256": "71667659ead0d3e5447e1e5ec86612406c61aeae140f5b699c999fdb6b73f7a1",
         "size_bytes": 24245,
-        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
-        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
-        "computedAt": "2026-12-25T18:01:49.826606+00:00"
+        "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+        "scriptCommitSha": "471da20717677d7ec5c14b2e378d0180f0510ef6",
+        "computedAt": "2026-12-27T12:19:50.266967+00:00"
       },
       {
         "path": "sin2-thetaw-kappa-hat-dgg.witness.json",
-        "sha256": "67f556ccbcf4641c81a9adb71d92a23d73c486784541d409f45c57eee843245a",
-        "size_bytes": 10559,
-        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
-        "scriptCommitSha": "ba01481496793649dfa1df36ceb37ab05c386d8a",
-        "computedAt": "2026-12-26T16:37:36.529690+00:00"
+        "sha256": "b3535a348ba7cbdaf8a91afdefe1d92b6635d673c3599e133dbf67b1bf06f36a",
+        "size_bytes": 10455,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "scriptCommitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "computedAt": "2026-12-27T13:42:59.974310+00:00"
       }
     ]
   },

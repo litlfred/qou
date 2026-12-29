@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T13:42:51.995195+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-29T18:23:14.083339+00:00",
+  "commitSha": "840f7c6da953f94945605404474d6fd221c26915",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_10_polynomial_defects_zero",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 15,
   "computation": "qou-substrate-chiral-anomaly-and-michel-bridge",
   "scriptFile": "qou_substrate_chiral_anomaly_and_michel_bridge_probe.py",
   "scriptHash": "03519cc22de5",
-  "scriptCommitSha": "73c7674050329dd78f572c01b8b1c51b0feaaa1e",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -102,7 +102,7 @@
     "flint_dps": 115,
     "mpmath_dps": 110,
     "output_dps": 85,
-    "duration_ms": 105,
+    "duration_ms": 124,
     "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
   },
   "data": {
@@ -209,9 +209,9 @@
       "xi_delta_over_rho_VA": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "endpoint_norm_3_minus_2rho": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "M_W_plancherel_qou_GeV": "80.23967238271366216112752668887319846262764273714381642462168081227242582637125527660",
-      "M_R_custodial_1110_GeV": "46219846158.20004722403106972920137117134307991285305751788793991169220497511602191640",
-      "defect_1_minus_Pmu_xi_custodial": "1.816655593720177532376987158003293858406874886650745813923782874515218099794060889768e-35",
-      "Pmu_xi_custodial": "0.9999999999999999999999999999999999818334440627982246762301284199670614159312511334925"
+      "M_R_custodial_1110_GeV": "44926372822.75825688236551545414682046938141194024324926867002856513702766642571808405",
+      "defect_1_minus_Pmu_xi_custodial": "2.035078451093376772756757167206111458073474678749542515415612384895715580780164153261e-35",
+      "Pmu_xi_custodial": "0.9999999999999999999999999999999999796492154890662322724324283279388854192652532125046"
     },
     "pillar4_vmd_dispersion_and_hlbl_pole_85dps": {
       "r2_pi_VMD_qou_fm2": "0.3423653651327969293425036520621906838908752356077134260348312130298242779366315141614",
