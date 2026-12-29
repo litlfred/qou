@@ -31,6 +31,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-exchange-statistics-at-one"
   ],
+  "cites": [
+    "references/bose1924"
+  ],
   "tags": [
     "tier:S",
     "classical-limit",
@@ -82,7 +85,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><em>At <code class="language-math math-inline">q = 1</code> the first is the trivial character of <code class="language-math math-inline">S_n</code>, <code class="language-math math-inline">w \mapsto 1</code>, and the second is the sign character, <code class="language-math math-inline">w \mapsto \operatorname{sgn}(w)</code>.</em></li>
 <li><em>Placing a braid on <code class="language-math math-inline">m</code> strands beside a braid on <code class="language-math math-inline">n</code> strands gives an algebra map <code class="language-math math-inline">H_m(q) \otimes H_n(q) \to H_{m+n}(q)</code>. At <code class="language-math math-inline">q = 1</code> it is the map <code class="language-math math-inline">R[S_m] \otimes R[S_n] \to R[S_{m+n}]</code> given by the inclusion <code class="language-math math-inline">S_m \times S_n \subset S_{m+n}</code>.</em></li>
 </ol>
-<p><strong>What this says about statistics.</strong> For <code class="language-math math-inline">q \neq \pm 1</code> a double exchange is not the identity, so exchanging two strands remembers the braid. At <code class="language-math math-inline">q = 1</code> only the permutation is left, and a one-dimensional state space has two possibilities: every exchange acts by <code class="language-math math-inline">+1</code> (Bose) or every exchange acts by <code class="language-math math-inline">-1</code> (Fermi). They are the values at <code class="language-math math-inline">q = 1</code> of <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>, the two roots of <code class="language-math math-inline">x^2 = (q - q^{-1})\,x + 1</code>. <a href="../../../../../en/quantum-observable-universe/#prop:hecke-sign-channel-is-fermi">The Hecke sign channel</a> describes the pair states with the second root.</p>
+<p><strong>What this says about statistics.</strong> For <code class="language-math math-inline">q \neq \pm 1</code> a double exchange is not the identity, so exchanging two strands remembers the braid. At <code class="language-math math-inline">q = 1</code> only the permutation is left, and a one-dimensional state space has two possibilities: every exchange acts by <code class="language-math math-inline">+1</code> (Bose) or every exchange acts by <code class="language-math math-inline">-1</code> (Fermi). They are the values at <code class="language-math math-inline">q = 1</code> of <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>, the two roots of <code class="language-math math-inline">x^2 = (q - q^{-1})\,x + 1</code>. <a href="../../../../../en/quantum-observable-universe/#prop:hecke-sign-channel-is-fermi">The Hecke sign channel</a> describes the pair states with the second root. Bose statistics began with the 1924 derivation of Planck's law by Satyendra Nath Bose, then Reader in physics at Dacca <span class="cite" data-keys="bose1924">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bose1924/">Bose 1924</a>]</span>.</p>
 <p><strong>What it does not say.</strong> For <code class="language-math math-inline">n \ge 3</code> the group <code class="language-math math-inline">S_n</code> also has irreducible representations of larger dimension, in which an exchange is not a sign. The proposition does not exclude them for particles, and it does not say which of the two signs a given particle has.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -96,6 +99,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Bose and Fermi exchange as the one-dimensional representations of the Hecke algebra at $q = 1$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-lusztig-canonical-basis-q-eq-1</li><li>papers/quantum-observable-universe/blocks/prop-hecke-standard-basis</li><li>papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-exchange-statistics-at-one</dd>
+<dt>cites</dt><dd>references/bose1924</dd>
 <dt>tags</dt><dd><ul><li>tier:S</li><li>classical-limit</li><li>hecke-algebra</li><li>symmetric-group</li><li>pauli-exclusion</li><li>bose-einstein</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.SchurWeyl.ExchangeStatisticsAtOne.exchange_statistics</dd>
 <dt>text</dt><dd>exchange-statistics-at-one.md</dd>

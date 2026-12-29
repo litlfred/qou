@@ -19,6 +19,10 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bernoulli-numbers-integer-recursion"
   ],
+  "cites": [
+    "references/arakawa-ibukiyama-kaneko2014",
+    "references/lovelace1843"
+  ],
   "tags": [
     "bernoulli-numbers",
     "todd-series",

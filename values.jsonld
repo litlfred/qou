@@ -10933,6 +10933,246 @@
    }
   },
   {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.juno.ratio.value",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.juno.ratio.value | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/juno-ordering-and-mass-triad.md"
+   ],
+   "formatted": "0.02945",
+   "value": "0.0294459944201",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.juno.ratio.value",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.minimum_mass_sum_NO_meV",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.minimum_mass_sum_NO_meV | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/juno-ordering-and-mass-triad.md"
+   ],
+   "formatted": "58.7",
+   "value": "58.685267",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.minimum_mass_sum_NO_meV",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.ratio_f3.k_0_classical_16h4.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.ratio_f3.k_0_classical_16h4.pull_sigma | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/juno-ordering-and-mass-triad.md"
+   ],
+   "formatted": "2.61",
+   "value": "2.61473798519",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.ratio_f3.k_0_classical_16h4.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.ratio_f3.k_minus_1_markov_normalised.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.ratio_f3.k_minus_1_markov_normalised.pull_sigma | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/juno-ordering-and-mass-triad.md"
+   ],
+   "formatted": "1.08",
+   "value": "1.07750973153",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.ratio_f3.k_minus_1_markov_normalised.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.ratio_f3.k_plus_1_unnormalised.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.ratio_f3.k_plus_1_unnormalised.pull_sigma | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/juno-ordering-and-mass-triad.md"
+   ],
+   "formatted": "4.19",
+   "value": "4.18574297714",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.ratio_f3.k_plus_1_unnormalised.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.scale.with_running.dm31_sq_eV2.rel_pct",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.scale.with_running.dm31_sq_eV2.rel_pct | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md"
+   ],
+   "formatted": "-34.26",
+   "value": "-34.2632707007",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.scale.with_running.dm31_sq_eV2.rel_pct",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.scale.with_running.sqrt_dm31_eV.predicted",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.scale.with_running.sqrt_dm31_eV.predicted | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md"
+   ],
+   "formatted": "0.04061",
+   "value": "0.0406119999275988",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.scale.with_running.sqrt_dm31_eV.predicted",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.scale.without_running.dm21_sq_eV2_k_0.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.scale.without_running.dm21_sq_eV2_k_0.pull_sigma | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md"
+   ],
+   "formatted": "5.34",
+   "value": "5.33985157419",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.scale.without_running.dm21_sq_eV2_k_0.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.scale.without_running.dm31_sq_eV2.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.scale.without_running.dm31_sq_eV2.pull_sigma | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md"
+   ],
+   "formatted": "1.65",
+   "value": "1.64889763958",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.scale.without_running.dm31_sq_eV2.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.arm_C3_bring_z5_phase.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.arm_C3_bring_z5_phase.pull_sigma | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md"
+   ],
+   "formatted": "-0.909",
+   "value": "-0.909457352189",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.sin2_theta12.arm_C3_bring_z5_phase.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.arm_C3_TM2_slice.predicted",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.arm_C3_TM2_slice.predicted | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md"
+   ],
+   "formatted": "0.3407",
+   "value": "0.34074922501995916015",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.sin2_theta12.arm_C3_TM2_slice.predicted",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.arm_C3_TM2_slice.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.arm_C3_TM2_slice.pull_sigma | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md"
+   ],
+   "formatted": "5.80",
+   "value": "5.80456640937",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.sin2_theta12.arm_C3_TM2_slice.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.f10_branch_A.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.f10_branch_A.pull_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/juno-ordering-and-mass-triad.md"
+   ],
+   "formatted": "-0.70",
+   "value": "-0.700763812971",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.sin2_theta12.f10_branch_A.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.f10_branch_B.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.f10_branch_B.pull_sigma | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/juno-ordering-and-mass-triad.md"
+   ],
+   "formatted": "-1.14",
+   "value": "-1.14041842746",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.sin2_theta12.f10_branch_B.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.TM2_lower_bound_one_third.pull_sigma",
+   "reference": "qou.computations.standard_model.neutrino-juno-comparison.data.sin2_theta12.TM2_lower_bound_one_third.pull_sigma | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md"
+   ],
+   "formatted": "4.65",
+   "value": "4.64583333333",
+   "provenance": {
+    "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
+    "path": "data.sin2_theta12.TM2_lower_bound_one_third.pull_sigma",
+    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
+    "scriptHash": "6381ad802400"
+   }
+  },
+  {
    "key": "qou.computations.standard_model.proton-decay-and-seesaw-scale-bridge.data.proton_decay_four_cells_85dps.custodial_minimal_doublet_1110.alpha_U_inv",
    "reference": "qou.computations.standard_model.proton-decay-and-seesaw-scale-bridge.data.proton_decay_four_cells_85dps.custodial_minimal_doublet_1110.alpha_U_inv | precision: 5",
    "state": "resolved",
@@ -11035,12 +11275,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "6516",
-   "value": "6515.984849314557979995817288621432571591",
+   "formatted": "15740",
+   "value": "15736.42036349221818918846211980957166684",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_doublet_1110.alpha_s_2loop.tau_SO10_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11051,12 +11291,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "10580",
-   "value": "10581.53601970673499568101653147848761029",
+   "formatted": "25550",
+   "value": "25554.92419769144755391065645872192227188",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_doublet_1110.alpha_s_2loop.tau_SU5_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11067,12 +11307,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "13690",
-   "value": "13687.25126100882441463009849747049187870",
+   "formatted": "25700",
+   "value": "25703.02420208806440602925742527711016285",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_doublet_1110.alpha_s_4loop.tau_SO10_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11083,12 +11323,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "22230",
-   "value": "22227.20671985245127667772979933747319268",
+   "formatted": "41740",
+   "value": "41740.04125230573447571483513097284952288",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_doublet_1110.alpha_s_4loop.tau_SU5_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11104,7 +11344,7 @@
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_doublet_1110.published_measured_couplings.tau_SO10_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11120,7 +11360,7 @@
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_doublet_1110.published_measured_couplings.tau_SU5_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11131,12 +11371,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "9.34",
-   "value": "9.338703645901982270797569458682408639150",
+   "formatted": "18.7",
+   "value": "18.74641057176646867455779832951317416567",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_triplet_1101.alpha_s_2loop.tau_SO10_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11147,12 +11387,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "15.2",
-   "value": "15.16544793944287195398815520253741693962",
+   "formatted": "30.4",
+   "value": "30.44295272206240567601116472878099411478",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_triplet_1101.alpha_s_2loop.tau_SU5_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11163,12 +11403,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "16.8",
-   "value": "16.78932047792663150056292021854973907356",
+   "formatted": "27.6",
+   "value": "27.62597656019481038928629517445619949558",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_triplet_1101.alpha_s_4loop.tau_SO10_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11179,12 +11419,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "27.3",
-   "value": "27.26476557143452566287440272415228445983",
+   "formatted": "44.9",
+   "value": "44.86279093819964824807203127726450824170",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_triplet_1101.alpha_s_4loop.tau_SU5_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11200,7 +11440,7 @@
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_triplet_1101.published_measured_couplings.tau_SO10_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11216,7 +11456,7 @@
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.custodial_minimal_triplet_1101.published_measured_couplings.tau_SU5_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11227,12 +11467,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "1.03",
-   "value": "1.028719387653600478616388070678606159511",
+   "formatted": "2.11",
+   "value": "2.109446199731056569818784485158204231888",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.typeB_2H_triplet_2101.alpha_s_2loop.tau_SO10_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11243,12 +11483,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "1.67",
-   "value": "1.670573444591773504189719807505196208555",
+   "formatted": "3.43",
+   "value": "3.425603567269760500778825501195902269723",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.typeB_2H_triplet_2101.alpha_s_2loop.tau_SU5_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11259,12 +11499,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "1.88",
-   "value": "1.882874748187099864454628301387311097626",
+   "formatted": "3.15",
+   "value": "3.145643283000587637124010377350436595686",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.typeB_2H_triplet_2101.alpha_s_4loop.tau_SO10_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11275,12 +11515,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "3.06",
-   "value": "3.057666251423819466949671054152047296050",
+   "formatted": "5.11",
+   "value": "5.108320303679147145377643262154828362207",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.typeB_2H_triplet_2101.alpha_s_4loop.tau_SU5_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11296,7 +11536,7 @@
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.typeB_2H_triplet_2101.published_measured_couplings.tau_SO10_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11312,7 +11552,7 @@
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.cells.typeB_2H_triplet_2101.published_measured_couplings.tau_SU5_1e34_yr",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11323,12 +11563,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "0.1150",
-   "value": "0.1149961784904095935957371960665373199488",
+   "formatted": "0.1171",
+   "value": "0.1170611738312498822007187822036057855408",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.derived_inputs.alpha_s_2loop",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11339,12 +11579,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
-   "formatted": "0.1167",
-   "value": "0.1167295070906165629727299247705386509657",
+   "formatted": "0.1182",
+   "value": "0.1182426839676826822894154236024545445406",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.derived_inputs.alpha_s_4loop",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11356,11 +11596,11 @@
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
    "formatted": "128.505",
-   "value": "128.5051747449856544461800816992938526914",
+   "value": "128.5051747919898306110091803527320286456",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.derived_inputs.inv_alpha_EM_MZ",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11372,11 +11612,11 @@
     "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
    ],
    "formatted": "0.23125",
-   "value": "0.2312497163479020398998942270469247161713",
+   "value": "0.2312497163455563271916172471825014143294",
    "provenance": {
     "file": "computations/standard_model/proton-lifetime-derived-couplings.witness.json",
     "path": "data.derived_inputs.sin2_theta_W_MZ_MSbar",
-    "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "358e6f854f32"
    }
   },
@@ -11949,12 +12189,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
    ],
-   "formatted": "4.618",
-   "value": "4.617683039579590354621709152447595118043",
+   "formatted": "4.636",
+   "value": "4.635729991753994313866766951855914179822",
    "provenance": {
     "file": "computations/standard_model/unification-period-lower-bound.witness.json",
     "path": "data.period_lower_bound",
-    "commitSha": "6ac181322e4b729ca35c1ca72043be99c98b842b",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "aab0091b202a"
    }
   },
@@ -11970,7 +12210,7 @@
    "provenance": {
     "file": "computations/standard_model/unification-period-lower-bound.witness.json",
     "path": "data.periods.quantum_genus.period",
-    "commitSha": "6ac181322e4b729ca35c1ca72043be99c98b842b",
+    "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
     "scriptHash": "aab0091b202a"
    }
   },

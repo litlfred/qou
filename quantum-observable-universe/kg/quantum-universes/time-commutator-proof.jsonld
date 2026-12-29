@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-time-commutator",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:time-commutator",
+  "kind": "proof",
+  "title": "Proof of the rules for the commutator of time with multiplication",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-time-commutator",
+    "papers/quantum-observable-universe/blocks/def-time-difference",
+    "papers/quantum-observable-universe/blocks/prop-categorical-time-calculus"
+  ],
+  "text": "time-commutator-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "uses_library_framework_appropriately",
+ "family": "other",
+ "commit": "724839b77f081d5691567e03e1b2a4a87e06c239",
+ "counts": {
+  "pass": 2,
+  "warn": 2
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 21,
+  "agent:pass": 2,
+  "agent:warn": 2
+ }
+}

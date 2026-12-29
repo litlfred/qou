@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/noether1926",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Ableitung der Elementarteilertheorie aus der Gruppentheorie",
+  "dcterms:creator": [
+    "Noether, Emmy"
+  ],
+  "dcterms:issued": "1926",
+  "dcterms:isPartOf": "Jahresbericht der Deutschen Mathematiker-Vereinigung",
+  "bibo:volume": "34",
+  "bibo:pages": "104",
+  "dcterms:identifier": "https://hirzebruch.mpim-bonn.mpg.de/id/eprint/98/6/preprint_1997_34.pdf"
+}

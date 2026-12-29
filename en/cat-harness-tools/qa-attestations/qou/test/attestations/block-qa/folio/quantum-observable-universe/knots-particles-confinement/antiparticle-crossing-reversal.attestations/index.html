@@ -201,6 +201,147 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0bd0f972ff58&quot;,
+        &quot;ts&quot;: &quot;a14b03082474&quot;,
+        &quot;lean&quot;: &quot;a0c7bc8edf2f&quot;,
+        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:55:59.155Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Library ref `QOU/Torsion/antiparticle_crossing_reversal.lean:70` projects four `impl_*` fields of `AntiparticleCrossingReversalContext` (self-assuming; `crossing_reversal_holds : Prop` + `reversal_active`). The sibling `.lean:94` (different file) is a genuine derivation over CommRing with q a unit, on a crossing-count model: E(H^σ) = −E(H) | _{q↦q⁻¹}, Q(H^σ)=−Q(H), crossing count preserved; the sign algebra checks by hand. Neither encodes Q(𝔭^σ)=−1 or hyperbolic volume. Narrative claim 4 (md:22) \&quot;the mirror operation preserves the knot type\&quot; is false in general, and false for the block&#39;s own example: the trefoil is chiral, T₂,₃^σ is a different knot type (volume and crossing number are preserved, knot type is not)&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;addcbcf7cd39&quot;,
+        &quot;ts&quot;: &quot;6ec911904896&quot;,
+        &quot;lean&quot;: &quot;a0c7bc8edf2f&quot;,
+        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:qa-refresh-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T12:54:52.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5129eb80c629ee10c53ae6c160e9dee2f501657a&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Only the opening sentence changed (electron/positron relabelled to σ₀σ₁σ₀ and its inverse). The earlier finding stands: the library ref projects impl_* fields of a context structure (self-assuming), neither Lean file encodes Q(𝔭^σ) = −1 or volume invariance, and statement 4 &#39;the mirror operation preserves the knot type&#39; is false in general (chiral knots, including the backup trefoil). Pre-existing.&quot;,
+      &quot;notes&quot;: &quot;Under the ruled electron the closure is the Hopf link, which is amphichiral as an unoriented link (positive and negative Hopf links differ only as oriented links), so the claim now happens to hold for e⁻/e⁺ but still not for the general constituent K_i.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cda27727d527&quot;,
+        &quot;ts&quot;: &quot;4c17733cc4ea&quot;,
+        &quot;lean&quot;: &quot;36212043c997&quot;,
+        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:35:41.992Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref antiparticle_crossing_reversal_of_words (lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:161, sorry-free) proves over CommRing: beta^-1 = reverse(mirror beta) in any group; palindrome =&gt; mirror = inverse as words; E(nm,np) = -E|_{q-&gt;q^-1}(np,nm); 2Q swaps sign; 2E = 2Q(q+q^-1) + N(q-q^-1). The md statement also claims (item 1) equality of Markov-trace values of mirror and braid-inverted hadron, which needs word-reversal invariance of tr_M (prop:t-from-trace-cyclicity) and is not composed in; (item 3) that the proton word (s0 s1^-1)^3 is conjugate to its mirror, not formalised; (item 4) volume/topological-mass invariance, stated in the docstring as cited not formalised, and the topological mass step rests on conj:topological-mass-formula, a conjecture, inside a proposition.&quot;,
+      &quot;notes&quot;: &quot;No-statement-change part: compose item 1 with the Lean of prop:t-from-trace-cyclicity, and add the half-twist conjugation of (s0 s1^-1)^3 to its mirror in B_3 (a group-word identity). Statement-change part (owner): item 4 either becomes a cited fact (provedIn for Mostow-Prasad / mirror volume) or is moved to a remark/conditional on conj:topological-mass-formula.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cda27727d527&quot;,
+        &quot;ts&quot;: &quot;604bda96b1c1&quot;,
+        &quot;lean&quot;: &quot;36212043c997&quot;,
+        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-rereview-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:19.177Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a535903b36b72697ba864c73eb0ed5b20fc15ce2&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref AntiparticleMirror.antiparticle_crossing_reversal_items_1_3 (lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:236), lean-verify exit 0 sorry-free, axioms clean, CommRing throughout. Items 1-3 now faithfully covered: item 1 trace agreement t(cpt w)=t(mirror w) on every Markov trace of a Hecke family (markov_cpt_eq_mirror, cpt = reverse o mirror = braid inverse), beta^-1 = reverse(mirror beta), palindrome -&gt; mirror = inverse word; item 2 E(nm,np) = -E|_{q-&gt;q^-1}(np,nm); item 3 2Q negates, 2E = 2Q(q+q^-1)+(n++n-)(q-q^-1), and (s0 s1^-1)^3 is conjugate to its mirror in any group with the braid relation (c = s0^-1 Delta, proton_mirror_conj), hence equal under every class function. Item 4 (volume of the mirror complement preserved; topological mass of particle = mirror = antiparticle) is not in any Lean, and its mass step rests on conj:topological-mass-formula, a conjecture, inside a proposition. Also unformalised: the Scope-of-item-3 claim that dualising weak isospin alone gives positron charge 0. The hadron is modelled as one braid word (constituent-by-constituent mirroring is that word&#39;s mirror), acceptable.&quot;,
+      &quot;notes&quot;: &quot;Item 4 needs an owner decision (statement change): cite Mostow-Prasad / reflection-homeomorphism volume invariance as an external citation (provedIn) and make the topological-mass sentence conditional on conj:topological-mass-formula, or move item 4 to a remark. The weak-isospin-only charge-0 sentence: formalise as a weight computation or move to the referenced remark.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;85334b7584b6&quot;,
+        &quot;ts&quot;: &quot;d96b4779e587&quot;,
+        &quot;lean&quot;: &quot;36212043c997&quot;,
+        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-independent-review-rv-vol4b-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T15:36:56.168Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;41cc9b43670112ba20fd98288a4c64cacb690640&quot;,
+      &quot;evidence&quot;: &quot;lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:236 antiparticle_crossing_reversal_items_1_3: item 1 tr(cpt w) = tr(mirror w) for every Markov trace of a HeckeFamily, inverse = reversed mirror, palindrome case; item 2 crossingEnergy q nm np = -crossingEnergy q^-1 np nm; item 3 twiceCoulombCharge negation, channel split 2E = 2Q[2]_q + (n+ + n-)h, proton word conjugate to its mirror under the braid relation. Former item 4 (volume, Mostow-Prasad, conditional mass) moved verbatim to rem:antiparticle-mirror-volume. Proof .md explains items 1-3 in the Lean&#39;s order. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cb0fff0267d3&quot;,
+        &quot;ts&quot;: &quot;d96b4779e587&quot;,
+        &quot;lean&quot;: &quot;36212043c997&quot;,
+        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-review-parity-2026-12-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T17:53:29.403Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3fda348a40ad16ec531c12162982bc482a6d38fb&quot;,
+      &quot;evidence&quot;: &quot;git diff 5b123dac22 on the block .md and .ts shows a single change: link label conj:p-from-braid-mirror -&gt; prop:p-from-braid-mirror on line 1 of the .md; the .ts is unchanged.&quot;,
+      &quot;notes&quot;: &quot;Label-only change; the earlier agreement verdict carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;767661b07437&quot;,
+        &quot;ts&quot;: &quot;dddd1ab35c50&quot;,
+        &quot;lean&quot;: &quot;da4660d550bb&quot;,
+        &quot;lean_statement&quot;: &quot;841343cee385&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;425f6f518cfa48dfa74b26369ee0931f9568766d&quot;,
+      &quot;evidence&quot;: &quot;Independent review 2026-12-29 (separate read-only reviewing agent, own calculation, Lean statement read): antiparticle_crossing_reversal_items_1_3 covers trace agreement, the energy sign at the inverse q, the sign of Q and the conjugacy of the Borromean word; items 2 and 3 take the crossing counts as inputs.&quot;
+    }
+  ],
   &quot;voice-branch-jargon&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -356,113 +497,6 @@
       &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.358849Z&quot;,
       &quot;reviewed_sha&quot;: &quot;b4ea040723a1332bd55c196ec3957bef43bc0abd&quot;,
       &quot;notes&quot;: &quot;Proof matches the archimedean regime.&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-08&quot;
-      }
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;0bd0f972ff58&quot;,
-        &quot;ts&quot;: &quot;a14b03082474&quot;,
-        &quot;lean&quot;: &quot;a0c7bc8edf2f&quot;,
-        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
-      },
-      &quot;result&quot;: &quot;fail&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-11-15T21:55:59.155Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
-      &quot;severity&quot;: &quot;major&quot;,
-      &quot;evidence&quot;: &quot;Library ref `QOU/Torsion/antiparticle_crossing_reversal.lean:70` projects four `impl_*` fields of `AntiparticleCrossingReversalContext` (self-assuming; `crossing_reversal_holds : Prop` + `reversal_active`). The sibling `.lean:94` (different file) is a genuine derivation over CommRing with q a unit, on a crossing-count model: E(H^σ) = −E(H) | _{q↦q⁻¹}, Q(H^σ)=−Q(H), crossing count preserved; the sign algebra checks by hand. Neither encodes Q(𝔭^σ)=−1 or hyperbolic volume. Narrative claim 4 (md:22) \&quot;the mirror operation preserves the knot type\&quot; is false in general, and false for the block&#39;s own example: the trefoil is chiral, T₂,₃^σ is a different knot type (volume and crossing number are preserved, knot type is not)&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;addcbcf7cd39&quot;,
-        &quot;ts&quot;: &quot;6ec911904896&quot;,
-        &quot;lean&quot;: &quot;a0c7bc8edf2f&quot;,
-        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
-      },
-      &quot;result&quot;: &quot;fail&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:qa-refresh-2026-11-21&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-11-21T12:54:52.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;5129eb80c629ee10c53ae6c160e9dee2f501657a&quot;,
-      &quot;severity&quot;: &quot;major&quot;,
-      &quot;evidence&quot;: &quot;Only the opening sentence changed (electron/positron relabelled to σ₀σ₁σ₀ and its inverse). The earlier finding stands: the library ref projects impl_* fields of a context structure (self-assuming), neither Lean file encodes Q(𝔭^σ) = −1 or volume invariance, and statement 4 &#39;the mirror operation preserves the knot type&#39; is false in general (chiral knots, including the backup trefoil). Pre-existing.&quot;,
-      &quot;notes&quot;: &quot;Under the ruled electron the closure is the Hopf link, which is amphichiral as an unoriented link (positive and negative Hopf links differ only as oriented links), so the claim now happens to hold for e⁻/e⁺ but still not for the general constituent K_i.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;cda27727d527&quot;,
-        &quot;ts&quot;: &quot;4c17733cc4ea&quot;,
-        &quot;lean&quot;: &quot;36212043c997&quot;,
-        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
-      },
-      &quot;result&quot;: &quot;fail&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:independent-review-2026-12-07&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-07T23:35:41.992Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
-      &quot;severity&quot;: &quot;major&quot;,
-      &quot;evidence&quot;: &quot;lean.ref antiparticle_crossing_reversal_of_words (lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:161, sorry-free) proves over CommRing: beta^-1 = reverse(mirror beta) in any group; palindrome =&gt; mirror = inverse as words; E(nm,np) = -E|_{q-&gt;q^-1}(np,nm); 2Q swaps sign; 2E = 2Q(q+q^-1) + N(q-q^-1). The md statement also claims (item 1) equality of Markov-trace values of mirror and braid-inverted hadron, which needs word-reversal invariance of tr_M (prop:t-from-trace-cyclicity) and is not composed in; (item 3) that the proton word (s0 s1^-1)^3 is conjugate to its mirror, not formalised; (item 4) volume/topological-mass invariance, stated in the docstring as cited not formalised, and the topological mass step rests on conj:topological-mass-formula, a conjecture, inside a proposition.&quot;,
-      &quot;notes&quot;: &quot;No-statement-change part: compose item 1 with the Lean of prop:t-from-trace-cyclicity, and add the half-twist conjugation of (s0 s1^-1)^3 to its mirror in B_3 (a group-word identity). Statement-change part (owner): item 4 either becomes a cited fact (provedIn for Mostow-Prasad / mirror volume) or is moved to a remark/conditional on conj:topological-mass-formula.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;cda27727d527&quot;,
-        &quot;ts&quot;: &quot;604bda96b1c1&quot;,
-        &quot;lean&quot;: &quot;36212043c997&quot;,
-        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
-      },
-      &quot;result&quot;: &quot;fail&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:independent-rereview-2026-12-08&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:19.177Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;a535903b36b72697ba864c73eb0ed5b20fc15ce2&quot;,
-      &quot;severity&quot;: &quot;major&quot;,
-      &quot;evidence&quot;: &quot;lean.ref AntiparticleMirror.antiparticle_crossing_reversal_items_1_3 (lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:236), lean-verify exit 0 sorry-free, axioms clean, CommRing throughout. Items 1-3 now faithfully covered: item 1 trace agreement t(cpt w)=t(mirror w) on every Markov trace of a Hecke family (markov_cpt_eq_mirror, cpt = reverse o mirror = braid inverse), beta^-1 = reverse(mirror beta), palindrome -&gt; mirror = inverse word; item 2 E(nm,np) = -E|_{q-&gt;q^-1}(np,nm); item 3 2Q negates, 2E = 2Q(q+q^-1)+(n++n-)(q-q^-1), and (s0 s1^-1)^3 is conjugate to its mirror in any group with the braid relation (c = s0^-1 Delta, proton_mirror_conj), hence equal under every class function. Item 4 (volume of the mirror complement preserved; topological mass of particle = mirror = antiparticle) is not in any Lean, and its mass step rests on conj:topological-mass-formula, a conjecture, inside a proposition. Also unformalised: the Scope-of-item-3 claim that dualising weak isospin alone gives positron charge 0. The hadron is modelled as one braid word (constituent-by-constituent mirroring is that word&#39;s mirror), acceptable.&quot;,
-      &quot;notes&quot;: &quot;Item 4 needs an owner decision (statement change): cite Mostow-Prasad / reflection-homeomorphism volume invariance as an external citation (provedIn) and make the topological-mass sentence conditional on conj:topological-mass-formula, or move item 4 to a remark. The weak-isospin-only charge-0 sentence: formalise as a weight computation or move to the referenced remark.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;85334b7584b6&quot;,
-        &quot;ts&quot;: &quot;d96b4779e587&quot;,
-        &quot;lean&quot;: &quot;36212043c997&quot;,
-        &quot;lean_statement&quot;: &quot;dd5bc3267779&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:rc-independent-review-rv-vol4b-2026-12-11&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-11T15:36:56.168Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;41cc9b43670112ba20fd98288a4c64cacb690640&quot;,
-      &quot;evidence&quot;: &quot;lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:236 antiparticle_crossing_reversal_items_1_3: item 1 tr(cpt w) = tr(mirror w) for every Markov trace of a HeckeFamily, inverse = reversed mirror, palindrome case; item 2 crossingEnergy q nm np = -crossingEnergy q^-1 np nm; item 3 twiceCoulombCharge negation, channel split 2E = 2Q[2]_q + (n+ + n-)h, proton word conjugate to its mirror under the braid relation. Former item 4 (volume, Mostow-Prasad, conditional mass) moved verbatim to rem:antiparticle-mirror-volume. Proof .md explains items 1-3 in the Lean&#39;s order. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

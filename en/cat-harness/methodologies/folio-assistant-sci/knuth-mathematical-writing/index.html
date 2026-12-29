@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../../../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../../../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../../../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Knuth–Larrabee–Roberts mathematical writing — reader-first micro-grammar, notation economy, hierarchical proof outlining, literate algorithm exposition, and adversarial refereeing | Quantum Observable Universe</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Knuth–Larrabee–Roberts mathematical writing — reader-first micro-grammar, notation economy, hierarchical proof outlining, literate algorithm exposition, and adversarial refereeing" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Authoring, editing, or refereeing mathematical prose, formal statements, narrative proofs, worked examples, or algorithms where symbolic formulas and English syntax must parse unambiguously on a…" />
+<meta name="twitter:description" property="og:description" content="Authoring, editing, or refereeing mathematical prose, formal statements, narrative proofs, worked examples, or algorithms where symbolic formulas and English syntax must parse unambiguously on a…" />
+<link rel="canonical" href="https://litlfred.github.io/qou/en/cat-harness/methodologies/folio-assistant-sci/knuth-mathematical-writing/" />
+<meta property="og:url" content="https://litlfred.github.io/qou/en/cat-harness/methodologies/folio-assistant-sci/knuth-mathematical-writing/" />
+<meta property="og:site_name" content="Quantum Observable Universe" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Knuth–Larrabee–Roberts mathematical writing — reader-first micro-grammar, notation economy, hierarchical proof outlining, literate algorithm exposition, and adversarial refereeing" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Authoring, editing, or refereeing mathematical prose, formal statements, narrative proofs, worked examples, or algorithms where symbolic formulas and English syntax must parse unambiguously on a…","headline":"Knuth–Larrabee–Roberts mathematical writing — reader-first micro-grammar, notation economy, hierarchical proof outlining, literate algorithm exposition, and adversarial refereeing","url":"https://litlfred.github.io/qou/en/cat-harness/methodologies/folio-assistant-sci/knuth-mathematical-writing/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "en",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "en-cat-harness-methodologies-folio-assistant-sci-knuth-mathematical-writing-index",
+    "src": "../../../../../assets/qa/en-cat-harness-methodologies-folio-assistant-sci-knuth-mathematical-writing-index/page.translation.json",
+    "index": "../../../../../assets/qa/en-cat-harness-methodologies-folio-assistant-sci-knuth-mathematical-writing-index/qa-index.json",
+    "list": "../../../../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "qou publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../../../../assets/translation-status/index.json",
+  "reviewSrc":"../../../../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/qou/","jsonld":"https://litlfred.github.io/folio-assistant/qou/qou.jsonld","source":"https://github.com/litlfred/qou"}</script><meta name="fa-site-index-src" content="../../../../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../../../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../../../../todos.jsonld"><meta name="fa-block-work-src" content="../../../../../assets/work-items/blocks.json"><meta name="fa-zoom-src" content="../../../../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../../../../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content="">
+
+<meta name="fa-beans-src" content="../../../../../assets/beans/index.json"><meta name="fa-processes-src" content="../../../../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../../../../build.json"><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css?v=b7ee519fdc92">
+<link rel="stylesheet" href="../../../../../assets/css/docs-ui.css?v=605374b7c07e"><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css?v=41cf2a80e344"><link rel="stylesheet" href="../../../../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../../../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../../../../assets/css/avatars.css?v=83bf89dcd7e3"><script type="application/json" id="fa-declared-kinds">["attestations","basic-cdn-site","beans","code","computation-witness","figure-provenance","folio","fsh-guts","glossary","lake-cache","lean","library","mn-chi-cache","processes","qa","references","schemas","simulations","todo-items","tools","trace-cache","translation-sources","typologies","uploads","wheel-cache","xbot-relaxation-ckpt"]</script><script src="../../../../../assets/js/harness-data.js" defer></script><script src="../../../../../assets/js/kg-render.js" defer></script><script src="../../../../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../../../../assets/js/docs-ui.js?v=cb36af6eb305" defer></script><script src="../../../../../assets/js/edit-links.js?v=d7d7eaa00ebb" defer></script><script src="../../../../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../../../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style>
+
+<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/cat-harness/methodologies/folio-assistant-sci/knuth-mathematical-writing/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#1--micro-grammar-and-left-to-right-parsing-of-mixed-prose-and-symbols","label":"— Micro-grammar and left-to-right parsing of mixed prose and symbols","icon":"1"},{"href":"#2--notation-economy-and-subscript-elimination","label":"— Notation economy and subscript elimination","icon":"2"},{"href":"#3--wilfs-two-extremes-and-lamports-hierarchical-proof-structure","label":"— Wilf’s two extremes and Lamport’s hierarchical proof structure","icon":"3"},{"href":"#4--invariant-annotated-algorithms-and-psychological-order-exposition","label":"— Invariant-annotated algorithms and psychological-order exposition","icon":"4"},{"href":"#5--cooperative-adversarial-refereeing-and-halmoss-four-ss","label":"— Cooperative adversarial refereeing and Halmos’s four S’s","icon":"5"},{"href":"#6--where-this-rendering-stops","label":"— Where this rendering stops","icon":"6"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search Quantum Observable Universe" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search Quantum Observable Universe</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <style>
+.mv-tag{display:inline-block;padding:.05rem .4rem;border-radius:3px;font-size:.72rem;
+  font-weight:600;white-space:nowrap;border:1px solid currentColor}
+/* Bean rtuo: light-page inks measured 2.06-2.71:1 on the default dark page
+   (#27262b). Dark inks by default; the light scheme keeps the originals. */
+.mv-ingested{color:#5cd3bd}  /* 8.23:1 on #27262b */
+.mv-cited{color:#e6bd52}     /* 8.41:1 */
+.mv-dangling{color:#ff9486}  /* 7.03:1 */
+:root[data-fa-scheme="light"] .mv-ingested{color:#0d6e5e}
+:root[data-fa-scheme="light"] .mv-cited{color:#8a6100}
+:root[data-fa-scheme="light"] .mv-dangling{color:#a8200f}
+.mv-grid{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.mv-stat{flex:1 1 8rem;border:1px solid rgba(128,128,128,.35);border-radius:6px;padding:.5rem .7rem}
+.mv-stat b{display:block;font-size:1.25rem;line-height:1.2}
+.mv-stat span{font-size:.75rem;opacity:.75}
+.mv-scroll-hint{display:none;font-size:.78rem;color:var(--muted,#888);margin:-.5rem 0 .5rem}
+@media (max-width: 799.98px) {
+  .mv-scroll-hint{display:block}
+  .table-wrapper {
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+  }
+  @supports (animation-timeline: scroll()) {
+    .table-wrapper {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+</style>
+
+<p><a href="../../">← All methodologies</a></p>
+
+<p><code class="language-plaintext highlighter-rouge">knuth-mathematical-writing</code> — declared by <code class="language-plaintext highlighter-rouge">folio-assistant-sci</code> — <span class="mv-tag mv-ingested">source held</span></p>
+
+<p><strong>Applies when.</strong> <strong>Authoring, editing, or refereeing mathematical prose, formal statements, narrative proofs, worked examples, or algorithms</strong> where symbolic formulas and English syntax must parse unambiguously on a single left-to-right pass. Use it to govern sentence-level formula integration, variable and subscript economy prior to formalization, structured statement–reason proof outlining, invariant-annotated algorithm steps, and cooperative adversarial refereeing. Do NOT blend this methodology into a composite rubric with <code class="language-plaintext highlighter-rouge">milnor</code> or with the Lean autoformalization methodologies (<a href="../../#blueprint-driven-formalization"><code class="language-plaintext highlighter-rouge">blueprint-driven-formalization</code></a>, <a href="../../#process-driven-autoformalization"><code class="language-plaintext highlighter-rouge">process-driven-autoformalization</code></a>, <a href="../../#bidirectional-agentic-autoformalization"><code class="language-plaintext highlighter-rouge">bidirectional-agentic-autoformalization</code></a>). Those are parallel methods answering different questions: the autoformalization methodologies govern how informal claims and Lean declarations synchronize, whereas this methodology governs how the mathematical exposition itself is constructed and audited for a human reader. Do NOT use it to judge whether a Lean proof compiles or is <code class="language-plaintext highlighter-rouge">sorry</code>-free.</p>
+
+<p><strong>Origin.</strong> Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts, “Mathematical Writing” (Stanford Department of Computer Science Report STAN-CS-88-1193, January 1988, 119 pp.; subsequently published as MAA Notes No. 14, Mathematical Association of America, 1989). Open-access technical report archived at MIT CSAIL / Journal of Machine Learning Research. The report records the Autumn 1987 lectures and guest seminars of Stanford CS 209, including Knuth’s 27-point minicourse (§1) and final-lecture revisions (§43), algorithm and literate-programming sessions (§10–§12), refereeing and illustration workshops (§15–§21), and guest sessions by Herb Wilf (§27–§29), Leslie Lamport (§31–§33), Mary-Claire van Leunen (§26, §35–§39), Rosalie Stemer (§41), and Paul R. Halmos (§42). References within those lectures to Leonard Gillman’s “Writing Mathematics Well” (1987), Strunk and White’s “The Elements of Style” (1979), van Leunen’s “A Handbook for Scholars” (1978), and Halmos’s “How to Write Mathematics” (1973) are reported here strictly as second-hand citations through the ingested CS 209 text.</p>
+
+<p><strong>Ingested sources:</strong></p>
+
+<ul>
+  <li><a href="../../../library/folio-assistant-sci/#folio-assistant-sci%2Fknuth-larrabee-roberts-1988-mathematical-writing"><code class="language-plaintext highlighter-rouge">library/knuth-larrabee-roberts-1988-mathematical-writing</code></a> · <a href="../../../library/folio-assistant-sci/knuth-larrabee-roberts-1988-mathematical-writing/">view</a> · <a href="https://github.com/litlfred/folio-assistant-sci/blob/main/library/knuth-larrabee-roberts-1988-mathematical-writing/README.md">item page</a></li>
+</ul>
+
+<p><strong>Applied by skills:</strong></p>
+
+<ul>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/algorithm-and-literate-exposition.md"><code class="language-plaintext highlighter-rouge">algorithm-and-literate-exposition</code></a></li>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/algorithm-and-literate-exposition.md"><code class="language-plaintext highlighter-rouge">algorithm-and-literate-exposition</code></a></li>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/knuth-mathematical-writing-standard.md"><code class="language-plaintext highlighter-rouge">knuth-mathematical-writing-standard</code></a></li>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/knuth-mathematical-writing-standard.md"><code class="language-plaintext highlighter-rouge">knuth-mathematical-writing-standard</code></a></li>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/lamport-structured-proof-authoring.md"><code class="language-plaintext highlighter-rouge">lamport-structured-proof-authoring</code></a></li>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/lamport-structured-proof-authoring.md"><code class="language-plaintext highlighter-rouge">lamport-structured-proof-authoring</code></a></li>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/mathematical-refereeing-audit.md"><code class="language-plaintext highlighter-rouge">mathematical-refereeing-audit</code></a></li>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/mathematical-refereeing-audit.md"><code class="language-plaintext highlighter-rouge">mathematical-refereeing-audit</code></a></li>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/notation-and-subscript-economy.md"><code class="language-plaintext highlighter-rouge">notation-and-subscript-economy</code></a></li>
+  <li><a href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/notation-and-subscript-economy.md"><code class="language-plaintext highlighter-rouge">notation-and-subscript-economy</code></a></li>
+</ul>
+
+<p><strong>Node file:</strong> <a href="https://github.com/litlfred/folio-assistant-sci/blob/main/methodologies/knuth-mathematical-writing.md">knuth-mathematical-writing.md</a></p>
+
+<hr />
+<h1 id="knuthlarrabeeroberts-mathematical-writing">
+  
+  
+    <a href="#knuthlarrabeeroberts-mathematical-writing" class="anchor-heading" aria-labelledby="knuthlarrabeeroberts-mathematical-writing"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Knuth–Larrabee–Roberts mathematical writing
+  
+  
+</h1>
+    
+
+<p>Knuth, Larrabee, and Roberts treat mathematical exposition as an engineering
+discipline governed by one invariant (§1 point 12, p. 2): <strong>keep the reader’s
+parse state uppermost in mind</strong> — <em>what does the reader know so far, and what
+does the reader expect next and why?</em> Every local rule in the CS 209 course is
+a corollary of preventing syntactic backtracking, visual ambiguity, or
+unmotivated state jumps while a reader scans mixed prose and symbolic notation.</p>
+<h2 id="1--micro-grammar-and-left-to-right-parsing-of-mixed-prose-and-symbols">
+  
+  
+    <a href="#1--micro-grammar-and-left-to-right-parsing-of-mixed-prose-and-symbols" class="anchor-heading" aria-labelledby="1--micro-grammar-and-left-to-right-parsing-of-mixed-prose-and-symbols"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 1 — Micro-grammar and left-to-right parsing of mixed prose and symbols
+  
+  
+</h2>
+    
+
+<p>Mathematical text embeds two formal grammars — English syntax and symbolic
+expressions — on the same line. Whenever two formulas collide or a symbol
+usurps a grammatical slot, the reader’s eye merges tokens across boundaries (§1,
+pp. 1–5; §43, pp. 112–114):</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>defect class</th>
+      <th>Knuth–Larrabee–Roberts rule</th>
+      <th>why it fails the reader</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>adjacent formulas (<code class="language-plaintext highlighter-rouge">$S_q$, $q &lt; p$</code>)</td>
+      <td>separate symbols in different formulas by words (<code class="language-plaintext highlighter-rouge">$S_q$, where $q &lt; p$</code>; §1.1, p. 1)</td>
+      <td>punctuation alone does not break visual grouping between two symbolic expressions</td>
+    </tr>
+    <tr>
+      <td>symbol at sentence start (<code class="language-plaintext highlighter-rouge">$x^n - a$ has…</code>)</td>
+      <td>open every sentence with a word naming the object’s type (<code class="language-plaintext highlighter-rouge">The polynomial $x^n - a$ has…</code>; §1.2, p. 1)</td>
+      <td>sentence capitalization vanishes on a symbol, merging the clause into the preceding period</td>
+    </tr>
+    <tr>
+      <td>bare logic shorthand in prose (<code class="language-plaintext highlighter-rouge">⇒</code>, <code class="language-plaintext highlighter-rouge">∀</code>, <code class="language-plaintext highlighter-rouge">∃</code>, <code class="language-plaintext highlighter-rouge">∋</code>, <code class="language-plaintext highlighter-rouge">...</code>)</td>
+      <td>spell out logical connectives and quantifiers in English words outside works on formal logic (§1.3, p. 1; §1.26, p. 5)</td>
+      <td>symbolic quantifiers inside English clauses invert natural reading order and mimic homework notes</td>
+    </tr>
+    <tr>
+      <td>dangling lead-in (<code class="language-plaintext highlighter-rouge">We now have the following</code> / <code class="language-plaintext highlighter-rouge">Theorem.</code>)</td>
+      <td>end the sentence before a theorem or algorithm with a period or colon, and keep theorem statements self-contained (§1.4–5, pp. 1–2)</td>
+      <td>a reader consulting a theorem out of context must not hunt backward for hidden hypotheses</td>
+    </tr>
+    <tr>
+      <td>omitted or padded <code class="language-plaintext highlighter-rouge">"that"</code> (<code class="language-plaintext highlighter-rouge">Assume A is…</code> / <code class="language-plaintext highlighter-rouge">We have that x = y</code>)</td>
+      <td>retain <code class="language-plaintext highlighter-rouge">"that"</code> after <em>assume</em>/<em>suppose</em> when it disambiguates clause boundaries, retain <code class="language-plaintext highlighter-rouge">"then"</code> before symbolic consequents (§43, p. 114), and forbid <code class="language-plaintext highlighter-rouge">"We have that"</code> (§1.8, p. 2)</td>
+      <td><code class="language-plaintext highlighter-rouge">"Assume A"</code> initially parses <code class="language-plaintext highlighter-rouge">"A"</code> as a direct object noun phrase rather than a clause subject</td>
+    </tr>
+    <tr>
+      <td>ungrammatical colon before display (<code class="language-plaintext highlighter-rouge">let:</code> + display)</td>
+      <td>punctuate displayed equations as part of the enclosing sentence with no gratuitous colon after a verb or preposition (§1.23, p. 4)</td>
+      <td>a colon after <code class="language-plaintext highlighter-rouge">let</code> or <code class="language-plaintext highlighter-rouge">of</code> severs a transitive verb or preposition from its grammatical object</td>
+    </tr>
+    <tr>
+      <td>formula-list homework style</td>
+      <td>tie displays together with running commentary that passes the <strong>“blah” skimming test</strong> — sentences remain grammatical when complex formulas are replaced by <code class="language-plaintext highlighter-rouge">"blah"</code> (§1.10, §1.13, p. 2)</td>
+      <td>first-pass readers skim over heavy formulas to extract the structural argument first</td>
+    </tr>
+    <tr>
+      <td>single-angle definitions and <code class="language-plaintext highlighter-rouge">"An x is y"</code> openings</td>
+      <td>state key definitions twice in complementary ways (§1.11, p. 2) and open paragraphs on the named subject rather than <code class="language-plaintext highlighter-rouge">"An x is y"</code> (§1.24, p. 4)</td>
+      <td>dual characterizations (constructive + extremal/verbal) lock understanding before symbolic manipulation begins</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>In prose register, <code class="language-plaintext highlighter-rouge">"we"</code> denotes a dialogic partnership (<em>“you and me
+together”</em>, never an imperial substitute for <code class="language-plaintext highlighter-rouge">"I"</code>), <code class="language-plaintext highlighter-rouge">"I"</code> is reserved for
+passages where personal persona is genuinely relevant (§1.6, p. 2), and
+restrictive relative clauses take <code class="language-plaintext highlighter-rouge">"that"</code> while non-restrictive clauses take
+<code class="language-plaintext highlighter-rouge">", which"</code> (§1.22, p. 4; van Leunen §38, pp. 93–98).</p>
+<h2 id="2--notation-economy-and-subscript-elimination">
+  
+  
+    <a href="#2--notation-economy-and-subscript-elimination" class="anchor-heading" aria-labelledby="2--notation-economy-and-subscript-elimination"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 2 — Notation economy and subscript elimination
+  
+  
+</h2>
+    
+
+<p>Knuth elevates subscript and index hygiene from aesthetics to proof structure
+(§1.14–15, p. 3; §20–§21, pp. 40–48):</p>
+
+<ol>
+  <li><strong>One symbol, one referent, stable index domains.</strong> Never reuse one symbol
+for two distinct objects in the same scope, and never drift casually between
+<code class="language-plaintext highlighter-rouge">$A_j$ for $1 \le j \le n$</code> and <code class="language-plaintext highlighter-rouge">$A_k$ for $1 \le k \le n$</code> (§1.14, p. 3).
+Fix index conventions (such as $1 \le i \le m$, $1 \le j \le n$) and
+typographic strata (lowercase elements, uppercase sets) across a chapter.</li>
+  <li><strong>Do not index sets prematurely.</strong> Writing <code class="language-plaintext highlighter-rouge">Let $X = \{x_1, \dots, x_n\}$</code>
+when no ordering is used forces every subset into double subscripts
+<code class="language-plaintext highlighter-rouge">$\{x_{i_1}, \dots, x_{i_m}\}$</code> (§1.15, p. 3). Leave $X$ unindexed and draw
+elements $x, y \in X$ until an explicit enumeration is required.</li>
+  <li><strong>The Sierpiński–Gillman subscript-reduction pass (§20–§21, pp. 40–45).</strong>
+Before finalizing a multi-level construction (where superscripted sequence
+steps, nested index sequences $n_k^{(i)}$, and fraction stacks accumulate),
+rewrite the state transition from a single generic step (<code class="language-plaintext highlighter-rouge">$S$</code> to <code class="language-plaintext highlighter-rouge">$S'$</code>, or
+set comprehension) and use slashed inline fractions <code class="language-plaintext highlighter-rouge">$n(n+1)(2n+1)/3$</code> inside
+text (§43, p. 112). Flattening index depth eliminates book-keeping lemmas
+before formalization begins.</li>
+</ol>
+<h2 id="3--wilfs-two-extremes-and-lamports-hierarchical-proof-structure">
+  
+  
+    <a href="#3--wilfs-two-extremes-and-lamports-hierarchical-proof-structure" class="anchor-heading" aria-labelledby="3--wilfs-two-extremes-and-lamports-hierarchical-proof-structure"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 3 — Wilf’s two extremes and Lamport’s hierarchical proof structure
+  
+  
+</h2>
+    
+
+<p>Two guest sessions address why mathematical proofs fail even when every sentence
+is locally grammatical:</p>
+
+<ul>
+  <li><strong>Wilf’s two extremes (§27–§29, pp. 59–66).</strong> Mathematical proofs fail at both
+poles: an informal hand-wave that hides the load-bearing obstacle, and a flat
+wall of formal symbol manipulation that obscures why the steps cohere. The
+remedy is to separate <strong>global proof architecture</strong> (what intermediate bridge
+closes the claim) from <strong>local verification</strong> of each step.</li>
+  <li><strong>Lamport’s hierarchical statement–reason proofs and prose trimming (§31–§33,
+pp. 69–78).</strong> Lamport observes that mathematical proofs are trees forced into
+linear paragraphs, and that subtle bugs hide in transitions labeled <em>“clearly”</em>
+or <em>“it is easy to see”</em>. His method decomposes every non-trivial proof into
+numbered hierarchical levels (<code class="language-plaintext highlighter-rouge">&lt;1&gt;1</code>, <code class="language-plaintext highlighter-rouge">&lt;2&gt;1</code>, …), pairing each intermediate
+claim explicitly with the exact hypotheses and previous steps that justify it,
+while stripping non-referential meta-prose. Even when a published monograph
+renders the final proof as continuous prose, drafting or auditing through the
+statement–reason hierarchy exposes missing case splits and unused hypotheses.</li>
+</ul>
+<h2 id="4--invariant-annotated-algorithms-and-psychological-order-exposition">
+  
+  
+    <a href="#4--invariant-annotated-algorithms-and-psychological-order-exposition" class="anchor-heading" aria-labelledby="4--invariant-annotated-algorithms-and-psychological-order-exposition"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 4 — Invariant-annotated algorithms and psychological-order exposition
+  
+  
+</h2>
+    
+
+<p>For algorithmic and computational mathematics (§10–§12, pp. 20–29; §18–§19,
+pp. 37–39):</p>
+
+<ul>
+  <li><strong>Self-contained, invariant-bearing steps (§10, pp. 20–21).</strong> Present an
+algorithm as named or numbered English-and-math steps, each opening with an
+imperative summary phrase in brackets and stating the <strong>inductive assertion
+(loop/state invariant)</strong> that holds upon entry. Specify input/output contracts
+explicitly rather than burying edge cases inside code syntax.</li>
+  <li><strong>Psychological order over compiler order (§11–§12, pp. 22–29).</strong> The core
+methodological principle of literate programming is that human readers need
+components introduced in the order that motivates and explains them, not the
+bottom-up declaration order demanded by a compiler or proof kernel.</li>
+  <li><strong>Real running data and honest visual scaling (§18–§19, pp. 37–39).</strong> Trace
+non-trivial constructions on genuine test instances rather than contrived toy
+placeholders (§18, p. 38), keep diagrams compact and local to the point of
+discussion, and forbid 1D-to-3D volume distortion in quantitative charts (§19,
+p. 39, citing Tufte and Huff).</li>
+</ul>
+<h2 id="5--cooperative-adversarial-refereeing-and-halmoss-four-ss">
+  
+  
+    <a href="#5--cooperative-adversarial-refereeing-and-halmoss-four-ss" class="anchor-heading" aria-labelledby="5--cooperative-adversarial-refereeing-and-halmoss-four-ss"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 5 — Cooperative adversarial refereeing and Halmos’s four S’s
+  
+  
+</h2>
+    
+
+<p>Knuth (§15–§17, pp. 32–36) and Halmos (§42, pp. 106–111) frame review and
+revision as a structured audit:</p>
+
+<ol>
+  <li><strong>The referee’s four questions (§15–§16, pp. 32–35).</strong> Is the result
+<em>correct</em> (checked by testing against small concrete examples and boundary
+cases)? Is it <em>new and non-trivial</em> — passing <strong>Pólya’s facile-generalization
+filter</strong> (does replacing constants by parameters add genuine insight, or only
+notation)? Is it <em>clearly organized</em> so a reader can tell new contributions
+from cited prior work? Are <em>credits, references, and boundary assumptions</em>
+complete?</li>
+  <li><strong>Reader misreadings are exposition defects.</strong> When a careful reader or
+referee misinterprets a passage, the author repairs the passage rather than
+defending its technical legality (§43, p. 114: <em>“If you have to think that
+long about the sentence, it is probably wrong”</em>).</li>
+  <li><strong>Halmos’s four S’s (§42, pp. 106–111).</strong> Audit exposition in descending
+leverage: <strong>Semantics</strong> (have something substantive to say and organize its
+non-linear dependency threads first), <strong>Syntax</strong> (keep pronoun antecedents and
+clause structure unambiguous), <strong>Symbols</strong> (never introduce a symbol used only
+once), and <strong>Style</strong> (do not distract the reader — governed by Halmos’s final
+rule, §43 p. 112: <em>“Anything that helps communication is good. Anything that
+hurts is bad”</em>).</li>
+</ol>
+<h2 id="6--where-this-rendering-stops">
+  
+  
+    <a href="#6--where-this-rendering-stops" class="anchor-heading" aria-labelledby="6--where-this-rendering-stops"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 6 — Where this rendering stops
+  
+  
+</h2>
+    
+
+<p>Per <code class="language-plaintext highlighter-rouge">methodology-adoption</code>, this node adopts the <strong>method</strong> from
+<code class="language-plaintext highlighter-rouge">STAN-CS-88-1193</code> and explicitly leaves behind its 1980s software stack,
+retracted maxims, and unmeasured rules of thumb:</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>item in <code class="language-plaintext highlighter-rouge">STAN-CS-88-1193</code></th>
+      <th>disposition</th>
+      <th>reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>§1 micro-grammar (points 1–19, 21–24, 26), §20–§21 subscript elimination, §10 invariant-annotated algorithms, §11–§12 psychological-order exposition, §15–§16 refereeing audit, §31–§33 Lamport statement–reason proof structuring, §38 <code class="language-plaintext highlighter-rouge">that</code> vs <code class="language-plaintext highlighter-rouge">which</code>, §42 Halmos’s four S’s</td>
+      <td><strong>Adopted</strong></td>
+      <td>Portable, representation-independent exposition and QA methods directly verifiable on mathematical prose, algorithms, and formalization blueprints.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">WEB</code>, Pascal, <code class="language-plaintext highlighter-rouge">TANGLE</code>, <code class="language-plaintext highlighter-rouge">WEAVE</code>, TeX macro internals, and SAIL workflow tools (§6–§7, §11–§14, §40)</td>
+      <td><strong>Refused (tool, not method)</strong></td>
+      <td>Specific 1980s typesetting and preprocessing implementations; folios author Markdown + LaTeX + TypeScript + Lean 4 blocks instead.</td>
+    </tr>
+    <tr>
+      <td>§1 point 20 humorous maxims against split infinitives and sentence-ending prepositions (p. 3)</td>
+      <td><strong>Refused (retracted in source)</strong></td>
+      <td>Knuth explicitly retracts both in §43 (pp. 113–114) following Bob Floyd’s and Paul Halmos’s objections (§42, p. 108: avoiding split infinitives or terminal prepositions at the cost of forced phrasing hurts communication).</td>
+    </tr>
+    <tr>
+      <td>§1 point 25 American inside-quote comma/period convention across all quoted text (p. 4)</td>
+      <td><strong>Narrowed to Knuth’s literal-string exception</strong></td>
+      <td>Knuth himself exempts strings denoting exact symbol sequences (§1.25, p. 4, <code class="language-plaintext highlighter-rouge">"end".</code>), and Halmos (§42, p. 110) argues for strictly logical punctuation around mathematical and technical literals.</td>
+    </tr>
+    <tr>
+      <td>Anecdotal effort ratios (e.g., cube-law effort for illustrations, specific page-budget counts)</td>
+      <td><strong>Reported, not adopted as metrics</strong></td>
+      <td>Classroom rules of thumb with no controlled empirical measurement.</td>
+    </tr>
+    <tr>
+      <td>Secondary style manuals discussed in lecture (Gillman 1987, van Leunen 1978, Strunk &amp; White 1979, Halmos 1973 AMS booklet)</td>
+      <td><strong>Not cited directly</strong></td>
+      <td>Only passages present verbatim in <code class="language-plaintext highlighter-rouge">library/knuth-larrabee-roberts-1988-mathematical-writing</code> carry primary evidence here; the companion TCNJ handout <code class="language-plaintext highlighter-rouge">Trent_University_How_To_Write.pdf</code> is ingested separately at <code class="language-plaintext highlighter-rouge">library/trent-university-2003-how-to-write-mathematics</code> and rendered in parallel at <code class="language-plaintext highlighter-rouge">methodologies/trent-mathematical-writing.md</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">Quantum Observable Universe — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pvfg",
+  "dcterms:title": "Does the degree-four gravity form on the frame come from the volume form of V?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-29T20:20:00Z",
+  "dcterms:modified": "2026-12-29T20:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-x2v3/",
+    "dcterms:identifier": "qou-x2v3",
+    "dcterms:title": "Epic: coordinate-free definitions, charts only for computation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pvfg--palatini-form-from-volume-form-of-v.md"
+  },
+  "dcterms:description": "**Not started.** Left over from bean qou-vact (PR #21579, merged). No owner decision yet; ask before any page change.\n\n**Question.** The gravity action, read as a form of degree four on the frame V ⊗ V^∨ with two of its slots filled by the curvature, looks like a volume form. Is it built from the volume form of V? If so, `thm:volume-form-stationary` applies to it. The connection stays an extra choice either way, and N28 stands until this is decided.\n\n**Second lead, also not started.** The volume form of a sum X ⊕ Y of independent strands should give the laws of X, the laws of Y and the crossing relations. Expected, not proved.\n\n**Start from.** `thm:volume-form-stationary`; Lean `MathlibExt/VolumeFormAction.lean` and `MathlibExt/VolumeFormActionChain.lean`; `prop:qou-canonical-action`."
+}

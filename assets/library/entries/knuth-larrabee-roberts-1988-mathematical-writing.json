@@ -1,0 +1,1012 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "knuth-larrabee-roberts-1988-mathematical-writing",
+  "blocks": [
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 3,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "Mathematical Writing\nby\nDonald E. Knuth, Tracy Larrabee, and Paul M. Roberts\nThis report is based on a course of the same name given at Stanford University during\nautumn quarter, 1987. Here’s the catalog description:\nCS 209. Mathematical Writing—Issues of technical writing and the ef-\nfective presentation of mathematics and computer science. Preparation of theses,\npapers, books, and “literate” computer programs. A term paper on a topic of\nyour choice; this paper may be used for credit in another course.\nThe ﬁrst three lectures were a “minicourse” that summarized the basics. About two\nhundred p",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Minicourse on technical writing",
+      "pageStart": 3,
+      "pageEnd": 9,
+      "target": "../sections/sec-000-minicourse-on-technical-writing.md",
+      "narrative": null,
+      "content": "Notes on Technical Writing\nStanford’s library card catalog refers to more than 100 books about technical writing,\nincluding such titles as The Art of Technical Writing, The Craft of Technical Writing,\nThe Teaching of Technical Writing. There is even a journal devoted to the subject, the\nIEEE Transactions on Professional Communication, published since 1958. The American\nChemical Society, the American Institute of Physics, the American Mathematical Society,\nand the Mathematical Association of America have each published “manuals of style.”\nThe last of these, Writing Mathematics Well by Leonard G",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/thm-sec-000-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 3,
+      "pageEnd": 9,
+      "target": "thm-sec-000-01.md",
+      "narrative": null,
+      "content": "The function H(x) deﬁned in (5) is continuous.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/lem-sec-001-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 9,
+      "pageEnd": 10,
+      "target": "lem-sec-001-01.md",
+      "narrative": null,
+      "content": "If L(C, P) ⊆An and C̸ = ∅, then C ⊆An and P ⊆An.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. An exercise on technical writing",
+      "pageStart": 9,
+      "pageEnd": 10,
+      "target": "../sections/sec-001-an-exercise-on-technical-writing.md",
+      "narrative": null,
+      "content": "An Exercise on Technical Writing\nIn the following excerpt from a term paper, N denotes the nonnegative integers, N n denotes\nthe set of n-tuples of nonnegative integers, and An = {(a1, . . . , an) ∈N n | a1 ≥· · · ≥an}.\nIf C, P ⊂N n, then L(C, P) is deﬁned to be {c + p1 + · · · + pm | c ∈C, m ≥0, and pj ∈P\nfor 1 ≤j ≤m}. We want to prove that L(C, P) ⊆An implies C, P ⊆An.\nThe following proof, directly quoted from a sophomore term paper, is mathematically\ncorrect (except for a minor slip) but stylistically atrocious:\nL(C, P) ⊂An\nC ⊂L ⇒C ⊂An\nSpse p ∈P, p /∈An ⇒pi < pj for i < j\nc + p ∈L ⊂An\n... c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. An answer to the exercise",
+      "pageStart": 10,
+      "pageEnd": 11,
+      "target": "../sections/sec-002-an-answer-to-the-exercise.md",
+      "narrative": null,
+      "content": "An Answer\nHere is one way to complete the exercise in the previous section. (But please try to work\nit yourself before reading this.) Note that a few clauses have been inserted to help\nkeep the reader synchronized with the current goals and subgoals and strategies of the\nproof. Furthermore the notation (b1, . . . , bn) is used instead of (p1, . . . , pn), in the second\nparagraph below, to avoid confusion with formula (2).\nProof. Assume that L(C, P) ⊆An. Since C is always contained in L(C, P), we must\nhave C ⊆An; therefore only the condition P ⊆An needs to be veriﬁed.\nIf P is not contained in A",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Comments on student answers (1)",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "../sections/sec-003-comments-on-student-answers-1.md",
+      "narrative": null,
+      "content": "Excerpts from class, October 7\n[notes by TLL]\nOur ﬁrst serious business involved examining “the worst abusers of the ‘Don’t use symbols\nin titles’ rule.” Professor Knuth (hereafter known as Knuth) displayed a paper by Gauss\nthat had a long displayed formula in the title. He showed us a bibliography he’s preparing\nthat references not only that paper but another with even more symbols in the title.\n(Such titles make more than bibliographies diﬃcult; they make bibliographic data retrieval\nsystems and keyword-in-context produce all sorts of hiccups.)\nIn his bibliography Knuth has tried to keep his",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Comments on student answers (2)",
+      "pageStart": 13,
+      "pageEnd": 16,
+      "target": "../sections/sec-004-comments-on-student-answers-2.md",
+      "narrative": null,
+      "content": "Excerpts from class, October 9\n[notes by TLL]\n“I’m thinking about running a contest for the best Pascal program that is also a sonnet,”\nwas the one of the ﬁrst sentences out of Don’s mouth on the topic of the exact deﬁnition\nof “Mathematical Writing.”\nHe admitted that such a contest was “probably not the\nright topic for this course.” However, a program (presumably even an iambic pentameter\nprogram) is among the documents that he will accept as the course term paper.\nHe\nwill accept articles for professional journals, chapters of books or theses, term papers for\nother courses, computer programs,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/thm-sec-004-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 13,
+      "pageEnd": 16,
+      "target": "thm-sec-004-01.md",
+      "narrative": null,
+      "content": "Remember to place words between adjacent formulas. A particularly bad example",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Preparing books for publication (1)",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-005-preparing-books-for-publication-1.md",
+      "narrative": null,
+      "content": "Excerpts from class, October 12\n[notes by TLL]\nDon opened class by saying that up until now he has been criticizing our writing; now he\nwill show us what he does to his own. Perhaps apropos showing us his own writing he\nquoted Dijkstra: “A good teacher will teach his students the importance of style and how\nto develop their own style—not how to mimic his.”\nFirst he showed us a letter from Bob Floyd. The letter opened by saying ‘Don, Please stop\nusing so many exclamation points!’ and closed with at least ﬁve exclamation points. After\nreceiving this letter he looked in The Art of Computer Progra",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Preparing books for publication (2)",
+      "pageStart": 17,
+      "pageEnd": 20,
+      "target": "../sections/sec-006-preparing-books-for-publication-2.md",
+      "narrative": null,
+      "content": "programs that were improved by scrapping everything after six months and starting from\nscratch. He said that this exact approach was used at Burroughs on their Algol compiler\nin 1960 and the result was what Don considers to be one of the best computer programs\nhe has ever seen. On the limits of the usefulness of rewriting, he did say, “Any writing can\nbe improved. But eventually you have to put something out the door.”\nThe last part of class was spent discussing the font used in the coming book: Euler.\nThe Euler typeface was designed by Hermann Zapf (“probably the greatest living type\ndesigner",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Preparing books for publication (3)",
+      "pageStart": 20,
+      "pageEnd": 21,
+      "target": "../sections/sec-007-preparing-books-for-publication-3.md",
+      "narrative": null,
+      "content": "suggested\nZ x=a\nx=−∞\nf(x) dx\nbut Don pooh-poohed this.\nHe said that major writing projects each have their own style; you get to understand the\nstyle that’s appropriate as you write more and more of the book, just as novelists learn\nabout the characters they are creating as they develop a story. In Concrete Mathematics\nhe is learning how to use the idea of “graﬃti in the margin” as he writes more. One nice\napplication is to quote from the ﬁrst publications of important discoveries; thus famous\nmathematicians like Leibniz join the writers of 20th century graﬃti.\n§.\nExcerpts from class, October",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Handy reference books",
+      "pageStart": 21,
+      "pageEnd": 22,
+      "target": "../sections/sec-008-handy-reference-books.md",
+      "narrative": null,
+      "content": "typesetting systems is to over-use the form of fraction with a horizontal bar\n\u0000 1+x\ny\n\u0001\nrather than a slash\n\u0000(1 + x)/y\n\u0001\n. The stacked form can lead to tiny little numbers—\nespecially when they are used in exponents. One of the most common changes that\nmathematical copy editors make is to slash a mathematician’s fractions. (They even\nknow that they have to add parentheses when they do this.)\nExercises are some of the most diﬃcult parts of a book to write. Since an exercise\nhas very little context, ambiguity can be especially deadly; a bit of carefully chosen\nredundancy can be especially import",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Presenting algorithms",
+      "pageStart": 22,
+      "pageEnd": 24,
+      "target": "../sections/sec-009-presenting-algorithms.md",
+      "narrative": null,
+      "content": "boggling’ are explained.)\n5. Webster’s New Word Speller Divider. Don said that people who don’t spell well ﬁnd\nthis book to be quite useful. [I saw no indication that he actually uses it, though.]\n6. Roget’s Thesaurus. This book is a synonym dictionary. Don says that he owns two,\none for home and one for his Stanford oﬃce, and he uses them in many diﬀerent\nways: when he knows that a word exists but has forgotten it; when he wants to\navoid repetition; when he wants to deﬁne a new technical term or a new name for\na paper or program.\n7. Webster’s Dictionary of English Usage. A wonderful new (1989",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Literate Programming (1)",
+      "pageStart": 24,
+      "pageEnd": 28,
+      "target": "../sections/sec-010-literate-programming-1.md",
+      "narrative": null,
+      "content": "principles lead naturally to programs made up of modules that begin with text (informal\nexplanation) and ﬁnish with Pascal (formal explanation).\nThe WEB system allows a programmer to keep one source ﬁle that can produce either a\ntypesetting ﬁle or a programming language source ﬁle, depending on the transforming\nprogram used.\nMonday’s ﬁnal topic was the “blight on the industry”: user manuals. Don would like us\nto bring in some really stellar examples of bad user manuals. He tried to ﬁnd some of\nhis favorites but found that they had been improved (or hidden) when he wasn’t looking.\nWhile he coul",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Literate Programming (2)",
+      "pageStart": 28,
+      "pageEnd": 30,
+      "target": "../sections/sec-011-literate-programming-2.md",
+      "narrative": null,
+      "content": "Excerpts from class, October 23\n[notes by PMR]\nOne of the chief aspects of WEB is to encourage better programming, not just better expo-\nsition of programs. For example, many people say that about 25% of any piece of software\nshould be devoted to error handling and user guidance. But this will typically mean that\na subroutine might have 15 lines of ‘what to do if the data is faulty’ followed by one or\ntwo lines of ‘what to do in the normal course of events’. The subroutine then looks very\nmuch like an error-handling routine. This fails to motivate the writer to do a good job;\nhis heart just is",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. User manuals",
+      "pageStart": 30,
+      "pageEnd": 32,
+      "target": "../sections/sec-012-user-manuals.md",
+      "narrative": null,
+      "content": "as a kind of Truth in Naming. Verbs are for procedures, not data.\nThe last student had written a program to handle graph structures based on encounters\nbetween the characters in novels. He too had made the ”quote mistake”. The student gave\na nice characterization of the input and output of the program, using the typewriter font\nto illustrate data as it appears in a ﬁle.\nThis student also showed a bit of inconsistency in the use of ‘it’ and ‘we’ as the personiﬁ-\ncation of his program. We seem to be ﬁnding the same old faults over and over now, Don\nsaid, so perhaps that indicates that we have fo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Galley proofs",
+      "pageStart": 32,
+      "pageEnd": 33,
+      "target": "../sections/sec-013-galley-proofs.md",
+      "narrative": null,
+      "content": "the main ﬂaw was that the user was expected to realize that ‘up’ meant, in eﬀect, ‘go to\nthe previous message’; and ‘down’, ‘go to the next message’. To those unfamiliar with\nfull-screen editors, this mightn’t be obvious. There was a nice use of icons to describe\nscrolling up, down, left, or right though. One obscurity was the advice\nTHIS IS VISIBLE HERE\nBUT NOT HERE\nDon declared that he didn’t know what this was supposed to mean; it would be a lot better\nto say ‘Extra long messages can be seen if you make them move’.\nIt’s good to have plenty of comments like ‘Good luck!’ and ‘Enjoy!’ scattere",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Refereeing (1)",
+      "pageStart": 33,
+      "pageEnd": 36,
+      "target": "../sections/sec-014-refereeing-1.md",
+      "narrative": null,
+      "content": "Excerpts from class, October 30\n[notes by PMR]\nToday Don spoke about the refereeing process. A paper submitted to an academic journal\nis usually passed to one or more referees by the editor of the journal. Each referee is\nintended to be an expert in the relevant ﬁeld, and thus in a position to tell the editor\nwhether or not the paper merits publication. Don pointed out that many of us will one\nday ﬁnd our papers being subject to just this scrutiny; and some of us will certainly be\nasked to assess other people’s papers ourselves.\nDon talked about his now-famous research on “The Toilet Paper Pro",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Refereeing (2)",
+      "pageStart": 36,
+      "pageEnd": 38,
+      "target": "../sections/sec-015-refereeing-2.md",
+      "narrative": null,
+      "content": "Excerpts from class, November 2\n[notes by TLL]\nToday’s handout, “Hints for Referees” by D. Knuth (see §below), could have been\nsubtitled “Ask and ye shall receive.” Last Friday Don mentioned in class that he could\nﬁnd no copy of this document, but when he returned to his oﬃce immediately after class\nhe found it sitting on his desk. (To be truthful, he thinks this copy has gone through a\nfew revisions since it left his hands; he no longer recognizes the style of all the comments.)\nBefore demonstrating to us how highly he esteems referees and the lengths to which he\nwill go in order to get ref",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Hints for Referees",
+      "pageStart": 38,
+      "pageEnd": 39,
+      "target": "../sections/sec-016-hints-for-referees.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Illustrations (1)",
+      "pageStart": 39,
+      "pageEnd": 41,
+      "target": "../sections/sec-017-illustrations-1.md",
+      "narrative": null,
+      "content": "Excerpts from class, November 4\n[notes by PMR]\nToday, Don said, we are going to talk about the use of pictures and illustrations in math-\nematical writing, and about the problem of “getting across the feeling of complicated\nalgorithms.”\nBut ﬁrst, by popular demand, Don showed us his ﬁrst publication. This was a description\nof a system of weights and measures known as the Potrzebie System, which appeared in\nthe pages of MAD magazine in 1957. Any resemblance to the Metric System is purely\ncoincidental. It is an extremely natural and logical system, Don told us. For example,\nthe units of time wer",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Illustrations (2)",
+      "pageStart": 41,
+      "pageEnd": 42,
+      "target": "../sections/sec-018-illustrations-2.md",
+      "narrative": null,
+      "content": "Information by Tufte. He also recommended How to Lie with Statistics by Huﬀ, which\nadvises (for example) that if you would impress your populace with the dazzling success\nof the Five-Year Plan in increasing wheat production by 17%, then draw two sacks, the\nﬁrst 6 cm and the second 7 cm tall. The perceived increase, of course, corresponds to the\napparent volumes of the sacks, and 73 is 58% larger than 63. . . .\nDon referred to Terry Winograd’s book Language as a Cognitive Process. Algorithms for\nparsing English sentences are there illustrated as charts deﬁning augmented transition net-\nworks or",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/lem-sec-019-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 42,
+      "pageEnd": 45,
+      "target": "lem-sec-019-01.md",
+      "narrative": null,
+      "content": "There is a one-to-one correspondence between the set of all real numbers α and",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Homework: Subscripts and superscripts",
+      "pageStart": 42,
+      "pageEnd": 45,
+      "target": "../sections/sec-019-homework-subscripts-and-superscripts.md",
+      "narrative": null,
+      "content": "Excerpts from class, November 6\n[notes by TLL]\nWe spent the ﬁrst half of class examining the solutions to a homework assignment (see §\nbelow). Don says that the solutions were surprisingly good (see §).\nOne of the proofs described in that section contains illustrations in four colors. Don says\nthat color can be used eﬀectively in talks, but usually not in papers (for that matter,\nLeslie Lamport says that proofs should never be presented in talks, but only in papers).\nTechnical illustrations, even without four colors, cause no end of trouble: Don says that\nthe amount of work involved in pre",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/thm-sec-019-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 42,
+      "pageEnd": 45,
+      "target": "thm-sec-019-02.md",
+      "narrative": null,
+      "content": "Assume that ⟨Aα⟩α∈R is a family of countably inﬁnite subsets of R such that,",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/lem-sec-020-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 45,
+      "pageEnd": 49,
+      "target": "lem-sec-020-01.md",
+      "narrative": null,
+      "content": "There is a one-to-one correspondence between the set of all real numbers α and",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/lem-sec-020-03",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 45,
+      "pageEnd": 49,
+      "target": "lem-sec-020-03.md",
+      "narrative": null,
+      "content": "There is a one-to-one correspondence between the set of all real numbers α and",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Homework: Solutions",
+      "pageStart": 45,
+      "pageEnd": 49,
+      "target": "../sections/sec-020-homework-solutions.md",
+      "narrative": null,
+      "content": "Solutions to the Homework Assignment\nMost students pleased the instructor by handling this assignment rather well. Either you\nalready knew a lot about writing, or you have learned something this quarter; in any case\nthe exercise seems to have been good practice.\nSeveral answers or excerpts from answers are attached. First is Solution A, an unexpur-\ngated draft that was written by your instructor before handing out the assignment. The\nmain idea here is to “hold back” before enumerating the elements of a set; you can say that\nS is countable without writing S = {s1, s2, . . . }. This solution als",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/thm-sec-020-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 45,
+      "pageEnd": 49,
+      "target": "thm-sec-020-02.md",
+      "narrative": null,
+      "content": "Assume that there is an uncountable family of countable subsets Aα, one for",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/thm-sec-020-04",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 45,
+      "pageEnd": 49,
+      "target": "thm-sec-020-04.md",
+      "narrative": null,
+      "content": "Suppose that there exists a family of countably inﬁnite subsets of the reals R,",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Quotations",
+      "pageStart": 49,
+      "pageEnd": 51,
+      "target": "../sections/sec-021-quotations.md",
+      "narrative": null,
+      "content": "Excerpts from class, November 9\n[notes by PMR]\nQuotation . . . a writer expresses himself in quoting words that have been used\nbefore because they give his meaning better than he can give it himself, or because\nthey are beautiful or witty, or because he expects them to touch a chord of\nassociation in his readers, or because he wishes to show that he is learned and\nwell-read. Quotation due to the last motive is invariably ill-advised; the discerning\nreader detects it and is contemptuous, the undiscerning is perhaps impressed, but\neven then is at the same time repelled, pretentious quotation bei",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Scientiﬁc American Saga (1)",
+      "pageStart": 51,
+      "pageEnd": 53,
+      "target": "../sections/sec-022-scientiﬁc-american-saga-1.md",
+      "narrative": null,
+      "content": "sentiment). The God-in-details aphorism remains an orphan to this day.\nDon has found another quote that so well expresses his philosophy on the subject of error\nthat he is having it carved in slate by English stonecutters, to occupy pride of place in his\ngarden:\nThe road to wisdom? Well it’s plain\nand simple to express:\nerr\nand err\nand err again\nbut less\nand less\nand less.\nMention was also made of indexes for books. The Sears & Roebuck catalogue for 1897\ncontains the useful advice: “If you don’t ﬁnd it in the index, look very carefully through\nthe entire catalogue.” A British judge named Lord",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Scientiﬁc American Saga (2)",
+      "pageStart": 53,
+      "pageEnd": 56,
+      "target": "../sections/sec-023-scientiﬁc-american-saga-2.md",
+      "narrative": null,
+      "content": "exposition had not been clear enough.)\nThe next letter we saw was the cover letter for the, now re-edited, manuscript that Don sent\nback to Dennis Flanagan. He mentioned his extensive re-editing, stated that he appreciated\nsome aspects of the editing more than some others, and asked to see the galley proofs; he\nsaid viewing the proofs was especially important since there is “so much technical material\nthat is typographical in nature.”\nTwo weeks later Don got back the proofs and a letter. The letter argued successfully with\nsome of Don’s objections to the original editing job (they stuck by ‘th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Examples of good style",
+      "pageStart": 56,
+      "pageEnd": 59,
+      "target": "../sections/sec-024-examples-of-good-style.md",
+      "narrative": null,
+      "content": "Excerpts from class, November 16\n[notes by TLL]\nAfter a brief (but charming) musical prelude, Don demonstrated to us that we are not alone\nin being concerned with the mechanics of writing. He showed us four small publications\nthat touched on some of the humorous aspects of written rhetoric.\nWe brieﬂy viewed a Russell Baker column entitled “Block That That Cursor”; a “Peanuts”\ncomic strip with a punch line concerning comma placement; a quotation from the New York\nTimes (“Plagiarize creatively, but quotes can be dangerous if you don’t acknowledge the\nsource”); and an article by Richard Feynman i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Mary-Claire van Leunen on ‘hopefully’",
+      "pageStart": 59,
+      "pageEnd": 61,
+      "target": "../sections/sec-025-mary-claire-van-leunen-on-hopefully.md",
+      "narrative": null,
+      "content": "57]\n[58\n§. MARY-CLAIRE VAN LEUNEN ON ‘HOPEFULLY’]",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Herb Wilf on Mathematical Writing",
+      "pageStart": 61,
+      "pageEnd": 63,
+      "target": "../sections/sec-026-herb-wilf-on-mathematical-writing.md",
+      "narrative": null,
+      "content": "Excerpts from class, October 28\n[notes by TLL]\nClass opened as Don introduced today’s guest speaker: Professor Herbert Wilf. Professor\nWilf is on the faculty at the University of Pennsylvania but is spending his sabbatical year\nat Stanford.\nAs Wilf took the dais he pronounced this “a marvelous course.” (“Taken earlier in my\ncareer it would have saved me and the world a lot of grief—mostly me.”) The course\ntopic is one of daily concern for him; apart from writing his own papers he edits two\nvery diﬀerent journals: the American Mathematical Monthly (“The Monthly”) and the\nJournal of Algorithms.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Wilf’s ﬁrst extreme",
+      "pageStart": 63,
+      "pageEnd": 64,
+      "target": "../sections/sec-027-wilfs-ﬁrst-extreme.md",
+      "narrative": null,
+      "content": "61]\n§.\nFrom MathWorld\n[62",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Wilf’s other extreme",
+      "pageStart": 64,
+      "pageEnd": 68,
+      "target": "../sections/sec-028-wilfs-other-extreme.md",
+      "narrative": null,
+      "content": "[§. WILF’S OTHER EXTREME\n63]\n[64\n§. WILF’S OTHER EXTREME]\n[§. WILF’S OTHER EXTREME\n65]",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. JeﬀUllman on Getting Rich",
+      "pageStart": 68,
+      "pageEnd": 71,
+      "target": "../sections/sec-029-jeﬀullman-on-getting-rich.md",
+      "narrative": null,
+      "content": "Excerpts from class, November 18\n[notes by PMR]\n“No man but a blockhead ever wrote except for money.”\n— Samuel Johnson, quoted in Boswell’s Life of Samuel Johnson\nApril 5th, 1776\nToday we got an entirely diﬀerent perspective on the whole ball of wax. Don began his\nfortnight’s sabbatical by turning the stage over to one of Computer Science’s most proliﬁc\nauthors: Professor JeﬀUllman. A large crowd had gathered to hear Jeﬀ’s advice on “How\nto get rich by writing books”—an illustration of one of the principles of cover design, he\nsaid: Attract people with something that isn’t in the book at all.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Leslie Lamport on Writing Papers",
+      "pageStart": 71,
+      "pageEnd": 73,
+      "target": "../sections/sec-030-leslie-lamport-on-writing-papers.md",
+      "narrative": null,
+      "content": "Excerpts from class, November 20\n[notes by TLL]\nToday’s special guest lecturer was Leslie Lamport of DECSRC. Leslie, sporting a Mama’s\nBarbeque T-shirt (“WALK IN — PIG OUT”), took the stage and gave us a very active\nlecture. (He clearly believes in one of his own maxims: “You’ve got to be excited about\nwhat you are doing.”)\nThe ﬁrst thing Leslie told us was that he would restrict his advice to the writing of papers\n(not books). “I have one thing to say about writing a paper for publication: Don’t. The\nmarket is ﬂooded. Why add to the detritus?” After the appropriate dramatic pause, he\ncontinue",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Lamport’s handout on unnecessary prose",
+      "pageStart": 73,
+      "pageEnd": 74,
+      "target": "../sections/sec-031-lamports-handout-on-unnecessary-prose.md",
+      "narrative": null,
+      "content": "and to represent an author’s best eﬀort. He was pleased with some of the ﬁrst sentences\nfrom his own work and less pleased with others, but he was ecstatic about some of the\nﬁrst sentences he read us by T. S. Eliot or Allen Ginsberg. Thus it might be a good idea\nto ask ourselves: “What would T. S. have written, if he were writing this paper?”\nWhat characterizes a good ﬁrst sentence? Leslie says to “avoid passive wimpiness,” but\nto be simple and direct. “Get right down to business.” Of course, once you have hit your\nreaders in the gut with your ﬁrst sentence, you can’t let them down with your s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Lamport’s handout on styles of proof",
+      "pageStart": 74,
+      "pageEnd": 75,
+      "target": "../sections/sec-032-lamports-handout-on-styles-of-proof.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Nils Nilsson on Art and Writing",
+      "pageStart": 75,
+      "pageEnd": 79,
+      "target": "../sections/sec-033-nils-nilsson-on-art-and-writing.md",
+      "narrative": null,
+      "content": "Excerpts from class, November 23\n[notes by PMR]\nNils Nilsson, latest in our line-up of megastar guest speakers, spoke on the subject of “Art\nand Writing.” He began by showing us two photographs: Edward Weston’s print of a\nsnail-shell (strangely reminiscent of a human form), and Ansel Adams’s “Aspens in New\nMexico.” Having thus set the artistic mood, Nils went on to talk about what this has to\ndo with writing. Novels and plays are recognised as art; mathematical writing should also\nqualify, he said. Writing can be both art and communication; indeed, real communication\nhappens only when writing",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Mary-Claire van Leunen on Calisthenics (1)",
+      "pageStart": 79,
+      "pageEnd": 83,
+      "target": "../sections/sec-034-mary-claire-van-leunen-on-calisthenics-1.md",
+      "narrative": null,
+      "content": "who, if he had been in charge of decorating the Sistine Chapel, would have said:\n“That is a good fresco, Michelangelo, but I want a better fresco, and I want it by\ntomorrow morning.”\n— Dave Barry\n§.\nExcerpts from class, November 25\n[notes by TLL]\nDon opened class by introducing guest lecturer Mary-Claire van Leunen and by giving us\nthe title of her talk: “Calisthenics.” Mary-Claire opened her talk by telling us a story.\nMany years ago Mary-Claire was a frequent passenger on the Chicago bus system. The\nneighborhood where she boarded her #5 bus was a gathering spot for “bummy guys.”\nAll of the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Mary-Claire’s handout on Composition Exercises",
+      "pageStart": 83,
+      "pageEnd": 91,
+      "target": "../sections/sec-035-mary-claires-handout-on-composition-exercises.md",
+      "narrative": null,
+      "content": "81]\n[82\n§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES]\n[§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES\n83]\n[84\n§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES]\n[§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES\n85]\n[86\n§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES]\n[§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES\n87]\n[88\n§. MARY-CLAIRE’S HANDOUT ON COMPOSITION EXERCISES]",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Comments on student work",
+      "pageStart": 91,
+      "pageEnd": 95,
+      "target": "../sections/sec-036-comments-on-student-work.md",
+      "narrative": null,
+      "content": "Excerpts from class, November 30\n[notes by PMR]\nDuring the whole of a dull, dark, and soundless day in the autumn of the year,\nwhen the clouds hung oppressively low in the heavens, I had been passing alone,\non horseback, through a singularly dreary tract of country; and at length found\nmyself, as the shades of evening drew on, within view of the melancholy Terman\nEngineering building.\n— E. A. Poe (amended)\nDon, like Mary-Claire, scans the pages of The New Yorker for choice malapropisms to\nentertain us. In its columns the law ﬁrm of Choate, Hall, & Stewart had been rendered\nas Choate, Hall, Amp",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/ex-sec-037-01",
+      "types": [
+        "folio-assistant-core:Example",
+        "doco:Section"
+      ],
+      "kind": "example",
+      "title": "",
+      "pageStart": 95,
+      "pageEnd": 100,
+      "target": "ex-sec-037-01.md",
+      "narrative": null,
+      "content": "s of this kind of usage seem strange when written down (because we don’t use",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Mary-Claire van Leunen on Which vs. That",
+      "pageStart": 95,
+      "pageEnd": 100,
+      "target": "../sections/sec-037-mary-claire-van-leunen-on-which-vs-that.md",
+      "narrative": null,
+      "content": "We certainly need a space here: “. . . using 4.3(below) we derive . . . ”.\nSome authors have a disconcerting habit of using a lemma or theorem that is not proved\nuntil later on in the book. This can leave the reader wondering whether someone hasn’t\npulled a fast one on him (essentially by using a result to prove that same result). So make\nit quite clear to the reader that your proof structures do respect the necessary partial\nordering.\nUsing ties: TEX and other systems allow you to specify that certain blanks are not to\nbe used as line breaks. For example, put ties after the word ‘dominates’ i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Mary-Claire van Leunen on Calisthenics (2)",
+      "pageStart": 100,
+      "pageEnd": 102,
+      "target": "../sections/sec-038-mary-claire-van-leunen-on-calisthenics-2.md",
+      "narrative": null,
+      "content": "Excerpts from class, December 2 (continued)\n[notes by TLL]\nDuring the ﬁnal moments of class, Mary-Claire ﬁnally got to those intriguing books. They\nwere worth waiting for.\nFirst, she reminded us of “Franklin’s Exercise” from her previous lecture. She read us a\npassage from The Autobiography of Benjamin Franklin where Franklin mentions it:\nA question was once, somehow or other, started between Collins and me, of the\npropriety of educating the female sex in learning, and their abilities for study.\nHe was of opinion that it was improper, and that they were naturally unequal to\nit. I took the cont",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Computer aids to writing",
+      "pageStart": 102,
+      "pageEnd": 104,
+      "target": "../sections/sec-039-computer-aids-to-writing.md",
+      "narrative": null,
+      "content": "isn’t totally crazy—and that the exercises that she did give us are worth doing.\n§.\nExcerpts from class, December 4\n[notes by PMR]\n“All the oﬃcer patients in the ward were forced to censor letters written by all\nthe enlisted-men patients, who were kept in residence in wards of their own. It\nwas a monotonous job, and Yossarian was disappointed to learn that the lives of\nenlisted men were only slightly more interesting than the lives of oﬃcers. After\nthe ﬁrst day he had no curiosity at all.\nTo break the monotony, he invented\ngames. Death to all modiﬁers, he declared one day, and out of every l",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Rosalie Stemer on Copy Editing",
+      "pageStart": 104,
+      "pageEnd": 108,
+      "target": "../sections/sec-040-rosalie-stemer-on-copy-editing.md",
+      "narrative": null,
+      "content": "Twain didn’t think much of adjectives either.\nA companion program called diction operates on diﬀerent lines. It has an internal dic-\ntionary of 450 words and phrases that it deems ‘questionable’ and ﬂags them, inviting the\nwriter to ﬁnd an alternative way to express himself. For example, diction doesn’t like\nthe word ‘gratuitous’, and ﬂags its use as an error. Neither does it like the phrases ‘num-\nber of’ or ‘due to’. Don noted that copy editors generally prefer ‘because of’ to ‘due to’\nin ordinary writing, and perhaps diction is overlooking the mathematical usage: “This\ntheorem, due to Cauch",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Paul Halmos on Mathematical Writing",
+      "pageStart": 108,
+      "pageEnd": 114,
+      "target": "../sections/sec-041-paul-halmos-on-mathematical-writing.md",
+      "narrative": null,
+      "content": "Excerpts from class, December 9\n[notes by TLL]\nDon started class by introducing Paul Halmos. Paul is a distinguished author, a professor\nof mathematics at the University of Santa Clara, and a spicy and entertaining lecturer. As\nDon said, “He brings our program of guest speakers to a triumphant conclusion.”\nPaul started his lecture by wondering why we had called him here. “I don’t have anything\nnew to say,” he said. “What I had to say has already been majorized by Don and Mary-\nClaire.” He said that even the act of talking about mathematical writing was diﬃcult, by\ncomparison with the act of ta",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/knuth-larrabee-roberts-1988-mathematical-writing/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "§. Final truths",
+      "pageStart": 114,
+      "pageEnd": 119,
+      "target": "../sections/sec-042-final-truths.md",
+      "narrative": null,
+      "content": "of an exposition is rarely a straight line.” Branches and alternative threads must be woven\ntogether. Paul says he spends most of his writing time working on organization of the\nmaterial. He suggests that we look at Roget’s Thesaurus, an encyclopedia, a do-it-yourself\narticle, and a good textbook, for increasingly complex examples of non-linearly-organized\npresentations.\n“Do organize,” and “Do not distract.” Except that all rules are made to be broken. When\nyou want to jar your readers, Paul suggests that you distract them by changing your\nnotation, screaming ungrammatical sentences, or being",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

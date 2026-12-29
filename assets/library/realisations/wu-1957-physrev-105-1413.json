@@ -67,8 +67,19 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/724839b77f081d5691567e03e1b2a4a87e06c239/folio/quantum-observable-universe/predicted-spectra"
+    },
+    {
+     "path": "folio/quantum-observable-universe/sm-weak-force",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/724839b77f081d5691567e03e1b2a4a87e06c239/folio/quantum-observable-universe/sm-weak-force"
+    }
+   ]
   }
  },
  "source": {

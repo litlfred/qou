@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/def-antiparticle",
     "papers/quantum-observable-universe/blocks/def-labelled-mass-trace"
   ],
+  "cites": [
+    "references/lattes-muirhead-occhialini-powell1947"
+  ],
   "tags": [
     "pion",
     "meson",

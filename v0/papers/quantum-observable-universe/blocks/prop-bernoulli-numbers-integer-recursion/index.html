@@ -29,6 +29,10 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bernoulli-numbers-integer-recursion"
   ],
+  "cites": [
+    "references/arakawa-ibukiyama-kaneko2014",
+    "references/lovelace1843"
+  ],
   "tags": [
     "bernoulli-numbers",
     "todd-series",
@@ -76,6 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  2^n (2^n - 1)\, B'_n = d_n .</code></pre>
 <p><em>So <code class="language-math math-inline">2^n(2^n-1)B'_n</code> is an integer, and <code class="language-math math-inline">B'_n = \dfrac{d_n}{2^n(2^n - 1)}</code> for <code class="language-math math-inline">n \ge 1</code>.</em></p>
 <p>The first values are <code class="language-math math-inline">0, 1, 2, 0, -8, 0, 96, 0, -2176</code>. The integrality is classical. One has <code class="language-math math-inline">d_1 = 1</code> and <code class="language-math math-inline">d_n = 0</code> for odd <code class="language-math math-inline">n \ge 3</code>, and for <code class="language-math math-inline">k \ge 1</code> the integer <code class="language-math math-inline">d_{2k}</code> is <code class="language-math math-inline">(-1)^{k-1}\,2k</code> times the <code class="language-math math-inline">k</code>-th tangent number, the coefficient of <code class="language-math math-inline">\frac{x^{2k-1}}{(2k-1)!}</code> in <code class="language-math math-inline">\tan x</code>. The recursion uses no division. It computes in <code class="language-math math-inline">\mathbb{Z}</code> the numerators of the <code class="language-math math-inline">B'_n</code> over the denominators <code class="language-math math-inline">2^n(2^n-1)</code>, and one division at the end gives <code class="language-math math-inline">B'_n</code>. So the denominators of the coefficients in <a href="../../../../../en/quantum-observable-universe/#prop:q-pochhammer-todd-expansion">the Todd expansion of the <code class="language-math math-inline">q</code>-Pochhammer product</a> divide <code class="language-math math-inline">n!\,2^n(2^n-1)</code> for <code class="language-math math-inline">n \ge 1</code>, apart from the factor <code class="language-math math-inline">m^{n-2}</code>.</p>
+<p><strong>Historical note.</strong> Seki Takakazu found the Bernoulli numbers independently, probably at the same time as Jacob Bernoulli or earlier <span class="cite" data-keys="arakawa-ibukiyama-kaneko2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/arakawa-ibukiyama-kaneko2014/">Arakawa et al. 2014</a>]</span>. Both accounts were printed after their authors' deaths, in 1712 and 1713. Note G, published by Ada Lovelace in 1843, sets out a program for these numbers on Babbage's Analytical Engine <span class="cite" data-keys="lovelace1843">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lovelace1843/">Lovelace 1843</a>]</span>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -88,6 +93,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>An integer recursion for the Bernoulli numbers</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-divided-power-generating-functions</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bernoulli-numbers-integer-recursion</dd>
+<dt>cites</dt><dd><ul><li>references/arakawa-ibukiyama-kaneko2014</li><li>references/lovelace1843</li></ul></dd>
 <dt>tags</dt><dd><ul><li>bernoulli-numbers</li><li>todd-series</li><li>integrality</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.QBeta.ToddDilogExpansion.bernoulli_integer_recursion_every_item</dd>
 <dt>text</dt><dd>bernoulli-numbers-integer-recursion.md</dd>

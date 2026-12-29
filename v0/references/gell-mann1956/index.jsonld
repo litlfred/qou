@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/gell-mann1956",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "The interpretation of the new particles as displaced charge multiplets",
+  "dcterms:creator": [
+    "Gell-Mann, M."
+  ],
+  "dcterms:issued": "1956",
+  "dcterms:isPartOf": "Il Nuovo Cimento",
+  "bibo:volume": "4",
+  "bibo:issue": "S2",
+  "bibo:pages": "848-866",
+  "bibo:doi": "10.1007/BF02748000",
+  "dcterms:identifier": "https://doi.org/10.1007/BF02748000"
+}

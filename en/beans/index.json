@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1552,
+      "count": 1551,
       "unit": "open beans"
     }
   },
@@ -30797,7 +30797,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-06T19:24:56Z",
-      "updatedAt": "2026-12-27T20:23:29Z",
+      "updatedAt": "2026-12-29T19:40:00Z",
       "preview": "Single work item for the MISSING SYMMETRY (isospin / asymmetry) term in the binding model behind composite beta Q. Written 2026-12-06 by thread \"Trace origin of each binding term\". Scope (a) diagnostics throughout: nothing wired, nothing Derived, every score a Conditional comparison with a decoy null. Related beans: qou-r6r0 (pairing), qou-h1e0 (strong part short), qou-o16c (asymmetry about half),",
       "file": "beans/defs/qou-8d6i--gap-missing-isospin-symmetry-term-in-binding-full.md",
       "page": "qou-8d6i/"
@@ -38824,14 +38824,14 @@
     {
       "id": "qou-as5z",
       "title": "α_s(M_Z) −2.37σ comes from the published arm's thresholds and its 2L/4L averaging, not from Λ^(3)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-27T18:25:00Z",
-      "updatedAt": "2026-12-29T09:10:00Z",
+      "updatedAt": "2026-12-29T19:18:34Z",
       "preview": "## What\nScored row \"Strong coupling α_s(M_Z)\" (Selected, ACCURACY.md [18]): 0.115863, −2.37σ. The producer is `computations/standard_model/strong_coupling_upward_rg_probe.py`, arm `dressed_pure_q0_thresholds`.\n\n## Finding (preregistered 775fe848d8, result 7d8dc1c867, `computations/probes/alpha_s/PREREGISTRATION.md`)\n- Λ^(3) = 327.34 MeV is −0.27σ against FLAG, so the pull is not in the anchor.\n- T",
       "file": "beans/defs/qou-as5z--alpha-s-mz-pull-is-the-published-arm-transport-choices.md",
       "page": "qou-as5z/"
@@ -53640,8 +53640,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T16:40:00Z",
-      "updatedAt": "2026-12-29T19:05:00Z",
-      "preview": "**State (2026-12-29 19:05Z).** Branch `claude/empty-strand-notation-2026-12-29`, head `0c438315cef`, with main `d57512ef7c4` merged (PR 21542 included) and every page converted. KG check passes. No PR yet; the owner has approved it, and the merge manager merges it. Rulings are in `docs/coordination/owner-rulings.md` on the branch (13:28Z, 13:44Z, 15:21Z). PR 21537 is closed in favour of this branc",
+      "updatedAt": "2026-12-29T20:20:00Z",
+      "preview": "**Handed over 2026-12-29 20:20Z (owner: \"agent taking over\"). No PR is open.** The owner has approved one PR for this work; the merge manager merges it. PR 21537 is closed in favour of this branch.\n\n**Branch** `claude/empty-strand-notation-2026-12-29`, head `0e6a1b2dd88`, main merged up to `d57512ef7c4`. KG check passes. Rulings: `docs/coordination/owner-rulings.md` on the branch (13:28Z, 13:44Z, ",
       "file": "beans/defs/qou-estr--empty-strand-and-unknot-notation.md",
       "page": "qou-estr/"
     },
@@ -63655,7 +63655,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-29T18:59:47Z",
+      "updatedAt": "2026-12-29T20:19:29Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -69612,8 +69612,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T11:22:24Z",
-      "updatedAt": "2026-12-22T11:22:24Z",
-      "preview": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/11077 (#11077). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence.",
+      "updatedAt": "2026-12-29T20:30:00Z",
+      "preview": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/11077 (#11077). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence.\n\n2026-12-29 (thread 'Derive the isospin symmetry term', PR #21597): the contact-graph route gives the classical T(T+1)/A law e",
       "file": "beans/defs/qou-jlyg--binding-gaps-what-each-needs-the-ruled-bond-letter.md",
       "page": "qou-jlyg/"
     },
@@ -90839,6 +90839,21 @@
       "page": "qou-pvem/"
     },
     {
+      "id": "qou-pvfg",
+      "title": "Does the degree-four gravity form on the frame come from the volume form of V?",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-x2v3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-29T20:20:00Z",
+      "updatedAt": "2026-12-29T20:20:00Z",
+      "preview": "**Not started.** Left over from bean qou-vact (PR #21579, merged). No owner decision yet; ask before any page change.\n\n**Question.** The gravity action, read as a form of degree four on the frame V ⊗ V^∨ with two of its slots filled by the curvature, looks like a volume form. Is it built from the volume form of V? If so, `thm:volume-form-stationary` applies to it. The connection stays an extra cho",
+      "file": "beans/defs/qou-pvfg--palatini-form-from-volume-form-of-v.md",
+      "page": "qou-pvfg/"
+    },
+    {
       "id": "qou-pvsb",
       "title": "rem:golden-ratio-degeneration is false: E_q is smooth at q = 1/φ²",
       "status": "completed",
@@ -99675,8 +99690,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T18:05:00Z",
-      "updatedAt": "2026-12-29T18:50:00Z",
-      "preview": "**Pull request.** PR #21572 (branch `claude/strands-of-degree-k-2026-12-29`, base main; contains #21515 and #21557). Draft: five results have a step proved by hand, listed in its text. No merge grant.\n\n**Owner rulings** (rows in `docs/coordination/owner-rulings.md` on the branch): \"Say it in S0\" 17:36:31Z, \"Noetherian\" 17:37:59Z (the length-two ring), \"Yes, use these three\" 17:57:18Z, N1 for \"Each",
+      "updatedAt": "2026-12-29T19:36:00Z",
+      "preview": "**Pull request.** PR #21572 (branch `claude/strands-of-degree-k-2026-12-29`, base main; contains #21515 and #21557). Merged 2026-12-29 19:36Z: every step is in Lean. No merge grant.\n\n**Owner rulings** (rows in `docs/coordination/owner-rulings.md` on the branch): \"Say it in S0\" 17:36:31Z, \"Noetherian\" 17:37:59Z (the length-two ring), \"Yes, use these three\" 17:57:18Z, N1 for \"Each fundamental strand",
       "file": "beans/defs/qou-sdgk--strands-of-degree-k-and-the-three-noether-axioms.md",
       "page": "qou-sdgk/"
     },
@@ -100071,7 +100086,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T13:38:29Z",
-      "updatedAt": "2026-12-29T19:15:00Z",
+      "updatedAt": "2026-12-29T19:28:41Z",
       "preview": "Lead from qou-j0m5 (owner: \"Pursue leads\", 2026-12-04). Related: qou-jbnv (one B3(C) radiative factor for Ft and tau_n).\n\nWhat is done (PR pending): the OUTER correction is model-side. neutron_outer_rc_and_ft_ratio_probe.py computes Sirlin's g(E,E_m) with the model alpha and recoil endpoint; spectrum average (alpha/2pi) gbar = 0.015035062 (CMS 2019 eq. 17: 0.015035). Lean: QOU/StandardModel/Neutro",
       "file": "beans/defs/qou-serz--research-derive-the-inner-gamma-w-box-delta-rv-and.md",
       "page": "qou-serz/"
@@ -100968,17 +100983,32 @@
     {
       "id": "qou-sm3a",
       "title": "Define the Standard Model by three axioms: Strands, Matter, Generations",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-x2v3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T16:40:00Z",
-      "updatedAt": "2026-12-29T18:20:00Z",
-      "preview": "Owner taps 2026-12-29: \"Yes, three axioms\" (16:04Z), \"Yes, and test it for W3\" (16:06Z), \"Keep W3 as it is\" (16:31Z), \"Say it in S0\" (17:36Z, W has degree three as an open assumption), \"Yes, use the short S1\" (17:45Z). The first covers opening one PR once the axiom split has landed; the merge is a separate question.\n\n**Branch:** `claude/standard-model-axioms-2026-12-29` (299bc99066), pushed, no PR",
+      "updatedAt": "2026-12-29T20:20:00Z",
+      "preview": "Owner taps 2026-12-29: \"Yes, three axioms\" (16:04Z), \"Yes, and test it for W3\" (16:06Z), \"Keep W3 as it is\" (16:31Z), \"Say it in S0\" (17:36Z, W has degree three as an open assumption), \"Yes, use the short S1\" (17:45Z). The first covers opening one PR once the axiom split has landed; the merge is a separate question.\n\n**Branch:** `claude/standard-model-axioms-2026-12-29` (6807ab9bc6), [PR #21578](h",
       "file": "beans/defs/qou-sm3a--standard-model-by-three-axioms.md",
       "page": "qou-sm3a/"
+    },
+    {
+      "id": "qou-sm3f",
+      "title": "Standard Model axioms: what is not in Lean, and two results without independent review",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-x2v3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-29T20:20:00Z",
+      "updatedAt": "2026-12-29T20:20:00Z",
+      "preview": "Left open by qou-sm3a. The definition (`def:standard-model`, axioms S0, S1, S2) is in `main` with [PR #21578](https://github.com/litlfred/qou/pull/21578). Nobody is working on these items.\n\n- [ ] Independent review of `prop:sm-pair-terms` and `prop:sm-constituents-complete` against their Lean. The last agreement verdicts are the authoring agent's own.\n- [ ] The Lean `Axioms` structure (`QOU/Standa",
+      "file": "beans/defs/qou-sm3f--standard-model-axioms-lean-gaps-and-review.md",
+      "page": "qou-sm3f/"
     },
     {
       "id": "qou-sm5m",
@@ -110344,8 +110374,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T16:38:00Z",
-      "updatedAt": "2026-12-29T16:38:00Z",
-      "preview": "**Status 2026-12-29 16:38Z: approved, not started, on hold.** No branch or PR exists yet.\n\nChapters: gravity-spacetime, fluid-dynamics, stochastic-mechanics, information-theory, measurement-observation. 290 of 384 blocks move to Volume I; 94 go to the matching Volume II chapters.\n\n- **Plan:** https://claude.ai/artifact/UTopJnQH21z3V6DJCeM88r\n- **Per-block data:** project files, `volume-reorg-2026-",
+      "updatedAt": "2026-12-29T20:20:00Z",
+      "preview": "**Status 2026-12-29 20:20Z: handed over; nobody is working on this now** (owner, 20:18Z: \"agent taking over. stand down.\"). Step 1 is done: PR 21590 merged to main at 19:23Z. No branch or PR is open. The large moves have not started; they wait for the notation PR (see Waits on).\n\n**To pick up:** read the plan linked below, then re-run the dependency check on the new main. The per-block data predat",
       "file": "beans/defs/qou-v5c1--move-five-chapters-general-theory-to-volume-i.md",
       "page": "qou-v5c1/"
     },
@@ -110669,14 +110699,14 @@
     {
       "id": "qou-vact",
       "title": "Volume form as a stationary action; relation to the canonical action and N28",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-x2v3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T18:20:00Z",
-      "updatedAt": "2026-12-29T18:20:00Z",
+      "updatedAt": "2026-12-29T20:14:00Z",
       "preview": "**Asked.** Owner, 2026-12-29 17:58Z and 18:00Z (\"prove thm -- makes a stationary action principle well defined\"), 18:01Z (all mixed derivatives, recursively on successive quotients).\n\n**Done.**\n- Theorem and proof: note `volume-form-action-2026-12-29/note.md` in the project files; Lean `VolumeFormAction.lean` beside it and on branch `claude/volume-form-action-2026-12-29` (Lean 4.35, no sorry). Tow",
       "file": "beans/defs/qou-vact--volume-form-stationary-action.md",
       "page": "qou-vact/"
@@ -112732,7 +112762,7 @@
     {
       "id": "qou-vwl3",
       "title": "One model with V, W and L: the axioms are consistent",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-x2v3",
@@ -112740,7 +112770,7 @@
       "blockedBy": [],
       "createdAt": "2026-12-29T18:20:00Z",
       "updatedAt": "2026-12-29T18:20:00Z",
-      "preview": "**Asked by** the owner, \"Both A and B\", 2026-12-29T18:05:47Z.\n\n**Done (by hand, not in Lean).** All comodules of `O_q(SU(2)) ⊗ O_q(SU(3)) ⊗ Q[z, 1/z]` at `q = 64`, with charges `m`, `n` crossing by `2^(mn)`, satisfy Time, Frame, N0, N2, W0 to W3, S0, S1 and S2. N1 depends on its reading.\n\n**Rulings (owner's taps).** \"Each fundamental strand\", 2026-12-29T18:17:00Z: N1 speaks about each fundamental ",
+      "preview": "**Asked by** the owner, \"Both A and B\", 2026-12-29T18:05:47Z.\n\n**Done (by hand, not in Lean).** All comodules of `O_q(SU(2)) ⊗ O_q(SU(3)) ⊗ Q[z, 1/z]` at `q = 64`, with charges `m`, `n` crossing by `2^(mn)`, satisfy Time, Frame, N0, N2, W0 to W3, S0, S1 and S2. N1 holds as the owner settled it (rulings below).\n\n**Rulings (owner's taps).** \"Each fundamental strand\", 2026-12-29T18:17:00Z: N1 speaks ",
       "file": "beans/defs/qou-vwl3--one-model-with-v-w-and-l.md",
       "page": "qou-vwl3/"
     },
@@ -131988,14 +132018,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 21,
-        "total": 895,
-        "closed": 758,
+        "total": 897,
+        "closed": 760,
         "open": 137,
-        "inProgress": 99,
-        "todo": 32,
+        "inProgress": 96,
+        "todo": 35,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.846927374301676,
+        "share": 0.8472686733556298,
         "page": "qou-5vkl/"
       },
       {
@@ -132015,8 +132045,8 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 60,
-    "openTotal": 1551,
+    "orphanOpen": 59,
+    "openTotal": 1550,
     "coveredOpen": 1484,
     "duplicateIds": 2
   }

@@ -12,7 +12,7 @@
   ],
   "label": "def:antiparticle-mass-readout",
   "kind": "definition",
-  "title": "Antiparticle mass readout (read at $q^{-1}$)",
+  "title": "Antiparticle mass readout (mirror picture at $q^{-1}$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/def-antiparticle",
@@ -23,13 +23,12 @@
     "mass",
     "antiparticle",
     "cpt",
-    "named-choice",
-    "conditional"
+    "mirror"
   ],
   "defines": [
     "antiparticle-mass-readout"
   ],
-  "leanRef": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout",
+  "leanRef": "qou:QOU.StandardModel.AntiparticleDual.massDual_eq_mirror_at_inverse",
   "text": "antiparticle-mass-readout.md",
   "provenance": "authored"
 }

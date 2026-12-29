@@ -24,7 +24,12 @@
   "kind": "definition",
   "title": "Quantum Universe",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
+    "papers/quantum-observable-universe/blocks/def-universal-frame"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-strands-determine-aether",
+    "papers/quantum-observable-universe/blocks/prop-quantum-universe-exists"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2"
@@ -37,9 +42,10 @@
     "quantum"
   ],
   "defines": [
-    "quantum-universe"
+    "quantum-universe",
+    "chosen-frame"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.ThreeAxiomUniverse",
+  "leanRef": "qou:QOU.Core.FunctorialModels.StrandUniverse",
   "text": "quantum-universe.md",
   "leanSource": "quantum-universe.lean",
   "provenance": "authored"
@@ -76,13 +82,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-quantum-universe</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">en/quantum-observable-universe/#def:quantum-universe</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.1.19</span> <strong>Quantum Universe.</strong> A <strong><dfn class="defterm" id="term-quantum-universe">quantum universe</dfn></strong> is a pair <code class="language-math math-inline">(\mathbf{C}, A)</code> of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a> <code class="language-math math-inline">\mathbf{C}</code>, with braiding <code class="language-math math-inline">\beta_{X,Y} \colon X \otimes Y \to Y \otimes X</code>, and a Hopf object <code class="language-math math-inline">A</code> of <code class="language-math math-inline">\mathbf{C}</code>, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>, that satisfies three axioms.</p>
+<p><span class="fa-block-kind">Definition I.1.20</span> <strong>Quantum Universe.</strong> A <strong><dfn class="defterm" id="term-quantum-universe">quantum universe</dfn></strong> is a pair <code class="language-math math-inline">(\mathbf{C}, A)</code> of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a> <code class="language-math math-inline">\mathbf{C}</code>, with braiding <code class="language-math math-inline">\beta_{X,Y} \colon X \otimes Y \to Y \otimes X</code>, and a Hopf object <code class="language-math math-inline">A</code> of <code class="language-math math-inline">\mathbf{C}</code>, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>, that satisfies two axioms, Time and Frame. Here <code class="language-math math-inline">\varnothing</code> is the unit object of <code class="language-math math-inline">\otimes</code>, the empty strand, written like the empty knot, with <code class="language-math math-inline">\varnothing \otimes X = X = X \otimes \varnothing</code> up to the structure isomorphisms of <code class="language-math math-inline">\mathbf{C}</code>.</p>
 <ol>
-<li><strong>(Time)</strong> <code class="language-math math-inline">\mathbf{C}</code> has a <strong>time operator</strong>: isomorphisms <code class="language-math math-inline">T_X \colon X \to X</code>, natural in <code class="language-math math-inline">X</code>, with <code class="language-math math-inline">T_{\mathbf{1}} = \mathrm{id}</code> and</li>
+<li><strong>(Time)</strong> <code class="language-math math-inline">\mathbf{C}</code> has a <strong>time operator</strong>: isomorphisms <code class="language-math math-inline">T_X \colon X \to X</code>, natural in <code class="language-math math-inline">X</code>, with</li>
 </ol>
 <pre><code class="language-math math-display">  T_{X \otimes Y} \;=\; M_{X,Y} \circ (T_X \otimes T_Y), \qquad M_{X,Y} \;=\; \beta_{Y,X} \circ \beta_{X,Y} .</code></pre>
 <p>The time of a pair is the time of its parts and of their meeting <code class="language-math math-inline">M_{X,Y}</code>.
-2. <strong>(Frame)</strong> Every object <code class="language-math math-inline">X</code> is seen through the aether: there are coassociative and counital coactions <code class="language-math math-inline">\delta_X \colon X \to A \otimes X</code>, natural in <code class="language-math math-inline">X</code>,</p>
+2. <strong>(Frame)</strong> Every object <code class="language-math math-inline">X</code> is seen through the aether: <code class="language-math math-inline">A</code> has a <a href="../../../../../en/quantum-observable-universe/#def:universal-frame">universal frame</a> <code class="language-math math-inline">\delta_X \colon X \to A \otimes X</code>, natural in <code class="language-math math-inline">X</code>,</p>
 <div class="fa-tex"><a id="eq:qu-frame-coaction-naturality"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/quantum-universes/rendered/quantum-universe-0.svg" alt="\begin{equation}\label{eq:qu-frame-coaction-naturality}
 \begin{tikzcd}[row sep=2.5em, column sep=4em]
   X \ar[r, &quot;\delta_X&quot;] \ar[d, &quot;f&quot;']
@@ -92,15 +98,22 @@ addEventListener("DOMContentLoaded", () => {
   &amp; A \otimes Y
 \end{tikzcd}
 \end{equation}" loading="lazy"></div>
-<ol start="3">
-<li><strong>(Haar)</strong> <code class="language-math math-inline">A</code> has an invariant integral <code class="language-math math-inline">\int \colon A \to \mathbf{1}</code>: <code class="language-math math-inline">(\mathrm{id}_A \otimes \int) \circ \Delta = \eta \circ \int</code>, and <code class="language-math math-inline">\int \circ\, \eta</code> is invertible. Write <code class="language-math math-inline">\int ab</code> for the pairing <code class="language-math math-inline">\int \circ\, \mu \colon A \otimes A \to \mathbf{1}</code>. Exchanging <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> costs one turn of time, and time may be moved from one factor to the other:</li>
-</ol>
-<pre><code class="language-math math-display">  \textstyle\int \circ\, \mu \circ \beta_{A,A} \circ (T_A \otimes \mathrm{id}_A) \;=\; \int \circ\, \mu, \qquad\qquad \int (Ta)\,b \;=\; \int a\,(Tb).</code></pre>
-<p>Here a <em>Hopf object</em> has an associative unital product <code class="language-math math-inline">(\mu, \eta)</code>, a coassociative counital coproduct <code class="language-math math-inline">(\Delta, \varepsilon)</code> with <code class="language-math math-inline">\Delta</code> and <code class="language-math math-inline">\varepsilon</code> multiplicative for the braided product on <code class="language-math math-inline">A \otimes A</code>, and an antipode <code class="language-math math-inline">S</code>. In the literature the time operator is called the <em>twist</em>, and <code class="language-math math-inline">\mathbf{C}</code> with <code class="language-math math-inline">T</code> a <em>balanced</em> category <span class="cite" data-keys="joyal1993">[<a href="../../../../../en/folio-assistant-core/bibliography/references/joyal1993/">Joyal and Street 1993</a>]</span>. The integral is written <code class="language-math math-inline">\int_A</code> when the aether has to be named.</p>
-<p>The frame and the pairing together give the <strong>convolution action</strong></p>
+<p>and the operations of <code class="language-math math-inline">A</code> are the ones that the frame determines: <code class="language-math math-inline">\Delta</code> is looking twice, <code class="language-math math-inline">\varepsilon</code> is not looking, and <code class="language-math math-inline">\mu</code> is looking at a pair,</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  (\mathrm{id}_A \otimes \delta_X) \circ \delta_X &#x26;= (\Delta \otimes \mathrm{id}_X) \circ \delta_X, \qquad (\varepsilon \otimes \mathrm{id}_X) \circ \delta_X = \mathrm{id}_X, \\
+  \delta_{X \otimes Y} &#x26;= (\mu \otimes \mathrm{id}_{X \otimes Y}) \circ (\mathrm{id}_A \otimes \beta_{X,A} \otimes \mathrm{id}_Y) \circ (\delta_X \otimes \delta_Y).
+\end{aligned}</code></pre>
+<p>Here a <em>Hopf object</em> has an associative unital product <code class="language-math math-inline">(\mu, \eta)</code>, a coassociative counital coproduct <code class="language-math math-inline">(\Delta, \varepsilon)</code> with <code class="language-math math-inline">\Delta</code> and <code class="language-math math-inline">\varepsilon</code> multiplicative for the braided product on <code class="language-math math-inline">A \otimes A</code>, and an antipode <code class="language-math math-inline">S</code>. In the literature the time operator is called the <em>twist</em>, and <code class="language-math math-inline">\mathbf{C}</code> with <code class="language-math math-inline">T</code> a <em>balanced</em> category <span class="cite" data-keys="joyal1993">[<a href="../../../../../en/folio-assistant-core/bibliography/references/joyal1993/">Joyal and Street 1993</a>]</span>. The empty strand has no time, <code class="language-math math-inline">T_{\varnothing} = \mathrm{id}</code>. This follows from the rule for a pair: nothing meets the empty strand, <code class="language-math math-inline">M_{\varnothing,\varnothing} = \mathrm{id}</code>, so naturality for <code class="language-math math-inline">\varnothing \otimes \varnothing \cong \varnothing</code> gives <code class="language-math math-inline">T_{\varnothing} = T_{\varnothing} \circ T_{\varnothing}</code>, and <code class="language-math math-inline">T_{\varnothing}</code> is invertible.</p>
+<p>So the category leaves <a href="../../../../../en/quantum-observable-universe/#prop:strands-determine-aether">no choice in the aether or in its operations</a>. It also fixes what it costs to exchange two elements of <code class="language-math math-inline">A</code>: one turn of time. For every map <code class="language-math math-inline">f \colon A \to \varnothing</code>,</p>
+<pre><code class="language-math math-display">  f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A) \;=\; f \circ \mu . \tag{1}</code></pre>
+<p><strong>Pairings and integrals.</strong> A <strong>pairing</strong> of <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code> is any map <code class="language-math math-inline">e \colon X \otimes Y \to \varnothing</code>. An <strong>invariant integral</strong> on <code class="language-math math-inline">A</code> is a map <code class="language-math math-inline">\int \colon A \to \varnothing</code> with</p>
+<pre><code class="language-math math-display">  (\mathrm{id}_A \otimes \textstyle\int) \circ \Delta \;=\; \eta \circ \int \;=\; (\int \otimes\, \mathrm{id}_A) \circ \Delta .</code></pre>
+<p>It gives the pairing <code class="language-math math-inline">\int ab</code>, that is, <code class="language-math math-inline">\int \circ\, \mu \colon A \otimes A \to \varnothing</code>. The integral is written <code class="language-math math-inline">\int_A</code> when the aether has to be named. A quantum universe need not have an integral. Results that use one say so, and <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">observability</a> asks for one.</p>
+<p><strong>Chosen frames.</strong> Several constructions need less. A pair <code class="language-math math-inline">(\mathbf{C}, A)</code> is a <strong><dfn class="defterm" id="term-chosen-frame">quantum universe with a chosen frame</dfn></strong> if <code class="language-math math-inline">\mathbf{C}</code> has a time operator, <code class="language-math math-inline">A</code> is a Hopf object, and the <code class="language-math math-inline">\delta_X</code> are any coassociative and counital coactions of <code class="language-math math-inline">A</code>, natural in <code class="language-math math-inline">X</code> but not necessarily universal. Every quantum universe is one.</p>
+<p>A frame and an integral together give the <strong>convolution action</strong></p>
 <pre><code class="language-math math-display">  \mathrm{act}_X \;:=\; \lambda_X \circ (\textstyle\int \circ\, \mu \otimes \mathrm{id}_X) \circ \alpha_{A,A,X}^{-1} \circ (\mathrm{id}_A \otimes \delta_X) \colon A \otimes X \longrightarrow X,</code></pre>
 <p>which is natural in <code class="language-math math-inline">X</code> because <code class="language-math math-inline">\delta</code> is.</p>
-<p>No ring, linearity, kernel or dual is assumed. The <a href="../../../../../en/quantum-observable-universe/#rem:quantum-universe-axiom-motivation">reasons for the axioms</a>, <a href="../../../../../en/quantum-observable-universe/#prop:haar-integral-facts">what follows about the integral</a>, <a href="../../../../../en/quantum-observable-universe/#prop:left-trace-equals-right-trace">the equality of the two traces</a> and the <a href="../../../../../en/quantum-observable-universe/#rem:calculus-dictionary">translation into ordinary calculus</a> are stated separately, and so are the <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">models</a> <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> over a commutative ring.</p>
+<p>No ring, linearity, kernel, integral or dual is assumed. The <a href="../../../../../en/quantum-observable-universe/#rem:quantum-universe-axiom-motivation">reasons for the axioms</a>, <a href="../../../../../en/quantum-observable-universe/#prop:haar-integral-facts">facts about integrals</a>, <a href="../../../../../en/quantum-observable-universe/#prop:left-trace-equals-right-trace">the equality of the two traces</a> and the <a href="../../../../../en/quantum-observable-universe/#rem:calculus-dictionary">translation into ordinary calculus</a> are stated separately, and so are the <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">models</a> <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> over a commutative ring.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -111,12 +124,13 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:quantum-universe</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Quantum Universe</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-rigid-monoidal-category</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-rigid-monoidal-category</li><li>papers/quantum-observable-universe/blocks/def-universal-frame</li></ul></dd>
+<dt>foreshadows</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-strands-determine-aether</li><li>papers/quantum-observable-universe/blocks/prop-quantum-universe-exists</li></ul></dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-quantum-universe-su2</dd>
 <dt>cites</dt><dd>references/joyal1993</dd>
 <dt>tags</dt><dd><ul><li>category-theory</li><li>quantum</li></ul></dd>
-<dt>defines</dt><dd>quantum-universe</dd>
-<dt>leanRef</dt><dd>qou:QOU.Core.FunctorialModels.ThreeAxiomUniverse</dd>
+<dt>defines</dt><dd><ul><li>quantum-universe</li><li>chosen-frame</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.FunctorialModels.StrandUniverse</dd>
 <dt>text</dt><dd>quantum-universe.md</dd>
 <dt>leanSource</dt><dd>quantum-universe.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

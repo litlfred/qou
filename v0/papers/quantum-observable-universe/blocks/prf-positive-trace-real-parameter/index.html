@@ -27,6 +27,9 @@
     "papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
+  "cites": [
+    "references/bunyakovsky1859"
+  ],
   "leanRef": "qou:QOU.MathlibExt.TemperleyLiebMarkov.positive_trace_and_real_parameter",
   "text": "positive-trace-real-parameter-proof.md",
   "provenance": "authored"
@@ -81,7 +84,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>The matrices of the generators are symmetric with real entries. So the matrix of <code class="language-math math-inline">x^*</code> is the conjugate transpose of the matrix of <code class="language-math math-inline">x</code>, and</p>
 <pre><code class="language-math math-display">  \mathrm{tr}(x^* x) = \sum_{\tau} \delta^{-n} w(\tau) \sum_{\sigma} \overline{x_{\sigma\tau}}\, x_{\sigma\tau} .</code></pre>
 <p>The number <code class="language-math math-inline">\delta^{-n} w(\tau)</code> is a product of factors <code class="language-math math-inline">\delta^{-1} q = q^2/(q^2 + 1)</code> and <code class="language-math math-inline">\delta^{-1} q^{-1} = 1/(q^2 + 1)</code>. Both are positive for real <code class="language-math math-inline">q</code> of either sign. So the trace is positive.</p>
-<p>It remains to exclude <code class="language-math math-inline">\mathrm{tr}(x^* x) = 0</code> for <code class="language-math math-inline">x \neq 0</code>. By the Cauchy–Schwarz inequality such an <code class="language-math math-inline">x</code> satisfies <code class="language-math math-inline">\mathrm{tr}(x y) = 0</code> for all <code class="language-math math-inline">y</code>. The trace form has no such <code class="language-math math-inline">x \neq 0</code> if all quantum integers <code class="language-math math-inline">[k]</code> are units. To see that they are, note that <code class="language-math math-inline">\delta^2 - 4 = (q - q^{-1})^2 \geq 0</code>. If <code class="language-math math-inline">t_k \leq 2\,t_{k+1}</code> and <code class="language-math math-inline">t_k > 0</code>, then</p>
+<p>It remains to exclude <code class="language-math math-inline">\mathrm{tr}(x^* x) = 0</code> for <code class="language-math math-inline">x \neq 0</code>. By the Cauchy–Schwarz inequality, also named after Bunyakovsky, who proved it for integrals in 1859 <span class="cite" data-keys="bunyakovsky1859">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bunyakovsky1859/">Bouniakowsky 1859</a>]</span>, such an <code class="language-math math-inline">x</code> satisfies <code class="language-math math-inline">\mathrm{tr}(x y) = 0</code> for all <code class="language-math math-inline">y</code>. The trace form has no such <code class="language-math math-inline">x \neq 0</code> if all quantum integers <code class="language-math math-inline">[k]</code> are units. To see that they are, note that <code class="language-math math-inline">\delta^2 - 4 = (q - q^{-1})^2 \geq 0</code>. If <code class="language-math math-inline">t_k \leq 2\,t_{k+1}</code> and <code class="language-math math-inline">t_k > 0</code>, then</p>
 <pre><code class="language-math math-display">  t_{k+2} = t_{k+1} - \delta^{-2}\, t_k \geq t_{k+1} - \tfrac14\, t_k \geq \tfrac12\, t_{k+1} .</code></pre>
 <p>So by induction each <code class="language-math math-inline">t_{k+1}</code> is at least half of <code class="language-math math-inline">t_k</code>. All <code class="language-math math-inline">t_k</code> are positive, hence units, and so are all <code class="language-math math-inline">[k]</code>. This proves item 2.</p>
 </div>
@@ -94,6 +97,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that a strictly positive Markov trace makes the deformation parameter real, and conversely</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>cites</dt><dd>references/bunyakovsky1859</dd>
 <dt>leanRef</dt><dd>qou:QOU.MathlibExt.TemperleyLiebMarkov.positive_trace_and_real_parameter</dd>
 <dt>text</dt><dd>positive-trace-real-parameter-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

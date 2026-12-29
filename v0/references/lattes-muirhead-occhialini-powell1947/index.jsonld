@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/lattes-muirhead-occhialini-powell1947",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Processes Involving Charged Mesons",
+  "dcterms:creator": [
+    "Lattes, C. M. G.",
+    "Muirhead, H.",
+    "Occhialini, G. P. S.",
+    "Powell, C. F."
+  ],
+  "dcterms:issued": "1947",
+  "dcterms:isPartOf": "Nature",
+  "bibo:volume": "159",
+  "bibo:pages": "694-697",
+  "bibo:doi": "10.1038/159694a0",
+  "dcterms:identifier": "https://doi.org/10.1038/159694a0"
+}

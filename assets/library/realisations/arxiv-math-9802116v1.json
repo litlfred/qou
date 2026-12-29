@@ -169,25 +169,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "DualQuasiBialgebra.diagonal_reduced_comeasuring",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
-      "line": 377
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.diagonal_reduced_comeasuring",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Corollary 6.6.** Let `F` be a cochain on a finite group `G`, and take the basis\n`G` of `A = R_F[G]`. The quotient `M_{D0}` of the comeasuring algebra of `A` by `tˣ_y = 0` for `x ≠ y` and\n`t¹₁ = 1` is `(R[G], φ)` with `φ = ∂F`, as a dual quasi-Hopf algebra: `tˣₓ ↦ x` is an isomorphism of\nalgebras and of coalgebras that carries one 3-cocycle to the other, and `(R[G], φ)` has an antipode."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "DualQuasiBialgebra.diagonalEquiv",
      "keyword": "def",
      "status": "stated",
@@ -201,6 +182,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, the corollary after Proposition 6.5**, for a finite monoid `G` and any product\n`x · y = u(x, y) xy` with `u(x, y)` invertible: if the comeasuring relations and `t₁₁ = 1` hold and the\noff-diagonal generators vanish, then `tₓₓ ↦ x` is an isomorphism onto `R[G]`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "DualQuasiBialgebra.diagonal_reduced_comeasuring",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
+      "line": 377
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.diagonal_reduced_comeasuring",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Corollary 6.6.** Let `F` be a cochain on a finite group `G`, and take the basis\n`G` of `A = R_F[G]`. The quotient `M_{D0}` of the comeasuring algebra of `A` by `tˣ_y = 0` for `x ≠ y` and\n`t¹₁ = 1` is `(R[G], φ)` with `φ = ∂F`, as a dual quasi-Hopf algebra: `tˣₓ ↦ x` is an isomorphism of\nalgebras and of coalgebras that carries one 3-cocycle to the other, and `(R[G], φ)` has an antipode."
      },
      "usedBy": []
     }
@@ -324,25 +324,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "DualQuasiBialgebra.exists_twist",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
-      "line": 57
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 2.2.** Let `A` be an `H`-comodule quasialgebra and `F` a\n2-cochain on `H`. Then `A` with the product `a ·_F b = a₀ b₀ F(a₁, b₁)`, and with the same coaction and\nunit, is a comodule quasialgebra over the twist `H_F`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
      "keyword": "def",
      "status": "stated",
@@ -356,6 +337,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 2.2**: the product `a₀ b₀ F(a₁, b₁)` makes `A` a comodule\nquasialgebra over the twist of `H` by `F`, with the same coaction and unit."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "DualQuasiBialgebra.exists_twist",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
+      "line": 57
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 2.2.** Let `A` be an `H`-comodule quasialgebra and `F` a\n2-cochain on `H`. Then `A` with the product `a ·_F b = a₀ b₀ F(a₁, b₁)`, and with the same coaction and\nunit, is a comodule quasialgebra over the twist `H_F`."
      },
      "usedBy": []
     }
@@ -392,25 +392,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "DualQuasiBialgebra.exists_gradedSymmetric",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
-      "line": 78
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_gradedSymmetric",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 2.5.** Let `G` be a commutative monoid and `F` a 2-cochain on `G`.\nThe category of `G`-graded modules, that is of comodules over `(R[G], ∂F)`, is symmetric, with\n`Ψ(v ⊗ w) = F(|v|, |w|) / F(|w|, |v|) w ⊗ v` on homogeneous elements. The algebra `R_F[G]` is\ncommutative for this braiding: `a b = m(Ψ(a ⊗ b))`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "DualQuasiBialgebra.gradedSymmetric",
      "keyword": "def",
      "status": "stated",
@@ -424,6 +405,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 2.5**: for a commutative monoid `G` and a 2-cochain `F`, the\n`G`-graded modules, that is the comodules over `(R[G], ∂F)`, form a symmetric monoidal category with\nthe braiding `F(x, y) / F(y, x)` on elements of degrees `x`, `y`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "DualQuasiBialgebra.exists_gradedSymmetric",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
+      "line": 78
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_gradedSymmetric",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 2.5.** Let `G` be a commutative monoid and `F` a 2-cochain on `G`.\nThe category of `G`-graded modules, that is of comodules over `(R[G], ∂F)`, is symmetric, with\n`Ψ(v ⊗ w) = F(|v|, |w|) / F(|w|, |v|) w ⊗ v` on homogeneous elements. The algebra `R_F[G]` is\ncommutative for this braiding: `a b = m(Ψ(a ⊗ b))`."
      },
      "usedBy": []
     }
@@ -564,25 +564,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.isStrongInvolution_diag_iff",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean",
-      "line": 246
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.Involution",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/TwistedGroupAlgebra.isStrongInvolution_diag_iff",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 3.5**, over any nonzero commutative ring and for any\ncommutative group. The diagonal map `x ↦ s(x) x` is a strong involution of `R_F[G]` if and only if\nevery element of `G` has square `1`, `s(1) = 1`, `s(x) = -1` for `x ≠ 1`, and `F` is\naltercommutative."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "TwistedGroupAlgebra.exists_mulEquiv_of_isStrongInvolution",
      "keyword": "theorem",
      "status": "proved",
@@ -596,6 +577,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 3.5 (i).** If `R_F[G]` has a strong diagonal involution and `G`\nis finite, then `G` is `(ℤ/2)ⁿ` for some `n`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedGroupAlgebra.isStrongInvolution_diag_iff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean",
+      "line": 246
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.Involution",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/TwistedGroupAlgebra.isStrongInvolution_diag_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 3.5**, over any nonzero commutative ring and for any\ncommutative group. The diagonal map `x ↦ s(x) x` is a strong involution of `R_F[G]` if and only if\nevery element of `G` has square `1`, `s(1) = 1`, `s(x) = -1` for `x ≠ 1`, and `F` is\naltercommutative."
      },
      "usedBy": []
     }
@@ -921,6 +921,25 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
+      "line": 193
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "UnitCochain.onionExp_one",
      "keyword": "theorem",
      "status": "proved",
@@ -1010,25 +1029,6 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 4.4.** The `2ⁿ⁺¹`-onions are the Cayley–Dickson algebra, with\n`α = -1`, of the `2ⁿ`-onions with their conjugation `x ↦ F(x, x) x`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
-      "line": 193
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
      },
      "usedBy": []
     }
@@ -1409,25 +1409,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "DualQuasiBialgebra.exists_quasitriangular_comeasuring",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
-      "line": 184
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_quasitriangular_comeasuring",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 6.2.** Let `𝓡` be a quasi-bicharacter on `G`. The comeasuring dual\nquasi-bialgebra `M₁(A)`, for structure constants `c`, has the quotient `M₁(𝓡, A)` by the relations of\nquasi-commutativity `𝓡(|a|', |b|') b a = 𝓡(|a|, |b|) a b`. This quotient is dual quasitriangular, with\n`𝓡(t^{i₁}_{p₁} ⋯, t^{j₁}_{q₁} ⋯) = δ^{i₁}_{p₁} ⋯ δ^{j₁}_{q₁} ⋯ 𝓡(|i₁| ⋯, |j₁| ⋯)`.\nIt has no antipode in general, see `isEmpty_quasiAntipode_comm`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "DualQuasiBialgebra.quasitriangular",
      "keyword": "def",
      "status": "stated",
@@ -1441,6 +1422,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 6.2**: when the relations of quasi-commutativity for a\nquasi-bicharacter `𝓡` are among the relations, `𝓡(a, b) = ε(a) ε(b) 𝓡(|a|, |b|)` on words is a dual\nquasitriangular structure."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "DualQuasiBialgebra.exists_quasitriangular_comeasuring",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
+      "line": 184
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_quasitriangular_comeasuring",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 6.2.** Let `𝓡` be a quasi-bicharacter on `G`. The comeasuring dual\nquasi-bialgebra `M₁(A)`, for structure constants `c`, has the quotient `M₁(𝓡, A)` by the relations of\nquasi-commutativity `𝓡(|a|', |b|') b a = 𝓡(|a|, |b|) a b`. This quotient is dual quasitriangular, with\n`𝓡(t^{i₁}_{p₁} ⋯, t^{j₁}_{q₁} ⋯) = δ^{i₁}_{p₁} ⋯ δ^{j₁}_{q₁} ⋯ 𝓡(|i₁| ⋯, |j₁| ⋯)`.\nIt has no antipode in general, see `isEmpty_quasiAntipode_comm`."
      },
      "usedBy": []
     }
@@ -1549,6 +1549,25 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "DualQuasiBialgebra.comeasuringComodule",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean",
+      "line": 196
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.ComeasuringCoaction",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComeasuringCoaction/DualQuasiBialgebra.comeasuringComodule",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 6.5**: an algebra with a homogeneous basis that contains the unit\nis a comodule quasialgebra over the reduced comeasuring dual quasi-bialgebra."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "DualQuasiBialgebra.reduced_comeasuring",
      "keyword": "theorem",
      "status": "proved",
@@ -1581,25 +1600,6 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 6.5, for `M₀(𝓡, A)`.** The quotient of `M₁(𝓡, A)` by `t⁰₀ = 1` and\n`tⁱ₀ = t⁰ᵢ = 0` is dual quasitriangular with the same formula for `𝓡`, and it preserves the bilinear form."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "DualQuasiBialgebra.comeasuringComodule",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean",
-      "line": 196
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.ComeasuringCoaction",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComeasuringCoaction/DualQuasiBialgebra.comeasuringComodule",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 6.5**: an algebra with a homogeneous basis that contains the unit\nis a comodule quasialgebra over the reduced comeasuring dual quasi-bialgebra."
      },
      "usedBy": []
     }
@@ -1805,14 +1805,14 @@
     "block": "prop-sec-001-01",
     "lean": [
      {
-      "name": "DualQuasiBialgebra.exists_twist",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist"
-     },
-     {
       "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist"
+     },
+     {
+      "name": "DualQuasiBialgebra.exists_twist",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist"
      }
     ]
    },
@@ -1840,14 +1840,14 @@
     "block": "prop-sec-001-03",
     "lean": [
      {
-      "name": "DualQuasiBialgebra.exists_gradedSymmetric",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_gradedSymmetric"
-     },
-     {
       "name": "DualQuasiBialgebra.gradedSymmetric",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleCategory/DualQuasiBialgebra.gradedSymmetric"
+     },
+     {
+      "name": "DualQuasiBialgebra.exists_gradedSymmetric",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_gradedSymmetric"
      }
     ]
    },
@@ -1920,14 +1920,14 @@
     "block": "prop-sec-002-04",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.isStrongInvolution_diag_iff",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/TwistedGroupAlgebra.isStrongInvolution_diag_iff"
-     },
-     {
       "name": "TwistedGroupAlgebra.exists_mulEquiv_of_isStrongInvolution",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.ElementaryTwoGroup/TwistedGroupAlgebra.exists_mulEquiv_of_isStrongInvolution"
+     },
+     {
+      "name": "TwistedGroupAlgebra.isStrongInvolution_diag_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/TwistedGroupAlgebra.isStrongInvolution_diag_iff"
      }
     ]
    },
@@ -2060,6 +2060,11 @@
     "block": "prop-sec-003-05",
     "lean": [
      {
+      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
+     },
+     {
       "name": "UnitCochain.onionExp_one",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/UnitCochain.onionExp_one"
@@ -2083,11 +2088,6 @@
       "name": "TwistedGroupAlgebra.onionEquiv",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/TwistedGroupAlgebra.onionEquiv"
-     },
-     {
-      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
      }
     ]
    },
@@ -2223,14 +2223,14 @@
     "block": "prop-sec-007-02",
     "lean": [
      {
-      "name": "DualQuasiBialgebra.exists_quasitriangular_comeasuring",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_quasitriangular_comeasuring"
-     },
-     {
       "name": "DualQuasiBialgebra.quasitriangular",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComeasuringQuotients/DualQuasiBialgebra.quasitriangular"
+     },
+     {
+      "name": "DualQuasiBialgebra.exists_quasitriangular_comeasuring",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_quasitriangular_comeasuring"
      }
     ]
    },
@@ -2273,6 +2273,11 @@
     "block": "prop-sec-007-05",
     "lean": [
      {
+      "name": "DualQuasiBialgebra.comeasuringComodule",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComeasuringCoaction/DualQuasiBialgebra.comeasuringComodule"
+     },
+     {
       "name": "DualQuasiBialgebra.reduced_comeasuring",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.reduced_comeasuring"
@@ -2281,11 +2286,6 @@
       "name": "DualQuasiBialgebra.reduced_comeasuring_comm",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.reduced_comeasuring_comm"
-     },
-     {
-      "name": "DualQuasiBialgebra.comeasuringComodule",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComeasuringCoaction/DualQuasiBialgebra.comeasuringComodule"
      }
     ]
    },
@@ -2298,14 +2298,14 @@
     "block": "cor-sec-007-06",
     "lean": [
      {
-      "name": "DualQuasiBialgebra.diagonal_reduced_comeasuring",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.diagonal_reduced_comeasuring"
-     },
-     {
       "name": "DualQuasiBialgebra.diagonalEquiv",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComeasuringCoaction/DualQuasiBialgebra.diagonalEquiv"
+     },
+     {
+      "name": "DualQuasiBialgebra.diagonal_reduced_comeasuring",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.diagonal_reduced_comeasuring"
      }
     ]
    },
@@ -2380,7 +2380,7 @@
     {
      "path": "folio/quantum-observable-universe/eightfold-way",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9da879fe7cfacbad589e85bbd92713b5b740021/folio/quantum-observable-universe/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/724839b77f081d5691567e03e1b2a4a87e06c239/folio/quantum-observable-universe/eightfold-way"
     }
    ]
   }

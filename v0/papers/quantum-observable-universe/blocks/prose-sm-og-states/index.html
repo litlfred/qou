@@ -24,7 +24,8 @@
   "kind": "prose",
   "title": "Sixteen states",
   "cites": [
-    "references/tong-sm-lectures"
+    "references/tong-sm-lectures",
+    "references/furey2016"
   ],
   "text": "sm-og-states.md",
   "provenance": "authored"
@@ -61,14 +62,51 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-sm-og-states</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:sm-og-states">en/quantum-observable-universe/#prose:sm-og-states</a>.</p>
 <section class="fa-node-text">
-<p><strong>Sixteen states.</strong> One generation of matter consists of the up and down quarks, each in three colours, the electron, and the electron neutrino, each in a left-handed and a right-handed version. The weak force acts only on the left-handed ones, so they form doublets while the right-handed ones are singlets. Counting:</p>
+<p><strong>One grid.</strong> One generation of matter consists of the up and down quarks, each in three colours, the electron, and the electron neutrino, each in a left-handed and a right-handed version. All of them come from two strands: <code class="language-math math-inline">W</code> of degree three for colour and <code class="language-math math-inline">V</code> of degree two for the weak force.</p>
+<p>The <a href="../../../../../en/quantum-observable-universe/#def:exterior-states">exterior states</a> of <code class="language-math math-inline">W</code> have four levels, <code class="language-math math-inline">i = 0, 1, 2, 3</code>, with <code class="language-math math-inline">1, 3, 3, 1</code> states. Those of <code class="language-math math-inline">V</code> have three levels, <code class="language-math math-inline">j = 0, 1, 2</code>, with <code class="language-math math-inline">1, 2, 1</code> states. A particle is one level of each. Matter is the part where <code class="language-math math-inline">i + j</code> is even. Every state is written as left-handed, so a right-handed particle appears as its antiparticle, marked with <code class="language-math math-inline">c</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code class="language-math math-inline">j = 0</code></th>
+<th><code class="language-math math-inline">j = 1</code></th>
+<th><code class="language-math math-inline">j = 2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">i = 0</code></td>
+<td><code class="language-math math-inline">\nu^c</code>: 1 state</td>
+<td></td>
+<td><code class="language-math math-inline">e^c</code>: 1 state</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">i = 1</code></td>
+<td></td>
+<td><code class="language-math math-inline">(u, d)</code>: 6 states</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">i = 2</code></td>
+<td><code class="language-math math-inline">u^c</code>: 3 states</td>
+<td></td>
+<td><code class="language-math math-inline">d^c</code>: 3 states</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">i = 3</code></td>
+<td></td>
+<td><code class="language-math math-inline">(\nu, e)</code>: 2 states</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>That is <code class="language-math math-inline">1 + 1 + 6 + 3 + 3 + 2 = 16</code>. The forces can be read from the position, as long as <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> act at all, which is <a href="../../../../../en/quantum-observable-universe/#def:standard-model-sectors">assumed</a>:</p>
 <ul>
-<li>left-handed quarks <code class="language-math math-inline">Q = (u_L, d_L)</code>: a colour triplet of weak doublets, <code class="language-math math-inline">3 \times 2 = 6</code> states;</li>
-<li>right-handed up and down quarks <code class="language-math math-inline">u_R</code>, <code class="language-math math-inline">d_R</code>: <code class="language-math math-inline">3 + 3 = 6</code> states;</li>
-<li>left-handed leptons <code class="language-math math-inline">L = (\nu_L, e_L)</code>: one doublet, <code class="language-math math-inline">2</code> states;</li>
-<li>right-handed electron <code class="language-math math-inline">e_R</code> and right-handed neutrino <code class="language-math math-inline">\nu_R</code>: <code class="language-math math-inline">1 + 1</code> states.</li>
+<li>the strong force acts exactly when <code class="language-math math-inline">i</code> is <code class="language-math math-inline">1</code> or <code class="language-math math-inline">2</code>, because at levels <code class="language-math math-inline">0</code> and <code class="language-math math-inline">3</code> the colour part is the vacuum;</li>
+<li>the weak force acts exactly when <code class="language-math math-inline">j = 1</code>, because at levels <code class="language-math math-inline">0</code> and <code class="language-math math-inline">2</code> the weak part is the vacuum.</li>
 </ul>
-<p>That is <code class="language-math math-inline">6 + 6 + 2 + 2 = 16</code>. The right-handed neutrino feels none of the three forces; it is often left out, giving <code class="language-math math-inline">15</code>.</p>
+<p>The state at <code class="language-math math-inline">i = j = 0</code> is the vacuum of both ladders. It feels none of the forces. This is the right-handed neutrino, which is often left out, giving <code class="language-math math-inline">15</code>.</p>
+<p>Furey found the levels <code class="language-math math-inline">1, 3, 3, 1</code> of colour inside the complex octonions <span class="cite" data-keys="furey2016">[<a href="../../../../../en/folio-assistant-core/bibliography/references/furey2016/">Furey 2016</a>]</span>, with the electric charge equal to a third of the level. The grid adds the weak ladder and uses no octonions (<a href="../../../../../en/quantum-observable-universe/#prop:complexified-octonion-ladder-operators">comparison</a>).</p>
 <p><em>Further reading:</em> <span class="cite" data-keys="tong-sm-lectures">[<a href="../../../../../en/folio-assistant-core/bibliography/references/tong-sm-lectures/">Tong</a>, Ch. 5]</span> (<a href="https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf">chapter PDF</a>).</p>
 
 </section>
@@ -78,7 +116,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prose:sm-og-states</dd>
 <dt>kind</dt><dd>prose</dd>
 <dt>title</dt><dd>Sixteen states</dd>
-<dt>cites</dt><dd>references/tong-sm-lectures</dd>
+<dt>cites</dt><dd><ul><li>references/tong-sm-lectures</li><li>references/furey2016</li></ul></dd>
 <dt>text</dt><dd>sm-og-states.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

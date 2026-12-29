@@ -25,7 +25,7 @@
   "title": "Existence of the categorical Lagrangian",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-lagrangian",
-    "papers/quantum-observable-universe/blocks/prop-categorical-dirac-operator-exists"
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-lagrangian-exists"
@@ -34,7 +34,7 @@
     "existence",
     "lagrangian"
   ],
-  "leanRef": "qou:QOU.CategoricalLagrangian.exists",
+  "leanRef": "qou:QOU.HopfLagrangian.exists_lagrangian",
   "text": "categorical-lagrangian-exists.md",
   "leanSource": "categorical-lagrangian-exists.lean",
   "provenance": "authored"
@@ -71,7 +71,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-categorical-lagrangian-exists</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:categorical-lagrangian-exists">en/quantum-observable-universe/#prop:categorical-lagrangian-exists</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.2.57</span> <strong>Existence of the categorical Lagrangian.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> whose category is preadditive with biadditive <code class="language-math math-inline">\otimes</code>, with <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-dirac-operator">categorical Dirac operator</a> <code class="language-math math-inline">\mathcal{D}_\nabla</code> and state <code class="language-math math-inline">\psi \colon \mathbf{1} \to A</code>. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-lagrangian">categorical Lagrangian</a> <code class="language-math math-inline">\mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla \psi \in \mathrm{End}_{\mathbf{C}}(A)</code> exists as an endomorphism of <code class="language-math math-inline">A</code>.</p>
+<p><span class="fa-block-kind">Proposition I.2.71</span> <strong>Existence of the categorical Lagrangian.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> with an invariant integral <code class="language-math math-inline">\int_A</code>, whose category is <code class="language-math math-inline">R</code>-linear over a commutative ring <code class="language-math math-inline">R</code> with a unit <code class="language-math math-inline">q</code>, with <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-dirac-operator">categorical Dirac operator</a> <code class="language-math math-inline">\mathcal{D}_\nabla</code> and state <code class="language-math math-inline">\psi \colon \varnothing \to A</code>. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-lagrangian">categorical Lagrangian</a> <code class="language-math math-inline">\mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla \psi \in \mathrm{End}_{\mathbf{C}}(A)</code> exists as an endomorphism of <code class="language-math math-inline">A</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -82,10 +82,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:categorical-lagrangian-exists</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Existence of the categorical Lagrangian</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-lagrangian</li><li>papers/quantum-observable-universe/blocks/prop-categorical-dirac-operator-exists</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-lagrangian</li><li>papers/quantum-observable-universe/blocks/def-categorical-dirac-operator</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-categorical-lagrangian-exists</dd>
 <dt>tags</dt><dd><ul><li>existence</li><li>lagrangian</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.CategoricalLagrangian.exists</dd>
+<dt>leanRef</dt><dd>qou:QOU.HopfLagrangian.exists_lagrangian</dd>
 <dt>text</dt><dd>categorical-lagrangian-exists.md</dd>
 <dt>leanSource</dt><dd>categorical-lagrangian-exists.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
