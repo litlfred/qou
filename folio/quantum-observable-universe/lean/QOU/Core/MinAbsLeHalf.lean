@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Core.MinAbsLeHalf
+import MathlibContrib.Data.Real.MinAbsLeHalf
 
 /-!
 # `QOU.Core.MinAbsLeHalf` (import shim)
 
-This module moved to `MathlibContrib.Data.Core.MinAbsLeHalf` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Real.MinAbsLeHalf` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.MinAbsLeHalf` lines keep working.
 -/
