@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T19:10:05Z",
- "generatedBy": "preview-index.yml run 52593101726",
+ "generatedAt": "2026-12-29T19:13:06Z",
+ "generatedBy": "preview-index.yml run 52593115080",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,13 +110,43 @@
  },
  "prs": [
   {
+   "number": 21579,
+   "title": "The volume form as a stationary action",
+   "stage": "draft",
+   "labels": [],
+   "head": "aca17b1051919cf7dd71f336e8d08320287bf994",
+   "branch": "claude/volume-form-action-2026-12-29",
+   "updatedAt": "2026-12-29T19:12:23Z",
+   "createdAt": "2026-12-29T18:33:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVwixb1cPopVNFPYASttHCh"
+   }
+  },
+  {
+   "number": 21595,
+   "title": "Measure the atomic electron-binding term in production \u03b2\u207b Q",
+   "stage": "ready",
+   "labels": [],
+   "head": "9b032d0897233969794e1ba0b5d7e80211586d1c",
+   "branch": "claude/project-thread-zgfuk6",
+   "updatedAt": "2026-12-29T19:11:55Z",
+   "createdAt": "2026-12-29T19:11:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PBMLoBnMpnxDxAyWdfcWq"
+   }
+  },
+  {
    "number": 21587,
    "title": "audit(beta-em): inventory and bound EM/radiative corrections to free-neutron beta decay",
    "stage": "ready",
    "labels": [],
-   "head": "a6e5a80fd944d04b728521d233328ea9407904ba",
+   "head": "06a89b40d13f891722f52d4ffc80313c499ae5ef",
    "branch": "claude/project-thread-eaxvrq",
-   "updatedAt": "2026-12-29T19:09:21Z",
+   "updatedAt": "2026-12-29T19:11:27Z",
    "createdAt": "2026-12-29T18:59:22Z",
    "author": "litlfred",
    "thread": {
@@ -129,9 +159,9 @@
    "title": "Pairing staggering from back-scatter and coframe action (results, scope a)",
    "stage": "ready",
    "labels": [],
-   "head": "e4da18d30e7cfcad3dc69fe0acc3ac59bd2de0f6",
+   "head": "1c561696241b97529cad770a42cdd34a97c25150",
    "branch": "claude/project-thread-v5ngsy",
-   "updatedAt": "2026-12-29T19:08:06Z",
+   "updatedAt": "2026-12-29T19:10:33Z",
    "createdAt": "2026-12-29T19:07:53Z",
    "author": "litlfred",
    "thread": {
@@ -225,21 +255,6 @@
    "createdAt": "2026-12-29T18:38:39Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21579,
-   "title": "The volume form as a stationary action",
-   "stage": "draft",
-   "labels": [],
-   "head": "4b5fc7412b058b5f0b4f4e98e5636fcc66b9504a",
-   "branch": "claude/volume-form-action-2026-12-29",
-   "updatedAt": "2026-12-29T18:38:09Z",
-   "createdAt": "2026-12-29T18:33:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVwixb1cPopVNFPYASttHCh"
-   }
   },
   {
    "number": 21346,
