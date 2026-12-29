@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/d7896a75845f20ec6755f9f2ee207df6c02bcab5",
-  "sourceCommitSha": "d7896a75845f20ec6755f9f2ee207df6c02bcab5",
-  "sourceTree": "3ef3dd3aad32394d0fde8fd1a39a9c76c2e415b4",
-  "sourceCommitAt": "2026-12-28T22:06:22Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/3423bc82035033f61a900baf5c5cc47589f17159",
+  "sourceCommitSha": "3423bc82035033f61a900baf5c5cc47589f17159",
+  "sourceTree": "611e0124d39a5fb9b1dcaede3b5c78c6d6bbe3f0",
+  "sourceCommitAt": "2026-12-28T23:42:53Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5288,
+    "QaAttestation": 5292,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -20448,6 +20448,42 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/pairing-one-exchange (folio/quantum-observable-universe/dynamics-of-the-vacuum/pairing-one-exchange), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/pairing-one-exchange.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle-proof (folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle (folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined-proof (folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined (folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-waves-joined.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54600,7 +54636,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 59052,
+      "fileCount": 59078,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54632,7 +54668,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 3072,
+      "fileCount": 3073,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -54831,7 +54867,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5288,
+      "fileCount": 5292,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -55005,7 +55041,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 31693,
+      "fileCount": 31694,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -70863,8 +70899,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-0h1f1l",
-    "sha": "d7896a75845f20ec6755f9f2ee207df6c02bcab5",
+    "sha": "3423bc82035033f61a900baf5c5cc47589f17159",
     "pr": "claude/project-thread-0h1f1l",
-    "run": "52396076426"
+    "run": "52411020130"
   }
 }

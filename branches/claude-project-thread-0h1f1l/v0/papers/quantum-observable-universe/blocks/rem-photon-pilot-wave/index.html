@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:photon-pilot-wave</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-pilot-wave",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-pilot-wave",
+  "kind": "remark",
+  "title": "The photon as a pilot wave",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-pilot-wave",
+    "papers/quantum-observable-universe/blocks/def-photon-reception",
+    "papers/quantum-observable-universe/blocks/prop-pilot-wave-triangle",
+    "papers/quantum-observable-universe/blocks/prop-pilot-waves-joined",
+    "papers/quantum-observable-universe/blocks/thm-mass-is-closed-trace",
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
+    "papers/quantum-observable-universe/blocks/def-wave-step",
+    "papers/quantum-observable-universe/blocks/prop-wave-step-photon-directions",
+    "papers/quantum-observable-universe/blocks/prop-photon-sending-receiving"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-pilot-waves-joined",
+  "cites": [
+    "references/bohm1952",
+    "references/cramer1986"
+  ],
+  "tags": [
+    "photon",
+    "observation",
+    "pilot-wave"
+  ],
+  "text": "photon-pilot-wave-remark.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-photon-pilot-wave/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:photon-pilot-wave</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-photon-pilot-wave</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:photon-pilot-wave">en/quantum-observable-universe/#rem:photon-pilot-wave</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.2.16</span> <strong>The photon as a pilot wave.</strong> <strong>The photon's pilot wave.</strong> Let <code class="language-math math-inline">\gamma \colon Y \to Y</code> be the process of a photon and <code class="language-math math-inline">R \colon X \to X</code> that of a particle or detector. The <a href="../../../../../en/quantum-observable-universe/#def:pilot-wave">pilot wave</a> of the photon is <code class="language-math math-inline">\omega(\gamma)</code>, with the photon <code class="language-math math-inline">\gamma</code> on the strand <code class="language-math math-inline">Y</code> and its conjugate <code class="language-math math-inline">\gamma^{*}</code> on the strand <code class="language-math math-inline">Y^{*}</code>. One meeting <a href="../../../../../en/quantum-observable-universe/#prop:pilot-waves-joined">joins</a> it to <code class="language-math math-inline">\omega(R)</code>. Closing the photon's pair gives the observation <code class="language-math math-inline">\langle R \mid \gamma \rangle</code>, and closing the detector's pair gives the <a href="../../../../../en/quantum-observable-universe/#def:photon-reception">reception</a> <code class="language-math math-inline">\langle \gamma \mid R \rangle</code>.</p>
+<p><strong>What a pilot-wave theory asks for.</strong> In the theory of de Broglie and Bohm <span class="cite" data-keys="bohm1952">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohm1952/">Bohm 1952</a>]</span> a guiding layer carries the dynamics, and what is observed is read off from it. The <a href="../../../../../en/quantum-observable-universe/#sec:pilot-wave-scope-prose">scope of the comparison</a> takes an algebra for the guiding layer and traces for the readings. The pilot wave fills both places.</p>
+<p><strong>What is proved.</strong> The object <code class="language-math math-inline">Y \otimes Y^{*}</code> is a Frobenius algebra, and every pilot wave is an element of it (<a href="../../../../../en/quantum-observable-universe/#thm:mass-is-closed-trace">closed trace</a>). Its unit is the bare cup, the pair that carries nothing. Its product is joining end to end, so waves that follow one another multiply. Its integral is the cap, so a reading of a wave is a trace. In this sense <code class="language-math math-inline">\omega(\gamma)</code> is a wave in a guiding algebra, and the two strands of the pair are two accounts of it.</p>
+<p>The <a href="../../../../../en/quantum-observable-universe/#def:wave-step">ordered wave step</a> <code class="language-math math-inline">S(f, g)</code> fits in. Each step is <a href="../../../../../en/quantum-observable-universe/#prop:wave-step-photon-directions">a photon</a>, so it has a pilot wave, and a train of steps joined end to end is the pilot wave of their product, <code class="language-math math-inline">\omega(S) \cdot \omega(S') = \omega(S \circ S')</code>.</p>
+<p><strong>Cup, cap and turn.</strong> The cup makes the emission triangle and the cap makes the absorption triangle. A cup joined to a cap with no turn is a plain strand, so joining by itself measures nothing. What makes a measurement is the meeting, in which the strands of two pairs turn once around each other. Which pair the last cap closes then decides between <a href="../../../../../en/quantum-observable-universe/#prop:photon-sending-receiving">sending and receiving</a>.</p>
+<p><strong>What is assumed.</strong> Three steps are readings and are not proved.</p>
+<ol>
+<li>That an event in which a photon meets a particle emits a pilot wave.</li>
+<li>That the conjugate wave is the dual strand. Complex conjugation is a further structure on the category, which nothing here requires.</li>
+<li>That the algebra <code class="language-math math-inline">Y \otimes Y^{*}</code> of the photon's strands is the guiding layer of this paper, the <a href="../../../../../en/quantum-observable-universe/#def:frobenius-hopf-aether">Frobenius--Hopf aether</a> <code class="language-math math-inline">A</code>. Both are Frobenius algebras. No map between them is given here.</li>
+</ol>
+<p><strong>Related work.</strong> Cramer's transactional interpretation <span class="cite" data-keys="cramer1986">[<a href="../../../../../en/folio-assistant-core/bibliography/references/cramer1986/">Cramer 1986</a>]</span> also describes a quantum event by a wave and its conjugate, sent by the emitter and by the absorber. There the two waves run in opposite directions of time. Here they leave one event together, and the mirror triangle of the cap describes the absorber.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/photon-observation/photon-pilot-wave-remark.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/photon-observation/photon-pilot-wave-remark.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:photon-pilot-wave</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The photon as a pilot wave</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-pilot-wave</li><li>papers/quantum-observable-universe/blocks/def-photon-reception</li><li>papers/quantum-observable-universe/blocks/prop-pilot-wave-triangle</li><li>papers/quantum-observable-universe/blocks/prop-pilot-waves-joined</li><li>papers/quantum-observable-universe/blocks/thm-mass-is-closed-trace</li><li>papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether</li><li>papers/quantum-observable-universe/blocks/def-wave-step</li><li>papers/quantum-observable-universe/blocks/prop-wave-step-photon-directions</li><li>papers/quantum-observable-universe/blocks/prop-photon-sending-receiving</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-pilot-waves-joined</dd>
+<dt>cites</dt><dd><ul><li>references/bohm1952</li><li>references/cramer1986</li></ul></dd>
+<dt>tags</dt><dd><ul><li>photon</li><li>observation</li><li>pilot-wave</li></ul></dd>
+<dt>text</dt><dd>photon-pilot-wave-remark.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

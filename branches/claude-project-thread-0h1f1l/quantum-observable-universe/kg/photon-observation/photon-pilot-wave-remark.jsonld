@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-pilot-wave",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-pilot-wave",
+  "kind": "remark",
+  "title": "The photon as a pilot wave",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-pilot-wave",
+    "papers/quantum-observable-universe/blocks/def-photon-reception",
+    "papers/quantum-observable-universe/blocks/prop-pilot-wave-triangle",
+    "papers/quantum-observable-universe/blocks/prop-pilot-waves-joined",
+    "papers/quantum-observable-universe/blocks/thm-mass-is-closed-trace",
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
+    "papers/quantum-observable-universe/blocks/def-wave-step",
+    "papers/quantum-observable-universe/blocks/prop-wave-step-photon-directions",
+    "papers/quantum-observable-universe/blocks/prop-photon-sending-receiving"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-pilot-waves-joined",
+  "cites": [
+    "references/bohm1952",
+    "references/cramer1986"
+  ],
+  "tags": [
+    "photon",
+    "observation",
+    "pilot-wave"
+  ],
+  "text": "photon-pilot-wave-remark.md",
+  "provenance": "authored"
+}
