@@ -462,7 +462,7 @@
   "QOU/Transcendental/Nuclear/TowerGeometricSumTsum.lean": 1,
   "QOU/Transcendental/Nuclear/UnitaryLineNoEnergy.lean": 1,
   "QOU/Transcendental/Observations/BraneTowerResolvent.lean": 1,
-  "QOU/Transcendental/Observations/ConnectorVol41ChainReal.lean": 11,
+  "QOU/Transcendental/Observations/ConnectorVol41ChainReal.lean": 9,
   "QOU/Transcendental/Observations/ConwaySurrealField.lean": 6,
   "QOU/Transcendental/Observations/CrossingDiscriminantThetaFree.lean": 1,
   "QOU/Transcendental/Observations/DeBroglieBoostedReebPhase.lean": 3,
