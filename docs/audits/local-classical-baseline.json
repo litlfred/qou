@@ -306,10 +306,10 @@
    "tactic": 4,
    "constant": 7
   },
-  "lean/MathlibExt/Electrical/BraidMoveSpectrum.lean": {
+  "lean/ElectricalNetworks/BraidMoveSpectrum.lean": {
    "tactic": 1
   },
-  "lean/MathlibExt/Electrical/Kirchhoff.lean": {
+  "lean/ElectricalNetworks/Kirchhoff.lean": {
    "open": 1
   },
   "lean/MathlibExt/EndSemisimpleGeneral.lean": {

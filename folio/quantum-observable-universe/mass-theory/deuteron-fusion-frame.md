@@ -26,7 +26,9 @@ of the deuteron binding magnitude is fixed by three exact identities:*
 **Rigidity of the integer $5$**
 
 The bond slope $z = 1/[2]_v$ is fixed by the quantum dimension of the
-spin-$\tfrac12$ channel, not a modeling parameter. It is not the Markov
+spin-$\tfrac12$ channel, not a modeling parameter. The variable $v$, with
+$v^2 = q$, is a comparison normalisation for this channel, not the Hecke convention of
+the paper. It is not the Markov
 parameter $q^3/(q^2+1)$ of the Hecke trace $\mathrm{tr}_M$ used elsewhere in
 this chapter; reading it as a Markov normalization of $\mathrm{tr}_M$ is an
 interpretation, not part of the proposition. The quantity
@@ -42,7 +44,7 @@ The rate $g = z/\sqrt{1+z^2}$ is the linking number per unit arc length,
 in exchange-cycle units, of a slope-$z$ geodesic pair on the shared torus
 (the geometry-independent identity $|\mathrm{Lk}|\cdot 2\pi r / L = g$,
 verified symbolically and by Gauss integration). Composing the two facts,
-the deuteron magnitude reads *canonical Markov parameter $\to$ channel slope
+the deuteron magnitude reads *channel slope
 $\to$ linking rate*: the counting weight (rigid) times the geometric rate
 (deformed). Because the weight is topological, the trace-natural deformation
 of the classical $5$ is $5g$ itself (the fully-deformed alternative
