@@ -9,7 +9,7 @@ $$
   (q^2 - 1)\, J(q) = q^{2-g} - q^{1-g-s} - q^{1-g-t} + q^{2-g-s-t}.
 $$
 The highest exponent gives $g$, and the two negative terms give $s$ and $t$.
-4. For $m \leq n$, every closed braid with closure $T_{m,n}$ has at least $(m-1)\,n$ crossings, and the braid above has exactly this number.
+4. For $m \leq n$, the crossing number of $T_{m,n}$ is $(m-1)\,n$. No regular projection has fewer crossings, and the closure of the braid above has exactly this number.
 
 **Genus formula.**
 For $T_{3,p^k}$ with $\gcd(3, p^k) = 1$:
@@ -22,7 +22,7 @@ Embeddability requires $p^k - 1 \leq 4$, which holds exactly for $p^k \in \{2, 4
 
 **The $p = 2$ tower: $T_{3, 2^k}$.**
 
-| $k$ | Knot | Genus $= 2^k - 1$ | Fewest crossings of a closed braid | Embeddable? | Assignment |
+| $k$ | Knot | Genus $= 2^k - 1$ | Crossings | Embeddable? | Assignment |
 |-----|------|--------------------|-----------|-------------|------------|
 | $1$ | $T_{3,2} = T_{2,3}$ (trefoil $3_1$) | $1$ | $3$ | Yes | Two-strand :refterm[electron]{#electron-knot} $e^-$ (the three-strand electron $\sigma_0\sigma_1\sigma_0$ closes to the Hopf link) |
 | $2$ | $T_{3,4}$ ($8_{19}$) | $3$ | $8$ | Yes | Hopf${}^2$ color binding |
@@ -84,7 +84,7 @@ The knot $T_{3,5}$ is structurally distinguished from both matter generations. I
 **Remark on $T_{2,9}$.**
 The knot $T_{2,9}$ has $n = 9 = 3^2$, a prime power in the $m = 2$ family. Its genus is $(9 - 1)/2 = 4$ (saturating). 
 
-| Family | Power tower (matter) | Isolated prime (force?) |
+| Family | Genus below $4$ | Genus $4$ (force?) |
 |--------|---------------------|------------------------|
 | $m = 2$ | $T_{2,3}, T_{2,5}, T_{2,7}$ | $T_{2,9}$ ($n = 3^2$) |
 | $m = 3$ | $T_{3,2}, T_{3,4}$ ($n = 2^k$) | $T_{3,5}$ ($n = 5$) |

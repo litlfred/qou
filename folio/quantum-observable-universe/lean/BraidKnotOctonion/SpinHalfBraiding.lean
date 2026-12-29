@@ -311,34 +311,49 @@ theorem rep_gen (hqi : q * qi = 1) (k : Fin n) :
     (rep d hqi n (braidGen (coxA n) k) : Module.End R (Vec R n d)) = braidOpₗ q qi k := by
   rw [rep_apply, heckeBraidRep_gen, jimboEnd_σ]
 
-/-- The Hecke algebra on two strands is spanned by `1` and `σ`. -/
-theorem hecke_two_span (x : Hecke R q qi 1) : ∃ a b : R, x = a • 1 + b • Hecke.σ R q qi 1 0 := by
-  obtain ⟨y, rfl⟩ := RingQuot.mkAlgHom_surjective R (HeckeRel R q qi 1) x
-  induction y using FreeAlgebra.induction with
-  | grade0 r => exact ⟨r, 0, by rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, zero_smul, add_zero]⟩
-  | grade1 i => exact ⟨0, 1, by rw [zero_smul, zero_add, one_smul, Subsingleton.elim i 0]; rfl⟩
-  | mul u v hu hv =>
-    obtain ⟨a, b, h⟩ := hu
-    obtain ⟨a', b', h'⟩ := hv
-    refine ⟨a * a' + b * b' * (q * qi), a * b' + b * a' + b * b' * (q - qi), ?_⟩
-    rw [map_mul]
-    refine (congrArg₂ (· * ·) h h').trans ?_
+/-- The image of a braid on two strands in the Hecke algebra is `a + b σ` with `a, b` polynomials in `q` and `q⁻¹`. -/
+theorem braid_two_span (hqi : q * qi = 1) (b : BraidGroupN 1) :
+    ∃ x ∈ Algebra.adjoin ℤ ({q, qi} : Set R), ∃ y ∈ Algebra.adjoin ℤ ({q, qi} : Set R),
+      (heckeBraidRep q qi hqi b : Hecke R q qi 1) = x • 1 + y • Hecke.σ R q qi 1 0 := by
+  let S := Algebra.adjoin ℤ ({q, qi} : Set R)
+  have hq : q ∈ S := Algebra.subset_adjoin (by simp)
+  have hi : qi ∈ S := Algebra.subset_adjoin (by simp)
+  let P : Hecke R q qi 1 → Prop := fun z => ∃ x ∈ S, ∃ y ∈ S, z = x • 1 + y • Hecke.σ R q qi 1 0
+  have hmul : ∀ z z', P z → P z' → P (z * z') := by
+    rintro _ _ ⟨a, ha, b, hb, rfl⟩ ⟨a', ha', b', hb', rfl⟩
+    refine ⟨a * a' + b * b' * (q * qi), add_mem (mul_mem ha ha') (mul_mem (mul_mem hb hb') (mul_mem hq hi)),
+      a * b' + b * a' + b * b' * (q - qi), add_mem (add_mem (mul_mem ha hb') (mul_mem hb ha'))
+        (mul_mem (mul_mem hb hb') (sub_mem hq hi)), ?_⟩
     simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, Hecke.σ_quadratic]
     module
-  | add u v hu hv =>
-    obtain ⟨a, b, h⟩ := hu
-    obtain ⟨a', b', h'⟩ := hv
-    refine ⟨a + a', b + b', ?_⟩
-    rw [map_add]
-    refine (congrArg₂ (· + ·) h h').trans ?_
+  have h1 : P 1 := ⟨1, one_mem _, 0, zero_mem _, by rw [one_smul, zero_smul, add_zero]⟩
+  have hu : ((Hecke.σUnit R q qi 1 hqi 0)⁻¹ : (Hecke R q qi 1)ˣ).val = -(q - qi) • 1 + (1 : R) • Hecke.σ R q qi 1 0 := by
+    refine Units.inv_eq_of_mul_eq_one_right ?_
+    change Hecke.σ R q qi 1 0 * _ = 1
+    simp only [mul_add, mul_smul_comm, mul_one, Hecke.σ_quadratic, hqi]
     module
+  have hb : b ∈ Subgroup.closure (Set.range (PresentedGroup.of (rels := _))) := by
+    rw [PresentedGroup.closure_range_of]; trivial
+  have key : P (heckeBraidRep q qi hqi b : (Hecke R q qi 1)ˣ) ∧ P ((heckeBraidRep q qi hqi b)⁻¹ : (Hecke R q qi 1)ˣ) := by
+    induction hb using Subgroup.closure_induction with
+    | mem b hb =>
+      obtain ⟨i, rfl⟩ := hb
+      obtain rfl : i = 0 := Subsingleton.elim _ _
+      have e : heckeBraidRep q qi hqi (PresentedGroup.of 0) = Hecke.σUnit R q qi 1 hqi 0 := Units.ext (heckeBraidRep_gen q qi hqi 0)
+      rw [e]
+      exact ⟨⟨0, zero_mem _, 1, one_mem _, by rw [zero_smul, zero_add, one_smul]; rfl⟩,
+        ⟨-(q - qi), neg_mem (sub_mem hq hi), 1, one_mem _, hu⟩⟩
+    | one => rw [map_one, inv_one, Units.val_one]; exact ⟨h1, h1⟩
+    | mul b c _ _ hb hc => rw [map_mul, mul_inv_rev, Units.val_mul, Units.val_mul]; exact ⟨hmul _ _ hb.1 hc.1, hmul _ _ hc.2 hb.2⟩
+    | inv b _ hb => rw [map_inv, inv_inv]; exact ⟨hb.2, hb.1⟩
+  exact key.1
 
 /-- **The braiding on `V ⊗ V`.** Let `R` be a commutative ring, `q qi = 1`, and `V = R^d` with the basis `e_i`.
 
 1. `Ř (e_i ⊗ e_i) = q e_i ⊗ e_i`, and for `i ≠ j`, `Ř (e_i ⊗ e_j) = e_j ⊗ e_i + [i < j] (q - qi) e_i ⊗ e_j`.
 2. The braid group on `n + 1` strands acts on `V^{⊗(n+1)}`, with `σ_k` acting as `Ř` on the strands `k, k+1`, and
    `(Ř - q)(Ř + qi) = 0`. The action is the composite of the map to the Hecke algebra and an algebra map.
-3. On two strands every braid acts as `a + b Ř` with `a, b` in `R`.
+3. On two strands every braid acts as `a + b Ř` with `a, b` polynomials in `q` and `q⁻¹` with integer coefficients.
 4. If `q + qi` is a unit, every vector is in exactly one way the sum of an eigenvector for `q` and one for `-qi`. For two strands and
    `d ≥ 2` this needs `q + qi` to be a unit.
 5. For `d = 2`: `Ř w = q w` exactly when `w` is a combination of `e₁₁`, `q e₁₂ + e₂₁` and `e₂₂`, with unique coefficients.
@@ -352,7 +367,8 @@ theorem spin_half_braiding_every_item (hqi : q * qi = 1) :
     (∀ n d : ℕ, (∀ k : Fin n, (rep d hqi n (braidGen (coxA n) k) : Module.End R (Vec R n d)) = braidOpₗ q qi k ∧
         (braidOpₗ q qi k - q • 1 : Module.End R (Vec R n d)) * (braidOpₗ q qi k + qi • 1) = 0) ∧
       ∀ b : BraidGroupN n, (rep d hqi n b : Module.End R (Vec R n d)) = jimboEnd hqi (heckeBraidRep q qi hqi b : Hecke R q qi n)) ∧
-    (∀ (d : ℕ) (b : BraidGroupN 1), ∃ x y : R, (rep d hqi 1 b : Module.End R (Vec R 1 d)) = x • 1 + y • braidOpₗ q qi 0) ∧
+    (∀ (d : ℕ) (b : BraidGroupN 1), ∃ x ∈ Algebra.adjoin ℤ ({q, qi} : Set R), ∃ y ∈ Algebra.adjoin ℤ ({q, qi} : Set R),
+      (rep d hqi 1 b : Module.End R (Vec R 1 d)) = x • 1 + y • braidOpₗ q qi 0) ∧
     ((IsUnit (q + qi) → ∀ (n d : ℕ) (k : Fin n) (w : Vec R n d), ∃! p : Vec R n d × Vec R n d,
         braidOp q qi k p.1 = q • p.1 ∧ braidOp q qi k p.2 = -(qi • p.2) ∧ p.1 + p.2 = w) ∧
       ∀ d : ℕ, 2 ≤ d → (∀ w : Vec R 1 d, ∃ x y, braidOp q qi 0 x = q • x ∧ braidOp q qi 0 y = -(qi • y) ∧ x + y = w) →
@@ -374,8 +390,8 @@ theorem spin_half_braiding_every_item (hqi : q * qi = 1) :
       (coprod_basis hqi).1.2.2.2, (coprod_basis hqi).2.2.2.2⟩, fun hR h2 W => sym_simple hR hqi h2 W⟩
   · have := congrArg (jimboEnd (d := d) hqi) (Hecke.σ_quadratic_factored R q qi n k)
     simpa only [map_mul, map_sub, map_add, map_smul, map_one, map_zero, jimboEnd_σ] using this
-  · obtain ⟨x, y, h⟩ := hecke_two_span (heckeBraidRep q qi hqi b : Hecke R q qi 1)
-    exact ⟨x, y, by rw [rep_apply, h, map_add, map_smul, map_smul, map_one, jimboEnd_σ]⟩
+  · obtain ⟨x, hx, y, hy, h⟩ := braid_two_span hqi b
+    exact ⟨x, hx, y, hy, by rw [rep_apply, h, map_add, map_smul, map_smul, map_one, jimboEnd_σ]⟩
   · exact isUnit_of_split hqi (i := ⟨0, by omega⟩) (j := ⟨1, by omega⟩) (by simp) (H _)
 
 end QOU.Braiding.SpinHalf
