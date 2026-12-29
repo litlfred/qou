@@ -27,7 +27,7 @@ variable {m : ℕ}
 theorem anchorPath_mem_region {τ : Equiv.Perm (Fin (m + 1))} {j : Fin m} (z : confSet (m + 1))
     (hz : (z : Fin (m + 1) → ℂ) ∈ region τ j) (t : unitInterval) :
     (anchorPath z t : Fin (m + 1) → ℂ) ∈ region τ j := by
-  show segMap (basePt (lexPerm z)⁻¹) (z : Fin (m + 1) → ℂ) t ∈ region τ j
+  show segMap (basePt (lexPerm z)⁻¹) (z : Fin (m + 1) → ℂ) (t : ℝ) ∈ region τ j
   rcases (t.2.2 : (t : ℝ) ≤ 1).lt_or_eq with ht | ht
   · obtain ⟨h1, h2⟩ := mem_region_of_reSorted (reSorted_seg (lexPerm_spec z) t.2.1 ht) j
     rcases lexPerm_of_mem_region z hz with e | e

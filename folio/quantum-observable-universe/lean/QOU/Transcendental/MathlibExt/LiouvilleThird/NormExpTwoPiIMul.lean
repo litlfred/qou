@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.LiouvilleThird.ExistsCleanRadius
+import QOU.MathlibExt.LiouvilleThirdLattice
 import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
@@ -17,24 +18,8 @@ Archimedean step: T3 norm_exp_two_pi_I_mul
 open Filter Topology Complex Metric
 namespace LiouvilleThird
 
-/-! ### Lattice coordinates and reduction to the fundamental parallelogram -/
-
-section Coords
-
-variable (ω₁ ω₂ : ℂ)
-
-/-- Second lattice coordinate: `z = s ω₁ + t ω₂` gives `t = Im(z/ω₁) / Im(ω₂/ω₁)`. -/
-noncomputable def tc (z : ℂ) : ℝ := (z / ω₁).im / (ω₂ / ω₁).im
-
-/-- First lattice coordinate. -/
-noncomputable def sc (z : ℂ) : ℝ := (z / ω₁).re - tc ω₁ ω₂ z * (ω₂ / ω₁).re
-variable {ω₁ ω₂}
-
-/-- Reduction modulo the lattice into the half-open fundamental parallelogram. -/
-noncomputable def red (ω₁ ω₂ : ℂ) (z : ℂ) : ℂ :=
-  z - (⌊sc ω₁ ω₂ z⌋ : ℂ) * ω₁ - (⌊tc ω₁ ω₂ z⌋ : ℂ) * ω₂
-
-end Coords
+/-! The lattice coordinates `tc`, `sc` and the reduction `red` live in
+`QOU.MathlibExt.LiouvilleThirdLattice` (names unchanged). -/
 
 open EllipticDivisorDegree EllipticAnnulusDescent EllipticAnnulusWinding
   ArgumentPrincipleAnnulus

@@ -3062,6 +3062,7 @@ import QOU.BraidsAndKnots.HeckeWordTransferBraid
 import QOU.BraidsAndKnots.HeckeWordTransferEngine
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.BraidsAndKnots.HomflySplit
+import QOU.BraidsAndKnots.KZ4Order
 import QOU.BraidsAndKnots.Weaving.PositivityN5
 import QOU.BraidsAndKnots.MarkovToCox
 import QOU.BraidsAndKnots.WhiteheadCarrier
@@ -3909,6 +3910,8 @@ import QOU.Core.IdealTetHermitianFaces
 import QOU.Core.IdealTetSideForms
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.IdealizerNoetherLadder
+import QOU.Core.KZSegment
+import QOU.Core.PLScalingPieces
 import QOU.Core.QCAIndexDimension
 import QOU.Core.IdempotentFunctionalCalculus
 import QOU.Core.ImQAnchorCarrier
@@ -5212,6 +5215,7 @@ import QOU.MathlibExt.Bombieri.PoleOrders
 import QOU.MathlibExt.Bombieri.StepBound
 import QOU.MathlibExt.Bombieri.Twisted
 import QOU.MathlibExt.Bombieri.Vanishing
+import QOU.MathlibExt.BorelCoeff
 import QOU.MathlibExt.BorelRankFields
 import QOU.MathlibExt.BorelRankTheorem
 import QOU.MathlibExt.BringGenus.AutomorphismGroup
@@ -5308,6 +5312,8 @@ import QOU.MathlibExt.Hyperelliptic.GenusTwo
 import QOU.MathlibExt.Hyperelliptic.Iterate
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Rebase
+import QOU.MathlibExt.LiouvilleThirdLattice
+import QOU.MathlibExt.MultipleZetaTrunc
 import QOU.MathlibExt.OctonionDerivations
 import QOU.MathlibExt.PL
 import QOU.MathlibExt.Plucker.Adapted

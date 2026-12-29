@@ -1,4 +1,5 @@
 import MathlibExt.MultipleZeta
+import QOU.MathlibExt.MultipleZetaTrunc
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.PSeries
 
@@ -17,32 +18,9 @@ namespace MZV
 
 open Finset Filter Topology Real
 
-/-- Real specialisation `ζ_N(s)` of `zetaTruncField`. -/
-noncomputable abbrev zetaTrunc : List ℕ → ℕ → ℝ := zetaTruncField (K := ℝ)
-
-@[simp] theorem zetaTrunc_nil (N : ℕ) : zetaTrunc [] N = 1 := rfl
-
-theorem zetaTrunc_cons (s : ℕ) (l : List ℕ) (N : ℕ) :
-    zetaTrunc (s :: l) N = ∑ n ∈ range N, (1 / ((n : ℝ) + 1) ^ s) * zetaTrunc l n := rfl
-
-@[simp] theorem zetaTrunc_cons_zero (s : ℕ) (l : List ℕ) : zetaTrunc (s :: l) 0 = 0 :=
-  zetaTruncField_cons_zero s l
-
-theorem zetaTrunc_cons_succ (s : ℕ) (l : List ℕ) (N : ℕ) :
-    zetaTrunc (s :: l) (N + 1) =
-      zetaTrunc (s :: l) N + (1 / ((N : ℝ) + 1) ^ s) * zetaTrunc l N :=
-  zetaTruncField_cons_succ s l N
-
-theorem zetaTrunc_nonneg (l : List ℕ) (N : ℕ) : 0 ≤ zetaTrunc l N :=
-  zetaTruncField_nonneg l N
-
-theorem zetaTrunc_monotone (l : List ℕ) : Monotone (zetaTrunc l) :=
-  zetaTruncField_monotone l
-
-/-- **The stuffle relation for truncated sums**: `ζ_N(u) ζ_N(v) = ∑_{w ∈ u ∗ v} ζ_N(w)`. -/
-theorem zetaTrunc_mul (N : ℕ) (u v : List ℕ) :
-    zetaTrunc u N * zetaTrunc v N = ((stuffle u v).map fun w => zetaTrunc w N).sum :=
-  zetaTruncField_mul N u v
+/-! The real specialisation `zetaTrunc` of `zetaTruncField` and its finite lemmas (recursion,
+positivity, monotonicity, the finite stuffle relation) live in `QOU.MathlibExt.MultipleZetaTrunc`
+(names unchanged). -/
 
 /-! ## Convergence -/
 
@@ -58,31 +36,6 @@ theorem summable_succ_rpow_neg {p : ℝ} (hp : 1 < p) :
 theorem compConst_nonneg (δ : ℝ) : 0 ≤ compConst δ :=
   tsum_nonneg fun _ => by positivity
 
-private theorem key_le {δ : ℝ} (hδ : 0 < δ) {n N : ℕ} (hn : n < N) (k : ℕ) :
-    (1 / ((n : ℝ) + 1)) * (n : ℝ) ^ (δ * k) ≤
-      ((n : ℝ) + 1) ^ (-(1 + δ)) * (N : ℝ) ^ (δ * ((k : ℝ) + 1)) := by
-  have hpos : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-  have hnN : (n : ℝ) + 1 ≤ (N : ℝ) := by exact_mod_cast hn
-  have h1 : (n : ℝ) ^ (δ * k) ≤ ((n : ℝ) + 1) ^ (δ * k) :=
-    rpow_le_rpow (by positivity) (by linarith) (by positivity)
-  have h2 : ((n : ℝ) + 1) ^ (δ * ((k : ℝ) + 1)) ≤ (N : ℝ) ^ (δ * ((k : ℝ) + 1)) :=
-    rpow_le_rpow hpos.le hnN (by positivity)
-  have h3 : (1 / ((n : ℝ) + 1)) * ((n : ℝ) + 1) ^ (δ * k) =
-      ((n : ℝ) + 1) ^ (-(1 + δ)) * ((n : ℝ) + 1) ^ (δ * ((k : ℝ) + 1)) := by
-    rw [← rpow_add hpos, one_div, ← rpow_neg_one, ← rpow_add hpos]
-    congr 1; ring
-  calc (1 / ((n : ℝ) + 1)) * (n : ℝ) ^ (δ * k)
-      ≤ (1 / ((n : ℝ) + 1)) * ((n : ℝ) + 1) ^ (δ * k) :=
-        mul_le_mul_of_nonneg_left h1 (by positivity)
-    _ = _ := h3
-    _ ≤ _ := mul_le_mul_of_nonneg_left h2 (by positivity)
-
-private theorem one_div_pow_le {n s : ℕ} (hs : 1 ≤ s) :
-    1 / ((n : ℝ) + 1) ^ s ≤ 1 / ((n : ℝ) + 1) := by
-  apply one_div_le_one_div_of_le (by positivity)
-  calc ((n : ℝ) + 1) = ((n : ℝ) + 1) ^ 1 := (pow_one _).symm
-    _ ≤ _ := pow_le_pow_right₀ (by linarith [n.cast_nonneg (α := ℝ)]) hs
-
 /-- **Polynomial-type bound.** For a word with letters `≥ 1` and any `δ > 0`,
 `ζ_N(s) ≤ C(δ)^k N^{δ k}`, where `k` is the length of the word. -/
 theorem zetaTrunc_le_rpow {δ : ℝ} (hδ : 0 < δ) : ∀ (l : List ℕ), (∀ s ∈ l, 1 ≤ s) →
@@ -90,6 +43,29 @@ theorem zetaTrunc_le_rpow {δ : ℝ} (hδ : 0 < δ) : ∀ (l : List ℕ), (∀ s
   | [], _, N => by simp
   | s :: l, hl, N => by
     have hs : 1 ≤ s := hl s (by simp)
+    have key_le : ∀ {n N : ℕ}, n < N → ∀ k : ℕ,
+        (1 / ((n : ℝ) + 1)) * (n : ℝ) ^ (δ * k) ≤
+          ((n : ℝ) + 1) ^ (-(1 + δ)) * (N : ℝ) ^ (δ * ((k : ℝ) + 1)) := by
+      intro n N hn k
+      have hpos : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+      have hnN : (n : ℝ) + 1 ≤ (N : ℝ) := by exact_mod_cast hn
+      have h1 : (n : ℝ) ^ (δ * k) ≤ ((n : ℝ) + 1) ^ (δ * k) :=
+        rpow_le_rpow (by positivity) (by linarith) (by positivity)
+      have h2 : ((n : ℝ) + 1) ^ (δ * ((k : ℝ) + 1)) ≤ (N : ℝ) ^ (δ * ((k : ℝ) + 1)) :=
+        rpow_le_rpow hpos.le hnN (by positivity)
+      have h3 : (1 / ((n : ℝ) + 1)) * ((n : ℝ) + 1) ^ (δ * k) =
+          ((n : ℝ) + 1) ^ (-(1 + δ)) * ((n : ℝ) + 1) ^ (δ * ((k : ℝ) + 1)) := by
+        rw [← rpow_add hpos, one_div, ← rpow_neg_one, ← rpow_add hpos]
+        congr 1; ring
+      calc (1 / ((n : ℝ) + 1)) * (n : ℝ) ^ (δ * k)
+          ≤ (1 / ((n : ℝ) + 1)) * ((n : ℝ) + 1) ^ (δ * k) :=
+            mul_le_mul_of_nonneg_left h1 (by positivity)
+        _ = _ := h3
+        _ ≤ _ := mul_le_mul_of_nonneg_left h2 (by positivity)
+    have one_div_pow_le : ∀ n : ℕ, 1 / ((n : ℝ) + 1) ^ s ≤ 1 / ((n : ℝ) + 1) := fun n => by
+      apply one_div_le_one_div_of_le (by positivity)
+      calc ((n : ℝ) + 1) = ((n : ℝ) + 1) ^ 1 := (pow_one _).symm
+        _ ≤ _ := pow_le_pow_right₀ (by linarith [n.cast_nonneg (α := ℝ)]) hs
     have ih := zetaTrunc_le_rpow hδ l (fun t ht => hl t (by simp [ht]))
     have hC0 := compConst_nonneg δ
     have hC : ∑ n ∈ range N, ((n : ℝ) + 1) ^ (-(1 + δ)) ≤ compConst δ :=
@@ -103,10 +79,10 @@ theorem zetaTrunc_le_rpow {δ : ℝ} (hδ : 0 < δ) : ∀ (l : List ℕ), (∀ s
           have hn' : n < N := mem_range.mp hn
           calc (1 / ((n : ℝ) + 1) ^ s) * zetaTrunc l n
               ≤ (1 / ((n : ℝ) + 1)) * (compConst δ ^ l.length * (n : ℝ) ^ (δ * l.length)) :=
-                mul_le_mul (one_div_pow_le hs) (ih n) (zetaTrunc_nonneg l n) (by positivity)
+                mul_le_mul (one_div_pow_le n) (ih n) (zetaTrunc_nonneg l n) (by positivity)
             _ = compConst δ ^ l.length * ((1 / ((n : ℝ) + 1)) * (n : ℝ) ^ (δ * l.length)) := by
                 ring
-            _ ≤ _ := mul_le_mul_of_nonneg_left (key_le hδ hn' _) (by positivity)
+            _ ≤ _ := mul_le_mul_of_nonneg_left (key_le hn' _) (by positivity)
       _ = compConst δ ^ l.length * (N : ℝ) ^ (δ * ((l.length : ℝ) + 1)) *
             ∑ n ∈ range N, ((n : ℝ) + 1) ^ (-(1 + δ)) := by
           rw [mul_sum]; apply sum_congr rfl; intros; ring
@@ -158,11 +134,5 @@ theorem zetaTrunc_bddAbove {l : List ℕ} (h : Admissible l) : BddAbove (Set.ran
 
 /-- The **multiple zeta value** `ζ(s)`: the supremum of the truncated sums. -/
 noncomputable def mzv (l : List ℕ) : ℝ := ⨆ N, zetaTrunc l N
-
-/-! ## Depth one and two -/
-
-theorem zetaTrunc_singleton (s N : ℕ) :
-    zetaTrunc [s] N = ∑ n ∈ range N, 1 / ((n : ℝ) + 1) ^ s := by
-  simp [zetaTrunc_cons]
 
 end MZV

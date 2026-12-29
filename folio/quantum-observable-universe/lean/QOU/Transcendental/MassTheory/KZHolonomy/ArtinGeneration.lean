@@ -2,6 +2,7 @@ import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.LexSortedOfMemRegion
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
 import QOU.Core.KZConfRegionsOrder
+import QOU.Core.KZSegment
 
 /-!
 # The permuted half-turns generate the fundamental groupoid of `Conf_{m+1}(ℂ)`
@@ -31,8 +32,9 @@ discharges the hypothesis `hgen` of `kz_gauge_of_braid_conj` (`kz_gauge_of_braid
 
 No fibration of configuration spaces is used.
 
-The permutation lemma `mul_swap_swap` lives in `QOU.Core.KZConfRegionsOrder`; the configuration
-geometry over `ℂ` (segments, balls, real-part orders) stays here.
+The permutation lemma `mul_swap_swap` lives in `QOU.Core.KZConfRegionsOrder`, and the segment
+`segMap` with its endpoint lemmas (over any ring) in `QOU.Core.KZSegment`; the configuration
+geometry over `ℂ` (continuity, balls, real-part orders) stays here.
 
 Archimedean step: T3 `continuous_segMap`. The remaining 20 statement(s) of this file are one per module in the `ArtinGeneration/` chain; import `QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.KzGaugeOfBraidConjPrime` for all of them.
 
@@ -59,22 +61,9 @@ lemma pathHom_eq {Y : Type*} [TopologicalSpace Y] {a b : Y} {p q : Path a b}
 /-! ### Segments -/
 
 
-/-- The straight segment from `a` to `b`. -/
-noncomputable def segMap (a b : Fin (m + 1) → ℂ) (t : ℝ) : Fin (m + 1) → ℂ := (1 - t) • a + t • b
-
-
-lemma continuous_segMap (a b : Fin (m + 1) → ℂ) : Continuous (segMap a b) := by
+lemma continuous_segMap (a b : Fin (m + 1) → ℂ) :
+    Continuous (segMap a b : ℝ → Fin (m + 1) → ℂ) := by
   unfold segMap; fun_prop
-
-
-lemma segMap_zero (a b : Fin (m + 1) → ℂ) : segMap a b 0 = a := by simp [segMap]
-
-
-lemma segMap_one (a b : Fin (m + 1) → ℂ) : segMap a b 1 = b := by simp [segMap]
-
-
-lemma segMap_self (a : Fin (m + 1) → ℂ) (t : ℝ) : segMap a a t = a := by
-  simp only [segMap, ← add_smul, sub_add_cancel, one_smul]
 
 
 lemma segMap_mem_ball {c a b : Fin (m + 1) → ℂ} {r : ℝ} (ha : a ∈ ball c r) (hb : b ∈ ball c r)
@@ -91,7 +80,7 @@ noncomputable def segPathOf {a b : confSet (m + 1)}
 
 lemma segPathOf_apply {a b : confSet (m + 1)}
     (h : ∀ t ∈ Icc (0 : ℝ) 1, segMap (a : Fin (m + 1) → ℂ) b t ∈ confSet (m + 1))
-    (t : unitInterval) : (segPathOf h t : Fin (m + 1) → ℂ) = segMap a b t := rfl
+    (t : unitInterval) : (segPathOf h t : Fin (m + 1) → ℂ) = segMap (a : Fin (m + 1) → ℂ) b (t : ℝ) := rfl
 
 
 /-! ### Sorted configurations -/
