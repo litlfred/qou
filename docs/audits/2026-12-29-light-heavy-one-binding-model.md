@@ -145,3 +145,33 @@ that produces it, about `−32.4·A^{-1/3}` MeV, is standing in for something th
 recoil-free model lacks at heavy A (heavy band 0.39 % without it). Scope (a): this
 excludes the oscillator recoil as the way to join the bands in this model; it does
 not exclude a centre-of-mass correction in a model that has a kinetic term.
+
+## Step 3: the quartet (alpha) cell computed explicitly (backup option)
+
+Preregistration `computations/nuclear/PREREGISTRATION_quartet_cell_explicit.md` (pushed
+first). Probe `quartet_cell_explicit_probe.py`, witness `quartet-cell-explicit.witness.json`.
+Proposal from the accuracy map §6: light nuclei sit below saturation, where the 4-strand
+quartet cell dominates, so computing it explicitly should help light without moving heavy.
+"Explicitly" = the exact tetrahedron-channel count `St_tot` on the A-site FCC ball in the
+producer's own site ordering, in place of the smooth projection; no recoil.
+
+| arm | exact channels | A 2–16 | A 17–56 | A 57–150 | A 151–270 | all |
+|---|---|---|---|---|---|---|
+| E0 smooth (= L1) | none | 8.29 | 1.011 | 0.645 | 0.390 | 0.508 |
+| E1 | quartet only, A ≤ 16 | 9.89 | 1.011 | 0.645 | 0.390 | 0.508 |
+| E2 | all six, A ≤ 16 | 6.48 | 1.011 | 0.645 | 0.390 | 0.508 |
+| E3 | all six, A ≤ 44 | 6.48 | 1.519 | 0.645 | 0.390 | 0.514 |
+| E4 | quartet only, A ≤ 44 | 9.89 | 1.113 | 0.645 | 0.390 | 0.510 |
+
+Predictions: F1 (heavy unchanged), F2 (E2 light down ≥ 1 pt) and F4 (no arm meets target)
+hold. **F3 fails**: the quartet cell alone makes the light band worse (8.29 → 9.89 %); the
+1.8 pt gain of E2 comes from the other channels taken exactly together. **F5 fails**: exact
+counts through A = 44 worsen the A 17–56 band (1.011 → 1.519 %).
+
+**Reading.** In this model the quartet cell does not dominate light nuclei; the light
+band prefers the whole exact cluster sum (as L3 did through the projection), and the
+quartet channel on its own over-binds. Scope (a): this is the tetrahedron channel with the
+producer's weight `w_tet` and isospin factor `uc²`; an alpha cell with its own derived
+energy (Hafstad–Teller style, 2p2n labels placed explicitly) is not tested here, and the
+placement at non-closure A is the producer's ordering only. The heavy band (0.39 % without
+recoil) still has no term.
