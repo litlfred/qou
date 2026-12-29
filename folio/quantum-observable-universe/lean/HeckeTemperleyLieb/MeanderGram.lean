@@ -56,7 +56,7 @@ theorem cap_snake (j : ℕ) : addMap δ (cupH j) ≫ capH (j + 1) = 𝟙 (obj δ
 /-- The projector on `k` strands: the identity for `k = 0`, and the Jones–Wenzl element of the Temperley–Lieb algebra after that. -/
 noncomputable def p : ∀ k : ℕ, (obj δ k ⟶ obj δ k)
   | 0 => 𝟙 _
-  | s + 1 => toEnd δ s (jw δ s)
+  | s + 1 => (toEnd δ s (jw δ s)).asHom
 
 /-- The coefficient of the recursion. -/
 noncomputable def rat (j : ℕ) : K := qint δ (j + 1) * Ring.inverse (qint δ (j + 2))
@@ -65,18 +65,19 @@ theorem p_one : p δ 1 = 𝟙 (obj δ 1) := toEnd_one δ 0
 
 theorem p_succ (j : ℕ) : p δ (j + 2) = addMap δ (p δ (j + 1)) -
     rat δ j • (addMap δ (p δ (j + 1)) ≫ (capH j ≫ cupH j) ≫ addMap δ (p δ (j + 1))) := by
-  have h : addMap δ (p δ (j + 1)) = toEnd δ (j + 1) (incl δ j (jw δ j)) := addStrand_toEnd j _
-  rw [h, capH_cupH, p, jw_succ_inverse, map_sub, map_smul, toEnd_mul, toEnd_mul]
+  have h : addMap δ (p δ (j + 1)) = (toEnd δ (j + 1) (incl δ j (jw δ j))).asHom := addStrand_toEnd j _
+  rw [h, capH_cupH, p, jw_succ_inverse, map_sub, map_smul, End.sub_asHom, End.smul_asHom, toEnd_mul,
+    toEnd_mul]
   rfl
 
 theorem p_cup (j : ℕ) : p δ (j + 1) ≫ cupH (j + 1) = cupH (j + 1) ≫ addMap δ (addMap δ (p δ (j + 1))) := by
   refine (toEnd_comp_cupH j (jw δ j)).trans ?_
-  rw [show addMap δ (addMap δ (p δ (j + 1))) = toEnd δ (j + 2) (incl2 j (jw δ j)) from
+  rw [show addMap δ (addMap δ (p δ (j + 1))) = (toEnd δ (j + 2) (incl2 j (jw δ j))).asHom from
     (congrArg (addMap δ) (addStrand_toEnd j (jw δ j))).trans (addStrand_toEnd (j + 1) _)]
 
 theorem p_cap (j : ℕ) : addMap δ (addMap δ (p δ (j + 1))) ≫ capH (j + 1) = capH (j + 1) ≫ p δ (j + 1) := by
   refine Eq.trans ?_ (toEnd_comp_capH j (jw δ j))
-  rw [show addMap δ (addMap δ (p δ (j + 1))) = toEnd δ (j + 2) (incl2 j (jw δ j)) from
+  rw [show addMap δ (addMap δ (p δ (j + 1))) = (toEnd δ (j + 2) (incl2 j (jw δ j))).asHom from
     (congrArg (addMap δ) (addStrand_toEnd j (jw δ j))).trans (addStrand_toEnd (j + 1) _)]
 
 end Snakes
@@ -113,9 +114,10 @@ include hg in
 theorem exists_sc (k : ℕ) : (∀ f : obj δ k ⟶ obj δ k, ∃ c : K, p δ k ≫ f ≫ p δ k = c • p δ k) ∧
     ∀ c c' : K, c • p δ k = c' • p δ k → c = c' := by
   have hk := p_idem hg k
-  have key : ∀ (P : Karoubi (TLCat K δ)) (e : End P ≃+* K) (he : ∀ c, e (scal P c) = c),
+  have key : ∀ (P : Karoubi (TLCat K δ)) (e : End P ≃+* K) (he : ∀ c, e (End.of (scal P c)) = c),
       (∀ f : P ⟶ P, ∃ c : K, f.f = c • P.p) ∧ ∀ c c' : K, c • P.p = c' • P.p → c = c' := fun P e he =>
-    ⟨fun f => ⟨e f, congrArg Karoubi.Hom.f (e.injective ((he (e f)).symm) : f = scal P (e f))⟩, fun c c' h => by
+    ⟨fun f => ⟨e (End.of f), congrArg Karoubi.Hom.f
+      (congrArg End.asHom (e.injective ((he (e (End.of f))).symm)) : f = scal P (e (End.of f)))⟩, fun c c' h => by
       rw [← he c, ← he c', show scal P c = scal P c' from Karoubi.hom_ext _ _ h]⟩
   have hc : ∀ f, p δ k ≫ (p δ k ≫ f ≫ p δ k) ≫ p δ k = p δ k ≫ f ≫ p δ k := fun f => by
     simp only [Category.assoc, hk]
