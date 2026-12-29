@@ -210,3 +210,57 @@ residuals of 58, 54 and 50 MeV, and the four-term constant comes out at −1015 
 lattice-shell scatter of the closures is ten times larger than the 6 MeV being sought, so
 a fit cannot separate it. A derived A^0 term would have to come from topology (the Euler
 characteristic of the ball's cell complex), not from fitting the closures.
+
+## Step 4b: is the constant term topological? (owner card "Derive it from the Euler characteristic")
+
+**Question.** Gauss–Bonnet makes a curvature integral over a closed surface equal to 2π times
+its Euler characteristic, so in the droplet model the A^0 term is the same for every
+ball-shaped nucleus. Does the bond model inherit that, so that the constant could be derived
+rather than fitted?
+
+**Method, no measured value used.** `computations/nuclear/euler_constant_term_probe.py`
+(witness `euler-constant-term.witness.json`) counts the producer's six channel sums
+exactly, with its own evaluator, on five convex FCC shapes dilated by t: octahedra about a
+hole and about a site, a cube, a cuboctahedron, and a tetrahedron. Per parity class of t it
+fits the exact cubic and checks it on held-out t (residual below 1e-40 from t = 3–5). It then
+reads off the constant term of the energy in powers of A^{1/3} with
+`C = f0 − e3 r/a3 − 2 f2 p/(3 a3)`. That formula is proved, with exact remainders, in
+`QOU/Nuclear/LeptodermousConstantTerm.lean` (`cubic_inversion`, `cubic_constant_term`,
+`constant_coeff_eq`; lean-direct exit 0; axioms propext, Classical.choice, Quot.sound). The
+verdict rule, written into the script before it was committed, was: the term is
+topological only if it agrees across shapes to 1e-6 MeV.
+
+**Ordering disclosure.** The shape table was first computed in scratch, before this rule was
+written down. No AME value was read at any stage, and the rule could not be scored against
+data. The verdict does not depend on the threshold.
+
+| shape | constant term C_E (MeV) |
+|---|---|
+| octahedron about a hole | +7.218 |
+| octahedron about a site | +3.880 |
+| cube, even / odd t | −9.883 / +5.879 |
+| cuboctahedron, even / odd t | −12.122 / −14.366 |
+| tetrahedron | −6.828 |
+
+The volume coefficient (16.1345 MeV per nucleon) is identical for all of them, as it must be.
+The raw Euler characteristic V − E + F − T − O is exactly 1 for every shape at every t.
+
+**Verdict (scope b, with the invariant cited).** The topology holds, but the energy does not
+inherit it. The constant term spans 21.6 MeV across shapes and even between the parities of
+one shape. A cell sum's constant term is topological only when its weights are an Euler
+combination (equal magnitude, alternating sign over cell dimension). The bond weights
+(b_like, b_pn, w_face, w_tet, w_oct, hinges) are not one, so the remainder depends on how
+many corners, edges and facets of each local type the shape has. In this model the A^0 term
+is a property of the nuclear shape, not of its topology. It therefore cannot be derived from
+the Euler characteristic.
+
+**Selection hazard, recorded rather than used.** The tetrahedron gives −6.83 MeV, close to the
++6 MeV over-binding the heavy band shows. Adopting it would mean picking the shape whose
+constant matches the data, which is a fit by selection, so it was not scored. The production
+radial fill is none of these shapes. Its own constant is not reachable either, because its
+closures are not a dilation family (step 4 found a 50–58 MeV scatter).
+
+**What would make it derivable.** Either a rule that fixes the nuclear shape (the placement
+question already open in bean qou-o16c), from which C_E follows exactly by the proved
+formula, or a weight structure that makes the cell sum an Euler combination. Neither is in
+the corpus.
