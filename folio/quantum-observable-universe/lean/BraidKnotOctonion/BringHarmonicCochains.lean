@@ -267,6 +267,7 @@ theorem toH1_bijective (h210 : IsUnit (210 : R)) : Function.Bijective (toH1 (R :
 
 /-! ## The types -/
 
+set_option backward.isDefEq.respectTransparency false in
 theorem coef_std (σ : Dart) (k i : Fin 4) : sgnR (R := R) σ * stdR σ k i = (splitting.c 3 σ k i : R) := by
   have h1 : ∀ σ : Dart, ∀ k i : Fin 4, splitting.c 3 σ k i =
       (Perm.sign σ : ℤ) * ((if σ i.castSucc = k.castSucc then 1 else 0) - if σ (Fin.last 4) = k.castSucc then 1 else 0) := by decide +kernel
@@ -291,6 +292,7 @@ theorem exists_inv_card (h30 : IsUnit (30 : R)) : ∃ u : R, u * (Fintype.card (
   have h3 : w ^ 3 * 225 * 120 = (w * 30) ^ 3 := by ring
   rw [h3, hw, one_pow]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The first cohomology of the Bring map is two copies of `[2,1³]`**, over every commutative ring in which `30` is a unit. -/
 theorem h1_types (h30 : IsUnit (30 : R)) (r : Fin 7) :
     Nonempty (splitting.Mult (h1Rep (R := R)) r ≃ₗ[R] (Fin (mHarm r) → R)) := by
