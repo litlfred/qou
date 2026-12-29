@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-29T17:41:22Z",
+  "prov:generatedAtTime": "2026-12-29T18:21:44Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-independent-strands-split-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-independent-strands-split-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-independent-strands-split-2026-12-29",
+      "branch": "claude/independent-strands-split-2026-12-29",
+      "commit": "b1365fbaa509efc0ec5bc38c70b09260d16c84f9",
+      "builtAt": "2026-12-29T18:05:43Z",
+      "newPages": 66,
+      "pr": 21559,
+      "title": "Independent strands: the definition and the splitting theorem"
+    },
+    {
+      "@id": "./claude-one-noether-axiom-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-one-noether-axiom-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-one-noether-axiom-2026-12-29",
+      "branch": "claude/one-noether-axiom-2026-12-29",
+      "commit": "cc965f9900324b518dd581d7c36449ffa2381953",
+      "builtAt": "2026-12-29T17:57:09Z",
+      "newPages": 27,
+      "pr": 21557,
+      "title": "Axioms split three ways: universe, fundamental strand, and a second strand"
+    },
     {
       "@id": "./claude-completeness-remark-2026-12-29/",
       "@type": [
