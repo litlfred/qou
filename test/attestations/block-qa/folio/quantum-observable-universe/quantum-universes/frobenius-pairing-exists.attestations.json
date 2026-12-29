@@ -166,6 +166,54 @@
     ],
     "proof-narrative-lean-equiv": [
       {
+        "field_hash": {
+          "md": "3632aa139b71",
+          "ts": "0b2db0a9c2c7",
+          "lean": "c83341a59e13",
+          "lean_statement": "6f1e6774fef6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
+        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): the first review found the second snake identity wrong in proof and Lean; corrected in both, and a second independent check passed both snakes, surjectivity and tensor order, and compiled pairing_bijective. Afterwards two framing sentences were reworded so that finite truncations are not claimed as algebras."
+      },
+      {
+        "field_hash": {
+          "md": "dc8eb9271406",
+          "ts": "0b2db0a9c2c7",
+          "lean": "c83341a59e13",
+          "lean_statement": "6f1e6774fef6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. pairing_bijective with snake and snake2 is the module statement, and the note says it is only that part."
+      },
+      {
+        "field_hash": {
+          "md": "4c3f96ef4c2b",
+          "ts": "0b2db0a9c2c7",
+          "lean": "c83341a59e13",
+          "lean_statement": "6f1e6774fef6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 3632aa139b71) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
         "reviewed_at": "2026-07-08T00:54:12.000Z",
@@ -249,7 +297,7 @@
       },
       {
         "field_hash": {
-          "md": "3632aa139b71",
+          "md": "39ee18bccdfd",
           "ts": "0b2db0a9c2c7",
           "lean": "c83341a59e13",
           "lean_statement": "6f1e6774fef6"
@@ -257,27 +305,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:session",
+          "id": "agent:notation-carry-over-2026-12-29",
           "version": "v1"
         },
-        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
-        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): the first review found the second snake identity wrong in proof and Lean; corrected in both, and a second independent check passed both snakes, surjectivity and tensor order, and compiled pairing_bijective. Afterwards two framing sentences were reworded so that finite truncations are not claimed as algebras."
-      },
-      {
-        "field_hash": {
-          "md": "dc8eb9271406",
-          "ts": "0b2db0a9c2c7",
-          "lean": "c83341a59e13",
-          "lean_statement": "6f1e6774fef6"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:session",
-          "version": "v1"
-        },
-        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
-        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. pairing_bijective with snake and snake2 is the module statement, and the note says it is only that part."
+        "reviewed_tree": "e36aeada946221f69d53e6efbf13966cf3386c15",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md dc8eb9271406) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -902,6 +934,19 @@
     ],
     "expo-milnor-clarity": [
       {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
         "field_hash": {
           "md": "773963326239",
           "ts": "0ebb385897de",
@@ -935,19 +980,6 @@
         },
         "reviewed_at": "2026-10-10T12:00:00.000Z",
         "reviewed_sha": "2a34fae18ddada8e2c9c253e21edde777dfb97fd"
-      },
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
-        "reviewed_at": "2026-07-19T17:16:30.000Z",
-        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-19"
-        }
       }
     ],
     "milnor-brevity": [
