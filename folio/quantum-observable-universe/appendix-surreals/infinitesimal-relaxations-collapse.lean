@@ -29,7 +29,7 @@ theorem isUnit_of_not_isInfinitesimal {x : finiteSubring (K := K)} (h : ¬ IsInf
   unfold IsInfinitesimal at h
   push_neg at h
   obtain ⟨ε, hε, hx⟩ := h
-  have he : (0 : K) < ofReal ε := by simpa using ofReal_strictMono (K := K) hε
+  have he : (0 : K) < ofReal (K := K) ε := by simpa using ofReal_strictMono (K := K) hε
   have h0 : (x : K) ≠ 0 := abs_pos.1 (he.trans_le hx)
   obtain ⟨n, hn⟩ := ofReal_isFinite (K := K) ε⁻¹
   have hf : IsFinite (x : K)⁻¹ := ⟨n, by
@@ -79,7 +79,7 @@ theorem infinitesimal_relaxations_collapse :
     ((∀ (n : ℕ) (ε : K), (n : K) ≤ ε → ε < 1 → n = 0) ∧
       ∀ (V : Type v) [AddCommGroup V] [Module K V] (size : V → K), (∀ x, 0 ≤ size x) →
         (∀ (c : K) (x : V), size (c • x) = |c| * size x) → (∀ x, size x < 1) → ∀ x, size x = 0) ∧
-    (∀ (r : ℝ) (δ : K), IsInfinitesimal δ → IsInfinitesimal (ofReal r + δ) → r = 0) ∧
+    (∀ (r : ℝ) (δ : K), IsInfinitesimal δ → IsInfinitesimal (ofReal (K := K) r + δ) → r = 0) ∧
     ∀ (p : ℕ), 2 ≤ p → ∀ (cells : Setoid (Equiv.Perm (Fin 1))) (S : Type v), Nat.card S = p →
       Nat.card (Quotient cells) = 1 ∧ IsEmpty (Quotient cells ≃ S) := by
   refine ⟨?_, ⟨fun n ε h1 h2 => ConjectureAudit.ChunkS.natCast_le_infinitesimal_eq_zero n ε h1 h2,

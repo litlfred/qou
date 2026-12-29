@@ -35,15 +35,25 @@ noncomputable def mo (R : Type*) [CommRing R] {m n : ℕ} (M : Exps m n) : MPoly
 theorem mo_mul (M N : Exps m n) : mo R M * mo R N = mo R (M + N) := (AddMonoidAlgebra.single_mul_single _ _ _ _).trans (by rw [mul_one]; rfl)
 
 /-- `E_{ab}` on polynomials. -/
-noncomputable def eE (R : Type*) [CommRing R] (m n : ℕ) (a b : Fin (m + 1)) : MPoly R m n →ₗ[R] MPoly R m n := mE R m n a b
+noncomputable def eE (R : Type*) [CommRing R] (m n : ℕ) (a b : Fin (m + 1)) : MPoly R m n →ₗ[R] MPoly R m n :=
+  (AddMonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap ∘ₗ mE R m n a b ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
-theorem eE_mo (a b : Fin (m + 1)) (M : Exps m n) : eE R m n a b (mo R M) = ∑ p, (M b p : R) • mo R (inc p a (dec p b M)) := mE_mon a b M
+theorem eE_mo (a b : Fin (m + 1)) (M : Exps m n) : eE R m n a b (mo R M) = ∑ p, (M b p : R) • mo R (inc p a (dec p b M)) := by
+  refine (congrArg (AddMonoidAlgebra.coeffLinearEquiv R).symm (mE_mon a b M)).trans ?_
+  rw [map_sum]
+  exact Finset.sum_congr rfl fun p _ => (map_smul (AddMonoidAlgebra.coeffLinearEquiv R).symm _ _)
+
+/-- Linear maps from the ring of polynomials that agree on the monomials are equal. -/
+theorem mpoly_ext {V : Type*} [AddCommGroup V] [Module R V] {F G : MPoly R m n →ₗ[R] V} (h : ∀ M, F (mo R M) = G (mo R M)) : F = G := by
+  have h1 : F ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap = G ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap :=
+    Finsupp.lhom_ext' fun M => LinearMap.ext_ring (h M)
+  exact LinearMap.ext fun f => LinearMap.congr_fun h1 (AddMonoidAlgebra.coeffLinearEquiv R f)
 
 theorem mE_leibniz (a b : Fin (m + 1)) (f g : MPoly R m n) : eE R m n a b (f * g) = f • eE R m n a b g + g • eE R m n a b f := by
   let B : MPoly R m n →ₗ[R] MPoly R m n →ₗ[R] MPoly R m n := LinearMap.mul R (MPoly R m n)
   let D := eE R m n a b
-  have h : B.compr₂ D = B.compl₂ D + (B.compl₂ D).flip := Finsupp.lhom_ext' fun M => LinearMap.ext_ring (Finsupp.lhom_ext' fun N =>
-    LinearMap.ext_ring (by
+  have h : B.compr₂ D = B.compl₂ D + (B.compl₂ D).flip := mpoly_ext fun M => (mpoly_ext fun N =>
+    (by
       change eE R m n a b (mo R M * mo R N) = mo R M * eE R m n a b (mo R N) + mo R N * eE R m n a b (mo R M)
       rw [mo_mul, eE_mo, eE_mo, eE_mo, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun p _ => ?_
@@ -99,14 +109,14 @@ theorem derivation_det {A ι : Type*} [CommRing A] [Algebra R A] [Fintype ι] [D
     rw [Function.update_self, h]; rfl
 
 /-- Polynomials with given degrees of the rows and of the columns. -/
-def bi (R : Type*) [CommRing R] (ν : Fin (n + 1) → ℕ) (c : Fin (m + 1) → ℕ) : Submodule R (MPoly R m n) :=
-  Finsupp.supported R R {M | M ∈ rowSet m ν ∧ cdeg M = c}
+noncomputable def bi (R : Type*) [CommRing R] (ν : Fin (n + 1) → ℕ) (c : Fin (m + 1) → ℕ) : Submodule R (MPoly R m n) :=
+  AddMonoidAlgebra.supported R R {M | M ∈ rowSet m ν ∧ cdeg M = c}
 
 theorem bi_mul {ν ν' : Fin (n + 1) → ℕ} {c c' : Fin (m + 1) → ℕ} {f g : MPoly R m n} (hf : f ∈ bi R ν c) (hg : g ∈ bi R ν' c') :
-    f * g ∈ bi R (ν + ν') (c + c') := fun K hK => by
-  obtain ⟨M, hM, N, hN, rfl⟩ := Finset.mem_add.1 (AddMonoidAlgebra.support_mul f g hK)
-  obtain ⟨h1, h2⟩ := hf hM
-  obtain ⟨h3, h4⟩ := hg hN
+    f * g ∈ bi R (ν + ν') (c + c') := AddMonoidAlgebra.mem_supported.2 fun K hK => by
+  obtain ⟨M, hM, N, hN, rfl⟩ := Finset.mem_add.1 (AddMonoidAlgebra.support_coeff_mul_subset f g hK)
+  obtain ⟨h1, h2⟩ := AddMonoidAlgebra.mem_supported.1 hf hM
+  obtain ⟨h3, h4⟩ := AddMonoidAlgebra.mem_supported.1 hg hN
   refine ⟨fun p => ?_, funext fun a => ?_⟩
   · simp only [Pi.add_apply]; rw [Finset.sum_add_distrib, h1, h3]
   · simp only [cdeg, Pi.add_apply]; rw [Finset.sum_add_distrib, ← h2, ← h4]; rfl
@@ -205,7 +215,7 @@ theorem minor_mem (p : Fin (m + 1)) : minor R m p ∈ bi R (ini p) (ini p) := by
 
 /-- The value at the identity matrix. -/
 noncomputable def atOne (R : Type*) [CommRing R] (m : ℕ) : MPoly R m m →ₐ[R] R :=
-  AddMonoidAlgebra.lift R (Exps m m) R
+  AddMonoidAlgebra.lift R R (Exps m m)
     { toFun := fun M => ∏ a, ∏ p, (if a = p then 1 else 0 : R) ^ ((Multiplicative.toAdd M : Exps m m) a p)
       map_one' := by simp
       map_mul' := fun M N => by simp only [toAdd_mul, Pi.add_apply, pow_add, Finset.prod_mul_distrib] }
@@ -235,12 +245,14 @@ theorem exists_highest [Nontrivial R] (lam : Fin (m + 1) → ℕ) : ∃ f : MFoc
     f ∈ rows R m (∑ p, lam p • ini p) ∧ (∀ M, f M ≠ 0 → cdeg M = ∑ p, lam p • ini p) ∧ ∀ a b, a < b → mE R m m a b f = 0 := by
   let g : MPoly R m m := ∏ p, minor R m p ^ lam p
   have hg := bi_prod Finset.univ fun p _ => bi_pow (minor_mem (R := R) (m := m) p) (lam p)
-  refine ⟨g, fun h => ?_, fun M hM => (hg hM).1, fun M hM => (hg (Finsupp.mem_support_iff.2 hM)).2, fun a b hab => ?_⟩
+  refine ⟨g.coeff, fun h => ?_, fun M hM => (AddMonoidAlgebra.mem_supported.1 hg hM).1,
+    fun M hM => (AddMonoidAlgebra.mem_supported.1 hg (Finsupp.mem_support_iff.2 hM)).2, fun a b hab => ?_⟩
   · have h1 : atOne R m g = 1 := by
       simp only [g, map_prod, map_pow, atOne_minor, one_pow, Finset.prod_const_one]
-    rw [h, map_zero] at h1
+    rw [AddMonoidAlgebra.coeff_injective (h.trans AddMonoidAlgebra.coeff_zero.symm), map_zero] at h1
     exact zero_ne_one h1
-  · refine derivation_prod (dE R m m a b) _ _ fun p _ => ?_
+  · refine congrArg AddMonoidAlgebra.coeff (a₁ := eE R m m a b g) (a₂ := 0) ?_
+    refine derivation_prod (dE R m m a b) _ _ fun p _ => ?_
     rw [Derivation.leibniz_pow, dE_minor hab, smul_zero, smul_zero]
 
 end QOU.SchurWeyl.MatrixFock

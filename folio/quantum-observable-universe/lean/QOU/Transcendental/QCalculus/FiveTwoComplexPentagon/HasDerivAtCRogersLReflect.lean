@@ -15,7 +15,7 @@ theorem hasDerivAt_cRogersL_reflect {z : ℂ} (hz : z ∈ rogersDomain) :
   have h0 : z ≠ 0 := ne_zero_of_mem_rogersDomain hz
   have h1 : (1 : ℂ) - z ≠ 0 := one_sub_ne_zero_of_mem_rogersDomain hz
   have hinner : HasDerivAt (fun w : ℂ => 1 - w) (-1) z := by
-    simpa using (hasDerivAt_const z (1 : ℂ)).sub (hasDerivAt_id z)
+    simpa using (hasDerivAt_const z (1 : ℂ)).fun_sub (hasDerivAt_id' z)
   have d1 := hasDerivAt_cRogersL_of_mem hz
   have d2 := hasDerivAt_cRogersL_comp hinner hz'
   refine (d1.add d2).congr_deriv ?_

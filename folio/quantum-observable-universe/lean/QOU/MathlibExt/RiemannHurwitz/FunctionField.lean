@@ -36,10 +36,16 @@ noncomputable instance algebraClosure : Algebra (integralClosure A F) (integralC
 instance : IsScalarTower (integralClosure A F) (integralClosure A E) E :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
 
-instance : NoZeroSMulDivisors (integralClosure A F) (integralClosure A E) := by
-  refine (NoZeroSMulDivisors.iff_algebraMap_injective).2 fun x y h => ?_
+instance : FaithfulSMul (integralClosure A F) (integralClosure A E) := by
+  refine (faithfulSMul_iff_algebraMap_injective _ _).2 fun x y h => ?_
   have h2 := congrArg (fun z : integralClosure A E => (z : E)) h
   exact Subtype.ext ((algebraMap F E).injective h2)
+
+instance : NoZeroSMulDivisors (integralClosure A F) (integralClosure A E) where
+  eq_zero_or_eq_zero_of_smul_eq_zero {c x} h := by
+    rw [Algebra.smul_def] at h
+    exact (mul_eq_zero.1 h).imp_left fun h =>
+      FaithfulSMul.algebraMap_injective _ _ (h.trans (map_zero _).symm)
 
 instance : Algebra.IsIntegral (integralClosure A F) (integralClosure A E) := by
   refine ⟨fun x => ?_⟩
@@ -114,18 +120,18 @@ theorem riemannHurwitz_functionField_galois [IsGalois F E] [PerfectField k]
     (hkF : ∀ f : F, IsAlgebraic k f → f ∈ Set.range (algebraMap k F))
     (hkE : ∀ f : E, IsAlgebraic k f → f ∈ Set.range (algebraMap k E))
     (htame₁ : ∀ P : HeightOneSpectrum (chart₁ k E),
-      ((ramificationIdx (algebraMap (chart₁ k F) (chart₁ k E)) (below (chart₁ k F) P).asIdeal
+      ((ramificationIdx' (below (chart₁ k F) P).asIdeal
         P.asIdeal : ℕ) : k) ≠ 0)
     (htame₂ : ∀ P : HeightOneSpectrum (chart₂ k E),
-      ((ramificationIdx (algebraMap (chart₂ k F) (chart₂ k E)) (below (chart₂ k F) P).asIdeal
+      ((ramificationIdx' (below (chart₂ k F) P).asIdeal
         P.asIdeal : ℕ) : k) ≠ 0)
     (T₁ : Finset (HeightOneSpectrum (chart₁ k F)))
     (hT₁ : ∀ P : HeightOneSpectrum (chart₁ k E), below (chart₁ k F) P ∉ T₁ →
-      ramificationIdx (algebraMap (chart₁ k F) (chart₁ k E)) (below (chart₁ k F) P).asIdeal
+      ramificationIdx' (below (chart₁ k F) P).asIdeal
         P.asIdeal = 1)
     (T₂ : Finset (HeightOneSpectrum (chart₂ k F)))
     (hT₂ : ∀ P : HeightOneSpectrum (chart₂ k E), below (chart₂ k F) P ∉ T₂ →
-      ramificationIdx (algebraMap (chart₂ k F) (chart₂ k E)) (below (chart₂ k F) P).asIdeal
+      ramificationIdx' (below (chart₂ k F) P).asIdeal
         P.asIdeal = 1) :
     (2 * genus k E - 2 : ℚ) = Module.finrank F E * (2 * genus k F - 2 +
       ∑ v ∈ T₁, (1 - 1 / (ramificationIdxIn v.asIdeal (chart₁ k E) : ℚ)) * primeDeg k v +

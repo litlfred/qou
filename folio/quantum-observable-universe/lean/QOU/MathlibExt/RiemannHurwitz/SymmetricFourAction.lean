@@ -93,8 +93,9 @@ theorem finrank_U (h3 : Module.finrank k A = 3) (hne : U Φ A ≠ ⊥) :
         ring
       map_smul' := fun c u => by
         refine Subtype.ext ?_
-        simp only [Prod.smul_fst, Prod.smul_snd, Submodule.coe_smul, map_smul, RingHom.id_apply,
-          smul_add] }
+        simp only [Prod.smul_fst, Prod.smul_snd, Submodule.coe_smul, RingHom.id_apply,
+          smul_add, Algebra.smul_def, map_mul, AlgEquiv.commutes]
+        ring }
   have hm : Function.Injective m := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     rintro ⟨u, v, w⟩ h
@@ -202,7 +203,8 @@ theorem exists_eigen (h3 : Module.finrank k A = 3)
         rcases htt with h | h
         · rw [h, map_one]; rfl
         · rw [h]; exact hu.2.1
-      rw [mul_apply, ← hc, map_smul, ← hc, smul_smul] at h4
+      rw [mul_apply, ← hc, Algebra.smul_def, map_mul, AlgEquiv.commutes, ← Algebra.smul_def, ← hc,
+        smul_smul] at h4
       exact h4
     have hsq : Φ t (u ^ 2) = u ^ 2 := by
       rw [map_pow, ← hc, Algebra.smul_def]

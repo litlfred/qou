@@ -101,7 +101,7 @@ variable {K q n}
 
 theorem sw_ne_one (i : Fin n) : sw i ≠ (1 : Equiv.Perm (Fin (n + 1))) := by
   intro h
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have := congrArg (fun f => f i.castSucc) h
   simp only [sw, Equiv.swap_apply_left, Equiv.Perm.coe_one, id_eq] at this
   exact hne this.symm
@@ -146,7 +146,7 @@ theorem σ_mul_Tw_pair (i : Fin n) (v : Equiv.Perm (Fin (n + 1))) :
     module
   · -- `v` descends, so `v s_i` ascends — strictly, because `v` is injective.
     have hne : v i.castSucc ≠ v i.succ := fun hv =>
-      (Fin.castSucc_lt_succ i).ne (v.injective hv)
+      (Fin.castSucc_lt_succ (i := i)).ne (v.injective hv)
     have hup : (v * sw i) i.castSucc < (v * sw i) i.succ := by
       rw [mul_sw_castSucc, mul_sw_succ]
       exact lt_of_le_of_ne (not_lt.mp h) (Ne.symm hne)

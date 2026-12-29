@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.Group.Units.Defs
+import Mathlib.Data.Fintype.Fin
 
 /-!
 # The product of two Hecke crossings is cubic, not Hecke

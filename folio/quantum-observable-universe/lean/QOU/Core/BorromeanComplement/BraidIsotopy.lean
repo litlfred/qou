@@ -145,8 +145,10 @@ def moves : List Move :=
 /-- **The moves are allowed, and they change the closed braid into the three rhombi.** -/
 theorem run_moves : ∃ S, run braidEdges moves = some S ∧ (∀ s ∈ S, s ∈ rhombi) ∧ ∀ s ∈ rhombi, s ∈ S ∨ (s.2, s.1) ∈ S := by
   have h : ((run braidEdges moves).any fun S =>
-      decide ((∀ s ∈ S, s ∈ rhombi) ∧ ∀ s ∈ rhombi, s ∈ S ∨ (s.2, s.1) ∈ S)) = true := by decide +kernel
+      S.all (fun s => decide (s ∈ rhombi)) &&
+        rhombi.all fun s => decide (s ∈ S ∨ (s.2, s.1) ∈ S)) = true := by decide +kernel
   obtain ⟨S, hS, h⟩ := (Option.any_eq_true _ _).1 h
-  exact ⟨S, hS, of_decide_eq_true h⟩
+  rw [Bool.and_eq_true, List.all_eq_true, List.all_eq_true] at h
+  exact ⟨S, hS, fun s hs => of_decide_eq_true (h.1 s hs), fun s hs => of_decide_eq_true (h.2 s hs)⟩
 
 end QOU.Core.BorromeanComplement

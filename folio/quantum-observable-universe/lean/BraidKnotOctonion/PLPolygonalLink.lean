@@ -87,6 +87,9 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
+-- Lean 4.35 port (as in #9400): `Fin` literal unfolding needs the pre-4.35 defeq check.
+set_option backward.isDefEq.respectTransparency false
+
 variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
@@ -187,7 +190,7 @@ lemma next_last : P.next (Fin.last P.n) = 0 := finRotate_last
 
 lemma next_castSucc_lt (k : Fin P.n) :
     P.next k.castSucc = k.succ := by
-  simp [next, finRotate_succ_apply, Fin.coeSucc_eq_succ]
+  simp [next, finRotate_apply, Fin.coeSucc_eq_succ]
 
 /-- **Insert a vertex `c` on the closing edge** `[v n, v 0]`: the new vertex list is
 `v 0, …, v n, c`. -/

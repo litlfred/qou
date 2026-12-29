@@ -33,14 +33,14 @@ theorem coef2_resFun_analyticAt {A D : ℕ} (hA : A ≠ 0) (hD : D ≠ 0) {b ζ 
   have hq' : ‖e (-1 / b t₀ ^ 2)‖ < 1 := by
     have : dualNome (b t₀) = e (-1 / b t₀ ^ 2) := by unfold dualNome e; congr 1; field_simp
     exact this ▸ norm_dualNome_lt_one h1 h2
-  have B : AnalyticAt ℂ (fun p : ℂ × ℂ => b p.1) (t₀, 0) := AnalyticAt.comp' (g := b) (f := Prod.fst) ab analyticAt_fst
-  have Z : AnalyticAt ℂ (fun p : ℂ × ℂ => ζ p.1) (t₀, 0) := AnalyticAt.comp' (g := ζ) (f := Prod.fst) aζ analyticAt_fst
+  have B : AnalyticAt ℂ (fun p : ℂ × ℂ => b p.1) (t₀, 0) := AnalyticAt.fun_comp (g := b) (f := Prod.fst) ab analyticAt_fst
+  have Z : AnalyticAt ℂ (fun p : ℂ × ℂ => ζ p.1) (t₀, 0) := AnalyticAt.fun_comp (g := ζ) (f := Prod.fst) aζ analyticAt_fst
   have S : AnalyticAt ℂ (fun p : ℂ × ℂ => p.2) (t₀, 0) := analyticAt_snd
   have Bi : AnalyticAt ℂ (fun p : ℂ × ℂ => (b p.1)⁻¹) (t₀, 0) := B.fun_inv hb0
   have ex : ∀ {f : ℂ × ℂ → ℂ}, AnalyticAt ℂ f (t₀, 0) → AnalyticAt ℂ (fun p => e (f p)) (t₀, 0) := fun h => by
     unfold e; exact AnalyticAt.cexp' (analyticAt_const.fun_mul h)
   have R : AnalyticAt ℂ (fun p : ℂ × ℂ => regExtension (b p.1) p.2) (t₀, 0) :=
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun p : ℂ × ℂ => (b p.1, p.2))
+    AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun p : ℂ × ℂ => (b p.1, p.2))
       (regExtension_analyticAt h1 (by simpa using h1) (by simpa using hbi)) (B.prod S)
   refine (coef2_param (F := fun t s => resFun A D (b t) (ζ t) s) (b₀ := t₀) ?_).2.2
   unfold resFun powNumer

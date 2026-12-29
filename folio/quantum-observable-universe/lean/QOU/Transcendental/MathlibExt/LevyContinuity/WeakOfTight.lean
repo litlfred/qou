@@ -52,7 +52,7 @@ theorem tendsto_of_isTight_of_tendsto_integral_exp {μs : ℕ → ProbabilityMea
       refine this.trans (le_of_eq ?_)
       field_simp
     nlinarith
-  obtain ⟨K, hK, hKμ⟩ := IsTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp
+  obtain ⟨K, hK, hKμ⟩ := isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp
     (ht.union (isTightMeasureSet_singleton (μ := (ν : Measure (ι → ℝ))))) (ENNReal.ofReal δ)
     (ENNReal.ofReal_pos.mpr hδ0)
   obtain ⟨r, c, h1, h2⟩ := exists_trigPoly_approx f hK hδ0

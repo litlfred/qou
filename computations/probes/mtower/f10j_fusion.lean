@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 
 /-!
 # M_tower front F10j: multi-strand fusion, decide-checks and the q-Clebsch–Gordan identities

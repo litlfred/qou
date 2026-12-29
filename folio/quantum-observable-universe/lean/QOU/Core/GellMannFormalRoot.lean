@@ -74,7 +74,7 @@ theorem three_mul_inverse_sq {s : R} (hs : s ^ 2 = 3) (hu : IsUnit s) :
 theorem inverse_three_eq {s : R} (hs : s ^ 2 = 3) (hu : IsUnit s) :
     Ring.inverse (3 : R) = Ring.inverse s ^ 2 := by
   have h3 := three_mul_inverse_sq hs hu
-  have hu3 : IsUnit (3 : R) := isUnit_of_mul_eq_one _ _ h3
+  have hu3 : IsUnit (3 : R) := IsUnit.of_mul_eq_one _ h3
   calc Ring.inverse (3 : R) = Ring.inverse 3 * (3 * Ring.inverse s ^ 2) := by rw [h3, mul_one]
     _ = (Ring.inverse 3 * 3) * Ring.inverse s ^ 2 := by ring
     _ = Ring.inverse s ^ 2 := by rw [Ring.inverse_mul_cancel _ hu3, one_mul]

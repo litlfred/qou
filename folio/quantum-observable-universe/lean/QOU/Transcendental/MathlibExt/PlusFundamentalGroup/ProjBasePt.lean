@@ -42,7 +42,8 @@ theorem proj_basePt : proj a h (basePt a h) = mappingCone.incl (classifyingSpace
       classifyingSpace.map π.ker.subtype := (toTop.map_comp _ _).symm
   have e₃ : (toTop.map (nerveCover.ofKer π) ≫ incl a h) ≫ proj a h =
       classifyingSpace.map π.ker.subtype ≫ mappingCone.incl (classifyingSpace.map a) := by
-    rw [Category.assoc, e₁, reassoc_of% e₂]
+    rw [Category.assoc, e₁]
+    exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ mappingCone.incl (classifyingSpace.map a)) e₂)
   exact (ConcreteCategory.congr_hom e₃ (classifyingSpace.pt π.ker)).trans
     (congrArg (mappingCone.incl (classifyingSpace.map a)) (classifyingSpace.map_pt _))
 

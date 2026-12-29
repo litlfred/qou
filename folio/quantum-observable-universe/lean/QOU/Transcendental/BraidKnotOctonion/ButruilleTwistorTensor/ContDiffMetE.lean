@@ -23,6 +23,7 @@ open Flag (C3 ofC toC prC inC ofCL toCL toC_ofC ofC_toC toC_zero contDiff_toC co
 
 variable (T : Par)
 
+set_option maxSynthPendingDepth 3 in
 theorem contDiff_metE : ContDiff ℝ ∞ (metE T) := by
   have h2 := contDiff_nfZ.mul contDiff_nfZ
   exact (((contDiff_const.mul contDiff_nfZ).smul contDiff_const).sub

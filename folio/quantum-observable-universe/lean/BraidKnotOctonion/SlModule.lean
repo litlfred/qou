@@ -22,8 +22,10 @@ namespace QOU.BraidsAndKnots.CasimirFlatness
 
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 /-- The Lie algebra `𝔰𝔩_n`: the endomorphisms of `R^ι` of trace `0`. -/
-def slEnd (R ι : Type*) [CommRing R] [Fintype ι] [DecidableEq ι] : LieSubalgebra R (Module.End R (ι → R)) :=
+noncomputable def slEnd (R ι : Type*) [CommRing R] [Fintype ι] [DecidableEq ι] : LieSubalgebra R (Module.End R (ι → R)) :=
   { LinearMap.ker (LinearMap.trace R (ι → R)) with lie_mem' := fun {f g} _ _ => LinearMap.trace_lie f g }
 
 /-- The elementary operator `E_{ij}`, which sends the basis vector `j` to the basis vector `i`. -/

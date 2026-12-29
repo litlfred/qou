@@ -16,12 +16,12 @@ class Cand0 : Prop where
 theorem probe0 : Cand0 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.FluidDynamics.NSCounterexample  (content/quantum-observable-universe/fluid-dynamics/core-levi-form.lean:55)
@@ -30,12 +30,12 @@ class Cand1 : Prop where
 theorem probe1 : Cand1 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.FluidDynamics.CriticalExponent  (content/quantum-observable-universe/fluid-dynamics/core-levi-form.lean:58)
@@ -44,12 +44,12 @@ class Cand2 : Prop where
 theorem probe2 : Cand2 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.FluidDynamics.BlowupYekutieli  (content/quantum-observable-universe/fluid-dynamics/core-levi-form.lean:60)
@@ -58,12 +58,12 @@ class Cand3 : Prop where
 theorem probe3 : Cand3 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.FluidDynamics.RegularityBreakdown  (content/quantum-observable-universe/fluid-dynamics/core-levi-form.lean:63)
@@ -72,12 +72,12 @@ class Cand4 : Prop where
 theorem probe4 : Cand4 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.FluidDynamics.QAubinLions  (content/quantum-observable-universe/fluid-dynamics/q-aubin-lions.lean:43)
@@ -86,12 +86,12 @@ class Cand5 : Prop where
 theorem probe5 : Cand5 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.FluidDynamics.RegularityBreakdown  (content/quantum-observable-universe/fluid-dynamics/regularity-breakdown.lean:43)
@@ -100,12 +100,12 @@ class Cand6 : Prop where
 theorem probe6 : Cand6 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.AlgebraicSubstrate.QAubinLions  (content/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean:43)
@@ -114,12 +114,12 @@ class Cand7 : Prop where
 theorem probe7 : Cand7 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.AlgebraicSubstrate.NSCounterexample  (content/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean:56)
@@ -128,12 +128,12 @@ class Cand8 : Prop where
 theorem probe8 : Cand8 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.AlgebraicSubstrate.CriticalExponent  (content/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean:68)
@@ -142,12 +142,12 @@ class Cand9 : Prop where
 theorem probe9 : Cand9 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.AlgebraicSubstrate.BlowupYekutieli  (content/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean:79)
@@ -156,12 +156,12 @@ class Cand10 : Prop where
 theorem probe10 : Cand10 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.AlgebraicSubstrate.RegularityBreakdown  (content/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean:92)
@@ -170,12 +170,12 @@ class Cand11 : Prop where
 theorem probe11 : Cand11 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.AlgebraicSubstrate.PvsNPQou  (content/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/PvsNPQou.lean:52)
@@ -185,12 +185,12 @@ class Cand12 : Prop where
 theorem probe12 : Cand12 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.BraidKnot.PLCorrectnessHypotheses  (content/quantum-observable-universe/lean/QOU/BraidKnot/ConditionalClasses.lean:54)
@@ -199,12 +199,12 @@ class Cand13 : Prop where
 theorem probe13 : Cand13 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.Machinery.SeparateLambdaScale_Antipattern  (content/quantum-observable-universe/lean/QOU/Machinery/LambdaScaleAbsorbed.lean:67)
@@ -213,12 +213,12 @@ class Cand14 : Prop where
 theorem probe14 : Cand14 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.Machinery.ResidueACompositeIdentification  (content/quantum-observable-universe/lean/QOU/Machinery/MarkovTraceOnHecke.lean:119)
@@ -227,12 +227,12 @@ class Cand15 : Prop where
 theorem probe15 : Cand15 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.QBeta.FMapFaddeevModular  (content/quantum-observable-universe/lean/QOU/QBeta/FMapStructuralPaths.lean:32)
@@ -241,12 +241,12 @@ class Cand16 : Prop where
 theorem probe16 : Cand16 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.QBeta.FMapHexagonCharacter  (content/quantum-observable-universe/lean/QOU/QBeta/FMapStructuralPaths.lean:46)
@@ -255,12 +255,12 @@ class Cand17 : Prop where
 theorem probe17 : Cand17 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.QBeta.FMapCyclotomicDirect  (content/quantum-observable-universe/lean/QOU/QBeta/FMapStructuralPaths.lean:60)
@@ -269,12 +269,12 @@ class Cand18 : Prop where
 theorem probe18 : Cand18 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.FeynmanClassicalLimit.ConditionalAudit.ClassicalLimitStpart  (content/quantum-observable-universe/mass-theory/feynman-classical-limit.lean:50)
@@ -283,12 +283,12 @@ class Cand19 : Prop where
 theorem probe19 : Cand19 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.BraidKnot.TransferMatrixLevel.ConditionalAudit.CrystalGraphRealization  (content/quantum-observable-universe/mass-theory/transfer-matrix-level-independence.lean:120)
@@ -297,12 +297,12 @@ class Cand20 : Prop where
 theorem probe20 : Cand20 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.BraidKnot.WignerCoefficient.ConditionalAudit.QIntegerMassFormula  (content/quantum-observable-universe/mass-theory/wigner-coefficient-derivation.lean:70)
@@ -311,12 +311,12 @@ class Cand21 : Prop where
 theorem probe21 : Cand21 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial
 
 -- QOU.BraidKnot.PLCorrectnessHypotheses  (content/quantum-observable-universe/nuclear-interactions/geom-universality.lean:21)
@@ -325,10 +325,10 @@ class Cand22 : Prop where
 theorem probe22 : Cand22 := by
   constructor <;>
     first
-      | norm_num
-      | (intros; norm_num)
+      | (norm_num; done)
+      | (intros; norm_num; done)
       | (intros; exact ⟨0, by norm_num⟩)
       | (intros; refine ⟨0, ?_, ?_⟩ <;> norm_num)
       | (intros; refine ⟨0, ?_⟩ <;> norm_num)
-      | (intros; simp)
+      | (intros; simp; done)
       | trivial

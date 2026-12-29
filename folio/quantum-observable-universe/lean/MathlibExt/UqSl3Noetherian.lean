@@ -323,10 +323,10 @@ theorem degLex_pair_lt {s s' i j : Fin n} (hs : i < s) (hs' : i < s') (hij : i <
     (MonomialOrder.degLex : MonomialOrder (Fin n)).toSyn (single s 1 + single s' 1) < (MonomialOrder.degLex : MonomialOrder (Fin n)).toSyn (single i 1 + single j 1) := by
   rw [MonomialOrder.degLex_lt_iff, Finsupp.DegLex.lt_iff]
   right
-  rw [ofDegLex_toDegLex, ofDegLex_toDegLex, Finsupp.degree_add, Finsupp.degree_add,
+  rw [ofDegLex_toDegLex, ofDegLex_toDegLex, map_add, map_add,
     Finsupp.degree_single, Finsupp.degree_single, Finsupp.degree_single, Finsupp.degree_single]
   refine ⟨rfl, ?_⟩
-  rw [Finsupp.lex_lt_iff]
+  rw [Finsupp.Lex.lt_iff]
   refine ⟨i, fun k hk => ?_, ?_⟩
   · simp [(lt_trans hk hs).ne', (lt_trans hk hs').ne', hk.ne', (lt_trans hk hij).ne']
   · simp [hs.ne', hs'.ne', hij.ne']

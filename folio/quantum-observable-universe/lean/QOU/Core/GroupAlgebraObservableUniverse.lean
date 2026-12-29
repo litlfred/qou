@@ -38,6 +38,10 @@ LaTeX: `prop:quantum-observable-universe-exists`.
 
 open CategoryTheory MonoidalCategory TensorProduct
 
+-- Lean v4.35 port (as in `QFaithfulObservableUniverseWitness`): the full-subcategory carriers
+-- `(X ⊗ Y).V` and `X.V ⊗ Y.V` agree only past instance transparency.
+set_option backward.isDefEq.respectTransparency false
+
 universe w
 
 namespace QOU.GroupAlgebraObservableUniverse
@@ -128,10 +132,10 @@ variable {C : Type*} [Category C] [MonoidalCategory C] [BraidedCategory C]
 /-- The twist of the underlying objects is a twist on objects with an action. -/
 instance actionBalanced : MathlibExt.BalancedCategory (Action C Γ) where
   twist X := ⟨MathlibExt.BalancedCategory.twist X.V, fun g =>
-    (MathlibExt.BalancedCategory.twist_naturality (X.ρ g)).symm⟩
+    (MathlibExt.BalancedCategory.twist_naturality (X.ρ g).asHom).symm⟩
   twist_isIso X := by
-    have hc : ∀ g, X.ρ g ≫ inv (MathlibExt.BalancedCategory.twist X.V) =
-        inv (MathlibExt.BalancedCategory.twist X.V) ≫ X.ρ g := fun g => by
+    have hc : ∀ g, (X.ρ g).asHom ≫ inv (MathlibExt.BalancedCategory.twist X.V) =
+        inv (MathlibExt.BalancedCategory.twist X.V) ≫ (X.ρ g).asHom := fun g => by
       rw [IsIso.comp_inv_eq, Category.assoc, ← MathlibExt.BalancedCategory.twist_naturality,
         IsIso.inv_hom_id_assoc]
     exact ⟨⟨inv (MathlibExt.BalancedCategory.twist X.V), hc⟩,
@@ -221,9 +225,9 @@ section Hopf
 variable (R : Type w) [CommRing R] (u : Rˣ) (G : Type) [Group G] [DecidableEq G] [Fintype G]
 
 /-- `R[G]` is free. -/
-noncomputable instance : Module.Free R (A R G) := inferInstanceAs (Module.Free R (G →₀ R))
+instance : Module.Free R (A R G) := Module.Free.of_equiv (MonoidAlgebra.coeffLinearEquiv R).symm
 /-- `R[G]` is finite. -/
-instance : Module.Finite R (A R G) := inferInstanceAs (Module.Finite R (G →₀ R))
+instance : Module.Finite R (A R G) := Module.Finite.equiv (MonoidAlgebra.coeffLinearEquiv R).symm
 
 /-- `R[G]` in weight `0`. -/
 noncomputable abbrev Aw : CartanCat R u := wtZero u (ff (A R G))
@@ -243,14 +247,16 @@ theorem conjL_e (g h : G) : conjL R g (e h) = e (g * h * g⁻¹) :=
 noncomputable def objA : Action (CartanCat R u) G where
   V := Aw R u G
   ρ :=
-    { toFun := fun g => up (isWtZero_wtZero _) (isWtZero_wtZero _) (fh (conjL R g))
+    { toFun := fun g => .of (up (isWtZero_wtZero _) (isWtZero_wtZero _) (fh (conjL R g)))
       map_one' := by
+        apply End.ext
         apply CartanCat.Hom.ext
-        refine ModuleCat.hom_ext (hom_ext₁ fun h => ?_)
+        refine ObjectProperty.hom_ext _ (ModuleCat.hom_ext (hom_ext₁ fun h => ?_))
         exact (conjL_e R 1 h).trans (by rw [one_mul, inv_one, mul_one]; rfl)
       map_mul' := fun a b => by
+        apply End.ext
         apply CartanCat.Hom.ext
-        refine ModuleCat.hom_ext (hom_ext₁ fun h => ?_)
+        refine ObjectProperty.hom_ext _ (ModuleCat.hom_ext (hom_ext₁ fun h => ?_))
         change conjL R (a * b) (e h) = conjL R a (conjL R b (e h))
         rw [conjL_e, conjL_e, conjL_e, mul_inv_rev]; simp only [mul_assoc] }
 
@@ -258,13 +264,15 @@ variable {R u G}
 
 /-- A morphism of `Action (CartanCat R u) G` from a linear map, both sides of weight `0`. -/
 noncomputable def ofLin {X Y : Action (CartanCat R u) G} (hX : IsWtZero X.V) (hY : IsWtZero Y.V)
-    (f : X.V.V ⟶ Y.V.V) (h : ∀ g, (X.ρ g).hom ≫ f = f ≫ (Y.ρ g).hom) : X ⟶ Y :=
-  ⟨up hX hY f, fun g => CartanCat.Hom.ext (h g)⟩
+    (f : X.V.V.obj ⟶ Y.V.V.obj)
+    (h : ∀ g, (X.ρ g).asHom.hom.hom ≫ f = f ≫ (Y.ρ g).asHom.hom.hom) : X ⟶ Y :=
+  ⟨up hX hY (ObjectProperty.homMk f), fun g =>
+    CartanCat.Hom.ext (ObjectProperty.hom_ext _ (h g))⟩
 
 /-- Morphisms with the same underlying linear map are equal. -/
 theorem ext₂ {X Y : Action (CartanCat R u) G} {f f' : X ⟶ Y}
-    (h : f.hom.hom = f'.hom.hom) : f = f' :=
-  Action.Hom.ext (CartanCat.Hom.ext h)
+    (h : f.hom.hom.hom = f'.hom.hom.hom) : f = f' :=
+  Action.Hom.ext (CartanCat.Hom.ext (ObjectProperty.hom_ext _ h))
 
 /-- `R[G]` has weight `0`. -/
 theorem wA : IsWtZero (objA R u G).V := isWtZero_wtZero _
@@ -318,21 +326,23 @@ noncomputable def haarA : objA R u G ⟶ 𝟙_ (Action (CartanCat R u) G) :=
     simp only [conj_eq_one_iff]
 
 /-- The braiding of `R[G]` with itself is the flip. -/
-theorem braid_objA : (β_ (objA R u G) (objA R u G)).hom.hom.hom = (β_ (Ob R G) (Ob R G)).hom :=
-  braidRaw_of_isWtZero wA wA
+theorem braid_objA : (β_ (objA R u G) (objA R u G)).hom.hom.hom.hom =
+    (β_ (Ob R G) (Ob R G)).hom :=
+  congrArg (fun f => f.hom)
+    (braidRaw_of_isWtZero (wA (R := R) (u := u) (G := G)) (wA (R := R) (u := u) (G := G)))
 
 omit [DecidableEq G] [Fintype G] in
 /-- The left unitor on underlying modules. -/
-theorem lamHH (X : Action (CartanCat R u) G) : (λ_ X).hom.hom.hom = (λ_ X.V.V).hom := by
+theorem lamHH (X : Action (CartanCat R u) G) : (λ_ X).hom.hom.hom.hom = (λ_ X.V.V.obj).hom := by
   rw [Action.leftUnitor_hom_hom]; rfl
 omit [DecidableEq G] [Fintype G] in
 /-- The right unitor on underlying modules. -/
-theorem rhoHH (X : Action (CartanCat R u) G) : (ρ_ X).hom.hom.hom = (ρ_ X.V.V).hom := by
+theorem rhoHH (X : Action (CartanCat R u) G) : (ρ_ X).hom.hom.hom.hom = (ρ_ X.V.V.obj).hom := by
   rw [Action.rightUnitor_hom_hom]; rfl
 omit [DecidableEq G] [Fintype G] in
 /-- The associator on underlying modules. -/
 theorem assocHH (X Y Z : Action (CartanCat R u) G) :
-    (α_ X Y Z).hom.hom.hom = (α_ X.V.V Y.V.V Z.V.V).hom := by
+    (α_ X Y Z).hom.hom.hom.hom = (α_ X.V.V.obj Y.V.V.obj Z.V.V.obj).hom := by
   rw [Action.associator_hom_hom]; rfl
 
 /-- `R[G]` as a Hopf object with an invariant Haar integral. -/
@@ -345,40 +355,40 @@ noncomputable def hopfHaarA : HopfHaarData (Action (CartanCat R u) G) where
   antipode := antipodeA R u G
   haarIntegral := haarA R u G
   one_mul := ext₂ <| by
-    change _ = (λ_ (objA R u G)).hom.hom.hom
+    change _ = (λ_ (objA R u G)).hom.hom.hom.hom
     rw [lamHH]
     exact (hopfHaar (R := R) (G := G)).one_mul
   mul_one := ext₂ <| by
-    change _ = (ρ_ (objA R u G)).hom.hom.hom
+    change _ = (ρ_ (objA R u G)).hom.hom.hom.hom
     rw [rhoHH]
     exact (hopfHaar (R := R) (G := G)).mul_one
   mul_assoc := ext₂ <| by
-    change _ = (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom ≫ _
+    change _ = (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom.hom ≫ _
     rw [assocHH]
     exact (hopfHaar (R := R) (G := G)).mul_assoc
   counit_comul := ext₂ (hopfHaar (R := R) (G := G)).counit_comul
   comul_counit := ext₂ (hopfHaar (R := R) (G := G)).comul_counit
   comul_assoc := ext₂ <| by
-    change _ = _ ≫ _ ≫ (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom
+    change _ = _ ≫ _ ≫ (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom.hom
     rw [assocHH]
     exact (hopfHaar (R := R) (G := G)).comul_assoc
   antipode_anti_mul := ext₂ <| by
-    change _ = _ ≫ (β_ (objA R u G) (objA R u G)).hom.hom.hom ≫ _
+    change _ = _ ≫ (β_ (objA R u G) (objA R u G)).hom.hom.hom.hom ≫ _
     rw [braid_objA]
     exact (hopfHaar (R := R) (G := G)).antipode_anti_mul
   antipode_anti_comul := ext₂ <| by
-    change _ = _ ≫ (β_ (objA R u G) (objA R u G)).hom.hom.hom ≫ _
+    change _ = _ ≫ (β_ (objA R u G) (objA R u G)).hom.hom.hom.hom ≫ _
     rw [braid_objA]
     exact (hopfHaar (R := R) (G := G)).antipode_anti_comul
   antipode_unit := ext₂ (hopfHaar (R := R) (G := G)).antipode_unit
   antipode_counit := ext₂ (hopfHaar (R := R) (G := G)).antipode_counit
   antipode_haarIntegral := ext₂ (hopfHaar (R := R) (G := G)).antipode_haarIntegral
   haar_left_invariant := ext₂ <| by
-    change _ ≫ _ ≫ (ρ_ (objA R u G)).hom.hom.hom = _
+    change _ ≫ _ ≫ (ρ_ (objA R u G)).hom.hom.hom.hom = _
     rw [rhoHH]
     exact (hopfHaar (R := R) (G := G)).haar_left_invariant
   haar_right_invariant := ext₂ <| by
-    change _ ≫ _ ≫ (λ_ (objA R u G)).hom.hom.hom = _
+    change _ ≫ _ ≫ (λ_ (objA R u G)).hom.hom.hom.hom = _
     rw [lamHH]
     exact (hopfHaar (R := R) (G := G)).haar_right_invariant
   haar_normalisable := by
@@ -392,24 +402,27 @@ noncomputable def hopfHaarA : HopfHaarData (Action (CartanCat R u) G) where
 /-- `ker μ` is free. -/
 theorem free_kerMul : Module.Free R (LinearMap.ker (mulM R G).hom) := by
   have h := ker_lmapDomain_free R (fun p : G × G => p.1 * p.2) (fun g => (g, 1)) (fun g => mul_one g)
-  let E : A R G ⊗[R] A R G ≃ₗ[R] (G × G →₀ R) := finsuppTensorFinsupp' R G G
+  let E : A R G ⊗[R] A R G ≃ₗ[R] (G × G →₀ R) :=
+    (TensorProduct.congr (MonoidAlgebra.coeffLinearEquiv R) (MonoidAlgebra.coeffLinearEquiv R)).trans
+      (finsuppTensorFinsupp' R G G)
   have hE : (mulM R G).hom =
-      Finsupp.lmapDomain R R (fun p : G × G => p.1 * p.2) ∘ₗ E.toLinearMap := by
+      (MonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap ∘ₗ
+        Finsupp.lmapDomain R R (fun p : G × G => p.1 * p.2) ∘ₗ E.toLinearMap := by
     refine hom_ext₂ fun g k => ?_
     refine (mulM_e g k).trans ?_
     have h1 : E (e g ⊗ₜ[R] e k) = Finsupp.single (g, k) (1 : R) :=
       (finsuppTensorFinsupp'_single_tmul_single (R := R) (a := g) (b := k) (r₁ := 1)
         (r₂ := 1)).trans (by rw [mul_one])
-    change _ = Finsupp.mapDomain _ (E (e g ⊗ₜ[R] e k))
+    change _ = (MonoidAlgebra.coeffLinearEquiv R).symm (Finsupp.mapDomain _ (E (e g ⊗ₜ[R] e k)))
     rw [h1, Finsupp.mapDomain_single]
     rfl
-  rw [hE, LinearMap.ker_comp]
+  rw [hE, LinearEquiv.ker_comp, LinearMap.ker_comp]
   exact Module.Free.of_equiv (E.ofSubmodule' _).symm
 
 /-- `ker μ` is finite. -/
 instance finite_kerMul [IsNoetherianRing R] : Module.Finite R (LinearMap.ker (mulM R G).hom) :=
   Module.Finite.iff_fg.2
-    ((inferInstanceAs (IsNoetherian R (A R G ⊗[R] A R G))).noetherian (LinearMap.ker (mulM R G).hom))
+    ((inferInstance : IsNoetherian R (A R G ⊗[R] A R G)).noetherian (LinearMap.ker (mulM R G).hom))
 
 end Hopf
 
@@ -421,14 +434,15 @@ variable (R : Type w) [CommRing R] (u : Rˣ) (G : Type) [Group G] [DecidableEq G
 
 /-- `End(𝟙) = R`. -/
 noncomputable def unitEnd : R ≃+* End (𝟙_ (Action (CartanCat R u) G)) where
-  toFun r := r • 𝟙 (𝟙_ (Action (CartanCat R u) G))
-  invFun f := (unitEndEquivC R u).symm f.hom
+  toFun r := .of (r • 𝟙 (𝟙_ (Action (CartanCat R u) G)))
+  invFun f := (unitEndEquivC R u).symm (.of f.asHom.hom)
   left_inv r := (unitEndEquivC R u).symm_apply_apply r
-  right_inv f := Action.Hom.ext ((unitEndEquivC R u).apply_symm_apply f.hom)
-  map_mul' a b := by
-    rw [mul_smul, End.mul_def, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
+  right_inv f := End.ext (Action.Hom.ext
+    (congrArg End.asHom ((unitEndEquivC R u).apply_symm_apply (.of f.asHom.hom))))
+  map_mul' a b := End.ext <| by
+    rw [End.mul_asHom, mul_smul, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
       smul_smul, smul_smul, mul_comm]
-  map_add' a b := by rw [add_smul]
+  map_add' a b := End.ext (add_smul a b _)
 
 variable {R G}
 
@@ -437,25 +451,29 @@ noncomputable def subObj (S : Submodule R (A R G)) [Module.Free R S] [Module.Fin
     (hS : ∀ g : G, ∀ x ∈ S, conjL R g x ∈ S) : Action (CartanCat R u) G where
   V := wtZero u (ff S)
   ρ :=
-    { toFun := fun g => up (isWtZero_wtZero _) (isWtZero_wtZero _) (fh ((conjL R g).restrict (hS g)))
+    { toFun := fun g => .of (up (isWtZero_wtZero _) (isWtZero_wtZero _)
+        (fh ((conjL R g).restrict (hS g))))
       map_one' := by
+        apply End.ext
         apply CartanCat.Hom.ext
-        refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)
-        have h : ((objA R u G).ρ 1).hom = 𝟙 _ := by rw [map_one]; rfl
+        refine ObjectProperty.hom_ext _ (ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_))
+        have h : ((objA R u G).ρ 1).asHom.hom = 𝟙 _ := by rw [map_one]; rfl
         exact congrArg (fun f => f.hom x.1) h
       map_mul' := fun a b => by
+        apply End.ext
         apply CartanCat.Hom.ext
-        refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)
-        have h : ((objA R u G).ρ (a * b)).hom =
-            ((objA R u G).ρ b).hom ≫ ((objA R u G).ρ a).hom := by
+        refine ObjectProperty.hom_ext _ (ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_))
+        have h : ((objA R u G).ρ (a * b)).asHom.hom =
+            ((objA R u G).ρ b).asHom.hom ≫ ((objA R u G).ρ a).asHom.hom := by
           rw [map_mul]; rfl
         exact congrArg (fun f => f.hom x.1) h }
 
 /-- The coefficients of a conjugate. -/
-theorem conjL_apply (g : G) (x : A R G) (k : G) : (conjL R g x) k = x (g⁻¹ * k * g) := by
-  have h : Finsupp.lapply k ∘ₗ conjL R g = (Finsupp.lapply (g⁻¹ * k * g) : (G →₀ R) →ₗ[R] R) := by
+theorem conjL_apply (g : G) (x : A R G) (k : G) : (conjL R g x).coeff k = x.coeff (g⁻¹ * k * g) := by
+  have h : (Finsupp.lapply k ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap) ∘ₗ conjL R g =
+      (Finsupp.lapply (g⁻¹ * k * g) ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap : A R G →ₗ[R] R) := by
     refine hom_ext₁ fun h => ?_
-    change (conjL R g (e h)) k = (e h : A R G) (g⁻¹ * k * g)
+    change (conjL R g (e h)).coeff k = (e h : A R G).coeff (g⁻¹ * k * g)
     rw [conjL_e]
     change (Finsupp.single _ (1 : R)) k = (Finsupp.single h (1 : R)) _
     rw [Finsupp.single_apply, Finsupp.single_apply]
@@ -465,8 +483,9 @@ theorem conjL_apply (g : G) (x : A R G) (k : G) : (conjL R g x) k = x (g⁻¹ * 
   exact LinearMap.congr_fun h x
 
 /-- The counit is the sum of the coefficients. -/
-theorem counit_apply (x : A R G) : (counitM R G).hom x = ∑ g, x g := by
-  have h : (counitM R G).hom = ∑ g, (Finsupp.lapply g : (G →₀ R) →ₗ[R] R) := by
+theorem counit_apply (x : A R G) : (counitM R G).hom x = ∑ g, x.coeff g := by
+  have h : (counitM R G).hom =
+      ∑ g, (Finsupp.lapply g ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap : A R G →ₗ[R] R) := by
     refine hom_ext₁ fun h => ?_
     refine (counitM_e h).trans (Eq.symm ?_)
     refine (LinearMap.sum_apply _ _ (e h : A R G)).trans ?_
@@ -478,14 +497,14 @@ variable (R)
 
 /-- Combinations of the elements with `P`, with coefficients of sum zero. -/
 noncomputable def adS (P : G → Bool) : Submodule R (A R G) where
-  carrier := {x | (∀ k, P k = false → x k = 0) ∧ (counitM R G).hom x = (0 : R)}
+  carrier := {x | (∀ k, P k = false → x.coeff k = 0) ∧ (counitM R G).hom x = (0 : R)}
   zero_mem' := ⟨fun _ _ => rfl, map_zero _⟩
   add_mem' := fun {x y} hx hy => ⟨fun k hk => by
-      change x k + y k = 0
+      change x.coeff k + y.coeff k = 0
       rw [hx.1 k hk, hy.1 k hk, add_zero],
     (map_add _ x y).trans (by rw [hx.2, hy.2]; exact add_zero (0 : R))⟩
   smul_mem' := fun r x hx => ⟨fun k hk => by
-      change r * x k = 0
+      change r * x.coeff k = 0
       rw [hx.1 k hk, mul_zero],
     (map_smul _ r x).trans (by rw [hx.2]; exact smul_zero r)⟩
 
@@ -509,14 +528,16 @@ theorem conjL_mem_adS {P : G → Bool} (hP : ∀ g k, P (g * k * g⁻¹) = P k) 
 theorem free_adS (P : G → Bool) (k₀ : G) (h₀ : P k₀ = true) : Module.Free R (adS R P) := by
   let K := {k : G // P k = true}
   have h := ker_lmapDomain_free R (fun _ : K => ()) (fun _ => ⟨k₀, h₀⟩) (fun _ => rfl)
-  let m : (K →₀ R) →ₗ[R] A R G := Finsupp.lmapDomain R R Subtype.val
+  let m : (K →₀ R) →ₗ[R] A R G :=
+    (MonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap ∘ₗ Finsupp.lmapDomain R R Subtype.val
   have hc : ∀ y : K →₀ R, (counitM R G).hom (m y) =
       (Finsupp.lmapDomain R R (fun _ : K => ()) y) () := by
     intro y
     have : (counitM R G).hom ∘ₗ m =
         (Finsupp.lapply () : (Unit →₀ R) →ₗ[R] R) ∘ₗ Finsupp.lmapDomain R R (fun _ : K => ()) := by
       refine Finsupp.lhom_ext' fun k => LinearMap.ext_ring ?_
-      change (counitM R G).hom (Finsupp.mapDomain Subtype.val (Finsupp.single k 1)) =
+      change (counitM R G).hom ((MonoidAlgebra.coeffLinearEquiv R).symm
+          (Finsupp.mapDomain Subtype.val (Finsupp.single k 1))) =
         (Finsupp.mapDomain _ (Finsupp.single k (1 : R))) ()
       rw [Finsupp.mapDomain_single, Finsupp.mapDomain_single, Finsupp.single_eq_same]
       exact counitM_e k.1
@@ -527,9 +548,11 @@ theorem free_adS (P : G → Bool) (k₀ : G) (h₀ : P k₀ = true) : Module.Fre
     · rintro ⟨k', rfl⟩; rw [k'.2] at hk; exact Bool.noConfusion hk
     · rw [hc, LinearMap.mem_ker.1 hy]; rfl
   refine Module.Free.of_equiv (LinearEquiv.ofBijective (m.restrict hm) ⟨fun a b h' => ?_, fun x => ?_⟩)
-  · exact Subtype.ext (Finsupp.mapDomain_injective Subtype.val_injective (congrArg Subtype.val h'))
-  · have hx : m (Finsupp.comapDomain Subtype.val x.1 Subtype.val_injective.injOn) = x.1 := by
-      refine Finsupp.mapDomain_comapDomain _ Subtype.val_injective _ fun k hk => ?_
+  · exact Subtype.ext (Finsupp.mapDomain_injective Subtype.val_injective
+      (congrArg (fun z => z.1.coeff) h'))
+  · have hx : m (Finsupp.comapDomain Subtype.val x.1.coeff Subtype.val_injective.injOn) = x.1 := by
+      refine (MonoidAlgebra.coeffLinearEquiv R).injective <|
+        Finsupp.mapDomain_comapDomain _ Subtype.val_injective _ fun k hk => ?_
       rcases hPk : P k with _ | _
       · exact absurd (x.2.1 k hPk) (Finsupp.mem_support_iff.1 hk)
       · exact ⟨⟨k, hPk⟩, rfl⟩
@@ -542,24 +565,24 @@ divisor in `R`. -/
 theorem fixed_eq_zero {P : G → Bool} (hT : ∀ k l, P k = true → P l = true → ∃ g, g * k * g⁻¹ = l)
     (hn : ∀ r : R, (Fintype.card {k // P k = true} : R) * r = 0 → r = 0)
     (x : A R G) (hx : x ∈ adS R P) (hfix : ∀ g, conjL R g x = x) : x = 0 := by
-  have hc : ∀ k l, P k = true → P l = true → x k = x l := by
+  have hc : ∀ k l, P k = true → P l = true → x.coeff k = x.coeff l := by
     intro k l hk hl
     obtain ⟨g, hg⟩ := hT k l hk hl
-    have h := congrArg (fun y : G →₀ R => y l) (hfix g)
-    change (conjL R g x) l = x l at h
+    have h := congrArg (fun y : A R G => y.coeff l) (hfix g)
+    change (conjL R g x).coeff l = x.coeff l at h
     rw [conjL_apply, ← hg] at h
     rw [← hg, ← h]; congr 1; group
-  refine Finsupp.ext fun k => ?_
+  refine (MonoidAlgebra.coeffLinearEquiv R).injective (Finsupp.ext fun k => ?_)
   rcases hk : P k with _ | _
   · exact hx.1 k hk
   · refine hn _ ?_
     have h := hx.2
     rw [counit_apply] at h
-    calc (Fintype.card {k // P k = true} : R) * x k
-        = ∑ l : {k // P k = true}, x l.1 := by
+    calc (Fintype.card {k // P k = true} : R) * x.coeff k
+        = ∑ l : {k // P k = true}, x.coeff l.1 := by
           rw [Finset.sum_congr rfl fun l _ => hc l.1 k l.2 hk, Finset.sum_const, nsmul_eq_mul]; rfl
-      _ = ∑ l, x l := by
-          rw [← Finset.sum_subtype (Finset.univ.filter fun k => P k = true) (by simp) (fun l => x l)]
+      _ = ∑ l, x.coeff l := by
+          rw [← Finset.sum_subtype (Finset.univ.filter fun k => P k = true) (by simp) (fun l => x.coeff l)]
           refine Finset.sum_filter_of_ne fun l _ hl => ?_
           rcases hPl : P l with _ | _
           · exact absurd (hx.1 l hPl) hl
@@ -580,22 +603,24 @@ noncomputable def kerObj : Action (CartanCat R u) G :=
   letI := free_kerMul R G
   { V := wtZero u (ff (LinearMap.ker (mulM R G).hom))
     ρ :=
-      { toFun := fun g => up (isWtZero_wtZero _) (isWtZero_wtZero _)
-          (fh ((((objA R u G ⊗ objA R u G).ρ g).hom.hom).restrict fun x hx => by
-            have h := congrArg (fun f => f.hom.hom x) ((mulA R u G).comm g)
-            exact h.trans ((congrArg (conjL R g) hx).trans (map_zero _))))
+      { toFun := fun g => .of (up (isWtZero_wtZero _) (isWtZero_wtZero _)
+          (fh ((((objA R u G ⊗ objA R u G).ρ g).asHom.hom.hom.hom).restrict fun x hx => by
+            have h := congrArg (fun f => f.hom.hom.hom x) ((mulA R u G).comm g)
+            exact h.trans ((congrArg (conjL R g) hx).trans (map_zero _)))))
         map_one' := by
+          apply End.ext
           apply CartanCat.Hom.ext
-          refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)
-          have h : ((objA R u G ⊗ objA R u G).ρ 1).hom = 𝟙 _ := by rw [map_one]; rfl
-          exact congrArg (fun f => f.hom x.1) h
+          refine ObjectProperty.hom_ext _ (ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_))
+          have h : ((objA R u G ⊗ objA R u G).ρ 1).asHom.hom = 𝟙 _ := by rw [map_one]; rfl
+          exact congrArg (fun f => f.hom.hom x.1) h
         map_mul' := fun a b => by
+          apply End.ext
           apply CartanCat.Hom.ext
-          refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)
-          have h : ((objA R u G ⊗ objA R u G).ρ (a * b)).hom =
-              ((objA R u G ⊗ objA R u G).ρ b).hom ≫ ((objA R u G ⊗ objA R u G).ρ a).hom := by
+          refine ObjectProperty.hom_ext _ (ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_))
+          have h : ((objA R u G ⊗ objA R u G).ρ (a * b)).asHom.hom =
+              ((objA R u G ⊗ objA R u G).ρ b).asHom.hom ≫ ((objA R u G ⊗ objA R u G).ρ a).asHom.hom := by
             rw [map_mul]; rfl
-          exact congrArg (fun f => f.hom x.1) h } }
+          exact congrArg (fun f => f.hom.hom x.1) h } }
 
 /-- `ker μ` has weight `0`. -/
 theorem wK : IsWtZero (kerObj R u G).V := isWtZero_wtZero _
@@ -616,19 +641,20 @@ noncomputable def kerFork : Limits.KernelFork (hopfHaarA R u G).mul :=
 noncomputable def kerLift {W : Action (CartanCat R u) G} (g : W ⟶ objA R u G ⊗ objA R u G)
     (hg : g ≫ mulA R u G = 0) : W ⟶ kerObj R u G where
   hom :=
-    { hom := ModuleCat.ofHom (g.hom.hom.hom.codRestrict (LinearMap.ker (mulM R G).hom) fun x =>
-        congrArg (fun f : W ⟶ objA R u G => f.hom.hom.hom x) hg)
+    { hom := fh (g.hom.hom.hom.hom.codRestrict (LinearMap.ker (mulM R G).hom) fun x =>
+        congrArg (fun f : W ⟶ objA R u G => f.hom.hom.hom.hom x) hg)
       comm := fun k => by
-        refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)
-        have h := congrArg (fun f => f.hom x) (g.hom.comm k)
+        refine ObjectProperty.hom_ext _ (ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_))
+        have h := congrArg (fun f => f.hom.hom x) (g.hom.comm k)
         refine h.trans ?_
         rw [wAA k, wK R u G k]
         by_cases hk : k = 0
         · rw [if_pos hk, if_pos hk]; rfl
         · rw [if_neg hk, if_neg hk]; rfl }
   comm k := by
-    refine CartanCat.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_))
-    exact congrArg (fun f => f.hom.hom x) (g.comm k)
+    refine CartanCat.Hom.ext (ObjectProperty.hom_ext _
+      (ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)))
+    exact congrArg (fun f => f.hom.hom.hom x) (g.comm k)
 
 /-- `ker μ` is the kernel of the product in the category. -/
 noncomputable def kerFork_isLimit : Limits.IsLimit (kerFork R u G) :=
@@ -636,7 +662,7 @@ noncomputable def kerFork_isLimit : Limits.IsLimit (kerFork R u G) :=
     (fun g hg => kerLift R u G g hg)
     (fun g hg => ext₂ rfl)
     (fun g hg m hm => ext₂ <| ModuleCat.hom_ext <| LinearMap.ext fun x => Subtype.ext <|
-      congrArg (fun f => f.hom.hom.hom x) hm)
+      congrArg (fun f => f.hom.hom.hom.hom x) hm)
 
 /-- The underlying module. -/
 noncomputable abbrev fibreA : Action (CartanCat R u) G ⥤ ModuleCat.{w} R :=
@@ -644,9 +670,9 @@ noncomputable abbrev fibreA : Action (CartanCat R u) G ⥤ ModuleCat.{w} R :=
 
 /-- The coaction `x ↦ 1 ⊗ x` on underlying modules. -/
 theorem unitCoaction_hom (X : Action (CartanCat R u) G) :
-    ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom =
+    ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom.hom =
       (RingFreeQuantumUniverse.unitCoaction (Ob R G) (unitM R G)).app X.V.V.obj := by
-  change (λ_ X).inv.hom.hom ≫ _ = _
+  change (λ_ X).inv.hom.hom.hom ≫ _ = _
   rw [Action.leftUnitor_inv_hom]; rfl
 
 /-- `R[G]` in weight-graded modules with an action of `G`, as a quantum universe. -/
@@ -656,15 +682,15 @@ noncomputable def base : RingFreeQuantumUniverse.{w + 1, w} :=
     hopfHaar := hopfHaarA R u G
     aetherCoaction := RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)
     coaction_coassoc := fun X => ext₂ <| by
-      change ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom ≫
-          (𝟙 _ ⊗ₘ ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom) =
-        ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom ≫ _ ≫
-          (α_ (objA R u G) (objA R u G) X).hom.hom.hom
+      change ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom.hom ≫
+          (𝟙 _ ⊗ₘ ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom.hom) =
+        ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom.hom ≫ _ ≫
+          (α_ (objA R u G) (objA R u G) X).hom.hom.hom.hom
       rw [assocHH, unitCoaction_hom]
       exact (GroupAlgebraQuantumUniverse.base R G).coaction_coassoc X.V.V.obj
     coaction_counit := fun X => ext₂ <| by
-      change ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom ≫ _ ≫
-          (λ_ X).hom.hom.hom = _
+      change ((RingFreeQuantumUniverse.unitCoaction (objA R u G) (unitA R u G)).app X).hom.hom.hom ≫ _ ≫
+          (λ_ X).hom.hom.hom.hom = _
       rw [lamHH, unitCoaction_hom]
       exact (GroupAlgebraQuantumUniverse.base R G).coaction_counit X.V.V.obj }
 
@@ -740,7 +766,7 @@ variable {R G}
 
 /-- The adjoint module is finite. -/
 theorem GoodClass.finite (c : GoodClass R G) : Module.Finite R (adS R c.P) :=
-  Module.Finite.iff_fg.2 ((inferInstanceAs (IsNoetherian R (A R G))).noetherian (adS R c.P))
+  Module.Finite.iff_fg.2 ((inferInstance : IsNoetherian R (A R G)).noetherian (adS R c.P))
 
 /-- The adjoint object. -/
 noncomputable def GoodClass.ad (c : GoodClass R G) : Action (CartanCat R u) G :=
@@ -776,7 +802,7 @@ noncomputable def qouModel (c : GoodClass R G) (hu : (u : R) ^ 2 ≠ 1) :
     adjointObj := c.ad u
     adjointIncl := c.incl u
     adjoint_mono := ⟨fun {Z} g h hgh => ext₂ <| ModuleCat.hom_ext <| LinearMap.ext fun x =>
-      Subtype.ext <| congrArg (fun f => f.hom.hom.hom x) hgh⟩
+      Subtype.ext <| congrArg (fun f => f.hom.hom.hom.hom x) hgh⟩
     adjoint_augmented := ext₂ <| ModuleCat.hom_ext <| LinearMap.ext fun x => x.2.2
     adjoint_nontrivial := fun h => by
       have hm : (e c.k₁ - e c.k₀ : A R G) ∈ adS R c.P := by
@@ -788,17 +814,17 @@ noncomputable def qouModel (c : GoodClass R G) (hu : (u : R) ^ 2 ≠ 1) :
         · rw [map_sub, counitM_e, counitM_e]
           exact sub_self (1 : R)
       have h' : (e c.k₁ - e c.k₀ : A R G) = 0 :=
-        congrArg (fun f => f.hom.hom.hom (⟨_, hm⟩ : adS R c.P)) h
+        congrArg (fun f => f.hom.hom.hom.hom (⟨_, hm⟩ : adS R c.P)) h
       have h1 : (Finsupp.single c.k₁ (1 : R)) c.k₁ - (Finsupp.single c.k₀ (1 : R)) c.k₁ = 0 :=
-        congrArg (fun y : G →₀ R => y c.k₁) h'
+        congrArg (fun y : A R G => y.coeff c.k₁) h'
       rw [Finsupp.single_eq_same, Finsupp.single_eq_of_ne c.ne, sub_zero] at h1
       exact hu (by rw [← one_mul ((u : R) ^ 2), h1, zero_mul])
     adjoint_vanishing := ⟨fun f f' => by
       have hz : ∀ φ : 𝟙_ (Action (CartanCat R u) G) ⟶ c.ad u, φ = 0 := fun φ =>
         ext₂ <| ModuleCat.hom_ext <| LinearMap.ext_ring <| Subtype.ext <| by
-          refine fixed_eq_zero c.trans c.card (φ.hom.hom.hom (1 : R)).1
-            (φ.hom.hom.hom (1 : R)).2 fun g => ?_
-          have h := congrArg (fun f => (f.hom.hom (1 : R)).1) (φ.comm g)
+          refine fixed_eq_zero c.trans c.card (φ.hom.hom.hom.hom (1 : R)).1
+            (φ.hom.hom.hom.hom (1 : R)).2 fun g => ?_
+          have h := congrArg (fun f => (f.hom.hom.hom (1 : R)).1) (φ.comm g)
           exact h.symm
       exact (hz f).trans (hz f').symm⟩
     fundamentalSource := objV R u G
@@ -934,18 +960,18 @@ variable (G : Type) [Group G] [DecidableEq G] [Fintype G]
 
 omit [DecidableEq G] [Fintype G] [IsNoetherianRing R] in
 /-- The inverse left unitor on underlying modules. -/
-theorem lamInvHH (X : Action (CartanCat R u) G) : (λ_ X).inv.hom.hom = (λ_ X.V.V).inv := by
+theorem lamInvHH (X : Action (CartanCat R u) G) : (λ_ X).inv.hom.hom.hom = (λ_ X.V.V.obj).inv := by
   rw [Action.leftUnitor_inv_hom]; rfl
 
 omit [DecidableEq G] [Fintype G] [IsNoetherianRing R] in
 /-- The inverse right unitor on underlying modules. -/
-theorem rhoInvHH (X : Action (CartanCat R u) G) : (ρ_ X).inv.hom.hom = (ρ_ X.V.V).inv := by
+theorem rhoInvHH (X : Action (CartanCat R u) G) : (ρ_ X).inv.hom.hom.hom = (ρ_ X.V.V.obj).inv := by
   rw [Action.rightUnitor_inv_hom]; rfl
 
 omit [DecidableEq G] [Fintype G] [IsNoetherianRing R] in
 /-- The inverse associator on underlying modules. -/
 theorem assocInvHH (X Y Z : Action (CartanCat R u) G) :
-    (α_ X Y Z).inv.hom.hom = (α_ X.V.V Y.V.V Z.V.V).inv := by
+    (α_ X Y Z).inv.hom.hom.hom = (α_ X.V.V.obj Y.V.V.obj Z.V.V.obj).inv := by
   rw [Action.associator_inv_hom]; rfl
 
 omit [IsNoetherianRing R] in
@@ -984,19 +1010,19 @@ noncomputable def frobA : QOU.FrobeniusHopfData (Action (CartanCat R u) G) where
   coevaluation := ofLin w1 wAA (coevM R G) fun g =>
     ModuleCat.hom_ext <| LinearMap.ext_ring (conj_coevM R G g).symm
   pairing_snake_left := ext₂ <| by
-    change (ρ_ (objA R u G)).inv.hom.hom ≫ _ ≫
-      (α_ (objA R u G) (objA R u G) (objA R u G)).inv.hom.hom ≫ _ ≫
-      (λ_ (objA R u G)).hom.hom.hom = _
+    change (ρ_ (objA R u G)).inv.hom.hom.hom ≫ _ ≫
+      (α_ (objA R u G) (objA R u G) (objA R u G)).inv.hom.hom.hom ≫ _ ≫
+      (λ_ (objA R u G)).hom.hom.hom.hom = _
     rw [rhoInvHH, assocInvHH, lamHH]
     exact (GroupAlgebraQuantumUniverse.frob R G).pairing_snake_left
   pairing_snake_right := ext₂ <| by
-    change (λ_ (objA R u G)).inv.hom.hom ≫ _ ≫
-      (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom ≫ _ ≫
-      (ρ_ (objA R u G)).hom.hom.hom = _
+    change (λ_ (objA R u G)).inv.hom.hom.hom ≫ _ ≫
+      (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom.hom ≫ _ ≫
+      (ρ_ (objA R u G)).hom.hom.hom.hom = _
     rw [lamInvHH, assocHH, rhoHH]
     exact (GroupAlgebraQuantumUniverse.frob R G).pairing_snake_right
   frobenius_relation := ext₂ <| by
-    change _ = _ ≫ (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom ≫ _
+    change _ = _ ≫ (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom.hom ≫ _
     rw [assocHH]
     exact (GroupAlgebraQuantumUniverse.frob R G).frobenius_relation
   one_mul := (hopfHaarA R u G).one_mul
@@ -1005,12 +1031,12 @@ noncomputable def frobA : QOU.FrobeniusHopfData (Action (CartanCat R u) G) where
   counit_comul := ext₂ (GroupAlgebraQuantumUniverse.frob R G).counit_comul
   comul_counit := ext₂ (GroupAlgebraQuantumUniverse.frob R G).comul_counit
   comul_assoc := ext₂ <| by
-    change _ = _ ≫ _ ≫ (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom
+    change _ = _ ≫ _ ≫ (α_ (objA R u G) (objA R u G) (objA R u G)).hom.hom.hom.hom
     rw [assocHH]
     exact (GroupAlgebraQuantumUniverse.frob R G).comul_assoc
   antipode_anti_mul := (hopfHaarA R u G).antipode_anti_mul
   antipode_anti_comul := ext₂ <| by
-    change _ = _ ≫ (β_ (objA R u G) (objA R u G)).hom.hom.hom ≫ _
+    change _ = _ ≫ (β_ (objA R u G) (objA R u G)).hom.hom.hom.hom ≫ _
     rw [braid_objA]
     exact (GroupAlgebraQuantumUniverse.frob R G).antipode_anti_comul
   antipode_unit := (hopfHaarA R u G).antipode_unit
@@ -1025,14 +1051,14 @@ noncomputable def truncation (c : GoodClass R G) (hu : (u : R) ^ 2 ≠ 1) :
   truncFrob := frobA R u G
   incl := 𝟙 (objA R u G)
   incl_mono := inferInstanceAs (Mono (𝟙 (objA R u G)))
-  frobenius_symmetric f := ext₂ <| GroupAlgebraQuantumUniverse.frob_symmetric R G f.hom.hom
+  frobenius_symmetric f := ext₂ <| GroupAlgebraQuantumUniverse.frob_symmetric R G f.hom.hom.hom
   ev_compat := by
     change (𝟙 (objA R u G) ⊗ₘ 𝟙 (objA R u G)) ≫ mulA R u G ≫ haarA R u G = mulA R u G ≫ haarA R u G
     rw [MonoidalCategory.id_tensorHom_id, Category.id_comp]
 
 /-- The model with the constant vacuum presheaf satisfies the causal axioms on every causal prefix
 lattice. -/
-def causal (c : GoodClass R G) (hu : (u : R) ^ 2 ≠ 1) (α : Type) [DistribLattice α] [OrderBot α]
+noncomputable def causal (c : GoodClass R G) (hu : (u : R) ^ 2 ≠ 1) (α : Type) [DistribLattice α] [OrderBot α]
     (δ : R) : QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (qouModel u c hu).toQUModel α :=
   .ofRingGluing _ (constVacuum R α δ) fun _ _ _ _ xa _ hab =>
     ⟨xa, ⟨rfl, hab⟩, fun _ hy => hy.1⟩

@@ -23,7 +23,9 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 theorem eπ_add {X Y : R} (h : Commute X Y) : eπ (X + Y) = eπ X * eπ Y := by
   unfold eπ
   rw [smul_add]
-  exact NormedSpace.exp_add_of_commute ((h.smul_left _).smul_right _)
+  exact NormedSpace.exp_add_of_commute_of_mem_ball (𝕂 := ℂ) ((h.smul_left _).smul_right _)
+    (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _)
+    (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _)
 
 
 end QOU.KZ.KZHexagonCentral

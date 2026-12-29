@@ -81,9 +81,9 @@ def below (P : HeightOneSpectrum B) : HeightOneSpectrum A where
 instance (P : HeightOneSpectrum B) : P.asIdeal.LiesOver (below A P).asIdeal := ⟨rfl⟩
 
 theorem mem_primesOverFinset_iff (v : HeightOneSpectrum A) (P : HeightOneSpectrum B) :
-    P.asIdeal ∈ primesOverFinset v.asIdeal B ↔ below A P = v := by
+    P.asIdeal ∈ IsDedekindDomain.primesOverFinset v.asIdeal B ↔ below A P = v := by
   haveI := v.isMaximal
-  rw [← Finset.mem_coe, coe_primesOverFinset v.ne_bot B]
+  rw [← Finset.mem_coe, IsDedekindDomain.coe_primesOverFinset v.ne_bot B]
   constructor
   · rintro ⟨_, h⟩
     exact HeightOneSpectrum.ext h.over.symm
@@ -92,10 +92,10 @@ theorem mem_primesOverFinset_iff (v : HeightOneSpectrum A) (P : HeightOneSpectru
 
 /-- The primes over `v`, each counted once. -/
 noncomputable def reducedLift (v : HeightOneSpectrum A) : HeightOneSpectrum B →₀ ℤ :=
-  ∑ P ∈ (primesOverFinset v.asIdeal B).attach, Finsupp.single (factorPrime v P) 1
+  ∑ P ∈ (IsDedekindDomain.primesOverFinset v.asIdeal B).attach, Finsupp.single (factorPrime v P) 1
 
 theorem reducedLift_apply_self (P : HeightOneSpectrum B) : reducedLift (below A P) P = 1 := by
-  have hP : P.asIdeal ∈ primesOverFinset (below A P).asIdeal B :=
+  have hP : P.asIdeal ∈ IsDedekindDomain.primesOverFinset (below A P).asIdeal B :=
     (mem_primesOverFinset_iff _ P).2 rfl
   rw [reducedLift, Finsupp.finset_sum_apply,
     Finset.sum_eq_single_of_mem ⟨P.asIdeal, hP⟩ (Finset.mem_attach _ _)]
@@ -123,15 +123,19 @@ theorem ramificationIdxIn_mul_deg₁_reducedLift [IsGalois K L] (v : HeightOneSp
     (ramificationIdxIn v.asIdeal B : ℤ) * deg₁ k (reducedLift (B := B) v) =
       Module.finrank K L * primeDeg k v := by
   haveI := v.isMaximal
-  have hid := ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn v.ne_bot B K L
-  rw [← coe_primesOverFinset v.ne_bot B, Set.ncard_coe_finset] at hid
-  have hterm : ∀ P ∈ (primesOverFinset v.asIdeal B).attach,
+  letI := IsIntegralClosure.MulSemiringAction A K L B
+  haveI : IsGaloisGroup Gal(L/K) A B := IsGaloisGroup.of_isFractionRing _ _ _ K L
+  have hid := ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn v.asIdeal B Gal(L/K)
+  rw [IsGalois.card_aut_eq_finrank] at hid
+  rw [← IsDedekindDomain.coe_primesOverFinset v.ne_bot B, Set.ncard_coe_finset] at hid
+  have hterm : ∀ P ∈ (IsDedekindDomain.primesOverFinset v.asIdeal B).attach,
       deg₁ k (Finsupp.single (factorPrime v P) (1 : ℤ)) =
         (inertiaDegIn v.asIdeal B : ℤ) * primeDeg k v := by
     intro P _
     obtain ⟨h1, h2⟩ := mem_primesOver v P
+    haveI : P.1.IsMaximal := (factorPrime v P).isMaximal
     rw [deg₁_single, one_mul, primeDeg_of_comap k v (factorPrime v P) (comap_factorPrime v P),
-      inertiaDegIn_eq_inertiaDeg v.asIdeal P.1 K L]
+      inertiaDegIn_eq_inertiaDeg v.asIdeal P.1 Gal(L/K), ← inertiaDeg'_eq_inertiaDeg v.asIdeal P.1]
     rfl
   rw [reducedLift, deg₁_finset_sum, Finset.sum_congr rfl hterm, Finset.sum_const,
     Finset.card_attach, ← hid, nsmul_eq_mul]
@@ -145,12 +149,14 @@ and `S` contains every prime of `A` under a ramified prime, the divisor of the d
 `Σ_{v ∈ S} (e_v - 1) Σ_{P ∣ v} P`. -/
 theorem divOfIdeal_differentIdeal_eq [IsGalois K L]
     (htame : ∀ P : HeightOneSpectrum B,
-      ((ramificationIdx (algebraMap A B) (below A P).asIdeal P.asIdeal : ℕ) : k) ≠ 0)
+      ((ramificationIdx' (below A P).asIdeal P.asIdeal : ℕ) : k) ≠ 0)
     (S : Finset (HeightOneSpectrum A))
     (hS : ∀ P : HeightOneSpectrum B, below A P ∉ S →
-      ramificationIdx (algebraMap A B) (below A P).asIdeal P.asIdeal = 1) :
+      ramificationIdx' (below A P).asIdeal P.asIdeal = 1) :
     divOfIdeal (differentIdeal A B) =
       ∑ v ∈ S, ((ramificationIdxIn v.asIdeal B : ℤ) - 1) • reducedLift (B := B) v := by
+  letI := IsIntegralClosure.MulSemiringAction A K L B
+  haveI : IsGaloisGroup Gal(L/K) A B := IsGaloisGroup.of_isFractionRing _ _ _ K L
   haveI := isSeparable_fractionRing (A := A) (B := B) K L
   ext P
   set w := below A P with hw_def
@@ -166,14 +172,15 @@ theorem divOfIdeal_differentIdeal_eq [IsGalois K L]
   haveI : Algebra.IsSeparable k (B ⧸ P.asIdeal) := inferInstance
   haveI : Algebra.IsSeparable (A ⧸ w.asIdeal) (B ⧸ P.asIdeal) :=
     Algebra.isSeparable_tower_top_of_isSeparable k _ _
-  have he : ((ramificationIdx (algebraMap A B) w.asIdeal P.asIdeal : ℕ) : A ⧸ w.asIdeal) ≠ 0 := by
+  have he : ((ramificationIdx' w.asIdeal P.asIdeal : ℕ) : A ⧸ w.asIdeal) ≠ 0 := by
     rw [← map_natCast (algebraMap k (A ⧸ w.asIdeal))]
     exact (map_ne_zero _).2 (htame P)
   rw [divOfIdeal_differentIdeal_of_tame w P he, Finsupp.finset_sum_apply]
   rcases em (w ∈ S) with hwS | hwS
   · rw [Finset.sum_eq_single_of_mem w hwS]
     · rw [Finsupp.smul_apply, hw_def, reducedLift_apply_self, smul_eq_mul, mul_one,
-        ramificationIdxIn_eq_ramificationIdx (below A P).asIdeal P.asIdeal K L]
+        ramificationIdxIn_eq_ramificationIdx (below A P).asIdeal P.asIdeal Gal(L/K),
+        ramificationIdx'_eq_ramificationIdx _ _ (below A P).ne_bot]
     · intro v _ hv
       rw [Finsupp.smul_apply, reducedLift_apply_of_ne v P (Ne.symm hv), smul_zero]
   · rw [Finset.sum_eq_zero, hS P hwS]

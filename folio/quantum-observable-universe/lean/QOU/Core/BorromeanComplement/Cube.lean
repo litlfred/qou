@@ -4,6 +4,7 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Ring
 
 /-!
 # The cube of an octant of the Borromean rings

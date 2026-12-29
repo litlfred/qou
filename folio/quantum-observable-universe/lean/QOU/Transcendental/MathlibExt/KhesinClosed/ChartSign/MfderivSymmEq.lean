@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.MfderivEqFderiv
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartSign.ToR3SymmSingle
 
 /-!
@@ -35,7 +36,7 @@ lemma mfderiv_symm_eq {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) (x
   have h3 : fderiv ℝ (fun z => extChartAt I x₀ (k.symm z)) z v =
       mfderiv I 𝓘(ℝ, KhesinCorrected.E3) (extChartAt I x₀) (k.symm z)
         (mfderiv 𝓘(ℝ, R3) I k.symm z v) := by
-    rw [← mfderiv_eq_fderiv]
+    rw [← mfderiv_eq_fderiv_model]
     exact congrArg (fun T => T v) h2
   rw [h3]
   exact (congrArg (fun T => T (mfderiv 𝓘(ℝ, R3) I k.symm z v))

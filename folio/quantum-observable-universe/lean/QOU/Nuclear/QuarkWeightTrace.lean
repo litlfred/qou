@@ -118,7 +118,7 @@ def det3 (M : Fin 3 → Fin 3 → R) : R :=
 
 theorem lowerQuark_det (q : Rˣ) :
     det3 (lowerQuark q) = -((q : R) ^ 2 + 1) * ((q⁻¹ : Rˣ) : R) := by
-  dsimp only [det3, lowerQuark]
+  simp only [det3, lowerQuark]
   linear_combination (q : R) * q.mul_inv
 
 theorem lowerQuark_isUnit_det (q : Rˣ) (h2 : IsUnit ((q : R) ^ 2 + 1)) :

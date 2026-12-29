@@ -1,4 +1,5 @@
 {
+ "scriptFile": "q_triangle_orbit.py",
  "$schema": "qou-figure-witness/v1",
  "q0Anchor": "independent",
  "q0AnchorReason": "illustrative rational q in 1/phi < q < phi; q0 is not read",

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "qjacobi_hard_edge_sigma_probe.py",
  "id": "qjacobi-hard-edge-sigma",
  "prereg": "PREREGISTRATION.md",
  "data": {

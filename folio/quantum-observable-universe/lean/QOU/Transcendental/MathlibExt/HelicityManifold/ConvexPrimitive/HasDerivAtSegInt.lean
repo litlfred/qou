@@ -75,7 +75,7 @@ theorem hasDerivAt_segInt {S : Set E} (hS : Convex ℝ S) {ω : E → E →L[ℝ
   obtain ⟨δ, hδ, hb⟩ := Metric.isOpen_iff.1 isOpen_Ioo s hs
   have key := (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume)
     (F := F) (F' := F') (x₀ := s) (a := 0) (b := 1) (bound := fun _ => C)
-    hδ ((isOpen_Ioo.eventually_mem hs).mono fun r hr => hms (hsl hFc r ⟨hr.1.le, hr.2.le⟩))
+    (s := Metric.ball s δ) (Metric.ball_mem_nhds _ hδ) ((isOpen_Ioo.eventually_mem hs).mono fun r hr => hms (hsl hFc r ⟨hr.1.le, hr.2.le⟩))
     (hii (hsl hFc s hsI)) (hms (hsl hF'c s hsI))
     (Eventually.of_forall fun t ht r hr => hC (r, t) ⟨⟨(hb hr).1.le, (hb hr).2.le⟩, by
       rw [uIoc_of_le zero_le_one] at ht; exact Ioc_subset_Icc_self ht⟩)

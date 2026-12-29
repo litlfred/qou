@@ -7,6 +7,8 @@ import QOU.BraidsAndKnots.GenBraid.SplitConway
 import QOU.BraidsAndKnots.GenBraid.TwistKnotGenus
 import BraidKnotOctonion.Topology.PL.Markov.ReadsReverse
 
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

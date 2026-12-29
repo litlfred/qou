@@ -49,18 +49,22 @@ theorem wordOf_eq_ofW (i : I) (o : Option (L i)) : wordOf i o = (ofW (wordList i
   cases o <;> rfl
 
 theorem termSum_eq_lc (F : MA (Σ i, L i) R) (Ψ : List (Σ i, L i) → MA (Σ i, L i) R) :
-    termSum F Ψ = Finsupp.linearCombination R (fun p => Ψ (FreeMonoid.toList p)) F := by
+    termSum F Ψ = Finsupp.linearCombination R (fun p => Ψ (FreeMonoid.toList p)) F.coeff := by
   rw [Finsupp.linearCombination_apply]; rfl
 
+set_option maxHeartbeats 800000 in
 /-- `termSum` of an element of `Aᵢ`, computed on the basis. -/
 theorem termSum_wordLin (i : I) (z : A i) (Ψ : List (Σ i, L i) → MA (Σ i, L i) R) :
     termSum (wordLin b i z) Ψ = (b i).constr R (fun o => Ψ (wordList i o)) z := by
   rw [termSum_eq_lc]
-  change ((Finsupp.linearCombination R fun p => Ψ (FreeMonoid.toList p)) ∘ₗ wordLin b i) z = _
+  change ((Finsupp.linearCombination R fun p => Ψ (FreeMonoid.toList p)) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv R).toLinearMap ∘ₗ wordLin b i) z = _
   congr 1
   refine (b i).ext fun o => ?_
-  rw [LinearMap.comp_apply, wordLin, Module.Basis.constr_basis]
-  erw [Module.Basis.constr_basis, wordOf_eq_ofW, ofW, Finsupp.linearCombination_single, one_smul]
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, wordLin, Module.Basis.constr_basis,
+    Module.Basis.constr_basis, wordOf_eq_ofW, ofW, LinearEquiv.coe_coe,
+    MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single,
+    Finsupp.linearCombination_single, one_smul]
   rfl
 
 variable [Nonempty (Σ i, L i)] (wtL : ∀ i, L i → ℕ)
@@ -77,15 +81,15 @@ theorem splayμ_same (i : I) (x y : L i) :
 
 variable {b} in
 theorem mem_support_wordLin {i : I} {z : A i} {p : FreeMonoid (Σ i, L i)}
-    (hp : p ∈ (wordLin b i z).support) :
+    (hp : p ∈ (wordLin b i z).coeff.support) :
     ∃ o, (b i).repr z o ≠ 0 ∧ FreeMonoid.toList p = wordList i o := by
   classical
   by_contra H
   push_neg at H
   apply (Finsupp.mem_support_iff.1 hp)
-  rw [wordLin, Module.Basis.constr_apply, Finsupp.sum, Finsupp.finset_sum_apply]
+  rw [wordLin, Module.Basis.constr_apply, Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   refine Finset.sum_eq_zero fun o ho => ?_
-  rw [Finsupp.smul_apply, wordOf_eq_ofW, ofW]
+  rw [MonoidAlgebra.coeff_smul_apply, wordOf_eq_ofW, ofW]
   erw [MonoidAlgebra.single_apply]
   split_ifs with h
   · exact absurd (by rw [← h]; rfl) (H o (Finsupp.mem_support_iff.1 ho))
@@ -98,7 +102,7 @@ variable [LinearOrder I] (π : (Σ i, L i) → (Σ i, L i) → MA (Σ i, L i) R)
   (hshort : ∀ i (x y o : L i), (b i).repr (b i (some x) * b i (some y)) (some o) ≠ 0 →
     wtL i o ≤ wtL i x + wtL i y)
   (hmono : ∀ a c : Σ i, L i, c.1 < a.1 → rank c < rank a)
-  (hπwt : ∀ a c : Σ i, L i, c.1 < a.1 → ∀ p ∈ (π a c).support,
+  (hπwt : ∀ a c : Σ i, L i, c.1 < a.1 → ∀ p ∈ (π a c).coeff.support,
     wsum (splayWt wtL) (FreeMonoid.toList p) < splayWt wtL a + splayWt wtL c)
 
 include hshort hmono hπwt in

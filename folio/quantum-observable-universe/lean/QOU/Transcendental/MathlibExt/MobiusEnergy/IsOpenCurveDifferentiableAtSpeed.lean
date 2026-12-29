@@ -38,7 +38,7 @@ variable {η : ℝ → F} {a b : ℝ} (h : IsOpenCurve η a b)
 include h
 
 theorem differentiableAt_speed {s : ℝ} (hs : s ∈ Ioo a b) : DifferentiableAt ℝ (fun s => ‖deriv η s‖) s :=
-  ((h.contDiffOn_deriv.contDiffAt (isOpen_Ioo.mem_nhds hs)).differentiableAt le_rfl).norm ℝ (h.regular s hs)
+  ((h.contDiffOn_deriv.contDiffAt (isOpen_Ioo.mem_nhds hs)).differentiableAt (by simp)).norm ℝ (h.regular s hs)
 
 end IsOpenCurve
 end MobiusEnergy

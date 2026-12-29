@@ -76,7 +76,7 @@ theorem face_cross (h : G.WellFormed) (i : Fin n) (σ : Perm (Fin 4)) :
   have t3 := t2 b c n12 n13 n23
   have t4 := t2 a c n02 n03 n23
   have t5 := t2 a b n01 n03 n13
-  simp only [Fin.sum_univ_four, Matrix.cons_val, TilePt.map, TilePt.ext, Sym2.map_pair_eq] at t1 t3 t4 t5
+  simp only [Fin.sum_univ_four, Matrix.cons_val, TilePt.map, TilePt.ext, Sym2.map_mk] at t1 t3 t4 t5
   unfold face MathlibExt.FlagTetrahedron.faceTerm
   beta_reduce
   rw [t1, t3, t4, t5]

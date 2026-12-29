@@ -53,7 +53,7 @@ theorem powKernel_three {b : ℝ} (hb : 0 < b) (hb1 : b ≤ 1 / 2) (y : ℝ) :
         have q : (0 : ℝ) ≤ m + n * (b * b) := by positivity
         linarith
       have d1 : DifferentiableAt ℂ (fun w => powKernel 2 1 b (-(b : ℂ)⁻¹) w) w :=
-        (a.comp' (g := fun p : ℂ × ℂ × ℂ => powKernel 2 1 p.2.1 p.1 p.2.2) (f := fun w : ℂ => (-(b : ℂ)⁻¹, (b : ℂ), w))
+        (a.fun_comp (g := fun p : ℂ × ℂ × ℂ => powKernel 2 1 p.2.1 p.1 p.2.2) (f := fun w : ℂ => (-(b : ℂ)⁻¹, (b : ℂ), w))
           (analyticAt_const.prod (analyticAt_const.prod analyticAt_id))).differentiableAt
       rw [funext hf]
       exact d1.mul (by fun_prop)

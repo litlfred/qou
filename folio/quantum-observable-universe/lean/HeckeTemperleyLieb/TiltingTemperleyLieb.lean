@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.TLRectFibreBasis
 import MathlibExt.TiltingSl2.Tilting
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Maps between tensor powers of `V` are the Temperley–Lieb diagrams
 
@@ -346,7 +349,7 @@ noncomputable def cap : Tw q (Tw q M) →ₗ[U q] M :=
           have e5 : -z q (-1) * z q (-(k - 1)) = -z q (-k) := by
             rw [e3]; linear_combination (-z q (-k)) * e4
           rw [e1, e2, e5, mul_one, sc_eq_self rfl, add_add_add_comm, sc_add,
-            sc_eq_zero (add_neg_cancel _), add_zero]
+            sc_eq_zero (r := z q (-k) + -z q (-k)) (add_neg_cancel _), add_zero]
         | F k =>
           change ((DP.univ q).F k • t).2.1 + (sc (-z q (-1)) : U q) • ((DP.univ q).F k • t).1.2
             = (DP.univ q).F k • (t.2.1 + (sc (-z q (-1)) : U q) • t.1.2)
@@ -443,18 +446,18 @@ theorem isU_rhoM_of_dg {n m : ℕ} (h : ∀ d : TLDiagram n m, IsU q (rhoL (q : 
 
 include hδ
 
-theorem isU_toEnd (n : ℕ) (x : TLFin A δ n) : IsU q (rhoM (q : A) (toEnd δ n x)) := by
+theorem isU_toEnd (n : ℕ) (x : TLFin A δ n) : IsU q (rhoM (q : A) (toEnd δ n x).asHom) := by
   induction mem_adjoin_e x using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨i, rfl⟩ := hy
     rw [toEnd_e, rhoM_dg]
     exact isU_U _
   | algebraMap r =>
-    rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, rhoM_smul]
+    rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, End.smul_asHom, rhoM_smul]
     refine isU_smul r ?_
-    rw [show (1 : End (obj δ (n + 1))) = 𝟙 _ from rfl, rhoM_id]
+    rw [show (1 : End (obj δ (n + 1))).asHom = 𝟙 _ from rfl, rhoM_id]
     exact isU_id
-  | add x y _ _ hx hy => rw [map_add, rhoM_add]; exact isU_add hx hy
+  | add x y _ _ hx hy => rw [map_add, End.add_asHom, rhoM_add]; exact isU_add hx hy
   | mul x y _ _ hx hy =>
     rw [toEnd_mul, rhoM_comp q.isUnit hδ]; exact isU_comp hy hx
 
@@ -467,7 +470,7 @@ theorem isU_square (N : ℕ) (d : TLDiagram N N) : IsU q (rhoL (q : A) d) := by
     rw [this, rho_id]; exact isU_id
   | succ n =>
     obtain ⟨x, hx⟩ := dg_mem_range δ n d
-    rw [← rhoM_dg (q : A) (δ := δ), ← hx]
+    rw [← rhoM_dg (q : A) (δ := δ), ← show _ = dg d from congrArg End.asHom hx]
     exact isU_toEnd hδ n x
 
 theorem isU_le : ∀ (k n m : ℕ), m - n = k → n ≤ m → ∀ f : obj δ n ⟶ obj δ m,

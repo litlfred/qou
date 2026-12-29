@@ -52,8 +52,8 @@ theorem exists_factor {W E F : Type*} [AddCommGroup W] [Module ℂ W] [NormedAdd
     rintro _ ⟨w, rfl⟩
     exact ⟨⟨T w, w, rfl⟩, rfl⟩
   have hu : IsUniformInducing (LinearMap.range T).subtypeL := isUniformEmbedding_subtype_val.isUniformInducing
-  refine ⟨g'.extend _ hd hu, fun w => ?_⟩
-  exact (g'.extend_eq _ hd hu ⟨T w, w, rfl⟩).trans (hg w)
+  refine ⟨g'.extend (LinearMap.range T).subtypeL, fun w => ?_⟩
+  exact (ContinuousLinearMap.extend_eq (f := g') (h_dense := hd) (h_e := hu) ⟨T w, w, rfl⟩).trans (hg w)
 
 variable {H : Type*} [Ring H] [StarRing H] [Algebra ℚ H]
 

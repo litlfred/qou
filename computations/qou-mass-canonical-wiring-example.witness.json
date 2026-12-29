@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qou_mass_canonical_wiring_example.py",
   "engine": "python",
   "engineVersion": "qou_mass==0.1.0a1",
   "computedAt": "2026-06-01T21:15:23.347416+00:00",

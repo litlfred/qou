@@ -155,8 +155,8 @@ def row3 : YoungDiagram where
     exact ⟨lt_of_le_of_lt hba.1 ha.1, lt_of_le_of_lt hba.2 ha.2⟩
 
 theorem mem_row3 (i j : ℕ) : (i, j) ∈ row3 ↔ i < 1 ∧ j < 3 := by
-  simp only [row3, YoungDiagram.mem_mk, Finset.mem_product,
-    Finset.mem_range]
+  show (i, j) ∈ Finset.range 1 ×ˢ Finset.range 3 ↔ _
+  simp only [Finset.mem_product, Finset.mem_range]
 
 theorem row3_rowLen : row3.rowLen 0 = 3 := by
   have hin : ((0 : ℕ), (2 : ℕ)) ∈ row3 := (mem_row3 0 2).mpr ⟨by omega, by omega⟩

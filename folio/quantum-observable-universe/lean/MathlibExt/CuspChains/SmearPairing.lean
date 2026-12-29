@@ -58,8 +58,8 @@ theorem coeff_perm (v : Fin n → Y) (σ : Equiv.Perm (Fin n)) :
   ext x
   obtain ⟨y, rfl⟩ := (operm Γ S σ).surjective x
   obtain ⟨s, rfl⟩ := Quotient.mk''_surjective y
-  rw [mapDomain_apply (operm Γ S σ).injective]
-  exact K.weight_perm v σ s
+  exact (K.weight_perm v σ s).trans
+    (mapDomain_apply_of_injective (operm Γ S σ).injective (K.coeff v) (Quotient.mk'' s)).symm
 
 /-- **The pairing of the smeared chain with an alternating function.** -/
 theorem pairing_smear {F : (Fin n → S) → R} (hF : ∀ (g : Γ) s, F (g • s) = F s)
