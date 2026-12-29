@@ -125,3 +125,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8211, closed o
 
 ## 2026-12-07 — closed (owner, 13:59Z, thread "Derive the Standard Model scope": "Can't you do all of those?" in answer to the card offering to close this bean)
 The state → L map is on main (AnomalyInvertibleClassLeptonNumber). Residual word → slot bridge tracked in qou-h0zz.
+
+
+UPDATE 2026-12-29 — lepton number is now a state function: the sum of lepton charges over the particles present (owner choice "Sum over the particles"). def:lepton-number-categorical rewritten, prop:lepton-number-additive proves additivity, beta-decay conservation and path independence in Lean (no sorry). PR #21498, stacked on #21410.

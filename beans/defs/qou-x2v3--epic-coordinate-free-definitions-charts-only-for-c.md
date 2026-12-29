@@ -24,3 +24,6 @@ Analysis and verdict: `docs/audits/2026-12-28-coordinate-free-networks-analysis.
 **Neighbours, not duplicated here:** `qou-pt00` and `qou-dq3c` (the Lean side and hypotheses, under the strangulation milestones), `qou-tcvs` (electrical networks package), `qou-kvok` (stable atoms), `qou-48is` (nucleon arrangement), `qou-nqnx` (confinement level).
 
 Paper and Lean changes go to the owner on a card first. Lean changes wait for the Lean 4.35 port (PR #20482).
+
+
+UPDATE 2026-12-29 — lepton number is now a state function: the sum of lepton charges over the particles present (owner choice "Sum over the particles"). def:lepton-number-categorical rewritten, prop:lepton-number-additive proves additivity, beta-decay conservation and path independence in Lean (no sorry). PR #21498, stacked on #21410.
