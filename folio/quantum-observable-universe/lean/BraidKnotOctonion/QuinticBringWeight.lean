@@ -168,8 +168,10 @@ theorem exists_bring_action : ∃ σ : Bring K →ₐ[K] Bring K, ∀ j, σ (cz 
   let f : MvPolynomial (Fin 5) K →ₐ[K] Bring K := MvPolynomial.aeval fun i => cz (i + 1)
   have hf : ∀ k, f (psum5 K k) = Ideal.Quotient.mk _ (psum5 K k) := by
     intro k
-    simp only [f, psum5, map_sum, map_pow, MvPolynomial.aeval_X]
-    exact Fintype.sum_equiv (Equiv.addRight (1 : Fin 5)) _ _ fun i => rfl
+    conv_lhs => simp only [f, psum5, map_sum, map_pow, MvPolynomial.aeval_X]
+    rw [show psum5 K k = ∑ i, MvPolynomial.X i ^ k from rfl, map_sum]
+    exact Fintype.sum_equiv (Equiv.addRight (1 : Fin 5)) (fun i => cz (i + 1) ^ k)
+      (fun i => Ideal.Quotient.mk _ (MvPolynomial.X i ^ k)) fun i => (map_pow _ _ _).symm
   refine ⟨Ideal.Quotient.liftₐ _ f fun a ha => ?_, fun j => ?_⟩
   · refine Submodule.span_induction (p := fun a _ => f a = 0) ?_ (map_zero f) ?_ ?_ ha
     · intro x hx
@@ -201,10 +203,10 @@ theorem exists_match {A B : Type*} [CommRing A] [CommRing B] [Algebra K A] [Alge
   have he : ∀ k : ℕ, (e ⟨x ^ k, Submodule.subset_span ⟨k, rfl⟩⟩ : B) = w ^ k := by
     intro k
     have : hx.linearCombinationEquiv (Finsupp.single k 1) = ⟨x ^ k, Submodule.subset_span ⟨k, rfl⟩⟩ := by
-      apply Subtype.ext; simp [LinearIndependent.linearCombinationEquiv]
+      apply Subtype.ext; simp [LinearIndependent.linearCombinationEquiv_apply_coe]
     change ((hw.linearCombinationEquiv (hx.linearCombinationEquiv.symm _) : _) : B) = _
     rw [← this, LinearEquiv.symm_apply_apply]
-    simp [LinearIndependent.linearCombinationEquiv]
+    simp [LinearIndependent.linearCombinationEquiv_apply_coe]
   refine ⟨e, he, ?_⟩
   rintro ⟨u, hu⟩
   refine Submodule.span_induction (p := fun u hu => ∃ hv : σ u ∈ Submodule.span K (Set.range fun k : ℕ => x ^ k),
@@ -254,6 +256,7 @@ theorem weight_match_every_item {K : Type*} [CommRing K] {ζ : K}
   obtain ⟨ρ, h3⟩ := exists_bring_action (K := K)
   have h4 : ρ (res ζ) = ζ ^ 4 • res ζ := by
     have hv : ((3 : Fin 5) : ℕ) = 3 ∧ ((4 : Fin 5) : ℕ) = 4 := ⟨rfl, rfl⟩
+    refine Eq.trans ?_ (Algebra.smul_def (ζ ^ 4) (res ζ)).symm
     simp only [res, map_add, map_mul, AlgHom.commutes, h3, Algebra.smul_def, Fin.sum_univ_five, Fin.val_zero,
       Fin.val_one, Fin.val_two, hv.1, hv.2, map_pow]
     have hz' : (algebraMap K (Bring K) ζ) ^ 5 = 1 := by rw [← map_pow, hz, map_one]
