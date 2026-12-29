@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, \otimes, \mathbf{1}, \beta, T)$ be a balanced braided monoidal category, for instance the category of a [quantum universe](#def:quantum-universe).
+Let $(\mathbf{C}, \otimes, \emptystrand, \beta, T)$ be a balanced braided monoidal category, for instance the category of a [quantum universe](#def:quantum-universe).
 
 1. One **turn** of an object $X$ is its time operator $T_X \colon X \to X$, called the *twist* in the literature. The **:defterm[clock]{#categorical-clock}** of $\mathbf{C}$ is the group homomorphism
 

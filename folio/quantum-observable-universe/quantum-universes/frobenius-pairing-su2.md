@@ -26,7 +26,7 @@ $$
 
 The factor $\tfrac{1}{2}$ confirms the normalisation for spin $j = \tfrac{1}{2}$.
 
-**The snake identity.** The coevaluation $\tilde{\eta} \colon \mathbf{1} \to A \otimes A$ is the sum $\sum_{j,m,n} (2j+1)D^j_{mn} \otimes \overline{D^j_{mn}}$, taken over $j \le J$ on the truncation $A_{\le J}$ spanned by those matrix coefficients; on all of $A$ the sum is only formal. The composite $A \xrightarrow{\mathrm{id} \otimes \tilde{\eta}} A \otimes A \otimes A \xrightarrow{(\int_A \circ \mu) \otimes \mathrm{id}} A$ acts as:
+**The snake identity.** The coevaluation $\tilde{\eta} \colon \emptystrand \to A \otimes A$ is the sum $\sum_{j,m,n} (2j+1)D^j_{mn} \otimes \overline{D^j_{mn}}$, taken over $j \le J$ on the truncation $A_{\le J}$ spanned by those matrix coefficients; on all of $A$ the sum is only formal. The composite $A \xrightarrow{\mathrm{id} \otimes \tilde{\eta}} A \otimes A \otimes A \xrightarrow{(\int_A \circ \mu) \otimes \mathrm{id}} A$ acts as:
 
 $$
   f  \longmapsto  \sum_{j,m,n} (2j+1)

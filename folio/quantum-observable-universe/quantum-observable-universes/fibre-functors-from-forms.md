@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and $\delta \in R$. Let $\mathcal{T}_\delta$ be the Temperley–Lieb category over $R$ with loop value $\delta$: its objects are the numbers of strands, its maps are the linear combinations of planar diagrams of non-crossing arcs, and each closed loop in a composition is replaced by $\delta$. Let $V$ be one strand, $\cap \colon V \otimes V \to \mathbf{1}$ the cap and $\cup \colon \mathbf{1} \to V \otimes V$ the cup.
+Let $R$ be a commutative ring and $\delta \in R$. Let $\mathcal{T}_\delta$ be the Temperley–Lieb category over $R$ with loop value $\delta$: its objects are the numbers of strands, its maps are the linear combinations of planar diagrams of non-crossing arcs, and each closed loop in a composition is replaced by $\delta$. Let $V$ be one strand, $\cap \colon V \otimes V \to \emptystrand$ the cap and $\cup \colon \emptystrand \to V \otimes V$ the cup.
 
 1. *Every invertible form gives a functor.* Let $E \in \mathrm{GL}_n(R)$ with $n \ge 1$ and $\operatorname{Tr}(E^{-1}E^{\mathsf T}) = \delta$. Then there is an $R$-linear monoidal functor $F_E$ from $\mathcal{T}_\delta$ to the $R$-modules with $F_E(V) = R^n$ and
 $$

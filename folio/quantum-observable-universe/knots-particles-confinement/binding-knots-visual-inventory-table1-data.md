@@ -1,6 +1,6 @@
 | Knot / link | Symbol | Braid (in $B_n$) | Binding role | First appearance |
 |---|---|---|---|---|
-| Unknot | $0_1$ | $\mathbf{1} \in B_1$ | $\nu$, individual quark | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |
+| Unknot | $\unknot$ | $\mathbf{1} \in B_1$ | $\nu$, individual quark | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |
 | Hopf | $L2a1$ ($2^2_1$) | $\sigma_0^2 \in B_2$; $\sigma_0\sigma_1\sigma_0 \in B_3$ | Hopf word ($B_2$); primary :refterm[electron]{#electron-knot} $e^-$ ($B_3$) | [knot-particle-dictionary](#rem:knot-particle-dictionary) Tables 1, 2 |
 | Solomon | $L4a1$ ($4^2_1$) | $\sigma_0^4\sigma_1^{-1} \in B_3$ | primary muon $\mu^-$ ($T(2,4)$ closure) | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |
 | Whitehead | $L5a1$ ($5^2_1$) | $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ | excluded tau candidate C0 (linking number $0$; $\mathrm{Vol} = 4G$) | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |

@@ -1,6 +1,6 @@
 | $g$ | Canonical knots / links | Braid word | Vol (depth-2 period) |
 |---|---|---|---|
-| 0 | unknot $0_1$ | $\mathbf{1}_{B_1}$ | $0$ |
+| 0 | unknot $\unknot$ | $\mathbf{1}_{B_1}$ | $0$ |
 | 1 | trefoil $3_1 = T(2,3)$ | $\sigma_1^3 \in B_2$ | $0$ (chiral, not hyperbolic) |
 | 1 | figure-8 $4_1$ | $(\sigma_1 \sigma_2^{-1})^2 \in B_3$ | $2\,\mathrm{Cl}_2(\pi/3) \approx 2.02988$ ✓ |
 | 1 | knot $5_2$ | $\sigma_1^2 \sigma_2^{-1} \sigma_1 \sigma_2^{-1} \in B_3$ | $\approx 2.82812\ldots$ (chiral hyperbolic) |

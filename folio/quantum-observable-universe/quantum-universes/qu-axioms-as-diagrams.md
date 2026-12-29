@@ -1,4 +1,4 @@
-Strings run from bottom to top and the tensor product runs from left to right. A cap is the evaluation $\mathrm{ev}\colon V\otimes V^{*}\to \varnothing$ and a cup is the coevaluation $\mathrm{coev}\colon \varnothing\to V^{*}\otimes V$.
+Strings run from bottom to top and the tensor product runs from left to right. A cap is the evaluation $\mathrm{ev}\colon V\otimes V^{*}\to \emptystrand$ and a cup is the coevaluation $\mathrm{coev}\colon \emptystrand\to V^{*}\otimes V$.
 
 **The time axiom.** Two strands that turn together turn once each and go once around each other.
 
@@ -95,7 +95,7 @@ A \arrow[r,"\Delta_m"'] & A\otimes A
 \end{tikzcd}
 ```
 
-**Schur--Weyl as Hom-duals.** Rigidity bends $\mathrm{End}(V^{\otimes n})$ to $\mathrm{Hom}(\varnothing,V^{\otimes 2n})$, which is spanned by cup and cap diagrams. For a rank-two generator these generate the Temperley--Lieb algebra $\mathrm{TL}_n([2])$, and the Jones--Wenzl projectors $P_k$ cut out the simple objects. The Pieri step $\tau(P_{k+1})=\tau(P_k)-\tau(P_k')$ and the rank recurrence $r_{k+2}+r_k=n\,r_{k+1}$ are conditional on the Wenzl partial-trace identity.
+**Schur--Weyl as Hom-duals.** Rigidity bends $\mathrm{End}(V^{\otimes n})$ to $\mathrm{Hom}(\emptystrand,V^{\otimes 2n})$, which is spanned by cup and cap diagrams. For a rank-two generator these generate the Temperley--Lieb algebra $\mathrm{TL}_n([2])$, and the Jones--Wenzl projectors $P_k$ cut out the simple objects. The Pieri step $\tau(P_{k+1})=\tau(P_k)-\tau(P_k')$ and the rank recurrence $r_{k+2}+r_k=n\,r_{k+1}$ are conditional on the Wenzl partial-trace identity.
 
 **The antipode.** The antipode $S$ of the Hopf structure satisfies $m\circ(S\otimes 1)\circ\Delta=\eta\circ\varepsilon$.
 

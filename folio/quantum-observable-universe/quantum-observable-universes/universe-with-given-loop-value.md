@@ -8,7 +8,7 @@ $$
 $$
 Compositions, tensor products, crossings, balancing twists and duals are formed in each member of the pair.
 
-1. The category $\mathcal{T} \boxtimes \mathcal{D}$ has a faithful $R$-linear monoidal functor to the $R$-modules. With the Hopf–Haar object $(0, A)$ and the fundamental object $V_{\mathrm f} = (1, \varnothing)$ it is a model $Q_a$ over $R$ with a chosen frame that satisfies axioms N0, N2, W0, W1 and W2. It satisfies N1 exactly if $\delta$ is not a zero divisor. The volume form and the coform are the cap and the cup.
+1. The category $\mathcal{T} \boxtimes \mathcal{D}$ has a faithful $R$-linear monoidal functor to the $R$-modules. With the Hopf–Haar object $(0, A)$ and the fundamental object $V_{\mathrm f} = (1, \emptystrand)$ it is a model $Q_a$ over $R$ with a chosen frame that satisfies axioms N0, N2, W0, W1 and W2. It satisfies N1 exactly if $\delta$ is not a zero divisor. The volume form and the coform are the cap and the cup.
 2. The fibre of $V_{\mathrm f}$ is free of rank two. The loop value of $Q_a$ is $\delta$, and the balancing twist on $V_{\mathrm f}$ is $a^3$.
 3. The two crossings $\beta_{V_{\mathrm f},V_{\mathrm f}}$ and $\beta_{V_{\mathrm f},V_{\mathrm f}}^{-1}$ are different exactly if $a^2 \neq 1$.
 4. One has $\delta^2 - 4 = a^{-4}(a^4 - 1)^2$. So $\delta^2 - 4$ is not a zero divisor exactly if $a^4 - 1$ is not a zero divisor.

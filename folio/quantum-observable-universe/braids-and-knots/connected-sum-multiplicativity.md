@@ -1,4 +1,4 @@
-*Let $P$ be the HOMFLY-PT polynomial of oriented links, normalised by $P(\text{unknot}) = 1$. For oriented links $L_1$ and $L_2$ and any connected sum $L_1 \# L_2$ formed compatibly with the orientations,*
+*Let $P$ be the HOMFLY-PT polynomial of oriented links, normalised by $P(\unknot) = 1$. For oriented links $L_1$ and $L_2$ and any connected sum $L_1 \# L_2$ formed compatibly with the orientations,*
 
 $$
   P(L_1 \# L_2) \;=\; P(L_1)\, P(L_2),

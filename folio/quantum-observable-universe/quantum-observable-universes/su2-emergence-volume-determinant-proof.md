@@ -11,7 +11,7 @@ $g_X \colon \tau(X) \to \tau(X)$ to every object $X \in \mathbf{C}$.
 
 Because $g$ is a natural transformation, it commutes with all morphisms
 in $\mathbf{C}$, including the volume constraint
-$\epsilon \colon \Lambda^2 V \to \mathbf{1}$
+$\epsilon \colon \Lambda^2 V \to \emptystrand$
 [volume constraint](#rem:qou-axioms-notes). Applying $\tau$ yields the
 commutative diagram of $R$-modules
 
@@ -24,9 +24,9 @@ commutative diagram of $R$-modules
   & \Lambda^2 \tau(V)
     \ar[d, "\tau(\epsilon)"]
   \\
-  \tau(\mathbf{1})
-    \ar[r, "g_{\mathbf{1}} = \mathrm{id}"']
-  & \tau(\mathbf{1})
+  \tau(\varnothing)
+    \ar[r, "g_{\varnothing} = \mathrm{id}"']
+  & \tau(\varnothing)
 \end{tikzcd}
 \end{equation}
 ```
@@ -44,7 +44,7 @@ bottom-right:
 $$
   \tau(\epsilon) \circ \Lambda^2 g_V
   =
-  g_{\mathbf{1}} \circ \tau(\epsilon)
+  g_{\emptystrand} \circ \tau(\epsilon)
   =
   \tau(\epsilon).
 $$

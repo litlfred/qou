@@ -8,4 +8,4 @@ Everything follows from two relations: $q\,q^{-1} = 1$ and $q^2 - d\,q + 1 = 0$.
 
 *The cone sum in loop form.* The cone sum inverts $(1 - p)^2$, and $\varphi(1 - p) = \hbar_q$, so $\hbar_q^2\,\varphi(C) = 1$. Multiplying by $q$ and using item 1 gives $(d - 2)\,\varphi(C) = q$.
 
-In a category the loop $\cap \circ \cup$ is an element of the commutative ring $\mathrm{End}(\mathbf{1})$, so items 1 to 4 apply to it unchanged. $\square$
+In a category the loop $\cap \circ \cup$ is an element of the commutative ring $\mathrm{End}(\emptystrand)$, so items 1 to 4 apply to it unchanged. $\square$

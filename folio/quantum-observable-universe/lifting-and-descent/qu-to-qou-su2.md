@@ -1,6 +1,6 @@
 One verifies the [structural properties](#thm:qu-to-qou) for $G = \mathrm{SU}(2)$, extending [quantum lifting for SU(2)](#ex:yekutieli-lifting-su2).
 
-**Hypotheses.** The :refterm[quantum universe]{#quantum-universe} is $(\mathrm{Rep}(\mathrm{SU}(2)), \mathcal{O}(\mathrm{SU}(2)), \tau)$ with :refterm[aether deformation parameter]{#aether-parameter} $q$ ([SU(2) QOU](#ex:qou-su2)). Observability holds: $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ because $\mathrm{Ad}(\mathrm{SU}(2)) \cong \mathfrak{su}(2)$ has no trivial sub-representation. The adjoint representation is irreducible.
+**Hypotheses.** The :refterm[quantum universe]{#quantum-universe} is $(\mathrm{Rep}(\mathrm{SU}(2)), \mathcal{O}(\mathrm{SU}(2)), \tau)$ with :refterm[aether deformation parameter]{#aether-parameter} $q$ ([SU(2) QOU](#ex:qou-su2)). Observability holds: $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$ because $\mathrm{Ad}(\mathrm{SU}(2)) \cong \mathfrak{su}(2)$ has no trivial sub-representation. The adjoint representation is irreducible.
 
 **(1) :refterm[Descent]{#descent} terminates.** At $q = 1$, with $\mathrm{SU}(2)$ acting by translation, the algebra $A = \bigoplus_j V_j \otimes V_j^*$ contains each $V_j$ with multiplicity $2j + 1$, so
 $$

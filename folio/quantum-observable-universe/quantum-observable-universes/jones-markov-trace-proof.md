@@ -89,7 +89,7 @@ This is the relation $\sigma_i - \sigma_i^{-1} = q - q^{-1}$ of the Hecke algebr
 
 - The closures of $\alpha\beta$ and $\beta\alpha$ are the same link, so $u_n(\alpha\beta) = u_n(\beta\alpha)$.
 - The closures of $\beta\sigma_n$ and $\beta\sigma_n^{-1}$ on $n+1$ strands are $\hat\beta$, so $u_{n+1}(\beta\sigma_n) = q^2\, u_n(\beta)$.
-- The skein relation at that added crossing reads $(q^2 - q^{-2})\, V_{\hat\beta} = (q - q^{-1})\, V_{\hat\beta \sqcup \bigcirc}$. Since $q - q^{-1}$ is not a zero divisor and $q^2 - q^{-2} = (q - q^{-1})[2]_q$, this gives $u_{n+1}(\beta) = [2]_q\, u_n(\beta)$ for $\beta$ regarded as a braid on $n+1$ strands. In particular $u_n(1) = [2]_q^{\,n-1}$.
+- The skein relation at that added crossing reads $(q^2 - q^{-2})\, V_{\hat\beta} = (q - q^{-1})\, V_{\hat\beta \sqcup \unknot}$. Since $q - q^{-1}$ is not a zero divisor and $q^2 - q^{-2} = (q - q^{-1})[2]_q$, this gives $u_{n+1}(\beta) = [2]_q\, u_n(\beta)$ for $\beta$ regarded as a braid on $n+1$ strands. In particular $u_n(1) = [2]_q^{\,n-1}$.
 
 So the functionals $[2]_q^{\,1-n}\, u_n$ are compatible with $H_n \subset H_{n+1}$, are $1$ at the identity, and have properties 2 and 3 with $z = q^2/[2]_q$. By uniqueness they are $\mathrm{tr}_M$, which is the formula.
 

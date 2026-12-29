@@ -6,7 +6,7 @@ and that $q^2 - 1$ is not a zero divisor. Put $v = e_0 \otimes e_1 - q^{-1} e_1 
 
 1. For every $f \in \operatorname{End}_{\mathbf{C}}(V_{\mathrm f} \otimes V_{\mathrm f})$ there is exactly one pair $(s, t) \in R^2$ with $\tau(f) = s \cdot \mathrm{id} + t\, E$.
 2. Consequently $\tau(f)$ commutes with the coaction $e_i \otimes e_j \mapsto \sum_{k,l} e_k \otimes e_l \otimes u_{ki}u_{lj}$ of $\mathcal{O}_{q^{-1}}(\mathrm{SU}(2))$ on $V \otimes V$, where $u$ is the matrix of generators, and with the coaction of $H$ for every homomorphism of algebras $\mathcal{O}_{q^{-1}}(\mathrm{SU}(2)) \to H$.
-3. Let $\mathbf{C}$ and $\tau$ be $R$-linear, let $\tau$ be injective on $\operatorname{End}_{\mathbf{C}}(V_{\mathrm f} \otimes V_{\mathrm f})$, and let $\epsilon \colon V_{\mathrm f} \otimes V_{\mathrm f} \to \mathbf{1}$ and $\eta \colon \mathbf{1} \to V_{\mathrm f} \otimes V_{\mathrm f}$ satisfy $\epsilon \circ \eta = \delta \cdot \mathrm{id}_{\mathbf{1}}$ with $\delta \in R^\times$. Then
+3. Let $\mathbf{C}$ and $\tau$ be $R$-linear, let $\tau$ be injective on $\operatorname{End}_{\mathbf{C}}(V_{\mathrm f} \otimes V_{\mathrm f})$, and let $\epsilon \colon V_{\mathrm f} \otimes V_{\mathrm f} \to \emptystrand$ and $\eta \colon \emptystrand \to V_{\mathrm f} \otimes V_{\mathrm f}$ satisfy $\epsilon \circ \eta = \delta \cdot \mathrm{id}_{\emptystrand}$ with $\delta \in R^\times$. Then
 $$
   \operatorname{End}_{\mathbf{C}}(V_{\mathrm f} \otimes V_{\mathrm f}) \cong R \times R
 $$
