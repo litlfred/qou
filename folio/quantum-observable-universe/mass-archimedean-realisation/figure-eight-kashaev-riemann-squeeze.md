@@ -38,6 +38,7 @@ side to $2\,\mathrm{Cl}_2(\pi/3)$. Both envelopes tend to the same value. $\squa
 This is the analytic half of
 [the volume conjecture for the figure-eight knot](#thm:volume-conjecture-figure-eight-borromean),
 proved by elementary means: a uniform Riemann-sum estimate and the location of the minimum of
-$\mathrm{Cl}_2$, with no saddle-point theorem for contour integrals. The limit itself is due to
-Andersen and Hansen \cite{andersen-hansen2006}; the conjecture is Kashaev's
+$\mathrm{Cl}_2$, with no saddle-point theorem for contour integrals. The limit itself was first
+proved by Ekholm, and Andersen and Hansen obtain it as a corollary of their finer
+asymptotic formula \cite{andersen-hansen2006}; the conjecture is Kashaev's
 \cite{kashaev1997} in the form of Murakami–Murakami \cite{murakami-murakami2001}.

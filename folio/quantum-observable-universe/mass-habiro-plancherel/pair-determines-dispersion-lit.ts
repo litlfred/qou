@@ -31,7 +31,7 @@ export default remark({
     "rosso-jones1993",
     "garoufalidis-le-2005",
     "hikami2004torus",
-    "tran2014",
+    "tran2013",
   ],
   tags: ["askey-scheme", "dispersion", "symmetric-pair", "coideal", "q-bessel", "torus-knot", "literature"],
   authorNotes: [

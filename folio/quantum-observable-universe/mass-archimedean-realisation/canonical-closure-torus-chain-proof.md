@@ -26,8 +26,9 @@ $b(50, q)$ for some $q$ prime to $50$, and a computation finds $L9a21$ isometric
 to none of them. The second is that equality holds in the inequality of Step 2.
 
 **Step 4: curvature.** [Milnor's theorem](#prop:milnor-total-curvature-bridge)
-\cite{milnor1950} states that the infimum of total curvature over the isotopy
-class is $2\pi\,b(L)$. With the first three steps this gives $2\pi(2A+1)$.
+states that the infimum of total curvature over the isotopy
+class is $2\pi\,b(L)$; for knots this is \cite{milnor1950}, with Milnor's
+crookedness identified with the bridge number by Schubert. With the first three steps this gives $2\pi(2A+1)$.
 
 **What is missing.** The chain, the count of meridians and Milnor's theorem for
 links are proved. The result is a conjecture because the following is not proved

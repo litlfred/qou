@@ -12,7 +12,7 @@ export default proposition({
     "prop:markov-trace-frobenius-selection",
     "rem:categorical-trace-is-the-markov-trace",
   ],
-  cites: ["jones1987", "reshetikhin-turaev1990", "kassel1995"],
+  cites: ["jones1987", "reshetikhin-turaev1990"],
   computation: {
     engine: "python+mpmath",
     script:

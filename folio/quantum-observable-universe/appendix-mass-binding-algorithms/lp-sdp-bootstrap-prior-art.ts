@@ -11,6 +11,7 @@ export default remark({
     "kantorovich1939",
     "rattazzi-rychkov-tonni-vichi2008",
     "elshowk2012",
+    "elshowk-paulos2013",
     "simmons-duffin2015",
     "goulart-chen2024",
     "cohn-elkies2003",

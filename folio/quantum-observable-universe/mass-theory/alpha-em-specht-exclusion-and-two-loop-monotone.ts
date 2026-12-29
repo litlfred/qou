@@ -14,10 +14,7 @@ export default proposition({
     "prop:em-coupling-projection",
   ],
   cites: [
-    "dipper-james1986",
-    "jones1987",
-    "suslin1991",
-    "bloch2000",
+    "frame-robinson-thrall-1954",
   ],
   computation: {
     engine: "mpmath",

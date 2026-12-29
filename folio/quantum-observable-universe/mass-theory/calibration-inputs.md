@@ -178,9 +178,10 @@ No further parameters exist because:
 - Nuclear shell structure and magic numbers
 - Half-life predictions
 
-**Structurally predicted (verified against CODATA \cite{codata2022}):**
+**Structurally predicted:**
 - Neutron-proton splitting: $m_n - m_p$ from crossing pair
-  isolation (categorical, no calibration beyond $q_0$)
+  isolation (categorical, no calibration beyond $q_0$), verified
+  against CODATA \cite{codata2022}
 - Q-value ratios: dimensionless, from $q_0$ alone
 - Shell structure and magic numbers: from transfer matrix
   eigenvalues at $q_0$

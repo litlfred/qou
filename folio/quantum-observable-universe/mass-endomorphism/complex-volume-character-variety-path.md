@@ -6,7 +6,7 @@ The free projection $\Pi_{\text{free}}$ drops inter-constituent confining crossi
 
 **Path integral reading**
 
-Neumann and Zagier defined the complex volume as the integral of a holomorphic $1$-form along the path in the character variety connecting these representations \cite{neumann-zagier1985}. Transported to $\mathfrak{V}$:
+Neumann and Zagier expressed the change of volume as the integral of a holomorphic $1$-form along a path in the deformation space \cite{neumann-zagier1985}; the complex-volume version was proved by Yoshida \cite{yoshida1985}. Here the path is the one in the character variety connecting these representations. Transported to $\mathfrak{V}$:
 
 $$
 \mathfrak{V} \;=\; \Phi(\text{bound}) - \Phi(\text{free}),

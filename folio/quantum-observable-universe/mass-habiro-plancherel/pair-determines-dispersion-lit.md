@@ -51,4 +51,4 @@ No source assigns a dispersion family to a knot by the geometry of its complemen
 | $4_1$ | $3$ |
 | $5_2$ | $4$ |
 
-The orders agree with the degree in $L$ of the $A$-polynomial, as predicted for torus knots \cite{hikami2004torus, tran2014}. A three-term recursion, the shape of every Askey-scheme family, therefore occurs for the two-strand torus knots and not for torus knots in general. Even there the colour is an index without a spectral variable, so no orthogonal-polynomial family is attached.
+The orders agree with the degree in $L$ of the $A$-polynomial, as predicted for torus knots \cite{hikami2004torus, tran2013}. A three-term recursion, the shape of every Askey-scheme family, therefore occurs for the two-strand torus knots and not for torus knots in general. Even there the colour is an index without a spectral variable, so no orthogonal-polynomial family is attached.

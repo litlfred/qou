@@ -1,4 +1,4 @@
-Let $\mathcal{L}_k = (A_k, c_k, \mathcal{A}_k)$ be a confinement layer over a strictly linearly ordered commutative ring $K$ \cite{dantzig-wolfe1960,bloch-horowitz1958,schrieffer-wolff1966}.
+Let $\mathcal{L}_k = (A_k, c_k, \mathcal{A}_k)$ be a confinement layer over a strictly linearly ordered commutative ring $K$ (cf. the decomposition principle of \cite{dantzig-wolfe1960} and the effective Hamiltonians of \cite{bloch-horowitz1958,schrieffer-wolff1966}).
 
 1. **Conservation-fiber invariance and LP optimality:** For every shadow-price vector $y \in K^{d_k}$ and any two configurations $u, v \in \mathbb{Z}^{m_k}$ in the same conservation fiber $A_k u = A_k v$,
    $$
