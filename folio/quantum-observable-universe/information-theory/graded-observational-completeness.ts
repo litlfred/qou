@@ -21,7 +21,6 @@ export default theorem({
     "observer-back-action",
   ],
   uses: [
-    "prop:q-game-of-life",
     "def:computational-horizon",
     "thm:geometry-of-incompleteness",
     "prop:incompleteness-implies-horizon",

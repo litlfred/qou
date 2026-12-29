@@ -11,7 +11,6 @@ export default proof({
   },
   uses: [
     "thm:graded-observational-completeness-and-inner-outer-ca",
-    "prop:q-game-of-life",
     "thm:geometry-of-incompleteness",
     "def:jet-horizon",
   ],
