@@ -247,3 +247,62 @@ with both gaps large. The edges, where one gap stays bounded, form a separate li
 runners at a finite gap, the third far away) and carry the smallest slack, which falls
 like `s^{−3w}` along `x = 1`. Probes: `covariance_kernel_a2_weight3_probe.py`,
 `covariance_kernel_a2_large_gap_limit_probe.py`.
+
+## Addendum 5 — an exact one-bead form of the large-gap model
+
+Probe: `covariance_kernel_a2_model_stein_identity_probe.py` (H13, preregistered, PASS:
+exact equality of rationals for `w ≤ 6`, `a, b ≤ 8`, every threshold).
+
+- **Two identities from the runner geometry.** Put `P(t) = Π_r (t − p_r)`. Then
+  `1/g_r = |P'(p_r)|`, `P'` is positive at the outer roots and negative at the middle one,
+  and `Σ_r 1/P'(p_r) = 0` (partial fractions of `1/P`). So **`g_mid = g_a + g_b`**.
+  Also `P'(p_r) = 3u_r − e`, so `D = (we + Y)/3` with `Y = n_a/g_a + n_b/g_b − n_mid/g_mid`.
+- **One-bead step.** The model measure is "beads i.i.d. on the runners with
+  `π_r ∝ g_r²`, then Plancherel growth on each runner". Size-biasing by one bead gives
+  `G(t) = Z_w · w/(3S) · E_{s∼μ_{w−1}}[A_a(s) + A_b(s) − A_mid(s)]`, where
+  `A_r(s) = Σ_L x_L · min(w f(s) x_L, t)` and `x_L = g_r · f_L / ((|λ^r|+1) f_{λ^r})`
+  runs over the Plancherel growth step on runner `r`, so `Σ_L x_L = g_r`.
+
+In words: **one Plancherel growth step on the middle runner must beat the two outer
+runners together**, on average over the weight-`(w−1)` state, and the total masses are
+equal because `g_mid = g_a + g_b`. Weight 1 is immediate, since each step has one
+outcome.
+
+**Why this is not yet a proof.** The map `x ↦ x · min(cx, t)` is superadditive, so
+the inequality would hold state by state if the middle step's masses were always coarser
+than the outer ones. They are not: an empty outer runner has one corner and a large
+middle partition has many, which breaks it. In the exploratory run it also failed with
+the bead counts held fixed, in about 5 to 7 % of (state, threshold) cells for
+`w = 2..5`. So a proof must use the multinomial average over how the beads split between
+runners, not only the Plancherel average. **Still open:** that averaging argument, and
+the edge regime.
+
+## Addendum 6 — weight 3: the edges are proved; the interior does not split into sectors
+
+Certificate: `covariance_kernel_a2_weight3_edge_certificate.py` (prints `CERTIFICATE
+PASSED`, under a minute, sympy).
+
+- **Proved.** Every weight-3 block with one runner gap `x0 ∈ {1, 2, 4, 5}` is in concave
+  order, whatever the other gap. For `y ≥ Y0` (`Y0 = 55, 134, 253, 179`) the order of the
+  22 dimensions and the signs of the 22 weights are fixed, and every inequality needed is
+  a polynomial in `t = y − Y0` with non-negative coefficients, as on the weight-2 edges.
+  The cases below `Y0` are in the exact check H9.
+- **So weight 3 now stands at:** concave order for every block with `min(x, y) ≤ 5` or
+  `max(x, y) ≤ 600`. **Open:** both gaps at least 7 and one above 600.
+- **Why the weight-2 method stops here.** For weight 2 one ordering held on each of two
+  sectors, so two two-variable certificates sufficed. For weight 3:
+  - at leading order (both gaps large, ratio `r = y/x` fixed) the 22 dimensions take only
+    13 distinct values, and the order between them changes at about 32 directions `r`;
+  - the ties are broken by lower-order terms, so a negative-weight member and a
+    positive-weight member change order along curves, not rays. Along `y = c·x` (`--scan`,
+    exact arithmetic) some pairs swap near a fixed `x` (13 to 16), which separate strips
+    `x = x0` could handle, but members 7/19 and 13/17 swap near `x ≈ 8c`, that is on the
+    parabola `y ≈ x²/8`;
+  - a two-variable certificate on the sector `y ≥ 50x`, keeping only what `G` needs (the
+    order of each negative member against each positive one, and free upper bounds for
+    the positive members), fails on exactly those pairs.
+  A complete certificate would need regions bounded by such curves, each with
+  certificates carrying multipliers for the curve constraints, and many more of them in
+  the middle cone. That is a large mechanical job with no new mathematics.
+- **What would make it short:** the averaging argument of Addendum 5 for the large-gap
+  model, plus an explicit error bound from the model to the exact block for large gaps.

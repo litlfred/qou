@@ -83,6 +83,8 @@ export default chapter({
             "vacuum-ring-sqrt-q-criterion-proof",
             "vacuum-ring-sqrt-q",
             "vacuum-ring-sqrt-q-proof",
+            "volume-form-root-of-q",
+            "volume-form-root-of-q-proof",
           ],
         }),
         section({

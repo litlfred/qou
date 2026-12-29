@@ -1,23 +1,9 @@
-import Mathlib.Data.Complex.Basic
+import MathlibContrib.Data.BringsSurface.RealQNotRootOfUnity
 
 /-!
-# A real substrate parameter `q > 1` is not a root of unity
+# `QOU.BringsSurface.RealQNotRootOfUnity` (import shim)
 
-Archimedean companion of `QOU.BringsSurface.TraceCochainObstructions` (split per
-§7c). The finite (fusion) quotient of `Rep U_q(sl₂)` on which Turaev–Viro,
-Reshetikhin–Turaev and Levin–Wen constructions are defined exists only at a root
-of unity; this file proves the premise that a real `q > 1`, in particular the
-substrate value `q₀`, is not one. Used by `rem:tv-rt-string-net-root-of-unity-only`.
+This module moved to `MathlibContrib.Data.BringsSurface.RealQNotRootOfUnity` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.BringsSurface.RealQNotRootOfUnity` lines keep working.
 -/
-
-namespace QOU.BringsSurface.RealQNotRootOfUnity
-
-/-- A real `q > 1` is not a root of unity in `ℂ`: `(q : ℂ) ^ n ≠ 1` for `n ≥ 1`. -/
-theorem realGtOne_not_rootOfUnity (q : ℝ) (hq : 1 < q) (n : ℕ) (hn : n ≠ 0) :
-    (q : ℂ) ^ n ≠ 1 := by
-  intro h
-  have h' : ((q ^ n : ℝ) : ℂ) = 1 := by rw [Complex.ofReal_pow]; exact h
-  have : q ^ n = 1 := Complex.ofReal_eq_one.mp h'
-  exact (one_lt_pow₀ hq hn).ne' this
-
-end QOU.BringsSurface.RealQNotRootOfUnity
