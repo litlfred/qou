@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/rem-schrodinger-jet-coaction",
     "papers/quantum-observable-universe/blocks/ex-q-connection"
   ],
+  "cites": [
+    "references/saint-venant1843"
+  ],
   "tags": [
     "navier-stokes",
     "q-deformation",

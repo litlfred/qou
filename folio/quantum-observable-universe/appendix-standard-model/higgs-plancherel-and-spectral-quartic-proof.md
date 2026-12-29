@@ -10,9 +10,9 @@ $$
 $$
 and doubling $[3]_q - 3 = (q - q^{-1})^2$ immediately gives $2[3]_q - 6 = 2(q - q^{-1})^2$.
 
-For part (2), any $y_2 \in R$ satisfies $\mathrm{Tr}_2 = 3 y_2$ and $\mathrm{Tr}_4 = 3 y_2^2$, whence $\mathrm{Tr}_2^2 = (3 y_2)^2 = 9 y_2^2 = 3(3 y_2^2) = 3\,\mathrm{Tr}_4$.
+For part (2), any $y \in R$ satisfies $y + y + y = 3y$ and $y^2 + y^2 + y^2 = 3y^2$, whence $(3y)^2 = 9 y^2 = 3(3 y^2)$.
 
-For part (3), let $a := y_t^2$, $b := y_b^2$, and $c := y_\tau^2$ in $R$. Expanding the left-hand side gives
+For part (3), expanding the left-hand side gives
 $$
 7(3 a^2 + 3 b^2 + c^2) - (3 a + 3 b + c)^2 = (21 a^2 + 21 b^2 + 7 c^2) - (9 a^2 + 9 b^2 + c^2 + 18 a b + 6 a c + 6 b c) = 12 a^2 + 12 b^2 + 6 c^2 - 18 a b - 6 a c - 6 b c.
 $$
@@ -26,7 +26,7 @@ For part (4), writing $[3]_q = 3 + (q - q^{-1})^2$ from part (1) and expanding t
 $$
 [3]_q^2 - 9 = \Bigl(3 + (q - q^{-1})^2\Bigr)^2 - 9 = 6(q - q^{-1})^2 + (q - q^{-1})^4 = (q - q^{-1})^2 \Bigl(6 + (q - q^{-1})^2\Bigr).
 $$
-Finally, whenever $m_H, v, (2\lambda) \in R$ satisfy $6 m_H = [3]_q v$ and $m_H^2 = (2\lambda) v^2$, commutativity and associativity of multiplication in $R$ give
+Finally, whenever $m, v, \mu \in R$ satisfy $6 m = [3]_q v$ and $m^2 = \mu v^2$, commutativity and associativity of multiplication in $R$ give
 $$
-36\,(2\lambda)\,v^2 = 36\bigl((2\lambda) v^2\bigr) = 36 m_H^2 = (6 m_H)^2 = \bigl([3]_q v\bigr)^2 = [3]_q^2\,v^2.
+36\,\mu\,v^2 = 36\bigl(\mu v^2\bigr) = 36 m^2 = (6 m)^2 = \bigl([3]_q v\bigr)^2 = [3]_q^2\,v^2.
 $$

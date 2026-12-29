@@ -18,6 +18,11 @@
     "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared-curvature",
     "papers/quantum-observable-universe/blocks/lem-chebyshev-degree-genus"
   ],
+  "cites": [
+    "references/edwards1987-pascal",
+    "references/mactutor-al-karaji",
+    "references/mactutor-jia-xian"
+  ],
   "leanVerified": true,
   "text": "hecke-genus-curvature-proof.md",
   "provenance": "authored"

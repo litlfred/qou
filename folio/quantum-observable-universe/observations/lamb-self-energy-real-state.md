@@ -28,14 +28,13 @@ $$
 K = \int_0^\infty \frac{g(t) - g_{\mathrm{base}}(t)}{t^{5/2}}\,dt .
 $$
 
-**Conjecture.** *The moment of the real-state weight is*
-$$
-768\,K = \pi\,(95 + 192\ln 2).
-$$
+For the cut $g_{\mathrm{lit}}$ of the electron factor in its literature form, this moment is known exactly: $768\,K_{\mathrm{lit}} = \pi\,(95 + 192\ln 2)$ ([the moment of the literature cut](#prop:lamb-literature-cut-moment)). What is open is whether the real states give that same cut.
 
-Given the reduction, the conjecture is equivalent to $A_{50}^{\mathrm{SE}} = \bigl(\tfrac{139}{32} - 2\ln 2\bigr)\pi$. With the vacuum-polarisation term $\tfrac{5\pi}{48}$ it gives the whole $\alpha(Z\alpha)^5$ coefficient $\bigl(\tfrac{427}{96} - 2\ln 2\bigr)\pi$. These statements are proved over any commutative ring, with $\pi$ and $\ln 2$ as ring elements.
+**Conjecture.** *The cut built from the real states equals the literature cut: $g(t) = g_{\mathrm{lit}}(t)$ for every $t > 0$.*
 
-The weight $g$ was built from the two real-state channels alone, with no input from the literature value. At 40 significant digits it reproduces $139/32 - 2\ln 2$ to a relative $2.5\times10^{-22}$. At five sample momenta it also reproduces the electron factor $L(k)$ to $10^{-21}$. This is a numerical identity, not a proof.
+Given the reduction and the proposition, the conjecture implies $768\,K = \pi\,(95 + 192\ln 2)$ and so $A_{50}^{\mathrm{SE}} = \bigl(\tfrac{139}{32} - 2\ln 2\bigr)\pi$. With the vacuum-polarisation term $\tfrac{5\pi}{48}$ it gives the whole $\alpha(Z\alpha)^5$ coefficient $\bigl(\tfrac{427}{96} - 2\ln 2\bigr)\pi$. These algebraic steps are proved over any commutative ring, with $\pi$ and $\ln 2$ as ring elements.
+
+The weight $g$ was built from the two real-state channels alone, with no input from the literature value. It matches $g_{\mathrm{lit}}$ at 4814 values of $t$ to between $10^{-19}$ and $10^{-28}$. Its moment reproduces $139/32 - 2\ln 2$ to a relative $2.5\times10^{-22}$, and at five sample momenta it reproduces the electron factor $L(k)$ to $10^{-21}$. This is numerical agreement, not a proof. Each real-state contribution is an angular integral of a rational function over a two-body phase space, and arctangents and square roots are the expected outcome, which is the form of $g_{\mathrm{lit}}$.
 
 The reduction rests on premises that are named, not derived:
 

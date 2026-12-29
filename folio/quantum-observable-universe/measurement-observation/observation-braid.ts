@@ -15,6 +15,5 @@ export default remark({
   ],
   uses: [
     "def:observation",
-    "rem:toffoli-q-and",
   ],
 });

@@ -10,4 +10,4 @@ The case $X = Y = \varnothing$ says that multiplication $\mathrm{End}(\varnothin
 
 Several families $S_1, \dots, S_n$ are independent when, for each $i < n$, the families $S_1, \dots, S_i$ taken together are independent of $S_{i+1}$. Strands are *independent* when their families are. The definition asks nothing of the strands themselves: a line, which stands for a charge, is allowed.
 
-For semisimple categories over a field, the question when two parts of a braided category that share only the unit split off from each other goes back to Müger \cite{mueger2003} and to Drinfeld, Gelaki, Nikshych and Ostrik \cite{dgno2010}.
+For semisimple categories over a field, the question when two parts of a braided category that share only the unit split off from each other goes back to Müger \cite{mueger2003-modular} and to Drinfeld, Gelaki, Nikshych and Ostrik \cite{dgno2010}.

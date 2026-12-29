@@ -351,6 +351,22 @@
         },
         "reviewed_tree": "96d6b7993815f4bf74c41a02cdebf56281442090",
         "evidence": "Re-read on 2026-12-26 after the sign of the flavour functional in the commentary changed with the quark label (down quark on K = q). The change does not touch the statement or the proof. The narrative proof (typed crossings, difference Delta, Markov trace at z = q^3/(q^2+1), scale E_0) and the closed form m_e (q+1)(q^4+1) / (2q (q^2+1)(2q-1)) agree with QOU.ParticleInteractions.neutron_qvalue_symbolic, which states the same value multiplied by its denominator and takes the trace values as hypotheses. The changed sign agrees with decayFunctional: (q - 1/q) tr / [2]^3. Checked by the author of the edit, not by a second reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "47af1e318fc7",
+          "ts": "638950735c1f",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank6bc-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b318cbac4f8d228d46d6ffd9855a3c9fb9a2c72",
+        "evidence": "Statement now ends at the symbolic formula and trace-radical paragraph; numbers moved to rem:neutron-qvalue-comparison with approx."
       }
     ],
     "proof-rater-strategy-clarity": [

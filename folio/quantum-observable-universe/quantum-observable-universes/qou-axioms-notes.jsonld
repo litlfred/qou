@@ -16,14 +16,19 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/def-snake-identity"
+    "papers/quantum-observable-universe/blocks/def-snake-identity",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/prop-weight-model",
+    "papers/quantum-observable-universe/blocks/thm-comodule-universe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
   "cites": [
     "references/reshetikhin-turaev1990",
     "references/zhang1998",
     "references/walton-wang2016",
-    "references/bichon2003"
+    "references/bichon2003",
+    "references/noether1918",
+    "references/noether1921"
   ],
   "tags": [
     "quantum",

@@ -73,6 +73,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket proves q^w - q^-w = (q - q^-1)[w]_q at w=(m-1)p over a CommRing with q a unit, [w]_q the division-free Laurent sum; qbracket_eq_div recovers the quotient over a field. Matches the claimed factorisation; verified sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "122fa36a38c1",
+          "ts": "8708336880b4",
+          "lean": "17fd4b199335",
+          "lean_statement": "c23044f0db73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
+        "evidence": "Statement is q^w - q^-w = h[w]_q (balanced), torus_deltaQ_eq_h_qbracket; torus case in particular."
       }
     ],
     "milnor-amalgamated-flow": [

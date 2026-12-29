@@ -8,6 +8,6 @@ $$X = 1 + q^{-2}K_1^{-2} + q^{-4}K_1^{-2}K_2^{-2} + (q - q^{-1})^2\bigl(q^{-1}F_
 3. *On the colour triple $W$, with $M = m\,(q^2e_{11} + e_{22} + e_{33})$, the element $XM$ is the scalar*
 $$XM = m\,(q^2 + q^{-2} + q^{-4}) \cdot 1 .$$
 
-With $m = q^{-2/3}$ the scalar is $q^{-14/3}(1 + q^2 + q^6)$. Here $M$ plays the role of $K_{2\varepsilon_1}$, which lies outside the
+If $q = x^3$ for some $x \in R$ and $m = x^{-2}$, the scalar is $x^{-14}(1 + x^6 + x^{18})$. Here $M$ plays the role of $K_{2\varepsilon_1}$, which lies outside the
 root-lattice subalgebra; this is why the companion is carried as a separate element and no cube root of
 $q$ is assumed.

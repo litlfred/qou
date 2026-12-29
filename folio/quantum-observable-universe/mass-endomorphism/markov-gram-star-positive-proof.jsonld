@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
+  "cites": [
+    "references/grcar2011"
+  ],
   "text": "markov-gram-star-positive-proof.md",
   "provenance": "authored"
 }

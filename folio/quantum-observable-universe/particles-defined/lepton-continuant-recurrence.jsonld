@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
     "papers/quantum-observable-universe/blocks/rem-archimedean-leptons"
   ],
+  "cites": [
+    "references/singh1985"
+  ],
   "tags": [
     "lepton",
     "torus-knot",

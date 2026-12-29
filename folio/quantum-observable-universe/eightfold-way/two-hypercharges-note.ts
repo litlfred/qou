@@ -4,4 +4,5 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:eightfold-two-hypercharges",
   title: "Two hypercharges",
+  cites: ["nakano-nishijima1953", "gell-mann1956"],
 });
