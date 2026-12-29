@@ -6,8 +6,9 @@ export default remark({
   tags: ["assumptions", "scope", "beyond-standard-model"],
   interprets: "def:standard-model",
   uses: ["def:standard-model", "prop:strands-joined", "prop:further-line", "prop:fundamental-strand-degree", "prop:sm-anomalies", "prop:sm-charge", "prop:one-more-strand-symmetry"],
-  cites: ["georgi-glashow1974", "pati-salam1974", "fritzsch-minkowski1975", "frampton-glashow1987", "kobayashi-maskawa1973"],
+  cites: ["georgi-glashow1974", "pati-salam1974", "fritzsch-minkowski1975", "frampton-glashow1987", "kobayashi-maskawa1973", "artin-tate-vandenbergh1991"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Row on elliptic colour: owner Carl 2026-12-29 18:11:04Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMERYKFL3dbnf8mDwpRWxTQN) \"assume checks out then SM axioms assume non-elliptics\", after the tap 18:10:26Z \"After the elliptic check\". Provisional: drop the row if no crossing fits. Exact arithmetic at (a, b, c) = (1, 2, 3): the ring has 1, 3, 6, 10, 15, 21 states, and the only infinitesimal symmetry is the overall scaling; the quantum plane at q = 3/2 has the same sizes and three scalings." },
     { kind: "status", date: "2026-12-29", body: "Owner Carl 2026-12-29 17:45:10Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMK9PwrRiccmTFz25mMDGNN1) \"and we can then recacst the beyond the SM into check for which relations? can we recast them very mathematcally as well as the physics?\"; 17:47:30Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM42hsaC6NiUEFjcVhLwmKgf) \"formalize and write up.\" By hand, not in Lean: the matter of the Pati-Salam row from S1 (U is levels i = 1, 3 and V_R is levels j = 0, 2), 3x + 2y = 0 from the volume form of Z. Classical and only cited: the half-spinor." },
   ],
 });

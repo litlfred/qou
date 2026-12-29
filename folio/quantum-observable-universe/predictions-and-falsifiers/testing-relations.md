@@ -20,6 +20,7 @@ A decay that is seen would show a process beyond the three forces. It would not 
 | $\mathrm{SO}(10)$ | Proton decay, and a heavy partner of the neutrino | As for $\mathrm{SU}(5)$. |
 | Left and right, F6 | The boson $W_R$ | None seen, [with limits](#rem:w-r-searches) that depend on the mass of the heavy neutrino. |
 | Chiral colour | A heavy partner of the gluon that decays to two jets | None seen. Masses from $1.8$ to $6.6\;\mathrm{TeV}$ are excluded at $95\%$ confidence in the benchmark model \cite{cms2020-dijet}. |
+| Elliptic colour | Colour conserved only modulo $3$, and gluons with a mass | No sign of either. The strong force is described by exact $\mathrm{SU}(3)$ with eight massless gluons \cite{pdg2024}. |
 | A further line | A $Z'$ boson that decays to two leptons | None seen. Masses below $4.8\;\mathrm{TeV}$ are excluded for the benchmark $Z'_\chi$ \cite{atlas2019-dilepton}. The limit falls with the coupling, so a hidden line stays possible. |
 | A fourth generation | A fourth light neutrino in the decay of the $Z$ boson | The number of light neutrinos is $2.9963(74)$ \cite{janot-jadach2020}. This excludes a fourth generation with a light neutrino, not one with a heavy neutrino. |
 | Heavy neutrino mass, F10 | Double beta decay without neutrinos | None seen: a half-life above $3.8 \times 10^{26}$ years for $^{136}\mathrm{Xe}$ at $90\%$ confidence \cite{kamlandzen2024}. |
