@@ -96,8 +96,8 @@ theorem exists_hilbert_completion {A : Type u} [Ring A] [StarRing A] [Algebra �
   have dΛ : DenseRange Λ := Completion.denseRange_coe
   have iΛ : ∀ x y, inner ℂ (Λ x) (Λ y) = φ (star x * y) := fun x y => Completion.inner_coe x y
   let m : A → A →L[ℂ] H := fun a => Λ.comp ((LinearMap.mulLeft ℂ a).mkContinuous (C a) (hC a))
-  let P : A → H →L[ℂ] H := fun a => (m a).extend Λ dΛ (Completion.isUniformInducing_coe A)
-  have hP : ∀ a x, P a (Λ x) = Λ (a * x) := fun a x => (m a).extend_eq Λ dΛ (Completion.isUniformInducing_coe A) x
+  let P : A → H →L[ℂ] H := fun a => (m a).extend Λ
+  have hP : ∀ a x, P a (Λ x) = Λ (a * x) := fun a x => (m a).extend_eq dΛ (Completion.isUniformInducing_coe A) x
   have ext : ∀ T T' : H →L[ℂ] H, (∀ x, T (Λ x) = T' (Λ x)) → T = T' := fun T T' h =>
     ContinuousLinearMap.coeFn_injective (dΛ.equalizer T.continuous T'.continuous (funext h))
   have adj : ∀ a, P (star a) = ContinuousLinearMap.adjoint (P a) := fun a => ext _ _ fun x => by

@@ -29,7 +29,7 @@ variable {X Y Z : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [TopologicalS
   [TopologicalSpace Z] [ChartedSpace ℂ Z]
 
 /-- The map `f` in the charts at `p` and `f p`. -/
-def inCharts (f : X → Y) (p : X) (z : ℂ) : ℂ := chartAt ℂ (f p) (f ((chartAt ℂ p).symm z))
+noncomputable def inCharts (f : X → Y) (p : X) (z : ℂ) : ℂ := chartAt ℂ (f p) (f ((chartAt ℂ p).symm z))
 
 /-- **Antiholomorphic maps:** in the charts at `p` and `f p` the conjugate of `f` is complex differentiable at `p`. -/
 def Antiholo (f : X → Y) : Prop :=
@@ -54,10 +54,12 @@ theorem antiholo_comp {f : X → Y} {g : Y → Z} :
   have hd : ∀ {A B : Type _} [TopologicalSpace A] [ChartedSpace ℂ A] [TopologicalSpace B] [ChartedSpace ℂ B] {h : A → B},
       MDifferentiable 𝓘(ℂ) 𝓘(ℂ) h → ∀ p, DifferentiableAt ℂ (inCharts h p) (chartAt ℂ p p) := fun hh p => by
     have := ((mdifferentiableAt_iff _ _).1 (hh p)).2
-    simpa only [mfld_simps, differentiableWithinAt_univ] using this
+    simp only [mfld_simps, differentiableWithinAt_univ] at this
+    exact this
   have hd' : ∀ {h : Y → Z}, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) h → ∀ p, DifferentiableAt ℂ (inCharts h p) (chartAt ℂ p p) := fun hh p => by
     have := ((mdifferentiableAt_iff _ _).1 (hh p)).2
-    simpa only [mfld_simps, differentiableWithinAt_univ] using this
+    simp only [mfld_simps, differentiableWithinAt_univ] at this
+    exact this
   have hconj : ∀ {k : ℂ → ℂ} {z : ℂ}, DifferentiableAt ℂ k (conj z) →
       DifferentiableAt ℂ (fun w => conj (k (conj w))) z := fun {k z} hk => by
     have := _root_.DifferentiableAt.conj_conj hk
@@ -68,7 +70,8 @@ theorem antiholo_comp {f : X → Y} {g : Y → Z} :
       hconj (k := fun w => conj (inCharts g (f p) w)) (by rw [Complex.conj_conj, hv]; exact hg.2 (f p))
     have h2 : DifferentiableAt ℂ (inCharts (g ∘ f) p) (chartAt ℂ p p) :=
       (h1.comp (chartAt ℂ p p) (hf.2 p)).congr_of_eventuallyEq ((hc hf.1 p).trans (Eventually.of_forall fun z => by simp))
-    simpa only [mfld_simps, differentiableWithinAt_univ] using h2
+    simp only [mfld_simps, differentiableWithinAt_univ]
+    exact h2
   · have h1 : DifferentiableAt ℂ (fun w => conj (inCharts g (f p) (conj w))) (conj (inCharts f p (chartAt ℂ p p))) :=
       hconj (k := inCharts g (f p)) (by rw [Complex.conj_conj, hv]; exact hd' hg (f p))
     exact (h1.comp (chartAt ℂ p p) (hf.2 p)).congr_of_eventuallyEq ((hc hf.1 p).mono fun z hz => by simp [hz])

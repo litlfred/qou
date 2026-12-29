@@ -70,25 +70,30 @@ theorem exists_unitary_basis {G : Type*} [Group G] [TopologicalSpace G] [IsTopol
         refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
         simp [F, mul_comm]
       re_inner_nonneg := fun v => by
-        rw [hB]; exact integral_nonneg (h0 v)
+        erw [hB]; exact integral_nonneg (h0 v)
       add_left := fun u v w => by
         rw [← integral_add (hi u w) (hi v w)]
         refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
-        simp [F, add_mul, Finset.sum_add_distrib]
+        have e : ρ g⁻¹ (u + v) = ρ g⁻¹ u + ρ g⁻¹ v := map_add _ _ _
+        simp [F, e, add_mul, Finset.sum_add_distrib]
       smul_left := fun v w c => by
         rw [← integral_const_mul]
         refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
-        simp [F, Finset.mul_sum, mul_assoc]
+        have e : ρ g⁻¹ (c • v) = c • ρ g⁻¹ v := map_smul _ _ _
+        simp [F, e, Finset.mul_sum, mul_assoc]
       definite := fun v h => by
-        rw [hB, Complex.ofReal_eq_zero] at h
+        erw [hB] at h
+        rw [Complex.ofReal_eq_zero] at h
         have h1 := (Continuous.ae_eq_iff_eq μ (hcr v) continuous_const).1 ((integral_eq_zero_iff_of_nonneg (h0 v)
           ((hcr v).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))).1 h)
         have h2 := congrFun h1 1
         funext i
         have h3 := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => Complex.normSq_nonneg _).1 h2 i (Finset.mem_univ i)
-        simpa using Complex.normSq_eq_zero.1 h3 }
+        have h4 : ρ 1⁻¹ v i = 0 := Complex.normSq_eq_zero.1 h3
+        rw [inv_one, map_one] at h4
+        exact h4 }
   letI n1 : NormedAddCommGroup (Plain ι) := @InnerProductSpace.Core.toNormedAddCommGroup ℂ (Plain ι) _ _ _ core
-  letI n2 : InnerProductSpace ℂ (Plain ι) := InnerProductSpace.ofCore core
+  letI n2 : InnerProductSpace ℂ (Plain ι) := InnerProductSpace.ofCore core.toCore
   have hinner : ∀ v w : Plain ι, inner ℂ v w = ∫ g, F v w g ∂μ := fun _ _ => rfl
   let b : OrthonormalBasis ι ℂ (Plain ι) := (stdOrthonormalBasis ℂ (Plain ι)).reindex
     (Fintype.equivOfCardEq ((Fintype.card_fin _).trans (Module.finrank_fintype_fun_eq_card ℂ)))
