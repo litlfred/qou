@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
     "papers/quantum-observable-universe/blocks/prop-weight-model"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value_items",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value_full",
   "text": "universe-with-given-loop-value-proof.md",
   "provenance": "authored"
 }

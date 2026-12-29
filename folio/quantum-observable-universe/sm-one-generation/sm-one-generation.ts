@@ -31,7 +31,7 @@ export default chapter({
     section({
       title: "Nothing missing, nothing extra",
       label: "sec:sm-og-complete",
-      blocks: ["sm-constituents-complete", "sm-constituents-complete-proof", "sm-constituents-scope"],
+      blocks: ["sm-constituents-complete", "sm-constituents-complete-proof", "sm-constituents-scope", "sm-new-observations"],
     }),
     section({
       title: "In this paper",

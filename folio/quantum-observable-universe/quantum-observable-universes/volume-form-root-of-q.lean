@@ -8,7 +8,7 @@ LaTeX label: `thm:volume-form-root-of-q`
 
 set_option autoImplicit false
 
-open CategoryTheory MonoidalCategory MathlibExt.StrandRootOfQ
+open CategoryTheory MonoidalCategory CategoryTheory.StrandRootOfQ
 
 namespace QOU.QuantumObservableUniverses
 

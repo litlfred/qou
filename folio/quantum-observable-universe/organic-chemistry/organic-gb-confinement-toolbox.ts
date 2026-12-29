@@ -22,6 +22,7 @@ export default theorem({
     "baeyer1885",
     "huckel1931",
     "woodward-hoffmann1969",
+    "fukui1952",
   ],
   computation: {
     engine: "mpmath",

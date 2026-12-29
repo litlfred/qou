@@ -14,6 +14,10 @@
     }
   ],
   "container-title": "Physical Review",
+  "volume": "109",
+  "issue": "5",
+  "page": "1860-1862",
+  "DOI": "10.1103/PhysRev.109.1860.2",
   "issued": {
     "date-parts": [
       [
@@ -21,9 +25,6 @@
       ]
     ]
   },
-  "volume": "109",
-  "page": "1860",
-  "DOI": "10.1103/PhysRev.109.1860.2",
   "URL": "https://doi.org/10.1103/PhysRev.109.1860.2",
-  "note": "Authors, volume, page, year and DOI checked against the INSPIRE-HEP record 9165, 2026-12-29."
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read. That the preprint is dated 16 September 1957, the same day as that of feynman-gellmann1958, and that the two were independent, is from arXiv:1812.11629."
 }

@@ -36,7 +36,7 @@
   "defines": [
     "quantum-observable-universe"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.ObservableUniverse",
+  "leanRef": "qou:QOU.Core.FunctorialModels.NoetherUniverse",
   "text": "quantum-observable-universe.md",
   "provenance": "authored"
 }

@@ -4,7 +4,7 @@ Each :refterm[beta decay]{#beta-decay-skein} applies the Skein relation at one c
 
 Each smoothing $L_0^{\pm}$ contributes:
 - One charged lepton ($e^- = \sigma_0\sigma_1\sigma_0$, or $e^+$, its mirror word with dual strand weights by [antiparticle](#def:antiparticle)) with lepton number $\pm 1$.
-- One :refterm[neutrino]{#neutrino-knot} or antineutrino ($\nu_e$, one strand with framing $+1$, or $\nu_e^{\sigma}$, its mirror with framing $-1$ and dual strand weights) with lepton number $\mp 1$.
+- One :refterm[neutrino]{#neutrino-knot} or antineutrino ($\nu_e$, one strand with framing $+1$, or $\nu_e^{\sigma}$, the dual strand, drawn as its mirror with framing $-1$) with lepton number $\mp 1$.
 
 The net lepton number of each $L_0^{\pm}$ pair is zero.
 
@@ -46,7 +46,7 @@ The carrier is the **braid word**, not the knot type. This is forced:
 $L$ cannot factor
 through the unframed knot type, since the mirror must move the carrier and the
 unknot is amphichiral. It is also the convention of
-[Crossing reversal is the word part of the antiparticle](#prop:antiparticle-crossing-reversal), which takes the mirror to be
+[Crossing reversal gives the mirror picture of the antiparticle](#prop:antiparticle-crossing-reversal), which takes the mirror to be
 $\sigma_i \mapsto \sigma_i^{-1}$ on braid words, records that it
 *preserves the knot type*, and notes that it agrees with braid inversion on traces.
 
@@ -90,7 +90,7 @@ route are untouched, and what the refutation locates is that $L$ must come from
 data the writhe does not carry --- the framing or the smoothing history, not the
 crossing sum.
 
-**The antiparticle moves the word.** Under [antiparticle](#def:antiparticle) the antilepton is the mirror of the lepton's word with the dual strand weights, so the mirror pairs in the paragraphs above are the words of a lepton and its antilepton, and the word separates them by its orientation. The refutation of $L = \mathrm{sign}(w)$ above does not depend on this and still stands. The weights are data the writhe does not carry, of the kind the refutation calls for.
+**The antiparticle is told by the strand, not by the word.** The [antiparticle](#def:antiparticle) keeps the sign of every crossing and has the dual strand weights, so a lepton and its antilepton have the same writhe. The mirror pairs in the paragraphs above are a lepton's word and the mirror picture of its antilepton, and only in that picture does the orientation of the word separate them. The refutation of $L = \mathrm{sign}(w)$ above does not depend on this and still stands. The weights are data the writhe does not carry, of the kind the refutation calls for.
 
 **Individual lepton assignments.**
 

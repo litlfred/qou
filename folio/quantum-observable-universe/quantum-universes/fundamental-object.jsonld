@@ -42,7 +42,7 @@
     "volume-form-chain",
     "vacuum-algebra"
   ],
-  "leanRef": "qou:MathlibExt.FundamentalStrand",
+  "leanRef": "qou:MathlibExt.Noether.FundamentalStrand",
   "text": "fundamental-object.md",
   "leanSource": "fundamental-object.lean",
   "provenance": "authored"

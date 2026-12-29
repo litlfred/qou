@@ -3,6 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:yang-mills-twisted",
   title: "The Yang–Mills equation for a twisted trace",
+  cites: ["yang-mills1954", "shaw1956thesis"],
   lean: { ref: "qou:QOU.Core.TwistedYangMills.equation_of_motion" },
   proofs: ["prf:yang-mills-twisted"],
   uses: ["def:categorical-action", "prop:variational-equations"],

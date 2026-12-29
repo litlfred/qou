@@ -11,6 +11,7 @@ import { remark } from "../../schema/builders";
 // above in the same section, which is the `-interpretation` convention here.
 export default remark({
   label: "rem:spectral-decomposition-qvalue-interpretation",
+  cites: ["shen1988"],
   title:
     "Torus knots on $\\Sigma_4$ as a self-dual basis: why the $Q$-value decomposition is exact and terminates at degree $2$",
   interprets: "cor:spectral-decomposition-qvalue",
