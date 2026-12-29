@@ -94,11 +94,11 @@ Three narrow obstructions do bite:
    ([Kashaev volume--density](#rem:kashaev-volume-density)).
    Hyperbolic geometry requires conformal structure on
    $\mathbb{CP}^1$ and metric completion of a universal cover
-   — neither is native to $\mathbf{No}$. A surreal
-   reformulation is proposed in
-   [Kashaev surreal reformulation](#conj:kashaev-surreal),
-   but it **trades** the hyperbolic-volume problem for an
-   asymptotic-surreal problem rather than solving it.
+   — neither is native to $\mathbf{No}$. The
+   volume conjecture can be stated as
+   [an identity at infinite indices](#prop:kashaev-standard-part),
+   but that form is equivalent to the limit, and the hyperbolic
+   volume on the other side stays a real number.
 
 3. **Classical limit $q \to 1$**, interpreted as a topological
    limit ([classical limit functor](#def:classical-limit-functor)).

@@ -154,3 +154,62 @@ Borel singularity is a period of the A-polynomial. The table of §4 is otherwise
 Borel transform continues holomorphically up to that position, that it is singular there, that (b)
 is not reached, and the value 3 of the Stokes constant are not proved here. The identification of
 the integral from `α` with the volume of a cone-manifold is cited, not proved in Lean.
+
+## 6. The singularity and the constant 3 are proved (2026-12-28, bean `qou-3jgd`)
+
+The open rows of the table in §4 are now theorems. Paper: `thm:figure-eight-borel-singularity`. Lean:
+`QOU/Transcendental/QCalculus/FigureEightResurgence.lean` and its folder, theorem
+`figureEight_borel_singularity`, with no `sorry` and only the three standard axioms.
+
+**Literature.** Garoufalidis, Gu and Mariño (arXiv 2007.10190, 2012.00062) conjectured the resurgent
+structure. Fantini and Wheeler (arXiv 2410.20973) proved Borel summability for `4₁` and `5₂` with steepest
+descent contours. The route here is different: three sectors, given by the state integral itself and by the
+`q`-series, and Cauchy's formula on their boundary.
+
+**Normalisation.** The variable is `t = b²`, and `J₀(√t) e^{V/(2πt)} ~ ∑ cₙ (−t)ⁿ`. The Borel transform is
+`B(ζ) = ∑ c_{n+1} ζⁿ/n!`, and the first singularity is at `V/π`. In the variable `ħ = 2πt` of §3 this is
+`2V`, the gap `2 Vol(4₁)` of (a).
+
+| Piece of §4 | Status |
+|---|---|
+| Holomorphic until (a) | proved: `B` is holomorphic on `|ζ| < V/π` |
+| (b) is not reached on the principal sheet | proved: the point `V` in `ħ` lies inside the disc where `B` is holomorphic |
+| (c) lies beyond (a) | proved in the form needed: on `|ζ − V/π| < V/π` the only singular part is the one at `V/π` |
+| Stokes constant at (a) | proved: exactly `3` |
+| Leading coefficient | proved: `c₀ = 3^{−1/4}` |
+
+**Why 3.** On the positive axis the two right-hand sectors give `i(J₀ + J₋₁)` and its complex conjugate
+`−i(J₀ + J₁)`. Their difference is `i(2J₀ + J₁ + J₋₁)`, and the `q`-difference equation at the symmetric
+point says `J₁ + J₋₁ = J₀`.
+
+**What stays open.** The further singularities are treated in §7. The identification of the whole matrices `S^±(q)`
+with Stokes data (GGM Conjecture 10) and the knot `5₂` stay open.
+
+No measured value is used, and no prediction changes.
+
+## 7. All singularities (2026-12-28, bean `qou-b5s2`)
+
+Paper: `thm:figure-eight-borel-all-singularities`. Lean:
+`QOU/Transcendental/QCalculus/FigureEightResurgence/AllSingularities.lean`, theorem `figureEight_borel_singularities`,
+with no `sorry` and only the three standard axioms.
+
+**Literature.** Garoufalidis, Gu and Mariño (arXiv 2007.10190, 2012.00062) found the two towers of singularities and
+the integer constants numerically. Fantini and Wheeler (arXiv 2410.20973) computed the Stokes matrices with steepest
+descent contours. The route here uses the `q`-difference equation and Cauchy's formula.
+
+**Result.** With `1 − 1/S⁺₁₁ = ∑ pₙ qⁿ = −8q − 73q² − 638q³ − …` and `−S⁺₂₁/S⁺₁₁ = ∑ sₙ qⁿ = 9q + 75q² + 642q³ + …`,
+
+`B(ζ) = H_N(ζ) + (1/2π) (3 Φ(V/π − ζ) + ∑_{n ≤ N} (i pₙ Φ(ζ − 2πin) + sₙ Φ(V/π + 2πin − ζ)))`,
+
+where `H_N` is holomorphic for `−3 < Im ζ < 2π(N+1)`, and `Φ` is holomorphic on `ℂ ∖ (−∞, 0]` with
+`Φ(δ) = c₀/δ + B(δ) log δ` near `0`, up to a holomorphic function.
+
+| Step | Lean |
+|---|---|
+| Exact relation on the imaginary axis | `state_stokes`, `sec_stokes` |
+| The quotients are convergent integer power series | `stokes_ratio` |
+| First constants, over any commutative ring | `QCalculus.FigureEightStokesQSeries.four_jumps` |
+| One function on the slit plane | `Complex.CauchyHeine.laplace_slit` |
+| General theorem on a triple of sectors | `Complex.CauchyHeine.exists_further_singularities` |
+
+**What stays open.** The continuation across the rays, the second column of `S⁺(q)`, and the knot `5₂`.

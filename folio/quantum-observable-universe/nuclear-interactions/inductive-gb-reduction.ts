@@ -16,5 +16,5 @@ export default proposition({
   lean: { ref: "qou:QOU.Interactions.inductive_gb_reduction_bound",
     validation: "not_checked",
   },
-  uses: ["def:derived-atom"],
+  uses: ["def:derived-atom", "prop:separated-support-count"],
 });

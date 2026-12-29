@@ -9,12 +9,8 @@ Bean `qou-kwoa`, the `q`-part: the determinant side of **Geck–Pfeiffer 7.2.6**
     Ref: [geckpfeiffer2000] Geck–Pfeiffer, *Characters of Finite Coxeter Groups and
     Iwahori–Hecke Algebras*, Thm 7.2.6.
 
-**The citation stays, and its role changes.** In `QOU.MathlibExt.WenzlSchurElement` the
-Geck–Pfeiffer criterion is carried as `SchurElementCriterion`, a hypothesis **class with no
-instance** — the theorem is *assumed*. What is proved below is the determinant half of that
-theorem, so for the split semisimple case the citation becomes an **attribution** rather than
-a load-bearing assumption. Geck and Pfeiffer proved it first; a Lean proof does not change
-that, and every declaration here says so.
+What is proved below is the determinant half of that theorem, for a split semisimple algebra.
+The citation is an **attribution**: Geck and Pfeiffer proved it first.
 
 ## The observation this file is built on
 
@@ -37,26 +33,15 @@ determinant side of the symmetrizing case at the same time.
 * `weightedGram_det` — the determinant, for any weights.
 * `weightedGram_det_ne_zero_iff` — it is nonzero **iff every weight is nonzero**. With
   `c_λ = 1/s_λ` this reads *"the Gram of `τ` is nondegenerate iff every Schur element is
-  nonzero"*, which is exactly the equivalence `SchurElementCriterion` currently assumes.
+  nonzero"*.
 * `weightedGram_regular` — the regular trace is the `c_λ = d_λ` case, so the merged result is
   recovered rather than duplicated.
 
-## What is NOT proved, and what still stands between here and the criterion
+## What is not here
 
-Two algebra-specific facts, neither of which this file touches:
-
-1. **That `H_n(q)` carries the canonical symmetrizing trace `τ` at all**, with
-   `τ(T_w) = δ_{w,1}`. Mathlib has no symmetric-algebra theory — there is no occurrence of
-   the word *symmetrizing* anywhere in it — and the corpus has none either.
-2. **That `τ`'s weights are `1/s_λ` for the Wenzl Schur element** formalised in
-   `QOU.MathlibExt.WenzlSchurElement.schurElement`. That identification *is* the content of
-   the Schur element and is where the `q`-dependence enters.
-
-Until both land, `SchurElementCriterion` stays a cited class and must not be given an
-instance. **In particular the shortcut of discharging it from `heckeWedderburn`** — legal,
-since semisimplicity is separately available — **is refused**: the implication would hold
-with the Schur elements doing no work at all, which would misrepresent a Wedderburn result as
-a Schur-theoretic one.
+That `H_n(q)` carries the symmetrizing trace `τ(T_w) = δ_{w,1}`
+(`HeckeTemperleyLieb.TauStructureConstants`), and that `H_n(q)` is semisimple exactly when its
+Schur elements are units (`BraidKnotOctonion.SchurElementSemisimple`).
 -/
 
 namespace MathlibExt
@@ -179,13 +164,9 @@ theorem weightedGram_det_explicit (c : ι → K) :
 
 /-- **The Gram of a weighted trace is nondegenerate exactly when no weight vanishes.**
 
-This is the equivalence that `QOU.MathlibExt.WenzlSchurElement.SchurElementCriterion` carries
-as a cited hypothesis. Instantiated at the canonical symmetrizing trace, where `c_λ = 1/s_λ`
+Instantiated at the canonical symmetrizing trace, where `c_λ = 1/s_λ`
 and `1/s ≠ 0 ↔ s ≠ 0` over a field, it reads: *the Gram of `τ` is nondegenerate iff every
-Schur element is nonzero* — [geckpfeiffer2000] Thm 7.2.6.
-
-**It is not yet an instance of that class**, and must not be made one: see the module
-docstring for the two algebra-specific facts still missing. -/
+Schur element is nonzero* — [geckpfeiffer2000] Thm 7.2.6. -/
 theorem weightedGram_det_ne_zero_iff [IsDomain K] (c : ι → K) [∀ i, Nonempty (J i)] :
     (weightedGram (J := J) c).det ≠ 0 ↔ ∀ i, c i ≠ 0 := by
   rw [weightedGram_det (J := J), Finset.prod_ne_zero_iff]

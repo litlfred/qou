@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-algebra-at-two-counts-flags"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.iwahori_gl3_f2_psl27_hurwitz_and_local_patch_gap",
+  "leanRef": "qou:QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.hecke_algebra_at_two_every_item",
   "text": "hecke-algebra-at-two-counts-flags-proof.md",
   "provenance": "authored"
 }

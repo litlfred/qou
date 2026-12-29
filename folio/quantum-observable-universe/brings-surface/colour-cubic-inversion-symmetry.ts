@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:colour-cubic-inversion-symmetry",
-  title: "The colour cubic under inversion of the spacetime ratio",
+  title: "The colour cubic under inversion of the pair ratio",
   lean: { ref: "qou:QOU.EightfoldWay.QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals.colorCubic_cleared_palindromic_lift_and_reciprocal_quotient" },
   proofs: ["prf:colour-cubic-inversion-symmetry"],
   uses: ["prop:color-elliptic"],

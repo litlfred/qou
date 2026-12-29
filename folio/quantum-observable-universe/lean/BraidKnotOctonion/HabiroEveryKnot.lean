@@ -19,7 +19,7 @@ on the unknot. For every knot:
 unity of order `r` the values for `N` and `r - N` agree (`MathlibExt.HabiroKnot.colouredJones_symm`). By
 `QCalculus.CyclotomicInterpolation.exists_cyclotomic_expansion` these two properties give the expansion.
 
--- Ref: [habiro2008] Habiro, "A unified Witten–Reshetikhin–Turaev invariant for integral homology spheres", Theorem 3.1
+-- Ref: [habiro2008] Habiro, "A unified Witten–Reshetikhin–Turaev invariant for integral homology spheres", Section 6.2, formula (6.5)
 -/
 
 set_option autoImplicit false

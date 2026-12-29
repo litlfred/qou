@@ -1,3 +1,4 @@
+import Mathlib.Algebra.DirectSum.Decomposition
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Module.Submodule.Range
 import Mathlib.Data.Nat.Factorial.Basic
@@ -120,5 +121,53 @@ theorem proj_solution (Δ p : V →ₗ[R] V) (hcomm : ∀ v, p (Δ v) = Δ (p v)
   have := (exists_unique Δ (p u₀)).unique ⟨by simp [hu0], hsol⟩
     ⟨expSol_zero Δ (p u₀), expSol_isSolution Δ (p u₀)⟩
   exact congrFun this n
+
+/-! ### Every item of the proposition in one statement -/
+
+section Graded
+
+variable {ι : Type*} [DecidableEq ι] (W : ι → Submodule R V) [DirectSum.Decomposition W]
+
+/-- The projection onto a summand commutes with an operator that preserves every summand. -/
+theorem decompose_comm (Δ : V →ₗ[R] V) (h : ∀ j, ∀ v ∈ W j, Δ v ∈ W j) (j : ι) (v : V) :
+    DirectSum.decompose W (Δ v) j = Δ.restrict (h j) (DirectSum.decompose W v j) := by
+  induction v using DirectSum.Decomposition.inductionOn W with
+  | zero => simp
+  | @homogeneous i m =>
+    apply Subtype.ext
+    rw [LinearMap.restrict_coe_apply]
+    by_cases e : i = j
+    · subst e
+      rw [DirectSum.decompose_of_mem_same W (h i m m.2), DirectSum.decompose_of_mem_same W m.2]
+    · rw [DirectSum.decompose_of_mem_ne W (h i m m.2) e, DirectSum.decompose_of_mem_ne W m.2 e, map_zero]
+  | add a b ha hb => rw [map_add, DirectSum.decompose_add, DirectSum.add_apply, ha, hb,
+      DirectSum.decompose_add, DirectSum.add_apply, map_add]
+
+/-- **Every item of `prop:q-heat-equation-unique`.** (1) Over a commutative ring, the equation `∂ₜ u = -Δ u` has exactly one
+divided-power solution with `u(0) = u₀`, namely `uₙ = (-Δ)ⁿ u₀`; if every `n!` is a unit, it has exactly one ordinary power series
+solution. (2) If `V` is the direct sum of submodules `V_j` with `Δ V_j ⊆ V_j`, each projection `π_j` commutes with `Δ`, and the
+component `π_j u` of the solution is the solution in `V_j` with initial datum `π_j u₀`: its coefficients are `(-Δ|_{V_j})ⁿ (π_j u₀)`. -/
+theorem q_heat_equation_unique_every_item (Δ : V →ₗ[R] V) :
+    (∀ u₀ : V, (∃! u : ℕ → V, u 0 = u₀ ∧ IsSolution Δ u) ∧ (∀ u : ℕ → V, u 0 = u₀ → IsSolution Δ u → ∀ n, u n = ((-Δ) ^ n) u₀) ∧
+      ((∀ n : ℕ, IsUnit (n.factorial : R)) → ∃! c : ℕ → V, c 0 = u₀ ∧ ∀ n : ℕ, ((n : R) + 1) • c (n + 1) = -Δ (c n))) ∧
+    ∀ h : ∀ j, ∀ v ∈ W j, Δ v ∈ W j, ∀ j,
+      (∀ v, (DirectSum.decompose W (Δ v) j : V) = Δ (DirectSum.decompose W v j)) ∧
+      ∀ (u₀ : V) (u : ℕ → V), u 0 = u₀ → IsSolution Δ u →
+        IsSolution (Δ.restrict (h j)) (fun n => DirectSum.decompose W (u n) j) ∧
+        ∀ n, DirectSum.decompose W (u n) j = ((-Δ.restrict (h j)) ^ n) (DirectSum.decompose W u₀ j) := by
+  have uni : ∀ {M : Type _} [AddCommGroup M] [Module R M] (D : M →ₗ[R] M) (u : ℕ → M), IsSolution D u → ∀ n, u n = ((-D) ^ n) (u 0) :=
+    fun D u hu n => congrFun ((exists_unique D (u 0)).unique ⟨rfl, hu⟩ ⟨expSol_zero D (u 0), expSol_isSolution D (u 0)⟩) n
+  refine ⟨fun u₀ => ⟨exists_unique Δ u₀, fun u h0 hu n => h0 ▸ uni Δ u hu n, fun hf => exists_unique_ordinary hf Δ u₀⟩,
+    fun h j => ⟨fun v => ?_, fun u₀ u h0 hu => ?_⟩⟩
+  · rw [decompose_comm W Δ h, LinearMap.restrict_coe_apply]
+  · have hs : IsSolution (Δ.restrict (h j)) (fun n => DirectSum.decompose W (u n) j) := by
+      funext n
+      have h1 : u (n + 1) = -Δ (u n) := congrFun hu n
+      change DirectSum.decompose W (u (n + 1)) j = _
+      rw [h1, DirectSum.decompose_neg]
+      exact (DFinsupp.neg_apply _ _).trans (congrArg Neg.neg (decompose_comm W Δ h j (u n)))
+    exact ⟨hs, fun n => by rw [← h0]; exact uni _ _ hs n⟩
+
+end Graded
 
 end QOU.QHeatEquation

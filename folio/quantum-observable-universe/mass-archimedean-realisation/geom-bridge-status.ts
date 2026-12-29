@@ -7,5 +7,6 @@ export default remark({
   tags: ["geom", "non-abelian-stokes", "open-problem", "bring-surface"],
   uses: [
     "prop:crossed-module-euler-characteristic",
+    "prop:borromean-markov-trace-closed-form",
   ],
 });

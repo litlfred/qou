@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-strand-pair-submodules"
   ],
-  "leanRef": "qou:MathlibExt.QuantumTensorSquare.stable_iff",
+  "leanRef": "qou:MathlibExt.QuantumTensorSquare.strand_pair_submodules_every_item",
   "text": "strand-pair-submodules-proof.md",
   "provenance": "authored"
 }

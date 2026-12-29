@@ -15,7 +15,6 @@ export default example({
     "def:quantum-observable-universe",
     "thm:descartes",
     "rem:brings-is-qou-passage",
-    "prop:vacuum-state",
   ],
   authorNotes: [
     {
@@ -29,6 +28,12 @@ export default example({
       date: "2026-12-11",
       body:
         "Result-completeness drain, fix round 2 (vol3): the example now says it is conditional, like item 2 of thm:descartes, on the existence of the Bring QOU (rem:brings-is-qou-passage, added to uses) and on the lifting hypothesis.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body:
+        "Step 4 claimed that preserving the Haar state makes the morphism unique. That is false: conjugation by a torus point preserves the Haar state and is not the identity (QOU.AlgebraicSubstrate.OqSU2.FundamentalMaps.gaugeConj_zeroWeight, gaugeConj_ne_id). The example now lists all morphisms. Bean qou-olms.",
     },
   ],
 });

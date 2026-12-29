@@ -28,7 +28,7 @@
     "skew-form",
     "galerkin"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.SkewAdvection.skewC_energy",
+  "leanRef": "qou:QOU.FluidDynamics.SkewAdvection.skew_symmetrised_advection",
   "text": "skew-symmetrised-advection.md",
   "provenance": "authored"
 }

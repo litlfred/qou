@@ -4,13 +4,14 @@ export default proposition({
   label: "prop:singlet-criterion",
   title: "The singlet criterion",
   proofs: ["prf:singlet-criterion"],
-  lean: { ref: "qou:MathlibExt.MixedInvariants.exists_invariant_iff",
+  lean: { ref: "qou:MathlibExt.MixedInvariants.singlet_criterion_every_item",
     validation: "not_checked",
   },
   uses: [],
   cites: ["fulton-harris1991"],
   tags: ["eightfold-way", "colour", "triality", "invariants"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: MathlibExt.MixedInvariants.singlet_criterion_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21205." },
     {
       kind: "status",
       date: "2026-12-27",

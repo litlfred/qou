@@ -1,0 +1,134 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-28T06:05:20.190839+00:00",
+  "commitSha": "282089f80afa881701b183196b7ad8f929ad3913",
+  "assertions": [
+    {
+      "name": "M_at_phi0_is_the_colour_free_projector",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "exact integers"
+    },
+    {
+      "name": "phi0_is_critical_for_the_second_part",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "exact integers"
+    },
+    {
+      "name": "hessians_commute",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "exact integers"
+    },
+    {
+      "name": "orbit_directions_are_flat",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "exact integers"
+    },
+    {
+      "name": "all_other_directions_rise_for_small_kappa",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "exact integers"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 17,
+  "computation": "colour-free-condensate",
+  "scriptFile": "colour_free_condensate_probe.py",
+  "scriptHash": "c6b6eda554e4",
+  "scriptCommitSha": "282089f80afa881701b183196b7ad8f929ad3913",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/colour_free_condensate_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/colour_free_condensate_probe.py"
+  },
+  "description": "Hessian of an SO(10)-invariant quartic on the 210 at the projector onto colour-free strand sets, in integers.",
+  "contentBlock": "rem:colour-free-condensate-potential",
+  "data": {
+    "dim_field": 210,
+    "dim_orbit": 30,
+    "dim_stabiliser": 15,
+    "coefficient_of_phi_squared": "1152/5",
+    "flat_directions_beyond_the_orbit_at_kappa_zero": 36,
+    "kappa_max": "5/2304",
+    "kappa_bounded_below": "5/6912",
+    "hessian_table": [
+      {
+        "first_part": "0",
+        "second_part": "-576",
+        "multiplicity": 36
+      },
+      {
+        "first_part": "0",
+        "second_part": "0",
+        "multiplicity": 30
+      },
+      {
+        "first_part": "1",
+        "second_part": "-864",
+        "multiplicity": 24
+      },
+      {
+        "first_part": "2",
+        "second_part": "-1152",
+        "multiplicity": 1
+      },
+      {
+        "first_part": "2",
+        "second_part": "-576",
+        "multiplicity": 54
+      },
+      {
+        "first_part": "2",
+        "second_part": "-288",
+        "multiplicity": 56
+      },
+      {
+        "first_part": "2",
+        "second_part": "576",
+        "multiplicity": 8
+      },
+      {
+        "first_part": "2",
+        "second_part": "4608/5",
+        "multiplicity": 1
+      }
+    ]
+  },
+  "caveats": [
+    "A strict local minimum up to SO(10). That it is the absolute minimum is not shown."
+  ],
+  "q0Anchor": "independent",
+  "arithmetic": "integers"
+}

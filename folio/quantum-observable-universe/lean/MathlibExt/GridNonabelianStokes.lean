@@ -19,7 +19,7 @@ limit and no hypothesis on `G` or on the edge elements.
 This is the finite form of the Stokes theorem for the multiplicative integral, whose limit form is
 `SurfaceStokes.stokes_surface`. In a commutative group it says that the surface-ordered product is
 the path-ordered one (`boundary_eq_prod`), the step used in the proof of
-`conj:mi-sw-abelianisation` for a Cartan-valued connection. The limit is not taken here.
+`prop:mi-sw-abelianisation` for a Cartan-valued connection. The limit is not taken here.
 
 ## References
 - [yekutieli2015] the non-abelian Stokes theorem for multiplicative integrals

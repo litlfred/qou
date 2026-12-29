@@ -29,7 +29,7 @@
     "loop-value",
     "fibre-functor"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.channel_ranks",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.channel_ranks_items",
   "text": "channel-ranks.md",
   "leanSource": "channel-ranks.lean",
   "provenance": "authored"

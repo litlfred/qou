@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:07:31.117090+00:00",
-  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "computedAt": "2026-12-27T14:45:54.977329+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_f6_lr_hypercharge_embedding",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 25,
   "computation": "electroweak-f6-f7-running-bridge",
   "scriptFile": "electroweak_f6_f7_running_bridge_probe.py",
   "scriptHash": "51d9e4fadb98",
-  "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
+  "scriptCommitSha": "5f6ace0bba4a36011e3fefe8ddd876e07624b49d",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -217,8 +217,8 @@
           "N_Delta": 0,
           "detGap": "630.0000000",
           "exact_unification_alpha_U_inv": "46.3502830196721109399075500770",
-          "exact_unification_log10_MR_GeV": "10.685977743146309532",
-          "exact_unification_log10_MU_GeV": "16.724087916100332135",
+          "exact_unification_log10_MR_GeV": "10.685977743066699839",
+          "exact_unification_log10_MU_GeV": "16.724087916020722443",
           "kashaev_uU_sin2_theta_W": "0.211363549666151242802776873127",
           "kashaev_uU_t_IR_GQW": "4.4729880087628271648",
           "kashaev_uU_t_UV_GQW": "0.35578680963910988124"
@@ -230,8 +230,8 @@
           "N_Delta": 0,
           "detGap": "570.0000000",
           "exact_unification_alpha_U_inv": "45.7263663040767015939921042477",
-          "exact_unification_log10_MR_GeV": "10.664828495605314707",
-          "exact_unification_log10_MU_GeV": "16.480871569378891645",
+          "exact_unification_log10_MR_GeV": "10.664828495525705014",
+          "exact_unification_log10_MU_GeV": "16.480871569299281952",
           "kashaev_uU_sin2_theta_W": "0.211924557781079252337439370191",
           "kashaev_uU_t_IR_GQW": "4.4355367656429208615",
           "kashaev_uU_t_UV_GQW": "0.39323805275901618453"
@@ -243,8 +243,8 @@
           "N_Delta": 1,
           "detGap": "330.0000000",
           "exact_unification_alpha_U_inv": "43.8740847208797417271993543180",
-          "exact_unification_log10_MR_GeV": "10.110919631436402617",
-          "exact_unification_log10_MU_GeV": "15.758811800015845528",
+          "exact_unification_log10_MR_GeV": "10.110919631356792925",
+          "exact_unification_log10_MU_GeV": "15.758811799936235836",
           "kashaev_uU_sin2_theta_W": "0.215323867821334740940750073748",
           "kashaev_uU_t_IR_GQW": "4.1495454545454545455",
           "kashaev_uU_t_UV_GQW": "0.67922936385648250055"
@@ -256,8 +256,8 @@
           "N_Delta": 1,
           "detGap": "360.0000000",
           "exact_unification_alpha_U_inv": "43.2766243166440677966101694915",
-          "exact_unification_log10_MR_GeV": "10.518500055384373328",
-          "exact_unification_log10_MU_GeV": "15.525908700617005122",
+          "exact_unification_log10_MR_GeV": "10.518500055304763636",
+          "exact_unification_log10_MU_GeV": "15.525908700537395430",
           "kashaev_uU_sin2_theta_W": "0.222530698655960590845886580787",
           "kashaev_uU_t_IR_GQW": "3.8037500000000000000",
           "kashaev_uU_t_UV_GQW": "1.0250248184019370460"

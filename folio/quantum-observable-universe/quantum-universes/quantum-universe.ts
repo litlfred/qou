@@ -27,6 +27,7 @@ export default definition({
   ],
   examples: ["ex:quantum-universe-su2"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Axiom 3, twisted case: it read tr_L(f) = tr_R(ν ∘ f). With ∫ab = ∫bν(a) each closure passes one factor across the pairing, in opposite directions, so the correct factor is ν². Proved in Lean over any commutative ring: TwistedFrobeniusHopf.NakayamaTrace.leftLoop_eq_rightLoop_sq (bean qou-z3rb)." },
     {
       kind: "note",
       date: "2026-12-13",

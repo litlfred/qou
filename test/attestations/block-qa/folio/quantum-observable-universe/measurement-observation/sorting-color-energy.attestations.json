@@ -132,6 +132,22 @@
         "reviewed_at": "2026-12-11T15:36:50.767Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "sorting_color_energy_statement (sorting_color_energy.lean, new): complementary orthogonal idempotents e+-, sigma e+ = q e+, sigma e- = -q^-1 e-, e+(x+y sigma)e- = 0 from the Hecke relation with q+q^-1 a unit = items 1-2. Item 3 minimality cited bjorner-brenti2005 Prop 1.5.2 (length = inversion number; key in folio/references), bean qou-uh9e exists. Axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "f0986fc9127d",
+          "ts": "76786724adf0",
+          "lean": "29ab50f2ee9c",
+          "lean_statement": "be2219211c1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e14b230336cc0f8de01b59354330a694d6c5c54",
+        "evidence": "Read the page, its proof and the named *_every_item Lean theorem side by side: every item of the statement is a clause of the theorem over the stated ring with the stated hypotheses, and the narrative proof uses the same steps as the Lean proof (qou-elvi)."
       }
     ],
     "proof-statement-integrity": [

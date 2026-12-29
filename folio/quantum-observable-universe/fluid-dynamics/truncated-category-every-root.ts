@@ -6,13 +6,14 @@ export default proposition({
   title: "The truncated category has the same simple objects and fusion rules whenever $q^2$ has order $N$",
   proofs: ["prf:truncated-category-every-root"],
   lean: {
-    ref: "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.isSumOf_obj_tensor_root",
+    ref: "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.truncated_category_every_root",
     validation: "leanok",
   },
   uses: ["def:observable-mtc", "prop:observable-mtc-modular"],
   cites: ["andersen1992", "turaev1994"],
   tags: ["fusion-category", "root-of-unity", "temperley-lieb", "jones-wenzl", "fusion-rules"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Bean qou-frbn. lean.ref now names one theorem that states every item, in lean/HeckeTemperleyLieb/TruncatedRootStatement.lean; no sorry, standard axioms only." },
     {
       kind: "status",
       date: "2026-12-23",

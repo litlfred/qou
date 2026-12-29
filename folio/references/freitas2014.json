@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "freitas2014",
+  "type": "article-journal",
+  "title": "Higher-order electroweak corrections to the partial widths and branching ratios of the Z boson",
+  "author": [
+    {
+      "family": "Freitas",
+      "given": "A."
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "volume": "2014",
+  "issue": "04",
+  "page": "070",
+  "DOI": "10.1007/JHEP04(2014)070",
+  "URL": "https://doi.org/10.1007/JHEP04(2014)070",
+  "arxiv": "1401.2447",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:1401.2447 (title, author, journal reference, DOI). The Lean site also cites Janot & Jadach (2020) under this key; that paper has no entry here."
+}

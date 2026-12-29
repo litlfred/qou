@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "eliasmiro2012",
+  "type": "article-journal",
+  "title": "Stabilization of the electroweak vacuum by a scalar threshold effect",
+  "author": [
+    {
+      "family": "Elias-Miró",
+      "given": "Joan"
+    },
+    {
+      "family": "Espinosa",
+      "given": "José R."
+    },
+    {
+      "family": "Giudice",
+      "given": "Gian F."
+    },
+    {
+      "family": "Lee",
+      "given": "Hyun Min"
+    },
+    {
+      "family": "Strumia",
+      "given": "Alessandro"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "volume": "2012",
+  "issue": "06",
+  "page": "031",
+  "DOI": "10.1007/JHEP06(2012)031",
+  "URL": "https://doi.org/10.1007/JHEP06(2012)031",
+  "arxiv": "1203.0237",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:1203.0237 (title, all five authors, DOI). Volume and article number are as on the Lean site and agree with the DOI."
+}

@@ -4,11 +4,12 @@ export default proposition({
   label: "prop:knot-holonomy-self-dual-routes",
   title: "The symmetric square of a knot holonomy fails the symmetric-square gate",
   lean: {
-    ref: "qou:MathlibExt.SymSq.exists_symm_invariant_form_of_rank_two",
+    ref: "qou:MathlibExt.SymSq.knot_holonomy_self_dual_routes_every_item",
   },
   uses: ["prop:color-su3-from-g2"],
   tags: ["eightfold-way", "holonomy", "frobenius-schur", "higher-teichmuller"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: MathlibExt.SymSq.knot_holonomy_self_dual_routes_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21214." },
     { kind: "status", date: "2026-12-27", body: "Proved without hypotheses (bean qou-khsd). The inputs (a)--(d) of the previous version (self-duality, Sym^2 and duals, Frobenius--Schur types, even dimension of quaternionic simples) are gone, and the conclusion is stronger: the symmetric square never passes the gate. Lean in MathlibExt/SymSquareInvariantForm.lean: item 1 is SymSq.exists_symm_invariant_form, item 2 SymSq.exists_symm_invariant_form_of_rank_two, item 3 traceForm_symm_invariant_ne_zero, item 4 SymSq.no_invariant_form_twist (any rank) and SymSq.twist_rank_two (rank two, with the determinant; SymSq.det_map); the form is SymSq.form, the rank of the symmetric square SymSq.finrank_eq. The composed theorem KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes stays in place and is no longer cited by this block. Item 4 also corrects the closing sentence of the previous version, which said that a surviving representation must lie in the PGL(3,C) character variety away from the image of PGL(2,C): twisting by a character does not change the class in PGL(3,C) but can change the answer of the gate." },
     { kind: "status", date: "2026-12-25", body: "KG backfill (bean qou-8imb). Covers SymSquareHolonomyIsRealType (statement), AmphichiralHolonomyIsSelfDual (proof), AmbientInvolutionDoesNotDecideType (scope remark). Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     { kind: "note", date: "2026-12-26", body: "Restated under standing rule 2026-12-11 case 2 after the 2026-12-26 agreement fail: SelfDualSource, SymSquareDualCompatible, the Frobenius--Schur reading, QuaternionicEvenDim and MirrorConjugate are named inputs (a)-(e) in the statement; lean.ref is the new composed theorem KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes; proof rewritten as an explanation." },

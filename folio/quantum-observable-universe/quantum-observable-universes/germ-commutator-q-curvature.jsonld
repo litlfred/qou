@@ -28,7 +28,7 @@
     "local-substrate",
     "substrate-parameter"
   ],
-  "leanRef": "qou:QOU.LocalQ.ObservationParallelogram.commutator_eq_qflat_curvature",
+  "leanRef": "qou:QOU.LocalQ.germ_commutator_q_curvature",
   "text": "germ-commutator-q-curvature.md",
   "leanSource": "germ-commutator-q-curvature.lean",
   "provenance": "authored"

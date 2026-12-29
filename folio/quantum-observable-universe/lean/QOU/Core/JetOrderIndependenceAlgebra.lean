@@ -110,7 +110,8 @@ noncomputable def JetOrderIndependence.ofPivots (pivots : ℕ → ℚ × ℚ × 
     full rank `3` at every order via `ofPivots`; higher-order pivots come
     from the same compute at higher jet truncation.
 
-    -- Ref: [leitner2026] conj:three-knot-jet-order-independence -/
+    Algebraic independence of the truncated series fails at every order
+    (`prop:truncated-invariants-not-independent`); these pivots concern linear rank only. -/
 def jetPivots : ℕ → ℚ × ℚ × ℚ := fun _ => (1/4, 1, -11)
 
 /-- **GB-elimination certificate at the Reid-1991 base order (PROVED,

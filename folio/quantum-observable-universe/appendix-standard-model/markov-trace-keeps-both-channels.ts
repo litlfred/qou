@@ -10,10 +10,11 @@ export default proposition({
   title: "The two-row Markov trace keeps both two-strand channels",
   uses: ["prop:hecke-sign-channel-is-fermi"],
   lean: {
-    ref: "qou:QOU.EightfoldWay.MarkovTraceKeepsBothChannels.zD_keeps_both",
+    ref: "qou:QOU.EightfoldWay.MarkovTraceKeepsBothChannels.markov_trace_keeps_both_channels",
   },
   tags: ["appendix", "standard-model", "hecke", "markov-trace", "fermi-statistics"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.EightfoldWay.MarkovTraceKeepsBothChannels.markov_trace_keeps_both_channels. Axioms propext, Classical.choice, Quot.sound at most. Issue #21147." },
     {
       kind: "status",
       date: "2026-11-27",
