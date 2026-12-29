@@ -19,6 +19,16 @@ PRE-REGISTRATION (committed before any run).
       Also report: the set of members carrying negative weight in the generic region
       x, y >= 7, and the smallest normalised slack and where.
   Expectation: none beyond H7 (which covered weight-3 blocks only to n = 40).
+  RESULTS: V3 PASS (45 weight-3 blocks, n <= 45). H9 PASS for every x, y <= 600.
+  Smallest normalised slack again on the edge x = 1 (2.6e-23 at y = 598).
+  Negative weight (x, y >= 7) always sits on the three members with all beads on the
+  middle runner, ((), (3), ()), ((), (2,1), ()), ((), (1,1,1), ()), plus in some regions
+  the pair ((), (2), (1)), ((), (1,1), (1)) or its mirror. Positive members fall between
+  negative ones in 82 different (member, set-above) patterns for y >= x >= 7, against
+  one for weight 2, so the weight-2 certificate does not carry over cell by cell.
+
+  H10 (registered after the H9 results, before any weight-4 run): every weight-4 block
+  with x, y <= 150 is in concave order. Run: `... 150 4`.
 """
 import math
 import sys
@@ -115,9 +125,10 @@ def slack(w, f):
     return worst
 
 
-def main(M=600):
-    mps, members = compile_block(3)
-    print("V3: closed form matches exact data in", check_exact(members), "weight-3 blocks", flush=True)
+def main(M=600, w=3):
+    mps, members = compile_block(w)
+    if w == 3:
+        print("V3: closed form matches exact data in", check_exact(members), "weight-3 blocks", flush=True)
     first, worst, negsets = None, None, set()
     for x in range(1, M + 1):
         if x % 3 == 0:
@@ -141,9 +152,9 @@ def main(M=600):
             print(f"x={x} first fail {first} worst {float(worst[0]):.3e} at {worst[1:]}", flush=True)
     print("negative-weight member sets for x, y >= 7:",
           [[mps[i] for i in ns] for ns in sorted(negsets)])
-    print("H9", "PASS" if first is None else f"FAIL {first}",
+    print(f"H{6 + w} (weight {w})", "PASS" if first is None else f"FAIL {first}",
           "min normalised slack", float(worst[0]), "at", worst[1:])
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 600)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 600, int(sys.argv[2]) if len(sys.argv) > 2 else 3)
