@@ -164,7 +164,7 @@ theorem exchange_right (h : Universal δ)
   congr 3
   rw [Iso.eq_inv_comp, act_turn]
 
-/-- If time can be moved across the pairing `f(ab)`, both time conditions of the Haar axiom hold. -/
+/-- If time can be moved across the pairing `f(ab)`, both rules that tie the integral to time hold. -/
 theorem exchange (h : Universal δ)
     (hm : ∀ X Y, δ.app (X ⊗ Y) = (δ.app X ⊗ₘ δ.app Y) ≫ tensorμ A X A Y ≫ MonObj.mul (X := A) ▷ (X ⊗ Y))
     {f : A ⟶ 𝟙_ C} (hs : TimeSymmetric.SelfAdjoint (MonObj.mul (X := A) ≫ f)) :

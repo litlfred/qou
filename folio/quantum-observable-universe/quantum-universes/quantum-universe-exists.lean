@@ -85,15 +85,17 @@ theorem QuantumUniverse.exists_three_axioms (R : Type w) [CommRing R] (G : Type)
 open CategoryTheory MonoidalCategory Core.FunctorialModels GradedModules in
 /-- **Existence of a quantum universe, and a model of it.** Over every commutative ring `R` and for every abelian
     group `G`, the `G`-graded `R`-modules with aether `R[G]`, whose frame reads the degree, are a quantum universe:
-    the frame is universal. The pair `(C, A)` is the one under the model `model R G`. If `R ≠ 0` and `G ≠ 1`, the
-    aether has non-zero augmentation ideal and is not the unit. The causal condition on the model holds. -/
+    the frame is universal. The quantum universe is the one under the model `model R G`. The coefficient of the
+    identity is an invariant integral with value `1` on the unit. If `R ≠ 0` and `G ≠ 1`, the aether has non-zero
+    augmentation ideal and is not the unit. The causal condition on the model holds. -/
 -- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
 theorem QuantumUniverse.exists_strand_universe (R : Type w) [CommRing R] (G : Type) [CommGroup G] [DecidableEq G] :
-    (∃ U : StrandUniverse.{w + 1, w}, U.toThreeAxiom.toRingFree = (model R G).base) ∧
-      (Nontrivial R → Nontrivial G → GroupAlgebraQuantumUniverse.HasAugmentation (model R G).transcribedHopfHaar ∧
-        IsEmpty ((model R G).transcribedHopfHaar.obj ≅ 𝟙_ (model R G).D)) ∧
-      ∀ (α : Type) [DistribLattice α] [OrderBot α],
-        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α) :=
+    (model R G).base = strandUniverse R G ∧ TimeMoves (Cat R G) ∧
+      (∃ I : aether R G ⟶ 𝟙_ (Cat R G), MathlibExt.TimeSymmetric.LeftInvariant I ∧
+        MonObj.one (X := aether R G) ≫ I = 𝟙 (𝟙_ (Cat R G))) ∧
+      (Nontrivial R → Nontrivial G → (∃ d : 𝟙_ (Cat R G) ⟶ aether R G, d ≠ 0 ∧ d ≫ ComonObj.counit = 0) ∧
+        IsEmpty (aether R G ≅ 𝟙_ (Cat R G))) ∧
+      ∀ (α : Type) [DistribLattice α] [OrderBot α], Nonempty (CausalDescent.{0, w} α) :=
   GradedModules.exists_strand_universe R G
 
 end QOU

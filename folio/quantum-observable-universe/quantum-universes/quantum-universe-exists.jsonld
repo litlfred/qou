@@ -15,11 +15,11 @@
   "title": "Existence of quantum universes",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
-    "papers/quantum-observable-universe/blocks/ex-rigid-monoidal-vect"
+    "papers/quantum-observable-universe/blocks/def-universal-frame",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model"
   ],
   "foreshadows": [
-    "papers/quantum-observable-universe/blocks/prop-haar-pairing-time"
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-quantum-universe-exists"
@@ -28,7 +28,7 @@
     "existence",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.QuantumUniverse.exists_three_axioms",
+  "leanRef": "qou:QOU.QuantumUniverse.exists_strand_universe",
   "text": "quantum-universe-exists.md",
   "leanSource": "quantum-universe-exists.lean",
   "provenance": "authored"

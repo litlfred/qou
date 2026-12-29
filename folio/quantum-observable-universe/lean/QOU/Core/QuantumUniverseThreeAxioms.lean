@@ -9,7 +9,7 @@ A quantum universe with a chosen frame is a pair `(C, A)` with
 1. **Time**: a braided monoidal category `C` with a time operator `T`, a natural automorphism of the identity
    satisfying the balancing law;
 2. **Frame**: a Hopf object `A` of `C` with a natural coaction `X ⟶ A ⊗ X` on every object;
-3. **Haar**: a left-invariant integral `∫ : A ⟶ 𝟙` with invertible value on the unit, such that under `∫ab`
+3. **Invariance**: a left-invariant integral `∫ : A ⟶ 𝟙` with invertible value on the unit, such that under `∫ab`
    exchanging `a` and `b` costs one turn of `T`, and `∫ (T a) b = ∫ a (T b)`.
 
 * `toRingFree`: right invariance, the antipode laws and `S ≫ ∫ = ∫` follow, so a quantum universe has all the
@@ -47,7 +47,7 @@ structure ThreeAxiomUniverse where
   frame : 𝟭 C ⟶ tensorLeft A
   frame_coassoc : ∀ X : C, frame.app X ≫ A ◁ frame.app X = frame.app X ≫ Δ[A] ▷ X ≫ (α_ A A X).hom
   frame_counit : ∀ X : C, frame.app X ≫ ε[A] ▷ X ≫ (λ_ X).hom = 𝟙 X
-  /-- **Haar**: the integral. -/
+  /-- **Invariance**: the integral. -/
   integral : A ⟶ 𝟙_ C
   integral_left : LeftInvariant integral
   integral_unit : IsIso (η[A] ≫ integral)

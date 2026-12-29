@@ -1,5 +1,6 @@
 import CompactQuantumMetrics.OqSU2UniversalFrame
-import QOU.Core.UniverseFromStrands
+import QOU.Core.UniverseModels
+import CompactQuantumMetrics.OqSU2ObservableUniverse
 
 /-!
 # The comodules of `O_q(SU(2))` are a quantum universe
@@ -164,25 +165,65 @@ theorem frame_counit (s : Rˣ) (X : Cat s) :
     (frameU s).app X ≫ ComonObj.counit (X := aObj s) ▷ X ≫ (λ_ X).hom = 𝟙 X :=
   MathlibExt.BraidedComodule.flipCoaction_counit _ (rightCoaction_counit s X)
 
-/-- **The comodules of `O_q(SU(2))` are a quantum universe.** -/
-noncomputable def strandUniverse {h : SU2 s →ₗ[R] R} (hh : IsHaar s h) :
+/-- **The comodules of `O_q(SU(2))` are a quantum universe**, over every commutative ring and for every unit `s`. -/
+noncomputable def strandUniverse (s : Rˣ) :
     QOU.Core.FunctorialModels.StrandUniverse.{u + 1, u} where
   C := Cat s
-  time_moves := time_moves s
   «A» := aObj s
   frame := frameU s
   frame_universal := frame_universal s
   frame_comul := frame_comul s
   frame_counit := frame_counit s
   frame_mul := frame_tensor
-  integral := haarC hh
-  integral_left := haarC_left hh
-  integral_unit := by rw [haarC_one hh]; infer_instance
 
-/-- Its three-axiom universe is the one of the model `quModel`. -/
-theorem strand_model {h : SU2 s →ₗ[R] R} (hh : IsHaar s h) :
-    ∃ U : QOU.Core.FunctorialModels.StrandUniverse.{u + 1, u}, U.toThreeAxiom.toRingFree = (quModel hh).base :=
-  ⟨strandUniverse hh, rfl⟩
+theorem mul_section' (s : Rˣ) : ((λ_ (aObj s)).inv ≫ @MonObj.one _ _ _ (aObj s) _ ▷ aObj s) ≫
+    QOU.Core.FunctorialModels.aetherMul (𝟭 (Cat s)) (aObj s) = 𝟙 (aObj s) := by
+  have h : QOU.Core.FunctorialModels.aetherMul (𝟭 (Cat s)) (aObj s) = @MonObj.mul _ _ _ (aObj s) _ := Category.id_comp _
+  rw [h]; exact mul_section
+
+/-- The model of the quantum universe that forgets the coaction. -/
+noncomputable def universeModel (s : Rˣ) : QOU.Core.FunctorialModels.UniverseModel.{u + 1, u, u + 1, u, u} R where
+  base := strandUniverse s
+  D := Cat s
+  transcribe := 𝟭 (Cat s)
+  transcribeMonoidal := letI i : (𝟭 (Cat s)).Monoidal := inferInstance; i
+  fibre := Comod.forget (ofBialgebra R (SU2 s))
+  unitEndEquiv := unitEnd
+  differentialForms := Comod.kernelFork _ _ (mul_section' s)
+  differentialForms_isLimit := Comod.kernelForkIsLimit _ _ (mul_section' s)
+
+/-- **The comodules of `O_q(SU(2))` are a quantum observable universe**, with universal frame, over a nonzero Noetherian
+ring in which every `qⁿ - 1`, `n > 0`, is a unit, `q = s²`. -/
+noncomputable def observableUniverse [Nontrivial R] [IsNoetherianRing R]
+    (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) :
+    QOU.Core.FunctorialModels.ObservableUniverse.{u + 1, u, u + 1, u, u} R :=
+  let M := qouModel hq
+  { universeModel s with
+    rigid := M.rigid
+    time_dual := fun X Y _ => time_moves s _
+    integral := haarC (isHaar_haarState hq)
+    integral_left := haarC_left _
+    integral_right := haarC_right _
+    detects := fun a ha => haar_bmul_nondegenerate s hq fun b => ha b
+    adjointObj := M.adjointObj
+    adjointIncl := M.adjointIncl
+    adjoint_mono := M.adjoint_mono
+    adjoint_augmented := M.adjoint_augmented
+    adjoint_nontrivial := M.adjoint_nontrivial
+    adjoint_vanishing := M.adjoint_vanishing
+    fundamental := vObj s
+    exteriorSquare := 𝟙_ (Cat s)
+    exteriorSquareProj := capC s
+    exteriorSquare_epi := capC_epi s
+    volumeIso := Iso.refl _
+    turn := s ^ 3
+    turn_fundamental := (twist_vObj s).trans (by rw [Units.val_pow_eq_pow_val]; rfl)
+    antisymmetry := by rw [← inv_pow, Units.val_pow_eq_pow_val]; exact braid_capC s
+    coform := cupC s
+    coform_snake_left := snake_left' s
+    coform_snake_right := snake_right' s
+    vacuumNoetherian := M.vacuumNoetherian
+    chirality := M.two_strand_braiding_sq_ne_id }
 
 /-- **Every functional on `O_q(SU(2))` obeys the exchange rule**, with or without a Haar integral. -/
 theorem every_functional_exchange (s : Rˣ) (f : aObj s ⟶ 𝟙_ (Cat s)) :
@@ -191,8 +232,8 @@ theorem every_functional_exchange (s : Rˣ) (f : aObj s ⟶ 𝟙_ (Cat s)) :
 
 /-- **`O_q(SU(2))` is the aether of its comodules.** Over every commutative ring and for every unit `s`: the frame is
 universal and compatible with the coproduct, the counit and the braided product; time can be moved across every pairing; exchanging the factors of
-`f(ab)` costs one turn of time for every functional; and a Haar functional completes the comodules to a quantum
-universe from its strands, over the pair `(C, A)` of the model `quModel`. -/
+`f(ab)` costs one turn of time for every functional; and so the comodules are a quantum universe with aether `aObj s`, and
+with a normalised Haar functional its version with a chosen frame is the pair `(C, A)` of the model `quModel`. -/
 theorem strand_facts (s : Rˣ) :
     MathlibExt.UniversalFrame.Universal (frameU s) ∧
     ((∀ X : Cat s, (frameU s).app X ≫ aObj s ◁ (frameU s).app X =
@@ -202,8 +243,20 @@ theorem strand_facts (s : Rˣ) :
       tensorμ (aObj s) X (aObj s) Y ≫ MonObj.mul (X := aObj s) ▷ (X ⊗ Y)) ∧
     QOU.Core.FunctorialModels.TimeMoves (Cat s) ∧
     (∀ f : aObj s ⟶ 𝟙_ (Cat s), MathlibExt.TimeSymmetric.Exchange (MonObj.mul (X := aObj s) ≫ f)) ∧
-    ∀ {h : SU2 s →ₗ[R] R} (hh : IsHaar s h), ∃ U : QOU.Core.FunctorialModels.StrandUniverse.{u + 1, u},
-      U.toThreeAxiom.toRingFree = (quModel hh).base :=
-  ⟨frame_universal s, ⟨frame_comul s, frame_counit s⟩, frame_tensor, time_moves s, every_functional_exchange s, strand_model⟩
+    ∀ {h : SU2 s →ₗ[R] R} (hh : IsHaar s h), ((strandUniverse s).toThreeAxiom (haarC hh) (haarC_left hh)
+      (hu := by change IsIso (MonObj.one ≫ haarC hh); rw [haarC_one hh]; infer_instance)
+      (time_moves s _)).toRingFree = (quModel hh).base :=
+  ⟨frame_universal s, ⟨frame_comul s, frame_counit s⟩, frame_tensor, time_moves s, every_functional_exchange s,
+    fun _ => rfl⟩
+
+/-- **The comodules of `O_q(SU(2))` form a quantum observable universe.** The observable universe `observableUniverse` has
+the comodules as category, the braided form of `O_q(SU(2))` as aether, the Haar state as integral, `R²` as fundamental object,
+the volume form `cap` and one turn `s³`. -/
+theorem observable_universe [Nontrivial R] [IsNoetherianRing R]
+    (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) :
+    (observableUniverse hq).toUniverseModel = universeModel s ∧ (observableUniverse hq).fundamental = vObj s ∧
+      (observableUniverse hq).integral = haarC (isHaar_haarState hq) ∧
+      (observableUniverse hq).exteriorSquareProj = capC s ∧ (observableUniverse hq).turn = s ^ 3 :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 end QOU.AlgebraicSubstrate.OqSU2.Transmutation

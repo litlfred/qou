@@ -46,6 +46,6 @@ $$
 $$
 The time operator acts by one functional $t$, $Tx = t(x_{(1)})\, x_{(0)}$, and $t \circ S = t$ by the [proof for the Haar pairing](#prf:haar-pairing-time). Apply $t$ to both sides.
 
-**Item 4** is item 6 of [the strands determine the aether](#prop:strands-determine-aether), whose hypotheses are items 1, 2 and 3.
+**Item 4.** By item 6 of [the strands determine the aether](#prop:strands-determine-aether), whose hypotheses are items 1 and 2, $f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A) = f \circ \mu$. By item 3 a turn can be moved across $f \circ \mu$, so [the first factor can pay instead of the second](#prf:strands-determine-aether).
 
-**The last statement.** The frame is coassociative and counital for the Hopf object $A$, and $h$ is an invariant integral on $A$ with $h(1) = 1$, by the [proof of the theorem on the comodule universe](#prf:comodule-universe). Item 4 with $f = h$ and item 3 with $e = h \circ \mu$ are the two time conditions of axiom Haar. $\square$
+**The last statement.** The category $\mathbf{C}$ is balanced, and $A$ is a Hopf object of it, by the [proof of the theorem on the comodule universe](#prf:comodule-universe). Items 1 and 2 are axiom Frame. $\square$

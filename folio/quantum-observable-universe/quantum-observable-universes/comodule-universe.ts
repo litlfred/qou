@@ -21,6 +21,7 @@ export default theorem({
   proofs: ["prf:comodule-universe"],
   tags: ["existence", "quantum-observable-universe", "braided-group", "transmutation", "comodule", "haar-state"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "The structure ObservableUniverse, with universal frame, the time clause of W0 and the integral in W1, has the instance OqSU2.Transmutation.observableUniverse (theorem observable_universe, CompactQuantumMetrics/OqSU2StrandUniverse.lean), under the hypotheses of item 2." },
     { kind: "status", date: "2026-12-29", body: "Lean: qouModel does not record that the frame is universal; that is OqSU2.Transmutation.strandUniverse (prop:oq-su2-universal-frame), on the same category and Hopf object." },
     {
       kind: "status",

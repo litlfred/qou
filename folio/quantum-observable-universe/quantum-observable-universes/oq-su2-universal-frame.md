@@ -5,6 +5,6 @@ Let $R$ be any commutative ring, $s \in R$ any unit and $q = s^2$. Let $\mathbf{
 3. Time can be moved across every pairing: $e(Tx \otimes y) = e(x \otimes Ty)$ for all comodules $X$, $Y$ and all maps of comodules $e \colon X \otimes Y \to R$.
 4. For every map of comodules $f \colon A \to R$, exchanging the two factors of $f(ab)$ costs one turn of time: $f \circ \mu \circ \beta_{A,A} \circ (T_A \otimes \mathrm{id}_A) = f \circ \mu$.
 
-So the category of comodules alone, with its braiding, fixes $A$ up to exactly one isomorphism, and with it the operations and the time of $A$: [the strands determine the aether](#prop:strands-determine-aether). If a two-sided invariant functional $h$ on $\mathcal{O}_q(\mathrm{SU}(2))$ with $h(1) = 1$ exists, it completes $(\mathbf{C}, A)$ to a [quantum universe](#def:quantum-universe).
+So the category of comodules alone, with its braiding, fixes $A$ up to exactly one isomorphism, and with it the operations and the time of $A$: [the strands determine the aether](#prop:strands-determine-aether). So $(\mathbf{C}, A)$ is a [quantum universe](#def:quantum-universe), over every commutative ring and for every unit $s$. A two-sided invariant functional on $\mathcal{O}_q(\mathrm{SU}(2))$, if there is one, is an invariant integral on its aether.
 
 The rules for time of [the Haar pairing](#prop:haar-pairing-time) are item 3 for the pairing $e = h \circ \mu$ and item 4 for $f = h$. They hold here without an integral, for every map of comodules $A \to R$.

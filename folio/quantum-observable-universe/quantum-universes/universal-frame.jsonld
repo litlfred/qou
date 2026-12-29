@@ -14,7 +14,7 @@
   "kind": "definition",
   "title": "Universal frame",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
   "foreshadows": [
     "papers/quantum-observable-universe/blocks/prop-strands-determine-aether",
