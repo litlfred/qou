@@ -2,14 +2,14 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:topological-mass",
-  sketch: true,
-  title: "Proof of Topological Decomposition of Mass",
+  of: "prop:topological-mass-archimedean-bound",
+  title: "Proof of the archimedean form of the bound on the mass",
   uses: [
-    "prop:topological-mass-upper-bound",
-    "conj:topological-mass-dilogarithm",
+    "lem:topological-mass-holonomy",
+    "lem:topological-mass-eigenspace-decomp",
+    "lem:topological-mass-transient-localisation",
   ],
-  rendered: [
-    { mime: "image/svg+xml", url: "rendered/topological-mass-proof-0.svg", blockIndex: 0, hash: "c1937dc2947f" },
+  authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Full proof (bean qou-skf0). It was a sketch for the trace form of the bound, which has its own proof prf:topological-mass-categorical." },
   ],
-
 });

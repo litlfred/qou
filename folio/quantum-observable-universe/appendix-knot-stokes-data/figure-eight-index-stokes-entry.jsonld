@@ -32,7 +32,7 @@
     "stokes",
     "figure-eight"
   ],
-  "leanRef": "qou:QOU.QBeta.FourOneIndex.rotIndex_eq_stokes",
+  "leanRef": "qou:QOU.QBeta.FourOneIndex.figure_eight_index_stokes_entry",
   "text": "figure-eight-index-stokes-entry.md",
   "provenance": "authored"
 }

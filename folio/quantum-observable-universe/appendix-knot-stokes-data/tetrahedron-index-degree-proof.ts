@@ -5,5 +5,5 @@ export default proof({
   of: "prop:tetrahedron-index-degree",
   title: "Proof: The lowest degree of the tetrahedron index",
   uses: ["prop:tetrahedron-index-degree"],
-  lean: { ref: "qou:QOU.QBeta.TetIndexTriality.tet_degree_bound_proved" },
+  lean: { ref: "qou:QOU.QBeta.TetIndexModule.tetrahedron_index_degree" },
 });

@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular",
     "papers/quantum-observable-universe/blocks/prop-observable-mtc-verlinde"
   ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.truncated_category_every_root",
   "leanVerified": true,
   "text": "truncated-category-every-root-proof.md",
   "provenance": "authored"

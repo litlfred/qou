@@ -16,6 +16,12 @@ existence of a finite obstruction level `n*` at which lifting first fails.
   v blows up  ⟺  ∃ n*, κ_{n*}(v) ≠ 0.
 ```
 
+The definition in the paper is now the existence of a compatible sequence of lifts
+(`QOU.LiftingDescent.TowerLifting.LiftsThrough`). The equivalence of this file needs that the class
+of level `n` does not depend on the lifts chosen below it
+(`QOU.LiftingDescent.TowerLifting.liftsThrough_iff_of_independent`); in general it does
+(`exists_choice_dependent`).
+
 ## Formalisation notes
 
 - **Unconditional, not a conjecture (`.ts` 2026-06-08 §3b).** This is the

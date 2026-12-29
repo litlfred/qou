@@ -10,8 +10,8 @@
   "convention": "averaged-crossings",
   "convention_fingerprint": "sigma:6+sigma_inv:3+averaged:2",
   "word_fingerprint": "3bde04b8a273082c",
-  "compute_time_sec_so_far": "0.369",
-  "workers": 2,
+  "compute_time_sec_so_far": "0.433",
+  "workers": 4,
   "auditOnly": "docs/audits/2026-05-08-per-irrep-pole-18-21-research-note.md",
   "q0Anchor": "independent",
   "q0AnchorReason": "Symbolic in q. chi_lambda_symbolic returns q_character_on_braid_word(shape, crossings, Q) with Q a sympy Symbol, so chi_q_symbolic holds rational functions of a formal q, not values at a substrate anchor. convention and convention_fingerprint derive from the braid word; the remaining fields are partition counts, timings and worker count. No field in this payload is evaluated at q0.",
@@ -38,5 +38,12 @@
       "chi_q_symbolic": "(-q**4 - 2*q**2 - 1)/(4*q**5)"
     }
   ],
-  "scriptFile": "per_irrep_pole_atom.py"
+  "scriptFile": "per_irrep_pole_atom.py",
+  "scriptHash": "4a7fd0c70e07",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "commitSha": "1c94239a652c119441bdb8495963165f2f007d3b",
+  "engine": "sympy",
+  "computedAt": "2026-12-27T22:48:41.419359+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

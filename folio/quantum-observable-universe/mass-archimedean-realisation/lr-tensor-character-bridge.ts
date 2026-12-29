@@ -15,7 +15,7 @@ export default corollary({
     "prop:hoefsmit-seminormal-form",
     "prop:hecke-separable-quantum-integers",
     "prop:hecke-branching-trace-decomposition",
-    "conj:wenzl-bridge-applicability-qou",
+    "prop:wenzl-bridge-applicability-qou",
     "def:canonical-braid-interface-composition",
   ],
   cites: ["wenzl1988", "macdonald1995", "geckpfeiffer2000", "ram1991"],

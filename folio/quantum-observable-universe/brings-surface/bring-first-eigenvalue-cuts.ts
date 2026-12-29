@@ -5,7 +5,7 @@ export default remark({
   label: "rem:bring-first-eigenvalue-cuts",
   title: "Rigorous cuts on the first eigenvalue of Bring's surface",
   lean: { ref: "qou:QOU.BringsSurface.FirstEigenvalueCuts.multiplicity_values" },
-  uses: ["def:brings-surface", "rem:bring-symmetry-character-table", "rem:bring-tree-cotree"],
+  uses: ["def:brings-surface", "rem:bring-symmetry-character-table", "rem:bring-tree-cotree", "prop:triangle-surface-one-dimensional-representations"],
   cites: ["yang-yau1980", "fortierbourque2023", "cook2021"],
   tags: ["brings-surface", "spectral-geometry", "representation-theory"],
   authorNotes: [

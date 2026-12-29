@@ -569,6 +569,17 @@ lemma exists_basis : ∃ b : Module.Basis (ι →₀ ℕ) R (S.data H).Presented
   change e.symm (Lam S H μ) = μ
   rw [← he]; exact e.symm_apply_apply μ
 
+include hgs in
+/-- `D = TX / I` is isomorphic as a module to `Dist(H)`: the word `w_J` of the basis element `m_J`
+of `Dist(H)` goes to the class of the same word. -/
+theorem exists_linearEquiv : ∃ Γ : DistConvAlg H ≃ₗ[R] (S.data H).PresentedAlg,
+    ∀ J, Γ (ofDist H (mbasis H p J)) = S.q H (ofW (word p J)) := by
+  obtain ⟨b, hb⟩ := exists_basis (H := H) hgs
+  let Γ : Dist R ι ≃ₗ[R] (S.data H).PresentedAlg := b.repr.symm
+  refine ⟨Γ, fun J => ?_⟩
+  change b.repr.symm (mbasis H p J) = _
+  rw [LinearEquiv.symm_apply_eq, ← Lam_mbasis, hb]
+
 /-! ### Proposition 6.2.13 -/
 
 include hH hc hgs hm in

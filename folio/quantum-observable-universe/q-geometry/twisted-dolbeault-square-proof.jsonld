@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-twisted-dolbeault-square"
   ],
-  "leanRef": "qou:MathlibExt.DolbeaultTwist.two_dolbeaultDirac_sq",
+  "leanRef": "qou:MathlibExt.DolbeaultTwist.twisted_dolbeault_square",
   "leanVerified": true,
   "text": "twisted-dolbeault-square-proof.md",
   "provenance": "authored"

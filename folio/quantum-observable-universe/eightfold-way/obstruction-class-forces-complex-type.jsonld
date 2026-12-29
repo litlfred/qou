@@ -23,7 +23,7 @@
     "obstruction",
     "complex-type"
   ],
-  "leanRef": "qou:QOU.Eightfold.not_selfDual_of_obs_ne_zero",
+  "leanRef": "qou:QOU.Eightfold.obstruction_class_every_item",
   "text": "obstruction-class-forces-complex-type.md",
   "provenance": "authored"
 }

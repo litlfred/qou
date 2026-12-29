@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hessels2006",
+  "type": "article-journal",
+  "title": "A radio pulsar spinning at 716 Hz",
+  "author": [
+    {
+      "family": "Hessels",
+      "given": "Jason W. T."
+    },
+    {
+      "family": "Ransom",
+      "given": "Scott M."
+    },
+    {
+      "family": "Stairs",
+      "given": "Ingrid H."
+    }
+  ],
+  "container-title": "Science",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "volume": "311",
+  "page": "1901-1904",
+  "DOI": "10.1126/science.1123430",
+  "URL": "https://doi.org/10.1126/science.1123430",
+  "note": "verified 2026-12-27 on the arXiv API record astro-ph/0601337 (title, authors, DOI). Volume, pages and year are from the Lean site. First 3 authors transcribed."
+}

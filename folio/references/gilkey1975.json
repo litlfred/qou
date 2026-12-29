@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gilkey1975",
+  "type": "article-journal",
+  "title": "The spectral geometry of a Riemannian manifold",
+  "author": [
+    {
+      "family": "Gilkey",
+      "given": "Peter B."
+    }
+  ],
+  "container-title": "Journal of Differential Geometry",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "volume": "10",
+  "issue": "4",
+  "page": "601-618",
+  "DOI": "10.4310/jdg/1214433164",
+  "URL": "https://doi.org/10.4310/jdg/1214433164",
+  "note": "verified 2026-12-27 on MaRDI portal (author, DOI) and Scilit (issue, pages)"
+}

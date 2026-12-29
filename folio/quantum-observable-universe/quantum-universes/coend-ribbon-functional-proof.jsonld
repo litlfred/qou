@@ -19,6 +19,7 @@
   "cites": [
     "references/kassel1995"
   ],
+  "leanRef": "qou:QOU.CoendRibbon.coend_ribbon_functional_every_item",
   "text": "coend-ribbon-functional-proof.md",
   "provenance": "authored"
 }

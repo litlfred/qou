@@ -25,7 +25,7 @@
     "classical-limit",
     "infinitesimal"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.QLegendreClassical.Rcz_bounds",
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreClassical.raising_coupling_range",
   "text": "raising-coupling-range-near-one.md",
   "provenance": "authored"
 }

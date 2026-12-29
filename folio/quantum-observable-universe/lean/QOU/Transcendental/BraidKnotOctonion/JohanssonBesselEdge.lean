@@ -28,8 +28,7 @@ source asserts.
 **What the corpus may and may not draw from it** (triage of PR #10238, item 35). The bound decays
 like `exp(−|ξ|^{3/2}/4)` and then `exp(−α^{1/6}|ξ|/16)`: it is exponential / stretched-exponential
 in `ξ`, **not super-exponential**. It is an edge estimate for one Bessel function, and on its own it
-does not give the bulk variance-ratio limit `sigRatio_tendsto` of
-`M1DescentDPPConvergence.DescentDPPMarginConvergence`.
+does not give the limit of the bulk variance ratio `σ_D(n)/σ_A(n)`.
 
 The Bessel and Airy functions are those of `MathlibExt.BesselAiry` (power-series definitions with
 proved summability).
