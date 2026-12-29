@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The standard part of a surreal universe",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists",
+    "papers/quantum-observable-universe/blocks/prop-weight-model",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-standard-part-functor",
     "papers/quantum-observable-universe/blocks/prop-infinitesimal-relaxations-collapse"

@@ -1,4 +1,5 @@
 import QOU.Core.GroupAlgebraObservableUniverse
+import CompactQuantumMetrics.WeightModelNoether
 
 set_option autoImplicit false
 
@@ -17,13 +18,18 @@ axiom N0 asks to be Noetherian.  This also gives the prime `p` that is not a zer
 The condition `q² ≠ 1` gives `R ≠ 0` and the chirality of the braiding on the fundamental object; `q`
 may be a root of unity of order at least 3.
 
-LaTeX: `\label{prop:quantum-observable-universe-exists}`
+LaTeX: `\label{prop:weight-model}`
 
 ## References
 
-- [leitner2026] §2-quantum-observable-universes/quantum-observable-universe-exists
+- [leitner2026] §2-quantum-observable-universes/weight-model
 - [joyal1993] Joyal & Street, Braided tensor categories, Adv. Math. 102 (1993)
 - [kassel1995] Quantum Groups (Springer GTM 155)
+
+The adjoint fields of `QOUModel` ask for a reduced part of the aether with no invariant state. Axiom
+N1 of the paper asks this of the fundamental strand instead, and the doublet of this model fails it,
+so the model is the example of what N1 rules out. That N0 and N2 hold for the doublet and N1 fails is
+`QOU.GroupAlgebraObservableUniverse.exists_weight_model`.
 -/
 
 namespace QOU

@@ -226,7 +226,7 @@ noncomputable def strandW [IsNoetherianRing R] [Nontrivial R] (u : Rˣ) (h4 : (u
         simp only [VacuumAlgebra.coformCoeffs, ModuleCat.hom_zero, LinearMap.zero_apply] at h2
         erw [map_zero] at h2
         simp at h2
-      derivatives := ring_noetherian u }
+      partials := (isNoetherianAlg_mixed_iff_critical _ _ _).2 (ring_noetherian u) }
   antisymmetric :=
     { turn := twist_objW u
       crossing := by
@@ -265,6 +265,7 @@ noncomputable def twoStrandUniverse (R : Type w) [CommRing R] [IsNoetherianRing 
     second :=
       { obj := objW u
         strand := strandW u (hgeneric 4 (by norm_num)) (one_add_qinv_isUnit q qinv hq hcasimir)
+        degree := rfl
         lower := 2
         lowerBasis := Pi.basisFun R (Fin 2)
         rank := 3

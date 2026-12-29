@@ -3,8 +3,8 @@
 | What a force, a degree and a sector are | definitions in Volume I, before any transcription |
 | $V$ is a [fundamental strand](#def:fundamental-object) of degree two, so $\Lambda^2 V \cong \mathbf{1}$ | axiom of a quantum observable universe |
 | $V$ has rank two | [derived](#prop:fundamental-strand-degree) from the axiom above |
-| There is a second fundamental strand $W$, bigger than $V$ | axiom of a flavoured universe |
-| $W$ has three states, $\Lambda^3 W \cong \mathbf{1}$, and $W$ is not its own antistrand | [derived](#prop:fundamental-strand-degree) from the two axioms above |
+| There is a second fundamental strand $W$, of degree three, so $\Lambda^3 W \cong \mathbf{1}$ | axiom of a flavoured universe |
+| $W$ has three states, and $W$ is not its own antistrand | [derived](#prop:fundamental-strand-degree) from the axiom above |
 | $V$ and $W$ do not meet themselves by a phase, so their forces are not zero | assumed; it fails at $q^2 = 1$ |
 | $V$ and $W$ do not act on each other | [follows](#prop:sector-independence) if they meet by a scalar; that they do is assumed |
 | $\langle V \rangle$ and $\langle W \rangle$ share only the vacuum | assumed |

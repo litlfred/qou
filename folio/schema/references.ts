@@ -2066,6 +2066,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "berger-marconnet2006" },
   { id: "stephenson-zhang1997" },
   { id: "artin-tate-vandenbergh1991" },
+  { id: "artin-tate-vandenbergh1990" },
+  { id: "bocklandt-schedler-wemyss2010" },
+  { id: "lu-palmieri-wu-zhang2007" },
   { id: "bichon-dubois-violette2013" },
 
   { id: "etingof-ostrik2004" },
@@ -4508,6 +4511,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gannon-negron2021-quantum-sl2-log-voa" },
   { id: "alqady2026-drinfeld-center-tl" },
   { id: "phung-ho-hai2003-homological-determinant" },
+  { id: "phung-ho-hai1997-poincare" },
   { id: "gurevich-saponov2012-braided-algebras" },
   { id: "banica-vergnioux2008-growth-estimates" },
   { id: "kyed2008-l2-betti-coamenable" },

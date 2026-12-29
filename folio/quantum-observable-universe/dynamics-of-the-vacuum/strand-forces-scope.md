@@ -4,6 +4,6 @@
 
 **What is missing.** The definitions give no size of a coupling and no mass for a carrier. The names of the single states inside a carrier need weights, and weights need a transcription or an added charge.
 
-**What is not covered.** The degree is meant for strands whose crossing with themselves has two eigenvalues. The strands of the orthogonal and symplectic families have three, so the degree does not classify them.
+**What is not covered.** The definition of the degree asks nothing of the crossing. It classifies strands only when the crossing has two eigenvalues, and results that need this say so. The crossings of the orthogonal and symplectic families have three eigenvalues, so the degree does not tell those strands apart.
 
 **Open.** The raising maps have a natural partner, lowering maps $Y^* \otimes \Lambda^{i+1} Y \to \Lambda^i Y$. In Furey's ladder the two add up to a scalar \cite{furey2016}. Whether they satisfy a braided form of that rule in this generality is not settled here.
