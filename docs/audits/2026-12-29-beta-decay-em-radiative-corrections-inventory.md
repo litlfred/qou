@@ -9,7 +9,7 @@ No content block, Lean file or scored row changes in this audit. Literature numb
 The term-completeness audit said "β decay: partly complete, EM and radiative corrections not listed". Here is the list. Each item is classified **Derived** (a model quantity with a proof), **Conditional** (a model quantity resting on a Lean class with no instance), **External** (a literature number or formula fed into the row) or **Absent**.
 
 1. **Q_β has no radiative correction.** Q is a mass difference, so photon loops on the decay do not enter it. The only EM content of Q_β is the EM self-energy inside m_n − m_p. This agrees with the corpus: `em_insertion_excluded` and `one_sided_exponent_zero` in `QOU/Nuclear/ScoredSplitExcludesCorrections.lean` already refute an EM insertion and a vertex factor on Q under C3. Preregistered prediction 1 held.
-2. **The largest unlisted term is on τ_n, not Q_β: the pion-induced part of the axial radiative correction δ_RC^λ.** The corpus carries only the elastic Born part, +0.30 %. The literature band (Cirigliano et al. 2022, as recorded in the corpus) is 1.4 to 2.6 %. Lifting λ to the band moves the scored inner-box τ_n rows by **−1.78 % to −3.68 %** (5/3 arm, row now +1.41 %) and **−1.79 % to −3.70 %** (shared-G arm, row now −0.48 %). The rows therefore carry a systematic of 2 to 4 % that is larger than their own residuals. Prediction 3 held.
+2. **The largest unlisted term is on τ_n, not Q_β: the pion-induced part of the axial radiative correction δ_RC^λ.** The corpus carries only the elastic Born part, +0.30 %. The literature band (Cirigliano et al. 2022, as recorded in the corpus) is 1.4 to 2.6 %. Lifting λ to the band moves the scored inner-box τ_n rows by **−1.78 % to −3.68 %** (5/3 arm, row now +1.41 %) and **−1.79 % to −3.70 %** (shared-G arm, row now −0.48 %). The rows therefore carry a systematic of 2 to 4 % that is larger than their own residuals. Prediction 3 held. The corpus fixes one factor of that term, Z_π = (3/2) log 2, which raises the band to 1.85–3.22 % (§3d, prediction 4).
 3. **The choice of Δ_R^V is a small effect.** The model value is 0.0231377. Replacing it with Marciano–Sirlin 2006, Seng et al. 2018 or the Ma et al. 2024 lattice value moves τ_n by −0.05 to −0.15 %. The three literature values differ from each other by 0.10 %. Prediction 2 held.
 4. **The |V_ud| miss is not a radiative-correction question.** The Cayley |V_ud| is a coupling prediction, and radiative corrections enter only the extraction from experiment. The Δ_R^V choice moves the implied |V_ud| by at most 0.075 %, which is about one seventh of the +0.55 % Cayley miss.
 
@@ -71,13 +71,33 @@ Two consequences for the scorecard:
 | δ_NS, δ_C (superallowed nuclear corrections) | of order 0.2 to 1 % on ft, emitter by emitter (Hardy–Towner) | **External** (F25) |
 | Cayley \|V_ud\| itself | +0.55 % against PDG | Conditional (`conj:weak-axial-cabibbo-cayley`); no radiative content |
 
+### 3d. The pion-induced axial term, piece by piece (follow-up, 2026-12-29)
+
+Cirigliano et al. 2022 (eqs. 7, 8, 13, 27; read from arXiv:2202.10439) write
+
+δ_RC^λ = (α/2π) [Δ^(0)_{A,em} + Δ^(1)_{A,em} − Δ^(0)_{V,em}],
+
+Δ^(0)_{A,em} = Z_π [ (1 + 3g_A²)/2 · (log(μ²/m_π²) − 1) − g_A² ] + Ĉ_A(μ),
+Δ^(1)_{A,em} = Z_π · 4π m_π [ c₄ − c₃ + 3/(8m_N) + 9 g_A²/(16 m_N) ],  Δ^(0)_{V,em} = Ĉ_V,
+
+with Z_π defined by m_{π±}² − m_{π⁰}² = 2e²F_π²Z_π. Their band uses Z_π = 0.81 (from the measured splitting) and Ĉ_A − Ĉ_V = 0.
+
+| Piece | Corpus status |
+|---|---|
+| Z_π | **Conditional.** The corpus proves the DGMLY splitting under Weinberg's sum rules and the scale lock m_ρ² = 8π²F_π² (`WeinbergSumRulesAndDGMLYPionSplittingBridge.lean`). With the definition above this gives 2 Z_π = 3 log 2, so Z_π = (3/2) log 2 ≈ 1.040 (`QOU/StandardModel/PionInducedAxialZpiFromDGMLY.lean`, `zpi_dgmly_ksrf`, sorry-free). Without the scale lock, `zpi_dgmly_general` gives 16π²F_π²Z_π = 3 m_ρ² log 2; at the PDG ρ mass that is 0.927 (comparison only). The value rests on the resonance-saturation hypotheses, which are SM/ChPT statements, not QOU derivations. |
+| log and g_A structure, 3/(8m_N), 9/(16m_N) | Fixed by chiral symmetry; the model has g_A, m_π and m_N on its own arms. Not evaluated here. |
+| c₃, c₄ | **External** (πN fits, strongly order-dependent: Δ^(1) = 10.0 to 15.9). |
+| Ĉ_A − Ĉ_V | **External and unknown**; the band sets it to 0. |
+
+Prediction 4 (preregistered before the run) rescales the band's own terms by Z_π / 0.81 = 1.284. The band becomes **1.85 to 3.22 %** (reconstructed literature band 1.44 to 2.51 %). The inner-box τ_n rows then sit at **−1.12 % to −3.29 %** against PDG on the sym3 arm (was −0.39 to −2.32 %) and −2.98 to −5.12 % on the shared-G arm. So the corpus value of Z_π makes the missing term larger, not smaller. The term as a whole stays **External**: two of its four inputs are fits or unknown.
+
 ## 4. A strand reading (proposal, not a result)
 
-This reading was proposed by the accuracy-map thread (map §6 and §7). It is recorded here because it says where each correction would sit if written in strands. Nothing in this audit depends on it.
+This reading was proposed by the accuracy-map thread (map §6 and §7). It is recorded here because it says where each correction would sit if written in strands. Nothing in §3 depends on it.
 
-In the Standard Model axioms (`def:standard-model`, on branch `claude/standard-model-axioms-2026-12-29`), V is the weak strand and W the strong strand, so the weak current is one V crossing. Electric charge is T₃ + Y and is not a sector. The pair theorem `pair_terms` (`MathlibExt/PairTerms.lean`, on the PR stack #21525 / #21541 / #21544, **not on main**) therefore has no V–L pair factor. Every correction in §3 must then be a connected cluster of three or more bodies:
+In the Standard Model axioms (`def:standard-model`), V is the weak strand and W the strong strand, so the weak current is one V crossing. Electric charge is T₃ + Y and is not a sector. The proposal was:
 
-| Correction | Cluster |
+| Correction | Cluster (proposal) |
 |---|---|
 | Fermi function | (electron, final proton) Coulomb, with the V crossing |
 | Outer δ_R' | a photon crossing on the electron leg |
@@ -86,13 +106,22 @@ In the Standard Model axioms (`def:standard-model`, on branch `claude/standard-m
 
 The photon in this reading is the B₃ class of 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹.
 
-**A Lean corollary that can be written once the stack lands:** from `pair_terms` and SM axioms S0 and S1, no term mixing V and L is a pair term. So the Fermi function and every radiative correction lie at clusters of three or more bodies. The statement carries no values. It is not written here because this PR is based on main and the stack is not merged.
+### 4a. What the theorems on main say (checked after PR 21588 merged)
+
+The corollary planned here ("no V–L pair term, so every radiative correction sits at a cluster of three or more bodies") is **not written**. The theorems already on main say something different, and the proposal's second step does not follow from them.
+
+- `MathlibExt/PairTerms.lean`, `pair_terms`: for three independent sectors, what one body does to another is one factor per sector, with no mixed factor. `TermAddresses.terms_of_a_pair` collects this. A "no V–L pair term" lemma would restate it, so none is added.
+- `TermAddresses.terms_of_many_bodies`: if the observable is a sum over sectors, and each sector part adds over bodies that are apart, then every term sits at one address (sector, connected cluster), once. A term carrying two sectors has no address under these hypotheses. So the γW box, which mixes the photon and the V crossing, is **outside** the hypotheses. The theorem does not place it at a large cluster.
+- The same theorem shows that the square of a total charge has terms on one and two bodies only. If an electric energy is written as such a square, its terms stop at pairs, which is the opposite of "three or more".
+- `docs/audits/2026-12-29-term-completeness-by-sector.md` already records that charge is not a sector and that the electric pair term is a separate assumption.
+
+So the honest statement is: the radiative corrections in §3 break the "sum over sectors" hypothesis. The present theorems say nothing about the cluster size of a mixed electric-weak term. Placing them needs a new hypothesis about how the electric part attaches to the V crossing. That is an open modelling question, not a missing lemma. The corrections in §3 stay External or Conditional as classified there.
 
 ## 5. What would close each item
 
 | Item | What closes it | Bean |
 |---|---|---|
-| Pion-induced δ_RC^λ (largest, −1.8 to −3.7 % on τ_n) | a model pion-loop term on the axial current, with the same π mass and g_A the model already has | `qou-serz` |
+| Pion-induced δ_RC^λ (largest, −1.8 to −3.7 % on τ_n) | a model pion-loop term on the axial current, with the same π mass and g_A the model already has. Z_π is now Conditional at (3/2) log 2 (§3d); c₃, c₄ and Ĉ_A − Ĉ_V still need a model source | `qou-serz` |
 | Δ_R^V | an instance of the inner-box class: Y = 1/3 (N37, N42), a model M_Z, the nucleon form factors | `qou-serz` |
 | EM self-energy in Δm_np | the cell c and self-energy share; accuracy target 6 | `qou-tcl1` |
 | f_C, recoil order | the Coulomb factor from the model's α and proton radius, in place of Wilkinson's number | none yet |
