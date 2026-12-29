@@ -42,7 +42,7 @@ theorem card_inBlock_le (b j : ℕ) (S : Finset (Perm (Fin n)))
   have h1 : S.card ≤ Fintype.card {f : Perm (Fin n) // ∀ a, ¬ p a → f a = a} := by
     rw [← Fintype.card_coe]
     exact Fintype.card_le_of_injective (fun w => ⟨w.1, hS w.1 w.2⟩) fun x y h =>
-      Subtype.ext (by simpa using h)
+      Subtype.ext (by have h2 := congrArg Subtype.val h; exact h2)
   rw [← Fintype.card_congr (Perm.subtypeEquivSubtypePerm p), Fintype.card_perm] at h1
   refine h1.trans (Nat.factorial_le ?_)
   have h2 : Fintype.card {a // p a} ≤ Fintype.card (Fin b) := by

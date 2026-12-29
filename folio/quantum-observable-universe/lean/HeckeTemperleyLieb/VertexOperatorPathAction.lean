@@ -84,7 +84,7 @@ theorem path_action_every_item (hbim : ∀ (x y : B) (c : A), E (ι x * c * ι y
     · show condExp q qi z n 1 = 1
       rw [← map_one (heckeIncl k q qi n), condExp_incl]
     · have h := condExp_sandwich q qi z n 1 1
-      simpa only [map_one, one_mul, mul_one] using h
+      simp only [map_one, one_mul, mul_one] at h; exact h
     · exact Hecke.σ_quadratic_qou k q qi (n + 1) hq (Fin.last n)
     · rw [mode_apply]; exact condExp_mul_incl q qi z n x _
 

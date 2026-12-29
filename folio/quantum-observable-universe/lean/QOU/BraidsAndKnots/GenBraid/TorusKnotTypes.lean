@@ -31,6 +31,12 @@ namespace QOU.MathlibExt.PL.GeomBraid
 open LaurentPolynomial MathlibExt.TorusJones QOU.Mass.QuantumSl2.Alg MathlibExt.KashaevJones
 open QOU.LinkCarrier (pos torusWord)
 
+/-- Coefficients of a Laurent polynomial, read as a function (Mathlib 4.35 made `AddMonoidAlgebra` a
+structure; this restores the earlier `f k` spelling). -/
+noncomputable instance instCoeFunCoeff (S W : Type*) [Semiring S] :
+    CoeFun (AddMonoidAlgebra S W) (fun _ => W → S) :=
+  ⟨fun f => ⇑f.coeff⟩
+
 /-- `1 < s < t` coprime. -/
 local notation "TGood" => _root_.MathlibExt.TorusJones.Good
 
@@ -45,7 +51,7 @@ theorem sub_one_mul_jones {s t : ℕ} (h : TGood s t) :
   refine h1.trans ?_
   congr 1 <;> congr 1 <;> congr 1 <;> simp only [exp₁, exp₂] <;> push_cast <;> ring
 
-theorem coeff_T (a k : ℤ) : (T a : ℤ[T;T⁻¹]) k = if a = k then 1 else 0 := Finsupp.single_apply
+theorem coeff_T (a k : ℤ) : (T a : ℤ[T;T⁻¹]) k = if a = k then 1 else 0 := T_apply k a
 
 theorem torusJones_injective {s t s' t' : ℕ} (h : TGood s t) (h' : TGood s' t') 
     (e : qT4 (torusJones s t 2) = qT4 (torusJones s' t' 2)) : s = s' ∧ t = t' := by

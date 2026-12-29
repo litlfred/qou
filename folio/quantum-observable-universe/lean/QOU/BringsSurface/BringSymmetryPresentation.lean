@@ -149,7 +149,6 @@ theorem comm_three (i : ℕ) : T.a i * T.a (i + 3) = T.a (i + 3) * T.a i := by
   have e3 := T.a_add 3 i
   rw [zero_add] at e0
   rw [add_comm i 3, e0, e3]
-  simp only at h
   calc _ = T.r ^ i * (T.a 0 * T.a 3) * (T.r ^ i)⁻¹ := by group
     _ = _ := h
     _ = _ := by group
@@ -175,7 +174,6 @@ theorem braid_one : T.a 1 * T.a 2 * T.a 1 = T.a 2 * T.a 1 * T.a 2 := by
 
 theorem braid (i : ℕ) : T.a (i + 1) * T.a (i + 2) * T.a (i + 1) = T.a (i + 2) * T.a (i + 1) * T.a (i + 2) := by
   have h := congrArg (fun x => T.r ^ i * x * (T.r ^ i)⁻¹) T.braid_one
-  simp only at h
   rw [add_comm i 1, add_comm i 2, a_add, a_add]
   calc _ = T.r ^ i * (T.a 1 * T.a 2 * T.a 1) * (T.r ^ i)⁻¹ := by group
     _ = _ := h
@@ -189,13 +187,13 @@ theorem cube_of_braid {x y : H} (hx : x * x = 1) (hy : y * y = 1) (h : x * y * x
     _ = 1 := by rw [hx, mul_one, hy, mul_one, hx]
 
 /-- The elements `a₂, a₃, a₄, a₅` satisfy the Coxeter relations of `S₅`. -/
-theorem coxeter (i j : Fin 4) : (T.a (i + 2) * T.a (j + 2)) ^ (CoxeterMatrix.Aₙ 4 i j) = 1 := by
+theorem coxeter (i j : Fin 4) : (T.a (i + 2) * T.a (j + 2)) ^ (CoxeterMatrix.A 4 i j) = 1 := by
   have h1 : ∀ k, T.a k * T.a k = 1 := T.a_mul_self
   have sq2 : ∀ k l, T.a k * T.a l = T.a l * T.a k → (T.a k * T.a l) ^ 2 = 1 := fun k l h => by
     rw [sq]; nth_rewrite 2 [h]
     rw [mul_assoc, ← mul_assoc (T.a l), h1, one_mul, h1]
   have b := T.braid
-  fin_cases i <;> fin_cases j <;> simp [CoxeterMatrix.Aₙ, h1] <;>
+  fin_cases i <;> fin_cases j <;> simp [CoxeterMatrix.A, h1] <;>
     first
     | exact cube_of_braid (h1 _) (h1 _) (b _)
     | exact cube_of_braid (h1 _) (h1 _) (b _).symm
