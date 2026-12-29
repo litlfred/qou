@@ -910,6 +910,24 @@
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the positive-characteristic sentence changed: the 'lifted formal group' / 'Frobenius relation preserved' claim is replaced by a description of the integration theorem over a field of char p. No instance of this criterion."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d23a5e5549d3",
+          "ts": "e83ab689d2e6",
+          "lean": "4a40fbb99d3b",
+          "lean_statement": "3669a3d4c6d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0597bfd122f264c94419955d20cab8c1deb5e84b",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

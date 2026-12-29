@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Reducible representations and fixed points",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-skew-poisson-integration"
+    "papers/quantum-observable-universe/blocks/prop-skew-poisson-integration",
+    "papers/quantum-observable-universe/blocks/def-quantum-su2"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-skew-poisson-integration",
   "tags": [
@@ -23,6 +24,7 @@
     "groebner-basis",
     "pbw"
   ],
+  "leanRef": "qou:QOU.UqSl2.Reducible.reducible_every_item",
   "text": "reducible-reps.md",
   "provenance": "authored"
 }
