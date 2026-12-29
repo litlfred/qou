@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-afb2",
+  "dcterms:title": "Remove sites exactly (normal form route): what a charged loop leaves behind",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-29T21:10:00Z",
+  "dcterms:modified": "2026-12-29T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-afb0/",
+    "dcterms:identifier": "qou-afb0",
+    "dcterms:title": "EPIC: fine-structure constant, corrections complete to order n plus a proved bound on the rest"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-afb2--remove-sites-exactly-normal-form-route.md"
+  },
+  "dcterms:description": "Branch claude/fine-structure-remainder-bound-2026-12-29. Thread \"Bound the fine-structure constant's correction series\". Notes: /mnt/project-files/fine-structure-bound-2026-12-29/.\n\n## 2026-12-29\nDone. Elimination is exact, but leaves delta^m with no charge in it; the photon passes to the new links (site_elimination). The guess that delta gives the sum of squared charges is wrong. Sorting by closed loops replaces it."
+}

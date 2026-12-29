@@ -3674,6 +3674,23 @@
       "dcterms:issued": "1964"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/artin-tate-vandenbergh1990",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Some algebras associated to automorphisms of elliptic curves",
+      "dcterms:creator": [
+        "Artin, Michael",
+        "Tate, John",
+        "Van den Bergh, Michel"
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:publisher": "Birkhäuser",
+      "dcterms:isPartOf": "The Grothendieck Festschrift, Vol. I",
+      "bibo:pages": "33-85"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/artin-tate-vandenbergh1991",
       "@type": [
         "fabio:Work",
@@ -9711,6 +9728,23 @@
       "dcterms:publisher": "Springer",
       "bibo:volume": "36",
       "bibo:doi": "10.1007/978-3-662-03718-8"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bocklandt-schedler-wemyss2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Superpotentials and higher order derivations",
+      "dcterms:creator": [
+        "Bocklandt, Raf",
+        "Schedler, Travis",
+        "Wemyss, Michael"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "Journal of Pure and Applied Algebra",
+      "bibo:volume": "214",
+      "bibo:pages": "1501-1522"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/boden-shimoda2023",
@@ -45932,6 +45966,23 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-9706019v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lu-palmieri-wu-zhang2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Regular algebras of dimension 4 and their A-infinity-Ext-algebras",
+      "dcterms:creator": [
+        "Lu, D.-M.",
+        "Palmieri, J. H.",
+        "Wu, Q.-S.",
+        "Zhang, J. J."
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Duke Mathematical Journal",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0411497"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lu-liu-ding2020-modular-texture-zeros",
       "@type": [
         "fabio:Work",
@@ -55841,6 +55892,19 @@
       ],
       "dcterms:issued": "2010",
       "dcterms:identifier": "https://arxiv.org/abs/1011.4128"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/phung-ho-hai1997-poincare",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Poincaré series of quantum spaces associated to Hecke operators",
+      "dcterms:creator": [
+        "Phùng, Hồ Hải"
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:identifier": "https://arxiv.org/abs/q-alg/9711020"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/phung-ho-hai2003-homological-determinant",

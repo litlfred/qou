@@ -18,12 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
-  "cites": [
-    "references/zhang1998",
-    "references/stephenson-zhang1997"
-  ],
-  "leanRef": "qou:MathlibExt.FundamentalStrand.degree_and_rank",
-  "leanVerified": true,
+  "leanRef": "qou:MathlibExt.Noether.fundamental_strand_degree",
   "text": "fundamental-strand-degree-proof.md",
   "provenance": "authored"
 }

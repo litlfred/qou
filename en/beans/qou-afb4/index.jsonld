@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-afb4",
+  "dcterms:title": "The bound for charged matter with spin 1/2, where loops carry signs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-29T21:10:00Z",
+  "dcterms:modified": "2026-12-29T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-afb0/",
+    "dcterms:identifier": "qou-afb0",
+    "dcterms:title": "EPIC: fine-structure constant, corrections complete to order n plus a proved bound on the rest"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-afb4--the-bound-for-spin-one-half.md"
+  },
+  "dcterms:description": "Branch claude/fine-structure-remainder-bound-2026-12-29. Thread \"Bound the fine-structure constant's correction series\". Notes: /mnt/project-files/fine-structure-bound-2026-12-29/.\n\n## 2026-12-29\nUpper side proved for loops of either sign, with the sum of the sizes of the loops (one_loop_ceiling); weaker than one loop. Open: choose the lattice form of the spin 1/2 strand, compute that sum, and prove a lower side."
+}

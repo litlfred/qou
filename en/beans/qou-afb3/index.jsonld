@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-afb3",
+  "dcterms:title": "Match the formula for 1/alpha to the list of loops, term by term",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-29T21:10:00Z",
+  "dcterms:modified": "2026-12-29T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-afb0/",
+    "dcterms:identifier": "qou-afb0",
+    "dcterms:title": "EPIC: fine-structure constant, corrections complete to order n plus a proved bound on the rest"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-afb3--match-the-formula-to-the-list-of-loops.md"
+  },
+  "dcterms:description": "Branch claude/fine-structure-remainder-bound-2026-12-29. Thread \"Bound the fine-structure constant's correction series\". Notes: /mnt/project-files/fine-structure-bound-2026-12-29/.\n\n## 2026-12-29\nRead order by order, the formula does not fit spinless strands: [2]_q/(8 pi) exceeds (2/(3 pi))^2 for every q > 0 (formula_exceeds_ceiling), with q as the bare gap. Open: another origin, spin 1/2, or another split between orders."
+}

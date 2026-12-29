@@ -1,6 +1,6 @@
 # Glossary coverage QA
 
-Commit `724839b77f08`. Advisory: a gap is a warning, never a publish block.
+Commit `cecd1ef8e209`. Advisory: a gap is a warning, never a publish block.
 
 ## fothleitner2003-quaternionic-flags
 
@@ -92,16 +92,16 @@ Commit `724839b77f08`. Advisory: a gap is a warning, never a publish block.
 
 | Measure | Count |
 |---|---:|
-| Distinct terms found in prose | 731 |
-| ... with a glossary entry | 716 |
-| ... whose entry links Lean | 542 |
+| Distinct terms found in prose | 734 |
+| ... with a glossary entry | 719 |
+| ... whose entry links Lean | 544 |
 | ... with no glossary entry | 14 |
-| Glossary entries | 711 |
-| ... linking a Lean declaration | 537 |
-| Blocks scanned | 7026 |
-| Blocks with every term linked (pass) | 3836 |
+| Glossary entries | 714 |
+| ... linking a Lean declaration | 539 |
+| Blocks scanned | 7037 |
+| Blocks with every term linked (pass) | 3845 |
 | Blocks with a gap (warn) | 2414 |
-| Blocks using no listed term (n/a) | 776 |
+| Blocks using no listed term (n/a) | 778 |
 
 ### Model terms (physical names): defined in Lean and indexed
 
@@ -110,15 +110,15 @@ Commit `724839b77f08`. Advisory: a gap is a warning, never a publish block.
 | baryon | 134 | `def:borromean-baryon` | `qou:QOU.Archimedean.BorromeanBaryon` | unregistered |
 | nucleon | 517 | `def:nucleon-hecke-element` | `qou:NucleonHeckeElement` | linked |
 | proton | 450 | `def:categorical-proton` | `qou:QOU.StandardModel.Particles.protonContent` | linked |
-| electron | 356 | `def:electron-knot` | `qou:QOU.StandardModel.Particles.electronWord` | linked |
+| electron | 357 | `def:electron-knot` | `qou:QOU.StandardModel.Particles.electronWord` | linked |
 | quark | 350 | `def:quark` | `qou:QOU.StandardModel.Particles.Quark` | linked |
 | neutron | 330 | `def:categorical-neutron` | `qou:QOU.StandardModel.Particles.neutronContent` | linked |
 | lepton | 237 | `def:lepton` | `qou:QOU.StandardModel.Particles.Lepton` | linked |
 | nucleus | 232 | `def:stable-nucleus` | `qou:QOU.Torsion.StableNucleus` | linked |
 | atom | 229 | `def:atom-word` | `qou:QOU.BraidKnot.AtomWord` | linked |
-| photon | 228 | `def:photon` | `qou:QOU.StandardModel.PhotonClass.photonClass` | linked |
+| photon | 227 | `def:photon` | `qou:QOU.StandardModel.PhotonClass.photonClass` | linked |
 | muon | 136 | `def:muon` | `qou:QOU.StandardModel.Particles.muonWord` | linked |
-| hadron | 119 | `def:hadron` | `qou:QOU.Hadron` | linked |
+| hadron | 117 | `def:hadron` | `qou:QOU.Hadron` | linked |
 | meson | 116 | `def:categorical-meson` | `qou:QOU.StandardModel.Particles.MesonPairState.state` | linked |
 | boson | 101 | `def:fermion-boson-decomposition` | `qou:QOU.Fermion` | linked |
 | antiparticle | 99 | `def:antiparticle` | `qou:QOU.StandardModel.Particles.antiparticleDual` | linked |
@@ -405,7 +405,7 @@ lean-ref-missing: 231, word-defined-twice: 4
 
 ### Glossary entries with no Lean link
 
-`aether`, `balanced-writhe-knot-energy`, `borromean-step`, `brane`, `bratteli-diagram`, `chiral-quantum-pressure`, `chiral-torsion-coupling`, `chiral-torsion-energy`, `cohomology`, `colour-weak-kron-schur-coupling`, `compact-closed-category`, `coxeter-step`, `dehn-twist`, `estimate-status-by-construction`, `estimate-status-calibration`, `estimate-status-conditional`, `estimate-status-derived`, `estimate-status-discrepant`, `estimate-status-identification`, `estimate-status-not-compared`, `estimate-status-open`, `estimate-status-selected`, `estimate-status-unclassified`, `estimate-status-within-1-sigma`, `estimate-status-within-3-sigma`, `gqou-index-d`, `gqou-index-h`, `gqou-index-j`, `gqou-index-k`, `gqou-index-psi`, `gqou-index-y`, `gqou-index-ym`, `gqou-index-z`, `gqou-operator-multi-index`, `groebner-shirshov-basis`, `kashaev-invariant`, `knot`, `kron-reduction`, `littlewood-richardson-rule`, `markov-trace`, `modified-trace`, `named-choice-n1`, `named-choice-n10`, `named-choice-n11`, `named-choice-n12`, `named-choice-n13`, `named-choice-n14`, `named-choice-n15`, `named-choice-n16`, `named-choice-n17`, `named-choice-n18`, `named-choice-n19`, `named-choice-n2`, `named-choice-n20`, `named-choice-n21`, `named-choice-n22`, `named-choice-n23`, `named-choice-n24`, `named-choice-n25`, `named-choice-n26`, `named-choice-n27`, `named-choice-n28`, `named-choice-n29`, `named-choice-n3`, `named-choice-n30`, `named-choice-n31`, `named-choice-n32`, `named-choice-n33`, `named-choice-n34`, `named-choice-n35`, `named-choice-n36`, `named-choice-n37`, `named-choice-n38`, `named-choice-n39`, `named-choice-n4`, `named-choice-n40`, `named-choice-n41`, `named-choice-n42`, `named-choice-n43`, `named-choice-n44`, `named-choice-n45`, `named-choice-n46`, `named-choice-n47`, `named-choice-n48`, `named-choice-n49`, `named-choice-n5`, `named-choice-n50`, `named-choice-n51`, `named-choice-n52`, `named-choice-n53`, `named-choice-n54`, `named-choice-n6`, `named-choice-n63`, `named-choice-n64`, `named-choice-n65`, `named-choice-n66`, `named-choice-n67`, `named-choice-n68`, `named-choice-n69`, `named-choice-n7`, `named-choice-n70`, `named-choice-n71`, `named-choice-n72`, `named-choice-n73`, `named-choice-n8`, `named-choice-n9`, `neutral-kron-schur-coupling`, `no-quasi-zeros`, `pivotal-category`, `plancherel-measure`, `q-bit`, `q-bit-skein`, `q-tetrahedral-packing-energy`, `quantum-pressure-gradient`, `quantum-star-mesh-coupling`, `reshetikhin-turaev-functor`, `row-alpha-form-b`, `row-alpha-form-c`, `row-be8-wkb-width`, `row-binding-deformed-level-pairing`, `row-binding-edge-share-unknown-mechanism`, `row-binding-light-full-bond-share`, `row-binding-one-cell-edge-share`, `row-binding-pauli-ladder`, `row-binding-pauli-ladder-edge-share`, `row-binding-projector-bond-share`, `row-binding-quartet-cell-law-h`, `row-binding-quartet-cell-law-l2`, `row-binding-quartet-loop-law-h`, `row-binding-quartet-loop-law-l2`, `row-binding-turnback-bulk-share`, `row-binding-two-ended-projector-share`, `row-coulomb-3h-3he-watson-fcc`, `row-delta-m-np`, `row-delta-m-np-borromean-quadrupole`, `row-delta-m-np-strong-type-b`, `row-ft-00-superallowed`, `row-g-a-shared-g`, `row-g-a-zero`, `row-m-e`, `row-m-k`, `row-m-mu`, `row-m-mu-type-b`, `row-m-n`, `row-m-n-borromean-quadrupole`, `row-m-p`, `row-m-pi`, `row-m-tau-over-m-e`, `row-mk-over-mpi`, `row-mu-p-mu-n`, `row-nuclear-rest-mass-3d`, `row-q-alpha-deformed-level-pairing`, `row-q-beta-borromean-quadrupole`, `row-q-beta-deformed-level-pairing`, `row-q-beta-free-neutron`, `row-q-beta-pauli-ladder`, `row-q-beta-pauli-pairing`, `row-q-beta-tritium-15-strand`, `row-rydberg-form-b`, `row-rydberg-form-c`, `row-t-half-137cs-1u`, `row-t-half-3h-mirror`, `row-tau-n-bare`, `row-tau-n-coulomb`, `row-tau-n-inner-sharedg`, `row-tau-n-inner-sym3`, `row-tau-n-outer`, `row-tetrahedral-3d-simplicial`, `row-v-ud-cayley`, `row-v-weak`, `spectral-sequence`, `vacuum-monoid`, `vacuum-ring`, `wedderburn-decomposition`
+`aether`, `balanced-writhe-knot-energy`, `borromean-step`, `brane`, `bratteli-diagram`, `chiral-quantum-pressure`, `chiral-torsion-coupling`, `chiral-torsion-energy`, `cohomology`, `colour-weak-kron-schur-coupling`, `compact-closed-category`, `coxeter-step`, `dehn-twist`, `estimate-status-by-construction`, `estimate-status-calibration`, `estimate-status-conditional`, `estimate-status-derived`, `estimate-status-discrepant`, `estimate-status-identification`, `estimate-status-not-compared`, `estimate-status-open`, `estimate-status-selected`, `estimate-status-unclassified`, `estimate-status-within-1-sigma`, `estimate-status-within-3-sigma`, `exterior-states-of-a-sum`, `gqou-index-d`, `gqou-index-h`, `gqou-index-j`, `gqou-index-k`, `gqou-index-psi`, `gqou-index-y`, `gqou-index-ym`, `gqou-index-z`, `gqou-operator-multi-index`, `groebner-shirshov-basis`, `kashaev-invariant`, `knot`, `kron-reduction`, `littlewood-richardson-rule`, `markov-trace`, `modified-trace`, `named-choice-n1`, `named-choice-n10`, `named-choice-n11`, `named-choice-n12`, `named-choice-n13`, `named-choice-n14`, `named-choice-n15`, `named-choice-n16`, `named-choice-n17`, `named-choice-n18`, `named-choice-n19`, `named-choice-n2`, `named-choice-n20`, `named-choice-n21`, `named-choice-n22`, `named-choice-n23`, `named-choice-n24`, `named-choice-n25`, `named-choice-n26`, `named-choice-n27`, `named-choice-n28`, `named-choice-n29`, `named-choice-n3`, `named-choice-n30`, `named-choice-n31`, `named-choice-n32`, `named-choice-n33`, `named-choice-n34`, `named-choice-n35`, `named-choice-n36`, `named-choice-n37`, `named-choice-n38`, `named-choice-n39`, `named-choice-n4`, `named-choice-n40`, `named-choice-n41`, `named-choice-n42`, `named-choice-n43`, `named-choice-n44`, `named-choice-n45`, `named-choice-n46`, `named-choice-n47`, `named-choice-n48`, `named-choice-n49`, `named-choice-n5`, `named-choice-n50`, `named-choice-n51`, `named-choice-n52`, `named-choice-n53`, `named-choice-n54`, `named-choice-n6`, `named-choice-n63`, `named-choice-n64`, `named-choice-n65`, `named-choice-n66`, `named-choice-n67`, `named-choice-n68`, `named-choice-n69`, `named-choice-n7`, `named-choice-n70`, `named-choice-n71`, `named-choice-n72`, `named-choice-n73`, `named-choice-n8`, `named-choice-n9`, `neutral-kron-schur-coupling`, `no-quasi-zeros`, `pivotal-category`, `plancherel-measure`, `q-bit`, `q-bit-skein`, `q-tetrahedral-packing-energy`, `quantum-pressure-gradient`, `quantum-star-mesh-coupling`, `reshetikhin-turaev-functor`, `row-alpha-form-b`, `row-alpha-form-c`, `row-be8-wkb-width`, `row-binding-deformed-level-pairing`, `row-binding-edge-share-unknown-mechanism`, `row-binding-light-full-bond-share`, `row-binding-one-cell-edge-share`, `row-binding-pauli-ladder`, `row-binding-pauli-ladder-edge-share`, `row-binding-projector-bond-share`, `row-binding-quartet-cell-law-h`, `row-binding-quartet-cell-law-l2`, `row-binding-quartet-loop-law-h`, `row-binding-quartet-loop-law-l2`, `row-binding-turnback-bulk-share`, `row-binding-two-ended-projector-share`, `row-coulomb-3h-3he-watson-fcc`, `row-delta-m-np`, `row-delta-m-np-borromean-quadrupole`, `row-delta-m-np-strong-type-b`, `row-ft-00-superallowed`, `row-g-a-shared-g`, `row-g-a-zero`, `row-m-e`, `row-m-k`, `row-m-mu`, `row-m-mu-type-b`, `row-m-n`, `row-m-n-borromean-quadrupole`, `row-m-p`, `row-m-pi`, `row-m-tau-over-m-e`, `row-mk-over-mpi`, `row-mu-p-mu-n`, `row-nuclear-rest-mass-3d`, `row-q-alpha-deformed-level-pairing`, `row-q-beta-borromean-quadrupole`, `row-q-beta-deformed-level-pairing`, `row-q-beta-free-neutron`, `row-q-beta-pauli-ladder`, `row-q-beta-pauli-pairing`, `row-q-beta-tritium-15-strand`, `row-rydberg-form-b`, `row-rydberg-form-c`, `row-t-half-137cs-1u`, `row-t-half-3h-mirror`, `row-tau-n-bare`, `row-tau-n-coulomb`, `row-tau-n-inner-sharedg`, `row-tau-n-inner-sym3`, `row-tau-n-outer`, `row-tetrahedral-3d-simplicial`, `row-v-ud-cayley`, `row-v-weak`, `spectral-sequence`, `vacuum-monoid`, `vacuum-ring`, `wedderburn-decomposition`
 
 ## speculative-open-problems
 

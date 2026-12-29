@@ -2,7 +2,7 @@
  "$schema": "qou-block-qa-criterion/v1",
  "criterion": "lean-no-definitional-laundering",
  "family": "proof-lean",
- "commit": "724839b77f081d5691567e03e1b2a4a87e06c239",
+ "commit": "cecd1ef8e2096ccda76f5e65b7dac6fd15603834",
  "counts": {
   "pass": 6
  },

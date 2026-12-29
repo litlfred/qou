@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-afb0",
+  "dcterms:title": "EPIC: fine-structure constant, corrections complete to order n plus a proved bound on the rest",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-29T21:10:00Z",
+  "dcterms:modified": "2026-12-29T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-afb0--epic-fine-structure-corrections-complete-with-a-bound.md"
+  },
+  "dcterms:description": "Owner, 2026-12-29 20:42Z: \"start working on this.. put as epic under SM/phys mileston\". 20:44Z: \"go\" on the normal form route.\n\nAim: say \"complete up to order n, with a proved error\" for the strength of the electric force, for an exactly stated quantity.\n\nThe quantity is the change of strength between two scales. The bare value is one number at one scale and drops out of that change.\n\nChildren: qou-afb1 (bound), qou-afb2 (elimination of sites), qou-afb3 (match with the formula), qou-afb4 (spin 1/2), qou-afb5 (weak and strong), qou-afb6 (gap held fixed).\n\nRelated: qou-3l2l (accuracy of the formula, under qou-10v9), qou-bqtl (lists of terms). No measured value in a proof, no fitting, q0 from axioms alone is off limits. Branch claude/fine-structure-remainder-bound-2026-12-29. Thread \"Bound the fine-structure constant's correction series\". Notes: /mnt/project-files/fine-structure-bound-2026-12-29/.\n\n## 2026-12-29\nFirst result: for spinless charged strands on a finite lattice with an open gap, all orders together shift the inverse strength by an amount between 0 and C/(1 - alpha C), with C the one-loop value; uniform in the volume. Audit docs/audits/2026-12-29-fine-structure-remainder-bound.md on the branch. Lean QOU/Transcendental/StandardModel/ChargedLoopBound.lean. No PR open; it needs the owner's tap."
+}

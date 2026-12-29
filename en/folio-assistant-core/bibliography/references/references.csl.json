@@ -3428,6 +3428,38 @@
     "note": "ACCESS: Holt, Rinehart and Winston, Athena Series Selected Topics in Mathematics, translated by Michael Butler; owner-supplied PDF (23 pp text, 2026-12-06). Copyrighted translation: NOT placed in library/ (light ingest, owner 2026-12-04). UNVERIFIED: original German Einfuehrung in die Theorie der Gammafunktion (Teubner 1931). Source of the Bohr-Mollerup characterisation for the GammaMultiplication item; snapshot of the specific theorem only if a derivation relies on it."
   },
   {
+    "id": "artin-tate-vandenbergh1990",
+    "type": "chapter",
+    "title": "Some algebras associated to automorphisms of elliptic curves",
+    "author": [
+      {
+        "family": "Artin",
+        "given": "Michael"
+      },
+      {
+        "family": "Tate",
+        "given": "John"
+      },
+      {
+        "family": "Van den Bergh",
+        "given": "Michel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "The Grothendieck Festschrift, Vol. I",
+    "publisher": "Birkhäuser",
+    "page": "33-85",
+    "collection-title": "Progress in Mathematics",
+    "collection-number": "86",
+    "note": "Cited for the regularity of the three-dimensional Sklyanin algebras outside twelve parameter points."
+  },
+  {
     "id": "artin-tate-vandenbergh1991",
     "type": "article-journal",
     "title": "Modules over regular algebras of dimension 3",
@@ -10421,6 +10453,36 @@
     "volume": "36",
     "DOI": "10.1007/978-3-662-03718-8",
     "collection-title": "Ergebnisse der Mathematik und ihrer Grenzgebiete (3)"
+  },
+  {
+    "id": "bocklandt-schedler-wemyss2010",
+    "type": "article-journal",
+    "title": "Superpotentials and higher order derivations",
+    "author": [
+      {
+        "family": "Bocklandt",
+        "given": "Raf"
+      },
+      {
+        "family": "Schedler",
+        "given": "Travis"
+      },
+      {
+        "family": "Wemyss",
+        "given": "Michael"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "container-title": "Journal of Pure and Applied Algebra",
+    "volume": "214",
+    "page": "1501-1522",
+    "note": "arXiv:0802.0162. Proposition 7.1: the four-dimensional Sklyanin algebra is the ring of the second derivatives of a form of degree four, and the complex of derivatives of the form resolves it."
   },
   {
     "id": "boden-shimoda2023",
@@ -55922,6 +55984,39 @@
     "note": "ACCESS: arXiv open page; PDF read (full text) for this ingest 2026-12-05 from an owner-supplied copy (v2, 14 Aug 2019), not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, DOI (recalled: Phys. Lett. B 797 (2019) 134863). Pionless SU(4)-invariant lattice EFT, two-body C2 plus three-body C3 coupling, local and nonlocal smearing sL, sNL: four fitted parameters reproduce light and medium nuclei to a few percent. Verdict: comparator and context for binding (SU(4) coherence; one 3N contact), a fit, so no QOU derivation rule."
   },
   {
+    "id": "lu-palmieri-wu-zhang2007",
+    "type": "article-journal",
+    "title": "Regular algebras of dimension 4 and their A-infinity-Ext-algebras",
+    "author": [
+      {
+        "family": "Lu",
+        "given": "D.-M."
+      },
+      {
+        "family": "Palmieri",
+        "given": "J. H."
+      },
+      {
+        "family": "Wu",
+        "given": "Q.-S."
+      },
+      {
+        "family": "Zhang",
+        "given": "J. J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "container-title": "Duke Mathematical Journal",
+    "URL": "https://arxiv.org/abs/math/0411497",
+    "note": "Read in arXiv:math/0411497v1: Lemma 1.3 (a Noetherian regular algebra of global dimension 4 is a domain, from Artin-Tate-Van den Bergh) and Proposition 1.4 (generated in degree 1: 2, 3 or 4 generators, with relation degrees 3,4; 2,2,3,3; or six quadratic). Journal data not yet checked against the publisher record."
+  },
+  {
     "id": "lu-liu-ding2020-modular-texture-zeros",
     "type": "article-journal",
     "title": "Modular symmetry origin of texture zeros and quark lepton unification",
@@ -66667,6 +66762,26 @@
       ]
     },
     "URL": "https://arxiv.org/abs/1011.4128"
+  },
+  {
+    "id": "phung-ho-hai1997-poincare",
+    "type": "article",
+    "title": "Poincaré series of quantum spaces associated to Hecke operators",
+    "author": [
+      {
+        "family": "Phùng",
+        "given": "Hồ Hải"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/q-alg/9711020",
+    "note": "Read in arXiv:q-alg/9711020v1: Section 4, equation (17) (the exterior Poincaré polynomial of a quasi-even Hecke operator has only real roots of one sign), Theorem 4.2 and Corollary 4.3 (rank at most the dimension; at equality the polynomial is (1+t)^r)."
   },
   {
     "id": "phung-ho-hai2003-homological-determinant",

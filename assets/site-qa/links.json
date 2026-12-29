@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 111934,
+ "pages": 111973,
  "unresolved": [
   {
    "page": "en/python-api/pyhecke/partition.html",

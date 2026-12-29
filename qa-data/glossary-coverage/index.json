@@ -1,10 +1,10 @@
 {
  "$schema": "qou-glossary-coverage/v1",
  "criterion": "glossary-term-coverage",
- "commit": "724839b77f081d5691567e03e1b2a4a87e06c239",
+ "commit": "cecd1ef8e2096ccda76f5e65b7dac6fd15603834",
  "advisory": true,
  "counts": {
-  "pass": 3838,
+  "pass": 3847,
   "warn": 2753,
   "fail": 0,
   "unknown": 0
@@ -562,12 +562,12 @@
   },
   {
    "paper": "quantum-observable-universe",
-   "terms_found": 731,
-   "glossary_hits": 716,
-   "lean_linked": 542,
+   "terms_found": 734,
+   "glossary_hits": 719,
+   "lean_linked": 544,
    "missing_from_glossary": 14,
-   "glossary_entries": 711,
-   "glossary_entries_lean_linked": 537,
+   "glossary_entries": 714,
+   "glossary_entries_lean_linked": 539,
    "glossary_entries_without_lean": [
     "aether",
     "balanced-writhe-knot-energy",
@@ -594,6 +594,7 @@
     "estimate-status-unclassified",
     "estimate-status-within-1-sigma",
     "estimate-status-within-3-sigma",
+    "exterior-states-of-a-sum",
     "gqou-index-d",
     "gqou-index-h",
     "gqou-index-j",
@@ -744,14 +745,14 @@
     "vacuum-ring",
     "wedderburn-decomposition"
    ],
-   "blocks_scanned": 7026,
+   "blocks_scanned": 7037,
    "counts": {
-    "pass": 3836,
+    "pass": 3845,
     "warn": 2414,
     "fail": 0,
     "unknown": 0
    },
-   "n/a": 776,
+   "n/a": 778,
    "model_terms": {
     "alpha-particle": {
      "term": "alpha particle",
@@ -806,7 +807,7 @@
      "term": "electron",
      "definedBy": "def:electron-knot",
      "status": "linked",
-     "blocks": 356,
+     "blocks": 357,
      "lean": "qou:QOU.StandardModel.Particles.electronWord"
     },
     "fermion": {
@@ -834,7 +835,7 @@
      "term": "hadron",
      "definedBy": "def:hadron",
      "status": "linked",
-     "blocks": 119,
+     "blocks": 117,
      "lean": "qou:QOU.Hadron"
     },
     "helion": {
@@ -918,7 +919,7 @@
      "term": "photon",
      "definedBy": "def:photon",
      "status": "linked",
-     "blocks": 228,
+     "blocks": 227,
      "lean": "qou:QOU.StandardModel.PhotonClass.photonClass"
     },
     "pion": {
@@ -2877,8 +2878,8 @@
    "terms": {
     "commutative-ring": {
      "status": "linked",
-     "blocks": 1320,
-     "occurrences": 1711,
+     "blocks": 1321,
+     "occurrences": 1713,
      "lean": {
       "source": "mathlib",
       "decl": "CommRing",
@@ -2888,8 +2889,8 @@
     },
     "ring": {
      "status": "linked",
-     "blocks": 997,
-     "occurrences": 1641,
+     "blocks": 1000,
+     "occurrences": 1657,
      "lean": {
       "source": "mathlib",
       "decl": "Ring",
@@ -2899,8 +2900,8 @@
     },
     "polynomial": {
      "status": "linked",
-     "blocks": 994,
-     "occurrences": 1890,
+     "blocks": 998,
+     "occurrences": 1899,
      "lean": {
       "source": "mathlib",
       "decl": "Polynomial",
@@ -2910,8 +2911,8 @@
     },
     "matrix": {
      "status": "linked",
-     "blocks": 989,
-     "occurrences": 2193,
+     "blocks": 991,
+     "occurrences": 2194,
      "lean": {
       "source": "mathlib",
       "decl": "Matrix",
@@ -2921,14 +2922,14 @@
     },
     "knot": {
      "status": "no-lean",
-     "blocks": 848,
-     "occurrences": 2156,
+     "blocks": 851,
+     "occurrences": 2159,
      "term": "knot"
     },
     "group": {
      "status": "linked",
-     "blocks": 830,
-     "occurrences": 1846,
+     "blocks": 832,
+     "occurrences": 1845,
      "lean": {
       "source": "mathlib",
       "decl": "Group",
@@ -2944,8 +2945,8 @@
     },
     "representation": {
      "status": "linked",
-     "blocks": 711,
-     "occurrences": 1167,
+     "blocks": 709,
+     "occurrences": 1165,
      "lean": {
       "source": "mathlib",
       "decl": "Representation",
@@ -2956,12 +2957,12 @@
     "aether": {
      "status": "no-lean",
      "blocks": 699,
-     "occurrences": 1132
+     "occurrences": 1135
     },
     "eigenvalue": {
      "status": "linked",
-     "blocks": 614,
-     "occurrences": 1122,
+     "blocks": 619,
+     "occurrences": 1131,
      "lean": {
       "source": "mathlib",
       "decl": "Module.End.HasEigenvalue",
@@ -3010,7 +3011,7 @@
     },
     "root-of-unity": {
      "status": "linked",
-     "blocks": 433,
+     "blocks": 434,
      "occurrences": 633,
      "lean": {
       "source": "mathlib",
@@ -3021,8 +3022,8 @@
     },
     "ideal": {
      "status": "linked",
-     "blocks": 384,
-     "occurrences": 749,
+     "blocks": 382,
+     "occurrences": 747,
      "lean": {
       "source": "mathlib",
       "decl": "Ideal",
@@ -3032,8 +3033,8 @@
     },
     "electron": {
      "status": "linked",
-     "blocks": 356,
-     "occurrences": 875,
+     "blocks": 357,
+     "occurrences": 877,
      "lean": {
       "source": "qou",
       "decl": "QOU.StandardModel.Particles.electronWord"
@@ -3042,7 +3043,7 @@
     "category": {
      "status": "linked",
      "blocks": 353,
-     "occurrences": 591,
+     "occurrences": 590,
      "lean": {
       "source": "mathlib",
       "decl": "CategoryTheory.Category",
@@ -3061,8 +3062,8 @@
     },
     "determinant": {
      "status": "linked",
-     "blocks": 333,
-     "occurrences": 606,
+     "blocks": 335,
+     "occurrences": 608,
      "lean": {
       "source": "mathlib",
       "decl": "Matrix.det",
@@ -3081,8 +3082,8 @@
     },
     "quantum-observable-universe": {
      "status": "linked",
-     "blocks": 289,
-     "occurrences": 454,
+     "blocks": 290,
+     "occurrences": 451,
      "lean": {
       "source": "qou",
       "decl": "QOU.Core.QuantumObservableUniverse"
@@ -3091,7 +3092,7 @@
     "functor": {
      "status": "linked",
      "blocks": 281,
-     "occurrences": 497,
+     "occurrences": 495,
      "lean": {
       "source": "mathlib",
       "decl": "CategoryTheory.Functor",
@@ -3137,8 +3138,8 @@
     },
     "photon": {
      "status": "linked",
-     "blocks": 228,
-     "occurrences": 596,
+     "blocks": 227,
+     "occurrences": 594,
      "lean": {
       "source": "qou",
       "decl": "QOU.StandardModel.PhotonClass.photonClass"
@@ -3248,8 +3249,8 @@
     },
     "tensor-product": {
      "status": "linked",
-     "blocks": 142,
-     "occurrences": 198,
+     "blocks": 141,
+     "occurrences": 197,
      "lean": {
       "source": "mathlib",
       "decl": "TensorProduct",
@@ -3327,22 +3328,22 @@
      },
      "term": "power series"
     },
-    "hadron": {
-     "status": "linked",
-     "blocks": 119,
-     "occurrences": 206,
-     "lean": {
-      "source": "qou",
-      "decl": "QOU.Hadron"
-     }
-    },
     "quantum-universe": {
      "status": "linked",
      "blocks": 119,
-     "occurrences": 197,
+     "occurrences": 198,
      "lean": {
       "source": "qou",
       "decl": "QOU.QuantumUniverse"
+     }
+    },
+    "hadron": {
+     "status": "linked",
+     "blocks": 117,
+     "occurrences": 204,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Hadron"
      }
     },
     "meson": {
@@ -3557,8 +3558,8 @@
     },
     "symmetric-group": {
      "status": "linked",
-     "blocks": 69,
-     "occurrences": 90,
+     "blocks": 68,
+     "occurrences": 89,
      "lean": {
       "source": "mathlib",
       "decl": "Equiv.Perm",
@@ -3700,11 +3701,6 @@
      },
      "term": "abelian group"
     },
-    "vacuum-ring": {
-     "status": "no-lean",
-     "blocks": 55,
-     "occurrences": 95
-    },
     "borromean-baryon": {
      "status": "linked",
      "blocks": 54,
@@ -3782,6 +3778,11 @@
       "decl": "QOU.BraidKnot.AtomWord"
      }
     },
+    "vacuum-ring": {
+     "status": "no-lean",
+     "blocks": 48,
+     "occurrences": 86
+    },
     "categorical-instanton": {
      "status": "linked",
      "blocks": 47,
@@ -3809,6 +3810,17 @@
       "decl": "QOU.Braiding.CoulombCharge"
      }
     },
+    "elliptic-curve": {
+     "status": "linked",
+     "blocks": 45,
+     "occurrences": 70,
+     "lean": {
+      "source": "mathlib",
+      "decl": "WeierstrassCurve.IsElliptic",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=WeierstrassCurve.IsElliptic#doc"
+     },
+     "term": "elliptic curve"
+    },
     "nuclide": {
      "status": "linked",
      "blocks": 45,
@@ -3826,17 +3838,6 @@
       "source": "qou",
       "decl": "TangentAlgebra.tower"
      }
-    },
-    "elliptic-curve": {
-     "status": "linked",
-     "blocks": 44,
-     "occurrences": 69,
-     "lean": {
-      "source": "mathlib",
-      "decl": "WeierstrassCurve.IsElliptic",
-      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=WeierstrassCurve.IsElliptic#doc"
-     },
-     "term": "elliptic curve"
     },
     "spectral-sequence": {
      "status": "no-lean",
@@ -4067,15 +4068,6 @@
       "decl": "QOU.InformationTheory.JetHorizon"
      }
     },
-    "vacuum-algebra": {
-     "status": "linked",
-     "blocks": 32,
-     "occurrences": 61,
-     "lean": {
-      "source": "qou",
-      "decl": "QOU.FundamentalObject"
-     }
-    },
     "aeon": {
      "status": "linked",
      "blocks": 31,
@@ -4103,6 +4095,15 @@
       "decl": "QOU.Archimedean.BetaDecaySkein"
      }
     },
+    "fundamental-strand": {
+     "status": "linked",
+     "blocks": 31,
+     "occurrences": 52,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.Noether.FundamentalStrand"
+     }
+    },
     "quaternion": {
      "status": "linked",
      "blocks": 31,
@@ -4113,15 +4114,6 @@
       "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Quaternion#doc"
      },
      "term": "quaternion"
-    },
-    "fundamental-strand": {
-     "status": "linked",
-     "blocks": 30,
-     "occurrences": 51,
-     "lean": {
-      "source": "qou",
-      "decl": "MathlibExt.FundamentalStrand"
-     }
     },
     "gluon": {
      "status": "linked",
@@ -4182,6 +4174,17 @@
       "decl": "QOU.DescentInvolution"
      }
     },
+    "exact-sequence": {
+     "status": "linked",
+     "blocks": 29,
+     "occurrences": 44,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.ShortComplex.Exact",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.ShortComplex.Exact#doc"
+     },
+     "term": "exact sequence"
+    },
     "kaon": {
      "status": "linked",
      "blocks": 29,
@@ -4218,17 +4221,6 @@
       "decl": "QOU.AppendixSurreals.SurrealField"
      },
      "term": "surreal number"
-    },
-    "exact-sequence": {
-     "status": "linked",
-     "blocks": 28,
-     "occurrences": 43,
-     "lean": {
-      "source": "mathlib",
-      "decl": "CategoryTheory.ShortComplex.Exact",
-      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.ShortComplex.Exact#doc"
-     },
-     "term": "exact sequence"
     },
     "higgs-boson": {
      "status": "linked",
@@ -4532,6 +4524,15 @@
       "decl": "QOU.HyperellipticQuintic"
      }
     },
+    "vacuum-algebra": {
+     "status": "linked",
+     "blocks": 20,
+     "occurrences": 42,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FundamentalObject"
+     }
+    },
     "categorical-hamiltonian": {
      "status": "linked",
      "blocks": 19,
@@ -4539,15 +4540,6 @@
      "lean": {
       "source": "qou",
       "decl": "QOU.Core.CategoricalHamiltonianLegendre.canonicalHamiltonian"
-     }
-    },
-    "chosen-frame": {
-     "status": "linked",
-     "blocks": 19,
-     "occurrences": 28,
-     "lean": {
-      "source": "qou",
-      "decl": "QOU.Core.FunctorialModels.StrandUniverse"
      }
     },
     "gravitational-constant": {
@@ -4835,6 +4827,17 @@
       "decl": "QOU.BigBangState"
      }
     },
+    "binomial-coefficient": {
+     "status": "linked",
+     "blocks": 15,
+     "occurrences": 20,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Nat.choose",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.choose#doc"
+     },
+     "term": "binomial coefficient"
+    },
     "birthday-grading": {
      "status": "linked",
      "blocks": 15,
@@ -4884,17 +4887,6 @@
      },
      "term": "vector bundle"
     },
-    "binomial-coefficient": {
-     "status": "linked",
-     "blocks": 14,
-     "occurrences": 19,
-     "lean": {
-      "source": "mathlib",
-      "decl": "Nat.choose",
-      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.choose#doc"
-     },
-     "term": "binomial coefficient"
-    },
     "bundle-initial-conditions": {
      "status": "linked",
      "blocks": 14,
@@ -4943,6 +4935,15 @@
       "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=GenContFract#doc"
      },
      "term": "continued fraction"
+    },
+    "localized-knot": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 18,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LocalizedKnot"
+     }
     },
     "lp-stable": {
      "status": "linked",
@@ -5063,6 +5064,15 @@
       "decl": "QOU.GrothendieckChern.chernCharacter"
      }
     },
+    "chosen-frame": {
+     "status": "linked",
+     "blocks": 13,
+     "occurrences": 21,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.FunctorialModels.StrandUniverse"
+     }
+    },
     "collision-transition": {
      "status": "linked",
      "blocks": 13,
@@ -5097,15 +5107,6 @@
      "lean": {
       "source": "qou",
       "decl": "QOU.BraidKnot.KnotOperatorEnergy"
-     }
-    },
-    "localized-knot": {
-     "status": "linked",
-     "blocks": 13,
-     "occurrences": 16,
-     "lean": {
-      "source": "qou",
-      "decl": "QOU.LocalizedKnot"
      }
     },
     "ns-regular-qou": {
@@ -5574,7 +5575,7 @@
     "colour-fundamental": {
      "status": "linked",
      "blocks": 9,
-     "occurrences": 13,
+     "occurrences": 14,
      "lean": {
       "source": "qou",
       "decl": "QOU.FlavouredQuantumObservableUniverse"
@@ -5674,15 +5675,6 @@
       "decl": "QOU.Archimedean.LeptonNumber"
      }
     },
-    "localized-hadron": {
-     "status": "linked",
-     "blocks": 9,
-     "occurrences": 13,
-     "lean": {
-      "source": "qou",
-      "decl": "QOU.LocalizedHadron"
-     }
-    },
     "molecular-assembly-projector": {
      "status": "linked",
      "blocks": 9,
@@ -5735,15 +5727,6 @@
      "lean": {
       "source": "qou",
       "decl": "QOU.BringsSurface.ReebEpsilon"
-     }
-    },
-    "volume-form-of-degree": {
-     "status": "linked",
-     "blocks": 9,
-     "occurrences": 11,
-     "lean": {
-      "source": "qou",
-      "decl": "MathlibExt.FundamentalStrand"
      }
     },
     "yekutieli-triple": {
@@ -5875,6 +5858,15 @@
       "source": "mathlib",
       "decl": "CategoryTheory.HasLeftDual",
       "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.HasLeftDual#doc"
+     }
+    },
+    "localized-hadron": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LocalizedHadron"
      }
     },
     "metric-space": {
@@ -6218,6 +6210,15 @@
       "decl": "QOU.VirtualSubword.IsVirtual"
      }
     },
+    "volume-form-of-degree": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.Noether.FundamentalStrand"
+     }
+    },
     "balanced-dualizing-complex": {
      "status": "linked",
      "blocks": 6,
@@ -6285,6 +6286,15 @@
      "status": "no-lean",
      "blocks": 6,
      "occurrences": 14
+    },
+    "exterior-states": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.ForceOfAStrand.raise"
+     }
     },
     "flavor-dressing-functor": {
      "status": "linked",
@@ -6567,7 +6577,7 @@
     "colour-vacuum-ring": {
      "status": "linked",
      "blocks": 5,
-     "occurrences": 22,
+     "occurrences": 21,
      "lean": {
       "source": "qou",
       "decl": "QOU.FlavouredQuantumObservableUniverse"
@@ -6607,15 +6617,6 @@
      "status": "no-lean",
      "blocks": 5,
      "occurrences": 11
-    },
-    "exterior-states": {
-     "status": "linked",
-     "blocks": 5,
-     "occurrences": 7,
-     "lean": {
-      "source": "qou",
-      "decl": "MathlibExt.ForceOfAStrand.raise"
-     }
     },
     "hyperbolic-coordinate": {
      "status": "linked",
@@ -6987,6 +6988,15 @@
      "lean": {
       "source": "qou",
       "decl": "QOU.Optimization.CollisionBarrier.Allowed"
+     }
+    },
+    "mixed-partials": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.Noether.FundamentalStrand"
      }
     },
     "modular-form": {
@@ -7967,6 +7977,11 @@
      "blocks": 2,
      "occurrences": 5
     },
+    "exterior-states-of-a-sum": {
+     "status": "no-lean",
+     "blocks": 2,
+     "occurrences": 3
+    },
     "fourier-mukai-transform": {
      "status": "linked",
      "blocks": 2,
@@ -8866,7 +8881,16 @@
      "occurrences": 1,
      "lean": {
       "source": "qou",
-      "decl": "MathlibExt.FundamentalStrand"
+      "decl": "MathlibExt.Noether.FundamentalStrand"
+     }
+    },
+    "volume-form-chain": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.Noether.FundamentalStrand"
      }
     },
     "weierstrass-projection": {

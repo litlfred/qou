@@ -22,7 +22,7 @@
   ],
   "label": "prop:fundamental-strand-degree",
   "kind": "proposition",
-  "title": "A fundamental strand of rank at least three has degree three and rank three",
+  "title": "The degree of a fundamental strand bounds its rank",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
@@ -31,17 +31,13 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-fundamental-strand-degree"
   ],
-  "cites": [
-    "references/zhang1998",
-    "references/stephenson-zhang1997"
-  ],
   "tags": [
     "fundamental-strand",
     "volume-form",
     "noetherian",
     "key-result"
   ],
-  "leanRef": "qou:MathlibExt.FundamentalStrand.degree_and_rank",
+  "leanRef": "qou:MathlibExt.Noether.fundamental_strand_degree",
   "text": "fundamental-strand-degree.md",
   "provenance": "authored"
 }
@@ -77,14 +73,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fundamental-strand-degree">en/quantum-observable-universe/#prop:fundamental-strand-degree</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.3.3</span> <strong>A fundamental strand of rank at least three has degree three and rank three.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a model of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">quantum universe</a> over a commutative ring <code class="language-math math-inline">R</code>, and let <code class="language-math math-inline">Y_{\mathrm f}</code> be a <a href="../../../../../en/quantum-observable-universe/#def:fundamental-object">fundamental strand</a> of degree <code class="language-math math-inline">k</code> whose fibre is free of finite rank <code class="language-math math-inline">n</code>. Write <code class="language-math math-inline">Y</code> for its image in <code class="language-math math-inline">\mathcal{D}_R</code>, and call <code class="language-math math-inline">Y</code> <em>its own antistrand</em> if there are a pairing <code class="language-math math-inline">Y \otimes Y \to \varnothing</code> and a coform <code class="language-math math-inline">\varnothing \to Y \otimes Y</code> that satisfy the snake identities.</p>
+<p><span class="fa-block-kind">Proposition I.3.3</span> <strong>The degree of a fundamental strand bounds its rank.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a model of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">quantum universe</a> over a commutative ring <code class="language-math math-inline">R</code>, and let <code class="language-math math-inline">Y_{\mathrm f}</code> be a <a href="../../../../../en/quantum-observable-universe/#def:fundamental-object">fundamental strand</a> of degree <code class="language-math math-inline">k</code> whose fibre is free of finite rank <code class="language-math math-inline">n</code>. Write <code class="language-math math-inline">Y</code> for its image in <code class="language-math math-inline">\mathcal{D}_R</code>, and call <code class="language-math math-inline">Y</code> <em>its own antistrand</em> if there are a pairing <code class="language-math math-inline">Y \otimes Y \to \varnothing</code> and a coform <code class="language-math math-inline">\varnothing \to Y \otimes Y</code> that satisfy the snake identities.</p>
 <ol>
 <li><em>If <code class="language-math math-inline">Y</code> is its own antistrand, then <code class="language-math math-inline">n \le 2</code>.</em></li>
-<li><em>If <code class="language-math math-inline">n \ge 3</code>, then <code class="language-math math-inline">k = 3</code> and <code class="language-math math-inline">n = 3</code>, and <code class="language-math math-inline">Y</code> is not its own antistrand.</em></li>
-<li><em>If <code class="language-math math-inline">k = 2</code> and <code class="language-math math-inline">\tau_{\mathcal D}</code> preserves crossings, then <code class="language-math math-inline">n = 2</code>.</em></li>
-<li><em>Let <code class="language-math math-inline">R</code> be Noetherian, and let <code class="language-math math-inline">Z</code> be any object with a volume form of degree two and a free fibre of rank at most two. Then all vacuum rings of <code class="language-math math-inline">Z</code> are Noetherian.</em></li>
+<li><em><code class="language-math math-inline">n \le k</code>. Over every residue field of <code class="language-math math-inline">R</code>, equality holds exactly when the mixed partials of length <code class="language-math math-inline">j</code> of the volume form span a space of dimension <code class="language-math math-inline">\binom{k}{j}</code> for every <code class="language-math math-inline">j</code>. In that case the ring of the volume form has the size of the polynomial ring in <code class="language-math math-inline">k</code> letters: its part of degree <code class="language-math math-inline">t</code> has dimension <code class="language-math math-inline">\binom{t+k-1}{k-1}</code>.</em></li>
+<li><em>If <code class="language-math math-inline">k = 2</code>, then <code class="language-math math-inline">n = 2</code>. If <code class="language-math math-inline">k = 3</code>, then <code class="language-math math-inline">n = 3</code> and <code class="language-math math-inline">Y</code> is not its own antistrand.</em></li>
+<li><em>Let <code class="language-math math-inline">Z</code> be an object of <code class="language-math math-inline">\mathcal{D}_R</code> with a volume form of degree two. Suppose that its fibre has a basis <code class="language-math math-inline">x, y</code> in which every coform <code class="language-math math-inline">\varnothing \to Z \otimes Z</code> of a pairing is <code class="language-math math-inline">u\,x \otimes y + v\,y \otimes x</code> with <code class="language-math math-inline">u, v \in R</code>. Then <code class="language-math math-inline">Z</code> satisfies N0 and N2.</em></li>
 </ol>
-<p>So a universe whose strand <code class="language-math math-inline">V</code> has degree two and rank two can have one other size of fundamental strand above <code class="language-math math-inline">V</code>: a strand of rank larger than two has degree three and rank three. Over a Noetherian ring <code class="language-math math-inline">R</code>, N0 asks a strand of degree two for no more than rank at most two, by item 4.</p>
+<p>So the size of a strand does not have to be assumed next to its degree. A strand of degree three has three states and is bigger than every strand of degree two.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -94,12 +90,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:fundamental-strand-degree</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>A fundamental strand of rank at least three has degree three and rank three</dd>
+<dt>title</dt><dd>The degree of a fundamental strand bounds its rank</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-fundamental-object</li><li>papers/quantum-observable-universe/blocks/def-quantum-universe-model</li><li>papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fundamental-strand-degree</dd>
-<dt>cites</dt><dd><ul><li>references/zhang1998</li><li>references/stephenson-zhang1997</li></ul></dd>
 <dt>tags</dt><dd><ul><li>fundamental-strand</li><li>volume-form</li><li>noetherian</li><li>key-result</li></ul></dd>
-<dt>leanRef</dt><dd>qou:MathlibExt.FundamentalStrand.degree_and_rank</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.Noether.fundamental_strand_degree</dd>
 <dt>text</dt><dd>fundamental-strand-degree.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

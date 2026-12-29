@@ -1668,6 +1668,20 @@ PY  - 1964
 DA  - 1964
 ER  - 
 
+TY  - CHAP
+ID  - artin-tate-vandenbergh1990
+AU  - Artin, Michael
+AU  - Tate, John
+AU  - Van den Bergh, Michel
+TI  - Some algebras associated to automorphisms of elliptic curves
+T2  - The Grothendieck Festschrift, Vol. I
+PY  - 1990
+DA  - 1990
+PB  - Birkhäuser
+SP  - 33
+EP  - 85
+ER  - 
+
 TY  - JOUR
 ID  - artin-tate-vandenbergh1991
 AU  - Artin, Michael
@@ -5080,6 +5094,20 @@ DA  - 1998
 PB  - Springer
 VL  - 36
 DO  - 10.1007/978-3-662-03718-8
+ER  - 
+
+TY  - JOUR
+ID  - bocklandt-schedler-wemyss2010
+AU  - Bocklandt, Raf
+AU  - Schedler, Travis
+AU  - Wemyss, Michael
+TI  - Superpotentials and higher order derivations
+T2  - Journal of Pure and Applied Algebra
+PY  - 2010
+DA  - 2010
+VL  - 214
+SP  - 1501
+EP  - 1522
 ER  - 
 
 TY  - JOUR
@@ -26197,6 +26225,19 @@ DA  - 2019
 ER  - 
 
 TY  - JOUR
+ID  - lu-palmieri-wu-zhang2007
+AU  - Lu, D.-M.
+AU  - Palmieri, J. H.
+AU  - Wu, Q.-S.
+AU  - Zhang, J. J.
+TI  - Regular algebras of dimension 4 and their A-infinity-Ext-algebras
+T2  - Duke Mathematical Journal
+PY  - 2007
+DA  - 2007
+UR  - https://arxiv.org/abs/math/0411497
+ER  - 
+
+TY  - JOUR
 ID  - lu-liu-ding2020-modular-texture-zeros
 AU  - Lu, J.-N.
 AU  - Liu, X.-G.
@@ -31573,6 +31614,15 @@ TI  - Fewnomial systems with many roots, and an adelic tau conjecture
 PY  - 2010
 DA  - 2010
 UR  - https://arxiv.org/abs/1011.4128
+ER  - 
+
+TY  - JOUR
+ID  - phung-ho-hai1997-poincare
+AU  - Phùng, Hồ Hải
+TI  - Poincaré series of quantum spaces associated to Hecke operators
+PY  - 1997
+DA  - 1997
+UR  - https://arxiv.org/abs/q-alg/9711020
 ER  - 
 
 TY  - JOUR

@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/724839b77f081d5691567e03e1b2a4a87e06c239",
-  "sourceCommitSha": "724839b77f081d5691567e03e1b2a4a87e06c239",
-  "sourceTree": "741c69e97841520d0617cfce7ba501deceb029a8",
-  "sourceCommitAt": "2026-12-29T14:08:37-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/cecd1ef8e2096ccda76f5e65b7dac6fd15603834",
+  "sourceCommitSha": "cecd1ef8e2096ccda76f5e65b7dac6fd15603834",
+  "sourceTree": "2542b2cecb312a250e86eba640a75bb7eda905b3",
+  "sourceCommitAt": "2026-12-29T14:41:21-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5317,
+    "QaAttestation": 5321,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -20415,6 +20415,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting (folio/quantum-observable-universe/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/hecke-relations-from-braiding",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/hecke-relations-from-braiding",
@@ -20649,6 +20658,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-dimension-duality",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-dimension-duality",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-dimension-duality (folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-dimension-duality), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-dimension-duality.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/strands-split",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/strands-split",
@@ -20691,6 +20709,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/transfer-matrix-difference-equation (folio/quantum-observable-universe/dynamics-of-the-vacuum/transfer-matrix-difference-equation), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/transfer-matrix-difference-equation.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/two-eigenvalue-strand",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/dynamics-of-the-vacuum/two-eigenvalue-strand",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/dynamics-of-the-vacuum/two-eigenvalue-strand (folio/quantum-observable-universe/dynamics-of-the-vacuum/two-eigenvalue-strand), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/two-eigenvalue-strand.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -52689,6 +52716,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weight-model",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/weight-model",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/weight-model (folio/quantum-observable-universe/quantum-observable-universes/weight-model), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weight-model.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof",
@@ -54861,7 +54897,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 59663,
+      "fileCount": 59716,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54893,7 +54929,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 3135,
+      "fileCount": 3139,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -54927,7 +54963,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 17931,
+      "fileCount": 17955,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -55092,7 +55128,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5296,
+      "fileCount": 5300,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -55266,7 +55302,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 32165,
+      "fileCount": 32181,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
