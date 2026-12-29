@@ -22,6 +22,7 @@
     "su2",
     "volume"
   ],
+  "leanRef": "qou:MathlibExt.DeterminantVolume.plane_every_item",
   "text": "su2-volume-from-rigidity.md",
   "provenance": "authored"
 }

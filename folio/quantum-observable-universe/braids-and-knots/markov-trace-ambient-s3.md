@@ -4,7 +4,7 @@ By [Alexander's theorem](#prop:alexander-theorem) closure is surjective: every o
 
 By [Markov's theorem](#prop:markov-theorem) two braids have PL ambient isotopic closures exactly when they are related by the Markov moves.
 
-The Markov trace itself is not invariant under both moves. Conjugation does not change it, but a stabilisation with a positive crossing multiplies it by $z_+ = \mathrm{tr}_M(\sigma_i)$, and one with a negative crossing by $z_- = \mathrm{tr}_M(\sigma_i^{-1})$. With $\mathrm{tr}_M(1) = 1$, the trace is invariant only if $z_+ = z_- = 1$. The remedy is a factor for the exponent sum $w$ of the braid and one for its number $n$ of strands. For units $\lambda, \mu$ of the ring, the function
+The Markov trace itself is in general not invariant under both moves. Conjugation does not change it, but a stabilisation with a positive crossing multiplies it by $z_+ = \mathrm{tr}_M(\sigma_i)$, and one with a negative crossing by $z_- = \mathrm{tr}_M(\sigma_i^{-1})$. With $\mathrm{tr}_M(1) = 1$, the trace is invariant exactly when $z_+ = z_- = 1$. In the convention of [the Jones–Markov trace](#thm:jones-markov-trace) this happens only when $3 = 0$ in the ring and $q = -1$. The remedy is a factor for the exponent sum $w$ of the braid and one for its number $n$ of strands. For units $\lambda, \mu$ of the ring, the function
 $$
   \beta \longmapsto \lambda^{w}\, \mu^{\,n-1}\, \mathrm{tr}_M(\beta)
 $$

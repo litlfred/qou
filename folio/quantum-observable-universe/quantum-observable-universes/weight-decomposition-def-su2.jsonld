@@ -24,6 +24,7 @@
     "weight",
     "decomposition"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.weight_decomposition_every_item",
   "text": "weight-decomposition-def-su2.md",
   "provenance": "authored"
 }

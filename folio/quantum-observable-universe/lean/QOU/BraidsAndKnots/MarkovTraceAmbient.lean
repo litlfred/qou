@@ -74,7 +74,8 @@ theorem existsUnique_linkInvariant (lam mu : Rˣ) (h1 : (lam : R) * T.zp * mu = 
    `λ⁻¹ z₋ μ = 1`.
 5. Then there is exactly one function on links with this value on every closed braid.
 6. Let `u = q + q⁻¹` be a unit, `z₊ u = q²` and `z₋ = z₊ - (q - q⁻¹)`, as for the trace on the Hecke algebras. Then the two
-   conditions hold for `λ = q⁻²` and `μ = u`. -/
+   conditions hold for `λ = q⁻²` and `μ = u`. The trace itself is unchanged by the moves, that is `z₊ = z₋ = 1`, exactly when
+   `3 = 0` in the ring and `q = -1`. -/
 theorem markov_trace_ambient_every_item :
     AlexanderTheorem linkTypes ∧ MarkovTheorem linkTypes ∧
     (∀ (R : Type*) [CommRing R] (T : MarkovTrace R), T.tr 0 1 = 1 →
@@ -86,7 +87,8 @@ theorem markov_trace_ambient_every_item :
       ∃! F : linkTypes.carrier → R, ∀ a : AnyBraid, F (linkTypes.close a) = T.inv lam mu a) ∧
     ∀ (R : Type*) [CommRing R] (T : MarkovTrace R) (q u : Rˣ), (u : R) = q + ((q⁻¹ : Rˣ) : R) → T.zp * u = (q : R) ^ 2 →
       T.zm = T.zp - (q - ((q⁻¹ : Rˣ) : R)) →
-      ((q⁻¹ ^ 2 : Rˣ) : R) * T.zp * u = 1 ∧ (((q⁻¹ ^ 2)⁻¹ : Rˣ) : R) * T.zm * u = 1 := by
+      ((q⁻¹ ^ 2 : Rˣ) : R) * T.zp * u = 1 ∧ (((q⁻¹ ^ 2)⁻¹ : Rˣ) : R) * T.zm * u = 1 ∧
+        (T.zp = 1 ∧ T.zm = 1 ↔ (3 : R) = 0 ∧ (q : R) = -1) := by
   refine ⟨alexanderTheorem_linkTypes, markovTheorem_linkTypes, fun R _ T h0 => ⟨T.tr_iff h0, T.inv_iff h0⟩,
     fun R _ T lam mu => T.existsUnique_linkInvariant lam mu, fun R _ T q u hu hp hz => ?_⟩
   have e : ((q⁻¹ : Rˣ) : R) * q = 1 := Units.inv_mul q
@@ -94,6 +96,22 @@ theorem markov_trace_ambient_every_item :
     rw [hz, sub_mul, hp, hu]; ring
   have e' : (((q⁻¹ ^ 2)⁻¹ : Rˣ) : R) = (q : R) ^ 2 := by rw [inv_pow, inv_inv, Units.val_pow_eq_pow_val]
   rw [e', Units.val_pow_eq_pow_val, mul_assoc, hp, mul_assoc, hm, ← mul_pow, ← mul_pow, e, mul_comm (q : R), e, one_pow]
-  exact ⟨rfl, rfl⟩
+  refine ⟨rfl, rfl, fun ⟨h1, h2⟩ => ?_, fun ⟨h3, hq⟩ => ?_⟩
+  · rw [h1, one_mul] at hp
+    rw [h2, one_mul] at hm
+    -- `u = q² = q⁻²` and `u = q + q⁻¹`, so `q³ = q² + 1` and `q⁴ = 1`
+    have k1 : (q : R) ^ 2 * q = q ^ 2 + 1 := by linear_combination (q : R) * hu - (q : R) * hp + e
+    have k2 : (q : R) ^ 2 * q ^ 2 = 1 := by
+      linear_combination (-(q : R) ^ 2) * hp + (q : R) ^ 2 * hm + (((q⁻¹ : Rˣ) : R) * q + 1) * e
+    have k3 : (q : R) = ((q⁻¹ : Rˣ) : R) := by linear_combination h1 - h2 + hz
+    have k4 : (q : R) ^ 2 = 1 := by linear_combination (q : R) * k3 + e
+    have k5 : (q : R) = 2 := by linear_combination k1 + (1 - (q : R)) * k4
+    have k6 : (3 : R) = 0 := by linear_combination k4 - ((q : R) + 2) * k5
+    exact ⟨k6, by linear_combination k5 + k6⟩
+  · have hi : ((q⁻¹ : Rˣ) : R) = -1 := by linear_combination -e + ((q⁻¹ : Rˣ) : R) * hq
+    have hu1 : (u : R) = 1 := by rw [hu, hq, hi]; linear_combination -h3
+    rw [hu1, mul_one, hq] at hp
+    have : T.zp = 1 := by rw [hp]; ring
+    exact ⟨this, by rw [hz, this, hq, hi]; ring⟩
 
 end QOU.LinkCarrier.MarkovTrace

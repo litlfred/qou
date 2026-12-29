@@ -2384,7 +2384,7 @@
 | [ex:quantum-universe-su2](#ex:quantum-universe-su2) | $\mathrm{SU}(2)$ as a quantum universe | Ch 2 | [`QOU.Examples.su2QuantumUniverse`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.QuantumUniverseSu2/QOU.Examples.su2QuantumUniverse) |
 | [ex:su2-characters-and-quantum-dimension](#ex:su2-characters-and-quantum-dimension) | $\mathrm{SU}(2)$ characters, and the quantum dimension as one evaluation of them | Ch 4 | [`QOU.Examples.su2Character`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.Su2CharactersAndQuantumDimension/QOU.Examples.su2Character) |
 | [ex:qou-su2](#ex:qou-su2) | $\mathrm{SU}(2)$ is observable | Ch 4 | [`QOU.Examples.su2Observable`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.QouSu2/QOU.Examples.su2Observable) |
-| [ex:su2-volume-from-rigidity](#ex:su2-volume-from-rigidity) | $\mathrm{SU}(2)$ volume form from the lemma | Ch 4 | — |
+| [ex:su2-volume-from-rigidity](#ex:su2-volume-from-rigidity) | $\mathrm{SU}(2)$ volume form from the lemma | Ch 4 | [`MathlibExt.DeterminantVolume.plane_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.DeterminantVolume/MathlibExt.DeterminantVolume.plane_every_item) |
 | [ex:q-connection](#ex:q-connection) | $q$-Deformed connection | Ch 4 | [`QOU.qConnection`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Particles/QOU.qConnection) |
 | [ex:q-ext-deriv](#ex:q-ext-deriv) | $q$-Deformed exterior derivative | Ch 4 | [`QOU.qExtDeriv`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Particles/QOU.qExtDeriv) |
 | [ex:q-lie-bracket](#ex:q-lie-bracket) | $q$-Deformed Lie bracket | Ch 4 | [`QOU.qLieBracket`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Particles/QOU.qLieBracket) |
@@ -2410,14 +2410,14 @@
 | [ex:co-molecular-braid-carbon-monoxide](#ex:co-molecular-braid-carbon-monoxide) | Building the carbon monoxide braid | Ch 26 | — |
 | [ex:categorical-connection-su2](#ex:categorical-connection-su2) | Categorical connection as Maurer--Cartan form on $\mathrm{SU}(2)$ | Ch 2 | — |
 | [ex:yekutieli-lifting-condition-su2](#ex:yekutieli-lifting-condition-su2) | Categorical lifting condition for $\mathrm{SU}(2)$ | Ch 6 | — |
-| [ex:categorical-point-su2](#ex:categorical-point-su2) | Categorical points and germs on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 4 | — |
+| [ex:categorical-point-su2](#ex:categorical-point-su2) | Categorical points and germs on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 4 | [`QOU.BraidKnot.SL2Coordinate.identity_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.SL2IdentityCotangent/QOU.BraidKnot.SL2Coordinate.identity_every_item) |
 | [ex:categorical-action-notation-su2](#ex:categorical-action-notation-su2) | Categorical-action notation for $\mathrm{SU}(2)$ | Ch 4 | — |
 | [ex:confined-particle-examples](#ex:confined-particle-examples) | Confined particles across levels: quark to compound | Ch 20 | — |
 | [ex:connection-su2](#ex:connection-su2) | Connection and curvature on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 4 | [`QOU.Examples.su2Connection`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.ConnectionSu2/QOU.Examples.su2Connection) |
 | [ex:aether-parameter-brings](#ex:aether-parameter-brings) | Constructive extraction of $q$ on Bring's surface | Ch 4 | — |
 | [ex:categorical-reeb-brings](#ex:categorical-reeb-brings) | Constructive Reeb derivation on Bring's coordinate ring | Ch 4 | — |
 | [ex:terminal-morphism-brings](#ex:terminal-morphism-brings) | Constructive terminal morphism to Bring's QOU | Ch 10 | — |
-| [ex:weight-decomposition-su2](#ex:weight-decomposition-su2) | Constructive weight decomposition for $\mathrm{SU}(2)$ | Ch 4 | — |
+| [ex:weight-decomposition-su2](#ex:weight-decomposition-su2) | Constructive weight decomposition for $\mathrm{SU}(2)$ | Ch 4 | [`QOU.BraidKnot.SL2Coordinate.weight_projector_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Representations.TorusWeightProjector/QOU.BraidKnot.SL2Coordinate.weight_projector_every_item) |
 | [ex:photon-wavefront](#ex:photon-wavefront) | Continuing example: photon wavefront through a double slit | Ch 14 | — |
 | [ex:cosmological-limits](#ex:cosmological-limits) | Cosmological limits of $q$ | Ch 5 | — |
 | [ex:crossing-energy-trefoil](#ex:crossing-energy-trefoil) | Crossing energy and binding in the trefoil | Ch 24 | — |
@@ -2435,8 +2435,8 @@
 | [ex:higher-forms-su2](#ex:higher-forms-su2) | Higher forms on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 2 | [`QOU.Examples.su2FormDims`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.HigherFormsSu2/QOU.Examples.su2FormDims) |
 | [ex:hodge-su2](#ex:hodge-su2) | Hodge star on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 2 | [`QOU.Examples.su2Hodge`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.HodgeSu2/QOU.Examples.su2Hodge) |
 | [ex:hopf-diquark-crossing-energy](#ex:hopf-diquark-crossing-energy) | Hopf crossing energy of a diquark | Ch 34 | — |
-| [ex:categorical-reeb-derivation-su2](#ex:categorical-reeb-derivation-su2) | Hopf-fibration Reeb derivation on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 4 | — |
-| [ex:weight-decomposition-def-su2](#ex:weight-decomposition-def-su2) | Horizontal and vertical $1$-forms on $\mathrm{SU}(2)$ | Ch 4 | — |
+| [ex:categorical-reeb-derivation-su2](#ex:categorical-reeb-derivation-su2) | Hopf-fibration Reeb derivation on $\mathcal{O}(\mathrm{SU}(2))$ | Ch 4 | [`QOU.BraidKnot.SL2Coordinate.contact_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.SL2ContactForm/QOU.BraidKnot.SL2Coordinate.contact_every_item) |
+| [ex:weight-decomposition-def-su2](#ex:weight-decomposition-def-su2) | Horizontal and vertical $1$-forms on $\mathrm{SU}(2)$ | Ch 4 | [`QOU.BraidKnot.SL2Coordinate.weight_decomposition_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.SL2TorusWeights/QOU.BraidKnot.SL2Coordinate.weight_decomposition_every_item) |
 | [ex:hydrogen-derived-nf](#ex:hydrogen-derived-nf) | Hydrogen: full normal form from pair production | Ch 25 | — |
 | [ex:hydrogen-knot-structure](#ex:hydrogen-knot-structure) | Hydrogen: the simplest atom in knot form | Ch 34 | — |
 | [ex:instanton](#ex:instanton) | Instanton connection | Ch 5 | [`QOU.InstantonConnection`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.CRRealisation/QOU.InstantonConnection) |
@@ -2448,7 +2448,7 @@
 | [ex:li6-derived-nf](#ex:li6-derived-nf) | Li-6: post-magic operator transition | Ch 25 | — |
 | [ex:yekutieli-lifting-su2](#ex:yekutieli-lifting-su2) | Lifting for $\mathrm{SU}(2)$: the brane tower and the band $\mathcal{O}^{\times}$ give no obstruction | Ch 6 | — |
 | [ex:carbon-chain-c6](#ex:carbon-chain-c6) | Linear $\mathrm{C}_6$ Hopf chain | Ch 27 | — |
-| [ex:mass-identity-su2](#ex:mass-identity-su2) | Mass identity for $\mathrm{SU}(2)$ | Ch 11 | — |
+| [ex:mass-identity-su2](#ex:mass-identity-su2) | Mass identity for $\mathrm{SU}(2)$ | Ch 11 | [`QOU.SU2.mass_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Representations.SU2Mass/QOU.SU2.mass_every_item) |
 | [ex:maximal-torus-su2](#ex:maximal-torus-su2) | Maximal torus for $\mathrm{SU}(2)$ | Ch 4 | [`QOU.Examples.su2MaximalTorus`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.MaximalTorusSu2/QOU.Examples.su2MaximalTorus) |
 | [ex:reidemeister-14c-decay](#ex:reidemeister-14c-decay) | Move accounting for the ${}^{14}\mathrm{C}$ beta decay | Ch 33 | — |
 | [ex:o16-derived-nf](#ex:o16-derived-nf) | O-16: doubly magic at $Z = N = 8$ | Ch 25 | — |

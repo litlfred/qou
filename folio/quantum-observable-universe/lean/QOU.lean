@@ -18003,6 +18003,16 @@ import QOU.BraidsAndKnots.GenBraid.TorusKnotCount
 import QOU.BraidsAndKnots.MarkovTraceAmbient
 import QOU.EightfoldWay.TorusGenusIndexKnots
 import BraidKnotOctonion.SpinHalfBraiding
+import MathlibExt.MeanCharacter
+import QOU.Transcendental.MathlibExt.CompactGroupCharacter
+import QOU.Transcendental.Representations.SU2Mass
+import MathlibExt.GradedDifferentialForms
+import MathlibExt.AlgebraicDeRham
+import BraidKnotOctonion.SL2TorusWeights
+import BraidKnotOctonion.SL2ContactForm
+import BraidKnotOctonion.SL2IdentityCotangent
+import MathlibExt.DeterminantVolume
+import QOU.Transcendental.Representations.TorusWeightProjector
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem

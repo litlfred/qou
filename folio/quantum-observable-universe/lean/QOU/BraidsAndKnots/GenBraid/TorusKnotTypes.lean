@@ -1,4 +1,5 @@
 import BraidKnotOctonion.TorusKnotColouredJones.RossoJones
+import QOU.BraidsAndKnots.GenBraid.CrossingNumber
 import QOU.BraidsAndKnots.GenBraid.GenusFormula
 import QOU.BraidsAndKnots.KashaevLinkTypes
 import QOU.BringsSurface.EmbeddabilityClosure
@@ -13,6 +14,8 @@ import BraidKnotOctonion.TorusKnotColouredJones.TorusSwap
 * `two_mul_genus_torusType`: `2 g = (p - 1)(q - 1)` for coprime `p, q ≥ 1`.
 * `torusType_eq_iff`: for coprime pairs with entries at least `2`, `T(p, q) = T(p', q')` exactly when the pairs agree up to order.
 * `torusType_least`: every closed braid with closure `T(p, q)`, `p ≤ q`, has at least `(p - 1) q` crossings.
+* `crossingNumber_torusType`: the crossing number over all regular projections is `(p - 1) q` for `p ≤ q`.
+* `jones_four_terms`: the four terms of the Jones polynomial.
 * `torus_genus_four_every_item`: the torus knots of genus `4` are `T(2, 9)` and `T(3, 5)`, and they are different knots.
 * `torus_prime_powers_every_item`: the case `T(3, l^k)`, `l ≠ 3` prime.
 
@@ -189,6 +192,27 @@ theorem torusType_least {p q : ℕ} (hp : 1 ≤ p) (h : p ≤ q) : (torusWord (p
   ⟨QOU.LinkCarrier.torusWord_length _ _, fun n w e => (QOU.LinkCarrier.torus_least (by omega) w
     ((QOU.LinkCarrier.close_eq_iff _ _).2 ((markov ⟨n, _⟩ (torusAny (p - 1) q)).1 e))).2⟩
 
+/-- **The crossing number of a torus link**, over all regular projections, is `(p - 1) q` for `p ≤ q`. -/
+theorem crossingNumber_torusType {p q : ℕ} (hp : 1 ≤ p) (h : p ≤ q) : crossingNumber (torusType p q) = q * (p - 1) :=
+  crossingNumber_torus (n := p - 1) (k := q) (by omega)
+
+/-- **The Jones polynomial of a torus knot**, in the variable `T 1 = q^{1/4}`. It is the same for every closed braid with this closure. -/
+theorem jones_four_terms {s t : ℕ} (hs : 2 ≤ s) (hst : s < t) (h : s.Coprime t) (n : ℕ) (b : QOU.LinkCarrier.Braid n)
+    (e : braidLink n b = torusType s t) :
+    (T (4 * 2) - 1) * jonesPoly 2 (QOU.LinkCarrier.anyBraidEquiv ⟨n, b⟩) =
+      T (4 * (2 - ((s - 1) * (t - 1) / 2 : ℕ))) - T (4 * (1 - ((s - 1) * (t - 1) / 2 : ℕ) - s)) -
+        T (4 * (1 - ((s - 1) * (t - 1) / 2 : ℕ) - t)) + T (4 * (2 - ((s - 1) * (t - 1) / 2 : ℕ) - s - t)) := by
+  have g : TGood s t := ⟨hs, hst, h⟩
+  have m : QOU.MathlibExt.MarkovMoveInvariance.MarkovEquiv (QOU.LinkCarrier.anyBraidEquiv ⟨n, b⟩) ⟨s - 1, torusBraid (s - 1) t⟩ := by
+    rw [← lib_torusAny]; exact QOU.LinkCarrier.KashaevJones.lib_markov ((markov ⟨n, b⟩ (torusAny (s - 1) t)).1 e)
+  rw [jones_markov m, jonesPoly_eq_torusJones g 1 (s - 1) t (.inl ⟨Nat.sub_add_cancel g.one_lt.le, rfl⟩)]
+  have H := congrArg qT4 (sub_one_mul_jones g)
+  rw [map_mul, map_sub, map_one, qT4_T] at H
+  rw [H]
+  simp only [map_add, map_sub, qT4_T]
+  have hg : (s - 1) * (t - 1) / 2 = _root_.MathlibExt.TorusJones.genus s t := rfl
+  rw [hg]; ring
+
 theorem prime_power_ne {l k : ℕ} (hl : l.Prime) (h3 : l ≠ 3) (hk : 1 ≤ k) : Nat.Coprime 3 (l ^ k) ∧ 2 ≤ l ^ k :=
   ⟨Nat.Coprime.pow_right _ ((Nat.coprime_primes Nat.prime_three hl).2 (Ne.symm h3)),
     hl.two_le.trans (Nat.le_self_pow (by omega) l)⟩
@@ -199,7 +223,10 @@ theorem prime_power_ne {l k : ℕ} (hl : l.Prime) (h3 : l ≠ 3) (hk : 1 ≤ k) 
 1. `T(p, q) = T(q, p)` for `p, q ≥ 1`.
 2. For coprime `p, q ≥ 1` the genus `g` of `T(p, q)` has `2 g = (p - 1)(q - 1)`.
 3. For coprime `p, q ≥ 2` and coprime `p', q' ≥ 2`: `T(p, q) = T(p', q')` exactly when `{p, q} = {p', q'}`.
-4. For `1 ≤ p ≤ q` the word of `T(p, q)` has `q (p - 1)` letters, and no closed braid with the same closure has fewer.
+   For `2 ≤ s < t` coprime and `g = (s - 1)(t - 1)/2` the Jones polynomial `J`, in `q = T 4`, has
+   `(q² - 1) J = q^{2-g} - q^{1-g-s} - q^{1-g-t} + q^{2-g-s-t}`, computed from any closed braid with closure `T(s, t)`.
+4. For `1 ≤ p ≤ q` the word of `T(p, q)` has `q (p - 1)` letters, no closed braid with the same closure has fewer, and
+   no regular projection of a link of this type has fewer double points: the crossing number is `q (p - 1)`.
 5. For a prime `l ≠ 3` and `k ≥ 1`, `T(3, l^k)` has genus `l^k - 1`. This is at most `4` exactly for `l^k = 2, 4, 5`.
 6. For `n, m ≥ 2` prime to `2` and `3`: `T(2, n) = T(3, m)` exactly when `n = 3` and `m = 2`.
 7. `T(2, 9)` has genus `4`. -/
@@ -208,14 +235,19 @@ theorem torus_prime_powers_every_item :
     (∀ p q : ℕ, 1 ≤ p → 1 ≤ q → p.Coprime q → 2 * LinkClass.genus (torusType p q) = (p - 1) * (q - 1)) ∧
     (∀ p q p' q' : ℕ, 2 ≤ p → 2 ≤ q → p.Coprime q → 2 ≤ p' → 2 ≤ q' → p'.Coprime q' →
       (torusType p q = torusType p' q' ↔ p = p' ∧ q = q' ∨ p = q' ∧ q = p')) ∧
-    (∀ p q : ℕ, 1 ≤ p → p ≤ q → (torusWord (p - 1) q).length = q * (p - 1) ∧
+    (∀ s t : ℕ, 2 ≤ s → s < t → s.Coprime t → ∀ (n : ℕ) (b : QOU.LinkCarrier.Braid n), braidLink n b = torusType s t →
+      (T (4 * 2) - 1) * jonesPoly 2 (QOU.LinkCarrier.anyBraidEquiv ⟨n, b⟩) =
+        T (4 * (2 - ((s - 1) * (t - 1) / 2 : ℕ))) - T (4 * (1 - ((s - 1) * (t - 1) / 2 : ℕ) - s)) -
+          T (4 * (1 - ((s - 1) * (t - 1) / 2 : ℕ) - t)) + T (4 * (2 - ((s - 1) * (t - 1) / 2 : ℕ) - s - t))) ∧
+    (∀ p q : ℕ, 1 ≤ p → p ≤ q → crossingNumber (torusType p q) = q * (p - 1) ∧ (torusWord (p - 1) q).length = q * (p - 1) ∧
       ∀ (n : ℕ) (w : List (Fin n × Bool)), braidLink n (QOU.LinkCarrier.wordBraid w) = torusType p q → q * (p - 1) ≤ w.length) ∧
     (∀ l k : ℕ, l.Prime → l ≠ 3 → 1 ≤ k → LinkClass.genus (torusType 3 (l ^ k)) = l ^ k - 1 ∧
       (LinkClass.genus (torusType 3 (l ^ k)) ≤ 4 ↔ l ^ k = 2 ∨ l ^ k = 4 ∨ l ^ k = 5)) ∧
     (∀ n m : ℕ, 2 ≤ n → 2 ≤ m → Nat.Coprime 2 n → Nat.Coprime 3 m → (torusType 2 n = torusType 3 m ↔ n = 3 ∧ m = 2)) ∧
     LinkClass.genus (torusType 2 9) = 4 := by
   refine ⟨fun p q => torusType_symm, fun p q => two_mul_genus_torusType, fun p q p' q' h1 h2 h3 h4 h5 h6 =>
-    torusType_eq_iff h1 h2 h3 h4 h5 h6, fun p q => torusType_least, fun l k hl h3 hk => ?_, fun n m hn hm h2 h3 => ?_, ?_⟩
+    torusType_eq_iff h1 h2 h3 h4 h5 h6, fun s t h1 h2 h3 => jones_four_terms h1 h2 h3,
+    fun p q h1 h2 => ⟨crossingNumber_torusType h1 h2, torusType_least h1 h2⟩, fun l k hl h3 hk => ?_, fun n m hn hm h2 h3 => ?_, ?_⟩
   · obtain ⟨c, h2⟩ := prime_power_ne hl h3 hk
     have g := two_mul_genus_torusType (p := 3) (by norm_num) (by omega) c
     refine ⟨by omega, fun h => ?_, fun h => by omega⟩
@@ -232,13 +264,15 @@ theorem torus_prime_powers_every_item :
 2. `T(2, 9)` and `T(3, 5)` are different knots.
 3. For `2 ≤ m ≤ n` coprime, `(m - 1)(n - 1)/2 = 4` exactly when `(m, n) = (2, 9)` or `(3, 5)`.
 4. For `1 ≤ m ≤ n`, `(m - 1) n` is the smaller of `m (n - 1)` and `(m - 1) n`. A closed braid with closure `T(2, 9)` has at
-   least `9` crossings, and one with closure `T(3, 5)` has at least `10`. The words `σ_0^9` and `(σ_0 σ_1)^5` attain this. -/
+   least `9` crossings, and one with closure `T(3, 5)` has at least `10`. The words `σ_0^9` and `(σ_0 σ_1)^5` attain this.
+   Over all regular projections the crossing numbers are `9` and `10` too. -/
 theorem torus_genus_four_every_item :
     (∀ p q : ℕ, 1 ≤ p → 1 ≤ q → p.Coprime q →
       (LinkClass.genus (torusType p q) = 4 ↔ torusType p q = torusType 2 9 ∨ torusType p q = torusType 3 5)) ∧
     torusType 2 9 ≠ torusType 3 5 ∧
     (∀ m n : ℕ, 2 ≤ m → m ≤ n → m.Coprime n → ((m - 1) * (n - 1) = 2 * 4 ↔ (m, n) = (2, 9) ∨ (m, n) = (3, 5))) ∧
     (∀ m n : ℕ, 1 ≤ m → m ≤ n → min (m * (n - 1)) ((m - 1) * n) = (m - 1) * n) ∧
+    crossingNumber (torusType 2 9) = 9 ∧ crossingNumber (torusType 3 5) = 10 ∧
     ((torusWord 1 9).length = 9 ∧
       ∀ (n : ℕ) (w : List (Fin n × Bool)), braidLink n (QOU.LinkCarrier.wordBraid w) = torusType 2 9 → 9 ≤ w.length) ∧
     (torusWord 2 5).length = 10 ∧
@@ -249,6 +283,8 @@ theorem torus_genus_four_every_item :
   have g29 := two_mul_genus_torusType (p := 2) (q := 9) (by norm_num) (by norm_num) (by norm_num)
   have g35 := two_mul_genus_torusType (p := 3) (q := 5) (by norm_num) (by norm_num) (by norm_num)
   refine ⟨fun p q hp hq h => ⟨fun g => ?_, ?_⟩, fun e => ?_, fun m n hm hn h => ⟨fun e => ?_, ?_⟩, fun m n hm hn => ?_,
+    crossingNumber_torusType (p := 2) (q := 9) (by norm_num) (by norm_num),
+    crossingNumber_torusType (p := 3) (q := 5) (by norm_num) (by norm_num),
     torusType_least (p := 2) (q := 9) (by norm_num) (by norm_num), torusType_least (p := 3) (q := 5) (by norm_num) (by norm_num)⟩
   · have g' := two_mul_genus_torusType hp hq h
     rw [g] at g'
