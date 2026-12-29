@@ -23,6 +23,7 @@
     "jet-prolongation",
     "direct-limit"
   ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.BraidLifting.braid_lifting_every_item",
   "text": "braid-lifting-compatibility.md",
   "provenance": "authored"
 }

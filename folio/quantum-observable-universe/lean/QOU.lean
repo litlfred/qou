@@ -17992,6 +17992,7 @@ import BraidKnotOctonion.UqSl2PBWEveryRing
 import MathlibExt.BurnsideDensity
 import MathlibExt.ReducibleTriangular
 import BraidKnotOctonion.ReducibleRepresentations
+import HeckeTemperleyLieb.BraidLiftingCompatibility
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem
