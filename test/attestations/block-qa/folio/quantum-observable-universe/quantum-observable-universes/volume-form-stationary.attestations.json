@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/volume-form-stationary",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/volume-form-stationary"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b5f7584200bc",
+          "ts": "40e8cbd5bc2e",
+          "lean": "ad9fe5c92bd6",
+          "lean_statement": "906c2dd081ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f54235ff2793781eabc887916e57d4b0afda6a4",
+        "evidence": "Two fresh reviewers who did not write the block. Both: items 1 to 6, the written proof and the Lean theorem volume_form_stationary agree, with no missing or extra hypothesis; the first compiled the joined Lean file (axioms propext, Classical.choice, Quot.sound).",
+        "notes": "Reviewer 1 asked for four wording fixes in the closing paragraph of the statement and in the scope remark; made. Reviewer 2 read the fixed text: statement and proof hold, one false sentence and four minor points in the scope remark, all then changed in the reviewer's sense; that last edit of the remark was not read again."
+      }
+    ]
+  }
+}

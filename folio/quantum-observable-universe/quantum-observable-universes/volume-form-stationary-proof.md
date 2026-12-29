@@ -31,4 +31,4 @@ The third statement is the case $n = k + 1$, where $\partial_{k+1}\omega = 0$.
 $$
   \partial_{m+1}\omega \to M \otimes \partial_m\omega \to B_2 \otimes \partial_{m-1}\omega , \qquad B_2 = M^{\otimes 2}/\partial_2\omega .
 $$
-Over a field $B_2 \otimes \partial_{m-1}\omega$ embeds in $B_2 \otimes M^{\otimes (m-1)}$. So an element of $M \otimes \partial_m\omega$ goes to $0$ exactly when it lies in $\partial_2\omega \otimes M^{\otimes (m-1)}$, and by exactness exactly when it comes from $\partial_{m+1}\omega$. $\square$
+Over a field $B_2 \otimes \partial_{m-1}\omega$ embeds in $B_2 \otimes M^{\otimes (m-1)}$. So an element of $M \otimes \partial_m\omega$ goes to $0$ exactly when it lies in $\partial_2\omega \otimes M^{\otimes (m-1)}$, and by exactness exactly when it comes from $\partial_{m+1}\omega$. Also $\omega \ne 0$ if $M \ne 0$: otherwise all $\partial_m\omega$ are zero, and the chain is not exact at $B = \mathsf{T}(M)$. $\square$
