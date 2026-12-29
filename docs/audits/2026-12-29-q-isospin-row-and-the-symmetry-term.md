@@ -139,3 +139,10 @@ derives an order-1 log ratio between exchange channels. Choosing a bond letter b
 `ln μ ≈ 1` would be selection against the target. What a derivation needs is a reason, from the
 braid word, for an order-h⁰ difference between the symmetric and antisymmetric channels of one
 contact.
+
+## Note: ring-first restatement
+
+`RowQIsospinCasimir.lean` is now stated over any commutative ring, with `q` a unit and `qi` its
+inverse (`q * qi = 1`), instead of over a field. This clears the pre-transcription ratchet
+(a new module may not sit at the Field stage). The theorems are unchanged in content. The
+contact-graph probe now computes the closed form exactly and cuts to decimals once, at the end.

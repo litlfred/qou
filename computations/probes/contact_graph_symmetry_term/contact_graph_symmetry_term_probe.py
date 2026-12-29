@@ -1,26 +1,32 @@
 """Contact-graph symmetry term: run the preregistered test (see PREREGISTRATION.md).
 
-a_pred = g*k/4 with g = kappa = 2*alpha*ln(q0) (inputs, not derived), k = 12.
-Exact for finite A: coefficient on T(T+1) is g*k/(A-1).
+Exact closed form first, one numerical cut at the end:
+  coefficient on T(T+1) = g*k/(A-1),  g = kappa = 2*alpha*ln(q0),
+  a_pred (on (N-Z)^2/A, A >> 1) = g*k/4 = (k/2)*alpha*ln(q0).
 """
 import json, pathlib
-from mpmath import mp, mpf, log
-mp.dps = 70
+import sympy as sp
 from qou_substrate.constants import Q_50_DIGIT_STR  # proton pin (default)
 
-q0 = mpf(Q_50_DIGIT_STR)
-alpha = mpf("3.744")          # corpus log-law scale 8G*m_e, MeV (as recorded in the twist audits)
-kappa = 2 * alpha * log(q0)
-k = 12
-a_pred = kappa * k / 4
-a_cmp = mpf(23)
-ratio = a_cmp / a_pred
-passed = a_cmp / 2 <= a_pred <= 2 * a_cmp
-rows = [{"A": A, "coeff_TT1_MeV": mp.nstr(kappa * k / (A - 1), 15)} for A in (16, 56, 120, 208)]
+# Labelled inputs: each is a choice or an empirical value, not derived here.
+INPUTS = {
+    "q0": sp.Rational(Q_50_DIGIT_STR),        # substrate modulus, proton pin
+    "alpha_MeV": sp.Rational("3.744"),        # log-law scale 8G*m_e, as recorded in the twist audits
+    "k": 12,                                  # contact-graph degree (FCC placement)
+    "a_compare_MeV": sp.Integer(23),          # classical SEMF symmetry coefficient, cited
+}
+q0, alpha, k, a_cmp = (INPUTS[x] for x in ("q0", "alpha_MeV", "k", "a_compare_MeV"))
+
+kappa = 2 * alpha * sp.log(q0)                # exact symbolic
+a_pred = sp.Rational(k, 4) * kappa            # exact symbolic
+cut = lambda e: sp.N(e, 15)                   # the one numerical cut
+passed = bool(a_cmp / 2 <= a_pred) and bool(a_pred <= 2 * a_cmp)
 out = {
-    "q0": mp.nstr(q0, 30), "kappa_MeV": mp.nstr(kappa, 15), "k": k,
-    "a_pred_MeV": mp.nstr(a_pred, 15), "a_compare_MeV": "23 (SEMF, cited)",
-    "short_by_factor": mp.nstr(ratio, 6), "pass": passed, "rows": rows,
+    "q0": str(sp.N(q0, 30)), "kappa_MeV": str(cut(kappa)), "k": k,
+    "a_pred_closed_form": "(k/2)*alpha*ln(q0)", "a_pred_MeV": str(cut(a_pred)),
+    "a_compare_MeV": "23 (SEMF, cited)", "short_by_factor": str(sp.N(a_cmp / a_pred, 6)),
+    "pass": passed,
+    "rows": [{"A": A, "coeff_TT1_MeV": str(cut(kappa * k / (A - 1)))} for A in (16, 56, 120, 208)],
     "verdict": "PASS" if passed else "scope-(a) negative: these inputs, alone, do not give the size",
 }
 print(json.dumps(out, indent=1))
