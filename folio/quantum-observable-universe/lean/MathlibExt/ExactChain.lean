@@ -142,6 +142,11 @@ theorem Exact.ranks_of_eq (h : X.Exact k) (hc : X.Continuum) (hn : finrank K (X.
     finrank K (X.P j) = k.choose j :=
   RegularRank.ranks_of_eq h.recursion hc hn j
 
+/-- **With as many letters as the degree, the ring has the size of the polynomial ring.** -/
+theorem Exact.sizes_of_eq {m : ℕ} (h : X.Exact (m + 1)) (hc : X.Continuum) (hn : finrank K (X.P 1) = m + 1) (t : ℕ) :
+    finrank K (X.B t) = (m + t).choose m :=
+  RegularRank.sizes_of_eq h.recursion hc hn t
+
 /-- **Degree two has two letters.** -/
 theorem Exact.rank_eq_two (h : X.Exact 2) (hc : X.Continuum) (hk : finrank K (X.P 2) = 1) :
     finrank K (X.P 1) = 2 :=

@@ -27,6 +27,7 @@ ranks of the polynomial ring; it is the degree for `k = 2, 3`; a strand of degre
 antistrand.
 
 `noetherAxioms_of_two_letters`: N0 and N2 hold in degree two when the coforms are antidiagonal in one basis.
+`axioms_of_one_state`: if there is one state up to scalars, N1 says that the loop value is not a zero divisor.
 -/
 
 set_option autoImplicit false
@@ -216,6 +217,95 @@ theorem hiddenFree_iff_of_one_state [MonoidalPreadditive C] {R : Type w} [CommRi
 
 end Hidden
 
+section OneState
+
+variable {R : Type w} [CommRing R] {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
+  [MonoidalPreadditive C] [Linear R C] (F : C ⥤ ModuleCat.{w} R) [F.Monoidal] [F.Additive] [F.Linear R] {Y : C}
+  {e : Y ⊗ Y ⟶ 𝟙_ C} {c : 𝟙_ C ⟶ Y ⊗ Y} {x : Basis (Fin 2) R (F.obj Y)} {u v : R}
+
+theorem coform_smul (r : R) :
+    VacuumAlgebra.transcribedCoform F (r • c) = r • VacuumAlgebra.transcribedCoform F c := by
+  change (Functor.LaxMonoidal.ε F ≫ F.map (r • c) ≫ Functor.OplaxMonoidal.δ F Y Y).hom (1 : R) = _
+  rw [F.map_smul, Linear.smul_comp, Linear.comp_smul]
+  rfl
+
+/-- The coordinates of `t` in the basis `xᵢ ⊗ xⱼ`. -/
+theorem repr_antidiagonal (i j : Fin 2) :
+    (x.tensorProduct x).repr (u • (x 0 ⊗ₜ[R] x 1) + v • (x 1 ⊗ₜ[R] x 0)) (i, j) =
+      (if i = 0 ∧ j = 1 then u else 0) + (if i = 1 ∧ j = 0 then v else 0) := by
+  fin_cases i <;> fin_cases j <;> simp [Basis.tensorProduct_repr_tmul_apply]
+
+/-- The pairing of an antidiagonal coform is no monomorphism. -/
+theorem not_mono_of_antidiagonal [Nontrivial R] (hs : Snakes e c)
+    (hc : (Functor.OplaxMonoidal.δ F Y Y).hom (transcribed F Y (m := 1) c) =
+      u • (x 0 ⊗ₜ[R] x 1) + v • (x 1 ⊗ₜ[R] x 0)) {d : R} (hd : c ≫ e = d • 𝟙 (𝟙_ C)) : ¬ Mono e := by
+  intro he
+  obtain ⟨hu, hv⟩ := isUnit_of_snakes F hs hc
+  have h1 : e ≫ c = d • 𝟙 (Y ⊗ Y) := by
+    rw [← cancel_mono e, Category.assoc, hd, Linear.comp_smul, Linear.smul_comp, Category.comp_id, Category.id_comp]
+  let E : F.obj Y ⊗[R] F.obj Y →ₗ[R] R := (Functor.LaxMonoidal.μ F Y Y ≫ F.map e ≫ Functor.OplaxMonoidal.η F).hom
+  have hE : ∀ y : F.obj Y ⊗[R] F.obj Y, E y • VacuumAlgebra.transcribedCoform F c = d • y := fun y => by
+    have h2 : (Functor.LaxMonoidal.μ F Y Y ≫ F.map e ≫ Functor.OplaxMonoidal.η F) ≫
+        Functor.LaxMonoidal.ε F ≫ F.map c ≫ Functor.OplaxMonoidal.δ F Y Y = d • 𝟙 (F.obj Y ⊗ F.obj Y) := by
+      have h3 : F.map e ≫ F.map c = d • 𝟙 _ := by rw [← F.map_comp, h1, F.map_smul, F.map_id]
+      simp only [Category.assoc, Functor.Monoidal.η_ε_assoc, reassoc_of% h3, Linear.smul_comp, Category.id_comp,
+        Linear.comp_smul, Functor.Monoidal.μ_δ]
+    have h3 := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom h2) y
+    refine .trans ?_ h3
+    have h4 := (Functor.LaxMonoidal.ε F ≫ F.map c ≫ Functor.OplaxMonoidal.δ F Y Y).hom.map_smul (E y) (1 : R)
+    rw [smul_eq_mul, mul_one] at h4
+    exact h4.symm
+  have h4 : ∀ i j, E (x i ⊗ₜ x j) • (u • (x 0 ⊗ₜ[R] x 1) + v • (x 1 ⊗ₜ[R] x 0)) = d • (x i ⊗ₜ[R] x j) :=
+    fun i j => by rw [← hE]; exact congrArg (E (x i ⊗ₜ x j) • ·) hc.symm
+  have h7 : ∀ i j k l, E (x i ⊗ₜ x j) * ((if k = 0 ∧ l = 1 then u else 0) + (if k = 1 ∧ l = 0 then v else 0)) =
+      d * if i = k ∧ j = l then 1 else 0 := fun i j k l => by
+    have h8 := congrArg (fun t => (x.tensorProduct x).repr t (k, l)) (h4 i j)
+    simp only [map_smul, Finsupp.smul_apply, repr_antidiagonal, smul_eq_mul] at h8
+    rw [h8, Basis.tensorProduct_repr_tmul_apply, Basis.repr_self, Basis.repr_self, Finsupp.single_apply,
+      Finsupp.single_apply]
+    split_ifs <;> simp_all
+  have hd0 : d = 0 := by simpa using (h7 0 0 0 0).symm
+  have hE0 : ∀ i j, E (x i ⊗ₜ x j) = 0 := fun i j => by
+    have := h7 i j 0 1
+    rw [hd0, zero_mul] at this
+    simpa using (hu.mul_left_eq_zero).1 (by simpa using this)
+  have h9 : ∀ y, E y = 0 := fun y => LinearMap.congr_fun ((x.tensorProduct x).ext (f₁ := E) (f₂ := 0) fun ⟨i, j⟩ => by
+    simpa using hE0 i j) y
+  obtain ⟨y, hy⟩ := VacuumAlgebra.surjective_of_snake x _ _ (FibreLoopScalar.snake_transport F c e hs.1)
+    two_pos (1 : R)
+  exact one_ne_zero (hy.symm.trans (h9 y))
+
+/-- **A strand with one state.** Let every state of `Y ⊗ Y` be a multiple of an antidiagonal coform of a pairing, with
+loop value `d`. Then N0 and N2 hold for every volume form of degree two on `Y`, and N1 holds exactly if `d` is not a
+zero divisor. -/
+theorem axioms_of_one_state [Nontrivial R] (hs : Snakes e c) (hst : ∀ s : 𝟙_ C ⟶ Y ⊗ Y, ∃ r : R, s = r • c)
+    (hc : (Functor.OplaxMonoidal.δ F Y Y).hom (transcribed F Y (m := 1) c) =
+      u • (x 0 ⊗ₜ[R] x 1) + v • (x 1 ⊗ₜ[R] x 0)) {d : R} (hd : c ≫ e = d • 𝟙 (𝟙_ C)) :
+    (∀ S : VolumeForm Y, S.degree = 2 → NoetherAxioms F S) ∧ (HiddenFree Y ↔ ∀ r : R, r * d = 0 → r = 0) := by
+  have hr : ∀ r : R, VacuumAlgebra.transcribedCoform F (r • c) =
+      (r * u) • (x 0 ⊗ₜ[R] x 1) + (r * v) • (x 1 ⊗ₜ[R] x 0) := fun r => by
+    rw [coform_smul, show VacuumAlgebra.transcribedCoform F c = _ from hc, smul_add, smul_smul, smul_smul]
+  refine ⟨fun S h2 => noetherAxioms_of_two_letters F S h2 x fun e' c' _ => ?_,
+    hiddenFree_iff_of_one_state hs hst (fun r h => ?_) (fun r h => ?_) hd (not_mono_of_antidiagonal F hs hc hd)⟩
+  · obtain ⟨r, rfl⟩ := hst c'
+    exact ⟨_, _, hr r⟩
+  · have h1 := hr r
+    rw [h, ← zero_smul R c, coform_smul, zero_smul] at h1
+    have h2 := congrArg (fun t => (x.tensorProduct x).repr t (0, 1)) h1
+    simp only [repr_antidiagonal] at h2
+    exact (isUnit_of_snakes F hs hc).1.mul_left_eq_zero.1 (by simpa using h2.symm)
+  · have h1 := congrArg (fun f => (Functor.OplaxMonoidal.η F).hom ((F.map f).hom
+      ((Functor.LaxMonoidal.ε F).hom (1 : R)))) h
+    rw [F.map_smul, F.map_zero, F.map_id] at h1
+    have h2 : (Functor.OplaxMonoidal.η F).hom ((Functor.LaxMonoidal.ε F).hom (1 : R)) = (1 : R) :=
+      LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (Functor.Monoidal.ε_η F)) (1 : R)
+    have h3 : (Functor.OplaxMonoidal.η F).hom (r • (Functor.LaxMonoidal.ε F).hom (1 : R)) = (0 : R) :=
+      h1.trans (map_zero _)
+    rw [map_smul, h2] at h3
+    simpa using h3
+
+end OneState
+
 section Strand
 
 variable {R : Type w} [CommRing R] {B : Type u₀} [Category.{v₀} B] [MonoidalCategory B] [BraidedCategory B]
@@ -266,14 +356,17 @@ theorem letters_eq {n m : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) {κ : Typ
 
 1. If the strand has a pairing and a coform with the snake identities, then `n ≤ 2`.
 2. `n ≤ k`. Over every residue field, `n = k` exactly when the partials of length `j` of the volume form span
-   a space of dimension `k.choose j` for every `j`.
+   a space of dimension `k.choose j` for every `j`, and then the part of degree `t` of its ring has the dimension
+   of the polynomials of degree `t` in `k` letters.
 3. If `k = 2`, then `n = 2`. If `k = 3`, then `n = 3` and there is no such pairing. -/
 theorem degree_and_size {n : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) :
     ((∃ e c, Snakes (Y := G.obj Y) e c) → n ≤ 2) ∧
     (n ≤ S.degree ∧ ∀ (p : PrimeSpectrum R) (m : ℕ) (b' : Basis (Fin m) p.asIdeal.ResidueField
       (p.asIdeal.ResidueField ⊗[R] F.obj (G.obj Y))), AxiomsAt F S.form b' →
         (n = S.degree ↔ ∀ j, finrank p.asIdeal.ResidueField
-          (L (coefficients F _ b' S.form.coform) S.degree j) = S.degree.choose j)) ∧
+          (L (coefficients F _ b' S.form.coform) S.degree j) = S.degree.choose j) ∧
+        (n = S.degree → ∀ t, finrank p.asIdeal.ResidueField ((formChain (coefficients F _ b' S.form.coform)
+          S.degree).B t) = (S.degree - 1 + t).choose (S.degree - 1))) ∧
     (S.degree = 2 → n = 2) ∧
     (S.degree = 3 → n = 3 ∧ ∀ e c, ¬ Snakes (Y := G.obj Y) e c) := by
   haveI := S.nontrivial
@@ -294,7 +387,8 @@ theorem degree_and_size {n : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) :
   · obtain rfl := letters_eq b b''
     have := ranks_binomial h'.exact h'.continuum
     rw [Fintype.card_fin] at this
-    exact this
+    exact ⟨this, fun hn t => sizes_binomial (m := S.form.index + 1) h'.exact h'.continuum
+      ((Fintype.card_fin _).trans hn) t⟩
   · have h2' : S.form.degree = 2 := h2
     have he := h.exact; have hc := h.continuum
     rw [h2'] at he hc
@@ -302,6 +396,25 @@ theorem degree_and_size {n : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) :
   · have := one ⟨e, c, hs⟩; have := three h3; omega
 
 end FundamentalStrand
+
+/-- **The degree of a fundamental strand bounds its rank**: the statement of the paper. Items 1 to 3 are
+`FundamentalStrand.degree_and_size`. Item 4: if an object `Z` has a volume form of degree two and a basis `x₀`, `x₁`
+of its fibre in which every coform of `Z` is `u x₀ ⊗ x₁ + v x₁ ⊗ x₀`, then it satisfies N0 and N2. -/
+theorem fundamental_strand_degree {Y : B} (S : FundamentalStrand G F Y) {n : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) :
+    (((∃ e c, Snakes (Y := G.obj Y) e c) → n ≤ 2) ∧
+    (n ≤ S.degree ∧ ∀ (p : PrimeSpectrum R) (m : ℕ) (b' : Basis (Fin m) p.asIdeal.ResidueField
+      (p.asIdeal.ResidueField ⊗[R] F.obj (G.obj Y))), AxiomsAt F S.form b' →
+        (n = S.degree ↔ ∀ j, finrank p.asIdeal.ResidueField
+          (L (coefficients F _ b' S.form.coform) S.degree j) = S.degree.choose j) ∧
+        (n = S.degree → ∀ t, finrank p.asIdeal.ResidueField ((formChain (coefficients F _ b' S.form.coform)
+          S.degree).B t) = (S.degree - 1 + t).choose (S.degree - 1))) ∧
+    (S.degree = 2 → n = 2) ∧
+    (S.degree = 3 → n = 3 ∧ ∀ e c, ¬ Snakes (Y := G.obj Y) e c)) ∧
+    ∀ (Z : C) (T : VolumeForm Z), T.degree = 2 → ∀ x : Basis (Fin 2) R (F.obj Z),
+      (∀ (e : Z ⊗ Z ⟶ 𝟙_ C) (c : 𝟙_ C ⟶ Z ⊗ Z), Snakes e c → ∃ u v : R,
+        (Functor.OplaxMonoidal.δ F Z Z).hom (transcribed F Z (m := 1) c) =
+          u • (x 0 ⊗ₜ[R] x 1) + v • (x 1 ⊗ₜ[R] x 0)) → NoetherAxioms F T :=
+  ⟨S.degree_and_size b, fun _ T h2 x hx => noetherAxioms_of_two_letters F T h2 x hx⟩
 
 end Strand
 

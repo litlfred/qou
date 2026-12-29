@@ -337,6 +337,11 @@ theorem ranks_binomial (h : (formChain ω k).Exact k) (hc : (formChain ω k).Con
   ⟨fun hn => h.ranks_of_eq hc ((card_letters h).trans hn), fun hj => by
     rw [← card_letters h, hj 1, Nat.choose_one_right]⟩
 
+/-- **With as many letters as the degree, the ring has the size of the polynomial ring.** -/
+theorem sizes_binomial {m : ℕ} (h : (formChain ω (m + 1)).Exact (m + 1)) (hc : (formChain ω (m + 1)).Continuum)
+    (hn : Fintype.card X = m + 1) (t : ℕ) : finrank K ((formChain ω (m + 1)).B t) = (m + t).choose m :=
+  h.sizes_of_eq hc ((card_letters h).trans hn) t
+
 /-- **Degree two has two letters.** -/
 theorem card_eq_two {ω : List X → K} (h : (formChain ω 2).Exact 2) (hc : (formChain ω 2).Continuum) :
     Fintype.card X = 2 := card_letters h ▸ h.rank_eq_two hc (finrank_top_partial h)

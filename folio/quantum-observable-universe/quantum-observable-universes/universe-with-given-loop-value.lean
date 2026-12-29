@@ -1,5 +1,6 @@
 import QOU.Core.QFaithfulObservableUniverseWitness
 import QOU.Core.StrandUniverse
+import QOU.Core.StrandUniverseNoether
 
 /-!
 # A quantum observable universe with the loop value of any unit
@@ -138,6 +139,25 @@ theorem universe_with_given_loop_value_items [Nontrivial R] (a : Rˣ) (Q : Quant
   · exact old_objects_functor a Q
 
 end Items
+
+attribute [local instance] QuantumUniverse.fibreMonoidal in
+/-- **The Noether axioms of the new universe.** N0 and N2 hold for every volume form of degree two on its fundamental
+object, and N1 holds exactly if the loop value is not a zero divisor. -/
+theorem noether_axioms [Nontrivial R] (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R) :
+    let P := universeOfUnit a Q
+    (∀ S : VolumeForm P.fundamentalObj, S.degree = 2 → Noether.NoetherAxioms P.fibreFunctor S) ∧
+      (Noether.HiddenFree P.fundamentalObj ↔ P.loopScalar ∈ nonZeroDivisors R) := by
+  intro P
+  have h := axioms_strand a Q
+  refine ⟨h.1, h.2.trans ?_⟩
+  rw [show P.loopScalar = -((a : R) ^ 2 + ((a⁻¹ : Rˣ) : R) ^ 2) from loopScalar_strandTL a Q, mem_nonZeroDivisors_iff_right]
+
+attribute [local instance] QuantumUniverse.fibreMonoidal in
+/-- **A universe with the loop value of any unit**: the statement of the paper. The Noether axioms of `noether_axioms`, and
+every item of `universe_with_given_loop_value_items`. -/
+theorem universe_with_given_loop_value_full [Nontrivial R] (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R) :
+    type_of% (noether_axioms a Q) ∧ type_of% (universe_with_given_loop_value_items a Q) :=
+  ⟨noether_axioms a Q, universe_with_given_loop_value_items a Q⟩
 
 /-- **Example.** Over the rational numbers there is a quantum observable universe with two different crossings and loop value
 `-17/4`, so that `δ² - 4 = 225/16` is not a zero divisor. -/

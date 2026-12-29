@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -15,6 +16,7 @@ of length `k` that starts with `p 0 = 1`. Exactness in each degree gives the rec
 
 * `rank_le_degree`: if `a` is bounded by a power of `t`, then `p 1 ≤ k`.
 * `ranks_of_eq`: if moreover `p 1 = k`, then `p j = k.choose j` for every `j`.
+* `sizes_of_eq`: and the ring has the size of the polynomial ring in `k` letters.
 * `rank_eq_of_degree_two`, `rank_eq_of_degree_three`: for `k = 2` and `k = 3`, if `p k = 1`,
   then `p 1 = k`.
 
@@ -187,6 +189,28 @@ theorem ranks_of_eq (h : Recursion k p a) (ha : PolynomialGrowth a) (hn : p 1 = 
   rw [e, coeff_X_add_C_pow, Nat.sub_sub_self hj, Nat.choose_symm hj] at c
   have := mul_left_cancel₀ (pow_ne_zero j (neg_ne_zero.2 one_ne_zero)) c
   exact_mod_cast this.symm
+
+/-- **With as many letters as the degree, the ring has the size of the polynomial ring.** -/
+theorem sizes_of_eq {m : ℕ} (h : Recursion (m + 1) p a) (ha : PolynomialGrowth a) (hn : p 1 = m + 1) (t : ℕ) :
+    a t = (m + t).choose m := by
+  have hP : (PowerSeries.mk fun j => (-1 : ℤ) ^ j * p j) = (1 - PowerSeries.X) ^ (m + 1) := by
+    have e : (1 - PowerSeries.X : PowerSeries ℤ) = PowerSeries.rescale (-1) (1 + PowerSeries.X) := by
+      rw [map_add, map_one, PowerSeries.rescale_neg_one_X, sub_eq_add_neg]
+    have hc : ∀ j, PowerSeries.coeff j ((1 + PowerSeries.X : PowerSeries ℤ) ^ (m + 1)) = (m + 1).choose j := fun j => by
+      rw [← Polynomial.coeff_one_add_X_pow ℤ (m + 1) j, ← Polynomial.coeff_coe]
+      simp
+    ext j
+    rw [e, ← map_pow, PowerSeries.coeff_rescale, PowerSeries.coeff_mk, ranks_of_eq h ha hn, hc]
+  have h1 : (1 - PowerSeries.X : PowerSeries ℤ) ^ (m + 1) * PowerSeries.mk (fun t => (a t : ℤ)) = 1 := by
+    ext t
+    rw [← hP, PowerSeries.coeff_mul, PowerSeries.coeff_one, ← h.count t]
+    simp only [PowerSeries.coeff_mk]
+  have h2 : PowerSeries.mk (fun t => (a t : ℤ)) = (PowerSeries.invOneSubPow ℤ (m + 1)).val := by
+    rw [← one_mul (PowerSeries.invOneSubPow ℤ (m + 1)).val, ← h1, mul_right_comm,
+      ← PowerSeries.invOneSubPow_inv_eq_one_sub_pow, (PowerSeries.invOneSubPow ℤ (m + 1)).inv_val, one_mul]
+  have h3 := congrArg (PowerSeries.coeff t) h2
+  rw [PowerSeries.coeff_mk, PowerSeries.invOneSubPow_val_succ_eq_mk_add_choose, PowerSeries.coeff_mk] at h3
+  exact_mod_cast h3
 
 /-- Once a part of the ring is zero, all later parts are zero. -/
 def Generated (a : ℕ → ℕ) : Prop := ∀ t, a t = 0 → a (t + 1) = 0

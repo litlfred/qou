@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:quantum-observable-universe-exists",
   title: "Existence of a quantum observable universe",
-  lean: { ref: "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_full",
+  lean: { ref: "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_noether",
     validation: "leanok",
   },
   uses: [
@@ -28,6 +28,7 @@ export default proposition({
     "majid1995",
   ],
   authorNotes: [
-    { kind: "status", date: "2026-12-29", body: "Rests on thm:comodule-universe since axiom N1 speaks of each fundamental strand (owner card taps 18:17:00Z, \"Each fundamental strand\", and 18:18:45Z, \"Keep it\": the proof that a universe exists rests on quantum SU(2) and needs every q^n - 1 to be a unit). The finite model that stood here is prop:weight-model. In Lean the adjoint fields of the universe hold with the kernel of the volume form on V tensor V as adjoint object, which is Ad(V) of the new N1." },
+    { kind: "status", date: "2026-12-29", body: "The Lean theorem is about the structure NoetherUniverse, whose strand has N0, N1 and N2 as fields, after the owner card tap 18:37:41Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMWV9ZfUDJHbxMfV2XuX3VNX), \"Finish the Lean first\"." },
+    { kind: "status", date: "2026-12-29", body: "Rests on thm:comodule-universe since axiom N1 speaks of each fundamental strand (owner card taps 18:17:00Z, \"Each fundamental strand\", and 18:18:45Z, \"Keep it\": the proof that a universe exists rests on quantum SU(2) and needs every q^n - 1 to be a unit). The finite model that stood here is prop:weight-model." },
   ],
 });

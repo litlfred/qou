@@ -1,4 +1,5 @@
 import QOU.Core.GroupAlgebraObservableUniverse
+import QOU.Core.WeightModelNoether
 
 set_option autoImplicit false
 
@@ -27,7 +28,8 @@ LaTeX: `\label{prop:weight-model}`
 
 The adjoint fields of `QOUModel` ask for a reduced part of the aether with no invariant state. Axiom
 N1 of the paper asks this of the fundamental strand instead, and the doublet of this model fails it,
-so the model is the example of what N1 rules out.
+so the model is the example of what N1 rules out. That N0 and N2 hold for the doublet and N1 fails is
+`QOU.GroupAlgebraObservableUniverse.exists_weight_model`.
 -/
 
 namespace QOU

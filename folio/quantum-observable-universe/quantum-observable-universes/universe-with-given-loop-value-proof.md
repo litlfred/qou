@@ -56,7 +56,7 @@ The module $P(V_{\mathrm f}) = R^2 \otimes_R \tau(\varnothing)$ is free of rank 
 $$
   \sum_j c_{ij}\,\epsilon(e_j \otimes e_k) = \begin{cases} 1 & \text{if } i = k, \\ 0 & \text{if } i \neq k. \end{cases} \tag{4}
 $$
-For $i = k$ this shows that $P(\epsilon)$ is surjective. Since $P$ is faithful, $\epsilon$ is an epimorphism. Equation (4) also shows that $\eta(1)$ is non-degenerate. The volume form has degree two and the fibre of $V_{\mathrm f}$ has rank two, so [axioms N0 and N2 hold](#prop:fundamental-strand-degree).
+For $i = k$ this shows that $P(\epsilon)$ is surjective. Since $P$ is faithful, $\epsilon$ is an epimorphism. In the standard basis $\eta(1) = e_1 \otimes e_0 - a^2\, e_0 \otimes e_1$, and a state of $V_{\mathrm f} \otimes V_{\mathrm f}$ is a multiple of $\eta$, as the next paragraph shows. The volume form has degree two, so [axioms N0 and N2 hold](#prop:fundamental-strand-degree).
 
 *Axiom N1.* The strand $V_{\mathrm f}$ is its own dual, with evaluation $\cap$. A state of $V_{\mathrm f} \otimes V_{\mathrm f}$ is a multiple $r\,\cup$ of the cup, since $\cup$ is the only noncrossing diagram from $0$ to $2$ strands and $\operatorname{End}_{\mathcal{D}}(\varnothing) = R$. Its evaluation is $r\,\delta$. So the only state with evaluation zero is zero exactly if $\delta$ is not a zero divisor. The cap is not a monomorphism: $\cap \circ (\delta\,\mathrm{id} - \cup \circ \cap) = 0$, and $\delta\,\mathrm{id} - \cup \circ \cap \neq 0$ because the two diagrams are part of a basis. So item 1 is proved.
 
