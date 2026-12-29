@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-28T00:16:57Z
+updated_at: 2026-12-29T09:47:23Z
 parent: qou-5vkl
 ---
 
@@ -158,3 +158,9 @@ InteriorSimplyConnected.lean: simplyConnectedSpace_interiorOpens_of_halfSpace, n
 - GaugeOn and GeodesicUniformOn landed (slice 4). Seven of that half's files needed nothing.
 - Fam (Families/AeAffine.lean) is fine for constant paths: they are smooth, spread with C = 1, have speed 0, are equicontinuous, and miss a curve a.e. So Fam itself need not change.
 - The global requirement is in exists_legs: rho x 1 in W for EVERY x. Without compactness, points far from K cannot be routed into W with uniform speed. Plan: exists_legs_on, with legs from x in an open neighbourhood N of K and constant paths elsewhere, and with the Fam property taken for nu.restrict S, S = orbitsIn g K subset N. Then check each downstream consumer of 'rho x 1 in W' (21 files mention Fam) to see whether it needs all x or only nu-a.e. x in S.
+
+## 2026-12-29 09:55Z: the Fam blocker, precisely
+- Fam (Families/AeAffine.lean) uses ONE measure nu in two roles: the 'for nu-a.e. x' quantifier (misses) and the push-forward bound in spread (nu{x | a x t in A} <= C nu A).
+- For orbits away, the domain measure is nu_S = nu.restrict S (S = orbitsIn g K), but legs leave S. So spread can only be bounded against the full nu: nu_S{..} <= nu{..} <= C nu A, never by C nu_S A.
+- Plan (non-breaking): add Fam2 I nu0 nu m a (nu0 is the domain, nu bounds spread), with abbrev Fam = Fam2 nu nu, so existing files keep compiling. Then generalise the 28 Fam use sites (16 spread consumers) one at a time, and add exists_legs_on (cover of K by balls inside a compact neighbourhood; constant paths off the cover: constant paths have speed 0 and spread C = 1, and they miss curves a.e. by measure_image_eq_zero).
+- Cost: rebuild of the Fam cone; mechanical, no new mathematics.
