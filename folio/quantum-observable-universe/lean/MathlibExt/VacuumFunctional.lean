@@ -22,6 +22,8 @@ set_option autoImplicit false
 
 open TensorProduct Coalgebra
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 namespace MathlibExt.VacuumFunctional
 
 open MathlibExt.AffineGroupPoints MathlibExt.CosemisimpleIntegral TangentAlgebra
@@ -219,8 +221,8 @@ theorem phi_enveloping {g : Type*} [LieRing g] [LieAlgebra R g] (ρ : g →ₗ�
     { toFun := fun X => ⟨UniversalEnvelopingAlgebra.ι R X, by
         change UniversalEnvelopingAlgebra.lift R ρ _ 1 = algebraMap R A (UniversalEnvelopingAlgebra.lift R (0 : g →ₗ⁅R⁆ R) _)
         rw [UniversalEnvelopingAlgebra.lift_ι_apply, UniversalEnvelopingAlgebra.lift_ι_apply, hρ, LieHom.zero_apply, map_zero]⟩
-      map_add' := fun X Y => Subtype.ext (LieHom.map_add _ X Y)
-      map_smul' := fun r X => Subtype.ext (LieHom.map_smul _ r X)
+      map_add' := fun X Y => Subtype.ext (map_add _ X Y)
+      map_smul' := fun r X => Subtype.ext (map_smul _ r X)
       map_lie' := fun {X Y} => Subtype.ext (LieHom.map_lie _ X Y) }
   have hk : S.val.comp k = AlgHom.id R _ := UniversalEnvelopingAlgebra.hom_ext R (LieHom.ext fun X =>
     congrArg Subtype.val (UniversalEnvelopingAlgebra.lift_ι_apply R _ X))
