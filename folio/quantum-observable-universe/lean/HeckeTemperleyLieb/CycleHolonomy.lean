@@ -15,6 +15,7 @@ the contents. The braid `σ_1 σ_2 ⋯ σ_n` closes the strands `1, …, n + 1` 
   (`rep_upInv_pow`).
 * `eigen_pow`, `eigen_ne`: over a domain an eigenvalue of the cycle is a root of unity if and only if `c(μ) = 0`.
 * `faces_pow`: on the shape `(2, 2)` the four triangles of the tetrahedron have third power `1`.
+* `mirror_faces_pow`: so have the four mirror triangles.
 * `row_up`: on the one-row shape the cycle is the scalar `q^n`, and its mirror is `q^{−n}`.
 * `cycle_holonomy_every_item`: all of this in one statement, with the framing twist of the Jones–Wenzl object.
 
@@ -236,6 +237,42 @@ theorem faces_pow : rep hq h4 (g K (q : K) (q⁻¹ : Kˣ) 3 0 * g K (q : K) (q�
   · rw [show a * b * a' * c = a * (b * c) * a' by rw [mul_assoc (a * b), a'c]; simp only [mul_assoc], map_mul, map_mul]
     exact conj_cube (im aa') (im aa) t2
 
+omit hμ in
+/-- In a group: if `a b` and `b c` have third power `1` and `a`, `c` commute, so have the products in
+which every factor is replaced by its inverse. -/
+theorem mirror_cubes {G : Type*} [Group G] {a b c : G} (ac : a * c = c * a) (h1 : (a * b) ^ 3 = 1) (h2 : (b * c) ^ 3 = 1) :
+    (a⁻¹ * b⁻¹) ^ 3 = 1 ∧ (b⁻¹ * c⁻¹) ^ 3 = 1 ∧ (a⁻¹ * (c⁻¹ * b⁻¹ * c)) ^ 3 = 1 ∧ (a⁻¹ * b⁻¹ * a * c⁻¹) ^ 3 = 1 := by
+  have k : ∀ x y : G, (x * y) ^ 3 = 1 → (x⁻¹ * y⁻¹) ^ 3 = 1 := fun x y h => by
+    rw [show x⁻¹ * y⁻¹ = x⁻¹ * (x * y)⁻¹ * x⁻¹⁻¹ by group, conj_pow, inv_pow, h]; group
+  have ac' : c⁻¹ * a⁻¹ = a⁻¹ * c⁻¹ := by rw [← mul_inv_rev, ← mul_inv_rev, ac]
+  have ac'' : a * c⁻¹ = c⁻¹ * a := by rw [mul_inv_eq_iff_eq_mul, mul_assoc, ac, inv_mul_cancel_left]
+  refine ⟨k a b h1, k b c h2, ?_, ?_⟩
+  · rw [show a⁻¹ * (c⁻¹ * b⁻¹ * c) = c⁻¹ * (a⁻¹ * b⁻¹) * c⁻¹⁻¹ by
+      rw [← mul_assoc c⁻¹, ac']; group, conj_pow, k a b h1]; group
+  · rw [show a⁻¹ * b⁻¹ * a * c⁻¹ = a⁻¹ * (b⁻¹ * c⁻¹) * a⁻¹⁻¹ by
+      rw [mul_assoc (a⁻¹ * b⁻¹), ac'']; group, conj_pow, k b c h2]; group
+
+/-- **The four mirror triangles**: every generator of the triangles is replaced by its inverse. -/
+theorem mirror_faces_pow : rep hq h4 (gInv (q : K) (q⁻¹ : Kˣ) 3 0 * gInv (q : K) (q⁻¹ : Kˣ) 3 1) ^ 3 = 1 ∧
+    rep hq h4 (gInv (q : K) (q⁻¹ : Kˣ) 3 1 * gInv (q : K) (q⁻¹ : Kˣ) 3 2) ^ 3 = 1 ∧
+    rep hq h4 (gInv (q : K) (q⁻¹ : Kˣ) 3 0 * (gInv (q : K) (q⁻¹ : Kˣ) 3 2 * gInv (q : K) (q⁻¹ : Kˣ) 3 1 *
+      g K (q : K) (q⁻¹ : Kˣ) 3 2)) ^ 3 = 1 ∧
+    rep hq h4 (gInv (q : K) (q⁻¹ : Kˣ) 3 0 * gInv (q : K) (q⁻¹ : Kˣ) 3 1 * g K (q : K) (q⁻¹ : Kˣ) 3 0 *
+      gInv (q : K) (q⁻¹ : Kˣ) 3 2) ^ 3 = 1 := by
+  have im : ∀ {x y : Hecke K (q : K) ((q⁻¹ : Kˣ) : K) 3}, x * y = 1 → rep hq h4 x * rep hq h4 y = 1 := fun h => by rw [← map_mul, h,
+      map_one]
+  let w : ℕ → (Module.End K (StandardYoungTableau μ → K))ˣ := fun i =>
+    ⟨rep hq h4 (g K (q : K) (q⁻¹ : Kˣ) 3 i), rep hq h4 (gInv (q : K) (q⁻¹ : Kˣ) 3 i),
+      im (g_mul_gInv 3 q.mul_inv i), im (gInv_mul_g 3 q.mul_inv i)⟩
+  obtain ⟨f1, f2, -, -⟩ := faces_pow hq hμ h4
+  obtain ⟨h1, h2, h3, h5⟩ := mirror_cubes (a := w 0) (b := w 1) (c := w 2)
+    (Units.ext (by
+      change rep hq h4 _ * rep hq h4 _ = rep hq h4 _ * rep hq h4 _
+      rw [← map_mul, ← map_mul, (g_comm_far K _ _ 3 (i := 0) (j := 2) le_rfl).eq]))
+    (Units.ext (by rw [map_mul] at f1; exact f1)) (Units.ext (by rw [map_mul] at f2; exact f2))
+  simp only [map_mul]
+  exact ⟨congrArg Units.val h1, congrArg Units.val h2, congrArg Units.val h3, congrArg Units.val h5⟩
+
 end Faces
 
 /-! ### The one-row shape -/
@@ -296,7 +333,13 @@ theorem cycle_holonomy_every_item :
       rep hq h4 (g K (q : K) (q⁻¹ : Kˣ) 3 0 * (g K (q : K) (q⁻¹ : Kˣ) 3 2 * g K (q : K) (q⁻¹ : Kˣ) 3 1 * gInv (q : K)
           (q⁻¹ : Kˣ) 3 2)) ^ 3 = 1 ∧
       rep hq h4 (g K (q : K) (q⁻¹ : Kˣ) 3 0 * g K (q : K) (q⁻¹ : Kˣ) 3 1 * gInv (q : K) (q⁻¹ : Kˣ) 3 0 * g K (q : K)
-          (q⁻¹ : Kˣ) 3 2) ^ 3 = 1) ∧
+          (q⁻¹ : Kˣ) 3 2) ^ 3 = 1 ∧
+      rep hq h4 (gInv (q : K) (q⁻¹ : Kˣ) 3 0 * gInv (q : K) (q⁻¹ : Kˣ) 3 1) ^ 3 = 1 ∧
+      rep hq h4 (gInv (q : K) (q⁻¹ : Kˣ) 3 1 * gInv (q : K) (q⁻¹ : Kˣ) 3 2) ^ 3 = 1 ∧
+      rep hq h4 (gInv (q : K) (q⁻¹ : Kˣ) 3 0 * (gInv (q : K) (q⁻¹ : Kˣ) 3 2 * gInv (q : K) (q⁻¹ : Kˣ) 3 1 *
+        g K (q : K) (q⁻¹ : Kˣ) 3 2)) ^ 3 = 1 ∧
+      rep hq h4 (gInv (q : K) (q⁻¹ : Kˣ) 3 0 * gInv (q : K) (q⁻¹ : Kˣ) 3 1 * g K (q : K) (q⁻¹ : Kˣ) 3 0 *
+        gInv (q : K) (q⁻¹ : Kˣ) 3 2) ^ 3 = 1) ∧
     (∑ c ∈ ({(0, 0), (0, 1), (0, 2)} : Finset (ℕ × ℕ)), cellContent c = 3 ∧
       ∑ c ∈ ({(0, 0), (0, 1), (1, 0)} : Finset (ℕ × ℕ)), cellContent c = 0 ∧
       ∑ c ∈ ({(0, 0), (0, 1), (0, 2), (0, 3)} : Finset (ℕ × ℕ)), cellContent c = 6 ∧
@@ -308,7 +351,8 @@ theorem cycle_holonomy_every_item :
       letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
       MathlibExt.BalancedCategory.twist (jwM T hε n hg) = (ι ^ ((n + 1) ^ 2) * A ^ ((n + 1) * (n + 3))) • 𝟙 _ := by
   refine ⟨fun K _ q hq μ n hN => ⟨rep_up_pow hq hN, ?_, row_up hq hN⟩, fun K _ _ q hq μ n hN l v hv h => ?_,
-    fun K _ q hq μ h4 hμ => faces_pow hq hμ h4, by decide, fun K _ δ ε A ι T hε hA hδ hι n hg => ?_⟩
+    fun K _ q hq μ h4 hμ => have h := faces_pow hq hμ h4
+      ⟨h.1, h.2.1, h.2.2.1, h.2.2.2, mirror_faces_pow hq hμ h4⟩, by decide, fun K _ δ ε A ι T hε hA hδ hι n hg => ?_⟩
   · rw [rep_upInv_pow, zpow_neg]; rfl
   · rcases h with h | h
     · have e := eigen_pow (rep_up_pow hq hN) hv h

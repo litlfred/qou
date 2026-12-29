@@ -2,4 +2,6 @@ The [jet prolongation](#prop:jet-prolongation) is compatible with the braided mo
 $$
   (\ell_n \otimes \ell_n) \circ c_{A_n, A_n} = c_{A_{n+1}, A_{n+1}} \circ (\ell_n \otimes \ell_n),
 $$
-and likewise for $r_n$. Applied factor by factor, $\ell_n^{\otimes k}$ and $r_n^{\otimes k}$ intertwine the braid-group representations $\rho_k$ on $A_n^{\otimes k}$ and $A_{n+1}^{\otimes k}$. The direct-limit algebra $\mathcal{A}_\infty = \varinjlim\Gamma(J^1 \mathcal{S}_n, \mathrm{SU}_{q_n}(2))$ therefore carries a well-defined $B_k$-action for every $k$.
+and likewise for $r_n$. Applied factor by factor, $\ell_n^{\otimes k}$ and $r_n^{\otimes k}$ intertwine the braid-group representations $\rho_k$ on $A_n^{\otimes k}$ and $A_{n+1}^{\otimes k}$. Since $r_n \circ \ell_n = \mathrm{id}$, the action on the lower level is recovered from the action on the next: $\rho_k(b) = r_n^{\otimes k} \circ \rho_k(b) \circ \ell_n^{\otimes k}$ for every braid $b$.
+
+Suppose that the direct limit $\mathcal{A}_\infty = \varinjlim\Gamma(J^1 \mathcal{S}_n, \mathrm{SU}_{q_n}(2))$ exists in $\mathbf{C}$. Then $B_k$ acts on $\mathcal{A}_\infty^{\otimes k}$ for every $k$, and by the same naturality the maps $A_n^{\otimes k} \to \mathcal{A}_\infty^{\otimes k}$ intertwine the actions. If the tensor product of $\mathbf{C}$ preserves direct limits in each variable, as the tensor product of modules does, this is the only action on $\mathcal{A}_\infty^{\otimes k}$ with that property.
