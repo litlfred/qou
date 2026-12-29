@@ -341,7 +341,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/c4476ba53c7001515afb09d918244d783a79655e}{\texttt{c4476ba53}})}
+\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/1f5239588a5f4727818548e31c714c1b2e4cc3ac}{\texttt{1f5239588}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/c4476ba53c7001515afb09d918244d783a79655e}{\texttt{c4476ba53}})}
+{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/1f5239588a5f4727818548e31c714c1b2e4cc3ac}{\texttt{1f5239588}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4624,7 +4624,7 @@ Hence $(\mu \otimes \mathrm{id}) \circ \alpha^{-1} \circ (\mathrm{id} \otimes \D
 
 \begin{lemma}[{The two one-sided forms of the Frobenius relation, exchanged by an involution}]
   \label{lem:mirror-frobenius-from-antipode}
-  \blockannot[compiled]{lem:mirror-frobenius-from-antipode}{QOU.MassTheory.MirrorFrobeniusFromAntipode.mirror_of_antipode}{quantum-observable-universe/quantum-universes/mirror-frobenius-from-antipode.md}
+  \blockannot[drafted]{lem:mirror-frobenius-from-antipode}{QOU.MassTheory.MirrorFrobeniusFromAntipode.mirror_of_antipode}{quantum-observable-universe/quantum-universes/mirror-frobenius-from-antipode.md}
   \uses{prop:frobenius-relation}
 Let $R$ be a commutative ring and $A$ an $R$-algebra, with $R$-linear maps $\Delta \colon A \to A \otimes_R A$ and $S \colon A \to A$, and let $\sigma \colon A \otimes_R A \to\allowbreak{} A \otimes_R A$, $a \otimes b \mapsto b \otimes a$, be the flip. Suppose that
 
@@ -4889,7 +4889,7 @@ The twist relation, applied to $\nu^{-1}(a)$ and $f_j e_i$, gives $\lambda(f_j e
 
 \begin{proposition}[{Twisted invariants of A ⊗ N are the same as trace maps A → N}]
   \label{prop:twisted-centre-symmetric-traces}
-  \blockannot[compiled]{prop:twisted-centre-symmetric-traces}{QOU.QuantumObservableUniverse.Nakayama.twistedCenterTrace_bijective}{quantum-observable-universe/quantum-universes/twisted-centre-symmetric-traces.md}
+  \blockannot[drafted]{prop:twisted-centre-symmetric-traces}{QOU.QuantumObservableUniverse.Nakayama.twistedCenterTrace_bijective}{quantum-observable-universe/quantum-universes/twisted-centre-symmetric-traces.md}
   \uses{prop:frobenius-dual-twisted-bimodule, lem:higman-norm-map}
 Let $R$ be a commutative ring, $A$ an $R$-algebra, $\lambda \colon A \to R$ an $R$-linear form and $\nu$ an $R$-algebra automorphism of $A$ with
 \[
@@ -4998,7 +4998,7 @@ Here the inner sum is $a e_k$ by the second identity. The twist relation is not 
 
 \begin{lemma}[{The Higman norm on a matrix block is the trace times the identity}]
   \label{lem:matrix-block-higman-norm}
-  \blockannot[compiled]{lem:matrix-block-higman-norm}{QOU.AlgebraicSubstrate.matrix_block_higman_norm}{quantum-observable-universe/quantum-universes/matrix-block-higman-norm.md}
+  \blockannot[drafted]{lem:matrix-block-higman-norm}{QOU.AlgebraicSubstrate.matrix_block_higman_norm}{quantum-observable-universe/quantum-universes/matrix-block-higman-norm.md}
   \uses{lem:higman-norm-map}
 Let $R$ be a commutative ring, $n \ge 0$, and $E_{ij}$ the matrix units of the matrix algebra $\mathrm{M}_n(R)$.
 
@@ -5025,9 +5025,9 @@ Let $R$ be a commutative ring, $n \ge 0$, and $E_{ij}$ the matrix units of the m
 Part 1 is the \hyperref[lem:higman-norm-map]{Higman norm map} for the symmetric form $\mathrm{tr}$ on a matrix algebra, computed: it lands in the centre $R\,\mathbf{1}$ and kills commutators because the trace does. In a split semisimple algebra each Wedderburn block is such a matrix algebra and the symmetrising form restricts on it to a multiple of the trace; part 3 with $c$ playing the role of the Schur element of the block then says how the block's central idempotent is scaled \cite{higman1955, geckpfeiffer2000}. That identification with Schur elements is the standard setting and is not part of the statement here. Part 3 needs no inverse of $c$, so the formula remains meaningful when $c$ is not a unit, as at a root of unity.
 \end{lemma}
 
-\begin{proof}[{Proof (Lean verified): matrix units sandwich a matrix into its trace}]
+\begin{proof}[{Proof: matrix units sandwich a matrix into its trace}]
   \label{prf:matrix-block-higman-norm}
-  \blockannot[compiled]{prf:matrix-block-higman-norm}{QOU.AlgebraicSubstrate.matrix_block_higman_norm}{quantum-observable-universe/quantum-universes/matrix-block-higman-norm-proof.md}
+  \blockannot[drafted]{prf:matrix-block-higman-norm}{QOU.AlgebraicSubstrate.matrix_block_higman_norm}{quantum-observable-universe/quantum-universes/matrix-block-higman-norm-proof.md}
   \uses{lem:matrix-block-higman-norm}
 \emph{Part 1.} Matrix units multiply by $E_{ij}E_{kl} = \delta_{jk}E_{il}$, so $E_{ij}\,M\,E_{ji} = M_{jj}\,E_{ii}$: the left unit picks out row $j$ and moves it to row $i$, the right unit picks out column $j$ and moves it to column $i$, and only the entry $M_{jj}$ survives. Summing over $j$ gives $\mathrm{tr}(M)\,E_{ii}$, and summing over $i$ gives $\mathrm{tr}(M) \sum_i E_{ii} =\allowbreak{} \mathrm{tr}(M)\,\mathbf{1}$.
 
@@ -6044,7 +6044,7 @@ and dividing by $(r-1)x$ gives the first rule. Adding and subtracting $F(x)G(rx)
 
 \begin{proposition}[{Growth bounds for the symmetric $q$-integer at positive $q$}]
   \label{prop:quantum-integer-growth-bounds}
-  \blockannot[compiled]{prop:quantum-integer-growth-bounds}{QOU.Optimization.QIntGrowth.quantum_integer_growth_bounds}{quantum-observable-universe/dynamics-of-the-vacuum/quantum-integer-growth-bounds.md}
+  \blockannot[drafted]{prop:quantum-integer-growth-bounds}{QOU.Optimization.QIntGrowth.quantum_integer_growth_bounds}{quantum-observable-universe/dynamics-of-the-vacuum/quantum-integer-growth-bounds.md}
   \uses{def:q-step}
 Let $q$ be a unit of an ordered commutative ring with $q > 0$, for example a positive real number, and let $[n]_q =\allowbreak{} \sum_{k=0}^{n-1} q^{\,n-1-2k}$ (the sum of Definition \textbackslash\{\}ref\{def\} with the index reflected, $i = n-1-k$) be the \refterm{symmetric-q-integer}{symmetric $q$-integer} of Definition \textbackslash\{\}ref\{def\}, for $n \in \mathbb{N}$ (so $[0]_q = 0$). Exponents are integers.
 
@@ -6058,9 +6058,9 @@ Let $q$ be a unit of an ordered commutative ring with $q > 0$, for example a pos
 Parts 1 and 2 together give $n \le [n]_q \le n\, q^{\,n-1}$ for $q \ge 1$, so $[n]_q$ equals $n$ up to a factor at most $q^{\,n-1}$; at $q = 1$ both bounds are equalities, so $[n]_1 = n$ by parts 1 and 2. The lower bounds in part 3 and in the second half of part 4 grow exponentially in $n$ when $q > 1$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): growth bounds for the symmetric $q$-integer at real $q$}]
+\begin{proof}[{Proof: growth bounds for the symmetric $q$-integer at real $q$}]
   \label{prf:quantum-integer-growth-bounds}
-  \blockannot[compiled]{prf:quantum-integer-growth-bounds}{QOU.Optimization.QIntGrowth.quantum_integer_growth_bounds}{quantum-observable-universe/dynamics-of-the-vacuum/quantum-integer-growth-bounds-proof.md}
+  \blockannot[drafted]{prf:quantum-integer-growth-bounds}{QOU.Optimization.QIntGrowth.quantum_integer_growth_bounds}{quantum-observable-universe/dynamics-of-the-vacuum/quantum-integer-growth-bounds-proof.md}
   \uses{prop:quantum-integer-growth-bounds, def:q-step}
 Write $e_k = n - 1 - 2k$ for the exponent of the $k$-th term, so $[n]_q = \sum_{k=0}^{n-1} q^{e_k}$. Every term is positive because $q > 0$. The form of $[n]_q$ in Definition \textbackslash\{\}ref\{def\}, $\sum_{i=0}^{n-1} q^{i} q^{-(n-1-i)}$, is the same sum with $i = n - 1 - k$.
 
@@ -8439,7 +8439,7 @@ It coacts on $V = K^2$ through the matrix $\begin{pmatrix} a & b \\ c & d\end{pm
   \cup(1) = e_1 \otimes e_0 - q\, e_0 \otimes e_1, \qquad
   \cap(e_0 \otimes e_1) = 1,\quad \cap(e_1 \otimes e_0) = -q^{-1},\quad \cap(e_0 \otimes e_0) = \cap(e_1 \otimes e_1) = 0,
 \]
-so that every planar diagram $d$ of non-crossing arcs with $n$ points at the bottom and $m$ at the top gives a linear map $\rho(d) \colon V^{\otimes n} \to\allowbreak{} V^{\otimes m}$. A closed loop has the value $\delta =\allowbreak{} \cap \circ \cup =\allowbreak{} -(q +\allowbreak{} q^{-1})$.
+so that every planar diagram $d$ of non-crossing arcs with $n$ points at the bottom and $m$ at the top gives a linear map $\rho(d) \colon V^{\otimes n} \to\allowbreak{} V^{\otimes m}$. A closed loop has the value $\delta =\allowbreak{} \cap \circ \cup =\allowbreak{} -(q +\allowbreak{} q^{-1})$, which is the loop of $-e$ for the Temperley–Lieb generator $e = q - \sigma$ of the Hecke algebra, with $e^2 = (q + q^{-1})\,e$.
 
 \begin{enumerate}
   \item \emph{For all $n$ and $m$ the maps $\rho(d)$ are a $K$-basis of the module of comodule maps $V^{\otimes n} \to V^{\otimes m}$.} This module is free, of rank the Catalan number $\frac{1}{k+1}\binom{2k}{k}$ when $n + m = 2k$, and it is zero when $n + m$ is odd.
@@ -8892,7 +8892,7 @@ The vanishing criterion gives a morphism $(p_1, p_2) \colon Z \to\allowbreak{} \
 
 \begin{proposition}[{Transitions of fibre functors and the $G$-gerbe they form}]
   \label{prop:fibre-functor-gerbe}
-  \blockannot[compiled]{prop:fibre-functor-gerbe}{MathlibExt.ConnectedGroupoidGerbe.fibre_functor_gerbe}{quantum-observable-universe/quantum-observable-universes/fibre-functor-gerbe.md}
+  \blockannot[drafted]{prop:fibre-functor-gerbe}{MathlibExt.ConnectedGroupoidGerbe.fibre_functor_gerbe}{quantum-observable-universe/quantum-observable-universes/fibre-functor-gerbe.md}
   \uses{prop:fibre-functor-atlas, prop:two-fibre-functors, rem:tannaka-krein-overview, prop:quantum-gauge-group-maximal-torus}
 Let $\tau$ be a fibre functor on an $R$-linear monoidal category $\mathbf{C}$, for example that of a quantum observable universe, and let $G = \mathrm{Aut}^{\otimes}(\tau)$. Write $\beta\alpha$ for $\alpha$ followed by $\beta$.
 
@@ -8907,9 +8907,9 @@ The condition in 3 holds by the theorem on \hyperref[prop:two-fibre-functors]{tw
 For $\mathcal{O}_q(\mathrm{SU}(2))$ with $q^2 - 1$ invertible, let $\tau$ be the forgetful functor on its comodules of finite rank. Tannaka--Krein duality identifies $G$ with the group of $R$-valued characters, which is $R^{\times}$, the group of points of the \refterm{maximal-torus}{maximal torus}, by the \hyperref[prop:quantum-gauge-group-maximal-torus]{classification of characters}.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of Transitions of fibre functors and the $G$-gerbe they form}]
+\begin{proof}[{Proof of Transitions of fibre functors and the $G$-gerbe they form}]
   \label{prf:fibre-functor-gerbe}
-  \blockannot[compiled]{prf:fibre-functor-gerbe}{MathlibExt.ConnectedGroupoidGerbe.fibre_functor_gerbe}{quantum-observable-universe/quantum-observable-universes/fibre-functor-gerbe-proof.md}
+  \blockannot[drafted]{prf:fibre-functor-gerbe}{MathlibExt.ConnectedGroupoidGerbe.fibre_functor_gerbe}{quantum-observable-universe/quantum-observable-universes/fibre-functor-gerbe-proof.md}
   \uses{prop:fibre-functor-gerbe}
 A change of chart between two fibre functors becomes an element of $G$ once both ends are compared with the reference functor $\tau$. All three parts follow from cancelling these comparisons, so they hold for any object $\tau$ of any category; for part 3 the category is that of the fibre functors, with monoidal natural transformations. The inverse of a monoidal natural isomorphism is monoidal, so all the inverses below are again of this kind.
 
@@ -10765,7 +10765,7 @@ If $rw \in P_+$, then $r\delta = \epsilon(rw) = 0$. So $P_+ \cap P_- = 0$ if $\d
   \uses{thm:fusion-from-simple-fundamental-object, def:snake-identity, prop:quantum-schur-weyl-duality}
 Let $R$ be a commutative ring and let $\tau$ be a monoidal functor from a braided category $\mathbf{C}$ to the $R$-modules. Let $V_0 \in \mathbf{C}$, let $V = \tau(V_0)$ be free with basis $e_0, e_1$, and let $q, r \in R^\times$. Suppose that $\tau(\beta_{V_0,V_0}) = r\,c_q$ for the \hyperref[thm:fusion-from-simple-fundamental-object]{standard rank-two braiding} $c_q$, and that $q^2 - 1$ is not a zero divisor.
 
-Let $\mathrm{cup} \colon R \to\allowbreak{} V \otimes V$ send $1$ to $e_0 \otimes e_1 -\allowbreak{} q^{-1} e_1 \otimes e_0$, and let $\mathrm{cap} \colon V \otimes V \to\allowbreak{} R$ have the values $1$ at $e_0 \otimes e_1$, $-q^{-1}$ at $e_1 \otimes e_0$, and $0$ at $e_0 \otimes e_0$ and $e_1 \otimes e_1$. A map $V^{\otimes m} \to V^{\otimes n}$ is \emph{planar} if it is an $R$-linear combination of composites of the maps $\mathrm{id} \otimes \mathrm{cup} \otimes \mathrm{id}$ and $\mathrm{id} \otimes \mathrm{cap} \otimes \mathrm{id}$, with any number of strands on the two sides. The identity counts as the empty composite.
+Let $\mathrm{cup} \colon R \to\allowbreak{} V \otimes V$ send $1$ to $e_0 \otimes e_1 -\allowbreak{} q^{-1} e_1 \otimes e_0$, and let $\mathrm{cap} \colon V \otimes V \to\allowbreak{} R$ have the values $1$ at $e_0 \otimes e_1$, $-q^{-1}$ at $e_1 \otimes e_0$, and $0$ at $e_0 \otimes e_0$ and $e_1 \otimes e_1$. A closed loop has the value $\mathrm{cap} \circ \mathrm{cup} =\allowbreak{} 1 +\allowbreak{} q^{-2} =\allowbreak{} q^{-1}[2]_q$. A map $V^{\otimes m} \to V^{\otimes n}$ is \emph{planar} if it is an $R$-linear combination of composites of the maps $\mathrm{id} \otimes \mathrm{cup} \otimes \mathrm{id}$ and $\mathrm{id} \otimes \mathrm{cap} \otimes \mathrm{id}$, with any number of strands on the two sides. The identity counts as the empty composite.
 
 \begin{enumerate}
   \item Let $m + n = 2l$, and suppose that $q^{2j} - 1$ is not a zero divisor for every $j \ge 2$ with $2j \le l + 1$. Then $\tau(f)$ is planar for every $f \colon V_0^{\otimes m} \to\allowbreak{} V_0^{\otimes n}$ in $\mathbf{C}$.
@@ -15602,7 +15602,7 @@ B_{k+1}\bigl(1 - q^{k+1}\bigr)\bigl(1 - a q^{k+1}\bigr) \;=\; -\,a q^{2k+1}\,B_k
 Conversely, if $(1 - q^{j+1})(1 - a q^{j+1}) \neq 0$ for all $j \ge 0$, every sequence $(c_k)_{k \ge 0}$ in $K$ satisfying either recurrence is uniquely determined from $c_0$ by the corresponding $q$-hypergeometric product $c_k = c_0 \prod_{j=0}^{k-1} r_j$, with $r_j^{(1)} =\allowbreak{} -1/\bigl[(1 -\allowbreak{} q^{j+1})(1 -\allowbreak{} a q^{j+1})\bigr]$ and $r_j^{(2)} =\allowbreak{} -a q^{2j+1}/\bigl[(1 -\allowbreak{} q^{j+1})(1 -\allowbreak{} a q^{j+1})\bigr]$. These $\mathrm{SU}_q(1,1)$-adapted fibre-level identities fix the radial coefficient algebra in the formal variable $q$ without fixing an archimedean binding scale.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified)}]
+\begin{proof}
   \label{prf:jackson-q-bessel-contiguity}
   \blockannot[compiled]{prf:jackson-q-bessel-contiguity}{QBesselContiguityRecurrence.qbessel_first_kind_coeff_closed_form}{quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity.md}
 Both coefficient sequences are a simple numerator over the same product of two $q$-Pochhammer symbols. Passing from $k$ to $k+1$ adds one factor to each Pochhammer symbol and changes the numerator by an explicit monomial, so the ratio $A_{k+1}/A_k$ (or $B_{k+1}/B_k$) is a rational function of $q^k$; clearing denominators gives the recurrences, and the converse is the elementary fact that a first-order recurrence is solved by a product of its ratios.
@@ -17151,7 +17151,7 @@ Let $R$ be a commutative ring with invertible \refterm{aether-parameter}{aether 
 Whenever $q - q^{-1}$ is a non-zero-divisor in $R$ (satisfied unconditionally on every strict linearly ordered patch with $q > 1$), naturality reduces $\mathrm{End}_{c_q}(V)$ strictly to scalar multiples $R \cdot \mathrm{id}_V$. Conversely, at the symmetric point $q = 1$ ($c_1^2 = \mathrm{id}$), all three constraints vanish identically so every $M \in \mathrm{End}_R(R^2)$ commutes naturally with $c_1$, while non-scalar $\mathrm{SL}_2(R)$ unipotent shears and order-three rotations preserve snake duality and the antisymmetric volume form $\pi_1(u \otimes v) =\allowbreak{} u_0 v_1 -\allowbreak{} u_1 v_0$.
 
 \begin{enumerate}
-  \item \emph{Divided-power Euler positivity and $q$-difference slot totality.} Over any strict linearly ordered commutative ring $R$ with $q > 1$ ($q\,q^{-1} = 1$) and $x > 0$, define the Jackson $[N]_q!$-cleared Euler partial sums $\widetilde{E}_N(q, x)$ of $\sum_{k=0}^N x^k / [k]_q!$ and the $(q^{-2}; q^{-2})_N$-cleared slot partial sums $\widetilde{\Xi}_N(q^{-1}, x)$ of $\sum_{k=0}^N x^k q^{-k^2} / (q^{-2}; q^{-2})_k$ (\hyperref[def:q-dilogarithm]{quantum dilogarithm}) \cite{gasper-rahman-2004}. Every denominator factor $[k + 1]_q > 0$, $[k]_q! > 0$, and $(q^{-2}; q^{-2})_N > 0$ is strictly positive, the cleared partial sums satisfy division-free Jackson $q$-derivative and $q$-difference steps ($D_q E_{N+1} = E_N$ and $\Xi(x) -\allowbreak{} \Xi(q^{-2} x) =\allowbreak{} q^{-1} x\,\Xi(q^{-2} x)$ truncated to degree $N + 1$), and the normalized partial sums satisfy strict monotonicity $1 < E_1(x) < \cdots < E_N(x)$ and $1 < \Xi_1(x) < \cdots < \Xi_N(x)$ for all $x > 0$.
+  \item \emph{Divided-power Euler positivity and $q$-difference slot totality.} Over any strict linearly ordered commutative ring $R$ with $q > 1$ ($q\,q^{-1} = 1$) and $x > 0$, define the Jackson $\{N\}_q!$-cleared Euler partial sums $\widetilde{E}_N(q, x)$ of $\sum_{k=0}^N x^k / \{k\}_q!$ and the $(q^{-2}; q^{-2})_N$-cleared slot partial sums $\widetilde{\Xi}_N(q^{-1}, x)$ of $\sum_{k=0}^N x^k q^{-k^2} / (q^{-2}; q^{-2})_k$ (\hyperref[def:q-dilogarithm]{quantum dilogarithm}) \cite{gasper-rahman-2004}. Every denominator factor $\{k + 1\}_q > 0$, $\{k\}_q! > 0$, and $(q^{-2}; q^{-2})_N > 0$ is strictly positive, the cleared partial sums satisfy division-free Jackson $q$-derivative and $q$-difference steps ($D_q E_{N+1} = E_N$ and $\Xi(x) -\allowbreak{} \Xi(q^{-2} x) =\allowbreak{} q^{-1} x\,\Xi(q^{-2} x)$ truncated to degree $N + 1$), and the normalized partial sums satisfy strict monotonicity $1 < E_1(x) < \cdots < E_N(x)$ and $1 < \Xi_1(x) < \cdots < \Xi_N(x)$ for all $x > 0$.
 \end{enumerate}
 \end{theorem}
 
@@ -17161,7 +17161,7 @@ Whenever $q - q^{-1}$ is a non-zero-divisor in $R$ (satisfied unconditionally on
   \uses{thm:braiding-naturality-simplicity-and-euler-divided-powers, thm:su2-emergence}
 \emph{Item 1.} Evaluating $c_q(e_i \otimes e_j)$ on the four tensor basis vectors ($c_q(e_0 \otimes e_0) =\allowbreak{} q\,e_0 \otimes e_0$, $c_q(e_1 \otimes e_1) =\allowbreak{} q\,e_1 \otimes e_1$, $c_q(e_0 \otimes e_1) =\allowbreak{} e_1 \otimes e_0$, $c_q(e_1 \otimes e_0) =\allowbreak{} e_0 \otimes e_1 +\allowbreak{} (q -\allowbreak{} q^{-1})e_1 \otimes e_0$) shows that all sixteen entries of $c_q(M \otimes \mathrm{id}_V) -\allowbreak{} (\mathrm{id}_V \otimes M)c_q$ are $R$-multiples of $(q - 1)b$, $(q - 1)c$, and $(q - q^{-1})(a - d)$, with those three expressions occurring directly as matrix entries. Because $q - q^{-1} = q^{-1}(q + 1)(q - 1)$, $(q - 1)b = 0$ implies $(q - q^{-1})b = 0$, so regularity of $q - q^{-1}$ forces $b = 0$, $c = 0$, and $a = d$. At $q = 1$, $q - 1 = q - q^{-1} = 0$, while $\det\bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr) =\allowbreak{} \det\bigl(\begin{smallmatrix} 0 & -1 \\ 1 & -1 \end{smallmatrix}\bigr) =\allowbreak{} 1$ preserves $\pi_1$.
 
-\emph{Item 2.} For $q > 1$ and $k \in \mathbb{N}$, induction shows $q^k \ge 1$ and $[k +\allowbreak{} 1]_q =\allowbreak{} 1 +\allowbreak{} q +\allowbreak{} \cdots +\allowbreak{} q^k >\allowbreak{} 0$, while $0 < q^{-2(k+1)} < 1$ implies $1 - q^{-2(k+1)} > 0$, giving $[k]_q! > 0$ and $(q^{-2}; q^{-2})_N > 0$. Term-by-term comparison of cleared partial sums proves the $q$-derivative and $q$-difference steps, and positivity of each added term $x^{N+1} / [N + 1]_q! > 0$ and $x^{N+1} q^{-(N+1)^2} / (q^{-2}; q^{-2})_{N+1} >\allowbreak{} 0$ yields strict monotonicity for $x > 0$.
+\emph{Item 2.} For $q > 1$ and $k \in \mathbb{N}$, induction shows $q^k \ge 1$ and $\{k +\allowbreak{} 1\}_q =\allowbreak{} 1 +\allowbreak{} q +\allowbreak{} \cdots +\allowbreak{} q^k >\allowbreak{} 0$, while $0 < q^{-2(k+1)} < 1$ implies $1 - q^{-2(k+1)} > 0$, giving $\{k\}_q! > 0$ and $(q^{-2}; q^{-2})_N > 0$. Term-by-term comparison of cleared partial sums proves the $q$-derivative and $q$-difference steps, and positivity of each added term $x^{N+1} / \{N + 1\}_q! > 0$ and $x^{N+1} q^{-(N+1)^2} / (q^{-2}; q^{-2})_{N+1} >\allowbreak{} 0$ yields strict monotonicity for $x > 0$.
 \end{proof}
 
 \phantomsection\label{rem:braiding-naturality-simplicity-and-euler-divided-powers-comparison}\begin{proposition}[{The transcription of the endomorphisms of the fundamental object is a character, and simplicity is faithfulness}]
@@ -17830,7 +17830,7 @@ Its degree-$\le 1$ truncation is $J^1(A) = A \oplus \Omega^1_{A/R}$. The structu
 
 \begin{lemma}[{The base object is a direct summand of the jet object $J^1(S)$}]
   \label{lem:jet-prolongation-categorical-jet}
-  \blockannot[compiled]{lem:jet-prolongation-categorical-jet}{JetModuleSplitting.jetRetract_comp_jetSection}{quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet.md}
+  \blockannot[drafted]{lem:jet-prolongation-categorical-jet}{JetModuleSplitting.jetRetract_comp_jetSection}{quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet.md}
   \uses{def:categorical-jet}
 \emph{Let $S$ be a commutative algebra over a commutative ring $R$, let $I = \ker(m\colon S\otimes S \to S)$, and let $J^1(S) := (S \otimes S)/I^2$ be the \hyperref[def:categorical-jet]{jet object}. The section $\ell(a) = [a \otimes 1]$ and the left inverse $r\colon J^1(S) \to S$ induced by $m$ are $R$-algebra maps with $r \circ \ell = \mathrm{id}_S$, and $\ker r = I/I^2 = \Omega^1_{S/R}$. Hence $J^1(S) =\allowbreak{} \ell(S) \oplus\allowbreak{} \Omega^1_{S/R}$, and $S$ is a direct summand of $J^1(S)$.}
 \end{lemma}
@@ -20790,7 +20790,7 @@ The displayed identity now follows by induction on $a$. For $a = 0$ it reads $\l
 
 \begin{proposition}[{The automorphisms of the multiplicative group are $\pm 1$}]
   \label{prop:gm-automorphisms}
-  \blockannot[compiled]{prop:gm-automorphisms}{MathlibExt.LaurentGroupLike.gm_endomorphisms}{quantum-observable-universe/lifting-and-descent/gm-automorphisms.md}
+  \blockannot[drafted]{prop:gm-automorphisms}{MathlibExt.LaurentGroupLike.gm_endomorphisms}{quantum-observable-universe/lifting-and-descent/gm-automorphisms.md}
   \uses{prop:aether-parameter-formal-group}
 Let $R$ be a nonzero commutative ring whose only idempotents are $0$ and $1$, for instance a domain or a local ring. Let $\mathbb{G}_m$ be the group scheme with coordinate ring $R[q, q^{-1}]$ and coproduct $\Delta q = q \otimes q$. An \emph{endomorphism} of $\mathbb{G}_m$ is an $R$-algebra map $\varphi \colon R[q, q^{-1}] \to\allowbreak{} R[q, q^{-1}]$ with $\Delta\varphi =\allowbreak{} (\varphi \otimes \varphi)\Delta$.
 
@@ -23310,7 +23310,7 @@ These are equal since $qh = q^2 - 1$ and $h^2 = q^2 - 2 + q^{-2}$. The word $\si
 
 \begin{proposition}[{No closure distinguishes two elements exactly when they differ by a commutator; closure is a Bell pairing}]
   \label{prop:closure-unseen-subword}
-  \blockannot[compiled]{prop:closure-unseen-subword}{QOU.BraidsAndKnots.ClosureUnseen.closure_unseen_subword}{quantum-observable-universe/braids-and-knots/closure-unseen-subword.md}
+  \blockannot[drafted]{prop:closure-unseen-subword}{QOU.BraidsAndKnots.ClosureUnseen.closure_unseen_subword}{quantum-observable-universe/braids-and-knots/closure-unseen-subword.md}
   \uses{def:hochschild-homology, thm:jones-markov-trace}
 \emph{Let $R$ be a commutative ring and $A$ an $R$-algebra. Call an $R$-linear map
 $t : A \to M$ a trace if $t(xy) = t(yx)$ for all $x, y \in A$, and let $[A, A]$ be the
@@ -24144,7 +24144,7 @@ Using a discrete Fourier transform to diagonalise a cyclic action is standard; t
 
 \begin{proof}[{Proof (Lean verified) of the diagonal action and the n = 5 power-sum constraints}]
   \label{prf:lagrange-resolvent-transform}
-  \blockannot[compiled]{prf:lagrange-resolvent-transform}{QOU.BringsSurface.lagrange_resolvent_transform}{quantum-observable-universe/braids-and-knots/lagrange-resolvent-transform-proof.md}
+  \blockannot[drafted]{prf:lagrange-resolvent-transform}{QOU.BringsSurface.lagrange_resolvent_transform}{quantum-observable-universe/braids-and-knots/lagrange-resolvent-transform-proof.md}
   \uses{prop:lagrange-resolvent-transform}
 The resolvents $w_k$ are the eigenvectors of the cyclic shift. A cyclically invariant polynomial must therefore be built from products of eigenvectors whose eigenvalues multiply to $1$, and since the eigenvalues are powers of $\zeta$, this is a condition on the indices mod $n$. That one condition produces all three Bring constraints.
 
@@ -24249,7 +24249,7 @@ The positivity of $v_j \cdot v_j$ is the step that uses the geometry of real spa
 
 \begin{proposition}[{Differences of framed $q$-integers are the Alexander polynomials of the $(2, 2n+1)$ torus knots}]
   \label{prop:framed-q-integer-torus-alexander}
-  \blockannot[compiled]{prop:framed-q-integer-torus-alexander}{QOU.BraidsAndKnots.QIntegerAlexanderTorus.framed_q_integer_torus_alexander}{quantum-observable-universe/braids-and-knots/framed-q-integer-torus-alexander.md}
+  \blockannot[drafted]{prop:framed-q-integer-torus-alexander}{QOU.BraidsAndKnots.QIntegerAlexanderTorus.framed_q_integer_torus_alexander}{quantum-observable-universe/braids-and-knots/framed-q-integer-torus-alexander.md}
   \uses{def:q-step, prop:one-variable-alexander-torus-links}
 Let $R$ be a commutative ring and $q \in R$. For $m \ge 0$ put
 \[
@@ -25237,9 +25237,10 @@ Fix $e \in \{2, 3, \ldots\} \cup \{\infty\}$. A partition $\lambda$ has rows $\l
   \item \textbf{Strings and weights.} Let $\varepsilon_i(\lambda)$ and $\varphi_i(\lambda)$ be the numbers of times that $\tilde e_i$ and $\tilde f_i$ can be applied to $\lambda$. Let $c_j(\lambda)$ be the number of nodes of residue $j$ and let $(a_{ij})$ be the Cartan matrix of $\widehat{\mathfrak{sl}}_e$ (of $\mathfrak{sl}_\infty$ if $e = \infty$). Then
 $\varphi_i(\lambda) -\allowbreak{} \varepsilon_i(\lambda) =\allowbreak{} \delta_{i0} -\allowbreak{} \sum_j a_{ij}\, c_j(\lambda).$
   \item \textbf{Restricted partitions.} Call $\lambda$ \emph{$e$-restricted} when $\lambda_r - \lambda_{r+1} < e$ for all $r$. This is no condition if $e = \infty$. The operators $\tilde e_i$ and $\tilde f_i$ send $e$-restricted partitions to $e$-restricted partitions. A partition is $e$-restricted exactly when it can be reached from the empty partition by operators $\tilde f_i$.
-  \item \textbf{Hecke algebras.} Let $q$ be a unit of a field and let $e$ be the least $m \geq 1$ with $1 + q + \cdots + q^{m-1} = 0$, or $\infty$ if there is none. The simple modules of the Hecke algebra $H_n(q)$, for $n \geq 1$, are \hyperref[prop:hecke-simple-modules-restricted]{labelled} by the partitions of $n$ that can be reached from the empty partition by $n$ operators $\tilde f_i$.
+  \item \textbf{Hecke algebras.} Let $q$ be a unit of a field and let $e$ be the least $m \geq 1$ with $1 + q + \cdots + q^{m-1} = 0$, or $\infty$ if there is none. The simple modules of the Hecke algebra $H_n(q)$ with generators $(T_i - q)(T_i + 1) = 0$, for $n \geq 1$, are \hyperref[prop:hecke-simple-modules-restricted]{labelled} by the partitions of $n$ that can be reached from the empty partition by $n$ operators $\tilde f_i$.
 \end{enumerate}
 
+In part 4, for generators with $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ put $T_i = q\sigma_i$; the parameter is then $q^2$.
 For $e = 2$ the partitions $(1)$, $(1,1)$, $(2,1)$, $(1,1,1)$ are $2$-restricted, and $\tilde f_1 (1) = (1,1)$. The partition $(2)$ is not $2$-restricted, and no operator reaches it from $\varnothing$. The rule for the good nodes is due to Kleshchev \cite{ariki2007finite}. The right-hand side in part 2 is the value of the simple coroot $h_i$ on the weight $\Lambda_0 -\allowbreak{} \sum_j c_j(\lambda)\,\alpha_j$, so the component of the empty partition has the highest weight $\Lambda_0$. Misra and Miwa found this rule in the $q$-Fock space at $q = 0$ \cite{ariki2007finite}. The next proposition proves their theorem and shows that the component is Kashiwara's crystal $B(\Lambda_0)$ of $\widehat{\mathfrak{sl}}_e$ \cite{kashiwara1991}.
 \end{proposition}
 
@@ -25328,7 +25329,7 @@ It remains to prove the Serre relations. For $i \neq j$ let $S =\allowbreak{} \s
   \label{prop:modular-branching-rule}
   \blockannot[compiled]{prop:modular-branching-rule}{QOU.BraidKnot.MurphyContents.modular_branching_rule}{quantum-observable-universe/braids-and-knots/modular-branching-rule.md}
   \uses{prop:hecke-simple-modules-restricted, prop:restricted-partitions-crystal, prop:murphy-basis}
-Let $k$ be a field, $q \in k$ with $q \neq 0$, and let $e$ be the least $m \geq 1$ with $1 + q + \cdots + q^{m-1} = 0$, or $\infty$ if there is none. Let $H_n = H_n(k, q)$ be the Hecke algebra with its simple modules $D^\lambda$, one for each $e$-restricted partition $\lambda$ of $n$, as in \hyperref[prop:hecke-simple-modules-restricted]{the classification}. Put $H_0 = k$ and $D^\varnothing = k$. For an integer $z$ let $[z]$ be the quantum integer, given by $[0] = 0$ and $[z + 1] = 1 + q\,[z]$. Two quantum integers $[z]$ and $[z']$ are equal exactly when $z \equiv z'$ modulo $e$ (when $z = z'$ if $e = \infty$), so $[i]$ is defined for a residue $i$.
+Let $k$ be a field, $q \in k$ with $q \neq 0$, and let $e$ be the least $m \geq 1$ with $1 + q + \cdots + q^{m-1} = 0$, or $\infty$ if there is none. Let $H_n = H_n(k, q)$ be the Hecke algebra with generators $T_i$ and $(T_i - q)(T_i + 1) = 0$, with its simple modules $D^\lambda$, one for each $e$-restricted partition $\lambda$ of $n$, as in \hyperref[prop:hecke-simple-modules-restricted]{the classification}. Put $H_0 = k$ and $D^\varnothing = k$. For an integer $z$ let $[z]$ be the quantum integer, given by $[0] = 0$ and $[z + 1] = 1 + q\,[z]$. Two quantum integers $[z]$ and $[z']$ are equal exactly when $z \equiv z'$ modulo $e$ (when $z = z'$ if $e = \infty$), so $[i]$ is defined for a residue $i$. For generators with $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ put $T_i = q\sigma_i$; the parameter is then $q^2$.
 
 The \emph{Jucys–Murphy elements} of $H_n$ are $L_1 = 0$ and $L_{l+1} = q^{-1}(T_l L_l T_l + T_l)$. The last one, $L_n$, commutes with $H_{n-1}$. For $n \geq 1$, a finite-dimensional $H_n$-module $M$ and a residue $i$, the \emph{$i$-restriction} of $M$ is therefore an $H_{n-1}$-module:
 $e_i M =\allowbreak{} \{ v \in M : (L_n -\allowbreak{} [i])^N v =\allowbreak{} 0 \text{ for some } N \} .$
@@ -26977,7 +26978,7 @@ Order enters only through one further hypothesis. The network is \emph{passive} 
 
 \phantomsection\label{rem:electrical-network-passive-properties}\begin{proposition}[{Tellegen, Thomson, Rayleigh and the maximum principle over a commutative ring}]
   \label{prop:vacuum-network-principles}
-  \blockannot[compiled]{prop:vacuum-network-principles}{MathlibExt.Electrical.VacuumPrinciples.vacuum_network_principles}{quantum-observable-universe/quantum-networks-and-entanglement/vacuum-network-principles.md}
+  \blockannot[drafted]{prop:vacuum-network-principles}{MathlibExt.Electrical.VacuumPrinciples.vacuum_network_principles}{quantum-observable-universe/quantum-networks-and-entanglement/vacuum-network-principles.md}
   \uses{def:electrical-network}
 Let $R$ be a commutative ring, $V$ a finite set, and $c, c' \colon V \times V \to R$ symmetric conductances with Laplacians $\Delta_c, \Delta_{c'}$ as in \hyperref[def:electrical-network]{the network definition}. Write $\operatorname{div}\theta(x) =\allowbreak{} \sum_y \theta(x,y)$ for an edge function $\theta$, and $I_\varphi(x,y) =\allowbreak{} c(x,y)\bigl(\varphi(x) -\allowbreak{} \varphi(y)\bigr)$ for the current of a potential $\varphi$. Each classical principle below is an identity over $R$, followed by a positivity reading. In the reading, positivity means membership in a \emph{cone} $S \subseteq R$, a subset that contains $0$ and $1$ and is closed under sums and products. No order on $R$ is used.
 
@@ -27003,9 +27004,9 @@ For $J = \mathbf 1_a - \mathbf 1_b$ the two sums are the effective resistances o
 The maximum principle needs only the weights in $S$, so $S$ can be the image of the semiring $\mathbb N[q, q^{-1}]$ of subtraction-free Laurent polynomials, which picks no sign. Thomson's reading also needs the squares in $S$. That holds for the squares-and-$\mathbb N[q, q^{-1}]$ cone, again without choosing the sign of $q - q^{-1}$. Item 3 is an identity only; its monotone reading, Rayleigh's monotonicity law, is the cleared order statement in the constructive strata proposition later in this chapter.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the vacuum network principles}]
+\begin{proof}[{Proof of the vacuum network principles}]
   \label{prf:vacuum-network-principles}
-  \blockannot[compiled]{prf:vacuum-network-principles}{MathlibExt.Electrical.VacuumPrinciples.vacuum_network_principles}{quantum-observable-universe/quantum-networks-and-entanglement/vacuum-network-principles-proof.md}
+  \blockannot[drafted]{prf:vacuum-network-principles}{MathlibExt.Electrical.VacuumPrinciples.vacuum_network_principles}{quantum-observable-universe/quantum-networks-and-entanglement/vacuum-network-principles-proof.md}
   \uses{prop:vacuum-network-principles}
 \emph{Item 1.} Split the left side into $\sum_{x,y}\theta(x,y)\varphi(x)$ minus $\sum_{x,y}\theta(x,y)\varphi(y)$. Exchanging the names $x$ and $y$ in the second sum and using $\theta(y,x) = -\theta(x,y)$ turns it into minus the first sum. So the left side is twice $\sum_x \varphi(x)\sum_y\theta(x,y)$, which is the right side. If $\operatorname{div}\theta = 0$, the right side vanishes.
 
@@ -27106,7 +27107,7 @@ The ring statements are identities between polynomial expressions: elimination c
 
 \begin{proposition}[{Incoherent composition of transmissions}]
   \label{prop:incoherent-transmission-composition}
-  \blockannot[compiled]{prop:incoherent-transmission-composition}{MathlibExt.Electrical.Transmission.incoherent_transmission_composition}{quantum-observable-universe/quantum-networks-and-entanglement/incoherent-transmission-composition.md}
+  \blockannot[drafted]{prop:incoherent-transmission-composition}{MathlibExt.Electrical.Transmission.incoherent_transmission_composition}{quantum-observable-universe/quantum-networks-and-entanglement/incoherent-transmission-composition.md}
   \uses{prop:kron-reduction}
 \emph{Let $R$ be a commutative ring with a strict linear order compatible with its operations. For $T_1, T_2 \in R$, say that $T_{12}$ is the} \textbf{incoherent composition} \emph{of $T_1$ and $T_2$ when}
 \[
@@ -27127,9 +27128,9 @@ The ring statements are identities between polynomial expressions: elimination c
 Every statement is a cleared, division-free identity or inequality, so it holds in any ordered commutative ring and in particular over $\mathbb{Q}$ and $\mathbb{R}$. The proposition says nothing about which physical systems compose incoherently.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the incoherent composition proposition}]
+\begin{proof}[{Proof of the incoherent composition proposition}]
   \label{prf:incoherent-transmission-composition}
-  \blockannot[compiled]{prf:incoherent-transmission-composition}{MathlibExt.Electrical.Transmission.incoherent_transmission_composition}{quantum-observable-universe/quantum-networks-and-entanglement/incoherent-transmission-composition-proof.md}
+  \blockannot[drafted]{prf:incoherent-transmission-composition}{MathlibExt.Electrical.Transmission.incoherent_transmission_composition}{quantum-observable-universe/quantum-networks-and-entanglement/incoherent-transmission-composition-proof.md}
   \uses{prop:incoherent-transmission-composition}
 Write $D = T_1 + T_2 - T_1 T_2$ for the factor that multiplies $T_{12}$.
 
@@ -27598,7 +27599,7 @@ The first result shows that Kron reduction is polynomial elimination (\hyperref[
 
 \begin{proposition}[{Kron reduction as commutative Buchberger elimination, and the Gröbner–Shirshov circuit dictionary}]
   \label{prop:kron-groebner-elimination}
-  \blockannot[compiled]{prop:kron-groebner-elimination}{MathlibExt.Electrical.KronGroebnerElimination.kron_groebner_elimination_full}{quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination.md}
+  \blockannot[drafted]{prop:kron-groebner-elimination}{MathlibExt.Electrical.KronGroebnerElimination.kron_groebner_elimination_full}{quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination.md}
   \uses{def:electrical-network, prop:kron-reduction, prop:kennelly-stellar-exact, def:hecke-normal-form}
 Let $R$ be a commutative ring, let $0$ be an internal node joined to $n$ kept terminals $i \in \{1,\dots,n\}$ with outgoing conductances $c_{0j} \in R$, incoming conductances $c_{i0} \in R$ and direct terminal conductances $c_{ij} \in R$ ($i \ne j$), and put $d_0 = \sum_{j=1}^n c_{0j}$ and $d_i =\allowbreak{} c_{i0} +\allowbreak{} \sum_{j \ne i} c_{ij}$. In the polynomial ring $R[\varphi_0, \varphi_1, \dots, \varphi_n, I_1, \dots, I_n]$, consider the Kirchhoff current-law (\hyperref[def:electrical-network]{the network definition}) generators
 \[
@@ -27642,9 +27643,9 @@ Multi-mesh overlap confluence & Order independence of Schur complements ($L_{BB}
 \end{adjustbox}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the Kron–Gröbner elimination proposition}]
+\begin{proof}[{Proof of the Kron–Gröbner elimination proposition}]
   \label{prf:kron-groebner-elimination}
-  \blockannot[compiled]{prf:kron-groebner-elimination}{MathlibExt.Electrical.KronGroebnerElimination.kron_groebner_elimination_package}{quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination-proof.md}
+  \blockannot[drafted]{prf:kron-groebner-elimination}{MathlibExt.Electrical.KronGroebnerElimination.kron_groebner_elimination_package}{quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination-proof.md}
   \uses{prop:kron-groebner-elimination, def:electrical-network, prop:kron-reduction}
 \emph{Item 1.} As a linear combination $d_0 f_i + c_{i0} f_0$ of two generators, $S(f_i, f_0)$ lies in $\langle f_0, f_1, \dots, f_n \rangle$, and the leading terms $-d_0 c_{i0}\varphi_0$ and $+c_{i0} d_0\varphi_0$ cancel in $R[\varphi_0, \varphi_1, \dots, \varphi_n, I_1, \dots, I_n]$. Splitting $d_0 =\allowbreak{} c_{0i} +\allowbreak{} \sum_{j \ne i} c_{0j}$ gives the degree identity
 \[
@@ -27852,7 +27853,7 @@ For (4), $e^2(Q, \Delta H) =\allowbreak{} 1 -\allowbreak{} (Q +\allowbreak{} \De
 
 \begin{proposition}[{Ohm's law as a local Yang–Baxter operator}]
   \label{prop:ohm-local-yang-baxter}
-  \blockannot[compiled]{prop:ohm-local-yang-baxter}{MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter}{quantum-observable-universe/quantum-networks-and-entanglement/ohm-local-yang-baxter.md}
+  \blockannot[drafted]{prop:ohm-local-yang-baxter}{MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter}{quantum-observable-universe/quantum-networks-and-entanglement/ohm-local-yang-baxter.md}
   \uses{def:electrical-network}
 Let $R$ be a commutative ring. For $r \in R$ let
 \[
@@ -27866,9 +27867,9 @@ and let $\varphi_{ij}(r)$ be the $3 \times 3$ matrix that acts as $\varphi(r)$ o
 The operator $\varphi(r)$ is Ohm's law on one edge \cite{gorbounov-talalaev2019}. Let the edge have resistance $r$ and carry two potentials and two currents at its ends, and let $x, y$ and $x', y'$ be the incoming and outgoing combinations. Then Ohm's law and current conservation $x + y = x' + y'$ give exactly $(x', y') = \varphi(r)(x, y)$. The equation says that three such edges can be passed through each other. The price is the change of parameters $(x_1, x_2, x_3) \mapsto\allowbreak{} (x_1', x_2', x_3')$, which is the parameter map of the electrical braid family at $t = -1$. Unlike the scalar Yang–Baxter equation, the local form lets the parameters change. This is what feeds Zamolodchikov's tetrahedron equation on the medial graph of a network \cite{gorbounov-talalaev2019}.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) that Ohm's law solves the local Yang–Baxter equation}]
+\begin{proof}[{Proof that Ohm's law solves the local Yang–Baxter equation}]
   \label{prf:ohm-local-yang-baxter}
-  \blockannot[compiled]{prf:ohm-local-yang-baxter}{MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter}{quantum-observable-universe/quantum-networks-and-entanglement/ohm-local-yang-baxter-proof.md}
+  \blockannot[drafted]{prf:ohm-local-yang-baxter}{MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter}{quantum-observable-universe/quantum-networks-and-entanglement/ohm-local-yang-baxter-proof.md}
   \uses{prop:ohm-local-yang-baxter}
 Both sides are products of three $3 \times 3$ matrices, so the equation is nine scalar identities, one for each entry. Write $s$ for the inverse of $x_2'$. Every entry on the right is a polynomial in $x_1, x_2, x_3$ and $s$, and every entry on the left is a polynomial in $x_1, x_2, x_3$ alone. Clearing $s$ with $x_2' s = 1$ turns each of the nine identities into a polynomial identity.
 
@@ -29056,7 +29057,7 @@ With the scalar curvature $R = 2\kappa$, item 3 is the Lichnerowicz formula of t
 
 \begin{proof}[{Proof (Lean verified): The curvature term of a twisted Dolbeault operator on a surface}]
   \label{prf:twisted-dolbeault-square}
-  \blockannot[compiled]{prf:twisted-dolbeault-square}{MathlibExt.DolbeaultTwist.twisted_dolbeault_square}{quantum-observable-universe/q-geometry/twisted-dolbeault-square-proof.md}
+  \blockannot[drafted]{prf:twisted-dolbeault-square}{MathlibExt.DolbeaultTwist.twisted_dolbeault_square}{quantum-observable-universe/q-geometry/twisted-dolbeault-square-proof.md}
   \uses{prop:twisted-dolbeault-square}
 The idea is that $2\bar\partial^*\bar\partial$ and $\nabla^*\nabla$ have the same second-order part and differ only in the order of $\nabla'$ and $\nabla''$. The difference is a commutator, and the commutator of a connection is multiplication by its curvature.
 
@@ -30643,7 +30644,7 @@ So the structure exists, it is complete and its volume is finite. By \hyperref[t
 
 \begin{proposition}[{The figure-eight angle-structure polytope: two coordinate symmetries, a line of fixed points, and the regular point as the unique max-min point on it}]
   \label{prop:m004-angle-structure-symmetric-optimum}
-  \blockannot[compiled]{prop:m004-angle-structure-symmetric-optimum}{QOU.Knot.M004AngleStructure.fixed_iff_line}{quantum-observable-universe/q-geometry/m004-angle-structure-symmetric-optimum.md}
+  \blockannot[drafted]{prop:m004-angle-structure-symmetric-optimum}{QOU.Knot.M004AngleStructure.fixed_iff_line}{quantum-observable-universe/q-geometry/m004-angle-structure-symmetric-optimum.md}
   \uses{thm:figure-eight-complement}
 Write a point of $\mathbb{R}^6$ as $x =\allowbreak{} (\alpha_1, \beta_1, \gamma_1, \alpha_2, \beta_2, \gamma_2)$, the three dihedral angles of each of the two ideal tetrahedra of \hyperref[thm:figure-eight-complement]{the two-tetrahedron triangulation of the figure-eight knot complement} (census manifold $\mathrm{m004}$), with SnapPy's labelling of the angles, measured in units of $\pi$. Let $A \subset \mathbb{R}^6$ be the affine set cut out by the two tetrahedron equations and the two edge equations
 \[
@@ -30690,7 +30691,7 @@ Finally, the regular point is $t = 1/3$ on the line, so by part 2 it lies in $A$
 
 \begin{proposition}[{The Borromean-rings angle-structure system: three coordinate symmetries with a unique fixed feasible point, angles $(1/4, 1/4, 1/2)$ in every tetrahedron}]
   \label{prop:l6a4-angle-structure-symmetric-point}
-  \blockannot[compiled]{prop:l6a4-angle-structure-symmetric-point}{QOU.Knot.L6a4AngleStructure.symmetric_point_exists_unique}{quantum-observable-universe/q-geometry/l6a4-angle-structure-symmetric-point.md}
+  \blockannot[drafted]{prop:l6a4-angle-structure-symmetric-point}{QOU.Knot.L6a4AngleStructure.symmetric_point_exists_unique}{quantum-observable-universe/q-geometry/l6a4-angle-structure-symmetric-point.md}
 Let $x =\allowbreak{} (x_0, \ldots, x_{23}) \in \mathbb{R}^{24}$ be the dihedral angles, in units of $\pi$, of the ideal tetrahedra of SnapPy's eight-tetrahedron triangulation of the complement of the Borromean rings (the link $L6a4$), whose gluing equations are given below, tetrahedron $k$ carrying $x_{3k}, x_{3k+1}, x_{3k+2}$. Let $A \subset \mathbb{R}^{24}$ be the affine set cut out by the eight tetrahedron equations $x_{3k} + x_{3k+1} + x_{3k+2} = 1$ $(0 \le k \le 7)$ and the eight edge equations
 \[
 \begin{aligned}
@@ -34664,7 +34665,7 @@ Let $\lambda$ be the Frobenius form of $A$ and, for a point $p$ in the spectral 
 
 \begin{definition}[{Maximal ideal at the unit coordinate}]
   \label{def:maximal-ideal-defect}
-  \blockannot[compiled]{def:maximal-ideal-defect}{LocalCohomologyPrincipal.ker_evalOne}{quantum-observable-universe/brings-surface/maximal-ideal-defect.md}
+  \blockannot[drafted]{def:maximal-ideal-defect}{LocalCohomologyPrincipal.ker_evalOne}{quantum-observable-universe/brings-surface/maximal-ideal-defect.md}
   \uses{def:levi-form-defect}
 Let $R$ be a commutative ring and $A = R[z, z^{-1}]$. The \textbf{\defterm{maximal-ideal-defect}{maximal ideal}} $\mathfrak{m}_1 \subset A$ at the unit coordinate is the kernel of the evaluation homomorphism $\mathrm{ev}_1 : A \to R$ at $z = 1$. It is the ideal $(z - 1)$, and it is a maximal ideal exactly when $R$ is a field. Write $A_{\mathfrak{m}_1}$ for the local ring at $\mathfrak{m}_1$.
 \end{definition}
@@ -34678,7 +34679,7 @@ Let $\mathfrak{m}_1 =\allowbreak{} (z -\allowbreak{} 1) \subset A =\allowbreak{}
 
 \begin{definition}[{The unit particle state $\mathrm{Li}_q(z)$}]
   \label{def:unit-particle-state}
-  \blockannot[compiled]{def:unit-particle-state}{UnitParticlePrincipalPart.unitForm}{quantum-observable-universe/brings-surface/unit-particle-state.md}
+  \blockannot[drafted]{def:unit-particle-state}{UnitParticlePrincipalPart.unitForm}{quantum-observable-universe/brings-surface/unit-particle-state.md}
   \uses{def:local-cohomology-group, rem:local-cohomology-group-remark}
 The \textbf{\defterm{unit-particle-state}{unit particle state}} $\mathrm{Li}_q(z)$ is defined, up to an additive constant, by the $q$-differential equation
 \[
@@ -35235,7 +35236,7 @@ Let $K$ be a field in which $2 \neq 0$, and let $\mathcal{C}$ be a $K$-linear br
 
 More generally, let $R$ be a commutative ring in which $2$ is invertible, let $\mathcal{C}$ be any $R$-linear braided monoidal category, and let $\varphi : g \otimes g \to\allowbreak{} \mathbf{1}$ be an isomorphism with $c_{g,g} = \mathrm{id}$. If $\mathcal{C}$ contains the direct sum $\mathbf{1} \oplus g$, then this sum is a commutative separable algebra. If the condition on $c_{g,g}$ is replaced by associativity of $\varphi$, the sum is still a separable algebra, and it is commutative exactly when $c_{g,g} = \mathrm{id}$.
 
-This applies to the Temperley–Lieb category at every level $k \geq 1$ with $4 \mid k$, over any commutative ring $R$. Let $A, \iota \in R$ with $A$ invertible and $\iota^2 = -1$, and take the loop value $\delta = A^2 + A^{-2}$. Suppose that the quantum integers $[1], \dots, [k+1]$ and the number $2(k+2)$ are invertible, that $[k+2] = 0$, and that $(-A^2)^{k+2} = -1$. Let $V_0, \dots, V_k$ be the images of the Jones–Wenzl idempotents. Then the direct sum $V_0 \oplus V_k$ exists in the category, and it is a commutative separable algebra. The condition $4 \mid k$ enters through the twist of $V_k$, which is $\iota^{k^2} A^{k(k+2)} = 1$. These are the levels of type $D$ in the list.
+This applies to the Temperley–Lieb category at every level $k \geq 1$ with $4 \mid k$, over any commutative ring $R$. Let $A, \iota \in R$ with $A$ invertible and $\iota^2 = -1$, and take the loop value $\delta = A^2 + A^{-2}$, which is $[2]_q$ at $q = A^2$; the quantum integers below are in this $q$. Suppose that the quantum integers $[1], \dots, [k+1]$ and the number $2(k+2)$ are invertible, that $[k+2] = 0$, and that $(-A^2)^{k+2} = -1$. Let $V_0, \dots, V_k$ be the images of the Jones–Wenzl idempotents. Then the direct sum $V_0 \oplus V_k$ exists in the category, and it is a commutative separable algebra. The condition $4 \mid k$ enters through the twist of $V_k$, which is $\iota^{k^2} A^{k(k+2)} = 1$. These are the levels of type $D$ in the list.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified) that $L_0 \oplus L_k$ is a commutative separable algebra}]
@@ -38959,7 +38960,7 @@ free parameter, so $z$ is genuinely undetermined there.
 
 \begin{lemma}[{The block measure carried by the character expansion of a normalised trace}]
   \label{lem:markov-block-measure}
-  \blockannot[compiled]{lem:markov-block-measure}{QOU.MassTheory.BlockMeasure.FrobeniusPairingData.trM_eq_expectation}{quantum-observable-universe/mass-endomorphism/markov-block-measure.md}
+  \blockannot[drafted]{lem:markov-block-measure}{QOU.MassTheory.BlockMeasure.FrobeniusPairingData.trM_eq_expectation}{quantum-observable-universe/mass-endomorphism/markov-block-measure.md}
   \uses{prop:markov-trace-frobenius-selection}
 Let $R$ be a commutative ring, $A$ a ring and $\Lambda$ a finite set. Let $\tau \colon A \to R$, and for each $\lambda \in \Lambda$ let $y_\lambda \in R$, $\chi_\lambda \colon A \to R$ and $d_\lambda \in \mathbb{N}$, with
 \[
@@ -39210,7 +39211,7 @@ uses neither that classification nor the fusion rules.
 
 \phantomsection\label{rem:h3-markov-wenzl-weights-context}\begin{proposition}[{Markov trace of $\sigma_0\sigma_1\sigma_0$}]
   \label{prop:corrected-markov-trace}
-  \blockannot[compiled]{prop:corrected-markov-trace}{QOU.ParticleInteractions.corrected_markov_trace}{quantum-observable-universe/mass-endomorphism/corrected-markov-trace.md}
+  \blockannot[drafted]{prop:corrected-markov-trace}{QOU.ParticleInteractions.corrected_markov_trace}{quantum-observable-universe/mass-endomorphism/corrected-markov-trace.md}
   \uses{thm:markov-trace-ring-level}
 The Markov trace of the braid word $\sigma_0 \sigma_1 \sigma_0$ (whose closure is the Hopf link) is $hz^2 + z$, not $z^3$. The value $z^3$ comes from applying the Markov property to a generator that is not of maximal index, which the property does not allow.
 
@@ -39265,7 +39266,7 @@ never meets.
 
 \begin{proposition}[{$z = q^{3}/(q^{2}+1)$ is the unique non-trivial Markov trace on $H_3(q)$ whose radical contains the three-strand antisymmetriser}]
   \label{prop:convention-d-kills-antisymmetriser}
-  \blockannot[compiled]{prop:convention-d-kills-antisymmetriser}{QOU.QBeta.TemperleyLiebTower.antisym_vanishes_iff_two_roots}{quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser.md}
+  \blockannot[drafted]{prop:convention-d-kills-antisymmetriser}{QOU.QBeta.TemperleyLiebTower.antisym_vanishes_iff_two_roots}{quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser.md}
   \uses{prop:h3-markov-wenzl-weights, prop:corrected-markov-trace}
 \emph{Let}
 \[
@@ -39360,9 +39361,9 @@ $z = 0.61268803714646525160$ with weights
 $(0.5054042,\, 0.2472979,\, 0)$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): elimination, factorisation, and the exclusion of the trivial branch}]
+\begin{proof}[{Proof: elimination, factorisation, and the exclusion of the trivial branch}]
   \label{prf:convention-d-kills-antisymmetriser}
-  \blockannot[compiled]{prf:convention-d-kills-antisymmetriser}{QOU.QBeta.TemperleyLiebTower.z_eq_q_forces_trivial}{quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser-proof.md}
+  \blockannot[drafted]{prf:convention-d-kills-antisymmetriser}{QOU.QBeta.TemperleyLiebTower.z_eq_q_forces_trivial}{quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser-proof.md}
   \uses{prop:convention-d-kills-antisymmetriser}
 \textbf{Elimination}
 
@@ -40011,7 +40012,7 @@ quotiented away, which is the repair the corollary names.
 
 \begin{proposition}[{The distance read off a Gram matrix is the Euclidean distance of the realising vectors}]
   \label{prop:gram-distance-euclidean}
-  \blockannot[compiled]{prop:gram-distance-euclidean}{QOU.Optimization.GramNearness.gram_distance_euclidean}{quantum-observable-universe/mass-endomorphism/gram-distance-euclidean.md}
+  \blockannot[drafted]{prop:gram-distance-euclidean}{QOU.Optimization.GramNearness.gram_distance_euclidean}{quantum-observable-universe/mass-endomorphism/gram-distance-euclidean.md}
   \uses{prop:gram-degeneracy-blocks-connes}
 Let $V$ be a real inner product space, let $I$ be a set, and let $(v_i)_{i \in I}$ be a family in $V$. Write $G_{ij} = \langle v_i, v_j \rangle$ for its Gram matrix, and put
 \[
@@ -40028,9 +40029,9 @@ Let $V$ be a real inner product space, let $I$ be a set, and let $(v_i)_{i \in I
 By part 2, $d(i, j)$ is the non-negative square root of the expression $G_{ii} + G_{jj} - 2G_{ij}$ computed from the Gram matrix alone; it is unique because a non-negative real number has only one non-negative square root, an immediate consequence. The statement starts from the vectors; that every real positive semidefinite matrix is the Gram matrix of some family of vectors is the standard spectral factorisation and is not part of this proposition. Part 4 says $d$ separates two indices exactly when their vectors differ; this is why a degenerate Gram form must be quotiented by its radical (compare Proposition \textbackslash\{\}ref\{prop\}).
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): the distance read off a Gram matrix is the Euclidean distance of the realising vectors}]
+\begin{proof}[{Proof: the distance read off a Gram matrix is the Euclidean distance of the realising vectors}]
   \label{prf:gram-distance-euclidean}
-  \blockannot[compiled]{prf:gram-distance-euclidean}{QOU.Optimization.GramNearness.gram_distance_euclidean}{quantum-observable-universe/mass-endomorphism/gram-distance-euclidean-proof.md}
+  \blockannot[drafted]{prf:gram-distance-euclidean}{QOU.Optimization.GramNearness.gram_distance_euclidean}{quantum-observable-universe/mass-endomorphism/gram-distance-euclidean-proof.md}
   \uses{prop:gram-distance-euclidean}
 \emph{Part 1} is the expansion of a squared norm. Expanding the inner product of $v_i - v_j$ with itself by bilinearity and symmetry,
 \[
@@ -42389,7 +42390,7 @@ and the coefficient of $h$ is the writhe of $\beta$ counted over its marked cros
 
 \begin{proposition}[{Type-B folded crystal combinatorics: $c(\lambda) + c(\lambda^T) = 0$ summand-by-summand}]
   \label{prop:type-b-folded-crystal-combinatorics}
-  \blockannot[compiled]{prop:type-b-folded-crystal-combinatorics}{QOU.Archimedean.TypeBCrystal.type_b_folded_crystal_combinatorics_statement}{quantum-observable-universe/mass-endomorphism/type-b-folded-crystal-combinatorics.md}
+  \blockannot[drafted]{prop:type-b-folded-crystal-combinatorics}{QOU.Archimedean.TypeBCrystal.type_b_folded_crystal_combinatorics_statement}{quantum-observable-universe/mass-endomorphism/type-b-folded-crystal-combinatorics.md}
   \uses{prop:chirality-writhe-ribbon-derivation}
 \emph{For every partition $\lambda$ realized as a list of cells with contents $c(r, \mathrm{col}) :=\allowbreak{} \mathrm{col} -\allowbreak{} r$, the cell-level content cancellation}
 \[
@@ -44547,7 +44548,7 @@ The pressure is a ratio, $-(\Delta_U a)_A / a_A$, so anything that multiplies th
 
 \begin{lemma}[{Group-like elements carry no quantum stress}]
   \label{lem:group-like-quantum-stress}
-  \blockannot[compiled]{lem:group-like-quantum-stress}{Coalgebra.quantumStress_of_comul_eq}{quantum-observable-universe/mechanics-of-the-aether/group-like-quantum-stress.md}
+  \blockannot[drafted]{lem:group-like-quantum-stress}{Coalgebra.quantumStress_of_comul_eq}{quantum-observable-universe/mechanics-of-the-aether/group-like-quantum-stress.md}
   \uses{prop:discrete-quantum-pressure}
 Let $H$ be a bialgebra over a commutative ring $R$, not necessarily commutative, with comultiplication $\Delta$, and let $\xi \colon H \to R$ be $R$-linear. Put $\partial_\xi =\allowbreak{} (\mathrm{id} \otimes \xi) \circ \Delta \colon H \to\allowbreak{} H$. If $\rho \in H$ is group-like, $\Delta \rho = \rho \otimes \rho$, then $\partial_\xi \rho = \xi(\rho)\,\rho$, $\partial_\xi^2 \rho =\allowbreak{} \xi(\rho)^2 \rho$, and the division-free stress vanishes:
 \[
@@ -45314,7 +45315,7 @@ For the monotone map take $a, b \in \Omega$. If $\pi(a) \ne \pi(b)$, then $\pi(a
 
 \begin{proposition}[{Two carriers of the crossing that cannot be made stochastic}]
   \label{prop:stochastic-carrier-obstructions}
-  \blockannot[compiled]{prop:stochastic-carrier-obstructions}{HeckeTemperleyLieb.StochasticCarrier.stochastic_carrier_obstructions}{quantum-observable-universe/mechanics-of-the-aether/stochastic-carrier-obstructions.md}
+  \blockannot[drafted]{prop:stochastic-carrier-obstructions}{HeckeTemperleyLieb.StochasticCarrier.stochastic_carrier_obstructions}{quantum-observable-universe/mechanics-of-the-aether/stochastic-carrier-obstructions.md}
   \uses{prop:hecke-crossing-stochastic-tick}
 \emph{Let $K$ be a linearly ordered commutative ring in which the product of two positive elements is positive.}
 
@@ -45336,9 +45337,9 @@ The first matrix in (a) is, up to transposition, the block on the states $(1,0,1
 For (b) and (c), suppose a group is represented on $K^N$ so that each generator is a positive multiple of a column-stochastic matrix. Then (b) applies to the sum of the coordinates $\varepsilon$, and the scalar of a generator is that multiple. For the Hecke crossing it is $q$. In the braid group of the torus on $n = m + 1$ strands the element in (c), which carries one strand around all the others, is a commutator of two loops \cite{bellingeri2004}. So $q = 1$: on the torus such a carrier exists only at $q = 1$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Two carriers of the crossing that cannot be made stochastic}]
+\begin{proof}[{Proof: Two carriers of the crossing that cannot be made stochastic}]
   \label{prf:stochastic-carrier-obstructions}
-  \blockannot[compiled]{prf:stochastic-carrier-obstructions}{HeckeTemperleyLieb.StochasticCarrier.stochastic_carrier_obstructions}{quantum-observable-universe/mechanics-of-the-aether/stochastic-carrier-obstructions-proof.md}
+  \blockannot[drafted]{prf:stochastic-carrier-obstructions}{HeckeTemperleyLieb.StochasticCarrier.stochastic_carrier_obstructions}{quantum-observable-universe/mechanics-of-the-aether/stochastic-carrier-obstructions-proof.md}
   \uses{prop:stochastic-carrier-obstructions}
 \emph{(a)} Conjugation by a diagonal matrix does not change diagonal entries, so $c\,DMD^{-1}$ has the diagonal entries $c\,M_{ii}$. Their sum is $0$. If none of them were negative, all of them would be $0$. But an ordered ring of this kind has no zero divisors, so $c\,M_{ii} \ne 0$ for some $i$. For the first matrix the diagonal is $q, -q$. For the second, $(-q)^{s+1} = -q(-q)^s$.
 
@@ -50376,7 +50377,7 @@ A \textbf{\refterm{stable-atom}{stable atom}} appends $Z$ electrons $e^-$ (\hype
 
 \begin{proposition}[{Coordinatewise nonnegativity implies Frobenius positivity exactly when the Gram matrix is entrywise nonnegative}]
   \label{prop:frobenius-positivity-separation}
-  \blockannot[compiled]{prop:frobenius-positivity-separation}{QOU.ParticleInteractions.frobenius_positivity_separation}{quantum-observable-universe/particles-defined/frobenius-positivity-separation.md}
+  \blockannot[drafted]{prop:frobenius-positivity-separation}{QOU.ParticleInteractions.frobenius_positivity_separation}{quantum-observable-universe/particles-defined/frobenius-positivity-separation.md}
   \uses{def:stable-atom}
 Let $R$ be a linearly ordered commutative ring and $\mathrm{G}$ an $N \times N$ matrix over $R$. Call $x \in R^N$ \emph{$\mathrm{G}$-positive} if $(\mathrm{G}x)_\gamma =\allowbreak{} \sum_i \mathrm{G}_{\gamma i}\,x_i \ge\allowbreak{} 0$ for every $\gamma$, which, with $R = \mathbb{R}$, $q$ real and $S_{n(K)}$ enumerated as $1, \dots, N$, is the condition in the definition of a \hyperref[def:stable-atom]{stable atom}.
 
@@ -50389,9 +50390,9 @@ Let $R$ be a linearly ordered commutative ring and $\mathrm{G}$ an $N \times N$ 
 Part 2 says that reading the stability condition as "every coefficient $x_w$ is nonnegative" replaces it by a different condition, and that the second implies the first for every vector exactly when $\mathrm{G}$ has no negative entry (the converse implication generally fails), which has to be checked for the Gram matrix at hand. Part 3 gives one source of entrywise nonnegative Gram matrices, families of symmetric idempotents; the Gram matrix of the stable-atom definition is taken in the normal-form basis $T_w$, which is not such a family, so part 3 does not apply to it directly.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): the positivity cone, the separating vector, and traces of idempotents}]
+\begin{proof}[{Proof: the positivity cone, the separating vector, and traces of idempotents}]
   \label{prf:frobenius-positivity-separation}
-  \blockannot[compiled]{prf:frobenius-positivity-separation}{QOU.ParticleInteractions.frobenius_positivity_separation}{quantum-observable-universe/particles-defined/frobenius-positivity-separation-proof.md}
+  \blockannot[drafted]{prf:frobenius-positivity-separation}{QOU.ParticleInteractions.frobenius_positivity_separation}{quantum-observable-universe/particles-defined/frobenius-positivity-separation-proof.md}
   \uses{prop:frobenius-positivity-separation}
 \emph{Part 1.} Each condition $(\mathrm{G}x)_\gamma \ge 0$ is a nonnegativity condition on a linear function of $x$, and such conditions survive $0$, sums and multiplication by $c \ge 0$.
 
@@ -51377,10 +51378,10 @@ with $e^2 = g^2g'^2/(g^2+g'^2)$, $s^2 = g'^2/(g^2+g'^2)$ and $g_Z^2 = g^2 + g'^2
   \label{prop:skein-crossing-asymmetry}
   \blockannot[compiled]{prop:skein-crossing-asymmetry}{QOU.Braiding.skein_crossing_asymmetry_ratio}{quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.md}
   \uses{def:coulomb-charge}
-The Skein relation assigns positive crossings a weight of $q$ and negative crossings a weight of $q^{-1}$:
+A positive crossing $\sigma$ carries the weight $q$, its symmetric eigenvalue, and a negative crossing $\sigma^{-1}$ carries the weight $q^{-1}$. The Skein relation is $\sigma - \sigma^{-1} = q - q^{-1}$:
 \[
-  q  L_+ -  q^{-1} L_-
-  =  (q^{1/2} - q^{-1/2}) L_0.
+  L_+ - L_-
+  =  (q - q^{-1}) L_0.
 \]
 
 For $q > 1$, the per-crossing repulsive Coulomb correction relative to a mixed-charge baseline evaluates to:
@@ -54486,7 +54487,7 @@ The idea is that a crossing exchanges the two strands, so it can respect isospin
   \label{prop:higgs-singlet-adjoint-channels}
   \blockannot[compiled]{prop:higgs-singlet-adjoint-channels}{QOU.StandardModel.HiggsBraidedBundles.singlet_adjoint_channels}{quantum-observable-universe/knots-particles-confinement/higgs-singlet-adjoint-channels.md}
   \uses{def:higgs-boson, prop:higgs-vacuum-residual-idempotent}
-Let $\sigma$ be a crossing of two strands in the \refterm{hecke-algebra}{Hecke algebra}, so that $\sigma^2 = (q - q^{-1})\sigma + 1$ and $\sigma^{-1} = \sigma - (q - q^{-1})$, with $q$ and $q^{-1}$ central. Write $[2] = q + q^{-1}$, so that the loop value is $d = -[2]$, and let $e = q - \sigma$ be the cup–cap element of $V \otimes V^{*}$. The mirror sends $\sigma \mapsto \sigma^{-1}$ and $q \mapsto q^{-1}$.
+Let $\sigma$ be a crossing of two strands in the \refterm{hecke-algebra}{Hecke algebra}, so that $\sigma^2 = (q - q^{-1})\sigma + 1$ and $\sigma^{-1} = \sigma - (q - q^{-1})$, with $q$ and $q^{-1}$ central. Write $[2] = q + q^{-1}$, and let $e = q - \sigma$ be the cup–cap element of $V \otimes V^{*}$. Its loop is $[2]$, and $d = -[2]$ is the loop of $-e$, the value of the cup and cap of $\mathbf{Rep}\,U_q(\mathfrak{sl}_2)$. The mirror sends $\sigma \mapsto \sigma^{-1}$ and $q \mapsto q^{-1}$.
 
 \begin{enumerate}
   \item \textbf{The singlet channel is mirror-even.} $q^{-1} - \sigma^{-1} = q - \sigma$, so the mirror fixes $e$.
@@ -54894,7 +54895,7 @@ Consequently $\mathrm{confined}(\mathcal{B}_3, q)$ holds for $q > 1$ if and only
 
 \phantomsection\label{ex:confined-particle-examples}\begin{definition}[{Collision transition and collision gap}]
   \label{def:collision-transition}
-  \blockannot[compiled]{def:collision-transition}{QOU.Optimization.CollisionBarrier.Allowed}{quantum-observable-universe/knots-particles-confinement/collision-transition.md}
+  \blockannot[drafted]{def:collision-transition}{QOU.Optimization.CollisionBarrier.Allowed}{quantum-observable-universe/knots-particles-confinement/collision-transition.md}
   \uses{def:confined-particle}
 \emph{Let $S$ be a set of states with a symmetric move relation, let $\mathrm{ht} : S \to \mathbb{N}$ be a height, and let $\mathrm{conf} \subseteq S$ be the \hyperref[def:confined-particle]{confined} states. Let $E \in \mathbb{N}$ be a formal parameter, the \textbf{collision energy}. A \textbf{\defterm{collision-transition}{collision transition}} from $a$ to $b$ at energy $E$ exists when $a$ and $b$ are confined and some path of moves from $a$ to $b$ passes only through states $x$ with $\mathrm{ht}(x) \le\allowbreak{} \mathrm{ht}(a) +\allowbreak{} E$. The interior states of the path need not be confined; this is the endpoint rule of \hyperref[def:confined-particle]{confined particles}, read on paths.}
 
@@ -60461,7 +60462,7 @@ Atom & adjacent-only error & all-pairs error \\
 
 \begin{definition}[{Vacuum volume scale of a hyperbolic knot}]
   \label{def:vacuum-volume-scale}
-  \blockannot[compiled]{def:vacuum-volume-scale}{QCalculus.VolumeScale.vacuumVolumeScale}{quantum-observable-universe/mass-theory/vacuum-volume-scale.md}
+  \blockannot[drafted]{def:vacuum-volume-scale}{QCalculus.VolumeScale.vacuumVolumeScale}{quantum-observable-universe/mass-theory/vacuum-volume-scale.md}
   \uses{def:quantum-planck-constant, prop:cone-sum-figure-eight-volume, rem:cone-nonabelian-stokes, def:aether-parameter, prop:q-integers-over-vacuum-ring}
 Let $K$ be a hyperbolic knot or link, let $\mathrm{Vol}(K)$ be the hyperbolic volume of its complement, and let $\hbar_q = 1 - q^{-1}$ be the \hyperref[def:quantum-planck-constant]{quantum Planck constant} for $q \neq 1$. The \textbf{\defterm{vacuum-volume-scale}{vacuum volume scale}} of $K$ is
 \[
@@ -61203,7 +61204,7 @@ $q = 1$, each denominator evaluates to $2 \cdot 3 = 6$, a unit.
 
 \phantomsection\label{rem:proton-muon-subtraction-offset-twelve-instance}\begin{conjecture}[{Exactly three calibration inputs: every observable factors through $m_e$, $m_\pi$ and $q_0$}]
   \label{conj:three-calibration-inputs}
-  \blockannot[spec]{conj:three-calibration-inputs}{QOU.BraidKnot.ThreeCalibrationFactorisation}{quantum-observable-universe/mass-theory/three-calibration-inputs.md}
+  \blockannot[drafted]{conj:three-calibration-inputs}{QOU.BraidKnot.ThreeCalibrationFactorisation}{quantum-observable-universe/mass-theory/three-calibration-inputs.md}
 \emph{Beyond the three calibration inputs, no
 further empirical, fitting, or numerological input is needed: every
 other mass, Q-value, binding energy, coupling constant, mixing angle,
@@ -62011,7 +62012,7 @@ character — toward $1.00$ by ${}^6\mathrm{Li}$.
 
 \begin{proof}[{Proof (Lean verified) of the bar-parity energy decomposition}]
   \label{prf:frakD-energy-decomposition}
-  \blockannot[compiled]{prf:frakD-energy-decomposition}{QOU.MassTheory.FrakD.bar_parity_decomposition}{quantum-observable-universe/mass-theory/frakD-energy-decomposition-proof.md}
+  \blockannot[drafted]{prf:frakD-energy-decomposition}{QOU.MassTheory.FrakD.bar_parity_decomposition}{quantum-observable-universe/mass-theory/frakD-energy-decomposition-proof.md}
   \uses{prop:frakD-energy-decomposition, def:bar-involution}
 The idea is the familiar splitting of a function into its even and odd parts, with the bar involution $\sigma$ in the role of $x \mapsto -x$. Averaging $E$ with its mirror image keeps what $\sigma$ fixes; taking half the difference keeps what $\sigma$ negates. Nothing about energies is used: the argument works for any element of a commutative ring in which $2$ is invertible, which covers a field of characteristic $\neq 2$.
 
@@ -62196,7 +62197,7 @@ $\mathcal{M}$. Volumes of measurable subsets are computed by}
 
 \begin{proposition}[{Confined knot binding mechanism: character ratio decomposition per jet level}]
   \label{prop:confined-knot-binding}
-  \blockannot[compiled]{prop:confined-knot-binding}{QOU.BraidKnot.confined_knot_binding}{quantum-observable-universe/mass-theory/confined-knot-binding.md}
+  \blockannot[drafted]{prop:confined-knot-binding}{QOU.BraidKnot.confined_knot_binding}{quantum-observable-universe/mass-theory/confined-knot-binding.md}
   \uses{prop:three-parameters-wedderburn, def:atomic-braid}
 \emph{Let $\beta \in H_3(R, q)$ be a confined nuclear braid built from crossing operators at generators $\sigma_{i_k}$. With the Wedderburn weights $W_\lambda =\allowbreak{} w_\lambda =\allowbreak{} d_q(\lambda)^2/[3]_q!$, the Wedderburn-Artin decomposition separates each crossing's contribution into three channels:}
 \[
@@ -65930,7 +65931,7 @@ Strong Force & Hopf Link ($\mathcal{L}_{Hopf}$) & Internal binding energy; invis
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:nuclear-word-classification-argument}\begin{proof}[{Proof (sketch; cited; Lean verified): Necessity and independence of the three calibration inputs (sketch)}]
+\phantomsection\label{rem:nuclear-word-classification-argument}\begin{proof}[{Proof (sketch; cited): Necessity and independence of the three calibration inputs (sketch)}]
   \label{prf:three-calibration-inputs-sketch}
   \blockannot[drafted]{prf:three-calibration-inputs-sketch}{}{quantum-observable-universe/mass-theory/three-calibration-inputs-proof.md}
   \uses{conj:three-calibration-inputs}
@@ -67422,7 +67423,7 @@ Without a logarithm, the same data are the cell factors $\prod_{T \subseteq S} \
 
 \begin{proposition}[{Finite-rank periods with a polynomial $q$-difference kernel have at most one non-zero term}]
   \label{prop:binding-series-one-body-order}
-  \blockannot[compiled]{prop:binding-series-one-body-order}{QCalculus.PolynomialKernel.periods_monomial}{quantum-observable-universe/mass-habiro-plancherel/binding-series-one-body-order.md}
+  \blockannot[drafted]{prop:binding-series-one-body-order}{QCalculus.PolynomialKernel.periods_monomial}{quantum-observable-universe/mass-habiro-plancherel/binding-series-one-body-order.md}
 \emph{Let $K$ be an integral domain and let $q \in K$ be non-zero and not a root of unity. Let $M$ be an endomorphism of a finitely generated $K$-module $V$, $v_0 \in V$, $\varphi$ a linear functional and $m \in K$. Let $(B_n)_{n \ge 0}$ be a sequence in $K$ such that}
 
 \begin{enumerate}
@@ -72076,7 +72077,7 @@ On a test set of six compound braids, the duality gap was exactly zero and the m
 
 \begin{definition}[{Finite LP strong-duality and complementary-slackness hypothesis class}]
   \label{def:lp-duality-hypothesis-class}
-  \blockannot[compiled]{def:lp-duality-hypothesis-class}{QOU.BraidKnot.HasFiniteLPDuality}{quantum-observable-universe/mass-habiro-plancherel/lp-duality-hypothesis-class.md}
+  \blockannot[stubbed]{def:lp-duality-hypothesis-class}{QOU.BraidKnot.HasFiniteLPDuality}{quantum-observable-universe/mass-habiro-plancherel/lp-duality-hypothesis-class.md}
   \uses{prop:operator-selection-lp}
 \emph{An operator-selection LP, given by its objective $t$, Gram matrix $G$, net target $n_{\mathrm{target}}$ and box bound $M$, satisfies the \defterm{lp-duality-hypothesis-class}{finite LP-duality hypothesis} if it has a primal-feasible point $x$ and a dual-feasible point $(y_0, y, w)$ with zero duality gap.}
 
@@ -73649,7 +73650,7 @@ The proposition establishes convergence and non-vanishing, not a uniform bound o
 \phantomsection\label{rem:quantum-dilog-convergence-scope}\begin{conjecture}[{Kashaev–Murakami–Murakami volume conjecture}]
   \label{conj:kashaev-volume-conjecture}
   \blockannot[spec]{conj:kashaev-volume-conjecture}{QOU.Kashaev.VolumeConjecture}{quantum-observable-universe/mass-archimedean-realisation/kashaev-volume-conjecture.md}
-  \uses{def:archimedean-realization-functor, rem:kashaev-as-archimedean-realization}
+  \uses{def:archimedean-realization-functor, rem:kashaev-as-archimedean-realization, prop:torus-link-simplicial-volume-zero}
 The \textbf{Kashaev–Murakami–Murakami volume conjecture (KVC)} asserts that, for every
 hyperbolic knot $K \subseteq S^3$, the Kashaev limit of the colored
 Jones polynomial computes the hyperbolic volume of the complement,
@@ -73661,8 +73662,11 @@ Jones polynomial computes the hyperbolic volume of the complement,
   \qquad
   J_N(K)\big\vert_{q = \exp(2\pi i / N)},
 \]
-with the convention that the right-hand side vanishes when $K$ is not
-hyperbolic. KVC was conjectured by Kashaev [\texttt{kashaev1997}] and reformulated
+
+For every knot, the left-hand side is taken to be
+$\mathrm{Vol}(K) =\allowbreak{} v_3 \lVert S^3 \setminus K \rVert$ \cite{murakami-murakami2001},
+which equals $\mathrm{Vol}_{\mathrm{hyp}}$ on hyperbolic knots and is $0$ on
+torus knots (\hyperref[prop:torus-link-simplicial-volume-zero]{simplicial volume zero}). KVC was conjectured by Kashaev [\texttt{kashaev1997}] and reformulated
 in terms of the colored Jones polynomial by Murakami–Murakami
 [\texttt{murakami-\allowbreak{}murakami2001}]. It is \textbf{open in general}. For the Kashaev invariant it is proved for
 the figure-eight knot $4_1$ \cite{andersen-hansen2006} and the Borromean
@@ -73675,8 +73679,8 @@ These proofs give a full asymptotic expansion whose leading term is the
 volume together with the Chern–Simons invariant, modulo
 $\pi^2\sqrt{-1}\,\mathbb{Z}$. Torus knots are not hyperbolic; for them the
 Kashaev invariant \hyperref[thm:torus-knot-kashaev-invariants]{grows at most like $N^{3/2}$}
-\cite{kashaev-tirkkonen2014}, so the limit is $0$, which is the vanishing
-right-hand side.
+\cite{kashaev-tirkkonen2014}, so the limit is $0$, which is
+$v_3 \lVert S^3 \setminus K \rVert$.
 
 Inside QOU, KVC is the consistency statement that the archimedean
 realisation functor $\tau_{\mathrm{arch}} =\allowbreak{} \pi_\infty \circ \tau$
@@ -74230,7 +74234,7 @@ per the Mikusiński (1959) construction.
 
 \phantomsection\label{rem:cl3-zeta5-geometric-realization}\begin{conjecture}[{Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness)}]
   \label{conj:bring-figure-eight-depth-2-witness}
-  \blockannot[spec]{conj:bring-figure-eight-depth-2-witness}{QOU.BraidKnot.BringFigureEightDepth2Witness}{quantum-observable-universe/mass-archimedean-realisation/bring-figure-eight-depth-2-witness.md}
+  \blockannot[stubbed]{conj:bring-figure-eight-depth-2-witness}{QOU.BraidKnot.BringFigureEightDepth2Witness}{quantum-observable-universe/mass-archimedean-realisation/bring-figure-eight-depth-2-witness.md}
   \uses{conj:gb-depth-period-correspondence, def:brings-coordinate-ring, thm:complex-volume-finite-volume}
 \emph{The hyperbolic volume of the figure-8 knot $4_1$ embedded in
 Bring's genus-4 surface
@@ -74332,7 +74336,7 @@ choice is (a) at the primitive 5th root of unity $\zeta_5$ — see
 
 \begin{proposition}[{Borromean quaternion $h^2$ trace equals $-12$}]
   \label{prop:crossed-module-euler-characteristic}
-  \blockannot[compiled]{prop:crossed-module-euler-characteristic}{crossed_module_euler_characteristic}{quantum-observable-universe/mass-archimedean-realisation/crossed-module-euler-characteristic.md}
+  \blockannot[drafted]{prop:crossed-module-euler-characteristic}{crossed_module_euler_characteristic}{quantum-observable-universe/mass-archimedean-realisation/crossed-module-euler-characteristic.md}
 \emph{Let $\beta_{\mathrm{Bor}} =\allowbreak{} (\sigma_1 \sigma_2^{-1})^3$ be the Borromean braid. Send its six letters to $2 \times 2$ quaternion matrices by $\sigma_1 \mapsto i$ and $\sigma_2^{-1} \mapsto j^{-1} = -j$, so the crossing images are $c_1, \dots, c_6 =\allowbreak{} i, -j, i, -j, i, -j$, with crossing signs $s_1, \dots, s_6 =\allowbreak{} +1, -1, +1, -1, +1, -1$. Then the $h^2$ coefficient of the multiplicative surface integral, traced over the $2 \times 2$ quaternion representation, is}
 \[
   \mathrm{tr}\!\bigl(\textstyle\sum_{k < l}
@@ -74941,6 +74945,7 @@ For $n \ge 3$ the Plancherel measure of $\tau_0$ is the Molien colour measure, a
 \begin{proposition}[{Torus links are not hyperbolic}]
   \label{prop:torus-links-not-hyperbolic}
   \blockannot[compiled]{prop:torus-links-not-hyperbolic}{QOU.TorusLinks.torus_links_not_hyperbolic}{quantum-observable-universe/mass-archimedean-realisation/torus-links-not-hyperbolic.md}
+  \uses{prop:torus-link-simplicial-volume-zero}
 \emph{A complete hyperbolic structure on a space $X$ is a covering $H^3 \to X$ whose fibres are the orbits of a group of isometries. For $p, q \geq 1$ let}
 \[
   T(p, q) = \{(z, w) \in S^3 \subset \mathbb{C}^2 : z^p = w^q\}
@@ -74948,7 +74953,7 @@ For $n \ge 3$ the Plancherel measure of $\tau_0$ is the Molien colour measure, a
 \emph{be the torus link, with $\gcd(p, q)$ components.}
 
 \begin{enumerate}
-  \item \emph{The complement of $T(p, q)$ in $S^3$ has no complete hyperbolic structure of finite volume. So $\mathrm{Vol}(T(p, q)) = 0$, by the convention for links that are not hyperbolic.}
+  \item \emph{The complement of $T(p, q)$ in $S^3$ has no complete hyperbolic structure of finite volume. So its hyperbolic volume, which is set to $0$ for links that are not hyperbolic, is $0$; this agrees with $\mathrm{Vol}(T(p, q)) =\allowbreak{} v_3 \lVert T(p, q) \rVert =\allowbreak{} 0$, since every torus link has \hyperref[prop:torus-link-simplicial-volume-zero]{simplicial volume zero}.}
   \item \emph{More generally, let $f \colon \mathbb{C}^2 \to\allowbreak{} \mathbb{C}$ be continuous, and let $a, b, d$ be integers with $d \neq 0$ and
 $f(\lambda^a z, \lambda^b w) =\allowbreak{} \lambda^d f(z, w)$ for all $\lvert \lambda \rvert = 1$. Then the complement in $S^3$ of the zero set of $f$ has no complete hyperbolic structure of finite volume.}
   \item \emph{Let $E \to X$ be a covering by a simply connected, locally path connected space, whose fibres are the orbits of a free action of a group $G$ by homeomorphisms of $E$. If the centre of $G$ is
@@ -77385,8 +77390,8 @@ Beyond degree one the section relates the $q$-Pochhammer partial product $\Phi_n
 \begin{proof}[{Proof of Braid words of a degree-one element have non-hyperbolic closures}]
   \label{prf:degree-one-braid-trivial-volume}
   \blockannot[drafted]{prf:degree-one-braid-trivial-volume}{}{quantum-observable-universe/mass-archimedean-realisation/degree-one-braid-trivial-volume-proof.md}
-  \uses{lem:degree-one-braid-trivial-volume}
-The hyperbolic volume vanishes on every non-hyperbolic link, by convention (\hyperref[conj:kashaev-volume-conjecture]{Kashaev--Murakami--Murakami convention}). So it is enough to show that the closures are not hyperbolic. A complete hyperbolic structure on a space $X$ is a covering $H^3 \to X$ whose fibres are the orbits of a group of isometries. The idea is that a missing generator leaves a sphere in the complement that separates the link, which $H^3$ does not allow, and that without a missing generator the link is the unknot, whose complement has too small a fundamental group for a finite volume.
+  \uses{lem:degree-one-braid-trivial-volume, thm:closed-braid-simplicial-volume}
+The volume is $\mathrm{Vol} =\allowbreak{} v_3 \lVert \cdot \rVert$, and the \hyperref[thm:closed-braid-simplicial-volume]{simplicial volume} is $0$ on every unlink; the hyperbolic volume, taken to be $0$ on a link that is not hyperbolic, agrees with it there. The steps below show that the closures are unlinks and that they are not hyperbolic. A complete hyperbolic structure on a space $X$ is a covering $H^3 \to X$ whose fibres are the orbits of a group of isometries. The idea is that a missing generator leaves a sphere in the complement that separates the link, which $H^3$ does not allow, and that without a missing generator the link is the unknot, whose complement has too small a fundamental group for a finite volume.
 
 \textbf{A missing generator splits the closure.} Suppose that $w$ does not use $\sigma_j$. No crossing exchanges a strand at a position $\le j$ with a strand at a position $> j$. In the plane, the closing arcs are nested rectangles, so the two groups of strands lie on the two sides of a rectangle. The crossings change the height only within $[-1, 1]$. A homeomorphism of $\mathbb{R}^3$ that lifts each point by an amount depending on its distance from the centre therefore moves the first group below the plane $z = 0$ and the second group above it. It extends to $S^3$ and carries the link to the two sides of a great sphere, so the closure is split.
 
@@ -77598,7 +77603,7 @@ The base ring of $H_n(q)$ can be any commutative ring in which $q$ is invertible
   \uses{lem:hyperbolic-volume-not-linear, thm:closed-braid-simplicial-volume}
 Conjugate words have the same closure. This leaves a linear map no freedom on $H_3(q)$ once it vanishes on the unlinks.
 
-\textbf{Three strands.} Suppose that a linear map $f$ on $H_3(q)$ takes at every braid word the volume of its closure. The words $\mathbf{1}, \sigma_1, \sigma_2, \sigma_1\sigma_2, \sigma_2\sigma_1$ close to unlinks, by stabilisation and conjugation, so $f$ vanishes on them. The word $\sigma_1\sigma_2\sigma_1$ is conjugate to $\sigma_1^2\sigma_2$, so the two words have the same closure and $f$ takes the same value on them. The quadratic relation writes $\sigma_1^2$ as a combination of $\sigma_1$ and $\mathbf{1}$, so $\sigma_1^2\sigma_2$ is a combination of $\sigma_1\sigma_2$ and $\sigma_2$, and $f(\sigma_1\sigma_2\sigma_1) =\allowbreak{} f(\sigma_1^2\sigma_2) =\allowbreak{} 0$. These six words span $H_3(q)$, so $f = 0$. But the word $(\sigma_1\sigma_2^{-1})^3$ closes to the Borromean rings, whose \hyperref[thm:closed-braid-simplicial-volume]{volume is $8G > 0$}. So there is no such $f$.
+\textbf{Three strands.} Suppose that a linear map $f$ on $H_3(q)$ takes at every braid word the volume of its closure. The words $\mathbf{1}, \sigma_1, \sigma_2, \sigma_1\sigma_2, \sigma_2\sigma_1$ close to unlinks, by stabilisation and conjugation, so $f$ vanishes on them. The word $\sigma_1\sigma_2\sigma_1$ is conjugate to $\sigma_1^2\sigma_2$, so the two words have the same closure and $f$ takes the same value on them. The quadratic relation writes $\sigma_1^2$ as a combination of $\sigma_1$ and $\mathbf{1}$, so $\sigma_1^2\sigma_2$ is a combination of $\sigma_1\sigma_2$ and $\sigma_2$, and $f(\sigma_1\sigma_2\sigma_1) =\allowbreak{} f(\sigma_1^2\sigma_2) =\allowbreak{} 0$. These six words span $H_3(q)$, so $f = 0$. But the word $(\sigma_1\sigma_2^{-1})^3$ closes to the Borromean rings, whose \hyperref[thm:closed-braid-simplicial-volume]{simplicial volume is $8G/v_3 > 0$}, so that their volume is $8G$. So there is no such $f$.
 
 \textbf{More strands.} For $n \ge 4$, put $s =\allowbreak{} \sigma_3\sigma_4\cdots\sigma_{n-1}$. The assignment $\sigma_i \mapsto \sigma_i$ for $i = 1, 2$ is an algebra map $H_3(q) \to H_n(q)$, because the defining relations of $H_3(q)$ hold in $H_n(q)$. If a linear map $f$ on $H_n(q)$ takes at every braid word the volume of its closure, then $x \mapsto f(x s)$ is a linear map on $H_3(q)$. For a braid word $w$ on three strands, the word $w s$ is obtained from $w$ by $n - 3$ Markov stabilisations, which do not change the closure. So $x \mapsto f(x s)$ takes at every word on three strands the volume of its closure, which the first part excludes.
 
@@ -80373,7 +80378,7 @@ $4\pi^3/125$ as a special case.
 
 \begin{proposition}[{General orbit-sum identity: $\sum_k \mathrm{Cl}_3(2\pi k/N) = -(N^2-1)/N^2 \cdot \zeta(3)$ at every $N \geq 2$}]
   \label{prop:cyclotomic-cl3-orbit-sum-general}
-  \blockannot[compiled]{prop:cyclotomic-cl3-orbit-sum-general}{QOU.BraidKnot.CyclotomicCl3OrbitSum.cl3_orbit_sum}{quantum-observable-universe/mass-archimedean-realisation/cyclotomic-cl3-orbit-sum-general.md}
+  \blockannot[drafted]{prop:cyclotomic-cl3-orbit-sum-general}{QOU.BraidKnot.CyclotomicCl3OrbitSum.cl3_orbit_sum}{quantum-observable-universe/mass-archimedean-realisation/cyclotomic-cl3-orbit-sum-general.md}
   \uses{prop:cyclotomic-trilog-imaginary-closed-form, prop:cl3-zeta5-pslq-independence}
 \emph{For all $N \geq 2$, the real-part orbit sum reduces to:}
 \[
@@ -80524,7 +80529,7 @@ Equality in the bound is conjectural. The \hyperref[conj:cyclotomic-depth3-dimen
 
 \begin{proposition}[{Upper bound for the cyclotomic polylogarithm dimension count at a prime}]
   \label{prop:cyclotomic-dimension-upper-bound}
-  \blockannot[compiled]{prop:cyclotomic-dimension-upper-bound}{QOU.BraidKnot.CyclotomicDimensionUpperBound.finrank_newSpan_le_pred}{quantum-observable-universe/mass-archimedean-realisation/cyclotomic-dimension-upper-bound.md}
+  \blockannot[drafted]{prop:cyclotomic-dimension-upper-bound}{QOU.BraidKnot.CyclotomicDimensionUpperBound.finrank_newSpan_le_pred}{quantum-observable-universe/mass-archimedean-realisation/cyclotomic-dimension-upper-bound.md}
   \uses{prop:jonquiere-cyclotomic-tate-rationality, prop:cyclotomic-orbit-sum-all-depths}
 Let $K \geq 3$ be a prime, $\zeta_K = e^{2\pi i/K}$, $n \geq 2$, and $m = (K-1)/2$. Regard $\mathbb{R}$ as a $\mathbb{Q}$-vector space, let $L_n =\allowbreak{} \mathbb{Q}\pi^n +\allowbreak{} \mathbb{Q}\zeta(n) \subset \mathbb{R}$, and let $\mathcal{V}_{n,K}$ be the image in $\mathbb{R}/L_n$ of the $\mathbb{Q}$-span of the $2(K-1)$ numbers $\mathrm{Re}\,\mathrm{Li}_n(\zeta_K^j)$, $\mathrm{Im}\,\mathrm{Li}_n(\zeta_K^j)$, $1 \leq j \leq K-1$. Then
 \[
@@ -80691,7 +80696,7 @@ This special case recovers
 
 \begin{proposition}[{General orbit-sum at every depth: $\sum_k \mathrm{Cl}_n(2\pi k/N) = (N^{1-n} - 1)\zeta(n)$ for $n$ odd, $0$ for $n$ even}]
   \label{prop:cyclotomic-orbit-sum-all-depths}
-  \blockannot[compiled]{prop:cyclotomic-orbit-sum-all-depths}{QOU.BraidKnot.CyclotomicOrbitSumAllDepths.orbit_sum_all_depths}{quantum-observable-universe/mass-archimedean-realisation/cyclotomic-orbit-sum-all-depths.md}
+  \blockannot[drafted]{prop:cyclotomic-orbit-sum-all-depths}{QOU.BraidKnot.CyclotomicOrbitSumAllDepths.orbit_sum_all_depths}{quantum-observable-universe/mass-archimedean-realisation/cyclotomic-orbit-sum-all-depths.md}
   \uses{prop:jonquiere-cyclotomic-tate-rationality, prop:cyclotomic-cl3-orbit-sum-general}
 \emph{For all depths $n \geq 2$, the orbit sum evaluates as:}
 \[
@@ -82776,7 +82781,7 @@ The discrete-category framing ensures compatibility with other categorical const
 
 \begin{proposition}[{$S_3$-trivial share of the half-symmetric part of $H_4$ under $S_4 \downarrow S_3$ branching}]
   \label{prop:s4-s3-half-symmetric-projection}
-  \blockannot[compiled]{prop:s4-s3-half-symmetric-projection}{QOU.BraidsAndKnots.s4_s3_half_symmetric_projection}{quantum-observable-universe/mass-archimedean-realisation/s4-s3-half-symmetric-projection.md}
+  \blockannot[drafted]{prop:s4-s3-half-symmetric-projection}{QOU.BraidsAndKnots.s4_s3_half_symmetric_projection}{quantum-observable-universe/mass-archimedean-realisation/s4-s3-half-symmetric-projection.md}
   \uses{thm:borromean-complement}
 \emph{In the half-symmetric part of $H_4(q)$ at $q = 1$ (the members $(4)$ and $(3,1)$ of the conjugate pairs $\{(4),(1^4)\}$ and $\{(3,1),(2,1,1)\}$, plus half of the self-conjugate $(2,2)$), the weighted dimension is $5$ and the weighted multiplicity of the trivial $S_3$-representation under $S_4 \downarrow S_3$ is $2$. The $S_3$-trivial share of the half-symmetric part is therefore $2/5$.}
 
@@ -84314,7 +84319,7 @@ When $a = b$, $d = 1$ and $(a, a+1)$ is not a partition; the formula gives it $[
 
 \begin{conjecture}[{Terms 2 and 6: infinite Wedderburn / Habiro-cyclotomic sum and GB root-of-unity residue sum}]
   \label{conj:terms-2-6-higher-operations}
-  \blockannot[spec]{conj:terms-2-6-higher-operations}{QOU.BraidKnot.Terms26HigherOperations}{quantum-observable-universe/mass-archimedean-realisation/terms-2-6-higher-operations.md}
+  \blockannot[drafted]{conj:terms-2-6-higher-operations}{QOU.BraidKnot.Terms26HigherOperations}{quantum-observable-universe/mass-archimedean-realisation/terms-2-6-higher-operations.md}
   \uses{prop:spectral-sequence-h3-explicit}
 \emph{The unified knot mass formula enforces the following readings:}
 
@@ -84681,7 +84686,7 @@ conjecture, and neither item uses it.
 
 \begin{definition}[{Six-term mass expression}]
   \label{def:six-term-mass-expression}
-  \blockannot[compiled]{def:six-term-mass-expression}{QOU.BraidKnot.six_term_mass_formula_complete}{quantum-observable-universe/mass-archimedean-realisation/six-term-mass-formula-complete.md}
+  \blockannot[drafted]{def:six-term-mass-expression}{QOU.BraidKnot.six_term_mass_formula_complete}{quantum-observable-universe/mass-archimedean-realisation/six-term-mass-formula-complete.md}
   \uses{conj:terms-2-6-higher-operations, prop:chirality-writhe-ribbon-derivation}
 For a particle $\varrho$ with canonical braid word $T_w$ at \refterm{aether-parameter}{aether deformation parameter} $q_0$, the \textbf{six-term mass expression} $\mathfrak{m}_6(\varrho)$ is the sum of six terms:
 \[
@@ -86349,7 +86354,7 @@ rational multiple of $\pi^{2k}$ and the orbit sum of the imaginary parts is zero
 At odd depth the orbit sum of the real parts is a non-zero rational multiple of $\zeta(2k + 1)$, which removes
 one dimension.
 
-\begin{proof}[{Proof (Lean verified): Upper bound for the cyclotomic dimension count}]
+\begin{proof}[{Proof: Upper bound for the cyclotomic dimension count}]
   \label{prf:cyclotomic-dimension-upper-bound}
   \blockannot[drafted]{prf:cyclotomic-dimension-upper-bound}{}{quantum-observable-universe/mass-archimedean-realisation/cyclotomic-dimension-upper-bound-proof.md}
   \uses{prop:cyclotomic-dimension-upper-bound, prop:jonquiere-cyclotomic-tate-rationality, prop:cyclotomic-orbit-sum-all-depths}
@@ -87654,7 +87659,7 @@ A promotion moves one particle from shell $s + 1$ down into a hole of shell $s$.
 
 \begin{proposition}[{Graver and Gröbner-fan enumeration of the cluster matrix}]
   \label{prop:nuclear-chamber-graver-enumeration}
-  \blockannot[compiled]{prop:nuclear-chamber-graver-enumeration}{QOU.MathlibInfra.NuclearChamberGraver.nuclear_chamber_graver_enumeration_statement}{quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration.md}
+  \blockannot[drafted]{prop:nuclear-chamber-graver-enumeration}{QOU.MathlibInfra.NuclearChamberGraver.nuclear_chamber_graver_enumeration_statement}{quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration.md}
   \uses{prop:nuclear-chamber-groebner-basis}
 \emph{Let $A_0$ and the toric ideal $I_{A_0}$ be as in \hyperref[prop:nuclear-chamber-groebner-basis]{the physical cluster chamber proposition}, with variables $(x_p, x_n, x_d, x_t, x_h, x_\alpha)$. Call a nonzero $g \in \ker_{\mathbb{Z}}(A_0)$ a} Graver element \emph{when no nonzero $h \in \ker_{\mathbb{Z}}(A_0)$ other than $g$ lies conformally below it (in every coordinate $h$ has the sign of $g$ and no larger absolute value) \cite{graver1975}, and a} circuit \emph{when it is a Graver element of inclusion-minimal support. For a cost $c \in \mathbb{Z}^6$ under which every fiber $\{u \in \mathbb{N}^6 : A_0 u =\allowbreak{} (Z, N)\}$ has a unique cost minimum, the reduced Gröbner basis of $I_{A_0}$ consists of the binomials $x^u - x^{u'}$ with $x^u$ a minimal generator of the initial ideal (the monomials whose fiber holds a cheaper monomial) and $x^{u'}$ the minimum of its fiber \cite{conti-traverso1991,sturmfels-thomas1997}. Then:}
 
@@ -87670,9 +87675,9 @@ The binomial $x_\alpha - x_p x_n x_d$ is a Graver element that no cost selects: 
 The equivalence in item 4 is the standard dictionary between the Gröbner fan and reduced Gröbner bases \cite{sturmfels-thomas1997}: the full-dimensional chambers are the open cones on which the reduced Gröbner basis is constant, each is open and so contains integer costs off the finitely many Graver hyperplanes, and every such cost lies inside exactly one chamber. Likewise every reduced Gröbner basis for a term order is the reduced Gröbner basis of some cost with unique fiber minima, so item 3 is the universal Gröbner basis in the usual sense.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Coordinate ranges for the Graver basis, the Graver test set, and a sign split over the Graver hyperplanes}]
+\begin{proof}[{Proof: Coordinate ranges for the Graver basis, the Graver test set, and a sign split over the Graver hyperplanes}]
   \label{prf:nuclear-chamber-graver-enumeration}
-  \blockannot[compiled]{prf:nuclear-chamber-graver-enumeration}{QOU.MathlibInfra.NuclearChamberGraver.nuclear_chamber_graver_enumeration_statement}{quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration-proof.md}
+  \blockannot[drafted]{prf:nuclear-chamber-graver-enumeration}{QOU.MathlibInfra.NuclearChamberGraver.nuclear_chamber_graver_enumeration_statement}{quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration-proof.md}
   \uses{prop:nuclear-chamber-graver-enumeration, prop:nuclear-chamber-groebner-basis}
 \textbf{Idea.} Every claim reduces to finitely many checks once two facts are in place. First, the listed Graver elements have entries of absolute value at most $3$, so whether one of them lies conformally below a kernel vector depends only on a coarse range of each coordinate. Second, the Graver elements form a test set: a monomial has a cheaper monomial in its fiber exactly when some Graver binomial of positive cost can be applied to it. With the test set, membership of a binomial in a reduced Gröbner basis becomes a finite question about the $56$ signed Graver elements, and the fan becomes a finite question about the signs of the $28$ linear forms $c \mapsto c \cdot g$.
 
@@ -93196,7 +93201,7 @@ The baseline cancels identically, whatever function $\beta$ is. The mirror diffe
 
 \begin{proposition}[{Binding isovector coefficient as the $W_\lambda$ chiral residue (conditional)}]
   \label{prop:isovector-chiral-residue}
-  \blockannot[compiled]{prop:isovector-chiral-residue}{QOU.BraidKnot.binding_isovector_mirror_from_chiral}{quantum-observable-universe/nuclear-interactions/isovector-chiral-residue.md}
+  \blockannot[drafted]{prop:isovector-chiral-residue}{QOU.BraidKnot.binding_isovector_mirror_from_chiral}{quantum-observable-universe/nuclear-interactions/isovector-chiral-residue.md}
   \uses{prop:mirror-baseline-cancellation, rem:archimedean-chirality}
 \textbf{Conditional on the identification of the isovector binding with the chiral residue, $b(Z,N)=2\kappa\,(Z-N)$ with one weight $\kappa$.}
 Let the bar-odd isovector component of the nuclear binding residual equal the chiral residue of the $W_\lambda$ Plancherel measure $\mu(\lambda) = d_q(\lambda)^2/D^2$—that is, the Reeb-involution-odd chiral mass component $\mathfrak{m}_{\mathrm{chiral}}$ (\hyperref[prop:chirality-residue-mass-term]{Chirality residue mass term}, \hyperref[rem:archimedean-chirality]{Archimedean chirality}) coupled to the isovector writhe $2(Z-N)$ (\hyperref[prop:mirror-baseline-cancellation]{Mirror-pair cancellation of the bar-even binding baseline}) with chiral weight $\kappa$. Then the isovector mirror difference satisfies
@@ -97694,7 +97699,7 @@ Once the nuclear cores are locked, a balanced reaction is a vector in the intege
 
 \begin{definition}[{Confinement layer, confined motif, and functorial column promotion}]
   \label{def:iterated-confinement-layer}
-  \blockannot[compiled]{def:iterated-confinement-layer}{QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer}{quantum-observable-universe/molecular-construction/iterated-confinement-layer.md}
+  \blockannot[drafted]{def:iterated-confinement-layer}{QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer}{quantum-observable-universe/molecular-construction/iterated-confinement-layer.md}
   \uses{def:molecular-braid, def:electron-shell-braid-capacity}
 Let $K$ be a commutative ring equipped with a compatible linear order when inequalities are invoked, and let $d, m \in \mathbb{N}$.
 
@@ -99860,7 +99865,7 @@ Let $A$ be a commutative ring and $q \in A$ a unit. Let $U$ be the algebra of di
   \item \emph{The Temperley--Lieb diagrams from $n$ to $m$ points, with loop value $-(q + q^{-1})$, are a basis of the $U$-linear maps $\mathbf{V}^{\otimes n} \to\allowbreak{} \mathbf{V}^{\otimes m}$.}
 \end{enumerate}
 
-No condition is put on the order of $q$. So at a root of unity the tilting modules over a field are what one gets from the Temperley--Lieb diagrams by adding finite direct sums and direct summands, and their quotient by the negligible morphisms is \hyperref[prop:truncated-category-every-root]{the truncated category} with finite direct sums. This description of the fusion category is due to Andersen \cite{andersen1992}; see also \cite[§3.3]{bakalovkirillov2001}.
+The loop value $-(q + q^{-1})$ is that of the cup and cap of $U$; it is the loop of $-e$ for the Temperley--Lieb generator $e = q - \sigma$ of the Hecke algebra, whose own loop is $q + q^{-1}$. No condition is put on the order of $q$. So at a root of unity the tilting modules over a field are what one gets from the Temperley--Lieb diagrams by adding finite direct sums and direct summands, and their quotient by the negligible morphisms is \hyperref[prop:truncated-category-every-root]{the truncated category} with finite direct sums. This description of the fusion category is due to Andersen \cite{andersen1992}; see also \cite[§3.3]{bakalovkirillov2001}.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified) that tilting modules are direct summands of tensor powers}]
@@ -111769,7 +111774,7 @@ The last two sections leave nuclei for one knot. The hyperbolic periods that the
 
 \begin{algorithmblock}[{Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep ($\mathcal{L}_0\text{--}\mathcal{L}_2$)}]
   \label{alg:hecke-gs-monotone-transfer}
-  \blockannot[compiled]{alg:hecke-gs-monotone-transfer}{QOU.QBeta.TemperleyLiebTower.markov_branching_general}{quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.md}
+  \blockannot[drafted]{alg:hecke-gs-monotone-transfer}{QOU.QBeta.TemperleyLiebTower.markov_branching_general}{quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.md}
   \uses{def:hecke-normal-form, prop:markov-trace-axiomatic-closed-form, prop:wedderburn-trace-identity, prop:block-multiplicativity-v-free}
 \textbf{Prior-art reduction.} Confluence of word reduction in the type-$A_{n-1}$ Iwahori--Hecke algebra $H_n(q)$ ($\sigma_i^2 = h\sigma_i + 1$, $h = q - q^{-1}$) follows \textbf{Seok-Jin Kang}, \textbf{In-Sok Lee}, \textbf{Kyu-Hwan Lee}, and \textbf{Hyekyung Oh} \cite[Prop.~4.3]{kangleeleeoh2002}, extending \textbf{Leonid A. Bokut} and \textbf{L.-S. Shiao} \cite{bokut2001} from $q = 1$ finite Coxeter groups by adjoining the completion family $T_{i+1,j} T_{i+1} \to T_i T_{i+1,j}$ ($i \ge j$, where $T_{a,b} =\allowbreak{} \sigma_a \sigma_{a-1}\cdots \sigma_b$); without that completion family, the three-rule system comprising the quadratic relation, far commutativity, and adjacent braid relation fails confluence at $n \ge 4$. Irreducible Young--Hoefsmit seminormal matrices and Jones--Markov trace weights $y_\lambda(q)$ under $z = q^3/(q^2+1)$ follow \textbf{Peter Norbert Hoefsmit} \cite{hoefsmit1974}, \textbf{Vaughan F. R. Jones} \cite{jones1987}, \textbf{Hans Wenzl} \cite{wenzl1988}, \textbf{Arun Ram} \cite{ram1991,ram1997}, \textbf{Meinolf Geck} and \textbf{Sofia Lambropoulou} \cite{geck-lambropoulou-2004}, and \textbf{Rosa C. Orellana} \cite{orellana1998} (\hyperref[def:hecke-normal-form]{Hecke normal form}, \hyperref[prop:markov-trace-axiomatic-closed-form]{Axiomatic Markov trace}, \hyperref[prop:wedderburn-trace-identity]{Wedderburn trace identity}).
 
@@ -111830,7 +111835,7 @@ For any Coxeter-length-symmetric cost $(c_0, c_1, c_1, c_2, c_2, c_3)$, the nume
 
 \begin{algorithmblock}[{Five-Layer Confinement-Tower Promotion and Physical Cluster-Chamber Reduction ($\mathcal{L}_0\to\mathcal{L}_4$)}]
   \label{alg:confinement-tower-chamber-gs}
-  \blockannot[compiled]{alg:confinement-tower-chamber-gs}{QOU.MathlibInfra.ConfinementLayerTower.reduced_cost_decomposition}{quantum-observable-universe/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.md}
+  \blockannot[drafted]{alg:confinement-tower-chamber-gs}{QOU.MathlibInfra.ConfinementLayerTower.reduced_cost_decomposition}{quantum-observable-universe/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.md}
   \uses{prop:nuclear-chamber-groebner-basis, prop:tetrahedral-simplicial-network-saturation, def:iterated-confinement-layer, rem:confinement-layer-operator-selection}
 \textbf{Prior-art reduction.} Toric integer-programming test sets and Gröbner/Graver binomial reductions over $\ker A_k \cap \mathbb{Z}^m$ follow \textbf{Bruno Buchberger} \cite{buchberger2006}, \textbf{Jack E. Graver} \cite{graver1975}, \textbf{Pasqualina Conti} and \textbf{Carlo Traverso} \cite{conti-traverso1991}, and \textbf{Bernd Sturmfels} and \textbf{Rekha R. Thomas} \cite{sturmfels-thomas1997}; master-problem column promotion and convex electronegativity equalization follow \textbf{George B. Dantzig} and \textbf{Philip Wolfe} \cite{dantzig-wolfe1960}, \textbf{Robert S. Mulliken} \cite{mulliken1934}, and \textbf{Robert G. Parr} and \textbf{Ralph G. Pearson} \cite{parr-pearson1983} (\hyperref[prop:nuclear-chamber-groebner-basis]{Physical cluster chamber}, \hyperref[def:iterated-confinement-layer]{Iterated confinement layer}).
 
@@ -111919,7 +111924,7 @@ In the multiplicative expansion $\prod_{k=2}^{N}(1 + c_k u^k)$, the quadratic co
 
 \begin{algorithmblock}[{Solver-External Rationalized Dual-Slack Optimality and Uniqueness Certification ($\mathcal{L}_0\text{--}\mathcal{L}_4$)}]
   \label{alg:rationalized-dual-slack-certificate}
-  \blockannot[compiled]{alg:rationalized-dual-slack-certificate}{QOU.MathlibInfra.unique_primal_of_strict_dual_slack}{quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.md}
+  \blockannot[drafted]{alg:rationalized-dual-slack-certificate}{QOU.MathlibInfra.unique_primal_of_strict_dual_slack}{quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.md}
   \uses{prop:operator-selection-lp, prop:nuclear-chamber-groebner-basis}
 \textbf{Prior-art reduction.} Candidate primal--dual solutions for symmetry-reduced linear and semidefinite programs are obtained outside the formal kernel using invariant block diagonalization (\textbf{Karin Gatermann} and \textbf{Pablo A. Parrilo} \cite{gatermann-parrilo2004}) and arbitrary-precision or homogeneous self-dual interior-point conic solvers (\textbf{David Simmons-Duffin} \cite{simmons-duffin2015}; \textbf{Paul J. Goulart} and \textbf{Yuwen Chen} \cite{goulart-chen2024}), while ordered-field Farkas certification follows \textbf{Gyula Farkas} \cite{farkas1902}, \textbf{Leonid Vitaliyevich Kantorovich} \cite{kantorovich1939}, and \textbf{Martin Dvořák} and \textbf{Vladimir Kolmogorov} \cite{dvorak-kolmogorov2024} (\hyperref[prop:operator-selection-lp]{Operator selection LP}, \hyperref[prop:nuclear-chamber-groebner-basis]{Physical cluster chamber}).
 
@@ -112471,7 +112476,7 @@ is killed at the two-row point and kept at the three-row point.
 
 \begin{proposition}[{A product of two Hecke crossings is cubic, not Hecke}]
   \label{prop:sm-colour-product-crossing-not-hecke}
-  \blockannot[compiled]{prop:sm-colour-product-crossing-not-hecke}{QOU.HeckeTemperleyLieb.ProductCrossing.prod_crossing_cubic}{quantum-observable-universe/appendix-standard-model/sm-colour-product-crossing-not-hecke.md}
+  \blockannot[drafted]{prop:sm-colour-product-crossing-not-hecke}{QOU.HeckeTemperleyLieb.ProductCrossing.prod_crossing_cubic}{quantum-observable-universe/appendix-standard-model/sm-colour-product-crossing-not-hecke.md}
   \uses{prop:sm-colour-homfly-level-three}
 \emph{Let $R$ be a commutative ring, $q \in R$ a unit with inverse $q^{-1}$, and let
 $a, b \in R$ each satisfy the Hecke relation
@@ -119192,10 +119197,10 @@ At $q = 1$, $[2]_1 = 2$, and evaluation recovers the ordinary $2$-adic valuation
   \label{prop:balanced-holonomy-exclusion}
   \blockannot[compiled]{prop:balanced-holonomy-exclusion}{QOU.AppendixSurreals.BalancedHolonomyExclusion.balanced_holonomy_exclusion_and_classification}{quantum-observable-universe/appendix-surreals/balanced-holonomy-exclusion.md}
   \uses{def:two-q-adic-valuation}
-Let $\mathcal{C}_q$ be the partial affine $[2]_q$-division map on $\mathbb{Z}[q^{\pm 1}]$.
+Write $\{n\}_q = 1 + q + \cdots + q^{n-1}$ for the geometric $q$-integer, and let $\mathcal{C}_q$ be the partial affine $\{2\}_q$-division map on $\mathbb{Z}[q^{\pm 1}]$.
 
 \begin{enumerate}
-  \item \textbf{Balanced-holonomy exclusion.} In any commutative ring where $[2]_q = q + 1$ is not a unit, the equation $[3]_q^{k_{\mathrm{odd}}} = [2]_q^k$ has no solution with $k_{\mathrm{odd}} \ge 1$ and $k \ge 1$, so $\mathcal{C}_q$ admits no periodic orbit of multiplicative holonomy $A =\allowbreak{} [3]_q^{k_{\mathrm{odd}}} / [2]_q^k =\allowbreak{} 1$ other than the fixed point $\{0\}$. Over $\mathbb{R}_{>0}$, although $[3]_\rho^3 = [2]_\rho^5$ holds at the real root $\rho \approx 1.32472$ of $q^3 = q + 1$, positivity of the additive holonomy $B > 0$ still excludes any non-zero balanced cycle.
+  \item \textbf{Balanced-holonomy exclusion.} In any commutative ring where $\{2\}_q = q + 1$ is not a unit, the equation $\{3\}_q^{k_{\mathrm{odd}}} =\allowbreak{} \{2\}_q^k$ has no solution with $k_{\mathrm{odd}} \ge 1$ and $k \ge 1$, so $\mathcal{C}_q$ admits no periodic orbit of multiplicative holonomy $A =\allowbreak{} \{3\}_q^{k_{\mathrm{odd}}} / \{2\}_q^k =\allowbreak{} 1$ other than the fixed point $\{0\}$. Over $\mathbb{R}_{>0}$, although $\{3\}_\rho^3 = \{2\}_\rho^5$ holds at the real root $\rho \approx 1.32472$ of $q^3 = q + 1$, positivity of the additive holonomy $B > 0$ still excludes any non-zero balanced cycle.
   \item \textbf{Complete cycle classification in $\mathbb{Z}[q^{\pm 1}]$.} Across all multiplicative holonomies $A$ in $\mathbb{Z}[q^{\pm 1}]$, the only periodic orbits of $\mathcal{C}_q$ are $\{0\}$, the odd fixed point $\{-q^{-2}\}$, and the $2$-cycle $\{q^{-1},\, 1 + q^{-1}\}$.
 \end{enumerate}
 \end{proposition}
@@ -119204,31 +119209,31 @@ Let $\mathcal{C}_q$ be the partial affine $[2]_q$-division map on $\mathbb{Z}[q^
   \label{prf:balanced-holonomy-exclusion}
   \blockannot[drafted]{prf:balanced-holonomy-exclusion}{}{quantum-observable-universe/appendix-surreals/balanced-holonomy-exclusion-proof.md}
   \uses{prop:balanced-holonomy-exclusion}
-The affine $[2]_q$-division map carries an additive shift on the non-divisible branch, $\mathcal{C}_q(P) =\allowbreak{} ([3]_q P +\allowbreak{} 1)/[2]_q$, and divides cleanly on the divisible branch, $\mathcal{C}_q(P) = P/[2]_q$. A periodic orbit of length $k =\allowbreak{} k_{\mathrm{odd}} +\allowbreak{} k_{\mathrm{even}}$ satisfies $\mathcal{C}_q^k(P) = P$. Iterating the affine branches yields
+The affine $\{2\}_q$-division map carries an additive shift on the non-divisible branch, $\mathcal{C}_q(P) =\allowbreak{} (\{3\}_q P +\allowbreak{} 1)/\{2\}_q$, and divides cleanly on the divisible branch, $\mathcal{C}_q(P) = P/\{2\}_q$. A periodic orbit of length $k =\allowbreak{} k_{\mathrm{odd}} +\allowbreak{} k_{\mathrm{even}}$ satisfies $\mathcal{C}_q^k(P) = P$. Iterating the affine branches yields
 \[
   \mathcal{C}_q^k(P) = A\,P + B,
   \qquad
-  A = \frac{[3]_q^{k_{\mathrm{odd}}}}{[2]_q^{k}},
+  A = \frac{\{3\}_q^{k_{\mathrm{odd}}}}{\{2\}_q^{k}},
 \]
-where $A = \prod_i a_i$ is the multiplicative holonomy and $B =\allowbreak{} \sum_i \bigl(\prod_{j>i} a_j\bigr) b_i$ collects the additive shifts ($b_i = 0$ on divisible steps and $b_i = 1/[2]_q > 0$ on non-divisible steps at real $q > 0$). Periodicity is equivalent to the linear relation
+where $A = \prod_i a_i$ is the multiplicative holonomy and $B =\allowbreak{} \sum_i \bigl(\prod_{j>i} a_j\bigr) b_i$ collects the additive shifts ($b_i = 0$ on divisible steps and $b_i = 1/\{2\}_q > 0$ on non-divisible steps at real $q > 0$). Periodicity is equivalent to the linear relation
 \[
   (1 - A)\,P = B.
 \]
 
-\textbf{Balanced holonomy ($A = 1$).} Suppose $[3]_q^{k_{\mathrm{odd}}} =\allowbreak{} [2]_q^{k}$. Periodicity then forces $B = 0$. Whenever $k_{\mathrm{odd}} \geq 1$, at least one $b_i$ is nonzero, so $B$ is a nonempty sum of products of rational functions in $q$ with positive coefficients; consequently $B > 0$ at every real $q > 0$ and $B \neq 0$ in $\mathbb{Q}(q)$ (evaluating at $q = 1$). Hence $B = 0$ fails both formally and at every real $q > 0$.
+\textbf{Balanced holonomy ($A = 1$).} Suppose $\{3\}_q^{k_{\mathrm{odd}}} =\allowbreak{} \{2\}_q^{k}$. Periodicity then forces $B = 0$. Whenever $k_{\mathrm{odd}} \geq 1$, at least one $b_i$ is nonzero, so $B$ is a nonempty sum of products of rational functions in $q$ with positive coefficients; consequently $B > 0$ at every real $q > 0$ and $B \neq 0$ in $\mathbb{Q}(q)$ (evaluating at $q = 1$). Hence $B = 0$ fails both formally and at every real $q > 0$.
 
 Over $\mathbb{Z}[q]$, balanced holonomy with $k_{\mathrm{odd}} \geq 1$ is already algebraically impossible: the Bézout identity
 \[
-  [3]_q - q[2]_q = 1
+  \{3\}_q - q\{2\}_q = 1
 \]
-gives $\gcd([2]_q, [3]_q) = 1$ in $\mathbb{Z}[q]$, so $[3]_q$ is a unit modulo $[2]_q$ whereas $[2]_q^k \equiv 0 \pmod{[2]_q}$ for $k \geq 1$. At isolated real specializations $A = 1$ can occur—for instance at the plastic number $\rho > 1$ satisfying $\rho^3 = \rho + 1$, where $1 + \rho + \rho^2 = \rho^5$ and $1 + \rho = \rho^3$ give $[3]_\rho^{\,3} =\allowbreak{} \rho^{15} =\allowbreak{} [2]_\rho^{\,5}$—and positivity of $B$ excludes periodic orbits there as well. When $k_{\mathrm{odd}} = 0$, the iteration reduces to $P/[2]_q^k = P$, forcing $P = 0$. More generally, $\gcd([a]_q, [a+\allowbreak{}1]_q) =\allowbreak{} [\gcd(a, a+\allowbreak{}1)]_q =\allowbreak{} 1$ excludes non-trivial balanced-holonomy cycles across every consecutive $q$-integer affine map $([a]_q, [a+1]_q)$.
+gives $\gcd(\{2\}_q, \{3\}_q) = 1$ in $\mathbb{Z}[q]$, so $\{3\}_q$ is a unit modulo $\{2\}_q$ whereas $\{2\}_q^k \equiv 0 \pmod{\{2\}_q}$ for $k \geq 1$. At isolated real specializations $A = 1$ can occur—for instance at the plastic number $\rho > 1$ satisfying $\rho^3 = \rho + 1$, where $1 + \rho + \rho^2 = \rho^5$ and $1 + \rho = \rho^3$ give $\{3\}_\rho^{\,3} =\allowbreak{} \rho^{15} =\allowbreak{} \{2\}_\rho^{\,5}$—and positivity of $B$ excludes periodic orbits there as well. When $k_{\mathrm{odd}} = 0$, the iteration reduces to $P/\{2\}_q^k = P$, forcing $P = 0$. More generally, $\gcd(\{a\}_q, \{a+\allowbreak{}1\}_q) =\allowbreak{} \{\gcd(a, a+\allowbreak{}1)\}_q =\allowbreak{} 1$ excludes non-trivial balanced-holonomy cycles across every consecutive $q$-integer affine map $(\{a\}_q, \{a+1\}_q)$.
 
-\textbf{Affine holonomy ($A \neq 1$) in $\mathbb{Z}[q^{\pm 1}]$.} For $k_{\mathrm{odd}} \geq 1$ in $\mathbb{Z}[q^{\pm 1}]$, coprimality guarantees $A \neq 1$ and yields a unique candidate rational solution $P_0 = B/(1 - A) \in \mathbb{Q}(q)$. Classifying which candidates lie in $\mathbb{Z}[q^{\pm 1}]$ requires no positivity or archimedean specialization: write $b = \operatorname{ord}_q P$ for a nonzero periodic element $P \in \mathbb{Z}[q^{\pm 1}]$, with $\beta \neq 0$ the coefficient of $q^b$ and $\beta'$ the coefficient of $q^{b+1}$. Because $[2]_q = 1 + q$ has constant term $1$, division by $1 + q$ preserves $\operatorname{ord}_q$, and so does $P \mapsto ([3]_q P + 1)/(1 + q)$ whenever $b < 0$; thus $b$ is constant along every cycle with $b < 0$.
+\textbf{Affine holonomy ($A \neq 1$) in $\mathbb{Z}[q^{\pm 1}]$.} For $k_{\mathrm{odd}} \geq 1$ in $\mathbb{Z}[q^{\pm 1}]$, coprimality guarantees $A \neq 1$ and yields a unique candidate rational solution $P_0 = B/(1 - A) \in \mathbb{Q}(q)$. Classifying which candidates lie in $\mathbb{Z}[q^{\pm 1}]$ requires no positivity or archimedean specialization: write $b = \operatorname{ord}_q P$ for a nonzero periodic element $P \in \mathbb{Z}[q^{\pm 1}]$, with $\beta \neq 0$ the coefficient of $q^b$ and $\beta'$ the coefficient of $q^{b+1}$. Because $\{2\}_q = 1 + q$ has constant term $1$, division by $1 + q$ preserves $\operatorname{ord}_q$, and so does $P \mapsto (\{3\}_q P + 1)/(1 + q)$ whenever $b < 0$; thus $b$ is constant along every cycle with $b < 0$.
 
 \begin{enumerate}
-  \item \emph{Case $b \leq -2$.} A divisible step $P = (1 + q)P'$ gives $\beta'(P') = \beta' - \beta$. A non-divisible step $(1 + q)P' = [3]_q P + 1$ leaves $\beta'$ unchanged because $[3]_q P$ has coefficients $\beta$ and $\beta + \beta'$ in degrees $b$ and $b + 1$, while $+1$ sits in degree $0 > b + 1$. Summing around a cycle with $e$ divisible steps gives $e\beta = 0$, so $e = 0$. An all-non-divisible cycle satisfies $(1 + q)D' = [3]_q D$ for $D = P + q^{-2}$, hence $\bigl((1 +\allowbreak{} q)^k -\allowbreak{} [3]_q^k\bigr)D =\allowbreak{} 0$; evaluating at $q = 1$ gives $2^k \neq 3^k$, forcing $D = 0$ and $P = -q^{-2}$.
+  \item \emph{Case $b \leq -2$.} A divisible step $P = (1 + q)P'$ gives $\beta'(P') = \beta' - \beta$. A non-divisible step $(1 + q)P' = \{3\}_q P + 1$ leaves $\beta'$ unchanged because $\{3\}_q P$ has coefficients $\beta$ and $\beta + \beta'$ in degrees $b$ and $b + 1$, while $+1$ sits in degree $0 > b + 1$. Summing around a cycle with $e$ divisible steps gives $e\beta = 0$, so $e = 0$. An all-non-divisible cycle satisfies $(1 + q)D' = \{3\}_q D$ for $D = P + q^{-2}$, hence $\bigl((1 +\allowbreak{} q)^k -\allowbreak{} \{3\}_q^k\bigr)D =\allowbreak{} 0$; evaluating at $q = 1$ gives $2^k \neq 3^k$, forcing $D = 0$ and $P = -q^{-2}$.
   \item \emph{Case $b \geq 0$.} Every iterate lies in $\mathbb{Z}[q]$, and evaluation at $q = 0$ gives $P'(0) = P(0)$ on divisible steps and $P'(0) = P(0) + 1$ on non-divisible steps. Periodicity forces $k_{\mathrm{odd}} = 0$, and $((1 + q)^k - 1)P = 0$ forces $P = 0$.
-  \item \emph{Case $b = -1$.} Setting $S = qP \in \mathbb{Z}[q]$ turns the non-divisible step into $(1 + q)S' = [3]_q S + q$. If some iterate $S$ along the cycle is a constant $c \in \mathbb{Z}$, degree considerations exclude a divisible step from $c$, and evaluating $(1 + q)S' = [3]_q c + q$ at $q = -1$ forces $c = 1$, producing the $2$-cycle $S \in \{1,\, 1 + q\}$, i.e. $P \in \{q^{-1},\, 1 + q^{-1}\}$. Otherwise every iterate satisfies $\deg S = d \geq 1$. Reversing polynomial coefficients sends $(1 + q)S' = [3]_q S + q$ to $(1 +\allowbreak{} q)\tilde{S}' =\allowbreak{} [3]_q \tilde{S} +\allowbreak{} q^{d+1}$ with $d + 1 \geq 2$, while palindromicity of $1 + q$ and $[3]_q$ preserves divisible steps. The low-degree coefficient count of case 1 applied to the reversed sequence forces zero divisible steps, whence $D = P + q^{-2}$ again satisfies $\bigl((1 +\allowbreak{} q)^k -\allowbreak{} [3]_q^k\bigr)D =\allowbreak{} 0$ and $P = -q^{-2}$, contradicting $\operatorname{ord}_q P = -1$.
+  \item \emph{Case $b = -1$.} Setting $S = qP \in \mathbb{Z}[q]$ turns the non-divisible step into $(1 + q)S' = \{3\}_q S + q$. If some iterate $S$ along the cycle is a constant $c \in \mathbb{Z}$, degree considerations exclude a divisible step from $c$, and evaluating $(1 + q)S' = \{3\}_q c + q$ at $q = -1$ forces $c = 1$, producing the $2$-cycle $S \in \{1,\, 1 + q\}$, i.e. $P \in \{q^{-1},\, 1 + q^{-1}\}$. Otherwise every iterate satisfies $\deg S = d \geq 1$. Reversing polynomial coefficients sends $(1 + q)S' = \{3\}_q S + q$ to $(1 +\allowbreak{} q)\tilde{S}' =\allowbreak{} \{3\}_q \tilde{S} +\allowbreak{} q^{d+1}$ with $d + 1 \geq 2$, while palindromicity of $1 + q$ and $\{3\}_q$ preserves divisible steps. The low-degree coefficient count of case 1 applied to the reversed sequence forces zero divisible steps, whence $D = P + q^{-2}$ again satisfies $\bigl((1 +\allowbreak{} q)^k -\allowbreak{} \{3\}_q^k\bigr)D =\allowbreak{} 0$ and $P = -q^{-2}$, contradicting $\operatorname{ord}_q P = -1$.
 \end{enumerate}
 
 Consequently $\{0\}$, $\{-q^{-2}\}$, and $\{q^{-1},\, 1 + q^{-1}\}$ are the unique periodic orbits of $\mathcal{C}_q$ on $\mathbb{Z}[q^{\pm 1}]$.
@@ -119241,7 +119246,7 @@ Consequently $\{0\}$, $\{-q^{-2}\}$, and $\{q^{-1},\, 1 + q^{-1}\}$ are the uniq
 Let $(P_j)_{j \ge 0}$ be a domain-stable sequence in $\mathbb{Z}[q^{\pm 1}]$ under $\mathcal{C}_q$, and let $\mathrm{ev}_1 \colon \mathbb{Z}[q^{\pm 1}] \to\allowbreak{} \mathbb{Z}$ denote evaluation at $q = 1$, alongside the integer Syracuse map $T(n) = n/2$ ($n$ even) and $T(n) = (3n + 1)/2$ ($n$ odd) \cite{lagarias2010}.
 
 \begin{enumerate}
-  \item \textbf{Projection to $T$.} For every $j \ge 0$, $\mathrm{ev}_1(P_j)$ is even on an even step ($[2]_q P_{j+1} = P_j$), odd on an odd step ($[2]_q P_{j+1} = [3]_q P_j + 1$), and satisfies $\mathrm{ev}_1(P_{j+1}) =\allowbreak{} T(\mathrm{ev}_1(P_j))$.
+  \item \textbf{Projection to $T$.} For every $j \ge 0$, $\mathrm{ev}_1(P_j)$ is even on an even step ($\{2\}_q P_{j+1} = P_j$), odd on an odd step ($\{2\}_q P_{j+1} = \{3\}_q P_j + 1$), and satisfies $\mathrm{ev}_1(P_{j+1}) =\allowbreak{} T(\mathrm{ev}_1(P_j))$.
   \item \textbf{Parity periodicity implies Laurent periodicity.} If the step-type sequence repeats with period $K \ge 1$ from index $N$ onward, then $P_{N+K} = P_N$.
   \item \textbf{Lifting eventual periodicity.} If the integer trajectory $\bigl(T^j(P_0(1))\bigr)_{j \ge 0}$ is eventually periodic, then $(P_j)$ enters one of the three cycles $\{0\}$, $\{-q^{-2}\}$, or $\{q^{-1}, 1 + q^{-1}\}$ classified in \hyperref[prop:balanced-holonomy-exclusion]{periodic-orbit classification}.
 \end{enumerate}
@@ -119251,14 +119256,14 @@ Let $(P_j)_{j \ge 0}$ be a domain-stable sequence in $\mathbb{Z}[q^{\pm 1}]$ und
   \label{prf:q-syracuse-lift}
   \blockannot[drafted]{prf:q-syracuse-lift}{}{quantum-observable-universe/appendix-surreals/q-syracuse-lift-proof.md}
   \uses{prop:q-syracuse-lift, prop:balanced-holonomy-exclusion}
-\emph{Item 1.} Applying $\mathrm{ev}_1$ to $[2]_q P_{j+1} = P_j$ gives $2\,\mathrm{ev}_1(P_{j+1}) =\allowbreak{} \mathrm{ev}_1(P_j)$, so $\mathrm{ev}_1(P_j)$ is even and $\mathrm{ev}_1(P_{j+1}) =\allowbreak{} \mathrm{ev}_1(P_j)/2$. Applying $\mathrm{ev}_1$ to $[2]_q P_{j+1} = [3]_q P_j + 1$ gives $2\,\mathrm{ev}_1(P_{j+1}) =\allowbreak{} 3\,\mathrm{ev}_1(P_j) +\allowbreak{} 1$, so $\mathrm{ev}_1(P_j)$ is odd and $\mathrm{ev}_1(P_{j+1}) =\allowbreak{} T(\mathrm{ev}_1(P_j))$.
+\emph{Item 1.} Applying $\mathrm{ev}_1$ to $\{2\}_q P_{j+1} = P_j$ gives $2\,\mathrm{ev}_1(P_{j+1}) =\allowbreak{} \mathrm{ev}_1(P_j)$, so $\mathrm{ev}_1(P_j)$ is even and $\mathrm{ev}_1(P_{j+1}) =\allowbreak{} \mathrm{ev}_1(P_j)/2$. Applying $\mathrm{ev}_1$ to $\{2\}_q P_{j+1} = \{3\}_q P_j + 1$ gives $2\,\mathrm{ev}_1(P_{j+1}) =\allowbreak{} 3\,\mathrm{ev}_1(P_j) +\allowbreak{} 1$, so $\mathrm{ev}_1(P_j)$ is odd and $\mathrm{ev}_1(P_{j+1}) =\allowbreak{} T(\mathrm{ev}_1(P_j))$.
 
 \emph{Item 2.} Set $D_j = P_{N+K+j} - P_{N+j}$. Because steps $N + K + j$ and $N + j$ have identical type, subtracting the two step equations cancels the $+1$ term:
 \[
-[2]_q\, D_{j+1} = c_j\, D_j, \qquad c_j \in \{1, [3]_q\}.
+\{2\}_q\, D_{j+1} = c_j\, D_j, \qquad c_j \in \{1, \{3\}_q\}.
 \]
 
-Induction yields $[2]_q^n D_n =\allowbreak{} \bigl(\prod_{j < n} c_j\bigr) D_0$ for all $n \ge 0$. Since $[3]_q - q[2]_q = 1$, every $c_j$ is coprime to $[2]_q$, so $[2]_q^n \mid D_0$ for every $n \ge 0$. Multiplying $D_0$ by a power of $q$ to obtain a polynomial $f \in \mathbb{Z}[q]$ with $(q + 1)^n \mid f$ for every $n$ forces $f = 0$ (otherwise $n \le \deg f$), hence $D_0 = 0$ and $P_{N+K} = P_N$.
+Induction yields $\{2\}_q^n D_n =\allowbreak{} \bigl(\prod_{j < n} c_j\bigr) D_0$ for all $n \ge 0$. Since $\{3\}_q - q\{2\}_q = 1$, every $c_j$ is coprime to $\{2\}_q$, so $\{2\}_q^n \mid D_0$ for every $n \ge 0$. Multiplying $D_0$ by a power of $q$ to obtain a polynomial $f \in \mathbb{Z}[q]$ with $(q + 1)^n \mid f$ for every $n$ forces $f = 0$ (otherwise $n \le \deg f$), hence $D_0 = 0$ and $P_{N+K} = P_N$.
 
 \emph{Item 3.} If $T^{N+K}(n_0) = T^N(n_0)$ for $n_0 = P_0(1)$ and $K \ge 1$, Item 1 gives $\mathrm{ev}_1(P_{j+K}) =\allowbreak{} \mathrm{ev}_1(P_j)$ for all $j \ge N$, so the step types repeat with period $K$ from $N$ onward. Item 2 then gives $P_{N+K} = P_N$, placing $P_N$ on one of the three periodic orbits of \hyperref[prop:balanced-holonomy-exclusion]{periodic-orbit classification}.
 \end{proof}
@@ -120860,9 +120865,11 @@ Markov trace & upright lc + M & $\mathrm{tr}_M$ — Jones–Markov trace on $H_n
 Jones–Markov central coefficient & plain italic & $y_\lambda$ — coefficient in $\mathrm{tr}_M =\allowbreak{} \sum_\lambda y_\lambda \chi_\lambda$, given by Wenzl's hook–content closed form [wenzl1988]: \textbf{non-negative}, with $y_{(n-k,k)} = [n-2k+1]_q/[2]_q^n$ on the \refterm{two-row-stratum}{two-row stratum} and $y_\lambda = 0$ identically for $\ell(\lambda) \geq 3$. Distinct from the Plancherel measure $w_\lambda$ and the q-deformed Wedderburn-block weight $w_\lambda(q)$ at $q \neq 1$ — coincides with $w_\lambda$ only on the self-conjugate stratum (see \href{../mass-theory/wedderburn-weight-canonical.md}{Canonical q-deformed Wedderburn-block weight $\tilde w_\lambda$ and named scalings (BW, LP for all $\lambda$)}). Never confuse with $u_\lambda$ (LP shadow-price). \\
 LP shadow-price & plain italic & $u_\lambda, u_0$ — Schrijver linear-programming convention for operator-selection LP dual variables. Non-negative by LP duality. Never write $y_\lambda$ here. \\
 Markov parameter & plain italic & $z = q^3/(q^2+1) = q^2/[2]_q$ — the Markov-trace loop value $\mathrm{tr}_M(\sigma_i)$ of the stabilisation axiom ($z(q_0^{(p)}) = 0.612688024189\ldots$). Under this paper's Hecke normalisation $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} \mathbf{1}$ the Temperley–Lieb generator is $e_i := q - \sigma_i$, which satisfies $e_i^2 = [2]_q\,e_i$; the loop parameter is therefore $\delta = [2]_q = q + q^{-1}$, and $\mathrm{tr}_M(e_i) =\allowbreak{} q -\allowbreak{} z =\allowbreak{} q/(q^2+\allowbreak{}1) =\allowbreak{} 1/[2]_q =\allowbreak{} 1/\delta$ reproduces the Jones–Temperley–Lieb loop reciprocal. \textbf{Never} write $1/(q^{1/2}+q^{-1/2})$ for $1/\delta$. On three strands the weights are $(y_{(3)}, y_{(2,1)}, y_{(1^3)}) =\allowbreak{} ([4]_q/[2]_q^3,\ 1/[2]_q^2,\ 0) =\allowbreak{} (0.5054042,\ 0.2472979,\ 0)$ — see \href{../quantum-observable-universes/markov-axioms-primitive.md}{Primitive Markov-trace axioms}. \\
+Temperley–Lieb loop value & plain italic & $\delta = [2]_q$ — the loop of the Temperley–Lieb generator $e_i = q - \sigma_i$, which satisfies $e_i^2 = [2]_q\,e_i$. The cup and cap of $\mathbf{Rep}\,U_q(\mathfrak{sl}_2)$ close a loop to $-[2]_q$, which is the loop of $-e_i$; a block that uses that cup and cap says so. \\
 Mass (knot) & fraktur & $\mathfrak{m}_{\mathcal{K}}$ — knot mass. \\
 Plancherel measure (classical) & plain italic & $w_\lambda(1) :=\allowbreak{} (\dim V_\lambda)^2 / n!$ — the classical Plancherel probability measure on partitions $\lambda \vdash n$, with $\dim V_\lambda$ the $q$-independent (classical) Hecke-irrep dimension (= number of standard Young tableaux of shape $\lambda$). Sums to $1$ exactly in $\mathbb{Q}$. See \href{../mass-habiro-plancherel/plancherel-weight-boundedness.md}{Plancherel weights define a probability distribution: $\sum_\lambda w_\lambda = 1$, $0 \leq w_\lambda \leq 1$}. \textbf{Distinct} from the q-deformed Wedderburn-block weight $w_\lambda(q)$; the two coincide at $q = 1$ only. \\
 Quantum dimension & plain italic & $\dim_q(\lambda) =\allowbreak{} [n]_q! / \prod_{x \in \lambda} [h_x]_q$ — the $q$-deformed Frame–Robinson–Thrall hook-length dimension. Reduces to $\dim V_\lambda$ at $q = 1$. Used in the q-deformed Wedderburn-block weight $w_\lambda(q) =\allowbreak{} \dim_q^2(\lambda)/[n]_q!$. \\
+Quantum integer & square bracket + $q$ & $[n]_q = (q^n - q^{-n})/(q - q^{-1})$ — the balanced $q$-integer, with $[n]_q! = [1]_q \cdots [n]_q$. The geometric $q$-integer $(q^n -\allowbreak{} 1)/(q -\allowbreak{} 1) =\allowbreak{} 1 +\allowbreak{} q +\allowbreak{} \cdots +\allowbreak{} q^{n-1}$ is written $\{n\}_q$, with $\{n\}_q! = \{1\}_q \cdots \{n\}_q$ (\href{./notation-collisions.md}{collisions}); it is the right one only where the variable stands for $q^2$, as in $[n]_q = q^{1-n}\{n\}_{q^2}$. \\
 Spinor information rate & plain italic with háček & $\check{q}$ — eigenvalue of the elementary half-twist on the spin-½ fundamental rep of $\mathrm{SU}_q(2)$, $\check{q}^2 = q$. The "rate per half-twist" along a single linear braid (no surface area). Analogous to $i: -1$ as $\check{q}: q$ — the algebraic ingredient that lifts the 1-D adjoint braid algebra to the 2-D spinor (spin-½) representation. The háček (Czech, "little hook") encodes the relation $\check{q}^2 = q$ in the glyph. Older text writes $r$ for this, and the Habiro literature writes $u = q^{1/2}$; $r$ is reserved here for radius / generic-real contexts. \textbf{Never} use $r$, $t$ (clashes with $V_K(t)$ knot variable), $\iota$ (clashes with involution / inclusion), or bare $u$ for $q^{1/2}$. \\
 Wedderburn-block weight (q-deformed) & plain italic with tilde & $w_\lambda(q) :=\allowbreak{} \dim_q^2(\lambda) / [n]_q!$ — the q-deformed analogue of the classical Plancherel measure $w_\lambda$. \textbf{Not} a probability measure at $q \neq 1$: empirically $\sum_\lambda w_\lambda(q) \approx\allowbreak{} 1.517$ at $q_0 = 1.109978582751381\ldots$ (proton pin) for $n = 12$. Specialises to $w_\lambda$ at $q = 1$. Used in the q-deformed Wedderburn-block normalisation of \href{../mass-theory/wedderburn-weight-canonical.md}{Canonical q-deformed Wedderburn-block weight $\tilde w_\lambda$ and named scalings (BW, LP for all $\lambda$)}. \textbf{Never} call this "Plancherel weight" without the tilde — the classical Plancherel $w_\lambda$ is a different, smaller object. \\
 Wenzl principal-spec length & Greek & $\ell$ — number of points in the Schur principal specialisation $s_\lambda(1, q^2, q^4, \ldots, q^{2(\ell-1)})$ defining $y_\lambda$ via Wenzl's formula. \\
@@ -120870,6 +120877,7 @@ Wenzl principal-spec length & Greek & $\ell$ — number of points in the Schur p
 Root-of-unity order & plain italic & $r$ — the order of the primitive root of unity $q = e^{i\pi/r}$ at which $[r]_q$ vanishes and the representation category truncates (Verlinde / Reshetikhin–Turaev level); cyclotomic field $\mathbb{Q}(\zeta_r)$. Standard quantum-topology name. An \textbf{integer} ($r \in \mathbb{N}$), disambiguated from the generic-real / radius $r$ by its role as a subscript on $\zeta$ and argument of $[\,\cdot\,]_q$. Older text writes $\kappa$ for this; $\kappa$ is retained here for the chart-transition gluing scalar $z\,w = \kappa = q^{-1}$. \\
 Braid / Hecke generator indexing & subscripted $\sigma$ & Braid-group $B_n$ and Hecke $H_n(q)$ generators are \textbf{0-indexed}: $\sigma_0, \sigma_1, \ldots, \sigma_{n-2}$, matching the compute layer. This is the convention throughout §6 and the particle-interactions chapter. The braid relation is $\sigma_i \sigma_{i+1} \sigma_i =\allowbreak{} \sigma_{i+1} \sigma_i \sigma_{i+1}$ and far-commutation $\sigma_i \sigma_j =\allowbreak{} \sigma_j \sigma_i$ for $\lvert i - j\rvert \ge 2$. \textbf{Exception.} the electroweak-slot far-commutation obstruction (and the coupled Hoefsmit electroweak cell-content theorem) keeps \textbf{1-indexed} generators $\sigma_1, \sigma_3, \sigma_5$ (slots) / $\sigma_2, \sigma_4$ (inter-slot), because those indices are semantically tied to the physical strand-pairs 1–2, 3–4, 5–6 (the natural $\sigma_i \leftrightarrow$ strands $i, i{+}1$ reading) and the formal proof of the obstruction is stated in them; re-indexing would desynchronize the two statements without changing the mathematics. \\
 \refterm{hyperbolic-coordinate}{Hyperbolic coordinate} & plain italic & $o(q) = (q^2-1)/(q^2+1) = h/[2]$ — the Cayley coordinate of $Q = q^2$ on $\mathbb{G}_m$, bar-odd; $o = \tanh\lambda$ at real $q > 1$, with $\lambda = \ln q$ the rapidity. Law $(o+o')/(1+oo')$ (\hyperref[def:hyperbolic-coordinate-o]{definition}). $o$ tracks $Q = q^2$; $\hbar_q = 1 - q^{-1}$ tracks $q$. \textbf{Distinct} from the bare letter $o$ as an index or orbit label. \\
+Volume of a link & upright operator & $\operatorname{Vol}(L) =\allowbreak{} v_3 \lVert L \rVert$ — $v_3 = \operatorname{Cl}_2(\pi/3)$, the volume of the regular ideal tetrahedron, times the simplicial volume $\lVert L \rVert$ of the complement (\hyperref[thm:closed-braid-simplicial-volume]{closed braids}). For a hyperbolic link it is the hyperbolic volume (Gromov–Thurston \cite{gromov1982}); for a torus link it is $0$, by \hyperref[prop:torus-link-simplicial-volume-zero]{simplicial volume zero}. \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -127060,7 +127068,7 @@ With $x = qt$ and $f_k(t) = (qt; q)_k$ this reads $(1 -\allowbreak{} qt)\, f_k(q
 
 \begin{proposition}[{The level-seven ladder: three five-term instances give the three $\mathbb{Q}(\zeta_7)^{+}$ numerators, with the $7$ the determinant of the reflected system}]
   \label{prop:fivetwo-level-seven-ladder}
-  \blockannot[compiled]{prop:fivetwo-level-seven-ladder}{FiveTwoLevelSevenLadder.level_seven_ladder}{quantum-observable-universe/appendix-knot-stokes-data/fivetwo-level-seven-ladder.md}
+  \blockannot[drafted]{prop:fivetwo-level-seven-ladder}{FiveTwoLevelSevenLadder.level_seven_ladder}{quantum-observable-universe/appendix-knot-stokes-data/fivetwo-level-seven-ladder.md}
   \uses{prop:fivetwo-saddle-sum-rule}
 \emph{Let $R$ be a commutative ring, $L : R \to R$ an abstract
 function, and $L_1, w_2, q, r, s \in R$. Assume the four reflection relations}
@@ -127836,7 +127844,7 @@ The two are equal.
 \sectionannot{sec:mba-finite-duality}
 \begin{proposition}[{Farkas' lemma and Motzkin's transposition over an ordered commutative ring}]
   \label{prop:ordered-ring-farkas}
-  \blockannot[compiled]{prop:ordered-ring-farkas}{ToricConicOpt.OrderedRing.farkas_motzkin_every_item}{quantum-observable-universe/appendix-finite-duality/ordered-ring-farkas.md}
+  \blockannot[drafted]{prop:ordered-ring-farkas}{ToricConicOpt.OrderedRing.farkas_motzkin_every_item}{quantum-observable-universe/appendix-finite-duality/ordered-ring-farkas.md}
 Let $R$ be a linearly ordered commutative ring, let $\iota$ be a finite set, and write $a \cdot x =\allowbreak{} \sum_{k \in \iota} a_k x_k$ for $a, x \in R^\iota$.
 
 \begin{enumerate}
@@ -127851,9 +127859,9 @@ The same holds for a family $(a_i)_{i \in \kappa}$ indexed by any finite set $\k
 The proof never divides, so the lemma holds over $\mathbb{Z}$ and over any ordered subring of $\mathbb{R}$. The price is the factor $c$: over $\mathbb{Z}$, the vector $b = (1)$ lies in the cone generated by $a_1 = (2)$ only after scaling, $2b = 1 \cdot a_1$. As an immediate consequence, over an ordered field one divides by $c$ and recovers the usual statement, $b = \sum_i (u_i / c)\, a_i$. Part 2 is the strict form: some $x$ has every $p_j \cdot x > 0$ and every $h_v \cdot x = 0$, unless a nonzero non-negative combination of the $p_j$ is already a combination of the $h_v$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Farkas' lemma and Motzkin's transposition over an ordered commutative ring}]
+\begin{proof}[{Proof: Farkas' lemma and Motzkin's transposition over an ordered commutative ring}]
   \label{prf:ordered-ring-farkas}
-  \blockannot[compiled]{prf:ordered-ring-farkas}{ToricConicOpt.OrderedRing.farkas_motzkin_every_item}{quantum-observable-universe/appendix-finite-duality/ordered-ring-farkas-proof.md}
+  \blockannot[drafted]{prf:ordered-ring-farkas}{ToricConicOpt.OrderedRing.farkas_motzkin_every_item}{quantum-observable-universe/appendix-finite-duality/ordered-ring-farkas-proof.md}
   \uses{prop:ordered-ring-farkas}
 \emph{Part 1} is proved by induction on $n$, following Bartl \cite{bartl2012}. The idea is that a constraint which is not needed can be dropped, and a constraint which is needed can be removed by projecting onto its hyperplane.
 
@@ -127880,7 +127888,7 @@ that is $\sum_j u_j'\, p_j =\allowbreak{} \sum_v (u_v^-\allowbreak{} - u_v^+\all
 
 \begin{proposition}[{Weak duality for a standard-form linear program over an ordered commutative ring}]
   \label{prop:lp-weak-duality-ordered-ring}
-  \blockannot[compiled]{prop:lp-weak-duality-ordered-ring}{QOU.Optimization.lp_weak_duality}{quantum-observable-universe/appendix-finite-duality/lp-weak-duality-ordered-ring.md}
+  \blockannot[drafted]{prop:lp-weak-duality-ordered-ring}{QOU.Optimization.lp_weak_duality}{quantum-observable-universe/appendix-finite-duality/lp-weak-duality-ordered-ring.md}
 Let $R$ be a linearly ordered commutative ring, let $A \in R^{m \times n}$, $a \in R^m$ and $c \in R^n$, and consider the primal program
 \[
   \min\; c^{\top} x \quad\text{subject to}\quad A x = a, \quad x \ge 0,
@@ -128003,7 +128011,7 @@ Now let $x_0$ be feasible, and let $w$ be a lower bound for the objective on the
 
 \begin{proposition}[{Weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring}]
   \label{prop:sdp-weak-duality}
-  \blockannot[compiled]{prop:sdp-weak-duality}{MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality}{quantum-observable-universe/appendix-finite-duality/sdp-weak-duality.md}
+  \blockannot[drafted]{prop:sdp-weak-duality}{MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality}{quantum-observable-universe/appendix-finite-duality/sdp-weak-duality.md}
 Let $R$ be a linearly ordered commutative ring in which the product of two positive elements is positive, for instance $\mathbb{Z}$, $\mathbb{Q}$ or $\mathbb{R}$. Let $n, m$ be natural numbers, let $\langle Y, Z \rangle =\allowbreak{} \operatorname{tr}(Y Z)$ for $n \times n$ matrices over $R$, and call an $n \times n$ matrix $M$ positive semidefinite, $M \succeq 0$, when it is symmetric and $v^{\top} M v \ge 0$ for every $v \in R^n$. Fix $n \times n$ matrices $C, A_1, \ldots, A_m$ over $R$ and $b \in R^m$, and consider the primal program
 \[
   \min\; \langle C, X \rangle \quad\text{subject to}\quad \langle A_i, X \rangle = b_i \ (1 \le i \le m), \quad X \succeq 0,
@@ -128030,9 +128038,9 @@ Part 3 is a certificate, not an existence statement. It does not say that an opt
 Since the statement holds over $\mathbb{Q}$ and over $\mathbb{Z}$, a certificate with rational or integral entries is checked in exact arithmetic, without any reference to the real numbers.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring}]
+\begin{proof}[{Proof: weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring}]
   \label{prf:sdp-weak-duality}
-  \blockannot[compiled]{prf:sdp-weak-duality}{MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality}{quantum-observable-universe/appendix-finite-duality/sdp-weak-duality-proof.md}
+  \blockannot[drafted]{prf:sdp-weak-duality}{MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality}{quantum-observable-universe/appendix-finite-duality/sdp-weak-duality-proof.md}
   \uses{prop:sdp-weak-duality}
 \emph{Part 1.} The idea is to complete squares, and to do it without dividing. This removes the rows of $S$ one after the other. Two facts about a matrix $M \succeq 0$ and an index $a$ are needed. Write $d = M_{aa}$; it is the value of the form at the basis vector $e_a$, so $d \ge 0$.
 
@@ -128065,7 +128073,7 @@ The third equality is the dual constraint solved for $\sum_i y_i A_i$. By part 1
 
 \begin{proposition}[{The Lagrangian dual function of a finite candidate set over an ordered ring: concavity, supergradients and a Polyak-type step}]
   \label{prop:lagrangian-dual-function}
-  \blockannot[compiled]{prop:lagrangian-dual-function}{QOU.Optimization.LagrangianCollisionFlow.lagrangian_dual_function}{quantum-observable-universe/appendix-finite-duality/lagrangian-dual-function.md}
+  \blockannot[drafted]{prop:lagrangian-dual-function}{QOU.Optimization.LagrangianCollisionFlow.lagrangian_dual_function}{quantum-observable-universe/appendix-finite-duality/lagrangian-dual-function.md}
 Let $K$ be a linearly ordered commutative ring, let $m$ be a natural number, write $u \cdot v = \sum_{k=1}^{m} u_k v_k$ for $u, v \in K^m$, and let $\iota$ be a finite nonempty set. Fix costs $c_i \in K$ and vectors $x_i \in K^m$ for $i \in \iota$, and define the \emph{dual function}
 \[
   g(\mu) = \min_{i \in \iota}\, \bigl( c_i - \mu \cdot x_i \bigr), \qquad \mu \in K^m .
@@ -128094,9 +128102,9 @@ Then $(\mu +\allowbreak{} s d -\allowbreak{} \mu^\star) \cdot (\mu +\allowbreak{
 Part 4 says that a step from $\mu$ along the negative of the vector of an active index moves strictly closer, in the squared Euclidean form, to $\mu^\star$ whenever the step length $s$ is small against the gain $g(\mu^\star) - g(\mu)$ in the stated sense; it follows at once that the hypothesis forces $g(\mu^\star) > g(\mu)$, since $s\,(d \cdot d) \ge 0$. On $\mathcal{C}_i$ the index $i$ is the only active one, which follows at once from the definition of the cell together with part 5.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): the Lagrangian dual function of a finite candidate set over an ordered ring}]
+\begin{proof}[{Proof: the Lagrangian dual function of a finite candidate set over an ordered ring}]
   \label{prf:lagrangian-dual-function}
-  \blockannot[compiled]{prf:lagrangian-dual-function}{QOU.Optimization.LagrangianCollisionFlow.lagrangian_dual_function}{quantum-observable-universe/appendix-finite-duality/lagrangian-dual-function-proof.md}
+  \blockannot[drafted]{prf:lagrangian-dual-function}{QOU.Optimization.LagrangianCollisionFlow.lagrangian_dual_function}{quantum-observable-universe/appendix-finite-duality/lagrangian-dual-function-proof.md}
   \uses{prop:lagrangian-dual-function}
 Everything rests on one observation: $g$ is the minimum of the finitely many affine functions $\ell_i(\mu) = c_i - \mu \cdot x_i$, so it lies below each of them and touches one of them at every point.
 
@@ -128371,7 +128379,7 @@ whose difference is $2e$: the two reactants $(2,3)$ each carry one pair. The ter
 
 \begin{proposition}[{Cascades of improving moves terminate under a potential, and synchronous local updates have a light cone}]
   \label{prop:cascade-termination-light-cone}
-  \blockannot[compiled]{prop:cascade-termination-light-cone}{QOU.Optimization.ChainReaction.cascade_termination_light_cone}{quantum-observable-universe/appendix-finite-duality/cascade-termination-light-cone.md}
+  \blockannot[drafted]{prop:cascade-termination-light-cone}{QOU.Optimization.ChainReaction.cascade_termination_light_cone}{quantum-observable-universe/appendix-finite-duality/cascade-termination-light-cone.md}
 Let $S$ be a set and let $\to$ be a binary relation on $S$, read as "an improving move". Call $s \in S$ \emph{stable} if there is no $t$ with $s \to t$. Let $E : S \to \mathbb{N}$ be a \emph{potential}: $s \to t$ implies $E(t) < E(s)$.
 
 \begin{enumerate}
@@ -128392,9 +128400,9 @@ Let $S$ be a set and let $\to$ be a binary relation on $S$, read as "an improvin
 In parts 1 to 5 nothing is assumed about $S$, $I$ or $A$: no finiteness, order or ring structure. In part 4, $R_t(D)$ is the set of indices joined to $D$ by a walk of exactly $t$ steps of $\sim$; when $\sim$ is reflexive it is the set of indices within $t$ steps of $D$. In part 6 finiteness is needed: on $\mathbb{N} \cup \{\infty\}$ with the moves $\infty \to n$ and $n + 1 \to n$ no cascade returns, but $E(\infty)$ would have to be larger than every $E(n) \ge n$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): cascades of improving moves terminate under a potential, and synchronous local updates have a light cone}]
+\begin{proof}[{Proof: cascades of improving moves terminate under a potential, and synchronous local updates have a light cone}]
   \label{prf:cascade-termination-light-cone}
-  \blockannot[compiled]{prf:cascade-termination-light-cone}{QOU.Optimization.ChainReaction.cascade_termination_light_cone}{quantum-observable-universe/appendix-finite-duality/cascade-termination-light-cone-proof.md}
+  \blockannot[drafted]{prf:cascade-termination-light-cone}{QOU.Optimization.ChainReaction.cascade_termination_light_cone}{quantum-observable-universe/appendix-finite-duality/cascade-termination-light-cone-proof.md}
   \uses{prop:cascade-termination-light-cone}
 \emph{Part 1} is a strong induction on the value of the potential. Suppose every state of potential less than $n$ reaches a stable state, and let $E(s) = n$. If $s$ is stable, the empty cascade ($k = 0$) works. Otherwise there is a move $s \to u$, and $E(u) < E(s) = n$ because $E$ is a potential. By the induction hypothesis $u$ reaches a stable state $t$, and putting the move $s \to u$ in front of that cascade gives a cascade from $s$ to $t$. Since every state has some natural-number potential, this covers every $s$. The induction is well founded precisely because $E$ takes values in $\mathbb{N}$, where there is no infinite strictly decreasing sequence; a potential with values in an ordered ring such as $\mathbb{Z}$ or $\mathbb{Q}$ would not do.
 
