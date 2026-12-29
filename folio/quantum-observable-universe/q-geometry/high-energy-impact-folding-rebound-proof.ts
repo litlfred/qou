@@ -7,7 +7,7 @@ export default proof({
   uses: [
     "prop:high-energy-impact-folding-rebound",
   ],
-  lean: { ref: "qou:QOU.QuantumNetworks.pleating_stiffening_and_rebound_statement" },
+  lean: { ref: "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound" },
   authorNotes: [
     {
       kind: "status",

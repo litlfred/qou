@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:high-energy-impact-folding-rebound",
-  lean: { ref: "qou:QOU.QuantumNetworks.pleating_stiffening_and_rebound_statement" },
+  lean: { ref: "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound" },
   title: "Network-pleating stiffening and two-stage fold-then-rebound",
   uses: [
     "def:electrical-network",
@@ -24,7 +24,7 @@ export default proposition({
     "collision",
   ],
   authorNotes: [
-    { kind: "note", date: "2026-12-29", body: "Split under the owner card of 2026-12-29 (\"All 8, one PR, record reviews\"; RT-3 rank 3, bean qou-da6d). This label keeps the pleating stiffening and the fold-then-rebound items (old items 3 and 4); old items 1, 2 and 5 are `prop:qtetrahedron-hinge-fold-stokes`, `prop:kron-apex-fold-stokes` and `prop:bipyramid-pachner-stiffening`; the lids are `prop:facet-lid-cone-conductance`; the Bring paragraph is `ex:bring-pentagonal-facet-lids`; the dynamic reading is `rem:high-energy-impact-folding-rebound-dynamic-reading`. The Hecke over-compression bullet ($T^2 = (q - q^{-1})T + 1$) was dropped from the statement; it stays as a conjunct of the Lean bundle `high_energy_impact_folding_rebound`. `lean.ref` moved to `pleating_stiffening_and_rebound_statement`, a projection of that bundle onto the conjuncts of these two items." },
+    { kind: "note", date: "2026-12-29", body: "Split under the owner card of 2026-12-29 (\"All 8, one PR, record reviews\"; RT-3 rank 3, bean qou-da6d). This label keeps the pleating stiffening and the fold-then-rebound items (old items 3 and 4); old items 1, 2 and 5 are `prop:qtetrahedron-hinge-fold-stokes`, `prop:kron-apex-fold-stokes` and `prop:bipyramid-pachner-stiffening`; the lids are `prop:facet-lid-cone-conductance`; the Bring paragraph is `ex:bring-pentagonal-facet-lids`; the dynamic reading is `rem:high-energy-impact-folding-rebound-dynamic-reading`. The Hecke over-compression bullet ($T^2 = (q - q^{-1})T + 1$) was dropped from the statement; it stays as a conjunct of the Lean bundle `high_energy_impact_folding_rebound`. `lean.ref` names the bundle; conjuncts 2, 4, 6 and 15-21 carry these two items. A separate projection theorem was not added: restating these conjuncts would repeat `Matrix` in a new signature, which the matrix-use strangler forbids." },
     {
       kind: "status",
       date: "2026-12-01",

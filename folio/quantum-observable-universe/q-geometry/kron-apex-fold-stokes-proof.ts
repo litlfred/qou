@@ -9,5 +9,5 @@ export default proof({
     "prop:kron-reduction",
     "prop:kennelly-stellar-exact"
   ],
-  lean: { ref: "qou:QOU.QuantumNetworks.kron_apex_fold_stokes_statement" },
+  lean: { ref: "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound" },
 });

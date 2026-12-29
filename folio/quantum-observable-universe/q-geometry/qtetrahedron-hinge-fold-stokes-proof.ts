@@ -7,5 +7,5 @@ export default proof({
   uses: [
     "prop:qtetrahedron-hinge-fold-stokes"
   ],
-  lean: { ref: "qou:QOU.QuantumNetworks.qtetrahedron_hinge_fold_stokes_statement" },
+  lean: { ref: "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound" },
 });
