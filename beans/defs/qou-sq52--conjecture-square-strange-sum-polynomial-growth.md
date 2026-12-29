@@ -329,4 +329,4 @@ f is analytic on R, and (1/2i)∮ f·i ds = 0, so
 **Result.** |S_N| ≤ C·N², with C absolute. With qou-kzs1 (|K_N| ≤ 4N², in Lean), this gives polynomial bounds for |F(1)| = |S|/N² and
 |F(ζ)| = |K|/N², i.e. the 5₂ boundary lemma, on paper.
 Analytic inputs: D1–D4 (standard double-sine facts; reference Kurokawa–Koyama, Forum Math. 15 (2003)), the residue theorem, and
-Phragmén–Lindelöf. There is no empirical input. qou-sq52 moves to "proved on paper"; whether to formalize is Carl's call (math PR needs his tap).
+Phragmén–Lindelöf. There is no empirical input. Status: proof drafted, PENDING an independent referee read; qou-sq52 is not yet marked proved.
