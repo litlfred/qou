@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T18:23:14.083339+00:00",
-  "commitSha": "840f7c6da953f94945605404474d6fd221c26915",
+  "computedAt": "2026-12-29T18:46:17.860883+00:00",
+  "commitSha": "ab2d370fc900dc7591621b73c653c9c7e84319fb",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_10_polynomial_defects_zero",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 12,
   "computation": "qou-substrate-chiral-anomaly-and-michel-bridge",
   "scriptFile": "qou_substrate_chiral_anomaly_and_michel_bridge_probe.py",
   "scriptHash": "03519cc22de5",
@@ -102,7 +102,7 @@
     "flint_dps": 115,
     "mpmath_dps": 110,
     "output_dps": 85,
-    "duration_ms": 124,
+    "duration_ms": 156,
     "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
   },
   "data": {

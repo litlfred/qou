@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T18:11:37.541790+00:00",
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "computedAt": "2026-12-29T18:46:19.812407+00:00",
+  "commitSha": "ab2d370fc900dc7591621b73c653c9c7e84319fb",
   "assertions": [
     {
       "name": "sympy_exact_eleven_frontier_identities",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 10,
   "computation": "ftable-master-frontier-certificate",
   "scriptFile": "ftable_master_frontier_probe.py",
   "scriptHash": "b9a7e5e5a8da",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptCommitSha": "840f7c6da953f94945605404474d6fd221c26915",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -206,7 +206,7 @@
           "exists": true,
           "allPassed": true,
           "shaMatch": true,
-          "assertionCount": 20
+          "assertionCount": 21
         },
         {
           "path": "computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json",
