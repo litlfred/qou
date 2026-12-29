@@ -48,6 +48,6 @@ is a map of comodules, it is injective because the four generators are linearly 
 
 It has no nonzero invariant vector. By (2) the braiding is multiplication by $s$ on $\mathrm{Ad}$. The balancing identity gives $T$ there: $s^2$ from the square of the braiding and $s^6$ from the two copies of $V$, so $s^8 = q^4$. An invariant vector $x$ is the image of a map from the unit object, where $T$ is $1$. The time operator is natural, so $q^4 x = x$, and $x = 0$ because $q^4 - 1$ is a unit.
 
-**The vacuum algebra (axiom N0).** The transcribed [vacuum algebra](#def:fundamental-object) is the free algebra on two generators $x_0, x_1$ modulo the one relation $\eta = 0$, that is, $x_1 x_0 = q^{-1} x_0 x_1$. This is the quantum plane, an iterated skew polynomial ring over $R$, and it is Noetherian because $R$ is.
+**The vacuum algebra (axiom N0).** The transcribed [vacuum algebra](#def:fundamental-object) is the free algebra on two generators $x_0, x_1$ modulo the one relation $\eta = 0$, that is, $x_1 x_0 = q^{-1} x_0 x_1$. This is the quantum plane, an iterated skew polynomial ring over $R$, and it is Noetherian because $R$ is. The fibre of $V$ has rank two, so all other vacuum rings of $V$ are [Noetherian as well](#prop:fundamental-strand-degree).
 
 This proves item 2. For $R = \mathbb{Q}$ and $s = 2$, every $4^n - 1$ is a nonzero rational number. $\square$

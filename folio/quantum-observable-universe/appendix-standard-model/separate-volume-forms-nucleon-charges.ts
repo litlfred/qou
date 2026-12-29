@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:separate-volume-forms-nucleon-charges",
   title: "Two separate volume forms allow no neutral neutron beside a charged proton",
-  lean: { ref: "qou:QOU.EightfoldWay.ChargeVersusVolumeForms.neutron_neutral_iff" },
+  lean: { ref: "qou:QOU.EightfoldWay.ChargeVersusVolumeForms.separate_volume_forms" },
   uses: ["def:quantum-observable-universe", "def:flavoured-quantum-observable-universe", "prop:neutral-lepton-fixes-charges"],
   tags: ["standard-model", "hypercharge", "volume-form", "exclusion"],
   authorNotes: [

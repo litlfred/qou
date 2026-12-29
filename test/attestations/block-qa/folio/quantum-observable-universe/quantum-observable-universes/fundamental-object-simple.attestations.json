@@ -55,6 +55,38 @@
         },
         "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
         "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. fundamental_object_simple has the page's hypotheses and both conclusions; coefficient comparison checked. V_0 renamed V_f afterwards, as the reviewer asked."
+      },
+      {
+        "field_hash": {
+          "md": "c0fb50fb6d92",
+          "ts": "99aa785c9b41",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank5-6a-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "0578a1a958711427c84c3ed3040616ab553c8f82",
+        "evidence": "Only the history phrase 'the former named choice N68' was removed; the statement (V_f simple when its braiding is a multiple of c_q) is unchanged and matches fundamental_object_simple."
+      },
+      {
+        "field_hash": {
+          "md": "2f8678f499e3",
+          "ts": "99aa785c9b41",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank5-6a-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "6057c1ff4fcaf60ade663adcd5cd4db98566b663",
+        "evidence": "After merging main: only the history phrase 'the former named choice N68' was removed; the statement matches fundamental_object_simple."
       }
     ]
   }

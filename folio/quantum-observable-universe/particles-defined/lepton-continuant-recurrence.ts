@@ -4,6 +4,7 @@ export default proposition({
   label: "prop:lepton-continuant-recurrence",
   title:
     "Continuant recurrence for the lepton tower $T_{2,n}$",
+  cites: ["singh1985"],
   tags: [
     "lepton",
     "torus-knot",

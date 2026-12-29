@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:exchange-statistics-at-one",
+  cites: ["bose1924"],
   renamedFrom: ["conj:kazhdan-lusztig-classical-limit"],
   title: "Bose and Fermi exchange as the one-dimensional representations of the Hecke algebra at $q = 1$",
   proofs: ["prf:exchange-statistics-at-one"],

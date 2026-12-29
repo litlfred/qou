@@ -11,6 +11,6 @@ export default definition({
   title: "Polygonal links and link types",
   defines: ["polygonal-link", "link-type"],
   lean: { ref: "qou:QOU.MathlibExt.PL.PolygonalLinkType" },
-  cites: ["lickorish1997", "rolfsen"],
+  cites: ["lickorish1997", "rolfsen", "reidemeister1927", "alexander-briggs1927"],
   tags: ["link-type", "polygonal-link", "pl-topology", "delta-move", "ambient-isotopy"],
 });

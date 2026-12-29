@@ -8,7 +8,7 @@ export default proposition({
   },
   title:
     "Second-order shape factors of a quadrupole-deformed drop: volume, surface and Coulomb",
-  cites: ["bohr-wheeler1939", "hasse-myers1988", "jackson1999"],
+  cites: ["bohr-wheeler1939", "hasse-myers1988", "jackson1999", "meitner-frisch1939"],
   proofs: ["prf:bohr-wheeler-quadrupole-shape-factors"],
   tags: [
     "liquid-drop",

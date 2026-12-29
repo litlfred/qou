@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/rem-qvalue-observation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+  "cites": [
+    "references/shen1988"
+  ],
   "tags": [
     "spectral-decomposition",
     "q-value",

@@ -12,8 +12,9 @@
   ],
   "label": "ident:bring-a4-seesaw-pmns-weinberg-lock",
   "kind": "identification",
-  "title": "Hecke-read full-twist Majorana condensate with Type-I seesaw for $\\Lambda^0 K^5$, and Bring-$A_4$ trimaximal ($\\mathrm{TM}_2$) PMNS column",
+  "title": "Hecke-read full-twist Majorana condensate with Type-I seesaw for $\\Lambda^0 K^5$, and Bring-$A_4$ trimaximal ($\\mathrm{TM}_2$) neutrino-side column",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
     "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
     "papers/quantum-observable-universe/blocks/ident-electroweak-vev-fixed-point",
