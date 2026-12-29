@@ -175,3 +175,7 @@ PR 21550 merged: 12 rank-3 overclaims fixed (5 trivial marks, 4 narrowed, 1 cond
 
 ## 2026-12-29 18:52Z — ranks 5 and 6A merged
 PR 21569 merged: 5 trivial marks (flavour-colour-object-gates-blind, qou-exists-axiom-3, frobenius-form-scale-free, markov-block-measure, gm-formal-group-law), twisted-centre wrapper note (ref kept: proved-result audit needs a theorem), N68 history wording removed, Ocneanu sentence corrected at z_D, Lean qInt2Sq -> qInt2AtSq. Not marked (real Lean): primitive-braid-rep-conductor-seven, twisted-induction-coinduction, markov-theorem. Rest of 6A was fixed on main (e20d384274). Left: rank-3 W table (passes 4-9) and 5 single rank-3 items, 6B, 6C, leftover rank-4 skein / geometric [n]_q.
+
+
+## 2026-12-29 20:13Z — ranks 6B and 6C merged
+PR 21600 merged: measured values moved out of neutron-qvalue-symbolic and content-keyed-interface-refuted (new remarks rem:neutron-qvalue-comparison, rem:content-keyed-interface-boundness-data); 8 corpus-decided corrections (wenzl-bridge-ribbon-trace, pure-gauge-pairing-zero-modes, oq-su2-coend, uqsl3-colour-casimir, lattice-green-function-decay, knot-holonomy-self-dual-routes, cusped-ideal-simplicial-norm, qbeta-delta-tau-surrogate-taylor-coefficients) plus tau^-1 note. Left: rank-3 W table (passes 4-9) and single items (aomega-fourone-dt-count, trace-ratio-observable, shell-filling-exchange, quantum-ideal-gas-law, p51/p52 arithmetic-step), leftover rank-4 skein / geometric [n]_q.
