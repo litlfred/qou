@@ -2401,7 +2401,7 @@
 | [ex:benzene-ring](#ex:benzene-ring) | Benzene as a molecular Hopf ring $\mathrm{C}_6$ | Ch 27 | — |
 | [ex:benzene-symmetric-projector](#ex:benzene-symmetric-projector) | Benzene as the assembly projector $e_{(2,2,2),(6)}$ | Ch 26 | — |
 | [ex:birthday-grading-aether](#ex:birthday-grading-aether) | Birthday of the aether deformation parameters $c_q$, $\hbar_q$, $d_H(q)$ at $q = 1 + \varepsilon$ | Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations | — |
-| [ex:braid-group-su2](#ex:braid-group-su2) | Braid group action on $\mathbb{C}^2 \otimes \mathbb{C}^2$ | Ch 7 | — |
+| [ex:braid-group-su2](#ex:braid-group-su2) | Braid group action on $\mathbb{C}^2 \otimes \mathbb{C}^2$ | Ch 7 | [`QOU.Braiding.SpinHalf.spin_half_braiding_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.SpinHalfBraiding/QOU.Braiding.SpinHalf.spin_half_braiding_every_item) |
 | [ex:brane-boundary-su2](#ex:brane-boundary-su2) | Brane boundary for $\mathrm{SU}(2)$ | Ch 6 | — |
 | [ex:recursive-brane-tower-su2](#ex:recursive-brane-tower-su2) | Brane tower for $\mathrm{SU}(2)$ | Ch 6 | [`QOU.BraidKnot.SU2PeterWeyl.brane_tower_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.BraneTowerSU2/QOU.BraidKnot.SU2PeterWeyl.brane_tower_every_item) |
 | [ex:archimedean-yekutieli](#ex:archimedean-yekutieli) | Bring's surface and $q$-flatness obstructions | Ch 10 | — |

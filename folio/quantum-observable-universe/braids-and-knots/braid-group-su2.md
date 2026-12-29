@@ -15,8 +15,13 @@ $$
   \end{pmatrix}.
 $$
 
-The tensor product decomposes into irreducible modules $V \otimes V =  \mathrm{Sym}^2_q(V) \oplus \Lambda^2_q(V)$. The symmetric (spin-1) part has dimension 3, spanned by $e_1 \otimes e_1$, $q^{-1/2} e_1 \otimes e_2 + q^{1/2} e_2 \otimes e_1$, and $e_2 \otimes e_2$. The antisymmetric (spin-0) part has dimension 1, spanned by $q^{1/2} e_1 \otimes e_2 - q^{-1/2} e_2 \otimes e_1$.
+Suppose that $[2]_q = q + q^{-1}$ is invertible, which holds for every $q > 0$. Then $V \otimes V = \mathrm{Sym}^2_q(V) \oplus \Lambda^2_q(V)$, and the braiding acts on each summand as a scalar:
 
-On each summand, the braiding $\sigma$ acts as a scalar. It acts as $q$ on the symmetric part (attractive/binding) and as $-q^{-1}$ on the antisymmetric part (repulsive). These are exactly the eigenvalues of the Iwahori--Hecke algebra generator $\sigma$, satisfying the Hecke relation $(\sigma - q)(\sigma + q^{-1}) = 0$.
+- On $\mathrm{Sym}^2_q(V)$ (spin $1$, attractive/binding) it acts as $q$. This part has dimension $3$, with the basis $e_1 \otimes e_1$, $\;q\, e_1 \otimes e_2 + e_2 \otimes e_1$, $\;e_2 \otimes e_2$.
+- On $\Lambda^2_q(V)$ (spin $0$, repulsive) it acts as $-q^{-1}$. This part has dimension $1$, with the basis $e_1 \otimes e_2 - q\, e_2 \otimes e_1$.
 
-The braid group $B_3$ acts on $V^{\otimes 3}$ by letting $\sigma_i$ braid the $i$-th and $(i+1)$-th factors using $R$. On $V \otimes V$, this representation factors through the Hecke algebra $H_2(R, q)$, meaning every braid word in $B_2$ reduces to a polynomial in $\sigma$.
+To see this, write $w = \sum_{i,j} w_{ij}\, e_i \otimes e_j$. Comparing coefficients, $\sigma(w) = q w$ says that $w_{21} = q^{-1} w_{12}$, and $\sigma(w) = -q^{-1} w$ says that $w_{21} = -q\, w_{12}$ and $w_{11} = w_{22} = 0$. The two scalars are the roots of the Hecke relation $(\sigma - q)(\sigma + q^{-1}) = 0$. This relation makes $\sigma(w) + q^{-1} w$ and $q w - \sigma(w)$ eigenvectors, and their sum is $[2]_q\, w$. So every $w$ is a sum of the two kinds once $[2]_q$ can be divided by. If $[2]_q$ is not invertible, $e_1 \otimes e_2$ is not such a sum.
+
+Both summands are modules of $\mathcal{U}_q(\mathfrak{su}(2))$, because the braiding commutes with the coproducts of $E$, $F$ and $K$. The generators $E$ and $F$ send $e_1 \otimes e_2 - q\, e_2 \otimes e_1$ to $0$. On the symmetric part $E$ sends $e_1 \otimes e_1$ to a nonzero multiple of $q\, e_1 \otimes e_2 + e_2 \otimes e_1$, and that vector to $(q^2 + 1)\, e_2 \otimes e_2$, and $F$ goes back. So over a field with $q^2 \neq -1$ the symmetric part has no proper nonzero submodule.
+
+The braid group $B_n$ acts on $V^{\otimes n}$ by letting $\sigma_i$ braid the $i$-th and $(i+1)$-th factors using $R$; for $n = 3$ this is the action of $B_3$ on $V^{\otimes 3}$. By the Hecke relation the action factors through the Hecke algebra $H_n(R, q)$. For $n = 2$ this means that every braid word acts as $a + b\,\sigma$ with $a, b$ polynomials in $q$ and $q^{-1}$.
