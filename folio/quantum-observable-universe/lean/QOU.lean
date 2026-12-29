@@ -6753,7 +6753,6 @@ import QOU.StandardModel.PhotonModeNorm
 import QOU.StandardModel.PrescribedCurrentEmission
 import QOU.StandardModel.QuadraticExtensionTriplet
 import QOU.StandardModel.LabelTradingOneSkein
-import QOU.StandardModel.SeriesRatioError
 import QOU.StandardModel.StrandOrderMixingAngle
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
@@ -6927,6 +6926,7 @@ import QOU.StandardModel.TwoStageWeinbergThreeStageRG
 import QOU.StandardModel.TwoStageWeinbergThresholdRG
 import QOU.StandardModel.TypeBFoldingChiralityObstruction
 import QOU.StandardModel.TypeBMuonEquipartitionDischarge
+import QOU.StandardModel.UniformLoopBound
 import QOU.StandardModel.UpWordHolonomy
 import QOU.StandardModel.UqGl5KleinGroupAndPremiseBAuditBridge
 import QOU.StandardModel.VacuumMagneticVertex
@@ -16835,8 +16835,6 @@ import QOU.Transcendental.StandardModel.AnomalousMomentIntegral
 import QOU.Transcendental.StandardModel.ChargedLoopBound
 import QOU.Transcendental.StandardModel.ChargedLoopTwoSided
 import QOU.Transcendental.StandardModel.ComptonHelicityAngular
-import QOU.Transcendental.StandardModel.CurrentSumError
-import QOU.Transcendental.StandardModel.DressedLoopBound
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal
 import QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal.ProtonBox
@@ -16888,7 +16886,6 @@ import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
 import QOU.Transcendental.StandardModel.SpinorLoopCeiling
 import QOU.Transcendental.StandardModel.StrongCPWritheCancellationAndStringTension
 import QOU.Transcendental.StandardModel.Su3Su2U1Z6ComplexGroupIso
-import QOU.Transcendental.StandardModel.UniformLoopBound
 import QOU.Transcendental.StandardModel.WeinbergAngleRgRunningReal
 import QOU.Transcendental.StieltjesCompactDeterminacy
 import QOU.Transcendental.StieltjesCompactDeterminacy.AeMemIccOfHasStieltjesMoments

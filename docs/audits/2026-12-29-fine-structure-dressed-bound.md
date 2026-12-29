@@ -2,6 +2,8 @@
 
 Follows `2026-12-29-fine-structure-uniform-bound.md` and uses its setting: open box of any size, weight `exp(-V)`, `V = -Σ_J w_J cos(J·A)`, photon of covariance `t·1`, `g = ‖Σ|w_J| J Jᵀ‖`, `s = t g`. Coordinator's request, 21:55Z.
 
+**Where the Lean is.** General lemmas: `MathlibContrib` in litlfred/mathlib4 (`Algebra.BigOperators.SeriesRatioError`, `Analysis.SpecialFunctions.ExpSumError`, `Analysis.SpecialFunctions.CosAverageBounds`, `Analysis.Convex.ReferenceJensen`). Statements about the response: `QOU.StandardModel.UniformLoopBound`.
+
 ## 1. The split
 
     P = D_t(b) + rest,    D_t(b) = Σ_J w_J (J·b)² exp(-t|J|²/2).
@@ -17,8 +19,8 @@ In `D_t` every loop is damped by the photon it exchanges with itself. That dampi
 *Why.* `P = Σ_J w_J (J·b)² <cos J·A> - Var(b·∇V)`.
 
 1. The variance lies between 0 and `t/(1-s) <|Hess V b|²> ≤ t g²/(1-s) = s g/(1-s)` (Brascamp-Lieb).
-2. The flux `x = J·A` alone has an even density `f` with `(1-s)/(t|J|²) ≤ -(log f)'' ≤ (1+s)/(t|J|²)`: the lower side is Prékopa's theorem, the upper side holds because integrating out the other directions only takes a variance off the second derivative. So `f(x)/f(0)` lies between two Gaussians, and `f ≥ r γ` with `γ` the Gaussian of variance `t|J|²/(1+s)` and `r = √((1-s)/(1+s)) ≥ 1-s` (Lean: `mass_defect`). What is left of `f` has mass `1-r ≤ s`.
-3. Hence `|<cos J·A> - exp(-t|J|²/2)| ≤ 2s` for **every** loop, however long (Lean: `exp_defect`, `cos_average_close`). Summing with the weights costs `2 s g`.
+2. The flux `x = J·A` alone has an even density `f` with `(1-s)/(t|J|²) ≤ -(log f)'' ≤ (1+s)/(t|J|²)`: the lower side is Prékopa's theorem, the upper side holds because integrating out the other directions only takes a variance off the second derivative. So `f(x)/f(0)` lies between two Gaussians, and `f ≥ r γ` with `γ` the Gaussian of variance `t|J|²/(1+s)` and `r = √((1-s)/(1+s)) ≥ 1-s` (Lean: `one_sub_le_sqrt_ratio`). What is left of `f` has mass `1-r ≤ s`.
+3. Hence `|<cos J·A> - exp(-t|J|²/2)| ≤ 2s` for **every** loop, however long (Lean: `exp_neg_div_sub_le`, `cos_average_close`). Summing with the weights costs `2 s g`.
 4. For spinless strands `<cos J·A> ≥ exp(-t|J|²/2)`, because the current weights are positive, so the lower side only pays the variance. ∎
 
 Assembly in Lean: `dressed_loop_bound`, with the conclusions of steps 1 and 2 as hypotheses. The error is of size `t g²`, two loops exchanging one photon, and is not multiplied by the length of the loops. That is the gain over cutting the series in `t`.

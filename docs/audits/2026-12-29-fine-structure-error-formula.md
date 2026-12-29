@@ -2,6 +2,8 @@
 
 **Question** (owner, 2026-12-29 21:32Z): "exact formula for error bound?" Follows [PR 21611](https://github.com/litlfred/qou/pull/21611), which holds the bounds themselves.
 
+**Where the Lean is.** General lemmas: `MathlibContrib` in litlfred/mathlib4 (`Algebra.BigOperators.SeriesRatioError`, `Analysis.SpecialFunctions.ExpSumError`, `Analysis.SpecialFunctions.CosAverageBounds`, `Analysis.Convex.ReferenceJensen`). Statements about the response: `QOU.StandardModel.UniformLoopBound`.
+
 ## Setting
 
 A finite lattice gives the averaged vacuum weight as a sum over currents `j`, with weights `c_j` of either sign and damping `Q_j ≥ 0`:
