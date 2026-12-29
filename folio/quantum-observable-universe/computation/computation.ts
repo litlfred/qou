@@ -92,6 +92,8 @@ export default chapter({
         "confinement-sdp",
         "confinement-sdp-proof",
         "confinement-sdp-remarks",
+        "block-split-dual-lift",
+        "block-split-dual-lift-proof",
         "collision-height-sdp-certificate",
         "confinement-categorical",
         "confinement-categorical-proof",
