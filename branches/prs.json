@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T20:37:35Z",
- "generatedBy": "preview-index.yml run 52608577584",
+ "generatedAt": "2026-12-29T20:40:43Z",
+ "generatedBy": "preview-index.yml run 52609086442",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -120,21 +120,6 @@
    "createdAt": "2026-12-29T09:51:03Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21604,
-   "title": "pairing: Pauli switch matches the odd-odd pn residual in all six cells (preregistered)",
-   "stage": "ready",
-   "labels": [],
-   "head": "f8f5c176409954bdd3827511e8ecfb599041165b",
-   "branch": "claude/project-thread-v5ngsy",
-   "updatedAt": "2026-12-29T20:24:54Z",
-   "createdAt": "2026-12-29T20:24:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXTWsFp8iPtA6M7vUMsxkhQ"
-   }
   },
   {
    "number": 21602,
