@@ -1,4 +1,7 @@
 {
+ "q0Anchor": "muon",
+ "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
+ "q0AnchorReason": "ideal CAL-2 layer: q is solved from the CODATA 2022 m_mu/m_e, the canonical muon pin; the subject is the proton identity at that pin",
  "prereg": "computations/proton_twelve/qanalog-of-twelve.prereg.md",
  "inputs": {
   "m_p_over_m_e": "1836.152673426",

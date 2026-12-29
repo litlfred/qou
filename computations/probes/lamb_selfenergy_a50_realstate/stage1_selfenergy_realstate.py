@@ -23,6 +23,7 @@ exactly, by s = S0 + v^2 and v = y/(1-y); with w = 1 - y and S = S0 w^2 + y^2,
 which is analytic on [0, 1], so there is no cut-off and no tail to estimate.
 """
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402
 from flint import acb, arb, ctx
 
 ctx.dps = 50
@@ -97,6 +98,7 @@ def main():
            "rows": rows, "worst_gap_bound": worst.str(3, radius=False),
            "P1_held": bool(held and worst < arb("1e-30"))}
     print(json.dumps(out, indent=1))
+    out = q0_stamped(out, "independent", "pure QED check (electron self-energy and vacuum-polarisation dispersion); no q-deformation and no read of the q0 pin")
     with open(__file__.replace(".py", ".witness.json"), "w") as fh:
         json.dump(out, fh, indent=1)
 

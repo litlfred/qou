@@ -13,6 +13,7 @@ Test: R(x) = (x/pi) Int_0^inf dt Im R(-t + i0) / (t (t + x)).
 mpmath only, 30 digits; tail t > 1e7 by the asymptote Im R -> -pi/3.
 """
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import mpmath as mp
 from qou_substrate._witness_io import _mpf_strict_json_default
 
@@ -71,6 +72,7 @@ def main():
            "asymptote_im_at_t=1e6": mp.nstr(im_cut(mp.mpf(10) ** 6), 12),
            "single_subtraction_suffices": bool(worst < mp.mpf("1e-10"))}
     print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+    out = q0_stamped(out, "independent", "pure QED check (electron self-energy and vacuum-polarisation dispersion); no q-deformation and no read of the q0 pin")
     with open(__file__.replace(".py", ".witness.json"), "w") as fh:
         json.dump(out, fh, indent=1, default=_mpf_strict_json_default)
 

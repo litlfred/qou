@@ -41,5 +41,12 @@
   }
  ],
  "worst_gap_bound": "2.83e-41",
- "P1_held": true
+ "P1_held": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure QED check (electron self-energy and vacuum-polarisation dispersion); no q-deformation and no read of the q0 pin",
+ "engine": "python",
+ "computedAt": "2026-12-29T10:16:35.850573+00:00",
+ "scriptFile": "stage1_selfenergy_realstate.py",
+ "scriptHash": "53772c6521a0",
+ "commitSha": "169dacad084de36ed1ed5a8c4d2925720d177f91"
 }

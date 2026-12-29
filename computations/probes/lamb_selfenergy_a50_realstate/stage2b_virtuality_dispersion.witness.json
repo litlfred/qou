@@ -16,5 +16,12 @@
  ],
  "worst_rel_gap": "2.84e-14",
  "asymptote_im_at_t=1e6": "-1.04719540443",
- "single_subtraction_suffices": true
+ "single_subtraction_suffices": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure QED check (electron self-energy and vacuum-polarisation dispersion); no q-deformation and no read of the q0 pin",
+ "engine": "python",
+ "computedAt": "2026-12-29T10:22:05.302690+00:00",
+ "scriptFile": "stage2b_virtuality_dispersion.py",
+ "scriptHash": "38e9610f5916",
+ "commitSha": "169dacad084de36ed1ed5a8c4d2925720d177f91"
 }

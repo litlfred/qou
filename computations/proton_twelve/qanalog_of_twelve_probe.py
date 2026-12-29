@@ -78,7 +78,15 @@ for k, v in cands.items():
     pull = (v - c0) / sig
     rows[k] = {"c_at_q_mu": mp.nstr(v, 15), "pull_sigma": mp.nstr(pull, 6), "pass": bool(abs(pull) <= 3)}
     print(f"  {k:16s} c = {mp.nstr(v, 15):>20s}   pull = {mp.nstr(pull, 6):>12s} sigma   {'PASS' if abs(pull) <= 3 else 'fail'}")
+# q0 stamp: this probe solves q itself from the CODATA 2022 m_mu/m_e, which is
+# the canonical muon pin (ideal CAL-2 layer); check that, then stamp it.
+from qou_substrate._witness_q0 import _q0_value_for_anchor  # noqa: E402
+Q_MUON_PIN = _q0_value_for_anchor("muon")
+assert abs(mpf(Q_MUON_PIN) - q) < mpf(10) ** -45, "q_mu is not the canonical muon pin"
 (HERE / "qanalog-of-twelve.witness.json").write_text(json.dumps({
+    "q0Anchor": "muon", "q0Value": Q_MUON_PIN,
+    "q0AnchorReason": ("ideal CAL-2 layer: q is solved from the CODATA 2022 m_mu/m_e, "
+                       "the canonical muon pin; the subject is the proton identity at that pin"),
     "prereg": "computations/proton_twelve/qanalog-of-twelve.prereg.md",
     "inputs": {"m_p_over_m_e": MASS_RATIO_P_E_STR, "m_mu_over_m_e": MASS_RATIO_MU_E_STR,
                "source": "CODATA 2022 via qou_substrate", "dps": mp.dps},
