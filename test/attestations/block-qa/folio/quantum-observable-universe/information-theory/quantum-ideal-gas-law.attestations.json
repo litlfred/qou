@@ -171,6 +171,22 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 785810a71f0b) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "8228a39f011c",
+          "ts": "cae17888beed",
+          "lean": "789fe134777c",
+          "lean_statement": "7ef538e6d148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ideal-gas-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "4af78a179f208d413c0470f98bae9717b1c6ea95",
+        "evidence": "The leading law PV = NT matches QOU.Information.IdealGasSiteCounting.pV_eq_NT (-x F'(x) = N T), with freeEnergy_eq and freeEnergy_scaling backing the proof's free-energy step; the anomaly-corrected form stays a conjecture, matching AnomalyCorrectedScaling and freeGas_anomaly_iff (holds for the free gas only with c = 0)."
       }
     ],
     "proof-statement-integrity": [
