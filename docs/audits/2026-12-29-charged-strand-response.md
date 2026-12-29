@@ -7,8 +7,8 @@ No measured value enters a proof. The paper, the photon's definition and q₀ ar
 
 ## Answer
 
-**Not with the matter field the project has.** The response of one spinless strand of N64 to a slowly varying photon field can be calculated. It strictly falls as `q > 1` grows, so no fixed set
-of charges makes it `2/(3π)`, or any other constant, for all `q`.
+**Not with the matter fields the project has.** The response of one spinless strand of N64 to a slowly varying photon field can be calculated. It strictly falls as `q > 1` grows, so no fixed set
+of charges makes it `2/(3π)`, or any other constant, for all `q`. A strand with spin 1/2 does not give the constant either (section 4, numerical).
 
 This is conditional on N64 and on the added photon field (premise 1 of the earlier note).
 
@@ -67,6 +67,25 @@ flux. The integral agrees with a direct grid to eight digits at `q = 2`. The fir
 
 *Why:* every closed walk counts with a positive sign, and a larger `q` makes the strand heavier, so every walk weighs less.
 
+## 4. A strand with spin 1/2 (numerical)
+
+The action is read off main and was fixed before the calculation: hopping `i Σⱼ sin θⱼ γ·eⱼ` on `A₄*` and the S₅-symmetric Wilson term of
+`BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12`, so `D = i Σⱼ sin θⱼ γ·eⱼ + m + ½ Σⱼ (2 − 2 cos θⱼ)`. Main says two things about the mass; both were tested.
+
+* **On the wall (third clause of N64) the strand is exactly massless.** Its response then grows with the logarithm of the wavelength of the field and has no finite value (textbook, by hand).
+* **With the rest term of the second clause**, `m² = 2(q + q⁻¹ − 2)`, read for spin as well (a reading, not a statement of main), the response depends on `q`:
+
+| q | q₀ | 1.2 | 1.5 | 2 | 3 |
+|---|---|---|---|---|---|
+| δ(1/α) per unit charge squared, spin 1/2 | 0.4102 | 0.2740 | 0.1224 | 0.0589 | 0.0266 |
+
+So it is not `2/(3π)` as an identity in `q` on either reading. That a falling function passes through this number at one `q` is not evidence.
+
+*Checks:* the same program gives the spinless values of section 2, and a uniform potential gives no response. The coefficient of `−ln(m²)` should tend to `1/(3π) = 0.1061`; it was 0.1279 between `m = 0.05` and `0.025`, and 0.1110 between `0.004` and
+`0.002`. So it approaches the textbook value but has not reached it at these masses.
+
+*Mixtures (by hand):* the logarithms of spin 0 and spin 1/2 have the same sign. If each mass goes to 0 as `q → 1`, as the rest terms on main do, no mixture of such charged strands gives a constant.
+
 ## What this means
 
 * A charge phase alone is no reason to change the photon's definition. It repairs the local symmetry and does not give the constant.
@@ -76,7 +95,7 @@ flux. The integral agrees with a direct grid to eight digits at `q = 2`. The fir
 
 ## Limits
 
-* One spinless field, as in N64. For matter with spin the finite part differs and was not calculated.
+* Lean covers one spinless field, as in N64. Section 4 on spin 1/2 is numerical, from a throwaway script that is not in the repository. Charged particles of spin 1, whose logarithm has the opposite sign, are not covered.
 * Second order in the field, at long wavelength. A response beyond second order, averaged over a fluctuating photon field, is not covered.
 * By hand, not in Lean: the Landau–Peierls formula, the use of the symmetry, and the step from the integral to the walk series.
 
