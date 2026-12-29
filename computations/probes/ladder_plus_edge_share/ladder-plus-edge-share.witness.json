@@ -1,4 +1,5 @@
 {
+ "scriptFile": "ladder_plus_edge_share_probe.py",
  "eps_F_MeV": "35.01963902",
  "a_kin_MeV": "11.67321301",
  "coulomb": "coulomb_energy_mev default cell",

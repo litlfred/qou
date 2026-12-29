@@ -1,4 +1,5 @@
 {
+ "scriptFile": "reading3_closed_form.py",
  "transfer_equals_chebyshev_k_le_40_at_q0": true,
  "passing_k_q0_upto_100": [
   3,
