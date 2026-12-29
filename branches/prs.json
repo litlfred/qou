@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T08:29:41Z",
- "generatedBy": "preview-index.yml run 52481643689",
+ "generatedAt": "2026-12-29T08:32:44Z",
+ "generatedBy": "preview-index.yml run 52482087947",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,53 @@
   }
  },
  "prs": [
+  {
+   "number": 21487,
+   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
+   "stage": "ready",
+   "labels": [],
+   "head": "e6d1780c87bcf468e78dffd57e5a1c3a54754c11",
+   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
+   "updatedAt": "2026-12-29T08:29:51Z",
+   "createdAt": "2026-12-29T08:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 21491,
+   "title": "Warn when a PR has no project-thread link",
+   "stage": "ready",
+   "labels": [],
+   "head": "96f2bbdfc6d1c36e374d28d400b34d63c5f3eedf",
+   "branch": "claude/project-thread-48isw1",
+   "updatedAt": "2026-12-29T08:29:42Z",
+   "createdAt": "2026-12-29T08:21:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRAX3YRAcaqmKJK6Ta6G4rY"
+   }
+  },
+  {
+   "number": 21423,
+   "title": "Correct wrong claims on six pages, each fully proved in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "72ecac2c4dcc67aa987ad3a5e204a533b5e0452e",
+   "branch": "claude/correct-six-pages-fully-proved-g0novz",
+   "updatedAt": "2026-12-29T08:29:32Z",
+   "createdAt": "2026-12-28T21:43:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
   {
    "number": 21499,
    "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
@@ -340,21 +387,6 @@
    }
   },
   {
-   "number": 21491,
-   "title": "Warn when a PR has no project-thread link",
-   "stage": "ready",
-   "labels": [],
-   "head": "5e0f8981161226f947a12b2879b370bbcd21067e",
-   "branch": "claude/project-thread-48isw1",
-   "updatedAt": "2026-12-29T08:21:16Z",
-   "createdAt": "2026-12-29T08:21:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRAX3YRAcaqmKJK6Ta6G4rY"
-   }
-  },
-  {
    "number": 20026,
    "title": "Docstring label carriers: re-point 5 dead citations (gate back to 0)",
    "stage": "ready",
@@ -413,21 +445,6 @@
    "createdAt": "2026-12-27T16:48:43Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21487,
-   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
-   "stage": "ready",
-   "labels": [],
-   "head": "0f92557be6f42d7a938b721c2ca31857f7c04bf2",
-   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
-   "updatedAt": "2026-12-29T08:17:38Z",
-   "createdAt": "2026-12-29T08:17:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
   },
   {
    "number": 21077,
@@ -813,23 +830,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
-   "number": 21423,
-   "title": "Correct wrong claims on six pages, each fully proved in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ef04d62e1b9ce24541891298e602332f3a78a959",
-   "branch": "claude/correct-six-pages-fully-proved-g0novz",
-   "updatedAt": "2026-12-28T22:00:16Z",
-   "createdAt": "2026-12-28T21:43:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
@@ -1680,6 +1680,27 @@
    "createdAt": "2026-12-27T22:37:20Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 20994,
+   "title": "frobenius_repose: exact and mpmath solves instead of float64",
+   "stage": "ready",
+   "labels": [],
+   "head": "ac112899aed26fc581e57f8487f1f2343a8c8c02",
+   "branch": "claude/frobenius-repose-exact-2026-12-27",
+   "updatedAt": "2026-12-27T22:06:04Z",
+   "createdAt": "2026-12-27T20:10:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 20994,
@@ -2597,24 +2618,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20270,
-   "title": "qou-augu: the zero net-constraint duals are forced (Lean + exact audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "601846942322256b2c850e6b92cb7330b7f1b7a4",
-   "branch": "claude/zero-dual-witnesses-2026-12-26",
-   "updatedAt": "2026-12-26T23:25:20Z",
-   "createdAt": "2026-12-26T23:25:20Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "ok",
     "qa": "",
