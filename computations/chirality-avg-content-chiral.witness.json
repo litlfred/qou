@@ -57,7 +57,7 @@
     "reproduce": "python3 -u computations/chirality_avg_content_chiral.py"
   },
   "description": "Chiral residual of GAP-A-2 in derivation-audit-report.md. Computes ⟨c⟩_β = (Σ w_λ χ^λ(β) c(λ)) / (Σ w_λ χ^λ(β)) for chiral 3-braids at q_0 to expose the structural-but-non-zero values that the chiral case takes.  Companion to chirality-avg-content.witness.json (amphichiral case, plus the minimal-level trefoil at H_2).  The writhe is computed from each braid word, and each row records the verified topology of its closure (component count, determinant, braid index) — three rows carried wrong knot names and one a wrong hardcoded writhe until 2026-08-10 (qou-okxx).",
-  "auditOnly": "folio/quantum-observable-universe/braids-and-knots/derivation-audit-report.md (GAP-A-2 chiral residual)",
+  "auditOnly": "folio/meqou-foundations/braids-and-knots/derivation-audit-report.md (GAP-A-2 chiral residual)",
   "parameters": {
     "q_0": "1.10997858275138080759166909561076887987449912187360000000000",
     "q0_anchor": "proton",

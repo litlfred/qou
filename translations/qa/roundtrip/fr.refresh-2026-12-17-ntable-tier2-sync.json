@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-17 (Tier-2 monograph theorem currency sync in intro-named-choices.md across N46, N68, N26, N5, N12, N18/N20, N47, N44, N64, and F4 — DR-1101, DR-1154, DR-1102, DR-1120, DR-1105, DR-1107, DR-1111, DR-1148, DR-1156; 11 segments, 16 active counted choices preserved). Agent translation back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 5,
    "segment": "S01",
    "locale": "fr",
@@ -27,7 +27,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 6,
    "segment": "S02",
    "locale": "fr",
@@ -49,7 +49,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 7,
    "segment": "S03",
    "locale": "fr",
@@ -71,7 +71,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 8,
    "segment": "S04",
    "locale": "fr",
@@ -93,7 +93,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 11,
    "segment": "S05",
    "locale": "fr",
@@ -115,7 +115,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 13,
    "segment": "S06",
    "locale": "fr",
@@ -137,7 +137,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 16,
    "segment": "S07",
    "locale": "fr",
@@ -159,7 +159,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 19,
    "segment": "S08",
    "locale": "fr",
@@ -181,7 +181,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 20,
    "segment": "S09",
    "locale": "fr",
@@ -203,7 +203,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 81,
    "segment": "S10",
    "locale": "fr",
@@ -225,7 +225,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 81,
    "segment": "S11",
    "locale": "fr",

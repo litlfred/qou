@@ -54,7 +54,7 @@ $R(q,\xi)$ whose $(u;u)_m \to u^k$ coefficients are the $c_k$, with the
 $z$-data as its upstream structural input).
 
 Named as "the open f-map" in
-[`prop:qbeta-z-recursion-to-ck-recursion-bridge`](../../folio/quantum-observable-universe/mass-theory/qbeta-z-recursion-to-ck-recursion-bridge.md)
+[`prop:qbeta-z-recursion-to-ck-recursion-bridge`](../../folio/meqou-standard-model/mass-theory/qbeta-z-recursion-to-ck-recursion-bridge.md)
 (§"Claims not established by this block": no concrete `CKRecursion ℝ`
 instance, no formula for $c_k$ in terms of $a_n$ — both contingent on the
 f-map). This ledger opens that item as a work tranche; it does **not**

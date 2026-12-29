@@ -123,7 +123,7 @@
         }
       },
       "proton_radius_puzzle_block_audit": {
-        "block": "folio/quantum-observable-universe/observations/proton-radius-puzzle.ts",
+        "block": "folio/meqou-empirics/observations/proton-radius-puzzle.ts",
         "kind": "remark",
         "status": "Qualitative O(hbar_q) Reeb harmonic interpretation remark; carries zero numeric radius claim, zero Lean claim, and does not gate nuclear charge-radius work."
       },

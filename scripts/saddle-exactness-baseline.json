@@ -65,11 +65,11 @@
   "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/Qsqrt3SaddleArithmetic.lean": 13
  },
  "paper": {
-  "folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action.md": 1,
-  "folio/quantum-observable-universe/introduction/accuracy-dashboard.md": 1,
-  "folio/quantum-observable-universe/mass-endomorphism/complex-volume-character-variety-path.md": 1,
-  "folio/quantum-observable-universe/q-geometry/ideal-tetrahedron-law-of-sines.md": 1,
-  "folio/quantum-observable-universe/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.md": 1,
-  "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.md": 1
+  "folio/meqou-annexes/appendix-surreals/habiro-tail-archimedean-action.md": 1,
+  "folio/meqou-foundations/introduction/accuracy-dashboard.md": 1,
+  "folio/meqou-geometry-and-mass/mass-endomorphism/complex-volume-character-variety-path.md": 1,
+  "folio/meqou-geometry-and-mass/q-geometry/ideal-tetrahedron-law-of-sines.md": 1,
+  "folio/meqou-standard-model/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.md": 1,
+  "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification.md": 1
  }
 }

@@ -4,7 +4,7 @@ audit of all bibliographic references cited by the Quantum Observable Universe
 monograph (`folio/quantum-observable-universe/`).
 
 Generates or checks the publisher-organized non-Open-Access reference tables in
-`folio/quantum-observable-universe/authors-note/authors-note-open-access.md`.
+`folio/meqou-foundations/authors-note/authors-note-open-access.md`.
 
 Usage:
     python3 scripts/audit-open-access-bibliography.py --summary

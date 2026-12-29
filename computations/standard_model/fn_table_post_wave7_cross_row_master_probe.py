@@ -117,7 +117,7 @@ def audit_live_repo_ledgers() -> dict[str, Any]:
     """Read intro-named-choices.md, named-choices-baseline.json, and external-formula-baseline.json
     (strictly read-only) to certify exact post-Wave-7 counts."""
     intro_text = (
-        _ROOT / "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+        _ROOT / "folio/meqou-foundations/introduction/intro-named-choices.md"
     ).read_text()
     n_baseline = json.loads(
         (_ROOT / "scripts/named-choices-baseline.json").read_text()

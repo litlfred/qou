@@ -310,7 +310,7 @@ criterion is stale.
   ```bash
   cd content
   bun run pipeline/qa-sweep.ts \
-    quantum-observable-universe/organic-chemistry
+    meqou-standard-model/organic-chemistry
   ```
 
 - **Staleness map** — reports which blocks have fresh / stale /
@@ -319,7 +319,7 @@ criterion is stale.
   ```bash
   cd content
   bun run pipeline/qa-staleness.ts \
-    quantum-observable-universe/organic-chemistry
+    meqou-standard-model/organic-chemistry
   ```
 
 - **CI gate** — fail the build if any block has critical findings

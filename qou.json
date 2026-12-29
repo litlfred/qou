@@ -21,7 +21,7 @@
       ],
       "termLinks": [
         {
-          "path": "folio/quantum-observable-universe/glossary-lean-links.json",
+          "path": "folio/meqou-foundations/glossary-lean-links.json",
           "sources": [
             "fork",
             "mathlib"

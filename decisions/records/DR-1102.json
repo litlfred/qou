@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L7",
-      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L7"
+      "ref": "folio/meqou-foundations/introduction/intro-named-choices.md#L7",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/meqou-foundations/introduction/intro-named-choices.md#L7"
     },
     {
       "kind": "issue",
@@ -54,7 +54,7 @@
     }
   ],
   "extensions": {
-    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "register": "folio/meqou-foundations/introduction/intro-named-choices.md",
     "order": 2,
     "groupCell": "Quark, hadron and lepton words",
     "group": "Quark, hadron and lepton words",
@@ -73,7 +73,7 @@
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L7",
+  "targetLabel": "folio/meqou-foundations/introduction/intro-named-choices.md#L7",
   "tags": {
     "roles": [
       "adjudicator",

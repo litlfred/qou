@@ -135,7 +135,7 @@
         "conjectures": [
           {
             "label": "conj:muon-lepton-relation",
-            "md": "folio/quantum-observable-universe/observations/muon-lepton-relation.md",
+            "md": "folio/meqou-empirics/observations/muon-lepton-relation.md",
             "lean_ref": "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation",
             "title": "Lepton relation for the muon mass"
           }
@@ -182,13 +182,13 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md",
+        "basis": "folio/meqou-standard-model/mass-archimedean-realisation/koide-fibre-generation-weight.md",
         "basis_excerpt": "the canonical trace is the module trace",
         "gloss": "conditional: koide_fibre_generation_weight takes the Koide balance hbal as a hypothesis (K-a in it is a term definition; K-b, sector equipartition, stays open) and UntwistedYukawaProjectorBridge has no instance; welded to the Conditional model muon [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]. Earlier reading: under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
         "conjectures": [
           {
             "label": "conj:lepton-equipartition",
-            "md": "folio/quantum-observable-universe/observations/lepton-equipartition.md",
+            "md": "folio/meqou-empirics/observations/lepton-equipartition.md",
             "lean_ref": "qou:QOU.MassTheory.LeptonReading.KoideBalance",
             "title": "Lepton equipartition"
           }
@@ -247,19 +247,19 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/decay-energy-scale.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },
           {
             "label": "conj:weak-amplitude-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/weak-amplitude-weight-trace.md",
+            "md": "folio/meqou-empirics/observations/weak-amplitude-weight-trace.md",
             "lean_ref": "qou:QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
             "title": "The weak amplitude is the weight-trace functional on the selected $V^3$ elements"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -299,19 +299,19 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/decay-energy-scale.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },
           {
             "label": "conj:weak-amplitude-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/weak-amplitude-weight-trace.md",
+            "md": "folio/meqou-empirics/observations/weak-amplitude-weight-trace.md",
             "lean_ref": "qou:QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
             "title": "The weak amplitude is the weight-trace functional on the selected $V^3$ elements"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -340,7 +340,7 @@
         "conjectures": [
           {
             "label": "ident:type-b-higgs-pole-split",
-            "md": "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md",
+            "md": "folio/meqou-empirics/observations/type-b-higgs-pole-split-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass",
             "title": "Type-B Hecke boundary pole coupling for strong $n\\text{--}p$ isospin splitting and the proton--muon pin counterterm"
           }
@@ -367,7 +367,7 @@
         "conjectures": [
           {
             "label": "ident:borromean-diquark-quadrupole-split",
-            "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
+            "md": "folio/meqou-empirics/observations/borromean-diquark-quadrupole-split-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
             "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
           }
@@ -399,7 +399,7 @@
         "conjectures": [
           {
             "label": "ident:borromean-diquark-quadrupole-split",
-            "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
+            "md": "folio/meqou-empirics/observations/borromean-diquark-quadrupole-split-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
             "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
           }
@@ -434,13 +434,13 @@
         "conjectures": [
           {
             "label": "conj:deuteron-counit-skein-binding",
-            "md": "folio/quantum-observable-universe/observations/deuteron-counit-skein-binding.md",
+            "md": "folio/meqou-empirics/observations/deuteron-counit-skein-binding.md",
             "lean_ref": "qou:QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding",
             "title": "Deuteron binding on the counit skein"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -459,13 +459,13 @@
         "conjectures": [
           {
             "label": "conj:ruled-trace-deuteron-bond",
-            "md": "folio/quantum-observable-universe/observations/ruled-trace-deuteron-bond.md",
+            "md": "folio/meqou-empirics/observations/ruled-trace-deuteron-bond.md",
             "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond",
             "title": "The ruled-trace deuteron bond"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -551,25 +551,25 @@
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -602,31 +602,31 @@
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:edge-share-markov-power-uncapped",
-            "md": "folio/quantum-observable-universe/observations/edge-share-markov-power-uncapped.md",
+            "md": "folio/meqou-empirics/observations/edge-share-markov-power-uncapped.md",
             "lean_ref": "qou:QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped",
             "title": "Edge share as an uncapped Markov power of completed cells"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -678,19 +678,19 @@
         "conjectures": [
           {
             "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
             "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
             "title": "A bond's share is the trace of its channel projector"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -718,25 +718,25 @@
         "conjectures": [
           {
             "label": "conj:bond-energy-counts-both-ends",
-            "md": "folio/quantum-observable-universe/observations/bond-energy-counts-both-ends.md",
+            "md": "folio/meqou-empirics/observations/bond-energy-counts-both-ends.md",
             "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
             "title": "A bond's energy counts both of its ends"
           },
           {
             "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
             "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
             "title": "A bond's share is the trace of its channel projector"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -765,55 +765,55 @@
         "conjectures": [
           {
             "label": "conj:quartet-cell-term",
-            "md": "folio/quantum-observable-universe/observations/quartet-cell-term.md",
+            "md": "folio/meqou-empirics/observations/quartet-cell-term.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.QuartetCellTerm",
             "title": "Each complete quartet carries half its bond energy as a cell term"
           },
           {
             "label": "conj:coulomb-radius-law-h",
-            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-h.md",
+            "md": "folio/meqou-empirics/observations/coulomb-radius-law-h.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
             "title": "Coulomb radius law H: one density, read by its second moment"
           },
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:bond-share-is-contact-count",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
             "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
             "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -850,67 +850,67 @@
         "conjectures": [
           {
             "label": "conj:quartet-bonds-close-loop",
-            "md": "folio/quantum-observable-universe/observations/quartet-bonds-close-loop.md",
+            "md": "folio/meqou-empirics/observations/quartet-bonds-close-loop.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
             "title": "A complete quartet closes its bonds' cup–caps into loops"
           },
           {
             "label": "conj:closes-only-on-zero-weight",
-            "md": "folio/quantum-observable-universe/observations/closes-only-on-zero-weight.md",
+            "md": "folio/meqou-empirics/observations/closes-only-on-zero-weight.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
             "title": "Bond loops close only on a spin–isospin singlet"
           },
           {
             "label": "conj:bond-energy-counts-both-ends",
-            "md": "folio/quantum-observable-universe/observations/bond-energy-counts-both-ends.md",
+            "md": "folio/meqou-empirics/observations/bond-energy-counts-both-ends.md",
             "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
             "title": "A bond's energy counts both of its ends"
           },
           {
             "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
             "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
             "title": "A bond's share is the trace of its channel projector"
           },
           {
             "label": "conj:coulomb-radius-law-h",
-            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-h.md",
+            "md": "folio/meqou-empirics/observations/coulomb-radius-law-h.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
             "title": "Coulomb radius law H: one density, read by its second moment"
           },
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
             "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
             "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -944,67 +944,67 @@
         "conjectures": [
           {
             "label": "conj:quartet-bonds-close-loop",
-            "md": "folio/quantum-observable-universe/observations/quartet-bonds-close-loop.md",
+            "md": "folio/meqou-empirics/observations/quartet-bonds-close-loop.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
             "title": "A complete quartet closes its bonds' cup–caps into loops"
           },
           {
             "label": "conj:closes-only-on-zero-weight",
-            "md": "folio/quantum-observable-universe/observations/closes-only-on-zero-weight.md",
+            "md": "folio/meqou-empirics/observations/closes-only-on-zero-weight.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
             "title": "Bond loops close only on a spin–isospin singlet"
           },
           {
             "label": "conj:bond-energy-counts-both-ends",
-            "md": "folio/quantum-observable-universe/observations/bond-energy-counts-both-ends.md",
+            "md": "folio/meqou-empirics/observations/bond-energy-counts-both-ends.md",
             "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
             "title": "A bond's energy counts both of its ends"
           },
           {
             "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
             "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
             "title": "A bond's share is the trace of its channel projector"
           },
           {
             "label": "conj:coulomb-radius-law-l2",
-            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-l2.md",
+            "md": "folio/meqou-empirics/observations/coulomb-radius-law-l2.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2",
             "title": "Coulomb radius law L2: a linear skin"
           },
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
             "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
             "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1038,55 +1038,55 @@
         "conjectures": [
           {
             "label": "conj:quartet-cell-term",
-            "md": "folio/quantum-observable-universe/observations/quartet-cell-term.md",
+            "md": "folio/meqou-empirics/observations/quartet-cell-term.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.QuartetCellTerm",
             "title": "Each complete quartet carries half its bond energy as a cell term"
           },
           {
             "label": "conj:coulomb-radius-law-l2",
-            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-l2.md",
+            "md": "folio/meqou-empirics/observations/coulomb-radius-law-l2.md",
             "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2",
             "title": "Coulomb radius law L2: a linear skin"
           },
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:bond-share-is-contact-count",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
             "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
             "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1144,19 +1144,19 @@
         "conjectures": [
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           }
@@ -1205,25 +1205,25 @@
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1256,31 +1256,31 @@
         "conjectures": [
           {
             "label": "conj:t1-interface-pairing",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/t1-interface-pairing.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/t1-interface-pairing.md",
             "lean_ref": "qou:QOU.Nuclear.T1InterfacePairing.PairBonus",
             "title": "Like-pair pairing from the isospin-triplet interface"
           },
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1314,13 +1314,13 @@
         "conjectures": [
           {
             "label": "conj:annular-blob-coulomb-and-sylvester-decay",
-            "md": "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
+            "md": "folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
             "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
             "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
           },
           {
             "label": "conj:fcc-discrete-poisson-coulomb",
-            "md": "folio/quantum-observable-universe/observations/fcc-discrete-poisson-coulomb.md",
+            "md": "folio/meqou-empirics/observations/fcc-discrete-poisson-coulomb.md",
             "lean_ref": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
             "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split"
           }
@@ -1337,13 +1337,13 @@
         "conjectures": [
           {
             "label": "conj:annular-blob-coulomb-and-sylvester-decay",
-            "md": "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
+            "md": "folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
             "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
             "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
           },
           {
             "label": "conj:watson-fcc-thomson-blob-coulomb",
-            "md": "folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.md",
+            "md": "folio/meqou-empirics/observations/watson-fcc-thomson-blob-coulomb.md",
             "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
             "title": "Watson–FCC Thomson ground state with the annular blob"
           }
@@ -1359,19 +1359,19 @@
         "conjectures": [
           {
             "label": "conj:per-nucleon-port-budget",
-            "md": "folio/quantum-observable-universe/observations/per-nucleon-port-budget.md",
+            "md": "folio/meqou-empirics/observations/per-nucleon-port-budget.md",
             "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget",
             "title": "Per-nucleon port budget of the binding network"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1391,31 +1391,31 @@
         "conjectures": [
           {
             "label": "conj:bond-share-is-contact-count",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1436,7 +1436,7 @@
         "conjectures": [
           {
             "label": "conj:hbar-derivative-reading",
-            "md": "folio/quantum-observable-universe/observations/hbar-derivative-reading.md",
+            "md": "folio/meqou-empirics/observations/hbar-derivative-reading.md",
             "lean_ref": "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier",
             "title": "The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared"
           }
@@ -1456,37 +1456,37 @@
         "conjectures": [
           {
             "label": "conj:bond-share-is-contact-count",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
             "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
             "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1514,37 +1514,37 @@
         "conjectures": [
           {
             "label": "conj:bond-share-is-contact-count",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
             "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
             "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1601,7 +1601,7 @@
         "conjectures": [
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
+            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
             "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
@@ -1625,7 +1625,7 @@
         "conjectures": [
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
+            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
             "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
@@ -1658,7 +1658,7 @@
         "conjectures": [
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
+            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
             "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
@@ -1682,7 +1682,7 @@
         "conjectures": [
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
+            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
             "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
@@ -1714,7 +1714,7 @@
         "conjectures": [
           {
             "label": "conj:watson-fcc-thomson-blob-coulomb",
-            "md": "folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.md",
+            "md": "folio/meqou-empirics/observations/watson-fcc-thomson-blob-coulomb.md",
             "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
             "title": "Watson–FCC Thomson ground state with the annular blob"
           }
@@ -1734,7 +1734,7 @@
         "conjectures": [
           {
             "label": "conj:fcc-discrete-poisson-coulomb",
-            "md": "folio/quantum-observable-universe/observations/fcc-discrete-poisson-coulomb.md",
+            "md": "folio/meqou-empirics/observations/fcc-discrete-poisson-coulomb.md",
             "lean_ref": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
             "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split"
           }
@@ -1754,13 +1754,13 @@
         "conjectures": [
           {
             "label": "conj:lamb-higher-order-terms",
-            "md": "folio/quantum-observable-universe/observations/lamb-higher-order-terms.md",
+            "md": "folio/meqou-empirics/observations/lamb-higher-order-terms.md",
             "lean_ref": "qou:QOU.StandardModel.LambHigherOrderTerms.CitedClosedFormCoefficients",
             "title": "The higher-order terms of the hydrogen Lamb shift"
           },
           {
             "label": "conj:lamb-self-energy-real-state",
-            "md": "folio/quantum-observable-universe/observations/lamb-self-energy-real-state.md",
+            "md": "folio/meqou-empirics/observations/lamb-self-energy-real-state.md",
             "lean_ref": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
             "title": "The Lamb self-energy term from real states"
           }
@@ -1777,7 +1777,7 @@
         "conjectures": [
           {
             "label": "conj:lamb-self-energy-real-state",
-            "md": "folio/quantum-observable-universe/observations/lamb-self-energy-real-state.md",
+            "md": "folio/meqou-empirics/observations/lamb-self-energy-real-state.md",
             "lean_ref": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
             "title": "The Lamb self-energy term from real states"
           }
@@ -1794,13 +1794,13 @@
         "conjectures": [
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
           {
             "label": "conj:coulomb-cell-fibre-steps",
-            "md": "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
+            "md": "folio/meqou-empirics/observations/coulomb-cell-fibre-steps.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
             "title": "The Coulomb cell is two meridian steps"
           }
@@ -1814,7 +1814,7 @@
         "status": "Selected",
         "derivation_status": "selected",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
-        "basis": "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
+        "basis": "folio/meqou-empirics/observations/coulomb-cell-fibre-steps.md",
         "basis_excerpt": "it is not blind",
         "gloss": "selected: stated as conditional on CellFibreSteps (unknot = two meridian steps in the exceptional divisor; no instance); step holonomy q proved, step count two assumed; c = q0^2 not blind",
         "rests_on": [
@@ -1831,7 +1831,7 @@
         "conjectures": [
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           }
@@ -1851,19 +1851,19 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1888,19 +1888,19 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1928,19 +1928,19 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -1966,25 +1966,25 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -2011,7 +2011,7 @@
         "conjectures": [
           {
             "label": "conj:watson-fcc-thomson-blob-coulomb",
-            "md": "folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.md",
+            "md": "folio/meqou-empirics/observations/watson-fcc-thomson-blob-coulomb.md",
             "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
             "title": "Watson–FCC Thomson ground state with the annular blob"
           }
@@ -2046,7 +2046,7 @@
         "conjectures": [
           {
             "label": "conj:beta-transfer-matrix-per-quark-scale",
-            "md": "folio/quantum-observable-universe/observations/beta-transfer-matrix-per-quark-scale.md",
+            "md": "folio/meqou-empirics/observations/beta-transfer-matrix-per-quark-scale.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.BetaTransferMatrixPerQuarkScaleClass",
             "title": "Step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift, one step per crossing of the electron word"
           }
@@ -2062,7 +2062,7 @@
         "conjectures": [
           {
             "label": "conj:composite-beta-fns-and-3d-benchmark-qbeta",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md",
             "lean_ref": "qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass",
             "title": "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling"
           }
@@ -2078,19 +2078,19 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/decay-energy-scale.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },
           {
             "label": "conj:weak-amplitude-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/weak-amplitude-weight-trace.md",
+            "md": "folio/meqou-empirics/observations/weak-amplitude-weight-trace.md",
             "lean_ref": "qou:QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
             "title": "The weak amplitude is the weight-trace functional on the selected $V^3$ elements"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md",
+            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
             "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
             "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
           }
@@ -2112,7 +2112,7 @@
         "conjectures": [
           {
             "label": "ident:borromean-diquark-quadrupole-split",
-            "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
+            "md": "folio/meqou-empirics/observations/borromean-diquark-quadrupole-split-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
             "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
           }
@@ -2144,19 +2144,19 @@
         "conjectures": [
           {
             "label": "conj:nine-strand-saddle-factorises",
-            "md": "folio/quantum-observable-universe/observations/nine-strand-saddle-factorises.md",
+            "md": "folio/meqou-empirics/observations/nine-strand-saddle-factorises.md",
             "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
             "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
           },
           {
             "label": "conj:nine-strand-hopf-quantum",
-            "md": "folio/quantum-observable-universe/observations/nine-strand-hopf-quantum.md",
+            "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",
             "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandHopfQuantum",
             "title": "C9-H: the electron's Hopf quantum is carried through"
           },
           {
             "label": "conj:nine-strand-electron-anchor",
-            "md": "folio/quantum-observable-universe/observations/nine-strand-electron-anchor.md",
+            "md": "folio/meqou-empirics/observations/nine-strand-electron-anchor.md",
             "lean_ref": "qou:QOU.Nuclear.NineStrandC9LambdaAnchor.NineStrandElectronAnchor",
             "title": "C9-Λe: the electron anchors the release temperature"
           }
@@ -2201,7 +2201,7 @@
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           }
@@ -2225,13 +2225,13 @@
         "conjectures": [
           {
             "label": "conj:wz-carrier-fibre-surface-mass",
-            "md": "folio/quantum-observable-universe/appendix-standard-model/wz-carrier-fibre-surface-mass.md",
+            "md": "folio/meqou-annexes/appendix-standard-model/wz-carrier-fibre-surface-mass.md",
             "lean_ref": "qou:QOU.StandardModel.CarrierFibreSurfaceMassRatio.WZCarrierFibreSurfaceMass",
             "title": "$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\\,([2]_q/2)^2$"
           },
           {
             "label": "ident:electroweak-higgs-torus-link-triplet",
-            "md": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md",
+            "md": "folio/meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md",
             "lean_ref": "qou:QOU.ParticleInteractions.EWHiggsTorusLinkTriplet",
             "title": "$(W^\\pm, Z, H) \\leftrightarrow (T(2,4), T(2,6), T(2,8))$ — non-Bring even-twist 2-component torus-link triplet"
           }
@@ -2248,7 +2248,7 @@
         "conjectures": [
           {
             "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           }
@@ -2265,7 +2265,7 @@
         "conjectures": [
           {
             "label": "conj:shared-g-within-large-nc-band",
-            "md": "folio/quantum-observable-universe/eightfold-way/shared-g-within-large-nc-band.md",
+            "md": "folio/meqou-standard-model/eightfold-way/shared-g-within-large-nc-band.md",
             "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand",
             "title": "The axial and magnetic spin-isospin elements agree within the large-$N_c$ band"
           }
@@ -2300,7 +2300,7 @@
         "conjectures": [
           {
             "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           }
@@ -2317,7 +2317,7 @@
         "conjectures": [
           {
             "label": "conj:baryon-number-superselection",
-            "md": "folio/quantum-observable-universe/observations/baryon-number-superselection.md",
+            "md": "folio/meqou-empirics/observations/baryon-number-superselection.md",
             "lean_ref": "qou:QOU.StandardModel.BaryonSector.BaryonNumberModSuperselection",
             "title": "Baryon number modulo three and the proton ground state"
           }
@@ -2333,19 +2333,19 @@
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           },
           {
             "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
             "label": "conj:neutron-lifetime-weak-bridge",
-            "md": "folio/quantum-observable-universe/observations/neutron-lifetime-weak-bridge.md",
+            "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           }
@@ -2379,19 +2379,19 @@
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           },
           {
             "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
             "label": "conj:neutron-lifetime-weak-bridge",
-            "md": "folio/quantum-observable-universe/observations/neutron-lifetime-weak-bridge.md",
+            "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           }
@@ -2425,31 +2425,31 @@
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           },
           {
             "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
             "label": "conj:neutron-lifetime-weak-bridge",
-            "md": "folio/quantum-observable-universe/observations/neutron-lifetime-weak-bridge.md",
+            "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
             "label": "conj:neutron-outer-radiative-dressing",
-            "md": "folio/quantum-observable-universe/observations/neutron-outer-radiative-dressing.md",
+            "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
             "title": "Outer radiative dressing of the neutron-decay electron"
           },
           {
             "label": "conj:inner-gamma-w-radiative-box-beta-shift",
-            "md": "folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
+            "md": "folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
             "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay"
           }
@@ -2473,31 +2473,31 @@
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           },
           {
             "label": "conj:shared-g-within-large-nc-band",
-            "md": "folio/quantum-observable-universe/eightfold-way/shared-g-within-large-nc-band.md",
+            "md": "folio/meqou-standard-model/eightfold-way/shared-g-within-large-nc-band.md",
             "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand",
             "title": "The axial and magnetic spin-isospin elements agree within the large-$N_c$ band"
           },
           {
             "label": "conj:neutron-lifetime-weak-bridge",
-            "md": "folio/quantum-observable-universe/observations/neutron-lifetime-weak-bridge.md",
+            "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
             "label": "conj:neutron-outer-radiative-dressing",
-            "md": "folio/quantum-observable-universe/observations/neutron-outer-radiative-dressing.md",
+            "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
             "title": "Outer radiative dressing of the neutron-decay electron"
           },
           {
             "label": "conj:inner-gamma-w-radiative-box-beta-shift",
-            "md": "folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
+            "md": "folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
             "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay"
           }
@@ -2526,25 +2526,25 @@
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           },
           {
             "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
             "label": "conj:neutron-lifetime-weak-bridge",
-            "md": "folio/quantum-observable-universe/observations/neutron-lifetime-weak-bridge.md",
+            "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
             "label": "conj:neutron-outer-radiative-dressing",
-            "md": "folio/quantum-observable-universe/observations/neutron-outer-radiative-dressing.md",
+            "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
             "title": "Outer radiative dressing of the neutron-decay electron"
           }
@@ -2573,19 +2573,19 @@
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           },
           {
             "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
             "label": "conj:fcc-gamow-teller-halflife-selection",
-            "md": "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+            "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
             "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
           }
@@ -2613,19 +2613,19 @@
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           },
           {
             "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
             "label": "conj:fcc-gamow-teller-halflife-selection",
-            "md": "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+            "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
             "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
           }
@@ -2663,19 +2663,19 @@
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           },
           {
             "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
             "label": "conj:fcc-gamow-teller-halflife-selection",
-            "md": "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+            "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
             "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
           }
@@ -2753,7 +2753,7 @@
         "conjectures": [
           {
             "label": "conj:uniform-sphere-fcc-charge",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/uniform-sphere-fcc-charge.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/uniform-sphere-fcc-charge.md",
             "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
             "title": "Uniform-sphere charge on the FCC cell volume"
           }
@@ -2769,7 +2769,7 @@
         "conjectures": [
           {
             "label": "conj:watson-fcc-thomson-blob-coulomb",
-            "md": "folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.md",
+            "md": "folio/meqou-empirics/observations/watson-fcc-thomson-blob-coulomb.md",
             "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
             "title": "Watson–FCC Thomson ground state with the annular blob"
           }
@@ -2825,13 +2825,13 @@
         "conjectures": [
           {
             "label": "conj:uniform-sphere-fcc-charge",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/uniform-sphere-fcc-charge.md",
+            "md": "folio/meqou-standard-model/nuclear-interactions/uniform-sphere-fcc-charge.md",
             "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
             "title": "Uniform-sphere charge on the FCC cell volume"
           },
           {
             "label": "conj:alpha-preformation-unity",
-            "md": "folio/quantum-observable-universe/observations/alpha-preformation-unity.md",
+            "md": "folio/meqou-empirics/observations/alpha-preformation-unity.md",
             "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity",
             "title": "The α-cluster formation probability is one"
           }

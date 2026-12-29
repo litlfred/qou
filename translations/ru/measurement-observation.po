@@ -6,17 +6,17 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
+#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts
 msgctxt "title"
 msgid "Measurement and Observation"
 msgstr "Измерение и наблюдение"
 
-#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
+#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts
 msgctxt "title"
 msgid "State-bundle initial conditions and projective observation"
 msgstr "Начальные условия расслоения состояний и проективное наблюдение"
 
-#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
+#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts
 msgctxt "title"
 msgid "Intention and the Energetic Cost of Observation"
 msgstr "Намерение и энергетическая цена наблюдения"
