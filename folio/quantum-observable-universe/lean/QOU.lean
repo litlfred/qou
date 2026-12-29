@@ -1679,6 +1679,8 @@ import MathlibExt.ForceSector
 import MathlibExt.ExteriorStates
 import MathlibExt.GeneratedByStrands
 import MathlibExt.PairTerms
+import MathlibExt.StrandsSplit
+import MathlibExt.StrandsSplitSimple
 import MathlibExt.MultilinearBundleCore
 import MathlibExt.MultilinearValues
 import MathlibExt.MultipleZeta
