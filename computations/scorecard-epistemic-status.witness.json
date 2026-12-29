@@ -188,7 +188,7 @@
         "conjectures": [
           {
             "label": "conj:lepton-equipartition",
-            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/lepton-equipartition.md",
+            "md": "folio/quantum-observable-universe/observations/lepton-equipartition.md",
             "lean_ref": "qou:QOU.MassTheory.LeptonReading.KoideBalance",
             "title": "Lepton equipartition"
           }

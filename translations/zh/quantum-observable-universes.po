@@ -238,7 +238,7 @@ msgstr "$\\mathbb{C}[i]/(i^2+1) \\cong \\mathbb{C} \\times \\mathbb{C}$；选取
 msgid "$\\mathbb{C}$ (or char-$0$)"
 msgstr "$\\mathbb{C}$（或特征 $0$）"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:4
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:4
 msgid "$\\mathcal{C}_{\\mathrm{pr}}(\\varepsilon) = 2[-\\varepsilon] + [\\varepsilon^2]$ lies in $\\mathcal{B}(F)$, and $\\delta$ of it vanishes already in $\\bigwedge^2_{\\mathbb{Z}} F^\\times$."
 msgstr ""
 
@@ -306,7 +306,7 @@ msgstr "$\\varTheta$ 是 $M$ 上的伪 Hermite 结构，它确定 Levi 分布 $H
 msgid "$3[y] = 6[\\varepsilon]$ in $\\mathcal{P}(F)$, and $3[y] \\in \\mathcal{B}(F)$."
 msgstr "在 $\\mathcal{P}(F)$ 中 $3[y] = 6[\\varepsilon]$，且 $3[y] \\in \\mathcal{B}(F)$。"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:5
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:5
 msgid "$6\\,\\bigl(2[-\\varepsilon] + [\\varepsilon^2] + 6[\\varepsilon]\\bigr) = 0$ in $\\mathcal{P}(F)$. Hence, for a root $y$ of $y^3 - 2y^2 + 3y - 1$ and $\\varepsilon = y^2 - y + 1$, $6\\,\\bigl(\\mathcal{C}_{\\mathrm{pr}}(\\varepsilon) + 3[y]\\bigr) = 0$."
 msgstr ""
 
@@ -1506,7 +1506,7 @@ msgstr "精确转换恒等式"
 msgid "Exact polynomial saddle isolation without root-finding approximations. Along the top row, clearing denominators in $\\sum_{i=0}^{N-1} w_i (z - a_i)^{-1}$ produces the degree-$(N - 1)$ polynomial $S_N(z) \\in R[z]$, which reduces to the formal derivative $P_N'(z)$ at uniform weights and never vanishes at any pole $a_i$ over an integral domain. Over a strict ordered commutative ring with $a_0 < \\dots < a_{N-1}$ and $w_i > 0$, the alternating endpoint signs $(-1)^{N-1-i} S_N(a_i) > 0$ enforce $S_N(a_k) S_N(a_{k+1}) < 0$ on every gap $(a_k, a_{k+1})$, isolating each stationary point algebraically by an exact polynomial $S_N$ and a rational-pole bracket."
 msgstr "无需求根近似的精确多项式鞍点隔离。沿顶行，在 $\\sum_{i=0}^{N-1} w_i (z - a_i)^{-1}$ 中清除分母产生 $(N - 1)$ 次多项式 $S_N(z) \\in R[z]$，它在均匀权下约化为形式导数 $P_N'(z)$，并且在整环上的任何极点 $a_i$ 处都不为零。在满足 $a_0 < \\dots < a_{N-1}$ 与 $w_i > 0$ 的严格有序交换环上，交错的端点符号 $(-1)^{N-1-i} S_N(a_i) > 0$ 在每个间隙 $(a_k, a_{k+1})$ 上强制 $S_N(a_k) S_N(a_{k+1}) < 0$，从而通过一个精确多项式 $S_N$ 与一个有理极点括区以代数方式隔离每个驻点。"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:6
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:6
 msgid "Exactly, $2[-\\varepsilon] + [\\varepsilon^2] + 6[\\varepsilon] = -\\bigl([\\varepsilon] + [1-\\varepsilon]\\bigr)$ in $\\mathcal{P}(F)$. Hence $\\mathcal{C}_{\\mathrm{pr}}(\\varepsilon) + 3[y] + [\\varepsilon] + [1-\\varepsilon] = 0$: the pretzel class is minus the $5_2$ class, minus the reflection element $[\\varepsilon] + [1-\\varepsilon]$."
 msgstr ""
 
@@ -1835,7 +1835,7 @@ msgstr "对于水平的 $V, W$，即 $\\varTheta(V) = \\varTheta(W) = 0$，这�
 msgid "For Item 1, splitting the finite product $P_n(z) = \\prod_{j=0}^{n-1} (z - a_j)$ at index $i$ gives $(z - a_i)\\hat{P}_{n,i}(z) = P_n(z)$. When $(z - a_i) u_i = 1$ for every $i$, distributing $P_n(z)$ across $\\sum_{i=0}^{n-1} w_i u_i$ and substituting $P_n(z) = (z - a_i)\\hat{P}_{n,i}(z)$ yields $\\sum_{i=0}^{n-1} \\bigl((z - a_i)u_i\\bigr) w_i \\hat{P}_{n,i}(z) = \\sum_{i=0}^{n-1} w_i \\hat{P}_{n,i}(z) = S_n(z)$. Evaluating $\\hat{P}_{n,j}(a_i)$ for $j \\neq i$ hits the factor $a_i - a_i = 0$ inside $\\{0, \\dots, n - 1\\} \\setminus \\{j\\}$, so $\\hat{P}_{n,j}(a_i) = 0$ and $S_n(a_i) = w_i \\prod_{j \\neq i} (a_i - a_j)$. Over an integral domain with pairwise distinct poles and $w_i \\neq 0$, every factor $a_i - a_j$ ($j \\neq i$) is nonzero, whence $S_n(a_i) \\neq 0$. Induction on finite index sets via the derivation rule $(f g)' = f' g + f g'$ together with $(X - a_k)' = 1$ gives $P_n'(X) = \\sum_{i=0}^{n-1} \\hat{P}_{n,i}(X)$."
 msgstr "对于第 1 项，在指标 $i$ 处拆分有限积 $P_n(z) = \\prod_{j=0}^{n-1} (z - a_j)$ 得到 $(z - a_i)\\hat{P}_{n,i}(z) = P_n(z)$。当对每个 $i$ 有 $(z - a_i) u_i = 1$ 时，将 $P_n(z)$ 分配到 $\\sum_{i=0}^{n-1} w_i u_i$ 上并代入 $P_n(z) = (z - a_i)\\hat{P}_{n,i}(z)$ 得到 $\\sum_{i=0}^{n-1} \\bigl((z - a_i)u_i\\bigr) w_i \\hat{P}_{n,i}(z) = \\sum_{i=0}^{n-1} w_i \\hat{P}_{n,i}(z) = S_n(z)$。对 $j \\neq i$ 计算 $\\hat{P}_{n,j}(a_i)$ 会遇到 $\\{0, \\dots, n - 1\\} \\setminus \\{j\\}$ 中的因子 $a_i - a_i = 0$，因此 $\\hat{P}_{n,j}(a_i) = 0$ 且 $S_n(a_i) = w_i \\prod_{j \\neq i} (a_i - a_j)$。在极点两两不同且 $w_i \\neq 0$ 的整环上，每个因子 $a_i - a_j$（$j \\neq i$）都非零，从而 $S_n(a_i) \\neq 0$。经由导子法则 $(f g)' = f' g + f g'$ 连同 $(X - a_k)' = 1$ 对有限指标集归纳，得到 $P_n'(X) = \\sum_{i=0}^{n-1} \\hat{P}_{n,i}(X)$。"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:10
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:10
 msgid "For item 1, the critical equation $V'(z) = 0$ is $2z - 2\\log(1+e^z) - 2\\log(1-e^{2z}) = 0$; exponentiating and taking the square root gives $w = \\pm(1+w)(1-w^2) = \\pm(1+w)^2(1-w)$ in $w = e^z$. Expanding, $(1+w)^2(1-w) = 1 + w - w^2 - w^3$, so the sign $+$ gives $w^3 + w^2 - 1 = 0$ and the sign $-$ gives $w^3 + w^2 - 2w - 1 = 0$. The first is the cubic of $\\varepsilon$; the second has the three real roots $2\\cos(2\\pi k/7)$, the real saddles of the state integral. The exponentiation step is the only analytic input and lies outside the statement, which begins from the polynomial equation."
 msgstr ""
 
@@ -1852,7 +1852,7 @@ msgstr "对于第 2 项，将 $w_{\\mathrm{ch}}^n = \\prod_{i=0}^{n-1} w_{\\math
 msgid "For item 2, the braid relation says the scalar $\\beta(\\alpha^2 + \\delta\\alpha\\beta + \\beta^2)$ kills $e_1 - e_2$. Under the no-torsion hypothesis that scalar is $0$, and since $\\beta$ is a unit, $\\alpha^2 + \\delta\\alpha\\beta + \\beta^2 = 0$; dividing by $\\beta^2$ gives the quadratic in $u$. Conversely, a root $u = \\alpha/\\beta$ gives $\\alpha^2 + \\delta\\alpha\\beta + \\beta^2 = \\beta^2(u^2 + \\delta u + 1) = 0$ ({code0}), and substituting this into item 1 gives the braid relation. In the standard representation $e_1 - e_2$ has an entry equal to $1$, so a scalar killing it is zero. In Lean the $2 \\times 2$ matrices are written ring-first as the algebra with basis $1, i, j, k$ and $i^2 = i$, $j^2 = 1$, $ij = k$, $ji = j - k$, through $E_{11} = i$, $E_{12} = k$, $E_{21} = j - k$, $E_{22} = 1 - i$, and there $e_1 - e_2$ has $j$-coordinate $-1$, which plays the same role."
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:12
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:12
 msgid "For item 2, the cubic gives two identities: $1 - \\varepsilon^2 = \\varepsilon^3$ (it is the cubic itself) and $1 + \\varepsilon = \\varepsilon^{-2}$ (multiply $\\varepsilon^2(1 + \\varepsilon) = 1$ through). So $\\delta[\\varepsilon^2] = 2\\varepsilon \\wedge 3\\varepsilon = 0$, exactly as for $[\\varepsilon]$ in the $5_2$ proposition. For $[-\\varepsilon]$ the shape is $(-1)\\cdot\\varepsilon$ and its complement is $\\varepsilon^{-2}$, so $\\delta[-\\varepsilon] = \\bigl((-1) + \\varepsilon\\bigr) \\wedge (-2\\varepsilon) = -2\\,\\bigl((-1) \\wedge \\varepsilon\\bigr)$, and since $2\\cdot(-1) = 0$ in $F^\\times$ written additively, $2\\,\\delta[-\\varepsilon] = 0$. This is why the pretzel class carries the coefficient $2$ on $[-\\varepsilon]$: the two terms $\\mathrm{Li}_2(-e^z)$ together cancel the sign."
 msgstr ""
 
@@ -1872,7 +1872,7 @@ msgstr ""
 msgid "For Item 3, at degree $m = 0$ the hypothesis $\\theta_0 = 0$ gives $(1 - \\alpha\\theta_0)\\Psi_{\\alpha,0} = 1 \\cdot 1 = 1 + \\alpha\\theta_0$. At degree $m + 1$, separating the $k = 0$ term of the Cauchy product gives $(1 - \\alpha\\theta_0)\\Psi_{\\alpha,m+1} - \\alpha\\sum_{j=0}^m \\theta_{j+1}\\Psi_{\\alpha,m-j} = \\Psi_{\\alpha,m+1} - \\alpha\\sum_{j=0}^m \\theta_{j+1}\\Psi_{\\alpha,m-j} = \\alpha\\theta_{m+1}$ by definition of $\\Psi_{\\alpha,m+1}$; strong induction on $m$ proves uniqueness of any solution on degrees $0, \\dots, K$, and rearranging $(1 - \\alpha\\theta) * \\Psi_\\alpha = 1 + \\alpha\\theta$ yields $(\\alpha\\theta) * (1 + \\Psi_\\alpha) = \\Psi_\\alpha - 1$. If $\\theta^{(1)}_j = \\theta^{(2)}_j$ for all $j \\le K$, strong induction on $m \\le K$ shows that $\\Psi_\\alpha[\\theta^{(1)}]_{m+1}$ and $\\Psi_\\alpha[\\theta^{(2)}]_{m+1}$ read only $\\theta_{j+1}$ with $j + 1 \\le m + 1 \\le K$ and $\\Psi_{\\alpha,m-j}$ with $m - j < m + 1 \\le K$, forcing equality at every $m \\le K$."
 msgstr "对于第 3 项，在次数 $m = 0$ 处，假设 $\\theta_0 = 0$ 给出 $(1 - \\alpha\\theta_0)\\Psi_{\\alpha,0} = 1 \\cdot 1 = 1 + \\alpha\\theta_0$。在次数 $m + 1$ 处，分离出 Cauchy 乘积的 $k = 0$ 项，由 $\\Psi_{\\alpha,m+1}$ 的定义得到 $(1 - \\alpha\\theta_0)\\Psi_{\\alpha,m+1} - \\alpha\\sum_{j=0}^m \\theta_{j+1}\\Psi_{\\alpha,m-j} = \\Psi_{\\alpha,m+1} - \\alpha\\sum_{j=0}^m \\theta_{j+1}\\Psi_{\\alpha,m-j} = \\alpha\\theta_{m+1}$；对 $m$ 的强归纳证明了任何解在次数 $0, \\dots, K$ 上的唯一性，整理 $(1 - \\alpha\\theta) * \\Psi_\\alpha = 1 + \\alpha\\theta$ 得到 $(\\alpha\\theta) * (1 + \\Psi_\\alpha) = \\Psi_\\alpha - 1$。若对所有 $j \\le K$ 有 $\\theta^{(1)}_j = \\theta^{(2)}_j$，则对 $m \\le K$ 的强归纳表明 $\\Psi_\\alpha[\\theta^{(1)}]_{m+1}$ 与 $\\Psi_\\alpha[\\theta^{(2)}]_{m+1}$ 只读取满足 $j + 1 \\le m + 1 \\le K$ 的 $\\theta_{j+1}$ 以及满足 $m - j < m + 1 \\le K$ 的 $\\Psi_{\\alpha,m-j}$，从而在每个 $m \\le K$ 处迫使相等。"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:14
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:14
 msgid "For item 3, list the twelve shapes $z = \\pm\\varepsilon^k$ for which $1 - z$ is again $\\pm$ a power of $\\varepsilon$: these are $\\varepsilon^{\\pm1}, \\varepsilon^{\\pm 2}$, $\\varepsilon^{\\pm 3}$, $\\varepsilon^{\\pm 5}$, $-\\varepsilon^{\\pm 1}$ and $-\\varepsilon^{\\pm 4}$. A five-term relation at an admissible pair $(x, y)$ of them, whose five arguments are again among them, is an integer relation among twelve symbols. Eleven such relations, with integer weights, add up to $6$ times $2[-\\varepsilon] + [\\varepsilon^2] + 6[\\varepsilon]$. For instance, at $(x, y) = (-\\varepsilon^{-1}, -\\varepsilon)$ the five arguments are $-\\varepsilon^{-1}, -\\varepsilon, \\varepsilon^2, \\varepsilon, \\varepsilon^{-1}$, which gives $[-\\varepsilon^{-1}] + [\\varepsilon^2] + [\\varepsilon^{-1}] = [-\\varepsilon] + [\\varepsilon]$. Each relation is checked by reducing its five arguments, and the inverses that the relation needs, modulo the cubic; every inverse is again a polynomial in $\\varepsilon$ because $\\varepsilon^{-1} = \\varepsilon + \\varepsilon^2$. The second sentence follows from $3[y] = 6[\\varepsilon]$ in the $5_2$ proposition."
 msgstr ""
 
@@ -1889,7 +1889,7 @@ msgstr ""
 msgid "For Item 4, subtracting reversed indices in $\\mathbb{Z}$ gives $(n - 1 - i) - (n - 1 - j) = j - i$, whence $T_{\\rho_n(i),\\,\\rho_n(j)} = c(j - i) = T_{j,i}$, while $(i + 1) - (j + 1) = i - j$ gives $T_{i+1,\\,j+1} - T_{i,j} = 0$. Given $K^{(1)}, K^{(2)}$ with vanishing interior shift-displacement agreeing on row $0$ and column $0$, induction on row index $k$ uses row-$0$ agreement at $k = 0$, column-$0$ agreement when the column index is $0$, and $K^{(r)}_{k+1,\\,j+1} = K^{(r)}_{k,j}$ for positive column index $j + 1$. Peeling the last and first terms of $[m + 1]_q = \\sum_{j=0}^m q^{m-j} q_i^j$ yields $[m + 1]_q = q [m]_q + q_i^m$ and $[m + 1]_q = q^m + q_i [m]_q$, whose difference is $(q - q_i)[m]_q = q^m - q_i^m$. Over a strict ordered commutative ring with $a_0 < \\dots < a_{n-1}$ and $0 < w_i$, partitioning $\\{0, \\dots, n - 1\\} \\setminus \\{i\\}$ into $\\{j < i\\}$ (where $a_i - a_j > 0$) and $\\{j > i\\}$ (cardinality $n - 1 - i$, where $a_i - a_j = -(a_j - a_i) < 0$) extracts $(-1)^{n-1-i}$ times a product of strictly positive elements, so $(-1)^{n-1-i} S_n(a_i) > 0$; multiplying adjacent indices $k$ and $k + 1$ leaves a single unpaired factor $-1$, proving $S_n(a_k) S_n(a_{k+1}) < 0$. When $1 < q$ and $q\\,q_i = 1$, $q_i > 0$ and $[m + 1]_q = q [m]_q + q_i^m > [m]_q > 0$ for all $m \\ge 1$, so $[k + 2]_q^2 - [k + 1]_q^2 = ([k + 2]_q - [k + 1]_q)([k + 2]_q + [k + 1]_q) > 0$, making $a_k = [k + 1]_q^2$ strictly increasing and establishing $S_N\\bigl([k + 1]_q^2\\bigr)\\,S_N\\bigl([k + 2]_q^2\\bigr) < 0$."
 msgstr "对于第 4 项，在 $\\mathbb{Z}$ 中减去反转的指标得到 $(n - 1 - i) - (n - 1 - j) = j - i$，从而 $T_{\\rho_n(i),\\,\\rho_n(j)} = c(j - i) = T_{j,i}$；而 $(i + 1) - (j + 1) = i - j$ 给出 $T_{i+1,\\,j+1} - T_{i,j} = 0$。给定内部平移位移为零、且在第 $0$ 行与第 $0$ 列上一致的 $K^{(1)}, K^{(2)}$，对行指标 $k$ 的归纳使用 $k = 0$ 处的第 $0$ 行一致性、列指标为 $0$ 时的第 $0$ 列一致性，以及对正列指标 $j + 1$ 的 $K^{(r)}_{k+1,\\,j+1} = K^{(r)}_{k,j}$。剥离 $[m + 1]_q = \\sum_{j=0}^m q^{m-j} q_i^j$ 的最后一项与第一项得到 $[m + 1]_q = q [m]_q + q_i^m$ 与 $[m + 1]_q = q^m + q_i [m]_q$，其差为 $(q - q_i)[m]_q = q^m - q_i^m$。在满足 $a_0 < \\dots < a_{n-1}$ 与 $0 < w_i$ 的严格有序交换环上，将 $\\{0, \\dots, n - 1\\} \\setminus \\{i\\}$ 划分为 $\\{j < i\\}$（其中 $a_i - a_j > 0$）与 $\\{j > i\\}$（基数为 $n - 1 - i$，其中 $a_i - a_j = -(a_j - a_i) < 0$），提取出 $(-1)^{n-1-i}$ 乘以严格正元素之积，因此 $(-1)^{n-1-i} S_n(a_i) > 0$；将相邻指标 $k$ 与 $k + 1$ 相乘，留下单个未配对的因子 $-1$，从而证明 $S_n(a_k) S_n(a_{k+1}) < 0$。当 $1 < q$ 且 $q\\,q_i = 1$ 时，对所有 $m \\ge 1$ 有 $q_i > 0$ 与 $[m + 1]_q = q [m]_q + q_i^m > [m]_q > 0$，因此 $[k + 2]_q^2 - [k + 1]_q^2 = ([k + 2]_q - [k + 1]_q)([k + 2]_q + [k + 1]_q) > 0$，使 $a_k = [k + 1]_q^2$ 严格递增，从而确立 $S_N\\bigl([k + 1]_q^2\\bigr)\\,S_N\\bigl([k + 2]_q^2\\bigr) < 0$。"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:16
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:16
 msgid "For item 4, the same twelve shapes carry the symbol $[\\varepsilon] + [1-\\varepsilon] = [\\varepsilon] + [\\varepsilon^5]$, since $1 - \\varepsilon = \\varepsilon^5$. The same eleven relations as in item 3, with a second set of integer weights, add up to $2[-\\varepsilon] + [\\varepsilon^2] + 7[\\varepsilon] + [\\varepsilon^5]$ itself, with no multiplier. One of them, at $(x, y) = (\\varepsilon^2, \\varepsilon^5)$, reads $[\\varepsilon^2] + [\\varepsilon^3] + [\\varepsilon^2] = 2[\\varepsilon^5]$ and is where the reflection symbol $[\\varepsilon^5] = [1-\\varepsilon]$ enters. Item 3's weights are six times these, plus a further combination of the same relations that equals $-6\\,([\\varepsilon] + [\\varepsilon^5])$; so item 3 is item 4 multiplied by $6$, with the reflection element cancelled. The second sentence again uses $3[y] = 6[\\varepsilon]$. $\\square$"
 msgstr ""
 
@@ -2117,7 +2117,7 @@ msgstr ""
 msgid "If $V$ glues along binary joins, then the roots of $V$ glue and the units of its monoid presheaf glue."
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:3
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:3
 msgid "If $w \\in F$ satisfies $w = (1+w)^2(1-w)$, then $w^3 + w^2 - 1 = 0$. If instead $w = -(1+w)^2(1-w)$, then $w^3 + w^2 - 2w - 1 = 0$."
 msgstr ""
 
@@ -2762,11 +2762,11 @@ msgstr "设 $e^0, \\dots, e^3$ 为具有中心系数的一形式标架，$\\math
 msgid "Let $F$ be a field. Write $\\mathcal{P}(F)$ for the pre-Bloch group: the free abelian group on symbols $[z]$, $z \\in F \\setminus \\{0,1\\}$, modulo the five-term relations, one for each pair $x, y \\in F \\setminus \\{0,1\\}$ with $x \\neq y$,"
 msgstr "设 $F$ 为域。记 $\\mathcal{P}(F)$ 为前 Bloch 群：由符号 $[z]$（$z \\in F \\setminus \\{0,1\\}$）生成的自由阿贝尔群，模去五项关系，对每一对满足 $x \\neq y$ 的 $x, y \\in F \\setminus \\{0,1\\}$ 各有一个关系，"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/five-two-triangulation-classes-agree.md:1
+#: folio/quantum-observable-universe/q-geometry/five-two-triangulation-classes-agree.md:1
 msgid "Let $F$ be a nontrivial commutative ring and $y \\in F$ a root of $y^3 - 2y^2 + 3y - 1$, with $\\varepsilon = y^2 - y + 1$ and $\\theta = -(\\varepsilon + \\varepsilon^2)$, as in the <a0>pre-Archimedean $5_2$ class</a0>. Then in $\\mathcal{P}(F)$"
 msgstr "设 $F$ 为非平凡交换环，$y \\in F$ 为 $y^3 - 2y^2 + 3y - 1$ 的一个根，并取 $\\varepsilon = y^2 - y + 1$ 与 $\\theta = -(\\varepsilon + \\varepsilon^2)$，如<a0>前阿基米德 $5_2$ 类</a0>中那样。则在 $\\mathcal{P}(F)$ 中"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:1
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:1
 msgid "Let $F$ be a nontrivial commutative ring, with $\\mathcal{P}(F)$, $\\mathcal{B}(F)$ and $\\delta[z] = z \\wedge (1-z)$ as in the <a0>pre-Archimedean figure-eight class</a0>, and let $\\varepsilon \\in F$ satisfy $\\varepsilon^3 + \\varepsilon^2 = 1$, the unit of the <a1>$5_2$ class</a1>. Define the pretzel class $\\mathcal{C}_{\\mathrm{pr}}(w) = 2[-w] + [w^2]$, read off the dilogarithm terms $2\\,\\mathrm{Li}_2(-e^z) + \\mathrm{Li}_2(e^{2z})$ of the level-2 potential $V(z) = z^2 + 2\\,\\mathrm{Li}_2(-e^z) + \\mathrm{Li}_2(e^{2z})$ of the $(-2,3,7)$ pretzel at $x = 1$. Then:"
 msgstr ""
 
@@ -3460,7 +3460,7 @@ msgstr "无条件各项的证明。第 1 项是 $[n]_q$ 的三项递推逐系数
 msgid "Proof. All five come from the two relations $q q^{-1} = 1$ and $q + q^{-1} = \\delta$, so $q$ and $q^{-1}$ are the two roots of $x^2 - \\delta x + 1$. Multiplying $q^{n+1} + q^{-(n+1)}$ by $q + q^{-1}$ gives $q^{n+2} + q^{-(n+2)} + q^n + q^{-n}$, which is the recursion of $s_n$; the same computation with a minus sign gives the recursion of $u_n$ for $(q^n - q^{-n})/h$, stated without division as $q^n - q^{-n} = h u_n$. For the q-integers, splitting off the first or the last term of the sum gives $[n+1]_q = q[n]_q + q^{-n} = q^{-1}[n]_q + q^n$, and these two together give $[n+2]_q = \\delta[n+1]_q - [n]_q$, again the recursion of $u_n$ \\cite{kassel1995}. Item 2 is $h^2 = (q + q^{-1})^2 - 4qq^{-1}$. Item 3 is the Cassini identity of a recursion with determinant $1$: substituting $u_{n+3} = \\delta u_{n+2} - u_{n+1}$ turns the left side at $n + 1$ into the left side at $n$, and at $n = 0$ it is $1$. Item 4 is $q\\delta - 2q = q^2 + 1 - 2q$. Item 5 is the corpus cubic $(V - 1)(V^2 + (1 + h^2)V + 1) = 0$ with item 2 substituted. $\\square$"
 msgstr "证明。五项全都来自两个关系 $q q^{-1} = 1$ 与 $q + q^{-1} = \\delta$，因此 $q$ 与 $q^{-1}$ 是 $x^2 - \\delta x + 1$ 的两个根。将 $q^{n+1} + q^{-(n+1)}$ 乘以 $q + q^{-1}$ 得到 $q^{n+2} + q^{-(n+2)} + q^n + q^{-n}$，这就是 $s_n$ 的递推；带负号的同一计算给出 $(q^n - q^{-n})/h$ 的 $u_n$ 递推，以不含除法的形式写作 $q^n - q^{-n} = h u_n$。对于 q-整数，拆出和的首项或末项得到 $[n+1]_q = q[n]_q + q^{-n} = q^{-1}[n]_q + q^n$，二者合起来给出 $[n+2]_q = \\delta[n+1]_q - [n]_q$，这又是 $u_n$ 的递推 \\cite{kassel1995}。第 2 项即 $h^2 = (q + q^{-1})^2 - 4qq^{-1}$。第 3 项是行列式为 $1$ 的递推的 Cassini 恒等式：代入 $u_{n+3} = \\delta u_{n+2} - u_{n+1}$ 将 $n + 1$ 处的左边化为 $n$ 处的左边，而在 $n = 0$ 处它等于 $1$。第 4 项即 $q\\delta - 2q = q^2 + 1 - 2q$。第 5 项是代入第 2 项后的语料库三次式 $(V - 1)(V^2 + (1 + h^2)V + 1) = 0$。$\\square$"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/five-two-triangulation-classes-agree.md:9
+#: folio/quantum-observable-universe/q-geometry/five-two-triangulation-classes-agree.md:9
 msgid "Proof. Everything lives among the units $\\pm\\varepsilon^k$, because $\\varepsilon^3 + \\varepsilon^2 = 1$ makes $1 - (\\pm\\varepsilon^k)$ again of that form for twelve of them: for instance $1 - \\varepsilon = \\varepsilon^5$, $1 - \\varepsilon^2 = \\varepsilon^3$ and $1 - \\theta = \\varepsilon^{-3}$. A five-term relation at a pair of these units therefore has all five arguments of the same form, and the relations become integer vectors on twelve symbols. Row reduction over $\\mathbb{Z}$ shows that $6[y] - 6[\\theta]$ is a combination of seven of them, at the pairs"
 msgstr "证明。一切都发生在单位 $\\pm\\varepsilon^k$ 之间，因为 $\\varepsilon^3 + \\varepsilon^2 = 1$ 使得其中十二个单位的 $1 - (\\pm\\varepsilon^k)$ 仍具有该形式：例如 $1 - \\varepsilon = \\varepsilon^5$、$1 - \\varepsilon^2 = \\varepsilon^3$ 以及 $1 - \\theta = \\varepsilon^{-3}$。因此，在这些单位的一对处的五项关系，其五个自变量都具有同样的形式，于是这些关系成为十二个符号上的整数向量。在 $\\mathbb{Z}$ 上作行约化表明，$6[y] - 6[\\theta]$ 是其中七个关系的组合，取于以下各对"
 
@@ -3472,7 +3472,7 @@ msgstr "证明。第 1 项是乘积的最后一个因子：从 $m$ 过渡到 $m+
 msgid "Proof. See \\cite{fulton-harris1991}. Both sides have the same character, as the weights $-j - j', \\dots, j + j'$ are counted with multiplicity on each side. For the placement, the characters of $\\mathrm{Sym}^2(V_j)$ and $\\Lambda^2(V_j)$ are computed from the weights of $V_j$ and compared with those of the $V_k$, which splits the summands by the parity of $2j - k$. $\\square$"
 msgstr "证明。见 \\cite{fulton-harris1991}。两边具有相同的特征标，因为权 $-j - j', \\dots, j + j'$ 在两边都按重数计数。至于直和项的归属，由 $V_j$ 的权计算 $\\mathrm{Sym}^2(V_j)$ 与 $\\Lambda^2(V_j)$ 的特征标，并与诸 $V_k$ 的特征标比较，这便按 $2j - k$ 的奇偶性将直和项分开。$\\square$"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:8
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:8
 msgid "Proof. The point is that the pretzel's geometric saddle is the same unit $\\varepsilon$ that carries the $5_2$ class, and every shape that appears is $\\pm$ a power of it, so the whole computation stays inside the subgroup of $\\mathcal{P}(F)$ spanned by those shapes."
 msgstr ""
 
@@ -3624,7 +3624,7 @@ msgstr "注记（不属于已证明陈述的一部分）。对于 $\\mathcal{O}_
 msgid "Remark (not part of the proved statement). Item 1 is what lets the pairing pass to the exterior square. In an $R$-linear :refterm[rigid monoidal category]{#rigid-monoidal-category} with $V$ simple and symplectically self-dual, the alternating pairing $\\mathrm{ev}_V \\circ (\\mathrm{id} \\otimes \\phi)$ factors through $\\Lambda^2 V$ as an epimorphism $\\epsilon \\colon \\Lambda^2 V \\to \\mathbf{1}$, and if $\\epsilon$ is an isomorphism the antisymmetric channel has rank one, which is the hypothesis of item 2. That factorisation, and the identification of $n$ with the rank of $V$, are not part of the formal statement. The alternating condition alone does not fix the rank: symplectically self-dual simple objects of every even rank exist. Away from the symmetric braiding, without rank-naturality only the categorical loop dimension $\\delta = \\operatorname{tr}(\\mathrm{id}_V)$ is fixed. The factorisation, which supplies the volume form required by the QOU axioms, is:"
 msgstr "注记（不属于已证明陈述的一部分）。第 1 项使配对得以过渡到外平方。在一个 $R$-线性:refterm[刚性幺半范畴]{#rigid-monoidal-category}中，若 $V$ 是单的且辛自对偶，则交错配对 $\\mathrm{ev}_V \\circ (\\mathrm{id} \\otimes \\phi)$ 经由 $\\Lambda^2 V$ 分解为满态射 $\\epsilon \\colon \\Lambda^2 V \\to \\mathbf{1}$，而若 $\\epsilon$ 是同构，则反对称通道的秩为一，这正是第 2 项的假设。该分解以及将 $n$ 等同于 $V$ 的秩，都不属于形式陈述的一部分。仅凭交错条件并不能确定秩：每个偶数秩的辛自对偶单对象都存在。在对称辫化之外，若无秩自然性，只有范畴圈维数 $\\delta = \\operatorname{tr}(\\mathrm{id}_V)$ 被确定。提供 QOU 公理所要求的体积形式的分解为："
 
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md:18
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.md:18
 msgid "Remark (not part of the proved statement). Item 4 identifies the discrepancy between the two classes as the reflection element $[x] + [1-x]$ at $x = \\varepsilon$, the element that Dupont and Sah show is independent of $x$ and of order dividing $6$ in $\\mathcal{P}$ of a field \\cite{dupont-sah1982}. Within the twelve shapes, $[\\varepsilon] + [1-\\varepsilon]$ is a combination of five-term relations only after multiplying by $6$; whether it vanishes in $\\mathcal{P}(F)$ is not decided here. Any homomorphism from $\\mathcal{P}(F)$ into a torsion-free group sends the pretzel class to minus the image of the $5_2$ class. With the Bloch–Wigner function at the complex root, this is the archimedean statement that the geometric saddle of the pretzel state integral has volume $\\mathrm{Vol}(5_2)$; the $(-2,3,7)$ pretzel complement and the $5_2$ complement share the cubic field of discriminant $-23$ and the volume $2.8281\\ldots$ \\cite{garoufalidis-zagier-2024}. That archimedean step is not taken here. The identification of the state integral's dilogarithm terms with the symbol $\\mathcal{C}_{\\mathrm{pr}}$ is the definition, not a theorem about the integral."
 msgstr ""
 
@@ -3632,7 +3632,7 @@ msgstr ""
 msgid "Remark (not part of the proved statement). Over a field of characteristic $\\neq 2$ the adjoint module is the irreducible spin-1 representation $V_1$, of highest weight $2$, so the lemma reads $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. At generic $q$ the finite-dimensional type-1 modules of $U_q(\\mathfrak{sl}_2)$ are classified by the same highest weights and $V_1$ stays simple \\cite{kassel1995}, so by Schur's lemma $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ holds there too; this quantum statement is cited and used as an input, not reproved. Neither statement concerns the adjoint coaction of $\\mathcal{O}_q(G)$ on itself: by the Peter–Weyl decomposition $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, each summand $\\mathrm{End}(V_\\lambda)$ carries the invariant $\\mathrm{id}_{V_\\lambda}$, so the invariants of that coaction are the class functions and are not zero."
 msgstr "注记（不属于已证明陈述的一部分）。在特征 $\\neq 2$ 的域上，伴随模是最高权为 $2$ 的不可约自旋 1 表示 $V_1$，因此该引理读作 $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$。在一般的 $q$ 处，$U_q(\\mathfrak{sl}_2)$ 的有限维 1 型模由同样的最高权分类，且 $V_1$ 仍是单的 \\cite{kassel1995}，因此由 Schur 引理，$\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ 在那里同样成立；这一量子陈述为引用，并作为输入使用，此处未重新证明。两个陈述都不涉及 $\\mathcal{O}_q(G)$ 在自身上的伴随余作用：由 Peter–Weyl 分解 $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}，每个直和项 $\\mathrm{End}(V_\\lambda)$ 都带有不变量 $\\mathrm{id}_{V_\\lambda}$，因此该余作用的不变量是类函数，且不为零。"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/five-two-triangulation-classes-agree.md:17
+#: folio/quantum-observable-universe/q-geometry/five-two-triangulation-classes-agree.md:17
 msgid "Remark (not part of the proved statement). Since $\\theta = 1 - 1/y$, the gap $[\\theta] - [y]$ is an instance of the symmetry $[z] = [1 - 1/z]$, which Suslin's five-term relations imply only up to $6$-torsion over a general field and exactly over an algebraically closed one \\cite{dupont-sah1982}. So over $\\mathbb{C}$ the two classes are equal; that step is cited, not formalised. Over the trace field itself, equality is not decided here. Every regulator into a torsion-free group takes the same value on both classes; for the Bloch–Wigner function this gives $D(2[\\theta] + 2[\\varepsilon]) = D(3[y]) = \\mathrm{Vol}(5_2)$."
 msgstr "注记（不属于已证明陈述的一部分）。由于 $\\theta = 1 - 1/y$，间隙 $[\\theta] - [y]$ 是对称性 $[z] = [1 - 1/z]$ 的一个实例，而 Suslin 的五项关系在一般域上仅在相差 $6$-挠的意义下蕴涵该对称性，在代数闭域上则精确地蕴涵它 \\cite{dupont-sah1982}。因此在 $\\mathbb{C}$ 上两个类相等；这一步为引用，未经形式化。在迹域本身上，相等与否此处不作判定。每个取值于无挠群的调节子在两个类上取相同的值；对 Bloch–Wigner 函数，这给出 $D(2[\\theta] + 2[\\varepsilon]) = D(3[y]) = \\mathrm{Vol}(5_2)$。"
 
@@ -3993,7 +3993,7 @@ msgstr ""
 msgid "so the statistical-mechanics partition function written in energy variables and the Frobenius weighted sum are the same object in two bases."
 msgstr "因此以能量变量写出的统计力学配分函数与 Frobenius 加权和是同一对象在两组基下的表示。"
 
-#: folio/quantum-observable-universe/quantum-observable-universes/five-two-triangulation-classes-agree.md:7
+#: folio/quantum-observable-universe/q-geometry/five-two-triangulation-classes-agree.md:7
 msgid "So the three-tetrahedron class and the layered four-tetrahedron class of $S^3 \\setminus 5_2$ differ at most by an element of order $3$."
 msgstr "因此 $S^3 \\setminus 5_2$ 的三四面体类与分层四四面体类至多相差一个 $3$ 阶元素。"
 
@@ -7902,7 +7902,7 @@ msgid "Temperley--Lieb trace-radical quotient on two-dimensional strands"
 msgstr "二维股上的 Temperley--Lieb 迹根基商"
 
 #. Title of status block "prop:pre-archimedean-pretzel-237-bloch-class"
-#: folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.ts:5
+#: folio/quantum-observable-universe/q-geometry/pre-archimedean-pretzel-237-bloch-class.ts:5
 msgctxt "title"
 msgid "The $(-2,3,7)$ pretzel saddle is the $5_2$ unit, and its class is minus the $5_2$ class minus a reflection element"
 msgstr ""
@@ -8256,7 +8256,7 @@ msgid "The three structures of the Reeb bundle"
 msgstr "Reeb 丛的三种结构"
 
 #. Title of status block "cor:five-two-triangulation-classes-agree"
-#: folio/quantum-observable-universe/quantum-observable-universes/five-two-triangulation-classes-agree.ts:5
+#: folio/quantum-observable-universe/q-geometry/five-two-triangulation-classes-agree.ts:5
 msgctxt "title"
 msgid "The two $5_2$ triangulation classes agree up to $3$-torsion"
 msgstr "两个 $5_2$ 三角剖分类在相差 $3$-挠的意义下一致"
@@ -9087,7 +9087,7 @@ msgstr "取 $q$ 如陈述中所设，令 $\\mathbf{C}$ 为以权格 $\\mathbb{Z}
 msgid "With $q$ extracted and shown unique, the classical objects of the earlier sections can be replaced by their deformations. This section collects those deformations. It is long, and its blocks fall into four groups, each using the one before."
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-observable-universes/five-two-triangulation-classes-agree.md:15
+#: folio/quantum-observable-universe/q-geometry/five-two-triangulation-classes-agree.md:15
 msgid "with coefficients $3, -2, -3, 2, -1, 2, -1$. Each relation is checked by writing out the inverses as polynomials in $\\varepsilon$. Hence $6[y] = 6[\\theta]$. The <a0>pre-Archimedean $5_2$ class</a0> gives $[y] = 2[\\varepsilon]$, so $3(2[\\theta] + 2[\\varepsilon]) = 6[\\theta] + 6[\\varepsilon] = 6[y] + 3[y] = 9[y]$. $\\square$"
 msgstr "系数为 $3, -2, -3, 2, -1, 2, -1$。每个关系都通过将逆元写成 $\\varepsilon$ 的多项式来验证。因此 $6[y] = 6[\\theta]$。<a0>前阿基米德 $5_2$ 类</a0>给出 $[y] = 2[\\varepsilon]$，故 $3(2[\\theta] + 2[\\varepsilon]) = 6[\\theta] + 6[\\varepsilon] = 6[y] + 3[y] = 9[y]$。$\\square$"
 
