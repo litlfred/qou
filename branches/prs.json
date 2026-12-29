@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T19:44:42Z",
- "generatedBy": "preview-index.yml run 52598918128",
+ "generatedAt": "2026-12-29T20:14:07Z",
+ "generatedBy": "preview-index.yml run 52604421944",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,65 +110,20 @@
  },
  "prs": [
   {
-   "number": 21598,
-   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
-   "stage": "ready",
-   "labels": [],
-   "head": "e884cf117fce7502f2038aa2f264bbc9cbc9ec3d",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T19:44:07Z",
-   "createdAt": "2026-12-29T19:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
-   }
-  },
-  {
-   "number": 21579,
-   "title": "The volume form as a stationary action",
-   "stage": "ready",
-   "labels": [],
-   "head": "b6c6ba97f72382f44d6db5dae0384bbf74828f2a",
-   "branch": "claude/volume-form-action-2026-12-29",
-   "updatedAt": "2026-12-29T19:43:44Z",
-   "createdAt": "2026-12-29T18:33:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVwixb1cPopVNFPYASttHCh"
-   }
-  },
-  {
-   "number": 21599,
-   "title": "Chain of a volume form over rings: no field left",
+   "number": 21597,
+   "title": "Isospin: the bond's q is q-isospin; q-Casimir in the bonds (slope not derived)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "9c8db407e7a56f5654f858785d28ddf3a7fe40e1",
-   "branch": "claude/chain-over-a-ring-2026-12-29",
-   "updatedAt": "2026-12-29T19:41:20Z",
-   "createdAt": "2026-12-29T19:41:19Z",
+   "head": "80b5a8478d4c197ec5b1205e5082df4f79d8aa77",
+   "branch": "claude/project-thread-n41bs2",
+   "updatedAt": "2026-12-29T20:10:47Z",
+   "createdAt": "2026-12-29T19:14:51Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
-   }
-  },
-  {
-   "number": 21578,
-   "title": "The Standard Model by three axioms: Strands, Matter, Generations",
-   "stage": "draft",
-   "labels": [],
-   "head": "262242e1cabfc0bd659f5a851361c3aaf0a269e5",
-   "branch": "claude/standard-model-axioms-2026-12-29",
-   "updatedAt": "2026-12-29T19:40:25Z",
-   "createdAt": "2026-12-29T18:30:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPzPaANN1kddmU7Gn3L1xAQ"
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRYBFo8uDMWfqtuSGubR14H"
    }
   },
   {
@@ -176,9 +131,9 @@
    "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
    "stage": "draft",
    "labels": [],
-   "head": "5a20ca409e49b35742d02accf2cfb13867d79e29",
+   "head": "7e21aea9234a546aab6af8227a5df6b5a7a4f241",
    "branch": "claude/ew-pdg2024-sweep-2026-12-29",
-   "updatedAt": "2026-12-29T19:39:01Z",
+   "updatedAt": "2026-12-29T20:06:21Z",
    "createdAt": "2026-12-29T18:22:52Z",
    "author": "litlfred",
    "thread": {
@@ -187,13 +142,25 @@
    }
   },
   {
+   "number": 21601,
+   "title": "Lean split batch 5 + tidy MathlibContrib names with a naming QA audit",
+   "stage": "ready",
+   "labels": [],
+   "head": "65ff0902aa9407d55f151a897eaf2bd7d725ab32",
+   "branch": "claude/project-thread-uk39qm",
+   "updatedAt": "2026-12-29T20:03:27Z",
+   "createdAt": "2026-12-29T19:52:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21562,
    "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
    "stage": "draft",
    "labels": [],
-   "head": "edd598e5c2954c1343b64dea37bf328f6cabcfff",
+   "head": "2c49ce5c15891531e8a01c39be3d462fa0af3298",
    "branch": "claude/recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T19:37:11Z",
+   "updatedAt": "2026-12-29T19:47:03Z",
    "createdAt": "2026-12-29T17:07:19Z",
    "author": "litlfred",
    "thread": {
@@ -202,20 +169,18 @@
    }
   },
   {
-   "number": 21597,
-   "title": "Isospin: the bond's q is q-isospin; q-Casimir in the bonds (slope not derived)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "201de15c3294c73050b52a8fd1e112fad3e76198",
-   "branch": "claude/project-thread-n41bs2",
-   "updatedAt": "2026-12-29T19:32:19Z",
-   "createdAt": "2026-12-29T19:14:51Z",
+   "number": 21598,
+   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
+   "stage": "ready",
+   "labels": [],
+   "head": "d3b80500bf51438a16ff302b4b2536eabad6c2b1",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T19:45:13Z",
+   "createdAt": "2026-12-29T19:26:41Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRYBFo8uDMWfqtuSGubR14H"
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
    }
   },
   {
