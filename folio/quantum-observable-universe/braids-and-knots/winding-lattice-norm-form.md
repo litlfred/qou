@@ -25,3 +25,5 @@ Second, the level set $(2m+\ell)^2 - 3\ell^2 = 4$ is twice Pell's equation. Put 
 The contrast in items 1 and 2 is what distinguishes the two orders. The silver recursion $(a,b) \mapsto (2a+3b,\, a+2b)$ *preserves* $a^2 - 3b^2$; the golden recursion $(a,b) \mapsto (b,\, a+b)$ *negates* $a^2 + ab - b^2$. Each is a single polynomial identity. Hence a sign alternating with a winding exponent is structurally unavailable on the cusp-torus order and available on the golden order carried by :refterm[Bring's surface]{#brings-surface}.
 
 The ring identity holds over a generic commutative ring (no ordering, no $\mathbb{R}$, $s$ entering only through $s^2 = 3$), the two norm recursions hold over $\mathbb{Z}$, and induction gives $N(\varphi^n) = (-1)^n$.
+
+**Historical note.** Pell's equation was studied by Brahmagupta in 628, who showed how to compose solutions. The cyclic method that solves it in general is due to Jayadeva and to Bhaskara II, who wrote in 1150 \cite{selenius1975}.

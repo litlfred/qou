@@ -4,5 +4,5 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-wk-carriers",
   title: "W and Z",
-  cites: ["klute2020-mit-8701", "tong-sm-lectures"],
+  cites: ["klute2020-mit-8701", "tong-sm-lectures", "glashow1961", "weinberg1967", "salam1968"],
 });

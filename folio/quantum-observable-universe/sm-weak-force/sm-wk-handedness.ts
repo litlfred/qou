@@ -4,5 +4,5 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-wk-handedness",
   title: "Handedness",
-  cites: ["klute2020-mit-8701"],
+  cites: ["klute2020-mit-8701", "lee-yang-1956", "wu1957parity", "sudarshan-marshak1958", "feynman-gellmann1958"],
 });
