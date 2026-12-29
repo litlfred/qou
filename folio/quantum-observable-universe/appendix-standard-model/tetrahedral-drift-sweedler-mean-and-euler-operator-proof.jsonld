@@ -22,7 +22,6 @@
     "quantum-pressure",
     "laurent-polynomial"
   ],
-  "leanVerified": true,
   "text": "tetrahedral-drift-sweedler-mean-and-euler-operator-proof.md",
   "provenance": "authored"
 }
