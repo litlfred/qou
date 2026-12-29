@@ -5,7 +5,7 @@
  "scriptHash": "c3630136cfca",
  "inputs": {
   "weinberg-two-stage-chiral-threshold.witness.json": "e634e6ff8a04",
-  "seesaw-pmns-weinberg-lock.witness.json": "4dcb9535dc07"
+  "seesaw-pmns-weinberg-lock.witness.json": "0fc7a2600f45"
  },
  "ladder": {
   "single_step_ratio": "4.3093704981088130808",
@@ -104,6 +104,6 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-29T19:17:17.133029+00:00",
- "commitSha": "8f3e1a0d2a80bd051cdff746e742aa18f179ed51"
+ "computedAt": "2026-12-29T19:37:52.459632+00:00",
+ "commitSha": "7bdb5d2590eee2a8e3f664be4bcdcce49e6b820c"
 }
