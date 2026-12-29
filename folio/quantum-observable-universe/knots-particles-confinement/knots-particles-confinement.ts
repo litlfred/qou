@@ -218,6 +218,8 @@ export default chapter({
         "proton-normaliser-colour-closure",
         "three-scalings-of-the-singlet",
         "three-scalings-of-the-singlet-proof",
+        "singlet-sum-over-orderings",
+        "singlet-sum-over-orderings-proof",
         "colour-factor-per-baryon",
         "colour-factor-per-baryon-proof",
         "cp-violation-spectral-form",
