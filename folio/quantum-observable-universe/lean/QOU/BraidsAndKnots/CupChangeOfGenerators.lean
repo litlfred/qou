@@ -2,6 +2,7 @@ import QOU.BraidsAndKnots.CupRingPiece
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import UGB.GrobnerShirshov.AlgOps
+import MathlibExt.BraidedExteriorSelfDual
 
 /-!
 # The cup algebra's Hilbert function does not depend on the choice of generators
@@ -192,7 +193,7 @@ theorem linearIndependent_algebraMap {ι W : Type*} {v : ι → W → k}
 
 /-- Pushing coefficients into the algebraic closure. -/
 noncomputable abbrev φ : MA (Fin n) k →+* MA (Fin n) (AlgebraicClosure k) :=
-  MonoidAlgebra.mapRangeRingHom (FreeMonoid (Fin n)) (algebraMap k (AlgebraicClosure k))
+  MonoidAlgebra.mapRingHom (M := FreeMonoid (Fin n)) (algebraMap k (AlgebraicClosure k))
 
 theorem φ_smul (c : k) (x : MA (Fin n) k) :
     φ (c • x) = algebraMap k (AlgebraicClosure k) c • φ x := by
@@ -212,14 +213,19 @@ theorem finrank_span_map (S : Set (MA (Fin n) k)) (hS : S.Finite) :
   have h1 : finrank k (Submodule.span k S) = Fintype.card T := by
     rw [← hspan, ← finrank_span_eq_card hT, Subtype.range_coe]
   have hφT : LinearIndependent (AlgebraicClosure k) (fun t : T => φ (t : MA (Fin n) k)) := by
-    have hc : LinearIndependent k (fun t : T => ((t : MA (Fin n) k) : FreeMonoid (Fin n) → k)) :=
-      hT.map' (Finsupp.lcoeFun) (LinearMap.ker_eq_bot.mpr fun f g h => Finsupp.ext fun a => congrFun h a)
+    let cf : MA (Fin n) k →ₗ[k] (FreeMonoid (Fin n) → k) :=
+      Finsupp.lcoeFun ∘ₗ (MonoidAlgebra.coeffLinearEquiv k).toLinearMap
+    have hcf : LinearMap.ker cf = ⊥ := LinearMap.ker_eq_bot.mpr fun f g h =>
+      (MonoidAlgebra.coeffLinearEquiv k).injective (Finsupp.ext fun a => congrFun h a)
+    have hc0 : LinearIndependent k (cf ∘ fun t : T => (t : MA (Fin n) k)) := hT.map' cf hcf
+    have hc : LinearIndependent k (fun t : T => fun m => (t : MA (Fin n) k).coeff m) := hc0
     have h2 := linearIndependent_algebraMap hc
-    refine LinearIndependent.of_comp (Finsupp.lcoeFun (R := AlgebraicClosure k)) ?_
+    refine LinearIndependent.of_comp (Finsupp.lcoeFun (R := AlgebraicClosure k) ∘ₗ
+      (MonoidAlgebra.coeffLinearEquiv (AlgebraicClosure k)).toLinearMap) ?_
     convert h2 using 1
     funext t
     funext m
-    exact MonoidAlgebra.mapRangeRingHom_apply _ _ _
+    simp
   have h3 : Submodule.span (AlgebraicClosure k) (Set.range fun t : T => φ (t : MA (Fin n) k)) =
       Submodule.span (AlgebraicClosure k) (φ '' S) := by
     apply le_antisymm
@@ -408,6 +414,23 @@ theorem cupHilbert_hilb_of_rightInv {m : ℕ} [DecidableEq (AlgebraicClosure k)]
     CupHilbert ((m + 2 : ℕ) : ℤ) (fun d => (hilb E d : ℤ)) := by
   simpa only [coef_tableForm] using
     cupHilbert_hilb_field (tableForm E) (tableForm_separatingLeft E F hEF)
+
+open MathlibExt.BraidedExterior QuadraticDualCup in
+/-- **The Koszul identity for the vacuum algebra, over a field, at every rank.** For an
+invertible coefficient table `E` on `m + 2` generators, the Hilbert series of
+`A_E = k⟨x⟩/(Σ E_ij x_i x_j)` (Zhang, `cupHilbert_hilb_of_rightInv`) and the graded ranks
+`1, m + 2, 1` of its quadratic dual `A_E^!` (the braided exterior algebra of a self-dual
+object, `MathlibExt.BraidedExterior.ranks`) satisfy `h_A(t) · h_{A^!}(−t) = 1`. -/
+theorem koszul_identity_of_rightInv {m : ℕ} [DecidableEq (AlgebraicClosure k)]
+    (E F : Fin (m + 2) → Fin (m + 2) → k)
+    (hEF : ∀ i l, ∑ j, E i j * F j l = if i = l then 1 else 0) :
+    PowerSeries.mk (fun d => (hilb E d : ℤ)) *
+      PowerSeries.mk (fun d => (-1 : ℤ) ^ d * (dualRank E d : ℤ)) = 1 := by
+  have h := cupHilbert_hilb_of_rightInv E F hEF
+  have hFE := right_inv_of_left_inv F E hEF
+  refine koszul_identity (DualData.ofInverse E F hFE hEF 0 1 (fun h01 => absurd (congrArg Fin.val h01) (by simp))) _ h.zero ?_ ?_
+  · simpa using h.one
+  · simpa using h.step
 
 end BaseChange
 

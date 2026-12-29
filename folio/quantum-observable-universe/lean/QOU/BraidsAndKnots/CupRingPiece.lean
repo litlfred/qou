@@ -186,18 +186,22 @@ section Degree
 
 /-- Length projection on the free algebra. -/
 noncomputable def lenProj (d : ℕ) : MA (Fin n) R →ₗ[R] MA (Fin n) R :=
-  Finsupp.lsum R fun w : FreeMonoid (Fin n) =>
-    if FreeMonoid.length w = d then Finsupp.lsingle w else 0
+  (MonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap ∘ₗ
+    (Finsupp.lsum R fun w : FreeMonoid (Fin n) =>
+      if FreeMonoid.length w = d then Finsupp.lsingle w else 0) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 theorem lenProj_ofW (d : ℕ) (w : Monomial (Fin n)) :
     lenProj d (ofW w : MA (Fin n) R) = if w.length = d then ofW w else 0 := by
   unfold lenProj ofW
-  rw [show (MonoidAlgebra.single (FreeMonoid.ofList w) (1 : R) : MA (Fin n) R) =
-    Finsupp.single (FreeMonoid.ofList w) 1 from rfl]
-  erw [Finsupp.lsum_single]
   by_cases h : w.length = d
-  · rw [if_pos (show FreeMonoid.length (FreeMonoid.ofList w) = d from h), if_pos h]; rfl
-  · rw [if_neg (show ¬FreeMonoid.length (FreeMonoid.ofList w) = d from h), if_neg h]; rfl
+  · have h' : (FreeMonoid.ofList w).length = d := h
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, Finsupp.lsum_single,
+      MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeffLinearEquiv_symm_apply,
+      MonoidAlgebra.coeff_single, if_pos h', h, ite_true]
+    rfl
+  · have h' : ¬(FreeMonoid.ofList w).length = d := h
+    simp [h, h']
 
 theorem lenProj_of_mem (d : ℕ) {x : MA (Fin n) R} (hx : x ∈ degW d) : lenProj d x = x := by
   induction hx using Submodule.span_induction with
