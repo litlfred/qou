@@ -7,16 +7,16 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 /-!
-# The Wilson weights of `SU(3)` as a coupling with constant `5 β / 18`
+# The Wilson weights of `SU(3)` as a coupling
 
 On the four-dimensional cubic lattice `(ℤ × ℤ) × T` with nonzero transverse shifts, a plaquette uses
 each of its links once. So as a function of one link `g` its exponent is `(β / 3) Re tr (g s)`, where
 `s` is a product of the other three links. A change of another link changes `s` for the plaquettes
-through both links. For `0 ≤ β ≤ 1/5` each of them has an influence of at most `5 β / 18`, by
-`su3_one_link`. A link has at most `18` neighbours of this kind, so the total influence on it is at most
-`5 β`.
+through both links. If `TiltRange β c` holds, each of them has an influence of at most `c`, by
+`su3_one_link` (`wilsonCouplingOf`). For `0 ≤ β ≤ 1/5` one can take `c = 5 β / 18` (`wilsonCoupling`).
+A link has at most `18` neighbours of this kind, so the total influence on it is then at most `5 β`.
 
-This file has only a definition and no theorem.
+This file has only definitions and no theorem.
 -/
 
 namespace QOU.Transcendental.Confinement.SU3WilsonAreaLaw
@@ -30,12 +30,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteS
   [FiniteDimensional ℂ V]
 
 set_option maxHeartbeats 1600000 in
-/-- **The Wilson weights form a coupling with constant `5 β / 18`**, for `0 ≤ β ≤ 1/5`. -/
-noncomputable def wilsonCoupling (h3 : Module.finrank ℂ V = 3) {T : Type*} [AddCommGroup T]
-    [DecidableEq T] [Countable T] {ε : Fin 2 → T} (hε : ∀ k, ε k ≠ 0) {β : ℝ} (hβ : 0 ≤ β)
-    (hβ' : β ≤ 1 / 5) :
+/-- **The Wilson weights form a coupling with constant `c`**, if `TiltRange β c` holds. -/
+noncomputable def wilsonCouplingOf (h3 : Module.finrank ℂ V = 3) {T : Type*} [AddCommGroup T]
+    [DecidableEq T] [Countable T] {ε : Fin 2 → T} (hε : ∀ k, ε k ≠ 0) {β c : ℝ} (hc : TiltRange β c) :
     Coupling (linkAverage (Edge T (Fin 2)) (SU V)) (links ε)
-      (fun p => ofHol (wilson V β) (pword ε p.1)) (5 * β / 18) :=
+      (fun p => ofHol (wilson V β) (pword ε p.1)) c :=
   let M := linkAverage (Edge T (Fin 2)) (SU V)
   -- Haar measure on one link
   have hm : GroupMean M.m :=
@@ -78,7 +77,7 @@ noncomputable def wilsonCoupling (h3 : Module.finrank ℂ V = 3) {T : Type*} [Ad
       rw [e, t.star', Complex.conj_re]
   { pos := fun p U => Real.exp_pos _
     loc := fun p U U' h => congrArg (wilson V β) (hol_congr h)
-    nonneg := by positivity
+    nonneg := hc.2.1
     bath := fun Λ => bathOf M _ (fun U => by rw [prodv]; exact prod_pos fun p _ => Real.exp_pos _)
       fun k l hkl U U' hU u D hu => by
         choose s hs using staple l U
@@ -132,10 +131,18 @@ noncomputable def wilsonCoupling (h3 : Module.finrank ℂ V = 3) {T : Type*} [Ad
                 sum_coe_sort Λ fun p => if l ∈ links ε p ∧ k ∈ links ε p then 1 else 0
             _ = _ := by rw [← card_filter]; exact (congrArg card (filter_filter _ _ Λ)).symm
         rw [hcard]
-        refine su3_one_link h3 hm hβ hβ' (I := I) (J := J) ?_ (filter_subset _ _)
+        refine su3_one_link h3 hm hc (I := I) (J := J) ?_ (filter_subset _ _)
           (fun i hi hiJ => ?_) hu
         · exact (card_le_card fun p hp => mem_around ε l p (mem_filter.1 hp).2).trans
             ((card_around_le ε l).trans (by simp))
         · exact (if_neg fun h => hiJ (mem_filter.2 ⟨hi, h⟩)).symm }
+
+/-- **The Wilson weights form a coupling with constant `5 β / 18`**, for `0 ≤ β ≤ 1/5`. -/
+noncomputable def wilsonCoupling (h3 : Module.finrank ℂ V = 3) {T : Type*} [AddCommGroup T]
+    [DecidableEq T] [Countable T] {ε : Fin 2 → T} (hε : ∀ k, ε k ≠ 0) {β : ℝ} (hβ : 0 ≤ β)
+    (hβ' : β ≤ 1 / 5) :
+    Coupling (linkAverage (Edge T (Fin 2)) (SU V)) (links ε)
+      (fun p => ofHol (wilson V β) (pword ε p.1)) (5 * β / 18) :=
+  wilsonCouplingOf h3 hε ((tiltRange hβ).1 hβ')
 
 end QOU.Transcendental.Confinement.SU3WilsonAreaLaw
