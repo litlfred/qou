@@ -61,6 +61,19 @@ theorem shapeField_eq {n m : ℕ} (T : ShapedTriangulation n) (t : ℂ) (f : ℤ
 /-- The polynomial of `4_1`. -/
 noncomputable def P41 : ℤ[X] := X ^ 2 + C (-1) * X + C (1)
 
+/-- `P41` evaluated at a point of any commutative ring. -/
+theorem aeval_P41 {A : Type*} [CommRing A] (x : A) : aeval x P41 = x^2 - x + 1 := by
+  simp only [P41, map_add, map_mul, map_pow, aeval_X, aeval_C]
+  simp only [eq_intCast]
+  push_cast; ring
+
+/-- The derivative of `P41` evaluated at a point of any commutative ring. -/
+theorem aeval_dP41 {A : Type*} [CommRing A] (x : A) : aeval x (derivative P41) = 2*x - 1 := by
+  simp only [P41, derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, derivative_one, map_add, map_mul, map_pow,
+      aeval_X, aeval_C, zero_mul, zero_add, mul_one, map_zero, map_one, map_natCast]
+  simp only [eq_intCast]
+  push_cast; ring
+
 theorem monic41 : P41.Monic := by unfold P41; monicity!
 
 theorem deg41 : P41.natDegree = 2 := by unfold P41; compute_degree!
@@ -89,14 +102,8 @@ theorem disc41 : Algebra.discr ℚ (pb P41).basis = ((-3 : ℤ) : ℚ) ∧
   haveI : CharZero (Fld P41) := NumberField.to_charZero
   set θ := AdjoinRoot.root (P41.map (Int.castRingHom ℚ)) with hθ
   have h1 : θ^2 - θ + 1 = 0 := by
-    simp only [P41, map_add, map_mul, map_pow, aeval_X, aeval_C] at h0
-    simp only [eq_intCast] at h0
-    push_cast at h0; linear_combination h0
-  have d1 : aeval θ (derivative P41) = 2*θ - 1 := by
-    simp only [P41, derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, derivative_one, map_add, map_mul, map_pow,
-      aeval_X, aeval_C, zero_mul, zero_add, mul_one, map_zero, map_one, map_natCast]
-    simp only [eq_intCast]
-    push_cast; ring
+    exact (aeval_P41 θ).symm.trans h0
+  have d1 : aeval θ (derivative P41) = 2*θ - 1 := aeval_dP41 θ
   set δ := aeval θ (derivative P41) with hδ
   have d2 : δ ^ 2 = -3 := by
     rw [d1]; linear_combination (4) * h1
@@ -145,6 +152,19 @@ theorem field41 {t : ℂ} (ht : GeneratedGluing.K41.minpoly t = 0) :
 /-- The polynomial of `5_2`. -/
 noncomputable def P52 : ℤ[X] := X ^ 3 + C (-2) * X ^ 2 + C (3) * X + C (-1)
 
+/-- `P52` evaluated at a point of any commutative ring. -/
+theorem aeval_P52 {A : Type*} [CommRing A] (x : A) : aeval x P52 = x^3 - 2*x^2 + 3*x - 1 := by
+  simp only [P52, map_add, map_mul, map_pow, aeval_X, aeval_C]
+  simp only [eq_intCast]
+  push_cast; ring
+
+/-- The derivative of `P52` evaluated at a point of any commutative ring. -/
+theorem aeval_dP52 {A : Type*} [CommRing A] (x : A) : aeval x (derivative P52) = 3*x^2 - 4*x + 3 := by
+  simp only [P52, derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, derivative_one, map_add, map_mul, map_pow,
+      aeval_X, aeval_C, zero_mul, zero_add, mul_one, map_zero, map_one, map_natCast]
+  simp only [eq_intCast]
+  push_cast; ring
+
 theorem monic52 : P52.Monic := by unfold P52; monicity!
 
 theorem deg52 : P52.natDegree = 3 := by unfold P52; compute_degree!
@@ -175,14 +195,8 @@ theorem disc52 : Algebra.discr ℚ (pb P52).basis = ((-23 : ℤ) : ℚ) ∧
   haveI : CharZero (Fld P52) := NumberField.to_charZero
   set θ := AdjoinRoot.root (P52.map (Int.castRingHom ℚ)) with hθ
   have h1 : θ^3 - 2*θ^2 + 3*θ - 1 = 0 := by
-    simp only [P52, map_add, map_mul, map_pow, aeval_X, aeval_C] at h0
-    simp only [eq_intCast] at h0
-    push_cast at h0; linear_combination h0
-  have d1 : aeval θ (derivative P52) = 3*θ^2 - 4*θ + 3 := by
-    simp only [P52, derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, derivative_one, map_add, map_mul, map_pow,
-      aeval_X, aeval_C, zero_mul, zero_add, mul_one, map_zero, map_one, map_natCast]
-    simp only [eq_intCast]
-    push_cast; ring
+    exact (aeval_P52 θ).symm.trans h0
+  have d1 : aeval θ (derivative P52) = 3*θ^2 - 4*θ + 3 := aeval_dP52 θ
   set δ := aeval θ (derivative P52) with hδ
   have d2 : δ ^ 2 = -5*θ^2 + 3*θ + 3 := by
     rw [d1]; linear_combination (9*θ - 6) * h1
@@ -236,6 +250,19 @@ theorem field52 {t : ℂ} (ht : GeneratedGluing.K52.minpoly t = 0) :
 /-- The polynomial of `6_1`. -/
 noncomputable def P61 : ℤ[X] := X ^ 4 + C (-3) * X ^ 3 + C (6) * X ^ 2 + C (-5) * X + C (2)
 
+/-- `P61` evaluated at a point of any commutative ring. -/
+theorem aeval_P61 {A : Type*} [CommRing A] (x : A) : aeval x P61 = x^4 - 3*x^3 + 6*x^2 - 5*x + 2 := by
+  simp only [P61, map_add, map_mul, map_pow, aeval_X, aeval_C]
+  simp only [eq_intCast]
+  push_cast; ring
+
+/-- The derivative of `P61` evaluated at a point of any commutative ring. -/
+theorem aeval_dP61 {A : Type*} [CommRing A] (x : A) : aeval x (derivative P61) = 4*x^3 - 9*x^2 + 12*x - 5 := by
+  simp only [P61, derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, derivative_one, map_add, map_mul, map_pow,
+      aeval_X, aeval_C, zero_mul, zero_add, mul_one, map_zero, map_one, map_natCast]
+  simp only [eq_intCast]
+  push_cast; ring
+
 theorem monic61 : P61.Monic := by unfold P61; monicity!
 
 theorem deg61 : P61.natDegree = 4 := by unfold P61; compute_degree!
@@ -262,14 +289,8 @@ theorem disc61 : Algebra.discr ℚ (pb P61).basis = ((257 : ℤ) : ℚ) ∧
   haveI : CharZero (Fld P61) := NumberField.to_charZero
   set θ := AdjoinRoot.root (P61.map (Int.castRingHom ℚ)) with hθ
   have h1 : θ^4 - 3*θ^3 + 6*θ^2 - 5*θ + 2 = 0 := by
-    simp only [P61, map_add, map_mul, map_pow, aeval_X, aeval_C] at h0
-    simp only [eq_intCast] at h0
-    push_cast at h0; linear_combination h0
-  have d1 : aeval θ (derivative P61) = 4*θ^3 - 9*θ^2 + 12*θ - 5 := by
-    simp only [P61, derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, derivative_one, map_add, map_mul, map_pow,
-      aeval_X, aeval_C, zero_mul, zero_add, mul_one, map_zero, map_one, map_natCast]
-    simp only [eq_intCast]
-    push_cast; ring
+    exact (aeval_P61 θ).symm.trans h0
+  have d1 : aeval θ (derivative P61) = 4*θ^3 - 9*θ^2 + 12*θ - 5 := aeval_dP61 θ
   set δ := aeval θ (derivative P61) with hδ
   have d2 : δ ^ 2 = -5*θ^3 + 28*θ^2 - 27*θ + 7 := by
     rw [d1]; linear_combination (16*θ^2 - 24*θ + 9) * h1
@@ -328,6 +349,19 @@ theorem field61 {t : ℂ} (ht : GeneratedGluing.K61.minpoly t = 0) :
 /-- The polynomial of `7_2`. -/
 noncomputable def P72 : ℤ[X] := X ^ 5 + C (-2) * X ^ 4 + C (1) * X ^ 3 + C (3) * X ^ 2 + C (-5) * X + C (3)
 
+/-- `P72` evaluated at a point of any commutative ring. -/
+theorem aeval_P72 {A : Type*} [CommRing A] (x : A) : aeval x P72 = x^5 - 2*x^4 + x^3 + 3*x^2 - 5*x + 3 := by
+  simp only [P72, map_add, map_mul, map_pow, aeval_X, aeval_C]
+  simp only [eq_intCast]
+  push_cast; ring
+
+/-- The derivative of `P72` evaluated at a point of any commutative ring. -/
+theorem aeval_dP72 {A : Type*} [CommRing A] (x : A) : aeval x (derivative P72) = 5*x^4 - 8*x^3 + 3*x^2 + 6*x - 5 := by
+  simp only [P72, derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, derivative_one, map_add, map_mul, map_pow,
+      aeval_X, aeval_C, zero_mul, zero_add, mul_one, map_zero, map_one, map_natCast]
+  simp only [eq_intCast]
+  push_cast; ring
+
 theorem monic72 : P72.Monic := by unfold P72; monicity!
 
 theorem deg72 : P72.natDegree = 5 := by unfold P72; compute_degree!
@@ -354,14 +388,8 @@ theorem disc72 : Algebra.discr ℚ (pb P72).basis = ((4409 : ℤ) : ℚ) ∧
   haveI : CharZero (Fld P72) := NumberField.to_charZero
   set θ := AdjoinRoot.root (P72.map (Int.castRingHom ℚ)) with hθ
   have h1 : θ^5 - 2*θ^4 + θ^3 + 3*θ^2 - 5*θ + 3 = 0 := by
-    simp only [P72, map_add, map_mul, map_pow, aeval_X, aeval_C] at h0
-    simp only [eq_intCast] at h0
-    push_cast at h0; linear_combination h0
-  have d1 : aeval θ (derivative P72) = 5*θ^4 - 8*θ^3 + 3*θ^2 + 6*θ - 5 := by
-    simp only [P72, derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, derivative_one, map_add, map_mul, map_pow,
-      aeval_X, aeval_C, zero_mul, zero_add, mul_one, map_zero, map_one, map_natCast]
-    simp only [eq_intCast]
-    push_cast; ring
+    exact (aeval_P72 θ).symm.trans h0
+  have d1 : aeval θ (derivative P72) = 5*θ^4 - 8*θ^3 + 3*θ^2 + 6*θ - 5 := aeval_dP72 θ
   set δ := aeval θ (derivative P72) with hδ
   have d2 : δ ^ 2 = 39*θ^4 - 121*θ^3 + 186*θ^2 - 162*θ + 70 := by
     rw [d1]; linear_combination (25*θ^3 - 30*θ^2 + 9*θ - 15) * h1
