@@ -4,7 +4,7 @@ import MathlibExt.BraidThreeDimThree.NormalForm
 /-!
 # A crossing with a quadratic relation gives no irreducible three-dimensional braid representation
 
-If `a b a = b a b` on a 3-dimensional space and `a` satisfies a quadratic relation `(a - λ)(a - μ) = 0` (a Hecke-type
+If `a b a = b a b` on a 3-dimensional space over a field (a commutative ring with `IsField`) and `a` satisfies a quadratic relation `(a - λ)(a - μ) = 0` (a Hecke-type
 crossing, two eigenvalues), then the pair `(a, b)` has a common eigenvector, so it is reducible. Classical (an irreducible
 representation of the Hecke algebra `H₃` has dimension at most `2`); this file gives the short direct proof used in the corpus.
 
@@ -19,18 +19,19 @@ namespace MathlibExt.BraidThreeDimThree
 
 open Module
 
-variable {k V : Type*} [Field k] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+variable {k V : Type*} [CommRing k] [AddCommGroup V] [Module k V] [Module.Finite k V]
 
 /-- The eigenspace `ker (a - ν)`. -/
 def eig (a : V ≃ₗ[k] V) (ν : k) : Submodule k V := LinearMap.ker ((a : V →ₗ[k] V) - ν • LinearMap.id)
 
-omit [FiniteDimensional k V] in
+omit [Module.Finite k V] in
 theorem mem_eig {a : V ≃ₗ[k] V} {ν : k} {v : V} : v ∈ eig a ν ↔ a v = ν • v := by
   simp [eig, sub_eq_zero]
 
 /-- Some eigenspace of a quadratic `a` has dimension at least `2`. -/
-theorem exists_big_eig (hV : finrank k V = 3) {a : V ≃ₗ[k] V} {l m : k}
+theorem exists_big_eig (hk : IsField k) (hV : finrank k V = 3) {a : V ≃ₗ[k] V} {l m : k}
     (hq : ∀ v, a (a v) - (l + m) • a v + (l * m) • v = 0) : ∃ ν, 2 ≤ finrank k (eig a ν) := by
+  letI := hk.toField
   let f : V →ₗ[k] V := (a : V →ₗ[k] V) - m • LinearMap.id
   have hrange : LinearMap.range f ≤ eig a l := by
     rintro _ ⟨v, rfl⟩
@@ -52,10 +53,11 @@ theorem exists_big_eig (hV : finrank k V = 3) {a : V ≃ₗ[k] V} {l m : k}
   · exact ⟨m, by omega⟩
 
 /-- **No irreducible three-dimensional braid representation from a quadratic crossing.** -/
-theorem not_irreducible_of_quadratic (hV : finrank k V = 3) {a b : V ≃ₗ[k] V} (hab : a * b * a = b * a * b) {l m : k}
+theorem not_irreducible_of_quadratic (hk : IsField k) (hV : finrank k V = 3) {a b : V ≃ₗ[k] V} (hab : a * b * a = b * a * b) {l m : k}
     (hq : ∀ v, a (a v) - (l + m) • a v + (l * m) • v = 0) : ¬ IsIrreduciblePair a b := by
+  letI := hk.toField
   intro hirr
-  obtain ⟨ν, hν⟩ := exists_big_eig hV hq
+  obtain ⟨ν, hν⟩ := exists_big_eig hk hV hq
   let g : V ≃ₗ[k] V := a * b
   have hbg : ∀ v, b (g v) = g (a v) := fun v => by
     have := congrArg (fun h : V ≃ₗ[k] V => h v) hab
