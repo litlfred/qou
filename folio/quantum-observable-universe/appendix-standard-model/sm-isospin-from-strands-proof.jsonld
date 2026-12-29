@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sm-isospin-from-strands",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-isospin-from-strands",
+  "kind": "proof",
+  "title": "Proof of what the three strands give of nuclear isospin",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-isospin-from-strands",
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin",
+    "papers/quantum-observable-universe/blocks/prop-sm-constituents-complete",
+    "papers/quantum-observable-universe/blocks/prop-sector-independence",
+    "papers/quantum-observable-universe/blocks/def-standard-model"
+  ],
+  "leanRef": "qou:QOU.StandardModel.IsospinFromStrands.isospin_from_strands",
+  "leanVerified": true,
+  "text": "sm-isospin-from-strands-proof.md",
+  "provenance": "authored"
+}

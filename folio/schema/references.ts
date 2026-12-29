@@ -3786,6 +3786,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "mueger-roberts-tuset2002" },
   { id: "mueger2001" },
   { id: "mueger2003" },
+  { id: "mueger2003-modular" },
   { id: "nimershiem2023" },
   { id: "nuiten-toen2025" },
   { id: "opdam-solleveld2010" },

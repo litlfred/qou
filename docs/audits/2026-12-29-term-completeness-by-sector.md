@@ -47,6 +47,21 @@ Register row N36 speaks of cup–cap bonded `V`–`V` nucleon pairs, while N71 p
 keeps `F` apart from `V`. Owner card tap, 2026-12-29 10:04Z, option "Try to derive it from the three": no
 axiom changes, and binding stays marked as not complete until a derivation is found.
 
+**Result** (`prop:sm-isospin-from-strands`, Lean `QOU/StandardModel/IsospinFromStrands.lean`). The weight is derived within one generation, the
+symmetry is not.
+
+- Weight: `f = Y + T3 - B/2`, with `B` read from the colour level, is `T3` on the left-handed quarks and
+  `-1/2`, `+1/2` on the conjugates of the right-handed up and down quarks.
+- Symmetry: the right-handed up and down quarks meet the hypercharge strand by `z^4` and `z^-2` (with `V` and
+  `W` transparent to `L`), so every morphism between them is zero when `z^6 - 1` is a unit. The Higgs
+  vacuum and an approximate symmetry are not covered.
+- Bond: conservation of charge alone allows it and leaves six entries for two nucleons, taken as labels.
+  Exact commutation with the raising operator leaves two, and is a further assumption.
+
+N71 is unchanged. Literature: `miller-nefkens-slaus1990` on the breaking of isospin (record checked, not
+read in full). An independent reviewer agreed with the four items and the proof, and its corrections to the
+comments are in.
+
 ## Earlier work in the repository
 
 - `docs/audits/2026-11-27-term-completeness-ledger.md`: completeness of the binding residual over
