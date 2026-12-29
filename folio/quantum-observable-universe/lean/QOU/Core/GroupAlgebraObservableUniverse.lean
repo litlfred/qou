@@ -22,6 +22,10 @@ object carries a two-sided invariant integral with value `1` at the unit.
   a zero divisor in `R` (`fixed_eq_zero`).
 * The fundamental object is the doublet in weights `(±1, 0)`, with trivial action.
 
+Axiom N1 of the paper speaks of each fundamental strand, and this doublet fails it: `diag(1, -1)` keeps
+the weights and has loop value `0`.  So the model is the example of what N1 rules out.  The adjoint
+fields here state the former N1, on the aether.
+
 `GoodClass` records what is needed of the group and the class.  The reflections of the dihedral group
 of order `2p`, `p` an odd prime that is not a zero divisor in `R`, have it (`reflections`), and a
 Noetherian ring has such a prime (`exists_odd_prime`).
@@ -29,11 +33,11 @@ Noetherian ring has such a prime (`exists_odd_prime`).
 The matrix algebra `M₂(R)` of `QOU.QFaithfulWitness.unitQOU` cannot be used here: its trace is a
 Frobenius form, but not an invariant integral.
 
-LaTeX: `prop:quantum-observable-universe-exists`.
+LaTeX: `prop:weight-model`.
 
 ## References
 
-- [leitner2026] prop:quantum-observable-universe-exists
+- [leitner2026] prop:weight-model
 - [kassel1995] Quantum Groups (Springer GTM 155)
 -/
 

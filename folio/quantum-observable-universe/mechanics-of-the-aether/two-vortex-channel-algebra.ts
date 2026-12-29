@@ -12,6 +12,7 @@ export default proposition({
   ],
   examples: ["rem:two-vortex-scattering-channels"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean `channel_algebra` derives idempotency, the spectral square and the Hecke relation from the four stated axioms in a commutative ring. Two sentences that claimed more were removed: that this proves the abstract channel data forces the Skein relation without a topological presentation, and that the model places the elements in the commutant of the generator in $H_2(q)$ (that algebra is commutative, so the commutant is all of it). RT-3 rank 3, owner card 2026-12-29; bean qou-da6d." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): *Lean sibling: generic commutative ring, no archimedean input; library module `QOU.FluidDynamics.TwoVortexChannelAlgebra`.* The theorem `channel_algebra` unites these derivations. The parallel identity $(-q^{-1})/q = -(q^2)^{-1}$ — defining the per-crossing eigenvalue ratio over any field without channel data — resides in the standalone lemma `eigenvalue_ratio`." },
     {
       kind: "note",

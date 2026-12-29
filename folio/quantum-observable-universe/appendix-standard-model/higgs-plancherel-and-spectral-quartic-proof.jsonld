@@ -12,7 +12,7 @@
   ],
   "label": "prf:higgs-plancherel-and-spectral-quartic",
   "kind": "proof",
-  "title": "Proof of the pre-fibre spin-one Plancherel Higgs ratio, spectral quartic trace, and near-critical boundary lock",
+  "title": "Proof of the identities for $[3]_q$, the equal-entry power sums, the seven-term Lagrange identity and the cleared quadratic relation",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic"
   ],
