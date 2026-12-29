@@ -3154,10 +3154,10 @@
   "mass-endomorphism/hecke-branching-trace-decomposition.lean": {
    "open-hide": 3
   },
-  "nuclear-interactions/lp-confined.lean": {
+  "computation/lp-confined.lean": {
    "alias": 1
   },
-  "nuclear-interactions/lp-stable.lean": {
+  "computation/lp-stable.lean": {
    "alias": 1
   },
   "quantum-observable-universes/pawlowski-leitner-inner-product.lean": {

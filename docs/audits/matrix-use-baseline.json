@@ -3300,7 +3300,7 @@
    "type": 104,
    "literal": 2
   },
-  "mass-habiro-plancherel/confinement-sdp.lean": {
+  "computation/confinement-sdp.lean": {
    "type": 10
   },
   "mass-archimedean-realisation/conj-canonical-knot-id-sdp.lean": {
@@ -3317,10 +3317,10 @@
    "type": 6,
    "literal": 1
   },
-  "molecular-construction/adiabatic-confinement-gap-stability.lean": {
+  "computation/adiabatic-confinement-gap-stability.lean": {
    "type": 6
   },
-  "molecular-construction/toric-diophantine-stoichiometry.lean": {
+  "computation/toric-diophantine-stoichiometry.lean": {
    "type": 28
   },
   "nuclear-interactions/chiral-holonomy-charge-symmetry.lean": {
@@ -3329,10 +3329,10 @@
   "nuclear-interactions/gram-matrix-h3-symbolic.lean": {
    "type": 12
   },
-  "nuclear-interactions/lp-confined.lean": {
+  "computation/lp-confined.lean": {
    "type": 1
   },
-  "nuclear-interactions/lp-stable.lean": {
+  "computation/lp-stable.lean": {
    "type": 2
   },
   "nuclear-interactions/q-beta-cos-resummation.lean": {

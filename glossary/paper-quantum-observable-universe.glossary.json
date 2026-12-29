@@ -2593,8 +2593,8 @@
       "prefLabel": "functorial column promotion",
       "definition": "1. A **confinement layer** $\\mathcal{L} = (A, c, \\mathcal{A})$ consists of an integer conserved-charge matrix $A \\in \\mathbb{Z}^{d \\times m}$, a column cost vector $c \\in K^m$ defining $c(z) := \\sum_{j=1}^m z_j c_j$ on signed configurations $z \\in \\mathbb{Z}^m$, and an admissibility predicate $\\mathcal{A} \\subseteq \\mathbb{N}^m$ on nonnegative column multiplicities. 2. Given dual shadow prices $y \\in K^d$, the **reduced cost** of column $j \\in \\{1,\\dots,m\\}$ is $$ \\bar{c}(y)_j := c_j - \\sum_{i=1}^d A_{ij} y_i. $$ 3. A configuration $w \\in \\mathbb{N}^m$ is a **confined motif** of $\\mathcal{L}$ if $w \\neq 0$, $w \\in \\mathcal{A}$, and for every nontrivial decomposition into nonzero admissible configurations $u_1, u_2 \\in \\mathcal{A} \\setminus \\{0\\}$ satisfying $A w = A u_1 + A u_2$, strict binding sub-additivity holds: $$ c(w) < c(u_1) + c(u_2). $$ 4. Given a selected family of $m'$ motifs $W = (w_1, \\dots, w_{m'}) \\in (\\mathbb{N}^m)^{m'}$, a residual inter-motif cost shift $\\delta c \\in K^{m'}$, and a next-layer admissibility predicate $\\mathcal{A}' \\subseteq \\mathbb{N}^{m'}$, **functorial column promotion** \\cite{dantzig-wolfe1960,benders1962,deloera-hemmecke-koeppe2013} produces the next confinement layer $\\mathcal{L}' = (A', c', \\mathcal{A}')$ with $$ A'_{i\\alpha} := (A w_\\alpha)_i, \\qquad c'_\\alpha := c(w_\\alpha) + \\delta c_\\alpha \\qquad (\\alpha = 1,\\dots,m'), $$ and constituent expansion $\\mathcal{E}_W(v)_j := \\sum_{\\alpha=1}^{m'} v_\\alpha w_{\\alpha,j}$ satisfying $A' v = A\\,\\mathcal{E}_W(v)$ for all $v \\in \\mathbb{Z}^{m'}$.",
       "notation": "iterated-confinement-layer",
-      "scopeNote": "Defined at def:iterated-confinement-layer (definition) in \"Molecular Construction from Nucleon Braids\", section \"Iterated confinement layers and toric chemical stoichiometry\"; Lean: qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer.",
-      "source": "folio/quantum-observable-universe/molecular-construction/iterated-confinement-layer.md#def:iterated-confinement-layer",
+      "scopeNote": "Defined at def:iterated-confinement-layer (definition) in \"Computation\", section \"Binding blocks together\"; Lean: qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer.",
+      "source": "folio/quantum-observable-universe/computation/iterated-confinement-layer.md#def:iterated-confinement-layer",
       "status": "authored"
     },
     {
@@ -3032,10 +3032,10 @@
     {
       "id": "molecular-assembly-projector",
       "prefLabel": "assembly projector",
-      "definition": "Let $\\lambda$ be a strand-partition of $N$ and $\\mu \\vdash N$ a Wedderburn block of $H_N(q)$. The **assembly projector** $e_{\\lambda,\\mu} \\in H_N(q)$ is the canonical idempotent projecting the composite's module onto the irreducible block $\\mu$. The distinguished case $\\mu = (N)$, projection onto the one-row symmetric block, is called **delocalisation**.",
+      "definition": "Let $\\lambda$ be a strand-partition of $N$ and $\\mu \\vdash N$ a Wedderburn block of $H_N(q)$. The **assembly projector** $e_{\\lambda,\\mu} \\in H_N(q)$ is the canonical idempotent projecting the composite's module onto the irreducible block $\\mu$. The distinguished case is $\\mu = (N)$, projection onto the one-row symmetric block.",
       "notation": "molecular-assembly-projector",
-      "scopeNote": "Defined at def:molecular-assembly-projector (definition) in \"Molecular Construction from Nucleon Braids\", section \"Assembly projectors from symmetry\"; Lean: qou:QOU.Molecular.AssemblyProjector.",
-      "source": "folio/quantum-observable-universe/molecular-construction/molecular-assembly-projector.md#def:molecular-assembly-projector",
+      "scopeNote": "Defined at def:molecular-assembly-projector (definition) in \"Computation\", section \"Binding blocks together\"; Lean: qou:QOU.Molecular.AssemblyProjector.",
+      "source": "folio/quantum-observable-universe/computation/molecular-assembly-projector.md#def:molecular-assembly-projector",
       "status": "authored"
     },
     {
@@ -3067,11 +3067,11 @@
     },
     {
       "id": "molecular-strand-partition",
-      "prefLabel": "molecular strand-partition",
-      "definition": "Let a molecule be assembled from $k$ sub-units carrying strand counts $n_1,\\dots,n_k$. The **molecular strand-partition** is the composition",
+      "prefLabel": "strand-partition",
+      "definition": "Let a braid be assembled from $k$ sub-units with strand counts $n_1,\\dots,n_k$. The **strand-partition** is the composition",
       "notation": "molecular-strand-partition",
-      "scopeNote": "Defined at def:molecular-strand-partition (definition) in \"Molecular Construction from Nucleon Braids\", section \"Assembly projectors from symmetry\"; Lean: qou:QOU.Molecular.StrandPartition.",
-      "source": "folio/quantum-observable-universe/molecular-construction/molecular-strand-partition.md#def:molecular-strand-partition",
+      "scopeNote": "Defined at def:molecular-strand-partition (definition) in \"Computation\", section \"Binding blocks together\"; Lean: qou:QOU.Molecular.StrandPartition.",
+      "source": "folio/quantum-observable-universe/computation/molecular-strand-partition.md#def:molecular-strand-partition",
       "status": "authored"
     },
     {
@@ -3997,8 +3997,8 @@
       "prefLabel": "parabolic Hecke subalgebra",
       "definition": "Let $\\lambda = (n_1,\\dots,n_k)$ be a strand-partition with $\\sum_i n_i = N$. The **parabolic Hecke subalgebra** is the tensor product",
       "notation": "parabolic-hecke-subalgebra",
-      "scopeNote": "Defined at def:parabolic-hecke-subalgebra (definition) in \"Molecular Construction from Nucleon Braids\", section \"Assembly projectors from symmetry\"; Lean: qou:QOU.Molecular.ParabolicHecke.",
-      "source": "folio/quantum-observable-universe/molecular-construction/parabolic-hecke-subalgebra.md#def:parabolic-hecke-subalgebra",
+      "scopeNote": "Defined at def:parabolic-hecke-subalgebra (definition) in \"Computation\", section \"Binding blocks together\"; Lean: qou:QOU.Molecular.ParabolicHecke.",
+      "source": "folio/quantum-observable-universe/computation/parabolic-hecke-subalgebra.md#def:parabolic-hecke-subalgebra",
       "status": "authored"
     },
     {

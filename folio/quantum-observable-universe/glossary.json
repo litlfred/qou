@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T00:31:05.629Z",
+  "generated": "2026-12-29T00:39:34.299Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -2587,9 +2587,9 @@
     },
     {
       "slug": "iterated-confinement-layer",
-      "chapter": "molecular-construction",
-      "chapterTitle": "Molecular Construction from Nucleon Braids",
-      "section": "Iterated confinement layers and toric chemical stoichiometry",
+      "chapter": "computation",
+      "chapterTitle": "Computation",
+      "section": "Binding blocks together",
       "block": "def:iterated-confinement-layer",
       "kind": "definition",
       "lean": "qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer"
@@ -3028,9 +3028,9 @@
     },
     {
       "slug": "molecular-assembly-projector",
-      "chapter": "molecular-construction",
-      "chapterTitle": "Molecular Construction from Nucleon Braids",
-      "section": "Assembly projectors from symmetry",
+      "chapter": "computation",
+      "chapterTitle": "Computation",
+      "section": "Binding blocks together",
       "block": "def:molecular-assembly-projector",
       "kind": "definition",
       "lean": "qou:QOU.Molecular.AssemblyProjector"
@@ -3064,9 +3064,9 @@
     },
     {
       "slug": "molecular-strand-partition",
-      "chapter": "molecular-construction",
-      "chapterTitle": "Molecular Construction from Nucleon Braids",
-      "section": "Assembly projectors from symmetry",
+      "chapter": "computation",
+      "chapterTitle": "Computation",
+      "section": "Binding blocks together",
       "block": "def:molecular-strand-partition",
       "kind": "definition",
       "lean": "qou:QOU.Molecular.StrandPartition"
@@ -3991,9 +3991,9 @@
     },
     {
       "slug": "parabolic-hecke-subalgebra",
-      "chapter": "molecular-construction",
-      "chapterTitle": "Molecular Construction from Nucleon Braids",
-      "section": "Assembly projectors from symmetry",
+      "chapter": "computation",
+      "chapterTitle": "Computation",
+      "section": "Binding blocks together",
       "block": "def:parabolic-hecke-subalgebra",
       "kind": "definition",
       "lean": "qou:QOU.Molecular.ParabolicHecke"
