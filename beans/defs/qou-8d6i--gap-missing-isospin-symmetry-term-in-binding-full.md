@@ -8,7 +8,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-27T20:23:29Z
+updated_at: 2026-12-29T19:40:00Z
 parent: qou-2tzh
 targets:
     - 'prop:fold-level-ladder-scaling'
@@ -225,3 +225,5 @@ If the odd pn pair carries its own contacts instead of an even share of the nucl
 
 ## 2026-12-27 21:00Z — surface-shared pair term (PR https://github.com/litlfred/qou/pull/20999)
 Shape test, preregistered (0c8397a331): CV of D_AME x count over A = 10-58 is 0.230 for production's surface sites S, 0.249 for the open folding layer, 0.257 for A. Surface share fails (S1, S2): production's cluster is almost all surface below A ~ 60 (S = A to A = 18, 48 at A = 58), so it behaves like the even share. Open-layer share jumps at 16 and 40 (S3 held). Scope (a). Still open: a count tied to the odd pair's own neighbourhood that is not a site count, a larger pn/like edge gap, a term outside contact counting.
+
+2026-12-29 (PR #21597): the q-Casimir / Jucys–Murphy log readout is classical in T but gives no 1/A; the contact-graph bond sum gives the 1/A law (Lean, sorry-free) and is 9.8× short with g = κ; it needs g ≈ α (gap A, bean qou-jlyg). Stays open.
