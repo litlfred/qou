@@ -10,6 +10,7 @@ export default remark({
     validation: "not_checked",
   },
   uses: [
+    "def:categorical-time",
     "prop:reeb-coefficient-is-hbar-q",
     "rem:planck-length-share-vs-total",
     "rem:connes-distance-not-reeb-step-count",

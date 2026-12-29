@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ladder-kernel-constraints",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ladder-kernel-constraints",
+  "kind": "proposition",
+  "title": "What the first ladder coefficients say about its modes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ladder-recursion-from-q-difference",
+    "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ladder-kernel-constraints"
+  ],
+  "tags": [
+    "q-beta",
+    "precision-ladder",
+    "recursion",
+    "q-bessel"
+  ],
+  "leanRef": "qou:QOU.QBeta.LadderKernelConstraints.ladder_kernel_constraints",
+  "text": "ladder-kernel-constraints.md",
+  "provenance": "authored"
+}

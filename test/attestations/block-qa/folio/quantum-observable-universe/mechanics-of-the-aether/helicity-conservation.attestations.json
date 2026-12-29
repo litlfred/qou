@@ -183,6 +183,38 @@
         "severity": "critical",
         "evidence": "Lean takes `hdef : ∀ t, Hq t = selfSum + mutualLk` (t-independent) as a hypothesis, so conservation is assumed; its docstring says the Euler equation \"is not established here\". Items 3–4 not encoded. Item 3 is false as written: the displayed J_L(q) = exp(Σₙ (1/n) tr(Řⁿ)(q−q⁻¹)ⁿ) does not depend on L, so it would give the unknot and the trefoil the same Jones polynomial",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "6ffa15482238",
+          "ts": "cecf653dd936",
+          "lean": "24ee91f72e02",
+          "lean_statement": "bce6af98827e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0abe47463f31a7cc14d047c52fbdb0b190b8b6ba",
+        "evidence": "Conjecture unchanged; the citation for frozen vortex lines is replaced by a link to the proved proposition"
+      },
+      {
+        "field_hash": {
+          "md": "59e04c92cad4",
+          "ts": "cecf653dd936",
+          "lean": "24ee91f72e02",
+          "lean_statement": "bce6af98827e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e0ac1de63848ac29c6ffc44c2d33c579543f51de",
+        "evidence": "Re-read after the second reader's condition: item 4 (ambient isotopy) argued by cutting off the velocity field, not formalised and said so in the notes; other items unchanged against Lean"
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -11,6 +11,7 @@ import json
 import mpmath as mp
 from arm_levels_probe import _HERE, DPS, arm_scale, q0_stamped, twice_nilsson_centroid
 from high_orbits_probe import brackets, num
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 
 def orbit(name: str) -> tuple[int, int, bool]:
@@ -69,8 +70,8 @@ def main() -> int:
                "prereg": ["PREREGISTRATION-model-force.md", "PREREGISTRATION-cell-force.md"],
                "bond": bond_rows, "all_cells_conditional": cell_rows, "checks": {k: bool(v) for k, v in checks.items()}}
         (_HERE / "model-force.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
-        print(json.dumps(out, indent=1))
+            json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
         return 0
 
 if __name__ == "__main__":

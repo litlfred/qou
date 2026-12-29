@@ -62,7 +62,7 @@ structural transition laws.
 
 -- Ref: [wigner1937] E. P. Wigner, Phys. Rev. 51 (1937) 106–119 (SU(4) supermultiplet theory).
 -- Ref: [casten1985] R. F. Casten, Phys. Rev. Lett. 54 (1985) 1991–1994 (N_p N_n / (N_p + N_n)).
--- Ref: [wang2021-ame2020] M. Wang et al., Chin. Phys. C 45 (2021) 030003 (AME2020 evaluation).
+-- Ref: [ame2020tables] M. Wang et al., Chin. Phys. C 45 (2021) 030003 (AME2020 evaluation).
 -- Ref: [satula1997] W. Satula, D. J. Dean, J. Gary, S. Mizutori, W. Nazarewicz,
 --   Phys. Lett. B 407 (1997) 103–109 (Wigner energy & T=0 proton-neutron pairing).
 -/

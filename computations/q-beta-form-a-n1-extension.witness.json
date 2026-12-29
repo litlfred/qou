@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:45:16.230672+00:00",
-  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
+  "computedAt": "2026-12-27T11:34:05.834943+00:00",
+  "commitSha": "bad05a861751ed1cc16dcd5283a04980697cec73",
   "assertions": [
     {
       "name": "geometric_N1_lift_overshoots_per_braid_ceiling",
@@ -25,11 +25,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 630,
+  "durationMs": 236,
   "computation": "q-beta-form-a-n1-extension",
   "scriptFile": "q_beta_form_a_n1_extension.py",
-  "scriptHash": "aedd4b5f719f",
-  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
+  "scriptHash": "508274f5db7b",
+  "scriptCommitSha": "bad05a861751ed1cc16dcd5283a04980697cec73",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -37,9 +37,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"

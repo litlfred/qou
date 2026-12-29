@@ -31,8 +31,9 @@ of the single quantity `|c|`, hence monovary, so their weighted covariance is
 non-negative under ANY non-negative weight.
 
 That does not by itself settle `M₁ > 0` — the negative term is ~65 % of the
-positive one, and controlling their difference is the open part. This file
-proves the piece that is unconditional.
+positive one, and this file does not control their difference. The inequality
+`M₁ > 0` is proved for every `n ≥ 3`, by an exact formula instead of this
+splitting, in `BraidKnotOctonion/FirstOddMomentPositive.lean`.
 
 ## The proof
 

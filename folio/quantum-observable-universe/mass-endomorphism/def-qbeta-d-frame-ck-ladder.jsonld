@@ -13,9 +13,6 @@
   "label": "def:qbeta-d-frame-ck-ladder",
   "kind": "definition",
   "title": "$\\mathfrak{Q}_\\beta$ product ladder at the canonical Markov parameter $z = q^3/(q^2+1)$",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-qbeta-c-k-closed-forms"
-  ],
   "tags": [
     "precision-ladder",
     "markov-trace",

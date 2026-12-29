@@ -7,7 +7,7 @@ import QOU.Transcendental.LiftingDescent.AnalyticChenKZODE.TendstoEulerOrderedPr
 
 Let `H` be an element of a complex Banach algebra and `a : ℝ → ℂ` continuous on `[0, 1]`. The
 ordered products of the connection `a(t) H` converge to `exp ((∫₀¹ a) H)`. With `H = diag(1, -1)`
-this is the passage from the ordered product to the limit in `conj:mi-sw-abelianisation`, granted
+this is the passage from the ordered product to the limit in `prop:mi-sw-abelianisation`, granted
 the Cartan hypothesis of that block. The Cartan hypothesis itself is not derived.
 
 Archimedean step: the ordered products of `a(t) H` tend to `exp ((∫₀¹ a) H)`.

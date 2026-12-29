@@ -4,11 +4,11 @@ $$
   \nu =  K_{0_1} \qquad \text{(unknot, circle ○)}
 $$
 
-The unknot has Seifert genus $0$, crossing number $0$, and a trivial Skein polynomial $J_\nu(q) = 1$. It contributes no hyperbolic volume and thus carries no topological mass, and it carries no tree-level ring mass either (below).
+The unknot has Seifert genus $0$, crossing number $0$, and a trivial Skein polynomial $J_\nu(q) = 1$. Its [vacuum volume scale](#def:vacuum-volume-scale) is $0$, and it carries no tree-level ring mass either (below).
 
 The neutrino is drawn as a simple circle.
 
-As a framed braid word the neutrino is the closure of $\sigma_0 \in B_2$: the unknot with writhe $\mathrm{Wr} = +1$, twist $\mathrm{Tw} = 0$ and framing $\mathrm{Lk} = \mathrm{Tw} + \mathrm{Wr} = +1$. The antineutrino is the mirror $\sigma_0^{-1}$, with framing $-1$. Framing, not knot type, distinguishes the two. The charge-carrying strand twist is $\mathrm{Tw} = 0$.
+The neutrino is counted as one strand: its coarse strand count is $n_0 = 1$ ([confined particle](#def:confined-particle)). The strand carries one full twist, so its closure is the unknot with framing $+1$. The antineutrino is the mirror, with framing $-1$. Framing, not knot type, distinguishes the two. The closure of $\sigma_0 \in B_2$ is another diagram of the same framed unknot, with a curl in place of the twist: there the writhe is $\mathrm{Wr} = +1$ and the twist $\mathrm{Tw} = 0$, while on one strand $\mathrm{Wr} = 0$ and $\mathrm{Tw} = +1$. Only the framing $\mathrm{Lk} = \mathrm{Tw} + \mathrm{Wr}$ is an invariant, so the geometric twist does not carry the charge.
 
 The unknot dictates the neutrino's physical properties:
 - **Electrical neutrality:** $Q(\nu) = 0$. The charge lives on the module, not on the word ([what a lepton word carries](#rem:lepton-word-gauge-ledger)), so neutrality is not read off the empty word. Anomaly cancellation and the Higgs doublet fix it ([why the neutrino is neutral](#rem:neutrino-neutrality)).

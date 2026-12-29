@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-pressure-conformal-potential"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.DiscreteWeylConjugation.lap_conj",
+  "leanRef": "qou:QOU.FluidDynamics.DiscreteWeylConjugation.quantum_pressure_conformal_potential",
   "text": "quantum-pressure-conformal-potential-proof.md",
   "provenance": "authored"
 }

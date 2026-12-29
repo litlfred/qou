@@ -1,13 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:mi-sw-abelianisation",
-  tracking: ["qou-mgbh"],
-  lean: { ref: "qou:QOU.BringsSurface.mi_sw_abelianisation",
-    validation: "stub",
-  },
-  title: "Abelianisation of the MI integral on exceptional divisors under a Cartan hypothesis",
+export default proposition({
+  label: "prop:mi-sw-abelianisation",
+  renamedFrom: ["conj:mi-sw-abelianisation"],
+  proofs: ["prf:mi-sw-abelianisation"],
+  lean: { ref: "qou:QOU.Transcendental.BringsSurface.cartan_abelianisation", validation: "leanok" },
+  title: "The multiplicative integral of a Cartan-valued connection is the exponential of its period",
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "The class `MISWAbelianisation` now has instances (bean qou-xpmj): for ordered products in any monoid (`QOU.BringsSurface.miswAbelianisation_orderedProd`) and for the multiplicative integrals of Cartan-valued connections along paths (`QOU.Transcendental.BringsSurface.misw_abelianisation_path`)." },
+    { kind: "status", date: "2026-12-28", body: "Restated and proved (bean qou-skf0, qou-mgbh). The conjecture equated the multiplicative integral over the closed surface S_c with exp(a_D^(n) H) for a period over a chosen cycle. The left side does not depend on the cycle, so the equation could hold for every cycle only with integer residues (item 3). What is true, and proved, is the statement for the path-ordered integral along the cycle. The class `MISWAbelianisation` of the old statement is no longer the reference of this block." },
     { kind: "status", date: "2026-12-22", body: "Restated by owner card 2026-12-22 (\"Compare the group elements\" on \"Restate the conjecture on the exceptional sphere?\"): the multiplicative integral equals exp(a_D^(n) H). The former display equated a Killing-form norm of the integral with |a_D^(n)|, which no function of the integral can satisfy: residue sums 0 and 1 give the same group element (`QOU.Transcendental.BringsSurface.no_period_norm_of_holonomy`). For the path-ordered integral around a circle the new identity is proved, granted the Cartan hypothesis (`QOU.Transcendental.BringsSurface.tendsto_orderedProd_circle`). The surface-ordered integral and the Cartan hypothesis stay open; the class `MISWAbelianisation` states the new identity with no instance." },
     { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-mgbh. The proof sketch reduces the claim to the commuting case of the multiplicative integral and a Killing-form norm identity, neither of which is proved; the Lean projects a class field equal to the conclusion." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mi_sw_abelianisation proves the equality of the two sequences only by projecting the field abelianises of the hypothesis class MISWAbelianisation, so it assumes the conclusion; the abelianisation of the multiplicative integral on the exceptional divisor is not formalised." },
@@ -94,9 +95,6 @@ export default conjecture({
   ],
   uses: [
     "rem:brings-smoothness",
-    "def:mass-identity",
-    "rem:weight-space-decomposition",
-    "rem:color-tube-cubic",
   ],
 
 });

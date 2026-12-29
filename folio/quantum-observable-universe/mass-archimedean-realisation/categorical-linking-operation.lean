@@ -5,43 +5,17 @@
   Companion: categorical-linking-operation.md
   Path: folio/quantum-observable-universe/mass-theory/
 
-  Content-bearing conjecture carrier (AGENTS.md §3b-tax): the open
-  properties are stated over an explicit substrate `LinkingData`, and
-  the class has **no instance**.
+  `LinkingData` carries the substrate: the trace `τ`, the braiding as a unit
+  `c : Aˣ`, the dual and the bar involution.  `LinkingData.lk` is the linking
+  operation `Lk^{(k)}(a,b) = τ(c^k b) • a^*`.
 
-  History (bean `qou-yt29`, 2026-09-04).  Until this revision the file
-  carried five `def Lk… : Prop` "hypothesis predicates" and a global
-  `instance canonical` closing all five, so `conj:categorical-linking-
-  operation` was discharged for free.  Two of the five were literally
-  `:= True`, closed by `trivial`:
-
-      LkMultiplicative      _R_ : Prop := True
-      LkTraceCutSymmetric   _R_ : Prop := True
-
-  The other three were **not** `True` syntactically but were `True`
-  extensionally — each was a ring or integer identity that holds in
-  every `CommRing`, carrying a docstring that claimed a categorical
-  statement about `Lk_R`:
-
-      LkLinear                q := ∀ a b c : R, a*(b+c) = a*b+a*c ∧ …   (distributivity)
-      LkReductionAtZero       q := q ^ (0 : ℕ) = 1                      (`pow_zero`)
-      LkBarInvolutionCompatible q := ∀ k : ℤ, -(-k) = k                 (`neg_neg`; does
-                                                                         not mention `q`)
-
-  So the vacuity was 5/5, not 2/5: the named theorems that "discharged"
-  them proved distributivity, `pow_zero` and `neg_neg`, never a property
-  of a linking operation, and the class they built was inhabited for
-  every `R` and every `q`.
-
-  Now: `LinkingData` carries the substrate (Frobenius trace `τ_R`, the
-  braiding as a unit `c : Aˣ`, the rigid dual, the bar involution);
-  `LinkingData.lk` and `LinkingData.preLk` are the `.md`'s operations;
-  Properties 1 and 2 and the **pre-trace** half of Property 3 are proved
-  about `lk`/`preLk` themselves; the post-trace half of Property 3 and
-  Properties 4 and 5 are the class fields, with no instance.
-  `postTraceMultiplicative_fails` exhibits data violating the first
-  field, so the class is a constraint rather than a filter that
-  everything passes.
+  * Properties 1, 2 and the pre-trace half of 3: `lk_bilinear`, `lk_zero`,
+    `preLk_add`.
+  * Property 3 after the trace holds exactly for a scalar braiding:
+    `postTraceMultiplicative_iff`.
+  * Property 4 forces `A = R v`: `traceCutSymmetric_cyclic`; it fails on every
+    Hecke algebra with at least two strands: `traceCutSymmetric_fails_hecke`.
+  * Property 5 holds for bar-compatible traces: `lk_barCompatible`.
 
   Refs:
     [kassel1995] Kassel, "Quantum Groups," Springer 1995,
@@ -52,6 +26,8 @@
     [jones1987] Jones, Ann. Math. 126 (1987) — the Markov trace.
 -/
 
+import HeckeTemperleyLieb.OcneanuTraceAnyRing
+import HeckeTemperleyLieb.HeckeRegularRep
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Algebra.Prod
 import Mathlib.Algebra.Module.Basic
@@ -62,85 +38,48 @@ import Mathlib.Tactic.Ring
 
 namespace QOU.BraidsAndKnots
 
-/--
-  **Markov-trace cyclicity (axiomatised typeclass).** A type-level
-  carrier `T` for the Markov trace `tr_M : T → R` together with the
-  cyclicity identity `tr_M (A * B) = tr_M (B * A)` for all `A B : T`.
+/-! ## Cyclicity of the Markov trace
 
-  This is the categorical content of `prop:frobenius-gram-matrix`'s
-  symmetry clause: the Gram matrix `G_{ij} = tr_M (b_i * b_j)` is
-  symmetric *because of* Markov-trace cyclicity. The post-trace
-  cyclicity rewrite below takes this class as an explicit hypothesis
-  (§3b-cond conditional pattern); any concrete substrate
-  `T = H_n(q)` satisfies `MarkovTraceCyclic` by the standard Markov-
-  property argument (peel boundary generator from the right; cite
-  prop:frobenius-gram-matrix §"Markov trace of NF basis elements").
--/
+`R` is a commutative ring, `q`, `qi` and `z` are any elements of `R`, and `H_{n+1}` is the Hecke algebra
+with generators `σ_1, …, σ_n` and `σ_i² = (q - qi) σ_i + q qi`. `OcneanuTraceAnyRing.tr q qi z n` is the
+Markov trace of `H_{n+1}` with parameter `z`: it is `1` on `1`, it is compatible with the inclusions, and
+`tr (x σ_n) = z tr x` for `x ∈ H_n`. It exists over every commutative ring, and it is the only one
+(`OcneanuTraceAnyRing.eq_ocneanuTrace`). The statements below are about this trace. -/
+
+section MarkovTrace
+
+open QOU.SchurWeyl
+
+variable {R : Type*} [CommRing R] (q qi z : R) (n : ℕ)
+
+/-- **The Markov trace is cyclic**: `tr (A B) = tr (B A)` on `H_{n+1}`, over every commutative ring and
+    for every parameter `z`. So the Gram matrix `tr (b_i b_j)` of `prop:frobenius-gram-matrix` is
+    symmetric. -/
 -- Ref: [leitner2026] prop:frobenius-gram-matrix
--- Ref: [jones1987] DOI:10.2307/1971403 (Markov-trace cyclicity for H_n)
-class MarkovTraceCyclic
-    (T : Type*) [Mul T] (R : Type*) (tr_M : T → R) : Prop where
-  /-- Cyclicity: `tr_M (A * B) = tr_M (B * A)` for all `A B : T`. -/
-  tr_cyclic : ∀ A B : T, tr_M (A * B) = tr_M (B * A)
+-- Ref: [jones1987] DOI:10.2307/1971403 (the Markov trace of H_n)
+theorem markov_trace_swap (A B : Hecke R q qi n) :
+    OcneanuTraceAnyRing.tr q qi z n (A * B) = OcneanuTraceAnyRing.tr q qi z n (B * A) :=
+  (OcneanuTraceAnyRing.ocneanuTraceFamily q qi z).tr_cyclic n A B
 
-/-- **Two-factor Markov-trace swap (sorry-free, conditional on
-    `MarkovTraceCyclic`).** Direct restatement of the class field
-    `tr_cyclic`. The conclusion is exactly the two-factor swap,
-    not the full post-trace multiplicativity-in-`k` identity; the
-    latter follows from this swap *plus* the pre-trace integer-power
-    group law of `c_{A,A}` and is captured by
-    `markov_trace_cyclic_three_factor` below. -/
--- Ref: [leitner2026] prop:frobenius-gram-matrix § "Markov trace
---      of NF basis elements"
-theorem markov_trace_swap
-    {T : Type*} [Mul T] {R : Type*} (tr_M : T → R)
-    [hC : MarkovTraceCyclic T R tr_M]
-    (A B : T) :
-    tr_M (A * B) = tr_M (B * A) :=
-  hC.tr_cyclic A B
-
-/-- **Three-factor cyclic rotation (sorry-free).** With `[Semigroup T]`
-    providing associativity, the two-factor Markov-trace swap lifts
-    to the cyclic-rotation identity
-        `tr_M (A * B * C) = tr_M (B * C * A)`
-    which is the structural shape `tr_M (c^{k_1} * X * c^{k_2}) =
-    tr_M (c^{k_2} * c^{k_1} * X)` mentioned in the linking-operation
-    post-trace discussion (with `A := c^{k_1}`, `B := X`,
-    `C := c^{k_2}` and one extra application of the two-factor swap
-    on the inner factors). The Hecke-power group law lifts a
-    concrete `c^{k_1} * c^{k_2}` to `c^{k_1 + k_2}`; combined with
-    this rotation, that is the cyclicity half of the post-trace
-    multiplicativity step flagged as open in
-    `categorical-linking-operation.md` §"Proof of Property 3". -/
+/-- **Three-factor rotation**: `tr (A B C) = tr (B C A)`. With `A = c^{k₁}`, `B = X`, `C = c^{k₂}` it reads
+    `tr (c^{k₁} X c^{k₂}) = tr (X c^{k₂} c^{k₁})`, so the powers of the braiding come together under the
+    trace. It does not give the post-trace half of property 3, which fails for some data
+    (`postTraceMultiplicative_fails`). -/
 -- Ref: [leitner2026] prop:frobenius-gram-matrix
--- Ref: [leitner2026] categorical-linking-operation.md §"Proof of Property 3"
-theorem markov_trace_cyclic_three_factor
-    {T : Type*} [Semigroup T] {R : Type*} (tr_M : T → R)
-    [hC : MarkovTraceCyclic T R tr_M]
-    (A B C : T) :
-    tr_M (A * B * C) = tr_M (B * C * A) := by
-  -- View `A * B * C` as `(A) * (B * C)` (mul_assoc), then swap.
+theorem markov_trace_cyclic_three_factor (A B C : Hecke R q qi n) :
+    OcneanuTraceAnyRing.tr q qi z n (A * B * C) = OcneanuTraceAnyRing.tr q qi z n (B * C * A) := by
   rw [mul_assoc]
-  exact hC.tr_cyclic A (B * C)
+  exact markov_trace_swap q qi z n A (B * C)
 
-/-- **Conditional trace-cut substitution lemma (sorry-free).** Under
-    `[MarkovTraceCyclic T R tr_M]`, the trace-cut transformation
-    underlying property 4 reduces (after strand-swap) to a single
-    application of the two-factor cyclicity identity:
-        `tr_M ((a * b) * c) = tr_M (c * (a * b))`.
-    The full trace-cut symmetry statement (with the `k → -k`
-    exponent shift) requires *additionally* the ribbon-category
-    braiding-inversion identity `c⁻¹ = c̄`, which is downstream
-    structure not exposed in this Hecke-level lemma. The lemma
-    here records the cyclicity half of the discharge sorry-free. -/
+/-- **Cyclicity for a product of two factors**: `tr ((a b) c) = tr (c (a b))`. This does not give
+    property 4 of `categorical-linking-operation.md`: that property is false even for bar-compatible
+    traces (`traceCutSymmetric_fails`). -/
 -- Ref: [leitner2026] prop:frobenius-gram-matrix
--- Ref: [leitner2026] categorical-linking-operation.md §"Proof of Property 4"
-theorem trace_cut_cyclicity_step
-    {T : Type*} [Semigroup T] {R : Type*} (tr_M : T → R)
-    [hC : MarkovTraceCyclic T R tr_M]
-    (a b c : T) :
-    tr_M ((a * b) * c) = tr_M (c * (a * b)) :=
-  hC.tr_cyclic (a * b) c
+theorem trace_cut_cyclicity_step (a b c : Hecke R q qi n) :
+    OcneanuTraceAnyRing.tr q qi z n (a * b * c) = OcneanuTraceAnyRing.tr q qi z n (c * (a * b)) :=
+  markov_trace_swap q qi z n (a * b) c
+
+end MarkovTrace
 
 /-! ## The substrate the linking operation is defined over -/
 
@@ -157,8 +96,7 @@ theorem trace_cut_cyclicity_step
       `ι(σ_i) = σ_i^{-1}` at the substrate level).
 
     The structure only *names* the data; which of its inhabitants are
-    the ribbon-categorical ones is what the conjecture class below
-    asserts. -/
+    the ribbon-categorical ones is not asserted here. -/
 structure LinkingData (R : Type*) [CommRing R] (A : Type*) [Ring A] [Algebra R A] where
   /-- The Frobenius trace `τ_R : A →ₗ[R] R`. -/
   tau : A →ₗ[R] R
@@ -249,8 +187,7 @@ theorem lk_zero (D : LinkingData R A) (a b : A) :
 
 The **pre-trace** half is proved here from the integer-power group law of
 `c_{A,A}` in `Aˣ`; the **post-trace** half needs a substrate-specific
-commutation identity and is a class field below.  The `.md` lists
-Property 3 under "proved"; that is the pre-trace statement. -/
+condition, `postTraceMultiplicative_iff` below. -/
 
 /-- **Property 3, pre-trace half (PROVED):** additional linkings are
     pre-composition with `c_{A,A}`,
@@ -263,70 +200,10 @@ theorem preLk_add (D : LinkingData R A) (k₁ k₂ : ℤ) (a b : A) :
   unfold LinkingData.preLk
   rw [add_comm k₁ k₂, zpow_add, Units.val_mul, mul_assoc]
 
-/-! ## The conjecture -/
+/-! ## Property 3 after the trace can fail
 
-/--
-  **Conjecture carrier (primary, content-bearing, NO instance).**
-  `CategoricalLinkingOperation R A D` asserts the three properties of
-  `conj:categorical-linking-operation` that are *not* generic:
-
-  * `postTraceMultiplicative` — Property 3 **after** the trace cut.  The
-    pre-trace statement is `preLk_add` above and is proved; lifting it
-    through `τ_R` needs the substrate commutation identity
-    `τ_R(c^{k₂} · x) = c^{k₂} · τ_R(x)`-in-the-relevant-sense, which the
-    `.md` does not supply.  `postTraceMultiplicative_fails` below
-    exhibits data for which this field is **false**, so it is a genuine
-    constraint.
-  * `traceCutSymmetric` — Property 4: cutting the other component
-    produces the `ι`-conjugate with reversed linking sign.  Conditional
-    on Markov-trace cyclicity (whose half is proved above as
-    `trace_cut_cyclicity_step`) *and* ribbon braiding inversion
-    `ι(c) = c⁻¹`, which is not part of `LinkingData`.
-  * `barCompatible` — Property 5: `ι(Lk^{(k)}(a,b)) = Lk^{(-k)}(ι a, ι b)`,
-    conditional on bar-functoriality of `c` and `τ_R`.
-
-  Properties 1 and 2 are **not** fields: they are proved unconditionally
-  above (`lk_bilinear`, `lk_zero`), so carrying them as hypotheses would
-  overstate what is open.
-
-  **Tower status (owner ruling 2026-09-03): ORDER-ZERO-ONLY.**  The
-  operation is stated at a single fixed substrate `A`; the `H_n(q)` tower
-  is not used.
-
-  No instance is provided; supplying one asserts the conjecture. -/
--- Ref: [leitner2026] conj:categorical-linking-operation
--- Ref: [kassel1995] §XIV (ribbon-category braiding, bar-functoriality)
-class CategoricalLinkingOperation
-    (R : Type*) [CommRing R] (A : Type*) [Ring A] [Algebra R A]
-    (D : LinkingData R A) : Prop where
-  /-- Property 3, post-trace: `Lk^{(k₁+k₂)}(a,b) = c^{k₂} · Lk^{(k₁)}(a,b)`. -/
-  postTraceMultiplicative :
-    ∀ (k₁ k₂ : ℤ) (a b : A), D.lk (k₁ + k₂) a b = ↑(D.c ^ k₂) * D.lk k₁ a b
-  /-- Property 4: `Lk^{(k)}(a,b) = ι(Lk^{(-k)}(b,a))`. -/
-  traceCutSymmetric :
-    ∀ (k : ℤ) (a b : A), D.lk k a b = D.bar (D.lk (-k) b a)
-  /-- Property 5: `ι(Lk^{(k)}(a,b)) = Lk^{(-k)}(ι a, ι b)`. -/
-  barCompatible :
-    ∀ (k : ℤ) (a b : A), D.bar (D.lk k a b) = D.lk (-k) (D.bar a) (D.bar b)
-
-/-- **Conditional consequence (§3b-cond).**  *If* the conjecture holds,
-    the trace-cut symmetry and the bar compatibility compose into the
-    self-conjugacy statement `ι(Lk^{(-k)}(b,a)) = Lk^{(-k)}(ι a, ι b)` —
-    derived from two fields, not read off one. -/
-theorem lk_bar_trace_cut_compose
-    {D : LinkingData R A} [inst : CategoricalLinkingOperation R A D]
-    (k : ℤ) (a b : A) :
-    D.bar (D.bar (D.lk (-k) b a)) = D.lk (-k) (D.bar a) (D.bar b) := by
-  rw [← inst.traceCutSymmetric k a b]
-  exact inst.barCompatible k a b
-
-/-! ## The first field is a genuine constraint, not a filter everything passes
-
-A conjecture class earns the label "content-bearing" only if some data
-*fails* it.  Here is such data: `A = ℚ × ℚ` with the sum-of-coordinates
-Frobenius trace and the non-scalar braiding unit `c = (2, 3)`.  Because
-`c` is not a scalar, `τ_R(c^k · b)` is not `c^k` times `τ_R(b)`, and the
-post-trace multiplicativity field is false at `k₁ = 0`, `k₂ = 1`. -/
+The data: `A = ℚ × ℚ` with the sum of the coordinates as trace and the
+non-scalar braiding unit `c = (2, 3)`. -/
 
 /-- Counterexample data over `ℚ × ℚ`: trace `(x, y) ↦ x + y`, braiding
     `c = (2, 3)`, dual and bar the identity. -/
@@ -336,12 +213,9 @@ def counterexampleData : LinkingData ℚ (ℚ × ℚ) where
   dual := LinearMap.id
   bar := id
 
-/-- **The `postTraceMultiplicative` field is falsifiable** — it fails for
-    `counterexampleData` at `k₁ = 0`, `k₂ = 1`, `a = (1,1)`, `b = (1,0)`:
-    the left side is `(2, 2)` and the right side is `(2, 3)`.  So
-    `CategoricalLinkingOperation` is not satisfied by every
-    `LinkingData`, which is what the removed global `instance canonical`
-    asserted. -/
+/-- **Property 3 after the trace fails** for `counterexampleData` at `k₁ = 0`,
+    `k₂ = 1`, `a = (1,1)`, `b = (1,0)`: the left side is `(2, 2)` and the right
+    side is `(2, 3)`. -/
 theorem postTraceMultiplicative_fails :
     ¬ (∀ (k₁ k₂ : ℤ) (a b : ℚ × ℚ),
         counterexampleData.lk (k₁ + k₂) a b
@@ -349,16 +223,6 @@ theorem postTraceMultiplicative_fails :
   intro h
   have := h 0 1 (1, 1) (1, 0)
   simp [LinkingData.lk, counterexampleData, Prod.ext_iff] at this
-
-/-- **Corollary: no global instance exists.**  A `CategoricalLinkingOperation`
-    for every `LinkingData` would in particular give one for
-    `counterexampleData`, contradicting `postTraceMultiplicative_fails`. -/
-theorem no_global_instance :
-    ¬ (∀ (R : Type) [CommRing R] (A : Type) [Ring A] [Algebra R A]
-        (D : LinkingData R A), CategoricalLinkingOperation R A D) := by
-  intro h
-  exact postTraceMultiplicative_fails (h ℚ (ℚ × ℚ) counterexampleData).postTraceMultiplicative
-
 
 /-! ## Bar-compatible traces (definition of 2026-12-15) and Properties 4, 5
 
@@ -421,5 +285,99 @@ theorem traceCutSymmetric_fails :
   intro h
   have := h 0 (1, 0) (0, 1)
   simp [LinkingData.lk, traceCutData, Prod.ext_iff] at this
+
+/-! ## When properties 3 and 4 hold -/
+
+/-- **Property 3 after the trace holds exactly when the braiding is a scalar.** The trace takes the
+value `1` somewhere and the dual fixes `1`. Then `Lk^{(k₁+k₂)}(a,b) = c^{k₂} Lk^{(k₁)}(a,b)` for all
+`k₁, k₂, a, b` if and only if `c` is a unit of the coefficient ring. -/
+-- Ref: [leitner2026] prop:categorical-linking-operation
+theorem postTraceMultiplicative_iff (D : LinkingData R A) (h1 : D.dual 1 = 1) {b₀ : A}
+    (hb : D.tau b₀ = 1) :
+    (∀ (k₁ k₂ : ℤ) (a b : A), D.lk (k₁ + k₂) a b = ↑(D.c ^ k₂) * D.lk k₁ a b) ↔
+      ∃ u : Rˣ, D.c = Units.map (algebraMap R A).toMonoidHom u := by
+  constructor
+  · intro h
+    have key : ∀ k : ℤ, ((D.c ^ k : Aˣ) : A) = algebraMap R A (D.tau (↑(D.c ^ k) * b₀)) := fun k => by
+      have := h 0 k 1 b₀
+      rw [lk_zero, hb, one_smul, h1, mul_one, zero_add, LinkingData.lk, h1] at this
+      rw [Algebra.algebraMap_eq_smul_one, this]
+    have inv : ∀ k : ℤ, D.tau (↑(D.c ^ k) * b₀) * D.tau (↑(D.c ^ (-k)) * b₀) = 1 := fun k => by
+      have e : algebraMap R A (D.tau (↑(D.c ^ k) * b₀) * D.tau (↑(D.c ^ (-k)) * b₀)) = 1 := by
+        rw [map_mul, ← key, ← key, ← Units.val_mul, ← zpow_add, add_neg_cancel, zpow_zero,
+          Units.val_one]
+      have := congrArg (fun x => D.tau (x * b₀)) e
+      simpa only [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, map_smul, hb, smul_eq_mul,
+        mul_one] using this
+    refine ⟨⟨_, _, inv 1, (mul_comm _ _).trans (inv 1)⟩, Units.ext ?_⟩
+    exact (congrArg Units.val (zpow_one D.c)).symm.trans (key 1)
+  · rintro ⟨u, hu⟩ k₁ k₂ a b
+    have key : ∀ (k : ℤ) (x : A), ((D.c ^ k : Aˣ) : A) * x = ((u ^ k : Rˣ) : R) • x := fun k x => by
+      rw [hu, ← map_zpow, Algebra.smul_def]
+      rfl
+    rw [LinkingData.lk, LinkingData.lk, add_comm k₁ k₂, zpow_add, Units.val_mul, mul_assoc, key k₂,
+      map_smul, key k₂, smul_assoc]
+
+/-- **Property 4 forces the algebra to be generated by one element as a module.** Suppose `ι` is
+semilinear, every element is a dual, and the trace takes the value `1`. If
+`Lk^{(k)}(a,b) = ι(Lk^{(-k)}(b,a))` holds, already for `k = 0`, then `A = R v` for one `v`. -/
+-- Ref: [leitner2026] prop:categorical-linking-operation
+theorem traceCutSymmetric_cyclic (D : LinkingData R A) (barR : R → R)
+    (hs : ∀ (r : R) (x : A), D.bar (r • x) = barR r • D.bar x) (hd : Function.Surjective D.dual)
+    {b₀ : A} (hb : D.tau b₀ = 1) (h : ∀ a b : A, D.lk 0 a b = D.bar (D.lk 0 b a)) :
+    ∃ v : A, ∀ x : A, ∃ r : R, x = r • v := by
+  refine ⟨D.bar (D.dual b₀), fun x => ?_⟩
+  obtain ⟨a, rfl⟩ := hd x
+  refine ⟨barR (D.tau a), ?_⟩
+  have := h a b₀
+  rwa [lk_zero, lk_zero, hb, one_smul, hs] at this
+
+/-- **Property 4 fails on every Hecke algebra with at least two strands**, for the Markov trace, any
+braiding unit, any dual that is onto and any semilinear `ι`. -/
+-- Ref: [leitner2026] prop:categorical-linking-operation
+theorem traceCutSymmetric_fails_hecke {R : Type*} [CommRing R] [Nontrivial R] (q qi z : R) {n : ℕ}
+    (hn : 1 ≤ n) (D : LinkingData R (QOU.SchurWeyl.Hecke R q qi n))
+    (ht : D.tau = QOU.SchurWeyl.OcneanuTraceAnyRing.tr q qi z n) (barR : R → R)
+    (hs : ∀ (r : R) (x : QOU.SchurWeyl.Hecke R q qi n), D.bar (r • x) = barR r • D.bar x)
+    (hd : Function.Surjective D.dual) :
+    ¬ ∀ (k : ℤ) (a b : QOU.SchurWeyl.Hecke R q qi n), D.lk k a b = D.bar (D.lk (-k) b a) := by
+  intro h
+  obtain ⟨v, hv⟩ := traceCutSymmetric_cyclic D barR hs hd (b₀ := 1)
+    (by rw [ht, QOU.SchurWeyl.OcneanuTraceAnyRing.tr_one]) fun a b => by simpa using h 0 a b
+  let b := QOU.SchurWeyl.HeckeCoset.stdBasisAny q qi n
+  obtain ⟨i, j, hij⟩ : ∃ i j : Equiv.Perm (Fin (n + 1)), i ≠ j :=
+    ⟨1, Equiv.swap 0 ⟨1, by omega⟩, fun e => by
+      have := congrArg (fun f : Equiv.Perm (Fin (n + 1)) => ((f 0 : Fin (n + 1)) : ℕ)) e
+      simp at this⟩
+  obtain ⟨r, hr⟩ := hv (b i)
+  obtain ⟨s, hs'⟩ := hv (b j)
+  have e : s • b i = r • b j := by rw [hr, hs', smul_smul, smul_smul, mul_comm]
+  have hr0 : r = 0 := by
+    have := congrArg (fun x => b.repr x j) e
+    simpa [Finsupp.single_apply, hij] using this.symm
+  have : b i = 0 := by rw [hr, hr0, zero_smul]
+  exact b.ne_zero i this
+
+/-- **The properties of the linking operation together**: 1, 2, 3 before the
+trace, 3 after the trace, 4 and 5. -/
+-- Ref: [leitner2026] prop:categorical-linking-operation
+theorem linking_operation_properties (D : LinkingData R A) :
+    (∀ (k : ℤ) (r : R) (a a' b : A), D.lk k (r • a + a') b = r • D.lk k a b + D.lk k a' b) ∧
+    (∀ (k : ℤ) (r : R) (a b b' : A), D.lk k a (r • b + b') = r • D.lk k a b + D.lk k a b') ∧
+    (∀ a b : A, D.lk 0 a b = D.tau b • D.dual a) ∧
+    (∀ (k₁ k₂ : ℤ) (a b : A), D.preLk (k₁ + k₂) a b = ↑(D.c ^ k₂) * D.preLk k₁ a b) ∧
+    (∀ b₀ : A, D.dual 1 = 1 → D.tau b₀ = 1 →
+      ((∀ (k₁ k₂ : ℤ) (a b : A), D.lk (k₁ + k₂) a b = ↑(D.c ^ k₂) * D.lk k₁ a b) ↔
+        ∃ u : Rˣ, D.c = Units.map (algebraMap R A).toMonoidHom u)) ∧
+    (∀ (barR : R → R) (b₀ : A), (∀ (r : R) (x : A), D.bar (r • x) = barR r • D.bar x) →
+      Function.Surjective D.dual → D.tau b₀ = 1 →
+      (∀ (k : ℤ) (a b : A), D.lk k a b = D.bar (D.lk (-k) b a)) → ∃ v : A, ∀ x : A, ∃ r : R, x = r • v) ∧
+    (∀ barR : R →+* R, BarCompatible D barR →
+      ∀ (k : ℤ) (a b : A), D.bar (D.lk k a b) = D.lk (-k) (D.bar a) (D.bar b)) :=
+  ⟨fun k r a a' b => by rw [lk_add_left, lk_smul_left], fun k r a b b' => by
+      rw [lk_add_right, lk_smul_right], lk_zero D, preLk_add D,
+    fun _ h1 hb => postTraceMultiplicative_iff D h1 hb,
+    fun barR _ hs hd hb h => traceCutSymmetric_cyclic D barR hs hd hb fun a b => by simpa using h 0 a b,
+    fun _ h => lk_barCompatible h⟩
 
 end QOU.BraidsAndKnots

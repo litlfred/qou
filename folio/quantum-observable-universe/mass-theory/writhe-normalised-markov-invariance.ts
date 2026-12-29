@@ -7,10 +7,11 @@ export default proposition({
   uses: ["prop:markov-trace-hecke-functional", "prop:markov-theorem"],
   cites: ["jones1987"],
   lean: {
-    ref: "qou:QOU.BraidKnot.HeckeFunctional.WritheNormalised.normTr_stab_pos",
+    ref: "qou:QOU.BraidKnot.HeckeFunctional.WritheNormalised.writhe_normalised_markov_invariance",
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Bean qou-olta. lean.ref now names one theorem that states every item, in the sidecar file and lean/QOU/BraidsAndKnots/WritheNormalised.lean; no sorry, standard axioms only." },
     {
       kind: "status",
       date: "2026-12-15",

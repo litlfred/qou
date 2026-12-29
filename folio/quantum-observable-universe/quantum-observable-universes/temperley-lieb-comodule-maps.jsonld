@@ -26,7 +26,7 @@
     "invariant-theory",
     "root-of-unity"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLRectFibre.comodMaps_basis",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLRectFibre.temperley_lieb_comodule_maps_every_item",
   "text": "temperley-lieb-comodule-maps.md",
   "provenance": "authored"
 }

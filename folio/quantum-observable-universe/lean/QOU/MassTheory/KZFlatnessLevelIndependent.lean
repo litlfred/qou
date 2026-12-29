@@ -19,10 +19,7 @@ Hecke algebra `H_n(q)` with `q = e^{iπħ}` is semisimple iff `q` is not a root 
 
 This file proves the homogeneity (the only step with content); the equivalence
 "flat ⟺ infinitesimal braid relations" is Kohno's theorem and is cited, not formalised.
-Consequence for the corpus: two content blocks (`mass-theory/lifted-crossing-locality`,
-`nuclear-interactions/q-holonomy-locality-derivation`) said the KZ connection is "flat at
-`q₀`" as though flatness singled out `q₀`; it does not. What singles out `q₀` there is
-semisimplicity, and the blocks are reworded to say so.
+So flatness does not single out a value of `q`.
 
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987) — flatness ⟺ infinitesimal braid relations.
 

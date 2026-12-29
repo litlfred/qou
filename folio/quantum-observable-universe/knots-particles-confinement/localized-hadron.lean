@@ -22,16 +22,6 @@ namespace QOU
 
 open Archimedean (R_q)
 
-/-- Binding structure: the Hopf link and its Skein polynomial
-    contribution to the hadronic binding energy. -/
--- Ref: [leitner2026] §3, Definition: Hadron mass
-structure HadronBinding where
-  /-- The q-deformation parameter. -/
-  q : R_q
-  /-- The binding link (Hopf link braid word). -/
-  bindingLink : KnotTheory.BraidWord
-  /-- The Skein polynomial evaluation Q(q) · M(L_Hopf). -/
-  bindingMass : R_q
 
 /-- A localized hadron: a hadron (`QOU.Hadron`) placed at a specific
     categorical point `p = (θ, φ)` of the projective line, together with

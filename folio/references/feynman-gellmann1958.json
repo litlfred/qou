@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "feynman-gellmann1958",
+  "type": "article-journal",
+  "title": "Theory of the Fermi interaction",
+  "author": [
+    {
+      "family": "Feynman",
+      "given": "R. P."
+    },
+    {
+      "family": "Gell-Mann",
+      "given": "M."
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "volume": "109",
+  "issue": "1",
+  "page": "193-198",
+  "DOI": "10.1103/PhysRev.109.193",
+  "URL": "https://doi.org/10.1103/PhysRev.109.193",
+  "note": "verified 2026-12-27 on the Caltech Authors record 3514 (title, authors, volume, issue, pages, 1 January 1958, DOI)."
+}

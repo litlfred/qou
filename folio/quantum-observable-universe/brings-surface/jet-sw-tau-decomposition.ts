@@ -11,7 +11,7 @@ export default proposition({
   },
   title: "Jet decomposition of the realised multiplicative integral into Seiberg–Witten periods",
   uses: [
-    "conj:mi-sw-abelianisation",
+    "prop:mi-sw-abelianisation",
     "prop:sw-period-residue-sum",
   ],
   proofs: ["prf:jet-sw-tau-decomposition"],

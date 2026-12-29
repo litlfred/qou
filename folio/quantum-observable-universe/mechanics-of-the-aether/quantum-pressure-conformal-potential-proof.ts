@@ -5,5 +5,5 @@ export default proof({
   of: "prop:quantum-pressure-conformal-potential",
   title: "Proof: Quantum pressure as the potential of a conjugated Laplacian",
   uses: ["prop:quantum-pressure-conformal-potential"],
-  lean: { ref: "qou:QOU.FluidDynamics.DiscreteWeylConjugation.lap_conj" },
+  lean: { ref: "qou:QOU.FluidDynamics.DiscreteWeylConjugation.quantum_pressure_conformal_potential" },
 });

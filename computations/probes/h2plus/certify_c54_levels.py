@@ -36,6 +36,7 @@ sys.path.insert(0, str(HERE))
 import certify_c3_levels as C3  # noqa: E402
 import certify_c3_lower as C3L  # noqa: E402
 import certify_c2_envelope as ENV  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 MU = C3.MU
 OUT = HERE / "c54"
@@ -330,4 +331,4 @@ if __name__ == "__main__":
     N = int(sys.argv[1])
     row = certify_N(N)
     row["seconds"] = int(time.time() - t0)
-    print(json.dumps(row))
+    print(json.dumps(row, default=_mpf_strict_json_default))

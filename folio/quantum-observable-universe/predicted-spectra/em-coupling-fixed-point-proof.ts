@@ -8,6 +8,7 @@ export default proof({
     "prop:em-coupling-fixed-point",
     "prop:em-coupling-projection",
     "conj:photon-ir-zero-mode-bring",
+    "prop:bring-harmonic-area-ratio",
   ],
   lean: {
     ref: "qou:QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root",

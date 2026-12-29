@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "frohman-gelca2000",
+  "type": "article-journal",
+  "title": "Skein modules and the noncommutative torus",
+  "author": [
+    {
+      "family": "Frohman",
+      "given": "Charles"
+    },
+    {
+      "family": "Gelca",
+      "given": "Răzvan"
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "volume": "352",
+  "page": "4877-4888",
+  "arxiv": "math/9806107",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:math/9806107 (title, authors). The record gives no journal reference; journal, volume and pages are as on the Lean site."
+}

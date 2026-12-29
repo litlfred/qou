@@ -18,7 +18,7 @@ For the congruence, multiply the first identity by $\Psi_q^{\ast}$ and use part 
 $$
   (q^{-2};q^{-2})_n = (-1)^n q^{-n(n+1)}\,(q^2;q^2)_n .
 $$
-Hence the coefficient of $x^n$ in $\Psi_{q^{-1}}$ is $(-1)^n q^{-n} \big/ \bigl((-1)^n q^{-n(n+1)} (q^2;q^2)_n\bigr) = q^{n^2}/(q^2;q^2)_n = \psi^{\ast}_n$, and part 2 identifies $\Psi_q^{\ast}$ with $\Psi_q^{-1}$. The Lean proof runs the same computation as an induction on $n$, one factor at a time. For the second identity, $q^k - q^{-k} = -q^{-k}(1-q^{2k})$, so $\prod_{k \le n}(q^k - q^{-k}) = (-1)^n q^{-n(n+1)/2} (q^2;q^2)_n$, and multiplying by $\psi_n$ leaves $q^{n - n(n+1)/2} = q^{-n(n-1)/2}$.
+Hence the coefficient of $x^n$ in $\Psi_{q^{-1}}$ is $(-1)^n q^{-n} \big/ \bigl((-1)^n q^{-n(n+1)} (q^2;q^2)_n\bigr) = q^{n^2}/(q^2;q^2)_n = \psi^{\ast}_n$, and part 2 identifies $\Psi_q^{\ast}$ with $\Psi_q^{-1}$. For the second identity, $q^k - q^{-k} = -q^{-k}(1-q^{2k})$, so $\prod_{k \le n}(q^k - q^{-k}) = (-1)^n q^{-n(n+1)/2} (q^2;q^2)_n$, and multiplying by $\psi_n$ leaves $q^{n - n(n+1)/2} = q^{-n(n-1)/2}$.
 
 *Part 5.* Let $\theta = x\,\tfrac{d}{dx}$; it multiplies the coefficient of $x^n$ by $n$. So $\theta$ commutes with every rescaling $f(x) \mapsto f(cx)$, and it is a derivation. Put $u = (\theta\Psi_q)\,\Psi_q^{\ast}$, the candidate for $\theta\Psi_q/\Psi_q$. Applying $\theta$ to the difference equation gives $(\theta\Psi_q)(q^2x) = qx\,\Psi_q(x) + (1+qx)\,(\theta\Psi_q)(x)$. Multiply by $(1+qx)\,\Psi_q^{\ast}(q^2x)$ and use $(1+qx)\Psi_q^{\ast}(q^2x) = \Psi_q^{\ast}(x)$ from part 2 together with $\Psi_q\Psi_q^{\ast} = 1$:
 $$

@@ -12,7 +12,7 @@
   ],
   "label": "rem:information-theoretic-time-julia-microscopic",
   "kind": "remark",
-  "title": "Julia-set iteration as the microscopic theory of time",
+  "title": "The Julia-set iteration as a model of the steps",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-information-theoretic-time"
   ],

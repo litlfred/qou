@@ -5,5 +5,5 @@ export default proof({
   of: "prop:enstrophy-step-bounds",
   title: "Proof: Growth bounds for the enstrophy in discrete time",
   uses: ["prop:enstrophy-step-bounds"],
-  lean: { ref: "qou:QOU.FluidDynamics.global_persistence_subthreshold" },
+  lean: { ref: "qou:QOU.FluidDynamics.LowModeBlock.enstrophy_step_bounds" },
 });

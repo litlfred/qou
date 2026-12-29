@@ -1,4 +1,4 @@
-Write every form over the common denominator $2y^3$. Since $y^2 = f$, we have $\omega = 2f\, dx/(2y^3)$ and $\eta = 2xf\, dx/(2y^3)$, and a primitive $P/y$ has differential $(2P'f - Pf')\, dx/(2y^3)$. So the claim that $Q_2\, dx/(2y^3)$ is cohomologous to $a\omega + b\eta$ becomes the polynomial identity
+Write every form over the common denominator $2y^3$. Since $y^2 = f$, one has $\omega = 2f\, dx/(2y^3)$ and $\eta = 2xf\, dx/(2y^3)$, and a primitive $P/y$ has differential $(2P'f - Pf')\, dx/(2y^3)$. So the claim that $Q_2\, dx/(2y^3)$ is cohomologous to $a\omega + b\eta$ becomes the polynomial identity
 
 $$
 Q_2 = 2(a + b x) f + 2 P' f - P f'

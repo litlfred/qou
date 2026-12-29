@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic
+import MathlibExt.QStep
 
 /-!
 # The E₀ tower factor `1/(1 − ℏ_q²)`: exact structure, mode family, and parity
@@ -43,6 +44,8 @@ Human-readable equivalents of each item are in the audit doc §2 and §4.
 set_option autoImplicit false
 
 namespace QOU.Nuclear.TowerFactorStructure
+
+open QStep (qIntSym)
 
 open Finset
 
@@ -90,18 +93,15 @@ theorem tower_is_diagonal (i : K) (N : ℕ) :
   rw [sum_ite_eq (range N) a (fun b => hbar i ^ a * hbar i ^ b), if_pos ha, ← pow_add,
     ← pow_mul, two_mul]
 
-/-- Symmetric `q`-integer `[k] = Σ_{j<k} q^j q^{−(k−1−j)}` (`def:q-step`), with `i = q⁻¹`. -/
-def qint (q i : K) (k : ℕ) : K := ∑ j ∈ range k, q ^ j * i ^ (k - 1 - j)
-
-theorem qint_one (q i : K) : qint q i 1 = 1 := by simp [qint]
+theorem qint_one (q i : K) : qIntSym q i 1 = 1 := by simp [qIntSym]
 
 /-- On the algebraic `q`-Laplacian mode `k` (eigenvalue `[k]_q²`) the all-plus tower has
 denominator `1 − ℏ²[k]²`; it is the ruled one iff `[k]² = 1` (when `ℏ²` is not a zero divisor). -/
 theorem mode_tower_eq_ruled_iff [IsDomain K] (q i : K) (k : ℕ) (hne : hbar i ^ 2 ≠ 0) :
-    1 - hbar i ^ 2 * qint q i k ^ 2 = 1 - hbar i ^ 2 ↔ qint q i k ^ 2 = 1 := by
+    1 - hbar i ^ 2 * qIntSym q i k ^ 2 = 1 - hbar i ^ 2 ↔ qIntSym q i k ^ 2 = 1 := by
   constructor
   · intro h
-    have : hbar i ^ 2 * qint q i k ^ 2 = hbar i ^ 2 * 1 := by linear_combination -h
+    have : hbar i ^ 2 * qIntSym q i k ^ 2 = hbar i ^ 2 * 1 := by linear_combination -h
     exact mul_left_cancel₀ hne this
   · intro h; rw [h, mul_one]
 

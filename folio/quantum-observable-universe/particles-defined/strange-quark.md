@@ -1,1 +1,1 @@
-The **:defterm[strange quark]{#strange-quark}** $\mathfrak{s}$ is the [quark](#def:quark) of strand weight $2T_3 = -1$ and generation $2$. It has the weight and crossing orientation of the down quark and differs from it only in the generation index.
+The **:defterm[strange quark]{#strange-quark}** $\mathfrak{s}$ is the [quark](#def:quark) of strand weight $2f = -1$ and generation $2$, with $f$ the [flavour weight](#def:nuclear-isospin). It has the weight and crossing orientation of the down quark and differs from it only in the generation index, so its nuclear isospin is $0$.

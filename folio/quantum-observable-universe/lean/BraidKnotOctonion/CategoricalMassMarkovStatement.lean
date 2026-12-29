@@ -7,7 +7,7 @@ import HeckeTemperleyLieb.SytRowSuperstandard
 /-!
 # `prop:categorical-mass-markov` — the claims that make the mass definition sensible
 
-The block *defines* the single-level mass as `|∫_A ρ(β)|`
+The block *defines* the single-level mass as `∫_A ρ(β)`
 (`QOU.SchurWeyl.MarkovQuotientCounit.singleLevelMass`); a definition is not proved.  What the
 block asserts, and what is proved here or collected from the corpus, is:
 

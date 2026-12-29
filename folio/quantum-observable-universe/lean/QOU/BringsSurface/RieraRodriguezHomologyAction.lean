@@ -1,3 +1,4 @@
+import MathlibExt.StableRankCyclotomic
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Int.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -150,6 +151,51 @@ theorem AB_pow_four : (A * B) ^ 4 = 1 := by decide
 /-- The fourth presentation relation `(BA⁻²BA²)² = 1` (p. 181), written with
 `A³ = A⁻²`. -/
 theorem presentation_rel : (B * A ^ 3 * B * A ^ 2) ^ 2 = 1 := by decide
+
+/-- The automorphism `A` of order 5 has no invariant homology: its powers sum to zero. -/
+theorem A_geom_sum (j l : Fin 8) : ∑ m ∈ Finset.range 5, (A ^ m) j l = 0 := by
+  revert j l; decide
+
+/-- The rank of a sublattice of `H₁(Bring, ℤ) ^ k` that is stable under the automorphism `A` of
+order 5 is divisible by 4. -/
+theorem four_dvd_finrank_of_stable {k : ℕ} (L : AddSubgroup (Fin k → Fin 8 → ℤ))
+    (hL : ∀ x ∈ L, (fun i => A.mulVec (x i)) ∈ L) : 4 ∣ Module.finrank ℤ L := by
+  let c : Module.End ℤ (Fin k → Fin 8 → ℤ) := LinearMap.compLeft A.mulVecLin (Fin k)
+  have hc0 : ∀ x i, c x i = A.mulVec (x i) := fun _ _ => rfl
+  have hpow : ∀ (n : ℕ) (x : Fin k → Fin 8 → ℤ), (c ^ n) x = fun i => (A ^ n).mulVec (x i) := by
+    intro n
+    induction n with
+    | zero => intro x; funext i; simp
+    | succ n ih =>
+      intro x
+      funext i
+      rw [pow_succ', pow_succ', Module.End.mul_apply, ih]
+      simp only [hc0]
+      simp
+  have hc : ∑ i ∈ Finset.range 5, c ^ i = 0 := by
+    refine LinearMap.ext fun x => funext fun i => ?_
+    funext j
+    simp only [LinearMap.sum_apply, Finset.sum_apply, hpow]
+    change ∑ m ∈ Finset.range 5, ∑ l, (A ^ m) j l * x i l = 0
+    rw [Finset.sum_comm]
+    simp only [← Finset.sum_mul, A_geom_sum, zero_mul, Finset.sum_const_zero]
+  have hL' : ∀ x ∈ AddSubgroup.toIntSubmodule L, c x ∈ AddSubgroup.toIntSubmodule L := hL
+  haveI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  refine Module.End.sub_one_dvd_finrank_int_of_geom_sum_eq_zero (p := 5) (c.restrict hL') ?_
+  refine LinearMap.ext fun x => Subtype.ext ?_
+  have h := LinearMap.congr_fun hc (x : Fin k → Fin 8 → ℤ)
+  simp only [LinearMap.sum_apply] at h
+  simp only [LinearMap.sum_apply, AddSubmonoidClass.coe_finset_sum]
+  exact h
+
+/-- The magic numbers 2, 50, 82 and 126 are not ranks of such sublattices. -/
+theorem finrank_ne_magic_of_stable {k : ℕ} (L : AddSubgroup (Fin k → Fin 8 → ℤ))
+    (hL : ∀ x ∈ L, (fun i => A.mulVec (x i)) ∈ L) {n : ℕ} (hn : n ∈ [2, 50, 82, 126]) :
+    Module.finrank ℤ L ≠ n := by
+  rintro rfl
+  have h := four_dvd_finrank_of_stable L hL
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hn
+  omega
 
 theorem a_pow_five : a ^ 5 = 1 := by decide
 

@@ -148,8 +148,8 @@ GATES = [
       sci("assertion", "wide-axiom"), "census", clean=r"^wide-axiom: 0 strong, 0 medium"),
     g("borrowed-name", "Theorems named after an external result they do not prove",
       sci("local-definition", "borrowed-name"), "census", clean=r"^borrowed-name: 0 strong, 0 medium"),
-    g("cited-not-proved", "Cited results stated as hypotheses, not proved",
-      [PY, S + "lean-cited-not-proved-audit.py"], "census"),
+    g("cited-not-proved", "Cited results stated as hypotheses, not proved (classes with no instance)",
+      sci("assertion", "uninhabited-class"), "census", clean=r"^uninhabited-class: 0 strong, 0 medium"),
     g("structure-word", "Names asserting a structure the declaration lacks",
       sci("assertion", "structure-word"), "census", clean=r"^structure-word: 0 strong, 0 medium"),
     # ── conventions, names, coverage ──────────────────────────────────────────

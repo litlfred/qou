@@ -23,7 +23,7 @@
     "universal-calculus",
     "jet-rigid"
   ],
-  "leanRef": "qou:QOU.DynamicsOfTheVacuum.OmegaOne.omega_one_karoubi",
+  "leanRef": "qou:QOU.DynamicsOfTheVacuum.OmegaOne.universal_calculus_karoubi_every_item",
   "text": "universal-calculus-karoubi.md",
   "leanSource": "universal-calculus-karoubi.lean",
   "provenance": "authored"

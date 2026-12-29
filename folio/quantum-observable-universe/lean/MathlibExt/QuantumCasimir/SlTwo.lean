@@ -16,7 +16,7 @@ on vectors ("`z` has weight `m`"), such that `e` and `f` change the weight by `2
 
 Only the nilpotency on the vector `z` is used, so the statements apply to modules of infinite rank.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §3.5, §5.1
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §3.5, §5.1
 -/
 
 namespace QuantumWeight

@@ -59,4 +59,4 @@ are therefore $c_{V,V\otimes V}$ composed with one more crossing on the same
 pair of strands, and they agree.
 
 So the generators satisfy every Artin relation, for every $n \geq 2$, and
-define $\rho_n$. The far-commutation relation and the braid relation are the two relations proved by the induction on $n$ above, and the top-generator case reduces to Yang--Baxter through the coherence isomorphism. The result is a homomorphism $B_{m+1} \to \mathrm{Aut}(V^{\otimes(m+1)})$ out of the Artin presentation of the braid group.
+define $\rho_n$.

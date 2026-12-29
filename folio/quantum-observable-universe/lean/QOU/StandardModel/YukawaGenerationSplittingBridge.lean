@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import QOU.StandardModel.BetaWordTraceSeparation
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Yukawa Chirality Sandwich (`F15`), `q`-Georgi–Jarlskog Mass Norms (`F11`), and Bring `4 = 3 + 1` Splitting (`N64`) (`[CommRing R]`)
@@ -439,24 +440,10 @@ section OrderedHierarchy
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma qi_pos_of_gt_one {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) : 0 < qi := by
-  rcases lt_trichotomy qi 0 with h | h | h
-  · have : q * qi < 0 := mul_neg_of_pos_of_neg (by linarith) h
-    linarith
-  · rw [h, mul_zero] at hq
-    linarith
-  · exact h
-
-private lemma qi_lt_one_of_gt_one {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) : qi < 1 := by
-  by_contra h
-  push_neg at h
-  have : 1 < q * qi := by nlinarith
-  linarith
-
 /-- Strict positivity of `[k]_{q²}` for all `1 ≤ k` when `1 < q`. -/
 theorem qSqInt_pos {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) :
     ∀ k : ℕ, 1 ≤ k → 0 < qSqInt q qi k := by
-  have hqi : 0 < qi := qi_pos_of_gt_one hq1 hq
+  have hqi : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
   intro k hk
   induction k with
   | zero => omega
@@ -475,8 +462,8 @@ theorem qSqInt_pos {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) :
 (and in general `[k]_{q²} < [k + 1]_{q²}` for all `k : ℕ`) whenever `1 < q`. -/
 theorem qSqInt_strict_mono {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) (k : ℕ) :
     qSqInt q qi k < qSqInt q qi (k + 1) := by
-  have hqi : 0 < qi := qi_pos_of_gt_one hq1 hq
-  have hqi_lt : qi < 1 := qi_lt_one_of_gt_one hq1 hq
+  have hqi : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi_lt : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hq2_sub : 0 < q ^ 2 - qi ^ 2 := by nlinarith
   have hcl_k := qSqInt_cleared q qi k
   have hcl_s := qSqInt_cleared q qi (k + 1)
@@ -518,8 +505,8 @@ theorem yukawa_generation_strict_hierarchy {q qi : R} (hq1 : 1 < q) (hq : q * qi
     0 < yukawaAmp q qi 4 ∧
     9 < qInt3 q qi ^ 2 ∧
     0 < gjClebsch q qi ^ 2 - gjClebschBar q qi ^ 2 := by
-  have hqi : 0 < qi := qi_pos_of_gt_one hq1 hq
-  have hqi_lt : qi < 1 := qi_lt_one_of_gt_one hq1 hq
+  have hqi : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi_lt : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hh_pos : 0 < q - qi := by linarith
   have hq3_gt3 : 3 < qInt3 q qi := by
     unfold qInt3

@@ -7,7 +7,9 @@ binding Borel variable = loop Schwinger proper time identification, §5/d′
 of the 2026-07-25 R2-core exploration). Under owner premise P2 ("proper
 time is computational time") BOTH counters — the binding side's
 (q-)Borel/jet-level counter and the loop's proper-time parameter — count
-the substrate's computation steps. The conjecture therefore FOLLOWS from a
+the substrate's computation steps. (In this file "clock" and "time" mean the
+step count. The clock of the category, the twist, is separate:
+`def:categorical-time`.) The conjecture therefore FOLLOWS from a
 smaller, more fundamental statement:
 
   **THE SUBSTRATE HAS ONE CLOCK** — any two step-counters of the
