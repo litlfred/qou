@@ -17,7 +17,7 @@ Pages: recursive-brane-tower-su2.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (signed 2026-12-29 at 5b9919dede4c); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at 5b9919dede4c, also valid at 41becc40f596); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -42,3 +42,6 @@ Settled at 5b9919dede4c. Clause 1: the item now gives, for each `n`, one family 
 `epsilon` is the point composed with `towerIncl`, the `epsilon` part is the point composed with the universal derivation, and the family
 commutes with every algebra map `B -> B'`. So `A_{n+1}` represents the tangent group. Nothing else in the statement and no page changed
 since cd68b678a223. The theorem compiles here on `propext`, `Classical.choice`, `Quot.sound`.
+
+Also valid at 41becc40f596: between the two commits only the auxiliary lemma `forms_dual` (now without `DecidableEq`) with its two helper
+lemmas, and attestations, changed. `brane_tower_every_item` compiles here on `propext`, `Classical.choice`, `Quot.sound`.
