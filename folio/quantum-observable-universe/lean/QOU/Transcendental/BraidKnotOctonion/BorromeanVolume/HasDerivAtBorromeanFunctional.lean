@@ -32,6 +32,7 @@ theorem hasDerivAt_borromeanFunctional {a : ℝ} (h1 : π / 2 < a) (h2 : a < π)
     exact hd.comp a hlin
   have hsum := (hc1.const_mul (-4)).add hc2
   convert hsum using 1
+  all_goals try (funext y; simp only [borromeanFunctional, Pi.add_apply]; done)
   rw [show (2:ℝ) * a / 2 = a by ring,
     show ((4:ℝ) * a - 2 * π) / 2 = 2 * a - π by ring]
   ring

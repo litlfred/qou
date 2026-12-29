@@ -1,6 +1,9 @@
 import MathlibExt.VoltageMerge
 import MathlibExt.HypermapEuler
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `VoltageGraph` — one peel step of a voltage lift
 

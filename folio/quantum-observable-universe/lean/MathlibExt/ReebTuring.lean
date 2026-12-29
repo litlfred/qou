@@ -45,7 +45,7 @@ theorem pair_injective {C : Type*} {κ : C → ℕ} {e : (ℕ → A) → ℝ} (h
     exact congrFun e1 n
   · obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ -1 - i by omega)
     have := congrFun e2 n
-    simp only at this
+    try simp only at this
     rwa [show (-1 : ℤ) - n = i by omega] at this
 
 /-- Numerator and denominator of the number whose digits are the entries of a list. -/

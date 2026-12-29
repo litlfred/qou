@@ -67,12 +67,14 @@ include hF hH comm
 theorem closed_turn_newton {cup : 𝟙_ C ⟶ E ⊗ F} (hl : cup ≫ ε_ F E = δ • 𝟙 _)
     (h1 : ptrR cup (ε_ F E) (β_ E E).inv = (v : R) • 𝟙 _)
     (h2 : ptrL cup (ε_ F E) (β_ F F).hom = ((v⁻¹ : Rˣ) : R) • 𝟙 _) :
-    Newton (L := Ann R C) ((s⁻¹ : Rˣ) : R) (fun n => ((s⁻¹ : Rˣ) : R) * v * cc ((s⁻¹ : Rˣ) : R) n) (hh R (rowM hE H))
+    Newton (L := Ann R C) ((s⁻¹ : Rˣ) : R) (fun n => ((s⁻¹ : Rˣ) : R) * v * cc ((s⁻¹ : Rˣ) : R) n)
+        (fun n => End.of (hh R (rowM hE H) n))
         (fun k => (closeRL (D := HTr R C) (A := ⟨E⟩) (B := ⟨F⟩) R (incl.map cup) (incl.map (ε_ F E))
           (tE R E ^ k) : Ann R C)) ∧
-      Newton (L := Ann R C) (s : R) (fun n => (s : R) * ((v⁻¹ : Rˣ) : R) * cc (s : R) n) (hh R (rowM hF H))
+      Newton (L := Ann R C) (s : R) (fun n => (s : R) * ((v⁻¹ : Rˣ) : R) * cc (s : R) n)
+        (fun n => End.of (hh R (rowM hF H) n))
         (fun k => (closeRL (D := HTr R C) (A := ⟨E⟩) (B := ⟨F⟩) R (incl.map cup) (incl.map (ε_ F E))
-          ((bendA R E F (turn R F)) ^ k) : Ann R C)) := by
+          ((bendA R E F (End.of (turn R F))) ^ k) : Ann R C)) := by
   obtain ⟨Tn⟩ := Tower.ofNeg hE hH
   obtain ⟨Tp⟩ := Tower.ofPos hE hH
   obtain ⟨Un⟩ := Tower.ofNeg hF hH
@@ -82,17 +84,18 @@ theorem closed_turn_newton {cup : 𝟙_ C ⟶ E ⊗ F} (hl : cup ≫ ε_ F E = �
   have hlin : ∀ (X : Ann R C) (Y : End (⟨E⟩ : HTr R C)), cl (sideRHom R (⟨E⟩ : HTr R C) X * Y) = X * cl Y := by
     intro X Y
     rw [comm, mul_comm X]
-    exact closeR_sideR_comp X Y
+    exact End.ext (closeR_sideR_comp X.asHom Y.asHom)
   constructor
   · exact newton_of (L := Ann R C) (δ := δ) cl _ hlin comm (tE R E)
-      (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H)) (hh R (rowM hE H)) (by simp [cc]) (hh_zero (rowM_zero hE))
-      (yy_zero (rowM_zero hE) Tn) (fun n => by rw [comm (tE R E)]; exact yy_succ_R hE.su Tp n)
-      (closeR_yy (R := R) hE.su hl h1 Tn Tp)
-  · exact newton_of (L := Ann R C) (δ := δ) cl _ hlin comm (bendA R E F (turn R F))
-      (ys E H hF) (hh R (rowM hF H)) (by simp [cc]) (hh_zero (rowM_zero hF)) (ys_zero hF hH) (ys_L hF hH)
+      (fun n => End.of (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H) n)) (fun n => End.of (hh R (rowM hE H) n))
+      (by simp [cc]) (End.ext (hh_zero (rowM_zero hE))) (End.ext (yy_zero (rowM_zero hE) Tn))
+      (fun n => by rw [comm (tE R E)]; exact End.ext (yy_succ_R hE.su Tp n))
+      (fun n => End.ext (closeR_yy (R := R) hE.su hl h1 Tn Tp n))
+  · exact newton_of (L := Ann R C) (δ := δ) cl _ hlin comm (bendA R E F (End.of (turn R F)))
+      (ys E H hF) (fun n => End.of (hh R (rowM hF H) n)) (by simp [cc]) (End.ext (hh_zero (rowM_zero hF))) (ys_zero hF hH) (ys_L hF hH)
       (fun n => by
         letI := pairA R F E
-        exact (closeR_bend (E := (⟨E⟩ : HTr R C)) (F := ⟨F⟩) (incl.map cup)
-          (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hF H) n)).trans (closeL_yy (R := R) hF.su hl h2 Un Up n))
+        exact End.ext ((closeR_bend (E := (⟨E⟩ : HTr R C)) (F := ⟨F⟩) (incl.map cup)
+          (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hF H) n)).trans (closeL_yy (R := R) hF.su hl h2 Un Up n)))
 
 end QOU.OrientedSkein.AnnulusRow

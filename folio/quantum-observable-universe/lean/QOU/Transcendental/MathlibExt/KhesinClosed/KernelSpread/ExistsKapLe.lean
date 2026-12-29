@@ -52,10 +52,10 @@ theorem exists_kap_le (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
         by_cases hx : x ∈ chartCBall k R
         · rw [indicator_of_mem hx, kap]
           refine mul_le_of_le_one_left' ?_
-          exact mul_le_one' (indicator_le_self' (fun _ _ => zero_le _) _)
-            (indicator_le_self' (fun _ _ => zero_le _) _)
+          exact mul_le_one' (indicator_le_self' (fun _ _ => zero_le) _)
+            (indicator_le_self' (fun _ _ => zero_le) _)
         · change (chartCBall k R).indicator _ x * _ * _ ≤ _
-          rw [indicator_of_notMem hx, zero_mul, zero_mul]; exact zero_le _
+          rw [indicator_of_notMem hx, zero_mul, zero_mul]; exact zero_le
     _ = ∫⁻ x in chartCBall k R, ENNReal.ofReal (ker (k x - k y)) ∂ν := lintegral_indicator hS _
     _ = ∫⁻ z, ENNReal.ofReal (ker (z - k y)) ∂((ν.restrict (chartCBall k R)).map k) :=
         (lintegral_map' hker.aemeasurable hkm).symm
@@ -63,7 +63,7 @@ theorem exists_kap_le (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
         lintegral_mono' hle le_rfl
     _ = C * ∫⁻ z in {z : R3 | nrm z ≤ R}, ENNReal.ofReal (ker (z - k y)) := by
         rw [lintegral_smul_measure, smul_eq_mul]
-    _ ≤ _ := mul_le_mul_left' (lintegral_ker_le _ _) _
+    _ ≤ _ := mul_le_mul_right (lintegral_ker_le _ _) _
 
 end
 

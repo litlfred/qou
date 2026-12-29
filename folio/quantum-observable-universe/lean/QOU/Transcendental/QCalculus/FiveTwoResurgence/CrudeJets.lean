@@ -52,7 +52,7 @@ theorem crude_jets {a : ℕ} (ha : a ≠ 0) (ha2 : a ≤ 2) {y : ℝ} (hy : 0 < 
       rw [norm_one]
       have : (1 : ℝ) ≤ ((m : ℝ) + 1) ^ 2 := by nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
       nlinarith
-    simpa only [mul_one] using this
+    simp only [mul_one] at this; exact this
   have j1 : ‖jetOne a q X‖ ≤ W := jet _ fun m => (lg m).trans (by
     have m0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
     have : (m : ℝ) ≤ ((m : ℝ) + 1) ^ 2 := by nlinarith

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "surface_sigma_probe.py",
  "id": "surface-sigma-from-bond-range",
  "prereg": "PREREGISTRATION.md",
  "data": {

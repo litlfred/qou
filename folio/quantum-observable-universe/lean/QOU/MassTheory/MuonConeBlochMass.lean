@@ -83,7 +83,7 @@ theorem hbarQ_eq_map (φ : R⟦X⟧ →+* K) {q : K} (hp : φ X = Ring.inverse q
 theorem hbarQ_isUnit_of_map (φ : R⟦X⟧ →+* K) {q : K} (hp : φ X = Ring.inverse q) :
     IsUnit (hbarQ q) := by
   rw [hbarQ_eq_map φ hp]
-  exact isUnit_of_mul_eq_one _ (φ (geomSeries R)) (by rw [← map_mul, one_sub_X_mul_geomSeries, map_one])
+  exact IsUnit.of_mul_eq_one (φ (geomSeries R)) (by rw [← map_mul, one_sub_X_mul_geomSeries, map_one])
 
 /-- **The cone-sum Bloch mass satisfies the restated muon premise.** With
 `μ_cone = (Σ_{γ ∈ ℕ²} q^{−|γ|₁}) · m_e · ι(2[ζ])`, the cone sum evaluated through `φ`. -/
@@ -108,7 +108,7 @@ theorem coneBlochMass_model :
         algebraMap ℤ⟦X⟧ (Localization.Away (X : ℤ⟦X⟧)) X = 1 := by
       rw [mul_comm]; exact IsLocalization.Away.mul_invSelf X
     have hu : IsUnit (IsLocalization.Away.invSelf (X : ℤ⟦X⟧) :
-        Localization.Away (X : ℤ⟦X⟧)) := isUnit_of_mul_eq_one _ _ h
+        Localization.Away (X : ℤ⟦X⟧)) := IsUnit.of_mul_eq_one (a := _) _ h
     calc algebraMap ℤ⟦X⟧ (Localization.Away (X : ℤ⟦X⟧)) X
         = Ring.inverse (IsLocalization.Away.invSelf (X : ℤ⟦X⟧)) *
             (IsLocalization.Away.invSelf (X : ℤ⟦X⟧) *

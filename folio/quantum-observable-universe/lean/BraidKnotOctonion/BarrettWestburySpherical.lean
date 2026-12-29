@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Contraction
 
+
 /-!
 # QOU.BraidsAndKnots.BarrettWestburySpherical — modules over a spherical Hopf algebra
 
@@ -81,7 +82,7 @@ theorem contra_apply (ρ : A →ₐ[F] Module.End F V) (a : A) (f : Dual F V) (v
 /-- The action of `A` on `V ⊗ W` through the coproduct, `a ↦ Σ ρ(a₁) ⊗ σ(a₂)`. -/
 noncomputable def tensorAct (ρ : A →ₐ[F] Module.End F V) (σ : A →ₐ[F] Module.End F W) :
     A →ₗ[F] Module.End F (V ⊗[F] W) :=
-  homTensorHomMap F V W V W ∘ₗ TensorProduct.map ρ.toLinearMap σ.toLinearMap ∘ₗ
+  homTensorHomMap (RingHom.id F) V W V W ∘ₗ TensorProduct.map ρ.toLinearMap σ.toLinearMap ∘ₗ
     Coalgebra.comul
 
 theorem tensorAct_mul (ρ : A →ₐ[F] Module.End F V) (σ : A →ₐ[F] Module.End F W) (a b : A) :

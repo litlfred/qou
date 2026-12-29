@@ -29,7 +29,7 @@ variable {Φ : L → E3} (hΦ : ContDiff ℝ 2 Φ)
 include hΦ
 
 lemma hasFDerivAt_fderiv (P : L) : HasFDerivAt (fderiv ℝ Φ) (fderiv ℝ (fderiv ℝ Φ) P) P :=
-  ((hΦ.fderiv_right (m := 1) le_rfl).differentiable le_rfl P).hasFDerivAt
+  ((hΦ.fderiv_right (m := 1) le_rfl).differentiable one_ne_zero P).hasFDerivAt
 
 end Pull
 

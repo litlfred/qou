@@ -4,6 +4,9 @@ import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.RingTheory.DividedPowers.RatAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Hasse differences in divided powers
 
@@ -125,7 +128,7 @@ noncomputable def ell : ℚ⟦X⟧ := mk fun N => if N = 0 then 0 else (1 / N : 
 /-- `1/(1 − u) = Σ_N u^N`. -/
 noncomputable def geom : ℚ⟦X⟧ := mk fun _ => 1
 
-theorem derivative_ell : d⁄dX ℚ ell = geom := by
+theorem derivative_ell : (PowerSeries.derivative (R := ℚ)) ell = geom := by
   ext N
   rw [coeff_derivative, ell, geom, coeff_mk, coeff_mk, if_neg (Nat.succ_ne_zero N)]
   have : (N : ℚ) + 1 ≠ 0 := by positivity
@@ -155,7 +158,7 @@ theorem factorial_mul_coeff_ell_pow (m N : ℕ) :
     · rw [pow_zero, coeff_one, if_neg (Nat.succ_ne_zero N)]; simp
   | succ m ih =>
     -- `(1 − u)(ℓ^{m+1})' = (m+1) ℓ^m`
-    have hder : (1 - X) * d⁄dX ℚ (ell ^ (m + 1)) = C ((m : ℚ) + 1) * ell ^ m := by
+    have hder : (1 - X) * (PowerSeries.derivative (R := ℚ)) (ell ^ (m + 1)) = C ((m : ℚ) + 1) * ell ^ m := by
       rw [Derivation.leibniz_pow, derivative_ell, Nat.add_sub_cancel, nsmul_eq_mul, smul_eq_mul]
       rw [show ((m + 1 : ℕ) : ℚ⟦X⟧) = C ((m : ℚ) + 1) by simp]
       calc (1 - X) * (C ((m : ℚ) + 1) * (ell ^ m * geom))
@@ -167,7 +170,7 @@ theorem factorial_mul_coeff_ell_pow (m N : ℕ) :
     | succ N ihN =>
       have hc := congrArg (coeff N) hder
       rw [sub_mul, one_mul, map_sub, coeff_C_mul, coeff_derivative] at hc
-      have hprev : (N ! : ℚ) * coeff N (X * d⁄dX ℚ (ell ^ (m + 1))) =
+      have hprev : (N ! : ℚ) * coeff N (X * (PowerSeries.derivative (R := ℚ)) (ell ^ (m + 1))) =
           (N : ℚ) * ((N ! : ℚ) * coeff N (ell ^ (m + 1))) := by
         rcases N with _ | N
         · simp
@@ -241,7 +244,7 @@ theorem hasseTerm_one (n : ℕ) :
   have hk : ∀ k ∈ range (n + 1), (-1 : ℚ) ^ k * (n.choose k : ℚ) / ((k : ℚ) + 1) =
       -((-1 : ℚ) ^ (k + 1) * ((n + 1).choose (k + 1) : ℚ)) / ((n : ℚ) + 1) := by
     intro k _
-    have h := Nat.succ_mul_choose_eq n k
+    have h := Nat.add_one_mul_choose_eq n k
     have h' : ((n : ℚ) + 1) * (n.choose k : ℚ) = ((n + 1).choose (k + 1) : ℚ) * ((k : ℚ) + 1) := by
       exact_mod_cast h
     have hk1 : ((k : ℚ) + 1) ≠ 0 := by positivity
@@ -267,7 +270,7 @@ open Classical in
 theorem formalIntegral_trunc (n m M : ℕ) :
     formalIntegral (Polynomial.X ^ n * trunc M (dividedPower m)) =
       ∑ N ∈ range M, coeff N (dividedPower m) / ((N : ℚ) + n + 1) := by
-  rw [trunc, Finset.mul_sum, map_sum, ← Nat.Ico_zero_eq_range]
+  rw [trunc_apply, Finset.mul_sum, map_sum, ← Nat.Ico_zero_eq_range]
   refine Finset.sum_congr rfl fun N _ => ?_
   rw [Polynomial.X_pow_mul_monomial, formalIntegral_monomial]
   push_cast

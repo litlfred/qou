@@ -40,7 +40,7 @@ theorem integral_of_nonneg_deriv {f f' : ℝ → ℝ} {a b la lb : ℝ} (hab : a
   have hi : IntervalIntegrable f' volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hab.le]
     refine intervalIntegral.integrableOn_deriv_of_nonneg (g := extendFrom (Ioo a b) f)
-      (continuousOn_Icc_extendFrom_Ioo hab.ne hc ha hb) (fun x hx => ?_) h0
+      (continuousOn_Icc_extendFrom_Ioo hc ha hb) (fun x hx => ?_) h0
     refine (hd x hx).congr_of_eventuallyEq ?_
     filter_upwards [isOpen_Ioo.mem_nhds hx] with y hy
     exact extendFrom_eq (subset_closure hy) (hc y hy)

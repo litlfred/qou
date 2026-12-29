@@ -52,13 +52,13 @@ theorem h2_disc_eq_qInt_two_sq (q : K) :
     `q ≠ -1` — the `n = 2` instance of Wenzl's semisimplicity criterion. -/
 theorem h2_gram_det_ne_zero_iff [IsReduced K] (q : K) :
     qIntGeo q 2 ^ 2 ≠ 0 ↔ qFactorial q 2 ≠ 0 := by
-  rw [qInt_two, qFactorial_two, ne_eq, IsReduced.pow_eq_zero_iff two_ne_zero]
+  rw [qInt_two, qFactorial_two, ne_eq, pow_eq_zero_iff two_ne_zero]
 
 /-- The criterion in bare-parameter form: `H_2(q)` is semisimple iff
     `q ≠ -1` (sorry-free). -/
 theorem h2_gram_det_ne_zero_iff_q_ne_neg_one [IsReduced K] (q : K) :
     qIntGeo q 2 ^ 2 ≠ 0 ↔ q ≠ -1 := by
-  rw [qInt_two, ne_eq, IsReduced.pow_eq_zero_iff two_ne_zero, ne_eq,
+  rw [qInt_two, ne_eq, pow_eq_zero_iff two_ne_zero, ne_eq,
     not_iff_not]
   constructor
   · exact fun h => eq_neg_of_add_eq_zero_right h

@@ -31,7 +31,7 @@ theorem third_half {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → ℂ 
     have : ‖csq τ‖ ^ 2 = ‖τ‖ := by rw [← norm_pow, s]
     nlinarith [norm_nonneg (csq τ)]
   have d : DifferentiableAt ℂ (fun τ => st G' 1 (csq τ)) τ :=
-    ((st_conj (by norm_num) one_ne_zero two_ne_zero hG' hG 1 p b1).1.comp' an).differentiableAt
+    ((st_conj (by norm_num) one_ne_zero two_ne_zero hG' hG 1 p b1).1.fun_comp an).differentiableAt
   have d2 : DifferentiableAt ℂ (fun σ : ℂ => I * thirdExpo c / σ) τ := (differentiableAt_const _).div differentiableAt_id h0
   refine ⟨d.neg.mul d2.cexp, ?_⟩
   rw [secT, neg_mul, mul_neg, norm_neg]

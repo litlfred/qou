@@ -1,4 +1,5 @@
 import QOU.MassTheory.MTower.LogDetSubmodular
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # F15d: the resistance network as a collision cushion

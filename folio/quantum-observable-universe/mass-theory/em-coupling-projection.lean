@@ -183,7 +183,7 @@ lemma evalTwo_halfMap_T (n : ℤ) :
   have hmap : Units.map (evalTwo : LaurentPolynomial ℤ →* ZMod 37) qAsSq = two37 ^ 2 := by
     ext
     simp [qAsSq, evalTwo]
-    rfl
+    try rfl
   have h : evalTwo (halfMap (T n)) =
       (((Units.map (evalTwo : LaurentPolynomial ℤ →* ZMod 37) qAsSq) ^ n : (ZMod 37)ˣ) : ZMod 37) := by
     rw [halfMap, eval₂_T, ← map_zpow]

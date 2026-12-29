@@ -428,7 +428,7 @@ theorem knot_eigenbasis_general (hq : ∀ k : ℕ, 0 < k → k ≤ m + 2 →
     have h3 : (q : R) ^ (2 * k) - 1 ≠ 0 := sub_ne_zero.2 fun e =>
       hr (2 * k) (by omega) (Units.ext (by rw [Units.val_pow_eq_pow_val]; exact e))
     obtain ⟨b, hb⟩ := hF.mul_inv_cancel h3
-    exact isUnit_of_mul_eq_one _ b hb
+    exact IsUnit.of_mul_eq_one b hb
   · intro lam x y hx
     by_cases hl : (partitionShape lam).colLen 0 ≤ 2
     · obtain ⟨B, -⟩ := hB lam hl

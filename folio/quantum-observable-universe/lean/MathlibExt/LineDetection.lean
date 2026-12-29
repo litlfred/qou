@@ -1,5 +1,8 @@
 import MathlibExt.LineHomology
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Detection of homology classes on lines
 
@@ -28,11 +31,11 @@ section Vector
 variable (k : Type u) [CommRing k] {G K : Type u} [Group G] [Group K] (f : K →* G) {C D : Rep k G} (q : ℕ)
 
 /-- The map `k → C`, `1 ↦ v`, for a vector fixed by the image of `f`. -/
-def vecHom (v : C) (h : ∀ s, C.ρ (f s) v = v) : Rep.trivial k K k ⟶ (Action.res _ f).obj C where
-  hom := ModuleCat.ofHom (LinearMap.toSpanSingleton k C v)
-  comm s := ModuleCat.hom_ext (LinearMap.ext_ring (by
+def vecHom (v : C) (h : ∀ s, C.ρ (f s) v = v) : Rep.trivial k K k ⟶ (Rep.resFunctor f).obj C :=
+  Rep.ofHom ⟨LinearMap.toSpanSingleton k C v,
+    fun s => (LinearMap.ext_ring (by
     change (1 : k) • v = C.ρ (f s) ((1 : k) • v)
-    rw [one_smul, h s]))
+    rw [one_smul, h s]))⟩
 
 /-- The map on homology given by a vector fixed by the image of `f`. -/
 def vecClass (v : C) (h : ∀ s, C.ρ (f s) v = v) : groupHomology (Rep.trivial k K k) q →ₗ[k] groupHomology C q :=
@@ -65,10 +68,9 @@ theorem vecClass_sum {ι : Type*} (s : Finset ι) (c : ι → k) (v : ι → C) 
     (h' : ∀ t, C.ρ (f t) (∑ i ∈ s, c i • v i) = ∑ i ∈ s, c i • v i) (z) :
     vecClass k f q (∑ i ∈ s, c i • v i) h' z = ∑ i ∈ s, c i • vecClass k f q (v i) (h i) z := by
   have e : vecHom k f (∑ i ∈ s, c i • v i) h' = ∑ i ∈ s, c i • vecHom k f (v i) (h i) := by
-    let F : (Rep.trivial k K k ⟶ (Action.res _ f).obj C) →+ C :=
-      AddMonoidHom.mk' (fun φ => φ.hom.hom (1 : k)) fun a b => rfl
-    ext1
-    refine ModuleCat.hom_ext (LinearMap.ext_ring ?_)
+    let F : (Rep.trivial k K k ⟶ (Rep.resFunctor f).obj C) →+ C :=
+      AddMonoidHom.mk' (fun φ => φ.hom (1 : k)) fun a b => rfl
+    refine Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext_ring ?_
     refine Eq.trans ?_ (map_sum F _ _).symm
     refine (one_smul k _).trans (Finset.sum_congr rfl fun i _ => ?_)
     exact congrArg (c i • ·) (one_smul k (v i)).symm
@@ -79,12 +81,12 @@ theorem vecClass_sum {ι : Type*} (s : Finset ι) (c : ι → k) (v : ι → C) 
     rw [map_smul_right]; rfl
   rw [vecClass, e, e₂, LinearMap.sum_apply]; rfl
 
-theorem hmap_vecClass (φ : C ⟶ D) (v : C) (h : ∀ s, C.ρ (f s) v = v) (w : D) (hw : φ.hom.hom v = w)
+theorem hmap_vecClass (φ : C ⟶ D) (v : C) (h : ∀ s, C.ρ (f s) v = v) (w : D) (hw : φ.hom v = w)
     (h' : ∀ s, D.ρ (f s) w = w) (z) : hmap φ q (vecClass k f q v h z) = vecClass k f q w h' z := by
   have e := groupHomology.map_comp (A := Rep.trivial k K k) (B := C) (C := D) f (MonoidHom.id G) (vecHom k f v h) φ q
   refine (congrArg (fun φ => φ.hom z) e).symm.trans ?_
   refine congrArg (fun φ => φ.hom z) (map_congr k (C := D) (f := f) q rfl _ (vecHom k f w h') ?_)
-  change φ.hom.hom ((1 : k) • v) = (1 : k) • w
+  change φ.hom ((1 : k) • v) = (1 : k) • w
   rw [one_smul, one_smul, hw]
 
 end Vector
@@ -125,7 +127,7 @@ variable [DecidableEq (GL R E)]
 
 /-- The homology of the stabiliser is the homology with coefficients in the ordered configurations. -/
 def orderedEquiv (hN : n ≤ N) : groupHomology (Rep.trivial k (MulAction.stabilizer (GL R E) (frame θ)) k) q ≃ₗ[k]
-    groupHomology (Rep.ofMulAction k (GL R E) ((lines R E N).S n)) q :=
+    groupHomology (Rep.ofMulActionFinsupp k (GL R E) ((lines R E N).S n)) q :=
   LinearEquiv.ofBijective (fixedMap (MulAction.stabilizer (GL R E) (frame θ)) _ q
       (fixedSingle k hθ _ fun _ hg => hg))
     (fixedMap_bijective _ (x₀ := (⟨frame θ, hθ⟩ : (lines R E N).S n)) (fun y => by
@@ -147,10 +149,10 @@ def permHom (σ : Equiv.Perm (Fin n)) : (Fin n → Rˣ) × GL R E' →* (Fin n �
 
 theorem detect_leviClass (hN : n ≤ N) (z) : detect θ k hθ q hN (leviClass θ k hθ q z) =
     ∑ σ : Equiv.Perm (Fin n), Equiv.Perm.sign σ • homologyMap k (permHom R E' σ) q z := by
-  let C := Rep.ofMulAction k (GL R E) ((lines R E N).S n)
+  let C := Rep.ofMulActionFinsupp k (GL R E) ((lines R E N).S n)
   let v (σ : Equiv.Perm (Fin n)) : C := Finsupp.single ⟨frame θ ∘ σ, (lines R E N).perm_mem σ hθ⟩ 1
   have hv (σ) (s) : C.ρ (levi θ s) (v σ) = v σ := by
-    refine (Representation.ofMulAction_single _ _ _).trans (congrArg (Finsupp.single · (1 : k)) (Subtype.ext ?_))
+    refine (Representation.ofMulActionFinsupp_single _ _ _).trans (congrArg (Finsupp.single · (1 : k)) (Subtype.ext ?_))
     exact funext fun i => congrFun (levi_smul_frame θ s) (σ i)
   let w : C := ∑ σ, ((Equiv.Perm.sign σ : ℤ) : k) • v σ
   have hw (s) : C.ρ (levi θ s) w = w := by
@@ -172,11 +174,11 @@ theorem detect_leviClass (hN : n ≤ N) (z) : detect θ k hθ q hN (leviClass θ
         (levi θ).comp (permHom R E' σ) := MonoidHom.ext fun l => paraE_inr θ _
     rw [r₁, vecClass_comp, vecClass_comp, vecClass_comp]
     have h₁ (s) : C.ρ (((levi θ).comp (permHom R E' σ)) s) v₀ = v₀ :=
-      (Representation.ofMulAction_single _ _ _).trans (congrArg (Finsupp.single · (1 : k))
+      (Representation.ofMulActionFinsupp_single _ _ _).trans (congrArg (Finsupp.single · (1 : k))
         (Subtype.ext (levi_smul_frame θ _)))
     rw [vecClass_congr k q hf (v' := v₀) rfl]
     let g : GL R E := permGL θ σ.symm
-    have hg : C.ρ g v₀ = v σ := (Representation.ofMulAction_single _ _ _).trans
+    have hg : C.ρ g v₀ = v σ := (Representation.ofMulActionFinsupp_single _ _ _).trans
       (congrArg (Finsupp.single · (1 : k)) (Subtype.ext ((permGL_smul_frame θ σ.symm).trans rfl)))
     have hc : (MulAut.conj g).toMonoidHom.comp ((levi θ).comp (permHom R E' σ)) = levi θ :=
       MonoidHom.ext fun l => by

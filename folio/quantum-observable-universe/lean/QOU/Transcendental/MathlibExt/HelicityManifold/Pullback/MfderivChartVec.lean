@@ -43,7 +43,10 @@ lemma mfderiv_chartVec {φ : M → N} (hφ : ContMDiff I J 2 φ) {x₀ : M} {y�
     (mdifferentiableAt_extChartAt (by
       have := hu.2
       rwa [mem_setOf_eq, extChartAt_source] at this)).hasMFDerivAt
-  have h4 := (h3.comp_hasMFDerivWithinAt u (h2.comp_hasMFDerivWithinAt u h1)).hasFDerivWithinAt
+  let L : E3 →L[ℝ] E3 := (mfderiv J 𝓘(ℝ, E3) (extChartAt J y₀) (φ x)).comp
+    ((mfderiv I J φ x).comp (mfderivWithin 𝓘(ℝ, E3) I (extChartAt I x₀).symm (range I) u))
+  have h4 : HasFDerivWithinAt (inCharts I J φ x₀ y₀) L (range I) u :=
+    (h3.comp_hasMFDerivWithinAt u (h2.comp_hasMFDerivWithinAt u h1)).hasFDerivWithinAt
   have h5 := h4.fderivWithin (I.uniqueDiffOn u (extChartAt_target_subset_range x₀ hu.1))
   have h6 := chartVec_mfderiv_source (J := J) hu.2 (mfderiv I J φ x (chartVec x₀ u v) : E3)
   refine h6.symm.trans ?_

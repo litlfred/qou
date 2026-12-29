@@ -412,7 +412,7 @@ theorem exists_nested [Fintype V] (hc : Conn tri univ) (hb : IsLoop (bd tri univ
         exact hCs i _ _ g g')
     have s1 : Side (cone tri) univ ((C i).image (Prod.map some some)) D := ⟨h1, Or.inl h2, h3, h5, h4, h7⟩
     have s2 : Side (cone tri) univ ((C i).image (Prod.map some some)) (univ \ D) :=
-      ⟨sdiff_subset, Or.inr (by rw [bd_sdiff hcoh' hb' h1, h2]), h5, by rwa [sdiff_sdiff_eq_self h1], h6, by rw [sdiff_sdiff_eq_self h1, inter_comm, h7]⟩
+      ⟨sdiff_subset, Or.inr (by rw [bd_sdiff hcoh' hb' h1, h2]), h5, by rwa [Finset.sdiff_sdiff_eq_self h1], h6, by rw [Finset.sdiff_sdiff_eq_self h1, inter_comm, h7]⟩
     have fin : ∀ D : Finset (T ⊕ {e // e ∈ bd tri univ}), (¬∃ e, Sum.inr e ∈ D) → ∃ D' : Finset T, D = D'.map ⟨Sum.inl, Sum.inl_injective⟩ := by
       refine fun D hD => ⟨univ.filter fun t => Sum.inl t ∈ D, ?_⟩
       ext x

@@ -8,6 +8,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Data.ZMod.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # The angles of a triangle increase with the logarithms of its sides

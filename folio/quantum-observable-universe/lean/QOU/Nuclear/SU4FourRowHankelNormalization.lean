@@ -65,7 +65,7 @@ def toList {n : ℕ} (p : FourRowPartition n) : List ℕ :=
   [p.lam1, p.lam2, p.lam3, p.lam4]
 
 theorem toList_sorted {n : ℕ} (p : FourRowPartition n) :
-    List.Sorted (· ≥ ·) p.toList := by
+    List.Pairwise (· ≥ ·) p.toList := by
   simp [toList, p.h12, p.h23, p.h34, le_trans p.h23 p.h12,
     le_trans p.h34 p.h23, le_trans p.h34 (le_trans p.h23 p.h12)]
 
@@ -181,7 +181,7 @@ theorem fourRow_hook_shiftedPart_identity {M : Type*} [CommMonoid M] {n : ℕ}
   have hr4 : List.range 4 = [0, 1, 2, 3] := rfl
   simp only [FourRowPartition.toList, List.length_cons, List.length_nil] at h
   rw [hr4] at h
-  simpa [betaNum, Finset.prod_range_succ, mul_assoc] using h
+  simpa [betaNum, Finset.prod_range_succ, mul_assoc, FourRowPartition.toList] using h
 
 /-! ## §3. 4×4 Vandermonde & Column/Row Scaling Determinant Lemmas (`[CommRing R]`) -/
 

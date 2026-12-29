@@ -1,5 +1,6 @@
 import QCalculus.HabiroDoubleTwist
 
+
 /-!
 # QCalculus.HabiroBarInvolution — the bar involution `q ↦ q⁻¹` on the Habiro ring
 
@@ -97,6 +98,7 @@ noncomputable def bar : Habiro R →+* Habiro R :=
     (fun x N M h => by
       simp only [RingHom.comp_apply, Pi.ringHom_apply, Pi.evalRingHom_apply,
         Subring.coe_subtype]
+      show bond h (barLevel M (x.1 M)) = barLevel N (x.1 N)
       rw [bond_barLevel, compat])
 
 theorem bar_apply (x : Habiro R) (N : ℕ) :

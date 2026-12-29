@@ -117,7 +117,7 @@ theorem Straight.mul_gromovNorm_le [NeZero μ] [Nonempty Y] (S : Straight Γ Y) 
   by_contra hlt
   push_neg at hlt
   have hNpos : 0 < N := hN0.lt_of_ne fun h => by
-    rw [← h, mul_zero] at hlt; exact absurd hlt (abs_nonneg _).not_lt
+    rw [← h, mul_zero] at hlt; exact absurd hlt (not_lt.2 (abs_nonneg _))
   obtain ⟨b, hb1, hb2⟩ := exists_between ((div_lt_iff₀ hNpos).2 hlt)
   exact absurd (key b ((div_nonneg (abs_nonneg _) hN0).trans_lt hb1) hb2)
     (not_le.2 ((div_lt_iff₀ hNpos).1 hb1))

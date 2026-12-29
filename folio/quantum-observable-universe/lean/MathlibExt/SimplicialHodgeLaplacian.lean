@@ -180,7 +180,7 @@ theorem incidence_mul_self {k : ℕ} {τ σ : Finset α} (hτ : τ.card = k + 2)
   · obtain ⟨v, hv⟩ := card_eq_one.1 (show (τ \ σ).card = 1 by rw [card_sdiff_of_subset h]; omega)
     have hvτ : v ∈ τ := (mem_sdiff.1 (hv ▸ mem_singleton_self v)).1
     have hσ' : σ = τ.erase v := by
-      rw [erase_eq, ← hv, sdiff_sdiff_eq_self h]
+      rw [erase_eq, ← hv, Finset.sdiff_sdiff_eq_self h]
     rw [hσ', incidence_erase hvτ, sign_mul_self]
   · have : incidence R τ σ = 0 := sum_eq_zero fun v _ =>
       if_neg fun hv : τ.erase v = σ => h (hv ▸ erase_subset v τ)
@@ -220,7 +220,7 @@ theorem trace_of_kernel {ι : Type*} [Fintype ι] [DecidableEq ι] (T : (ι → 
     LinearMap.trace R (ι → R) T = ∑ i, a i i := by
   rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R ι)]
   refine sum_congr rfl fun i _ => ?_
-  simp [h]
+  simp [h, Pi.single_apply]
 
 /-- `Tr (δ_k* δ_k)` counts the pairs (facet, `(k+1)`-simplex): `(k+2) f_{k+1}`. -/
 theorem trace_up (k : ℕ) :

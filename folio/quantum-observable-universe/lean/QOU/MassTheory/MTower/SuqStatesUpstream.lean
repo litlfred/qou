@@ -89,7 +89,7 @@ private theorem prod_lt_one_of_le_one_of_lt_one
   have hrest_pos : 0 < ∏ i ∈ s.erase i₀, f i :=
     Finset.prod_pos fun i hi => hpos i (Finset.mem_of_mem_erase hi)
   have hrest_le : ∏ i ∈ s.erase i₀, f i ≤ 1 :=
-    Finset.prod_le_one (fun i hi => (hpos i (Finset.mem_of_mem_erase hi)).le)
+    Finset.prod_le_one₀ (fun i hi => (hpos i (Finset.mem_of_mem_erase hi)).le)
       (fun i hi => hle i (Finset.mem_of_mem_erase hi))
   calc f i₀ * ∏ i ∈ s.erase i₀, f i
       < 1 * ∏ i ∈ s.erase i₀, f i := mul_lt_mul_of_pos_right hlt hrest_pos

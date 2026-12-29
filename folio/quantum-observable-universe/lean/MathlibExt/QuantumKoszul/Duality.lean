@@ -98,7 +98,6 @@ theorem twist_span (N : Type u) [AddCommGroup N] [Module (A ⊗[R] Aᵐᵒᵖ) N
     have key : ∀ e : A ⊗[R] Aᵐᵒᵖ, e • m' - ((1 : A) ⊗ₜ[R] op (twistMap σ e)) • m' ∈ AddSubgroup.closure
         {m : N | ∃ (u : A) (m' : N), m = (u ⊗ₜ[R] (1 : Aᵐᵒᵖ)) • m' - ((1 : A) ⊗ₜ[R] op (σ u)) • m'} := fun e => by
       induction e with
-      | zero => rw [map_zero, MulOpposite.op_zero, tmul_zero, mzero_smul, sub_self]; exact zero_mem _
       | tmul x y =>
         obtain ⟨y, rfl⟩ := op_surjective y
         refine AddSubgroup.subset_closure ⟨x, ((1 : A) ⊗ₜ[R] op y) • m', ?_⟩

@@ -267,7 +267,7 @@ theorem body_no_const_rel {f B : ℕ → K} (hf : ∀ m, 0 < f m)
     have e2 := hB (n + 2) (by omega)
     have r := h n
     have hc := hN n (by omega)
-    simp only at hc
+    try simp only at hc
     have b0 := (hBp n).le
     have c1 := cpos n hn1
     push_cast at e2 r

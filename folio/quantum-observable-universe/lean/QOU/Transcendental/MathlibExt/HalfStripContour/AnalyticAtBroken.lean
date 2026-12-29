@@ -50,7 +50,7 @@ theorem analyticAt_broken {E : ℂ → ℂ} {a b v C A B : ℝ} (hab : a ≤ b)
             refine mul_le_mul (hb y hy) (Real.exp_le_exp.2 ?_) (Real.exp_pos _).le ((norm_nonneg _).trans (hb y hy))
             have : |y| ≤ 2 * |v| - y := by
               rcases abs_cases y with ⟨h, _⟩ | ⟨h, _⟩ <;> rcases abs_cases v with ⟨h', _⟩ | ⟨h', _⟩ <;> linarith
-            have := (nle b y).trans (add_le_add_left this |b|)
+            have := (nle b y).trans (add_le_add le_rfl this)
             have := mul_le_mul_of_nonneg_left this (by linarith : 0 ≤ (A - ζ.im) / 2)
             linarith
         _ = _ := by rw [mul_assoc, mul_assoc, ← Real.exp_add, ← Real.exp_add, hK]; ring_nf
@@ -68,7 +68,7 @@ theorem analyticAt_broken {E : ℂ → ℂ} {a b v C A B : ℝ} (hab : a ≤ b)
             refine mul_le_mul (ha y hy) (Real.exp_le_exp.2 ?_) (Real.exp_pos _).le ((norm_nonneg _).trans (ha y hy))
             have : |y| ≤ 2 * |v| + y := by
               rcases abs_cases y with ⟨h, _⟩ | ⟨h, _⟩ <;> rcases abs_cases v with ⟨h', _⟩ | ⟨h', _⟩ <;> linarith
-            have := (nle a y).trans (add_le_add_left this |a|)
+            have := (nle a y).trans (add_le_add le_rfl this)
             have := mul_le_mul_of_nonneg_left this (by linarith : 0 ≤ (B + ζ.im) / 2)
             linarith
         _ = _ := by rw [mul_assoc, mul_assoc, ← Real.exp_add, ← Real.exp_add, hK]; ring_nf

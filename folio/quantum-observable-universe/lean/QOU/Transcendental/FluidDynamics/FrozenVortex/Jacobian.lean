@@ -28,7 +28,7 @@ theorem hasDerivAt_jacobian {I : Set ℝ} (hI : IsOpen I) {φ V : ℝ × E → E
     (continuous_fst.continuousAt.eventually (hI.mem_nhds ht)).mono fun z hz => flow z.1 hz z.2
   have d : HasFDerivAt (fun z : ℝ × E => V (z.1, φ z)) _ (t, x) :=
     (hV t ht (φ (t, x))).hasFDerivAt.comp (t, x)
-      (hasFDerivAt_fst.prodMk ((hφ t ht x).differentiableAt one_le_two).hasFDerivAt)
+      (hasFDerivAt_fst.prodMk ((hφ t ht x).differentiableAt two_ne_zero).hasFDerivAt)
   have e := hasDerivAt_space (hφ t ht x) a
   rw [near.fderiv_eq, d.fderiv] at e
   exact e

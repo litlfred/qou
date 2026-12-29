@@ -139,9 +139,9 @@ theorem skewSYTCount_eq_zero_of_ne_of_sum_le (mu lam : List ℕ) (hne : lam ≠ 
     oneCellRemovals lam`. Needed to apply the branching induction hypothesis
     to each removal. The corner condition `ri > lam[i+1]` is exactly what
     keeps the decremented row above its successor after removal. -/
-theorem oneCellRemovals_pres (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·))
+theorem oneCellRemovals_pres (lam : List ℕ) (hsort : lam.Pairwise (· ≥ ·))
     (hpos : ∀ a ∈ lam, 0 < a) (x : List ℕ) (hx : x ∈ oneCellRemovals lam) :
-    x.Sorted (· ≥ ·) ∧ (∀ a ∈ x, 0 < a) := by
+    x.Pairwise (· ≥ ·) ∧ (∀ a ∈ x, 0 < a) := by
   rw [oneCellRemovals, List.mem_filterMap] at hx
   obtain ⟨i, hi, hsome⟩ := hx
   rw [List.mem_range] at hi
@@ -178,10 +178,10 @@ theorem oneCellRemovals_pres (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·))
       split_ifs with h1
       · simp
       · intro a ha; simp only [List.mem_singleton] at ha; subst ha; omega
-    have hsort_take : (lam.take i).Sorted (·≥·) := hsort.sublist (List.take_sublist _ _)
-    have hsort_drop : (lam.drop (i+1)).Sorted (·≥·) := hsort.sublist (List.drop_sublist _ _)
-    have hsort_mid : (if ri = 1 then ([]:List ℕ) else [ri-1]).Sorted (·≥·) := by
-      split_ifs <;> simp [List.Sorted]
+    have hsort_take : (lam.take i).Pairwise (·≥·) := hsort.sublist (List.take_sublist _ _)
+    have hsort_drop : (lam.drop (i+1)).Pairwise (·≥·) := hsort.sublist (List.drop_sublist _ _)
+    have hsort_mid : (if ri = 1 then ([]:List ℕ) else [ri-1]).Pairwise (·≥·) := by
+      split_ifs <;> simp [List.Pairwise]
     have cross_tm : ∀ a ∈ lam.take i, ∀ b ∈ (if ri = 1 then ([]:List ℕ) else [ri-1]), a ≥ b := by
       intro a ha b hb
       obtain ⟨j, hji, hjl, rfl⟩ := dec_take a ha
@@ -227,7 +227,7 @@ theorem oneCellRemovals_pres (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·))
 /-- The only weakly-decreasing lists of positive parts summing to `3` are the
     three partitions of `3`. This is the base-case enumeration for the
     branching from `H₃`. -/
-theorem base_enum (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·)) (hpos : ∀ a ∈ lam, 0 < a)
+theorem base_enum (lam : List ℕ) (hsort : lam.Pairwise (· ≥ ·)) (hpos : ∀ a ∈ lam, 0 < a)
     (hsum : lam.sum = 3) : lam = [3] ∨ lam = [2, 1] ∨ lam = [1, 1, 1] := by
   match lam, hsort, hpos, hsum with
   | [a], hsort, hpos, hsum =>
@@ -237,7 +237,7 @@ theorem base_enum (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·)) (hpos : ∀ 
   | [a, b], hsort, hpos, hsum =>
       right; left
       simp only [List.sum_cons, List.sum_nil, add_zero] at hsum
-      have hab : a ≥ b := (List.sorted_cons.mp hsort).1 b (by simp)
+      have hab : a ≥ b := (List.pairwise_cons.mp hsort).1 b (by simp)
       have hb : 0 < b := hpos b (by simp)
       have ha : 0 < a := hpos a (by simp)
       have h2 : a = 2 ∧ b = 1 := by omega
@@ -246,9 +246,9 @@ theorem base_enum (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·)) (hpos : ∀ 
       right; right
       simp only [List.sum_cons, List.sum_nil, add_zero] at hsum
       have ha := hpos a (by simp); have hb := hpos b (by simp); have hc := hpos c (by simp)
-      have hs := List.sorted_cons.mp hsort
+      have hs := List.pairwise_cons.mp hsort
       have hab : a ≥ b := hs.1 b (by simp)
-      have hbc : b ≥ c := (List.sorted_cons.mp hs.2).1 c (by simp)
+      have hbc : b ≥ c := (List.pairwise_cons.mp hs.2).1 c (by simp)
       have h3 : a = 1 ∧ b = 1 ∧ c = 1 := by omega
       simp [h3.1, h3.2.1, h3.2.2]
   | [], _, _, hsum => simp at hsum
@@ -292,7 +292,7 @@ theorem universal_braid_branching
       chi lam = ((oneCellRemovals lam).map chi).sum)
     -- Base case k = 3: the three H₃ characters.
     (h_base : chi [3] = chi_sym ∧ chi [2, 1] = chi_std ∧ chi [1, 1, 1] = chi_alt)
-    (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·)) (hpos : ∀ a ∈ lam, 0 < a)
+    (lam : List ℕ) (hsort : lam.Pairwise (· ≥ ·)) (hpos : ∀ a ∈ lam, 0 < a)
     (hsum : lam.sum ≥ 3) :
     chi lam =
       (skewSYTCount [3] lam : ℝ) * chi_sym +

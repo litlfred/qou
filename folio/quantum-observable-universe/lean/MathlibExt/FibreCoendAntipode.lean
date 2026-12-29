@@ -71,7 +71,6 @@ theorem zigzag_left (x : F.obj X) :
       F.map (ρ_ X).hom (F.map (X ◁ ε_ X Y) (F.map (α_ X Y X).hom (F.mu _ _ (F.mu _ _ k ⊗ₜ x))))
         = TensorProduct.rid R _ (((pair X Y).flip x).lTensor (F.obj X) k) := fun k => by
     induction k with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
     | tmul a b =>
       rw [F.assoc, FibreFunctor.map_whiskerLeft, map_ev, TensorProduct.tmul_smul, map_smul,
@@ -88,7 +87,6 @@ theorem zigzag_right (ξ : F.obj Y) :
       F.map (λ_ Y).hom (F.map (ε_ X Y ▷ Y) (F.map (α_ Y X Y).inv (F.mu _ _ (ξ ⊗ₜ F.mu _ _ k))))
         = TensorProduct.lid R _ ((pair X Y ξ).rTensor (F.obj Y) k) := fun k => by
     induction k with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
     | tmul a b =>
       rw [FibreFunctor.map_iso_inv (α_ Y X Y) (F.assoc Y X Y ξ a b),
@@ -114,7 +112,6 @@ theorem rep_apply (ψ : Dual R (F.obj X)) :
       pair X Y (TensorProduct.lid R _ (ψ.rTensor (F.obj Y) k)) x
         = ψ (TensorProduct.rid R _ (((pair X Y).flip x).lTensor (F.obj X) k)) := fun k => by
     induction k with
-    | zero => simp
     | add a b ha hb => simp only [map_add, LinearMap.add_apply, ha, hb]
     | tmul a b => simp [mul_comm]
   rw [rep_apply, key, zigzag_left]
@@ -135,7 +132,6 @@ theorem sum_e_tmul_rep : ∑ i, F.e X i ⊗ₜ[R] rep X Y (F.e' X i) = cop X Y :
   have key : ∀ k : F.obj X ⊗[R] F.obj Y,
       ∑ i, F.e X i ⊗ₜ[R] TensorProduct.lid R _ ((F.e' X i).rTensor (F.obj Y) k) = k := fun k => by
     induction k with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, Finset.sum_add_distrib, ha, hb]
     | tmul a b =>
       conv_rhs => rw [← F.sum_e X a]
@@ -192,7 +188,6 @@ theorem antipode_right (X : C) (ψ : Dual R (F.obj X)) (x : F.obj X) :
   have key : ∀ k : F.obj X ⊗[R] F.obj Xᘁ, dtens X Xᘁ ψ ((pair X Xᘁ).flip x) (F.mu _ _ k)
       = ψ (TensorProduct.rid R _ (((pair X Xᘁ).flip x).lTensor (F.obj X) k)) := fun k => by
     induction k with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp [mul_comm]
   rw [LinearMap.comp_apply, ← mu_cop, key, zigzag_left]

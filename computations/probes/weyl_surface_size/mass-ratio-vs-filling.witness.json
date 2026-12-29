@@ -1,4 +1,5 @@
 {
+ "scriptFile": "mass_ratio_vs_filling_probe.py",
  "1/16": {
   "m*_DOS/m": "1.37452",
   "a_band/a_cont": "0.727529"

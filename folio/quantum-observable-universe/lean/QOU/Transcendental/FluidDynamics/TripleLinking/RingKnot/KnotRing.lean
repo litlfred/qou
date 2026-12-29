@@ -30,9 +30,9 @@ theorem knot_ring (p : S3) (x₀ : E3) {T N M : E3} (h : det3 T N M ≠ 0) {ρ :
   · have : ring3 x₀ N M ρ (s + 1) = ring3 x₀ N M ρ s := by
       rw [ring3, ring3, show π + 2 * π * (s + 1) = π + 2 * π * s + 2 * π by ring, cos_add_two_pi, sin_add_two_pi]
     simp only [this]
-  · have d1 := (sv.differentiable le_rfl s).hasDerivAt
+  · have d1 := (sv.differentiable one_ne_zero s).hasDerivAt
     rw [e] at d1
-    have d2 := ((contDiffAt_stE (n := 1) (one_sub_inner_ne.1 (unst_ne p (ring3 x₀ N M ρ s)))).differentiableAt le_rfl).hasFDerivAt.comp_hasDerivAt s d1
+    have d2 := ((contDiffAt_stE (n := 1) (one_sub_inner_ne.1 (unst_ne p (ring3 x₀ N M ρ s)))).differentiableAt one_ne_zero).hasFDerivAt.comp_hasDerivAt s d1
     have e1 : (stereoExt p.v ∘ fun s => (unst p (ring3 x₀ N M ρ s)).v) = ring3 x₀ N M ρ := funext fun s => stereo_unst p _
     rw [e1, map_zero] at d2
     have a : HasDerivAt (fun s : ℝ => π + 2 * π * s) (2 * π) s := by simpa using ((hasDerivAt_id s).const_mul (2 * π)).const_add π

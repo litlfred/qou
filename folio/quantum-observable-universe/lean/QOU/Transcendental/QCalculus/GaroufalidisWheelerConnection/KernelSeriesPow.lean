@@ -74,7 +74,7 @@ theorem kernelSeries_pow (hr0 : r ≠ 0) (hr : ‖r‖ < 1) (n : ℤ) :
       push_cast at b1 b2
       have a4 := norm_sub_le (1 : ℂ) (r ^ (4 * (n : ℤ) + 6))
       rw [norm_one] at a4
-      dsimp only
+      try dsimp only
       rw [norm_mul, norm_neg, Complex.norm_ofNat]
       linarith
     · have t1 : Tendsto (fun n : ℕ => kernelSeries r (r ^ (2 * (n : ℤ)))) atTop (𝓝 1) := by

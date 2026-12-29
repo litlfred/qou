@@ -35,20 +35,20 @@ theorem algebraMap_IC_coe (x : integralClosure R F) :
     ((algebraMap (integralClosure R F) (integralClosure R E) x : integralClosure R E) : E) =
       algebraMap F E x := rfl
 
-instance : IsScalarTower (integralClosure R F) (integralClosure R E) E :=
+instance isScalarTower_IC : IsScalarTower (integralClosure R F) (integralClosure R E) E :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
 
-instance : IsScalarTower R (integralClosure R F) (integralClosure R E) :=
+instance isScalarTower_base_IC : IsScalarTower R (integralClosure R F) (integralClosure R E) :=
   IsScalarTower.of_algebraMap_eq fun r => Subtype.ext (by
     rw [algebraMap_IC_coe]
     exact IsScalarTower.algebraMap_apply R F E r)
 
-instance : IsScalarTower R (integralClosure R F) E :=
+instance isScalarTower_base_IC_field : IsScalarTower R (integralClosure R F) E :=
   IsScalarTower.of_algebraMap_eq fun r => by
     change algebraMap R E r = algebraMap F E (algebraMap R F r)
     exact IsScalarTower.algebraMap_apply R F E r
 
-instance : IsIntegralClosure (integralClosure R E) (integralClosure R F) E where
+instance isIntegralClosure_IC : IsIntegralClosure (integralClosure R E) (integralClosure R F) E where
   algebraMap_injective := Subtype.val_injective
   isIntegral_iff {x} := by
     constructor
@@ -58,7 +58,7 @@ instance : IsIntegralClosure (integralClosure R E) (integralClosure R F) E where
       exact (y.2.tower_top (A := integralClosure R F))
 
 /-- Scalars `k` act compatibly. -/
-instance (k : Type*) [CommRing k] [Algebra k R] [Algebra k F] [Algebra k E] [IsScalarTower k R F]
+instance isScalarTower_scalars_IC (k : Type*) [CommRing k] [Algebra k R] [Algebra k F] [Algebra k E] [IsScalarTower k R F]
     [IsScalarTower k R E] [IsScalarTower k F E] :
     IsScalarTower k (integralClosure R F) (integralClosure R E) :=
   IsScalarTower.of_algebraMap_eq fun c => Subtype.ext (by

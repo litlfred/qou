@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Bridge A, colour sector: the `𝔰𝔩₃` (`A₂`) quotient of the Hecke tower
 
@@ -272,7 +275,7 @@ theorem updatePair_self (k : Fin n) (c : ColorConfig n d) :
   eq_updatePair_of_agreeOffPair k (fun _ _ _ => rfl)
 
 theorem swapAt_swapAt (k : Fin n) (c : ColorConfig n d) : swapAt k (swapAt k c) = c := by
-  have hne : k.succ ≠ k.castSucc := (Fin.castSucc_lt_succ k).ne'
+  have hne : k.succ ≠ k.castSucc := (show k.castSucc < k.succ from Fin.castSucc_lt_succ).ne'
   ext m
   simp only [swapAt, updatePair]
   by_cases h1 : m = k.castSucc
