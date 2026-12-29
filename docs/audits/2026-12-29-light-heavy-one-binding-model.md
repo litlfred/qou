@@ -298,3 +298,40 @@ cost (0.46 %). This trade is the same one the step-1 three-term arms showed.
 production fill can pin down. The only route left with no free choice is to derive the shape:
 a placement rule (bean qou-o16c), from which the proved formula of
 `QOU/Nuclear/LeptodermousConstantTerm.lean` gives the constant exactly.
+
+## Step 6: the model's own equilibrium shape (Wulff), preregistered
+
+Preregistration `computations/nuclear/PREREGISTRATION_wulff_shape_constant.md` (commit
+0f34c7f8e7, pushed before scoring). Probe `wulff_shape_constant_probe.py`, witness
+`wulff-shape-constant.witness.json`.
+
+**Shape derivation, no data.** At large A the model's ground-state shape is the one with the
+least surface energy at fixed volume: the Wulff construction (Wulff 1901; Herring 1951). I
+scanned truncated octahedra `|x|+|y|+|z| ≤ 12t, max ≤ λt` and (110) cuts with the producer's
+exact sums and weights. The least surface energy is at λ = 8, the regular truncated octahedron.
+That is the textbook nearest-neighbour FCC Wulff shape. Its exact per-nucleon expansion is
+16.1345 − 18.9220 A^{-1/3} + 1.5982 A^{-2/3} + 3.4133 A^{-1} MeV. The cubics are exact, with
+hold-out residual 3e-56. The constant is **+3.41 MeV**, and every shape near the optimum gives
++3.0 to +4.4. That is the opposite sign to the heavy over-binding (+6 MeV).
+
+| arm | A 2–16 | 17–56 | 57–150 | 151–270 | all |
+|---|---|---|---|---|---|
+| L1 reference (no recoil) | 8.29 | 1.01 | 0.645 | 0.390 | 0.508 |
+| W1 = L1 + Wulff constant | 4.77 | 1.88 | 1.02 | 0.616 | 0.806 |
+| W2 = full Wulff expansion | 5.96 | 5.03 | 3.96 | 3.68 | 3.82 |
+
+Q1 to Q4 all held as predicted. **Reading (scope a, sign argument).** The derived shape
+supplies a constant of the wrong sign. It also has less surface energy than the radial fill's
+closures (−18.92 against about −20.2 A^{2/3}), so the full Wulff expansion over-binds every
+band by more. Within this bond model, no shape-derived constant removes the heavy
+over-binding. Neither did the alternatives tested here: the Euler characteristic (step 4b),
+smoothing (step 5) or the equilibrium shape (step 6). The +6 MeV heavy excess is therefore not
+a missing leptodermous term of the cell sums. It is something the cell sums do not contain.
+Its size and sign match the zero-point or recoil class (−(3/4)ħω, step 2), which the bond model
+has no mean-field kinetic energy to supply. One side effect: a positive constant helps the
+light band (W1 4.77 %), the same direction the exact light cells already push.
+
+**Target 5 status.** Still open. Six routes have been tested, each preregistered or reported
+as a diagnostic, and none supplies the heavy term without a fit. The cleanest
+remaining question is a derived kinetic (zero-point) energy for the bond network itself. That
+would be a new model ingredient, not a projection term.
