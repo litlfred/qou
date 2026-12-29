@@ -4,7 +4,7 @@ $$
 a_P(w) = -\,v_P\bigl(\mathrm{tr}_M(T_w)\bigr).
 $$
 
-*Call $P$ non-cancelling on $F$ if the initial coefficients at $P$ of the traces $\mathrm{tr}_M(T_w)$, $w \in F$, all lie in one positive cone of the residue field of $P$: a set closed under addition and multiplication that does not contain $0$. Then $w_\ast$ minimises $a_P$ over $F$, up to a constant that depends only on the number of strands, at every non-cancelling place $P$.*
+*Call $P$ non-cancelling on $F$ if the initial coefficients at $P$ of the traces $\mathrm{tr}_M(T_w)$, $w \in F$, all lie in $u\,C$ for one positive cone $C$ of the residue field of $P$ (a set closed under addition and multiplication that does not contain $0$) and one unit $u$; that is, they lie in one positive cone up to a common unit. Then $w_\ast$ minimises $a_P$ over $F$, up to a constant that depends only on the number of strands, at every non-cancelling place $P$.*
 
 At the place $q = \infty$ the valuation is $v_\infty = -\deg_q$, so $a_\infty$ is the [dequantised action](#def:dequantised-action) and the statement there is [the least-action conjecture](#conj:least-action-principle). The new content is that the same word wins at the other places as well: at $q = 0$, the mirror of $\infty$ under the bar involution $q \mapsto q^{-1}$, and at the cyclotomic places $\Phi_n(q)$, where $q$ is a root of unity. The Markov parameter $z = q^3/(q^2+1)$ already has a pole at the place $\Phi_4(q) = q^2 + 1$, so that place carries data of the trace itself.
 
