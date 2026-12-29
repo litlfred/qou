@@ -97,3 +97,19 @@ proper answer when the choice belongs to the owner or was not checked.
 - Verdicts: [`docs/audits/lean-mathlib-qa/`](../../docs/audits/lean-mathlib-qa/), one file per Lean file.
 - Sibling: [`proof-pullback-audit`](proof-pullback-audit.md) asks whether a proof can be made
   simpler or proved at an earlier stage; this audit asks specifically about Mathlib.
+
+## Per-block criteria on the platform
+
+The platform reads this audit per content block through two criteria,
+`lean-mathlib-reuse` and `lean-mathlib-contribute` (registry:
+litlfred/cat-harness-tools#2772; checker: folio-assistant-sci
+`pipeline/qa-checkers-mathlib.ts`, litlfred/folio-assistant-sci#389). Both
+read `docs/audits/lean-mathlib-qa.witness.json` (`lean-mathlib-qa-witness/v1`),
+which this script writes:
+
+    python3 scripts/lean-mathlib-qa-audit.py --witness docs/audits/lean-mathlib-qa.witness.json
+
+Regenerate it after recording verdicts or editing a block's Lean, and commit
+it. A block whose Lean changed since the witness reads `warn` (stale), never
+`pass`. The witness needs a Mathlib source tree for the reuse half; without
+one it records `reuse_index: unknown` and every reuse check warns.

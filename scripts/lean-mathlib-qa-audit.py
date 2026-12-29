@@ -38,6 +38,8 @@ A signal is a reason to read, never a verdict:
     python3 scripts/lean-mathlib-qa-audit.py --record verdicts.json
     python3 scripts/lean-mathlib-qa-audit.py --check                  # exit 1 only on a bad ledger
     python3 scripts/lean-mathlib-qa-audit.py --fetch-mathlib          # shallow-fetch the pinned rev
+    python3 scripts/lean-mathlib-qa-audit.py --witness docs/audits/lean-mathlib-qa.witness.json
+                                    # per-block witness for the platform checkers
     python3 scripts/lean-mathlib-qa-audit.py --selftest
 
 Mathlib source is looked up in --mathlib DIR, then the two `.lake/packages/mathlib` trees, then
@@ -50,12 +52,14 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import importlib.util
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -399,6 +403,44 @@ def census(args) -> int:
     return 0
 
 
+WITNESS_SCHEMA = "lean-mathlib-qa-witness/v1"
+REUSE_SIGNALS = ("mathlib-fqn", "mathlib-name")
+
+
+def witness(args) -> int:
+    """Per content-block `.lean` sibling: the signalled theorems and their current verdicts.
+
+    Read by the platform checkers `lean-mathlib-reuse` and `lean-mathlib-contribute`
+    (folio-assistant-sci `pipeline/qa-checkers-mathlib.ts`), keyed by the `.lean` path and
+    its sha256 prefix, so a block edited after this run reads as stale, never as a pass.
+    """
+    files, wanted, index = build(args)
+    books = read_ledger()
+    fresh, _ = freshness(books)
+    flagged = collections.defaultdict(dict)
+    for r in signals(files, wanted, index):
+        flagged[r["file"]][r["theorem"]] = r
+    out = {}
+    for f in sorted(x for x in wanted if not lib_rel(x)):
+        rows = []
+        for t in files[f]["theorems"]:
+            r, v = flagged[f].get(t["name"]), books.get(f, {}).get("verdicts", {}).get(t["name"])
+            v = v if v and fresh.get((f, t["name"])) else None
+            if not r and not v:
+                continue
+            rows.append(dict(theorem=t["name"], line=t["line"], signals=r["signals"] if r else [],
+                             mathlib=r["mathlib"] if r else [],
+                             **{ax: ({"result": v[ax]["result"], "route": v[ax].get("route", "")}
+                                     if v else None) for ax in AXES}))
+        out[f] = {"lean_sha": hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:12], "theorems": rows}
+    doc = {"$schema": WITNESS_SCHEMA, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "mathlib_rev": pinned_rev(), "reuse_index": "present" if index else "unknown", "files": out}
+    Path(args.witness).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {args.witness}: {len(out)} content-block .lean files, "
+          f"{sum(len(x['theorems']) for x in out.values())} theorems with a signal or verdict")
+    return 0
+
+
 def selftest() -> int:
     src = ("import Mathlib.Algebra.Group.Basic\nnamespace QOU.Foo\nnamespace List\n"
            "theorem sum_perm_eq_sum (a : Nat) : a = a := by\n  rfl\nend List\nend QOU.Foo\n")
@@ -438,6 +480,7 @@ def main() -> int:
     mode.add_argument("--record", metavar="JSON")
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--fetch-mathlib", action="store_true")
+    mode.add_argument("--witness", metavar="PATH", help="write the per-block witness the platform checkers read")
     mode.add_argument("--selftest", action="store_true")
     ap.add_argument("--under", default="", help="only files whose path (library-relative or repo-relative) starts with this")
     ap.add_argument("--base", default="origin/main")
@@ -454,6 +497,8 @@ def main() -> int:
         return check()
     if args.census:
         return census(args)
+    if args.witness:
+        return witness(args)
     return queue(args)
 
 
