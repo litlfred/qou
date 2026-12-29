@@ -249,6 +249,20 @@ export default chapter({
       ],
     }),
     section({
+      title: "The complete list of terms",
+      label: "sec:sm-complete-terms",
+      blocks: [
+        "sm-complete-terms-intro",
+        "sm-pair-terms",
+        "sm-pair-terms-proof",
+        "sm-many-body-terms",
+        "sm-many-body-terms-proof",
+        "sm-grid-terms",
+        "sm-grid-terms-proof",
+        "sm-term-completeness-by-formula",
+      ],
+    }),
+    section({
       title: "Results surface, gating objects, and open problems",
       label: "sec:sm-open-problems",
       blocks: [
