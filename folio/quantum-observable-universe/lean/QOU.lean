@@ -1675,6 +1675,7 @@ import MathlibExt.MugerCentre
 import MathlibExt.MugerCentreExample
 import MathlibExt.ForceOfAStrand
 import MathlibExt.ForceDegree
+import MathlibExt.VolumeFormRing
 import MathlibExt.ForceSector
 import MathlibExt.ExteriorStates
 import MathlibExt.GeneratedByStrands
@@ -2849,6 +2850,7 @@ import QOU.BraidsAndKnots.ClosureReebWeight
 import QOU.BraidsAndKnots.ColorFlavorIsospinSelection
 import QOU.BraidsAndKnots.ColorPairIsotypicDecomposition
 import QOU.BraidsAndKnots.ColourRingNoetherian
+import QOU.BraidsAndKnots.DegreeThreeReason
 import QOU.BraidsAndKnots.ColourTubeMirrorReading
 import QOU.BraidsAndKnots.ColourVacuumRingGrowth
 import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
