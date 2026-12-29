@@ -15,9 +15,11 @@ parent: qou-x2v3
 
 **Done (by hand, not in Lean).** All comodules of `O_q(SU(2)) ⊗ O_q(SU(3)) ⊗ Q[z, 1/z]` at `q = 64`, with charges `m`, `n` crossing by `2^(mn)`, satisfy Time, Frame, N0, N2, W0 to W3, S0, S1 and S2. N1 depends on its reading.
 
-**Blocked on the owner.** `def:quantum-observable-universe` does not say which part of `ker ε` the reduced adjoint of N1 is. With a universal frame and S0, the line `L` always gives a non-zero invariant state in `ker ε`. So N1 read as "all generators" contradicts S0. A decision card is out; no page is changed.
+**Rulings (owner's taps).** "Each fundamental strand", 2026-12-29T18:17:00Z: N1 speaks about each fundamental strand `Y`, `Ad(Y) = ker(ev)`. "Keep it", 18:18:45Z: also though the weight model of `prop:quantum-observable-universe-exists` then fails N1. The pages are written on `claude/strands-of-degree-k-2026-12-29`, not here.
 
-**Open, after the ruling.**
+**Done in Lean.** `MathlibExt/HiddenCharge.lean` on branch `claude/model-v-w-l-2026-12-29`: `noHiddenCharge_iff`, `noHiddenCharge_of_scalars`, `stateOfLine_spec`, `stateOfLine_ne_unit`. No pull request: it needs the owner's own tap.
+
+**Open.**
 1. Lean: product of Hopf algebras with crossing and time, and the lines.
 2. Lean: crossing form of `O_q(SL_3)`.
 3. Lean: a model of `MathlibExt.StrandsSplit.SplitStrands` with N0, N2, W2, W3 for its strands. The cheapest real check.
