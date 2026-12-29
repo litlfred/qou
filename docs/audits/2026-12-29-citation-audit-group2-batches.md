@@ -702,3 +702,16 @@ Compact luminous sources at $z \approx 4\text{--}9$ discovered in James Webb Spa
 
 Reason: The sentence as it now stands (after commit 975d7c37f89) is true to both sources: it no longer claims dust-poor gas or dense envelopes.
 
+
+## Added to batch 2: Q20b (knock-on of Q20)
+
+The blind re-check of batch 1 found that `appendix-surreals/analytic-obstructions.md` and the `costin-ehrlich-friedman2015` reference note still make the stronger claim Q20 removed.
+
+File: [folio/quantum-observable-universe/appendix-surreals/analytic-obstructions.md](https://github.com/litlfred/qou/blob/a1c32b1de98/folio/quantum-observable-universe/appendix-surreals/analytic-obstructions.md)
+
+1. "The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is mathematically closed." becomes "The shortcut of axiomatising a single integration operator on $\mathbf{No}$ has no support in the literature."
+2. Negative bullet: "Set-theoretic obstructions rule out extending the integral to a translation-invariant operator on the full ring … and no measure on $C(\mathbf{No})$ can simultaneously be translation-invariant, $\sigma$-additive, and non-degenerate." becomes "Set-theoretic obstructions rule out naturally extending many larger families of functions to $\mathbf{No}$, so no integral on the full ring $C(\mathbf{No})$ of continuous surreal-valued functions is available. The order topology on $\mathbf{No}$ is totally disconnected, and $C(\mathbf{No})$ contains functions whose "support" violates well-ordering." (the measure sentence is dropped).
+3. §0: "No measure on all of $C(\mathbf{No})$ is postulated. That object does not exist." becomes "No measure on all of $C(\mathbf{No})$ is postulated; none is known to exist."
+4. Reference note: "proves set-theoretic obstructions ruling out a translation-invariant integration operator on the full ring" becomes "proves set-theoretic obstructions to naturally extending many larger families of functions, and gives no integral on the full ring".
+
+Reason: CEF prove an obstruction to natural extensions, not the non-existence of every translation-invariant measure.
