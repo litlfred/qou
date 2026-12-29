@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T22:10:36Z",
- "generatedBy": "preview-index.yml run 52624468416",
+ "generatedAt": "2026-12-29T22:13:23Z",
+ "generatedBy": "preview-index.yml run 52624480377",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,18 @@
  },
  "prs": [
   {
+   "number": 21624,
+   "title": "RT-3 rank 3: split eight bundled results",
+   "stage": "ready",
+   "labels": [],
+   "head": "2798f2ef1856ab399bdc8e0bbaecc8fb38cd81a9",
+   "branch": "claude/rt3-rank3-splits-2026-12-29",
+   "updatedAt": "2026-12-29T22:10:38Z",
+   "createdAt": "2026-12-29T22:03:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21618,
    "title": "Exact error of the corrections to the electric strength after n orders",
    "stage": "draft",
@@ -138,18 +150,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
    }
-  },
-  {
-   "number": 21624,
-   "title": "RT-3 rank 3: split eight bundled results",
-   "stage": "ready",
-   "labels": [],
-   "head": "2798f2ef1856ab399bdc8e0bbaecc8fb38cd81a9",
-   "branch": "claude/rt3-rank3-splits-2026-12-29",
-   "updatedAt": "2026-12-29T22:03:31Z",
-   "createdAt": "2026-12-29T22:03:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21602,
