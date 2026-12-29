@@ -102,7 +102,10 @@ if __name__ == "__main__" and len(sys.argv) == 1:
 #         sum_lambda w_lambda f_lambda <= 0 (the t -> infinity case).
 #   CONC implies sum w phi(f) <= 0 for every increasing concave phi, ln included.
 # H7a: CONC holds in every weight-2 block, n <= 60.  H7b: in every block, n <= 40.
-# PASS / FAIL as above. No prior expectation. Note sum w f = sum f^2 chi(3-cycle) per
+# PASS / FAIL as above. No prior expectation.
+# RESULTS: H7a PASS (all weight-2 blocks, n <= 60); H7b PASS (all 400 blocks of
+# weight 1..13, n <= 40). Concave order holds in every block tested.
+# Note sum w f = sum f^2 chi(3-cycle) per
 # block, the block piece of the kernel quantity of route 4; its sign is not known here.
 
 def conc(dims, ws, lams):
