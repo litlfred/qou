@@ -1849,7 +1849,7 @@
  "def:quantum-volume": {
   "earliest": "geometry",
   "now": "geometry",
-  "observability": "none; uses W3 and W4 (volume form)",
+  "observability": "none; uses W3 (volume form)",
   "sha": "23650fcbf16b"
  },
  "def:quark": {

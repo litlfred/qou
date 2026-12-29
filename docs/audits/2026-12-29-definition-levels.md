@@ -24,7 +24,7 @@ The owner asked whether the pullback of the photon to an operator on the categor
 
 ## What needs observability
 
-The names are the ones Carl adopted on 2026-12-29 (card `cmsg_01CLiYvjTLE97k3bqmy2GDQMDZL7pskz91mUdMcv8mVunL`). Wigner: W0 Antiparticles (before: axiom 1, duals), W1 Detectability (axiom 2, Haar), W2 No hidden vacuum (3(a)), W3 Antisymmetry and W4 Chirality (axiom 5). Noether: N0 Vacuum (3(b)). The Chern-class axiom (axiom 4) leaves the definition and becomes a condition on spacetime realisations. Until the pages are reworded they still carry the old numbers.
+The names are the ones Carl adopted on 2026-12-29 (card `cmsg_01CLiYvjTLE97k3bqmy2GDQMDZL7pskz91mUdMcv8mVunL`). Wigner: W0 Antiparticles (before: axiom 1, duals), W1 Detectability (axiom 2, Haar), W2 No hidden vacuum (3(a)), W3 Antisymmetry (the volume half of axiom 5) and W4 Chirality (its chirality half). Noether: N0 Vacuum (3(b)). The Chern-class axiom (axiom 4) leaves the definition and becomes a condition on a bundle realisation. Until the pages are reworded they still carry the old numbers.
 
 W2 says that the adjoint object has no invariant state. N0 says that the vacuum algebra is Noetherian, which bounds the rank by two. The flavoured universe repeats them for colour and gets rank three.
 
