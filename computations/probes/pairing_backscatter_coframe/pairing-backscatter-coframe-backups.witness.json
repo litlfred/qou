@@ -1,0 +1,99 @@
+{
+  "computation": "pairing-backscatter-coframe-backups",
+  "scriptFile": "probe_backups.py",
+  "preregistration": "PREREGISTRATION_BACKUPS.md",
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "s_30": "0.888567",
+  "s_200": "0.619941",
+  "T11": {
+    "A<40": {
+      "n": 44,
+      "measured": "0.377062",
+      "B1": "0.90081",
+      "B2": "0.233",
+      "B2_same_subshell": {
+        "n": 18,
+        "pred": "0.991842",
+        "meas": "0.513409"
+      }
+    },
+    "40-100": {
+      "n": 117,
+      "measured": "0.326756",
+      "B1": "0.760164",
+      "B2": "0.233",
+      "B2_same_subshell": {
+        "n": 24,
+        "pred": "0.991842",
+        "meas": "0.43701"
+      }
+    },
+    "100-150": {
+      "n": 128,
+      "measured": "0.246082",
+      "B1": "0.676998",
+      "B2": "0.233",
+      "B2_same_subshell": {
+        "n": 1,
+        "pred": "0.991842",
+        "meas": "0.221404"
+      }
+    },
+    ">=150": {
+      "n": 197,
+      "measured": "0.218283",
+      "B1": "0.617726",
+      "B2": "0.233",
+      "B2_same_subshell": {
+        "n": 0,
+        "pred": "0.991842",
+        "meas": null
+      }
+    }
+  },
+  "T11_passes": {
+    "B1": false,
+    "B2": false
+  },
+  "T12": {
+    "B0": {
+      "qbeta_1009_median_pct": "11.966354",
+      "A_odd_median_pct": "11.426431",
+      "oo_to_ee_median_pct": "12.509463",
+      "ee_to_oo_median_pct": "14.165724"
+    },
+    "C1": {
+      "qbeta_1009_median_pct": "11.749899",
+      "A_odd_median_pct": "11.426431",
+      "oo_to_ee_median_pct": "11.164649",
+      "ee_to_oo_median_pct": "15.581542"
+    },
+    "B1": {
+      "qbeta_1009_median_pct": "14.365803",
+      "A_odd_median_pct": "11.426431",
+      "oo_to_ee_median_pct": "17.673101",
+      "ee_to_oo_median_pct": "19.801704"
+    },
+    "B2": {
+      "qbeta_1009_median_pct": "12.050139",
+      "A_odd_median_pct": "11.426431",
+      "oo_to_ee_median_pct": "12.67327",
+      "ee_to_oo_median_pct": "13.809751"
+    },
+    "B1_passes": false,
+    "B2_passes": false
+  },
+  "predictions": {
+    "B1": false,
+    "B2": false,
+    "T12_B1": false,
+    "T12_B2": false
+  },
+  "scope": "a: readings B1, B2 only",
+  "engine": "python",
+  "computedAt": "2026-12-29T19:23:57.580330+00:00",
+  "scriptHash": "acc65b8ba57d",
+  "commitSha": "0dde91ab3cb0f7fa407325b28967ea52edd10718"
+}
