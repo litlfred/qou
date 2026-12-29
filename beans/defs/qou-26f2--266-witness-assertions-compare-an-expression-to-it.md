@@ -2,7 +2,7 @@
 # qou-26f2
 $schema: bean/1.0.0
 title: 266 witness assertions compare an expression to itself and pass by construction
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -605,3 +605,6 @@ Re-measured on main 801f7d798f: census 5 (ratchet --max 11, so green). Left: phi
 PR https://github.com/litlfred/qou/pull/20783 commit 51d71de739: the four remaining sites fixed; census 1 (witness_reproducibility_check self-test, by design); ratchet --max 6 -> 1 in scripts/precision-gates.sh. Complete when PR 20783 merges.
 
 2026-12-27T15:40:00Z: the 26f2 commit did not land with #20783 (rebase-merged at an earlier head). Re-applied on PR #20831; complete on merge.
+
+## 2026-12-29 completed (thread "Drain stability beans, slice 1 of 5")
+PR #20831 merged (main 0d29dd84dd). Re-measured on main: scripts/tautological-assertion-census.py --max 1 passes. The one remaining site is computations/witness_reproducibility_check.py, a self-test fixture kept by design. The ratchet in scripts/precision-gates.sh is at --max 1.

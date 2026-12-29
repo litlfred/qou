@@ -237,3 +237,5 @@ From slice 4's ledger (/mnt/project-files/agvb-trace-2026-12-27/trace.tsv): scri
 - scriptFile added to 22 of slice 4's 27 hand-read rows, where the producer is in the same folder.
 - Reverted b283a3a288: the 5 NOT_A_PRODUCER rows (hh1-h5-dim, bring-quotient-ramification, racah_sg_check, qcollatz_cycle_census, qcollatz_divergence_probe) stay without scriptFile. Their producers print or write under another name. To fix this, either each producer writes its own witness, or the audit learns that spelling. Branch audit: NOT_A_PRODUCER 1 (markov-trace-two-row-tower, pre-existing), SCRIPT_MISSING 7 (none touched).
 - Not applied, still open: mu-lambda-content-casimir (slice 4's pick mu_lambda_probe.py READS it; the true producer is unknown); 2 _deprecated leray copies; cyclotomic-boundary-s1-scan (written by a C program); weak-isospin-t3-grading (written by a Lean file); 6 rows whose producers sit outside computations/.
+
+2026-12-29: PR #20831 merged (main 0d29dd84dd), which carries the slice-1 work above. The open items listed above stay open.
