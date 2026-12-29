@@ -13,7 +13,7 @@ $$
 $$
 and its trace is a [categorical action](#def:categorical-action). The [canonical action](#prop:qou-canonical-action) adds one term from the curvature of $\int_A$, which no power of $\mathcal{D}_\nabla$ can supply ([powers of the Dirac operator](#prop:dirac-power-expansion)); reading that term as gravity is a [named choice](#sec:introduction-named-choices) (N28). Varying in $\psi$ gives the transport equation $\mathcal{D}_\nabla\psi = 0$, and varying in $\nabla$ gives the discrete Ampère law in the abelian finite case ([variational equations](#prop:variational-equations)); with a $q$-wedge product the [Yang–Mills equation](#prop:yang-mills-twisted) has a correction, and the [Einstein equation](#prop:einstein-equation-frame-variation) comes from varying the frame, given N28.
 
-[*Models of QOUs*](#chap:models-qou) shows the axioms realised over the real numbers, over $p$-adic numbers and over finite fields. The real model is the one that meets experiment; the others are arithmetic mirrors of it. The state space is :refterm[Bring's surface]{#brings-surface}, of genus four.
+[*Models of QOUs*](#chap:models-qou) shows the axioms realised over the real numbers, over $p$-adic numbers and in characteristic $p$. The real model is the one that meets experiment; the others are arithmetic mirrors of it. The state space is :refterm[Bring's surface]{#brings-surface}, of genus four.
 
 [*Lifting and Descent*](#chap:torsion) asks when local data glue into global data. An object lifts exactly when one obstruction class vanishes (the :refterm[quantum lifting condition]{#yekutieli-lifting-condition}), and the :refterm[descent projection]{#descent-involution} separates what can be observed from what passes through unseen.
 

@@ -134,12 +134,13 @@ end Uq
    lower degree; the graded algebra is commutative exactly when `q² = 1`.
 8. If all `[n]!` are units, the monomials in the divided powers are a basis. If `[l] = 0`, then `[n]! = 0`
    for `n ≥ l`, but `Eⁿ` and `Fⁿ` are not zero, so `U_q(sl₂)` has no divided powers of order `n`. In an
-   algebra that has one, the power itself is zero.
+   algebra that has one, commutative or not, the power itself is zero.
 9. If `c (q − q⁻¹) = 1`, every algebra map to a commutative algebra kills `E` and `F` and sends `K²`
    to `1`, and `U_q(sl₂)` maps onto the endomorphisms of its two-dimensional module. -/
 theorem reducible_every_item {k V : Type*} [CommRing k] [AddCommGroup V] [Module k V]
     (b₀ : Module.Basis (Fin 2) k V) (H : Subgroup (V ≃ₗ[k] V))
-    {R : Type*} [CommRing R] (q : Rˣ) (c : R) {B : Type*} [CommRing B] [Algebra R B] :
+    {R : Type*} [CommRing R] (q : Rˣ) (c : R) {B : Type*} [CommRing B] [Algebra R B]
+    {B' : Type*} [Ring B'] [Algebra R B'] :
     (IsField k →
       ((∃ v, v ≠ 0 ∧ Fixes H v) ↔ ∃ b : Module.Basis (Fin 2) k V, Triangular H b) ∧
       ((∃ v w, LinearIndependent k ![v, w] ∧ Fixes H v ∧ Fixes H w) ↔
@@ -168,7 +169,7 @@ theorem reducible_every_item {k V : Type*} [CommRing k] [AddCommGroup V] [Module
       (Nontrivial R → ∀ l n : ℕ, 0 < l → l ≤ n → qintOf (q : R) ((q⁻¹ : Rˣ) : R) l = 0 →
         qfact q n = 0 ∧ E q c ^ n ≠ 0 ∧ F q c ^ n ≠ 0 ∧
           (∀ x : Uq q c, qfact q n • x ≠ E q c ^ n ∧ qfact q n • x ≠ F q c ^ n) ∧
-          ∀ x e : B, qfact q n • x = e ^ n → e ^ n = 0)) ∧
+          ∀ x e : B', qfact q n • x = e ^ n → e ^ n = 0)) ∧
     (∀ hc : c * ((q : R) - ((q⁻¹ : Rˣ) : R)) = 1,
       (∀ ψ : Uq q c →ₐ[R] B,
         ψ (E q c) = 0 ∧ ψ (F q c) = 0 ∧ ψ (K q c) ^ 2 = 1) ∧

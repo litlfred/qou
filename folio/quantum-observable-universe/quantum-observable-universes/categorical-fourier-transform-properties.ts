@@ -10,5 +10,6 @@ export default remark({
     "def:categorical-laplace",
     "prop:tannaka-krein-reconstruction",
     "rem:laplace-fourier-wick-rotation",
+    "ex:p-adic-realisation",
   ],
 });

@@ -17993,6 +17993,7 @@ import BraidKnotOctonion.ReducibleRepresentations
 import HeckeTemperleyLieb.BraidLiftingCompatibility
 import CompactQuantumMetrics.CharacteristicPUniverse
 import CompactQuantumMetrics.PAdicUniverse
+import TwistedFrobeniusHopf.AxiomIndependence
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem
