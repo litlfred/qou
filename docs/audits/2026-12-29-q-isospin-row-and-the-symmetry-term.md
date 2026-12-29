@@ -72,3 +72,22 @@ Mathlib oleans restored from `cat/folio-assistant-sci/lake-cache/qou-v4-24-0`: e
 restates the bond of `IsospinFromStrands` with `q' = q⁻¹`; importing that module was not possible in this container
 because the new `mathlibContrib` dependency of its cone is not in the olean cache. The identities were also checked
 exactly in sympy before the Lean was written.
+
+## Addendum: the Casimir / Jucys–Murphy readout route (owner card 2026-12-29)
+
+Corpus check first; the route is already largely worked, and what it settles is below.
+
+- **The shape is derived.** The log readout of the Murphy product (the full twist) is
+  `Σ_j ln L_j = 2 ln q · [T(T+1) + A(A−4)/4]` on a two-row shape
+  (`IsospinCasimirTwist.lean`, `four_contentSum_twoRow`; audit 2026-11-27-isospin-casimir-twist-g2).
+  The q-deformation cancels under the log: the T part is exactly classical `T(T+1)` at every A.
+  So "classical in T at heavy A" holds for this readout. The bare q-Casimir eigenvalue
+  `(q−q⁻¹)²[T][T+1]` does not: it grows like `q^{2T}`, which is why the 2026-12-05 TA2 trial
+  came out 22× too large at heavy A.
+- **The 1/A is not derived.** The Murphy-product coefficient is `κ = 2α ln q = 0.7814` MeV,
+  independent of A. With the writhe scaling (`IsospinTwistWrithe.lean`) the coefficient is
+  `e(w)/(N(N−1))`: a chain word gives at most `2κ/(9A)` (about 1/540 of the classical term), and
+  a γγ word, writhe 0, gives exactly zero. A central readout fixes the T dependence and says
+  nothing about how the coefficient scales with A. The `1/A` has to come from how often two
+  strands meet, which is the contact graph (the card's backup option), not from the Casimir.
+- **Nothing is wired.** No new number, no new compute row.
