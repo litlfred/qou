@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T18:59:52Z",
- "generatedBy": "preview-index.yml run 52590986904",
+ "generatedAt": "2026-12-29T19:04:46Z",
+ "generatedBy": "preview-index.yml run 52592162642",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,36 @@
  },
  "prs": [
   {
+   "number": 21589,
+   "title": "Lean split: 12 new general files of Dec 29 move to MathlibContrib",
+   "stage": "ready",
+   "labels": [],
+   "head": "54fbc860c814900556d2d29e5261f3ecc72da3af",
+   "branch": "claude/mathlibcontrib-dec29-shims",
+   "updatedAt": "2026-12-29T19:02:27Z",
+   "createdAt": "2026-12-29T19:02:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMQFvwZWJJkRV9J8JuCF4FS4"
+   }
+  },
+  {
+   "number": 21572,
+   "title": "Three Noether axioms and strands of degree k",
+   "stage": "draft",
+   "labels": [],
+   "head": "dcef6063c73dded16b25c9eecdf828620afffafd",
+   "branch": "claude/strands-of-degree-k-2026-12-29",
+   "updatedAt": "2026-12-29T18:59:53Z",
+   "createdAt": "2026-12-29T18:10:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
+   }
+  },
+  {
    "number": 21587,
    "title": "audit(beta-em): inventory and bound EM/radiative corrections to free-neutron beta decay",
    "stage": "ready",
@@ -152,21 +182,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWVVctRyQ186mBj669KMSmh"
-   }
-  },
-  {
-   "number": 21572,
-   "title": "Three Noether axioms and strands of degree k",
-   "stage": "draft",
-   "labels": [],
-   "head": "286de70ce5d90b6d2e8239cb5f6abaecd1233347",
-   "branch": "claude/strands-of-degree-k-2026-12-29",
-   "updatedAt": "2026-12-29T18:51:30Z",
-   "createdAt": "2026-12-29T18:10:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
    }
   },
   {
