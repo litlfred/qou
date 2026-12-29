@@ -25,6 +25,7 @@
     "counit",
     "haar-integral"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SU2Vacuum.vacuum_state_every_item",
   "text": "vacuum-state-su2.md",
   "provenance": "authored"
 }

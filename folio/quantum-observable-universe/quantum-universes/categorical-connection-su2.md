@@ -31,4 +31,8 @@ $$
 
 so $F = d\varTheta + \varTheta \wedge \varTheta = 0$. The Maurer--Cartan form is a **flat** connection.
 
-**Categorical interpretation.** The connection $\varTheta$ corresponds to the natural transformation implementing parallel transport in $\mathrm{Rep}(\mathrm{SU}(2))$. Flatness ($F = 0$) means parallel transport around any contractible loop is trivial. Since $\mathrm{SU}(2) \cong S^3$ is connected, all monodromy is trivial. The Maurer--Cartan connection has trivial holonomy.
+**Parallel transport.** A section $s$ of the trivial bundle with fibre $\mathbb{C}^2$ along a path $g(t)$ is parallel when $s' + g^{-1} g'\, s = 0$. Multiplying by $g$ turns this into $(g s)' = 0$. So $s$ is parallel exactly when $g s$ is constant, and the columns of $g^{-1}$ form a parallel frame on the whole group. The transport along a path from $x$ to $y$ is therefore multiplication by $y^{-1} x$. It depends only on the end points, and it is trivial around every loop.
+
+**Categorical interpretation.** The maps $\rho_V(y^{-1} x)$, for all representations $V$ of $\mathrm{SU}(2)$, form a monoidal natural automorphism of the forgetful functor. It is the element $y^{-1} x$ of the [Tannaka dual](#ex:tannaka-dual-su2), and it is the identity only for $x = y$.
+
+The form $\varTheta$, its trace, its left invariance and the equation $F = 0$ are algebraic: they hold for the coordinate algebra of $\mathrm{SL}_2$ over every commutative ring. So does the statement on parallel sections, with a derivation in place of $d/dt$. The form is skew-Hermitian for the involution $g^* = g^{-1}$.

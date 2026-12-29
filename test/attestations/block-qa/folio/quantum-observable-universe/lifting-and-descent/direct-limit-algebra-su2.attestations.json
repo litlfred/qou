@@ -669,6 +669,24 @@
         "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
         "evidence": "Read block in full; no non-speakable noun-chain syntax present."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9471215f2bf5",
+          "ts": "2422f896a437",
+          "lean": "77fea0958f37",
+          "lean_statement": "fdeb76bcce3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a41e30271f0033a362790cc4a83c02d0f4149302",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

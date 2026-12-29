@@ -23,6 +23,7 @@
     "connection",
     "maurer-cartan"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Flat.connection_every_item",
   "text": "categorical-connection-su2.md",
   "provenance": "authored"
 }

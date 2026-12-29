@@ -1,4 +1,4 @@
-On $A = \mathcal{O}(\mathrm{SU}(2)) = \mathbb{C}[\alpha, \beta, \bar\alpha, \bar\beta] / (\alpha\bar\alpha + \beta\bar\beta - 1)$, dualising a point gives an algebra homomorphism that respects the involution, $\mathrm{ev}_g \colon A \to \mathbb{C}$, evaluating polynomial functions at a matrix
+On $A = \mathcal{O}(\mathrm{SU}(2)) = \mathbb{C}[\alpha, \beta, \bar\alpha, \bar\beta] / (\alpha\bar\alpha + \beta\bar\beta - 1)$, dualising a point gives an algebra homomorphism that respects the involution $f \mapsto \bar f$, $\mathrm{ev}_g \colon A \to \mathbb{C}$, evaluating polynomial functions at a matrix
 
 $$
   g = \begin{pmatrix} a & b \\ -\bar b & \bar a \end{pmatrix} \in \mathrm{SU}(2), \qquad |a|^2 + |b|^2 = 1.
