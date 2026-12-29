@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "quantum-observable-universe:conj:type-b-folding-cpt",
+    "quantum-observable-universe:prop:diagram-fold-fixed-subgroup",
     "quantum-observable-universe:prop:reverse-crystal-bar-image",
   ],
   cites: [
