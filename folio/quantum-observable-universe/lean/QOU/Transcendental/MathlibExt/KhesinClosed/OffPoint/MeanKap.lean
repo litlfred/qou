@@ -20,7 +20,7 @@ noncomputable section
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [MeasurableSpace M] {ν₀ ν₁ ν : Measure M} {P Q : Type*} {m : M}
 variable [BorelSpace M]
-variable [CompactSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {μ : ThreeForm I M}
+variable [ChartedSpace H M] [IsManifold I ∞ M] {μ : ThreeForm I M}
 
 /-- **The mean of the kernel along two families of curves**, with start measures `ν₀` and `ν₁`
 spread onto the volume measure `ν`. -/
