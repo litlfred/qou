@@ -9,13 +9,7 @@ export default remark({
     "thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
     "thm:bring-genus-adams-cabling-three-generations",
   ],
-  cites: [
-    "bring1786",
-    "klein1884ikosaeder",
-    "tate1974",
-    "ramis-sauloy-zhang2013",
-    "garoufalidis-le-2005",
-  ],
+  cites: ["tate1974", "ramis-sauloy-zhang2013", "garoufalidis-le-2005", "klein1879", "riera-rodriguez-1992"],
   tags: [
     "eightfold-way",
     "brings-surface",

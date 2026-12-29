@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-tower-geometric-lower-bound"
   ],
   "cites": [
-    "references/stanley1999"
+    "references/fomin1994"
   ],
   "text": "tower-geometric-lower-bound-proof.md",
   "provenance": "authored"

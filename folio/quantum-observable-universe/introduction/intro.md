@@ -143,9 +143,9 @@ there is only a description of which processes exist and how they fit
 together through the shared aether, with no numbers, no distances, and
 no probabilities. In particular, no ontological assumption can or should
 be made about the ultimate nature of reality or of the aether itself,
-whether continuous, discrete, or finite. In *Physics and Philosophy* \cite{heisenberg1958}, Heisenberg stated the
+whether continuous, discrete, or finite. In *Physics and Philosophy* \cite[Ch.~3]{heisenberg1958}, Heisenberg stated the
 boundary plainly:
-"What one observes is not nature itself, but nature exposed to our method of questioning."
+"What we observe is not nature in itself but nature exposed to our method of questioning."
 To get numbers, the categorical universe and its aether must be written
 down, the way a lab notebook turns an experiment into a table. This
 paper calls that observational interface **transcription**: a *functor*,

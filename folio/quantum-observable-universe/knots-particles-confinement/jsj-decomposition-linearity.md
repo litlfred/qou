@@ -18,7 +18,7 @@ For the second step, sum this identity over all $m^{Z+N}$ choices of $b$. A fixe
 
 The weighting is the one the atom word itself carries: each averaged letter $\tfrac{1}{2}(\sigma + \sigma^{-1})$ gives its two signs equal weight, so the weighted mean over its branch links is uniform. If a joining crossing is itself an averaged letter, its two signs double the number of branch links but do not change the mean, since the volume does not depend on those signs. The volume is not linear in the word, which is why the statement is about the mean of the volumes over branches and not about a volume of the atom word.
 
-The quantity proved linear is the simplicial (Gromov) volume. For a hyperbolic link it is the hyperbolic volume divided by the volume of the regular ideal tetrahedron \cite{inoue-kabaya2010, frigerio-moraschini2021}; that identification is not used in the proof.
+The quantity proved linear is the simplicial (Gromov) volume. For a hyperbolic link it is the hyperbolic volume divided by the volume of the regular ideal tetrahedron \cite[Ch.~6]{thurston1978} (for the ideal simplicial volume see \cite{frigerio-moraschini2021}); that identification is not used in the proof.
 
 **On the trace.** The Markov trace of the atom word is a product over its pieces,
 

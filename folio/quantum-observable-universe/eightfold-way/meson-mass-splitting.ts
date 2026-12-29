@@ -30,7 +30,7 @@ export default remark({
     "rem:q-deformation-weight-lattice",
     "prop:meson-octet-decomposition",
   ],
-  cites: ["gellmann1962", "okubo1962", "kleinkreisler1996"],
+  cites: ["gellmann1962", "okubo1962", "kleinkreisler1996", "gavrilik2001", "flag2024"],
   computation: {
     engine: "mpmath",
     script:

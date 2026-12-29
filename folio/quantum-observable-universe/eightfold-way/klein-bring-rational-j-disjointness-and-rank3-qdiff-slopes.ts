@@ -14,14 +14,7 @@ export default theorem({
     "thm:bring-genus-adams-cabling-three-generations",
     "thm:chiral-quark-b3-slots-and-jarlskog-cp",
   ],
-  cites: [
-    "bring1786",
-    "klein1884ikosaeder",
-    "riera-rodriguez-1992",
-    "tate1974",
-    "ramis-sauloy-zhang2013",
-    "garoufalidis-le-2005",
-  ],
+  cites: ["riera-rodriguez-1992", "tate1974", "ramis-sauloy-zhang2013", "garoufalidis-le-2005", "klein1879"],
   computation: {
     engine: "mpmath",
     script:

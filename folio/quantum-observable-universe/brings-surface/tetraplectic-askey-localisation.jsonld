@@ -17,8 +17,8 @@
     "papers/quantum-observable-universe/blocks/def-bring-cone-tetraplectic-structure"
   ],
   "cites": [
-    "references/askey1989qhermite",
-    "references/foth2002"
+    "references/foth2002",
+    "references/koekoek-lesky-swarttouw2010"
   ],
   "tags": [
     "tetraplectic",

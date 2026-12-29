@@ -12,7 +12,7 @@ export default remark({
     "def:hochschild-homology",
   ],
   foreshadows: ["rem:hkr-theorem"],
-  cites: ["yekutieli2010", "kontsevich-2003", "hkr-1962", "hartshorne-1977"],
+  cites: ["yekutieli2010", "kontsevich-2003", "hkr-1962", "hartshorne-1977", "yekutieli2015-twisted-dq"],
   tags: ["yekutieli", "gerbes", "deformation-quantization", "maurer-cartan", "formal-parameter", "smoothness", "hypotheses"],
   authorNotes: [
     { kind: "status", date: "2026-12-23", body: "Owner, 2026-12-23, card \"Restate the lifting proposition so that every part is proved?\": \"Split it into two theorems\". One sentence follows the new wording of `prop:yekutieli-lifting`." },

@@ -13,13 +13,7 @@ export default theorem({
     "def:bar-involution",
     "thm:borromean-character-fibre",
   ],
-  cites: [
-    "temperley-lieb1971",
-    "woronowicz1987",
-    "bichon2003",
-    "bichon-derijdt-vaes2006",
-    "etingof-gelaki-nikshych-ostrik2015-tensor-categories",
-  ],
+  cites: ["woronowicz1987", "bichon2003", "bichon-derijdt-vaes2006", "etingof-gelaki-nikshych-ostrik2015-tensor-categories"],
   computation: {
     engine: "mpmath",
     script:

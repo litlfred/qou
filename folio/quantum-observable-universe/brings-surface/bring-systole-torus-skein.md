@@ -4,7 +4,7 @@ Cut the torus into two ideal triangles with edges $a, b, c$. The three simplest 
 
 The three traces satisfy the cyclic relations
 $$h^{-1}\,T_{ab}T_{bc} - h\,T_{bc}T_{ab} = (h^{-2} - h^{2})\,T_{ca}$$
-and their two cyclic shifts. These are the defining relations of $U'_q(\mathfrak{so}_3)$, which presents the skein algebra of the punctured torus \cite{bullock-przytycki2000}. The element
+and their two cyclic shifts. These are the defining relations of the cyclically symmetric algebra $U'_q(\mathfrak{so}_3)$, to which the skein algebra of the punctured torus is closely related \cite{bullock-przytycki2000}. The element
 $$-h^{-1}\,T_{ab}T_{bc}T_{ca} + h^{-2}\,T_{ab}^2 + h^{2}\,T_{bc}^2 + h^{-2}\,T_{ca}^2 = (q + q^{-1}) - e(2,2,2) - e(-2,-2,-2)$$
 is central. It is the quantum form of Fricke's identity, with $e(2,2,2)$ the quantum boundary multiplier. These statements hold over any commutative ring.
 

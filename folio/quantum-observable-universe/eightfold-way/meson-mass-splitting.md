@@ -79,7 +79,8 @@ An unconstrained second-order polynomial in $(I(I+1), Y_s)$ surjects onto
 every scalar residual over $\mathbb{Q}$, so a second-order fit carries
 no separating power unless the operator is fixed in advance.  Replacing
 the classical isospin Casimir by the parameter-free rational quantum
-Casimir $d_q(I, Y_s) = [I]_q[I+1]_q - [Y_s/2]_q^2$ \cite{kleinkreisler1996}
+Casimir $d_q(I, Y_s) = [I]_q[I+1]_q - [Y_s/2]_q^2$ (a variant of the $q$-deformed
+Casimir mass terms of \cite[§5]{gavrilik2001}, on the $q$-deformed isospin of \cite{kleinkreisler1996})
 (which evaluates over any field without square roots to $d_q(1,0) =
 q + q^{-1}$, $d_q(0,0) = 0$, and $d_q(\tfrac{1}{2}, \pm 1) =
 (q + q^{-1})/(q + 2 + q^{-1})$) yields an $(a, b, c)$-independent ratio

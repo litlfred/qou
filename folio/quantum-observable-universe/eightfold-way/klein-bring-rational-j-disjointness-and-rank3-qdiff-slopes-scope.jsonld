@@ -19,11 +19,11 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
   "cites": [
-    "references/bring1786",
-    "references/klein1884ikosaeder",
     "references/tate1974",
     "references/ramis-sauloy-zhang2013",
-    "references/garoufalidis-le-2005"
+    "references/garoufalidis-le-2005",
+    "references/klein1879",
+    "references/riera-rodriguez-1992"
   ],
   "tags": [
     "eightfold-way",
