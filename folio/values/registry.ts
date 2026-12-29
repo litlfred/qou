@@ -3181,8 +3181,8 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     igw_ctf_roberts: Object.freeze({
       name: "igw_ctf_roberts",
-      description: "Exact closed-form Roberts variational Thomas-Fermi virial coefficient 1225 / (144 * (12*pi)^(2/3)).",
-      symbol: "c_{\\mathrm{TF}}^{\\mathrm{Rob}}",
+      description: "Exact closed-form variational Thomas-Fermi virial coefficient 1225 / (144 * (12*pi)^(2/3)).",
+      symbol: "c_{\\mathrm{TF}}^{\\mathrm{var}}",
       witnessFile: "computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json",
       witnessPath: "data.superallowed_00_and_atomic_electron_binding.roberts_thomas_fermi_virial_c_TF",
       defaultPrecision: 6,
@@ -3716,7 +3716,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     ew_tri_mean_be_shift_pct: Object.freeze({
       name: "ew_tri_mean_be_shift_pct",
-      description: "Mean Roberts Thomas-Fermi atomic electron-binding phase-space shift (%) across 8 superallowed beta+ emitters.",
+      description: "Mean variational Thomas-Fermi atomic electron-binding phase-space shift (%) across 8 superallowed beta+ emitters.",
       symbol: "\\overline{\\delta f_0^{\\mathrm{TF}}}(\\%)",
       witnessFile: "computations/standard_model/electroweak-unitarity-triangle.witness.json",
       witnessPath: "data.correlated_ft_and_tau_n_evaluation.superallowed_Ft_comparison.mean_beta_plus_atomic_Be_phase_space_shift_pct",

@@ -41,10 +41,10 @@ division tactics), staged in `MathlibExt/` with Mathlib-only imports.
 4. **QOU 8-Generator Transcendence-Degree Ledger (`qou_transcendence_degree_accounting`)**:
    Machine-checked additive rank budget
    `1 (π) + 1 (Vol 4₁) + 0 (q₀ lock) + 0 (A₀ collapse) + 0 (S₃ Jonquière collapse) + 1 (G) + 1 (Vol 5₂) + 2 (K₅(ℚ(√5))) + 2 (Schanuel ln q₀, Li₃(q₀⁻²)) = 8`.
-5. **Bring `50a1`/`50a2` Non-CM Integrality Refutation & Classical Proved Milestones (`(SC5)`)**:
+5. **Bring `50a1`/`50a3` Non-CM Integrality Refutation & Classical Proved Milestones (`(SC5)`)**:
    Proves unconditionally over `ℤ`/`ℚ` (`bring_50a1_50a2_jInvariant_not_integral`) that
    $j(E_{50\mathrm{a}1}) = -25/2 \notin \mathbb{Z}$ and
-   $j(E_{50\mathrm{a}2}) = -121945/32 \notin \mathbb{Z}$ (ruling out complex multiplication by
+   $j(E_{50\mathrm{a}3}) = -121945/32 \notin \mathbb{Z}$ (ruling out complex multiplication by
    Weber–Deuring–Shimura), alongside a structured ledger of unconditionally proved vs open period
    milestones (`PeriodProofStatus`, `PeriodMilestone`).
 -/
@@ -300,7 +300,7 @@ theorem qou_transcendence_degree_accounting :
     (qouPeriodLedger.map PeriodLedgerEntry.trDegIncrement).sum = 8 := by
   exact ⟨rfl, rfl, rfl⟩
 
-/-! ## §5 — Unconditional `50a1`/`50a2` Non-Integrality & Classical Proved Milestones (`(SC5)`) -/
+/-! ## §5 — Unconditional `50a1`/`50a3` Non-Integrality & Classical Proved Milestones (`(SC5)`) -/
 
 /-- **Elementary 2-adic / parity obstruction to `ℤ`-integrality in `ℚ` (`0 sorry`):**
 Any rational `(num : ℚ) / (den : ℚ)` with `Odd num`, `den ≠ 0`, and `Even den` cannot be integral
@@ -354,12 +354,13 @@ theorem not_isIntegral_int_rat_of_odd_num_even_den {num den : ℤ}
     have hnum_odd : Odd (num ^ d) := hodd.pow
     exact (Int.not_even_iff_odd.mpr hnum_odd) hnum_even
 
-/-- **Bring Elliptic Curve `50a1`/`50a2` Non-CM Integrality Refutation (`0 sorry`):**
+/-- **Bring Elliptic Curve `50a1`/`50a3` Non-CM Integrality Refutation (`0 sorry`):**
 Both rational $j$-invariants in the conductor-50 isogeny class of Bring's curve —
-$j(E_{50\mathrm{a}1}) = -25/2$ and $j(E_{50\mathrm{a}2}) = -121945/32$ — fail to be integral over
+$j(E_{50\mathrm{a}1}) = -25/2$ and $j(E_{50\mathrm{a}3}) = -121945/32$ — fail to be integral over
 $\mathbb{Z}$. By Weber–Deuring–Shimura (every CM elliptic curve over $\mathbb{Q}$ has an integral
 $j$-invariant), neither curve admits complex multiplication, locking its motivic Galois group at
-full $\mathrm{GL}_2$ dimension $4$. -/
+full $\mathrm{GL}_2$ dimension $4$. The theorem name predates the relabel: the second curve is
+Cremona `50a3` = `[1,0,1,-76,298]`. -/
 theorem bring_50a1_50a2_jInvariant_not_integral :
     ¬ IsIntegral ℤ (-25 / 2 : ℚ) ∧
     ¬ IsIntegral ℤ (-121945 / 32 : ℚ) := by

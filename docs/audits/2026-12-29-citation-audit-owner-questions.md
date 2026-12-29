@@ -467,7 +467,7 @@ conductor 49, and the j-values of Bring's Jacobian factors (50a, 50b):
 `quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md`,
 `quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope.md`,
 `quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations-scope.md`.
-*Status (2026-12-29 20:36Z): applied: `cremona1997` cited in the Klein–Bring block; the j = −121945/32 curve in `transcendental-accounting` relabelled 50a2 → 50a3, checked against Cremona's ecdata tables (50a3 = [1,0,1,−76,298]; 50a2 has j = −349938025/8).*
+*Status (2026-12-29 20:36Z): applied: `cremona1997` cited in the Klein–Bring block; the j = −121945/32 curve in `transcendental-accounting` relabelled 50a2 → 50a3, checked against Cremona's ecdata tables (50a3 = [1,0,1,−76,298]; 50a2 has j = −349938025/8). Follow-up (blind QA, 2026-12-29): the same curve relabelled 50a2 → 50a3 in the Lean docstrings of `MotivicPeriodFiltration` (§5 header, module note, theorem docstring) and `BringTetraplecticMotivicBridge`, and in `mathlib-ext-jets-periods-homotopy-gerbes`; the theorem name `bring_50a1_50a2_jInvariant_not_integral` is kept, with a docstring line saying it predates the relabel.*
 
 **Q75.** Cao–Meyerhoff 2001 (minimal volume cusped hyperbolic 3-manifolds):
 `quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.md`.
@@ -478,7 +478,7 @@ genus-4 surface with S₅ symmetry: `quantum-observable-universe/brings-surface/
 
 **Q77.** AME2020 part II (Wang et al., Chin. Phys. C 45, 030003), if not already held:
 `quantum-observable-universe/introduction/accuracy-dashboard.md` (line 25).
-*Status (2026-12-29 20:36Z): applied: the triton half-life row cites `nubase2020` (3H: 12.32(2) y in the held NUBASE2020 table).*
+*Status (2026-12-29 20:36Z): applied: the triton half-life row cites `nubase2020` (3H: 12.32(2) y in the held NUBASE2020 table). Follow-up (blind QA, 2026-12-29): Lucas and Unterweger 2000 (J. Res. NIST 105, 541, doi 10.6028/jres.105.043) metadata confirmed on Crossref, but the 12.32(2) y value could not be read from the paper (NIST and PMC not reachable), so no entry was added.*
 
 **Q78.** NIST Chemistry WebBook or CRC Handbook for water: ΔvapH = 40.66 kJ/mol and
 D(O–H) = 458.9 kJ/mol: `quantum-observable-universe/introduction/accuracy-dashboard.md`
@@ -489,7 +489,7 @@ D(O–H) = 458.9 kJ/mol: `quantum-observable-universe/introduction/accuracy-dash
 **Q79.** Uzan 2011, *Varying constants, gravitation and cosmology* (Living Rev. Rel. 14, 2),
 for the bound on |Δα/α|: `quantum-observable-universe/introduction/accuracy-dashboard.md`
 (line 27, generated), `quantum-observable-universe/appendix-standard-model/left-right-one-coupling-comparison.md`.
-*Status (2026-12-29 20:36Z): applied: the |Δα/α| row cites `uzan2011`.*
+*Status (2026-12-29 20:36Z): applied: the |Δα/α| row cites `uzan2011`. Follow-up (blind QA, 2026-12-29): arXiv v1 opened; the dashboard cite now carries the pinpoint Sec. 3.4 (quasar absorption spectra), and the `uzan2011` note says the paper was opened.*
 
 **Q80.** Blanksby–Ellison 2003 (Acc. Chem. Res. 36, 255) and Pedley, *Thermochemical Data
 of Organic Compounds*, for the C–C, C=C, C≡C bond energies and the CH₂ increment:
@@ -506,7 +506,7 @@ present citation is four-loop α_s threshold matching:
 and Tietz Thomas–Fermi constants:
 `quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.md`,
 `quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md`.
-*Status (2026-12-29 20:36Z): fallback applied: Roberts and Tietz names replaced by "the variational constants used here" (the constants were not confirmed in Roberts 1968, whose bounds are within 0.2% of the exact Thomas–Fermi energy, or in Tietz 1956).*
+*Status (2026-12-29 20:36Z): fallback applied: Roberts and Tietz names replaced by "the variational constants used here" (the constants were not confirmed in Roberts 1968, whose bounds are within 0.2% of the exact Thomas–Fermi energy, or in Tietz 1956). Follow-up (blind QA, 2026-12-29): the same fallback applied at the remaining sites: symbol c_TF^Rob → c_TF^var in `isobaric-perturbation-wigner-and-atomic-rearrangement-comparison`, `isobaric-qbeta-wigner-tfs-conjecture`, `inner-gamma-w-radiative-box-beta-shift-comparison` (.md, and the title and author note in .ts) and the `igw_ctf_roberts` symbol and descriptions in `folio/values/registry.ts` (key and witness path unchanged); "Roberts" dropped in `electroweak-unitarity-triangle-comparison` and `lipkin-nogami-shared-core-qbeta-qalpha-conjecture`; `coupled-qou-beyond-sm-predictive-system-comparison` reworded to name the two variational values, the Fermi-ball value and the Dirac–Schwinger coefficient. The two PREREGISTRATION files keep the old wording as preregistered records.*
 
 **Q83.** Lipkin, Ann. Phys. 9 (1960) 272; Nogami, Phys. Rev. 134 (1964) B313;
 Pradhan–Nogami–Law, Nucl. Phys. A201 (1973) 357, for Lipkin–Nogami number projection:

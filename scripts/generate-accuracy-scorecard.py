@@ -6949,7 +6949,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Differential-$q$ Hecke-minus-Rydberg redshift lever arm | $+{_fmt_fixed(jw_lev, 4)}$ | "
-            f"$\\lvert\\Delta\\alpha/\\alpha\\rvert < 10^{{-5}}${_src('uzan2011')} | $\\delta z_{{\\mathrm{{H}}}}/\\delta z_{{\\mathrm{{B}}}} = {_fmt_fixed(jw_slope, 4)}$ | "
+            f"$\\lvert\\Delta\\alpha/\\alpha\\rvert < 10^{{-5}}$ \\cite[Sec.~3.4]{{uzan2011}} | $\\delta z_{{\\mathrm{{H}}}}/\\delta z_{{\\mathrm{{B}}}} = {_fmt_fixed(jw_slope, 4)}$ | "
             f"{_ref('conditional', 'conditional')} on [three-phase-balmer-cutoff](#conj:three-phase-balmer-cutoff) | {_ref('not compared', 'not-compared')} |"
         ),
         (
