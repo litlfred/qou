@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T00:15:11Z",
- "generatedBy": "preview-index.yml run 52415078853",
+ "generatedAt": "2026-12-29T00:42:34Z",
+ "generatedBy": "preview-index.yml run 52418858072",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-wzqxy9": {
+   "commit": "097afcce8dfc87f0cc5b50fd208b3141180aa01d",
+   "builtAt": "2026-12-29T00:21:11Z",
+   "newPages": 133
+  },
   "claude-jones-prime-power-levels": {
    "commit": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
    "builtAt": "2026-12-29T00:03:41Z",
@@ -99,6 +104,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21460,
+   "title": "Computation chapter closing Volume I: normal forms and confinement levels",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "0b3ee4fce1f949c0e131d38393e0f86f8aa584c9",
+   "branch": "claude/computation-chapter-2026-12-29",
+   "updatedAt": "2026-12-29T00:23:10Z",
+   "createdAt": "2026-12-29T00:23:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
@@ -216,7 +235,8 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
-   }
+   },
+   "preview": "claude-project-thread-wzqxy9"
   },
   {
    "number": 21439,
