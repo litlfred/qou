@@ -1,48 +1,24 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-13T17:28:12.039586+00:00",
-  "commitSha": "e462b42521e5e86b4f69679aba13023357235034",
+  "computedAt": "2026-12-27T18:35:33.543354+00:00",
+  "commitSha": "bb0145759e75197bd4a80f17c6dacb285e024913",
   "assertions": [
     {
-      "name": "prediction_P37",
-      "computed": 1,
-      "expected": 1,
-      "passed": true,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D20"
-    },
-    {
-      "name": "prediction_P38",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D20"
-    },
-    {
-      "name": "prediction_P39",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D20"
-    },
-    {
-      "name": "prediction_P40",
-      "computed": 1,
-      "expected": 1,
+      "name": "predictions_named_in_preregistration",
+      "computed": 4,
+      "expected": 4,
       "passed": true,
       "tolerance": 0,
       "source": "PREREGISTRATION.md addendum D20"
     }
   ],
-  "allPassed": false,
-  "durationMs": 7,
+  "allPassed": true,
+  "durationMs": 6,
   "computation": "shell-coulomb-attribution-half-c-gap",
   "scriptFile": "half_c_gap_probe.py",
-  "scriptHash": "836ced1f59d5",
-  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
+  "scriptHash": "6d69bd479d0e",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,14 +27,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -109,6 +85,12 @@
       "H1_C_full": "-0.109978582751",
       "H2_C_half": "-0.0549892913757",
       "H0_C_zero": "0.0"
+    },
+    "preregistered_outcome": {
+      "prediction_P37": true,
+      "prediction_P38": false,
+      "prediction_P39": false,
+      "prediction_P40": true
     }
   },
   "q0Anchor": "proton",

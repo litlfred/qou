@@ -1,4 +1,5 @@
 {
+ "scriptFile": "isospin_mixing_probe.py",
  "id": "coulomb-isospin-mixing",
  "delta_mev": "0.018985",
  "checks": {

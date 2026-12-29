@@ -18,6 +18,8 @@ coordinates vanishes on a Lie algebra spanned by its brackets.
 
 namespace MathlibExt.ThreeSymmetric
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open LieAlgebra LieModule Module So3 Complex
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]
@@ -123,7 +125,7 @@ theorem exists_equiv_of_triples [Module.Finite ℂ L] (h6 : finrank ℂ L = 6) {
       have b2 := congrFun b 2
       simp only [So3.lie_apply, So3.e] at a1 a2 b2
       have x2 : X.1 2 = 0 := neg_eq_zero.1 (Eq.trans (by simp) a1)
-      have x1 : X.1 1 = 0 := by simpa using a2
+      have x1 : X.1 1 = 0 := by have h := a2; simp at h; exact h
       have x0 : X.1 0 = 0 := neg_eq_zero.1 (Eq.trans (by simp) b2)
       fin_cases i <;> assumption
     rw [k2, map_zero, zero_add] at hX

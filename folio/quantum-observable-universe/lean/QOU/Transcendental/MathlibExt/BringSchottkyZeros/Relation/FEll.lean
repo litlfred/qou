@@ -29,11 +29,11 @@ theorem F_ell {τ : ℂ} (h : 0 < τ.im) (i : Fin 3) :
   obtain ⟨v, hv, b1, b2, b3⟩ := th_ell' (τ := 5 * τ) (by simpa using h)
   constructor
   · rw [F, a1, a2, a3, b1, b2, b3, rels_smul, rels_ell I_sq, F]
-    congr 1
+    refine congrArg (· * _) ?_
     rw [show (v ^ 3 * w) ^ 16 = ((v ^ 2) ^ 4) ^ 6 * ((w ^ 2) ^ 4) ^ 2 by ring, hw, hv]
     simp only [mul_pow, neg_pow I, I_pow_four]; ring
   · rw [F, a1, a2, a3, b1, b2, b3, rels_smul, rels_ell I_sq, F]
-    congr 1
+    refine congrArg (· * _) ?_
     rw [show (w ^ 3 * v) ^ 16 = ((w ^ 2) ^ 4) ^ 6 * ((v ^ 2) ^ 4) ^ 2 by ring, hw, hv]
     simp only [mul_pow, neg_pow I, I_pow_four]; ring
 

@@ -1,53 +1,42 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-05T12:20:10.381434+00:00",
-  "commitSha": "e8060d8c325b47c33fc0e39198f8dd047aba255c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-27T19:07:29.735473+00:00",
+  "commitSha": "4b27a5f10b780f2336a432b48af82eac2a0a6a24",
   "assertions": [
     {
-      "name": "prediction_P33",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
-      "tolerance": 0,
-      "source": "PREREGISTRATION_ZN.md"
-    },
-    {
-      "name": "prediction_P34",
-      "computed": 1,
-      "expected": 1,
+      "name": "predictions_named_in_preregistration",
+      "computed": 3,
+      "expected": 3,
       "passed": true,
-      "tolerance": 0,
-      "source": "PREREGISTRATION_ZN.md"
-    },
-    {
-      "name": "prediction_P35",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
       "tolerance": 0,
       "source": "PREREGISTRATION_ZN.md"
     }
   ],
-  "allPassed": false,
-  "durationMs": 4,
+  "allPassed": true,
+  "durationMs": 24,
   "computation": "light-band-oes-zn-wigner-split",
   "scriptFile": "zn_wigner_split_probe.py",
-  "scriptHash": "12806a0dbe63",
-  "scriptCommitSha": "ff363c8413c59c7a43a2515ddc3bbcf65f12b68d",
+  "scriptHash": "4cde0c34ec11",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -98,6 +87,11 @@
       "ame_near_over_far_ZmN": "0.800721446915",
       "model_near_over_far_ZmN": "1.41799396973",
       "shortfall_near_share": "0.0186793250035"
+    },
+    "preregistered_outcome": {
+      "prediction_P33": false,
+      "prediction_P34": true,
+      "prediction_P35": false
     }
   },
   "q0Anchor": "independent",

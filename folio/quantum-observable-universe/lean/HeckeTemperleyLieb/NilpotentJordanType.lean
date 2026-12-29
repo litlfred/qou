@@ -197,7 +197,7 @@ theorem shift_rank {F : Type} [CommRing F] [Nontrivial F] (μ : YoungDiagram) (j
       · rw [dif_neg hx]; exact (h x hx).symm
   rw [hran, (LinearMap.iInfKerProjEquiv F (fun _ : μ.cells => F) (I := I) (J := Iᶜ)
     disjoint_compl_right (by rw [Set.union_compl_self])).finrank_eq, finrank_fintype_fun_eq_card,
-    sum_colLen, ← Finset.filter_card_add_filter_neg_card_eq_card (s := μ.cells) (fun x => x.2 < j),
+    sum_colLen, ← Finset.card_filter_add_card_filter_not (s := μ.cells) (fun x => x.2 < j),
     add_comm]
   congr 1
   rw [Fintype.card_subtype]

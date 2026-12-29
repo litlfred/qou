@@ -86,14 +86,14 @@ theorem tilt_mean_le (m : C(X, ℝ) →+ ℝ) (hnn : ∀ f : C(X, ℝ), (∀ x, 
   have Epos : ∀ t x, 0 < E t x := fun t x => Real.exp_pos _
   -- the weight is differentiable in `t`
   have hE : ∀ t, HasDerivAt E (E t * h) t := fun t => by
-    have he : ∀ f : C(X, ℝ), NormedSpace.exp ℝ f = expC f := fun f => by
+    have he : ∀ f : C(X, ℝ), NormedSpace.exp f = expC f := fun f => by
       ext x
-      have := NormedSpace.map_exp ℝ (ContinuousMap.evalAlgHom ℝ ℝ x)
+      have := NormedSpace.map_exp (ContinuousMap.evalAlgHom ℝ ℝ x)
         (continuous_eval_const x) f
-      change NormedSpace.exp ℝ f x = Real.exp (f x)
+      change NormedSpace.exp f x = Real.exp (f x)
       rw [Real.exp_eq_exp_ℝ]; exact this
     have h2 := (hasDerivAt_exp_smul_const (𝕂 := ℝ) h t).const_mul (expC S)
-    have h3 : (fun t : ℝ => expC S * NormedSpace.exp ℝ (t • h)) = E := by
+    have h3 : (fun t : ℝ => expC S * NormedSpace.exp (t • h)) = E := by
       funext t; rw [he]; ext x
       change Real.exp (S x) * Real.exp _ = Real.exp _
       rw [← Real.exp_add]; rfl

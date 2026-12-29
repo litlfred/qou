@@ -130,6 +130,7 @@ lemma rotKernel_one (c s : R) (x0 x1 y0 y1 : Bool) :
       obtain rfl : j = 0 := by omega
       exact h⟩
   simp only [rotKernel, this, b2_one]
+  by_cases h : x0 = y0 <;> cases x1 <;> cases y1 <;> simp [h]
 
 lemma permKernel_01 (x0 x1 y0 y1 : Bool) :
     (permKernel (cnotPerm 0 1) (b2 x0 x1) (b2 y0 y1) : R) =

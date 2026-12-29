@@ -38,7 +38,7 @@ theorem exists_pow_fix_of_mapsTo (g : G) (S : Finset X) (hS : ∀ x ∈ S, g •
     | zero => intro x; simp
     | succ n ih =>
       intro x
-      rw [pow_succ', Equiv.Perm.mul_apply, pow_succ', MulAction.mul_smul, ← ih]
+      rw [pow_succ', Equiv.Perm.mul_apply, pow_succ', mul_smul, ← ih]
       rfl
   refine ⟨orderOf σ, (isOfFinOrder_of_finite σ).orderOf_pos, fun x hx => ?_⟩
   have := hpow (orderOf σ) ⟨x, hx⟩

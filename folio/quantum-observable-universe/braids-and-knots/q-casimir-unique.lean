@@ -3,6 +3,9 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 
 /-!
 # QOU.QCasimir.unique_up_to_scalar — uniqueness of the q-Casimir

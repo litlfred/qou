@@ -98,7 +98,7 @@ theorem components_add_le {n : ℕ} (w : BraidWord n) :
           | pred k ih =>
             intro x
             rw [← ih x, ← hw]
-            rw [sub_eq_neg_add, zpow_add, zpow_neg_one, Equiv.Perm.mul_apply, Equiv.Perm.apply_inv_self]
+            rw [sub_eq_neg_add, zpow_add, zpow_neg_one, Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
         have := key k (loIdx c.gen)
         rw [hk] at this
         simp only [loIdx, hiIdx] at this; omega

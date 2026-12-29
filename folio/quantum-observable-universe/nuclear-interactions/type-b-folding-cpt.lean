@@ -244,15 +244,15 @@ open QOU.IwahoriHecke.Generic QOU.Hecke.SymmetricCoxeter CoxeterMatrix
 variable (R : Type*) [CommRing R] (n : ℕ) (h : R)
 
 /-- The Hecke algebra of type `A_{n-1}` with quadratic relation `T_i T_i = h T_i + 1`. -/
-abbrev Alg := H (fun _ => h) (fun _ => (1 : R)) (Aₙ (n - 1))
+abbrev Alg := H (fun _ => h) (fun _ => (1 : R)) (CoxeterMatrix.A (n - 1))
 
 /-- The generators with labels `1, …, n - 1`, and `1` for the other labels. -/
 noncomputable def letter (i : ℕ) : Alg R n h :=
-  if hi : i - 1 < n - 1 then gen (fun _ => h) (fun _ => 1) (Aₙ (n - 1)) ⟨i - 1, hi⟩ else 1
+  if hi : i - 1 < n - 1 then gen (fun _ => h) (fun _ => 1) (CoxeterMatrix.A (n - 1)) ⟨i - 1, hi⟩ else 1
 
 /-- The reversal of the diagram is a symmetry of the Coxeter matrix of type `A`. -/
 theorem isDiagramSymmetry_rev :
-    IsDiagramSymmetry (Aₙ (n - 1)) (fun _ => h) (fun _ => (1 : R)) Fin.revPerm where
+    IsDiagramSymmetry (CoxeterMatrix.A (n - 1)) (fun _ => h) (fun _ => (1 : R)) Fin.revPerm where
   matrix i j := by
     simp only [Fin.revPerm_apply, QOU.Hecke.SymmetricCoxeter.An_val, Fin.val_rev]
     split_ifs <;> first | rfl | omega
@@ -266,7 +266,7 @@ variable {R n h}
 
 /-- A letter with a label in the range. -/
 theorem letter_of_lt {i : ℕ} (hi : i - 1 < n - 1) :
-    letter R n h i = gen (fun _ => h) (fun _ => 1) (Aₙ (n - 1)) ⟨i - 1, hi⟩ :=
+    letter R n h i = gen (fun _ => h) (fun _ => 1) (CoxeterMatrix.A (n - 1)) ⟨i - 1, hi⟩ :=
   dif_pos hi
 
 variable (R n h)
@@ -278,23 +278,23 @@ instance instTypeBFoldingCpt [Nontrivial R] :
       (fun x => theta R n h x = x) (fun x => theta R n h x ≠ x) where
   quadratic i hi hi' := by
     rw [letter_of_lt (by omega)]
-    simpa using T_mul_T R (fun _ => h) (fun _ => (1 : R)) (fun i j => Aₙ (n - 1) i j)
+    simpa using T_mul_T R (fun _ => h) (fun _ => (1 : R)) (fun i j => CoxeterMatrix.A (n - 1) i j)
       ⟨i - 1, by omega⟩
   braid_far i j hi hj hij := by
     rw [letter_of_lt (by omega), letter_of_lt (by omega)]
-    have hb := T_braid R (fun _ => h) (fun _ => (1 : R)) (fun i j => Aₙ (n - 1) i j)
+    have hb := T_braid R (fun _ => h) (fun _ => (1 : R)) (fun i j => CoxeterMatrix.A (n - 1) i j)
       ⟨i - 1, by omega⟩ ⟨j - 1, by omega⟩
-    have e1 : (Aₙ (n - 1)) (⟨i - 1, by omega⟩ : Fin (n - 1)) ⟨j - 1, by omega⟩ = 2 := by
+    have e1 : (CoxeterMatrix.A (n - 1)) (⟨i - 1, by omega⟩ : Fin (n - 1)) ⟨j - 1, by omega⟩ = 2 := by
       rw [QOU.Hecke.SymmetricCoxeter.An_val, if_neg (by simp; omega), if_neg (by simp; omega)]
-    rw [(Aₙ (n - 1)).symmetric ⟨j - 1, by omega⟩, e1] at hb
+    rw [(CoxeterMatrix.A (n - 1)).symmetric ⟨j - 1, by omega⟩, e1] at hb
     simpa using hb
   braid_near i hi hi' := by
     rw [letter_of_lt (by omega), letter_of_lt (by omega)]
-    have hb := T_braid R (fun _ => h) (fun _ => (1 : R)) (fun i j => Aₙ (n - 1) i j)
+    have hb := T_braid R (fun _ => h) (fun _ => (1 : R)) (fun i j => CoxeterMatrix.A (n - 1) i j)
       ⟨i - 1, by omega⟩ ⟨i + 1 - 1, by omega⟩
-    have e1 : (Aₙ (n - 1)) (⟨i - 1, by omega⟩ : Fin (n - 1)) ⟨i + 1 - 1, by omega⟩ = 3 := by
+    have e1 : (CoxeterMatrix.A (n - 1)) (⟨i - 1, by omega⟩ : Fin (n - 1)) ⟨i + 1 - 1, by omega⟩ = 3 := by
       rw [QOU.Hecke.SymmetricCoxeter.An_val, if_neg (by simp; omega), if_pos (by simp; omega)]
-    rw [(Aₙ (n - 1)).symmetric ⟨i + 1 - 1, by omega⟩, e1] at hb
+    rw [(CoxeterMatrix.A (n - 1)).symmetric ⟨i + 1 - 1, by omega⟩, e1] at hb
     simpa [mul_assoc] using hb
   gens_ne i j hi hi' hj hj' hij := by
     rw [letter_of_lt (by omega), letter_of_lt (by omega)]

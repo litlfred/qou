@@ -64,7 +64,7 @@ noncomputable def homeo : Point (Fin 4) ℝ 2 ≃ₜ T.Closed where
     refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
     refine continuousOn_toPt.comp_continuous ?_ fun t =>
       (T.mat_c_pos t.nonneg ((T.Q_mat_pos_iff t.nonneg).2 t.card)).ne'
-    refine continuous_finset_sum _ fun m _ => Continuous.smul ?_ continuous_const
+    refine continuous_finset_sum _ fun m _ => Continuous.fun_smul ?_ continuous_const
     exact (continuous_apply m).comp continuous_induced_dom
   continuous_invFun := by
     refine continuous_induced_rng.2 (continuous_pi fun k => ?_)

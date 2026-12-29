@@ -3,6 +3,7 @@ import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+
 /-!
 # The `𝔤𝔩_n` residues of the KZ system: infinitesimal braid relations and non-resonance
 
@@ -47,7 +48,10 @@ theorem aeval_sub_eq_zero_of_commute {ι : Type*} [Fintype ι] (a : ι → K) (x
     · rw [Set.mem_singleton_iff.1 hv]; exact hxy.eq
     · rw [Set.mem_singleton_iff.1 hu]; exact hxy.eq.symm
     · rw [Set.mem_singleton_iff.1 hu, Set.mem_singleton_iff.1 hv]
-  letI : CommRing (Algebra.adjoin K s) := Algebra.adjoinCommRingOfComm K hs
+  haveI hcomm : IsMulCommutative (Algebra.adjoin K s) :=
+    Algebra.isMulCommutative_adjoin K (fun u hu v hv _ => hs u hu v hv)
+  letI : CommRing (Algebra.adjoin K s) :=
+    { (Algebra.adjoin K s).toRing with mul_comm := fun a b => hcomm.is_comm.comm a b }
   let X' : Algebra.adjoin K s := ⟨x, Algebra.subset_adjoin (by simp [s])⟩
   let Y' : Algebra.adjoin K s := ⟨y, Algebra.subset_adjoin (by simp [s])⟩
   set p : K[X] := ∏ i, (X - C (a i))
@@ -333,8 +337,8 @@ def casimirLeg (i j : Fin m) : TensorMat K m n :=
 theorem casimirLeg_eq_flipP {i j : Fin m} (hij : i ≠ j) :
     casimirLeg K n i j = flipP K n i j := by
   ext x z
-  simp only [casimirLeg, legE, sum_apply, mul_apply, of_apply, permP,
-    permMat, flipP]
+  have hs : ∀ f : Fin n → TensorMat K m n, (∑ a, f a) x z = ∑ a, f a x z := fun f => sum_apply x z _ f
+  simp only [casimirLeg, hs, legE, mul_apply, of_apply, permP, permMat, flipP]
   simp only [mul_ite, mul_one, mul_zero, ite_and]
   simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq, Finset.sum_ite_eq',
     Finset.mem_univ, if_true, Function.update_of_ne hij]

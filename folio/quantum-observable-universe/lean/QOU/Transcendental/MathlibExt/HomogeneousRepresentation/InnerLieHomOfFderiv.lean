@@ -35,13 +35,16 @@ theorem inner_lieHom_of_fderiv {y₀ : Y} (hy : ∀ᵐ y ∂ν, ∃ a : Aˣ, a �
   have : Fact ((2 : ℝ≥0∞) ≠ ∞) := ⟨ENNReal.ofNat_ne_top⟩
   let π := rep Aˣ E ν 2
   -- the one-parameter group `exp(t x)` in the units
-  have hexp (t : ℝ) : NormedSpace.exp ℝ (t • x) * NormedSpace.exp ℝ ((-t) • x) = 1 := by
-    rw [← NormedSpace.exp_add_of_commute ((Commute.refl x).smul_left t |>.smul_right (-t)),
+  have hexp (t : ℝ) : NormedSpace.exp (t • x) * NormedSpace.exp ((-t) • x) = 1 := by
+    have hr : ∀ y : A, y ∈ Metric.eball (0 : A) (NormedSpace.expSeries ℝ A).radius := fun y => by
+      rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _
+    rw [← NormedSpace.exp_add_of_commute_of_mem_ball (𝕂 := ℝ)
+      ((Commute.refl x).smul_left t |>.smul_right (-t)) (hr _) (hr _),
       ← add_smul, add_neg_cancel, zero_smul, NormedSpace.exp_zero]
-  let c : ℝ → Aˣ := fun t => ⟨NormedSpace.exp ℝ (t • x), NormedSpace.exp ℝ ((-t) • x), hexp t, by
+  let c : ℝ → Aˣ := fun t => ⟨NormedSpace.exp (t • x), NormedSpace.exp ((-t) • x), hexp t, by
     simpa using hexp (-t)⟩
   have hd (t : ℝ) := hasDerivAt_exp_smul_const' (𝕂 := ℝ) x t
-  have hc₁ : Continuous fun t : ℝ => NormedSpace.exp ℝ (t • x) :=
+  have hc₁ : Continuous fun t : ℝ => NormedSpace.exp (t • x) :=
     continuous_iff_continuousAt.mpr fun t => (hd t).continuousAt
   have hc : Continuous c := Units.continuous_iff.mpr ⟨hc₁, hc₁.comp continuous_neg⟩
   have hc0 : c 0 = 1 := Units.ext (by simp [c])
@@ -59,10 +62,10 @@ theorem inner_lieHom_of_fderiv {y₀ : Y} (hy : ∀ᵐ y ∂ν, ∃ a : Aˣ, a �
     rwa [map_neg] at h₃
   have h₂ : HasDerivAt (fun s => π (c s) ψ.1) (lieHom π x ψ : Lp E 2 ν) 0 := by
     have h₃ : HasFDerivAt (orbit π ψ.1) (fderiv ℝ (orbit π ψ.1) 1)
-        (NormedSpace.exp ℝ ((0 : ℝ) • x)) := by
+        (NormedSpace.exp ((0 : ℝ) • x)) := by
       rw [zero_smul, NormedSpace.exp_zero]
       simpa using hasFDerivAt_orbit ψ.2 1
-    have h₄ := h₃.comp_hasDerivAt (f := fun s : ℝ => NormedSpace.exp ℝ (s • x)) 0 (hd 0)
+    have h₄ := h₃.comp_hasDerivAt (f := fun s : ℝ => NormedSpace.exp (s • x)) 0 (hd 0)
     rw [zero_smul, NormedSpace.exp_zero, mul_one] at h₄
     rw [coe_lieHom]
     exact h₄.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => (orbit_coe π ψ.1 (c s)).symm)

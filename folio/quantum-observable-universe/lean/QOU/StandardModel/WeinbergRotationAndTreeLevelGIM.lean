@@ -94,7 +94,7 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [DistribMulAction R M]
 
 instance : FunLike (RLinearEnd R M) M M where
   coe f := f.toFun
-  coe_injective' f g h := by
+  coe_injective f g h := by
     cases f
     cases g
     congr

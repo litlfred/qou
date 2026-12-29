@@ -67,7 +67,7 @@ theorem exists_poleChart {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hodd : �
     Finset.sum_congr rfl fun i _ => by rw [Filter.EventuallyEq.fderiv_eq (h.mono fun q hq => congrFun hq i)]
   have hdiff : ∀ y ∈ Ψ.source, axisSq y ≠ 0 → ∀ i, DifferentiableAt ℝ (fun q => W q i) (Ψ y) := fun y hy h i => by
     obtain ⟨β', hβ', -⟩ := hup y hy h
-    exact (((contDiffAt_poleField hψ k hβ' (hσl _ (hCO y hy)) i).differentiableAt le_rfl)).congr_of_eventuallyEq
+    exact (((contDiffAt_poleField hψ k hβ' (hσl _ (hCO y hy)) i).differentiableAt one_ne_zero)).congr_of_eventuallyEq
       ((hWe y hy h β' hβ').mono fun q hq => congrFun hq i)
   have hpull : ∀ y ∈ Ψ.source, axisSq y ≠ 0 → ∀ i, ((fderiv ℝ Ψ y).det : ℂ) * W (Ψ y) i = ∑ j, (fderiv ℝ Ψ y (Pi.single j 1) i : ℂ) * V y j :=
     fun y hy h i => by

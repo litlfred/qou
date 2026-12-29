@@ -65,7 +65,7 @@ theorem braidAction_murphy (h : Skein (s : R) ((s⁻¹ : Rˣ) : R) E) {n : ℕ} 
     braidAction s h n (BraidMonoidTwist.murphy (nb s n) k) =
       BraidMonoidTwist.murphy (h.neg n) k := by
   induction k with
-  | zero => simp [BraidMonoidTwist.murphy]
+  | zero => exact map_one (braidAction s h n)
   | succ k ih =>
     rw [BraidMonoidTwist.murphy, BraidMonoidTwist.murphy, map_mul, map_mul, ih (by omega),
       braidAction_nb s h (by omega)]
@@ -112,7 +112,7 @@ the closure of the idempotent of `λ`. -/
 noncomputable def lukacQ {n : ℕ} {lam : YoungDiagram} (h : Specht.nOf lam = n + 1) (a : R) :
     Annulus hδ :=
   letI := Letters.braided (good hδ)
-  clos (R := R) (braidAction s (skein_E (good hδ)) n (a • eLam R (qs s) h))
+  End.of (clos (R := R) (braidAction s (skein_E (good hδ)) n (a • eLam R (qs s) h)).asHom)
 
 /-- **Lukac's lemma on the closed idempotents.** Let `R` be a commutative ring with units `s` and
 `v`, and let `δ` be the value of a loop, so `(s - s⁻¹) δ = v⁻¹ - v`. For a Young diagram `λ` with at
@@ -139,15 +139,19 @@ theorem lukac_idempotent_meridian {n : ℕ} {lam : YoungDiagram} (h : Specht.nOf
     braidAction_murphy s (skein_E (good hδ)) k (by have := mem_range.mp hk; omega)] at h1
   have h2 := meridian_clos_eigen (skein_E (good hδ)) (loopE (dim_loop (good hδ)))
     (loopE_E (cup_frame (good hδ))) n _ h1
-  refine h2.trans (congrArg (· • _) ?_)
+  refine End.ext (h2.trans (congrArg (· • _) ?_))
   linear_combination (-(v : R)) * sum_content_inv s lam
 
 /-- The loop around the empty picture. -/
 theorem lukac_empty_meridian : merE hδ (1 : Annulus hδ) = δ • (1 : Annulus hδ) := by
   letI := Letters.braided (good hδ)
+  refine End.ext ?_
   change closeR (D := HTr R (T s v δ)) (A := ⟨OSCat.E _ _ _ _⟩) (B := ⟨OSCat.F _ _ _ _⟩)
     (incl.map (cupE v _ _)) (incl.map (ε_ _ _)) (sideL _ (𝟙 (𝟙_ (HTr R (T s v δ))))) = _
-  rw [sideL_id, closeR, id_whiskerRight, Category.id_comp]
+  rw [sideL_id]
+  unfold closeR
+  rw [id_whiskerRight]
+  refine (congrArg (_ ≫ ·) (Category.id_comp _)).trans ?_
   exact incl_loop (loopE (dim_loop (good hδ)))
 
 end QOU.OrientedSkein.OS

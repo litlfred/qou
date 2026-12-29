@@ -33,7 +33,7 @@
   -- Ref: [egno2015] Tensor categories, §3.3 (Frobenius–Perron dimension).
 -/
 import QOU.BraidsAndKnots.FibreRankMinimality
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Nat.Choose.Bounds
 

@@ -24,8 +24,8 @@ theorem norm_mul_sub_one_le (x y : R) :
   rw [e]
   calc ‖(x - 1) * (y - 1) + (x - 1) + (y - 1)‖
       ≤ ‖x - 1‖ * ‖y - 1‖ + ‖x - 1‖ + ‖y - 1‖ := by
-        refine (norm_add_le _ _).trans (add_le_add_right ((norm_add_le _ _).trans
-          (add_le_add_right (norm_mul_le _ _) _)) _)
+        refine (norm_add_le _ _).trans (add_le_add_left ((norm_add_le _ _).trans
+          (add_le_add_left (norm_mul_le _ _) _)) _)
     _ = _ := by ring
 end Banach
 end QOU.KZ.SmallHbar

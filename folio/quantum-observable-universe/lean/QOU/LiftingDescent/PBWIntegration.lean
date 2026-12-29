@@ -59,7 +59,7 @@ def letter (g : Σ i, L i) : SplayAlgebra R A :=
 
 /-- The algebra map `MA G R → T` sending each letter to its image. -/
 def qT : MA (Σ i, L i) R →ₐ[R] SplayAlgebra R A :=
-  MonoidAlgebra.lift R (FreeMonoid (Σ i, L i)) _ (FreeMonoid.lift (letter b))
+  MonoidAlgebra.lift R _ (FreeMonoid (Σ i, L i)) (FreeMonoid.lift (letter b))
 
 theorem qT_ofW_single (g : Σ i, L i) : qT b (ofW [g]) = letter b g := by
   simp [qT, ofW, MonoidAlgebra.lift_single]
@@ -228,8 +228,9 @@ theorem integrationBasis [DecidableEq R] :
       ∀ m, B m = integrationMk _ (qT b (ofW m.val)) := by
   obtain ⟨B, hB⟩ := (model hb1 hblk hμ π hπ).integrationBasis (qT_surjective hb1)
   refine ⟨B.map (intEquiv π.toPoissonStructure).toLinearEquiv, fun m => ?_⟩
-  rw [Module.Basis.map_apply, hB]
+  erw [Module.Basis.map_apply, hB]
   simp [intEquiv, model]
+  exact RingQuot.liftAlgHom_mkAlgHom_apply _ _ _ _
 
 end
 

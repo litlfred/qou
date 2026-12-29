@@ -16,6 +16,7 @@ F16r: the two P-dag premises (pre-registration `f16r_pdag_premises_preregistrati
 Coordinates as in `F12nBDV`/`F16qPdag`. `cbar`, `pdag_of_one_dim` and `lam_real` are restated
 from `f16q_pdag.lean` (#10703), because probe files are standalone.
 -/
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.CategoryTheory.Preadditive.Schur
 import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.CategoryTheory.Monoidal.Linear

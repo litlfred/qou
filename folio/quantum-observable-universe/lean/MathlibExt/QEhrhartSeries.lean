@@ -108,7 +108,7 @@ theorem exists_numerator (hn : 0 < n) {s : Fin n → Fin d → ℤ} (hs : IsVert
     refine sum_mem (S := (ev (ratQ : RatFunc ℚ)).range) fun p _ => mul_mem ?_ ?_
     · rw [ehr, PowerSeries.coeff_mk]; exact weight_integral hn hpos _ _
     · rw [Polynomial.coeff_coe, h2, coeff_map]; exact ⟨_, rfl⟩
-  obtain ⟨N, hN, hdeg⟩ := mem_lifts_and_degree_eq h3
+  obtain ⟨N, hN, hdeg⟩ := exists_degree_eq_of_mem_lifts h3
   exact ⟨N, by rw [natDegree_eq_of_degree_eq hdeg]; exact natDegree_num_lt _ hJ _,
     by rw [hN]; exact h1⟩
 

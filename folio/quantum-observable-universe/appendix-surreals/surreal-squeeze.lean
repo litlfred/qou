@@ -108,7 +108,7 @@ theorem surreal_squeeze_hyperreal (δ : ℝ) (hδ : 0 < δ) :
     Hyperreal.epsilon ^ 3 < (hyperrealStandardEmbedding δ) ^ 2 * Hyperreal.epsilon⁻¹ := by
   simpa only [Ring.inverse_eq_inv'] using surreal_squeeze_nonarchimedean
     hyperrealStandardEmbedding hyperrealStandardEmbedding_strictMono Hyperreal.epsilon_pos
-    Hyperreal.epsilon_pos.ne'.isUnit (fun r hr => Hyperreal.epsilon_lt_pos r hr) δ hδ
+    Hyperreal.epsilon_pos.ne'.isUnit (fun r hr => Hyperreal.epsilon_lt_of_pos hr) δ hδ
 
 /-- **Surreal squeeze.**  In any ordered commutative ring, if `ε` is a unit and a
 positive infinitesimal (`0 < ε < 1`) dominated by the standard-scale deviation

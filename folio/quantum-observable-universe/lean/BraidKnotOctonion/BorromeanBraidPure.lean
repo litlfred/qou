@@ -102,7 +102,7 @@ theorem expSum_append (u v : List SGen) :
   simp [expSum, List.map_append, List.sum_append]
 
 theorem permOf_inv (g : SGen) : permOf g.inv = permOf g := by
-  simp [permOf, SGen.inv]
+  by_cases h : g.idx = 0 <;> simp [permOf, SGen.inv, h]
 
 theorem expSum_inv_single (g : SGen) : expSum [g.inv] = - expSum [g] := by
   cases g with

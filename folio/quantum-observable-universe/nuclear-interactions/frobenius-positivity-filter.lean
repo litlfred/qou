@@ -3,6 +3,9 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `prop:frobenius-positivity-filter` — sign rule and count
 

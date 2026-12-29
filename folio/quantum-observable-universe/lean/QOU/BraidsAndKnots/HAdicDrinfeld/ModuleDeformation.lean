@@ -45,14 +45,14 @@ variable [Algebra ℚ k] [Algebra ℚ A] [IsScalarTower ℚ k A] {D : CasimirDat
 
 /-- **The infinitesimal braiding of `Rep D`**: the action of the invariant tensor `t`. -/
 noncomputable def infBraiding (U : CounitData D) : InfBraiding (Plain D U) where
-  t X Y := casimirHom X Y
+  t X Y := End.of (casimirHom X Y)
   natural f g := hom_ext (map_comm_pairAction f g D.t).symm
   symm X Y := ((QOU.KZ.AssociatorLaws.conj_eq_iff _ _ _).2 (Plain.casimir_symm U X Y).symm).symm
   tensor_left X Y Z := by
     have h23 := Plain.t23_f U 1 X Y Z
     rw [one_smul, one_smul] at h23
-    exact hom_ext ((Plain.casimir_split U X Y Z).trans
-      (congrArg₂ (· + ·) (Plain.t13_f U X Y Z) h23).symm)
+    exact End.ext (hom_ext ((Plain.casimir_split U X Y Z).trans
+      (congrArg₂ (· + ·) (Plain.t13_f U X Y Z) h23).symm))
 
 variable (P : BraidData D)
 
@@ -73,7 +73,7 @@ theorem associator_eq (X Y Z : Plain D P.U) :
 /-- **The braiding of the h-adic Drinfeld category is the deformed braiding.** -/
 theorem braiding_eq (X Y : Plain D P.U) :
     AdmFamily.braid (deformation P) X Y = braiding P.hc P.hE X Y :=
-  Iso.ext (braiding_of_plain P X Y _ (neg_neg _))
+  Iso.ext (braiding_of_plain P X Y _ (congrArg End.asHom (neg_neg _)))
 
 /-- **The h-adic Drinfeld category is the deformation** of the symmetric category `Plain D P.U`:
 the two monoidal structures are equal. -/
@@ -92,15 +92,15 @@ theorem monoidal_eq : monoidal P.toAssocData =
 /-- **The Casimir element is an infinitesimal twist** of `t`. -/
 noncomputable def infTwist {U : CounitData D} (T : TwistData D U) :
     QOU.KZ.AssociatorLaws.InfTwist (infBraiding U) where
-  c X := centralHom T X
+  c X := End.of (centralHom T X)
   natural f := hom_ext (f.comm T.C)
-  tensor X Y := centralHom_tensor T X Y
+  tensor X Y := End.ext (centralHom_tensor T X Y)
 
 /-- **The twist of the h-adic Drinfeld category is the deformed twist.** -/
 theorem twist_eq (M : ℕ) (hEM : P.E = expHalfTrunc M) (T : TwistData D P.U) (X : Plain D P.U) :
     (QOU.KZ.AssociatorLaws.twist ((infTwist T).scale P.c)
       (fun Y => (deformation P).dom ⟨centralHom T Y, rfl⟩) X).hom = twistHom P M T X :=
-  twist_of_plain M hEM T X _ (neg_neg _)
+  twist_of_plain M hEM T X _ (neg_neg (((infTwist T).scale P.c).c X))
 
 end Rep
 

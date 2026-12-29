@@ -1,4 +1,4 @@
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Maxwell
 
 /-!
