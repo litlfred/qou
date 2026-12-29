@@ -3,7 +3,7 @@
 
 Content block [`prop:type-b-fold-not-parity`](type-b-fold-not-parity.md). It replaces the
 retired conjecture `conj:type-b-folding-cpt` (owner card "Replace it, merge when checks pass",
-2026-12-29), which read the diagram fold `θ(σᵢ) = σ_{n-i}` as the parity factor `P` in a
+2026-12-29), which read the diagram fold `θ(σᵢ) = σ_{n-2-i}` (letters σ₀ … σ_{n-2}) as the parity factor `P` in a
 decomposition `CPT = C · P · T`.
 
 Parity is pinned down in the corpus by its profile on letters (block `conj:type-b-folding-cpt`,
