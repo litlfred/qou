@@ -24,7 +24,7 @@ no `sorry`, `#print axioms` gives only `propext, Classical.choice, Quot.sound`.
 | Lean name | Statement |
 |---|---|
 | `log_integral_exp_ge` | Jensen: `⟨g⟩_f ≤ log ∫e^{f+g} − log ∫e^f` |
-| `dressed_ceiling` | `cost(s) ≤ Σ w_i (1 − cos sβ_i) ρ_i`, under a measure-preserving reflection `ℓ ↦ −ℓ`. Gives `P ≤ X_ν ≤ X`. **No sign condition on `w`**: it holds for signed loop weights (spin ½) too. |
+| `dressed_ceiling` | `cost(s) ≤ Σ w_i (1 − cos sβ_i) ρ_i`, under a measure-preserving reflection `ℓ ↦ −ℓ`. Gives `P ≤ X_ν ≤ X`. No sign condition on `w`, but `Σ|w_i|` must converge; for spin ½ at q₀ it does not (spin-½ thread, A₄* rate 6.61 > 5.17), so this does not settle spin ½ at q₀. |
 | `screening_lower` | from the identity `Σ c a² = X + Σ c a G`, `c ≥ 0`: `X ≤ P + √(Σ c G²) √P` |
 | `sqrt_lower` | `X ≤ P + r√P ⇒ X − r√X ≤ P` and `√P ≥ (√(r²+4X) − r)/2` |
 | `bilin_shift` | the completing-the-square identity for a symmetric bilinear form, over a generic commutative ring |
@@ -50,14 +50,15 @@ Both sides are built from dressed quantities; no measured number enters any stat
 
 ## Check on the exact 3×3 grid
 
-`computations/probes/fine_structure_bound/two_sided.py` (float64 sanity check of the
-statements, not a witness). All 20 cases pass. Selected rows:
+`computations/probes/fine_structure_bound/two_sided.py`: mpmath at 30 digits, flux grid
+K = 16, sums over the box |J_k| ≤ 2 (the weight outside the box is printed, 2e-5 to 2e-4 of X,
+and used as the tolerance). Output in `two-sided-output.txt`. All 20 cases pass. Selected rows:
 
 | case | t | lower (R_ν) | P | X_ν | X |
 |---|---|---|---|---|---|
-| δ=4.2 one plaquette | 0.1 | 0.012602 | 0.012603 | 0.012619 | 0.013410 |
-| δ=4.2 one plaquette | 2.0 | 0.004349 | 0.004352 | 0.004422 | 0.013410 |
-| δ=4.2 uniform | 2.0 | 0.004493 | 0.004563 | 0.004640 | 0.015346 |
+| δ=4.2 one plaquette | 0.1 | 0.012601 | 0.012600 | 0.012618 | 0.013408 |
+| δ=4.2 one plaquette | 2.0 | 0.004349 | 0.004352 | 0.004422 | 0.013408 |
+| δ=4.2 uniform | 2.0 | 0.004493 | 0.004563 | 0.004640 | 0.015344 |
 | δ=5.0 uniform | 2.0 | 0.001804 | 0.001815 | 0.001827 | 0.005631 |
 
 So `X_ν` is within 1.6 % of `P` where the bare ceiling `X` is 3× too high, and the lower
