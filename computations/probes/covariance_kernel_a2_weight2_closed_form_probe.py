@@ -28,6 +28,12 @@ PRE-REGISTRATION (committed before any run).
   Expectation: none. H7 covered only blocks with n <= 60, i.e. x + y small.
   Harness fix after a 60-range smoke run, before the H8 run: the slack minimum must skip
   j with f_j = min f, where G_j = min f * Sum w = 0 identically (it reported 0 there).
+  RESULTS: the closed form matches the exact data in all 43 weight-2 blocks with
+  n <= 40. H8 PASS for every admissible (x, y) with x, y <= 2000. The smallest
+  normalised slack is on the edge x = 1 (core with a single 3-gap of 1), j = 5,
+  and falls like y^-6 there (3.3e-10 at y = 58, 2.5e-19 at y = 1999). That
+  normaliser is crude (f spreads by a factor y^2 on that edge), so this says the
+  edge x in {1, 2} needs its own exact treatment in a proof, not that it fails.
 """
 import sys
 from fractions import Fraction

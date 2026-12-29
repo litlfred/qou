@@ -120,3 +120,34 @@ that does not mention logarithms, which is the form a proof can aim at: for a bl
 of weight `w` there are `k(3, w)` partitions (9 at weight 2), and `f_λ / f_κ` is a
 rational function of the abacus bead positions, so weight 2 becomes finitely many
 inequalities between such functions. Bean `qou-ogrk` stays open.
+
+## Addendum 2: weight 2 in closed form
+
+Probe: `computations/probes/covariance_kernel_a2_weight2_closed_form_probe.py` (H8).
+
+Telescoping the beta-set dimension formula over the abacus gives every weight-2 block
+in closed form. A 3-core is fixed by two integers `x, y ≥ 1` with `x ≡ y (mod 3)` and
+`3 ∤ x` (the gaps between the three runner tops); put `z = x + y`. Up to a factor common
+to the block, the nine dimensions are `f_i = 1/P_i` with
+
+| i | `P_i` | i | `P_i` | i | `P_i` |
+|---|---|---|---|---|---|
+| 0 | `18 x(x−3) z(z−3)` | 3 | `18 x(x+3) z(z+3)` | 6 | `9 y(x−3)(x+3) z` |
+| 1 | `18 x y(x+3)(y−3)` | 4 | `18 x y(x−3)(y+3)` | 7 | `9 x y(z−3)(z+3)` |
+| 2 | `18 y z(y+3)(z+3)` | 5 | `18 y z(y−3)(z−3)` | 8 | `9 x z(y−3)(y+3)` |
+
+(absolute values), and the content sums differ by explicit quadratics `D_i`, so
+`w_i = f_i²(D_i − D̄)` with `D̄` the `f²`-weighted mean. The form is the same for both
+residue classes. It matches the exact dimensions and characters in all 43 weight-2
+blocks with `n ≤ 40`.
+
+The structure is that of the A₂ root system: `x, y, x + y` play the roles of the
+positive roots, shifted by `0, ±3`. To leading order the nine points are three
+coincident pairs with `f ∝ y², z², x²` and three mid-points with `f ∝ 2yz, 2xy, 2xz`, and
+`D` is minus the sum of squares of the two labels.
+
+H8: concave order holds at every admissible `(x, y)` with `x, y ≤ 2000` (exact arithmetic).
+The thinnest margin is on the edge `x = 1` (and by symmetry `y = 1`), so a proof
+splits into the generic region `x, y ≥ 4`, where the ordering of the `f_i` is
+governed by polynomial inequalities, and the one-parameter edges `x` or `y ∈ {1, 2}`.
+This is still a finite check; weight 2 is not proved.
