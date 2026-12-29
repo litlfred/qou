@@ -18,12 +18,16 @@
     "papers/quantum-observable-universe/blocks/prop-one-variable-alexander-torus-links"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-threading-link",
+  "cites": [
+    "references/lickorish1997"
+  ],
   "tags": [
     "threading",
     "torus-link",
     "alexander-polynomial",
     "molecular"
   ],
+  "leanRef": "qou:QOU.LinkCarrier.threading_link_alexander_every_item",
   "text": "threading-link-alexander.md",
   "provenance": "authored"
 }
