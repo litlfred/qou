@@ -5,7 +5,7 @@ def ok(m,d):
   if x>=.98: return False
   # terms: walks from one site 2d(2d-1)^(l-2), trace <= r/2, filling <= (l^2/4)(1-1/d), fourth power
   rho=sum(x**l*2*d/(2*d-1)**2/l*(r/2)*(l*l/4*(1-1/d))**4 for l in range(6,3000,2))
-  return rho*2/(.5773*(1-exp(-2*c/3)))<=h**4*r/4
+  return rho*2*3**.5/(1-exp(-2*c/3))<=h**4*r/4
 for d in (2,3,4):
   lo,hi=0,1e6
   for _ in range(60):
