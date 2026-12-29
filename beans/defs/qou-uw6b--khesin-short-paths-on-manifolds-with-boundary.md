@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-29T09:47:23Z
+updated_at: 2026-12-29T09:59:14Z
 parent: qou-5vkl
 ---
 
@@ -164,3 +164,8 @@ InteriorSimplyConnected.lean: simplyConnectedSpace_interiorOpens_of_halfSpace, n
 - For orbits away, the domain measure is nu_S = nu.restrict S (S = orbitsIn g K), but legs leave S. So spread can only be bounded against the full nu: nu_S{..} <= nu{..} <= C nu A, never by C nu_S A.
 - Plan (non-breaking): add Fam2 I nu0 nu m a (nu0 is the domain, nu bounds spread), with abbrev Fam = Fam2 nu nu, so existing files keep compiling. Then generalise the 28 Fam use sites (16 spread consumers) one at a time, and add exists_legs_on (cover of K by balls inside a compact neighbourhood; constant paths off the cover: constant paths have speed 0 and spread C = 1, and they miss curves a.e. by measure_image_eq_zero).
 - Cost: rebuild of the Fam cone; mechanical, no new mathematics.
+
+## 2026-12-29 10:20Z: Fam2 and exists_legs_on landed
+- Fam2 (AeAffine.lean), with Fam := Fam2 nu nu. The ShortPathsClosed cone (986 modules) rebuilds, 0 errors.
+- exists_legs_on (Boundary/LegsOn.lean) gives Fam2 I (nu.restrict N) nu, no CompactSpace.
+- Next: generalise the Fam combinators (FamComp, FamJn, FamRev, FamOff, FamScatter, ...) from Fam to Fam2, then the consumers up to short_limit.
