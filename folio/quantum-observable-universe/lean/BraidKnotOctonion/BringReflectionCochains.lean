@@ -163,6 +163,7 @@ theorem exists_inv_card₂ (h30 : IsUnit (30 : R)) : (∃ w : R, w * 2 = 1) ∧ 
   rw [Fintype.card_prod, Nat.cast_mul, show ((Fintype.card ℤˣ : ℕ) : R) = 2 by simp]
   linear_combination (w * 15 * 2) * hu + h2
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The harmonic `1`-cochains are `[2,1³]⁺ + [2,1³]⁻`**, over every commutative ring in which `210` is a unit. -/
 theorem harmonic_parity (h210 : IsUnit (210 : R)) (r : Fin 7 × Fin 2) :
     Nonempty (splitting.signed.Mult (harmRep₂ R) r ≃ₗ[R] (Fin (mPar r) → R)) := by
