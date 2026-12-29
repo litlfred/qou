@@ -14,7 +14,11 @@
   "kind": "prose",
   "title": "Handedness",
   "cites": [
-    "references/klute2020-mit-8701"
+    "references/klute2020-mit-8701",
+    "references/lee-yang-1956",
+    "references/wu1957parity",
+    "references/sudarshan-marshak1958",
+    "references/feynman-gellmann1958"
   ],
   "text": "sm-wk-handedness.md",
   "provenance": "authored"

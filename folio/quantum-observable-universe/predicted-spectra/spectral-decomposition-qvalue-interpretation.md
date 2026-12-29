@@ -51,7 +51,7 @@ The two degree-$2$ knots correspond to the prime factorisation of the Euler char
 - $\tau(3,4)$ has $s = 4 = 2^2$. This is the **$\mu_2$ branch** of the Kummer tower (even/odd parity).
 - $\tau(2,9)$ has $s = 9 = 3^2$. This is the **$\mu_3$ branch** (threefold symmetry).
 
-The Chinese Remainder Theorem decomposition $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ produces exactly these two independent components. The Rosso--Jones weights are the quantum dimensions of the corresponding Kummer components. $J(\tau(3,4)) > J(\tau(2,9))$ because the $\mu_2$ component (parity) possesses a larger quantum dimension in the degree-$2$ representation ring than the $\mu_3$ component (threefold symmetry).
+The Chinese Remainder Theorem decomposition $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ produces exactly these two independent components. The theorem goes back to a problem of Sun Zi, and Qin Jiushao gave a general method in 1247 \cite{shen1988}. The Rosso--Jones weights are the quantum dimensions of the corresponding Kummer components. $J(\tau(3,4)) > J(\tau(2,9))$ because the $\mu_2$ component (parity) possesses a larger quantum dimension in the degree-$2$ representation ring than the $\mu_3$ component (threefold symmetry).
 
 **Pauli exclusion factor** ($F_{\mathrm{Pauli}}$).
 For magic-number neutron shells ($N \in \{2, 8, 20, 28, 50, 82, 126\}$), the filled shell projects onto the alternating irrep $(1^3)$ via the Young symmetrizer $e_{(1^3)}$:
