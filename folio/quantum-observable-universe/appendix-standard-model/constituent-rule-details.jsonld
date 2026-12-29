@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-braid-depth",
     "papers/quantum-observable-universe/blocks/def-strand-force",
+    "papers/quantum-observable-universe/blocks/def-held-by-a-force",
     "papers/quantum-observable-universe/blocks/def-elementary-strand",
     "papers/quantum-observable-universe/blocks/def-independent-strands",
     "papers/quantum-observable-universe/blocks/prop-independent-strands-meet",
