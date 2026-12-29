@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "one-sided-binder",
+  "title": "Statements quantifying over a meant-to-be-fixed constant (prove False)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-assertion-audits.py --root folio/quantum-observable-universe --audit one-sided-binder",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 10.3,
+  "output_sha256": "c039f49ff3063dfc15ddf65c1b72671b9b7d10e65acbb9fa523b208e17df7a39",
+  "output_head": "33161 Lean files\none-sided-binder: 0 strong, 0 medium, 0 weak",
+  "counts": {
+    "pass": 1
+  }
+}

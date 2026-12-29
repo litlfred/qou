@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "borrowed-name",
+  "title": "Theorems named after an external result they do not prove",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-local-definition-audits.py --root folio/quantum-observable-universe --audit borrowed-name",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 94.8,
+  "output_sha256": "549542aad57f6d4381207359813d4bf1e8ec7b9ff34a882f1319f0aee5a4d5dc",
+  "output_head": "33161 Lean files\nborrowed-name: 340 strong, 136 medium, 2063 weak\n  medium  t2_11_genus  climax-volume-mass/t211-ideal-annihilation.lean:57\n      Seifert; about seifertGenus_T2\n  strong  atomic_braid_crossing_count  knots-particles-confinement/atomic-braid.lean:38\n      the file imports nothing: theorem atomic_braid_crossing_count (Z N : Nat) : ({ Z := Z, N := N } : NeutralAtom).totalStrands = Z + N + Z\n  medium  chebyshev_base  knots-particles-confinement/chebyshev-torus-coefficients.lean:56\n      Chebyshev; about chebyshevTorusCoefficients\n  strong  dtFusion_isRearrangement  knots-particles-confinement/fusion-process.lean:85\n      the file imports nothing: theorem dtFusion_isRearrangement : dtFusion.isRearrangement\n  strong  dtFusion_strands_fifteen  knots-particles-confinement/fusion-process.lean:88\n      the file imports nothing: theorem dtFusion_strands_fifteen : sumBy Subject.strands dtFusion.initial = 15 ∧ sumBy Subject.strands dtFusion.final = 15\n  strong  betaDecay_not_rearrangement  knots-particles-confinement/fusion-process.lean:94\n      the file imports nothing: theorem betaDecay_not_rearrangement : ¬ betaDecay.isRearrangement",
+  "counts": {
+    "warn": 1
+  }
+}

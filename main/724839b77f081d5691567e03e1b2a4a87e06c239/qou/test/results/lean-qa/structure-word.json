@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "structure-word",
+  "title": "Names asserting a structure the declaration lacks",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-assertion-audits.py --root folio/quantum-observable-universe --audit structure-word",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 17.9,
+  "output_sha256": "87c5194adfa9966d616d897255a0bff370977e413f6a204112ef40dd306e30a0",
+  "output_head": "33161 Lean files\nstructure-word: 0 strong, 104 medium, 0 weak\n  medium  mem_maximalIdeal_iff  appendix-surreals/infinitesimal-relaxations-collapse.lean:59\n      `iff`: theorem mem_maximalIdeal_iff (x : finiteSubring (K := K)) : letI\n  medium  signHom_surjective_witness  braids-and-knots/pontryagin-dual-coxeter-character.lean:83\n      `surjective`: theorem signHom_surjective_witness (n : ℕ) (hn : 2 ≤ n) : Equiv.Perm.sign (Equiv.swap (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩) = -1\n  medium  eq_of_eraseCorner_iff  lean/BraidKnotOctonion/QuantumGLHWSpechtId.lean:164\n      `iff`: theorem eq_of_eraseCorner_iff (P Λ : YoungDiagram) (hcard : P.cells.card = Λ.cells.card) (h3 : 3 ≤ P.cells.card) (hPΛ : ∀ p (hp : IsCornerCell P p), ∃ c, ∃ hc : IsCornerCell Λ c, eraseCorner P p hp = \n  medium  Red.unique  lean/BraidKnotOctonion/Topology/PL/Markov/Reduce.lean:101\n      `unique`: theorem Red.unique (hL : NoFlat L) (h : Red L B) (h' : Red L B') : Mk B B'\n  medium  mapsLink_unique  lean/BraidKnotOctonion/Topology/PL/Schoenflies/HomeoDelta.lean:112\n      `unique`: theorem mapsLink_unique (hi : Function.Injective H) (h : MapsLink H L M) (h' : MapsLink H L M') : DeltaEquiv M M'\n  medium  on_iff  lean/BraidKnotOctonion/Topology/PL/Seifert/BandOf.lean:113\n      `iff`: lemma on_iff {v : S.V} (hv : v ∈ S.on M) : ∃ (i : Fin 3) (τ : ℝ), 0 ≤ τ ∧ τ < 1 ∧ S.pos v = pt (c i) (c (i + 1)) τ",
+  "counts": {
+    "warn": 1
+  }
+}

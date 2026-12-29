@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "local-classical",
+  "title": "Local classical use only shrinks (classical tactic, open Classical, Classical.* constants)",
+  "mode": "strict",
+  "because": "owner 2026-11-29 constructive strangler (milestone qou-ifwe, epic qou-4ljd); card 2026-12-05 \"Add Decidable hypotheses\"",
+  "command": "python3 scripts/local-classical-ratchet.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 34.4,
+  "output_sha256": "4bf25172f00118372a1989d6edd427fef197c0ae04236ed25fbe61b8bbbdc644",
+  "output_head": "SHRANK lean/QOU/BraidsAndKnots/HAdicDrinfeld/ExpTrunc.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/BraidsAndKnots/HAdicDrinfeld/ExpTrunc.lean  tactic: 2 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Core/FiltrationDepth.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Core/FiltrationDepth.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Core/OpenProblemChecks.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Core/QLiouville.lean  open: 2 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Core/QLiouville.lean  tactic: 3 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/InformationTheory/CMBFunctor.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Nuclear/SU4FourRowHankelNormalization.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/ToricConicOpt/CollisionBarrier.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/ToricConicOpt/CollisionBarrier.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK mass-endomorphism/quantum-dilogarithm.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK mass-theory/hoefsmit-scattering-pipeline.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nlocal classical uses: 453 in 186 files (baseline 500 in 210); new/grew 0, shrank 31",
+  "counts": {
+    "pass": 1
+  }
+}

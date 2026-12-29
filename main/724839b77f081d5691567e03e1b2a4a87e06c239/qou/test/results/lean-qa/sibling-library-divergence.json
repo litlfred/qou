@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "sibling-library-divergence",
+  "title": "Content-block siblings redeclaring a library name",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-name-audits.py --root folio/quantum-observable-universe --audit block-copy",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 20.6,
+  "output_sha256": "a68c5d57055b525b2f27bb30717fb365a4e28e727cfd029619bbc5cb1c66eb61",
+  "output_head": "33161 Lean files\nblock-copy: 0 strong, 135 medium, 200 weak\n  medium  QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean  appendix-surreals/surreal-squeeze.lean:77\n      library: lean/QOU/BringsSurface/SurrealSqueeze.lean:65 (other text)\n  medium  QOU.AlgebraicSubstrate.surreal_squeeze_hyperreal  appendix-surreals/surreal-squeeze.lean:107\n      library: lean/QOU/BringsSurface/SurrealSqueeze.lean:97 (other text)\n  medium  QOU.AlgebraicSubstrate.surreal_squeeze  appendix-surreals/surreal-squeeze.lean:124\n      library: lean/QOU/BringsSurface/SurrealSqueeze.lean:118 (other text)\n  medium  QOU.Molecular.multipleBond_binding  braids-and-knots/embeddable-knot-operator.lean:34\n      library: lean/QOU/Observations/EmbeddableKnotOperator.lean:84 (def here, theorem there)\n  medium  QOU.BraidsAndKnots.qInt2  braids-and-knots/hoefsmit-binding-amplitude.lean:47\n      library: lean/QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean:36 (other text)\n  medium  QOU.BraidsAndKnots.qInt2  mass-archimedean-realisation/borromean-h4-categorical-derivation.lean:84\n      library: lean/QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean:36 (other text)",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "cited-not-proved",
+  "title": "Cited results stated as hypotheses, not proved (classes with no instance)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-assertion-audits.py --root folio/quantum-observable-universe --audit uninhabited-class",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 25.1,
+  "output_sha256": "805ba6c04aa0fdb41f466f786604d66417fe74fae2be140f883ebf534f1ce326",
+  "output_head": "33161 Lean files\nuninhabited-class: 0 strong, 0 medium, 553 weak",
+  "counts": {
+    "pass": 1
+  }
+}

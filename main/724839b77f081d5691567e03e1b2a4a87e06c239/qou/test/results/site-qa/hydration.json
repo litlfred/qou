@@ -1,0 +1,91 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "hydration",
+  "subject": {
+    "kind": "site",
+    "id": "Pages that do not finish loading in a browser"
+  },
+  "ghPages": "5c52337c07751bb1ee2912f451461d8f2bc9ca3d",
+  "written_at": "2026-12-29T20:33:38Z",
+  "count": 1,
+  "baseline": 1,
+  "state": "same",
+  "counts": {
+    "warn": 1
+  },
+  "criteria": {
+    "hydration": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "cat-harness-tools/index.html",
+          "detail": "still shows \"loading...\""
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "pass",
+      "findings": [
+        "1, baseline 1"
+      ]
+    },
+    "requests for missing files": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "/qou/assets/qa/translation-qa-pages.json",
+          "detail": "asked for by 37 page(s), e.g. en/fothleitner2003-quaternionic-flags/index.html"
+        },
+        {
+          "where": "/qou/assets/todos/index.json",
+          "detail": "asked for by 37 page(s), e.g. en/fothleitner2003-quaternionic-flags/index.html"
+        },
+        {
+          "where": "/qou/en/beans/burndown.json",
+          "detail": "asked for by 1 page(s), e.g. en/beans/index.html"
+        },
+        {
+          "where": "/qou/staging.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/rendered-impact.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/rendered-measured.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/changeset.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/review-brief.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/assets/navbar/rail-a6zsmzf0uk.js",
+          "detail": "asked for by 1 page(s), e.g. cat-harness-tools/index.html"
+        },
+        {
+          "where": "/qou/directory/search-",
+          "detail": "asked for by 1 page(s), e.g. directory/search-index.html"
+        },
+        {
+          "where": "/qou/figures/braid-closure-electron.png",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/lrd-throat.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        }
+      ]
+    }
+  },
+  "pagesOpened": 100,
+  "notJudged": [
+    "cdn.jsdelivr.net"
+  ]
+}

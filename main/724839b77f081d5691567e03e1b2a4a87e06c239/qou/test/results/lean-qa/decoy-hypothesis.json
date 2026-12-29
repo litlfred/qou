@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "decoy-hypothesis",
+  "title": "Decoy hypotheses in carriers",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-shape-audits.py --root folio/quantum-observable-universe --audit decoy-hypothesis",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 10.1,
+  "output_sha256": "ae9f2975dadf07b1ecc532997af2b0d022e340036b43b4b462326c5d6537897b",
+  "output_head": "33161 Lean files\ndecoy-hypothesis: 5 candidates\n  QOUFluidUniverse.observability  lean/QOU/FluidDynamics/qou_ns_in_qou.lean:88\n      proof observability_holds, used by observability_forces_chi\n  KnotParticleGenerationContext.particle_spectrum_generated  lean/QOU/LiftingDescent/KnotParticleGeneration.lean:17\n      proof generation_active, used by impl_knot_particle_generation\n  BraneBoundaryContext.brane_boundary_regular  lean/QOU/LiftingDescent/brane_boundary_structure.lean:37\n      proof boundary_active, used by impl_brane_boundary_structure\n  MassDecompositionCategoricalContext.mass_decomposes  lean/QOU/LiftingDescent/mass_decomposition_categorical.lean:18\n      proof decomposition_active, used by impl_mass_decomposition_categorical\n  WeakEquivInvarianceContext.weak_equiv_invariant  lean/QOU/LiftingDescent/weak_equiv_invariance.lean:20\n      proof invariance_active, used by impl_weak_equiv_invariance",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "measured-literal",
+  "node": "Task_Precision",
+  "title": "Measured-literal value/data-flow audit (warn)",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "warn",
+  "exit_codes": [
+    0,
+    0
+  ],
+  "seconds": 26.4,
+  "output_sha256": "a9359d5a084af85cd3e24df325108740c9edf30e3e3782d472f68653a4e84e3a",
+  "output_head": "measured-literal-audit self-test: OK (21 detector cases + 6 ratchet cases)\nDRAINED computations/nuclear/n47_fcc_two_pion_and_touching_bag_probe.py\nDRAINED computations/standard_model/ckm_full_3gen_jarlskog_probe.py\nDRAINED computations/standard_model/f1_f4_custodial_effective_action_probe.py\nDRAINED computations/standard_model/ftable_master_frontier_probe.py\nDRAINED computations/standard_model/n12_partition_uniqueness_and_parity_probe.py\nSHRANK computations/standard_model/ee_mumu_gamma_z_interference_and_z_lineshape_probe.py MIX 9 -> 6\nSHRANK computations/standard_model/electroweak_precision_mw_and_zwidth_bridge_probe.py MIX 14 -> 3\nSHRANK computations/standard_model/f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py MIX 4 -> 2\nSHRANK computations/standard_model/f26_gravitational_coupling_fefferman_bridge_probe.py MIX 5 -> 1\nSHRANK computations/standard_model/f2_f4_f6_twoloop_unification_and_portal_probe.py MIX 2 -> 0\nSHRANK computations/standard_model/f2_f6_bring_ceiling_and_doublet_seesaw_probe.py MIX 16 -> 10\nSHRANK computations/standard_model/f2_lr_rung_uniqueness_and_scale_id_probe.py MIX 4 -> 3\nSHRANK computations/standard_model/f3_f6_n70_seesaw_mediator_probe.py MIX 8 -> 6",
+  "counts": {
+    "pass": 1
+  }
+}

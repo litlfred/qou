@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "unknown",
+  "reason": "could not run (exit None)",
+  "exit_code": null,
+  "seconds": 600.1,
+  "output_sha256": "caa63adb83758bb50c25355c982ba21dd6e95e6184eb303706d7ef2874075436",
+  "output_head": "timed out after 600 s",
+  "counts": {
+    "unknown": 1
+  }
+}

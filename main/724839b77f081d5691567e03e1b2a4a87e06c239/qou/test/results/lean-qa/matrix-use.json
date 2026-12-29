@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "matrix-use",
+  "title": "Lean Matrix use only shrinks (restate over Module.End; see skills/local/matrix-to-end.md)",
+  "mode": "strict",
+  "because": "owner 2026-12-12: \"change all lean Matrix uses to End() uses where possible\", \"do properly, systematically; part of general strangulation guidance\"",
+  "command": "python3 scripts/matrix-use-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 22.0,
+  "output_sha256": "12e4cf91d5fa8cc36d4f950568fc1f0992e1ee936033f51ab824dd1c4a890293",
+  "output_head": "SHRANK lean/QOU/Nuclear/SU4FourRowHankelNormalization.lean  type: 38 -> 16  (run --shrink to lower the baseline)\nSHRANK lean/QOU/StandardModel/SpinorMinkowski.lean  type: 29 -> 28  (run --shrink to lower the baseline)\nSHRANK lean/QOU/StandardModel/su2_emergence_dagger_unitarity.lean  type: 7 -> 5  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Transcendental/Observations/QCltMarkovJonesRoot.lean  type: 6 -> 1  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Transcendental/Observations/QCltMarkovJonesSymmetric.lean  type: 13 -> 8  (run --shrink to lower the baseline)\nSHRANK lean/ToricConicOpt/ConfinementLayerTower.lean  type: 90 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/ToricConicOpt/SDPDuality.lean  type: 25 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/ToricConicOpt/SymmetryReducedDualCertificate.lean  type: 18 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/TwistedFrobeniusHopf/FrobeniusPositivityPredicate.lean  type: 26 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/TwistedFrobeniusHopf/FrobeniusSchurExpectationCancellation.lean  type: 58 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/TwistedFrobeniusHopf/TwistedAmbidextrousAdjunction.lean  type: 35 -> 0  (run --shrink to lower the baseline)\nSHRANK mass-archimedean-realisation/alpha-k-derivation-procedure.lean  literal: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK mass-archimedean-realisation/alpha-k-derivation-procedure.lean  type: 10 -> 3  (run --shrink to lower the baseline)\nmatrix uses: 18669 in 920 files (baseline 21584 in 1060); new/grew 2, shrank 208",
+  "counts": {
+    "fail": 1
+  }
+}

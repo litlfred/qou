@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "lean-ref",
+  "title": "Names of Lean declarations outside Lean (block lean.ref, glossary, schema, tags) resolve",
+  "mode": "census",
+  "because": "owner 2026-12-03, issue #11069 option A; was only run by site-step.sh",
+  "command": "python3 scripts/lean-ref-check.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 40.3,
+  "output_sha256": "0acdab00c8eaa14820617cd8a332c893bd04d346faea284ae1ef55d4e2fedba2",
+  "output_head": "lean index: 33270 files, 232001 declarations, 7878 namespaces, 32239 modules (source scan, not elaborated)\nkind             decl  duplicate  namespace     module  name-only    missing   external\nblock            2902         61          2         15         18        235         25\nglossary          299         36          1         31          1         26          6\nschema              0          0          0          0          0          0          0\nscene               1          0          0          0          0          0          0\ntag               220          6          3          6          7          5          0\ndoc                 0          0          2          1          0          1          0\nsource tag   resolved  unchecked    missing\ndefined-in        121          0          0\nterm                0          0          0\ncite               56          0          0\nsatisfies           0          0          0\ndata-ref           86          0          0",
+  "counts": {
+    "warn": 1
+  }
+}

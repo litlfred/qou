@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "saddle-exactness",
+  "title": "Saddle locations in exact form (closed form or Z-polynomial + root selector, no numeric location)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: \"anything new comes in gets a QA for non-exact forms\"; milestone qou-sdx0",
+  "command": "python3 scripts/saddle-exactness-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 3.9,
+  "output_sha256": "93e01b12f16bc94e030e4cf1f4a91f74dee305a4be4ac8596388bcc19553835f",
+  "output_head": "[lean] drained: folio/quantum-observable-universe/lean/QCalculus/FaddeevModularDouble.lean  (4 -> 0); --rebaseline to lock in\n[lean] saddle-exactness gate green: 5 files in baseline, 0 new, 0 grown",
+  "counts": {
+    "pass": 1
+  }
+}

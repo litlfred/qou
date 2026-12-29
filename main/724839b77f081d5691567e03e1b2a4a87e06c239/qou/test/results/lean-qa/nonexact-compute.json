@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "nonexact-compute",
+  "title": "Compute in exact form (no new root finders, fits, quadrature, truncations, typed-in floats)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: \"strangle on non0exact is not just saddles, all comptue\"; milestone qou-sdx0",
+  "command": "python3 scripts/nonexact-compute-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 28.9,
+  "output_sha256": "5e53901324603b54254519e437214e72fae1ddfc77ee0891a86c5665b8aff61d",
+  "output_head": "[python] drained 1 (file, cluster) counts; --rebaseline to lock in\n[python] non-exact compute gate RED (milestone qou-sdx0). Produce the value in\n  exact form (closed form, algebraic number, exact rational, closed-form cut),\n  or list it with a reason in scripts/nonexact-compute-exclusions.json.\n  NEW   computations/probes/covariance_kernel_a2_weight2_closed_form_probe.py  {'fit': 2}\n  NEW   computations/probes/covariance_kernel_a2_weight3_probe.py  {'fit': 2}\n[rust] non-exact compute gate green: 39 files in baseline, 0 new, 0 grown\n[lean] non-exact compute gate green: 0 files in baseline, 0 new, 0 grown",
+  "counts": {
+    "fail": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "lp-dual-backend",
+  "node": "Task_LpDual",
+  "title": "Confirm CI solves at 50 dps, not float64",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 0.3,
+  "output_sha256": "10a3ccd3671e694d3d5ebf982581c9149e57b85ed619f501808de5f2d7994d3d",
+  "output_head": "backend='exact-rational-simplex' precision_bits=None\nprimal_obj=0.0000e+00\n/tmp/pubmain/scripts/lp-dual-backend-check.py:32: RuntimeWarning: clarabel-MPFR unavailable \u2014 falling back to the exact rational simplex (backend=\"exact-rational-simplex\"). Build the binary, or set QOU_REQUIRE_CLARABEL=1 to make this an error. Cause: FileNotFoundError('clarabel-operator-selection-lp not found. Build it via\\n  cargo build --release -p hecke-engine --features clarabel-mpfr --bin clarabel-operator-selection-lp\\nor set $QOU_CLARABEL_LP_BIN.')\n  d = solve_operator_selection_lp(t, G, 1.0).to_dict()\nTraceback (most recent call last):\n  File \"/tmp/pubmain/scripts/lp-dual-backend-check.py\", line 35, in <module>\n    assert d.get(\"backend\") == \"clarabel-mpfr\", (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: CI solved with 'exact-rational-simplex' \u2014 the MPFR binary did not take effect, so every witness this job could produce would be f64",
+  "counts": {
+    "fail": 1
+  }
+}
