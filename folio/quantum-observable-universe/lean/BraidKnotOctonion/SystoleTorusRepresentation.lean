@@ -112,7 +112,7 @@ theorem chr_int (n : ℤ) : chr hh (n : ZMod N) = ((h ^ (2 * n) : Kˣ) : K) := b
   have hu : (h ^ 2) ^ N = 1 := Units.ext (by simpa using hh)
   obtain ⟨k, hk⟩ : ∃ k : ℕ, ∃ t : ℤ, n = k + N * t :=
     ⟨(n % N).toNat, n / N, by
-      rw [Int.toNat_of_nonneg (Int.emod_nonneg _ (by exact_mod_cast NeZero.ne N))]; exact (Int.emod_add_ediv n N).symm⟩
+      rw [Int.toNat_of_nonneg (Int.emod_nonneg _ (by exact_mod_cast NeZero.ne N))]; exact (Int.emod_add_mul_ediv n N).symm⟩
   obtain ⟨t, rfl⟩ := hk
   have : ((k + N * t : ℤ) : ZMod N) = (k : ZMod N) := by push_cast; simp
   rw [this, chr, AddChar.zmodChar_apply', mul_add, zpow_add, show 2 * ((N : ℤ) * t) = ((2 * N : ℕ) : ℤ) * t by push_cast; ring,
