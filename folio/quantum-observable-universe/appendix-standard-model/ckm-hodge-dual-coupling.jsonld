@@ -38,7 +38,7 @@
     "brings-surface",
     "hodge"
   ],
-  "leanRef": "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.VacuumMirrorCouplingPremise",
+  "leanRef": "qou:QOU.StandardModel.CkmMirrorNullLine.VacuumOrientationReversalPremise",
   "text": "ckm-hodge-dual-coupling.md",
   "leanSource": "ckm-hodge-dual-coupling.lean",
   "provenance": "authored"

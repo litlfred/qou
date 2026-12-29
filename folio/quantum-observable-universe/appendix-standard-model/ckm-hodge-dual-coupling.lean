@@ -5,6 +5,7 @@ Released under CC BY 4.0 license as described in the file LICENSE.
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.StandardModel.CkmVacuumMirrorDeck
+import QOU.StandardModel.CkmMirrorNullLine
 
 set_option autoImplicit false
 
@@ -119,5 +120,22 @@ theorem conj_ckm_hodge_dual_coupling_bridge_two {R : Type*} [CommRing R] (s u r 
     CkmVacuumMirrorDeck.deformed_cup_not_congruent_to_intersection s c X,
     CkmVacuumMirrorDeck.transpose_vacuumE_eq s u hus,
     CkmVacuumMirrorDeck.multJ_pulls_to_deck s u r hus⟩
+
+/-- **The premise as stated (no holomorphy) and what it gives** (owner card 2026-12-29). The block's
+premise is `VacuumOrientationReversalPremise`. It gives the CKM phase shape, the earlier premise
+implies it, and it is strictly weaker. -/
+theorem conj_ckm_hodge_dual_coupling_orientation_reversal {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (s : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R)
+    [CkmMirrorNullLine.VacuumOrientationReversalPremise s X cu12 cu23 yd12 yd23 phid
+      w12 w23 z12 z23] :
+    X.e11 = 0 ∧
+    w12 = ⟨0, X.e21 * cu12 * phid⟩ ∧ 0 < X.e21 * cu12 * phid ∧
+    w23 = ⟨0, X.e21 * cu23 * phid⟩ ∧
+    z12 = ⟨yd12 * phid, 0⟩ ∧ 0 < yd12 * phid ∧
+    z23 = ⟨yd23 * phid, 0⟩ ∧ 0 < yd23 * phid :=
+  CkmMirrorNullLine.vacuum_orientation_reversal_gives_phase_shape s X cu12 cu23 yd12 yd23 phid
+    w12 w23 z12 z23
+
 
 end QOU.StandardModel.CkmHodgeDualCouplingBlock
