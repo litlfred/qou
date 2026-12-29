@@ -38,7 +38,8 @@ theorem push_eq_of_Φ_eq {f g : C.F} {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w
   obtain ⟨σ', t', ht', hΦ', -, -, hA'⟩ := C.bd_point g hw1
   funext v
   rw [hA, hA']
-  exact C.sk_eq_of_π ht ht' (hΦ.symm.trans (h.trans hΦ')) v
+  exact segWeight_eq_of_apply_eq (fun σ => apply_zero_ne_apply_one_of_injOn (C.injOn σ)) C.meet ht ht'
+    (hΦ.symm.trans (h.trans hΦ')) v
 
 end CellStructure
 

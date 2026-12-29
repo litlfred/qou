@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import QOU.Transcendental.MathlibExt.Rado.Fan.RoundDivEq
+import QOU.Transcendental.MathlibExt.Rado.Fan.NormAngleMul
+import MathlibExt.Rado.FloorRound
 import QOU.Transcendental.MathlibExt.Rado.Fan.AlphaPos
 
 /-!

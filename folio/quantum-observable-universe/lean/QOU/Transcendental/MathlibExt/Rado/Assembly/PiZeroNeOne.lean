@@ -2,13 +2,17 @@
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
 import QOU.Transcendental.MathlibExt.Rado.Assembly.PushInjective
+import MathlibExt.Rado.SegmentWeights
 
 /-!
-# From a cell structure to a triangulation: `π_zero_ne_one`
+# From a cell structure to a triangulation: segment coordinates `sk`
 
-One step of `QOU.Transcendental.MathlibExt.Rado.Assembly`.
-
-Archimedean step: T3 `π_zero_ne_one`
+One step of `QOU.Transcendental.MathlibExt.Rado.Assembly`. It holds only the definition `sk`:
+the barycentric weights `MathlibExt.Rado.segWeight` of the family of segments `C.π`. Their
+lemmas use no analysis and are stated over any ring in `MathlibExt.Rado.SegmentWeights`
+(`segWeight_start`, `segWeight_end`, `segWeight_of_end`, `segWeight_eq_of_apply_eq`,
+`apply_eq_of_segWeight`); the two ends of a segment differ by
+`apply_zero_ne_apply_one_of_injOn (C.injOn σ)`.
 -/
 
 namespace MathlibExt.Rado
@@ -26,11 +30,7 @@ variable [DecidableEq X]
 /-! ### Segment coordinates -/
 
 /-- The barycentric weights of the point `π σ t` of a segment, as a function on points. -/
-noncomputable def sk (σ : C.S) (t : ℝ) (x : X) : ℝ :=
-  (if x = C.π σ 0 then 1 - t else 0) + (if x = C.π σ 1 then t else 0)
-
-theorem π_zero_ne_one (σ : C.S) : C.π σ 0 ≠ C.π σ 1 := fun h =>
-  zero_ne_one (C.injOn σ ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ h)
+noncomputable def sk (σ : C.S) (t : ℝ) (x : X) : ℝ := segWeight C.π σ t x
 
 end CellStructure
 

@@ -37,7 +37,8 @@ theorem Φ_eq_of_push_eq {f g : C.F} {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w
   obtain ⟨σ, t, ht, hΦ, h0, h1, hA⟩ := C.bd_point f hz1
   obtain ⟨σ', t', ht', hΦ', h0', h1', hA'⟩ := C.bd_point g hw1
   rw [hΦ, hΦ']
-  refine C.π_eq_of_sk ht ht' fun x hx => ?_
+  refine apply_eq_of_segWeight (fun σ => apply_zero_ne_apply_one_of_injOn (C.injOn σ)) C.nomulti ht ht'
+    fun x hx => ?_
   have hxv : x ∈ C.verts := by
     rcases hx with rfl | rfl | rfl | rfl
     exacts [h0, h1, h0', h1']

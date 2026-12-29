@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import QOU.Transcendental.MathlibExt.Rado.Generic.CountableBadRadii
+import QOU.Transcendental.MathlibExt.Rado.Generic.FiniteLevelOfNotRat
 
 /-!
 # Generic radii: circles that meet a fixed analytic curve finitely often: `exists_mem_Ioo_notMem_of_countable`
