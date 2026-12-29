@@ -329,6 +329,7 @@ export default chapter({
         "electroweak-higgs-torus-link-triplet-table1-data",
         "electroweak-higgs-torus-link-triplet-table2-data",
         "electroweak-higgs-torus-link-triplet-table3-data",
+        "electroweak-triplet-carrier-details",
         "higgs-vacuum-residual-idempotent",
         "higgs-bidoublet-vacuum",
         "higgs-doublet-one-strand",
