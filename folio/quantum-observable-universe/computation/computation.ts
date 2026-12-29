@@ -32,6 +32,8 @@ export default chapter({
         "crystal-reduction-readings-proof",
         "sigma-power-connector-monodromy",
         "sigma-power-connector-monodromy-proof",
+        "hecke-word-length-functional",
+        "hecke-word-length-functional-proof",
       ],
     }),
     section({

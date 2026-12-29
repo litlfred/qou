@@ -19,6 +19,7 @@ export default theorem({
   uses: [
     "unital-groebner-bases:thm:ugb-main",
     "prop:nuclear-groebner-reduction",
+    "prop:hecke-word-length-functional",
     "def:habiro-ring",
     "def:archimedean-realization-functor",
   ],
