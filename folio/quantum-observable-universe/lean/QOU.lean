@@ -17999,6 +17999,7 @@ import BraidKnotOctonion.TorusKnotColouredJones.TorusSwap
 import QOU.BraidsAndKnots.GenBraid.TorusKnotTypes
 import QOU.BraidsAndKnots.GenBraid.TorusKnotCount
 import QOU.BraidsAndKnots.MarkovTraceAmbient
+import QOU.EightfoldWay.TorusGenusIndexKnots
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem
