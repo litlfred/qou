@@ -12,7 +12,7 @@
   ],
   "label": "conj:wigner-axiom",
   "kind": "conjecture",
-  "title": "The Wigner axiom: a one-dimensional classical-limit obstruction",
+  "title": "The Wigner–Euler conjecture: a one-dimensional classical-limit obstruction",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-classical-limit-obstruction",
     "papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic",

@@ -6,14 +6,14 @@ import MathlibExt.VacuumAlgebra
 import MathlibExt.QuantumPlaneNoetherian
 
 /-!
-# Axiom 3(b) at rank two: the off-diagonal vacuum algebra is Noetherian
+# Axiom N0 at rank two: the off-diagonal vacuum algebra is Noetherian
 
 For the rank-two off-diagonal coform `w = a • e₀ ⊗ e₁ + b • e₁ ⊗ e₀` with `a`, `b` units of
 `R`, the vacuum algebra `Vac R w = T(R²)/(w)` is the quantum plane
 `R⟨u, v⟩/(u v − q v u)` with `q = −a⁻¹ b` (`vacEquiv`). The quantum plane is left and right
 Noetherian over a commutative Noetherian ring (`QuantumPlane.isNoetherianRing`,
 `QuantumPlane.isNoetherianRing_op`, skew Hilbert basis theorem), so `Vac R w` satisfies
-condition 3(b) of the quantum-observable-universe axioms (`isNoetherianAlg_offDiag`). The
+axiom N0 of the quantum-observable-universe axioms (`isNoetherianAlg_offDiag`). The
 self-dual loop sign `a = A`, `b = −A⁻¹` gives `q = A⁻²`.
 
 Ring-first: `R` any commutative Noetherian ring, `a`, `b` units. No field, no real numbers,
@@ -99,7 +99,7 @@ noncomputable def vacEquiv (a b : Rˣ) :
     Vac R (offDiag R a b) ≃ₐ[R] QPlane ((offDiagQ R a b : Rˣ) : R) :=
   AlgEquiv.ofAlgHom (ofVac a b) (toVac a b) (ofVac_toVac a b) (toVac_ofVac a b)
 
-/-- **Axiom 3(b) at rank two.** For units `a`, `b` of a commutative Noetherian ring `R`, the
+/-- **Axiom N0 at rank two.** For units `a`, `b` of a commutative Noetherian ring `R`, the
 vacuum algebra of `a • e₀ ⊗ e₁ + b • e₁ ⊗ e₀` is left and right Noetherian. -/
 theorem isNoetherianAlg_offDiag [IsNoetherianRing R] (a b : Rˣ) :
     IsNoetherianAlg (Vac R (offDiag R a b)) := by

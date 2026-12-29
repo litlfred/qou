@@ -1,0 +1,93 @@
+# qou-ogrk: the A2 covariance splits over the 3-blocks of S_n
+
+**Date:** 2026-12-29. **Bean:** qou-ogrk (A2 leg of the covariance-kernel epic qou-x631).
+**Probe:** [`computations/probes/covariance_kernel_a2_ln_ribbon_peeling_probe.py`](../../computations/probes/covariance_kernel_a2_ln_ribbon_peeling_probe.py).
+Hypothesis H was committed in `1517cd13c7` before any run; H2 was committed after the H result
+and before any H2 run; H3 (the range n = 41..60) was committed before any run past n = 40.
+**Result:** H FAILS (scope a). H2 PASSES for n ≤ 40 and H3 PASSES for n = 41..60: on every
+3-block of S_n, n ≤ 60, the block's share of the covariance is strictly negative. The weight-1
+case is **proved** below for every n. Blocks of weight ≥ 2 are open. A2 stays open (rule 13a).
+
+## The quantity and the identity
+
+$\omega_3 = \sum_\square c(\square)^2 - \binom n2 = |C_3|\,\chi^\lambda(3\text{-cycle})/f^\lambda$, with
+$|C_3| = n(n-1)(n-2)/3$. Under Plancherel measure $f_\lambda^2/n!$,
+
+$$\mathrm{Cov}(\ln f, \omega_3) = \frac{|C_3|}{n!}\sum_{\lambda \vdash n} f_\lambda\,\chi^\lambda(3\text{-cycle})\,\ln f_\lambda .$$
+
+Murnaghan–Nakayama gives $\chi^\lambda(3\text{-cycle}) = \sum (-1)^{\mathrm{ht}(\lambda/\mu)} f_\mu$ over the
+$\mu$ with $\lambda/\mu$ a 3-ribbon. Every such $\mu$ has the same 3-core as $\lambda$. So the sum
+splits by 3-core $\kappa$, that is by 3-block of $S_n$ (Nakayama's conjecture, James 1978):
+
+$$\mathrm{Cov}(\ln f, \omega_3) = \frac{|C_3|}{n!}\sum_{\kappa} S(\kappa),\qquad
+S(\kappa) = \sum_{\lambda \in B_\kappa} f_\lambda\,\chi^\lambda(3\text{-cycle})\,\ln f_\lambda .$$
+
+Within one block $\sum_{\lambda\in B_\kappa} f_\lambda\chi^\lambda(3\text{-cycle}) = 0$ (block orthogonality:
+the identity is 3-regular and a 3-cycle is 3-singular). So $S(\kappa)$ does not change when
+$\ln f$ is shifted by a constant, and A2 follows from $S(\kappa)\le 0$ for every block.
+
+The probe checks the identity against the corpus's $-A(n) = -\sum_v \nu_v\ln v$ at every
+n = 6..20 (all agree).
+
+## Exact evaluation
+
+Every $f_\lambda$ divides $n!$, so $\ln f_\lambda = \sum_{p\le n} v_p(f_\lambda)\ln p$ and each
+$S(\kappa)$ equals $\sum_p c_p \ln p$ with integer $c_p$. Its sign needs only rational enclosures
+of $\ln p$ for the primes $p \le n$. $S(\kappa) = 0$ exactly iff every $c_p = 0$, since the
+$\ln p$ are linearly independent over $\mathbb Q$. No float, no mpmath. A slower evaluator
+(rational enclosures of each $\ln(f_\lambda/f_\mu)$) gives the same counts at every n ≤ 30.
+
+## Results
+
+| test | statement | result |
+|---|---|---|
+| H | $B(\mu) = \sum_{\lambda/\mu\ \text{3-ribbon}} (-1)^{\mathrm{ht}} f_\lambda \ln f_\lambda \le 0$ for every $\mu \vdash n-3$ | **FAIL**, first at $\mu = (3,2,1)$ (n = 9); 2217 of 21637 cores fail at n = 40 |
+| H2 | $S(\kappa) \le 0$ for every 3-core $\kappa$, n ≤ 40 | **PASS**, every block strictly negative |
+| H3 | the same for n = 41..60 | **PASS**, every block strictly negative; 59911 of 614154 cores fail H at n = 60 |
+
+H fails exactly as predicted: route 4 of the 2026-11-24 synthesis (the same peeling with weights
+$f_\lambda^2$) failed on the same core $(3,2,1)$. The per-core sign is wrong, but the
+failures cancel inside each block, at every n tested.
+
+As a by-product, A2 itself ($\mathrm{Cov} < 0$) is now checked exactly to n = 60 (it was to 48).
+
+## Proof for blocks of weight 1
+
+Let $\kappa$ be a 3-core and $B_\kappa$ the block of $S_{|\kappa|+3}$. It has three partitions,
+$\kappa$ plus one 3-hook. **Their leg lengths are 0, 1 and 2, one each.** On the 3-abacus of $\kappa$
+let runner $r$ carry $N_r$ beads. The hook added on runner $r$ moves its last bead down one
+level, and its leg length counts the beads it passes: the runners $r'>r$ with $N_{r'}\ge N_r$ and
+the runners $r'<r$ with $N_{r'}\ge N_r+1$. That is the number of runners above $r$ in the strict
+order "more beads, ties broken by larger index", so the three leg lengths are 0, 1, 2. (James and
+Kerber, Ch. 2, state the general case: the $p$ hooks have leg lengths $0,\dots,p-1$.)
+
+So $\chi^{\lambda_\ell}(3\text{-cycle}) = (-1)^\ell f_\kappa$ for $\ell = 0,1,2$, and block
+orthogonality gives $f_{\lambda_1} = f_{\lambda_0} + f_{\lambda_2}$. Writing $a = f_{\lambda_0}$,
+$c = f_{\lambda_2}$:
+
+$$S(\kappa) = f_\kappa\big(a\ln a + c\ln c - (a+c)\ln(a+c)\big)
+= -f_\kappa\big(a\ln\tfrac{a+c}{a} + c\ln\tfrac{a+c}{c}\big) < 0 .$$
+
+This is the binary entropy of the split $a : c$, times $-(a+c)f_\kappa$. Example: $\kappa=(4,2)$,
+$n=9$: $f = 27, 216, 189$ with leg lengths 0, 1, 2, and $216 = 27 + 189$.
+
+## What is open
+
+Blocks of weight $w\ge 2$. The weight-1 proof uses that the block is a line of three
+characters (its Brauer tree). For $w\ge2$ the per-core terms $B(\mu)$ have mixed signs and cancel
+only in the block total. Two leads, neither tried here:
+
+1. **Scopes / Chuang–Rouquier.** All 3-blocks of a given weight are derived equivalent, and
+   Scopes' $[w:k]$-pairs give explicit bijections with the same decomposition matrix. If
+   $S(\kappa)$ can be compared across a Scopes pair, the claim reduces to finitely many cores
+   per weight. Not in `library/`.
+2. **The 3-quotient.** Removing a 3-ribbon from $\lambda$ removes one box from one component of
+   its 3-quotient. Writing $S(\kappa)$ over 3-quotients would turn it into a sum over
+   $w$-box multipartitions, with signs from the abacus.
+
+## Literature
+
+Murnaghan–Nakayama and the abacus: `james1984representation` (James–Kerber). Blocks of $S_n$ by
+$p$-cores: `james1978`. No held paper (library: arXiv 1105.0091, 0911.1038, 1402.4615, 1009.4034,
+math/0305423) treats a covariance of $\ln f$ with a character, or a block decomposition of one;
+the 2026-12-26 audit records that Bufetov 1001.4275 and Bogachev–Su treat $\ln f$ alone.

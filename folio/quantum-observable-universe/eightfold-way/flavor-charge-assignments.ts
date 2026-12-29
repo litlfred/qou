@@ -22,6 +22,7 @@ export default remark({
   uses: [
     "prop:a2-from-three-strands",
     "def:coulomb-charge",
+    "def:nuclear-isospin",
     "conj:sm-hypercharge-invariant",
     "ident:electroweak-higgs-torus-link-triplet",
   ],

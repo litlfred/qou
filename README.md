@@ -218,9 +218,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1721 | 1701 | **1701 sorry-free (98.8%)** |
-| | Conjectures (open) | 254 | 217 | **171 class-axiomatised (67.3%)** |
-| | Definitions | 374 | 368 | — |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1728 | 1708 | **1708 sorry-free (98.8%)** |
+| | Conjectures (open) | 253 | 216 | **170 class-axiomatised (67.2%)** |
+| | Definitions | 375 | 369 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -836,6 +836,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.InvMonomialDet` | `InvMonomialDet.lean` |
 | `MathlibExt.InvolutionNumbers` | `InvolutionNumbers.lean` |
 | `MathlibExt.InvolutionPairTrace` | `InvolutionPairTrace.lean` |
+| `MathlibExt.IsometryMonomials` | `IsometryMonomials.lean` |
 | `MathlibExt.JacobiTripleProduct` | `JacobiTripleProduct.lean` |
 | `MathlibExt.JetModuleSplitting` | `JetModuleSplitting.lean` |
 | `MathlibExt.JetProlongationTheorem` | `JetProlongationTheorem.lean` |
@@ -1058,6 +1059,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.OrderPolytopeNewtonPolygon` | `OrderPolytopeNewtonPolygon.lean` |
 | `MathlibExt.OrderPolytopeQEhrhart` | `OrderPolytopeQEhrhart.lean` |
 | `MathlibExt.OrderPolytopeQVolume` | `OrderPolytopeQVolume.lean` |
+| `MathlibExt.OrdinalNaturalOps` | `OrdinalNaturalOps.lean` |
 | `MathlibExt.OreExtensionNoetherian` | `OreExtensionNoetherian.lean` |
 | `MathlibExt.Orientability` | `Orientability.lean` |
 | `MathlibExt.OrientationOfSection` | `OrientationOfSection.lean` |
@@ -1357,6 +1359,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SignedMonomialSeries` | `SignedMonomialSeries.lean` |
 | `MathlibExt.SignFlipResidue` | `SignFlipResidue.lean` |
 | `MathlibExt.SignProdComm` | `SignProdComm.lean` |
+| `MathlibExt.SimplexCoordinates` | `SimplexCoordinates.lean` |
 | `MathlibExt.SimplexLift` | `SimplexLift.lean` |
 | `MathlibExt.SimplexQEhrhartSeries` | `SimplexQEhrhartSeries.lean` |
 | `MathlibExt.SimplicialAttach` | `SimplicialAttach.lean` |
@@ -1553,7 +1556,10 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ThreeSymmetricUnique` | `ThreeSymmetricUnique.lean` |
 | `MathlibExt.ThreeTermForm` | `ThreeTermForm.lean` |
 | `MathlibExt.TiltDerivativeCovariance` | `TiltDerivativeCovariance.lean` |
+| `MathlibExt.TimeDifference` | `TimeDifference.lean` |
 | `MathlibExt.TimeSlots` | `TimeSlots.lean` |
+| `MathlibExt.TimeSymmetricPairing` | `TimeSymmetricPairing.lean` |
+| `MathlibExt.TopologicalSimplexMaps` | `TopologicalSimplexMaps.lean` |
 | `MathlibExt.TorsionFreeCoordinates` | `TorsionFreeCoordinates.lean` |
 | `MathlibExt.TorsionFreeDependence` | `TorsionFreeDependence.lean` |
 | `MathlibExt.TorsionGeneratedToTorsionFree` | `TorsionGeneratedToTorsionFree.lean` |
@@ -1749,7 +1755,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumSixJ.*` | `16 files` |
 | `MathlibExt.QuantumSL2.*` | `19 files` |
 | `MathlibExt.QuantumTensorSquare.*` | `6 files` |
-| `MathlibExt.Rado.*` | `2 files` |
+| `MathlibExt.Rado.*` | `5 files` |
 | `MathlibExt.RepresentationTheory.*` | `1 files` |
 | `MathlibExt.ReversibleGates.*` | `6 files` |
 | `MathlibExt.RigidDual.*` | `18 files` |
