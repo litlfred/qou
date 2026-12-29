@@ -215,3 +215,16 @@ L(x) = ∏_{k<N} [[b(qᵏx), c(qᵏx)], [1, 0]] is the loop matrix around μ_N, 
   with a period-8 Gauss-sum-like oscillation, so these bounds are true in experiment.
 - Ruled out as direct routes: single-sum q-binomial closed forms, q-Zeilberger (circular), the double sum (termwise e^{0.63N}),
   and termwise bounds on transfer products (e^{0.3N}).
+
+## Dec 29: quantum-modularity route: literature check
+
+- No published result gives polynomial growth of S_N = Σ(ζ;ζ)_n², or quantum modularity of G(q) = Σ(q)_n².
+  Checked: Zagier (Topology 2001; Kontsevich F only); Hikami math/0303250, math-ph/0305039; BOPR 2012;
+  Bringmann–Folsom–Rhoades; Hikami–Lovejoy U-series; Folsom–Pratt–Solomon–Tawfeek 2021; Li–Ngo–Rhoades 1311.3044;
+  Gupta 2002.00447; Bettin–Drappeau 1905.02045 (quantum modularity of hyperbolic knots, mainly 4₁).
+- Observation (exact): (ζ;ζ)_n = (−1)^n ζ^{n(n+1)/2} conj(ζ;ζ)_n, so S_N = Σ_n (−1)^n ζ^{n(n+1)/2} |(ζ;ζ)_n|².
+  This is the 4₁ Kashaev sum Σ|(ζ;ζ)_n|² (exponential growth, rate Vol(4₁)/2π) twisted by a quadratic phase.
+  The phase cuts the growth from exponential to polynomial (numerically S ≈ K²/N ≈ i N² along N ≡ 0 mod 24).
+  The same mechanism is at work in the 5₂ sum itself. Bettin–Drappeau's 4₁ reciprocity concerns the untwisted sum, so it does not apply.
+- Hence there is no cited analytic step to record. Using this route would require proving a new theorem: quantum modularity, or a reciprocity
+  formula, for the twisted 4₁ sum. That is research, not a citation.
