@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T22:44:51Z",
- "generatedBy": "preview-index.yml run 52629857256",
+ "generatedAt": "2026-12-29T22:55:42Z",
+ "generatedBy": "preview-index.yml run 52631641048",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -111,12 +111,12 @@
  "prs": [
   {
    "number": 21627,
-   "title": "MEQOU split step 2: cut 108 uncited cross-volume uses links",
+   "title": "MEQOU split step 2: detangle the volumes (108 links cut, 51 blocks moved, 198 to 47 forward)",
    "stage": "ready",
    "labels": [],
-   "head": "b28474413319c2bf419ce51f4e2ffa51d271e8ea",
+   "head": "5ec15c5915e5c6477ddc5c5e5563fd679bbcf144",
    "branch": "claude/meqou-detangle-2026-12-29",
-   "updatedAt": "2026-12-29T22:44:21Z",
+   "updatedAt": "2026-12-29T22:49:39Z",
    "createdAt": "2026-12-29T22:14:16Z",
    "author": "litlfred",
    "thread": {
@@ -129,9 +129,9 @@
    "title": "Move closed-access index to an annex; sync active-choice count; strip register history",
    "stage": "ready",
    "labels": [],
-   "head": "43a30c1726176e1078535d127974267e391bf0b8",
+   "head": "f877bc27ddba83e4eebc04d8962cb75c04b213fe",
    "branch": "claude/project-thread-m30nuh",
-   "updatedAt": "2026-12-29T22:44:07Z",
+   "updatedAt": "2026-12-29T22:49:17Z",
    "createdAt": "2026-12-29T22:44:05Z",
    "author": "litlfred",
    "thread": {
