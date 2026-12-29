@@ -52,3 +52,5 @@ Every open box above is either proved, refuted with its scope, or put to the own
 2026-12-28: Yekutieli 3D Stokes on one tetrahedron, discrete (YekutieliTetrahedronStokes.lean, no sorry): balloon value inert, central, additive under edge splits (balloon_split); shared face cancels up to Peiffer twist; need not be 1. Exact check: photon commutes with sigma0 iff phi1=phi01=0, so phi01 always leaves a flip leftover. Pentagon/photon-loop reading is the owner choice, not derived. Open: 2-3 and 1-4 Pachner moves; Lean version of the commutator check; WalkFoldingAgreement. PR 21166, audit section 10.
 
 2026-12-28 06:1xZ: owner chose twisted Dirac per sector. Derived: Bring quadric smooth so even theta chars have no harmonic spinors; odd have 2-dim kernel; zero-mode twists = odd S5 orbits 20,20,20,60. Open: stabiliser characters on H0(theta); sector assignment is a choice. Audit section 11.
+
+2026-12-29: stabiliser charges on Bring zero modes derived: uniform spinorial (transposition -> +-i, 3-cycle trivial) in all four odd orbits, so no sector separation; three 20-orbits are one Galois triple of 16s^3-24s^2-13s-2 (S3, disc -80000), real split 1+2. Audit 11.1.
