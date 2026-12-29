@@ -2066,6 +2066,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "berger-marconnet2006" },
   { id: "stephenson-zhang1997" },
   { id: "artin-tate-vandenbergh1991" },
+  { id: "artin-tate-vandenbergh1990" },
+  { id: "bocklandt-schedler-wemyss2010" },
   { id: "lu-palmieri-wu-zhang2007" },
   { id: "bichon-dubois-violette2013" },
 
