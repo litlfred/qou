@@ -99,3 +99,11 @@ Open: weight >= 2 blocks. Leads: Scopes [w:k] pairs / Chuang-Rouquier derived eq
 - Every weight-2 3-block is in concave order, for every n. The proof is computer-assisted: computations/probes/covariance_kernel_a2_weight2_concave_order_certificate.py (sympy, about 65 s) plus the exact H8 check for x, y <= 2000. See audit addendum 3.
 - With weight 0 (term 0) and weight 1 (proved earlier), no block of weight <= 2 contributes positively to Cov_Planch(ln f, omega_3).
 - OPEN: weight >= 3. Options: repeat closed form + certificates per weight; use Scopes/Chuang-Rouquier to reduce to finitely many families; a Lean replay of the weight-2 certificate. Do not close.
+
+## 2026-12-29 — weights 3, 4 and the large-gap model (PR 21552, issue 21551)
+Owner chose the general-argument route, literature first. No prior result found.
+Closed form for any weight. Weight 3: concave order for x, y <= 600 (H9). Weight 4: x, y <= 150 (H10).
+Large-gap model for every weight: Multinomial(w; pi) over the runners times Plancherel per runner,
+pi_r ~ g_r^2, D = sum n_r u_r, with u and g oppositely ordered. Weight 1 of the model is Chebyshev.
+H11: the model holds strictly for weights 1-8. H12 FAILS: the Abel one-runner split breaks at w = 4 and w = 8.
+STILL OPEN: a proof of the model for every weight; the edge regime (one gap bounded) as a separate limit.
