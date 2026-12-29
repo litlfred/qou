@@ -131,8 +131,8 @@ noncomputable def invol (R : Type*) [CommRing R] [StarRing R] : O R →+* O R :=
   Ideal.Quotient.lift _ (MvPolynomial.eval₂Hom ((algebraMap R (O R)).comp (starRingEnd R)) ![x 3, -x 2, -x 1, x 0]) fun a ha => by
     have h : Ideal.span {rel R} ≤ RingHom.ker (MvPolynomial.eval₂Hom ((algebraMap R (O R)).comp (starRingEnd R)) ![x 3, -x 2, -x 1,
         x 0]) := by
-      rw [Ideal.span_le, Set.singleton_subset_iff]
-      simp only [SetLike.mem_coe, RingHom.mem_ker, rel, map_sub, map_mul, map_one, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X,
+      rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
+      simp only [rel, map_sub, map_mul, map_one, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X,
         Matrix.cons_val]
       linear_combination det (R := R)
     exact h ha
@@ -166,7 +166,7 @@ theorem identity_every_item (R : Type*) [CommRing R] :
     ∃ E : (O R ⧸ mId R ^ 2) ≃ₗ[R] R × (Fin 3 → R),
       ∀ f : O R, E (Ideal.Quotient.mk _ f) = (ev 1 f, fun i => ev 1 (L (e i) f)) := by
   have pt : ∀ a b c d : R, a * d - b * c = 1 → ∃! f : O R →ₐ[R] R, f (x 0) = a ∧ f (x 1) = b ∧ f (x 2) = c ∧ f (x 3) = d :=
-    fun a b c d h => ⟨lift ![a, b, c, d] h, ⟨lift_x _ _ 0, lift_x _ _ 1, lift_x _ _ 2, lift_x _ _ 3⟩, fun f hf => hom_ext fun i => by
+    fun a b c d h => ⟨lift ![a, b, c, d] (by simpa using h), ⟨lift_x _ _ 0, lift_x _ _ 1, lift_x _ _ 2, lift_x _ _ 3⟩, fun f hf => hom_ext fun i => by
       rw [lift_x]; fin_cases i
       · exact hf.1
       · exact hf.2.1

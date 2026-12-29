@@ -31,7 +31,7 @@ noncomputable def evR (g : SL2 R) : O R ⊗[R] O R →ₐ[R] O R :=
   Algebra.TensorProduct.lift (AlgHom.id R (O R)) ((Algebra.ofId R (O R)).comp (ev g)) fun _ _ => .all _ _
 
 theorem evR_tmul (g : SL2 R) (a b : O R) : evR g (a ⊗ₜ b) = ev g b • a := by
-  rw [evR, Algebra.TensorProduct.lift_tmul, mul_comm, Algebra.smul_def]; rfl
+  rw [evR, Algebra.TensorProduct.lift_tmul, mul_comm]; exact (Algebra.smul_def (ev g b) a).symm
 
 /-- `a ⊗ b ↦ b(g, 0) a`. -/
 noncomputable def evT (g : SL2 R) : T ⊗[R] T →ₐ[R] T :=
@@ -79,7 +79,6 @@ theorem rtrT_incl_diff (g : SL2 R) (a : O R) : rtrT g (incl R a) = incl R (rtr g
     rw [diff_eq, map_sum]; exact Finset.sum_eq_zero fun i _ => by rw [map_mul, pt_om]; simp
   have k : ∀ w : O R ⊗[R] O R, evT g (incl₂ R (O R) w) = incl R (evR g w) ∧ evT g (diff₂ R (O R) w) = diff R (evR g w) := fun w => by
     induction w with
-    | zero => simp only [map_zero, and_self]
     | add a b ha hb => simp only [map_add, ha.1, ha.2, hb.1, hb.2, and_self]
     | tmul a b =>
       have e1 : incl₂ R (O R) (a ⊗ₜ[R] b) = incl R a ⊗ₜ[R] incl R b := rfl
