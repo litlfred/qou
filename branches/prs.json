@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T22:41:29Z",
- "generatedBy": "preview-index.yml run 52629349891",
+ "generatedAt": "2026-12-29T22:44:51Z",
+ "generatedBy": "preview-index.yml run 52629857256",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,48 @@
  },
  "prs": [
   {
+   "number": 21627,
+   "title": "MEQOU split step 2: cut 108 uncited cross-volume uses links",
+   "stage": "ready",
+   "labels": [],
+   "head": "b28474413319c2bf419ce51f4e2ffa51d271e8ea",
+   "branch": "claude/meqou-detangle-2026-12-29",
+   "updatedAt": "2026-12-29T22:44:21Z",
+   "createdAt": "2026-12-29T22:14:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
+   }
+  },
+  {
+   "number": 21634,
+   "title": "Move closed-access index to an annex; sync active-choice count; strip register history",
+   "stage": "ready",
+   "labels": [],
+   "head": "43a30c1726176e1078535d127974267e391bf0b8",
+   "branch": "claude/project-thread-m30nuh",
+   "updatedAt": "2026-12-29T22:44:07Z",
+   "createdAt": "2026-12-29T22:44:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu6WmfuhXv89NMrdbMPBTyBG"
+   }
+  },
+  {
+   "number": 21632,
+   "title": "Target 5 step 8: strand recoil mode and anisotropic site spread (preregistered)",
+   "stage": "draft",
+   "labels": [],
+   "head": "8fa62cff68493f12c261629480ec717117c03264",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T22:41:34Z",
+   "createdAt": "2026-12-29T22:41:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21624,
    "title": "RT-3 rank 3: split eight bundled results",
    "stage": "ready",
@@ -120,36 +162,6 @@
    "createdAt": "2026-12-29T22:03:31Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21618,
-   "title": "Exact error and volume-independent bounds for the corrections to the electric strength",
-   "stage": "ready",
-   "labels": [],
-   "head": "ac11d7946b1aec1fc9643dc4dd6fab18dc2d4a6e",
-   "branch": "claude/fine-structure-error-formula-2026-12-29",
-   "updatedAt": "2026-12-29T22:25:19Z",
-   "createdAt": "2026-12-29T21:35:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
-   }
-  },
-  {
-   "number": 21627,
-   "title": "MEQOU split step 2: cut 108 uncited cross-volume uses links",
-   "stage": "ready",
-   "labels": [],
-   "head": "2b1049831ba33106911d625be0dab75ef211d573",
-   "branch": "claude/meqou-detangle-2026-12-29",
-   "updatedAt": "2026-12-29T22:21:49Z",
-   "createdAt": "2026-12-29T22:14:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
-   }
   },
   {
    "number": 21606,
