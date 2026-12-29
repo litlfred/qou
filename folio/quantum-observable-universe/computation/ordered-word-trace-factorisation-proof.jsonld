@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ordered-word-trace-factorisation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ordered-word-trace-factorisation",
+  "kind": "proof",
+  "title": "Proof that ordered words factorise under the Markov trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ordered-word-trace-factorisation",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
+  ],
+  "leanRef": "qou:QOU.Archimedean.generator_volume_decomposition_ordered",
+  "text": "ordered-word-trace-factorisation-proof.md",
+  "provenance": "authored"
+}

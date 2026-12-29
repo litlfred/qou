@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Nuclear energy as a sum of generator volumes via Chebyshev recurrence",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy"
+    "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy",
+    "papers/quantum-observable-universe/blocks/prop-ordered-word-trace-factorisation"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-generator-volume-decomposition"

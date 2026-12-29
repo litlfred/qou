@@ -16,6 +16,7 @@
   "uses": [
     "papers/unital-groebner-bases/blocks/thm-ugb-main",
     "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
+    "papers/quantum-observable-universe/blocks/prop-hecke-word-length-functional",
     "papers/quantum-observable-universe/blocks/def-habiro-ring",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],

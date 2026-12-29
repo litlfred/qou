@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence",
     "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
-    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-habiro-mittag-leffler"
   ],
   "cites": [
     "references/habiro2004",

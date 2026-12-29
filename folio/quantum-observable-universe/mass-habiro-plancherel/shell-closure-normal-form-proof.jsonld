@@ -15,6 +15,7 @@
   "title": "Proof of Shell closure as symmetric Poincaré distribution in the Hecke normal form",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-normal-word-basis",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
     "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
     "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy",

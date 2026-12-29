@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-trace-habiro-mittag-leffler",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-trace-habiro-mittag-leffler",
+  "kind": "proof",
+  "title": "Proof that the cyclotomic and partial-fraction expansions agree",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-habiro-mittag-leffler",
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
+  ],
+  "cites": [
+    "references/habiro2004",
+    "references/jones1987"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.habiro_residue_sum_equivalence",
+  "text": "markov-trace-habiro-mittag-leffler-proof.md",
+  "provenance": "authored"
+}

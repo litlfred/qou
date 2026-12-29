@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-block-split-dual-lift",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:block-split-dual-lift",
+  "kind": "proposition",
+  "title": "Dual lift: a block-split dual problem cannot lose value when blocks are added",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-sdp"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-block-split-dual-lift"
+  ],
+  "tags": [
+    "sdp",
+    "duality",
+    "shadow-price",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.shell_closure_stability_statement",
+  "text": "block-split-dual-lift.md",
+  "provenance": "authored"
+}

@@ -15,6 +15,7 @@
   "title": "Proof of Energy as a Gröbner--Shirshov invariant of the nuclear braid",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy",
+    "papers/quantum-observable-universe/blocks/prop-hecke-word-length-functional",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
     "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
     "papers/unital-groebner-bases/blocks/thm-ugb-main"
