@@ -62,6 +62,19 @@ N71 is unchanged. Literature: `miller-nefkens-slaus1990` on the breaking of isos
 read in full). An independent reviewer agreed with the four items and the proof, and its corrections to the
 comments are in.
 
+**Isospin from colour** (`prop:sm-isospin-from-colour`, Lean `QOU/StandardModel/IsospinFromColour.lean`). Colour is blind
+to flavour, which suggests isospin as a symmetry under every linear change of the two flavours, an ordinary symmetry at
+`q = 1`. That the strong sector has it, and that it passes from quarks to nucleons, is assumed.
+
+- The bond at `q` commutes with ordinary raising only at `q = 1`. Adding both orders needs `(q-1)^2 = 0`.
+- For one pair, a change of basis turns it into `[2]/2` times the bond at `1`, when `2(1+q^2)` is a unit.
+- For two neighbouring bonds in a row of three nucleons there is no common change of basis unless
+  `[2]^2 = 4`. Bonds 1-2 and 1-3 satisfy other relations and are not covered.
+
+So the `q` of the bond is not explained in a row of three. An independent reviewer agreed with the numbered
+items, and its corrections are in. That ordinary isospin leaves the identity and the exchange is standard
+(reviews: <https://arxiv.org/abs/1810.05239>, `miller-nefkens-slaus1990`; not read in full).
+
 ## Earlier work in the repository
 
 - `docs/audits/2026-11-27-term-completeness-ledger.md`: completeness of the binding residual over
