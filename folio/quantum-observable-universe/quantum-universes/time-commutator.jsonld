@@ -28,7 +28,7 @@
     "twist",
     "time"
   ],
-  "leanRef": "qou:MathlibExt.TimeDifference.commutator_statement",
+  "leanRef": "qou:CategoryTheory.TimeCommutator.commutator_statement",
   "text": "time-commutator.md",
   "provenance": "authored"
 }

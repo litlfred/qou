@@ -1,9 +1,9 @@
-import MathlibContrib.Data.MassTheory.BindingSaturationCapA4
+import MathlibContrib.Data.Real.BindingSaturationCapA4
 
 /-!
 # `QOU.MassTheory.BindingSaturationCapA4` (import shim)
 
-This module moved to `MathlibContrib.Data.MassTheory.BindingSaturationCapA4` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Real.BindingSaturationCapA4` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.BindingSaturationCapA4` lines keep working.
 -/

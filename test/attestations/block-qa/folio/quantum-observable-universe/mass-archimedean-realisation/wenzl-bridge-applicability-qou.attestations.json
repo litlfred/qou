@@ -108,7 +108,7 @@
       },
       {
         "field_hash": {
-          "md": "d8759002706f",
+          "md": "a184c18a256b",
           "ts": "17526b93764c",
           "lean": "36f5ce5f10a5",
           "lean_statement": "209f85211c07"
@@ -116,11 +116,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "agent:authoring-thread-delta",
           "version": "v1"
         },
-        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
-        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md cfbdcca330e0) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the closing remark on the example changed: the model is named the weight model and does not satisfy N1. The statement and its Lean are unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

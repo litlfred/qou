@@ -16,7 +16,6 @@ export default remark({
     "baroni2016",
     "ericson-weise1988",
     "fujita-miyazawa1957",
-    "hall-post1967",
     "sirlin1967",
     "wilkinson1982",
     "slater1930",
@@ -29,6 +28,8 @@ export default remark({
     "codata2022",
     "pdg2024",
     "ramirez-jimenez-etal2026",
+    "ame2020tables",
+    "nubase2020",
   ],
   computation: {
     engine: "mpmath",

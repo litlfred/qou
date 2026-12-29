@@ -1,9 +1,9 @@
-import MathlibContrib.Data.MassTheory.LeptonMesonParitySplit
+import MathlibContrib.Data.Nat.LeptonMesonParitySplit
 
 /-!
 # `QOU.MassTheory.LeptonMesonParitySplit` (import shim)
 
-This module moved to `MathlibContrib.Data.MassTheory.LeptonMesonParitySplit` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Nat.LeptonMesonParitySplit` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.LeptonMesonParitySplit` lines keep working.
 -/

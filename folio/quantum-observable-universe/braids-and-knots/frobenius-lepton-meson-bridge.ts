@@ -11,7 +11,7 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidsAndKnots.frobenius_lepton_meson_bridge" },
   uses: ["prop:c-equals-bar-iff-all-1dim"],
   cites: [
-    "wenzl1988c",
+    "wenzl1988",
     "jones1987",
   ],
   tags: [

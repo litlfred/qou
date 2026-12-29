@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/F18UVDimensionSixMicroscopicMatching.lean",
+  "verdicts": {
+    "nonneg_of_mul_nonneg_left": {
+      "hash": "d859085777ce",
+      "reuse": {
+        "result": "yes",
+        "route": "nonneg_of_mul_nonneg_right hax ha (Mathlib's argument order) (Mathlib/Algebra/Order/Ring/Unbundled/Basic.lean:420)",
+        "checked": "read",
+        "evidence": "Local statement `private lemma nonneg_of_mul_nonneg_left {a x : R} (ha : 0 < a) (hax : 0 ≤ a * x) : 0 ≤ x` is Mathlib `nonneg_of_mul_nonneg_left` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

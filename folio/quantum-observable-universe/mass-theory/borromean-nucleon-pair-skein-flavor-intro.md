@@ -1,3 +1,5 @@
+This section uses [*Particles*](#chap:particles-defined).
+
 The [skein-mass lemma](#lem:skein-mass-from-linking) computes a hadron's mass from linking data once the hadron is given as a link. This section supplies that link for the nucleon and extracts what the pair crossings determine. The [Borromean quark](#def:borromean-quark) realises a quark as an unknot in a colour tube, linked Borromean-style with two others in the exceptional divisor, so removing any one strand unlinks the rest; the table places this among the torus-knot particle spectrum.
 
 Since any two Borromean components are unlinked, pair binding cannot be a sublink. The [nucleon Borromean topology](#lem:nucleon-borromean-topology) lemma therefore models it by a separate Hopf link and shows, under an assumed split of mass into volume and skein parts, that the Hopf link contributes no geometric part. The [pair skein mass formula](#lem:pair-skein-mass-formula) evaluates each strand pair, which meets once in each direction, by a :refterm[Markov trace]{#markov-trace} in $H_2(q)$ with free strand weights.

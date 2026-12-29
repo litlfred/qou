@@ -2,7 +2,7 @@
 
 The shared machinery enters through three structural channels:
 
-- **Quantum invariants and hyperbolic volume asymptotics.** The Kashaev invariant and coloured Jones polynomials evaluated at roots of unity grow at rates governed by hyperbolic three-manifold volumes \cite{kashaev1997, murakami-murakami2001}, requiring the quantum dilogarithm and cyclotomic Habiro completions \cite{habiro2008}.
+- **Quantum invariants and hyperbolic volume asymptotics.** The Kashaev invariant and coloured Jones polynomials evaluated at roots of unity are conjectured to grow at rates governed by hyperbolic three-manifold volumes (the volume conjecture) \cite{kashaev1997, murakami-murakami2001}, requiring the quantum dilogarithm and cyclotomic Habiro completions \cite{habiro2008}.
 - **Dilogarithms, polylogarithms, and motivic regulators.** Hyperbolic volumes evaluate the Bloch--Wigner dilogarithm, higher asymptotic orders invoke polylogarithms \cite{zagier-dilogarithm, lewin1981}, and special values at algebraic arguments compute Dedekind zeta and $L$-function regulators \cite{zagier1986, bloch2000}.
 - **Iwahori--Hecke algebras, root-of-unity towers, and zeta functions.** The framework rests on Iwahori--Hecke algebras $H_n(q)$ and Laurent skein modules. Hecke algebras likewise underlie the Bost--Connes quantum statistical system whose partition function is $\zeta(\beta)$ \cite{bost-connes1995}, while finite-field curve zeta functions on Bring's curve share the same Frobenius eigenvalues and Jacobian factorisation.
 

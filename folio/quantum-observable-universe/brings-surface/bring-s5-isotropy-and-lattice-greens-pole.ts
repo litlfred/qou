@@ -13,11 +13,7 @@ export default theorem({
     "thm:qu-to-qou",
     "thm:hyperelliptic-z5-classification",
   ],
-  cites: [
-    "humphreys1990",
-    "fulton-harris1991",
-    "conway-sloane1997",
-  ],
+  cites: ["humphreys1990", "fulton-harris1991"],
   computation: {
     engine: "mpmath",
     script:

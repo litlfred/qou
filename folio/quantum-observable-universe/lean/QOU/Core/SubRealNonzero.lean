@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Core.SubRealNonzero
+import MathlibContrib.Data.Complex.SubRealNonzero
 
 /-!
 # `QOU.Core.SubRealNonzero` (import shim)
 
-This module moved to `MathlibContrib.Data.Core.SubRealNonzero` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Complex.SubRealNonzero` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.SubRealNonzero` lines keep working.
 -/

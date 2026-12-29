@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding).
+
 This chapter opens Volume II. It says what each particle of the Standard Model *is* in this paper, one definition at a time, so that the chapters after it can use the names freely.
 
 Each entry has two parts. First comes a short paragraph in plain words: what a physicist means by the particle, and what to keep in mind about it. Then comes the definition itself, as an element, word or class in the braid group $B_n$ or the :refterm[Iwahori--Hecke algebra]{#hecke-algebra} $H_n(q)$ of Volume I. The plain-words paragraphs use a handful of standard terms (spin, electric charge, weak isospin, hypercharge, baryon number, colour, generation); the [vocabulary](#prose:particles-defined-vocabulary) right after this introduction gives each one in a sentence, and the [Forces and Charges](#chap:sm-forces-and-charges) guide says more. The next chapters explain how the pieces fit together, including the eightfold way.

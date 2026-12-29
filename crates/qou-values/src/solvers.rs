@@ -132,7 +132,7 @@ pub mod codata_pdg {
     pub const PDG_MH_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::M_H_GEV);
     pub const PDG_GAMMA_Z_GEV: &str = qou_constants::pdg2024::GAMMA_Z_GEV.value;
     pub const PDG_GAMMA_Z_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::GAMMA_Z_GEV);
-    pub const PDG_SIN2_THETA_W_MZ: &str = "0.23122";
+    pub const PDG_SIN2_THETA_W_MZ: &str = "0.23129";
     pub const PDG_SIN2_THETA_W_MZ_SIGMA: &str = "0.00004";
     pub const PDG_TAU_N_S: &str = qou_constants::pdg2024::TAU_N_S.value;
     pub const PDG_TAU_N_SIGMA_S: &str = sigma(qou_constants::pdg2024::TAU_N_S);

@@ -17,7 +17,7 @@ The permutation $T = (2\,4)$ satisfies $TST^{-1} = S^{-1}$ and $TA = AT$. So $g 
 
 **Item 2.** The periods of the reflected cocycles give $\sigma$ in the basis of item 1: it is $(x, y) \mapsto (x, -x - y)$. Let $J$ be $(x, y) \mapsto (px + qy,\, rx + sy)$ there. The first coordinate of $\sigma J = -J\sigma$ gives $q = 2p$, and that of $J^2 = -1$ gives $p^2 + qr = -1$, that is $p\,(p + 2r) = -1$. So $p$ is a unit, and $q$ is one because $2$ divides $30$. Hence $x$ and $y' = -(px + qy)$ are coordinates on $M$. In them $J$ is $(x, y') \mapsto (-y', x)$, by the definition of $y'$ and $J^2 = -1$. And $\sigma$ fixes $x$ and changes the sign of $y' = -x \circ J$, because it fixes $x$ and anticommutes with $J$. One such $J$ is $(x, y) \mapsto (x + 2y,\, -x - y)$.
 
-The Hodge star of a Riemann surface has square $-1$ on $H^1$, commutes with holomorphic automorphisms and anticommutes with antiholomorphic ones \cite{farkas-kra1992}. On Bring's surface these are $S_5$ and the complex conjugation $c$, which commutes with $S_5$ \cite{riera-rodriguez-1992}.
+The Hodge star of a Riemann surface has square $-1$ on $H^1$, commutes with holomorphic automorphisms and anticommutes with antiholomorphic ones \cite{farkas-kra1992}. On Bring's surface these are $S_5$ \cite{riera-rodriguez-1992} and the complex conjugation $c$ of its real defining equations, which commutes with $S_5$ because $S_5$ acts by permuting coordinates.
 
 Comparing entries of $XJ$ and $JX$ forces the diagonal entries of $X$ to be equal and the off-diagonal entries to be opposite, which is $X = p + rJ$.
 

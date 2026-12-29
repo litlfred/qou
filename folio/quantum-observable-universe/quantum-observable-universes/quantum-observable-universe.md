@@ -4,15 +4,16 @@ Let $(\mathbf{C}, A, \tau)$ be a model of a :refterm[quantum universe]{#quantum-
 
 - $\mathbf{C}$ contains a :refterm[fundamental strand]{#fundamental-strand} $V_{\mathrm f}$ of degree two. Its image is written $V = \tau_{\mathcal{D}}(V_{\mathrm f})$.
 
-So Noether's vacuum axiom **N0**, antisymmetry **W2** and chirality **W3** hold for $V_{\mathrm f}$. They are conditions on one strand, and the [definition of a fundamental strand](#def:fundamental-object) states them.
+So the vacuum axioms **N0** (continuum), **N1** (no hidden symmetry) and **N2** (one volume), antisymmetry **W2** and chirality **W3** hold for $V_{\mathrm f}$. They are conditions on one strand, and the [definition of a fundamental strand](#def:fundamental-object) states them.
 
 **The aether and its category**
 
-- **N1** *(No hidden symmetry)* The reduced adjoint $\mathrm{Ad}(A_R) \hookrightarrow \ker \varepsilon_{A_R}$ is not zero and has no non-zero invariant state: $\mathrm{Ad}(A_R) \neq 0$ and $\mathrm{Hom}_{\mathcal{D}_R}(\emptystrand_R, \mathrm{Ad}(A_R)) = 0$.
 - **W0** *(Antiparticles)* Every object of $\mathcal{D}_R$ whose fibre is a finitely generated projective $R$-module has left and right duals. An antiparticle keeps the time of its particle: $T_{X^{\vee}} = (T_X)^{\vee}$ for every object $X$ of $\mathbf{C}$ with a dual $X^{\vee}$.
 - **W1** *(Detectability)* The aether has an [invariant integral](#def:quantum-universe) $\int \colon A \to \emptystrand$, and it detects every element: for $a \in A_R$, if $\int ab = 0$ for every $b$, then $a = 0$.
 
-N0 and N1 are the vacuum axioms, named after Noether. W0 to W3 are the observability axioms, named after Wigner.
+N0 to N2 are the vacuum axioms, named after Noether. W0 to W3 are the observability axioms, named after Wigner.
+
+The object $\mathrm{Ad}(V)$ of N1 is the *reduced adjoint* of the universe and is also written $\mathrm{Ad}(A)$.
 
 If $(\mathbf{C}, A, \tau)$ is a [model with a chosen frame](#def:quantum-universe-model) and the axioms hold, it is a model of a quantum observable universe *with a chosen frame*. None of N0 to W3 asks the frame to be universal, so whatever follows from them alone holds in this case too.
 

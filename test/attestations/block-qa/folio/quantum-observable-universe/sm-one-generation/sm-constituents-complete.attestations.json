@@ -26,19 +26,51 @@
       },
       {
         "field_hash": {
-          "md": "b7a19b2bb5ff",
-          "ts": "85fa9f877dbc",
-          "lean": "cbd24d4facc2",
-          "lean_statement": "6a812e3e55c4"
+          "md": "3bfcbf249388",
+          "ts": "81c2f05c3996",
+          "lean": "b0420eda2d3b",
+          "lean_statement": "ea69326a75f9"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "independent-reviewer",
           "version": "v1"
         },
-        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
-        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 252fb6583429) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+        "reviewed_tree": "13295b338de46e4508fbed338ef9acaf793c0f63",
+        "evidence": "Each item matches a conjunct of Axioms.complete. The hypotheses the reviewer found missing on def:standard-model (linearity, crossings preserved) were added there."
+      },
+      {
+        "field_hash": {
+          "md": "f53414f94ad4",
+          "ts": "7fa744759a4b",
+          "lean": "b0420eda2d3b",
+          "lean_statement": "ea69326a75f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-agent",
+          "version": "v1"
+        },
+        "reviewed_tree": "34927b0ca3c02479bd2caadf549c791bb314fa54",
+        "evidence": "Recorded by the authoring agent, not by the independent reviewer. The reviewer passed the items and the Lean on 2026-12-29; since then only one sentence after the items was added, naming the hypothesis behind the state count."
+      },
+      {
+        "field_hash": {
+          "md": "7c5c174bb5f2",
+          "ts": "7fa744759a4b",
+          "lean": "b0420eda2d3b",
+          "lean_statement": "ea69326a75f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-agent",
+          "version": "v1"
+        },
+        "reviewed_tree": "07a618aca20d4c03330c4bd6ae1484661c1913d2",
+        "evidence": "Recorded by the authoring agent, not by an independent reviewer. Re-read on 2026-12-29 against Axioms.complete (Lean unchanged, recompiled): items 1-6 are unchanged and match the conjuncts. Only the sentence after the items changed: the state count now follows from the two-eigenvalue clause of S0 and a free fibre, which Lean does not state."
       }
     ]
   }

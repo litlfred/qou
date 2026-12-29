@@ -20,7 +20,6 @@ export default proposition({
     "pendleton-ross1981",
     "hill1981",
     "georgi-jarlskog1979",
-    "fritzsch1979",
     "antusch-spinrath2009",
     "zimmermann1985",
     "kubo-mondragon-zoupanos1994-gyu",

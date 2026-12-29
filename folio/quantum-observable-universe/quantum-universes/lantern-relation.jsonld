@@ -31,7 +31,7 @@
     "dehn-twist",
     "pre-transcription"
   ],
-  "leanRef": "qou:MathlibExt.LanternRelation.lantern_statement",
+  "leanRef": "qou:CategoryTheory.LanternRelation.lantern_statement",
   "text": "lantern-relation.md",
   "provenance": "authored"
 }

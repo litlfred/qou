@@ -19,7 +19,8 @@
   "cites": [
     "references/andersen-kashaev2014",
     "references/garoufalidis-kashaev2015",
-    "references/garoufalidis-kashaev2017"
+    "references/garoufalidis-kashaev2017",
+    "references/garoufalidis-gu-marino2023peacock"
   ],
   "text": "state-integral-residue-holomorphic-blocks-proof.md",
   "provenance": "authored"

@@ -6,4 +6,4 @@ The residue identity is linear in $f$, so it is enough to integrate each piece o
 
 *Simple terms.* For $k = 1$ there are two cases. If $p$ is outside the closed disc, $(z-p)^{-1}$ is holomorphic on a neighbourhood of the disc and Cauchy's theorem again gives $0$. If $p$ is inside, $\oint_\gamma (z-p)^{-1}\,dz = 2\pi i$, the basic computation behind every residue theorem \cite{ahlfors1979}. So the term $a_{p,1}(z-p)^{-1}$ contributes $2\pi i\,a_{p,1} = 2\pi i\,\mathrm{Res}_p\lambda$ exactly when $p \in E$.
 
-Adding up gives $2\pi i\sum_{p\in E}\mathrm{Res}_p\lambda$: only the enclosed poles count, and at each only the coefficient of $(z-p)^{-1}$ counts. This is the circle case of the residue theorem \cite[Thm. 10.21]{forster1981}. $\square$
+Adding up gives $2\pi i\sum_{p\in E}\mathrm{Res}_p\lambda$: only the enclosed poles count, and at each only the coefficient of $(z-p)^{-1}$ counts. This is the circle case of the residue theorem \cite[Ch.~4, §5.1]{ahlfors1979}. $\square$

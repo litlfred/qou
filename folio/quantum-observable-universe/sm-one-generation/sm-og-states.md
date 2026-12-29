@@ -9,7 +9,7 @@ The [exterior states](#def:exterior-states) of $W$ have four levels, $i = 0, 1, 
 | $i = 2$ | $u^c$: 3 states | | $d^c$: 3 states |
 | $i = 3$ | | $(\nu, e)$: 2 states | |
 
-That is $1 + 1 + 6 + 3 + 3 + 2 = 16$. The forces can be read from the position, as long as $V$ and $W$ act at all, which is [assumed](#def:standard-model-sectors):
+That is $1 + 1 + 6 + 3 + 3 + 2 = 16$. The forces can be read from the position. The strands $V$ and $W$ are elementary by [axiom S0](#def:standard-model), so [they do act](#prop:elementary-strand-force):
 
 - the strong force acts exactly when $i$ is $1$ or $2$, because at levels $0$ and $3$ the colour part is the vacuum;
 - the weak force acts exactly when $j = 1$, because at levels $0$ and $2$ the weak part is the vacuum.

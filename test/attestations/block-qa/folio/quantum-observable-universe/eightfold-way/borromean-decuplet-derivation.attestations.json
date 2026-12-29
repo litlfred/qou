@@ -260,6 +260,22 @@
         "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
         "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10 (read from folio/quantum-observable-universe/lean/QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean). Lean: weightDiagram 3 3 has 10 points, q-dimensions 10/8/1 at q = 1, and 10 + 2*8 + 1 = [3]_q^3. The edit replaces em-dash asides with commas and glosses 'Brunnian-ness, the property that removing any one component frees the other two'; no numbers, labels or claims change.",
         "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "ab65d47ab57a",
+          "ts": "e9f681a295e0",
+          "lean": "b6a37bd82570",
+          "lean_statement": "19bfc66dedd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3",
+          "version": "v1"
+        },
+        "reviewed_tree": "b70acfa4d88dea2725640bb9ca65095812c75ece",
+        "evidence": "Statement narrowed to the classical Schur-Weyl isotypic part Sym^3 V that the Lean proves; the Hecke-image identification is marked as not proved, matching the Lean."
       }
     ]
   }

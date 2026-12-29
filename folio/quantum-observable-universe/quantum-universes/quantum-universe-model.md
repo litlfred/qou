@@ -1,4 +1,4 @@
-Given a commutative counting ring $R$, a **:defterm[model of a quantum universe]{#quantum-universe-model}** over $R$ is a triple $(\mathbf{C}, A, \tau)$ equipping a [quantum universe](#def:quantum-universe) $(\mathbf{C}, A)$ with a strong monoidal **transcription functor** (\cite{lawvere1963}, \cite{lack2004})
+Given a commutative counting ring $R$, a **:defterm[model of a quantum universe]{#quantum-universe-model}** over $R$ is a triple $(\mathbf{C}, A, \tau)$ equipping a [quantum universe](#def:quantum-universe) $(\mathbf{C}, A)$ with a strong monoidal **transcription functor** (in the spirit of functorial semantics \cite{lawvere1963} and of PROPs \cite{lack2004})
 $$
   \tau \colon \mathbf{C} \xrightarrow{\ \tau_{\mathcal{D}}\ } \mathcal{D}_R \xrightarrow{\ F\ } R\text{-}\mathbf{Mod}
 $$

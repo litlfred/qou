@@ -1,6 +1,6 @@
 Normal forms in the Hecke algebra exist, and are unique once the relations are completed to a Gröbner--Shirshov basis; the nuclear braid word $\mathcal{N}(Z, N)$ below is one instance.
 
-*Let $q$ be a real number with $q > 0$ and $q \neq 1$, and let $A \geq 2$. Order the generators $\sigma_1 < \sigma_2 < \cdots < \sigma_{A-1}$ and the words in $B_A$ length-lexicographically. With respect to this admissible system $(B, <)$, the ideal $I$ of the Iwahori--Hecke algebra $H_A(q) = \mathbb{R}[B_A] / I$ has the Gröbner--Shirshov basis*
+*Let $q$ be a real number with $q > 0$ and $q \neq 1$, and let $A \geq 2$. Order the generators $\sigma_1 < \sigma_2 < \cdots < \sigma_{A-1}$ and the words in $B_A$ length-lexicographically. With respect to this admissible system $(B, <)$, the ideal $I$ of the Iwahori--Hecke algebra $H_A(q) = \mathbb{R}[B_A] / I$ has the Gröbner--Shirshov basis \cite[§4, Prop.~4.3]{kangleeleeoh2002}*
 
 $$
   G = \bigl\{\, \sigma_i^2 - (q - q^{-1})\sigma_i - 1, \;\;

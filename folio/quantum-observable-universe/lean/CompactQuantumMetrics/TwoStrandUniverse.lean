@@ -7,9 +7,9 @@ import QOU.Core.FibreRankChirality
 
 `TwoStrandUniverse` is the finite-rank form of `def:flavoured-quantum-observable-universe`: a quantum
 observable universe whose object `V` is a fundamental strand of degree two, with a second fundamental
-strand `W` bigger than `V`. The degree of `W` is not named.
+strand `W` of degree three, bigger than `V`. Degree three is assumed.
 
-* `degree_three`: `W` has degree three and rank three, and is not its own antistrand.
+* `rank_three`: `W` has rank three and is not its own antistrand.
 * `toFlavoured`: if every nonzero coform on `W` is one half of a pairing, as for a simple `W`, the data are those
   of `FlavouredQuantumObservableUniverse`, the structure that the colour results use.
 -/
@@ -22,8 +22,8 @@ open CategoryTheory MonoidalCategory _root_.MathlibExt _root_.MathlibExt.Critica
 
 universe u v w
 
-/-- **A quantum observable universe with two fundamental strands**, `V` of degree two and `W` bigger
-than `V`. -/
+/-- **A quantum observable universe with two fundamental strands**, `V` of degree two and `W` of
+degree three, bigger than `V`. -/
 structure TwoStrandUniverse (R : Type w) [CommRing R]
     extends QuantumObservableUniverse.{u, v, w} R where
   strandV : FundamentalStrand (𝟭 C) fibreFunctor fundamentalObj
@@ -71,9 +71,9 @@ noncomputable def strandOfChiral (Q : QuantumObservableUniverse.{u, v, w} R) (h�
             rw [← Functor.map_comp, Category.assoc, Iso.hom_inv_id, Category.comp_id]
       _ = _ := by rw [h, Category.id_comp])
 
-/-- **Degree three is a result**: `W` has degree three and rank three, and is not its own
+/-- **Rank three is a result**: `W`, of degree three, has rank three and is not its own
 antistrand. -/
-theorem degree_three : U.second.lower = 2 ∧ U.second.strand.degree = 3 ∧ U.second.rank = 3 ∧
+theorem rank_three : U.second.lower = 2 ∧ U.second.strand.degree = 3 ∧ U.second.rank = 3 ∧
     ∀ e c, ¬ Snakes (Y := U.second.obj) e c :=
   BiggerStrand.degree_three _ _ U.strandV U.strandV_degree U.second
 
@@ -86,7 +86,7 @@ pairing. -/
 noncomputable def toFlavoured
     (hW : ∀ c : 𝟙_ U.C ⟶ U.second.obj ⊗ U.second.obj, c ≠ 0 → ∃ e, Snakes e c) :
     FlavouredQuantumObservableUniverse.{u, v} R := by
-  have h3 := U.degree_three
+  have h3 := U.rank_three
   have hs : Subsingleton (𝟙_ U.C ⟶ U.second.obj ⊗ U.second.obj) := by
     refine ⟨fun f g => ?_⟩
     have h0 : ∀ c : 𝟙_ U.C ⟶ U.second.obj ⊗ U.second.obj, c = 0 := fun c => by

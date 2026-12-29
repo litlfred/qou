@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:fcc-simplicial-dihedral-closure-and-geometric-ratios",
   lean: {
     ref: "qou:QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.tfcg_five_dihedral_classes_explicit",
-    validation: "leanok",
+    validation: "trivial",
   },
   title:
     "Five-class $D_3$ face-centred cubic half-twist dihedral edge shares, strict link-closure monotonicity, and cleared boundary-excess decomposition",
@@ -16,7 +16,6 @@ export default theorem({
     "hafstad-teller1938",
     "ikeda-takigawa-horiuchi1968",
     "cook-dallacasa1987",
-    "ame2020",
   ],
   computation: {
     engine: "mpmath",
@@ -36,6 +35,7 @@ export default theorem({
     "yukawa-potential",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean `tfcg_five_dihedral_classes_explicit` evaluates `[2]_q s_k = q_{1/2}^{4−k}` at `k = 0, …, 4` and the mirror square from the structure-field relations `(q² + 1) z₂ = q³`, `q = q_{1/2}²`; these are power-of-`q` identities, and the lattice cell-count reading is not derived. The conjecture carrier `HalfTwistDihedralPionSphereUnificationClass` in the same file is not a hypothesis of this theorem. Marked trivial under the owner ruling of 2026-12-22 (RT-3 rank 3, owner card 2026-12-29); bean qou-da6d." },
     {
       kind: "status",
       date: "2026-12-17",

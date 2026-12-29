@@ -2,12 +2,12 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:fundamental-object-simple",
-  title: "The fundamental object is simple (former named choice N68)",
+  title: "The fundamental object is simple",
   proofs: ["prf:fundamental-object-simple"],
   lean: { ref: "qou:QOU.QuantumObservableUniverses.fundamental_object_simple",
     validation: "not_checked",
   },
-  uses: ["def:quantum-observable-universe", "def:fundamental-object", "prop:quantum-observable-universe-exists", "thm:fusion-from-simple-fundamental-object"],
+  uses: ["def:quantum-observable-universe", "def:fundamental-object", "prop:weight-model", "thm:fusion-from-simple-fundamental-object"],
   cites: ["wigner1939"],
   tags: ["fundamental-object", "fusion", "named-choice", "braiding"],
   authorNotes: [

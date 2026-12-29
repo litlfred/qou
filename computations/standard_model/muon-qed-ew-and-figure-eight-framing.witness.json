@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T12:58:42.874662+00:00",
-  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
+  "computedAt": "2026-12-29T18:11:41.915153+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_stage_t2_and_bgss_exact_series_14_of_14_zero_defects",
@@ -57,8 +57,8 @@
   "durationMs": 15,
   "computation": "muon-qed-ew-and-figure-eight-framing",
   "scriptFile": "muon_qed_ew_and_figure_eight_framing_probe.py",
-  "scriptHash": "8fbf52728853",
-  "scriptCommitSha": "728ce34f4c89efd018ea00c84ba5c741894a3205",
+  "scriptHash": "5578026fcfd3",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -144,7 +144,7 @@
         "qed_3loop_bgss_finite_power_e_in_mu": "-1.3927203184209",
         "ew_1loop_bare_GF_m_mu2_scale": "1.1660913855093",
         "ew_1loop_log_MW_enhanced_scale": "15.472109288876",
-        "ew_1loop_higgs_at_MZ": "-0.23436175474087"
+        "ew_1loop_higgs_at_MZ": "-0.23434640938039"
       },
       "qed_2loop_e_in_mu_power_85dps": "6.419744321656097943675974195652233083131174143689679901144980714726133773824877541060e-8",
       "qed_2loop_tau_in_mu_dec_85dps": "-9.603273090551016800668141313272261996514572366812849389736213602094781309761949713390e-9",
@@ -261,7 +261,7 @@
           "m_tau_unc_MeV": "0.12",
           "G_F_GeV_m2": "1.1663788e-5",
           "M_W_exCDF_GeV": "80.3692",
-          "M_Z_GeV": "91.1876",
+          "M_Z_GeV": "91.1880",
           "m_H_GeV": "125.20"
         }
       }

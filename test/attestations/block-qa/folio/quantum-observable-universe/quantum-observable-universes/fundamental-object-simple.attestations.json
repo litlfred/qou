@@ -58,19 +58,67 @@
       },
       {
         "field_hash": {
-          "md": "17bba6126ad6",
-          "ts": "7ae47e5e81e5",
+          "md": "c0fb50fb6d92",
+          "ts": "99aa785c9b41",
           "lean": "b8da3410f5da",
           "lean_statement": "19d50fdba165"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "agent:rt3-rank5-6a-review-2026-12-29",
           "version": "v1"
         },
-        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
-        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 1a007bf96a70) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+        "reviewed_tree": "0578a1a958711427c84c3ed3040616ab553c8f82",
+        "evidence": "Only the history phrase 'the former named choice N68' was removed; the statement (V_f simple when its braiding is a multiple of c_q) is unchanged and matches fundamental_object_simple."
+      },
+      {
+        "field_hash": {
+          "md": "2f8678f499e3",
+          "ts": "99aa785c9b41",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank5-6a-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "6057c1ff4fcaf60ade663adcd5cd4db98566b663",
+        "evidence": "After merging main: only the history phrase 'the former named choice N68' was removed; the statement matches fundamental_object_simple."
+      },
+      {
+        "field_hash": {
+          "md": "33647646af2f",
+          "ts": "a84c9bbf6672",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-delta",
+          "version": "v1"
+        },
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the comment on the example changed (weight model, excluded by N1). Items and Lean are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "6d87f5770168",
+          "ts": "00d4ea2147ac",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d3025b8b95238aa69859b31ca454ca66a25fded",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Since the last review only the comment on the example changed (weight model, excluded by N1). Items and Lean are unchanged."
       }
     ]
   }

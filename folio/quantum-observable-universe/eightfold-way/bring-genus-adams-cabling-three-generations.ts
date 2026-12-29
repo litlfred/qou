@@ -13,12 +13,7 @@ export default theorem({
     "rem:dictionary-flavor-layer",
     "prop:torus-link-t2n-genus",
   ],
-  cites: [
-    "bring1786",
-    "klein1884ikosaeder",
-    "seifert1935",
-    "jones1987",
-  ],
+  cites: ["seifert1950", "edge1978", "braden-disney-hogg-2022"],
   computation: {
     engine: "mpmath",
     script:

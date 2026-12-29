@@ -19,5 +19,5 @@ export default lemma({
     "lem:figure-eight-kashaev-saddle",
     "prop:figure-eight-kashaev-habiro-reading",
   ],
-  cites: ["kashaev1997", "murakami-murakami2001", "andersen-hansen2006"],
+  cites: ["kashaev1997", "murakami-murakami2001", "andersen-hansen2006", "murakami-h2010"],
 });

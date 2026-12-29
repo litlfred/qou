@@ -9,11 +9,7 @@ export default remark({
     "thm:bring-genus-adams-cabling-three-generations",
     "rem:dictionary-flavor-layer",
   ],
-  cites: [
-    "bring1786",
-    "klein1884ikosaeder",
-    "seifert1935",
-  ],
+  cites: ["seifert1950", "edge1978", "riera-rodriguez-1992", "braden-disney-hogg-2022"],
   tags: [
     "eightfold-way",
     "three-generations",

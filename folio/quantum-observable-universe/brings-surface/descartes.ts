@@ -22,5 +22,5 @@ export default theorem({
     "prop:quantum-gauge-group-maximal-torus",
   ],
   proofs: ["prf:descartes"],
-  cites: ["riera-rodriguez-1992", "edge1978"],
+  cites: ["riera-rodriguez-1992", "edge1978", "rodriguez-gonzalez1986"],
 });

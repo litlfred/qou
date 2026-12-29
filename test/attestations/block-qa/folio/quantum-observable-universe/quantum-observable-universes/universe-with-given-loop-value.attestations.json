@@ -106,19 +106,35 @@
       },
       {
         "field_hash": {
-          "md": "031d4a2b55ef",
-          "ts": "e8fae96903ce",
-          "lean": "bb32b4903f82",
-          "lean_statement": "4721d3f3bb00"
+          "md": "f4645aa20af9",
+          "ts": "8cc2a50b0896",
+          "lean": "5ab427255a0b",
+          "lean_statement": "c39414c2f789"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "agent:authoring-thread-strands-of-degree-k",
           "version": "v1"
         },
-        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
-        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 0cfd37016617) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Compared with universe_with_given_loop_value_full: items 1 to 5 as in universe_with_given_loop_value_items, and N0, N2 and the criterion for N1 (loop value not a zero divisor) on the strand. The page model has an invariant integral and a frame that the Lean structure lacks; this is recorded in the caveats of the block."
+      },
+      {
+        "field_hash": {
+          "md": "f4645aa20af9",
+          "ts": "35eb73e0acfb",
+          "lean": "68eeb071a971",
+          "lean_statement": "c39414c2f789"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Items 1 to 5 as in universe_with_given_loop_value_items; N0, N2 and the criterion for N1 on the strand as in universe_with_given_loop_value_full. The frame and invariant integral of the page model are in the caveats of the block."
       }
     ]
   }

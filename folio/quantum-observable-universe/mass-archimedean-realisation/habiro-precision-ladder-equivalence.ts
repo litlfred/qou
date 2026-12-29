@@ -12,7 +12,7 @@ export default proposition({
   ],
   proofs: ["prf:habiro-precision-ladder-equivalence"],
   cites: [
-    "habiro2004",
+    "habiro2008",
     "jones1987",
     "wenzl1988",
   ],

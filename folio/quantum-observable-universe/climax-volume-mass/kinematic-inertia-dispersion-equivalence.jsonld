@@ -21,9 +21,6 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-kinematic-inertia-dispersion-equivalence"
   ],
-  "cites": [
-    "references/connes1994"
-  ],
   "tags": [
     "kinematic",
     "mass-energy",

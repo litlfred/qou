@@ -1,9 +1,9 @@
-import MathlibContrib.Data.MassTheory.RadialVolRhoMirrorTest
+import MathlibContrib.Algebra.GroupWithZero.RadialVolRhoMirrorTest
 
 /-!
 # `QOU.MassTheory.RadialVolRhoMirrorTest` (import shim)
 
-This module moved to `MathlibContrib.Data.MassTheory.RadialVolRhoMirrorTest` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.GroupWithZero.RadialVolRhoMirrorTest` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.RadialVolRhoMirrorTest` lines keep working.
 -/

@@ -14,7 +14,6 @@ export default conjecture({
     "bent1961",
     "cusachs1965",
     "huckel1931",
-    "woodward-hoffmann1969",
   ],
   tags: [
     "organic",

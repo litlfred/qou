@@ -12,9 +12,7 @@ export default proposition({
     "def:q-momentum",
     "def:q-energy",
   ],
-  cites: [
-    "connes1994",
-  ],
+  cites: [],
   proofs: ["prf:kinematic-inertia-dispersion-equivalence"],
   tags: [
     "kinematic",

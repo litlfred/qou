@@ -108,19 +108,35 @@
       },
       {
         "field_hash": {
-          "md": "59c00b9ac586",
-          "ts": "ab315146d7c6",
-          "lean": "6ccc35cf346e",
-          "lean_statement": "870c7c2863c7"
+          "md": "3f9b1ee42a10",
+          "ts": "24384c485c80",
+          "lean": "7cac491f5f07",
+          "lean_statement": "1c114fbe03c1"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "agent:authoring-thread-strands-of-degree-k",
           "version": "v1"
         },
-        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
-        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 96b7ae81841b) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Compared with comodule_universe_noether: item 1 as in comodule_universe_full; item 2 is the instance noetherUniverse, whose strand has the fields N0, N1, N2, W2, W3, with volume form cap and one turn s^3."
+      },
+      {
+        "field_hash": {
+          "md": "3f9b1ee42a10",
+          "ts": "24384c485c80",
+          "lean": "7cac491f5f07",
+          "lean_statement": "1c114fbe03c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Item 1 as in comodule_universe_full; item 2 is the instance noetherUniverse, with volume form cap, one turn s^3, and N0, N1, N2, W2, W3 as fields of the strand."
       }
     ]
   }

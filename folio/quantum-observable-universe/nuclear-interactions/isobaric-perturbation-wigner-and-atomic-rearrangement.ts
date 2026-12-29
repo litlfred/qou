@@ -18,13 +18,14 @@ export default theorem({
   ],
   cites: [
     "wigner1937",
-    "thomas1927",
     "nilsson1955",
     "strutinsky1967",
     "bohr-mottelson-pines1958",
     "racah1943",
     "scott1952",
     "moller1995",
+    "thomas1927-tf",
+    "lipkin1960", "nogami1964"
   ],
   computation: {
     engine: "mpmath",

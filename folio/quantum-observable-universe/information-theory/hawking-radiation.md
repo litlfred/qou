@@ -8,6 +8,6 @@ The jet-horizon framework translates this into a direct algebraic interpretation
 
 2. **Degree $\geq 1$ data leaks.** The quotients $A_1/A_0$ and $A_2/A_0$ carry non-trivial sections across $\mathcal{H}$. These constitute the first and second Taylor coefficients of the energy function (linear transport as winding number, curvature as linking number). This data is thermal. It depends on statistical properties (temperature $\sim \eta_q$, :refterm[operational entropy]{#operational-entropy}) rather than individual particle states.
 
-3. **The Bekenstein--Hawking entropy** \cite{bekenstein1973} $S = A / (4\ell_P^2)$ counts the independent degree $\geq 1$ sections on the horizon surface $\mathcal{H}$. In the QOU framework, the area $A$ is the rank of $\Gamma(\mathcal{H}, A_1/A_0)$. This rank measures the dimension of the first-order jet data that the horizon can support.
+3. **The Bekenstein--Hawking entropy** \cite{bekenstein1973,hawking1975} $S = A / (4\ell_P^2)$ counts the independent degree $\geq 1$ sections on the horizon surface $\mathcal{H}$. In the QOU framework, the area $A$ is the rank of $\Gamma(\mathcal{H}, A_1/A_0)$. This rank measures the dimension of the first-order jet data that the horizon can support.
 
 4. **No photons escape.** Photons are degree-$0$ objects ($K = \emptystrand$, step $0$ in the jet-Planck correspondence). The horizon ideal blocks them alongside all other degree-$0$ data. What an external observer detects as "thermal photons" are degree-$1$ winding modes lacking knot identity. These are the Hawking quanta.

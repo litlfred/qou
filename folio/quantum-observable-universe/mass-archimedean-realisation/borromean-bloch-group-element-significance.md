@@ -40,7 +40,7 @@ $K_3(\mathbb{C})$. It would also close the loop:
    extending the Bloch-Wigner regulator to order $h^2$ via the
    $\Phi_q$ formal expansion; the right side is already in
    [the Borromean Markov-trace closed form](#prop:borromean-markov-trace-closed-form).
-2. With the existence of the extended Bloch class $\widehat{\beta}(M_{\mathcal{B}_3}) \in \widehat{\mathcal{B}}(\mathbb{C})$ and its leading regulator evaluation $r_2[\mathcal{B}_3] = 8G$ established by Walter D. Neumann \cite[§1, §14]{neumann2004} for the complete finite-volume hyperbolic Borromean complement, closing the conjecture reduces solely to proving the next-order regulator identity $r_2^{(2)}[\mathcal{B}_3] = -6G$ and its identification with the $h^4$ Markov-trace coefficient $-3/4$.
+2. With the existence of the extended Bloch class $\widehat{\beta}(M_{\mathcal{B}_3}) \in \widehat{\mathcal{B}}(\mathbb{C})$ established by Walter D. Neumann \cite[§1, §14]{neumann2004} for the complete finite-volume hyperbolic Borromean complement, and its leading regulator evaluation $r_2[\mathcal{B}_3] = 8G$ given by the regulator–volume identity \cite{goncharov1999} and Thurston's volume computation \cite[§§3.4, 7]{thurston1978}, closing the conjecture reduces solely to proving the next-order regulator identity $r_2^{(2)}[\mathcal{B}_3] = -6G$ and its identification with the $h^4$ Markov-trace coefficient $-3/4$.
 3. **Cross-validation.** The Pachner–Pentagon state-sum
    and the K-theoretic regulator should both give $h^4 = -3/4$ —
    a triple cross-validation of the topological coefficient.

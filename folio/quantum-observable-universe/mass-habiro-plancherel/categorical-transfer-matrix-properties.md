@@ -57,7 +57,7 @@ the two sources of structure in the Reeb flow:
    Planck step.  At step $k$, the configuration space lifts to
    the $k$-th jet: insertion points acquire $k$-th order Taylor data,
    and knots with crossing number $\leq k$ become encodable.  A configuration
-   $\mathcal{S}_0 = \sum_i (p_i, H_i)$
+   $\mathcal{S}_0 = \sum_i (p_i, K_i)$
    at any reference point in the affine chart may contain
    arbitrarily many constituents --- including hadrons and photons
    ($K = \emptystrand$) --- each carrying only zeroth-order fibre data.

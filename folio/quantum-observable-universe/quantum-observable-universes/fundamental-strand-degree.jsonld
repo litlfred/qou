@@ -12,7 +12,7 @@
   ],
   "label": "prop:fundamental-strand-degree",
   "kind": "proposition",
-  "title": "A fundamental strand of rank at least three has degree three and rank three",
+  "title": "The degree of a fundamental strand bounds its rank",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
@@ -21,17 +21,13 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-fundamental-strand-degree"
   ],
-  "cites": [
-    "references/zhang1998",
-    "references/stephenson-zhang1997"
-  ],
   "tags": [
     "fundamental-strand",
     "volume-form",
     "noetherian",
     "key-result"
   ],
-  "leanRef": "qou:MathlibExt.FundamentalStrand.degree_and_rank",
+  "leanRef": "qou:MathlibExt.Noether.fundamental_strand_degree",
   "text": "fundamental-strand-degree.md",
   "provenance": "authored"
 }

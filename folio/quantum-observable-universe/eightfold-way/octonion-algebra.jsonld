@@ -14,8 +14,7 @@
   "kind": "definition",
   "title": "The octonion algebra $\\mathbb{O}$",
   "cites": [
-    "references/baez2002",
-    "references/albuquerque-majid1999"
+    "references/baez2002"
   ],
   "tags": [
     "octonion",

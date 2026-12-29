@@ -4,7 +4,7 @@ The QOU framework requires three calibration inputs from experiment, denoted $(\
 
 | Input (proxy) | Calibration | Canonical observable | What it fixes | Rel. precision |
 |-------|:--:|-------|--------------|:-:|
-| $m_e = 0.51099895000 \pm 0.00000000015$ MeV | $\mathrm{Cal}_e$ | $m_e$ (leptonic mass scale) | the MeV unit + cohomological period | $2.9 \times 10^{-10}$ |
+| $m_e = 0.51099895069 \pm 0.00000000016$ MeV | $\mathrm{Cal}_e$ | $m_e$ (leptonic mass scale) | the MeV unit + cohomological period | $3.1 \times 10^{-10}$ |
 | $m_{\mathfrak{p}} / m_e = 1836.152673426 \pm 0.000000032$ | $\mathrm{Cal}_q$ | $P_{\mathrm{skew}}^{\beta}$ ($n$ $\beta$-sector bar-skew channel) | aether $q_0$ ($W$-plane modulus) | $1.7 \times 10^{-11}$ |
 | $m_\pi = 139.57039 \pm 0.00018$ MeV | $\mathrm{Cal}_\pi$ | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel) | orthogonal meson scale ($\mathrm{Vol}(\mathrm{Hopf})=0$) | $1.3 \times 10^{-6}$ |
 
@@ -178,9 +178,10 @@ No further parameters exist because:
 - Nuclear shell structure and magic numbers
 - Half-life predictions
 
-**Structurally predicted (verified against CODATA \cite{codata2022}):**
+**Structurally predicted:**
 - Neutron-proton splitting: $m_n - m_p$ from crossing pair
-  isolation (categorical, no calibration beyond $q_0$)
+  isolation (categorical, no calibration beyond $q_0$), verified
+  against CODATA \cite{codata2022}
 - Q-value ratios: dimensionless, from $q_0$ alone
 - Shell structure and magic numbers: from transfer matrix
   eigenvalues at $q_0$

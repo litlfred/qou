@@ -26,6 +26,6 @@ export default remark({
     "conj:yang-mills-mass-gap",
     "quantum-observable-universe:conj:os-reflection-positivity-from-reeb",
   ],
-  cites: ["jaffe2006", "bichon2003", "bichon-derijdt-vaes2006"],
+  cites: ["jaffe2006", "bichon-derijdt-vaes2006", "banica1998-quantum-subfactors"],
   tags: ["yang-mills", "coamenability", "continuum-limit", "fermion-doubling", "dimensional-transmutation", "rung-3a"],
 });

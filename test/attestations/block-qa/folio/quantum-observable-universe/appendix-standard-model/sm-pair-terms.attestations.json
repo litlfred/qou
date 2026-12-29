@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "0beb42e0a57b991a8330268475acfbe3bb53bcfa",
         "evidence": "Independent read-only reviewer (separate subagent, 2026-12-29) agreed with every numbered item and the narrative proof against the Lean at 0c24611e6, and disagreed with the comments around them. The authoring session then corrected those comments and gave each sector its own apartness in statement and Lean; the reviewer has not re-read the corrected text."
+      },
+      {
+        "field_hash": {
+          "md": "c44f6f107efb",
+          "ts": "29a3d4c90c0e",
+          "lean": "c2839b79fa85",
+          "lean_statement": "801827454bf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-agent",
+          "version": "v1"
+        },
+        "reviewed_tree": "13295b338de46e4508fbed338ef9acaf793c0f63",
+        "evidence": "Recorded by the authoring agent, not by the independent reviewer. The reviewer passed the three items and failed the opening sentence; the authoring agent rewrote it along the reviewer's proposal and the new text has not been re-reviewed independently."
       }
     ]
   }

@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.BraidsAndKnots.KauffmanTLReduction
+import MathlibContrib.LowDimTopology.KauffmanTLReduction
 
 /-!
 # `QOU.BraidsAndKnots.KauffmanTLReduction` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.BraidsAndKnots.KauffmanTLReduction` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.KauffmanTLReduction` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.BraidsAndKnots.KauffmanTLReduction` lines keep working.
 -/

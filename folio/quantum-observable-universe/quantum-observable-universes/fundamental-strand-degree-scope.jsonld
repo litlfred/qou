@@ -12,14 +12,19 @@
   ],
   "label": "rem:fundamental-strand-degree-scope",
   "kind": "remark",
-  "title": "Below rank three the degree is not determined",
+  "title": "Every degree is allowed",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree",
     "papers/quantum-observable-universe/blocks/def-fundamental-object"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree",
   "cites": [
-    "references/gurevich-saponov2012-braided-algebras"
+    "references/phung-ho-hai1997-poincare",
+    "references/lu-palmieri-wu-zhang2007",
+    "references/zhang1998",
+    "references/artin-tate-vandenbergh1991",
+    "references/artin-tate-vandenbergh1990",
+    "references/bocklandt-schedler-wemyss2010"
   ],
   "tags": [
     "fundamental-strand",

@@ -17,7 +17,6 @@ export default remark({
     "nilsson1955",
     "gallagher-moszkowski1958",
     "bohr-mottelson-pines1958",
-    "strutinsky1967",
     "bohr-wheeler1939",
     "froman1957",
   ],

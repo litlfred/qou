@@ -2,7 +2,7 @@ Keep the setting of [polynomial growth of the fibre](#conj:fibre-polynomial-grow
 $$
   m_k = \dim \operatorname{Hom}_{\mathbf{C}}(\emptystrand, V^{\otimes 2k}).
 $$
-This is a count inside the braided monoidal category $\mathbf{C}$, with no reference to $\tau$. For the Temperley–Lieb category it is the number of non-crossing pairings of $2k$ points, the Catalan number $m_k = C_k$, at every generic $q$. The **Frobenius–Perron dimension** of $V$ is the growth rate $\operatorname{FPdim} V = \lim_k m_k^{1/2k}$ \cite{egno2015}; here $\operatorname{FPdim} V = 2$.
+This is a count inside the braided monoidal category $\mathbf{C}$, with no reference to $\tau$. For the Temperley–Lieb category it is the number of non-crossing pairings of $2k$ points, the Catalan number $m_k = C_k$, at every generic $q$. The **Frobenius–Perron dimension** of $V$ is the growth rate $\operatorname{FPdim} V = \lim_k m_k^{1/2k}$ (cf. the Frobenius–Perron dimension of a fusion category \cite{egno2015}); here $\operatorname{FPdim} V = 2$.
 
 Through the integral $\int_A$ of the coend, $m_k = \int_A \chi_V^{2k}$, the $2k$-th moment of the character of $V$. Its growth rate is the quantity in the Kesten criterion for coamenability of a compact quantum group \cite{kyed2008}. The statement below uses only the integral, not a norm.
 

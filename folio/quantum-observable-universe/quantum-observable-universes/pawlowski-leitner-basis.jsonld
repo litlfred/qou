@@ -12,7 +12,7 @@
   ],
   "label": "prop:pawlowski-leitner-basis",
   "kind": "proposition",
-  "title": "Pawlowski--Leitner tableau count",
+  "title": "Two-row tableau count",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-spin-half-representation",
     "papers/unital-groebner-bases/blocks/cor-pbw"
@@ -24,7 +24,7 @@
     "papers/quantum-observable-universe/blocks/rem-adjoint-trace"
   ],
   "cites": [
-    "references/leitnerpawloski2004"
+    "references/kassel1995"
   ],
   "tags": [
     "basis",

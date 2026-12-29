@@ -19,8 +19,8 @@
     "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity"
   ],
   "cites": [
-    "references/inoue-kabaya2010",
-    "references/frigerio-moraschini2021"
+    "references/frigerio-moraschini2021",
+    "references/thurston1978"
   ],
   "tags": [
     "simplicial-volume",

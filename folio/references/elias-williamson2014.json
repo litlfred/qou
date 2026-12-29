@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "elias-williamson2014",
+  "type": "article-journal",
+  "title": "The Hodge theory of Soergel bimodules",
+  "author": [
+    {
+      "family": "Elias",
+      "given": "Ben"
+    },
+    {
+      "family": "Williamson",
+      "given": "Geordie"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "180",
+  "issue": "3",
+  "page": "1089-1136",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.4007/annals.2014.180.3.6",
+  "URL": "https://arxiv.org/abs/1212.0791",
+  "note": "Metadata verified 2026-12-29 against Crossref (DOI 10.4007/annals.2014.180.3.6) and arXiv:1212.0791. The arXiv abstract states that Kazhdan-Lusztig polynomials have positive coefficients for arbitrary Coxeter systems. Added 2026-12-29 (citation audit Q113)."
+}

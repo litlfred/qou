@@ -1,3 +1,5 @@
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Nuclear Interactions and Binding*](#chap:nuclear-interactions) and [*Predicted Particle Spectra*](#chap:predicted-spectra).
+
 The half-life formula contains a factor $(q - q^{-1})^5$ and a factor $(q + q^{-1})$. Which of the two dominates depends on $q$. This section sorts β emitters by that, asks what sets the electroweak number $N_v$ that enters the rate, and reads shell structure off individual transitions.
 
 After the last part of the error budget, [the regimes remark](#rem:hadron-half-life-regimes) separates the three regimes of the formula. Two conjectures concern $N_v$: [a tower depth of 90 Hecke generations](#conj:n-v-tower-depth-ninety), and [the leading-order form](#conj:n-v-leading-order-derivation) $N_v = |S_5|\,q_0^{90}$. The origin given for the number 90 is heuristic.

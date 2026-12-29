@@ -11,7 +11,7 @@ export default proposition({
     "prop:discrete-quantum-pressure",
     "prop:colour-ladder-massive-kenyon-chain",
   ],
-  cites: ["lyons-peres2016", "kenyon2002", "jones1985"],
+  cites: ["lyons-peres2016", "kenyon2002", "jones1983", "goodman-delaharpe-jones1989"],
   tags: ["quantum-pressure", "fluid-dynamics", "electrical-network", "fusion-graph", "aether"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.FluidDynamics.AetherFusionCited.aether_shunt_forced_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21185." },

@@ -63,7 +63,7 @@ characterisation of $z = q^3/(q^2+1)$ is the Temperley–Lieb uniqueness argumen
 ($y_{(1^3)}(z) = 0$ has the unique non-trivial root $z = q^3/(q^2+1)$), whose premise — that the
 relevant fibre functor lands in $\mathrm{Rep}(\mathrm{SU}_q(2))$, so that the
 trace factors through $\mathrm{TL}_3$ — has two parts. The first is derived:
-the fibre has rank two, because the Noetherian vacuum algebra, axiom N0
+the fibre has rank two, because the continuum axiom N0
 of the [quantum observable universe](#def:quantum-observable-universe), bounds
 the rank by two, the volume form excludes rank zero, and two-strand chirality,
 axiom W3, excludes rank one. The second is

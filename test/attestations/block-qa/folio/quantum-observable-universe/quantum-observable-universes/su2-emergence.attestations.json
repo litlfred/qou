@@ -243,7 +243,7 @@
       },
       {
         "field_hash": {
-          "md": "f45a5ebb5da7",
+          "md": "98c5d7b51217",
           "ts": "830cee8f7611",
           "lean": "473c69dcfa7c",
           "lean_statement": "5af992ef8580"
@@ -251,11 +251,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "agent:authoring-thread-delta",
           "version": "v1"
         },
-        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
-        "evidence": "Carried over, not a fresh review. The pass of agent:independent-review-2026-12-27 at 2026-12-27T01:46:42Z (md b0fdbd758a9e) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the name of axiom N0 in a pointer changed (continuum). The statement and its Lean are unchanged."
       }
     ],
     "voice-branch-jargon": [

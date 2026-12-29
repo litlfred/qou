@@ -4,4 +4,4 @@
 
 The ring $R = \mathbb{Z}[q^{\pm 1}, (1+q^{2})^{-1}]$ satisfies the hypothesis of part 2: send $q$ to $e^{\pi i/3} \in \mathbb{C}$, where $1 + q^{2} = q$ is not zero. So the trace is not the zero function of $q$ for any closure: not for the unknot, not for a torus knot, and not for the Hopf link, although the complements of these links have no hyperbolic volume. The statement is about functions of $q$. It does not exclude a zero of the trace at some single number $q$.
 
-Part 1 is the classical value $V_L(e^{2\pi i/3}) = 1$ of the Jones polynomial of a link \cite{jones1985}.
+Part 1 is the classical value $V_L(e^{2\pi i/3}) = 1$ of the Jones polynomial of a link, stated for knots in \cite[Thm.~14]{jones1985}.

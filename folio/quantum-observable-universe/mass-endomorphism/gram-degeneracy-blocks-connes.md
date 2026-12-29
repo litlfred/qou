@@ -47,7 +47,7 @@ recast in order-unit generality by Marc A. Rieffel \cite{rieffel1999,rieffel2004
 linked to Wasserstein transport by Francesco D'Andrea and Pierre Martinetti
 \cite{dandrea-martinetti2010}. On any order-unit algebra, Rieffel's Lip-norm theorem
 establishes that $d(\varphi,\psi)$ defines a finite state-space metric if and only if
-$\ker L$ reduces to scalar multiples of the identity \cite{rieffel1999,latremoliere2016};
+$\ker L$ reduces to scalar multiples of the identity \cite{rieffel1999} (see also \cite{latremoliere2016} for the current framework);
 Bruno Iochum, Thomas Krajewski, and Pierre Martinetti \cite{iochum-krajewski-martinetti2001}
 track the resulting infinite-distance walls on finite-dimensional algebras whenever the
 representation kernel is non-trivial, together with the finite shortest-path distance
@@ -67,8 +67,8 @@ $e^{i\pi/r}$ to annihilate tilting modules of zero quantum dimension; here $q > 
 on the real hyperbolic ray where $U_q(\mathfrak{sl}_2)$ is semisimple, and the Markov
 trace radical arises from Michio Jimbo's two-row $\mathrm{SU}_q(2)$ Schur--Weyl rank
 cap \cite{jimbo1986}, which sets the Young-diagram trace weights of Vaughan F. R. Jones
-\cite{jones1987}, Hans Wenzl \cite{wenzl1988}, Rosa C. Orellana \cite{orellana1998},
-and Meinolf Geck and Sofia Lambropoulou \cite{geck-lambropoulou-2004} to zero on every
+\cite{jones1987} and Hans Wenzl \cite{wenzl1988} (with type-$B$ analogues by Rosa C. Orellana
+\cite{orellana1998} and Meinolf Geck and Sofia Lambropoulou \cite{geck-lambropoulou-2004}) to zero on every
 partition with $\ell(\lambda) \ge 3$, leaving the planar algebra of Harold Neville
 Vazeille Temperley and Elliott H. Lieb \cite{temperley-lieb1971}. Second, spectral
 Standard Model geometries \cite{chamseddine-connes-1997} posit a semisimple finite

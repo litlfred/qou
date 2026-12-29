@@ -1,6 +1,6 @@
 The identity is Kirillov's form of the pentagon after a change of variables. The work is to see that the change of variables is harmless.
 
-*Kirillov's form.* Write $p = q^{-1}$ and set $a = v$, $b = u$. The relation $uv = q\,vu$ says $vu = p\,uv$, that is $ab = p\,ba$. For $e_p(x) = \sum_j x^j/(p;p)_j$, Kirillov's Theorem I gives $e_p(a)\,e_p(b) = e_p(b)\,e_p(-ba)\,e_p(a)$ \cite[§2.5, Thm. I]{kirillov1995}. Its proof compares the coefficients of $b^k a^n$ on both sides, which reduces the identity to a $q$-Chu–Vandermonde sum. It needs nothing but the invertibility of each $1 - p^{i}$.
+*Kirillov's form.* Write $p = q^{-1}$ and set $a = v$, $b = u$. The relation $uv = q\,vu$ says $vu = p\,uv$, that is $ab = p\,ba$. For $e_p(x) = \sum_j x^j/(p;p)_j$, Kirillov's Theorem I gives $e_p(a)\,e_p(b) = e_p(b)\,e_p(-ba)\,e_p(a)$ \cite[§2.5, Thm. I]{kirillov1995}. Kirillov derives it from his Lemma 9, eqs. (2.57)–(2.58) \cite[§2.5]{kirillov1995}; equivalently, comparing the coefficients of $b^k a^n$ on both sides reduces the identity to a $q$-Chu–Vandermonde sum. It needs nothing but the invertibility of each $1 - p^{i}$.
 
 *From $e_p$ to $\Phi_q$.* Expanding the product gives $\Phi_q(z) = \prod_{k \ge 1}(1 - p^k z)^{-1} = \sum_j (pz)^j/(p;p)_j = e_p(pz)$. So the corpus function is Kirillov's function with its argument multiplied by $p$, and the pentagon is needed for the pair $(pa, pb)$ instead of $(a, b)$.
 

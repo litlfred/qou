@@ -90,11 +90,14 @@ $\int_A : A \otimes A \to K$ on the QOU observable algebra is an
 witnessing the self-duality $A \cong A^\vee$ as objects of the
 rigid braided monoidal category. It is **not** a Lebesgue-style
 measure-theoretic integral, and it is **not** a surrogate for
-one. The Costin–Ehrlich–Friedman theorem
-\cite{costin-ehrlich-friedman2015} rules out any translation-
-invariant measure on the full ring $C(\mathbf{No})$, so no
-axiomatic stipulation could install one without contradicting a
-proved theorem.
+one. Costin, Ehrlich and Friedman
+\cite{costin-ehrlich-friedman2015} construct a surreal integral with good
+properties only on a restricted class of functions (semi-algebraic, analytic,
+meromorphic and, more generally, Écalle–Borel transseriable ones), and prove a
+set-theoretic obstruction to extending many larger families of functions
+naturally to $\mathbf{No}$; they give no natural integral on the full ring
+$C(\mathbf{No})$, and they do not prove that no translation-invariant measure
+exists there.
 
 What the Frobenius axiom does instead is *select* a sub-algebra
 of admissible observables. An object $A$ in the monoidal

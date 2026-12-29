@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NeutronStaticReading.lean",
+  "verdicts": {
+    "one_add_mul": {
+      "hash": "e0c1e2930351",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `one_add_mul` (Mathlib/Algebra/Ring/Defs.lean:159); the statements differ: local `theorem one_add_mul (q qi o : R) (ho : o * (q + qi) = q - qi) : (1 + o) * (q + qi) = 2 * q`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

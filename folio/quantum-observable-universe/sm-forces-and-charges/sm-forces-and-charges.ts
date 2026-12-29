@@ -9,7 +9,7 @@ import { chapter, section } from "../../schema/builders";
  *  (owner 2026-12-18: card tap "Yes, both chapters"; "the existing courseware is only a GUIDE, not a RULE ... conceptual guides around particles, forces, QED, QCD").
  * Owner, 2026-12-29: "use this language to simplify Vol 2 exposition, rewrite SM in
  * terms of this". The guides use the strands, degrees and sectors of Volume I
- * (sec:vacuum-forces); def:standard-model-sectors names the three sectors.
+ * (sec:vacuum-forces); def:standard-model gives the axioms.
  */
 export default chapter({
   title: "Forces and Charges",
@@ -21,24 +21,29 @@ export default chapter({
       blocks: ["sm-fc-intro"],
     }),
     section({
-      title: "Three strands",
+      title: "Three strands and three axioms",
       label: "sec:sm-fc-forces",
-      blocks: ["sm-fc-forces", "standard-model-sectors"],
+      blocks: ["sm-fc-forces", "standard-model", "standard-model-notes"],
     }),
     section({
       title: "Charges",
       label: "sec:sm-fc-groups",
-      blocks: ["sm-fc-groups", "sm-fc-example"],
+      blocks: ["sm-fc-groups", "sm-fc-example", "sm-charge", "sm-charge-proof", "sm-anomalies", "sm-anomalies-proof"],
     }),
     section({
       title: "Left and right",
       label: "sec:sm-fc-handedness",
-      blocks: ["sm-fc-handedness"],
+      blocks: ["sm-fc-handedness", "sm-handedness", "sm-handedness-proof"],
     }),
     section({
-      title: "Assumptions and other forces",
+      title: "What follows, and other forces",
       label: "sec:sm-fc-assumptions",
-      blocks: ["sm-fc-assumptions", "sm-fc-other-forces"],
+      blocks: ["sm-axioms-account", "sm-fc-other-forces"],
+    }),
+    section({
+      title: "Beyond the Standard Model",
+      label: "sec:sm-beyond",
+      blocks: ["beyond-by-relation", "strands-joined", "strands-joined-proof", "joined-strands-su5", "further-line", "further-line-proof", "sm-beyond-table"],
     }),
     section({
       title: "In this paper",

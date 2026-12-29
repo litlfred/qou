@@ -21,6 +21,7 @@ export default remark({
     "yue-dewey-gilliam2013",
     "gonzalez-ucntau2021",
     "pdg2024",
+    "chang-mohapatra-parida1984",
   ],
   computation: {
     engine: "mpmath",

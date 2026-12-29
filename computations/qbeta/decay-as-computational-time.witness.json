@@ -21,9 +21,9 @@
       "muon": "3.52666723229e+17",
       "charged pion": "5.52016098277e+15",
       "tau lepton": "783672269385.0",
-      "Z boson": "36.5505734981"
+      "Z boson": "36.5507338294"
     },
-    "span_orders": "25.53535939",
+    "span_orders": "25.53535748",
     "identity": "N_ops(K) = tau_K/t_C(K) = (hbar/Gamma_K)/(hbar/m_K c^2) = m_K/Gamma_K",
     "crossing_observation": "scope-(a) only, 3 points \u2014 reported so a negative is on record, not offered as a mechanism",
     "crossing_monotone": false,
@@ -39,7 +39,7 @@
     {
       "name": "particle_relative_tick_repairs_it_everywhere",
       "passed": true,
-      "detail": "N_ops = m/Gamma >= 1 for all 5 particles (Z: 36.5506) \u2014 by construction, since a resonance narrower than its own mass is what 'resonance' means"
+      "detail": "N_ops = m/Gamma >= 1 for all 5 particles (Z: 36.5507) \u2014 by construction, since a resonance narrower than its own mass is what 'resonance' means"
     },
     {
       "name": "the_target_is_dimensionless",
@@ -58,8 +58,8 @@
     }
   ],
   "allPassed": true,
-  "computedAt": "2026-12-23T06:42:05.373677+00:00",
+  "computedAt": "2026-12-29T18:10:47.449323+00:00",
   "scriptFile": "decay_as_computational_time_probe.py",
-  "scriptHash": "6f30927f60a9",
-  "commitSha": "7269f5dee1480df4d4a0e6c4e7bf6a9e14943df9"
+  "scriptHash": "a8b91dd976c6",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38"
 }

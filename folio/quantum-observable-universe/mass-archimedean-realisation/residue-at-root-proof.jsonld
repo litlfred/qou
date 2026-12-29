@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-residue-at-root"
   ],
+  "cites": [
+    "references/habiro2008"
+  ],
   "text": "residue-at-root-proof.md",
   "provenance": "authored"
 }

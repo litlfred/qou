@@ -278,19 +278,35 @@
       },
       {
         "field_hash": {
-          "md": "9fb208bd7654",
-          "ts": "5dd36f259342",
-          "lean": "9a14c4b04709",
-          "lean_statement": "862c1dfe94c7"
+          "md": "34ccedbb182e",
+          "ts": "feaf373e99ca",
+          "lean": "7cac491f5f07",
+          "lean_statement": "1c114fbe03c1"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "agent:authoring-thread-strands-of-degree-k",
           "version": "v1"
         },
-        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
-        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 2eb781da8de1) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Compared with comodule_universe_noether: existence over a nonzero Noetherian ring with s a unit and every q^n - 1 a unit is the instance noetherUniverse. The universal frame is prop:oq-su2-universal-frame, cited in the proof."
+      },
+      {
+        "field_hash": {
+          "md": "34ccedbb182e",
+          "ts": "feaf373e99ca",
+          "lean": "7cac491f5f07",
+          "lean_statement": "1c114fbe03c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Existence is the instance noetherUniverse in comodule_universe_noether, under the same hypotheses."
       }
     ],
     "voice-branch-jargon": [

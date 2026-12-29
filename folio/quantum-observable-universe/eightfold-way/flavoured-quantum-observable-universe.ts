@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 /**
  * The colour fundamental W as an axiom datum: a second fundamental strand,
- * bigger than V. Degree three and rank three are results
+ * of degree three (assumed). Rank three is a result
  * (prop:fundamental-strand-degree).
  *
  * Owner ruling 2026-11-27 (bean qou-j3w6, option A; supersedes owner
@@ -18,7 +18,7 @@ export default definition({
   title: "Flavoured quantum observable universe",
   defines: ["flavoured-quantum-observable-universe", "colour-fundamental", "colour-vacuum-ring"],
   uses: ["def:quantum-observable-universe", "def:fundamental-object", "prop:fundamental-strand-degree", "prop:schur-weyl-eightfold", "conj:fibre-polynomial-growth"],
-  cites: ["zhang1998", "greenberg1964", "dubois-violette2007-multilinear", "stephenson-zhang1997", "artin-tate-vandenbergh1991", "gurevich-saponov2012-braided-algebras", "phung-ho-hai2003-homological-determinant", "majid-markl1996-glueing"],
+  cites: ["zhang1998", "greenberg1964", "dubois-violette2007-multilinear", "stephenson-zhang1997", "artin-tate-vandenbergh1991", "gurevich-saponov2012-braided-algebras", "phung-ho-hai2003-homological-determinant", "majid-markl1996-glueing", "gurevich1991"],
   lean: {
     ref: "qou:QOU.TwoStrandUniverse",
   },
@@ -33,6 +33,7 @@ export default definition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "W now has degree three as part of the datum and 'bigger than V' is a result. Owner card taps 17:36:31Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMJ1zXzKwSJc44UhefBA3nqq), \"Say it in S0\", and 17:57:18Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMJTn1duSLvacc8ce4CmnmhL), \"Yes, use these three\". Lean BiggerStrand carries both the degree and the size as data." },
     { kind: "note", date: "2026-12-29", body: "The same datum over any quantum observable universe, with the general degree theorem applied to it, is ObservableUniverse.SecondStrand and second_strand (lean/CompactQuantumMetrics/UniverseModels.lean)." },
     { kind: "status", date: "2026-12-29", body: "The definition no longer lists clauses for W. W is a second fundamental strand, bigger than V, and Lambda^3 W = empty strand, rank three and non-self-duality follow (prop:fundamental-strand-degree). Owner card tap 2026-12-29 15:30:57Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMXY1z4DBFQtonhyYXoFe3fW), \"Split, 'fundamental strand'\"; owner message 15:39:02Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMPo3xk3jyKVEAqxrsoU85rd), \"go ahead and implement those changes and merge\". New with respect to the old clauses: chirality W3 is now asked of W, and the normalisation c^2 t = 1 is part of W2. The old wording is in fsh-guts/retired-blocks/axioms-before-the-split-2026-12-29. Lean: QOU.TwoStrandUniverse (finite rank, with a model in CompactQuantumMetrics/TwoStrandUniverseWitness.lean), ObservableUniverse.SecondStrand for the full definition; TwoStrandUniverse.toFlavoured gives the data of FlavouredQuantumObservableUniverse." },
     { kind: "status", date: "2026-12-22", body: "Owner card tap 10:49:13Z 2026-12-22, verbatim \"Build the Lean instance\" on \"Build a Lean instance of the flavoured universe, the way V's was built?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgXVDLe2ucxKCVpELnHBT9N8). Lean QOU.FlavouredWitness.flavouredQOU builds every field of FlavouredQuantumObservableUniverse on CartanCat R u with an A2 colour plane added to the weight lattice (standard axioms only); QOU.PreTranscription.T2ColourWeightsNotInLorentzPlane.no_colour_triple shows the Lorentzian plane alone cannot carry W. Clause 4 (colour vacuum ring) is not a Lean field and is not checked for this model in Lean." },

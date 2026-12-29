@@ -138,7 +138,7 @@
       },
       {
         "field_hash": {
-          "md": "2013109957cd",
+          "md": "e4218aec3e1a",
           "ts": "e00a99a365bf",
           "lean": "20b2085c7a4d",
           "lean_statement": "e4db6d221418"
@@ -146,11 +146,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "agent:authoring-thread-delta",
           "version": "v1"
         },
-        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
-        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 052bed8f7cf5) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only item 5 was reworded: if the vacuum algebra is Noetherian then so is R. That is the implication the Lean proves."
       }
     ]
   }

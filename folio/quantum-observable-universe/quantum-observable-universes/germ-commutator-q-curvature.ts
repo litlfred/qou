@@ -21,6 +21,7 @@ export default proposition({
     "substrate-parameter",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "Item (b) of the Lean `germ_commutator_q_curvature` is short: under the fixed-increment hypotheses the curvature reduces to `ab − ba` by substitution, and `[1 + a, 1 + b] = [a, b]` is a noncommutative-ring identity. Item (a), the structure equation and the annihilation of doubly flat sections, is the substantive part, so the block is not marked trivial. Caveat recorded under the RT-3 rank-3 review (owner card 2026-12-29); bean qou-da6d." },
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.LocalQ.germ_commutator_q_curvature. Axioms propext, Classical.choice, Quot.sound at most. Issue #21094." },
     {
       kind: "note",

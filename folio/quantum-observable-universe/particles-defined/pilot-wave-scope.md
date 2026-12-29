@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
+
 Readers who know de Broglie–Bohm theory will recognise a two-layer structure here. This section says how far the resemblance goes.
 
 **What matches.** In a pilot-wave theory, a guiding layer carries the dynamics and the observed quantities are read off from it. Here the guiding layer is the Aether: the Frobenius–Hopf object $A$ together with the [aether deformation parameter](#def:aether-parameter) $q$. The observed quantities are trace functionals of algebra elements, and the zero-photon response of a braid is the Jones–Markov trace of its closure. The guiding layer is algebraic, not a wave on configuration space. In the classical limit $q \to 1$ the transition kernel of the Markov trace reduces to Brownian motion. At $q = q_0$ it carries the Nelson-type stochastic mechanics of the introduction, with an osmotic and a current velocity.

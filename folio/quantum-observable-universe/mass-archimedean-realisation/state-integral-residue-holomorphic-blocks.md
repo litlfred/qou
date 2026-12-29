@@ -1,6 +1,6 @@
 **From tetrahedron state integrals to formal $q$-series blocks**
 
-On Thurston's ideal triangulation of the figure-eight complement $S^3 \setminus 4_1$ into [two regular ideal tetrahedra](#thm:figure-eight-complement), the dihedral angle structure examined in [the ideal-tetrahedron law of sines](#thm:ideal-tetrahedron-law-of-sines) acquires a quantum counterpart in the Andersen–Kashaev state integral \cite{andersen-kashaev2014}. Closing the integration contour in the upper half-plane replaces Faddeev's quantum dilogarithm by a sum of simple-pole residues at $X = q^{-m}$ ($m \ge 0$), factoring the partition function into a bilinear pairing of holomorphic blocks \cite{beem-dimofte-pasquetti2014,garoufalidis-kashaev2015}.
+On Thurston's ideal triangulation of the figure-eight complement $S^3 \setminus 4_1$ into [two regular ideal tetrahedra](#thm:figure-eight-complement), the dihedral angle structure examined in [the ideal-tetrahedron law of sines](#thm:ideal-tetrahedron-law-of-sines) acquires a quantum counterpart in the Andersen–Kashaev state integral \cite{andersen-kashaev2014}. Closing the integration contour in the upper half-plane replaces Faddeev's quantum dilogarithm by a sum of simple-pole residues at $X = q^{-m}$ ($m \ge 0$), factoring the partition function into a bilinear pairing of holomorphic blocks \cite{beem-dimofte-pasquetti2014,garoufalidis-kashaev2017}.
 
 Both the pole-residue factorization of a single ideal tetrahedron and the Stokes ray-crossing invariance of the two-vacuum block pairing are purely ring-theoretic identities: neither requires analytic continuation, contour estimates, or division in a field.
 
@@ -36,7 +36,7 @@ $$
   \bigl((q;q)_m\bigr)^2 \;=\; (q;q)_m^2.
 $$
 
-The resulting summand $q^{m(m+1)}/(q;q)_m^2$ is the two-tetrahedron building block of the Dimofte–Gaiotto–Gukov three-dimensional index \cite{beem-dimofte-pasquetti2014}. Multiplying by a single framing unit $(-1)^m q^{-m(m+1)/2}$ restores the alternating sign and single triangular exponent of the Garoufalidis–Kashaev series $g_0(q) = \sum_{m=0}^\infty (-1)^m q^{m(m+1)/2}/(q;q)_m^2$ associated with the geometric conjugate flat connections of $4_1$.
+The resulting summand $q^{m(m+1)}/(q;q)_m^2$ is the two-tetrahedron building block of the Dimofte–Gaiotto–Gukov three-dimensional index \cite{dimofte-gaiotto-gukov2013}. Multiplying by a single framing unit $(-1)^m q^{-m(m+1)/2}$ restores the alternating sign and single triangular exponent of the Garoufalidis–Kashaev series $g_0(q) = \sum_{m=0}^\infty (-1)^m q^{m(m+1)/2}/(q;q)_m^2$ associated with the geometric conjugate flat connections of $4_1$.
 
 **Unimodular Stokes invariance across sector walls**
 
