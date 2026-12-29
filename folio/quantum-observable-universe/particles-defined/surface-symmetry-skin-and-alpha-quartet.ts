@@ -14,7 +14,6 @@ export default theorem({
     "myers-swiatecki1969",
     "danielewicz2003",
     "nolen-schiffer1969",
-    "strutinsky1967",
     "bardeen-cooper-schrieffer1957",
     "mayer1949",
   ],

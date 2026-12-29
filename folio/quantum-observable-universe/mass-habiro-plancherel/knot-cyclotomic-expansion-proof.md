@@ -33,4 +33,4 @@ The factors $g$ do not vanish here and cancel along a closed state, and $\nu^2$ 
 
 *Item 2.* The product $\prod_{j \le i}(2 - q^j - q^{-j})$ is a unit times $(q;q)_i^2$. It vanishes modulo $(q;q)_N$ for $i \ge N$, so the series $\Phi_K = \sum_i a_i \prod_{j \le i} (2 - q^j - q^{-j})$ converges in the Habiro ring, in which $q$ is a unit. At $q = r^4$ with $q^N = 1$ the terms with $i \ge N$ vanish, and in the others $2 = q^N + q^{-N}$. What is left is the expansion of $J_N$.
 
-*Item 3.* By the theorem of Murakami and Murakami \cite[§§3--4]{murakami-murakami2001} Kashaev's $R$-matrix is, at such an $r$, a twist of the one that defines $J_N$, and the twist does not change the number by which the partly closed braid acts. $\square$
+*Item 3.* By the theorem of Murakami and Murakami \cite[§§3--4]{murakami-murakami2001} Kashaev's $R$-matrix is, at such an $r$, conjugate by a change of basis to the one that defines $J_N$, up to a scalar factor. Conjugation does not change the number by which the partly closed braid acts, and Murakami and Murakami compensate the scalar factor by the framing normalisation, so that number is unchanged. $\square$

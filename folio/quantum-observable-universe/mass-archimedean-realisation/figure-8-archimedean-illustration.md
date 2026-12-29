@@ -1,5 +1,5 @@
-The figure-8 knot $4_1$ is the smallest hyperbolic knot
-\cite{thurston1978, cao-meyerhoff2001} and serves as the cleanest illustration of the
+The figure-8 knot $4_1$ is the hyperbolic knot whose complement has the smallest volume
+\cite{cao-meyerhoff2001} and serves as the cleanest illustration of the
 dual existence forced by
 [Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
 *algebraic / motivic in the :refterm[aether]{#aether}, transcendental in the
