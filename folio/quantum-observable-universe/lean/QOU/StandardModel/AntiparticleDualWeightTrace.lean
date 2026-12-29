@@ -36,6 +36,9 @@ antiparticle has its particle's mass" is not a theorem: it is the named choice N
 an antiparticle at `q⁻¹` (`QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout`). Until
 2026-12-07 this paragraph read N32 as retired, which held only for the Route A map.
 
+Since the owner card of 2026-12-29 the antiparticle is the dual process and the CP image is its
+mirror picture; the equality of masses is proved in `QOU.StandardModel.AntiparticleDual`.
+
 Ref: [leitner2026] `def:antiparticle`, `def:antiparticle-mass-readout`,
 `def:sector-labelled-mass`; Kassel, *Quantum Groups*, VIII.1 (the check-`R` matrix of `V ⊗ V`).
 -/
