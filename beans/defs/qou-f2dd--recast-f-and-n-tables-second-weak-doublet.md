@@ -16,7 +16,7 @@ parent: qou-x2v3
 **Done.** Every row of both tables sorted against S0, S1, S2: https://claude.ai/artifact/6FuavbUTjwfdatMKYZEPGk . Owner tap "Recast both, add the new row", 2026-12-29 16:37:59Z. Both tables are recast in PR #21562, with new row F39, F34 as the counted row N74 (17 counted), the table "Beyond the Standard Model" in Volume II, its evidence in Volume III and a remark on the W_R searches. Owner taps 16:46:07Z (no new strand), 16:48:11Z, 16:57:36Z, 16:57:45Z.
 
 **Approved, on that branch.**
-- N table: 17 counted rows (16 in #21549, plus N74). N34 loses its trivial-determinant clause to S0; what is left is that W⊗W has two different simple strands. N71 becomes "the pair of charges acts as a doublet at q". N5 points to S2, N12 to S1, N37 mostly to S1.
+- N table: 16 counted rows (N74 added, N34 moved into S0). N34 loses its trivial-determinant clause to S0; what is left is that W⊗W has two different simple strands. N71 becomes "the pair of charges acts as a doublet at q". N5 points to S2, N12 to S1, N37 mostly to S1.
 - F table: plus one new row, "the second doublet".
 
 **Second weak doublet, row by row.** The row verdicts are by hand, not reviewed. The obstruction compiles in a standalone Lean 4.35 file; the Hecke action on the pair and the F5 expansions are checked by computer algebra.
@@ -32,7 +32,7 @@ parent: qou-x2v3
 **Added 18:1xZ (owner 17:47:30Z "formalize and write up").** Volume II: `rem:beyond-by-relation`, `prop:strands-joined`, `rem:joined-strands-su5`, `prop:further-line`. Volume III: `rem:testing-relations`. Lean `MathlibExt.StrandsJoined`, no sorry.
 
 **Next step.**
-0. The owner reads the new pages. When the axioms branch states degree 3 in S0 (owner tap 17:36:31Z), ask the owner whether N34 leaves the count (17 to 16).
+0. The owner reads the new pages. N34 moved into S0, 16 counted (owner tap 18:09:24Z); the remainder is F40. The elliptic colour row is provisional: drop it if no crossing fits Volume I's axioms. Take the F32 row text when its PR exists.
 1. Keep #21562 mergeable; retarget it to `main` when the Standard Model axioms land.
 2. If wanted, move the Lean obstruction from the project file into `MathlibExt.ElementaryStrand` with a statement in the paper.
 
