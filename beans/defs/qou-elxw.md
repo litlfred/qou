@@ -17,7 +17,7 @@ Pages: mass-identity-su2, categorical-point-su2, weight-decomposition-su2, weigh
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at 49b50aa7b258, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at 8960d86265e6); owner card (wording changes); merged.
 
 - 2026-12-29 02:31Z: all six proved and the pages rewritten at cf496fde45: MeanCharacter, CompactGroupCharacter, SU2Mass, GradedDifferentialForms, AlgebraicDeRham, SL2TorusWeights, SL2ContactForm, SL2IdentityCotangent, DeterminantVolume, TorusWeightProjector. KG-UPDATE PASS. Tests running. Ready for the second reading.
 
@@ -53,3 +53,6 @@ page says it. Of clause 3, the determinant in every rank is settled, in `plane_e
 Clause 3, what is left. The grading by any commutative monoid is now in `weight_decomposition_every_item`, but the page that states it,
 `ex:weight-decomposition-su2`, names `weight_projector_every_item`, which has only the grading over the complex numbers. Please add the clause there too, or
 let the sentence on the page link to `ex:weight-decomposition-def-su2` and state it on that page.
+
+Settled at 8960d86265e6. `weight_projector_every_item` now ends with the grading of the forms for every commutative ring, commutative algebra and
+commutative monoid, in exactly one way. The theorem compiles here on `propext`, `Classical.choice`, `Quot.sound`.

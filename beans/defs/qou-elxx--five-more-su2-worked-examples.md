@@ -17,7 +17,7 @@ Pages: tannaka-dual-su2, categorical-connection-su2, direct-limit-algebra-su2, v
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at 49b50aa7b258, two clauses open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at 8960d86265e6); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -43,3 +43,8 @@ it does not say that the operators invariant under the group are in `U(su(2))`, 
 commute with a translation. Please add the converse: over the complex numbers, an operator that commutes with the left translations by all elements of
 `SU(2)` is left invariant. It follows because a polynomial function on `SL_2` that vanishes on `SU(2)` is zero, applied to the first factor. The
 argument works over `R` for every set of points of `SL_2(R)` that separates the elements of `O(R)`, since `O(R)` is free over `R`.
+
+Settled at 8960d86265e6; the changed theorems compile here on `propext`, `Classical.choice`, `Quot.sound`. Clause 1: the last paragraph of
+`ex:tannaka-dual-su2` states that the class contains `V`, the trivial representation, every `E^n` and every `E^m x E^n`, and that `E^n` need not be free;
+the last conjunct of `tannaka_dual_every_item` says exactly this, for monoids. Clause 2: `direct_limit_algebra_su2_every_item` has "left invariant if and only
+if it commutes with the left translations by `SU(2)`", and with the clause on multiplications it gives both sentences of the page.
