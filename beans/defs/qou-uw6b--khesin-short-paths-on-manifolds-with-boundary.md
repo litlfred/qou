@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-29T09:59:14Z
+updated_at: 2026-12-29T10:12:30Z
 parent: qou-5vkl
 ---
 
@@ -169,3 +169,6 @@ InteriorSimplyConnected.lean: simplyConnectedSpace_interiorOpens_of_halfSpace, n
 - Fam2 (AeAffine.lean), with Fam := Fam2 nu nu. The ShortPathsClosed cone (986 modules) rebuilds, 0 errors.
 - exists_legs_on (Boundary/LegsOn.lean) gives Fam2 I (nu.restrict N) nu, no CompactSpace.
 - Next: generalise the Fam combinators (FamComp, FamJn, FamRev, FamOff, FamScatter, ...) from Fam to Fam2, then the consumers up to short_limit.
+
+## 2026-12-29 10:45Z: combinators generalised
+Fam2.comp/jn/rev landed (Fam.* kept as one-measure corollaries; cone rebuilds clean). Note: Scatter I nu0 nu a already has two measures, so Fam.scatter generalises directly. Remaining Fam consumers: Fam.off (Off nu m), mean_kap / mean_dbl (integrate over nu, IsFiniteMeasure, global hI; apply on interiorOpens with nu0 = nu.restrict S), fam_cone_leg, CellMean, CellDom, ClassDom, BrkEq, EdgeFam, LinkGrid, Cones, EndLoops, FixedLoop, Families, TwoFamilies. Pattern: change the statement to Fam2 I nu0 nu, keep a Fam.* wrapper theorem (an alias breaks field notation), then rebuild the cone (~8 min).
