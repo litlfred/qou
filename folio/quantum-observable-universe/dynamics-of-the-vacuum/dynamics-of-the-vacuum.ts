@@ -62,7 +62,7 @@ export default chapter({
     }),
 
     // Owner Carl 2026-12-29: one definition of force for every strand, before
-    // transcription; Volume II names the forces of the Standard Model by type.
+    // transcription and names no force.
     section({
       title: "Forces, sectors and exterior states",
       label: "sec:vacuum-forces",
