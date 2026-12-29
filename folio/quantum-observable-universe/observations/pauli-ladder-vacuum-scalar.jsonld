@@ -21,7 +21,7 @@
     "nuclear-binding",
     "pauli"
   ],
-  "leanRef": "qou:QOU.Nuclear.PauliLadderVacuumScalar.two_mul_sum_ge",
+  "leanRef": "qou:QOU.Nuclear.PauliLadderVacuumScalar.pauli_ladder_every_item",
   "text": "pauli-ladder-vacuum-scalar.md",
   "provenance": "authored"
 }

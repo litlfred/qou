@@ -28,7 +28,7 @@
     "markov-trace",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.MassTheory.GenerationTwistTrace.trace_twist_step",
+  "leanRef": "qou:QOU.MassTheory.GenerationTwistTrace.generation_twist_trace",
   "text": "generation-twist-trace.md",
   "provenance": "authored"
 }

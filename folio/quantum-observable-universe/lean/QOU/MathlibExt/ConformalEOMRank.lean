@@ -69,9 +69,9 @@ theorem finite_of_fibre (w : σ → M) (m : M)
   let S : Set (σ →₀ ℕ) := {d | Finsupp.weight w d = m}
   haveI : Finite S := hfin.to_subtype
   haveI : Module.Finite K (S →₀ K) := Module.Finite.finsupp
-  haveI : Module.Finite K (Finsupp.supported K K S) :=
-    Module.Finite.equiv (Finsupp.supportedEquivFinsupp (M := K) (R := K) S).symm
-  exact Module.Finite.equiv (R := K) (M := Finsupp.supported K K S) (LinearEquiv.ofEq _ _
+  haveI : Module.Finite K (AddMonoidAlgebra.supported K K S) :=
+    Module.Finite.equiv (AddMonoidAlgebra.supportedEquivFinsupp (R := K) (S := K) S).symm
+  exact Module.Finite.equiv (R := K) (M := AddMonoidAlgebra.supported K K S) (LinearEquiv.ofEq _ _
     (weightedHomogeneousSubmodule_eq_finsupp_supported (R := K) w m).symm)
 
 omit [IsDomain K] in
@@ -79,9 +79,9 @@ omit [IsDomain K] in
 theorem free_of_fibre (w : σ → M) (m : M) :
     Module.Free K (weightedHomogeneousSubmodule K w m) := by
   let S : Set (σ →₀ ℕ) := {d | Finsupp.weight w d = m}
-  haveI : Module.Free K (Finsupp.supported K K S) :=
-    Module.Free.of_equiv (Finsupp.supportedEquivFinsupp (M := K) (R := K) S).symm
-  exact Module.Free.of_equiv (R := K) (M := Finsupp.supported K K S) (LinearEquiv.ofEq _ _
+  haveI : Module.Free K (AddMonoidAlgebra.supported K K S) :=
+    Module.Free.of_equiv (AddMonoidAlgebra.supportedEquivFinsupp (R := K) (S := K) S).symm
+  exact Module.Free.of_equiv (R := K) (M := AddMonoidAlgebra.supported K K S) (LinearEquiv.ofEq _ _
     (weightedHomogeneousSubmodule_eq_finsupp_supported (R := K) w m).symm)
 
 /-- **The `∂`-quotient count.** Modulo `f · (weight m)`, the weight-`(m + e)` piece has rank
@@ -418,7 +418,7 @@ def IsWeightedHomogeneousIdeal (w : σ → M) (J : Ideal (MvPolynomial σ K)) : 
   ∀ j ∈ J, ∀ m, weightedHomogeneousComponent w m j ∈ J
 
 /-- The weight-`m` piece of an ideal, as a `K`-submodule. -/
-def idealPiece (w : σ → M) (J : Ideal (MvPolynomial σ K)) (m : M) :
+noncomputable def idealPiece (w : σ → M) (J : Ideal (MvPolynomial σ K)) (m : M) :
     Submodule K (MvPolynomial σ K) :=
   J.restrictScalars K ⊓ weightedHomogeneousSubmodule K w m
 

@@ -1,4 +1,4 @@
-| Coefficient | Spectral derivation | Empirical verification |
+| Term | Stratum sum attached to it | Comparison with measurement |
 |---|---|---|
 | $\lambda_V$ | $w_{(n)} \cdot \log\bigl\lvert\!\int_{A_{(n)}}\!\rho(\beta_\mathcal{K})\bigr\rvert$ | open: ${}^4\mathrm{He}$ test in `verify-mass-computation` |
 | $\lambda_S$ | $w_{(n-1,1)} \cdot \log\bigl\lvert\!\int_{A_{(n-1,1)}}\!\cdot\bigr\rvert$ | open |

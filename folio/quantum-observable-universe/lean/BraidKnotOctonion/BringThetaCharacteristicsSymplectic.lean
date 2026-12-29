@@ -48,6 +48,8 @@ symplectic intersection form `ω`:
 * That `H₁(Σ₄, 𝔽₂)` of Bring's curve is symplectically `S₅`-isomorphic to `V₀ ⊕ V₀*` is cited
   to Braden & Disney-Hogg (2024) §2.2–2.3 & §5.3; Mathlib does not formalize the homology of
   algebraic curves.
+* The orbits and the numbers 120 and 136 for the curve itself do not need this module: they are proved for the divisor
+  classes in `RiemannSurfaceField.bring_theta_orbits` and `RiemannSurfaceField.bring_theta_count`.
 * Per bean `qou-9l0d`'s anti-fit note, uniqueness of the `S₅`-invariant even theta
   characteristic (the Szegő / Burns spin structure) is a classical theorem of algebraic
   geometry, not a QOU prediction.
@@ -75,7 +77,8 @@ theorem zmod2_two_mul (a : ZMod 2) : 2 * a = 0 := by
   fin_cases a <;> decide
 
 theorem zmod2_zero_or_one (a : ZMod 2) : a = 0 ∨ a = 1 := by
-  fin_cases a <;> simp
+  fin_cases a
+  exacts [Or.inl rfl, Or.inr rfl]
 
 theorem zmod2_eq_of_add_eq_zero {a b : ZMod 2} (h : a + b = 0) : a = b := by
   calc a = a + (b + b) := by rw [zmod2_add_self, add_zero]
@@ -638,7 +641,7 @@ theorem zToB_bToZ (b : Bool) : zToB (bToZ b) = b := by
   cases b <;> decide
 
 theorem bToZ_zToB (a : ZMod 2) : bToZ (zToB a) = a := by
-  fin_cases a <;> decide
+  fin_cases a <;> rfl
 
 theorem bToZ_xor (a b : Bool) : bToZ (xor a b) = bToZ a + bToZ b := by
   cases a <;> cases b <;> decide

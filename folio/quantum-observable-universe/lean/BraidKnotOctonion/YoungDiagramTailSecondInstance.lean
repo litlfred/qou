@@ -395,17 +395,17 @@ theorem depthOne_int_sum_collapse (r : ℕ) (hr : 1 ≤ r) :
   have hm1 : (∑ j ∈ Finset.range (r + 4), (uWeight (r + 3) j : ℤ) * ((r + 3).choose j : ℤ) ^ 2)
       = ((r : ℤ) + 3) * ((r : ℤ) + 2) * ((2 * (r + 2)).choose (r + 2) : ℤ) := by
     have h := congrArg (fun x : ℕ => (x : ℤ)) (uMoment1 (r + 2))
-    push_cast at h; convert h using 2
+    push_cast at h; convert h using 2 <;> ring1
   have hm2 : (∑ j ∈ Finset.range (r + 4), (uWeight (r + 3) j : ℤ) ^ 2 * ((r + 3).choose j : ℤ) ^ 2)
       = ((r : ℤ) + 3) ^ 2 * ((r : ℤ) + 2) ^ 2 * ((2 * (r + 1)).choose (r + 1) : ℤ) := by
     have h := congrArg (fun x : ℕ => (x : ℤ)) (uMoment2 (r + 1))
-    push_cast at h; convert h using 2
+    push_cast at h; convert h using 2 <;> ring1
   have hm3 : (∑ j ∈ Finset.range (r + 4), (uWeight (r + 3) j : ℤ) ^ 3 * ((r + 3).choose j : ℤ) ^ 2)
       = ((r : ℤ) + 3) ^ 2 * ((r : ℤ) + 2) ^ 2
         * (((r : ℤ) + 1) * (r : ℤ) * ((2 * r).choose r : ℤ)
           + ((r : ℤ) + 2) * ((2 * (r + 1)).choose (r + 1) : ℤ)) := by
     have h := congrArg (fun x : ℕ => (x : ℤ)) (uMoment3 r)
-    push_cast at h; convert h using 2
+    push_cast at h; convert h using 2 <;> ring1
   -- Central-binomial step relations connecting C_r3, C_r2, C_r1 to Cr = C(2r, r).
   set Cr : ℤ := ((2 * r).choose r : ℤ)
   set Cr1 : ℤ := ((2 * (r + 1)).choose (r + 1) : ℤ)
@@ -416,10 +416,10 @@ theorem depthOne_int_sum_collapse (r : ℕ) (hr : 1 ≤ r) :
     push_cast at h; exact h
   have hc2 : ((r : ℤ) + 2) * Cr2 = 2 * (2 * (r : ℤ) + 3) * Cr1 := by
     have h := congrArg (fun x : ℕ => (x : ℤ)) (BinomialSquareSums.succ_mul_central_succ (r + 1))
-    push_cast at h; convert h using 2
+    push_cast at h; convert h using 2 <;> ring1
   have hc3 : ((r : ℤ) + 3) * Cr3 = 2 * (2 * (r : ℤ) + 5) * Cr2 := by
     have h := congrArg (fun x : ℕ => (x : ℤ)) (BinomialSquareSums.succ_mul_central_succ (r + 2))
-    push_cast at h; convert h using 2
+    push_cast at h; convert h using 2 <;> ring1
   rw [hexpand, hm0, hm1, hm2, hm3] at hunif
   rw [hcastN] at hunif
   set S := ((depthOneShapes (r + 3)).map
@@ -501,7 +501,7 @@ theorem depthOne_int_sum_collapse (r : ℕ) (hr : 1 ≤ r) :
                   * (((r : ℤ) + 3) * ((r : ℤ) + 2) * Cr2))
               + ((r : ℤ) + 1) * ((N * (N - 2) * (N - 1) ^ 2) * Cr3)) := by
       have h := congrArg (fun z : ℤ => ((r : ℤ) + 1) * z) hunif
-      dsimp only at h
+      (try dsimp only at h)
       linarith [h]
     rw [ht3, ht2, ht1, ht0] at hmul
     dsimp [N] at hmul

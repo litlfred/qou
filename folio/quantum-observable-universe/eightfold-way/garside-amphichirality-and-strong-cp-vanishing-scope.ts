@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:garside-amphichirality-and-strong-cp-vanishing-scope",
   title:
-    "Tree-level strong-CP vanishing $\\theta_{\\mathrm{QCD}}^{\\mathrm{tree}} = 0$ on the amphichiral gluon-unit subalgebra and isolation of the electroweak quark-mass determinant phase",
+    "Tree-level strong-CP vanishing $\\theta_{\\mathrm{QCD}}^{\\mathrm{tree}} = 0$ on the amphichiral Borromean-step subalgebra and isolation of the electroweak quark-mass determinant phase",
   interprets: "thm:garside-amphichirality-and-strong-cp-vanishing",
   uses: [
     "thm:garside-amphichirality-and-strong-cp-vanishing",

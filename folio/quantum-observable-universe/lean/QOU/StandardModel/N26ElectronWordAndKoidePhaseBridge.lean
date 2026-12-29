@@ -58,7 +58,7 @@ bridge advancing three core structural targets with zero fitted parameters (`sel
 
 -- Ref: [koide1983prd] Y. Koide, Phys. Rev. D 28 (1983) 252–254
 -- Ref: [brannen2006] C. A. Brannen, The Lepton Masses (2006)
--- Ref: [klein1884] F. Klein, Vorlesungen über das Ikosaeder (1884)
+-- Ref: [klein1884ikosaeder] F. Klein, Vorlesungen über das Ikosaeder (1884)
 -- Ref: [kassel2008] C. Kassel, V. Turaev, Braid Groups, GTM 247 (2008)
 -/
 

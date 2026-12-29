@@ -42,7 +42,7 @@ class HasAllSubstantiveFillers
     substantive-fillers classes in scope, the §3b-cond hooks for
     BlochGroup quotient, Cl_2 pentagon, and Faddeev-Kashaev limit
     are jointly available — the upstream classes
-    `Cl_2_PentagonIdentity` (refuted: `not_cl_2_pentagonIdentity`) and
+    `Cl_2_PentagonIdentity` (proved: `instCl_2_PentagonIdentity`) and
     `ArchimedeanLimit` from prior files (`HasBlochGroupQuotient`, a
     `: True` marker, was removed 2026-11-15) are all
     "Mathlib-pending" but **structurally connected** via this

@@ -2,6 +2,7 @@
 import json, os
 from statistics import median
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 def main():
     with mp.workdps(30):
         H = os.path.dirname(os.path.abspath(__file__))
@@ -36,7 +37,7 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "drip-symmetry.witness.json"), "w"), indent=1)
+        json.dump(_str_f64(out), open(os.path.join(H, "drip-symmetry.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
         for g in groups: print(g, {a: (round(v["mean_abs_pct"], 2), round(v["median_signed_pct"], 2)) for a, v in out[g].items()})
         print("pred1", out["pred1"], "pred2", out["pred2"])
 

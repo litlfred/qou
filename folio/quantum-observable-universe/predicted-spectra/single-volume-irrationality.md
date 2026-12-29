@@ -12,14 +12,16 @@ $$
 
 Ap\'ery (1978) proved $\zeta(3) \notin \mathbb{Q}$, but $\zeta(3)$ is not a hyperbolic volume of this kind: the regular ideal tetrahedron has volume $\mathrm{Cl}_2(\pi/3) = 1.01494\ldots$ (half the figure-eight volume), while $4\zeta(3) = 4.808\ldots$. The Borromean volume is $\mathrm{Vol}(\mathcal{B}_3) = 8G$ with $G$ Catalan's constant, so its irrationality is the open irrationality of $G$. Knot complement volumes sum Bloch--Wigner dilogarithm values $D(z_i)$ at algebraic arguments. The arithmetic of these sums lies beyond current methods.
 
-Irrationality forms the weakest link in the transcendence chain:
+Algebraic independence of the three volumes implies the other two statements:
 
 $$
   \text{irrationality}
   \;\Longleftarrow\;
-  \mathbb{Q}\text{-linear independence (Borel--Zagier)}
-  \;\Longleftarrow\;
-  \text{algebraic independence.}
+  \text{algebraic independence}
+  \;\Longrightarrow\;
+  \mathbb{Q}\text{-linear independence (Borel--Zagier).}
 $$
+
+Linear independence does not imply irrationality: one of three linearly independent numbers can be rational.
 
 Proving any of these statements for the QOU volumes demands a breakthrough in transcendental number theory.

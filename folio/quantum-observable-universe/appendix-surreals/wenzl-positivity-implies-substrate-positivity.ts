@@ -10,7 +10,7 @@ export default proposition({
     "A haploid aether in $\\mathrm{Rep}\\,\\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system",
   uses: [
     "def:frobenius-hopf-aether",
-    "conj:os-reflection-positivity-from-reeb",
+    "prop:thermal-reflection-positivity-haar",
   ],
   cites: [
     "carpi-gaudio-giorgetti-hillier2023",

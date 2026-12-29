@@ -1,4 +1,4 @@
-**Proof.** Insert and remove the middle term $(1_A \otimes g) \circ \delta_Y \circ f$. Whiskering is functorial, $1_A \otimes (g \circ f) = (1_A \otimes g) \circ (1_A \otimes f)$, so
+Insert and remove the middle term $(1_A \otimes g) \circ \delta_Y \circ f$. Whiskering is functorial, $1_A \otimes (g \circ f) = (1_A \otimes g) \circ (1_A \otimes f)$, so
 $$
   \mathrm{Def}(g \circ f) = (1_A \otimes g) \circ (1_A \otimes f) \circ \delta_X - (1_A \otimes g) \circ \delta_Y \circ f + (1_A \otimes g) \circ \delta_Y \circ f - \delta_Z \circ g \circ f .
 $$

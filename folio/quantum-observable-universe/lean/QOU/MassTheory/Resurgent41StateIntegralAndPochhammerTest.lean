@@ -52,7 +52,7 @@ the `#19247` Habiro / Garoufalidis–Kashaev / Dedekind `η` bridge (`fitted_par
      envelope from the oscillatory crest near-hit of `η₁ G₀ = 212.389 ppb`.
 
 -- Ref: [garoufalidis2015] S. Garoufalidis, R. Kashaev, Res. Math. Sci. 2 (2015) 11
--- Ref: [dglz2009] T. Dimofte, S. Gukov, J. Lenells, D. Zagier, Commun. Num. Theor. Phys. 3 (2009) 363
+-- Ref: [dimofte-gukov-lenells-zagier-2009] T. Dimofte, S. Gukov, J. Lenells, D. Zagier, Commun. Num. Theor. Phys. 3 (2009) 363
 -- Ref: [garoufalidis2021] S. Garoufalidis, J. Gu, M. Marino, Commun. Math. Phys. 386 (2021) 469–493
 -/
 

@@ -3,8 +3,7 @@ import MathlibExt.BarParityZeta4Swap
 /-!
 # The figure-eight cusp shape in bar-parity coordinates — `barEven = 1`, `barOdd² = −3`
 
-The **cusp side** of the pole→cusp story (`conj:algebraic-geometric-dilog-equivalence`;
-the *pole* side is proved in `QOU.QBeta.QPochhammerPoles`).  The complete
+The complete
 hyperbolic structure on the figure-eight complement `S³∖4₁` has both ideal
 tetrahedra at the **shape** `ω = e^{iπ/3}`, the primitive sixth root of unity —
 the root of the cyclotomic `Φ₆(z) = z² − z + 1` whose splitting field is the
@@ -35,7 +34,7 @@ Any commutative ring, §7c. No `c_k` wired; no archimedean evaluation.
 
 -- Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7 (§4, Lemma 4.1(a)–(b))
 -- Ref: [dimofte-garoufalidis-2013] https://doi.org/10.2140/gt.2013.17.1253 (Defns. 1.1–1.2, §2.6 4₁ NZ datum)
--- Ref: [leitner2026] conj:algebraic-geometric-dilog-equivalence
+-- Ref: [leitner2026] prop:q-product-zeros-not-cusps
 -- Ref: [leitner2026] docs/audits/2026-07-11-qbeta-c3-barodd-nz-deformation-gap.md
 -/
 
@@ -53,7 +52,7 @@ def IsCuspShape (ω : R) : Prop := ω ^ 2 - ω + 1 = 0
 /-- The cusp shape is nonzero (`Φ₆(0) = 1 ≠ 0`). -/
 theorem cuspShape_isUnit {ω : R} (hω : IsCuspShape ω) : IsUnit ω := by
   have hp : ω ^ 2 - ω + 1 = 0 := hω
-  exact isUnit_of_mul_eq_one _ (1 - ω) (by linear_combination -hp)
+  exact IsUnit.of_mul_eq_one (a := _) (1 - ω) (by linear_combination -hp)
 
 theorem cuspShape_ne_zero [Nontrivial R] {ω : R} (hω : IsCuspShape ω) : ω ≠ 0 :=
   (cuspShape_isUnit hω).ne_zero

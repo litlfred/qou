@@ -1,0 +1,54 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T00:54:06.054358+00:00",
+  "commitSha": "3d37ed082e0f48e32d95b61cbbc60f0786db8440",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "backward-braids-8-1of4",
+  "scriptFile": "backward_probe.py",
+  "scriptHash": "fa64e413099a",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/emitted_photon_word/backward_probe.py",
+      "braids",
+      "8",
+      "1/4"
+    ],
+    "reproduce": "python3 -u computations/probes/emitted_photon_word/backward_probe.py braids 8 1/4"
+  },
+  "description": "Backward test for an emitted photon: PREREGISTRATION-backward.md, part B. Exact modulo a prime.",
+  "data": {
+    "results": {
+      "counts": {
+        "split": 995,
+        "no decay": 1309,
+        "linked, isospin 0,1": 3361,
+        "linked, isospin 1": 310,
+        "linked, isospin 0,1,2": 688
+      },
+      "T-paper hits": []
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "arithmetic modulo a prime at random q; q0 is not read"
+}

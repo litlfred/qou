@@ -21,7 +21,7 @@ $$
   + (z^3 + z^2 + z + 1) = 0
 $$
 
-in the color variable $X$ at spacetime ratio $z$. The stability cubic and the color cubic are both one-variable cubics parametrized by another variable, arising from the same $\chi = -6$ surface. The elliptic stability conjecture posits that when the pairing energy lifts the stability cubic to genus $1$, the resulting elliptic curve is isogenous to the color fiber.
+in the color variable $X$ at pair ratio $z$. The stability cubic and the color cubic are both one-variable cubics parametrized by another variable, arising from the same $\chi = -6$ surface. The elliptic stability conjecture posits that when the pairing energy lifts the stability cubic to genus $1$, the resulting elliptic curve is isogenous to the color fiber.
 
 **The $n/p$ ratio.**
 

@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.Subdivision.CombVerticesLeft
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Subdivision: `affine_map`
 
@@ -24,7 +26,7 @@ theorem affine_map (v : Fin (m + 1) → simplex.{u} n) (z : ((SSet.chains k).obj
   have h : affine m ≫ toSSet.map (affineMap v) =
       SSet.indiscrete.map (fun t => comb t v) ≫ affine n := by
     ext a w
-    exact ULift.ext _ _ (TopCat.hom_ext (ContinuousMap.ext fun t => comb_comb _ _ _))
+    exact ULift.ext (TopCat.hom_ext (ContinuousMap.ext fun t => comb_comb _ _ _))
   have := ConcreteCategory.congr_hom (congrArg (fun a => ((SSet.chains k).map a).f l) h) z
   simp only [Functor.map_comp, HomologicalComplex.comp_f] at this
   exact this

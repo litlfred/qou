@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Convolution
 import QOU.Transcendental.MathlibExt.Dbar.CauchyKernel
 import QOU.Transcendental.MathlibExt.Dbar.KernelIntegrable
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
 /-!
 # The inhomogeneous Cauchy–Riemann equation with compactly supported right side
@@ -37,7 +38,7 @@ theorem exists_dbar_eq {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g) (hc : HasCompac
     have hd := (hc.hasFDerivAt_convolution_right L hinv hg z).fderiv
     have hex : ConvolutionExistsAt (fun w : ℂ => w⁻¹) (fderiv ℝ g) z (L.precompR ℂ) volume :=
       (hc.fderiv (𝕜 := ℝ)).convolutionExists_right _ hinv
-        (hg.continuous_fderiv le_rfl) z
+        (hg.continuous_fderiv one_ne_zero) z
     have hap : ∀ a : ℂ, fderiv ℝ v z a = ∫ w, w⁻¹ * fderiv ℝ g (z - w) a := by
       intro a
       rw [hd]
@@ -50,7 +51,7 @@ theorem exists_dbar_eq {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g) (hc : HasCompac
     have hdh : ∀ w, dbar h w = -(fderiv ℝ g (z - w) 1 + I * fderiv ℝ g (z - w) I) := by
       intro w
       have h1 : HasFDerivAt h (-(fderiv ℝ g (z - w))) w := by
-        have h2 := ((hg.differentiable le_rfl (z - w)).hasFDerivAt).comp w
+        have h2 := ((hg.differentiable one_ne_zero (z - w)).hasFDerivAt).comp w
           ((hasFDerivAt_id w).const_sub z)
         refine h2.congr_fderiv ?_
         ext; · simp
@@ -68,7 +69,7 @@ theorem exists_dbar_eq {g : ℂ → ℂ} (hg : ContDiff ℝ 1 g) (hc : HasCompac
   have hpi : ((2 * Real.pi : ℝ) : ℂ) ≠ 0 := by
     exact_mod_cast (by positivity : (2 * Real.pi) ≠ 0)
   refine ⟨fun z => ((2 * Real.pi : ℝ) : ℂ)⁻¹ * v z, contDiff_const.mul hv, fun z => ?_⟩
-  have h1 := ((hv.differentiable le_rfl z).hasFDerivAt).const_mul ((2 * Real.pi : ℝ) : ℂ)⁻¹
+  have h1 := ((hv.differentiable one_ne_zero z).hasFDerivAt).const_mul ((2 * Real.pi : ℝ) : ℂ)⁻¹
   rw [dbar, h1.fderiv]
   have h2 := hdv z
   rw [dbar] at h2

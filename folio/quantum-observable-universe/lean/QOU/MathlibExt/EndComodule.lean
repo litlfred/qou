@@ -200,7 +200,7 @@ theorem eval_comm :
   apply TensorProduct.ext
   apply b.ext; intro m
   apply b.end.ext; rintro ⟨k, l⟩
-  simp only [LinearMap.compr₂_apply, TensorProduct.mk_apply, LinearMap.comp_apply, eval_tmul,
+  simp only [LinearMap.compr₂_apply, LinearMap.compr₂ₛₗ_apply, TensorProduct.mk_apply, LinearMap.comp_apply, eval_tmul,
     Module.Basis.end_apply_apply, Comodule.tensorCoact, TensorProduct.map_tmul, coact_basis,
     endCoact_basis, TensorProduct.sum_tmul, TensorProduct.tmul_sum, map_sum,
     Comodule.mulPair_tmul, LinearMap.lTensor_tmul]

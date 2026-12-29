@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Ring.Defs
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 
 /-!
 # QOU.FluidDynamics.BlowupYekutieli — blowup as Yekutieli lifting obstruction
@@ -15,6 +15,12 @@ existence of a finite obstruction level `n*` at which lifting first fails.
   v smooth  ⟺  κ_n(v) = 0  ∀ n,
   v blows up  ⟺  ∃ n*, κ_{n*}(v) ≠ 0.
 ```
+
+The definition in the paper is now the existence of a compatible sequence of lifts
+(`QOU.LiftingDescent.TowerLifting.LiftsThrough`). The equivalence of this file needs that the class
+of level `n` does not depend on the lifts chosen below it
+(`QOU.LiftingDescent.TowerLifting.liftsThrough_iff_of_independent`); in general it does
+(`exists_choice_dependent`).
 
 ## Formalisation notes
 

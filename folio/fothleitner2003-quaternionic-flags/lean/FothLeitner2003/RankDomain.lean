@@ -136,9 +136,9 @@ lemma exists_finset_carried {k : ℕ} {x : ExteriorAlgebra K V} (hx : x ∈ ⋀[
   | add x y _ _ hx hy =>
     obtain ⟨S, hS⟩ := hx
     obtain ⟨T, hT⟩ := hy
-    have hs : (S : Set V) ⊆ ((S.toSet ∪ T.toSet).toFinite.toFinset : Finset V) := by
+    have hs : (S : Set V) ⊆ (((S : Set V) ∪ (T : Set V)).toFinite.toFinset : Finset V) := by
       intro a ha; simpa using Or.inl ha
-    have ht : (T : Set V) ⊆ ((S.toSet ∪ T.toSet).toFinite.toFinset : Finset V) := by
+    have ht : (T : Set V) ⊆ (((S : Set V) ∪ (T : Set V)).toFinite.toFinset : Finset V) := by
       intro a ha; simpa using Or.inr ha
     exact ⟨_, Submodule.add_mem _ (carried_mono (Submodule.span_mono hs) hS)
       (carried_mono (Submodule.span_mono ht) hT)⟩
@@ -152,7 +152,7 @@ lemma exists_retract [Module.Projective K V] {k : ℕ} {x : ExteriorAlgebra K V}
     (hx : x ∈ ⋀[K]^k V) : ∃ (S : Finset V) (φ : V →ₗ[K] (S → K)) (ψ : (S → K) →ₗ[K] V)
       (U : Submodule K V), x ∈ Carried k U ∧ ∀ u ∈ U, ψ (φ u) = u := by
   obtain ⟨T, hT⟩ := exists_finset_carried hx
-  obtain ⟨s, hs⟩ := Module.projective_def'.1 (inferInstanceAs (Module.Projective K V))
+  obtain ⟨s, hs⟩ := (Module.projective_def' (R := K) (P := V)).1 inferInstance
   have hfin : (⋃ t ∈ T, ((s t).support : Set V)).Finite :=
     T.finite_toSet.biUnion fun t _ => (s t).support.finite_toSet
   refine ⟨hfin.toFinset, LinearMap.pi fun i => Finsupp.lapply (i : V) ∘ₗ s,

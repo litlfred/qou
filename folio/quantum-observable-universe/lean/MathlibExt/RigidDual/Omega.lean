@@ -2,6 +2,10 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The dual of an algebra as a bimodule, and its rigidifying isomorphism
@@ -151,7 +155,6 @@ theorem ext_dual [Module.Finite R M] [Module.Projective R M] {x y : M} (h : ∀ 
 theorem sum_tmul_evl {n : ℕ} {e : Fin n → M} {e' : Fin n → M →ₗ[R] R} (he : ∀ x, ∑ i, e' i x • e i = x)
     (z : M ⊗[R] N) : ∑ i, e i ⊗ₜ[R] evl (e' i) z = z := by
   induction z with
-  | zero => simp
   | tmul x y =>
     have : ∀ i, e i ⊗ₜ[R] evl (e' i) (x ⊗ₜ[R] y) = (e' i x • e i) ⊗ₜ[R] y := fun i => by
       rw [evl_tmul, tmul_smul, smul_tmul']
@@ -168,14 +171,12 @@ theorem ext_evl [Module.Finite R M] [Module.Projective R M] {z z' : M ⊗[R] N}
 @[simp] theorem evl_rTensor {M' : Type*} [AddCommGroup M'] [Module R M'] (v : M' →ₗ[R] R) (f : M →ₗ[R] M')
     (z : M ⊗[R] N) : evl v (f.rTensor N z) = evl (v ∘ₗ f) z := by
   induction z with
-  | zero => simp
   | tmul x y => simp
   | add z z' hz hz' => simp only [map_add, hz, hz']
 
 @[simp] theorem evl_lTensor {N' : Type*} [AddCommGroup N'] [Module R N'] (v : M →ₗ[R] R) (f : N →ₗ[R] N')
     (z : M ⊗[R] N) : evl v (f.lTensor M z) = f (evl v z) := by
   induction z with
-  | zero => simp
   | tmul x y => simp
   | add z z' hz hz' => simp only [map_add, hz, hz']
 
@@ -225,7 +226,7 @@ theorem exists_coact (W : Type*) [AddCommGroup W] [Module R W] [Module Aᵐᵒ�
   have : ∀ i, (show Omega R A from e' i) a • op (e i) • w = op (e' i a • e i) • w := fun i => by
     rw [op_smul, smul_assoc]
     try rfl
-  simp only [this, ← Finset.sum_smul, ← Finset.op_sum, he]
+  (try simp only [this, ← Finset.sum_smul, ← Finset.op_sum, he])
 
 /-- **The dual of a finite projective algebra is rigid.** The form `f` goes to the element of
 `Omega ⊗ Omega` whose value at `(a, b)` is `f (a b)`. -/

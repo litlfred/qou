@@ -28,6 +28,8 @@
 -/
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -54,7 +56,7 @@ theorem integral_sq_weight (a b : ℝ) :
     have hbt : HasDerivAt (fun s : ℝ => b - s) (-1) t := by
       simpa using (hasDerivAt_id t).const_sub b
     have h3 : HasDerivAt (fun s : ℝ => (b - s) ^ 3) (3 * (b - t) ^ 2 * (-1)) t := by
-      simpa using hbt.pow 3
+      simpa using hbt.fun_pow 3
     have := (h3.neg).div_const 6
     convert this using 1
     ring

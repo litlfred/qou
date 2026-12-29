@@ -27,10 +27,11 @@ from `a` copies of `𝟑` and `b` copies of `𝟑̄`:
 
     triality a b = a − b   in ℤ/3,      contains a singlet  ↔  triality a b = 0
 
-The **equivalence** is the model, cited from standard `SU(3)` representation
-theory, exactly as `Sym2GateMultiplicity.sym2SingletCount` is the model there —
-Mathlib has no `SU(3)` type, so the count is stated as a definition and labelled
-as one.  Everything below the definition is *derived*.
+The **equivalence** is proved in `MathlibExt/MixedInvariants`: a nonzero
+invariant form in `a` vectors and `b` covectors exists iff `a ≡ b` modulo the
+rank, over every nonzero commutative ring (`exists_invariant_iff`) and for the
+special unitary group over `ℂ` (`exists_specialUnitary_invariant_iff`).  This
+file starts from the definition `triality a b = 0`.
 
 ## What is proved
 
@@ -280,5 +281,20 @@ theorem neutral_iff_decomposition (a b : ℕ) :
   · exact neutral_decomposition
   · rintro ⟨m, n, n', rfl, rfl⟩
     exact decomposition_neutral m n n'
+
+/-- **Colour neutrality is a grading by `ℤ/3`**, every item of `prop:colour-triality-selection`. -/
+theorem colour_triality_selection :
+    ((∀ a b : ℕ, Neutral a b ↔ a ≡ b [MOD 3]) ∧
+      (∀ a b c d : ℕ, triality (a + c) (b + d) = triality a b + triality c d) ∧
+      ∀ a b c d : ℕ, Neutral a b → Neutral c d → Neutral (a + c) (b + d)) ∧
+    (∀ a b : ℕ, Neutral a b ↔ ∃ m n n' : ℕ, (a, b) = m • (1, 1) + n • (3, 0) + n' • (0, 3)) ∧
+    ((¬ Neutral 1 0 ∧ ¬ Neutral 2 0 ∧ ¬ Neutral 4 0) ∧ Neutral 2 2 ∧ Neutral 4 1) ∧
+    ∀ a b : ℕ, 2 * triality a b = 0 ↔ Neutral a b := by
+  refine ⟨⟨neutral_iff_mod, triality_add, fun _ _ _ _ => neutral_add⟩, fun a b => ?_,
+    ⟨⟨single_quark_not_neutral, diquark_not_neutral, four_quark_not_neutral⟩, tetraquark_neutral, pentaquark_neutral⟩,
+    fun a b => trialityWeighted_eq_zero_iff (k := 2) (by decide) a b⟩
+  rw [neutral_iff_decomposition]
+  refine exists_congr fun m => exists_congr fun n => exists_congr fun n' => ?_
+  simp [mul_comm]
 
 end QOU.Eightfold.TrialitySelectionRule

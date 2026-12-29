@@ -4,7 +4,7 @@ export default remark({
   label: "rem:reeb-u1-five-roles",
   interprets: "prop:reeb-u1-chart-swap",
   title:
-    "Five roles of the Reeb $U(1)$: Wick rotation, $i$, chart-swap, knot framing, OS reflection",
+    "Five roles of the Reeb $U(1)$, and the thermal circle apart from them",
   tags: [
     "reeb",
     "chart-transition",
@@ -18,6 +18,7 @@ export default remark({
     "rem:affine-chart-origin-of-i-and-q",
     "def:frobenius-hopf-aether",
     "def:reeb-thermal-circle",
-    "def:reeb-charge-circle",
+    "def:reeb-time-loop",
+    "def:categorical-time",
   ],
 });

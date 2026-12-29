@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.Subdivision.ContinuousSimplexIff
 import QOU.Transcendental.MathlibExt.Subdivision.CombComb
 
 /-!
@@ -17,8 +18,8 @@ namespace TopCat
 variable {k : Type u} [Ring k] {X Y : TopCat.{u}} {m n l : ℕ}
 
 theorem continuous_comb (v : Fin (m + 1) → simplex.{u} n) : Continuous fun t => comb t v := by
-  refine continuous_uliftUp.comp (Continuous.subtype_mk (continuous_pi fun i => ?_) _)
-  refine continuous_finset_sum _ fun j _ => Continuous.mul ?_ continuous_const
-  exact (continuous_apply j).comp (continuous_subtype_val.comp continuous_uliftDown)
+  refine continuous_simplex_iff.mpr fun i => ?_
+  change Continuous fun t : simplex.{u} m => ∑ j : Fin (m + 1), t.down.1 j * (v j).down.1 i
+  exact continuous_finsetSum _ fun j _ => (continuous_simplex_iff.mp continuous_id j).mul continuous_const
 
 end TopCat

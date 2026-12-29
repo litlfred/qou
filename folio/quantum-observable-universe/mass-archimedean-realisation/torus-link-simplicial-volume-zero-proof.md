@@ -22,10 +22,10 @@ $$
 $$
 where the first two terms cancel in the sum over $j$. What is left is the sum of the simplices $(P_m, P_{m+1}, s_j, s_{j+1})$. It is a boundary too: by the boundary of $(P_0, P_m, P_{m+1}, s_j, s_{j+1})$ each simplex is a difference in $m$ plus a difference in $j$, and both cancel over the period.
 
-**Counting.** Take $p = r = y_0$ and $N = nk$. Since $W_{j+n} = W_j \zeta$, we have $W_N = \zeta^k$. Also $\zeta^{-k} \cdot y_0 = y_{nk} = y_0$, so $P_N = P_0$ and $s_N = s_0$, and the double sum is zero. It is also a multiple of $z$, for two reasons.
+**Counting.** Take $p = r = y_0$ and $N = nk$. Since $W_{j+n} = W_j \zeta$, one has $W_N = \zeta^k$. Also $\zeta^{-k} \cdot y_0 = y_{nk} = y_0$, so $P_N = P_0$ and $s_N = s_0$, and the double sum is zero. It is also a multiple of $z$, for two reasons.
 
-- *A full period in $m$.* Fix $j$ and let $m = j + bn + i$ with $0 \le b < k$ and $0 \le i < n$. We have $t_{j+n} = t_j$. So the terms with $i = 0$ have a repeated vertex and count as zero. For $i > 0$, the term $X(j, j + bn + i)$ is $X(j, j + i)$ with the base point $\zeta^b \cdot p$ in place of $p$. The class of $z$ does not depend on the base points, by the proof of the theorem on closed braids. So the sum over $0 \le j < k$ and all $m$ in a period is $k\, z$.
-- *A full period in $j$.* We have $W_{j+k} = W_k W_j$, so $X(j+k, m+k)$ is $X(j, m)$ moved by $W_k$. The sum over all $j$ in a period is therefore $n$ times the sum over $0 \le j < k$.
+- *A full period in $m$.* Fix $j$ and let $m = j + bn + i$ with $0 \le b < k$ and $0 \le i < n$. One has $t_{j+n} = t_j$. So the terms with $i = 0$ have a repeated vertex and count as zero. For $i > 0$, the term $X(j, j + bn + i)$ is $X(j, j + i)$ with the base point $\zeta^b \cdot p$ in place of $p$. The class of $z$ does not depend on the base points, by the proof of the theorem on closed braids. So the sum over $0 \le j < k$ and all $m$ in a period is $k\, z$.
+- *A full period in $j$.* One has $W_{j+k} = W_k W_j$, so $X(j+k, m+k)$ is $X(j, m)$ moved by $W_k$. The sum over all $j$ in a period is therefore $n$ times the sum over $0 \le j < k$.
 
 Together, $nk\, z \equiv 0$. Over the real numbers this gives $z \equiv 0$, so the norm is $0$.
 

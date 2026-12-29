@@ -6,7 +6,7 @@
 
 *(c) (Backward differences.) In a commutative ring, for every $h$ and $n \ge 0$ there is an $r$ with $\sum_{k<n}(1-h)^k = n - \binom n2h + h^2r$.*
 
-*(d) (Nelson's constant.) Let $K$ be a field with $2 \ne 0$, $\hbar_q \ne 0$, and $c, \kappa, \hbar, m, D \in K$ with $c, m \ne 0$, $\kappa = \tfrac12\hbar_q$, $\hbar = c\,\hbar_q$, $2\kappa m = \hbar^2$ and $2mD = \hbar$. Then $D = 1/(2c)$. So $D = \tfrac12\hbar_q$ exactly when $c\,\hbar_q = 1$, and $D = \tfrac12$ when $c = 1$.*
+*(d) (Nelson's constant.) Let $K$ be a commutative ring, $q \in K^\times$, and $c, \kappa, \hbar, m, D \in K$ with $2\kappa = \hbar_q$, $\hbar = c\,\hbar_q$, $2\kappa m = \hbar^2$ and $2mD = \hbar$, where $2$, $m$ and $\hbar_q$ are not zero divisors. Then $2cD = 1$, so $2$ and $c$ are units and $D = 1/(2c)$. So $D = \tfrac12\hbar_q$ exactly when $c\,\hbar_q = 1$, and $D = \tfrac12$ when $c = 1$.*
 
 *(e) (The other half.) For $q > 1$ in an ordered field, $\dfrac{\hbar_q}{1+q^2} - \dfrac{\hbar_q}2 = -\dfrac{(q-1)^2(q+1)}{2q(1+q^2)} \ne 0$.*
 

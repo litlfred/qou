@@ -191,15 +191,16 @@ noncomputable def evenSeries : PowerSeries R →+* PowerSeries R where
         ⟨fun p => (2 * p.1, 2 * p.2), fun p q h => by
           simp only [Prod.mk.injEq] at h
           ext <;> omega⟩
+      have hemb : ∀ p, emb p = (2 * p.1, 2 * p.2) := fun _ => rfl
       have hsub : (Finset.antidiagonal k).map emb ⊆ Finset.antidiagonal (2 * k) := by
         intro x hx
         rcases Finset.mem_map.mp hx with ⟨p, hp, rfl⟩
         rw [Finset.mem_antidiagonal] at hp ⊢
-        dsimp [emb]; omega
+        simp only [hemb]; omega
       rw [← Finset.sum_subset hsub]
       · rw [Finset.sum_map]
         refine Finset.sum_congr rfl fun p _ => ?_
-        dsimp [emb]
+        simp only [hemb]
         have he1 : (2 * p.1) % 2 = 0 := by omega
         have he2 : (2 * p.2) % 2 = 0 := by omega
         have hd1 : (2 * p.1) / 2 = p.1 := by omega
@@ -213,7 +214,7 @@ noncomputable def evenSeries : PowerSeries R →+* PowerSeries R where
           apply hnot
           refine Finset.mem_map.mpr ⟨(x.1 / 2, x.2 / 2), ?_, ?_⟩
           · rw [Finset.mem_antidiagonal]; omega
-          · ext <;> dsimp [emb] <;> omega
+          · ext <;> simp only [hemb] <;> omega
         · rw [if_neg hx1, zero_mul]
     · rw [if_neg hm]
       symm

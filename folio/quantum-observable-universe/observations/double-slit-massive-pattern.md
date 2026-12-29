@@ -1,4 +1,4 @@
-Let $\alpha$ be a massive $q$-harmonic form ([particle](#def:q-harmonic-form)) incident on a double slit. The $q$-deformed intensity at scattering angle $\theta$ is
+Let $\alpha$ be a massive [particle](#def:q-harmonic-form), an eigenform of the $q$-Laplacian, incident on a double slit. The $q$-deformed intensity at scattering angle $\theta$ is
 
 $$
   I_q(\theta)

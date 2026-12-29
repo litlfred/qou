@@ -1,13 +1,13 @@
-**Time relative to the observer and causal acyclicity.**
-In the QOU formalism, time is not an absolute background coordinate but is measured operationally relative to an observer: temporal separation counts the discrete crossing applications required to advance the state space from one configuration to the next. Because each crossing tick strictly increments the writhe degree on braid words and on the braid group $B_n$ ([crossing-application chains](#lem:crossing-application-chains)), the precedence relation is well-founded and admits no closed causal loops ([no closed causal chains](#rem:no-goedel-closed-chains)), ruling out fixed-level self-referential causal cycles before any continuum metric is introduced.
+**The step count relative to the observer, and causal acyclicity.**
+The [clock](#def:categorical-time) of the category needs no observer. The step count does: the separation in steps between two configurations counts the discrete crossing applications required to advance the state space from one configuration to the next. Because each crossing strictly increments the writhe degree on braid words and on the braid group $B_n$ ([crossing-application chains](#lem:crossing-application-chains)), the precedence relation is well-founded and admits no closed causal loops ([no closed causal chains](#rem:no-goedel-closed-chains)), ruling out fixed-level self-referential causal cycles before any continuum metric is introduced.
 
 **Categorical dynamics**
 
-At the Planck length, geometric coordinates give way to a purely categorical framing of the observer and the time step. Let the observable universe $M$ be an object in a category $\mathbf{C}$ with a terminal object $\mathrm{pt}$.
+At the scale of single steps, geometric coordinates give way to a purely categorical framing of the observer and the time step. Let the observable universe $M$ be an object in a category $\mathbf{C}$ with a terminal object $\mathrm{pt}$.
 
 **Point morphisms and particles.** A geometric "point" is a morphism $p : \mathrm{pt} \to M$. A particle is not a point but a section over points: a morphism $s : M \to E$ into a bundle $E \to M$ whose composition with the projection is the identity. The state of the particle at a point is the composition of $p$ with $s$.
 
-**Functorial evolution.** Dynamical evolution is modeled as an endofunctor on the category, or equivalently as an endomorphism $\mathrm{TimeStep} : M \to M$. The "flowed" state of a point under one Planck time step is the composition
+**Functorial evolution.** Dynamical evolution is modeled as an endofunctor on the category, or equivalently as an endomorphism $\mathrm{TimeStep} : M \to M$. The "flowed" state of a point under one Planck step is the composition
 
 $$
   p \;\mapsto\; p \circ \mathrm{TimeStep} .
@@ -22,13 +22,13 @@ The framework models single-tick evolution as a generic endofunctor. By analogy 
 | **Category theory** | Point morphism $p : \mathrm{pt} \to M$ | Endofunctor $F$, flow $p \circ F$ |
 | **Algebraic / knot theory** | State-space braiding | $R$-matrix operator $\check{R}$, Markov trace |
 | **Conformal field theory** | Exceptional divisor $\mathcal{S}_p$ | Vertex operator $Y(a, z)$, OPE singularity |
-| **Information theory** | Computational spacetime | Discrete Planck operation, evaluation step |
+| **Information theory** | Step count | Discrete Planck operation, evaluation step |
 
 Read this dictionary as a proposed correspondence: the computational time-step functor acting on point morphisms would be instantiated by the $R$-matrix operator on the state space, which in turn evaluates as a vertex-operator insertion on Bring's surface.
 
-**Bring's surface and the emergence of spacetime**
+**Bring's surface and computational distance**
 
-The relationship between time, algebraic distance, and computational cost is carried by the first two coordinates of [Bring's surface](#def:brings-surface). Bring's surface has $2$ complex dimensions; under the action of the natural involution these supply the $4$ real dimensions interpreted as physical spacetime. The first two coordinates of Bring's surface map into the computational spacetime metric.
+The first two coordinates $x_0, x_1$ of [Bring's surface](#def:brings-surface) are its pair coordinates, and the other three are its color coordinates ([the split](#rem:brings-qou-4tuple)). The pair coordinates label points of the base; they are neither positions nor times. Distance is read off from step counts instead.
 
 **Relative distance as computational cost.**
 On this reading, physical distance is relative computational time: the separation between two events is the number of discrete lattice applications of the $R$-matrix (dependent on the local aether deformation parameter $q$) required to connect their state spaces. While this computational distance is relative to the observer, it remains consistent across observers: the algebraic consistency of the state space (the Yang--Baxter equations on the $R$-matrix) makes the computational distance agree across observers, so macroscopic symmetries such as Lorentz covariance would emerge as information-theoretic agreement. This recovery of Lorentz covariance is an interpretive expectation, not a derivation.

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bozejko-speicher1994",
+  "type": "article-journal",
+  "title": "Completely positive maps on Coxeter groups, deformed commutation relations, and operator spaces",
+  "author": [
+    {
+      "family": "Bożejko",
+      "given": "Marek"
+    },
+    {
+      "family": "Speicher",
+      "given": "Roland"
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "volume": "300",
+  "page": "97-120",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  }
+}

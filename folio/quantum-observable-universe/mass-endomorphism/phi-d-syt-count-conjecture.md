@@ -55,4 +55,4 @@ This cyclotomic structure also provides a literature bridge to Ariki-Koike cyclo
 
 **Verified cases**
 
-For the three irreducibles $V_{(3)}$, $V_{(2,1)}$ and $V_{(1,1,1)}$ of $H_3(q)$, the conjectured numerator is proved to equal the proved closed-form numerator. The general statement remains conjectural.
+For the three irreducibles $V_{(3)}$, $V_{(2,1)}$ and $V_{(1,1,1)}$ of $H_3(q)$, the conjectured numerator equals the proved closed-form numerator. The general statement remains conjectural.

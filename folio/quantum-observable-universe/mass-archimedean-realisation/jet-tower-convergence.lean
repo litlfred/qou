@@ -137,7 +137,7 @@ theorem jet_tower_tail_bound
             (by simpa only [Real.norm_eq_abs] using htail_summable.abs)
           simpa only [Real.norm_eq_abs] using h
     _ ≤ ∑' k, r ^ (k + N + 1) * Δmax :=
-          tsum_le_tsum (fun k => abs_term_le_geom hr0 hbound (k + N))
+          Summable.tsum_le_tsum (fun k => abs_term_le_geom hr0 hbound (k + N))
             htail_summable.abs hbound_sum
     _ = Δmax * r ^ (N + 1) / (1 - r) := by
           simp_rw [show ∀ k : ℕ, r ^ (k + N + 1) * Δmax = r ^ (N + 1) * Δmax * r ^ k

@@ -41,20 +41,20 @@ theorem key_swap_lt {a b : A} (h : b < a) (u v : List A) :
 variable (br : A → A → A →₀ k)
 
 /-- The two-sided ideal of the relations `a b - b a - [a, b]`, `b < a`. -/
-def ideal : TwoSidedIdeal (Poly A k) :=
+noncomputable def ideal : TwoSidedIdeal (Poly A k) :=
   TwoSidedIdeal.span {f | ∃ a b : A, b < a ∧ f = rel br a b}
 
 /-- **Gröbner–Shirshov basis.**  The leading word of every nonzero element of the
 ideal contains the leading word `a b`, `b < a`, of one of the relations. -/
 def IsGrobnerShirshov : Prop :=
   ∀ f ∈ ideal br, f ≠ 0 → ∃ u v : List A, ∃ a b : A, b < a ∧
-    FreeMonoid.ofList (u ++ a :: b :: v) ∈ f.support ∧
-    ∀ w ∈ f.support, key w.toList ≤ key (u ++ a :: b :: v)
+    FreeMonoid.ofList (u ++ a :: b :: v) ∈ f.coeff.support ∧
+    ∀ w ∈ f.coeff.support, key w.toList ≤ key (u ++ a :: b :: v)
 
 variable {br}
 
 /-- `nf w` is a combination of non-decreasing words that are at most `w`. -/
-theorem nf_support (w : List A) : ∀ m ∈ (nf br w).support,
+theorem nf_support (w : List A) : ∀ m ∈ (nf br w).coeff.support,
     m.toList.IsChain (· ≤ ·) ∧ key m.toList ≤ key w := by
   classical
   induction w using nf.induct with
@@ -72,14 +72,16 @@ theorem nf_support (w : List A) : ∀ m ∈ (nf br w).support,
     intro m hm
     rcases Finset.mem_union.1 (Finsupp.support_add hm) with h1 | h1
     · exact ⟨(ih1 m h1).1, (ih1 m h1).2.trans (key_swap_lt hba u v).le⟩
-    · obtain ⟨e, -, he⟩ := Finset.mem_biUnion.1 (Finsupp.support_finset_sum h1)
+    · replace h1 : m ∈ (∑ e ∈ (br a b).support, (br a b e • nf br (u ++ e :: v)).coeff).support := by
+        rw [← MonoidAlgebra.coeff_sum]; exact h1
+      obtain ⟨e, -, he⟩ := Finset.mem_biUnion.1 (Finsupp.support_finset_sum h1)
       have h2 := ih2 e m (Finsupp.support_smul he)
       exact ⟨h2.1, h2.2.trans (key_lt_of_length (by simp)).le⟩
 
 omit [LinearOrder A] in
 theorem ext_word {M : Type*} [AddCommGroup M] [Module k M] {f g : Poly A k →ₗ[k] M}
     (h : ∀ w, f (word w) = g (word w)) : f = g :=
-  Finsupp.lhom_ext' fun w => LinearMap.ext_ring (h w.toList)
+  MonoidAlgebra.lhom_ext' fun w => LinearMap.ext_ring (h w.toList)
 
 /-- Under the Jacobi identity `nf` kills the ideal. -/
 theorem nfL_ideal (hL : IsLie br) {f : Poly A k} (hf : f ∈ ideal br) : nfL br f = 0 := by
@@ -106,24 +108,24 @@ theorem nfL_ideal (hL : IsLie br) {f : Poly A k} (hf : f ∈ ideal br) : nfL br 
 theorem IsLie.isGrobnerShirshov (hL : IsLie br) : IsGrobnerShirshov br := by
   classical
   intro f hf hf0
-  obtain ⟨w, hw, hmax⟩ := f.support.exists_max_image (fun w => key w.toList)
-    (Finsupp.support_nonempty_iff.2 hf0)
+  obtain ⟨w, hw, hmax⟩ := f.coeff.support.exists_max_image (fun w => key w.toList)
+    (Finsupp.support_nonempty_iff.2 fun h => hf0 (MonoidAlgebra.coeff_injective h))
   by_cases hd : descent w.toList = none
   · exfalso
-    have h0 : (nfL br f) w = 0 := by rw [nfL_ideal hL hf]; rfl
-    have h1 : (nfL br f) w = f w := by
-      show (Finsupp.linearCombination k (fun w : FreeMonoid A => nf br w.toList) f) w = f w
-      rw [Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.finset_sum_apply,
+    have h0 : (nfL br f).coeff w = 0 := by rw [nfL_ideal hL hf]; rfl
+    have h1 : (nfL br f).coeff w = f.coeff w := by
+      show (Finsupp.linearCombination k (fun w : FreeMonoid A => nf br w.toList) f.coeff).coeff w = f.coeff w
+      rw [Finsupp.linearCombination_apply, Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply,
         Finset.sum_eq_single_of_mem w hw]
       · rw [nf_sorted br (descent_none.1 hd)]
-        show f w * (Finsupp.single w (1 : k)) w = f w
+        show f.coeff w * (Finsupp.single w (1 : k)) w = f.coeff w
         simp
       · intro m hm hne
-        have : (nf br m.toList) w = 0 := by
+        have : (nf br m.toList).coeff w = 0 := by
           by_contra hc
           have h2 := (nf_support (br := br) m.toList w (Finsupp.mem_support_iff.2 hc)).2
           exact hne (key_injective (le_antisymm (hmax m hm) h2))
-        show f m * (nf br m.toList) w = 0
+        show f.coeff m * (nf br m.toList).coeff w = 0
         rw [this, mul_zero]
     exact (Finsupp.mem_support_iff.1 hw) (h1 ▸ h0)
   · obtain ⟨⟨u, a, b, v⟩, hd'⟩ := Option.ne_none_iff_exists'.1 hd
@@ -161,7 +163,7 @@ theorem lin_comm_mem (alt : ∀ a, br a a = 0) (skew : ∀ a b, br b a = -br a b
 
 omit [LinearOrder A] in
 theorem lin_injective : Function.Injective (lin : (A →₀ k) → Poly A k) :=
-  Finsupp.mapDomain_injective fun a b h => by
+  (MonoidAlgebra.coeffLinearEquiv k).symm.injective.comp <| Finsupp.mapDomain_injective fun a b h => by
     have := congrArg FreeMonoid.toList h
     simpa using this
 

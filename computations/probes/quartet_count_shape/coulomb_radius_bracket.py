@@ -2,6 +2,7 @@
 import json, os
 from statistics import median
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 def main():
     with mp.workdps(50):
         H = os.path.dirname(os.path.abspath(__file__))
@@ -33,8 +34,8 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "coulomb-radius-bracket.witness.json"), "w"), indent=1)
-        print(json.dumps(out, indent=1))
+        json.dump(_str_f64(out), open(os.path.join(H, "coulomb-radius-bracket.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

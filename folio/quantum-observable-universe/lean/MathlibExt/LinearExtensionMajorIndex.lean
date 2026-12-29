@@ -145,7 +145,7 @@ theorem sum_le_of_lower {ι : Type*} [DecidableEq ι] {f : ι → ℕ} {S T : Fi
             rw [← smul_eq_mul]
             exact card_nsmul_le_sum _ _ _ fun y hy =>
               hS x (mem_sdiff.1 hx).1 y (mem_sdiff.1 hy).2
-  rw [← sum_inter_add_sum_diff S T f, ← sum_inter_add_sum_diff T S f, inter_comm T S]
+  rw [← sum_inter_add_sum_sdiff S T f, ← sum_inter_add_sum_sdiff T S f, inter_comm T S]
   omega
 
 /-- The first `k` places. -/

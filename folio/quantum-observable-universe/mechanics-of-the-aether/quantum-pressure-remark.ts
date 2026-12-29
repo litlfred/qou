@@ -5,7 +5,7 @@ export default remark({
   title: "Bulk and boundary pressure",
   interprets: "def:quantum-pressure",
   tags: ["definition-commentary"],
-  uses: [
+  uses: ["prop:site-count-power-law", 
     "def:quantum-pressure",
   ],
   authorNotes: [

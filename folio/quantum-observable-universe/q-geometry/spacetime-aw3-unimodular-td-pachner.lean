@@ -8,7 +8,7 @@ The canonical Stage-`T2` declarations — `Mat2`, `tl3E1`, `tl3E2`, `heckeSigma1
 `heckeSigma2`, `tl3_rep_exact_relations`, `tl3_e2_and_hecke_sigma_bridge`,
 `hecke_h3_skein_and_braid`, `hecke_sigma2_skein_and_det`, `aw3K3`,
 `aw3_zhedanov_q_commutator_closure`, `aw3_kite_head_accessory_trace`,
-`bring_joukowski_bar_folding`, `QHeunCoeffs`, `evalQHeun`, `coupleKiteHeadQHeun`,
+`bring_joukowski_bar_folding`, `bring_branch_points_fold_to_three`, `QHeunCoeffs`, `evalQHeun`, `coupleKiteHeadQHeun`,
 `takemura_q_heun_accessory_shift_and_bijection`, `tdVertex`,
 `td_unimodular_cometric_cancels_linear_drift`,
 `td_unimodular_vs_raw_linear_drift_contrast`,

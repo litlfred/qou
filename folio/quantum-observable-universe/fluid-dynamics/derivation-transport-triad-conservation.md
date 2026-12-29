@@ -1,4 +1,4 @@
-*Let $K$ be a field with $2 \ne 0$, $\mathcal{A}$ an associative $K$-algebra, $\varphi : \mathcal{A} \to K$ a linear functional and $B(f,g) = \tfrac12\bigl(\varphi(fg) + \varphi(gf)\bigr)$. Let $X_0, X_1, \dots$ be linear maps on $\mathcal{A}$ with $X_p(fg) = X_p(f)\,g + f\,X_p(g)$ and $\varphi \circ X_p = 0$. Let $e_0, e_1, \dots \in \mathcal{A}$ have $w_n = \varphi(e_n^2) \ne 0$. Then:*
+*Let $K$ be a commutative ring in which $2$ is a unit, $\mathcal{A}$ an associative $K$-algebra, $\varphi : \mathcal{A} \to K$ a linear functional and $B(f,g) = \tfrac12\bigl(\varphi(fg) + \varphi(gf)\bigr)$. Let $X_0, X_1, \dots$ be linear maps on $\mathcal{A}$ with $X_p(fg) = X_p(f)\,g + f\,X_p(g)$ and $\varphi \circ X_p = 0$. Let $e_0, e_1, \dots \in \mathcal{A}$ be such that every $w_n = \varphi(e_n^2)$ is a unit. Then:*
 
 *(a) $\varphi(u \cdot X_pu) + \varphi(X_pu \cdot u) = 0$ for every $u \in \mathcal{A}$.*
 
@@ -10,7 +10,7 @@ $$
 $$
 *For a finite set $S$ of modes and amplitudes $a_n$, the $n$-th coordinate of the advection of $u = \sum_{r \in S}a_re_r$ by $X = \sum_{p\in S}a_pX_p$ is the Galerkin transfer,*
 $$
-  \frac{B(e_n, Xu)}{w_n} = \sum_{p,r \in S} C_{npr}\,a_p\,a_r, \qquad\text{and, if } 3 \ne 0 \text{ in } K, \qquad \sum_{n \in S}w_na_n\sum_{p,r\in S}C_{npr}\,a_pa_r = 0 .
+  \frac{B(e_n, Xu)}{w_n} = \sum_{p,r \in S} C_{npr}\,a_p\,a_r, \qquad\text{and, if } 3 \text{ is not a zero divisor in } K, \qquad \sum_{n \in S}w_na_n\sum_{p,r\in S}C_{npr}\,a_pa_r = 0 .
 $$
 
 The cyclic identity in (c) is Kraichnan's detailed conservation: energy is conserved within each triad. Models of the cascade usually assume it; here it follows from the Leibniz rule and $\varphi \circ X_p = 0$, which stands for incompressibility. Neither commutativity nor $\varphi(fg) = \varphi(gf)$ is needed, because the energy $\varphi(u^2)$ sees only the symmetric form $B$. The Clebsch–Gordan selection rule in (c) is a hypothesis.

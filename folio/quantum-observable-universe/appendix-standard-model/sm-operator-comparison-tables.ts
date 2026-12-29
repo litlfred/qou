@@ -4,6 +4,7 @@ export default prose({
   label: "prose:sm-operator-comparison-tables",
   title: "Operator ledger tables: the four comparison regimes, Rows 28--36, and the structural correspondence",
   uses: [
+    "prop:gauge-hecke-braid-three-faithful",
     "prose:sm-operator-ledger-tables",
     "tbl:intro-sm-26-parameters",
     "prop:qou-flat-d4-operator-exhaustion",
@@ -27,7 +28,6 @@ export default prose({
     "thm:post-landing-sm-class-discharges",
   ],
   cites: [
-    "magnus-peluso1969",
     "codata2022",
     "pdg2024",
     "minkowski1977",

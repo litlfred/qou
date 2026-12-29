@@ -8,4 +8,4 @@
 | $\alpha_{EM} = 1/(q\,[9]_q\,[10]_q)$ | ${{ qou.computations.delta-q-decoration.data.alpha_em_identity.alpha_em_definition | precision: 9 | scientific }}$ | $7.30870098 \times 10^{-3}$ |
 | Identity match at fixed $q$ | exact | exact |
 
-*Note.* The primary proton-anchored column ($q_0 = 1.109978582751381\ldots$) matches the base term $q\,[9]_q\,[10]_q = 136.823209$ of [Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings](#prop:em-coupling-projection); the muon-anchored column ($q_0^{(\mu)} = 1.109978595642739\ldots$) is retained for anchor comparison ($7.94 \times 10^{-8}$ relative shift between pins).
+*Note.* The primary proton-anchored column ($q_0 = 1.109978582751381\ldots$) matches the base term $q\,[9]_q\,[10]_q = 136.823209$ of [Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings](#prop:em-coupling-projection); the muon-anchored column ($q_0^{(\mu)} = 1.109978595642739\ldots$) is shown for anchor comparison ($7.94 \times 10^{-8}$ relative shift between pins).

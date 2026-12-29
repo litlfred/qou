@@ -25,7 +25,7 @@ $$
   $\Gamma(\nu+\mu+\tfrac{1}{2})$ with an alternating $\nu$-sign
   \cite{whipple1917};
 - the constant's full Gamma structure is a symbolic-exact structural
-  identity, grid-verified (not one-point): solving the two shift
+  identity, verified on a grid of points: solving the two shift
   recurrences forces
   $C(\nu,\mu) = \sqrt{2/\pi}\;e^{-i\pi\nu}/\Gamma(\nu+\mu+\tfrac{1}{2})$,
   which matches the direct $60$-digit compute to $\sim 10^{-40}$ across a
@@ -36,19 +36,18 @@ $$
 - the exchange holds *at the physical forced windings themselves*: at
   $(\mu, \nu) = (\tfrac{1}{2}, d - \tfrac{1}{2})$ for axial distances $d \in \{2, 3, 4\}$
   (the Hopf case is $d = 2$) the same $\Gamma$-constant identity is exact to
-  $\sim 10^{-50}$ — not only at the generic grid points, which deliberately
-  avoided the $\mu = \tfrac{1}{2}$ order — and the order-ladder factor reproduces
+  $\sim 10^{-50}$. The generic grid points avoided the order $\mu = \tfrac{1}{2}$,
+  so this is a separate check. The order-ladder factor reproduces
   the mixing numerator $d^2 - 1$ at each $d$. This
   is numerical evidence for the modeling layer, not a proof.
 
 **Open** is the identification itself: that the channel rotation of the
-Ismail–Masson pair \cite{ismail-masson1994} — the map carrying the bar-even
-recurrence to the bar-odd one — descends to the toroidal family *as* the
+Ismail–Masson pair \cite{ismail-masson1994}, the map carrying the bar-even
+recurrence to the bar-odd one, descends to the toroidal family *as* the
 Whipple exchange, i.e. that the two winding oscillations of a bound vortex
 pair are swapped by the aether bar involution. This is stated as
 a primary conjecture: the rotation swaps the two winding
-gradings and is involutive on ladder data. No proof is given; the
-conjecture is open.
+gradings and is involutive on ladder data.
 
 Two consequences are *derived from* the conjecture (conditional on it):
 
@@ -61,8 +60,7 @@ Two consequences are *derived from* the conjecture (conditional on it):
   coordinate swap: $(\mu(\mathrm{rot}\,x), \nu(\mathrm{rot}\,x)) =
   \mathrm{swap}(\mu(x), \nu(x))$. This is the exact discrete shadow of the
   Whipple degree–order exchange $(\mu, \nu) \mapsto (\nu, \mu)$, and a
-  genuine consequence of the two swap components of the conjecture (not a
-  restatement).
+  consequence of the two swap components of the conjecture.
 
 The archimedean *amplitude* of that exchange is fixed independently of the
 open identification: the grid-verified constant
@@ -80,6 +78,6 @@ $\mathrm{windOf}(\mathrm{evenIdx}(\mathrm{rot}\,x)) =
 assumption. This does not close the conjecture: it
 moves the open content off the swap and onto (i) identifying the abstract
 channel flip with the channel-rotation step's $\mathrm{oddStep} \leftrightarrow
-\mathrm{evenStep}$ carry, and (ii) the residual involutivity — the order-2
-Whipple $\cosh\eta \leftrightarrow \coth\eta$ exchange, a *different* map from
-the order-4 $\zeta_4$ recurrence rotation, hence genuinely open.
+\mathrm{evenStep}$ carry, and (ii) the residual involutivity: the order-2
+Whipple $\cosh\eta \leftrightarrow \coth\eta$ exchange, which is a different map from
+the order-4 $\zeta_4$ recurrence rotation and remains open.

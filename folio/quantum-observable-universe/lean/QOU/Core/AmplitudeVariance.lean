@@ -153,7 +153,7 @@ theorem moment_isMomentSystem (N u v : R) :
   next k hk := by
     have h := moment_succ N u v k
     rw [if_neg (by omega)] at h
-    simpa using h
+    simpa [map_ofNat] using h
   order k := by
     rw [X_pow_dvd_iff]
     intro n hn

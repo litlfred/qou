@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The content sum of a two-row shape is the quantum Casimir of the paired spin module",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist",
     "papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin"
   ],

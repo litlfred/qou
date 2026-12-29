@@ -58,7 +58,7 @@ instance piece_finite (E : Fin n → Fin n → k) (d : ℕ) : Module.Finite k (p
 theorem hilb_congr (P Q : Module.End k (Fin n → k)) (B : LinearMap.BilinForm k (Fin n → k))
     (hPQ : P * Q = 1) (d : ℕ) :
     hilb (coef (B.compl₁₂ P P)) d = hilb (coef B) d :=
-  (pieceEquiv P Q B hPQ (LinearMap.mul_eq_one_comm.1 hPQ) d).finrank_eq.symm
+  (pieceEquiv P Q B hPQ (mul_eq_one_comm.1 hPQ) d).finrank_eq.symm
 
 end Change
 
@@ -95,7 +95,7 @@ theorem exists_normal [IsAlgClosed k] (B : LinearMap.BilinForm k (Fin (m + 2) �
     have hE1 : coef (B.compl₁₂ (perm (Equiv.swap (0 : Fin (m + 2)) 1))
         (perm (Equiv.swap 0 1))) 0 0 = 0 := by
       rw [perm_congr, Equiv.symm_swap, Equiv.swap_apply_left]; exact h11
-    obtain ⟨B', hd, h0, h1'⟩ := step_offdiag _ (separatingLeft_compl _ _ B hP (LinearMap.mul_eq_one_comm.1 hP) hB) hE1
+    obtain ⟨B', hd, h0, h1'⟩ := step_offdiag _ (separatingLeft_compl _ _ B hP (mul_eq_one_comm.1 hP) hB) hE1
     exact ⟨B', fun d => (hd d).trans (hilb_congr _ _ B hP d), h0, h1'⟩
   · open Polynomial in
     have hdeg : (C (coef B 1 1) * X ^ 2 + C (coef B 0 1 + coef B 1 0) * X +
@@ -111,7 +111,7 @@ theorem exists_normal [IsAlgClosed k] (B : LinearMap.BilinForm k (Fin (m + 2) �
     have hP := shear_mul_shear (m := m) t
     have hE1 : coef (B.compl₁₂ (shear t) (shear t)) 0 0 = 0 := by
       rw [shear_congr_zero]; exact ht'
-    obtain ⟨B', hd, h0, h1'⟩ := step_offdiag _ (separatingLeft_compl _ _ B hP (LinearMap.mul_eq_one_comm.1 hP) hB) hE1
+    obtain ⟨B', hd, h0, h1'⟩ := step_offdiag _ (separatingLeft_compl _ _ B hP (mul_eq_one_comm.1 hP) hB) hE1
     exact ⟨B', fun d => (hd d).trans (hilb_congr _ _ B hP d), h0, h1'⟩
 
 /-- **Zhang's Hilbert series, over an algebraically closed field.** For every nondegenerate

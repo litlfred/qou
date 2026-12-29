@@ -158,7 +158,7 @@ theorem twist_scalar_eq_theta_sq [NoZeroSMulDivisors R V] {q : Rˣ} (H : HeckeGe
   have h := (fullTwist_smul_eq_theta_sq H e v hw).symm.trans hs
   have hz : (s - (thetaUnit q l : R) ^ 2) • v = 0 := by
     rw [sub_smul, h, sub_self]
-  rcases smul_eq_zero.mp hz with hc | hcv
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero hz with hc | hcv
   · linear_combination (norm := ring_nf) hc
   · exact absurd hcv hv
 

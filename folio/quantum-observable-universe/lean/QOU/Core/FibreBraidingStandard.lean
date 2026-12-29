@@ -2,6 +2,9 @@ import QOU.Core.FibreRankChirality
 import MathlibExt.HeckeBraidingSelfDual
 import MathlibExt.FibreTorsionFree
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The coform forces the standard fibre braiding (Temperley–Lieb premise, bean `qou-evbr`)
 
@@ -83,7 +86,7 @@ theorem eq_zero_of_smul_braiding_sub (r : R) :
   letI := Q.braidedInst; letI := Q.fibreMonoidal; letI := Q.fibreFaithful
   letI := Q.fibreAdditive; letI := Q.fibreLinear
   haveI : MonoidalPreadditive Q.C := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI : MonoidalLinear R Q.C := monoidalLinearOfFaithful R Q.fibreFunctor
+  haveI : MonoidalLinear R Q.C := MonoidalLinear.ofFaithful R Q.fibreFunctor
   haveI := Q.nontrivial_of_chiral hχ
   intro u h
   obtain rfl := Q.fibreRank_eq_two_of_chiral hχ b
@@ -110,7 +113,7 @@ theorem twistScalar_eq_cube {p : R} (hH : Q.HeckeCrossing p) : Q.twistScalar = p
   letI := Q.braidedInst; letI := Q.fibreMonoidal; letI := Q.fibreFaithful
   letI := Q.fibreAdditive; letI := Q.fibreLinear
   haveI : MonoidalPreadditive Q.C := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI : MonoidalLinear R Q.C := monoidalLinearOfFaithful R Q.fibreFunctor
+  haveI : MonoidalLinear R Q.C := MonoidalLinear.ofFaithful R Q.fibreFunctor
   have h := MathlibExt.HeckeBraidingSelfDual.cube_mul_eq_neg_one Q.coform_snake_left
     Q.coform_snake_right hH Q.braiding_volumeForm (Q.eq_zero_of_smul_braiding_sub hχ b _)
   linear_combination Q.twistScalar * h + p ^ 3 * Q.twistScalar_mul_inv
@@ -133,7 +136,7 @@ theorem braiding_eq_kauffman {p : R} (hH : Q.HeckeCrossing p) (hp4 : p ^ 4 - 1 �
   letI := Q.braidedInst; letI := Q.fibreMonoidal; letI := Q.fibreFaithful
   letI := Q.fibreAdditive; letI := Q.fibreLinear
   haveI : MonoidalPreadditive Q.C := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI : MonoidalLinear R Q.C := monoidalLinearOfFaithful R Q.fibreFunctor
+  haveI : MonoidalLinear R Q.C := MonoidalLinear.ofFaithful R Q.fibreFunctor
   exact MathlibExt.HeckeBraidingSelfDual.eq_kauffman Q.coform_snake_left Q.coform_snake_right hH
     Q.braiding_volumeForm (Q.eq_zero_of_smul_braiding_sub hχ b _)
     (Q.p_mul_inv (Q.twistScalar_eq_cube hχ b hH)) (Q.eq_zero_of_smul_end_eq_zero b hp4)
@@ -154,7 +157,7 @@ theorem antisymmetriser_eq_zero {p : R} (hH : Q.HeckeCrossing p) (hp4 : p ^ 4 - 
   letI := Q.braidedInst; letI := Q.fibreMonoidal; letI := Q.fibreFaithful
   letI := Q.fibreAdditive; letI := Q.fibreLinear
   haveI : MonoidalPreadditive Q.C := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI : MonoidalLinear R Q.C := monoidalLinearOfFaithful R Q.fibreFunctor
+  haveI : MonoidalLinear R Q.C := MonoidalLinear.ofFaithful R Q.fibreFunctor
   exact MathlibExt.HeckeBraidingSelfDual.antisymmetriser_eq_zero Q.coform_snake_left
     Q.coform_snake_right hH Q.braiding_volumeForm (Q.eq_zero_of_smul_braiding_sub hχ b _)
     (Q.p_mul_inv (Q.twistScalar_eq_cube hχ b hH)) (Q.eq_zero_of_smul_end_eq_zero b hp4) rfl rfl

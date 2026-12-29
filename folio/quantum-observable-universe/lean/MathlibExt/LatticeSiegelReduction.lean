@@ -13,6 +13,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # Siegel sets and the reduction theorem of Hermite and Minkowski
@@ -501,7 +502,7 @@ theorem exists_basis_isSiegel {t u : K} (hu : 1 ≤ 2 * u) (ht : 4 ≤ 3 * t)
     have hz (m : ℤ) (h : m • z = 0) : m = 0 := by
       have h1 := congrArg f h
       rw [map_smul, map_zero, ← Int.cast_smul_eq_zsmul K] at h1
-      exact_mod_cast (smul_eq_zero.mp h1).resolve_right hv
+      exact_mod_cast (smul_eq_zero.1 h1).resolve_right hv
     haveI : Module.Finite ℤ M := Module.Finite.of_basis b
     haveI : NoZeroSMulDivisors ℤ (M ⧸ ℤ ∙ z) := by
       refine ⟨fun {a q} h => ?_⟩
@@ -511,7 +512,7 @@ theorem exists_basis_isSiegel {t u : K} (hu : 1 ≤ 2 * u) (ht : 4 ≤ 3 * t)
       · refine Or.inr ((Submodule.Quotient.mk_eq_zero _).mpr (hsat x ?_))
         have h1 := congrArg g h
         rw [map_smul, map_zero, hg, ← Int.cast_smul_eq_zsmul K] at h1
-        exact (smul_eq_zero.mp h1).resolve_left (by exact_mod_cast ha)
+        exact (smul_eq_zero.1 h1).resolve_left (by exact_mod_cast ha)
     obtain ⟨k, c⟩ : Σ k, Module.Basis (Fin k) ℤ (M ⧸ ℤ ∙ z) := ⟨_, Module.finBasis ℤ _⟩
     choose x hx using fun i => (ℤ ∙ z).mkQ_surjective (c i)
     obtain ⟨e, he⟩ := exists_basis_cons hz c x hx

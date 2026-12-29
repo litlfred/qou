@@ -66,7 +66,7 @@ theorem turns_bijective_of_units (hc : ∀ n, IsUnit (cc ((s⁻¹ : Rˣ) : R) (n
 theorem ct_zero : ct hδ 0 = algebraMap R (Annulus hδ) δ := by
   letI := Letters.braided (good hδ)
   rw [ct, zpow_zero, Units.val_one, Algebra.algebraMap_eq_smul_one]
-  exact (closeR_one _ _).trans (incl_loop (loopE (dim_loop (good hδ))))
+  exact CategoryTheory.End.ext ((closeR_one _ _).trans (incl_loop (loopE (dim_loop (good hδ)))))
 
 /-- the closed turns generate, over every ring -/
 theorem turns_surjective :
@@ -121,11 +121,11 @@ theorem turns_injective_map
   have hl : ∀ (c : P) x, l (c • x) = ψ c • l x := fun c x => by
     change MvPolynomial.map ψ (e.symm (c • x)) = ψ c • MvPolynomial.map ψ (e.symm x)
     rw [map_smul, MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.map_C, MvPolynomial.smul_eq_C_mul]
-  let L : Annulus (map_rel ψ hδ) →ₗ[R] MvPolynomial (ℕ ⊕ ℕ) R := facS (ψ := ψ) l hl
+  obtain ⟨L, hL⟩ := bcA_descend ψ hδ l hl
   have h1 : ∀ f : MvPolynomial (ℕ ⊕ ℕ) P,
       L (MvPolynomial.aeval (turns (map_rel ψ hδ)) (MvPolynomial.map ψ f)) = MvPolynomial.map ψ f := fun f => by
     rw [← bcA_turns ψ hδ]
-    refine (facS_bcS (ψ := ψ) l hl _).trans ?_
+    refine (hL _).trans ?_
     exact congrArg (MvPolynomial.map ψ) (e.symm_apply_apply f)
   have h2 : ∀ f, L (MvPolynomial.aeval (turns (map_rel ψ hδ)) f) = f := fun f => by
     induction f using MvPolynomial.induction_on' with
@@ -215,8 +215,10 @@ def nzEquiv : {j : ℤ // j ≠ 0} ≃ ℕ ⊕ ℕ where
     · simp only [h, if_false, Sum.elim_inr]; omega
   right_inv i := by
     rcases i with n | n
-    · simp only [Sum.elim_inl]; rw [if_pos (by omega)]; exact congrArg _ (by omega)
-    · simp only [Sum.elim_inr]; rw [if_neg (by omega)]; exact congrArg _ (by omega)
+    · change (if 0 < ((n + 1 : ℕ) : ℤ) then _ else _) = _
+      rw [if_pos (by omega)]; exact congrArg Sum.inl (show (((n + 1 : ℕ) : ℤ)).natAbs - 1 = n by omega)
+    · change (if 0 < -((n + 1 : ℕ) : ℤ) then _ else _) = _
+      rw [if_neg (by omega)]; exact congrArg Sum.inr (show (-((n + 1 : ℕ) : ℤ)).natAbs - 1 = n by omega)
 
 /-- **Turaev's theorem over every commutative ring**: the Homfly skein of the annulus is the polynomial algebra in the
 closed turns `ct j`, `j` a non-zero integer. -/

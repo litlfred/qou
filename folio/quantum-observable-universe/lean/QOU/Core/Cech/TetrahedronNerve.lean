@@ -1,6 +1,7 @@
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Abel
+import Mathlib.Data.Fintype.Fin
 
 /-!
 # The boundary of a tetrahedron: nerve combinatorics

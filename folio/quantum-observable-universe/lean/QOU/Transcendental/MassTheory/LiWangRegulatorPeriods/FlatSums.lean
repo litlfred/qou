@@ -20,7 +20,7 @@ def flatSums (X : Type*) [TopologicalSpace X] [ChartedSpace ℂ X] :
     AddSubgroup (FreeAbelianGroup (HoloUnits X × HoloUnits X)) where
   carrier := {s | ∃ Φ, IsSection s Φ}
   zero_mem' := ⟨fun _ _ => 1, fun y l l' _ _ => by simp, fun y L _ _ => by
-    simpa [inChart] using hasDerivAt_const (chartPoint y) (1 : ℂ)⟩
+    convert hasDerivAt_const (chartPoint y) (1 : ℂ) using 1 <;> (try rfl) <;> simp [inChart]⟩
   add_mem' := by
     rintro s t ⟨Φ, h⟩ ⟨Ψ, k⟩
     refine ⟨fun y l => Φ y l * Ψ y l, fun y l l' h1 h2 => ?_, fun y L h1 h2 => ?_⟩

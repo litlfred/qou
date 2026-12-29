@@ -27,8 +27,8 @@ namespace QOU.QPlancherelProcess
 noncomputable def rowGaussian (q : ℝ) (k : ℕ) : ProbabilityMeasure (Fin k → ℝ) :=
   ⟨(Measure.pi fun _ : Fin (k + 1) => gaussianReal 0 1).map
     (gaussianMap q (fun a => √(merged q k a)) k),
-    Measure.isProbabilityMeasure_map (Continuous.measurable (by
-      unfold gaussianMap; fun_prop)).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff (Continuous.measurable (by
+      unfold gaussianMap; fun_prop)).aemeasurable).2 inferInstance⟩
 
 /-- **The characteristic function of the Gaussian vector.** -/
 -- Ref: [feray-meliot2012] Theorem 2

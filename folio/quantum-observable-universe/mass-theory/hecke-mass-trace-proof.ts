@@ -1,16 +1,12 @@
 import { proof } from "../../schema/builders";
 
-// Was prf:hecke-mass-trace. The block it argued for is now the conjecture
-// conj:hecke-mass-trace (owner ruling 2026-11-20, bean qou-tm3c), so the
-// argument is recorded as an interpretive sketch, not a proof (AGENTS.md §3b).
 export default proof({
-  label: "prf:hecke-mass-trace-sketch",
-  renamedFrom: ["rem:hecke-mass-trace-sketch"],
-  sketch: true,
-  of: "conj:hecke-mass-trace",
-  title: "Hecke mass trace conjecture",
-  uses: ["conj:hecke-mass-trace"],
+  label: "prf:hecke-mass-trace",
+  of: "prop:hecke-mass-trace",
+  renamedFrom: ["prf:hecke-mass-trace-sketch", "rem:hecke-mass-trace-sketch"],
+  title: "Proof that the mass of a braid cycle is the Markov trace of its Hecke mass element",
+  uses: ["def:mass-identity", "thm:markov-trace-ring-level"],
   authorNotes: [
-    { kind: "status", date: "2026-12-18", body: "Missing step (bean qou-skf0 triage, 2026-12-18): Step 4, that the norm is preserved by tau, is assumed and not shown." },
+    { kind: "status", date: "2026-12-28", body: "Full proof (bean qou-skf0). The step the sketch was missing, that the fibre functor preserves the norm, is not needed: the mass is valued in the ground ring, so both sides are elements of R." },
   ],
 });

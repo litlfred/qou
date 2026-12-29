@@ -302,6 +302,23 @@
           "reviewed_at": "2026-12-08T00:50:01.760Z",
           "md": "4ba43303588a"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f6923ed8377d",
+          "ts": "e74aac9684f8",
+          "lean": "b6d88bdccc93",
+          "lean_statement": "04966fa8d722"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7b9ab1aff194058b6ba2e70f8e178f7978cdaef1",
+        "evidence": "Read the .md, its proof and beta_decay_transfer_matrix.lean. The italic statement (T_mix - T_nn = T_pp - T_mix, and this difference is (q - 1/q)/2 times the identity) is items (iii) and (iv) of beta_decay_transfer_matrix; det T_pp = det T_nn = -1 is item (ii).",
+        "notes": "Only the opening paragraph changed: it no longer says the T(3,5) insertion produces Delta_beta, which neither proof used."
       }
     ],
     "proof-rater-strategy-clarity": [

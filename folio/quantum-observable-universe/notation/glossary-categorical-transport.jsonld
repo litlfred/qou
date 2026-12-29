@@ -29,6 +29,5 @@
   ],
   "leanRef": "qou:QOU.CategoricalTransport",
   "text": "glossary-categorical-transport.md",
-  "leanSource": "glossary-categorical-transport.lean",
   "provenance": "authored"
 }

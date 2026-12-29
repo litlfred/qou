@@ -76,18 +76,18 @@ def value {q qi t δ : R} {m : ℕ} {Q Qi : B} (hQ : Q * Qi = 1) (h0 : ψ (q * q
   letI := linR ψ
   letI := monR ψ
   let G := lift (datumR ψ hQ h0 h1 h2 h3)
-  { toFun := fun f => (show 𝟙_ (ModuleCat.{u} B) ⟶ 𝟙_ (ModuleCat.{u} B) from G.map f).hom (1 : B)
+  { toFun := fun f => (show 𝟙_ (ModuleCat.{u} B) ⟶ 𝟙_ (ModuleCat.{u} B) from G.map f.asHom).hom (1 : B)
     map_one' := by
       change ModuleCat.Hom.hom (G.map (𝟙 (𝟙_ (OSCat q qi t δ)))) (1 : B) = (1 : B)
       rw [CategoryTheory.Functor.map_id]; rfl
     map_mul' := fun f g => by
-      change ModuleCat.Hom.hom (G.map (g ≫ f)) (1 : B) = _
+      change ModuleCat.Hom.hom (G.map (g.asHom ≫ f.asHom)) (1 : B) = _
       rw [Functor.map_comp, mul_comm]; exact unit_comp _ _
     map_zero' := by
       change ModuleCat.Hom.hom (G.map (0 : 𝟙_ (OSCat q qi t δ) ⟶ 𝟙_ (OSCat q qi t δ))) (1 : B) = 0
       rw [CategoryTheory.Functor.map_zero]; rfl
     map_add' := fun f g => by
-      change ModuleCat.Hom.hom (G.map (f + g)) (1 : B) = _
+      change ModuleCat.Hom.hom (G.map (f.asHom + g.asHom)) (1 : B) = _
       rw [Functor.map_add]; rfl }
 
 theorem value_smul {q qi t δ : R} {m : ℕ} {Q Qi : B} (hQ : Q * Qi = 1) (h0 : ψ (q * qi) = 1)
@@ -96,7 +96,7 @@ theorem value_smul {q qi t δ : R} {m : ℕ} {Q Qi : B} (hQ : Q * Qi = 1) (h0 : 
     value ψ hQ h0 h1 h2 h3 (a • f) = ψ a * value ψ hQ h0 h1 h2 h3 f := by
   letI := linR ψ
   letI := monR ψ
-  change ModuleCat.Hom.hom ((lift (datumR ψ hQ h0 h1 h2 h3)).map (a • f)) (1 : B) = _
+  change ModuleCat.Hom.hom ((lift (datumR ψ hQ h0 h1 h2 h3)).map (a • f.asHom)) (1 : B) = _
   rw [Functor.map_smul]; rfl
 
 end

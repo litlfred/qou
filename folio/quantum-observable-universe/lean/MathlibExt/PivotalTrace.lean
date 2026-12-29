@@ -56,7 +56,7 @@ the mate calculus used here (`rightAdjointMate`, `coevaluation_comp_rightAdjoint
 * [turaev1994] V. G. Turaev, *Quantum invariants of knots and 3-manifolds*, de Gruyter 1994, Ch. I.
 * [barrett-westbury1999] J. W. Barrett, B. W. Westbury, *Spherical categories*, Adv. Math. 143
   (1999).
-* [bakalov-kirillov2001] B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular
+* [bakalovkirillov2001] B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular
   functors*, AMS 2001, Ch. 2.
 -/
 
@@ -141,7 +141,8 @@ theorem qTrRight_unit (c : 𝟙_ C ⟶ 𝟙_ C) : qTrRight c = c := by
 multiplies the right trace, in the commutative monoid (a commutative ring when `C` is
 preadditive) `End (𝟙_ C)`. -/
 theorem qTrRight_leftScalar_mul {X : C} (c : End (𝟙_ C)) (f : X ⟶ X) :
-    qTrRight ((λ_ X).inv ≫ (c ▷ X) ≫ (λ_ X).hom ≫ f) = c * (show End (𝟙_ C) from qTrRight f) := by
+    End.of (qTrRight ((λ_ X).inv ≫ (c.asHom ▷ X) ≫ (λ_ X).hom ≫ f)) =
+      c * End.of (qTrRight f) := by
   rw [qTrRight_leftScalar_comp, mul_comm]; rfl
 
 /-! ### The tensor product -/

@@ -91,7 +91,7 @@ theorem det_eq {A : Type*} [CommRing A] (T : Module.End A (ι → A)) : LinearMa
   simp only [aeval_X]
   refine congrArg₂ _ (by simp) (Finset.prod_congr rfl fun i _ => ?_)
   rw [LinearMap.toMatrix'_apply, ent]
-  exact congrArg (fun v => T v (π i)) (funext fun j => by rw [Pi.single_apply])
+  (try exact congrArg (fun v => T v (π i)) (funext fun j => by rw [Pi.single_apply]))
 
 theorem det_mapEnd {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (T : Module.End A (ι → A)) :
     LinearMap.det (mapEnd φ T) = φ (LinearMap.det T) := by

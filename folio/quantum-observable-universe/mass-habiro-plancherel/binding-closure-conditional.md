@@ -24,7 +24,6 @@ $$
 
 by [the residue form of the period](#prop:sw-period-residue-sum).
 
-Both inputs are hypotheses here, and both are open. The conjecture that
-[body order equals jet degree](#conj:bond-order-eq-jet-degree) concerns the expansion of the trace,
-not of the binding, so it does not supply input (C). The choice of
+Both inputs are hypotheses here, and both are open. The cluster expansion of the trace
+concerns the trace and not the binding, so it does not supply input (C). The choice of
 the subsets $E_n$ is not settled by the residue form and has to be made separately.

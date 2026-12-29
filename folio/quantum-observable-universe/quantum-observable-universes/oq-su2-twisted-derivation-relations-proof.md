@@ -6,4 +6,4 @@ Each relation comes from applying $\varphi$ to one defining relation of $A$ and 
 
 *The off-diagonal generators.* Apply $\varphi$ to $\alpha\beta = q\beta\alpha$. The left side is $\varphi(\alpha)\chi_u(\beta) + \varepsilon(\alpha)\varphi(\beta) = \varphi(\beta)$. The right side is $q(\varphi(\beta)\chi_u(\alpha) + \varepsilon(\beta)\varphi(\alpha)) = qu\,\varphi(\beta)$. So $(1 - qu)\varphi(\beta) = 0$. The relation $\alpha\gamma = q\gamma\alpha$ gives $(1 - qu)\varphi(\gamma) = 0$ in the same way.
 
-The asymmetry between the two sides of the rule is what makes the twist visible. On the left, $\alpha$ meets the counit and contributes $1$. On the right, it meets $\chi_u$ and contributes $u$. Over a field, the relation then forces $qu = 1$ unless $\varphi$ kills $\beta$.
+The asymmetry between the two sides of the rule is what makes the twist visible. On the left, $\alpha$ meets the counit and contributes $1$. On the right, it meets $\chi_u$ and contributes $u$. In an integral domain, the relation then forces $qu = 1$ unless $\varphi$ kills $\beta$.

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "milnor1994",
+  "type": "chapter",
+  "title": "The Schläfli differential equality",
+  "author": [
+    {
+      "family": "Milnor",
+      "given": "John"
+    }
+  ],
+  "container-title": "Collected Papers, Vol. 1: Geometry",
+  "publisher": "Publish or Perish",
+  "publisher-place": "Houston, TX",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "ISBN": "0914098306",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Volume title, publisher, place, year and ISBN verified 2026-12-28 against zbMATH Zbl 0857.01015 (Collected papers. Vol. 1: Geometry, Houston, TX: Publish or Perish, 1994). That the paper appears in this volume is from the bibliography of arXiv:math/0001176 ([Mil94]). UNVERIFIED: page range of the chapter."
+}

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "alpha_radial_overlap_probe.py",
  "id": "alpha-radial-overlap",
  "prereg": "PREREGISTRATION.md",
  "data": {
