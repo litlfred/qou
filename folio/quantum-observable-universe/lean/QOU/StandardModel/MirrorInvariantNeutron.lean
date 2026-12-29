@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.StandardModel.MirrorInvariantNeutron
+import MathlibContrib.Algebra.Group.MirrorInvariantNeutron
 
 /-!
 # `QOU.StandardModel.MirrorInvariantNeutron` (import shim)
 
-This module moved to `MathlibContrib.Algebra.StandardModel.MirrorInvariantNeutron` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Group.MirrorInvariantNeutron` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.StandardModel.MirrorInvariantNeutron` lines keep working.
 -/

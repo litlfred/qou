@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.Analytic.BraidKnotOctonion.LNaturalConcaveForm
+import MathlibContrib.LowDimTopology.BraidKnotOctonion.LNaturalConcaveForm
 
 /-!
 # `QOU.Transcendental.BraidKnotOctonion.LNaturalConcaveForm` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.Analytic.BraidKnotOctonion.LNaturalConcaveForm` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.BraidKnotOctonion.LNaturalConcaveForm` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Transcendental.BraidKnotOctonion.LNaturalConcaveForm` lines keep working.
 -/

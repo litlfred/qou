@@ -1,9 +1,9 @@
-import MathlibContrib.Analysis.Analytic.ExpSum.VanDerCorput
+import MathlibContrib.Analysis.ExpSum.VanDerCorput
 
 /-!
 # `QOU.Transcendental.ExpSum.VanDerCorput` (import shim)
 
-This module moved to `MathlibContrib.Analysis.Analytic.ExpSum.VanDerCorput` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Analysis.ExpSum.VanDerCorput` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Transcendental.ExpSum.VanDerCorput` lines keep working.
 -/

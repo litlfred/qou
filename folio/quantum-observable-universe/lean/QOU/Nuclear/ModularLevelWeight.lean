@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Nuclear.ModularLevelWeight
+import MathlibContrib.Data.Nat.ModularLevelWeight
 
 /-!
 # `QOU.Nuclear.ModularLevelWeight` (import shim)
 
-This module moved to `MathlibContrib.Data.Nuclear.ModularLevelWeight` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Nat.ModularLevelWeight` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.ModularLevelWeight` lines keep working.
 -/

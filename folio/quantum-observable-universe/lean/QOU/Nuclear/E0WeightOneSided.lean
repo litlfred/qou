@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.E0WeightOneSided
+import MathlibContrib.Algebra.Module.E0WeightOneSided
 
 /-!
 # `QOU.Nuclear.E0WeightOneSided` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.E0WeightOneSided` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Module.E0WeightOneSided` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.E0WeightOneSided` lines keep working.
 -/

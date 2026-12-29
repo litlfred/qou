@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Nuclear.SiteCentredThreeFour
+import MathlibContrib.Data.Int.SiteCentredThreeFour
 
 /-!
 # `QOU.Nuclear.SiteCentredThreeFour` (import shim)
 
-This module moved to `MathlibContrib.Data.Nuclear.SiteCentredThreeFour` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Int.SiteCentredThreeFour` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.SiteCentredThreeFour` lines keep working.
 -/

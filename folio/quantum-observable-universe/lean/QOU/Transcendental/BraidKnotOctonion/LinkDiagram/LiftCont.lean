@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.Analytic.BraidKnotOctonion.LinkDiagram.LiftCont
+import MathlibContrib.LowDimTopology.BraidKnotOctonion.LinkDiagram.LiftCont
 
 /-!
 # `QOU.Transcendental.BraidKnotOctonion.LinkDiagram.LiftCont` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.Analytic.BraidKnotOctonion.LinkDiagram.LiftCont` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.BraidKnotOctonion.LinkDiagram.LiftCont` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Transcendental.BraidKnotOctonion.LinkDiagram.LiftCont` lines keep working.
 -/

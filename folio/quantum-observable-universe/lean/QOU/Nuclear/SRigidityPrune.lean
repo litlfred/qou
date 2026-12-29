@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.SRigidityPrune
+import MathlibContrib.Algebra.Field.SRigidityPrune
 
 /-!
 # `QOU.Nuclear.SRigidityPrune` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.SRigidityPrune` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Field.SRigidityPrune` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.SRigidityPrune` lines keep working.
 -/

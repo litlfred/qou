@@ -48,7 +48,10 @@ _EN = ("DiracConeCount DiracConeGoldenRule DiracConeAbsorbance HoneycombGapless 
        "ConstructiveStrataClassification").split()
 PAPER_MODULES = {"MathlibExt.Electrical." + u: "QOU.Electrical." + u for u in _EN}
 PAPER_MODULES["ToricConicOpt.ElectricalCollisionSaddle"] = "QOU.Electrical.ElectricalCollisionSaddle"
-BASE_ROOTS = {"Mathlib", "Lean", "Init", "Std", "Aesop", "Batteries", "Qq",
+# MathlibContrib is a base library too: a module that imports an already moved
+# module directly (not through its qou shim) is not held back for it (owner
+# note 2026-12-29 19:02Z).
+BASE_ROOTS = {"Mathlib", "MathlibContrib", "Lean", "Init", "Std", "Aesop", "Batteries", "Qq",
               "ProofWidgets", "ImportGraph", "Plausible", "LeanSearchClient"}
 
 # Theme packages (draft 3 of the hierarchy). First match wins.
@@ -157,7 +160,7 @@ def area(m, imp, mods, memo):
     memo[m] = collections.Counter()
     c = collections.Counter()
     for x in imp[m]:
-        if x.startswith("Mathlib."):
+        if x.startswith(("Mathlib.", "MathlibContrib.")):
             a = x.split(".")[1]
             c[a] += 1 if a in WEAK_AREAS else 3
         elif x in mods:

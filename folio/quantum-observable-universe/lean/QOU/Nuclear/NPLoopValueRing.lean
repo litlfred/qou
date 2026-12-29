@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.NPLoopValueRing
+import MathlibContrib.Algebra.Ring.NPLoopValueRing
 
 /-!
 # `QOU.Nuclear.NPLoopValueRing` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.NPLoopValueRing` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Ring.NPLoopValueRing` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.NPLoopValueRing` lines keep working.
 -/

@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Nuclear.BohrWheelerSpheroidShapeFactors
+import MathlibContrib.Analysis.Calculus.BohrWheelerSpheroidShapeFactors
 
 /-!
 # `QOU.Nuclear.BohrWheelerSpheroidShapeFactors` (import shim)
 
-This module moved to `MathlibContrib.Data.Nuclear.BohrWheelerSpheroidShapeFactors` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Analysis.Calculus.BohrWheelerSpheroidShapeFactors` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.BohrWheelerSpheroidShapeFactors` lines keep working.
 -/

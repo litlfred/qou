@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.Analytic.HyperbolicVolume.Turning.Separating
+import MathlibContrib.LowDimTopology.HyperbolicVolume.Turning.Separating
 
 /-!
 # `QOU.Transcendental.HyperbolicVolume.Turning.Separating` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.Analytic.HyperbolicVolume.Turning.Separating` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.HyperbolicVolume.Turning.Separating` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Transcendental.HyperbolicVolume.Turning.Separating` lines keep working.
 -/

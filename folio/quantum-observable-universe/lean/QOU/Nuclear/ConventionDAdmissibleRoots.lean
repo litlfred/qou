@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Nuclear.ConventionDAdmissibleRoots
+import MathlibContrib.Algebra.Ring.ConventionDAdmissibleRoots
 
 /-!
 # `QOU.Nuclear.ConventionDAdmissibleRoots` (import shim)
 
-This module moved to `MathlibContrib.Data.Nuclear.ConventionDAdmissibleRoots` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Ring.ConventionDAdmissibleRoots` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.ConventionDAdmissibleRoots` lines keep working.
 -/

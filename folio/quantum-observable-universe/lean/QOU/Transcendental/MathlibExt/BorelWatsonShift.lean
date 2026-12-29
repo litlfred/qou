@@ -1,9 +1,9 @@
-import MathlibContrib.RandomWalks.Analytic.BorelWatsonShift
+import MathlibContrib.RandomWalks.BorelWatsonShift
 
 /-!
 # `QOU.Transcendental.MathlibExt.BorelWatsonShift` (import shim)
 
-This module moved to `MathlibContrib.RandomWalks.Analytic.BorelWatsonShift` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.RandomWalks.BorelWatsonShift` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Transcendental.MathlibExt.BorelWatsonShift` lines keep working.
 -/

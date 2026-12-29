@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.IsospinCellWeight
+import MathlibContrib.Data.Fintype.IsospinCellWeight
 
 /-!
 # `QOU.Nuclear.IsospinCellWeight` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.IsospinCellWeight` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Fintype.IsospinCellWeight` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.IsospinCellWeight` lines keep working.
 -/

@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Nuclear.CrossingTraceWeights
+import MathlibContrib.Analysis.SpecialFunctions.CrossingTraceWeights
 
 /-!
 # `QOU.Nuclear.CrossingTraceWeights` (import shim)
 
-This module moved to `MathlibContrib.Data.Nuclear.CrossingTraceWeights` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Analysis.SpecialFunctions.CrossingTraceWeights` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.CrossingTraceWeights` lines keep working.
 -/

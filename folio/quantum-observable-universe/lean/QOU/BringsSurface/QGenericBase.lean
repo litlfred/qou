@@ -1,9 +1,9 @@
-import MathlibContrib.RingTheory.BringsSurface.QGenericBase
+import MathlibContrib.RingTheory.Polynomial.QGenericBase
 
 /-!
 # `QOU.BringsSurface.QGenericBase` (import shim)
 
-This module moved to `MathlibContrib.RingTheory.BringsSurface.QGenericBase` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.RingTheory.Polynomial.QGenericBase` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.BringsSurface.QGenericBase` lines keep working.
 -/

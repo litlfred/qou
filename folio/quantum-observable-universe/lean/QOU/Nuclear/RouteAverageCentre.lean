@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.RouteAverageCentre
+import MathlibContrib.Algebra.RouteAverageCentre
 
 /-!
 # `QOU.Nuclear.RouteAverageCentre` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.RouteAverageCentre` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.RouteAverageCentre` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.RouteAverageCentre` lines keep working.
 -/

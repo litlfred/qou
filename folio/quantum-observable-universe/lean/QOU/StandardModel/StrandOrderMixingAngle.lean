@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.StandardModel.StrandOrderMixingAngle
+import MathlibContrib.Algebra.Regular.StrandOrderMixingAngle
 
 /-!
 # `QOU.StandardModel.StrandOrderMixingAngle` (import shim)
 
-This module moved to `MathlibContrib.Algebra.StandardModel.StrandOrderMixingAngle` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Regular.StrandOrderMixingAngle` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.StandardModel.StrandOrderMixingAngle` lines keep working.
 -/

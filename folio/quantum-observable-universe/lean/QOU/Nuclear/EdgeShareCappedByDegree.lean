@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.EdgeShareCappedByDegree
+import MathlibContrib.Algebra.Order.EdgeShareCappedByDegree
 
 /-!
 # `QOU.Nuclear.EdgeShareCappedByDegree` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.EdgeShareCappedByDegree` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Order.EdgeShareCappedByDegree` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.EdgeShareCappedByDegree` lines keep working.
 -/

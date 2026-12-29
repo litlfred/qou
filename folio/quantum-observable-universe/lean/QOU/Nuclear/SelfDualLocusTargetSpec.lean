@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.SelfDualLocusTargetSpec
+import MathlibContrib.Algebra.Field.SelfDualLocusTargetSpec
 
 /-!
 # `QOU.Nuclear.SelfDualLocusTargetSpec` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.SelfDualLocusTargetSpec` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Field.SelfDualLocusTargetSpec` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.SelfDualLocusTargetSpec` lines keep working.
 -/

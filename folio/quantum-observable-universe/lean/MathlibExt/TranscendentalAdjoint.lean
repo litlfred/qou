@@ -1,9 +1,9 @@
-import MathlibContrib.RingTheory.TranscendentalAdjoint
+import MathlibContrib.RingTheory.Algebraic.TranscendentalAdjoint
 
 /-!
 # `MathlibExt.TranscendentalAdjoint` (import shim)
 
-This module moved to `MathlibContrib.RingTheory.TranscendentalAdjoint` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.RingTheory.Algebraic.TranscendentalAdjoint` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import MathlibExt.TranscendentalAdjoint` lines keep working.
 -/

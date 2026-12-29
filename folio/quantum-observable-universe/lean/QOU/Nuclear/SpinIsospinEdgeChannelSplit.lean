@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.SpinIsospinEdgeChannelSplit
+import MathlibContrib.Data.Fintype.SpinIsospinEdgeChannelSplit
 
 /-!
 # `QOU.Nuclear.SpinIsospinEdgeChannelSplit` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.SpinIsospinEdgeChannelSplit` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Fintype.SpinIsospinEdgeChannelSplit` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.SpinIsospinEdgeChannelSplit` lines keep working.
 -/

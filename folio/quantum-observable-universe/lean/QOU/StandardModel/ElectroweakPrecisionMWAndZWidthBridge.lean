@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
+import MathlibContrib.Algebra.Order.ElectroweakPrecisionMWAndZWidthBridge
 
 /-!
 # `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge` (import shim)
 
-This module moved to `MathlibContrib.Algebra.StandardModel.ElectroweakPrecisionMWAndZWidthBridge` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Order.ElectroweakPrecisionMWAndZWidthBridge` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge` lines keep working.
 -/

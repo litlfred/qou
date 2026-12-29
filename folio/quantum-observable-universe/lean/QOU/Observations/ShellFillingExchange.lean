@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Observations.ShellFillingExchange
+import MathlibContrib.Data.Fintype.ShellFillingExchange
 
 /-!
 # `QOU.Observations.ShellFillingExchange` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Observations.ShellFillingExchange` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Fintype.ShellFillingExchange` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Observations.ShellFillingExchange` lines keep working.
 -/

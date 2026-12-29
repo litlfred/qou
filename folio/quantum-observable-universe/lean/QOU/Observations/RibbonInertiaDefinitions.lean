@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Observations.RibbonInertiaDefinitions
+import MathlibContrib.Data.Rat.RibbonInertiaDefinitions
 
 /-!
 # `QOU.Observations.RibbonInertiaDefinitions` (import shim)
 
-This module moved to `MathlibContrib.Data.Observations.RibbonInertiaDefinitions` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Rat.RibbonInertiaDefinitions` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Observations.RibbonInertiaDefinitions` lines keep working.
 -/

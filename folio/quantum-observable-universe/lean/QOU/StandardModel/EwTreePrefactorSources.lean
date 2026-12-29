@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.StandardModel.EwTreePrefactorSources
+import MathlibContrib.Algebra.EwTreePrefactorSources
 
 /-!
 # `QOU.StandardModel.EwTreePrefactorSources` (import shim)
 
-This module moved to `MathlibContrib.Algebra.StandardModel.EwTreePrefactorSources` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.EwTreePrefactorSources` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.StandardModel.EwTreePrefactorSources` lines keep working.
 -/

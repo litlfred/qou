@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.ReadingThreeTraceFloor
+import MathlibContrib.Algebra.Order.ReadingThreeTraceFloor
 
 /-!
 # `QOU.Nuclear.ReadingThreeTraceFloor` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.ReadingThreeTraceFloor` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Order.ReadingThreeTraceFloor` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.ReadingThreeTraceFloor` lines keep working.
 -/

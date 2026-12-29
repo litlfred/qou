@@ -1,9 +1,9 @@
-import MathlibContrib.Data.StandardModel.ConjugateSectorMass
+import MathlibContrib.Algebra.BigOperators.ConjugateSectorMass
 
 /-!
 # `QOU.StandardModel.ConjugateSectorMass` (import shim)
 
-This module moved to `MathlibContrib.Data.StandardModel.ConjugateSectorMass` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.BigOperators.ConjugateSectorMass` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.StandardModel.ConjugateSectorMass` lines keep working.
 -/

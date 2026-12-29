@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.AlphaSeniorityPreformation
+import MathlibContrib.Data.Finset.AlphaSeniorityPreformation
 
 /-!
 # `QOU.Nuclear.AlphaSeniorityPreformation` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.AlphaSeniorityPreformation` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Finset.AlphaSeniorityPreformation` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.AlphaSeniorityPreformation` lines keep working.
 -/

@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.QCasoratianBarParity
+import MathlibContrib.Algebra.Group.QCasoratianBarParity
 
 /-!
 # `QOU.Nuclear.QCasoratianBarParity` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.QCasoratianBarParity` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Group.QCasoratianBarParity` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.QCasoratianBarParity` lines keep working.
 -/

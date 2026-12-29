@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Nuclear.OrientationProjector
+import MathlibContrib.Algebra.Ring.OrientationProjector
 
 /-!
 # `QOU.Nuclear.OrientationProjector` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Nuclear.OrientationProjector` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Ring.OrientationProjector` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Nuclear.OrientationProjector` lines keep working.
 -/

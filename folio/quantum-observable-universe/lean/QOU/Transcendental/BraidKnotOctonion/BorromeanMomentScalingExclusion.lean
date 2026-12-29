@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.Analytic.BraidKnotOctonion.BorromeanMomentScalingExclusion
+import MathlibContrib.LowDimTopology.BraidKnotOctonion.BorromeanMomentScalingExclusion
 
 /-!
 # `QOU.Transcendental.BraidKnotOctonion.BorromeanMomentScalingExclusion` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.Analytic.BraidKnotOctonion.BorromeanMomentScalingExclusion` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.BraidKnotOctonion.BorromeanMomentScalingExclusion` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Transcendental.BraidKnotOctonion.BorromeanMomentScalingExclusion` lines keep working.
 -/
