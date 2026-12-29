@@ -9,7 +9,7 @@ The integral of a [quantum universe](#def:quantum-universe) is written as in a c
 | the total change of $f$ around a circle is $0$ | $\int d_T a = 0$ | $T$ is natural and $T_{\mathbf{1}} = \mathrm{id}$, so $\int Ta = \int a$ ([proof](#prop:time-difference-by-parts)) |
 | $\int f'' g = \int f g''$ | $\int (d_T a)\, b = \int a\, (d_T b)$ | axiom Haar, second time condition |
 
-The last line is integration by parts done twice, and so it has no minus sign. The operator $d_T$ is of second order. On Fourier series, let $T$ act by $T e^{inx} = q^{n^2} e^{inx}$. The integral pairs $e^{inx}$ only with $e^{-inx}$, on which $T$ has the same eigenvalue, so $\int (Ta)\, b = \int a\, (Tb)$. At $q = 1$ time stands still, $T = \mathrm{id}$ and $d_T = 0$; what remains is the rate of change in $q$,
+The last line is integration by parts done twice, and so it has no minus sign. To first order in $q - 1$ the operator $d_T$ is a second derivative, up to sign. On Fourier series, let $T$ act by $T e^{inx} = q^{n^2} e^{inx}$. The integral pairs $e^{inx}$ only with $e^{-inx}$, on which $T$ has the same eigenvalue, so $\int (Ta)\, b = \int a\, (Tb)$. At $q = 1$ time stands still, $T = \mathrm{id}$ and $d_T = 0$; what remains is the rate of change in $q$,
 $$
   \frac{q^{n^2} - 1}{q - 1} \;\longrightarrow\; n^2 ,
 $$
@@ -19,4 +19,4 @@ Integration by parts done once, with its minus sign, belongs to a step $\varphi$
 $$
   \int (d_\varphi a)\, \varphi(b) \;=\; -\int a\, (d_\varphi b) ,
 $$
-and for a small step this is $\int f' g = -\int f g'$. The time operator is not such a step. It moves across the pairing, so $\int (Ta)(Tb) = \int a\,(T^2 b)$.
+and for a small step this is $\int f' g = -\int f g'$. In general the time operator is not such a step. It moves across the pairing, so $\int (Ta)(Tb) = \int a\,(T^2 b)$.

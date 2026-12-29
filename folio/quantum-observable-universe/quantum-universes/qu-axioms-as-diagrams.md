@@ -1,5 +1,15 @@
 Strings run from bottom to top and the tensor product runs from left to right. A cap is the evaluation $\mathrm{ev}\colon V\otimes V^{*}\to \mathbf 1$ and a cup is the coevaluation $\mathrm{coev}\colon \mathbf 1\to V^{*}\otimes V$.
 
+**The time axiom.** Two strands that turn together turn once each and go once around each other.
+
+```tex
+\begin{tikzcd}[column sep=5em]
+X\otimes Y \arrow[r,"T_X\otimes T_Y"] \arrow[rr,bend right=25,"T_{X\otimes Y}"'] & X\otimes Y \arrow[r,"\beta_{Y{,}X}\circ\beta_{X{,}Y}"] & X\otimes Y
+\end{tikzcd}
+```
+
+**The frame axiom** is the naturality square in the [definition](#def:quantum-universe).
+
 **The Haar axiom.** The cap below is the pairing $\int ab$. Exchanging the two strands costs one turn $T$, and a turn slides from one leg of the cap to the other.
 
 ```tex
@@ -67,12 +77,12 @@ X'\otimes Y' \arrow[r,"c_{X'{,}Y'}"'] & Y'\otimes X'
 \end{tikzcd}
 ```
 
-**The Frobenius law** for the Frobenius--Hopf object $A$: $\Delta\circ m=(m\otimes 1)\circ(1\otimes\Delta)$.
+**The Frobenius law.** Where the pairing $\int ab$ is perfect on $A$, it turns the product $m$ into a second coproduct $\Delta_m$ ([Frobenius relation](#prop:frobenius-relation)), and $\Delta_m\circ m=(m\otimes 1)\circ(1\otimes\Delta_m)$. This is not the coproduct $\Delta$ of the Hopf object.
 
 ```tex
 \begin{tikzcd}
-A\otimes A \arrow[r,"1\otimes\Delta"] \arrow[d,"m"'] & A\otimes A\otimes A \arrow[d,"m\otimes 1"] \\
-A \arrow[r,"\Delta"'] & A\otimes A
+A\otimes A \arrow[r,"1\otimes\Delta_m"] \arrow[d,"m"'] & A\otimes A\otimes A \arrow[d,"m\otimes 1"] \\
+A \arrow[r,"\Delta_m"'] & A\otimes A
 \end{tikzcd}
 ```
 
@@ -131,4 +141,4 @@ A \arrow[r,"\Delta"'] & A\otimes A
 \end{tikzpicture}
 ```
 
-The Pieri step is conditional, as stated above; the rank recurrence holds for every rank.
+The Pieri step and the rank recurrence are conditional, as stated above; the recurrence has the same form for every rank $n$.

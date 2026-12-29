@@ -8,7 +8,7 @@ These notes explain the axioms of a :refterm[quantum observable universe]{#quant
 
 **Duals (W0).** The duals $W^{\vee}$ come with an evaluation $W \otimes W^{\vee} \to \mathbf{1}_R$ and a coevaluation $\mathbf{1}_R \to W^{\vee} \otimes W$ satisfying the [snake identities](#def:snake-identity). No other object can have a dual ([objects with duals](#prop:objects-with-duals)), so the Hopf--Haar object $A_R$ may have infinite rank.
 
-**The Haar pairing (W1).** The axiom says that the transcribed pairing $\tau(\mathrm{ev}_A) \colon \tau(A) \otimes_R \tau(A) \to R$, $(a, b) \mapsto \int_{A_R} ab$, has trivial left radical, $\ker \tau(\mathrm{ev}_A)^{\flat} = 0$. On the finite-rank truncations the snake identities of a [quantum universe](#def:quantum-universe) already give the self-dual Frobenius isomorphisms $A_{\le J} \xrightarrow{\sim} A_{\le J}^{\vee}$.
+**The Haar pairing (W1).** The axiom says that the transcribed pairing $\tau(\mathrm{ev}_A) \colon \tau(A) \otimes_R \tau(A) \to R$, $(a, b) \mapsto \int_{A_R} ab$, has trivial left radical, $\ker \tau(\mathrm{ev}_A)^{\flat} = 0$. On a finite truncation where $\int ab$ is perfect, the [snake identities](#def:snake-identity) give the self-dual Frobenius isomorphism $A_{\le J} \xrightarrow{\sim} A_{\le J}^{\vee}$.
 
 **The volume form (W2).** Write $\epsilon \colon \Lambda^2 V \xrightarrow{\ \sim\ } \mathbf{1}_R$ for the isomorphism; by strong monoidality $\tau(\Lambda^2 V_{\mathrm f}) \cong \tau(\mathbf{1}) \cong R$. Every monoidal gauge automorphism $g$ preserves it, because $\epsilon$ is a morphism of $\mathcal{D}_R$, so $g$ is natural along it, and $g_{\mathbf{1}_R} = \mathrm{id}$:
 

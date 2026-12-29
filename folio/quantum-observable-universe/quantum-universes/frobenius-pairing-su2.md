@@ -16,7 +16,7 @@ $$
   =  \frac{1}{2j+1}\delta_{jj'}\delta_{mm'}\delta_{nn'}.
 $$
 
-(On the non-symmetric chiral deformation of $\mathcal{O}(\mathrm{SU}(2))$ constructed in the next chapter, Woronowicz's Peter--Weyl orthogonality replaces $2j + 1$ by the categorical dimension $\operatorname{dim}_{\mathbf{C}}(V_j)$ and weights each row index $m$ by the modular Nakayama factor of the Haar state.) The isomorphism $A \xrightarrow{\sim} A^{\vee}$ sends $\overline{D^j_{mn}}$ to the dual coordinate functional of $D^j_{mn}$ scaled by $1/(2j+1)$.
+(On the non-symmetric chiral deformation of $\mathcal{O}(\mathrm{SU}(2))$ constructed in the next chapter, Woronowicz's Peter--Weyl orthogonality replaces $2j + 1$ by the categorical dimension $\operatorname{dim}_{\mathbf{C}}(V_j)$ and weights each row index $m$ by the modular Nakayama factor of the Haar state.) On each $A_{\le J}$ the isomorphism $A_{\le J} \xrightarrow{\sim} A_{\le J}^{\vee}$ sends $\overline{D^j_{mn}}$ to the dual coordinate functional of $D^j_{mn}$ scaled by $1/(2j+1)$.
 
 **Concrete calculation on $\mathbb{C}^2$.** The matrix generators of $\mathcal{O}(\mathrm{SU}(2))$ are $\alpha, \beta, \bar{\alpha}, \bar{\beta}$ with $|\alpha|^2 + |\beta|^2 = 1$. The spin-$\tfrac{1}{2}$ coefficients are $D^{1/2}_{mn} \in \{\alpha, \beta, -\bar{\beta}, \bar{\alpha}\}$, and the bilinear pairing evaluates to
 
@@ -26,7 +26,7 @@ $$
 
 The factor $\tfrac{1}{2}$ confirms the normalisation for spin $j = \tfrac{1}{2}$.
 
-**The snake identity.** The coevaluation $\tilde{\eta} \colon \mathbf{1} \to A \otimes A$ is the formal sum $\sum_{j,m,n} (2j+1)D^j_{mn} \otimes \overline{D^j_{mn}}$. The composite $A \xrightarrow{\mathrm{id} \otimes \tilde{\eta}} A \otimes A \otimes A \xrightarrow{(\int_A \circ \mu) \otimes \mathrm{id}} A$ acts as:
+**The snake identity.** The coevaluation $\tilde{\eta} \colon \mathbf{1} \to A \otimes A$ is the sum $\sum_{j,m,n} (2j+1)D^j_{mn} \otimes \overline{D^j_{mn}}$, taken over $j \le J$ on the truncation $A_{\le J}$ spanned by those matrix coefficients; on all of $A$ the sum is only formal. The composite $A \xrightarrow{\mathrm{id} \otimes \tilde{\eta}} A \otimes A \otimes A \xrightarrow{(\int_A \circ \mu) \otimes \mathrm{id}} A$ acts as:
 
 $$
   f  \longmapsto  \sum_{j,m,n} (2j+1)

@@ -1,4 +1,4 @@
-The [Frobenius relation](#prop:frobenius-relation) is checked here for $A = \mathcal{O}(\mathrm{SU}(2))$.
+The [Frobenius relation](#prop:frobenius-relation) is checked here for functions on a group, with $A = \mathcal{O}(\mathrm{SU}(2))$ as the guiding case. For a finite group the pairing is perfect and the check is exact; for $\mathrm{SU}(2)$ the dual comultiplication takes values in distributions, and the same formulas hold for them.
 
 **Setup.** $A$ carries pointwise multiplication $\mu(f \otimes g) = f \cdot g$. The comultiplication $\Delta_\mu$ dual to $\mu$ under the Haar [Frobenius pairing](#def:frobenius-pairing) $\int f g = \int_{\mathrm{SU}(2)} f g$ is the *diagonal* comultiplication, characterised by
 

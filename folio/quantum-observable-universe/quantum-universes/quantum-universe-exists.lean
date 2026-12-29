@@ -1,6 +1,6 @@
 import QOU.Core.CategoricalFoundations
 import QOU.Core.TrivialWitness
-import QOU.Core.QuantumUniverseThreeAxioms
+import QOU.Core.GroupAlgebraQuantumUniverse
 
 
 /-!

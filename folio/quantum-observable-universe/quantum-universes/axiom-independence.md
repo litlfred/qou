@@ -1,4 +1,4 @@
-Can one of the three axioms of a :refterm[quantum universe]{#quantum-universe} be dropped? No axiom follows from the others, but they differ in kind.
+What does each of the three axioms of a :refterm[quantum universe]{#quantum-universe} add? Time and frame are choices of structure. The Haar integral and its two time conditions are restrictions.
 
 **Time is a choice.** A braiding need not determine its time operator. On modules graded by $\mathbb{Z}/2$, with the flip as braiding, the identity and the sign $(-1)^{\deg}$ are both time operators. [Two time operators](#prop:categorical-time-calculus) for one braiding differ by an automorphism of the identity functor that respects tensor products.
 
