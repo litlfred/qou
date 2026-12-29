@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T11:21:53Z",
- "generatedBy": "preview-index.yml run 52509500541",
+ "generatedAt": "2026-12-29T11:30:36Z",
+ "generatedBy": "preview-index.yml run 52510968667",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-term-completeness-by-sector-2026-12-29": {
+   "commit": "0c24611e6b928dd397547ab9a8b644c75fdccfb1",
+   "builtAt": "2026-12-29T11:27:16Z",
+   "newPages": 60
+  },
   "claude-project-thread-4gtp9r": {
    "commit": "e2441b845437c5390907ba267d62237b7bab3aac",
    "builtAt": "2026-12-29T02:12:58Z",
@@ -110,6 +115,36 @@
  },
  "prs": [
   {
+   "number": 21501,
+   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "stage": "ready",
+   "labels": [],
+   "head": "d79c84cb67f12a5be9f9e637be1ffa2ed4dd65cd",
+   "branch": "claude/twenty-two-proved-pages-2026-12-29",
+   "updatedAt": "2026-12-29T11:26:13Z",
+   "createdAt": "2026-12-29T08:32:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
+   "number": 21537,
+   "title": "Index of definitions: list the new time and Haar blocks",
+   "stage": "ready",
+   "labels": [],
+   "head": "4a8f25dc18d264a9f26028c3d44e96d548d6d3b8",
+   "branch": "claude/definition-index-time-2026-12-29",
+   "updatedAt": "2026-12-29T11:23:52Z",
+   "createdAt": "2026-12-29T11:23:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGiDxhvkBabqEo7HQvPdKmW"
+   }
+  },
+  {
    "number": 21524,
    "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
    "stage": "draft",
@@ -120,21 +155,6 @@
    "createdAt": "2026-12-29T09:51:03Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21501,
-   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
-   "stage": "ready",
-   "labels": [],
-   "head": "5224f0fdf409094a7f2ee763e8f77ff14168e8cc",
-   "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T11:21:05Z",
-   "createdAt": "2026-12-29T08:32:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
-   }
   },
   {
    "number": 21536,
@@ -369,7 +389,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
-   }
+   },
+   "preview": "claude-term-completeness-by-sector-2026-12-29"
   },
   {
    "number": 21526,

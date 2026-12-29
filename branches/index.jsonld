@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-29T11:21:53Z",
+  "prov:generatedAtTime": "2026-12-29T11:30:36Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-term-completeness-by-sector-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-term-completeness-by-sector-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-term-completeness-by-sector-2026-12-29",
+      "branch": "claude/term-completeness-by-sector-2026-12-29",
+      "commit": "0c24611e6b928dd397547ab9a8b644c75fdccfb1",
+      "builtAt": "2026-12-29T11:27:16Z",
+      "newPages": 60,
+      "pr": 21525,
+      "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid"
+    },
     {
       "@id": "./claude-project-thread-4gtp9r/",
       "@type": [
