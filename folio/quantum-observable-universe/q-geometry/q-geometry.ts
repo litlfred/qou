@@ -45,6 +45,7 @@ export default chapter({
         "qtetrahedron-hinge-fold-stokes-proof",
         "kron-apex-fold-stokes",
         "kron-apex-fold-stokes-proof",
+        "facet-lids",
         "high-energy-impact-folding-rebound",
         "high-energy-impact-folding-rebound-proof",
         "high-energy-impact-folding-rebound-dynamic-reading",

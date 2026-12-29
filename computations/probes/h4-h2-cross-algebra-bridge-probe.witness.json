@@ -1,20 +1,20 @@
 {
   "baseline_residuals": {
-    "WZ_asymmetry_percent": "1.06267391215515694103662458043",
+    "WZ_asymmetry_percent": "1.06311722977251787676446931645",
     "W_anchor_deviation_percent": "-0.567802728689951894134075186628",
-    "Z_anchor_deviation_percent": "0.488837291994911803413278904396",
+    "Z_anchor_deviation_percent": "0.489278092442744600468156599516",
     "required_factor_W": "1.00571045138568796839495423953",
-    "required_factor_Z": "0.995135407024618312513585968928"
+    "required_factor_Z": "0.9951310418212712729105131366"
   },
   "candidates_within_0_5_percent": [],
-  "commitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "compute": "h4_h2_cross_algebra_bridge_probe",
-  "computedAt": "2026-12-23T03:08:21.074086+00:00",
+  "computedAt": "2026-12-29T18:10:45.455420+00:00",
   "description": "Investigates the H_4(q) \u2194 H_2(q) cross-algebra bridge (Path D from the Higgs residual audit). Tabulates Wedderburn dimensions, branching multiplicities for S_2 \u21aa S_3 \u21aa S_4, and searches for a structural multiplicative factor that closes the ~0.5% residual without fitting.",
   "durationMs": 0,
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "fundamental_obstruction": "Higgs prediction consistency requires m_W/m_Z = P_2/P_3 (from PR #1159 theorem higgs_W_Z_predictions_consistent_hypothesis). Observed m_W/m_Z = 0.881469; predicted P_2/P_3 = 0.890836; relative gap = -1.0515%. This ~1.1% gap IS the W/Z anchor asymmetry seen as the Higgs residual \u2014 reflecting SM electroweak mixing not in the H_2(q) trace formula.",
+  "fundamental_obstruction": "Higgs prediction consistency requires m_W/m_Z = P_2/P_3 (from PR #1159 theorem higgs_W_Z_predictions_consistent_hypothesis). Observed m_W/m_Z = 0.881465; predicted P_2/P_3 = 0.890836; relative gap = -1.0519%. This ~1.1% gap IS the W/Z anchor asymmetry seen as the Higgs residual \u2014 reflecting SM electroweak mixing not in the H_2(q) trace formula.",
   "partition_counts": {
     "|partitions(2)|": 2,
     "|partitions(3)|": 3,
@@ -23,9 +23,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "scriptFile": "h4_h2_cross_algebra_bridge_probe.py",
-  "scriptHash": "256988e850fc",
+  "scriptHash": "0e255f78ff3f",
   "six_fifths_identification": {
     "denominator": "|partitions(4)| = 5",
     "numerator": "|S_3| = 6",

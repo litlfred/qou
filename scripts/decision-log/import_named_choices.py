@@ -9,6 +9,7 @@ qou-nt00 ("N-table to zero"):
 - an active row is an OPEN question (status raised): can this choice be
   derived, merged or retired?
 - a "(convention)" row is closed as decided (outcome convention);
+- an "(identification)" row is closed as decided (outcome identification);
 - a row under "Retired" is closed (outcome merged / derived / cited-premise /
   retired / replaced / relabelled).
 
@@ -90,6 +91,7 @@ def main() -> int:
         rid = idmap[key]
         retired = (row["group"] or "").startswith("Retired")
         convention = "(convention)" in row["idCell"]
+        identification = "(identification)" in row["idCell"]
         text = plain(row["statement"])
         label = ", ".join(ids)
         if retired:
@@ -97,6 +99,8 @@ def main() -> int:
             outcome = next((o for o, rx in OUTCOMES if re.match(rx, text)), "retired")
         elif convention:
             status, outcome = "decided", "convention"
+        elif identification:
+            status, outcome = "decided", "identification"
         else:
             status, outcome = "raised", None
         rec = {

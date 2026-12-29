@@ -25,11 +25,14 @@ Part B: Complete e+e- -> mu+mu- Gamma-Z Forward-Backward Asymmetry Curve Across 
   - Exact analytic 1-loop QED alpha(s) running anchored to QOU Form C alpha(0) & alpha(M_Z),
   - PETRA (34.8 GeV, 43.6 GeV): negative axial interference (-9.07% / -15.56%),
   - TRISTAN (58.0 GeV): deep negative asymmetry (-33.84% Born),
-  - LEP-1 (91.1876 GeV): exact sign flip through +0.01609 (Wave 29 match),
+  - LEP-1 (91.1880 GeV): exact sign flip through +0.01609 (Wave 29 match),
   - LEP-2 (188.6 GeV, 206.6 GeV): large positive asymmetry (+56.08% / +54.18% vs LEP-2 combined).
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -84,7 +87,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
         "PDG 2024 (PRD 110, 030001)"
     ),
     "m_p_GeV": "0.93827208943",
-    "M_Z_GeV": "91.1876",
+    "M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
     "m_b_MZ_GeV": "2.80",
     "alpha_em_inv_MZ": "127.951",
     "hbar_c_sq_GeV2_nb": "389379.3721",
@@ -99,7 +102,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
         "34.8": {"collider": "PETRA (JADE/MARK-J/TASSO/CELLO)", "val": "-0.099", "unc": "0.009"},
         "43.6": {"collider": "PETRA high-E", "val": "-0.164", "unc": "0.015"},
         "58.0": {"collider": "TRISTAN (TOPAZ/VENUS/AMY)", "val": "-0.320", "unc": "0.020"},
-        "91.1876": {"collider": "LEP-1 Z-pole", "val": "0.0171", "unc": "0.0010"},
+        _NI.str("M_Z_GEV_PDG2024"): {"collider": "LEP-1 Z-pole", "val": "0.0171", "unc": "0.0010"},
         "188.6": {"collider": "LEP-2 (ALEPH/DELPHI/L3/OPAL)", "val": "0.571", "unc": "0.021"},
         "206.6": {"collider": "LEP-2 top-E (ALEPH/DELPHI/L3/OPAL)", "val": "0.535", "unc": "0.021"},
     },
@@ -477,7 +480,7 @@ def main() -> None:
                 afb_raw["34.8"] < flint.arb(0)
                 and afb_raw["43.6"] < flint.arb(0)
                 and afb_raw["58.0"] < flint.arb(0)
-                and afb_raw["91.1876"] > flint.arb(0)
+                and afb_raw[_NI.str("M_Z_GEV_PDG2024")] > flint.arb(0)
                 and afb_raw["188.6"] > flint.arb("0.5")
                 and afb_raw["206.6"] > flint.arb("0.5")
             )

@@ -6,7 +6,8 @@ export default example({
   title: "Lids over the pentagonal faces of Bring's surface",
   uses: [
     "prop:facet-lid-cone-conductance",
-    "def:brings-surface"
+    "def:brings-surface",
+    "def:facet-lids"
   ],
   tags: [
     "electrical-network",

@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "frampton-glashow1987",
+  "type": "article-journal",
+  "title": "Chiral color: an alternative to the standard model",
+  "author": [
+    {
+      "family": "Frampton",
+      "given": "Paul H."
+    },
+    {
+      "family": "Glashow",
+      "given": "Sheldon L."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "volume": "190",
+  "page": "157",
+  "note": "Volume and first page checked in the reference list of arXiv:0910.0307, 2026-12-29."
+}

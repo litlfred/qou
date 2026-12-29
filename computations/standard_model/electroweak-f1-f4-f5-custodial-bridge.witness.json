@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T14:45:53.928168+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-29T18:10:51.598932+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_custodial_bidoublet_dim_split_1",
@@ -222,11 +222,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 15,
   "computation": "electroweak-f1-f4-f5-custodial-bridge",
   "scriptFile": "electroweak_f1_f4_f5_custodial_bridge_probe.py",
-  "scriptHash": "f332e3914778",
-  "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
+  "scriptHash": "bf6a4cd0d295",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -308,31 +308,31 @@
       "p1111_bosonic_c0_tG": {
         "t": "4.00000000000000000000000000000",
         "sin2_W_A_PDG": "0.233018564398350410183064871188",
-        "pull_sigma_A_PDG": "44.9641099588"
+        "pull_sigma_A_PDG": "43.2141099588"
       },
       "p211_fermionic_c1_4": {
         "t": "4.01089686670712229975249197809",
         "sin2_W_A_PDG": "0.232631776203691149127067645162",
-        "pull_sigma_A_PDG": "35.2944050923"
+        "pull_sigma_A_PDG": "33.5444050923"
       },
       "p22_fermionic_c1_2": {
         "t": "4.02179373341424459950498395618",
         "sin2_W_A_PDG": "0.232244988009031888071070419137",
-        "pull_sigma_A_PDG": "25.6247002258"
+        "pull_sigma_A_PDG": "23.8747002258"
       },
       "p31_bosonic_Phi_c1_tF": {
         "t": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
         "sin2_W_A_PDG": "0.2314671968403122755179651756047121796088817458383247734533406548674796599999823398027",
-        "pull_sigma_A_PDG": "6.17992100781",
+        "pull_sigma_A_PDG": "4.42992100781",
         "sin2_W_A_mesonic_ref": "0.231117473385418332535248841929",
-        "pull_sigma_A_mesonic_ref": "-2.56316536454",
-        "accuracy_gain_vs_tG": "7.27583894713",
-        "accuracy_gain_vs_tQ": "8.47362025296"
+        "pull_sigma_A_mesonic_ref": "-4.31316536454",
+        "accuracy_gain_vs_tG": "9.75505203876",
+        "accuracy_gain_vs_tQ": "12.2160877628"
       },
       "p4_fermionic_V3_2_c5_2_tQ": {
         "t": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
         "sin2_W_A_PDG": "0.2291253478474619233691341483551320438661702003872850580494342608473530704834375798498",
-        "pull_sigma_A_PDG": "-52.3663038135",
+        "pull_sigma_A_PDG": "-54.1163038135",
         "quartic_excess_4q4sq_sub_lin": "0.0137055847587021633355196548903"
       }
     },
@@ -342,7 +342,7 @@
       "pdg2024_G_F_unc_gev_inv2": "0.0000006e-5",
       "pdg2024_m_H_gev": "125.20",
       "pdg2024_m_H_unc_gev": "0.11",
-      "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+      "pdg2024_sin2_theta_W_MSbar_MZ": "0.23129",
       "pdg2024_sin2_theta_W_unc": "0.00004",
       "pdg2024_alpha_em_inv_MZ": "127.951",
       "codata2022_alpha_em_inv_0": "137.035999177",
@@ -352,7 +352,7 @@
       "role": "experimental_comparison_target_only",
       "note": "Authoritative electroweak experimental targets isolated strictly for post-hoc comparison; never fed into QOU predictions.",
       "authoritative_sources": [
-        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): m_H = 125.20 +- 0.11 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, M_Z = 91.1876 +- 0.0021 GeV",
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): m_H = 125.20 +- 0.11 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, M_Z = 91.1880 +- 0.0020 GeV",
         "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): G_F -> v_weak = 246.21964 GeV, 1/alpha(0) = 137.035999177(21)"
       ],
       "benchmarks": {
@@ -361,7 +361,7 @@
         "pdg2024_G_F_unc_gev_inv2": "0.0000006e-5",
         "pdg2024_m_H_gev": "125.20",
         "pdg2024_m_H_unc_gev": "0.11",
-        "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+        "pdg2024_sin2_theta_W_MSbar_MZ": "0.23129",
         "pdg2024_sin2_theta_W_unc": "0.00004",
         "pdg2024_alpha_em_inv_MZ": "127.951",
         "codata2022_alpha_em_inv_0": "137.035999177",

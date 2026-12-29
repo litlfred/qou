@@ -107,6 +107,7 @@ export default chapter({
         "rem-mtower-nucleon-colour-symbolic-data",
         "mass-tower-colour-fidelity",
         "nucleon-colour-trace-habiro",
+        "slot-cost",
         "mtower-assumed-principles",
         "mixed-cable-recoupling-defect",
         "mixed-cable-recoupling-defect-proof",

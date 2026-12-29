@@ -117,7 +117,7 @@ def main() -> int:
     wb.add_data("comparison_boundary_experimental", {"role": "experimental_comparison_target_only",
                                                      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"})
     for k, v in preds.items():
-        wb.add_assertion(k, 1 if v else 0, 1 if v else 0, 0, source="preregistered prediction; recorded as measured")
+        wb.add_assertion(k, "1" if v else "0", "1", "0", source="preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false")
     wb.save()
     print(preds)
     print("elapsed_s", (time.monotonic_ns() - t0) / 1e9)

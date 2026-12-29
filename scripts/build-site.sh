@@ -24,8 +24,10 @@
 # scripts/publish-main-local.sh does that.
 #
 # Environment: SITE_DIR (default _site), SITE_WORK (default build/site-work:
-# Jekyll source, gems, logs), QOU_PDF_DIR (prebuilt <slug>.pdf files; default
-# build/site-pdf, built on demand), QOU_LEAN_RENDERER (store|verso).
+# Jekyll source, gems, logs, timings.tsv), QOU_PDF_DIR (prebuilt <slug>.pdf
+# files; default build/site-pdf, built concurrently by site-pdf-prebuild.sh),
+# QOU_PDF_CONCURRENT (1 default; 0 = build the PDF in the export step, after the
+# render), QOU_LEAN_RENDERER (store|verso).
 set -euo pipefail
 ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT"
@@ -40,9 +42,47 @@ fi
 # One platform: folio-assistant/ names the root mounts (scripts/lib/platform-root.sh).
 . scripts/lib/platform-root.sh && qou_platform_shim "$ROOT"
 
+# The PDF and Word exports read only the repository at this commit, never the
+# built site, so they build CONCURRENTLY with the render (owner, 2026-12-29:
+# "Can we have the PDF run concurrently?"). The `export` step waits for each
+# paper's marker and copies. QOU_PDF_CONCURRENT=0 restores the old serial
+# order (the export step builds the PDF itself, after the render).
+PDFDIR=${QOU_PDF_DIR:-$ROOT/build/site-pdf}
+export QOU_PDF_DIR=$PDFDIR
+PREBUILD_PID=
+if [ "${QOU_PDF_CONCURRENT:-1}" = 1 ]; then
+  mkdir -p "$PDFDIR"
+  echo "== build-site: PDF and Word exports building concurrently (log $PDFDIR/prebuild.log)"
+  setsid bash scripts/site-pdf-prebuild.sh >"$PDFDIR/prebuild.log" 2>&1 &
+  PREBUILD_PID=$!
+  export QOU_PDF_PREBUILT=1   # the export step waits for it instead of building
+  # Never leave a stale marker behind: the export step would wait on it.
+  trap '[ -n "$PREBUILD_PID" ] && kill -- "-$PREBUILD_PID" 2>/dev/null; rm -f "$PDFDIR"/*.pending' EXIT
+fi
+
+# The profile: every stage the platform runner announces ("▶ <label>") and
+# every qou step note ("== site-step ..."), with its start time, so the time
+# each stage took is the gap to the next line. Written to $WORK/timings.tsv
+# and summarised at the end, longest first.
+mkdir -p "$WORK"
+PROFILE="$WORK/timings.tsv"
+: > "$PROFILE.raw"
+T_START=$(date +%s)
+stamp() {
+  local line
+  while IFS= read -r line; do
+    printf '%s\n' "$line"
+    case "$line" in
+      "▶ "*|"== site-step"*) printf '%s\t%s\n' "$(date +%s)" "${line#▶ }" >> "$PROFILE.raw" ;;
+    esac
+  done
+}
+
 rm -rf "$WORK/_site"
 bun run cat-harness-tools/scripts/build-instance-site.ts --root . --instance qou \
-  --out "$WORK" --no-mount "$@"
+  --out "$WORK" --no-mount "$@" 2>&1 | stamp
+printf '%s\tend\n' "$(date +%s)" >> "$PROFILE.raw"
+python3 -I scripts/site-build-profile.py "$PROFILE.raw" --out "$PROFILE" --pdf-timings "$PDFDIR/prebuild-timings.tsv" || true
 
 rm -rf "$SITE"
 mkdir -p "$(dirname "$SITE")"

@@ -19,6 +19,7 @@ export default remark({
     "pareigis1971",
     "vandaele1998",
     "lyubashenko1995",
+    "klimyk-schmudgen1997",
     "bartlett-rudolph-spekkens2007",
     "giacomini-castro-ruiz-brukner2019",
     "vanrietvelde-hohn-giroud-castro-ruiz2020",
