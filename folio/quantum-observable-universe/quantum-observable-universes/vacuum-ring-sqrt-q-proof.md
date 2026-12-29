@@ -1,6 +1,6 @@
 A cup can be slid under a third strand. On the left of the crossing strand the cup is $\eta \otimes \mathrm{id}$, on the right it is $\mathrm{id} \otimes \eta$, and no scalar can appear, because the braiding with the unit object is trivial. The two crossings together contribute the factor $r^2 q$, so this factor is $1$.
 
-**Step 1: the equation.** The braiding is natural, so $\beta_{V_0 \otimes V_0, V_0} \circ (\eta \otimes \mathrm{id}) = (\mathrm{id} \otimes \eta) \circ \beta_{\mathbf{1}, V_0}$, and $\beta_{\mathbf{1}, V_0}$ is the canonical isomorphism. By the hexagon axiom $\beta_{V_0 \otimes V_0, V_0} = (\beta_{V_0, V_0} \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \beta_{V_0, V_0})$. Let $w = \sum w_{ij}\, e_i \otimes e_j$ be the image of $1$ under $\tau(\eta)$. Applying $\tau$ gives, for $k = 0, 1$,
+**Step 1: the equation.** The braiding is natural, so $\beta_{V_0 \otimes V_0, V_0} \circ (\eta \otimes \mathrm{id}) = (\mathrm{id} \otimes \eta) \circ \beta_{\varnothing, V_0}$, and $\beta_{\varnothing, V_0}$ is the canonical isomorphism. By the hexagon axiom $\beta_{V_0 \otimes V_0, V_0} = (\beta_{V_0, V_0} \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \beta_{V_0, V_0})$. Let $w = \sum w_{ij}\, e_i \otimes e_j$ be the image of $1$ under $\tau(\eta)$. Applying $\tau$ gives, for $k = 0, 1$,
 $$
   r^2\,(c_q \otimes \mathrm{id})(\mathrm{id} \otimes c_q)(w \otimes e_k) = e_k \otimes w . \tag{1}
 $$

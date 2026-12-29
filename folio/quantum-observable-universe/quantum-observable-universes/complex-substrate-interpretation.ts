@@ -6,6 +6,7 @@ export default remark({
   title: "Complex aether deformation parameter and positivity of the trace",
   interprets: "def:aether-parameter",
   uses: [
+    "thm:comodule-universe",
     "ex:aether-parameter-su2",
     "rem:q-laplacian-interpretation",
     "def:quantum-observable-universe",

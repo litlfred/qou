@@ -14,7 +14,12 @@
   "kind": "definition",
   "title": "Quantum Universe",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
+    "papers/quantum-observable-universe/blocks/def-universal-frame"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-strands-determine-aether",
+    "papers/quantum-observable-universe/blocks/prop-quantum-universe-exists"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2"
@@ -27,9 +32,10 @@
     "quantum"
   ],
   "defines": [
-    "quantum-universe"
+    "quantum-universe",
+    "chosen-frame"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.ThreeAxiomUniverse",
+  "leanRef": "qou:QOU.Core.FunctorialModels.StrandUniverse",
   "text": "quantum-universe.md",
   "leanSource": "quantum-universe.lean",
   "provenance": "authored"
