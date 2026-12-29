@@ -286,6 +286,8 @@ export default chapter({
         "torus-embeddable-complete-proof",
         "bring-trefoil-cinquefoil-channel",
         "bring-trefoil-cinquefoil-channel-proof",
+        "quintic-gauss-sum-sqrt5",
+        "quintic-gauss-sum-sqrt5-proof",
         "bring-trefoil-cinquefoil-channel-interpretation",
         "generation-completeness",
         "generation-completeness-proof",
