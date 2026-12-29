@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T10:03:30Z",
- "generatedBy": "preview-index.yml run 52496718434",
+ "generatedAt": "2026-12-29T10:06:55Z",
+ "generatedBy": "preview-index.yml run 52497035141",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,38 @@
   }
  },
  "prs": [
+  {
+   "number": 21525,
+   "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "0c24611e6b928dd397547ab9a8b644c75fdccfb1",
+   "branch": "claude/term-completeness-by-sector-2026-12-29",
+   "updatedAt": "2026-12-29T10:05:16Z",
+   "createdAt": "2026-12-29T10:05:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
+   }
+  },
+  {
+   "number": 21501,
+   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3e8c1dc221ca9851b8de4a36a60c12e85c4e87f8",
+   "branch": "claude/twenty-two-proved-pages-2026-12-29",
+   "updatedAt": "2026-12-29T10:05:01Z",
+   "createdAt": "2026-12-29T08:32:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
   {
    "number": 21512,
    "title": "Audit which axioms each definition needs, and run the vacuum/aether check",
@@ -356,21 +388,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
-   }
-  },
-  {
-   "number": 21501,
-   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
-   "stage": "ready",
-   "labels": [],
-   "head": "86ca790f18a0604fea5792099130579865c91603",
-   "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T09:32:00Z",
-   "createdAt": "2026-12-29T08:32:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
    }
   },
   {
