@@ -790,6 +790,9 @@ import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2ObservableUniverse
 import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 import CompactQuantumMetrics.OqSU2QuantumUniverse
+import CompactQuantumMetrics.OqSU2TimeSymmetricHaar
+import QOU.Core.QuantumUniverseThreeAxioms
+import MathlibExt.TimeSymmetricPairing
 import CompactQuantumMetrics.OqSU2Regular
 import CompactQuantumMetrics.OqSU2Relations
 import CompactQuantumMetrics.OqSU2Transmutation

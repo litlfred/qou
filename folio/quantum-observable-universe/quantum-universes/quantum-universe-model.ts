@@ -9,8 +9,9 @@ export default definition({
     validation: "not_checked",
   },
   uses: ["def:quantum-universe"],
-  cites: ["lawvere1963", "lack2004", "cooper-long1997", "bigelow1999", "milne2013"],
+  cites: ["lawvere1963", "lack2004", "birkhoff1937", "johnstone2002", "cooper-long1997", "bigelow1999", "milne2013"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Condition (3) now carries the presheaf of closed diagrams, moved here from the former axiom (4) of def:quantum-universe (owner card tap 2026-12-29 10:16:52Z, \"Three axioms: time, frame, Haar\"). The conditions on a model are unchanged." },
     {
       kind: "note",
       date: "2026-12-13",

@@ -5,28 +5,15 @@ export default definition({
   defines: ["quantum-universe"],
   title: "Quantum Universe",
   tags: ["category-theory", "quantum"],
-  lean: { ref: "qou:QOU.QuantumUniverse",
+  lean: { ref: "qou:QOU.Core.FunctorialModels.ThreeAxiomUniverse",
     validation: "not_checked",
   },
-  // `def:frobenius-hopf-aether` now precedes `def:quantum-universe` in
-  // `sec:quantum-universe` (qou-ig2d, Owner Ruling 2026-11-19), breaking the
-  // former cross-chapter 3-cycle:
-  //   def:snake-identity → def:frobenius-hopf-aether → def:quantum-universe → def:frobenius-pairing.
-  uses: ["def:rigid-monoidal-category", "def:frobenius-hopf-aether"],
-  cites: [
-    "lawvere1963",
-    "toen-vaquie2009",
-    "vandaele1998",
-    "lyubashenko1995",
-    "bartlett-rudolph-spekkens2007",
-    "giacomini-castro-ruiz-brukner2019",
-    "vanrietvelde-hohn-giroud-castro-ruiz2020",
-    "pareigis1971",
-    "birkhoff1937",
-    "johnstone2002",
-  ],
+  uses: ["def:rigid-monoidal-category"],
+  cites: ["joyal1993"],
   examples: ["ex:quantum-universe-su2"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Owner card tap 2026-12-29 10:16:52Z, \"Three axioms: time, frame, Haar\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMA4QKBVMPeYqpZW2ypitx2x), and notation tap 10:24:00Z, \"d_T, with ∫ab and ∫a d_T b\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMJcR55CQnYxDa1jWdskNJvj). The four former axioms are replaced as follows. (1) Temporal braiding held for every braiding (prop:braiding-induced-ordering), so it is a proposition, not an axiom. (2) Frame coaction is kept, with its coaction laws written out. (3) Symmetric Frobenius truncations is replaced by the two time conditions on the Haar pairing, which imply it (prop:left-trace-equals-right-trace). (4) The causal vacuum presheaf is data on a model and moved to condition (3) of def:quantum-universe-model. New in the definition: the bialgebra laws, dropped on 2026-09-15 while Δ was also the Frobenius coproduct; only left invariance is asked, since right invariance and ∫∘S = ∫ follow (prop:haar-integral-facts). The new axioms are stronger than the former four; the group algebra and the comodules of O_q(SU(2)) satisfy them. Lean: QOU.Core.FunctorialModels.ThreeAxiomUniverse, with toRingFree : RingFreeQuantumUniverse." },
+    { kind: "note", date: "2026-12-29", body: "Former axioms, verbatim: satisfying the following four axioms:\n1. **(Temporal braiding)** The ordering $\\prec_\\beta$ induced by the braiding $\\beta_{V,W} \\colon V \\otimes W \\xrightarrow{\\sim} W \\otimes V$ on braid words is well-founded.\n2. **(Frame coaction)** Every object $X \\in \\mathrm{Ob}(\\mathbf{C})$ carries a **frame coaction** $\\delta_X \\colon X \\to A \\otimes X$ assembling into a natural transformation $\\delta \\colon \\mathrm{Id}_{\\mathbf{C}} \\Rightarrow A \\otimes \\mathrm{Id}_{\\mathbf{C}}$, so that $(\\mathrm{id}_A \\otimes f) \\circ \\delta_X = \\delta_Y \\circ f$ for every morphism $f \\colon X \\to Y$ (\\cite{bartlett-rudolph-spekkens2007}, \\cite{giacomini-castro-ruiz-brukner2019}, \\cite{vanrietvelde-hohn-giroud-castro-ruiz2020}):\n\n```tex\n\\begin{equation}\\label{eq:qu-frame-coaction-naturality}\n\\begin{tikzcd}[row sep=2.5em, column sep=4em]\n  X \\ar[r, \"\\delta_X\"] \\ar[d, \"f\"']\n  & A \\otimes X \\ar[d, \"\\mathrm{id}_A \\otimes f\"]\n  \\\\\n  Y \\ar[r, \"\\delta_Y\"']\n  & A \\otimes Y\n\\end{tikzcd}\n\\end{equation}\n```\n\nContracting $\\delta_X$ against the Haar evaluation pairing $\\mathrm{ev}_A = \\int_A \\circ\\, \\mu \\colon A \\otimes A \\to \\mathbf{1}$ defines the dual **convolution action**\n$$\n  \\mathrm{act}_X \\;:=\\; \\lambda_X \\circ (\\mathrm{ev}_A \\otimes \\mathrm{id}_X) \\circ \\alpha_{A,A,X}^{-1} \\circ (\\mathrm{id}_A \\otimes \\delta_X) \\colon A \\otimes X \\longrightarrow X,\n$$\nwhich inherits naturality in $X$: $f \\circ \\mathrm{act}_X = \\mathrm{act}_Y \\circ (\\mathrm{id}_A \\otimes f)$ for every $f \\colon X \\to Y$.\n3. **(Symmetric Frobenius truncations)** On each finite-rank Peter--Weyl subcoalgebra truncation $A_{\\le J}$ carrying the coevaluation and [snake identities](#def:snake-identity) of a [Frobenius--Hopf aether](#def:frobenius-hopf-aether), the left and right categorical traces on $\\mathrm{End}_{\\mathbf{C}}(A_{\\le J})$ coincide in $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$. No global coevaluation $\\mathbf{1} \\to A \\otimes A$ or identification $\\Delta = \\Delta_{\\mathrm{Frob}}$ is imposed on full $A$, avoiding Pareigis's finite-projectivity collapse (\\cite{pareigis1971}) so that infinite coordinate Hopf algebras such as $\\mathcal{O}(\\mathrm{SU}(2))$ and their braided deformations inhabit the axioms directly. (At the classical symmetric point on $\\mathcal{O}(G)$ and on Cartan weight-centralizer endomorphism algebras the untwisted $\\nu = \\mathrm{id}$ trace equality holds directly; when a braided Haar state carries a modular Nakayama automorphism $\\nu$, defined by $\\int_A ab = \\int_A b\\,\\nu(a)$, one has $\\mathrm{tr}_L(f) = \\mathrm{tr}_R(\\nu^2 \\circ f)$ on $A_{\\le J}$, while representation traces remain untwisted through $\\theta$.)\n4. **(Causal vacuum presheaf)** The well-founded order of (1) generates a distributive lattice of causal prefixes, covered by finite joins (\\cite{birkhoff1937}, \\cite{johnstone2002}, C2.1). The closed diagrams $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}_a)$ available at each prefix $a$ form a presheaf of commutative monoids on it, with restrictions $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}_b) \\to \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}_a)$ for $a \\le b$. Its units, the multiplicative shadow of a chirality, form a presheaf of groups with inversion natural in restriction, and they glue over a join wherever the monoids do ([chirality pullback](#prop:chirality-pullback))." },
     { kind: "status", date: "2026-12-28", body: "Axiom 3, twisted case: it read tr_L(f) = tr_R(ν ∘ f). With ∫ab = ∫bν(a) each closure passes one factor across the pairing, in opposite directions, so the correct factor is ν². Proved in Lean over any commutative ring: TwistedFrobeniusHopf.NakayamaTrace.leftLoop_eq_rightLoop_sq (bean qou-z3rb)." },
     {
       kind: "note",
