@@ -194,6 +194,26 @@ noncomputable def universeModel (s : Rˣ) : QOU.Core.FunctorialModels.UniverseMo
   differentialForms := Comod.kernelFork _ _ (mul_section' s)
   differentialForms_isLimit := Comod.kernelForkIsLimit _ _ (mul_section' s)
 
+/-- **`R²` is a fundamental strand of degree two**, with volume form `cap`, one turn `s³` and crossing `-s⁻³`. -/
+noncomputable def strandV [Nontrivial R] [IsNoetherianRing R]
+    (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) :
+    MathlibExt.FundamentalStrand (𝟭 (Cat s)) (Comod.forget (ofBialgebra R (SU2 s))) (vObj s) where
+  form := .ofSnakes (Y := vObj s) (capC s) (capC_epi s) (Iso.refl _) (cupC s) ⟨snake_left' s, snake_right' s⟩
+  turn := s ^ 3
+  crossing := -(((s⁻¹ : Rˣ) : R) ^ 3)
+  vacuum := MathlibExt.noetherianVacuum_of_degree_two _ rfl le_rfl (Pi.basisFun R (Fin 2))
+  antisymmetric :=
+    { turn := (twist_vObj s).trans (by rw [Units.val_pow_eq_pow_val]; rfl)
+      crossing := by
+        intro x hx
+        obtain rfl := List.mem_singleton.1 hx
+        exact braid_capC s
+      normalised := by
+        change (- -(((s⁻¹ : Rˣ) : R) ^ 3)) ^ 1 * ((s ^ 3 : Rˣ) : R) = 1
+        rw [neg_neg, pow_one, Units.val_pow_eq_pow_val, ← mul_pow, Units.inv_mul, one_pow]
+      regular := fun h => absurd h (lt_irrefl 0) }
+  chirality := (qouModel hq).two_strand_braiding_sq_ne_id
+
 /-- **The comodules of `O_q(SU(2))` are a quantum observable universe**, with universal frame, over a nonzero Noetherian
 ring in which every `qⁿ - 1`, `n > 0`, is a unit, `q = s²`. -/
 noncomputable def observableUniverse [Nontrivial R] [IsNoetherianRing R]
@@ -214,18 +234,8 @@ noncomputable def observableUniverse [Nontrivial R] [IsNoetherianRing R]
     adjoint_nontrivial := M.adjoint_nontrivial
     adjoint_vanishing := M.adjoint_vanishing
     fundamental := vObj s
-    exteriorSquare := 𝟙_ (Cat s)
-    exteriorSquareProj := capC s
-    exteriorSquare_epi := capC_epi s
-    volumeIso := Iso.refl _
-    turn := s ^ 3
-    turn_fundamental := (twist_vObj s).trans (by rw [Units.val_pow_eq_pow_val]; rfl)
-    antisymmetry := by rw [← inv_pow, Units.val_pow_eq_pow_val]; exact braid_capC s
-    coform := cupC s
-    coform_snake_left := snake_left' s
-    coform_snake_right := snake_right' s
-    vacuumNoetherian := M.vacuumNoetherian
-    chirality := M.two_strand_braiding_sq_ne_id }
+    strand := strandV hq
+    strand_degree := rfl }
 
 /-- **Every functional on `O_q(SU(2))` obeys the exchange rule**, with or without a Haar integral. -/
 theorem every_functional_exchange (s : Rˣ) (f : aObj s ⟶ 𝟙_ (Cat s)) :
@@ -258,8 +268,8 @@ theorem observable_universe [Nontrivial R] [IsNoetherianRing R]
     (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) :
     (observableUniverse hq).toUniverseModel = universeModel s ∧ (observableUniverse hq).fundamental = vObj s ∧
       (observableUniverse hq).integral = haarC (isHaar_haarState hq) ∧
-      (observableUniverse hq).exteriorSquareProj = capC s ∧ (observableUniverse hq).turn = s ^ 3 :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+      (observableUniverse hq).strand = strandV hq ∧ (strandV hq).form.topProj = capC s ∧ (strandV hq).turn = s ^ 3 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **The comodules of `O_q(SU(2))` form a quantum observable universe**: the statement of the paper. The first part is
 taken from `comodule_universe`: for every normalised invariant functional the aether is the braided form and the integral is that
@@ -272,7 +282,7 @@ theorem comodule_universe_full :
     ∀ [Nontrivial R] [IsNoetherianRing R] (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)),
       (observableUniverse hq).toUniverseModel = universeModel s ∧ (observableUniverse hq).fundamental = vObj s ∧
       (observableUniverse hq).integral = haarC (isHaar_haarState hq) ∧
-      (observableUniverse hq).exteriorSquareProj = capC s ∧ (observableUniverse hq).turn = s ^ 3 :=
+      (observableUniverse hq).strand = strandV hq ∧ (strandV hq).form.topProj = capC s ∧ (strandV hq).turn = s ^ 3 :=
   ⟨⟨comodule_universe.1, comodule_universe.2.2⟩, fun hq => observable_universe hq⟩
 
 end QOU.AlgebraicSubstrate.OqSU2.Transmutation
