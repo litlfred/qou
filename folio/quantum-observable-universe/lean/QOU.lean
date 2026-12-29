@@ -17995,6 +17995,8 @@ import CompactQuantumMetrics.CharacteristicPUniverse
 import CompactQuantumMetrics.PAdicUniverse
 import TwistedFrobeniusHopf.AxiomIndependence
 import BraidKnotOctonion.ColourInvariantPieces
+import BraidKnotOctonion.TorusKnotColouredJones.TorusSwap
+import QOU.BraidsAndKnots.GenBraid.TorusKnotTypes
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem

@@ -5,10 +5,12 @@ export default proposition({
   title:
     "Genus-$4$ torus knots: $\\{T_{2,9}, T_{3,5}\\}$ are the only solutions",
   lean: {
-    ref: "qou:QOU.Archimedean.TorusKnotGenusFour.torus_knot_genus_four_unique_iff",
-    validation: "not_checked",
+    ref: "qou:QOU.MathlibExt.PL.GeomBraid.torus_genus_four_every_item",
   },
   uses: ["prop:torus-knot-generators", "prop:positive-braid-genus"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Bean qou-elxs. Lean: QOU/BraidsAndKnots/GenBraid/TorusKnotTypes.lean states the result for knots in three-space, with the inequality of the two knots and the least number of crossings of a closed braid. QOU.Archimedean.TorusKnotGenusFour keeps the arithmetic statement alone." },
+  ],
   tags: [
     "torus-knot",
     "genus-4",
