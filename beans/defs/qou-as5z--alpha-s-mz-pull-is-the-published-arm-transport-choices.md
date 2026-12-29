@@ -2,12 +2,12 @@
 # qou-as5z
 $schema: bean/1.0.0
 title: "α_s(M_Z) −2.37σ comes from the published arm's thresholds and its 2L/4L averaging, not from Λ^(3)"
-status: in-progress
+status: completed
 type: task
 priority: high
 tags: [accuracy, alpha_s, qcd, scorecard]
 created_at: 2026-12-27T18:25:00Z
-updated_at: 2026-12-29T09:10:00Z
+updated_at: 2026-12-29T19:18:34Z
 ---
 ## What
 Scored row "Strong coupling α_s(M_Z)" (Selected, ACCURACY.md [18]): 0.115863, −2.37σ. The producer is `computations/standard_model/strong_coupling_upward_rg_probe.py`, arm `dressed_pure_q0_thresholds`.
@@ -29,3 +29,5 @@ The owner replied "go" on the card and the reply was read as option 1, "Corpus t
 - 4-loop result: α_s(M_Z) = 0.118243 (+0.27σ) and α_s(m_τ) = 0.3230.
 
 Six downstream readers were re-run. Only the strong-coupling row and the note [14] B-test moved, from 0.2302 to 0.2297. The row stays Selected. Close this bean when the PR merges. The coupled m_b/α_s system is still one pass, not iterated.
+
+## 2026-12-29 — PR 21496 merged (18:27Z). Published arm is the corpus-threshold 4L value 0.1182427 (+0.27σ). Done.
