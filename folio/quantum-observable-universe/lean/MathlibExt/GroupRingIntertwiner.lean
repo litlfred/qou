@@ -27,21 +27,19 @@ variable {R G : Type*} [Semiring R] [Group G]
 /-- An intertwiner has the same coefficient at `g` and at `v g u⁻¹`. -/
 theorem apply_step {u v : G} {X : MonoidAlgebra R G}
     (h : X * MonoidAlgebra.single u 1 = MonoidAlgebra.single v 1 * X) (g : G) :
-    X (v * g * u⁻¹) = X g := by
-  have h' := congrArg (fun Y : MonoidAlgebra R G => Y (v * g)) h
+    X.coeff (v * g * u⁻¹) = X.coeff g := by
+  have h' := congrArg (fun Y : MonoidAlgebra R G => Y.coeff (v * g)) h
   beta_reduce at h'
-  rw [MonoidAlgebra.mul_single_apply, MonoidAlgebra.single_mul_apply, mul_one, one_mul,
-    inv_mul_cancel_left] at h'
-  exact h'
+  simpa using h'
 
 /-- **No intertwiner upwards.** If `v` has larger degree than `u`, then `X u = v X` forces `X = 0`. -/
 theorem eq_zero_of_deg_lt (deg : G →* Multiplicative ℤ) {u v : G}
     (huv : (deg u).toAdd < (deg v).toAdd) {X : MonoidAlgebra R G}
     (h : X * MonoidAlgebra.single u 1 = MonoidAlgebra.single v 1 * X) : X = 0 := by
   by_contra hX
-  obtain ⟨g, hg, hmax⟩ := X.support.exists_max_image (fun g => (deg g).toAdd)
-    (Finsupp.support_nonempty_iff.mpr hX)
-  have hmem : v * g * u⁻¹ ∈ X.support := by
+  obtain ⟨g, hg, hmax⟩ := X.coeff.support.exists_max_image (fun g => (deg g).toAdd)
+    (Finsupp.support_nonempty_iff.mpr fun h0 => hX (MonoidAlgebra.coeff_eq_zero.mp h0))
+  have hmem : v * g * u⁻¹ ∈ X.coeff.support := by
     rw [Finsupp.mem_support_iff, apply_step h]
     exact Finsupp.mem_support_iff.mp hg
   have := hmax _ hmem
