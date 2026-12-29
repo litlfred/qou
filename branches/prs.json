@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T23:31:37Z",
- "generatedBy": "preview-index.yml run 52408774792",
+ "generatedAt": "2026-12-29T00:15:11Z",
+ "generatedBy": "preview-index.yml run 52415078853",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,31 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-jones-prime-power-levels": {
+   "commit": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
+   "builtAt": "2026-12-29T00:03:41Z",
+   "newPages": 15
+  },
+  "claude-project-thread-0h1f1l": {
+   "commit": "d7896a75845f20ec6755f9f2ee207df6c02bcab5",
+   "builtAt": "2026-12-28T23:36:54Z",
+   "newPages": 131
+  },
+  "claude-volume-conjecture-statement": {
+   "commit": "1a350fec742b31e2ad50444a385d68f9a58de3e6",
+   "builtAt": "2026-12-28T23:35:13Z",
+   "newPages": 16
+  },
+  "claude-project-thread-4gtp9r": {
+   "commit": "794d09f9d17c67a139acfc2e30be741b00c01451",
+   "builtAt": "2026-12-28T23:33:43Z",
+   "newPages": 77
+  },
+  "claude-volume-conjecture-connected-sums-five-two": {
+   "commit": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
+   "builtAt": "2026-12-28T23:32:00Z",
+   "newPages": 11
+  },
   "claude-retire-four-settled-conjectures": {
    "commit": "d46197cca6ec6c261e1f49943125781e1e24cbab",
    "builtAt": "2026-12-28T23:21:14Z",
@@ -37,11 +62,6 @@
    "builtAt": "2026-12-28T22:34:17Z",
    "newPages": 84
   },
-  "claude-volume-conjecture-connected-sums-five-two": {
-   "commit": "c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8",
-   "builtAt": "2026-12-28T22:28:41Z",
-   "newPages": 85
-  },
   "claude-spin-isospin-in-su4": {
    "commit": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
    "builtAt": "2026-12-28T22:27:12Z",
@@ -51,16 +71,6 @@
    "commit": "a12c08f1c556328354061bea31ddebfdad540a53",
    "builtAt": "2026-12-28T22:06:12Z",
    "newPages": 97
-  },
-  "claude-project-thread-0h1f1l": {
-   "commit": "707cc82dd7195461d02d30228a8ba53930021bbf",
-   "builtAt": "2026-12-28T22:00:04Z",
-   "newPages": 162
-  },
-  "claude-project-thread-4gtp9r": {
-   "commit": "6f6aa60ea56a44c87550ac035c64dc73de9e8909",
-   "builtAt": "2026-12-28T21:56:49Z",
-   "newPages": 108
   },
   "claude-project-thread-ll301m": {
    "commit": "eda683c56fef9e55c52c4172e6c9c485f4b43a41",
@@ -90,13 +100,61 @@
  },
  "prs": [
   {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1f2c61d86c720703fc1aadad515ebe58c9e48112",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-29T00:13:52Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21360,
+   "title": "The pairing of two particles, and the observation chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "e2441b845437c5390907ba267d62237b7bab3aac",
+   "branch": "claude/project-thread-4gtp9r",
+   "updatedAt": "2026-12-28T23:49:06Z",
+   "createdAt": "2026-12-28T17:51:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
+   },
+   "preview": "claude-project-thread-4gtp9r"
+  },
+  {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "3423bc82035033f61a900baf5c5cc47589f17159",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2026-12-28T23:45:35Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-project-thread-0h1f1l"
+  },
+  {
    "number": 21456,
    "title": "Lean 4.35 port: split the Rad\u00f3 files, one analytic statement per file (on hold)",
    "stage": "draft",
    "labels": [],
    "head": "f6c57b1843a9d5e44bdefbc00de24ea78fecdff9",
    "branch": "claude/project-thread-jt2yt5",
-   "updatedAt": "2026-12-28T23:22:34Z",
+   "updatedAt": "2026-12-28T23:32:42Z",
    "createdAt": "2026-12-28T23:22:34Z",
    "author": "litlfred",
    "thread": {
@@ -115,21 +173,6 @@
    "createdAt": "2026-12-28T23:18:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a5a131ebe9f932eee1858b7b2b26bb66b4fe055c",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T23:14:10Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
   },
   {
    "number": 21444,
@@ -253,7 +296,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
+   },
+   "preview": "claude-jones-prime-power-levels"
   },
   {
    "number": 21429,
@@ -269,39 +313,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
    }
-  },
-  {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "d7896a75845f20ec6755f9f2ee207df6c02bcab5",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2026-12-28T22:31:47Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-0h1f1l"
-  },
-  {
-   "number": 21360,
-   "title": "The pairing of two particles, and the observation chapter",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44",
-   "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2026-12-28T22:31:37Z",
-   "createdAt": "2026-12-28T17:51:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
-   },
-   "preview": "claude-project-thread-4gtp9r"
   },
   {
    "number": 21445,
@@ -336,7 +347,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
+   },
+   "preview": "claude-volume-conjecture-statement"
   },
   {
    "number": 21440,

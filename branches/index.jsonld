@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T23:31:37Z",
+  "prov:generatedAtTime": "2026-12-29T00:15:11Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,91 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-jones-prime-power-levels/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-jones-prime-power-levels/_build-record.json"
+      },
+      "slug": "claude-jones-prime-power-levels",
+      "branch": "claude/jones-prime-power-levels",
+      "commit": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
+      "builtAt": "2026-12-29T00:03:41Z",
+      "newPages": 15,
+      "pr": 21448,
+      "title": "Prove that the Jones polynomial is not zero at odd prime power levels"
+    },
+    {
+      "@id": "./claude-project-thread-0h1f1l/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-0h1f1l/_build-record.json"
+      },
+      "slug": "claude-project-thread-0h1f1l",
+      "branch": "claude/project-thread-0h1f1l",
+      "commit": "d7896a75845f20ec6755f9f2ee207df6c02bcab5",
+      "builtAt": "2026-12-28T23:36:54Z",
+      "newPages": 131,
+      "pr": 21365,
+      "title": "New chapter: two photons make a particle pair"
+    },
+    {
+      "@id": "./claude-volume-conjecture-statement/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-volume-conjecture-statement/_build-record.json"
+      },
+      "slug": "claude-volume-conjecture-statement",
+      "branch": "claude/volume-conjecture-statement",
+      "commit": "1a350fec742b31e2ad50444a385d68f9a58de3e6",
+      "builtAt": "2026-12-28T23:35:13Z",
+      "newPages": 16,
+      "pr": 21442,
+      "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings"
+    },
+    {
+      "@id": "./claude-project-thread-4gtp9r/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
+      },
+      "slug": "claude-project-thread-4gtp9r",
+      "branch": "claude/project-thread-4gtp9r",
+      "commit": "794d09f9d17c67a139acfc2e30be741b00c01451",
+      "builtAt": "2026-12-28T23:33:43Z",
+      "newPages": 77,
+      "pr": 21360,
+      "title": "The pairing of two particles, and the observation chapter"
+    },
+    {
+      "@id": "./claude-volume-conjecture-connected-sums-five-two/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-volume-conjecture-connected-sums-five-two/_build-record.json"
+      },
+      "slug": "claude-volume-conjecture-connected-sums-five-two",
+      "branch": "claude/volume-conjecture-connected-sums-five-two",
+      "commit": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
+      "builtAt": "2026-12-28T23:32:00Z",
+      "newPages": 11,
+      "pr": 21415,
+      "title": "Volume conjecture: proofs for 5_2 and for connected sums"
+    },
     {
       "@id": "./claude-retire-four-settled-conjectures/",
       "@type": [
@@ -122,23 +207,6 @@
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
     },
     {
-      "@id": "./claude-volume-conjecture-connected-sums-five-two/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-volume-conjecture-connected-sums-five-two/_build-record.json"
-      },
-      "slug": "claude-volume-conjecture-connected-sums-five-two",
-      "branch": "claude/volume-conjecture-connected-sums-five-two",
-      "commit": "c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8",
-      "builtAt": "2026-12-28T22:28:41Z",
-      "newPages": 85,
-      "pr": 21415,
-      "title": "Volume conjecture: proofs for 5_2 and for connected sums"
-    },
-    {
       "@id": "./claude-spin-isospin-in-su4/",
       "@type": [
         "prov:Entity",
@@ -171,40 +239,6 @@
       "newPages": 97,
       "pr": 21352,
       "title": "Particle words: turns, photon vertices, and antiparticles"
-    },
-    {
-      "@id": "./claude-project-thread-0h1f1l/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-0h1f1l/_build-record.json"
-      },
-      "slug": "claude-project-thread-0h1f1l",
-      "branch": "claude/project-thread-0h1f1l",
-      "commit": "707cc82dd7195461d02d30228a8ba53930021bbf",
-      "builtAt": "2026-12-28T22:00:04Z",
-      "newPages": 162,
-      "pr": 21365,
-      "title": "New chapter: two photons make a particle pair"
-    },
-    {
-      "@id": "./claude-project-thread-4gtp9r/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
-      },
-      "slug": "claude-project-thread-4gtp9r",
-      "branch": "claude/project-thread-4gtp9r",
-      "commit": "6f6aa60ea56a44c87550ac035c64dc73de9e8909",
-      "builtAt": "2026-12-28T21:56:49Z",
-      "newPages": 108,
-      "pr": 21360,
-      "title": "The pairing of two particles, and the observation chapter"
     },
     {
       "@id": "./claude-project-thread-ll301m/",
