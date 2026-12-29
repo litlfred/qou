@@ -10,8 +10,11 @@ At the place `q = ∞` the valuation is `-deg_q` and the statement is
 `conj:least-action-principle`.
 
 This is a **conjecture carrier**: a content-bearing class with no instance. Its content is
-that one selected word is optimal simultaneously at every place in the given set (the
-non-cancelling places of the `.md`). Nothing here is proved, and no measured value enters.
+that one selected word is optimal simultaneously at every place in the given set. The set
+meant is `∞` together with the non-cancelling cyclotomic places `Φ_n(q)`. The place `q = 0` is
+left out: the bar involution pairs it with `∞` (`a₀(w̄) = a_∞(w)` by
+`QOU.PreTranscription.T2N32MarkovMirror.markov_param_mirror`), so it imposes nothing new on
+the mirror set and would wrongly impose the ∞ statement on inverse words. Nothing here is proved, and no measured value enters.
 
 Mathlib-only, standalone. LaTeX label: `conj:adelic-least-action`.
 -/
