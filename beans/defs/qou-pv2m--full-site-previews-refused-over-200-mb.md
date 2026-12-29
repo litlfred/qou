@@ -50,3 +50,5 @@ Run 51238660893 (head 252ec6f51f) failed in site:realisations before publishing,
 2026-12-23 10:50Z: preview of PR #18084 (run 51290867720) refused at 214.1 MB; en/cat-harness-tools is 36.8 MB of it, v0/papers 22.0. The rules in the pending tooling PR leave about 178 MB for that branch (it changes Lean, so v0/papers stays).
 
 2026-12-23 10:57Z: preview of PR #18195 (run 51297040244) refused at 268.2 MB: en/cat-harness 49.8, en/cat-harness-tools 37.7, v0/papers 26.8, blocks 24.3, _build-record.json 24.3.
+
+2026-12-29: preview of PR #21460 (run 52422158226) refused at 203.2 MB. Cause found: the `attestation` rule borrows 0 files because `site-preview-trim.py` runs in the deploy-exclude step (03:15:17Z), before the graph export writes `attestation/block-qa/**` (present in the 03:17:02Z size report); 4,822 files, 6.7 MB, are then stored. Next step: in cat-harness-tools, run the trim (or the deploy-exclude step) after the graph export, or trim again just before `sharePreview`.
