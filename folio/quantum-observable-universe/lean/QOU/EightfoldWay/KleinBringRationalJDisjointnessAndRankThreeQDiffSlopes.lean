@@ -25,9 +25,10 @@ formalisation attacking Standard Model Wall 6 (`#15335`, extending `#15275`, `#1
      Tate invariants `(b₂, b₄, b₆, b₈, c₄, c₆, Δ)` and the universal syzygy `c₄³ - c₆² = 1728 Δ`.
    - Computes exact cleared `c₄`, `c₆`, `Δ`, and negative rational `j = c₄³ / Δ < 0` (`j_den * c₄³ = j_num * Δ`)
      for Klein's genus-3 quartic Complex-Multiplication elliptic quotient `49a1`
-     (`Jac(Σ₃) ~ E_Klein³`, `j = -3375 = -15³`) and Bring's genus-4 curve conductor-50 elliptic
-     quotients (`Jac(Σ₄) ~ E_{50a}³ × E_{50b}`): `50a1` (`j = -25/2`), Riera–Rodríguez `50b`
-     (`y² = (x + 2)(x² + 1)`, `j = -64/25`), and `50a3` (`j = -121945/32`).
+     (`Jac(Σ₃) ~ E_Klein³`, `j = -3375 = -15³`) and three curves related to Bring's genus-4
+     curve (over ℚ, `Jac(Σ₄) ~ E_{50a}⁴`, Braden–Disney-Hogg Prop. 4.5): `50a1` (`j = -25/2`), the
+     conductor-320 curve `y² = (x + 2)(x² + 1)` (`j = -64/25`), and a conductor-50 curve in class `50b`,
+     the twist of class `50a` by `ℚ(√5)` (`j = -121945/32`).
    - **Obstruction 1A (Sign & `1728` Interval Obstruction):** Over `[IsStrictOrderedRing R]`, every
      Weierstrass / real split-nome Tate curve with `Δ > 0` (`0 < q_T < 1`) satisfies
      `c₄³ ≥ 1728 Δ > 0` (and truncated positive-nome Tate products `Δ_M(q_T) = q_T ∏_{m=1}^M (1 - q_T^m)^{24} > 0`
@@ -130,16 +131,17 @@ def kleinQuartic49a1 {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨1, -1, 0, -2, -1⟩
 
 /-- Bring's genus-4 curve (`S₅`) conductor-50 elliptic quotient `50a1`
-(`y² + x y + y = x³ - x - 2`, multiplicity-3 factor in `Jac(Σ₄) ~ E_{50a}³ × E_{50b}`). -/
+(`y² + x y + y = x³ - x - 2`, over ℚ, `Jac(Σ₄) ~ E_{50a}⁴`). -/
 def bringQuotient50a1 {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨1, 0, 1, -1, -2⟩
 
-/-- Bring's genus-4 curve Riera–Rodríguez conductor-`50b` elliptic quotient
+/-- Conductor-320 elliptic curve (the declaration name keeps its historical `50b`)
 (`y² = (x + 2)(x² + 1) = x³ + 2 x² + x + 2`, Riera–Rodríguez 1992). -/
 def bringRieraRodriguez50b {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨0, 2, 0, 1, 2⟩
 
-/-- Bring's genus-4 curve conductor-50 elliptic quotient `50a3`
+/-- Conductor-50 elliptic curve in isogeny class `50b` (twist of class `50a` by `ℚ(√5)`; the
+declaration name keeps its historical `50a3`)
 (`y² + x y + y = x³ + x² - 3 x + 1`). -/
 def bringQuotient50a3 {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨1, 1, 1, -3, 1⟩
