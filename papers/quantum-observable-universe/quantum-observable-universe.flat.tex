@@ -339,13 +339,13 @@
 
 \InputIfFileExists{print-mode.tex}{}{}
 
-\title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
+\title{Models and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/1f5239588a5f4727818548e31c714c1b2e4cc3ac}{\texttt{1f5239588}})}
+\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/5d583d13d909b9e7d69a83e19b708bc2f89a8c4b}{\texttt{5d583d13d}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
-  pdftitle  = {The Mechanics, Elements, and Empirics of Quantum Observable Universes},
+  pdftitle  = {Models and Empirics of Quantum Observable Universes},
   pdfauthor = {Frederick Leitner},
   colorlinks = true,
   linkcolor  = foliolink,
@@ -358,9 +358,9 @@
 \begin{titlepage}
 \begin{center}
 \vspace*{0.2cm}
-{\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
+{\LARGE\bfseries Models and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/1f5239588a5f4727818548e31c714c1b2e4cc3ac}{\texttt{1f5239588}})}
+{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/5d583d13d909b9e7d69a83e19b708bc2f89a8c4b}{\texttt{5d583d13d}})}
 \end{center}
 
 \vspace{0.8em}
@@ -8823,7 +8823,7 @@ The \hyperref[prop:fibre-functor-atlas]{fibre-functor atlas} treats fibre functo
 
 \begin{proposition}[{Fibre functors as an affine atlas with $G$-torsor transitions}]
   \label{prop:fibre-functor-atlas}
-  \blockannot[compiled]{prop:fibre-functor-atlas}{QOU.QuantumObservableUniverse.fibre_functor_atlas_torsor}{quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas.md}
+  \blockannot[drafted]{prop:fibre-functor-atlas}{QOU.QuantumObservableUniverse.fibre_functor_atlas_torsor}{quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas.md}
   \uses{def:contact-affine-chart, rem:tannaka-krein-overview}
 Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum observable universe} and put $G = \mathrm{Aut}^{\otimes}(\tau)$. Regard fibre functors as charts and monoidal natural isomorphisms between them as changes of chart.
 
@@ -9479,7 +9479,7 @@ The inverse $u^{-1}$ of item 3 is any $v$ with $uv = 1$; it equals $-u - \delta$
 
 \begin{proposition}[{Chirality per component, and the gluing obstruction}]
   \label{prop:component-chirality-gluing}
-  \blockannot[compiled]{prop:component-chirality-gluing}{QOU.Core.ComponentChirality.component_chirality_gluing}{quantum-observable-universe/quantum-observable-universes/component-chirality-gluing.md}
+  \blockannot[drafted]{prop:component-chirality-gluing}{QOU.Core.ComponentChirality.component_chirality_gluing}{quantum-observable-universe/quantum-observable-universes/component-chirality-gluing.md}
   \uses{prop:tl-braiding-quadratic}
 Let $\delta = (\delta_1, \delta_2)$ in a product ring $A_1 \times A_2$, as for a category whose unit splits, $\mathrm{End}(\mathbf 1) =\allowbreak{} A_1 \times A_2$, into two components (a multi-fusion decomposition in the sense of \cite{etingof-nikshych-ostrik2002}, §2.4). Write $\mathrm{Root}(\delta)$ for the solutions of $u^2 + \delta u + 1 = 0$. Then:
 
@@ -9493,9 +9493,9 @@ Let $\delta = (\delta_1, \delta_2)$ in a product ring $A_1 \times A_2$, as for a
 So the scalars $\mathrm{End}(\mathbf 1)$ need not be $\mathbb Z[\delta]$: a root is picked per connected component, and when components that are disconnected at one stage of the filtration connect later, the choices must agree. Away from the branch points $\delta = \pm 2$ two opposite choices cannot be glued. The \hyperref[prop:tl-braiding-quadratic]{braiding quadratic} is the reason the per-component root is a chirality.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Chirality per component, and the gluing obstruction}]
+\begin{proof}[{Proof: Chirality per component, and the gluing obstruction}]
   \label{prf:component-chirality-gluing}
-  \blockannot[compiled]{prf:component-chirality-gluing}{QOU.Core.ComponentChirality.component_chirality_gluing}{quantum-observable-universe/quantum-observable-universes/component-chirality-gluing-proof.md}
+  \blockannot[drafted]{prf:component-chirality-gluing}{QOU.Core.ComponentChirality.component_chirality_gluing}{quantum-observable-universe/quantum-observable-universes/component-chirality-gluing-proof.md}
   \uses{prop:component-chirality-gluing}
 Ring operations in $A_1 \times A_2$ are componentwise, so $u^2 + \delta u + 1$ vanishes exactly when both components do; this is item 1. The partner root is $u^{-1}$ by the computation in \hyperref[prop:vacuum-loop-extension]{the vacuum extension}. Over a domain, a root $v$ satisfies $(v -\allowbreak{} u)(v -\allowbreak{} u^{-1}) =\allowbreak{} v^2 +\allowbreak{} \delta v +\allowbreak{} 1 =\allowbreak{} 0$, so $v = u$ or $v = u^{-1}$.
 
@@ -14235,7 +14235,7 @@ Conversely, for $\kappa = 0$ both sides are zero, whatever $c$ is.
 
 \begin{proposition}[{The Yang–Mills equation for a twisted trace}]
   \label{prop:yang-mills-twisted}
-  \blockannot[compiled]{prop:yang-mills-twisted}{QOU.Core.TwistedYangMills.equation_of_motion}{quantum-observable-universe/quantum-observable-universes/yang-mills-twisted.md}
+  \blockannot[drafted]{prop:yang-mills-twisted}{QOU.Core.TwistedYangMills.equation_of_motion}{quantum-observable-universe/quantum-observable-universes/yang-mills-twisted.md}
   \uses{def:categorical-action, prop:variational-equations}
 Let $\Omega$ be a ring of matrix-valued forms with an additive map $d$, let $\tau \colon \Omega \to R$ be additive, with values in a commutative ring, and let $\Omega^1 \subset \Omega$ be the set of allowed variations. Let $A \in \Omega$ be a potential, $F = dA + A A$ its curvature and $G = \star_q F$. For a sign $s = \pm 1$ and an element $\theta(A) \in \Omega$ suppose that for all $a \in \Omega^1$
 
@@ -14260,7 +14260,7 @@ If the pairing $(x, y) \mapsto \tau(x \star_q y)$ is symmetric, the first line i
 Formal statements: \href{../lean/QOU/Core/QuantumPlaneYangMills.lean}{the plane and the counterexample}.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the twisted Yang–Mills equation}]
+\begin{proof}[{Proof of the twisted Yang–Mills equation}]
   \label{prf:yang-mills-twisted}
   \blockannot[drafted]{prf:yang-mills-twisted}{}{quantum-observable-universe/quantum-observable-universes/yang-mills-twisted-proof.md}
   \uses{prop:yang-mills-twisted}
@@ -15185,7 +15185,7 @@ where the Jackson integer cancels against its inverse in $a_{n+1}$; this is the 
 
 \begin{proposition}[{The categorical Laplace transform is multiplicative on moment sequences}]
   \label{prop:categorical-laplace-dual}
-  \blockannot[compiled]{prop:categorical-laplace-dual}{QOU.Core.LaplaceProductObstruction.dualLaplace_ring_iso}{quantum-observable-universe/quantum-observable-universes/categorical-laplace-dual.md}
+  \blockannot[drafted]{prop:categorical-laplace-dual}{QOU.Core.LaplaceProductObstruction.dualLaplace_ring_iso}{quantum-observable-universe/quantum-observable-universes/categorical-laplace-dual.md}
   \uses{def:categorical-laplace, prop:categorical-laplace-exists, prop:q-exponential-exists}
 Let $R$ be a commutative ring with a unit $q$ in which the Jackson integers $[n]_q$, $n \ge 1$, are invertible. On sequences $m = (m_n)_{n \ge 0}$ in $R$ put
 \[
@@ -15201,7 +15201,7 @@ Then $\mathcal{L}$ is a bijection from sequences onto $R[\![s]\!]$, and
 The product $\ast_q$ is the one dual to the coproduct $x^n \mapsto\allowbreak{} \sum_{i+j=n} \binom{n}{i}_q x^i \otimes x^j$. The \refterm{categorical-laplace}{categorical Laplace transform} of an endomorphism $f$ of $A$, with generator $X$, is $\mathcal{L}$ of its sequence of moments $m_n = \mathrm{tr}(X^n f)$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) that the transform is multiplicative on moment sequences}]
+\begin{proof}[{Proof that the transform is multiplicative on moment sequences}]
   \label{prf:categorical-laplace-dual}
   \blockannot[drafted]{prf:categorical-laplace-dual}{}{quantum-observable-universe/quantum-observable-universes/categorical-laplace-dual-proof.md}
   \uses{prop:categorical-laplace-dual}
@@ -15214,14 +15214,14 @@ The transform only rescales a sequence, and the rescaling is chosen so that the 
 
 \begin{proposition}[{No product on endomorphisms of finite rank makes the Laplace transform multiplicative}]
   \label{prop:categorical-laplace-obstruction}
-  \blockannot[compiled]{prop:categorical-laplace-obstruction}{QOU.Core.LaplaceProductObstruction.generator_eq_zero}{quantum-observable-universe/quantum-observable-universes/categorical-laplace-obstruction.md}
+  \blockannot[drafted]{prop:categorical-laplace-obstruction}{QOU.Core.LaplaceProductObstruction.generator_eq_zero}{quantum-observable-universe/quantum-observable-universes/categorical-laplace-obstruction.md}
   \uses{def:categorical-laplace, prop:categorical-laplace-exists, prop:categorical-laplace-dual, def:frobenius-pairing}
 Let $R$ be a commutative ring without zero divisors, with a unit $q$, in which the Jackson integers $[n]_q$, $n \ge 1$, are invertible. Let $E$ be an $R$-algebra, $\mathrm{tr} \colon E \to R$ an $R$-linear map such that only $a = 0$ has $\mathrm{tr}(a f) = 0$ for all $f \in E$, and let $X \in E$ satisfy a monic polynomial over $R$. This is the case for $E = \mathrm{End}(A)$, with $A$ free of finite rank and $\mathrm{tr}$ the trace, by Cayley–Hamilton. Put $\mathcal{L}[f](s) =\allowbreak{} \mathrm{tr}(\exp_q(-sX) f)$.
 
 If there is a map $\star \colon E \times E \to E$ with $\mathcal{L}[f \star g] =\allowbreak{} \mathcal{L}[f]\,\mathcal{L}[g]$ for all $f, g$, then $X = 0$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the obstruction}]
+\begin{proof}[{Proof of the obstruction}]
   \label{prf:categorical-laplace-obstruction}
   \blockannot[drafted]{prf:categorical-laplace-obstruction}{}{quantum-observable-universe/quantum-observable-universes/categorical-laplace-obstruction-proof.md}
   \uses{prop:categorical-laplace-obstruction}
@@ -15533,7 +15533,7 @@ The hypothesis $q > 1$ is used only in the lower bound; at $q = 1$ the series is
 
 \begin{proposition}[{The $\beta = \ln q$ partition-function dictionary}]
   \label{prop:beta-eq-ln-q-dictionary}
-  \blockannot[compiled]{prop:beta-eq-ln-q-dictionary}{QOU.Thermo.boltzmann_energyOf}{quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.md}
+  \blockannot[drafted]{prop:beta-eq-ln-q-dictionary}{QOU.Thermo.boltzmann_energyOf}{quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.md}
   \uses{prop:q-exp-entire}
 Read the Frobenius/Markov trace $\mathrm{tr}_M =\allowbreak{} \sum_{\lambda} y_\lambda(q)\,\chi_\lambda$ as a statistical-mechanics partition function, with the Wedderburn blocks $\lambda$ as microstates. At inverse temperature $\beta = \ln q$ (positive for $q > 1$), each positive weight $y_\lambda(q)$ is the Boltzmann weight of block $\lambda$, whose energy is
 \[
@@ -17856,7 +17856,7 @@ No Frobenius or Hopf structure on $S$ enters. Such a structure does not pass to 
 
 \begin{remark}[{The comultiplication does not restrict to the Kähler differentials}]
   \label{rem:jet-comul-does-not-restrict}
-  \blockannot[compiled]{rem:jet-comul-does-not-restrict}{QOU.LiftingDescent.kahlerOmega_eq_bot_of_comul_restricts}{quantum-observable-universe/lifting-and-descent/jet-comul-does-not-restrict.md}
+  \blockannot[drafted]{rem:jet-comul-does-not-restrict}{QOU.LiftingDescent.kahlerOmega_eq_bot_of_comul_restricts}{quantum-observable-universe/lifting-and-descent/jet-comul-does-not-restrict.md}
   \uses{lem:jet-prolongation-categorical-jet}
 Let $A$ be a bialgebra over a commutative ring $R$, and give $A \otimes A$ its tensor-product coalgebra structure. If the comultiplication of $A \otimes A$ maps $\Omega^1(A) = \ker m$ into $\Omega^1(A) \otimes \Omega^1(A)$, then $\Omega^1(A) = 0$. Indeed, the counit of $A \otimes A$ is $\varepsilon \circ m$, so it vanishes on $\Omega^1(A)$, and the counit law $(\mathrm{Id} \otimes \varepsilon)\,\Delta(x) =\allowbreak{} x \otimes 1$ then gives $x = 0$ for every $x \in \Omega^1(A)$.
 
@@ -20121,7 +20121,7 @@ for all $g \in G$ and $a, b \in H$. Axiom (i) says the boundary is equivariant; 
 
 \begin{proposition}[{In a crossed module the kernel of the feedback is central}]
   \label{prop:crossed-module-inertia-central}
-  \blockannot[compiled]{prop:crossed-module-inertia-central}{QOU.LiftingDescent.CrossedModuleSurfaceHolonomy.inertia_central}{quantum-observable-universe/lifting-and-descent/crossed-module-inertia-central.md}
+  \blockannot[drafted]{prop:crossed-module-inertia-central}{QOU.LiftingDescent.CrossedModuleSurfaceHolonomy.inertia_central}{quantum-observable-universe/lifting-and-descent/crossed-module-inertia-central.md}
   \uses{lem:ccg-crossed-module-structure}
 Let $(G, H, \Phi, \Psi)$ be a crossed module: groups $G$ and $H$, a homomorphism $\Phi \colon H \to G$ (the \emph{feedback}), and an action $\Psi$ of $G$ on $H$ by automorphisms (the \emph{twisting}), such that $\Phi(\Psi_g h) = g\,\Phi(h)\,g^{-1}$ and the Peiffer identity $\Psi_{\Phi(h)}(h') = h h' h^{-1}$ hold.
 
@@ -20135,9 +20135,9 @@ Let $(G, H, \Phi, \Psi)$ be a crossed module: groups $G$ and $H$, a homomorphism
 In Yekutieli's non-abelian multiplicative integration, the two-dimensional Stokes theorem says that the feedback of a surface holonomy is the holonomy along its boundary. By part 2, two surface holonomies with the same boundary differ by a central, hence abelian, element. So the only non-abelian content of a surface holonomy is its boundary path holonomy, which is ordering data.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) that the inertia subgroup of a crossed module is central}]
+\begin{proof}[{Proof that the inertia subgroup of a crossed module is central}]
   \label{prf:crossed-module-inertia-central}
-  \blockannot[compiled]{prf:crossed-module-inertia-central}{QOU.LiftingDescent.CrossedModuleSurfaceHolonomy.inertia_central}{quantum-observable-universe/lifting-and-descent/crossed-module-inertia-central-proof.md}
+  \blockannot[drafted]{prf:crossed-module-inertia-central}{QOU.LiftingDescent.CrossedModuleSurfaceHolonomy.inertia_central}{quantum-observable-universe/lifting-and-descent/crossed-module-inertia-central-proof.md}
   \uses{prop:crossed-module-inertia-central}
 \emph{Part 1.} Let $\Phi(k) = 1$. The Peiffer identity with $h = k$ reads $\Psi_1(h') = kh'k^{-1}$. Since $\Psi$ is an action, $\Psi_1$ is the identity, so $h' = kh'k^{-1}$, that is, $h'k = kh'$ for every $h'$.
 
@@ -20569,7 +20569,7 @@ Equivalently $c_q = 1/\Delta_+$, the inverse of the forward \hyperref[def:q-step
 
 \begin{proposition}[{Energy--momentum relation on the causal cone}]
   \label{prop:energy-momentum-relation}
-  \blockannot[compiled]{prop:energy-momentum-relation}{QOU.Core.EnergyMomentumRelation.causal_cone_energy_momentum}{quantum-observable-universe/lifting-and-descent/energy-momentum-relation.md}
+  \blockannot[drafted]{prop:energy-momentum-relation}{QOU.Core.EnergyMomentumRelation.causal_cone_energy_momentum}{quantum-observable-universe/lifting-and-descent/energy-momentum-relation.md}
   \uses{def:aether-parameter, def:information-speed-of-light}
 \emph{Over any \hyperref[def:aether-parameter]{aether algebra} $R$ in which $q - 1$ is a unit, let $c_q \in R$ be the causal-cone speed, $c_q\,(q - 1) = 1$ (\hyperref[def:information-speed-of-light]{speed of light}). Let $m, v, \gamma \in R$ satisfy}
 \[
@@ -20584,7 +20584,7 @@ Equivalently $c_q = 1/\Delta_+$, the inverse of the forward \hyperref[def:q-step
 This is the classical energy–momentum relation \cite{landau1975}, here with no square root, no division and no ordering: the Lorentz factor enters only through the polynomial condition on $\gamma$, which $\gamma = 1$, $v = 0$ satisfies in every commutative ring.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the energy--momentum relation on the causal cone}]
+\begin{proof}[{Proof of the energy--momentum relation on the causal cone}]
   \label{prf:energy-momentum-relation}
   \blockannot[drafted]{prf:energy-momentum-relation}{}{quantum-observable-universe/lifting-and-descent/energy-momentum-relation-proof.md}
   \uses{prop:energy-momentum-relation}
@@ -25817,7 +25817,7 @@ The cosine of the angle at $B$ is therefore $a_0\sinh\lambda/\sinh((k+\allowbrea
 
 \phantomsection\label{rem:colour-ladder-massive-kenyon-chain-geometry}\begin{proposition}[{Stiffness, damping and dissipation in the braid operations}]
   \label{prop:braid-stiffness-damping}
-  \blockannot[compiled]{prop:braid-stiffness-damping}{QOU.BraidsAndKnots.BraidMechanics.braid_stiffness_damping}{quantum-observable-universe/braids-and-knots/braid-stiffness-damping.md}
+  \blockannot[drafted]{prop:braid-stiffness-damping}{QOU.BraidsAndKnots.BraidMechanics.braid_stiffness_damping}{quantum-observable-universe/braids-and-knots/braid-stiffness-damping.md}
   \uses{prop:colour-ladder-massive-kenyon-chain, tbl:braid-operation-dispersion-table-data}
 Let $R$ be a commutative ring, $q \in R^{\times}$, $h = q - q^{-1}$ and $[2] = q + q^{-1}$. For $x \in R^{\times}$ put
 \[
@@ -25853,9 +25853,9 @@ with damping $\gamma = -h$ and stiffness $k = -1$. The bar involution $q \mapsto
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the stiffness and damping identities}]
+\begin{proof}[{Proof of the stiffness and damping identities}]
   \label{prf:braid-stiffness-damping}
-  \blockannot[compiled]{prf:braid-stiffness-damping}{QOU.BraidsAndKnots.BraidMechanics.no_resonance}{quantum-observable-universe/braids-and-knots/braid-stiffness-damping-proof.md}
+  \blockannot[drafted]{prf:braid-stiffness-damping}{QOU.BraidsAndKnots.BraidMechanics.no_resonance}{quantum-observable-universe/braids-and-knots/braid-stiffness-damping-proof.md}
   \uses{prop:braid-stiffness-damping}
 \emph{Item 1.} Expanding, $2 -\allowbreak{} [2] +\allowbreak{} q(1 -\allowbreak{} q^{-1})^{2} =\allowbreak{} (q^{-1} -\allowbreak{} 2)(q q^{-1} -\allowbreak{} 1) =\allowbreak{} 0$. Likewise $2 -\allowbreak{} q^{2} -\allowbreak{} q^{-2} +\allowbreak{} (q -\allowbreak{} q^{-1})^{2} =\allowbreak{} 2(1 -\allowbreak{} q q^{-1}) =\allowbreak{} 0$, and $x^{2} +\allowbreak{} x^{-2} -\allowbreak{} 2 -\allowbreak{} (x -\allowbreak{} x^{-1})^{2} =\allowbreak{} 2(x x^{-1} -\allowbreak{} 1) =\allowbreak{} 0$. With $t^{2} = q$, $q(1 -\allowbreak{} q^{-1})^{2} =\allowbreak{} (t -\allowbreak{} t^{-1})^{2}$ after clearing denominators.
 
@@ -32479,7 +32479,7 @@ So each $w \in S_3$ is the boundary footprint of exactly one canonical trajector
 
 \phantomsection\label{rem:six-canonical-knot-operators-context}\phantomsection\label{rem:garside-as-compound-flow}\begin{proposition}[{Ramified-disc fusion at the foundry boundary}]
   \label{prop:ramified-disc-fusion}
-  \blockannot[compiled]{prop:ramified-disc-fusion}{QOU.BringsSurface.RamifiedDiscFusion.ramified_disc_fusion_statement}{quantum-observable-universe/brings-surface/ramified-disc-fusion.md}
+  \blockannot[drafted]{prop:ramified-disc-fusion}{QOU.BringsSurface.RamifiedDiscFusion.ramified_disc_fusion_statement}{quantum-observable-universe/brings-surface/ramified-disc-fusion.md}
   \uses{def:reeb-bundle, def:color-sector-coords, rem:rho-s3-holonomy-exposition}
 \emph{Let $D \subset \mathcal{S}_p$ be a small open disc around a foundry boundary, carrying the three colour sectors $r, g, b$, indexed by $j = 0, 1, 2 \in \mathbb{Z}/3$, with colour amplitudes $c_0, c_1, c_2$. Let $\zeta = e^{2\pi i/3}$ and let $w_k =\allowbreak{} \tfrac{1}{\sqrt 3}\sum_{j} \zeta^{kj} c_j$, $k \in \mathbb{Z}/3$, be the Lagrange resolvents. Then the permutation action of $S_3$ on the three sectors agrees with its action on the Lagrange resolvents. The cyclic generator $(rgb)$ acts by $w_k \mapsto \zeta^{-k} w_k$. The transpositions act by parity reflections: each fixes $w_0$ and exchanges $w_1$ and $w_2$ up to a phase.}
 
@@ -34289,7 +34289,7 @@ independently of $q$.
 
 \phantomsection\label{rem:torus-evaluation-block-rank}\begin{lemma}[{Chebyshev degree equals Seifert genus for $T_{2,p}$}]
   \label{lem:chebyshev-degree-genus}
-  \blockannot[compiled]{lem:chebyshev-degree-genus}{QOU.Archimedean.chebyshev_degree_genus_in_u}{quantum-observable-universe/brings-surface/chebyshev-degree-genus.md}
+  \blockannot[drafted]{lem:chebyshev-degree-genus}{QOU.Archimedean.chebyshev_degree_genus_in_u}{quantum-observable-universe/brings-surface/chebyshev-degree-genus.md}
 Let $a_n \in \mathbb{Z}[s]$ be the Hecke recurrence $a_{n+1} = s\,a_n + a_{n-1}$ with $a_0 = 0$, $a_1 = 1$, and let $u = s^2$. For odd $n = p$, $\deg_u a_p = (p-1)/2 = g(T_{2,p})$, and the leading coefficient of $a_p$ in $u$ is $1$.
 \end{lemma}
 
@@ -34325,7 +34325,7 @@ The last part moves from knots to two-component links. \hyperref[def:orientation
 
 \begin{lemma}[{Genus-filtration ideal in Hecke coordinates}]
   \label{lem:genus-ideal-characterisation}
-  \blockannot[compiled]{lem:genus-ideal-characterisation}{QOU.Archimedean.genus_ideal_characterisation}{quantum-observable-universe/brings-surface/genus-ideal-characterisation.md}
+  \blockannot[drafted]{lem:genus-ideal-characterisation}{QOU.Archimedean.genus_ideal_characterisation}{quantum-observable-universe/brings-surface/genus-ideal-characterisation.md}
   \uses{lem:genus-from-hecke-completeness, lem:chebyshev-degree-genus}
 At genus $g = 4$, define the genus-filtration ideal $\mathfrak{I}_4 :=\allowbreak{} (u^5) \subset \mathbb{Z}[u]$. Then $\mathfrak{I}_4$ is the kernel of the truncation $\pi_4 \colon \mathbb{Z}[u] \to\allowbreak{} \mathbb{Z}[u]/(u^5)$.
 
@@ -36686,7 +36686,7 @@ For the second identity pass to traces. The trace is linear, so $\mathrm{tr}(\al
 
 \begin{lemma}[{Transient terms localise to blow-up centres (categorical)}]
   \label{lem:topological-mass-cat-transient}
-  \blockannot[compiled]{lem:topological-mass-cat-transient}{QOU.TopologicalMass.cat_transient_localises_blowup_unique}{quantum-observable-universe/mass-endomorphism/topological-mass-cat-transient.md}
+  \blockannot[drafted]{lem:topological-mass-cat-transient}{QOU.TopologicalMass.cat_transient_localises_blowup_unique}{quantum-observable-universe/mass-endomorphism/topological-mass-cat-transient.md}
   \uses{def:brane-boundary, lem:topological-mass-cat-eigenspace}
 \emph{Let $p_1, \ldots, p_N$ be the blow-up centres, and for each $i$ let $K_i$ be the kernel of $\mathfrak{d}_{n+1}$ localised at $p_i$. Assume:}
 
@@ -37486,7 +37486,7 @@ With the trace in hand, three results make the mass well defined and computable.
 
 \begin{lemma}[{Trace of the descended term}]
   \label{lem:topological-mass-cat-descended}
-  \blockannot[compiled]{lem:topological-mass-cat-descended}{QOU.TopologicalMass.CatDescended.cat_descended_trace_eq_of_descent}{quantum-observable-universe/mass-endomorphism/topological-mass-cat-descended.md}
+  \blockannot[drafted]{lem:topological-mass-cat-descended}{QOU.TopologicalMass.CatDescended.cat_descended_trace_eq_of_descent}{quantum-observable-universe/mass-endomorphism/topological-mass-cat-descended.md}
   \uses{lem:topological-mass-cat-eigenspace}
 \emph{Let $R$ be a commutative ring and $A_n$, $A_{n+1}$ finite free $R$-modules with ascent $\ell_n \colon A_n \to A_{n+1}$ and retraction $r_n \colon A_{n+1} \to A_n$ satisfying $r_n \circ \ell_n =\allowbreak{} \mathrm{id}_{A_n}$. Let $\alpha =\allowbreak{} (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$ be the categorical \refterm{mass-identity}{mass integrand} of a closed cycle $\varrho$ at level $n+1$, read as an endomorphism of $A_{n+1}$. Put $\mathfrak{d}_{n+1}(\alpha) =\allowbreak{} r_n \circ \alpha \circ \ell_n$ and $\hat{\tau}_n(\alpha) =\allowbreak{} \ell_n \circ \mathfrak{d}_{n+1}(\alpha) \circ r_n$ (\hyperref[def:descent-involution]{descent projection}). Then}
 \[
@@ -39522,7 +39522,7 @@ vanish on it.
 
 \phantomsection\label{rem:hecke-radical-is-temperley-lieb}\begin{proposition}[{Branching coherence of the Markov trace reduces to $[m+2]_q + [m]_q = [2]_q\,[m+1]_q$}]
   \label{prop:markov-branching-three-term}
-  \blockannot[compiled]{prop:markov-branching-three-term}{QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term}{quantum-observable-universe/mass-endomorphism/markov-branching-three-term.md}
+  \blockannot[drafted]{prop:markov-branching-three-term}{QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term}{quantum-observable-universe/mass-endomorphism/markov-branching-three-term.md}
   \uses{prop:convention-d-kills-antisymmetriser}
 \emph{Let $y_{(n-k,k)} =\allowbreak{} [n-\allowbreak{}2k+\allowbreak{}1]_q/[2]_q^{\,n}$ be the two-row Markov weights at
 $z = q^3/(q^2+1)$. Then adding a box to a two-row Young diagram is coherent with the
@@ -39817,7 +39817,7 @@ Each term is a nonnegative weight times a sum of squares, so the sum is nonnegat
 
 \phantomsection\label{rem:frobenius-gram-matrix-spectra}\begin{proposition}[{A Lipschitz seminorm with nonzero kernel has no finite Connes sup}]
   \label{prop:gram-degeneracy-blocks-connes}
-  \blockannot[compiled]{prop:gram-degeneracy-blocks-connes}{QOU.MassTheory.Backing.GramDegeneracyBlocksConnes.connes_sup_unbounded}{quantum-observable-universe/mass-endomorphism/gram-degeneracy-blocks-connes.md}
+  \blockannot[drafted]{prop:gram-degeneracy-blocks-connes}{QOU.MassTheory.Backing.GramDegeneracyBlocksConnes.connes_sup_unbounded}{quantum-observable-universe/mass-endomorphism/gram-degeneracy-blocks-connes.md}
   \uses{prop:markov-gram-star-positive}
 \emph{Let $L$ be a Lipschitz seminorm on an algebra of observables, let $\varphi$ and
 $\psi$ be states, and let}
@@ -39924,7 +39924,7 @@ The conclusion is stated as "no bound exists" and not as "$d = +\infty$". The ar
 
 \begin{corollary}[{Finite Connes distance forces a trivial kernel --- hence the quotient by the radical}]
   \label{cor:finite-connes-forces-trivial-kernel}
-  \blockannot[compiled]{cor:finite-connes-forces-trivial-kernel}{QOU.MassTheory.Backing.FiniteConnesForcesTrivialKernel.finite_connes_forces_trivial_kernel}{quantum-observable-universe/mass-endomorphism/finite-connes-forces-trivial-kernel.md}
+  \blockannot[drafted]{cor:finite-connes-forces-trivial-kernel}{QOU.MassTheory.Backing.FiniteConnesForcesTrivialKernel.finite_connes_forces_trivial_kernel}{quantum-observable-universe/mass-endomorphism/finite-connes-forces-trivial-kernel.md}
   \uses{prop:gram-degeneracy-blocks-connes}
 \emph{Suppose the Connes supremum is finite: some $M$ bounds $\vert \varphi(b) - \psi(b)\vert $ over
 every $b$ with $L(b) \le 1$. Then no kernel element of $L$ separates $\varphi$ from
@@ -44623,7 +44623,7 @@ Multiply by $\kappa_{AB}$ and sum over all ordered pairs. Exchanging $A$ and $B$
 
 \begin{proposition}[{The Madelung split on one edge, without square roots}]
   \label{prop:edge-madelung-identity}
-  \blockannot[compiled]{prop:edge-madelung-identity}{QOU.FluidDynamics.PolynomialQuantumStress.edge_madelung}{quantum-observable-universe/mechanics-of-the-aether/edge-madelung-identity.md}
+  \blockannot[drafted]{prop:edge-madelung-identity}{QOU.FluidDynamics.PolynomialQuantumStress.edge_madelung}{quantum-observable-universe/mechanics-of-the-aether/edge-madelung-identity.md}
   \uses{rem:madelung-fluid}
 \emph{Let $R$ be a commutative ring and $\psi_i, \psi_j, \bar\psi_i, \bar\psi_j \in R$. Put $\rho_i = \bar\psi_i\psi_i$, $\rho_j = \bar\psi_j\psi_j$,}
 \[
@@ -44637,16 +44637,16 @@ Multiply by $\kappa_{AB}$ and sum over all ordered pairs. Exchanging $A$ and $B$
 Here $E$ is the kinetic form of one lattice edge and $J$ is its current. The \hyperref[rem:madelung-fluid]{Madelung split} of a kinetic energy into a density part and a current part needs $\sqrt\rho$ and a division by $\rho$. On an edge it is this polynomial identity in the amplitudes, with neither. If $\bar\psi$ is the complex conjugate of $\psi$, then $J^2 \le 0$, and the identity reads $E\,(2(\rho_i+\allowbreak{}\rho_j) -\allowbreak{} E) =\allowbreak{} (\rho_j -\allowbreak{} \rho_i)^2 +\allowbreak{} \vert J\vert ^2$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): The Madelung split on one edge, without square roots}]
+\begin{proof}[{Proof: The Madelung split on one edge, without square roots}]
   \label{prf:edge-madelung-identity}
-  \blockannot[compiled]{prf:edge-madelung-identity}{QOU.FluidDynamics.PolynomialQuantumStress.edge_madelung}{quantum-observable-universe/mechanics-of-the-aether/edge-madelung-identity-proof.md}
+  \blockannot[drafted]{prf:edge-madelung-identity}{QOU.FluidDynamics.PolynomialQuantumStress.edge_madelung}{quantum-observable-universe/mechanics-of-the-aether/edge-madelung-identity-proof.md}
   \uses{prop:edge-madelung-identity}
 Put $S = \rho_i + \rho_j$, $x = \bar\psi_i\psi_j$ and $y = \bar\psi_j\psi_i$. Then $E = S - (x+y)$ and $J = x - y$. So $E(2S -\allowbreak{} E) =\allowbreak{} (S -\allowbreak{} (x+\allowbreak{}y))(S +\allowbreak{} (x+\allowbreak{}y)) =\allowbreak{} S^2 -\allowbreak{} (x+\allowbreak{}y)^2$, and adding $J^2 = (x-y)^2$ gives $S^2 - 4xy$. Since $xy = \rho_i\rho_j$, this is $(\rho_i+\allowbreak{}\rho_j)^2 -\allowbreak{} 4\rho_i\rho_j =\allowbreak{} (\rho_j -\allowbreak{} \rho_i)^2$.
 \end{proof}
 
 \begin{proposition}[{The boundary pairing of the quantum pressure on a network}]
   \label{prop:quantum-pressure-boundary-pairing}
-  \blockannot[compiled]{prop:quantum-pressure-boundary-pairing}{QOU.Information.BoundaryPairing.energy_eq_terminal_flux}{quantum-observable-universe/mechanics-of-the-aether/quantum-pressure-boundary-pairing.md}
+  \blockannot[drafted]{prop:quantum-pressure-boundary-pairing}{QOU.Information.BoundaryPairing.energy_eq_terminal_flux}{quantum-observable-universe/mechanics-of-the-aether/quantum-pressure-boundary-pairing.md}
   \uses{def:quantum-pressure, def:categorical-q-ext-deriv, def:frobenius-pairing, prop:kron-reduction, prop:discrete-quantum-pressure}
 Let $R$ be a commutative ring containing $q^{-1}$, let $V$ be a finite set with symmetric conductances $\kappa \colon V \times V \to R$, and call some edges \emph{vertical}: they run along the Reeb direction $\xi$, the others are \emph{horizontal}. Let the charges take values in an $R$-algebra $A$ with an $R$-bilinear pairing $\langle\,\cdot\,,\,\cdot\,\rangle_A$, for instance the \hyperref[def:frobenius-pairing]{Frobenius pairing} $\langle a, b\rangle_A = \int_A ab$. For $K \colon V \to A$ write $(dK)(x,y) = K_y - K_x$, let $\pi_V$ keep the vertical edges, and put
 \[
@@ -45109,7 +45109,7 @@ These relations are polynomial identities in $q$ with real coefficients. The con
 
 \begin{proposition}[{The Kesten gap of the fusion half-line is the quantum pressure}]
   \label{prop:kesten-fusion-gap}
-  \blockannot[compiled]{prop:kesten-fusion-gap}{QOU.FluidDynamics.KestenFusionGap.kesten_fusion_gap}{quantum-observable-universe/mechanics-of-the-aether/kesten-fusion-gap.md}
+  \blockannot[drafted]{prop:kesten-fusion-gap}{QOU.FluidDynamics.KestenFusionGap.kesten_fusion_gap}{quantum-observable-universe/mechanics-of-the-aether/kesten-fusion-gap.md}
   \uses{prop:kesten-amenability, prop:discrete-quantum-pressure, rem:fusion-graph-reeb-laplacian}
 Kesten \cite{kesten1959} compared two numbers attached to a symmetric random walk on a group: the norm of the walk operator on $\ell^2$ and the number of steps it can take. The group is amenable exactly when they agree. Popa \cite{popa1994} found the same comparison for subfactors, and Banica \cite{banica1998-quantum-subfactors} for compact quantum groups (his Theorem 6.1). In braided monoidal form, with the fibre dimension as the second number, the comparison is the principle that \hyperref[conj:fibre-preserves-fpdim]{the fibre functor preserves Frobenius–Perron dimension}. This proposition does not use that principle. It measures the other side of the comparison: how far the categorical dimension $[2]_q$ lies above the norm $2$ of the fusion graph, and, citing the discrete quantum pressure, it reads this distance as the quantum pressure.
 
@@ -45193,7 +45193,7 @@ The constraint $\delta_q v = 0$ ($v \in \ker(\delta_q\vert _{\Omega^1})$) stands
 
 \phantomsection\label{rem:q-navier-stokes-viscosity}\begin{proposition}[{With the Euclidean sign, a quantum pressure is a viscosity}]
   \label{prop:euclidean-cole-hopf-viscosity}
-  \blockannot[compiled]{prop:euclidean-cole-hopf-viscosity}{QOU.FluidDynamics.EuclideanColeHopf.burgers_of_euclidean_madelung}{quantum-observable-universe/mechanics-of-the-aether/euclidean-cole-hopf-viscosity.md}
+  \blockannot[drafted]{prop:euclidean-cole-hopf-viscosity}{QOU.FluidDynamics.EuclideanColeHopf.burgers_of_euclidean_madelung}{quantum-observable-universe/mechanics-of-the-aether/euclidean-cole-hopf-viscosity.md}
   \uses{rem:madelung-fluid, rem:q-navier-stokes-viscosity}
 \emph{Let $K$ be a commutative ring in which $2$ is a unit, and $\mu \in K$. Let $\rho$ and $u$ have formal derivatives $\rho_x, \rho_{xx}, \rho_{xxx}, u_x, u_{xx}$ at a point where $\rho$ is a unit, let their time derivatives be given by}
 \[
@@ -45210,9 +45210,9 @@ So in one space dimension an inviscid fluid with this pressure becomes the visco
 The sign matters. The right side has the sign opposite to that of the \hyperref[rem:madelung-fluid]{Madelung equations} of a Schrödinger flow. With a shift $w = u - \lambda\rho_x/\rho$ the computation needs $\lambda^2$ to equal $\mu^2$ for the sign above and $-\mu^2$ for the Madelung sign, and for $\mu \ne 0$ the second has no solution in an ordered field. So this identity supports the coefficient, and does not derive a viscosity from the real-time equation.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): With the Euclidean sign, a quantum pressure is a viscosity}]
+\begin{proof}[{Proof: With the Euclidean sign, a quantum pressure is a viscosity}]
   \label{prf:euclidean-cole-hopf-viscosity}
-  \blockannot[compiled]{prf:euclidean-cole-hopf-viscosity}{QOU.FluidDynamics.EuclideanColeHopf.burgers_of_euclidean_madelung}{quantum-observable-universe/mechanics-of-the-aether/euclidean-cole-hopf-viscosity-proof.md}
+  \blockannot[drafted]{prf:euclidean-cole-hopf-viscosity}{QOU.FluidDynamics.EuclideanColeHopf.burgers_of_euclidean_madelung}{quantum-observable-universe/mechanics-of-the-aether/euclidean-cole-hopf-viscosity-proof.md}
   \uses{prop:euclidean-cole-hopf-viscosity}
 Write $g = \rho_x/\rho$. From $\rho_t = -(\rho u)_x$ one gets $\rho_t/\rho = -u_x - ug$ and $g_t = -u_{xx} - (ug)_x$. Since $(\sqrt\rho)_{xx}/\sqrt\rho =\allowbreak{} \tfrac12g_x +\allowbreak{} \tfrac14g^2$, the equation for $u$ reads $u_t = -uu_x - \mu^2(g_{xx} + gg_x)$. This is the stated rational expression once $g$ is written out.
 
@@ -45263,7 +45263,7 @@ So none of these conditions derives the factor by itself. This does not show tha
 
 \begin{proposition}[{The Hecke crossing as one step of an exclusion process}]
   \label{prop:hecke-crossing-stochastic-tick}
-  \blockannot[compiled]{prop:hecke-crossing-stochastic-tick}{QOU.FluidDynamics.HeckeStochasticTick.hecke_crossing_stochastic_tick}{quantum-observable-universe/mechanics-of-the-aether/hecke-crossing-stochastic-tick.md}
+  \blockannot[drafted]{prop:hecke-crossing-stochastic-tick}{QOU.FluidDynamics.HeckeStochasticTick.hecke_crossing_stochastic_tick}{quantum-observable-universe/mechanics-of-the-aether/hecke-crossing-stochastic-tick.md}
   \uses{rem:glossary-hecke-algebra}
 \emph{Let $K$ be a commutative ring and $q \in K^\times$. On two neighbouring sites, each empty or holding one particle, let $T$ fix the states with $0$ or $2$ particles, move a particle on the left site to the right with weight $1$, and move a particle on the right site to the left with weight $q^{-2}$, leaving it with weight $1 - q^{-2}$. In the order (left occupied, right occupied) and with columns as initial states,}
 \[
@@ -45294,9 +45294,9 @@ In (c) the direction-independent part of the step does not see the species. The 
 Part (d) compares two numbers. The second eigenvalue of $T$ is $-q^{-2}$, and the left side is the number $1/(1-\lambda) - \tfrac12$ at $\lambda = -q^{-2}$, which plays the part of a viscosity in lattice models that relax by a factor $\lambda$ in each step. It is not the $\tfrac12\hbar_q = (q-1)/(2q)$ of \hyperref[rem:q-navier-stokes-viscosity]{the $q$-Navier–Stokes viscosity}, although the two agree to first order at $q = 1$. So this step does not derive that value.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): The Hecke crossing as one step of an exclusion process}]
+\begin{proof}[{Proof: The Hecke crossing as one step of an exclusion process}]
   \label{prf:hecke-crossing-stochastic-tick}
-  \blockannot[compiled]{prf:hecke-crossing-stochastic-tick}{QOU.FluidDynamics.HeckeStochasticTick.hecke_crossing_stochastic_tick}{quantum-observable-universe/mechanics-of-the-aether/hecke-crossing-stochastic-tick-proof.md}
+  \blockannot[drafted]{prf:hecke-crossing-stochastic-tick}{QOU.FluidDynamics.HeckeStochasticTick.hecke_crossing_stochastic_tick}{quantum-observable-universe/mechanics-of-the-aether/hecke-crossing-stochastic-tick-proof.md}
   \uses{prop:hecke-crossing-stochastic-tick}
 Write $p = q^{-2}$.
 
@@ -48322,7 +48322,7 @@ Let $U \subset M_0$ be an affine chart carrying a \refterm{bundle-initial-condit
   \Gamma\!\bigl(U, A_0|_{\mathcal{S}_0}\bigr) = 0.
 \]
 \end{definition}
- \part{Elements}
+ \part{The Standard Model and Matter}
 \clearpage
 \chapter{Particles}
 \label{chap:particles-defined}
@@ -49676,7 +49676,7 @@ In a category the loop $\cap \circ \cup$ is an element of the commutative ring $
 
 \begin{proposition}[{The generation twist acts on traces by a recurrence with eigenvalues q² and q⁻²}]
   \label{prop:generation-twist-trace}
-  \blockannot[compiled]{prop:generation-twist-trace}{QOU.MassTheory.GenerationTwistTrace.generation_twist_trace}{quantum-observable-universe/particles-defined/generation-twist-trace.md}
+  \blockannot[drafted]{prop:generation-twist-trace}{QOU.MassTheory.GenerationTwistTrace.generation_twist_trace}{quantum-observable-universe/particles-defined/generation-twist-trace.md}
   \uses{prop:lepton-connector-monodromy, prop:lepton-mass-rule-loop-form}
 Let $K$ be a commutative ring with $q, q^{-1} \in K$, $q q^{-1} = 1$, and $h = q - q^{-1}$. Let $A$ be a $K$-algebra and $\sigma \in A$ a Hecke generator, $\sigma^2 = h\,\sigma + 1$, as in the \hyperref[prop:lepton-connector-monodromy]{generation family}, whose consecutive words differ by the twist $\sigma_0^2$. Then:
 
@@ -49695,9 +49695,9 @@ Let $K$ be a commutative ring with $q, q^{-1} \in K$, $q q^{-1} = 1$, and $h = q
 So every $K$-linear additive trace weight evaluated along the generation family, for instance the two-row Markov trace, which is linear by construction, obeys a linear recurrence whose roots are $q^2$ and $q^{-2}$. Over an ordered field with $q > 1$, the ratio of consecutive generations tends to $q^2$ whenever the $q^2$ component is nonzero. A per-generation factor much larger than $q^2$ cannot come from such a weight with one value of $q$ for all generations. A trace through a representation in which $\sigma$ satisfies another quadratic relation, such as the Burau representation, obeys the analogous recurrence with that relation's eigenvalues.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the generation-twist trace recurrence}]
+\begin{proof}[{Proof of the generation-twist trace recurrence}]
   \label{prf:generation-twist-trace}
-  \blockannot[compiled]{prf:generation-twist-trace}{QOU.MassTheory.GenerationTwistTrace.generation_twist_trace}{quantum-observable-universe/particles-defined/generation-twist-trace-proof.md}
+  \blockannot[drafted]{prf:generation-twist-trace}{QOU.MassTheory.GenerationTwistTrace.generation_twist_trace}{quantum-observable-universe/particles-defined/generation-twist-trace-proof.md}
   \uses{prop:generation-twist-trace}
 The single input is the Hecke relation $\sigma^2 = h\sigma + 1$.
 
@@ -54157,7 +54157,7 @@ Pattern $(\sigma_1, \sigma_3, \sigma_5)$ & Multiplicity & Candidate physical mea
 
 \begin{proposition}[{The Higgs mass mechanism ($4_1$) has a real complex volume ($\mathrm{CS}=0$)}]
   \label{prop:self-dual-higgs-real-volume}
-  \blockannot[compiled]{prop:self-dual-higgs-real-volume}{QOU.Knot.SelfDuality.figure_eight_self_dual_real_volume}{quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.md}
+  \blockannot[drafted]{prop:self-dual-higgs-real-volume}{QOU.Knot.SelfDuality.figure_eight_self_dual_real_volume}{quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.md}
   \uses{prop:figure-eight-chern-simons-zero}
 The figure-eight knot $4_1$ (the Higgs mass mechanism) is amphichiral: it is isotopic to its mirror image. Indeed $4_1$ is the closure of $(\sigma_0\sigma_1^{-1})^2$, and its mirror image is the closure of $(\sigma_0^{-1}\sigma_1)^2$. Conjugation by $\Delta = \sigma_0\sigma_1\sigma_0$ exchanges $\sigma_0$ and $\sigma_1$ and turns this into $(\sigma_1^{-1}\sigma_0)^2$, which is conjugate to $(\sigma_0\sigma_1^{-1})^2$ by $\sigma_1$; and conjugate braids have \hyperref[prop:markov-theorem]{isotopic closures}. Edward Witten analysed this symmetry in complex Chern--Simons theory \cite[§5.3]{witten2011}. The symmetry shows in three of its invariants:
 
@@ -54179,9 +54179,9 @@ This is an identity of Laurent polynomials, so it holds over any commutative rin
 Item 2 does not use the volume conjecture. The complex volume is the asymptotic growth rate of $J_N(4_1; e^{2\pi i/N})$ in the normalisation of Rinat M. Kashaev \cite{kashaev1997} and Hitoshi Murakami and Jun Murakami \textbackslash\{\}cite[Theorem4.9, Conjecture5.1]\{murakami-murakami2001\}, with its complexification in \cite{murakami-murakami-okamoto-takata-yokota2002}. Under that conjecture, item 1 and item 2 are two faces of the same symmetry, but item 2 is proved here from the geometry. A reading of this result for the decay sector is in \hyperref[rem:self-dual-higgs-real-volume-reading]{the self-dual Higgs remark}.
 \end{proposition}
 
-\phantomsection\label{rem:self-dual-higgs-real-volume-reading}\begin{proof}[{Proof (cited; Lean verified) that the Higgs mass mechanism ($4_1$) has a real complex volume}]
+\phantomsection\label{rem:self-dual-higgs-real-volume-reading}\begin{proof}[{Proof (cited) that the Higgs mass mechanism ($4_1$) has a real complex volume}]
   \label{prf:self-dual-higgs-real-volume}
-  \blockannot[compiled]{prf:self-dual-higgs-real-volume}{QOU.Knot.SelfDuality.cs_mod_period_zero_or_half}{quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume-proof.md}
+  \blockannot[drafted]{prf:self-dual-higgs-real-volume}{QOU.Knot.SelfDuality.cs_mod_period_zero_or_half}{quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume-proof.md}
   \uses{prop:self-dual-higgs-real-volume, thm:figure-eight-complement, prop:shape-field-is-invariant-trace-field, prop:figure-eight-chern-simons-zero, prop:chern-simons-orientation}
 The idea is that taking the mirror image acts in two places at once. On the colored Jones polynomial it inverts $q$, and on the hyperbolic complement it reverses orientation, which negates the Chern--Simons invariant and leaves the volume alone. An amphichiral knot is its own mirror image, so each invariant must equal its own image. For the Jones polynomials that gives the bar-symmetry exactly. For the Chern--Simons invariant, which is only defined modulo $\pi^2$, it gives $\mathrm{CS} \equiv -\mathrm{CS}$, which leaves two possible values. The ideal triangulation of the complement gives the value $0$.
 
@@ -55867,7 +55867,7 @@ A ratio does not change when numerator and denominator are multiplied by the sam
 
 \begin{proposition}[{The live blocks are the audible blocks}]
   \label{prop:live-blocks-audible}
-  \blockannot[compiled]{prop:live-blocks-audible}{QOU.LiveBlocksAudible.live_blocks_audible}{quantum-observable-universe/knots-particles-confinement/live-blocks-audible.md}
+  \blockannot[drafted]{prop:live-blocks-audible}{QOU.LiveBlocksAudible.live_blocks_audible}{quantum-observable-universe/knots-particles-confinement/live-blocks-audible.md}
   \uses{def:confined-particle, prop:gamma-gamma-endpoint-selection, prop:photons-cannot-hear-tl-kernel, thm:jones-markov-trace}
 \emph{Let $R$ be a nonzero commutative ring and $A$ a ring with central elements $e_\lambda$, indexed by a finite set $\Lambda$, that are idempotent ($e_\lambda^2 = e_\lambda$) and pairwise orthogonal ($e_\lambda e_\mu = 0$ for $\lambda \neq \mu$). Give each block an additive character $\chi_\lambda(w) =\allowbreak{} \tau_\lambda(e_\lambda w)$ with values in $R$, and weights $y_\lambda \in R$, and let}
 \[
@@ -57112,7 +57112,7 @@ used, and no measured number enters.
 
 \begin{proof}[{Proof (Lean verified) that no single word gives the strange-to-down ratio}]
   \label{prf:strange-down-ratio-no-word}
-  \blockannot[compiled]{prf:strange-down-ratio-no-word}{QOU.EightfoldWay.StrangeDownRatioFromGenerationWords.no_ring_ratio_eq_target}{quantum-observable-universe/eightfold-way/strange-down-ratio-no-word-proof.md}
+  \blockannot[drafted]{prf:strange-down-ratio-no-word}{QOU.EightfoldWay.StrangeDownRatioFromGenerationWords.no_ring_ratio_eq_target}{quantum-observable-universe/eightfold-way/strange-down-ratio-no-word-proof.md}
   \uses{prop:strange-down-ratio-no-word}
 The whole argument is evaluation at $q = 1$ followed by a prime-factor check. Every mass in
 question is a Laurent polynomial in $q$, and an equality of two such expressions survives
@@ -57320,7 +57320,7 @@ From $z = lz$ and $x = mz$ we get $x = lx$, so $2x = x + lx = 0$. Then $2y = m \
 
 \begin{proposition}[{Color $\mathrm{SU}(3)$ from octonionic stabilization}]
   \label{prop:color-su3-from-g2}
-  \blockannot[compiled]{prop:color-su3-from-g2}{QOU.Eightfold.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three}{quantum-observable-universe/eightfold-way/color-su3-from-g2.md}
+  \blockannot[drafted]{prop:color-su3-from-g2}{QOU.Eightfold.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three}{quantum-observable-universe/eightfold-way/color-su3-from-g2.md}
   \uses{def:octonion-algebra, prop:fano-symmetries-lift-to-octonions, prop:octahedral-quartic-pencil}
 \emph{The discrete color symmetry $\mathrm{PSL}(2,7)$ arises from the octonionic
 automorphism group $G_2$ via the Fano plane, whose incidence structure
@@ -57955,7 +57955,7 @@ $q$ is assumed.
 
 \begin{proof}[{Proof (Lean verified) of the colour quantum Casimir}]
   \label{prf:uqsl3-colour-casimir}
-  \blockannot[compiled]{prf:uqsl3-colour-casimir}{QOU.EightfoldWay.UqSl3Casimir.casX_E1}{quantum-observable-universe/eightfold-way/uqsl3-colour-casimir-proof.md}
+  \blockannot[drafted]{prf:uqsl3-colour-casimir}{QOU.EightfoldWay.UqSl3Casimir.casX_E1}{quantum-observable-universe/eightfold-way/uqsl3-colour-casimir-proof.md}
   \uses{prop:uqsl3-colour-casimir}
 Write $h = q - q^{-1}$, so that $E_i F_i -\allowbreak{} F_i E_i =\allowbreak{} (K_i -\allowbreak{} K_i^{-1})/h$ in cleared form. The element $X$ has three Cartan terms, $1$, $q^{-2}K_1^{-2}$ and $q^{-4}K_1^{-2}K_2^{-2}$, one for each weight $\varepsilon_1, \varepsilon_2, \varepsilon_3$ of the colour triple, and three root terms $F_\alpha E_\alpha$ times a $K$-monomial, one for each positive root $\alpha_1, \alpha_2, \alpha_1 +\allowbreak{} \alpha_2$. Commuting a generator past $X$ produces, from each Cartan term, a $K$-monomial times the generator; from each root term it produces a commutator $[E_i, F_\alpha]$, which by the relations is again a $K$-monomial, or a $q$-commutator of $E_i$ with $E_\alpha$, which the Serre relations control. The coefficients of $X$ are chosen so that these contributions cancel in groups.
 
@@ -58109,7 +58109,7 @@ For the determinant, let $r = 2$ and let $h$ be an endomorphism of $V$. In the b
 
 \phantomsection\label{rem:knot-holonomy-amphichiral-route-fails}\phantomsection\label{rem:knot-holonomy-ambient-involution-scope}\begin{proposition}[{A non-trivial obstruction class forbids self-duality}]
   \label{prop:obstruction-class-forces-complex-type}
-  \blockannot[compiled]{prop:obstruction-class-forces-complex-type}{QOU.Eightfold.obstruction_class_every_item}{quantum-observable-universe/eightfold-way/obstruction-class-forces-complex-type.md}
+  \blockannot[drafted]{prop:obstruction-class-forces-complex-type}{QOU.Eightfold.obstruction_class_every_item}{quantum-observable-universe/eightfold-way/obstruction-class-forces-complex-type.md}
   \uses{prop:knot-holonomy-self-dual-routes}
 \emph{Let a class of representations carry an isomorphism relation, a duality $\rho \mapsto \rho^{*}$ and an obstruction class
 $\sigma(\rho) \in \mathbb Z/3$ such that duality negates the class, $\sigma(\rho^{*}) = -\sigma(\rho)$, and isomorphic representations
@@ -58127,9 +58127,9 @@ reduces, granted the two hypotheses and the computational step in \hyperref[rem:
 decomposition of the variety is needed.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) that a non-trivial obstruction class forbids self-duality}]
+\begin{proof}[{Proof that a non-trivial obstruction class forbids self-duality}]
   \label{prf:obstruction-class-forces-complex-type}
-  \blockannot[compiled]{prf:obstruction-class-forces-complex-type}{QOU.Eightfold.obstruction_class_every_item}{quantum-observable-universe/eightfold-way/obstruction-class-forces-complex-type-proof.md}
+  \blockannot[drafted]{prf:obstruction-class-forces-complex-type}{QOU.Eightfold.obstruction_class_every_item}{quantum-observable-universe/eightfold-way/obstruction-class-forces-complex-type-proof.md}
   \uses{prop:obstruction-class-forces-complex-type}
 If $\rho \cong \rho^{*}$, then $\sigma(\rho) =\allowbreak{} \sigma(\rho^{*}) =\allowbreak{} -\sigma(\rho)$, so $2\sigma(\rho) = 0$, and $2$ is invertible in $\mathbb Z/3$, so
 $\sigma(\rho) = 0$ (\texttt{obs\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}self\allowbreak{}Dual}). The second form is the contrapositive (\texttt{not\_\allowbreak{}self\allowbreak{}Dual\_\allowbreak{}of\_\allowbreak{}obs\_\allowbreak{}ne\_\allowbreak{}zero}).
@@ -60240,7 +60240,7 @@ That the fusion is the truncated Clebsch–Gordan rule is \hyperref[prop:truncat
 
 \begin{proposition}[{Non-self-dual local modules of the level-four simple current algebra}]
   \label{prop:su2-level-four-local-modules}
-  \blockannot[compiled]{prop:su2-level-four-local-modules}{QOU.EightfoldWay.FlavourLocalModuleSU3LevelOne.forced_modular_data}{quantum-observable-universe/eightfold-way/su2-level-four-local-modules.md}
+  \blockannot[drafted]{prop:su2-level-four-local-modules}{QOU.EightfoldWay.FlavourLocalModuleSU3LevelOne.forced_modular_data}{quantum-observable-universe/eightfold-way/su2-level-four-local-modules.md}
   \uses{prop:integer-spin-rank-three-levels, prop:type-d-algebra-local-modules, prop:exceptional-algebras-local-modules}
 Let $R$ be a commutative ring and $\omega \in R$ with $\omega^2 + \omega + 1 = 0$. Let $S$ be a symmetric invertible $3 \times 3$ table over $R$, with rows and columns named $\mathbf 1, f_+, f_-$, whose first row is $(r, r, r)$. Put $T =\allowbreak{} \mathrm{diag}(1, \omega, \omega)$, and suppose that
 $S\,T\,S = y\;T^{-1} S\,T^{-1}$
@@ -60276,7 +60276,7 @@ Write the lower block of $S$ as $\begin{pmatrix} a & b \\ b & d \end{pmatrix}$. 
 
 \begin{proposition}[{Why level four: the conformal embedding into SU(3) at level one}]
   \label{prop:su2-level-four-conformal-embedding}
-  \blockannot[compiled]{prop:su2-level-four-conformal-embedding}{QOU.EightfoldWay.FlavourLevelFourConformal.su2_level_four_conformal_embedding}{quantum-observable-universe/eightfold-way/su2-level-four-conformal-embedding.md}
+  \blockannot[drafted]{prop:su2-level-four-conformal-embedding}{QOU.EightfoldWay.FlavourLevelFourConformal.su2_level_four_conformal_embedding}{quantum-observable-universe/eightfold-way/su2-level-four-conformal-embedding.md}
   \uses{prop:su2-level-four-local-modules, prop:commutative-algebras-away-from-roots}
 \emph{Restricting $\mathrm{SU}(3)_\ell$ along the spin-one embedding gives $\mathrm{SU}(2)_{4\ell}$, and
 the central charges agree only at $\ell = 1$. At real $q > 1$ there is no analogue.}
@@ -61769,7 +61769,7 @@ so it is $-h$. For $\sigma_2\sigma_3\sigma_4$ the same identity holds with the s
 
 \begin{lemma}[{Staircase corner hook $h_{\mathrm{corner}}(\rho_k) = 2k - 1$}]
   \label{lem:staircase-corner-hook}
-  \blockannot[compiled]{lem:staircase-corner-hook}{QOU.MassTheory.Backing.StaircaseCornerHook.staircase_corner_hook}{quantum-observable-universe/mass-theory/staircase-corner-hook.md}
+  \blockannot[drafted]{lem:staircase-corner-hook}{QOU.MassTheory.Backing.StaircaseCornerHook.staircase_corner_hook}{quantum-observable-universe/mass-theory/staircase-corner-hook.md}
   \uses{def:staircase-partition}
 \emph{Let $\rho_k = (k, k-1, \dots, 1)$ be the \refterm{staircase-partition}{staircase partition}, $k \geq 1$. Its corner cell $(0, 0)$ has $\mathrm{arm}(0,0) = k - 1$ (row $0$ has $k$ cells) and $\mathrm{leg}(0,0) = k - 1$ (there are $k$ rows). The corner hook is therefore}
 \[
@@ -63901,7 +63901,7 @@ Here $\hbar_q = 1 - q^{-1}$, $h_q = q - q^{-1}$ and $[2]_q = q + q^{-1}$. By \hy
 
 \begin{proposition}[{A product of positive factors has second-order coefficient below one half}]
   \label{prop:positive-pair-product-half-ceiling}
-  \blockannot[compiled]{prop:positive-pair-product-half-ceiling}{QOU.FlavorDressing.pairSum_lt_half_sq}{quantum-observable-universe/mass-theory/positive-pair-product-half-ceiling.md}
+  \blockannot[drafted]{prop:positive-pair-product-half-ceiling}{QOU.FlavorDressing.pairSum_lt_half_sq}{quantum-observable-universe/mass-theory/positive-pair-product-half-ceiling.md}
   \uses{ident:flavor-split-aether-mass}
 \emph{Let $s_1, \ldots, s_m$ be positive real numbers, $m \geq 1$, and $S = \sum_i s_i$. Then}
 \[
@@ -65998,7 +65998,7 @@ Convergence is settled algebraically first. The \hyperref[prop:full-pole-structu
 
 \begin{proposition}[{Knot operator selection as linear program with LP duality}]
   \label{prop:operator-selection-lp}
-  \blockannot[compiled]{prop:operator-selection-lp}{QOU.MassTheory.Backing.OperatorSelectionLp.operator_selection_lp_partial}{quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp.md}
+  \blockannot[drafted]{prop:operator-selection-lp}{QOU.MassTheory.Backing.OperatorSelectionLp.operator_selection_lp_partial}{quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp.md}
   \uses{prop:confinement-lp, def:motivic-base-ring}
 \emph{Let $n \geq 2$, let $\{b_1, \ldots, b_d\}$ be a basis of $H_n(q)$ (the NF basis, with $d = n!$), let $t_i = \mathrm{tr}_M(b_i)$ be the Markov traces, let $G_{ij} =\allowbreak{} \mathrm{tr}_M(b_i \cdot b_j)$ be the $d \times d$ Frobenius Gram matrix, and let $n_{\mathrm{target}} \in \mathbb{R}_{>0}$ be a target net value. Consider the linear program}
 \[
@@ -67407,7 +67407,7 @@ For finitely many pairwise orthogonal idempotents in any ring, their sum $\varep
 
 \begin{definition}[{The $n$-body term of a nucleus, by cluster (Möbius) expansion}]
   \label{def:cluster-n-body-term}
-  \blockannot[compiled]{def:cluster-n-body-term}{QOU.Core.CellExpansion.cellTerm}{quantum-observable-universe/mass-habiro-plancherel/cluster-n-body-term.md}
+  \blockannot[drafted]{def:cluster-n-body-term}{QOU.Core.CellExpansion.cellTerm}{quantum-observable-universe/mass-habiro-plancherel/cluster-n-body-term.md}
   \uses{thm:jones-markov-trace}
 Let $\mathcal{B}_K$ be the nuclear core of a nucleus with nucleon set $N$, $\vert N\vert  = A$, each nucleon a block of three strands. For $T \subseteq N$, let $\mathcal{B}_T$ be the braid on $3\vert T\vert $ strands obtained from $\mathcal{B}_K$ by deleting the strands of the nucleons outside $T$ (deleting strands of a geometric braid gives a braid, well defined up to isotopy). Write $\mathrm{tr}_M(\mathcal{B}_T)$ for the normalised \hyperref[thm:jones-markov-trace]{Markov trace} of the image of $\mathcal{B}_T$ in $H_{3\vert T\vert }(q)$, with $\mathrm{tr}_M(\mathcal{B}_\varnothing) =\allowbreak{} 1$. Take $q$ real and positive with $\mathrm{tr}_M(\mathcal{B}_T) > 0$ for every $T \subseteq N$. The \textbf{\defterm{cluster-n-body-term}{$n$-body term}} of the nucleus is the sum, over the clusters of $n$ nucleons, of the \hyperref[def:cell-term]{cell terms} of $\log \mathrm{tr}_M$:
 
@@ -69749,7 +69749,7 @@ The section closes with the mechanism these tests point toward. Every \hyperref[
 
 \begin{proposition}[{A toroidal-harmonic change of variables and the Markov loop values}]
   \label{prop:toroidal-harmonics-delta-lambda}
-  \blockannot[compiled]{prop:toroidal-harmonics-delta-lambda}{QOU.MassTheory.Backing.ToroidalHarmonicsDeltaLambda.toroidal_harmonics_delta_lambda}{quantum-observable-universe/mass-habiro-plancherel/toroidal-harmonics-delta-lambda.md}
+  \blockannot[drafted]{prop:toroidal-harmonics-delta-lambda}{QOU.MassTheory.Backing.ToroidalHarmonicsDeltaLambda.toroidal_harmonics_delta_lambda}{quantum-observable-universe/mass-habiro-plancherel/toroidal-harmonics-delta-lambda.md}
 \textbf{Toroidal Harmonics and the $\Delta_\lambda$ Mass Gap}
 
 Bridging the mass calculation from the canonical base $m_{\text{can}}$ to the AME2020 \cite{ame2020} experimental frontier requires resolving the $\Delta_\lambda$ normalization shift (the shell-filling fraction $c_\lambda$).
@@ -71197,7 +71197,7 @@ and $b^2 \neq 0$, $\hbar_q \neq 0$ for $q \neq 1$ with $[3]_q \neq 0$.
 
 \begin{proposition}[{A kernel is bar-even exactly when its ladder is clean in $q\,u$, not in $u$}]
   \label{prop:bar-even-ladder-variable}
-  \blockannot[compiled]{prop:bar-even-ladder-variable}{QOU.MassTheory.BarEvenLadderVariable.bar_even_ladder_variable}{quantum-observable-universe/mass-habiro-plancherel/bar-even-ladder-variable.md}
+  \blockannot[drafted]{prop:bar-even-ladder-variable}{QOU.MassTheory.BarEvenLadderVariable.bar_even_ladder_variable}{quantum-observable-universe/mass-habiro-plancherel/bar-even-ladder-variable.md}
   \uses{prop:q-beta-bar-even-kernel-invariant}
 \emph{Let $u = b(q)\,\hbar_q^2$ be the ladder variable, with $b(q)^2 = [3]_q/[2]_q^2$ and $\hbar_q = 1 - q^{-1}$, and expand all functions of $q$ as power series in $t = q - 1$ over a field of characteristic zero that contains $b(1) = \sqrt3/2$. Say that a kernel $R(q)$ has a \textbf{clean ladder} in a variable $v$ if $R = \prod_{k\ge1}(1 + c_k v^k)$ with coefficients $c_k$ that do not depend on $q$.}
 
@@ -72884,7 +72884,7 @@ and substituting $z = s - s^{-1}$ recovers the expressions in $s$ and in $q$. Th
 
 \begin{proposition}[{Spectral completeness and exhaustion for the EW/Higgs $\{T(2,4), T(2,6), T(2,8)\}$ idempotent decomposition}]
   \label{prop:weak-spectral-completeness}
-  \blockannot[compiled]{prop:weak-spectral-completeness}{QOU.Conjectures.weak_spectral_completeness_full}{quantum-observable-universe/mass-habiro-plancherel/weak-spectral-completeness.md}
+  \blockannot[drafted]{prop:weak-spectral-completeness}{QOU.Conjectures.weak_spectral_completeness_full}{quantum-observable-universe/mass-habiro-plancherel/weak-spectral-completeness.md}
   \uses{thm:em-spectral-completeness, thm:hoefsmit-ew-cell-content, prop:torus-embeddable-complete, prop:bar-t-duality-aether}
 \emph{Let $R$ be a commutative ring and $A$ an $R$-algebra, and let
 $\sigma_1, \sigma_3, \sigma_5 \in A$ each satisfy the Hecke relation
@@ -81712,7 +81712,7 @@ The parameters formerly fit to data are algebraic $q$-rationals. The volume, sur
 
 \begin{proposition}[{Shadow prices of the partition-indexed program: all optimal prices, their bound by $1$, and four mass-formula coefficients that exceed it}]
   \label{prop:partition-shadow-prices}
-  \blockannot[compiled]{prop:partition-shadow-prices}{QOU.MassTheory.Backing.PartitionShadowPrice.partition_shadow_prices}{quantum-observable-universe/mass-archimedean-realisation/partition-shadow-prices.md}
+  \blockannot[drafted]{prop:partition-shadow-prices}{QOU.MassTheory.Backing.PartitionShadowPrice.partition_shadow_prices}{quantum-observable-universe/mass-archimedean-realisation/partition-shadow-prices.md}
   \uses{conj:q-integer-mass-formula, prop:operator-selection-lp, prop:wedderburn-weight-canonical}
 \emph{Let $\Lambda$ be a finite non-empty set of blocks, for example the partitions $\lambda\vdash n$ with $g_\lambda=w_\lambda/d_\lambda$ and $w_\lambda=\dim_q(\lambda)^2/[n]_q!$, and let $g_\lambda\ge0$ be a weight for each block, with values in an ordered field $K$. Put $m=\min_\lambda g_\lambda$. For a target $N>0$ consider the program with one positivity constraint per block:}
 \[
@@ -86710,7 +86710,7 @@ In the basis $1, \sigma_1, \sigma_2, \sigma_1\sigma_2, \sigma_2\sigma_1, \sigma_
 
 \phantomsection\label{rem:groebner-shirshov-energy-scope}\phantomsection\label{rem:groebner-shirshov-energy-interpretation}\begin{proposition}[{Inductive Gröbner--Shirshov reduction}]
   \label{prop:inductive-gb-reduction}
-  \blockannot[compiled]{prop:inductive-gb-reduction}{QOU.Interactions.inductive_gb_reduction_bound}{quantum-observable-universe/nuclear-interactions/inductive-gb-reduction.md}
+  \blockannot[drafted]{prop:inductive-gb-reduction}{QOU.Interactions.inductive_gb_reduction_bound}{quantum-observable-universe/nuclear-interactions/inductive-gb-reduction.md}
   \uses{def:derived-atom, prop:separated-support-count}
 Compute the nuclear normal form inductively by reducing intermediate words after each multiplication.
 
@@ -99102,7 +99102,7 @@ and each bracket is $0$ by (b). Expanding $B(e_n, Xu)$ in $a_pa_r$ gives $\sum_{
 
 \begin{proposition}[{The skew-symmetrised advection conserves energy and isolates the defect}]
   \label{prop:skew-symmetrised-advection}
-  \blockannot[compiled]{prop:skew-symmetrised-advection}{QOU.FluidDynamics.SkewAdvection.skew_symmetrised_advection}{quantum-observable-universe/fluid-dynamics/skew-symmetrised-advection.md}
+  \blockannot[drafted]{prop:skew-symmetrised-advection}{QOU.FluidDynamics.SkewAdvection.skew_symmetrised_advection}{quantum-observable-universe/fluid-dynamics/skew-symmetrised-advection.md}
   \uses{prop:derivation-transport-triad-conservation}
 \emph{Let $K$ be a commutative ring in which $2$ is a unit.}
 
@@ -99117,9 +99117,9 @@ and each bracket is $0$ by (b). Expanding $B(e_n, Xu)$ in $a_pa_r$ gives $\sum_{
 This is the skew form used by Temam \cite{temam1977} for Galerkin schemes whose discrete velocity is not exactly divergence free. On $\mathcal{O}_q(\mathrm{SU}(2))$ the transport fields are twisted and one-sided transport changes the energy (\hyperref[prop:twisted-transport-energy-budget]{the twisted budget}); the skew form removes that change for every $q$, and leaves the advection as it is when the transport by each fixed field already conserves energy, that is, when the couplings are skew in the output and advected modes. Conservation of the total energy alone, as in the cyclic identity of \hyperref[prop:derivation-transport-triad-conservation]{the derivation result}, is not enough for this. The remainder $t^s$ carries the whole energy change of $t$ and is kept as a separate term. So the advection of the \hyperref[def:q-navier-stokes]{$q$-Navier–Stokes equation} is not modified: it is written as a conserving part plus a remainder, and the cascade question of \hyperref[conj:regularity-breakdown]{Part A of the regularity-breakdown conjecture} is studied on the conserving part. On weight blocks the two parts are explicit multiples of the original coupling (\hyperref[prop:triad-weight-selection-twisted-skew]{the selection rule}).
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): The skew-symmetrised advection conserves energy and isolates the defect}]
+\begin{proof}[{Proof: The skew-symmetrised advection conserves energy and isolates the defect}]
   \label{prf:skew-symmetrised-advection}
-  \blockannot[compiled]{prf:skew-symmetrised-advection}{QOU.FluidDynamics.SkewAdvection.skew_symmetrised_advection}{quantum-observable-universe/fluid-dynamics/skew-symmetrised-advection-proof.md}
+  \blockannot[drafted]{prf:skew-symmetrised-advection}{QOU.FluidDynamics.SkewAdvection.skew_symmetrised_advection}{quantum-observable-universe/fluid-dynamics/skew-symmetrised-advection-proof.md}
   \uses{prop:skew-symmetrised-advection}
 \emph{(a)} Each identity is a substitution.
 
@@ -100121,7 +100121,7 @@ On the side $q > 1$ the weights $[k]_q$ are at least $k$, and the enstrophy is i
 
 \begin{proposition}[{Growth bounds for the enstrophy in discrete time}]
   \label{prop:enstrophy-step-bounds}
-  \blockannot[compiled]{prop:enstrophy-step-bounds}{QOU.FluidDynamics.LowModeBlock.enstrophy_step_bounds}{quantum-observable-universe/fluid-dynamics/enstrophy-step-bounds.md}
+  \blockannot[drafted]{prop:enstrophy-step-bounds}{QOU.FluidDynamics.LowModeBlock.enstrophy_step_bounds}{quantum-observable-universe/fluid-dynamics/enstrophy-step-bounds.md}
   \uses{prop:enstrophy-band-and-tail}
 \emph{Let $K$ be an ordered commutative ring and $\Omega_n \ge 0$ in $K$ for $n \ge 0$. Let $\delta, c \ge 0$ in $K$.}
 
@@ -100136,9 +100136,9 @@ On the side $q > 1$ the weights $[k]_q$ are at least $k$, and the enstrophy is i
 These are the discrete forms of the standard estimates for $\dot\Omega \le\allowbreak{} c\,\Omega^2 -\allowbreak{} \nu\mu\,\Omega$, in which $c\,\Omega^2$ stands for vortex stretching and $\nu\mu\,\Omega$ for damping at the lowest eigenvalue $\mu$. Part (b) holds for a time of order $1/(c\,\Omega_0)$, part (c) for all time if the data are small compared with the viscosity, and (d) is the matching lower bound when the stretching is really quadratic. All the constants are explicit, so if the data and constants are finite in the sense of \hyperref[prop:enstrophy-near-one-finite-or-infinite]{the enstrophy near $q = 1$}, so are the bounds in (b) and (c). The inequalities are hypotheses: that a solution satisfies one of them has to be shown for each flow.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Growth bounds for the enstrophy in discrete time}]
+\begin{proof}[{Proof: Growth bounds for the enstrophy in discrete time}]
   \label{prf:enstrophy-step-bounds}
-  \blockannot[compiled]{prf:enstrophy-step-bounds}{QOU.FluidDynamics.LowModeBlock.enstrophy_step_bounds}{quantum-observable-universe/fluid-dynamics/enstrophy-step-bounds-proof.md}
+  \blockannot[drafted]{prf:enstrophy-step-bounds}{QOU.FluidDynamics.LowModeBlock.enstrophy_step_bounds}{quantum-observable-universe/fluid-dynamics/enstrophy-step-bounds-proof.md}
   \uses{prop:enstrophy-step-bounds}
 \emph{(a)} Induction: $\Omega_{n+1} \le\allowbreak{} G\,\Omega_n \le\allowbreak{} G^{n+1}\Omega_0$.
 
@@ -100251,7 +100251,7 @@ These give, respectively, (a) separation decay, (b) a vorticity lower bound, and
 
 \phantomsection\label{rem:vorticity-lower-bound-argument}\begin{conjecture}[{Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation}]
   \label{conj:root-of-unity-truncation}
-  \blockannot[spec]{conj:root-of-unity-truncation}{QOU.FluidDynamics.root_of_unity_truncation_conditional}{quantum-observable-universe/fluid-dynamics/root-of-unity-truncation.md}
+  \blockannot[drafted]{conj:root-of-unity-truncation}{QOU.FluidDynamics.root_of_unity_truncation_conditional}{quantum-observable-universe/fluid-dynamics/root-of-unity-truncation.md}
   \uses{conj:vorticity-lower-bound, prop:q-laplacian-spectral-tower, prop:observable-mtc-verlinde}
 \textbf{Conditional on
 \hyperref[conj:q-aubin-lions]{q-deformed Aubin--Lions lemma: compactness of the solution family as $q \to 1$},
@@ -100371,7 +100371,7 @@ Everything follows from the telescoping identity $(q^2 - 1)\,(n)_q = q^{2n} - 1$
 
 \phantomsection\label{rem:hyperbolic-overlap-saturation}\begin{proposition}[{The approach phase of a vortex pair is an exact Riccati flow}]
   \label{prop:pair-approach-riccati-law}
-  \blockannot[compiled]{prop:pair-approach-riccati-law}{QOU.FluidDynamics.PairPhase1.pair_approach_riccati_law}{quantum-observable-universe/fluid-dynamics/pair-approach-riccati-law.md}
+  \blockannot[drafted]{prop:pair-approach-riccati-law}{QOU.FluidDynamics.PairPhase1.pair_approach_riccati_law}{quantum-observable-universe/fluid-dynamics/pair-approach-riccati-law.md}
   \uses{rem:townsend-biot-savart-strain, prop:enstrophy-step-bounds, rem:crow-approach-amplification}
 \emph{Let $K$ be an ordered field and let $d_0^2$, $\Omega_0$ and $r$ be positive elements of $K$. For $0 \le t < d_0^2/r$ put $d^2(t) = d_0^2 - rt$ and $\Omega(t) = \Omega_0\,d_0^2/d^2(t)$, and let $c = r/(d_0^2\,\Omega_0)$.}
 
@@ -100388,9 +100388,9 @@ The two functions solve $(d^2)' = -r$ and $\Omega' = (r/d^2)\,\Omega$, a model o
 The phase ends before that. In (d), $V$ is a squared core radius that is stretched at the rate $V' = 2\alpha V = rV/d^2$ of \hyperref[rem:townsend-biot-savart-strain]{the Townsend equations}, without viscosity. The cores overlap when $V \ge d^2$, which happens at the latest when $(d^2)^2 = V_0\,d_0^2$, at a positive separation. This is the engagement separation used in \hyperref[rem:crow-approach-amplification]{the Crow estimate}, and it does not depend on $r$. All of this concerns the two-dimensional model and not a solution of the Navier–Stokes equation.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): The approach phase of a vortex pair is an exact Riccati flow}]
+\begin{proof}[{Proof: The approach phase of a vortex pair is an exact Riccati flow}]
   \label{prf:pair-approach-riccati-law}
-  \blockannot[compiled]{prf:pair-approach-riccati-law}{QOU.FluidDynamics.PairPhase1.pair_approach_riccati_law}{quantum-observable-universe/fluid-dynamics/pair-approach-riccati-law-proof.md}
+  \blockannot[drafted]{prf:pair-approach-riccati-law}{QOU.FluidDynamics.PairPhase1.pair_approach_riccati_law}{quantum-observable-universe/fluid-dynamics/pair-approach-riccati-law-proof.md}
   \uses{prop:pair-approach-riccati-law}
 \emph{(a)} The first identity is the definition. The second is $\Omega_0d_0^2/(d_0^2 - rt)$ with numerator and denominator divided by $d_0^2$. Its reciprocal is $1/\Omega_0 - ct$, which gives the third.
 
@@ -100403,7 +100403,7 @@ The phase ends before that. In (d), $V$ is a squared core radius that is stretch
 
 \begin{proposition}[{Viscous growth alone makes the cores of a pair overlap before they collide}]
   \label{prop:viscous-core-overlap-before-collision}
-  \blockannot[compiled]{prop:viscous-core-overlap-before-collision}{QOU.FluidDynamics.PairViscousRace.viscous_race_won}{quantum-observable-universe/fluid-dynamics/viscous-core-overlap-before-collision.md}
+  \blockannot[drafted]{prop:viscous-core-overlap-before-collision}{QOU.FluidDynamics.PairViscousRace.viscous_race_won}{quantum-observable-universe/fluid-dynamics/viscous-core-overlap-before-collision.md}
   \uses{prop:pair-approach-riccati-law, rem:crow-approach-amplification}
 \emph{Let $K$ be an ordered field, $r > 0$, $\nu > 0$ and $0 \le a_0^2 < d_0^2$ in $K$. Put $d^2(t) = d_0^2 - rt$, $a^2(t) = a_0^2 + 4\nu t$ and $t_* =\allowbreak{} \dfrac{d_0^2 - a_0^2}{r + 4\nu}$. Then}
 \[
@@ -100415,9 +100415,9 @@ Here $d^2$ is the squared separation in \hyperref[prop:pair-approach-riccati-law
 Using the law of a single vortex for each core of a pair is an assumption, and the model has no axial flow and no bending of the filaments. The statement is about when the point-vortex description ends, not about what happens afterwards.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Viscous growth alone makes the cores of a pair overlap before they collide}]
+\begin{proof}[{Proof: Viscous growth alone makes the cores of a pair overlap before they collide}]
   \label{prf:viscous-core-overlap-before-collision}
-  \blockannot[compiled]{prf:viscous-core-overlap-before-collision}{QOU.FluidDynamics.PairViscousRace.viscous_race_won}{quantum-observable-universe/fluid-dynamics/viscous-core-overlap-before-collision-proof.md}
+  \blockannot[drafted]{prf:viscous-core-overlap-before-collision}{QOU.FluidDynamics.PairViscousRace.viscous_race_won}{quantum-observable-universe/fluid-dynamics/viscous-core-overlap-before-collision-proof.md}
   \uses{prop:viscous-core-overlap-before-collision}
 The two functions are linear in $t$, and $a^2(t) = d^2(t)$ means $(r + 4\nu)\,t = d_0^2 - a_0^2$, so they meet at $t_*$. Since $d_0^2 > a_0^2$ and $r + 4\nu > 0$, $t_* > 0$. Next, $r\,(d_0^2 -\allowbreak{} a_0^2) \le\allowbreak{} r\,d_0^2 <\allowbreak{} (r +\allowbreak{} 4\nu)\,d_0^2$, so $t_* < d_0^2/r$, and therefore $d^2(t_*) > 0$.
 \end{proof}
@@ -100588,7 +100588,7 @@ The two preceding sections apply the bar involution and the braid action to the 
 
 \begin{proposition}[{Bar intertwines the braid action on the figure-8 cell with its barred braid action}]
   \label{prop:joint-galois-braid-figure-8-verified}
-  \blockannot[compiled]{prop:joint-galois-braid-figure-8-verified}{QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant}{quantum-observable-universe/stochastic-mechanics/joint-galois-braid-figure-8-verified.md}
+  \blockannot[drafted]{prop:joint-galois-braid-figure-8-verified}{QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant}{quantum-observable-universe/stochastic-mechanics/joint-galois-braid-figure-8-verified.md}
   \uses{thm:joint-galois-braid-cells, def:hq-bi-filtration}
 Let $\rho$ be Hoefsmit's seminormal representation of the figure-8 cell $\lambda_K = (2,2)$ of $H_4(q)$, the dominant cell of the \refterm{hq-bi-filtration}{bi-filtration} row $\mathcal{H}_q^{(2, 4_1)}$. It is written in the basis of standard tableaux of shape $(2,2)$, with generators normalised by $(\sigma_i -\allowbreak{} q)(\sigma_i +\allowbreak{} q^{-1}) =\allowbreak{} 0$, over a commutative ring in which $q$ and $q^2 + 1$ are units.
 
@@ -100604,9 +100604,9 @@ So, if $q^2 \neq 1$, the coefficient bar does not commute with the braid action 
 This is the matrix form, on one cell, of \hyperref[thm:joint-galois-braid-cells]{the general law for the bar involution and the braid action}. On this cell the two actions combine through the twist $w \mapsto \bar w$, and for $q^2 \neq 1$ not by plain commutation.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) that bar intertwines the braid action on the figure-8 cell}]
+\begin{proof}[{Proof that bar intertwines the braid action on the figure-8 cell}]
   \label{prf:joint-galois-braid-figure-8-verified}
-  \blockannot[compiled]{prf:joint-galois-braid-figure-8-verified}{QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant}{quantum-observable-universe/stochastic-mechanics/joint-galois-braid-figure-8-verified-proof.md}
+  \blockannot[drafted]{prf:joint-galois-braid-figure-8-verified}{QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant}{quantum-observable-universe/stochastic-mechanics/joint-galois-braid-figure-8-verified-proof.md}
   \uses{prop:joint-galois-braid-figure-8-verified}
 The proof has three steps. First, bar sends each generator to its inverse. Second, this passes from generators to words. Third, it passes from matrices to vectors. Write $h = q - q^{-1}$.
 
@@ -101966,7 +101966,7 @@ Parts (a) and (b) are necessary conditions within their models, and (c) is a for
 
 \begin{proposition}[{With one mass there is one unit of length}]
   \label{prop:one-length-unit}
-  \blockannot[compiled]{prop:one-length-unit}{QOU.FluidDynamics.LengthDimensionalAnalysis.length_exponents_unique}{quantum-observable-universe/information-theory/one-length-unit.md}
+  \blockannot[drafted]{prop:one-length-unit}{QOU.FluidDynamics.LengthDimensionalAnalysis.length_exponents_unique}{quantum-observable-universe/information-theory/one-length-unit.md}
   \uses{rem:bound-knot-gas-law-stiffness}
 \emph{Give $\hbar$, $c$ and a mass $m$ the dimensions $ML^2T^{-1}$, $LT^{-1}$ and $M$, and an energy $\varepsilon$ the dimension $ML^2T^{-2}$.}
 
@@ -101979,9 +101979,9 @@ Parts (a) and (b) are necessary conditions within their models, and (c) is a for
 So the reduced Compton length is the only length that $\hbar$, $c$ and one mass can form, and an energy adds only a pure number to it. A theory with one mass and one pure parameter $q$ therefore predicts a length as $\hbar/(mc)$ times a function of $q$. Which function that is, is not decided by dimensions.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): With one mass there is one unit of length}]
+\begin{proof}[{Proof: With one mass there is one unit of length}]
   \label{prf:one-length-unit}
-  \blockannot[compiled]{prf:one-length-unit}{QOU.FluidDynamics.LengthDimensionalAnalysis.length_exponents_unique}{quantum-observable-universe/information-theory/one-length-unit-proof.md}
+  \blockannot[drafted]{prf:one-length-unit}{QOU.FluidDynamics.LengthDimensionalAnalysis.length_exponents_unique}{quantum-observable-universe/information-theory/one-length-unit-proof.md}
   \uses{prop:one-length-unit}
 \emph{(a)} The exponents of $M$, $L$ and $T$ give $a + d = 0$, $2a + b = 1$ and $-a - b = 0$. The last two give $a = 1$ and $b = -1$, and then $d = -1$.
 
@@ -102364,7 +102364,7 @@ The previous sections fix a light speed $c_q$ and a step $\hbar_q$; this section
 
 \phantomsection\label{rem:photon-propagation-1d}\phantomsection\label{rem:dsr-planck-scale-phenomenology}\begin{conjecture}[{Archimedean suppression of the aether $q$-dispersion below the gamma-ray-burst bounds}]
   \label{conj:dispersion-suppression-scale}
-  \blockannot[spec]{conj:dispersion-suppression-scale}{QOU.Information.DispersionSuppressionScale.dispersion_suppression_scale}{quantum-observable-universe/information-theory/dispersion-suppression-scale.md}
+  \blockannot[drafted]{conj:dispersion-suppression-scale}{QOU.Information.DispersionSuppressionScale.dispersion_suppression_scale}{quantum-observable-universe/information-theory/dispersion-suppression-scale.md}
   \uses{def:information-speed-of-light, def:one-dim-qou-channel, rem:dsr-planck-scale-phenomenology}
 At the fibre level, a mode of wavenumber $k$ on a one-dimensional channel (\hyperref[def:one-dim-qou-channel]{channel}) advances with the $q$-integer phase $[k]_q$. Its group velocity carries fractional corrections of order $\hbar_q = 1 - q^{-1}$ relative to the \refterm{aether} light speed $c_q = 1/(q-1)$ (\hyperref[def:information-speed-of-light]{information speed of light}).
 
@@ -102612,7 +102612,7 @@ Level $N$ of the tower is $R_N = \mathbb{Q}[t]/(t^{N+1})$, and the truncation $\
 
 \phantomsection\label{rem:aeon-boundary-generates-chart}\begin{proposition}[{Conformal invariance at the jet horizon}]
   \label{prop:horizon-conformal-invariance}
-  \blockannot[compiled]{prop:horizon-conformal-invariance}{QOU.horizon_conformal_invariance_statement}{quantum-observable-universe/information-theory/horizon-conformal-invariance.md}
+  \blockannot[drafted]{prop:horizon-conformal-invariance}{QOU.horizon_conformal_invariance_statement}{quantum-observable-universe/information-theory/horizon-conformal-invariance.md}
   \uses{def:aeon, def:observation}
 \emph{Let $\mathcal{H}$ be a \refterm{jet-horizon}{jet horizon} in an affine chart $U$. Let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ denote the \refterm{brane} tower, and assume that each $\Gamma(U, A_k)$ is an $\mathcal{O}(U)$-module with $\Gamma(U, A_0)$ an $\mathcal{O}(U)$-submodule.}
 
@@ -102639,7 +102639,7 @@ The same computation shows that $\lambda\mathfrak{h} = \mathfrak{h}$: $\lambda s
 
 \phantomsection\label{rem:horizon-conformal-invariance-interpretation}\begin{proposition}[{Aeon boundaries satisfy the horizon-local conditions of a conformal cyclic cosmology}]
   \label{prop:qou-is-ccc}
-  \blockannot[compiled]{prop:qou-is-ccc}{QOU.qou_is_ccc_statement}{quantum-observable-universe/information-theory/qou-is-ccc.md}
+  \blockannot[drafted]{prop:qou-is-ccc}{QOU.qou_is_ccc_statement}{quantum-observable-universe/information-theory/qou-is-ccc.md}
   \uses{prop:horizon-conformal-invariance}
 \emph{In a QOU, let $U \subset M_0$ be an affine chart of the descended universe $M_0$ (as in the \hyperref[def:jet-horizon]{jet horizon}), let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the \refterm{brane} tower over $U$, and suppose $U$ admits a chain of adjacent aeons $\ldots, \mathcal{A}_{-1}, \mathcal{A}_0, \mathcal{A}_1, \ldots$, and assume, as in \hyperref[prop:horizon-conformal-invariance]{conformal invariance at the jet horizon}, that each $\Gamma(U, A_k)$ is an $\mathcal{O}(U)$-module with $\Gamma(U, A_0)$ an $\mathcal{O}(U)$-submodule. This \refterm{aeon} chain satisfies the horizon-local conditions CCC-1 and CCC-3 of a conformal cyclic cosmology \cite{penrose2010}:}
 
@@ -103256,7 +103256,7 @@ This section replaces that search by a theorem. Any observable defined on all su
 
 \begin{definition}[{Cell term of an observable}]
   \label{def:cell-term}
-  \blockannot[compiled]{def:cell-term}{QOU.Core.CellExpansion.cellTerm}{quantum-observable-universe/measurement-observation/cell-term.md}
+  \blockannot[drafted]{def:cell-term}{QOU.Core.CellExpansion.cellTerm}{quantum-observable-universe/measurement-observation/cell-term.md}
 Let $O$ assign a value in an abelian group to every finite cluster $S$ of sites, with $O(\varnothing)$ allowed to be anything. The \textbf{\defterm{cell-term}{cell term}} of $O$ on $S$ is the Möbius cumulant
 \[
 \varphi_O(S) \;=\; \sum_{T \subseteq S} (-1)^{|S \setminus T|}\, O(T).
@@ -103269,7 +103269,7 @@ A multiplicative observable, such as a link invariant under split union, is read
 
 \begin{theorem}[{The cell expansion of an observable is exhaustive and unique}]
   \label{thm:cell-expansion-exhaustive}
-  \blockannot[compiled]{thm:cell-expansion-exhaustive}{QOU.Core.CellExpansion.cell_expansion_exhaustive}{quantum-observable-universe/measurement-observation/cell-expansion-exhaustive.md}
+  \blockannot[drafted]{thm:cell-expansion-exhaustive}{QOU.Core.CellExpansion.cell_expansion_exhaustive}{quantum-observable-universe/measurement-observation/cell-expansion-exhaustive.md}
   \uses{def:cell-term}
 \emph{Let $O$ be an observable on the finite clusters of a set of sites, with values in an abelian group.}
 
@@ -103282,9 +103282,9 @@ A multiplicative observable, such as a link invariant under split union, is read
 The first two parts are Möbius inversion on the lattice of finite subsets. The third follows from the second, and it is what turns "is anything missing?" into a finite computation. One evaluates the observable on the sub-clusters, inverts, and compares with the model cluster by cluster.
 \end{theorem}
 
-\begin{proof}[{Proof (Lean verified) that the cell expansion is exhaustive and unique}]
+\begin{proof}[{Proof that the cell expansion is exhaustive and unique}]
   \label{prf:cell-expansion-exhaustive}
-  \blockannot[compiled]{prf:cell-expansion-exhaustive}{QOU.Core.CellExpansion.cell_expansion_exhaustive}{quantum-observable-universe/measurement-observation/cell-expansion-exhaustive-proof.md}
+  \blockannot[drafted]{prf:cell-expansion-exhaustive}{QOU.Core.CellExpansion.cell_expansion_exhaustive}{quantum-observable-universe/measurement-observation/cell-expansion-exhaustive-proof.md}
   \uses{thm:cell-expansion-exhaustive, def:cell-term}
 The only input is the alternating sum over a power set: for a finite set $Y$, $\sum_{U \subseteq Y} (-1)^{\vert U\vert }$ is $1$ when $Y$ is empty and $0$ otherwise, since pairing $U$ with $U$ plus or minus a fixed element of $Y$ cancels the terms in pairs.
 
@@ -103304,7 +103304,7 @@ Every step is a finite rearrangement of finite sums.
 
 \begin{theorem}[{Separable observables are exactly those whose cell terms live on connected clusters}]
   \label{thm:cell-expansion-connected}
-  \blockannot[compiled]{thm:cell-expansion-connected}{QOU.Core.CellExpansion.separable_iff_cellTerm}{quantum-observable-universe/measurement-observation/cell-expansion-connected.md}
+  \blockannot[drafted]{thm:cell-expansion-connected}{QOU.Core.CellExpansion.separable_iff_cellTerm}{quantum-observable-universe/measurement-observation/cell-expansion-connected.md}
   \uses{def:cell-term, thm:cell-expansion-exhaustive}
 \emph{Fix a hereditary apartness. An observable $O$ is separable if and only if $\varphi_O(S) = 0$ for every cluster $S$ that is not connected. In that case}
 \[
@@ -106216,7 +106216,7 @@ The general claim that pairwise non-commensurable manifolds have $\mathbb{Q}$-in
 
 \begin{proposition}[{Truncated knot invariants are never algebraically independent}]
   \label{prop:truncated-invariants-not-independent}
-  \blockannot[compiled]{prop:truncated-invariants-not-independent}{QOU.Audit.ChunkC.truncatedHabiro_not_algebraicIndependent}{quantum-observable-universe/predicted-spectra/truncated-invariants-not-independent.md}
+  \blockannot[drafted]{prop:truncated-invariants-not-independent}{QOU.Audit.ChunkC.truncatedHabiro_not_algebraicIndependent}{quantum-observable-universe/predicted-spectra/truncated-invariants-not-independent.md}
   \uses{def:habiro-ring}
 \emph{Let $N \geq 0$ and $(q; q)_{N+1} =\allowbreak{} \prod_{k=1}^{N+1}(1 -\allowbreak{} q^k)$. No three elements $x_1, x_2, x_3$ of the ring $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ are algebraically independent over $\mathbb{Q}[q, q^{-1}]$.}
 
@@ -107338,7 +107338,7 @@ It equals $q_0^2$ at $A = 1$ and tends to $c_{\mathrm{fcc}}$ for heavy nuclei: a
 
 \begin{conjecture}[{Bulk edge share as a Markov power (unknown mechanism)}]
   \label{conj:edge-share-unknown-mechanism}
-  \blockannot[spec]{conj:edge-share-unknown-mechanism}{QOU.Core.BulkShareIsMarkovPowerSqrtTwo}{quantum-observable-universe/observations/edge-share-unknown-mechanism.md}
+  \blockannot[drafted]{conj:edge-share-unknown-mechanism}{QOU.Core.BulkShareIsMarkovPowerSqrtTwo}{quantum-observable-universe/observations/edge-share-unknown-mechanism.md}
 Let $z = q^3/(q^2+1)$ be the two-row Markov weight. An edge of the tetrahedral complex that lies in at least two completed tetrahedra carries the share $z^{\sqrt 2}$ of its pair weight.
 
 At the aether deformation parameter $z^{\sqrt 2}$ differs from the classical bulk share $\tfrac12$ by $0.032\%$, so the statement leaves every binding error unchanged to $0.004$ percentage points. No mechanism for the exponent is known. The binding data place the bulk exponent in the range $1.44$ to $1.47$, which contains neither $\sqrt 2 \approx 1.414$ nor excludes it. At $q = 1$ the rule gives $(1/2)^{\sqrt 2} < \tfrac12$, so it has no classical limit equal to the classical share; the $q$-dependent exponent $\log_{z}\tfrac12$ reproduces $\tfrac12$ identically and carries no content.
@@ -109010,9 +109010,9 @@ $28$ & $+4.43$ & $\star$ \\
 The line $C = 2D$ is what the ribbon twist gives when it acts on the total spin $J = L + S$: at first order in $\ln q$ the twist $\theta_j = q^{j(j+1)}$ contributes $j(j+\allowbreak{}1) -\allowbreak{} \tfrac34 =\allowbreak{} \ell(\ell+\allowbreak{}1) +\allowbreak{} 2\,\ell\cdot s$, so its spin-orbit and orbit-orbit coefficients are in the ratio $2$. Part (3) shows that this single source cannot reach the strength $D = -\ln q_0$ while keeping the order of the 82–126 shell. A computation recorded in the \href{magic-numbers-from-q-computation.md}{conjecture's remark} shows more: on the line $C = 2D$, no strength with $-\tfrac12 \le D < 0$ puts the seven largest gaps at the magic numbers.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the spin-orbit ladder and the single-ribbon exclusion}]
+\begin{proof}[{Proof of the spin-orbit ladder and the single-ribbon exclusion}]
   \label{prf:spin-orbit-ladder-ribbon-exclusion}
-  \blockannot[compiled]{prf:spin-orbit-ladder-ribbon-exclusion}{QOU.MassTheory.SpinOrbitLadder.spin_orbit_ladder}{quantum-observable-universe/observations/spin-orbit-ladder-ribbon-exclusion-proof.md}
+  \blockannot[drafted]{prf:spin-orbit-ladder-ribbon-exclusion}{QOU.MassTheory.SpinOrbitLadder.spin_orbit_ladder}{quantum-observable-universe/observations/spin-orbit-ladder-ribbon-exclusion-proof.md}
   \uses{prop:spin-orbit-ladder-ribbon-exclusion}
 All three parts come down to counting states and comparing two linear expressions. The spin-orbit term only matters through $\ell\cdot s$, which is $\tfrac{\ell}{2}$ when $j = \ell + \tfrac12$ and $-\tfrac{\ell+1}{2}$ when $j = \ell - \tfrac12$. Doubling every energy removes the halves, so each comparison is an inequality between integer combinations of $C$ and $D$.
 
@@ -109771,7 +109771,7 @@ The rest of the section is data and proposals: \hyperref[rem:magnetic-friction]{
 
 \begin{proposition}[{Bragg reflection from the face-centred cubic lattice}]
   \label{prop:fcc-bragg-reflection}
-  \blockannot[compiled]{prop:fcc-bragg-reflection}{QOU.Core.FccBragg.fcc_bragg_reflection}{quantum-observable-universe/observations/fcc-bragg-reflection.md}
+  \blockannot[drafted]{prop:fcc-bragg-reflection}{QOU.Core.FccBragg.fcc_bragg_reflection}{quantum-observable-universe/observations/fcc-bragg-reflection.md}
 \emph{Measure lengths in units of half the edge $A$ of the conventional cube, so that the face-centred cubic (FCC) lattice is the set of integer points $(x, y, z)$ with $x + y + z$ even, and write a wave vector as Miller indices $(h, k, l)$ in units of $1/A$, with phase $e^{i\pi(hx + ky + lz)}$ at the site $(x, y, z)$.}
 
 \begin{enumerate}
@@ -109789,9 +109789,9 @@ The rest of the section is data and proposals: \hyperref[rem:magnetic-friction]{
 The statements are identities in a commutative ring: $1/\lambda$, $1/d$ and $1/A$ enter only through $\lambda^2 K = 1$, $d^2\vert \mathbf{G}\vert ^2 = 1$ and $A g = 1$, and no measured value enters. The edge $A$ is a free symbol. A value for it would need an atomic length scale and the equilibrium of the solid. The atomic scale is \hyperref[conj:bohr-radius-categorical]{the categorical Bohr radius}, which is still a conjecture, and the equilibrium is not treated here. The result is the classical diffraction theory of Laue and the Braggs \cite{friedrich-knipping-laue1912, bragg-bragg1913} in the form of \cite{ashcroft-mermin1976} (Chapters 5 and 6). It identifies the reciprocal vectors $\mathbf{G}$ of \hyperref[rem:lattice-layout]{the lattice-layout remark} for an FCC crystal.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of Bragg reflection from the face-centred cubic lattice}]
+\begin{proof}[{Proof of Bragg reflection from the face-centred cubic lattice}]
   \label{prf:fcc-bragg-reflection}
-  \blockannot[compiled]{prf:fcc-bragg-reflection}{QOU.Core.FccBragg.laueAmp_fcc}{quantum-observable-universe/observations/fcc-bragg-reflection-proof.md}
+  \blockannot[drafted]{prf:fcc-bragg-reflection}{QOU.Core.FccBragg.laueAmp_fcc}{quantum-observable-universe/observations/fcc-bragg-reflection-proof.md}
   \uses{prop:fcc-bragg-reflection}
 \emph{Reciprocal lattice.} The FCC sites are exactly the integer combinations $a(1,1,0) + b(1,0,1) + c(0,1,1)$. The phase at such a site is $e^{i\pi(a(h+k) + b(h+l) + c(k+l))}$. It is $1$ for every $a, b, c$ exactly when $h + k$, $h + l$ and $k + l$ are all even, that is when $h, k, l$ have one parity. Testing the sites $(1,1,0)$ and $(0,1,1)$ already forces this.
 
@@ -111788,7 +111788,7 @@ The last two sections leave nuclei for one knot. The hyperbolic periods that the
 
 \begin{algorithmblock}[{Hecke Right Multiplication as a Permutahedron Edge Sweep ($\mathcal{L}_0$)}]
   \label{alg:hecke-permutahedron-sweep}
-  \blockannot[compiled]{alg:hecke-permutahedron-sweep}{QOU.GrobnerShirshov.FlagPanel.panel_quadratic}{quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.md}
+  \blockannot[drafted]{alg:hecke-permutahedron-sweep}{QOU.GrobnerShirshov.FlagPanel.panel_quadratic}{quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.md}
   \uses{def:hecke-normal-form, alg:hecke-gs-monotone-transfer}
 \textbf{Prior art.} The permutation basis $\{T_p : p \in S_n\}$ of $H_n(q)$ and its right-multiplication rule
 $T_p\,\sigma_i \;=\allowbreak{}\; \begin{cases} T_{p s_i}, & \ell(p s_i) > \ell(p),\\ h\,T_p + q_0\,T_{p s_i}, & \ell(p s_i) < \ell(p),\end{cases}$
@@ -112826,7 +112826,7 @@ It keeps the number of strands and does not map degree $k$ to degree $n - k$.
 
 \begin{proposition}[{The two-row Markov trace keeps both two-strand channels}]
   \label{prop:markov-trace-keeps-both-channels}
-  \blockannot[compiled]{prop:markov-trace-keeps-both-channels}{QOU.EightfoldWay.MarkovTraceKeepsBothChannels.markov_trace_keeps_both_channels}{quantum-observable-universe/appendix-standard-model/markov-trace-keeps-both-channels.md}
+  \blockannot[drafted]{prop:markov-trace-keeps-both-channels}{QOU.EightfoldWay.MarkovTraceKeepsBothChannels.markov_trace_keeps_both_channels}{quantum-observable-universe/appendix-standard-model/markov-trace-keeps-both-channels.md}
   \uses{prop:hecke-sign-channel-is-fermi}
 In $H_2(q) = \mathrm{span}\{1, \sigma\}$ with
 $\sigma^2 = (q - q^{-1})\sigma + 1$, let
@@ -113543,7 +113543,7 @@ Two facts bound what a proof must supply. First, the full twist alone gives no h
 
 \begin{proposition}[{A framing scalar does not remove the full twist}]
   \label{prop:scalar-does-not-remove-full-twist}
-  \blockannot[compiled]{prop:scalar-does-not-remove-full-twist}{QOU.EightfoldWay.MajoranaWritheDoesNotRemoveFullTwist.no_scalar_removes_full_twist}{quantum-observable-universe/appendix-standard-model/scalar-does-not-remove-full-twist.md}
+  \blockannot[drafted]{prop:scalar-does-not-remove-full-twist}{QOU.EightfoldWay.MajoranaWritheDoesNotRemoveFullTwist.no_scalar_removes_full_twist}{quantum-observable-universe/appendix-standard-model/scalar-does-not-remove-full-twist.md}
   \uses{conj:majorana-condensate-scale}
 \emph{Let $R$ be a commutative ring, $q \in R$ invertible and $c \in R$. If $c\,q^2 = 1$ and $c\,q^{-2} = 1$, then $q^4 = 1$.}
 
@@ -113554,9 +113554,9 @@ On the two eigenlines of $\sigma_1$ in the two-strand Hecke algebra the full twi
 \end{quote}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): A framing scalar does not remove the full twist}]
+\begin{proof}[{Proof: A framing scalar does not remove the full twist}]
   \label{prf:scalar-does-not-remove-full-twist}
-  \blockannot[compiled]{prf:scalar-does-not-remove-full-twist}{QOU.EightfoldWay.MajoranaWritheDoesNotRemoveFullTwist.no_scalar_removes_full_twist}{quantum-observable-universe/appendix-standard-model/scalar-does-not-remove-full-twist-proof.md}
+  \blockannot[drafted]{prf:scalar-does-not-remove-full-twist}{QOU.EightfoldWay.MajoranaWritheDoesNotRemoveFullTwist.no_scalar_removes_full_twist}{quantum-observable-universe/appendix-standard-model/scalar-does-not-remove-full-twist-proof.md}
   \uses{prop:scalar-does-not-remove-full-twist}
 One scalar would have to undo two different eigenvalues at once. From $c\,q^2 = 1$ the element $c$ is $q^{-2}$, and from $c\,q^{-2} = 1$ it is $q^{2}$. Hence $q^2 = q^{-2}$, and multiplying by $q^2$ gives $q^4 = 1$.
 \end{proof}
@@ -121545,7 +121545,7 @@ Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ & \hyperref[rem:
 \end{tabular}
 \end{adjustbox}
 
-\subparagraph{Volume II: Elements}\mbox{}\par
+\subparagraph{Volume II: The Standard Model and Matter}\mbox{}\par
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.182\linewidth}l>{\raggedright\arraybackslash}p{0.182\linewidth}}
