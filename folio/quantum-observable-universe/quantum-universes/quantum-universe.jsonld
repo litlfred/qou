@@ -14,23 +14,13 @@
   "kind": "definition",
   "title": "Quantum Universe",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
-    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2"
   ],
   "cites": [
-    "references/lawvere1963",
-    "references/toen-vaquie2009",
-    "references/vandaele1998",
-    "references/lyubashenko1995",
-    "references/bartlett-rudolph-spekkens2007",
-    "references/giacomini-castro-ruiz-brukner2019",
-    "references/vanrietvelde-hohn-giroud-castro-ruiz2020",
-    "references/pareigis1971",
-    "references/birkhoff1937",
-    "references/johnstone2002"
+    "references/joyal1993"
   ],
   "tags": [
     "category-theory",
@@ -39,7 +29,7 @@
   "defines": [
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.QuantumUniverse",
+  "leanRef": "qou:QOU.Core.FunctorialModels.ThreeAxiomUniverse",
   "text": "quantum-universe.md",
   "leanSource": "quantum-universe.lean",
   "provenance": "authored"

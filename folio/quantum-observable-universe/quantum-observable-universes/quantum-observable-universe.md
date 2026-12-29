@@ -9,5 +9,5 @@ Let $(\mathbf{C}, A, \tau)$ be a model of a :refterm[quantum universe]{#quantum-
 
 - **W0** *(Antiparticles)* Every object of $\mathcal{D}_R$ whose fibre is a finitely generated projective $R$-module has left and right duals.
 - **W1** *(Detectability)* If $\int_{A_R} ab = 0$ for every $b$, then $a = 0$.
-- **W2** *(Antisymmetry)* A crossing acts on the volume form $\pi \colon V \otimes V \twoheadrightarrow \Lambda^2 V \cong \mathbf{1}_R$ by $\pi \circ \beta_{V,V} = -s^{-1}\, \pi$, where the unit $s \in R$ is the twist of $V$, $\theta_V = s \cdot \mathrm{id}_V$.
+- **W2** *(Antisymmetry)* A crossing acts on the volume form $\pi \colon V \otimes V \twoheadrightarrow \Lambda^2 V \cong \mathbf{1}_R$ by $\pi \circ \beta_{V,V} = -s^{-1}\, \pi$, where the unit $s \in R$ is one turn of $V$ in time, $T_V = s \cdot \mathrm{id}_V$.
 - **W3** *(Chirality)* One strand carried once around another is not the identity: $\tau(\beta_{V_{\mathrm f},V_{\mathrm f}})^2 \neq \mathrm{id}$.

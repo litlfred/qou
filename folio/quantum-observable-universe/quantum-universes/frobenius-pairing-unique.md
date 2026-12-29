@@ -5,4 +5,4 @@ $$
   \qquad\text{for some } c \in R^{\times}.
 $$
 
-If moreover $\tau$ is faithful on morphisms $A \to \mathbf{1}$ (as it is on the observable quotient $\mathbf{C}_\tau$), then $\int_A^{(2)} = c \int_A^{(1)}$ with $c \in \mathrm{Aut}_{\mathbf{C}}(\mathbf{1}) \cong R^{\times}$, and the induced [Frobenius pairings](#def:frobenius-pairing) $\langle \cdot, \cdot \rangle_i = \int_A^{(i)} \circ \mu$ differ by the same scalar.
+If moreover $\tau$ is faithful on morphisms $A \to \mathbf{1}$ (as it is on the observable quotient $\mathbf{C}_\tau$), then $\int_A^{(2)} = c \int_A^{(1)}$ with $c \in \mathrm{Aut}_{\mathbf{C}}(\mathbf{1}) \cong R^{\times}$, and the induced [Frobenius pairings](#def:frobenius-pairing) $\int_A^{(i)} ab$ differ by the same scalar.
