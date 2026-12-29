@@ -2,6 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # Trace field equation in contact dimension 3: the algebraic core
@@ -58,16 +59,17 @@ theorem first_variation_integrand (κ R ρ a v : ℝ) :
     simpa using ((hasDerivAt_id (0 : ℝ)).mul_const v).const_add 1
   have hsq : HasDerivAt (fun ε : ℝ => (1 + ε * v) ^ 2) (2 * v) 0 := by
     have := hlin.pow 2
-    simpa using this
+    simpa [Pi.pow_def] using this
   have hεsq : HasDerivAt (fun ε : ℝ => 4 * ε ^ 2 * a) 0 0 := by
     have := ((hasDerivAt_pow 2 (0 : ℝ)).const_mul 4).mul_const a
     simpa using this
   have hinv : HasDerivAt (fun ε : ℝ => ((1 + ε * v) ^ 2)⁻¹) (-(2 * v)) 0 := by
     have h := hsq.inv (by simp)
-    simpa using h
+    simpa [Pi.inv_def] using h
   have hsum := ((hεsq.add (hsq.const_mul R)).const_mul κ⁻¹).add (hinv.const_mul ρ)
   unfold integrand
   convert hsum using 1
+  (try (funext y; first | rfl | (simp only [Function.comp_def, Pi.div_apply, Pi.sub_apply, Pi.add_apply, Pi.mul_apply, Pi.neg_apply, id]; done) | (simp [Function.comp_def]; done) | (simp [Function.comp_def]; ring)))
   ring
 
 /-- The first variation vanishes in every direction `v` iff `R = κ ρ`. -/
@@ -91,9 +93,10 @@ theorem homothety_deriv (κ A B : ℝ) :
   have hsq : HasDerivAt (fun l : ℝ => l ^ 2) 2 1 := by
     simpa using hasDerivAt_pow 2 (1 : ℝ)
   have hinv : HasDerivAt (fun l : ℝ => (l ^ 2)⁻¹) (-2) 1 := by
-    simpa using hsq.inv (by norm_num)
+    simpa [Pi.inv_def] using hsq.inv (by norm_num)
   have h := ((hsq.const_mul κ⁻¹).mul_const A).add (hinv.mul_const B)
   convert h using 1
+  (try (funext y; first | rfl | (simp only [Function.comp_def, Pi.div_apply, Pi.sub_apply, Pi.add_apply, Pi.mul_apply, Pi.neg_apply, id]; done) | (simp [Function.comp_def]; done) | (simp [Function.comp_def]; ring)))
   ring
 
 /-- The integrated trace equation: critical under homotheties iff `A = κ B`. -/

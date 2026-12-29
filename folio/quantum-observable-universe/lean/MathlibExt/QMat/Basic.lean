@@ -158,7 +158,7 @@ noncomputable def X (i : I) (j : J) : Alg R q qi I J := mk R q qi I J (FreeAlgeb
 theorem isQMat_X : IsQMat q qi (X R q qi : I → J → _) := fun i k j l => by
   have h : mk R q qi I J _ = mk R q qi I J _ :=
     RingQuot.mkAlgHom_rel R (Rel.rel (R := R) (q := q) (qi := qi) i k j l)
-  simpa only [map_add, map_smul, map_mul] using h
+  simp only [map_add, map_smul, map_mul] at h; exact h
 
 /-- The universal property. -/
 noncomputable def lift {Y : I → J → A} (h : IsQMat q qi Y) : Alg R q qi I J →ₐ[R] A :=

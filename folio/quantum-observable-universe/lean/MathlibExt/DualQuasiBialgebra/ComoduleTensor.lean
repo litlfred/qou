@@ -54,7 +54,6 @@ noncomputable def push (A : Coaction R C V) (g : C →ₗc[R] D) : Coaction R D 
           (TensorProduct.assoc R V C C (A.ρ v ⊗ₜ c))
       generalize A.ρ v = t
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
       | tmul a b => rfl
     refine (LinearMap.congr_fun h1 (A.ρ v)).trans ((congrArg _ (A.coassoc v)).trans ?_)
@@ -319,7 +318,6 @@ theorem covariant_lid : (tens Q (unitCoaction Q) A).Covariant A (TensorProduct.l
     (CoalgHom.id R H) := by
   intro t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul r v =>
     change A.ρ (r • v) = TensorProduct.map _ _ (TensorProduct.map LinearMap.id Q.mul.toLinearMap
@@ -327,7 +325,6 @@ theorem covariant_lid : (tens Q (unitCoaction Q) A).Covariant A (TensorProduct.l
     rw [map_smul]
     generalize A.ρ v = t
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, smul_add, ha, hb]
     | tmul a h =>
       change r • (a ⊗ₜ[R] h) = (r • a) ⊗ₜ[R] Q.mul (Q.one ⊗ₜ h)
@@ -337,7 +334,6 @@ theorem covariant_rid : (tens Q A (unitCoaction Q)).Covariant A (TensorProduct.r
     (CoalgHom.id R H) := by
   intro t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul v r =>
     change A.ρ (r • v) = TensorProduct.map _ _ (TensorProduct.map LinearMap.id Q.mul.toLinearMap
@@ -345,7 +341,6 @@ theorem covariant_rid : (tens Q A (unitCoaction Q)).Covariant A (TensorProduct.r
     rw [map_smul]
     generalize A.ρ v = t
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, smul_add, ha, hb]
     | tmul a h =>
       change r • (a ⊗ₜ[R] h) = (r • a) ⊗ₜ[R] Q.mul (h ⊗ₜ Q.one)
@@ -373,11 +368,9 @@ theorem triangle (t : (V ⊗[R] R) ⊗[R] W) :
   generalize A.ρ v = s
   generalize B.ρ w = t
   induction s with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, smul_add, ha, hb]
   | tmul a h =>
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
     | tmul b k =>
       change TensorProduct.map LinearMap.id (TensorProduct.lid R W).toLinearMap
@@ -407,7 +400,6 @@ theorem covariant_comm : (A.tensor B).Covariant (B.tensor A) (TensorProduct.comm
     (swap R H H) := by
   intro t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul v w =>
     change TensorProduct.tensorTensorTensorComm R W H V H (B.ρ w ⊗ₜ A.ρ v) =
@@ -415,11 +407,9 @@ theorem covariant_comm : (A.tensor B).Covariant (B.tensor A) (TensorProduct.comm
     generalize A.ρ v = s
     generalize B.ρ w = t
     induction s with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, TensorProduct.tmul_add, ha, hb]
     | tmul a h =>
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, TensorProduct.tmul_add, ha, hb]
       | tmul b k => rfl
 
@@ -478,15 +468,12 @@ theorem covariant_rotL : (A.tensor (B.tensor K)).Covariant (B.tensor (K.tensor A
             (s ⊗ₜ TensorProduct.tensorTensorTensorComm R W H U H (t ⊗ₜ r))) := by
     intro s t r
     induction s with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, TensorProduct.tmul_add, ha, hb]
     | tmul a h =>
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, TensorProduct.tmul_add, ha, hb]
       | tmul b k =>
         induction r with
-        | zero => simp
         | add a b ha hb =>
           simp only [map_add, TensorProduct.add_tmul, TensorProduct.tmul_add, ha, hb]
         | tmul c l => rfl

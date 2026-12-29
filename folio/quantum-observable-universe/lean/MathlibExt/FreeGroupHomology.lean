@@ -1,6 +1,9 @@
 import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The homology of a free group vanishes above degree 1
 
@@ -29,7 +32,7 @@ variable (Y : Type u) (A : Type u) [AddCommGroup A] [Module k A]
 variable (k G) in
 /-- The representation of `G` on finitely supported functions `Y × G → A`, by translation. -/
 noncomputable def translationRep : Rep k G :=
-  Rep.of (V := (Y × G) →₀ A)
+  Rep.of (X := (Y × G) →₀ A)
     { toFun := fun h => Finsupp.lmapDomain A k fun p => (p.1, h * p.2)
       map_one' := by ext; simp
       map_mul' := fun g h => by ext; simp [mul_assoc] }
@@ -177,7 +180,7 @@ theorem foxHom_of (x : X) : foxHom A (of x) = foxAut A x := FreeGroup.lift_apply
 theorem foxHom_inl (g : FreeGroup X) (v : (X × FreeGroup X) →₀ A) :
     foxHom A g (v, 0) = (tr A X g v, 0) := by
   induction g using FreeGroup.induction_on generalizing v with
-  | C1 => rw [map_one, tr_one]; rfl
+  | one => rw [map_one, tr_one]; rfl
   | of x => rw [foxHom_of]; simp [foxAut]
   | inv_of x _ =>
     rw [map_inv, foxHom_of]
@@ -188,7 +191,7 @@ theorem foxHom_inl (g : FreeGroup X) (v : (X × FreeGroup X) →₀ A) :
 theorem foxHom_snd (g : FreeGroup X) (p : ((X × FreeGroup X) →₀ A) × A) :
     (foxHom A g p).2 = A.ρ g p.2 := by
   induction g using FreeGroup.induction_on generalizing p with
-  | C1 => simp
+  | one => simp
   | of x => rw [foxHom_of]; simp [foxAut]
   | inv_of x _ =>
     rw [map_inv, foxHom_of]
@@ -227,7 +230,7 @@ theorem foxE_foxD (v : (X × FreeGroup X) →₀ A) : foxE A (foxD A v) = 0 := b
 theorem single_sub_mem (g h : FreeGroup X) (a : A) :
     single (PUnit.unit, h * g) a - single (PUnit.unit, h) (A.ρ g a) ∈ LinearMap.range (foxD A) := by
   induction g using FreeGroup.induction_on generalizing h a with
-  | C1 => simp
+  | one => simp
   | of x => exact ⟨single (x, h) (A.ρ (of x) a), by rw [foxD_single]; simp⟩
   | inv_of x _ =>
     refine ⟨-single (x, h * (of x)⁻¹) a, ?_⟩
@@ -257,12 +260,12 @@ noncomputable def foxComplex : ShortComplex (Rep k (FreeGroup X)) where
   X₁ := translationRep k (FreeGroup X) X A
   X₂ := translationRep k (FreeGroup X) PUnit.{u + 1} A
   X₃ := A
-  f := ⟨ModuleCat.ofHom (foxD A), fun g => by
-    refine ModuleCat.hom_ext (Finsupp.lhom_ext fun p a => ?_)
+  f := Rep.ofHom ⟨foxD A, fun g => by
+    refine Finsupp.lhom_ext fun p a => ?_
     change foxD A (tr A X g (single p a)) = tr A PUnit g (foxD A (single p a))
     rw [tr_single, foxD_single, foxD_single, map_sub, tr_single, tr_single, mul_assoc]⟩
-  g := ⟨ModuleCat.ofHom (foxE A), fun g => by
-    refine ModuleCat.hom_ext (Finsupp.lhom_ext fun p a => ?_)
+  g := ConcreteCategory.ofHom (C := Rep k (FreeGroup X)) ⟨foxE A, fun g => by
+    refine Finsupp.lhom_ext fun p a => ?_
     change foxE A (tr A PUnit g (single p a)) = A.ρ g (foxE A (single p a))
     rw [tr_single, foxE_single, foxE_single, map_mul]; rfl⟩
   zero := by

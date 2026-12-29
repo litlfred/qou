@@ -45,7 +45,7 @@ theorem Rig.comp_affine {r ρ : ℝ} {F : K → K} (hF : Rig ρ F) (a b : K)
       hasSum_sum_of_ne_finset_zero ?_
     · simpa [sum_range_succ] using this
     · intro j hj
-      have : 2 ≤ j := by simpa using hj
+      have : 2 ≤ j := by simp only [Finset.mem_range, not_lt] at hj; exact hj
       rw [if_neg (by omega), if_neg (by omega), zero_mul]
 
 end MathlibExt.ColemanPolylog

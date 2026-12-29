@@ -73,7 +73,7 @@ theorem phi12_not_isUnit_ground :
   have hg : IsUnit (g s) := by
     have : g s = 10 := by simp [g, hs]
     rw [this]
-    exact isUnit_of_mul_eq_one (10 : ZMod 13) 4 (by decide)
+    exact IsUnit.of_mul_eq_one (a := (10 : ZMod 13)) 4 (by decide)
   intro hu
   have hmap := hu.map (IsLocalization.Away.lift s hg)
   have hX : IsLocalization.Away.lift s hg

@@ -161,21 +161,21 @@ variable {R : Type*} [CommRing R]
 
 /-- The ring homomorphism `ℤ[ℤᵈ] → R` with `z^x ↦ q^ℓ(x)`. -/
 noncomputable def wt (q : Rˣ) (ℓ : (Fin d → ℤ) →+ ℤ) : AddMonoidAlgebra ℤ (Fin d → ℤ) →+* R :=
-  (AddMonoidAlgebra.lift ℤ (Fin d → ℤ) R
+  (AddMonoidAlgebra.lift ℤ R (Fin d → ℤ)
     { toFun := fun x => ((q ^ ℓ x.toAdd : Rˣ) : R)
       map_one' := by simp
       map_mul' := fun x y => by simp [zpow_add] }).toRingHom
 
 theorem wt_apply (q : Rˣ) (ℓ : (Fin d → ℤ) →+ ℤ) (N : AddMonoidAlgebra ℤ (Fin d → ℤ)) :
-    wt q ℓ N = ∑ x ∈ N.support, (N x : R) * ((q ^ ℓ x : Rˣ) : R) := by
-  show AddMonoidAlgebra.lift ℤ (Fin d → ℤ) R _ N = _
+    wt q ℓ N = ∑ x ∈ N.coeff.support, (N.coeff x : R) * ((q ^ ℓ x : Rˣ) : R) := by
+  show AddMonoidAlgebra.lift ℤ R (Fin d → ℤ) _ N = _
   rw [AddMonoidAlgebra.lift_apply, Finsupp.sum]
   refine sum_congr rfl fun x _ => ?_
   rw [zsmul_eq_mul]; rfl
 
 theorem wt_mon (q : Rˣ) (ℓ : (Fin d → ℤ) →+ ℤ) (x : Fin d → ℤ) :
     wt q ℓ (mon x) = ((q ^ ℓ x : Rˣ) : R) := by
-  show AddMonoidAlgebra.lift ℤ (Fin d → ℤ) R _ (AddMonoidAlgebra.single x 1) = _
+  show AddMonoidAlgebra.lift ℤ R (Fin d → ℤ) _ (AddMonoidAlgebra.single x 1) = _
   rw [AddMonoidAlgebra.lift_single, one_smul]; rfl
 
 /-- The weighted count `W(t) = Σ q^ℓ(x)` over the lattice points of `t P`. -/
@@ -190,11 +190,11 @@ theorem hasValue_weight [Nontrivial R] (hn : 0 < n) (s : Fin n → Fin d → ℤ
   have h1 : wt q ℓ (∑ x ∈ hfin.toFinset, mon x) = weight s ℓ q t := by
     rw [map_sum, sum_congr rfl fun x _ => wt_mon q ℓ x, weight,
       ← finsum_mem_coe_finset, Set.Finite.coe_toFinset]
-  have h2 : (fun x => (∑ y ∈ hfin.toFinset, mon y : AddMonoidAlgebra ℤ (Fin d → ℤ)) x) =
+  have h2 : (fun x => (∑ y ∈ hfin.toFinset, mon y : AddMonoidAlgebra ℤ (Fin d → ℤ)).coeff x) =
       ind (· ∈ latticePts s t) := by
     funext x
-    show (∑ y ∈ hfin.toFinset, Finsupp.single y (1 : ℤ)) x = _
-    rw [Finsupp.finset_sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
+    show (∑ y ∈ hfin.toFinset, Finsupp.single y (1 : ℤ) x) = _
     simp only [Finsupp.single_apply, sum_ite_eq']
     by_cases hx : x ∈ latticePts s t
     · rw [if_pos (hfin.mem_toFinset.2 hx), ind_of hx]
@@ -229,8 +229,8 @@ zonotope of these vectors, translated to the apex. -/
 theorem exists_denominator_at {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {i : Fin n}
     {g : Fin n → Fin d → ℤ} (hg : IsEdgeDirection s i g) (u : ℚ) :
     ∃ N : AddMonoidAlgebra ℤ (Fin d → ℤ),
-      act (∏ k ∈ nbrs s i, (1 - mon (g k))) (ind (· ∈ coneAt s i u)) = (fun x => N x) ∧
-        ∀ x, N x ≠ 0 → InZonotope (fun k => rat (g k)) (nbrs s i) (rat x - u • ratPts s i) := by
+      act (∏ k ∈ nbrs s i, (1 - mon (g k))) (ind (· ∈ coneAt s i u)) = (fun x => N.coeff x) ∧
+        ∀ x, N.coeff x ≠ 0 → InZonotope (fun k => rat (g k)) (nbrs s i) (rat x - u • ratPts s i) := by
   let E := nbrs s i
   let ε : Fin E.card ≃ E := E.equivFin.symm
   let w : Fin E.card → Fin d → ℚ := fun l => rat (g (ε l))
@@ -311,8 +311,8 @@ theorem exists_denominator_at {s : Fin n → Fin d → ℤ} (hs : IsVertexList s
 is supported in the zonotope of the edges. -/
 theorem exists_denominator {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) (i : Fin n) :
     ∃ N : AddMonoidAlgebra ℤ (Fin d → ℤ),
-      act (∏ k ∈ nbrs s i, (1 - mon (s k - s i))) (ind (· ∈ vertexCone s i)) = (fun x => N x) ∧
-        ∀ x, N x ≠ 0 → InZonotope (diff (ratPts s) i) (nbrs s i) (rat x) := by
+      act (∏ k ∈ nbrs s i, (1 - mon (s k - s i))) (ind (· ∈ vertexCone s i)) = (fun x => N.coeff x) ∧
+        ∀ x, N.coeff x ≠ 0 → InZonotope (diff (ratPts s) i) (nbrs s i) (rat x) := by
   have h := exists_denominator_at hs (isEdgeDirection_sub s i) 0
   have h1 : (fun k => rat (s k - s i)) = diff (ratPts s) i := funext fun k => map_sub _ _ _
   simpa only [coneAt_zero, zero_smul, sub_zero, h1] using h

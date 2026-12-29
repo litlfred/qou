@@ -128,7 +128,7 @@ theorem charge_phase_trivial (q : ℝˣ) (t : ℝ) (hq : (1 : ℝ) < (q : ℝ)) 
   · have ht6 : t ^ 6 = 1 := by
       have h2 : t ^ 2 ≠ 0 := by positivity
       have hm := congrArg (fun x => x * t ^ 2) h
-      simp only at hm
+      try simp only at hm
       rw [inv_mul_cancel₀ h2] at hm
       linear_combination hm
     have : (t - 1) * (t ^ 5 + t ^ 4 + t ^ 3 + t ^ 2 + t + 1) = 0 := by linear_combination ht6

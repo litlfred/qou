@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
 <title>Bring's Surface — Quaternionic Spectral Resolvents</title>
 <style>
 
@@ -992,11 +994,10 @@ window.addEventListener('resize', () => {
     else document.body.classList.remove('light');
     renderer.setClearColor(isLight ? 0xf0f4ff : 0x020710);
   }
-  var p = new URLSearchParams(location.search);
-  syncTheme(p.get('theme') === 'light');
-  window.addEventListener('message', function(e) {
-    if (e.data && e.data.type === 'folio-theme') syncTheme(e.data.theme === 'light');
-  });
+  // lib/qou-theme.js picks the scheme (?theme, the site switch, the OS) and
+  // announces changes, including a host's folio-theme message.
+  syncTheme(window.QouTheme ? QouTheme.get() === 'light' : new URLSearchParams(location.search).get('theme') === 'light');
+  window.addEventListener('qou-theme', function(e) { syncTheme(e.detail === 'light'); });
 })();
 </script>
 </body>

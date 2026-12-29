@@ -1,6 +1,9 @@
 import MathlibExt.AlternatingConfigurations
 import MathlibExt.AlternatingCoordinates
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Homology classes supported on a configuration
 
@@ -33,11 +36,11 @@ variable {K : Type u} [Group K] (f : K →* G) {n : ℕ} (q : ℕ)
 variable {X} in
 /-- The map `k → C_n`, `1 ↦ x`. -/
 def classHom {x : Fin n → V} (hx : x ∈ X.S n) (h : ∀ s, f s • x = x) :
-    Rep.trivial k K k ⟶ (Action.res _ f).obj (X.C k n) where
-  hom := ModuleCat.ofHom (LinearMap.toSpanSingleton k (X.chains k n) ⟨wedge k x, wedge_mem k hx⟩)
-  comm s := ModuleCat.hom_ext (LinearMap.ext_ring (Subtype.ext (by
+    Rep.trivial k K k ⟶ (Rep.resFunctor f).obj (X.C k n) :=
+  Rep.ofHom ⟨LinearMap.toSpanSingleton k (X.chains k n) ⟨wedge k x, wedge_mem k hx⟩,
+    fun s => (LinearMap.ext_ring (Subtype.ext (by
     change (1 : k) • wedge k x = rep k G V (f s) ((1 : k) • wedge k x)
-    rw [one_smul, rep_wedge, h s])))
+    rw [one_smul, rep_wedge, h s])))⟩
 
 variable {X} in
 /-- The map from the homology of a group that fixes the configuration `x`. -/
@@ -49,13 +52,12 @@ variable {X}
 
 /-- Two maps of coefficients along equal homomorphisms agree if they agree on `1`. -/
 theorem map_congr {C : Rep k G} {f f' : K →* G} (hf : f = f')
-    (φ : Rep.trivial k K k ⟶ (Action.res _ f).obj C) (φ' : Rep.trivial k K k ⟶ (Action.res _ f').obj C)
-    (h : (φ.hom.hom (1 : k) : C) = φ'.hom.hom (1 : k)) :
+    (φ : Rep.trivial k K k ⟶ (Rep.resFunctor f).obj C) (φ' : Rep.trivial k K k ⟶ (Rep.resFunctor f').obj C)
+    (h : (φ.hom (1 : k) : C) = φ'.hom (1 : k)) :
     groupHomology.map f φ q = groupHomology.map f' φ' q := by
   subst hf
   refine congrArg (groupHomology.map f · q) ?_
-  ext1
-  exact ModuleCat.hom_ext (LinearMap.ext_ring h)
+  exact Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext_ring h))
 
 theorem classOf_congr {f f' : K →* G} (hf : f = f') {x x' : Fin n → V} (hx' : x = x') (hx : x ∈ X.S n)
     (h : ∀ s, f s • x = x) (z) : classOf k f q hx h z =
@@ -95,7 +97,7 @@ theorem classOf_smul_of_commute [DecidableEq G] (g : G) (hg : ∀ s, g * f s = f
   have h'' : ∀ s, ((MulAut.conj g).toMonoidHom.comp f) s • g • x = g • x := by rw [e]; exact h'
   exact (classOf_congr k q e rfl _ h'' z).symm.trans (classOf_smul k f q g hx h h'' z)
 
-theorem map_neg' {C : Rep k G} (φ : Rep.trivial k K k ⟶ (Action.res _ f).obj C) :
+theorem map_neg' {C : Rep k G} (φ : Rep.trivial k K k ⟶ (Rep.resFunctor f).obj C) :
     groupHomology.map f (-φ) q = -groupHomology.map f φ q := by
   have h := map_smul_right f (-1 : k) φ q
   rwa [neg_smul, neg_smul, one_smul, one_smul] at h
@@ -105,17 +107,17 @@ theorem classOf_perm (σ : Equiv.Perm (Fin n)) {x : Fin n → V} (hx : x ∈ X.S
     (h' : ∀ s, f s • (x ∘ σ) = x ∘ σ) (z) :
     classOf k f q (X.perm_mem σ hx) h' z = Equiv.Perm.sign σ • classOf k f q hx h z := by
   have e : classHom k f (X.perm_mem σ hx) h' = Equiv.Perm.sign σ • classHom k f hx h := by
-    ext1
-    refine ModuleCat.hom_ext (LinearMap.ext_ring (Subtype.ext ?_))
+    refine Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext_ring (Subtype.ext ?_)))
     change (1 : k) • wedge k (x ∘ σ) = _
     rw [wedge_perm]
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs <;> rw [hs]
     · rw [one_smul, one_smul, one_smul]; exact (one_smul k (wedge k x)).symm
     · rw [Units.neg_smul, one_smul, one_smul, Units.neg_smul, one_smul]
       exact congrArg Neg.neg (one_smul k (wedge k x)).symm
-  rw [classOf, e]
+  unfold classOf
+  rw [e]
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs <;> rw [hs]
-  · rw [one_smul, one_smul]; rfl
+  · rw [one_smul, one_smul]
   · rw [Units.neg_smul, one_smul, Units.neg_smul, one_smul, map_neg']; rfl
 
 /-- **Classes that commute with an odd permutation of the configuration are zero.** -/
@@ -138,9 +140,9 @@ theorem classOf_eq_zero [DecidableEq G] (h2 : IsUnit (2 : k)) {x : Fin n → V} 
   rw [← one_smul k (classOf k f q hx h z), ← hc, mul_smul, e₄, smul_zero]
 
 theorem map_sum' {C : Rep k G} {ι : Type*} (s : Finset ι)
-    (φ : ι → (Rep.trivial k K k ⟶ (Action.res _ f).obj C)) :
+    (φ : ι → (Rep.trivial k K k ⟶ (Rep.resFunctor f).obj C)) :
     groupHomology.map f (∑ i ∈ s, φ i) q = ∑ i ∈ s, groupHomology.map f (φ i) q := by
-  let F : (Rep.trivial k K k ⟶ (Action.res _ f).obj C) →+ (groupHomology (Rep.trivial k K k) q ⟶ groupHomology C q) :=
+  let F : (Rep.trivial k K k ⟶ (Rep.resFunctor f).obj C) →+ (groupHomology (Rep.trivial k K k) q ⟶ groupHomology C q) :=
     AddMonoidHom.mk' (groupHomology.map f · q) fun a b => map_add_right f a b q
   exact map_sum F φ s
 
@@ -161,8 +163,8 @@ theorem bd_classOf {x : Fin (n + 1) → V} (hx : x ∈ X.S (n + 1)) (h : ∀ s, 
     rw [ModuleCat.hom_sum, LinearMap.sum_apply]
     rfl
   refine Eq.trans (congrArg (fun φ => φ.hom z) ((map_congr k (C := X.C k n) q rfl _ _ ?_).trans e₂)) e₃
-  let F : (Rep.trivial k K k ⟶ (Action.res _ f).obj (X.C k n)) →+ X.chains k n :=
-    AddMonoidHom.mk' (fun φ => φ.hom.hom (1 : k)) fun a b => rfl
+  let F : (Rep.trivial k K k ⟶ (Rep.resFunctor f).obj (X.C k n)) →+ X.chains k n :=
+    AddMonoidHom.mk' (fun φ => φ.hom (1 : k)) fun a b => rfl
   refine Eq.trans ?_ (map_sum F _ _).symm
   refine Subtype.ext ?_
   rw [Submodule.coe_sum]

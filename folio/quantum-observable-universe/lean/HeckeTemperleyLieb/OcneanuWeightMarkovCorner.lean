@@ -93,7 +93,7 @@ open GenericParameter (rzpow)
 theorem isUnit_one_sub_of_mul_eq_one {x y : R} (hxy : x * y = 1) (h : IsUnit (1 - y)) :
     IsUnit (1 - x) := by
   have e : 1 - x = -(x * (1 - y)) := by linear_combination -hxy
-  rw [e]; exact ((isUnit_of_mul_eq_one x y hxy).mul h).neg
+  rw [e]; exact ((IsUnit.of_mul_eq_one (a := x) y hxy).mul h).neg
 
 /-- The pole `1 - q^{-2}` of `a(1)` is a unit when `1 - q²` is. -/
 theorem isUnit_one_sub_rzpow_neg_two {q : R} (hq : IsUnit q) (h : IsUnit (1 - q ^ 2)) :

@@ -154,7 +154,7 @@ theorem triangular_solve_order3_unique {α a0 a1 a2 a3 : ℚ}
     a1 = heatKernelHabiroCoeff α 1 ∧
     a2 = heatKernelHabiroCoeff α 2 ∧
     a3 = heatKernelHabiroCoeff α 3 := by
-  dsimp only [heatKernelHabiroCoeff]
+  simp only [heatKernelHabiroCoeff]
   refine ⟨h0, h1, ?_, ?_⟩
   · linarith
   · linarith
@@ -244,7 +244,7 @@ section DividedPowerHeatKernel
 series `hI.exp α = Σ_{m ≥ 0} γ_m(α) X^m` (replacing `c_m = α^m / m!`) solves `F' = α · F`. -/
 theorem dp_heatKernel_exp_ode {A : Type*} [CommRing A] {I : Ideal A}
     (hI : DividedPowers I) {α : A} (hα : α ∈ I) :
-    PowerSeries.derivative A (hI.exp α) = PowerSeries.C α * hI.exp α :=
+    PowerSeries.derivative (hI.exp α) = PowerSeries.C α * hI.exp α :=
   DividedPowers.derivative_exp hI hα
 
 /-- **`2`-Cleared `[CommRing A]` Quadratic Habiro Jet Remainder (`dp_heatKernel_quadratic_jet_remainder`):**
@@ -281,8 +281,7 @@ theorem dp_heatKernel_coeffs_specialize_rat (α : ℚ) :
       (α ^ 2 / 2) / 2 = heatKernelHabiroCoeff α 2 ∧
       (2 * (α ^ 3 / 6) + α ^ 2 / 2) / 12 = heatKernelHabiroCoeff α 3 ∧
       (4 * (α ^ 4 / 24) + 6 * (α ^ 3 / 6) + 3 * (α ^ 2 / 2)) / 96 = heatKernelHabiroCoeff α 4 := by
-  unfold heatKernelHabiroCoeff
-  refine ⟨rfl, rfl, by ring, by ring, by ring⟩
+  refine ⟨rfl, rfl, ?_, ?_, ?_⟩ <;> simp only [heatKernelHabiroCoeff] <;> ring
 
 end DividedPowerHeatKernel
 

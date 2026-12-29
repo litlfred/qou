@@ -138,7 +138,8 @@ theorem subsingleton_pi {n : ℕ} (h : m ≠ n + 1) : Subsingleton (KanPi (1 : (
       have h₄ : a ∈ (KanPi.boundary (coboundary A (m + 1)) (1 : (Coch A (m + 1)) _⦋0⦌) n).ker := Subsingleton.elim _ _
       rw [exact_boundary_left] at h₄
       obtain ⟨c, rfl⟩ := h₄
-      rw [Subsingleton.elim c 1, map_one]
+      rw [Subsingleton.elim c 1]
+      exact map_one (KanPi.map (coboundary A (m + 1)) (1 : (Coch A (m + 1)) _⦋0⦌) (n + 1))
     rw [h₃ a, h₃ b]
 
 end EM

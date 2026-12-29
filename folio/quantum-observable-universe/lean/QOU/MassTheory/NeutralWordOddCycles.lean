@@ -1,5 +1,5 @@
 import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic

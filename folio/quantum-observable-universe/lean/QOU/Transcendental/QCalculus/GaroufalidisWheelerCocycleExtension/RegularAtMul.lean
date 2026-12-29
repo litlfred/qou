@@ -29,7 +29,7 @@ theorem regularAt_mul [Mul A] [Fintype ι] {entry : ι → ι → A → ℂ}
     intro f z h
     refine Finset.cons_induction_on (motive := fun s => MeromorphicAt (fun w => ∑ l ∈ s, f l w) z)
       Finset.univ (by simpa using MeromorphicAt.const (0 : ℂ) z) fun a s ha ih => ?_
-    simpa only [Finset.sum_cons] using (h a).add ih
+    simpa only [Finset.sum_cons, Pi.add_def] using (h a).add ih
   simp only [RegularAt, hentry]
   exact ⟨fun h i k => Finset.analyticAt_fun_sum _ fun l _ => (hF.1 h i l).mul (hG.1 h l k),
     fun h i k => sum fun l => (hF.2 h i l).mul (hG.2 h l k)⟩

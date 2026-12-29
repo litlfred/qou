@@ -20,7 +20,7 @@ lemma exists_cutoff {F : E → E} (hF : ContDiff ℝ 1 F) {R : ℝ} (hR : 0 < R)
   let f : ContDiffBump (0 : E) := ⟨R, R + 1, hR, by linarith⟩
   have hc : HasCompactSupport (fun x => f x • F x) := f.hasCompactSupport.smul_right
   have hd : ContDiff ℝ 1 (fun x => f x • F x) := f.contDiff.smul hF
-  refine ⟨fun x => f x • F x, hd.lipschitzWith_of_hasCompactSupport hc le_rfl, ?_, ?_,
+  refine ⟨fun x => f x • F x, hd.lipschitzWith_of_hasCompactSupport hc one_ne_zero, ?_, ?_,
     fun x => ⟨f x, f.nonneg, rfl⟩⟩
   · obtain ⟨C, hC⟩ := hc.exists_bound_of_continuous hd.continuous
     exact ⟨⟨max C 0, le_max_right _ _⟩, fun x => (hC x).trans (le_max_left _ _)⟩

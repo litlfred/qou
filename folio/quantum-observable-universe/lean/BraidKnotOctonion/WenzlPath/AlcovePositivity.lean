@@ -106,7 +106,7 @@ theorem ustar_smul (r : L) (x : Hecke L q qi n) :
   rfl
 
 theorem ustar_σ (i : Fin n) : ustar hqi hs n (Hecke.σ L q qi n i) = sinv n i := by
-  rw [ustar, heckeMap_σ, ustarOp, Hecke.lift_σ, MulOpposite.unop_op]
+  rw [ustar, heckeMap_σ, ustarOp]; erw [Hecke.lift_σ]; rw [MulOpposite.unop_op]
 
 /-- `e_i⋆ = e_i`. -/
 theorem ustar_projGen (h2 : IsUnit (1 + q ^ 2)) (i : Fin n) :
@@ -309,7 +309,7 @@ theorem mul_nonneg_of_star {a b : L} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b
   induction ha using AddSubmonoid.closure_induction with
   | mem x hx =>
     obtain ⟨y, rfl⟩ := hx
-    have := conjugate_nonneg hb y
+    have := star_left_conjugate_nonneg hb y
     rwa [mul_right_comm] at this
   | zero => rw [zero_mul]
   | add x y _ _ hx hy => rw [add_mul]; exact add_nonneg hx hy
@@ -317,7 +317,7 @@ theorem mul_nonneg_of_star {a b : L} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b
 theorem inverse_nonneg_of_star {a : L} (ha : 0 ≤ a) : 0 ≤ Ring.inverse a := by
   by_cases hu : IsUnit a
   · have h1 := Ring.mul_inverse_cancel _ hu
-    have h2 := conjugate_nonneg ha (Ring.inverse a)
+    have h2 := star_left_conjugate_nonneg ha (Ring.inverse a)
     have h3 : star (Ring.inverse a) = Ring.inverse a := by
       have h4 := congrArg star h1
       rw [star_mul', (IsSelfAdjoint.of_nonneg ha).star_eq, star_one, ← h1] at h4
@@ -415,7 +415,7 @@ theorem alcTr_nonneg (x : Hecke L (u : L) ((u⁻¹ : Lˣ) : L) m) :
   rw [alcTr_mul_ustar hu h hs hs1 hs2]
   refine sum_nonneg fun w _ => sum_nonneg fun v _ => ?_
   rw [← mul_assoc, mul_comm (wt e k u w)]
-  exact conjugate_nonneg' (wt_nonneg h hp hk hke w) _
+  exact star_right_conjugate_nonneg (wt_nonneg h hp hk hke w) _
 
 include hs1 hs2 hp hk hke in
 /-- **The null space of the trace is the kernel of `π^{(k,e)}`.** -/
@@ -423,7 +423,7 @@ theorem alcTr_null_iff [NoZeroDivisors L] (x : Hecke L (u : L) ((u⁻¹ : Lˣ) :
     alcTr k h hs m (x * ustar u.mul_inv hu m x) = 0 ↔ piRep k h hs m x = 0 := by
   have hnn : ∀ (w : Path e k (m + 1)) (z : L), 0 ≤ wt e k u w * (z * star z) := fun w z => by
     rw [← mul_assoc, mul_comm (wt e k u w)]
-    exact conjugate_nonneg' (wt_nonneg h hp hk hke w) _
+    exact star_right_conjugate_nonneg (wt_nonneg h hp hk hke w) _
   rw [alcTr_mul_ustar hu h hs hs1 hs2,
     sum_eq_zero_iff_of_nonneg fun w _ => sum_nonneg fun v _ => hnn _ _]
   constructor

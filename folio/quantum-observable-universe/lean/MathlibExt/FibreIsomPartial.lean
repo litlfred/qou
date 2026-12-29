@@ -97,7 +97,6 @@ theorem Good.tensor (hc : ∀ a b : Iso F G, a * b = b * a) {X Y : C} (hX : Good
   · intro χ z
     obtain ⟨z, rfl⟩ := (G.mu X Y).surjective z
     induction z with
-    | zero => simp
     | add a b ha hb => rw [map_add, map_add]; exact D.add_mem ha hb
     | tmul x y =>
       rw [dual_eq_sum χ]
@@ -112,7 +111,6 @@ theorem Good.tensor (hc : ∀ a b : Iso F G, a * b = b * a) {X Y : C} (hX : Good
         (fun p => dtens X Y (F.e' X p.1) (F.e' Y p.2)) (fun z => by
           obtain ⟨z, rfl⟩ := (F.mu X Y).surjective z
           induction z with
-          | zero => simp
           | add u v hu hv => simp only [map_add, add_smul, Finset.sum_add_distrib, hu, hv]
           | tmul x y =>
             simp only [dtens_mu, ← map_smul, ← map_sum]
@@ -125,7 +123,6 @@ theorem Good.tensor (hc : ∀ a b : Iso F G, a * b = b * a) {X Y : C} (hX : Good
           (F.mu X Y).symm.toLinearMap) (dtens X Y a b) (fun x => by
           obtain ⟨x, rfl⟩ := (G.mu X Y).surjective x
           induction x with
-          | zero => simp
           | add u v hu hv => simp only [map_add, mul_add, add_smul, Finset.sum_add_distrib, hu, hv]
           | tmul x y =>
             simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
@@ -144,7 +141,6 @@ theorem Good.tensor (hc : ∀ a b : Iso F G, a * b = b * a) {X Y : C} (hX : Good
     simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, icl_apply, ← key]
     refine D.sum_mem fun i _ => D.sum_mem fun j _ => D.smul_mem ?_ _
     induction z with
-    | zero => simp
     | add a b ha hb => rw [map_add, map_add]; exact D.add_mem ha hb
     | tmul x y => exact D.mul_mem (hX.2 _ _) (hY.2 _ _)
 
@@ -165,7 +161,6 @@ theorem Good.dual (hc : ∀ a b : Iso F G, a * b = b * a) {X : C} (hX : Good D X
           (FibreCoend.pair X Xᘁ ζ) (TensorProduct.rid R _ (ψ.lTensor _ k)) =
             ψ (TensorProduct.lid R _ ((FibreCoend.pair X Xᘁ ζ).rTensor _ k)) := fun k => by
         induction k with
-        | zero => simp
         | add a b ha hb => simp only [map_add, ha, hb]
         | tmul a b => simp [mul_comm]
       rw [LinearMap.flip_apply, LinearMap.comp_id, key, zigzag_right]
@@ -178,7 +173,6 @@ theorem Good.dual (hc : ∀ a b : Iso F G, a * b = b * a) {X : C} (hX : Good D X
           (FibreCoend.pair X Xᘁ ζ) (TensorProduct.rid R _ (φ.lTensor _ k)) =
             φ (TensorProduct.lid R _ ((FibreCoend.pair X Xᘁ ζ).rTensor _ k)) := fun k => by
         induction k with
-        | zero => simp
         | add a b ha hb => simp only [map_add, ha, hb]
         | tmul a b => simp [mul_comm]
       rw [key, zigzag_right]

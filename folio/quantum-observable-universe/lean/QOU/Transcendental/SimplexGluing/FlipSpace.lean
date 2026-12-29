@@ -186,7 +186,7 @@ theorem Flip.exists_homeomorph {T T' Z : Type*} [Finite T] [TopologicalSpace Z]
     obtain ⟨z, hz⟩ := (hbF (pt (G.comap ι) s p)).2 ⟨s, f, p, hs, hp, rfl⟩
     have := a5 z fun q hq hq0 hbq => (hout z).1 ⟨q, hq, hq0, hbq⟩
       (.inl ⟨(s, f), ⟨hs, fun e => e.elim h2 h3⟩, p, hp, hz.symm⟩)
-    dsimp only at this
+    (try dsimp only at this)
     rwa [← hb, hz, hip] at this
   have top : ∀ p p' : Point (Fin 4) ℝ 2, (p.coord (α 0) = 0 ∨ p.coord (α 1) = 0) →
       p.coord (α 1) + p.coord (α 2) = p'.coord (α 1) + p'.coord (α 2) →
