@@ -89,11 +89,13 @@ theorem toPoly_ι (v : Fin 2 → R) :
     toPoly (mk R (detCoform R) (TensorAlgebra.ι R v)) = lin v := by
   rw [toPoly_mk, TensorAlgebra.lift_ι_apply]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The polynomials map to the vacuum algebra. -/
 noncomputable def ofPoly : MvPolynomial (Fin 2) R →ₐ[R] Vac R (detCoform R) :=
   letI := vacDetCommRing R
   MvPolynomial.aeval fun i : Fin 2 => mk R (detCoform R) (TensorAlgebra.ι R (e R i))
 
+set_option backward.isDefEq.respectTransparency false in
 theorem ofPoly_X (i : Fin 2) :
     ofPoly (MvPolynomial.X i) = mk R (detCoform R) (TensorAlgebra.ι R (e R i)) := by
   letI := vacDetCommRing R
@@ -137,7 +139,7 @@ theorem coeffs_injective (k : ℕ) : Function.Injective (coeffs (R := R) k) := b
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro c hc
   funext j
-  have h := congrArg (MvPolynomial.coeff (expo k j)) hc
+  have h := congrArg (fun p : MvPolynomial (Fin 2) R => p.coeff (expo k j)) hc
   rw [coeffs_apply, MvPolynomial.coeff_sum, Finset.sum_eq_single j] at h
   · simpa [mono_eq, MvPolynomial.coeff_smul] using h
   · intro i _ hij
@@ -163,7 +165,7 @@ theorem coeffs_range (k : ℕ) :
     have hd := hP (MvPolynomial.mem_support_iff.1 hm)
     rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ (by simp), Fin.sum_univ_two] at hd
     simp only [Pi.one_apply, smul_eq_mul, mul_one] at hd
-    refine ⟨Pi.single ⟨m 1, by omega⟩ (MvPolynomial.coeff m P), ?_⟩
+    refine ⟨Pi.single ⟨m 1, by omega⟩ (P.coeff m), ?_⟩
     have hm' : expo k (m 1) = m := by
       ext i; fin_cases i
       · change expo k (m 1) 0 = m 0; rw [expo_zero]; omega
