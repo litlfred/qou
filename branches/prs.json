@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T19:13:06Z",
- "generatedBy": "preview-index.yml run 52593115080",
+ "generatedAt": "2026-12-29T19:24:56Z",
+ "generatedBy": "preview-index.yml run 52595786784",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,80 @@
  },
  "prs": [
   {
+   "number": 21593,
+   "title": "Pairing staggering from back-scatter and coframe action (results, scope a)",
+   "stage": "ready",
+   "labels": [],
+   "head": "bc9277ea6e5500a2dfa186a463116d3bcf3589b5",
+   "branch": "claude/project-thread-v5ngsy",
+   "updatedAt": "2026-12-29T19:24:15Z",
+   "createdAt": "2026-12-29T19:07:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXTWsFp8iPtA6M7vUMsxkhQ"
+   }
+  },
+  {
+   "number": 21581,
+   "title": "Lamb real-state moment K evaluated exactly (qou-l5re)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "aac40f538e25398b6b6ad06c1d8d1ab807d8ea16",
+   "branch": "claude/lamb-moment-exact-1798568335",
+   "updatedAt": "2026-12-29T19:20:42Z",
+   "createdAt": "2026-12-29T18:38:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21597,
+   "title": "Isospin: the bond's q is q-isospin; q-Casimir in the bonds (slope not derived)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9d6a45436f2497f47e82c8e8622a126af9cd8d22",
+   "branch": "claude/project-thread-n41bs2",
+   "updatedAt": "2026-12-29T19:20:28Z",
+   "createdAt": "2026-12-29T19:14:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRYBFo8uDMWfqtuSGubR14H"
+   }
+  },
+  {
+   "number": 21572,
+   "title": "Three Noether axioms and strands of degree k",
+   "stage": "draft",
+   "labels": [],
+   "head": "23147bd0030693def68f47a8a5f9ff71875dac31",
+   "branch": "claude/strands-of-degree-k-2026-12-29",
+   "updatedAt": "2026-12-29T19:16:35Z",
+   "createdAt": "2026-12-29T18:10:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
+   }
+  },
+  {
+   "number": 21575,
+   "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
+   "stage": "draft",
+   "labels": [],
+   "head": "8f3e1a0d2a80bd051cdff746e742aa18f179ed51",
+   "branch": "claude/ew-pdg2024-sweep-2026-12-29",
+   "updatedAt": "2026-12-29T19:15:02Z",
+   "createdAt": "2026-12-29T18:22:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
+  {
    "number": 21579,
    "title": "The volume form as a stationary action",
    "stage": "draft",
@@ -155,51 +229,6 @@
    }
   },
   {
-   "number": 21593,
-   "title": "Pairing staggering from back-scatter and coframe action (results, scope a)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1c561696241b97529cad770a42cdd34a97c25150",
-   "branch": "claude/project-thread-v5ngsy",
-   "updatedAt": "2026-12-29T19:10:33Z",
-   "createdAt": "2026-12-29T19:07:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXTWsFp8iPtA6M7vUMsxkhQ"
-   }
-  },
-  {
-   "number": 21590,
-   "title": "Volume I move, step 1: cut unused links, state two bundle definitions for localized knots",
-   "stage": "ready",
-   "labels": [],
-   "head": "e7956508182569588cac0af1aecaafeb09552472",
-   "branch": "claude/five-chapters-cut-links-2026-12-29",
-   "updatedAt": "2026-12-29T19:05:59Z",
-   "createdAt": "2026-12-29T19:05:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMC7pjtPu4BsHyxGdBJ8FDgh"
-   }
-  },
-  {
-   "number": 21572,
-   "title": "Three Noether axioms and strands of degree k",
-   "stage": "draft",
-   "labels": [],
-   "head": "4b39f6f368562b0cb583cc70ded46082fc2793b8",
-   "branch": "claude/strands-of-degree-k-2026-12-29",
-   "updatedAt": "2026-12-29T19:05:35Z",
-   "createdAt": "2026-12-29T18:10:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
-   }
-  },
-  {
    "number": 21585,
    "title": "beans: qou-nurv, tick the merged neutrino page fixes",
    "stage": "ready",
@@ -212,21 +241,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
-   }
-  },
-  {
-   "number": 21575,
-   "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8f3e1a0d2a80bd051cdff746e742aa18f179ed51",
-   "branch": "claude/ew-pdg2024-sweep-2026-12-29",
-   "updatedAt": "2026-12-29T18:51:24Z",
-   "createdAt": "2026-12-29T18:22:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
    }
   },
   {
@@ -243,18 +257,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPzPaANN1kddmU7Gn3L1xAQ"
    }
-  },
-  {
-   "number": 21581,
-   "title": "Lamb real-state moment K evaluated exactly (qou-l5re)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4570a615fcf3c11cb49bc9c585e4050bc1f8d405",
-   "branch": "claude/lamb-moment-exact-1798568335",
-   "updatedAt": "2026-12-29T18:38:39Z",
-   "createdAt": "2026-12-29T18:38:39Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21346,
