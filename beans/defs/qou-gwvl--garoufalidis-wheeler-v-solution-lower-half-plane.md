@@ -2,14 +2,14 @@
 # qou-gwvl
 $schema: bean/1.0.0
 title: Garoufalidis-Wheeler Theorem 1.4 for |q| > 1 - the cocycles of U and V are equal
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T05:13:20Z
-updated_at: 2026-12-24T05:13:20Z
+updated_at: 2026-12-29T10:18:06Z
 parent: qou-5vkl
 ---
 
@@ -27,7 +27,7 @@ Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), sess
 
 ## Done when
 - [x] A theorem without `sorry` or new axioms: one function extends the four cocycles (U with weights (0, 1, ..., 1) above and (0, -1, ..., -1) below the axis, V with weight 0 on both sides), each on its own domain, for every gamma. This is `modular_both_solutions`; it replaces the first aim, the equality on the common domain, which the second reader showed to be too weak.
-- [ ] Merged (issue #18731; stacked on #18725).
+- [x] Merged (issue #18731; stacked on #18725): PR #18736, 2026-12-27T01:28:43Z.
 
 ## Second reader, 2026-12-24
 
@@ -60,3 +60,6 @@ Limits to state next to the theorem:
 Signed: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #18736.
+
+## 2026-12-29T10:18Z completed (thread "Drain stability beans, slice 3 of 5")
+PR #18736 merged on the owner's card (merged_at 2026-12-27T01:28:43Z). Every Done-when item is met; the results are proved theorems with standard axioms only, so no open conjecture rides on this bean.

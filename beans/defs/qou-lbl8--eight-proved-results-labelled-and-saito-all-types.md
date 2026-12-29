@@ -2,14 +2,14 @@
 # qou-lbl8
 $schema: bean/1.0.0
 title: 'Eight fully proved cited results get their label; Saito (Theorem 2.12) for every simple type'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-26T18:20:56Z
-updated_at: 2026-12-26T18:20:56Z
+updated_at: 2026-12-29T10:18:06Z
 parent: qou-5vkl
 ---
 
@@ -43,3 +43,6 @@ Signed, the Lean statement covers the whole printed statement:
 With this all nine statements are signed.
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20290.
+
+## 2026-12-29T10:18Z completed (thread "Drain stability beans, slice 3 of 5")
+PR #20290 merged on the owner's card (merged_at 2026-12-27T01:28:40Z). Every Done-when item is met; the results are proved theorems with standard axioms only, so no open conjecture rides on this bean.
