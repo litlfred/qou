@@ -42,7 +42,7 @@ The coefficients are `p_m = (-1)^m κ_m(0)/m!`. Both statements hold for every `
 - **The ratio formula:** the exact right side is as uniform as the response itself, but taking absolute values term by term is not. For `N` independent copies of the 3x3 lattice, with the background in one of them, the response does not change, while the size bound (n = 2, t = 0.1, relative to P(0)) grows: 2.29e-3, 2.95e-3, 3.63e-3 for N = 1, 2, 3.
 - **The cumulant formula:** independent parts drop out exactly, at every order (Lean: `kap_independent`). This is the form in which to look for a uniform bound.
 - **What is proved.** For n = 1 and spinless strands, with one-loop value `X`: `-X ≤ P - X ≤ 0` in every volume (upper side in Lean, PR 21611).
-- **Open.** For n ≥ 2 a bound on the cumulant uniform in the volume. Independence is exact only for separate parts; the photon has long range and couples all of them, so a linked-cluster estimate is needed. A route to try, not carried out: for spinless strands with `t` times the one-loop bound below 1 the averaged measure is uniformly log-concave, and covariance estimates for such measures do not see the volume.
+- **n = 2** is settled in `2026-12-29-fine-structure-uniform-bound.md`: a bound uniform in the volume, for `t` below an explicit threshold. For n ≥ 3 it is open.
 
 ## 5. Test on exactly solved lattices
 
