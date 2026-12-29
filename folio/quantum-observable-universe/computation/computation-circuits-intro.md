@@ -1,0 +1,7 @@
+A braid word can be read as a program: the crossings are its steps and the trace is its output. This section asks what such programs compute, what they cost, and what they leave undecided.
+
+The ordinary gates come first. [Toffoli circuits](#prop:toffoli-circuits-reversible-functions) compute every reversible function of finitely many bits, and with the Hadamard gate they are [universal for quantum computation](#prop:toffoli-hadamard-universality). Braids reach the same power at roots of unity, where their [images are dense](#prop:flw-jones-wenzl-density) in the unitary groups of the Jones--Wenzl blocks.
+
+At real $q$ the picture is different. A [three-strand braid](#prop:toffoli-transfer-matrix) with two controls and a target has explicit flip amplitudes, but it is [not a Toffoli gate](#prop:flip-amplitude-and-part), not even with the help of [inactive extra strands](#prop:controlled-flip-inactive-pairs). It is still [stable](#prop:toffoli-lp-stability) in the sense of linear programming for every $q > 1$.
+
+The remaining results concern size. The trace of a braid of bounded width costs [linear time](#prop:bounded-width-trace-cost). Gates applied on a lattice give a [reversible automaton](#prop:q-game-of-life), and [graded completeness](#thm:graded-observational-completeness-and-inner-outer-ca) says what an observer inside such an automaton can decide at each finite accuracy. A [conjecture](#conj:quantum-computational-universality) closes the section: that real $q$ and roots of unity are joined by a descent.

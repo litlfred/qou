@@ -227,8 +227,6 @@ export default chapter({
       label: "sec:aether-computation",
       blocks: [
         "aether-computation-intro",
-        "toffoli-hadamard-universality",
-        "flw-jones-wenzl-density",
         "skein-turing-machine",
         "jvw-tractable-orders",
         "jvw-tractable-orders-proof",

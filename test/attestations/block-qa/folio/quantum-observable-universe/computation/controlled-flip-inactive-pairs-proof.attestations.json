@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/computation/controlled-flip-inactive-pairs-proof",
+    "path": "folio/quantum-observable-universe/computation/controlled-flip-inactive-pairs-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "20fe4d1aae78",
+          "ts": "4a88e2b67c8e",
+          "lean": "969ba646c1e4",
+          "lean_statement": "220511e7479a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "51a755ae94dce3087b9cd836eceda50326a95ab9",
+        "evidence": "Compared with ToffoliExtraStrands.lean, compiled with Lean 4.24.0. Braids: sums, scalars and products of neighbouring crossings on m+3 strands. lower is F, act_lower its commutation with braids, pair_crossing the factor -1/q, Inactive.killed the step Fa = 0, no_controlled_flip the contradiction, no_controlled_flip_inactive the statement. Axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

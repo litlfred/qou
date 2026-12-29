@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/computation/controlled-flip-inactive-pairs",
+    "path": "folio/quantum-observable-universe/computation/controlled-flip-inactive-pairs"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5e91fab9d46e",
+          "ts": "4370d6d3ef00",
+          "lean": "969ba646c1e4",
+          "lean_statement": "220511e7479a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "51a755ae94dce3087b9cd836eceda50326a95ab9",
+        "evidence": "Compared with ToffoliExtraStrands.lean, compiled with Lean 4.24.0. Braids: sums, scalars and products of neighbouring crossings on m+3 strands. lower is F, act_lower its commutation with braids, pair_crossing the factor -1/q, Inactive.killed the step Fa = 0, no_controlled_flip the contradiction, no_controlled_flip_inactive the statement. Axioms: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "339db4bb35b1",
+          "ts": "4477185f7c4a",
+          "lean": "969ba646c1e4",
+          "lean_statement": "220511e7479a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "507e97af8ad9f5517aabad435c55550244e1b7a5",
+        "evidence": "Read against no_controlled_flip_inactive: any m extra strands, q invertible, X in the span of products of crossings, extra strands in inactive pairs and strands of type 0. The conclusion that X is not a controlled flip is the same. Only the names of the two types changed."
+      }
+    ]
+  }
+}

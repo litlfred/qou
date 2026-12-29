@@ -7,3 +7,5 @@ In normal form a trace is a sum over the blocks of the algebra, and each block h
 The level of each braid still leaves a choice among braids. [Confinement as an optimisation problem](#sec:computation-optimisation) treats the choice as a linear and then a [semidefinite program](#prop:confinement-sdp). The programs do not single out one braid; their use is the dual, whose [prices](#prop:lp-dual-stability) certify an optimum exactly.
 
 [Binding blocks together](#sec:computation-binding-blocks) goes from one braid to several. A [projector](#prop:assembly-projector-exists) glues their strands, and a [cheapest assembly](#prop:nuclear-chamber-groebner-basis) of given totals is again a normal form, now of a monomial.
+
+[Circuits, decidability and cost](#sec:computation-circuits) treats a braid as a program. At roots of unity braids are [universal](#prop:flw-jones-wenzl-density); at real $q$ the natural three-strand gate is [not a Toffoli gate](#prop:flip-amplitude-and-part), and a braid of bounded width has a trace of [linear cost](#prop:bounded-width-trace-cost).
