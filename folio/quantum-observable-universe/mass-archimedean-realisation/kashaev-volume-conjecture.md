@@ -11,8 +11,10 @@ $$
   J_N(K)\big\vert_{q = \exp(2\pi i / N)},
 $$
 
-with the convention that the right-hand side vanishes when $K$ is not
-hyperbolic. KVC was conjectured by Kashaev [`kashaev1997`] and reformulated
+For every knot, the left-hand side is taken to be
+$\mathrm{Vol}(K) = v_3 \lVert S^3 \setminus K \rVert$ \cite{murakami-murakami2001},
+which equals $\mathrm{Vol}_{\mathrm{hyp}}$ on hyperbolic knots and is $0$ on
+torus knots ([simplicial volume zero](#prop:torus-link-simplicial-volume-zero)). KVC was conjectured by Kashaev [`kashaev1997`] and reformulated
 in terms of the colored Jones polynomial by Murakami–Murakami
 [`murakami-murakami2001`]. It is **open in general**. For the Kashaev invariant it is proved for
 the figure-eight knot $4_1$ \cite{andersen-hansen2006} and the Borromean
@@ -25,8 +27,8 @@ These proofs give a full asymptotic expansion whose leading term is the
 volume together with the Chern–Simons invariant, modulo
 $\pi^2\sqrt{-1}\,\mathbb{Z}$. Torus knots are not hyperbolic; for them the
 Kashaev invariant [grows at most like $N^{3/2}$](#thm:torus-knot-kashaev-invariants)
-\cite{kashaev-tirkkonen2014}, so the limit is $0$, which is the vanishing
-right-hand side.
+\cite{kashaev-tirkkonen2014}, so the limit is $0$, which is
+$v_3 \lVert S^3 \setminus K \rVert$.
 
 Inside QOU, KVC is the consistency statement that the archimedean
 realisation functor $\tau_{\mathrm{arch}} = \pi_\infty \circ \tau$

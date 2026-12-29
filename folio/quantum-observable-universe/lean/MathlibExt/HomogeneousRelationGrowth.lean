@@ -1,4 +1,4 @@
-import MathlibExt.GolodShafarevich
+import MathlibExt.GolodShafarevichDegree
 
 /-!
 # A form of degree at least four on three or more letters never gives a Noetherian ring
