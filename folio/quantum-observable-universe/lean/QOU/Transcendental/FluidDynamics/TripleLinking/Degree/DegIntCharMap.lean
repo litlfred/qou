@@ -43,7 +43,7 @@ lemma degInt_charMap {b c : ℝ} {η ζ : ℝ → S3} (hη : S3.ClosedCurve b η
   have hdiff : ∀ᵐ q ∂rectMeas b c, DifferentiableAt ℝ (fun t => bendMap (1, stereo p (η t), stereo p (ζ q.2))) q.1 ∧
       DifferentiableAt ℝ (fun u => bendMap (1, stereo p (η q.1), stereo p (ζ u))) q.2 := by
     filter_upwards [hr] with q hq
-    have hb := contDiff_bend.differentiable one_le_two (1, stereo p (η q.1), stereo p (ζ q.2))
+    have hb := contDiff_bend.differentiable (by norm_num) (1, stereo p (η q.1), stereo p (ζ q.2))
     exact ⟨DifferentiableAt.comp (g := bendMap) q.1 hb
         ((differentiableAt_const _).prodMk (hq.1.1.differentiableAt.prodMk (differentiableAt_const _))),
       DifferentiableAt.comp (g := bendMap) q.2 hb

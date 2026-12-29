@@ -124,7 +124,7 @@ theorem exists_algEquiv_prod [BraidedCategory C] [F.Additive] {q r : Rˣ}
     (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • braiding q) (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R)
     (hF : ∀ f g : X ⊗ X ⟶ X ⊗ X, F.map f = F.map g → f = g) {d : Rˣ} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶ X ⊗ X)
     (h : coev ≫ ev = (d : R) • 𝟙 (𝟙_ C)) :
-    ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (ev ≫ coev : X ⊗ X ⟶ X ⊗ X) = ((d : R), 0) := by
+    ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (End.of (ev ≫ coev : X ⊗ X ⟶ X ⊗ X)) = ((d : R), 0) := by
   obtain ⟨v, w, hvw, htr⟩ := exists_column_row (F := F) (b := b) ev coev h
   obtain ⟨s, t, hst⟩ := exists_fibreCoeff_eq hc h2 (ev ≫ coev)
   have he : (ev ≫ coev) ≫ ev ≫ coev = (d : R) • (ev ≫ coev) := by
@@ -163,14 +163,15 @@ theorem exists_algEquiv_prod [BraidedCategory C] [F.Additive] {q r : Rˣ}
     ⟨((d⁻¹ : Rˣ) : R) * (1 + ((q⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R)), by linear_combination hd - ((d⁻¹ : Rˣ) : R) * htr'⟩
   have hM : ∀ x y : R, fibreCoeff F X b (x • 𝟙 (X ⊗ X) + y • (ev ≫ coev)) = x • idEntry + (y * t) • cupCap q⁻¹ := fun x y => by
     rw [fibreCoeff_add, fibreCoeff_smul, fibreCoeff_smul, fibreCoeff_one, hst, smul_smul]
-  refine exists_algEquiv_prod_of_span (A := End (X ⊗ X)) (e := (ev ≫ coev : X ⊗ X ⟶ X ⊗ X)) he (fun f => ?_)
+  refine exists_algEquiv_prod_of_span (A := End (X ⊗ X)) (e := End.of (ev ≫ coev : X ⊗ X ⟶ X ⊗ X))
+    (congrArg End.of he) (fun f => ?_)
     fun x y hxy => ?_
-  · obtain ⟨x, y, hxy⟩ := exists_fibreCoeff_eq hc h2 f
-    refine ⟨x, y * t', fibreCoeff_injective (b := b) hF ?_⟩
+  · obtain ⟨x, y, hxy⟩ := exists_fibreCoeff_eq hc h2 f.asHom
+    refine ⟨x, y * t', End.ext (fibreCoeff_injective (b := b) hF ?_)⟩
     refine hxy.trans (Eq.trans ?_ (hM x (y * t')).symm)
     rw [mul_assoc, ht', mul_one]
   · have h0 : x • idEntry + (y * t) • cupCap q⁻¹ = 0 := by
-      refine (hM x y).symm.trans ((congrArg (fibreCoeff F X b) hxy).trans ?_)
+      refine (hM x y).symm.trans ((congrArg (fun g : End (X ⊗ X) => fibreCoeff F X b g.asHom) hxy).trans ?_)
       have := fibreCoeff_smul (F := F) (b := b) (0 : R) (𝟙 (X ⊗ X))
       rwa [zero_smul, zero_smul] at this
     have c1 := congrFun (congrFun h0 (0, 0)) (0, 0)

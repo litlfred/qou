@@ -225,12 +225,12 @@ theorem four_eqv (hS : AtZero S q) (a b : List (I × ℕ)) {i j : I} (h : C.A i 
     (fun a b => pre (fun i => q ^ C.d i) D.F D.T a ∘ₗ LinearMap.mulRight K (τ (D.mon b)) ∘ₗ φ.toLinearMap)
     (fun a b c => ?_) (fun a b c => ?_) (fun _ => rfl) (fun _ => rfl) (fun l hl => ?_) (fun l hl => ?_) (fun a b c c' h => ?_)
     (fun a b c => ?_) a b c
-  · rw [List.append_assoc, BraidData.mon, pbw_append]
+  · rw [List.append_assoc]; unfold BraidData.mon; rw [pbw_append]
     change pre _ _ _ a (φ (B2.B p c) * τ (D.mon b)) = _
     congr 1
     simp only [← hD, BraidData.mon, List.cons_append, List.nil_append, pbw, map_mul, dp_map, B2.B, φ1, φ2, φ12, φ122, hp2, ← hp,
       D.TTT_F_short i j h h', τ, AlgHom.comp_apply, mul_assoc]
-  · rw [List.append_assoc, BraidData.mon, pbw_append]
+  · rw [List.append_assoc]; unfold BraidData.mon; rw [pbw_append]
     change pre _ _ _ a (φ (B2.B' p c) * τ (D.mon b)) = _
     congr 1
     simp only [τ]
@@ -322,12 +322,12 @@ theorem Mv.eqv (hS : AtZero S q) {x y : List (I × ℕ)} (h : Mv C x y) : Eqv hL
       (fun a b => pre (fun i => q ^ C.d i) D.F D.T a ∘ₗ LinearMap.mulRight K (τ (D.mon b)) ∘ₗ φ.toLinearMap)
       (fun a b c => ?_) (fun a b c => ?_) (fun _ => rfl) (fun _ => rfl) (fun l hl => ?_) (fun l hl => ?_) (fun a b c c' h => ?_)
       (fun a b c => ?_) a b c
-    · rw [List.append_assoc, BraidData.mon, pbw_append]
+    · rw [List.append_assoc]; unfold BraidData.mon; rw [pbw_append]
       change pre _ _ _ a (φ (A2.B p c) * τ (D.mon b)) = _
       congr 1
       simp only [← hD, BraidData.mon, List.cons_append, List.nil_append, pbw, map_mul, dp_map, A2.B, φ1, φ2, φ12, hd, ← hp, D.TT_F i j h h', τ,
         AlgHom.comp_apply, mul_assoc]
-    · rw [List.append_assoc, BraidData.mon, pbw_append]
+    · rw [List.append_assoc]; unfold BraidData.mon; rw [pbw_append]
       change pre _ _ _ a (φ (A2.B' p c) * τ (D.mon b)) = _
       congr 1
       simp only [τ]
@@ -406,7 +406,7 @@ omit [Fintype I] in
 omit [DecidableEq I] in
 theorem moves_context {x y : List (I × ℕ)} (a b : List (I × ℕ)) (h : Relation.ReflTransGen (Mv C) x y) :
     Relation.ReflTransGen (Mv C) (a ++ x ++ b) (a ++ y ++ b) :=
-  Relation.ReflTransGen.lift (fun x => a ++ x ++ b) (fun _ _ h => h.context a b) h
+  Relation.ReflTransGen.lift (fun x => a ++ x ++ b) (fun _ _ h => h.context a b) _ _ h
 
 omit [Fintype I] in
 omit [DecidableEq I] in
@@ -476,10 +476,10 @@ omit [Fintype I] [DecidableEq I] in
 theorem moves_braid {x y : List (I × ℕ)} (h : Relation.ReflTransGen (Mv C) x y) : Braid C (x.map Prod.fst) (y.map Prod.fst) :=
   Relation.ReflTransGen.lift _ (fun _ _ h => by
     cases h with
-    | two u v i j hij h m n => simpa using Move.two (C := C) (u.map Prod.fst) (v.map Prod.fst) i j hij h
-    | three u v i j h h' c => simpa using Move.three (C := C) (u.map Prod.fst) (v.map Prod.fst) i j h h'
-    | four u v i j h h' c => simpa using Move.four (C := C) (u.map Prod.fst) (v.map Prod.fst) i j h h'
-    | four' u v i j h h' c => simpa using Move.four' (C := C) (u.map Prod.fst) (v.map Prod.fst) i j h h') h
+    | two u v i j hij h m n => simpa [Function.onFun] using Move.two (C := C) (u.map Prod.fst) (v.map Prod.fst) i j hij h
+    | three u v i j h h' c => simpa [Function.onFun] using Move.three (C := C) (u.map Prod.fst) (v.map Prod.fst) i j h h'
+    | four u v i j h h' c => simpa [Function.onFun] using Move.four (C := C) (u.map Prod.fst) (v.map Prod.fst) i j h h'
+    | four' u v i j h h' c => simpa [Function.onFun] using Move.four' (C := C) (u.map Prod.fst) (v.map Prod.fst) i j h h') _ _ h
 
 end Lusztig
 

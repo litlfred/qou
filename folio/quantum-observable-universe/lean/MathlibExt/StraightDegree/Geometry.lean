@@ -145,7 +145,7 @@ def Geom.FaceStraight.cyc {τ : C(Δ (m + 1), Y)} (hτ : g.FaceStraight τ)
     (hx : ∀ j : Fin (m + 2), x ∉ g.hull (vts τ ∘ j.succAbove)) : relCyc (off k x) m :=
   ⟨sg k τ, by
     show sbd m (sg k τ) ∈ (off k x).N m
-    rw [sbd_single]
+    rw [show sbd m (sg k τ) = _ from sbd_single (A := singular Y) m τ]
     refine Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (single_mem_Csm ⟨(), ?_⟩)
     rintro _ ⟨t, rfl⟩ h
     exact hx j (h ▸ hτ j t)⟩
@@ -153,7 +153,7 @@ def Geom.FaceStraight.cyc {τ : C(Δ (m + 1), Y)} (hτ : g.FaceStraight τ)
 /-- The boundary of a simplex with straight faces is flat. -/
 theorem Geom.FaceStraight.sbd_mem {τ : C(Δ (m + 1), Y)} (hτ : g.FaceStraight τ) :
     sbd m (sg k τ) ∈ Csm g.flat k m := by
-  rw [sbd_single]
+  rw [show sbd m (sg k τ) = _ from sbd_single (A := singular Y) m τ]
   exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (single_mem_Csm ⟨_, hτ j⟩)
 
 end MathlibExt.StraightDegree

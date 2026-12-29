@@ -38,7 +38,7 @@ theorem integral_height {z : ℂ} (hz : |z.re| < 1) :
     have h2 := ((hasDerivAt_id (t : ℂ)).const_sub 1).mul ((hasDerivAt_height (mem t ht)).2.2.comp (t : ℂ) (h1 t))
     refine h2.comp_ofReal.congr_deriv ?_
     simp only [id, Function.comp_apply]; ring
-  have i1 := cL.neg.intervalIntegrable_of_Icc zero_le_one (μ := volume)
+  have i1 := cL.fun_neg.intervalIntegrable_of_Icc zero_le_one (μ := volume)
   have i2 : IntervalIntegrable (fun t : ℝ => z * ((1 - t : ℂ) * (Real.pi / 2 * tan (Real.pi * (t * z) / 2)))) volume 0 1 :=
     (continuousOn_const.mul ((by fun_prop : Continuous fun t : ℝ => (1 - t : ℂ)).continuousOn.mul cT)).intervalIntegrable_of_Icc
       zero_le_one

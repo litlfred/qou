@@ -30,7 +30,7 @@ theorem indec_of_finrank {M : D} (h : finrank K (M ⟶ M) = 1) : Indec M := by
   obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_nonzero' (𝟙 M) h1).mp h e
   have h2 : (c * c - c) • 𝟙 M = 0 := by
     rw [sub_smul, sub_eq_zero]; simpa [smul_smul] using he
-  rcases smul_eq_zero.mp h2 with h3 | h3
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h2 with h3 | h3
   · have h4 : c * (c - 1) = 0 := by rw [← h3]; ring
     rcases mul_eq_zero.mp h4 with h5 | h5
     · left; rw [h5, zero_smul]

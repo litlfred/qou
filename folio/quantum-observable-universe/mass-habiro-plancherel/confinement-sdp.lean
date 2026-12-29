@@ -87,16 +87,21 @@ theorem twoByTwoSylvesterSDP_certified :
         twoByTwoSylvesterSDP.nTarget * twoByTwoSylvesterSDP.y0Star) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro h
-    simp [twoByTwoSylvesterSDP] at h
+    obtain ⟨-, h1, -⟩ := h
+    exact lt_irrefl _ h1
   · refine ⟨fun i j => if i = j then 1 else 0, ?_, ?_⟩
-    · simp [twoByTwoSylvesterSDP]
-    · simp [twoByTwoSylvesterSDP]; norm_num
+    · show _ ∧ _ ∧ _
+      refine ⟨?_, ?_, ?_⟩ <;> norm_num
+    · show _ ∧ _ ∧ _ ∧ _ ∧ _
+      refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
   · rintro Φ ⟨_, _, _, hdet, htr⟩
     have hsq : 0 ≤ (Φ 0 0 - Φ 1 1) ^ 2 := sq_nonneg _
     have hle1 : Φ 0 1 ≤ 1 := by nlinarith
     linarith
-  · simp [twoByTwoSylvesterSDP]; norm_num
-  · simp [twoByTwoSylvesterSDP]; norm_num
+  · show _ ∧ _ ∧ _ ∧ _ ∧ _
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
+  · show (3 : ℝ) * 1 + 3 * 1 - 2 * 1 = 2 * 2
+    norm_num
 
 /-- **The confinement SDP over `ℝ`, with `strong_duality` proved** (not supplied).
 For symmetric `T`, PSD `π_λ` (`λ : Λ`), `n_target > 0` and `N > 0`: `Primal` is the real
@@ -166,7 +171,7 @@ theorem endPair_rankOneEnd (A : Module.End ℝ E) (v : E) :
     endPair A (rankOneEnd v) = inner ℝ v (A v) := by
   have h : A * rankOneEnd v = (innerₗ E v).smulRight (A v) := by
     ext x; simp [rankOneEnd_apply, map_smul]
-  rw [endPair, h, LinearMap.trace_smulRight, innerₗ_apply]
+  rw [endPair, h, LinearMap.trace_smulRight, innerₗ_apply_apply]
 
 /-- The trace as a sum over an orthonormal basis, `tr F = ∑ ⟪b_i, F b_i⟫`: the rank-one
 projections `x ↦ ⟪b_i, x⟫ b_i` sum to the identity. -/
@@ -309,7 +314,7 @@ theorem confinement_sdp_optimal_pair_of_finrank {n : ℕ} {F Λ ι : Type}
   · intro y yl Z hyl hZ hS
     have h := hS.2 v
     simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
-      LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply, inner_sub_left, sum_inner,
+      LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply, inner_sub_left, sum_inner,
       inner_smul_left, RCLike.conj_to_real, hTv, hv1] at h
     have h1 : 0 ≤ ∑ l, yl l * inner ℝ (π l v) v :=
       Finset.sum_nonneg fun l _ => mul_nonneg (hyl l) ((hπ l).2 v)

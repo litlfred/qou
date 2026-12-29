@@ -26,6 +26,9 @@ open Set MeasureTheory Filter SmoothForms HermitianSquares SmoothVectors Homogen
   PositiveTrace
 open scoped Topology ContDiff ENNReal NNReal InnerProductSpace
 
+-- Lean v4.35 port: `LieRing.ofAssociativeRing` is no longer a global instance.
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {A : Type} [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A] [CompleteSpace A]
   [MeasurableSpace A] [BorelSpace A] {Λ : Subgroup Aˣ} [MeasurableSpace (Aˣ ⧸ Λ)]
   [BorelSpace (Aˣ ⧸ Λ)] [MeasurableSMul Aˣ (Aˣ ⧸ Λ)] {ν : Measure (Aˣ ⧸ Λ)} [IsFiniteMeasure ν]
@@ -101,10 +104,11 @@ theorem exists_harmonic [ν.IsOpenPosMeasure] (hν : ν ≠ 0) (e : A ≃⋆ₐ[
     obtain ⟨ψ, -, hψ⟩ := hF
     refine (PiLp.inner_apply _ _).trans (Eq.trans (Finset.sum_congr rfl fun x _ => ?_)
       (h.sum_inner_formDelta hη (fun i => b i) ψ))
+    change ⟪ξ.1 x, F.1 x⟫_ℝ = _
     rw [hψ]
     rfl
   obtain ⟨F, hF, θ, hθ, hsum⟩ := PlacesDecomposition.exists_add_eq (μ := μ) e hK hn hπ hπc hC hξ
-  exact exists_of_mem_closure (l := l) hν hπc h hF hθ fun x => congrFun (congrArg Subtype.val hsum)
-      x
+  exact exists_of_mem_closure (l := l) hν hπc h hF hθ fun x =>
+    congrFun (congrArg (fun z => WithLp.ofLp (Subtype.val z)) hsum) x
 
 end MathlibExt.SquareIntegrableForms

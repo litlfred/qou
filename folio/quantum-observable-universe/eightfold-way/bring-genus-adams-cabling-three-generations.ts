@@ -7,7 +7,7 @@ export default theorem({
     validation: "leanok",
   },
   title:
-    "Bring genus-$4$ Seifert ceiling, Chebyshev--Adams trace cabling semigroup $V_a \\circ V_b = V_{ab}$, Seifert satellite Alexander factorisation of $T(2, 9)$, and derivation of $N_{\\mathrm{gen}} = 3$ cabling-indecomposable generations",
+    "Bring genus-$4$ Seifert ceiling, Chebyshev--Adams trace cabling semigroup $V_a \\circ V_b = V_{ab}$, Seifert satellite Alexander factorisation of $T(2, 9)$, and the three cabling-indecomposable indices $\\{3, 5, 7\\}$",
   uses: [
     "def:aether-parameter",
     "rem:dictionary-flavor-layer",

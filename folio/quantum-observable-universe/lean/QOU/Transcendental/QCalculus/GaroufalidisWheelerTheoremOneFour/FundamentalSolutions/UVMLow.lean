@@ -41,7 +41,8 @@ theorem UVM_low {z τ : ℂ} {p : Param n} (h : τ.im < 0) (hr : RegularPoint z 
   have nl : ∀ {x : ℂ} (i : ℕ), ¬ InLattice x τ → ∀ y, y = x + i * τ → ¬ InLattice y (-τ) := fun i hx y hy ⟨m, k, hk⟩ => hx ⟨m, -k - i, by push_cast; linear_combination hk - hy⟩
   refine ext_entry fun i j => ?_
   rw [entry_mul, lowerWronsk_row h hr.rp hE]
-  simp only [entry_ofEntries]
+  refine Eq.trans ?_ (Finset.sum_congr rfl fun l _ =>
+    congrArg₂ (· * ·) (entry_ofEntries _ i l).symm (entry_ofEntries _ l j).symm)
   have h1 := row_low hi (p := p) (by rw [neg_neg]; exact hr.nr) j (z := z + (i : ℕ) * τ) (nl i hr.zl _ rfl) (nl i hr.s _ (by ring))
     (fun l => nl i (integrand l) _ (by ring)) (fun k => nl i (hE k) _ (by ring)) (by rw [e_neg]; exact hV i)
   rw [neg_neg] at h1

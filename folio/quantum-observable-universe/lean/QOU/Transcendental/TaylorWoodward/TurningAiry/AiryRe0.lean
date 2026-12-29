@@ -27,7 +27,7 @@ structure Airy (S S' : ℝ → ℂ) (ω : ℂ) : Prop where
 variable {S S' : ℝ → ℂ} {ω : ℂ}
 
 theorem Airy.re0 (A : Airy S S' ω) (x : ℝ) : HasDerivAt (fun x => (S x).re) (S' x).re x := by
-  simpa using (reCLM.hasFDerivAt.comp_hasDerivAt x (A.d0 x))
+  exact (reCLM.hasFDerivAt.comp_hasDerivAt x (A.d0 x))
 
 end
 

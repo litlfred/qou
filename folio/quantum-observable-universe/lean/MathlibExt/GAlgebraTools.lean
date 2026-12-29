@@ -31,7 +31,7 @@ theorem degLex_single_lt (a i j : Fin n) :
       (MonomialOrder.degLex).toSyn (single i 1 + single j 1) := by
   rw [MonomialOrder.degLex_lt_iff, Finsupp.DegLex.lt_iff]
   left
-  rw [ofDegLex_toDegLex, ofDegLex_toDegLex, Finsupp.degree_add, Finsupp.degree_single,
+  rw [ofDegLex_toDegLex, ofDegLex_toDegLex, map_add, Finsupp.degree_single,
     Finsupp.degree_single, Finsupp.degree_single]
   omega
 
@@ -40,8 +40,8 @@ theorem degLex_zero_lt (i j : Fin n) :
       (MonomialOrder.degLex).toSyn (single i 1 + single j 1) := by
   rw [MonomialOrder.degLex_lt_iff, Finsupp.DegLex.lt_iff]
   left
-  rw [ofDegLex_toDegLex, ofDegLex_toDegLex, Finsupp.degree_add, Finsupp.degree_single,
-    Finsupp.degree_single, Finsupp.degree_zero]
+  rw [ofDegLex_toDegLex, ofDegLex_toDegLex, map_add, Finsupp.degree_single,
+    Finsupp.degree_single, map_zero]
   omega
 
 end GAlgebra

@@ -7,6 +7,9 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Topology.Order.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -53,8 +56,8 @@ theorem exists_ray_mem_polyhedron [FiniteDimensional ℝ E] {κ : Type} [Fintype
     intro j
     by_cases h : φ j p < r j
     · have ht : Tendsto (fun δ : ℝ => δ * ‖φc j‖) (𝓝 0) (𝓝 0) := by
-        have := (continuous_id.mul continuous_const : Continuous fun δ : ℝ => δ * ‖φc j‖).tendsto 0
-        simpa using this
+        have := (tendsto_id : Tendsto (fun δ : ℝ => δ) (𝓝 0) (𝓝 0)).mul_const ‖φc j‖
+        simpa only [zero_mul, id_eq] using this
       have hev := (ht.eventually (gt_mem_nhds (sub_pos.mpr h)))
       exact (hev.filter_mono nhdsWithin_le_nhds).mono fun δ hδ _ => hδ.le
     · exact Eventually.of_forall fun δ h' => absurd h' h

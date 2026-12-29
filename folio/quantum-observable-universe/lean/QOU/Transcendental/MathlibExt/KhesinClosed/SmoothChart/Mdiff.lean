@@ -25,7 +25,7 @@ variable (hk : SmoothChart I k)
 include hk
 
 lemma mdiff {x : M} (hx : x ∈ k.source) : MDifferentiableAt I 𝓘(ℝ, R3) k x :=
-  (hk.smooth.contMDiffAt (k.open_source.mem_nhds hx)).mdifferentiableAt le_rfl
+  (hk.smooth.contMDiffAt (k.open_source.mem_nhds hx)).mdifferentiableAt one_ne_zero
 
 end SmoothChart
 

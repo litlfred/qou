@@ -1,4 +1,5 @@
 {
+  "scriptFile": "zn_hook_length_closed_form_probe.py",
   "arithmetic": "exact integer polynomial arithmetic; no float anywhere; no tolerances",
   "bean": "qou-hok7",
   "checks": [

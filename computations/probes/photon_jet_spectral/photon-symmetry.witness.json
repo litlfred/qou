@@ -1,4 +1,5 @@
 {
+ "scriptFile": "photon_symmetry_probe.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "symbolic in q; never reads q0",
  "P11": {

@@ -146,7 +146,7 @@ theorem phi_us {N : ℕ} (hN : 0 < N) (n : ℤ) : phi N (us ℤ n) = cut ℤ N (
   rw [this]
   refine congrFun (ser_eq (h := fun n => cut ℤ N (Hz ℤ (N - n))) ?_ fun n hn => ?_) n
   · simp only [sub_zero]; rw [cut_Hz hN, if_neg (lt_irrefl _), if_pos rfl]
-  · simp only; rw [cut_Hz hN, if_neg (by omega), if_neg (by omega)]
+  · (try simp only); rw [cut_Hz hN, if_neg (by omega), if_neg (by omega)]
 
 /-- **The image of a determinant is the image of one Schur function.** -/
 theorem phi_pairDet {N : ℕ} (p : YoungDiagram × YoungDiagram) (hN : 2 * (p.1.rowLen 0 + p.2.rowLen 0) < N)

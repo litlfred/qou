@@ -165,6 +165,7 @@ theorem sign_revPerm_succ (n : ℕ) : Perm.sign (Fin.revPerm : Perm (Fin (n + 1)
     · simp [Fin.rev_succ]
   have h₁ := congrArg Perm.sign h
   rw [Perm.sign_mul, sign_finRotate, Perm.decomposeFin.symm_sign, if_pos rfl, one_mul] at h₁
+  rw [Nat.succ_sub_one] at h₁
   rw [← h₁, ← mul_assoc, Int.units_mul_self, one_mul]
 
 theorem sign_revPerm_even (m : ℕ) :
@@ -225,7 +226,7 @@ theorem traceForm_even {τ : A →ₗ[k] M} (hτ : ∀ a b, τ (a * b) = τ (b *
     rw [List.ofFn_succ' , List.ofFn_succ (f := v), List.concat_eq_append, List.prod_append, List.prod_cons, hτ]
     simp
   have h₃ := MultilinearMap.alternatization_domDomCongr μ (finRotate (2 * m + 1 + 1))
-  rw [h₂, sign_finRotate, pow_succ, pow_mul] at h₃
+  rw [h₂, sign_finRotate, Nat.add_sub_cancel, pow_succ, pow_mul] at h₃
   refine h₁.trans (AlternatingMap.ext fun v => hM _ ?_)
   have h₄ := congrArg (· v) h₃
   simp at h₄

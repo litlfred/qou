@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.NormedSpace.HahnBanach.Extension
+import Mathlib.Analysis.Normed.Module.HahnBanach
 
 /-!
 # A functional that is bounded on the image of a map extends

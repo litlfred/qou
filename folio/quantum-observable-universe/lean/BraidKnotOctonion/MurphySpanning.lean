@@ -285,7 +285,8 @@ end Step
 
 /-- The one-column shape `(1^{n+1})`. -/
 def column (n : ℕ) : YoungDiagram :=
-  YoungDiagram.ofRowLens (List.replicate (n + 1) 1) (List.pairwise_replicate.2 (Or.inr le_rfl))
+  YoungDiagram.ofRowLens (List.replicate (n + 1) 1)
+    (List.Pairwise.sortedGE (List.pairwise_replicate.2 (Or.inr le_rfl)))
 
 theorem rowLens_column (n : ℕ) : (column n).rowLens = List.replicate (n + 1) 1 :=
   YoungDiagram.rowLens_ofRowLens_eq_self fun x hx => by

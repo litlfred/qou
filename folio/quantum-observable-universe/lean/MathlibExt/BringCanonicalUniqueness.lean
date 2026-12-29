@@ -335,8 +335,8 @@ theorem powerSum3_distinct {i j k : Fin 5} (hij : i ≠ j) (hik : i ≠ k) (hjk 
     powerSum3.toFun (u i : V K) (u j) (u k) = 10 := by
   show ∑ l, (if l = i then (4 : K) else -1) * (if l = j then (4 : K) else -1) *
     (if l = k then (4 : K) else -1) = 10
-  rw [sum_eq_add_sum_diff_singleton (mem_univ i), sum_eq_add_sum_diff_singleton
-    (show j ∈ univ \ {i} by simp [hij.symm]), sum_eq_add_sum_diff_singleton
+  rw [sum_eq_add_sum_sdiff_singleton_of_mem (mem_univ i), sum_eq_add_sum_sdiff_singleton_of_mem
+    (show j ∈ univ \ {i} by simp [hij.symm]), sum_eq_add_sum_sdiff_singleton_of_mem
     (show k ∈ (univ \ {i}) \ {j} by simp [hik.symm, hjk.symm])]
   have hrest : ∑ l ∈ ((univ \ {i}) \ {j}) \ {k}, (if l = i then (4 : K) else -1) *
       (if l = j then (4 : K) else -1) * (if l = k then (4 : K) else -1) =
@@ -383,7 +383,7 @@ theorem quadric_unique (h30 : IsUnit (30 : K)) (Q : SymBilin K) (χ : S5 →* K)
         rw [sum_congr rfl fun j hj => hoff j i (by simpa using hj), sum_const,
           card_compl_one]
         simp
-      rw [sum_eq_add_sum_diff_singleton (mem_univ i), h4] at hsum
+      rw [sum_eq_add_sum_sdiff_singleton_of_mem (mem_univ i), h4] at hsum
       rw [powerSum2_diag]
       linear_combination hsum + 4 * Q.toFun (u 0) (u 1) * he
     · rw [powerSum2_off hij, hoff i j hij]
@@ -433,7 +433,7 @@ theorem cubic_unique (h30 : IsUnit (30 : K)) (C : SymTrilin K) (χ : S5 →* K)
           (hpair i j (Ne.symm (by simpa using hj))), sum_const,
           card_compl_one]
         simp
-      rw [sum_eq_add_sum_diff_singleton (mem_univ i), h4] at hsum
+      rw [sum_eq_add_sum_sdiff_singleton_of_mem (mem_univ i), h4] at hsum
       linear_combination hsum
     have hdist : ∀ i j k, i ≠ j → i ≠ k → j ≠ k →
         C.toFun (u i) (u j) (u k) = C.toFun (u 0) (u 1) (u 2) := fun i j k hij hik hjk => by

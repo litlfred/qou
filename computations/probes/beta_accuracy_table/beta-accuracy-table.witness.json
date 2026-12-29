@@ -1,4 +1,5 @@
 {
+ "scriptFile": "beta_accuracy_table_probe.py",
  "description": "Composite beta-minus Q accuracy: OLD/CAP/NEW binding (diagnostic; see PREREGISTRATION.md)",
  "q0Anchor": "proton",
  "checks": {

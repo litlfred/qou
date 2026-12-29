@@ -1,4 +1,5 @@
 {
+ "scriptFile": "exchange_probe.py",
  "id": "coulomb-site-sum-exchange",
  "prereg": "PREREGISTRATION-exchange.md",
  "q0_anchor": "proton",

@@ -64,8 +64,7 @@ omit [Algebra R L] [IsScalarTower R R[X] L] in
 theorem line_injectiveDimension_iff [Module.Projective R[X] L] :
     (∃ n, HasInjectiveDimensionLT (ModuleCat.of L (Omega R[X] L)) n) ↔
       ∃ n, HasInjectiveDimensionLT (ModuleCat.of R (Omega R[X] L)) n :=
-  haveI := ground_line_tower (R := R) (L := L)
-  injectiveDimension_omega_iff.trans (injectiveDimension_line_iff (Omega R[X] L))
+  injectiveDimension_omega_iff.trans (@injectiveDimension_line_iff R _ (Omega R[X] L) _ _ _ ground_line_tower)
 
 /-- **The dual over a line, in degree `-1`, is a rigid dualizing complex over the ground ring if and only if it has finite
 injective dimension over that ring.** -/
@@ -97,7 +96,9 @@ theorem RingFiltration.IsDualFibre.injectiveDimension {s : R} {B : Type u} [Ring
       map_smul' := fun r f => Omega.ext fun b => by
         obtain ⟨x, rfl⟩ := hπ b
         change β (r • f) (π x) = (r • β f) (π x)
-        rw [hβ.apply, ground_smul, Omega.smul_apply, hβ.apply, smul_eq_C_mul, eval_mul, eval_C] }
+        rw [hβ.apply, ground_smul]
+        change eval s (r • f x) = r • β f (π x)
+        rw [hβ.apply, smul_eq_C_mul, eval_mul, eval_C]; rfl }
   let d : Omega R[X] Φ.Rees →ₗ[R] Omega R[X] Φ.Rees := Algebra.lsmul R R _ (X - C s : R[X])
   have hd : Function.Injective d := (injective_iff_map_eq_zero d).2 fun f hf => Omega.ext fun b => by
     have h1 : (X - C s) * f b = 0 := congrArg (fun g : Omega R[X] Φ.Rees => g b) hf

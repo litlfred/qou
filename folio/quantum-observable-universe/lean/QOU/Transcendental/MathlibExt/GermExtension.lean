@@ -25,7 +25,7 @@ open Topology Filter
 
 /-- **Germs of rigid maps extend over a simply connected space.** -/
 theorem exists_admissible_extension {X Y : Type*} [TopologicalSpace Y] [SimplyConnectedSpace Y]
-    [LocPathConnectedSpace Y] {adm : Y → (Y → X) → Prop}
+    [LocallyPathConnectedSpace Y] {adm : Y → (Y → X) → Prop}
     (germ : ∀ y f f', f =ᶠ[𝓝 y] f' → adm y f → adm y f')
     (W : Y → Set Y) (hW : ∀ y, IsOpen (W y)) (hy : ∀ y, y ∈ W y)
     (ext : ∀ y, ∀ z ∈ W y, ∀ f, adm z f → ∃ f', (∀ w ∈ W y, adm w f') ∧ f' =ᶠ[𝓝 z] f)

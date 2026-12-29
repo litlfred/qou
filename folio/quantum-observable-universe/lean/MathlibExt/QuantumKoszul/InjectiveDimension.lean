@@ -92,7 +92,6 @@ theorem deltaOp_natural {M N : Type u} [AddCommGroup M] [Module R M] [Module B M
     [AddCommGroup N] [Module R N] [Module B N] [IsScalarTower R B N] (f : M →ₗ[B] N) (x : A) (v : B ⊗[R] M) :
     induce (L := B) (f.restrictScalars R) (deltaOp e x v) = deltaOp e x (induce (f.restrictScalars R) v) := by
   induction v with
-  | zero => simp only [map_zero]
   | add v v' h h' => simp only [map_add, h, h']
   | tmul y m =>
     have r := Repr.arbitrary R x
@@ -106,7 +105,6 @@ variable {q : Rˣ} {l : R} {b c a : A}
 theorem moduleAug_natural {M N : Type u} [AddCommGroup M] [Module R M] [Module B M] [IsScalarTower R B M] [AddCommGroup N]
     [Module R N] [Module B N] [IsScalarTower R B N] (f : M →ₗ[B] N) (v : B ⊗[R] M) : moduleAug B N (induce (f.restrictScalars R) v) = f (moduleAug B M v) := by
   induction v with
-  | zero => simp only [map_zero]
   | add v v' h h' => simp only [map_add, h, h']
   | tmul y m => exact (map_smul f y m).symm
 

@@ -74,7 +74,7 @@ def standardRelations : AddSubgroup GammaMonomial := AddSubgroup.closure {v | St
 def saturation : Set GammaMonomial := {v | ∃ k : ℕ, 1 ≤ k ∧ k • v ∈ standardRelations}
 
 theorem standardRelations_le_saturation (v : GammaMonomial) (hv : v ∈ standardRelations) :
-    v ∈ saturation := ⟨1, le_rfl, by simpa using hv⟩
+    v ∈ saturation := ⟨1, le_rfl, by rwa [one_nsmul]⟩
 
 /-- Reflection is symmetric under `a ↦ 1 − a`. -/
 theorem reflectionRel_one_sub (a : ℚ) : reflectionRel (1 - a) = reflectionRel a := by

@@ -100,10 +100,9 @@ theorem dcoeff_cotraceDiv (W₀ : Divisor (chart₁ k (RatFunc k)) (chart₂ k (
   · have h1 : dcoeff (cotraceDiv k E W₀) (Sum.inl P) = conorm (B := chart₁ k E) W₀.1 P +
         divOfIdeal (differentIdeal (chart₁ k (RatFunc k)) (chart₁ k E)) P := rfl
     have h2 : placeIdx k (RatFunc k) E (under k (RatFunc k) (Sum.inl P)) =
-        ramificationIdx (algebraMap (chart₁ k (RatFunc k)) (chart₁ k E))
+        ramificationIdx'
           (below (chart₁ k (RatFunc k)) P).asIdeal P.asIdeal :=
-      ramificationIdxIn_eq_ramificationIdx (below (chart₁ k (RatFunc k)) P).asIdeal P.asIdeal
-        (RatFunc k) E
+      ramificationIdxIn_below (RatFunc k) E P
     rw [h1, h2, Plucker.conorm_apply, divOfIdeal_differentIdeal_charZero (k := k)
       (A := chart₁ k (RatFunc k)) (B := chart₁ k E) (RatFunc k) E P]
     change _ = _ * (W₀.1 (below (chart₁ k (RatFunc k)) P) + 1) - 1
@@ -111,10 +110,9 @@ theorem dcoeff_cotraceDiv (W₀ : Divisor (chart₁ k (RatFunc k)) (chart₂ k (
   · have h1 : dcoeff (cotraceDiv k E W₀) (Sum.inr P) = conorm (B := chart₂ k E) W₀.2 P +
         divOfIdeal (differentIdeal (chart₂ k (RatFunc k)) (chart₂ k E)) P := rfl
     have h2 : placeIdx k (RatFunc k) E (under k (RatFunc k) (Sum.inr P)) =
-        ramificationIdx (algebraMap (chart₂ k (RatFunc k)) (chart₂ k E))
+        ramificationIdx'
           (below (chart₂ k (RatFunc k)) P).asIdeal P.asIdeal :=
-      ramificationIdxIn_eq_ramificationIdx (below (chart₂ k (RatFunc k)) P).asIdeal P.asIdeal
-        (RatFunc k) E
+      ramificationIdxIn_below (RatFunc k) E P
     rw [h1, h2, Plucker.conorm_apply, divOfIdeal_differentIdeal_charZero (k := k)
       (A := chart₂ k (RatFunc k)) (B := chart₂ k E) (RatFunc k) E P]
     change _ = _ * (W₀.2 (below (chart₂ k (RatFunc k)) P) + 1) - 1

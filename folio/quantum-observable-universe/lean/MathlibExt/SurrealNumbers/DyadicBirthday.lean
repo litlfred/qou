@@ -19,7 +19,7 @@ denominator, and the birthdays of the nearest dyadics with denominator at most `
 
 set_option autoImplicit false
 
-open Ordinal SetTheory
+open Ordinal
 
 universe u
 
