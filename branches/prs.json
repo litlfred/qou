@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T21:55:58Z",
- "generatedBy": "preview-index.yml run 52622031537",
+ "generatedAt": "2026-12-29T22:00:58Z",
+ "generatedBy": "preview-index.yml run 52622799563",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,36 @@
  },
  "prs": [
   {
+   "number": 21622,
+   "title": "Two-sided bound on the fine-structure response around the dressed one-loop value",
+   "stage": "ready",
+   "labels": [],
+   "head": "22fee9951e3368781496062af2a4f22e8635a605",
+   "branch": "claude/project-thread-q52meu",
+   "updatedAt": "2026-12-29T22:00:01Z",
+   "createdAt": "2026-12-29T21:44:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuC9ZDd8rycgCCRkFpZjLXdH"
+   }
+  },
+  {
+   "number": 21618,
+   "title": "Exact error of the corrections to the electric strength after n orders",
+   "stage": "draft",
+   "labels": [],
+   "head": "9885d96a4ddc8e9663d41a3372ea1bd0f06c072b",
+   "branch": "claude/fine-structure-error-formula-2026-12-29",
+   "updatedAt": "2026-12-29T21:59:19Z",
+   "createdAt": "2026-12-29T21:35:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
+   }
+  },
+  {
    "number": 21602,
    "title": "Bean qou-f2dd: tables merged, one check left",
    "stage": "ready",
@@ -122,36 +152,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
-   }
-  },
-  {
-   "number": 21618,
-   "title": "Exact error of the corrections to the electric strength after n orders",
-   "stage": "draft",
-   "labels": [],
-   "head": "8efa5d3c78a12b9f514f1b95078351c27cfea8f1",
-   "branch": "claude/fine-structure-error-formula-2026-12-29",
-   "updatedAt": "2026-12-29T21:55:07Z",
-   "createdAt": "2026-12-29T21:35:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
-   }
-  },
-  {
-   "number": 21611,
-   "title": "Bound on all higher corrections to the electric strength: spinless strands, and a first bound for spin 1/2",
-   "stage": "ready",
-   "labels": [],
-   "head": "cb5b62aee30759c8e8f6ba8408a4f06ee3cf7e04",
-   "branch": "claude/fine-structure-remainder-bound-2026-12-29",
-   "updatedAt": "2026-12-29T21:52:46Z",
-   "createdAt": "2026-12-29T21:21:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuW1VacG7a7D8PGFYP7J13Wk"
    }
   },
   {
@@ -182,21 +182,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuW1VacG7a7D8PGFYP7J13Wk"
-   }
-  },
-  {
-   "number": 21622,
-   "title": "Two-sided bound on the fine-structure response around the dressed one-loop value",
-   "stage": "ready",
-   "labels": [],
-   "head": "f8452c9c6b47f9fffd35a6e68e9505744b7cf5bb",
-   "branch": "claude/project-thread-q52meu",
-   "updatedAt": "2026-12-29T21:46:31Z",
-   "createdAt": "2026-12-29T21:44:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuC9ZDd8rycgCCRkFpZjLXdH"
    }
   },
   {
