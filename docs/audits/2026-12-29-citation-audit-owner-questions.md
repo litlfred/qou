@@ -467,6 +467,7 @@ conductor 49, and the j-values of Bring's Jacobian factors (50a, 50b):
 `quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md`,
 `quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope.md`,
 `quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations-scope.md`.
+*Status (2026-12-29 20:36Z): applied: `cremona1997` cited in the Klein–Bring block; the j = −121945/32 curve in `transcendental-accounting` relabelled 50a2 → 50a3, checked against Cremona's ecdata tables (50a3 = [1,0,1,−76,298]; 50a2 has j = −349938025/8).*
 
 **Q75.** Cao–Meyerhoff 2001 (minimal volume cusped hyperbolic 3-manifolds):
 `quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.md`.
@@ -477,19 +478,23 @@ genus-4 surface with S₅ symmetry: `quantum-observable-universe/brings-surface/
 
 **Q77.** AME2020 part II (Wang et al., Chin. Phys. C 45, 030003), if not already held:
 `quantum-observable-universe/introduction/accuracy-dashboard.md` (line 25).
+*Status (2026-12-29 20:36Z): applied: the triton half-life row cites `nubase2020` (3H: 12.32(2) y in the held NUBASE2020 table).*
 
 **Q78.** NIST Chemistry WebBook or CRC Handbook for water: ΔvapH = 40.66 kJ/mol and
 D(O–H) = 458.9 kJ/mol: `quantum-observable-universe/introduction/accuracy-dashboard.md`
 (line 26, a generated row; fix in `scripts/generate-accuracy-scorecard.py`),
 `quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md`.
+*Status (2026-12-29 20:36Z): not applied: IAPWS-95 (computed) gives ΔvapH = 40.650 kJ/mol at 373.15 K and 43.987 at 298.15 K, so 40.657 / 40.66 does not follow from it; the CRC Handbook could not be reached and 458.9 kJ/mol was not confirmed. Text unchanged.*
 
 **Q79.** Uzan 2011, *Varying constants, gravitation and cosmology* (Living Rev. Rel. 14, 2),
 for the bound on |Δα/α|: `quantum-observable-universe/introduction/accuracy-dashboard.md`
 (line 27, generated), `quantum-observable-universe/appendix-standard-model/left-right-one-coupling-comparison.md`.
+*Status (2026-12-29 20:36Z): applied: the |Δα/α| row cites `uzan2011`.*
 
 **Q80.** Blanksby–Ellison 2003 (Acc. Chem. Res. 36, 255) and Pedley, *Thermochemical Data
 of Organic Compounds*, for the C–C, C=C, C≡C bond energies and the CH₂ increment:
 `quantum-observable-universe/introduction/accuracy-dashboard.md` (line 28, generated).
+*Status (2026-12-29 20:36Z): not applied: the Blanksby–Ellison values could not be read (closed access) and the NIST WebBook check gives 960.9 kJ/mol for C≡C against 965; Pedley not reachable. The row keeps `pauling1931`.*
 
 **Q81.** A source for three-loop quark-mass running (Chetyrkin, Phys. Lett. B 404 (1997)
 161; Vermaseren–Larin–van Ritbergen, Phys. Lett. B 405 (1997) 327; or RunDec). The
@@ -501,6 +506,7 @@ present citation is four-loop α_s threshold matching:
 and Tietz Thomas–Fermi constants:
 `quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.md`,
 `quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md`.
+*Status (2026-12-29 20:36Z): fallback applied: Roberts and Tietz names replaced by "the variational constants used here" (the constants were not confirmed in Roberts 1968, whose bounds are within 0.2% of the exact Thomas–Fermi energy, or in Tietz 1956).*
 
 **Q83.** Lipkin, Ann. Phys. 9 (1960) 272; Nogami, Phys. Rev. 134 (1964) B313;
 Pradhan–Nogami–Law, Nucl. Phys. A201 (1973) 357, for Lipkin–Nogami number projection:
@@ -544,6 +550,7 @@ f = 1.6887: `quantum-observable-universe/predicted-spectra/weak-kms-neutron-life
 **Q93.** A mirror-nuclei / charge-symmetry source for the ³H–³He Coulomb energy
 (Nolen–Schiffer review, or Miller–Nefkens–Šlaus 1990):
 `quantum-observable-universe/nuclear-interactions/branch-phase-mass-tower-witness.md`.
+*Status (2026-12-29 20:36Z): applied with Q135.*
 
 **Q94.** A paper applying variational two-body density matrices with (D, Q, G) positivity
 to (J, T)-coupled nuclear structure, see Q70:
@@ -565,6 +572,7 @@ to (J, T)-coupled nuclear structure, see Q70:
 **Q98.** A source for the Kummer filtration on HH² measuring n-divisibility of deformation
 obstructions (the sentence is now uncited):
 `quantum-observable-universe/lifting-and-descent/hochschild-kummer-connection.md`.
+*Status (2026-12-29 20:36Z): applied: reworded as the paper's own definition.*
 
 **Q99.** Yekutieli–Zhang 2009 (rigid dualizing complexes):
 `quantum-observable-universe/lifting-and-descent/cosimplicial-intro.md`.
@@ -620,6 +628,7 @@ universal Gröbner basis ⊂ Graver basis:
 **Q113.** Kazhdan–Lusztig 1980 or Elias–Williamson 2014 for positivity of KL structure
 constants, and Biggs 1997 for the weighted matrix-tree theorem:
 `quantum-observable-universe/appendix-classical-results/classical-results-background.md`.
+*Status (2026-12-29 20:36Z): applied: positivity of the Kazhdan–Lusztig polynomials, cited to `kazhdan-lusztig1980` (Weyl groups) and `elias-williamson2014` (all Coxeter groups). Biggs left as is.*
 
 **Q114.** Foster 1949, "The average impedance of an electrical network", if Foster's network
 theorem is meant (`foster1924` is the reactance theorem):
@@ -650,6 +659,7 @@ is meant: `quantum-observable-universe/appendix-surreals/surreal-limit-transfer.
 
 **Q122.** A source for Rep(SL₂) being generated by a symplectic self-dual object (Deligne
 1990 has no such passage): `quantum-observable-universe/quantum-universes/fundamental-object-remark.md`.
+*Status (2026-12-29 20:36Z): applied: `deligne1990` replaced by `bichon2003`.*
 
 **Q123.** Young, *Quantitative substitutional analysis* VI, Proc. LMS (2) 34 (1932), for the
 seminormal form: `quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form-proof.md`.
@@ -661,6 +671,7 @@ seminormal form: `quantum-observable-universe/braids-and-knots/hoefsmit-seminorm
 **Q125.** A source for Jackson q-Bessel functions as matrix elements of SU_q(1,1)
 (Kalnins–Miller–Mukherjee 1994):
 `quantum-observable-universe/brings-surface/brings-q-hyperbolic-geometry.md`.
+*Status (2026-12-29 20:36Z): applied: the SU_q(1,1) matrix-element clause dropped.*
 
 **Q126.** Huybrechts, *Fourier–Mukai transforms*; Bondal–Van den Bergh, Moscow Math. J. 3
 (2003); and Căldăraru (*The Mukai pairing*) or Macrì–Stellari for HH(Φ_K):
@@ -681,6 +692,7 @@ symmetric algebra of an even Hecke symmetry:
 
 **Q131.** Bremermann 1962 (the mc²/h limit):
 `quantum-observable-universe/mechanics-of-the-aether/information-causality.md`.
+*Status (2026-12-29 20:36Z): not applied: the chapter's metadata could not be confirmed (OpenAlex holds the title only, dated 2013; Crossref and zbMATH gave nothing).*
 
 **Q132.** Frenkel–Koroteev–Sage–Zeitlin, *q-opers, QQ-systems and Bethe Ansatz*
 (arXiv:2002.07344): `speculative-open-problems/q-geometric-langlands/q-opers-intro.md`.
@@ -694,3 +706,4 @@ symmetric algebra of an even Hecke symmetry:
 ### Added after the sources batch
 
 **Q135.** `nuclear-interactions/branch-phase-mass-tower-witness.md` says "Removing the ≈ 0.76 MeV Coulomb energy of ³He". 0.764 MeV is the ³He–³H binding-energy difference; Nolen–Schiffer and Miller–Nefkens–Šlaus attribute only about 0.65–0.69 MeV of it to Coulomb, the rest to charge-symmetry breaking. The citations were removed because they do not support the sentence as written. Recommended: reword to "the ≈ 0.76 MeV ³He–³H binding-energy difference, mostly Coulomb \cite{nolen-schiffer1969, miller-nefkens-slaus1990}".
+*Status (2026-12-29 20:36Z): applied: reworded as recommended, with both citations.*
