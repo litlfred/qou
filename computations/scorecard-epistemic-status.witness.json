@@ -247,7 +247,7 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },
@@ -299,7 +299,7 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },
@@ -551,19 +551,19 @@
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -602,7 +602,7 @@
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
@@ -614,13 +614,13 @@
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -684,7 +684,7 @@
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -730,7 +730,7 @@
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -777,7 +777,7 @@
           },
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
@@ -795,13 +795,13 @@
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -880,7 +880,7 @@
           },
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
@@ -892,13 +892,13 @@
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -974,7 +974,7 @@
           },
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
@@ -986,13 +986,13 @@
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -1050,7 +1050,7 @@
           },
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
@@ -1068,13 +1068,13 @@
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -1144,13 +1144,13 @@
         "conjectures": [
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -1205,19 +1205,19 @@
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -1256,25 +1256,25 @@
         "conjectures": [
           {
             "label": "conj:t1-interface-pairing",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/t1-interface-pairing.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/t1-interface-pairing.md",
             "lean_ref": "qou:QOU.Nuclear.T1InterfacePairing.PairBonus",
             "title": "Like-pair pairing from the isospin-triplet interface"
           },
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -1365,7 +1365,7 @@
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -1403,13 +1403,13 @@
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -1468,13 +1468,13 @@
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -1526,13 +1526,13 @@
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
             "title": "The generator mode carries the electron unit"
           },
@@ -1851,7 +1851,7 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
@@ -1888,7 +1888,7 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
@@ -1928,7 +1928,7 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
@@ -1966,7 +1966,7 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
@@ -1978,7 +1978,7 @@
           },
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
@@ -2078,7 +2078,7 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },

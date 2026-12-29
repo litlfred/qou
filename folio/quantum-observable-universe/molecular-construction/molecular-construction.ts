@@ -218,6 +218,15 @@ export default chapter({
       ],
     }),
 
+    // Moved from fluid-dynamics when that chapter went to Volume 1 (bean qou-v5c1).
+    section({
+      title: "Two-vortex scattering channels",
+      label: "sec:two-vortex-scattering-channels",
+      blocks: [
+        "two-vortex-scattering-channels",
+      ],
+    }),
+
     // ── §8. Iterated confinement tower and toric stoichiometry ──────
     section({
       title: "Iterated confinement layers and toric chemical stoichiometry",

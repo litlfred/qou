@@ -9280,11 +9280,11 @@
    "lean_sha": "d960d13048c0",
    "theorems": []
   },
-  "folio/quantum-observable-universe/fluid-dynamics/equatorial-polar-kinetic-and-simplicial-hodge.lean": {
+  "folio/quantum-observable-universe/nuclear-interactions/equatorial-polar-kinetic-and-simplicial-hodge.lean": {
    "lean_sha": "f182d3828f1b",
    "theorems": []
   },
-  "folio/quantum-observable-universe/fluid-dynamics/half-twist-dihedral-framing-and-pion-sphere-ladder.lean": {
+  "folio/quantum-observable-universe/nuclear-interactions/half-twist-dihedral-framing-and-pion-sphere-ladder.lean": {
    "lean_sha": "54ef4249bc3f",
    "theorems": []
   },
@@ -9363,7 +9363,7 @@
    "lean_sha": "46af5c05ea59",
    "theorems": []
   },
-  "folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.lean": {
+  "folio/quantum-observable-universe/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.lean": {
    "lean_sha": "9b0e1a0cd33d",
    "theorems": [
     {

@@ -145,6 +145,7 @@ export default paper({
     chapterRef({ dir: "mass-endomorphism" }), // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
     chapterRef({ dir: "mechanics-of-the-aether" }), // Mechanics of the Aether: emergence material that cites nothing in Vols II–III (pressure, q-NS and vortices so far; owner 2026-12-18)
+    chapterRef({ dir: "fluid-dynamics" }), // Fluid dynamics of the brane (moved from Vol 2 to Vol 1, bean qou-v5c1)
 
     // ── Volume II: The Standard Model and Matter. Particle definitions, the Standard Model and the
     // eightfold way, nuclei, atoms and molecules, then the emergence chapters.
@@ -167,7 +168,6 @@ export default paper({
     chapterRef({ dir: "molecular-construction" }), // Molecular braids: H₂ → benzene
     chapterRef({ dir: "organic-chemistry" }), // Organic chemistry (covalent / Hopf-ring)
     chapterRef({ dir: "gravity-spacetime" }), // Gravity emergence: contact geometry + geodesic Madelung
-    chapterRef({ dir: "fluid-dynamics" }), // Fluid dynamics of the brane
     chapterRef({ dir: "stochastic-mechanics" }), // [NEW Ch 18 — Phase 6 scaffold] Markov-trace stochastic dynamics, Nelson, Itô
     chapterRef({ dir: "information-theory" }), // Information-theoretic perspectives
     chapterRef({ dir: "measurement-observation" }), // [NEW Ch 20 — Phase 6 scaffold] Quantum measurement as fibre-functor behaviour

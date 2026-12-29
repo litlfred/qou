@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/equatorial-polar-kinetic-and-simplicial-hodge",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/equatorial-polar-kinetic-and-simplicial-hodge"
+    "id": "folio/quantum-observable-universe/nuclear-interactions/equatorial-polar-kinetic-and-simplicial-hodge",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/equatorial-polar-kinetic-and-simplicial-hodge"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -70,7 +70,7 @@
         },
         "reviewed_at": "2026-12-18T17:18:34.269669Z",
         "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
-        "evidence": "EquatorialPolarKineticAndSimplicialHodge.lean:295-302 and :546-552 docstrings now state only the linear face-count identities and defer the Tr(Delta2^filled) reading to rem:equatorial-polar-simplicial-hodge-trace-reading (exists, fluid-dynamics/equatorial-polar-simplicial-hodge-trace-reading.ts); no other Tr(Delta claim left. Compiled in overlay; package and simplicial_hodge2_glued_tetrahedral_trace standard axioms."
+        "evidence": "EquatorialPolarKineticAndSimplicialHodge.lean:295-302 and :546-552 docstrings now state only the linear face-count identities and defer the Tr(Delta2^filled) reading to rem:equatorial-polar-simplicial-hodge-trace-reading (exists, nuclear-interactions/equatorial-polar-simplicial-hodge-trace-reading.ts); no other Tr(Delta claim left. Compiled in overlay; package and simplicial_hodge2_glued_tetrahedral_trace standard axioms."
       },
       {
         "field_hash": {

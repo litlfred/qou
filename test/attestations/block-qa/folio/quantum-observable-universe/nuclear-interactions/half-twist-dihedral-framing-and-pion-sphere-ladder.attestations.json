@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/half-twist-dihedral-framing-and-pion-sphere-ladder",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/half-twist-dihedral-framing-and-pion-sphere-ladder"
+    "id": "folio/quantum-observable-universe/nuclear-interactions/half-twist-dihedral-framing-and-pion-sphere-ladder",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/half-twist-dihedral-framing-and-pion-sphere-ladder"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -100,6 +100,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "mass-endomorphism",
       "climax-volume-mass",
       "mechanics-of-the-aether",
+      "fluid-dynamics",
     ],
   },
   {
@@ -127,7 +128,6 @@ export const meqouVolumes: MeqouVolume[] = [
       "molecular-construction",
       "organic-chemistry",
       "gravity-spacetime",
-      "fluid-dynamics",
       "stochastic-mechanics",
       "information-theory",
       "measurement-observation",
