@@ -1,4 +1,4 @@
-"""L1 to L6: the inequalities behind the comparison of the vacuum energy with one loop."""
+"""L1 to L7: the inequalities behind the comparison of the vacuum energy with one loop."""
 import numpy as np, itertools, sys, os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 rng=np.random.default_rng(31)
@@ -85,4 +85,16 @@ def L6():
                     u=[np.linalg.slogdet(wilson(X,q*A+c,m)) for c in (b,z) for q in (1,-1)]; v.append([sum((g.real*np.exp(h-e)) for g,h in u[i:i+2])/2 for i,e in ((0,lb),(2,l0))])
                 v=np.array(v); M=v.mean(0); r=v/M; dl=-np.log(M[0]/M[1]); er=(r[:,0]-r[:,1]).std()/len(v)**.5
                 print(f"L6 box {dims} m {m} t {t}: one loop {-(lb-l0)/X.F2(b)*2:.4f} = 2 dE0/|b|^2, delta/(t V) {dl/t/X.V:.5f} +- {er/t/X.V:.5f}, E_t(0)-E_0(0) per tV {-np.log(M[1])/t/X.V:.4f}, relative error of Z {(r[:,1].std()/len(v)**.5):.2f}",flush=True)
-if __name__=="__main__": {"L1":L1,"L23":L23,"L4":L4,"L5":L5,"L6":L6}[sys.argv[1]]()
+def L7():
+    n=0; a1=a2=np.inf
+    for dims in ((4,4),(5,4),(3,7),(8,3),(3,3,3),(4,3,3),(3,4,4)):
+        X=Torus(dims); N=dims[0]; Vs=X.V//N
+        for m in (-.95,-.7,-.4,-.1,0,.5):
+            l0=np.linalg.slogdet(wilson(X,np.zeros((len(dims),X.V)),m))[1]
+            for j in range(12):
+                A=rng.normal(size=(len(dims),X.V))*rng.choice([.1,.5,1,3]); l=np.linalg.slogdet(wilson(X,A,m))[1]; h=0
+                for s in range(N):
+                    B=np.tile(A.reshape(len(dims),N,Vs)[:,s],(1,N)); B[0]=0; h+=np.linalg.slogdet(wilson(X,B,m))[1]/N
+                n+=1; a1=min(a1,h-l); a2=min(a2,l0-h)
+    print(f"L7 cases {n}: smallest log(static product / |det M(A)|) {a1:.4f}, smallest log(det M(0) / static product) {a2:.4f}")
+if __name__=="__main__": {"L7":L7,"L1":L1,"L23":L23,"L4":L4,"L5":L5,"L6":L6}[sys.argv[1]]()
