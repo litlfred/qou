@@ -38,19 +38,19 @@ def sortFactor (c : ℕ × σ → ℕ × σ → R) : List (ℕ × σ) → R
 /-- The preorder "first index at most". -/
 abbrev idxLe (a b : ℕ × σ) : Prop := a.1 ≤ b.1
 
-instance : IsTotal (ℕ × σ) idxLe := ⟨fun a b => le_total a.1 b.1⟩
+instance : Std.Total (α := ℕ × σ) idxLe := ⟨fun a b => le_total a.1 b.1⟩
 instance : IsTrans (ℕ × σ) idxLe := ⟨fun _ _ _ h h' => le_trans h h'⟩
 
 variable {x : ℕ × σ → A} {c : ℕ × σ → ℕ × σ → R}
 
 theorem mul_prod_orderedInsert (hx : ∀ a p, p.1 < a.1 → x a * x p = c p a • (x p * x a))
-    (a : ℕ × σ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe) :
+    (a : ℕ × σ) (l : List (ℕ × σ)) (hl : l.Pairwise idxLe) :
     x a * (l.map x).prod = (l.map fun p => if p.1 < a.1 then c p a else 1).prod •
       ((l.orderedInsert idxLe a).map x).prod := by
   induction l with
   | nil => simp
   | cons b l ih =>
-    have hs := List.sorted_cons.1 hl
+    have hs := List.pairwise_cons.1 hl
     by_cases h : a.1 ≤ b.1
     · have h1 : ((b :: l).map fun p => if p.1 < a.1 then c p a else 1).prod = 1 := by
         refine List.prod_eq_one fun y hy => ?_
@@ -78,7 +78,7 @@ theorem prod_eq_sortFactor_smul (hx : ∀ a p, p.1 < a.1 → x a * x p = c p a �
       ((List.perm_insertionSort _ l).map _).prod_eq
     rw [show (a :: l).insertionSort idxLe = (l.insertionSort idxLe).orderedInsert idxLe a from rfl,
       List.map_cons, List.prod_cons, ih, mul_smul_comm,
-      mul_prod_orderedInsert hx a _ (List.sorted_insertionSort _ l), hp, smul_smul,
+      mul_prod_orderedInsert hx a _ (List.pairwise_insertionSort _ l), hp, smul_smul,
       sortFactor, mul_comm (sortFactor c l)]
 
 theorem filter_orderedInsert (j : ℕ) (a : ℕ × σ) (l : List (ℕ × σ)) :
@@ -103,13 +103,13 @@ theorem filter_insertionSort (j : ℕ) (l : List (ℕ × σ)) :
     rw [show (a :: l).insertionSort idxLe = (l.insertionSort idxLe).orderedInsert idxLe a from rfl,
       filter_orderedInsert, List.filter_cons, List.filter_cons, ih]
 
-theorem sorted_eq_append (M : ℕ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe)
+theorem sorted_eq_append (M : ℕ) (l : List (ℕ × σ)) (hl : l.Pairwise idxLe)
     (hM : ∀ p ∈ l, p.1 < M + 1) :
     l = l.filter (fun p => p.1 < M) ++ l.filter (fun p => p.1 = M) := by
   induction l with
   | nil => rfl
   | cons a l ih =>
-    have hs := List.sorted_cons.1 hl
+    have hs := List.pairwise_cons.1 hl
     have hr := ih hs.2 fun p hp => hM p (List.mem_cons_of_mem _ hp)
     by_cases h : a.1 < M
     · have h' : a.1 ≠ M := by omega
@@ -126,7 +126,7 @@ theorem sorted_eq_append (M : ℕ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe)
         Bool.false_eq_true, if_false, List.nil_append]
       rw [← hr]
 
-theorem sorted_eq_flatMap (M : ℕ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe)
+theorem sorted_eq_flatMap (M : ℕ) (l : List (ℕ × σ)) (hl : l.Pairwise idxLe)
     (hM : ∀ p ∈ l, p.1 < M) :
     l = (List.range M).flatMap fun j => l.filter (fun p => p.1 = j) := by
   induction M generalizing l with
@@ -149,7 +149,7 @@ theorem sorted_eq_flatMap (M : ℕ) (l : List (ℕ × σ)) (hl : l.Sorted idxLe)
 /-- `φ` is multiplicative on naturally ordered products: products of nonempty blocks of letters
 with strictly increasing first indices. -/
 def Factors (φ : A →ₗ[R] R) (x : ℕ × σ → A) : Prop :=
-  ∀ blocks : List (ℕ × List σ), blocks.Sorted (fun b b' => b.1 < b'.1) →
+  ∀ blocks : List (ℕ × List σ), blocks.Pairwise (fun b b' => b.1 < b'.1) →
     (∀ b ∈ blocks, b.2 ≠ []) →
     φ (blocks.map fun b => (b.2.map fun s => x (b.1, s)).prod).prod
       = (blocks.map fun b => φ (b.2.map fun s => x (b.1, s)).prod).prod
@@ -176,7 +176,7 @@ theorem prod_filter_ne_one {S : Type*} [Monoid S] (P : ℕ → Prop) [DecidableP
     · simp [hj, ih', h j List.mem_cons_self hj]
 
 theorem map_prod_sorted {φ : A →ₗ[R] R} (h1 : φ 1 = 1) (hφ : Factors φ x) (M : ℕ)
-    (l : List (ℕ × σ)) (hl : l.Sorted idxLe) (hM : ∀ p ∈ l, p.1 < M) :
+    (l : List (ℕ × σ)) (hl : l.Pairwise idxLe) (hM : ∀ p ∈ l, p.1 < M) :
     φ (l.map x).prod
       = ((List.range M).map fun j => φ ((l.filter fun p => p.1 = j).map x).prod).prod := by
   let P : ℕ → Prop := fun j => (l.filter fun p => p.1 = j).isEmpty = false
@@ -195,7 +195,7 @@ theorem map_prod_sorted {φ : A →ₗ[R] R} (h1 : φ 1 = 1) (hφ : Factors φ x
     conv_lhs => rw [sorted_eq_flatMap M l hl hM]
     rw [List.map_flatMap, List.flatMap_def, List.prod_flatten, List.map_map]
     rfl
-  · have : ((List.range M).filter P).Sorted (· < ·) := (List.sorted_lt_range M).filter _
+  · have : ((List.range M).filter P).Pairwise (· < ·) := (List.pairwise_lt_range (n := M)).filter _
     exact List.pairwise_map.2 this
   · intro b hb
     obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hb
@@ -212,7 +212,7 @@ theorem map_prod_eq {φ : A →ₗ[R] R} (hx : ∀ a p, p.1 < a.1 → x a * x p 
     φ (l.map x).prod = sortFactor c l *
       ((List.range M).map fun j => φ ((l.filter fun p => p.1 = j).map x).prod).prod := by
   rw [prod_eq_sortFactor_smul hx, map_smul, smul_eq_mul,
-    map_prod_sorted h1 hφ M _ (List.sorted_insertionSort _ l)
+    map_prod_sorted h1 hφ M _ (List.pairwise_insertionSort _ l)
       fun p hp => hM p ((List.mem_insertionSort _).1 hp)]
   simp only [filter_insertionSort]
 
@@ -254,8 +254,8 @@ theorem map_ofFn_singleton {φ : A →ₗ[R] R}
   refine mul_eq_zero_of_right _ (List.prod_eq_zero ?_)
   refine List.mem_map.2 ⟨(f k).1, List.mem_range.2 (hM _ ((List.mem_ofFn' _ _).2 ⟨k, rfl⟩)), ?_⟩
   have hs : (List.finRange m).filter (fun l => (f l).1 = (f k).1) = [k] := by
-    refine List.Perm.eq_of_sorted (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
-      ((List.pairwise_lt_finRange m).filter _) (List.sorted_singleton _) ?_
+    refine List.Perm.eq_of_pairwise (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
+      ((List.pairwise_lt_finRange m).filter _) (List.pairwise_singleton _ _) ?_
     refine (List.perm_ext_iff_of_nodup ((List.nodup_finRange m).filter _)
       (List.nodup_singleton _)).2 fun l => ?_
     simp only [List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq, List.mem_singleton]
@@ -296,7 +296,7 @@ theorem map_ofFn_pair {φ : A →ₗ[R] R}
   · refine Finset.prod_congr rfl fun w hw => ?_
     have hw := (Finset.mem_filter.1 hw).2
     have hs : (List.finRange m).filter (fun l => (f l).1 = (f w).1) = [w, V w] := by
-      refine List.Perm.eq_of_sorted (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
+      refine List.Perm.eq_of_pairwise (le := (· < ·)) (fun a b _ _ h h' => (lt_asymm h h').elim)
         ((List.pairwise_lt_finRange m).filter _) (by simpa using hw) ?_
       refine (List.perm_ext_iff_of_nodup ((List.nodup_finRange m).filter _)
         (by simpa using hw.ne)).2 fun l => ?_

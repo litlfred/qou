@@ -199,7 +199,7 @@ theorem five_dvd_card_of_fixed_free (φ : Equiv.Perm α) (hφ5 : φ ^ 5 = 1) :
           have h4 : φ⁻¹ z = (φ ^ 4) z := by
             apply φ.injective
             have h5 : φ ((φ ^ 4) z) = (φ ^ 5) z := by rw [pow_succ']; rfl
-            rw [Equiv.Perm.apply_inv_self, h5, perm_pow5_apply φ hφ5]
+            rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply, h5, perm_pow5_apply φ hφ5]
           rw [h4]
           have h1 := orbit5Finset_invariant φ hφ5 x z hz
           have h2 := orbit5Finset_invariant φ hφ5 x (φ z) h1
@@ -208,7 +208,7 @@ theorem five_dvd_card_of_fixed_free (φ : Equiv.Perm α) (hφ5 : φ ^ 5 = 1) :
           have hp4 : (φ ^ 4) z = φ (φ (φ (φ z))) := by
             simp [pow_succ', Equiv.Perm.mul_apply]
           rwa [hp4]
-        have hyOrb : y = φ⁻¹ (φ y) := (Equiv.Perm.inv_apply_self φ y).symm
+        have hyOrb : y = φ⁻¹ (φ y) := (Equiv.symm_apply_apply φ y).symm
         rw [hyOrb] at hyNotOrb
         exact hyNotOrb (hinvOrb (φ y) hφyOrb)
       have hfree' : ∀ y ∈ S', φ y ≠ y := fun y hy => hfree y (Finset.mem_sdiff.mp hy).1
@@ -227,7 +227,7 @@ theorem z5_branch_orbit_card_split (φ : Equiv.Perm α) (hφ5 : φ ^ 5 = 1)
   let FixB := B.filter (fun x => φ x = x)
   let FreeB := B.filter (fun x => ¬(φ x = x))
   have hpart : FixB.card + FreeB.card = B.card :=
-    Finset.filter_card_add_filter_neg_card_eq_card (s := B) (p := fun x => φ x = x)
+    Finset.card_filter_add_card_filter_not (s := B) (p := fun x => φ x = x)
   have hFreeInv : ∀ y ∈ FreeB, φ y ∈ FreeB := by
     intro y hy
     rcases Finset.mem_filter.mp hy with ⟨hyB, hyNe⟩
@@ -430,7 +430,7 @@ theorem bolza_hyperelliptic_z5_classification
   have hg2 : 2 ≤ g := by omega
   have hpart :
       (B.filter (fun x => φ x = x)).card + (B.filter (fun x => ¬(φ x = x))).card = B.card :=
-    Finset.filter_card_add_filter_neg_card_eq_card (s := B) (p := fun x => φ x = x)
+    Finset.card_filter_add_card_filter_not (s := B) (p := fun x => φ x = x)
   have h5 : ζ ^ 5 = 1 := pow5_eq_one_of_cyclotomic5 hζ
   refine ⟨⟨hg2, ?_⟩, ⟨cyclotomic5_orbit_poly_prod hζ a, ?_, z5Act_preserves_bolza_quintic h5⟩⟩
   · intro hgEq2

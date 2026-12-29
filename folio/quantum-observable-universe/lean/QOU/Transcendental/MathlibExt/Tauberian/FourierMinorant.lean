@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Distribution.FourierSchwartz
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 
 /-!
 # A band-limited minorant of an interval
@@ -28,8 +28,8 @@ theorem fourier_conv {f g : ℝ → ℂ} (hf : Integrable f) (hg : Integrable g)
     rw [Circle.smul_def, Real.fourierChar_apply]
     congr 3
     simp [mul_comm]; ring
-  rw [Real.fourierIntegral_real_eq_integral_exp_smul, Real.fourierIntegral_real_eq_integral_exp_smul,
-    Real.fourierIntegral_real_eq_integral_exp_smul]
+  rw [Real.fourier_real_eq_integral_exp_smul, Real.fourier_real_eq_integral_exp_smul,
+    Real.fourier_real_eq_integral_exp_smul]
   have h := integral_convolution (L := ContinuousLinearMap.mul ℂ ℂ) (hi hf) (hi hg)
   rw [ContinuousLinearMap.mul_apply'] at h
   rw [← h]
@@ -47,7 +47,7 @@ theorem fourier_conv {f g : ℝ → ℂ} (hf : Integrable f) (hg : Integrable g)
 /-- The Fourier transform of an even real function is real. -/
 theorem fourier_even_real {r : ℝ → ℝ} (h : ∀ x, r (-x) = r x) (u : ℝ) :
     conj (𝓕 (fun x => (r x : ℂ)) u) = 𝓕 (fun x => (r x : ℂ)) u := by
-  rw [Real.fourierIntegral_real_eq_integral_exp_smul, ← integral_conj, ← integral_neg_eq_self]
+  rw [Real.fourier_real_eq_integral_exp_smul, ← integral_conj, ← integral_neg_eq_self]
   refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
   show conj (cexp _ • (r (-v) : ℂ)) = _ • _
   rw [h, smul_eq_mul, smul_eq_mul, map_mul, conj_ofReal, ← Complex.exp_conj, map_mul, conj_I, conj_ofReal]
@@ -107,7 +107,7 @@ theorem exists_minorant : ∃ (h : ℝ → ℂ) (D K : ℝ), 0 < D ∧ 0 < K ∧
       have e2 := congrFun (VectorFourier.fourierIntegral_const_smul (μ := volume) (e := Real.fourierChar)
         (L := innerₗ ℝ) (iteratedDeriv 2 φ) (κ : ℂ)) u
       exact e1.trans (congrArg (𝓕 φ u + ·) e2)
-    have h3 := congrFun (Real.fourierIntegral_iteratedDeriv (N := ⊤) (n := 2) hφc
+    have h3 := congrFun (Real.fourier_iteratedDeriv (N := ⊤) (n := 2) hφc
       (fun n _ => (hd n).1.integrable_of_hasCompactSupport (hd n).2) le_top) u
     rw [h2, h3, hF, smul_eq_mul, smul_eq_mul]
     have h4 : (2 * Real.pi * I * u) ^ 2 = ((-(2 * Real.pi * u) ^ 2 : ℝ) : ℂ) := by

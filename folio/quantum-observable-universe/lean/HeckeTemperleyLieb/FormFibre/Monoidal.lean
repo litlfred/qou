@@ -4,6 +4,9 @@ import HeckeTemperleyLieb.TLRectFibreMonoidal
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The functor of a bilinear form is monoidal
 

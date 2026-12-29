@@ -114,7 +114,6 @@ theorem range_toFil (n : ℕ) : LinearMap.range (toFil 𝔞 A n) = fil 𝔞 A n 
   refine le_antisymm ?_ (Submodule.smul_le.mpr fun r hr x _ => ⟨⟨r, hr⟩ ⊗ₜ x, rfl⟩)
   rintro _ ⟨t, rfl⟩
   induction t with
-  | zero => rw [map_zero]; exact zero_mem _
   | add x y hx hy => rw [map_add]; exact add_mem hx hy
   | tmul r x => exact Submodule.smul_mem_smul r.2 trivial
 
@@ -191,13 +190,11 @@ theorem symbol_eq_zero {n : ℕ} {x : A} (hx : x ∈ fil 𝔞 A n) :
   rw [map_add]
   refine add_mem ?_ ?_
   · induction s with
-    | zero => rw [map_zero, map_zero]; exact zero_mem _
     | add x y hx hy => rw [map_add, map_add]; exact add_mem hx hy
     | tmul r x =>
       rw [LinearMap.lTensor_tmul, toFil_tmul]
       exact smul_mem_fil_succ r.2 ((H.ker _).1 x.2)
   · induction s' with
-    | zero => rw [map_zero, map_zero]; exact zero_mem _
     | add x y hx hy => rw [map_add, map_add]; exact add_mem hx hy
     | tmul r x =>
       rw [LinearMap.rTensor_tmul, toFil_tmul]
@@ -222,14 +219,12 @@ theorem symbol_mul_mul {n : ℕ} {x : A} (hx : x ∈ fil 𝔞 A n) (a b : A) (h 
       toFil 𝔞 A n ((LinearMap.mulLeftRight R (a, b)).lTensor _ t) := by
     clear hx
     induction t with
-    | zero => simp
     | add x y hx hy =>
       rw [map_add, mul_add, add_mul, hx, hy, map_add, map_add]
     | tmul r x => simp [LinearMap.mulLeftRight_apply]
   rw [e, H.symbol_toFil, H.symbol_toFil]
   clear e hx
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul r x =>
     simp only [LinearMap.lTensor_tmul, grMap, TensorProduct.map_tmul, AlgHom.toLinearMap_apply,
@@ -245,13 +240,11 @@ theorem symbol_map {B : Type*} {P : Type*} [Ring B] [Algebra R B] [CommRing P] [
   have e' : φ (toFil 𝔞 A n t) = toFil 𝔞 B n (φ.toLinearMap.lTensor _ t) := by
     clear hx
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul r x => simp
   rw [e', H'.symbol_toFil, H.symbol_toFil]
   clear e' hx
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul r x => simp [grMap, e]
 
@@ -287,9 +280,9 @@ theorem isUnit_of_sub_one_mem {x : A} (hx : x - 1 ∈ fil 𝔞 A 1) : IsUnit x :
   set t : A := 1 - x with ht
   have htm : t ∈ fil 𝔞 A 1 := by rw [ht, ← neg_sub]; exact neg_mem hx
   obtain ⟨z, hz⟩ := H.exists_lim (fun n => ∑ m ∈ Finset.range (n + 1), t ^ m) fun n => by
-    dsimp only
+    try dsimp only
     rw [Finset.sum_range_succ _ (n + 1), add_sub_cancel_left]
-    exact fil_pow htm (n + 1)
+    (try exact fil_pow htm (n + 1))
   have e1 : x = 1 - t := by rw [ht, sub_sub_cancel]
   refine isUnit_iff_exists.2 ⟨z, ?_, ?_⟩ <;> rw [← sub_eq_zero] <;>
     refine H.separated fun n => fil_succ_le n ?_

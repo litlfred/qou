@@ -206,7 +206,7 @@ theorem four_smul_sum_isoEx (ψ : State A M) :
     (4 : ℤ) • ∑ p ∈ pairs A, isoEx p ψ = fourT ψ + ((A : ℤ) * (A - 4)) • ψ := by
   funext x
   have h := four_smul_sum_exchange (ψ x)
-  rw [Pi.smul_apply, sum_apply, Pi.add_apply, Pi.smul_apply]
+  rw [Pi.smul_apply, Finset.sum_apply, Pi.add_apply, Pi.smul_apply]
   exact h
 
 /-- **Fermions**: if exchanging two nucleons completely (position, spin and isospin) changes the

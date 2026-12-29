@@ -40,7 +40,7 @@ namespace QuantumWeight
 namespace GenericRing
 
 /-- The polynomials that do not vanish at `1`. -/
-def S : Submonoid ℚ[X] := (nonZeroDivisors ℚ).comap (evalRingHom (1 : ℚ)).toMonoidHom
+noncomputable def S : Submonoid ℚ[X] := (nonZeroDivisors ℚ).comap (evalRingHom (1 : ℚ)).toMonoidHom
 
 lemma mem_S {p : ℚ[X]} : p ∈ S ↔ p.eval 1 ≠ 0 := by
   rw [S, Submonoid.mem_comap]; exact mem_nonZeroDivisors_iff_ne_zero
@@ -56,7 +56,7 @@ instance : IsDomain A := IsLocalization.isDomain_localization S_le
 instance : IsPrincipalIdealRing A := ⟨fun J => by
   obtain ⟨g, hg⟩ := IsPrincipalIdealRing.principal (J.comap (algebraMap ℚ[X] A))
   refine ⟨algebraMap ℚ[X] A g, ?_⟩
-  rw [← IsLocalization.map_comap S A J, hg]
+  rw [← IsLocalization.map_under S A J, Ideal.under, hg]
   change Ideal.map _ (Ideal.span {g}) = Ideal.span _
   rw [Ideal.map_span, Set.image_singleton]⟩
 

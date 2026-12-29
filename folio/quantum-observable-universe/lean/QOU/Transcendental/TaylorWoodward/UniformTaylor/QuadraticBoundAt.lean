@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Topology.Compactness.Compact
+import Mathlib.Analysis.Calculus.ContDiff.Comp
 
 set_option autoImplicit false
 

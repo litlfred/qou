@@ -1,4 +1,5 @@
 {
+ "scriptFile": "two_flavour_models.py",
  "checks": {
   "E7.b_pp_eigen_q": {
    "pass": true,

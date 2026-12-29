@@ -56,7 +56,7 @@ theorem plane_cube_eq_lintegral_space :
     field_simp
   rw [lintegral_congr_ae h1, lintegral_lintegral_swap
     (by apply Measurable.aemeasurable; unfold Function.uncurry; fun_prop)]
-  haveI : NoAtoms (volume : Measure (ℝ × ℝ × ℝ)) := by
+  haveI : NullSingletonClass (volume : Measure (ℝ × ℝ × ℝ)) := by
     rw [Measure.volume_eq_prod]; infer_instance
   have hf : ({0} : Set (ℝ × ℝ × ℝ))ᶜ ∈ ae (volume : Measure (ℝ × ℝ × ℝ)) :=
     compl_mem_ae_iff.2 (measure_singleton _)

@@ -244,8 +244,9 @@ def tripletOfPremises (S : SelectionPremises R) (P : SlotPremises R) :
     (fun i => 2 * P.slot (bosonOfIndex i))
     (by
       obtain ⟨hW, hZ, hH⟩ := P.slots_forced
-      refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-        simp [bosonOfIndex, sectorOfPremises, hW, hZ, hH])
+      refine ⟨?_, ?_, ?_, (sectorOfPremises P).w_doublet, (sectorOfPremises P).z_doublet,
+        (sectorOfPremises P).higgs_singlet⟩ <;>
+        simp [bosonOfIndex, hW, hZ, hH])
 
 end FromPremises
 

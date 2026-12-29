@@ -25,7 +25,7 @@ theorem quad_bound {f f' f'' : ℝ → ℝ} {a b y₀ m : ℝ} (hy : y₀ ∈ Ic
     (h0 : f' y₀ = 0) (hm : ∀ y ∈ Icc a b, f'' y ≤ -m) {y : ℝ} (h : y ∈ Icc a b) :
     f y ≤ f y₀ - m / 2 * (y - y₀) ^ 2 := by
   have k1 : ∀ y ∈ Icc a b, HasDerivAt (fun y => f' y + m * (y - y₀)) (f'' y + m) y := fun y hy => by
-    simpa using (h2 y hy).add (((hasDerivAt_id y).sub_const y₀).const_mul m)
+    exact ((h2 y hy).add (((hasDerivAt_id y).sub_const y₀).const_mul m)).congr_deriv (by simp)
   have k2 : ∀ y ∈ Icc a b, HasDerivAt (fun y => f y + m / 2 * (y - y₀) ^ 2)
       (f' y + m * (y - y₀)) y := fun y hy => by
     have := (h1 y hy).add ((((hasDerivAt_id y).sub_const y₀).pow 2).const_mul (m / 2))

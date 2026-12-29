@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Star.Module
 import Mathlib.Algebra.Star.Pi
 import Mathlib.Data.Fin.VecNotation

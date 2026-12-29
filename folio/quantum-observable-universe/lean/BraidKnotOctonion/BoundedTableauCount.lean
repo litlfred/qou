@@ -312,10 +312,10 @@ theorem colLen_eq_of_mem {μ : YoungDiagram} {j r : ℕ} (h : ∀ i, (i, j) ∈ 
 
 /-- The cells of the shape with row lengths `l`. -/
 theorem mem_cells_of_parts {n : ℕ} (lam : Nat.Partition n) {l : List ℕ} (hl : lam.parts = l)
-    (hs : l.Sorted (· ≥ ·)) (i j : ℕ) :
+    (hs : l.Pairwise (· ≥ ·)) (i j : ℕ) :
     (i, j) ∈ (partitionShape lam).cells ↔ j < l.getD i 0 := by
   have h : lam.parts.sort (· ≥ ·) = l := by
-    rw [hl]; exact List.eq_of_perm_of_sorted (List.mergeSort_perm l _) (Multiset.sort_sorted _ _) hs
+    rw [hl]; exact List.Perm.eq_of_pairwise (fun _ _ _ _ h₁ h₂ => antisymm h₁ h₂) (Multiset.pairwise_sort _ _) hs (List.mergeSort_perm l _)
   rw [YoungDiagram.mem_cells, partitionShape, YoungDiagram.mem_ofRowLens]
   simp only [h]
   rcases lt_or_ge i l.length with hi | hi
@@ -445,6 +445,12 @@ theorem card_standard_three {a b c : Nat.Partition 3} (ha : a.parts = {3}) (hb :
   have h2 := h 2
   have h3 := h 3
   simp [Nat.choose] at h1 h2 h3
+  have k1 : Fintype.card (StandardYoungTableau (partitionShape a)) = 1 := h1
+  have k2 : Fintype.card (StandardYoungTableau (partitionShape a)) * 4 +
+      Fintype.card (StandardYoungTableau (partitionShape b)) * 2 = 8 := h2
+  have k3 : Fintype.card (StandardYoungTableau (partitionShape a)) * 10 +
+      Fintype.card (StandardYoungTableau (partitionShape b)) * 8 +
+      Fintype.card (StandardYoungTableau (partitionShape c)) = 27 := h3
   omega
 
 end Three

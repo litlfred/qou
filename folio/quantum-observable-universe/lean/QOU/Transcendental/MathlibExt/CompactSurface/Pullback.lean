@@ -29,13 +29,13 @@ noncomputable def pullEquiv : Mero X ≃ₐ[ℂ] Mero X :=
   AlgEquiv.ofAlgHom (pull φ h1 h2) (pull φ.symm h2 h1)
     (AlgHom.ext fun F => by
       obtain ⟨f, rfl⟩ := mk_surjective F
-      rw [AlgHom.comp_apply, pull_mk, pull_mk]
+      change mk (pullFun φ h1 h2 (pullFun φ.symm h2 h1 f)) = mk f
       refine congrArg mk (Subtype.ext (funext fun x => ?_))
       change (f : X → ℂ) (φ.symm (φ x)) = (f : X → ℂ) x
       rw [φ.symm_apply_apply])
     (AlgHom.ext fun F => by
       obtain ⟨f, rfl⟩ := mk_surjective F
-      rw [AlgHom.comp_apply, pull_mk, pull_mk]
+      change mk (pullFun φ.symm h2 h1 (pullFun φ h1 h2 f)) = mk f
       refine congrArg mk (Subtype.ext (funext fun x => ?_))
       change (f : X → ℂ) (φ (φ.symm x)) = (f : X → ℂ) x
       rw [φ.apply_symm_apply])

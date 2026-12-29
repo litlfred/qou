@@ -22,7 +22,9 @@ def osc (x : ℝ) : ℂ := sol (-x)
 def osc' (x : ℝ) : ℂ := -solDeriv (-x)
 
 theorem osc_deriv (x : ℝ) : HasDerivAt osc (osc' x) x := by
-  simpa [osc, osc', Function.comp_def] using (hasDerivAt_sol (-x)).scomp x (hasDerivAt_neg x)
+  have h := (hasDerivAt_sol (-x)).scomp x (hasDerivAt_neg x)
+  simp only [Function.comp_def, neg_one_smul] at h
+  exact h
 
 end
 

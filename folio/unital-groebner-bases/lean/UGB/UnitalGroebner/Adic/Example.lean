@@ -40,7 +40,7 @@ theorem p_regular (a : ℤ_[p]) (ha : (p : ℤ_[p]) • a = 0) : a = 0 := by
   exact ha.resolve_left (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
 
 theorem isUnital_empty : IsUnital (b₀ p) ((toZMod : ℤ_[p] →+* ZMod p) '' ∅) := by
-  simp [IsUnital]
+  simp [UnitalGroebner.Defs.IsUnital]
 
 theorem isGroebnerBasis_empty : IsGroebnerBasis (b₀ p) ((toZMod : ℤ_[p] →+* ZMod p) '' ∅) := by
   intro x hx

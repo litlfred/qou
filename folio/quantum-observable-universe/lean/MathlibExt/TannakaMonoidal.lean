@@ -3,6 +3,9 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.CategoryTheory.Abelian.Exact
 import Mathlib.CategoryTheory.Linear.LinearFunctor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Tannaka–Krein reconstruction as a monoidal equivalence
 
@@ -57,22 +60,18 @@ noncomputable def tensor (M N : FGComodule R A) : FGComodule R A where
             (TensorProduct.assoc R _ _ _ (M.coact.rTensor A t) ⊗ₜ
               TensorProduct.assoc R _ _ _ (N.coact.rTensor A s)) := fun t s => by
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
       | tmul x a =>
         induction s with
-        | zero => simp
         | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
         | tmul y b =>
           simp only [mulMap_tmul, LinearMap.rTensor_tmul, tcoact_tmul]
           generalize M.coact x = t
           generalize N.coact y = s
           induction t with
-          | zero => simp
           | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
           | tmul x' a' =>
             induction s with
-            | zero => simp
             | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, TensorProduct.add_tmul, ha, hb]
             | tmul y' b' => simp
     have h2 : ∀ (t : M.carrier ⊗[R] A) (s : N.carrier ⊗[R] A),
@@ -81,15 +80,12 @@ noncomputable def tensor (M N : FGComodule R A) : FGComodule R A where
             ((Coalgebra.comul (R := R) (A := A)).lTensor _ t ⊗ₜ
               (Coalgebra.comul (R := R) (A := A)).lTensor _ s) := fun t s => by
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
       | tmul x a =>
         induction s with
-        | zero => simp
         | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
         | tmul y b => simp
     induction u with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul x y => rw [tcoact_tmul, h1, h2, M.coassoc, N.coassoc]
   counit u := by
@@ -99,18 +95,15 @@ noncomputable def tensor (M N : FGComodule R A) : FGComodule R A where
         TensorProduct.rid R _ ((Coalgebra.counit (R := R) (A := A)).lTensor _ t) ⊗ₜ
           TensorProduct.rid R _ ((Coalgebra.counit (R := R) (A := A)).lTensor _ s) := fun t s => by
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
       | tmul x a =>
         induction s with
-        | zero => simp
         | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
         | tmul y b =>
           simp only [mulMap_tmul, LinearMap.lTensor_tmul, Bialgebra.counit_mul, TensorProduct.rid_tmul,
             TensorProduct.smul_tmul', TensorProduct.tmul_smul, mul_smul]
           exact congrArg (· ⊗ₜ[R] y) (smul_comm _ _ _)
     induction u with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul x y => rw [tcoact_tmul, h, M.counit, N.counit]
 
@@ -131,16 +124,13 @@ noncomputable def tmap {M M' N N' : FGComodule R A} (f : M ⟶ M') (g : N ⟶ N'
         mulMap M'.carrier N'.carrier A (f.lin.rTensor A t ⊗ₜ g.lin.rTensor A s) =
           (TensorProduct.map f.lin g.lin).rTensor A (mulMap _ _ A (t ⊗ₜ s)) := fun t s => by
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
       | tmul x a =>
         induction s with
-        | zero => simp
         | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
         | tmul y b => simp
     change tcoact M' N' _ = LinearMap.rTensor A _ (tcoact M N u)
     induction u with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul x y =>
       exact (congrArg (mulMap M'.carrier N'.carrier A)
@@ -164,23 +154,18 @@ theorem assoc_comm (M N P : FGComodule R A) (u : (M.carrier ⊗[R] N.carrier) �
         (TensorProduct.assoc R M.carrier N.carrier P.carrier).toLinearMap.rTensor A
           (mulMap (M.carrier ⊗[R] N.carrier) P.carrier A (mulMap _ _ A (t ⊗ₜ s) ⊗ₜ r)) := fun t s r => by
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
     | tmul x a =>
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, TensorProduct.add_tmul, ha, hb]
       | tmul y b =>
         induction r with
-        | zero => simp
         | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
         | tmul z c => simp [mul_assoc]
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul u z =>
     induction u with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
     | tmul x y => exact h (M.coact x) (N.coact y) (P.coact z)
 
@@ -191,11 +176,9 @@ theorem lid_comm (M : FGComodule R A) (u : R ⊗[R] M.carrier) :
       (TensorProduct.lid R M.carrier).toLinearMap.rTensor A
         (mulMap R M.carrier A ((r ⊗ₜ (1 : A)) ⊗ₜ t)) := fun r t => by
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, smul_add, ha, hb]
     | tmul x a => simp [TensorProduct.smul_tmul']
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul r x =>
     rw [TensorProduct.lid_tmul, map_smul, h]; rfl
@@ -207,11 +190,9 @@ theorem rid_comm (M : FGComodule R A) (u : M.carrier ⊗[R] R) :
       (TensorProduct.rid R M.carrier).toLinearMap.rTensor A
         (mulMap M.carrier R A (t ⊗ₜ (r ⊗ₜ (1 : A)))) := fun r t => by
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, smul_add, ha, hb]
     | tmul x a => simp [TensorProduct.smul_tmul']
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x r =>
     rw [TensorProduct.rid_tmul, map_smul, h]; rfl
@@ -232,9 +213,9 @@ noncomputable instance : MonoidalCategory (FGComodule R A) := .ofTensorHom
   (tensorHom_comp_tensorHom := fun _ _ _ _ => hom_ext (TensorProduct.map_comp _ _ _ _).symm)
   (associator_naturality := fun _ _ _ => hom_ext (TensorProduct.ext_threefold fun _ _ _ => rfl))
   (leftUnitor_naturality := fun f => hom_ext
-    (TensorProduct.ext' fun r x => (map_smul f.lin r x).symm))
+    (TensorProduct.ext' fun (r : R) x => (map_smul f.lin r x).symm))
   (rightUnitor_naturality := fun f => hom_ext
-    (TensorProduct.ext' fun x r => (map_smul f.lin r x).symm))
+    (TensorProduct.ext' fun x (r : R) => (map_smul f.lin r x).symm))
   (pentagon := fun _ _ _ _ => hom_ext (TensorProduct.ext_fourfold fun _ _ _ _ => rfl))
   (triangle := fun _ _ => hom_ext (TensorProduct.ext_threefold fun x (r : R) y =>
     (TensorProduct.smul_tmul r x y).symm))
@@ -257,7 +238,6 @@ theorem coact_mu (X Y : C) (u : F.obj X ⊗[R] F.obj Y) :
     coact (X ⊗ Y) (F.mu X Y u) = (F.mu X Y).toLinearMap.rTensor (Coend F)
       (FGComodule.tcoact (fibreComodule F X) (fibreComodule F Y) u) := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x y =>
     refine F.ext_rTensor fun ψ => (TensorProduct.lid R (Coend F)).injective ?_

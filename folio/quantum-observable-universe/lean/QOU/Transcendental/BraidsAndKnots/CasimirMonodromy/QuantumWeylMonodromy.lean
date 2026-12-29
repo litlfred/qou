@@ -32,6 +32,8 @@ namespace KZHolonomy
 open QOU.MathlibExt.Braid QOU.SchurWeyl.MatrixFock QuantumWeight QuantumWeight.QWt QOU.BraidsAndKnots.CasimirFlatness QOU.KZ.AssociatorLaws
 open GenericSolution PowerSeries
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {m : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
 /-- **The monodromy of the Casimir connection of `𝔰𝔩_{m+1}` is the quantum Weyl group action**, over `ℂ⟦h⟧` and for every number `h` such that `e^{2πih}` is not a

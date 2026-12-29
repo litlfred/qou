@@ -27,7 +27,9 @@ theorem second_diff (f f' f'' : ℝ → ℝ) (hf : ∀ x, HasDerivAt f (f' x) x)
     intro t
     have h1 := (hf (x + t)).comp t ((hasDerivAt_id t).const_add x)
     have h2 := (hf (x - t)).comp t ((hasDerivAt_id t).const_sub x)
-    convert h1.add h2 using 1; simp; ring
+    convert h1.add h2 using 1
+    · rfl
+    · ring
   have hI : ∫ t in (0 : ℝ)..h, (f' (x + t) - f' (x - t)) = f (x + h) - 2 * f x + f (x - h) := by
     rw [integral_eq_sub_of_hasDerivAt (fun t _ => hF t)
       (((f'c.comp (continuous_const.add continuous_id)).sub

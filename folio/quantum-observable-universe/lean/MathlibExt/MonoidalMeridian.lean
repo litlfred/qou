@@ -126,42 +126,44 @@ theorem closeL_smul (r : R) (X : B ⟶ B) : closeL cup cap (r • X) = r • clo
 /-- `X` on the left of `A`, as an algebra map -/
 def sideRHom (R : Type*) [CommRing R] [Linear R D] [MonoidalLinear R D] (A : D) :
     End (𝟙_ D) →ₐ[R] End A where
-  toFun := sideR A
-  map_one' := sideR_id A
-  map_mul' X Y := sideR_comp A Y X
-  map_zero' := by simp [sideR]
-  map_add' := sideR_add
+  toFun X := End.of (sideR A X.asHom)
+  map_one' := End.ext (sideR_id A)
+  map_mul' X Y := End.ext (sideR_comp A Y.asHom X.asHom)
+  map_zero' := End.ext (by simp [sideR])
+  map_add' X Y := End.ext (sideR_add X.asHom Y.asHom)
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
+    refine End.ext ?_
     change sideR A (r • 𝟙 _) = r • 𝟙 _
     rw [sideR_smul, sideR_id]
 
 /-- `X` on the right of `A`, as an algebra map -/
 def sideLHom (R : Type*) [CommRing R] [Linear R D] [MonoidalLinear R D] (A : D) :
     End (𝟙_ D) →ₐ[R] End A where
-  toFun := sideL A
-  map_one' := sideL_id A
-  map_mul' X Y := sideL_comp A Y X
-  map_zero' := by simp [sideL]
-  map_add' := sideL_add
+  toFun X := End.of (sideL A X.asHom)
+  map_one' := End.ext (sideL_id A)
+  map_mul' X Y := End.ext (sideL_comp A Y.asHom X.asHom)
+  map_zero' := End.ext (by simp [sideL])
+  map_add' X Y := End.ext (sideL_add X.asHom Y.asHom)
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
+    refine End.ext ?_
     change sideL A (r • 𝟙 _) = r • 𝟙 _
     rw [sideL_smul, sideL_id]
 
 /-- `closeR` as a linear map -/
 def closeRL (R : Type*) [CommRing R] [Linear R D] [MonoidalLinear R D]
     (cup : 𝟙_ D ⟶ A ⊗ B) (cap : A ⊗ B ⟶ 𝟙_ D) : End A →ₗ[R] End (𝟙_ D) where
-  toFun := closeR cup cap
-  map_add' := closeR_add
-  map_smul' := closeR_smul
+  toFun Y := End.of (closeR cup cap Y.asHom)
+  map_add' X Y := End.ext (closeR_add X.asHom Y.asHom)
+  map_smul' r X := End.ext (closeR_smul r X.asHom)
 
 /-- `closeL` as a linear map -/
 def closeLL (R : Type*) [CommRing R] [Linear R D] [MonoidalLinear R D]
     (cup : 𝟙_ D ⟶ A ⊗ B) (cap : A ⊗ B ⟶ 𝟙_ D) : End B →ₗ[R] End (𝟙_ D) where
-  toFun := closeL cup cap
-  map_add' := closeL_add
-  map_smul' := closeL_smul
+  toFun Y := End.of (closeL cup cap Y.asHom)
+  map_add' X Y := End.ext (closeL_add X.asHom Y.asHom)
+  map_smul' r X := End.ext (closeL_smul r X.asHom)
 
 /-- the meridian map as a linear map -/
 def meridianL (R : Type*) [CommRing R] [Linear R D] [MonoidalLinear R D]

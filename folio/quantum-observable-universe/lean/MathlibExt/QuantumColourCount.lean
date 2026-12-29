@@ -258,7 +258,7 @@ lemma octet_gen_E {T : Submodule A (Oct (A := A) 2 q)} (hT : ∀ i, ∀ y ∈ T,
   have hsm : ∀ (u : Aˣ) (x : VV 2 A), (u : A) • x ∈ S → x ∈ S := fun u x hx =>
     (Submodule.smul_mem_iff_of_isUnit S u.isUnit).1 hx
   have m20 : eb (A := A) (n := 2) 2 0 ∈ S := ⟨_, h, rfl⟩
-  have m10 : eb (A := A) (n := 2) 1 0 ∈ S := hsm (kap (n := 2) q 1 0)⁻¹ _ (by
+  have m10 : eb (A := A) (n := 2) 1 0 ∈ S := hsm (vecKap (n := 2) q 1 0)⁻¹ _ (by
     have := hS 1 _ m20; rw [E_eb] at this; simpa using this)
   have m21 : eb (A := A) (n := 2) 2 1 ∈ S := hsm (-q) _ (by
     have := hS 0 _ m20; rw [E_eb] at this
@@ -267,20 +267,20 @@ lemma octet_gen_E {T : Submodule A (Oct (A := A) 2 q)} (hT : ∀ i, ∀ y ∈ T,
   have h0 : eb (A := A) (n := 2) 1 1 - ((q⁻¹ * q⁻¹ : Aˣ) : A) • eb 0 0 ∈ S := hsm (-q) _ (by
     have := hS 0 _ m10; rw [E_eb] at this
     convert this using 1
-    simp [kap, vwt, smul_sub, smul_smul]; abel)
+    simp [vecKap, vwt, smul_sub, smul_smul]; abel)
   have h1 : eb (A := A) (n := 2) 2 2 - ((q⁻¹ * q⁻¹ : Aˣ) : A) • eb 1 1 ∈ S := hsm (-q) _ (by
     have := hS 1 _ m21; rw [E_eb] at this
     convert this using 1
-    simp [kap, vwt, smul_sub, smul_smul]; abel)
+    simp [vecKap, vwt, smul_sub, smul_smul]; abel)
   have m12 : eb (A := A) (n := 2) 1 2 ∈ S := hsm (-q) _ (by
     have := hS 1 _ h0; rw [LinearMap.map_sub, LinearMap.map_smul, E_eb, E_eb] at this
     convert this using 1
     simp; match_scalars; ring1)
-  have m01 : eb (A := A) (n := 2) 0 1 ∈ S := hsm (-(q⁻¹ * q⁻¹ * (kap (n := 2) q 0 1)⁻¹)) _ (by
+  have m01 : eb (A := A) (n := 2) 0 1 ∈ S := hsm (-(q⁻¹ * q⁻¹ * (vecKap (n := 2) q 0 1)⁻¹)) _ (by
     have := hS 0 _ h1; rw [LinearMap.map_sub, LinearMap.map_smul, E_eb, E_eb] at this
     convert this using 1
     simp [smul_smul]; match_scalars; ring1)
-  have m02 : eb (A := A) (n := 2) 0 2 ∈ S := hsm (kap (n := 2) q 0 2)⁻¹ _ (by
+  have m02 : eb (A := A) (n := 2) 0 2 ∈ S := hsm (vecKap (n := 2) q 0 2)⁻¹ _ (by
     have := hS 0 _ m12; rw [E_eb] at this; simpa using this)
   have hle := ker_le q (T := S)
     (fun a b hab => by
@@ -337,13 +337,13 @@ lemma block3_gen (h2 : IsUnit (qInt q 2 : A)) (h3 : IsUnit (qInt q 3 : A)) {T : 
     have := hF 0 _ h
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap1 0 h01, pr3_swap2 0 h01, smul_smul, qInt_three']
+    simp [vecKap, vwt, pr3_swap1 0 h01, pr3_swap2 0 h01, smul_smul, qInt_three']
     match_scalars; ring1)
   have m011 : pr3 q (e3 (A := A) 0 1 1) ∈ T := hsm h2 (by
     have := hF 0 _ m001
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap1 1 h01, qInt_two']
+    simp [vecKap, vwt, pr3_swap1 1 h01, qInt_two']
     match_scalars; ring1)
   have m111 : pr3 q (e3 (A := A) 1 1 1) ∈ T := by
     have := hF 0 _ m011
@@ -352,28 +352,28 @@ lemma block3_gen (h2 : IsUnit (qInt q 2 : A)) (h3 : IsUnit (qInt q 3 : A)) {T : 
   have m002 : pr3 q (e3 (A := A) 0 0 2) ∈ T := by
     have := hF 1 _ m001
     rw [act3_F] at this
-    simpa [kap, vwt] using this
+    simpa [vecKap, vwt] using this
   have m012 : pr3 q (e3 (A := A) 0 1 2) ∈ T := hsm h2 (by
     have := hF 1 _ m011
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap2 0 h12, qInt_two']
+    simp [vecKap, vwt, pr3_swap2 0 h12, qInt_two']
     match_scalars; ring1)
   have m022 : pr3 q (e3 (A := A) 0 2 2) ∈ T := by
     have := hF 1 _ m012
     rw [act3_F] at this
-    simpa [kap, vwt] using this
+    simpa [vecKap, vwt] using this
   have m112 : pr3 q (e3 (A := A) 1 1 2) ∈ T := hsm h3 (by
     have := hF 1 _ m111
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap1 1 h12, pr3_swap2 1 h12, smul_smul, qInt_three']
+    simp [vecKap, vwt, pr3_swap1 1 h12, pr3_swap2 1 h12, smul_smul, qInt_three']
     match_scalars; ring1)
   have m122 : pr3 q (e3 (A := A) 1 2 2) ∈ T := hsm h2 (by
     have := hF 1 _ m112
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap1 2 h12, qInt_two']
+    simp [vecKap, vwt, pr3_swap1 2 h12, qInt_two']
     match_scalars; ring1)
   have m222 : pr3 q (e3 (A := A) 2 2 2) ∈ T := by
     have := hF 1 _ m122

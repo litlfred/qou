@@ -57,7 +57,7 @@ theorem exists_pathForm_eq (t : Fin m → K) :
   refine ⟨fun j => c j, fun i => ?_⟩
   have hpad : ∀ j, pad (fun j : Fin (m + 1) => c j) j = c j := fun j => by
     by_cases hj : j < m + 1
-    · simp [pad, hj]
+    · simp [pad, hj]; try (intro h; exfalso; omega)
     · rw [pad_of_le _ (not_lt.mp hj), h0 j (by omega)]
   rw [← (pathForm_isAlt (m + 1)).neg_eq, stdPath, pathForm_single, if_neg (by simp), hpad, hpad,
     ← hc i (by omega)]

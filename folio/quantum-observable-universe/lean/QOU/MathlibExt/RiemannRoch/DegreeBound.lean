@@ -38,9 +38,9 @@ theorem exists_poly_add (f : RatFunc k) :
   · left; rw [hf, hr, map_zero, zero_div]
   right
   rw [hf, intDegree_div_poly hr hden]
-  have := EuclideanDomain.mod_lt f.num hden
+  have : (f.num % f.denom).degree < f.denom.degree := EuclideanDomain.mod_lt f.num hden
   have h2 : (f.num % f.denom).natDegree < f.denom.natDegree :=
-    natDegree_lt_natDegree hr (by simpa using this)
+    natDegree_lt_natDegree hr this
   omega
 
 /-- `f / X ^ N` is regular at infinity. -/

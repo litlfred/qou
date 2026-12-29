@@ -2,6 +2,9 @@ import MathlibExt.NerveCoverChains
 import MathlibExt.PowerMapHomology
 import MathlibExt.VectorNerve
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The chains of a simplicial vector space
 
@@ -41,7 +44,7 @@ noncomputable def eval (Y : SimplicialObject (ModuleCat.{u} k)) : free.obj Y ⟶
 
 theorem eval_single (Y : SimplicialObject (ModuleCat.{u} k)) (n : SimplexCategoryᵒᵖ) (y : Y.obj n) :
     (eval Y).app n (Finsupp.single y (1 : k)) = y :=
-  congrFun ((ModuleCat.adj k).right_triangle_components (Y.obj n)) y
+  ConcreteCategory.congr_hom ((ModuleCat.adj k).right_triangle_components (Y.obj n)) y
 
 theorem eval_naturality {Y Z : SimplicialObject (ModuleCat.{u} k)} (f : Y ⟶ Z) :
     free.map f ≫ eval Z = eval Y ≫ f := by
@@ -85,7 +88,7 @@ theorem hom_scal (t : k) (Y : SimplicialObject (ModuleCat.{u} k)) (n : ℕ) (x :
 /-- The nerve of a module is the nerve of its additive group. -/
 def toGroupNerve (W : ModuleCat.{u} k) :
     toSSet.obj (nerve.obj W) ⟶ CategoryTheory.nerve (SingleObj (Multiplicative W)) where
-  app m c := SSet.nerveMk m (fun i j _ => Multiplicative.ofAdd (c.1 i j))
+  app m := TypeCat.ofHom fun c => SSet.nerveMk m (fun i j _ => Multiplicative.ofAdd (c.1 i j))
     (fun i => congrArg Multiplicative.ofAdd (add_eq_left.1 (c.2 i i i)))
     (fun i j l _ _ => congrArg Multiplicative.ofAdd ((c.2 i j l).symm.trans (add_comm _ _)))
   naturality _ _ _ := rfl
@@ -126,7 +129,8 @@ instance (W : ModuleCat.{u} k) : IsIso (toGroupNerve W) := by
 theorem toGroupNerve_scal (W : ModuleCat.{u} k) (t : ℕ) :
     toSSet.map (scal (t : k) (nerve.obj W)) ≫ toGroupNerve W =
       toGroupNerve W ≫ nerveMap (SingleObj.mapHom _ _ (powMonoidHom t)) := by
-  refine NatTrans.ext (funext fun m => funext fun c => SSet.nerve_ext fun i j h => ?_)
+  refine NatTrans.ext (funext fun m => ConcreteCategory.hom_ext _ _ fun c =>
+    SSet.nerve_ext fun i j h => ?_)
   change Multiplicative.ofAdd ((t : k) • c.1 i j) = Multiplicative.ofAdd (c.1 i j) ^ t
   rw [Nat.cast_smul_eq_nsmul, ofAdd_nsmul]
 

@@ -224,7 +224,7 @@ theorem exists_short (hO : ∀ p ∈ segment ℝ a b, ∃ d₁, Clear O a b d₁
     ∃ δ > 0, ∀ κ κ', 0 ≤ κ → κ < κ' → κ' ≤ 1 → κ' - κ < δ → ∃ d₁, ∃ ε > 0, ∀ d ν η,
       |d - d₁| < ε → κ < ν → ν < κ' → 0 < η → η < ε →
         convexHull ℝ {pt a b κ, pt a b κ', beyond d (pt a b ν) η} ∩ O ⊆ segment ℝ a b := by
-  have hcomp := (Set.toFinite {a, b}).isCompact_convexHull
+  have hcomp := (Set.toFinite {a, b}).isCompact_convexHull (𝕜 := ℝ)
   rw [convexHull_pair] at hcomp
   choose! d₁ hd using hO
   choose! ε hε hc using hd

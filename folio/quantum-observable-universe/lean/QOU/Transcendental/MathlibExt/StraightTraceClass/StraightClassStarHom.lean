@@ -29,7 +29,9 @@ theorem straightClass_starHom (hA : Convex ℝ (squares A)) (hA' : Convex ℝ (s
     (isCocycle_straight hA' f' (orbitPt f') (orbitPt_smul f') (pullUnitary θ p β) univ) _
   have h₁ : invForm (pullUnitary θ p β) = pull (hermMap θ) (hermMap θ).contDiff.contDiffOn (coneMap θ).mapsTo (invForm β) :=
     (congrArg Subtype.val (pullInvariants_invariantForms_symm θ β)).symm
-  rw [h₁, listIntegral_pull hA' hA, List.map_map]
+  rw [h₁]
+  refine Eq.trans ?_ (listIntegral_pull hA' hA _ _ _ _ _).symm
+  rw [List.map_map]
   refine congrArg _ (List.map_congr_left fun γ _ => Subtype.ext ?_)
   refine Eq.trans ?_ ((coneMap θ).map_act (f' γ) 1 one_mem_squares).symm
   change (action A).act (f γ) 1 = (action A).act _ (hermMap θ 1)

@@ -3,6 +3,9 @@ import QOU.Transcendental.BraidsAndKnots.KZGroupLike
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 import QOU.BraidsAndKnots.RationalAssociator.NilOfAssociator
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Knizhnik–Zamolodchikov associator on nilpotent elements
 
@@ -36,7 +39,7 @@ theorem eπ_scale {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] {N : ℕ} {x 
     congr 1
     rw [eq_ratCast]; push_cast
     rw [mul_inv, one_div, inv_pow, mul_comm]
-  rw [eπ, smul_smul, hs, NormedSpace.exp_eq_tsum]
+  rw [eπ, smul_smul, hs, NormedSpace.exp_eq_tsum ℂ]
   change ∑' n : ℕ, (n.factorial⁻¹ : ℂ) • ((1 / 2 : ℂ) • x) ^ n = _
   rw [tsum_eq_sum (s := Finset.range N) fun n hn => ?_, expHalfK]
   · exact Finset.sum_congr rfl fun n _ => h n

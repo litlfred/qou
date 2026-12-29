@@ -79,7 +79,7 @@ theorem integrable_K_mul {w : ℂ} (hw : w ∈ L.D) {h : ℂ → ℂ} (hh : L.Bd
   have hi : Integrable (fun s => L.K (L.ω s - w)) μ :=
     hb.mono' (L.K_meas.comp (L.ω_meas.sub_const w)).aestronglyMeasurable
       (.of_forall fun s => hd s w (Metric.mem_ball_self hε))
-  refine (hi.bdd_mul' hm (.of_forall hC)).congr (.of_forall fun s => mul_comm _ _)
+  refine (Integrable.bdd_mul hi hm (.of_forall hC)).congr (.of_forall fun s => mul_comm _ _)
 
 end LaplaceKernel
 

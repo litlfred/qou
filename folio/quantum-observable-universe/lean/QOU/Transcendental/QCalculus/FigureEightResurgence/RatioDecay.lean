@@ -1,4 +1,5 @@
 import QOU.Transcendental.QCalculus.FigureEightResurgence.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Decay of the quotient of hyperbolic functions

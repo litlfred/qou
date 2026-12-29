@@ -2,6 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import MathlibExt.RibbonModularRelations
+import Mathlib.Tactic.LinearCombination
 
 set_option autoImplicit false
 

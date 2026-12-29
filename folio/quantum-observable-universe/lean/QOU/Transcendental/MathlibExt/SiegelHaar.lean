@@ -3,6 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import Mathlib.Topology.Algebra.Group.Units
 import Mathlib.Topology.MetricSpace.Polish
 
 /-!
@@ -57,7 +58,7 @@ noncomputable def SLR (n : ℕ) :
     have h := LinearMap.det_comp ((g⁻¹ : _ˣ) : EuclideanSpace ℝ (Fin n) →L[ℝ] _).toLinearMap
       (g : EuclideanSpace ℝ (Fin n) →L[ℝ] _).toLinearMap
     rw [hg, mul_one] at h
-    rw [← h, ← ContinuousLinearMap.coe_comp, ← ContinuousLinearMap.mul_def, Units.inv_mul]
+    rw [← h, ← ContinuousLinearMap.toLinearMap_comp, ← ContinuousLinearMap.mul_def, Units.inv_mul]
     exact LinearMap.det_id
 
 /-- The underlying endomorphism. -/
