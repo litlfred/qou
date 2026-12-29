@@ -4,7 +4,7 @@
 % Key convention:  <firstauthorlastname><year>  (all lower-case)
 % Source of truth: references/ or schema/references.ts (CSL-JSON)
 % Generator:       pipeline/export-bibtex.ts
-% Generated:       2026-12-29T17:16:55.289Z
+% Generated:       2026-12-29T20:19:40.350Z
 @article{garoufalidis2004,
   author     = {Garoufalidis, Stavros},
   title      = {{On the characteristic and deformation varieties of a knot}},
@@ -2536,19 +2536,6 @@
   url        = {https://arxiv.org/abs/math/0505219},
   note       = {Algebr. Geom. Topol. 6 (2006), no. 3, 1113-1214; arXiv:math/0505219. DOI corrected 2026-06-07 from the spurious 10.2140/gt.2008.12.2091 to the authoritative AGT DOI 10.2140/agt.2006.6.1113 (verified via Project Euclid / msp.org). This entry is the 'Bottom tangles and universal invariants' paper; QOU citers that intend the Habiro RING Ẑ[q] (q-Pochhammer / cyclotomic completion) were re-keyed to habiro2004cyclotomic, and colored-Jones citers to habiro2000, on 2026-06-07.},
   annotation = {[Verified] 4 fixes by agent (claude-opus-4-7) 2026-05-19},
-}
-
-@article{habiro2004,
-  author     = {Habiro, Kazuo},
-  title      = {{A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres}},
-  journal    = {Inventiones Mathematicae},
-  year       = {2008},
-  volume     = {171},
-  pages      = {1--81},
-  doi        = {10.1007/s00222-007-0071-0},
-  url        = {https://arxiv.org/abs/math/0605314},
-  note       = {PDF library/arxiv-math-0605314v1/ — Invent. Math. 171(1) (2008), 1-81, DOI 10.1007/s00222-007-0071-0, arXiv:math/0605314. Legacy key alias for habiro2008 (retained so existing Lean `-- Ref: [habiro2004]` comments resolve; bean qou-f13w). Does NOT introduce the Habiro ring: the cyclotomic completion Z-hat[q] is introduced in habiro2004cyclotomic (Publ. RIMS 40(4), 1127-1146, 2004, DOI 10.2977/prims/1145475444; note inline DOI 10.2140/gt.2004.8.1127 on CyclotomicValueTruncates.lean is a page-1127 mis-paste of de Carvalho-Hall 2004).},
-  annotation = {[unreviewed]},
 }
 
 @article{habiro2008,
@@ -5997,14 +5984,27 @@
 
 @article{verstichel-vanaggelen2009,
   author  = {Verstichel, Brecht and van Aggelen, Helen and Van Neck, Dimitri and Ayers, Paul W. and Bultinck, Patrick},
-  title   = {{Variational determination of the two-particle density matrix as a quantum many-body technique}},
-  journal = {Physical Review C},
+  title   = {{Variational determination of the second-order density matrix for the isoelectronic series of beryllium, neon, and silicon}},
+  journal = {Physical Review A},
   year    = {2009},
   volume  = {80},
   number  = {3},
-  pages   = {034308},
-  doi     = {10.1103/PhysRevC.80.034308},
-  url     = {https://arxiv.org/abs/0906.0384},
+  pages   = {032508},
+  doi     = {10.1103/PhysRevA.80.032508},
+  url     = {https://arxiv.org/abs/0909.0225},
+  note    = {Repointed 2026-12-29 (citation audit Q70, owner ruling) and checked against the Crossref record for DOI 10.1103/PhysRevA.80.032508: Phys. Rev. A 80(3), 032508 (2009), arXiv:0909.0225. Spin- and angular-momentum-adapted atomic calculations; not a nuclear-structure paper.},
+}
+
+@article{mihailovic-rosina1975,
+  author  = {Mihailović, M. V. and Rosina, M.},
+  title   = {{The variational approach to the density matrix for light nuclei}},
+  journal = {Nuclear Physics A},
+  year    = {1975},
+  volume  = {237},
+  number  = {2},
+  pages   = {221--228},
+  doi     = {10.1016/0375-9474(75)90420-0},
+  note    = {VERIFIED 2026-12-29 against the Crossref record for DOI 10.1016/0375-9474(75)90420-0 (title, authors M. V. Mihailović and M. Rosina, Nucl. Phys. A 237, 221-228, 1975). Added by citation audit Q70 as the nuclear-structure reference for variational density-matrix methods. Light ingest: metadata only.},
 }
 
 @article{navascues-pironio-acin2007,
@@ -32843,13 +32843,11 @@
 @article{kahler1962,
   author  = {K{\"a}hler, Erich},
   title   = {{Der innere Differentialkalk{\"u}l}},
-  journal = {Abhandlungen aus dem Mathematischen Seminar der Universit{\"a}t Hamburg},
+  journal = {Rendiconti di Matematica e delle sue Applicazioni (Serie V)},
   year    = {1962},
-  volume  = {25},
-  number  = {3-4},
-  pages   = {192--205},
-  doi     = {10.1007/BF02992927},
-  note    = {VERIFIED 2026-12-29 against the Crossref record for DOI 10.1007/BF02992927 (title, author E. K{\"a}hler, Abh. Math. Semin. Univ. Hamb. 25(3-4), 192-205, 1962) and zbMATH Zbl 0127.31403. Caution: K{\"a}hler published a longer paper with the same title in Rend. Mat. Appl. (5) 21, 425-523 (zbMATH Zbl 0127.31404 dates it 1963, though it is often cited as 1962); the citing text does not say which is meant. Cited in lean-electrical-networks/chapter-19-kahler-dirac.md for K{\"a}hler's idea of the Dirac operator acting on differential forms (here cochains of the cubical complex of Z^3) with Clifford actions. Light ingest: metadata only.},
+  volume  = {21},
+  pages   = {425--523},
+  note    = {Repointed 2026-12-29 (citation audit Q69, owner ruling): E. K{\"a}hler, Der innere Differentialkalk{\"u}l, Rend. Mat. Appl. (5) 21, 425-523, cited as 1962; zbMATH Zbl 0127.31404 dates it 1963. No DOI. The short note of the same title (Abh. Math. Semin. Univ. Hamb. 25, 192-205, 1962, DOI 10.1007/BF02992927, Zbl 0127.31403) is a different work. Cited in lean-electrical-networks/chapter-19-kahler-dirac.md for K{\"a}hler's idea of the Dirac operator acting on differential forms (here cochains of the cubical complex of Z^3) with Clifford actions. Light ingest: metadata only.},
 }
 
 @article{becher-joos1982,

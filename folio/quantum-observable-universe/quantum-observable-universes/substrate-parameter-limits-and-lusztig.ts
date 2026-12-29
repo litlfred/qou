@@ -5,7 +5,7 @@ export default remark({
   renamedFrom: ["rem:substrate-parameter-limits-and-lusztig"],
   interprets: "def:aether-parameter",
   cites: [
-    "habiro2004",
+    "habiro2004cyclotomic",
     "kashiwara1990",
     "kashiwara1991",
     "lakshmibai-seshadri1991",

@@ -35,7 +35,7 @@ integral `∮_{|z - ζ| = ε}`, and `HasSum`) lives in
 `QOU/Transcendental/BraidKnotOctonion/terms_2_6_higher_operationsReal.lean`.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/terms-2-6-higher-operations
--- Ref: [habiro2004] Habiro, "A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres"
+-- Ref: [habiro2008] Habiro, "A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres"
 -/
 
 namespace QOU.BraidKnot

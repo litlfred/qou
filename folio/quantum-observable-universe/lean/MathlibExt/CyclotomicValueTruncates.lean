@@ -24,7 +24,7 @@ intended reading); no root-of-unity structure is needed for the truncation.
 
 Verified `lean`-direct against the pinned Mathlib (exit 0), sorry-free.
 
-Ref: [habiro2004] https://doi.org/10.2140/gt.2004.8.1127
+Ref: [habiro2004cyclotomic] https://doi.org/10.2977/prims/1145475444
 -/
 
 open Finset

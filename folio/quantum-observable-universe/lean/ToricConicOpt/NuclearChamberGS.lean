@@ -60,7 +60,7 @@ the two Deliverable-3 bootstrap derivation-gap theorems consuming
 -- Ref: [sturmfels-thomas1997] Bernd Sturmfels and Rekha R. Thomas, Math. Programming 77 (1997) 357–387.
 -- Ref: [conti-traverso1991] Pasqualina Conti and Carlo Traverso, LNCS 539 (1991) 130–139.
 -- Ref: [graver1975] Jack E. Graver, Math. Programming 9 (1975) 207–226.
--- Ref: [verstichel-vanaggelen2009] Brecht Verstichel, Helen van Aggelen et al., Phys. Rev. C 80 (2009) 034308.
+-- Ref: [verstichel-vanaggelen2009] Brecht Verstichel, Helen van Aggelen et al., Phys. Rev. A 80 (2009) 032508.
 -/
 
 namespace QOU.MathlibInfra

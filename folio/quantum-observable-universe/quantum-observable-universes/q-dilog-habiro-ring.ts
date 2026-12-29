@@ -14,7 +14,7 @@ export default remark({
     "def:habiro-ring",
   ],
   cites: [
-    "habiro2004",
+    "habiro2004cyclotomic",
     "zagier-dilogarithm",
     "faddeev_kashaev1994",
     "murakami-murakami2001",

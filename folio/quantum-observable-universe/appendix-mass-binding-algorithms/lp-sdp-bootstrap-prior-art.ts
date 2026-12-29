@@ -21,6 +21,7 @@ export default remark({
     "gijswijt-schrijver-tanaka2006",
     "gatermann-parrilo2004",
     "verstichel-vanaggelen2009",
+    "mihailovic-rosina1975",
     "navascues-pironio-acin2007",
     "kazakov-zheng2022",
     "kazakov-zheng2023",

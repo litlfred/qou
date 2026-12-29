@@ -7,7 +7,7 @@ export default proposition({
   uses: [
     "conj:qbeta-per-block-chi-closed-forms"
   ],
-  cites: ["habiro2004", "wenzl1988"],
+  cites: ["habiro2004cyclotomic", "wenzl1988"],
   tags: [
     "qbeta",
     "z-recursion",

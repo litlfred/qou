@@ -825,7 +825,6 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Habiro 2008 (published 2008, circulated 2002) ──────────────
   { id: "habiro2002" },
 
-  { id: "habiro2004" },
 
   { id: "habiro2008" },
 
@@ -1801,6 +1800,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gijswijt-schrijver-tanaka2006" },
   { id: "gatermann-parrilo2004" },
   { id: "verstichel-vanaggelen2009" },
+  { id: "mihailovic-rosina1975" },
   { id: "navascues-pironio-acin2007" },
   { id: "kazakov-zheng2022" },
   { id: "kazakov-zheng2023" },
