@@ -24,3 +24,6 @@ Open: whether the averaged response stays below the one-loop value. It fails fie
 The spin 1/2 work is on branch claude/fine-structure-spin-half-2026-12-29, on top of the branch of PR 21611. Another session opened that PR 32 seconds after the tap above; this thread did not.
 
 Owner tap 2026-12-29 21:32Z: "Add spin 1/2 to it". Pushed to PR 21611 (head cb5b62aee30); no merge go-ahead in this thread. Another session is watching that PR.
+
+## 2026-12-29, one-loop ceiling (PR https://github.com/litlfred/qou/pull/21618)
+Proved by hand for a very heavy Wilson strand (m >= 20921 in four dimensions, crude) in every volume, t g <= 1/2. Open for a light strand: no counterexample in 35 box/mass pairs at four couplings, nor in 40 larger pairs at first order. Obstruction: long loops carry both signs.
