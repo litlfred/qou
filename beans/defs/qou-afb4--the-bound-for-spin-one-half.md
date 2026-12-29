@@ -20,3 +20,5 @@ Owner tap 2026-12-29 21:20Z: "Not yet, do spin 1/2 first" (no PR before this).
 Result: a finite ceiling X1(m, d) holds for the Wilson form in every order and every volume on open hypercubic boxes (proof in the audit, by hand; Lean for its inputs: gap_in_every_field, hop_norm, average_ceiling). It has no numerical use at q0. On a finite lattice the series for the averaged weight converges, with a proved error (order_n_error). It replaces the sum of sizes, not shown finite at a small gap.
 
 Open: whether the averaged response stays below the one-loop value. It fails field by field on a ring (ring_exceeds_one_loop), and held in 80 exact cases after averaging. Also open: the lower side (reflection positivity), and A4*.
+
+The spin 1/2 work is on branch claude/fine-structure-spin-half-2026-12-29, on top of the branch of PR 21611. Another session opened that PR 32 seconds after the tap above; this thread did not.
