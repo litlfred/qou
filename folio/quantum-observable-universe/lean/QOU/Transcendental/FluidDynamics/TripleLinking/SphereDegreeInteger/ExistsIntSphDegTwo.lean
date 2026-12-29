@@ -51,7 +51,7 @@ lemma exists_int_sphDeg_two {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (p : I
       have cF : Continuous fun q => (coneD f q).det * K (coneM f q) := cd.mul cK
       have iK : ∀ {G : E4 → ℝ}, Integrable G → Integrable fun y => G y * K y := fun hG => by
         obtain ⟨c, hc'⟩ := hc.exists_bound_of_continuous hK.continuous
-        have := hG.bdd_mul hK.continuous.aestronglyMeasurable ⟨c, hc'⟩
+        have := hG.bdd_mul hK.continuous.aestronglyMeasurable (Eventually.of_forall hc')
         exact this.congr (Eventually.of_forall fun y => mul_comm _ _)
       have e1 : ∫ q in P, (coneD f q).det * K (coneM f q) = ∫ y, (A y : ℝ) * K y := by
         rw [← hA K hK.continuous.measurable]

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-holonomy-self-dual-routes"
   ],
-  "leanRef": "qou:MathlibExt.SymSq.exists_symm_invariant_form",
+  "leanRef": "qou:MathlibExt.SymSq.knot_holonomy_self_dual_routes_every_item",
   "text": "knot-holonomy-self-dual-routes-proof.md",
   "provenance": "authored"
 }

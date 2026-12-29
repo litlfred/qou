@@ -62,7 +62,7 @@ theorem det_one_add_smul_funLeft_swap {O E : Type*} [Fintype O] [DecidableEq O] 
       LinearMap.toMatrix'_apply, LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
       LinearMap.funLeft_apply, Pi.add_apply, Pi.smul_apply, h, smul_eq_mul]
     rcases a with a | a <;> rcases b with b | b <;>
-      simp [Matrix.one_apply, σ.injective.eq_iff] <;>
+      simp [Matrix.one_apply, Pi.single_apply, σ.injective.eq_iff] <;>
       split_ifs <;> ring
   rw [hM, Matrix.det_mul, Matrix.det_fromBlocks_zero₁₂, Matrix.det_fromBlocks_zero₂₁,
     Matrix.det_smul, Matrix.det_one]
@@ -74,9 +74,6 @@ theorem trace_eq_sum_diag (f : Module.End R (ι → R)) :
   rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R ι), LinearMap.toMatrix_eq_toMatrix']
   show ∑ i, LinearMap.toMatrix' f i i = _
   simp only [LinearMap.toMatrix'_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [show (Pi.single i (1 : R) : ι → R) = fun j' => if j' = i then 1 else 0 from
-    funext fun j => Pi.single_apply i 1 j]
 
 section ChangeOfRing
 
@@ -91,7 +88,7 @@ theorem toMatrix'_eq_map_of_intertwines {S S' : Type*} [CommRing S] [CommRing S'
     {φ : S →+* S'} {f : Module.End S (ι → S)} {f' : Module.End S' (ι → S')}
     (h : Intertwines φ f f') : LinearMap.toMatrix' f' = (LinearMap.toMatrix' f).map φ := by
   ext i j
-  have hs : (φ ∘ fun j' => if j' = j then (1 : S) else 0) = fun j' => if j' = j then 1 else 0 := by
+  have hs : φ ∘ Pi.single j (1 : S) = Pi.single j 1 := by
     funext k; by_cases hk : k = j <;> simp [hk]
   show _ = φ _
   rw [LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply, ← hs, h]

@@ -18,12 +18,12 @@ the conjecture: they compute the Yekutieli obstruction classes and
 exhibit them as the precise aether-theoretic measure of the failure
 of $d_q^2 = 0$.
 
-The section closes with two structural conjectures organised by this
-obstruction. The Conjecture: Kummer filtration on $q$-local systems
+The section then turns to the levels organised by this
+obstruction. The Proposition: Kummer filtration on $q$-local systems
 reads the Kummer reduction as the level-$n$ lifting obstruction of
 $q$-local systems through the [brane](#quantum-observable-universe:rem:glossary-brane) tower, pinning the correspondence
 to the arithmetic locus where the quantum integer $[n]_q$ is nonzero.
-The Conjecture: Normalisation of the $q$-Langlands correspondence asks
-for the object that fixes the equivalence. Two propositions before it
-show that such a normalisation makes the equivalence unique, and that
-the fibre functor alone does not.
+Three propositions on the normalisation close the section. A normalised
+equivalence is unique, the fibre functor alone does not normalise it,
+and the last one names the datum that does: the functor that the
+normalising object represents.

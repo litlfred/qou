@@ -695,6 +695,22 @@
         "evidence": "Remaining prose is short declaratives.",
         "notes": "MATH FINDING to report (not edited, two mismatches in the surviving text): (i) the prose says 'The tensor id_{A^vee} tensor Phi is a morphism by functoriality' while the display uses 'Phi tensor id' - the factors are in the opposite order; (ii) ev_A is declared A^vee tensor A -> 1 but the display applies it to A tensor A^vee. With coev_A : 1 -> A tensor A^vee, closing the composite needs the left/pivotal evaluation A tensor A^vee -> 1, not the declared ev_A. Fix: either declare both duality maps for the side actually used, or run the composite as 1 -> A^vee tensor A -> A^vee tensor A -> 1."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4f51ad30fa91",
+          "ts": "c5e67e38a350"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

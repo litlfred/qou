@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.Model.GLnFaithful
 import BraidKnotOctonion.Model.GLnClosureLift
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.OrientedSkein.Model.GLnOSFaithful` — the Hecke algebra embeds in `End_{OS}(E^{⊗r})`, `r ≤ n`
 
@@ -99,33 +102,40 @@ variable (R) in
 noncomputable def mapEndAlg {𝒞 𝒟 : Type*} [Category 𝒞] [Preadditive 𝒞] [Linear R 𝒞]
     [Category 𝒟] [Preadditive 𝒟] [Linear R 𝒟] (G : 𝒞 ⥤ 𝒟) [G.Additive] [G.Linear R] (A : 𝒞) :
     End A →ₐ[R] End (G.obj A) where
-  toFun f := G.map f
-  map_one' := G.map_id A
-  map_mul' f g := G.map_comp g f
-  map_zero' := G.map_zero A A
-  map_add' f g := G.map_add
+  toFun f := End.of (G.map f.asHom)
+  map_one' := End.ext (G.map_id A)
+  map_mul' f g := End.ext (G.map_comp g.asHom f.asHom)
+  map_zero' := End.ext (G.map_zero A A)
+  map_add' f g := End.ext (G.map_add (f := f.asHom) (g := g.asHom))
   commutes' r := by
-    simp only [Algebra.algebraMap_eq_smul_one, End.one_def]
+    ext
+    simp only [Algebra.algebraMap_eq_smul_one, End.smul_asHom, End.one_asHom]
     rw [CategoryTheory.Functor.map_smul, CategoryTheory.Functor.map_id]
 
 variable (R) in
 /-- Conjugation by an isomorphism, as an algebra map on endomorphism algebras. -/
 def conjAlg {𝒟 : Type*} [Category 𝒟] [Preadditive 𝒟] [Linear R 𝒟] {A B : 𝒟} (e : A ≅ B) :
     End B →ₐ[R] End A where
-  toFun f := e.hom ≫ f ≫ e.inv
-  map_one' := by simp [End.one_def]
-  map_mul' f g := by simp [End.mul_def]
-  map_zero' := by simp
-  map_add' f g := by rw [Preadditive.add_comp, Preadditive.comp_add]
+  toFun f := End.of (e.hom ≫ f.asHom ≫ e.inv)
+  map_one' := by ext; simp
+  map_mul' f g := by ext; simp
+  map_zero' := by ext; simp
+  map_add' f g := by
+    ext
+    simp only [End.add_asHom]
+    rw [Preadditive.add_comp, Preadditive.comp_add]
   commutes' r := by
-    simp only [Algebra.algebraMap_eq_smul_one, End.one_def]
+    ext
+    simp only [Algebra.algebraMap_eq_smul_one, End.smul_asHom, End.one_asHom]
     rw [Linear.smul_comp, Category.id_comp, Linear.comp_smul, Iso.hom_inv_id]
 
 theorem conjAlg_injective {𝒟 : Type*} [Category 𝒟] [Preadditive 𝒟] [Linear R 𝒟] {A B : 𝒟}
     (e : A ≅ B) : Function.Injective (conjAlg R e) := by
   intro f g hfg
-  have := congrArg (fun x => e.inv ≫ x ≫ e.hom) hfg
-  change e.inv ≫ (e.hom ≫ f ≫ e.inv) ≫ e.hom = e.inv ≫ (e.hom ≫ g ≫ e.inv) ≫ e.hom at this
+  have := congrArg (fun x => e.inv ≫ x.asHom ≫ e.hom) hfg
+  change e.inv ≫ (e.hom ≫ f.asHom ≫ e.inv) ≫ e.hom = e.inv ≫ (e.hom ≫ g.asHom ≫ e.inv) ≫ e.hom
+    at this
+  ext
   simpa using this
 
 /-- **The lift of Brundan's `ι_r` is the `GL_n` Hecke action, conjugated by `Φ`.** -/
@@ -136,7 +146,7 @@ theorem lift_heckeAction (m : ℕ) :
   apply QOU.SchurWeyl.Hecke.hom_ext
   intro i
   simp only [AlgHom.comp_apply, HeckeCrossing.heckeAction_σ]
-  exact map_gen q qi h m i
+  exact End.ext (map_gen q qi h m i)
 
 /-- **Faithfulness inside `OS`.**  For `m + 1 ≤ n`, Brundan's
 `ι_{m+1} : H_{m+1}(q) → End_{OS(q, qi, q^n, [n]_q)}(E^{⊗(m+1)})` is injective, over any

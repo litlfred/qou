@@ -17,7 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/ex-topological-mass-trefoil",
     "papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement",
-    "papers/quantum-observable-universe/blocks/def-mass-identity"
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-hadron",
+    "papers/quantum-observable-universe/blocks/prop-hadron-exists"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-crossing-energy",
   "tags": [

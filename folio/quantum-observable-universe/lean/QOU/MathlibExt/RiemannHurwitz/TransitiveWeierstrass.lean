@@ -143,13 +143,20 @@ theorem exists_mem_L (f : E) (hf : f ≠ 0) :
   · exact (mem_chartIdeal_iff hf).2 le_sup_left
   · exact (mem_chartIdeal_iff hf).2 le_sup_left
 
+/-- Changing the coordinate does not change the Weierstrass points. -/
+theorem weierstrassSet_rebase (f : E) (g : ℕ) :
+    weierstrassSet k (Rebase k E f) g = weierstrassSet k E g :=
+  Set.Subset.antisymm
+    (fun ν h => @comp_mem_weierstrassSet k (Rebase k E f) E _ _ _ _ _ g ν h (Rebase.equiv (k := k) f))
+    fun ν h => @comp_mem_weierstrassSet k E (Rebase k E f) _ _ _ _ _ g ν h (Rebase.equiv (k := k) f).symm
+
 /-- `E` is finite over `k(f)` for every transcendental `f`. -/
 theorem finiteDimensional_rebase (f : E) [hf : Fact (Transcendental k f)] :
     FiniteDimensional (RatFunc k) (Rebase k E f) := by
   have hf0 : f ≠ 0 := fun h => hf.out (h ▸ isAlgebraic_zero)
   obtain ⟨W, hW, hfW⟩ := exists_mem_L (k := k) f hf0
   have h := Hyperelliptic.rank_coord_le hW (d := (deg k W).toNat) (Int.self_le_toNat _) hfW
-  exact Module.rank_lt_aleph0_iff.1 (h.trans_lt (Cardinal.nat_lt_aleph0 _))
+  exact Module.rank_lt_aleph0_iff.1 (h.trans_lt (Cardinal.natCast_lt_aleph0))
 
 end coordinate
 
@@ -232,11 +239,8 @@ theorem transitive_weierstrass [IsAlgClosed k] [CharZero k] [Algebra k[X] E]
   haveI : FiniteDimensional F' E' := inferInstanceAs (Module.Finite F E)
   haveI : IsGalois F' E' := inferInstanceAs (IsGalois F E)
   have hgen : genus k E = genus k E' := genus_congr (Rebase.equiv (k := k) (x : E))
-  let ε : E' ≃ₐ[k] E := (Rebase.equiv (k := k) (x : E)).symm
-  have hW : weierstrassSet k E' (genus k E) = weierstrassSet k E (genus k E) := by
-    refine Set.Subset.antisymm (fun ν h => ?_) fun ν h => ?_
-    · exact comp_mem_weierstrassSet (ν := ν) h ε.symm
-    · exact comp_mem_weierstrassSet (ν := ν) h ε
+  have hW : weierstrassSet k E' (genus k E) = weierstrassSet k E (genus k E) :=
+    weierstrassSet_rebase (x : E) _
   have key := transitive_weierstrass_galois k F' E' (hgen ▸ hg)
     (by rw [← hgen, hW]; exact hcard)
     (by

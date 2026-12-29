@@ -170,7 +170,7 @@ theorem casVal_inj {ε δ : 𝕜} {n m : ℕ} (hε : ε * ε = 1) (hδ : δ * δ
   · have h2 : ε * (q : 𝕜) ^ (n + 1) = δ * (q : 𝕜) ^ (m + 1) := sub_eq_zero.mp h1
     have h3 : (q : 𝕜) ^ (2 * (n + 1)) = (q : 𝕜) ^ (2 * (m + 1)) := by
       have h4 := congrArg (fun x => x * x) h2
-      simp only at h4
+      (try simp only at h4)
       rw [two_mul, two_mul, pow_add, pow_add]
       linear_combination h4 - (q : 𝕜) ^ (n + 1) * (q : 𝕜) ^ (n + 1) * hε +
         (q : 𝕜) ^ (m + 1) * (q : 𝕜) ^ (m + 1) * hδ
@@ -183,7 +183,7 @@ theorem casVal_inj {ε δ : 𝕜} {n m : ℕ} (hε : ε * ε = 1) (hδ : δ * δ
     have h2 : (ε * (q : 𝕜) ^ (n + 1) * (δ * (q : 𝕜) ^ (m + 1))) = 1 := sub_eq_zero.mp h1
     refine hq (2 * (n + 1 + (m + 1))) (by omega) ?_
     have h4 := congrArg (fun x => x * x) h2
-    simp only at h4
+    (try simp only at h4)
     rw [two_mul, pow_add, pow_add]
     linear_combination h4 - (δ * δ * ((q : 𝕜) ^ (n + 1) * (q : 𝕜) ^ (m + 1)) ^ 2) * hε -
       ((q : 𝕜) ^ (n + 1) * (q : 𝕜) ^ (m + 1)) ^ 2 * hδ
@@ -205,7 +205,7 @@ lemma hw_unique (hq : ∀ n : ℕ, 0 < n → (q : 𝕜) ^ n ≠ 1) (hε : ε * �
         LinearMap.smul_apply, Module.End.one_apply, ← sub_smul, smul_smul, pow_succ]
   have h2 := h1 N
   rw [hN, LinearMap.zero_apply, eq_comm, smul_eq_zero] at h2
-  exact casVal_inj hq h.sq hε (sub_eq_zero.mp (pow_eq_zero (h2.resolve_right hw)))
+  exact casVal_inj hq h.sq hε (sub_eq_zero.mp (eq_zero_of_pow_eq_zero (h2.resolve_right hw)))
 
 omit hq [FiniteDimensional 𝕜 W] in
 /-- A nonzero `y ∈ ker e` killed by `q^{−j} k − q^j k⁻¹` gives a highest-weight vector of weight
@@ -340,7 +340,7 @@ theorem e_pow_eq_zero (h2 : (2 : 𝕜) ≠ 0) (hε : ε * ε = 1)
       have h6 := congrArg ρ.k hkiu
       rw [k_kinv_apply, map_smul, hku, smul_smul] at h6
       rw [sub_smul, one_smul, ← h6, sub_self]
-    have h7 := sub_eq_zero.mp ((smul_eq_zero.mp h5).resolve_right hi)
+    have h7 := sub_eq_zero.mp ((smul_eq_zero.1 h5).resolve_right hi)
     have hpi : p ^ (2 * i) * (q : 𝕜) ^ (2 * i) = 1 := by rw [← mul_pow, q.inv_mul, one_pow]
     have h8 : (q : 𝕜) ^ (2 * n) = (q : 𝕜) ^ (2 * i + 2 * r) := by
       rw [hb] at h7

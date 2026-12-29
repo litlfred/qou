@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "coon-barrett1987",
+  "type": "article-journal",
+  "title": "ρ-ω mixing in nuclear charge asymmetry",
+  "author": [
+    {
+      "family": "Coon",
+      "given": "Sidney A."
+    },
+    {
+      "family": "Barrett",
+      "given": "Roger C."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "volume": "36",
+  "issue": "6",
+  "page": "2189",
+  "DOI": "10.1103/PhysRevC.36.2189",
+  "URL": "https://doi.org/10.1103/PhysRevC.36.2189",
+  "note": "verified 2026-12-27 on APS issue page PRC 36(6) (title, authors, start page); end page not shown there, so omitted"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hall-harigaya2019",
+  "type": "article-journal",
+  "title": "Higgs Parity Grand Unification",
+  "author": [
+    {
+      "family": "Hall",
+      "given": "Lawrence J."
+    },
+    {
+      "family": "Harigaya",
+      "given": "Keisuke"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "volume": "11",
+  "page": "033",
+  "DOI": "10.1007/JHEP11(2019)033",
+  "URL": "https://doi.org/10.1007/JHEP11(2019)033",
+  "note": "arXiv:1905.12722"
+}

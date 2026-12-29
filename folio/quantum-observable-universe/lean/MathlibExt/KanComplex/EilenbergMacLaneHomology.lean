@@ -35,7 +35,7 @@ theorem eq_point {Δ : SimplexCategoryᵒᵖ} (x y : (Δ[0] : SSet.{u}).obj Δ) 
 theorem Cone.bijective_toPt {K : SSet.{u}} (c : Cone K) (n : ℕ) :
     Function.Bijective (hm ((chains k).map (toPt K)) n) := by
   let g : (Δ[0] : SSet.{u}) ⟶ K := yonedaEquiv.symm c.pt
-  have h₁ : g ≫ toPt K = 𝟙 _ := NatTrans.ext (funext fun Δ => funext fun x =>
+  have h₁ : g ≫ toPt K = 𝟙 _ := NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun x =>
     eq_point _ _)
   have h₂ (x : ((chains k).obj K).homology n) :
       hm ((chains k).map g) n (hm ((chains k).map (toPt K)) n x) = x := by
@@ -85,7 +85,7 @@ variable {A B : Type u} [CommGroup A] [CommGroup B] {m : ℕ}
 variable (m) in
 /-- The map of cochains of a homomorphism of the coefficients. -/
 def _root_.SSet.Coch.map (f : A →* B) : Coch A m ⟶ Coch B m where
-  app _ c := fun t => f (c t)
+  app _ := TypeCat.ofHom fun c t => f (c t)
 
 theorem cod_map (f : A →* B) {a : SimplexCategory} (c : (⦋m⦌ ⟶ a) → A) (s : ⦋m + 1⦌ ⟶ a) :
     cod (fun t => f (c t)) s = f (cod c s) := by
@@ -94,7 +94,7 @@ theorem cod_map (f : A →* B) {a : SimplexCategory} (c : (⦋m⦌ ⟶ a) → A)
 variable (m) in
 /-- The map of Eilenberg–MacLane complexes of a homomorphism. -/
 def map (f : A →* B) : EM A m ⟶ EM B m where
-  app _ c := ⟨fun t => f (c.1 t), fun s => (cod_map f c.1 s).trans ((congrArg f (c.2 s)).trans f.map_one)⟩
+  app _ := TypeCat.ofHom fun c => ⟨fun t => f (c.1 t), fun s => (cod_map f c.1 s).trans ((congrArg f (c.2 s)).trans f.map_one)⟩
 
 theorem map_app_mul (f : A →* B) {Δ : SimplexCategoryᵒᵖ} (g g' : (EM A m).obj Δ) :
     (map m f).app Δ (g * g') = (map m f).app Δ g * (map m f).app Δ g' :=
@@ -102,7 +102,7 @@ theorem map_app_mul (f : A →* B) {Δ : SimplexCategoryᵒᵖ} (g g' : (EM A m)
 
 theorem coboundary_naturality (f : A →* B) :
     coboundary A m ≫ map (m + 1) f = Coch.map m f ≫ coboundary B m :=
-  NatTrans.ext (funext fun _ => funext fun c => Subtype.ext (funext fun s => (cod_map f c s).symm))
+  NatTrans.ext (funext fun _ => ConcreteCategory.hom_ext _ _ fun c => Subtype.ext (funext fun s => (cod_map f c s).symm))
 
 section Torsion
 
@@ -120,16 +120,16 @@ theorem apply_eq {a : SimplexCategory} (c : (⦋0⦌ ⟶ a) → T) (hc : ∀ s, 
 
 /-- The translation by a constant. -/
 def translate (g : T) : Coch T 0 ⟶ Coch T 0 where
-  app _ c := fun t => g * c t
+  app _ := TypeCat.ofHom fun c t => g * c t
 
 include hT in
 theorem surjective_coboundary (n : ℕ) :
     Function.Surjective (hm ((chains k).map (coboundary T 0)) n) := by
   refine surjective_of_torsion (k := k) (τ := translate) (fun g g' => ?_) (fun g => ?_) hT
     (fun n => isPrincipal_coboundary.surjective _) (fun n x x' h => ?_) n
-  · refine NatTrans.ext (funext fun _ => funext fun c => funext fun t => ?_)
+  · refine NatTrans.ext (funext fun _ => ConcreteCategory.hom_ext _ _ fun c => funext fun t => ?_)
     exact (mul_assoc _ _ _).trans (mul_left_comm _ _ _)
-  · refine NatTrans.ext (funext fun _ => funext fun c => Subtype.ext (funext fun s => ?_))
+  · refine NatTrans.ext (funext fun _ => ConcreteCategory.hom_ext _ _ fun c => Subtype.ext (funext fun s => ?_))
     refine (cod_mul (fun _ => g) c s).trans (mul_eq_right.mpr ?_)
     rw [cod, Fin.prod_univ_two, Fin.val_zero, Fin.val_one, pow_zero, pow_one, zpow_one, zpow_neg_one,
       mul_inv_cancel]
@@ -188,7 +188,7 @@ theorem isPrincipal_map (hf : Function.Surjective f) :
     obtain ⟨b, rfl⟩ := isPrincipal_coboundary.surjective Δ z
     choose s hs using hf
     refine ⟨(coboundary A m).app Δ (fun t => s (b t)), ?_⟩
-    refine (congrFun (NatTrans.congr_app (coboundary_naturality f) Δ) _).trans
+    refine (ConcreteCategory.congr_hom (NatTrans.congr_app (coboundary_naturality f) Δ) _).trans
       (congrArg ((coboundary B m).app Δ) ?_)
     exact funext fun t => hs _
   app_eq_iff z z' := by
@@ -227,14 +227,14 @@ theorem bijective_map_ker (hf : Function.Surjective f) (hT : ∀ g : B, IsOfFinO
     (m n : ℕ) : Function.Bijective (hm ((chains k).map (map (m + 1) f.ker.subtype)) n) := by
   let ψ : (Δ[0] : SSet.{u}) ⟶ EM B (m + 1) := yonedaEquiv.symm 1
   have hψ : toPt (EM f.ker (m + 1)) ≫ ψ = map (m + 1) f.ker.subtype ≫ map (m + 1) f := by
-    refine NatTrans.ext (funext fun Δ => funext fun c => ?_)
+    refine NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun c => ?_)
     refine Eq.trans (b := (1 : (EM B (m + 1)).obj Δ)) ?_ (Subtype.ext (funext fun t => (c.1 t).2.symm))
     exact pt_one (G := EM B (m + 1)) Δ.unop.len
   refine (isPrincipal_toPt _).bijective_of_quotient (θ := 𝟙 _) _ ψ hψ (isPrincipal_map f hf)
     (fun g z => map_app_mul _ g z) isGeneratedBy_one rfl (hm_id_bijective _) (fun n => ?_) n
   have h := bijective_toPt (k := k) hT m n
   refine (Function.Bijective.of_comp_iff' h _).mp ?_
-  have e : ψ ≫ toPt _ = 𝟙 _ := NatTrans.ext (funext fun Δ => funext fun x => eq_point _ _)
+  have e : ψ ≫ toPt _ = 𝟙 _ := NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun x => eq_point _ _)
   have e' : ⇑(hm ((chains k).map (toPt (EM B (m + 1)))) n) ∘ ⇑(hm ((chains k).map ψ) n) =
       ⇑(hm ((chains k).map (𝟙 (Δ[0] : SSet.{u}))) n) := funext fun x => by
     rw [Function.comp_apply, ← hm_comp, ← Functor.map_comp, e]

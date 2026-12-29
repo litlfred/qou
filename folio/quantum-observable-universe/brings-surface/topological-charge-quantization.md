@@ -7,4 +7,4 @@ $$
   \mathrm{Res}_q(\omega, 1) = \Phi\bigl(\mathrm{Res}_{\xi}(\omega)\bigr) = 1 .
 $$
 
-This is the algebraic counterpart of the Gauss--Bonnet theorem. It uses that the thermal step is not periodic: for a charge step of finite order $\Omega$ the derivation kills every weight divisible by $\Omega$, and the residue is no longer unique.
+This is the algebraic counterpart of the Gauss--Bonnet theorem. It uses that the thermal step is not periodic: for a loop step of finite order $\Omega$ the derivation kills every weight divisible by $\Omega$, and the residue is no longer unique.

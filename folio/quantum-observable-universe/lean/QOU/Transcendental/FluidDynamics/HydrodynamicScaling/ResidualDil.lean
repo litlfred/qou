@@ -1,4 +1,5 @@
 import QOU.Transcendental.FluidDynamics.HydrodynamicScaling.PdScale
+import Mathlib.Analysis.Calculus.Deriv.CompMul
 
 /-!
 # `HydrodynamicScaling`: the residual of the dilated fields

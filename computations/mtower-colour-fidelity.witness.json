@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+python-flint-arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-14T16:42:21.277382+00:00",
-  "commitSha": "1af616529bd75dae066f1d4b34c8e1a8880ef91a",
+  "computedAt": "2026-12-27T14:32:02.979397+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "fusion_engine_matches_f6b_k_le_3",
@@ -38,21 +38,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 16,
   "computation": "mtower-colour-fidelity",
   "scriptFile": "mtower_colour_fidelity.py",
   "scriptHash": "99f609bb89ea",
-  "scriptCommitSha": "dbc65a678cf8b21463d6a31d681545fbade4c8df",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 90,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 30,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "mpmath": "1.4.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

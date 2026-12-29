@@ -48,7 +48,7 @@ theorem tf_count_half_not_rational {N : ℕ} (hN : 0 < N) {k : ℕ} (hk1 : 1 ≤
     rw [IsRoot, hd] at h2
     rcases mul_eq_zero.mp h2 with h3 | h3
     · exact hn.ne' (by exact_mod_cast h3)
-    · exact hζ0 (pow_eq_zero h3)
+    · exact hζ0 (eq_zero_of_pow_eq_zero h3)
   -- fourth powers: P⁴ · 2^k · (X^(2N)+1)^(4−k) = X^(3N(4−k)) · Q⁴ on (0, ∞)
   have hid : P ^ 4 * (X ^ (2 * N) + 1) ^ (4 - k) * C ((2 : ℝ) ^ k) =
       Q ^ 4 * X ^ (3 * N * (4 - k)) := by
@@ -79,8 +79,8 @@ theorem tf_count_half_not_rational {N : ℕ} (hN : 0 < N) {k : ℕ} (hk1 : 1 ≤
     rintro rfl
     have h0 : Q ^ 4 * X ^ (3 * N * (4 - k)) = 0 := by rw [← hid]; simp
     rcases mul_eq_zero.mp h0 with h | h
-    · exact hQ (pow_eq_zero h)
-    · exact X_ne_zero (pow_eq_zero h)
+    · exact hQ (eq_zero_of_pow_eq_zero h)
+    · exact X_ne_zero (eq_zero_of_pow_eq_zero h)
   -- map to ℂ and compare root multiplicities at a simple root of X^(2N) + 1
   obtain ⟨ζ, hζ0, hζ⟩ := exists_simple_root (2 * N) (by omega)
   have hidC := congrArg (Polynomial.map (algebraMap ℝ ℂ)) hid

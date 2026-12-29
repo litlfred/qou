@@ -1,3 +1,4 @@
+import MathlibExt.ConsecutiveWord
 import HeckeTemperleyLieb.HeckeTower
 
 /-!
@@ -76,15 +77,16 @@ noncomputable def stair : ℕ → IwahoriHecke K q (n + 1)
 theorem stair_succ (k : ℕ) :
     stair K q n (k + 1) = stair K q n k * gen K q n (n - k) := rfl
 
+theorem stair_eq_desc (k : ℕ) (hk : k ≤ n + 1) :
+    stair K q n k = ConsecutiveWord.desc (gen K q n) (n + 1 - k) k :=
+  ConsecutiveWord.eq_desc_of_top rfl (fun _ => rfl) k hk
+
 /-- **A generator strictly below the run commutes past it.** -/
 theorem stair_comm (k i : ℕ) (h : i + 2 ≤ n - k + 1) :
     stair K q n k * gen K q n i = gen K q n i * stair K q n k := by
-  induction k with
-  | zero => simp [stair_zero]
-  | succ k ih =>
-      have hik : i + 2 ≤ n - k := by omega
-      rw [stair_succ, mul_assoc, gen_comm K q n (by omega) hik, ← mul_assoc,
-        ih (by omega), mul_assoc]
+  rw [stair_eq_desc K q n k (by omega)]
+  exact (ConsecutiveWord.commute_desc fun j _ _ =>
+    (gen_comm K q n (a := j) (b := i) (by omega) (by omega)).symm).symm
 
 /-- **Re-applying the run's last letter folds back**, at the cost of the only
     coefficient in the whole argument. -/
@@ -103,39 +105,13 @@ theorem stair_fold (k : ℕ) (hk : k ≤ n) :
     into `1` while the actual foot is `σ_0`.  That would silently exclude
     `i = 1` from the last case of the closure argument, where it is needed and
     where it is true — at `n = 1`, `c₂ σ₁ = σ₁σ₀σ₁ = σ₀σ₁σ₀ = σ₀ c₂`. -/
-theorem stair_push (k : ℕ) (hk : k ≤ n + 1) : ∀ i : ℕ, i ≤ n → n + 1 - k < i →
+theorem stair_push (k : ℕ) (hk : k ≤ n + 1) (i : ℕ) (hi : i ≤ n) (h : n + 1 - k < i) :
     stair K q n k * gen K q n i = gen K q n (i - 1) * stair K q n k := by
-  induction k with
-  | zero => intro i hi h; omega
-  | succ k ih =>
-      intro i hi h
-      rcases eq_or_lt_of_le (show n - k + 1 ≤ i by omega) with heq | hlt
-      · -- `i = n - k + 1`: braid on the run's last letter, then commute the rest
-        -- of the run past the new letter.  This case forces `k ≥ 1`.
-        obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := by
-          cases k with
-          | zero => omega
-          | succ k' => exact ⟨k', rfl⟩
-        have hi1 : i = n - k' := by omega
-        have hlast : n - (k' + 1) = n - k' - 1 := by omega
-        subst hi1
-        have hbr : gen K q n (n - k' - 1) * gen K q n (n - k')
-              * gen K q n (n - k' - 1)
-            = gen K q n (n - k') * gen K q n (n - k' - 1) * gen K q n (n - k') := by
-          have h0 := gen_braid K q n (m := n - k' - 1) (by omega)
-          rwa [show n - k' - 1 + 1 = n - k' by omega] at h0
-        have hcm : stair K q n k' * gen K q n (n - k' - 1)
-            = gen K q n (n - k' - 1) * stair K q n k' :=
-          stair_comm K q n k' _ (by omega)
-        rw [stair_succ, stair_succ, hlast]
-        simp only [mul_assoc] at hbr ⊢
-        rw [← hbr, ← mul_assoc, hcm, mul_assoc]
-      · -- `i ≥ n - k + 2`: commute past the run's last letter, then induct.
-        have hcom : gen K q n i * gen K q n (n - k)
-            = gen K q n (n - k) * gen K q n i :=
-          gen_comm K q n (by omega) (by omega)
-        rw [stair_succ, mul_assoc, ← hcom, ← mul_assoc,
-          ih (by omega) i hi (by omega), mul_assoc]
+  obtain ⟨i, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
+  rw [stair_eq_desc K q n k hk]
+  exact ConsecutiveWord.desc_mul_gen (by omega) (by omega) (gen_braid K q n (by omega))
+    (fun j _ _ => gen_comm K q n (by omega) (by omega))
+    fun j _ _ => (gen_comm K q n (by omega) (by omega)).symm
 
 /-- **The full run, which is the case the old hypothesis missed.**  For
     `c_{n+1} = σ_n ⋯ σ_0` every generator except `σ_0` itself passes through.

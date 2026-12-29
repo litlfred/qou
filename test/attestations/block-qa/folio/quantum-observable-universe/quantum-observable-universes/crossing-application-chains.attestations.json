@@ -540,6 +540,22 @@
         "reviewed_at": "2026-12-07T23:53:34.337Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "notes": "Compared (a) words: braiding-induced-ordering.lean word_no_closedChainAt (WordTick appends a letter, each a DegLex step, DegLex well-founded); (b) QOU.Chronology.not_closedChainAt_tick (lean.ref; chi : G ->* Multiplicative Z with chi(s i)=ofAdd 1) plus braid_no_closedChainAt via exponentSum; (c) closedChainAt_of_pow_eq_one (s i^(k+1)=1) with closedChainAt_of_sq_eq_one and perm_closedChainAt for adjacent transpositions (Core/NoClosedCausalChains.lean). All sorry-free, hypotheses match. Narrative proof is explanatory (degree/length as monotone invariant). Note: closing sentence 'Neither (b) nor (c) covers every state monoid' is shown only by the narrative's Z examples, not in Lean; the proof cites (a) via the ordering block rather than naming word_no_closedChainAt."
+      },
+      {
+        "field_hash": {
+          "md": "163bfbe89dd1",
+          "ts": "faac3a0cecfa",
+          "lean": "91dd8ffb7ad8",
+          "lean_statement": "b37ffac9ca1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
+        "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
       }
     ]
   }

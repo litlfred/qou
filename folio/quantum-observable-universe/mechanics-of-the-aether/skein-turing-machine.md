@@ -7,7 +7,7 @@ $$
 $$
 where $s = q^{1/2} - q^{-1/2}$. Each resolution replaces one crossing with a positive ($L_+$), negative ($L_-$), or smoothed ($L_0$) outcome. Iterating over all $c$ crossings constructs a resolution tree with $3^c$ leaves, each representing one discrete history. 
 
-This constitutes the path integral at Planck resolution. Each resolution is exactly one Planck step. Each tree path is one discrete history. The Skein polynomial sums over all $3^c$ histories, weighted by their crossing signs, yielding the partition function of the computation.
+This is read as a path integral in which each resolution counts as one Planck step. Each tree path is one discrete history. The Skein polynomial sums over all $3^c$ histories, weighted by their crossing signs, yielding the partition function of the computation.
 
 | Path integral | Skein decomposition |
 | ------------- | ------------------- |
@@ -15,7 +15,7 @@ This constitutes the path integral at Planck resolution. Each resolution is exac
 | Action weight $e^{iS/\hbar}$ | Skein weight $q^{\pm 1}$ or $s$ per crossing |
 | Partition function $Z$ | Skein polynomial $P_L(q) = \sum_{\text{paths}}(\text{weights})$ |
 | Path integral measure | Markov trace $\mathrm{tr}_M$ |
-| :refterm[Planck time]{#planck-time} step | One crossing resolution |
+| Planck step | One crossing resolution |
 
 **Information before and after the trace.**
 Before the Markov trace, the braid word $\beta \in H_n(q)$ retains the full gate address fine structure: $O(N \log n)$ bits of exact generator wiring.

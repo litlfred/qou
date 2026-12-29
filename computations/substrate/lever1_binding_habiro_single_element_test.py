@@ -32,6 +32,13 @@ No fit; sympy symbolic exact in q; held-out falsification; (a)/(b)-scoped per AG
 binding-side object with EXACT data — distinct from the gated Q_β element F(q) (SW-residue keystone;
 fitting Φ₂ is the forbidden seventh ansatz). It CONSTRAINS the Habiro class, does not refute it.
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import json
 import os
 import sys

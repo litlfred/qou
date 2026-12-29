@@ -32,7 +32,7 @@
     "vacuum-ring",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.LiveBlocksAudible.radical_iff_live_blocks_vanish",
+  "leanRef": "qou:QOU.LiveBlocksAudible.live_blocks_audible",
   "text": "live-blocks-audible.md",
   "provenance": "authored"
 }

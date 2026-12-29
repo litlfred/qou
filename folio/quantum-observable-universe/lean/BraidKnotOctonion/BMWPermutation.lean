@@ -34,7 +34,7 @@ noncomputable def funBasis (n : ℕ) : Module.Basis (Fin n → Fin N) K (TPow K 
 lemma funBasis_succ (n : ℕ) (f : Fin (n + 1) → Fin N) :
     funBasis K N (n + 1) f = funBasis K N n (Fin.init f) ⊗ₜ[K] e (f (Fin.last n)) := by
   have h : (idxEquiv N (n + 1)).symm f = ((idxEquiv N n).symm (Fin.init f), f (Fin.last n)) := by
-    rw [Equiv.symm_apply_eq]
+    refine (Equiv.symm_apply_eq _).2 ?_
     refine (Fin.snoc_init_self f).symm.trans ?_
     change _ = Fin.snoc (α := fun _ => Fin N) (idxEquiv N n ((idxEquiv N n).symm (Fin.init f)))
       (f (Fin.last n))

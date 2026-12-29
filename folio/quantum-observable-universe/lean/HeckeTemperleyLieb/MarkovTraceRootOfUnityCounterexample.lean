@@ -3,6 +3,8 @@ import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.RingTheory.Artinian.Ring
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Jacobson.Ideal
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 

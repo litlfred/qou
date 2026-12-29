@@ -1,4 +1,4 @@
-The categorical mass descends to the Iwahori–Hecke algebra. Single-level categorical mass is defined as the absolute value of the Markov trace.
+The categorical mass descends to the Iwahori–Hecke algebra. The single-level categorical mass is defined as the Markov trace of the braid.
 
 **Statement**
 
@@ -15,7 +15,7 @@ The categorical mass descends to the Iwahori–Hecke algebra. Single-level categ
 
 $$
   \mathfrak{m}_{q,\mathcal{K}}\big|_{\text{single level}}
-  \;:=\; \Bigl|\!\int_A\! \rho(\beta_\mathcal{K})\Bigr|,
+  \;:=\; \int_A \rho(\beta_\mathcal{K}) \;\in\; K,
 $$
 
-*where $\rho(\beta_\mathcal{K})$ denotes the image of the braid in $A$ under $\sigma_i \mapsto T_i$, with $K = \mathbb{R}$ for the absolute value.*
+*where $\rho(\beta_\mathcal{K})$ denotes the image of the braid in $A$ under $\sigma_i \mapsto T_i$.*

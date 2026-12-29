@@ -90,6 +90,7 @@ theorem condExp_cosetFam (m : ℕ) (p : cosetIndex (m + 1)) :
     condExp q qi z m (cosetFam (m + 1) p) = cosetFam m p.1 * eVal q qi z m p.2.val := by
   rw [← cosetBasis_apply q qi, condExp, Module.Basis.constr_basis]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `E(ι(y) · r_j) = y · e_j` for every `y`, by linearity in `y`. -/
 theorem condExp_incl_mul_descProd (m : ℕ) (j : Fin (m + 2)) (y : Hecke K q qi m) :
     condExp q qi z m (heckeIncl K q qi m y * descProd m j.val) = y * eVal q qi z m j.val := by
@@ -106,6 +107,7 @@ theorem condExp_incl_mul_descProd (m : ℕ) (j : Fin (m + 2)) (y : Hecke K q qi 
     exact this
   exact LinearMap.congr_fun h y
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Left `Hecke m`-linearity.** -/
 theorem condExp_incl_mul (m : ℕ) (a : Hecke K q qi m) (x : Hecke K q qi (m + 1)) :
     condExp q qi z m (heckeIncl K q qi m a * x) = a * condExp q qi z m x := by
@@ -198,6 +200,7 @@ theorem condExp_basis_mul_σ (m' : ℕ) (T : Hecke K q qi (m' + 1)) (j : Fin (m'
       ← mul_assoc, ← map_mul, condExp_incl_mul_descProd, mul_assoc, mul_assoc,
       eVal_braid q qi z m' i j (by omega) (by omega)]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The generator case of right linearity. -/
 theorem condExp_mul_σ (m : ℕ) (i : Fin m) (x : Hecke K q qi (m + 1)) :
     condExp q qi z m (x * heckeIncl K q qi m (σ K q qi m i)) =

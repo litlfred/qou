@@ -27,7 +27,7 @@
     "hecke-algebra",
     "lambda-sigma"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis.commutant_h2_iff_unique_diquark_projector_comb",
+  "leanRef": "qou:QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis.diquark_commutant_and_borromean_ratio",
   "text": "lambda-sigma-diquark-commutant-and-borromean-ratio.md",
   "provenance": "authored"
 }

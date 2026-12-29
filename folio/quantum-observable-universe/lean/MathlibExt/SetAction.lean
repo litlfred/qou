@@ -76,7 +76,7 @@ theorem translateSum_pos {M : Type*} [AddCommMonoid M] [LinearOrder M] [IsOrdere
     {f : X → M} (h₀ : ∀ x, 0 ≤ f x) {x : X} (hfin : {g : Γ | f (A.act g⁻¹ x) ≠ 0}.Finite)
     (hpos : ∃ g, f (A.act g x) ≠ 0) : 0 < A.translateSum f x := by
   obtain ⟨g, hg⟩ := hpos
-  refine finsum_pos' (fun γ => h₀ _) ⟨g⁻¹, ?_⟩ hfin
+  refine finsum_pos (fun γ => h₀ _) ⟨g⁻¹, ?_⟩ hfin
   rw [inv_inv]
   exact (h₀ _).lt_of_ne' hg
 

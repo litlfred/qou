@@ -192,7 +192,8 @@ in bean `qou-n2un`. -/
 /-- `q ≠ q⁻¹` in `R_q = ℤ[q, q⁻¹]`. -/
 theorem q_param_ne_q_inv_param : q_param ≠ q_inv_param := by
   intro h
-  have h' : (Finsupp.single (1:ℤ) (1:ℤ) : ℤ →₀ ℤ) = Finsupp.single (-1) 1 := h
+  have h' : (Finsupp.single (1:ℤ) (1:ℤ) : ℤ →₀ ℤ) = Finsupp.single (-1) 1 :=
+    congrArg (fun p : LaurentPolynomial ℤ => p.coeff) h
   have := (Finsupp.single_left_inj one_ne_zero).mp h'
   omega
 

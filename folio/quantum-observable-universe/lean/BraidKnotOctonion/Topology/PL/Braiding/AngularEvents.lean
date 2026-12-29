@@ -252,7 +252,7 @@ lemma rank_cut_meet {i j : ℕ} (hi : i < M) (hj : j < N) {p q : Fin (m + 1)}
         exact absurd (hG.one _ hk _ _ _ _ h hsw').1 (Ne.symm hrp)
     simp only [e, true_iff]
     have := hab.2 (by linarith) (by linarith)
-    simp only at this; linarith
+    (try simp only at this); linarith
   · exact absurd (hG.inj _ hk _ _
       (by rw [cutDat_block p i j hj, cutDat_block r i j hj]; exact e)).symm hrp
   · have hB : (secAt M σ D r i (c (j + 1))).1 < (secAt M σ D p i (c (j + 1))).1 := by
@@ -266,7 +266,7 @@ lemma rank_cut_meet {i j : ℕ} (hi : i < M) (hj : j < N) {p q : Fin (m + 1)}
         exact absurd (hG.one _ hk _ _ _ _ h hsw').2 (Ne.symm hrq)
     simp only [lt_asymm e, false_iff, not_lt]
     have := hab.1 (by linarith) (by linarith)
-    simp only at this; linarith
+    (try simp only at this); linarith
 
 /-- **The letter of a swap**: the strands inside the inner strand where it is met, and its sign. -/
 noncomputable def evLetter (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜)
@@ -285,7 +285,7 @@ lemma letter_cut {i j : ℕ} (hi : i < M) (hj : j < N) :
     have h := (cutEvent_eq_some hN hG hi hj x).1 hx
     have hr := rank_cut_meet hN hc0 hcN hmono hG hi hj h
     have hlt : rankAt M σ D i (meet M σ D i x.1 x.2) x.1 < m := hr ▸ rank_lt h
-    rw [letter_of_swaps hG hk h, Option.some_bind, evLetter, dif_pos hlt,
+    rw [letter_of_swaps hG hk h, Option.bind_some, evLetter, dif_pos hlt,
       innerOver_cut hN hc0 hcN hmono hi hj]
     simp only [hr]
 

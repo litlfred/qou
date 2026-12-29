@@ -3,9 +3,9 @@ import { chapter, section } from "../../schema/builders";
 /**
  * The Mass Endomorphism.
  *
- * States the mass endomorphism conjecture and develops its algebraic
- * core: the categorical mass identity (existence + uniqueness), the
- * topological decomposition theorem (eigenspace, holonomy, transient,
+ * Develops the algebraic core of the mass endomorphism: the
+ * categorical mass identity (existence + uniqueness), the topological
+ * decomposition theorem (eigenspace, holonomy, transient,
  * dilogarithm), the Markov-trace endomorphism, and the Hecke
  * character closed-forms. Three-calibration discipline is a
  * categorical constraint stated here.
@@ -31,7 +31,6 @@ export default chapter({
       blocks: [
         "mass-endomorphism-opener-intro",
         "mass-endomorphism-chapter-thread",
-        "mass-endomorphism-conjecture",
         "pairing-gauge-fluctuation-massless",
         "pairing-gauge-fluctuation-massless-proof",
         "mass-identity",
@@ -42,6 +41,8 @@ export default chapter({
         "braid-trace-never-zero-proof",
         "log-mass-slope-not-volume",
         "log-mass-slope-not-volume-proof",
+        "mass-not-multiple-of-q-minus-one",
+        "mass-not-multiple-of-q-minus-one-proof",
         "trace-energy-rule",
         "trace-energy-rule-proof",
       ],
@@ -53,7 +54,10 @@ export default chapter({
         "topological-mass-decomposition-intro",
         "topological-mass-upper-bound",
         "quantum-dilogarithm-disambiguation",
+        "symmetric-dilogarithm-log-product",
+        "symmetric-dilogarithm-log-product-proof",
         "topological-mass",
+        "topological-mass-splitting-proof",
         "topological-mass-proportional",
         "topological-mass-proportional-proof",
         "topological-mass-jet-level",
@@ -72,8 +76,9 @@ export default chapter({
         "topological-mass-holonomy-proof",
         "topological-mass-transient-localisation",
         "topological-mass-transient-localisation-proof",
-        "topological-mass-dilogarithm",
+        "topological-mass-archimedean-bound",
         "topological-mass-proof",
+        "topological-mass-dilogarithm",
         "algebraic-quantum-volume",
         "habiro-ring",
         "quantum-bloch-group",
@@ -131,6 +136,12 @@ export default chapter({
         "categorical-mass-markov-framing-invariance",
         "categorical-mass-markov-framing-invariance-proof",
         "categorical-mass-markov-framing",
+        "mass-is-closed-trace",
+        "mass-is-closed-trace-proof",
+        "mass-of-a-closed-braid",
+        "mass-of-a-closed-braid-proof",
+        "markov-trace-weak-counit",
+        "markov-trace-weak-counit-proof",
         "mass-identity-kz-every-coupling",
         "mass-identity-kz-every-coupling-proof",
         "hecke-branching-trace-decomposition",
@@ -211,7 +222,8 @@ export default chapter({
         "t-beta-markov-frobenius-collapse-general-proof",
         "explicit-alpha-k-h4",
         "explicit-alpha-k-h4-full-proof",
-        "quantum-dilogarithm-stratified",
+        "dilogarithm-truncation-fails",
+        "dilogarithm-truncation-fails-proof",
         "finite-q-product-shift-and-weyl-square",
         "finite-q-product-shift-and-weyl-square-proof",
         "light-nuclei-a2-bond-tail",
@@ -241,8 +253,8 @@ export default chapter({
         "q-tetrahedron-algebra-leonard-hinge-bridge",
         "q-tetrahedron-algebra-leonard-hinge-bridge-proof",
         "whipple-rotation-intertwining",
-        "color-spacetime-s5-factorization",
-        "color-spacetime-s5-factorization-proof",
+        "color-pair-s5-factorization",
+        "color-pair-s5-factorization-proof",
         "tangent-tower-evaluation",
         "tangent-tower-evaluation-proof",
         "tangent-tower-evaluation-remark",
@@ -374,7 +386,7 @@ export default chapter({
         "channel-rotation-askey-lit",
         "complex-volume-character-variety-path",
         "mass-modulus-em-phase-color-grading",
-        "color-spacetime-s5-factorization-derivation",
+        "color-pair-s5-factorization-derivation",
         "u-coordinate-discharges",
         "u-coordinate-discharges-table-data",
         "hecke-algebra-type-scaffold",

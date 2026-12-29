@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import MathlibExt.QuantumSixJ.QInt
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Active Dynamical UV Atom `F7` — Form-C `1/α` Tree Normalization, 0L/1L/2L/3L Bring–Selberg Prefactor Ladder, & Non-Perturbative S-Dual Instanton `α`-Shielding
@@ -136,14 +137,6 @@ private lemma pow_gt_one_of_gt_one {a : R} (ha : 1 < a) : ∀ n : ℕ, 1 < a ^ (
       have h1 : 1 * a < a ^ (k + 1) * a := mul_lt_mul_of_pos_right ih ha0
       linarith
 
-private lemma inv_bounds_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) :
-    0 < qi ∧ qi < 1 := by
-  have hq0 : (0 : R) < q := by linarith
-  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; norm_num) hq0.le
-  have h1 : 0 < (q - 1) * qi := mul_pos (by linarith) hqi0
-  have hqi1 : qi < 1 := by nlinarith
-  exact ⟨hqi0, hqi1⟩
-
 private lemma pow_lt_one_of_pos_lt_one {a : R} (ha0 : 0 < a) (ha1 : a < 1) :
     ∀ n : ℕ, a ^ (n + 1) < 1
   | 0 => by simpa using ha1
@@ -155,7 +148,7 @@ private lemma pow_lt_one_of_pos_lt_one {a : R} (ha0 : 0 < a) (ha1 : a < 1) :
 
 private lemma qInt_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) (n : ℕ) :
     0 < qInt (q + qi) (n + 1) := by
-  have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
+  have ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have hh : 0 < q - qi := by linarith
   have hmul : (q - qi) * qInt (q + qi) (n + 1) = q ^ (n + 1) - qi ^ (n + 1) :=
     sub_mul_qInt q qi hinv (n + 1)
@@ -219,7 +212,7 @@ theorem f7_schur_cassini_sum19_global_maximality
     (0 < q * qInt (q + qi) N * qInt (q + qi) (N + 1) - q * qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j)) ∧
     (q * qInt (q + qi) 9 * qInt (q + qi) 10 - q * qInt (q + qi) 8 * qInt (q + qi) 11 = q * qInt (q + qi) 2 ∧
      2 < q * qInt (q + qi) 2) := by
-  have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
+  have ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have hh_pos : 0 < q - qi := by linarith
   have hh2_pos : 0 < (q - qi) ^ 2 := pow_pos_of_pos hh_pos 2
   have hq0 : (0 : R) < q := by linarith
@@ -369,7 +362,7 @@ theorem f7_tree_framing_ladder_and_neighbor_separation
     (∀ t : R, t * P < q * P - P ↔ t < q - 1) ∧
     ((9 : ℤ) * 10 - 6 * 13 = 12) := by
   intro P
-  have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
+  have ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have hq0 : (0 : R) < q := by linarith
   have hP : 0 < P := mul_pos (qInt_pos_of_gt_one hinv hq 8) (qInt_pos_of_gt_one hinv hq 9)
   have h1 : qi ^ 2 * P < qi * P := by

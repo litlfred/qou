@@ -14,4 +14,5 @@ export default proof({
     ref: "qou:QOU.Archimedean.isEmCoupling_iff",
     validation: "not_checked",
   },
+  citedSteps: [{ cite: "murasugi1996" }],
 });

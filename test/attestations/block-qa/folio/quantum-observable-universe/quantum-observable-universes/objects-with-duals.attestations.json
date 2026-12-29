@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/objects-with-duals",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/objects-with-duals"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2008b32353ff",
+          "ts": "c82b969cf1e9",
+          "lean": "8b2066243b31",
+          "lean_statement": "fbb4961fdcaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "author-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "89ad3f696e3f993f5a87b01e6e98db1422abaa2e",
+        "evidence": "Item 1 = first conjunct of QOU.Core.FunctorialModels.objects_with_duals (dual basis from the coevaluation, MathlibExt.DualizableFibre); item 2 = second conjunct (item 1 and the field rigid of QOUModel); item 3 = third conjunct (PBW basis, not_finite_oqSU2). The left dual is turned into a right dual by the braiding in both.",
+        "notes": "Author review by the session that wrote the change, not an independent review."
+      }
+    ]
+  }
+}

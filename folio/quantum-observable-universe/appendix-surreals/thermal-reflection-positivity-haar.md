@@ -1,4 +1,4 @@
-Let $K$ be a linearly ordered commutative ring and $q \in K$ a unit with $q > 1$, such that $q^n - 1$ is a unit for every $n \ge 1$. Let $h$ be the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$ over $K$, with the Reeb flow $\varphi_u$.
+Let $K$ be a linearly ordered commutative ring and $q \in K$ a unit with $q > 1$, such that $q^n - 1$ is a unit for every $n \ge 1$. Let $h$ be the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$ over $K$, with the Reeb flow $\varphi_u$ of the :refterm[thermal circle]{#reeb-thermal-circle}.
 
 1. $h$ has :refterm[reflection positivity]{#thermal-reflection-positivity} on the half circle.
 2. For a finite list $F$ of words the sum $\sum_{l, l' \in F} h(\Theta(l)\,l')$ is zero if and only if the values of the words in $F$ add up to $0$.

@@ -1,8 +1,8 @@
 A :refterm[quantum universe]{#quantum-universe} supplies mechanics. These five conditions are what it takes for that mechanics to be watched, and each answers a physical question.
 
-**Rigidity.** A dual is the same worldline read backwards. Evaluation annihilates a particle against its dual, coevaluation creates the pair out of the vacuum, and the snake identities say that creating a pair and then annihilating one member leaves the survivor untouched. Rigidity is therefore the statement that every particle has an antiparticle, and that creation and annihilation are available as processes.
+**Rigidity.** A dual is the same worldline read backwards. Evaluation annihilates a particle against its dual, coevaluation creates the pair out of the vacuum, and the snake identities say that creating a pair and then annihilating one member leaves the survivor untouched. Rigidity is therefore the statement that every particle has an antiparticle, and that creation and annihilation are available as processes. It is asked of the objects with finitely many independent internal states, since no other object can have a dual ([objects with duals](#prop:objects-with-duals)). The aether itself may have infinitely many.
 
-Rigidity is also what closes a knot. A braid is an open thing with loose ends; only a category in which a strand may bend back on itself admits a closure, and only closed strands carry knot invariants. A braided universe has interactions. A rigid one has particles that can be counted.
+Rigidity is also what closes a knot. A braid is an open thing with loose ends; only a category in which a strand may bend back on itself admits a closure, and only closed strands carry knot invariants. A braided universe has interactions. One with duals has particles that can be counted.
 
 **Non-degenerate integration.** The Frobenius form is a categorical Haar measure, and non-degeneracy is the requirement that it be faithful. An element pairing to zero against everything would sit in the algebra yet be invisible to every integral, beyond the reach of any experiment. Non-degeneracy also makes the categorical volume a well-defined topological constant.
 

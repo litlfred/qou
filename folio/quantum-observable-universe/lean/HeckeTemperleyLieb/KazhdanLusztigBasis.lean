@@ -6,9 +6,9 @@ import Mathlib.Tactic
 /-!
 # QOU.Mathlib.KazhdanLusztigBasis — what a Kazhdan–Lusztig basis IS
 
-Bean `qou-gmfz`. `QOU/BraidKnot/KazhdanLusztigClassicalLimit.lean` states the
+Bean `qou-gmfz`. A retired class `KazhdanLusztigClassicalLimit` stated the
 conjecture that the KLR canonical basis flattens to the Kazhdan–Lusztig basis
-of `ℤ[Sₙ]`, but its class carries
+of `ℤ[Sₙ]`, but it carried
 
     KLBasisElt : Type u
 
@@ -24,22 +24,11 @@ anything.
 
 ## What this is, and deliberately is not
 
-It is a **specification**, not a construction. `KLBasis` records the defining
-properties; nothing here builds one, and nothing here asserts one exists.
-
-That is the honest shape and not a shortcut. Existence of the KL basis is the
-Kazhdan–Lusztig theorem, and proving it needs the Iwahori–Hecke algebra of a
-Coxeter system, its `T`-basis, the bar involution `q ↦ q⁻¹`,
-`T_w ↦ (T_{w⁻¹})⁻¹`, and the degree-bounded unitriangularity that pins the
-`P_{v,w}`. **Mathlib has none of it** — checked against this tree's olean set on
-2026-08-25: `Mathlib.GroupTheory.Coxeter.{Basic, Inversion, Length, Matrix}`
-exist, and there is no Hecke algebra and no Kazhdan–Lusztig anything. Writing a
-construction here would mean inventing that machinery, and inventing it in order
-to discharge a conjecture stated in terms of it is the same move the bean was
-opened to undo.
-
-So: state the specification, prove what follows from it, and let the conjecture
-say it is conjectural.
+It is a **specification**, not a construction: `KLBasis` records the defining
+properties. The Kazhdan–Lusztig basis of the Hecke algebra of `S_{n+1}` is
+constructed, over `k[q, q⁻¹]` for every commutative ring `k`, in
+`BraidKnotOctonion.KazhdanLusztigBasisSn` (`klBasis`), with its uniqueness
+(`existsUnique_kl`).
 
 ## What the specification buys — the anti-`PUnit` theorem
 
@@ -145,7 +134,7 @@ theorem basis_injective [Nontrivial R] (K : KLBasis W R M B) :
 
     A module carrying a KL basis indexed by a nonempty `W` is nontrivial. So
     `KLBasisElt := PUnit` — the value the retired `canonical` instance used to
-    discharge `conj:kazhdan-lusztig-classical-limit` — cannot inhabit this
+    discharge the retired classical-limit conjecture — cannot inhabit this
     structure, and a downstream class that requires a `KLBasis` is stating a
     constraint rather than a signature anything satisfies. -/
 theorem nontrivial_of_klBasis [Nontrivial R] [Nonempty W]
@@ -184,7 +173,8 @@ theorem bar_smul_self_iff [Nontrivial R] (K : KLBasis W R M B) (r : R) (w : W) :
     intro h
     rw [K.bar_smul r w] at h
     have h1 := congrArg (fun m : M => K.basis.repr m w) h
-    simpa using h1
+    simp at h1
+    exact h1
   · -- `IsBarFixed` is a `def … : Prop` — it IS the equation, so it is used
     -- rather than rewritten with.
     intro h

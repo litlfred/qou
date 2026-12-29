@@ -3,6 +3,7 @@ import Mathlib.RingTheory.Bialgebra.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # `O_q(M_n)` is a bialgebra, for every `n`
@@ -152,7 +153,10 @@ theorem isFRT_comulArray : IsFRT (R := R) (q := q) (comulArray R q n) := by
       Algebra.TensorProduct.includeRight)
     fun i j k l => by
       simp [Commute, SemiconjBy]
-  simpa [comulArray] using h
+  convert h using 2 with i j
+  funext j
+  simp only [comulArray, Algebra.TensorProduct.includeLeft_apply,
+    Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
 variable (R q n) in
 /-- The coproduct of `O_q(M_n)`. -/

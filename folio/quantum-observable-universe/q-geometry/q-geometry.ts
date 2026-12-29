@@ -93,6 +93,8 @@ export default chapter({
       blocks: [
         "podles-spinor-curvature-trace",
         "podles-spinor-curvature-trace-proof",
+        "suq2-weitzenbock",
+        "suq2-weitzenbock-proof",
         "podles-surviving-axis-figure",
         "reeb-clifford-weitzenbock",
         "reeb-clifford-weitzenbock-proof",
@@ -199,6 +201,8 @@ export default chapter({
         "l6a4-angle-structure-symmetric-point",
         "l6a4-angle-structure-symmetric-point-proof",
         "five-two-volume-constant",
+        "five-two-complement",
+        "five-two-complement-proof",
         "five-two-shape-bounds",
         "five-two-angles-exceed-two-ninths-pi",
         "figure-eight-volume-below-five-two",

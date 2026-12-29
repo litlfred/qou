@@ -48,7 +48,7 @@ theorem openInduction_gtri {m : ℕ} {Ω : Set (Fin m → ℝ)} (S₀ : GTri Ω)
     rw [← preimage_inter, piece_inter, union_empty]
   · rintro W ⟨T, hT, rfl⟩
     rcases MathlibExt.SimplicialPieceContractible.piece_hequiv S.T.F hT with ⟨-, ⟨c⟩⟩ | ⟨-, h0⟩
-    · have hPT : P T = H '' piece S.T.F T ∅ := (H.image_eq_preimage _).symm
+    · have hPT : P T = H '' piece S.T.F T ∅ := (H.image_eq_preimage_symm _).symm
       obtain ⟨v, hv⟩ := hT
       let y : Ω := H (c.invFun PUnit.unit : PSpace S.T.F)
       have hy : y ∈ (S.T.fam v : Set Ω) := by
@@ -66,7 +66,7 @@ theorem openInduction_gtri {m : ℕ} {Ω : Set (Fin m → ℝ)} (S₀ : GTri Ω)
     · exact Or.inl (by simp only [P, h0, preimage_empty])
   · refine eq_univ_of_forall fun q => ?_
     obtain ⟨v, hv⟩ := stars_cover S.T.F (H.symm q)
-    exact mem_iUnion.2 ⟨Fintype.equivFin S.T.V v, by simpa [P, piece] using hv⟩
+    exact mem_iUnion.2 ⟨Fintype.equivFin S.T.V v, by simpa [P, piece, PL.star] using hv⟩
 
 end MathlibExt.FibreEulerTower
 

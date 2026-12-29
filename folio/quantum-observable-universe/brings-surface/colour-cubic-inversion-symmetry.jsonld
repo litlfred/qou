@@ -12,7 +12,7 @@
   ],
   "label": "prop:colour-cubic-inversion-symmetry",
   "kind": "proposition",
-  "title": "The colour cubic under inversion of the spacetime ratio",
+  "title": "The colour cubic under inversion of the pair ratio",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-color-elliptic"
   ],

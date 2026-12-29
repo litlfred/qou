@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:43:30.602744+00:00",
-  "commitSha": "5490f6b6f4423070577a73495afddf3f6f281543",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T13:40:53.529175+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_10_polynomial_defects_zero",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 11,
   "computation": "qou-fcc-delta-c-and-nuclear-weak-structure",
   "scriptFile": "qou_fcc_delta_c_and_nuclear_weak_structure_probe.py",
   "scriptHash": "606b33deae17",
@@ -84,7 +84,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -120,7 +120,7 @@
       "uses_external_delta_ns_table": false,
       "uses_external_double_beta_nme": false,
       "lean_module": "QOU.StandardModel.QOUFccDeltaCAndNuclearWeakStructure",
-      "elapsed_ms": 454
+      "elapsed_ms": 92
     },
     "symbolic_verification": {
       "damgaard_fcc_prefactor_cancellation": 0,
@@ -164,11 +164,11 @@
     },
     "qou_superallowed_anchor_85dps": {
       "K_over_hbarc6_GeV_inv4_s": "8.120276182031441500957956786410270090604849202859595824408317673994823314286786500605e-7",
-      "qou_chiral_vmd_weinberg_ln3": "0.024522321191207286369283530225898330729105364044374044199541224402",
-      "qou_chiral_vmd_sector5_sharp": "0.023976441202964320667487687667756612662381954651608980669060180087",
-      "Ft_bar_Stage3A_Weinberg_s": "3069.756190135742136448660909980811308831112180258263075861483664474829156216239441518",
-      "Ft_bar_Stage3A_Sector5_s": "3071.392671606948096306096637271323015344779620725092533615995541648875436247841733774",
-      "Ft_bar_Stage3B_Weinberg_s": "3069.357968322410902379243840634101357971144567477753187089828528974895074696096001091"
+      "qou_chiral_vmd_weinberg_ln3": "0.024522321182253493223801383677596384375365075022335814429804289308",
+      "qou_chiral_vmd_sector5_sharp": "0.023976441194196736560584301221359395549074865588433345624487025898",
+      "Ft_bar_Stage3A_Weinberg_s": "3069.756190162570211704084541185672263506013289279869520118860855831871667065856023273",
+      "Ft_bar_Stage3A_Sector5_s": "3071.392671633246253656509344456279486153255995303036663044349928026925051779970335742",
+      "Ft_bar_Stage3B_Weinberg_s": "3069.357968349235497382779477700829711097242568435046909806339630077330255431104696501"
     },
     "pillar1_and_2_superallowed_13_pure_qou": {
       "summary": {

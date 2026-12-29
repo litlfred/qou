@@ -7,11 +7,12 @@ export default remark({
   uses: [
     "prop:borel-partial-resolution",
     "prop:depth-2-identification-bloch-suslin",
+    "thm:borel-regulator-bloch-wigner",
+    "thm:suslin-bloch-group",
     "def:weight-two-dilogarithm-model",
     "thm:ideal-tetrahedron-volume",
     "thm:figure-eight-complement",
   ],
-  cites: ["suslin1991", "bloch2000"],
   tags: [
     "borel-theorem",
     "k-theory",

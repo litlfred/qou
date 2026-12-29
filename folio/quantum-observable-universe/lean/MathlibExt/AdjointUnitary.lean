@@ -44,6 +44,7 @@ theorem norm_det_unitary (g : V ≃ₗᵢ[ℂ] V) :
   rw [a.toBasis.det_self, mul_one] at h
   rw [← h]
   convert a.det_to_matrix_orthonormalBasis (a.map g) using 3
+  funext i; simp [OrthonormalBasis.map_apply]
 
 /-- Conjugation by a unitary equals conjugation by a unitary of determinant one: rescale by an
 `n`-th root of the determinant. -/

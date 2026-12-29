@@ -72,6 +72,23 @@
         },
         "reviewed_tree": "581e57f930fd5c9eafcc591734cf476482fce5d8",
         "evidence": "Narrowed conjecture is honest: it now asserts exactly the hypotheses of prop:wenzl-bridge-ribbon-trace for the aether (linear ribbon, End(1)=R, Hecke relation with eigenvalues q, -q^{-1}, scalar twist and dimension, ratio z_d = (q^2)^d/(q[d]_{q^2}), z_2 = q^3/(q^2+1) checked) and derives the rest from the two proved propositions. Still tracked: tracking [qou-11n7] (wenzl-bridge-applicability-qou.ts:7), bean qou-11n7 exists, status todo. lean.ref (wenzl_bridge_applicability_qou, not_checked) unchanged and is not claimed as a proof."
+      },
+      {
+        "field_hash": {
+          "md": "92a80ea980be",
+          "ts": "37f26b9eb25b",
+          "lean": "a4dba79e436d",
+          "lean_statement": "5c5a976d687f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a80f84d7672cc39490461f721337238fe96904a5",
+        "evidence": "wenzl_bridge_aether, not_kauffman_of_loop_two",
+        "notes": "Statement and proof agree with the Lean, with the same hypotheses."
       }
     ],
     "milnor-amalgamated-flow": [

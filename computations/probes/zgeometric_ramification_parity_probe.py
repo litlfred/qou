@@ -2,7 +2,7 @@
 """
 zgeometric_ramification_parity_probe.py — the concrete geometric check behind bean
 qou-h5cf (z-geometric scoping of the prolongation-symbol keystone
-`conj:qdifference-kernel-prolongation-symbol`).
+`qdifference-kernel-prolongation-symbol` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)).
 
 CLAIM UNDER TEST (sub-claim S1 of the scoping doc, NOT the full identification):
 At a simple ramification point z = z_c + t^2 of the color spectral curve

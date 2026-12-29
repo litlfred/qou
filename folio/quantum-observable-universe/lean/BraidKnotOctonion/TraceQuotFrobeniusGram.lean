@@ -62,7 +62,7 @@ basis has determinant `∏_λ ± y_λ^{(f^λ)²} ≠ 0`.
 * Convention D only, generic `q` only (as `TraceQuotGeneric`).
 * This is the **Frobenius algebra** structure. It is not a Hopf or bialgebra structure, and
   `MarkovQuotientCounit.no_algHom_eq_quotTrace` proves the descended trace is not a bialgebra
-  counit. Mass `= |tr|` remains a definition (`MarkovQuotientCounit.singleLevelMass`).
+  counit. The single-level mass is this trace (`MarkovQuotientCounit.singleLevelMass`).
 * No measured value, no order, no `ℝ`: the statement is over any `CharZero` field.
 
 Human-readable equivalent: `docs/audits/2026-12-04-gg-derivation-chain-red-team.md` §6.

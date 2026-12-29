@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T18:46:10.556390+00:00",
-  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "computedAt": "2026-12-27T14:59:12.177524+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "kA_simplex_counts_tait_12q_bijection_and_wigner_majorana_su4_exact",
@@ -54,24 +54,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 44755,
+  "durationMs": 90487,
   "computation": "gap1b-4he-tetrahedral-k4-flux-ring",
   "scriptFile": "gap1b_4he_tetrahedral_k4_flux_ring_probe.py",
   "scriptHash": "aef0dbdf02b0",
-  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

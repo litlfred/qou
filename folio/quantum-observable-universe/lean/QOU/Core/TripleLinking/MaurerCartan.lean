@@ -1,5 +1,8 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Ring
 
 /-!
 # The volume form of the 3-sphere on a product of two maps: algebra over a commutative ring

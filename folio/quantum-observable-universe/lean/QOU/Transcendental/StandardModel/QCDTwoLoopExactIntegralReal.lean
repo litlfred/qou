@@ -11,6 +11,9 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Exact Non-Truncated Two-Loop QCD RGE Potential Derivative (`Φ'(u) = u / (u + r)`)
 
@@ -61,7 +64,7 @@ theorem qcdTwoLoopExactPotential_hasDerivAt {r u : ℝ} (hr : 0 < r) (hu : 0 < u
   have hphi :
       HasDerivAt (fun x : ℝ => x - r * Real.log (1 + x / r))
         (1 - r * ((1 + u / r)⁻¹ * (1 / r))) u := by
-    simpa using (hasDerivAt_id u).sub (hlog.const_mul r)
+    exact (hasDerivAt_id u).sub (hlog.const_mul r)
   convert hphi using 1
   have hr_ne : r ≠ 0 := ne_of_gt hr
   have hur_ne : u + r ≠ 0 := ne_of_gt (add_pos hu hr)

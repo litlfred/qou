@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.MahlerJensen.MahlerMeasureCMulXSubC
 import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Data.Nat.Choose.Bounds
@@ -14,23 +14,8 @@ Split from `QOU.Transcendental.MathlibExt.MahlerJensen` so that each module carr
 holds step 1. Names and namespaces are unchanged.
 
 Archimedean step: T3 _root_.Multiset.norm_prod
+
+Since Lean v4.35 this theorem is in Mathlib, under the same name: `Multiset.norm_prod`, the norm of a
+multiset product is the product of the norms. This file makes it available to the later steps through its
+imports.
 -/
-
-
-open Real Finset
-
-namespace Polynomial
-
-
-/-! ### From the Jensen form to coefficient heights, by Vieta
-
-The reverse of the bound in the next section: this one goes *up* from `M(p)` to the
-coefficients, and it is the direction Gelfond applies to each factor. -/
-
-/-- The norm of a multiset product is the product of the norms. -/
-theorem _root_.Multiset.norm_prod {α : Type*} [NormedField α] (t : Multiset α) :
-    ‖t.prod‖ = (t.map (fun a => ‖a‖)).prod := by
-  simpa using (t.prod_hom (normHom : α →*₀ ℝ)).symm
-
-
-end Polynomial

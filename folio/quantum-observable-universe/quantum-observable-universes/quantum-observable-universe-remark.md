@@ -1,4 +1,4 @@
-A :refterm[quantum universe]{#quantum-universe} is thus braided; a :refterm[quantum observable universe]{#quantum-observable-universe} is braided and rigid.
+A :refterm[quantum universe]{#quantum-universe} is thus braided; a :refterm[quantum observable universe]{#quantum-observable-universe} is braided, and its objects with finitely generated projective fibre have duals.
 
 **On "non-degenerate epimorphism" in the volume constraint.** The phrase "non-degenerate
 epimorphism" for $\epsilon$ admits two readings of unequal strength, and only the stronger one does the work the

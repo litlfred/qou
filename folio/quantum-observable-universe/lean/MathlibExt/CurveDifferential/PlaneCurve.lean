@@ -52,29 +52,31 @@ theorem hom_ext {C : Type*} [CommRing C] [Algebra S C] {f g : PlaneCurve P →�
     (h : f (x P) = g (x P)) : f = g := by
   have h1 : f.comp (Algebra.algHom S (AdjoinRoot P) (PlaneCurve P)) =
       g.comp (Algebra.algHom S (AdjoinRoot P) (PlaneCurve P)) := AdjoinRoot.algHom_ext h
-  refine AlgHom.coe_ringHom_injective
+  refine AlgHom.toRingHom_injective
     (IsLocalization.ringHom_ext (Submonoid.powers (AdjoinRoot.mk P (derivative P))) ?_)
-  ext1 a
-  exact DFunLike.congr_fun h1 a
+  exact RingHom.ext fun a => DFunLike.congr_fun h1 a
 
 /-- **Points of the curve.** A root `c` of `P` with `P'(c)` a unit is the image of `x` under a map
 out of the curve. -/
 theorem exists_hom {C : Type*} [CommRing C] [Algebra S C] (c : C) (h0 : aeval c P = 0)
     (h1 : IsUnit (aeval c (derivative P))) : ∃ f : PlaneCurve P →ₐ[S] C, f (x P) = c := by
-  let g := AdjoinRoot.liftHom P c h0
+  let g := AdjoinRoot.liftAlgHom P (Algebra.ofId S C) c h0
   have hg : ∀ y : Submonoid.powers (AdjoinRoot.mk P (derivative P)), IsUnit (g y) := by
     rintro ⟨_, n, rfl⟩
-    simpa [g] using h1.pow n
+    have e : g (AdjoinRoot.mk P (derivative P)) = aeval c (derivative P) :=
+      AdjoinRoot.liftAlgHom_mk ..
+    change IsUnit (g (AdjoinRoot.mk P (derivative P) ^ n))
+    rw [map_pow, e]; exact h1.pow n
   refine ⟨IsLocalization.liftAlgHom (M := Submonoid.powers (AdjoinRoot.mk P (derivative P))) hg, ?_⟩
   rw [IsLocalization.liftAlgHom_apply, x, IsLocalization.lift_eq]
-  exact AdjoinRoot.liftHom_root ..
+  exact AdjoinRoot.liftAlgHom_root ..
 
 variable (P)
 
 /-- **The curve is formally étale over the base line** away from its branch points: a root of `P`
 with `P'` invertible lifts uniquely through a nilpotent thickening. -/
-instance formallyEtale : Algebra.FormallyEtale S (PlaneCurve P) where
-  comp_bijective C _ _ I hI := by
+instance formallyEtale : Algebra.FormallyEtale S (PlaneCurve P) :=
+  Algebra.FormallyEtale.iff_comp_bijective.2 fun C _ _ I hI => by
     have hnil : ∀ c : C, Ideal.Quotient.mk I c = 0 → IsNilpotent c := fun c hc =>
       ⟨2, by simpa [hI] using Ideal.pow_mem_pow (Ideal.Quotient.eq_zero_iff_mem.mp hc) 2⟩
     have hunit : ∀ c : C, IsUnit (Ideal.Quotient.mk I c) → IsUnit c := fun c hc =>

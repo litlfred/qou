@@ -40,14 +40,14 @@ theorem complex_laplace {G : ℝ → ℝ} {a b y₀ c κ K : ℝ} {β A : ℂ} {
       refine Complex.continuous_exp.comp_continuousOn (continuousOn_const.mul ?_)
       exact (Complex.continuous_ofReal.comp_continuousOn hG).sub continuousOn_const
     refine measurable_of_restrict_of_restrict_compl (measurableSet_Icc (a := a) (b := b)) ?_ ?_
-    · have : (Icc a b).restrict (g N) =
-          (Icc a b).restrict fun y => exp (N * β * (G y - G y₀)) * F N y := by
+    · have : (Icc a b).domRestrict (g N) =
+          (Icc a b).domRestrict fun y => exp (N * β * (G y - G y₀)) * F N y := by
         funext y; simp [hg]
-      rw [this]; exact (continuousOn_iff_continuous_restrict.1 hc1).measurable
-    · have : (Icc a b)ᶜ.restrict (g N) = fun _ => (0 : ℂ) := by
+      rw [this]; exact (continuousOn_iff_continuous_domRestrict.1 hc1).measurable
+    · have : (Icc a b)ᶜ.domRestrict (g N) = fun _ => (0 : ℂ) := by
         funext y; 
         have := y.2
-        simp only [hg, restrict_apply]
+        simp only [hg, domRestrict_apply]
         exact indicator_of_notMem this _
       rw [this]; exact measurable_const
   have h1 : ∀ᶠ N : ℕ in atTop, (√N : ℂ) * ∫ y in a..b, exp (N * β * (G y - G y₀)) * F N y =

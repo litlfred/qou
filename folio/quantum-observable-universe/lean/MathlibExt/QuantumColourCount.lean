@@ -40,7 +40,7 @@ variable {A : Type u} [CommRing A]
 def Colourless (q : Aˣ) : ℕ → ∀ {M : Type u} [AddCommGroup M] [Module A M],
     QWt q (cartanA 2) (fun _ => 1) (Module.End A M) → Prop
   | 0, M, _, _, ρ => ∃ φ : M →ₗ[A] A, Intertwines ρ (triv 2 q) φ ∧ φ ≠ 0
-  | k + 1, _, _, _, ρ => Colourless q k (tens ρ (octet 2 q))
+  | k + 1, _, _, _, ρ => Colourless q k (tensPair ρ (octet 2 q))
 
 
 variable (q : Aˣ)
@@ -258,7 +258,7 @@ lemma octet_gen_E {T : Submodule A (Oct (A := A) 2 q)} (hT : ∀ i, ∀ y ∈ T,
   have hsm : ∀ (u : Aˣ) (x : VV 2 A), (u : A) • x ∈ S → x ∈ S := fun u x hx =>
     (Submodule.smul_mem_iff_of_isUnit S u.isUnit).1 hx
   have m20 : eb (A := A) (n := 2) 2 0 ∈ S := ⟨_, h, rfl⟩
-  have m10 : eb (A := A) (n := 2) 1 0 ∈ S := hsm (kap (n := 2) q 1 0)⁻¹ _ (by
+  have m10 : eb (A := A) (n := 2) 1 0 ∈ S := hsm (vecKap (n := 2) q 1 0)⁻¹ _ (by
     have := hS 1 _ m20; rw [E_eb] at this; simpa using this)
   have m21 : eb (A := A) (n := 2) 2 1 ∈ S := hsm (-q) _ (by
     have := hS 0 _ m20; rw [E_eb] at this
@@ -267,20 +267,20 @@ lemma octet_gen_E {T : Submodule A (Oct (A := A) 2 q)} (hT : ∀ i, ∀ y ∈ T,
   have h0 : eb (A := A) (n := 2) 1 1 - ((q⁻¹ * q⁻¹ : Aˣ) : A) • eb 0 0 ∈ S := hsm (-q) _ (by
     have := hS 0 _ m10; rw [E_eb] at this
     convert this using 1
-    simp [kap, vwt, smul_sub, smul_smul]; abel)
+    simp [vecKap, vwt, smul_sub, smul_smul]; abel)
   have h1 : eb (A := A) (n := 2) 2 2 - ((q⁻¹ * q⁻¹ : Aˣ) : A) • eb 1 1 ∈ S := hsm (-q) _ (by
     have := hS 1 _ m21; rw [E_eb] at this
     convert this using 1
-    simp [kap, vwt, smul_sub, smul_smul]; abel)
+    simp [vecKap, vwt, smul_sub, smul_smul]; abel)
   have m12 : eb (A := A) (n := 2) 1 2 ∈ S := hsm (-q) _ (by
     have := hS 1 _ h0; rw [LinearMap.map_sub, LinearMap.map_smul, E_eb, E_eb] at this
     convert this using 1
     simp; match_scalars; ring1)
-  have m01 : eb (A := A) (n := 2) 0 1 ∈ S := hsm (-(q⁻¹ * q⁻¹ * (kap (n := 2) q 0 1)⁻¹)) _ (by
+  have m01 : eb (A := A) (n := 2) 0 1 ∈ S := hsm (-(q⁻¹ * q⁻¹ * (vecKap (n := 2) q 0 1)⁻¹)) _ (by
     have := hS 0 _ h1; rw [LinearMap.map_sub, LinearMap.map_smul, E_eb, E_eb] at this
     convert this using 1
     simp [smul_smul]; match_scalars; ring1)
-  have m02 : eb (A := A) (n := 2) 0 2 ∈ S := hsm (kap (n := 2) q 0 2)⁻¹ _ (by
+  have m02 : eb (A := A) (n := 2) 0 2 ∈ S := hsm (vecKap (n := 2) q 0 2)⁻¹ _ (by
     have := hS 0 _ m12; rw [E_eb] at this; simpa using this)
   have hle := ker_le q (T := S)
     (fun a b hab => by
@@ -337,13 +337,13 @@ lemma block3_gen (h2 : IsUnit (qInt q 2 : A)) (h3 : IsUnit (qInt q 3 : A)) {T : 
     have := hF 0 _ h
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap1 0 h01, pr3_swap2 0 h01, smul_smul, qInt_three']
+    simp [vecKap, vwt, pr3_swap1 0 h01, pr3_swap2 0 h01, smul_smul, qInt_three']
     match_scalars; ring1)
   have m011 : pr3 q (e3 (A := A) 0 1 1) ∈ T := hsm h2 (by
     have := hF 0 _ m001
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap1 1 h01, qInt_two']
+    simp [vecKap, vwt, pr3_swap1 1 h01, qInt_two']
     match_scalars; ring1)
   have m111 : pr3 q (e3 (A := A) 1 1 1) ∈ T := by
     have := hF 0 _ m011
@@ -352,28 +352,28 @@ lemma block3_gen (h2 : IsUnit (qInt q 2 : A)) (h3 : IsUnit (qInt q 3 : A)) {T : 
   have m002 : pr3 q (e3 (A := A) 0 0 2) ∈ T := by
     have := hF 1 _ m001
     rw [act3_F] at this
-    simpa [kap, vwt] using this
+    simpa [vecKap, vwt] using this
   have m012 : pr3 q (e3 (A := A) 0 1 2) ∈ T := hsm h2 (by
     have := hF 1 _ m011
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap2 0 h12, qInt_two']
+    simp [vecKap, vwt, pr3_swap2 0 h12, qInt_two']
     match_scalars; ring1)
   have m022 : pr3 q (e3 (A := A) 0 2 2) ∈ T := by
     have := hF 1 _ m012
     rw [act3_F] at this
-    simpa [kap, vwt] using this
+    simpa [vecKap, vwt] using this
   have m112 : pr3 q (e3 (A := A) 1 1 2) ∈ T := hsm h3 (by
     have := hF 1 _ m111
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap1 1 h12, pr3_swap2 1 h12, smul_smul, qInt_three']
+    simp [vecKap, vwt, pr3_swap1 1 h12, pr3_swap2 1 h12, smul_smul, qInt_three']
     match_scalars; ring1)
   have m122 : pr3 q (e3 (A := A) 1 2 2) ∈ T := hsm h2 (by
     have := hF 1 _ m112
     rw [act3_F] at this
     convert this using 1
-    simp [kap, vwt, pr3_swap1 2 h12, qInt_two']
+    simp [vecKap, vwt, pr3_swap1 2 h12, qInt_two']
     match_scalars; ring1)
   have m222 : pr3 q (e3 (A := A) 2 2 2) ∈ T := by
     have := hF 1 _ m122
@@ -438,7 +438,7 @@ noncomputable def absorbR (q : Aˣ) : Vn 2 A ⊗[A] Oct 2 q →ₗ[A] Vn 2 A :=
       (TensorProduct.assoc A (Vn 2 A) (Vn 2 A) (Module.Dual A (Vn 2 A))).symm.toLinearMap ∘ₗ
         TensorProduct.map LinearMap.id (Oct 2 q).subtype
 
-lemma intertwines_absorbR : Intertwines (tens (vec 2 q) (octet 2 q)) (vec (A := A) 2 q) (absorbR q) := by
+lemma intertwines_absorbR : Intertwines (tensPair (vec 2 q) (octet 2 q)) (vec (A := A) 2 q) (absorbR q) := by
   have h2 := Intertwines.map cartanA_symm cartanA_diag cartanA_off (Intertwines.id (ρ := vec (A := A) 2 q))
     (intertwines_octet (n := 2) (A := A) q)
   have h3 := (intertwines_assoc (ρ := vec (A := A) 2 q) (σ := vec 2 q) (τ := vecDual 2 q) cartanA_symm cartanA_diag
@@ -461,8 +461,8 @@ noncomputable def absorb3 (q : Aˣ) : V3 A ⊗[A] Oct 2 q →ₗ[A] V3 A :=
   TensorProduct.map LinearMap.id (absorbR q) ∘ₗ
     (TensorProduct.assoc A (Vn 2 A ⊗[A] Vn 2 A) (Vn 2 A) (Oct 2 q)).toLinearMap
 
-lemma intertwines_absorb3 : Intertwines (tens (act3 q) (octet 2 q)) (act3 (A := A) q) (absorb3 q) :=
-  (intertwines_assoc (ρ := tens (vec (A := A) 2 q) (vec 2 q)) (σ := vec 2 q) (τ := octet 2 q) cartanA_symm cartanA_diag
+lemma intertwines_absorb3 : Intertwines (tensPair (act3 q) (octet 2 q)) (act3 (A := A) q) (absorb3 q) :=
+  (intertwines_assoc (ρ := tensPair (vec (A := A) 2 q) (vec 2 q)) (σ := vec 2 q) (τ := octet 2 q) cartanA_symm cartanA_diag
     cartanA_off).comp (Intertwines.map cartanA_symm cartanA_diag cartanA_off Intertwines.id intertwines_absorbR)
 
 lemma absorb3_oct (a b : Fin 3) {c d : Fin 3} (h : c < d) :

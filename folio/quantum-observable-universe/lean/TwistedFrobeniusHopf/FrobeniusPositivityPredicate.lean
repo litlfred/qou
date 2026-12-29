@@ -291,4 +291,43 @@ theorem entriesNonneg_gram_of_symm_idem {N' : ℕ} (e : Fin N' → Matrix n n R)
 
 end IdempotentTrace
 
+/-- **Coordinatewise nonnegativity and Frobenius positivity.**
+1. The `G`-positive vectors contain `0` and are closed under sums and nonnegative multiples.
+2. If `G` has no negative entry, every coordinatewise nonnegative vector is `G`-positive; a negative
+   entry in column `i₀` makes the basis vector at `i₀` fail. So the first condition implies the
+   second for every vector exactly when `G` is entrywise nonnegative.
+3. For symmetric idempotents `P`, `Q` the trace `∑ P i j * Q j i` is nonnegative; hence the Gram
+   array of a family of symmetric idempotents is entrywise nonnegative. -/
+theorem frobenius_positivity_separation (G : Fin N → Fin N → R) :
+    (FrobPos G 0 ∧ (∀ x y, FrobPos G x → FrobPos G y → FrobPos G (x + y)) ∧
+      ∀ (c : R) (x), 0 ≤ c → FrobPos G x → FrobPos G (c • x)) ∧
+    ((EntriesNonneg G → ∀ x, CoordPos x → FrobPos G x) ∧
+      (∀ γ₀ i₀, G γ₀ i₀ < 0 → CoordPos (Pi.single i₀ 1 : Fin N → R) ∧
+        ¬ FrobPos G (Pi.single i₀ 1)) ∧
+      ((∀ x, CoordPos x → FrobPos G x) ↔ EntriesNonneg G)) ∧
+    ∀ {n : Type*} [Fintype n],
+      (∀ P Q : n → n → R, (∀ i j, P i j = P j i) → (∀ i j, ∑ k, P i k * P k j = P i j) →
+        (∀ i j, Q i j = Q j i) → (∀ i j, ∑ k, Q i k * Q k j = Q i j) →
+        0 ≤ ∑ i, ∑ j, P i j * Q j i) ∧
+      ∀ {M : ℕ} (e : Fin M → n → n → R), (∀ a i j, e a i j = e a j i) →
+        (∀ a i j, ∑ k, e a i k * e a k j = e a i j) →
+        EntriesNonneg fun a b => ∑ i, ∑ j, e a i j * e b j i := by
+  refine ⟨⟨frobPos_zero G, fun x y => frobPos_add, fun c x => frobPos_smul⟩,
+    ⟨fun h x => frobPos_of_entriesNonneg h, fun γ₀ i₀ h => ⟨fun i => ?_, fun hx => ?_⟩,
+      coordPos_imp_frobPos_iff_entriesNonneg G⟩, fun {n _} => ?_⟩
+  · by_cases hi : i = i₀
+    · subst hi; rw [Pi.single_eq_same]; exact zero_le_one
+    · rw [Pi.single_eq_of_ne hi]
+  · have h1 := hx γ₀
+    rw [sum_eq_single i₀ (fun j _ hj => by rw [Pi.single_eq_of_ne hj, mul_zero])
+      (fun h => absurd (mem_univ i₀) h), Pi.single_eq_same, mul_one] at h1
+    exact absurd h1 (not_le.2 h)
+  · have key : ∀ P Q : n → n → R, (∀ i j, P i j = P j i) →
+        (∀ i j, ∑ k, P i k * P k j = P i j) → (∀ i j, Q i j = Q j i) →
+        (∀ i j, ∑ k, Q i k * Q k j = Q i j) → 0 ≤ ∑ i, ∑ j, P i j * Q j i :=
+      fun P Q hPs hPi hQs hQi => trace_mul_nonneg_of_symm_idem (P := P) (Q := Q)
+        (funext fun i => funext fun j => hPs j i) (funext fun i => funext fun j => hPi i j)
+        (funext fun i => funext fun j => hQs j i) (funext fun i => funext fun j => hQi i j)
+    exact ⟨key, fun e hs hi a b => key _ _ (hs a) (hi a) (hs b) (hi b)⟩
+
 end QOU.ParticleInteractions

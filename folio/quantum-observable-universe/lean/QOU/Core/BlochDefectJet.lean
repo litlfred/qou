@@ -73,7 +73,7 @@ theorem dpJetCoeff_odd_eq_zero (k : ℕ) (hodd : Odd k) (hk : 5 ≤ k) : dpJetCo
     obtain ⟨m, rfl⟩ := hodd
     exact ⟨m - 1, by omega⟩
   have h1 : k - 2 ≠ 1 := by omega
-  rw [bernoulli_eq_bernoulli'_of_ne_one h1, bernoulli'_odd_eq_zero hn (by omega), zero_div]
+  rw [bernoulli_eq_bernoulli'_of_ne_one h1, bernoulli'_eq_zero_of_odd hn (by omega), zero_div]
 
 /-- The even coefficients, `a_{2m+4} = B_{2m+2}/(2m+2)`. -/
 theorem dpJetCoeff_even (m : ℕ) :

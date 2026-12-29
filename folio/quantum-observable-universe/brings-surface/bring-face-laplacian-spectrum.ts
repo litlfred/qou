@@ -3,12 +3,13 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   label: "lem:bring-face-laplacian-spectrum",
   title: "Minimal polynomial and spectrum of the Bring face Laplacian",
-  lean: { ref: "qou:QOU.Brings.DualLaplacianSpectrum.dual_min_poly" },
+  lean: { ref: "qou:QOU.Brings.DualLaplacianSpectrum.bring_face_laplacian_spectrum_every_item" },
   uses: ["prop:bring-spanning-tree-counts"],
   cites: ["biggs1993"],
   tags: ["brings-surface", "regular-map", "graph-laplacian", "graph-spectrum", "golden-ratio"],
   proofs: ["prf:bring-face-laplacian-spectrum"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Brings.DualLaplacianSpectrum.bring_face_laplacian_spectrum_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21185." },
     {
       kind: "status",
       date: "2026-12-25",

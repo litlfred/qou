@@ -83,7 +83,7 @@ private lemma feasible_reverse_cons_iff (b : α) (t : List α) :
     Feasible site pair (b :: t).reverse ↔
       site b ∧ (∀ a ∈ t.head?, pair a b) ∧ Feasible site pair t.reverse := by
   unfold Feasible
-  simp only [List.isChain_reverse, List.mem_reverse, List.mem_cons, List.isChain_cons']
+  simp only [List.isChain_reverse, List.mem_reverse, List.mem_cons, List.isChain_cons]
   constructor
   · rintro ⟨hs, hh, hc⟩
     exact ⟨hs b (Or.inl rfl), hh, fun x hx => hs x (Or.inr hx), hc⟩
@@ -120,7 +120,7 @@ theorem dpV_le (j : ℕ) (b : α) (t : List α) (ht : t.length = j)
     have hrec := ih a t' hlen hf'
     rw [dpV_succ, stepV, if_pos hb, cost_reverse_cons, Nat.cast_add]
     have hmem : a ∈ univ.filter (fun a => pair a b) := by simp [hab]
-    exact add_le_add_left ((Finset.inf_le hmem).trans hrec) _
+    exact add_le_add_right ((Finset.inf_le hmem).trans hrec) _
 
 /-- Attainment: a finite DP value is the cost of some feasible configuration of
 length `j+1` ending in `b`. -/
@@ -254,7 +254,7 @@ theorem autRun_isSome_iff (l : List ℕ) (s : Bool) :
   induction l generalizing s with
   | nil => cases s <;> simp [autRun]
   | cons m l ih =>
-    rw [List.isChain_cons']
+    rw [List.isChain_cons]
     cases s with
     | true =>
       simp only [autRun, autStep, Option.bind_some, ih]

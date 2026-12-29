@@ -26,7 +26,7 @@
     "convolution",
     "cartier-duality"
   ],
-  "leanRef": "qou:FormalGroups.conv_assoc",
+  "leanRef": "qou:FormalGroups.distribution_algebra_every_item",
   "text": "distribution-algebra.md",
   "provenance": "authored"
 }

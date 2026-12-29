@@ -550,6 +550,22 @@
         "reviewed_sha": "b038f72bacf67cf8eef2b8dded1fef2ddaf1276a",
         "evidence": "Full-block read; sentences parse aloud; technical noun compounds are standard terminology."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6c6d93b7ed07",
+          "ts": "60f8363bca44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "60ae7ed6b8eb479d56f71dbb1e4a802893d57822",
+        "evidence": "Read against gerbe_lifting_criterion: item 1 is the first conjunct (lift over X iff the class in the colimit over covers is trivial), item 2 the second; hypotheses are a final object and an obstruction class, that is local lifts with overlap isomorphisms on some cover. Proof compared with isObstructionClass_trivial, exists_strict and exists_lift_of_strict."
+      }
     ]
   }
 }

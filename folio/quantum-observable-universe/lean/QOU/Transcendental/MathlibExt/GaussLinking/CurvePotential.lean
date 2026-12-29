@@ -133,7 +133,7 @@ lemma hasFDerivAt_cpot {N x : E3} (hx : x ∈ V N a η) :
   haveI : IsFiniteMeasure (volume.restrict (Ioc 0 a)) := inferInstance
   have hx0 : x ∈ Metric.ball x ε := Metric.mem_ball_self hε
   refine ⟨Integrable.of_bound hmeasF' (‖dotL‖ * B * A) (hbound.mono fun t ht => ht x hx0), ?_⟩
-  refine hasFDerivAt_integral_of_dominated_of_fderiv_le (bound := fun _ => ‖dotL‖ * B * A) hε
+  refine hasFDerivAt_integral_of_dominated_of_fderiv_le (bound := fun _ => ‖dotL‖ * B * A) (Metric.ball_mem_nhds x hε)
     ?_ ?_ hmeasF' hbound (integrable_const _) ?_
   · filter_upwards [Metric.ball_mem_nhds x hε] with y hy using hmeasF y (hmem y hy)
   · refine Integrable.of_bound (hmeasF x hx) (‖dotL‖ * A' * B) ?_
@@ -145,7 +145,7 @@ lemma hasFDerivAt_cpot {N x : E3} (hx : x ∈ V N a η) :
     · exact mul_nonneg (norm_nonneg dotL) ((norm_nonneg _).trans h1)
   · filter_upwards [ae_restrict_mem measurableSet_Ioc] with t hta y hy
     have h1 := ((contDiffAt_monoField (hmem y hy t (Ioc_subset_Icc_self hta))).differentiableAt
-      le_rfl).hasFDerivAt
+      one_ne_zero).hasFDerivAt
     have h2 : HasFDerivAt (fun y => monoField N (y - η t)) (fderiv ℝ (monoField N) (y - η t)) y :=
       HasFDerivAt.comp (g := monoField N) (f := fun y => y - η t) y h1
         ((hasFDerivAt_id y).sub_const (η t))
