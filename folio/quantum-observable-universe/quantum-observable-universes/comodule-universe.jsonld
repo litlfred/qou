@@ -21,8 +21,10 @@
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1",
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
     "papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-comodule-universe"
@@ -38,7 +40,7 @@
     "comodule",
     "haar-state"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_noether",
   "text": "comodule-universe.md",
   "provenance": "authored"
 }

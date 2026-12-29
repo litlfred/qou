@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over a commutative ring $R$, with transcribed category $\mathcal{D}_R$, fibre functor $F \colon \mathcal{D}_R \to R\text{-}\mathbf{Mod}$ and transcribed Hopf–Haar object $A_R$.
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over a commutative ring $R$, with transcribed category $\mathcal{D}_R$, fibre functor $F \colon \mathcal{D}_R \to R\text{-}\mathbf{Mod}$ and transcribed aether $A_R$.
 
 1. If an object $W$ of $\mathcal{D}_R$ has a left or a right dual, then $F(W)$ is a finitely generated projective $R$-module.
 2. If $(\mathbf{C}, A, \tau)$ is a model of a [quantum observable universe](#def:quantum-observable-universe), then the objects with a left dual, the objects with a right dual and the objects with finitely generated projective fibre are the same.

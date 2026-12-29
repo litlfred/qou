@@ -125,6 +125,22 @@
         "reviewed_sha": "4c6aa903186e89c97d8852709aebe35451cab87b",
         "evidence": "Read the rewritten level-N paragraph against LevelTraceFactors.lean, JimboGL.jimboTrace_eq_wenzl and quantum_schur_weyl_duality; items 1 and 2 are unchanged.",
         "notes": "Reviewed by the agent that wrote the change. tr_eq_level and tr_mul_eq_zero_of_jimboEnd_eq_zero hold over any commutative ring with q and [N]_Q units; Wenzl's weights and the commutant statement are over a field with q not a root of unity, as the text says."
+      },
+      {
+        "field_hash": {
+          "md": "919eeff5f74d",
+          "ts": "62d5bc630d45",
+          "lean": "851d5c6a09d7",
+          "lean_statement": "ef08a3f6d760"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:credit-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
+        "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
       }
     ]
   }

@@ -22,16 +22,11 @@
     "papers/unital-groebner-bases/blocks/def-admissible-system"
   ],
   "examples": [
+    "papers/quantum-observable-universe/blocks/rem-qou-axioms-notes",
     "papers/quantum-observable-universe/blocks/ex-qou-su2",
     "papers/quantum-observable-universe/blocks/ex-c-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/ex-c-quantum-universe",
     "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes"
-  ],
-  "cites": [
-    "references/reshetikhin-turaev1990",
-    "references/zhang1998",
-    "references/walton-wang2016",
-    "references/bichon2003"
   ],
   "tags": [
     "quantum",
@@ -41,7 +36,7 @@
   "defines": [
     "quantum-observable-universe"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.QOUModel",
+  "leanRef": "qou:QOU.Core.FunctorialModels.NoetherUniverse",
   "text": "quantum-observable-universe.md",
   "provenance": "authored"
 }

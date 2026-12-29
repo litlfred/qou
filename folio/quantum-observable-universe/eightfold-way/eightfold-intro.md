@@ -10,6 +10,13 @@ The candidate answer lies in the representation theory of three-strand
 braiding, but the chapter must open with a warning about the shape of
 that answer, because the obvious reading of it is wrong.
 
+**The same splitting, for flavour.** The multiplets are easiest to see in the language of [strands and degrees](#sec:vacuum-forces). Suppose there is a strand $F$ of degree three whose three states are the up, down and strange quarks.
+
+- A meson is a quark with an antiquark, $F \otimes F^* = \mathbf{1} \oplus \mathbf{8}$. The octet is to flavour what the gluons are to colour: the pair with its vacuum part removed.
+- A baryon is three quarks, $F^{\otimes 3} = \mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$. The singlet is the determinant $\Lambda^3 F$, and the decuplet is the opposite extreme, symmetric in all three.
+
+There is one difference from the strong force. Flavour is not a force: no carrier is exchanged between flavours, and the three quarks have different masses, so the symmetry is only approximate. The octet is a list of particles, not a list of carriers. Whether the framework supplies such a strand $F$ is the problem of this chapter.
+
 **Two different $A_2$s.**
 The :refterm[braid group]{#braid-group} $B_3$ and its $q$-deformation $H_3(q)$ have Coxeter type
 $A_2$: the Coxeter quotient of $B_3$ is $W(A_2) \cong S_3$, permuting the

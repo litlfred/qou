@@ -12,12 +12,9 @@
   ],
   "label": "thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
   "kind": "theorem",
-  "title": "Negative rational $j$-invariants of Klein and Bring elliptic quotients, ordered-ring disjointness from real split-nome Tate and colour spectral curves across locally varying $q(x) > 1$ patches, quadratic aether extension $k_{q(x)}$, and rank-$3$ companion $q$-difference $(-r, 0, +r)$ slope splitting",
+  "title": "Negative rational $j$-invariants of the Klein and Bring elliptic quotients",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-aether-parameter",
-    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
-    "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations",
-    "papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp"
+    "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes"
@@ -25,8 +22,6 @@
   "cites": [
     "references/riera-rodriguez-1992",
     "references/tate1974",
-    "references/ramis-sauloy-zhang2013",
-    "references/garoufalidis-le-2005",
     "references/klein1879",
     "references/elkies1999",
     "references/cremona1997"
@@ -39,7 +34,7 @@
     "q-difference",
     "newton-polygon"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement",
+  "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_and_bring_elliptic_quotients_negative_rational_j",
   "text": "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md",
   "provenance": "authored"
 }

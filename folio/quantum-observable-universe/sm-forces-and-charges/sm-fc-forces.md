@@ -1,9 +1,17 @@
-**Forces and their carriers.** In particle physics a force is carried by a particle. Two electrons repel because they exchange photons; quarks attract because they exchange gluons; a neutron turns into a proton because a down quark emits a $W$ boson. There are three such forces in the Standard Model, each with its carriers:
+**One strand around another.** In particle physics a force is carried by a particle. Two electrons repel because they exchange photons; quarks attract because they exchange gluons; a neutron turns into a proton because a down quark emits a $W$ boson. All three pictures have one shape. A strand $Y$ and its mirror partner $Y^*$ form a pair, and the pair splits into two parts:
 
-- the electromagnetic force, carried by the photon, which is massless, so the force reaches arbitrarily far;
-- the weak force, carried by the $W^\pm$ and $Z$ bosons, which are heavy, so the force acts only at very short range;
-- the strong force, carried by eight gluons, which binds quarks into protons, neutrons and the other hadrons.
+$$
+  Y^* \otimes Y \;=\; \mathbf{1} \oplus G .
+$$
 
-A Feynman diagram is a picture of such an exchange: lines for particles, vertices where a carrier is emitted or absorbed. The range of a force is set by the mass of its carrier, roughly the inverse of that mass in natural units. Gravity is not part of the Standard Model.
+The part $\mathbf{1}$ is the vacuum. It can only multiply a state by a number, and by a phase when there is no force. The rest, $G$, is the *carrier*: a strand can absorb it and come out in a different state. When the strand has $k$ states, the pair has $k^2$ and the carrier has $k^2 - 1$. For the strands used here the number of states equals the degree.
+
+| Sector | Strand | Degree | States of the carrier |
+|---|---|---|---|
+| hypercharge | $L$ | 1 | none: only a phase |
+| weak | $V$ | 2 | 3 |
+| strong | $W$ | 3 | 8, the gluons |
+
+The three weak states and the hypercharge phase are not yet the observed particles. The Higgs vacuum mixes them: out come the $W^\pm$ and the $Z$, which are heavy, and the photon, which is massless ([The Weak Force](#chap:sm-weak-force)). The range of these two forces is set by the mass of the carrier, roughly the inverse of that mass in natural units. So electromagnetism reaches arbitrarily far and the weak force only a very short way. The strong force is different: gluons are massless, and its range is short because colour is confined.
 
 *Further reading:* \cite[Ch.~1]{klute2020-mit-8701} ([Chapter 1: Fermions, Bosons, and Fields](https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-1--fermions-bosons-and-fields/)); \cite[Ch.~1]{tong-sm-lectures} ([chapter PDF](https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf)).

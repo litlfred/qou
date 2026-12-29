@@ -14,7 +14,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["def:double-slit-q-phase", "prop:twisted-plaquette-curvature"],
-  cites: ["aharonov-bohm1959"],
+  cites: ["aharonov-bohm1959", "ehrenberg-siday1949"],
   tags: ["double-slit", "aharonov-bohm", "holonomy", "gauge-invariance", "u1-twist"],
   authorNotes: [
     { kind: "status", date: "2026-12-15", body: "Lean `QOU.Observations.AharonovBohmHolonomy` (sorry-free, over any commutative group): `transport_gauge`, `phase_difference_gauge_invariant`, `square_holonomy`, bundled in `aharonov_bohm_statement`. The phases sit on edges of the complex the particle moves on, never on strands (ruling 2026-11-22)." },

@@ -3,6 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bernoulli-numbers-integer-recursion",
   title: "An integer recursion for the Bernoulli numbers",
+  cites: ["arakawa-ibukiyama-kaneko2014", "lovelace1843"],
   lean: { ref: "qou:QOU.QBeta.ToddDilogExpansion.bernoulli_integer_recursion_every_item" },
   proofs: ["prf:bernoulli-numbers-integer-recursion"],
   uses: ["thm:divided-power-generating-functions"],

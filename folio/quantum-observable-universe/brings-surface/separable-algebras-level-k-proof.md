@@ -37,4 +37,4 @@ The inequality $Xw \geq 2w$ only uses the listed edges, so it also covers the ca
 - $D = 4$: $k + 2$ divides $20$ and exceeds $10$, so $k = 18$. By step 6 the graph is $E_7$, with $o$ at the end of its longest arm. The recursion gives $v_{17} = 0$, which is impossible for $k = 18$.
 - $D = 5$: $k + 2$ divides $30$ and exceeds $12$, so $k = 13$ or $k = 28$. By step 6 the graph is $E_8$, with $o$ at the end of its longest arm. The recursion gives $v_{14} = 2b$ and $v_{13} = v_{15}$. The first excludes $k = 13$, where $v_{14} = 0$. The second gives $v_{14+i} = v_{14-i}$, so $m_{18} = m_{10} = 1$ and $m_{28} = m_0 = 1$. The labels $j \leq 28$ with integer weight are $0, 10, 18, 28$. This is type $E_8$.
 
-*The twist.* Let $f : L_j \to A$ be nonzero. Since $\theta$ is natural and $\theta_A = \mathrm{id}_A$, one gets $f = f \theta_{L_j} = \zeta^{j(j+2)} f$, so $\zeta^{j(j+2)} = 1$ and $4(k+2)$ divides $j(j+2)$. $\blacksquare$
+*The time operator.* Let $f : L_j \to A$ be nonzero. Since $T$ is natural and $T_A = \mathrm{id}_A$, one gets $f = f T_{L_j} = \zeta^{j(j+2)} f$, so $\zeta^{j(j+2)} = 1$ and $4(k+2)$ divides $j(j+2)$. $\blacksquare$

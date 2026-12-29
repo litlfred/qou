@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-twisted-plaquette-curvature"
   ],
   "cites": [
-    "references/aharonov-bohm1959"
+    "references/aharonov-bohm1959",
+    "references/ehrenberg-siday1949"
   ],
   "tags": [
     "double-slit",

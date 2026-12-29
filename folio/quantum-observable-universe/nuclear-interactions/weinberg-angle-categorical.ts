@@ -4,6 +4,7 @@ export default conjecture({
   label: "conj:weinberg-angle-categorical",
   title:
     "Weinberg angle $\\theta_W$ as Hecke-eigenvalue ratio on the EW Hoefsmit projectors",
+  cites: ["glashow1961", "weinberg1967"],
   lean: {
     ref: "qou:QOU.BraidsAndKnots.WeinbergAngleCategorical",
     validation: "not_checked",

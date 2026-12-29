@@ -13,6 +13,9 @@
   "label": "conj:lamb-self-energy-real-state",
   "kind": "conjecture",
   "title": "The Lamb self-energy term from real states",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lamb-literature-cut-moment"
+  ],
   "cites": [
     "references/eides-grotch-shelyuto2001-light-hydrogenlike",
     "references/codata2022",
@@ -24,7 +27,7 @@
     "radiative-shifts",
     "real-states"
   ],
-  "leanRef": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
+  "leanRef": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutIdentity",
   "text": "lamb-self-energy-real-state.md",
   "provenance": "authored"
 }

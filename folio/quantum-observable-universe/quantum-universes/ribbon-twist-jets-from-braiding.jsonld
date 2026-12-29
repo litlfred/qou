@@ -12,7 +12,7 @@
   ],
   "label": "rem:ribbon-twist-jets-from-braiding",
   "kind": "remark",
-  "title": "The twist jets from the braiding",
+  "title": "The jets of the time operator from the braiding",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-full-twist-twists"
   ],

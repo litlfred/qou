@@ -574,7 +574,7 @@ Over ANY commutative ring `R` and ANY parameter `qi : R`, for ANY arbitrary endo
 additive operators `fW : (Fin 3 → R) → (Fin 3 → R)` and `fV : (Fin 2 → R) → (Fin 2 → R)` (in
 particular for every pair of `R`-linear endomorphisms):
 `qDetEnd 5 qi (blockSumEnd fW fV) = qDetEnd 3 qi fW * qDetEnd 2 qi fV`.
-Consequently, whenever `qDetEnd 2 qi fV = 1` (`Λ_q^2 V ≅ 1` from Axiom 3(b)),
+Consequently, whenever `qDetEnd 2 qi fV = 1` (`Λ_q^2 V ≅ 1` from axiom W2),
 `qDetEnd 5 qi (blockSumEnd fW fV) = qDetEnd 3 qi fW` identically, so
 `qDetEnd 5 qi (blockSumEnd fW fV) = 1 ↔ qDetEnd 3 qi fW = 1`. -/
 theorem n34_qdet_block_sum_factorization (qi : R)

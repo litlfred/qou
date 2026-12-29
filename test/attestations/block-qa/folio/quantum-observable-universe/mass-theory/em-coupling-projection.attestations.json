@@ -203,6 +203,38 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "eb86b0aeb197",
+          "ts": "a4588bbe3978",
+          "lean": "5b6ceafe6331",
+          "lean_statement": "8c43ad8cbc57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. The only change is the name of a cited axiom of def:quantum-observable-universe. (condition 5 is now axiom W3). Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "3523a72849a5",
+          "ts": "a4588bbe3978",
+          "lean": "5b6ceafe6331",
+          "lean_statement": "8c43ad8cbc57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The label of the cited axiom of def:quantum-observable-universe changed (N1, W2, W3). As the review asked, the sentence on the volume pairing is now conditional, as in the gauge-coupling result. The commentary paragraph on where alpha_EM lives is not part of the Lean theorem. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
       }
     ],
     "voice-branch-jargon": [

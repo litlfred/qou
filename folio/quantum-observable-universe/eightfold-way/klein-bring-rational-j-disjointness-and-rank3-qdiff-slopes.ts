@@ -3,18 +3,21 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
   lean: {
-    ref: "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement",
+    ref: "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_and_bring_elliptic_quotients_negative_rational_j",
     validation: "leanok",
   },
   title:
-    "Negative rational $j$-invariants of Klein and Bring elliptic quotients, ordered-ring disjointness from real split-nome Tate and colour spectral curves across locally varying $q(x) > 1$ patches, quadratic aether extension $k_{q(x)}$, and rank-$3$ companion $q$-difference $(-r, 0, +r)$ slope splitting",
+    "Negative rational $j$-invariants of the Klein and Bring elliptic quotients",
   uses: [
-    "def:aether-parameter",
-    "prop:color-su3-from-g2",
     "thm:bring-genus-adams-cabling-three-generations",
-    "thm:chiral-quark-b3-slots-and-jarlskog-cp",
   ],
-  cites: ["riera-rodriguez-1992", "tate1974", "ramis-sauloy-zhang2013", "garoufalidis-le-2005", "klein1879", "elkies1999", "cremona1997"],
+  cites: [
+    "riera-rodriguez-1992",
+    "tate1974",
+    "klein1879",
+    "elkies1999",
+    "cremona1997",
+  ],
   computation: {
     engine: "mpmath",
     script:
@@ -34,6 +37,7 @@ export default theorem({
     "newton-polygon",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "Split (RT-3 rank 3, owner card 2026-12-29; bean qou-da6d). The bundle stated three independent groups of results under one lean.ref to the conjunction `klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement`. This block keeps its label and now states only item 1, with lean.ref `klein_and_bring_elliptic_quotients_negative_rational_j`. The rest is one result per existing Lean lemma: prop:split-tate-colour-curve-negative-j-disjointness, prop:patch-variation-obstruction-aether-extension, prop:rank3-companion-cayley-hamilton, prop:rsz-three-slope-splitting, prop:palindromic-companion-slope-realizations and prop:unipotent-stokes-commutant-dichotomy. The bundled conjunction stays in Lean unchanged." },
     {
       kind: "status",
       date: "2026-12-17",

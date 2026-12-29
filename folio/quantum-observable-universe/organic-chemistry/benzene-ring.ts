@@ -7,6 +7,7 @@ export default example({
   interprets: "def:molecular-hopf-ring",
   label: "ex:benzene-ring",
   title: "Benzene as a molecular Hopf ring $\\mathrm{C}_6$",
+  cites: ["lonsdale1929"],
   tags: [
     "benzene",
     "c6",

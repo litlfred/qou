@@ -632,7 +632,7 @@ lemma frobenius_symmetric_A (f : A (R := R) ⟶ A) :
   exact fh_inj (trace_sym_lin f.hom.hom.hom)
 
 
-/-! ### The coform and the vacuum algebra (condition 3(b)) -/
+/-! ### The coform and the vacuum algebra (axiom N0) -/
 
 /-- the coform `η = e₁ ⊗ e₀ − e₀ ⊗ e₁`, adjoint to the determinant -/
 noncomputable def coformL : R →ₗ[R] F2 R ⊗[R] F2 R :=

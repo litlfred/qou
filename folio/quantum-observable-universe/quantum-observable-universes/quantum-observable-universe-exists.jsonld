@@ -12,26 +12,21 @@
   ],
   "label": "prop:quantum-observable-universe-exists",
   "kind": "proposition",
-  "title": "Existence of quantum observable universes",
+  "title": "Existence of a quantum observable universe",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",
-    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
-    "papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf",
-    "papers/quantum-observable-universe/blocks/ex-qou-su2",
-    "papers/quantum-observable-universe/blocks/ex-c-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/thm-comodule-universe",
     "papers/quantum-observable-universe/blocks/thm-aether-filtration",
-    "papers/quantum-observable-universe/blocks/prop-objects-with-duals"
+    "papers/quantum-observable-universe/blocks/prop-objects-with-duals",
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame",
+    "papers/quantum-observable-universe/blocks/prop-weight-model"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-quantum-observable-universe-exists"
   ],
   "cites": [
-    "references/woronowicz1987",
     "references/woronowicz1988",
-    "references/reshetikhin1991",
     "references/kassel1995",
     "references/chari1994guide",
     "references/majid1995"
@@ -39,12 +34,9 @@
   "tags": [
     "existence",
     "quantum-observable-universe",
-    "chern-class",
-    "reshetikhin-turaev",
     "woronowicz"
   ],
-  "leanRef": "qou:QOU.GroupAlgebraObservableUniverse.exists_qouModel",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_noether",
   "text": "quantum-observable-universe-exists.md",
-  "leanSource": "quantum-observable-universe-exists.lean",
   "provenance": "authored"
 }

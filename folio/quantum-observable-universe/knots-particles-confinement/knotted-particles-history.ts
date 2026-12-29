@@ -37,5 +37,7 @@ export default prose({
     "menasco-thistlethwaite1993",
     "murasugi1987",
     "thistlethwaite1987",
+    "haseman1918",
+    "moreau1961",
   ],
 });

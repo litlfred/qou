@@ -14,4 +14,4 @@ over $K$ with loop value $A^2 + A^{-2}$,
 [the unit object is the only connected commutative separable algebra](#prop:commutative-algebras-away-from-roots).
 Hence $L_0 \oplus L_4$ has no real-$q$ counterpart. Moreover $q^4 [5]_q > 5 q^4$, so $L_4$ is not invertible.
 
-> **Scope.** The restriction rule and the formula for the central charges are cited; the rest is proved.
+> **Scope.** The restriction rule and the formula for the central charges are cited. The absence of a real-$q$ analogue rests on [the proposition on commutative algebras away from roots of unity](#prop:commutative-algebras-away-from-roots); what is proved here is the arithmetic of the Dynkin indices and central charges, and the two inequalities at $q > 1$.

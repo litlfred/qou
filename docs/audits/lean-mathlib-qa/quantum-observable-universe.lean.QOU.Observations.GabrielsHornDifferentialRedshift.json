@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Observations/GabrielsHornDifferentialRedshift.lean",
+  "verdicts": {
+    "eps_mul_eps": {
+      "hash": "a1d2d131f3ab",
+      "reuse": {
+        "result": "unsure",
+        "evidence": "the file defines its own DualNumber structure; Mathlib DualNumber (TrivSqZeroExt) has eps_mul_eps; switching is a refactor, owner call"
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

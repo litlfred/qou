@@ -4,7 +4,7 @@ import { chapter, section } from "../../schema/builders";
  * Chapter 2: Quantum Observable Universes.
  *
  * Opens with the Quantum Observable Universe (QOU) axioms — adding
- * observability, measurability, and the volume constraint to the QU
+ * the Noether axioms N0 to N2 and the Wigner axioms W0 to W3 to the QU
  * of Chapter 1.  This unlocks SU(2) emergence, the Reeb vector field,
  * weight decompositions, substrate deformation, the categorical action,
  * particles, instantons, and q-deformed operators.
@@ -24,6 +24,13 @@ export default chapter({
         "qou-definition-intro",
         "quantum-observable-universes-chapter-thread",
         "quantum-observable-universe",
+        "qou-axioms-notes",
+        "fundamental-strand-degree",
+        "fundamental-strand-degree-proof",
+        "fundamental-strand-degree-scope",
+        "volume-form-stationary",
+        "volume-form-stationary-proof",
+        "volume-form-stationary-scope",
         "objects-with-duals",
         "objects-with-duals-proof",
         "observability-duality-degree-one-remark",
@@ -79,6 +86,8 @@ export default chapter({
             "vacuum-ring-sqrt-q-criterion-proof",
             "vacuum-ring-sqrt-q",
             "vacuum-ring-sqrt-q-proof",
+            "volume-form-root-of-q",
+            "volume-form-root-of-q-proof",
           ],
         }),
         section({
@@ -347,14 +356,20 @@ export default chapter({
         "qou-exists-axiom-4-proof",
         "quantum-volume-form",
         "quantum-volume-form-proof",
-        "quantum-observable-universe-exists",
-        "quantum-observable-universe-exists-proof",
+        "weight-model",
+        "weight-model-proof",
         "component-vacuum-sheaf",
         "component-vacuum-sheaf-proof",
         "comodule-universe",
         "comodule-universe-proof",
         "aether-filtration",
         "aether-filtration-proof",
+        "haar-pairing-time",
+        "haar-pairing-time-proof",
+        "oq-su2-universal-frame",
+        "oq-su2-universal-frame-proof",
+        "quantum-observable-universe-exists",
+        "quantum-observable-universe-exists-proof",
         "universe-with-given-loop-value",
         "universe-with-given-loop-value-proof",
         "positive-trace-real-parameter",

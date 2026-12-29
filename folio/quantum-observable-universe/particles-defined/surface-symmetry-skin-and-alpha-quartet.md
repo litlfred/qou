@@ -41,3 +41,5 @@ Let $R$ be a commutative ring (an algebraic system with associative addition and
      = (C_f - C_i)\,\delta^2.
    $$
 4. **Surface $K_4$ quartet closure vanishing and pre-lead vs.\ post-lead peel dichotomy.** The envelope $u(f) = 4 f(1 - f)$ satisfies $u(0) = u(1) = 0$, $u(1 - f) = u(f)$, $1 - u(f) = (1 - 2 f)^2$, and $u(f') - u(f) = 4(f - f')(f + f' - 1)$. For $0 \le f \le 1$, the bounds $0 \le u(f) \le 1$ hold; moreover, $f' < f$ gives $0 < u(f') - u(f)$ when $1 < f + f'$ and $u(f') - u(f) < 0$ when $f + f' < 1$.
+
+**Historical note.** The Hellmann–Feynman theorem named in item 3 was proved earlier by Güttinger \cite{guttinger1932} and by Pauli.
