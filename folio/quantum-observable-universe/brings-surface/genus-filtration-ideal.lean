@@ -432,7 +432,7 @@ theorem genus_filtration_every_item :
       simp at h0
     · have hX : ((Polynomial.X : Polynomial ℤ) ^ 5).Monic := Polynomial.monic_X_pow 5
       refine ⟨A %ₘ Polynomial.X ^ 5, Polynomial.X ^ 5 * (A /ₘ Polynomial.X ^ 5),
-        (Polynomial.modByMonic_add_div A hX).symm, ?_, Ideal.mem_span_singleton.2 ⟨_, rfl⟩⟩
+        (Polynomial.modByMonic_add_div A (Polynomial.X ^ 5)).symm, ?_, Ideal.mem_span_singleton.2 ⟨_, rfl⟩⟩
       have h := Polynomial.degree_modByMonic_lt A hX
       rwa [Polynomial.degree_X_pow] at h
     · rw [hm]
