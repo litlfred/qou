@@ -4,7 +4,7 @@ import { chapter, section } from "../../schema/builders";
  * Chapter 2: Quantum Observable Universes.
  *
  * Opens with the Quantum Observable Universe (QOU) axioms — adding
- * observability, measurability, and the volume constraint to the QU
+ * the Noether axioms N0 and N1 and the Wigner axioms W0 to W3 to the QU
  * of Chapter 1.  This unlocks SU(2) emergence, the Reeb vector field,
  * weight decompositions, substrate deformation, the categorical action,
  * particles, instantons, and q-deformed operators.
@@ -24,6 +24,7 @@ export default chapter({
         "qou-definition-intro",
         "quantum-observable-universes-chapter-thread",
         "quantum-observable-universe",
+        "qou-axioms-notes",
         "objects-with-duals",
         "objects-with-duals-proof",
         "observability-duality-degree-one-remark",

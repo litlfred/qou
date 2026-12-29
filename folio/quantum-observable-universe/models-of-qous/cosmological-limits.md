@@ -10,7 +10,7 @@ Consider $M = S^3$ equipped with the standard contact form $\varTheta$ and the s
 
 At both limits, the quantum observable universe structure degenerates:
 
-- As $q \to \infty$, the :refterm[Frobenius pairing]{#frobenius-pairing} $\langle f, g \rangle = \int_A(\mu(f \otimes g))$ loses non-degeneracy. Axiom (1) of the definition of a quantum observable universe fails. The universe ceases to be observable.
+- As $q \to \infty$, the :refterm[Frobenius pairing]{#frobenius-pairing} $\langle f, g \rangle = \int_A(\mu(f \otimes g))$ loses non-degeneracy. Axiom W1 of a quantum observable universe fails. The universe ceases to be observable.
 
 - As $q \to 1$, the $q$-Hodge star $\star_q$ reduces to the classical Hodge star $\star_1$. The :refterm[quantum gauge group]{#quantum-gauge-group} $\mathrm{SU}_q(2)$ collapses to the classical Lie group $\mathrm{SU}(2)$. The deformation vanishes, and the :refterm[aether deformation parameter]{#aether-parameter} carries no information.
 

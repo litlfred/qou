@@ -55,6 +55,38 @@
         },
         "reviewed_tree": "89af11ab449ff4cbb24a8304e5cd226571e8f957",
         "evidence": "Read page, proof page and Lean statement side by side on 2026-12-28: the theorem named by lean.ref states every numbered item under the hypotheses of the page, and the narrative proof follows the same steps as the lemmas it combines"
+      },
+      {
+        "field_hash": {
+          "md": "7a403bc50c1d",
+          "ts": "a144288a7bad",
+          "lean": "bb32b4903f82",
+          "lean_statement": "4721d3f3bb00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. Only a remark marked as not part of the statement changed: the Chern-class condition is on a bundle realisation, not an axiom. Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "0aa08396b1fa",
+          "ts": "a144288a7bad",
+          "lean": "bb32b4903f82",
+          "lean_statement": "4721d3f3bb00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The named conditions became axioms N0, N1, W0, W1, W2; the proof gained one sentence that W1 passes to Q_a. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
       }
     ]
   }

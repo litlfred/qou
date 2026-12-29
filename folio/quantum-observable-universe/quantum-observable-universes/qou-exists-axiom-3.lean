@@ -2,14 +2,15 @@ import Mathlib.CategoryTheory.Functor.Basic
 import Mathlib.CategoryTheory.Iso
 
 /-!
-# Axiom 3: categorical Chern classes are the classical ones
+# Measurability condition: categorical Chern classes are the classical ones
 
 Content block `lem:qou-exists-axiom-3`. Categorical Chern classes are defined
 through the fibre functor, `c_i(X) := c_i(τ X)`, where `c_i` on bundles
 depends only on the isomorphism class (cited: pull-back from the classifying
 space). So `τ(Ad A) ≅ Ad P` gives `c_i(Ad A) = c_i(Ad P)`, and each
 categorical class vanishes exactly when the classical one does. The vanishing
-itself is axiom (3), not a consequence.
+itself is the measurability condition on the realisation: not an axiom, and not a
+consequence.
 -/
 
 namespace QOU.QuantumObservableUniverse.Axiom3
@@ -21,7 +22,7 @@ variable {C D H : Type*} [Category C] [Category D] [Zero H]
 /-- Categorical Chern class through the fibre functor. -/
 def catChern (τ : C ⥤ D) (c : D → H) (X : C) : H := c (τ.obj X)
 
-/-- **Axiom 3.** If `c` is an isomorphism invariant of bundles and
+/-- **Categorical and classical Chern classes agree.** If `c` is an isomorphism invariant of bundles and
 `τ(Ad A) ≅ Ad P`, then `c(Ad A) = c(Ad P)`, and the categorical class vanishes
 iff the classical one does. -/
 theorem exists_axiom_3_chern (τ : C ⥤ D) (c : D → H)

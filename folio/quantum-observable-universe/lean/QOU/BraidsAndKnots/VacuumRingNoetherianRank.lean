@@ -5,7 +5,7 @@ import QOU.BraidsAndKnots.VacuumRingCupHilbert
 /-!
 # Noetherian vacuum ring ⇒ fibre rank two: the growth argument, step by step
 
-Condition 3(b) of the quantum observable universe says the transcribed vacuum ring
+Axiom N0 of the quantum observable universe says the transcribed vacuum ring
 `A_E = R⟨x₁,…,xₙ⟩/(Σ E_ij x_i x_j)` is Noetherian. The literature proof that this forces `n = 2` has
 three steps:
 
