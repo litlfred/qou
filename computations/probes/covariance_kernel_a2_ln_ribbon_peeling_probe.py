@@ -41,6 +41,12 @@ PRE-REGISTRATION (written and committed before any run).
   <= 40 and every 3-core kappa, S(kappa) = sum over mu |- n-3 with 3-core kappa of
   f_mu B(mu) <= 0. PASS / FAIL / UNDECIDED as for H. No prior expectation; H2 is a
   coarser certificate than H and finer than A2 itself (A2 = sum over kappa).
+  RESULTS through n = 40 (fast and slow evaluators agree on every count to n = 30):
+  H FAILS (first m = 6, mu = (3,2,1); 2217 of 21637 cores fail at n = 40).
+  H2 PASSES: every 3-block S(kappa) < 0 strictly, n = 6..40.
+
+  H3, registered after the H2 result and before any run past n = 40: H2 continues to
+  hold, with every block strictly negative, for n = 41..60. Same PASS / FAIL rules.
   Consistency check, required for the run to count: sum_mu f_mu B(mu) * |C3|/n!
   must agree, as an enclosure, with -A(n) computed from nu_vector at n = 6..20.
 """
@@ -225,5 +231,84 @@ def yield_check(n, cov_lo, cov_hi):
     assert ok
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and not (len(sys.argv) > 2 and sys.argv[2] == "fast"):
     run(int(sys.argv[1]) if len(sys.argv) > 1 else 40)
+
+
+# ---------------------------------------------------------------------------
+# Fast exact evaluator (added after n = 30, same hypotheses H and H2): every
+# f_lambda divides n!, so ln f_lambda = sum_{p <= n} v_p(f_lambda) ln p and
+# B(mu) = sum_p c_p(mu) ln p with INTEGER c_p(mu) = sum (-1)^ht f_lambda v_p(f_lambda).
+# Signs then need only 12 rational ln p enclosures. B = 0 exactly iff all c_p = 0.
+
+def _primes(n):
+    return [p for p in range(2, n + 1) if all(p % d for d in range(2, p))]
+
+
+def vp_dim(lam, n, primes):
+    conj = [sum(1 for r in lam if r > j) for j in range(lam[0])] if lam else []
+    v = {p: 0 for p in primes}
+    for p in primes:
+        q = p
+        while q <= n:
+            v[p] += n // q
+            q *= p
+    for i, r in enumerate(lam):
+        for j in range(r):
+            h = (r - j - 1) + (conj[j] - i - 1) + 1
+            for p in primes:
+                while h % p == 0:
+                    h //= p
+                    v[p] -= 1
+    return v
+
+
+def sign_of(c, LN):
+    lo = sum(c[p] * (LN[p][0] if c[p] > 0 else LN[p][1]) for p in c)
+    hi = sum(c[p] * (LN[p][1] if c[p] > 0 else LN[p][0]) for p in c)
+    if all(x == 0 for x in c.values()):
+        return 0
+    return 1 if lo > 0 else (-1 if hi < 0 else None)
+
+
+def run_fast(n0=3, nmax=40):
+    for n in range(n0, nmax + 1):
+        primes = _primes(n)
+        LN = {p: ln_bounds(p) for p in primes}
+        dims = {}
+        C = {}
+        for lam in partitions(n):
+            f = dims.setdefault(lam, dim(lam))
+            v = vp_dim(lam, n, primes)
+            for mu, ht in remove_3ribbons(lam):
+                s = -1 if ht % 2 else 1
+                c = C.setdefault(mu, {p: 0 for p in primes})
+                for p in primes:
+                    c[p] += s * f * v[p]
+        Hf, Hz, Hu = [], 0, 0
+        S = {}
+        for mu, c in C.items():
+            sg = sign_of(c, LN)
+            if sg == 1:
+                Hf.append(mu)
+            elif sg == 0:
+                Hz += 1
+            elif sg is None:
+                Hu += 1
+            fm = dims.get(mu) or dim(mu)
+            agg = S.setdefault(core3(mu), {p: 0 for p in primes})
+            for p in primes:
+                agg[p] += fm * c[p]
+        H2s = {k: sign_of(c, LN) for k, c in S.items()}
+        h2f = sorted(k for k, s in H2s.items() if s == 1)
+        h2u = sorted(k for k, s in H2s.items() if s is None)
+        h2z = sorted(k for k, s in H2s.items() if s == 0)
+        tot = {p: sum(S[k][p] for k in S) for p in primes}
+        print(f"n={n:2d} H: cores={len(C)} fail={len(Hf)} exact0={Hz} undecided={Hu} | "
+              f"H2: blocks={len(S)} fail={len(h2f)} exact0={len(h2z)} undecided={len(h2u)}"
+              f" | A2 sign={sign_of(tot, LN)}" + (f" H2 failing: {h2f}" if h2f else ""),
+              flush=True)
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "fast":
+    run_fast(3, int(sys.argv[1]))
