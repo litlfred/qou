@@ -1,7 +1,7 @@
 ---
 # qou-mvsp
 $schema: bean/1.0.0
-title: 'Split MEQOU into four papers: Vol 0, Vol 1, Vol 2 and Annexes'
+title: 'Split MEQOU into five papers: Vol 0-3 and Annexes'
 status: in-progress
 type: epic
 priority: high
@@ -21,6 +21,7 @@ Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg
 
 - 2026-12-29 20:44:56Z, owner card tap (cmsg_011bkBLBMGfXd4kzKFRJBWKu9ynzPGSQUevDDExHtw1GEy), verbatim option *"Open Vol 0 with it"*: volumes renumber I to 0, II to 1, III to 2; introduction and author's note open Vol 0; Vol 1 and Vol 2 each get a one-page intro. To be added as a dated row in docs/coordination/owner-rulings.md in the first PR.
 - 2026-12-29 20:45:03Z, owner card tap (cmsg_011bkBLBMGfXd4kzKFRJBWKuEsppQ2apbYikb8fJ32sk3S), verbatim option *"Four real paper folders"*: each of Vol 0, Vol 1, Vol 2 and Annexes becomes its own paper directory under folio/, with cross-paper references in `paper-dir:label` form; the Lean library stays one package.
+- 2026-12-29 20:48:29Z, owner card tap (cmsg_011bkBLBMGfXd4kzKFRJBWKuLpvAbbfbVuKN4jbJmUpX89), verbatim option *"Split and renumber 0-3"*: **five papers**: 0 Foundations (front matter, quantum-universes, dynamics-of-the-vacuum, quantum-observable-universes, models-of-qous, lifting-and-descent, braids-and-knots, quantum-networks-and-entanglement; ~565k words), 1 Geometry and Mass (q-geometry, brings-surface, mass-endomorphism, climax-volume-mass, mechanics-of-the-aether; ~372k), 2 The Standard Model and Matter (~934k), 3 Empirics (~191k), Annexes. 53 extra forward edges Foundations -> Geometry and Mass (braids-and-knots 22, quantum-observable-universes 21, lifting-and-descent 6, other 4) join the detangle.
 
 ## Measured on main a4f39431c4 (2026-12-29)
 
@@ -37,8 +38,8 @@ The Lean split thread moves library files into litlfred/mathlib4 and leaves one-
 - [x] Owner decisions: numbering mapping and front matter; real paper directories
 - [ ] Wait for the in-flight chapter moves (qou-v5c1, qou-es2v) and the notation PR (qou-estr)
 - [ ] Detangle: clear the 143 forward edges and the 23 edges into the comparison volume (`check-meqou-volumes.ts --strict` green)
-- [ ] Renumber meqou-volumes.ts to 0, 1, 2 + Annexes
-- [ ] Create the four paper manifests and directories; move chapters; codemod cross-paper refs to `paper-dir:label`
-- [ ] folio.ts, identity, site and PDF build for four papers; landing page
+- [ ] Renumber meqou-volumes.ts to 0, 1, 2, 3 + Annexes
+- [ ] Create the five paper manifests and directories; move chapters; codemod cross-paper refs to `paper-dir:label`
+- [ ] folio.ts, identity, site and PDF build for five papers; landing page
 - [ ] Lean: move content-block siblings, re-run lean-content-sweep on moved files
-- [ ] KG regenerate (`scripts/kg-update-check.sh --check`), validator clean on all four
+- [ ] KG regenerate (`scripts/kg-update-check.sh --check`), validator clean on all five
