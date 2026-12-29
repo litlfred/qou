@@ -1,0 +1,43 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "hatcher2002-algebraic-topology",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "hatcher2002-algebraic-topology#proposition:1.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.12"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/notation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/notation"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Algebraic Topology",
+  "reference": "hatcher2002",
+  "authors": [
+   "Allen Hatcher"
+  ],
+  "issued": "2002"
+ }
+}

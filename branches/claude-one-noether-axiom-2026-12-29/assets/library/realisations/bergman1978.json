@@ -1,0 +1,110 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bergman1978",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bergman1978#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2"
+   },
+   {
+    "claim": "bergman1978#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "bergman1978#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 25,
+   "places": [
+    {
+     "path": "folio/unital-groebner-bases/lean/UGB/GrobnerShirshov",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/unital-groebner-bases/lean/UGB/GrobnerShirshov"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
+    },
+    {
+     "path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-transfer-matrices",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/appendix-transfer-matrices"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lifting-and-descent",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/lifting-and-descent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/nuclear-interactions"
+    },
+    {
+     "path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/unital-groebner-bases/lean/UGB/UnitalGroebner"
+    },
+    {
+     "path": "folio/unital-groebner-bases/unital-groebner-bases-chapter",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/unital-groebner-bases/unital-groebner-bases-chapter"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/notation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/notation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/quantum-observable-universe/predicted-spectra"
+    },
+    {
+     "path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/33bc3614abd280893a3381e4abd6fe6f4f7456f5/folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The diamond lemma for ring theory",
+  "reference": "bergman1978",
+  "authors": [
+   "George M. Bergman"
+  ],
+  "issued": "1978",
+  "container": "Advances in Mathematics",
+  "url": "https://doi.org/10.1016/0001-8708(78)90010-5"
+ }
+}
