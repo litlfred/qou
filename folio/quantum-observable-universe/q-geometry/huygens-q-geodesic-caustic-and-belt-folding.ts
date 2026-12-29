@@ -15,14 +15,10 @@ export default proposition({
   ],
   cites: [
     "huygens1673",
-    "huygens1690",
     "arnold-gusein-zade-varchenko1988",
-    "yekutieli2010",
     "regge1961",
-    "bring1786",
     "mayer1949",
     "haxel-jensen-suess1949",
-    "gamow1928",
   ],
   proofs: ["prf:huygens-q-geodesic-caustic-and-belt-folding"],
   tags: [

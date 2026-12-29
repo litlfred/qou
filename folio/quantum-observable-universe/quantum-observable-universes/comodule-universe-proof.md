@@ -28,7 +28,7 @@ $$
 $$
 makes the evaluation and $\sum_k x_k \otimes x_k^*$ maps of comodules, by the two antipode laws. So $X$ has a right dual, and by the braiding also a left one. The object $A$ has infinite rank and [has no dual](#prop:objects-with-duals), and none is required.
 
-**The Haar pairing.** When every $q^n - 1$ is a unit, $h$ exists and the pairing $(a, b) \mapsto h(ab)$ of the ordinary product is perfect on every Peter–Weyl truncation ([axiom 1](#lem:qou-exists-axiom-1)). The truncations exhaust the algebra, so the pairing has trivial radical \cite{woronowicz1988}. The pairing of the transmuted product differs from it by an injective change of the first variable. By invariance, $h(a\, b_{(2)})\, b_{(1)} = S(a_{(1)})\, h(a_{(2)}\, b)$, which moves the $r$-form in (1) from $b$ to $a$:
+**The Haar pairing.** When every $q^n - 1$ is a unit, $h$ exists and the pairing $(a, b) \mapsto h(ab)$ of the ordinary product is perfect on every Peter–Weyl truncation ([axiom 1](#lem:qou-exists-axiom-1)). The truncations exhaust the algebra, so the pairing has trivial radical (over $\mathbb{C}$ this is the faithfulness of the Haar state \cite{woronowicz1987}). The pairing of the transmuted product differs from it by an injective change of the first variable. By invariance, $h(a\, b_{(2)})\, b_{(1)} = S(a_{(1)})\, h(a_{(2)}\, b)$, which moves the $r$-form in (1) from $b$ to $a$:
 $$
   h(a \mathbin{\underline{\cdot}} b) = h\bigl(W(a)\, b\bigr), \qquad W(a) = \upsilon'(c_{(1)})\, c_{(2)} \quad \text{with} \quad c = r(a_{(3)}, a_{(1)})\, a_{(2)} .
 $$

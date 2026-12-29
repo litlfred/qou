@@ -23,10 +23,9 @@
     "papers/quantum-observable-universe/blocks/prf-transcription-naturality-tannakian-comparison"
   ],
   "cites": [
-    "references/lawvere1963",
     "references/ulbrich1990",
     "references/deligne1990",
-    "references/lusztig1993"
+    "references/maclane1971"
   ],
   "tags": [
     "category-theory",

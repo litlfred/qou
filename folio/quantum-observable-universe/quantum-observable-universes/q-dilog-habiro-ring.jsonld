@@ -21,10 +21,10 @@
   "cites": [
     "references/habiro2004",
     "references/zagier-dilogarithm",
-    "references/jackson1905",
     "references/faddeev_kashaev1994",
     "references/murakami-murakami2001",
-    "references/garoufalidis-le-2011"
+    "references/garoufalidis-le-2011",
+    "references/jackson1910"
   ],
   "tags": [
     "hopf-algebra",

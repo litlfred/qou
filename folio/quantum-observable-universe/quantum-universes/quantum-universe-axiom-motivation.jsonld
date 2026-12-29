@@ -23,7 +23,6 @@
   "cites": [
     "references/lawvere1963",
     "references/toen-vaquie2009",
-    "references/lack2004",
     "references/pareigis1971",
     "references/vandaele1998",
     "references/lyubashenko1995",
@@ -32,7 +31,8 @@
     "references/vanrietvelde-hohn-giroud-castro-ruiz2020",
     "references/cooper-long1997",
     "references/bigelow1999",
-    "references/ulbrich1990"
+    "references/ulbrich1990",
+    "references/klimyk-schmudgen1997"
   ],
   "tags": [
     "quantum-universe",

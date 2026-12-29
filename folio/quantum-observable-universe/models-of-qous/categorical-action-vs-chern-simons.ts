@@ -7,6 +7,6 @@ export default remark({
   tags: ["chern-simons", "classical-limit", "rigid-trace", "comparison"],
   uses: ["rem:physicist-translation"],
   cites: [
-    "witten1988",
+    "witten1989",
   ],
 });

@@ -12,7 +12,7 @@ $\mathrm{INN}(G_q)$ under the crossed-module classification of John C. Baez and 
 
 *Step 2: The determinant-one condition descends to the
 2-form datum.*
-For a general crossed module $\partial \colon H \to G_q$, vanishing fake curvature \cite[§4]{baez-schreiber2007} imposes $F_A = \mathrm{d}\partial(B)$; for $\mathrm{INN}(G_q)$ ($\partial = \mathrm{id}_{G_q}$), a $2$-connection $(A, B)$ takes values in
+For a general crossed module $\partial \colon H \to G_q$, vanishing fake curvature \cite[§4]{baez-schreiber2007} (here with the sign of $B$ reversed) imposes $F_A = \mathrm{d}\partial(B)$; for $\mathrm{INN}(G_q)$ ($\partial = \mathrm{id}_{G_q}$), a $2$-connection $(A, B)$ takes values in
 $\mathfrak{g}_q = \mathfrak{su}_q(2)$ and quantum
 flatness sets $B = F_A$ directly, so $B$ inherits the
 tracelessness forced by the determinant constraint

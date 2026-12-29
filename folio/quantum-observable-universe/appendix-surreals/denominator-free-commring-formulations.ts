@@ -24,10 +24,9 @@ export default theorem({
     "thm:garoufalidis-zagier-torsion-denominators",
   ],
   cites: [
-    "grothendieck1966",
     "habiro2008",
     "garoufalidis-zagier2023",
-    "zagier-dilogarithm",
+    "berthelot1974",
   ],
   authorNotes: [
     {

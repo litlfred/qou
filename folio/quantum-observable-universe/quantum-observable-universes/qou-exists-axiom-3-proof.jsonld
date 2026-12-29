@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3"
   ],
   "cites": [
-    "references/reshetikhin1991"
+    "references/reshetikhin1991",
+    "references/andersen1992"
   ],
   "text": "qou-exists-axiom-3-proof.md",
   "provenance": "authored"

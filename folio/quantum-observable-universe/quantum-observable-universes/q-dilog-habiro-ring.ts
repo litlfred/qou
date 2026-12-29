@@ -16,10 +16,10 @@ export default remark({
   cites: [
     "habiro2004",
     "zagier-dilogarithm",
-    "jackson1905",
     "faddeev_kashaev1994",
     "murakami-murakami2001",
     "garoufalidis-le-2011",
+    "jackson1910",
   ],
   authorNotes: [
     {

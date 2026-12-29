@@ -7,7 +7,7 @@ export default proposition({
   label: "prop:spectral-chart-correspondence",
   title:
     "Spectral--chart correspondence: the chart transition of $\\mathbb{P}_q(V)$",
-  cites: ["kassel1995", "woronowicz1988"],
+  cites: ["kassel1995", ],
   tags: [
     "braiding",
     "eigenvalue",

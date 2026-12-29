@@ -9,7 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: ["prop:closed-diagram-observer-independence", "def:quantum-universe", "def:quantum-universe-model", "def:tannaka-dual"],
-  cites: ["lawvere1963", "ulbrich1990", "deligne1990", "lusztig1993"],
+  cites: ["ulbrich1990", "deligne1990", "maclane1971"],
   proofs: ["prf:transcription-naturality-tannakian-comparison"],
   authorNotes: [
     {
