@@ -118,7 +118,7 @@ theorem rot_wordVal (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) (w
     Alg.rot h1 h3 h3' (wordVal E w) = char3 h3 (wordDeg w).toAdd • wordVal E w := by
   induction w using FreeMonoid.inductionOn' with
   | one => simp
-  | mul_of g w ih =>
+  | of_mul g w ih =>
     have hg : wordVal E (FreeMonoid.of g) = Alg.x E g := FreeMonoid.lift_eval_of _ _
     have hd : wordDeg (FreeMonoid.of g) = Multiplicative.ofAdd (if g.2.2 then 1 else -1) :=
       FreeMonoid.lift_eval_of _ _
@@ -277,6 +277,8 @@ theorem point_rot (g k : rootsOfUnity 3 ℂ) (h1 : ((k : ℂˣ) : ℂ) * ω' = 1
       rw [Alg.rot, Alg.lift_u, map_smul, point_u, point_u]
       simp
   exact congrArg (fun f : Alg E →ₐ[ℂ] ℂ => f a) h
+
+noncomputable local instance : Fintype (rootsOfUnity 3 ℂ) := Fintype.ofFinite _
 
 /-- The mean of the characters of the centre. -/
 noncomputable def average (E : Fin 3 → Fin 3 → Fin 3 → ℝ)  (a : Alg E) : ℂ :=

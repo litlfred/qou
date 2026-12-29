@@ -88,16 +88,16 @@ theorem mk_gen (i j : Fin 3) (s : Bool) : mk E (gen i j s) = x E (i, j, s) := rf
 theorem rels : Rels E (u E) (v E) where
   uv i j := by
     have := mk_rel E (.uv i j)
-    simpa only [map_sum, map_mul, mk_gen, apply_ite (mk E), map_one, map_zero] using this
+    simpa only [map_sum, map_mul, mk_gen, u, v, apply_ite (mk E), map_one, map_zero] using this
   vu i j := by
     have := mk_rel E (.vu i j)
-    simpa only [map_sum, map_mul, mk_gen, apply_ite (mk E), map_one, map_zero] using this
+    simpa only [map_sum, map_mul, mk_gen, u, v, apply_ite (mk E), map_one, map_zero] using this
   det i j k := by
     have := mk_rel E (.det i j k)
-    simpa only [map_sum, map_mul, map_smul, mk_gen, map_one] using this
+    simpa only [map_sum, map_mul, map_smul, mk_gen, u, v, map_one] using this
   det' i j k := by
     have := mk_rel E (.det' i j k)
-    simpa only [map_sum, map_mul, map_smul, mk_gen, map_one] using this
+    simpa only [map_sum, map_mul, map_smul, mk_gen, u, v, map_one] using this
 
 variable {E}
 
