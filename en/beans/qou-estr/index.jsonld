@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-estr",
+  "dcterms:title": "Notation: ∅ for the empty strand, ◯ for the unknot, \"the vacuum loop\"; finish after PR 21542 and open the PR",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-29T16:40:00Z",
+  "dcterms:modified": "2026-12-29T16:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-estr--empty-strand-and-unknot-notation.md"
+  },
+  "dcterms:description": "**State (2026-12-29 16:40Z).** Branch `claude/empty-strand-notation-2026-12-29`, head `b134b674eae`, based on main `c4476ba53c7`. No PR yet; the owner has approved it, and the merge manager merges it. The owner's rulings are in `docs/coordination/owner-rulings.md` on the branch (13:28Z, 13:44Z, 15:21Z).\n\n**Waits on** PR 21542 (axioms, branch `claude/aether-from-strands-2026-12-29`).\n\n**Done.** ∅ (`\\emptystrand`) and ◯ (`\\unknot`) on every page except those of PR 21542; notation table rows; \"the vacuum\" = ∅, ◯ = \"the vacuum loop\"; reviews of 105 results carried over by the owner's tap.\n\n**Next steps, once 21542 is merged.**\n1. Merge main into the branch (about 22 pages overlap). Outside tikz write `\\emptystrand` where 21542 writes `\\varnothing` for the unit. Keep ∅ as the empty set in `component-vacuum-sheaf`.\n2. In `introduction/intro-named-choices`, rows N18 and N24: unknot as ◯, and \"unknot vacuum\" becomes \"vacuum loop\".\n3. Regenerate the index: `bun run folio-assistant-sci/pipeline/generate-index.ts quantum-observable-universe --out notation/definition-index.md --headings h2`, then `bun scripts/gen-volume-indices.ts`.\n4. Fresh independent review of `prop:quantum-ideal-gas-law` (words changed, `agreement:stale`) and of any other page the completeness ratchet lists. The owner's carry-over covers only the 105.\n5. Run `scripts/kg-update-check.sh`, the result-completeness ratchet, `scripts/paper-preflight.sh` and the strangler ratchet; open one PR, ready for review.\n\n**Also open:** PR 21537 (index of definitions, ready, waits for the merge manager)."
+}

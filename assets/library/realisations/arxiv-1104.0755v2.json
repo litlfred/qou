@@ -27,14 +27,8 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
-   "places": [
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/1f5239588a5f4727818548e31c714c1b2e4cc3ac/folio/quantum-observable-universe/lean/QOU/MassTheory"
-    }
-   ]
+   "files": 0,
+   "places": []
   }
  },
  "source": {
