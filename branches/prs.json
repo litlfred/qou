@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T20:27:01Z",
- "generatedBy": "preview-index.yml run 52606736304",
+ "generatedAt": "2026-12-29T20:30:22Z",
+ "generatedBy": "preview-index.yml run 52607237499",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,9 +114,9 @@
    "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
    "stage": "ready",
    "labels": [],
-   "head": "1ee7b14c6b0ea1faaa13f802670d77838c4d3698",
+   "head": "963784bfad6d5127368e64ce9a4e023c61378491",
    "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T20:25:44Z",
+   "updatedAt": "2026-12-29T20:29:21Z",
    "createdAt": "2026-12-29T19:26:41Z",
    "author": "litlfred",
    "thread": {
