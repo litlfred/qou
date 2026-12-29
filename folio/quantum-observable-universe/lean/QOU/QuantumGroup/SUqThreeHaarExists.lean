@@ -55,16 +55,14 @@ theorem sum_idx_one {M : Type*} [AddCommMonoid M] (F : Idx [] → M) : ∑ k, F 
 
 theorem sum_idx_two {M : Type*} [AddCommMonoid M] (b c : Bool) (F : Idx [b, c] → M) :
     ∑ k, F k = ∑ k₁, ∑ k₂, F (k₁, k₂, ()) := by
-  have : ∑ k, F k = ∑ k : Fin 3 × Fin 3 × Unit, F k := rfl
-  rw [this, Fintype.sum_prod_type]
+  refine (Fintype.sum_prod_type (α₁ := Fin 3) (α₂ := Fin 3 × Unit) F).trans ?_
   refine sum_congr rfl fun k₁ _ => ?_
   rw [Fintype.sum_prod_type]
   exact sum_congr rfl fun k₂ _ => Fintype.sum_unique _
 
 theorem sum_idx_three {M : Type*} [AddCommMonoid M] (a b c : Bool) (F : Idx [a, b, c] → M) :
     ∑ k, F k = ∑ k₁, ∑ k₂, ∑ k₃, F (k₁, k₂, k₃, ()) := by
-  have : ∑ k, F k = ∑ k : Fin 3 × Fin 3 × Fin 3 × Unit, F k := rfl
-  rw [this, Fintype.sum_prod_type]
+  refine (Fintype.sum_prod_type (α₁ := Fin 3) (α₂ := Fin 3 × Fin 3 × Unit) F).trans ?_
   refine sum_congr rfl fun k₁ _ => ?_
   rw [Fintype.sum_prod_type]
   refine sum_congr rfl fun k₂ _ => ?_

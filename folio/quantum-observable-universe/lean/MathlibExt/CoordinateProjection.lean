@@ -134,7 +134,7 @@ theorem nonneg_of_eigen {Z : I → I → ℂ} (hZ : ∀ i j, star (Z i j) = Z j 
       simp only [star_sum, star_mul, hZ] at this
       simpa only [mul_comm] using this.symm
     · by_contra hc
-      push_neg at hc
+      push Not at hc
       have hbk : b k ∈ K := Module.End.mem_eigenspace_iff.2 (hb k)
       have h0 : b k = 0 := by
         ext i
@@ -148,7 +148,7 @@ theorem nonneg_of_eigen {Z : I → I → ℂ} (hZ : ∀ i j, star (Z i j) = Z j 
       ((∑ k, hs.eigenvalues hn k * Complex.normSq (inner ℂ (b k) (WithLp.toLp 2 ω)) : ℝ) : ℂ) := by
     have e1 : (∑ i, ∑ j, star (ω i) * (Z i j * ω j)) =
         inner ℂ (WithLp.toLp 2 ω : EuclideanSpace ℂ I) (op Z (WithLp.toLp 2 ω)) := by
-      rw [inner_eq]; simp only [op_apply, mul_sum]; rfl
+      rw [inner_eq]; simp only [op_apply, mul_sum]
     rw [e1, ← b.sum_inner_mul_inner, Complex.ofReal_sum]
     refine sum_congr rfl fun k _ => ?_
     rw [← hs (b k), hb, inner_smul_left, Complex.conj_ofReal, Complex.ofReal_mul,

@@ -49,7 +49,8 @@ theorem exists_free (F : List X → ℂ) :
     ∃ L : FreeAlgebra ℂ X →ₗ[ℂ] ℂ, ∀ w, L (word w) = F w := by
   let e := FreeAlgebra.equivMonoidAlgebraFreeMonoid (R := ℂ) (X := X)
   let G : MonoidAlgebra ℂ (FreeMonoid X) →ₗ[ℂ] ℂ :=
-    Finsupp.linearCombination ℂ (fun w : FreeMonoid X => F w.toList)
+    (Finsupp.linearCombination ℂ (fun w : FreeMonoid X => F w.toList)).comp
+      (MonoidAlgebra.coeffLinearEquiv ℂ).toLinearMap
   have he : ∀ w : List X, e (word w) = MonoidAlgebra.single (FreeMonoid.ofList w) 1 := by
     intro w
     induction w with
