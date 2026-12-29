@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "macro2002-monopoles",
+  "type": "article-journal",
+  "title": "Final results of magnetic monopole searches with the MACRO experiment",
+  "author": [
+    {
+      "family": "MACRO Collaboration"
+    }
+  ],
+  "container-title": "European Physical Journal C",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "volume": "25",
+  "page": "511-522",
+  "note": "arXiv:hep-ex/0207020"
+}
