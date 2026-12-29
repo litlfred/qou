@@ -25,3 +25,6 @@ First result: for spinless charged strands on a finite lattice with an open gap,
 
 ## 2026-12-29, pull requests
 https://github.com/litlfred/qou/pull/21611 holds the bounds, spinless and spin 1/2 (owner's tap 21:32Z). https://github.com/litlfred/qou/pull/21618 (draft) tracks the exact error formula and the open steps.
+
+## 2026-12-29, 22:25Z, ready for the merge manager
+Both pull requests are marked ready. First https://github.com/litlfred/mathlib4/pull/49 (general lemmas), with a merge commit because qou pins its head. Then https://github.com/litlfred/qou/pull/21618 (all bounds and the exact error formula). Two exploratory number scripts were admitted by the owner's tap 22:23:22Z.
