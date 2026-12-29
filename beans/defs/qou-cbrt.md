@@ -19,9 +19,8 @@ Thread "Prove colour gives a cube root of q". Branch claude/cube-root-of-q-2026-
 - [x] Meaning of the choice, dual, mirror image, same-q question, hypercharge Z/6 lemma, effect on N44.
 
 - [x] Page thm:volume-form-root-of-q.
-- [x] N44 narrowed: branch claude/n44-narrowing-2026-12-29, Lean MathlibExt/CellSplit, audit docs/audits/2026-12-29-n44-narrowed.md. No PR.
+- [x] N44 narrowed: branch claude/n44-narrowing-2026-12-29, Lean MathlibExt/CellSplit, audit docs/audits/2026-12-29-n44-narrowed.md. PR https://github.com/litlfred/qou/pull/21570 (owner tap 18:03Z).
 
 ## Not done
 - [ ] PR 21567: a review by someone other than the author that text, proof and Lean agree (ratchet agreement:unreviewed).
-- [ ] N44: owner's tap on the new row wording and a PR.
 - [ ] The unit value of the volume form is derived from N0 by hand, not in Lean.
