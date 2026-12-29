@@ -40,7 +40,7 @@
     "comodule",
     "haar-state"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_full",
   "text": "comodule-universe.md",
   "provenance": "authored"
 }
