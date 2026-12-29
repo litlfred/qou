@@ -2,14 +2,14 @@
 # qou-fi1p
 $schema: bean/1.0.0
 title: DeuteronKernel.bondL's writhe sign is opposite to InterfaceScalar's — latent, 3.57x on the mirror split
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-09-13T10:54:22Z
-updated_at: 2026-12-27T20:45:55Z
+updated_at: 2026-12-29T08:24:01Z
 parent: qou-v2om
 ---
 
@@ -130,3 +130,10 @@ The sign defect is already fixed on main. `bondL` / `bondLR` (DeuteronTwoBodyKer
 Path: commits 282780df48 (flip, "owner card 2026-12-19, flip sign in Lean, re-prove") and 0f236cf7fb (bondL_gap from IsLogCut) merged with PR 15925 on 2026-12-24; later touched by 0ff994aae5 and c76447ed1c.
 Record gaps: (1) owner-rulings.md has no row for the 2026-12-19 card that superseded the 2026-12-15 hold; (2) PR 15925's body says "No Lean ... changed" but it carried the flip; (3) both flip commits say UNVERIFIED (no Lean), and this container could not check either (no Mathlib oleans, disk 97 %).
 Left open for the owner: confirm the 12-19 card and close, or keep open until a lean-direct check is recorded.
+
+## 2026-12-29 08:40Z — closed on owner confirmation
+Owner reply "go" (08:18Z) confirms the 2026-12-19 flip and allows the compile check.
+- Lean-direct (`-DautoImplicit=false -s 65536`) on main 6e75ee6411: exit 0, no `sorry`.
+- `#print axioms` on bondLR_strictMono, bondL_strictMono, bondL_gap and bondL_half: standard three only.
+- The module is outside the snapshot's dirty closure.
+- Ruling row added in PR 21493.
