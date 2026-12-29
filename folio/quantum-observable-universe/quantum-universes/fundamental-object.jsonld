@@ -24,7 +24,8 @@
   ],
   "cites": [
     "references/deligne1990",
-    "references/zhang1998"
+    "references/zhang1998",
+    "references/dubois-violette2007-multilinear"
   ],
   "tags": [
     "category-theory",
@@ -37,6 +38,8 @@
     "fundamental-strand",
     "volume-form-of-degree",
     "vacuum-ring-of-a-strand",
+    "mixed-partials",
+    "volume-form-chain",
     "vacuum-algebra"
   ],
   "leanRef": "qou:MathlibExt.FundamentalStrand",

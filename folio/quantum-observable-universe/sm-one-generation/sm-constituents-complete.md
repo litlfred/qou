@@ -7,6 +7,6 @@
 5. *Antimatter. The map $(i, j) \mapsto (3 - i, 2 - j)$ exchanges the matter positions with the others and reverses the hypercharge.*
 6. *Masses. Among pairs of matter positions of which the first is a weak doublet, $j = 1$, and the second is not, the levels of $W$ add up to a multiple of three in exactly four cases: $(1,1)$ with $(2,0)$ or $(2,2)$, and $(3,1)$ with $(0,0)$ or $(0,2)$. In each case the two hypercharges add up to $\tfrac12$ or $-\tfrac12$.*
 
-The number of states at a position is the count for the usual levels $1, 3, 3, 1$ of $W$ and $1, 2, 1$ of $V$. That $\Lambda^2 W$ has three states is [a separate hypothesis](#rem:sm-axioms-account).
+The number of states at a position is the count for the usual levels $1, 3, 3, 1$ of $W$ and $1, 2, 1$ of $V$. That $\Lambda^2 W$ has three states follows when [the crossing of $W$ has two eigenvalues](#rem:sm-axioms-account), which is a separate hypothesis.
 
 In particle names, item 4 lists $\nu^c$, $e^c$, $(u,d)$, $u^c$, $d^c$ and $(\nu, e)$. Item 6 lists the pairs that give mass to the up quark, the down quark, the neutrino and the electron. The colourless part of each of the four is one weak doublet of hypercharge $+\tfrac12$ or $-\tfrac12$, so one doublet with hypercharge $\tfrac12$ and its dual, the Higgs field, is enough for all of them.
