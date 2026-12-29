@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T13:05:07Z",
- "generatedBy": "preview-index.yml run 52526218618",
+ "generatedAt": "2026-12-29T14:19:25Z",
+ "generatedBy": "preview-index.yml run 52539405992",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,18 +115,144 @@
  },
  "prs": [
   {
+   "number": 21517,
+   "title": "Lean split: land the first 311 MathlibContrib files on Lean 4.35",
+   "stage": "ready",
+   "labels": [],
+   "head": "2726430c43c4da26f02ed97745e87542ffef6f6f",
+   "branch": "claude/project-thread-uk39qm",
+   "updatedAt": "2026-12-29T13:51:42Z",
+   "createdAt": "2026-12-29T09:37:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAwmKLv9xqSwTv24WgxeghS"
+   }
+  },
+  {
+   "number": 21423,
+   "title": "Correct wrong claims on six pages, each fully proved in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1e384a33b47b20603941988cf97cf8b30087534b",
+   "branch": "claude/correct-six-pages-fully-proved-g0novz",
+   "updatedAt": "2026-12-29T13:44:31Z",
+   "createdAt": "2026-12-28T21:43:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21403,
+   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1ea11791234589c65ec0cb249a10c1c42d33940e",
+   "branch": "claude/fifteen-pages-traces-duals-g0novz",
+   "updatedAt": "2026-12-29T13:44:30Z",
+   "createdAt": "2026-12-28T20:51:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
    "number": 21501,
    "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
    "stage": "ready",
    "labels": [],
-   "head": "38d44f90cf54a50a92a81c167ad2cf14efdc2edd",
+   "head": "7d4243ca161df08042a859c3c10e2471bdd47861",
    "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T13:03:36Z",
+   "updatedAt": "2026-12-29T13:44:29Z",
    "createdAt": "2026-12-29T08:32:25Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
+   "number": 21515,
+   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
+   "stage": "ready",
+   "labels": [],
+   "head": "9cf74087d7a2290096370a0f1cfb739761e6183e",
+   "branch": "claude/forces-and-sectors-2026-12-29",
+   "updatedAt": "2026-12-29T13:43:47Z",
+   "createdAt": "2026-12-29T09:31:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
+   }
+  },
+  {
+   "number": 21541,
+   "title": "What the three strands give of nuclear isospin",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "809406bd736f356920bda7d7707547b34d1f3b62",
+   "branch": "claude/isospin-from-three-strands-2026-12-29",
+   "updatedAt": "2026-12-29T13:37:02Z",
+   "createdAt": "2026-12-29T13:37:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
+   }
+  },
+  {
+   "number": 21540,
+   "title": "Transcendental batch 3: split algebraic lemmas out of five mixed modules (debt \u221226)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a6a8fe9462302fca7a4e706bed267bcbaf35ef80",
+   "branch": "claude/transcendental-algebraic-batch3-2026-12-29",
+   "updatedAt": "2026-12-29T13:36:57Z",
+   "createdAt": "2026-12-29T13:36:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 21539,
+   "title": "Per-theorem baseline: admit the last 8 Rad\u00f3 lines (owner card)",
+   "stage": "ready",
+   "labels": [],
+   "head": "18f5d5f5df5d72e8a4d566e4ab40489e30371a29",
+   "branch": "claude/rado-admit-rows-2026-12-29",
+   "updatedAt": "2026-12-29T13:33:54Z",
+   "createdAt": "2026-12-29T13:33:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 21538,
+   "title": "Rad\u00f3 step 2: ring-first split of 12 arithmetic per-theorem lines",
+   "stage": "ready",
+   "labels": [],
+   "head": "2604d54398d36698fd515cf5d1f81e686e95fa2f",
+   "branch": "claude/rado-arithmetic-split-2026-12-29",
+   "updatedAt": "2026-12-29T13:06:21Z",
+   "createdAt": "2026-12-29T13:06:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    }
   },
   {
@@ -296,21 +422,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 21517,
-   "title": "Lean split: land the first 311 MathlibContrib files on Lean 4.35",
-   "stage": "ready",
-   "labels": [],
-   "head": "f37c5c0c45c706ada3c24acd0c7ed4fbbf83ff25",
-   "branch": "claude/project-thread-uk39qm",
-   "updatedAt": "2026-12-29T10:25:47Z",
-   "createdAt": "2026-12-29T09:37:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAwmKLv9xqSwTv24WgxeghS"
    }
   },
   {
@@ -610,55 +721,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 21515,
-   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
-   "stage": "ready",
-   "labels": [],
-   "head": "2bc14d439a076765de3f2af94abad8bbd4e7e680",
-   "branch": "claude/forces-and-sectors-2026-12-29",
-   "updatedAt": "2026-12-29T09:33:11Z",
-   "createdAt": "2026-12-29T09:31:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
-   }
-  },
-  {
-   "number": 21423,
-   "title": "Correct wrong claims on six pages, each fully proved in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1e384a33b47b20603941988cf97cf8b30087534b",
-   "branch": "claude/correct-six-pages-fully-proved-g0novz",
-   "updatedAt": "2026-12-29T09:30:57Z",
-   "createdAt": "2026-12-28T21:43:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21403,
-   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1ea11791234589c65ec0cb249a10c1c42d33940e",
-   "branch": "claude/fifteen-pages-traces-duals-g0novz",
-   "updatedAt": "2026-12-29T09:29:56Z",
-   "createdAt": "2026-12-28T20:51:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
