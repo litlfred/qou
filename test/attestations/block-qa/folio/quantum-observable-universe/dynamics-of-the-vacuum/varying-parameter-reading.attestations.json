@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "e96c76213be5ff5ca2834a922554c4e2af757f6b",
         "evidence": "Items 1 to 4 match the four conjuncts of varying_parameter_reading; hypotheses match (counit, unit, right-invariance of I, normalisation; E additive, E(1)=1, E passes through a central c). The model case E(p) = eta I p is motivation, not a claim of the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "bd572de35693",
+          "ts": "c62dd5ae9fc5",
+          "lean": "f8f3789e967d",
+          "lean_statement": "76659a0d0929"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 12f44f8bf35a) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ]
   }

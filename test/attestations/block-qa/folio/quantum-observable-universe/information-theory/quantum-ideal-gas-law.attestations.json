@@ -155,6 +155,22 @@
         },
         "reviewed_tree": "ae3284ad9381e27d718eedbad7366880e45e0604",
         "notes": "Statement and narrative match SiteCountPowerLaw.lean (coeff_X_mul_derivative, eq_natCast_of_coeff_ne_zero, power_law, correction_natCast, free_gas); edited blocks now link the obstruction and keep the correction conjectural."
+      },
+      {
+        "field_hash": {
+          "md": "c62ec168fe97",
+          "ts": "cae17888beed",
+          "lean": "789fe134777c",
+          "lean_statement": "7ef538e6d148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 785810a71f0b) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-statement-integrity": [

@@ -201,6 +201,22 @@
         },
         "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
         "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass: the only change is the name 'condition 3(b)' to 'axiom N0' in a gloss on hypothesis w = tau(eta). Mathematical statement, narrative proof and Lean are unchanged, so the last verdict carries over. Not an independent re-review."
+      },
+      {
+        "field_hash": {
+          "md": "4828a720c43f",
+          "ts": "b9018f6f2539",
+          "lean": "9e883dbde110",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md e1bfaabaf3ce) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ]
   }

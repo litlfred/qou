@@ -247,6 +247,22 @@
         "reviewed_at": "2026-12-22T16:38:28.968Z",
         "reviewed_sha": "63191e01e9c280664670a65a72d6d838552c2d84",
         "notes": "Independent agreement review on main 63191e01e9 (the reviewer wrote neither the block nor the Lean). Only change since the last pass: (C, A, tau) became (C, A); tau is not used. Hypotheses 1 and 2 are the ExactPairing of Omega^(n-k) and Omega^k, and existsUnique_of_exactPairing gives exactly one star with eps(id x star) = g for every pairing g; the block claims existence, the proof also shows uniqueness, as in the Lean. The mate computation was followed in both directions. Recompiled: no error, no sorry, axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "59ba15c45b3b",
+          "ts": "30c0a08e1fa2",
+          "lean": "4f35974ef9d8",
+          "lean_statement": "c0596a392256"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:independent-review-2026-12-22-universe-am at 2026-12-22T16:38:28.968Z (md 1fd0ade5c4d7) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [

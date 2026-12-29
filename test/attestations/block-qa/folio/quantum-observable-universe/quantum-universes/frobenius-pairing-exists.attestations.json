@@ -262,6 +262,22 @@
         },
         "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
         "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): the first review found the second snake identity wrong in proof and Lean; corrected in both, and a second independent check passed both snakes, surjectivity and tensor order, and compiled pairing_bijective. Afterwards two framing sentences were reworded so that finite truncations are not claimed as algebras."
+      },
+      {
+        "field_hash": {
+          "md": "4c3f96ef4c2b",
+          "ts": "0b2db0a9c2c7",
+          "lean": "c83341a59e13",
+          "lean_statement": "6f1e6774fef6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 3632aa139b71) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [

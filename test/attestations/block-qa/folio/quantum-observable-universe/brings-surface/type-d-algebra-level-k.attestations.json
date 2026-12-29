@@ -86,6 +86,22 @@
         },
         "reviewed_tree": "2c3a24e572dc6b57d1d22058c37a446b163cc5be",
         "evidence": "The theorem named in lean.ref states each item of the page, now with the twist of V_k and with the symmetric form of (n)_q; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "fb4bd42ab5da",
+          "ts": "d35e9cb544cd",
+          "lean": "2f955a75866d",
+          "lean_statement": "228df49662d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:claude-opus-5-6 at None (md a9828ce1c8b1) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ]
   }
