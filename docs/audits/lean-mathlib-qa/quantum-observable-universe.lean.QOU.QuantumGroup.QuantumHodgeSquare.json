@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/QuantumGroup/QuantumHodgeSquare.lean",
+  "verdicts": {
+    "inv_add_inv": {
+      "hash": "7d4a49a2f7e0",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `inv_add_inv` (Mathlib/Algebra/Field/Basic.lean:148); the statements differ: local `theorem inv_add_inv {I J : Finset (Fin n)} (h : Disjoint I J) : inv I J + inv J I = #I * #J`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

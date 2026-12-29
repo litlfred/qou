@@ -62,3 +62,30 @@ Lean in a math file is the owner's call per PR.
 2. Once tuned, promote the two questions to per-block criteria in `folio-assistant-sci`
    (`lean-mathlib-reuse`, `lean-mathlib-contribute`), with this script's signals as the mechanical
    pre-filter. That needs write access to that repository.
+
+## Drain, 2026-12-29
+
+All 82 `mathlib-fqn` hits and a seeded random sample of 40 of the 423
+`mathlib-name` hits now carry a verdict in `docs/audits/lean-mathlib-qa/`.
+Every verdict was READ against the Mathlib source at the pinned rev; none was
+compiled. `--check`: 122 audited, 28 open proposals, 0 malformed.
+
+| signal | audited | reuse yes | unsure | no | precision |
+|---|---:|---:|---:|---:|---:|
+| `mathlib-fqn` | 82 of 82 | 25 | 6 | 51 | about 30 % |
+| `mathlib-name` | 40 of 423 (sample, seed 7) | 2 | 3 | 35 | about 5 % |
+
+One contribute candidate: `extDeriv_extDeriv_apply`
+(`QOU/Transcendental/MathlibExt/ManifoldForms/ExtDerivExtDerivApply.lean`),
+the manifold form of d∘d = 0; Mathlib at this rev has only the normed-space
+form. Target mathlib4.
+
+What the precision means. Most hits are borrowed names: a bare root name
+such as `inv_add_inv` or `degree_le_two` matches a Mathlib theorem with a
+different statement. Conclusion-token similarity does not separate the two
+classes (measured: overlapping distributions), so the signals stay as they are
+and remain a triage queue, not a verdict. `mathlib-name` at about 5 % is
+better read as a rename hint than a reuse hint.
+
+Nothing in any `.lean` file was changed. Each reuse "yes" is a proposal; a swap
+to the Mathlib lemma changes a proof and needs the owner's OK.

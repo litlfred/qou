@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Seifert/ClosedBraidSurface.lean",
+  "verdicts": {
+    "Joined.symm": {
+      "hash": "42bd89377f04",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `Joined.symm` (Mathlib/Topology/Connected/PathConnected.lean:69); the statements differ: local `lemma Joined.symm {v : V n m} {i j : Tr n m} (h : D.Joined v i j) : D.Joined v j i`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

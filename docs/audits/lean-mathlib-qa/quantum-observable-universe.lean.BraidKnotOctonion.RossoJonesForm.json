@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/RossoJonesForm.lean",
+  "verdicts": {
+    "IsMinimalIdempotent.mul_eq_zero": {
+      "hash": "44f5b7f7cc2f",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `mul_eq_zero` (Mathlib/Algebra/GroupWithZero/Defs.lean:282); the statements differ: local `theorem IsMinimalIdempotent.mul_eq_zero {lam mu : Nat.Partition (n + 1)} {P Q : Hecke K q q⁻¹ n} (hP : IsMinimalIdempote`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

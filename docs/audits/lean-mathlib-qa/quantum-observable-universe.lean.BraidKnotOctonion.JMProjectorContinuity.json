@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/JMProjectorContinuity.lean",
+  "verdicts": {
+    "continuousOn_list_prod": {
+      "hash": "dbc3ec930250",
+      "reuse": {
+        "result": "yes",
+        "route": "continuousOn_list_prod (same statement) (Mathlib/Topology/Algebra/Monoid.lean:658)",
+        "checked": "read",
+        "evidence": "Local statement `theorem continuousOn_list_prod {M : Type*} [TopologicalSpace M] [Monoid M] [ContinuousMul M] {α : Type*} (l : List α) (F : α → X → M) (hF : ` is Mathlib `continuousOn_list_prod` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}
