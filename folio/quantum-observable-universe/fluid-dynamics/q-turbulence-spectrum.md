@@ -49,3 +49,5 @@ In the :refterm[brane]{#brane} fluid defined by [aether deformation parameter](#
    $$
 
    This gap halts the spontaneous onset of turbulence below a rigid threshold energy injection rate. The brane fluid remains structurally stable against infinitesimal perturbations, unlike classical Navier--Stokes where $\mathrm{Re} \to \infty$ guarantees instability.
+
+**Historical note.** The classical law is also called the Kolmogorov–Obukhov spectrum: Obukhov worked out the energy spectrum independently in 1941 \cite{obukhov1941}.

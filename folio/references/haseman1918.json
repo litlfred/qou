@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "haseman1918",
+  "type": "article-journal",
+  "title": "On Knots, with a Census of the Amphicheirals with Twelve Crossings",
+  "author": [
+    {
+      "family": "Haseman",
+      "given": "Mary Gertrude"
+    }
+  ],
+  "container-title": "Transactions of the Royal Society of Edinburgh",
+  "volume": "52",
+  "issue": "1",
+  "page": "235-255",
+  "issued": {
+    "date-parts": [
+      [
+        1918
+      ]
+    ]
+  },
+  "DOI": "10.1017/S0080456800012102",
+  "URL": "https://doi.org/10.1017/S0080456800012102",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

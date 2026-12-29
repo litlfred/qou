@@ -38,3 +38,5 @@ $$
 \;\Longleftrightarrow\;
 (p + q) \bmod 2 = 1.
 $$
+
+**Historical note.** For the orbital symmetry rule in item 5, Fukui reached the same kind of explanation independently, through the frontier orbitals introduced in 1952 with Yonezawa and Shingu \cite{fukui1952}.

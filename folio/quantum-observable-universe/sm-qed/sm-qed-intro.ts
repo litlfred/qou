@@ -4,5 +4,5 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-qed-intro",
   title: "Reading guide",
-  cites: [],
+  cites: ["tomonaga1946", "schwinger1948-qed1", "feynman1949"],
 });

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schwinger1948-qed1",
+  "type": "article-journal",
+  "title": "Quantum Electrodynamics. I. A Covariant Formulation",
+  "author": [
+    {
+      "family": "Schwinger",
+      "given": "Julian"
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "74",
+  "issue": "10",
+  "page": "1439-1461",
+  "issued": {
+    "date-parts": [
+      [
+        1948
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.74.1439",
+  "URL": "https://doi.org/10.1103/PhysRev.74.1439",
+  "note": "Checked 2026-12-29 against the publisher record as listed by search; full text not read."
+}

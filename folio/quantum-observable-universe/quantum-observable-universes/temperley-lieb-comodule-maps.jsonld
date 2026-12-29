@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prf-temperley-lieb-comodule-maps"
   ],
   "cites": [
-    "references/du-parshall-scott1998"
+    "references/du-parshall-scott1998",
+    "references/pak2014-catalan"
   ],
   "tags": [
     "temperley-lieb",
