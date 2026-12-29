@@ -78,7 +78,6 @@ theorem quasiIso_inclLe (hS : ∀ {n} (σ : Y.S n), S.P σ → V.P σ)
     (fun σ => ⟨fun h => ⟨⟨σ, h⟩, rfl⟩, fun ⟨τ, h⟩ => h ▸ τ.2⟩) k
   let j := subHom (cmapOf (k := k) (subHomY V)) (carries_pull (S := S))
   have hj : ∀ n, IsIso (j.f n) := fun n => by
-    rw [show j.f n = _ from ChainComplex.ofHom_f _ _ _ _ _ _ _ _ n]
     exact (LinearEquiv.ofBijective _ (subG_bijective hS n)).toModuleIso.isIso_hom
   haveI : IsIso j := HomologicalComplex.Hom.isIso_of_components j
   have h : j ≫ inclLe (leS k hS) =
@@ -86,7 +85,8 @@ theorem quasiIso_inclLe (hS : ∀ {n} (σ : Y.S n), S.P σ → V.P σ)
     ext n : 1
     exact ModuleCat.hom_ext (LinearMap.ext fun _ => rfl)
   rw [← quasiIso_iff_comp_left j, h]
-  infer_instance
+  haveI := (smallHomotopyEquiv (k := k) hL').quasiIso_hom
+  exact quasiIso_comp (smallHomotopyEquiv (k := k) hL').hom e.hom
 
 variable {A B : Sieve Y}
 

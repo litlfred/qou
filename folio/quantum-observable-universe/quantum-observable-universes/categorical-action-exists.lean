@@ -115,7 +115,7 @@ theorem coev_eq_sum_basis {ι : Type*} [Fintype ι] (b : Module.Basis ι R M) :
   symm
   apply eq_coev_of_dualTensorHom
   ext x
-  simp only [map_sum, TensorProduct.comm_tmul, dualTensorHom_apply, LinearMap.coeFn_sum,
+  simp only [map_sum, TensorProduct.comm_tmul, dualTensorHom_apply, LinearMap.coe_sum,
     Finset.sum_apply, LinearMap.id_apply, Module.Basis.coord_apply]
   exact b.sum_repr x
 

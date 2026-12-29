@@ -70,11 +70,12 @@ theorem exists_dependence_of_field {R : Type u} [CommRing R] [Nontrivial R]
   haveI : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
   let C' : ι → τ → S := fun j t => ⟨C j t, Algebra.subset_adjoin ⟨(j, t), rfl⟩⟩
   -- an associated prime `p = ann(a)`
-  obtain ⟨p, hp, a, ha⟩ := associatedPrimes.nonempty S S
+  obtain ⟨p, hpa⟩ := associatedPrimes.nonempty S S
+  obtain ⟨hp, a, ha⟩ := isAssociatedPrime_iff.1 hpa
   haveI := hp
   have hann : ∀ x : S, x ∈ p ↔ x * a = 0 := by
     intro x
-    rw [ha, LinearMap.mem_ker, LinearMap.toSpanSingleton_apply, smul_eq_mul]
+    rw [ha, Submodule.mem_colon_singleton, Submodule.mem_bot, smul_eq_mul]
   have ha0 : a ≠ 0 := fun h0 => hp.one_notMem ((hann 1).mpr (by rw [h0, mul_zero]))
   -- the quotient has characteristic zero, because `S` is torsion-free
   haveI : CharZero (S ⧸ p) := by

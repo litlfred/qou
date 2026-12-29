@@ -15,6 +15,8 @@ import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
+import Mathlib.LinearAlgebra.TensorProduct.Map
+
 
 /-!
 # Functorial Semantics of Quantum Universes, `HopfHaarData`, Clean `QOUModel R`, and Emergent Unitarity
@@ -198,23 +200,23 @@ def unitHopfHaarDataOfUnitBraidingId (C : Type u) [Category.{v} C] [MonoidalCate
   counit := 𝟙 (𝟙_ C)
   antipode := 𝟙 (𝟙_ C)
   haarIntegral := 𝟙 (𝟙_ C)
-  one_mul := by coherence
-  mul_one := by coherence
-  mul_assoc := by coherence
-  counit_comul := by coherence
-  comul_counit := by coherence
-  comul_assoc := by coherence
+  one_mul := by monoidal
+  mul_one := by monoidal
+  mul_assoc := by monoidal
+  counit_comul := by monoidal
+  comul_counit := by monoidal
+  comul_assoc := by monoidal
   antipode_anti_mul := by
     rw [hβ]
-    coherence
+    monoidal
   antipode_anti_comul := by
     rw [hβ]
-    coherence
+    monoidal
   antipode_unit := Category.id_comp _
   antipode_counit := Category.id_comp _
   antipode_haarIntegral := Category.id_comp _
-  haar_left_invariant := by coherence
-  haar_right_invariant := by coherence
+  haar_left_invariant := by monoidal
+  haar_right_invariant := by monoidal
   haar_normalisable := by infer_instance
 
 /-- **Ring-Free Quantum Universe (`RingFreeQuantumUniverse`):**
@@ -511,24 +513,19 @@ strong monoidal unit isomorphism `εIso M.transcribe : 𝟙_ D ≅ M.transcribe.
 `M.unitEndEquiv.symm : End(𝟙_ D) ≃+* R`. -/
 def closedEval : End (𝟙_ M.base.C) →* R where
   toFun e :=
-    M.unitEndEquiv.symm
+    M.unitEndEquiv.symm (End.of
       ((Functor.Monoidal.εIso M.transcribe).hom ≫
-        M.transcribe.map e ≫
-        (Functor.Monoidal.εIso M.transcribe).inv)
+        M.transcribe.map e.asHom ≫
+        (Functor.Monoidal.εIso M.transcribe).inv))
   map_one' := by
-    change M.unitEndEquiv.symm (_ ≫ M.transcribe.map (𝟙 (𝟙_ M.base.C)) ≫ _) = 1
-    rw [M.transcribe.map_id, Category.id_comp, Iso.hom_inv_id]
+    rw [End.one_asHom, M.transcribe.map_id, Category.id_comp, Iso.hom_inv_id]
     exact M.unitEndEquiv.symm.map_one
   map_mul' e₁ e₂ := by
     -- In `CategoryTheory.End`, `e₁ * e₂` is `e₂ ≫ e₁`!
-    change M.unitEndEquiv.symm (_ ≫ M.transcribe.map (e₂ ≫ e₁) ≫ _) =
-      M.unitEndEquiv.symm _ * M.unitEndEquiv.symm _
     rw [← M.unitEndEquiv.symm.map_mul]
     congr 1
-    change _ ≫ M.transcribe.map (e₂ ≫ e₁) ≫ _ =
-      (_ ≫ M.transcribe.map e₂ ≫ _) ≫ (_ ≫ M.transcribe.map e₁ ≫ _)
-    rw [M.transcribe.map_comp]
-    simp only [Category.assoc, Iso.inv_hom_id_assoc]
+    ext1
+    simp only [End.mul_asHom, M.transcribe.map_comp, Category.assoc, Iso.inv_hom_id_assoc]
 
 /-- Transcribed `R`-module Haar flat map
 `τ(ev_A)^♭ : F(A_R) →ₗ[R] (F(A_R) →ₗ[R] 𝟙_ (ModuleCat R))`. -/
@@ -747,9 +744,12 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
 /-! ## §3 Clean, Light `QOUModel R` & Canonical Two-Layer Readout (`closedEval` + `fibreTrace`) -/
 
 /-- **Clean, Light Model of a Quantum Observable Universe (`QOUModel R`):**
-Extends `QUModel R` with rigidity on `D_R`, non-degenerate Haar pairing `ker τ(ev_A)^♭ = 0`,
-reduced-adjoint observability, a Noetherian vacuum algebra, antisymmetric rank-2 exterior volume
-`Λ²_R τ(V₀) ≅ 𝟙_ D`, and local 2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)`. Contains **zero**
+Extends `QUModel R` with the Wigner axioms W0 rigidity on `D_R` (`rigid`), W1 non-degenerate Haar
+pairing `ker τ(ev_A)^♭ = 0` (`haarPairing_nondeg`), W2 the volume form
+`Λ²_R τ(V₀) ≅ 𝟙_ D` with the crossing acting by `-s⁻¹` (`volumeIso`, `exteriorSquare_antisym`),
+W3 local 2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)` (`two_strand_chirality`), and the Noether
+axioms N0, a Noetherian vacuum algebra (`vacuumNoetherian`), and N1, no invariant state in the reduced
+adjoint (`adjoint_vanishing`). Contains **zero**
 Hilbert-space, dagger, or unitarity assumptions!
 
 Rigidity is asked of the objects whose fibre is finitely generated and projective. No other object can
@@ -797,7 +797,7 @@ structure QOUModel (R : Type w) [CommRing R]
     (ρ_ (transcribe.obj fundamentalSource)).inv ≫ transcribe.obj fundamentalSource ◁ coform ≫
       (α_ _ _ _).inv ≫ (exteriorSquareProj ≫ volumeIso.hom) ▷ transcribe.obj fundamentalSource ≫
       (λ_ (transcribe.obj fundamentalSource)).hom = 𝟙 (transcribe.obj fundamentalSource)
-  /-- **Observability (b):** the transcribed vacuum algebra `R⟨τ(V)⟩/(τ(η))` is Noetherian. -/
+  /-- **N0 (Noether):** the transcribed vacuum algebra `R⟨τ(V)⟩/(τ(η))` is Noetherian. -/
   vacuumNoetherian :
     MathlibExt.VacuumAlgebra.IsNoetherianAlg
       (MathlibExt.VacuumAlgebra.Vac R (MathlibExt.VacuumAlgebra.transcribedCoform fibre coform))
@@ -1143,7 +1143,7 @@ theorem monoidalAut_app_unit_eq_id {C : Type u} [Category.{v} C] [MonoidalCatego
 theorem monoidalAut_conj_unitEnd_eq_self {C : Type u} [Category.{v} C] [MonoidalCategory C]
     {D : Type u'} [Category.{v'} D] [MonoidalCategory D]
     (G : C ⥤ D) [G.Monoidal] (g : G ≅ G) [NatTrans.IsMonoidal g.hom]
-    (φ : End (G.obj (𝟙_ C))) :
+    (φ : G.obj (𝟙_ C) ⟶ G.obj (𝟙_ C)) :
     g.inv.app (𝟙_ C) ≫ φ ≫ g.hom.app (𝟙_ C) = φ := by
   obtain ⟨hhom, hinv⟩ := monoidalAut_app_unit_eq_id G g
   rw [hhom, hinv, Category.comp_id, Category.id_comp]

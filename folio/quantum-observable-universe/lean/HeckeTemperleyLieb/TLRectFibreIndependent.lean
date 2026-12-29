@@ -1,7 +1,7 @@
 import HeckeTemperleyLieb.TLRectFibreBasis
 import HeckeTemperleyLieb.TLRectFibreStrands
 import MathlibExt.LinearTensorFibre
-import Mathlib.Algebra.TrivSqZeroExt
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 
 /-!
 # The images of the diagrams are independent for coefficients in every module

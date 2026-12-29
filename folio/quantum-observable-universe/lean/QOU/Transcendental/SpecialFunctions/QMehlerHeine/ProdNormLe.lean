@@ -27,7 +27,7 @@ theorem prod_norm_le (q c : R) (hq1 : ‖q‖ < 1) (k : ℕ) (e : ℕ → ℕ)
           rw [norm_one]; gcongr
           exact (norm_mul_le _ _).trans (by gcongr; exact norm_pow_le _ _)
       _ ≤ _ := by rw [add_comm]; exact Real.add_one_le_exp _
-  refine (prod_le_prod (fun _ _ => norm_nonneg _) h1).trans ?_
+  refine (prod_le_prod₀ (fun _ _ => norm_nonneg _) h1).trans ?_
   rw [← Real.exp_sum, ← sum_mul]
   refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
   rw [← sum_image (f := fun i => ‖q‖ ^ i) he, ← tsum_geometric_of_lt_one (norm_nonneg _) hq1]

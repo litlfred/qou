@@ -232,7 +232,7 @@ theorem corpus_pair_is_the_generic_bracket : 2 * 4 + 1 = 9 ∧ 2 * 4 + 3 = 11 :=
 
 /-! ## §5. The ADE route, tested
 
-`QOU.SU2EmergenceRankForced.su2_emergence_rank_forced` derives, from QOU axiom 5
+`QOU.SU2EmergenceRankForced.su2_emergence_rank_forced` derives, from QOU axiom W2
 (the categorical volume constraint `Λ²V ≅ 𝟙`) plus a dagger condition and
 `det = 1`, that the fibre has rank 2 and that `G ⊆ SU(2)`.  The finite subgroups
 of `SU(2)` are ADE-classified, so a natural question is whether an axiom picks
@@ -243,7 +243,7 @@ Three things go wrong, and the third is the informative one.
 **(a) Nothing makes `G` finite.**  The conclusion of `su2_emergence_rank_forced`
 is `∀ g ∈ G, g ∈ specialUnitaryGroup`, and `G` is a bare `Set`.  It is satisfied
 by `G = SU(2)` itself, which is infinite; `qou-axioms-physical-reading.md` says
-so in words — axiom 5 is *"the condition that makes the reconstructed gauge group
+so in words — axiom W2 is *"the condition that makes the reconstructed gauge group
 `SU(2)`"*.  The ADE list classifies **finite** subgroups, so the classification
 does not apply to the object the axioms deliver.  (Not restated as a Lean theorem
 here: `G = SU(2)` satisfying `g·g† = 1 ∧ det g = 1` is immediate from the
@@ -353,7 +353,7 @@ theorem icosahedral_orbits_at_least_twelve :
 
 /-! ### §5.3 What the observability axiom does prune
 
-Axiom 3 is `Hom_𝐂(𝟙, Ad(A)) = 0`.  Read literally — the adjoint carries no
+Axiom N1 is `Hom_𝐂(𝟙, Ad(A)) = 0`.  Read literally — the adjoint carries no
 invariant vector — it excludes exactly the cyclic family: a cyclic rotation group
 fixes its axis pointwise, and every other finite rotation group fixes no line.
 

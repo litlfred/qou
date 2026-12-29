@@ -32,6 +32,6 @@ theorem setLIntegral_square_mul_le {W N : Set Aˣ} (hW : IsCompact W) (hN : IsCo
   by_cases hg : g ∈ W
   · rw [indicator_of_mem hg, indicator_of_mem (mul_mem_mul hg ha), square_mul]
   · rw [indicator_of_notMem hg]
-    exact zero_le _
+    exact zero_le
 
 end MathlibExt.HermitianSquares

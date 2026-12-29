@@ -4,15 +4,15 @@ The amplitude $P_{7,6}(q)$ is the target flip from neutron to proton when both c
 The labels match: two control strands, one target strand, and the states $6 = \mathfrak{p}\mathfrak{p}\mathfrak{n}$ and $7 = \mathfrak{p}\mathfrak{p}\mathfrak{p}$. The gate does not. By [the flip amplitude and its two-control part](#prop:flip-amplitude-and-part) the target also flips when one or both controls are neutrons. The part of the flip that needs both controls is $-\hbar_\times^3/4$, with $\hbar_\times = q - q^{-1}$, and at $q = 1$ the braid is the exchange of two strands. The name *$q$-Toffoli braid* refers to the labels only.
 
 **Three Planck steps.**
-The $3$-strand braid contains $\binom{3}{2} = 3$ crossings, one for each pair of strands. With one crossing per step it takes exactly **$3$ Planck steps**.
+The $3$-strand braid contains $\binom{3}{2} = 3$ crossings, one for each pair of strands. Counting one crossing for each step, it takes **$3$ Planck steps**, which is $3\hbar_q = 3/t_P$ of a circuit.
 
-| Epoch | $q$ | $t_P(q)$ | Braid ($3$ steps) | $P_{7,6}$ |
+| Epoch | $q$ | Steps in a circuit $t_P(q)$ | Braid ($3$ steps), in circuits | $P_{7,6}$ |
 |-------|:---:|:---------:|:-------------------:|:---------:|
-| Big Bang | $\to \infty$ | $\to 1$ | $3$ units | $\to -\infty$ |
-| Physical | $q_0$ | $10.11$ | $30.3$ units | $-0.1438$ |
-| Classical | $\to 1$ | $\to \infty$ | $\infty$ | $0$ |
+| Big Bang | $\to \infty$ | $\to 1$ | $\to 3$ | $\to -\infty$ |
+| Physical | $q_0$ | $\approx 10.09$ | $\approx 0.297$ | $-0.1438$ |
+| Classical | $\to 1$ | $\to \infty$ | $\to 0$ | $0$ |
 
-At the Big Bang, each Planck step equals one unit of time and the braid takes the shortest possible time. Near the :refterm[classical limit]{#classical-limit-functor} the Planck step diverges, and all flip amplitudes vanish with $q - 1$.
+At the Big Bang each step is a whole circuit. Near the :refterm[classical limit]{#classical-limit-functor} the braid covers a vanishing part of a circuit, and all flip amplitudes vanish with $q - 1$.
 
 **Factor anatomy.**
 With Markov parameter $z = q^3/(q^2+1)$,

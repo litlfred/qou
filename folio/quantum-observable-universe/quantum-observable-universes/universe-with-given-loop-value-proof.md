@@ -42,19 +42,19 @@ The $i \circ D$ are again a basis of a module of morphisms of $\mathcal{T}$. So 
 
 **Step 6: item 1, the Hopf–Haar object and the adjoint object.** All structure maps of $(0, A)$ are those of $A$, with a structure isomorphism of the unit object $0$ in front. The equations between them are pairs of an equation between structure isomorphisms of $0$, which holds by coherence, and the equation for $A$. In $\mathcal{T}$ the crossing of $0$ with $0$ is the identity, so the equations for the antipode hold too. By Step 5 every endomorphism of $(0, A)$ comes from one of $A$, so the left and the right trace of every endomorphism agree. Also $\operatorname{End}(0, \mathbf{1}) = \operatorname{End}_{\mathcal{D}}(\mathbf{1}) = R$. The multiplication of $(0, A)$ has a kernel by Step 4.
 
-The inclusion of $(0, \mathrm{Ad}(A))$ into $(0, A)$ is a monomorphism by Step 4. It is not zero, and its composition with the counit is zero, by Step 5. The maps from the unit object to $(0, \mathrm{Ad}(A))$ are those from $\mathbf{1}$ to $\mathrm{Ad}(A)$, so they are zero. This is observability (a).
+The inclusion of $(0, \mathrm{Ad}(A))$ into $(0, A)$ is a monomorphism by Step 4. It is not zero, and its composition with the counit is zero, by Step 5. The maps from the unit object to $(0, \mathrm{Ad}(A))$ are those from $\mathbf{1}$ to $\mathrm{Ad}(A)$, so they are zero. This is axiom N1. The module $P(0, A) = \rho(0) \otimes_R \tau(A) \cong \tau(A)$ carries the pairing of $A$, so its left radical is zero, which is axiom W1.
 
 **Step 7: item 1, the fundamental object.** The cap gives a morphism $\epsilon \colon V_{\mathrm f} \otimes V_{\mathrm f} \to \mathbf{1}$ and the cup a morphism $\eta$ in the other direction, and they satisfy both snake identities. One takes $\Lambda^2 V_{\mathrm f} = \mathbf{1}$ with the quotient map $\epsilon$. By (2) and Step 1,
 $$
   \epsilon \circ \beta_{V_{\mathrm f},V_{\mathrm f}} = -s^{-1}\,\epsilon, \qquad \theta_{V_{\mathrm f}} = s \cdot \mathrm{id}, \qquad s = a^3 .
 $$
-This is the condition on the exterior square.
+This is axiom W2.
 
 The module $P(V_{\mathrm f}) = R^2 \otimes_R \tau(\mathbf{1})$ is free of rank two. In a basis $e_0, e_1$ of it let $\eta(1) = \sum c_{ij}\,e_i \otimes e_j$. The snake identity says
 $$
   \sum_j c_{ij}\,\epsilon(e_j \otimes e_k) = \begin{cases} 1 & \text{if } i = k, \\ 0 & \text{if } i \neq k. \end{cases} \tag{4}
 $$
-For $i = k$ this shows that $P(\epsilon)$ is surjective. Since $P$ is faithful, $\epsilon$ is an epimorphism. Equation (4) also shows that $\eta(1)$ is non-degenerate. So the vacuum algebra of $P(V_{\mathrm f})$ is [Noetherian](#prop:transcription-fibre-rank-two), if $R$ is Noetherian. But $R$ is the quotient of the vacuum algebra of $Q$ by the elements of positive degree, and that algebra is Noetherian. So $R$ is Noetherian. This is observability (b), and item 1 is proved.
+For $i = k$ this shows that $P(\epsilon)$ is surjective. Since $P$ is faithful, $\epsilon$ is an epimorphism. Equation (4) also shows that $\eta(1)$ is non-degenerate. So the vacuum algebra of $P(V_{\mathrm f})$ is [Noetherian](#prop:transcription-fibre-rank-two), if $R$ is Noetherian. But $R$ is the quotient of the vacuum algebra of $Q$ by the elements of positive degree, and that algebra is Noetherian. So $R$ is Noetherian. This is axiom N0, and item 1 is proved.
 
 **Step 8: items 2, 3 and 4.** The rank and the twist were found in Step 7. The loop $\epsilon \circ \eta$ is $\cap \circ \cup = \delta$.
 
@@ -62,4 +62,4 @@ By (1), the difference of the two crossings of a strand in $\mathcal{T}$ is $(a 
 
 Finally $\delta^2 - 4 = (a^2 + a^{-2})^2 - 4 = (a^2 - a^{-2})^2 = a^{-4}(a^4 - 1)^2$. A product is not a zero divisor exactly if none of its factors is one. This is item 4.
 
-**The example.** For $R = \mathbb{Q}$ and $q = 2$ the conditions of the [existence proposition](#prop:quantum-observable-universe-exists) hold: $2^k \neq 1$ for $k \ge 2$, and $2 - \frac12$ and $6$ are invertible. For $a = 2$ one has $\delta = -(4 + \frac14) = -\frac{17}{4}$ and $\delta^2 - 4 = \frac{289}{16} - 4 = \frac{225}{16}$.
+**The example.** For $R = \mathbb{Q}$ and $q = 2$ the conditions of the [existence proposition](#prop:quantum-observable-universe-exists) hold: $\mathbb{Q}$ is Noetherian and $2^2 \neq 1$. For $a = 2$ one has $\delta = -(4 + \frac14) = -\frac{17}{4}$ and $\delta^2 - 4 = \frac{289}{16} - 4 = \frac{225}{16}$.

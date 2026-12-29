@@ -41,6 +41,38 @@
         "reviewed_tree": "8921b42d51e3bb4c4a5fcd5d4e8742d082301c48",
         "evidence": "CompactQuantumMetrics/OqSU2ObservableUniverse.lean comodule_universe, qouModel, qouModelRat; OqSU2QuantumUniverse.lean quModel",
         "notes": "Items 1 and 2, omega and the twist s^3 match the fields of the two model structures; the proof steps are the Lean lemmas."
+      },
+      {
+        "field_hash": {
+          "md": "57b0f3e94733",
+          "ts": "fbb78f8c83a9",
+          "lean": "f8a10e13b1ab",
+          "lean_statement": "4430dba43613"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. The only change is the name of a cited axiom of def:quantum-observable-universe. (axiom 3 is now the measurability condition, in a remark). Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "cb99487ddc0d",
+          "ts": "fbb78f8c83a9",
+          "lean": "f8a10e13b1ab",
+          "lean_statement": "4430dba43613"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The named conditions became axioms N0, N1 and W0 to W3. Chirality (W3) is now part of the statement; it was already proved in the narrative and is a field of QOUModel, which the Lean qouModel provides. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
       }
     ]
   }

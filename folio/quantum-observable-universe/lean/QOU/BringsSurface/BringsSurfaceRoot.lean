@@ -85,30 +85,30 @@ structure LagrangeResolvents where
 /-! ## §3  Color Tube Coordinates -/
 
 /-- **Color tube coordinates**: the decomposition of Bring's surface
-    coordinates into spacetime `(x₀, x₁)` and chiral `(x₂, x₃, x₄)`
+    coordinates into pair coordinates `(x₀, x₁)` and chiral `(x₂, x₃, x₄)`
     degrees of freedom.
 
-    The projective ratio `z = x₀/x₁ ∈ CP¹` parametrises the spacetime base.
+    The projective ratio `z = x₀/x₁ ∈ CP¹` parametrises the base.
 
     LaTeX: `\label{def:color-tube-coordinates}` -/
 structure ColorTubeCoordinates where
-  /-- Spacetime coordinate `z = x₀/x₁`. -/
+  /-- Pair ratio `z = x₀/x₁`. -/
   z : ℂ
   /-- Chiral coordinates `(x₂, x₃, x₄)`. -/
   chiral : Fin 3 → ℂ
 
-/-- **Color tube fibers**: the chiral fiber at a given spacetime point,
+/-- **Color tube fibers**: the chiral fiber at a given base point,
     consisting of the three roots of the chiral cubic constraint.
 
     LaTeX: `\label{def:color-tube-fibers}` -/
 structure ColorTubeFiber where
-  /-- The spacetime base point. -/
+  /-- The base point. -/
   base : ℂ
   /-- The three chiral roots at this point. -/
   roots : Fin 3 → ℂ
 
-/-- **Observed spacetime value**: the projection from the full Bring's
-    surface data to the spacetime base CP¹.
+/-- **Observed pair ratio**: the projection from the full Bring's
+    surface data to the base CP¹.
 
     LaTeX: `\label{def:observed-value}` -/
 def observedValue (ct : ColorTubeCoordinates) : ℂ := ct.z

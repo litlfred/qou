@@ -312,6 +312,7 @@ theorem mulVec_smul' {R : Type*} [CommRing R] (g : SL2 R) (c : R) (v : Fin 2 →
 theorem signScalar_comm {R : Type*} [CommRing R] (u : ℤˣ) (g : SL2 R) :
     signScalar R u * g = g * signScalar R u := by
   ext i j
+  change ((signScalar R u).1 * g.1) i j = (g.1 * (signScalar R u).1) i j
   fin_cases i <;> fin_cases j <;> simp [signScalar, slMk, mul_apply, Fin.sum_univ_two, mul_comm]
 
 theorem signScalar_inv {R : Type*} [CommRing R] (u : ℤˣ) :
@@ -321,6 +322,7 @@ theorem signScalar_inv {R : Type*} [CommRing R] (u : ℤˣ) :
     rw [← Int.cast_mul, ← Units.val_mul, Int.units_mul_self]
     simp
   ext i j
+  change ((signScalar R u).1 * (signScalar R u).1) i j = (1 : SL2 R).1 i j
   fin_cases i <;> fin_cases j <;> simp [signScalar, slMk, mul_apply, Fin.sum_univ_two, this]
 
 theorem area_mulVec {R : Type*} [CommRing R] (g : SL2 R) (v w : Fin 2 → R) :

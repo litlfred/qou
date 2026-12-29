@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-trace-fixing-symmetric-group-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:trace-fixing-symmetric-group-action",
+  "kind": "proposition",
+  "title": "Symmetric groups act on $H_n(q)$ and fix the Markov trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-trace-fixing-symmetric-group-action"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "markov-trace",
+    "symmetric-group"
+  ],
+  "leanRef": "qou:QOU.Observations.TraceFixingAction.exists_traceFixing_action",
+  "text": "trace-fixing-symmetric-group-action.md",
+  "leanSource": "trace-fixing-symmetric-group-action.lean",
+  "provenance": "authored"
+}

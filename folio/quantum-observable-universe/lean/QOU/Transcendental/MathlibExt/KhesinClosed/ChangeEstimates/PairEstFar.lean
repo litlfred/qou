@@ -46,12 +46,12 @@ lemma pairEst_far {f : V → W} {x y : V} (hx : ContDiffAt ℝ 2 f x) (hy : Cont
   refine ⟨A + B + C + D, ?_⟩
   filter_upwards [q1, q2, q3, q4, hd.norm.eventually_ne hn] with p h1 h2 h3 h4 h5
   have h6 : 0 < ‖p.1 - p.2‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm h5)
-  simp only [Pi.div_apply] at h1 h3 h4
+  simp only [Pi.div_apply, Pi.pow_apply] at h1 h3 h4
   rw [div_le_iff₀ h6] at h1 h3
-  rw [div_le_iff₀ (by positivity)] at h4
+  rw [div_le_iff₀ (pow_pos h6 2)] at h4
   exact ⟨h1.trans (mul_le_mul_of_nonneg_right (by linarith) h6.le), h2.trans (by linarith),
     h3.trans (mul_le_mul_of_nonneg_right (by linarith) h6.le),
-    h4.trans (mul_le_mul_of_nonneg_right (by linarith) (by positivity))⟩
+    h4.trans (mul_le_mul_of_nonneg_right (by linarith) (pow_pos h6 2).le)⟩
 
 end compact
 

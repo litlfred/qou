@@ -1,4 +1,5 @@
 {
+ "scriptFile": "gibbs_level_average_probe.py",
  "bulk_values": {
   "P": "0.5",
   "L1": "0.5",

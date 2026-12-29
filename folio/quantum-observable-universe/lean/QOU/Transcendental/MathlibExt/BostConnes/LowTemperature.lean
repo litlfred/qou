@@ -215,7 +215,7 @@ theorem roughInd_eq_one {N n : ℕ} {x : ℤ} (h : roughInd N n x ≠ 0) :
 /-- At most one of these indicators is nonzero at a given integer. -/
 theorem sum_roughInd {M N : ℕ} (hMN : M < N) (x : ℤ) :
     (∑ n ∈ Finset.range M, roughInd N n) x = 0 ∨ (∑ n ∈ Finset.range M, roughInd N n) x = 1 := by
-  rw [sum_apply]
+  rw [PerR.sum_apply]
   by_cases hx : ∃ n ∈ Finset.range M, roughInd N n x ≠ 0
   · obtain ⟨n, hn, hnx⟩ := hx
     obtain ⟨h1, y, hy, hy'⟩ := roughInd_eq_one hnx
@@ -260,7 +260,7 @@ theorem norm_sub_sum_le (hF : IsState F) (hs : Scales β F) {h : Per} {C : ℝ} 
   have e4 : F h - F (h * K) = F (h * (1 - K)) := by rw [← map_sub]; congr 1; ring
   rw [← e2, e4]
   refine (norm_le_of_le hF.nonneg (k := (C : ℂ) • (1 - K)) fun x => ?_).trans_eq ?_
-  · rw [mul_apply, smul_apply, sub_apply, one_apply, norm_mul]
+  · rw [mul_apply, PerR.smul_apply, PerR.sub_apply, one_apply, norm_mul]
     rcases hK x with h0 | h1
     · rw [h0, sub_zero, norm_one, mul_one, mul_one]; exact_mod_cast hC x
     · rw [h1, sub_self, norm_zero, mul_zero, mul_zero, Complex.ofReal_zero]
@@ -330,7 +330,7 @@ theorem exists_eq_gibbs (hβ : 1 < β) (hF : IsState F) (hs : Scales β F) :
         filter_upwards [hU (eventually_gt_atTop p)] with N hN
         have : mult p * h * cop N.primesBelow = 0 := by
           ext x
-          rw [mul_apply, mul_apply, mult_apply hp.pos, zero_apply]
+          rw [mul_apply, mul_apply, mult_apply hp.pos, PerR.zero_apply]
           by_cases hx : (p : ℤ) ∣ x
           · have h0 : cop N.primesBelow x = 0 := by
               rw [cop_apply (hP N), if_neg]

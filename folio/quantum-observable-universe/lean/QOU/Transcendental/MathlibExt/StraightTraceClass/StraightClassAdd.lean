@@ -29,7 +29,8 @@ theorem straightClass_add (hA : Convex ℝ (squares A)) (f : Γ →* Aˣ) {p : �
   have e (l : List Γ) : listIntegral hA p (invForm (β + β')) (l.map (orbitPt f)) =
       listIntegral hA p (invForm β) (l.map (orbitPt f)) + listIntegral hA p (invForm β') (l.map (orbitPt f)) := by
     have : invForm (β + β') = invForm β + invForm β' := congrArg Subtype.val (map_add (invariantForms p).symm β β')
-    rw [this, listIntegral_add]
+    rw [this]
+    exact listIntegral_add _ _ _ _ _
   simp only [value, Finsupp.linearCombination_apply, e, smul_add]
   exact Finsupp.sum_add
 

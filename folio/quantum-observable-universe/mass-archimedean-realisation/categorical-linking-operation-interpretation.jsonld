@@ -12,11 +12,11 @@
   ],
   "label": "rem:categorical-linking-operation-interpretation",
   "kind": "remark",
-  "title": "Proof scope of Property 1: linearity is a generic categorical fact",
+  "title": "Which properties of the linking operation are general",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-categorical-linking-operation"
+    "papers/quantum-observable-universe/blocks/prop-categorical-linking-operation"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-categorical-linking-operation",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-linking-operation",
   "text": "categorical-linking-operation-interpretation.md",
   "provenance": "authored"
 }

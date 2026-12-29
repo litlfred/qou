@@ -3,6 +3,8 @@ import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 import MathlibExt.DualQuasiBialgebra.Split
 import MathlibExt.DualizableFibre
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The aether is a union of levels, and each level has a dual
 
@@ -60,7 +62,7 @@ theorem exists_tpow (l : List (OqSU2 R q)) (hl : ∀ g ∈ l, g ∈ oqGenerators
   choose f hf using h'
   refine ⟨fun k => (f k).1, fun k => (f k).2, ?_⟩
   simp only [tpow, hf]
-  exact congrArg List.prod (List.ofFn_getElem (l := l)).symm
+  exact congrArg List.prod (List.ofFn_getElem (xs := l)).symm
 
 /-- A submodule that contains the coefficients of the tensor powers up to `n` contains `F_n`. -/
 theorem wordFiltration_le {n : ℕ} {P : Submodule R (OqSU2 R q)} (h : ∀ k ≤ n, ∀ v w, tpow (fund q) k v w ∈ P) :

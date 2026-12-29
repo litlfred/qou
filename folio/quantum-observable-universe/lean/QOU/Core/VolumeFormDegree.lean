@@ -64,7 +64,7 @@ alternating cube is one-dimensional exactly at rank `3`.
   formalised — Mathlib has no exterior-power-of-an-object API to state it
   against.  Every declaration below is about `Nat.choose`, and none of them
   silently upgrades to an object-level claim.
-* anything about **which** degree the axioms supply.  Condition 5 of
+* anything about **which** degree the axioms supply.  Axiom W2 of
   `def:quantum-observable-universe` names `Λ²`.  Whether axioms 1–4 supply a
   second volume form of another degree — the natural candidate being the
   measurability axiom's `c₁(Ad(A)) = 0`, which in the usual reading *is* the
@@ -114,8 +114,7 @@ theorem choose_eq_one_iff (n k : ℕ) : n.choose k = 1 ↔ k = 0 ∨ k = n := by
           exact absurd h (by norm_num)
         -- Absorption: `(m+1) · C(m, j) = C(m+1, j+1) · (j+1)`, and the right
         -- factor `C(m+1, j+1)` is the `1` we are assuming.
-        have habs := Nat.succ_mul_choose_eq m j
-        simp only [Nat.succ_eq_add_one] at habs
+        have habs := Nat.add_one_mul_choose_eq m j
         rw [h, one_mul] at habs
         have hpos : 0 < m.choose j := Nat.choose_pos (by omega)
         have hge : m + 1 ≤ j + 1 := by

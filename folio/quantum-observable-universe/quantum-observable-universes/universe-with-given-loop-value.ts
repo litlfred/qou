@@ -17,6 +17,7 @@ export default theorem({
   cites: ["kauffman1987", "joyal1993"],
   tags: ["existence", "quantum-observable-universe", "temperley-lieb", "loop-value", "fundamental-object"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-28", body: "The Lean theorem and its example are about QOU.QuantumObservableUniverse, the structure for universes of finite rank with a Frobenius form. In Lean the example starts from the matrix model `QFaithfulWitness.qFaithfulQOU`; the page starts from the model of prop:quantum-observable-universe-exists, whose Hopf–Haar object has an invariant integral. The loop value depends only on a. The transfer of the invariant integral to the new universe is argued in Step 6 and is not stated in Lean." },
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.QuantumObservableUniverses.universe_with_given_loop_value_items. Axioms propext, Classical.choice, Quot.sound at most. Issue #21160." },
     {
       kind: "status",

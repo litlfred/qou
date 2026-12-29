@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Analysis.LocallyConvex.HahnBanach
 import QOU.Transcendental.MathlibExt.ConstantRank.ContinuousAtCompProd
 
 /-!
@@ -37,7 +39,7 @@ theorem exists_compact_interior_image_eq_empty {f : V → E} {a : V} (hf : ContD
   let g : V → R × N := fun b => (P (f b), q b)
   let g' : V → V →L[ℝ] R × N := fun b => (P.comp (fderiv ℝ f b)).prod q
   have hf1 : ∀ᶠ b in 𝓝 a, DifferentiableAt ℝ f b :=
-    (hf.eventually (by simp)).mono fun b hb => hb.differentiableAt le_rfl
+    (hf.eventually (by simp)).mono fun b hb => hb.differentiableAt one_ne_zero
   have hg' : ∀ᶠ b in 𝓝 a, HasFDerivAt g (g' b) b := hf1.mono fun b hb =>
     (P.hasFDerivAt.comp b hb.hasFDerivAt).prodMk q.hasFDerivAt
   have hinj : Function.Injective (g' a) := (injective_iff_map_eq_zero _).mpr fun v hv => by
@@ -54,12 +56,12 @@ theorem exists_compact_interior_image_eq_empty {f : V → E} {a : V} (hf : ContD
   have he : (e : V →L[ℝ] R × N) = g' a := ContinuousLinearMap.ext fun v => rfl
   have hstrict : HasStrictFDerivAt g (e : V →L[ℝ] R × N) a := by
     rw [he]
-    exact (P.hasStrictFDerivAt.comp a (hf.hasStrictFDerivAt le_rfl)).prodMk q.hasStrictFDerivAt
+    exact (P.hasStrictFDerivAt.comp a (hf.hasStrictFDerivAt one_ne_zero)).prodMk q.hasStrictFDerivAt
   let Φ := hstrict.toOpenPartialHomeomorph g
   have hΦa : a ∈ Φ.source := hstrict.mem_toOpenPartialHomeomorph_source
   have hΦ : ∀ b, Φ b = g b := fun b => rfl
   have hcont : ContinuousAt g' a :=
-    continuousAt_comp_prod P q (hf.fderiv_right (m := 0) le_rfl).continuousAt
+    continuousAt_comp_prod P q (ContDiffAt.fderiv_right (m := 0) hf (by simp)).continuousAt
   have hequiv : ∀ᶠ b in 𝓝 a, ∃ u : V ≃L[ℝ] R × N, (u : V →L[ℝ] R × N) = g' b :=
     hcont.eventually (by rw [← he]; exact ContinuousLinearEquiv.nhds e)
   -- a ball in the chart where everything holds

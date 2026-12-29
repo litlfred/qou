@@ -171,7 +171,7 @@ theorem tetrahedron_edge_q_weyl_bridge_complete :
         (X : PowerSeries ℤ) ^ N ∣ (pN N n + seqZinv (bDeltaN N) n - bDeltaN N n)) ∧
       (∀ n : ℕ, T n + seqZinv bDeltaInf n - bDeltaInf n = 0) ∧
       (∀ (R : Type) [CommRing R] [Algebra ℚ R],
-        X * d⁄dX R (tetBulkDilog R) = tetBoundaryLog R)) ∧
+        X * d⁄dX (tetBulkDilog R) = tetBoundaryLog R)) ∧
     -- Item 4: Weyl monomial braiding, m × n Neumann–Zagier gluing, and m = n adjugate corollary
     ((∀ (n : ℕ) (R : Type) [CommRing R] (q : Rˣ) (a b a' b' : Fin n → ℤ),
         weylMonomial q a b * weylMonomial q a' b' =

@@ -6,6 +6,9 @@ import Mathlib.Topology.Homotopy.Path
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.UnitInterval
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Seifert–van Kampen theorem
 
@@ -47,12 +50,10 @@ variable {X : Type} [TopologicalSpace X]
 
 /-- The element of `π₁` represented by a loop. -/
 def ofLoop {Y : Type} [TopologicalSpace Y] {y : Y} (q : Path y y) : FundamentalGroup Y y :=
-  (Groupoid.isoEquivHom (FundamentalGroupoid.mk y) (FundamentalGroupoid.mk y)).symm ⟦q⟧
+  .of ⟦q⟧
 
 theorem ofLoop_trans {Y : Type} [TopologicalSpace Y] {y : Y} (p q : Path y y) :
-    ofLoop (p.trans q) = ofLoop q * ofLoop p := by
-  apply (Groupoid.isoEquivHom _ _).injective
-  simp only [ofLoop, Equiv.apply_symm_apply]
+    ofLoop (p.trans q) = ofLoop q * ofLoop p :=
   rfl
 
 theorem ofLoop_eq {Y : Type} [TopologicalSpace Y] {y : Y} {p q : Path y y}
@@ -61,20 +62,19 @@ theorem ofLoop_eq {Y : Type} [TopologicalSpace Y] {y : Y} {p q : Path y y}
 
 theorem ofLoop_surjective {Y : Type} [TopologicalSpace Y] {y : Y} (g : FundamentalGroup Y y) :
     ∃ q : Path y y, ofLoop q = g := by
-  obtain ⟨q, hq⟩ := Quotient.exists_rep
-    (Groupoid.isoEquivHom (FundamentalGroupoid.mk y) (FundamentalGroupoid.mk y) g)
-  exact ⟨q, by simp only [ofLoop]; erw [hq]; exact Equiv.symm_apply_apply _ g⟩
+  obtain ⟨q, hq⟩ := Quotient.exists_rep g.asHom
+  exact ⟨q, by show End.of ⟦q⟧ = g; erw [hq]⟩
 
 /-- The homomorphism of fundamental groups induced by a continuous map. -/
 def piMap {Y : Type} [TopologicalSpace Y] (f : C(X, Y)) (x : X) :
     FundamentalGroup X x →* FundamentalGroup Y (f x) :=
-  (FundamentalGroupoid.fundamentalGroupoidFunctor.map (TopCat.ofHom f)).mapAut
+  (FundamentalGroupoid.fundamentalGroupoidFunctor.map (TopCat.ofHom f)).mapEnd
     (FundamentalGroupoid.mk x)
 
 theorem piMap_ofLoop {Y : Type} [TopologicalSpace Y] (f : C(X, Y)) {x : X} (q : Path x x) :
     piMap f x (ofLoop q) = ofLoop (q.map f.continuous) := by
-  apply (Groupoid.isoEquivHom _ _).injective
-  simp only [ofLoop, Equiv.apply_symm_apply]
+  apply End.ext
+  try simp only [ofLoop, Equiv.apply_symm_apply]
   rfl
 
 /-- A path of `X` that stays in `S`, as a path of the subspace `S`. -/
@@ -118,7 +118,7 @@ theorem hq_eq {a b : Y} {p q : Path a b} (h : p.Homotopic q) : hq p = hq q := Qu
 paths `βa`, `βb`. -/
 def conjVal {y₀ : Y} (f : FundamentalGroup Y y₀ →* K) {a b : Y} (βa : Path y₀ a)
     (βb : Path y₀ b) (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) : K :=
-  f ((Groupoid.isoEquivHom _ _).symm (hq βa ≫ p ≫ Groupoid.inv (hq βb)))
+  f (End.of (hq βa ≫ p ≫ Groupoid.inv (hq βb)))
 
 theorem conjVal_comp {y₀ : Y} (f : FundamentalGroup Y y₀ →* K) {a b c : Y} (βa : Path y₀ a)
     (βb : Path y₀ b) (βc : Path y₀ c)
@@ -127,10 +127,10 @@ theorem conjVal_comp {y₀ : Y} (f : FundamentalGroup Y y₀ →* K) {a b c : Y}
     conjVal f βa βc (p ≫ q) = conjVal f βb βc q * conjVal f βa βb p := by
   simp only [conjVal, ← map_mul]
   congr 1
-  apply (Groupoid.isoEquivHom _ _).injective
-  simp only [Equiv.apply_symm_apply]
+  apply End.ext
+  try simp only [Equiv.apply_symm_apply]
   change _ = (_ ≫ _)
-  simp [Groupoid.isoEquivHom, Category.assoc]
+  simp [Category.assoc]
 
 theorem conjVal_id {y₀ : Y} (f : FundamentalGroup Y y₀ →* K) {a : Y} (βa : Path y₀ a) :
     conjVal f βa βa (𝟙 _) = 1 := by
@@ -141,8 +141,8 @@ theorem conjVal_refl_loop {y₀ : Y} (f : FundamentalGroup Y y₀ →* K) (q : P
     conjVal f (Path.refl y₀) (Path.refl y₀) (hq q) = f (ofLoop q) := by
   simp only [conjVal]
   congr 1
-  apply (Groupoid.isoEquivHom _ _).injective
-  simp only [ofLoop, Equiv.apply_symm_apply]
+  apply End.ext
+  try simp only [ofLoop, Equiv.apply_symm_apply]
   change hq (Path.refl y₀) ≫ hq q ≫ Groupoid.inv (𝟙 _) = hq q
   rw [Groupoid.inv_eq_inv, IsIso.inv_id]; erw [Category.id_comp, Category.comp_id]
 
@@ -161,8 +161,8 @@ theorem conjVal_map {Z : Type} [TopologicalSpace Z] (g : C(Y, Z)) {y₀ : Y}
       conjVal f (βa.map g.continuous) (βb.map g.continuous) (hq (p.map g.continuous)) := by
   simp only [conjVal, MonoidHom.comp_apply]
   congr 1
-  apply (Groupoid.isoEquivHom _ _).injective
-  simp only [Equiv.apply_symm_apply, piMap]
+  apply End.ext
+  try simp only [Equiv.apply_symm_apply, piMap]
   change ((FundamentalGroupoid.fundamentalGroupoidFunctor.map (TopCat.ofHom g)).map
     (hq βa ≫ hq p ≫ Groupoid.inv (hq βb))) = _
   rw [Functor.map_comp, Functor.map_comp, Groupoid.inv_eq_inv, Groupoid.inv_eq_inv,
@@ -970,8 +970,8 @@ variable {X : Type} [TopologicalSpace X] {C : Cover X}
 
 theorem trans_extend_le {a b e : X} (p : Path a b) (q : Path b e) {x : ℝ} (h0 : 0 ≤ x)
     (h : x ≤ 1 / 2) : (p.trans q).extend x = p.extend (2 * x) := by
-  rw [Path.extend_extends _ ⟨h0, by linarith⟩, Path.trans_apply, dif_pos h,
-    Path.extend_extends]
+  rw [Path.extend_apply _ ⟨h0, by linarith⟩, Path.trans_apply, dif_pos h,
+    Path.extend_apply]
 
 theorem trans_extend_ge {a b e : X} (p : Path a b) (q : Path b e) {x : ℝ} (h : 1 / 2 ≤ x)
     (h1 : x ≤ 1) : (p.trans q).extend x = q.extend (2 * x - 1) := by
@@ -980,8 +980,8 @@ theorem trans_extend_ge {a b e : X} (p : Path a b) (q : Path b e) {x : ℝ} (h :
     subst this
     rw [trans_extend_le p q (by norm_num) le_rfl]
     norm_num
-  · rw [Path.extend_extends _ ⟨by linarith, h1⟩, Path.trans_apply, dif_neg hx,
-      Path.extend_extends]
+  · rw [Path.extend_apply _ ⟨by linarith, h1⟩, Path.trans_apply, dif_neg hx,
+      Path.extend_apply]
 
 theorem seg_real (P Q : ℝ) (t : I) : Path.segment P Q t = P + t * (Q - P) := by
   simp only [Path.segment_apply, AffineMap.lineMap_apply, smul_eq_mul, vsub_eq_sub, vadd_eq_add]
@@ -1110,20 +1110,14 @@ variable {Y : Type} [TopologicalSpace Y] {K : Type} [Group K]
 theorem conjVal_loop {y₀ : Y} (f : FundamentalGroup Y y₀ →* K) (β : Path y₀ y₀)
     (p : FundamentalGroupoid.mk y₀ ⟶ FundamentalGroupoid.mk y₀) :
     conjVal f β β p = (f (ofLoop β))⁻¹ *
-      f ((Groupoid.isoEquivHom _ _).symm p) * f (ofLoop β) := by
+      f (End.of p) * f (ofLoop β) := by
   rw [← map_inv, ← map_mul, ← map_mul]
   unfold conjVal
   congr 1
-  apply (Groupoid.isoEquivHom _ _).injective
-  simp only [Equiv.apply_symm_apply]
-  change _ = (ofLoop β).hom ≫ ((Groupoid.isoEquivHom _ _).symm p).hom ≫ ((ofLoop β)⁻¹).hom
-  simp only [ofLoop, Groupoid.isoEquivHom, Equiv.coe_fn_symm_mk]
-  rfl
 
 /-- The hom of the element `ofLoop`. -/
 theorem ofLoop_hom {y₀ : Y} (q : Path y₀ y₀) :
-    Groupoid.isoEquivHom _ _ (ofLoop q) = hq q := by
-  simp only [ofLoop, Equiv.apply_symm_apply]; rfl
+    (ofLoop q).asHom = hq q := rfl
 
 /-- Groupoid triangle rule: no smallness needed. -/
 theorem hq_segment_trans {E : Type} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
@@ -1149,7 +1143,7 @@ theorem fine_one {a b : X} (p : Path a b) (c : Bool) (hp : ∀ t, p t ∈ C.W c)
   subst hi0
   have h0 : (0 : ℝ) ≤ r := by simpa [u] using hr.1
   have h1 : r ≤ 1 := by simpa [u] using hr.2
-  rw [Path.extend_extends _ ⟨h0, h1⟩]
+  rw [Path.extend_apply _ ⟨h0, h1⟩]
   exact hp _
 
 theorem pathVal_one {a b : X} (p : Path a b) (c : Bool) (hp : ∀ t, p t ∈ C.W c) :
@@ -1246,7 +1240,7 @@ def baseUV : Path (⟨C.x₀, C.x₀U, C.x₀V⟩ : (C.U ∩ C.V : Set X)) ⟨C.
 
 theorem fV_baseV : F.fV (ofLoop (baseV C)) = F.fU (ofLoop (baseU C)) := by
   have e := congrArg (fun g => g (ofLoop (baseUV C))) F.agree
-  simp only [MonoidHom.comp_apply] at e
+  (try simp only [MonoidHom.comp_apply] at e)
   erw [piMap_ofLoop, piMap_ofLoop] at e
   exact e.symm
 
@@ -1283,10 +1277,10 @@ theorem vanKampen : ∃! f : FundamentalGroup X C.x₀ →* K,
     rw [conjVal_loop] at e
     have hB : f' (ofLoop (C.base C.x₀)) = k := by
       have := congrArg (fun g => g (ofLoop (baseU C))) hU
-      simp only [MonoidHom.comp_apply] at this
+      (try simp only [MonoidHom.comp_apply] at this)
       erw [piMap_ofLoop] at this
       exact this
-    have hL : (Groupoid.isoEquivHom _ _).symm (hq ℓ) = ofLoop ℓ := rfl
+    have hL : End.of (hq ℓ) = ofLoop ℓ := rfl
     rw [hL, hB] at e
     rw [← e]
     group
@@ -1309,7 +1303,7 @@ theorem vanKampen : ∃! f : FundamentalGroup X C.x₀ →* K,
     exact pathVal_trans F ℓ ℓ' (N * M) hNM _ _ hc' hd'
   let w : Path.Homotopic.Quotient C.x₀ C.x₀ → K :=
     Quotient.lift v (fun ℓ ℓ' h => v_homotopic ℓ ℓ' h)
-  let φ : FundamentalGroup X C.x₀ → K := fun g => k * w (Groupoid.isoEquivHom _ _ g) * k⁻¹
+  let φ : FundamentalGroup X C.x₀ → K := fun g => k * w g.asHom * k⁻¹
   have φ_ofLoop : ∀ ℓ : Path C.x₀ C.x₀, φ (ofLoop ℓ) = k * v ℓ * k⁻¹ := by
     intro ℓ
     simp only [φ, ofLoop_hom]

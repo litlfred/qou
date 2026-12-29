@@ -29,7 +29,7 @@ theorem bilin_stabiliser {B : E6 →L[ℝ] E6 →L[ℝ] ℝ}
   have h0 (σ : Fin 7 → Fin 7) (ε : Fin 7 → ℝ) (h : ∀ k, σ k = 0 ↔ k = 0) (hε : ε 0 = 1) :
       perm7 σ ε e1 = e1 := (perm7_b7 ε h).trans (by rw [hε, one_smul]; rfl)
   refine ⟨B' (b7 1) (b7 1), B' (b7 1) (b7 2), fun v w => ?_⟩
-  have h2 := bilin_eq (isRegular_of_ne_zero two_ne_zero) (B := B')
+  have h2 := bilin_eq (IsRegular.of_ne_zero two_ne_zero) (B := B')
     (h1 form7_sgn7 (h0 _ _ (by simp) (by simp)))
     (h1 form7_quarter7 (h0 _ _ (by decide) (by simp)))
     (h1 form7_cycle7 (h0 _ _ (by decide) (by simp))) (ins_zero v) (ins_zero w)

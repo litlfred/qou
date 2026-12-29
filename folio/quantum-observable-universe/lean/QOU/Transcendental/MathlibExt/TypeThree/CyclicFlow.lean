@@ -244,7 +244,7 @@ theorem exists_modularFlow (hβ : 0 < β) (h0 : ∀ x, σ 0 x = x) (hadd : ∀ s
         have e3 : ‖π (a W n) ω‖ ≤ ‖(W : K →L[ℂ] K) ω‖ + 1 := by
           have : π (a W n) ω = (W : K →L[ℂ] K) ω - ((W : K →L[ℂ] K) ω - π (a W n) ω) := by abel
           rw [this]
-          exact (norm_sub_le _ _).trans (add_le_add_left ((ha W n).le.trans e1) _)
+          exact (norm_sub_le _ _).trans (add_le_add_right ((ha W n).le.trans e1) _)
         rw [e2]
         refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
         · rw [norm_neg]

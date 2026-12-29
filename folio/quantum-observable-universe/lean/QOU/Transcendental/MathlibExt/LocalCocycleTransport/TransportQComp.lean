@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.TransportSymm
 import Mathlib.Topology.FiberBundle.Basic
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Tactic.Group
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
@@ -27,10 +27,10 @@ variable {X : Type*} [TopologicalSpace X] {G : Type*} [Group G] (C : LocalCocycl
 
 theorem transportQ_comp {x y z : X} (p : Path.Homotopic.Quotient x y)
     (q : Path.Homotopic.Quotient y z) :
-    C.transportQ (p.comp q) = C.transportQ p * C.transportQ q := by
+    C.transportQ (p.trans q) = C.transportQ p * C.transportQ q := by
   induction p using Quotient.inductionOn
   induction q using Quotient.inductionOn
-  rw [← Path.Homotopic.comp_lift, transportQ_mk, transportQ_mk, transportQ_mk, transport_trans]
+  exact C.transport_trans _ _
 
 /-! ### Gauge between two cocycles with conjugate monodromy
 

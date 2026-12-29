@@ -28,7 +28,7 @@ theorem edgeValue_eq {c : A → A → ℂ} {F : A → ℝ → ℂ} {φ φ' : ℝ
     (hki : k' i = k i + n) (hkj : k' j = k j + n) (hsi : s' i = s i + r + 2 * ti) (hsj : s' j = s j + r + 2 * tj) :
     edgeValue c F φ' k' s' i j = edgeValue c F φ k s i j := by
   have hd : ∀ {k : ℝ → ℂ}, ContDiffOn ℝ 1 k W → ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt k (deriv k t) t :=
-    fun hk t ht => ((hk.contDiffAt (hW.mem_nhds (hS ht))).differentiableAt le_rfl).hasDerivAt
+    fun hk t ht => ((hk.contDiffAt (hW.mem_nhds (hS ht))).differentiableAt one_ne_zero).hasDerivAt
   have hdc : ∀ {k : ℝ → ℂ}, ContDiffOn ℝ 1 k W → ContinuousOn (deriv k) (Icc 0 1) := fun hk => (hk.continuousOn_deriv_of_isOpen hW le_rfl).mono hS
   have hu : uIcc (0 : ℝ) 1 = Icc 0 1 := uIcc_of_le zero_le_one
   have e1 : ∫ t in (0 : ℝ)..1, theta φ' (F i) t = (∫ t in (0 : ℝ)..1, theta φ (F i) t) + n * (Real.pi * Complex.I) / 2 * (F i 1 - F i 0) := by

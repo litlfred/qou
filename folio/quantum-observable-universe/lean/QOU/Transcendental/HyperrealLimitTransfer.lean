@@ -118,16 +118,18 @@ No `SurrealField`, no `birthday`, no instance, no conjecture class.  This sectio
 the mathematics bean `hypr` was after. -/
 
 /-- The ω-evaluation of a convergent sequence has the limit as its standard part —
-in Mathlib's `IsSt` form. -/
+in Mathlib's `Hyperreal.Tendsto` form (`x.Tendsto (𝓝 r)`, which replaced
+`Hyperreal.IsSt x r` in Mathlib v4.35). -/
 theorem isSt_ofSeq_of_tendstoReal {a : ℕ → ℝ} {L : ℝ} (h : TendstoReal a L) :
-    Hyperreal.IsSt (Hyperreal.ofSeq a) L :=
-  Hyperreal.isSt_of_tendsto (tendsto_atTop_of_tendstoReal h)
+    (Hyperreal.ofSeq a).Tendsto (nhds L) :=
+  Hyperreal.tendsto_ofSeq.2 ((tendsto_atTop_of_tendstoReal h).mono_left Nat.hyperfilter_le_atTop)
 
 /-- **Limits are computed by `st ∘ ofSeq`.**  The unconditional `ℝ*` form of
 `standardPart_evalOmega_of_tendstoReal`. -/
 theorem st_ofSeq_of_tendstoReal {a : ℕ → ℝ} {L : ℝ} (h : TendstoReal a L) :
-    Hyperreal.st (Hyperreal.ofSeq a) = L :=
-  (isSt_ofSeq_of_tendstoReal h).st_eq
+    ArchimedeanClass.stdPart (Hyperreal.ofSeq a) = L :=
+  Hyperreal.stdPart_of_tendsto (Hyperreal.tendsto_ofSeq.2
+    ((tendsto_atTop_of_tendstoReal h).mono_left Nat.hyperfilter_le_atTop))
 
 /-- **Eventual domination transfers to the hyperreal order.**  This is the one step
 that uses `Nat.hyperfilter_le_atTop`, and it uses it in the *only* direction that is
@@ -148,9 +150,17 @@ inequality" round trip, with no conjecture class in the statement.
 compatible with `L = M`, which is why only `≤` survives.) -/
 theorem tendstoReal_le_of_eventuallyLE' {a b : ℕ → ℝ} {L M : ℝ}
     (ha : TendstoReal a L) (hb : TendstoReal b M) (hab : EventuallyLE a b) :
-    L ≤ M :=
-  (isSt_ofSeq_of_tendstoReal ha).le (isSt_ofSeq_of_tendstoReal hb)
-    (ofSeq_le_ofSeq_of_eventuallyLE hab)
+    L ≤ M := by
+  have hx := Hyperreal.tendsto_iff_forall.1 (isSt_ofSeq_of_tendstoReal ha)
+  have hy := Hyperreal.tendsto_iff_forall.1 (isSt_ofSeq_of_tendstoReal hb)
+  have hxy := ofSeq_le_ofSeq_of_eventuallyLE hab
+  by_contra hlt
+  push_neg at hlt
+  obtain ⟨s, hMs, hsL⟩ := exists_between hlt
+  obtain ⟨t, hst, htL⟩ := exists_between hsL
+  have h1 := hx.1 t htL
+  have h2 := hy.2 s hMs
+  exact absurd (Hyperreal.coe_lt_coe.2 hst) (not_lt.2 (h1.trans (hxy.trans h2)))
 
 /-! ## §2 — the birthday axioms admit a two-valued model
 
@@ -178,7 +188,7 @@ theorem flatBirthday_omega_lt_omega0 :
   exact Ordinal.one_lt_omega0
 
 theorem omega_gt_natCast (n : ℕ) : (n : ℝ*) < Hyperreal.omega := by
-  have h : ((n : ℝ) : ℝ*) < Hyperreal.omega := Hyperreal.infinitePos_omega (n : ℝ)
+  have h : ((n : ℝ) : ℝ*) < Hyperreal.omega := Hyperreal.coe_lt_omega (n : ℝ)
   exact_mod_cast h
 
 /-- **`ℝ*` is a `SurrealBase`.**  An ordered field extending `ℝ` with `ω` above every
@@ -218,13 +228,31 @@ carrier that is not. -/
 
 section LocalWitness
 
-/-- `IsClose` at `ℝ*` is exactly Mathlib's `IsSt`.  This is the bridge lemma, and it
-is the reason §3 is cheap: `IsInfinitesimal (x - ofReal r)` unfolds to
-`∀ ε > 0, |x - r| < ε`, which is `Hyperreal.isSt_iff_abs_sub_lt_delta`. -/
+/-- `IsClose` at `ℝ*` is exactly Mathlib's standard-part convergence `x.Tendsto (𝓝 r)`
+(formerly `Hyperreal.IsSt x r`).  This is the bridge lemma, and it is the reason §3 is
+cheap: `IsInfinitesimal (x - ofReal r)` unfolds to `∀ ε > 0, |x - r| < ε`. -/
 theorem isClose_iff_isSt (x : ℝ*) (r : ℝ) :
-    IsClose x (SurrealField.ofReal r) ↔ Hyperreal.IsSt x r := by
-  rw [Hyperreal.isSt_iff_abs_sub_lt_delta]
-  rfl
+    IsClose x (SurrealField.ofReal (K := ℝ*) r) ↔ x.Tendsto (nhds r) := by
+  show (∀ δ : ℝ, 0 < δ → |x - (r : ℝ*)| < (δ : ℝ*)) ↔ _
+  rw [Hyperreal.tendsto_iff_forall]
+  constructor
+  · intro h
+    refine ⟨fun s hs => ?_, fun s hs => ?_⟩
+    · have h1 := (abs_sub_lt_iff.1 (h (r - s) (by linarith))).2
+      rw [Hyperreal.coe_sub r s] at h1
+      linarith
+    · have h1 := (abs_sub_lt_iff.1 (h (s - r) (by linarith))).1
+      rw [Hyperreal.coe_sub s r] at h1
+      linarith
+  · rintro ⟨h1, h2⟩ δ hδ
+    rw [abs_sub_lt_iff]
+    have hu := h2 (r + δ / 2) (by linarith)
+    have hl := h1 (r - δ / 2) (by linarith)
+    have hu' : ((r + δ / 2 : ℝ) : ℝ*) < ((r + δ : ℝ) : ℝ*) := Hyperreal.coe_lt_coe.2 (by linarith)
+    have hl' : ((r - δ : ℝ) : ℝ*) < ((r - δ / 2 : ℝ) : ℝ*) := Hyperreal.coe_lt_coe.2 (by linarith)
+    rw [Hyperreal.coe_add r δ] at hu'
+    rw [Hyperreal.coe_sub r δ] at hl'
+    constructor <;> linarith
 
 /-- **`SurrealLimitTransfer ℝ*`.**  Since 2026-11-27 the class sits on the birthday-free
 `SurrealBase`, so this is an honest model of it at `ℝ*`; it says nothing about `𝐍𝐨`,

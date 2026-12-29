@@ -161,7 +161,7 @@ theorem mvPolynomial_raises (σ A : Type*) [DecidableEq σ] [CommRing A] :
     have h : MvPolynomial.aeval (fun _ : σ => (0 : A)) x = 0 := hx
     simpa using h
   rw [MvPolynomial.coe_basisMonomials] at ht
-  change MvPolynomial.coeff t (x * MvPolynomial.monomial s 1) ≠ 0 at ht
+  change (x * MvPolynomial.monomial s 1).coeff t ≠ 0 at ht
   rw [MvPolynomial.coeff_mul_monomial'] at ht
   split_ifs at ht with hst
   · rcases eq_or_ne t s with rfl | hne
@@ -169,7 +169,7 @@ theorem mvPolynomial_raises (σ A : Type*) [DecidableEq σ] [CommRing A] :
       exact absurd hx0 ht
     · obtain ⟨d, rfl⟩ := exists_add_of_le hst
       have hd : d ≠ 0 := fun h => hne (by simp [h])
-      rw [Finsupp.degree_add]
+      rw [map_add]
       exact Nat.lt_add_of_pos_right (Nat.pos_of_ne_zero fun h => hd ((Finsupp.degree_eq_zero_iff d).1 h))
   · exact absurd rfl ht
 

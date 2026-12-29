@@ -37,7 +37,7 @@ package, from the **Woronowicz left-covariant 3-dimensional calculus**:
 
 So the categorical layer supplies a contact form, a rank-2 distribution and a
 degree-3 volume form outright.  What it does *not* supply is a **complex** rank-3
-object — that remains `Λ³W ≅ 𝟙`, i.e. condition 5 at degree 3, which is bean
+object — that remains `Λ³W ≅ 𝟙`, i.e. axiom W2 at degree 3, which is bean
 `qou-j3w6` and the author's.
 
 ## The obstruction this file proves, and it is stronger than the geometric one
@@ -96,7 +96,7 @@ calculus/manifold dimension dictionary.
   `[schmudgen-schuler1995]`), cited rather than formalised here.
 * that a contact distribution *must* carry a compatible complex structure, or
   anything about Frobenius–Schur type.  That is `ContactDistributionRank`.
-* which degree condition 5 should carry.  `qou-j3w6`, the author's.
+* which degree axiom W2 should carry.  `qou-j3w6`, the author's.
 
 Base ring: none — integer arithmetic (§7c: no `ℝ`, no ring at all).
 -/

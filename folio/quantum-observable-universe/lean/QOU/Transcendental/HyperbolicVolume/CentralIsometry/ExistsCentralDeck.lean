@@ -28,7 +28,7 @@ theorem exists_central_deck {X : Type*} [TopologicalSpace X] {q : H3 → X} (hq 
     obtain ⟨e⟩ := ContractibleSpace.hequiv_unit' (X := ℝ)
     obtain ⟨e'⟩ := ContractibleSpace.hequiv_unit' (X := H3)
     exact ⟨(e.prodCongr e').trans (Homeomorph.prodPUnit Unit).toHomotopyEquiv⟩⟩
-  haveI : LocPathConnectedSpace (ℝ × H3) :=
+  haveI : LocallyPathConnectedSpace (ℝ × H3) :=
     (Topology.IsOpenEmbedding.id.prodMap H3.isOpenEmbedding_coords).locPathConnectedSpace
   obtain ⟨G, ⟨hG0, hG⟩, -⟩ := hq.cov.existsUnique_continuousMap_lifts
     ⟨fun p : ℝ × H3 => Φ p.1 (q p.2), hΦ.comp (continuous_fst.prodMk (hq.cov.continuous.comp continuous_snd))⟩

@@ -32,7 +32,7 @@ open Finset Polynomial
 /-- Adding antidiagonal `m` to `stair m` adds `(m + 1) m` to `N`. -/
 theorem N_stair_succ (m : ℕ) : N (stair (m + 1)) = N (stair m) + (m + 1) * m := by
   have hu : stair m ∪ antidiagonal m = stair (m + 1) := by
-    ext c; simp [mem_stair, mem_antidiagonal, val, Nat.lt_succ_iff_lt_or_eq]
+    ext c; simp [mem_stair, mem_antidiagonal, val, Nat.lt_succ_iff_lt_or_eq] <;> omega
   have := N_stair_union (m := m) (R := antidiagonal m) subset_rfl
   rw [hu] at this
   simpa using this

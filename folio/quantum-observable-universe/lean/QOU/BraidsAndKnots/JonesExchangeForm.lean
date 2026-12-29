@@ -197,7 +197,7 @@ theorem pairLink_fullTwist_pos {k : ℕ} {f : Fin (k + 2) → Fin 3} (h0 : 0 ∈
     rw [h, ha] at hb; exact absurd hb (by decide)
   obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.2 hne
   refine sum_pos' (fun _ _ => pairWeight_nonneg _ _) ⟨i, mem_univ i, ?_⟩
-  rw [hi, Equiv.Perm.apply_inv_self, hb]; decide
+  rw [hi, Equiv.Perm.inv_def, Equiv.apply_symm_apply, hb]; decide
 
 theorem moved_pow {m : ℕ} {b : Braid m} (hb : ∀ f, moved b f = f) (r : ℕ) (f : Fin (m + 1) → Fin 3) :
     moved (b ^ r) f = f := by

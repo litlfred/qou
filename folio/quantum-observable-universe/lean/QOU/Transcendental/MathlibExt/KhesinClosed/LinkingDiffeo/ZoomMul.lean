@@ -28,12 +28,12 @@ lemma zoom_mul {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) {x : E3} (hx : x ∈ W)
     have h2 : HasDerivAt (fun u : ℝ => p + (u * τ) • (x - p)) (τ • (x - p)) u := by
       simpa using (((hasDerivAt_id u).mul_const τ).smul_const (x - p)).const_add p
     have h3 := ((hφ.contDiffAt (hWo.mem_nhds (ray_mem hW hp hx (mul_mem_unit hu hτ)))
-      ).differentiableAt le_rfl).hasFDerivAt.comp_hasDerivAt u h2
-    simpa using h3
+      ).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt u h2
+    simpa [Function.comp_def] using h3
   have h4 : ContinuousOn (fun u : ℝ => τ • fderiv ℝ φ (p + (u * τ) • (x - p)) (x - p))
       (uIcc 0 1) := by
     rw [uIcc_of_le zero_le_one]
-    exact continuousOn_const.smul ((zoom_integrand hW hWo hφ hp).comp
+    exact continuousOn_const.fun_smul ((zoom_integrand hW hWo hφ hp).comp
       (f := fun u : ℝ => ((τ, x), u)) (by fun_prop) fun u hu => ⟨⟨hτ, hx⟩, hu⟩)
   have h5 := intervalIntegral.integral_eq_sub_of_hasDerivAt h1 h4.intervalIntegrable
   rw [intervalIntegral.integral_smul] at h5

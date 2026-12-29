@@ -28,7 +28,7 @@ abbrev MonomialBasis := List ℕ
 
 /-- Degree-lexicographic ordering on braid monomials:
     compare by length first, then lexicographically. -/
--- Ref: [leitner2026] §2/quantum-observable-universe (axiom 5)
+-- Ref: [leitner2026] §2/quantum-universe (axiom 1, temporal braiding)
 def degLex : MonomialBasis → MonomialBasis → Prop :=
   fun w w' =>
     w.length < w'.length ∨
@@ -106,7 +106,7 @@ private theorem degLexRList_wf : WellFounded degLexRList :=
     `w ↦ (w.length, w)` into `Prod.Lex Nat.lt degLexRList`; the length component
     is `Nat.lt` (well-founded) and the equal-length lex `degLexRList` is
     well-founded by `degLexRList_wf`. -/
--- Ref: [leitner2026] §2/quantum-observable-universe (axiom 5)
+-- Ref: [leitner2026] §2/quantum-universe (axiom 1, temporal braiding)
 -- Ref: [leitner2026] §3/ordering-jet-compatibility
 private theorem degLex_wf_unrestricted :
     WellFounded (fun (w w' : MonomialBasis) => degLex w w') := by

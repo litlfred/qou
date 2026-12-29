@@ -12,7 +12,7 @@
   ],
   "label": "rem:brings-smoothness",
   "kind": "remark",
-  "title": "Smoothness of Bring's surface and resolution of spacetime defects",
+  "title": "Smoothness of Bring's surface and resolution of its branch points",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brings-smoothness-resolution"
   ],

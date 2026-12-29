@@ -15,8 +15,8 @@ obstruction to lifting a `U(1)` class through `ℤ → ℝ → U(1)` is its firs
 bundle of a triangulated surface its degree is `V − E + F`
 (`CentralExtension.Cech.TriSurface.deg_chern_tangentCocycle`). On Bring's 24-vertex,
 60-triangle triangulation this is `24 − 90 + 60 = 2 − 2·4`
-(`CentralExtension.Cech.TriSurface.kappaZeroBring`). That this triangulation is Bring's
-curve is a citation (bean `qou-mlo7`).
+(`CentralExtension.Cech.TriSurface.kappaZeroBring`). This triangulation is Bring's
+curve (`QOU.Brings.CurveChambers.bring_curve_homeo`).
 
 ## References
 

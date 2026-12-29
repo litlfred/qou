@@ -30,7 +30,7 @@ namespace QOU.MassTheory.ActiveSetDominance
 def DominatesRect (c A : ℕ) (l : List ℕ) : Prop := ∀ k ≤ A, c * k ≤ (l.take k).sum
 
 /-- For a decreasing list, `|drop k| · Σ take k ≥ |take k| · Σ drop k`. -/
-theorem take_drop_bound (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (k : ℕ) :
+theorem take_drop_bound (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (k : ℕ) :
     (l.take k).length * (l.drop k).sum ≤ (l.drop k).length * (l.take k).sum := by
   have hrel : ∀ x ∈ l.take k, ∀ y ∈ l.drop k, y ≤ x :=
     fun x hx y hy => hl.rel_of_mem_take_of_mem_drop hx hy
@@ -48,7 +48,7 @@ theorem take_drop_bound (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (k : ℕ) :
   exact List.sum_le_sum (fun x hx => hD x hx)
 
 /-- **Averaging bound**: `m · Σ take k ≥ k · Σ l` for a decreasing list of length `m ≥ k`. -/
-theorem length_mul_take_sum (l : List ℕ) (hl : l.Sorted (· ≥ ·)) {k : ℕ} (hk : k ≤ l.length) :
+theorem length_mul_take_sum (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) {k : ℕ} (hk : k ≤ l.length) :
     k * l.sum ≤ l.length * (l.take k).sum := by
   have hb := take_drop_bound l hl k
   have ht : (l.take k).length = k := by simp [List.length_take, hk]
@@ -65,7 +65,7 @@ theorem length_mul_take_sum (l : List ℕ) (hl : l.Sorted (· ≥ ·)) {k : ℕ}
 /-- **The active-set bound**: a partition of `c·A` dominates `(c^A)` if and only if
 it has at most `A` parts. With `c = 3` this is `λ ⊵ (3^A) ⟺ ℓ(λ) ≤ A` for `λ ⊢ 3A`. -/
 theorem dominatesRect_iff_length_le (c A : ℕ) (l : List ℕ)
-    (hl : l.Sorted (· ≥ ·)) (hpos : ∀ x ∈ l, 0 < x) (hsum : l.sum = c * A) :
+    (hl : l.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ l, 0 < x) (hsum : l.sum = c * A) :
     DominatesRect c A l ↔ l.length ≤ A := by
   constructor
   · intro hdom
