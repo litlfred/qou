@@ -11,7 +11,7 @@ export default remark({
     { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): Status: the relations, the central element and Fricke's identity for Bring are proved in Lean; the $AW(3)$ match and the root-of-unity representation are exact computations; that $\\sigma = 0$ gives the equatorial Podles sphere is cited and not checked here." },
   ],
   label: "rem:bring-systole-torus-skein",
-  title: "The skein algebra of Bring's systole torus and the equatorial Podleś sphere",
+  title: "The skein algebra of Bring's systole torus",
   lean: { ref: "qou:QOU.BringSystoleSkein.casimir", validation: "not_checked" },
   tags: ["brings-surface", "quantum-teichmuller", "skein-algebra", "podles-sphere", "askey-wilson"],
   uses: ["def:brings-surface"],

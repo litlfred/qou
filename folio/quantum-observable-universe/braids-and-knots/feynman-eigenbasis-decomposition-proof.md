@@ -66,16 +66,3 @@ $\lambda \mapsto \lambda_2$ is a bijection onto $\{0, 1, \ldots, \lfloor n/2 \rf
 and there are $\lfloor n/2 \rfloor + 1$ summands. Under this bijection
 $2j = \lambda_1 - \lambda_2 = n - 2k$, so as $k$ runs from $0$ to $\lfloor n/2 \rfloor$ the
 spin runs from $n/2$ down by steps of one to $(n \bmod 2)/2$, each value once. $\square$
-
-**Remarks (not part of the proof)**
-
-The formal counterpart works with a second scalar $q'$ in
-place of $q^{-1}$ and no relation between $q$ and $q'$: it takes
-$\check R(e_1 \otimes e_0) = q q'\, e_0 \otimes e_1 + (q - q')\, e_1 \otimes e_0$ and proves
-$\check R^2 = (q - q')\check R + q q'$, which for $q' = q^{-1}$ is the relation above. The
-check on the four or eight basis tensors is carried out symbolically, and the weight space
-$W_k$ is handled as the coefficient vectors vanishing off the words with $k$ letters $1$.
-Operators are treated as maps on coefficient vectors, so the formal statement gives the
-defining relations of $H_n(R,q)$ and the commutation for every word in the
-$\rho_n(\sigma_i)$; passing to the algebra map and to linear combinations of words is the
-presentation and linearity step of the proof above.

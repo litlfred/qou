@@ -85,11 +85,14 @@ structure DirectLimitAlgebra where
 
 /-! ## §5  Vacuum State -/
 
-/-- **Proposition (Existence and Uniqueness of the Vacuum State).**
-    LaTeX: `\label{prop:vacuum-state}`
+/-- **The Haar limit state.**
+    Related to `prop:vacuum-state`, whose functional `α ↦ ε(α(1))` is not the
+    Haar state (`ex:vacuum-state-su2`); that proposition is formalised in
+    `QOU.Torsion.UnitCounitTower.vacuum_state_exists_unique`.
 
-    A vacuum state is a gauge-invariant state on `𝒜_∞` extending the Haar
-    states.  Until 2026-11-20 `invariant` read `state a = state b` for all
+    A vacuum state in this file is a gauge-invariant function `𝒜_∞ → ℝ` whose
+    restriction to each level is that level's Haar function. Linearity,
+    positivity and normalisation are not fields, so "state" is only a name here.  Until 2026-11-20 `invariant` read `state a = state b` for all
     `a b` (constancy), bean `qou-dx7g`. -/
 structure VacuumState (dla : DirectLimitAlgebra) where
   state : dla.limitAlgebra → ℝ
@@ -112,7 +115,7 @@ theorem vacuum_state_exists (dla : DirectLimitAlgebra) :
     proof used the constancy that `invariant` then encoded; the level-`n`
     witness arguments `n`, `a₀` it needed are kept for signature stability
     and are unused. -/
--- Ref: [leitner2026] §3, Proposition: Vacuum state (uniqueness)
+-- Ref: Haar-state analogue of the uniqueness in [leitner2026] §3, Proposition: Vacuum state
 theorem vacuum_state_state_eq (dla : DirectLimitAlgebra)
     (v₁ v₂ : VacuumState dla)
     (_n : ℕ) (_a₀ : dla.sectionAlgebra _n) :
@@ -121,7 +124,8 @@ theorem vacuum_state_state_eq (dla : DirectLimitAlgebra)
   obtain ⟨m, x, rfl⟩ := dla.embed_surjective a
   rw [v₁.extends_haar m x, v₂.extends_haar m x]
 
-/-- The vacuum state value is determined by the Haar state at level 0. -/
+/-- On an element embedded from level `n`, the vacuum state takes the value of
+    the level-`n` Haar function. -/
 theorem vacuum_state_value_eq_haar (dla : DirectLimitAlgebra)
     (v : VacuumState dla) (n : ℕ) (a : dla.sectionAlgebra n) :
     v.state (dla.embed n a) = dla.haarState n a :=

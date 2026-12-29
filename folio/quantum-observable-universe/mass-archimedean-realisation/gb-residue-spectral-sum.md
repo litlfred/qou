@@ -22,14 +22,14 @@ $$
 $$
   \mathfrak{m}_{q_0, \mathcal{K}}
   \;=\;
-  \Bigl|\, L(u_0) \;+\; \frac{B(u_0)}{(u_0^{4}+1)^{\,n-1}} \Bigr|,
+  L(u_0) \;+\; \frac{B(u_0)}{(u_0^{4}+1)^{\,n-1}},
 $$
 
-   *and the cyclotomic term $B(u_0)/(u_0^4+1)^{n-1}$ is a real number. This claim rests on the mass identity $\mathfrak{m}_{q_0,\mathcal{K}} = \bigl|\int_A \rho(\beta_\mathcal{K})\bigr|$ of the [single-level categorical mass](#prop:categorical-mass-markov), taken here as a hypothesis.*
+   *and the cyclotomic term $B(u_0)/(u_0^4+1)^{n-1}$ is a real number. This claim rests on the mass identity $\mathfrak{m}_{q_0,\mathcal{K}} = \int_A \rho(\beta_\mathcal{K})$ of the [single-level categorical mass](#prop:categorical-mass-markov), taken here as a hypothesis.*
 
 3. *For $n = 2$ the cyclotomic term is $B(u)/(u^4+1)$ with $\deg B < 4$, so every cyclotomic pole is simple. For example $\mathrm{tr}_M(\sigma_1) = z = u^2 - u^2/(u^4+1)$.*
 
-The cyclotomic term sits inside the modulus. The trace itself is $L(u_0) + B(u_0)/(u_0^4+1)^{n-1}$, and the [single-level categorical mass](#prop:categorical-mass-markov) is its modulus, so the mass is not the modulus of the trace plus a separate residue sum. The cyclotomic term carries the poles of the trace at $q = \pm i$; the Laurent part carries everything else.
+The [single-level categorical mass](#prop:categorical-mass-markov) is the trace, so the cyclotomic term is one of its two summands and not a separate residue sum added to it. The cyclotomic term carries the poles of the trace at $q = \pm i$; the Laurent part carries everything else.
 
 **Reading through principal parts.** In the language of :refterm[cyclotomic principal parts]{#cyclotomic-principal-part}, $L$ has its only pole at $u = 0$ and $B/(u^4+1)^{n-1}$ vanishes at infinity with poles only at the roots of $u^4+1$, so $r_\zeta(T_w; u) := \mathrm{PP}_\zeta f_w$ vanishes unless $\zeta^4 = -1$, $\sum_{\zeta^4=-1} r_\zeta(T_w; u) = B(u)/(u^4+1)^{n-1}$, and the cyclotomic-regular part is $f_w^{\mathrm{reg}} = L$. Each $r_\zeta(T_w; u_0) = \sum_{j=1}^{n-1} \mathrm{Res}_{u = \zeta}\bigl[(u - \zeta)^{j-1} f_w(u)\bigr] / (u_0 - \zeta)^{j}$, and for $n = 2$, $r_\zeta(T_w; u_0) = \mathrm{Res}_{u=\zeta} f_w/(u_0 - \zeta)$; for $\mathrm{tr}_M(\sigma_1)$ this is $\zeta^{3}/\bigl(4(u_0-\zeta)\bigr)$. This reading uses the uniqueness of partial fractions over $\mathbb{Q}(\zeta_8)$ \cite{lang2002algebra} and is not part of the proposition or of its proof.
 

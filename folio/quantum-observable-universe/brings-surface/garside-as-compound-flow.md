@@ -6,4 +6,4 @@ The dual decomposition $\sigma_2\sigma_1\sigma_2$ implements $(gb)$, then $(rg)$
 
 Unlike the 3-cycle global vortex, the Garside flow is piecewise. The angular rate switches sign at the boundaries of the sub-intervals. The solution concatenates three exact two-strand ODEs.
 
-Because the trajectory crosses between the two Heegaard tori of $\mathcal{R}_p \cong S^3$, the knot complement does not admit a full Seifert fibration. Its JSJ decomposition contains a hyperbolic piece, yielding a positive Bloch-Wigner sum.
+The trajectory crosses between the two Heegaard tori of $\mathcal{R}_p \cong S^3$, but this does not make the complement hyperbolic. The word $\sigma_1\sigma_2\sigma_1$ is conjugate to $\sigma_1^2\sigma_2$, and a Markov move removes $\sigma_2$, so the closure of $\Delta_3$ is the closure of $\sigma_1^2$, the Hopf link. Its complement is $T^2 \times (0,1)$, which is Seifert-fibered and has volume $0$.

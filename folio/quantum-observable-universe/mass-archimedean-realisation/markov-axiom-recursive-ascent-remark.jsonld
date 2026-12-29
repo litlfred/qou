@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-markov-axiom-recursive-ascent",
     "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
-    "papers/quantum-observable-universe/blocks/conj-topological-mass"
+    "papers/quantum-observable-universe/blocks/prop-topological-mass"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-markov-axiom-recursive-ascent",
   "text": "markov-axiom-recursive-ascent-remark.md",

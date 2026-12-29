@@ -1,5 +1,5 @@
-The eightfold way's signature triumph was Gell-Mann's 1962 prediction of the
-$\Omega^-$.  Within the baryon decuplet the consecutive mass differences
+The best-known success of the eightfold way was Gell-Mann's 1962 prediction
+of the $\Omega^-$.  Within the baryon decuplet the consecutive mass differences
 
 $$
   \mathfrak{m}(\Sigma^*) - \mathfrak{m}(\Delta), \qquad
@@ -16,8 +16,7 @@ theorem: the three spacings are all equal for
 *every* choice of the first-order octet-breaking parameters $a, b, c$, over any
 commutative ring.  Their common value is $-4b - 6c$, and the second difference
 vanishes identically.  Two arbitrarily different
-breaking patterns therefore give the same answer
-.
+breaking patterns therefore give the same answer.
 
 **Why the rule collapses**
 
@@ -52,8 +51,7 @@ $$
   \mathfrak{m}(\Omega) = 2\,\mathfrak{m}(\Xi^*) - \mathfrak{m}(\Sigma^*),
 $$
 
-which means the extrapolation reads off a value the ansatz has already fixed
-.
+which means the extrapolation reads off a value the ansatz has already fixed.
 
 **The collapse is special to the decuplet, not generic.**  On the baryon octet
 the isospin is not even a *function* of the hypercharge --- $\Sigma$ and
@@ -68,7 +66,7 @@ misread as a fact about every $\mathrm{SU}(3)_{\mathrm{f}}$ multiplet.
 The same conclusion as [the meson mass-splitting
 remark](#rem:meson-mass-splitting) reaches for Gell-Mann--Okubo, and for the
 same structural reason.  Equal spacing is a consequence of the *form* of the
-breaking --- octet, first order --- and not of any dynamics realising that
+breaking (octet, first order), not of any dynamics realising that
 form.  **Reproducing it would therefore be no evidence for this framework, or
 for any other.**  It is recorded here so that it is not later counted as one.
 
@@ -81,9 +79,9 @@ only:
 | $\Xi^* - \Sigma^*$ | $148.8$ |
 | $\Omega - \Xi^*$ | $139.1$ |
 
-The spread is $13.6$ MeV, about $9.2\%$ of the mean --- comparable to the
-$\approx 6\%$ Gell-Mann--Okubo deviation on the pseudoscalar octet, and
-measuring the same thing: the failure of first-order breaking.  The framework
+The spread is $13.6$ MeV, about $9.2\%$ of the mean.  This is comparable to the
+$\approx 6\%$ Gell-Mann--Okubo deviation on the pseudoscalar octet, and it
+measures the same thing: the failure of first-order breaking.  The framework
 has derived no second-order term and so predicts a spread of $0$.  A derivation
 that produced $\approx 9\%$ would be a genuine prediction; one that produced a
 materially different value would falsify the mechanism.

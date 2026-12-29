@@ -10,7 +10,7 @@ The extra terms come from rewriting $\alpha\delta^{n}$ and $\delta\alpha^{n}$ wi
 
 *Part (i).* $\pi(1)e(0,0,0) = e(0,0,0)$ and $\lambda_0 = 1$, so $h(1) = 1$. Applying $\beta\gamma$ $k$ times to $e(0,0,0)$ gives $e(0,k,k)$, because $a = 0$ throughout, so $h((\beta\gamma)^k) = \lambda_k$.
 
-*Part (ii).* Let $D_{u,v}$ be the diagonal map $e(a,b,c) \mapsto u^a v^{b-c} e(a,b,c)$. On each generator one checks $\pi(\theta_{u,v}(g))\,D_{u,v} = D_{u,v}\,\pi(g)$. The set of $x$ satisfying this identity is a subalgebra, and it contains the generators, so it is everything. Since $D_{u,v}$ fixes $e(0,0,0)$, and $\Lambda \circ D_{u,v} = \Lambda$ because $\Lambda$ only sees vectors with $a = 0$ and $b = c$, we get $h(\theta_{u,v}x) = \Lambda(\pi(\theta_{u,v}x) D_{u,v} e(0,0,0)) = \Lambda(D_{u,v}\pi(x)e(0,0,0)) = h(x)$.
+*Part (ii).* Let $D_{u,v}$ be the diagonal map $e(a,b,c) \mapsto u^a v^{b-c} e(a,b,c)$. On each generator one checks $\pi(\theta_{u,v}(g))\,D_{u,v} = D_{u,v}\,\pi(g)$. The set of $x$ satisfying this identity is a subalgebra, and it contains the generators, so it is everything. Since $D_{u,v}$ fixes $e(0,0,0)$, and $\Lambda \circ D_{u,v} = \Lambda$ because $\Lambda$ only sees vectors with $a = 0$ and $b = c$, one gets $h(\theta_{u,v}x) = \Lambda(\pi(\theta_{u,v}x) D_{u,v} e(0,0,0)) = \Lambda(D_{u,v}\pi(x)e(0,0,0)) = h(x)$.
 
 *Part (iii).* There are also four maps $r_\alpha, r_\beta, r_\gamma, r_\delta$ of $M$, describing right multiplication by the generators, and each commutes with every $\pi(y)$. Suppose a generator $g$ has a map $T$ of $M$ such that:
 

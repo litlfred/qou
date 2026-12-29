@@ -7,7 +7,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:strand-charges-are-holomorphic-differentials",
   title: "Strand charges are Bring's holomorphic differentials up to sign",
-  uses: ["prop:strand-count-from-bring", "prop:bring-harmonic-types", "lem:bring-map-euler-characteristic"],
+  uses: ["prop:strand-count-from-bring", "prop:bring-harmonic-types", "prop:bring-holomorphic-differentials", "prop:genus-four-large-actions", "lem:bring-map-euler-characteristic"],
   cites: ["farkas-kra1992"],
   lean: {
     ref: "qou:MathlibExt.BringHodgeSplitting.hodge_splitting",
@@ -23,6 +23,12 @@ export default proposition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body:
+        "The second sentence of item 3 is `RiemannSurfaceField.bring_forms_representation`, on every Riemann surface of Bring's curve. Still cited: that the eigenspaces of the Hodge star are the holomorphic differentials and their conjugates. Bean qou-hdif.",
+    },
     {
       kind: "status",
       date: "2026-12-23",

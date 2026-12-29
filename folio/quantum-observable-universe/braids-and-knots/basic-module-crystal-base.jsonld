@@ -30,7 +30,7 @@
     "fock-space",
     "highest-weight"
   ],
-  "leanRef": "qou:MisraMiwa.Rows.basic_isCrystalBase",
+  "leanRef": "qou:MisraMiwa.Rows.basic_module_crystal_base",
   "text": "basic-module-crystal-base.md",
   "provenance": "authored"
 }

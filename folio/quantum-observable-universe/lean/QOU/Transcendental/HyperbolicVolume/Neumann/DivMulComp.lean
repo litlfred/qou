@@ -20,12 +20,12 @@ open QOU.Archimedean.HyperbolicMobius
 
 attribute [local instance] mobiusAction
 
-/-- The divergence of `χ W` at the image of `p` under a map `φ` for which the 2-form of `W` is invariant. -/
-theorem div_mul_comp {χ : (Fin 3 → ℝ) → ℝ} {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {φ : (Fin 3 → ℝ) → Fin 3 → ℝ} {p : Fin 3 → ℝ} {c c' : ℂ}
+/-- The divergence of `χ W` at the image of `p` under a map `φ` that takes the 2-form of `W` to that of `W'`. -/
+theorem div_mul_comp {χ : (Fin 3 → ℝ) → ℝ} {W W' : (Fin 3 → ℝ) → Fin 3 → ℂ} {φ : (Fin 3 → ℝ) → Fin 3 → ℝ} {p : Fin 3 → ℝ} {c c' : ℂ}
     (hφ : DifferentiableAt ℝ φ p) (hχ : DifferentiableAt ℝ χ (φ p)) (hW : ∀ i, DifferentiableAt ℝ (fun q => W q i) (φ p))
-    (h : ∀ i, c' * W (φ p) i = c * ∑ j, (fderiv ℝ φ p (Pi.single j 1) i : ℂ) * W p j) (h' : c' * div W (φ p) = c * div W p) :
-    c' * div (fun q i => (χ q : ℂ) * W q i) (φ p) = (χ (φ p) : ℂ) * (c * div W p) +
-      c * ∑ j, (fderiv ℝ (fun q => χ (φ q)) p (Pi.single j 1) : ℂ) * W p j := by
+    (h : ∀ i, c' * W (φ p) i = c * ∑ j, (fderiv ℝ φ p (Pi.single j 1) i : ℂ) * W' p j) (h' : c' * div W (φ p) = c * div W' p) :
+    c' * div (fun q i => (χ q : ℂ) * W q i) (φ p) = (χ (φ p) : ℂ) * (c * div W' p) +
+      c * ∑ j, (fderiv ℝ (fun q => χ (φ q)) p (Pi.single j 1) : ℂ) * W' p j := by
   have e1 : ∀ i, fderiv ℝ (fun q => (χ q : ℂ) * W q i) (φ p) (Pi.single i 1) = (χ (φ p) : ℂ) * fderiv ℝ (fun q => W q i) (φ p) (Pi.single i 1) +
       (fderiv ℝ χ (φ p) (Pi.single i 1) : ℂ) * W (φ p) i := fun i => by
     have h1 : HasFDerivAt (fun q => (χ q : ℂ)) (Complex.ofRealCLM.comp (fderiv ℝ χ (φ p))) (φ p) :=

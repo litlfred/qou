@@ -1,16 +1,15 @@
 import { remark } from "../../schema/builders";
 
 /**
- * Follow-on to def:co2-molecular-braid: the linear-vs-bent LP-dual strand
- * ordering question, the [O1,C,O2] vs [C,O1,O2] comparison, and the observed
- * D₀ ≈ 16.56 eV. Carries the molecular-experimental-refs witness consumed by
- * the :val directive. Overlaps conj:co2-lp-dual-binding (geometry selection).
+ * Follow-on to prop:co2-lp-dual-binding: where the straight shape comes from,
+ * and the observed D₀ ≈ 16.56 eV. Carries the molecular-experimental-refs
+ * witness consumed by the :val directive.
  */
 export default remark({
   label: "rem:co2-linear-geometry-and-d0",
-  title: "Linear vs bent $CO_2$ geometry and observed dissociation energy",
-  interprets: "def:co2-molecular-braid",
-  uses: ["def:co2-molecular-braid"],
+  title: "The straight shape of $CO_2$ and its observed dissociation energy",
+  interprets: "prop:co2-lp-dual-binding",
+  uses: ["def:co2-molecular-braid", "prop:co2-lp-dual-binding"],
   computation: {
     engine: "python",
     script: "computations/molecular_experimental_refs.py",

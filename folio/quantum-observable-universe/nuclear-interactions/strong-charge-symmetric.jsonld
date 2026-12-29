@@ -13,6 +13,9 @@
   "label": "conj:strong-charge-symmetric",
   "kind": "conjecture",
   "title": "The strong part of the binding is charge symmetric",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
+  ],
   "tags": [
     "nuclear-binding"
   ],

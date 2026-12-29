@@ -71,3 +71,7 @@ Reproduction (structural): R1 holds (all 1620 table rows with A >= 5 entering a 
 | A6 small-chain enrichment | no chain with fewer than 6 members | not testable |
 Falsification rule: A3, A4 and A5 all fail, so "a corpus object explains the sign" is falsified, as on the old table.
 Reading (scope a, measured, not an explanation): the R3 shift d is identical to the 2026-12-12 run (same A2 medians, same A3 Spearman, same d > 0 share, same band medians of d), because the chain quantity B_pred + E_C_corpus - B_shell is the strong part alone and does not see the Coulomb term. What changed is the baseline s0: with the larger FCC Coulomb the model alpha Q now lies above AME in 86.5 % of transitions (band medians of s0 +7.0 to +10.7 MeV for A >= 100), so the mostly negative d now pulls most transitions toward AME. Worsening is net positive only in A 150-199 (59 % worsened, summed w +195); A 100-149, 200-249, 250-399 improve (summed w -80, -204, -20). The 15 largest worsenings are at A 157-198 (Z 66-80), 12 of them A 181-186 (Hf-Os), where d is positive and adds to an already positive s0. Nothing wired; zero fit.
+
+### Note (2026-12-26)
+
+A re-run on the current mass table (FCC Coulomb site sum) gives O1 1.650 (holds), O2 12, O3 0.114, verdict "overlap confirmed". Both verdicts are recorded in docs/audits/2026-12-26-dn2m-overlap-two-verdicts.md (owner card 21:07:42Z, "Record both, refresh nothing"). The witness is not refreshed.

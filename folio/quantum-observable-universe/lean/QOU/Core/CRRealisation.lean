@@ -86,15 +86,21 @@ structure CQuantumObservableUniverse extends CRManifoldData where
     unchanged rather than constrained by stand-ins, because a constraint on a
     real-valued proxy would not be a constraint on the curvature. -/
 structure InstantonConnection (cr : CRManifoldData) where
-  /-- Abstract connection data (gauge potential). -/
+  /-- Abstract connection data (gauge potential).
+      Full type: a 𝔤-valued 1-form on `P`. Modelled as `M → ℝ`: the
+      real-valued proxy records the norm ‖A‖ at each point. -/
   connectionData : cr.M → ℝ
-  /-- Curvature `F_A` restricted to `H = ker θ`. -/
+  /-- Curvature `F_A` restricted to `H = ker θ`.
+      Full type: an `Ad(P)`-valued 2-form on `H`. Modelled as `M → ℝ`: the
+      real-valued proxy records the norm ‖F_A|_H‖ at each point. -/
   curvature_H : cr.M → ℝ
-  /-- The type of covariant-constant sections of `Ad(P)`. -/
+  /-- The type of covariant-constant sections of `Ad(P)` with respect to this
+      connection: `{ s ∈ Γ(Ad(P)) | D_A s = 0 }`. -/
   parallelAdjointSections : Type*
   /-- When `n = 2` (`dim_ℝ H = 4`), the Hodge star on 2-forms restricted to `H`. -/
   hodgeStar : cr.n = 2 → HodgeInvolution (cr.M → ℝ)
-  /-- The Yang–Mills energy functional. -/
+  /-- The Yang–Mills energy functional `YM(A) = ∫_M ‖F_A|_H‖² θ ∧ (dθ)ⁿ`,
+      evaluated on `curvature_H`. -/
   yangMillsEnergy : ℝ
   /-- Non-negativity of the Yang–Mills energy only; minimisation is not
       encoded (GAP, bean `qou-dx7g`). -/

@@ -1,6 +1,6 @@
-One grounds the information-theoretic time ([information-theoretic time](#def:information-theoretic-time)) in a microscopic dynamical theory: the Julia-set iteration $f_q$. The thermodynamic limit of this iteration yields the continuous Reeb flow.
+The [step count](#def:information-theoretic-time) can be read through the iteration of the quadratic map $f_q$, whose Julia set then describes how complex the steps are. This is a reading. No result links $f_q$ to the crossings of a braid or to the twist.
 
-**Julia set dynamics as the microscopic theory.**
-One interprets the iteration $f_q(z) = z^2 + c(q)$ on the :refterm[exceptional divisor]{#exceptional-divisor} as the microscopic dynamics of time. Each iterate $f_q^{\circ n}(z_0)$ constitutes one microstate of the temporal evolution. The continuous Reeb flow $\phi_t^q$ emerges as the macroscopic limit, obtained by averaging over $t_P(q)$ microscopic iterates per unit.
+**The iteration as the steps of the count.**
+The iteration $f_q(z) = z^2 + c(q)$ on the :refterm[exceptional divisor]{#exceptional-divisor} is applied once in each step, and each step advances the Reeb phase by the share $\hbar_q$ of a circuit. Averages over the $t_P(q)$ steps of one circuit approach averages over the continuous Reeb flow as $q \to 1$.
 
-The Julia set $J(f_q)$ is the boundary separating escaping and bounded orbits. Its Hausdorff dimension $d_H(q)$ measures the complexity of the time evolution at parameter $q$. A higher $d_H$ indicates that the microscopic dynamics explores more phase space per operation, so macroscopic time carries more information per unit.
+The Julia set $J(f_q)$ is the boundary separating escaping and bounded orbits. Its Hausdorff dimension $d_H(q)$ measures the complexity of the iteration at parameter $q$.

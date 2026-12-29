@@ -5,21 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-transfer-matrix-level-independence",
+  "@id": "papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:transfer-matrix-level-independence",
-  "kind": "conjecture",
-  "title": "Transfer matrix level independence",
+  "label": "prop:transfer-matrix-level-independence",
+  "kind": "proposition",
+  "title": "The Markov trace of a hadron is a product over its constituents and depends only on the link",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
-    "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence",
-    "papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance"
-  ],
-  "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-transfer-matrix-level-independence-sketch"
+    "papers/quantum-observable-universe/blocks/def-polygonal-link-type",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional"
   ],
   "tags": [
     "transfer-matrix",
@@ -28,7 +25,7 @@
     "markov-trace",
     "level-independence"
   ],
-  "leanRef": "qou:QOU.MathlibExt.MarkovMoveInvariance.transfer_matrix_level_independence",
+  "leanRef": "qou:QOU.BraidsAndKnots.LevelIndependence.level_independence",
   "text": "transfer-matrix-level-independence.md",
   "leanSource": "transfer-matrix-level-independence.lean",
   "provenance": "authored"

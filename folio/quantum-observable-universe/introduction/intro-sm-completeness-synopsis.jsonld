@@ -14,6 +14,7 @@
   "kind": "prose",
   "title": "The model's operators compared with the Standard Model",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful",
     "papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters",
     "papers/quantum-observable-universe/blocks/app-standard-model",
     "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
@@ -32,9 +33,6 @@
     "papers/quantum-observable-universe/blocks/ident-strong-cp-nearest-neighbor-su3-coupling",
     "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
     "papers/quantum-observable-universe/blocks/prose-sm-operator-comparison-tables"
-  ],
-  "cites": [
-    "references/magnus-peluso1969"
   ],
   "tags": [
     "introduction",

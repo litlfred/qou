@@ -20,7 +20,7 @@ $$
   0 = (V - 1)\bigl(V^2 + (1 + h^2)V + 1\bigr) = V^3 + h^2V^2 - h^2V - 1 .
 $$
 
-*The blocks.* On $V_{(2,1)}$ take $\sigma_0 = \begin{pmatrix} q & 1 \\ 0 & -q^{-1}\end{pmatrix}$ and $\sigma_1 = \begin{pmatrix} -q^{-1} & 0 \\ 1 & q\end{pmatrix}$. Both satisfy $\sigma^2 = h\sigma + 1$, and $\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1$. The two matrices have a common eigenvector only if $q^4 + q^2 + 1 = 0$, so over a field with $q^4 + q^2 + 1 \neq 0$ this is the two-dimensional irreducible block; over a general ring we take these matrices as its definition. With $\sigma_1^{-1} = \sigma_1 - h$, a direct computation gives $\operatorname{tr} V = -(1+h^2)$ and $\det V = 1$, and Cayley–Hamilton gives $V^2 + (1+h^2)V + 1 = 0$. On a one-dimensional block $\sigma_0$ and $\sigma_1$ act by the same scalar, so $V = 1$.
+*The blocks.* On $V_{(2,1)}$ take $\sigma_0 = \begin{pmatrix} q & 1 \\ 0 & -q^{-1}\end{pmatrix}$ and $\sigma_1 = \begin{pmatrix} -q^{-1} & 0 \\ 1 & q\end{pmatrix}$. Both satisfy $\sigma^2 = h\sigma + 1$, and $\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1$. The two matrices have a common eigenvector only if $q^4 + q^2 + 1 = 0$, so over a field with $q^4 + q^2 + 1 \neq 0$ this is the two-dimensional irreducible block; over a general ring one takes these matrices as its definition. With $\sigma_1^{-1} = \sigma_1 - h$, a direct computation gives $\operatorname{tr} V = -(1+h^2)$ and $\det V = 1$, and Cayley–Hamilton gives $V^2 + (1+h^2)V + 1 = 0$. On a one-dimensional block $\sigma_0$ and $\sigma_1$ act by the same scalar, so $V = 1$.
 
 **Item 2.** Induct on $k$. If $X^k = A_k + B_kX + C_kX^2$, then
 $$X^{k+1} = A_kX + B_kX^2 + C_kX^3 = C_k + (A_k + xC_k)X + (B_k - xC_k)X^2,$$

@@ -4,7 +4,6 @@ import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 import QOU.MassTheory.SingleVolumeIrrationality
-import QOU.MassTheory.BorelZagierQouVolumes
 import BraidKnotOctonion.BringFigureEightDepth2Witness
 import BraidKnotOctonion.BringTrilogDepth3Witness
 import QOU.Observations.QouInfraDischargesGoncharovZeta5

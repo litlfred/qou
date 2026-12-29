@@ -15,6 +15,8 @@ The plaquette charge is not an integer, and at β = 0 its susceptibility is pure
 | One link changes Q by at most 6 | every u, every L and m | `TorusWilsonKernel.abs_charge_sub_le` |
 | ⟨Q²⟩ − ⟨Q⟩² ≤ 144 L⁴/(1 − 27β/2) | 0 ≤ β < 2/27, every L ≥ 1 and m | `SU3WilsonAreaLaw.overlap_susceptibility_upper_bound` |
 | Some SU(3) field has Q(u) ≤ −2 | L = 2, m = 3/2 | `SU3WilsonAreaLaw.exists_overlapCharge_le` |
+| ⟨Q⟩ = 0 | every real β, every L ≥ 1 and m | `SU3WilsonAreaLaw.overlap_mean_zero` |
+| ⟨Q²⟩ > 0 | every real β, L = 2, m = 3/2 | `SU3WilsonAreaLaw.overlap_second_moment_pos` |
 
 **This does not give the size of ε.** That needs χ_YM/f_π² in the continuum, and these are bounds at strong coupling on a finite lattice. See "What is open".
 
@@ -51,11 +53,16 @@ A link enters H through B + B* with B = X u Y*, where Y* reads off the two spin 
 
 This is −2 n₁ n₂, one unit from each charged colour. In 60 successive random link replacements on a 2⁴ lattice, starting from flux (1, 1) with m = 1.5, Q never moved by more than 1, so the bound 6 is not sharp there. Random links on 1⁴ to 2⁴ lattices gave Q = 0 in every sample, so the strong-coupling susceptibility may be much smaller than the bound.
 
+## The mean is zero and the spread is not
+
+Exchange the axes 0 and 1, on sites and on link directions. With ρ(s) = 3 − s, the spin map ψ ↦ c_s ψ(x with axes exchanged, ρ(s)) for c = (1 + i, 1 − i, −1 − i, −1 + i) is an isometry up to the factor 2. It exchanges the first two gamma matrices and anticommutes with g₅. So H of the exchanged links is conjugate to −H of the original ones, and Q changes sign (`WilsonAxisExchange.charge_relabel`). The Wilson weight does not change, because the exchange permutes the plaquettes and reverses those in the plane (0, 1), and Re tr U⁻¹ = Re tr U. Product Haar measure does not change under a permutation of the links. Hence ⟨Q⟩ = 0, and ⟨Q²⟩ is the variance.
+
+For ⟨Q²⟩ > 0, the 98 inequalities of the certificate are strict and continuous in the links. They hold on an open set of fields around the flux field, where Q ≤ −2. Haar measure is positive on open sets and the weight is positive (`HeatBath.expect_sq_pos`). No size is given for the lower bound.
+
 ## What is open
 
 - **The mass m.** One fermion species needs 0 < m < 2. Every statement here holds for each m, and nothing selects a value. The independence of the continuum limit from m is not proved.
-- **⟨Q⟩ = 0.** Exchanging two axes should send H to an operator unitarily equivalent to −H, and so Q to −Q. This is not in Lean, so the bound is stated for the variance.
-- **A lower bound.** ⟨Q²⟩ > 0 at finite volume should now follow for L = 2 and m = 3/2: having 98 positive eigenvalues is an open condition on the links, and Haar measure is positive on open sets. This is not in Lean, and a bound uniform in the volume would need more.
+- **A lower bound uniform in the volume.** ⟨Q²⟩ > 0 is proved only for L = 2 and m = 3/2, with no size. ⟨Q²⟩ ≥ c L⁴ with c > 0 independent of L is not proved.
 - **Weak coupling and the continuum limit.** Nothing here applies to β ≥ 2/27. Equality with the continuum charge for smooth fields is in the literature (Adams, hep-lat/0001014, announced with a sketch; Aoki et al., arXiv:2407.17708).
 - **What ε needs.** Only the ratio χ_YM/f_π² enters, in units of m_K² − m_π². It stays an open premise.
 - **The fermion operator is auxiliary.** Q uses a spin space and a Wilson term that the axioms do not supply. It is a definition of the charge of a gauge field, not a statement that such fermions are present.

@@ -14,6 +14,4 @@ If $x \succeq 0$, $t(x) = N$ and $t(a_i x) \ge \beta_i$, every term is bounded b
 
 **Step 5: the converse and the extraction.** If prices with $\Theta - u_0 \mathbf{1} - \sum_i u_i a_i$ in the cone of the $b_j$ exist, Step 4 at $\beta = 0$ bounds every value below by $N u_0$; with Step 2 this is item 3. For item 4, multiply $\Theta - u_0 \mathbf{1} = \sum_i u_i a_i$ on the left by $a_j$: orthogonality kills every term but $u_j a_j$, and applying $t$ gives $t\bigl(a_j(\Theta - u_0\mathbf{1})\bigr) = u_j\, t(a_j)$.
 
-Steps 1 to 5 are checked in Lean as `tl_frobenius_lp_dual_extraction`, which applies the general statements `dualCone_eq_genCone`, `frobenius_lp_dual_extraction`, `bddBelow_iff` and `price_extraction` (proved for any finite-dimensional real algebra with a non-degenerate trace pairing) to $TL_{n+1}$.
-
 **Scope.** The statement concerns the programme for any choice of data; it does not say that the coefficients of the mass formula are optimal prices. For the programme with one Frobenius positivity constraint per partition, [every optimal price is known](#prop:partition-shadow-prices), and the volume, surface, asymmetry and pairing coefficients exceed all of them on blocks of non-zero weight. $\square$

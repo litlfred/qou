@@ -74,7 +74,7 @@ baryon Coleman–Glashow breaking:
 -- Ref: [villars1947] F. Villars, The magnetic exchange moment for ³H and ³He, Helv. Phys. Acta 20 (1947), 476
 -- Ref: [sachs1947] R. G. Sachs, Magnetic moments of light nuclei, Phys. Rev. 72 (1947), 91
 -- Ref: [miyazawa1951] H. Miyazawa, Deviations of nuclear magnetic moments from the Schmidt lines, Prog. Theor. Phys. 6 (1951), 801
--- Ref: [coleman-glashow1961] S. Coleman and S. L. Glashow, Electrodynamic properties of baryons in the unitary symmetry scheme, Phys. Rev. Lett. 6 (1961), 423
+-- Ref: [colemanglashow1961] S. Coleman and S. L. Glashow, Electrodynamic properties of baryons in the unitary symmetry scheme, Phys. Rev. Lett. 6 (1961), 423
 -- Ref: [theberge-thomas1983] S. Théberge and A. W. Thomas, Magnetic moments of the nucleon octet calculated in the cloudy bag model, Nucl. Phys. A 393 (1983), 252
 -- Ref: [riska1989] D. O. Riska, Exchange currents, Phys. Rept. 181 (1989), 207
 -/

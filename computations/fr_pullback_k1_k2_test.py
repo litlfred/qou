@@ -102,7 +102,7 @@ def vanishing_threshold() -> mp.mpf:
 
 
 def alpha_k(k: int) -> mp.mpf:
-    """Structural prefactor per prop:plancherel-term-7-formulation."""
+    """Structural prefactor per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)."""
     z_mark = Q0**3 / (Q0**2 + 1)
     G = mp.catalan
     if k in (0, 1, 3):

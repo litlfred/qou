@@ -28,9 +28,19 @@ export default proposition({
   provedIn: {
     cite: "thurston1978",
     locator:
-      "Ch. 4 and Ch. 7 (Milnor's appendix: ideal-tetrahedron hyperbolic volume via the Lobachevsky/Bloch–Wigner function, unique maximum at regular shape e^{iπ/3}, and Vol(S³ \\ 4_1) = 2 v_3); triangulation-independence via Gromov simplicial volume in francaviglia2003, §2",
+      "Ch. 4 and Ch. 7 (Milnor's appendix: ideal-tetrahedron hyperbolic volume via the Lobachevsky/Bloch–Wigner function, unique maximum at regular shape e^{iπ/3}, and Vol(S³ \\ 4_1) = 2 v_3)",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body: "The volume of a representation is now defined as the signed sum, and its independence is proved in Lean for every cusped manifold, hyperbolic or not: `TopologicalGluing.mul_sum_iVol_eq` (equal sums for two triangulations with the orientation of the manifold) and `TopologicalGluing.exists_cusps_mul_sum_iVol_eq` (the same, with the cusps defined by the first triangulation). The homology statement `smul_sub_smul_mem_bd` holds over every commutative ring. Francaviglia's integral of a pulled-back volume form is no longer used.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body: "The signed sum over any ideal triangulation is proved in Lean for the holonomy: `CuspSystem.exists_idealVertices` (the ends of the lifted tetrahedra converge to cusps, and the signed volumes add up to the volume up to one sign for the orientation of the gluing) and `CuspSystem.sum_blochD_triangulation` (the same with $D$ of the shapes). The shapes are those of the lifted tetrahedra: solving the gluing and completeness equations is not enough. `CuspSystem.sum_iVol_eq_triangulations` gives the same signed sum for two ideal triangulations and every representation. Still cited: the Cao–Meyerhoff minimum.",
+    },
     {
       kind: "status",
       date: "2026-12-21",

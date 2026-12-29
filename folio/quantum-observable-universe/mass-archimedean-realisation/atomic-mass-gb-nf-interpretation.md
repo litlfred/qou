@@ -20,8 +20,8 @@ not an independent absolute-mass prediction.
 
 By the categorical-mass identity
 ([categorical mass = Markov](#prop:categorical-mass-markov)):
-$\mathfrak{m}_{q,K} = \lvert\!\mathrm{tr}_M(\rho(\mathcal{B}_K))\!\rvert$
-provides the dimensionless mass ratio. To obtain MeV, one multiplies
+$\mathfrak{m}_{q,K} = \mathrm{tr}_M(\rho(\mathcal{B}_K))$,
+and its absolute value provides the dimensionless mass ratio. To obtain MeV, one multiplies
 by a calibration factor with the dimensions of energy. The
 **categorical density** $\rho_K$ packages this calibration as a
 braid-class invariant:
@@ -76,7 +76,7 @@ The single-gen binding correction $\tfrac{\alpha}{2} \sum_i \ln\bigl(\hat V_i^{\
 (where $\overline{\,\cdot\,}$ forms the Hecke bar-involution $q \leftrightarrow q^{-1}$;
 at the archimedean specialization with real $q_0$ and real $\hat V_i$,
 this equals $\alpha \sum_i \ln|\hat V_i^{\mathrm{full}}|$)
-with $\alpha = m_e \cdot 8G$ ([binding scale](#conj:binding-scale-catalan))
+with the chosen scale $\alpha = m_e \cdot 8G$ ([Borromean energy scale](#def:binding-scale-catalan))
 takes $\rho_K$ to $0.18\%$ mean accuracy across $Z = 1..20$
 ([atomic braid mass](#sec:atomic-braid-mass-foundations)). The pair-gen and
 higher pieces require the proper Wedderburn-coupling structure

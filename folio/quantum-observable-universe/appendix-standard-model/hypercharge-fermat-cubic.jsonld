@@ -32,7 +32,7 @@
     "number-theory",
     "key-result"
   ],
-  "leanRef": "qou:QOU.StandardModel.AnomalyFreeHypercharge.gaugeAnomalyFree_iff_rat",
+  "leanRef": "qou:QOU.StandardModel.AnomalyFreeHypercharge.hypercharge_fermat_cubic",
   "text": "hypercharge-fermat-cubic.md",
   "provenance": "authored"
 }

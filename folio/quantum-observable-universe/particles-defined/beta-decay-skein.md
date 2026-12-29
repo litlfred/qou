@@ -18,7 +18,7 @@ $$
   K_{0_1}^{\sigma}.
 $$
 
-The arrow is a reduction, not an equality of links: the closure of a braid on three strands has at most three components, fewer than the products on the right, so the emitted lepton needs strand creation, a coevaluation, beyond the inserted braid.
+The arrow is a reduction, not an equality of links: the closure of a braid on three strands has at most three components, fewer than the products on the right. The extra strands are not created. They are there from the start as inactive pairs, each a strand and an antistrand in the singlet ([q-ILP with a fixed number of strands](#def:fixed-strand-q-ilp)). For one nucleon the count is $3 + 4 = 3 + 3 + 1$: the neutron and two inactive pairs become the proton, the electron and the antineutrino.
 
 The weak vertex is not a word of the nucleon sector ([why](#rem:beta-decay-skein-separation)).
 

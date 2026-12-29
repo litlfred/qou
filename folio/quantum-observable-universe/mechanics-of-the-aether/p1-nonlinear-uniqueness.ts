@@ -7,7 +7,7 @@ export default conjecture({
   title:
     "Nonlinear estimates and uniqueness for the $q$-Navier--Stokes system",
   uses: [
-    "conj:q-spectral-sobolev",
+    "prop:q-fourier-model-spectral-sobolev",
     "conj:q-ns-wellposedness",
   ],
   tags: [

@@ -25,7 +25,7 @@
     "galerkin",
     "derivation"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.ModalTriad.transfer_eq_advection_nc",
+  "leanRef": "qou:QOU.FluidDynamics.ModalTriad.derivation_transport_triad_conservation",
   "text": "derivation-transport-triad-conservation.md",
   "provenance": "authored"
 }

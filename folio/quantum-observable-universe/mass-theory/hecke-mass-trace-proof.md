@@ -1,44 +1,13 @@
-*Argument sketch.*  The fibre functor $\tau$ is exact and monoidal, so it
-commutes with $\Delta$, $\int_A$, and the categorical trace:
+Because $\Delta$ is a map of right $A$-modules, the mass integrand only multiplies by one fixed element. So the mass is the trace form of a product in $A$, and a product in $A$ lifts to the Hecke algebra.
 
-1. **Particle image.**  $\tau(\varrho) = \rho(\beta) \in H_n(R, q)$
-   by the Hecke quotient.
+**The integrand is a left multiplication.** For $x, y \in A$ the module property says $\Delta(xy) = \Delta(x)(1 \otimes y)$. Applying $\int_A \otimes \mathrm{id}$ leaves the factor $y$ alone, so $\Psi(xy) = \Psi(x)\,y$. With $x = 1$ this is $\Psi(y) = \Psi(1)\,y$.
 
-2. **Frobenius--comultiplication image.**  Since $\tau$ preserves
-   monoidal structure, $\tau\bigl((\int_A \otimes \mathrm{id})
-   \circ \Delta\bigr)$ is an $\mathrm{SU}_q(2)$-equivariant
-   endomorphism of $V^{\otimes n}$, hence an element of $H_n(R, q)$
-   by quantum Schur--Weyl duality.
-
-3. **Trace correspondence.**  The categorical trace
-   $\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(A) \to R$
-   maps under $\tau$ to the Markov trace
-   $\mathrm{tr}_M \colon H_n(R, q) \to k$
-   ([Jones--Markov trace](#thm:jones-markov-trace), uniqueness).
-
-4. **Norm preservation.**  Working over the same ground ring $R$,
-   $\lVert \cdot \rVert$ is taken to be preserved. This step is
-   asserted, not proved, and it is one reason the statement is a
-   conjecture.
-
-Combining: $\mathfrak{m}(\varrho) =
-\lVert\mathrm{tr}(\alpha_\varrho)\rVert =
-\lVert\mathrm{tr}_M(\tau(\alpha_\varrho))\rVert =
-\lvert\mathrm{tr}_M(\Phi_{\mathrm{mass}}(\beta))\rvert$.
-
-The trace-level split follows because $\tau$ is exact: it preserves the
-idempotent splitting $\hat{\tau}_n$, and the Markov trace is linear.
-This step is a theorem once the element splits. It does not give the
-norm-level decomposition of the mass, which is
-[the topological decomposition of mass](#conj:topological-mass).
-
-In the archimedean realisation, the conjectured closed form is
-([topological mass formula](#conj:topological-mass-formula)):
-
+**Item 1.** The map $\pi$ is onto, so $\Psi(1)$ has a preimage $u$. Then $\pi(u\beta) = \Psi(1)\,\varrho_\beta = \Psi(\varrho_\beta)$, and since $\mathrm{tr}_M = \int_A \circ\, \pi$,
 $$
-  \bigl\lvert
-    \mathrm{tr}_M\!\bigl(\Phi_{\mathrm{mass}}(\beta)\bigr)
-  \bigr\rvert
-  \;=\;
-  \frac{\mathrm{Vol}(K_\beta)}{\hbar_q^{2}}.
+  \mathrm{tr}_M(u\beta) = \textstyle\int_A \Psi(\varrho_\beta) = \mathfrak{m}(\varrho_\beta) .
 $$
+Two choices of $u$ differ by an element of $\ker \pi$, which is an ideal on which the trace vanishes. So the value does not depend on the choice.
+
+**Item 2.** This is item 1 and the linearity of $\mathrm{tr}_M$.
+
+**Item 3.** The counit law $(\int_A \otimes \mathrm{id}) \circ \Delta = \mathrm{id}$ says $\Psi = \mathrm{id}$, so $\mathfrak{m}(\varrho_\beta) = \int_A \varrho_\beta = \mathrm{tr}_M(\beta)$. For the existence put $\Delta(x) = \sum_i b_i \otimes b_i' x$. This is a map of right modules, and $\Psi(x) = \sum_i \int_A(b_i)\, b_i' x = x$. If $(b_i)$ and $(b_i')$ are dual bases, that is $\int_A b_i b_j' = \delta_{ij}$, write $1 = \sum_j c_j b_j'$. Multiplying by $b_i$ from the left and applying $\int_A$ gives $\int_A b_i = c_i$, which is the condition. $\square$

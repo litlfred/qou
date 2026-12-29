@@ -21,7 +21,7 @@ Lean developments
 `QOU.QDilogarithm` (`prop:q-dilogarithm-exists`,
 uniqueness only under `pentagon_rigid`, which fails for the five-term
 relation: `prop:five-term-not-rank-one`),
-`QOU.CategoricalFourier`
+`QOU.Core.MomentTransformUnique`
 (`prop:categorical-fourier-exists`).  Those are `structure`s
 (not typeclasses), so `HabiroFlowSolution` does not extend them
 — it bundles their proven content into a single joint-existence
@@ -37,7 +37,7 @@ namespace QOU.Habiro
 /-- The synthesis-level Habiro flow-solution class.  Conjectural:
     the individual fixed-point properties are supplied by the
     existing `QOU.QExponential`, `QOU.QDilogarithm`, and
-    `QOU.CategoricalFourier` developments (structures, not
+    `QOU.Core.MomentTransformUnique` developments (structures, not
     typeclasses — `HabiroFlowSolution` does NOT extend them).
     This class records that the three hold *simultaneously* in a
     common Habiro completion and that their archimedean shadows

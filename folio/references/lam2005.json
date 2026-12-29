@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lam2005",
+  "type": "book",
+  "title": "Introduction to Quadratic Forms over Fields",
+  "author": [
+    {
+      "family": "Lam",
+      "given": "T. Y."
+    }
+  ],
+  "collection-title": "Graduate Studies in Mathematics",
+  "collection-number": "67",
+  "publisher": "American Mathematical Society",
+  "publisher-place": "Providence, RI",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "note": "verified 2026-12-27 on the AMS bookstore page GSM/67 (title, author, series volume 67, 2005). Place of publication is the AMS's standard one and was not shown on the page."
+}

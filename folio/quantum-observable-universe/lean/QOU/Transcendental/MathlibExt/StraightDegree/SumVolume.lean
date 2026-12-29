@@ -7,8 +7,8 @@ import QOU.Transcendental.MathlibExt.StraightDegree.VolumeCochain
 Archimedean step: T3 Quot.sum_svol_eq
 
 If the class at each point of a real cycle `z = ∑ aσ σ` of a compact quotient `M` is that of a
-marking simplex, then `∑ aσ vol(σ) = Vol(M)`, where `vol(σ)` is the signed volume of the
-straightening of a lift of `σ`.
+marking simplex, then `∑ aσ vol(σ) = Vol(A)` for every measurable set `A`, where `vol(σ)` is the
+signed volume over the preimage of `A` of the straightening of a lift of `σ`.
 -/
 
 set_option autoImplicit false
@@ -35,17 +35,17 @@ theorem Geom.Quot.sum_svol_eq [T2Space M] [CompactSpace M] {μ : Measure M} (hμ
     (z : absCyc (X := M) (k := ℝ) m)
     (hz : ∀ y, ∃ (τ : C(Δ (m + 1), Y)) (x : Y) (H : g.Marks p y τ x),
       (toRelHS ℝ {y} (m + 1)).hom (absCls m z) = H.cls)
-    (lft : C(Δ (m + 1), M) → C(Δ (m + 1), Y)) (hl : ∀ σ, p.comp (lft σ) = σ) :
-    (z.1.sum fun σ a => a * g.svol ν univ (vts (lft σ))) = (μ univ).toReal ∧ μ univ ≠ ⊤ := by
+    (lft : C(Δ (m + 1), M) → C(Δ (m + 1), Y)) (hl : ∀ σ, p.comp (lft σ) = σ) {A : Set M} (hA : MeasurableSet A) :
+    (z.1.sum fun σ a => a * g.svol ν (p ⁻¹' A) (vts (lft σ))) = (μ A).toReal ∧ μ A ≠ ⊤ := by
   obtain ⟨I, hI⟩ := h.exists_cochain
-  obtain ⟨h1, h2⟩ := h.count hν hf hI hμ z hz
+  obtain ⟨h1, h2⟩ := h.count hν hf hI hμ z hz hA
   refine ⟨?_, h2⟩
   rw [← h1]
   conv_rhs => rw [← Finsupp.sum_single z.1, Finsupp.sum, map_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   symm
-  have := hI univ (lft σ)
-  rw [hl, preimage_univ] at this
+  have := hI A (lft σ)
+  rw [hl] at this
   rw [← smul_single_one, map_smul, smul_eq_mul]
   exact congrArg _ this
 

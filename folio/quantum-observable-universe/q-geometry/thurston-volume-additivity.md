@@ -1,6 +1,6 @@
 **Thurston volume additivity**
 
-Let the complement of a hyperbolic knot be given an ideal triangulation by tetrahedra with vertices on the sphere at infinity, whose shapes $z_i$ solve the gluing and completeness equations; a single complex shape $z_i$ determines each straightened tetrahedron up to isometry. (Whether every cusped hyperbolic 3-manifold has a geometric ideal triangulation, one with every $\operatorname{Im} z_i > 0$, is open.)
+Let the complement of a hyperbolic knot be given an ideal triangulation. Number the vertices of each tetrahedron so that it has the orientation of the complement, and lift it to $\mathbb{H}^3$. The ends of each lifted tetrahedron converge to four points on the sphere at infinity. The *shape* $z_i$ is that of the ideal tetrahedron on these four points, and it determines this straightened tetrahedron up to isometry; if two of the points coincide, put $z_i = 0$ and $D(0) = 0$. If no two coincide in any tetrahedron, the shapes solve the gluing and completeness equations. Those equations can have other solutions, which come from other representations of the knot group and have a different sum: the shapes of the knot $5_2$ are polynomials in a root of a cubic, and the real root of this cubic gives a solution whose sum is zero. (Whether every cusped hyperbolic 3-manifold has a geometric ideal triangulation, one with every $\operatorname{Im} z_i > 0$, is open.)
 
 *The hyperbolic volume of the knot complement $S^3 \setminus \mathcal{K}$ is the signed sum of its tetrahedral volumes, a negatively oriented tetrahedron counting negatively:*
 
@@ -12,7 +12,7 @@ $$
 
 *where $D(z_i)$ is the Bloch-Wigner dilogarithm evaluated at the shape parameter. Flat tetrahedra ($z_i \in \mathbb{R}$) contribute zero volume.*
 
-Among such triangulations the signed sum does not depend on the one chosen \cite{neumann-zagier1985}. More generally, for any representation $\rho\colon \pi_1(M) \to \mathrm{Isom}^+(\mathbb{H}^3)$ of a cusped orientable 3-manifold $M$, the volume of $\rho$ is well defined and equals the volume obtained by straightening any ideal triangulation of $M$ \cite[§2]{francaviglia2003}.
+Among such triangulations the signed sum does not depend on the one chosen \cite{neumann-zagier1985}. More generally, let $\rho\colon \pi_1(M) \to \mathrm{Isom}^+(\mathbb{H}^3)$ be a representation of a cusped orientable 3-manifold $M$, hyperbolic or not, such that the image of each cusp group fixes a point at infinity. Choose such a point for each cusp of the universal cover, compatibly with $\rho$, and straighten an ideal triangulation of $M$ to ideal tetrahedra with vertices at these points. *The signed sum of their volumes is the same for every ideal triangulation of $M$ with the same orientation, and for every choice of the points.* It is the *volume of $\rho$*. Francaviglia defines this volume as an integral and proves that it is this sum \cite{francaviglia2003}.
 
 **Diagrams and torus knots**
 

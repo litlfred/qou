@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-enstrophy-step-bounds"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.global_persistence_subthreshold",
+  "leanRef": "qou:QOU.FluidDynamics.LowModeBlock.enstrophy_step_bounds",
   "text": "enstrophy-step-bounds-proof.md",
   "provenance": "authored"
 }

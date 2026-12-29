@@ -149,7 +149,11 @@ theorem reduced_of_edges (h : w.Mixed one p) {M : Type*} [CommGroup M] {s : Fin 
 commutative ring, solve the gluing equation of every edge (`hE`) and the meridian equation (`hm`) of a 2-bridge
 knot. Then there are segment variables `x`, they give a representation of the knot group, and for every flattening
 `f` the determinant of the 1-loop invariant is `t ∏ ζ ^ f`, where `t = ± 2 / τ` for the torsion `τ` of the adjoint
-complex. -/
+complex.
+
+Cited result: arxiv-2411.03801v2#theorem:1.1 (part; missing: the theorem of Kalelkar, Schleimer and Segerman that
+2–3 and 0–2 moves join any two essential ideal triangulations; along such a chain the 1-loop invariant is constant by
+`CuspedSolution.exists_oneLoop_eq`) -/
 theorem exists_hasInvTorsion_solution (h : w.Mixed one p) (hk : w.diagram.IsKnot)
     {s : Fin (n + 1) × Fin 4 → Fin 3 → Bˣ} (hs : ∀ y, ¬ w.Removed y → IsShape (s y))
     (hE : ∀ l, w.Used one p l → w.edgeProd one p s l = 1)

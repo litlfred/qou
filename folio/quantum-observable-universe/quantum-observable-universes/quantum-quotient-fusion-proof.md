@@ -4,7 +4,7 @@ Write $a, b, c, d$ for the entries of $T$, with rows $(a, b)$ and $(c, d)$. They
 $$
   S = \begin{pmatrix} d & -q^{-1}b \\ -q\,c & a \end{pmatrix}.
 $$
-A linear map $f$ on $V$ commutes with the coaction exactly when its matrix satisfies $Tf = fT$. Let $\Phi$ be an endomorphism of $V \otimes V$ for $H$, and write $\Phi(ij, kl)$ for its entry in row $ij$ and column $kl$. The map $E$ is $v$ times the row $\epsilon = (0, 1, -q, 0)$. The relations say that $v$ is fixed by the coaction and that $\epsilon$ is invariant, so $s \cdot \mathrm{id} + tE$ is always an endomorphism. We prove the converse.
+A linear map $f$ on $V$ commutes with the coaction exactly when its matrix satisfies $Tf = fT$. Let $\Phi$ be an endomorphism of $V \otimes V$ for $H$, and write $\Phi(ij, kl)$ for its entry in row $ij$ and column $kl$. The map $E$ is $v$ times the row $\epsilon = (0, 1, -q, 0)$. The relations say that $v$ is fixed by the coaction and that $\epsilon$ is invariant, so $s \cdot \mathrm{id} + tE$ is always an endomorphism. One proves the converse.
 
 **Step 1: four contractions.** The following matrices commute with $T$:
 $$
@@ -48,7 +48,7 @@ Their sum is $(1 + q^2)\bigl(\Phi(00, 00) - \Phi(11, 11)\bigr) = 0$. Put $s = \P
 $$
   \rho\,bd = 0, \qquad \rho\,ba = 0, \qquad \rho\,a^2 = \rho\,d^2 .
 $$
-We show that $\rho\,b = \rho\,c = 0$. From $\rho\,b\,ad = 0$ and $\rho\,b\,da = 0$ we get $\rho\,b = -q\,\rho\,b\,bc$ and $q\,\rho\,b = -\rho\,b\,bc$. Hence $(q^2 - 1)\,\rho\,b = 0$, and $\rho\,b = 0$. Next, $a^2c = q^2\,ca^2$ and $cd^2 = q^2\,d^2c$. Multiply $\rho\,a^2 = \rho\,d^2$ by $c$ on the right and on the left:
+One shows that $\rho\,b = \rho\,c = 0$. From $\rho\,b\,ad = 0$ and $\rho\,b\,da = 0$ one gets $\rho\,b = -q\,\rho\,b\,bc$ and $q\,\rho\,b = -\rho\,b\,bc$. Hence $(q^2 - 1)\,\rho\,b = 0$, and $\rho\,b = 0$. Next, $a^2c = q^2\,ca^2$ and $cd^2 = q^2\,d^2c$. Multiply $\rho\,a^2 = \rho\,d^2$ by $c$ on the right and on the left:
 $$
   q^2\,\rho\,ca^2 = \rho\,d^2c = q^{-2}\rho\,cd^2 = q^{-2}\rho\,ca^2 .
 $$

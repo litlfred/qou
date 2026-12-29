@@ -1,9 +1,9 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:topological-mass-formula",
+  interprets: "def:vacuum-volume-scale",
   label: "rem:skein-mass-relation",
-  title: "The Jones polynomial obeys the skein relation; the mass does not",
+  title: "The trace mass obeys the skein relation; a mass proportional to volume does not",
   uses: [
     "prop:no-skein-mass-relation",
     "rem:skein-decomposition",
@@ -18,6 +18,7 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
+    { kind: "refined-framing", date: "2026-12-28", body: "The single-level mass is the Markov trace itself (owner card tap 2026-12-28 05:53Z, \"Open it, then drop the modulus\"), a linear functional, so it satisfies the Hecke skein relation; its absolute value satisfies the inequality only. The 2026-11-16 ruling \"say Jones obeys skein, mass not\" was given for the absolute value and for the volume-proportional mass; the part on volume is unchanged." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`QOU.MassTheory.MuonWordFigureEightMismatch.muon_closure_ne_figureEight`)" },
     {
       kind: "refined-framing",

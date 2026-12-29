@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "def:f-bor-borromean-observable",
     "def:labelled-mass-trace",
-    "conj:proton-normaliser-kl-coordinate",
+    "prop:sign-line-bar-normaliser",
     "conj:proton-borromean-assembly",
   ],
   cites: ["geckpfeiffer2000"],

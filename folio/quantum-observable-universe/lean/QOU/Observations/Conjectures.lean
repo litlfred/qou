@@ -30,10 +30,6 @@ identity-placeholder degeneracies), paired with:
   proximity at `1 + ε` (`ClassicalLimitIsStandardPart.instProvable`, `polySurrealEval_standardPart_eq_classicalLimit`).
 - **`VacuumEpsilon' K`**, **`InfinitesimalFrobenius K`**, **`InfinitesimalObservability K`**:
   genuinely open over `opaque` QOU functionals.
-- **`ArchimedeanIsStandardPart K`**: replaces `PUnit` with non-subsingleton `ArchimedeanQOU`
-  (`1 < qParam`, `0 < massScale`, `¬ Subsingleton ArchimedeanQOU`) and `SurrealEpsilonQOU K`; derives
-  strict axiom recovery (`st frobeniusPairing = 1`, `st obsNorm = 0`, `st volNorm = 1`, `st vacEnergy = 0`)
-  and injectivity of lifts across distinct archimedean QOUs.
 - **`BigBangHeatDeath K obsMass epsOmega`**: proves unconditionally the rational endpoint laws for
   `c_q = (q - 1)⁻¹` and `ℏ_q = 1 - q⁻¹` at `1 + ε` and `ω`; encodes transfinite `epsOmega`
   (`0 < epsOmega ∧ ∀ n, epsOmega * ω^n < 1`), Big-Bang / Heat-Death standard parts (`0` vs `1`),
@@ -70,27 +66,7 @@ universe u
 
 variable (K : Type u) [SurrealField K]
 
-/-! ## §1 — Archimedean vs $\varepsilon$-Relaxed Surreal QOU Data & Opaque Functionals -/
-
-/-- Non-subsingleton **archimedean QOU datum** (`appendix-surreals/archimedean-stpart.md`),
-replacing the former `PUnit` placeholder with genuine observable invariants `(qParam, massScale)`. -/
-structure ArchimedeanQOU where
-  /-- Archimedean deformation parameter `q > 1`. -/
-  qParam : ℝ
-  hq_gt_one : 1 < qParam
-  /-- Positive fundamental mass scale. -/
-  massScale : ℝ
-  hmass_pos : 0 < massScale
-
-/-- `ArchimedeanQOU` has infinitely many distinct inhabitants and is NOT a `Subsingleton`
-(eliminating the `Subsingleton.elim` triviality of `qou-g4x1` §C). -/
-theorem not_subsingleton_archimedeanQOU : ¬ Subsingleton ArchimedeanQOU := by
-  intro hsub
-  let Q₁ : ArchimedeanQOU := ⟨2, by norm_num, 1, by norm_num⟩
-  let Q₂ : ArchimedeanQOU := ⟨3, by norm_num, 1, by norm_num⟩
-  have heq : Q₁ = Q₂ := Subsingleton.elim Q₁ Q₂
-  have hq : (2 : ℝ) = 3 := congrArg ArchimedeanQOU.qParam heq
-  norm_num at hq
+/-! ## §1 — Opaque Functionals of a Surreal QOU -/
 
 /-- Surreal QOU carrier alias used by the three `opaque`-functional classes (`VacuumEpsilon'`,
 `InfinitesimalFrobenius`, `InfinitesimalObservability`). -/
@@ -108,42 +84,16 @@ noncomputable opaque QOU_ObservabilityNorm {K : Type u} [SurrealField K]
 noncomputable opaque QOU_VacuumEnergy {K : Type u} [SurrealField K]
     (_Q : QOU_Surreal K) : K
 
-/-- Structured **$\varepsilon$-relaxed surreal QOU datum** matching the four-row relaxation table of
-`appendix-surreals/archimedean-stpart.md` (`Frobenius = 1 + O(ε)`, `|Observability| ≤ ε`,
-`Volume = 1 + ε`, `Vacuum = ε`). -/
-structure SurrealEpsilonQOU (K : Type u) [SurrealField K] where
-  qSurreal : K
-  massSurreal : K
-  frobeniusPairing : K
-  obsNorm : K
-  volNorm : K
-  vacEnergy : K
-
-/-- Opaque categorical admissibility predicate witnessing that a `SurrealEpsilonQOU K` arises from
-an actual surreal ribbon/Frobenius QOU `(C, Θ, G, S)` over `K`. -/
-opaque IsCategoricalSurrealQOU {K : Type u} [SurrealField K]
-    (_SQ : SurrealEpsilonQOU K) : Prop
-
-/-- Standard-part projection of a `SurrealEpsilonQOU K` onto its 6 real observable components. -/
-noncomputable def SurrealEpsilonQOU.standardPartTuple {K : Type u} [SurrealField K]
-    (SQ : SurrealEpsilonQOU K) : ℝ × ℝ × ℝ × ℝ × ℝ × ℝ :=
-  (standardPart SQ.qSurreal,
-   standardPart SQ.massSurreal,
-   standardPart SQ.frobeniusPairing,
-   standardPart SQ.obsNorm,
-   standardPart SQ.volNorm,
-   standardPart SQ.vacEnergy)
-
 /-! ## §2 — Open Opaque-Functional Classes -/
 
-/-- **Conjecture: Infinitesimal Frobenius deviation (`conj:infinitesimal-frobenius`).** -/
+/-- **Infinitesimal Frobenius deviation.** Such a pairing is perfect in the strict sense (`prop:infinitesimal-relaxations-collapse`, part 1). -/
 class InfinitesimalFrobenius where
   exists_nontrivial_deviation :
     ∃ (SQ : QOU_Surreal K),
       QOU_FrobeniusPairing SQ ≠ 1
       ∧ SurrealField.IsInfinitesimal (QOU_FrobeniusPairing SQ - 1)
 
-/-- **Conjecture: Infinitesimal observability (`conj:infinitesimal-observability`).** -/
+/-- **Infinitesimal observability norm.** For a dimension the relaxed bound forces zero (`prop:infinitesimal-relaxations-collapse`, part 2). -/
 class InfinitesimalObservability where
   exists_nontrivial_observability :
     ∃ (SQ : QOU_Surreal K),
@@ -220,77 +170,6 @@ theorem standardPart_one_plus_epsilon :
       ((1 + epsilonSurreal K) - SurrealField.ofReal (1 : ℝ)) := by
     rwa [hdiff]
   exact (isFinite_decomposition hfin_one_plus).unique (standardPart_spec hfin_one_plus) hinf_diff
-
-/-! ## §3 — Upgraded Kernel 1: `ArchimedeanIsStandardPart` (`conj:archimedean-stpart`, `qou-g4x1` §C) -/
-
-/-- **Upgraded `ArchimedeanIsStandardPart` (`0` `PUnit`, no global instance):**
-Every archimedean QOU `Q : ArchimedeanQOU` lifts to a categorically admissible `SurrealEpsilonQOU K`
-with non-trivial $\varepsilon$-relaxed Frobenius, observability, volume (`1 + ε`), and vacuum (`ε`)
-invariants whose finite `(qSurreal, massSurreal)` projections recover `(Q.qParam, Q.massScale)`. -/
--- Ref: [robinson1966] §3.2, [conway1976] §0
-class ArchimedeanIsStandardPart : Prop where
-  exists_epsilon_lift :
-    ∀ (Q : ArchimedeanQOU), ∃ (SQ : SurrealEpsilonQOU K),
-      IsCategoricalSurrealQOU SQ ∧
-      SurrealField.IsFinite SQ.qSurreal ∧
-      SurrealField.IsFinite SQ.massSurreal ∧
-      standardPart SQ.qSurreal = Q.qParam ∧
-      standardPart SQ.massSurreal = Q.massScale ∧
-      SQ.frobeniusPairing ≠ 1 ∧
-      SurrealField.IsInfinitesimal (SQ.frobeniusPairing - 1) ∧
-      SQ.obsNorm ≠ 0 ∧
-      |SQ.obsNorm| ≤ epsilonSurreal K ∧
-      SQ.volNorm = 1 + epsilonSurreal K ∧
-      SQ.vacEnergy = epsilonSurreal K
-
-/-- **Derived Theorem (`archimedean-stpart.md` Step 3 — strict QOU axioms recovered under `st`):**
-For every surreal lift `SQ` supplied by `[ArchimedeanIsStandardPart K]`, applying `standardPart`
-collapses all four $\varepsilon$-relaxed QOU invariants onto the exact strict archimedean values
-`(1, 0, 1, 0)` while recovering `(Q.qParam, Q.massScale)`. -/
-theorem ArchimedeanIsStandardPart.strict_axioms_recovered_under_st
-    [h : ArchimedeanIsStandardPart K] (Q : ArchimedeanQOU) :
-    ∃ SQ : SurrealEpsilonQOU K,
-      IsCategoricalSurrealQOU SQ ∧
-      SQ.standardPartTuple = (Q.qParam, Q.massScale, 1, 0, 1, 0) := by
-  obtain ⟨SQ, hcat, _, _, hq, hm, _, hfrob_inf, _, hobs_le, hvol, hvac⟩ :=
-    h.exists_epsilon_lift Q
-  refine ⟨SQ, hcat, ?_⟩
-  have hfrob_st : standardPart SQ.frobeniusPairing = 1 := by
-    have hfin : SurrealField.IsFinite SQ.frobeniusPairing := by
-      have hs := (SurrealField.one_isFinite (K := K)).add hfrob_inf.isFinite
-      have heq : (1 : K) + (SQ.frobeniusPairing - 1) = SQ.frobeniusPairing := by ring
-      rwa [heq] at hs
-    have hinf1 : SurrealField.IsInfinitesimal (SQ.frobeniusPairing - SurrealField.ofReal 1) := by
-      rwa [map_one]
-    exact (isFinite_decomposition hfin).unique (standardPart_spec hfin) hinf1
-  have hobs_inf : SurrealField.IsInfinitesimal SQ.obsNorm := by
-    intro r hr
-    exact lt_of_le_of_lt (le_trans hobs_le (le_abs_self _)) (epsilonSurreal_isInfinitesimal K r hr)
-  have hobs_st : standardPart SQ.obsNorm = 0 := standardPart_of_infinitesimal hobs_inf
-  have hvol_st : standardPart SQ.volNorm = 1 := by
-    rw [hvol]
-    exact standardPart_one_plus_epsilon K
-  have hvac_st : standardPart SQ.vacEnergy = 0 := by
-    rw [hvac]
-    exact standardPart_of_infinitesimal (epsilonSurreal_isInfinitesimal K)
-  simp [SurrealEpsilonQOU.standardPartTuple, hq, hm, hfrob_st, hobs_st, hvol_st, hvac_st]
-
-/-- **Derived Separation Theorem:** distinct `Q₁, Q₂ : ArchimedeanQOU` (`Q₁.qParam ≠ Q₂.qParam`)
-admit strictly distinct surreal lifts `SQ₁ ≠ SQ₂` (impossible under the former `PUnit` model). -/
-theorem ArchimedeanIsStandardPart.distinct_lifts_of_distinct_qParam
-    [h : ArchimedeanIsStandardPart K] {Q₁ Q₂ : ArchimedeanQOU}
-    (hne : Q₁.qParam ≠ Q₂.qParam) :
-    ∃ SQ₁ SQ₂ : SurrealEpsilonQOU K,
-      IsCategoricalSurrealQOU SQ₁ ∧ IsCategoricalSurrealQOU SQ₂ ∧
-      standardPart SQ₁.qSurreal = Q₁.qParam ∧
-      standardPart SQ₂.qSurreal = Q₂.qParam ∧
-      SQ₁ ≠ SQ₂ := by
-  obtain ⟨SQ₁, hcat₁, _, _, hq₁, _⟩ := h.exists_epsilon_lift Q₁
-  obtain ⟨SQ₂, hcat₂, _, _, hq₂, _⟩ := h.exists_epsilon_lift Q₂
-  refine ⟨SQ₁, SQ₂, hcat₁, hcat₂, hq₁, hq₂, ?_⟩
-  intro heq
-  rw [heq, hq₂] at hq₁
-  exact hne hq₁.symm
 
 /-! ## §4 — Upgraded Kernel 2: `BigBangHeatDeath` (`conj:bigbang-heatdeath`, `qou-g4x1` §B1) -/
 
@@ -476,7 +355,8 @@ theorem isTranscendentalFormalJet_infinitely_many_nonzero_coeffs
 Asserts that `massJet : PowerSeries ℚ` (`constantCoeff = 0`, `coeff 1 = 1`) is a **transcendental
 formal jet** (`IsTranscendentalFormalJet massJet`, e.g. a polylogarithmic Hahn/jet expansion) whose
 degree-`N` partial sums in `ε = ω⁻¹` asymptotically match `surrealMass (1 + ε)` to order `o(ε^N)`
-for every truncation order `N : ℕ`. -/
+for every truncation order `N : ℕ`. It holds for the surreal numbers and every such jet:
+`hahnSubstrate_surreal` (`prop:surreal-power-series`). -/
 -- Ref: [ehrlich2012]
 class HahnSubstrate (massJet : PowerSeries ℚ) (surrealMass : K → K) : Prop where
   jet_const_zero : PowerSeries.constantCoeff massJet = 0
@@ -604,7 +484,7 @@ theorem JonesBirthday.coincident_pair_requires_two_birthdays
     have hn2 : α ∉ h.supp k₂ := fun hm => hα (Finset.mem_singleton.mp (hsub (Finset.mem_union_right _ hm)))
     rw [h.zero_outside_supp k₁ α hn1, h.zero_outside_supp k₂ α hn2]
 
-/-! ## §7 — Upgraded Kernel 5: `OnPModularHecke` (`conj:on-p-modular-hecke`, `qou-g4x1` §D) -/
+/-! ## §7 — Upgraded Kernel 5: `OnPModularHecke` (ruled out by `prop:infinitesimal-relaxations-collapse`, part 4; `qou-g4x1` §D) -/
 
 /-- Characteristic-`p` depth-`≤ n` nimber carrier `(Fin n → ZMod p)`, equipped with genuine
 digit-wise mod-`p` nim-addition (`AddCommGroup`, `p • x = 0`), replacing `abbrev Fin (p^n)`. -/
@@ -622,11 +502,12 @@ theorem nimberDepthVector_char_p_and_card (p n : ℕ) [NeZero p] :
   ext i
   simp [Pi.smul_apply, nsmul_eq_mul]
 
-/-- **Upgraded `OnPModularHecke` (`appendix-surreals/on-p-modular-hecke.md`, `0` self-`id` vacuity):**
+/-- **Upgraded `OnPModularHecke` (`0` self-`id` vacuity; ruled out for `n = 1` by `prop:infinitesimal-relaxations-collapse`):**
 Given a family of modular Kazhdan–Lusztig cell carriers `Cell : ℕ → Type` equipped with a
 `(ZMod p)ˣ`-action `frobCell` and cell complexity depth `cellDepth`, asserts at every strand rank `n`
 a bijection `φ : Cell n ≃ NimberDepthVector p n` intertwining `frobCell` with coordinatewise `(ZMod p)ˣ`
-scaling AND preserving complexity depth `cellDepth n x = nimberSupportDepth (φ x)`. -/
+scaling AND preserving complexity depth `cellDepth n x = nimberSupportDepth (φ x)`. It fails
+whenever there is one cell on one strand (`not_onPModularHecke_of_card_one`). -/
 -- Ref: [conway1976] §16
 class OnPModularHecke (p : ℕ) [Fact (Nat.Prime p)]
     (Cell : ℕ → Type) [∀ n, Fintype (Cell n)]
@@ -683,7 +564,7 @@ theorem OnPModularHecke.not_of_pos_depth
   obtain ⟨x₀, hx₀, _⟩ := @OnPModularHecke.unique_depth_zero_cell p _ Cell _ frobCell (fun _ _ => 1) h 0
   exact one_ne_zero hx₀
 
-/-! ## §8 — Upgraded Kernel 6: `KashaevSurreal` (`conj:kashaev-surreal`, `qou-g4x1` §E) -/
+/-! ## §8 — Upgraded Kernel 6: `KashaevSurreal` (`prop:kashaev-standard-part`, `qou-g4x1` §E) -/
 
 /-- **Unconditional Subleading Remainder Grade & Divergence Theorem (`kashaev-surreal.md` C1 & C2, `0 sorry`):**
 For any infinite `logOmega : K` (`∀ n : ℕ, (n : K) < logOmega`) in the Berarducci–Mantova grade
@@ -774,7 +655,11 @@ For caller-supplied period symbol `piSym : ℝ` (standing for `π`), knot carrie
 surreal Kashaev log-modulus `kashaevLogModulus : KnotType → K` (representing `log|J_K(ζ_ω, ω)|`
 in the Berarducci–Mantova transseries lift), and hyperbolic volume `vol : KnotType → ℝ`:
 1. `(2 · piSym · kashaevLogModulus k) / ω` is finite in `K` for every `k : KnotType`;
-2. its standard part equals `vol k`. -/
+2. its standard part equals `vol k`.
+
+Both say that the scaled log-modulus is infinitely close to `vol k` (`kashaevSurreal_iff`). For the
+figure-eight knot this holds (`kashaevSurreal_figureEight`); for all knots it is the volume
+conjecture. -/
 -- Ref: [kashaev1997], [murakami-murakami2001]
 class KashaevSurreal (piSym : ℝ) (KnotType : Type) (kashaevLogModulus : KnotType → K)
     (vol : KnotType → ℝ) : Prop where

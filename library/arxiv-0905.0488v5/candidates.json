@@ -21,9 +21,47 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 0,
-  "by_kind": {},
-  "formalization_candidates": 0
+  "candidates": 2,
+  "by_kind": {
+   "theorem": 1,
+   "corollary": 1
+  },
+  "formalization_candidates": 2
  },
- "candidates": []
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "thm",
+   "number": "7.2",
+   "name": "Total trivialization",
+   "statement": "Let X have enough O_X-acyclic open sets, and let (G, A, cp) be a twisted associative or Poisson R-deformation of O_X. For an open set U: if H^2(U, O_X) = 0, the groupoid G(U) is nonempty; if H^1(U, O_X) = 0, the groupoid G(U) is connected.",
+   "section_file": "sections/sec-007-7-total-trivialization-of-twisted-deformations.md",
+   "section_title": "Total Trivialization of Twisted Deformations",
+   "pages": "33-36",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. The Lean theorem linked to this claim is the associative case, the one the folio uses.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "cor",
+   "number": "7.5",
+   "name": "Deformations and twisted deformations have the same classes",
+   "statement": "In the situation of Theorem 7.2, suppose H^1(X, O_X) = H^2(X, O_X) = 0. Then the map from gauge equivalence classes of associative or Poisson R-deformations of O_X to twisted gauge equivalence classes of twisted R-deformations is a bijection.",
+   "section_file": "sections/sec-007-7-total-trivialization-of-twisted-deformations.md",
+   "section_title": "Total Trivialization of Twisted Deformations",
+   "pages": "33-36",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. The Lean theorem linked to this claim is the associative case, the one the folio uses.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  }
+ ]
 }

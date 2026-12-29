@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sweedler-noncommutative-jet"
   ],
+  "leanRef": "qou:QOU.LiftingDescent.Sweedler.sweedler_jet_every_item",
   "text": "sweedler-noncommutative-jet-proof.md",
   "provenance": "authored"
 }
