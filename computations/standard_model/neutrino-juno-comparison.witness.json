@@ -1,0 +1,216 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-29T17:14:26.319769+00:00",
+  "commitSha": "d14556ea7344419e917c2461c357489aedb192f6",
+  "assertions": [
+    {
+      "name": "f3_ratio_is_square_of_mass_ratio",
+      "computed": "4.1761948595190556971e-53",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-20",
+      "source": "r = (m2/m3)^2 at m1 = 0"
+    },
+    {
+      "name": "f3_ladder_geometric_mean",
+      "computed": "1.3050608935997049053e-54",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-20",
+      "source": "r_inv r_mul = r_0^2 (F3BringDoubletMeanSelection)"
+    },
+    {
+      "name": "tm2_slice_above_one_third",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "3 s12^2 (1 - s13^2) = 1"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "neutrino-juno-comparison",
+  "scriptFile": "neutrino_juno_comparison.py",
+  "scriptHash": "bdcae4c5efd3",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/neutrino_juno_comparison.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/neutrino_juno_comparison.py"
+  },
+  "description": "Seesaw, F3 and F10 neutrino predictions against JUNO (comparison only, every arm listed, bean qou-nurv).",
+  "data": {
+    "policy": "comparison only; selected = none; the table keys are the experiment, the arms are read from other witnesses",
+    "juno": {
+      "citation": "JUNO Collaboration, arXiv:2609.37895v2 (2026), normal ordering",
+      "ratio_note": "dm21^2/dm31^2 formed from the two published values, correlation ignored",
+      "dm21_sq_eV2": {
+        "value": "7.388e-5",
+        "err_up": "7.8e-7",
+        "err_low": "7.8e-7"
+      },
+      "dm31_sq_eV2": {
+        "value": "0.002509",
+        "err_up": "2.7e-5",
+        "err_low": "2.5e-5"
+      },
+      "sin2_theta12": {
+        "value": "0.3036",
+        "err_up": "0.0064",
+        "err_low": "0.0064"
+      },
+      "ratio": {
+        "value": "0.0294459944201",
+        "err_up": "0.000427472",
+        "err_low": "0.000443911"
+      },
+      "sqrt_dm31_eV": {
+        "value": "0.0500899191455",
+        "err_up": "0.000269515",
+        "err_low": "0.000249551"
+      }
+    },
+    "ratio_f3": {
+      "k_minus_1_markov_normalised": {
+        "predicted": "0.029906600044327067157",
+        "pull_sigma": "1.07750973153",
+        "rel_pct": "1.56423864539"
+      },
+      "k_0_classical_16h4": {
+        "predicted": "0.030563722628612767205",
+        "pull_sigma": "2.61473798519",
+        "rel_pct": "3.79585825012"
+      },
+      "k_plus_1_unnormalised": {
+        "predicted": "0.031235283834812636541",
+        "pull_sigma": "4.18574297714",
+        "rel_pct": "6.07651210279"
+      }
+    },
+    "scale": {
+      "without_running": {
+        "sqrt_dm31_eV": {
+          "predicted": "0.050532368203644561522",
+          "pull_sigma": "1.64164722591",
+          "rel_pct": "0.883309587478"
+        },
+        "dm31_sq_eV2": {
+          "predicted": "0.0025535202362687078895",
+          "pull_sigma": "1.64889763958",
+          "rel_pct": "1.77442153323"
+        },
+        "dm21_sq_eV2_k_0": {
+          "predicted": "0.00007804508422786652707",
+          "pull_sigma": "5.33985157419",
+          "rel_pct": "5.63763430951"
+        },
+        "dm21_sq_eV2_k_minus_1": {
+          "predicted": "0.000076367108411183802369",
+          "pull_sigma": "3.18860052716",
+          "rel_pct": "3.36641636598"
+        }
+      },
+      "with_running": {
+        "sqrt_dm31_eV": {
+          "predicted": "0.0406119999275988",
+          "pull_sigma": "-37.9798565833",
+          "rel_pct": "-18.9218097764"
+        },
+        "dm31_sq_eV2": {
+          "predicted": "0.0016493345381192849364",
+          "pull_sigma": "-34.3866184752",
+          "rel_pct": "-34.2632707007"
+        },
+        "dm21_sq_eV2_k_minus_1": {
+          "predicted": "0.000049325988370828369716",
+          "pull_sigma": "-31.4795020887",
+          "rel_pct": "-33.2349913768"
+        }
+      }
+    },
+    "sin2_theta12": {
+      "f10_branch_A": {
+        "predicted": "0.29911511159698454295",
+        "pull_sigma": "-0.700763812971",
+        "rel_pct": "-1.47723596937"
+      },
+      "f10_branch_B": {
+        "predicted": "0.29630132206423245856",
+        "pull_sigma": "-1.14041842746",
+        "rel_pct": "-2.40404411587"
+      },
+      "arm_C3_bring_z5_phase": {
+        "predicted": "0.29777947294599347102",
+        "pull_sigma": "-0.909457352189",
+        "rel_pct": "-1.91716964888"
+      },
+      "arm_C3_TM2_slice": {
+        "predicted": "0.34074922501995916015",
+        "pull_sigma": "5.80456640937",
+        "rel_pct": "12.2362401252"
+      },
+      "TM2_lower_bound_one_third": {
+        "predicted": "0.33333333333333333333",
+        "pull_sigma": "4.64583333333",
+        "rel_pct": "9.79358805446"
+      }
+    },
+    "minimum_mass_sum_NO_meV": "58.685267",
+    "upstream_witness_hashes": [
+      {
+        "path": "seesaw-pmns-weinberg-lock.witness.json",
+        "sha256": "4dcb9535dc07e6d5e8c8f56267193a31f6e04535348283c9a71026bd14df9ce4",
+        "size_bytes": 29440,
+        "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+        "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+        "computedAt": "2026-12-27T12:19:50.317317+00:00"
+      },
+      {
+        "path": "f3-bring-doublet-mean-selection.witness.json",
+        "sha256": "60f80333399030d5906fd2af6d9eb6aed0018e5eaff2b476831ac6ded715196c",
+        "size_bytes": 29905,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "scriptCommitSha": "f6ae71b41ce8db017e05be4871393b41de760640",
+        "computedAt": "2026-12-27T13:42:21.306917+00:00"
+      },
+      {
+        "path": "f3-f6-neutrino-mass-scale-triad.witness.json",
+        "sha256": "72694858b74b2c62f5127ca0fa5079b3e81b2d2b0288ee5a7a8719925baaef7c",
+        "size_bytes": 33851,
+        "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
+        "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
+        "computedAt": "2026-12-26T17:11:57.329107+00:00"
+      },
+      {
+        "path": "f10-octant-leptogenesis-symmetry.witness.json",
+        "sha256": "2f50a3ac596eae1a5104c55b53c6106d1d4aa9117e75e6b2c2aa185e92b92078",
+        "size_bytes": 22828,
+        "commitSha": "7912c7a866458db83e76f06c010975302e434923",
+        "scriptCommitSha": "c7c24b04dec88149261aec093503dce792e00ef6",
+        "computedAt": "2026-12-26T16:10:27.390252+00:00"
+      }
+    ]
+  },
+  "caveats": [
+    "Measured values enter only the comparison. The F2 scale, the F3 rule and the F10 branches are selected elsewhere."
+  ]
+}

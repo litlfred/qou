@@ -9,5 +9,10 @@ export default prose({
       date: "2026-12-26",
       body: "Lean anchors: QOU.StandardModel.F3BringDoubletMeanSelection and QOU.StandardModel.F3F6NeutrinoMassScaleTriadBridge. Witnesses: computations/standard_model/f3-bring-doublet-mean-selection.witness.json and computations/standard_model/f3-f6-neutrino-mass-scale-triad.witness.json (fitted_parameters = 0, selected = none).",
     },
+    {
+      kind: "status",
+      date: "2026-12-29",
+      body: "Owner card 2026-12-29 17:11Z ('Fix all the page errors', card cmsg_01CLiYvjTLE97k3bqmy2GDQMR7vZA3jxWC9KYfwW3b8xSy, bean qou-nurv): 16 tanh^2(ln q0) is m2/m3 and the splitting ratio is its square; normal ordering relabelled as assumed; JUNO comparison added from computations/standard_model/neutrino-juno-comparison.witness.json.",
+    },
   ],
 });
