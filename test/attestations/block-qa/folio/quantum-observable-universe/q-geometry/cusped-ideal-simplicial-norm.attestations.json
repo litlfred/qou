@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/cusped-ideal-simplicial-norm",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/cusped-ideal-simplicial-norm"
+    "id": "folio/quantum-observable-universe/q-geometry/cusped-ideal-simplicial-norm",
+    "path": "folio/quantum-observable-universe/q-geometry/cusped-ideal-simplicial-norm"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

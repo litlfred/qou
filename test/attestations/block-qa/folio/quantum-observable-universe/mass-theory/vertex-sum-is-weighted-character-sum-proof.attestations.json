@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/braids-and-knots/vertex-sum-is-weighted-character-sum-proof",
-    "path": "folio/quantum-observable-universe/braids-and-knots/vertex-sum-is-weighted-character-sum-proof"
+    "id": "folio/quantum-observable-universe/mass-theory/vertex-sum-is-weighted-character-sum-proof",
+    "path": "folio/quantum-observable-universe/mass-theory/vertex-sum-is-weighted-character-sum-proof"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

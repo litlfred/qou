@@ -3,17 +3,17 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/smearing-simplicial-volume",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/smearing-simplicial-volume"
+    "id": "folio/quantum-observable-universe/q-geometry/gromov-thurston-volume",
+    "path": "folio/quantum-observable-universe/q-geometry/gromov-thurston-volume"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "97df249f7877",
-          "ts": "72e96fb5e06d",
-          "lean": "6dc29e28bd40",
-          "lean_statement": "0a9cbb18e817"
+          "md": "877170c2f294",
+          "ts": "04ff32b74194",
+          "lean": "e0c34f2e2c27",
+          "lean_statement": "146733805e5d"
         },
         "result": "pass",
         "reviewer": {
@@ -28,10 +28,10 @@
       },
       {
         "field_hash": {
-          "md": "97df249f7877",
-          "ts": "72e96fb5e06d",
-          "lean": "6dc29e28bd40",
-          "lean_statement": "0a9cbb18e817"
+          "md": "877170c2f294",
+          "ts": "0e283962f087",
+          "lean": "e0c34f2e2c27",
+          "lean_statement": "146733805e5d"
         },
         "result": "pass",
         "reviewer": {

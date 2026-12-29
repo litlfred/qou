@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/quantum-observable-universes/photon-vertex-least-action",
-    "path": "folio/quantum-observable-universe/quantum-observable-universes/photon-vertex-least-action"
+    "id": "folio/quantum-observable-universe/particles-defined/photon-vertex-least-action",
+    "path": "folio/quantum-observable-universe/particles-defined/photon-vertex-least-action"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

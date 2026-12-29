@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/braids-and-knots/colour-tube-monodromy-braided",
-    "path": "folio/quantum-observable-universe/braids-and-knots/colour-tube-monodromy-braided"
+    "id": "folio/quantum-observable-universe/brings-surface/colour-tube-monodromy-braided",
+    "path": "folio/quantum-observable-universe/brings-surface/colour-tube-monodromy-braided"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

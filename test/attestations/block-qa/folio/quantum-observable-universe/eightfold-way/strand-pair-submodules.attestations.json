@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/braids-and-knots/strand-pair-submodules",
-    "path": "folio/quantum-observable-universe/braids-and-knots/strand-pair-submodules"
+    "id": "folio/quantum-observable-universe/eightfold-way/strand-pair-submodules",
+    "path": "folio/quantum-observable-universe/eightfold-way/strand-pair-submodules"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

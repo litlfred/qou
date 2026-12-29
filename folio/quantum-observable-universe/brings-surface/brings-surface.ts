@@ -51,6 +51,9 @@ export default chapter({
         "t-duality-elliptic",
         "color-tube-cubic",
         "color-tube-fibers",
+        "colour-tube-casimir-monodromy",
+        "colour-tube-monodromy-braided",
+        "colour-tube-monodromy-quantum-weyl",
       ],
     }),
     section({

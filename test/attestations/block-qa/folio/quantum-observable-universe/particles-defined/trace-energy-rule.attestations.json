@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-endomorphism/trace-energy-rule",
-    "path": "folio/quantum-observable-universe/mass-endomorphism/trace-energy-rule"
+    "id": "folio/quantum-observable-universe/particles-defined/trace-energy-rule",
+    "path": "folio/quantum-observable-universe/particles-defined/trace-energy-rule"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
