@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "0ede4270b7b3bfd01e14a2f5eb1d9c4ec1cacc3a",
         "evidence": "Same argument: central deck isometry T (exists_central_deck), square in normal form (exists_conj_similarity), cylinder or slab disjoint from its translates (vol_eq_top_of_translation, vol_eq_top_of_dilation), countable deck group (vol_le_of_disjoint); volume 0 by the convention in IsLinkVolume."
+      },
+      {
+        "field_hash": {
+          "md": "0505aa1ca3ab",
+          "ts": "bf11a5bcf6c8",
+          "lean": "0d093de56b6e",
+          "lean_statement": "25b88f3faa9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
+        "evidence": "Item 1 cites simplicial volume zero for v3||T(p,q)||; hyperbolic volume 0 as Lean states."
       }
     ]
   }

@@ -56,6 +56,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: Σ_{k=1}^{N−1} Cl_n(2πk/N) = (N^{1−n} − 1)ζ(n) for n odd, 0 for n even. Lean orbit_sum_all_depths (field of characteristic 0, ζ primitive N-th root, n ≥ 2, N ≥ 2) proves the same case split for glaisherEval E n (ζ^k) against zetaEval E n, where E : DirichletEval is any linear summation functional on ℕ-sequences invariant under the dilation m ↦ Nm (the property of Σ_{m≥1} that the roots-of-unity filter needs). That is the ring-first form of the same argument the narrative proof gives: filter Σ_k ζ^{km} = N·[N | m], rescale, take the cosine (odd) or sine (even) part.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "14a8583d72ba",
+          "ts": "bbb8e31c1ba1",
+          "lean": "50e9ffbf5172",
+          "lean_statement": "9a723276bc36"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
+        "evidence": "Stated for an N-dilation-invariant linear evaluation E, matching orbit_sum_all_depths over DirichletEval; real series is the proof's specialisation."
       }
     ],
     "proof-statement-integrity": [

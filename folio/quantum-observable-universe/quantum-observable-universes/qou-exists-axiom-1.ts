@@ -8,7 +8,7 @@ export default lemma({
   lean: { ref: "qou:QOU.QuantumObservableUniverse.Axiom1.exists_axiom_1_full",
     validation: "not_checked",
   },
-  title: "Axiom 1 — Haar state gives a non-degenerate Frobenius pairing",
+  title: "Axiom W1 — Haar state gives a non-degenerate Frobenius pairing",
   tags: ["haar-state", "frobenius-pairing", "non-degenerate", "woronowicz"],
   uses: ["def:quantum-observable-universe"],
   proofs: ["prf:qou-exists-axiom-1"],

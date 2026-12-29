@@ -39,6 +39,18 @@
    "configFile": "lakefile.toml"
   },
   {
+   "url": "https://github.com/litlfred/mathlib4",
+   "type": "git",
+   "subDir": "MathlibContrib",
+   "scope": "",
+   "rev": "1647e4092d577453d8e7e31f43fd1d31c616fca7",
+   "name": "mathlibContrib",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "1647e4092d577453d8e7e31f43fd1d31c616fca7",
+   "inherited": true,
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/leanprover-community/mathlib4",
    "type": "git",
    "subDir": null,

@@ -246,6 +246,22 @@
         "reviewed_at": "2026-12-22T16:38:29.106Z",
         "reviewed_sha": "63191e01e9c280664670a65a72d6d838552c2d84",
         "notes": "Independent agreement review on main 63191e01e9 (the reviewer wrote neither the block nor the Lean). Only change since the last pass: (C, A, tau) is now called a model of a quantum universe. frobenius_pairing_unique has the statement's hypotheses (non-degenerate and symmetric forms, centre equal to R.1 with injective structure map) and both conclusions, the second under faithfulness of tau on Hom(A, 1). The step from symmetry to a central, and from central to a unit scalar, was recomputed. Recompiled: no error, no sorry, axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "8b6fa363ca07",
+          "ts": "e71b98d168b6",
+          "lean": "8563ede0018a",
+          "lean_statement": "32184984dc3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
+        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): only the notation of the last display changed (∫ab for the angle bracket); passed, Lean statement unchanged."
       }
     ],
     "proof-rater-strategy-clarity": [

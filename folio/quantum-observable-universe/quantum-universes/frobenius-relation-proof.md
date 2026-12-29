@@ -1,10 +1,10 @@
 The Frobenius form $\int_A$ and the multiplication $\mu$ together
-define a non-degenerate pairing
-$\langle a, b \rangle = \int_A(\mu(a \otimes b))$
-([Frobenius pairing](#def:frobenius-pairing)). Non-degeneracy gives a
+define the pairing
+$\int ab = \int_A(\mu(a \otimes b))$
+([Frobenius pairing](#def:frobenius-pairing)). By hypothesis it has a
 copairing $\gamma = \sum_i \gamma_i' \otimes \gamma_i'' \in A \otimes A$, the
 unique element satisfying the snake identity
-$\sum_i \langle a, \gamma_i' \rangle\, \gamma_i'' = a$ for all $a \in A$.
+$\sum_i \bigl(\int a \gamma_i'\bigr)\, \gamma_i'' = a$ for all $a \in A$.
 The comultiplication dual to $\mu$ under the pairing is
 
 $$

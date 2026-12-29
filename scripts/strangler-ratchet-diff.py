@@ -214,11 +214,23 @@ def _baseline_key_candidates(k: str) -> list[str]:
     return [k, f"folio/quantum-observable-universe/{k}"]
 
 
+# {new path: old path} since the base, filled by main() from renames_since().
+# Read before falling back to `git log --follow`, which costs ~20 s a file on
+# this repository and made a 120-module move take most of an hour.
+_RENAMES: dict = {}
+
+
 def _git_renamed_from(k: str, dropped: set[str]) -> str | None:
     """If baseline key `k` corresponds to a tracked file renamed in git history
     from a dropped baseline key `old_k in dropped`, return `old_k`."""
     if not dropped:
         return None
+    for cand in _baseline_key_candidates(k):
+        old_full = _RENAMES.get(cand)
+        if old_full:
+            for old_k in sorted(dropped):
+                if old_full in _baseline_key_candidates(old_k):
+                    return old_k
     for cand in _baseline_key_candidates(k):
         if not (ROOT / cand).exists():
             continue
@@ -310,6 +322,14 @@ def resolve_base(ref: str | None) -> str | None:
 
 
 def selftest() -> int:
+
+    # a move that left a shim at the old path: followed through the commit that
+    # renamed it, under whichever root the ratchet prints paths from
+    mv = {"f/lean/Theme/K.lean": "f/lean/Ext/Elec/K.lean"}
+    assert _renamed_from("Theme/K.lean", mv) == "Ext/Elec/K.lean"
+    assert _renamed_from("lean/Theme/K.lean", mv) == "lean/Ext/Elec/K.lean"
+    assert new_findings("g", {("Theme/K.lean", "t"): 2}, {("Ext/Elec/K.lean", "t"): 2}, mv) == []
+    assert new_findings("g", {("Theme/K.lean", "t"): 3}, {("Ext/Elec/K.lean", "t"): 2}, mv)
     sample = ("NEW  QOU/A.lean  ['analysis']\nGREW X/B.lean  field-class: 3 -> 6\n"
               "STALE Y.lean field-class: 1 -> 0\nnoise\n")
     got = parse(sample)
@@ -436,27 +456,58 @@ def main() -> int:
 
 
 def renames_since(sha: str | None) -> dict:
-    """{new path: old path} for files git sees as renamed between `sha` and
-    HEAD. A ratchet prints a finding under the file's current path, so a block
-    moved to another chapter would otherwise read as a new crossing even when
-    the base carried the same finding under the old path."""
+    """{new path: old path} for files renamed between `sha` and HEAD. A ratchet
+    prints a finding under the file's current path, so a block moved to another
+    chapter would otherwise read as a new crossing even when the base carried
+    the same finding under the old path.
+
+    Renames are read commit by commit, not only from the net diff: a move that
+    leaves an import shim at the old path (the Lean refactor, epic qou-tcvs)
+    shows in the net diff as old-path-modified plus new-path-added, and only
+    the commit that did the move shows it as a rename."""
     if not sha:
         return {}
-    r = git("diff", "-M", "--name-status", "--diff-filter=R", sha, "HEAD")
     out = {}
+    r = git("diff", "-M", "--name-status", "--diff-filter=R", sha, "HEAD")
     for line in r.stdout.splitlines() if r.returncode == 0 else []:
         parts = line.split("\t")
         if len(parts) == 3 and parts[0].startswith("R"):
             out[parts[2]] = parts[1]
+    r = git("log", "-M", "--format=", "--name-status", "--diff-filter=R", f"{sha}..HEAD")
+    for line in r.stdout.splitlines() if r.returncode == 0 else []:
+        parts = line.split("\t")
+        if len(parts) == 3 and parts[0].startswith("R"):
+            new, old = parts[2], parts[1]
+            out.setdefault(new, out.get(old, old))
     return out
+
+
+def _renamed_from(path: str, renamed: dict) -> str | None:
+    """Old path of `path`, written the way the ratchet wrote `path`. Ratchets
+    print paths relative to different roots (`lean/X.lean`, `X.lean`), so match
+    on a path suffix and carry the same prefix-stripping over to the old path."""
+    if path in renamed:
+        return renamed[path]
+    for new, old in renamed.items():
+        if new.endswith("/" + path):
+            return _same_depth(old, new, path)
+    return None
+
+
+def _same_depth(old: str, new: str, path: str) -> str:
+    """Strip from `old` the leading directories that `path` drops from `new`."""
+    drop = new.count("/") - path.count("/")
+    return old.split("/", drop)[-1] if drop > 0 else old
 
 
 def new_findings(gid: str, head: dict, base: dict, renamed: dict) -> list:
     bad = []
     for key, n in sorted(head.items()):
         prev = base.get(key)
-        if prev is None and key[0] in renamed:
-            prev = base.get((renamed[key[0]], key[1]))
+        if prev is None:
+            old = _renamed_from(key[0], renamed)
+            if old is not None:
+                prev = base.get((old, key[1]))
         prev = prev or 0
         if n > prev:
             bad.append(f"{gid}: {key[0]}  {key[1]}" + (f"  ({prev} -> {n})" if n > 1 else ""))
@@ -666,6 +717,7 @@ def check_all(rs: dict, broot: Path | None, sha: str | None = None, jobs: int = 
     """NEW/GREW lines over all ratchets, in registry order. Full mode: every
     ratchet on the whole head and base trees. Fast mode: see FAST MODE."""
     renamed = renames_since(sha)
+    _RENAMES.update(renamed)
     modes = {gid: ("full", "full mode") for gid in rs}
     tmp = None
     try:

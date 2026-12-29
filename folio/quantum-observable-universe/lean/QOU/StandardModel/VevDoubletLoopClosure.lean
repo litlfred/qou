@@ -8,7 +8,7 @@ inverses as explicit witnesses `q * qi = 1`. No `sorry`. No empirical input.
 
 Human-readable statements:
 1. `eps_cap_cup_snake`, `eps_loop`: the q-antisymmetric cap `C = [[0, -q], [1, 0]]` on the rank-two `V`
-   (the invariant of `Λ²V ≅ 𝟙`, axiom 5) has the two-sided snake inverse `U = [[0, 1], [-qi, 0]]`, and the
+   (the invariant of `Λ²V ≅ 𝟙`, axiom W2) has the two-sided snake inverse `U = [[0, 1], [-qi, 0]]`, and the
    closed loop `∑ C i j * U i j` is `-(q + qi) = -[2]`.
 2. `pivotal_loop`: the pivotal (ev) closure of `V` is `Tr K = q + qi = +[2]`.
 3. `hecke_cupcap_eq_neg`: the corpus Hecke cup–cap `e = q - σ` (σ the Jimbo braiding, basis 11,12,21,22)
@@ -38,7 +38,7 @@ abbrev V (R : Type*) [CommRing R] := Fin 2 → R
 abbrev VV (R : Type*) [CommRing R] := Fin 2 × Fin 2 → R
 
 /-- The ε cap as an operator on `V`: `(C v) i = ∑ j C i j v j` with `C = [[0, -q], [1, 0]]`
-(q-antisymmetric, the invariant of `Λ²V ≅ 𝟙`, axiom 5). -/
+(q-antisymmetric, the invariant of `Λ²V ≅ 𝟙`, axiom W2). -/
 def capEps (q : R) : V R → V R := fun v => ![-q * v 1, v 0]
 
 /-- The cup forced by the snake identity: `U = [[0, 1], [-qi, 0]]`. -/

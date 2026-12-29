@@ -1,5 +1,5 @@
 name = "qou"
-defaultTargets = ["MathlibExt", "QCalculus", "TwistedFrobeniusHopf", "ToricConicOpt", "CompactQuantumMetrics", "HeckeTemperleyLieb", "BraidKnotOctonion", "QOU"]
+defaultTargets = ["MathlibExt", "QCalculus", "TwistedFrobeniusHopf", "ToricConicOpt", "CompactQuantumMetrics", "HeckeTemperleyLieb", "BraidKnotOctonion", "ElectricalNetworks", "QOU"]
 
 [leanOptions]
 autoImplicit = false
@@ -56,6 +56,12 @@ srcDir = "."
 globs = ["BraidKnotOctonion", "BraidKnotOctonion.+"]
 moreLeanArgs = ["-s", "65536"]
 
+[[lean_lib]]
+name = "ElectricalNetworks"
+srcDir = "."
+globs = ["ElectricalNetworks", "ElectricalNetworks.+"]
+moreLeanArgs = ["-s", "65536"]
+
 ################################################################################
 # Monograph QOU Library (12 Canonical Chapter Subgraphs under `QOU/`)
 ################################################################################
@@ -84,6 +90,15 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 name = "schoenflies-lean"
 git = "https://github.com/litlfred/schoenflies-lean"
 rev = "3e53b378cf289b84a120e9323b82af96e5d647f1"
+
+# General results that extend Mathlib, kept as a separate Lake package inside
+# the fork litlfred/mathlib4 (epic qou-tcvs). The old module paths here are
+# import shims. `lean`-direct needs scripts/lean-mathlib-contrib-direct.sh.
+[[require]]
+name = "mathlibContrib"
+git = "https://github.com/litlfred/mathlib4"
+rev = "1647e4092d577453d8e7e31f43fd1d31c616fca7"
+subDir = "MathlibContrib"
 
 # Cross-paper dependency: Gröbner–Shirshov basis engine
 # (provides HeckeGS types for crossing energy / categorical mass)

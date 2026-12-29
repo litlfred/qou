@@ -1,0 +1,18 @@
+{
+  "$schema": "folio-classifications/v1",
+  "description": "Subject classifications for each paper in this folio, one list per scheme. The first entry of a list is where the paper shelves; the rest are cross-listings. LCC numbers are concepts of folio-assistant-core's library entry lcc-class-q-2024 (Library of Congress Classification, Class Q, 2024 edition). Owner rulings 2026-12-27 and 2026-12-28 (docs/coordination/owner-rulings.md). Check with scripts/check-paper-classifications.py.",
+  "schemes": {
+    "lcc": {
+      "title": "Library of Congress Classification, Class Q: Science (2024)",
+      "source": "https://www.loc.gov/aba/publications/Archived-LCC2024/LCC_Q2024TEXT.pdf",
+      "library": "folio-assistant-core:library/corpus/lcc-class-q-2024/classification-scheme.json"
+    }
+  },
+  "papers": {
+    "quantum-observable-universe": { "lcc": ["QC174.52.K56", "QA169", "QC793.3.B5", "QA612.23"] },
+    "speculative-open-problems": { "lcc": ["QC174.52.Y37", "QA246", "QA242.5", "QA267.7"] },
+    "unital-groebner-bases": { "lcc": ["QA251.5", "QA251.4"] },
+    "leitner2005-formal-groups": { "lcc": ["QA177.4", "QA387"] },
+    "fothleitner2003-quaternionic-flags": { "lcc": ["QA387", "QA196", "QC20.7.H63"] }
+  }
+}

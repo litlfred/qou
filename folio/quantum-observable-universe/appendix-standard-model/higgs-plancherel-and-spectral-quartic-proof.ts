@@ -3,6 +3,6 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:higgs-plancherel-and-spectral-quartic",
   title:
-    "Proof of the pre-fibre spin-one Plancherel Higgs ratio, spectral quartic trace, and near-critical boundary lock",
+    "Proof of the identities for $[3]_q$, the equal-entry power sums, the seven-term Lagrange identity and the cleared quadratic relation",
   uses: ["thm:higgs-plancherel-and-spectral-quartic"],
 });

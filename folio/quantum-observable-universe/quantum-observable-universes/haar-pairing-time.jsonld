@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-haar-pairing-time",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:haar-pairing-time",
+  "kind": "proposition",
+  "title": "The Haar pairing of $\\mathcal{O}_q(\\mathrm{SU}(2))$ and time",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/thm-comodule-universe",
+    "papers/quantum-observable-universe/blocks/prop-left-trace-equals-right-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-haar-pairing-time"
+  ],
+  "tags": [
+    "haar-state",
+    "time-operator",
+    "quantum-group",
+    "transmutation"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.three_axioms",
+  "text": "haar-pairing-time.md",
+  "provenance": "authored"
+}

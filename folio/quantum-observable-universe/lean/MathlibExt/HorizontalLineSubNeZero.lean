@@ -1,21 +1,9 @@
-/-
-Copyright (c) 2026 Frederick Leitner. All rights reserved.
-Released under CC BY 4.0 as described in the repository LICENSE.
--/
-import Mathlib.Data.Complex.Basic
-import Mathlib.Tactic.Linarith
+import MathlibContrib.Data.HorizontalLineSubNeZero
 
 /-!
-# Seifert homology spheres: the surgery sum and its expansion
+# `MathlibExt.HorizontalLineSubNeZero` (import shim)
+
+This module moved to `MathlibContrib.Data.HorizontalLineSubNeZero` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import MathlibExt.HorizontalLineSubNeZero` lines keep working.
 -/
-
-set_option autoImplicit false
-
-
-namespace Complex.LineResidue
-
-/-- A horizontal line misses a point at another height. -/
-theorem line_sub_ne {a : ℂ} {y : ℝ} (h : a.im ≠ y) (x : ℝ) : (x : ℂ) + y * I - a ≠ 0 := fun h0 => by
-  have := congrArg im h0; simp at this; exact h (by linarith)
-
-end Complex.LineResidue

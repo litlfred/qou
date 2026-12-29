@@ -7,7 +7,7 @@ $$
   \cup(1) = e_1 \otimes e_0 - q\, e_0 \otimes e_1, \qquad
   \cap(e_0 \otimes e_1) = 1,\quad \cap(e_1 \otimes e_0) = -q^{-1},\quad \cap(e_0 \otimes e_0) = \cap(e_1 \otimes e_1) = 0,
 $$
-so that every planar diagram $d$ of non-crossing arcs with $n$ points at the bottom and $m$ at the top gives a linear map $\rho(d) \colon V^{\otimes n} \to V^{\otimes m}$. A closed loop has the value $\delta = \cap \circ \cup = -(q + q^{-1})$.
+so that every planar diagram $d$ of non-crossing arcs with $n$ points at the bottom and $m$ at the top gives a linear map $\rho(d) \colon V^{\otimes n} \to V^{\otimes m}$. A closed loop has the value $\delta = \cap \circ \cup = -(q + q^{-1})$, which is the loop of $-e$ for the Temperley–Lieb generator $e = q - \sigma$ of the Hecke algebra, with $e^2 = (q + q^{-1})\,e$.
 
 1. *For all $n$ and $m$ the maps $\rho(d)$ are a $K$-basis of the module of comodule maps $V^{\otimes n} \to V^{\otimes m}$.* This module is free, of rank the Catalan number $\frac{1}{k+1}\binom{2k}{k}$ when $n + m = 2k$, and it is zero when $n + m$ is odd.
 2. *The Temperley–Lieb category over $K$ with loop value $\delta$ is equivalent, by $\rho$, to the category of the comodules $V^{\otimes n}$ and their comodule maps.* The idempotent completions of the two categories are equivalent too.

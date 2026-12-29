@@ -30,6 +30,7 @@ export default theorem({
     "beta-decay",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean package takes `[FermiSpacing S (3 * a_K2) spacing correction]` as an instance hypothesis in item 4, so the theorem is conditional on conj:pauli-ladder-fermi-spacing; the statement now opens with the conditional banner (RT-3 rank 3, owner card 2026-12-29; bean qou-da6d)." },
     { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim \"Extend the Dec 7 rule to all\": the cited Lean is restated symbolic in q (and in the masses); its q0-window, decimal-q0 and measured-mass enclosures are retired to fsh-guts (retired-lean/q0-windows-2026-12-11). The evaluation at q_0 stays in prose (Evaluation at q0), with no Lean." },
     {
       kind: "status",

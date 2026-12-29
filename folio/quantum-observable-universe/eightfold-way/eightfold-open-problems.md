@@ -17,7 +17,7 @@ the list cannot silently break the pointers.
 | Quantum Schur–Weyl duality $\mathcal{U}_q(\mathfrak{gl}_N) \leftrightarrow H_n(q)$ | standard, [Jimbo's theorem](#prop:quantum-schur-weyl-duality) \cite{jimbo1986}; at generic $q$ over a field the trace side is **proved**: the Markov trace of the Jimbo action is the level-$N$ Wenzl sum $\sum_\lambda w_\lambda \chi_\lambda$, its kernel is the trace radical, and each multiplicity space has trace $s_\lambda(1, q^2, \dots, q^{2(N-1)})$, the $q$-Weyl character. The double centraliser is **proved** over any field, for every $q \neq 0$ that is not a root of unity | [Schur–Weyl](#prop:schur-weyl-eightfold) |
 | $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$; $\dim \mathrm{Sym}^3(W_3^*) = \binom{5}{3} = 10$; quantum $[3]_q^3 = (q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1$; weight tables | decomposition of $V \otimes V^*$ into irreducibles of $U_q(\mathfrak{sl}_N)$, polynomial-module dimension $10 \neq 4$, and generic-$q$ quantum dimension balance **proved**; the decuplet weight is the Markov trace of the three-strand cable symmetriser at the $\mathfrak{sl}_3$ parameter, $[3]^3 \operatorname{tr}(P_{(3)}) = [4][5]/[2]$ (the hook-content dimension, $10$ at $q = 1$; here $N = 3$, $k = 2$), and the colour singlet $(1,1,1)$ has $\operatorname{tr}(P_{(1^3)}) = 1/[3]^3$; applicability to $\mathrm{SU}(3)_{\mathrm{f}}$ **conditional on $N = 3$** | [meson octet](#prop:meson-octet-decomposition), [decuplet](#prop:borromean-decuplet) |
 | $N = 2$ cannot host the eightfold-way decomposition | **proved**: $\dim V_{(1^3)} = \binom{N}{3}$ by the [dimension formula](#prop:weyl-module-dimension), and $\binom{N}{3} = 0 \iff N < 3$. For the singlet channel there is also a direct proof: the alternating part of $(\mathbb{Q}^N)^{\otimes 3}$ is zero if and only if $N < 3$ (pigeonhole one way, a determinant witness the other), with no hook-content formula. The general row cap $\ell(\lambda) \le N$ is **proved** for the Jimbo action at generic $q$ and for the Wenzl weights, and from the Markov rule alone for the antisymmetriser: at $[N] z = q^N$ the antisymmetriser on $N+1$ or more strands has trace $0$. The quantum dimensions are the principal specialisations $s_\lambda(1, q^2, \dots)$; for the one-row shapes the hook-content form is derived from the Markov trace of the cable symmetriser | [Schur–Weyl](#prop:schur-weyl-eightfold) |
-| $\dim V = N = 3$ for the rank-three fundamental $W$ (the colour triple) | **postulated**: the framework supplies $\dim V = 2$ (given the [Noetherian vacuum algebra](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46})) and no $q$ raises the row cap, so $N = 3$ enters as the axiom datum $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe) ($\Lambda^3 W \cong \mathbf{1}$, $W$ not self-dual). The *obstruction* is proved; a *construction* of $W$ from the :refterm[aether]{#aether} is still missing | item *The $N = 3$ problem* |
+| $\dim V = N = 3$ for the rank-three fundamental $W$ (the colour triple) | **postulated**: the framework supplies $\dim V = 2$ (given the [Noetherian vacuum algebra](#def:quantum-observable-universe) (axiom N0, former :refterm[N46]{#named-choice-n46})) and no $q$ raises the row cap, so $N = 3$ enters as the axiom datum $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe) ($\Lambda^3 W \cong \mathbf{1}$, $W$ not self-dual). The *obstruction* is proved; a *construction* of $W$ from the :refterm[aether]{#aether} is still missing | item *The $N = 3$ problem* |
 | No object of the single-fibre category reaches $\dim W = 3$ through the $\mathrm{Sym}^2$ gate | **proved**, and at *object* level rather than only for irreducible summands: the Frobenius--Schur count forces a passing $W$ to be a sum of pairwise *distinct* even-dimensional irreps, so $\dim W$ is even, and $3$ is odd | item *The $N = 3$ problem* |
 | Inequivalent fibre functors of the single-fibre category | **proved**: [they exist at every dimension](#prop:fibre-functors-from-forms) $n \ge 2$ and are real at $q_0$; and **proved** that [none of them supplies a one-dimensional summand](#prop:fibre-functor-cube-no-singlet) of $V^{\otimes 3}$ --- every summand has rank $rn$ or $n^3 - rn$ with $r \le 2$, which excludes $\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$ at every $n$ | item *The $N = 3$ problem* |
 | Writhe-to-isospin map $w \mapsto I_3$ on the nucleon doublet | derived, scale-free, no fitted parameters, for the writhe of the inter-nucleon arc; the nucleon braid word has writhe $0$ for both nucleons | [flavour charges](#rem:flavor-charge-assignments) |
@@ -63,7 +63,7 @@ Gell-Mann--Nishijima relation.
    missing.  In [the flavoured definition](#def:flavoured-quantum-observable-universe), the rank-three fundamental is
    *postulated* as the axiom datum $W$ (read as the colour triple; flavour is derived) of
    [the flavoured definition](#def:flavoured-quantum-observable-universe), with
-   condition (iii) kept for $V$; results that use $W$ are consequences of the
+   axiom W2 kept for $V$; results that use $W$ are consequences of the
    extended axioms, not derivations from the original ones.  *Open:* construct a
    three-dimensional object $W$ in the multi-fibre groupoid whose
    symmetric square $\mathrm{Sym}^2(W)$ is irreducible (no singlet).
@@ -96,7 +96,7 @@ Gell-Mann--Nishijima relation.
    reaches it without the Euler characteristic and without Schur--Weyl.
    A third route reaches the same negative from a different direction
    again: $N \neq 3$ follows from the rank of the fibre ($N = 2$ given
-   the [Noetherian vacuum algebra](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}), consistent with $\Lambda^2 V \cong \mathbf{1}$), without the
+   the [Noetherian vacuum algebra](#def:quantum-observable-universe) (axiom N0, former :refterm[N46]{#named-choice-n46}), consistent with $\Lambda^2 V \cong \mathbf{1}$), without the
    $\mathrm{Sym}^2$ gate, the row cap or the Euler characteristic.
 
    The three are not three votes on one proposition, and the difference
@@ -163,7 +163,7 @@ Gell-Mann--Nishijima relation.
    answered affirmatively and turns out not to bear on $N = 3$ --- and
    relocates the missing object to the category itself: an object $W$ with
    $\Lambda^3 W \neq 0$, which the categorical volume constraint
-   ([Definition](#def:quantum-observable-universe), condition 5) forbids for
+   ([Definition](#def:quantum-observable-universe), axiom W2) forbids for
    the fundamental.
 
 2. **Hypercharge.**

@@ -14,9 +14,7 @@
   "kind": "proposition",
   "title": "No balanced-writhe neutral state on two or three strands",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful",
-    "papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou",
-    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization"
+    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-balanced-writhe-neutral-state-low-strands"

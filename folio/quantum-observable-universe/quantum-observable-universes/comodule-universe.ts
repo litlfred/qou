@@ -14,10 +14,10 @@ export default theorem({
     "lem:qou-exists-axiom-1",
     "lem:qou-exists-axiom-3",
     "def:quantum-universe",
-    "prop:braiding-induced-ordering",
     "prop:component-vacuum-sheaf",
   ],
   cites: ["majid1995"],
+  foreshadows: ["prop:haar-pairing-time"],
   proofs: ["prf:comodule-universe"],
   tags: ["existence", "quantum-observable-universe", "braided-group", "transmutation", "comodule", "haar-state"],
   authorNotes: [

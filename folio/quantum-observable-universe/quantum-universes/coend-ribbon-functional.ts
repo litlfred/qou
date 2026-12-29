@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:coend-ribbon-functional",
   proofs: ["prf:coend-ribbon-functional"],
-  title: "The ribbon twist as a cocentral functional on the coend",
+  title: "The time operator as a cocentral functional on the coend",
   lean: {
     ref: "qou:QOU.CoendRibbon.coend_ribbon_functional_every_item",
     validation: "leanok",
