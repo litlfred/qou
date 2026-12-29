@@ -54,104 +54,6 @@
    }
   },
   {
-   "claim": "arxiv-2304.07001v3#lemma:3.1",
-   "kind": "lemma",
-   "number": "3.1",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.PartialTheta.chi_symm",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/PartialTheta.lean",
-      "line": 287
-     },
-     "package": "qou",
-     "module": "MathlibExt.PartialTheta",
-     "href": "en/lean/qou/#/m/MathlibExt.PartialTheta/MathlibExt.PartialTheta.chi_symm",
-     "description": {
-      "layer": "L2",
-      "text": "**Lemma 3.1** of arXiv:2304.07001: the pairs `(n, m)` and `(s - n, t - m)` give the same\nfunction `χ`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "13-17",
-   "section": "Proof of Theorem 1.4 and Corollary 1.5",
-   "sectionFile": "sections/sec-002-3-proof-of-theorem-14-and-corollary-15.md",
-   "block": "lem-sec-002-01",
-   "excerpt": {
-    "text": "For all k ∈Z, 1 ≤m ≤t −1 and 1 ≤n ≤s −1, we have χ(n,m) s,t (k) = χ(s−n,t−m) s,t (k).",
-    "truncated": false,
-    "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-2304.07001v3/lemma-3-1.png",
-    "page": 13,
-    "width": 1002,
-    "height": 384,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
-   }
-  },
-  {
-   "claim": "arxiv-2304.07001v3#lemma:3.2",
-   "kind": "lemma",
-   "number": "3.2",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.PartialTheta.signedSum_distinct",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/PartialTheta.lean",
-      "line": 363
-     },
-     "package": "qou",
-     "module": "MathlibExt.PartialTheta",
-     "href": "en/lean/qou/#/m/MathlibExt.PartialTheta/MathlibExt.PartialTheta.signedSum_distinct",
-     "description": {
-      "layer": "L2",
-      "text": "**Lemma 3.2** of arXiv:2304.07001. For coprime `s` and `t` the integers `±(nt ± ms)`, with\n`(n, m)` in `𝒟(s,t)`, are distinct, and there are `2(s-1)(t-1)` of them. The source's `𝒟(s,t)` is\n`𝒟₁(s,t)` for odd `s` and `𝒟₂(s,t)` for even `s`; for odd `s` and `t` either choice is allowed."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "13-17",
-   "section": "Proof of Theorem 1.4 and Corollary 1.5",
-   "sectionFile": "sections/sec-002-3-proof-of-theorem-14-and-corollary-15.md",
-   "block": "lem-sec-002-02",
-   "excerpt": {
-    "text": "Let s and t be coprime positive integers and D(s, t) be the set given by (1.21). Then the integers in the set S = {±(nt ± ms) : (n, m) ∈D(s, t)} are distinct and thus |S| = 2(s −1)(t −1). 14 S. CREW, V. FANTINI, A. GOSWAMI, R. OSBURN, AND C. WHEELER,",
-    "truncated": false,
-    "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-2304.07001v3/lemma-3-2.png",
-    "page": 6,
-    "width": 1003,
-    "height": 266,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
-   }
-  },
-  {
    "claim": "arxiv-2304.07001v3#proposition:3.3",
    "kind": "proposition",
    "number": "3.3",
@@ -276,30 +178,28 @@
    {
     "claim": "arxiv-2304.07001v3#lemma:3.1",
     "kind": "lemma",
-    "status": "proved",
+    "status": "ingest-linked",
     "number": "3.1",
     "pages": "13-17",
     "block": "lem-sec-002-01",
     "lean": [
      {
-      "name": "MathlibExt.PartialTheta.chi_symm",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.PartialTheta/MathlibExt.PartialTheta.chi_symm"
+      "name": "chi_symm",
+      "status": "unconfirmed"
      }
     ]
    },
    {
     "claim": "arxiv-2304.07001v3#lemma:3.2",
     "kind": "lemma",
-    "status": "proved",
+    "status": "ingest-linked",
     "number": "3.2",
     "pages": "13-17",
     "block": "lem-sec-002-02",
     "lean": [
      {
-      "name": "MathlibExt.PartialTheta.signedSum_distinct",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.PartialTheta/MathlibExt.PartialTheta.signedSum_distinct"
+      "name": "signedSum_distinct",
+      "status": "unconfirmed"
      }
     ]
    },
@@ -359,36 +259,32 @@
    }
   ],
   "tally": {
-   "proved": 6
+   "proved": 4,
+   "ingest-linked": 2
   },
   "notListed": {},
   "citedBy": {
-   "files": 9,
+   "files": 8,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/appendix-surreals"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

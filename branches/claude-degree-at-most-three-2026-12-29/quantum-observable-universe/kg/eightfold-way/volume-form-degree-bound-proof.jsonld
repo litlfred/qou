@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe"
   ],
   "cites": [
-    "references/berger-marconnet2006"
+    "references/berger-marconnet2006",
+    "references/stephenson-zhang1997"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.DegreeThreeReason.derivatives_bound_degree",
   "leanVerified": true,

@@ -165,37 +165,32 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 22,
+   "files": 21,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Probability",
      "files": 11,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/Transcendental/Probability"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/Transcendental/Probability"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/observations"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

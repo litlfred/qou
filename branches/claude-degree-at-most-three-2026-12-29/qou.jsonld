@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/4ce6196ead5d6511955eeb71e62e9c312a18197f",
-  "sourceCommitSha": "4ce6196ead5d6511955eeb71e62e9c312a18197f",
-  "sourceTree": "fe08b4a7147489110b9a845bb6f79fd30d39250f",
-  "sourceCommitAt": "2026-12-29T14:50:47Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/67dd683f9c2c531bb67958be5de54a185091e4ab",
+  "sourceCommitSha": "67dd683f9c2c531bb67958be5de54a185091e4ab",
+  "sourceTree": "b291cc889bba947df28318dd7de270893427732d",
+  "sourceCommitAt": "2026-12-29T15:57:13Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5269,
+    "QaAttestation": 5271,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -492,7 +492,7 @@
       "title": "Two-Tier `Mathlib4` & Lean Reservoir Community Curator (`lean-mathlibext-curator`)",
       "description": "Curate QOU's non-QOU-specific Lean 4 mathematics under the Two-Tier Community Contribution Architecture: Tier A (`MathlibExt` selective `mathlib4` core PR candidates) and Tier B (6 standalone Lean Reservoir `lean_lib` community packages: `HeckeTemperleyLieb`, `TwistedFrobeniusHopf`, `ToricConicOpt`, `CompactQuantumMetrics`, `QCalculus`, `BraidKnotOctonion`). Enforces strict zero-`QOU.*` upward imports, §7c base-ring generality, and Mathlib4 style via `scripts/lean-best-practices-lint.py` and `scripts/lean-kg-detangler.py`.",
       "instructionsPath": "skills/local/lean-mathlibext-curator.md",
-      "instructionLines": 170,
+      "instructionLines": 201,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
@@ -50727,6 +50727,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-universal-frame",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/oq-su2-universal-frame",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/oq-su2-universal-frame (folio/quantum-observable-universe/quantum-observable-universes/oq-su2-universal-frame), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-universal-frame.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/outro-quantum-observable-universes",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/outro-quantum-observable-universes",
@@ -53301,6 +53310,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/strands-determine-aether",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/strands-determine-aether",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/strands-determine-aether (folio/quantum-observable-universe/quantum-universes/strands-determine-aether), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/strands-determine-aether.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/tannaka-dual",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/tannaka-dual",
@@ -54429,7 +54447,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 59351,
+      "fileCount": 59377,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54495,7 +54513,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 17919,
+      "fileCount": 17922,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -54660,7 +54678,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5269,
+      "fileCount": 5271,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54834,7 +54852,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 32129,
+      "fileCount": 32140,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -70692,8 +70710,8 @@
   ],
   "staging": {
     "branch": "claude/degree-at-most-three-2026-12-29",
-    "sha": "4ce6196ead5d6511955eeb71e62e9c312a18197f",
+    "sha": "67dd683f9c2c531bb67958be5de54a185091e4ab",
     "pr": "claude/degree-at-most-three-2026-12-29",
-    "run": "52546182490"
+    "run": "52558512199"
   }
 }

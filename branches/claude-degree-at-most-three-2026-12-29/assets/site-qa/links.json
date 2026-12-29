@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 19759,
+ "pages": 19787,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -7188,10 +7188,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/standard-part-of-a-universe.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts.attestations/"
   },
   {
@@ -9504,10 +9500,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian-intro.attestations/"
   },
   {
@@ -9669,10 +9661,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/universal-calculus-karoubi.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/varying-parameter-reading.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -14297,10 +14285,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -22608,10 +22592,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/comodule-universe.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/complex-substrate-interpretation.attestations/"
   },
   {
@@ -22820,10 +22800,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.attestations/"
   },
   {
@@ -22857,10 +22833,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -22988,10 +22960,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/objects-with-duals.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/observability-q-independent-proof.attestations/"
   },
   {
@@ -23105,10 +23073,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planck-limits.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -23436,10 +23400,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-remark.attestations/"
   },
   {
@@ -23760,10 +23720,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-loop-extension.attestations/"
   },
   {
@@ -23773,10 +23729,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q-criterion.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -23904,10 +23856,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-remark.attestations/"
   },
   {
@@ -23996,10 +23944,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-pairing-su2.attestations/"
   },
   {
@@ -24024,10 +23968,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-relation.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/full-twist-twists.attestations/"
   },
   {
@@ -24041,10 +23981,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/haar-integral-facts.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -24069,10 +24005,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/involutive-structure.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -24149,10 +24081,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/quantum-universe-exists-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/quantum-universe-exists.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -24245,10 +24173,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/transcription-closed-readout.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -28260,10 +28184,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/standard-part-of-a-universe.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts.attestations/"
   },
   {
@@ -30576,10 +30496,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian-intro.attestations/"
   },
   {
@@ -30741,10 +30657,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/universal-calculus-karoubi.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/varying-parameter-reading.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -35369,10 +35281,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -43680,10 +43588,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/comodule-universe.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/complex-substrate-interpretation.attestations/"
   },
   {
@@ -43892,10 +43796,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.attestations/"
   },
   {
@@ -43929,10 +43829,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -44060,10 +43956,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/objects-with-duals.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/observability-q-independent-proof.attestations/"
   },
   {
@@ -44177,10 +44069,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planck-limits.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -44508,10 +44396,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-remark.attestations/"
   },
   {
@@ -44832,10 +44716,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-loop-extension.attestations/"
   },
   {
@@ -44845,10 +44725,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q-criterion.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -44976,10 +44852,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-remark.attestations/"
   },
   {
@@ -45068,10 +44940,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-pairing-su2.attestations/"
   },
   {
@@ -45096,10 +44964,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-relation.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/full-twist-twists.attestations/"
   },
   {
@@ -45113,10 +44977,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/haar-integral-facts.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -45141,10 +45001,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/involutive-structure.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -45221,10 +45077,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/quantum-universe-exists-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/quantum-universe-exists.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -45317,10 +45169,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/transcription-closed-readout.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -49332,10 +49180,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/standard-part-of-a-universe.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts.attestations/"
   },
   {
@@ -51648,10 +51492,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian-intro.attestations/"
   },
   {
@@ -51813,10 +51653,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/universal-calculus-karoubi.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/dynamics-of-the-vacuum/varying-parameter-reading.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -56441,10 +56277,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -64752,10 +64584,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/comodule-universe.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/complex-substrate-interpretation.attestations/"
   },
   {
@@ -64964,10 +64792,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.attestations/"
   },
   {
@@ -65001,10 +64825,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -65132,10 +64952,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/objects-with-duals.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/observability-q-independent-proof.attestations/"
   },
   {
@@ -65249,10 +65065,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planck-limits.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -65580,10 +65392,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-remark.attestations/"
   },
   {
@@ -65904,10 +65712,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-loop-extension.attestations/"
   },
   {
@@ -65917,10 +65721,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q-criterion.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -66048,10 +65848,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-remark.attestations/"
   },
   {
@@ -66140,10 +65936,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-pairing-su2.attestations/"
   },
   {
@@ -66168,10 +65960,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-relation.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/full-twist-twists.attestations/"
   },
   {
@@ -66185,10 +65973,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/haar-integral-facts.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -66213,10 +65997,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/involutive-structure.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -66293,10 +66073,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/quantum-universe-exists-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/quantum-universe-exists.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -66389,10 +66165,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/transcription-closed-readout.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -73662,6 +73434,6 @@
   }
  ],
  "content": [],
- "diagrams": 200,
+ "diagrams": 198,
  "inDiagrams": []
 }

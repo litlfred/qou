@@ -46,44 +46,6 @@
       "text": "**Ehrhart's theorem**: the number of lattice points of the `t`-fold dilate of a full-dimensional\nintegral polytope in `ℝᵈ` is a polynomial of degree `d` in `t ≥ 1`."
      },
      "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.CitedLattice.CuboctahedronEhrhart",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
-      "line": 119
-     },
-     "package": "qou",
-     "module": "MathlibExt.CitedLatticeCounts",
-     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.CuboctahedronEhrhart",
-     "description": {
-      "layer": "L2",
-      "text": "**The cuboctahedron's Ehrhart statement** over `Polynomial ℚ`: the count is a polynomial of\ndegree at most `3` in `R`, for all `R ≥ 0`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
-      "line": 387
-     },
-     "package": "qou",
-     "module": "MathlibExt.CitedLatticeCounts",
-     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
-     "description": {
-      "layer": "L2",
-      "text": "**Ehrhart's theorem for the cuboctahedron, proved** (no hypothesis): the count is the cubic\n`(2R+1)(5R²+5R+3)/3`. This discharges `CuboctahedronEhrhart`.\n(instantiated); conway-sloane1997#display:p2374-fcc\n\nProved in part. Missing: integral polytopes other than the cuboctahedron."
-     },
-     "usedBy": []
     }
    ],
    "name": "Ehrhart’s theorem",
@@ -404,16 +366,6 @@
       "name": "MathlibExt.Ehrhart.ehrhartTheorem",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartTheorem"
-     },
-     {
-      "name": "MathlibExt.CitedLattice.CuboctahedronEhrhart",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.CuboctahedronEhrhart"
-     },
-     {
-      "name": "MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.cuboctahedronEhrhart_holds"
      }
     ]
    },
@@ -1361,17 +1313,12 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 2,
+   "files": 1,
    "places": [
-    {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/MathlibExt"
-    },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

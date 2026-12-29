@@ -130,22 +130,22 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 28,
+   "files": 26,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PadicPolylog",
      "files": 24,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PadicPolylog"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PadicPolylog"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/PadicPolylog",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/MathlibExt/PadicPolylog"
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/MathlibExt/PadicPolylog"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

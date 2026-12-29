@@ -40,42 +40,6 @@
    }
   },
   {
-   "claim": "hecke-alg#corollary:2.3",
-   "kind": "corollary",
-   "number": "2.3",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.CellularAlgebra.CellularBasis.corollary_2_3",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/CellularAlgebra.lean",
-      "line": 423
-     },
-     "package": "qou",
-     "module": "MathlibExt.CellularAlgebra",
-     "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.corollary_2_3",
-     "description": {
-      "layer": "L2",
-      "text": "**Mathas (1999), Corollary 2.3.** In a cellular algebra over a commutative ring:\n\n1. `a c_{st} ≡ Σ_u r_u c_{ut}` modulo `A^{>λ}`, with coefficients that do not depend on `t`;\n2. `A^λ` and `A^{>λ}` are two-sided ideals;\n3. if `x ∈ A^λ`, `a ∈ A^μ` and not `μ ≥ λ`, then `a x` and `x a` lie in `A^{>μ}`;\n4. for `s`, `t` in `T λ` there is `r` with `c_{us} c_{tv} ≡ r c_{uv}` modulo `A^{>λ}` for all\n   `u`, `v`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "15-15",
-   "section": "Page 15",
-   "sectionFile": "sections/page-015.md",
-   "block": "cor-page-015-01",
-   "excerpt": {
-    "text": "Let X be an element of A.",
-    "truncated": false,
-    "layer": "L1"
-   }
-  },
-  {
    "claim": "hecke-alg#corollary:3.4",
    "kind": "corollary",
    "number": "3.4",
@@ -215,42 +179,6 @@
    "block": "lem-page-017-02",
    "excerpt": {
     "text": "Suppose that \\ is a minimal element of A. Then rad CG? = 0; con- sequently, C* = D>,",
-    "truncated": false,
-    "layer": "L1"
-   }
-  },
-  {
-   "claim": "hecke-alg#lemma:2.20",
-   "kind": "lemma",
-   "number": "2.20",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.IdempotentHom.lemma_2_20",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/IdempotentHom.lean",
-      "line": 103
-     },
-     "package": "qou",
-     "module": "MathlibExt.IdempotentHom",
-     "href": "en/lean/qou/#/m/MathlibExt.IdempotentHom/MathlibExt.IdempotentHom.lemma_2_20",
-     "description": {
-      "layer": "L2",
-      "text": "**Mathas (1999), Lemma 2.20.** Let `e` and `f` be idempotents of an algebra `A` over a\ncommutative ring `R`. Then `φ ↦ φ(e)` is an isomorphism of `R`-modules from `Hom_A(eA, fA)` to\n`f A e`. If `e = f`, it is an isomorphism of algebras from `End_A(eA)` to `e A e`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "20-20",
-   "section": "Page 20",
-   "sectionFile": "sections/page-020.md",
-   "block": "lem-page-020-02",
-   "excerpt": {
-    "text": "Suppose that e and f are idempotents in A. Then Homa(eA, fA) and fAe are canonically isomorphic as R-modules. Moreover, if e = f then End4(eA) and eAe are isomorphic as algebras.",
     "truncated": false,
     "layer": "L1"
    }
@@ -440,78 +368,6 @@
    "block": "prop-page-016-03",
    "excerpt": {
     "text": "Suppose that R is a field and let X and yt be elements of A such that D® £0 and let M be a proper submodule of C\".",
-    "truncated": false,
-    "layer": "L1"
-   }
-  },
-  {
-   "claim": "hecke-alg#proposition:2.7",
-   "kind": "proposition",
-   "number": "2.7",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.CellularAlgebra.CellularBasis.proposition_2_7",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/CellularAlgebra.lean",
-      "line": 509
-     },
-     "package": "qou",
-     "module": "MathlibExt.CellularAlgebra",
-     "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.proposition_2_7",
-     "description": {
-      "layer": "L2",
-      "text": "**Mathas (1999), Proposition 2.7.** Let `x`, `y` be elements of the cell module `C^λ` of a\ncellular algebra over a commutative ring. Then (i) `⟨x, y⟩ = ⟨y, x⟩`; (ii) `⟨x a, y⟩ = ⟨x, y a*⟩`\nfor all `a` in the algebra; (iii) `x c_{uv} = ⟨x, c_u⟩ c_v` for all `u`, `v` in `T λ`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "16-16",
-   "section": "Page 16",
-   "sectionFile": "sections/page-016.md",
-   "block": "prop-page-016-01",
-   "excerpt": {
-    "text": "Suppose that \\ € A and let x,y €C*. Then",
-    "truncated": false,
-    "layer": "L1"
-   }
-  },
-  {
-   "claim": "hecke-alg#proposition:2.9",
-   "kind": "proposition",
-   "number": "2.9",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.CellularAlgebra.CellularBasis.proposition_2_9_field",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/CellularAlgebra.lean",
-      "line": 853
-     },
-     "package": "qou",
-     "module": "MathlibExt.CellularAlgebra",
-     "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.proposition_2_9_field",
-     "description": {
-      "layer": "L2",
-      "text": "**Mathas (1999), Proposition 2.9.** Suppose that `R` is a field and that\n`D^λ = C^λ / rad C^λ` is not zero. Then (i) the right `A`-module `D^λ` is absolutely irreducible:\nit is irreducible, and `L ⊗ D^λ` is irreducible for every field `L` over `R`; (ii) the Jacobson\nradical of `C^λ` is `rad C^λ`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "16-16",
-   "section": "Page 16",
-   "sectionFile": "sections/page-016.md",
-   "block": "prop-page-016-02",
-   "excerpt": {
-    "text": "Suppose that R is a field and let X be any element of A such that D #0.",
     "truncated": false,
     "layer": "L1"
    }
@@ -860,47 +716,26 @@
    {
     "claim": "hecke-alg#corollary:2.3",
     "kind": "corollary",
-    "status": "proved",
+    "status": "paper-cited",
     "number": "2.3",
     "pages": "15-15",
-    "block": "cor-page-015-01",
-    "lean": [
-     {
-      "name": "MathlibExt.CellularAlgebra.CellularBasis.corollary_2_3",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.corollary_2_3"
-     }
-    ]
+    "block": "cor-page-015-01"
    },
    {
     "claim": "hecke-alg#proposition:2.7",
     "kind": "proposition",
-    "status": "proved",
+    "status": "paper-cited",
     "number": "2.7",
     "pages": "16-16",
-    "block": "prop-page-016-01",
-    "lean": [
-     {
-      "name": "MathlibExt.CellularAlgebra.CellularBasis.proposition_2_7",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.proposition_2_7"
-     }
-    ]
+    "block": "prop-page-016-01"
    },
    {
     "claim": "hecke-alg#proposition:2.9",
     "kind": "proposition",
-    "status": "proved",
+    "status": "paper-cited",
     "number": "2.9",
     "pages": "16-16",
-    "block": "prop-page-016-02",
-    "lean": [
-     {
-      "name": "MathlibExt.CellularAlgebra.CellularBasis.proposition_2_9_field",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.proposition_2_9_field"
-     }
-    ]
+    "block": "prop-page-016-02"
    },
    {
     "claim": "hecke-alg#proposition:2.10",
@@ -1013,17 +848,10 @@
    {
     "claim": "hecke-alg#lemma:2.20",
     "kind": "lemma",
-    "status": "proved",
+    "status": "paper-cited",
     "number": "2.20",
     "pages": "20-20",
-    "block": "lem-page-020-02",
-    "lean": [
-     {
-      "name": "MathlibExt.IdempotentHom.lemma_2_20",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.IdempotentHom/MathlibExt.IdempotentHom.lemma_2_20"
-     }
-    ]
+    "block": "lem-page-020-02"
    },
    {
     "claim": "hecke-alg#theorem:2.21",
@@ -1977,88 +1805,83 @@
    }
   ],
   "tally": {
-   "proved": 26,
-   "paper-cited": 90,
+   "proved": 22,
+   "paper-cited": 94,
    "none": 15
   },
   "notListed": {},
   "citedBy": {
-   "files": 89,
+   "files": 83,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
-     "files": 42,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "files": 41,
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
-     "files": 17,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "files": 16,
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/mass-endomorphism"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/knots-particles-confinement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/knots-particles-confinement"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt/Cellular",
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/MathlibExt/Cellular"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/ModularBranching",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/MathlibExt/ModularBranching"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/MathlibExt/ModularBranching"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/Confinement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/MassTheory/MTower"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/MassTheory/MTower"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/mass-theory"
     }
    ]
   }

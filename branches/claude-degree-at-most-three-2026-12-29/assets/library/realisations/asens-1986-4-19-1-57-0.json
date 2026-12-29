@@ -2,43 +2,7 @@
  "$schema": "library-realisation/v1",
  "id": "asens-1986-4-19-1-57-0",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [
-  {
-   "claim": "asens-1986-4-19-1-57-0#theorem:6.1",
-   "kind": "theorem",
-   "number": "6.1",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.PimsnerPopa.pimsner_popa_theorem_6_1",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa/Theorem61.lean",
-      "line": 258
-     },
-     "package": "qou",
-     "module": "MathlibExt.PimsnerPopa.Theorem61",
-     "href": "en/lean/qou/#/m/MathlibExt.PimsnerPopa.Theorem61/MathlibExt.PimsnerPopa.pimsner_popa_theorem_6_1",
-     "description": {
-      "layer": "L2",
-      "text": "**Pimsner–Popa, Theorem 6.1.** Let `N ⊂ M` be finite-dimensional complex algebras with\nembedding matrix `a`, let `N` have the blocks `M_{n_k}`, and let `t_l` be the traces of the\nminimal projections of `M` and `s_k = Σ_l a_kl t_l` those of `N`. The largest `λ ≥ 0` with `E(Z) ⪰\nλ Z` for every `Z ⪰ 0` in `M` is the inverse of `max_l Σ_k min(a_kl, n_k) s_k / t_l`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "37-38",
-   "section": "In",
-   "sectionFile": "sections/sec-021-in.md",
-   "excerpt": {
-    "text": "- (^-(M, N^'^maxQ^^Sfe/^), w^r^ ^=min{a^, n^}. I k",
-    "truncated": false,
-    "layer": "L1"
-   }
-  }
- ],
+ "statements": [],
  "overview": {
   "results": [
    {
@@ -219,14 +183,17 @@
    {
     "claim": "asens-1986-4-19-1-57-0#theorem:6.1",
     "kind": "theorem",
-    "status": "proved",
+    "status": "ingest-linked",
     "number": "6.1",
     "pages": "37-38",
     "lean": [
      {
-      "name": "MathlibExt.PimsnerPopa.pimsner_popa_theorem_6_1",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.PimsnerPopa.Theorem61/MathlibExt.PimsnerPopa.pimsner_popa_theorem_6_1"
+      "name": "condExp_ge_smul",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "pimsnerPopaIneq_TL_iff",
+      "status": "unconfirmed"
      }
     ]
    },
@@ -281,29 +248,24 @@
    }
   ],
   "tally": {
-   "proved": 1,
+   "ingest-linked": 1,
    "none": 32
   },
   "notListed": {
    "remark": 4
   },
   "citedBy": {
-   "files": 6,
+   "files": 2,
    "places": [
-    {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa",
-     "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa"
-    },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/Confinement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4ce6196ead5d6511955eeb71e62e9c312a18197f/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/67dd683f9c2c531bb67958be5de54a185091e4ab/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }
