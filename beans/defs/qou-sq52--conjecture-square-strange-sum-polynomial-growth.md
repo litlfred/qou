@@ -369,3 +369,19 @@ so no transcendence input is needed. The step lives in QOU/Transcendental/Gamma/
 - Lead (untested): the contour's bottom edge evaluates partial products ∏(1 − 2ζ^j), i.e. the loop data at x = 2 (|X| = 2^N).
   The algebraic route might be to bound T₂ at x = 2ζ^{x₀}, where every factor has modulus ≥ 1 (monotonicity), and to transport back to x = 1
   through the first-order system. Not attempted yet.
+
+## Dec 29: the x = 2 algebraic lead fails, and why
+- **Dictionary.** Put x = ζ^s. The s-rectangle becomes an annulus in the x-plane: the top edge (Im s → +∞) goes to x → 0, the bottom edge
+  goes to |x| = 2, and the two vertical sides become one slit, glued by the period law (factor (1−x^N)²). The kernel is
+  cot πs − i = 2i/(x^N − 1), whose poles are the N-th roots of unity, i.e. the integers n. Shifting x is the algebraic shadow of
+  moving n off the integers: a(s+k)/a(s) = (xζ;ζ)_k.
+- **Bottom edge in x.** f(x₀+k−iY) = f(x₀−iY)·(xζ;ζ)_k² with x = 2ζ^{x₀}. The polynomial part Σ_k (xζ;ζ)_k² is algebraic,
+  and every factor has modulus ≥ 1 there. But the prefactor f(x₀−iY), of size ≈ N·2^{−N}, is a double-sine value. It has no algebraic
+  counterpart, and it is what cancels the 4^N size of the polynomial part.
+- **Without the prefactor, Cauchy-type bounds fail.** Measured max over |x| = 1 of |T₂(x)| (T₂ = Σ xⁿ(x;q)_{n+1}(q;q)_n):
+  17, 42, 169, 618, 7.0e3, 7.2e4, 6.5e6, 5.3e8 for N = 5, 8, 12, 16, 24, 32, 48, 64. That is exponential, rate ≈ 0.27,
+  so Bernstein/Cauchy on circles around x = 1 give nothing. (By the same dictionary, a polynomial interpolant of aₙ² on μ_N
+  is single-valued only at the price of losing the period law.)
+- **Conclusion.** The resisting step is exactly the Gamma-class one: a weight on the circle |x| = 2 (the double-sine prefactor) that
+  makes Σ(xζ;ζ)_k² polynomially small. Any algebraic proof would need an algebraic substitute for that weight.
+  The referee-checked analytic proof stands, with one Gamma-class step.
