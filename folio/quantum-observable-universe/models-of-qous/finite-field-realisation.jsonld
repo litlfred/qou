@@ -12,8 +12,13 @@
   ],
   "label": "ex:finite-field-realisation",
   "kind": "example",
-  "title": "$\\mathbb{F}_\\pp$ realisation",
+  "title": "Realisation in characteristic $\\pp$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-comodule-universe",
+    "papers/quantum-observable-universe/blocks/rem-haar-integral-hypotheses"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/def-aether-parameter",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.CharacteristicP.characteristic_p_every_item",
   "text": "finite-field-realisation.md",
   "provenance": "authored"
 }
