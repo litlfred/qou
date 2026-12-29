@@ -47,6 +47,9 @@ PRE-REGISTRATION (written and committed before any run).
 
   H3, registered after the H2 result and before any run past n = 40: H2 continues to
   hold, with every block strictly negative, for n = 41..60. Same PASS / FAIL rules.
+  RESULT: H3 PASSES (every block strictly negative at every n = 41..60; run with
+  `python3 covariance_kernel_a2_ln_ribbon_peeling_probe.py 60 fast 41`, 60 s per n at
+  the top). Audit: docs/audits/2026-12-29-qou-ogrk-a2-splits-over-3-blocks.md
   Consistency check, required for the run to count: sum_mu f_mu B(mu) * |C3|/n!
   must agree, as an enclosure, with -A(n) computed from nu_vector at n = 6..20.
 """
@@ -311,4 +314,4 @@ def run_fast(n0=3, nmax=40):
 
 
 if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "fast":
-    run_fast(3, int(sys.argv[1]))
+    run_fast(int(sys.argv[3]) if len(sys.argv) > 3 else 3, int(sys.argv[1]))
