@@ -2392,7 +2392,7 @@
 | [ex:q-reeb-vector-field](#ex:q-reeb-vector-field) | $q$-Deformed Reeb vector field | Ch 4 | [`QOU.qReebVectorField`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Particles/QOU.qReebVectorField) |
 | [ex:q-momentum-building-block-values](#ex:q-momentum-building-block-values) | $q$-Momentum of the building-block knots | Ch 12 | — |
 | [ex:q-torsion-leaf](#ex:q-torsion-leaf) | $q$-Torsion leaf | Ch 4 | [`QOU.QTorsionLeaf`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Particles/QOU.QTorsionLeaf) |
-| [ex:aether-parameter-su2](#ex:aether-parameter-su2) | Aether deformation parameter for $\mathrm{SU}(2)$ | Ch 4 | — |
+| [ex:aether-parameter-su2](#ex:aether-parameter-su2) | Aether deformation parameter for $\mathrm{SU}(2)$ | Ch 4 | [`QOU.HeckeTemperleyLieb.DeformationParameterSU2.deformation_parameter_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HeckeTemperleyLieb.DeformationParameterSU2/QOU.HeckeTemperleyLieb.DeformationParameterSU2.deformation_parameter_every_item) |
 | [ex:ale](#ex:ale) | ALE links | Ch 5 | — |
 | [ex:threading-link-alexander](#ex:threading-link-alexander) | Alexander and reduced Alexander polynomial of the threading link $T(2,N)$ | Ch 27 | — |
 | [ex:brane-tower-levels](#ex:brane-tower-levels) | Archimedean realisation of the brane tower | Ch 6 | — |
@@ -2477,7 +2477,7 @@
 | [ex:frobenius-relation-su2](#ex:frobenius-relation-su2) | The Frobenius relation in $\mathrm{SU}(2)$ | Ch 2 | [`QOU.BraidKnot.SU2PeterWeyl.frobenius_relation_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.FrobeniusRelationSU2/QOU.BraidKnot.SU2PeterWeyl.frobenius_relation_every_item) |
 | [ex:fundamental-object-su2](#ex:fundamental-object-su2) | The fundamental object of $\mathrm{SU}(2)$ | Ch 2 | [`QOU.BraidKnot.FundamentalObjectSU2.fundamental_object_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.FundamentalObjectSU2/QOU.BraidKnot.FundamentalObjectSU2.fundamental_object_every_item) |
 | [ex:hadron-proton](#ex:hadron-proton) | The proton as a Borromean hadron | Ch 20 | — |
-| [ex:rigid-dualizing-brings](#ex:rigid-dualizing-brings) | The rigid dualizing complex of $\mathcal{O}_q(\mathrm{SU}(2))$ in small cases | Ch 4 | — |
+| [ex:rigid-dualizing-brings](#ex:rigid-dualizing-brings) | The rigid dualizing complex of $\mathcal{O}_q(\mathrm{SU}(2))$ in small cases | Ch 4 | [`QOU.AlgebraicSubstrate.OqSU2.small_cases_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/CompactQuantumMetrics.OqSU2DualizingSmallCases/QOU.AlgebraicSubstrate.OqSU2.small_cases_every_item) |
 | [ex:torus-ns-regular](#ex:torus-ns-regular) | The torus quantum universe: $\chi(A) = 0$ and NS regularity | Ch 13 | — |
 | [ex:universal-temperley-lieb-vacuum-ring](#ex:universal-temperley-lieb-vacuum-ring) | The universal Temperley–Lieb model: vacuum ring ℤ[d] and the four-strand Gram matrix | Ch 2 | [`QOU.HeckeTemperleyLieb.Meander.universal_temperley_lieb_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.UniversalTemperleyLiebEveryItem/QOU.HeckeTemperleyLieb.Meander.universal_temperley_lieb_every_item) |
 | [ex:vacuum-algebra-quantum-plane](#ex:vacuum-algebra-quantum-plane) | The vacuum algebra of a rank-two cup is a quantum plane | Ch 2 | [`MathlibExt.VacuumAlgebra.quantumPlane_comm`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.VacuumAlgebra/MathlibExt.VacuumAlgebra.quantumPlane_comm) |

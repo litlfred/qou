@@ -676,6 +676,24 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "33a23b3fc8c9",
+          "ts": "bacba6b29202",
+          "lean": "3e9abea0e284",
+          "lean_statement": "39f857d8daba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "83f7d30799e989e6fa7a93874a31c30903f85f30",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }
