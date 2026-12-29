@@ -17,6 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-strand-dimension-duality",
     "papers/quantum-observable-universe/blocks/prop-two-eigenvalue-strand"
   ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.strand_dimension_duality",
+  "leanVerified": true,
   "text": "strand-dimension-duality-proof.md",
   "provenance": "authored"
 }

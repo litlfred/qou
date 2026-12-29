@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-two-eigenvalue-strand",
     "papers/quantum-observable-universe/blocks/def-strand-degree"
   ],
-  "leanRef": "qou:MathlibExt.ForceOfAStrand.volumePair",
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.exists_unique_coform",
   "leanVerified": true,
   "text": "two-eigenvalue-strand-proof.md",
   "provenance": "authored"

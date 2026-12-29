@@ -17,6 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-exterior-states-of-a-sum",
     "papers/quantum-observable-universe/blocks/def-exterior-states-of-a-sum"
   ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.exterior_states_of_a_sum",
+  "leanVerified": true,
   "text": "exterior-states-of-a-sum-splitting-proof.md",
   "provenance": "authored"
 }
