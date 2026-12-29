@@ -1,4 +1,4 @@
-All the lists come from one fact: the terms of a quantity are fixed by the quantity, through $\varphi_O(T) = \sum_{U \subseteq T} (-1)^{|T \setminus U|} O(U)$. When $O$ does not notice some site of $T$, the subsets with and without that site cancel in pairs, and the term is zero. Each item finds the clusters where this cannot happen.
+Items 2 to 5 come from one fact: the terms of a quantity are fixed by the quantity, through $\varphi_O(T) = \sum_{U \subseteq T} (-1)^{|T \setminus U|} O(U)$. When $O$ does not notice some site of $T$, the subsets with and without that site cancel in pairs, and the term is zero. Each of these items finds the clusters where this cannot happen. Items 1 and 7 are finite checks on the grid, and item 6 pairs each state with its antiparticle.
 
 *Item 1.* The grid has six matter positions, so there are finitely many pairs. The conditions on colour, on the weak doublet and on hypercharge are checked for each pair. For example, $(1,1)$ has hypercharge $\tfrac16$ and pairs in colour only with the level two on $W$. There $(2,0)$ gives $\tfrac16 - \tfrac23 = -\tfrac12$ and $(2,2)$ gives $\tfrac16 + \tfrac13 = \tfrac12$.
 

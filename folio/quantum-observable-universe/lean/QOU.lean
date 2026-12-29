@@ -6878,7 +6878,6 @@ import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.StrangeRatioFromKaonPionCore
-import QOU.StandardModel.BondFromColour
 import QOU.StandardModel.IsospinFromColour
 import QOU.StandardModel.IsospinFromStrands
 import QOU.StandardModel.StrandGrid

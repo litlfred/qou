@@ -24,7 +24,7 @@
   ],
   "cites": [
     "references/cautis-kamnitzer-morrison2014",
-    "references/klein-kreisler-ruiz-altaba1996"
+    "references/kleinkreisler1996"
   ],
   "tags": [
     "isospin",
@@ -33,7 +33,7 @@
     "skew-howe-duality",
     "exterior-algebra"
   ],
-  "leanRef": "qou:QOU.StandardModel.BondFromColour.bond_from_colour",
+  "leanRef": "qou:QOU.SkewHowe.BondFromColour.bond_from_colour",
   "text": "sm-bond-from-colour.md",
   "provenance": "authored"
 }

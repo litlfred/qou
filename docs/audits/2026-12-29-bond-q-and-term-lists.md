@@ -13,8 +13,8 @@ shift; that the formula itself has every term of nature stays open.
 
 | Result | Lean |
 |---|---|
-| An exchange of two flavours that adds up over quarks needs `q^2 = 1`, whatever scalar the flavours cross with | `BondFromColour.no_additive_exchange` |
-| An exchange `D` taking down to up, with `D(ab) = a D(b) + D(a) V(b)` also when two sites are brought together, is the raising at the `q` of colour, with `V = K` | `merge_fixes_exchange` |
+| An exchange of two flavours that adds up over quarks needs `q^2 = 1`, whatever scalar the flavours cross with | `QOU.SkewHowe.BondFromColour.no_additive_exchange` |
+| An exchange `D` taking down to up, with `D(ab) = a D(b) + D(a) S(b)` also when two sites are brought together, is the raising at the `q` of colour, with `S = K` | `merge_fixes_exchange` |
 | `E ⊗ 1 + 1 ⊗ E` commutes with colour as well, at every `q` | `additive_commutes_with_colour` |
 | Flavour moves at `q` commute with colour moves; on two nucleons the raising is `E ⊗ K + 1 ⊗ E` | `flavour_colour_commute`, `raiseAll_product` |
 | A proton and a neutron of three quarks, without colour, are a doublet of that raising | `singlet_neutral`, `proton_neutron` |

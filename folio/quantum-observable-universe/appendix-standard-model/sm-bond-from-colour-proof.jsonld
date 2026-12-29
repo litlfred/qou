@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-sm-bond-from-colour",
     "papers/quantum-observable-universe/blocks/prop-sm-isospin-from-strands"
   ],
-  "leanRef": "qou:QOU.StandardModel.BondFromColour.bond_from_colour",
+  "leanRef": "qou:QOU.SkewHowe.BondFromColour.bond_from_colour",
   "leanVerified": true,
   "text": "sm-bond-from-colour-proof.md",
   "provenance": "authored"

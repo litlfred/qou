@@ -17,6 +17,6 @@ $$a + b - O(A \sqcup D) = - \sum_{T \text{ meets } A \text{ and } D} \varphi_O(T
 
 **How to read item 1.** The four pairs with one Higgs factor are the known mass terms of the Standard Model with a right-handed neutrino. The pair with two Higgs factors is the one that Weinberg found for neutrino masses \cite{weinberg1979}. The list is by labels: it says which pairs are allowed, with any number of generations, and not how large the masses are.
 
-**How to read items 3 and 4.** Item 3 is a complete list, because the outer sum runs over the finitely many cells near $T$. Item 4 is the smallest example where a term appears that no cell carries. It is there only because the cap counts all neighbours of a site at once.
+**How to read items 3 and 4.** Item 3 is a complete list, because the outer sum runs over the finitely many cells near $T$. Item 4 is an example where a term appears that no cell carries. It is there because the cap counts all neighbours of a site at once.
 
 **What is assumed.** In item 1, one Higgs doublet with hypercharge $\pm\tfrac12$, and that a mass term must be neutral for colour, for the weak doublet and for hypercharge. In item 2, that the mass adds up over components that are not linked. In item 3, that the binding is such a sum over cells, with the sites held fixed. In item 6, that charge enters through closed loops and that a state and its antiparticle have the same mass. [The next remark](#rem:sm-term-completeness-by-formula) compares the formulas of the paper with these lists.

@@ -10,7 +10,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "6c68d7ead3fd",
+          "md": "e701c705b654",
           "ts": "caf8a665c356",
           "lean": "44a2761c8ae4",
           "lean_statement": "c054fe24ca3b"
@@ -21,8 +21,8 @@
           "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "14ded5b4a631149bf38a0327033bf178a40aec07",
-        "evidence": "Two independent read-only reviewers (separate subagents, 2026-12-29). The first agreed with the items and asked for the three-nucleon relations in Lean and narrower wording; both were done. The second read the corrected page and proof, agreed with all five items and hypotheses and redid the algebra. Neither compiled the Lean; the authoring session did (v4.35.0; axioms propext, Classical.choice, Quot.sound)."
+        "reviewed_tree": "480002da2a8be3ffd5ec0f097ba974bcea050c70",
+        "evidence": "Statement, proof and Lean are unchanged since the earlier verdict; only the closing paragraph changed, to point to prop:sm-bond-from-colour. Two independent read-only reviewers (2026-12-29) read that paragraph; the condition they asked for, that the bond respects the exchange, was added."
       }
     ]
   }

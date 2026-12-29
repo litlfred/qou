@@ -31,7 +31,7 @@ open Finset
 
 universe u
 
-namespace QOU.StandardModel.BondFromColour
+namespace QOU.SkewHowe.BondFromColour
 
 open scoped TensorProduct
 open MathlibExt.QuantumExterior QOU.StandardModel.IsospinFromStrands
@@ -697,4 +697,4 @@ theorem bond_from_colour :
   · intro h t
     rw [c₁, c₂, h]
 
-end QOU.StandardModel.BondFromColour
+end QOU.SkewHowe.BondFromColour
