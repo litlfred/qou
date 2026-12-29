@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T09:29:56Z",
- "generatedBy": "preview-index.yml run 52491314828",
+ "generatedAt": "2026-12-29T09:32:34Z",
+ "generatedBy": "preview-index.yml run 52491408666",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,14 +114,29 @@
    "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
    "stage": "ready",
    "labels": [],
-   "head": "ee778e7fe23adfc904e559df8015798cbb66fdfb",
+   "head": "86ca790f18a0604fea5792099130579865c91603",
    "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T09:28:02Z",
+   "updatedAt": "2026-12-29T09:32:00Z",
    "createdAt": "2026-12-29T08:32:25Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
+   "number": 21515,
+   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
+   "stage": "ready",
+   "labels": [],
+   "head": "59d3c0a373b906945a39b2e27fc736d4d2464b5a",
+   "branch": "claude/forces-and-sectors-2026-12-29",
+   "updatedAt": "2026-12-29T09:31:54Z",
+   "createdAt": "2026-12-29T09:31:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
    }
   },
   {
@@ -131,9 +146,9 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "4e5b945e7fd90a91191781c180c2af2243d00ae2",
+   "head": "1e384a33b47b20603941988cf97cf8b30087534b",
    "branch": "claude/correct-six-pages-fully-proved-g0novz",
-   "updatedAt": "2026-12-29T09:28:01Z",
+   "updatedAt": "2026-12-29T09:30:57Z",
    "createdAt": "2026-12-28T21:43:20Z",
    "author": "litlfred",
    "thread": {
@@ -148,9 +163,9 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "53f017c8bb2028d0fbbadf097cea55a29d5b73e2",
+   "head": "1ea11791234589c65ec0cb249a10c1c42d33940e",
    "branch": "claude/fifteen-pages-traces-duals-g0novz",
-   "updatedAt": "2026-12-29T09:28:00Z",
+   "updatedAt": "2026-12-29T09:29:56Z",
    "createdAt": "2026-12-28T20:51:07Z",
    "author": "litlfred",
    "thread": {
