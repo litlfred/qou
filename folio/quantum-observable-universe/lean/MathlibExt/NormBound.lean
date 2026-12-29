@@ -31,7 +31,7 @@ theorem eq_zero_of_norm_lt {K : Type*} [Field K] [NumberField K] {x : K} {B : �
   have hprod := Algebra.norm_eq_prod_embeddings ℚ ℂ x
   have hle : ‖(algebraMap ℚ ℂ (Algebra.norm ℚ x))‖ ≤ B ^ Module.finrank ℚ K := by
     rw [hprod, norm_prod, ← AlgHom.card ℚ K ℂ, ← Finset.card_univ, ← Finset.prod_const]
-    exact Finset.prod_le_prod (fun σ _ => norm_nonneg _) fun σ _ => hB σ.toRingHom
+    exact Finset.prod_le_prod₀ (fun σ _ => norm_nonneg _) fun σ _ => hB σ.toRingHom
   rw [hN] at hle
   have h1 : (1 : ℝ) ≤ |(c : ℝ)| := by exact_mod_cast Int.one_le_abs hc
   have : ‖(algebraMap ℚ ℂ ((N * c : ℤ) : ℚ))‖ = |(N : ℝ)| * |(c : ℝ)| := by

@@ -50,7 +50,7 @@ theorem tendsto_integral_inv_add_mul_I {α : ℝ} (hα : α ≠ 0) :
         rw [← this]
         refine integral_congr fun y _ => ?_
         simp [sub_eq_add_neg]
-      have hc1 := (Continuous.inv₀ (f := fun y : ℝ => (α : ℂ) + y * I) (by fun_prop)
+      have hc1 : IntervalIntegrable (fun y : ℝ => ((α : ℂ) + y * I)⁻¹) volume (-T) T := (Continuous.inv₀ (f := fun y : ℝ => (α : ℂ) + y * I) (by fun_prop)
         (hne hα.ne')).intervalIntegrable (μ := volume) (-T) T
       have hc2 : IntervalIntegrable (fun y : ℝ => ((α : ℂ) - y * I)⁻¹) volume (-T) T := by
         refine Continuous.intervalIntegrable (Continuous.inv₀ (by fun_prop) fun y => ?_) _ _

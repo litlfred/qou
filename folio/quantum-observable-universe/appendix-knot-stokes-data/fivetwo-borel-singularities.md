@@ -30,7 +30,11 @@ We have $k_0 = -3$.
 
 **Statement**
 
-Put $a = -2 \operatorname{Re} e_0 > 0$ and $w = -e_0 - is$. So $w$ has real part $a/2$ and positive imaginary part. Let $0 < \delta < \operatorname{Im} w$ with $\delta \le a$ and $\delta \le 2$.
+Put $a = -2 \operatorname{Re} e_0$ and $w = -e_0 - is$. Then
+$$
+  a = \frac{V}{\pi},
+$$
+where $V$ is the [hyperbolic volume of the complement of $5_2$](#prop:five-two-volume-constant). So $a > 0$, and $w$ has real part $a/2$ and positive imaginary part. Let $0 < \delta < \operatorname{Im} w$ with $\delta \le a$ and $\delta \le 2$.
 
 1. *(Asymptotic series.)* Each $F_j$ has an asymptotic power series $F_j(t) \sim \sum_{n \ge 0} c_{j,n} (-t)^n$ as $t \to 0$, to all orders. The Borel transform $B_j(\zeta) = \sum_{n \ge 0} c_{j,n+1}\, \zeta^n/n!$ converges for $|\zeta| < \delta$. Moreover $c_{2,n} = \overline{c_{1,n}}$ and $c_{4,n} = \overline{c_{3,n}}$.
 
@@ -72,7 +76,7 @@ No $c_{j,0}$ is $0$, so each term with a nonzero integer in part 4 gives a pole.
 
 **Where the points come from**
 
-Numerically $a \approx 0.9002$ agrees with $V/\pi$, where $V \approx 2.8281$ is the hyperbolic volume of the complement of $5_2$. This is not used. The multiples of $2\pi i$ come from $\tilde q = e^{-2\pi i/\tau}$, as for $4_1$.
+As for $4_1$, the first singular point on the positive real axis is $V/\pi$. Numerically $V \approx 2.8281$ and $a \approx 0.9002$. The multiples of $2\pi i$ come from $\tilde q = e^{-2\pi i/\tau}$, as for $4_1$.
 
 **Known results**
 

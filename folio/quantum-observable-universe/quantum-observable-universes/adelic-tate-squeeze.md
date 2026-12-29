@@ -6,7 +6,7 @@ Tate's thesis realises the global Riemann $\zeta$-function as an adelic Fourier 
 
 They are dual reductions: $\tau_{\mathrm{arch}}$ projects across the adelic places, while $\mathrm{St}$ projects along the surreal birthday filtration.
 
-**Setup.** For each place $v$ of $\mathbb{Q}$, the local Reeb flow on the :refterm[aether]{#aether}'s local completion carries its own local Reeb infinitesimal $\varepsilon_v \in \mathrm{Der}(A_v)$. The global $\varepsilon$-adic valuation $\ordw_{\mathbb{A}}(f)$ of an adelic observable is the sum over $v$ of local $\ordw$-orders.
+**Setup.** Each place $v$ of $\mathbb{Q}$ has its own Reeb infinitesimal $\varepsilon_v$, a positive infinitesimal of an ordered field $\mathbb{R}(\varepsilon_v)$ of coefficients for the :refterm[aether]{#aether}'s local completion. The global $\varepsilon$-adic valuation $\ordw_{\mathbb{A}}(f)$ of an adelic observable is the sum over $v$ of local $\ordw$-orders.
 
 **The local--global surreal bound.** For each place $v$, the local surreal-squeeze $\delta^2 \cdot \varepsilon_v^{-1} > \varepsilon_v^3$ in $\mathbb{R}(\varepsilon_v)$ gives a strict inequality in $\omega$-orders. Summing over all places yields the global inequality $\ordw_{\mathbb{A}}(\delta^2 \cdot \varepsilon^{-1}) > \ordw_{\mathbb{A}}(\varepsilon^3)$.
 

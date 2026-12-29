@@ -73,7 +73,7 @@ noncomputable def scale (ε : Fin 3 → R) : MvPolynomial (Fin 3) R →ₐ[R] Mv
   bind₁ fun i => C (ε i) * X i
 
 theorem coeff_scale (ε : Fin 3 → R) (f : MvPolynomial (Fin 3) R) (i j k : ℕ) :
-    coeff (expo i j k) (scale ε f) = ε 0 ^ i * ε 1 ^ j * ε 2 ^ k * coeff (expo i j k) f := by
+    (scale ε f).coeff (expo i j k) = ε 0 ^ i * ε 1 ^ j * ε 2 ^ k * f.coeff (expo i j k) := by
   induction f using MvPolynomial.induction_on' with
   | monomial d a =>
     have : scale ε (monomial d a) = monomial d (ε 0 ^ d 0 * ε 1 ^ d 1 * ε 2 ^ d 2 * a) := by
@@ -85,18 +85,18 @@ theorem coeff_scale (ε : Fin 3 → R) (f : MvPolynomial (Fin 3) R) (i j k : ℕ
         monomial_eq (s := d), Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fin.prod_univ_three]
       simp only [mul_pow, map_mul, map_pow]
       ring
-    rw [this, coeff_monomial, coeff_monomial]
+    simp only [this, coeff_monomial]
     split_ifs with h
     · subst h; rw [(expo_apply _ _ _).1, (expo_apply _ _ _).2.1, (expo_apply _ _ _).2.2]
     · ring
-  | add p q hp hq => rw [map_add, coeff_add, coeff_add, hp, hq]; ring
+  | add p q hp hq => rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq]; ring
 
 /-- The cyclic permutation `x → y → z → x` of the variables. -/
 noncomputable def cyc : MvPolynomial (Fin 3) R →ₐ[R] MvPolynomial (Fin 3) R :=
   rename (finRotate 3)
 
 theorem coeff_cyc (f : MvPolynomial (Fin 3) R) (i j k : ℕ) :
-    coeff (expo k i j) (cyc f) = coeff (expo i j k) f := by
+    (cyc f).coeff (expo k i j) = f.coeff (expo i j k) := by
   have : expo k i j = Finsupp.mapDomain (finRotate 3) (expo i j k) := by
     simp only [expo, Finsupp.mapDomain_add, Finsupp.mapDomain_single]
     change _ = Finsupp.single 1 i + Finsupp.single 2 j + Finsupp.single 0 k
@@ -122,34 +122,34 @@ theorem squares_eq :
 theorem invariant_quartic (h2 : ∀ a : R, 2 * a = 0 → a = 0) {f : MvPolynomial (Fin 3) R}
     (hf : f.IsHomogeneous 4) (h1 : scale ![-1, -1, 1] f = f) (h1' : scale ![1, -1, -1] f = f)
     (hc : cyc f = f) :
-    f = C (coeff (expo 4 0 0) f) * fermat R + C (coeff (expo 2 2 0) f) * squares R := by
-  have odd1 : ∀ i j k, (-1 : R) ^ (i + j) * coeff (expo i j k) f = coeff (expo i j k) f := by
+    f = C (f.coeff (expo 4 0 0)) * fermat R + C (f.coeff (expo 2 2 0)) * squares R := by
+  have odd1 : ∀ i j k, (-1 : R) ^ (i + j) * f.coeff (expo i j k) = f.coeff (expo i j k) := by
     intro i j k
     conv_rhs => rw [← h1, coeff_scale]
     change _ = (-1 : R) ^ i * (-1) ^ j * 1 ^ k * _
     rw [one_pow, pow_add, mul_one]
-  have odd2 : ∀ i j k, (-1 : R) ^ (j + k) * coeff (expo i j k) f = coeff (expo i j k) f := by
+  have odd2 : ∀ i j k, (-1 : R) ^ (j + k) * f.coeff (expo i j k) = f.coeff (expo i j k) := by
     intro i j k
     conv_rhs => rw [← h1', coeff_scale]
     change _ = (1 : R) ^ i * (-1) ^ j * (-1) ^ k * _
     rw [one_pow, pow_add, one_mul]
-  have rot : ∀ i j k, coeff (expo k i j) f = coeff (expo i j k) f := fun i j k => by
+  have rot : ∀ i j k, f.coeff (expo k i j) = f.coeff (expo i j k) := fun i j k => by
     conv_lhs => rw [← hc]
     exact coeff_cyc f i j k
-  have z1 : ∀ i j k, Odd (i + j) → coeff (expo i j k) f = 0 := fun i j k h => by
+  have z1 : ∀ i j k, Odd (i + j) → f.coeff (expo i j k) = 0 := fun i j k h => by
     have := odd1 i j k; rw [h.neg_one_pow] at this
     exact h2 _ (by linear_combination -this)
-  have z2 : ∀ i j k, Odd (j + k) → coeff (expo i j k) f = 0 := fun i j k h => by
+  have z2 : ∀ i j k, Odd (j + k) → f.coeff (expo i j k) = 0 := fun i j k h => by
     have := odd2 i j k; rw [h.neg_one_pow] at this
     exact h2 _ (by linear_combination -this)
-  have r1 : coeff (expo 0 0 4) f = coeff (expo 4 0 0) f := (rot 0 4 0).trans (rot 4 0 0)
-  have r2 : coeff (expo 2 0 2) f = coeff (expo 2 2 0) f := (rot 0 2 2).trans (rot 2 2 0)
+  have r1 : f.coeff (expo 0 0 4) = f.coeff (expo 4 0 0) := (rot 0 4 0).trans (rot 4 0 0)
+  have r2 : f.coeff (expo 2 0 2) = f.coeff (expo 2 2 0) := (rot 0 2 2).trans (rot 2 2 0)
   ext d
   rw [expo_eta d]
   generalize d 0 = i
   generalize d 1 = j
   generalize d 2 = k
-  simp only [fermat, squares, coeff_add, coeff_C_mul, coeff_monomial, expo_inj]
+  simp only [fermat, squares, MvPolynomial.coeff_add, coeff_C_mul, coeff_monomial, expo_inj]
   by_cases hs : i + j + k = 4
   · obtain rfl : k = 4 - i - j := by omega
     have hi : i ≤ 4 := by omega
@@ -161,7 +161,7 @@ theorem invariant_quartic (h2 : ∀ a : R, 2 * a = 0 → a = 0) {f : MvPolynomia
       | (rw [z2 _ _ _ (by decide)]; simp)
       | (simp [rot 4 0 0, r1]; done)
       | simp [rot 2 2 0, r2]
-  · have : coeff (expo i j k) f = 0 := by
+  · have : f.coeff (expo i j k) = 0 := by
       by_contra hne
       apply hs
       have := hf hne
@@ -507,7 +507,7 @@ theorem octahedral_quartic_pencil :
   · obtain ⟨a, b, c⟩ := hd t v h
     obtain ⟨x, y, z⟩ := smooth_of_isUnit h2 h1 hp hm a b c
     funext i; fin_cases i <;> assumption
-  · simp [pencil]; ring
+  · simp [pencil]; (try ring)
   · obtain ⟨a, b, c⟩ := eval_pderiv_pencil (-1 : R) fun _ => 1
     fin_cases i
     · exact a.trans singular_neg_one.2

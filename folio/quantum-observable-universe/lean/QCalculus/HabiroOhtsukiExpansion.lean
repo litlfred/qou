@@ -106,8 +106,9 @@ noncomputable def ohtsuki : Habiro R →+* Ohtsuki R :=
       ((Pi.evalRingHom (fun N => R[X] ⧸ level R N) N))).comp (Habiro R).subtype)
     (Ohtsuki R)
     (fun x N M h => by
-      simp only [RingHom.comp_apply, Pi.ringHom_apply, Pi.evalRingHom_apply,
-        Subring.coe_subtype]
+      show Ideal.Quotient.factor (hLevel_le h)
+          (levelShift M ((x : ∀ N, R[X] ⧸ level R N) M)) =
+        levelShift N ((x : ∀ N, R[X] ⧸ level R N) N)
       rw [← compat x h]
       obtain ⟨p, hp⟩ := Ideal.Quotient.mk_surjective ((x : ∀ N, R[X] ⧸ level R N) M)
       rw [← hp, levelShift_mk, Ideal.Quotient.factor_mk, Ideal.Quotient.factor_mk, levelShift_mk])

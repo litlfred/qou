@@ -1,6 +1,9 @@
 import MathlibExt.LieCohomology.CasimirVanishing
 import MathlibExt.LieCohomology.TraceFrameCurvature
 
+-- Mathlib 2026: the commutator Lie structure on an associative ring is no longer global.
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # Matsushima's vanishing theorem for star algebras with trace frames
 

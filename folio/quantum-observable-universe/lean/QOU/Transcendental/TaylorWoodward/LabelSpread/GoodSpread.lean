@@ -58,8 +58,8 @@ theorem Good.spread (H : IsPhase Φ) (hp : p ∈ tetDom) (iso : p.2.2.2.1 = p.2.
       · filter_upwards [big, ((eventually_principal.2 fun _ h => h).filter_mono inf_le_right : ∀ᶠ z in nearLabels T' (EdgeSpace.swap02 p), z.2 ∈ T' ∧ Adm z.2)] with z hz hm
         obtain ⟨⟨e, r⟩, -⟩ := hm
         refine ⟨⟨?_, r⟩, ⟨?_, r⟩, ?_⟩
-        · dsimp only; omega
-        · dsimp only; omega
+        · omega
+        · omega
         · rw [Nat.even_iff] at *; omega
     exact G1
   exact key.swap02 H hp' fun _ h => h

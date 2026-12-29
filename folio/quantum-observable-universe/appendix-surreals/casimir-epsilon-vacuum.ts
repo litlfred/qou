@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "conj:vacuum-epsilon",
-    "conj:archimedean-stpart",
+    "prop:standard-part-of-universe",
     "def:standard-part-functor",
     "rem:hoefsmit-scattering-pipeline",
     "def:quantum-planck-constant",

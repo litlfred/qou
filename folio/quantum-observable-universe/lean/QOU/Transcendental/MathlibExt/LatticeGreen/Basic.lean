@@ -27,7 +27,7 @@ noncomputable def character (k : Fin 3 → ℝ) : Multiplicative (Fin 3 → ℤ)
 
 /-- The value of a Laurent polynomial at the point of the torus with angles `k`. -/
 noncomputable def torusEval (k : Fin 3 → ℝ) : LatticeWalk.Laurent →+* ℂ :=
-  (AddMonoidAlgebra.lift ℤ (Fin 3 → ℤ) ℂ (character k)).toRingHom
+  (AddMonoidAlgebra.lift ℤ ℂ (Fin 3 → ℤ) (character k)).toRingHom
 
 /-- The mean of a function over the zone `[−π, π]³`. -/
 noncomputable def zoneMean (f : (Fin 3 → ℝ) → ℂ) : ℂ :=

@@ -1,6 +1,9 @@
 import Mathlib.RingTheory.TensorProduct.Basic
 import MathlibExt.QMat.GlGraded
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The functions on a quantum matrix as a tensor product of functions on columns, or on rows
 

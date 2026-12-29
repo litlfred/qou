@@ -47,7 +47,7 @@ scoped notation "st" => standardPart
     infinitesimal. -/
 -- Ref: [robinson1966] §3.2
 theorem standardPart_spec {x : K} (hx : IsFinite x) :
-    IsInfinitesimal (x - SurrealField.ofReal (standardPart x)) := by
+    IsInfinitesimal (x - SurrealField.ofReal (K := K) (standardPart x)) := by
   unfold standardPart
   rw [dif_pos hx]
   exact (Classical.choose_spec (isFinite_decomposition hx).exists)
@@ -64,7 +64,7 @@ theorem ofReal_isFinite (r : ℝ) : IsFinite (SurrealField.ofReal (K := K) r) :=
     linarith
   have hmono := (SurrealField.ofReal_strictMono (K := K)).monotone hbound
   -- hmono : ofReal |r| ≤ ofReal ((⌈|r|⌉₊ + 1 : ℕ) : ℝ)
-  have hnat : SurrealField.ofReal ((Nat.ceil |r| + 1 : ℕ) : ℝ)
+  have hnat : SurrealField.ofReal (K := K) ((Nat.ceil |r| + 1 : ℕ) : ℝ)
               = ((Nat.ceil |r| + 1 : ℕ) : K) := by
     rw [map_natCast]
   rw [← hnat]
@@ -78,7 +78,7 @@ theorem standardPart_ofReal (r : ℝ) :
   -- the witness `r` (with `(ofReal r) - ofReal r = 0` infinitesimal)
   -- pins down st(ofReal r) = r.
   have hfin := ofReal_isFinite (K := K) r
-  have hzero : IsInfinitesimal ((SurrealField.ofReal r : K) - SurrealField.ofReal r) := by
+  have hzero : IsInfinitesimal ((SurrealField.ofReal (K := K) r : K) - SurrealField.ofReal (K := K) r) := by
     rw [sub_self]
     exact zero_isInfinitesimal
   have hspec := standardPart_spec hfin
@@ -88,12 +88,12 @@ theorem standardPart_ofReal (r : ℝ) :
 /-- The standard part of zero is zero. -/
 @[simp]
 theorem standardPart_zero : standardPart (0 : K) = 0 := by
-  rw [show (0 : K) = SurrealField.ofReal 0 by simp [map_zero], standardPart_ofReal]
+  rw [show (0 : K) = SurrealField.ofReal (K := K) 0 by simp [map_zero], standardPart_ofReal]
 
 /-- The standard part of one is one. -/
 @[simp]
 theorem standardPart_one : standardPart (1 : K) = 1 := by
-  rw [show (1 : K) = SurrealField.ofReal 1 by simp [map_one], standardPart_ofReal]
+  rw [show (1 : K) = SurrealField.ofReal (K := K) 1 by simp [map_one], standardPart_ofReal]
 
 /-- An infinitesimal has standard part zero. -/
 -- Ref: [robinson1966] Lemma 3.2.4
@@ -101,7 +101,7 @@ theorem standardPart_of_infinitesimal {x : K} (hx : IsInfinitesimal x) :
     standardPart x = 0 := by
   -- Apply uniqueness: 0 ∈ ℝ satisfies `x - ofReal 0 = x` infinitesimal.
   have hfin := hx.isFinite
-  have h0 : IsInfinitesimal (x - SurrealField.ofReal (0 : ℝ)) := by
+  have h0 : IsInfinitesimal (x - SurrealField.ofReal (K := K) (0 : ℝ)) := by
     simp [map_zero]; exact hx
   have hspec := standardPart_spec hfin
   exact (isFinite_decomposition hfin).unique hspec h0
@@ -121,9 +121,9 @@ theorem standardPart_add {x y : K} (hx : IsFinite x) (hy : IsFinite y) :
   --          = (x + y) - (ofReal (st x) + ofReal (st y))
   --          = (x + y) - ofReal (st x + st y).
   have hrearrange :
-      (x - SurrealField.ofReal (standardPart x))
-        + (y - SurrealField.ofReal (standardPart y))
-      = (x + y) - SurrealField.ofReal (standardPart x + standardPart y) := by
+      (x - SurrealField.ofReal (K := K) (standardPart x))
+        + (y - SurrealField.ofReal (K := K) (standardPart y))
+      = (x + y) - SurrealField.ofReal (K := K) (standardPart x + standardPart y) := by
     rw [map_add]; ring
   rw [hrearrange] at hinf_sum
   -- Apply uniqueness: both (st x + st y) and st(x+y) satisfy the
@@ -144,8 +144,8 @@ theorem standardPart_mul {x y : K} (hx : IsFinite x) (hy : IsFinite y) :
   have hfin_prod : IsFinite (x * y) := IsFinite.mul hx hy
   set sx := standardPart x
   set sy := standardPart y
-  set a := x - SurrealField.ofReal sx with ha_def
-  set b := y - SurrealField.ofReal sy with hb_def
+  set a := x - SurrealField.ofReal (K := K) sx with ha_def
+  set b := y - SurrealField.ofReal (K := K) sy with hb_def
   have ha_inf : IsInfinitesimal a := standardPart_spec hx
   have hb_inf : IsInfinitesimal b := standardPart_spec hy
   have ha_fin : IsFinite a := ha_inf.isFinite
@@ -158,30 +158,30 @@ theorem standardPart_mul {x y : K} (hx : IsFinite x) (hy : IsFinite y) :
   -- Expand x * y = (ofReal sx + a) * (ofReal sy + b)
   --              = ofReal(sx*sy) + ofReal sx * b + a * ofReal sy + a * b.
   have hexpand : x * y
-      = SurrealField.ofReal (sx * sy)
-        + (SurrealField.ofReal sx * b + a * SurrealField.ofReal sy + a * b) := by
-    have hx_decomp : x = SurrealField.ofReal sx + a := by
+      = SurrealField.ofReal (K := K) (sx * sy)
+        + (SurrealField.ofReal (K := K) sx * b + a * SurrealField.ofReal (K := K) sy + a * b) := by
+    have hx_decomp : x = SurrealField.ofReal (K := K) sx + a := by
       rw [ha_def]; ring
-    have hy_decomp : y = SurrealField.ofReal sy + b := by
+    have hy_decomp : y = SurrealField.ofReal (K := K) sy + b := by
       rw [hb_def]; ring
     rw [hx_decomp, hy_decomp, map_mul]
     ring
   -- The bracketed term is infinitesimal.
-  have hinf_1 : IsInfinitesimal (SurrealField.ofReal sx * b) := by
+  have hinf_1 : IsInfinitesimal (SurrealField.ofReal (K := K) sx * b) := by
     rw [mul_comm]
     exact hb_inf.mul_finite hofsx_fin
-  have hinf_2 : IsInfinitesimal (a * SurrealField.ofReal sy) := by
+  have hinf_2 : IsInfinitesimal (a * SurrealField.ofReal (K := K) sy) := by
     exact ha_inf.mul_finite hofsy_fin
   have hinf_3 : IsInfinitesimal (a * b) :=
     ha_inf.mul_finite hb_fin
   have hinf_bracket : IsInfinitesimal
-      (SurrealField.ofReal sx * b + a * SurrealField.ofReal sy + a * b) :=
+      (SurrealField.ofReal (K := K) sx * b + a * SurrealField.ofReal (K := K) sy + a * b) :=
     (hinf_1.add hinf_2).add hinf_3
   -- Rewrite: x*y - ofReal (sx*sy) = bracket (infinitesimal).
-  have hdiff : x * y - SurrealField.ofReal (sx * sy)
-      = SurrealField.ofReal sx * b + a * SurrealField.ofReal sy + a * b := by
+  have hdiff : x * y - SurrealField.ofReal (K := K) (sx * sy)
+      = SurrealField.ofReal (K := K) sx * b + a * SurrealField.ofReal (K := K) sy + a * b := by
     rw [hexpand]; ring
-  have hinf_diff : IsInfinitesimal (x * y - SurrealField.ofReal (sx * sy)) := by
+  have hinf_diff : IsInfinitesimal (x * y - SurrealField.ofReal (K := K) (sx * sy)) := by
     rw [hdiff]; exact hinf_bracket
   -- Uniqueness pins st (x*y) = sx * sy.
   have hspec_prod := standardPart_spec hfin_prod
@@ -222,9 +222,9 @@ theorem standardPart_le_of_le {x y : K} (hx : IsFinite x) (hy : IsFinite y)
     -- Need: standardPart (-x) = -standardPart x.
     have hneg_sp : standardPart (-x) = -standardPart x := by
       have h_spec := standardPart_spec hx
-      have h_neg_spec : IsInfinitesimal ((-x) - SurrealField.ofReal (-standardPart x)) := by
-        have : (-x) - SurrealField.ofReal (-standardPart x)
-             = -(x - SurrealField.ofReal (standardPart x)) := by
+      have h_neg_spec : IsInfinitesimal ((-x) - SurrealField.ofReal (K := K) (-standardPart x)) := by
+        have : (-x) - SurrealField.ofReal (K := K) (-standardPart x)
+             = -(x - SurrealField.ofReal (K := K) (standardPart x)) := by
           rw [map_neg]; ring
         rw [this]
         exact h_spec.neg
@@ -249,17 +249,17 @@ theorem standardPart_le_of_le {x y : K} (hx : IsFinite x) (hy : IsFinite y)
   have hinf_bound := hspec (-d / 2) hhalf
   -- But (y - x) ≤ 0 and d < 0 so -ofReal d > 0, meaning
   -- (y - x) - ofReal d ≤ -ofReal d, and |(y - x) - ofReal d| ≥ -ofReal d.
-  have hofd_neg : (SurrealField.ofReal d : K) < 0 := by
+  have hofd_neg : (SurrealField.ofReal (K := K) d : K) < 0 := by
     have := SurrealField.ofReal_strictMono (K := K) hd_neg
     rwa [map_zero] at this
-  have hyx_minus_d : (y - x) - SurrealField.ofReal d ≥ -SurrealField.ofReal d := by
+  have hyx_minus_d : (y - x) - SurrealField.ofReal (K := K) d ≥ -SurrealField.ofReal (K := K) d := by
     linarith
-  have habs_ge : |(y - x) - SurrealField.ofReal d| ≥ -SurrealField.ofReal d := by
-    have hpos : (0 : K) < -SurrealField.ofReal d := by linarith
-    calc |(y - x) - SurrealField.ofReal d|
-        ≥ (y - x) - SurrealField.ofReal d := le_abs_self _
-      _ ≥ -SurrealField.ofReal d := hyx_minus_d
-  have hofhalf : (SurrealField.ofReal (-d / 2) : K) < -SurrealField.ofReal d := by
+  have habs_ge : |(y - x) - SurrealField.ofReal (K := K) d| ≥ -SurrealField.ofReal (K := K) d := by
+    have hpos : (0 : K) < -SurrealField.ofReal (K := K) d := by linarith
+    calc |(y - x) - SurrealField.ofReal (K := K) d|
+        ≥ (y - x) - SurrealField.ofReal (K := K) d := le_abs_self _
+      _ ≥ -SurrealField.ofReal (K := K) d := hyx_minus_d
+  have hofhalf : (SurrealField.ofReal (K := K) (-d / 2) : K) < -SurrealField.ofReal (K := K) d := by
     -- -d/2 < -d (since -d > 0), so ofReal (-d/2) < ofReal (-d) = -ofReal d.
     have h1 : -d / 2 < -d := by linarith
     have h2 := SurrealField.ofReal_strictMono (K := K) h1
@@ -370,15 +370,15 @@ theorem isClose_iff_standardPart_eq_of_finite {x y : K}
   have hysp := standardPart_spec hy
   -- Decompose: x - y = (x - ofReal (st x)) - (y - ofReal (st y))
   --                  + (ofReal (st x) - ofReal (st y)).
-  have heq : x - y = (x - SurrealField.ofReal (standardPart x))
-                    - (y - SurrealField.ofReal (standardPart y))
-                    + (SurrealField.ofReal (standardPart x)
-                       - SurrealField.ofReal (standardPart y)) := by ring
+  have heq : x - y = (x - SurrealField.ofReal (K := K) (standardPart x))
+                    - (y - SurrealField.ofReal (K := K) (standardPart y))
+                    + (SurrealField.ofReal (K := K) (standardPart x)
+                       - SurrealField.ofReal (K := K) (standardPart y)) := by ring
   unfold IsClose
   rw [heq]
   -- The third term vanishes because st x = st y.
   have hzero : SurrealField.ofReal (K := K) (standardPart x)
-                  - SurrealField.ofReal (standardPart y) = 0 := by
+                  - SurrealField.ofReal (K := K) (standardPart y) = 0 := by
     rw [h, sub_self]
   rw [hzero, add_zero]
   exact hxsp.sub hysp

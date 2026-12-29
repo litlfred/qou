@@ -661,7 +661,7 @@ theorem reciprocal {g : BraidGroup 2} (h : expSum g = 0) :
   norm_num at h1
 
 theorem shifted_symm {g : BraidGroup 2} (h : expSum g = 0) (n : ℤ) :
-    shifted g (-n) = shifted g n := by
+    (shifted g).coeff (-n) = (shifted g).coeff n := by
   have : invert (shifted g) = shifted g := by
     simp only [shifted, map_add, reciprocal h, invert_T, neg_neg]; ring
   rw [← invert_apply, this]
@@ -700,12 +700,12 @@ theorem const_eq_one {g : BraidGroup 2} (h : expSum g = 0) {c : ℤ} (hc : shift
 
 /-- For exponent sum zero, `χ + t + t⁻¹ = 1` or some coefficient of positive degree is not zero. -/
 theorem dichotomy {g : BraidGroup 2} (h : expSum g = 0) :
-    shifted g = 1 ∨ ∃ n : ℤ, 1 ≤ n ∧ shifted g n ≠ 0 := by
-  by_cases H : ∃ n : ℤ, 1 ≤ n ∧ shifted g n ≠ 0
+    shifted g = 1 ∨ ∃ n : ℤ, 1 ≤ n ∧ (shifted g).coeff n ≠ 0 := by
+  by_cases H : ∃ n : ℤ, 1 ≤ n ∧ (shifted g).coeff n ≠ 0
   · exact Or.inr H
   left
   push_neg at H
-  have hc : shifted g = C (shifted g 0) := by
+  have hc : shifted g = C ((shifted g).coeff 0) := by
     ext n
     rw [C_apply]
     split_ifs with hn
@@ -752,10 +752,10 @@ theorem trace_shifted {g : BraidGroup 2} (h : expSum g = 0) :
   norm_num
   ring
 
-theorem sqInvSub_coeff (f : LaurentPolynomial ℤ) (n : ℤ) : sqInvSub f (-2 * n) = f n := by
+theorem sqInvSub_coeff (f : LaurentPolynomial ℤ) (n : ℤ) : (sqInvSub f).coeff (-2 * n) = f.coeff n := by
   have inj : Function.Injective (AddMonoidHom.mulLeft (-2 : ℤ)) :=
     fun a b hab => by simpa using hab
-  exact Finsupp.mapDomain_apply inj f n
+  exact Finsupp.mapDomain_apply_of_injective inj f.coeff n
 
 /-- **Least action.** Let `g` be a three-strand braid of exponent sum zero. Either `g` is conjugate
 to the photon vertex `V = σ₀σ₁⁻¹` and its Markov trace, times `(q² + 1)²`, is `q²`; or that product
@@ -777,14 +777,12 @@ theorem least_action {g : BraidGroup 2} (h : expSum g = 0) :
       split_ifs at hne with h0
       · omega
       · exact hne rfl
-    · have h2 : trace qL g (2 * n + 2) = shifted g n := by
+    · have h2 : (trace qL g).coeff (2 * n + 2) = (shifted g).coeff n := by
         rw [trace_shifted h, ← shifted_symm h, ← sqInvSub_coeff (shifted g)]
         have e : (2 * n + 2 : ℤ) = 2 + -2 * -n := by ring
         rw [e]
-        have h3 := AddMonoidAlgebra.single_mul_apply (sqInvSub (shifted g)) (1 : ℤ) 2 (2 + -2 * -n)
-        have h4 : -2 + (2 + -2 * -n) = -2 * -n := by ring
-        rw [one_mul, h4] at h3
-        exact h3
+        exact (AddMonoidAlgebra.coeff_single_mul_eq_mul_coeff (r := (1 : ℤ)) (-2 * -n)
+          fun m _ => add_right_inj 2).trans (one_mul _)
       exact Finset.le_max (Finsupp.mem_support_iff.mpr (by rw [h2]; exact hne))
 
 /-- A braid of exponent sum zero has the least action exactly when it is conjugate to `V`. -/
@@ -797,8 +795,8 @@ theorem trace_eq_iff {g : BraidGroup 2} (h : expSum g = 0) : trace qL g = T 2 �
     omega
 
 /-- The degree is read off from the top coefficient. -/
-theorem degree_eq_of_top {f : LaurentPolynomial ℤ} {n : ℤ} (h0 : f n ≠ 0)
-    (h1 : ∀ m, n < m → f m = 0) : f.degree = n := by
+theorem degree_eq_of_top {f : LaurentPolynomial ℤ} {n : ℤ} (h0 : f.coeff n ≠ 0)
+    (h1 : ∀ m, n < m → f.coeff m = 0) : f.degree = n := by
   apply le_antisymm
   · refine Finset.max_le fun m hm => ?_
     by_contra h
@@ -827,7 +825,7 @@ theorem degree_of_inverts {g : BraidGroup 2} (h : Inverts g) :
   rw [e]
   refine degree_eq_of_top ?_ fun m hm => ?_
   · simp [T_apply]
-  · rw [Finsupp.add_apply, T_apply, T_apply, if_neg (by omega), if_neg (by omega), add_zero]
+  · rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, T_apply, T_apply, if_neg (by omega), if_neg (by omega), add_zero]
 
 /-- The scaled trace of the muon word has degree `5`: its action is `1`. -/
 theorem degree_muon : (trace qL (σ 0 ^ 4 * (σ 1)⁻¹)).degree = ((5 : ℤ) : WithBot ℤ) := by
@@ -838,9 +836,11 @@ theorem degree_muon : (trace qL (σ 0 ^ 4 * (σ 1)⁻¹)).degree = ((5 : ℤ) : 
     norm_num
   rw [e]
   refine degree_eq_of_top ?_ fun m hm => ?_
-  · rw [Finsupp.add_apply, Finsupp.sub_apply, Finsupp.add_apply, T_apply, T_apply, T_apply, T_apply]
+  · rw [AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add,
+      Finsupp.add_apply, Finsupp.sub_apply, Finsupp.add_apply, T_apply, T_apply, T_apply, T_apply]
     norm_num
-  · rw [Finsupp.add_apply, Finsupp.sub_apply, Finsupp.add_apply, T_apply, T_apply, T_apply, T_apply,
+  · rw [AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add,
+      Finsupp.add_apply, Finsupp.sub_apply, Finsupp.add_apply, T_apply, T_apply, T_apply, T_apply,
       if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
     norm_num
 

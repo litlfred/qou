@@ -3,6 +3,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The PSD-dominant block of a single nucleon
 
@@ -127,7 +130,8 @@ theorem elt_smul_vec (c : Crossing R) (i : Fin 2) {a b a' b' : R}
     c.elt q i • vec R (q ^ 2) a b
       = ⅟q • vec R (q ^ 2) ((c.pos + c.neg) * a' - c.neg * (q ^ 2 - 1) * a)
           ((c.pos + c.neg) * b' - c.neg * (q ^ 2 - 1) * b) := by
-  rw [elt_eq, smul_assoc, sub_smul, smul_assoc, smul_assoc, one_smul, h, smul_vec, smul_vec,
+  rw [elt_eq, smul_assoc, sub_smul ((c.pos + c.neg) • σ R (q ^ 2) 2 i) ((c.neg * (q ^ 2 - 1)) • 1)
+      (vec R (q ^ 2) a b), smul_assoc, smul_assoc, one_smul, h, smul_vec, smul_vec,
     sub_eq_add_neg, ← neg_one_smul R (vec R (q ^ 2) _ _), smul_vec, add_vec]
   congr 2 <;> ring
 

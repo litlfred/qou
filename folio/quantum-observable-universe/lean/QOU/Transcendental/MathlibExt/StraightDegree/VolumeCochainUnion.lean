@@ -29,6 +29,8 @@ variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {I : Set M → SC (singular M) ℝ d →ₗ[ℝ] ℝ}
   (hI : ∀ A (τ : C(Δ d, Y)), I A (sg ℝ (p.comp τ)) = g.svol ν (p ⁻¹' A) (vts τ))
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 include h hf hI in
 theorem Geom.Quot.cochain_union {A B : Set M} (hAB : Disjoint A B) (hB : MeasurableSet B)
     (y : SC (singular M) ℝ d) : I (A ∪ B) y = I A y + I B y := by

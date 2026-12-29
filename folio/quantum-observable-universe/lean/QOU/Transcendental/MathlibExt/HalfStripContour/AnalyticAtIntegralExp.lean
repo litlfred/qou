@@ -39,6 +39,6 @@ theorem analyticAt_integral_exp {α : Type*} [MeasurableSpace α] {μ : Measure 
         refine (re_le_norm _).trans ?_
         rw [norm_mul]; gcongr
       linarith
-  exact key.comp' (f := fun ζ : ℂ => (ζ, (0 : ℂ))) (analyticAt_id.prod analyticAt_const)
+  exact key.comp (f := fun ζ : ℂ => (ζ, (0 : ℂ))) (analyticAt_id.prod analyticAt_const)
 
 end Complex.HalfStrip

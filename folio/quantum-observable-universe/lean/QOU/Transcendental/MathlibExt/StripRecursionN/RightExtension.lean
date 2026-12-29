@@ -28,7 +28,7 @@ theorem right_extension {n : ℕ} {B : Set ℂ} {β : ℂ → ℂ} {a : ℕ → 
       have := good_widen hn hB hβ pos ha ih
       have e : (fun b => u b + m * (β b).re + (β b).re) = fun b => u b + (m + 1 : ℕ) * (β b).re := by
         funext b; push_cast; ring
-      simpa only [e] using this
+      rw [e] at this; exact this
   have stab : ∀ m k : ℕ, ∀ ζ : ℂ, ∀ b ∈ B, ζ.re < u b + m * (β b).re →
       iter n β a u F (m + k) ζ b = iter n β a u F m ζ b := by
     intro m k ζ b hb h1

@@ -83,15 +83,17 @@ theorem tensor_braid_cubic_of_commute (q qi : K) (a b : A) (hab : Commute a b)
     (a * b - algebraMap K A (q ^ 2)) * (a * b + 1) * (a * b - algebraMap K A (qi ^ 2)) = 0 := by
   rw [map_pow, map_pow]
   let S := Algebra.adjoin K ({a, b} : Set A)
-  letI R : CommRing S :=
-    Algebra.adjoinCommRingOfComm K (by
-      intro x hx y hy
+  haveI hS : IsMulCommutative S :=
+    Algebra.isMulCommutative_adjoin K (by
+      intro x hx y hy _
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
       rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
       · exact Commute.refl _
       · exact hab
       · exact hab.symm
       · exact Commute.refl _)
+  letI R : CommRing S :=
+    { (inferInstance : Ring S) with mul_comm := fun x y => hS.is_comm.comm x y }
   let a' : S := ⟨a, Algebra.subset_adjoin (by simp)⟩
   let b' : S := ⟨b, Algebra.subset_adjoin (by simp)⟩
   let q' : S := ⟨algebraMap K A q, Subalgebra.algebraMap_mem _ _⟩

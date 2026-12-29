@@ -213,19 +213,19 @@ include hΔ in
 theorem coassoc_of_points
     (inj : ∀ f g : T →ₐ[R] T ⊗[R] (T ⊗[R] T),
       pointOf (B := T ⊗[R] (T ⊗[R] T)) δ f = pointOf (B := T ⊗[R] (T ⊗[R] T)) δ g → f = g) :
-    (Algebra.TensorProduct.assoc R R T T T).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R T T T).toAlgHom.comp
       ((Algebra.TensorProduct.map Δ (.id R T)).comp Δ) =
       (Algebra.TensorProduct.map (.id R T) Δ).comp Δ := by
   let a₁ : T →ₐ[R] T ⊗[R] (T ⊗[R] T) := includeLeft
   let a₂ : T →ₐ[R] T ⊗[R] (T ⊗[R] T) := includeRight.comp includeLeft
   let a₃ : T →ₐ[R] T ⊗[R] (T ⊗[R] T) := includeRight.comp includeRight
-  have h1 : (Algebra.TensorProduct.assoc R R T T T).toAlgHom.comp includeLeft =
+  have h1 : (Algebra.TensorProduct.assoc R R R T T T).toAlgHom.comp includeLeft =
       productMap a₁ a₂ := by
     ext x <;> simp [a₁, a₂, Algebra.TensorProduct.one_def]
   have h2 : (includeRight : T ⊗[R] T →ₐ[R] T ⊗[R] (T ⊗[R] T)) =
       productMap (S := T ⊗[R] (T ⊗[R] T)) a₂ a₃ := by
     ext x <;> simp [a₂, a₃]
-  have hl : (Algebra.TensorProduct.assoc R R T T T).toAlgHom.comp
+  have hl : (Algebra.TensorProduct.assoc R R R T T T).toAlgHom.comp
       (Algebra.TensorProduct.map Δ (.id R T)) = productMap ((productMap a₁ a₂).comp Δ) a₃ := by
     rw [← h1]; ext x <;> simp [a₃, Algebra.TensorProduct.one_def]
   have hr : Algebra.TensorProduct.map (.id R T) Δ =

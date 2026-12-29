@@ -134,7 +134,10 @@ theorem cube_add_inv_cube (M Mi E : A) (τ : R) (h1 : Mi * M = 1) (h1' : M * Mi 
     simp only [s, Set.mem_insert_iff, Set.mem_singleton_iff] at ha hb
     rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
       simp only [h1, h1', hME, hEM, hMiE, hEMi]
-  letI : CommRing (Algebra.adjoin R s) := Algebra.adjoinCommRingOfComm R hcomm
+  haveI : IsMulCommutative (Algebra.adjoin R s) :=
+    Algebra.isMulCommutative_adjoin R fun a ha b hb _ => hcomm a ha b hb
+  letI : CommRing (Algebra.adjoin R s) := by
+    open scoped IsMulCommutative in infer_instance
   let m : Algebra.adjoin R s := ⟨M, Algebra.subset_adjoin (by simp [s])⟩
   let mi : Algebra.adjoin R s := ⟨Mi, Algebra.subset_adjoin (by simp [s])⟩
   let e : Algebra.adjoin R s := ⟨E, Algebra.subset_adjoin (by simp [s])⟩
@@ -143,7 +146,11 @@ theorem cube_add_inv_cube (M Mi E : A) (τ : R) (h1 : Mi * M = 1) (h1' : M * Mi 
     apply Subtype.ext
     simpa [m, e, t, Algebra.smul_def] using hCH)
   have := congrArg Subtype.val key
-  simpa [m, mi, e, t, pow_succ, Algebra.smul_def, mul_assoc, map_ofNat] using this
+  have h2 : ((2 : Algebra.adjoin R s) : A) = 2 := by
+    rw [show (2 : Algebra.adjoin R s) = algebraMap R _ 2 from (map_ofNat _ 2).symm]; exact map_ofNat _ 2
+  have h3 : ((3 : Algebra.adjoin R s) : A) = 3 := by
+    rw [show (3 : Algebra.adjoin R s) = algebraMap R _ 3 from (map_ofNat _ 3).symm]; exact map_ofNat _ 3
+  simpa [m, mi, e, t, pow_succ, Algebra.smul_def, mul_assoc, map_ofNat, h2, h3] using this
 
 /-- Charge insertions cancel against the mirror word. -/
 theorem trace_mul_cube_add_inv_cube (Q M Mi E : A) (τ : R) (h1 : Mi * M = 1)

@@ -25,7 +25,7 @@ variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] (P : Polygon 𝕜 E)
 lemma next_ne_self (i : Fin (P.n + 1)) : P.next i ≠ i := by
   intro h
   have h1 : (1 : Fin (P.n + 1)) = 0 := by
-    have : i + 1 = i := by simpa [next, finRotate_succ_apply] using h
+    have : i + 1 = i := by simpa [next, finRotate_apply] using h
     simpa using this
   rw [Fin.one_eq_zero_iff] at h1
   have := P.two_le

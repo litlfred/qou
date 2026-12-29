@@ -69,7 +69,8 @@ theorem exists_relCyc_labels {R : Type} [CommRing R] {Γ S Y M : Type} [Group Γ
     have hux := relCyc_mono (compl_subset_compl.2 (singleton_subset_iff.2 hi : {x₀} ⊆ f ⁻¹' K)) hu
     have hbd : single (halfTile G i) (1 : R) ∈ relCyc (onSetCpx R (inS ({x₀}ᶜ : Set (GluedSimplices G)))) 2 :=
       (tileCycle_centre R G i).1
-    have h5 : relCls _ 2 (⟨u, hux⟩ - ⟨_, hbd⟩) = 0 := by rw [map_sub, h4 _ hi hux, ho' hbd, sub_self]
+    let a : relCyc (onSetCpx R (inS ({x₀}ᶜ : Set (GluedSimplices G)))) 2 := ⟨u, hux⟩
+    have h5 : relCls _ 2 (a - ⟨_, hbd⟩) = 0 := by rw [map_sub, h4 _ hi hux, ho' hbd, sub_self]
     obtain ⟨b, hb⟩ := (relCls_eq_zero_iff _ 2 _).1 h5
     obtain ⟨hd, hd'⟩ := hδ
     rw [← sub_eq_zero]

@@ -386,7 +386,7 @@ theorem crossingMatrix_eq (a b : NucleonType) :
     Consequence, and the point of this lemma: `MatrixChainEqBuildChains` is
     now equivalent to the purely combinatorial
 
-      `(buildChains config).get! j = ((config.drop (j+1)).map`
+      `(buildChains config)[j]! = ((config.drop (j+1)).map`
       `  (fun nk => crossingMatrix config[j]! nk)).prod`
 
     carrying no Hecke, transfer-matrix or fold-direction content whatsoever.
@@ -417,7 +417,7 @@ noncomputable def buildStep (config : NuclearConfig) :
     if k = 0 then (chains, k + 1)
     else
       let extended := chains.mapIdx fun j Mj => extendChain Mj (config[j]!) nk
-      let newChain := crossingMatrix (config.get! (k - 1)) nk
+      let newChain := crossingMatrix (config[k - 1]!) nk
       (extended ++ [newChain], k + 1)
 
 /-- **`buildChains` is its own fold — unconditionally, on all three arms.**
@@ -509,21 +509,21 @@ theorem foldl_take (config : NuclearConfig) :
     `buildChains` is the ordered `crossingMatrix` product over the nucleons
     after `j`. -/
 theorem buildChains_get (config : NuclearConfig) (j : ℕ) (hj : j + 1 < config.length) :
-    (buildChains config).get! j =
+    (buildChains config)[j]! =
       ((config.drop (j + 1)).map (fun nk => crossingMatrix (config[j]!) nk)).prod := by
   rw [buildChains_eq_foldl]
   have h := foldl_take config config.length (le_refl _)
   rw [List.take_length] at h
   rw [h]
   simp only [chainsUpTo, List.take_length]
-  rw [List.get!_eq_getElem!, getElem!_pos]
+  rw [getElem!_pos]
   · simp
   · simpa using by omega
 
 /-- **foldl/foldr bridge — typeclass (Pattern 4).**
 
     The universal claim
-    `matrixChain (chainCrossings config j) = (buildChains config).get! j`
+    `matrixChain (chainCrossings config j) = (buildChains config)[j]!`
     holds because all transfer matrices commute (so `foldl` and
     `foldr` agree), and callers witness the equality for the specific
     `(config, j)` pair they use.
@@ -570,14 +570,14 @@ class MatrixChainEqBuildChains (config : NuclearConfig) (j : ℕ)
     (_hj : j + 1 < config.length) : Prop where
   /-- foldl and foldr agree on the commutative chain product. -/
   eq : matrixChain (chainCrossings config j) =
-       (buildChains config).get! j
+       (buildChains config)[j]!
 
 /-- **The statement, unconditionally.**  No class hypothesis, no instance,
     no `sorry`.  Both sides are the ordered `crossingMatrix` product over the
     nucleons after `j`. -/
 theorem matrixChain_eq_buildChains_unconditional
     (config : NuclearConfig) (j : ℕ) (hj : j + 1 < config.length) :
-    matrixChain (chainCrossings config j) = (buildChains config).get! j := by
+    matrixChain (chainCrossings config j) = (buildChains config)[j]! := by
   rw [matrixChain_chainCrossings, buildChains_get config j hj]
 
 /-- The conjecture class is inhabited — it was never more than a placeholder
@@ -611,7 +611,7 @@ instance instMatrixChainEqBuildChains (config : NuclearConfig) (j : ℕ)
 theorem matrixChain_eq_buildChains (config : NuclearConfig) (j : ℕ)
     (hj : j + 1 < config.length) :
     matrixChain (chainCrossings config j) =
-    (buildChains config).get! j :=
+    (buildChains config)[j]! :=
   matrixChain_eq_buildChains_unconditional config j hj
 
 

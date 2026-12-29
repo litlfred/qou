@@ -180,7 +180,7 @@ theorem kappa_squared_tends_to_zero (C₁ C₂ ν : ℝ) (_hC : 0 < C₁) :
     have h_div : Filter.Tendsto
         (fun τ : ℝ => (τ ^ 2 * (-2 * ν * Real.log τ + C₂)) / (C₁ - ν * τ ^ 2))
         (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
-      simpa using h_num.div h_den hC_ne
+      simpa [Pi.div_def] using h_num.div h_den hC_ne
     refine Filter.Tendsto.congr' ?_ h_div
     filter_upwards [self_mem_nhdsWithin] with τ hτ
     have hτ_pos : 0 < τ := hτ

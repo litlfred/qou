@@ -101,7 +101,7 @@ universe u
     realisation). -/
 structure Partition where
   parts : List ℕ
-  -- Could add: parts.Sorted (· ≥ ·), parts.all (· > 0)
+  -- Could add: parts.Pairwise (· ≥ ·), parts.all (· > 0)
 
 /-- The canonical Wedderburn-block weight discipline, polymorphic in
     the ground ring `R`.

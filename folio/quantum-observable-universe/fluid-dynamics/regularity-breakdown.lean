@@ -1,4 +1,4 @@
-import QOU.Transcendental.FluidDynamics.DSSObstructions
+import QOU.Transcendental.FluidDynamics.DSSObstructions.LerayEnstrophyBlowup
 
 /-!
 # QOU.FluidDynamics.RegularityBreakdown

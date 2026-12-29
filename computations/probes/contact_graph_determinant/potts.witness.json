@@ -1,4 +1,5 @@
 {
+ "scriptFile": "potts_probe.py",
  "graphs": {
   "3": {
    "n_e": 3,

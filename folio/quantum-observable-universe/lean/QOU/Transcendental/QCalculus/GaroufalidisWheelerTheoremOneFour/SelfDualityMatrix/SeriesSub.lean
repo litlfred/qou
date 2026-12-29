@@ -38,6 +38,7 @@ theorem qhSeries_sub (h : SeriesOK (t, A, B, q)) (ht : ‖t‖ < 1) (x : ℂ) :
     exact (mul_le_of_le_one_left (norm_nonneg _) h.2.1.le).trans_lt ht)
   have h3 := h1.hasSum.sub (h2.hasSum.mul_left x)
   convert h3 using 1
-  funext k; rw [term_shift]; ring
+  · funext k; rw [term_shift]; ring
+  · rfl
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

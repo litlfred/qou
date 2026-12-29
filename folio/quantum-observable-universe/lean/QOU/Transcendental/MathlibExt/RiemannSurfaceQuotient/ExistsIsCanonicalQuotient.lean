@@ -5,6 +5,7 @@ import QOU.Transcendental.MathlibExt.RiemannSurfaceField.IsCanonicalIff
 import QOU.MathlibExt.RiemannHurwitz.BringQuotients
 import QOU.MathlibExt.RiemannHurwitz.PointDivisors
 import QOU.BringsSurface.ReyesCaroccaWeierstrass
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 set_option autoImplicit false
 

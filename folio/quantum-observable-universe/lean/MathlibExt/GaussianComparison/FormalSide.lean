@@ -66,6 +66,12 @@ noncomputable def momF (u : E) (ρ : ℚ) (l : ℕ) : E :=
   if Even l then algebraMap ℚ E (l.factorial * dpOne ℚ (l / 2) * ρ ^ (l / 2)) * u ^ (l / 2) else 0
 
 omit [Algebra (PowerSeries ℚ) E] [IsScalarTower ℚ (PowerSeries ℚ) E] in
+theorem momF_two_mul (u : E) (ρ : ℚ) (j : ℕ) :
+    momF u ρ (2 * j) = algebraMap ℚ E ((2 * j).factorial * dpOne ℚ j * ρ ^ j) * u ^ j := by
+  unfold momF
+  rw [if_pos (even_two_mul j), Nat.mul_div_cancel_left j two_pos]
+
+omit [Algebra (PowerSeries ℚ) E] [IsScalarTower ℚ (PowerSeries ℚ) E] in
 theorem momF_odd (u : E) (ρ : ℚ) (l : ℕ) (hl : Odd l) : momF u ρ l = 0 :=
   if_neg (Nat.not_even_iff_odd.2 hl)
 
@@ -123,7 +129,8 @@ theorem near_momF {h : ℕ} (hh : p = 2 * h + 1) (ρ : ratAt p) {j : ℕ} (hj : 
   have h2 := (h1.C_mul ev_mem_psr ((2 * j).factorial * invF p j * ρ ^ j)).mono xE_mem_psr
     (show h + 1 - j ≤ p - 1 by omega)
   convert h2 using 1
-  rw [momF, if_pos (even_two_mul j), Nat.mul_div_cancel_left j two_pos, dpOne_eq]
+  · rfl
+  rw [momF_two_mul, dpOne_eq]
   push_cast
   rw [coe_invF (by omega), mul_pow]
   ring

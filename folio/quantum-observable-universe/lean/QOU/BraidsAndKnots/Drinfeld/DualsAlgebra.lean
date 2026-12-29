@@ -315,8 +315,7 @@ theorem etaL_ne_zero_kron : kron etaL (1 : EndL (Leaves V)) ≠ 0 := by
   intro h
   have := congrFun (congrFun h (Sum.elim (Sum.elim (fun _ => 0) (fun _ => 1)) (fun _ => 0)))
     (fun _ => 0)
-  simp [kron_apply, Matrix.one_apply, etaL, eps] at this
-  exact this rfl
+  simp [kron_apply, Matrix.one_apply, etaL, eps, Function.comp_def] at this
 
 end Pairing
 

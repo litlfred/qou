@@ -1,4 +1,5 @@
 {
+ "scriptFile": "tl_strand_graph_test.py",
  "T_tree_positive_band": {
   "bonds": [
    [
