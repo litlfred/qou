@@ -14,7 +14,7 @@ The dilogarithm regulators that appear in the aether-evaluation chain are exactl
 - $\Phi_q$: saddle-point regime of $\hat{A}_K \cdot J_N = 0$ at $q = e^{2\pi i / N}$ (root-of-unity asymptotic).
 - $\mathrm{Li}_2^q$: saddle-point regime of $\hat{A}_K \cdot J_N = 0$ at $q \in (0, 1)$ (real asymptotic, via Stokes).
 
-The two regimes are related by the modular $S$-transform $q \leftrightarrow \tilde{q} = e^{2\pi i / \tau}$ \cite[§1]{garoufalidis-wheeler-modular}.
+The two regimes are related by the modular $S$-transform $q \leftrightarrow \tilde{q} = e^{2\pi i / \tau}$ (cf. the $\mathrm{SL}_2(\mathbb{Z})$ cocycle relating fundamental solutions at $\tau$ and $-1/\tau$ in \cite[§1]{garoufalidis-wheeler-modular}).
 
 **Significance**
 

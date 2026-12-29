@@ -19,7 +19,7 @@ export default proposition({
     "kennelly1899",
     "lam-pylyavskyy2015",
     "shirshov1962",
-    "bokut2001",
+    "kangleeleeoh2002",
   ],
   proofs: ["prf:kron-groebner-elimination"],
   tags: [

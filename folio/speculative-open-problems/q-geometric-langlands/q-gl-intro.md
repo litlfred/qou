@@ -7,7 +7,7 @@ These structures assemble into a $q$-deformed Geometric Langlands correspondence
 
 **Relation to the established correspondence.** Apart from the correspondence for a [torus](#thm:q-gl-betti-torus), which is elementary, nothing in this chapter is a proved Langlands result, and its main statement differs from the established theory in three places:
 
-- The quasi-coherent form of the spectral side is false already at $q = 1$: the correct target is ind-coherent sheaves with nilpotent singular support \cite{arinkin-gaitsgory2015}, and in that form the geometric Langlands conjecture has been proved \cite{gaitsgory-raskin2024-glc1}.
+- The quasi-coherent form of the spectral side is false already at $q = 1$: the correct target is ind-coherent sheaves with nilpotent singular support \cite{arinkin-gaitsgory2015}, and in that form the geometric Langlands conjecture has been proved (in the series beginning with \cite{gaitsgory-raskin2024-glc1}).
 - $q \mapsto q^{-1}$ is not the duality of quantum geometric Langlands, since $U_q(\mathfrak{g}) \cong U_{q^{-1}}(\mathfrak{g})$; there the level $\kappa$ is exchanged with a shifted inverse level \cite{frenkel2007}, and in the formulation of \cite{aganagic2018} two parameters are exchanged.
 - There is no moduli stack of bundles for a quantum group; in every established quantum version the group stays classical and the $\mathcal{D}$-modules are twisted.
 

@@ -1,5 +1,5 @@
 't Hooft's **Cellular Automaton Interpretation** of
-quantum mechanics \cite{thooft2016} introduces the notion of a
+quantum mechanics \cite{thooft2016} works with Bell's notion of beables, organised here as a
 **beable algebra** $\mathcal{A}_{\mathrm{beable}}$, a maximal
 commuting subalgebra of observables whose simultaneous eigenstates
 constitute the ontological basis of the underlying deterministic

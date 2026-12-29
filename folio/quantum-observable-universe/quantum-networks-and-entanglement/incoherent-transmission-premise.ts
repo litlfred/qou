@@ -5,7 +5,7 @@ export default remark({
   interprets: "prop:incoherent-transmission-composition",
   title: "Incoherent composition is a physical premise",
   uses: ["prop:incoherent-transmission-composition"],
-  cites: ["landauer1970", "buttiker1986", "datta1995"],
+  cites: ["landauer1970", "buttiker1986-series", "datta1995"],
   tags: ["transmission", "landauer", "cited-premise"],
   authorNotes: [
     {

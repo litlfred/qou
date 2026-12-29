@@ -4,7 +4,7 @@ D(u) := u\,D_+ + u^{-1} D_- + D_0, \qquad
 J_{\mathrm{loop}} := D_+ - D_-, \qquad
 K_{\mathrm{stiff}} := D_+ + D_-
 $$
-\cite{weyl1923,lyons-peres2016,dorfler-bullo2013}.
+These combinations are defined here; for electrical networks on graphs see \cite{weyl1923,lyons-peres2016,dorfler-bullo2013}.
 
 1. *Discrete Byers--Yang holonomy moments and resolvent identity.* The coefficient combinations $D'_1(u) := D_+ - u^{-2} D_-$ and $D'_2(u) := D_+ + u^{-2} D_-$ reduce at trivial holonomy $u = 1$ to $D'_1(1) = J_{\mathrm{loop}}$ and $D'_2(1) = K_{\mathrm{stiff}}$. At every finite invertible holonomy $u \in R^\times$,
 $$
