@@ -293,7 +293,7 @@
  "def:categorical-action": {
   "earliest": "duals",
   "now": "duals",
-  "observability": "none; uses axiom 1 (dual of A)",
+  "observability": "none; uses W0 (dual of A)",
   "sha": "ff4e23f48621"
  },
  "def:categorical-bra-ket": {
@@ -1849,7 +1849,7 @@
  "def:quantum-volume": {
   "earliest": "geometry",
   "now": "geometry",
-  "observability": "none; uses axiom 5 (volume form)",
+  "observability": "none; uses W3 and W4 (volume form)",
   "sha": "23650fcbf16b"
  },
  "def:quark": {
