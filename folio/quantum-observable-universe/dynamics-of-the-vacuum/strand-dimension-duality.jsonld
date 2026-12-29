@@ -29,6 +29,7 @@
     "quantum-dimension",
     "pre-transcription"
   ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.strand_dimension_duality",
   "text": "strand-dimension-duality.md",
   "provenance": "authored"
 }

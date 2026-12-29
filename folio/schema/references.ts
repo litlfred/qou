@@ -2066,6 +2066,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "berger-marconnet2006" },
   { id: "stephenson-zhang1997" },
   { id: "artin-tate-vandenbergh1991" },
+  { id: "artin-tate-vandenbergh1990" },
+  { id: "bocklandt-schedler-wemyss2010" },
   { id: "lu-palmieri-wu-zhang2007" },
   { id: "bichon-dubois-violette2013" },
 
@@ -5108,6 +5110,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "frenkel1957" },
   { id: "milnor1994" },
   { id: "demazure1974" },
+  // 2026-12-29: dangling Lean -- Ref: keys batch 4 (check-citation-keys.py), bean qou-m8gh.
+  { id: "livingston-moore-knotinfo" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

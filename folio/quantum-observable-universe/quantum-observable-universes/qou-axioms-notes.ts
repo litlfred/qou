@@ -6,6 +6,7 @@ export default remark({
   title: "Reading the axioms",
   uses: [
     "def:quantum-observable-universe", "def:quantum-universe", "def:snake-identity",
+    "def:fundamental-object", "prop:weight-model", "thm:comodule-universe",
   ],
   cites: ["reshetikhin-turaev1990", "zhang1998", "walton-wang2016", "bichon2003"],
   tags: ["quantum", "observable", "category-theory"],

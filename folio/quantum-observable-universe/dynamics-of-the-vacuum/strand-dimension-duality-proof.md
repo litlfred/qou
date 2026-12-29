@@ -10,14 +10,16 @@ $$
 $$
 by the identity $q^{j-k}[k] - [j] = q^{-k}[k-j]$. Closing all strands of $p_i$ one after another multiplies these factors for $j = i-1, \dots, 0$. The product is $(r^{-1}q^{-k})^i\, [k][k-1]\cdots[k-i+1] / [i]!$.
 
-*Item 3.* Close the first $i$ strands of $p_k = \omega^* \omega$. By item 2 the result is $p_{k-i}$ times
+*A strand between the coform and the volume form.* Let $z = (\mathrm{id}_Y \otimes \omega)(\omega^* \otimes \mathrm{id}_Y)$, a map from $Y$ to $Y$. A strand can be slid across $\omega^*$, over it or under it, so $\omega^* \otimes \mathrm{id}_Y$ is $\mathrm{id}_Y \otimes \omega^*$ followed by $k$ crossings, all $\beta$ or all $\beta^{-1}$. The last $k - 1$ of them meet $\omega$, and each gives the factor $c$ or $c^{-1}$. The first one is closed between $\omega^*$ and $\omega$. By item 3 of the [proposition on the antisymmetriser](#prop:two-eigenvalue-strand) it gives $r q^k/[k]$ for $\beta$. Since $\beta^{-1}$ is a combination of $\beta$ and the identity, it gives $r^{-1} q^{-k}/[k]$ for $\beta^{-1}$. With $c = -rq^{-1}$ the two ways are
 $$
-  u_i = (r^{-1} q^{-k})^i\, \frac{[i]!\,[k-i]!}{[k]!} ,
+  z = (-1)^{k-1}\, \frac{r^k q}{[k]} = (-1)^{k-1}\, \frac{r^{-k} q^{-1}}{[k]} .
 $$
-which is a unit. Written out, the closed picture is a map from $\Lambda^{k-i} Y$ to the dual of $\Lambda^i Y$, given by $\omega$, followed by a map back, given by $\omega^*$. The two antisymmetrisers can be put in because $\omega$ and $\omega^*$ absorb them. So this composite is $u_i$ times the identity of $\Lambda^{k-i} Y$. Closing the last $k - i$ strands instead gives the composite in the other order, again a unit times the identity. So both maps are isomorphisms, and the pairing is perfect.
 
-*Item 4.* Consider the map $z = (\omega \otimes \mathrm{id}_Y)(\mathrm{id}_Y \otimes \omega^*)$ from $Y$ to $Y$. A strand can be slid across $\omega^*$, over it or under it, so $\mathrm{id}_Y \otimes \omega^*$ is $\omega^* \otimes \mathrm{id}_Y$ followed by $k$ crossings, all $\beta$ or all $\beta^{-1}$. Of these, $k - 1$ meet $\omega$ and each gives the factor $c$ or $c^{-1}$. The last one is closed between $\omega^*$ and $\omega$. By item 3 of the [proposition on the antisymmetriser](#prop:two-eigenvalue-strand), in its mirror form, it gives $r q^k/[k]$ for $\beta$ and $r^{-1} q^{-k}/[k]$ for $\beta^{-1}$. With $c = -rq^{-1}$ the two ways give
-$$
-  z = (-1)^{k-1}\, \frac{r^k q}{[k]} = (-1)^{k-1}\, \frac{r^{-k} q^{-1}}{[k]} ,
-$$
-and so $(r^k q)^2 = 1$ on $Y$. $\square$
+*Item 3.* Let $m \colon Y^* \to \Lambda^{k-1} Y$ be the coform $\omega^*$ with its first strand paired with $Y^*$. We show that $m$ has an inverse on each side.
+
+- Close the first strand of $p_k = \omega^* \omega$. The picture falls into two pieces: a map $n \colon \Lambda^{k-1} Y \to Y^*$ made from $\omega$, followed by $m$. By the formula in item 2 the result is $r^{-1} q^{-k} [1]/[k]$ times $p_{k-1}$. So $m n$ is a unit times the identity.
+- The strand $z$ is the same picture seen from the other side: up to the unit $z$, the evaluation $Y^* \otimes Y \to \varnothing$ is $m$ followed by the volume form, $\omega\,(m \otimes \mathrm{id}_Y)$. Let $\theta$ be $n m$ divided by the unit above. Then $m \theta = m$ by the first point, so the evaluation does not change when $\theta$ is put on $Y^*$. An endomorphism of $Y^*$ is determined by its evaluation, so $\theta = \mathrm{id}$.
+
+So the loop gives one side and the straightened strand gives the other, and $m$ is an isomorphism.
+
+*Item 4.* This is the equality of the two values of $z$. $\square$

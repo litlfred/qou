@@ -1349,6 +1349,7 @@ import MathlibExt.LineHomology
 import MathlibExt.LineStabilizer
 import MathlibExt.ManyUnits
 import MathlibExt.StableBlochMap
+import MathlibExt.StrandRootOfQ
 import MathlibExt.SuslinTheorem
 import MathlibExt.LinIndepScalarMember
 import MathlibExt.PrimitiveDecomposable
@@ -3310,6 +3311,12 @@ import CompactQuantumMetrics.OqSLFundamentalMaps
 import CompactQuantumMetrics.OqSLGaugeRigid
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
+import MathlibExt.StrandAntisymmetriser
+import MathlibExt.StrandDimension
+import MathlibExt.ExteriorStatesOfASum
+import MathlibExt.StrandDuality
+import MathlibExt.HiddenCharge
+import MathlibExt.RegularRank
 import MathlibExt.GaugeTerminal
 import MathlibExt.FreeComoduleMaps
 import MathlibExt.TensorBialgebra

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-weight-model",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weight-model",
+  "kind": "proof",
+  "title": "Proof for the weight model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weight-model",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object"
+  ],
+  "cites": [
+    "references/kassel1995"
+  ],
+  "text": "weight-model-proof.md",
+  "provenance": "authored"
+}
