@@ -18035,6 +18035,8 @@ import CompactQuantumMetrics.OqSU2DualizingSmallCases
 import CompactQuantumMetrics.OqSU2BaseChange
 import HeckeTemperleyLieb.TruncatedRootSummary
 import QOU.Transcendental.HeckeTemperleyLieb.DeformationParameterSU2
+import BraidKnotOctonion.SL2LeftTranslations
+import QOU.Transcendental.BraidKnotOctonion.DirectLimitAlgebraSU2
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem

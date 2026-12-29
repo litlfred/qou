@@ -21,13 +21,15 @@ namespace QOU.BraidKnot.SU2Tannaka
 
 open SU2PeterWeyl MathlibExt.TannakaFamilies
 
+universe u
+
 /-- The continuous representations of `SU(2)` of finite dimension. -/
 def ContinuousRep (W : Type) [AddCommGroup W] [Module ℂ W] (ρ : Representation ℂ S3 W) : Prop :=
   FiniteDimensional ℂ W ∧ ∀ (l : Module.Dual ℂ W) (w : W), Continuous (co ρ l w)
 
 /-- **The Tannaka dual of the representations of `SU(2)`, every item.** -/
 theorem tannaka_dual_every_item :
-    -- `S3` is `SU(2)`
+    (-- `S3` is `SU(2)`
     (∀ p, quat p ∈ SL2.unitary ℂ) ∧ (∀ u ∈ SL2.unitary ℂ, ∃! p, quat p = u) ∧
     -- `V = ℂ²` is one of the representations, and its coefficients generate those of all of them
     ∃ hV : ContinuousRep _ (V quat), (∀ (W : Type) [AddCommGroup W] [Module ℂ W] (ρ : Representation ℂ S3 W),
@@ -42,7 +44,20 @@ theorem tannaka_dual_every_item :
     (∀ x : S3, ∃ γ : Family ContinuousRep, ∀ (W : Type) [AddCommGroup W] [Module ℂ W] (ρ : Representation ℂ S3 W) (h :
         ContinuousRep W ρ), γ.app ρ h = ρ x) ∧
     ∀ γ : Family ContinuousRep, (∀ v w : Fin 2 → ℂ, ∑ i, star (γ.app (V quat) (hV) v i) * γ.app (V quat) (hV) w i = ∑ i, star (v i) * w i) ↔
-      ∃ x : S3, ∀ (W : Type) [AddCommGroup W] [Module ℂ W] (ρ : Representation ℂ S3 W) (h : ContinuousRep W ρ), γ.app ρ h = ρ x := by
+      ∃ x : S3, ∀ (W : Type) [AddCommGroup W] [Module ℂ W] (ρ : Representation ℂ S3 W) (h : ContinuousRep W ρ), γ.app ρ h = ρ x) ∧
+    -- ANY MONOID `G`, ANY COMMUTATIVE RING `R`, ANY CLASS `P` of representations that contains the trivial one, `σ`, the modules `Eⁿ` of
+    -- the polynomials of degree at most `n` in the coefficients of `σ`, and the products `Eᵐ ⊗ Eⁿ`: a family on `P` is determined by its
+    -- value on `σ`, on every finitely generated `W` in `P` that linear functionals separate and whose coefficients are polynomials in
+    -- those of `σ`
+    ∀ (R G V : Type u) [CommRing R] [Monoid G] [AddCommGroup V] [Module R V] (σ : Representation R G V)
+      (P : ∀ (W : Type u) [AddCommGroup W] [Module R W], Representation R G W → Prop), P R (Representation.trivial R G R) →
+      ∀ hσ : P V σ, (∀ n, P _ (polyRep σ n)) →
+      (∀ m n, P ((E σ ^ m : Submodule R (G → R)) ⊗[R] (E σ ^ n : Submodule R (G → R))) ((polyRep σ m).tprod (polyRep σ n))) →
+      ∀ γ γ' : Family P, γ.app σ hσ = γ'.app σ hσ →
+      ∀ (W : Type u) [AddCommGroup W] [Module R W] [Module.Finite R W] (ρ : Representation R G W) (hW : P W ρ),
+        (∀ l w, co ρ l w ∈ Algebra.adjoin R {f | ∃ l v, f = co σ l v}) → (∀ w : W, (∀ l : Module.Dual R W, l w = 0) → w = 0) →
+        γ.app ρ hW = γ'.app ρ hW := by
+  refine ⟨?_, fun R G V _ _ _ _ σ P h1 hσ hE hT γ γ' h W _ _ _ ρ hW hc hs => family_ext σ h1 hσ hE hT γ γ' h ρ hW hc hs⟩
   letI : MeasurableSpace S3 := borel S3
   haveI : BorelSpace S3 := ⟨rfl⟩
   obtain ⟨-, -, -, ⟨μ, ⟨m1, m2⟩, -⟩, k⟩ := frobenius_pairing_every_item

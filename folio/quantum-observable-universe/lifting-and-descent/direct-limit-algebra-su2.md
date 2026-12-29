@@ -18,7 +18,7 @@ $$
   \big/ \bigl(e_a e_b - e_b e_a - \textstyle\sum_c \epsilon_{abc} e_c\bigr)
   \;\subset\; \mathrm{End}(A_0).
 $$
-Through $\mathrm{End}(A_0) \hookrightarrow \mathcal{A}_\infty$ it is a subalgebra of $\mathcal{A}_\infty$, with unit the idempotent $r_{\infty, 0}$. The inclusion is proper already at the bottom level: multiplication by a non-constant function lies in $\mathrm{End}(A_0)$ and does not commute with left translations.
+Through $\mathrm{End}(A_0) \hookrightarrow \mathcal{A}_\infty$ it is a subalgebra of $\mathcal{A}_\infty$, with unit the idempotent $r_{\infty, 0}$. The inclusion is proper already at the bottom level: multiplication by a non-constant function lies in $\mathrm{End}(A_0)$ and does not commute with left translations. A linear operator on $A_0$ is left invariant, $\Delta \circ P = (1 \otimes P) \circ \Delta$, exactly if it commutes with the left translations by $\mathrm{SU}(2)$: evaluate the first tensor factor at the points of $\mathrm{SU}(2)$, and use that a function in $A_0$ that vanishes at all of them is zero.
 
 **Filtration.** The order of a differential operator filters $U(\mathfrak{su}(2))$. By the Poincaré–Birkhoff–Witt theorem the associated graded algebra is $\mathrm{Sym}(\mathfrak{su}(2)) \cong \mathbb{C}[x_1, x_2, x_3]$, the polynomial functions on the dual space $\mathfrak{su}(2)^*$.
 
