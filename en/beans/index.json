@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1551,
+      "count": 1545,
       "unit": "open beans"
     }
   },
@@ -14338,7 +14338,7 @@
     {
       "id": "qou-26f2",
       "title": "266 witness assertions compare an expression to itself and pass by construction",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
@@ -15090,14 +15090,14 @@
     {
       "id": "qou-2k68",
       "title": "GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T00:38:04Z",
-      "updatedAt": "2026-12-27T17:40:00Z",
+      "updatedAt": "2026-12-29T08:20:00Z",
       "preview": "Owner ask 2026-11-25: \"derive BraidBoostInertialEquivalence\" (QOU/Core/CategoricalHamiltonianLegendre.lean:501, from 1e8db432857). Related: qou-91w7 (E -> MeV map, owner call).\n\nFINDING (measured from the Lean source; this is not a derivation):\n1. The class takes `inertialMass` and `holonomyMass` as FREE functions `BraidClass -> R` and asserts that they are equal. The corpus nowhere defines inerti",
       "file": "beans/defs/qou-2k68--gap-braidboostinertialequivalence-cannot-be-derive.md",
       "page": "qou-2k68/"
@@ -17187,7 +17187,7 @@
     {
       "id": "qou-3eqp",
       "title": "Leitner2005.Thesis DistWeakFamily and DistIntegration fail to build on main",
-      "status": "todo",
+      "status": "in-progress",
       "type": "bug",
       "priority": "high",
       "parent": "qou-aajn",
@@ -25579,7 +25579,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T16:44:57Z",
-      "updatedAt": "2026-12-27T14:50:00Z",
+      "updatedAt": "2026-12-29T08:30:00Z",
       "preview": "Owner-approved Q2 Option 3 (2026-12-09): Add varied lecturer-cadence opening prose leads ('The previous section established X; the question this section settles is Y; the first move is Z') to all 149 sections missing opening prose plus chapter intro/outro bridges (detangler-integration-watcher.md Slot A/F), and upgrade Ch. 15 sec:jwst-aeon-initiations stubs alongside qou-lr2s. Follow with /exposit",
       "file": "beans/defs/qou-6dtd--q2-rec-3-draft-lecturer-cadence-story-leads-for-14.md",
       "page": "qou-6dtd/"
@@ -37545,7 +37545,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-21T05:45:00Z",
-      "updatedAt": "2026-12-26T01:10:00Z",
+      "updatedAt": "2026-12-29T08:20:00Z",
       "preview": "Owner instruction (2026-11-21 04:42 Copenhagen): put things that fail because of a\ntime/resource limitation in a bean for Antigravity.\n\n## What failed, and why\nA full `lake build QOU UGB Fred2005` at main `2d317625f88` (2026-11-20) rebuilt the\nwhole workspace (Mathlib from scratch; the old cache's traces no longer matched).\nFive QOU modules were killed by the container's memory cgroup (exit 137, ~",
       "file": "beans/defs/qou-ag7m--antigravity-build-5-oom-lean-modules-and-reseed-cache.md",
       "page": "qou-ag7m/"
@@ -38831,7 +38831,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-27T18:25:00Z",
-      "updatedAt": "2026-12-27T18:25:00Z",
+      "updatedAt": "2026-12-29T09:10:00Z",
       "preview": "## What\nScored row \"Strong coupling α_s(M_Z)\" (Selected, ACCURACY.md [18]): 0.115863, −2.37σ. The producer is `computations/standard_model/strong_coupling_upward_rg_probe.py`, arm `dressed_pure_q0_thresholds`.\n\n## Finding (preregistered 775fe848d8, result 7d8dc1c867, `computations/probes/alpha_s/PREREGISTRATION.md`)\n- Λ^(3) = 327.34 MeV is −0.27σ against FLAG, so the pull is not in the anchor.\n- T",
       "file": "beans/defs/qou-as5z--alpha-s-mz-pull-is-the-published-arm-transport-choices.md",
       "page": "qou-as5z/"
@@ -39400,7 +39400,7 @@
     {
       "id": "qou-augu",
       "title": "Fourteen of 57 committed LP/SDP witnesses report a zero net-constraint dual — the cause is t = G e0, not the radical",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
@@ -53550,7 +53550,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T22:38:53Z",
-      "updatedAt": "2026-12-28T22:38:53Z",
+      "updatedAt": "2026-12-29T00:23:14Z",
       "preview": "Owner approval 2026-12-28 22:32Z, card cmsg_01H9cBvdoT3vcjHkS7QAyTqg2WBYQMLBgGLBzVLuhquEaC, option 'Approve, Information first'. Issue https://github.com/litlfred/qou/issues/21446. Plan https://claude.ai/artifact/SEqREPDFXzyFf2VELnRRhh.\n\n- [ ] Information chapter (16 results), branch claude/project-thread-wzqxy9\n- [ ] Computation: normal forms, confinement, binding, circuits\n- [ ] Computation: ele",
       "file": "beans/defs/qou-es2v--move-information-and-computation-to-two-closing-ch.md",
       "page": "qou-es2v/"
@@ -54289,6 +54289,21 @@
       "preview": "experimental_constants.py:55,58,71 states 'CODATA 2022' in its header and comments while holding the 2018 m_p/m_n/m_e and the 2018 n-p difference; correct the values or correct the label.\n\n**From the source**\n- row 'neutron-proton mass difference energy equivalent in MeV' — Delta_np = 1.29333251(38) MeV in the 2022 adjustment.\n  Use here: The L2 Delta_pn accuracy target is currently scored against",
       "file": "beans/defs/qou-f0qa--cross-check-codata2022-at-computationssubstrateexp.md",
       "page": "qou-f0qa/"
+    },
+    {
+      "id": "qou-f11a",
+      "title": "F11 Premise A (electron Yukawa map): open, tracked here and not in the paper",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-29T08:30:00Z",
+      "updatedAt": "2026-12-29T08:30:00Z",
+      "preview": "Owner decision 2026-12-29 (card \"Give F11 Premise A (electron Yukawa map) a conjecture block?\", option \"Bean only, not in the paper\"; owner said \"go\" on the recommended option in thread \"Finish mixing and electroweak PRs\"): Premise A stays out of the paper until it has a precise statement. This bean is its tracker.\n\n## What Premise A is\nF11 needs a map from the electron's braid data to its Yukawa ",
+      "file": "beans/defs/qou-f11a--f11-premise-a-electron-yukawa-map-open.md",
+      "page": "qou-f11a/"
     },
     {
       "id": "qou-f13w",
@@ -55684,14 +55699,14 @@
     {
       "id": "qou-fi1p",
       "title": "DeuteronKernel.bondL's writhe sign is opposite to InterfaceScalar's — latent, 3.57x on the mirror split",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-13T10:54:22Z",
-      "updatedAt": "2026-12-27T20:45:55Z",
+      "updatedAt": "2026-12-29T08:24:01Z",
       "preview": "## The finding\n\nTwo Lean carriers of the same writhe normalisation disagree on its **sign**.\nMeasured, not inferred; every figure below is mpmath at `dps >= 40` on the\nproton-pinned `q0` from `qou_substrate.constants.Q_50_DIGIT_STR`, with\n`alpha = m_e/(q(q-1)) = 4.18598136` (matching `InterfaceScalar`'s own quoted\n`4.1859814`).\n\n`QOU.MassTheory.DeuteronKernel.bondL` (`DeuteronTwoBodyKernel.lean:17",
       "file": "beans/defs/qou-fi1p--deuteronkernelbondls-writhe-sign-is-opposite-to-in.md",
       "page": "qou-fi1p/"
@@ -63550,7 +63565,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-28T23:54:43Z",
+      "updatedAt": "2026-12-29T08:46:47Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -73770,14 +73785,14 @@
     {
       "id": "qou-kvs7",
       "title": "a-K LP residuals: He-4 chi-cache producer at 50 dps, and the LP re-pose on the two-row quotient",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:30:00Z",
-      "updatedAt": "2026-12-27T15:20:00Z",
+      "updatedAt": "2026-12-29T08:20:00Z",
       "preview": "Split out of `qou-ssf9` on 2026-12-03 so the trace bean can close. Both items were listed as \"still open (not done here)\" in `qou-ssf9` (2026-11-25, PR #9438) and in `qou-fu8c`, which is `completed` while its own note still says the re-pose is open.\n\n1. **He-4 chi-cache precision.** The He-4 chi-cache producer computes at 50 dps against the 80-dps contract. This is a precision increase (exemption ",
       "file": "beans/defs/qou-kvs7--ak-lp-residuals-he4-chi-cache-dps-and-two-row-re-pose.md",
       "page": "qou-kvs7/"
@@ -78486,7 +78501,7 @@
     {
       "id": "qou-mba8",
       "title": "Post-Stabilization Algorithms Annex Overhaul & Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
@@ -78498,7 +78513,7 @@
         "qou-udad"
       ],
       "createdAt": "2026-11-23T20:04:00Z",
-      "updatedAt": "2026-12-27T15:30:00Z",
+      "updatedAt": "2026-12-29T08:20:00Z",
       "preview": "## Goal (Gated Until Active Derivations Stabilize)\n\nOnce the in-flight derivation wave (`qou-qzvs`, `qou-udad`, `qou-h6ef`, `qou-5lct`, and `Q-Gap-1..6`) lands and stabilizes, audit `folio/quantum-observable-universe/appendix-mass-binding-algorithms/` (`19` `.md` blocks: `mba-intro`, `mba-chain-map`, `mba-step01..11`, and `5` `mba-sidecar-*` blocks) alongside scattered algorithm blocks in Chapter ",
       "file": "beans/defs/qou-mba8--restructure-and-prune-algorithms-annex-post-stabil.md",
       "page": "qou-mba8/"
@@ -88653,14 +88668,14 @@
     {
       "id": "qou-pa4q",
       "title": "U3: which q-step is canonical for c_q, t_P and ħ_q (investigate; downstream impact recorded)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T18:57:54Z",
-      "updatedAt": "2026-12-27T17:40:00Z",
+      "updatedAt": "2026-12-29T08:20:00Z",
       "preview": "Owner 2026-11-30: \"U3 - leave as bean for investigation. what are downstream impacts?\"\n\nQUESTION. Which q-step is canonical for the physics: forward Δ₊ = q − 1 (today's c_q = 1/Δ₊), backward Δ₋ = ħ_q = 1 − q⁻¹ (today's ħ_q, t_P = 1/Δ₋), two-sided h = q − q⁻¹ = Δ₊ + Δ₋ (photon vertex cone speed, QOU/Core/PhotonConeSpeed.lean), h/2, or ln q. Today c_q and t_P use DIFFERENT one-sided steps (forward v",
       "file": "beans/defs/qou-pa4q--u3-which-q-step-is-canonical-for-c-q-t-p-and-ħ-q.md",
       "page": "qou-pa4q/"
@@ -100765,7 +100780,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-23T21:31:08Z",
-      "updatedAt": "2026-12-27T18:15:00Z",
+      "updatedAt": "2026-12-29T08:40:00Z",
       "preview": "Related beans: qou-mumr, qou-5uj7, qou-jfx8, qou-apma, PR #9207. Queued for active research & synthesis (owner override 2026-11-23: ignore 'do not start'). Check pushed branch notes (kms-length-dynamics-2026-08-31, sdp-analysis-light-cone-recursion-2026-09-16, speedoflight-generic-promotion-2026-09-05, port-8096-reeb-holonomy-laplacian-2026-11-20, and #9207 UnifiedClockScaleLayers.lean §7c) plus b",
       "file": "beans/defs/qou-slfm--lengthtime-reconciliation-reeb-flow-computation-ti.md",
       "page": "qou-slfm/"
@@ -110886,7 +110901,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T15:38:39Z",
-      "updatedAt": "2026-12-27T18:10:00Z",
+      "updatedAt": "2026-12-29T08:45:00Z",
       "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 1`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `v_weak`. Discharge `ElectroweakDressingFactor` via `OqSU2` Haar KMS variance (`#10022`) and audit `BringZeroModeScaleIdentification`; strictly proton-pinned (`physical_proton`) and anti-fit (`CAL-1/2/3` only).\n\n- **2026-11-28",
       "file": "beans/defs/qou-vewd--accuracy-conditional-to-derived-v-weak-oqsu2-haar.md",
       "page": "qou-vewd/"
@@ -131192,12 +131207,6 @@
     },
     {
       "kind": "blocked-without-expiry",
-      "bean": "qou-qzvs",
-      "blocks": "qou-mba8",
-      "detail": "blocks `qou-mba8` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
       "bean": "qou-rp3g",
       "blocks": "qou-xip2",
       "detail": "blocks `qou-xip2` and states no expiry, so the block cannot be told from abandoned work"
@@ -131303,12 +131312,6 @@
       "bean": "qou-5lct",
       "blocks": "qou-anx0",
       "detail": "is completed but still blocks `qou-anx0`, which is in-progress"
-    },
-    {
-      "kind": "blocker-closed",
-      "bean": "qou-5lct",
-      "blocks": "qou-mba8",
-      "detail": "is completed but still blocks `qou-mba8`, which is in-progress"
     },
     {
       "kind": "blocker-closed",
@@ -131462,12 +131465,6 @@
     },
     {
       "kind": "blocker-closed",
-      "bean": "qou-h6ef",
-      "blocks": "qou-mba8",
-      "detail": "is completed but still blocks `qou-mba8`, which is in-progress"
-    },
-    {
-      "kind": "blocker-closed",
       "bean": "qou-ha6c",
       "blocks": "qou-4iop",
       "detail": "is completed but still blocks `qou-4iop`, which is todo"
@@ -131612,12 +131609,6 @@
     },
     {
       "kind": "blocker-closed",
-      "bean": "qou-udad",
-      "blocks": "qou-mba8",
-      "detail": "is completed but still blocks `qou-mba8`, which is in-progress"
-    },
-    {
-      "kind": "blocker-closed",
       "bean": "qou-usxh",
       "blocks": "qou-qs2u",
       "detail": "is completed but still blocks `qou-qs2u`, which is todo"
@@ -131723,13 +131714,13 @@
         "status": "in-progress",
         "epics": 33,
         "total": 1057,
-        "closed": 590,
-        "open": 467,
+        "closed": 591,
+        "open": 466,
         "inProgress": 57,
-        "todo": 409,
+        "todo": 408,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5581835383159887,
+        "share": 0.5591296121097445,
         "page": "qou-10v9/"
       },
       {
@@ -131741,8 +131732,8 @@
         "total": 1014,
         "closed": 862,
         "open": 152,
-        "inProgress": 36,
-        "todo": 116,
+        "inProgress": 37,
+        "todo": 115,
         "draft": 0,
         "unclassified": 0,
         "share": 0.8500986193293886,
@@ -131803,13 +131794,13 @@
         "status": "in-progress",
         "epics": 21,
         "total": 886,
-        "closed": 748,
-        "open": 138,
-        "inProgress": 98,
+        "closed": 754,
+        "open": 132,
+        "inProgress": 92,
         "todo": 34,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8442437923250564,
+        "share": 0.8510158013544018,
         "page": "qou-5vkl/"
       },
       {
@@ -131829,9 +131820,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 58,
-    "openTotal": 1550,
-    "coveredOpen": 1485,
+    "orphanOpen": 59,
+    "openTotal": 1544,
+    "coveredOpen": 1478,
     "duplicateIds": 2
   }
 }
