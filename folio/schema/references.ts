@@ -908,6 +908,7 @@ const ORDER: Array<FileSlot | Reference> = [
     issue: "1",
     page: "102-163",
     issued: { "date-parts": [[1970]] },
+    DOI: "10.2307/1970699",
   }),
 
   // ── PRL: Christenson et al. 1964 (CP violation in kaons) ────────
@@ -1639,7 +1640,7 @@ const ORDER: Array<FileSlot | Reference> = [
   //          fluid-dynamics/levi-degeneracy-conjecture.md (Q1 re-scope,
   //          owner 2026-10-13). Bibliographic data confirmed via secondary
   //          sources (docs/audits/2026-10-12-ns-v1-geometric-depletion.md §1);
-  //          primary texts not held in library/, DOI not verified, so omitted.
+  //          primary texts not held in library/; DOI confirmed 2026-12-29 (OpenAlex).
   ref({
     id: "constantin1993",
     type: "article-journal",
@@ -1654,6 +1655,7 @@ const ORDER: Array<FileSlot | Reference> = [
     volume: "42",
     issue: "3",
     page: "775-789",
+    DOI: "10.1512/iumj.1993.42.42034",
   }),
 
   ref({
@@ -5122,6 +5124,27 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kahler1962" },
   { id: "becher-joos1982" },
   { id: "rabin1982" },
+  { id: "thomas1927-tf" },
+  { id: "landauer1961" },
+  { id: "mahler1960" },
+  { id: "mahler1964" },
+  { id: "seifert1950" },
+  { id: "hotqcd2019" },
+  { id: "beeks2025-th229" },
+  { id: "buttiker1986-series" },
+  { id: "lee-yang1956-gparity" },
+  { id: "sachse1890" },
+  { id: "misra-miwa1990" },
+  { id: "elshowk-paulos2013" },
+  { id: "freedman-larsen-wang2002-universal" },
+  { id: "abel1826-mechanik" },
+  { id: "tran2013" },
+  { id: "tarski1951" },
+  { id: "jackson1910" },
+  { id: "estermann1961" },
+  { id: "deligne2010" },
+  { id: "habiro2002-sl2" },
+  { id: "wenzl1987-projections" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

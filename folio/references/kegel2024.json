@@ -35,5 +35,12 @@
     }
   ],
   "URL": "https://arxiv.org/abs/2402.04839",
-  "note": "PDF library/arxiv-2402.04839v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-2402.04839v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record.",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  }
 }

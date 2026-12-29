@@ -25,5 +25,11 @@
     ]
   },
   "number": "arXiv:hep-ph/0002158",
-  "note": "ACCESS: arXiv open page; owner-supplied text copy 2026-12-13, not placed in library/ (reference only, per light-ingest ruling 2026-12-04). UNVERIFIED: recalled Phys. Rep. 342 (2001) 63-261. Relevance: review of hydrogen Lamb-shift theory; Bethe logarithm defined as a normalised infinite sum, values tabulated, no closed form."
+  "note": "ACCESS: arXiv open page; owner-supplied text copy 2026-12-13, not placed in library/ (reference only, per light-ingest ruling 2026-12-04). Phys. Rep. 342(2-3) 63-261 (2001), verified 2026-12-29 against the DOI record. Relevance: review of hydrogen Lamb-shift theory; Bethe logarithm defined as a normalised infinite sum, values tabulated, no closed form.",
+  "container-title": "Physics Reports",
+  "volume": "342",
+  "issue": "2-3",
+  "page": "63-261",
+  "DOI": "10.1016/S0370-1573(00)00077-6",
+  "URL": "https://arxiv.org/abs/hep-ph/0002158"
 }
