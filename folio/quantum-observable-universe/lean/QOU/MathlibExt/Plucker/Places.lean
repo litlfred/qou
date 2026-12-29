@@ -179,7 +179,7 @@ theorem boundedBelow_ord {A : Type*} [CommRing A] [Algebra A R] [Algebra A F]
       have := Finset.single_le_sum (f := fun b => |ord F v (D (algebraMap R F b))|)
         (fun b _ => abs_nonneg _) hb
       have := neg_abs_le (ord F v (D (algebraMap R F b)))
-      simp only at *
+      (try simp only at *)
       omega
     | zero => left; rw [map_zero, map_zero]
     | add x y _ _ hx hy => rw [map_add, map_add]; exact hx.add hy

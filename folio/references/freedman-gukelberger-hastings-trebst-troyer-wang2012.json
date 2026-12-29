@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "freedman-gukelberger-hastings-trebst-troyer-wang2012",
+  "type": "article-journal",
+  "title": "Galois Conjugates of Topological Phases",
+  "author": [
+    { "family": "Freedman", "given": "Michael H." },
+    { "family": "Gukelberger", "given": "Jan" },
+    { "family": "Hastings", "given": "Matthew B." },
+    { "family": "Trebst", "given": "Simon" },
+    { "family": "Troyer", "given": "Matthias" },
+    { "family": "Wang", "given": "Zhenghan" }
+  ],
+  "container-title": "Physical Review B",
+  "volume": "85",
+  "page": "045414",
+  "issued": { "date-parts": [[2012]] },
+  "DOI": "10.1103/PhysRevB.85.045414",
+  "URL": "https://arxiv.org/abs/1106.3267",
+  "note": "VERIFIED 2026-12-28 against the arXiv API record for 1106.3267 (title, authors, journal reference, DOI). Used: the Galois conjugate of the unitary Fibonacci theory is the non-unitary Yang-Lee theory; unitarity selects the embedding with positive quantum dimensions. Cited by prop:ckm-coupling-line-positivity-bit. Light ingest: metadata only."
+}

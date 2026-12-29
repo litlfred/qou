@@ -8,8 +8,8 @@ import HeckeTemperleyLieb.BraidHeckeFactor
 import BraidKnotOctonion.JMProjectorContinuity
 import BraidKnotOctonion.TensorEmbedding
 import BraidKnotOctonion.JimboActionKernel
-import Mathlib.Analysis.Matrix
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
@@ -44,7 +44,7 @@ theorem continuousOn_kzHecke_σ (c : ℂ) {L : ℝ} (H1 : ∀ t ∈ Icc (0 : ℝ
     have hk := (continuous_kzBraidRep_σ
       (A := Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) ℂ)
       (permRep (R := ℂ) (k := m + 1)) c j).comp continuous_kappa
-    refine Continuous.smul ?_ hk
+    refine Continuous.fun_smul ?_ hk
     exact Complex.continuous_exp.comp
       (((continuous_const.mul continuous_kappa).mul continuous_const).mul continuous_const)
   exact hc.continuousOn.congr fun t ht => kzHecke_σ c H1 ht j

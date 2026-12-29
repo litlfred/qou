@@ -24,7 +24,8 @@
     "observability",
     "nimbers"
   ],
-  "leanRef": "qou:IsLocalRing.isUnit_one_add_of_range_le",
+  "leanRef": "qou:QOU.AppendixSurreals.RelaxationsCollapse.infinitesimal_relaxations_collapse",
   "text": "infinitesimal-relaxations-collapse.md",
+  "leanSource": "infinitesimal-relaxations-collapse.lean",
   "provenance": "authored"
 }

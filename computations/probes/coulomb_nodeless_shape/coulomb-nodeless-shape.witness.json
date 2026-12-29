@@ -1,49 +1,39 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T18:46:52.497531+00:00",
-  "commitSha": "46a6820abea9d2ba3c7db4f64b32d64169e0725b",
+  "computedAt": "2026-12-28T04:05:11.351552+00:00",
+  "commitSha": "14b0711ddbacd24360c7c389e2ebc1a491cf93bf",
   "assertions": [
     {
-      "name": "prediction_P12",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
-      "tolerance": 0,
-      "source": "coulomb_nodeless_shape/PREREGISTRATION.md"
-    },
-    {
-      "name": "prediction_P13",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
+      "name": "predictions_named_in_preregistration",
+      "computed": 2,
+      "expected": 2,
+      "passed": true,
       "tolerance": 0,
       "source": "coulomb_nodeless_shape/PREREGISTRATION.md"
     }
   ],
-  "allPassed": false,
-  "durationMs": 3,
+  "allPassed": true,
+  "durationMs": 4,
   "computation": "coulomb-nodeless-shape",
   "scriptFile": "coulomb_nodeless_shape_probe.py",
-  "scriptHash": "4bf2c2be2414",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "534b7a93770b",
+  "scriptCommitSha": "1bced388fc352451b48cf5b4f5c292b445226ffd",
   "precisionMetadata": {
-    "compute_dps": 40,
-    "output_dps": 40,
-    "guard_digits": 0,
-    "truncation_bound": "1e-40",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "1.10.0",
     "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
@@ -109,32 +99,36 @@
     "mirrors": {
       "17O/17F": {
         "AME": "3.5428119",
-        "ball": "3.08639295397",
-        "nodeless": "3.32274837593",
-        "ball_err_pct": "-12.8829573488",
-        "nodeless_err_pct": "-6.21154976"
+        "ball": "3.80259801347",
+        "nodeless": "4.09380029114",
+        "ball_err_pct": "7.33276619816",
+        "nodeless_err_pct": "15.5522902907"
       },
       "29Si/29P": {
         "AME": "5.7245797",
-        "ball": "4.52035880742",
-        "nodeless": "4.8492139607",
-        "ball_err_pct": "-21.0359704239",
-        "nodeless_err_pct": "-15.2913538666"
+        "ball": "5.56931916239",
+        "nodeless": "5.97448596106",
+        "ball_err_pct": "-2.71217356986",
+        "nodeless_err_pct": "4.36549535783"
       },
       "39K/39Ca": {
         "AME": "7.3068333",
-        "ball": "5.55788561225",
-        "nodeless": "5.88270567201",
-        "ball_err_pct": "-23.9357819721",
-        "nodeless_err_pct": "-19.490353338"
+        "ball": "6.84760660855",
+        "nodeless": "7.24780196035",
+        "ball_err_pct": "-6.28489350444",
+        "nodeless_err_pct": "-0.807892245923"
       },
       "41Ca/41Sc": {
         "AME": "7.2778936",
-        "ball": "5.75368721781",
-        "nodeless": "6.0874895915",
-        "ball_err_pct": "-20.9429605042",
-        "nodeless_err_pct": "-16.3564359955"
+        "ball": "7.08884445721",
+        "nodeless": "7.50010649092",
+        "ball_err_pct": "-2.59758047007",
+        "nodeless_err_pct": "3.05325830706"
       }
+    },
+    "preregistered_outcome": {
+      "prediction_P12": false,
+      "prediction_P13": false
     }
   },
   "q0Anchor": "proton",

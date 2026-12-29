@@ -1,6 +1,9 @@
 import BraidKnotOctonion.YoungTableauStandard
 import HeckeTemperleyLieb.YoungDiagramCorner
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.Mathlib.SkewSYTMaxCorner` — the erase-max step of the skew branching rule
 
@@ -144,7 +147,6 @@ facts the bijection will need. -/
 theorem le_eraseCorner_of_notMem (hle : inner ≤ outer) (hc : IsCornerCell outer c)
     (hcn : c ∉ inner) : inner ≤ eraseCorner outer c hc := by
   intro x hx
-  rw [YoungDiagram.mem_cells] at hx ⊢
   rw [mem_eraseCorner]
   exact ⟨hle hx, fun h => hcn (h ▸ hx)⟩
 

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dyson1949",
+  "type": "article-journal",
+  "title": "The S matrix in quantum electrodynamics",
+  "author": [
+    {
+      "family": "Dyson",
+      "given": "F. J."
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1949
+      ]
+    ]
+  },
+  "volume": "75",
+  "issue": "11",
+  "page": "1736",
+  "DOI": "10.1103/PhysRev.75.1736",
+  "URL": "https://doi.org/10.1103/PhysRev.75.1736",
+  "note": "verified 2026-12-27 on the APS article page for DOI 10.1103/PhysRev.75.1736 (title, author, volume, issue, 1 June 1949). No end page was shown there."
+}

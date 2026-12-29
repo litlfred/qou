@@ -9,7 +9,7 @@ the operators of the crossings commute with this action (`rOp_comm_dE`, `rInv_co
 because `E e_K = [K] e_{K-1} = 0`. So the open trace commutes with `E`, and its entries at `a` and `a + 1` agree when
 `[a + 1]` is not a zero divisor (`cF_succ`).
 
--- Ref: [habiro2008] Theorem 3.1
+-- Ref: [habiro2008] Section 6.2, formula (6.5)
 -/
 
 namespace MathlibExt.HabiroKnot
@@ -232,6 +232,7 @@ theorem rInv_comm_wz (z : ℤ) : Commute (ampL (wzOp r ν K z) * ampR (wzOp r ν
   simp only [Module.End.mul_apply, flp_tp, ampR_tp, ampL_tp, wzOp_e, map_smul, LinearMap.smul_apply, smul_smul, zp_inv]
   rw [mul_comm]; congr 2 <;> · congr 1; ring
 
+set_option maxSynthPendingDepth 3 in
 theorem rInv_comm_dE (hK : num r K = 0) : Commute (dE r ν K) (rInv r ν K) := by
   have hK' : num r⁻¹ K = 0 := by rw [num_inv, hK, neg_zero]
   have h := (comm_flp K (rOp_comm_dE r⁻¹ ν K hK')).neg_left
@@ -320,7 +321,7 @@ theorem cF_succ (hK : num r K = 0) (n : ℕ) (w : List Cr) (hw : ∀ c ∈ w, c.
     rw [← h7, ← hF, hf]
     refine (congrArg (fun v : Strand (Fin K) 0 × Fin K →₀ R => v (PUnit.unit, ⟨b, hb⟩))
       (ampR_single (J := Strand (Fin K) 0) f PUnit.unit ⟨b, hb⟩)).trans ?_
-    exact Finsupp.mapDomain_apply (f := fun x : Fin K => ((PUnit.unit, x) : Strand (Fin K) 0 × Fin K))
+    exact Finsupp.mapDomain_apply_of_injective (f := fun x : Fin K => ((PUnit.unit, x) : Strand (Fin K) 0 × Fin K))
       (fun _ _ h => (Prod.mk.inj h).2) _ _
   have h7 := congrArg (fun v : Fin K →₀ R => v ⟨a, by omega⟩) (LinearMap.congr_fun h5.eq (single ⟨a + 1, ha⟩ 1))
   simp only [Module.End.mul_apply] at h7

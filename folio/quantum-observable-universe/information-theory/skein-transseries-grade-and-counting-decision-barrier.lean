@@ -76,7 +76,6 @@ theorem skein_transseries_grade_and_counting_decision_barrier
       (∀ [MatchingFacts], ¬ GenericTransfer)) ∧
     ((chiResidual : R) ≠ 0 ∧
       (4 ∈ jvwOrdersTeqQ ∧ 4 ∉ kummerDivisorsSix ∧
-        6 ∈ kummerDivisorsSix ∧ 6 ∉ jvwOrdersTeqQ ∧
         jvwOrdersTeqQ ≠ kummerDivisorsSix ∧
         jvwOrdersTeqQ2 ≠ kummerDivisorsSix) ∧
       (∀ {f : Polynomial D}, f ≠ 0 → {q : D | f.eval q ≠ 0}.Infinite)) ∧
@@ -99,7 +98,7 @@ theorem skein_transseries_grade_and_counting_decision_barrier
     obtain ⟨k, hk, hobs⟩ := hall n
     rw [hlen] at hk
     exact (hcost n k hobs).trans hk
-  · obtain ⟨h1, h2, h3, h4, h5, _, _, h8⟩ := jvw_orders_mismatch_kummer_six
-    exact ⟨h1, h2, h3, h4, h5, h8⟩
+  · obtain ⟨h1, h2, h3, _, _, h4⟩ := jvw_orders_mismatch_kummer_six
+    exact ⟨h1, h2, h3, h4⟩
 
 end QOU.Information

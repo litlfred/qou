@@ -16,6 +16,7 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Real.Basic
 import Mathlib.RingTheory.PowerSeries.Derivative
+import MathlibExt.QStepBasic
 
 namespace QOU.MassTheory.SketchSpecialCases
 
@@ -23,28 +24,18 @@ open Finset
 
 /-! ### Symmetric quantum integers
 
-`qInt q n = q^(n-1) + q^(n-3) + … + q^(1-n)`, for a unit `q` of a commutative
-ring, the powers taken in the unit group (ring-first; over a field take `q ≠ 0`). -/
+`[n]_q = q^(n-1) + q^(n-3) + … + q^(1-n)` is `QStep.qIntSym q q⁻¹ n`, for a unit `q` of a
+commutative ring (over a field take `q ≠ 0`). -/
 
 section QInt
 
 variable {R : Type*} [CommRing R]
 
-/-- The symmetric quantum integer `[n]_q`. -/
-def qInt (q : Rˣ) (n : ℕ) : R :=
-  ∑ i ∈ range n, ((q ^ ((n : ℤ) - 1 - 2 * (i : ℤ)) : Rˣ) : R)
-
-theorem qInt_two (q : Rˣ) : qInt q 2 = q + ((q⁻¹ : Rˣ) : R) := by
-  simp [qInt, sum_range_succ]
-
-theorem qInt_three (q : Rˣ) : qInt q 3 = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2 := by
-  simp [qInt, sum_range_succ]
-  simp only [zpow_ofNat, ← inv_pow, Units.val_pow_eq_pow_val]
-
 theorem qInt_four (q : Rˣ) :
-    qInt q 4 = (q : R) ^ 3 + q + ((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 := by
-  simp [qInt, sum_range_succ]
-  simp only [zpow_ofNat, ← inv_pow, Units.val_pow_eq_pow_val]
+    QStep.qIntSym (q : R) (↑q⁻¹ : R) 4 = (q : R) ^ 3 + q + ((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 := by
+  rw [QStep.qIntSym_eq_sum_zpow]
+  simp [sum_range_succ]
+  all_goals simp only [zpow_ofNat, ← inv_pow, Units.val_pow_eq_pow_val]
 
 /-! ### `prf:hook-weight-derivation-sketch`
 
@@ -53,15 +44,15 @@ That quotient is the Laurent polynomial `q² + q⁻²`, the q-analogue of
 `dim [2,2] = 2`. -/
 
 theorem qInt_four_eq_qInt_two_mul (q : Rˣ) :
-    qInt q 4 = qInt q 2 * ((q : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 2) := by
+    QStep.qIntSym (q : R) (↑q⁻¹ : R) 4 = QStep.qIntSym (q : R) (↑q⁻¹ : R) 2 * ((q : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 2) := by
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := by simp
-  rw [qInt_four, qInt_two]
+  rw [qInt_four, QStep.qIntSym_two]
   linear_combination (-((q : R) + ((q⁻¹ : Rˣ) : R))) * hq
 
 /-- `dim_q [2,2] = q² + q⁻²` whenever `[2]_q` is a unit (over a field: `[2]_q ≠ 0`). -/
-theorem qdim_22 (q : Rˣ) (h2 : IsUnit (qInt q 2)) :
-    qInt q 4 * Ring.inverse (qInt q 2) = (q : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 2 := by
-  rw [qInt_four_eq_qInt_two_mul, mul_comm (qInt q 2), mul_assoc, Ring.mul_inverse_cancel _ h2,
+theorem qdim_22 (q : Rˣ) (h2 : IsUnit (QStep.qIntSym (q : R) (↑q⁻¹ : R) 2)) :
+    QStep.qIntSym (q : R) (↑q⁻¹ : R) 4 * Ring.inverse (QStep.qIntSym (q : R) (↑q⁻¹ : R) 2) = (q : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 2 := by
+  rw [qInt_four_eq_qInt_two_mul, mul_comm (QStep.qIntSym _ _ 2), mul_assoc, Ring.mul_inverse_cancel _ h2,
     mul_one]
 
 end QInt
@@ -76,8 +67,8 @@ theorem qInt_term_le {q : ℝ} (hq : 1 ≤ q) (k i : ℕ) (_hi : i < k) :
   zpow_le_zpow_right₀ hq (by omega)
 
 theorem pow_le_qInt {q : ℝˣ} (hq : 1 ≤ (q : ℝ)) (k : ℕ) (hk : 1 ≤ k) :
-    (q : ℝ) ^ ((k : ℤ) - 1) ≤ qInt q k := by
-  unfold qInt
+    (q : ℝ) ^ ((k : ℤ) - 1) ≤ QStep.qIntSym (q : ℝ) (↑q⁻¹ : ℝ) k := by
+  rw [QStep.qIntSym_eq_sum_zpow]
   simp only [Units.val_zpow_eq_zpow_val]
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
   rw [sum_range_succ']
@@ -87,8 +78,8 @@ theorem pow_le_qInt {q : ℝˣ} (hq : 1 ≤ (q : ℝ)) (k : ℕ) (hk : 1 ≤ k) 
   linarith
 
 theorem qInt_le {q : ℝˣ} (hq : 1 ≤ (q : ℝ)) (k : ℕ) :
-    qInt q k ≤ k * (q : ℝ) ^ ((k : ℤ) - 1) := by
-  unfold qInt
+    QStep.qIntSym (q : ℝ) (↑q⁻¹ : ℝ) k ≤ k * (q : ℝ) ^ ((k : ℤ) - 1) := by
+  rw [QStep.qIntSym_eq_sum_zpow]
   simp only [Units.val_zpow_eq_zpow_val]
   calc ∑ i ∈ range k, (q : ℝ) ^ ((k : ℤ) - 1 - 2 * (i : ℤ))
       ≤ ∑ _i ∈ range k, (q : ℝ) ^ ((k : ℤ) - 1) :=
@@ -147,15 +138,15 @@ variable {R : Type*} [CommRing R]
 
 /-- `ln_q(1+x) = Σ_{n≥1} (-1)^(n+1) x^n / [n]_q`. -/
 noncomputable def lnqOnePlus (q : Rˣ) : R⟦X⟧ :=
-  PowerSeries.mk fun n => if n = 0 then 0 else (-1) ^ (n + 1) * Ring.inverse (qInt q n)
+  PowerSeries.mk fun n => if n = 0 then 0 else (-1) ^ (n + 1) * Ring.inverse (QStep.qIntSym (q : R) (↑q⁻¹ : R) n)
 
 /-- `ln_q(1+t)/t = Σ_{n≥0} (-1)^n t^n / [n+1]_q`. -/
 noncomputable def lnqOverT (q : Rˣ) : R⟦X⟧ :=
-  PowerSeries.mk fun n => (-1) ^ n * Ring.inverse (qInt q (n + 1))
+  PowerSeries.mk fun n => (-1) ^ n * Ring.inverse (QStep.qIntSym (q : R) (↑q⁻¹ : R) (n + 1))
 
 /-- `-Li₂^q(-z) = Σ_{n≥1} (-1)^(n+1) z^n / (n [n]_q)`. -/
 noncomputable def negLi2qNeg (q : Rˣ) : R⟦X⟧ :=
-  PowerSeries.mk fun n => if n = 0 then 0 else (-1) ^ (n + 1) * Ring.inverse ((n : R) * qInt q n)
+  PowerSeries.mk fun n => if n = 0 then 0 else (-1) ^ (n + 1) * Ring.inverse ((n : R) * QStep.qIntSym (q : R) (↑q⁻¹ : R) n)
 
 theorem X_mul_lnqOverT (q : Rˣ) : X * lnqOverT q = lnqOnePlus q := by
   ext n
@@ -172,13 +163,13 @@ theorem isUnit_natCast_succ (n : ℕ) : IsUnit ((n : R) + 1) := by
   have h : IsUnit ((n : ℚ) + 1) := IsUnit.mk0 _ (by positivity)
   simpa using h.map (algebraMap ℚ R)
 
-theorem derivative_negLi2qNeg (q : Rˣ) : d⁄dX R (negLi2qNeg q) = lnqOverT q := by
+theorem derivative_negLi2qNeg (q : Rˣ) : d⁄dX (negLi2qNeg q) = lnqOverT q := by
   ext n
   rw [coeff_derivative]
   simp only [negLi2qNeg, lnqOverT, coeff_mk, Nat.succ_ne_zero, if_false]
   push_cast
   rw [Ring.mul_inverse_rev, mul_assoc, mul_assoc,
-    Ring.inverse_mul_cancel _ (isUnit_natCast_succ n), mul_one]
+    Ring.inverse_mul_cancel ((n : R) + 1) (isUnit_natCast_succ n), mul_one]
   ring
 
 omit [Algebra ℚ R] in
@@ -194,15 +185,20 @@ theorem noZeroSMulDivisors_nat : NoZeroSMulDivisors ℕ R := by
     rw [nsmul_eq_mul] at h
     push_cast at h
     have := congrArg (Ring.inverse ((n : R) + 1) * ·) h
-    simpa only [← mul_assoc, Ring.inverse_mul_cancel _ (isUnit_natCast_succ n), one_mul,
+    simpa only [← mul_assoc, Ring.inverse_mul_cancel ((n : R) + 1) (isUnit_natCast_succ n), one_mul,
       mul_zero] using this
 
 /-- Uniqueness of the formal antiderivative: any series with zero constant term
 whose derivative is `ln_q(1+t)/t` equals `-Li₂^q(-z)`. -/
 theorem eq_negLi2qNeg_of_derivative (q : Rˣ) (F : R⟦X⟧)
-    (hD : d⁄dX R F = lnqOverT q) (h0 : constantCoeff F = 0) :
+    (hD : d⁄dX F = lnqOverT q) (h0 : constantCoeff F = 0) :
     F = negLi2qNeg q :=
-  haveI := noZeroSMulDivisors_nat (R := R)
+  haveI : HasUniqueDiv R := ⟨fun n hn a b h => by
+    have hu : IsUnit (n : R) := by
+      have : IsUnit (n : ℚ) := IsUnit.mk0 _ (by exact_mod_cast hn)
+      simpa using this.map (algebraMap ℚ R)
+    simp only [nsmul_eq_mul] at h
+    exact hu.mul_left_cancel h⟩
   derivative.ext (by rw [hD, derivative_negLi2qNeg]) (by rw [h0, constantCoeff_negLi2qNeg])
 
 end Dilog

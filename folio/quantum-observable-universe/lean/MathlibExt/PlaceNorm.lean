@@ -59,7 +59,7 @@ theorem norm_star_mul (a : E) : P.norm (star a * a) = P.norm a ^ 2 := by
 
 theorem nap_sum_le {ι' : Type*} (w : ι) (s : Finset ι') (f : ι' → E) :
     P.nap w (∑ i ∈ s, f i) ≤ ∑ i ∈ s, P.nap w (f i) :=
-  Finset.le_sum_of_subadditive (P.nap w) (map_zero _) (P.nap_add_le w) s f
+  Finset.le_sum_of_subadditive (P.nap w) (map_zero _).le (P.nap_add_le w) s f
 
 theorem nap_sub_le (w : ι) (x y : E) : P.nap w (x - y) ≤ P.nap w x + P.nap w y := by
   rw [sub_eq_add_neg]
@@ -81,7 +81,7 @@ theorem norm_le_of_forall_le {q : ℝ} (hq : 0 ≤ q) {x y : E}
     (h : ∀ w, P.nap w x ≤ q * P.nap w y) : P.norm x ≤ q ^ P.deg * P.norm y := by
   rw [P.norm_apply, P.norm_apply]
   calc ∏ w, P.nap w x ^ P.mult w ≤ ∏ w, (q * P.nap w y) ^ P.mult w :=
-        Finset.prod_le_prod (fun w _ => pow_nonneg (P.nap_nonneg w x) _)
+        Finset.prod_le_prod₀ (fun w _ => pow_nonneg (P.nap_nonneg w x) _)
           fun w _ => pow_le_pow_left₀ (P.nap_nonneg w x) (h w) _
     _ = q ^ P.deg * ∏ w, P.nap w y ^ P.mult w := by
         simp only [mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, P.sum_mult]

@@ -215,7 +215,7 @@ theorem exS_injective {N k : ℕ} {lam mu : YoungDiagram} (hl : lam.rowLen k = 0
 theorem coeff_cut_schur {N k : ℕ} (hN : 0 < N) {K : ℤ} (hK : N ≤ K) {lam mu : YoungDiagram}
     (hl : lam.rowLen k = 0) (hm : mu.rowLen k = 0) (h1 : lam.rowLen 0 < N) (h2 : mu.rowLen 0 < N)
     (hw : wtS K k mu ≤ wtS K k lam) :
-    MvPolynomial.coeff (exS N k mu) (cut R N (schur R lam)) = if lam = mu then 1 else 0 := by
+    (cut R N (schur R lam)).coeff (exS N k mu) = if lam = mu then 1 else 0 := by
   let w : Fin k → ℤ := fun i => (lam.rowLen i : ℤ) - (i : ℕ)
   rw [cut_schur N k lam hl, vol, MvPolynomial.coeff_sum, sum_eq_single 1]
   · rw [Equiv.Perm.sign_one, Units.val_one, Int.cast_one, one_mul]
@@ -228,8 +228,7 @@ theorem coeff_cut_schur {N k : ℕ} (hN : 0 < N) {K : ℤ} (hK : N ≤ K) {lam m
     rw [e, MvPolynomial.coeff_monomial]
     exact if_congr ⟨exS_injective hl hm h1 h2, fun h => by rw [h]⟩ rfl rfl
   · intro σ _ hσ
-    suffices hc : MvPolynomial.coeff (exS N k mu)
-        (∏ i : Fin k, cut R N (Hz R ((lam.rowLen i : ℤ) - (i : ℕ) + (σ i : ℕ)))) = 0 by
+    suffices hc : (∏ i : Fin k, cut R N (Hz R ((lam.rowLen i : ℤ) - (i : ℕ) + (σ i : ℕ)))).coeff (exS N k mu) = 0 by
       rw [← zsmul_eq_mul, MvPolynomial.coeff_smul, hc, smul_zero]
     by_cases hb : ∀ i, 0 ≤ w i + (σ i : ℕ) ∧ w i + (σ i : ℕ) ≤ N
     · rw [prod_congr rfl fun i _ => cut_Hz_mon hN _ (hb i).1 (hb i).2, ← MvPolynomial.monomial_sum_one,
@@ -258,7 +257,7 @@ theorem coeff_cut_schur {N k : ℕ} (hN : 0 < N) {K : ℤ} (hK : N ≤ K) {lam m
         · rw [Hz, if_neg (not_le.2 h), map_zero]
         · have := hi h
           rw [cut_Hz hN, if_neg (not_lt.2 this.le), if_neg this.ne']
-      exact (congrArg _ (prod_eq_zero (mem_univ i) h0)).trans (MvPolynomial.coeff_zero _)
+      rw [prod_eq_zero (mem_univ i) h0]; rfl
   · intro h; exact absurd (mem_univ _) h
 
 /-- **Independence** -/
@@ -272,7 +271,7 @@ theorem linearIndependent_cut {N : ℕ} (hN : 0 < N) :
       (le_sup (f := fun nu : {nu : YoungDiagram // nu.rowLen 0 < N} => nu.1.card) hnu)
   obtain ⟨m, ⟨hms, hgm⟩, hmin⟩ := Set.exists_min_image {nu | nu ∈ s ∧ g nu ≠ 0} (fun nu => wtS N k nu.1)
     (s.finite_toSet.subset fun _ h => h.1) ⟨a, ha, hga⟩
-  have h1 := congrArg (MvPolynomial.coeff (exS N k m.1)) h
+  have h1 := congrArg ((fun p => p.coeff (exS N k m.1))) h
   rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero, sum_eq_single m] at h1
   · rw [MvPolynomial.coeff_smul, coeff_cut_schur hN le_rfl (hk m hms) (hk m hms) m.2 m.2 le_rfl,
       if_pos rfl, smul_eq_mul, mul_one] at h1

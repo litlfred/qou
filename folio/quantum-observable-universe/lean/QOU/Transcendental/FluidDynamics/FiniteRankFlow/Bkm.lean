@@ -60,6 +60,6 @@ theorem bkm {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {F : E →
     rw [intervalIntegral.integral_congr (g := g) fun s hs => heg s (by rwa [uIcc_of_le ht.1] at hs),
       intervalIntegral.integral_of_le ht.1]
     exact setIntegral_mono_set hint (ae_of_all _ fun _ => norm_nonneg _)
-      (HasSubset.Subset.eventuallyLE fun s hs => ⟨hs.1.le, hs.2.trans_lt ht.2⟩)
+      (ae_of_all _ fun s hs => ⟨hs.1.le, hs.2.trans_lt ht.2⟩)
 
 end QOU.FluidDynamics.FiniteRankFlow

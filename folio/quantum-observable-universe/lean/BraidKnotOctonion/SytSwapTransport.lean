@@ -136,7 +136,7 @@ theorem syt_swapStep_connected (T T' : StandardYoungTableau μ) :
     (fun S : QOU.BraidKnot.StandardYoungTableau μ => S.toMathlib)
     (fun A B hAB => swapStep_of_adjacentSwapStep
       (by rwa [QOU.BraidKnot.toBraidKnot_toMathlib, QOU.BraidKnot.toBraidKnot_toMathlib]))
-    hbk
+    _ _ hbk
   have hlift' : Relation.ReflTransGen (SwapStep (μ := μ))
       (T.toBraidKnot.toMathlib) (T'.toBraidKnot.toMathlib) := hlift
   rwa [QOU.BraidKnot.toMathlib_toBraidKnot, QOU.BraidKnot.toMathlib_toBraidKnot] at hlift' 

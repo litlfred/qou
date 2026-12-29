@@ -34,7 +34,7 @@
     "loop-value",
     "fusion"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.maps_between_strands_basis",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.maps_between_strands_items",
   "text": "maps-between-strands-basis.md",
   "leanSource": "maps-between-strands-basis.lean",
   "provenance": "authored"

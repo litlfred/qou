@@ -18,6 +18,8 @@ is the precise content of the `O(h²)` in the statement.
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+
 
 namespace QOU.BraidKnot.RibbonTwistRemainder
 

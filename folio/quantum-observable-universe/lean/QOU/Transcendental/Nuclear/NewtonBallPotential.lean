@@ -37,7 +37,7 @@ noncomputable def axialG (a R z : ℝ) : ℝ := √(R ^ 2 + a ^ 2 - 2 * a * z) -
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 noncomputable def toCoord : E3 ≃ᵐ ℝ × (ℝ × ℝ) :=
-  (EuclideanSpace.measurableEquiv (Fin 3)).trans ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) 0).trans
+  ((MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm).trans ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) 0).trans
     (MeasurableEquiv.prodCongr (MeasurableEquiv.refl ℝ) MeasurableEquiv.finTwoArrow))
 
 /-- The unit vector `e₀`. -/
@@ -72,7 +72,8 @@ theorem newton_ball (R : ℝ) (hR : 0 < R) (x : E3) :
       have hpos : 0 < c ^ 2 + r ^ 2 := by positivity
       have := ((hasDerivAt_id r).pow 2 |>.const_add (c ^ 2)).sqrt hpos.ne'
       convert this using 1
-      simp; field_simp
+      · rfl
+      · simp; field_simp
     · exact intervalIntegrable_r_div_sqrt c s
   have lintegral_Ioo_r_div_sqrt : ∀ (c s : ℝ) (hs : 0 ≤ s), ∫⁻ r in Ioo (0:ℝ) s, ENNReal.ofReal (r / √(c ^ 2 + r ^ 2)) = ENNReal.ofReal (√(c ^ 2 + s ^ 2) - |c|) := by
     intro c s hs
@@ -108,7 +109,7 @@ theorem newton_ball (R : ℝ) (hR : 0 < R) (x : E3) :
       (Measurable.indicator (measurable_id.div (by fun_prop)).ennreal_ofReal measurableSet_Iio).aemeasurable
     have hprod := lintegral_prod_mul (μ := volume.restrict (Ioi (0:ℝ)))
       (ν := volume.restrict (Ioo (-π) π)) hF (aemeasurable_const (b := (1 : ENNReal)))
-    simp only at hprod
+    try simp only at hprod
     rw [hprod, lintegral_indicator measurableSet_Iio, Measure.restrict_restrict measurableSet_Iio,
       Iio_inter_Ioi, lintegral_Ioo_r_div_sqrt c s hs, lintegral_const, Measure.restrict_apply_univ,
       Real.volume_Ioo, one_mul, ← ENNReal.ofReal_mul (by
@@ -237,7 +238,7 @@ theorem newton_ball (R : ℝ) (hR : 0 < R) (x : E3) :
     · refine (ae_restrict_iff' measurableSet_Ioo).mpr (Filter.Eventually.of_forall fun z hz => ?_)
       exact mul_nonneg (by positivity) (axialG_nonneg a R z ⟨hz.1.le, hz.2.le⟩)
   have toCoord_mp : MeasurePreserving toCoord := by
-    exact (EuclideanSpace.volume_preserving_measurableEquiv _).trans ((volume_preserving_piFinSuccAbove
+    exact (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp _).trans ((volume_preserving_piFinSuccAbove
     (fun _ : Fin 3 => ℝ) 0).trans ((MeasurePreserving.id volume).prod
     (volume_preserving_finTwoArrow ℝ)))
   have toCoord_apply : ∀ (y : E3), toCoord y = (y 0, (y 1, y 2)) := by
@@ -258,7 +259,7 @@ theorem newton_ball (R : ℝ) (hR : 0 < R) (x : E3) :
       rw [← norm_sq_E3]; exact (pow_lt_pow_iff_left₀ (norm_nonneg _) hR.le (by norm_num)).symm
     have hd : ‖y - a • e0‖ = √((y 0 - a) ^ 2 + (y 1 ^ 2 + y 2 ^ 2)) := by
       rw [← Real.sqrt_sq (norm_nonneg _), norm_sq_E3]
-      simp [e0, EuclideanSpace.single_apply]
+      simp [e0, PiLp.single_apply]
     by_cases h : ‖y‖ < R
     · rw [if_pos h, if_pos (hn.mp h), hd]
     · rw [if_neg h, if_neg (fun h' => h (hn.mpr h'))]

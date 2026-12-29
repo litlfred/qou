@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-weight-block-ladder-q-laplacian"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.BlockLadder.lap_block",
+  "leanRef": "qou:QOU.FluidDynamics.BlockLadder.weight_block_ladder",
   "text": "weight-block-ladder-q-laplacian-proof.md",
   "provenance": "authored"
 }

@@ -145,7 +145,7 @@ theorem exists_adds {l : Rows} {M : Maya} {p : ℤ} (h : Moves l.maya M p) :
     by
       obtain ⟨n, hn⟩ := l.fin
       refine ⟨max n (j + 1), ?_⟩
-      dsimp only
+      (try dsimp only)
       rw [if_neg (by omega)]
       exact Nat.le_zero.1 (hn ▸ l.anti (le_max_left _ _))⟩
   have hl : Adds l j l' := ⟨if_pos rfl, fun k hk => if_neg hk⟩
@@ -172,7 +172,7 @@ theorem exists_adds' {l' : Rows} {M : Maya} {p : ℤ} (h : Moves M l'.maya p) :
     by
       obtain ⟨n, hn⟩ := l'.fin
       refine ⟨max n (j + 1), ?_⟩
-      dsimp only
+      (try dsimp only)
       rw [if_neg (by omega)]
       exact Nat.le_zero.1 (hn ▸ l'.anti (le_max_left _ _))⟩
   have h1 : l.len j = l'.len j - 1 := if_pos rfl

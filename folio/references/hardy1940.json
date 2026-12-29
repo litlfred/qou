@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hardy1940",
+  "type": "book",
+  "title": "Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work",
+  "author": [
+    {
+      "family": "Hardy",
+      "given": "G. H."
+    }
+  ],
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "issued": {
+    "date-parts": [
+      [
+        1940
+      ]
+    ]
+  },
+  "note": "verified 2026-12-27 on the Open Library work record (title, author; first published Cambridge University Press, Cambridge, 1940)."
+}

@@ -38,7 +38,7 @@ theorem tendsto_lintegral_of_isRep [ν.IsOpenPosMeasure] [l.IsOpenPosMeasure]
   have h₃ := ENNReal.Tendsto.const_mul (tendsto_finset_sum Finset.univ fun x _ => h x)
     (Or.inr (ENNReal.coe_ne_top (r := M)))
   rw [Finset.sum_const_zero, mul_zero] at h₃
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h₃ (fun _ => zero_le _)
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h₃ (fun _ => zero_le)
     fun i => hM _ _ (hR i)
 
 end MathlibExt.SquareIntegrableForms

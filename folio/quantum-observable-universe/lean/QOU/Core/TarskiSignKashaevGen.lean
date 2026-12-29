@@ -1,5 +1,8 @@
 import QOU.Core.TarskiSignKashaev
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Core.TarskiSignKashaevGen — `⌊⟨4₁⟩_N⌋` decided by certificates (generated)
 

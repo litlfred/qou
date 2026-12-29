@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-figure-eight-index-stokes-entry",
     "papers/quantum-observable-universe/blocks/prop-ggm-figure-eight-wronskian-all-indices"
   ],
-  "leanRef": "qou:QOU.QBeta.FourOneIndex.rotIndex_eq_stokes",
+  "leanRef": "qou:QOU.QBeta.FourOneIndex.figure_eight_index_stokes_entry",
   "text": "figure-eight-index-stokes-entry-proof.md",
   "provenance": "authored"
 }

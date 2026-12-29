@@ -22,6 +22,8 @@ universe u
 
 namespace QMat
 
+open QStep (qIntSym)
+
 open scoped TensorProduct
 
 variable {R : Type u} [CommRing R] {q qi : R} (hq : q * qi = 1)
@@ -39,7 +41,7 @@ noncomputable def dualAct :
 
 theorem dualAct_tmul (u : UqGl R q qi I) (v : UqGl R q qi J) (z : Alg R q qi I J) :
     dualAct hq I J (u ⊗ₜ v) z = rowAct I J hq u (colAct I J hq v z) := by
-  rw [dualAct, Algebra.TensorProduct.lift_tmul]; rfl
+  exact congrArg (fun f : Module.End R (Alg R q qi I J) => f z) (Algebra.TensorProduct.lift_tmul _ _ _ u v)
 
 end DualAction
 
@@ -74,17 +76,17 @@ theorem dualPair (k n : ℕ) :
     ∀ m : Fin n → Fin k → ℕ,
       (∀ i, rowAct _ _ hq (UqGl.gen q qi (.d i)) (mon m) = (∑ j, (m j i : R)) • mon m) ∧
       (∀ a : Adj (Fin k), rowAct _ _ hq (UqGl.gen q qi (.e a)) (mon m) =
-        ∑ j, (qInt q qi (m j a.1.2) * ∏ j' with j < j', q ^ m j' a.1.1 * qi ^ m j' a.1.2) •
+        ∑ j, (qIntSym q qi (m j a.1.2) * ∏ j' with j < j', q ^ m j' a.1.1 * qi ^ m j' a.1.2) •
           mon (shift m a.1.1 j a.1.2 j)) ∧
       (∀ a : Adj (Fin k), rowAct _ _ hq (UqGl.gen q qi (.f a)) (mon m) =
-        ∑ j, (qInt q qi (m j a.1.1) * ∏ j' with j' < j, qi ^ m j' a.1.1 * q ^ m j' a.1.2) •
+        ∑ j, (qIntSym q qi (m j a.1.1) * ∏ j' with j' < j, qi ^ m j' a.1.1 * q ^ m j' a.1.2) •
           mon (shift m a.1.2 j a.1.1 j)) ∧
       (∀ j, colAct _ _ hq (UqGl.gen q qi (.d j)) (mon m) = (∑ i, (m j i : R)) • mon m) ∧
       (∀ b : Adj (Fin n), colAct _ _ hq (UqGl.gen q qi (.e b)) (mon m) =
-        ∑ i, (qInt q qi (m b.1.2 i) * ∏ i' with i < i', q ^ m b.1.1 i' * qi ^ m b.1.2 i') •
+        ∑ i, (qIntSym q qi (m b.1.2 i) * ∏ i' with i < i', q ^ m b.1.1 i' * qi ^ m b.1.2 i') •
           mon (shift m i b.1.1 i b.1.2)) ∧
       ∀ b : Adj (Fin n), colAct _ _ hq (UqGl.gen q qi (.f b)) (mon m) =
-        ∑ i, (qInt q qi (m b.1.1 i) * ∏ i' with i' < i, qi ^ m b.1.1 i' * q ^ m b.1.2 i') •
+        ∑ i, (qIntSym q qi (m b.1.1 i) * ∏ i' with i' < i, qi ^ m b.1.1 i' * q ^ m b.1.2 i') •
           mon (shift m i b.1.2 i b.1.1) := by
   have h1 : ∀ u, rowAct (R := R) (Fin k) (Fin n) hq u 1 = algebraMap R _ (counit u) := fun u => by
     rw [← map_one (algebraMap R _), rowAct_counit, mul_one]

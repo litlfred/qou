@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Active Roots `N18` + `N32` — Unified KMS / Woronowicz Modular Positivity & Verma `q⁻²` Lock
@@ -168,20 +169,6 @@ end RingDefs
 section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    linarith
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hmul : qi < q * qi := by
-    have : 1 * qi < q * qi := mul_lt_mul_of_pos_right hq1 hqipos
-    simpa using this
-  linarith
 
 private lemma pow_pos_of_pos {a : R} (ha : 0 < a) : ∀ n : ℕ, 0 < a ^ n
   | 0 => by simp
@@ -402,8 +389,8 @@ theorem woronowicz_haar_state_kms_asymmetry_and_n28_f3_lock
     mk1 < mk ∧
     1 - qi ^ 2 < mk := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hq2gt1 : 1 < q ^ 2 := by nlinarith only [hq1]
   have hq2p1 : 0 < q ^ 2 + 1 := by linarith
   have hq2u : q ^ 2 * qi ^ 2 = 1 := by
@@ -537,8 +524,8 @@ theorem kms_partition_reflection_monotone_weights_and_thermodynamic_dichotomy
     q ^ (2 * N) ≤ kmsPartSum (q ^ 2) N ∧
     1 + (2 * N : R) * (q - 1) ≤ kmsPartSum (q ^ 2) N := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hq2gt1 : 1 < q ^ 2 := by nlinarith only [hq1]
   have hq2m1 : 0 < q ^ 2 - 1 := by linarith
   have hu_pos : 0 < qi ^ 2 := by nlinarith only [hqipos]
@@ -732,8 +719,8 @@ theorem kms_pusz_woronowicz_passivity_sign_dichotomy
     trPivotalV qi q = trPivotalV q qi ∧
     bulkGap qi q = bulkGap q qi ∧
     (qi - q) = -(q - qi) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hu_pos : 0 < qi ^ 2 := by nlinarith only [hqipos]
   have hu_lt1 : qi ^ 2 < 1 := by nlinarith only [hqipos, hqilt]
   have hq2gt1 : 1 < q ^ 2 := by nlinarith only [hq1]

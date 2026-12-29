@@ -36,7 +36,7 @@ theorem expect_eq_zero (π : Equiv.Perm E) (W F : (E → G) → ℝ)
   have he' : Continuous e.symm := continuous_pi fun l => continuous_apply (π.symm l)
   haveI := e.isHaarMeasure_map (linkHaar E G) he he'
   haveI : IsProbabilityMeasure ((linkHaar E G).map e) :=
-    Measure.isProbabilityMeasure_map he.measurable.aemeasurable
+    inferInstance
   have hμ : (linkHaar E G).map e = linkHaar E G :=
     Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
   let h : (E → G) ≃ₜ (E → G) := { e.toEquiv with continuous_toFun := he, continuous_invFun := he' }

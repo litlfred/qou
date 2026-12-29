@@ -79,7 +79,7 @@ theorem col_card (u : Perm (Fin (n + 1))) {k : ℕ} (hk : k ≤ n + 1) : (col u 
     rw [mem_col, Finset.mem_image]
     refine ⟨fun h => ⟨⟨_, h⟩, Finset.mem_univ _, by simp [Fin.castLE]⟩, ?_⟩
     rintro ⟨a, -, rfl⟩
-    rw [comp_apply, Perm.inv_apply_self]; exact a.2
+    rw [comp_apply, Perm.inv_def, Equiv.symm_apply_apply]; exact a.2
   rw [h, Finset.card_image_of_injective _ (u.injective.comp (Fin.castLE_injective hk)),
     Finset.card_univ, Fintype.card_fin]
 
@@ -104,7 +104,7 @@ theorem image_orderEmb {D : Finset (Fin (n + 1))} {k : ℕ} (hD : D.card = k) :
 
 theorem mem_col_castLE (τ : Perm (Fin (n + 1))) {k : ℕ} (hk : k ≤ n + 1) (a : Fin k) :
     τ (Fin.castLE hk a) ∈ col τ k := by
-  rw [mem_col, Perm.inv_apply_self]; exact a.2
+  rw [mem_col, Perm.inv_def, Equiv.symm_apply_apply]; exact a.2
 
 /-- A minor that is not zero at a point of the cell of `τ` lies below `col τ k`. -/
 theorem below_of_ne_zero {D : Finset (Fin (n + 1))} {k : ℕ} (hk : k ≤ n + 1) (hD : D.card = k)
@@ -122,7 +122,7 @@ theorem below_of_ne_zero {D : Finset (Fin (n + 1))} {k : ℕ} (hk : k ≤ n + 1)
     Finset.eq_of_subset_of_card_le (Finset.image_subset_iff.2 fun a _ => mem_col_castLE τ hk _) (by
       rw [Finset.card_image_of_injective _ hr, col_card τ hk, Finset.card_univ, Fintype.card_fin])
   rw [← hC, cnt_image hr, ← image_orderEmb hD, cnt_image (D.orderEmbOfFin hD).injective]
-  exact Finset.card_le_card (Finset.monotone_filter_right _ fun a =>
+  exact Finset.card_le_card (Finset.monotone_filter_right _ fun a _ =>
     (Fin.le_def.1 (hle a)).trans_lt)
 
 theorem setMinor_col_ne_zero [IsDomain K] {k : ℕ} (hk : k ≤ n + 1)

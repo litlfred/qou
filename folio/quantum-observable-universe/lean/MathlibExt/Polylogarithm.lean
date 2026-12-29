@@ -88,7 +88,7 @@ class TheoremB (R : Type*) [CommRing R] where
   value_at_5_ring : cl3OrbitSumPredictedR 5 zeta3_value = -(24 * Ring.inverse 25) * zeta3_value
 
 /-- **Default instance for Theorem B — verified `N = 5` case only**, over any commutative ring. -/
-instance defaultTheoremB (zeta3 : R) : TheoremB R where
+def defaultTheoremB (zeta3 : R) : TheoremB R where
   zeta3_value := zeta3
   value_at_5_ring := cl3OrbitSumPredictedR_five zeta3
 

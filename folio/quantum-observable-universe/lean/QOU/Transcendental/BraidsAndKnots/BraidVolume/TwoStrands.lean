@@ -51,7 +51,7 @@ theorem braidVol_two_strands (β : Braid 1) : braidVol ⟨1, β⟩ = 0 := by
     induction β using PresentedGroup.induction_on with
     | _ x =>
       induction x using FreeGroup.induction_on with
-      | C1 => exact ⟨0, rfl⟩
+      | one => exact ⟨0, rfl⟩
       | of i => exact ⟨1, by rw [zpow_one, Subsingleton.elim i 0]; rfl⟩
       | inv_of i _ => exact ⟨-1, by rw [zpow_neg_one, Subsingleton.elim i 0]; rfl⟩
       | mul x y hx hy =>

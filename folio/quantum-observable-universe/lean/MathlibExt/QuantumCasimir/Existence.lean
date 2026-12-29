@@ -19,7 +19,7 @@ weight space of `μ`, and `s_i μ = μ + k α_i` is a weight, with the same valu
 positive definite, so there are finitely many such `β` (`FinType.exists_bound`). Now the radical of Lusztig's
 form acts by `0`, so the Serre relations hold for the `E_i` too. ∎
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Prop. 3.5.8, §6.2–6.3
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Prop. 3.5.8, §6.2–6.3
 -/
 
 namespace QuantumWeight

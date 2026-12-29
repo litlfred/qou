@@ -93,5 +93,8 @@ in the source. With the columns in the order $2, 1, 0$ the determinant is $-2$.
 **Non-claims**
 
 That these $q$-series are the Stokes matrices of the resummed perturbative
-series of $5_2$ is a conjecture of the source \cite{garoufalidis-gu-marino2023peacock},
-and is analytic.
+series of $5_2$ is an analytic statement, a conjecture of the source \cite{garoufalidis-gu-marino2023peacock}, for which Fantini and Wheeler give a proof \cite{fantini-wheeler2024}.
+The proposition does not contain it. Two analytic statements are proved elsewhere in this chapter: $S^{+}$ is the
+[matrix that connects the state integral of $5_2$ with that of its mirror image](#thm:fivetwo-stokes-connection), and
+quotients of the entries of $S^{\pm}$ are the
+[Stokes constants of the asymptotic series of these integrals](#thm:fivetwo-borel-singularities).

@@ -35,7 +35,7 @@ theorem exists_derivation_extend (D₀ : Derivation k K K) :
   have hsurj : Function.Surjective φ := by
     intro y
     have hy : y ∈ (K⟮θ⟯).toSubalgebra := by rw [hθ]; trivial
-    rw [IntermediateField.adjoin_simple_toSubalgebra_of_integral hint,
+    rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hint.isAlgebraic,
       Algebra.adjoin_singleton_eq_range_aeval] at hy
     obtain ⟨p, hp⟩ := hy
     exact ⟨p, hp⟩

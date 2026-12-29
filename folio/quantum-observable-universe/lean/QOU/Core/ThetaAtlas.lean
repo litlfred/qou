@@ -87,7 +87,7 @@ theorem c_rec (d : ℕ) : ((d : ℤ) + 1) ^ 2 * c (d + 1) = 4 * (2 * (d : ℤ) +
   have h' : ((d + 1 : ℤ)) * ((d + 1).centralBinom : ℤ) = 2 * (2 * d + 1) * d.centralBinom := by
     exact_mod_cast h
   have := congrArg (· ^ 2) h'
-  simp only at this
+  try simp only at this
   unfold c
   linear_combination this
 

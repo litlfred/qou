@@ -24,19 +24,19 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
 
 /-- `f ↦ f ▷ Z` as a ring map. -/
 def whiskerRightHom (X Z : C) : End X →+* End (X ⊗ Z) where
-  toFun f := f ▷ Z
-  map_one' := id_whiskerRight X Z
-  map_mul' f g := comp_whiskerRight g f Z
-  map_zero' := MonoidalPreadditive.zero_whiskerRight
-  map_add' f g := MonoidalPreadditive.add_whiskerRight f g
+  toFun f := End.of (f.asHom ▷ Z)
+  map_one' := End.ext (id_whiskerRight X Z)
+  map_mul' f g := End.ext (comp_whiskerRight g.asHom f.asHom Z)
+  map_zero' := End.ext MonoidalPreadditive.zero_whiskerRight
+  map_add' f g := End.ext (MonoidalPreadditive.add_whiskerRight f.asHom g.asHom)
 
 /-- `f ↦ W ◁ f` as a ring map. -/
 def whiskerLeftHom (W X : C) : End X →+* End (W ⊗ X) where
-  toFun f := W ◁ f
-  map_one' := whiskerLeft_id W X
-  map_mul' f g := MonoidalCategory.whiskerLeft_comp W g f
-  map_zero' := MonoidalPreadditive.whiskerLeft_zero
-  map_add' f g := MonoidalPreadditive.whiskerLeft_add f g
+  toFun f := End.of (W ◁ f.asHom)
+  map_one' := End.ext (whiskerLeft_id W X)
+  map_mul' f g := End.ext (MonoidalCategory.whiskerLeft_comp W g.asHom f.asHom)
+  map_zero' := End.ext MonoidalPreadditive.whiskerLeft_zero
+  map_add' f g := End.ext (MonoidalPreadditive.whiskerLeft_add f.asHom g.asHom)
 
 theorem conj_whiskerRight {X Y : C} (i : X ≅ Y) (f : End Y) (Z : C) :
     whiskerRightHom X Z (conj i f) = conj (whiskerRightIso i Z) (whiskerRightHom Y Z f) := by
@@ -73,7 +73,7 @@ theorem res_t23 : (I.res W X Y Z).t23 =
 theorem res_t34 : (I.res W X Y Z).t34 = I.t23 (W ⊗ X) Y Z := by
   simp only [res, t23, conj_whiskerLeft, conj_conj]
   have h : whiskerLeftHom W _ (whiskerLeftHom X _ (I.t Y Z)) =
-      conj (α_ W X (Y ⊗ Z)).symm ((W ⊗ X) ◁ I.t Y Z) := by
+      conj (α_ W X (Y ⊗ Z)).symm (End.of ((W ⊗ X) ◁ (I.t Y Z).asHom)) := by
     simp [conj, whiskerLeftHom]
   change conj _ (whiskerLeftHom W _ (whiskerLeftHom X _ (I.t Y Z))) = _
   rw [h, conj_conj]
@@ -84,11 +84,11 @@ theorem res_t34 : (I.res W X Y Z).t34 = I.t23 (W ⊗ X) Y Z := by
 /-- `t₁₂` and `t₃₄` act on disjoint factors. -/
 theorem rel1 : Commute (I.res W X Y Z).t12 (I.res W X Y Z).t34 := by
   rw [res_t34]
-  have h : (I.res W X Y Z).t12 = conj (α_ (W ⊗ X) Y Z) (I.t W X ▷ (Y ⊗ Z)) := by
+  have h : (I.res W X Y Z).t12 = conj (α_ (W ⊗ X) Y Z) (End.of ((I.t W X).asHom ▷ (Y ⊗ Z))) := by
     simp [res, t12, conj, whiskerRightHom]
   rw [h, t23]
   apply conj_comm
-  exact whisker_exchange (I.t W X) (I.t Y Z)
+  exact End.ext (whisker_exchange (I.t W X).asHom (I.t Y Z).asHom)
 
 /-- `t₁₃` and `t₂₄` act on disjoint factors, after exchanging `X` and `Y`. -/
 theorem rel2 : Commute (I.res W X Y Z).t13 (I.res W X Y Z).t24 := by
@@ -154,7 +154,7 @@ theorem res_23_24 : (I.res W X Y Z).t23 + (I.res W X Y Z).t24 =
   rw [res_t23]
   simp only [res, ← map_add, ← conj_add]
   rw [← t_right, conj_whiskerLeft, conj_conj, t23, conj_conj]
-  change conj _ (W ◁ I.t X (Y ⊗ Z)) = _
+  change conj _ (End.of (W ◁ (I.t X (Y ⊗ Z)).asHom)) = _
   congr 1
   ext
   simp [shift4]

@@ -2,6 +2,9 @@ import QOU.BraidsAndKnots.AssociatorLaws.Hexagon
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.RingTheory.Nilpotent.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Nilpotent infinitesimal braidings
 
@@ -101,7 +104,7 @@ structure NilIdeal where
   /-- Stability under tensoring on the left. -/
   whisker_left : ∀ (W : C) {X Y : C} {f : X ⟶ Y}, f ∈ J X Y → W ◁ f ∈ J (W ⊗ X) (W ⊗ Y)
   /-- The endomorphisms in the ideal are nilpotent. -/
-  nil : ∀ {X : C} {f : X ⟶ X}, f ∈ J X X → IsNilpotent (show End X from f)
+  nil : ∀ {X : C} {f : X ⟶ X}, f ∈ J X X → IsNilpotent (End.of f)
 
 variable {C}
 
@@ -119,11 +122,11 @@ variable [MonoidalPreadditive C] [SymmetricCategory C]
 /-- If the infinitesimal braiding lies in a nilpotent tensor ideal, and the associator admits
 nilpotent arguments, the endomorphisms in the ideal are an admissible family. -/
 def AdmFamily.ofNilIdeal (Ψ : CatAssociator C) (I : InfBraiding C) (N : NilIdeal C)
-    (ht : ∀ X Y : C, I.t X Y ∈ N.J (X ⊗ Y) (X ⊗ Y))
+    (ht : ∀ X Y : C, (I.t X Y).asHom ∈ N.J (X ⊗ Y) (X ⊗ Y))
     (adm : ∀ {X : C} {A : End X}, IsNilpotent A → Ψ.Adm (X := X) A)
     (joint : ∀ {X Y : C} {A : End X} {B : End Y}, IsNilpotent A → IsNilpotent B →
       Ψ.Joint A B) : AdmFamily Ψ I where
-  S X := N.J X X
+  S X := (N.J X X).comap (AddMonoidHom.mk' End.asHom fun _ _ => rfl)
   adm h := adm (N.nil h)
   joint h h' := joint (N.nil h) (N.nil h')
   t_mem := ht
@@ -154,37 +157,40 @@ def NilIdeal.ofNilpotent (h : R) (hh : IsNilpotent h) : NilIdeal C where
     rintro X _ ⟨a, rfl⟩
     obtain ⟨n, hn⟩ := hh
     refine ⟨n, ?_⟩
-    have p : ∀ m : ℕ, (show End X from h • a) ^ m = h ^ m • (show End X from a) ^ m := by
+    have p : ∀ m : ℕ, End.of (h • a) ^ m = h ^ m • End.of a ^ m := by
       intro m
       induction m with
       | zero => simp
       | succ m ih =>
         rw [pow_succ, ih, pow_succ, pow_succ]
-        change (h • a) ≫ (h ^ m • ((show End X from a) ^ m : X ⟶ X)) =
-          (h ^ m * h) • (a ≫ ((show End X from a) ^ m : X ⟶ X))
+        refine End.ext ?_
+        change (h • a) ≫ (h ^ m • (End.of a ^ m).asHom) = (h ^ m * h) • (a ≫ (End.of a ^ m).asHom)
         rw [Linear.smul_comp, Linear.comp_smul, smul_smul, mul_comm]
     rw [p, hn, zero_smul]
 
 /-- A scalar multiple of an infinitesimal braiding is an infinitesimal braiding. -/
 def InfBraiding.scale [SymmetricCategory C] (h : R) (I : InfBraiding C) : InfBraiding C where
-  t X Y := h • (I.t X Y : X ⊗ Y ⟶ X ⊗ Y)
+  t X Y := h • I.t X Y
   natural f g := by
     change _ ≫ (h • _) = (h • _) ≫ _
-    rw [Linear.comp_smul, Linear.smul_comp, I.natural]
+    rw [Linear.comp_smul, Linear.smul_comp]
+    exact congrArg (h • ·) (I.natural f g)
   symm X Y := by
+    refine End.ext ?_
     change _ ≫ (h • _) ≫ _ = h • _
     rw [Linear.smul_comp, Linear.comp_smul]
-    exact congrArg (h • ·) (I.symm X Y)
+    exact congrArg (fun f => h • End.asHom f) (I.symm X Y)
   tensor_left X Y Z := by
     have e := I.tensor_left X Y Z
-    change h • (I.t (X ⊗ Y) Z : (X ⊗ Y) ⊗ Z ⟶ (X ⊗ Y) ⊗ Z) =
+    refine End.ext ?_
+    change h • (I.t (X ⊗ Y) Z).asHom =
       _ ≫ (Y ◁ (h • _)) ≫ _ + _ ≫ (X ◁ (h • _)) ≫ _
     simp only [MonoidalLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul, ← smul_add]
-    exact congrArg (h • ·) e
+    exact congrArg (fun f => h • End.asHom f) e
 
 theorem InfBraiding.scale_mem [SymmetricCategory C] (h : R) (hh : IsNilpotent h)
     (I : InfBraiding C) (X Y : C) :
-    (I.scale h).t X Y ∈ (NilIdeal.ofNilpotent C h hh).J (X ⊗ Y) (X ⊗ Y) := ⟨I.t X Y, rfl⟩
+    ((I.scale h).t X Y).asHom ∈ (NilIdeal.ofNilpotent C h hh).J (X ⊗ Y) (X ⊗ Y) := ⟨(I.t X Y).asHom, rfl⟩
 
 end Parameter
 

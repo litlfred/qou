@@ -22,6 +22,7 @@ export default remark({
     "reeb-flow",
   ],
   uses: [
+    "def:reeb-time-loop",
     "prop:fermion-boson-knot-link",
     "prop:closure-winding-weight",
     "prop:winding-form",

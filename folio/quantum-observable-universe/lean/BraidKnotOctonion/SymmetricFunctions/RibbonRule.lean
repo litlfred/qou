@@ -80,7 +80,8 @@ theorem le_of_cf_ne_zero {N : ℕ} {lam mu : YoungDiagram} (hm : mu.rowLen N = 0
       ((h1 b).trans ((expo_strictMono N lam).monotone hb))
   intro c hc
   obtain ⟨i, j⟩ := c
-  rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen] at hc ⊢
+  (try rw [YoungDiagram.mem_cells] at hc); (try rw [YoungDiagram.mem_cells])
+  rw [YoungDiagram.mem_iff_lt_rowLen] at hc ⊢
   have hi : i < N := by
     by_contra h5
     rw [rowLen_eq_zero_of_le hm (not_lt.1 h5)] at hc
@@ -182,9 +183,9 @@ theorem cf_eq (N k : ℕ) (lam mu : YoungDiagram) (hl : lam.rowLen N = 0) (hm : 
   have h1 := ev_Q_mul_alt t x (k + 1) mu hm
   rw [ev_Q, ← sub_mul_ramPoly, ← coord_bot,
     sub_mul_ramPoly_mul_alt 1 (algebraMap R P t) x (he mu) (bot_monotone N mu) k] at h1
-  have h2 := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (expo N lam))) h1
-  have h3 : ∀ δ ∈ hooks (bot N mu) (k + 1), MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (expo N lam))
-      (weight 1 (algebraMap R P t) (bot N mu) δ * alt x (coord 0 δ)) =
+  have h2 := congrArg (fun p : MvPolynomial _ _ => p.coeff (Finsupp.equivFunOnFinite.symm (expo N lam))) h1
+  have h3 : ∀ δ ∈ hooks (bot N mu) (k + 1), 
+      (weight 1 (algebraMap R P t) (bot N mu) δ * alt x (coord 0 δ)).coeff (Finsupp.equivFunOnFinite.symm (expo N lam)) =
         if δ = bot N lam then weight 1 t (bot N mu) δ else 0 := fun δ hδ => by
     obtain ⟨h4, h5, h6⟩ := mem_hooks.1 hδ
     have h7 : ∀ j, 0 ≤ δ j := fun j => (he mu j).trans (h5.1 j)
@@ -200,8 +201,7 @@ theorem cf_eq (N k : ℕ) (lam mu : YoungDiagram) (hl : lam.rowLen N = 0) (hm : 
   rw [← map_one (algebraMap R P), ← map_sub, MvPolynomial.algebraMap_eq, MvPolynomial.coeff_C_mul,
     MvPolynomial.coeff_sum, MvPolynomial.coeff_sum] at h2
   have h4 : ∀ L : {L : YoungDiagram // L.cells.card = mu.cells.card + (k + 1)},
-      MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (expo N lam))
-        (MvPolynomial.C (cf t N L.1 mu) * altOf x L.1) = if L.1 = lam then cf t N L.1 mu else 0 := fun L => by
+      (MvPolynomial.C (cf t N L.1 mu) * altOf x L.1).coeff (Finsupp.equivFunOnFinite.symm (expo N lam)) = if L.1 = lam then cf t N L.1 mu else 0 := fun L => by
     rw [MvPolynomial.coeff_C_mul, coeff_altOf N _ lam hl, mul_ite, mul_one, mul_zero]
   have h5 : ∑ L : {L : YoungDiagram // L.cells.card = mu.cells.card + (k + 1)},
       (if L.1 = lam then cf t N L.1 mu else 0) = cf t N lam mu := by

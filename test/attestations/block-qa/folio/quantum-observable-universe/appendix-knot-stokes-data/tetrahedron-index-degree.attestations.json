@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "627d89b3541f3bc0369341d2078bb99770db4937",
         "evidence": "Independent review of 2026-12-26 found statement and proof matching the Lean theorem. Afterwards the author changed only the first line, from t as a half-power of q to the convention of prop:tetrahedron-index-triality, q = t^2, with t the variable and whole exponents throughout; the mathematics is unchanged. This edit was checked by its author, not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "06fbb37e232d",
+          "ts": "1f87198aba0d",
+          "lean": "10759dae8a97",
+          "lean_statement": "db0873bef961"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e8a87bc2422d8a7244585d79d4971e7f83f855a7",
+        "evidence": "The theorem in lean.ref states every item of the page as one conjunction, and the proof page names the same theorem. I compared each item with its conjunct (quantifiers, hypotheses, ranges, finiteness of the sums) and each step of the narrative proof with the lemmas used. Compiled with lean-direct; axioms propext, Classical.choice, Quot.sound only."
       }
     ]
   }

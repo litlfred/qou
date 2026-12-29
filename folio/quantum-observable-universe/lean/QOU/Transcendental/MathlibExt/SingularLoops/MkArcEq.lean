@@ -20,7 +20,7 @@ open SSet
 variable {n : ℕ} {Z : TopCat.{u}} {z : Z}
 
 /-- The one-dimensional sphere given by a loop. -/
-def arc (γ : Path z z) : Sphere (singVertex z) 0 :=
+noncomputable def arc (γ : Path z z) : Sphere (singVertex z) 0 :=
   ⟨mkSing (γ.toContinuousMap.comp (coordI 0)), fun i => sing_ext fun t =>
     path_boundary γ _ i (push_δ_self i t)⟩
 

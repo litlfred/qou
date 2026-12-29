@@ -108,7 +108,7 @@ end CategoricalScalars
 
     i.e. `cot θ_W = trW / trB` (`cot_identification`), where the data `d`
     is the genuine Hecke data — `trM` cyclic (the substrate-side input
-    that `conj:categorical-linking-operation` needs), `eW`, `eB`
+    that `prop:categorical-linking-operation` needs), `eW`, `eB`
     idempotent (Hoefsmit cell content), and `σ₁`, `σ₅` satisfying the
     Hecke relation at the substrate parameter `q`.
 
@@ -134,7 +134,7 @@ class WeinbergAngleCategorical
     (A : Type*) [Ring A] [Algebra R A]
     (d : EWHoefsmitData R A) (cotW : R) : Prop where
   /-- Markov-trace cyclicity `tr_M(ab) = tr_M(ba)` — the linking-operation
-      input (`conj:categorical-linking-operation`, Property 4). -/
+      input (`prop:categorical-linking-operation`, Property 4). -/
   trM_cyclic : ∀ a b : A, d.trM (a * b) = d.trM (b * a)
   /-- Hoefsmit cell content: `e_W⁺` is a projector. -/
   eW_idem : d.eW * d.eW = d.eW

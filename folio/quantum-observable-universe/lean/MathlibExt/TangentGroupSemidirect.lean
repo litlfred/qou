@@ -8,6 +8,10 @@ import Mathlib.LinearAlgebra.Contraction
 import Mathlib.RingTheory.Smooth.Kaehler
 import MathlibExt.HopfPointDerivation
 import MathlibExt.TangentHopfAlgebra
+import Mathlib.RingTheory.Smooth.Basic
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The tangent group is the semidirect product of the group and its Lie algebra
@@ -80,7 +84,6 @@ lemma snd_mulHom (F G : A →ₐ[R] DualNumber B) (a : A) : (mulHom F G a).snd =
   simp only [mulHom_apply, convL, LinearMap.comp_apply]
   generalize comul (R := R) a = t
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, TrivSqZeroExt.snd_add, hx, hy]; abel
   | tmul x y => simp [mul_comm]
 
@@ -107,7 +110,6 @@ lemma toDual_mul (F G : TangentAlgebra R A →ₐ[R] B) :
       TrivSqZeroExt.inl (productMap F G (incl₂ R A t)) +
         TrivSqZeroExt.inr (productMap F G (diff₂ R A t)) := fun t => by
     induction t with
-    | zero => simp
     | add x y hx hy =>
       simp only [map_add, hx, hy, TrivSqZeroExt.inl_add, TrivSqZeroExt.inr_add]; abel
     | tmul x y => ext <;> simp [toDual, mul_comm, add_comm]
@@ -288,7 +290,6 @@ theorem conjAct_smul (g : Pts R A B) (b : B) (v : lie R A B) :
     simp only [convL, LinearMap.comp_apply, LinearMap.smul_apply]
     generalize comul (R := R) a = t
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy, smul_add]
     | tmul x y => simp [mul_left_comm]
   have hr : ∀ f h : A →ₗ[R] B, convL (b • f) h = b • convL f h := fun f h => by
@@ -296,7 +297,6 @@ theorem conjAct_smul (g : Pts R A B) (b : B) (v : lie R A B) :
     simp only [convL, LinearMap.comp_apply, LinearMap.smul_apply]
     generalize comul (R := R) a = t
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy, smul_add]
     | tmul x y => simp [mul_assoc]
   change _ = b • ((splitting R A B).conjAct g (Multiplicative.ofAdd v)).toAdd.1
@@ -426,7 +426,6 @@ theorem dualTensorHom_bijective_of_projective (M N : Type*) [AddCommGroup M] [Ad
       map_smul' := fun r φ => by simp [Finset.smul_sum] }
   refine ⟨Function.LeftInverse.injective (g := S) fun t => ?_, fun φ => ⟨S φ, ?_⟩⟩
   · induction t with
-    | zero => simp
     | add x y hx hy => rw [map_add, map_add, hx, hy]
     | tmul ξ y =>
       change ∑ i, c i ⊗ₜ[R] dualTensorHom R M N (ξ ⊗ₜ y) (f (Pi.single i 1)) = ξ ⊗ₜ y

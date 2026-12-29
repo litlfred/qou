@@ -1,6 +1,9 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import MathlibExt.TorsorObstruction
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Čech `H¹` classifies torsors trivialised on a cover
 
@@ -69,7 +72,7 @@ def twistedSectionRel (hα : CocycleRel g h α) {T : C} (x : TwistedSection g T)
     TwistedSection h T where
   val i _ k a := A.map a.op (α i) * x.val i k a
   val_precomp i _ _ φ k a := by
-    rw [hA.map_mul, x.val_precomp, ← FunctorToTypes.map_comp_apply]
+    rw [hA.map_mul, x.val_precomp, ← types_comp_apply, ← Functor.map_comp]
     rfl
   val_twist i j _ k a b := by
     rw [x.val_twist i j k a b, ← mul_assoc, hα i j a b, mul_assoc]
@@ -89,23 +92,23 @@ isomorphism is equivariant, `twistedIsoOfRel_smul`). -/
 def twistedIsoOfRel (hα : CocycleRel g h α) : twistedPresheaf g ≅ twistedPresheaf h :=
   NatIso.ofComponents
     (fun T =>
-      { hom := twistedSectionRel hA hα
-        inv := twistedSectionRel hA (CocycleRel.symm hA hα)
+      { hom := ↾(twistedSectionRel hA hα)
+        inv := ↾(twistedSectionRel hA (CocycleRel.symm hA hα))
         hom_inv_id := by
-          funext x
+          ext x
           refine TwistedSection.ext ?_
           funext i V k a
           change A.map a.op (α i)⁻¹ * (A.map a.op (α i) * x.val i k a) = x.val i k a
           rw [hA.map_inv, inv_mul_cancel_left]
         inv_hom_id := by
-          funext x
+          ext x
           refine TwistedSection.ext ?_
           funext i V k a
           change A.map a.op (α i) * (A.map a.op (α i)⁻¹ * x.val i k a) = x.val i k a
           rw [hA.map_inv, mul_inv_cancel_left] })
     (by
       intro T T' f
-      funext x
+      ext x
       refine TwistedSection.ext ?_
       funext i V k a
       rfl)
@@ -153,7 +156,7 @@ def symm (e : TorsorIso P Q) : TorsorIso Q P where
     change e.iso.hom.app T (e.iso.inv.app T _) = e.iso.hom.app T
       (P.torsor.action.smul T c (e.iso.inv.app T q))
     rw [e.map_smul]
-    simp only [FunctorToTypes.inv_hom_id_app_apply]
+    simp only [Iso.inv_hom_id_app_apply]
 
 /-- Composition of isomorphisms. -/
 def trans (e : TorsorIso P Q) (e' : TorsorIso Q R) : TorsorIso P R where
@@ -200,8 +203,8 @@ theorem transition_iso_ev {Q : MulSheafTorsor J (F ⋙ forget GrpCat)} (e : Tors
     (s : ∀ i, P.carrier.obj (op (U i))) (i j : I) {V : C} (a : V ⟶ U i) (b : V ⟶ U j) :
     (transition Q (fun i => e.iso.hom.app _ (s i))).ev i j a b = (transition P s).ev i j a b := by
   apply torsorQuot_eq
-  have na := FunctorToTypes.naturality _ _ e.iso.hom a.op (s i)
-  have nb := FunctorToTypes.naturality _ _ e.iso.hom b.op (s j)
+  have na := NatTrans.naturality_apply e.iso.hom a.op (s i)
+  have nb := NatTrans.naturality_apply e.iso.hom b.op (s j)
   rw [← na, ← nb, ← e.map_smul, transition_spec]
 
 /-- **Isomorphic torsors have the same class.** -/
@@ -241,7 +244,7 @@ theorem nonempty_torsorIso_of_transitionClass_eq (hU : ∀ T : C, Sieve.ofObject
   change eQ.hom.app T (eQ.inv.app T _) = eQ.hom.app T (Q.torsor.action.smul T c
     (eQ.inv.app T ((twistedIsoOfRel hA hα').hom.app T (eP.hom.app T p))))
   rw [heQ]
-  simp only [FunctorToTypes.inv_hom_id_app_apply]
+  simp only [Iso.inv_hom_id_app_apply]
   change (twistedIsoOfRel hA hα').hom.app T (eP.hom.app T _) = _
   rw [heP, twistedIsoOfRel_smul]
 

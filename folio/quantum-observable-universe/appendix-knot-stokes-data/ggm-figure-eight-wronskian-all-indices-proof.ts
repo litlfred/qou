@@ -8,4 +8,5 @@ export default proof({
     "prop:ggm-figure-eight-wronskian-all-indices",
     "prop:figure-eight-stokes-leading",
   ],
+  lean: { ref: "qou:QCalculus.GGMFigureEight.AllIndices.figure_eight_wronskian_all_indices" },
 });

@@ -88,16 +88,20 @@ theorem gen_eq_zero {S : Set ℕ} {i : ℕ} (hi : i ∉ S) : gen P S i = 0 :=
 theorem gen_isFamily (S : Set ℕ) : IsFamily P S (gen P S) where
   quad i hi := by
     have := RingQuot.mkAlgHom_rel R (Rel.quad (P := P) i hi)
-    simpa only [map_mul, map_add, map_smul, map_one] using this
+    simp only [map_mul, map_add, map_smul, map_one] at this
+    exact this
   braid i h1 h2 := by
     have := RingQuot.mkAlgHom_rel R (Rel.braid (P := P) i h1 h2)
-    simpa only [map_mul] using this
+    simp only [map_mul] at this
+    exact this
   braid0 h0 h1 := by
     have := RingQuot.mkAlgHom_rel R (Rel.braid0 (P := P) h0 h1)
-    simpa only [map_mul] using this
+    simp only [map_mul] at this
+    exact this
   comm i j h hi hj := by
     have := RingQuot.mkAlgHom_rel R (Rel.comm (P := P) i j h hi hj)
-    simpa only [map_mul] using this
+    simp only [map_mul] at this
+    exact this
 
 variable {P}
 

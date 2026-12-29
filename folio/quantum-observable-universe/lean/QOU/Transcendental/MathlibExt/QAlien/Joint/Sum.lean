@@ -23,7 +23,7 @@ variable {D : Set ℂ}
 
 theorem sum {ι : Type*} {t : Finset ι} {f : ι → ℂ → ℂ → E} (hf : ∀ i ∈ t, Joint D (f i)) :
     Joint D fun c z => ∑ i ∈ t, f i c z :=
-  ⟨by simpa only [Function.uncurry] using continuousOn_finset_sum t fun i hi => (hf i hi).cont,
+  ⟨by simpa only [Function.uncurry_def] using continuousOn_finset_sum t fun i hi => (hf i hi).cont,
     fun z hz => DifferentiableOn.fun_sum fun i hi => (hf i hi).left z hz,
     fun c hc => DifferentiableOn.fun_sum fun i hi => (hf i hi).right c hc⟩
 

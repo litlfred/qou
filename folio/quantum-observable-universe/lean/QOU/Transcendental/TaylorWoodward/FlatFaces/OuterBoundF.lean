@@ -56,7 +56,7 @@ theorem outer_boundF (hK : IsCompact K) (hKU : K ⊆ faceDom) : ∃ C ≥ 0, ∃
     have d2 : HasDerivAt (fun h : ℝ => gg (shift z (2 * h))) (dx gg z * 2) 0 := by
       have d2' := hasDerivAt_shift (f := gg) (y := z) (s := 2 * 0) (by simpa using hd)
       have := HasDerivAt.comp (h₂ := fun s => gg (shift z s)) 0 d2' ((hasDerivAt_id (0 : ℝ)).const_mul 2)
-      simpa using this
+      simpa [Function.comp_def] using this
     have d3 := (d2.mul_const (gg z)).sqrt (by simpa using pg.ne')
     have d4 := (d1.div d3 (by simpa using (Real.sqrt_pos.2 (mul_pos pg pg)).ne')).sub_const 1
     refine d4.congr_deriv ?_

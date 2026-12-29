@@ -2,6 +2,7 @@
 import MathlibExt.MixedInvariants.Basic
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Which mixed tensor powers have an invariant
@@ -100,7 +101,7 @@ theorem scalar_coeff (S : Type u) [CommRing S] [Algebra R S] (t : Coeff R ι α 
 /-- The scalar `z` as an automorphism. -/
 def scalarAut {S : Type u} [CommRing S] (ι : Type) {z w : S} (hzw : z * w = 1) : (ι → S) ≃ₗ[S] (ι → S) :=
   LinearEquiv.ofLinear (z • LinearMap.id) (w • LinearMap.id)
-    (LinearMap.ext fun x => by simp [smul_smul, (mul_comm w z).trans hzw]) (LinearMap.ext fun x => by simp [smul_smul, hzw])
+    (LinearMap.ext fun x => by simp [smul_smul, hzw, (mul_comm w z).trans hzw]) (LinearMap.ext fun x => by simp [smul_smul, hzw, (mul_comm w z).trans hzw])
 
 theorem value_scalarAut (S : Type u) [CommRing S] [Algebra R S] (t : Coeff R ι α β) {z w : S} (hzw : z * w = 1) (v : α → ι → S)
     (φ : β → (ι → S) →ₗ[S] S) :
@@ -131,7 +132,7 @@ theorem exists_cyclic (R : Type u) [CommRing R] (N : ℕ) : ∃ (S : Type u) (_ 
       rw [hp, AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, Algebra.algebraMap_self, RingHom.id_apply,
         AddMonoidAlgebra.single_mul_single, add_zero, one_mul]
     rw [e, e] at h
-    rcases Finsupp.single_eq_single_iff _ _ _ _ |>.1 h with h1 | h1
+    rcases AddMonoidAlgebra.single_inj.1 h with h1 | h1
     · exact absurd h1.1 hab
     · exact h1.1
 

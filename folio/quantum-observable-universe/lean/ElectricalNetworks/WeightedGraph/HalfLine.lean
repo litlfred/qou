@@ -1,4 +1,5 @@
 import ElectricalNetworks.WeightedGraph.Amenable
+import MathlibExt.QStepBasic
 import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
@@ -18,25 +19,9 @@ ring and `q > 0` this is a weighted graph (`halfLine`).
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-open Finset
+open Finset QStep
 
 namespace MathlibExt.WeightedGraph
-
-/-- The quantum integer `[n + 1]_q = q^n + q^{n-2} + ⋯ + q^{-n}`. -/
-def qint {R : Type*} [CommRing R] (q : Rˣ) : ℕ → R
-  | 0 => 1
-  | n + 1 => q * qint q n + ((q⁻¹ : Rˣ) : R) ^ (n + 1)
-
-theorem qint_add {R : Type*} [CommRing R] (q : Rˣ) (n : ℕ) :
-    qint q (n + 2) + qint q n = (q + ((q⁻¹ : Rˣ) : R)) * qint q (n + 1) := by
-  have h : ((q⁻¹ : Rˣ) : R) * q = 1 := q.inv_mul
-  simp only [qint]
-  linear_combination -(qint q n) * h
-
-theorem qint_one {R : Type*} [CommRing R] (n : ℕ) : qint (1 : Rˣ) n = n + 1 := by
-  induction n with
-  | zero => simp [qint]
-  | succ n ih => rw [qint, ih]; simp
 
 /-- The neighbours of `n` on the half-line. -/
 noncomputable def halfLineRow (K : Type*) [CommRing K] : ℕ → ℕ →₀ K
@@ -55,25 +40,28 @@ section ring
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-theorem qint_pos {q : Kˣ} (hq : 0 < (q : K)) : ∀ n, 0 < qint q n
-  | 0 => one_pos
-  | n + 1 => add_pos (mul_pos hq (qint_pos hq n)) (pow_pos (Units.inv_pos.2 hq) _)
+theorem qIntSym_succ_pos {q : Kˣ} (hq : 0 < (q : K)) (n : ℕ) :
+    0 < qIntSym (q : K) (↑q⁻¹ : K) (n + 1) :=
+  sum_pos (fun _ _ => mul_pos (pow_pos hq _) (pow_pos (Units.inv_pos.2 hq) _)) ⟨0, by simp⟩
+
+theorem qIntSym_unit_one (n : ℕ) : qIntSym ((1 : Kˣ) : K) (↑(1 : Kˣ)⁻¹ : K) n = n := by
+  simp [qIntSym]
 
 /-- The fusion graph of `V₁`. -/
 noncomputable def halfLine (q : Kˣ) (hq : 0 < (q : K)) : WeightedGraph ℕ K where
   N := halfLineRow K
-  d := qint q
+  d n := qIntSym (q : K) (↑q⁻¹ : K) (n + 1)
   D := q + ((q⁻¹ : Kˣ) : K)
   nonneg m n := by rw [halfLineRow_apply]; split_ifs <;> norm_num
   symm m n := by simp only [halfLineRow_apply, or_comm]
-  d_pos := qint_pos hq
+  d_pos := qIntSym_succ_pos hq
   eigen n := by
     cases n with
-    | zero => simp [halfLineRow, qint]
+    | zero => simp [halfLineRow, qIntSym_two]
     | succ n =>
       rw [halfLineRow, Finsupp.sum_add_index' (fun _ => zero_mul _) fun _ _ _ => add_mul _ _ _,
         Finsupp.sum_single_index (zero_mul _), Finsupp.sum_single_index (zero_mul _), one_mul,
-        one_mul, ← qint_add q, add_comm]
+        one_mul, ← qIntSym_add_two, Units.mul_inv, one_mul, add_comm]
 
 /-- The quadratic form of the half-line is at most `2 ⟨x, x⟩`. The matrix does not depend on `q`. -/
 theorem halfLine_form_le (q : Kˣ) (hq : 0 < (q : K)) (x : ℕ →₀ K) : ip x ((halfLine q hq).op x) ≤ 2 * ip x x := by
@@ -89,11 +77,11 @@ theorem halfLine_amenable_one [Archimedean K] : (halfLine (1 : Kˣ) one_pos).Ame
   have hmass : ∀ n : ℕ, ((n : K) + 1) ^ 3 ≤ 3 * (halfLine (1 : Kˣ) one_pos).mass (range (n + 1)) := by
     intro n
     induction n with
-    | zero => simp [mass, halfLine, qint]
+    | zero => simp [mass, halfLine, qIntSym]
     | succ n ih =>
       rw [mass, sum_range_succ, ← mass, mul_add]
-      change _ ≤ _ + 3 * qint (1 : Kˣ) (n + 1) ^ 2
-      rw [qint_one]; push_cast
+      change _ ≤ _ + 3 * qIntSym ((1 : Kˣ) : K) (↑(1 : Kˣ)⁻¹ : K) (n + 1 + 1) ^ 2
+      rw [qIntSym_unit_one]; push_cast
       nlinarith [(Nat.cast_nonneg n : (0 : K) ≤ n)]
   have hbd : (halfLine (1 : Kˣ) one_pos).boundary (range (n + 1)) ≤ ((n : K) + 1) * (n + 2) := by
     have hV : ∀ a ∈ range (n + 1), ((halfLine (1 : Kˣ) one_pos).N a).support ⊆ range (n + 2) := by
@@ -107,8 +95,9 @@ theorem halfLine_amenable_one [Archimedean K] : (halfLine (1 : Kˣ) one_pos).Ame
       ext k; simp only [mem_sdiff, mem_range, mem_singleton]; omega
     rw [hsd, sum_eq_single_of_mem n (by simp)]
     · rw [sum_singleton]
-      change halfLineRow K n (n + 1) * qint (1 : Kˣ) n * qint (1 : Kˣ) (n + 1) ≤ _
-      rw [halfLineRow_apply, if_pos (.inr rfl), qint_one, qint_one]
+      change halfLineRow K n (n + 1) * qIntSym ((1 : Kˣ) : K) (↑(1 : Kˣ)⁻¹ : K) (n + 1) *
+        qIntSym ((1 : Kˣ) : K) (↑(1 : Kˣ)⁻¹ : K) (n + 1 + 1) ≤ _
+      rw [halfLineRow_apply, if_pos (.inr rfl), qIntSym_unit_one, qIntSym_unit_one]
       push_cast; linarith
     · intro a ha hne
       rw [sum_singleton]

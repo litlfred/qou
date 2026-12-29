@@ -35,7 +35,7 @@ theorem convergesTo_dbl {c : ℂ} (hc : c ∈ cutImag) {D : ℝ} (hD : 0 < D)
       rwa [h1] at h2
     · rw [Finset.sum_const, Finset.Nat.card_antidiagonal, nsmul_eq_mul]
       push_cast; field_simp
-  have hs := (Finset.sigmaAntidiagonalEquivProd.hasSum_iff.2 (summable_term hc).hasSum).sigma
+  have hs := ((Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).hasSum_iff.2 (summable_term hc).hasSum).sigma
     fun n => (Finset.hasSum (Finset.antidiagonal n) fun q : ℕ × ℕ => tau (c * (q.1 + 1) + I * q.2))
   have hk := hs.div_const (D : ℂ)
   have e : dbl c / D =

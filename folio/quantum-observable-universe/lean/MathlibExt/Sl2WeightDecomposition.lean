@@ -147,8 +147,10 @@ theorem aeval_nod_eq_zero (hu : ∀ n : ℕ, IsUnit ((n + 1 : ℕ) : K)) (ef : e
     rwa [← hC] at this
   have hCh : C * h = h * C := by
     rw [← ef, mul_sub, sub_mul, ← mul_assoc, ← mul_assoc, ← hCe.eq, ← hCf.eq, mul_assoc e, mul_assoc f, ← hCf.eq, ← hCe.eq, ← mul_assoc, ← mul_assoc]
-  letI : CommRing (Algebra.adjoin K {C, h}) := Algebra.adjoinCommRingOfComm K (by
-    rintro a (rfl | rfl) b (rfl | rfl) <;> first | rfl | exact hCh | exact hCh.symm)
+  haveI : IsMulCommutative (Algebra.adjoin K {C, h}) := Algebra.isMulCommutative_adjoin K (by
+    rintro a (rfl | rfl) b (rfl | rfl) - <;> first | rfl | exact hCh | exact hCh.symm)
+  letI : CommRing (Algebra.adjoin K {C, h}) := by
+    open scoped IsMulCommutative in infer_instance
   let v : Algebra.adjoin K {C, h} →+* 𝓔 := (Algebra.adjoin K {C, h}).val.toRingHom
   let c : Algebra.adjoin K {C, h} := ⟨C, Algebra.subset_adjoin (Or.inl rfl)⟩
   let t : Algebra.adjoin K {C, h} := ⟨h, Algebra.subset_adjoin (Or.inr rfl)⟩
