@@ -1,0 +1,9 @@
+*Let $Y$ be a strand with a dual, and let all exterior powers be taken with the same scalar $c$. Then:*
+
+1. *If $\mathrm{id}_{\mathbf{1}} \neq 0$, the strand has at most one degree.*
+2. *A strand of degree $1$ meets every $X$ by a phase, so it exerts no force.*
+3. *A line whose crossing with itself is $z \cdot \mathrm{id}$, with $z - c$ a unit, has degree $1$.*
+4. *A strand of degree $1$ with trivial determinant is transparent: $T_{Y,X} = \mathrm{id}$ for every $X$.*
+5. *Let $\varphi$ be a natural family $\varphi_X \colon X \to X$ with $\varphi_{\mathbf{1}} = \mathrm{id}$ and $\varphi_{X \otimes X'} = \varphi_X \otimes \varphi_{X'}$. If $Y$ has degree $k$ and trivial determinant and $\varphi_Y = r \cdot \mathrm{id}_Y$, then $r^k \cdot \mathrm{id}_{\mathbf{1}} = \mathrm{id}_{\mathbf{1}}$.*
+
+Item 5 is the charge of $Y$. Such a family $\varphi$ is a phase defined on the whole category, and by [the previous proposition](#prop:phase-or-force) every strand that exerts no force gives one. When the determinant is trivial, only a $k$-th root of unity can occur, so the charge counts modulo $k$. When the determinant is a line on which $\varphi$ is not the identity, there is no such restriction.

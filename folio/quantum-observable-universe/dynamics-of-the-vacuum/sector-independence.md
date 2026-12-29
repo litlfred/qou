@@ -1,0 +1,7 @@
+*Let $Y$ and $Z$ be strands with duals.*
+
+1. *If $Y$ and $Z$ are transparent to each other, then so are all objects of $\langle Y \rangle$ and $\langle Z \rangle$.*
+2. *If $\langle Y \rangle$ and $\langle Z \rangle$ are independent and $Y$ has a carrier, then the force of $Y$ on every object of $\langle Z \rangle$ is zero.*
+3. *Suppose that $T_{Y,Z} = r \cdot \mathrm{id}$ is a scalar, and that there are morphisms $Y \otimes Y \to \mathbf{1}$ and $Z \otimes Z \otimes Z \to \mathbf{1}$ that stay epimorphisms after tensoring on the left with $Z$ and with $Y$, respectively. Then $Y$ and $Z$ are transparent to each other.*
+
+Item 3 applies to strands of degree $2$ and $3$ with trivial determinant: two sectors of these types that meet by a scalar do not act on each other at all.

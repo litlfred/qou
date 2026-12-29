@@ -61,6 +61,29 @@ export default chapter({
       ],
     }),
 
+    // Owner Carl 2026-12-29: one definition of force for every strand, before
+    // transcription; Volume II names the forces of the Standard Model by type.
+    section({
+      title: "Forces, sectors and exterior states",
+      label: "sec:vacuum-forces",
+      blocks: [
+        "vacuum-forces-intro",
+        "strand-force",
+        "phase-or-force",
+        "phase-or-force-proof",
+        "strand-degree",
+        "strand-degree-properties",
+        "strand-degree-properties-proof",
+        "strand-sector",
+        "sector-independence",
+        "sector-independence-proof",
+        "exterior-states",
+        "raising-maps",
+        "raising-maps-proof",
+        "strand-forces-scope",
+      ],
+    }),
+
     section({
       title: "Transfer elements",
       label: "sec:vacuum-transfer",
