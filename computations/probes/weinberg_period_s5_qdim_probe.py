@@ -62,10 +62,10 @@ try:
     d = json.loads(w.read_text())["data"]["proton_anchor_evaluation"]["georgi_quinn_weinberg_1loop_trajectories_side_by_side"]
     keymap = {"G_bring_genus": "bring_bare_genus_g4_ln_8pi", "F_fibre_dressed": "bring_fibre_dressed_genus_qInt2_sq",
               "Q_quantum_genus": "bring_quantum_genus_qInt4", "S_sweedler_4hop": "sweedler_4hop_inv_q2_sub_1_pow4"}
-    out["comparison_only_sin2_MZ_vs_PDG_0.23122"] = {kk: {arm: d[v][arm]["sin2_thetaW_MZ"][:12] for arm in ("mesonic_2mpi", "baryonic_mp_q0")}
+    out["comparison_only_sin2_MZ_vs_PDG_0.23129"] = {kk: {arm: d[v][arm]["sin2_thetaW_MZ"][:12] for arm in ("mesonic_2mpi", "baryonic_mp_q0")}
                                               for kk, v in keymap.items()}
 except Exception as e:  # comparison is optional
-    out["comparison_only_sin2_MZ_vs_PDG_0.23122"] = f"unavailable: {e}"
+    out["comparison_only_sin2_MZ_vs_PDG_0.23129"] = f"unavailable: {e}"
 out["selected"] = "none (Conditional on P-gen at most)"
 print(json.dumps(out, indent=2))
 Path(__file__).with_suffix(".out.json").write_text(json.dumps(out, indent=2) + "\n")

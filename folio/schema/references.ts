@@ -1192,6 +1192,13 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── ATLAS 2021: Breit-Wheeler azimuthal anisotropy ──────────────
   { id: "atlas2021bw" },
+  { id: "atlas2023-wr-heavy-neutrino" },
+  { id: "cms2022-wr-heavy-neutrino" },
+  { id: "janot-jadach2020" },
+  { id: "cms2020-dijet" },
+  { id: "atlas2019-dilepton" },
+  { id: "macro2002-monopoles" },
+  { id: "frampton-glashow1987" },
 
   // ── Wenzl (1988): Hecke algebras of type A_n and subfactors ──
   // (Canonical entry moved to line ~3211 alongside wenzl1988b/c

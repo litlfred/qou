@@ -1,53 +1,53 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-29T20:28:48.308649+00:00",
-  "commitSha": "0f34c7f8e770dbaf11e4346f629050c1cef93bfb",
+  "computedAt": "2026-12-29T21:15:28.862996+00:00",
+  "commitSha": "ae4d865f5b862d9bb65068fe5221a3499fa656ac",
   "assertions": [
     {
       "name": "Q1_W1_heavy_worse_than_L1",
-      "computed": 1,
-      "expected": 1,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
-      "tolerance": 0,
-      "source": "preregistered prediction; recorded as measured"
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
     },
     {
       "name": "Q2_W2_heavy_not_below_0p12",
-      "computed": 1,
-      "expected": 1,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
-      "tolerance": 0,
-      "source": "preregistered prediction; recorded as measured"
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
     },
     {
       "name": "Q3_W2_light_below_15",
-      "computed": 1,
-      "expected": 1,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
-      "tolerance": 0,
-      "source": "preregistered prediction; recorded as measured"
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
     },
     {
       "name": "Q4_W2_all_worse_than_L1",
-      "computed": 1,
-      "expected": 1,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
-      "tolerance": 0,
-      "source": "preregistered prediction; recorded as measured"
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
     }
   ],
   "allPassed": true,
   "durationMs": 4,
   "computation": "wulff-shape-constant",
   "scriptFile": "wulff_shape_constant_probe.py",
-  "scriptHash": "9c709551256b",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "f31007edb4ea",
+  "scriptCommitSha": "ae4d865f5b862d9bb65068fe5221a3499fa656ac",
   "precisionMetadata": {
     "compute_dps": 95,
-    "output_dps": 85,
-    "guard_digits": 10,
-    "truncation_bound": "1e-85"
+    "output_dps": 60,
+    "guard_digits": 35,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
@@ -67,7 +67,7 @@
   "contentBlock": "prop:tetrahedral-simplicial-network-saturation",
   "parameters": {
     "work_dps": 95,
-    "duration_ms": 32918
+    "duration_ms": 28972
   },
   "data": {
     "preregistration": "computations/nuclear/PREREGISTRATION_wulff_shape_constant.md",
@@ -96,27 +96,27 @@
     "cubic_holdout_t1_abs_residual_max": "3.47e-56",
     "arms": {
       "L1_no_recoil": {
-        "band_A_2_16_median_pct": "8.288602515065703562603944695168757629496411058698447450460395131579877706350426595180",
-        "band_A_17_56_median_pct": "1.011381964889431849294557290132382030155758470694005316476820450183320824453748160411",
-        "band_A_57_150_median_pct": "0.6452933807914347467170569365654864511260239734204514679200274798170557978419646326900",
-        "band_A_151_270_median_pct": "0.3900679965537417196470269199518234403918470221675020157574669254666763910343553442111",
-        "binding_2542_median_pct": "0.5079847472498657242834974728466460001096418014188899344277726524892335636989212726126",
+        "band_A_2_16_median_pct": "8.288602515065703562603944695168757629496411058698447450460395131579877716655956706238",
+        "band_A_17_56_median_pct": "1.011381964889431849294557290132382030155758470694005316476820450183320780195545386236",
+        "band_A_57_150_median_pct": "0.6452933807914347467170569365654864511260239734204514679200274798170557464195517560391",
+        "band_A_151_270_median_pct": "0.3900679965537417196470269199518234403918470221675020157574669254666762775907659755176",
+        "binding_2542_median_pct": "0.5079847472498657242834974728466460001096418014188899344277726524892334844766071424768",
         "bound_2542_count": 2542
       },
       "W1_L1_plus_wulff_constant": {
-        "band_A_2_16_median_pct": "4.774903119796740125058588062897824257874603213911587017586116995804630142784569128404",
-        "band_A_17_56_median_pct": "1.884729043719662264977711301478080993838973267409838755765543951379932045860865585832",
-        "band_A_57_150_median_pct": "1.020315840800138189056617835972007804095105454778206160908019892641666884114961134806",
-        "band_A_151_270_median_pct": "0.6160486896602946740846478409720799717468098022772726360489545842987188938383792143392",
-        "binding_2542_median_pct": "0.8057478167016912583315050167803307024971988039170861857267885928791376530207584273090",
+        "band_A_2_16_median_pct": "4.774903119796740125058588062897824257874603213911587017586116995804630129286949443085",
+        "band_A_17_56_median_pct": "1.884729043719662264977711301478080993838973267409838755765543951379932020056741278039",
+        "band_A_57_150_median_pct": "1.020315840800138189056617835972007804095105454778206160908019892641666803542310716256",
+        "band_A_151_270_median_pct": "0.6160486896602946740846478409720799717468098022772726360489545842987188158490425305410",
+        "binding_2542_median_pct": "0.8057478167016912583315050167803307024971988039170861857267885928791375840455906621920",
         "bound_2542_count": 2542
       },
       "W2_full_wulff_expansion": {
-        "band_A_2_16_median_pct": "5.964651559736887898433625070729222868598571036919137340796879739836670830291836194781",
-        "band_A_17_56_median_pct": "5.027125654295487616899449858428109738777988387129811218115276612748723943306613563070",
-        "band_A_57_150_median_pct": "3.960487926308415791120116587968127270741477140875753390776159585922120536304096861769",
-        "band_A_151_270_median_pct": "3.680310148421789970497184782741612855267827679737322427006758892778480765930915276895",
-        "binding_2542_median_pct": "3.817624321597311364501000817704257262048350490230324173850448954970327401774479072918",
+        "band_A_2_16_median_pct": "5.964651559736887898433625070729222868598571036919137340796879739836670814697998453985",
+        "band_A_17_56_median_pct": "5.027125654295487616899449858428109738777988387129811218115276612748723917502489255277",
+        "band_A_57_150_median_pct": "3.960487926308415791120116587968127270741477140875753390776159585922120472507004856461",
+        "band_A_151_270_median_pct": "3.680310148421789970497184782741612855267827679737322427006758892778480682430128094008",
+        "binding_2542_median_pct": "3.817624321597311364501000817704257262048350490230324173850448954970327313401888156801",
         "bound_2542_count": 2542
       }
     },

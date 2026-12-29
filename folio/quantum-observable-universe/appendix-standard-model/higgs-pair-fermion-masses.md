@@ -23,7 +23,7 @@ where $y v$ is the light mass, to first order in $v$. In the second case $v$ and
 | $(3, 2, 2)$ only | ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.sin2.min | precision: 4 }}$ to ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.sin2.max | precision: 4 }}$ | ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.log10_MU.min | precision: 3 }}$ to ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.bidoublet.log10_MU.max | precision: 3 }}$ |
 | both of these | ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.sin2.min | precision: 4 }}$ to ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.sin2.max | precision: 4 }}$ | ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.log10_MU.min | precision: 3 }}$ to ${{ qou.computations.standard_model.higgs-pair-matching.data.summary.partial_45.both.log10_MU.max | precision: 3 }}$ |
 
-The measured angle is $0.23122(4)$. The second and third rows miss it. So one light component alone does not work, unless something else compensates for it. In the last two rows $M_U$ is below $10^{16}\;\mathrm{GeV}$. Whether proton decay allows this is not examined here.
+The measured angle is $0.23129(4)$. The second and third rows miss it. So one light component alone does not work, unless something else compensates for it. In the last two rows $M_U$ is below $10^{16}\;\mathrm{GeV}$. Whether proton decay allows this is not examined here.
 
 *What stays open.*
 

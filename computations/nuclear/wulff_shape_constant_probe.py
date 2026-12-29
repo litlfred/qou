@@ -21,6 +21,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
 import mpmath as mp  # noqa: E402
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 
 import canted_isovector_rmf_2548_binding_collapse_probe as C  # noqa: E402
 import light_heavy_one_model_probe as base  # noqa: E402
@@ -59,7 +61,7 @@ def expand(a, e):
 
 
 def wulff_coeffs():
-    mp.mp.dps = 60
+    set_compute_dps(60)
     src = inspect.getsource(C._eval_closed_td_fcc_95dps).split("    s2_cnt: dict[int, int]")[0]
     src += "    return se_tot, se_inter, sf_tot, st_tot, sh_tot, so_tot\n"
     cns = dict(C.__dict__)
@@ -152,7 +154,7 @@ def main() -> int:
     wb.add_data("comparison_boundary_experimental", {"role": "experimental_comparison_target_only",
                                                      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"})
     for k, v in preds.items():
-        wb.add_assertion(k, 1 if v else 0, 1 if v else 0, 0, source="preregistered prediction; recorded as measured")
+        wb.add_assertion(k, "1" if v else "0", "1", "0", source="preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false")
     wb.save()
     print("wulff total coeffs", [mpx.nstr(x, 8) for x in tot], "holdout", mp.nstr(max(chk.values()), 3))
     for a, v in table.items():
