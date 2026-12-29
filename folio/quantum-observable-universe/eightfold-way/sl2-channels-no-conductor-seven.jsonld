@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sl2-channels-no-conductor-seven",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sl2-channels-no-conductor-seven",
+  "kind": "proposition",
+  "title": "No spin of the quantum group of sl2 carries the conductor-seven crossing spectrum on a three-dimensional hom space",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-conductor-seven-twist-spectrum"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/bakalovkirillov2001"
+  ],
+  "tags": [
+    "eightfold-way",
+    "braid-group",
+    "conductor",
+    "twist",
+    "quantum-group"
+  ],
+  "leanRef": "qou:MathlibExt.BraidThreeDimThree.not_seventh_of_consecutive",
+  "text": "sl2-channels-no-conductor-seven.md",
+  "provenance": "authored"
+}

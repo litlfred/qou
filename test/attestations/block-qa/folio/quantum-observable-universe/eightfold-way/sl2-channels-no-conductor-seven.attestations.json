@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/sl2-channels-no-conductor-seven",
+    "path": "folio/quantum-observable-universe/eightfold-way/sl2-channels-no-conductor-seven"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c3f13361dc84",
+          "ts": "bd1408c6fa0b",
+          "lean": "20ef5cf74e8a",
+          "lean_statement": "1d0f7b1bc1a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f2b286331569da0674aaea324c65d65c2dfbea8d",
+        "evidence": "Statement written from two_eq_zero_of_consecutive_seventh / not_seventh_of_consecutive (MathlibExt/BraidThreeDimThree/ConsecutiveChannels.lean), which match the italic ring statement exactly; the hom-space application is labelled classical and cited (Kassel 1995, Bakalov-Kirillov 2001), not formalised. An independent review agent checked the Lean against the statement, rederived the U_q(sl2) channel eigenvalue (-1)^(2a-j) q^(j(j+1)-2a(a+1)) and the SU(2)_k interval claim, and found 4 errors (Y must be simple; root-of-unity case must be the semisimple truncated category; and two in the audit: main does build the general quantum-group braiding in MathlibExt/QuantumCasimir, and the open cases were understated) plus minor items (order-independence, citation, title vs Lean scope); all fixed before this verdict. Lean compiles on v4.35, no sorry."
+      }
+    ]
+  }
+}

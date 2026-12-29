@@ -217,6 +217,8 @@ export default chapter({
         "odd-braid-rep-conductor-seven-proof",
         "conductor-seven-twist-spectrum",
         "conductor-seven-twist-spectrum-proof",
+        "sl2-channels-no-conductor-seven",
+        "sl2-channels-no-conductor-seven-proof",
         "integer-spin-rank-three-levels",
         "integer-spin-rank-three-levels-proof",
         "su2-level-four-local-modules",
