@@ -1348,6 +1348,7 @@ import MathlibExt.LineConfiguration
 import MathlibExt.LineHomology
 import MathlibExt.LineStabilizer
 import MathlibExt.ManyUnits
+import MathlibExt.CellSplit
 import MathlibExt.StableBlochMap
 import MathlibExt.StrandRootOfQ
 import MathlibExt.SuslinTheorem
