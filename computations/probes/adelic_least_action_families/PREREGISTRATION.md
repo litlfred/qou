@@ -45,3 +45,16 @@ Each (L, n) cell is reported as one of:
 
 A cell where all of F_L ties at one action is labelled "uninformative". No hypothesis is changed after
 the run.
+
+## Amendment 1 (2026-12-29, after the first run, before any run at L ≥ 9)
+
+The first run, L = 4..8, found no closure that SnapPy reports as hyperbolic, so no cell was scored and
+no action was compared against a selection. There is a reason in the 3-braid matrices. The positive
+3-braid σ₁^a σ₂^b closes to a connected sum T(2,a) # T(2,b), so a hyperbolic closure needs at least
+four syllables. With every exponent ≥ 2, the only such word at L ≤ 8 is σ₁²σ₂²σ₁²σ₂². Its image in
+SL₂(ℤ) has trace 2, so it is not pseudo-Anosov.
+
+The amendment changes two things and nothing else. Lengths L = 9, 10, 11 are added. A closure whose
+first triangulation is not positively oriented is retried on up to 5 randomised triangulations
+(`randomize()`) before it is called non-hyperbolic. V1, the places, the volume tolerance and the
+verdict labels are unchanged. The empty L ≤ 8 result is reported as it stands.
