@@ -1,5 +1,8 @@
 import ElectricalNetworks.ElectricalLieRankTwo
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The electrical Lie algebra of type `C₃` (Lam–Pylyavskyy, Lemma 5.6)
 
