@@ -111,3 +111,31 @@ Corpus check first; the route is already largely worked, and what it settles is 
 - **Reading:** the shortfall sits in `g`, the per-bond exchange energy, which is the same
   order-h⁰ bond gap the corpus records elsewhere (deuteron and ¹⁴N gaps). The slope stays
   not derived. Nothing is wired.
+
+## Addendum: what the bond energy g would have to be
+
+The preregistered test compared against the whole classical coefficient (23 MeV). That stands.
+The corpus, though, already derives half of the term: the kinetic part
+`a_kin = ε_F/3 = 11.6732 MeV` (scorecard row A16, #13387, `PauliKineticSymmetryShape.lean`).
+The other half, `a_kin·D(D+4)/A`, is in production as a **Reading** (a virial argument, owner card
+2026-12-11), not derived. The contact-graph bond sum is a candidate for exactly that second half.
+This is a secondary observation; the preregistered verdict is not revised.
+
+| target for the bond half | g needed (MeV) | g/α | g/κ |
+|---|---|---|---|
+| production virial Reading, 11.673 MeV on D²/A | 3.891 | 1.039 | 4.98 |
+| whole classical term, 23 MeV | 7.667 | 2.048 | 9.81 |
+
+(`a = g·k/4` with `k = 12`; `α = 3.744`, `κ = 2α ln q₀ = 0.7813` MeV.)
+
+So the shortfall is a statement about the size of one bond's exchange energy. Under the log
+readout `B = −α ln μ`, the two exchange channels of one bond would have to differ by about
+**one unit of `ln μ`** (`g ≈ α`). The ruled bond letter differs by `2 ln q₀ ≈ 0.209` (giving κ), and
+its isospin projection is of order h³ (bean qou-jlyg, issue #11077). This is the corpus's
+"gap A", an order-h⁰ channel difference, also seen in the deuteron and ¹⁴N gaps.
+
+**`g ≈ α` is a target, not a result.** It fits suspiciously well, and nothing in the corpus
+derives an order-1 log ratio between exchange channels. Choosing a bond letter because it gives
+`ln μ ≈ 1` would be selection against the target. What a derivation needs is a reason, from the
+braid word, for an order-h⁰ difference between the symmetric and antisymmetric channels of one
+contact.
