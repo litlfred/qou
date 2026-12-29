@@ -21,4 +21,4 @@ parent: qou-x2v3
 
 **Still chosen.** (1) The colour weight is a sum over the six orderings, not their average (the projector of the labelled mass trace). (2) hbar_q is read from the same crossing as that sum.
 
-**Next step.** Keep #21573 mergeable. It is stacked on #21562, so it merges after that one and then moves to `main`.
+**Next step.** #21573 was merged into the branch of #21562 on 2026-12-29, so it reaches `main` when #21562 does. Close this bean then.
