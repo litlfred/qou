@@ -49,12 +49,12 @@ def face1 : T3 k A →ₐ[k] T4 k A :=
 /-- `(id ⊗ Δ ⊗ id)`. -/
 def face2 : T3 k A →ₐ[k] T4 k A :=
   Algebra.TensorProduct.map
-    ((Algebra.TensorProduct.assoc k k A A A).symm.toAlgHom.comp
+    ((Algebra.TensorProduct.assoc k k k A A A).symm.toAlgHom.comp
       (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ)) (AlgHom.id k A)
 
 /-- `(id ⊗ id ⊗ Δ)`. -/
 def face3 : T3 k A →ₐ[k] T4 k A :=
-  (Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A).symm.toAlgHom.comp
+  (Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A).symm.toAlgHom.comp
     (Algebra.TensorProduct.map (AlgHom.id k (A ⊗[k] A)) D.Δ)
 
 /-- `x ⊗ 1`. -/
@@ -67,7 +67,7 @@ theorem face1_leg12 (x : A ⊗[k] A) :
   simp [face1, omit4, leg12, map_tmul, includeLeft_apply]
 
 theorem face2_leg12 (x : A ⊗[k] A) :
-    D.face2 (leg12 x) = omit4 ((Algebra.TensorProduct.assoc k k A A A).symm
+    D.face2 (leg12 x) = omit4 ((Algebra.TensorProduct.assoc k k k A A A).symm
       (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ x)) := by
   simp [face2, omit4, leg12, map_tmul, includeLeft_apply]
 
@@ -100,7 +100,7 @@ theorem face2_leg23 (x : A ⊗[k] A) :
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem face3_leg23 (x : A ⊗[k] A) :
-    D.face3 (leg23 x) = omit1 ((Algebra.TensorProduct.assoc k k A A A).symm
+    D.face3 (leg23 x) = omit1 ((Algebra.TensorProduct.assoc k k k A A A).symm
       (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ x)) := by
   induction x using TensorProduct.induction_on with
   | zero => simp

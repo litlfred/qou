@@ -158,7 +158,7 @@ theorem TurnSection.TubeFrame.exists_form [Countable Γ] {D : Set (Fin 3 → ℝ
       refine Finset.sum_congr rfl fun i _ => ?_
       have a := (hηc p hpO.2.1).mul (w2 p hpO i)
       have b := (contDiffAt_const (c := (1 : ℂ)) |>.sub (hηc p hpO.2.1)).mul (w2 p hpO i)
-      have c := fderiv_fun_add (a.differentiableAt le_rfl) (b.differentiableAt le_rfl)
+      have c := fderiv_fun_add (a.differentiableAt one_ne_zero) (b.differentiableAt one_ne_zero)
       rw [← ContinuousLinearMap.add_apply, ← c]
       congr 2
       funext q; ring

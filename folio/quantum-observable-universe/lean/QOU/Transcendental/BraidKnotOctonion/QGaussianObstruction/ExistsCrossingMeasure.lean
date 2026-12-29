@@ -35,7 +35,7 @@ theorem exists_probability_crossingMoment {q : ℝ} (hq : 1 < q) :
     norm_num
   have hX : Continuous fun ξ : ℝ => (exp ξ - exp (-ξ)) / s := by fun_prop
   refine ⟨(twoGaussians v).map fun ξ => (exp ξ - exp (-ξ)) / s,
-    Measure.isProbabilityMeasure_map hX.aemeasurable, fun N => ?_⟩
+    inferInstance, fun N => ?_⟩
   have hexp : (fun ξ : ℝ => ((exp ξ - exp (-ξ)) / s) ^ N) = fun ξ =>
       ∑ f ∈ involutions N, q ^ (crossings f).card *
         ((s ^ (opens f).card)⁻¹ * scaledHermite (exp (4 * v)) (exp ξ - exp (-ξ)) (opens f).card) := by

@@ -2,6 +2,9 @@ import QOU.PreTranscription.T0FiniteOrbitPower
 import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.MassTheory.BranchStabiliserFiniteOrder — a Möbius map preserving three points has finite order
 

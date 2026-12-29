@@ -1,3 +1,4 @@
+import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.HasDerivAtLob
 import QOU.Transcendental.MassTheory.LobBarrier.TendstoNegLogTwoSinAtTop
 
 /-!

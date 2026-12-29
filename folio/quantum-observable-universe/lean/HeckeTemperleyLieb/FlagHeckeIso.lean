@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.FlagOperators
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The homomorphism from the Hecke algebra to the operators on maximal chains
 
@@ -34,7 +37,7 @@ theorem prod_flagOp {q : ℕ} (hq : HasOrder Λ q) (u : List (Fin n)) (hu : u.le
     have h1 := ninv_mul_adjT_le v i
     have h2 : ninv v ≤ u.length := ninv_le_length u
     have h3 : v i.castSucc < v i.succ := by
-      refine lt_of_le_of_ne (not_lt.1 fun hlt => ?_) (v.injective.ne (Fin.castSucc_lt_succ i).ne)
+      refine lt_of_le_of_ne (not_lt.1 fun hlt => ?_) (v.injective.ne (Fin.castSucc_lt_succ (i := i)).ne)
       have h4 := ninv_mul_adjT_of_lt (v * adjT i) i (by
         rw [Perm.mul_apply, Perm.mul_apply, adjT, swap_apply_left, swap_apply_right]; exact hlt)
       rw [mul_adjT_mul] at h4
@@ -42,7 +45,7 @@ theorem prod_flagOp {q : ℕ} (hq : HasOrder Λ q) (u : List (Fin n)) (hu : u.le
     rw [ih (by omega), posOp_mul_of_asc R hq h3]
 
 theorem flagOp_eq {q : ℕ} (hq : HasOrder Λ q) (i : Fin n) : flagOp (Λ := Λ) R i = posOp R (adjT i) := by
-  have h := posOp_mul_of_asc (Λ := Λ) R hq (w := 1) (i := i) (Fin.castSucc_lt_succ i)
+  have h := posOp_mul_of_asc (Λ := Λ) R hq (w := 1) (i := i) (Fin.castSucc_lt_succ (i := i))
   rwa [posOp_one, one_mul, one_mul] at h
 
 theorem adjT_val (i : Fin n) (x : Fin (n + 1)) :
@@ -74,11 +77,11 @@ theorem flagOp_mul_mul {q : ℕ} (hq : HasOrder Λ q) {a b : Fin n} (h : (b : �
 theorem adjT_braid {a b : Fin n} (h : (b : ℕ) = a + 1) :
     adjT a * adjT b * adjT a = adjT b * adjT a * adjT b := by
   have e : b.castSucc = a.succ := Fin.ext h
-  have h1 : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ a).ne
+  have h1 : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ (i := a)).ne
   have h2 : a.castSucc ≠ b.succ := fun e => by
     have := congrArg Fin.val e
     rw [Fin.coe_castSucc, Fin.val_succ] at this; omega
-  have h3 : b.succ ≠ a.succ := e ▸ (Fin.castSucc_lt_succ b).ne'
+  have h3 : b.succ ≠ a.succ := e ▸ (Fin.castSucc_lt_succ (i := b)).ne'
   rw [adjT, adjT, e, swap_mul_swap_mul_swap h1 h2, swap_comm a.castSucc, swap_comm a.succ b.succ,
     swap_mul_swap_mul_swap h3 h2.symm, swap_comm]
 

@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.Subdivision.ChainsMapToSing
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Subdivision: `chains_map_gen`
 

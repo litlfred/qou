@@ -34,7 +34,7 @@ theorem one_le_norm_mul_house {K : Type*} [Field K] [NumberField K] (σ : K →+
     infer_instance
   rw [← mul_prod_erase univ _ (mem_univ τ)] at h1
   refine h1.trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))
-  refine (prod_le_prod (fun _ _ => norm_nonneg _) fun φ _ => hh φ).trans (le_of_eq ?_)
+  refine (prod_le_prod₀ (fun _ _ => norm_nonneg _) fun φ _ => hh φ).trans (le_of_eq ?_)
   rw [prod_const, card_erase_of_mem (mem_univ τ), card_univ, AlgHom.card]
 
 end MathlibExt.GelfondSchneider

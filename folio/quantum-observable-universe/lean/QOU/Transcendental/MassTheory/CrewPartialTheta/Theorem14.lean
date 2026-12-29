@@ -43,7 +43,7 @@ theorem median_torus_knot (hst : s.Coprime t) (hn : 0 < n) (hn' : n < s) (hm : 0
     ∀ α : ℚ, α ≠ 0 → ∃ V : ℂ, HasRadialLimit S (-1 / (2 * π * I * α)) V ∧
       ∀ δ : ℝ, 0 < δ → Tendsto (fun u => pts 1 0 (4 * s * t) (chi ℂ s t n m) (α + u))
         (𝓝[sector δ] 0) (𝓝 V) := by
-  have h := evenPeriodic_chi (fun _ => (self_eq_neg ℂ ℂ).1) hst hn hn' hm hm'
+  have h := evenPeriodic_chi (fun (x : ℂ) => (self_eq_neg (a := x)).1) hst hn hn' hm hm'
   have hb : 0 < 4 * s * t := by have := h.pos; nlinarith
   refine ⟨fun x => partialTheta (chi ℂ s t n m) (toUpper (4 * s * t) x),
     fun x hx => h.isMedianResummation hb hx, fun α hα => ?_⟩

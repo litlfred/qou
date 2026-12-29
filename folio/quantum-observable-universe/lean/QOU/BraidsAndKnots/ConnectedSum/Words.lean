@@ -5,6 +5,9 @@ Released under Apache 2.0 license.
 import QOU.BraidsAndKnots.ConnectedSum.Juxtapose
 import QOU.BraidsAndKnots.ConnectedSum.WordPad
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -114,7 +117,7 @@ theorem juxt_jointBraid : Juxt (jointBraid w₁ w₂) (padBraid w₁ (2 * w₁.l
   -- the positions during the first word
   have A : ∀ p, ∀ j ≤ 2 * w₁.length + 1, (jointBraid w₁ w₂).posn p j = wordPos (wordL b w₁) p j := by
     intro p j hj
-    rw [jointBraid, posn_std (fun p j => wordPos (splitWord w₁ w₂) p (jointIdx w₁ j)) _ _ _ _ _ (by omega)]
+    erw [jointBraid, posn_std (fun p j => wordPos (splitWord w₁ w₂) p (jointIdx w₁ j)) _ _ _ _ _ (by omega)]
     have hl : (wordL b w₁).length = w₁.length := shiftWord_length w₁
     have e : ∀ i ≤ 2 * w₁.length, wordPos (splitWord w₁ w₂) p i = wordPos (wordL b w₁) p i :=
       fun i hi => by
@@ -134,7 +137,7 @@ theorem juxt_jointBraid : Juxt (jointBraid w₁ w₂) (padBraid w₁ (2 * w₁.l
         2 * (wordL b w₁).length + 2 * ([] : BraidWord (k + b + 1)).length + j := by
       rw [jointIdx, if_neg (by omega), hl]; simp
     rw [e]
-    simpa [endPerm, prefixPerm] using wordPos_suffix (wordL b w₁) [] (wordR k w₂) p j
+    simpa [endPerm, prefixPerm, splitWord] using wordPos_suffix (wordL b w₁) [] (wordR k w₂) p j
   have o₁ : ∀ p : Fin (k + b + 1), k < p.val → OffBlock (k + 1) 0 p := fun p hp => Or.inr hp
   have o₂ : ∀ p : Fin (k + b + 1), p.val < k → OffBlock (b + 1) k p := fun p hp => Or.inl hp
   constructor

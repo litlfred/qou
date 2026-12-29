@@ -30,8 +30,8 @@ open MathlibExt.Electrical Finset
 /-- The vertex graph `Γ` of the Bring map. -/
 def bringGraph : SimpleGraph (Fin 30) where
   Adj i j := Electrical.cZ i j ≠ 0
-  symm i j h := (Electrical.cZ_symm j i).trans_ne h
-  loopless _ h := h (if_pos rfl)
+  symm := ⟨fun i j h => (Electrical.cZ_symm j i).trans_ne h⟩
+  loopless := ⟨fun _ h => h (if_pos rfl)⟩
 
 instance : DecidableRel bringGraph.Adj := fun i j => inferInstanceAs (Decidable (Electrical.cZ i j ≠ 0))
 
@@ -76,8 +76,8 @@ theorem shared_self : ∀ i : Fin 24, shared i i = 0 := by decide +kernel
 /-- The graph `Γ*` of the dual map: two pentagons are adjacent when they share an edge. -/
 def bringDualGraph : SimpleGraph (Fin 24) where
   Adj i j := shared i j ≠ 0
-  symm i j h := (shared_symm j i).trans_ne h
-  loopless i h := h (shared_self i)
+  symm := ⟨fun i j h => (shared_symm j i).trans_ne h⟩
+  loopless := ⟨fun i h => h (shared_self i)⟩
 
 instance : DecidableRel bringDualGraph.Adj := fun i j => inferInstanceAs (Decidable (shared i j ≠ 0))
 

@@ -21,8 +21,10 @@ theorem exists_int_coordinates {V : Type*} [AddCommGroup V] [IsAddTorsionFree V]
       (∀ k, v k = ∑ a, c k a • e a) ∧ ∀ n : Fin r → ℤ, ∑ a, n a • e a = 0 → n = 0 := by
   let S : Submodule ℤ V := Submodule.span ℤ (Set.range v)
   haveI : Module.Finite ℤ S := Module.Finite.span_of_finite ℤ (Set.finite_range v)
-  haveI : NoZeroSMulDivisors ℤ V := IsAddTorsionFree.to_noZeroSMulDivisors_int
-  haveI : NoZeroSMulDivisors ℤ S := S.noZeroSMulDivisors
+  haveI : HasUniqueDiv V := ⟨fun _ hn a b hab =>
+    IsAddTorsionFree.eq_of_nsmul_eq_nsmul_of_addCommute hn (AddCommute.all a b) hab⟩
+  haveI : Module.IsTorsionFree ℤ S :=
+    S.injective_subtype.moduleIsTorsionFree _ fun _ _ => rfl
   haveI : Module.Free ℤ S := Module.free_of_finite_type_torsion_free'
   let b := (Module.Free.chooseBasis ℤ S).reindex (Fintype.equivFin _)
   have hv : ∀ k, v k ∈ S := fun k => Submodule.subset_span ⟨k, rfl⟩

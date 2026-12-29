@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.WenzlWeightVanishing
 import BraidKnotOctonion.ColLenRowLensBridge
 import BraidKnotOctonion.SYTHookFormulaBetaProd
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Carrier bridge: List `schurElement` ↔ YoungDiagram `schurPrincipal`
 
@@ -67,17 +70,17 @@ theorem content_eq_cellContent (i j : ℕ) :
 `i`-th list entry (`0` past the end) — `(ofRowLens lam hl).rowLen i = (lam[i]?).getD 0`.
 For `i` in range this is Mathlib's `rowLen_ofRowLens`; past the end both sides are
 `0` (no cell `(i, 0)` exists, so the row length vanishes). -/
-theorem rowLen_ofRowLens_getD (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (i : ℕ) :
-    (YoungDiagram.ofRowLens lam hl).rowLen i = (lam[i]?).getD 0 := by
+theorem rowLen_ofRowLens_getD (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (i : ℕ) :
+    (YoungDiagram.ofRowLens lam hl.sortedGE).rowLen i = (lam[i]?).getD 0 := by
   by_cases h : i < lam.length
-  · have hr := YoungDiagram.rowLen_ofRowLens (w := lam) (hw := hl) ⟨i, h⟩
+  · have hr := YoungDiagram.rowLen_ofRowLens (w := lam) (hw := hl.sortedGE) ⟨i, h⟩
     rw [List.getElem?_eq_getElem h]
     simpa using hr
   · push_neg at h
     rw [List.getElem?_eq_none h, Option.getD_none]
     by_contra hne
-    have hpos : 0 < (YoungDiagram.ofRowLens lam hl).rowLen i := Nat.pos_of_ne_zero hne
-    have hmem : (i, 0) ∈ YoungDiagram.ofRowLens lam hl :=
+    have hpos : 0 < (YoungDiagram.ofRowLens lam hl.sortedGE).rowLen i := Nat.pos_of_ne_zero hne
+    have hmem : (i, 0) ∈ YoungDiagram.ofRowLens lam hl.sortedGE :=
       YoungDiagram.mem_iff_lt_rowLen.mpr hpos
     rw [YoungDiagram.mem_ofRowLens] at hmem
     obtain ⟨hlt, _⟩ := hmem
@@ -115,12 +118,12 @@ theorem schurElement_eq_finset_prod (Q X : ℝ) (lam : Partition) :
 /-- **Cells of `ofRowLens` as a disjoint union of rows.** Each row `i < length`
 contributes `{i} ×ˢ range(rowLenᵢ)`, and by `rowLen_ofRowLens_getD` the row
 length is `(lam[i]?).getD 0`. -/
-theorem cells_ofRowLens_eq_biUnion (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) :
-    (YoungDiagram.ofRowLens lam hl).cells
+theorem cells_ofRowLens_eq_biUnion (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) :
+    (YoungDiagram.ofRowLens lam hl.sortedGE).cells
       = (Finset.range lam.length).biUnion
           (fun i => {i} ×ˢ Finset.range ((lam[i]?).getD 0)) := by
   ext ⟨a, b⟩
-  rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen, rowLen_ofRowLens_getD]
+  rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen, rowLen_ofRowLens_getD lam hl]
   simp only [Finset.mem_biUnion, Finset.mem_range, Finset.mem_product,
     Finset.mem_singleton]
   constructor
@@ -137,11 +140,11 @@ theorem cells_ofRowLens_eq_biUnion (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)
 equals the row-by-row double product over `range (length)` and
 `range ((lam[i]?).getD 0)`. -/
 theorem prod_cells_ofRowLens {M : Type*} [CommMonoid M]
-    (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (g : ℕ × ℕ → M) :
-    ∏ x ∈ (YoungDiagram.ofRowLens lam hl).cells, g x
+    (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (g : ℕ × ℕ → M) :
+    ∏ x ∈ (YoungDiagram.ofRowLens lam hl.sortedGE).cells, g x
       = ∏ i ∈ Finset.range lam.length,
           ∏ j ∈ Finset.range ((lam[i]?).getD 0), g (i, j) := by
-  rw [cells_ofRowLens_eq_biUnion]
+  rw [cells_ofRowLens_eq_biUnion lam hl]
   have hdisj : (↑(Finset.range lam.length) : Set ℕ).PairwiseDisjoint
       (fun i => ({i} ×ˢ Finset.range ((lam[i]?).getD 0)) : ℕ → Finset (ℕ × ℕ)) := by
     intro i _ i' _ hii
@@ -169,10 +172,10 @@ theorem list_range_foldl_add {M : Type*} [AddCommMonoid M] (n : ℕ) (f : ℕ �
 /-- **`nPart` match (B4).** `nPart (ofRowLens lam hl) = nLambda lam`. Reindex
 `∑ x ∈ cells, x.1` by rows: each row `i` contributes `∑_{j} i = i·(row length)`,
 and the total is `nLambda`'s `∑ i · λᵢ`. -/
-theorem nPart_ofRowLens_eq_nLambda (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) :
-    QOU.QBeta.WenzlWeight.nPart (YoungDiagram.ofRowLens lam hl) = nLambda lam := by
+theorem nPart_ofRowLens_eq_nLambda (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) :
+    QOU.QBeta.WenzlWeight.nPart (YoungDiagram.ofRowLens lam hl.sortedGE) = nLambda lam := by
   unfold QOU.QBeta.WenzlWeight.nPart
-  rw [cells_ofRowLens_eq_biUnion]
+  rw [cells_ofRowLens_eq_biUnion lam hl]
   have hdisj : (↑(Finset.range lam.length) : Set ℕ).PairwiseDisjoint
       (fun i => ({i} ×ˢ Finset.range ((lam[i]?).getD 0)) : ℕ → Finset (ℕ × ℕ)) := by
     intro i _ i' _ hii
@@ -206,15 +209,15 @@ by `prod_cells_ofRowLens`, the content match (numerator, via
 `hhook` — i.e. `hook_ofRowLens_eq_hookLength` (B3, the sorted-list leg-length
 identity). -/
 theorem schurElement_eq_schurPrincipal_of_hook (r : ℕ) (Q : ℝ) (hQ0 : Q ≠ 0)
-    (lam : List ℕ) (hl : lam.Sorted (· ≥ ·))
+    (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·))
     (hhook : ∀ i j, j < (lam[i]?).getD 0 →
-      QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl) (i, j)
+      QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl.sortedGE) (i, j)
         = Partition.hookLength lam i j) :
     schurElement Q (Q ^ r) lam
-      = QOU.QBeta.WenzlWeight.schurPrincipal r Q (YoungDiagram.ofRowLens lam hl) := by
+      = QOU.QBeta.WenzlWeight.schurPrincipal r Q (YoungDiagram.ofRowLens lam hl.sortedGE) := by
   rw [schurElement_eq_finset_prod]
   rw [QOU.QBeta.WenzlWeight.schurPrincipal_def]
-  rw [prod_cells_ofRowLens, nPart_ofRowLens_eq_nLambda]
+  rw [prod_cells_ofRowLens lam hl, nPart_ofRowLens_eq_nLambda lam hl]
   congr 1
   apply Finset.prod_congr rfl
   intro i _
@@ -237,9 +240,9 @@ length is identified with the corpus list column length by
 leg identity `colLen l j = (i+1) + cnt (l.drop (i+1)) j`
 (`QOU.Mathlib.SYTBeta.colLen_eq_succ_add_cnt_drop`) supplies exactly the
 `hookLength` leg count `((lam.drop (i+1)).filter (· > j)).length`. -/
-theorem hook_ofRowLens_eq_hookLength (lam : List ℕ) (hl : lam.Sorted (· ≥ ·))
+theorem hook_ofRowLens_eq_hookLength (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·))
     (hpos : ∀ x ∈ lam, 0 < x) (i j : ℕ) (hj : j < (lam[i]?).getD 0) :
-    QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl) (i, j)
+    QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl.sortedGE) (i, j)
       = Partition.hookLength lam i j := by
   have hi : i < lam.length := by
     by_contra h
@@ -250,9 +253,9 @@ theorem hook_ofRowLens_eq_hookLength (lam : List ℕ) (hl : lam.Sorted (· ≥ �
     rw [List.getElem?_eq_getElem hi, Option.getD_some]
   have hjlt : j < lam[i] := hget ▸ hj
   have hjd : j < lam.getD i 0 := by rw [List.getD_eq_getElem?_getD]; exact hj
-  have hrow : (YoungDiagram.ofRowLens lam hl).rowLen i = (lam[i]?).getD 0 :=
+  have hrow : (YoungDiagram.ofRowLens lam hl.sortedGE).rowLen i = (lam[i]?).getD 0 :=
     rowLen_ofRowLens_getD lam hl i
-  have hcol : (YoungDiagram.ofRowLens lam hl).colLen j
+  have hcol : (YoungDiagram.ofRowLens lam hl.sortedGE).colLen j
       = (i + 1) + QOU.Mathlib.SYTBeta.cnt (lam.drop (i + 1)) j := by
     rw [← QOU.Mathlib.colLen_rowLens, YoungDiagram.rowLens_ofRowLens_eq_self hpos]
     exact QOU.Mathlib.SYTBeta.colLen_eq_succ_add_cnt_drop lam hl i j hi hjd
@@ -277,9 +280,9 @@ general Macdonald hook telescope is proved on the YoungDiagram carrier
 (`QOU.SchurWeyl.sum_dim_wenzlWeight_eq_one`), and this equality transports it to
 the List carrier. -/
 theorem schurElement_eq_schurPrincipal (r : ℕ) (Q : ℝ) (hQ0 : Q ≠ 0)
-    (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
+    (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
     schurElement Q (Q ^ r) lam
-      = QOU.QBeta.WenzlWeight.schurPrincipal r Q (YoungDiagram.ofRowLens lam hl) :=
+      = QOU.QBeta.WenzlWeight.schurPrincipal r Q (YoungDiagram.ofRowLens lam hl.sortedGE) :=
   schurElement_eq_schurPrincipal_of_hook r Q hQ0 lam hl
     (fun i j hj => hook_ofRowLens_eq_hookLength lam hl hpos i j hj)
 

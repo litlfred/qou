@@ -55,7 +55,7 @@ theorem hahnExtonSeries_convergesTo {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
         ≤ Q ^ (j + 1) * |y| / ((1 - Q) * (1 - a)) :=
           div_le_div_of_nonneg_left (by positivity) hden_pos hden_le
       _ ≤ 1 / 2 := by rw [div_le_iff₀ hden_pos]; linarith
-  simp only
+  try simp only
   rw [hstep, abs_mul, abs_div, abs_neg, abs_mul, abs_of_pos (pow_pos hQ0 _),
     abs_of_pos (lt_of_lt_of_le hden_pos hden_le)]
   calc Q ^ (j + 1) * |y| / ((1 - Q ^ (j + 1)) * (1 - a * Q ^ j)) *

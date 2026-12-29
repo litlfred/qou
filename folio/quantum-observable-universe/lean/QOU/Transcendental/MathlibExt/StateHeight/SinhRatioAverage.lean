@@ -48,7 +48,7 @@ theorem sinh_ratio_average {z : ℂ} (hz : |z.re| < 1) {φ : ℝ → ℂ} (hφ :
       gcongr
   constructor
   · have := I.integral_prod_left
-    simpa only [intervalIntegral.integral_of_le zero_le_one] using this
+    simp only [intervalIntegral.integral_of_le (zero_le_one' ℝ)]; exact this
   · simp only [intervalIntegral.integral_of_le (zero_le_one' ℝ)]
     rw [integral_integral_swap I]
     refine setIntegral_congr_fun measurableSet_Ioc fun t ht => ?_

@@ -35,8 +35,11 @@ lemma integral_line_parts {F G g : R3 → ℝ} {N : Set R3} (i : Fin 3)
   have ea : ∀ (s r : ℝ) y, e (s, y) + r • v = e (s + r, y) := fun s r y => by
     funext j
     refine Fin.succAboveCases i ?_ (fun j => ?_) j
-    · simp [e, v, ax, MeasurableEquiv.piFinSuccAbove]
-    · simp [e, v, ax, MeasurableEquiv.piFinSuccAbove]
+    · change Fin.insertNth (α := fun _ => ℝ) i s y i + r * v i = Fin.insertNth (α := fun _ => ℝ) i (s + r) y i
+      simp [v, ax]
+    · change Fin.insertNth (α := fun _ => ℝ) i s y (i.succAbove j) + r * v (i.succAbove j) =
+        Fin.insertNth (α := fun _ => ℝ) i (s + r) y (i.succAbove j)
+      simp [v, ax]
   rw [← sub_eq_zero, sub_neg_eq_add, ← integral_add h1 h2, ← he.integral_comp' _]
   have i1 := he.integrable_comp_emb e.measurableEmbedding |>.2 h1
   have i2 := he.integrable_comp_emb e.measurableEmbedding |>.2 h2
@@ -63,11 +66,11 @@ lemma integral_line_parts {F G g : R3 → ℝ} {N : Set R3} (i : Fin 3)
       simpa using (((hasDerivAt_id s).sub_const s).smul_const v).const_add (e (s, y))
     have h := HasFDerivAt.comp_hasDerivAt (f := fun r : ℝ => e (s, y) + (r - s) • v) (l := g) s
       (l' := fderiv ℝ g (e (s, y)))
-      (by simpa using ((hg.differentiable le_rfl) (e (s, y))).hasFDerivAt) h0
+      (by simpa using ((hg.differentiable one_ne_zero) (e (s, y))).hasFDerivAt) h0
     refine h.congr_of_eventuallyEq (Eventually.of_forall fun r => ?_)
     change _ = g (e (s, y) + (r - s) • v)
     rw [ea, add_sub_cancel]
-  have key := integral_mul_deriv_eq_deriv_mul_of_integrable d1 d2 j2 j1 j3
+  have key := integral_mul_deriv_eq_deriv_mul_of_integrable (fun s _ => d1 s) (fun s _ => d2 s) j2 j1 j3
   refine (integral_add j1 j2).trans ?_
   simp only [Function.comp_apply] at key ⊢
   exact (congrArg _ key).trans (add_neg_cancel _)

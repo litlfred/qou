@@ -43,7 +43,7 @@ theorem kron_const_closed (hq0 : q ≠ 0) (hq : ‖q‖ < 1) {A : ℂ} (h1 : ‖
   have n1 : ‖(s : ℂ) * A‖ = s := by rw [norm_mul, norm_ofReal_pos hs0, h, mul_one]
   have n2 : (s : ℂ) * A ≠ 1 := fun e => by rw [e, norm_one] at n1; exact hs.2.ne n1.symm
   have n3 : (s : ℂ) * A ≠ 0 := mul_ne_zero (by exact_mod_cast hs0.ne') hA0
-  simp only [Function.comp]
+  simp only [Function.comp, Pi.mul_apply]
   rw [← kroneckerCoeff_zero_eq hq0 hq n3 (annulus_den hq0 hq (by rw [n1]; exact hs.1) (by rw [n1]; exact hs.2.le) n2)]
   exact (kron_const_open hq0 hq (by rw [n1]; exact hs.1) (by rw [n1]; exact hs.2)).symm
 

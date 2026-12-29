@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 
 /-!
@@ -25,15 +26,20 @@ variable {R : Type*} [CommRing R]
 /-- The coproduct of `R[T;T⁻¹]`. -/
 noncomputable abbrev Δ : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹] ⊗[R] R[T;T⁻¹] := Coalgebra.comul
 
+/-- The coefficient of `T a`, as a linear map. -/
+noncomputable def coeffAt (a : ℤ) : R[T;T⁻¹] →ₗ[R] R :=
+  Finsupp.lapply a ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv R).toLinearMap
+
 /-- The coefficient of `T a ⊗ T b`. -/
 noncomputable def coeff₂ (a b : ℤ) : R[T;T⁻¹] ⊗[R] R[T;T⁻¹] →ₗ[R] R :=
-  LinearMap.mul' R R ∘ₗ TensorProduct.map (Finsupp.lapply a) (Finsupp.lapply b)
+  LinearMap.mul' R R ∘ₗ TensorProduct.map (coeffAt a) (coeffAt b)
 
-theorem coeff₂_tmul (a b : ℤ) (p r : R[T;T⁻¹]) : coeff₂ a b (p ⊗ₜ r) = p a * r b := rfl
+theorem coeff₂_tmul (a b : ℤ) (p r : R[T;T⁻¹]) : coeff₂ a b (p ⊗ₜ r) = p.coeff a * r.coeff b := rfl
 
-theorem T_apply (n a : ℤ) : (T n : R[T;T⁻¹]) a = if n = a then 1 else 0 := Finsupp.single_apply
+theorem T_apply (n a : ℤ) : (T n : R[T;T⁻¹]).coeff a = if n = a then 1 else 0 :=
+  Finsupp.single_apply
 
-theorem coeff₂_comul (a b : ℤ) (p : R[T;T⁻¹]) : coeff₂ a b (Δ p) = if a = b then p a else 0 := by
+theorem coeff₂_comul (a b : ℤ) (p : R[T;T⁻¹]) : coeff₂ a b (Δ p) = if a = b then p.coeff a else 0 := by
   induction p using LaurentPolynomial.induction_on' with
   | add p q hp hq =>
     rw [map_add, map_add, hp, hq]
@@ -42,7 +48,7 @@ theorem coeff₂_comul (a b : ℤ) (p : R[T;T⁻¹]) : coeff₂ a b (Δ p) = if 
     · exact add_zero 0
   | C_mul_T n c =>
     have h : (C c * T n : R[T;T⁻¹]) = c • T n := by rw [← smul_eq_C_mul]
-    have h' : (c • T n : R[T;T⁻¹]) a = c * (T n : R[T;T⁻¹]) a := rfl
+    have h' : (c • T n : R[T;T⁻¹]).coeff a = c * (T n : R[T;T⁻¹]).coeff a := rfl
     rw [h, map_smul, map_smul, Δ, comul_T, coeff₂_tmul, h', T_apply, T_apply, smul_eq_mul]
     by_cases hab : a = b
     · subst hab
@@ -54,17 +60,17 @@ theorem coeff₂_comul (a b : ℤ) (p : R[T;T⁻¹]) : coeff₂ a b (Δ p) = if 
 
 /-- The coefficients of an element with `Δ p = p ⊗ p` are orthogonal idempotents. -/
 theorem coeff_mul_coeff {p : R[T;T⁻¹]} (hp : Δ p = p ⊗ₜ p) (a b : ℤ) :
-    p a * p b = if a = b then p a else 0 := by
+    p.coeff a * p.coeff b = if a = b then p.coeff a else 0 := by
   rw [← coeff₂_comul, hp, coeff₂_tmul]
 
 theorem T_ne_zero [Nontrivial R] (k : ℤ) : (T k : R[T;T⁻¹]) ≠ 0 := fun h => by
-  have := congrArg (fun f : R[T;T⁻¹] => f k) h
+  have := congrArg (fun f : R[T;T⁻¹] => f.coeff k) h
   simp only [T_apply, if_pos] at this
   exact one_ne_zero this
 
 theorem T_injective [Nontrivial R] {k l : ℤ} (h : (T k : R[T;T⁻¹]) = T l) : k = l := by
   by_contra hkl
-  have := congrArg (fun f : R[T;T⁻¹] => f k) h
+  have := congrArg (fun f : R[T;T⁻¹] => f.coeff k) h
   simp only [T_apply, if_pos, if_neg (Ne.symm hkl)] at this
   exact one_ne_zero this
 
@@ -72,13 +78,13 @@ theorem T_injective [Nontrivial R] {k l : ℤ} (h : (T k : R[T;T⁻¹]) = T l) :
 the powers of `T`. -/
 theorem eq_T_of_comul_eq (hR : ∀ e : R, e * e = e → e = 0 ∨ e = 1) {p : R[T;T⁻¹]} (h0 : p ≠ 0)
     (hp : Δ p = p ⊗ₜ p) : ∃ k, p = T k := by
-  obtain ⟨k, hk⟩ : ∃ k, p k ≠ 0 := by
+  obtain ⟨k, hk⟩ : ∃ k, p.coeff k ≠ 0 := by
     by_contra h
     push_neg at h
-    exact h0 (Finsupp.ext h)
-  have hkk : p k = 1 := (hR _ (by simpa using coeff_mul_coeff hp k k)).resolve_left hk
-  refine ⟨k, Finsupp.ext fun a => ?_⟩
-  change p a = (T k : R[T;T⁻¹]) a
+    exact h0 (LaurentPolynomial.ext h)
+  have hkk : p.coeff k = 1 := (hR _ (by simpa using coeff_mul_coeff hp k k)).resolve_left hk
+  refine ⟨k, LaurentPolynomial.ext fun a => ?_⟩
+  change p.coeff a = (T k : R[T;T⁻¹]).coeff a
   rw [T_apply]
   split_ifs with h
   · rw [← h, hkk]
@@ -105,8 +111,8 @@ theorem twist_mul_twist {e : R} (he : e * e = e) (k l : ℤ) :
   simp only [twist, add_mul, mul_add, smul_mul_smul_comm, h3, h4, h5, he, zero_smul, add_zero,
     zero_add, mul_one, T_add]
 
-theorem twist_apply_zero (e : R) : (twist e 1) 0 = 1 - e := by
-  have h : (twist e 1) 0 = (1 - e) * (T 0 : R[T;T⁻¹]) 0 + e * (T 1 : R[T;T⁻¹]) 0 := by
+theorem twist_apply_zero (e : R) : (twist e 1).coeff 0 = 1 - e := by
+  have h : (twist e 1).coeff 0 = (1 - e) * (T 0 : R[T;T⁻¹]).coeff 0 + e * (T 1 : R[T;T⁻¹]).coeff 0 := by
     rw [T_zero]; rfl
   rw [h, T_apply, T_apply]
   simp
@@ -117,10 +123,10 @@ def IsEndo (φ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹]) : Prop :=
 
 /-- The algebra map `T ↦ u` for a unit `u`. -/
 noncomputable def ofUnit (u : R[T;T⁻¹]ˣ) : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹] :=
-  AddMonoidAlgebra.lift R ℤ _ ((Units.coeHom _).comp (zpowersHom _ u))
+  AddMonoidAlgebra.lift R _ ℤ ((Units.coeHom _).comp (zpowersHom _ u))
 
 theorem ofUnit_T (u : R[T;T⁻¹]ˣ) (n : ℤ) : ofUnit u (T n) = ((u ^ n : R[T;T⁻¹]ˣ) : R[T;T⁻¹]) := by
-  change AddMonoidAlgebra.lift R ℤ _ _ (AddMonoidAlgebra.single n 1) = _
+  change AddMonoidAlgebra.lift R _ ℤ _ (AddMonoidAlgebra.single n 1) = _
   rw [AddMonoidAlgebra.lift_single, one_smul]
   rfl
 
@@ -171,9 +177,9 @@ theorem apply_T {φ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹]} {k : ℤ} (hk : φ (T 1
 
 /-- The coefficients of `φ p` vanish outside the multiples of `k`. -/
 theorem coeff_eq_zero {φ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹]} {k : ℤ} (hk : φ (T 1) = T k) (p : R[T;T⁻¹])
-    {a : ℤ} (ha : ¬ k ∣ a) : φ p a = 0 := by
-  have h : (Finsupp.lapply a ∘ₗ φ.toLinearMap : R[T;T⁻¹] →ₗ[R] R) = 0 := linear_ext fun n => by
-    change φ (T n) a = 0
+    {a : ℤ} (ha : ¬ k ∣ a) : (φ p).coeff a = 0 := by
+  have h : (coeffAt a ∘ₗ φ.toLinearMap : R[T;T⁻¹] →ₗ[R] R) = 0 := linear_ext fun n => by
+    change (φ (T n)).coeff a = 0
     rw [apply_T hk, T_apply, if_neg]
     rintro rfl
     exact ha (dvd_mul_right k n)
@@ -270,7 +276,7 @@ theorem gm_endomorphisms (R : Type*) [CommRing R] [Nontrivial R] :
       rw [map_mul, h, zero_mul] at h2
       exact T_ne_zero (R := R) 0 (by rw [T_zero, ← h2])
     · rw [hφ, comul_twist he]
-    · have h := congrArg (fun f : R[T;T⁻¹] => f 0) (hφ.symm.trans hk)
+    · have h := congrArg (fun f : R[T;T⁻¹] => f.coeff 0) (hφ.symm.trans hk)
       simp only [twist_apply_zero, T_apply] at h
       split_ifs at h
       · exact h0 (by linear_combination -h)

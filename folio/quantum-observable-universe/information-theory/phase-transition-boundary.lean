@@ -44,7 +44,7 @@ abbrev R_q := ℝ
     Label: prop:phase-transition-boundary -/
 noncomputable def s3BoundaryAction {M : Type*} (sp : ArchimedeanAetherField M)
     (p : M) : R_q :=
-  let eta := operationalEntropy sp p
+  let eta := operationalEntropy (Units.mk0 (sp.field p) (sp.field_pos p).ne')
   let hbar := quantumPlanckConstant sp p
   -- Surface integral of adjoint connection wedged with *η_q over S²
   eta * hbar
@@ -69,7 +69,8 @@ theorem gasLiquidCriticalTemp_pos {M : Type*} (sp : ArchimedeanAetherField M)
   unfold gasLiquidCriticalTemp s3BoundaryAction
   apply div_pos
   · -- η_q · ℏ_q > 0 when q > 1
-    unfold operationalEntropy quantumPlanckConstant
+    rw [operationalEntropy_real]
+    unfold quantumPlanckConstant
     have hq_pos : (0 : R_q) < sp.field p := by linarith
     have h2q1 : 0 < 2 * sp.field p - 1 := by linarith
     have hq3 : 0 < sp.field p ^ 3 := by positivity

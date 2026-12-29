@@ -77,12 +77,12 @@ theorem legs_commute (χ ψ : A →ₗ[R] R) (a : A) :
   have hl : ∀ t : A ⊗[R] A, onFirst χ (TensorProduct.rid R A (ψ.lTensor A t)) =
       G (TensorProduct.assoc R A A A (Coalgebra.comul.rTensor A t)) := by
     intro t
-    refine TensorProduct.induction_on t (by simp) (fun x y => ?_) (fun s t hs ht => by
+    refine TensorProduct.inductionOn t (fun x y => ?_) (fun s t hs ht => by
       simp only [map_add, hs, ht])
     have : ∀ s : A ⊗[R] A, ψ y • TensorProduct.lid R A (χ.rTensor A s) =
         G (TensorProduct.assoc R A A A (s ⊗ₜ[R] y)) := by
       intro s
-      refine TensorProduct.induction_on s (by simp) (fun x z => ?_) (fun s t hs ht => by
+      refine TensorProduct.inductionOn s (fun x z => ?_) (fun s t hs ht => by
         simp only [map_add, smul_add, add_tmul, hs, ht])
       simp [G, smul_smul, mul_comm]
     have h := this (Coalgebra.comul x)
@@ -91,7 +91,7 @@ theorem legs_commute (χ ψ : A →ₗ[R] R) (a : A) :
   have hr : ∀ t : A ⊗[R] A, onSecond ψ (TensorProduct.lid R A (χ.rTensor A t)) =
       G (Coalgebra.comul.lTensor A t) := by
     intro t
-    refine TensorProduct.induction_on t (by simp) (fun x y => ?_) (fun s t hs ht => by
+    refine TensorProduct.inductionOn t (fun x y => ?_) (fun s t hs ht => by
       simp only [map_add, hs, ht])
     simp [G, onSecond]
   have h1 := hl (Coalgebra.comul a)

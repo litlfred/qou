@@ -29,7 +29,7 @@ theorem qhSeries_rel {w : SeriesParam ι} (h : SeriesOK w) (ht : ‖w.1‖ < 1) 
   have hsum := fun s => qhSeries_summable (shiftParam_ok h s) (norm_shiftParam_lt h ht s)
   have e1 : ∀ s, HasSum (fun k => ∏ l ∈ Finset.range (k + 1), termFactor (shiftParam w s) l) (qhSeries (shiftParam w s) - 1) := fun s => by
     have := (hasSum_nat_add_iff' 1).2 (hsum s).hasSum
-    simpa using this
+    simpa using! this
   have h1 := hasSum_sum (s := Finset.range (Fintype.card ι + 1)) fun s _ => (e1 s).mul_left ((prodPoly w.2.2.1).coeff s * w.2.2.2⁻¹ ^ s)
   have h2 := (hasSum_sum (s := Finset.range (Fintype.card ι + 1)) fun s _ => (hsum s).hasSum.mul_left ((prodPoly w.2.1).coeff s)).mul_left w.1
   refine h1.unique ?_
@@ -44,5 +44,6 @@ theorem qhSeries_rel {w : SeriesParam ι} (h : SeriesOK w) (ht : ‖w.1‖ < 1) 
   rw [Finset.sum_congr rfl fun s _ => e2 s, Finset.sum_congr rfl fun s _ => e3 s, ← Finset.sum_mul, ← Finset.sum_mul, ← prodPoly_eval_sum, ← prodPoly_eval_sum]
   rw [Finset.prod_range_succ, termFactor, Finset.prod_div_distrib]
   rw [← mul_assoc, mul_comm _ (∏ l ∈ Finset.range k, termFactor w l), mul_assoc, mul_left_comm _ w.1, mul_div_cancel₀ _ hb]; ring
+  rfl
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

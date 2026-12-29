@@ -135,7 +135,7 @@ theorem exists_crossing {Z : Type*} {ν M₁ M₂ M₃ : Fin 4 → Point (Fin 3)
     have a2 := a.nonneg 2
     rcases four s with rfl | rfl | rfl | rfl
     · have e := c2.2 a
-      dsimp only at e
+      (try dsimp only at e)
       rw [(face_coords a).2.2] at e
       change _ = Pillowcase.mk (trapMap (a.coord 2 + a.coord 1, a.coord 2 + 2 * a.coord 0 - a.coord 1)) at e
       refine (W1 _ _ (by dsimp only; linarith) (by dsimp only; linarith) (by dsimp only; linarith)
@@ -151,7 +151,7 @@ theorem exists_crossing {Z : Type*} {ν M₁ M₂ M₃ : Fin 4 → Point (Fin 3)
         (by change 2 * a.coord 2 + a.coord 0 + a.coord 1 + a.coord 1 ≤ 2; linarith) e, e]
       rfl
     · have e := c2.1 a
-      dsimp only at e
+      (try dsimp only at e)
       rw [(face_coords a).2.1] at e
       change _ = Pillowcase.mk (trapMap (0 + a.coord 1, 0 + 2 * a.coord 0 - a.coord 1)) at e
       refine (W1 _ _ (by dsimp only; linarith) (by dsimp only; linarith) (by dsimp only; linarith)

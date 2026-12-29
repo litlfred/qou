@@ -55,7 +55,7 @@ theorem two_mul_trace_sigma (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParamete
     2 * (SeminormalRep.seminormalRepOf q qi hqi hq2 n hN (Hecke.σ K q qi n i)).trace =
       (Fintype.card (StandardYoungTableau μ) : K) * (q - qi) := by
   rw [SeminormalRep.seminormalRepOf_σ]
-  have hq0 : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq0 : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinv : Ring.inverse q = qi := GenericParameter.inverse_eq_of_mul_eq_one hqi
   set k : ℕ := (i : ℕ) + 1 with hkdef
   have hk : k ∈ Set.Icc 1 μ.cells.card := ⟨by omega, by have := i.isLt; omega⟩

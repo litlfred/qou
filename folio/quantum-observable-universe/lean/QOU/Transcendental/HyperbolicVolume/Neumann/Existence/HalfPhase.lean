@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import QOU.Transcendental.HyperbolicVolume.Neumann.Existence.ContDiffCirc
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 

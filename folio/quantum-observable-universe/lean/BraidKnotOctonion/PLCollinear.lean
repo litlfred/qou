@@ -87,7 +87,7 @@ theorem segment_inter_segment_subset_of_mem_openSegment [NoZeroSMulDivisors 𝕜
     rw [sub_smul, sub_eq_zero]
     exact (add_left_cancel this).symm
   have hba : b - a ≠ 0 := sub_ne_zero.mpr (Ne.symm hab)
-  have hcoef : (1 - r) * β + r - s * β = 0 := (smul_eq_zero.mp key).resolve_right hba
+  have hcoef : (1 - r) * β + r - s * β = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero key).resolve_right hba
   have hr0 : r = 0 := by nlinarith
   subst hr0
   simp only [sub_zero, one_smul, zero_smul, add_zero] at hx

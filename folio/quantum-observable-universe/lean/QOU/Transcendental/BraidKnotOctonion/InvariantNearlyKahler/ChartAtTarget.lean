@@ -19,7 +19,11 @@ variable {G M : Type} [Group G] [TopologicalSpace M] [MulAction G M] (C : Charte
 
 theorem chartAt_target (x : C.Space) : (chartAt E6 x).target = C.φ.target := by
   change (C.chart _).target = _
-  simp [chart]
+  simp only [chart]
+  first
+    | rfl
+    | (simp [Homeomorph.transOpenPartialHomeomorph_eq_trans]; done)
+    | (ext; simp [Homeomorph.transOpenPartialHomeomorph, Equiv.transPartialEquiv])
 
 end ChartedAction
 

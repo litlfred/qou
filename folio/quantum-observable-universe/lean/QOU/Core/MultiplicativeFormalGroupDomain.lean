@@ -57,7 +57,7 @@ theorem abs_F_lt {x y r : K} (hx : |x| < r) (hy : |y| < r) : |F x y| < ρ r := b
     unfold F
     calc |x + y + x * y| ≤ |x + y| + |x * y| := abs_add_le _ _
       _ ≤ |x| + |y| + |x| * |y| := by
-        rw [abs_mul]; exact add_le_add_right (abs_add_le _ _) _
+        rw [abs_mul]; exact add_le_add_left (abs_add_le _ _) _
   have h2 : |x| + |y| + |x| * |y| < ρ r := by
     unfold ρ; nlinarith
   exact lt_of_le_of_lt h1 h2

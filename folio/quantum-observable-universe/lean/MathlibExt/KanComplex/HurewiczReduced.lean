@@ -34,7 +34,7 @@ commutative. -/
 noncomputable def tensorLift {A M : Type*} [AddCommGroup A] [AddCommGroup M] [Module k M]
     (g : A →+ M) : k ⊗[ℤ] A →ₗ[k] M :=
   { TensorProduct.liftAddHom
-      { toFun := fun r => (DistribMulAction.toAddMonoidHom M r).comp g
+      { toFun := fun r => (DistribSMul.toAddMonoidHom M r).comp g
         map_zero' := by ext; exact zero_smul k _
         map_add' := fun r s => by ext; exact add_smul r s _ }
       fun z r a => by

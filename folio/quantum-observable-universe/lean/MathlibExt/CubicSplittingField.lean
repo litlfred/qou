@@ -59,7 +59,7 @@ theorem finrank_splittingField_eq_six (hf : Irreducible f) (h3 : f.natDegree = 3
   have h3' : 3 ∣ finrank ℚ f.SplittingField := by
     rw [← hcard, ← h3]
     exact Gal.prime_degree_dvd_card hf (h3 ▸ Nat.prime_three)
-  haveI : Fact (f.Splits (algebraMap ℚ f.SplittingField)) := ⟨SplittingField.splits f⟩
+  haveI : Fact ((f.map (algebraMap ℚ f.SplittingField)).Splits) := ⟨SplittingField.splits f⟩
   have hle : finrank ℚ f.SplittingField ≤ 6 := by
     rw [← hcard]
     refine (Nat.card_le_card_of_injective _
@@ -71,9 +71,9 @@ theorem finrank_splittingField_eq_six (hf : Irreducible f) (h3 : f.natDegree = 3
 theorem galActionHom_bijective (hf : Irreducible f) (h3 : f.natDegree = 3)
     {δ : f.SplittingField} {d : ℚ} (hδ : δ ^ 2 = algebraMap ℚ f.SplittingField d)
     (hd : ¬ IsSquare d) :
-    haveI : Fact (f.Splits (algebraMap ℚ f.SplittingField)) := ⟨SplittingField.splits f⟩
+    haveI : Fact ((f.map (algebraMap ℚ f.SplittingField)).Splits) := ⟨SplittingField.splits f⟩
     Function.Bijective (Gal.galActionHom f f.SplittingField) := by
-  haveI : Fact (f.Splits (algebraMap ℚ f.SplittingField)) := ⟨SplittingField.splits f⟩
+  haveI : Fact ((f.map (algebraMap ℚ f.SplittingField)).Splits) := ⟨SplittingField.splits f⟩
   refine (Nat.bijective_iff_injective_and_card _).mpr
     ⟨Gal.galActionHom_injective f f.SplittingField, ?_⟩
   rw [Gal.card_of_separable hf.separable, finrank_splittingField_eq_six hf h3 hδ hd,
@@ -230,7 +230,7 @@ theorem sub_eq_mul_sqrt (hf : Irreducible f) (h3 : f.natDegree = 3)
     (hd : ¬ IsSquare d) {y₁ y₂ : f.SplittingField} (h₁ : aeval y₁ f = 0)
     (h₂ : aeval y₂ f = 0) (P : ℚ[X]) {c : ℚ}
     (hc : aeval y₁ P - aeval y₂ P = algebraMap ℚ f.SplittingField c * δ) : c = 0 := by
-  haveI : Fact (f.Splits (algebraMap ℚ f.SplittingField)) := ⟨SplittingField.splits f⟩
+  haveI : Fact ((f.map (algebraMap ℚ f.SplittingField)).Splits) := ⟨SplittingField.splits f⟩
   let e := Finite.equivFinOfCardEq (card_rootSet hf h3)
   let r₁ : f.rootSet f.SplittingField := ⟨y₁, mem_rootSet.mpr ⟨hf.ne_zero, h₁⟩⟩
   let r₂ : f.rootSet f.SplittingField := ⟨y₂, mem_rootSet.mpr ⟨hf.ne_zero, h₂⟩⟩

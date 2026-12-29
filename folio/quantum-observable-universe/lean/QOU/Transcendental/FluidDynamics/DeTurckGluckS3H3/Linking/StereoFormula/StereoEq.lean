@@ -21,6 +21,5 @@ lemma stereo_eq (p x : S3) : stereo p x = coordL p.v (flat p.v x.v) := by
   have hp : ‖-p.v‖ = 1 := by rw [norm_neg, p.norm_v]
   change _ = WithLp.ofLp (comp (-p.v) (flat p.v x.v))
   rw [flat_eq_frame, comp_frame hp]
-  rfl
 
 end QOU.FluidDynamics.S3

@@ -1,5 +1,5 @@
 import MathlibExt.QuantumSL2.TensorTower
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Finiteness.Nakayama
 import Mathlib.RingTheory.Finiteness.Prod
@@ -270,29 +270,23 @@ noncomputable def baseChange : TensorTower S (fun m => S ⊗[R] M m) where
   p₀ m := (T.p₀ m).baseChange S
   p₁ m := (T.p₁ m).baseChange S
   p₀_i₀ m x := by induction x with
-    | zero => simp
     | add x y hx hy => rw [map_add, map_add, hx, hy]
     | tmul s x => simp
   p₀_i₁ m x := by induction x with
-    | zero => simp
     | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
     | tmul s x => simp
   p₁_i₀ m x := by induction x with
-    | zero => simp
     | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
     | tmul s x => simp
   p₁_i₁ m x := by induction x with
-    | zero => simp
     | add x y hx hy => rw [map_add, map_add, hx, hy]
     | tmul s x => simp
   sum_eq m x := by induction x with
-    | zero => simp
     | add x y hx hy => conv_rhs => rw [← hx, ← hy]
                        simp only [map_add]; abel
     | tmul s x => simp [← TensorProduct.tmul_add, T.sum_eq]
   u := 1 ⊗ₜ T.u
   exists_smul x := by induction x with
-    | zero => exact ⟨0, by simp⟩
     | add x y hx hy =>
       obtain ⟨r, rfl⟩ := hx
       obtain ⟨s, rfl⟩ := hy
@@ -390,7 +384,10 @@ theorem exists_dual_of_rebase {c : Fin 2 × Fin 2 → R} (hc : IsUnit (c (0, 0) 
     rw [← cd, IsUnit.neg_iff] at hc
     exact isUnit_of_mul_isUnit_left hc
   obtain ⟨ψ, hψ⟩ := (T.rebase g h' gh hg).exists_dual_of_isotropic c1 c0 m 0
-  exact ⟨ψ, fun D D' => by simpa only [rebase_arcMap] using hψ D D'⟩
+  exact ⟨ψ, fun D D' => by
+    have h := hψ D D'
+    rw [rebase_arcMap] at h
+    exact h⟩
 
 /-- **Dual forms, if `c (1, 1)` is a unit.** After a root of a monic quadratic polynomial is adjoined there is an isotropic form.
 The new ring is free over `R`, with `1` in a basis, so the dual forms can be projected back to `R`. -/
@@ -409,7 +406,8 @@ theorem exists_dual_of_isUnit {c : Fin 2 × Fin 2 → R} (hc : IsUnit (c (0, 0) 
   let t : A := AdjoinRoot.root f
   have ht : t ^ 2 + (algebraMap R A (r * (c (0, 1) + c (1, 0))) * t + algebraMap R A (r * c (0, 0))) = 0 := by
     have := AdjoinRoot.eval₂_root f
-    simpa [f] using this
+    simp only [f, eval₂_add, eval₂_mul, eval₂_pow, eval₂_X, eval₂_C] at this
+    exact this
   let ρ : A →ₗ[R] R := (AdjoinRoot.powerBasis' hf).basis.coord ⟨0, by rw [AdjoinRoot.powerBasis'_dim, hn]; omega⟩
   have hρ : ρ 1 = 1 := by
     have e : (AdjoinRoot.powerBasis' hf).basis ⟨0, by rw [AdjoinRoot.powerBasis'_dim, hn]; omega⟩ = 1 := by

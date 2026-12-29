@@ -60,6 +60,10 @@ open CategoryTheory MonoidalCategory TensorProduct Module
 
 universe w
 
+-- Lean v4.35 port (as in #9400): the full-subcategory carriers `(X ⊗ Y).V` and `X.V ⊗ Y.V`
+-- agree only past instance transparency.
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.QFaithfulWitness
 open _root_.MathlibExt
 
@@ -105,36 +109,57 @@ abbrev ff (M : Type w) [AddCommGroup M] [Module R M] [Module.Free R M] [Module.F
   ⟨ModuleCat.of R M, ‹_›, ‹_›⟩
 
 instance : MonoidalPreadditive (FreeFinModuleCat R) where
-  whiskerLeft_zero {X Y Z} :=
-    MonoidalPreadditive.whiskerLeft_zero (C := ModuleCat R) (X := X.obj) (Y := Y.obj) (Z := Z.obj)
-  zero_whiskerRight {X Y Z} :=
-    MonoidalPreadditive.zero_whiskerRight (C := ModuleCat R) (X := X.obj) (Y := Y.obj) (Z := Z.obj)
-  whiskerLeft_add {X _ _} f g :=
-    MonoidalPreadditive.whiskerLeft_add (C := ModuleCat R) (X := X.obj) f g
-  add_whiskerRight {_ _ Z} f g :=
-    MonoidalPreadditive.add_whiskerRight (C := ModuleCat R) f g (Z := Z.obj)
+  whiskerLeft_zero {X Y Z} := by
+    ext1
+    exact MonoidalPreadditive.whiskerLeft_zero (C := ModuleCat R) (X := X.obj) (Y := Y.obj)
+      (Z := Z.obj)
+  zero_whiskerRight {X Y Z} := by
+    ext1
+    exact MonoidalPreadditive.zero_whiskerRight (C := ModuleCat R) (X := X.obj) (Y := Y.obj)
+      (Z := Z.obj)
+  whiskerLeft_add {X _ _} f g := by
+    ext1
+    exact MonoidalPreadditive.whiskerLeft_add (C := ModuleCat R) (X := X.obj) f.hom g.hom
+  add_whiskerRight {_ _ Z} f g := by
+    ext1
+    exact MonoidalPreadditive.add_whiskerRight (C := ModuleCat R) f.hom g.hom (Z := Z.obj)
 
 instance : MonoidalLinear R (FreeFinModuleCat R) where
-  whiskerLeft_smul X {_ _} c f :=
-    MonoidalLinear.whiskerLeft_smul (C := ModuleCat R) X.obj c f
-  smul_whiskerRight c {_ _} f Z :=
-    MonoidalLinear.smul_whiskerRight (C := ModuleCat R) c f Z.obj
+  whiskerLeft_smul X {_ _} c f := by
+    ext1
+    exact MonoidalLinear.whiskerLeft_smul (C := ModuleCat R) X.obj c f.hom
+  smul_whiskerRight c {_ _} f Z := by
+    ext1
+    exact MonoidalLinear.smul_whiskerRight (C := ModuleCat R) c f.hom Z.obj
 
 @[simp] lemma ff_hom_id (X : FreeFinModuleCat R) :
-    ModuleCat.Hom.hom (𝟙 X) = LinearMap.id := rfl
+    (𝟙 X : X ⟶ X).hom.hom = LinearMap.id := rfl
 @[simp] lemma ff_hom_comp {X Y Z : FreeFinModuleCat R} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    (f ≫ g).hom = g.hom ∘ₗ f.hom := rfl
+    (f ≫ g).hom.hom = g.hom.hom ∘ₗ f.hom.hom := rfl
 @[simp] lemma ff_hom_smul {X Y : FreeFinModuleCat R} (r : R) (f : X ⟶ Y) :
-    (r • f).hom = r • f.hom := rfl
-@[simp] lemma ff_hom_zero (X Y : FreeFinModuleCat R) : (0 : X ⟶ Y).hom = 0 := rfl
+    (r • f).hom.hom = r • f.hom.hom := rfl
+@[simp] lemma ff_hom_zero (X Y : FreeFinModuleCat R) : (0 : X ⟶ Y).hom.hom = 0 := rfl
 @[simp] lemma ff_hom_add {X Y : FreeFinModuleCat R} (f g : X ⟶ Y) :
-    (f + g).hom = f.hom + g.hom := rfl
+    (f + g).hom.hom = f.hom.hom + g.hom.hom := rfl
 @[simp] lemma fh_hom_eq {X Y : FreeFinModuleCat R} (L : X.obj →ₗ[R] Y.obj) :
-    ModuleCat.Hom.hom (fh L) = L := rfl
+    (fh L).hom.hom = L := rfl
+
+@[simp] lemma ff_comp_apply {X Y Z : FreeFinModuleCat R} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X.obj) :
+    (f ≫ g).hom x = g.hom (f.hom x) := rfl
+@[simp] lemma ff_smul_apply {X Y : FreeFinModuleCat R} (r : R) (f : X ⟶ Y) (x : X.obj) :
+    (r • f).hom x = r • f.hom x := rfl
+@[simp] lemma ff_add_apply {X Y : FreeFinModuleCat R} (f g : X ⟶ Y) (x : X.obj) :
+    (f + g).hom x = f.hom x + g.hom x := rfl
+@[simp] lemma ff_zero_apply {X Y : FreeFinModuleCat R} (x : X.obj) :
+    (0 : X ⟶ Y).hom x = 0 := rfl
+@[simp] lemma ff_id_apply (X : FreeFinModuleCat R) (x : X.obj) :
+    (𝟙 X : X ⟶ X).hom x = x := rfl
+@[simp] lemma fh_apply {X Y : FreeFinModuleCat R} (L : X.obj →ₗ[R] Y.obj) (x : X.obj) :
+    (fh L).hom x = L x := rfl
 
 lemma ff_hom_sum {ι : Type*} (s : Finset ι) {X Y : FreeFinModuleCat R} (f : ι → (X ⟶ Y)) :
-    ((∑ i ∈ s, f i : X ⟶ Y).hom : X.obj →ₗ[R] Y.obj) =
-      ∑ i ∈ s, ((f i).hom : X.obj →ₗ[R] Y.obj) := by
+    ((∑ i ∈ s, f i : X ⟶ Y).hom.hom : X.obj →ₗ[R] Y.obj) =
+      ∑ i ∈ s, ((f i).hom.hom : X.obj →ₗ[R] Y.obj) := by
   induction s using Finset.cons_induction with
   | empty => rfl
   | cons a s ha ih => rw [Finset.sum_cons ha, ff_hom_add, ih, Finset.sum_cons ha]
@@ -142,7 +167,7 @@ lemma ff_hom_sum {ι : Type*} (s : Finset ι) {X Y : FreeFinModuleCat R} (f : ι
 lemma fh_zero {X Y : FreeFinModuleCat R} : (0 : X ⟶ Y) = fh 0 := rfl
 lemma fh_add {X Y : FreeFinModuleCat R} (f g : X.obj →ₗ[R] Y.obj) : fh f + fh g = fh (f + g) := rfl
 lemma fh_smul {X Y : FreeFinModuleCat R} (r : R) (f : X.obj →ₗ[R] Y.obj) : r • fh f = fh (r • f) := rfl
-lemma fh_hom {X Y : FreeFinModuleCat R} (f : X ⟶ Y) : f = fh f.hom := rfl
+lemma fh_hom {X Y : FreeFinModuleCat R} (f : X ⟶ Y) : f = fh f.hom.hom := rfl
 
 lemma tensorHom_zero_left {X₁ Y₁ X₂ Y₂ : FreeFinModuleCat R} (g : X₂ ⟶ Y₂) :
     ((0 : X₁ ⟶ Y₁) ⊗ₘ g) = 0 := by
@@ -1240,7 +1265,9 @@ lemma coeval_comm (X : CartanCat R u) (k : Wt) :
   by_cases hk : k = 0
   · subst hk
     change (if (0 : Wt) = 0 then 𝟙 _ else 0) ≫ η_ X.V X.Vᘁ = _
-    rw [if_pos rfl, Category.id_comp, comp_wtProj_eq_self_of_other_zero _ 0 hzero]
+    rw [if_pos rfl, Category.id_comp]
+    erw [comp_wtProj_eq_self_of_other_zero _ 0 hzero]
+    rfl
   · change (if k = 0 then 𝟙 _ else 0) ≫ η_ X.V X.Vᘁ = _
     rw [if_neg hk, Limits.zero_comp, hzero k hk]
 
@@ -1281,24 +1308,37 @@ noncomputable instance hasRightDualC (X : CartanCat R u) : HasRightDual X := ⟨
 
 noncomputable instance : RightRigidCategory (CartanCat R u) where
 
+noncomputable instance : RigidCategory (CartanCat R u) :=
+  BraidedCategory.rigidCategoryOfRightRigidCategory (C := CartanCat R u)
+
 /-- Monoidal, faithful, `R`-linear forgetful fibre functor `CartanCat R u ⥤ ModuleCat.{w} R`. -/
 def fibreFunctorC (R : Type w) [CommRing R] (u : Rˣ) :
     CartanCat R u ⥤ ModuleCat.{w} R where
   obj X := X.V.obj
-  map f := f.hom
+  map f := f.hom.hom
 
 instance (R : Type w) [CommRing R] (u : Rˣ) : (fibreFunctorC R u).Faithful where
-  map_injective h := Hom.ext h
+  map_injective h := Hom.ext (InducedCategory.hom_ext h)
 
 instance (R : Type w) [CommRing R] (u : Rˣ) : (fibreFunctorC R u).Additive where
+  map_add := rfl
 
 instance (R : Type w) [CommRing R] (u : Rˣ) : (fibreFunctorC R u).Linear R where
+  map_smul _ _ := rfl
 
 /-- Core monoidal structure on `fibreFunctorC`. -/
 def fibreCoreMonoidal (R : Type w) [CommRing R] (u : Rˣ) :
     (fibreFunctorC R u).CoreMonoidal where
   εIso := Iso.refl _
   μIso _ _ := Iso.refl _
+  μIso_hom_natural_left _ _ := rfl
+  μIso_hom_natural_right _ _ := rfl
+  associativity _ _ _ := by
+    apply ModuleCat.hom_ext; apply TensorProduct.ext_threefold; intro x y z; rfl
+  left_unitality _ := by
+    apply ModuleCat.hom_ext; apply TensorProduct.ext'; intro r x; rfl
+  right_unitality _ := by
+    apply ModuleCat.hom_ext; apply TensorProduct.ext'; intro x r; rfl
 
 noncomputable instance (R : Type w) [CommRing R] (u : Rˣ) :
     (fibreFunctorC R u).Monoidal :=
@@ -1307,21 +1347,25 @@ noncomputable instance (R : Type w) [CommRing R] (u : Rˣ) :
 /-- Ring isomorphism `R ≃+* End(𝟙)` in `CartanCat R u`. -/
 noncomputable def unitEndEquivC (R : Type w) [CommRing R] (u : Rˣ) :
     R ≃+* End (𝟙_ (CartanCat R u)) where
-  toFun r := r • 𝟙 (𝟙_ (CartanCat R u))
-  invFun f := f.hom.hom (1 : R)
+  toFun r := End.of (r • 𝟙 (𝟙_ (CartanCat R u)))
+  invFun f := f.asHom.hom.hom.hom (1 : R)
   left_inv r := by
     simp [CartanCat.smul_hom, CartanCat.id_hom, ff_hom_smul, ff_hom_id]
   right_inv f := by
-    apply Hom.ext; apply ModuleCat.hom_ext
+    apply End.ext; apply Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
     apply LinearMap.ext; intro (x : R)
     simp only [CartanCat.smul_hom, CartanCat.id_hom, ff_hom_smul, ff_hom_id,
       LinearMap.smul_apply, LinearMap.id_apply, smul_eq_mul]
     conv_rhs => rw [show x = x • (1 : R) by rw [smul_eq_mul, mul_one]]
     rw [map_smul, smul_eq_mul, mul_comm]
   map_mul' a b := by
-    rw [mul_smul, End.mul_def, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
+    apply End.ext
+    rw [End.mul_asHom, mul_smul, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
       smul_smul, smul_smul, mul_comm]
-  map_add' a b := by rw [add_smul]
+  map_add' a b := by
+    apply End.ext
+    show (a + b) • 𝟙 _ = a • 𝟙 _ + b • 𝟙 _
+    rw [add_smul]
 
 end Spine
 
@@ -1471,10 +1515,10 @@ lemma braidRaw_eb_tmul (u : Rˣ) {ι κ : Type} [Fintype ι] [DecidableEq ι]
       = ((((mkBasisObj (R := R) u wt₁).wtProj (wt₁ i) ⊗ₘ
             (mkBasisObj u wt₂).wtProj (wt₂ j)) ≫
           braidRaw u (mkBasisObj u wt₁) (mkBasisObj u wt₂)).hom) (eb i ⊗ₜ[R] eb j) := by
-          rw [ff_hom_comp, LinearMap.comp_apply, hproj]
+          rw [ff_comp_apply, hproj]
     _ = (((u ^ lorentzForm (wt₁ i) (wt₂ j) : Rˣ) : R)) • (eb j ⊗ₜ[R] eb i) := by
-          rw [braidRaw_on_proj, ff_hom_smul, LinearMap.smul_apply,
-            ff_hom_comp, LinearMap.comp_apply, hproj, braiding_hom_eq]
+          rw [braidRaw_on_proj, ff_smul_apply,
+            ff_comp_apply, hproj, braiding_hom_eq]
           rfl
 
 lemma twist_eb (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → Wt) (i : ι) :
@@ -1485,9 +1529,9 @@ lemma twist_eb (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → 
     rw [basisProjL_eb, if_pos rfl]
   calc (twistRaw (R := R) u (mkBasisObj u wt)).hom (eb i)
       = (((mkBasisObj (R := R) u wt).wtProj (wt i) ≫ twistRaw u (mkBasisObj u wt)).hom) (eb i) := by
-          rw [ff_hom_comp, LinearMap.comp_apply, hproj]
+          rw [ff_comp_apply, hproj]
     _ = (((u ^ quadForm (wt i) : Rˣ) : R)) • eb i := by
-          rw [twistRaw_on_proj, ff_hom_smul, LinearMap.smul_apply, hproj]
+          rw [twistRaw_on_proj, ff_smul_apply, hproj]
 
 /-- Construct a morphism `mkBasisObj u wt₁ ⟶ Y` by checking `L (eb i)` has weight `wt₁ i`. -/
 def mkHomBasisTo (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt₁ : ι → Wt)
@@ -1496,9 +1540,9 @@ def mkHomBasisTo (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt₁ : ι
     mkBasisObj u wt₁ ⟶ Y where
   hom := fh (X := (mkBasisObj u wt₁).V) (Y := Y.V) L
   comm g := by
-    apply ModuleCat.hom_ext; apply LinearMap.ext; intro x
+    apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro x
     rw [pi_eq_sum_eb x]
-    simp only [ff_hom_comp, LinearMap.comp_apply, map_sum, map_smul]
+    simp only [ff_comp_apply, map_sum, map_smul]
     apply Finset.sum_congr rfl; intro i _
     congr 1
     change L (basisProjL wt₁ g (eb i)) = (Y.wtProj g).hom (L (eb i))
@@ -1514,8 +1558,8 @@ def mkHomTensorTo (u : Rˣ) {ι κ : Type} [Fintype ι] [DecidableEq ι]
     (mkBasisObj u wt₁ ⊗ mkBasisObj u wt₂) ⟶ Y where
   hom := fh (X := (mkBasisObj u wt₁ ⊗ mkBasisObj u wt₂).V) (Y := Y.V) L
   comm g := by
-    apply ModuleCat.hom_ext; apply eq_of_eb_tmul; intro i j
-    simp only [ff_hom_comp, LinearMap.comp_apply]
+    apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply eq_of_eb_tmul; intro i j
+    try simp only [ff_comp_apply, ff_hom_comp, LinearMap.comp_apply]
     change L (((mkBasisObj u wt₁ ⊗ mkBasisObj u wt₂).wtProj g).hom (eb i ⊗ₜ[R] eb j)) =
       (Y.wtProj g).hom (L (eb i ⊗ₜ[R] eb j))
     rw [tensorProj_eb_tmul, fixed_wtProj_iff_all (wt₁ i + wt₂ j) _ (hwt i j) g]
@@ -1527,13 +1571,13 @@ def mkHomUnitTo (u : Rˣ) (Y : CartanCat R u) (L : R →ₗ[R] Y.V.obj)
     𝟙_ (CartanCat R u) ⟶ Y where
   hom := fh (X := (𝟙_ (CartanCat R u)).V) (Y := Y.V) L
   comm g := by
-    apply ModuleCat.hom_ext; apply LinearMap.ext_ring
-    simp only [ff_hom_comp, LinearMap.comp_apply]
+    apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext_ring
+    try simp only [ff_comp_apply, ff_hom_comp, LinearMap.comp_apply]
     change L (((𝟙_ (CartanCat R u)).wtProj g).hom (1 : R)) = (Y.wtProj g).hom (L 1)
     rw [fixed_wtProj_iff_all 0 (L 1) hwt g, CartanCat.tensorUnit_wtProj]
     rcases eq_or_ne g 0 with rfl | hg
     · simp
-    · rw [if_neg hg, if_neg hg.symm, ff_hom_zero, LinearMap.zero_apply, map_zero]
+    · rw [if_neg hg, if_neg hg.symm, ff_zero_apply, map_zero]
 
 /-! ### Matrix Algebra `A = M₂(R)` on Null-Cone Weights `![(0,0), (2,2), (-2,-2), (0,0)]` -/
 
@@ -1622,7 +1666,7 @@ lemma braidRaw_objA_eq_comm (u : Rˣ) :
     braidRaw (R := R) u (objA u) (objA u) =
       fh (X := (objA u ⊗ objA u).V) (Y := (objA u ⊗ objA u).V)
         (TensorProduct.comm R (F4 R) (F4 R)).toLinearMap := by
-  apply ModuleCat.hom_ext; apply eq_of_eb_tmul; intro i j
+  apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply eq_of_eb_tmul; intro i j
   change (braidRaw u (mkBasisObj u wtA) (mkBasisObj u wtA)).hom (eb i ⊗ₜ eb j) = eb j ⊗ₜ eb i
   rw [braidRaw_eb_tmul, lorentzForm_wtA_zero, zpow_zero, Units.val_one, one_smul]
 
@@ -1967,7 +2011,7 @@ lemma frobenius_symmetric_M2 (u : Rˣ) (f : objA (R := R) u ⟶ objA u) :
     CartanCat.whiskerRight_hom, coevAC, mulAC, counitAC, mkHomUnitTo, mkHomTensorTo, mkHomBasisTo]
   rw [fh_hom f.hom]
   simp only [fh_comp, fh_whiskerLeft, fh_whiskerRight]
-  exact fh_inj (trace_sym_M2 f.hom.hom)
+  exact fh_inj (trace_sym_M2 f.hom.hom.hom)
 
 /-! ### Universal First-Order Differential Calculus `Ω¹(A) = ker μ` (Rank 12) -/
 
@@ -2236,11 +2280,11 @@ lemma adInclL_injective : Function.Injective (adInclL (R := R)) := by
 
 lemma adInclC_mono (u : Rˣ) : Mono (adInclC (R := R) u) where
   right_cancellation {Z} g h hgh := by
-    apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro z
+    apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro z
     exact adInclL_injective (congrArg (fun φ : Z ⟶ objA u => φ.hom.hom z) hgh)
 
 lemma adInclC_augmented (u : Rˣ) : adInclC (R := R) u ≫ (frobHopfM2 u).counit = 0 := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
   apply LinearMap.ext; intro (x : Fin 2 → R)
   change counitAL (adInclL x) = (0 : R)
   simp [counitAL_apply, adInclL_apply]
@@ -2309,7 +2353,7 @@ noncomputable def detVC (u : Rˣ) : (objVf (R := R) u ⊗ objVf u) ⟶ 𝟙_ (Ca
 
 lemma detVC_epi (u : Rˣ) : Epi (detVC (R := R) u) where
   left_cancellation {Z} g h hgh := by
-    apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro r
+    apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro r
     obtain ⟨t, rfl⟩ := detVL_surjective (R := R) r
     exact congrArg (fun φ : (objVf u ⊗ objVf u) ⟶ Z => φ.hom.hom t) hgh
 
@@ -2327,7 +2371,7 @@ lemma twist_objVf (u : Rˣ) :
     · rw [twist_eb]
       have hq1 : quadForm (wtV 1) = 1 := rfl
       rw [hq1, zpow_one]
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
   apply LinearMap.ext; intro x
   rw [pi_eq_sum_eb x]
   simp only [map_sum, map_smul, CartanCat.smul_hom, CartanCat.id_hom, ff_hom_smul,
@@ -2339,7 +2383,7 @@ lemma twist_objVf (u : Rˣ) :
 /-- **`q`-Faithful Antisymmetric Volume Law:** `(β_ Vf Vf).hom ≫ detVC = (-u⁻¹) • detVC`. -/
 lemma detVC_antisym (u : Rˣ) :
     (β_ (objVf (R := R) u) (objVf u)).hom ≫ detVC u = (-(↑u⁻¹ : R)) • detVC u := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
   apply eq_of_eb_tmul; intro i j
   simp only [CartanCat.comp_hom, CartanCat.braiding_hom_hom, CartanCat.smul_hom,
     ff_hom_comp, ff_hom_smul, LinearMap.comp_apply, LinearMap.smul_apply]
@@ -2607,7 +2651,7 @@ theorem fundamental_adjoint_monodromy_nontrivial {R : Type w} [CommRing R] (u : 
 /-- The crossing of the fundamental object, as a linear map on `R² ⊗ R²`. -/
 noncomputable def crossVf (u : Rˣ) :
     (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) :=
-  (β_ (objVf (R := R) u) (objVf u)).hom.hom.hom
+  (β_ (objVf (R := R) u) (objVf u)).hom.hom.hom.hom
 
 theorem crossVf_eb (u : Rˣ) (i j : Fin 2) :
     crossVf u (eb i ⊗ₜ[R] eb j) =
@@ -2628,7 +2672,7 @@ theorem braiding_objVf_sq_ne (u : Rˣ) (h4 : (u : R) ^ 4 ≠ 1) (a b : R) :
       a • (β_ (objVf u) (objVf u)).hom + b • 𝟙 (objVf u ⊗ objVf u) := by
   intro h
   have hL : ∀ t, crossVf u (crossVf u t) = a • crossVf u t + b • t := fun t =>
-    congrArg (fun φ : (objVf (R := R) u ⊗ objVf u) ⟶ (objVf u ⊗ objVf u) => φ.hom.hom t) h
+    congrArg (fun φ : (objVf (R := R) u ⊗ objVf u) ⟶ (objVf u ⊗ objVf u) => φ.hom.hom.hom t) h
   have w00 : lorentzForm (wtV 0) (wtV 0) = 1 := rfl
   have w01 : lorentzForm (wtV 0) (wtV 1) = -1 := rfl
   have w10 : lorentzForm (wtV 1) (wtV 0) = -1 := rfl
@@ -2653,7 +2697,7 @@ theorem braiding_objA_involutive (u : Rˣ) :
     (β_ (objA (R := R) u) (objA u)).hom ≫ (β_ (objA u) (objA u)).hom = 𝟙 (objA u ⊗ objA u) := by
   apply CartanCat.Hom.ext
   rw [CartanCat.comp_hom, CartanCat.braiding_hom_hom, braidRaw_objA_eq_comm]
-  apply ModuleCat.hom_ext
+  apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
   refine LinearMap.ext fun t => ?_
   exact (TensorProduct.comm R (F4 R) (F4 R)).symm_apply_apply t
 
@@ -2691,7 +2735,7 @@ def diagVf (t : R) : objVf (R := R) u ⟶ objVf u :=
     fin_cases i <;> fin_cases k <;> simp [wtV, eb, diagL])
 
 theorem diagVf_comp {s t : R} (h : s * t = 1) : diagVf u s ≫ diagVf u t = 𝟙 (objVf u) := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro x
+  apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro x
   change diagL t (diagL s x) = x
   funext k
   fin_cases k
@@ -2913,7 +2957,7 @@ lemma piC_apply (u : Rˣ) (x y z : Fin 3 → R) :
 
 lemma piC_epi (u : Rˣ) : Epi (piC (R := R) u) where
   left_cancellation {Z} g h hgh := by
-    apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro r
+    apply CartanCat.Hom.ext; apply InducedCategory.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro r
     have hr : (piC (R := R) u).hom.hom
         (((((show R from r) • eb 0 : Fin 3 → R)) ⊗ₜ[R] eb 1) ⊗ₜ[R] eb 2) = r := by
       rw [piC_apply]; simp [eb]
@@ -2928,7 +2972,7 @@ lemma twist_objW (u : Rˣ) :
       (MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wtW)).hom.hom (eb i) =
         (((u ^ (2 : ℤ) : Rˣ) : R)) • eb i := by
     refine forall_fin3 ?_ ?_ ?_ <;> (rw [twist_eb]; rfl)
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply InducedCategory.hom_ext; apply ModuleCat.hom_ext
   apply LinearMap.ext; intro x
   rw [pi_eq_sum_eb x]
   simp only [map_sum, map_smul, CartanCat.smul_hom, CartanCat.id_hom, ff_hom_smul,
@@ -2941,7 +2985,7 @@ lemma braid_whiskerRight_apply (u : Rˣ) (i j k : Fin 3) :
     ((β_ (objW (R := R) u) (objW u)).hom ▷ objW u).hom.hom ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) =
       (((u ^ lorentzForm (wtW i) (wtW j) : Rˣ) : R)) • ((eb j ⊗ₜ[R] eb i) ⊗ₜ[R] eb k) := by
   rw [CartanCat.whiskerRight_hom, CartanCat.braiding_hom_hom]
-  change ((braidRaw u (objW u) (objW u)).hom.rTensor (Fin 3 → R)) ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) = _
+  change ((braidRaw u (objW u) (objW u)).hom.hom.rTensor (Fin 3 → R)) ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) = _
   rw [LinearMap.rTensor_tmul, braidRaw_eb_tmul]
   exact (TensorProduct.smul_tmul' _ _ _).symm
 
@@ -2966,7 +3010,7 @@ lemma piC_eb (u : Rˣ) (i j k : Fin 3) :
 /-- The crossing scalar `c = -q⁻¹` on `Λ³W`, first crossing. -/
 lemma piC_antisym₁ (u : Rˣ) :
     (β_ (objW (R := R) u) (objW u)).hom ▷ objW u ≫ piC u = (-(↑u⁻¹ : R)) • piC u := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply InducedCategory.hom_ext; apply ModuleCat.hom_ext
   apply eq_of_eb_tmul3; intro i j k
   simp only [CartanCat.comp_hom, CartanCat.smul_hom, ff_hom_comp, ff_hom_smul,
     LinearMap.comp_apply, LinearMap.smul_apply]
@@ -2990,7 +3034,7 @@ lemma braid2_apply (u : Rˣ) (i j k : Fin 3) :
     CartanCat.whiskerLeft_hom, CartanCat.braiding_hom_hom, ff_hom_comp, LinearMap.comp_apply]
   rw [assoc_hom_eq, assoc_inv_eq]
   change (TensorProduct.assoc R (Fin 3 → R) (Fin 3 → R) (Fin 3 → R)).symm
-      (((braidRaw u (objW u) (objW u)).hom.lTensor (Fin 3 → R))
+      (((braidRaw u (objW u) (objW u)).hom.hom.lTensor (Fin 3 → R))
         (eb i ⊗ₜ[R] (eb j ⊗ₜ[R] eb k))) = _
   rw [LinearMap.lTensor_tmul, braidRaw_eb_tmul, TensorProduct.tmul_smul, LinearEquiv.map_smul]
   rfl
@@ -2999,7 +3043,7 @@ lemma braid2_apply (u : Rˣ) (i j k : Fin 3) :
 lemma piC_antisym₂ (u : Rˣ) :
     (α_ (objW (R := R) u) (objW u) (objW u)).hom ≫ objW u ◁ (β_ (objW u) (objW u)).hom ≫
       (α_ (objW u) (objW u) (objW u)).inv ≫ piC u = (-(↑u⁻¹ : R)) • piC u := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply InducedCategory.hom_ext; apply ModuleCat.hom_ext
   apply eq_of_eb_tmul3; intro i j k
   have h := braid2_apply (R := R) u i j k
   simp only [← Category.assoc]
@@ -3016,7 +3060,7 @@ lemma piC_antisym₂ (u : Rˣ) :
 /-- No two colour weights sum to zero, so the weight-`0` part of `W ⊗ W` vanishes. -/
 lemma tensorWW_proj0 (u : Rˣ) :
     ((objW (R := R) u ⊗ objW u).wtProj 0).hom = 0 := by
-  apply eq_of_eb_tmul; intro i j
+  apply ModuleCat.hom_ext; apply eq_of_eb_tmul; intro i j
   erw [tensorProj_eb_tmul]
 
 /-- `Hom(𝟙, W ⊗ W) = 0`: `W` is not self-dual. -/
@@ -3026,8 +3070,8 @@ lemma unit_to_WW_subsingleton (u : Rˣ) :
     intro f
     have h := f.comm 0
     rw [CartanCat.tensorUnit_wtProj, if_pos rfl, Category.id_comp] at h
-    apply ModuleCat.hom_ext
-    rw [h, ff_hom_comp, tensorWW_proj0, LinearMap.zero_comp]
+    apply InducedCategory.hom_ext; apply ModuleCat.hom_ext
+    rw [h, ff_hom_comp, tensorWW_proj0, ModuleCat.hom_zero, LinearMap.zero_comp]
     rfl
   exact ⟨fun f g => CartanCat.Hom.ext (by rw [hz f, hz g])⟩
 

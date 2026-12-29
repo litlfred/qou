@@ -102,7 +102,6 @@ theorem sum_card_sq_le [IsDomain R] {κ : Type w} [Fintype κ] [DecidableEq κ] 
     exact ⟨c, hc, fun t r => Submodule.span_le.2 (by rintro _ ⟨p, rfl⟩; exact hM _ _) (h t r)⟩
   choose c hc h using h1
   haveI := Module.Free.of_basis G.basis
-  haveI : NoZeroSMulDivisors R A := Module.Free.noZeroSMulDivisors R A
   set C := ∏ a, c a
   have hC : C ≠ 0 := prod_ne_zero_iff.2 fun a _ => hc a
   let e : (Σ a : S, G.J a.1 × G.J a.1) → Σ a, G.J a × G.J a := fun p => ⟨p.1.1, p.2⟩

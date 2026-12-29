@@ -11,6 +11,9 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Arf-invariant counts of quadratic refinements on `F₂^{2g}`
 
@@ -169,7 +172,7 @@ theorem arfC_counts (g : ℕ) :
       ((univ.filter fun c : V g => arfC c = 0).card : ℤ) -
         (univ.filter fun c : V g => arfC c ≠ 0).card = 2 ^ g := by
   constructor
-  · rw [← Nat.cast_add, Finset.filter_card_add_filter_neg_card_eq_card, Finset.card_univ,
+  · rw [← Nat.cast_add, Finset.card_filter_add_card_filter_not, Finset.card_univ,
       Fintype.card_fun, Fintype.card_prod, ZMod.card, Fintype.card_fin]
     push_cast; ring
   · rw [← signed_count g]

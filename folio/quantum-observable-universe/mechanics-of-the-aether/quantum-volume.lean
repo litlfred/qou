@@ -36,7 +36,7 @@ theorem qInteger_two (q : ℝ) (hq : q ≠ 0) (hq1 : q ≠ 1) (hqn1 : q ≠ -1) 
     have hqq : q = q⁻¹ := by linarith
     have hsq : q * q = 1 := by
       have hmul := congr_arg (· * q) hqq
-      simp only at hmul
+      try simp only at hmul
       rw [inv_mul_cancel₀ hq] at hmul
       linarith
     have hfac : (q - 1) * (q + 1) = 0 := by ring_nf; linarith

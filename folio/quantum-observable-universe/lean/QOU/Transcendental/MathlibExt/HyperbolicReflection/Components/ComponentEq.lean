@@ -33,7 +33,7 @@ theorem component_eq (h : IsReflectionAction cs l c)
     (Isometry.of_dist_eq (h.isometry w)).continuous
   have hmap : ∀ (w : W) {x y : X}, JoinedIn Ω x y → JoinedIn Ω (w • x) (w • y) := by
     intro w x y hxy
-    refine (hxy.map (hc w)).mono ?_
+    refine (hxy.map (hc w).continuousOn).mono ?_
     rintro _ ⟨z, hz, rfl⟩
     exact (hinv w z).2 hz
   have h1 : ∀ w : W, ∀ t ∈ Ω ∩ chamber l, JoinedIn Ω t (w • t) := by

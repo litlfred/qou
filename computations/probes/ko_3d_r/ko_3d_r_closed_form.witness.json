@@ -1,4 +1,5 @@
 {
+ "scriptFile": "ko_3d_r_closed_form.py",
  "C1_integral_laurent": true,
  "n_elements": 256,
  "C2_q0_is_combinatorial_R": true,

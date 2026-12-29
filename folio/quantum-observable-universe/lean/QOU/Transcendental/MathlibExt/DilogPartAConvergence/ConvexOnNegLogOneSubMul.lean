@@ -1,5 +1,8 @@
 import QOU.Transcendental.MathlibExt.DilogPartAConvergence.IntegralZeroOneEqLiTwo
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `DilogPartAConvergence`, step 2 of 14: `convexOn_neg_log_one_sub_mul`
 
@@ -30,6 +33,7 @@ theorem convexOn_neg_log_one_sub_mul {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     have h1 := (strictConcaveOn_log_Ioi.concaveOn).comp_affineMap g
     have h2 := h1.subset hsub (convex_Icc 0 1)
     convert h2 using 1
+    funext u; simp only [Function.comp_apply, hg_eval]
   exact hconc.neg
 
 end DilogPartAConvergence

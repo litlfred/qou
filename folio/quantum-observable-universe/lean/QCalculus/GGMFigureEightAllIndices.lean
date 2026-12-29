@@ -295,7 +295,7 @@ theorem inverse_qU (j : ℕ) : IsUnit (1 - ((qU R : (R⸨X⸩)ˣ) : R⸨X⸩) ^ 
       ← map_mul (ofPowerSeries ℤ R),
       invOneSubPow_mul]
   have hu : IsUnit (1 - ((qU R : (R⸨X⸩)ˣ) : R⸨X⸩) ^ (j + 1)) :=
-    isUnit_of_mul_eq_one _ (invOneSubPow R j : R⸨X⸩) (by rw [mul_comm]; exact h)
+    IsUnit.of_mul_eq_one (a := _) (invOneSubPow R j : R⸨X⸩) (by rw [mul_comm]; exact h)
   refine ⟨hu, ?_⟩
   linear_combination (-Ring.inverse (1 - ((qU R : (R⸨X⸩)ˣ) : R⸨X⸩) ^ (j + 1))) * h +
     (invOneSubPow R j : R⸨X⸩) * Ring.inverse_mul_cancel _ hu

@@ -246,8 +246,6 @@ theorem NZSymm.ent_sum {A B : Module.End ℤ (ι → ℤ)} (hS : NZSymm A B) (k 
 @[simp] theorem toMatrix'_apply_eq_ent (A : Module.End ℤ (ι → ℤ)) (k j : ι) :
     LinearMap.toMatrix' (A : (ι → ℤ) →ₗ[ℤ] (ι → ℤ)) k j = ent A k j := by
   rw [LinearMap.toMatrix'_apply, ent]
-  rw [show (fun j' => if j' = j then (1 : ℤ) else 0) = Pi.single j 1 from by
-    funext i; simp [Pi.single_apply]]
 
 /-- The dot product of two transposes, expanded on coefficients. -/
 theorem adj_dotProduct_adj (A B : Module.End ℤ (ι → ℤ)) (x y : ι → ℤ) :

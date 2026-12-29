@@ -119,7 +119,7 @@ theorem factorial_mul_pow_le_qFact {p : K} (hp0 : 0 ≤ p) (n : ℕ) :
     (n.factorial : K) * p ^ (∑ i ∈ range n, i) ≤ qFact (p ^ 2) n := by
   have h : ∏ i ∈ range n, (((i + 1 : ℕ) : K) * p ^ (i + 1 - 1)) ≤ qFact (p ^ 2) n := by
     unfold qFact
-    apply prod_le_prod
+    apply prod_le_prod₀
     · intro i _
       exact mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hp0 _)
     · intro i _
@@ -136,7 +136,7 @@ theorem qFact_le_factorial {p : K} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (n : ℕ) :
     qFact (p ^ 2) n ≤ (n.factorial : K) := by
   unfold qFact
   rw [← prod_range_add_one_eq_factorial, Nat.cast_prod]
-  apply prod_le_prod
+  apply prod_le_prod₀
   · intro i _
     exact qint_sq_nonneg (i + 1)
   · intro i _
