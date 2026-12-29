@@ -98,3 +98,57 @@ Scope (a) for both. The recoil mode is the first derived term in this arc that r
 +6 MeV without the oscillator. It depends on an underived energy unit and still costs the light band.
 Open: derive the unit (`qou-rrjd`), and test recoil U3 combined with the exact light cells as a new
 preregistration.
+
+Note on R4 and S3: these used a weaker target test than step 1's P4: light ≤ L1, heavy < L1 and all < L1.
+Under P4 (light ≤ 10 %, heavy ≤ 0.12 %, all ≤ 0.20 %, at once) no step-8 arm passes either. R_full U3 fails
+on light (18.0 %), and so does every spread arm.
+
+## Step 9: the unit derived, then combined with the light cells (owner choice "Derive the unit, then combine")
+
+Preregistration `computations/nuclear/PREREGISTRATION_strand_recoil_ruled_unit.md` was pushed
+(f9cdc5714f) before the probe ran. Probe `strand_recoil_ruled_unit_probe.py`, witness
+`strand-recoil-ruled-unit.witness.json`.
+
+**What the corpus already fixes.**
+- The ruled energy unit is U-1, `m_e/f · 1/(1 − ħ_q²)`, which is 4.545 MeV (owner, 2026-12-04).
+- Step 8's U3, `m_e/(q−1)²`, is recorded as not ruled for binding (binding-error budget, 2026-11-25). Its one earlier use in the binding headline was a selected cell (PR #9436).
+- So step 8's 0.076 % heavy band rested on an unruled unit, chosen from three. Under §"No fitting" that is selection against the target, and step 8's U3 arm is withdrawn as a candidate.
+
+**What is derived.** The strand form is dimensionless. Turning it into frequencies needs an energy
+unit E, a site inertia M and a length ℓ (and a convention factor c for the half in `½kx²`). The
+recoil then satisfies `4R²(qMℓ²) = 9c(q−1)²E(ħc)²`: `QOU.Nuclear.StrandHarmonic.recoil_sq_of_units`
+in `QOU/Nuclear/StrandFrequencyUnit.lean`, sorry-free, axioms propext and Quot.sound. With E = U-1 and
+M = the nucleon mass, the five named routes give a recoil of 0.36 to 2.15 MeV. That is at most about a
+third of the heavy over-binding (+5.4 to 6.1 MeV).
+
+**Results (median |error| %, 2542 nuclei).**
+
+| arm | A 2–16 | A 17–56 | A 57–150 | A 151–270 | all |
+|---|---|---|---|---|---|
+| L1 (no recoil) | 8.29 | 1.011 | 0.645 | 0.390 | 0.508 |
+| L1 + largest derived recoil (Dl2 full, 2.150 MeV) | 11.93 | 0.863 | 0.408 | 0.241 | 0.330 |
+| L3 (light-cell repair) | 6.02 | 0.788 | 0.446 | 0.209 | 0.361 |
+| L3 + Dd1 full (1.014 MeV) | 4.48 | 0.798 | 0.556 | 0.227 | 0.418 |
+| L3 + Dl2 full (2.150 MeV) | 4.23 | 0.969 | 0.678 | 0.226 | 0.503 |
+
+All 20 arms are in the witness.
+
+| | prediction | outcome |
+|---|---|---|
+| C1 | every recoil arm on L1 improves the heavy band | held |
+| C2 | every recoil arm on L3 worsens the light band | **failed**: every L3 arm improves light (6.02 → 4.23–5.56) and worsens the heavy and middle bands. L3's three-term projection already over-binds light nuclei and absorbs the heavy constant, so the recoil acts on L3 with the opposite sign pattern from L1. |
+| C3 | no arm meets P4 | held |
+| C4 | best heavy median stays above 0.12 | held (0.241) |
+
+**Reading.**
+1. On the ruled unit, the centre-of-mass recoil is real but small. It closes about a third of the heavy
+   gap on L1 (0.390 → 0.241 at most) and costs light accuracy in proportion.
+2. The 6.6 MeV of step 8 needs a unit about 9 times U-1 (U3 = 10.09 × E₀, a restatement of
+   `E_osc/E₀ = 1/ħ_q`). No derivation in the corpus supplies that factor for binding. U3 therefore stays a
+   premise, and is now a disfavoured one.
+3. Combined with the light cells (L3), the recoil moves the error from the light band into the heavy and
+   middle bands rather than removing it.
+
+Target 5 stays open. What remains of the heavy term after the recoil (about 4 MeV, if the largest route is
+right) has no derived carrier yet. The strand-frequency unit itself rests on two premises not derived here,
+the length ℓ and the convention c. Bean `qou-rrjd` is updated.
