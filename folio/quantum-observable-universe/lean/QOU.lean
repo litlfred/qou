@@ -6752,6 +6752,7 @@ import QOU.StandardModel.PhotonModeNorm
 import QOU.StandardModel.PrescribedCurrentEmission
 import QOU.StandardModel.QuadraticExtensionTriplet
 import QOU.StandardModel.LabelTradingOneSkein
+import QOU.StandardModel.SeriesRatioError
 import QOU.StandardModel.StrandOrderMixingAngle
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
@@ -16830,6 +16831,7 @@ import QOU.Transcendental.StandardModel.AlphaEmFormBQedTwoLoopComparison
 import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
 import QOU.Transcendental.StandardModel.AnomalousMomentIntegral
 import QOU.Transcendental.StandardModel.ComptonHelicityAngular
+import QOU.Transcendental.StandardModel.CurrentSumError
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal
 import QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal.ProtonBox
