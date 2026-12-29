@@ -17,7 +17,7 @@ Pages: torus-knot-prime-powers, torus-knot-genus-four-unique, torus-embeddable-c
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at cf496fde45ef, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at 49b50aa7b258); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -50,3 +50,6 @@ Read again at cf496fde45ef; the two theorems that changed compile here on `prope
 Clause 3, a leftover of clause 2. The statement of `prop:torus-knot-genus-four-unique` now says that `c` is the crossing number, but its proof still ends
 with the least number "among all closed braids with its closure". Please let the last two sentences speak of all regular projections; the
 linked `prop:box-braid-irreducibility`, part 2, says exactly that.
+
+Settled at 49b50aa7b258. The proof of `prop:torus-knot-genus-four-unique` now ends with the least number among all regular projections, which is what
+part 2 of the linked `prop:box-braid-irreducibility` says.

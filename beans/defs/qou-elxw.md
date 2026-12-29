@@ -17,7 +17,7 @@ Pages: mass-identity-su2, categorical-point-su2, weight-decomposition-su2, weigh
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at cf496fde45ef, three clauses open); owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-29 at 49b50aa7b258, one clause open); owner card (wording changes); merged.
 
 - 2026-12-29 02:31Z: all six proved and the pages rewritten at cf496fde45: MeanCharacter, CompactGroupCharacter, SU2Mass, GradedDifferentialForms, AlgebraicDeRham, SL2TorusWeights, SL2ContactForm, SL2IdentityCotangent, DeterminantVolume, TorusWeightProjector. KG-UPDATE PASS. Tests running. Ready for the second reading.
 
@@ -44,3 +44,12 @@ because `A` is a free `R`-module and `m f_m = 0` gives `f_m = 0`. The exact cond
 Clause 3, two general sentences outside the theorem that the page names. `su2-volume-from-rigidity` states the determinant isomorphism in every rank, which
 is `volume_every_item`, but names `plane_every_item`. `weight-decomposition-su2` states the extension of a grading for every commutative algebra and
 monoid, which is `exists_unique_grading`, but names `weight_projector_every_item`. Please put them into the named theorems.
+
+Read again at 49b50aa7b258; the four changed theorems compile here on `propext`, `Classical.choice`, `Quot.sound`. Clause 1 is settled: `identity_every_item`
+has the involution for every ring with involution, and a homomorphism respects it exactly when it is the evaluation at a matrix of `SU(2)`. Clause 2
+is settled: the equivalence with "no positive integer is a zero divisor in `R`" is in `contact_every_item` and in `weight_decomposition_every_item`, and the
+page says it. Of clause 3, the determinant in every rank is settled, in `plane_every_item`.
+
+Clause 3, what is left. The grading by any commutative monoid is now in `weight_decomposition_every_item`, but the page that states it,
+`ex:weight-decomposition-su2`, names `weight_projector_every_item`, which has only the grading over the complex numbers. Please add the clause there too, or
+let the sentence on the page link to `ex:weight-decomposition-def-su2` and state it on that page.
