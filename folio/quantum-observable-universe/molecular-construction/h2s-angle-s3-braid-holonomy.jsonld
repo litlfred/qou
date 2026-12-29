@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-symmetric-block-domain-weight",
     "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term",
     "papers/quantum-observable-universe/blocks/def-bar-involution",
-    "papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel"
+    "papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel",
+    "papers/quantum-observable-universe/blocks/lem-quintic-gauss-sum-sqrt5"
   ],
   "tags": [
     "H2S",

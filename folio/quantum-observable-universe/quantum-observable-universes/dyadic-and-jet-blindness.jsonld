@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-dyadic-and-jet-blindness",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:dyadic-and-jet-blindness",
+  "kind": "example",
+  "title": "Dyadic and jet blindness of coarse counting rings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-ontological-transcription-counting-ring"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dyadic-and-jet-blindness"
+  ],
+  "tags": [
+    "aether",
+    "transcription-functor",
+    "ground-ring",
+    "jet-ring"
+  ],
+  "leanRef": "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.dyadic_and_jet_blindness",
+  "text": "dyadic-and-jet-blindness.md",
+  "provenance": "authored"
+}

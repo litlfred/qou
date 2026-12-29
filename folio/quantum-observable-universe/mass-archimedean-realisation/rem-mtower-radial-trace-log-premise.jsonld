@@ -15,6 +15,7 @@
   "title": "Premise $P_f$ and the reading of the radial trace-log identities",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
+    "papers/quantum-observable-universe/blocks/prop-mtower-verma-bar-and-framing-selection",
     "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",

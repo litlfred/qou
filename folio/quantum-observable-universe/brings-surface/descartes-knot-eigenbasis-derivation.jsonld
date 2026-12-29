@@ -15,7 +15,7 @@
   "title": "Derivation of knot-eigenbasis completeness",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-descartes-knot-eigenbasis",
-    "papers/quantum-observable-universe/blocks/cor-descartes-braid-structure",
+    "papers/quantum-observable-universe/blocks/prop-descartes-rho3-faithful",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
     "papers/quantum-observable-universe/blocks/prop-descartes-knot-eigenbasis-general-q"

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-bring-pentagonal-facet-lids",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:bring-pentagonal-facet-lids",
+  "kind": "example",
+  "title": "Lids over the pentagonal faces of Bring's surface",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-facet-lid-cone-conductance",
+    "papers/quantum-observable-universe/blocks/def-brings-surface"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-facet-lid-cone-conductance",
+  "tags": [
+    "electrical-network",
+    "facet-lid",
+    "brings-surface"
+  ],
+  "text": "bring-pentagonal-facet-lids.md",
+  "provenance": "authored"
+}
