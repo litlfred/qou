@@ -2,7 +2,7 @@ A :refterm[quantum universe]{#quantum-universe} supplies mechanics. The Noether 
 
 **N0, Noether's vacuum axiom.** The vacuum algebra collects the states of many strands, with every pair that can annihilate into the vacuum removed. Asking it to be Noetherian says that these states cannot proliferate without bound: every ideal of them has finitely many generators. This bounds the rank of the fibre by two.
 
-**N1, no hidden symmetry.** A symmetry acting on nothing measurable is a redundancy of the description, not a symmetry of the universe. The vanishing of $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A))$ eliminates gauge transformations that act as the identity on every observable, so each internal degree of freedom is reachable by measurement.
+**N1, no hidden symmetry.** A symmetry acting on nothing measurable is a redundancy of the description, not a symmetry of the universe. The vanishing of $\mathrm{Hom}_{\mathbf{C}}(\emptystrand, \mathrm{Ad}(A))$ eliminates gauge transformations that act as the identity on every observable, so each internal degree of freedom is reachable by measurement.
 
 **W0, antiparticles.** A dual is the same worldline read backwards. Evaluation annihilates a particle against its dual, coevaluation creates the pair out of the vacuum, and the snake identities say that creating a pair and then annihilating one member leaves the survivor untouched. Rigidity is therefore the statement that every particle has an antiparticle, and that creation and annihilation are available as processes. It is asked of the objects with finitely many independent internal states, since no other object can have a dual ([objects with duals](#prop:objects-with-duals)). The aether itself may have infinitely many.
 

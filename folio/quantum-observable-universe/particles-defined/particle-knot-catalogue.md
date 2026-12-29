@@ -2,7 +2,7 @@ Each particle of this volume is a knot, a link or (for the photon) a Hecke eleme
 
 | Particle | Knot / link | Type | Braid word | $q$-invariant |
 |---|---|---|---|---|
-| :refterm[neutrino]{#neutrino-knot} $\nu$ | unknot $0_1$ | trivial | $\mathbf{1}$ | $\mathrm{Vol}=0$, $J=1$ |
+| :refterm[neutrino]{#neutrino-knot} $\nu$ | unknot $\unknot$ | trivial | $\mathbf{1}$ | $\mathrm{Vol}=0$, $J=1$ |
 | :refterm[electron]{#electron-knot} $e^-$ | Hopf link $T(2,2)$, closure of $\sigma_0\sigma_1\sigma_0 \in B_3$ (backup: trefoil $3_1$) | torus | $\sigma_0\sigma_1\sigma_0$ | $\mathrm{Vol}=0$ |
 | strong force | Hopf link $L2a1 = T(2,2)$ | torus | $\sigma_0^2$ | $\mathrm{Vol}=0$ |
 | :refterm[Higgs mass mechanism]{#higgs-field} $\mathfrak{K}_H$ (open) | figure-eight $4_1$ | hyperbolic | $(\sigma_0\sigma_1^{-1})^2$ | $\mathrm{Vol}\approx 2.0299$ |

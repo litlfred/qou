@@ -1,6 +1,6 @@
 Keep the setting of [polynomial growth of the fibre](#conj:fibre-polynomial-growth): $V$ generates the Temperley–Lieb category at generic $q$, and $n = \operatorname{rank} \tau(V)$. Write
 $$
-  m_k = \dim \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V^{\otimes 2k}).
+  m_k = \dim \operatorname{Hom}_{\mathbf{C}}(\emptystrand, V^{\otimes 2k}).
 $$
 This is a count inside the braided monoidal category $\mathbf{C}$, with no reference to $\tau$. For the Temperley–Lieb category it is the number of non-crossing pairings of $2k$ points, the Catalan number $m_k = C_k$, at every generic $q$. The **Frobenius–Perron dimension** of $V$ is the growth rate $\operatorname{FPdim} V = \lim_k m_k^{1/2k}$ \cite{egno2015}; here $\operatorname{FPdim} V = 2$.
 
@@ -14,7 +14,7 @@ that is, $\operatorname{rank} \tau(V) = \operatorname{FPdim} V$.
 
 The following are proved.
 
-1. For any fibre functor, $m_k \le n^{2k}$, because $\tau$ sends $\operatorname{Hom}(\mathbf{1}, V^{\otimes 2k})$ into $\tau(V)^{\otimes 2k}$. So $\operatorname{FPdim} V \le \operatorname{rank} \tau(V)$ always, and the principle is the reverse bound.
+1. For any fibre functor, $m_k \le n^{2k}$, because $\tau$ sends $\operatorname{Hom}(\emptystrand, V^{\otimes 2k})$ into $\tau(V)^{\otimes 2k}$. So $\operatorname{FPdim} V \le \operatorname{rank} \tau(V)$ always, and the principle is the reverse bound.
 2. With $m_k = C_k$, the inequality holds for some $C$, $e$ if and only if $n \le 2$. The bounds used are $4^k \le 2(k+1)^2 C_k$ and $C_k \le 4^k$; for $n \ge 3$, $n^{2k} \ge 2^k \cdot 4^k$ outgrows every polynomial multiple of $C_k$.
 3. Since the ranks are non-negative, $n \ge 2$; so the principle gives $n = 2$.
 4. On ranks $n \ge 2$ the principle and [polynomial growth](#conj:fibre-polynomial-growth) select the same rank, so either one can carry rank two. Under it, the volume form from rigidity, the rank half of $\mathrm{SU}(2)$ emergence, the Clebsch–Gordan ranks $d_k = k + 1$ and $\dim \mathfrak{su}(n) = 3$ hold.

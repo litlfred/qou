@@ -2,7 +2,7 @@ The proposition connects two conditions on a connection: quantum flatness, which
 
 *Step 1: The volume constraint determines the Lie algebra.*
 The categorical volume constraint provides a non-degenerate epimorphism
-$\epsilon \colon \Lambda^2 V \to \mathbf{1}$. Under the forgetful functor
+$\epsilon \colon \Lambda^2 V \to \emptystrand$. Under the forgetful functor
 $\tau$, this endows the rank-$2$ module $\tau(V)$ with a
 $q$-antisymmetric pairing whose invariance algebra is
 $\mathfrak{su}_q(2)$. This is the Lie algebra of the reconstructed

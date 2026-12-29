@@ -29,7 +29,7 @@ $$
 ```tex
 \begin{equation}\label{eq:pawlei-basis-diagram}
 \begin{tikzcd}[row sep=2.5em, column sep=3em]
-  \mathbf{1} \ar[r, "\epsilon^{\vee}"]
+  \varnothing \ar[r, "\epsilon^{\vee}"]
   & \Lambda^2 V_{1/2} \ar[r, hook]
   & V_{1/2}^{\otimes n} \ar[r, "\pi_j"]
   & V_j
@@ -37,4 +37,4 @@ $$
 \end{equation}
 ```
 
-The volume form $\epsilon \colon \Lambda^2 V_{1/2} \to \mathbf{1}$ and its dual $\epsilon^{\vee}$ act as contraction operators. Each PawLei basis element is formed by applying a tableau-specified sequence of contractions to the highest-weight vector $e_+^{\otimes (j+m)} \otimes e_-^{\otimes (j-m)}$, followed by row symmetrization.
+The volume form $\epsilon \colon \Lambda^2 V_{1/2} \to \emptystrand$ and its dual $\epsilon^{\vee}$ act as contraction operators. Each PawLei basis element is formed by applying a tableau-specified sequence of contractions to the highest-weight vector $e_+^{\otimes (j+m)} \otimes e_-^{\otimes (j-m)}$, followed by row symmetrization.

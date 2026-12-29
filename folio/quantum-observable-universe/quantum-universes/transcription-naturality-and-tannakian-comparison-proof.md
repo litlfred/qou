@@ -20,7 +20,7 @@ $$
 $$
 establishing the dinatural wedge identity (\ref{eq:tannakian-coend-wedge}).
 
-For statement (3), let $\varepsilon_\tau \colon R \xrightarrow{\sim} \tau(\mathbf{1})$ and $\eta_\tau \colon \tau(\mathbf{1}) \xrightarrow{\sim} R$ be the mutually inverse unit coherence morphisms of the strong monoidal functor $\tau$. Monoidality of $g \in \mathrm{Aut}^{\otimes}(\tau)$ gives $g_{\mathbf{1}} \circ \varepsilon_\tau = \varepsilon_\tau$. Composing on the right with $\eta_\tau$ and using $\varepsilon_\tau \circ \eta_\tau = \mathrm{id}_{\tau(\mathbf{1})}$ forces $g_{\mathbf{1}} = \mathrm{id}_{\tau(\mathbf{1})}$ (and hence $g_{\mathbf{1}}^{-1} = \mathrm{id}_{\tau(\mathbf{1})}$), so conjugation by $g_{\mathbf{1}}$ fixes every endomorphism of $\tau(\mathbf{1})$. On $R^2$, direct expansion over any commutative ring $R$ gives the polynomial identity
+For statement (3), let $\varepsilon_\tau \colon R \xrightarrow{\sim} \tau(\emptystrand)$ and $\eta_\tau \colon \tau(\emptystrand) \xrightarrow{\sim} R$ be the mutually inverse unit coherence morphisms of the strong monoidal functor $\tau$. Monoidality of $g \in \mathrm{Aut}^{\otimes}(\tau)$ gives $g_{\emptystrand} \circ \varepsilon_\tau = \varepsilon_\tau$. Composing on the right with $\eta_\tau$ and using $\varepsilon_\tau \circ \eta_\tau = \mathrm{id}_{\tau(\emptystrand)}$ forces $g_{\emptystrand} = \mathrm{id}_{\tau(\emptystrand)}$ (and hence $g_{\emptystrand}^{-1} = \mathrm{id}_{\tau(\emptystrand)}$), so conjugation by $g_{\emptystrand}$ fixes every endomorphism of $\tau(\emptystrand)$. On $R^2$, direct expansion over any commutative ring $R$ gives the polynomial identity
 $$
   \omega_2(Mu, Mv)
   \;=\;

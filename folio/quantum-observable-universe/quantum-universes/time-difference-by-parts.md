@@ -1,6 +1,6 @@
-Let $\mathbf{C}$ and $T$ be as in the definition of the [time difference](#def:time-difference). Let $A$ be an object with a pairing $A \otimes A \to \mathbf{1}$, written $a \otimes b \mapsto \int ab$. For morphisms $a \colon X \to A$ and $b \colon Y \to A$ the symbol $\int ab$ is the pairing composed with $a \otimes b$.
+Let $\mathbf{C}$ and $T$ be as in the definition of the [time difference](#def:time-difference). Let $A$ be an object with a pairing $A \otimes A \to \emptystrand$, written $a \otimes b \mapsto \int ab$. For morphisms $a \colon X \to A$ and $b \colon Y \to A$ the symbol $\int ab$ is the pairing composed with $a \otimes b$.
 
-1. ***(Total differences.)*** For every morphism $I \colon A \to \mathbf{1}$, $I \circ d_T = 0$. Written as an integral, $\int d_T a = 0$.
+1. ***(Total differences.)*** For every morphism $I \colon A \to \emptystrand$, $I \circ d_T = 0$. Written as an integral, $\int d_T a = 0$.
 
 2. ***(By parts for time.)*** If $\int (Ta)\, b = \int a\, (Tb)$, then
 

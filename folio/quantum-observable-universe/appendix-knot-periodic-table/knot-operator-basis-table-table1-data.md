@@ -1,6 +1,6 @@
 **Table L.1 — normal-form (NF) basis multiplication.** This table
 records the raw product $b_i \cdot b_j$ of the NF basis operators —
-the case of the identity operator $\beta(T_{1,0}) = \mathbf{1}$ —
+the case of the identity operator $\beta(\unknot) = \mathbf{1}$ —
 re-expanded in the same basis. Reading the row $b_i$ against the
 column $b_j$ gives the coefficient of that column operator in the
 product $b_i \cdot b_j$; every entry is exact in $h$, and "—" marks a

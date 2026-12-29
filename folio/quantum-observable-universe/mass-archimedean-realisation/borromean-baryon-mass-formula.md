@@ -1,4 +1,4 @@
-*Every :refterm[Borromean baryon]{#borromean-baryon} $B = \mathcal{B}_3(K_{0_1}, K_{0_1}, K_{0_1}) \oplus \mathcal{L}_H$ has rest mass:*
+*Every :refterm[Borromean baryon]{#borromean-baryon} $B = \mathcal{B}_3(\unknot, \unknot, \unknot) \oplus \mathcal{L}_H$ has rest mass:*
 
 $$
   \mathfrak{m}(B)

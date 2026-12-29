@@ -1,8 +1,8 @@
-The unknot has [mass](#def:mass-identity) $1$, so its energy reading $E(\bigcirc) = -q\,\partial_q \log \mathfrak{m}(\bigcirc)$ is $0$: the vacuum carries no energy. Under a surreal lift, this strict zero can be relaxed.
+The unknot has [mass](#def:mass-identity) $1$, so its energy reading $E(\unknot) = -q\,\partial_q \log \mathfrak{m}(\unknot)$ is $0$: the vacuum carries no energy. Under a surreal lift, this strict zero can be relaxed.
 
 The $\varepsilon$-relaxed vacuum axiom is:
 $$
-  E(\bigcirc) = \varepsilon \in \mathbf{No}.
+  E(\unknot) = \varepsilon \in \mathbf{No}.
 $$
 The conjecture is that every surreal QOU satisfies this relaxation with some positive infinitesimal $\varepsilon$. Since $\varepsilon$ is infinitesimal, $\mathrm{st}(\varepsilon) = 0$, so the standard part recovers the strict vacuum.
 
@@ -13,4 +13,4 @@ If the conjecture holds:
 
 It would identify the Möbius regularisation with the $\varepsilon$-vacuum subtraction.
 
-To prove the conjecture, recompute the particle masses with $E(\bigcirc) = \varepsilon$. Apply $\mathrm{St}$ to show archimedean predictions are unchanged. Show the diagonal subtraction in the Möbius energy is exactly the $\varepsilon$-vacuum subtraction. Falsification requires finding a particle mass that changes under standard-part.
+To prove the conjecture, recompute the particle masses with $E(\unknot) = \varepsilon$. Apply $\mathrm{St}$ to show archimedean predictions are unchanged. Show the diagonal subtraction in the Möbius energy is exactly the $\varepsilon$-vacuum subtraction. Falsification requires finding a particle mass that changes under standard-part.

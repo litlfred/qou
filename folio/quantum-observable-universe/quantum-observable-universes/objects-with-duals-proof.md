@@ -1,6 +1,6 @@
 A dual writes the identity of $F(W)$ as a finite sum of maps of rank one, and a module with this property is a direct summand of a free module of finite rank. The polynomials in the generators of $\mathcal{O}_q(\mathrm{SU}(2))$ are too many for this.
 
-**Item 1.** Let $W^{\vee}$ be a right dual of $W$, with coevaluation $\mathbf{1} \to W \otimes W^{\vee}$ and evaluation $W^{\vee} \otimes W \to \mathbf{1}$. The functor $F$ is strong monoidal, so it carries them to maps
+**Item 1.** Let $W^{\vee}$ be a right dual of $W$, with coevaluation $\emptystrand \to W \otimes W^{\vee}$ and evaluation $W^{\vee} \otimes W \to \emptystrand$. The functor $F$ is strong monoidal, so it carries them to maps
 $$
   c \colon R \to F(W) \otimes_R F(W^{\vee}), \qquad e \colon F(W^{\vee}) \otimes_R F(W) \to R
 $$

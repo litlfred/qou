@@ -60,7 +60,7 @@ the two sources of structure in the Reeb flow:
    $\mathcal{S}_0 = \sum_i (p_i, H_i)$
    at any reference point in the affine chart may contain
    arbitrarily many constituents --- including hadrons and photons
-   ($K = \varnothing$) --- each carrying only zeroth-order fibre data.
+   ($K = \emptystrand$) --- each carrying only zeroth-order fibre data.
    The subsequent configurations $\mathcal{S}_1, \mathcal{S}_2, \ldots$
    represent the forward light cone of interactions from that
    reference point; $\mathcal{S}_{-1}, \mathcal{S}_{-2}, \ldots$

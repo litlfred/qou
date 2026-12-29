@@ -11,7 +11,7 @@ $$
   + (\rho_E \otimes 1) \circ \alpha^{-1} \circ (1_A \otimes \nabla_E).
 $$
 
-The regular module $E = A$, with $\rho_E = \mu$ and $\nabla_E = \nabla$, is the categorical connection itself, whose Leibniz rule is two-sided. Being two-sided is a real restriction: putting $a = b = 1$ in it gives $\nabla(1) = 2\nabla(1)$, so $\nabla \circ \eta = 0$, and a connection on $A$ cannot be shifted by a one-form ([twist proposition](#prop:module-connection-twist)). For a one-form $a \colon \mathbb{1} \to \Omega^1(A)$ the **twist** of $\nabla_E$ by $a$ is
+The regular module $E = A$, with $\rho_E = \mu$ and $\nabla_E = \nabla$, is the categorical connection itself, whose Leibniz rule is two-sided. Being two-sided is a real restriction: putting $a = b = 1$ in it gives $\nabla(1) = 2\nabla(1)$, so $\nabla \circ \eta = 0$, and a connection on $A$ cannot be shifted by a one-form ([twist proposition](#prop:module-connection-twist)). For a one-form $a \colon \emptystrand \to \Omega^1(A)$ the **twist** of $\nabla_E$ by $a$ is
 $$
   \nabla_E^{a}(s) = \nabla_E(s) + s \otimes a .
 $$

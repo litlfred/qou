@@ -7,7 +7,7 @@ The paper runs in four parts: the axioms, the machinery that turns braids into n
 $$
   \mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\,\iota_\xi\nabla \colon A \to A,
 $$
-which is the ordinary covariant derivative at $q = 1$. Coupled to a state $\psi \colon \mathbf{1} \to A$ it gives the **[categorical Lagrangian](#def:categorical-lagrangian)**
+which is the ordinary covariant derivative at $q = 1$. Coupled to a state $\psi \colon \emptystrand \to A$ it gives the **[categorical Lagrangian](#def:categorical-lagrangian)**
 $$
   \mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^{2} + \psi^{\ast} \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A),
 $$

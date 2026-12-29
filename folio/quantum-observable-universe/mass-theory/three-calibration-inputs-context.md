@@ -31,7 +31,7 @@ the same $H^1$ datum, so neither is a fourth calibration.
 dimensional scales. They align to the three (co)homological degrees
 of freedom that survive on-shell quotient by
 $\star_q F_\nabla = F_\nabla$ and gauge invariance
-$\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ —
+$\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$ —
 namely the three Wedderburn blocks (sym, std, alt) of
 $H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderburn)).*
 

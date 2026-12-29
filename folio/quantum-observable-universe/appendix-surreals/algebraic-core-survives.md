@@ -79,7 +79,7 @@ $\mathbf{No}$:
     statement in derived algebra, unchanged over surreals.
 
 14. **Fibre functor rigidity** (deformation-theoretic): vanishing
-    of $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A))$ is a
+    of $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A))$ is a
     cohomological condition independent of topology.
 
 **Note: Frobenius is a structural sieve, not a measure**

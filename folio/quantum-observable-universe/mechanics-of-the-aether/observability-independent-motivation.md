@@ -1,4 +1,4 @@
-Does the QOU observability axiom $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ stand independently, or does it merely smuggle in a Navier--Stokes blowup conclusion?
+Does the QOU observability axiom $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$ stand independently, or does it merely smuggle in a Navier--Stokes blowup conclusion?
 
 **The axiom carries five structural motivations independent of Navier--Stokes.** Item 2 records a candidate that does not apply.
 
@@ -6,7 +6,7 @@ Does the QOU observability axiom $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ 
 Within the archimedean realisation, observability translates to $H^0(M, \mathrm{Ad}(P)) = 0$: the gauge connection $A$ must be **irreducible** (no nonzero gauge-equivariant sections inhabit the adjoint bundle). Irreducibility is the standard generic condition governing connections over compact manifolds. Reducible connections collapse onto a lower-dimensional stratum. This serves as a core gauge-theory condition (Donaldson, Uhlenbeck, Atiyah--Bott) decades older than QOU.
 
 **2. Contact non-integrability (not a motivation).**
-Observability is not identified with non-degeneracy of a Levi form. The chapter's plane field lives on the three-dimensional flow domain, where its Levi datum is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ of the vorticity direction $\xi$ ([core Levi form](#prop:core-levi-form)). No result in the corpus links that scalar to $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.
+Observability is not identified with non-degeneracy of a Levi form. The chapter's plane field lives on the three-dimensional flow domain, where its Levi datum is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ of the vorticity direction $\xi$ ([core Levi form](#prop:core-levi-form)). No result in the corpus links that scalar to $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$.
 
 **3. Tannaka--Krein reconstruction.**
 The fibre functor $\tau$ reconstructs $A$ as a functional Hopf algebra using Tannaka--Krein duality. For this algebra to survive as a **:refterm[quantum group]{#quantum-su2}** (avoiding degeneration into a quantum groupoid), its representation category must be semisimple. Observability ensures the adjoint representation remains **simple** (rejecting any trivial sub-representation), a strict requirement for $\mathrm{Rep}(\mathrm{SU}_q(2))$ semisimplicity.
@@ -18,7 +18,7 @@ The [mass identity](#def:mass-identity) $m \propto \oint_\varrho \|\nabla_A q\| 
 The [SU(2) emergence theorem](#thm:su2-emergence) requires observability to extract the gauge group $\mathrm{SU}(2)$ from the QOU axioms. Stripping observability collapses the gauge group to a lesser subgroup (e.g., $\mathrm{U}(1)$). The stunted representation theory fails to produce the complete particle spectrum: hadronic physics vanishes.
 
 **6. Measurability.**
-The descriptor "observable" is absolute: every internal degree of freedom of $A$ responds to measurement through the fibre functor $\tau$. A non-trivial morphism $\phi \colon \mathbf{1} \to \mathrm{Ad}(A)$ would introduce a hidden symmetry immune to measurement, hiding a sector of the universe from physical observation.
+The descriptor "observable" is absolute: every internal degree of freedom of $A$ responds to measurement through the fibre functor $\tau$. A non-trivial morphism $\phi \colon \emptystrand \to \mathrm{Ad}(A)$ would introduce a hidden symmetry immune to measurement, hiding a sector of the universe from physical observation.
 
 **Consequences of dropping observability.**
 
@@ -34,4 +34,4 @@ $$
   \text{Observability} \Longrightarrow \mathrm{NS}(A) = e(\xi) \neq 0
 $$
 
-under the unproved structural expectation that $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ excludes $\chi(A) = 0$ ([NS-regular QOU](#def:ns-regular-qou)). The converse fails even as a heuristic: classical PDE blowup could occur without any categorical realisation, while categorical NS-regularity ($\mathrm{NS}(A) = e(\xi) = 0$, $\chi(A) = 0$) is realised by quantum pre-universes such as the two-torus. Within the model, observability encodes a gauge, geometric, and representation-theoretic measurement principle rather than a fluid-dynamical blowup assumption, and $\mathrm{NS}(A) \neq 0$ remains an internal surface Euler class rather than a three-dimensional PDE blowup proof ([NS-regular QOU](#def:ns-regular-qou)).
+under the unproved structural expectation that $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$ excludes $\chi(A) = 0$ ([NS-regular QOU](#def:ns-regular-qou)). The converse fails even as a heuristic: classical PDE blowup could occur without any categorical realisation, while categorical NS-regularity ($\mathrm{NS}(A) = e(\xi) = 0$, $\chi(A) = 0$) is realised by quantum pre-universes such as the two-torus. Within the model, observability encodes a gauge, geometric, and representation-theoretic measurement principle rather than a fluid-dynamical blowup assumption, and $\mathrm{NS}(A) \neq 0$ remains an internal surface Euler class rather than a three-dimensional PDE blowup proof ([NS-regular QOU](#def:ns-regular-qou)).

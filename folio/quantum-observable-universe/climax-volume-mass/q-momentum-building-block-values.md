@@ -3,7 +3,7 @@ The [$q$-momentum](#def:q-momentum) of the building-block knots coincides, at ev
 
 | Knot | Braid word | Writhe $w$ | $p_q$ |
 |------|-----------|:----------:|:-------------:|
-| $0_1$ (unknot) | $e$ | $0$ | $0$ |
+| $\unknot$ (unknot) | $e$ | $0$ | $0$ |
 | $3_1$ (trefoil) | $\sigma_1^3$ | $+3$ | $+3$ |
 | $3_1^{\sigma}$ | $\sigma_1^{-3}$ | $-3$ | $-3$ |
 | $4_1$ (figure-eight) | $\sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}$ | $0$ | $0$ |

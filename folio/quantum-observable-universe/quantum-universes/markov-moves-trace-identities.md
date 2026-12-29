@@ -6,7 +6,7 @@ Let $\mathbf{C}$ be a braided rigid monoidal category with a pivotal structure a
 $$
   \operatorname{tr}\bigl(\beta \cdot c^{\pm 1}_{V,V}\bigr) \;=\; \operatorname{tr}\bigl((\mathrm{id}_X \otimes \kappa^{\pm}_V) \circ \beta\bigr).
 $$
-4. **Scalar curl.** If the curl is a closed diagram acting on $V$, $\operatorname{ptr}_V(c) = s \cdot \mathrm{id}_V$ with $s \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, then $\operatorname{tr}(\beta \cdot c) = s \circ \operatorname{tr}(\beta)$.
+4. **Scalar curl.** If the curl is a closed diagram acting on $V$, $\operatorname{ptr}_V(c) = s \cdot \mathrm{id}_V$ with $s \in \mathrm{End}_{\mathbf{C}}(\emptystrand)$, then $\operatorname{tr}(\beta \cdot c) = s \circ \operatorname{tr}(\beta)$.
 5. **Stabilisation without a crossing.** $\operatorname{tr}(\beta \otimes \mathrm{id}_V) = \operatorname{tr}(\beta)\, d_V$.
 
 So the closure is invariant under the first Markov move and changes under the second by the curl, a Reidemeister-I loop. When the curl is a scalar (item 4), as for the generator of a Temperley–Lieb category, the second move multiplies the closure by that scalar, and dividing by its power along the writhe gives an invariant of unframed links.

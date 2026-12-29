@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and $\mathcal{A}$ an $R$-algebra, such as $\mathrm{End}_{\mathbf{C}}(A)$ over $R = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$. Suppose the $q$-Laplacian has a finite isotypic decomposition
+Let $R$ be a commutative ring and $\mathcal{A}$ an $R$-algebra, such as $\mathrm{End}_{\mathbf{C}}(A)$ over $R = \mathrm{End}_{\mathbf{C}}(\emptystrand)$. Suppose the $q$-Laplacian has a finite isotypic decomposition
 
 $$
   \widehat{\Delta_q} = \sum_{j} \lambda_j\, \pi_j , \qquad \lambda_j \in R,

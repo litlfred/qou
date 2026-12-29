@@ -22,7 +22,7 @@ algebra $S^2$ is conjugation by the pivotal element, which is the identity
 only in the involutory case.
 
 **Scalars.** For $r \in R$, $S(r \cdot 1) = r\,S(1) = r \cdot 1$, so on
-$\mathrm{End}(\mathbf{1}) \cong R$ the dagger is $S$ and fixes every scalar.
+$\mathrm{End}(\emptystrand) \cong R$ the dagger is $S$ and fixes every scalar.
 
 **Positivity.** Evaluating the composite gives $f^{\dagger} \circ f = \int_A \mu(S(f) \otimes f) = h(f, f)$,
 which is positive for $f \neq 0$ by hypothesis.

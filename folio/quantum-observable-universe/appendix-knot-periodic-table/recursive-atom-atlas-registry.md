@@ -9,7 +9,7 @@ Every entry carries a **methodology tag** recording its derivation method.
 | Tag | Definition | Examples |
 |---|---|---|
 | `principled-derivation` | Knot is the closure of an explicit $\sigma$-braid word in $H_{n_0}(q_0)$ from [Confined particle](#def:confined-particle); $\mathrm{Vol}_{\mathrm{hyp}}$ computed at $\geq 50$ decimal digits via `hp_volume_of_link_closure(braid_word, digits=50)`. | electron $\sigma_0\sigma_1\sigma_0$ $\to$ Hopf link $L_H$, proton/neutron $(\sigma_1 \sigma_2^{-1})^3$ $\to$ $\mathcal{B}_3$. |
-| `principled-gb-nf` | Trivial-NF entries: a single strand (unknot $0_1$) or the pure identity $\mathbf{1}$. | neutrino ($0_1$), quark; the bare photon (identity $\mathbf{1}$, not the unknot). |
+| `principled-gb-nf` | Trivial-NF entries: a single strand (unknot $\unknot$) or the pure identity $\mathbf{1}$. | neutrino ($\unknot$), quark; the bare photon (identity $\mathbf{1}$, not the unknot). |
 | `manual-historical-volume-match` | Knot was identified in earlier work via volume-match against AME; the GB-NF derivation in $H_{n_0}(q_0)$ has not been computed. **Caveat — this tier is AME-inverted**: the knot was chosen as the one whose volume is closest to $B_\mathrm{AME}/\rho$, which is a form of AME-driven fitting — so binding figures quoted from these volumes are **circular, not predictions**. | ${}^2$H = $6_2$, ${}^{3}$H = $8_{11}$, ${}^{3}$He = $L_{6a4}$. |
 | `magic-A-formula` | Algebraic shell-closure formula $A \cdot 8G$ for double-magic light nuclei; no single hyperbolic knot. | ${}^{4}$He. |
 | `recursive-on-⁴He` | Built from $n \cdot {}^{4}\mathrm{He} + n_{\alpha\alpha} \cdot c_{\alpha\alpha}$ recursion; principled given ${}^{4}$He. | ${}^{8}$Be–${}^{40}$Ca. |
@@ -86,14 +86,14 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 
 | Row | Content |
 |--:|---|
-| Braid (NF) | $T_w = \mathbf{1} \in H_1(q_0)$. Closure $\widehat{T_w} = 0_1$ (unknot). |
+| Braid (NF) | $T_w = \mathbf{1} \in H_1(q_0)$. Closure $\widehat{T_w} = \unknot$ (unknot). |
 | Prediction | $m_\nu \approx 0$ MeV (CODATA \cite{codata2022} upper bound $\lesssim 1$ eV). Confinement at $q_0$: by definition Frobenius-PSD ($\Phi^* = \mathbf{1}$). |
 
 **Photon $\gamma$** (4 polarisation $\times$ chirality components)
 
 | Row | Content |
 |--:|---|
-| Braid (NF) | $T_w = \mathbf{1}_{B_4} \in H_4(q_0)$. Closure $\widehat{T_w} = 4 \cdot 0_1$ (4 disjoint unknots). |
+| Braid (NF) | $T_w = \mathbf{1}_{B_4} \in H_4(q_0)$. Closure $\widehat{T_w} = 4 \cdot \unknot$ (4 disjoint unknots). |
 | Prediction | $m_\gamma = 0$ MeV (massless, gauge boson). 4 components encode the $\sigma_0/\sigma_1$ polarisation $\times$ $(+q, -q^{-1})$ chirality on $\mathcal{S}_p$. |
 
 **Quark $\mathfrak{q}$** (single-strand H_1 unit)
@@ -214,7 +214,7 @@ Each per-isotope record lists the knot operators used to build its canonical bra
 |---|---|---|
 | `proton intra` | $\sigma_0\,\sigma_0\,\sigma_0$ in $H_3$ | trefoil $3_1 = T(2,3)$ |
 | `neutron intra` | $\sigma_0^{-1}\,\sigma_0^{-1}\,\sigma_0^{-1}$ in $H_3$ | mirror trefoil |
-| `vortex` $\varrho$ | $\mathbf{1}_{B_1}$ (single-strand identity) | unknot $0_1$ |
+| `vortex` $\varrho$ | $\mathbf{1}_{B_1}$ (single-strand identity) | unknot $\unknot$ |
 
 **Inter-nucleon interfaces** (single-strand crossing at generator $3k+2$):
 

@@ -5,7 +5,7 @@ Hecke algebra $H_n(R, q)$
 $\mathrm{tr}_M \colon H_n(R, q) \to k$
 ([Jones--Markov trace](#thm:markov-trace-ring-level)).
 
-Let $\varrho \colon \mathbf{1} \to A$ be a vortex morphism with braid
+Let $\varrho \colon \emptystrand \to A$ be a vortex morphism with braid
 representative $\beta \in B_n$.  The **mass integrand**
 ([mass identity](#def:mass-identity)) is the composition
 
@@ -15,7 +15,7 @@ $$
   (\textstyle\int_A \otimes \mathrm{id})
   \circ \Delta
   \circ \varrho
-  \colon \mathbf{1} \to A,
+  \colon \emptystrand \to A,
 $$
 
 and $L_{\alpha_\varrho} \in \mathrm{End}_{\mathbf{C}}(A)$ is left multiplication by $\alpha_\varrho$ in the Frobenius--Hopf algebra $A$.

@@ -3,7 +3,7 @@ The triple $(\mathbf{C}, A, \tau)$ and the QOU axioms belong to the **base** of 
 
 Consequently:
 
-- $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A))$ is independent of $q$.
+- $\mathrm{Hom}_{\mathbf{C}}(\emptystrand, \mathrm{Ad}(A))$ is independent of $q$.
 - $c_1(\mathrm{Ad}(A))$ and $c_2(\mathrm{Ad}(A))$ are independent of $q$.
 - The Euler class $e(\xi)$ of the :refterm[Reeb bundle]{#reeb-bundle} is independent of $q$.
 

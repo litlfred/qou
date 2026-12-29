@@ -7,4 +7,4 @@ $$
   \in \mathfrak{su}(2).
 $$
 
-This identifies $\mathbb{P}^1(\mathbb{C})$ with the unit 2-sphere $S^2 \subset \mathfrak{su}(2)$, the coadjoint orbit of $\tfrac{1}{2}\mathrm{diag}(i, -i)$. Observability immediately follows: any $G$-fixed point in $\mathfrak{su}(2)$ would be a scalar matrix, but the only traceless scalar is zero, ensuring $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.
+This identifies $\mathbb{P}^1(\mathbb{C})$ with the unit 2-sphere $S^2 \subset \mathfrak{su}(2)$, the coadjoint orbit of $\tfrac{1}{2}\mathrm{diag}(i, -i)$. Observability immediately follows: any $G$-fixed point in $\mathfrak{su}(2)$ would be a scalar matrix, but the only traceless scalar is zero, ensuring $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$.

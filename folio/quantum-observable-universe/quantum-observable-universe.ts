@@ -53,7 +53,7 @@ export default paper({
     "connection $\\nabla$, canonical on modules that are free over $A$.  The categorical Dirac " +
     "operator $\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to " +
     "A$ weighs $\\nabla$ against its part along the internal time flow $\\xi$.  With a state " +
-    "$\\psi \\colon \\mathbf{1} \\to A$ it gives the categorical Lagrangian " +
+    "$\\psi \\colon \\emptystrand \\to A$ it gives the categorical Lagrangian " +
     "$\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes " +
     "\\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, and the action $\\mathfrak{S}_q " +
     "= \\mathrm{tr}(\\mathcal{L}_q)$ is proved to be its categorical trace.\n\n" +
@@ -108,6 +108,11 @@ export default paper({
     frakI: { tex: "\\mathfrak{I}",  unicode: "ℑ" },
     frakK: { tex: "\\mathfrak{K}",  unicode: "𝔎" },
     frakP: { tex: "\\mathfrak{P}",  unicode: "𝔓" },
+    // The empty strand, the unit for ⊗, and the unknot. Content writes these two
+    // names, so each symbol is chosen here once. Diagrams drawn with tikz and block
+    // titles write the glyph itself. The empty set stays \varnothing or \emptyset.
+    emptystrand: { tex: "\\varnothing", unicode: "∅" },
+    unknot: { tex: "{\\bigcirc}", unicode: "◯" },
     // ω-adic order (leading exponent in Conway normal form).
     // Direct analogue of p-adic ord_p; used in the surreal-numbers
     // appendix as the surreal replacement for classical Big-O.

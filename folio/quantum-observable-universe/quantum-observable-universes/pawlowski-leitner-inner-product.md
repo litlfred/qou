@@ -11,12 +11,12 @@ $$
 ```tex
 \begin{equation}\label{eq:pawlei-inner-product-diagram}
 \begin{tikzcd}[row sep=2.5em, column sep=3em]
-  \mathbf{1} \ar[r, "\mathrm{coev}_{V_j}"]
+  \varnothing \ar[r, "\mathrm{coev}_{V_j}"]
   & V_j \otimes V_j^{\vee}
     \ar[r, "(\phi^{\dagger} \circ \psi) \otimes \mathrm{id}"]
   & V_j \otimes V_j^{\vee}
     \ar[r, "\widetilde{\mathrm{ev}}_{V_j}"]
-  & \mathbf{1}
+  & \varnothing
 \end{tikzcd}
 \end{equation}
 ```
