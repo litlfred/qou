@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T08:46:57Z",
- "generatedBy": "preview-index.yml run 52484493675",
+ "generatedAt": "2026-12-29T08:54:35Z",
+ "generatedBy": "preview-index.yml run 52485621562",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,94 @@
  },
  "prs": [
   {
+   "number": 20428,
+   "title": "Area law at strong coupling when observables do not commute",
+   "stage": "ready",
+   "labels": [],
+   "head": "7660a168260b1aa072b6090a99ea33811d4df392",
+   "branch": "claude/confinement-noncommuting-2026-12-27",
+   "updatedAt": "2026-12-29T08:53:07Z",
+   "createdAt": "2026-12-27T04:11:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 21487,
+   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
+   "stage": "ready",
+   "labels": [],
+   "head": "6cec46cee557cddc1cea8ba9218d5640a2e2dd62",
+   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
+   "updatedAt": "2026-12-29T08:52:44Z",
+   "createdAt": "2026-12-29T08:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 21091,
+   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
+   "stage": "ready",
+   "labels": [],
+   "head": "78c4ad5b59c74d2b8fac4266040567a12a578e90",
+   "branch": "claude/project-thread-qyour9",
+   "updatedAt": "2026-12-29T08:52:40Z",
+   "createdAt": "2026-12-28T00:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
+  {
+   "number": 21496,
+   "title": "Publish \u03b1_s(M_Z) at 4 loops with the corpus's own charm and bottom thresholds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "536d6db166940ef42cba9ce787162f71671c8030",
+   "branch": "claude/alpha-s-corpus-thresholds-1798532773",
+   "updatedAt": "2026-12-29T08:48:48Z",
+   "createdAt": "2026-12-29T08:27:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21405,
+   "title": "Core/HorizonCorpusArea: ordered section over a comm ring with unit hypotheses (clears new T4 crossing)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9753125d32ee3277224fd274249f8d596c69cf18",
+   "branch": "claude/horizon-corpus-area-ring-2026-12-28",
+   "updatedAt": "2026-12-29T08:48:40Z",
+   "createdAt": "2026-12-28T20:53:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 21505,
+   "title": "Lean: spin-orbit operator squares to L\u00b2 \u2212 \u03c3\u00b7L; \u03ba\u00b2 = (j+\u00bd)\u00b2 (qou-zf1b)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b0312f2efdb10e482b825077eb7c489a895cce6f",
+   "branch": "claude/project-thread-x9nkjb",
+   "updatedAt": "2026-12-29T08:46:56Z",
+   "createdAt": "2026-12-29T08:37:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21486,
    "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
    "stage": "ready",
@@ -172,32 +260,6 @@
    }
   },
   {
-   "number": 21496,
-   "title": "Publish \u03b1_s(M_Z) at 4 loops with the corpus's own charm and bottom thresholds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "07fa12fb2cbc3455e5281752b15d7f665dcfe490",
-   "branch": "claude/alpha-s-corpus-thresholds-1798532773",
-   "updatedAt": "2026-12-29T08:45:41Z",
-   "createdAt": "2026-12-29T08:27:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21505,
-   "title": "Lean: spin-orbit operator squares to L\u00b2 \u2212 \u03c3\u00b7L; \u03ba\u00b2 = (j+\u00bd)\u00b2 (qou-zf1b)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b0312f2efdb10e482b825077eb7c489a895cce6f",
-   "branch": "claude/project-thread-x9nkjb",
-   "updatedAt": "2026-12-29T08:45:21Z",
-   "createdAt": "2026-12-29T08:37:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21506,
    "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
    "stage": "ready",
@@ -242,21 +304,6 @@
    "thread": {}
   },
   {
-   "number": 21487,
-   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
-   "stage": "ready",
-   "labels": [],
-   "head": "9723b8628dc9332a1be052ee8451ccbf829ca30e",
-   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
-   "updatedAt": "2026-12-29T08:44:38Z",
-   "createdAt": "2026-12-29T08:17:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 20426,
    "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0; N20 cites it",
    "stage": "ready",
@@ -267,23 +314,6 @@
    "createdAt": "2026-12-27T04:10:02Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21489,
-   "title": "Replace the fold-realises-CPT conjecture with a proof that it fails",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "800911653e9b8c9669fd93e4905ea3ddb31c4ae5",
-   "branch": "claude/project-thread-5k2om0",
-   "updatedAt": "2026-12-29T08:39:38Z",
-   "createdAt": "2026-12-29T08:20:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAdDpQMWZhsmLgxJpyj3mXw"
-   }
   },
   {
    "number": 21479,
@@ -442,21 +472,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 21091,
-   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
-   "stage": "ready",
-   "labels": [],
-   "head": "102e6b9c512f47311becea04b5a87a9483015b27",
-   "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-29T08:34:49Z",
-   "createdAt": "2026-12-28T00:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
    }
   },
   {
@@ -1186,21 +1201,6 @@
    "createdAt": "2026-12-28T21:00:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21405,
-   "title": "Core/HorizonCorpusArea: ordered section over a comm ring with unit hypotheses (clears new T4 crossing)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b6a859dbf1817657dda52d04f27dd9a7e7e7e213",
-   "branch": "claude/horizon-corpus-area-ring-2026-12-28",
-   "updatedAt": "2026-12-28T20:53:31Z",
-   "createdAt": "2026-12-28T20:53:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
   },
   {
    "number": 21404,
@@ -2181,27 +2181,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20428,
-   "title": "Area law at strong coupling when observables do not commute",
-   "stage": "ready",
-   "labels": [],
-   "head": "81c83c3eef4b63a0f7442f4456419996ab09ac1d",
-   "branch": "claude/confinement-noncommuting-2026-12-27",
-   "updatedAt": "2026-12-27T05:50:21Z",
-   "createdAt": "2026-12-27T04:11:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
