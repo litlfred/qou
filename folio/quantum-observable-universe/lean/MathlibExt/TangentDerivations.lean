@@ -36,11 +36,11 @@ noncomputable def flow (X Y : Derivation R A A) : TangentAlgebra R A →ₐ[R] D
     (AlgHom.ofLinearMap
       { toFun := fun a => TrivSqZeroExt.inl (incl R a) + TrivSqZeroExt.inr (incl R (X a))
         map_add' := fun x y => by ext <;> simp
-        map_smul' := fun r x => by ext <;> simp; exact smul_zero (A := TangentAlgebra R A) r }
+        map_smul' := fun r x => by ext <;> simp <;> exact smul_zero (A := TangentAlgebra R A) r }
       (by ext <;> simp) (fun x y => by ext <;> simp [mul_comm]))
     { toFun := fun a => TrivSqZeroExt.inl (diff R a) + TrivSqZeroExt.inr (diff R (X a) + incl R (Y a))
       map_add' := fun x y => by ext <;> simp; abel
-      map_smul' := fun r x => by ext <;> simp; exact smul_zero (A := TangentAlgebra R A) r }
+      map_smul' := fun r x => by ext <;> simp <;> exact smul_zero (A := TangentAlgebra R A) r }
     (fun x y => by
       ext
       · simp [diff_mul]
@@ -149,10 +149,12 @@ noncomputable def mapT {B : Type*} [CommRing B] [Algebra R B] (α : A →ₐ[R] 
   lift ((incl R).comp α) (diff R ∘ₗ α.toLinearMap) fun a b => by simp [diff_mul]
 
 @[simp] theorem mapT_incl {B : Type*} [CommRing B] [Algebra R B] (α : A →ₐ[R] B) (a : A) :
-    mapT α (incl R a) = incl R (α a) := by simp [mapT]
+    mapT α (incl R a) = incl R (α a) :=
+  lift_incl (R := R) ((incl R).comp α) (diff R ∘ₗ α.toLinearMap) _ a
 
 @[simp] theorem mapT_diff {B : Type*} [CommRing B] [Algebra R B] (α : A →ₐ[R] B) (a : A) :
-    mapT α (diff R a) = diff R (α a) := by simp [mapT]
+    mapT α (diff R a) = diff R (α a) :=
+  lift_diff (R := R) ((incl R).comp α) (diff R ∘ₗ α.toLinearMap) _ a
 
 theorem retr_mapT {B : Type*} [CommRing B] [Algebra R B] (α : A →ₐ[R] B) (x : TangentAlgebra R A) :
     retr R (mapT α x) = α (retr R x) := by
@@ -167,12 +169,13 @@ theorem D_conj (α : A ≃ₐ[R] A) (X Y X' Y' : Derivation R A A) (hX : ∀ a, 
   let H : TangentAlgebra R A →ₐ[R] DualNumber (TangentAlgebra R A) := (AlgHom.ofLinearMap
       { toFun := fun x : DualNumber (TangentAlgebra R A) => TrivSqZeroExt.inl (β x.fst) + TrivSqZeroExt.inr (β x.snd)
         map_add' := fun x y => by ext <;> simp
-        map_smul' := fun r x => by ext <;> simp; exact smul_zero (A := TangentAlgebra R A) r }
+        map_smul' := fun r x => by ext <;> simp <;> exact smul_zero (A := TangentAlgebra R A) r }
       (by ext <;> simp) (fun x y => by ext <;> simp [mul_comm])).comp (flow X Y)
   have h : G = H := hom_ext
     (fun a => by simp [G, H, β, flow_incl, hX])
     (fun a => by simp [G, H, β, flow_diff, hX, hY])
   have h2 := congrArg TrivSqZeroExt.snd (DFunLike.congr_fun h x)
+  change (flow X' Y' (mapT α.toAlgHom x)).snd = mapT α.toAlgHom (flow X Y x).snd
   simpa [G, H, β] using h2
 
 end Algebra
@@ -199,7 +202,6 @@ local notation "T" => TangentAlgebra R A
 theorem lTensor_incl₂ (E : T →ₗ[R] T) (X : A →ₗ[R] A) (h : ∀ a, E (incl R a) = incl R (X a)) (t : A ⊗[R] A) :
     E.lTensor T (incl₂ R A t) = incl₂ R A (X.lTensor A t) := by
   induction t with
-  | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => rw [incl₂_tmul, LinearMap.lTensor_tmul, h, LinearMap.lTensor_tmul, incl₂_tmul]
 
@@ -207,7 +209,6 @@ theorem lTensor_diff₂ (E : T →ₗ[R] T) (X Y : A →ₗ[R] A) (h : ∀ a, E 
     (h' : ∀ a, E (diff R a) = diff R (X a) + incl R (Y a)) (t : A ⊗[R] A) :
     E.lTensor T (diff₂ R A t) = diff₂ R A (X.lTensor A t) + incl₂ R A (Y.lTensor A t) := by
   induction t with
-  | zero => simp only [map_zero, add_zero]
   | add x y hx hy => simp only [map_add, hx, hy]; abel
   | tmul a b =>
     rw [diff₂_tmul, map_add, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul, h, h', LinearMap.lTensor_tmul,
@@ -221,11 +222,9 @@ theorem incl₂_injective : Function.Injective (incl₂ R A) := fun x y h => by
 theorem lTensor_mul {H : Type*} [CommRing H] [Algebra R H] (E : Derivation R H H) (x y : H ⊗[R] H) :
     E.toLinearMap.lTensor H (x * y) = x * E.toLinearMap.lTensor H y + y * E.toLinearMap.lTensor H x := by
   induction x with
-  | zero => simp only [zero_mul, map_zero, mul_zero, add_zero]
   | add x x' hx hx' => simp only [add_mul, map_add, hx, hx', mul_add]; abel
   | tmul a b =>
     induction y with
-    | zero => simp only [zero_mul, map_zero, mul_zero, add_zero]
     | add y y' hy hy' => simp only [add_mul, map_add, hy, hy', mul_add]; abel
     | tmul c d =>
       rw [Algebra.TensorProduct.tmul_mul_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul,
@@ -282,14 +281,12 @@ theorem exists_eq_D (E : Derivation R T T) (h : LeftInvariant (R := R) E.toLinea
   have k0 : ∀ t : A ⊗[R] A, TensorProduct.rid R T (φ.lTensor T (incl₂ R A t)) =
       incl R (TensorProduct.rid R A ((φ ∘ₗ (incl R).toLinearMap).lTensor A t)) := fun t => by
     induction t with
-    | zero => simp only [map_zero]
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul a b => simp
   have k1 : ∀ t : A ⊗[R] A, TensorProduct.rid R T (φ.lTensor T (diff₂ R A t)) =
       diff R (TensorProduct.rid R A ((φ ∘ₗ (incl R).toLinearMap).lTensor A t)) +
         incl R (TensorProduct.rid R A ((φ ∘ₗ diff R).lTensor A t)) := fun t => by
     induction t with
-    | zero => simp only [map_zero, add_zero]
     | add x y hx hy => simp only [map_add, hx, hy]; abel
     | tmul a b => simp
   have hX : ∀ a, E (incl R a) = incl R (X a) := fun a => by

@@ -60,7 +60,7 @@ def place {n : ℕ} (A : Finset (Fin (n + 1))) (p : Perm (Fin (n + 1))) : ℤ :=
 
 theorem place_step {n : ℕ} (A : Finset (Fin (n + 1))) (p : Perm (Fin (n + 1))) (l : Letter n) :
     (2 : ℤ) ∣ place A (p * tau l) - place A p - (if crosses A p l then sign l else 0) := by
-  have hne : l.1.castSucc ≠ l.1.succ := (Fin.castSucc_lt_succ _).ne
+  have hne : l.1.castSucc ≠ l.1.succ := (Fin.castSucc_lt_succ (i := l.1)).ne
   have e : place A (p * tau l) - place A p =
       ((if p l.1.succ ∈ A then (l.1.castSucc : ℤ) else 0) - if p l.1.castSucc ∈ A then (l.1.castSucc : ℤ) else 0) +
       ((if p l.1.castSucc ∈ A then (l.1.succ : ℤ) else 0) - if p l.1.succ ∈ A then (l.1.succ : ℤ) else 0) := by

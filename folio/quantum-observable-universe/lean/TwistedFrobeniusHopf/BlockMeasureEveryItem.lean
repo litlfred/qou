@@ -29,9 +29,9 @@ theorem block_measure_every_item {R : Type*} [CommRing R] [DecidableEq R] {A : T
   refine ⟨D.blockMass_sum_eq_one, D.trM_eq_expectation, fun a b h => ?_, fun hd E => ⟨?_, ?_⟩, ?_⟩
   · rw [D.pairing, D.pairing]
     exact sum_congr rfl fun l _ => by rw [h l]
-  · convert D.level_one_eq_top hd E using 1
+  · convert D.level_one_eq_top hd E using 1 <;> rfl
   · intro x
-    convert D.level_le_level_one hd E x using 1
+    convert D.level_le_level_one hd E x using 1 <;> rfl
   · intro _ _ hy
     exact ⟨D.blockMass_nonneg hy, fun x M hM => D.trM_le_of_normalised_le hy hM⟩
 

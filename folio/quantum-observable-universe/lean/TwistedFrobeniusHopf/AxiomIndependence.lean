@@ -298,12 +298,14 @@ section GroupAlgebra
 variable (R G : Type*) [CommRing R] [Group G]
 
 /-- The coefficient of the unit, the Haar integral of the group algebra. -/
-noncomputable def coeffOne : MonoidAlgebra R G →ₗ[R] R := Finsupp.lapply 1
+noncomputable def coeffOne : MonoidAlgebra R G →ₗ[R] R :=
+  Finsupp.lapply 1 ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
-theorem coeffOne_one (r : R) : coeffOne R G (MonoidAlgebra.single 1 r) = r := Finsupp.single_eq_same
+theorem coeffOne_one (r : R) : coeffOne R G (MonoidAlgebra.single 1 r) = r :=
+  Finsupp.single_eq_same (a := (1 : G)) (b := r)
 
 theorem coeffOne_ne {g : G} (h : g ≠ 1) (r : R) : coeffOne R G (MonoidAlgebra.single g r) = 0 :=
-  Finsupp.single_eq_of_ne h.symm
+  Finsupp.single_eq_of_ne (a := g) (a' := (1 : G)) (b := r) h.symm
 
 open TensorProduct in
 /-- `coeffOne` is a two-sided integral of the Hopf algebra `R[G]`. -/
@@ -323,14 +325,14 @@ theorem coeffOne_invariant (a : MonoidAlgebra R G) :
     · simp [coeffOne_ne R G hg]
 
 theorem coeffOne_mul_single (a : MonoidAlgebra R G) (g : G) :
-    coeffOne R G (a * MonoidAlgebra.single g⁻¹ 1) = a g := by
-  change (a * MonoidAlgebra.single g⁻¹ 1 : MonoidAlgebra R G) 1 = a g
-  rw [MonoidAlgebra.mul_single_apply]; simp
+    coeffOne R G (a * MonoidAlgebra.single g⁻¹ 1) = a.coeff g := by
+  change (a * MonoidAlgebra.single g⁻¹ 1 : MonoidAlgebra R G).coeff 1 = a.coeff g
+  rw [MonoidAlgebra.coeff_mul_single_apply]; simp
 
 theorem coeffOne_single_mul (a : MonoidAlgebra R G) (g : G) :
-    coeffOne R G (MonoidAlgebra.single g⁻¹ 1 * a) = a g := by
-  change (MonoidAlgebra.single g⁻¹ 1 * a : MonoidAlgebra R G) 1 = a g
-  rw [MonoidAlgebra.single_mul_apply]; simp
+    coeffOne R G (MonoidAlgebra.single g⁻¹ 1 * a) = a.coeff g := by
+  change (MonoidAlgebra.single g⁻¹ 1 * a : MonoidAlgebra R G).coeff 1 = a.coeff g
+  rw [MonoidAlgebra.coeff_single_mul_apply]; simp
 
 theorem one_comm {G : Type*} [Group G] {g k : G} (h : g * k = 1) : k * g = 1 := by
   rw [mul_eq_one_iff_eq_inv.1 h, mul_inv_cancel]
@@ -351,9 +353,9 @@ theorem coeffOne_symm (a b : MonoidAlgebra R G) : coeffOne R G (a * b) = coeffOn
 
 theorem coeffOne_dual [Fintype G] : IsDual (coeffOne R G) Finset.univ
     (fun g : G => MonoidAlgebra.single g (1 : R)) fun g => MonoidAlgebra.single g⁻¹ 1 := by
-  have e : ∀ a : MonoidAlgebra R G, ∑ g : G, a g • MonoidAlgebra.single g (1 : R) = a := fun a => by
+  have e : ∀ a : MonoidAlgebra R G, ∑ g : G, a.coeff g • MonoidAlgebra.single g (1 : R) = a := fun a => by
     simp only [MonoidAlgebra.smul_single, smul_eq_mul, mul_one]
-    exact Finsupp.univ_sum_single a
+    exact MonoidAlgebra.coeff_injective (by simp [MonoidAlgebra.coeff_sum, MonoidAlgebra.coeff_single])
   refine ⟨fun b => ?_, fun a => ?_⟩
   · simp only [coeffOne_single_mul]; exact e b
   · have := e a
@@ -369,10 +371,10 @@ theorem no_copairing_of_infinite [Nontrivial R] [Infinite G] :
       (∀ a, (∀ b, coeffOne R G (b * a) = 0) → a = 0) ∧
       ∀ (h : MonoidAlgebra R G →ₗ[R] R) (ι : Type*) (s : Finset ι) (x y : ι → MonoidAlgebra R G), ¬ IsDual h s x y := by
   refine ⟨by rw [MonoidAlgebra.one_def, coeffOne_one],
-    fun a H => Finsupp.ext fun g => by rw [← coeffOne_mul_single, H]; rfl,
-    fun a H => Finsupp.ext fun g => by rw [← coeffOne_single_mul, H]; rfl, fun h ι s x y d => ?_⟩
+    fun a H => MonoidAlgebra.ext (Finsupp.ext fun g => by rw [← coeffOne_mul_single, H]; rfl),
+    fun a H => MonoidAlgebra.ext (Finsupp.ext fun g => by rw [← coeffOne_single_mul, H]; rfl), fun h ι s x y d => ?_⟩
   haveI := finite_of_copairing d
-  haveI : Module.Finite R (G →₀ R) := this
+  haveI : Module.Finite R (G →₀ R) := Module.Finite.equiv (MonoidAlgebra.coeffLinearEquiv R)
   exact not_finite_iff_infinite.2 ‹Infinite G› (Module.Finite.finite_basis (Finsupp.basisSingleOne (R := R) (ι := G)))
 
 /-- Over every nonzero ring there is a Frobenius algebra whose two closures differ. -/
@@ -396,7 +398,7 @@ variable (R G : Type*) [CommRing R] [Group G]
 /-- If the group algebra of a finite group is semisimple, the order of the group is a unit. -/
 theorem card_isUnit_of_semisimple [Fintype G] [h : IsSemisimpleRing (MonoidAlgebra R G)] :
     IsUnit (Fintype.card G : R) := by
-  let ε : MonoidAlgebra R G →ₐ[R] R := MonoidAlgebra.lift R G R 1
+  let ε : MonoidAlgebra R G →ₐ[R] R := MonoidAlgebra.lift R R G 1
   have hε : ∀ g : G, ε (MonoidAlgebra.single g 1) = 1 := fun g => by simp [ε]
   obtain ⟨J, hJ⟩ := exists_isCompl (RingHom.ker ε : Submodule (MonoidAlgebra R G) (MonoidAlgebra R G))
   obtain ⟨i, hi, j, hj, hij⟩ := Submodule.mem_sup.1 (hJ.sup_eq_top ▸ Submodule.mem_top (x := (1 : MonoidAlgebra R G)))
@@ -409,11 +411,11 @@ theorem card_isUnit_of_semisimple [Fintype G] [h : IsSemisimpleRing (MonoidAlgeb
       change ε _ = 0
       rw [map_sub, map_mul, hε, one_mul, sub_self]
     · exact Submodule.sub_mem _ (J.smul_mem _ hj) hj
-  have hc : ∀ g : G, j g = j 1 := fun g => by
-    have h1 : (MonoidAlgebra.single g 1 * j : MonoidAlgebra R G) g = j g := by rw [hg]
-    rw [MonoidAlgebra.single_mul_apply, inv_mul_cancel, one_mul] at h1
+  have hc : ∀ g : G, j.coeff g = j.coeff 1 := fun g => by
+    have h1 : (MonoidAlgebra.single g 1 * j : MonoidAlgebra R G).coeff g = j.coeff g := by rw [hg]
+    rw [MonoidAlgebra.coeff_single_mul_apply, inv_mul_cancel, one_mul] at h1
     exact h1.symm
-  refine isUnit_of_mul_eq_one _ (j 1) ?_
+  refine IsUnit.of_mul_eq_one (j.coeff 1) ?_
   rw [← hj1, MonoidAlgebra.lift_apply, Finsupp.sum_fintype _ _ (by simp)]
   simp [hc]
 

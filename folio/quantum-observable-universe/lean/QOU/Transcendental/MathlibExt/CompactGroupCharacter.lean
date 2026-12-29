@@ -32,7 +32,7 @@ theorem haar_character {G : Type u} [Group G] [TopologicalSpace G] [IsTopologica
         ∫ g, LinearMap.trace ℂ W (π g) ∂μ = Module.finrank ℂ π.invariants := by
   refine ⟨fun f y => ?_, fun W _ _ _ π hπ => ?_⟩
   · have hm : μ.map (· * y) = μ := by
-      haveI : IsProbabilityMeasure (μ.map (· * y)) := Measure.isProbabilityMeasure_map (measurable_mul_const y).aemeasurable
+      haveI : IsProbabilityMeasure (μ.map (· * y)) := (Measure.isProbabilityMeasure_map_iff (measurable_mul_const y).aemeasurable).2 inferInstance
       exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
     calc ∫ x, f (x * y) ∂μ = ∫ x, f x ∂(μ.map (· * y)) :=
         ((MeasurableEquiv.mulRight y).measurableEmbedding.integral_map f).symm

@@ -74,7 +74,7 @@ theorem dF_mon (a b c : ℕ) : dF (mon a b c : MvPolynomial (Fin 3) R) =
   ring
 
 /-- The monomials of degree `n` and weight `2n − 2i`. -/
-def wt (n i : ℕ) : Submodule R (MvPolynomial (Fin 3) R) := Submodule.span R {x | ∃ a b c, a + b + c = n ∧ b + 2 * c = i ∧ x = mon a b c}
+noncomputable def wt (n i : ℕ) : Submodule R (MvPolynomial (Fin 3) R) := Submodule.span R {x | ∃ a b c, a + b + c = n ∧ b + 2 * c = i ∧ x = mon a b c}
 
 theorem dF_wt {n i : ℕ} {x : MvPolynomial (Fin 3) R} (hx : x ∈ wt n i) : dF x ∈ wt n (i + 1) := by
   induction hx using Submodule.span_induction with
@@ -106,7 +106,7 @@ theorem pow_eq_zero {n i : ℕ} (h : 2 * n < i) : (rep.f ^ i) (X 0 ^ n : MvPolyn
   rw [this] at h1; exact h1
 
 /-- The multiples of `Q` of degree `n`. -/
-def mulQ (n : ℕ) : Submodule R (MvPolynomial (Fin 3) R) := Submodule.span R {x | ∃ a b c, a + b + c + 2 = n ∧ x = Q * mon a b c}
+noncomputable def mulQ (n : ℕ) : Submodule R (MvPolynomial (Fin 3) R) := Submodule.span R {x | ∃ a b c, a + b + c + 2 = n ∧ x = Q * mon a b c}
 
 /-- Modulo `Q` there is one monomial for each weight. -/
 theorem reduce (b : ℕ) : ∀ a c : ℕ, ∃ r : R, (mon a b c : MvPolynomial (Fin 3) R) - r • mon (a + b / 2) (b % 2)
@@ -215,7 +215,7 @@ theorem pr_nor {n i : ℕ} (h : i ≤ 2 * n) :
 theorem binary_inj {a b : ℕ} {r s : R} (h : r • (X 0 ^ a * X 1 ^ b : MvPolynomial (Fin 2) R) = s • (X 0 ^ a * X 1 ^ b)) : r = s := by
   have e : (X 0 ^ a * X 1 ^ b : MvPolynomial (Fin 2) R) = monomial (Finsupp.single 0 a + Finsupp.single 1 b) 1 := by
     rw [X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul, one_mul]
-  have := congrArg (coeff (Finsupp.single 0 a + Finsupp.single 1 b)) h
+  have := congrArg (fun p : MvPolynomial (Fin 2) R => p.coeff (Finsupp.single 0 a + Finsupp.single 1 b)) h
   rw [e, coeff_smul, coeff_smul, coeff_monomial, if_pos rfl] at this
   simpa using this
 
@@ -225,17 +225,17 @@ theorem binary_inj {a b : ℕ} {r s : R} (h : r • (X 0 ^ a * X 1 ^ b : MvPolyn
 theorem Q_regular {p : MvPolynomial (Fin 3) R} (h : Q * p = 0) : p = 0 := by
   by_contra hp
   obtain ⟨m, hm, hmax⟩ := Finset.exists_max_image p.support (fun m => m 1) (MvPolynomial.support_nonempty.2 hp)
-  have h1 := congrArg (coeff (m + Finsupp.single 1 2)) h
+  have h1 := congrArg (fun p => AddMonoidAlgebra.coeff p (m + Finsupp.single 1 2)) h
   have e : (Q : MvPolynomial (Fin 3) R) * p =
       p * monomial (Finsupp.single 1 2) 1 - (4 : R) • (p * monomial (Finsupp.single 0 1 + Finsupp.single 2 1) 1) := by
     have e1 : (monomial (Finsupp.single 1 2) 1 : MvPolynomial (Fin 3) R) = X 1 ^ 2 := by rw [X_pow_eq_monomial]
     have e2 : (monomial (Finsupp.single 0 1 + Finsupp.single 2 1) 1 : MvPolynomial (Fin 3) R) = X 0 * X 2 := by
       rw [X, X, monomial_mul, one_mul]
     rw [e1, e2, MvPolynomial.smul_eq_C_mul, map_ofNat, Q]; ring
-  rw [e, coeff_sub, coeff_mul_monomial, mul_one, coeff_smul, coeff_mul_monomial', coeff_zero] at h1
+  rw [e, AddMonoidAlgebra.coeff_sub, Finsupp.coe_sub, Pi.sub_apply, coeff_mul_monomial, mul_one, coeff_smul, coeff_mul_monomial', AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h1
   refine MvPolynomial.mem_support_iff.1 hm ?_
   split_ifs at h1 with h2
-  · have h3 : coeff (m + Finsupp.single 1 2 - (Finsupp.single 0 1 + Finsupp.single 2 1)) p = 0 := by
+  · have h3 : p.coeff (m + Finsupp.single 1 2 - (Finsupp.single 0 1 + Finsupp.single 2 1)) = 0 := by
       by_contra h4
       have := hmax _ (MvPolynomial.mem_support_iff.2 h4)
       simp at this
@@ -257,7 +257,7 @@ theorem hom_induction {n : ℕ} {S : Submodule R (MvPolynomial (Fin 3) R)} (hS :
   have hd := hp (MvPolynomial.mem_support_iff.1 hm)
   rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ (by simp), Fin.sum_univ_three] at hd
   simp only [Pi.one_apply, smul_eq_mul, mul_one] at hd
-  have e : monomial m (coeff m p) = coeff m p • mon (m 0) (m 1) (m 2) := by
+  have e : monomial m (p.coeff m) = p.coeff m • mon (m 0) (m 1) (m 2) := by
     have em : Finsupp.single 0 (m 0) + Finsupp.single 1 (m 1) + Finsupp.single 2 (m 2) = m := by
       refine Finsupp.ext fun i => ?_
       fin_cases i <;> simp
@@ -321,10 +321,10 @@ theorem desc_unit {n i : ℕ} (h : i ≤ 2 * n) : IsUnit ((2 * n).descFactorial 
 theorem phi_inj {n : ℕ} {y : Fin (2 * n + 1) → R} (h : pr (phi n y) = 0) : y = 0 := by
   rw [phi_apply, map_sum] at h
   funext i
-  have h1 := congrArg (coeff (Finsupp.single 0 (2 * n - i.val) + Finsupp.single 1 i.val)) h
+  have h1 := congrArg (fun p => AddMonoidAlgebra.coeff p (Finsupp.single 0 (2 * n - i.val) + Finsupp.single 1 i.val)) h
   rw [coeff_sum, Finset.sum_eq_single i (fun j _ hj => ?_) (by simp)] at h1
   · rw [map_smul, pr_pow, X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul, one_mul, coeff_smul, coeff_smul, coeff_monomial, if_pos rfl,
-      coeff_zero, smul_eq_mul, smul_eq_mul, mul_one, mul_assoc] at h1
+      AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, smul_eq_mul, smul_eq_mul, mul_one, mul_assoc] at h1
     exact (((isUnit_nat (Nat.factorial_pos _)).ringInverse).mul (desc_unit (Nat.lt_succ_iff.1 i.2))).mul_left_eq_zero.1 h1
   · rw [map_smul, pr_pow, X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul, one_mul, coeff_smul, coeff_smul, coeff_monomial, if_neg,
       smul_zero,

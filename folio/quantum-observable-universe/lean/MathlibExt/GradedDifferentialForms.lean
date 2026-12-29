@@ -33,7 +33,7 @@ variable {R S Γ : Type*} [CommRing R] [Ring S] [Algebra R S] [DecidableEq Γ] [
 
 /-- The ring map `x ↦ ∑ x_m T^m` of a graded algebra. -/
 noncomputable def coact : S →+* AddMonoidAlgebra S Γ :=
-  (DirectSum.toSemiring (fun i => (Finsupp.singleAddHom i).comp (𝒢 i).subtype.toAddMonoidHom) rfl fun a b => by
+  (DirectSum.toSemiring (fun i => (AddMonoidAlgebra.singleAddHom i).comp (𝒢 i).subtype.toAddMonoidHom) rfl fun a b => by
     exact (AddMonoidAlgebra.single_mul_single ..).symm).comp (decomposeRingEquiv 𝒢).toRingHom
 
 theorem coact_of_mem {x : S} {m : Γ} (h : x ∈ 𝒢 m) : coact 𝒢 x = single m x := by

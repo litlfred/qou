@@ -28,7 +28,7 @@ def S2 : Type := {p : ℂ × ℝ // Complex.normSq p.1 + p.2 ^ 2 = 1}
 
 namespace S2
 
-instance : TopologicalSpace S2 := instTopologicalSpaceSubtype
+noncomputable instance : TopologicalSpace S2 := instTopologicalSpaceSubtype
 
 instance : T2Space S2 := inferInstanceAs (T2Space {p : ℂ × ℝ // Complex.normSq p.1 + p.2 ^ 2 = 1})
 
@@ -53,7 +53,7 @@ noncomputable def polar (p : S2) : Icc (0 : ℝ) Real.pi := ⟨Real.arccos p.z, 
 /-- The sphere without its poles. -/
 def Off : Type := {p : S2 // p.z ^ 2 < 1}
 
-instance : TopologicalSpace Off := instTopologicalSpaceSubtype
+noncomputable instance : TopologicalSpace Off := instTopologicalSpaceSubtype
 
 end S2
 
@@ -240,7 +240,7 @@ theorem u1_equivariant_reduction :
       fun p => ?_, fun g hg => ContinuousMap.ext fun φ => ?_⟩
     · refine hf (E p).1 (E.symm (1, (E p).2)) p (congrArg Subtype.val (E.injective ?_ : p = ⟨(E p).1 • (E.symm (1, (E p).2)).1,
         (E.symm (1, (E p).2)).2⟩))
-      rw [hEr (E p).1 (E.symm (1, (E p).2)) ⟨_, _⟩ rfl, E.apply_symm_apply, mul_one]
+      erw [hEr (E p).1 (E.symm (1, (E p).2)) ⟨_, _⟩ rfl, E.apply_symm_apply, mul_one]
     · show g φ = f (E.symm (1, φ))
       rw [hg, E.apply_symm_apply, Circle.coe_one, one_zpow, one_mul]
   · rw [hg, hg, hEr u p p' h, Circle.coe_mul, mul_zpow, mul_assoc]

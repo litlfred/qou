@@ -39,7 +39,7 @@ theorem unitary_of_orthonormal {h : ℤ → ℤ → ℝ} (hs : ∀ r s, h r s = 
       simpa only [LinearIsometry.toSpanSingleton_apply] using this
     have h2 := h1.mapL (innerSL ℝ (lp.single 2 k (1 : ℝ) : L2))
     have h3 : ∀ w : L2, innerSL ℝ (lp.single 2 k (1 : ℝ) : L2) w = w k := fun w => by
-      rw [innerSL_apply, lp.inner_single_left]; simp
+      rw [innerSL_apply_apply, lp.inner_single_left]; simp
     rw [h3] at h2
     refine h2.unique ?_
     refine (lp.hasSum_inner (𝕜 := ℝ) (v k) c).congr_fun fun s => ?_
