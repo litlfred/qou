@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-standard-model-sectors",
     "papers/quantum-observable-universe/blocks/prop-sector-independence",
-    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
+    "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-standard-model-sectors",
   "tags": [

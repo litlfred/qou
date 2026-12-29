@@ -26,7 +26,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Surreal notation — quick cheat sheet (formal development in appendix) | [rem:surreal-notation-cheat-sheet](#rem:surreal-notation-cheat-sheet) | [Mechanics of the Aether](#chap:mechanics-of-the-aether) |
 | Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ | [rem:conway-normal-form](#rem:conway-normal-form) | [Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations](#app:surreals) |
 
-### Volume II: Elements
+### Volume II: The Standard Model and Matter
 
 | Notation | Where | Chapter |
 |----------|-------|---------|

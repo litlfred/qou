@@ -53,6 +53,22 @@
         },
         "reviewed_tree": "772f7280eb116f27ba8dfc4ee52b93d38d56fe84",
         "evidence": "Page, proof and Lean statement read side by side: the named theorem states every item of the page with the same hypotheses, and the narrative proof follows the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "6d677eeec4cc",
+          "ts": "6565e87f44fb",
+          "lean": "476f72a9d6e9",
+          "lean_statement": "5173fdc4e584"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
+        "evidence": "Part 4 names (T-q)(T+1)=0 and T=q sigma, parameter q^2; content unchanged."
       }
     ]
   }

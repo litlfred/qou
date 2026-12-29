@@ -1,27 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.RingTheory.Algebraic.Integral
+import MathlibContrib.Analysis.Core.AlgebraicNatCastCpowRat
 
 /-!
-# Rational powers of natural numbers are algebraic
+# `QOU.Core.AlgebraicNatCastCpowRat` (import shim)
 
-Moved out of `QOU.Transcendental.Zeta.GammaStandardRelations` by the per-theorem strangler
-(names and namespace unchanged).
+This module moved to `MathlibContrib.Analysis.Core.AlgebraicNatCastCpowRat` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Core.AlgebraicNatCastCpowRat` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace QOU.Transcendental.Zeta.GammaStandard
-
-open Complex
-
-/-- `r^q` is algebraic for `r ∈ ℕ`, `q ∈ ℚ`. -/
-theorem isAlgebraic_natCast_cpow_rat (r : ℕ) (q : ℚ) : IsAlgebraic ℚ ((r : ℂ) ^ (q : ℂ)) := by
-  refine IsAlgebraic.of_pow (n := q.den) q.pos ?_
-  rw [← cpow_nat_mul, show (q.den : ℂ) * q = (q.num : ℤ) by
-    have h := Rat.mul_den_eq_num q
-    have h' : ((q : ℂ) * (q.den : ℂ)) = (q.num : ℂ) := by exact_mod_cast h
-    rw [mul_comm]; exact h', cpow_intCast]
-  have : ((r : ℂ) ^ q.num) = algebraMap ℚ ℂ ((r : ℚ) ^ q.num) := by simp
-  rw [this]; exact isAlgebraic_algebraMap _
-
-end QOU.Transcendental.Zeta.GammaStandard

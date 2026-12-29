@@ -36,6 +36,22 @@
         },
         "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
         "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+      },
+      {
+        "field_hash": {
+          "md": "861e5de7fb53",
+          "ts": "8f5b7aeffe57",
+          "lean": "a3cb02604e15",
+          "lean_statement": "8e3720f7cdc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
+        "evidence": "LHS stated as v3||S^3\\K|| (Murakami-Murakami); equals Vol_hyp on hyperbolic, 0 on torus knots."
       }
     ],
     "proof-statement-integrity": [

@@ -68,6 +68,7 @@ export default chapter({
       blocks: [
         "quantum-universe-intro",
         "frobenius-hopf-substrate",
+        "universal-frame",
         "quantum-universe",
         "categorical-time",
         "categorical-time-calculus",
@@ -96,6 +97,8 @@ export default chapter({
         "trace-monoid-braid-words",
         "haar-integral-facts",
         "haar-integral-facts-proof",
+        "strands-determine-aether",
+        "strands-determine-aether-proof",
         "left-trace-equals-right-trace",
         "left-trace-equals-right-trace-proof",
         "calculus-dictionary",
