@@ -17,7 +17,7 @@ Pages: axiom-independence.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at 5bc7a8895282, three clauses open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at 2b8cfa82d975); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -41,3 +41,10 @@ coefficient" on `R[x]/(x^n)`, `n >= 2`, has `lambda(1) = 0`. So this example is 
 of `Z/p` over `F_p`: it is `F_p[x]/(x^p)` with `x = g - 1`, "coefficient of `1`" is a normalised symmetric integral, and it is not
 semisimple. Use it, with its Lean statement, or drop the conclusion on models.
 3. Lean, item 4: the page says that `K` is a 3-cycle, and the theorem says only that some unit `K` exists. Name it.
+
+Settled at 2b8cfa82d975. Clause 1: item 3 is now for a bilinear form on a module, and item 7 gives the Hopf-Haar example. The Haar pairing
+of `O_q(SU(2))` has dual bases on every truncation, and for `N >= 2`, that is spin at least `1/2`, the two traces of some endomorphism differ
+for every choice of dual bases, because `nu^2 alpha = q^{-4} alpha` and `q^4 - 1` is a unit. The page names the category, the modules with
+the flip, and says that the form on the group algebra of `S_3` is not the Haar integral. Clause 2: the sentence on jet thickenings is gone;
+"coefficient of 1" is a two-sided, normalised, symmetric integral of `R[G]`, and `R[G]` semisimple forces `|G|` to be a unit (item 8), so
+`Z/p` over `F_p` is an example. Clause 3: item 4 names the 3-cycle. The theorem compiles here on `propext`, `Classical.choice`, `Quot.sound`.
