@@ -1,1 +1,0 @@
-In the :refterm[classical limit]{#classical-limit-functor} $q \to 1$, $\log_q z$ becomes $\log z$ and the equation of the [unit particle state](#def:unit-particle-state) becomes $d\,\mathrm{Li} = dz/\log z$. So $\mathrm{Li}_q(z)$ recovers the logarithmic integral $\mathrm{li}(z)$.

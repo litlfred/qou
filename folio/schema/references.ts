@@ -81,7 +81,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import type { Data as CSLData, Person as CSLPerson, Date as CSLDate, ItemType } from "csl-json";
-import { paperIdentity } from "../quantum-observable-universe/identity";
+import { paperIdentity } from "../meqou-foundations/identity";
 
 // ── Re-exports for consumer convenience ─────────────────────────
 export type { CSLData, CSLPerson, CSLDate, ItemType };
