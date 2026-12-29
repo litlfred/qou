@@ -10,7 +10,7 @@ $$
   \operatorname{End}_{\mathbf{C}}(V_{\mathrm f}) = R \cdot \mathrm{id}_{V_{\mathrm f}} \cong R .
 $$
 
-This is the former named choice N68: the [fundamental object](#def:fundamental-object) $V_{\mathrm f}$ of a [quantum observable universe](#def:quantum-observable-universe) is simple when its braiding is a multiple of $c_q$.
+The [fundamental object](#def:fundamental-object) $V_{\mathrm f}$ of a [quantum observable universe](#def:quantum-observable-universe) is simple when its braiding is a multiple of $c_q$.
 
 **What it says.** A non-scalar idempotent $p \in \operatorname{End}(V_{\mathrm f})$ would split $V_{\mathrm f} = pV_{\mathrm f} \oplus (1-p)V_{\mathrm f}$ into two sectors, so $V_{\mathrm f}$ would be a composite. The fundamental object has no such internal parts: it is elementary in the sense of Wigner, for whom an elementary system is an irreducible representation \cite{wigner1939}. When $\epsilon$ identifies $V_{\mathrm f}$ with its dual, morphisms $V_{\mathrm f} \otimes V_{\mathrm f} \to \varnothing$ correspond to endomorphisms of $V_{\mathrm f}$, and item 2 says that every such pairing is $s\,\epsilon$ for some $s \in R$: there is one volume form on $V_{\mathrm f}$, up to a scalar.
 
