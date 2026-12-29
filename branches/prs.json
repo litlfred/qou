@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T15:02:46Z",
- "generatedBy": "preview-index.yml run 52547488785",
+ "generatedAt": "2026-12-29T15:05:38Z",
+ "generatedBy": "preview-index.yml run 52547832644",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,18 +115,32 @@
  },
  "prs": [
   {
-   "number": 21517,
-   "title": "Lean split: land the first 311 MathlibContrib files on Lean 4.35",
+   "number": 21548,
+   "title": "Lean split batch 3: 1,042 modules move to MathlibContrib",
    "stage": "ready",
    "labels": [],
-   "head": "2726430c43c4da26f02ed97745e87542ffef6f6f",
+   "head": "e03536a20f2149ee9433a370f21afd0fc4fdaa29",
    "branch": "claude/project-thread-uk39qm",
-   "updatedAt": "2026-12-29T15:02:19Z",
-   "createdAt": "2026-12-29T09:37:13Z",
+   "updatedAt": "2026-12-29T15:04:48Z",
+   "createdAt": "2026-12-29T15:04:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21547,
+   "title": "Time difference: a product rule with the commutator, and related work",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "ef50d6de4d7bd6b491fa79a8dd1828ba0f958086",
+   "branch": "claude/time-difference-related-work-2026-12-29",
+   "updatedAt": "2026-12-29T15:04:27Z",
+   "createdAt": "2026-12-29T15:04:25Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAwmKLv9xqSwTv24WgxeghS"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMMDytVUxR1XjhQ1REyNN1cv"
    }
   },
   {
@@ -628,20 +642,6 @@
    }
   },
   {
-   "number": 21522,
-   "title": "RT-3 rank 4: loop sign, Vol = v3\u00b7norm, Dipper\u2013James parameter, q-integers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "33fd7ead7b8544663e0087ca2b842afdda47ccf4",
-   "branch": "claude/rt3-rank4-conventions-2026-12-29",
-   "updatedAt": "2026-12-29T10:02:03Z",
-   "createdAt": "2026-12-29T09:48:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21168,
    "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
    "stage": "ready",
@@ -722,21 +722,6 @@
    "branch": "claude/project-thread-jap8e4-batch-2",
    "updatedAt": "2026-12-29T09:37:21Z",
    "createdAt": "2026-12-28T16:57:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
-   }
-  },
-  {
-   "number": 21317,
-   "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
-   "stage": "ready",
-   "labels": [],
-   "head": "42b6e7812bdaadbc8ffcb2950aac2309b1580075",
-   "branch": "claude/project-thread-jap8e4",
-   "updatedAt": "2026-12-29T09:37:21Z",
-   "createdAt": "2026-12-28T16:07:44Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
