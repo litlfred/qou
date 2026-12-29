@@ -1,3 +1,5 @@
+import MathlibExt.HomogeneousRelationGrowth
+import MathlibExt.SerreCriticalRing
 import MathlibExt.VolumeFormRing
 import QOU.BraidsAndKnots.ColourRankThreeHecke
 import QOU.BraidsAndKnots.ColourRingNoetherian
@@ -12,6 +14,9 @@ Two statements about a strand `Y` of degree `k` whose volume form is the `q`-ant
   repeats "degree three" and cannot be the reason for it.
 * `noetherian_iff_le_three`: the ring of critical points of the volume form, cut out by its first
   derivatives, is Noetherian exactly when `k ≤ 3`. The condition does not mention three.
+* `derivatives_bound_degree`: the same bound for every form on three or more letters, so for the
+  volume form of every Hecke symmetry of rank at least three; and an example on two letters, the
+  quantum Serre relations, where it fails.
 
 The first derivatives are labelled by the antistrand and are sums of words of `k - 1` letters. For
 `k = 3` they are relations between two strands; from `k = 4` on two strands have no relation. For
@@ -201,17 +206,28 @@ theorem noetherian_iff_le_three [Nontrivial R] [IsNoetherianRing R] (q : Rˣ) (m
     · exact criticalRing_two q
     · exact criticalRing_three q
 
-/-- **How many derivatives a degree needs.** The first derivatives of the `q`-antisymmetric volume
-form of degree `k = 1 + m` cut out a Noetherian ring exactly when `k ≤ 3`. For every form that
-vanishes on words with a repeated letter, a Noetherian ring of `j`-fold derivatives forces the
-degree `j + m` to be at most `j + 2`. -/
+/-- **How the derivatives bound the degree.**
+
+1. The first derivatives of the `q`-antisymmetric volume form of degree `k = 1 + m` cut out a
+   Noetherian ring exactly when `k ≤ 3`.
+2. For a form that vanishes on words with a repeated letter, a Noetherian ring of `j`-fold
+   derivatives forces the degree `j + m` to be at most `j + 2`.
+3. For *every* form on three or more letters, a Noetherian ring of first derivatives forces the
+   degree to be at most three.
+4. On two letters this fails: some form of degree four has a Noetherian ring of first
+   derivatives. -/
 theorem derivatives_bound_degree [Nontrivial R] [IsNoetherianRing R] :
     (∀ (q : Rˣ) (m : ℕ), IsNoetherianRing (CriticalRing (q : R) m) ↔ 1 + m ≤ 3) ∧
-    ∀ (n j m : ℕ) (w : (Fin (j + m) → Fin n) → R), 2 ≤ n → DistinctLetters w →
-      IsNoetherianRing (DerivRing w) → j + m ≤ j + 2 := by
-  refine ⟨noetherian_iff_le_three, fun n j m w hn hw h => ?_⟩
-  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.2 hn
-  exact le_of_isNoetherianRing hw h
+    (∀ (n j m : ℕ) (w : (Fin (j + m) → Fin n) → R), 2 ≤ n → DistinctLetters w →
+      IsNoetherianRing (DerivRing w) → j + m ≤ j + 2) ∧
+    (∀ (n m : ℕ) (w : (Fin (1 + m) → Fin n) → R), 3 ≤ n →
+      IsNoetherianRing (DerivRing w) → 1 + m ≤ 3) ∧
+    ∀ v : Rˣ, IsNoetherianRing (DerivRing (j := 1) (m := 3) (serreForm v)) := by
+  refine ⟨noetherian_iff_le_three, fun n j m w hn hw h => ?_, fun n m w hn h => ?_,
+    isNoetherianRing_serreForm⟩
+  · have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.2 hn
+    exact le_of_isNoetherianRing hw h
+  · exact degree_le_three_of_three_letters (by simpa using hn) h
 
 end Volume
 

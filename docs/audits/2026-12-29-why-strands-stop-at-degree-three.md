@@ -73,11 +73,14 @@ clauses 1 and 2 put it in.
   needs one rule for all strands, "first derivatives, always". The rule is natural (critical points
   of the volume form, one relation per antistrand) but it is a choice, and adopting it as an axiom
   is Carl's decision.
-* **The form.** The theorem is for forms that vanish on repeated letters. For a general Hecke
-  symmetry the space can have more letters than k. Then counting replaces the argument: with n ≥ 3
-  letters and at most n relations of degree at least 3 the ranks are at least 2^t
-  (`VolumeFormRing.two_pow_le`, from the Golod–Shafarevich inequality as a hypothesis), and a
-  graded Noetherian ring grows more slowly (Stephenson and Zhang, cited).
+* **The form.** Settled for every form on three or more letters (Lean
+  `VolumeFormRing.not_isNoetherianRing_of_three_letters`): Golod–Shafarevich for relations of any one
+  degree (`GolodShafarevich.golodShafarevich_degree`) gives ranks at least 2^t, and Stephenson and
+  Zhang, already in Lean, exclude that for a Noetherian ring. So the volume form of every Hecke
+  symmetry of degree k ≥ 4 on n ≥ 3 letters is covered. On two letters the bound is false: the
+  quantum Serre relations of sl₃ are the first derivatives of a form of degree four, and their
+  ring, the negative half of U_v(sl₃), is Noetherian (`isNoetherianRing_serreForm`). A strand of
+  degree k ≥ 4 on two letters must be excluded by its antisymmetry (at least k letters).
 * **That such a strand exists.** The condition bounds the degree; it does not produce W.
 
 ## 4. Check of the first answer given in the project chat
@@ -107,8 +110,9 @@ relations of the algebra are relations between neighbouring pairs.
   (2 letters, cubic); the algebras A(ε, N).
 * D. R. Stephenson and J. J. Zhang, *Growth of graded noetherian rings*, Proc. AMS 125 (1997).
 
-New here: every nonzero commutative base ring, every q, no growth theorem, the comparison across
-degrees, and the use as a reason for degree three.
+New here: every nonzero commutative base ring, every q, no growth theorem for forms with different
+letters, the comparison across degrees, and the use as a reason for degree three.
 
-Lean: `MathlibExt/VolumeFormRing.lean`, `QOU/BraidsAndKnots/DegreeThreeReason.lean`; no `sorry`,
+Lean: `MathlibExt/VolumeFormRing.lean`, `MathlibExt/HomogeneousRelationGrowth.lean`,
+`MathlibExt/SerreCriticalRing.lean`, `QOU/BraidsAndKnots/DegreeThreeReason.lean`; no `sorry`,
 only the three standard axioms.

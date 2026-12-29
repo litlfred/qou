@@ -1486,6 +1486,7 @@ import MathlibExt.HochschildCochainCupAndGerstenhaber
 import MathlibExt.HochschildSeparableHomology
 import MathlibExt.HochschildSeparableVanishing
 import MathlibExt.HomogeneousRegular
+import MathlibExt.HomogeneousRelationGrowth
 import MathlibExt.HomologyConjugate
 import MathlibExt.HomologyOfCycles
 import MathlibExt.HomotopyDescent
@@ -1877,6 +1878,7 @@ import MathlibExt.SchlafliAlgebra
 import MathlibExt.SelbergRuelle.EulerFactors
 import MathlibExt.SeparatedGauss
 import MathlibExt.SeparatedHeight
+import MathlibExt.SerreCriticalRing
 import MathlibExt.SeparatedIndex
 import MathlibExt.SeparatedRepresentation
 import MathlibExt.SeparatedWronskian
