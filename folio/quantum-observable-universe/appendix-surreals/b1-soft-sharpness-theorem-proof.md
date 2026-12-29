@@ -4,7 +4,7 @@ A non-real embedding is used twice. It gives $F$ a complex place, which makes th
 
 **Items 2 and 3.** Item 2 is the limit in the [description of the depth-two dilogarithms](#prop:depth-2-identification-bloch-suslin): a non-real number is neither $0$ nor $1$. If $|\sigma(z)| \geq 1$, the inverse lies in the closed unit disc, where the same limit applies, and $D(1/x) = -D(x)$.
 
-**Item 4.** Let $x = \sigma(z)$ and suppose first that $\operatorname{Im} x > 0$. The triangle with vertices $0, 1, x$ has angles $\alpha, \beta, \gamma > 0$ with $\alpha + \beta + \gamma = \pi$, and Milnor's formula \cite{milnor1982} is
+**Item 4.** Let $x = \sigma(z)$ and suppose first that $\operatorname{Im} x > 0$. The triangle with vertices $0, 1, x$ has angles $\alpha, \beta, \gamma > 0$ with $\alpha + \beta + \gamma = \pi$, and [the volume of an ideal tetrahedron](#thm:ideal-tetrahedron-volume) gives
 
 $$
 D(x) = \Lambda(\alpha) + \Lambda(\beta) + \Lambda(\gamma), \qquad \Lambda(\theta) = -\int_0^\theta \log|2 \sin t| \, dt ,

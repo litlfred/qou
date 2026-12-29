@@ -10,7 +10,7 @@ Inputs, read as the exact values they are:
   * m_e: the CODATA decimal (`qou_substrate.codata` value string), exact;
   * m_pi: the PDG rational 13957039/100000, exact;
   * Vol(4_1): `vol_4_1_ball` (Arb polylog, proved error bound);
-  * alpha_EM (Form B): the cubic's root by an interval Newton step that proves existence and
+  * alpha_EM (Form C; was Form B until 2026-12-27): the cubic's root by an interval Newton step that proves existence and
     uniqueness in the returned ball;
   * nucleon masses: the canonical formulas at the pin, m_p = 2(m_e Vol/hbar_q^2 F_Bor - 6 m_e)
     and m_n = m_p + Q_beta_scored(q, m_e) + m_e (the mpf path reads these from the
@@ -160,8 +160,10 @@ class BallHankel4RowPlancherel:
         return qf[sum(lam)] * (vand / den) ** 2
 
 
-def solve_alpha_form_b_ball(q: arb) -> arb:
-    """Form-B cubic root  -H h^2 a^3 + H a^2 + T a - 1 = 0  as a certified ball.
+def solve_alpha_form_c_ball(q: arb) -> arb:
+    """Form C cubic root  (c_2 - H h^2) a^3 + H a^2 + T a - 1 = 0  as a certified ball,
+    c_2 = H (zeta(3) - Li_3(q^-2)) / (8 pi). Form C (owner tap "Move them all to Form C",
+    2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger); Form B is c_2 = 0.
 
     Newton on the midpoint gives a candidate; one interval Newton step
     N(X) = m - f(m)/f'(X) with N(X) inside X proves a unique root in N(X)."""
@@ -169,12 +171,14 @@ def solve_alpha_form_b_ball(q: arb) -> arb:
     h2 = (q - 1 / q) ** 2
     t_term = q * q_int(9, q) * q_int(10, q) + 2 / (3 * pi)
     h_term = q_int(2, q) / (8 * pi)
+    from flint import acb
+    c3 = h_term * (arb(3).zeta() - acb(q ** (-2)).polylog(3).real) / (8 * pi) - h_term * h2
 
     def f(a):
-        return -h_term * h2 * a ** 3 + h_term * a ** 2 + t_term * a - 1
+        return c3 * a ** 3 + h_term * a ** 2 + t_term * a - 1
 
     def fp(a):
-        return -3 * h_term * h2 * a ** 2 + 2 * h_term * a + t_term
+        return 3 * c3 * a ** 2 + 2 * h_term * a + t_term
 
     a = (1 / t_term).mid()
     for _ in range(200):
@@ -190,7 +194,7 @@ def solve_alpha_form_b_ball(q: arb) -> arb:
         if NX.rad() < X.rad() and X.contains(NX):
             return NX
         eps *= 4
-    raise ArithmeticError("interval Newton did not certify the Form-B root")
+    raise ArithmeticError("interval Newton did not certify the Form C root")
 
 
 def _h12_alpha_quartet(q: arb) -> tuple[arb, arb, int]:
@@ -242,7 +246,7 @@ def scales_ball() -> dict[str, Any]:
     phi1 = (1 / q_int(2, q0)) * e0
     phi2 = (1 + q0 ** 2 / (q0 ** 4 + q0 ** 2 + 1)) * e0
     phi3 = (2 + 1 / q_int(4, q0)) * e0
-    alpha = solve_alpha_form_b_ball(q0)
+    alpha = solve_alpha_form_c_ball(q0)
     p4a, z4_12, n12 = _h12_alpha_quartet(q0)
     b4_net = -e0 * p4a.log()
     fcc = (4 * pi * arb(2).sqrt() / 3).root(3)
@@ -254,7 +258,7 @@ def scales_ball() -> dict[str, Any]:
     m_n = m_p + q_beta_scored_mev(q0, me) + me
     out = {
         "q0": q0, "h0": h0, "m_e_MeV": me, "m_pi_MeV": m_pi, "m_p_pred_MeV": m_p_pred,
-        "alpha_em_form_b": alpha, "e0_tower_MeV": e0,
+        "alpha_em_form_c": alpha, "e0_tower_MeV": e0,
         "phi1_wenzl_MeV": phi1, "phi2_wenzl_MeV": phi2, "phi3_wenzl_MeV": phi3,
         "p4_su4_h12": p4a, "z4_su4_h12": z4_12, "n_partitions_su4_h12": n12,
         "b4_hankel_net_MeV": b4_net, "b4_hankel_strong_MeV": b4_net + ec_he4,

@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-matrix-block-higman-norm"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.matrix_block_higman_norm",
   "text": "matrix-block-higman-norm-proof.md",
   "provenance": "authored"
 }

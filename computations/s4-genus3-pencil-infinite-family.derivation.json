@@ -1,0 +1,64 @@
+{
+  "target": "The S₄-invariant ternary quartics form the pencil C_λ : x⁴+y⁴+z⁴ + λ(x²y²+y²z²+z²x²) = 0, smooth (genus 3) for λ ∉ {2, −2, −1}; infinitely many pairwise non-isomorphic genus-3 curves admit a faithful S₄ action",
+  "target_value": "dim (Sym⁴ ℚ³)^G = 2; singular members exactly λ ∈ {2, −2, −1} (and λ = ∞)",
+  "target_tolerance": 0.0,
+  "description": "Chain for the exact checks C1–C7 of the producer (Fraction / integer arithmetic) and the moduli argument it states in prose. Scope-(a): refutes the S₄ bridge as an argument for the Bring → Klein degeneration, not the degeneration (bean qou-8p1a). Not checked: the value of λ at which the Klein quartic sits (needs ℚ(√−7)); hyperelliptic genus-3 curves with S₄ lie outside the pencil and only enlarge the family. The moduli step uses only finiteness of Aut for genus ≥ 2, not the Hurwitz bound.",
+  "steps": [
+    {
+      "name": "The monomial S₄ in PGL₃",
+      "operation": "G = ⟨coordinate permutations, even sign changes⟩ ⊂ GL₃(ℤ) has order 24, meets the scalars only in 1 (so acts faithfully on P²), has element-order profile {1:1, 2:9, 3:8, 4:6}, and is V₄ ⋊ S₃ with S₃ acting on V₄ \\ {1} as the full symmetric group; hence G ≅ S₄.",
+      "inputs": [],
+      "output_name": "monomial_s4",
+      "output_value": "G ≅ S₄ ⊂ PGL₃",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "Scalar commutant",
+      "operation": "The commutant of G in M₃(ℚ) is the scalars, so the 3-dimensional representation is absolutely irreducible (Schur), and the normaliser of G in PGL₃ is finite.",
+      "inputs": ["monomial_s4", "Schur"],
+      "output_name": "finite_normaliser",
+      "output_value": "End_G(ℚ³) = ℚ; N_{PGL₃}(G) finite",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "serre1977"
+    },
+    {
+      "name": "Invariant quartics form a pencil",
+      "operation": "The G-invariant quartic forms are spanned by q₀ = x⁴+y⁴+z⁴ and q₁ = x²y²+y²z²+z²x², which are linearly independent: a 2-dimensional space, i.e. the pencil C_λ = q₀ + λq₁.",
+      "inputs": ["monomial_s4"],
+      "output_name": "pencil",
+      "output_value": "(Sym⁴)^G = ⟨q₀, q₁⟩",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "Singular members",
+      "operation": "C_λ is singular exactly at λ ∈ {2, −2, −1} (λ = 2 is the double conic (x²+y²+z²)², λ = −2 a product of four lines, λ = −1 singular at (1:1:1)); otherwise it is a smooth plane quartic, of genus (4−1)(4−2)/2 = 3.",
+      "inputs": ["pencil"],
+      "output_name": "smooth_genus3",
+      "output_value": "C_λ smooth of genus 3 for λ ∉ {2, −2, −1, ∞}",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "Infinitely many isomorphism classes",
+      "operation": "If g ∈ PGL₃ carries C_λ to C_μ then gGg⁻¹ ⊂ Aut(C_μ), which is finite (genus ≥ 2) and so has finitely many S₄ subgroups; with N_{PGL₃}(G) finite, only finitely many g occur, so {λ : C_λ ≅ C_μ} is finite. A P¹ of λ with finite fibres meets infinitely many isomorphism classes.",
+      "inputs": ["smooth_genus3", "finite_normaliser"],
+      "output_name": "infinite_family",
+      "output_value": "infinitely many non-isomorphic genus-3 curves with a faithful S₄",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "Exact checks C1–C7",
+      "operation": "C1–C4 for the group, C5 invariant space of dimension 2, C6 the two discriminant determinants as exact polynomial identities in λ plus an explicit singular point (F = F_x = F_y = F_z = 0) at each bad λ and smooth samples elsewhere, C7 genus 3; all pass. The moduli step is argued in prose, not machine-checked.",
+      "inputs": ["infinite_family"],
+      "output_name": "checked",
+      "output_value": "all_checks_pass = true",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/s4_genus3_pencil_infinite_family.py; witness s4-genus3-pencil-infinite-family.witness.json"
+    }
+  ]
+}

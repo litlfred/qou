@@ -6,7 +6,7 @@ export default remark({
   interprets: "prop:confinement-categorical",
   uses: [
     "rem:borromean-baryon-interpretation",
-    "conj:chirality-residue-mass-term",
+    "prop:chirality-residue-mass-term",
     "cor:gauge-coupling-uniqueness",
     "prop:cp-character-ratio-writhe",
     "prop:force-carrier-bring-uniqueness",

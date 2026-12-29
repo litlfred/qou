@@ -75,4 +75,23 @@ radical element). -/
 theorem gramDist_eq_zero_iff (v : ι → E) (i j : ι) : gramDist v i j = 0 ↔ v i = v j := by
   rw [gramDist_eq_norm, norm_eq_zero, sub_eq_zero]
 
+/-- **The Gram distance is the distance of the vectors.**
+1. `G i i + G j j - 2 G i j = ‖v i - v j‖²`, which is not negative.
+2. `d i j = ‖v i - v j‖` is the only number that is not negative and has this square.
+3. `d` is a pseudometric.
+4. `d i j = 0` exactly when `v i = v j`. -/
+theorem gram_distance_euclidean (v : ι → E) :
+    (∀ i j, gram v i i + gram v j j - 2 * gram v i j = ‖v i - v j‖ ^ 2 ∧
+      0 ≤ gram v i i + gram v j j - 2 * gram v i j) ∧
+    (∀ i j, 0 ≤ gramDist v i j ∧
+      gramDist v i j ^ 2 = gram v i i + gram v j j - 2 * gram v i j ∧
+      ∀ t : ℝ, 0 ≤ t → t ^ 2 = gram v i i + gram v j j - 2 * gram v i j → t = gramDist v i j) ∧
+    ((∀ i, gramDist v i i = 0) ∧ (∀ i j, gramDist v i j = gramDist v j i) ∧
+      ∀ i j k, gramDist v i k ≤ gramDist v i j + gramDist v j k) ∧
+    ∀ i j, gramDist v i j = 0 ↔ v i = v j :=
+  ⟨fun i j => ⟨gramDistSq_eq v i j, gramDistSq_nonneg v i j⟩,
+    fun i j => ⟨norm_nonneg _, gramDist_sq v i j, fun _ ht h =>
+      (pow_left_inj₀ ht (norm_nonneg _) two_ne_zero).mp (h.trans (gramDist_sq v i j).symm)⟩,
+    ⟨gramDist_self v, gramDist_comm v, gramDist_triangle v⟩, gramDist_eq_zero_iff v⟩
+
 end QOU.Optimization.GramNearness

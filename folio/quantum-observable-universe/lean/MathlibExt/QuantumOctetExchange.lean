@@ -42,19 +42,19 @@ lemma bb_ext {Q : Type*} [AddCommGroup Q] [Module A Q] {f g : Vn n A ⊗[A] Vn n
 
 variable (q : Aˣ)
 
-lemma vv_E (i : Fin n) (a b : Fin (n + 1)) : (tens (vec n q) (vec n q)).E i (ve a ⊗ₜ ve b) =
+lemma vv_E (i : Fin n) (a b : Fin (n + 1)) : (tensPair (vec n q) (vec n q)).E i (ve a ⊗ₜ ve b) =
     (if a = i.succ then ((kap q i b : Aˣ) : A) • ve i.castSucc ⊗ₜ[A] ve b else 0) +
       if b = i.succ then ve a ⊗ₜ[A] ve i.castSucc else 0 := by
   rw [tensor_E, vec_E_ve, vec_E_ve, vec_Kz_ve, zpow_one, tmul_smul]
   split_ifs <;> simp
 
-lemma vv_F (i : Fin n) (a b : Fin (n + 1)) : (tens (vec n q) (vec n q)).F i (ve a ⊗ₜ ve b) =
+lemma vv_F (i : Fin n) (a b : Fin (n + 1)) : (tensPair (vec n q) (vec n q)).F i (ve a ⊗ₜ ve b) =
     (if a = i.castSucc then ve i.succ ⊗ₜ[A] ve b else 0) +
       if b = i.castSucc then (((kap q i a)⁻¹ : Aˣ) : A) • ve a ⊗ₜ[A] ve i.succ else 0 := by
   rw [tensor_F, vec_F_ve, vec_F_ve, vec_Kz_ve, zpow_neg_one, ← smul_tmul']
   split_ifs <;> simp
 
-lemma vv_P (μ : Fin n → ℤ) (a b : Fin (n + 1)) : (tens (vec n q) (vec n q)).P μ (ve a ⊗ₜ ve b) =
+lemma vv_P (μ : Fin n → ℤ) (a b : Fin (n + 1)) : (tensPair (vec n q) (vec n q)).P μ (ve a ⊗ₜ ve b) =
     if μ = vwt a + vwt b then ve (A := A) a ⊗ₜ[A] ve b else 0 :=
   tensor_P _ _ _ _ (vec_P_ve a) (vec_P_ve b)
 
@@ -99,14 +99,14 @@ lemma order_other {i : Fin n} {b : Fin (n + 1)} (h1 : b ≠ i.castSucc) (h2 : b 
   omega
 
 /-- The crossing commutes with the quantum group. -/
-theorem intertwines_sig : Intertwines (tens (vec n q) (vec n q)) (tens (vec n q) (vec n q)) (sig n q) := by
+theorem intertwines_sig : Intertwines (tensPair (vec n q) (vec n q)) (tensPair (vec n q) (vec n q)) (sig n q) := by
   have hq : (q : A) * ((q⁻¹ : Aˣ) : A) = 1 := q.mul_inv
-  refine ⟨fun i => LinearMap.congr_fun (f := sig n q ∘ₗ (tens (vec n q) (vec n q)).E i)
-      (g := (tens (vec n q) (vec n q)).E i ∘ₗ sig n q) (bb_ext fun a b => ?_),
-    fun i => LinearMap.congr_fun (f := sig n q ∘ₗ (tens (vec n q) (vec n q)).F i)
-      (g := (tens (vec n q) (vec n q)).F i ∘ₗ sig n q) (bb_ext fun a b => ?_),
-    fun μ => LinearMap.congr_fun (f := sig n q ∘ₗ (tens (vec n q) (vec n q)).P μ)
-      (g := (tens (vec n q) (vec n q)).P μ ∘ₗ sig n q) (bb_ext fun a b => ?_)⟩ <;>
+  refine ⟨fun i => LinearMap.congr_fun (f := sig n q ∘ₗ (tensPair (vec n q) (vec n q)).E i)
+      (g := (tensPair (vec n q) (vec n q)).E i ∘ₗ sig n q) (bb_ext fun a b => ?_),
+    fun i => LinearMap.congr_fun (f := sig n q ∘ₗ (tensPair (vec n q) (vec n q)).F i)
+      (g := (tensPair (vec n q) (vec n q)).F i ∘ₗ sig n q) (bb_ext fun a b => ?_),
+    fun μ => LinearMap.congr_fun (f := sig n q ∘ₗ (tensPair (vec n q) (vec n q)).P μ)
+      (g := (tensPair (vec n q) (vec n q)).P μ ∘ₗ sig n q) (bb_ext fun a b => ?_)⟩ <;>
     rw [LinearMap.comp_apply, LinearMap.comp_apply, sig_ve]
   · have hcs := cs_ne_su i
     have hlt := clt i
@@ -185,10 +185,10 @@ theorem sigInv_mul_sig : sigInv n q * sig n q = 1 := LinearMap.ext fun x => by
 
 /-- A vector of the weight of `e_0 ⊗ e_n`. -/
 lemma eq_of_weight {t : Vn n A ⊗[A] Vn n A} {c d : Fin (n + 1)} (hcd : c ≠ d)
-    (h : (tens (vec n q) (vec n q)).P (vwt c + vwt d) t = t) :
+    (h : (tensPair (vec n q) (vec n q)).P (vwt c + vwt d) t = t) :
     t = (bb n A).repr t (c, d) • ve c ⊗ₜ[A] ve d + (bb n A).repr t (d, c) • ve d ⊗ₜ[A] ve c := by
   have h1 : ∀ p : Fin (n + 1) × Fin (n + 1), ¬(p = (c, d) ∨ p = (d, c)) → (bb n A).repr t p = 0 := fun p hp => by
-    have h2 : (bb n A).coord p ∘ₗ (tens (vec n q) (vec n q)).P (vwt c + vwt d) = 0 := bb_ext fun a b => by
+    have h2 : (bb n A).coord p ∘ₗ (tensPair (vec n q) (vec n q)).P (vwt c + vwt d) = 0 := bb_ext fun a b => by
       rw [LinearMap.comp_apply, vv_P]
       split_ifs with h3
       · rw [← bb_apply, Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply, if_neg]
@@ -207,14 +207,14 @@ lemma eq_of_weight {t : Vn n A ⊗[A] Vn n A} {c d : Fin (n + 1)} (hcd : c ≠ d
 
 lemma vv_ext {Q : Type*} [AddCommGroup Q] [Module A Q]
     {τ : QWt q (cartanA n) (fun _ => 1) (Module.End A Q)} {f g : Vn n A ⊗[A] Vn n A →ₗ[A] Q}
-    (hf : Intertwines (tens (vec n q) (vec n q)) τ f) (hg : Intertwines (tens (vec n q) (vec n q)) τ g)
+    (hf : Intertwines (tensPair (vec n q) (vec n q)) τ f) (hg : Intertwines (tensPair (vec n q) (vec n q)) τ g)
     (h : f (ve 0 ⊗ₜ ve (Fin.last n)) = g (ve 0 ⊗ₜ ve (Fin.last n))) : f = g :=
   ext_cyclic (vec_E_zero (q := q)) (fun _ hT => vec_gen_F hT.F) (fun _ => vec_gen_E) hf hg h
 
 /-- **The commutant.** The maps `V ⊗ V → V ⊗ V` that commute with every `E_i` and `F_i` and preserve weights are the
 `α + β σ`. -/
 theorem commutant (hn : n ≠ 0) {T : Module.End A (Vn n A ⊗[A] Vn n A)}
-    (hT : Intertwines (tens (vec n q) (vec n q)) (tens (vec n q) (vec n q)) T) :
+    (hT : Intertwines (tensPair (vec n q) (vec n q)) (tensPair (vec n q) (vec n q)) T) :
     ∃! p : A × A, T = p.1 • LinearMap.id + p.2 • sig n q := by
   have hne := zero_ne_last hn
   have hs : sig n q (ve 0 ⊗ₜ ve (Fin.last n)) = ve (A := A) (Fin.last n) ⊗ₜ ve 0 := by
@@ -272,8 +272,8 @@ lemma emit_apply (T : Module.End A (Vn n A ⊗[A] Vn n A)) (v : Vn n A) :
     TensorProduct.assoc_symm_tmul]
 
 lemma intertwines_emit {T : Module.End A (Vn n A ⊗[A] Vn n A)}
-    (hT : Intertwines (tens (vec n q) (vec n q)) (tens (vec n q) (vec n q)) T) :
-    Intertwines (vec n q) (tens (vec n q) (vecVecDual n q)) (emit T) := by
+    (hT : Intertwines (tensPair (vec n q) (vec n q)) (tensPair (vec n q) (vec n q)) T) :
+    Intertwines (vec n q) (tensPair (vec n q) (vecVecDual n q)) (emit T) := by
   have h1 := (intertwines_rid' q (vec (A := A) n q)).symm
   have h2 := Intertwines.map cartanA_symm cartanA_diag cartanA_off (Intertwines.id (ρ := vec (A := A) n q))
     (intertwines_coev (n := n) (A := A) q)
@@ -290,7 +290,7 @@ noncomputable def capR (n : ℕ) (q : Aˣ) : Vn n A ⊗[A] VV n A →ₗ[A] Vn n
 
 lemma capR_tmul (x : Vn n A) (z : VV n A) : capR n q (x ⊗ₜ z) = qtr q z • x := by simp [capR]
 
-lemma intertwines_capR : Intertwines (tens (vec n q) (vecVecDual n q)) (vec (A := A) n q) (capR n q) :=
+lemma intertwines_capR : Intertwines (tensPair (vec n q) (vecVecDual n q)) (vec (A := A) n q) (capR n q) :=
   (Intertwines.map _ _ _ Intertwines.id (intertwines_qtr q)).comp (intertwines_rid' q _)
 
 /-- The second strand of `α + β σ` closed: `α [N] + β q^N`. -/
@@ -342,15 +342,15 @@ noncomputable def exchange (em : Vn n A →ₗ[A] Vn n A ⊗[A] Oct n q) (ab : O
 
 /-- `T` is an exchange of one octet, by maps of modules. -/
 def IsExchange (T : Module.End A (Vn n A ⊗[A] Vn n A)) : Prop :=
-  ∃ em ab, Intertwines (vec n q) (tens (vec n q) (octet n q)) em ∧
-    Intertwines (tens (octet n q) (vec n q)) (vec n q) ab ∧ T = exchange q em ab
+  ∃ em ab, Intertwines (vec n q) (tensPair (vec n q) (octet n q)) em ∧
+    Intertwines (tensPair (octet n q) (vec n q)) (vec n q) ab ∧ T = exchange q em ab
 
 variable {q}
 
 lemma intertwines_exchange {em : Vn n A →ₗ[A] Vn n A ⊗[A] Oct n q} {ab : Oct n q ⊗[A] Vn n A →ₗ[A] Vn n A}
-    (h1 : Intertwines (vec n q) (tens (vec n q) (octet n q)) em)
-    (h2 : Intertwines (tens (octet n q) (vec n q)) (vec n q) ab) :
-    Intertwines (tens (vec n q) (vec n q)) (tens (vec n q) (vec n q)) (exchange q em ab) :=
+    (h1 : Intertwines (vec n q) (tensPair (vec n q) (octet n q)) em)
+    (h2 : Intertwines (tensPair (octet n q) (vec n q)) (vec n q) ab) :
+    Intertwines (tensPair (vec n q) (vec n q)) (tensPair (vec n q) (vec n q)) (exchange q em ab) :=
   ((Intertwines.map _ _ _ h1 Intertwines.id).comp (intertwines_assoc _ _ _)).comp (Intertwines.map _ _ _ Intertwines.id h2)
 
 variable (q)
@@ -431,7 +431,7 @@ lemma retr_subtype : retr n q ∘ₗ (Oct n q).subtype = LinearMap.id := LinearM
 
 /-- `xchg` is an exchange. -/
 theorem isExchange_smul_xchg (r : A) : IsExchange q (r • xchg n q) := by
-  have h0 : Intertwines (tens (vec (A := A) n q) (vec n q)) (tens (vec n q) (vec n q)) (xchg n q) :=
+  have h0 : Intertwines (tensPair (vec (A := A) n q) (vec n q)) (tensPair (vec n q) (vec n q)) (xchg n q) :=
     (Intertwines.id.smul _).add ((intertwines_sig q).smul _)
   let em : Vn n A →ₗ[A] Vn n A ⊗[A] Oct n q := TensorProduct.map LinearMap.id (retr n q) ∘ₗ emit (xchg n q)
   have h1 : TensorProduct.map LinearMap.id (Oct n q).subtype ∘ₗ em = emit (xchg n q) := LinearMap.ext fun v =>

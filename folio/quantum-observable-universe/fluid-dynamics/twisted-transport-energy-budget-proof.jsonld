@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-twisted-transport-energy-budget",
     "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-positive"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.ModalTriad.twisted_energy_budget",
+  "leanRef": "qou:QOU.FluidDynamics.ModalTriad.twisted_transport_energy_budget",
   "text": "twisted-transport-energy-budget-proof.md",
   "provenance": "authored"
 }

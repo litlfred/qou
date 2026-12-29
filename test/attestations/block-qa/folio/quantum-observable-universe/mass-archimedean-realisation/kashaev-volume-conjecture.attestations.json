@@ -20,6 +20,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ddae53d4ada3",
+          "ts": "aee2f1402860",
+          "lean": "a3cb02604e15",
+          "lean_statement": "8e3720f7cdc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
+        "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
       }
     ],
     "proof-statement-integrity": [

@@ -377,9 +377,9 @@ theorem not_commute : g₀ * (g₀ * s₀ * g₀ * s₀) ≠ g₀ * s₀ * g₀ 
 /-- **A non-commutative symmetric labelling of Bring's surface by braids.** For every `L ≥ 29`
 there is an `A₅`-equivariant homomorphism from the fundamental group of Bring's surface to the
 braid group on `L + 1` strands whose image is not commutative. -/
-theorem exists_nonabelian (L : ℕ) (hL : 29 ≤ L) :
-    ∃ f : K →* BraidGroup L, IsEquivariant K f ∧ ∃ k l, f k * f l ≠ f l * f k := by
-  have hL' : 10 * (2 + 1) ≤ L + 1 := by omega
+theorem exists_nonabelian_tubes (L : ℕ) (hL' : 10 * (2 + 1) ≤ L + 1) :
+    ∃ f : K →* BraidGroup L, IsEquivariant K f ∧ (∃ k l, f k * f l ≠ f l * f k) ∧
+      ∀ k, ∃ a : Fin 10 → BraidGroup 2, f k = MonoidHom.noncommPiCoprod (tube hL') (tube_commute hL') a := by
   let χ : BraidGroup 2 ⧸ Tw →* Abelianization (BraidGroup 2 ⧸ Tw) := Abelianization.of
   have hg : χ g₀ = 1 := by
     have : g₀ ∈ (commutator (BraidGroup 2)).map (QuotientGroup.mk' Tw) := ⟨g₃, g₃_mem, rfl⟩
@@ -397,13 +397,18 @@ theorem exists_nonabelian (L : ℕ) (hL : 29 ≤ L) :
         MonoidHom.range_eq_map, ← Subgroup.map_commutator] at h'
       obtain ⟨c, hc, e⟩ := h'
       exact ⟨c, hc, e⟩)
-  refine ⟨f, hf, k₁, k₂, fun h => ?_⟩
+  refine ⟨f, hf, ⟨k₁, k₂, fun h => ?_⟩, fun k => (ha k).imp fun _ h => h.2.2⟩
   obtain ⟨a, -, ha1, ha2⟩ := ha k₁
   obtain ⟨b, -, hb1, hb2⟩ := ha k₂
   rw [ha2, hb2, ← map_mul, ← map_mul] at h
   have h1 := congrArg (QuotientGroup.mk (s := Tw)) (congrFun (tubes_injective hL' h) 1)
   simp only [Pi.mul_apply, QuotientGroup.mk_mul, ha1, hb1, phi_k₁, phi_k₂] at h1
   exact not_commute h1
+
+/-- The same without the tubes. -/
+theorem exists_nonabelian (L : ℕ) (hL : 29 ≤ L) :
+    ∃ f : K →* BraidGroup L, IsEquivariant K f ∧ ∃ k l, f k * f l ≠ f l * f k :=
+  (exists_nonabelian_tubes L (by omega)).imp fun _ h => ⟨h.1, h.2.1⟩
 
 /-! ### Five tubes, one for each point -/
 
@@ -462,14 +467,14 @@ end Five
 /-- **Non-trivial symmetric labellings from ten strands on.** For every `L ≥ 9` there is a
 non-trivial `A₅`-equivariant homomorphism from the fundamental group of Bring's surface to the
 braid group on `L + 1` strands. -/
-theorem exists_nontrivial (L : ℕ) (hL : 9 ≤ L) :
-    ∃ f : K →* BraidGroup L, IsEquivariant K f ∧ ∃ k, f k ≠ 1 := by
-  have hL' : 5 * (1 + 1) ≤ L + 1 := by omega
+theorem exists_nontrivial_tubes (L : ℕ) (hL' : 5 * (1 + 1) ≤ L + 1) :
+    ∃ f : K →* BraidGroup L, IsEquivariant K f ∧ (∃ k, f k ≠ 1) ∧
+      ∀ k, ∃ a : Fin 5 → BraidGroup 1, f k = MonoidHom.noncommPiCoprod (tube hL') (tube_commute hL') a := by
   obtain ⟨f, hf, ha⟩ := exists_equivariant (Z := ⊥) (C := ⊤) (bot_inf_eq _)
     (tube hL') (tube_commute hL') (exists_perm hL') K (Psi (QuotientGroup.mk (σ 0)))
     (fun k hk => (psi_right _ k).trans hk)
     (fun k _ i => (QuotientGroup.mk_surjective _).imp fun c h => ⟨trivial, h⟩)
-  refine ⟨f, hf, k₁, fun h => ?_⟩
+  refine ⟨f, hf, ⟨k₁, fun h => ?_⟩, fun k => (ha k).imp fun _ h => h.2.2⟩
   obtain ⟨a, -, ha1, ha2⟩ := ha k₁
   have h0 : a = 1 := tubes_injective hL' (by rw [← ha2, h, map_one])
   have h1 := ha1 0
@@ -479,6 +484,11 @@ theorem exists_nontrivial (L : ℕ) (hL : 9 ≤ L) :
   have h3 := congrArg (exponentSum 1) (Subgroup.mem_bot.1 h2)
   rw [exponentSum_σ, (exponentSum 1).map_one] at h3
   exact absurd (congrArg Multiplicative.toAdd h3) (by decide)
+
+/-- The same without the tubes. -/
+theorem exists_nontrivial (L : ℕ) (hL : 9 ≤ L) :
+    ∃ f : K →* BraidGroup L, IsEquivariant K f ∧ ∃ k, f k ≠ 1 :=
+  (exists_nontrivial_tubes L (by omega)).imp fun _ h => ⟨h.1, h.2.1⟩
 
 /-! ### The surface group does not depend on the map to `A₅` -/
 
@@ -548,5 +558,17 @@ theorem ker_eq (φ : Delta →* Equiv.Perm (Fin 5)) (h : ∃ a b, φ a * φ b �
   ext d
   rw [MonoidHom.mem_ker, MonoidHom.mem_ker, ← key]
   exact (map_eq_one_iff (MulAut.conj (ay ^ (i : ℕ) * t)) (MulEquiv.injective _)).symm
+
+/-- **Every item of `prop:bring-braid-labellings-tubes`**, for the braid group on `L + 1` strands. The fundamental group `K` of Bring's
+surface is the kernel of every map from `Δ(2,5,5)` to `S₅` with non-commutative image. (1) From ten strands on there is a non-trivial
+`A₅`-equivariant map from `K` to the braid group, with values in five disjoint tubes of two strands. (2) From thirty strands on there is
+one with non-commutative image, with values in ten disjoint tubes of three strands. -/
+theorem bring_braid_labellings_tubes_every_item :
+    (∀ φ : Delta →* Equiv.Perm (Fin 5), (∃ a b, φ a * φ b ≠ φ b * φ a) → φ.ker = K) ∧
+    (∀ (L : ℕ) (hL : 5 * (1 + 1) ≤ L + 1), ∃ f : K →* BraidGroup L, IsEquivariant K f ∧ (∃ k, f k ≠ 1) ∧
+      ∀ k, ∃ a : Fin 5 → BraidGroup 1, f k = MonoidHom.noncommPiCoprod (tube hL) (tube_commute hL) a) ∧
+    ∀ (L : ℕ) (hL : 10 * (2 + 1) ≤ L + 1), ∃ f : K →* BraidGroup L, IsEquivariant K f ∧ (∃ k l, f k * f l ≠ f l * f k) ∧
+      ∀ k, ∃ a : Fin 10 → BraidGroup 2, f k = MonoidHom.noncommPiCoprod (tube hL) (tube_commute hL) a :=
+  ⟨ker_eq, exists_nontrivial_tubes, exists_nonabelian_tubes⟩
 
 end QOU.BringsSurface.BringBraidLabellings

@@ -66,9 +66,9 @@ hypotheses, `0` `Classical` openings, `0` `noncomputable`, `0` empirical decimal
 Across the framework `q(x) > 1` varies locally across spacetime patches; `q_0` enters only in the
 companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 
--- Ref: [faddeev-kashaev1994] L. D. Faddeev & R. M. Kashaev, Mod. Phys. Lett. A 9 (1994), 427–434
+-- Ref: [faddeev_kashaev1994] L. D. Faddeev & R. M. Kashaev, Mod. Phys. Lett. A 9 (1994), 427–434
 -- Ref: [schutzenberger1953] M. P. Schützenberger, C. R. Acad. Sci. Paris 236 (1953), 352–353
--- Ref: [hartshorne1977] R. Hartshorne, Algebraic Geometry, GTM 52 (1977), Ch. V §3 (Blow-up E² = -1)
+-- Ref: [hartshorne-1977] R. Hartshorne, Algebraic Geometry, GTM 52 (1977), Ch. V §3 (Blow-up E² = -1)
 -- Ref: [kassel1995] C. Kassel, Quantum Groups, GTM 155, Springer (1995)
 -- Ref: [mayer1940] J. E. Mayer & M. G. Mayer, Statistical Mechanics, Wiley (1940) (Virial B₂)
 -/
@@ -595,10 +595,11 @@ theorem frobeniusPartialSum_truncation_and_tail_sensitivity {R : Type*} [CommRin
     apply hnz
     linear_combination heq
 
-/-- Zero-instance premise carrier for `conj:quantum-dilogarithm-stratified` (`qou-reya`,
+/-- Zero-instance premise carrier for a truncation of the quantum dilogarithm by depth (`qou-reya`,
 `selected = "none"`): asserts that the analytic quantum-dilogarithm Markov trace `analyticTrace`
 agrees with the finite `kstar`-truncated Frobenius partial sum of `pairing`, where `pairing k`
-vanishes for all `k > kstar`. Per `AGENTS.md` §3b-cond, **no global instance is declared**. -/
+vanishes for all `k > kstar`. With the infinite product itself as the scalar no truncation
+holds (`prop:dilogarithm-truncation-fails`). Per `AGENTS.md` §3b-cond, **no global instance is declared**. -/
 class QuantumDilogarithmGbDepthStratificationPremise
     {R : Type*} [CommRing R] (analyticTrace : R) (pairing : Nat → R) (kstar : Nat) : Prop where
   vanishes_above_kstar : ∀ k : Nat, kstar < k → pairing k = 0

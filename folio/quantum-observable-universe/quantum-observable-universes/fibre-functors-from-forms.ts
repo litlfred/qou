@@ -4,13 +4,14 @@ export default proposition({
   label: "prop:fibre-functors-from-forms",
   title: "Fibre functors of every rank",
   proofs: ["prf:fibre-functors-from-forms"],
-  lean: { ref: "qou:QOU.HeckeTemperleyLieb.FormFibre.exists_fibre_three_le",
+  lean: { ref: "qou:QOU.HeckeTemperleyLieb.FormFibre.fibre_functors_from_forms_every_item",
     validation: "not_checked",
   },
   uses: ["prop:temperley-lieb-comodule-maps", "def:snake-identity"],
   cites: ["bichon2003"],
   tags: ["fibre-functor", "temperley-lieb", "loop-value"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.HeckeTemperleyLieb.FormFibre.fibre_functors_from_forms_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21205." },
     {
       kind: "status",
       date: "2026-12-27",

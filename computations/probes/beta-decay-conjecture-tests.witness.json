@@ -1,5 +1,6 @@
 {
   "computation": "beta-decay-conjecture-tests",
+  "scriptFile": "computations/probes/beta_decay_conjecture_tests_probe.py",
   "engine": "mpmath",
   "dps": 50,
   "q0Anchor": "proton",

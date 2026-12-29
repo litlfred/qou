@@ -26,9 +26,7 @@ this defect is independent of the gap described next.
 **Not refuted:** $(J^\ell)^\perp = J^{N - \ell}$ as a statement about
 the filtration of $A$ itself, which is a different claim and is
 untouched here; and [the Wedderburn-weighted projection onto the centre](#rem:spectral-sequence-collapse-centre-projection),
-which uses the Wedderburn sum and not this duality. Same defect as
-[Partial argument for the stratified quantum dilogarithm](#rem:quantum-dilogarithm-stratified-partial-argument)
-Step 1.
+which uses the Wedderburn sum and not this duality.
 
 **Grading of the centre.** A grading of the **centre** by *partition*
 depth cannot be read off a proposition that stratifies $H_n(R,q)$ by the

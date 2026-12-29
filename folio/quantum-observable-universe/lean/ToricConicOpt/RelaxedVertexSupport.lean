@@ -1,3 +1,4 @@
+import ToricConicOpt.RelaxedVertexRounding
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -108,5 +109,29 @@ theorem exists_vertex_or_edge (s : Finset ι) (c x w : ι → K) (hw : ∀ i ∈
     hx h0 with ⟨j, hj, h1, h2⟩ | ⟨a, ha, b, hb, h1, h2, h3⟩
   · exact Or.inl ⟨j, hj, h1, by linarith⟩
   · exact Or.inr ⟨a, ha, b, hb, h1, h2, by linarith⟩
+
+omit [IsStrictOrderedRing K] in
+/-- **Rounding a relaxed vertex**, every item of `prop:relaxed-vertex-rounding`: (1) the identity between the two
+numerators, (2) the mixture with value zero, (3) slopes decide, (4) and (5) the margin criterion, (6) the relaxed optimum
+lies on a candidate or an edge. -/
+theorem relaxed_vertex_rounding [IsStrictOrderedRing K] :
+    (∀ ca xa cb xb : K, crossValNum ca xa cb xb = ca * (xb - xa) - xa * slopeNum ca cb) ∧
+    (∀ ca xa cb xb : K, xa < 0 → 0 < xb → 0 < xb ∧ xb < xb - xa ∧ xb * xa + (xb - xa - xb) * xb = 0 ∧
+      xb * ca + (xb - xa - xb) * cb = crossValNum ca xa cb xb) ∧
+    (∀ ca xa cb xb cj xj : K, xa < 0 → 0 < xb → 0 < xj →
+      (crossValNum ca xa cb xb * (xj - xa) ≤ crossValNum ca xa cj xj * (xb - xa) ↔
+        slopeNum ca cb * (xj - xa) ≤ slopeNum ca cj * (xb - xa))) ∧
+    (∀ ca xa cb xb cj xj X δ : K, xa < 0 → 0 < xb → 0 < xj → xj ≤ X → ca < cb → cb + δ ≤ cj →
+      (cb - ca) * (X - xb) ≤ δ * (xb - xa) →
+      slopeNum ca cb * (xj - xa) ≤ slopeNum ca cj * (xb - xa) ∧
+        crossValNum ca xa cb xb * (xj - xa) ≤ crossValNum ca xa cj xj * (xb - xa)) ∧
+    ∀ (s : Finset ι) (c x w : ι → K), (∀ i ∈ s, 0 ≤ w i) → 0 < ∑ i ∈ s, w i → 0 ≤ ∑ i ∈ s, w i * x i →
+      (∃ j ∈ s, 0 ≤ x j ∧ c j * ∑ i ∈ s, w i ≤ ∑ i ∈ s, w i * c i) ∨
+        ∃ a ∈ s, ∃ b ∈ s, x a < 0 ∧ 0 < x b ∧
+          crossValNum (c a) (x a) (c b) (x b) * ∑ i ∈ s, w i ≤ (x b - x a) * ∑ i ∈ s, w i * c i :=
+  ⟨crossVal_eq, mixture, fun _ _ _ _ _ _ => crossVal_le_iff_slope_le,
+    fun _ _ _ _ _ _ _ _ h1 h2 h3 h4 h5 h6 h7 =>
+      ⟨slope_le_of_margin h1 h2 h3 h4 h5 h6 h7, crossVal_le_of_margin h1 h2 h3 h4 h5 h6 h7⟩,
+    exists_vertex_or_edge⟩
 
 end QOU.Optimization.RelaxedVertexRounding

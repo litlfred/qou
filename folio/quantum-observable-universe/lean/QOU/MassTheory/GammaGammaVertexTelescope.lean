@@ -1,3 +1,4 @@
+import MathlibExt.ConsecutiveWord
 import Mathlib.Algebra.Group.Basic
 
 /-!
@@ -22,21 +23,18 @@ braid group, in `H_n(q)ˣ`, and in any representation. No number appears in it.
 
 namespace QOU.MassTheory.GammaGammaVertexTelescope
 
+open ConsecutiveWord (asc)
+
 variable {G : Type*} [Group G]
 
 /-- The vertex `a i · (a (i+1))⁻¹`. With `a = σ` this is the ruled γγ vertex `V(i)`. -/
 def vertex (a : ℕ → G) (i : ℕ) : G := a i * (a (i + 1))⁻¹
 
-/-- The product `V(s) V(s+1) ⋯ V(s+n-1)` of `n` consecutive vertices. -/
-def run (a : ℕ → G) (s : ℕ) : ℕ → G
-  | 0 => 1
-  | n + 1 => run a s n * vertex a (s + n)
-
 /-- **Telescoping.** `n` consecutive vertices reduce to `a s · (a (s+n))⁻¹`. -/
-theorem run_eq (a : ℕ → G) (s : ℕ) : ∀ n, run a s n = a s * (a (s + n))⁻¹
-  | 0 => by simp [run]
+theorem run_eq (a : ℕ → G) (s : ℕ) : ∀ n, asc (vertex a) s n = a s * (a (s + n))⁻¹
+  | 0 => by simp [asc]
   | n + 1 => by
-      rw [run, run_eq a s n, vertex]
+      rw [asc, run_eq a s n, vertex]
       have : s + (n + 1) = s + n + 1 := by omega
       rw [this, mul_assoc, inv_mul_cancel_left]
 
@@ -44,17 +42,17 @@ theorem run_eq (a : ℕ → G) (s : ℕ) : ∀ n, run a s n = a s * (a (s + n))�
 theorem vertex_mul_vertex_succ (a : ℕ → G) (s : ℕ) :
     vertex a s * vertex a (s + 1) = a s * (a (s + 2))⁻¹ := by
   have h := run_eq a s 2
-  simp only [run, one_mul] at h
+  simp only [asc, one_mul] at h
   simpa using h
 
 /-- Every word `σₛ σₜ⁻¹` with `s < t` is a product of γγ vertices. -/
 theorem exists_run_of_lt (a : ℕ → G) {s t : ℕ} (hst : s < t) :
-    ∃ n, 0 < n ∧ run a s n = a s * (a t)⁻¹ :=
+    ∃ n, 0 < n ∧ asc (vertex a) s n = a s * (a t)⁻¹ :=
   ⟨t - s, by omega, by rw [run_eq]; congr 3; omega⟩
 
 /-- The telescoped product is not a vertex power in general: it equals `1` only if
 `a s = a (s+n)`. (So a faithful family gives a genuine two-crossing word.) -/
-theorem run_eq_one_iff (a : ℕ → G) (s n : ℕ) : run a s n = 1 ↔ a s = a (s + n) := by
+theorem run_eq_one_iff (a : ℕ → G) (s n : ℕ) : asc (vertex a) s n = 1 ↔ a s = a (s + n) := by
   rw [run_eq, mul_inv_eq_one]
 
 end QOU.MassTheory.GammaGammaVertexTelescope

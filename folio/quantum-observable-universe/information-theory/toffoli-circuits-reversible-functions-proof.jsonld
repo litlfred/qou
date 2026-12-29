@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-toffoli-circuits-reversible-functions"
   ],
-  "leanRef": "qou:MathlibExt.ReversibleGates.reversible_toffoli",
+  "leanRef": "qou:MathlibExt.ReversibleGates.toffoli_circuits",
   "text": "toffoli-circuits-reversible-functions-proof.md",
   "provenance": "authored"
 }

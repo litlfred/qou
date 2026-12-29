@@ -1,1 +1,1 @@
-The proofs for properties 1-3 utilize only standard rigid monoidal axioms. They apply generically across any suitable category supporting trace-cuts and require no QOU-specific Hecke algebra or Markov trace assumptions.
+Items 1, 2 and 3 use only the algebra $A$, its trace, its dual and the invertible element $c$. They hold for every algebra with these data and need neither the Hecke algebra nor the Markov trace. The Hecke algebra enters in item 4, as an example where the exchange of the two components fails.

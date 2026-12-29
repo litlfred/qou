@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-singlet-criterion"
   ],
+  "leanRef": "qou:MathlibExt.MixedInvariants.singlet_criterion_every_item",
   "text": "singlet-criterion-proof.md",
   "provenance": "authored"
 }

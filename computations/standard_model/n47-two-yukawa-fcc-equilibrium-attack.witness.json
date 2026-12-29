@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T09:50:16.890104+00:00",
-  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "computedAt": "2026-12-27T12:19:00.117546+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -132,7 +132,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 61,
+  "durationMs": 23,
   "computation": "n47-two-yukawa-fcc-equilibrium-attack",
   "scriptFile": "n47_two_yukawa_fcc_equilibrium_attack_probe.py",
   "scriptHash": "0dfda7d6ff71",
@@ -144,7 +144,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

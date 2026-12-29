@@ -23,11 +23,11 @@ $$
   \;}
 $$
 
-This is a closed-form prediction in $\{m_e, q_0\}$ via the :refterm[aether]{#aether} $\mathfrak{Q}_\beta$ Form A, with no calibration to the proton or neutron individually.
+This is a closed-form prediction in $\{m_e, q_0\}$ via the :refterm[aether]{#aether} $\mathfrak{Q}_\beta$ Form A, with no input from the proton or neutron mass beyond the ratio $m_{\mathfrak{p}}/m_e$ that pins $q_0$.
 
 **Normalisation**
 
-The Skein contribution divided by the Borromean topological quantum gives a dimensionless residual:
+The Skein contribution can be divided by the [vacuum volume scale](#def:vacuum-volume-scale) of the Borromean rings. The divisor is a fixed number and [not the mass of the baryon](#prop:vacuum-volume-scale-not-mass); the relative agreement below does not depend on it:
 
 $$
   \widetilde{\Delta S}(n - p)
@@ -63,11 +63,11 @@ The derivation consumes three aether quantities:
 | Input | Provenance | Calibration |
 |-------|-----------|-------------|
 | $m_e$ | input | **$\mathrm{Cal}_e$** |
-| $q_0$ | input (via $m_\mu/m_e$) | **$\mathrm{Cal}_q$** |
+| $q_0$ | input (via $m_{\mathfrak{p}}/m_e$) | **$\mathrm{Cal}_q$** |
 | $\mathrm{Vol}(\mathcal{B}_3)$ | Thurston topological invariant | — |
 
-The identity predicts $\Delta S(n - p)$ from $\mathrm{Cal}_e$, $\mathrm{Cal}_q$, and a topological invariant. $\mathrm{Cal}_q$ is overdetermined: its modulus is pinned here through the mass proxy $m_\mu/m_e$, so the empirical $Q$-value proxy $\mathfrak{Q}_\beta$ is not a further input but a consistency cross-check on the same calibration. $\mathrm{Cal}_\pi$ ($P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$) does not enter at all.
+The identity predicts $\Delta S(n - p)$ from $\mathrm{Cal}_e$, $\mathrm{Cal}_q$, and a topological invariant. $\mathrm{Cal}_q$ is overdetermined: its modulus is pinned here through the mass proxy $m_{\mathfrak{p}}/m_e$, so the empirical $Q$-value proxy $\mathfrak{Q}_\beta$ is not a further input but a consistency cross-check on the same calibration. $\mathrm{Cal}_\pi$ ($P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$) does not enter at all.
 
 **Scope**
 
-The Borromean mass ansatz is consistent with CODATA to $\sim 1\,000$ ppm using only $\mathrm{Cal}_e$, $\mathrm{Cal}_q$, and a fixed topological invariant. The common Borromean term $\mathfrak{m}_{\mathcal{B}_3}$ requires further derivation to determine $m_p$ and $m_n$ individually.
+The common-scale formula agrees with CODATA to $\sim 1\,000$ ppm using only $\mathrm{Cal}_e$ and $\mathrm{Cal}_q$. The common Borromean term $\mathfrak{m}_{\mathcal{B}_3}$ requires further derivation to determine $m_p$ and $m_n$ individually.

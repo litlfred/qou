@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tilting-modules-tensor-powers"
   ],
-  "leanRef": "qou:MathlibExt.TiltingSl2.isTilting_iff",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TiltingTL.tilting_modules_tensor_powers",
   "leanVerified": true,
   "text": "tilting-modules-tensor-powers-proof.md",
   "provenance": "authored"

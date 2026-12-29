@@ -9,7 +9,7 @@ $$
    \oplus  \mathcal{L}_H,
 $$
 
-where the unknots $\nu_r$, $\nu_g$, $\nu_b$ ([neutrino](#def:neutrino-knot)) lie in the red, green, and blue color tubes, respectively. A **Borromean quark** is one of these three unknots, and its flavour, up or down, is its strand weight $T_3 = \pm\tfrac12$ within the Borromean structure.
+where the unknots $\nu_r$, $\nu_g$, $\nu_b$ ([neutrino](#def:neutrino-knot)) lie in the red, green, and blue color tubes, respectively. A **Borromean quark** is one of these three unknots, and its flavour, up or down, is its strand weight $I_3 = \pm\tfrac12$, the [nuclear isospin](#def:nuclear-isospin), within the Borromean structure.
 
 **Borromean rather than Hopf.**
 
@@ -21,8 +21,8 @@ The Hopf link $\mathcal{L}_H$, by contrast, links any two components pairwise. A
 
 Within $\mathcal{B}_3$, the cyclic symmetry of the color tubes relates the three components. The $S_3$ permutation symmetry acts on the color assignment $(r, g, b)$. Breaking this symmetry into a $2 + 1$ partition yields two components with one strand weight (up quarks) and one with the other (:refterm[down quark]{#down-quark}):
 
-- **:refterm[Up quark]{#up-quark}** ($u$): Unknot in a color tube with strand weight $T_3 = +\tfrac12$ within $\mathcal{B}_3$. It contributes $+2/3$ to the proton charge.
-- **Down quark** ($d$): Unknot in a color tube with strand weight $T_3 = -\tfrac12$ within $\mathcal{B}_3$. It contributes $-1/3$ to the proton charge.
+- **:refterm[Up quark]{#up-quark}** ($u$): Unknot in a color tube with strand weight $I_3 = +\tfrac12$ within $\mathcal{B}_3$. It contributes $+2/3$ to the proton charge.
+- **Down quark** ($d$): Unknot in a color tube with strand weight $I_3 = -\tfrac12$ within $\mathcal{B}_3$. It contributes $-1/3$ to the proton charge.
 
 The proton $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$ exhibits the $2 + 1$ partition: two up-weight unknots and one down-weight. The :refterm[neutron]{#categorical-neutron} $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ exhibits the $1 + 2$ partition.
 
@@ -31,7 +31,7 @@ The $\pm$ labels denote the exponent sign of the braid generator at each crossin
 
 **The exceptional divisor as quark habitat.**
 
-Borromean linking occurs in the exceptional divisor of the :refterm[brane]{#brane} tower, the blow-up locus where the color tubes of Bring's surface meet. The unknots (neutrinos) are spacetime objects. Their Borromean linking is a fiber phenomenon existing exclusively in the exceptional divisor. A free neutrino (an unknot outside a color tube) lacks Borromean partners and acquires no mass from linking.
+Borromean linking occurs in the exceptional divisor of the :refterm[brane]{#brane} tower, the blow-up locus where the color tubes of Bring's surface meet. The unknots (neutrinos) lie over the pair coordinates. Their Borromean linking is a fiber phenomenon existing exclusively in the exceptional divisor. A free neutrino (an unknot outside a color tube) lacks Borromean partners and acquires no mass from linking.
 
 This framework explains why quarks never appear in isolation. The Borromean structure requires the exceptional divisor. Pulling a quark out of the baryon means extracting an unknot from $\mathcal{B}_3$. This action unlinks the remaining two components and destroys the baryon. The energy required for this separation exceeds the threshold to create a new quark-antiquark pair (a new Borromean triple). Consequently, the extracted quark immediately re-confines.
 

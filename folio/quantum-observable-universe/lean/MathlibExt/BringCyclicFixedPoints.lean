@@ -104,8 +104,8 @@ variable [IsDomain K]
 Every automorphism of the function field of the curve is a permutation of the coordinates
 (`RiemannRoch.IsBring.automorphism` in `QOU.MathlibExt.BringGenus`).
 
-Cited result: s40879-023-00706-0#proposition:3.9 (part; missing: that these points are the
-vertices of the tessellation) -/
+Cited result: s40879-023-00706-0#proposition:3.9 (part; the rest, that these points are the
+vertices of the tessellation, is `vertices` in `MathlibExt.BringTessellationCentres`) -/
 theorem fixed_order_four_iff (h10 : (10 : K) ≠ 0) {x : Fin 5 → K} (hx : x ≠ 0) :
     (OnBring x ∧ ∃ σ : Perm (Fin 5), orderOf σ = 4 ∧ FixesPoint σ x) ↔
       ∃ (i a : K) (τ : Perm (Fin 5)), i ^ 2 = -1 ∧ a ≠ 0 ∧ ∀ k, x (τ k) = a * vertex i k := by
@@ -173,8 +173,9 @@ theorem fixed_order_four_iff (h10 : (10 : K) ≠ 0) {x : Fin 5 → K} (hx : x �
 Every automorphism of the function field of the curve is a permutation of the coordinates
 (`RiemannRoch.IsBring.automorphism` in `QOU.MathlibExt.BringGenus`).
 
-Cited result: s40879-023-00706-0#proposition:3.8 (part; missing: that these points are the face
-centres of the tessellation, and their coordinates in the plane model) -/
+Cited result: s40879-023-00706-0#proposition:3.8 (part; the rest, that these points are the face
+centres of the tessellation, and their coordinates in the plane model, is `face_centres` in
+`MathlibExt.BringTessellationCentres`) -/
 theorem fixed_order_five_iff {x : Fin 5 → K} (hx : x ≠ 0) :
     (OnBring x ∧ ∃ σ : Perm (Fin 5), orderOf σ = 5 ∧ FixesPoint σ x) ↔
       ∃ (z a : K) (τ : Perm (Fin 5)), z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0 ∧ a ≠ 0 ∧

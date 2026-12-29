@@ -251,9 +251,10 @@ def main() -> int:
     g_f_pred_mev_m2 = one / (mp.sqrt(two) * (v_weak_mev ** 2))
 
     t_em = q0 * qbal(9, q0) * qbal(10, q0) + two / (three * pi)
-    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    # Form-C alpha cubic (owner tap "Move them all to Form C", 2026-12-27): the Form-B coefficient
+    # h^2 H minus c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi), q^-2 = (1 - hbar_q)^2.
     alpha_em = solve_real_cubic_closed_form(
-        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab - h_hab * (mp.zeta(3) - mp.polylog(3, (1 - hbar_q0) ** 2)) / (8 * mp.pi), -h_hab, -t_em, one, two / t_em
     )
 
     g_a_zero = (five / three) * (q3 / (q2 ** 2))
@@ -969,7 +970,7 @@ def main() -> int:
 
     wb.add_data("fundamental_couplings_and_radii", {
         "q0": fmt_mp(q0),
-        "alpha_em_inv_form_B": fmt_mp(one / alpha_em),
+        "alpha_em_inv_form_C": fmt_mp(one / alpha_em),
         "alpha_v_weak": fmt_mp(alpha_v),
         "v_weak_MeV": fmt_mp(v_weak_mev),
         "G_F_pred_MeV_m2": fmt_mp(g_f_pred_mev_m2),

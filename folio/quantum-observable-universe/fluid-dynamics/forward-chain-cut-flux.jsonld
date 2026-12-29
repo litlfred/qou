@@ -25,7 +25,7 @@
     "model",
     "infinitesimal"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.ChainCutFlux.flux_not_infinitesimal_window",
+  "leanRef": "qou:QOU.FluidDynamics.ChainCutFlux.forward_chain_cut_flux",
   "text": "forward-chain-cut-flux.md",
   "provenance": "authored"
 }
