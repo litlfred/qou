@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.ShellNeutrality.SaturatedShellConjecture",
     validation: "not_checked",
   },
-  uses: ["conj:mass-endomorphism"],
+  uses: ["def:mass-identity"],
   cites: [
     "kassel1995",
     "geckpfeiffer2000",

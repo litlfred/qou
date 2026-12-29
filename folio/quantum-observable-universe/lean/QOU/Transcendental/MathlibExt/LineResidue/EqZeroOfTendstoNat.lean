@@ -36,7 +36,7 @@ theorem eq_zero_of_tendsto_nat {A : ℂ[X]} {s : ℕ → ℕ} (hs : Tendsto s at
     (h : Tendsto (fun t => A.eval (s t : ℂ)) atTop (𝓝 0)) : A = 0 := by
   rcases lt_or_ge 0 A.degree with hd | hd
   · have h1 := A.tendsto_norm_atTop hd (l := atTop) (z := fun t => (s t : ℂ))
-      (by simpa using (tendsto_natCast_atTop_atTop (R := ℝ)).comp hs)
+      (by simpa [Function.comp_def] using (tendsto_natCast_atTop_atTop (R := ℝ)).comp hs)
     exact absurd h.norm (not_tendsto_nhds_of_tendsto_atTop h1 _)
   · rw [eq_C_of_degree_le_zero hd] at h ⊢
     simp only [eval_C] at h

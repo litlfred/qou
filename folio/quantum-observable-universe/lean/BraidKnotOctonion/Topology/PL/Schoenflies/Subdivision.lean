@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Schoenflies.Sync
+import BraidKnotOctonion.Topology.PL.Seifert.Chords
 import BraidKnotOctonion.Topology.PL.Seifert.Refine
 
 set_option autoImplicit false
@@ -16,7 +17,6 @@ its points.
 * `SubdividedBy.unique` — two subdivisions with the same vertices have the same edges.
 * `exists_cut_at` — a subdivision with given new vertices.
 * `SubdividedBy.exists_common` — a common subdivision.
-* `SubdividedBy.deltaEquiv` — a subdivision is Δ-equivalent to the link.
 -/
 
 namespace QOU.MathlibExt.PL
@@ -136,15 +136,5 @@ theorem SubdividedBy.exists_common (h : SubdividedBy L K) (h' : SubdividedBy L K
   obtain ⟨N', h3, h4⟩ := exists_cut_at (vset_finite K) K' (h'.carrier_eq ▸ h.carrier_eq ▸ vset_subset_carrier K)
   have h5 := (h.trans h1).unique (h'.trans h3) (by rw [h2, h4, union_comm])
   exact ⟨N, h1, ⟨h5 ▸ h3.vtx, h5 ▸ h3.edge⟩⟩
-
-/-- **A subdivision is Δ-equivalent to the link.** -/
-theorem SubdividedBy.deltaEquiv (h : SubdividedBy L K) : DeltaEquiv L K := by
-  obtain ⟨G, h1, h2⟩ := h.exists_sync (A := L.dedges) (B := ∅) (X := ∅) (G := L) (by simp) (by simp) (by simp) (by simp)
-  refine h1.trans _ _ _ (deltaEquiv_of_dedges_eq ?_)
-  rw [h2, empty_union]
-  ext e
-  refine ⟨fun h3 => h3.1, fun h3 => ?_⟩
-  obtain ⟨f, hf, hs⟩ := h.exists_super h3
-  exact ⟨h3, f, hf, hs (left_mem_segment ℝ _ _), hs (right_mem_segment ℝ _ _)⟩
 
 end QOU.MathlibExt.PL

@@ -38,11 +38,11 @@ lemma gauge₁_pos (hb : BoundedBody θ) {y : Fin 3 → ℝ} (hy : y ≠ 0) : 0 
 
 lemma gauge₁_nonneg (y : Fin 3 → ℝ) : 0 ≤ gauge₁ θ y := polyGauge_nonneg y
 
-lemma le_gauge₁ (i : ι) (y : Fin 3 → ℝ) : θ i y ≤ gauge₁ θ y := by simpa using le_polyGauge (φ := θ) (r := fun _ => 1) i y
+lemma le_gauge₁ (i : ι) (y : Fin 3 → ℝ) : θ i y ≤ gauge₁ θ y := by simpa [gauge₁] using le_polyGauge (φ := θ) (r := fun _ => 1) i y
 
 lemma exists_eq_gauge₁ {y : Fin 3 → ℝ} (h : 0 < gauge₁ θ y) : ∃ i, θ i y = gauge₁ θ y := by
   obtain ⟨i, hi⟩ := exists_eq_polyGauge h
-  exact ⟨i, by simpa using hi⟩
+  exact ⟨i, by simpa [gauge₁] using hi⟩
 
 lemma gauge₁_le {y : Fin 3 → ℝ} {t : ℝ} (ht : 0 ≤ t) (h : ∀ i, θ i y ≤ t) : gauge₁ θ y ≤ t := by
   rcases (gauge₁_nonneg (θ := θ) y).eq_or_lt with h0 | h0
@@ -218,7 +218,7 @@ theorem Triangles.TriSphere.exists_star_disc {ι : Type} [Fintype ι] [Nonempty 
     ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ → ∃ (T : Type) (_ : Fintype T) (_ : DecidableEq T) (Δ : Triangles T), Δ.TriDisc ∧
       area ℝ Δ.P univ = {x ∈ area ℝ Q.P univ | gauge₁ θ (x - v) ≤ ε} ∧
         edgeUnion ℝ (bd Δ.P univ) = {x ∈ area ℝ Q.P univ | gauge₁ θ (x - v) = ε} ∧
-          area ℝ Δ.P univ = coneSet v (edgeUnion ℝ (bd Δ.P univ)) := by
+          area ℝ Δ.P univ = coneOver v (edgeUnion ℝ (bd Δ.P univ)) := by
   obtain ⟨S', _, _, Q', h1, h2, h3⟩ := hQ.exists_sided
     ((univ : Finset (ι × ι)).toList.map fun p => (θ p.1 - θ p.2, (θ p.1 - θ p.2) v))
   rw [← h2] at hv ⊢

@@ -9,7 +9,7 @@ export default remark({
     "def:bar-involution",
     "prop:c5-involution-leibniz-decomposition",
     "def:categorical-q-reeb-flow",
-    "conj:chirality-residue-mass-term",
+    "prop:chirality-residue-mass-term",
   ],
   tags: [
     "lean-infrastructure",

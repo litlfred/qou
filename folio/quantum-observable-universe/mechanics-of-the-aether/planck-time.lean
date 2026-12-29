@@ -1,8 +1,8 @@
 /-
   Planck time: t_P(q) = q / (q - 1) = 1 / ℏ_q.
 
-  The minimal dynamical time unit of the QOU, defined as the
-  period of one full Reeb circuit.
+  The number of steps in one full Reeb circuit, when each step
+  covers the share ℏ_q of it. A pure number, not a duration.
 
   Base ring (§7c).  Exactly two elements have to be inverted here:
   `q` (to form `ℏ_q = 1 - q⁻¹`) and `q - 1` (to form `t_P`).  Both

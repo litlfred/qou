@@ -234,7 +234,7 @@ theorem cross_face {T T' : Frame} {M : SL2C} {k : Fin 4} {τ : Equiv.Perm (Fin 4
       · refine (ev (((cB (τ k)).mul (cG k)).sub ((cB k).mul (cG (τ k)))) ?_).mono fun _ h _ => h
         obtain ⟨c, rfl⟩ := τ.surjective k
         have hc : c ≠ τ c := fun h => hk (congrArg τ h).symm
-        simp only [lB, lG, zero_mul, sub_zero, hSl, if_neg hk, if_true, hGS c hc, one_mul]
+        simp only [Pi.sub_apply, Pi.mul_apply, lB, lG, zero_mul, sub_zero, hSl, if_neg hk, if_true, hGS c hc, one_mul]
         exact ((hα c) hc).1
     obtain ⟨ε, e1, e2, e3, e4, e5, hε⟩ :=
       (e1.and (e2.and (e3.and (e4.and (e5.and self_mem_nhdsWithin))))).exists

@@ -1,3 +1,8 @@
-The :refterm[categorical Laplace transform]{#categorical-laplace} is uniquely characterised as the mate of the coproduct $\Delta_q$ on $\mathcal{H}_q$ under the :refterm[Frobenius pairing]{#frobenius-pairing}.
+Let $R$ be a commutative ring with a unit $q$ in which the Jackson integers $[n]_q$, $n \ge 1$, are invertible. Give the sequences of moments $m = (m_n)_{n \ge 0}$ in $R$ the [product $\ast_q$](#prop:categorical-laplace-dual) dual to $\Delta_q$, and let $\delta$ be the sequence with $\delta_1 = 1$ and all other entries $0$. The :refterm[categorical Laplace transform]{#categorical-laplace} $\mathcal{L}$ is the only $R$-linear map $\Lambda$ from sequences to $R[\![s]\!]$ such that
+$$
+  \Lambda[m \ast_q m'] = \Lambda[m]\,\Lambda[m']
+  \qquad\text{and}\qquad
+  \Lambda[\delta] = -s .
+$$
 
-The characterisation has two halves. The existence half, that $\mathcal{L}$ is the Frobenius-pairing mate of $\Delta_q$ at all, is the [monoidality conjecture](#conj:categorical-laplace-monoidal). The uniqueness half is expected from the [uniqueness of the $q$-exponential](#prop:q-exponential-unique): a monoidal functor with the intertwining property is fixed by its value on the generator $\exp_q(-s\cdot)$, since monoidality then determines it on all of $\mathcal{H}_q$, and the mate of $\Delta_q$ under the pairing is unique up to isomorphism.
+No continuity is assumed: a map with these two properties is continuous. On endomorphisms of finite rank there is [no such product](#prop:categorical-laplace-obstruction), so the characterisation is stated for sequences.

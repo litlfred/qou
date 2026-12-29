@@ -27,8 +27,8 @@ noncomputable def proj : coneCover a h ⟶ mappingCone (classifyingSpace.map a) 
   doubleCylinder.map (toTop.map (copies.proj Q _)) (toTop.map (nerveCover.proj π))
     (terminal.from _) (comm_left a h) (Subsingleton.elim _ _)
 
-theorem deck_left (s : Q) : toTop.map (copies.deck Q (nerve (SingleObj A)) s) ≫ left a h =
-    left a h ≫ toTop.map (nerveCover.deck π s) :=
+theorem deck_left (s : Q) : toTop.map (copies.deck Q (nerve (SingleObj A)) s).asHom ≫ left a h =
+    left a h ≫ toTop.map (nerveCover.deck π s).asHom :=
   (toTop.map_comp _ _).symm.trans ((congrArg toTop.map (nerveCover.deck_lift a h s)).trans
     (toTop.map_comp _ _))
 

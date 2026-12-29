@@ -8,6 +8,6 @@ $$
 
 Both identities are `h2_lepton_bend_strip_and_chebyshev_exact`.
 
-*Item 2.* For $q > 1$ we have $h > 0$ and $q^2 > q^{-2}$, so both right-hand sides in item 1 are positive. For the ordering, $\chi_{n+2} - \chi_n = q^n(q^2 - 1) + q^{-n-2}(q^2 - 1) > 0$, and $\chi_3 = (q - q^{-1})(q^2 + 1 + q^{-2}) > 0$.
+*Item 2.* For $q > 1$ one has $h > 0$ and $q^2 > q^{-2}$, so both right-hand sides in item 1 are positive. For the ordering, $\chi_{n+2} - \chi_n = q^n(q^2 - 1) + q^{-n-2}(q^2 - 1) > 0$, and $\chi_3 = (q - q^{-1})(q^2 + 1 + q^{-2}) > 0$.
 
 *Item 3.* In $x(w)\,x(w + 4) - x(w + 2)^2$ the terms with $c^2$ and $d^2$ cancel. The mixed terms give $cd\,g^wu^w(g^4 + u^4 - 2g^2u^2) = cd\,g^wu^w(g^2 - u^2)^2 \geq 0$ (`two_mode_log_convexity_commring_exclusion`).

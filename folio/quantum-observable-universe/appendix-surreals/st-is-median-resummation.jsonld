@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-standard-part-functor",
     "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation",
-    "papers/quantum-observable-universe/blocks/conj-kashaev-surreal"
+    "papers/quantum-observable-universe/blocks/prop-kashaev-standard-part"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation",
   "cites": [

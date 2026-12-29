@@ -14,6 +14,7 @@
   "kind": "definition",
   "title": "Model neutron--proton mass splitting from the fibre weights",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin",
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
   ],

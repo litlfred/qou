@@ -22,10 +22,13 @@ namespace BringTritangentPlanes
 
 open Equiv Finset BringCyclicFixedPoints BringWeierstrassPoints
 
+private theorem perm_apply_inv_self' {α : Type*} (σ : Equiv.Perm α) (x : α) : σ (σ⁻¹ x) = x :=
+  σ.apply_symm_apply x
+
 variable {K : Type*} [Field K]
 
 /-- The plane `Σ lₖ xₖ = 0` in `{Σ xₖ = 0}`, as a set of vectors. -/
-def plane (l : Fin 5 → K) : Set (Fin 5 → K) := {x | ∑ k, x k = 0 ∧ ∑ k, l k * x k = 0}
+def plane {K : Type*} [CommRing K] (l : Fin 5 → K) : Set (Fin 5 → K) := {x | ∑ k, x k = 0 ∧ ∑ k, l k * x k = 0}
 
 /-- Two forms that give the same plane differ by a scalar and a multiple of `Σ xₖ`. -/
 theorem exists_of_plane_eq {l l' : Fin 5 → K} (hl : ¬ ∃ m, ∀ k, l k = m)
@@ -206,18 +209,18 @@ theorem planeTwo_iff (τ τ' : Perm (Fin 5)) :
   · intro e
     have ne : ¬ ∃ m, ∀ k, planeTwo α β γ (τ k) = m := fun ⟨m, hm⟩ => by
       have := (hm (τ⁻¹ 0)).trans (hm (τ⁻¹ 2)).symm
-      rw [planeTwo_eq, planeTwo_eq, Perm.apply_inv_self, Perm.apply_inv_self] at this
+      rw [planeTwo_eq, planeTwo_eq, perm_apply_inv_self', perm_apply_inv_self'] at this
       exact absurd (valuesTwo_injective h30 h this) (by decide)
     obtain ⟨a, m, ham⟩ := exists_of_plane_eq ne e
     have hi := valuesTwo_injective h30 h
     have z : valuesTwo α β γ (slot (τ' (τ⁻¹ 0))) = m := by
       have := ham (τ⁻¹ 0)
-      rw [planeTwo_eq, planeTwo_eq, Perm.apply_inv_self] at this
+      rw [planeTwo_eq, planeTwo_eq, perm_apply_inv_self'] at this
       have t : _ = a * 0 + m := this
       rw [t, mul_zero, zero_add]
     have z' : valuesTwo α β γ (slot (τ' (τ⁻¹ 1))) = m := by
       have := ham (τ⁻¹ 1)
-      rw [planeTwo_eq, planeTwo_eq, Perm.apply_inv_self] at this
+      rw [planeTwo_eq, planeTwo_eq, perm_apply_inv_self'] at this
       have t : _ = a * 0 + m := this
       rw [t, mul_zero, zero_add]
     have s0 := slot_pair _ _ (τ'.injective.ne (τ⁻¹.injective.ne (by decide : (0 : Fin 5) ≠ 1)))
@@ -290,7 +293,7 @@ theorem planeOne_ne_planeTwo (τ τ' : Perm (Fin 5)) :
   have hi := valuesTwo_injective h30 h
   have z : ∀ i, slotOne i = 0 → valuesTwo α β γ (slot (τ' (τ⁻¹ i))) = m := fun i hi => by
     have := ham (τ⁻¹ i)
-    rw [planeTwo_eq, planeOne_eq, Perm.apply_inv_self, hi] at this
+    rw [planeTwo_eq, planeOne_eq, perm_apply_inv_self', hi] at this
     have t : _ = a * 0 + m := this
     rw [t, mul_zero, zero_add]
   have n : ∀ {i j : Fin 5}, i ≠ j → τ' (τ⁻¹ i) ≠ τ' (τ⁻¹ j) := fun h =>
@@ -300,7 +303,7 @@ theorem planeOne_ne_planeTwo (τ τ' : Perm (Fin 5)) :
 
 omit h30 h in
 /-- The planes that `S₅` obtains from the plane of `l`. -/
-def orbit (l : Fin 5 → K) : Set (Set (Fin 5 → K)) :=
+def orbit {K : Type*} [CommRing K] (l : Fin 5 → K) : Set (Set (Fin 5 → K)) :=
   Set.range fun τ : Perm (Fin 5) => plane fun k => l (τ k)
 
 omit h30 h in
@@ -412,11 +415,11 @@ their three points of contact are Weierstrass points; all planes
 their points of contact is a Weierstrass point. These are orbits of `S₅` with 20, 20, 20 and 60
 elements, which are disjoint, so there are 120 planes.
 
-Cited result: s40879-023-00706-0#proposition:5.6 (part; missing: that there are no other
-tritangent planes)
+Cited result: s40879-023-00706-0#proposition:5.6 (part; the rest, that there are no other
+tritangent planes, is `BringTritangentPlanes.tritangents_eq` in `QOU/MathlibExt/RiemannHurwitz/BringTritangentComplete.lean`)
 
-Cited result: s40879-023-00706-0#corollary:5.7 (part; missing: that the odd theta
-characteristics correspond to these planes) -/
+Cited result: s40879-023-00706-0#corollary:5.7 (part; the rest, that the odd theta
+characteristics correspond to these planes, is `RiemannRoch.IsBring.tritangent_theta` in the same file) -/
 theorem tritangent_planes {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
     (∀ l ∈ ({planeOne β γ, planeOne γ α, planeOne α β} : Set (Fin 5 → K)), ∀ τ : Perm (Fin 5),
       ∃ w, IsTritangent (fun k => l (τ k)) w ∧ ∀ i, IsHyperflex (w i)) ∧
@@ -435,9 +438,9 @@ theorem tritangent_planes {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
     refine ⟨_, t, fun i => (isHyperflex_iff h30 (t.ne_zero i) (t.onBring i)).2 ?_⟩
     have n : ∀ {i j : Fin 5}, i ≠ j → τ⁻¹ i ≠ τ⁻¹ j := fun h => τ⁻¹.injective.ne h
     match i with
-    | 0 => exact ⟨τ⁻¹ 0, τ⁻¹ 1, n (by decide), by simp only [Perm.apply_inv_self]; rfl⟩
-    | 1 => exact ⟨τ⁻¹ 0, τ⁻¹ 2, n (by decide), by simp only [Perm.apply_inv_self]; rfl⟩
-    | 2 => exact ⟨τ⁻¹ 1, τ⁻¹ 2, n (by decide), by simp only [Perm.apply_inv_self]; rfl⟩
+    | 0 => exact ⟨τ⁻¹ 0, τ⁻¹ 1, n (by decide), by rw [perm_apply_inv_self', perm_apply_inv_self']; rfl⟩
+    | 1 => exact ⟨τ⁻¹ 0, τ⁻¹ 2, n (by decide), by rw [perm_apply_inv_self', perm_apply_inv_self']; rfl⟩
+    | 2 => exact ⟨τ⁻¹ 1, τ⁻¹ 2, n (by decide), by rw [perm_apply_inv_self', perm_apply_inv_self']; rfl⟩
   have c1 := ncard_orbit_one h30 h
   have c2 := ncard_orbit_one h30 h'
   have c3 := ncard_orbit_one h30 h''
@@ -451,7 +454,7 @@ theorem tritangent_planes {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
   · have t := (isTritangent_planeTwo h30 h huv huv').comp τ
     refine ⟨_, t, 0, (isHyperflex_iff h30 (t.ne_zero 0) (t.onBring 0)).2
       ⟨τ⁻¹ 0, τ⁻¹ 1, τ⁻¹.injective.ne (by decide),
-        by simp only [Perm.apply_inv_self]; rfl⟩, fun i hi => ?_⟩
+        by rw [perm_apply_inv_self', perm_apply_inv_self']; rfl⟩, fun i hi => ?_⟩
     obtain ⟨i', j', hij, e⟩ := (isHyperflex_iff h30 (t.ne_zero i) (t.onBring i)).1 hi
     match i, e with
     | 0, _ => rfl

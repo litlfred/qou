@@ -35,7 +35,8 @@ theorem hasDerivAt_jet_succ_succ (n : ℕ) {y : ℝ} (hy : 0 < y) (hy2 : y < 2 *
   have ht := hasDerivAt_tail (n + 1) y (by rw [abs_of_pos hy]; exact hy2)
   have h := ((hasDerivAt_logPart n hy).add (hasDerivAt_zetaPart n y)).add ht
   convert h using 1
-  rw [jet]; ring
+  all_goals try (funext xx; (try simp only [Pi.add_apply]); unfold jet; ring1)
+  all_goals (unfold jet; ring)
 
 end BernoulliJet
 end Polylog

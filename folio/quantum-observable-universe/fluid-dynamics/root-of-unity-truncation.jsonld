@@ -31,6 +31,5 @@
   ],
   "leanRef": "qou:QOU.FluidDynamics.root_of_unity_truncation_conditional",
   "text": "root-of-unity-truncation.md",
-  "leanSource": "root-of-unity-truncation.lean",
   "provenance": "authored"
 }

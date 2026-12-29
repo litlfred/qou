@@ -8,4 +8,4 @@ $$
 
 *Here $\mathrm{tr}$ is the trace of the $R$-linear map $x \mapsto \varrho\,x$ on $A'$.*
 
-So on a finite jet level the [conjectured splitting](#conj:topological-mass) holds for the trace value, for every cycle. Each transient term is a whole multiple of the descended term. It adds no value of its own, such as a quantum dilogarithm. When $A$ has infinite rank over $R$, these traces do not exist, and the proposition says nothing.
+So on a finite jet level the trace value splits into absolute values exactly, for every cycle. Each transient term is a whole multiple of the descended term. It adds no value of its own; in particular it is [not a quantum dilogarithm](#prop:transient-trace-not-dilogarithm). When $A$ has infinite rank over $R$, these traces do not exist; [the splitting relative to $A$](#prop:topological-mass) covers that case, and it also shows that the mass itself is not computed by such traces.

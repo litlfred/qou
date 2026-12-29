@@ -50,37 +50,43 @@ def inr : R[T;T⁻¹] →+* L2 R := mapDomainRingHom R (AddMonoidHom.inr ℤ ℤ
 def IsGroupLike (p : R[T;T⁻¹]) : Prop := comul p = inl p * inr p
 
 theorem comul_apply (p : R[T;T⁻¹]) (a b : ℤ) :
-    comul p (a, b) = if a = b then p a else 0 := by
+    (comul p).coeff (a, b) = if a = b then p.coeff a else 0 := by
   unfold comul
-  simp only [mapDomainRingHom_apply]
+  show Finsupp.mapDomain (AddMonoidHom.prod (AddMonoidHom.id ℤ) (AddMonoidHom.id ℤ)) p.coeff (a, b) = _
   split_ifs with h
   · subst h
     have hinj : Function.Injective
         (AddMonoidHom.prod (AddMonoidHom.id ℤ) (AddMonoidHom.id ℤ)) := fun x y h => by
       simpa using congrArg Prod.fst h
-    exact Finsupp.mapDomain_apply hinj p a
+    exact Finsupp.mapDomain_apply_of_injective hinj p.coeff a
   · apply Finsupp.mapDomain_notin_range
     rintro ⟨n, hn⟩
     simp only [AddMonoidHom.prod_apply, AddMonoidHom.id_apply, Prod.mk.injEq] at hn
     exact h (hn.1.symm.trans hn.2)
 
 theorem inl_mul_inr_apply (p r : R[T;T⁻¹]) (a b : ℤ) :
-    (inl p * inr r) (a, b) = p a * r b := by
-  induction p using Finsupp.induction_linear with
+    (inl p * inr r).coeff (a, b) = p.coeff a * r.coeff b := by
+  induction p using AddMonoidAlgebra.induction_linear with
   | zero => simp
-  | add f g hf hg => rw [map_add, add_mul, Finsupp.add_apply, hf, hg, Finsupp.add_apply, add_mul]
+  | add f g hf hg =>
+    rw [map_add, add_mul, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hf, hg,
+      AddMonoidAlgebra.coeff_add, Finsupp.add_apply, add_mul]
   | single a₀ c =>
-    induction r using Finsupp.induction_linear with
+    induction r using AddMonoidAlgebra.induction_linear with
     | zero => simp
     | add f g hf hg =>
-      rw [map_add, mul_add, Finsupp.add_apply, hf, hg, Finsupp.add_apply, mul_add]
+      rw [map_add, mul_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hf, hg,
+        AddMonoidAlgebra.coeff_add, Finsupp.add_apply, mul_add]
     | single b₀ d =>
-      have h1 : inl (Finsupp.single a₀ c : R[T;T⁻¹]) = (Finsupp.single (a₀, 0) c : L2 R) :=
-        Finsupp.mapDomain_single
-      have h2 : inr (Finsupp.single b₀ d : R[T;T⁻¹]) = (Finsupp.single (0, b₀) d : L2 R) :=
-        Finsupp.mapDomain_single
+      have h1 : inl (AddMonoidAlgebra.single a₀ c : R[T;T⁻¹]) =
+          (AddMonoidAlgebra.single (a₀, 0) c : L2 R) :=
+        AddMonoidAlgebra.mapDomain_single
+      have h2 : inr (AddMonoidAlgebra.single b₀ d : R[T;T⁻¹]) =
+          (AddMonoidAlgebra.single (0, b₀) d : L2 R) :=
+        AddMonoidAlgebra.mapDomain_single
       rw [h1, h2, AddMonoidAlgebra.single_mul_single]
-      simp only [Prod.mk_add_mk, add_zero, zero_add, Finsupp.single_apply, Prod.mk.injEq]
+      simp only [Prod.mk_add_mk, add_zero, zero_add, AddMonoidAlgebra.coeff_single,
+        Finsupp.single_apply, Prod.mk.injEq]
       split_ifs <;> simp_all
 
 variable [IsDomain R]
@@ -89,19 +95,19 @@ variable [IsDomain R]
 theorem isGroupLike_iff (p : R[T;T⁻¹]) : IsGroupLike p ∧ p ≠ 0 ↔ ∃ k, p = T k := by
   constructor
   · rintro ⟨hg, hp⟩
-    have hco : ∀ a b, (if a = b then p a else 0) = p a * p b := fun a b => by
+    have hco : ∀ a b, (if a = b then p.coeff a else 0) = p.coeff a * p.coeff b := fun a b => by
       rw [← comul_apply, ← inl_mul_inr_apply, hg]
-    obtain ⟨k, hk⟩ : ∃ k, p k ≠ 0 := by
-      by_contra h; push_neg at h; exact hp (Finsupp.ext h)
-    have hkk : p k = 1 := by
+    obtain ⟨k, hk⟩ : ∃ k, p.coeff k ≠ 0 := by
+      by_contra h; push_neg at h; exact hp (AddMonoidAlgebra.ext (Finsupp.ext h))
+    have hkk : p.coeff k = 1 := by
       have := hco k k
       rw [if_pos rfl] at this
-      have h2 : p k * (p k - 1) = 0 := by linear_combination -this
+      have h2 : p.coeff k * (p.coeff k - 1) = 0 := by linear_combination -this
       rcases mul_eq_zero.mp h2 with h | h
       · exact absurd h hk
       · linear_combination h
-    refine ⟨k, Finsupp.ext fun a => ?_⟩
-    show p a = (Finsupp.single k 1 : ℤ →₀ R) a
+    refine ⟨k, AddMonoidAlgebra.ext (Finsupp.ext fun a => ?_)⟩
+    show p.coeff a = (Finsupp.single k 1 : ℤ →₀ R) a
     rw [Finsupp.single_apply]
     split_ifs with h
     · subst h; exact hkk
@@ -111,7 +117,7 @@ theorem isGroupLike_iff (p : R[T;T⁻¹]) : IsGroupLike p ∧ p ≠ 0 ↔ ∃ k,
       · exact h'
       · exact absurd h' hk
   · rintro ⟨k, rfl⟩
-    refine ⟨?_, fun h => by simpa using congrArg (fun f : R[T;T⁻¹] => f k) h⟩
+    refine ⟨?_, fun h => by simpa using congrArg (fun f : R[T;T⁻¹] => f.coeff k) h⟩
     unfold IsGroupLike
     ext ⟨a, b⟩
     rw [comul_apply, inl_mul_inr_apply]
@@ -159,13 +165,13 @@ theorem algHom_T (φ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹]) {k : ℤ} (hk : φ (T 
 omit [IsDomain R] in
 /-- The coefficients of `φ f` live on `kℤ`. -/
 theorem coeff_algHom_eq_zero (φ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹]) {k : ℤ} (hk : φ (T 1) = T k)
-    (f : R[T;T⁻¹]) (a : ℤ) (ha : ¬ k ∣ a) : φ f a = 0 := by
+    (f : R[T;T⁻¹]) (a : ℤ) (ha : ¬ k ∣ a) : (φ f).coeff a = 0 := by
   induction f using LaurentPolynomial.induction_on' with
-  | add p q hp hq => rw [map_add, Finsupp.add_apply, hp, hq, add_zero]
+  | add p q hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq, add_zero]
   | C_mul_T n c =>
     have hC : φ (C c) = C c := by rw [C_eq_algebraMap, AlgHom.commutes]
     rw [map_mul, hC, algHom_T φ hk, ← single_eq_C_mul_T]
-    rw [Finsupp.single_apply, if_neg]
+    rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg]
     rintro rfl
     exact ha (dvd_mul_right k n)
 
@@ -177,7 +183,7 @@ theorem eq_one_or_neg_one_of_surjective (φ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹])
   have hdiv : k ∣ 1 := by
     by_contra h
     have := coeff_algHom_eq_zero φ hk f 1 h
-    rw [hf, T, Finsupp.single_apply, if_pos rfl] at this
+    rw [hf, T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_pos rfl] at this
     exact one_ne_zero this
   rcases Int.isUnit_iff.mp (isUnit_of_dvd_one hdiv) with rfl | rfl
   · exact Or.inl hk

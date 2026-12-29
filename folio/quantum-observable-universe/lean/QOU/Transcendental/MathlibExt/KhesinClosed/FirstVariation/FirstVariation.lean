@@ -26,8 +26,8 @@ theorem first_variation {T V : Type*} [MeasurableSpace T] {μ : Measure T} [IsFi
     (hy : AEStronglyMeasurable y μ) {B : ℝ} (hxB : ∀ᵐ t ∂μ, ‖x t‖ ≤ B) (hyB : ∀ᵐ t ∂μ, ‖y t‖ ≤ B)
     (hmin : ∀ s : ℝ, ∫ t, Φ (x t) ∂μ ≤ ∫ t, Φ (x t + s • y t) ∂μ) :
     Integrable (fun t => fderiv ℝ Φ (x t) (y t)) μ ∧ ∫ t, fderiv ℝ Φ (x t) (y t) ∂μ = 0 := by
-  have hd := hΦ.differentiable le_rfl
-  have hdc : Continuous (fderiv ℝ Φ) := hΦ.continuous_fderiv le_rfl
+  have hd := hΦ.differentiable one_ne_zero
+  have hdc : Continuous (fderiv ℝ Φ) := hΦ.continuous_fderiv one_ne_zero
   have hK : IsCompact (Metric.closedBall (0 : V) (B + B)) := isCompact_closedBall _ _
   obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hdc.continuousOn
   obtain ⟨D, hD⟩ := hK.exists_bound_of_continuousOn hΦ.continuous.continuousOn
@@ -41,9 +41,9 @@ theorem first_variation {T V : Type*} [MeasurableSpace T] {μ : Measure T} [IsFi
       _ ≤ B + 1 * B := by gcongr
       _ = _ := by ring
   have h0 : (0 : ℝ) ∈ Metric.ball (0 : ℝ) 1 := Metric.mem_ball_self one_pos
-  have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ) (𝕜 := ℝ) (ε := 1)
+  have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ) (𝕜 := ℝ) (s := Metric.ball (0 : ℝ) 1)
     (x₀ := (0 : ℝ)) (F := fun s t => Φ (x t + s • y t))
-    (F' := fun s t => fderiv ℝ Φ (x t + s • y t) (y t)) (bound := fun _ => C * B) one_pos
+    (F' := fun s t => fderiv ℝ Φ (x t + s • y t) (y t)) (bound := fun _ => C * B) (Metric.ball_mem_nhds 0 one_pos)
     (Eventually.of_forall fun s => hΦ.continuous.comp_aestronglyMeasurable
         (hx.add (hy.const_smul s)))
     ?_ ?_ ?_ (integrable_const _) ?_

@@ -30,4 +30,4 @@ segments are closed by short paths whose contribution vanishes in the limit
 \cite{komendarczyk2008}; the closing arcs are again unseen.
 
 Which physical object the closure axis is (a loop of the two-strand colour element, a periodic direction, or nothing) is
-an interpretation; its derivation is pending.
+an interpretation, not derived here.

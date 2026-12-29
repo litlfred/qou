@@ -19,7 +19,7 @@ where `Θ` is the quasi-R-matrix (`MathlibExt/QuantumCasimir/QuasiR.lean`) and `
 *Proof.* `κ⁻¹ Δ(E_i) = (E_i ⊗ 1 + K_i⁻¹ ⊗ E_i) κ⁻¹`, and similarly for `F_i`; then use `theta_E` and `theta_F`.
 `Θ − 1` is nilpotent, because its first factors are words of positive length in the `F_i`. ∎
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Ch. 4, §32.1
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Ch. 4, §32.1
 -/
 
 open TensorProduct

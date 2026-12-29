@@ -1,6 +1,7 @@
 {
  "description": "Run record of the column-by-column two-row tower trace (two_row_tower_trace.rs) for 19F and 20Ne: an independent confirmation of the certified values, which come from hecke-tower-trace (markov-trace-two-row-tower-rust.witness.json, PR #7800). Same element, same convention-D trace, same 2^pn normalisation.",
  "producer": "tools/hecke-engine/src/bin/two_row_tower_trace.rs",
+ "scriptFile": "crates/hecke-engine/src/bin/two_row_tower_trace.rs",
  "producer_commit": "afcfc61f183",
  "q0": "1.1099785827513808075916690956107688798744991218736",
  "q0Anchor": "proton",

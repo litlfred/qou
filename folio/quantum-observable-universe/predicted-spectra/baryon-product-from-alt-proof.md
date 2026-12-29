@@ -4,7 +4,7 @@
 $$
   F(z, x) = x^3 + (z+1)x^2 + (z^2+z+1)x + (z^3+z^2+z+1),
 $$
-the sum of all monomials $x^i z^j$ with $i + j \leq 3$. Adding $z$ to all roots, or $1$ to all velocities, does not change their differences, so we may compute with the roots $a, b, c$ of $F$.
+the sum of all monomials $x^i z^j$ with $i + j \leq 3$. Adding $z$ to all roots, or $1$ to all velocities, does not change their differences, so one may compute with the roots $a, b, c$ of $F$.
 
 Differentiating $F(z, a) = 0$ gives $F_x(z,a)\, \delta a = -F_z(z,a)$, and in the same way for $b$ and $c$. Multiplying the difference of two velocities by both derivatives gives
 $$
@@ -20,7 +20,7 @@ $$
 $$
 The two products are symmetric in the roots, so they are polynomials in the coefficients of $F$, that is, in $z$. Reducing them with the relations between roots and coefficients gives $F_x(z,a) F_x(z,b) F_x(z,c) = E(z)$ and $Q(z,a,b)\, Q(z,a,c)\, Q(z,b,c) = s(z)$, which is the formula. The same reduction gives $V(a,b,c)^2 = -E(z)$. No step divides, so the formula holds in every commutative ring.
 
-**(3) The Galois group.** A subgroup of $\mathrm{S}_3$ whose order is divisible by $2$ and by $3$ is all of $\mathrm{S}_3$. We show that $3$ divides the order because the cubic is irreducible, and that $2$ divides it because the discriminant is not a square.
+**(3) The Galois group.** A subgroup of $\mathrm{S}_3$ whose order is divisible by $2$ and by $3$ is all of $\mathrm{S}_3$. One shows that $3$ divides the order because the cubic is irreducible, and that $2$ divides it because the discriminant is not a square.
 
 *The cubic is irreducible.* A cubic that factors has a root, so it is enough to show that $F(z, x)$ has no root $x$ in $K(z)$. The ring $K[z]$ has unique factorisation, so it is integrally closed. As $F$ is monic in $x$ with coefficients in $K[z]$, such a root is therefore a polynomial $x(z)$. If its degree were $d \geq 2$, the term $x^3$ of degree $3d$ could not cancel, since the other terms have degree at most $2d + 1$. So $x = \alpha z + \beta$, and the curve $F = 0$ contains a line. Setting each coefficient of $F(z, \alpha z + \beta)$ equal to zero gives
 $$

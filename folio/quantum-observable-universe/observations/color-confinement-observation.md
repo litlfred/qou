@@ -8,7 +8,7 @@ See [Table](#tbl:color-confinement-observation-table-data).
 **Three-color canonicity.**
 The automorphism group $S_5$ of :refterm[Bring's surface]{#brings-surface} contains exactly three conjugate $S_3$ subgroups. Each subgroup is the quotient of the trefoil knot group restricted to one color fiber. The number three arises from geometric structure:
 1. The degree of the Bring curve is $5$ (quintic in $\mathbb{P}^4$).
-2. The resolvent structure factors as $5 = 1 + 1 + 3$ (one spacetime base, one longitudinal backbone, three chiral fibers).
+2. The resolvent structure factors as $5 = 1 + 1 + 3$ (one base for the pair coordinates, one longitudinal backbone, three chiral fibers).
 3. The $S_5$ subgroup structure contains three $S_3$ subgroups permuted by the remaining generators.
 
 In the CIE diagram, three primaries model human color vision. In this paper, the algebraic geometry of Bring's surface forces three color tubes.

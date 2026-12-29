@@ -196,20 +196,6 @@ theorem raiseX_mem (k : ℕ) : raiseX q k ∈ degreeLT K (k + 2) := by
     rw [raiseX, mul_add, ← mul_assoc, ← C_mul]
     exact Submodule.add_mem _ (CX_mem _ (by omega)) (CX_mem _ (by omega))
 
-private lemma degreeLT_le_of_X_pow {K : Type*} [Semiring K] {n : ℕ} {W : Submodule K K[X]}
-    (h : ∀ k < n, (X : K[X]) ^ k ∈ W) : degreeLT K n ≤ W := by
-  intro P hP
-  have hsum : P = ∑ k ∈ Finset.range n, P.coeff k • (X : K[X]) ^ k := by
-    ext j
-    simp only [finset_sum_coeff, coeff_smul, coeff_X_pow, smul_eq_mul, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_range]
-    split_ifs with hj
-    · rfl
-    · exact coeff_eq_zero_of_degree_lt
-        ((mem_degreeLT.mp hP).trans_le (by exact_mod_cast not_lt.mp hj))
-  rw [hsum]
-  exact W.sum_mem fun k hk => W.smul_mem _ (h k (Finset.mem_range.mp hk))
-
 /-- `Raise` raises degree by at most one. -/
 theorem raise_mem (m : ℕ) {P : K[X]} (hP : P ∈ degreeLT K (m + 1)) :
     Raise q P ∈ degreeLT K (m + 2) := by

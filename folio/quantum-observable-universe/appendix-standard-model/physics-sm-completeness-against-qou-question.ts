@@ -9,6 +9,7 @@ export default conjecture({
     ref: "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
   },
   uses: [
+    "prop:gauge-hecke-braid-three-faithful",
     "thm:qou-operator-exhaustion-vs-physics-sm",
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "def:quantum-observable-universe",
@@ -23,7 +24,6 @@ export default conjecture({
     "lohitsiri-tong2020-hypercharge-flt",
     "pdg2024",
     "bharathram-birman-brendle2026-burau4",
-    "magnus-peluso1969",
   ],
   computation: {
     engine: "mpmath",

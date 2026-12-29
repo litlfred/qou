@@ -25,13 +25,13 @@ variable (R : Type u) [Ring R] [Algebra ℂ R] [Module.Finite ℂ R]
 noncomputable def regRep : R →ₐ[ℂ]
     ((Fin (Module.finrank ℂ R) → ℂ) →L[ℂ] (Fin (Module.finrank ℂ R) → ℂ)) :=
   ((Module.End.toContinuousLinearMap (Fin (Module.finrank ℂ R) → ℂ)).toAlgHom.comp
-    ((Module.finBasis ℂ R).equivFun.algConj ℂ).toAlgHom).comp (Algebra.lmul ℂ R)
+    ((Module.finBasis ℂ R).equivFun.conjAlgEquiv ℂ).toAlgHom).comp (Algebra.lmul ℂ R)
 
 /-- The norm of `R` through its left regular representation. -/
 noncomputable abbrev finNormedRing : NormedRing R :=
   NormedRing.induced R _ (regRep R) <|
     ((Module.End.toContinuousLinearMap (Fin (Module.finrank ℂ R) → ℂ)).injective.comp
-      ((Module.finBasis ℂ R).equivFun.algConj ℂ).injective).comp Algebra.lmul_injective
+      ((Module.finBasis ℂ R).equivFun.conjAlgEquiv ℂ).injective).comp Algebra.lmul_injective
 
 /-- The norm is a `ℂ`-algebra norm for the given algebra structure. -/
 noncomputable abbrev finNormedAlgebra :

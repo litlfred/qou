@@ -5,7 +5,7 @@ export default remark({
   label: "rem:np-bound-electron-linking",
   title: "The neutron–proton difference from an electron bound to the nucleon",
   tags: ["beta-decay", "vacuum-ring", "linking-number", "interpretation"],
-  uses: ["conj:decay-energy-scale", "rem:np-split-galois-pairing", "def:beta-decay-skein", "def:electron-knot", "prop:neutron-qvalue-symbolic"],
+  uses: ["conj:decay-energy-scale", "rem:np-split-galois-pairing", "def:beta-decay-skein", "def:electron-knot", "prop:neutron-qvalue-symbolic", "def:fixed-strand-q-ilp"],
   lean: { ref: "qou:QOU.Nuclear.NPBoundElectronVacuumRing.loop_jet" },
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: NPElectronStabilisation.three_strand_electron, ratio_independent, NPBoundElectronMarkovRatios.clasp_ratio, loop_ratio. Former wording: Two couplings have clean ratios, derived in Lean from the Jimbo" },

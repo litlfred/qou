@@ -6,8 +6,8 @@ A rotational Beltrami field, a steady Euler field $X$ without zeros whose curl i
 **Translation to the QOU.**
 The :refterm[categorical Reeb derivation]{#categorical-reeb-derivation} $\xi_q$ generates a flow whose horizontal projection yields exactly this contact Reeb vector field. This flow guarantees universal computation via three structural identifications. 
 
-First, Reeb flow acts as the internal clock. The clock driving the universe is simultaneously a universal computer.
-Second, the first-return map functions as a Toffoli action. The horizontal distribution carries the computational tape, and one Reeb period implements exactly one Toffoli gate.
+First, the Reeb flow supplies the steps. The flow that counts them is at the same time a universal computer.
+Second, iterating the first-return map runs the simulated machine. The points of a transverse disk encode its tape and state.
 Third, undecidability establishes an observational horizon. No finite QOU observer can predict arbitrary orbits or resolve every section of $\mathcal{S}$.
 
 **Consequences for the QOU.**

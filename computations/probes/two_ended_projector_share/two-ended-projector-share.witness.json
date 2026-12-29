@@ -1,4 +1,5 @@
 {
+ "scriptFile": "probe.py",
  "tr_E_at_q0": "0.497290545604916",
  "z_D_at_q0": "0.612688037146465",
  "coulomb": "coulomb_energy_mev default cell",

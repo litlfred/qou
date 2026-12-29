@@ -83,7 +83,7 @@ export default definition({
   lean: { ref: "qou:QOU.NeutronProtonSplitting.massSplitting",
     validation: "not_checked",
   },
-  uses: ["thm:wedderburn-mass-formula", "def:beta-decay-skein"],
+  uses: ["def:nuclear-isospin", "thm:wedderburn-mass-formula", "def:beta-decay-skein"],
   computation: {
     engine: "python",
     script: "computations/probes/np_splitting/np_weight_reading_restatement_probe.py",

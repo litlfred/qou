@@ -19,7 +19,7 @@ namespace RiemannSurfaceQuotient
 /-- A function that descends along a holomorphic map with derivative not zero is differentiable. -/
 theorem differentiableAt_of_comp {f g T : ℂ → ℂ} {z : ℂ} (hf : AnalyticAt ℂ f z) (hg : DifferentiableAt ℂ g z)
     (hd : deriv f z ≠ 0) (h : T ∘ f =ᶠ[𝓝 z] g) : DifferentiableAt ℂ T (f z) := by
-  have h1 : HasStrictDerivAt f (deriv f z) z := (hf.contDiffAt (n := 1)).hasStrictDerivAt le_rfl
+  have h1 : HasStrictDerivAt f (deriv f z) z := (hf.contDiffAt (n := 1)).hasStrictDerivAt one_ne_zero
   have h2 := h1.to_localInverse hd
   set s := h1.localInverse f (deriv f z) z hd
   have h3 : s (f z) = z := HasStrictFDerivAt.localInverse_apply_image _

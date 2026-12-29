@@ -3,13 +3,14 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:atom-braid-word-commutative",
   renamedFrom: ["conj:atom-braid-exterior-algebra"],
-  lean: { ref: "qou:QOU.BraidKnot.AtomBraidWord.adjoin_singleton_mul_comm" },
+  lean: { ref: "qou:QOU.Hecke.TwBasis.atom_braid_exterior_every_item" },
   title:
     "A one-element subalgebra is commutative; commuting generators give binomial ranks in the length-graded Hecke algebra",
   uses: [],
   cites: [],
   tracking: ["qou-cj05"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Hecke.TwBasis.atom_braid_exterior_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21214." },
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: **What the Lean covers.** `QOU.BraidKnot.AtomBraidWord` proves that a one-generator subalgebra is commutative (`adjoin_singleton_mul_comm`), the count $\\binom{m}{k}$ of $k$-subsets (`card_subsets_eq_choose`), and the bound for indices with no two consecutive (`card_le_of_no_consecutive`, and the case $n = 12$). The non-commutativity of $\\Lambda^*(R^m)$, the multiplication rule of $\\mathrm{gr}\\,H_n$, the linear independence of the $t_{w_S}$, the non-commutation of $T_i$ and $T_{i+1}$, and the total rank $2^m$ are argued in the prose only." },
     { kind: "status", date: "2026-12-15", body: "Restated by owner card tap 17:28:22Z 2026-12-15, option \"Record false, keep the binomial count\" (thread \"Define and report the T3 braid conjectures\", issue #14939): the exterior-algebra claim is false, the binomial ranks are proved for commuting generators in the length-graded algebra, and the source of the 2^(3A-Z) count stays open under qou-cj05. Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },

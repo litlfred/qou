@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rothe2012",
+  "type": "book",
+  "title": "Lattice Gauge Theories: An Introduction",
+  "author": [
+    {
+      "family": "Rothe",
+      "given": "Heinz J."
+    }
+  ],
+  "edition": "4",
+  "publisher": "World Scientific",
+  "publisher-place": "Singapore",
+  "collection-title": "World Scientific Lecture Notes in Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.1142/8229",
+  "URL": "https://library.oapen.org/handle/20.500.12657/50492",
+  "note": "verified 2026-12-27 on the OAPEN record (title, author, fourth edition, series, World Scientific, Singapore, 2012, DOI). The book is open access there."
+}

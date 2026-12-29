@@ -8,7 +8,7 @@ external measurements pin the three parameters is conventional but
 constrained by:
 
 1. **Dimensional analysis.** The modulus $q_0$ is pinned canonical by
-   the dimensionless ratio $m_\mu/m_e$ (the most precise proxy for $\mathrm{Cal}_q$,
+   the dimensionless ratio $m_{\mathfrak{p}}/m_e$ (the most precise proxy for $\mathrm{Cal}_q$,
    $P_{\mathrm{skew}}^{\beta}$); two dimensional proxies ($m_e$, $m_\pi$) pin the
    leptonic mass scale and the meson scale. The candidate hadronic energy scale
    $\mathfrak{E}_0$ (backup to the Convention U-1 class unit $m_e/f$; see [energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md))
@@ -16,24 +16,23 @@ constrained by:
    is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)) — neither is an independent input.
 
 2. **Precision.** $m_e$ has CODATA \cite{codata2022} precision $2.9 \times 10^{-10}$;
-   $m_\mu/m_e$ has $2.2 \times 10^{-8}$ (limited by $m_\mu$); $m_\pi$
+   $m_{\mathfrak{p}}/m_e$ has $1.7 \times 10^{-11}$; $m_\pi$
    has PDG \cite{pdg2024} precision $\sim 2 \times 10^{-6}$. Each is among the
-   most precisely measured quantities in its sector. In the
-   Physical-Observations layer $q_0$ may instead be anchored on the
-   proton ratio $m_p/m_e$ ($6 \times 10^{-11}$), the most precise
-   anchor available.
+   most precisely measured quantities in its sector. The muon ratio
+   $m_\mu/m_e$, known to $2.2 \times 10^{-8}$, is an alternative pin
+   for $q_0$, which is [on hold](#def:three-calibration-discipline).
 
 3. **Naturality.** The electron is the simplest charged lepton; the
-   $m_\mu/m_e$ ratio dimensionalises to $\mathrm{Vol}(4_1)$, the
-   simplest hyperbolic knot invariant \cite{kegel2024}; the free-neutron decay is the
+   relation between $m_{\mathfrak{p}}/m_e$ and $q_0$ has $\mathrm{Vol}(4_1)$, the
+   simplest hyperbolic knot invariant \cite{kegel2024}, as its volume; the free-neutron decay is the
    simplest hadronic decay (one crossing change, no nuclear
    environment).
 
 The categorical mass identity
 [Categorical mass as Markov trace](#prop:categorical-mass-markov)
-gives every mass as $\mathfrak{m}(\varrho) = |\mathrm{tr}_M(\rho(\beta))|$
-with $\rho(\beta) \in H_n(R, q_0)$; multiplication by $m_e$ converts
-to MeV. For Q-values, the brane-tower correction in the hadronic
+gives every mass as $\mathfrak{m}(\varrho) = \mathrm{tr}_M(\rho(\beta))$
+with $\rho(\beta) \in H_n(R, q_0)$; multiplying its absolute value by
+$m_e$ converts to MeV. For Q-values, the brane-tower correction in the hadronic
 sector is captured by the dimensionless factor
 $\hat{\mathcal{O}}(q_0)$, with $E_0 = \mathfrak{Q}_\beta(n)/|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})|$
 providing the symbolic-to-numeric bridge for the hadronic energy

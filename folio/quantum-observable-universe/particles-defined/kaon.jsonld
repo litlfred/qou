@@ -14,8 +14,10 @@
   "kind": "definition",
   "title": "Kaon",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-meson",
     "papers/quantum-observable-universe/blocks/def-pion",
-    "papers/quantum-observable-universe/blocks/def-strange-quark"
+    "papers/quantum-observable-universe/blocks/def-strange-quark",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "tags": [
     "kaon",

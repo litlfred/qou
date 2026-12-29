@@ -25,7 +25,7 @@
     "viscosity",
     "model"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.QLegendreClassical.rho_crossover_bounds",
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreClassical.one_link_transfer_dissipation",
   "text": "one-link-transfer-dissipation-scales.md",
   "provenance": "authored"
 }

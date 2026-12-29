@@ -11,4 +11,4 @@ $$
 
 Item 1 is the zero that cuts a representation category down to finitely many simple objects at a root of unity. Item 2 says that this zero is absent at real $q > 1$, which is the algebraic reason behind [the remark on state sums](#rem:tv-rt-string-net-root-of-unity-only). Two other effects are present at real $q > 1$. The product in item 3, which removes Young diagrams with more than $N$ rows, vanishes for every $q$. The weights in item 4, with $S$ read as an action, decrease strictly as $S$ grows (to $0$ when $q$ is real), but none is zero.
 
-> **Scope.** A sharp cutoff on states of large action therefore needs an ingredient beyond these identities. The Lean development records such a mechanism as a named premise, with no instance.
+> **Scope.** A sharp cutoff on states of large action therefore needs an ingredient beyond these identities.

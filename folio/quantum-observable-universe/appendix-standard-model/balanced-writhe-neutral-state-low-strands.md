@@ -3,3 +3,5 @@ Let $H_n(q)$ be the Hecke algebra over the Laurent ring $\mathbb{Z}[q, q^{-1}]$ 
 1. *The kernel forces the writhe.* Every braid in the Hecke kernel has writhe $0$.
 2. *Two strands.* No balanced-writhe neutral state exists on two strands.
 3. *The N26 class on three strands.* The vertex cube $V^3 = (\sigma_0\sigma_1^{-1})^3$, the class N26 selects among non-split pure three-strand braids with zero pairwise linking, is not in the Hecke kernel; its image already differs from $1$ over any domain in which $q^2 \ne 1$.
+
+More is true on three strands at generic $q$: [the Hecke representation of $B_3$ is faithful](#prop:gauge-hecke-braid-three-faithful), so only the trivial braid is in the Hecke kernel, and no balanced-writhe neutral state exists on three strands.

@@ -1,5 +1,8 @@
 import BraidKnotOctonion.BMWTensorPositivity
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Closing a positive operator on the first strands
 
@@ -259,7 +262,8 @@ lemma firstOps_compress : ∀ (n : ℕ) {k : ℕ}, k + 1 ≤ n → ∀ {x}, x �
       rw [strand_succ _ h, firstOps_succ (by omega)]
       refine ⟨_, ⟨y, hy, rfl⟩, ?_⟩
       have h2 := congrArg (ext1 V (TPow K V (n + 2))) h1
-      simpa only [map_mul] using h2
+      simp only [map_mul] at h2
+      exact h2
 
 variable [LinearOrder K] [IsStrictOrderedRing K] {B : BilinForm K V} {q q' r r' : K}
   {T : Module.End K (V ⊗[K] V)}

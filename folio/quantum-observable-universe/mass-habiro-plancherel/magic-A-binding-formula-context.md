@@ -32,8 +32,7 @@ The doubly-magic case is exactly this rectangular-spike limit.
 **$\rho_F$ for $^4_2\mathrm{He}$**
 
 The aether-determined prefactor for $^4_2\mathrm{He}$ is
-$\rho_F = 2$, sourced from the canonical
-the canonical formalism
+$\rho_F = 2$, read from the canonical formalism
 entry `2·m_e·4·Vol(L6a4)`. The categorical derivation of the integer
 $2$ — vs. $[2]_q$, $2\cos(\pi/3)$, or another natural candidate — is
 not closed in this conjecture; the value is consumed as an input

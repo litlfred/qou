@@ -1,5 +1,13 @@
-By Tannaka--Krein reconstruction, the fibre functor $\tau$ on $\mathrm{Rep}(\check{G}_q)$ recovers the [quantum group](#quantum-observable-universe:def:quantum-su2) $\check{G}_q$ as $\mathrm{Aut}^\otimes(\tau)$. A $\check{G}_q$-local system $\mathcal{L}_q$ is equivalent to a tensor functor $\mathrm{Rep}(\check{G}_q) \to \mathrm{Vect}_X$. This functor is uniquely determined by the fibre data $\{V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ over all coweights $\lambda$ and points $x$.
+Two eigenvalues for the same functor give an isomorphism $M^{n_j} \simeq M^{n'_j}$. Since the endomorphisms of $M$ are scalars, this isomorphism is a matrix over $R$, and all the equations between maps of powers of $M$ become equations between matrices.
 
-The Hecke eigensheaf property provides exactly this data. For each $(\lambda, x)$, the eigenvalue isomorphism $\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x$ extracts the fibre $V_\lambda^{(q)}(\mathcal{L}_q)_x$ as a multiplicity space.
+**Maps between powers of $M$.** A map $M^m \to M^n$ is determined by its $mn$ components $M \to M$, and every choice of components occurs. Each component is $a \cdot \mathrm{id}_M$ for exactly one $a \in R$. So the maps $M^m \to M^n$ are in bijection with the matrices of size $n \times m$ over $R$. The composite of two maps corresponds to the product of the matrices, and the identity corresponds to the identity matrix.
 
-The tensor compatibility of the Hecke isomorphisms ensures that the assignment $V_\lambda^{(q)} \mapsto V_\lambda^{(q)}(\mathcal{L}_q)_x$ is a tensor functor. It thus defines a point of $\mathrm{LocSys}_{\check{G}_q}(X)$. The rigidity of $\tau$ ([fibre-functor rigidity](#quantum-observable-universe:rem:fibre-functor-rigidity)) guarantees that any two tensor functors with isomorphic fibre data are uniquely isomorphic. $\square$
+**The change of basis.** Let $U_j$ be the matrix of $e'_j \circ e_j^{-1} \colon M^{n_j} \to M^{n'_j}$, and $W_j$ that of $e_j \circ e_j'^{-1}$. The two maps are inverse to each other, so $W_j U_j = 1$ and $U_j W_j = 1$.
+
+**Compatibility.** Let $f \colon i \to j$. By assumption $e_j \circ N(f) \circ e_i^{-1}$ has the matrix $A(f)$ and $e'_j \circ N(f) \circ e_i'^{-1}$ has the matrix $A'(f)$. Then
+
+$$
+  (e'_j e_j^{-1})\,(e_j N(f) e_i^{-1}) = e'_j N(f) e_i^{-1} = (e'_j N(f) e_i'^{-1})\,(e'_i e_i^{-1}),
+$$
+
+which reads $U_j A(f) = A'(f) U_i$. $\square$

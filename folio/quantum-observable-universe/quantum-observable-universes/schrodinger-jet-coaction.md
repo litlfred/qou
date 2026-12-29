@@ -1,4 +1,4 @@
-For a section $\psi \in \Gamma(\mathcal{S}_{\mathrm{lin}})$, the Schrödinger dynamics dictate
+For a section $\psi \in \Gamma(\mathcal{S}_{\mathrm{lin}})$, the Schrödinger equation reads
 
 $$
   J\hbar_q(p)\iota_{\xi_q} D_A \psi =  \hat{H}_q \psi,

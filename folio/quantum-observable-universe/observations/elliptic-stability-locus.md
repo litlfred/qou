@@ -1,8 +1,8 @@
-The stability curve and the color fibration of :refterm[Bring's surface]{#brings-surface} share the same algebraic origin. The conjecture is that the nuclear degeneracy locus — the curve in the $(p, A)$-plane where adjacent nuclei have equal energy — forms an elliptic curve isogenous to the fibrewise color curve $\mathcal{E}_z$.
+The stability curve and the color fibration of :refterm[Bring's surface]{#brings-surface} share the same algebraic origin. The conjecture is that the nuclear degeneracy locus (the curve in the $(p, A)$-plane where adjacent nuclei have equal energy) forms an elliptic curve isogenous to the fibrewise color curve $\mathcal{E}_z$.
 
 **The two cubics.**
 
-The color elliptic curve ([color elliptic](#prop:color-elliptic)) at spacetime ratio $z$ is:
+The color elliptic curve ([color elliptic](#prop:color-elliptic)) at pair ratio $z$ is:
 
 $$
   X^3 + (z + 1)X^2 + (z^2 + z + 1)X
@@ -19,7 +19,7 @@ $$
   \tag{S}
 $$
 
-Both are cubics in one variable parametrized by another. The color cubic (C) carries parameter $z$ (spacetime) and variable $X$ (color coordinate); the stability cubic (S) uses parameter $p$ (:refterm[Coulomb charge]{#coulomb-charge}) and variable $t$ (cube root of mass number).
+Both are cubics in one variable parametrized by another. The color cubic (C) carries parameter $z$ (the pair ratio) and variable $X$ (color coordinate); the stability cubic (S) uses parameter $p$ (:refterm[Coulomb charge]{#coulomb-charge}) and variable $t$ (cube root of mass number).
 
 **Genus comparison.**
 
@@ -47,7 +47,7 @@ This defines a degree-12 curve in $(\bar p, u)$. Factoring out the genus-$0$ com
 *Let $\mathcal{D} \subset \mathbb{A}^2$ be the degeneracy locus (D$'$) reduced by the pairing-free stability curve (S). Then:*
 
 1. *The smooth model of $\mathcal{D}$ forms an elliptic curve $\mathcal{E}_p$ over $\mathbb{Q}(q)$.*
-2. *There exists an isogeny $\varphi \colon \mathcal{E}_p \to \mathcal{E}_{z(p)}$ to the fibrewise color curve of Bring's surface, where $z(p)$ is the spacetime ratio at which the quadratic coefficient of the color elliptic cubic (C) equals that of the stability cubic (S) under $X = t$:*
+2. *There exists an isogeny $\varphi \colon \mathcal{E}_p \to \mathcal{E}_{z(p)}$ to the fibrewise color curve of Bring's surface, where $z(p)$ is the pair ratio at which the quadratic coefficient of the color elliptic cubic (C) equals that of the stability cubic (S) under $X = t$:*
 
 $$
   z(p) =  -(cp + 1).
@@ -107,7 +107,7 @@ so $J_S < 0$ whenever $c > 0$ and $p \neq 0$. Therefore no substitution $X \maps
 If the conjecture holds:
 
 - The **three color tubes** $(r, g, b)$ of the color fibration correspond to the **three sectors** of nuclear binding: volume (strong), Coulomb (electromagnetic), and Pauli (exclusion).
-- The **fibrewise elliptic curve** $\mathcal{E}_z$ at spacetime $z$ encodes the allowed baryon configurations at that point; the **stability elliptic curve** $\mathcal{E}_p$ at proton number $p$ encodes the allowed nuclear configurations at that proton count.
+- The **fibrewise elliptic curve** $\mathcal{E}_z$ at pair ratio $z$ encodes the allowed baryon configurations at that point; the **stability elliptic curve** $\mathcal{E}_p$ at proton number $p$ encodes the allowed nuclear configurations at that proton count.
 - The **isogeny** $\varphi$ connects them, representing the passage from single-baryon color structure to multi-baryon nuclear structure — the same passage that takes the proton ([proton](#def:categorical-proton)) from a color-linked triple to a nucleus ([stable nucleus](#def:stable-nucleus)).
 - The **stability pairs** act as the integer points of $\mathcal{E}_p$ — the $(p, A) \in \mathcal{E}_p(\mathbb{Z})$ where the even-even/odd-odd degeneracy falls on a lattice point.
 
@@ -131,7 +131,7 @@ $$
   \qquad A = Z + N = t^3.
 $$
 
-This curve is rational: $p = t^3/(2 + ct^2)$. For each mass number $A \in \mathbb{N}$, the stable proton number $p$ serves as the exact integer minimiser of the convex quadratic $E(p, A)$ ([integer stability](#prop:integer-stability)). There is no approximation — the integer minimiser of a convex quadratic is determined exactly.
+This curve is rational: $p = t^3/(2 + ct^2)$. For each mass number $A \in \mathbb{N}$, the stable proton number $p$ serves as the exact integer minimiser of the convex quadratic $E(p, A)$ ([integer stability](#prop:integer-stability)). There is no approximation: the integer minimiser of a convex quadratic is determined exactly.
 
 **Pairing lift to genus $1$ (open).**
 

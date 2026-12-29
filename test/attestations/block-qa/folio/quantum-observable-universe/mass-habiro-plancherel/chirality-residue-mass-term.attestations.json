@@ -38,6 +38,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "lean/QOU/WedderburnMass/chirality_residue_mass_term.lean:38-40 fields `mass_sum_strata`, `mass_stratum_decomp`; :56-62 theorem rewrites with them. Sibling chirality-residue-mass-term.lean:39 is a different decl (`mass_tower_split_by_predicate`)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "911d74a247d1",
+          "ts": "b449a561ee1b",
+          "lean": "5d2fac852964",
+          "lean_statement": "1d2865520730"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "eff1cc2282d6925144be030b9d2a9b6e4c26bdca",
+        "evidence": "QOU/MassTheory/ContentSplit.lean content_split",
+        "notes": "Items 1 to 3 for any terms m(lambda), with L(P) as the case in view. The last paragraph is prose."
       }
     ],
     "milnor-amalgamated-flow": [
