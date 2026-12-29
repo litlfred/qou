@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T10:06:55Z",
- "generatedBy": "preview-index.yml run 52497035141",
+ "generatedAt": "2026-12-29T10:35:09Z",
+ "generatedBy": "preview-index.yml run 52501960083",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,15 +110,130 @@
  },
  "prs": [
   {
+   "number": 21530,
+   "title": "Precision gates: docstring labels, mpf encoder, q0 stamps (qou-rlqb)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7c6560707fc8eb426ee5588f72563eb6dcd8912e",
+   "branch": "claude/rlqb-docstring-labels-2026-12-29",
+   "updatedAt": "2026-12-29T10:32:28Z",
+   "createdAt": "2026-12-29T10:30:53Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21501,
+   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "stage": "ready",
+   "labels": [],
+   "head": "bf7e98b51e6ce985c7c79072be93776dc70671a8",
+   "branch": "claude/twenty-two-proved-pages-2026-12-29",
+   "updatedAt": "2026-12-29T10:26:03Z",
+   "createdAt": "2026-12-29T08:32:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
+   "number": 21517,
+   "title": "Lean split: land the first 311 MathlibContrib files on Lean 4.35",
+   "stage": "ready",
+   "labels": [],
+   "head": "f37c5c0c45c706ada3c24acd0c7ed4fbbf83ff25",
+   "branch": "claude/project-thread-uk39qm",
+   "updatedAt": "2026-12-29T10:25:47Z",
+   "createdAt": "2026-12-29T09:37:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAwmKLv9xqSwTv24WgxeghS"
+   }
+  },
+  {
+   "number": 20255,
+   "title": "qou-lpf6: LP solver reads inputs at their own precision; no float64 cast",
+   "stage": "owner",
+   "labels": [
+    "needs owner merge"
+   ],
+   "head": "26c58dc45c4b0935116199638513d8ed57b9e732",
+   "branch": "claude/lp-cost-mpf-2026-12-26",
+   "updatedAt": "2026-12-29T10:25:33Z",
+   "createdAt": "2026-12-26T23:20:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21528,
+   "title": "qou-ogrk: A2 \u2014 every 3-block is in concave order (probe + audit)",
+   "stage": "ready",
+   "labels": [],
+   "head": "14930e52e30bfc6559a68c37c7eaa666549f466d",
+   "branch": "claude/a2-block-dominance-2026-12-29",
+   "updatedAt": "2026-12-29T10:24:46Z",
+   "createdAt": "2026-12-29T10:17:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21529,
+   "title": "Point readers to the Electrical Networks volume where the paper uses its Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "456c71071d7b825cba94e423351a30945b55114a",
+   "branch": "claude/electrical-volume-pointers-2026-12-29",
+   "updatedAt": "2026-12-29T10:23:14Z",
+   "createdAt": "2026-12-29T10:23:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 21499,
+   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
+   "stage": "ready",
+   "labels": [],
+   "head": "60dac4ed00920a89dd28b9b8d2d274f3aad42814",
+   "branch": "claude/verma-cube-lambda-minus-one-proof",
+   "updatedAt": "2026-12-29T10:15:41Z",
+   "createdAt": "2026-12-29T08:28:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6b87dd1cda158c9176566967b078c81de873ebe2",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-29T10:12:18Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
    "number": 21525,
    "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid",
    "stage": "ready",
    "labels": [
     "preview"
    ],
-   "head": "0c24611e6b928dd397547ab9a8b644c75fdccfb1",
+   "head": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
    "branch": "claude/term-completeness-by-sector-2026-12-29",
-   "updatedAt": "2026-12-29T10:05:16Z",
+   "updatedAt": "2026-12-29T10:12:06Z",
    "createdAt": "2026-12-29T10:05:13Z",
    "author": "litlfred",
    "thread": {
@@ -127,18 +242,77 @@
    }
   },
   {
-   "number": 21501,
-   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "number": 21526,
+   "title": "References: add the 16 entries the Electrical Networks volume cites",
    "stage": "ready",
    "labels": [],
-   "head": "3e8c1dc221ca9851b8de4a36a60c12e85c4e87f8",
-   "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T10:05:01Z",
-   "createdAt": "2026-12-29T08:32:25Z",
+   "head": "45746dce3df66176cd8abe1e45ebe3b6d16c843d",
+   "branch": "claude/electrical-volume-bib-2026-12-29",
+   "updatedAt": "2026-12-29T10:11:54Z",
+   "createdAt": "2026-12-29T10:11:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 20368,
+   "title": "pre-transcription baseline: record the 15 card-admitted modules, shrink 25 drained rows",
+   "stage": "ready",
+   "labels": [],
+   "head": "d0fd518b065e0f94d836dfeaceb1698f3d78e657",
+   "branch": "claude/pretx-admitted-rows-2026-12-27",
+   "updatedAt": "2026-12-29T10:11:19Z",
+   "createdAt": "2026-12-27T02:42:58Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 21510,
+   "title": "Clear the 10 self-stale witnesses blocking the accuracy check",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "ae280b5ed44ffe015ce56fdff71e92e10132373c",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-29T10:09:35Z",
+   "createdAt": "2026-12-29T08:59:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20394,
+   "title": "N18: slot clause is a log readout of the joint factor; additivity over levels follows (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "06ea95ab21db7e99443dfde6d0c219e6bbd8fd4e",
+   "branch": "claude/n18-log-readout-scalar-flip",
+   "updatedAt": "2026-12-29T10:09:32Z",
+   "createdAt": "2026-12-27T03:15:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 20084,
+   "title": "Half-power: the last 3 new uses with a named root (owner card 2026-12-26)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9259c70105c5176c363786df9930088f2bb90687",
+   "branch": "claude/half-power-last-three-2026-12-26",
+   "updatedAt": "2026-12-29T10:09:26Z",
+   "createdAt": "2026-12-26T16:58:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    }
   },
   {
@@ -171,23 +345,6 @@
    "thread": {}
   },
   {
-   "number": 21520,
-   "title": "Split the observability axioms: Noether N0, N1 and Wigner W0 to W3",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "68e2ad5da6f9bc00917a648d54072876969d30fa",
-   "branch": "claude/observability-axioms-wigner-labels-2026-12-29",
-   "updatedAt": "2026-12-29T10:01:43Z",
-   "createdAt": "2026-12-29T09:43:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYXcy5aFCRrc6RyuCxYRYL9"
-   }
-  },
-  {
    "number": 21168,
    "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
    "stage": "ready",
@@ -198,23 +355,6 @@
    "createdAt": "2026-12-28T04:09:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cbdb40525625393525e1507e15d61c7e42133df0",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-29T09:59:07Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
   },
   {
    "number": 21095,
@@ -274,21 +414,6 @@
    "thread": {}
   },
   {
-   "number": 21499,
-   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
-   "stage": "ready",
-   "labels": [],
-   "head": "366b82d4b30f435abe94a12fa060e92ca6d6a713",
-   "branch": "claude/verma-cube-lambda-minus-one-proof",
-   "updatedAt": "2026-12-29T09:44:39Z",
-   "createdAt": "2026-12-29T08:28:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
    "number": 20405,
    "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
    "stage": "ready",
@@ -314,21 +439,6 @@
    "createdAt": "2026-12-29T09:44:10Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21517,
-   "title": "Lean split: land the first 311 MathlibContrib files on Lean 4.35",
-   "stage": "draft",
-   "labels": [],
-   "head": "98c624976537f78458a0a3bf9ef31c4ef6231bbe",
-   "branch": "claude/project-thread-uk39qm",
-   "updatedAt": "2026-12-29T09:43:40Z",
-   "createdAt": "2026-12-29T09:37:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAwmKLv9xqSwTv24WgxeghS"
-   }
   },
   {
    "number": 21334,
@@ -587,20 +697,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
    }
-  },
-  {
-   "number": 21510,
-   "title": "Clear the 10 self-stale witnesses blocking the accuracy check",
-   "stage": "draft",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "29ac3346700eb2e1a11f7db84976ef07c87de6d9",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-29T08:59:09Z",
-   "createdAt": "2026-12-29T08:59:08Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21408,
@@ -1870,36 +1966,6 @@
    }
   },
   {
-   "number": 20084,
-   "title": "Half-power: the last 3 new uses with a named root (owner card 2026-12-26)",
-   "stage": "ready",
-   "labels": [],
-   "head": "097db973763d0734eeee4acc8c8ec4ce0f7d5052",
-   "branch": "claude/half-power-last-three-2026-12-26",
-   "updatedAt": "2026-12-28T14:52:25Z",
-   "createdAt": "2026-12-26T16:58:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 20368,
-   "title": "pre-transcription baseline: record the 15 card-admitted modules, shrink 25 drained rows",
-   "stage": "ready",
-   "labels": [],
-   "head": "c99cc475350b0e17b4fd56a7b766922d1b81b0c5",
-   "branch": "claude/pretx-admitted-rows-2026-12-27",
-   "updatedAt": "2026-12-28T14:36:59Z",
-   "createdAt": "2026-12-27T02:42:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
    "number": 21032,
    "title": "references(qou-m8gh): add 214 citation keys checked against Crossref, zbMATH, OpenAlex, Numdam and arXiv",
    "stage": "ready",
@@ -2559,27 +2625,6 @@
    }
   },
   {
-   "number": 20394,
-   "title": "N18: slot clause is a log readout of the joint factor; additivity over levels follows (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "95a15da483cf89a7d533cc90a3c1f6206dcec52b",
-   "branch": "claude/n18-log-readout-scalar-flip",
-   "updatedAt": "2026-12-27T03:15:59Z",
-   "createdAt": "2026-12-27T03:15:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 19480,
    "title": "Volume of \u210d\u00b3/\u0393_V is 2\u00b7Vol(4\u2081) with no hypothesis (Poincar\u00e9's theorem for the \u0393_V domain)",
    "stage": "ready",
@@ -2736,26 +2781,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20255,
-   "title": "qou-lpf6: LP solver reads inputs at their own precision; no float64 cast",
-   "stage": "owner",
-   "labels": [
-    "needs owner merge"
-   ],
-   "head": "11cfc97374f8115eafdb384a7efbd9b2d9fd0401",
-   "branch": "claude/lp-cost-mpf-2026-12-26",
-   "updatedAt": "2026-12-26T23:20:41Z",
-   "createdAt": "2026-12-26T23:20:34Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
