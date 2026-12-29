@@ -4,4 +4,6 @@ Let $\mathbf{C}$ be a braided monoidal category linear over a commutative ring $
 2. The strand $Y$ has :defterm[degree]{#strand-degree} $k$ when $\Lambda^k Y$ is a line and every antisymmetric morphism on $Y^{\otimes (k+1)}$ is zero. The line $\det Y = \Lambda^k Y$ is its :defterm[determinant]{#strand-determinant}, and it is *trivial* when $\det Y \cong \mathbf{1}$.
 3. The :defterm[type]{#force-type} of the force of $Y$ is the pair $(k, \det Y)$.
 
+Degree, determinant and type are relative to the scalar $c$, which is part of the data.
+
 Every degree $k \ge 1$ is allowed. Degree $0$ does not occur for a strand that is not zero: it would say that there is no nonzero morphism out of $Y$. The degree says nothing about the size of a coupling.

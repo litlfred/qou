@@ -10,11 +10,12 @@
 | There is a charge line $L$, independent of both | assumed |
 | No power of $L$ is transparent to $L$, so hypercharge is a whole number of units | assumed |
 | The phase of $L$ may be chosen at every point of space, which gives the photon and hypercharge fields | the usual gauge argument, assumed |
+| $V$ and $W$ have carriers, for example because idempotents split and their loop values are units | assumed |
 | There are no further strands | assumed |
 | Matter is built from exterior states of one $W$ ladder and one $V$ ladder, with $i + j$ even | assumed ([One Generation](#chap:sm-one-generation)) |
 | A colour strand carries hypercharge $-\tfrac13$ and a weak strand $+\tfrac12$ | the ratio follows if three of one and two of the other are neutral together; that they are, and the scale, are assumed |
 | There are three generations | assumed here |
-| Nothing further is built from these strands | [proved](#prop:sm-constituents-complete), given the lines above |
+| Everything built from these strands is made of products from the three sectors, and matter is the sixteen states | [proved](#prop:sm-constituents-complete), given the lines above |
 | The weak force acts on left-handed particles only | assumed, by saying which particles contain $V$ |
 | The sizes of the three couplings and all masses | not decided by the sectors |
 

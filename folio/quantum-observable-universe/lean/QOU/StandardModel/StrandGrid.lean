@@ -84,7 +84,8 @@ variable {R : Type w} [CommRing R] [Linear R C] [MonoidalLinear R C]
 spread over the three sectors, and what the three strands do not act on, no such object acts on.
 The forces of `V` and of `W` are not zero, and neither acts in another
 sector. There are no exterior states above level two of `V` and level three of `W`. The even part of the
-grid of levels, its antimatter and its mass pairs are the ones listed. -/
+grid of levels, its antimatter and its mass pairs are the ones listed, and each mass pair has hypercharge
+`1/2` or `-1/2`. -/
 theorem constituents_complete {a b : R} {L L' V V' W W' : C} [ExactPairing L L']
     [ExactPairing V V'] [ExactPairing W W'] (h : ThreeStrands a b L L' V V' W W')
     (cV : Carrier V V') (cW : Carrier W W') :
@@ -102,7 +103,9 @@ theorem constituents_complete {a b : R} {L L' V V' W W' : C} [ExactPairing L L']
     (∀ p : Position, (Matter p ↔ ¬ Matter (p.1.rev, p.2.rev)) ∧ y6 (p.1.rev, p.2.rev) = - y6 p) ∧
     (∀ p p' : Position, Matter p → Matter p' → p.2 = 1 → p'.2 ≠ 1 →
       (ColourFree p p' ↔ (p = (1, 1) ∧ (p' = (2, 0) ∨ p' = (2, 2))) ∨
-        (p = (3, 1) ∧ (p' = (0, 0) ∨ p' = (0, 2))))) := by
+        (p = (3, 1) ∧ (p' = (0, 0) ∨ p' = (0, 2))))) ∧
+    (∀ p p' : Position, Matter p → Matter p' → ColourFree p p' → Doublet p p' →
+      y6 p + y6 p' = 3 ∨ y6 p + y6 p' = -3) := by
   have no : ∀ {Y Z Y' Z' : C} [ExactPairing Y Y'] [ExactPairing Z Z'], Independent Y Y' Z Z' →
       ∀ (c : Carrier Z Z') {X : C}, InSector Y Y' X → force c X = 0 := fun h c X hX =>
     Independent.force_eq_zero ⟨fun hA hB => MathlibExt.MugerCentre.transparent_symm
@@ -114,7 +117,7 @@ theorem constituents_complete {a b : R} {L L' V V' W W' : C} [ExactPairing L L']
     ⟨fun hm _ f hf => antisymm_zero_of_lt (D := V') h.two.degree hm f hf,
       fun hm _ f hf => antisymm_zero_of_lt (D := W') h.three.degree hm f hf⟩,
     ⟨matter_complete.1, matter_complete.2.1, matter_complete.2.2.1⟩,
-    fun p => ⟨(antimatter p).1, (antimatter p).2.1⟩, mass_pairs.1⟩
+    fun p => ⟨(antimatter p).1, (antimatter p).2.1⟩, mass_pairs.1, mass_pairs.2⟩
 
 end Complete
 
