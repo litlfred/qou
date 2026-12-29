@@ -75,9 +75,11 @@ theorem toF_relator_mem (w : (Fin (1 + m) → ι) → R) (u : Fin 1 → ι) :
 
 end Transfer
 
-/-- **A form of degree four or more on three or more letters never gives a Noetherian ring.** The
-form is arbitrary, over any nonzero commutative ring: letters may repeat. -/
-theorem not_isNoetherianRing_of_three_letters [Nontrivial R] (hn : 3 ≤ Fintype.card ι) (hm : 3 ≤ m)
+/-- **A form of degree four or more on three or more letters, or of degree three or more on four or
+more, never gives a Noetherian ring.** The form is arbitrary, over any nonzero commutative ring:
+letters may repeat. -/
+theorem not_isNoetherianRing_of_card [Nontrivial R] (hm : 2 ≤ m)
+    (hn : 3 ≤ Fintype.card ι ∧ 3 ≤ m ∨ 4 ≤ Fintype.card ι)
     (w : (Fin (1 + m) → ι) → R) : ¬ IsNoetherianRing (DerivRing w) := by
   intro hN
   obtain ⟨M, hM⟩ := Ideal.exists_maximal R
@@ -100,11 +102,27 @@ theorem not_isNoetherianRing_of_three_letters [Nontrivial R] (hn : 3 ≤ Fintype
     obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective y
     obtain ⟨x, rfl⟩ := toF_surjective (R := R) K Ideal.Quotient.mk_surjective f
     exact ⟨RingQuot.mkAlgHom R _ x, RingQuot.liftAlgHom_mkAlgHom_apply _ _ _ _⟩
-  refine not_isNoetherianRing_quotient (Rel := Rel) (d := d) hRel (by omega)
-    (by rwa [finrank_D_one]) ?_ (isNoetherianRing_of_surjective _ _ (φ : DerivRing w →+* _) hφ)
-  rw [finrank_D_one]
-  refine (finrank_range_le_card _).trans ?_
-  simp
+  have hr : Module.finrank K Rel ≤ Module.finrank K (D K ι 1) := by
+    rw [finrank_D_one]
+    refine (finrank_range_le_card _).trans ?_
+    simp
+  have hN' := isNoetherianRing_of_surjective _ _ φ.toRingHom hφ
+  by_cases hd : 2 ≤ d
+  · exact not_isNoetherianRing_quotient (Rel := Rel) (d := d) hRel hd
+      (by rw [finrank_D_one]; omega) hr hN'
+  · obtain rfl : d = 1 := by omega
+    exact not_isNoetherianRing_quotient_quadratic (Rel := Rel) hRel
+      (by rw [finrank_D_one]; omega) hr hN'
+
+/-- **A form of degree four or more on three or more letters never gives a Noetherian ring.** -/
+theorem not_isNoetherianRing_of_three_letters [Nontrivial R] (hn : 3 ≤ Fintype.card ι) (hm : 3 ≤ m)
+    (w : (Fin (1 + m) → ι) → R) : ¬ IsNoetherianRing (DerivRing w) :=
+  not_isNoetherianRing_of_card (by omega) (Or.inl ⟨hn, hm⟩) w
+
+/-- **A form of degree three or more on four or more letters never gives a Noetherian ring.** -/
+theorem not_isNoetherianRing_of_four_letters [Nontrivial R] (hn : 4 ≤ Fintype.card ι) (hm : 2 ≤ m)
+    (w : (Fin (1 + m) → ι) → R) : ¬ IsNoetherianRing (DerivRing w) :=
+  not_isNoetherianRing_of_card hm (Or.inr hn) w
 
 /-- **Degree at most three, for every form.** If the critical points of a form of degree `1 + m`
 on at least three letters have a left Noetherian ring, the degree is at most three. -/

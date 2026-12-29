@@ -636,28 +636,54 @@ theorem finrank_piece (k : ℕ) : Module.finrank K (piece Rel k) = rk Rel k := b
   rw [e, ← rk_add (Rel := Rel) k] at h
   omega
 
-/-- **At most as many relations as letters, all of one degree at least three, on three or more
-letters, never give a left Noetherian ring.** -/
-theorem not_isNoetherianRing_quotient (hR : Rel ≤ D K X (d + 1)) (hd : 2 ≤ d)
-    (hn : 3 ≤ Module.finrank K (D K X 1))
-    (hr : Module.finrank K Rel ≤ Module.finrank K (D K X 1)) :
+/-- A quotient whose ranks at least double is not left Noetherian. -/
+theorem not_isNoetherianRing_of_two_pow (hR : Rel ≤ D K X (d + 1)) (h : ∀ N, 2 ^ N ≤ rk Rel N) :
     ¬ IsNoetherianRing (F K X ⧸ relIdeal Rel) := by
   intro hN
   letI := (piece_internal hR).chooseDecomposition
   letI : GradedAlgebra (piece Rel) := { }
   have : ∀ k, Module.Finite K (piece Rel k) := fun k => Module.Finite.map _ _
   obtain ⟨N, hN⟩ := MathlibExt.StephensonZhang.finrank_growth (R := K) (piece Rel) 2 le_rfl
-  have h0 : rk Rel 0 = 1 := by
-    rw [rk, inf_D_eq_bot hR (Nat.zero_le _), finrank_bot, Nat.sub_zero, ← pow_D_one, pow_zero,
-      Submodule.one_eq_span]
-    exact finrank_span_singleton one_ne_zero
-  have h := MathlibExt.VolumeFormRing.two_pow_le (a := rk Rel) hn hd h0
-    (fun t ht => rk_low hR ht)
-    (fun t => (golodShafarevich_degree hR t).trans
-      (Nat.add_le_add_left (Nat.mul_le_mul_right _ hr) _)) N
   have h' := hN N le_rfl
   rw [finrank_piece] at h'
-  exact absurd (by exact_mod_cast h : ((2 : ℕ) : ℤ) ^ N ≤ (rk Rel N : ℤ)) (not_le.2 h')
+  exact absurd (by exact_mod_cast h N : ((2 : ℕ) : ℤ) ^ N ≤ (rk Rel N : ℤ)) (not_le.2 h')
+
+/-- The quotient has rank one in degree zero. -/
+theorem rk_zero (hR : Rel ≤ D K X (d + 1)) : rk Rel 0 = 1 := by
+  rw [rk, inf_D_eq_bot hR (Nat.zero_le _), finrank_bot, Nat.sub_zero, ← pow_D_one, pow_zero,
+    Submodule.one_eq_span]
+  exact finrank_span_singleton one_ne_zero
+
+/-- **At most as many relations as letters, all of one degree at least three, on three or more
+letters, never give a left Noetherian ring.** -/
+theorem not_isNoetherianRing_quotient (hR : Rel ≤ D K X (d + 1)) (hd : 2 ≤ d)
+    (hn : 3 ≤ Module.finrank K (D K X 1))
+    (hr : Module.finrank K Rel ≤ Module.finrank K (D K X 1)) :
+    ¬ IsNoetherianRing (F K X ⧸ relIdeal Rel) :=
+  not_isNoetherianRing_of_two_pow hR <|
+    MathlibExt.VolumeFormRing.two_pow_le (a := rk Rel) hn hd (rk_zero hR) (fun t ht => rk_low hR ht)
+      (fun t => (golodShafarevich_degree hR t).trans
+        (Nat.add_le_add_left (Nat.mul_le_mul_right _ hr) _))
+
+/-- **At most as many quadratic relations as letters, on four or more letters, never give a left
+Noetherian ring.** -/
+theorem not_isNoetherianRing_quotient_quadratic (hR : Rel ≤ D K X (1 + 1))
+    (hn : 4 ≤ Module.finrank K (D K X 1))
+    (hr : Module.finrank K Rel ≤ Module.finrank K (D K X 1)) :
+    ¬ IsNoetherianRing (F K X ⧸ relIdeal Rel) := by
+  refine not_isNoetherianRing_of_two_pow hR ?_
+  have h2 : ∀ k, 2 * rk Rel k ≤ rk Rel (k + 1) := by
+    intro k
+    induction k with
+    | zero => exact (Nat.mul_le_mul_right _ (by omega)).trans (rk_low hR one_pos)
+    | succ k ih =>
+      have h := (golodShafarevich_degree hR k).trans
+        (Nat.add_le_add_left (Nat.mul_le_mul_right _ hr) _)
+      nlinarith
+  intro N
+  induction N with
+  | zero => rw [rk_zero hR, pow_zero]
+  | succ N ih => have := h2 N; rw [pow_succ]; omega
 
 /-- The degree-one part has the letters as a basis. -/
 theorem finrank_D_one [Fintype X] : Module.finrank K (D K X 1) = Fintype.card X := by

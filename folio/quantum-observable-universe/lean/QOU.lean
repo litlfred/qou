@@ -2241,6 +2241,7 @@ import QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3.FderivΘ
 import QOU.Transcendental.BraidKnotOctonion.ButruilleModelS3S3
 import MathlibExt.LeftInvariantNearlyKahler
 import MathlibExt.CrossSquareUniqueness
+import MathlibExt.CriticalPointAlgebra
 import MathlibExt.CrossAutomorphism
 import BraidKnotOctonion.SpecialUnitaryTwoConjugation
 import QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahlerData.ChartedActionFderivMoveOne
@@ -3301,6 +3302,7 @@ import CompactQuantumMetrics.UniversesOverHopfAlgebras
 import CompactQuantumMetrics.OqSLFundamentalMaps
 import CompactQuantumMetrics.OqSLGaugeRigid
 import MathlibExt.FundamentalComoduleMaps
+import MathlibExt.FundamentalStrand
 import MathlibExt.GaugeTerminal
 import MathlibExt.FreeComoduleMaps
 import MathlibExt.TensorBialgebra
@@ -3773,6 +3775,8 @@ import QOU.Core.FlavourCentralPhase
 import QOU.Core.FlavourLabelCarrier
 import QOU.Core.FlavourVolumeForcesDimThree
 import QOU.Core.FlavouredObservableUniverseWitness
+import QOU.Core.TwoStrandUniverse
+import QOU.Core.TwoStrandUniverseWitness
 import QOU.Core.FlavouredQuantumObservableUniverse
 import QOU.Core.FlipDrawing
 import QOU.Core.FloorRemainderFromDerivedShapeFields
