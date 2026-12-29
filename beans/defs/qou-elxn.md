@@ -17,4 +17,20 @@ Pages: braid-lifting-compatibility.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading; owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-29 at f2dac49ba7ae, one clause open); owner card (wording changes); merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at f2dac49ba7ae, `braid-lifting-compatibility` against `braid_lifting_every_item`. The theorem compiles here and uses only `propext`,
+`Classical.choice`, `Quot.sound`.
+
+Agree: naturality for every morphism, so for `l_n` and for `r_n`; the tensor powers intertwine every braid (`k = n + 1` strands); the
+action on the lower level from the action on the next one; the maps into the limit intertwine the actions, for every colimit. The
+sentence on uniqueness is item 5: the diagram over the natural numbers is filtered, "preserves direct limits in each variable" is the
+two hypotheses on `tensorLeft` and `tensorRight`, and uniqueness is for each braid among all endomorphisms, which is stronger than among
+actions. The correction from `A_infinity` to its tensor powers, and the condition that the limit exists in `C`, are right.
+
+Open:
+1. "As the tensor product of modules does" is not in the theorem. It is true, and short: over a commutative ring `R`, `tensorLeft W` on
+`ModuleCat R` is a left adjoint (`ihom.adjunction W`), and `tensorRight W` is isomorphic to it by `BraidedCategory.tensorLeftIsoTensorRight`.
+Both statements compile here for diagrams over the natural numbers. Add them as an item.

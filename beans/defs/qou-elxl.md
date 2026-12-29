@@ -17,7 +17,7 @@ Pages: tetrahedron-mirror-invariance-remark.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at 2f74af4a2257, three clauses open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at f2dac49ba7ae); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -39,3 +39,7 @@ isospin" is false: `(1,1,1)`, `(2,1,1)`, `(1,1,1,1)` have `c = -3, -2, -6`. They
 at most two rows.
 3. Page, first paragraph. `theta_j` is proportional to `q^{j(j+2)/2}` only with a factor that depends on the parity of `j`: it is `1` for
 even `j` and `iota` for odd `j`. Say "`theta_j = q^{j(j+2)/2}` up to a fourth root of unity".
+
+Settled at f2dac49ba7ae. Clause 1: item 3 now has the four mirror triangles, every generator replaced by its inverse, with cube `1`.
+Clause 2: the last sentence is restricted to shapes with at most two rows. Clause 3: `theta_j = q^{j(j+2)/2}` up to a fourth root of
+unity. The theorem compiles here on `propext`, `Classical.choice`, `Quot.sound`.
