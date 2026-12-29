@@ -352,11 +352,11 @@ vanishes. Z is a countable set of algebraic numbers. Then Λ³_σ M(−1) = 0 at
 if q ∉ Z. The "if" direction is the proof above, run at fixed q. The "only if" direction holds
 because the transfer is an equivalence at λ = −1.
 
-**At q₀ ≈ 1.10997858.** The relative smallest singular value of the λ = −1 block is nonzero at every
-depth n ≤ 23, at 60-digit precision (`q0_block_scan.py`). It shrinks slowly, down to ~10⁻³ at n = 23,
-with a dip of 4.7·10⁻⁵ at n = 16. Whether q₀ ∉ Z is **open**. It depends on what q₀ is as a number,
-and the numbers alone cannot settle it. Until then the slot premise at q₀ is the named condition
-q₀ ∉ Z.
+**At q₀ ≈ 1.10997858.** At the 16-digit decimal value 1.109978582751381 of q₀, the λ = −1 block
+has full column rank at every depth n ≤ 23. This is an exact rational computation
+(`q0_block_exact.py`). It replaces an earlier floating-point scan, which also found no zero.
+Whether q₀ ∉ Z is **open**. It depends on what q₀ is as a number, and no finite computation
+settles it. Until then the slot premise at q₀ is the named condition q₀ ∉ Z.
 
 Tracked in bean `qou-vm1x`.
 
