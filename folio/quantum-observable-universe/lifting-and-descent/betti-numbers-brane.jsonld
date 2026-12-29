@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
+  "cites": [
+    "references/noether1926"
+  ],
   "tags": [
     "betti-numbers",
     "brane-tower",

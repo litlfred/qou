@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Complex aether deformation parameter and positivity of the trace",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-comodule-universe",
     "papers/quantum-observable-universe/blocks/ex-aether-parameter-su2",
     "papers/quantum-observable-universe/blocks/rem-q-laplacian-interpretation",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",

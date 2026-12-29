@@ -54,6 +54,22 @@
         },
         "reviewed_tree": "fcd90f4d2d044bb3f491ef27dcf2d9e76e99064d",
         "evidence": "Items 1-4 compared with tilting_modules_tensor_powers, which now also states that the first tensor power is the Weyl module of weight 1 and the loop value -(q + 1/q) (bean qou-frbn); compiled, standard axioms only."
+      },
+      {
+        "field_hash": {
+          "md": "cc02faf001c0",
+          "ts": "6fa544d05267",
+          "lean": "f3cb635f03fc",
+          "lean_statement": "47194de1b879"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
+        "evidence": "Added sentence identifying loop -(q+q^-1) as loop of -e; items unchanged."
       }
     ]
   }

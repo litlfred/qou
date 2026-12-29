@@ -14,11 +14,11 @@ All parity violation traces back to $q \neq 1$.
 
 The Standard Model weak force violates parity maximally. It couples only to left-handed particles. This maps to crossing chirality. A positive crossing $\sigma_i$ contributes weight $q$ to the :refterm[categorical action]{#categorical-action}. A negative crossing $\sigma_i^{-1}$ contributes $q^{-1}$. The ratio $q^2 = 1.232$ measures the left-right asymmetry.
 
-The Wu experiment found a strong forward-backward asymmetry in ${}^{60}\mathrm{Co}$ :refterm[beta decay]{#beta-decay-skein}. This asymmetry represents the crossing chirality of the nuclear link. The ${}^{60}\mathrm{Co}$ braid word carries a specific writhe $w \neq 0$. The Skein crossing change at $q_0$ produces an emission pattern determined by $q^w$.
+The experiment of Chien-Shiung Wu and her collaborators \cite{wu1957parity} found a strong forward-backward asymmetry in ${}^{60}\mathrm{Co}$ :refterm[beta decay]{#beta-decay-skein}. This asymmetry represents the crossing chirality of the nuclear link. The ${}^{60}\mathrm{Co}$ braid word carries a specific writhe $w \neq 0$. The Skein crossing change at $q_0$ produces an emission pattern determined by $q^w$.
 
 **Connection to the $\mathbb{Z}/2$ of beta decay.**
 
-The involution $q \leftrightarrow q^{-1}$ exchanges $\beta^- \leftrightarrow \beta^+$. It acts as the combined $\widehat{CP}$ operation. It applies parity $\mathcal{P}$ by mirroring all crossings. On the electron word $e^- = \sigma_0\sigma_1\sigma_0$ it returns the mirror $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the :refterm[positron]{#positron-knot}. The involution does not act on strand weights; the dual weights are the $\hat{C}$ part of the [antiparticle](#def:antiparticle), which is the CP image by definition.
+The involution $q \leftrightarrow q^{-1}$ exchanges $\beta^- \leftrightarrow \beta^+$. It acts as the combined $\widehat{CP}$ operation. It applies parity $\mathcal{P}$ by mirroring all crossings. On the electron word $e^- = \sigma_0\sigma_1\sigma_0$ it returns the mirror $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the :refterm[positron]{#positron-knot}. The involution does not act on strand weights; the dual weights are the $\hat{C}$ part of the CP image, which is the mirror picture of the [antiparticle](#def:antiparticle).
 
 - $\mathcal{P}$ alone is violated because $q \neq q^{-1}$.
 - $\hat{C}$ alone cannot be read off here: the dual weights leave every weighted Markov trace, and the mass, unchanged.

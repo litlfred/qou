@@ -20,6 +20,7 @@ export default definition({
   label: "def:q-navier-stokes",
   defines: ["q-navier-stokes"],
   title: "$q$-deformed Navier--Stokes equation",
+  cites: ["saint-venant1843"],
   lean: {
     ref: "qou:QNavierStokes",
     validation: "not_checked",

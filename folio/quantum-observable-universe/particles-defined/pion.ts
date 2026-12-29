@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:pion",
+  cites: ["lattes-muirhead-occhialini-powell1947"],
   title: "Pion",
   tags: ["pion", "meson", "hopf-link"],
   defines: ["pion"],

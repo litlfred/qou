@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ardizzoni-et-al2025",
+  "type": "article-journal",
+  "title": "Infinitesimal braidings and pre-Cartier bialgebras",
+  "author": [
+    {
+      "family": "Ardizzoni",
+      "given": "Alessandro"
+    },
+    {
+      "family": "Bottegoni",
+      "given": "Lucrezia"
+    },
+    {
+      "family": "Sciandra",
+      "given": "Andrea"
+    },
+    {
+      "family": "Weber",
+      "given": "Thomas"
+    }
+  ],
+  "container-title": "Communications in Contemporary Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "volume": "27",
+  "issue": "5",
+  "DOI": "10.1142/S0219199724500299",
+  "URL": "https://arxiv.org/abs/2306.00558",
+  "note": "arXiv:2306.00558."
+}

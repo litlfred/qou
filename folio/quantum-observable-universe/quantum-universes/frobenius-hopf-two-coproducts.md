@@ -9,4 +9,4 @@ The [Frobenius--Hopf aether](#def:frobenius-hopf-aether) uses one comultiplicati
 
 This holds over any commutative ring and needs no finite dimension, only the pair $(\Lambda, \lambda)$. A finite-dimensional Hopf algebra over a field has such a pair \cite{larson-sweedler1969}, for example a finite-dimensional restricted enveloping algebra at a root of unity. An infinite-dimensional enveloping algebra with no nonzero integral does not, so the formula does not apply there.
 
-In the aether as defined, $S$ is constrained but not determined. The two-coproduct shape would determine it. It would also change the axioms, so it is recorded here and not adopted.
+A [quantum universe](#def:quantum-universe) keeps the two apart in the same way. Its $\Delta$ is the coproduct of a Hopf object, and with the product it determines $S$. The Frobenius comultiplication is not part of the data; it is [built from the product and the pairing $\int ab$](#prop:frobenius-relation) wherever that pairing is perfect. In the Frobenius--Hopf aether, which has one comultiplication, $S$ is constrained but not determined.

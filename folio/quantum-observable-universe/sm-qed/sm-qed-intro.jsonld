@@ -13,6 +13,11 @@
   "label": "prose:sm-qed-intro",
   "kind": "prose",
   "title": "Reading guide",
+  "cites": [
+    "references/tomonaga1946",
+    "references/schwinger1948-qed1",
+    "references/feynman1949"
+  ],
   "text": "sm-qed-intro.md",
   "provenance": "authored"
 }

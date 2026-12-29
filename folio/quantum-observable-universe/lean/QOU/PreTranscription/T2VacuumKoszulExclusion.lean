@@ -11,9 +11,9 @@ Released under Apache 2.0 license.
 
 # Exclusion on the two weights of `V` from the axioms (N20, the `V` half)
 
-Axiom 3(b) of a quantum observable universe makes the vacuum algebra `R⟨V⟩/(τ η)` a quadratic
+Axiom N0 of a quantum observable universe makes the vacuum algebra `R⟨V⟩/(τ η)` a quadratic
 algebra on the rank-two fibre `V` with one relation, the transcribed coform
-`η = Σ cᵢⱼ eᵢ ⊗ eⱼ`. Axiom 5 makes the volume `ε : Λ²V ≅ 𝟙` invariant under every monoidal
+`η = Σ cᵢⱼ eᵢ ⊗ eⱼ`. Axiom W2 makes the volume `ε : Λ²V ≅ 𝟙` invariant under every monoidal
 gauge automorphism; on the fibre that includes the weight torus `e₀ ↦ a e₀`, `e₁ ↦ a⁻¹ e₁`,
 under which the coform (the dual of `ε`) is invariant.
 
@@ -23,7 +23,7 @@ under which the coform (the dual of `ε`) is invariant.
 * `koszulDual`: the quadratic dual `R⟨ψ₀, ψ₁⟩ / (η^⊥)`, the quotient of the free algebra by
   every quadratic form `Σ dᵢⱼ ψᵢψⱼ` that pairs to zero with `η`.
 * `psi_sq_eq_zero`: in the dual, `ψᵢ² = 0` for both weights. This is exclusion on the two
-  levels of `V` (the factor `1 + x w` of `Λ(ψ)` per weight), from axioms 3(b) and 5 alone.
+  levels of `V` (the factor `1 + x w` of `Λ(ψ)` per weight), from axioms N0 and W2 alone.
 
 What N20 still chooses is exclusion on the infinitely many levels of a slot, which are not the
 weights of `V`. Ring-first over `[CommRing R]`; no `Matrix`, no field.
@@ -85,7 +85,7 @@ theorem psi_sq_eq_zero_of_diag {c : Fin 2 → Fin 2 → R} (i : Fin 2) (hc : c i
   rw [hsum, map_zero, map_mul] at hrel
   exact hrel
 
-/-- **Axioms 3(b) + 5 ⇒ exclusion on both weights of `V`.** -/
+/-- **Axioms N0 + W2 ⇒ exclusion on both weights of `V`.** -/
 theorem psi_sq_eq_zero {a ai : R} (hai : a * ai = 1)
     (hreg : ∀ y : R, (a ^ 2 - 1) * y = 0 → y = 0) {c : Fin 2 → Fin 2 → R}
     (h : TorusInvariant a ai c) (i : Fin 2) : psi c i * psi c i = 0 := by

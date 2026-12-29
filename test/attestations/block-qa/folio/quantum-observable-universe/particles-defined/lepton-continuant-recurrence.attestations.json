@@ -7,18 +7,6 @@
     "path": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
-        "reviewed_at": "2026-08-08T08:22:01Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-sweep",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -122,6 +110,34 @@
         "reviewed_at": "2026-12-22T20:13:45.870Z",
         "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
         "notes": "Term only: Fibonacci-polynomial recurrence; Lean unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
+      },
+      {
+        "field_hash": {
+          "md": "711e3a0b9ad6",
+          "ts": "bb82a9b398a8",
+          "lean": "732997b1514a",
+          "lean_statement": "7ffb0497940b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:credit-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
+        "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
       }
     ],
     "milnor-amalgamated-flow": [

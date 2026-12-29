@@ -34,3 +34,5 @@ The kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) = \hbar_q/2$ is measure
 
 **Incompressibility.**
 The constraint $\delta_q v = 0$ ($v \in \ker(\delta_q|_{\Omega^1})$) stands in for the classical $\nabla \cdot v = 0$. The [observability condition](#def:quantum-observable-universe) $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ prevents trivial gauge modes from fulfilling this constraint.
+
+**Historical note.** The classical equation is named after Navier and Stokes. Saint-Venant gave the correct derivation in 1843 \cite{saint-venant1843}, two years before Stokes.

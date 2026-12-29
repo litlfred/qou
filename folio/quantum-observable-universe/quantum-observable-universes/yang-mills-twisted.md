@@ -17,3 +17,5 @@ If the pairing $(x, y) \mapsto \tau(x \star_q y)$ is symmetric, the first line i
 **The twist is there for $q \ne 1$.** In the quantum plane, with one-forms $e_1, e_2$ and $e_1^2 = e_2^2 = 0$, $e_2 e_1 = -q^{-1} e_1 e_2$, the twist is $e_1 \mapsto q\,e_1$, $e_2 \mapsto q^{-1} e_2$. For the constant potential $A = e_1 + e_2$ the untwisted equation $d_\nabla \star_q F = 0$ holds, but the action changes under $A \mapsto A + t\,e_1$ by $c\,(1 - q^{-1})^2 (2t + t^2)$, with $c$ the normalisation of $\star_q$. So the untwisted equation is not the equation of motion there.
 
 Formal statements: [the plane and the counterexample](../lean/QOU/Core/QuantumPlaneYangMills.lean).
+
+**Historical note.** The classical equation is due to Yang and Mills \cite{yang-mills1954}. Ronald Shaw found the same theory independently at Cambridge, and it appeared only as a chapter of a thesis \cite{shaw1956thesis}.

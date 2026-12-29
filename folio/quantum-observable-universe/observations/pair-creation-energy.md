@@ -25,7 +25,7 @@ $$
   \quad (\text{in Skein units}).
 $$
 
-The :refterm[positron]{#positron-knot} is the mirror braid $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$ (or $T_{2,3}^{\sigma}$ in the alternative model) with dual strand weights ([antiparticle](#def:antiparticle)). It has $3$ negative crossings, so at fixed $q$ its crossing energy is
+The :refterm[positron]{#positron-knot} is the mirror braid $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$ (or $T_{2,3}^{\sigma}$ in the alternative model) with dual strand weights ([antiparticle](#def:antiparticle)). That is its mirror picture. The picture has $3$ negative crossings, so at fixed $q$ its crossing energy is
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(e^+)
@@ -35,7 +35,7 @@ $$
   \quad (\text{in Skein units}).
 $$
 
-The **crossing energy gap** between the electron and the positron at fixed $q$ is
+On its own strands, as the dual process, the positron has the electron's crossing energy $3q$. The **crossing energy gap** between the electron and the positron's mirror picture at fixed $q$ is
 
 $$
   \Delta \mathfrak{E}_{\mathrm{cross}}
@@ -61,7 +61,7 @@ $$
 | Process | Energy | QOU description |
 |---------|--------|-----------------|
 | Pair production ($\gamma \to e^- e^+$) | $2m_e c^2 \approx 1.022$ MeV | New pair from photons; the electron word and its mirror, with dual weights, created at :refterm[exceptional divisor]{#exceptional-divisor} |
-| Crossing energy gap (electron to positron at fixed $q$) | $3(q + q^{-1}) \approx 6.03$ Skein units | Full reversal of all 3 crossings; maps to $\Delta E = 6\cosh(\ln q)$ |
+| Crossing energy gap (electron to the positron's mirror picture at fixed $q$) | $3(q + q^{-1}) \approx 6.03$ Skein units | Full reversal of all 3 crossings; maps to $\Delta E = 6\cosh(\ln q)$ |
 | Complex-$q$ barrier ($\theta = 0 \to \pi$) | Topological, not energetic | Continuous rotation in pre-observable sector; no energy cost in observable sector |
 
 **Physical interpretation of each route.**
@@ -70,9 +70,9 @@ $$
    with total energy $E \geq 2m_e$ interact at the blow-up locus, they can resolve
    into an electron--positron pair: a word and its mirror, with dual weight labels.  The energy $2m_e$ is *not* the
    crossing energy gap — it is the mass-energy of the two particles
-   created, and that the positron's mass equals the electron's is the
-   [antiparticle mass readout](#def:antiparticle-mass-readout), :refterm[N32]{#named-choice-n32}.
-   At fixed $q$ the pair carries
+   created, and the positron's mass equals the electron's
+   ([antiparticle mass readout](#def:antiparticle-mass-readout)).
+   At fixed $q$ the electron word and the positron's mirror picture carry
 
    $$
      \mathfrak{E}_{\mathrm{cross}}(e^-) + \mathfrak{E}_{\mathrm{cross}}(e^+)
@@ -122,7 +122,7 @@ The energy to "convert" an electron to a positron is either:
   rotation is free but inaccessible to measurement).
 
 The crossing energy gap $3(q + q^{-1})$ in Skein units sets the
-*algebraic* distance between the electron and the positron at fixed $q$. Its physical
+*algebraic* distance between the electron word and its mirror at fixed $q$. Its physical
 manifestation is not a single energy threshold but the decomposition
 into symmetric binding ($\cosh$) and antisymmetric Coulomb ($\sinh$)
 channels.

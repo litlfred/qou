@@ -4,5 +4,5 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-og-states",
   title: "Sixteen states",
-  cites: ["tong-sm-lectures"],
+  cites: ["tong-sm-lectures", "furey2016"],
 });

@@ -1,4 +1,4 @@
-The proof reads three numbers off the HOMFLY polynomial of a closed braid: the lowest power of $v$, the highest power of $v$, and the degree in $z$. Each of them is limited by the strands and crossings of the braid that is used to compute it. A positive braid with a full twist attains all three limits at once, so no other braid with the same closure can do better. The same limits hold for any diagram, with the circles that remain when all crossings are smoothed in the place of the strands. So no other diagram can do better either.
+The proof reads three numbers off the HOMFLY-PT polynomial of a closed braid: the lowest power of $v$, the highest power of $v$, and the degree in $z$. Each of them is limited by the strands and crossings of the braid that is used to compute it. A positive braid with a full twist attains all three limits at once, so no other braid with the same closure can do better. The same limits hold for any diagram, with the circles that remain when all crossings are smoothed in the place of the strands. So no other diagram can do better either.
 
 **The polynomial.** Let $z = q - q^{-1}$, and let the Hecke algebra $H_{n+1}(q)$ have generators with $\sigma_i^2 = z\,\sigma_i + 1$. Its Markov trace is fixed by $\operatorname{tr}(1) = 1$, $\operatorname{tr}(xy) = \operatorname{tr}(yx)$ and $\operatorname{tr}(x\,\sigma_n) = t \operatorname{tr}(x)$ for $x \in H_n(q)$. On $n + 1$ strands it is a polynomial of degree at most $n$ in $t$, so $\operatorname{tr}(\beta) = \sum_{k=0}^{n} p_k(\beta)\,t^k$. For a braid $\beta$ with exponent sum $e$ put
 
@@ -6,7 +6,7 @@ $$
 P_\beta(v) = v^{e} \sum_{k=0}^{n} p_k(\beta)\, D^{\,n-k}\, v^{-k}, \qquad D = \frac{v^{-1} - v}{z}.
 $$
 
-This is the HOMFLY polynomial. It does not change under conjugation, nor when a strand is added with one crossing, so by [Markov's theorem](#prop:markov-theorem) it depends only on the link type of the closure of $\beta$.
+This is the HOMFLY-PT polynomial \cite{freyd-etal1985}; the letters PT stand for Przytycki and Traczyk, who found it independently \cite{przytycki-traczyk1987}. It does not change under conjugation, nor when a strand is added with one crossing, so by [Markov's theorem](#prop:markov-theorem) it depends only on the link type of the closure of $\beta$.
 
 **Limit 1: powers of $v$.** Every summand $D^{\,n-k} v^{-k}$ has its powers of $v$ between $-n$ and $n$. Hence the powers of $v$ in $P_\beta$ lie between $e - n$ and $e + n$ \cite{franks1987,morton1986}.
 

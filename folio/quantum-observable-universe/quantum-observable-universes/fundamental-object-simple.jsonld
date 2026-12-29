@@ -12,7 +12,7 @@
   ],
   "label": "thm:fundamental-object-simple",
   "kind": "theorem",
-  "title": "The fundamental object is simple (former named choice N68)",
+  "title": "The fundamental object is simple",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-fundamental-object",

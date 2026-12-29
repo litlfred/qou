@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-universe-exists",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering"
+    "papers/quantum-observable-universe/blocks/def-universal-frame"
   ],
   "text": "quantum-universe-exists-proof.md",
   "provenance": "authored"

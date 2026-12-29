@@ -19,6 +19,8 @@
   "cites": [
     "references/lawvere1963",
     "references/lack2004",
+    "references/birkhoff1937",
+    "references/johnstone2002",
     "references/cooper-long1997",
     "references/bigelow1999",
     "references/milne2013"
@@ -31,7 +33,7 @@
   "defines": [
     "quantum-universe-model"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.QUModel",
+  "leanRef": "qou:QOU.Core.FunctorialModels.UniverseModel",
   "text": "quantum-universe-model.md",
   "provenance": "authored"
 }

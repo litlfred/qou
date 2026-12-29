@@ -1,4 +1,4 @@
-Let $\sigma$ be a crossing of two strands in the :refterm[Hecke algebra]{#hecke-algebra}, so that $\sigma^2 = (q - q^{-1})\sigma + 1$ and $\sigma^{-1} = \sigma - (q - q^{-1})$, with $q$ and $q^{-1}$ central. Write $[2] = q + q^{-1}$, so that the loop value is $d = -[2]$, and let $e = q - \sigma$ be the cup–cap element of $V \otimes V^{*}$. The mirror sends $\sigma \mapsto \sigma^{-1}$ and $q \mapsto q^{-1}$.
+Let $\sigma$ be a crossing of two strands in the :refterm[Hecke algebra]{#hecke-algebra}, so that $\sigma^2 = (q - q^{-1})\sigma + 1$ and $\sigma^{-1} = \sigma - (q - q^{-1})$, with $q$ and $q^{-1}$ central. Write $[2] = q + q^{-1}$, and let $e = q - \sigma$ be the cup–cap element of $V \otimes V^{*}$. Its loop is $[2]$, and $d = -[2]$ is the loop of $-e$, the value of the cup and cap of $\mathbf{Rep}\,U_q(\mathfrak{sl}_2)$. The mirror sends $\sigma \mapsto \sigma^{-1}$ and $q \mapsto q^{-1}$.
 
 1. **The singlet channel is mirror-even.** $q^{-1} - \sigma^{-1} = q - \sigma$, so the mirror fixes $e$.
 2. **The singlet channel is a clasp.** $e^2 = [2]\,e$.

@@ -15,7 +15,12 @@
   "title": "Weinberg angle $\\theta_W$ as Hecke-eigenvalue ratio on the EW Hoefsmit projectors",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-coulomb-charge",
-    "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments"
+    "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments",
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin"
+  ],
+  "cites": [
+    "references/glashow1961",
+    "references/weinberg1967"
   ],
   "tags": [
     "tier:E",

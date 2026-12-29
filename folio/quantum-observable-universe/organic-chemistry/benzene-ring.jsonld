@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/conj-ring-closure-barrier"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-molecular-hopf-ring",
+  "cites": [
+    "references/lonsdale1929"
+  ],
   "tags": [
     "benzene",
     "c6",

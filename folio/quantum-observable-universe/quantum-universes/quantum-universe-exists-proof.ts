@@ -6,6 +6,6 @@ export default proof({
   uses: [
     "prop:quantum-universe-exists",
     "def:quantum-universe",
-    "prop:braiding-induced-ordering",
+    "def:universal-frame",
   ],
 });
