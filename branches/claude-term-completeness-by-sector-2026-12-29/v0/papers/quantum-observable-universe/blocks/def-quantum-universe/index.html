@@ -24,23 +24,13 @@
   "kind": "definition",
   "title": "Quantum Universe",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
-    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2"
   ],
   "cites": [
-    "references/lawvere1963",
-    "references/toen-vaquie2009",
-    "references/vandaele1998",
-    "references/lyubashenko1995",
-    "references/bartlett-rudolph-spekkens2007",
-    "references/giacomini-castro-ruiz-brukner2019",
-    "references/vanrietvelde-hohn-giroud-castro-ruiz2020",
-    "references/pareigis1971",
-    "references/birkhoff1937",
-    "references/johnstone2002"
+    "references/joyal1993"
   ],
   "tags": [
     "category-theory",
@@ -49,7 +39,7 @@
   "defines": [
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.QuantumUniverse",
+  "leanRef": "qou:QOU.Core.FunctorialModels.ThreeAxiomUniverse",
   "text": "quantum-universe.md",
   "leanSource": "quantum-universe.lean",
   "provenance": "authored"
@@ -94,16 +84,13 @@ s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailabl
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-quantum-universe</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">en/quantum-observable-universe/#def:quantum-universe</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.1.19</span> <strong>Quantum Universe.</strong> A <strong><dfn class="defterm" id="term-quantum-universe">quantum universe</dfn></strong> is a ring-free pair <code class="language-math math-inline">(\mathbf{C}, A)</code> consisting of:</p>
+<p><span class="fa-block-kind">Definition I.1.19</span> <strong>Quantum Universe.</strong> A <strong><dfn class="defterm" id="term-quantum-universe">quantum universe</dfn></strong> is a pair <code class="language-math math-inline">(\mathbf{C}, A)</code> of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a> <code class="language-math math-inline">\mathbf{C}</code>, with braiding <code class="language-math math-inline">\beta_{X,Y} \colon X \otimes Y \to Y \otimes X</code>, and a Hopf object <code class="language-math math-inline">A</code> of <code class="language-math math-inline">\mathbf{C}</code>, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>, that satisfies three axioms.</p>
 <ol>
-<li>a balanced <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a> <code class="language-math math-inline">(\mathbf{C}, \otimes, \mathbf{1}, \beta, \theta)</code> (<a href="../../../../../en/quantum-observable-universe/#def:rigid-monoidal-category">monoidal category</a>), equipped with a braiding <code class="language-math math-inline">\beta_{V,W} \colon V \otimes W \xrightarrow{\sim} W \otimes V</code> and a balancing twist <code class="language-math math-inline">\theta_X \colon X \xrightarrow{\sim} X</code>, with no commutative ground ring, preadditivity, linearity, or kernel assumption imposed on <code class="language-math math-inline">\mathbf{C}</code> itself (<span class="cite" data-keys="lawvere1963">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lawvere1963/">Lawvere 1963</a>]</span>, <span class="cite" data-keys="toen-vaquie2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/toen-vaquie2009/">Toën and Vaquié 2009</a>]</span>), and</li>
-<li>a distinguished Hopf--Haar aether object <code class="language-math math-inline">A \in \mathrm{Ob}(\mathbf{C})</code> carrying an associative unital multiplication <code class="language-math math-inline">(\mu, \eta)</code>, a coassociative counital comultiplication <code class="language-math math-inline">(\Delta, \varepsilon)</code>, a braided anti-automorphic antipode <code class="language-math math-inline">S</code>, and a left- and right-invariant <strong>Haar integral</strong> <code class="language-math math-inline">\int_A \colon A \to \mathbf{1}</code> satisfying <code class="language-math math-inline">(\mathrm{id}_A \otimes \int_A) \circ \Delta = \eta \circ \int_A = (\int_A \otimes \mathrm{id}_A) \circ \Delta</code> and normalisable, that is, <code class="language-math math-inline">c = \int_A \circ \eta</code> is invertible in <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>, so that <code class="language-math math-inline">c^{-1} \int_A</code> is a normalised Haar integral (<span class="cite" data-keys="vandaele1998">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/vandaele1998/">Van Daele 1998</a>]</span>, <span class="cite" data-keys="lyubashenko1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lyubashenko1995/">Lyubashenko 1995</a>]</span>),</li>
+<li><strong>(Time)</strong> <code class="language-math math-inline">\mathbf{C}</code> has a <strong>time operator</strong>: isomorphisms <code class="language-math math-inline">T_X \colon X \to X</code>, natural in <code class="language-math math-inline">X</code>, with <code class="language-math math-inline">T_{\mathbf{1}} = \mathrm{id}</code> and</li>
 </ol>
-<p>satisfying the following four axioms:</p>
-<ol>
-<li><strong>(Temporal braiding)</strong> The ordering <code class="language-math math-inline">\prec_\beta</code> induced by the braiding <code class="language-math math-inline">\beta_{V,W} \colon V \otimes W \xrightarrow{\sim} W \otimes V</code> on braid words is well-founded.</li>
-<li><strong>(Frame coaction)</strong> Every object <code class="language-math math-inline">X \in \mathrm{Ob}(\mathbf{C})</code> carries a <strong>frame coaction</strong> <code class="language-math math-inline">\delta_X \colon X \to A \otimes X</code> assembling into a natural transformation <code class="language-math math-inline">\delta \colon \mathrm{Id}_{\mathbf{C}} \Rightarrow A \otimes \mathrm{Id}_{\mathbf{C}}</code>, so that <code class="language-math math-inline">(\mathrm{id}_A \otimes f) \circ \delta_X = \delta_Y \circ f</code> for every morphism <code class="language-math math-inline">f \colon X \to Y</code> (<span class="cite" data-keys="bartlett-rudolph-spekkens2007">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bartlett-rudolph-spekkens2007/">Bartlett et al. 2007</a>]</span>, <span class="cite" data-keys="giacomini-castro-ruiz-brukner2019">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/giacomini-castro-ruiz-brukner2019/">Giacomini et al. 2019</a>]</span>, <span class="cite" data-keys="vanrietvelde-hohn-giroud-castro-ruiz2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/vanrietvelde-hohn-giroud-castro-ruiz2020/">Vanrietvelde et al. 2020</a>]</span>):</li>
-</ol>
+<pre><code class="language-math math-display">  T_{X \otimes Y} \;=\; M_{X,Y} \circ (T_X \otimes T_Y), \qquad M_{X,Y} \;=\; \beta_{Y,X} \circ \beta_{X,Y} .</code></pre>
+<p>The time of a pair is the time of its parts and of their meeting <code class="language-math math-inline">M_{X,Y}</code>.
+2. <strong>(Frame)</strong> Every object <code class="language-math math-inline">X</code> is seen through the aether: there are coassociative and counital coactions <code class="language-math math-inline">\delta_X \colon X \to A \otimes X</code>, natural in <code class="language-math math-inline">X</code>,</p>
 <div class="fa-tex"><a id="eq:qu-frame-coaction-naturality"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/quantum-universes/rendered/quantum-universe-0.svg" alt="\begin{equation}\label{eq:qu-frame-coaction-naturality}
 \begin{tikzcd}[row sep=2.5em, column sep=4em]
   X \ar[r, &quot;\delta_X&quot;] \ar[d, &quot;f&quot;']
@@ -113,12 +100,15 @@ s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailabl
   &amp; A \otimes Y
 \end{tikzcd}
 \end{equation}" loading="lazy"></div>
-<p>Contracting <code class="language-math math-inline">\delta_X</code> against the Haar evaluation pairing <code class="language-math math-inline">\mathrm{ev}_A = \int_A \circ\, \mu \colon A \otimes A \to \mathbf{1}</code> defines the dual <strong>convolution action</strong></p>
-<pre><code class="language-math math-display">  \mathrm{act}_X \;:=\; \lambda_X \circ (\mathrm{ev}_A \otimes \mathrm{id}_X) \circ \alpha_{A,A,X}^{-1} \circ (\mathrm{id}_A \otimes \delta_X) \colon A \otimes X \longrightarrow X,</code></pre>
-<p>which inherits naturality in <code class="language-math math-inline">X</code>: <code class="language-math math-inline">f \circ \mathrm{act}_X = \mathrm{act}_Y \circ (\mathrm{id}_A \otimes f)</code> for every <code class="language-math math-inline">f \colon X \to Y</code>.
-3. <strong>(Symmetric Frobenius truncations)</strong> On each finite-rank Peter--Weyl subcoalgebra truncation <code class="language-math math-inline">A_{\le J}</code> carrying the coevaluation and <a href="../../../../../en/quantum-observable-universe/#def:snake-identity">snake identities</a> of a <a href="../../../../../en/quantum-observable-universe/#def:frobenius-hopf-aether">Frobenius--Hopf aether</a>, the left and right categorical traces on <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{\le J})</code> coincide in <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(\mathbf{1})</code>. No global coevaluation <code class="language-math math-inline">\mathbf{1} \to A \otimes A</code> or identification <code class="language-math math-inline">\Delta = \Delta_{\mathrm{Frob}}</code> is imposed on full <code class="language-math math-inline">A</code>, avoiding Pareigis's finite-projectivity collapse (<span class="cite" data-keys="pareigis1971">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pareigis1971/">Pareigis 1971</a>]</span>) so that infinite coordinate Hopf algebras such as <code class="language-math math-inline">\mathcal{O}(\mathrm{SU}(2))</code> and their braided deformations inhabit the axioms directly. (At the classical symmetric point on <code class="language-math math-inline">\mathcal{O}(G)</code> and on Cartan weight-centralizer endomorphism algebras the untwisted <code class="language-math math-inline">\nu = \mathrm{id}</code> trace equality holds directly; when a braided Haar state carries a modular Nakayama automorphism <code class="language-math math-inline">\nu</code>, defined by <code class="language-math math-inline">\int_A ab = \int_A b\,\nu(a)</code>, one has <code class="language-math math-inline">\mathrm{tr}_L(f) = \mathrm{tr}_R(\nu^2 \circ f)</code> on <code class="language-math math-inline">A_{\le J}</code>, while representation traces remain untwisted through <code class="language-math math-inline">\theta</code>.)
-4. <strong>(Causal vacuum presheaf)</strong> The well-founded order of (1) generates a distributive lattice of causal prefixes, covered by finite joins (<span class="cite" data-keys="birkhoff1937">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/birkhoff1937/">Birkhoff 1937</a>]</span>, <span class="cite" data-keys="johnstone2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/johnstone2002/">Johnstone 2002</a>]</span>, C2.1). The closed diagrams <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(\mathbf{1}_a)</code> available at each prefix <code class="language-math math-inline">a</code> form a presheaf of commutative monoids on it, with restrictions <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(\mathbf{1}_b) \to \mathrm{End}_{\mathbf{C}}(\mathbf{1}_a)</code> for <code class="language-math math-inline">a \le b</code>. Its units, the multiplicative shadow of a chirality, form a presheaf of groups with inversion natural in restriction, and they glue over a join wherever the monoids do (<a href="../../../../../en/quantum-observable-universe/#prop:chirality-pullback">chirality pullback</a>).</p>
-<p>A quantum universe carries no counting ring and no transcription functor. Its models <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> over a commutative ring are defined separately, in <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">the next definition</a>, so that results which use only <code class="language-math math-inline">(\mathbf{C}, A)</code> cite this block and results which need <code class="language-math math-inline">\tau</code> cite that one.</p>
+<ol start="3">
+<li><strong>(Haar)</strong> <code class="language-math math-inline">A</code> has an invariant integral <code class="language-math math-inline">\int \colon A \to \mathbf{1}</code>: <code class="language-math math-inline">(\mathrm{id}_A \otimes \int) \circ \Delta = \eta \circ \int</code>, and <code class="language-math math-inline">\int \circ\, \eta</code> is invertible. Write <code class="language-math math-inline">\int ab</code> for the pairing <code class="language-math math-inline">\int \circ\, \mu \colon A \otimes A \to \mathbf{1}</code>. Exchanging <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> costs one turn of time, and time may be moved from one factor to the other:</li>
+</ol>
+<pre><code class="language-math math-display">  \textstyle\int \circ\, \mu \circ \beta_{A,A} \circ (T_A \otimes \mathrm{id}_A) \;=\; \int \circ\, \mu, \qquad\qquad \int (Ta)\,b \;=\; \int a\,(Tb).</code></pre>
+<p>Here a <em>Hopf object</em> has an associative unital product <code class="language-math math-inline">(\mu, \eta)</code>, a coassociative counital coproduct <code class="language-math math-inline">(\Delta, \varepsilon)</code> with <code class="language-math math-inline">\Delta</code> and <code class="language-math math-inline">\varepsilon</code> multiplicative for the braided product on <code class="language-math math-inline">A \otimes A</code>, and an antipode <code class="language-math math-inline">S</code>. In the literature the time operator is called the <em>twist</em>, and <code class="language-math math-inline">\mathbf{C}</code> with <code class="language-math math-inline">T</code> a <em>balanced</em> category <span class="cite" data-keys="joyal1993">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/joyal1993/">Joyal and Street 1993</a>]</span>. The integral is written <code class="language-math math-inline">\int_A</code> when the aether has to be named.</p>
+<p>The frame and the pairing together give the <strong>convolution action</strong></p>
+<pre><code class="language-math math-display">  \mathrm{act}_X \;:=\; \lambda_X \circ (\textstyle\int \circ\, \mu \otimes \mathrm{id}_X) \circ \alpha_{A,A,X}^{-1} \circ (\mathrm{id}_A \otimes \delta_X) \colon A \otimes X \longrightarrow X,</code></pre>
+<p>which is natural in <code class="language-math math-inline">X</code> because <code class="language-math math-inline">\delta</code> is.</p>
+<p>No ring, linearity, kernel or dual is assumed. The <a href="../../../../../en/quantum-observable-universe/#rem:quantum-universe-axiom-motivation">reasons for the axioms</a>, <a href="../../../../../en/quantum-observable-universe/#prop:haar-integral-facts">what follows about the integral</a>, <a href="../../../../../en/quantum-observable-universe/#prop:left-trace-equals-right-trace">the equality of the two traces</a> and the <a href="../../../../../en/quantum-observable-universe/#rem:calculus-dictionary">translation into ordinary calculus</a> are stated separately, and so are the <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">models</a> <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> over a commutative ring.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -129,12 +119,12 @@ s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailabl
 <dt>label</dt><dd>def:quantum-universe</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Quantum Universe</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-rigid-monoidal-category</li><li>papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether</li></ul></dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-rigid-monoidal-category</dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-quantum-universe-su2</dd>
-<dt>cites</dt><dd><ul><li>references/lawvere1963</li><li>references/toen-vaquie2009</li><li>references/vandaele1998</li><li>references/lyubashenko1995</li><li>references/bartlett-rudolph-spekkens2007</li><li>references/giacomini-castro-ruiz-brukner2019</li><li>references/vanrietvelde-hohn-giroud-castro-ruiz2020</li><li>references/pareigis1971</li><li>references/birkhoff1937</li><li>references/johnstone2002</li></ul></dd>
+<dt>cites</dt><dd>references/joyal1993</dd>
 <dt>tags</dt><dd><ul><li>category-theory</li><li>quantum</li></ul></dd>
 <dt>defines</dt><dd>quantum-universe</dd>
-<dt>leanRef</dt><dd>qou:QOU.QuantumUniverse</dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.FunctorialModels.ThreeAxiomUniverse</dd>
 <dt>text</dt><dd>quantum-universe.md</dd>
 <dt>leanSource</dt><dd>quantum-universe.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -127,12 +127,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/CitedStarTriangle.lean",
       "line": 74
      },
      "package": "qou",
-     "module": "MathlibExt.Electrical.CitedStarTriangle",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.gk49",
+     "module": "ElectricalNetworks.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.gk49",
      "description": {
       "layer": "L2",
       "text": "Goncharov–Kenyon eq. (49): `α = bc/(a+b+c)`, `β = ac/(a+b+c)`, `γ = ab/(a+b+c)`."
@@ -146,12 +146,12 @@
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/CitedStarTriangle.lean",
       "line": 81
      },
      "package": "qou",
-     "module": "MathlibExt.Electrical.CitedStarTriangle",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.gk_49_eq_kennelly",
+     "module": "ElectricalNetworks.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.gk_49_eq_kennelly",
      "description": {
       "layer": "L2",
       "text": "**Linkage.** Goncharov–Kenyon's (49) is Lam–Pylyavskyy's (Kennelly's) Y→Δ map."
@@ -218,25 +218,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Electrical.Cited.gkFour",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-      "line": 288
-     },
-     "package": "qou",
-     "module": "MathlibExt.Electrical.CitedStarTriangle",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.gkFour",
-     "description": {
-      "layer": "L2",
-      "text": "The new triangle-face coordinates after the four mutations of GK Lemma 5.11 (proof, p. 60):\n`X₁⁽⁴⁾ = (1+X₁+X₁X₃)/(X₃(1+X₂+X₁X₂))` and cyclically."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.Cluster.StarTriangle.seqE_eq",
      "keyword": "theorem",
      "status": "proved",
@@ -288,6 +269,25 @@
      "description": {
       "layer": "L2",
       "text": "**Lemma 5.11: the `X`-diagram.** The four mutations map the image under `i` of the conductances\nof the triangle graph to the image under `i` of those of the star graph, given by (50)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.gkFour",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/CitedStarTriangle.lean",
+      "line": 288
+     },
+     "package": "qou",
+     "module": "ElectricalNetworks.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.gkFour",
+     "description": {
+      "layer": "L2",
+      "text": "The new triangle-face coordinates after the four mutations of GK Lemma 5.11 (proof, p. 60):\n`X₁⁽⁴⁾ = (1+X₁+X₁X₃)/(X₃(1+X₂+X₁X₂))` and cyclically."
      },
      "usedBy": []
     }
@@ -804,11 +804,6 @@
     "block": "lem-sec-070-01",
     "lean": [
      {
-      "name": "MathlibExt.Electrical.Cited.gkFour",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.gkFour"
-     },
-     {
       "name": "MathlibExt.Cluster.StarTriangle.seqE_eq",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.Cluster.StarTriangleMutations/MathlibExt.Cluster.StarTriangle.seqE_eq"
@@ -822,6 +817,11 @@
       "name": "MathlibExt.Cluster.StarTriangle.seqX_star",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.Cluster.StarTriangleMutations/MathlibExt.Cluster.StarTriangle.seqX_star"
+     },
+     {
+      "name": "MathlibExt.Electrical.Cited.gkFour",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.gkFour"
      }
     ]
    },
@@ -979,27 +979,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+     "href": "https://github.com/litlfred/qou/tree/e75a3dfa440495d46bd161ebd65c2829d30caf97/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/ElectricalNetworks",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/e75a3dfa440495d46bd161ebd65c2829d30caf97/folio/quantum-observable-universe/lean/ElectricalNetworks"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/lean/MathlibExt"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/e75a3dfa440495d46bd161ebd65c2829d30caf97/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/e75a3dfa440495d46bd161ebd65c2829d30caf97/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/e75a3dfa440495d46bd161ebd65c2829d30caf97/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

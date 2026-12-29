@@ -26,16 +26,7 @@
       "layer": "L2",
       "text": "**The definition of a Markov trace.** A linear map `τ : H → R` is a Markov trace with the\nparameter `z` exactly when it is a trace function, `τ(1) = 1`, and `τ(h g_n) = z τ(h)` for all\n`n ≥ 1` and all `h` in the Hecke algebra `H_n`."
      },
-     "usedBy": [
-      {
-       "label": "conj:type-b-folding-cpt",
-       "title": "Type-B Coxeter folding realises CPT via Hecke-algebra $\\\\mathbb{Z}/2$ fixed points",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:type-b-folding-cpt"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "name": "Markov trace of type B",
@@ -71,16 +62,7 @@
       "layer": "L2",
       "text": "**All the Markov traces on the Hecke algebras of type `B`** (Geck–Lambropoulou, Theorem 4.3).\nFor each `z` and each sequence `y₁, y₂, …` there is exactly one Markov trace `τ` with parameter `z`\non the union of the algebras `H_n` such that `τ (t_0' t_1' … t_{k-1}') = y_k` for all `k ≥ 1`. Here\n`t_i' = g_i … g₁ t g₁⁻¹ … g_i⁻¹`.\n\nThe quadratic relations are `g_i² = a g_i + b` with `b` a unit, and `t² = c t + d` with any `c` and\n`d`. The source has `b = q`, `a = q - 1`, `d = Q`, `c = Q - 1` with `q` and `Q` units. The base is\nany commutative ring, as in the source."
      },
-     "usedBy": [
-      {
-       "label": "conj:type-b-folding-cpt",
-       "title": "Type-B Coxeter folding realises CPT via Hecke-algebra $\\\\mathbb{Z}/2$ fixed points",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:type-b-folding-cpt"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "name": "Classification of the Markov traces",
@@ -130,32 +112,27 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 12,
+   "files": 11,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov"
+     "href": "https://github.com/litlfred/qou/tree/e75a3dfa440495d46bd161ebd65c2829d30caf97/folio/quantum-observable-universe/lean/BraidKnotOctonion/TypeBMarkov"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/e75a3dfa440495d46bd161ebd65c2829d30caf97/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
-    },
-    {
-     "path": "folio/quantum-observable-universe/nuclear-interactions",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/e75a3dfa440495d46bd161ebd65c2829d30caf97/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/e75a3dfa440495d46bd161ebd65c2829d30caf97/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

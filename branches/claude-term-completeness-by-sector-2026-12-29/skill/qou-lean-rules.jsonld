@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/term-completeness-by-sector-2026-12-29",
-    "sha": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
+    "sha": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
     "pr": "claude/term-completeness-by-sector-2026-12-29",
-    "run": "52498468161"
+    "run": "52555927287"
   },
   "@graph": [
     {
@@ -16,7 +16,7 @@
       "title": "QOU Lean rules",
       "description": "\"QOU's Lean specifics: the root Lake workspace, package-qualified lean.ref URIs, sorry citations with qou's keys, audit-dodging cases, conjecture propagation with qou's audits and exemplars, remarks, tactics, base ring, universes and file hygiene.\"",
       "instructionsPath": "skills/local/qou-lean-rules.md",
-      "instructionLines": 708,
+      "instructionLines": 717,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

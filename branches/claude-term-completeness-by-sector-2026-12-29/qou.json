@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
-  "sourceCommitSha": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
-  "sourceTree": "c040efb6b812fee1ca67148aa6ba59af7628860f",
-  "sourceCommitAt": "2026-12-29T10:11:58Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/e75a3dfa440495d46bd161ebd65c2829d30caf97",
+  "sourceCommitSha": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
+  "sourceTree": "b1631cb7e9d946f81ba43b24771d26e71503cb08",
+  "sourceCommitAt": "2026-12-29T15:41:50Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5270,
+    "QaAttestation": 5276,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -589,7 +589,7 @@
       "title": "Two-Tier `Mathlib4` & Lean Reservoir Community Curator (`lean-mathlibext-curator`)",
       "description": "Curate QOU's non-QOU-specific Lean 4 mathematics under the Two-Tier Community Contribution Architecture: Tier A (`MathlibExt` selective `mathlib4` core PR candidates) and Tier B (6 standalone Lean Reservoir `lean_lib` community packages: `HeckeTemperleyLieb`, `TwistedFrobeniusHopf`, `ToricConicOpt`, `CompactQuantumMetrics`, `QCalculus`, `BraidKnotOctonion`). Enforces strict zero-`QOU.*` upward imports, §7c base-ring generality, and Mathlib4 style via `scripts/lean-best-practices-lint.py` and `scripts/lean-kg-detangler.py`.",
       "instructionsPath": "skills/local/lean-mathlibext-curator.md",
-      "instructionLines": 117,
+      "instructionLines": 170,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
@@ -1678,7 +1678,7 @@
       "title": "QOU Lean rules",
       "description": "\"QOU's Lean specifics: the root Lake workspace, package-qualified lean.ref URIs, sorry citations with qou's keys, audit-dodging cases, conjecture propagation with qou's audits and exemplars, remarks, tactics, base ring, universes and file hygiene.\"",
       "instructionsPath": "skills/local/qou-lean-rules.md",
-      "instructionLines": 708,
+      "instructionLines": 717,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -43194,12 +43194,12 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt (folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity (folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -50322,6 +50322,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time (folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-pairing-time.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/harmonic-forms-weight-zero-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/harmonic-forms-weight-zero-proof",
@@ -52977,6 +52986,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/haar-integral-facts",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/haar-integral-facts",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/haar-integral-facts (folio/quantum-observable-universe/quantum-universes/haar-integral-facts), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/haar-integral-facts.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/higher-forms-su2",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/higher-forms-su2",
@@ -53028,6 +53046,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/involutive-structure (folio/quantum-observable-universe/quantum-universes/involutive-structure), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/involutive-structure.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace (folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -53361,6 +53388,33 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/three-strand-prefixes-not-stable (folio/quantum-observable-universe/quantum-universes/three-strand-prefixes-not-stable), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/three-strand-prefixes-not-stable.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/time-difference-by-parts",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/time-difference-by-parts",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/time-difference-by-parts (folio/quantum-observable-universe/quantum-universes/time-difference-by-parts), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/time-difference-by-parts.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/time-difference-calculus",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/time-difference-calculus",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/time-difference-calculus (folio/quantum-observable-universe/quantum-universes/time-difference-calculus), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/time-difference-calculus.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/time-difference-rate",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/time-difference-rate",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/time-difference-rate (folio/quantum-observable-universe/quantum-universes/time-difference-rate), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/time-difference-rate.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54438,7 +54492,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 59252,
+      "fileCount": 59431,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54504,7 +54558,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 17918,
+      "fileCount": 17919,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -54669,7 +54723,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5270,
+      "fileCount": 5276,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54843,7 +54897,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 32026,
+      "fileCount": 32135,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -70701,8 +70755,8 @@
   ],
   "staging": {
     "branch": "claude/term-completeness-by-sector-2026-12-29",
-    "sha": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
+    "sha": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
     "pr": "claude/term-completeness-by-sector-2026-12-29",
-    "run": "52498468161"
+    "run": "52555927287"
   }
 }
