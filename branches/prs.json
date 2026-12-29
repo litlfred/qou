@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T21:34:15Z",
- "generatedBy": "preview-index.yml run 52618416703",
+ "generatedAt": "2026-12-29T21:37:11Z",
+ "generatedBy": "preview-index.yml run 52618848359",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,75 @@
  },
  "prs": [
   {
+   "number": 21620,
+   "title": "Target 5 step 7: strand-harmonic zero-point energy of the bond network",
+   "stage": "draft",
+   "labels": [],
+   "head": "b1fe4ffddb25ea07999f65c57c9543ba350830d6",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T21:36:34Z",
+   "createdAt": "2026-12-29T21:36:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21618,
+   "title": "Exact error of the corrections to the electric strength after n orders",
+   "stage": "draft",
+   "labels": [],
+   "head": "73b5dbe61aa303d9c8baae83d9438b2bddc1093b",
+   "branch": "claude/fine-structure-error-formula-2026-12-29",
+   "updatedAt": "2026-12-29T21:36:24Z",
+   "createdAt": "2026-12-29T21:35:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
+   }
+  },
+  {
+   "number": 21617,
+   "title": "Lean split batch 6: 1,000 modules now live in MathlibContrib",
+   "stage": "ready",
+   "labels": [],
+   "head": "8d623620a9dc3a65798951706bec2a6ecba520b8",
+   "branch": "claude/project-thread-uk39qm",
+   "updatedAt": "2026-12-29T21:35:18Z",
+   "createdAt": "2026-12-29T21:35:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21613,
+   "title": "Bond q from colour, and lists of terms for mass, binding and decay",
+   "stage": "ready",
+   "labels": [],
+   "head": "6ee56f1e5e798c6a6e8b88d7a2adb771f3c366d0",
+   "branch": "claude/bond-q-and-complete-lists-2026-12-29",
+   "updatedAt": "2026-12-29T21:34:06Z",
+   "createdAt": "2026-12-29T21:21:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21562,
+   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
+   "stage": "ready",
+   "labels": [],
+   "head": "90856114e7718bb2f049e9b6d57f73677ec8d23e",
+   "branch": "claude/recast-fn-tables-2026-12-29",
+   "updatedAt": "2026-12-29T21:34:05Z",
+   "createdAt": "2026-12-29T17:07:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
+   }
+  },
+  {
    "number": 21611,
    "title": "Bound on all higher corrections to the electric strength: spinless strands, and a first bound for spin 1/2",
    "stage": "ready",
@@ -122,36 +191,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuW1VacG7a7D8PGFYP7J13Wk"
-   }
-  },
-  {
-   "number": 21562,
-   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
-   "stage": "draft",
-   "labels": [],
-   "head": "90856114e7718bb2f049e9b6d57f73677ec8d23e",
-   "branch": "claude/recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T21:24:29Z",
-   "createdAt": "2026-12-29T17:07:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
-   }
-  },
-  {
-   "number": 21613,
-   "title": "Bond q from colour, and lists of terms for mass, binding and decay",
-   "stage": "draft",
-   "labels": [],
-   "head": "6ee56f1e5e798c6a6e8b88d7a2adb771f3c366d0",
-   "branch": "claude/bond-q-and-complete-lists-2026-12-29",
-   "updatedAt": "2026-12-29T21:21:58Z",
-   "createdAt": "2026-12-29T21:21:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
    }
   },
   {
