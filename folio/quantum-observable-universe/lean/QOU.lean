@@ -794,8 +794,8 @@ import CompactQuantumMetrics.OqSU2TimeSymmetricHaar
 import QOU.Core.QuantumUniverseThreeAxioms
 import MathlibExt.UniversalFrame
 import QOU.Core.UniverseFromStrands
-import QOU.Core.UniverseModels
-import QOU.Core.GradedModulesQuantumUniverse
+import CompactQuantumMetrics.UniverseModels
+import CompactQuantumMetrics.GradedModulesQuantumUniverse
 import CompactQuantumMetrics.OqSU2UniversalFrame
 import CompactQuantumMetrics.OqSU2StrandUniverse
 import MathlibExt.TimeSymmetricPairing

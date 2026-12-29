@@ -1,5 +1,5 @@
 import CompactQuantumMetrics.OqSU2UniversalFrame
-import QOU.Core.UniverseModels
+import CompactQuantumMetrics.UniverseModels
 import CompactQuantumMetrics.OqSU2ObservableUniverse
 
 /-!
@@ -7,8 +7,9 @@ import CompactQuantumMetrics.OqSU2ObservableUniverse
 
 * `coact_shift`: for an invariant pairing `e` of two comodules, `e(x₀, y) x₁ = e(x, y₀) S(y₁)`.
 * `time_moves`: the time operator can be moved across every pairing of comodules.
-* `strandUniverse`: over every commutative ring, a Haar functional makes the comodules of `O_q(SU(2))` a quantum
-  universe whose aether is the universal frame.
+* `strandUniverse`: over every commutative ring and for every unit `s`, the comodules of `O_q(SU(2))` are a quantum
+  universe.
+* `observableUniverse`: if `R` is Noetherian and every `qⁿ - 1` is a unit, they are a quantum observable universe.
 * `every_functional_exchange`: for every map of comodules `f : A ⟶ R` on `O_q(SU(2))`, not only the integral, exchanging
   the two factors of `f(ab)` costs one turn of time.
 -/
@@ -189,6 +190,7 @@ noncomputable def universeModel (s : Rˣ) : QOU.Core.FunctorialModels.UniverseMo
   transcribeMonoidal := letI i : (𝟭 (Cat s)).Monoidal := inferInstance; i
   fibre := Comod.forget (ofBialgebra R (SU2 s))
   unitEndEquiv := unitEnd
+  unitEndEquiv_apply _ := rfl
   differentialForms := Comod.kernelFork _ _ (mul_section' s)
   differentialForms_isLimit := Comod.kernelForkIsLimit _ _ (mul_section' s)
 
@@ -233,7 +235,7 @@ theorem every_functional_exchange (s : Rˣ) (f : aObj s ⟶ 𝟙_ (Cat s)) :
 /-- **`O_q(SU(2))` is the aether of its comodules.** Over every commutative ring and for every unit `s`: the frame is
 universal and compatible with the coproduct, the counit and the braided product; time can be moved across every pairing; exchanging the factors of
 `f(ab)` costs one turn of time for every functional; and so the comodules are a quantum universe with aether `aObj s`, and
-with a normalised Haar functional its version with a chosen frame is the pair `(C, A)` of the model `quModel`. -/
+with a normalised Haar functional this is the pair `(C, A)` of the model `quModel`. -/
 theorem strand_facts (s : Rˣ) :
     MathlibExt.UniversalFrame.Universal (frameU s) ∧
     ((∀ X : Cat s, (frameU s).app X ≫ aObj s ◁ (frameU s).app X =
@@ -258,5 +260,19 @@ theorem observable_universe [Nontrivial R] [IsNoetherianRing R]
       (observableUniverse hq).integral = haarC (isHaar_haarState hq) ∧
       (observableUniverse hq).exteriorSquareProj = capC s ∧ (observableUniverse hq).turn = s ^ 3 :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **The comodules of `O_q(SU(2))` form a quantum observable universe**: the statement of the paper. The first part is
+`comodule_universe`, on the models with a normalised invariant functional, the form of `cap` and the values of `s`. The second
+is the observable universe with universal frame, in which an antiparticle keeps the time of its particle. -/
+theorem comodule_universe_full :
+    ((∀ (h : SU2 s →ₗ[R] R) (hh : IsHaar s h), (quModel hh).transcribedHopfHaar.obj = aObj s ∧
+        (quModel hh).transcribedHopfHaar.haarIntegral = haarC hh) ∧
+      ∀ i j : Fin 2, (capC s).lin (bv R i ⊗ₜ[R] bv R j) = capM s i j) ∧
+    ∀ [Nontrivial R] [IsNoetherianRing R], (∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) →
+      ∃ (h : SU2 s →ₗ[R] R) (hh : IsHaar s h) (M : QOU.Core.FunctorialModels.ObservableUniverse.{u + 1, u, u + 1, u, u} R),
+        M.toUniverseModel = universeModel s ∧ (∃ e : M.base = strandUniverse s, HEq M.integral (haarC hh) ∧
+          HEq M.fundamental (vObj s)) ∧ M.turn = s ^ 3 :=
+  ⟨⟨comodule_universe.1, comodule_universe.2.2⟩, fun hq =>
+    ⟨_, isHaar_haarState hq, observableUniverse hq, rfl, ⟨rfl, HEq.rfl, HEq.rfl⟩, rfl⟩⟩
 
 end QOU.AlgebraicSubstrate.OqSU2.Transmutation

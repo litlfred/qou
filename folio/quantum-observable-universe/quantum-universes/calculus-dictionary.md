@@ -19,4 +19,4 @@ Integration by parts done once, with its minus sign, belongs to a step $\varphi$
 $$
   \int (d_\varphi a)\, \varphi(b) \;=\; -\int a\, (d_\varphi b) ,
 $$
-and for a small step this is $\int f' g = -\int f g'$. In general the time operator is not such a step. It moves across the pairing, so $\int (Ta)(Tb) = \int a\,(T^2 b)$.
+and for a small step this is $\int f' g = -\int f g'$. In general the time operator is not such a step. On strands that have antiparticles it moves across the pairing, so $\int (Ta)(Tb) = \int a\,(T^2 b)$.

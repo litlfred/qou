@@ -1,15 +1,15 @@
 import QOU.Core.CategoricalFoundations
 import QOU.Core.TrivialWitness
 import QOU.Core.GroupAlgebraQuantumUniverse
-import QOU.Core.GradedModulesQuantumUniverse
+import CompactQuantumMetrics.GradedModulesQuantumUniverse
 
 
 /-!
 # QOU.QuantumUniverse.exists_strand_universe — existence of a quantum universe
 
 The `G`-graded `R`-modules, `G` abelian, with aether `R[G]`: a quantum universe with universal frame, over every
-commutative ring. Models whose frame is chosen and not universal: R-Mod with A = R (`exists_instance`) and
-R-Mod with A = R[G] (`exists_with_nontrivial`, `exists_three_axioms`).
+commutative ring. The older statements are about R-Mod: with A = R (`exists_instance`), and with
+A = R[G] and a chosen frame, not universal for G ≠ 1 (`exists_with_nontrivial`, `exists_three_axioms`).
 
 LaTeX: `\label{prop:quantum-universe-exists}`
 
@@ -92,6 +92,7 @@ open CategoryTheory MonoidalCategory Core.FunctorialModels GradedModules in
 theorem QuantumUniverse.exists_strand_universe (R : Type w) [CommRing R] (G : Type) [CommGroup G] [DecidableEq G] :
     (model R G).base = strandUniverse R G ∧ TimeMoves (Cat R G) ∧
       (∃ I : aether R G ⟶ 𝟙_ (Cat R G), MathlibExt.TimeSymmetric.LeftInvariant I ∧
+        MathlibExt.TimeSymmetric.RightInvariant I ∧
         MonObj.one (X := aether R G) ≫ I = 𝟙 (𝟙_ (Cat R G))) ∧
       (Nontrivial R → Nontrivial G → (∃ d : 𝟙_ (Cat R G) ⟶ aether R G, d ≠ 0 ∧ d ≫ ComonObj.counit = 0) ∧
         IsEmpty (aether R G ≅ 𝟙_ (Cat R G))) ∧

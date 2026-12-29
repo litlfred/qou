@@ -1,5 +1,5 @@
 import QOU.Core.GroupAlgebraQuantumUniverse
-import QOU.Core.UniverseModels
+import CompactQuantumMetrics.UniverseModels
 import MathlibExt.DualQuasiBialgebra.Balanced
 import MathlibExt.DualQuasiBialgebra.Split
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
@@ -13,7 +13,8 @@ is `A = R[G]` in degree `1`, and its frame reads the degree: `x ↦ e_g ⊗ x`.
 
 * `ext_homog`: maps out of a graded module are determined by the homogeneous elements.
 * `frame_universal`: the frame is universal.
-* `strandUniverse`: a quantum universe whose integral is the coefficient of the identity.
+* `strandUniverse`: the quantum universe. `integral`, the coefficient of the identity, is an invariant integral on its
+  aether.
 * `exists_strand_universe`: over every commutative ring there is a model, and it is not the trivial one if `R ≠ 0` and
   `G ≠ 1`.
 -/
@@ -446,6 +447,10 @@ noncomputable def unitEnd : R ≃+* End (𝟙_ (Cat R G)) where
     rw [Linear.smul_comp, Category.id_comp, smul_smul, mul_comm]
   map_add' a b := congrArg End.of (add_smul a b (𝟙 (𝟙_ (Cat R G))))
 
+/-- The integral is right-invariant. -/
+theorem integral_right : MathlibExt.TimeSymmetric.RightInvariant (integral (R := R) (G := G)) :=
+  Comod.Hom.ext (congrArg ModuleCat.Hom.hom (hopfHaar (R := R) (G := G)).haar_right_invariant)
+
 theorem mul_section' : ((λ_ (aether R G)).inv ≫ @MonObj.one _ _ _ (aether R G) _ ▷ aether R G) ≫
     aetherMul (𝟭 (Cat R G)) (aether R G) = 𝟙 (aether R G) := by
   have h : aetherMul (𝟭 (Cat R G)) (aether R G) = @MonObj.mul _ _ _ (aether R G) _ := Category.id_comp _
@@ -460,6 +465,7 @@ noncomputable def model : UniverseModel.{w + 1, w, w + 1, w, w} R where
   transcribeMonoidal := letI i : (𝟭 (Cat R G)).Monoidal := inferInstance; i
   fibre := Comod.forget (ofBialgebra R (MonoidAlgebra R G))
   unitEndEquiv := unitEnd R G
+  unitEndEquiv_apply _ := rfl
   differentialForms := Comod.kernelFork _ _ mul_section'
   differentialForms_isLimit := Comod.kernelForkIsLimit _ _ mul_section'
 
@@ -508,11 +514,12 @@ has non-zero augmentation ideal and is not the unit. The causal condition on the
 theorem exists_strand_universe (R : Type w) [CommRing R] (G : Type) [CommGroup G] [DecidableEq G] :
     (model R G).base = strandUniverse R G ∧ TimeMoves (Cat R G) ∧
       (∃ I : aether R G ⟶ 𝟙_ (Cat R G), MathlibExt.TimeSymmetric.LeftInvariant I ∧
+        MathlibExt.TimeSymmetric.RightInvariant I ∧
         MonObj.one (X := aether R G) ≫ I = 𝟙 (𝟙_ (Cat R G))) ∧
       (Nontrivial R → Nontrivial G → (∃ d : 𝟙_ (Cat R G) ⟶ aether R G, d ≠ 0 ∧ d ≫ ComonObj.counit = 0) ∧
         IsEmpty (aether R G ≅ 𝟙_ (Cat R G))) ∧
       ∀ (α : Type) [DistribLattice α] [OrderBot α], Nonempty (CausalDescent.{0, w} α) :=
-  ⟨rfl, time_moves, ⟨integral, integral_left, integral_one⟩, fun _ _ => ⟨hasAugmentation, not_iso_unit⟩,
+  ⟨rfl, time_moves, ⟨integral, integral_left, integral_right, integral_one⟩, fun _ _ => ⟨hasAugmentation, not_iso_unit⟩,
     fun α _ _ => ⟨.ofRingGluing (constVacuum R α 0) fun _ _ _ _ xa _ hab =>
       ⟨xa, ⟨rfl, hab⟩, fun _ hy => hy.1⟩⟩⟩
 

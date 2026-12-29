@@ -30,7 +30,7 @@
     "haar-integral",
     "frobenius"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.ThreeAxiomUniverse.traces_eq",
+  "leanRef": "qou:QOU.Core.FunctorialModels.StrandUniverse.traces_eq",
   "text": "left-trace-equals-right-trace.md",
   "provenance": "authored"
 }

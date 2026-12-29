@@ -19,8 +19,8 @@ import MathlibExt.UniversalFrame
 * `aether_unique`: any two universal frames on the same category have isomorphic aethers, by exactly one isomorphism
   that carries one frame to the other.
 
-The integral is part of a quantum observable universe (`QOU/Core/UniverseModels.lean`). The graded modules of an abelian
-group are an example over every commutative ring (`QOU/Core/GradedModulesQuantumUniverse.lean`), and so are the
+The integral is part of a quantum observable universe (`CompactQuantumMetrics/UniverseModels.lean`). The graded modules of an abelian
+group are an example over every commutative ring (`CompactQuantumMetrics/GradedModulesQuantumUniverse.lean`), and so are the
 comodules of `O_q(SU(2))` (`CompactQuantumMetrics/OqSU2StrandUniverse.lean`).
 
 LaTeX: `def:quantum-universe`, `prop:strands-determine-aether`.
@@ -142,8 +142,8 @@ theorem aether_unique {C : Type u} [Category.{v} C] [MonoidalCategory C] {A A' :
 
 /-- **What the strands determine.** For a universal frame of a braided category: the aether is determined up to
 exactly one isomorphism; its coproduct and counit, its product and its unit are the only maps compatible with the
-frame; every time operator of the category is the same on it; an integral is the same as a projection onto the
-vacuum channels; and, if the frame of a pair is given by the product `μ`, exchanging the factors of `f(ab)` costs one turn of
+frame; every time operator of the category is the same on it; a map `f : A ⟶ 𝟙` is left-invariant exactly if every strand is sent
+by `f` into its vacuum channels; and, if the frame of a pair is given by the product `μ`, exchanging the factors of `f(ab)` costs one turn of
 the second, for every map `f`, and one turn of the first if a turn can be moved across `f(ab)`. -/
 theorem strands_determine {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] {A : C}
     {δ : Frame A} (h : Universal δ) :
