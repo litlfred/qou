@@ -107,6 +107,9 @@ set -euo pipefail
 STEP=${1:?step}
 if [ "$STEP" = qa-fetch ]; then
   ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
+  # publish-main-local.sh fetches once BEFORE it starts the QA writers beside
+  # the site build, so the fetch never races the writers over test/results.
+  if [ "${QOU_QA_FETCHED:-0}" = 1 ]; then echo "== site-step qa-fetch: already fetched before the QA writers started"; exit 0; fi
   . scripts/lib/platform-root.sh
   PLAT=$(qou_platform_root "$ROOT") || { echo "::warning::site-step qa-fetch: no platform mounted; QA pages will say not published"; exit 0; }
   TMP=$(mktemp -d)
