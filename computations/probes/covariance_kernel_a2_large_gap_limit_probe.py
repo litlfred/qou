@@ -32,6 +32,22 @@ H11 (PREREGISTERED; this text committed before the run): in the limit model, for
 weight 1 <= w <= 9 and every a, b in 1..15, G(t) <= 0 for all t, and G(t) < 0 for every t
 strictly between min f and max f. Expectation: PASS. Report the largest normalised G over
 t > min f per weight.
+
+REDUCTION TO TWO ONE-RUNNER STATEMENTS. Write c_r(t) = Cov_mu(n_r, min(f, t)) (mu ~ f^2).
+Since sum_r n_r = w, sum_r c_r = 0, and G(t) = Z * sum_r u_r c_r(t). Order the runners
+lo, mid, hi by g (so u is ordered hi < mid < lo). Abel summation:
+  sum_r u_r c_r = (u_lo - u_mid) c_lo + (u_mid - u_hi) (c_lo + c_mid)
+                = (u_lo - u_mid) c_lo - (u_mid - u_hi) c_hi.
+So G(t) <= 0 for every t follows from
+  (A) c_lo(t) <= 0  (beads on the lowest-weight runner go with smaller f), and
+  (B) c_hi(t) >= 0  (beads on the highest-weight runner, the middle one, go with larger f).
+EXPLORATORY (one run before this text): (A) and (B) held in all 13194 cases
+(w <= 6, a, b <= 9, every t). The stronger full ordering c_lo <= c_mid <= c_hi FAILS in
+724 of 30082 pair comparisons, and "c <= 0 on both outer runners" fails in 3454 of 26388,
+so the Abel form is the one to prove.
+
+H12 (PREREGISTERED; committed before the run): (A) and (B) hold for every t, every
+1 <= w <= 8 and a, b in 1..12. Expectation: PASS. Run: `... abel 8 12`.
 """
 import itertools
 import math
@@ -106,5 +122,31 @@ def main(wmax=9, gmax=15):
     print("H11", "PASS" if allok else "FAIL")
 
 
+def abel(wmax=8, gmax=12):
+    bad = 0
+    tot = 0
+    for w in range(1, wmax + 1):
+        for a in range(1, gmax + 1):
+            for b in range(1, gmax + 1):
+                M = members(w, a, b)
+                P = [0, a, a + b]
+                g = [Fr(1, abs((P[r] - P[(r + 1) % 3]) * (P[r] - P[(r + 2) % 3]))) for r in range(3)]
+                lo = min(range(3), key=lambda r: g[r])
+                hi = max(range(3), key=lambda r: g[r])
+                Z = sum(f * f for f, *_ in M)
+                En = [sum(f * f * n[r] for f, D, n, l in M) / Z for r in range(3)]
+                for t in set(m[0] for m in M):
+                    tot += 1
+                    c = [sum(f * f * (n[r] - En[r]) * min(f, t) for f, D, n, l in M) for r in range(3)]
+                    if c[lo] > 0 or c[hi] < 0:
+                        bad += 1
+                        print("violation", w, a, b, t, flush=True)
+        print("w", w, "checked so far", tot, "violations", bad, flush=True)
+    print("H12", "PASS" if bad == 0 else "FAIL")
+
+
 if __name__ == "__main__":
-    main(*(int(v) for v in sys.argv[1:]))
+    if sys.argv[1:2] == ["abel"]:
+        abel(*(int(v) for v in sys.argv[2:]))
+    else:
+        main(*(int(v) for v in sys.argv[1:]))
