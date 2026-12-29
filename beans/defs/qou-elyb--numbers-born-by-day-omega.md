@@ -16,5 +16,5 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue: https:
 Pages: birthday-grading, birthday-grading-substrate, birthday-grading-remark, birthday-grading-archimedean, standard-part-classical-limit, standard-part-functor, surreal-blowup-examples.
 
 ## Done when
-- [ ] One Lean theorem states the corrected claims.
+- [x] One Lean theorem states the corrected claims (birthday_strata_every_item, difference_quotient_every_item).
 - [ ] Second reading; owner card (wording changes); merged.
