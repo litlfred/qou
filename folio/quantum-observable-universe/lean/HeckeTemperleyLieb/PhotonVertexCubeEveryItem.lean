@@ -19,6 +19,12 @@ open MathlibExt.DegreeFiltration HeckeTemperleyLieb.PureBraidThree
 open HeckeTemperleyLieb.MalcevQuillenAndJucysMurphy
 open QOU.MathlibExt.Braid QOU.BraidsAndKnots.PureBraid QOU.QFTMath.InfPureBraid
 open QOU.HeckeTemperleyLieb.BraidedTensorPowerAction QOU.HeckeTemperleyLieb.BraidedStrandAction
+open scoped commutatorElement
+
+/-- `lowerCentralSeries G n`: the lower central series of `G` (Mathlib 4.35 spells it
+`(⊤ : Subgroup G).lowerCentralSeries n`; this keeps the earlier spelling). -/
+local macro "lowerCentralSeries " G:term:max n:term:max : term =>
+  `(Subgroup.lowerCentralSeries (⊤ : Subgroup $G) $n)
 
 universe u v
 
@@ -115,7 +121,7 @@ theorem coords_eq_one_iff (g : P₃) : coords g = 1 ↔ g ∈ commutator P₃ :=
     intro i d hd
     have h1 := linking_eq g ⟨(⟨i, by omega⟩, ⟨i + d + 1, by omega⟩), by rw [Fin.lt_def]; show i < i + d + 1; omega⟩
     rw [h] at h1
-    simpa using h1
+    exact h1.trans (mul_zero _)
   · intro h
     exact Abelianization.commutator_subset_ker coords h
 
@@ -230,7 +236,8 @@ theorem smul_bracket_eq_zero {r : R} (h : mk R 3 (r • bracket R) = 0) : r = 0 
       ((FreeMonoid.of 0, 1) * (FreeMonoid.of 1, 1)) = 1 := Finsupp.single_eq_same
   have h4 : (MonoidAlgebra.of R W ((FreeMonoid.of 1, 1) * (FreeMonoid.of 0, 1)))
       ((FreeMonoid.of 0, 1) * (FreeMonoid.of 1, 1)) = 0 := Finsupp.single_eq_of_ne hne.symm
-  rw [Finsupp.smul_apply, Finsupp.sub_apply, h3, h4, sub_zero, smul_eq_mul, mul_one] at h2
+  rw [MonoidAlgebra.coeff_smul_apply, MonoidAlgebra.coeff_sub, Finsupp.sub_apply, h3, h4, sub_zero, smul_eq_mul,
+    mul_one] at h2
   exact h2
 
 /-- **`prop:photon-vertex-cube-commutator`, every item.** (1) `(ab⁻¹)³ = a² b² a⁻² b⁻²` in every group with `aba = bab`.
@@ -271,7 +278,7 @@ theorem photon_vertex_cube_every_item :
   · show toModel R _ = _
     rw [map_add, map_add, toModel, lift_ut, lift_ut, lift_ut]; simp [fam]; abel
   · have h2 : MonoidAlgebra.of ℤ P₃ cube - 1 ∈ augIdeal ℤ P₃ ^ 2 :=
-      PhotonVertexAugmentation.of_sub_one_mem_pow ℤ 1 cube (by rw [lowerCentralSeries_one]; exact hc)
+      PhotonVertexAugmentation.of_sub_one_mem_pow ℤ 1 cube (by rw [Subgroup.top_lowerCentralSeries_one]; exact hc)
     have h3 := PhotonVertexAugmentation.of_sub_one_mem_pow ℤ 2 _ h
     have h4 := Ideal.sub_mem _ h3 (zpow_leading ℤ h2 m)
     rw [sub_sub_cancel] at h4
