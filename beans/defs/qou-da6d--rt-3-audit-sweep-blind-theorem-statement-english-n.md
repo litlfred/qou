@@ -167,3 +167,7 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-29: rank 1 re-checked: 11 of 13 genuine on main; archimedean-functor-uniqueness already labelled conditional; electron-period-base marked trivial and lr-bridge note fixed in PR #21500 (merged). Next: re-check rank 2 (convention C / fitted choices).
 - 2026-12-29: rank 2 done: 5 of 8 already settled on main; deuteron wording, GT rule labelled a selection (bean qou-gt6r), retired odd-ladder scope note merged in PR #21514. Next: rank 4 conventions.
 - 2026-12-29: rank 4 conventions merged in PR #21522 (owner card 09:33Z "All four, Vol = v3 x norm"): register rows for TL loop sign, balanced [n]_q vs geometric {n}_q, Vol = v3||.||; Dipper-James T = q sigma notes; 13 agreement reviews recorded on owner approval (09:51Z). Left for later: asymmetric skein in knot-particle-generation-consequences, strangelet-double-beta, skein-turing-machine; geometric [n]_q in ~15 appendix-surreals blocks. Next: rank 3.
+
+
+## 2026-12-29 17:08Z — rank 3 merged
+PR 21550 merged: 12 rank-3 overclaims fixed (5 trivial marks, 4 narrowed, 1 conditional banner, Klein–Bring split into 6 propositions, Higgs retitled to ring identities). 15 agreement reviews recorded on owner card 16:15Z. Left: rank-3 W-block table (passes 4–9), rank 5, 6B, 6C, leftover rank-4 skein and geometric [n]_q blocks.
