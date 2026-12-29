@@ -37,6 +37,38 @@
         "reviewed_tree": "d16513c0c417af8bcb4b8f0f45c8fb444e7e32e5",
         "evidence": "MathlibExt/MisraMiwa/{FockSpace,RibbonOperator,SingularVectors,HighestWeightCrystal,HighestWeightSerre,BasicCrystal,BasicSerre,Partition}.lean",
         "notes": "Each part of the statement and each step of the proof was compared with the Lean theorems named in the author note; hypotheses (commutative ring, unit q in the Jacobson radical of A, e different from 1) agree."
+      },
+      {
+        "field_hash": {
+          "md": "3942330bde7f",
+          "ts": "6565e87f44fb",
+          "lean": "476f72a9d6e9",
+          "lean_statement": "5173fdc4e584"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "772f7280eb116f27ba8dfc4ee52b93d38d56fe84",
+        "evidence": "Page, proof and Lean statement read side by side: the named theorem states every item of the page with the same hypotheses, and the narrative proof follows the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "6d677eeec4cc",
+          "ts": "6565e87f44fb",
+          "lean": "476f72a9d6e9",
+          "lean_statement": "5173fdc4e584"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
+        "evidence": "Part 4 names (T-q)(T+1)=0 and T=q sigma, parameter q^2; content unchanged."
       }
     ]
   }

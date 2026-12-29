@@ -99,7 +99,7 @@ theorem natDegree_taylorCoeff_lt {g : F[X]} {m c L K : ℕ} (hK : 0 < K) (hg : g
   refine Nat.lt_of_le_of_lt (natDegree_sum_le_of_forall_le _ (n := K - 1 + L * m + (J - 1)) _
     fun t _ => natDegree_sum_le_of_forall_le _ _ fun j _ => ?_) (by omega)
   refine natDegree_mul_le.trans (add_le_add (((innerDeg_shift (r t j)).mul
-    (innerDeg_trunc hg L _) ℓ).trans (add_le_add_right ?_ _)) ((natDegree_X_pow_le _).trans ?_))
+    (innerDeg_trunc hg L _) ℓ).trans (add_le_add_left ?_ _)) ((natDegree_X_pow_le _).trans ?_))
   · have := hr' t j; omega
   · have := j.2; omega
 

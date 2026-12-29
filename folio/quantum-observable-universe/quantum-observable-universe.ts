@@ -122,7 +122,7 @@ export default paper({
     chapterRef({ dir: "authors-note" }),
 
     // Owner ruling 2026-12-18 (17:31Z): three volumes, Mechanics,
-    // Elements, Empirics (meqou-volumes.ts). Each volume opens
+    // The Standard Model and Matter (named 2026-12-29), Empirics (meqou-volumes.ts). Each volume opens
     // with a `partTitle` banner; LaTeX supplies the "Part N" prefix, so the
     // value is the bare title. Later chapters belong to the same Part until
     // the next `partTitle`.
@@ -146,11 +146,11 @@ export default paper({
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
     chapterRef({ dir: "mechanics-of-the-aether" }), // Mechanics of the Aether: emergence material that cites nothing in Vols II–III (pressure, q-NS and vortices so far; owner 2026-12-18)
 
-    // ── Volume II: Elements. Particle definitions, the Standard Model and the
+    // ── Volume II: The Standard Model and Matter. Particle definitions, the Standard Model and the
     // eightfold way, nuclei, atoms and molecules, then the emergence chapters.
     chapterRef({
       dir: "particles-defined",
-      partTitle: "Elements",
+      partTitle: "The Standard Model and Matter",
       partSummary: "Opens with definitions of the photon, hadron, electron, neutron and the rest, then explains the Standard Model and the eightfold way for a reader with only a passing acquaintance with them; nuclei, molecules and organic chemistry follow, and gravity, fluids, stochastic mechanics, information and measurement close it.",
     }), // Particles: every particle definition with a plain-words paragraph (owner tap 2026-12-18)
     chapterRef({ dir: "sm-forces-and-charges" }), // SM guide 1: forces, gauge groups, charges, handedness (owner 2026-12-18)
@@ -182,13 +182,16 @@ export default paper({
     chapterRef({ dir: "observations" }), // Ch 14 Physical observations / CODATA
     chapterRef({ dir: "predictions-and-falsifiers" }), // Ch 15 Pre-Registered Predictions and Falsifiers (Issue #19175)
 
-    // ── Back matter (6 Consolidated Annexes A–F, beans qou-anx0 & qou-lanx) ──
+    // ── Back matter (Annexes A–J, beans qou-anx0 & qou-lanx) ──
     chapterRef({ dir: "appendix-knot-periodic-table" }),       // Annex A: Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas (80-dps Jacobian Tables A.1–A.5)
-    chapterRef({ dir: "appendix-mass-binding-algorithms" }),   // Annex B: L_0..L_4 Computational, Dual-Certificate, and Transfer-Matrix Algorithms
+    chapterRef({ dir: "appendix-mass-binding-algorithms" }),   // Annex B: L_0..L_4 Computational and Dual-Certificate Algorithms
     chapterRef({ dir: "appendix-standard-model" }),            // Annex C: Standard Model Parameter and Categorical Gauge Ledger
     chapterRef({ dir: "appendix-surreals" }),                  // Annex D: Surreal and Non-Archimedean Substrate Lift and Continuum Boundary
     chapterRef({ dir: "appendix-formalisation-notes" }),       // Annex E: Lean 4 Formalization Architecture and Reusable Community Libraries (qou-lanx)
     chapterRef({ dir: "notation" }),                           // Annex F: Notation Register, Categorical Glossary, and Index of Definitions
     chapterRef({ dir: "appendix-classical-results" }),         // Annex G: Classical Results Used by Reference (owner #10666 item 3)
+    chapterRef({ dir: "appendix-knot-stokes-data" }),          // Annex H: q-Series Stokes Data of 4_1 and 5_2 (companion to Annex A; qou-mba8 split, owner 2026-12-27)
+    chapterRef({ dir: "appendix-finite-duality" }),            // Annex I: Finite Duality over Ordered Rings (qou-mba8 split)
+    chapterRef({ dir: "appendix-transfer-matrices" }),         // Annex J: Transfer Matrices, Interaction Matrices and Pauli Witnesses (qou-mba8 split)
   ],
 });

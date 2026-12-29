@@ -2,6 +2,7 @@ import MathlibExt.Electrical.ReactanceNetwork
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # Foster's reactance theorem
@@ -73,8 +74,9 @@ theorem foster_reactance {V : Type*} [Fintype V] [DecidableEq V] (Cap Ind : Netw
         (D.ρ p * (p ^ 2 + ω * ω) / ((p ^ 2 - ω ^ 2) * (p ^ 2 - ω ^ 2))) ω := by
       intro p hp
       have h := ((hasDerivAt_id ω).const_mul (D.ρ p)).div
-        ((hasDerivAt_pow 2 ω).const_sub (p ^ 2)) (Reactance.sq_sub_ne hω hp)
+        (HasDerivAt.const_sub (p ^ 2) (hasDerivAt_pow 2 ω)) (Reactance.sq_sub_ne hω hp)
       convert h using 1
+      · funext x; simp only [Pi.div_apply, id]
       rw [sq (p ^ 2 - ω ^ 2)]
       congr 1
       simp only [id]
@@ -82,6 +84,7 @@ theorem foster_reactance {V : Type*} [Fintype V] [DecidableEq V] (Cap Ind : Netw
       ring
     have h3 := (((hasDerivAt_id ω).const_mul D.A).sub h1).add (HasDerivAt.fun_sum h2)
     convert h3 using 1
+    · funext x; exact rfl
     simp only [Reactance.S]; ring
   · -- simple poles
     have hpos : ∀ p ∈ D.P, Tendsto (fun ω => (ω - p) * D.X ω) (𝓝[≠] p) (𝓝 (-(D.ρ p / 2))) := by

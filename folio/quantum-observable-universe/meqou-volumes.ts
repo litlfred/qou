@@ -1,10 +1,10 @@
 /**
  * MEQOU volume map: which existing chapter of this paper belongs to which
- * volume of *The Mechanics, Elements, and Empirics of Quantum Observable Universes*.
+ * volume of *Models and Empirics of Quantum Observable Universes*.
  *
  * Owner ruling 2026-12-18 (docs/coordination/owner-rulings.md): three
- * volumes, I Mechanics, II Elements, III Empirics, after front
- * matter. This replaces the seven-volume split of 2026-11-28 (MEQOU 0-VI).
+ * volumes after front matter. Titles: I Mechanics, II The Standard Model and
+ * Matter (owner tap 2026-12-29; it was Elements), III Empirics. This replaces the seven-volume split of 2026-11-28 (MEQOU 0-VI).
  * Comparisons with experimental data sit in Volume III, over R = the real
  * numbers, and nothing in Volumes I-II cites them.
  *
@@ -44,7 +44,7 @@ export interface MeqouVolume {
   comparison?: string[];
 }
 
-export const MEQOU_TITLE = "The Mechanics, Elements, and Empirics of Quantum Observable Universes";
+export const MEQOU_TITLE = "Models and Empirics of Quantum Observable Universes";
 
 export const meqouVolumes: MeqouVolume[] = [
   {
@@ -90,13 +90,13 @@ export const meqouVolumes: MeqouVolume[] = [
     ],
   },
   {
-    // Owner ruling 2026-12-18 (17:31Z): "Vol II = Elements". Opens with a
+    // Title: owner tap 2026-12-29 ("Elements" from 2026-12-18). Opens with a
     // definitions section (photon, hadron, electron, neutron, ...); its main
     // content explains the Standard Model and the eightfold way for a reader
     // with only a passing acquaintance with them. The emergence chapters
     // close it because they cite mass-theory and particle blocks.
     number: "II",
-    title: "Elements",
+    title: "The Standard Model and Matter",
     chapters: [
       "particles-defined",
       "sm-forces-and-charges",
@@ -145,4 +145,8 @@ export const annexes: Record<string, string> = {
   "appendix-formalisation-notes": "0",
   notation: "0",
   "appendix-classical-results": "0",
+  // Split out of appendix-mass-binding-algorithms (qou-mba8, owner card 2026-12-27); they travel with its volume.
+  "appendix-knot-stokes-data": "II",
+  "appendix-finite-duality": "II",
+  "appendix-transfer-matrices": "II",
 };

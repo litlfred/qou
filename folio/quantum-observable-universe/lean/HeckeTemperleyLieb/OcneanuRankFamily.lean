@@ -74,7 +74,7 @@ the single column `(1^N)`, which is `Λ^N` of the fundamental — the determinan
 `Λ^N W ≅ 𝟙`; the first to die is `(1^{N+1})`, i.e. `Λ^{N+1}W = 0`.  So the `N`
 of `VolumeFormDegree.rank_eq_of_volumeForm` and the `N` of this trace are one
 number, approached from the categorical and the trace side respectively.  In
-particular **condition 5 of `def:quantum-observable-universe` (`Λ²V ≅ 𝟙`) and
+particular **axiom W2 of `def:quantum-observable-universe` (`Λ²V ≅ 𝟙`) and
 convention D (`z = q³/(q²+1)`) are the same commitment**, stated twice.
 
 ## What is proved here, and what is not
@@ -171,7 +171,7 @@ theorem markovParam_one : markovParam 1 q = q := by
 
 /-- **`z_2 = q³/(q²+1)` — this is convention D**, the corpus's canonical Markov
 parameter (owner ruling 2026-08-15 R1).  So the production trace is the rank-2
-member of the family, and `def:quantum-observable-universe`'s condition 5
+member of the family, and `def:quantum-observable-universe`'s axiom W2
 `Λ²V ≅ 𝟙` is the same commitment read categorically. -/
 theorem markovParam_two : markovParam 2 q = q ^ 3 / (q ^ 2 + 1) := by
   have h0 : q ≠ 0 := q_ne_zero hq

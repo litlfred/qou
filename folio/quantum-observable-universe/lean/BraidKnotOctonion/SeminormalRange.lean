@@ -64,7 +64,7 @@ theorem single_self_mem_rangeOf (q qi : R) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1)
     (T : StandardYoungTableau μ) :
     Matrix.single T T (1 : R) ∈ (seminormalRepOf q qi hqi hq2 n hN).range := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   refine single_self_mem_of_separating_of_isUnit (V := Fin (n + 1)) _
     (fun (T : StandardYoungTableau μ) (k : Fin (n + 1)) =>
       GenericParameter.rzpow q (2 * cellContent (cellOf T (k.val + 1))))

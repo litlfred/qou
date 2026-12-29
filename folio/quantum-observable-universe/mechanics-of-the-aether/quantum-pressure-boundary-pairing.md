@@ -30,7 +30,7 @@ $$
   E_V(K) = 2 \sum_{s \in S} K_s^2\, Q_s .
 $$
 
-*(f)* Let $A$ be any ring, let edge transports $T_{xy} \in A$ act on $A$-valued $K$ by $(d_T K)(x,y) = T_{xy} K_y - K_x$, so that $d_T = d$ when every $T_{xy} = 1$, and let $h \in A$ have inverse $h^{-1}$, for instance the holonomy around $\partial U$. Then
+*(f)* Let $A$ be any ring, let edge transports $W_{xy} \in A$ act on $A$-valued $K$ by $(d_W K)(x,y) = W_{xy} K_y - K_x$, so that $d_W = d$ when every $W_{xy} = 1$, and let $h \in A$ have inverse $h^{-1}$, for instance the holonomy around $\partial U$. Then
 $$
   2 - h - h^{-1} = (h - 1)(h^{-1} - 1),
 $$

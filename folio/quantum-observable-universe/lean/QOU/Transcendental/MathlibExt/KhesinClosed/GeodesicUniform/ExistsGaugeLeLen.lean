@@ -22,6 +22,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
   {M : Type u} [MetricSpace M] [ChartedSpace H M] [CompactSpace M] [IsManifold I ∞ M]
   {G : Metric2 I M}
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **Every gauge is at most a constant times the length.** -/
 theorem exists_gauge_le_len (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
     (hG : IsMetric G) {ℓ : Gauge I M} (hℓ : IsGauge ℓ) :

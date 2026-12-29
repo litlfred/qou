@@ -29,7 +29,7 @@
     "gerbe",
     "millennium-problem"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.BlowupYekutieli",
+  "leanRef": "qou:QOU.LiftingDescent.TowerLifting.LiftsThrough",
   "text": "p3-blowup-yekutieli.md",
   "leanSource": "p3-blowup-yekutieli.lean",
   "provenance": "authored"

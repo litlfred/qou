@@ -48,6 +48,14 @@ order on braids is *well-founded*. That one-way character is
 the closest thing in this picture to the flow of time, and it is there
 before any clock is introduced.
 
+Time passes for all things, also for a strand that meets no other. Left
+alone, it can still turn once about itself, and whatever happens to it
+can happen before that turn or after it with the same result. This one
+turn is the [time operator](#def:categorical-time) $T$, called the
+*twist* in the literature. When two strands are taken together, the
+turn of the pair is the turn of each of them and one full meeting of the
+two.
+
 Other patterns keep turning up under observation. Three colours mix to make
 white, and threes recur too insistently to be coincidence: three
 colours, three generations of matter, three-fold handedness. Later
@@ -181,7 +189,7 @@ exact algebra.
 Once the universe is written down, the everyday observations come back
 as precise requirements. Strands can be turned back on themselves,
 running backwards in time, and that becomes the requirement that every
-written-down object have a *dual*; a monoidal category in which every
+written-down object of finite rank have a *dual*; a monoidal category in which every
 object has one is called *rigid*, and a
 :refterm[rigid monoidal category]{#rigid-monoidal-category} is the
 setting the rest of the paper works in. Consistent

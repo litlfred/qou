@@ -1,0 +1,95 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional",
+    "path": "folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c60afce6fc58",
+          "ts": "a4cc218d2426",
+          "lean": "68e1053b7972",
+          "lean_statement": "e81e7113cf7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:32:07.487Z",
+        "reviewed_sha": "84813c4f0e8d55b356faa25ed650bd98f535285c",
+        "evidence": "Coend, Hopf structure, universal form and items 1-4 compared with QOU.CoendRibbon.universal_form, coend_ribbon_functional and twist_functional_pairing; the proof follows the same steps (matrix coefficients, act, act2, conv = composition). Kassel's ribbon and Drinfeld elements are cited, not used."
+      },
+      {
+        "field_hash": {
+          "md": "eb859e826992",
+          "ts": "a4cc218d2426",
+          "lean": "7d998ef3d483",
+          "lean_statement": "c927cd7fccf0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:34:32.295Z",
+        "reviewed_sha": "089dfd788812caa3b5b910252e687a84d4a8e9ee",
+        "evidence": "After an independent reading: cocentrality for every natural endomorphism and the faithful case are now in Lean (coend_ribbon_functional clause 1, axioms_of_faithful); the ribbon-element convention stands outside the numbered statement and is cited."
+      },
+      {
+        "field_hash": {
+          "md": "eb859e826992",
+          "ts": "e52b8913d469",
+          "lean": "ac3e7511e906",
+          "lean_statement": "4e39a4841a6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e14b230336cc0f8de01b59354330a694d6c5c54",
+        "evidence": "Read the page, its proof and the named *_every_item Lean theorem side by side: every item of the statement is a clause of the theorem over the stated ring with the stated hypotheses, and the narrative proof uses the same steps as the Lean proof (qou-elvi)."
+      },
+      {
+        "field_hash": {
+          "md": "eb859e826992",
+          "ts": "e52b8913d469",
+          "lean": "758ed66612f2",
+          "lean_statement": "b751a28cf39d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "78d4ddef7db718f91d15f93e7adbfd3221212a23",
+        "evidence": "coend_ribbon_functional_every_item states the universal form with its uniqueness (rForm_unique), item 1 as a linear bijection that respects product and unit (act_linear), and items 2 to 4; the narrative proof gives the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "6a1dda7d8748",
+          "ts": "29c2c36f13b7",
+          "lean": "758ed66612f2",
+          "lean_statement": "b751a28cf39d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "372ce15a3e6307b4b6bc5d455f1f72cc68fc4f57",
+        "evidence": "Independent review by a reviewer agent that did not write the change, 2026-12-29: notation only (twist written T, double braiding M); identical to the earlier text after renaming. Items match coend_ribbon_functional_every_item."
+      }
+    ]
+  }
+}

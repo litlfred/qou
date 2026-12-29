@@ -22,7 +22,7 @@
     "shell-model",
     "tail-bounds"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.PhysicalLayerLeray.trajectory_tail_collapse",
+  "leanRef": "qou:QOU.FluidDynamics.PhysicalLayerLeray.shell_tail_collapse",
   "text": "qns-shell-tail-collapse.md",
   "provenance": "authored"
 }

@@ -26,7 +26,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Surreal notation — quick cheat sheet (formal development in appendix) | [rem:surreal-notation-cheat-sheet](#rem:surreal-notation-cheat-sheet) | [Mechanics of the Aether](#chap:mechanics-of-the-aether) |
 | Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ | [rem:conway-normal-form](#rem:conway-normal-form) | [Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations](#app:surreals) |
 
-### Volume II: Elements
+### Volume II: The Standard Model and Matter
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
@@ -34,7 +34,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Physics notation and bra–ket slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | [Particles](#chap:particles-defined) |
 | Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | [Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower](#chap:mass-habiro-plancherel) |
 | Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-atlas-registry](#rem:recursive-atom-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
-| Notation and conventions | [tm-notation](#tm-notation) | [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms) |
+| Notation and conventions | [tm-notation](#tm-notation) | [Transfer Matrices, Interaction Matrices and Pauli Witnesses](#app:transfer-matrices) |
 
 ### Volume III: Empirics
 

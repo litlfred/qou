@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T04:03:08.350082+00:00",
-  "commitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
+  "computedAt": "2026-12-19T13:09:21.201528+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "exact_dk_reproduced",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 13,
   "computation": "qbeta-dladder-ecalle-phib-resummation",
   "scriptFile": "qbeta_dladder_ecalle_phib_resummation.py",
-  "scriptHash": "4eaf3fd133db",
-  "scriptCommitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
+  "scriptHash": "1ef4568547d9",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -67,7 +67,7 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_dladder_ecalle_phib_resummation.py 43"
   },
-  "description": "Écalle acceleration ⟺ Φ_b state-integral resummation of the bar-odd Q_β D-ladder (unowned item #1 of the 1ppQ path reassessment). Reuses the exact d_k (build_d_ladder, ORD 43/k≤21), phi_b saddle vol_of_m, and the merged #3818/#3839 negatives; measures four un-pinned things. M2: the 2-adic bar-parity split gives two DISTINCT divergence classes (C_odd≈0.05, C_even≈0.11, |Δ|≈0.06) ⇒ the 'no single Gevrey index' is consistent with a genuine TWO-LEVEL (accelero-summable) structure — two critical times, not one mis-specified order (per-parity fits still short/noisy at k≤21, consistent with undecidable-at-k21). M3: (k!)^{s1}(k!)^{s2}=(k!)^{s1+s2} ⇒ composing Borel–Leroy transforms stays in the additive monoid of orders and cannot reach a new critical time ⇒ a genuine non-commutative Écalle kernel is necessary (the fixed-order negative is not repairable by iteration). M4: the forward optimal-truncation resummed D(ũ)≈−0.01667 at the meridian is ANCHOR-BLIND to ~9 digits (muon vs proton ũ differ ~2e-9), and h·D≈−0.0035 reproduces NEITHER S(muon)=+0.0097 NOR S(proton)=−0.0395. M4b magnitude tension: the substrate meridian ũ≈0.0095 puts optimal truncation at k*~1e13, so a Stokes jump exp(−ρ/ũ) is ~1e-7..1e-27 — far too small to be the O(0.01) anchor-dependent S; on the SUBSTRATE branch the swing is not a Stokes ambiguity of this ladder. M5: the Φ_b saddle deficit 0.00940 ≈ |S(muon)| — a separate anchor-blind geometric handle on the |S| scale (bridge #3654). VERDICT: acceleration setup complete + two critical times = the two parity levels; the perturbative acceleration at the substrate meridian gives only an anchor-blind floor and does NOT reproduce S; the exact remaining gap is that the anchor-dependent c₃ is either the 1/ũ³ c₃-representational amplification (#3636) or the fibre-saddle (|q|=1, ũ~O(1)) Stokes datum A_ω where the jump is unsuppressed (the G0 branch-mismatch / G3 monodromy datum) — NOT produced here. Scope-(a); no c_k wired; no fit; no tier change; L2 count unchanged (2/7).",
+  "description": "Écalle acceleration ⟺ Φ_b state-integral resummation of the bar-odd Q_β D-ladder (unowned item #1 of the 1ppQ path reassessment). Reuses the exact d_k (build_d_ladder, ORD 43/k≤21), phi_b saddle vol_of_m, and the merged #3818/#3839 negatives; measures four un-pinned things. M2: the 2-adic bar-parity split gives two DISTINCT divergence classes (C_odd≈0.05, C_even≈0.11, |Δ|≈0.06) ⇒ the 'no single Gevrey index' is consistent with a genuine TWO-LEVEL (accelero-summable) structure — two critical times, not one mis-specified order (per-parity fits still short/noisy at k≤21, consistent with undecidable-at-k21). M3: (k!)^{s1}(k!)^{s2}=(k!)^{s1+s2} ⇒ composing Borel–Leroy transforms stays in the additive monoid of orders and cannot reach a new critical time ⇒ a genuine non-commutative Écalle kernel is necessary (the fixed-order negative is not repairable by iteration). M4: the forward optimal-truncation resummed D(ũ)≈−0.01667 at the meridian is ANCHOR-BLIND to ~9 digits (muon vs proton ũ differ ~2e-9), and h·D≈−0.0035 reproduces NEITHER S(muon)=+0.0097 NOR S(proton)=−0.0395. M4b magnitude tension: the substrate meridian ũ≈0.0095 puts optimal truncation at k*~1e13, so a Stokes jump exp(−ρ/ũ) is ~1e-7..1e-27 — far too small to be the anchor-dependent S; on the SUBSTRATE branch the swing is not a Stokes ambiguity of this ladder. M5: the Φ_b saddle deficit 0.00940 ≈ |S(muon)| — a separate anchor-blind geometric handle on the |S| scale (bridge #3654). VERDICT: acceleration setup complete + two critical times = the two parity levels; the perturbative acceleration at the substrate meridian gives only an anchor-blind floor and does NOT reproduce S; the exact remaining gap is that the anchor-dependent c₃ is either the 1/ũ³ c₃-representational amplification (#3636) or the fibre-saddle (|q|=1, ũ~O(1)) Stokes datum A_ω where the jump is unsuppressed (the G0 branch-mismatch / G3 monodromy datum) — NOT produced here. Scope-(a); no c_k wired; no fit; no tier change; L2 count unchanged (2/7).",
   "contentBlock": "conj:im-q-physical-role",
   "data": {
     "M2_parity_levels": {
@@ -103,7 +103,7 @@
         "Nstar_at_edge": true,
         "D_opt_trunc": "-0.0166749175955",
         "h_D_eq_S_pred": "-0.003486063644",
-        "S_target": "0.00968298"
+        "S_target": "0.3189104331"
       },
       {
         "anchor": "proton",
@@ -114,7 +114,7 @@
         "Nstar_at_edge": true,
         "D_opt_trunc": "-0.016674913533",
         "h_D_eq_S_pred": "-0.003486062406",
-        "S_target": "-0.03945936"
+        "S_target": "0.2694283545"
       },
       {
         "anchor": "qstar",
@@ -137,22 +137,22 @@
     "M4b_magnitude_tension": {
       "optimal_truncation_k_star_log10": "13.3568",
       "stokes_jump_exp_minus_rho_over_u": "1.04098e-7",
-      "anchor_residual_S_minus_hDopt": "0.013169",
-      "residual_over_stokes_log10": "5.10211",
-      "reading": "meridian ũ≈0.0095 ⇒ optimal truncation at k*~1e13, Stokes jump exp(−ρ/ũ) is ~1e-7..1e-27 — far too small to be the O(0.01) anchor S; so on the SUBSTRATE branch the swing is not a Stokes ambiguity of this ladder. It is either the 1/ũ³ c₃-representational amplification (#3636) or the fibre-saddle (|q|=1, ũ~O(1)) Stokes datum A_ω where the jump is unsuppressed (G0 branch-mismatch)"
+      "anchor_residual_S_minus_hDopt": "0.322396",
+      "residual_over_stokes_log10": "6.49095",
+      "reading": "meridian ũ≈0.0095 ⇒ optimal truncation at k*~1e13, Stokes jump exp(−ρ/ũ) is ~1e-7..1e-27 — far too small to be the anchor S; so on the SUBSTRATE branch the swing is not a Stokes ambiguity of this ladder. It is either the 1/ũ³ c₃-representational amplification (#3636) or the fibre-saddle (|q|=1, ũ~O(1)) Stokes datum A_ω where the jump is unsuppressed (G0 branch-mismatch)"
     },
     "M5_phib_saddle_crosscheck": [
       {
         "anchor": "muon",
         "Re_V": "2.02048069105",
         "deficit": "0.009402521767",
-        "abs_S_target": "0.00968298"
+        "abs_S_target": "0.3189104331"
       },
       {
         "anchor": "proton",
         "Re_V": "2.02048069314",
         "deficit": "0.00940251968",
-        "abs_S_target": "0.03945936"
+        "abs_S_target": "0.2694283545"
       }
     ],
     "verdict": {

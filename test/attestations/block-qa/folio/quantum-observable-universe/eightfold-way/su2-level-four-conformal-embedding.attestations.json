@@ -87,6 +87,22 @@
         },
         "reviewed_tree": "ef7354c17dedb7512111d747a22a623989bc9258",
         "evidence": "Read again: the field now contains A with q = A^2 and iota with iota^2 = -1, the data of prop:commutative-algebras-away-from-roots; A is not a root of unity because q > 1 is not; the rest is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "8d6b32c45df3",
+          "ts": "13b0592e2346",
+          "lean": "8fdb68e15211",
+          "lean_statement": "f005e73bd921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
+        "evidence": "Trivial mark; scope now says only the index/central-charge arithmetic and two inequalities are proved, real-q claim cited."
       }
     ]
   }

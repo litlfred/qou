@@ -21,14 +21,14 @@
  },
  "disposition": "referenced kind (licence grants arXiv distribution only): result index with agent paraphrases, no text from the source. Read the source via the reference's URL. Bean qou-tl35, 2026-12-27.",
  "summary": {
-  "candidates": 8,
+  "candidates": 10,
   "by_kind": {
-   "theorem": 5,
+   "theorem": 6,
    "proposition": 1,
    "corollary": 1,
-   "lemma": 1
+   "lemma": 2
   },
-  "formalization_candidates": 8
+  "formalization_candidates": 10
  },
  "candidates": [
   {
@@ -98,6 +98,22 @@
   {
    "kind": "theorem",
    "source_kind": "theorem",
+   "number": "5.1",
+   "name": null,
+   "statement": "Parshall and Wang: the ordered monomials in the entries of a quantum k x n matrix are linearly independent; those of degree d are a basis of the homogeneous component of degree d.",
+   "section_file": null,
+   "section_title": "§5",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Proved over any commutative ring in which q is a unit: `QMat.exists_homogBasis` in `MathlibExt/QMat/GlGraded.lean`.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
    "number": "5.4",
    "name": null,
    "statement": "Functions on quantum k x n matrices are an algebra module over the quantum groups of gl_k and gl_n; as modules they are tensor products of the functions on the columns and on the rows; the generators act on monomials by explicit formulas.",
@@ -107,7 +123,23 @@
    "evidence_location": "in-paper",
    "external_refs": [],
    "formalization_candidate": true,
-   "formalization_note": "The formulas for two rows are in `BraidKnotOctonion/QuantumMatrixColumnAction.lean`; the module algebra structure is not in Lean.",
+   "formalization_note": "Proved over any commutative ring in which q is a unit: `QMat.dualPair` in `MathlibExt/QMat/DualPair.lean`.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "5.2",
+   "name": null,
+   "statement": "The functions on quantum k x n matrices are the n-th tensor power of the functions on one column, as graded left comodules over the functions on quantum k x k matrices, by the ordered product of the columns; and they are the k-th tensor power of the functions on one row, as graded right comodules over the functions on quantum n x n matrices.",
+   "section_file": null,
+   "section_title": "§5",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Proved in `MathlibExt/QMat/Coaction.lean` (`split_comodule`), over any commutative ring. The same splittings as modules over the quantum group: `rowIso`, `colIso` in `MathlibExt/QMat/GlSplit.lean`.",
    "route_to": null,
    "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
   },
@@ -123,7 +155,7 @@
    "evidence_location": "in-paper",
    "external_refs": [],
    "formalization_candidate": true,
-   "formalization_note": "The highest weight vectors: `QOU.Mass.QuantumSl2.Alg.highest_iff`. The decomposition is not in Lean.",
+   "formalization_note": "Proved in `BraidKnotOctonion/QuantumPairDecomposition.lean` (`pair_decomposition`), over a commutative ring in which the quantum integers are units; the power series ring with q = e^h is a case. The highest weight vectors: `highest_iff`.",
    "route_to": null,
    "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
   },

@@ -165,13 +165,6 @@ section KenyonReebOrderedRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma lt_of_sq_lt_sq_pos {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a ^ 2 < b ^ 2) :
-    a < b := by
-  by_contra hle
-  push_neg at hle
-  have hsq : b ^ 2 ≤ a ^ 2 := by nlinarith only [ha, hb, hle]
-  linarith only [h, hsq]
-
 /-- **Cancellation of `[2]_q` in `ρ² = [2]_q [3]_q / [4]_q`:**
 For every `0 < q` with `q * qi = 1`, `[2]_q > 0`, so `[4]_q * ρ² = [2]_q * [3]_q` is equivalent
 to `(2 + h²) * ρ² = 3 + h²`. -/
@@ -225,7 +218,7 @@ theorem kenyon_reeb_rho_universal_and_window_bounds {q qi ρ : R}
       have h1 : (2 + aetherH q qi ^ 2) * (1 : R) ^ 2 < (2 + aetherH q qi ^ 2) * ρ ^ 2 := by
         linarith only [hrho]
       exact lt_of_mul_lt_mul_left h1 hden_pos.le
-    exact lt_of_sq_lt_sq_pos (by norm_num) hρ_pos.le hsq
+    exact lt_of_pow_lt_pow_left₀ 2 hρ_pos.le hsq
   have h2rho2_lt3 : 2 * ρ ^ 2 < 3 := by
     have h1 : (2 + aetherH q qi ^ 2) * (2 * ρ ^ 2) < (2 + aetherH q qi ^ 2) * 3 := by
       have hid : (2 + aetherH q qi ^ 2) * (2 * ρ ^ 2) = 2 * (3 + aetherH q qi ^ 2) := by
@@ -236,7 +229,7 @@ theorem kenyon_reeb_rho_universal_and_window_bounds {q qi ρ : R}
     have hsq : (1000 * ρ) ^ 2 < (1225 : R) ^ 2 := by
       have hr : (1000 * ρ) ^ 2 = 500000 * (2 * ρ ^ 2) := by ring
       linarith only [hr, h2rho2_lt3]
-    exact lt_of_sq_lt_sq_pos (by linarith only [hρ_pos]) (by norm_num) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
   refine ⟨hh_pos, hrho_gt1, h2rho2_lt3, hrho_lt1225, ?_⟩
   intro hq28
   have hqi_ge : 25 ≤ 28 * qi := by
@@ -259,7 +252,7 @@ theorem kenyon_reeb_rho_universal_and_window_bounds {q qi ρ : R}
         linear_combination 1000000 * hrho
       linarith only [hr, hh2_lt]
     have hsq : (1218 : R) ^ 2 < (1000 * ρ) ^ 2 := lt_of_mul_lt_mul_left h1 hden_pos.le
-    exact lt_of_sq_lt_sq_pos (by norm_num) (by linarith only [hρ_pos]) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by linarith only [hρ_pos]) hsq
   exact ⟨hh_lt23, hrho_gt1218⟩
 
 /-- **Strict Antitonicity of `ρ(q)` in `h > 0`:**
@@ -280,7 +273,7 @@ theorem kenyon_reeb_rho_strictly_decreasing_in_h {h₁ h₂ ρ₁ ρ₂ : R}
     have hnonpos : (2 + h₁ ^ 2) * (2 + h₂ ^ 2) * (ρ₁ ^ 2 - ρ₂ ^ 2) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos (mul_pos hd₁ hd₂).le (sub_nonpos.mpr hle)
     linarith only [hdiff, hpos_rhs, hnonpos]
-  exact lt_of_sq_lt_sq_pos hρ₂.le hρ₁.le hsq
+  exact lt_of_pow_lt_pow_left₀ 2 hρ₁.le hsq
 
 /-- **Universal Kenyon–Reeb `C_K(q)` Bounds & Exact `q = 1` Vanishing:**
 1. At `q = 1`, `2 * C_K = ρ * (q - 1)` forces `C_K = 0`.

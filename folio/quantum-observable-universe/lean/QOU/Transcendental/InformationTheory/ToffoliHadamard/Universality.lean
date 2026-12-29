@@ -54,12 +54,14 @@ theorem toffoli_hadamard_universality {s : ℝ} (hs : 2 * s ^ 2 = 1) :
     obtain ⟨C, hC, hl, hn⟩ := H us hus n
     refine ⟨C, hC, hl, fun Ψ => ?_⟩
     rw [hprod] at hn
-    let v : WireSpace 3 := Ψ
+    let v : WireSpace 3 := WithLp.toLp 2 Ψ
     have h1 := ContinuousLinearMap.le_of_opNorm_le _ hn v
-    rw [ContinuousLinearMap.sub_apply, prod_gateU_apply, norm_sub_rev] at h1
+    rw [ContinuousLinearMap.sub_apply, norm_sub_rev] at h1
     have h2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
     rw [mul_pow, hnorm, hnorm] at h2
-    exact h2
+    refine (le_of_eq (congrArg normSq (funext fun y => ?_))).trans h2
+    exact congrArg (· - applyRealOp (encodeRealGate V) Ψ y)
+      (congrFun (prod_gateU_apply hs C v) y).symm
   refine ⟨c * 2 ^ d, d, fun m hm C₁ ψ₀ hψ ε hε hε1 => ?_⟩
   choose f hf1 hf2 using fun g : SmallGate ℝ m => exists_two_qubit hm g
   set C := C₁.map f with hCdef

@@ -115,7 +115,7 @@ theorem coev_eq_sum_basis {ι : Type*} [Fintype ι] (b : Module.Basis ι R M) :
   symm
   apply eq_coev_of_dualTensorHom
   ext x
-  simp only [map_sum, TensorProduct.comm_tmul, dualTensorHom_apply, LinearMap.coeFn_sum,
+  simp only [map_sum, TensorProduct.comm_tmul, dualTensorHom_apply, LinearMap.coe_sum,
     Finset.sum_apply, LinearMap.id_apply, Module.Basis.coord_apply]
   exact b.sum_repr x
 
@@ -129,6 +129,21 @@ theorem categorical_action_exists_of_basis {ι : Type*} [Fintype ι]
       LinearMap.trace R M Φ := by
   rw [← coev_eq_sum_basis b]
   exact categorical_action_exists Φ
+
+/-- **Every item of `prop:categorical-action-exists`.** For a finitely generated free module `M`: (1) `m ⊗ f ↦ (x ↦ f(x) m)` is a bijection
+from `M ⊗ M^∨` to the endomorphisms, and `coev_M` is the only element that it sends to the identity. (2) The composite
+`ev ∘ swap ∘ (Φ ⊗ id) ∘ coev` is the trace of `Φ`. (3) In every finite basis `coev_M = Σᵢ bᵢ ⊗ bᵢ^∨`. -/
+theorem categorical_action_every_item :
+    ((∀ (m : M) (f : Module.Dual R M) (x : M), dualTensorHom R M M (TensorProduct.comm R M (Module.Dual R M) (m ⊗ₜ f)) x = f x • m) ∧
+      Function.Bijective (fun t : M ⊗[R] Module.Dual R M => dualTensorHom R M M (TensorProduct.comm R M (Module.Dual R M) t)) ∧
+      ∀ t : M ⊗[R] Module.Dual R M,
+        dualTensorHom R M M (TensorProduct.comm R M (Module.Dual R M) t) = LinearMap.id ↔ t = coev R M) ∧
+    (∀ Φ : Module.End R M, contractLeft R M (TensorProduct.comm R M (Module.Dual R M) (TensorProduct.map Φ LinearMap.id (coev R M)))
+      = LinearMap.trace R M Φ) ∧
+    ∀ {ι : Type*} [Fintype ι] (b : Module.Basis ι R M), coev R M = ∑ i, b i ⊗ₜ b.coord i :=
+  ⟨⟨fun _ _ _ => rfl, (dualTensorHomEquiv R M M).bijective.comp (TensorProduct.comm R M (Module.Dual R M)).bijective,
+      fun t => ⟨eq_coev_of_dualTensorHom t, fun h => h ▸ dualTensorHom_comm_coev⟩⟩,
+    categorical_action_exists, fun b => coev_eq_sum_basis b⟩
 
 end Theorem
 

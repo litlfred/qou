@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Lepton Sector: Coend `N` Braid-Word-to-State Generation Splitting & Frohman–Gelca Winding (`[CommRing R]`)
@@ -312,14 +313,6 @@ section OrderedCommRingLayer
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma qi_pos_of_gt1 {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi :=
-  pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) (le_of_lt (lt_trans zero_lt_one hq1))
-
-private lemma qi_lt_one_of_gt1 {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hfac : q * (1 - qi) = q - 1 := by linear_combination -hq
-  exact sub_pos.mp (pos_of_mul_pos_right (by rw [hfac]; exact sub_pos.mpr hq1) hq_pos.le)
-
 /-- Strict positivity of the Hopf-link eigenvalue gap `ν_{3/2} - ν_{1/2} > 0` for all `q > 1`. -/
 theorem nu32_sub_nu12_pos {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) :
     0 < nu32 q qi - nu12 q qi := by
@@ -357,7 +350,7 @@ theorem lepton_coend_N_strict_ordering {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q
       wordCoendNum q qi tauK7Word * wordCoendDen q qi tauK5Word <
         wordCoendNum q qi tauK5Word * wordCoendDen q qi tauK7Word) := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hqi_pos : 0 < qi := qi_pos_of_gt1 hq hq1
+  have hqi_pos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
   have hq2_gt1 : 1 < q ^ 2 := one_lt_pow₀ hq1 (by norm_num)
   have hq2_sub1 : 0 < q ^ 2 - 1 := sub_pos.mpr hq2_gt1
   have hq6_gt1 : 1 < q ^ 6 := one_lt_pow₀ hq1 (by norm_num)
@@ -450,8 +443,8 @@ theorem frohman_gelca_winding_strict_ordering {q qi : R} (hq : q * qi = 1) (hq1 
     frohmanGelcaWeight q qi 1 < frohmanGelcaWeight q qi 2 ∧
     frohmanGelcaWeight q qi 2 < frohmanGelcaWeight q qi 3 := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hqi_pos : 0 < qi := qi_pos_of_gt1 hq hq1
-  have hqi_lt1 : qi < 1 := qi_lt_one_of_gt1 hq hq1
+  have hqi_pos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi_lt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hstep : ∀ g : ℕ, frohmanGelcaWeight q qi g < frohmanGelcaWeight q qi (g + 1) := by
     intro g
     unfold frohmanGelcaWeight

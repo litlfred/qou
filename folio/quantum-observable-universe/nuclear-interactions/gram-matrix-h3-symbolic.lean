@@ -160,7 +160,11 @@ theorem general_gramMatrix_det_ne_zero_iff {K : Type*} [Field K] (q z : K) (hq :
       rw [h4']
       simp
   · rintro ⟨h1, h2, h3, h4⟩
-    exact QOU.Machinery.H3.gramMatrix_det_ne_zero q z hq h1 h2 h3 h4
+    exact nonZeroDivisors.ne_zero (QOU.Machinery.H3.gramMatrix_det_mem_nonZeroDivisors q q⁻¹ z (mul_inv_cancel₀ hq)
+      (mem_nonZeroDivisors_of_ne_zero (sub_ne_zero.mpr h1))
+      (mem_nonZeroDivisors_of_ne_zero fun h => h2 (eq_neg_of_add_eq_zero_left h))
+      (mem_nonZeroDivisors_of_ne_zero (sub_ne_zero.mpr h3))
+      (mem_nonZeroDivisors_of_ne_zero fun h => h4 (eq_neg_of_add_eq_zero_left h)))
 
 /-- **Complete Theorem Bundle for `prop:gram-matrix-h3-symbolic`.**
 Conjoins Items 1–4 of `gram-matrix-h3-symbolic.md` without omission:

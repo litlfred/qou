@@ -28,8 +28,8 @@ variable {k G : Type u} [CommRing k] [Group G]
 
 /-- The connecting map on the class of a cycle. -/
 theorem δ_cycClass {S : ShortComplex (Rep k G)} (hS : S.ShortExact) {n : ℕ} {z : (Fin (n + 1) → G) →₀ S.X₃}
-    (hz : IsCyc S.X₃ (n + 1) z) (y : (Fin (n + 1) → G) →₀ S.X₂) (hy : mapRange.linearMap S.g.hom.hom y = z)
-    (x : (Fin n → G) →₀ S.X₁) (hx : mapRange.linearMap S.f.hom.hom x = inhomogeneousChains.d S.X₂ n y) :
+    (hz : IsCyc S.X₃ (n + 1) z) (y : (Fin (n + 1) → G) →₀ S.X₂) (hy : mapRange.linearMap S.g.hom.toLinearMap y = z)
+    (x : (Fin n → G) →₀ S.X₁) (hx : mapRange.linearMap S.f.hom.toLinearMap x = inhomogeneousChains.d S.X₂ n y) :
     ∃ hx' : IsCyc S.X₁ n x, (δ hS (n + 1) n rfl).hom (cycClass hz) = cycClass hx' := by
   have hn : (ComplexShape.down ℕ).next (n + 1) = n := by simp
   have hz' : (inhomogeneousChains S.X₃).d (n + 1) n z = 0 := by
@@ -37,7 +37,7 @@ theorem δ_cycClass {S : ShortComplex (Rep k G)} (hS : S.ShortExact) {n : ℕ} {
     rwa [IsCyc, hn] at this
   rw [← inhomogeneousChains.d_def] at hx
   have hx' : IsCyc S.X₁ n x := by
-    simpa using (map_chainsFunctor_shortExact hS).d_eq_zero_of_f_eq_d_apply (n + 1) n y x (by simpa using hx) _
+    exact (map_chainsFunctor_shortExact hS).d_eq_zero_of_f_eq_d_apply (n + 1) n y x ((LinearMap.congr_fun (chainsMap_id_f_hom_eq_mapRange n S.f) x).trans hx) _
   refine ⟨hx', ?_⟩
   have e := δ_apply hS (i := n + 1) (j := n) rfl z hz' y (by rw [← hy]; simp) x hx
   refine Eq.trans (congrArg (δ hS (n + 1) n rfl).hom (congrArg (π S.X₃ (n + 1)) ?_)) e
@@ -46,11 +46,11 @@ theorem δ_cycClass {S : ShortComplex (Rep k G)} (hS : S.ShortExact) {n : ℕ} {
 
 /-- The image of the class of a cycle under a map of representations. -/
 theorem map_cycClass {A A' : Rep k G} (f : A ⟶ A') {n : ℕ} {z : (Fin n → G) →₀ A} (hz : IsCyc A n z) :
-    ∃ hz' : IsCyc A' n (mapRange.linearMap f.hom.hom z),
+    ∃ hz' : IsCyc A' n (mapRange.linearMap f.hom.toLinearMap z),
       ((functor k G n).map f).hom (cycClass hz) = cycClass hz' := by
-  have e : mapRange.linearMap f.hom.hom z = (chainsMap (MonoidHom.id G) f).f n z :=
+  have e : mapRange.linearMap f.hom.toLinearMap z = (chainsMap (MonoidHom.id G) f).f n z :=
     (LinearMap.congr_fun (chainsMap_id_f_hom_eq_mapRange n f) z).symm
-  have hz' : IsCyc A' n (mapRange.linearMap f.hom.hom z) := by
+  have hz' : IsCyc A' n (mapRange.linearMap f.hom.toLinearMap z) := by
     rw [IsCyc, e]
     refine (LinearMap.congr_fun (congrArg ModuleCat.Hom.hom ((chainsMap (MonoidHom.id G) f).comm n _)) z).trans ?_
     exact (congrArg ((chainsMap (MonoidHom.id G) f).f _) hz).trans (map_zero _)
@@ -65,8 +65,8 @@ theorem map_cycClass {A A' : Rep k G} (f : A ⟶ A') {n : ℕ} {z : (Fin n → G
 
 /-- The bar differential commutes with a change of coefficients. -/
 theorem d_mapRange {A A' : Rep k G} (f : A ⟶ A') (n : ℕ) (z : (Fin (n + 1) → G) →₀ A) :
-    inhomogeneousChains.d A' n (mapRange.linearMap f.hom.hom z) =
-      mapRange.linearMap f.hom.hom (inhomogeneousChains.d A n z) := by
+    inhomogeneousChains.d A' n (mapRange.linearMap f.hom.toLinearMap z) =
+      mapRange.linearMap f.hom.toLinearMap (inhomogeneousChains.d A n z) := by
   have e₁ := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom ((chainsMap (MonoidHom.id G) f).comm (n + 1) n)) z
   have e₂ (i : ℕ) (w) := LinearMap.congr_fun (chainsMap_id_f_hom_eq_mapRange i f) w
   rw [inhomogeneousChains.d_def, inhomogeneousChains.d_def] at e₁
@@ -178,7 +178,7 @@ theorem exists_iterCon [Nonempty V] {ψ : List V → M} (hψ : ∀ l, Degenerate
       have := hy
       rwa [IsCyc, show (ComplexShape.down ℕ).next (m + 1) = m by simp, inhomogeneousChains.d_def] at this
     let w : (Fin (m + 1) → G) →₀ chainRep k (univ_smul (G := G) (V := V)) (n + 1) := mapRange.linearMap (coneMap v₀ n) y
-    have hw : mapRange.linearMap (toCyc k univ_sublistClosed (univ_smul (G := G) (V := V)) n).hom.hom w = y :=
+    have hw : mapRange.linearMap (toCyc k univ_sublistClosed (univ_smul (G := G) (V := V)) n).hom.toLinearMap w = y :=
       Finsupp.ext fun g => Subtype.ext (bdry_coneMap v₀ (y g))
     have hd (g : Fin m → G) : bdry k V (inhomogeneousChains.d (chainRep k (univ_smul (G := G) (V := V)) (n + 1)) m w g).1 = 0 := by
       have e := (d_mapRange (toCyc k univ_sublistClosed (univ_smul (G := G) (V := V)) n) m w).symm.trans
@@ -191,7 +191,7 @@ theorem exists_iterCon [Nonempty V] {ψ : List V → M} (hψ : ∀ l, Degenerate
         (fun g hg => Finsupp.mem_support_iff.2 fun h₀ => hg (by
           have h₁ := congrArg Subtype.val h₀
           exact Subtype.ext h₁))
-    have hx₀ : mapRange.linearMap (cycIncl k (univ_smul (G := G) (V := V)) (n + 1)).hom.hom x' =
+    have hx₀ : mapRange.linearMap (cycIncl k (univ_smul (G := G) (V := V)) (n + 1)).hom.toLinearMap x' =
         inhomogeneousChains.d (chainRep k (univ_smul (G := G) (V := V)) (n + 1)) m w := Finsupp.ext fun g => rfl
     obtain ⟨hx', e'⟩ := δ_cycClass hS hy w hw x' hx₀
     refine ⟨x', hx', (congrArg (δ hS (m + 1) m rfl).hom e).trans e', ?_⟩
@@ -211,13 +211,13 @@ theorem fullMap_cycClass [Nonempty V] {n : ℕ} {ψ : List V → M} (h : IsCocyc
   have hφ := (exists_cycValue univ_sublistClosed (univ_smul (G := G) (V := V)) h (acyc_univ n)
     (acyc_univ (n + 1))).choose_spec
   have e₅ : fullMap h (cycClass hz) = (exists_cycValue univ_sublistClosed (univ_smul (G := G) (V := V)) h (acyc_univ n)
-      (acyc_univ (n + 1))).choose.hom.hom (x default) := by
+      (acyc_univ (n + 1))).choose.hom (x default) := by
     rw [← coinv_π, ← cycClass_zero hx, ← e₂, ← e₁]
     rfl
   rw [e₅]
-  have hc : (toCyc k univ_sublistClosed (univ_smul (G := G) (V := V)) n).hom.hom (coneMap v₀ n (x default)) = x default :=
+  have hc : (toCyc k univ_sublistClosed (univ_smul (G := G) (V := V)) n).hom (coneMap v₀ n (x default)) = x default :=
     Subtype.ext (bdry_coneMap v₀ (x default))
-  refine (congrArg _ hc.symm).trans ((congrArg (fun F => F.hom.hom (coneMap v₀ n (x default))) hφ).trans ?_)
+  refine (congrArg _ hc.symm).trans ((congrArg (fun F => F.hom (coneMap v₀ n (x default))) hφ).trans ?_)
   change linearCombination k ψ (lmapDomain k k ([v₀] ++ ·) (x default).1) = _
   rw [lmapDomain_apply, linearCombination_mapDomain]
   have e₃ : x = single default (x default) := Finsupp.ext fun g => by rw [Subsingleton.elim g default, single_eq_same]

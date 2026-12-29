@@ -12,7 +12,7 @@
   ],
   "label": "prop:coend-ribbon-functional",
   "kind": "proposition",
-  "title": "The ribbon twist as a cocentral functional on the coend",
+  "title": "The time operator as a cocentral functional on the coend",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
@@ -35,7 +35,7 @@
     "framing",
     "post-transcription"
   ],
-  "leanRef": "qou:QOU.CoendRibbon.coend_ribbon_functional",
+  "leanRef": "qou:QOU.CoendRibbon.coend_ribbon_functional_every_item",
   "text": "coend-ribbon-functional.md",
   "provenance": "authored"
 }

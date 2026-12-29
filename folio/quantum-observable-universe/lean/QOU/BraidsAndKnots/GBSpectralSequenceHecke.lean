@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.GBSpectralSequenceFirstPage
 import Mathlib.GroupTheory.Coxeter.Length
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.BraidKnot.FirstPage` — the Iwahori–Hecke multiplication is length-filtered with graded algebra the nil-Coxeter algebra
 

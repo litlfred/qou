@@ -1,18 +1,19 @@
-Seven notions of step size, clock period, distance, volume, and physical length enter across the paper. Grouping them by the algebraic structure each requires places them in three layers separated by two base-ring boundaries: the rational algebra of an arbitrary field $k$ with $q \in k^\times \setminus \{1\}$ (Tier 1), order and supremum bounds over an ordered or archimedean field $\mathbb{R}$ (Tier 2), and empirical conversion functors into SI units (Tier 3).
+The [clock](#def:categorical-time) of the paper is the time operator of the category, which needs no ring and no $q$. Seven further notions of step size, steps in a circuit, distance, volume, and physical length enter across the paper. Grouping these seven by the algebraic structure each requires places them in three layers separated by two base-ring boundaries: the rational algebra of an arbitrary field $k$ with $q \in k^\times \setminus \{1\}$ (Tier 1), order and supremum bounds over an ordered or archimedean field $\mathbb{R}$ (Tier 2), and empirical conversion functors into SI units (Tier 3).
 
 | Layer | Quantity | Defining expression | Base-ring tier | Role in model |
 |:-----:|----------|---------------------|----------------|---------------|
+| 0 | Turn of an object | $T_X$, and $T_X^{n}$ for $n$ turns | None: any balanced category | The clock, before transcription |
 | I | :refterm[Aether]{#aether} grain & step share | $\hbar_q = 1 - q^{-1}$ | Tier 1: field $k$, $q \in k^\times \setminus \{1\}$ | Per-step Reeb share, $D_\nabla$ contact weight, fluid viscous floor ($2\nu_q$) |
-| I | Full-circuit tick & unit circuit | $t_P(q) = \hbar_q^{-1}$, $\;\hbar_q t_P(q) = 1$ | Tier 1: field $k$, $q \in k^\times \setminus \{1\}$ | Normalised Reeb period; internal $G_{\mathrm{Planck}} = 1$ |
+| I | Steps in a circuit & unit circuit | $t_P(q) = \hbar_q^{-1}$, $\;\hbar_q t_P(q) = 1$ | Tier 1: field $k$, $q \in k^\times \setminus \{1\}$ | A pure number, not a duration; internal $G_{\mathrm{Planck}} = 1$ |
 | I | Thomae--Jackson proper-time lattice | $\tau_j = \tau_0 q^{2j}$, $\;\sum_{j < N} q^{-j} < t_P(q)$ | Tier 1 sum; Tier 2 ceiling ($q > 1$) | Ultraviolet geometric sum bounded by $t_P(q)$; proportional to Borel/Reeb clocks under step atomicity |
 | IIa | Connes--Kantorovich--Rubinstein metric | $d_L(\varphi,\psi) = \sup_{L(a)\le 1} \lvert\varphi(a)-\psi(a)\rvert$ | Tier 2: ordered field $\mathbb{R}$ | State-space transport metric on faithful quotient $TL_n(q) = H_n(q)/\mathrm{rad}$ |
 | IIb | Hyperbolic cusp 3-volume | $\mathrm{Vol}(S^3 \setminus K)$ | Tier 2: archimedean $\mathbb{R}$ | Dimensionless mass-carrier modulus ($\mathrm{Vol}(\mathrm{Hopf}) = 0$; distinct from spatial radius) |
 | IIIa | Electroweak / Compton bridge | $\lambda_{C,e} = \hbar / (m_e c)$ | Tier 3: empirical SI (electron-mass anchor) | Maps dimensionless observables to Compton time $t_C$, pion range $r_\pi$, and $\lambda_q = q\lambda_{\mathrm{dB}}$ |
 | IIIb | SI gravitational bridge | $\ell_{\mathrm{Planck}}^{\mathrm{SI}} = \sqrt{\hbar G_{\mathrm{Newton}}/c^3}$ | Tier 3: empirical SI ($G_{\mathrm{Newton}}$ chart) | External Newton--Planck length, separated from $\lambda_{C,e}$ by $2.4 \times 10^{22}$ |
 
-**Layer I: Dimensionless $\mathbb{Q}(q)$ grain and atomic clock**
+**Layer I: Dimensionless $\mathbb{Q}(q)$ grain and step count**
 
-Every rational-function scale in the algebraic layer derives from the single primitive $\hbar_q = 1 - q^{-1} = (q-1)/q$, defined over any field $k$ at $q \in k^\times \setminus \{1\}$. That one element supplies the per-step Reeb share of $D_\nabla$ ([Reeb coefficient identity](#prop:reeb-coefficient-is-hbar-q)), the brane-fluid viscous cutoff scale $2\nu_q = \hbar_q$ opposing compression at short wavelengths, the reciprocal full-circuit tick $t_P(q) = \hbar_q^{-1} = q/(q-1)$ whose product with the share is the unit-normalised Reeb circuit $\hbar_q\, t_P(q) = 1$ ([discrete Planck step](#rem:discrete-planck-step); [share versus total](#rem:planck-length-share-vs-total)), and the internal gravitational identity $G_{\mathrm{Planck}} = G(q)(\hbar_q / c_q)^2 = 1$ ([gravitational constant](#def:gravitational-constant)).
+Every rational-function scale in the algebraic layer derives from the single primitive $\hbar_q = 1 - q^{-1} = (q-1)/q$, defined over any field $k$ at $q \in k^\times \setminus \{1\}$. That one element supplies the per-step Reeb share of $D_\nabla$ ([Reeb coefficient identity](#prop:reeb-coefficient-is-hbar-q)), the brane-fluid viscous cutoff scale $2\nu_q = \hbar_q$ opposing compression at short wavelengths, the number of steps in a circuit $t_P(q) = \hbar_q^{-1} = q/(q-1)$ whose product with the share is the unit-normalised Reeb circuit $\hbar_q\, t_P(q) = 1$ ([discrete Planck step](#rem:discrete-planck-step); [share versus total](#rem:planck-length-share-vs-total)), and the internal gravitational identity $G_{\mathrm{Planck}} = G(q)(\hbar_q / c_q)^2 = 1$ ([gravitational constant](#def:gravitational-constant)).
 
 On the Thomae--Jackson proper-time lattice $\tau_j = \tau_0 q^{2j}$, the ultraviolet partial sum satisfies the algebraic identity
 
@@ -20,7 +21,7 @@ $$
   \sum_{j=0}^{N-1} \bigl(q^{-1}\bigr)^j \;=\; \frac{1 - (q^{-1})^N}{1 - q^{-1}} \;=\; \bigl(1 - (q^{-1})^N\bigr)\, t_P(q)
 $$
 
-over any field $k$ with $q \in k^\times \setminus \{1\}$. Imposing a linear order with $q > 1$ (Tier 2) yields $(q^{-1})^N > 0$ and $1 - q^{-1} > 0$, bounding every finite ultraviolet sum strictly below the full-circuit tick $t_P(q) = \hbar_q^{-1}$. Under the atomic-step monoid premise (every aether computation segment is an iterate of one indivisible step), any two additive clocks on the step monoid differ by a single nonzero scalar, uniting Borel jet time, Thomae--Jackson proper time, and Reeb circuit counts up to scale.
+over any field $k$ with $q \in k^\times \setminus \{1\}$. Imposing a linear order with $q > 1$ (Tier 2) yields $(q^{-1})^N > 0$ and $1 - q^{-1} > 0$, bounding every finite ultraviolet sum strictly below the number of steps in a circuit $t_P(q) = \hbar_q^{-1}$. Under the atomic-step monoid premise (every aether computation segment is an iterate of one indivisible step), any two additive clocks on the step monoid differ by a single nonzero scalar, uniting Borel jet time, Thomae--Jackson proper time, and Reeb circuit counts up to scale.
 
 **Layer II: Dimensionless state and 3-manifold moduli**
 

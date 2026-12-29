@@ -54,7 +54,7 @@ theorem dense_radius_eq_zero :
     exact (hθ.natCast_mul n.succ_ne_zero).ne_int _ h2
   rw [radius_of_norm_eq_one (norm_ee θ) hroot, ENNReal.div_eq_zero_iff]
   left
-  refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_) (zero_le _)
+  refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_) zero_le
   rw [zero_add]
   refine liminf_le_of_frequently_le' (frequently_atTop.mpr fun K => ?_)
   obtain ⟨N0, hN0⟩ := exists_nat_ge (2 * Real.pi / ε)

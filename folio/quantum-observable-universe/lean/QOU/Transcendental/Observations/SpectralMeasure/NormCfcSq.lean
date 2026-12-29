@@ -29,7 +29,9 @@ omit hK in
 /-- `‖f(K) x‖² = ∫ f² dν`. -/
 theorem norm_cfc_sq (h : IsSpectral K x ν) {f : ℝ → ℝ} (hf : Continuous f) :
     ‖cfc f K x‖ ^ 2 = ∫ s, f s ^ 2 ∂ν := by
-  rw [h.integral_eq _ (hf.pow 2), ← inner_self_eq_norm_sq (𝕜 := ℂ), cfc_adj, cfc_mul_apply hf hf]
+  have hi := h.integral_eq _ (hf.pow 2)
+  simp only [Pi.pow_apply] at hi
+  rw [hi, ← inner_self_eq_norm_sq (𝕜 := ℂ), cfc_adj, cfc_mul_apply hf hf]
   simp only [pow_two]; rfl
 
 end QOU.Transcendental.Observations.SpectralMeasure

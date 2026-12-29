@@ -12,7 +12,9 @@ $$
   h(xy) = h\bigl(y\,\sigma_q(x)\bigr)
 $$
 
-([quantum gauge group](#def:quantum-gauge-group)). This identity is the KMS condition at unit inverse temperature: the thermal circle is the imaginary-time continuation $t \mapsto -i\tau$ of the Reeb flow, closed by $\sigma_q$ after one unit of $\tau$.
+([quantum gauge group](#def:quantum-gauge-group)). This identity is the KMS condition at unit inverse temperature. The parameter $\tau$ below is the imaginary-time parameter of the flow of this two-sided grading, closed by $\sigma_q$ after one unit.
+
+**A second circle.** This is not the circle of the Hopf fibre, on which the torus acts from the right only. It appears after transcription, with the pivotal character $\chi_{q^{-1}}$ [acting on both sides](#prop:haar-modular-automorphism-pivotal); that character is also the weight with which a cap closes a strand. The [clock](#def:categorical-time), the time operator $T$, is there before transcription and carries no temperature.
 
 **Reading.** In physical language, $\tau$ is Euclidean time, the period of the thermal circle is the inverse temperature, and Osterwalder--Schrader reflection is the reversal $\tau \mapsto -\tau$ of this circle, which inverts the flow and is not one of its steps. These are readings, not hypotheses of the definition.
 

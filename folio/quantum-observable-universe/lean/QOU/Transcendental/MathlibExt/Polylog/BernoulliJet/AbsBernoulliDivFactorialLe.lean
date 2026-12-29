@@ -57,7 +57,7 @@ theorem abs_bernoulli_div_factorial_le (n : ℕ) (hn : 1 ≤ n) :
       rw [mul_one_div, le_div_iff₀ (by positivity)]
       nlinarith
     · rw [bernoulli_eq_bernoulli'_of_ne_one (by omega),
-        bernoulli'_odd_eq_zero ⟨k, rfl⟩ (by omega)]
+        bernoulli'_eq_zero_of_odd ⟨k, rfl⟩ (by omega)]
       simp only [Rat.cast_zero, abs_zero, zero_div]
       positivity
 

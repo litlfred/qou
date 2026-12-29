@@ -39,7 +39,7 @@ theorem qDim_V_eq_qint_two :
   have h0 : (qV c - (qV c)⁻¹) * d - (sV c * aV c - (sV c)⁻¹ * (aV c)⁻¹) = 0 := by
     have h' := sub_eq_zero.mpr h
     rw [← sub_smul] at h'
-    exact (smul_eq_zero.mp h').resolve_right (id_V_ne_zero Ψ c)
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h').resolve_right (id_V_ne_zero Ψ c)
   have hq := qV_sub_inv_ne_zero c hc.out
   have hdq : d = qV c + (qV c)⁻¹ := by
     apply mul_left_cancel₀ hq

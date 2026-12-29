@@ -8,6 +8,7 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import Mathlib.Algebra.BigOperators.Pi
 
 /-!
 # The weak triplet and its vertex

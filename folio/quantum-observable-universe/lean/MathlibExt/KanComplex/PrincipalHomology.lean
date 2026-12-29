@@ -48,17 +48,18 @@ variable {G : SSet.{u}} [∀ Δ, Group (G.obj Δ)] [∀ Δ, MulAction (G.obj Δ)
 
 /-- The product of a fibre product with `G` is the next fibre product. -/
 def shearMap (q : ℕ) : fibrePower p q ⊗ G ⟶ fibrePower p (q + 1) where
-  app Δ z := ⟨Fin.cons (z.2 • z.1.1 0) z.1.1, by
+  app Δ := TypeCat.ofHom fun z => ⟨Fin.cons (z.2 • z.1.1 0) z.1.1, by
     have h : ∀ i, p.app _ ((Fin.cons (z.2 • z.1.1 0) z.1.1 : Fin (q + 2) → X.obj Δ) i) =
         p.app _ (z.1.1 0) := fun i => by
       refine Fin.cases ?_ (fun i => ?_) i
       · exact (hp.app_eq_iff _ _).mpr ⟨z.2⁻¹, inv_smul_smul _ _⟩
       · exact z.1.2 _ _
     exact fun i j => (h i).trans (h j).symm⟩
-  naturality Δ Δ' f := funext fun z => Subtype.ext (funext fun i => by
+  naturality Δ Δ' f := by
+    refine ConcreteCategory.hom_ext _ _ fun z => Subtype.ext (funext fun i => ?_)
     refine Fin.cases ?_ (fun i => ?_) i
     · exact (IsSimplicialAction.map_smul f z.2 (z.1.1 0)).symm
-    · rfl)
+    · rfl
 
 theorem shearMap_bijective (q : ℕ) (Δ : SimplexCategoryᵒᵖ) :
     Function.Bijective ((shearMap hp q).app Δ) := by

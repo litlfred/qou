@@ -65,7 +65,7 @@ theorem single_mem_rangeOf_of_swapStep (q qi : R) (hqi : q * qi = 1)
   have hentry : IsUnit (seminormalRepOf q qi hqi hq2 n hN (Hecke.σ R q qi n i)
       (swapTableau T k hk hkn hadm) T) := by
     rw [seminormalRepOf_σ, hgen, genMat_swap q k hk hkn hadm hne]
-    exact isUnit_offDiag_axialDist q (isUnit_of_mul_eq_one q qi hqi) hq2 T hk1 hk2 hadm
+    exact isUnit_offDiag_axialDist q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 T hk1 hk2 hadm
   exact single_mem_rangeOf_of_entry_isUnit q qi hqi hq2 n hN hentry
 
 /-- **Every matrix unit lies in the image**, over a commutative ring. -/

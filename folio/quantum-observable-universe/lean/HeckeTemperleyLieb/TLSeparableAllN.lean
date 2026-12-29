@@ -394,9 +394,14 @@ theorem tl_isCoboundary_of_units (n : ℕ) (h : ∀ j ≤ n, IsUnit (qint δ (j 
     IsCoboundary δ (n + 1) := by
   obtain ⟨s, hs1, hsc⟩ := tlFin_hasSep δ n h
   obtain ⟨m, u, v, rfl⟩ := exists_fin_sum s
-  let T : TLFin K δ n →ₗ[K] Hom (𝕜 := K) (n + 1) (n + 1) := (toEnd δ n).toLinearMap
+  let T : TLFin K δ n →ₗ[K] Hom (𝕜 := K) (n + 1) (n + 1) :=
+    { toFun := fun x => ((toEnd δ n) x).asHom
+      map_add' := fun x y => by rw [map_add]; rfl
+      map_smul' := fun c x => by rw [map_smul]; rfl }
   have hT : ∀ x y, T (x * y) = compLin δ (T y) (T x) := fun x y => toEnd_mul δ n x y
-  have hT1 : T 1 = idHom (n + 1) := map_one (toEnd δ n)
+  have hT1 : T 1 = idHom (n + 1) := by
+    show ((toEnd δ n) 1).asHom = _
+    rw [map_one]; rfl
   obtain ⟨ψ, hψ⟩ := coboundary_of_separable (compL δ (n + 1))
     (fun a b c => RTL.Assoc.compLin_assoc_all δ a b c) (idHom (n + 1))
     (fun m => compLin_id_right δ (fun d => QOU.HeckeTemperleyLieb.TLRect.comp_id_diag d) m)
@@ -409,16 +414,19 @@ theorem tl_isCoboundary_of_units (n : ℕ) (h : ∀ j ≤ n, IsUnit (qint δ (j 
         _ = idHom (n + 1) := by rw [hs1, hT1])
     (by
       intro b β
-      obtain ⟨c, rfl⟩ := toEnd_surjective δ n b
+      obtain ⟨c, hc⟩ := toEnd_surjective δ n (CategoryTheory.End.of b)
+      obtain rfl : b = T c := by
+        show b = ((toEnd δ n) c).asHom
+        rw [hc]
       let γ : TLFin K δ n →ₗ[K] TLFin K δ n →ₗ[K] Hom (𝕜 := K) (n + 1) (n + 1) :=
         (β.compl₁₂ T T).flip
       have := congrArg (TensorProduct.lift γ) (hsc c)
       simp only [Finset.mul_sum, Finset.sum_mul, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
         mul_one, map_sum, TensorProduct.lift.tmul, γ, LinearMap.flip_apply,
         LinearMap.compl₁₂_apply] at this
-      have e1 : ∀ i, compL δ (n + 1) ((toEnd δ n) c) (T (v i)) = T (v i * c) :=
+      have e1 : ∀ i, compL δ (n + 1) (T c) (T (v i)) = T (v i * c) :=
         fun i => (hT _ _).symm
-      have e2 : ∀ i, compL δ (n + 1) (T (u i)) ((toEnd δ n) c) = T (c * u i) :=
+      have e2 : ∀ i, compL δ (n + 1) (T (u i)) (T c) = T (c * u i) :=
         fun i => (hT _ _).symm
       simp only [e1, e2]
       exact this.symm)

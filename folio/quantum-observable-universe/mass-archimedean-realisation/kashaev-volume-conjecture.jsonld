@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
     "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization",
-    "papers/quantum-observable-universe/blocks/def-quantum-bloch-group"
+    "papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero"
   ],
   "cites": [
     "references/kashaev1997",

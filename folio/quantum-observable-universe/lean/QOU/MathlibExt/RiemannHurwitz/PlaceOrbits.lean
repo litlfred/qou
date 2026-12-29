@@ -60,11 +60,14 @@ theorem exists_comp_of_below_eq [IsGalois K L] {P P' : HeightOneSpectrum B}
   haveI : P'.asIdeal.LiesOver (below A P).asIdeal := h ▸ inferInstance
   haveI := P.isPrime
   haveI := P'.isPrime
-  obtain ⟨τ, hτ⟩ := exists_map_eq_of_isGalois (below A P).asIdeal P'.asIdeal P.asIdeal K L
-  let σ : L ≃ₐ[K] L := (galRestrict A K L B).symm τ
+  letI := IsIntegralClosure.MulSemiringAction A K L B
+  haveI : IsGaloisGroup Gal(L/K) A B := IsGaloisGroup.of_isFractionRing _ _ _ K L
+  obtain ⟨σ, hs⟩ := exists_smul_eq_of_isGaloisGroup (below A P).asIdeal P'.asIdeal P.asIdeal
+    Gal(L/K)
+  let τ : B ≃ₐ[A] B := galRestrict A K L B σ
+  have hτ : Ideal.map τ P'.asIdeal = P.asIdeal := hs
   have hσ : ∀ b : B, σ (algebraMap B L b) = algebraMap B L (τ b) := fun b => by
-    have := algebraMap_galRestrict_apply A (B := B) σ b
-    rw [← this, MulEquiv.apply_symm_apply]
+    exact (algebraMap_galRestrict_apply A (B := B) σ b).symm
   refine ⟨σ, ?_⟩
   have hν : IsNormVal fun x => ord L P (σ x) :=
     { mul := fun x y hx hy => by
@@ -108,7 +111,7 @@ theorem exists_comp_of_below_eq [IsGalois K L] {P P' : HeightOneSpectrum B}
 
 /-- The primes over `v`, counted in two ways. -/
 theorem card_primesOverFinset (v : HeightOneSpectrum A) :
-    {P : HeightOneSpectrum B | below A P = v}.ncard = (primesOverFinset v.asIdeal B).card := by
+    {P : HeightOneSpectrum B | below A P = v}.ncard = (IsDedekindDomain.primesOverFinset v.asIdeal B).card := by
   rw [← Set.ncard_coe_finset]
   refine Set.ncard_congr (fun P _ => P.asIdeal) (fun P hP => ?_) (fun P Q _ _ h => ?_)
     fun I hI => ?_

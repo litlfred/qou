@@ -63,7 +63,7 @@ theorem inv_add_inv {I J : Finset (Fin n)} (h : Disjoint I J) : inv I J + inv J 
       exact lt_of_le_of_ne (not_lt.mp hp.2) hne
     · intro p _; rfl
     · intro p _; rfl
-  rw [hswap]; unfold inv; rw [filter_card_add_filter_neg_card_eq_card, card_product]
+  rw [hswap]; unfold inv; rw [card_filter_add_card_filter_not, card_product]
 
 /-! ### The pairing into the top degree -/
 
@@ -152,5 +152,52 @@ theorem star_star_classical (β : Finset (Fin n) → R) (I : Finset (Fin n)) :
     star (1 : Rˣ) (fun _ => 1) (star (1 : Rˣ) (fun _ => 1) β) I = (-1) ^ (#I * #Iᶜ) * β I := by
   rw [star_star, one_mul, one_mul, inv_neg, inv_one, Units.val_pow_eq_pow_val, Units.val_neg,
     Units.val_one]
+
+/-- **The Hodge star of a diagonal metric on the quantum exterior algebra.**
+0. The wedge pairing `top` is `x_I ∧ x_J = (-q)^{inv(I, J)} vol` for `J = Iᶜ`, and `0` otherwise.
+1. It is non-degenerate, so there is exactly one operator with `α ∧ ⋆β = ⟨α, β⟩ vol`; it sends
+   `x_I` to `g_I (-q)^{-inv(I, Iᶜ)} x_{Iᶜ}`.
+2. `⋆⋆` is multiplication by `g_I g_{Iᶜ} (-q)^{-k(n-k)}` on `x_I`, `|I| = k`, so it is the identity
+   on `k`-forms exactly when `g_I g_{Iᶜ} = (-q)^{k(n-k)}` for every `I` of size `k`.
+3. At `q = 1` with the unit metric, `⋆⋆ = (-1)^{k(n-k)}` on `k`-forms.
+4. For two-forms of four generators and the unit metric, `⋆⋆ = q⁻⁴`. -/
+theorem quantum_hodge_square (g : Finset (Fin n) → R) :
+    (∀ I J : Finset (Fin n), top q (Pi.single I 1) (Pi.single J 1)
+      = if J = Iᶜ then (((-q) ^ inv I J : Rˣ) : R) else 0) ∧
+    ((∀ γ : Finset (Fin n) → R, (∀ α, top q α γ = 0) → γ = 0) ∧
+      (∃! S : (Finset (Fin n) → R) → Finset (Fin n) → R, ∀ α β, top q α (S β) = metric g α β) ∧
+      (∀ α β, top q α (star q g β) = metric g α β) ∧
+      ∀ I, star q g (Pi.single I 1)
+        = Pi.single Iᶜ (g I * ((((-q) ^ inv I Iᶜ : Rˣ)⁻¹ : Rˣ) : R))) ∧
+    (∀ k : ℕ, (∀ (β : Finset (Fin n) → R) (I), #I = k → star q g (star q g β) I
+        = g I * g Iᶜ * ((((-q)⁻¹ ^ (k * (n - k)) : Rˣ) : R)) * β I) ∧
+      ((∀ (β : Finset (Fin n) → R) (I), #I = k → star q g (star q g β) I = β I) ↔
+        ∀ I, #I = k → g I * g Iᶜ = (((-q) ^ (k * (n - k)) : Rˣ) : R))) ∧
+    (∀ (k : ℕ) (β : Finset (Fin n) → R) (I), #I = k →
+      star (1 : Rˣ) (fun _ => 1) (star (1 : Rˣ) (fun _ => 1) β) I
+        = (-1) ^ (k * (n - k)) * β I) ∧
+    ∀ (β : Finset (Fin 4) → R) (I), #I = 2 →
+      star q (fun _ => 1) (star q (fun _ => 1) β) I = (((q⁻¹ ^ 4 : Rˣ)) : R) * β I := by
+  have hc : ∀ I : Finset (Fin n), #Iᶜ = n - #I := fun I => by
+    rw [card_compl, Fintype.card_fin]
+  refine ⟨fun I J => ?_, ⟨fun γ => pairing_nondegenerate q,
+    ⟨star q g, star_spec q g, fun S hS => funext fun β => star_unique q g hS β⟩, star_spec q g,
+    fun I => funext fun J => ?_⟩, fun k => ⟨?_, ?_⟩, ?_, fun β I hI => star_star_two_four q β hI⟩
+  · rw [top, sum_eq_single I (fun K _ hK => by rw [Pi.single_eq_of_ne hK, zero_mul, zero_mul])
+      (fun h => absurd (mem_univ I) h), Pi.single_eq_same, one_mul]
+    by_cases h : J = Iᶜ
+    · subst h; rw [if_pos rfl, Pi.single_eq_same, one_mul]
+    · rw [if_neg h, Pi.single_eq_of_ne (Ne.symm h), zero_mul]
+  · by_cases h : J = Iᶜ
+    · subst h; rw [star, compl_compl, Pi.single_eq_same, Pi.single_eq_same, mul_one]
+    · rw [star, Pi.single_eq_of_ne h, Pi.single_eq_of_ne, mul_zero]
+      rintro rfl; exact h (compl_compl J).symm
+  · rintro β I rfl; rw [star_star, hc]
+  · constructor
+    · rintro h I rfl
+      rw [← hc]; exact (star_star_eq_self_iff q g I).1 fun β => h β I rfl
+    · rintro h β I rfl
+      exact (star_star_eq_self_iff q g I).2 (by rw [hc]; exact h I rfl) β
+  · rintro k β I rfl; rw [star_star_classical, hc]
 
 end QOU.QuantumGroup.QuantumHodgeSquare

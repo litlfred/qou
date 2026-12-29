@@ -3,7 +3,9 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.MvPolynomial.Monad
+import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.MvPolynomial.Rename
+import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.Tactic.FinCases
@@ -71,7 +73,7 @@ noncomputable def scale (ε : Fin 3 → R) : MvPolynomial (Fin 3) R →ₐ[R] Mv
   bind₁ fun i => C (ε i) * X i
 
 theorem coeff_scale (ε : Fin 3 → R) (f : MvPolynomial (Fin 3) R) (i j k : ℕ) :
-    coeff (expo i j k) (scale ε f) = ε 0 ^ i * ε 1 ^ j * ε 2 ^ k * coeff (expo i j k) f := by
+    (scale ε f).coeff (expo i j k) = ε 0 ^ i * ε 1 ^ j * ε 2 ^ k * f.coeff (expo i j k) := by
   induction f using MvPolynomial.induction_on' with
   | monomial d a =>
     have : scale ε (monomial d a) = monomial d (ε 0 ^ d 0 * ε 1 ^ d 1 * ε 2 ^ d 2 * a) := by
@@ -83,18 +85,18 @@ theorem coeff_scale (ε : Fin 3 → R) (f : MvPolynomial (Fin 3) R) (i j k : ℕ
         monomial_eq (s := d), Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fin.prod_univ_three]
       simp only [mul_pow, map_mul, map_pow]
       ring
-    rw [this, coeff_monomial, coeff_monomial]
+    simp only [this, coeff_monomial]
     split_ifs with h
     · subst h; rw [(expo_apply _ _ _).1, (expo_apply _ _ _).2.1, (expo_apply _ _ _).2.2]
     · ring
-  | add p q hp hq => rw [map_add, coeff_add, coeff_add, hp, hq]; ring
+  | add p q hp hq => rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq]; ring
 
 /-- The cyclic permutation `x → y → z → x` of the variables. -/
 noncomputable def cyc : MvPolynomial (Fin 3) R →ₐ[R] MvPolynomial (Fin 3) R :=
   rename (finRotate 3)
 
 theorem coeff_cyc (f : MvPolynomial (Fin 3) R) (i j k : ℕ) :
-    coeff (expo k i j) (cyc f) = coeff (expo i j k) f := by
+    (cyc f).coeff (expo k i j) = f.coeff (expo i j k) := by
   have : expo k i j = Finsupp.mapDomain (finRotate 3) (expo i j k) := by
     simp only [expo, Finsupp.mapDomain_add, Finsupp.mapDomain_single]
     change _ = Finsupp.single 1 i + Finsupp.single 2 j + Finsupp.single 0 k
@@ -120,34 +122,34 @@ theorem squares_eq :
 theorem invariant_quartic (h2 : ∀ a : R, 2 * a = 0 → a = 0) {f : MvPolynomial (Fin 3) R}
     (hf : f.IsHomogeneous 4) (h1 : scale ![-1, -1, 1] f = f) (h1' : scale ![1, -1, -1] f = f)
     (hc : cyc f = f) :
-    f = C (coeff (expo 4 0 0) f) * fermat R + C (coeff (expo 2 2 0) f) * squares R := by
-  have odd1 : ∀ i j k, (-1 : R) ^ (i + j) * coeff (expo i j k) f = coeff (expo i j k) f := by
+    f = C (f.coeff (expo 4 0 0)) * fermat R + C (f.coeff (expo 2 2 0)) * squares R := by
+  have odd1 : ∀ i j k, (-1 : R) ^ (i + j) * f.coeff (expo i j k) = f.coeff (expo i j k) := by
     intro i j k
     conv_rhs => rw [← h1, coeff_scale]
     change _ = (-1 : R) ^ i * (-1) ^ j * 1 ^ k * _
     rw [one_pow, pow_add, mul_one]
-  have odd2 : ∀ i j k, (-1 : R) ^ (j + k) * coeff (expo i j k) f = coeff (expo i j k) f := by
+  have odd2 : ∀ i j k, (-1 : R) ^ (j + k) * f.coeff (expo i j k) = f.coeff (expo i j k) := by
     intro i j k
     conv_rhs => rw [← h1', coeff_scale]
     change _ = (1 : R) ^ i * (-1) ^ j * (-1) ^ k * _
     rw [one_pow, pow_add, one_mul]
-  have rot : ∀ i j k, coeff (expo k i j) f = coeff (expo i j k) f := fun i j k => by
+  have rot : ∀ i j k, f.coeff (expo k i j) = f.coeff (expo i j k) := fun i j k => by
     conv_lhs => rw [← hc]
     exact coeff_cyc f i j k
-  have z1 : ∀ i j k, Odd (i + j) → coeff (expo i j k) f = 0 := fun i j k h => by
+  have z1 : ∀ i j k, Odd (i + j) → f.coeff (expo i j k) = 0 := fun i j k h => by
     have := odd1 i j k; rw [h.neg_one_pow] at this
     exact h2 _ (by linear_combination -this)
-  have z2 : ∀ i j k, Odd (j + k) → coeff (expo i j k) f = 0 := fun i j k h => by
+  have z2 : ∀ i j k, Odd (j + k) → f.coeff (expo i j k) = 0 := fun i j k h => by
     have := odd2 i j k; rw [h.neg_one_pow] at this
     exact h2 _ (by linear_combination -this)
-  have r1 : coeff (expo 0 0 4) f = coeff (expo 4 0 0) f := (rot 0 4 0).trans (rot 4 0 0)
-  have r2 : coeff (expo 2 0 2) f = coeff (expo 2 2 0) f := (rot 0 2 2).trans (rot 2 2 0)
+  have r1 : f.coeff (expo 0 0 4) = f.coeff (expo 4 0 0) := (rot 0 4 0).trans (rot 4 0 0)
+  have r2 : f.coeff (expo 2 0 2) = f.coeff (expo 2 2 0) := (rot 0 2 2).trans (rot 2 2 0)
   ext d
   rw [expo_eta d]
   generalize d 0 = i
   generalize d 1 = j
   generalize d 2 = k
-  simp only [fermat, squares, coeff_add, coeff_C_mul, coeff_monomial, expo_inj]
+  simp only [fermat, squares, MvPolynomial.coeff_add, coeff_C_mul, coeff_monomial, expo_inj]
   by_cases hs : i + j + k = 4
   · obtain rfl : k = 4 - i - j := by omega
     have hi : i ≤ 4 := by omega
@@ -159,7 +161,7 @@ theorem invariant_quartic (h2 : ∀ a : R, 2 * a = 0 → a = 0) {f : MvPolynomia
       | (rw [z2 _ _ _ (by decide)]; simp)
       | (simp [rot 4 0 0, r1]; done)
       | simp [rot 2 2 0, r2]
-  · have : coeff (expo i j k) f = 0 := by
+  · have : f.coeff (expo i j k) = 0 := by
       by_contra hne
       apply hs
       have := hf hne
@@ -297,5 +299,227 @@ theorem no_invariant_line {v : R × R × R} (h1 : ∃ l : R, turn v = l • v)
   no_stable_pair (Or.inl ⟨h1, h1⟩) (Or.inl ⟨h2, h2⟩)
 
 end Pair
+
+section Statement
+
+open MvPolynomial
+
+variable {R : Type*} [CommRing R]
+
+/-- The quarter turn `(x, y, z) ↦ (-y, x, z)` as a substitution. -/
+noncomputable def turnForm (f : MvPolynomial (Fin 3) R) : MvPolynomial (Fin 3) R :=
+  bind₁ (fun i => if i = 0 then -X 1 else if i = 1 then X 0 else X 2) f
+
+/-- The form `x⁴ + y⁴ + z⁴ + t (x² y² + y² z² + z² x²)`. -/
+noncomputable def pencil (t : R) : MvPolynomial (Fin 3) R :=
+  X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4 + C t * (X 0 ^ 2 * X 1 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 2 ^ 2 * X 0 ^ 2)
+
+theorem eval_pderiv_pencil (t : R) (v : Fin 3 → R) :
+    eval v (pderiv 0 (pencil t)) = dq t (v 0) (v 1) (v 2) ∧
+      eval v (pderiv 1 (pencil t)) = dq t (v 1) (v 2) (v 0) ∧
+      eval v (pderiv 2 (pencil t)) = dq t (v 2) (v 0) (v 1) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp [pencil, dq, pderiv_X, Derivation.leibniz, Derivation.leibniz_pow] <;>
+    ring
+
+/-! ### The rotations of the cube as the permutations of four letters
+
+The six quarter turns about the signed axes are the six cycles of length four: the turn about the
+axis `i` is `turnCycle i` and the turn about its negative is the inverse. A permutation `σ` of the
+four diagonals moves the signed axes by conjugation. -/
+
+/-- The quarter turns about the three axes, as permutations of the four diagonals. -/
+def turnCycle : Fin 3 → Equiv.Perm (Fin 4)
+  | 0 => Equiv.swap 0 1 * Equiv.swap 1 3 * Equiv.swap 3 2
+  | 1 => Equiv.swap 1 2 * Equiv.swap 2 0 * Equiv.swap 0 3
+  | 2 => Equiv.swap 0 1 * Equiv.swap 1 2 * Equiv.swap 2 3
+
+/-- The signed axis `σ⁻¹ · i`: its index, and `true` for the negative direction. -/
+def axisOf (σ : Equiv.Perm (Fin 4)) (i : Fin 3) : Fin 3 × Bool :=
+  let c := σ⁻¹ * turnCycle i * σ
+  if c = turnCycle 0 then (0, false) else if c = (turnCycle 0)⁻¹ then (0, true)
+  else if c = turnCycle 1 then (1, false) else if c = (turnCycle 1)⁻¹ then (1, true)
+  else if c = turnCycle 2 then (2, false) else (2, true)
+
+theorem axisOf_mul : ∀ (σ τ : Equiv.Perm (Fin 4)) (i : Fin 3), axisOf (σ * τ) i =
+    ((axisOf τ (axisOf σ i).1).1, xor (axisOf σ i).2 (axisOf τ (axisOf σ i).1).2) := by
+  decide +kernel
+
+/-- The rotation `v ↦ (± v_{j})` that a permutation of the diagonals gives. -/
+def rotate (σ : Equiv.Perm (Fin 4)) (v : Fin 3 → R) (i : Fin 3) : R :=
+  if (axisOf σ i).2 then -v (axisOf σ i).1 else v (axisOf σ i).1
+
+theorem rotate_mul (σ τ : Equiv.Perm (Fin 4)) (v : Fin 3 → R) :
+    rotate (σ * τ) v = rotate σ (rotate τ v) := by
+  funext i
+  simp only [rotate, axisOf_mul]
+  cases (axisOf σ i).2 <;> cases (axisOf τ (axisOf σ i).1).2 <;> simp
+
+theorem rotate_one (v : Fin 3 → R) : rotate 1 v = v := by
+  have h : ∀ i, axisOf 1 i = (i, false) := by decide +kernel
+  funext i; simp [rotate, h]
+
+/-- The symmetric group on the four diagonals as a group of bijections of `R³`. -/
+def rotateHom (R : Type*) [CommRing R] : Equiv.Perm (Fin 4) →* Equiv.Perm (Fin 3 → R) where
+  toFun σ := ⟨rotate σ, rotate σ⁻¹, fun v => by rw [← rotate_mul, inv_mul_cancel, rotate_one],
+    fun v => by rw [← rotate_mul, mul_inv_cancel, rotate_one]⟩
+  map_one' := Equiv.ext rotate_one
+  map_mul' σ τ := Equiv.ext (rotate_mul σ τ)
+
+theorem rotateHom_apply (σ : Equiv.Perm (Fin 4)) (v : Fin 3 → R) :
+    rotateHom R σ v = rotate σ v := rfl
+
+/-- The half turns about two axes and the turn that permutes the axes cyclically. -/
+def halfA : Equiv.Perm (Fin 4) := turnCycle 2 * turnCycle 2
+
+@[inherit_doc halfA] def halfB : Equiv.Perm (Fin 4) := turnCycle 0 * turnCycle 0
+
+@[inherit_doc halfA] def thirdTurn : Equiv.Perm (Fin 4) := Equiv.swap 0 2 * Equiv.swap 2 1
+
+theorem axisOf_gens :
+    (∀ i, axisOf halfA i = (![(0, true), (1, true), (2, false)] : Fin 3 → _) i) ∧
+    (∀ i, axisOf halfB i = (![(0, false), (1, true), (2, true)] : Fin 3 → _) i) ∧
+    (∀ i, axisOf thirdTurn i = (![(2, false), (0, false), (1, false)] : Fin 3 → _) i) ∧
+    ∀ i, axisOf (turnCycle 2) i = (![(1, true), (0, false), (2, false)] : Fin 3 → _) i := by
+  decide +kernel
+
+theorem even_word : ∀ σ : Equiv.Perm (Fin 4), Equiv.Perm.sign σ = 1 →
+    ∃ i j : Fin 2, ∃ k : Fin 3, σ = halfA ^ i.1 * halfB ^ j.1 * thirdTurn ^ k.1 := by
+  decide +kernel
+
+theorem all_word : ∀ σ : Equiv.Perm (Fin 4), ∃ i j : Fin 2, ∃ k : Fin 3, ∃ l : Fin 2,
+    σ = halfA ^ i.1 * halfB ^ j.1 * thirdTurn ^ k.1 * turnCycle 2 ^ l.1 := by
+  decide +kernel
+
+theorem sign_gens : Equiv.Perm.sign halfA = 1 ∧ Equiv.Perm.sign halfB = 1 ∧
+    Equiv.Perm.sign thirdTurn = 1 := by decide +kernel
+
+theorem eq_one_of_axisOf : ∀ σ : Equiv.Perm (Fin 4), (∀ i, axisOf σ i = (i, false)) → σ = 1 := by
+  decide +kernel
+
+/-- **The substitutions generate `A₄`, and `S₄` with the quarter turn.** An action of `S₄` on `R³`
+in which four permutations act by the two sign changes, the cyclic permutation and the quarter turn.
+The first three generate `A₄` and all four generate `S₄`; the action is faithful when `2 ≠ 0`. -/
+theorem substitutions_generate :
+    ∃ (φ : Equiv.Perm (Fin 4) →* Equiv.Perm (Fin 3 → R)) (a b c t : Equiv.Perm (Fin 4)),
+      (∀ v, φ a v = ![-v 0, -v 1, v 2]) ∧ (∀ v, φ b v = ![v 0, -v 1, -v 2]) ∧
+      (∀ v, φ c v = ![v 2, v 0, v 1]) ∧ (∀ v, φ t v = ![-v 1, v 0, v 2]) ∧
+      Subgroup.closure {a, b, c} = alternatingGroup (Fin 4) ∧
+      Subgroup.closure {a, b, c, t} = ⊤ ∧ ((2 : R) ≠ 0 → Function.Injective φ) := by
+  obtain ⟨ha, hb, hc, ht⟩ := axisOf_gens
+  refine ⟨rotateHom R, halfA, halfB, thirdTurn, turnCycle 2, fun v => ?_, fun v => ?_,
+    fun v => ?_, fun v => ?_,
+    le_antisymm ((Subgroup.closure_le _).2 ?_) fun σ hσ => ?_,
+    eq_top_iff.2 fun σ _ => ?_, fun h2 => (injective_iff_map_eq_one _).2 fun σ hσ => ?_⟩
+  · funext i; rw [rotateHom_apply, rotate, ha]; fin_cases i <;> simp
+  · funext i; rw [rotateHom_apply, rotate, hb]; fin_cases i <;> simp
+  · funext i; rw [rotateHom_apply, rotate, hc]; fin_cases i <;> simp
+  · funext i; rw [rotateHom_apply, rotate, ht]; fin_cases i <;> simp
+  · rintro σ (rfl | rfl | rfl)
+    exacts [Equiv.Perm.mem_alternatingGroup.2 sign_gens.1,
+      Equiv.Perm.mem_alternatingGroup.2 sign_gens.2.1,
+      Equiv.Perm.mem_alternatingGroup.2 sign_gens.2.2]
+  · obtain ⟨i, j, k, rfl⟩ := even_word σ (Equiv.Perm.mem_alternatingGroup.1 hσ)
+    have m : ∀ x ∈ ({halfA, halfB, thirdTurn} : Set _),
+        x ∈ Subgroup.closure ({halfA, halfB, thirdTurn} : Set _) :=
+      fun x hx => Subgroup.subset_closure hx
+    exact mul_mem (mul_mem (pow_mem (m halfA (by simp)) _) (pow_mem (m halfB (by simp)) _))
+      (pow_mem (m thirdTurn (by simp)) _)
+  · obtain ⟨i, j, k, l, rfl⟩ := all_word σ
+    have m : ∀ x ∈ ({halfA, halfB, thirdTurn, turnCycle 2} : Set _),
+        x ∈ Subgroup.closure ({halfA, halfB, thirdTurn, turnCycle 2} : Set _) :=
+      fun x hx => Subgroup.subset_closure hx
+    exact mul_mem (mul_mem (mul_mem (pow_mem (m halfA (by simp)) _) (pow_mem (m halfB (by simp)) _))
+      (pow_mem (m thirdTurn (by simp)) _)) (pow_mem (m (turnCycle 2) (by simp)) _)
+  · have key : ∀ i, axisOf σ i = (i, false) := fun i => by
+      have h := congrFun (DFunLike.congr_fun hσ (Pi.single i (1 : R))) i
+      rw [rotateHom_apply, Equiv.Perm.one_apply] at h
+      have h10 : (1 : R) ≠ 0 := fun h => h2 (by linear_combination 2 * h)
+      rw [Pi.single_eq_same, rotate] at h
+      by_cases hj : (axisOf σ i).1 = i
+      · rw [hj, Pi.single_eq_same] at h
+        cases hs : (axisOf σ i).2
+        · exact Prod.ext hj hs
+        · rw [hs, if_pos rfl] at h; exact absurd (by linear_combination -h) h2
+      · rw [Pi.single_eq_of_ne hj, neg_zero, ite_self] at h; exact absurd h.symm h10
+    exact eq_one_of_axisOf σ key
+
+/-- **The plane quartics with octahedral symmetry.** Part 1: the invariant quartic forms, and the
+group that the substitutions generate. Part 2:
+the partial derivatives of the forms `f_t`, and the three singular curves. Part 3: no line and no
+pair of lines is preserved. -/
+theorem octahedral_quartic_pencil :
+    ((∀ a : R, 2 * a = 0 → a = 0) → ∀ f : MvPolynomial (Fin 3) R, f.IsHomogeneous 4 →
+      ((scale ![-1, -1, 1] f = f ∧ scale ![1, -1, -1] f = f ∧ cyc f = f) ↔
+        ∃ a b : R, f = C a * (X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4) +
+          C b * (X 0 ^ 2 * X 1 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 2 ^ 2 * X 0 ^ 2)) ∧
+      (scale ![-1, -1, 1] f = f → scale ![1, -1, -1] f = f → cyc f = f → turnForm f = f)) ∧
+    (∃ (φ : Equiv.Perm (Fin 4) →* Equiv.Perm (Fin 3 → R)) (a b c t : Equiv.Perm (Fin 4)),
+      (∀ v, φ a v = ![-v 0, -v 1, v 2]) ∧ (∀ v, φ b v = ![v 0, -v 1, -v 2]) ∧
+      (∀ v, φ c v = ![v 2, v 0, v 1]) ∧ (∀ v, φ t v = ![-v 1, v 0, v 2]) ∧
+      Subgroup.closure {a, b, c} = alternatingGroup (Fin 4) ∧
+      Subgroup.closure {a, b, c, t} = ⊤ ∧ ((2 : R) ≠ 0 → Function.Injective φ)) ∧
+    ((∀ (t : R) (v : Fin 3 → R), (∀ i, eval v (pderiv i (pencil t)) = 0) →
+        ∀ i, 8 * ((t + 1) * (t + 2) * (t - 2) ^ 2) * v i ^ 7 = 0) ∧
+      (IsReduced R → ∀ t : R, IsUnit (2 : R) → IsUnit (t + 1) → IsUnit (t + 2) → IsUnit (t - 2) →
+        ∀ v : Fin 3 → R, (∀ i, eval v (pderiv i (pencil t)) = 0) → v = 0) ∧
+      (eval (fun _ => (1 : R)) (pencil (-1)) = 0 ∧
+        ∀ i, eval (fun _ => (1 : R)) (pderiv i (pencil (-1))) = 0) ∧
+      pencil (2 : R) = (X 0 ^ 2 + X 1 ^ 2 + X 2 ^ 2) ^ 2 ∧
+      pencil (-2 : R) = -((X 0 + X 1 + X 2) * (-X 0 + X 1 + X 2) * (X 0 - X 1 + X 2) *
+        (X 0 + X 1 - X 2))) ∧
+    ∀ v w : R × R × R, StablePair (fun u => (-u.2.1, u.1, u.2.2)) v w →
+      StablePair (fun u => (u.2.2, u.1, u.2.1)) v w → (2 : R) • v = 0 ∧ (2 : R) • w = 0 := by
+  have hd : ∀ (t : R) (v : Fin 3 → R), (∀ i, eval v (pderiv i (pencil t)) = 0) →
+      dq t (v 0) (v 1) (v 2) = 0 ∧ dq t (v 1) (v 2) (v 0) = 0 ∧ dq t (v 2) (v 0) (v 1) = 0 :=
+    fun t v h => by
+      obtain ⟨a, b, c⟩ := eval_pderiv_pencil t v
+      exact ⟨a ▸ h 0, b ▸ h 1, c ▸ h 2⟩
+  have inv : ∀ (a b : R) (f : MvPolynomial (Fin 3) R), f = C a * (X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4) +
+      C b * (X 0 ^ 2 * X 1 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 2 ^ 2 * X 0 ^ 2) →
+      (scale ![-1, -1, 1] f = f ∧ scale ![1, -1, -1] f = f ∧ cyc f = f) ∧ turnForm f = f := by
+    rintro a b f rfl
+    refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
+    · simp only [scale, map_add, map_mul, map_pow, bind₁_X_right, bind₁_C_right]
+      simp; ring
+    · simp only [scale, map_add, map_mul, map_pow, bind₁_X_right, bind₁_C_right]
+      simp; ring
+    · simp only [cyc, map_add, map_mul, map_pow, rename_X, rename_C]
+      rw [show finRotate 3 0 = 1 from by decide, show finRotate 3 1 = 2 from by decide,
+        show finRotate 3 2 = 0 from by decide]
+      ring
+    · simp only [turnForm, map_add, map_mul, map_pow, bind₁_X_right, bind₁_C_right]
+      simp; ring
+  refine ⟨fun h2 f hf => ?_, substitutions_generate, ⟨fun t v h i => ?_, fun _ t h2 h1 hp hm v h => ?_, ⟨?_, fun i => ?_⟩,
+    ?_, ?_⟩, fun v w h1 h2 => ⟨no_stable_pair h1 h2, no_stable_pair (w := v) ?_ ?_⟩⟩
+  · have form : scale ![-1, -1, 1] f = f → scale ![1, -1, -1] f = f → cyc f = f →
+        ∃ a b : R, f = C a * (X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4) +
+          C b * (X 0 ^ 2 * X 1 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 2 ^ 2 * X 0 ^ 2) := fun a b c =>
+      ⟨_, _, by rw [← fermat_eq, ← squares_eq]; exact invariant_quartic h2 hf a b c⟩
+    refine ⟨⟨fun ⟨a, b, c⟩ => form a b c, ?_⟩, fun a b c => ?_⟩
+    · rintro ⟨a, b, rfl⟩; exact (inv a b _ rfl).1
+    · obtain ⟨r, t, h⟩ := form a b c; exact (inv r t f h).2
+  · obtain ⟨a, b, c⟩ := hd t v h
+    fin_cases i
+    · exact singular_pow a b c
+    · exact singular_pow b c a
+    · exact singular_pow c a b
+  · obtain ⟨a, b, c⟩ := hd t v h
+    obtain ⟨x, y, z⟩ := smooth_of_isUnit h2 h1 hp hm a b c
+    funext i; fin_cases i <;> assumption
+  · simp [pencil]; (try ring)
+  · obtain ⟨a, b, c⟩ := eval_pderiv_pencil (-1 : R) fun _ => 1
+    fin_cases i
+    · exact a.trans singular_neg_one.2
+    · exact b.trans singular_neg_one.2
+    · exact c.trans singular_neg_one.2
+  · rw [pencil, show (C (2 : R) : MvPolynomial (Fin 3) R) = 2 from map_ofNat C 2]; ring
+  · rw [pencil, map_neg, show (C (2 : R) : MvPolynomial (Fin 3) R) = 2 from map_ofNat C 2]; ring
+  · rcases h1 with ⟨a, b⟩ | ⟨a, b⟩
+    exacts [.inl ⟨b, a⟩, .inr ⟨b, a⟩]
+  · rcases h2 with ⟨a, b⟩ | ⟨a, b⟩
+    exacts [.inl ⟨b, a⟩, .inr ⟨b, a⟩]
+
+end Statement
 
 end QOU.EightfoldWay.OctahedralQuartics

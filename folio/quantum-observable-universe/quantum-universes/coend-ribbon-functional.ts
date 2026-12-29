@@ -3,15 +3,16 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:coend-ribbon-functional",
   proofs: ["prf:coend-ribbon-functional"],
-  title: "The ribbon twist as a cocentral functional on the coend",
+  title: "The time operator as a cocentral functional on the coend",
   lean: {
-    ref: "qou:QOU.CoendRibbon.coend_ribbon_functional",
+    ref: "qou:QOU.CoendRibbon.coend_ribbon_functional_every_item",
     validation: "leanok",
   },
   tags: ["coend", "co-ribbon", "reconstruction", "twist", "framing", "post-transcription"],
   uses: ["def:quantum-universe", "def:quantum-universe-model", "prop:full-twist-twists", "prop:self-dual-loop-sign"],
   cites: ["majid1995", "lyubashenko1995", "kassel1995"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.CoendRibbon.coend_ribbon_functional_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21185." },
     {
       kind: "status",
       date: "2026-12-22",

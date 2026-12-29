@@ -10,9 +10,16 @@ export default example({
     "def:frobenius-pairing",
     "ex:rigid-monoidal-vect",
   ],
-  foreshadows: ["prop:braiding-induced-ordering", "ex:su2-characters-and-quantum-dimension"],
+  foreshadows: ["prop:haar-pairing-time", "ex:su2-characters-and-quantum-dimension"],
   cites: ["kassel1995"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Item (v) checks the three axioms time, frame, Haar (owner card tap 2026-12-29 10:16:52Z). The remark of 2026-12-28 on axiom 1 (well-founded order) concerns the former definition." },
+    {
+      kind: "status",
+      date: "2026-12-28",
+      body:
+        "Supersedes the 2026-09-15 note (owner card 2026-12-28 05:25:45Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgFij4krhTkf63Xnby8Q8863, option \"Fix the note, close the bean\"; bean qou-w14g). Axiom 1 asks only for a well-founded order on braid words, which prop:braiding-induced-ordering gives for any braiding, the flip included, so the example at q = 1 meets all four axioms, as item (v) says; prf:quantum-universe-exists and its Lean QOU.QuantumUniverse.exists_with_nontrivial use the flip too. Non-symmetry matters only on states. No Lean witness with a non-symmetric braiding is built; the owner chose not to pursue one here.",
+    },
     {
       kind: "status",
       date: "2026-11-28",

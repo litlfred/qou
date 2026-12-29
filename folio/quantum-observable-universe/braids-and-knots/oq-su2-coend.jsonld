@@ -27,7 +27,7 @@
     "frt",
     "bialgebra"
   ],
-  "leanRef": "qou:Coproduct.coendEquiv_comul",
+  "leanRef": "qou:Coproduct.oq_su2_coend",
   "text": "oq-su2-coend.md",
   "provenance": "authored"
 }

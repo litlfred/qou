@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:borel-partial-resolution",
   title:
-    "Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions",
+    "Borel's theorem gives the $K$-group ranks of the Bring-natural fields, not the sharpness of the depth correspondence",
   lean: {
     ref: "qou:QOU.AppendixSurreals.BorelPartialResolution.borel_partial_resolution_kGroups",
     validation: "not_checked",

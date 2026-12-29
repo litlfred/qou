@@ -72,4 +72,31 @@ theorem omega_one_karoubi {X : C} (f : X ⟶ A ⊗ A) :
   · simpa [p, Category.assoc] using kerIdem_comp μ _ hs
   · simpa [p, Category.assoc] using comp_eq_zero_iff μ _ hs f
 
+include hunit in
+/-- **Every item of `prop:universal-calculus-karoubi`.** Let `σ = λ⁻¹ ≫ (η ▷ A)` and `p = 𝟙 - μ ≫ σ`. Then `σ` is a section of `μ`, `p` is
+idempotent, `p ≫ μ = 0`, and `f ≫ μ = 0` exactly when `f ≫ p = f`. So `(A ⊗ A, p)` is an object `Ω` of the Karoubi envelope, and for every
+`X` the morphisms `X ⟶ Ω` there are the morphisms `X ⟶ A ⊗ A` killed by `μ`, naturally in `X`. -/
+theorem universal_calculus_karoubi_every_item :
+    let σ := (λ_ A).inv ≫ η ▷ A
+    let p := 𝟙 (A ⊗ A) - μ ≫ σ
+    σ ≫ μ = 𝟙 A ∧ p ≫ p = p ∧ p ≫ μ = 0 ∧ (∀ {X : C} (f : X ⟶ A ⊗ A), f ≫ μ = 0 ↔ f ≫ p = f) ∧
+    ∃ Ω : Karoubi C, Ω.X = (A ⊗ A) ∧ HEq Ω.p p ∧ ∃ i : Ω ⟶ (toKaroubi C).obj (A ⊗ A), i ≫ (toKaroubi C).map μ = 0 ∧
+      ∀ (X : C) (f : X ⟶ A ⊗ A), f ≫ μ = 0 → ∃! g : (toKaroubi C).obj X ⟶ Ω, g ≫ i = (toKaroubi C).map f := by
+  intro σ p
+  have hs : σ ≫ μ = 𝟙 A := unit_section η μ hunit
+  refine ⟨hs, kerIdem_idem μ σ hs, kerIdem_comp μ σ hs, fun f => comp_eq_zero_iff μ σ hs f, kerKaroubi μ σ hs, rfl, HEq.rfl,
+    ⟨p, ?_⟩, ?_, fun X f hf => ?_⟩
+  · change p ≫ p ≫ 𝟙 _ = p
+    rw [Category.comp_id]; exact kerIdem_idem μ σ hs
+  · ext; exact kerIdem_comp μ σ hs
+  · have hf' : f ≫ p = f := (comp_eq_zero_iff μ σ hs f).1 hf
+    refine ⟨⟨f, ?_⟩, ?_, fun g hg => ?_⟩
+    · change 𝟙 _ ≫ f ≫ p = f
+      rw [Category.id_comp, hf']
+    · ext; exact hf'
+    · ext
+      have h1 : g.f ≫ p = f := congrArg Karoubi.Hom.f hg
+      have h2 : 𝟙 _ ≫ g.f ≫ p = g.f := g.comm
+      rw [← h2, Category.id_comp]; exact h1
+
 end QOU.DynamicsOfTheVacuum.OmegaOne

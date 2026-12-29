@@ -1,5 +1,8 @@
 import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm.SmulRightSmulEq
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `KZForm`, step 10 of 13: `continuousOn_kzTerm`
 
@@ -35,7 +38,12 @@ lemma continuousOn_kzTerm (Ω : Fin n → Fin n → A) (κ : ℂ) (a b : Fin n) 
         (kzCoeff' κ z a b).im • (Complex.I • pairDiff a b).smulRight (kzLOf Ω a b) :=
     funext fun z => smulRight_smul_eq _ _ _
   rw [hfun]
-  exact ((Complex.continuous_re.comp_continuousOn hg).smul continuousOn_const).add
-    ((Complex.continuous_im.comp_continuousOn hg).smul continuousOn_const)
+  have hc1 : ContinuousOn (fun _ : Fin n → ℂ => (pairDiff a b).smulRight (kzLOf Ω a b))
+      (confSet n) := continuousOn_const
+  have hc2 : ContinuousOn
+      (fun _ : Fin n → ℂ => (Complex.I • pairDiff a b).smulRight (kzLOf Ω a b))
+      (confSet n) := continuousOn_const
+  exact ((Complex.continuous_re.comp_continuousOn hg).smul hc1).add
+    ((Complex.continuous_im.comp_continuousOn hg).smul hc2)
 
 end KZHolonomy

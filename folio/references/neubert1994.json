@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "neubert1994",
+  "type": "article-journal",
+  "title": "Heavy quark symmetry",
+  "author": [
+    {
+      "family": "Neubert",
+      "given": "Matthias"
+    }
+  ],
+  "container-title": "Physics Reports",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "volume": "245",
+  "page": "259-396",
+  "DOI": "10.1016/0370-1573(94)90091-4",
+  "URL": "https://doi.org/10.1016/0370-1573(94)90091-4",
+  "note": "verified 2026-12-27 on the arXiv API record hep-ph/9306320 (title, author, journal reference Phys. Rept. 245:259-396, 1994, DOI)."
+}

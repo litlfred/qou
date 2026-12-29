@@ -32,6 +32,8 @@ theorem compare_proj : compare k a h ≫ (TopCat.chains k).map (proj a h) =
       classifyingSpace.map π.ker.subtype := (toTop.map_comp _ _).symm
   rw [reassoc_of% classifyingSpace.compare_naturality (k := k) π.ker.subtype, compare]
   simp only [Category.assoc, ← Functor.map_comp]
-  rw [e₁, reassoc_of% e₂]
+  rw [e₁, ← e₂]
+  exact congrArg (classifyingSpace.compare k π.ker ≫ ·) (((chains k).map_comp _ _).symm.trans
+    (congrArg (chains k).map (Category.assoc _ _ _).symm))
 
 end TopCat.coneCover

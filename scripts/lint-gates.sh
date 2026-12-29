@@ -67,7 +67,7 @@ cd "$ROOT" || exit 0
 
 BASELINE="$ROOT/scripts/lint-baseline.json"
 PAPER_LEAN="folio/quantum-observable-universe/lean"
-LEAN_LIBS=(MathlibExt QCalculus TwistedFrobeniusHopf ToricConicOpt CompactQuantumMetrics HeckeTemperleyLieb BraidKnotOctonion)
+mapfile -t LEAN_LIBS < <(python3 "$ROOT/scripts/lib/qou_lean_libs.py" | grep -vx QOU)  # read from the lakefile
 ACTIONLINT_MIN="1.7.12"
 TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry term-links lean-callouts internal-refs block-layout lean-refs lean-kg references-bib)
 

@@ -176,8 +176,10 @@ theorem exists_aut (hg : genus k E = 3) (h : IsQuartic k t x y) {x' y' : E}
     obtain ⟨-, -, -, -, -, h4⟩ := canonical hg' (isQuartic_rebase h)
     refine (eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) (quarticPoly_monic _ _)
       (minpoly.dvd _ _ hq) ?_).symm
-    rw [quarticPoly_natDegree, ← h4, ← IntermediateField.adjoin.finrank hint, htop,
-      IntermediateField.finrank_top']
+    rw [quarticPoly_natDegree, ← h4]
+    exact (((congrArg (fun S : IntermediateField (RatFunc k) (Rebase k E x) =>
+      Module.finrank (RatFunc k) S) htop).trans IntermediateField.finrank_top').symm.trans
+        (IntermediateField.adjoin.finrank hint)).le
   haveI : Fact (Transcendental k x) := ⟨h.trans⟩
   haveI : Fact (Transcendental k x') := ⟨h'.trans⟩
   obtain ⟨pb, hpb, hm⟩ := key h
@@ -471,11 +473,11 @@ theorem weierstrass_orbit (hg : genus k E = 3) (h : IsQuartic k t x y) (ht0 : t 
             linear_combination (a ^ 2 + b ^ 2 + 1) * t3 + t2 -
               (P (p 0) ^ 2 + P (p 1) ^ 2 + P (p 2) ^ 2) * c1 + 2 * c2
           exact (mul_eq_zero.1 t4).resolve_left two_ne_zero
-        · simp only [Equiv.Perm.mul_apply, Equiv.Perm.apply_inv_self]
+        · simp only [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
           have := congrArg (· ^ 2) e₀
           simp only [mul_pow, div_pow, hs, one_mul] at this
           rwa [div_eq_div_iff (pow_ne_zero 2 (hP0 _)) (pow_ne_zero 2 (hP0 _))] at this
-        · simp only [Equiv.Perm.mul_apply, Equiv.Perm.apply_inv_self]
+        · simp only [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
           have := congrArg (· ^ 2) e₁
           simp only [mul_pow, div_pow, hs, one_mul] at this
           rwa [div_eq_div_iff (pow_ne_zero 2 (hP0 _)) (pow_ne_zero 2 (hP0 _))] at this

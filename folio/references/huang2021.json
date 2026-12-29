@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "huang2021",
+  "type": "article-journal",
+  "title": "Precise values of running quark and lepton masses in the standard model",
+  "author": [
+    {
+      "family": "Huang",
+      "given": "Guo-yuan"
+    },
+    {
+      "family": "Zhou",
+      "given": "Shun"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "103",
+  "page": "016010",
+  "DOI": "10.1103/PhysRevD.103.016010",
+  "URL": "https://doi.org/10.1103/PhysRevD.103.016010",
+  "note": "verified 2026-12-27 on the arXiv API record 2009.04851 (title, authors, journal reference Phys. Rev. D 103, 016010 (2021), DOI)."
+}

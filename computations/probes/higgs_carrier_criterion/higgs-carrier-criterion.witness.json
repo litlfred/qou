@@ -1,4 +1,5 @@
 {
+ "scriptFile": "higgs_carrier_criterion_probe.py",
  "assertions": [
   {
    "name": "expsum_4_1",

@@ -245,7 +245,6 @@ theorem ptr_two_flip (hτP : IsNormalised P τ) (e : E →ₐ[k] B) :
     ptr τ (two aux (phys.comp e) P) = 1 := by
   have key : ∀ s : E ⊗[k] E, ptr τ (two aux (phys.comp e) s) = e (ptr τ s) := fun s => by
     induction s with
-    | zero => simp
     | add s s' hs hs' => simp only [map_add, hs, hs']
     | tmul x y => simp
   rw [key, hτP, map_one]
@@ -253,7 +252,6 @@ theorem ptr_two_flip (hτP : IsNormalised P τ) (e : E →ₐ[k] B) :
 theorem ptr_two_cyclic (hτ : ∀ x y, τ (x * y) = τ (y * x)) (x : E) (X : E ⊗[k] B) :
     ptr τ (aux x * X) = ptr τ (X * aux x) := by
   induction X with
-  | zero => simp
   | add X Y hX hY => simp only [mul_add, add_mul, map_add, hX, hY]
   | tmul y b => simp [hτ x y]
 

@@ -588,14 +588,9 @@ def main() -> None:
             ribbon_arm = sd_arms_raw["stage3_wave15_ribbon_framed_ad"]
             ribbon_j = sd_arms_json["stage3_wave15_ribbon_framed_ad"]
 
-            wb.add_assertion(
-                "zero_fitted_parameters_and_no_arm_selection",
-                "0",
-                "0",
-                "0",
-                "fitted_parameters",
-                "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)",
-            )
+            # fitted_parameters = 0 and selected = none are recorded as
+            # parameters above. They were also asserted as "0" == "0", which
+            # checks nothing (bean qou-26f2), so that assertion is dropped.
             wb.add_assertion(
                 "stage_t2_sympy_identities_exact",
                 "0"

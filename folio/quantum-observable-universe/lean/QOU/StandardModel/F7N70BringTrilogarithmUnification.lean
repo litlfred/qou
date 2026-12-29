@@ -73,7 +73,7 @@ kernel on `Σ₄` (`N70`) and the microscopic dynamical identification `Δ = Δ_
 explicitly isolated as open analytic frontiers.
 
 -- Ref: [bring1786] E. S. Bring (1786); F. Klein (1884), Bring's genus-4 S_5 algebraic curve.
--- Ref: [faddeev-kashaev1994] L. D. Faddeev & R. M. Kashaev, Mod. Phys. Lett. A 9 (1994) 427–434.
+-- Ref: [faddeev_kashaev1994] L. D. Faddeev & R. M. Kashaev, Mod. Phys. Lett. A 9 (1994) 427–434.
 -- Ref: [woronowicz1987-twisted-su2] S. L. Woronowicz, Publ. RIMS Kyoto Univ. 23 (1987) 117–181.
 -- Ref: [codata2022] E. Tiesinga et al., CODATA 2022 Recommended Values (NIST / RMP 2024).
 -/

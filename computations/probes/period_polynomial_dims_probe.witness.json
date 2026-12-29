@@ -1,4 +1,5 @@
 {
+  "scriptFile": "period_polynomial_dims_probe.py",
   "probe": "period_polynomial_dims",
   "arithmetic": "exact (sympy)",
   "rows": [

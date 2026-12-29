@@ -1,4 +1,5 @@
 {
+ "scriptFile": "s5xc2_gassmann_probe.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "finite group theory; never reads q0",
  "group": "S5 x C2",

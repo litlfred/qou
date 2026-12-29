@@ -21,7 +21,7 @@ The Bring's surface constraints take the following form in color tube coordinate
 Substituting into $z = S/D$ (equation [$z = S/D$](#eq:z-from-SD)) yields $z(\chi_\zeta(c) - z) = p_1(c) + 4z$, which rearranges to
 
 ```tex
-\begin{equation}\label{eq:spacetime-recovery}
+\begin{equation}\label{eq:weak-ratio-recovery}
   z^2 - (\chi_\zeta(c) - 4)z + p_1(c) =  0.
 \end{equation}
 ```
@@ -64,7 +64,7 @@ Transported to the resolvents $w_k$ via $c_k = w_k - z$ (with $(\sigma, c_r, c_g
 
 | tube-chart equation | spectral form |
 |---|---|
-| [weak-ratio recovery](#eq:spacetime-recovery) | $S - zD = 0$, i.e. $z = S/D$ |
+| [weak-ratio recovery](#eq:weak-ratio-recovery) | $S - zD = 0$, i.e. $z = S/D$ |
 | [shifted quadric](#eq:shifted-quadric) | $H_2(w) = w_1w_4 + w_2w_3 = 0$ |
 | [shifted cubic](#eq:shifted-cubic) | $H_3(w) = w_1^2w_3 + w_2^2w_1 + w_4^2w_2 + w_3^2w_4 = 0$ |
 

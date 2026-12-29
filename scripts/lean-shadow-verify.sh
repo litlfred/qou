@@ -96,7 +96,7 @@ if pgrep -f 'lake build' >/dev/null 2>&1; then
   echo "  finish, or pass OLEANS=<dir> explicitly." >&2
 fi
 QOU_LIBS=()
-for _lb in QOU MathlibExt QCalculus TwistedFrobeniusHopf ToricConicOpt CompactQuantumMetrics HeckeTemperleyLieb BraidKnotOctonion; do
+for _lb in $(python3 "$(dirname "$0")/lib/qou_lean_libs.py"); do  # read from the lakefile
   [ -d "$PKG/$_lb" ] && QOU_LIBS+=("$_lb")
 done
 [ "${#QOU_LIBS[@]}" -gt 0 ] || QOU_LIBS=("QOU")

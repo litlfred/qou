@@ -10,4 +10,6 @@ export default proof({
   cites: [
     "khovanovlauda2009",
   ],
+  citedSteps: [{ cite: "khovanovlauda2009" }],
+  lean: { ref: "qou:QOU.BraidKnotOctonion.KLRInductionCharacter.cemetery_group_modules_every_item" },
 });

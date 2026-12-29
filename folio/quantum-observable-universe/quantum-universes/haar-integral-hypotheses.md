@@ -1,4 +1,4 @@
-The [definition of a quantum universe](#def:quantum-universe) takes the Haar integral $\int_A \colon A \to \mathbf{1}$ as part of the data. Nothing in the other axioms produces one. Before transcription there is no ground ring in which to ask whether a functional is normalised or invariant, so its existence is a hypothesis.
+The [definition of a quantum universe](#def:quantum-universe) takes the Haar integral $\int \colon A \to \mathbf{1}$ as part of the data. Nothing in the other axioms [produces one](#rem:axiom-independence). Before transcription there is no ground ring in which to ask whether a functional is normalised or invariant, so its existence is a hypothesis.
 
 After transcription the question becomes classical. Let $A$ be a Hopf algebra over a field $k$.
 
@@ -7,4 +7,4 @@ After transcription the question becomes classical. Let $A$ be a Hopf algebra ov
 - For the deformed coordinate Hopf algebras constructed in the next chapter, away from roots of unity of the deformation parameter, $A$ is cosemisimple and the Haar functional exists \cite{klimyk-schmudgen1997}.
 - At a root of unity, the deformed coordinate algebra ceases to be cosemisimple: its comodules include non-split extensions, so there is no normalised Haar integral, and the projection onto the trivial summand is undefined.
 
-So the Haar integral, and the convolution action $\mathrm{act}_X$ built from it, are available away from roots of unity after transcription and fail at roots of unity. Statements that use $\int_A$ carry this hypothesis. The [closed-diagram coinvariance](#cor:closed-diagram-frame-coinvariant) does not use it.
+So the Haar integral, and the convolution action $\mathrm{act}_X$ built from it, are available away from roots of unity after transcription and fail at roots of unity. Statements that use $\int$ carry this hypothesis. The conditions that tie the integral to time, once it exists, [hold for the deformed algebras over every commutative ring](#prop:haar-pairing-time). The [closed-diagram coinvariance](#cor:closed-diagram-frame-coinvariant) does not use it.
