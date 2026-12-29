@@ -6370,6 +6370,7 @@ import QOU.StandardModel.ChandrasekharLimitAndPolytropeStabilityBridge
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.ChargeFromStrandLabels
 import QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales
+import QOU.StandardModel.ChargedLoopShift
 import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.ChiralFermionBraidWords
@@ -16830,6 +16831,7 @@ import QOU.Transcendental.StandardModel.AlphaEmFormBIsZeroDefectFormC
 import QOU.Transcendental.StandardModel.AlphaEmFormBQedTwoLoopComparison
 import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
 import QOU.Transcendental.StandardModel.AnomalousMomentIntegral
+import QOU.Transcendental.StandardModel.ChargedLoopBound
 import QOU.Transcendental.StandardModel.ComptonHelicityAngular
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal
