@@ -1970,6 +1970,7 @@ import MathlibExt.TannakaEquivalence
 import MathlibExt.TannakaKrein
 import MathlibExt.TannakaMonoidal
 import MathlibExt.TannakaUniversal
+import MathlibExt.VolumeFormAction
 import MathlibExt.VolumeFormRing
 import MathlibExt.TapeBlocks
 import MathlibExt.TauRhoHodgeLiftInterface
