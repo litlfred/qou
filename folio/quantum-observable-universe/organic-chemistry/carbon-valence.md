@@ -8,12 +8,12 @@ $$
   \underbrace{e^- \oplus e^- \oplus e^- \oplus e^-}_{\text{residual } R,  |R| = 4}.
 $$
 
-The second shell has capacity $2 \cdot 2^2 = 8$, so the residual sub-link $R$ occupies exactly half the available linking sites: $|R| / 2n^2 = 4/8 = 1/2$.
+The second shell ($n = 2$) has capacity $2 \cdot 2^2 = 8$, so the residual sub-link $R$ occupies exactly half the available linking sites: $|R| / 2n^2 = 4/8 = 1/2$.
 
-This **half-filling** makes carbon unique among the light elements:
+This **half-filling** sets carbon apart among the light elements:
 
-1. **Maximal bonding capacity**: 4 open linking sites. More than any other period-2 element.
+1. **Maximal bonding capacity**: 4 open linking sites, more than any other period-2 element.
 2. **Symmetric energy landscape**: adding an electron word and removing one cost comparable :refterm[crossing energy]{#crossing-energy}. Carbon shares electrons via covalent bonds.
-3. **Chain-forming ability**: with 4 sites, carbon can bond to two neighbours while retaining 2 sites for branching. This is the topological origin of organic chemistry's combinatorial richness.
+3. **Chain-forming ability**: with 4 sites, carbon can bond to two neighbours while retaining 2 sites for branching. This is the topological source of the many carbon skeletons of organic chemistry.
 
 The residual linking number $\lambda(R) = 4$ places carbon in the middle of the metallic character spectrum. It is maximally covalent, sitting between the metallic and the inert extremes.

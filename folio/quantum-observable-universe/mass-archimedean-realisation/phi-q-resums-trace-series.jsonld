@@ -12,10 +12,12 @@
   ],
   "label": "rem:phi-q-resums-trace-series",
   "kind": "remark",
-  "title": "$\\Phi_q$ resums an infinite series of Markov traces",
+  "title": "The q-dilogarithm resums a series in one Markov trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-six-term-mass-expression",
-    "papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification"
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation",
+    "papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification",
+    "papers/quantum-observable-universe/blocks/prop-symmetric-dilogarithm-log-product"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-six-term-mass-expression",
   "tags": [

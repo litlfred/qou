@@ -24,7 +24,7 @@
     "ring-first",
     "lamb-shift"
   ],
-  "leanRef": "qou:QOU.StandardModel.PhotonModeNorm.two_omega_vacuum_variance",
+  "leanRef": "qou:QOU.StandardModel.PhotonModeNorm.photon_mode_norm",
   "text": "photon-mode-norm.md",
   "provenance": "authored"
 }

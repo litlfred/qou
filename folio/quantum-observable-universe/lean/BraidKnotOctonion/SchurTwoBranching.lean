@@ -198,7 +198,7 @@ theorem y_lambda_recipe (q qi : R) (hqi : q * qi = 1) (hq2 : GenericUnits q) (n 
       = (1 + q ^ 2) ^ (n + 1)) ∧
     ∀ ν : YoungDiagram, 0 < ν.rowLen 2 →
       QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) ν = 0 := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have e : 1 + q ^ 2 = q * (q + qi) := by linear_combination -hqi
   refine ⟨fun T x => ?_, ?_, fun ν h => ?_⟩
   · rw [markov_trace_eq_sum_schur q qi hqi hq2 T n x]

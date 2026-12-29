@@ -55,6 +55,56 @@
    "block_id": "conj-sec-011-01",
    "block_iri": "library/equations-aux-q-differences/blocks/conj-sec-011-01",
    "claim_id": "equations-aux-q-differences#conjecture:5.3"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "4.12",
+   "name": "Growth of the q-Borel transform of the square",
+   "claim_id": "equations-aux-q-differences#remark:4.12",
+   "statement": "The q-Borel transform of the square of the q-Euler series is meromorphic on the complex plane, with simple poles at the non-negative powers of q and q-exponential growth of order exactly two away from them.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-010-43-sommations-de-borel-laplace-q-analogues.md",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/TwoLevelSummation/Growth.lean:borel_square_growth"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Order exactly two means order two and no smaller positive order. The lower bound uses the residues at the poles instead of the entire function P of the source.",
+   "lean_updated": "2026-12-27 qou-dv13 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.13",
+   "name": "Summability of the square at the levels 1 and 1/2",
+   "claim_id": "equations-aux-q-differences#theorem:4.13",
+   "statement": "The operator of the square of the q-Euler series factors as (x s - 1)(x^2 s - 1), where s is the q-shift, and the series is (1, 1/2)-summable: its q-Borel transform followed by two Laplace transforms with base the square root of q gives a solution with the series as asymptotic expansion.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-010-43-sommations-de-borel-laplace-q-analogues.md",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/TwoLevelSummation/Summable.lean:square_summable_spiral",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/TwoLevelSummation/Summable/SquareSummableRay.lean:square_summable_ray",
+    "folio/quantum-observable-universe/lean/MathlibExt/EulerSeriesSquare.lean:operator_factor"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "The path must miss the poles: the argument of the ray is not a multiple of pi, and neither the start c of the spiral is a power of p nor its square an odd power of p, where q = p^2.",
+   "lean_updated": "2026-12-27 qou-dv13 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   }
  ]
 }

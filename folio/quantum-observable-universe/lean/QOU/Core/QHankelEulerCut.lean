@@ -135,7 +135,7 @@ theorem sum_Ico_abs_le_two_mul {Q : K} (hU : ∀ x : K, 0 < x → IsUnit x) (hQ0
   induction m with
   | zero => simp [Nat.max_zero]
   | succ m ih =>
-    rcases le_or_lt (m + 1) n with h | h
+    rcases le_or_gt (m + 1) n with h | h
     · rw [Finset.Ico_eq_empty_of_le h, Finset.sum_empty, max_eq_left h]; ring_nf; rfl
     · have hnm : n ≤ m := by omega
       rw [Finset.sum_Ico_succ_top hnm, max_eq_right h.le]

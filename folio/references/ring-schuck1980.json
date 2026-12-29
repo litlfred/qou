@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ring-schuck1980",
+  "type": "book",
+  "title": "The Nuclear Many-Body Problem",
+  "author": [
+    {
+      "family": "Ring",
+      "given": "Peter"
+    },
+    {
+      "family": "Schuck",
+      "given": "Peter"
+    }
+  ],
+  "publisher": "Springer-Verlag",
+  "publisher-place": "New York; Berlin; Heidelberg",
+  "collection-title": "Texts and Monographs in Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "number-of-pages": "xvii+716",
+  "ISBN": "3-540-09820-8",
+  "URL": "https://ci.nii.ac.jp/ncid/BA0058942X",
+  "note": "verified 2026-12-27 on the CiNii Books record BA0058942X (title, authors, series, Springer-Verlag, 1980, xvii+716 pp., ISBN)."
+}

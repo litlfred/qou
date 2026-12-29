@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Quantum ideal gas law",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-site-count-power-law",
     "papers/quantum-observable-universe/blocks/def-quantum-pressure",
     "papers/quantum-observable-universe/blocks/def-quantum-volume",
     "papers/quantum-observable-universe/blocks/rem-noether-theorem-callout"

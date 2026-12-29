@@ -12,10 +12,10 @@
   ],
   "label": "rem:frobenius-codim-universal-interpretation",
   "kind": "remark",
-  "title": "Physical content: the tower residual as $\\tau(C_{\\dim_q})$",
+  "title": "What the co-dimension trace $\\tau(C_{\\dim_q})$ says",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-frobenius-codim-universal",
-    "papers/quantum-observable-universe/blocks/conj-partition-sum-proton-residual",
+    "papers/quantum-observable-universe/blocks/prop-proton-residual-not-partition-sum",
     "papers/quantum-observable-universe/blocks/def-quantum-universe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-frobenius-codim-universal",

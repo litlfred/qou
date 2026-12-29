@@ -85,9 +85,9 @@ theorem N_sub_N (s t : Finset (ℕ × ℕ)) (h : s.card = t.card) (k : ℕ) :
     rw [inter_comm] at h2
     omega
   have es : (N s : ℤ) = ∑ c ∈ s ∩ t, (val c : ℤ) + ∑ c ∈ s \ t, (val c : ℤ) := by
-    rw [N, Nat.cast_sum]; exact (sum_inter_add_sum_diff s t _).symm
+    rw [N, Nat.cast_sum]; exact (Finset.sum_inter_add_sum_sdiff s t _).symm
   have et : (N t : ℤ) = ∑ c ∈ s ∩ t, (val c : ℤ) + ∑ c ∈ t \ s, (val c : ℤ) := by
-    rw [N, Nat.cast_sum, inter_comm]; exact (sum_inter_add_sum_diff t s _).symm
+    rw [N, Nat.cast_sum, inter_comm]; exact (Finset.sum_inter_add_sum_sdiff t s _).symm
   rw [es, et, sum_sub_distrib, sum_sub_distrib, sum_const, sum_const, hst]
   ring
 

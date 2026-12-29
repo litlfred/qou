@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-left-right-one-coupling",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:left-right-one-coupling",
+  "kind": "proof",
+  "title": "Proof that one more symmetry leaves one coupling in the left--right stage",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling",
+    "papers/quantum-observable-universe/blocks/prop-one-more-strand-symmetry"
+  ],
+  "text": "left-right-one-coupling-proof.md",
+  "provenance": "authored"
+}

@@ -15,8 +15,9 @@
   "title": "In the Habiro evaluation, the transient parts of the jet integrand are traceless",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
+    "papers/quantum-observable-universe/blocks/thm-knot-cyclotomic-expansion",
     "papers/quantum-observable-universe/blocks/rem-descended-level-zero-commutative-model",
-    "papers/quantum-observable-universe/blocks/prf-topological-mass",
+    "papers/quantum-observable-universe/blocks/prop-topological-mass-archimedean-bound",
     "papers/quantum-observable-universe/blocks/ident-mass-endomorphism-tower",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],
@@ -34,7 +35,7 @@
     "level-counting",
     "audit"
   ],
-  "leanRef": "qou:QOU.Descent.HabiroTransient.even_regular_sum_eq_zero",
+  "leanRef": "qou:QOU.Descent.HabiroTransient.habiro_transients",
   "text": "descended-level-zero.md",
   "provenance": "authored"
 }

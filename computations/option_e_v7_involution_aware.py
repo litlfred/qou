@@ -22,7 +22,7 @@ that's the structural answer to the cheat-sheet's "2% mirror" claim.
 
 Refs:
   binding_depth_stratified_selfconj.py — self-conjugate restriction
-  prop:plancherel-term-7-formulation
+  `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
   notation-collisions.md (Wenzl bridge: y_λ = w_λ on self-conj stratum)
 
 Output: option-e-v7-involution-aware.witness.json

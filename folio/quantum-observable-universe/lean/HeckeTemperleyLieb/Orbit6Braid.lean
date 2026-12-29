@@ -130,6 +130,7 @@ noncomputable def genB : Matrix (Fin 6) (Fin 6) ℝ :=
     | 5, 5 => c - a₁
     | _, _ => 0
 
+set_option maxHeartbeats 6400000 in
 /-- **The size-`6` orbit braid identity (Yang–Baxter).**
 
 `ρ(σ_i) ρ(σ_{i+1}) ρ(σ_i) = ρ(σ_{i+1}) ρ(σ_i) ρ(σ_{i+1})` on a generic

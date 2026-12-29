@@ -54,7 +54,7 @@ theorem complexMGF_eq_exp_ser [IsProbabilityMeasure μ]
   rw [tendsto_nhdsWithin_iff] at hx_tendsto ⊢
   constructor
   · have := (Complex.continuous_ofReal.tendsto 0).comp hx_tendsto.1
-    simpa using this
+    exact this
   · simpa using hx_tendsto.2
 
 

@@ -76,10 +76,10 @@ See [Table 6](#tbl:w-boson-mass-discrepancy-table6-data).
 
 Four patterns are tested against the forward prediction:
 
-**1. Collision type (W boson): strongest signal.** Match.
-**2. Decay channel (Higgs): suggestive but noisy.** Not statistically significant.
-**3. Detector $B$-field: no signal.** Consistent with prediction.
-**4. Collision energy $\sqrt{s}$: no signal.** Consistent with Higgs threshold production.
+1. **Collision type (W boson): strongest signal.** Match.
+2. **Decay channel (Higgs): suggestive but noisy.** Not statistically significant.
+3. **Detector $B$-field: no signal.** Consistent with prediction.
+4. **Collision energy $\sqrt{s}$: no signal.** Consistent with Higgs threshold production.
 
 **Summary**
 

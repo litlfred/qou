@@ -7,28 +7,20 @@ import Mathlib.Tactic
 
 
 /-!
-# QOU.Torsion.topological_mass — Topological decomposition of mass
+# The trace value under an idempotent splitting
 
-The mass m(γ) of a closed cycle γ : 𝟙 → A decomposes via the descent
-projection τₙ into descended and transient contributions:
+An idempotent `τ` splits an element as `τ x + (x - τ x)`, and a trace splits with it
+(`idempotent_gives_mass_decomposition`). After a norm this gives an upper bound (`mass_upper_bound`), and
+an equality when both values are non-negative reals (`mass_decomposition_exact`). Here `categoricalMass`
+is the norm of a trace value. It is not the mass of `def:mass-identity`, which is a value of the
+Frobenius form and an element of the ground ring.
 
-  m(γ) = ‖tr_desc(γ)‖ + Σᵢ ‖tr_trans(γ, pᵢ)‖
-
-where the first term is the trace restricted to 𝒜^desc (the baseline
-drag from the Frobenius–Hopf structure) and each summand extracts the
-transient contribution localised at the i-th blow-up centre.
-
-This is a categorical statement: the decomposition follows from the
-idempotent splitting of End_𝒞(A_{n+1}) and the linearity of the trace.
+How the mass itself splits along the brane tower, and why traces do not compute it, is
+`prop:topological-mass`, proved in `MathlibExt/AugmentedMassSplit.lean`.
 
 ## References
 
 - [leitner2026] §3 Lifting and Descent
-
-**Ground ring**: `ℝ` (geometric/analytic realisation).
-Uses ℝ-specific analysis (trig, norms, real powers).
-NOT part of the formal proof chain.
-See `GroundRingAnnotations.lean`.
 -/
 
 namespace QOU.Torsion
@@ -37,7 +29,7 @@ variable {R : Type*} [NormedCommRing R]
 
 /-! ## Mass decomposition via idempotent splitting -/
 
-/-- The categorical mass of a cycle, defined as ‖tr((λ ⊗ id) ∘ Δ ∘ γ)‖. -/
+/-- The norm of a trace value. -/
 noncomputable def categoricalMass (traceValue : R) : ℝ :=
   ‖traceValue‖
 
@@ -55,17 +47,8 @@ structure MassDecomposition (R : Type*) [NormedCommRing R] where
       as τ(x) + (x - τ(x)), so tr(x) = tr(τ(x)) + tr(x - τ(x)). -/
   decomposition : totalTrace = descendedTrace + transientTrace
 
-/-- **Topological Decomposition of Mass** (trace-level):
-
-    From the algebraic decomposition `tr = tr_desc + tr_trans`,
-    the mass decomposes as:
-    `m(γ) = ‖tr_desc + tr_trans‖`
-
-    The triangle inequality gives:
-    `m(γ) ≤ ‖tr_desc‖ + ‖tr_trans‖`
-
-    This is always valid. Equality holds when the descended and transient
-    components are "Frobenius-orthogonal" (norm-additive). -/
+/-- The norm of the trace value is `‖tr_desc + tr_trans‖`, and the triangle inequality bounds it by
+    `‖tr_desc‖ + ‖tr_trans‖`. -/
 -- Ref: [leitner2026] §3, Theorem: Topological decomposition of mass
 theorem mass_upper_bound (md : MassDecomposition R) :
     categoricalMass md.totalTrace ≤
@@ -74,30 +57,15 @@ theorem mass_upper_bound (md : MassDecomposition R) :
   rw [md.decomposition]
   exact norm_add_le md.descendedTrace md.transientTrace
 
-/-- **Norm additivity for non-negative traces**: when both the descended
-    and transient trace values are non-negative — as guaranteed by the
-    Frobenius pairing in the archimedean realisation, where trace values
-    are norms of holonomies — the mass decomposes exactly (not just as
-    an upper bound).
-
-    For `R = ℝ`, this is provable from non-negativity alone, eliminating
-    the need for an axiom.  The original product-zero hypothesis
-    (`descendedTrace * transientTrace = 0`) was mathematically incorrect:
-    in a `NormedCommRing` without zero divisors (such as `ℝ`) it forces
-    one component to vanish (making the decomposition vacuous), and in
-    rings with zero divisors it does not imply norm additivity.
-
-    The correct physical content is that both trace components are
-    non-negative reals: the descended trace is `‖Hol_{∇_A}(γ₀)‖ ≥ 0`
-    and each transient trace is `‖Φ_q(zᵢ)‖ ≥ 0`.  For non-negative
-    reals, `‖a + b‖ = |a + b| = a + b = |a| + |b| = ‖a‖ + ‖b‖`. -/
+/-- **Norm additivity for non-negative traces**: if the descended and the transient trace values are both
+    non-negative, which is a hypothesis, their norms add. -/
 -- Ref: [leitner2026] §3, Theorem: Topological decomposition of mass
 -- Ref: [kock2004] Kock, "Frobenius Algebras and 2D Topological Quantum Field Theories," CUP LMS Student Texts 59, 2004
 theorem norm_additivity_of_nonneg_traces
     (md : MassDecomposition ℝ)
-    -- The descended trace is non-negative (norm of holonomy).
+    -- The descended trace is non-negative.
     (h_desc_nonneg : 0 ≤ md.descendedTrace)
-    -- The transient trace is non-negative (norm of dilogarithm).
+    -- The transient trace is non-negative.
     (h_trans_nonneg : 0 ≤ md.transientTrace) :
     ‖md.totalTrace‖ = ‖md.descendedTrace‖ + ‖md.transientTrace‖ := by
   rw [md.decomposition, Real.norm_of_nonneg (add_nonneg h_desc_nonneg h_trans_nonneg),

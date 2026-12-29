@@ -24,7 +24,7 @@ noncomputable def piOneEquiv [SimplyConnectedSpace (coneCover a h)] :
     Q ≃* KanPi (singVertex (proj a h (basePt a h))) 0 :=
   letI := deckAction a h
   haveI : ContinuousConstSMul Q (coneCover a h) :=
-    ⟨fun s => (show coneCover a h ⟶ coneCover a h from deck a h s).hom.continuous⟩
+    ⟨fun s => (show coneCover a h ⟶ coneCover a h from (deck a h s).asHom).hom.continuous⟩
   deckEquiv (p := proj a h) (proj_eq_iff a h) (basePt a h) (isCoveringMap_proj a h) fun s x hs => by
     obtain ⟨U, -, hx, H⟩ := exists_isOpen a h x
     by_contra hne

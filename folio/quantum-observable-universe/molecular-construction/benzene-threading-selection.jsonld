@@ -12,11 +12,11 @@
   ],
   "label": "rem:benzene-threading-selection",
   "kind": "remark",
-  "title": "Linear-programming optimality of the $T(2,6)$ threading link and benzene resonance",
+  "title": "The $T(2,6)$ threading link beside localised pairs, and benzene resonance",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-benzene-molecular-braid"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-benzene-threading-emergence",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-benzene-threading-emergence",
   "tags": [
     "benzene",
     "threading-link",

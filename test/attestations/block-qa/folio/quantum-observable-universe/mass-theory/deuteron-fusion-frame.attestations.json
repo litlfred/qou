@@ -300,6 +300,38 @@
           "reviewed_at": "2026-12-07T19:06:36.967Z",
           "md": "78c2e267a48f"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f37d70881227",
+          "ts": "7db848de97e0",
+          "lean": "2daa18af475e",
+          "lean_statement": "c8fd31819884"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank2-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "4fd1ec1dfa92023e1f014c066f262e036fc80f76",
+        "evidence": "Re-review after the 2026-12-29 wording fix: struck 'canonical Markov parameter ->' and added that v = sqrt q is a comparison normalisation; the claims and the slope 1/[2]_v are unchanged and still match QOU.MassTheory.Backing.DeuteronFusionFrame.deuteron_fusion_frame; the edit removes a contradiction with lines 29-31."
+      },
+      {
+        "field_hash": {
+          "md": "15bcc808c066",
+          "ts": "7db848de97e0",
+          "lean": "2daa18af475e",
+          "lean_statement": "c8fd31819884"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank2-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "03d4705fb1d80f0848497ae8282c177fb29e35de",
+        "evidence": "Re-review after the 2026-12-29 wording fix: struck 'canonical Markov parameter ->' and added that v (v^2 = q) is a comparison normalisation; claims and the slope 1/[2]_v unchanged and still match deuteron_fusion_frame."
       }
     ]
   }

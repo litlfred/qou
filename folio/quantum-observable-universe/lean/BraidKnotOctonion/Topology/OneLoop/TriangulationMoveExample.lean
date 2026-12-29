@@ -1,6 +1,8 @@
 import BraidKnotOctonion.OneLoop.FigureEight
 import BraidKnotOctonion.Topology.OneLoop.TriangulationChain
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Moves of the triangulation of the figure-eight knot
 
@@ -220,6 +222,7 @@ theorem exists_figOpen_solution {w : Aˣ} (hw : (w : A) * w - w + 1 = 0) : ∃ S
   have hm : CuspedSolution.Move (figSolution hw) S := .zeroTwo (figSolution hw) S _ _ fig_zeroTwo hK hL
   refine ⟨S, rfl, hm, (hm.hasOneLoop_iff _).1 ?_⟩
   exact ((figSolution hw).hasOneLoop_iff_twiceOneLoop _).2
-    ⟨(0 : Fin 2), figFlat, figChoice.isFlattening, 1, by simpa using fig_twiceOneLoop hw⟩
+    ⟨(0 : Fin 2), figFlat, figChoice.isFlattening, 1, by
+      simp only [Units.val_one, Int.cast_one, one_mul]; exact fig_twiceOneLoop hw⟩
 
 end OneLoopTorsion

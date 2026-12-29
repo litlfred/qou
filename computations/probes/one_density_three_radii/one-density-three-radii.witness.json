@@ -1,4 +1,5 @@
 {
+ "scriptFile": "one_density_probe.py",
  "id": "one-density-three-radii",
  "prereg": "PREREGISTRATION.md",
  "engine": "mpmath 50 dps; shell term float64-intentional",

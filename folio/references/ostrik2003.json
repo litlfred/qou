@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ostrik2003",
+  "type": "article-journal",
+  "title": "Module categories, weak Hopf algebras and modular invariants",
+  "author": [
+    {
+      "family": "Ostrik",
+      "given": "Viktor"
+    }
+  ],
+  "container-title": "Transformation Groups",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "page": "177-206",
+  "DOI": "10.1007/s00031-003-0515-6",
+  "URL": "https://doi.org/10.1007/s00031-003-0515-6",
+  "note": "verified 2026-12-27 on the Zhenzhi record (title, author, pages 177-206, DOI) and arXiv math/0111139. The journal name is from the DOI's Springer series code s00031 and the year from the DOI; the volume was not on any reachable page and is left out."
+}

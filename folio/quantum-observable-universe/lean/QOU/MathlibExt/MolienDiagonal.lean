@@ -61,13 +61,13 @@ theorem mem_piece_iff (n : ℕ) (p : MvPolynomial σ R) :
 
 theorem diagAction_mem_piece (ζ : σ → R) (n : ℕ) (p : MvPolynomial σ R) (hp : p ∈ piece R σ n) :
     diagAction ζ p ∈ piece R σ n := by
-  have e : diagAction ζ p = ∑ d ∈ p.support, diagAction ζ (monomial d (coeff d p)) := by
+  have e : diagAction ζ p = ∑ d ∈ p.support, diagAction ζ (monomial d (p.coeff d)) := by
     conv_lhs => rw [p.as_sum]
     rw [map_sum]
   rw [e]
   refine Submodule.sum_mem _ fun d hd => ?_
   have h1 : Finsupp.weight (fun _ : σ => (1 : ℕ)) d = n := (mem_piece_iff n p).mp hp d hd
-  have h2 : monomial d (coeff d p) = coeff d p • monomial d (1 : R) := by simp [smul_monomial]
+  have h2 : monomial d (p.coeff d) = p.coeff d • monomial d (1 : R) := by simp [smul_monomial]
   rw [h2, map_smul, diagAction_monomial, smul_smul]
   refine Submodule.smul_mem _ _ ?_
   rw [piece, mem_weightedHomogeneousSubmodule]
@@ -78,7 +78,7 @@ theorem diagAction_mem_piece (ζ : σ → R) (n : ℕ) (p : MvPolynomial σ R) (
 def T (σ : Type*) (n : ℕ) : Set (σ →₀ ℕ) := {d | Finsupp.weight (fun _ : σ => (1 : ℕ)) d = n}
 
 theorem piece_eq_supported (n : ℕ) :
-    piece R σ n = Finsupp.supported R R (T σ n) :=
+    piece R σ n = AddMonoidAlgebra.supported R R (T σ n) :=
   weightedHomogeneousSubmodule_eq_finsupp_supported R _ n
 
 theorem T_eq_antidiag (n : ℕ) : T σ n = ↑(finsuppAntidiag (Finset.univ : Finset σ) n) := by
@@ -89,17 +89,17 @@ theorem T_eq_antidiag (n : ℕ) : T σ n = ↑(finsuppAntidiag (Finset.univ : Fi
 
 /-- Basis of the degree-`n` piece by exponent vectors. -/
 noncomputable def pieceBasis (n : ℕ) : Module.Basis (T σ n) R (piece R σ n) :=
-  Finsupp.basisSingleOne.map
-    (((LinearEquiv.ofEq _ _ (piece_eq_supported (R := R) n)).trans
-      (Finsupp.supportedEquivFinsupp (M := R) (R := R) (T σ n))).symm)
+  (MvPolynomial.basisRestrictSupport R (T σ n)).map
+    (LinearEquiv.ofEq _ _ (piece_eq_supported (R := R) n).symm)
 
 theorem pieceBasis_coe (n : ℕ) (j : T σ n) :
     ((pieceBasis (R := R) n j : piece R σ n) : MvPolynomial σ R) = monomial j.1 1 := by
-  simp only [pieceBasis, Module.Basis.map_apply, LinearEquiv.symm_trans_apply, Finsupp.coe_basisSingleOne]
-  show (((Finsupp.supportedEquivFinsupp (M := R) (R := R) (T σ n)).symm (Finsupp.single j 1) :
-    Finsupp.supported R R (T σ n)) : (σ →₀ ℕ) →₀ R) = _
-  rw [Finsupp.supportedEquivFinsupp_symm_single]
-  exact (MvPolynomial.single_eq_monomial _ _)
+  rw [pieceBasis, Module.Basis.map_apply, ← Module.Basis.repr_symm_single_one]
+  have h := Finsupp.supportedEquivFinsupp_symm_single (M := R) (R := R) (T σ n) j 1
+  show AddMonoidAlgebra.ofCoeff (((Finsupp.supportedEquivFinsupp (M := R) (R := R) (T σ n)).symm
+    (Finsupp.single j 1) : (σ →₀ ℕ) →₀ R)) = _
+  rw [h]
+  rfl
 
 
 /-- **Trace of a diagonal element on the degree-`n` piece** (Molien coefficient, diagonal case):
@@ -114,7 +114,8 @@ theorem trace_diagAction_piece (ζ : σ → R) (n : ℕ) :
       (pieceBasis (R := R) n j) = (∏ i, ζ i ^ j.1 i) • pieceBasis (R := R) n j := by
     intro j
     apply Subtype.ext
-    simp only [LinearMap.restrict_coe_apply, AlgHom.toLinearMap_apply, Submodule.coe_smul]
+    show diagAction ζ ((pieceBasis (R := R) n j : piece R σ n) : MvPolynomial σ R) =
+      (∏ i, ζ i ^ j.1 i) • ((pieceBasis (R := R) n j : piece R σ n) : MvPolynomial σ R)
     rw [pieceBasis_coe, diagAction_monomial]
   -- basis-free: the diagonal map is `∑ c_j • (coord_j ⊗ b_j)`, and the trace of `φ ⊗ m` is `φ m`
   have hf : (diagAction ζ).toLinearMap.restrict (diagAction_mem_piece ζ n) =
@@ -122,7 +123,7 @@ theorem trace_diagAction_piece (ζ : σ → R) (n : ℕ) :
         dualTensorHom R (piece R σ n) (piece R σ n)
           ((pieceBasis (R := R) n).coord j ⊗ₜ pieceBasis (R := R) n j) := by
     refine (pieceBasis (R := R) n).ext fun k => ?_
-    rw [hdiag k, LinearMap.coeFn_sum, Finset.sum_apply]
+    rw [hdiag k, LinearMap.sum_apply]
     simp only [LinearMap.smul_apply, dualTensorHom_apply, Module.Basis.coord_apply,
       Module.Basis.repr_self, Finsupp.single_apply, ite_smul, one_smul, zero_smul, smul_ite,
       smul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
@@ -136,6 +137,6 @@ theorem trace_diagAction_piece (ζ : σ → R) (n : ℕ) :
   rw [hf, map_sum]
   simp only [map_smul, htr, smul_eq_mul, mul_one]
   rw [← Finset.sum_coe_sort (finsuppAntidiag (Finset.univ : Finset σ) n)]
-  exact Fintype.sum_equiv (Equiv.setCongr (T_eq_antidiag n)) _ _ (fun _ => rfl)
+  exact Fintype.sum_equiv (Set.equivOfEq (T_eq_antidiag n)) _ _ (fun _ => rfl)
 
 end MolienDiagonal

@@ -56,8 +56,8 @@ theorem hasDerivAt_conv [IsFiniteMeasureOnCompacts μ] (hg : Flows g) (h : HasFl
       exact ((k x).le_opNorm _).trans (mul_le_mul_of_nonneg_left (hC' _) (norm_nonneg _))
     · rw [indicator_of_notMem hx, image_eq_zero_of_notMem_tsupport fun hx' => hx (hmem 0 (by simp) x hx')]; simp
   have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ) (F := fun s x => k x (V (g a s * x)))
-    (F' := fun s x => k x (V' a (g a s * x))) (x₀ := (0 : ℝ)) (ε := 1) (bound := K.indicator fun x => ‖k x‖ * C)
-    one_pos (Eventually.of_forall fun s => hm h.cont s) h0 (hm (h.cont' a) 0)
+    (F' := fun s x => k x (V' a (g a s * x))) (x₀ := (0 : ℝ)) (s := Metric.ball 0 1) (bound := K.indicator fun x => ‖k x‖ * C)
+    (Metric.ball_mem_nhds 0 one_pos) (Eventually.of_forall fun s => hm h.cont s) h0 (hm (h.cont' a) 0)
     (Eventually.of_forall fun x s hs' => ?_) hB
     (Eventually.of_forall fun x s _ => (k x).hasFDerivAt.comp_hasDerivAt s (h.deriv_at hg a x s))
   · simpa only [hg.zero, one_mul] using key.2

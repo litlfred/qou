@@ -6,13 +6,14 @@ export default proposition({
   title: "The tilting modules of $U_q(\\mathfrak{sl}_2)$ are the direct summands of tensor powers",
   proofs: ["prf:tilting-modules-tensor-powers"],
   lean: {
-    ref: "qou:MathlibExt.TiltingSl2.isTilting_iff",
+    ref: "qou:QOU.HeckeTemperleyLieb.TiltingTL.tilting_modules_tensor_powers",
     validation: "leanok",
   },
   uses: ["def:observable-mtc", "prop:truncated-category-every-root"],
   cites: ["andersen1992", "bakalovkirillov2001"],
   tags: ["fusion-category", "root-of-unity", "temperley-lieb", "tilting-modules", "weyl-module"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Bean qou-frbn. lean.ref now names one theorem that states every item, in lean/HeckeTemperleyLieb/TiltingStatement.lean; no sorry, standard axioms only." },
     {
       kind: "status",
       date: "2026-12-23",

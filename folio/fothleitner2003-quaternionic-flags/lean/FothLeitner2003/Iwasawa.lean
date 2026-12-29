@@ -169,7 +169,7 @@ theorem gs_fin : ∀ (m : ℕ) (g : Matrix (Fin m) N ℍ[ℝ]), (∀ x : Fin m �
         have := hz (Fin.last m)
         show ip (fun c => ((r⁻¹ : ℝ) : ℍ[ℝ]) * g (Fin.last m) c) z = 0
         rw [ip_smul_left]
-        simp only [hgl] at this
+        (try simp only [hgl] at this)
         rw [show ip (fun c => g (Fin.last m) c) z = ip (g (Fin.last m)) z from rfl, this, mul_zero]
       induction i using Fin.lastCases with
       | last => simpa [ip, hk0_last] using hzl

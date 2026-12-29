@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "billey-konvalinka-swanson2020",
+  "type": "article-journal",
+  "title": "Tableau posets and the fake degrees of coinvariant algebras",
+  "author": [
+    { "family": "Billey", "given": "Sara C." },
+    { "family": "Konvalinka", "given": "Matjaž" },
+    { "family": "Swanson", "given": "Joshua P." }
+  ],
+  "container-title": "Advances in Mathematics",
+  "issued": { "date-parts": [[2020]] },
+  "URL": "https://arxiv.org/abs/1809.07386",
+  "note": "VERIFIED 2026-12-28 against the arXiv API record for 1809.07386 (title, authors, journal comment 'To appear in Advances in Mathematics'). Used: classification of the major index values realised by standard tableaux of a straight shape, equivalently which homogeneous components of the coinvariant algebra contain V_lambda (Lusztig-Stanley). The parity statement prop:fake-degree-euler-not-concentrated follows from that classification; the Lean proof here is independent of it. Light ingest: metadata only."
+}

@@ -79,7 +79,7 @@ theorem FrobeniusHopfData.frobeniusForm_unique_of_schur
     (fh₁ fh₂ : FrobeniusHopfData C)
     (hobj : fh₁.obj = fh₂.obj)
     (hsimple : Simple fh₁.obj) :
-    ∃ c : End (𝟙_ C), IsIso c ∧
+    ∃ c : 𝟙_ C ⟶ 𝟙_ C, IsIso c ∧
       fh₁.frobeniusForm = (eqToHom hobj ≫ fh₂.frobeniusForm) ≫ c := by
   have hs₂ : Simple fh₂.obj := hobj ▸ hsimple
   haveI := hsimple

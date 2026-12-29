@@ -1,32 +1,31 @@
 | ID | Canonical observable | canonical proxy | What it fixes | DOF of $H^1 = 2(W \otimes \mathrm{sgn})$ |
 |----|-----------|-------------|--------------|-------------------|
 | **$\mathrm{Cal}_e$** | $m_\mathfrak{e}$ (leptonic mass scale, order $h^0$) | :refterm[electron]{#electron-knot} mass (Penning trap) | the dimensional unit | $W$-plane scale |
-| **$\mathrm{Cal}_q$** | $P_{\mathrm{skew}}^{\beta}$ (:refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel, order $h^2$) | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; the modulus is overdetermined, pinned most precisely by $m_\mu/m_\mathfrak{e} = \mathrm{Vol}(4_1)/\hbar_q^2$, $\hbar_q = 1-q_0^{-1}$ | :refterm[aether]{#aether} $q_0$ | $W$-plane modulus |
+| **$\mathrm{Cal}_q$** | $P_{\mathrm{skew}}^{\beta}$ (:refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel, order $h^2$) | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; the modulus is overdetermined, pinned most precisely by $m_{\mathfrak{p}}/m_\mathfrak{e}$ through the [proton relation](#def:three-calibration-discipline) | :refterm[aether]{#aether} $q_0$ | $W$-plane modulus |
 | **$\mathrm{Cal}_\pi$** | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel, order $h^3$) | charged-pion mass $m_\pi$ (PDG \cite{pdg2024}); independent of $(m_\mathfrak{e}, q_0)$ via $\mathrm{Vol}(\mathrm{Hopf})=0$ | :refterm[meson]{#categorical-meson} scale | orthogonal class |
 
 All three are the three real degrees of freedom of the single $H^1 = 2(W \otimes \mathrm{sgn})$
 (rank-2 $W$-plane scale + modulus, plus one orthogonal class: $2+1=3$),
 **not** three distinct degrees $H^0/H^1/H^2$.
 
-The three canonical inputs are **weak-sector observables** — a leptonic
+The three canonical inputs are **weak-sector observables**: a leptonic
 mass scale and two bar-parity channels $(m_\mathfrak{e}, P_{\mathrm{skew}}^{\beta},
 P_{\mathrm{avg}}^{\pi})$, entering at successive orders $h^0, h^2, h^3$. A reading pairs each input with the scale of one gauge force: $m_\mathfrak{e}$ with $\alpha_{\mathrm{EM}}$ sets the electromagnetic scale, $P_{\mathrm{skew}}^{\beta}$ carries the Fermi constant and so the weak scale, and the pion channel carries the strong scale through the pion decay constant $f_\pi$, which is how lattice QCD fixes $\alpha_s$ \cite{bruno2017-qcd-lambda3}; the pion mass alone cannot, since $m_\pi^2$ is proportional to the light-quark masses \cite{gellmannoakesrenner1968}. This pairing is a reading, not a derived result: the strong leg needs a derived $\Lambda_{\mathrm{QCD}}/f_\pi$, which the framework does not yet supply. They
-are read off their most precisely measured **proxies** — the masses
+are read off their most precisely measured **proxies**: the masses
 $m_\mathfrak{e}$, $m_\pi$ and the $Q$-value $\mathfrak{Q}_\beta =
 \hbar/P_{\mathrm{skew}}^{\beta}$. $m_\mathfrak{e}$ sets the unit, so the
-(dimensionless) modulus $q_0$ is pinned by the ratio $m_\mu/m_\mathfrak{e}$
-— the ideal proxy for $\mathrm{Cal}_q$. The computed values take the numerical pin on
-the :refterm[proton]{#categorical-proton} ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead.
+(dimensionless) modulus $q_0$ is pinned by the :refterm[proton]{#categorical-proton}
+ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$, the proxy for $\mathrm{Cal}_q$. The
+relation $m_\mu/m_\mathfrak{e} = \mathrm{Vol}(4_1)/\hbar_q^2$, with
+$\hbar_q = 1-q_0^{-1}$, is an alternative pin, which is on hold.
 
 $\mathfrak{Q}_\beta$ is the measured proxy for $\mathrm{Cal}_q$, a calibration cross-check
 ([calibration inputs](#rem:calibration-inputs)). Because the modulus is overdetermined,
-$\mathfrak{Q}_\beta$ and the lepton ratio $m_\mu/m_\mathfrak{e}$ are
-alternative handles on the *same* $\mathrm{Cal}_q$ — whichever is used to pin $q_0$,
-the other becomes a cross-check prediction. In the
-**Physical-Observations** layer $q_0$ may instead be anchored on the
-more-precise proton ratio $m_p/m_\mathfrak{e}$ (the
-muon ratio is then a $9.5\sigma$ cross-check), a precision substitution
-within the same $H^1$ datum — not a fourth calibration.
+$\mathfrak{Q}_\beta$ and the ratios $m_{\mathfrak{p}}/m_\mathfrak{e}$ and $m_\mu/m_\mathfrak{e}$ are
+alternative handles on the *same* $\mathrm{Cal}_q$: whichever is used to pin $q_0$,
+the others become cross-check predictions. With the proton ratio as the
+pin, the muon ratio is a $9.5\sigma$ cross-check. The two pins belong to
+the same $H^1$ datum, so neither is a fourth calibration.
 
 *The three inputs are independent: one dimensionless ratio plus two
 dimensional scales. They align to the three (co)homological degrees
@@ -78,8 +77,9 @@ The framework forbids:
 - *A second hadronic scale*. $m_{\pi^{\pm}}$ is the $\mathrm{Cal}_\pi$ proxy; the
   candidate hadronic energy scale $\mathfrak{E}_0$ is formed from $\mathrm{Cal}_e$ + $\mathrm{Cal}_q$
   under Convention U-1 without a fourth empirical input,
-  and $\mathfrak{Q}_\beta(n)$ is the $\mathrm{Cal}_q$ proxy — neither is an
-  independent fourth input. Proton mass, neutron mass,
+  and $\mathfrak{Q}_\beta(n)$ is the $\mathrm{Cal}_q$ proxy; neither is an
+  independent fourth input. Apart from the ratio
+  $m_{\mathfrak{p}}/m_e$ that pins $q_0$, the proton mass, the neutron mass
   and all nuclear binding energies must be derived from
   $\{m_e, q_0, m_{\pi^{\pm}}\}$, not introduced as inputs.
 
@@ -96,7 +96,7 @@ The calibration map is:
 
 | Wedderburn block | Calibration | Role |
 |------------------|-------------|------|
-| $\mathrm{alt}$ ($\lambda = (1^3)$) | $\mathrm{Cal}_q$: $P_{\mathrm{skew}}^{\beta}$ (proxy $m_\mu/m_e$) $\mapsto q_0$ | Sets the deformation scale (alt is the "antisymmetric" / antimatter channel; $q_0 = 1$ collapses it). |
+| $\mathrm{alt}$ ($\lambda = (1^3)$) | $\mathrm{Cal}_q$: $P_{\mathrm{skew}}^{\beta}$ (proxy $m_{\mathfrak{p}}/m_e$) $\mapsto q_0$ | Sets the deformation scale (alt is the "antisymmetric" / antimatter channel; $q_0 = 1$ collapses it). |
 | $\mathrm{std}$ ($\lambda = (2,1)$) | $\mathrm{Cal}_e$: $m_e$ | Sets the leptonic mass quantum (std is the 2-dimensional "matter" channel where $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$). |
 | $\mathrm{sym}$ ($\lambda = (3)$) | $\mathrm{Cal}_\pi$: $P_{\mathrm{avg}}^{\pi}$ (proxy $m_{\pi^{\pm}}$) | Sets the chiral / Goldstone scale (sym is the "all crossings positive" / hadronic channel). The pion mass is the pseudo-Goldstone boson of broken chiral $\mathrm{SU}(2)_A$; its mass encodes the chiral condensate $\langle\bar{q}q\rangle^{1/3} \approx 240\;\mathrm{MeV}$ which is absent from $(m_e, q_0)$. $\mathfrak{Q}_\beta(n)$ is the measured proxy for $\mathrm{Cal}_q$, a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). |
 

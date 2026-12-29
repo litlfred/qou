@@ -14,19 +14,21 @@ The conjecture's cross-checks 3–4 use an involution `*` that the block never d
 
 This file proves the bar half for every `n`:
 
-* `IsBar.fixes_proj`, `IsBar.fixes_centralIdem` — any bar involution (`IsBar`) fixes every
+* `IsBarTo.map_proj`, `IsBarTo.map_centralIdem`: a bar map from the algebra at `q` to the algebra at `q'` takes `π_T` to `π_T` and
+  `e_λ` to `e_λ`;
+* `IsBar.fixes_proj`, `IsBar.fixes_centralIdem`: the case `q' = q`. Any bar involution fixes every
   Murphy–Lagrange projector `π_T` and every `e_λ`, chiral or self-conjugate. So cross-check 3
   holds for all `λ`, and cross-check 4 fails for bar at every `n` (`e_λ ≠ e_λ'` for `λ ≠ λ'`,
   `centralIdem_orth` + `centralIdem_ne_zero`).
 
-Route: `IsBar.map_qJM` gives `φ(L_k) = L_k⁻¹`; the bar image of the `.md` formula is then the
-Lagrange product in `L_k⁻¹` with targets `q^{−2d}` (`IsBar.map_mulProj`); the seminormal
+Route: `IsBarTo.map_qJM` gives `φ(L_k) = L_k⁻¹`; the bar image of the `.md` formula is then the
+Lagrange product in `L_k⁻¹` with targets `q^{−2d}` (`IsBarTo.map_mulProj`); the seminormal
 representation sends `L_k⁻¹` to `diag(q^{−2c})` (`seminormalRep_qJMInv`), so that product is the
 matrix unit `E^λ_{TT}` (`heckeProduct_lagrInv`), hence equal to `π_T`.
 
-**Scope.** `IsBar` is a hypothesis: the file does not construct a bar involution (that needs a
-field automorphism with `q ↦ q⁻¹`, e.g. on `ℚ(q)`). The statements are about every map with the
-stated properties. The word-reversal half of Stokes reversal is not formalised here; the probe
+**Scope.** `IsBar` is a hypothesis here, and the statements are about every map with the stated properties. Such maps are
+constructed in `HeckeCarrierInstancesAndFormalDischarge.hecke_field_is_bar` for every `τ` with `τ q = q⁻¹`, and over `k(q)` in
+`CentralIdempotentBar.bar_laurent`. The word-reversal half of Stokes reversal is not formalised here; the probe
 `computations/probes/central_idempotent_involution_probe.py` checks it at `n ≤ 4`. The `#` half
 needs a transpose map on standard tableaux and is not in this file.
 -/
@@ -192,39 +194,42 @@ theorem lagrInv_eq_proj (lam : Nat.Partition (n + 1))
   rw [heckeProduct_lagrInv q hq0 hq2 n lam T, proj_eq_symm q hq0 hq2 n]
   exact ((AnyChar.heckeWedderburnF q hq0 hq2 n).apply_symm_apply _).symm
 
+/-- **A bar map from `H_{n+1}(q)` to `H_{n+1}(q')`**: a ring homomorphism `φ` that is `τ`-semilinear on scalars, where `τ` is a
+ring endomorphism of `K` with `τ q = q'⁻¹`, and sends each generator `σ_i` to the inverse of `σ_i`. For `q' = q` it is a bar map of
+one algebra (`IsBar`). For `q' = q⁻¹` and `τ = id` it is the `K`-linear comparison of `H_{n+1}(q)` with `H_{n+1}(q⁻¹)`. -/
+structure IsBarTo (q q' : K) (n : ℕ) (τ : K →+* K) (φ : Hecke K q q⁻¹ n →+* Hecke K q' q'⁻¹ n) : Prop where
+  tau_q : τ q = q'⁻¹
+  map_scalar : ∀ a : K, φ (algebraMap K _ a) = algebraMap K _ (τ a)
+  map_sigma : ∀ i : Fin n, φ (Hecke.σ K q q⁻¹ n i) = Hecke.σInv K q' q'⁻¹ n i
+
 /-- The hypotheses defining the bar involution of `H_{n+1}(q)`: a ring endomorphism `φ` that is
 `τ`-semilinear on scalars, where `τ` is a ring endomorphism of `K` with `τ q = q⁻¹`, and sends each
 generator `σ_i` to its inverse. (The `.md`'s `*`: `σ_i ↦ σ_i⁻¹`, `q ↦ q⁻¹`, extended antilinearly.) -/
-structure IsBar (τ : K →+* K) (φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n) : Prop where
-  tau_q : τ q = q⁻¹
-  map_scalar : ∀ a : K, φ (algebraMap K _ a) = algebraMap K _ (τ a)
-  map_sigma : ∀ i : Fin n, φ (Hecke.σ K q q⁻¹ n i) = Hecke.σInv K q q⁻¹ n i
+abbrev IsBar (τ : K →+* K) (φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n) : Prop := IsBarTo q q n τ φ
 
-theorem IsBar.map_qJM {τ : K →+* K} {φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n}
-    (hφ : IsBar q n τ φ) : ∀ k, φ (qJM K q q⁻¹ n k) = qJMInv K q q⁻¹ n k
+variable {q} {q' : K} {τ : K →+* K} {φ : Hecke K q q⁻¹ n →+* Hecke K q' q'⁻¹ n}
+
+theorem IsBarTo.map_qJM (hφ : IsBarTo q q' n τ φ) : ∀ k, φ (qJM K q q⁻¹ n k) = qJMInv K q' q'⁻¹ n k
   | 0 => by rw [qJM_zero, qJMInv_zero, map_one]
   | k + 1 => by
       by_cases hk : k < n
-      · rw [qJM_succ K q q⁻¹ n hk, qJMInv_succ K q q⁻¹ n hk, map_mul, map_mul,
+      · rw [qJM_succ K q q⁻¹ n hk, qJMInv_succ K q' q'⁻¹ n hk, map_mul, map_mul,
           hφ.map_qJM k, hφ.map_sigma]
       · have h1 : qJM K q q⁻¹ n (k + 1) = qJM K q q⁻¹ n k := by simp only [qJM, dif_neg hk]
-        have h2 : qJMInv K q q⁻¹ n (k + 1) = qJMInv K q q⁻¹ n k := by
+        have h2 : qJMInv K q' q'⁻¹ n (k + 1) = qJMInv K q' q'⁻¹ n k := by
           simp only [qJMInv, dif_neg hk]
         rw [h1, h2, hφ.map_qJM k]
 
-theorem IsBar.map_smul {τ : K →+* K} {φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n}
-    (hφ : IsBar q n τ φ) (a : K) (x : Hecke K q q⁻¹ n) : φ (a • x) = τ a • φ x := by
+theorem IsBarTo.map_smul (hφ : IsBarTo q q' n τ φ) (a : K) (x : Hecke K q q⁻¹ n) : φ (a • x) = τ a • φ x := by
   rw [Algebra.smul_def, map_mul, hφ.map_scalar, ← Algebra.smul_def]
 
-theorem IsBar.tau_zpow {τ : K →+* K} {φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n}
-    (hφ : IsBar q n τ φ) (d : ℤ) : τ (q ^ (2 * d)) = gInv q d := by
+theorem IsBarTo.tau_zpow (hφ : IsBarTo q q' n τ φ) (d : ℤ) : τ (q ^ (2 * d)) = gInv q' d := by
   rw [map_zpow₀, hφ.tau_q, inv_zpow', gInv]
 
 /-- The bar image of the `.md`'s projector is the Lagrange product in `L_k⁻¹`. -/
-theorem IsBar.map_mulProj {τ : K →+* K} {φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n}
-    (hφ : IsBar q n τ φ) {lam : Nat.Partition (n + 1)}
+theorem IsBarTo.map_mulProj (hφ : IsBarTo q q' n τ φ) {lam : Nat.Partition (n + 1)}
     (T : QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam)) :
-    φ (mulProj q n T) = lagr n (qJMInv K q q⁻¹ n) (gInv q) (contentVec T) := by
+    φ (mulProj q n T) = lagr n (qJMInv K q' q'⁻¹ n) (gInv q') (contentVec T) := by
   unfold mulProj mulFactor lagr
   rw [map_list_prod, List.map_map]
   congr 1
@@ -235,24 +240,49 @@ theorem IsBar.map_mulProj {τ : K →+* K} {φ : Hecke K q q⁻¹ n →+* Hecke 
   rw [Function.comp_apply, hφ.map_smul, map_sub, hφ.map_qJM, hφ.map_scalar, map_inv₀, map_sub,
     hφ.tau_zpow, hφ.tau_zpow]
 
+/-- If `q` is not zero and not a root of unity, the same holds for `q'`, because `τ` is injective. -/
+theorem IsBarTo.generic (hφ : IsBarTo q q' n τ φ) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) :
+    q' ≠ 0 ∧ ∀ m : ℕ, 0 < m → q' ^ m ≠ 1 := by
+  refine ⟨fun h => hq0 (τ.injective ?_), fun m hm h => hq2 m hm (τ.injective ?_)⟩
+  · rw [hφ.tau_q, h, inv_zero, map_zero]
+  · rw [map_pow, hφ.tau_q, inv_pow, h, inv_one, map_one]
+
+/-- **A bar map takes the Murphy–Lagrange projector `π_T` at `q` to the projector `π_T` at `q'`.** -/
+theorem IsBarTo.map_proj (hφ : IsBarTo q q' n τ φ) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    {lam : Nat.Partition (n + 1)} (T : QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam)) :
+    φ (proj q n T) = proj q' n T := by
+  obtain ⟨h0, h2⟩ := hφ.generic n hq0 hq2
+  rw [← mulProj_eq_proj q hq0 hq2 n T, hφ.map_mulProj, lagrInv_eq_proj q' h0 h2 n lam T]
+
+/-- **A bar map takes the central idempotent `e_λ` at `q` to the idempotent `e_λ` at `q'`.** -/
+theorem IsBarTo.map_centralIdem (hφ : IsBarTo q q' n τ φ) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (lam : Nat.Partition (n + 1)) : φ (centralIdem q n lam) = centralIdem q' n lam := by
+  unfold centralIdem
+  rw [map_sum]
+  exact Finset.sum_congr rfl (fun T _ => hφ.map_proj n hq0 hq2 T)
+
+variable (q)
+
+/-- A bar map is semilinear. -/
+theorem IsBar.map_smul {φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n}
+    (hφ : IsBar q n τ φ) (a : K) (x : Hecke K q q⁻¹ n) : φ (a • x) = τ a • φ x :=
+  IsBarTo.map_smul n hφ a x
+
 include hq0 hq2 in
 /-- **The bar involution fixes every Murphy–Lagrange projector `π_T`.** -/
-theorem IsBar.fixes_proj {τ : K →+* K} {φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n}
+theorem IsBar.fixes_proj {φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n}
     (hφ : IsBar q n τ φ) {lam : Nat.Partition (n + 1)}
     (T : QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam)) :
-    φ (proj q n T) = proj q n T := by
-  rw [← mulProj_eq_proj q hq0 hq2 n T, hφ.map_mulProj, lagrInv_eq_proj q hq0 hq2 n lam T,
-    mulProj_eq_proj q hq0 hq2 n T]
+    φ (proj q n T) = proj q n T :=
+  IsBarTo.map_proj n hφ hq0 hq2 T
 
 include hq0 hq2 in
 /-- **Cross-check 3, strengthened: the bar involution fixes EVERY `e_λ`**, self-conjugate or
 not. So bar does not pair `λ` with `λ'` (cross-check 4 fails for bar, at every `n`). -/
-theorem IsBar.fixes_centralIdem {τ : K →+* K} {φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n}
+theorem IsBar.fixes_centralIdem {φ : Hecke K q q⁻¹ n →+* Hecke K q q⁻¹ n}
     (hφ : IsBar q n τ φ) (lam : Nat.Partition (n + 1)) :
-    φ (centralIdem q n lam) = centralIdem q n lam := by
-  unfold centralIdem
-  rw [map_sum]
-  exact Finset.sum_congr rfl (fun T _ => hφ.fixes_proj q hq0 hq2 n T)
+    φ (centralIdem q n lam) = centralIdem q n lam :=
+  IsBarTo.map_centralIdem n hφ hq0 hq2 lam
 
 end Bar
 

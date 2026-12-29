@@ -94,7 +94,7 @@ def main() -> int:
     m_e = P.codata("electron mass energy equivalent in mev").value
     u = P.codata("atomic mass constant energy equivalent in mev").value
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
 
     rows, eH, eL2, eq0 = [], [], [], []
     print("pair      c_H     err H    err L2   err q0²   H4 rel(exact vs 3/5Q)")

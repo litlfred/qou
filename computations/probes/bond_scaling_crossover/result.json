@@ -125,5 +125,12 @@
   "P4_unified": false,
   "P5_both<=1.3": false,
   "P6_bound_excludes": true
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "FCC shell geometry and bond counts only; no q is read (qou-po7i)",
+ "engine": "python",
+ "computedAt": "2026-12-27T17:00:34.359550+00:00",
+ "scriptFile": "bond_scaling_probe.py",
+ "scriptHash": "ac70c4e5eff4",
+ "commitSha": "007fadf7001d5954eb4f0f98b1d4bbdad6410277"
 }

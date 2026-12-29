@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mirror-conjugation-unit-circle"
   ],
+  "leanRef": "qou:QOU.Observations.MirrorConjugation.mirror_conjugation_every_item",
   "text": "mirror-conjugation-unit-circle-proof.md",
   "provenance": "authored"
 }

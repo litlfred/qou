@@ -70,9 +70,9 @@ theorem sixCoeffs_zero (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1))
     mul_one] at m01 m10 m00 m11
   clear hT hS hM hm
   have hv := Ring.mul_inverse_cancel _ h2
-  have hqu : IsUnit q := isUnit_of_mul_eq_one _ _ hq
+  have hqu : IsUnit q := IsUnit.of_mul_eq_one (a := _) _ hq
   have hs : IsUnit (q + qi) := by
-    refine isUnit_of_mul_eq_one _ (q * Ring.inverse (q ^ 2 + 1)) ?_
+    refine IsUnit.of_mul_eq_one (a := _) (q * Ring.inverse (q ^ 2 + 1)) ?_
     linear_combination hv + Ring.inverse (q ^ 2 + 1) * hq
   generalize Ring.inverse (q ^ 2 + 1) = v at *
   -- `m10 = K·(c₃ - c₄q⁻¹ + c₅q - c₆) = 0` with `K` a unit, so the bracket vanishes.

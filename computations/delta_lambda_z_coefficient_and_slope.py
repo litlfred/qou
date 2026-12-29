@@ -158,17 +158,30 @@ def main() -> int:
 
     b = WitnessBuilder("delta-lambda-z-coefficient-and-slope",
                        engine="python+canonical-binding", start_time=t0)
+    # Every number below is read from this run's own rows, never typed in:
+    # the typed copies (−1.33/−1.77, 22.7/30.8/32.6, 0.63/1.02/1.70) went stale
+    # when binding-canonical.witness.json was regenerated on the current atom
+    # word, and the verdict asserted "holds for A≤4" against law_holds_A_le_4
+    # = false (bean qou-jq13, 2026-12-27).
+    def _devs(atoms):
+        return ", ".join(f"{a} {by[a]['deviation_from_law']:+.2f}"
+                         for a in atoms if a in by)
+    pen = "; ".join(f"{p['proton_excess_penalty']:+.2f} at A={p['A']} "
+                    f"({p['proton_rich']}/{p['mirror']})" for p in pairs)
+    light_txt = ("holds for A≤4 within 0.5" if light_ok else
+                 f"does NOT hold even for A≤4 (deviations {_devs(LIGHT)})")
+    verdict = ("10A−5 is a light-nucleus (A≤4) artifact; the global A-law is "
+               "refuted at A≥5 (scope-limited negative (a))." if light_ok and heavy_refuted
+               else f"10A−5 {light_txt}; at A≥5 the deviations are "
+                    f"{_devs(HEAVY)} (refuted at A≥5: {heavy_refuted}). "
+                    "Scope-limited negative (a).")
     (b.set_description(
         "Slope test + Z-coefficient test on the canonical residual Δ_λ. "
-        "(1) SLOPE: log_q0 Δ_λ ≈ 10A−5 holds ONLY for A≤4 (slope ~10); at "
-        "A≥5 (⁶Li/⁷Li/⁷Be) it collapses to ~0.4–2.7/nucleon — the global "
-        "10A−5 extrapolation is REFUTED (scope-(a)): B_pred saturates while "
-        "B_AME grows linearly, so log Δ_λ grows logarithmically; slope-10 was "
-        "a light-nucleus coincidence broken at the ⁴He shell. (2) Z-CORRECTION: "
-        "the proton-excess penalty (mirror-pair split) is −1.33 at A=3 (³He/T) "
-        "and −1.77 at A=7 (⁷Be/⁷Li) — SIGN derived from the p≠n intra-writhe "
-        "seed (proton +3 > neutron +1), MAGNITUDE O(−1.5) but not a single "
-        "derivable constant (no fit; Δ_λ gate). NOT wired.")
+        f"(1) SLOPE: log_q0 Δ_λ ≈ 10A−5 {light_txt}; at A≥5 the deviations are "
+        f"{_devs(HEAVY)}. (2) Z-CORRECTION: the proton-excess penalty "
+        f"(mirror-pair split) is {pen} — SIGN expected from the p≠n intra-writhe "
+        "seed (proton +3 > neutron +1), MAGNITUDE not a single derivable "
+        "constant (no fit; Δ_λ gate). NOT wired.")
      .add_data("q0", fmt(q0))
      .add_data("slope_test", {
          "rows": slope_rows,
@@ -185,15 +198,13 @@ def main() -> int:
          # residual witness.
          "light_bar_needed": None if light_bar_needed is None else f"{light_bar_needed:.4f}",
          "light_bar_asserted": "0.5",
-         "verdict": "10A−5 is a light-nucleus (A≤4) artifact; the global "
-                    "A-law is refuted at A≥5 (scope-limited negative (a)).",
+         "verdict": verdict,
          "root_cause": "B_pred saturates (~0.7-0.8); B_AME ~linear ⇒ log Δ_λ "
                        "~logarithmic ⇒ slope-10 unsustainable past ⁴He shell"})
      .add_data("z_correction", {
          "mirror_pairs": pairs,
          "sign_derived_from_3gt1_seed": bool(sign_ok),
-         "magnitude": "O(−1.5)/excess-proton; −1.33 (A=3) vs −1.77 (A=7), ~33% "
-                      "drift ⇒ NOT a single derivable constant (no fit)",
+         "magnitude": f"{pen}; not a single derivable constant (no fit)",
          "interpretation": "bar-odd Z-correction survives the bar-even leading "
                            "collapse — independent channels, as the writhe split predicts"}))
     # Split, 2026-08-23. These were one assertion joined by AND, so the
@@ -204,16 +215,15 @@ def main() -> int:
     b.add_assertion("slope_10A5_refuted_at_A_ge_5",
                     computed=str(int(bool(heavy_refuted))), expected="1",
                     tolerance="0",
-                    source="THE FINDING: |dev| > 5 for all of 6Li, 7Li, 7Be "
-                           "(measured 22.7, 30.8, 32.6) -- the slope collapses "
-                           "from ~10/nucleon to ~1, refuting the global A-law. "
+                    source="|dev| > 5 for all of 6Li, 7Li, 7Be "
+                           f"(this run: {_devs(HEAVY)}), refuting the global A-law. "
                            "Scope-(a): the global reading is excluded, the "
                            "crossing bookkeeping is not.")
     b.add_assertion("slope_10A5_holds_at_A_le_4_within_0p5",
                     computed=str(int(bool(light_ok))), expected="1",
                     tolerance="0",
-                    source="EXPECTED RED. |dev| for D, T, 4He measures 0.63, "
-                           "1.02, 1.70 -- none below the 0.5 bar this claim "
+                    source=f"EXPECTED RED. |dev| for D, T, 4He this run: {_devs(LIGHT)} "
+                           "-- none below the 0.5 bar this claim "
                            "asserts. The <0.5 figure came from a docstring "
                            "table (-0.01/-0.07/+0.27) that was stale in every "
                            "row. Whether 0.5 was ever the right bar is left "

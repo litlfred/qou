@@ -25,7 +25,7 @@
     "ground-ring",
     "filtration"
   ],
-  "leanRef": "qou:QOU.Core.ComponentChirality.mixed_chirality_obstruction",
+  "leanRef": "qou:QOU.Core.ComponentChirality.component_chirality_gluing",
   "text": "component-chirality-gluing.md",
   "provenance": "authored"
 }

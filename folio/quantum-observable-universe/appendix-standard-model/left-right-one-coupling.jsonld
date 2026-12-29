@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:left-right-one-coupling",
+  "kind": "proposition",
+  "title": "One symmetry between a colour and an isospin strand leaves one coupling in the left--right stage",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-one-more-strand-symmetry"
+  ],
+  "cites": [
+    "references/pati-salam1974",
+    "references/senjanovic-mohapatra1975",
+    "references/mohapatra-senjanovic1980",
+    "references/bertolini-diluzio-malinsky2009"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "unification",
+    "left-right"
+  ],
+  "leanRef": "qou:QOU.StandardModel.LeftRightOneCoupling.left_right_one_coupling",
+  "text": "left-right-one-coupling.md",
+  "provenance": "authored"
+}

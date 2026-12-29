@@ -30,7 +30,7 @@ theorem two_step_increment_tendsto (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < 
   have hlog1 : Tendsto (fun m => Real.log (1 + b (m + 1) / b m)) atTop (𝓝 0) := by
     have hc : ContinuousAt Real.log (1 + 0) := by
       apply Real.continuousAt_log; norm_num
-    simpa using hc.tendsto.comp (tendsto_const_nhds.add hr)
+    first | exact hc.tendsto.comp (tendsto_const_nhds.add hr) | simpa [Function.comp_def] using hc.tendsto.comp (tendsto_const_nhds.add hr) | (convert hc.tendsto.comp (tendsto_const_nhds.add hr) using 2 <;> simp [Function.comp_def])
   have hQ := (tendsto_log_qInt_sub hq).comp (tendsto_add_atTop_nat k)
   have hsum : Tendsto (fun m : ℕ =>
       ((Real.log (qIntBal q (m + k)) - ((m + k : ℕ) : ℝ) * Real.log q)

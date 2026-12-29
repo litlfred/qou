@@ -237,7 +237,7 @@ theorem common_factor {A B C D : E} (h1 : tp A * D - tp C * B = 1)
     have h := hmix p.1 p.2 q.1 q.2
     have a1 := hA p; have a2 := hA q; have b1 := hB p; have b2 := hB q
     have c1 := hC p; have c2 := hC q; have d1 := hD p; have d2 := hD q
-    simp only at a1 a2 b1 b2 c1 c2 d1 d2
+    (try simp only at a1 a2 b1 b2 c1 c2 d1 d2)
     rw [a1, a2, b1, b2, c1, c2, d1, d2] at h
     exact mul_left_cancel₀ hne (by linear_combination -h)
   obtain ⟨c, hc⟩ := multiple_of_parallel hu hpar
@@ -677,8 +677,8 @@ theorem symp_rel {M : Blocks E} (hM : IsSymplecticFor stdS M) :
       tp M.A * M.D - tp M.C * M.B = 1 ∧ tp M.D * M.A - tp M.B * M.C = 1 := by
   refine ⟨dot4_ext fun x y => ?_, dot4_ext fun x y => ?_, dot4_ext fun x y => ?_,
     dot4_ext fun x y => ?_⟩
-  · simpa only [stdS_tp] using hM.ac x y
-  · simpa only [stdS_tp] using hM.bd x y
+  · simpa only [stdS_tp, Module.End.mul_apply] using hM.ac x y
+  · simpa only [stdS_tp, Module.End.mul_apply] using hM.bd x y
   · simpa only [stdS_tp, LinearMap.sub_apply, Module.End.mul_apply, map_sub, Module.End.one_apply]
       using hM.ad x y
   · simpa only [stdS_tp, LinearMap.sub_apply, Module.End.mul_apply, map_sub, Module.End.one_apply]
@@ -973,8 +973,8 @@ product of `S₅` and `Γ₀(5)`. The fixed half-plane itself is `mem_halfPlane_
 the two groups on it is `act_line`.
 
 Cited result: pjm-v154-n1-p09-s#theorem:1 (part; missing: that the period `τ₀` of Bring's curve
-satisfies no quadratic equation over the integers, which `mem_of_act_point` needs to give the
-last sentence of the theorem) -/
+has `j(τ₀) = -5·29³/2⁵`, from which `BringPeriodStabilizer.mem_of_act_period` gives the last
+sentence of the theorem) -/
 theorem stabilizer_iff [CharZero K] {ι : K} (hne : (halfPlane ι).Nonempty) (M : Blocks E) :
     (IsSymplecticFor stdS M ∧ ∀ Z ∈ halfPlane ι, act (bc M) Z ∈ halfPlane ι) ↔
       ∃ (σ : Equiv.Perm (Fin 5)) (a b c d : ℤ), a * d - 5 * b * c = 1 ∧
@@ -1015,7 +1015,7 @@ theorem stabilizer_iff [CharZero K] {ι : K} (hne : (halfPlane ι).Nonempty) (M 
         rw [← smul_mul_assoc, ← hw, Units.mul_inv]
       have h2 := congrArg (fun X : Module.End K _ => ent4 X 0 0) h1
       have h3 : ent4 (1 : Module.End K (Fin 4 → K)) 0 0 = 1 := by simp [ent4]
-      exact isUnit_of_mul_eq_one _
+      exact IsUnit.of_mul_eq_one (a := _)
         (ent4 (bcE (tp (rho σ⁻¹)) * (↑w⁻¹ : Module.End K _)) 0 0)
         (by simpa only [ent4, LinearMap.smul_apply, Pi.smul_apply, smul_eq_mul] using h2.trans h3)
     refine (mem_halfPlane_iff ι _).2 ⟨_, act_line σ a b c d τ hu', ?_⟩

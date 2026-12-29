@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_network_dispersal_threshold_probe.py",
   "schema": "witness/v1",
   "probe": "qbeta_network_dispersal_threshold_probe",
   "issue": 10846,

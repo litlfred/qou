@@ -77,7 +77,7 @@ noncomputable def barOddPart (x : K) : K := (x - Ring.inverse x) * Ring.inverse 
 theorem inverse_of_sq_eq_neg_one {ζ : K} (hζ : ζ ^ 2 = -1) : Ring.inverse ζ = -ζ := by
   have h : ζ * -ζ = 1 := by linear_combination -hζ
   rw [← one_mul (Ring.inverse ζ), eq_comm,
-    Ring.eq_mul_inverse_iff_mul_eq _ _ _ (isUnit_of_mul_eq_one _ _ h), mul_comm, h]
+    Ring.eq_mul_inverse_iff_mul_eq _ _ _ (IsUnit.of_mul_eq_one (a := _) _ h), mul_comm, h]
 
 /-- **`Re 𝔙 ↦ i·Im-channel`, on `G_m`.**  Multiplying by `ζ` with `ζ² = −1`
 sends the bar-even part to `ζ ×` the bar-odd part. -/

@@ -20,7 +20,7 @@ the per-derivation reading above:
   the *atomic-braid mass formula* in the Particles chapter, the binding
   correction is $\alpha \cdot \sum_i \ln\lvert \hat V_i \rvert$
   where $\alpha = m_e \cdot 8G$ is the
-  [Borromean–Catalan binding scale](#conj:binding-scale-catalan) (itself a conjecture)
+  [Borromean energy scale](#def:binding-scale-catalan) (a chosen unit)
   and $G \approx 0.9160$ is Catalan's constant.  Per
   [the mass-endomorphism tower](#ident:mass-endomorphism-tower),
   $\alpha\,\ln\lvert V \rvert$ is the leading-order expansion of
@@ -34,7 +34,7 @@ the per-derivation reading above:
   At $z = q^3/(q^2+1)$ this is not $m_e \cdot \tau(C_{\dim_q})$, since
   $\tau(p_\lambda) = 0$ on every block with three or more rows.  Empirically the bound–free differential vanishes for
   the atomic-braid $\tau$, so $T_4$ contributes no binding at
-  this stage (open question — see remarks).
+  this stage (open question; see item 1 below).
 - *$T_5$ binding (chirality):* per
   [chirality dual-space derivation](#prop:chirality-dual-space-derivation),
   $T_5 = (a_K - 1) \cdot T_1$ as a multiplicative correction on

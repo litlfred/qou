@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "glendenning1991",
+  "type": "article-journal",
+  "title": "Reconciliation of neutron-star masses and binding of the Λ in hypernuclei",
+  "author": [
+    {
+      "family": "Glendenning",
+      "given": "N. K."
+    },
+    {
+      "family": "Moszkowski",
+      "given": "S. A."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "volume": "67",
+  "issue": "18",
+  "page": "2414-2417",
+  "DOI": "10.1103/PhysRevLett.67.2414",
+  "URL": "https://doi.org/10.1103/PhysRevLett.67.2414",
+  "note": "verified 2026-12-27 on Scilit record (authors, issue, pages, DOI)"
+}

@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 -/
+import Mathlib.Tactic.LinearCombination
 import TwistedFrobeniusHopf.SweedlerJet
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation

@@ -125,7 +125,7 @@ theorem finrank_L_pdiv (D : Divisor R₁ R₂) {f : F} (hf : f ≠ 0) :
 noncomputable def H1Equiv (D : Divisor R₁ R₂) {f : F} (hf : f ≠ 0) :
     H1 k F D ≃ₗ[k] H1 k F (D + pdiv R₁ R₂ f) :=
   Submodule.Quotient.equiv _ _ (mulEquiv' hf) (by
-    rw [U₁_pdiv D hf, U₂_pdiv D hf, Submodule.map_sup]; rfl)
+    rw [U₁_pdiv D hf, U₂_pdiv D hf, Submodule.map_sup])
 
 theorem deg_pdiv_of [∀ v : HeightOneSpectrum R₁, FiniteDimensional k (R₁ ⧸ v.asIdeal)]
     [∀ v : HeightOneSpectrum R₂, FiniteDimensional k (R₂ ⧸ v.asIdeal)] (c : ℤ) {f : F} (hf : f ≠ 0) (D : Divisor R₁ R₂)

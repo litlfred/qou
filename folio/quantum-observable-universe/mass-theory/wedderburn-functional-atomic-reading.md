@@ -13,7 +13,7 @@ $$
 
 The reading adds one named input to the choice (W) of the theorem:
 
-- (C) the scale $\alpha = m_e \times 8G$ is the archimedean evaluation of the algebraic binding scale $m_e \cdot \mathrm{Vol}_q(\mathcal{B}_3)$, with $\mathrm{Vol}(\mathcal{B}_3) = 8G$ the Borromean volume, and is conditional on the [binding-scale conjecture](#conj:binding-scale-catalan).
+- (C) the scale is the [Borromean energy scale](#def:binding-scale-catalan) $\alpha = m_e \times 8G$, with $\mathrm{Vol}(\mathcal{B}_3) = 8G$ the Borromean volume. This is a choice, not a derived value.
 
 Given (W) and (C), every quantity in $\mathfrak{m}(Z, N)$ is fixed by $q_0$ and $m_e$, and the formula has no fitted parameter. The binding term $\mathcal{W}_\alpha(\mathcal{A})$ is the weighted sum of the three extremal-block invariants of the atomic braid; the block correspondence of the theorem holds for it unconditionally, and only the value of $\alpha$ rests on (C).
 

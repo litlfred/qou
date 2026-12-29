@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:qns-shell-tail-collapse",
   lean: {
-    ref: "qou:QOU.FluidDynamics.PhysicalLayerLeray.trajectory_tail_collapse",
+    ref: "qou:QOU.FluidDynamics.PhysicalLayerLeray.shell_tail_collapse",
   },
   title:
     "Per-amplitude tail collapse in the discrete $q$-shell hierarchy",
@@ -15,6 +15,7 @@ export default proposition({
     "tail-bounds",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.FluidDynamics.PhysicalLayerLeray.shell_tail_collapse. Axioms propext, Classical.choice, Quot.sound at most. Issue #21134." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The six Lean declarations, in `QOU.FluidDynamics.PhysicalLayerLeray`: `rung_equilibrium_forced` (1), `trajectory_ladder_bounds` (2), `trajectory_tail_collapse` (3), and `rung_equilibrium_two_source`, `two_source_ladder_collapse`, `trajectory_two_source_bounds`, `multi_source_ladder_uniform` (4)." },
     {
       kind: "status",

@@ -33,7 +33,7 @@ theorem exists_finset_mul (h : H'.relIndex H ≠ 0) :
 theorem exists_finset_cover (h : H'.Commensurable H) {S : Set X} {F : Finset G}
     (hF : ∀ x : X, ∃ g ∈ H, ∃ t ∈ F, t⁻¹ • g⁻¹ • x ∈ S) :
     ∃ F' : Finset G, ∀ x : X, ∃ g ∈ H', ∃ t ∈ F', t⁻¹ • g⁻¹ • x ∈ S := by
-  obtain ⟨D, hD⟩ := exists_finset_mul h.1
+  obtain ⟨D, hD⟩ := exists_finset_mul (H' := H') (H := H) (by haveI := h.1; exact Subgroup.relIndex_ne_zero)
   refine ⟨(D.finite_toSet.image2 (· * ·) F.finite_toSet).toFinset, fun x => ?_⟩
   obtain ⟨g, hg, t, ht, hx⟩ := hF x
   obtain ⟨k, hk, d, hd, rfl⟩ := hD g hg
@@ -43,7 +43,7 @@ theorem exists_finset_cover (h : H'.Commensurable H) {S : Set X} {F : Finset G}
 theorem finite_meet (h : H'.Commensurable H) {S : Set X}
     (hS : ∀ a b : G, {g | g ∈ H ∧ ∃ x ∈ S, a • g • b • x ∈ S}.Finite) (a b : G) :
     {g | g ∈ H' ∧ ∃ x ∈ S, a • g • b • x ∈ S}.Finite := by
-  obtain ⟨D, hD⟩ := exists_finset_mul h.2
+  obtain ⟨D, hD⟩ := exists_finset_mul (H' := H) (H := H') (by haveI := h.2; exact Subgroup.relIndex_ne_zero)
   refine (D.finite_toSet.biUnion fun d _ => (hS a (d * b)).image (· * d)).subset ?_
   rintro g ⟨hg, x, hx, hgx⟩
   obtain ⟨k, hk, d, hd, rfl⟩ := hD g hg

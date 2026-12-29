@@ -3,11 +3,12 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:live-blocks-audible",
   title: "The live blocks are the audible blocks",
-  lean: { ref: "qou:QOU.LiveBlocksAudible.radical_iff_live_blocks_vanish" },
+  lean: { ref: "qou:QOU.LiveBlocksAudible.live_blocks_audible" },
   uses: ["def:confined-particle", "prop:gamma-gamma-endpoint-selection", "prop:photons-cannot-hear-tl-kernel", "thm:jones-markov-trace"],
   cites: ["wenzl1988", "goodman-delaharpe-jones1989"],
   tags: ["markov-trace", "wedderburn-blocks", "confinement", "ilp", "isospectral", "vacuum-ring", "ring-first"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.LiveBlocksAudible.live_blocks_audible. Axioms propext, Classical.choice, Quot.sound at most. Issue #21147." },
     {
       kind: "note",
       date: "2026-12-14",

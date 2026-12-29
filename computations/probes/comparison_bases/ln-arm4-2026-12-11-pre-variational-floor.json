@@ -1,0 +1,23 @@
+{
+ "schema": "qou-comparison-basis/v1",
+ "role": "COMPARISON ARM ONLY - not the production LN arm_4, not a prediction",
+ "ruling": "owner card 2026-12-27 'Two arms: production + old basis' (issue #20862)",
+ "source": {
+  "path": "computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json",
+  "arm": "arm_4_combined_ln_shared_hf_pauli_y1",
+  "commits_carrying_these_values": {
+   "5ea16ab3d2": "5ea16ab3d2ea0fc1ec1dcf4e82eb8b2a229bda24",
+   "559de5a7a2": "559de5a7a2698dd2f864d4062520aef8563f88a0"
+  },
+  "blob_sha256": {
+   "5ea16ab3d2": "90ab30c561d2b3fb56d2ada76e5272cd99552600fbc2db09a8658ce65f4818a1",
+   "559de5a7a2": "320070988c444db76235319503d244e57c2b1510eba042834e61d4ba87304f66"
+  },
+  "superseded_by": "06f07ca3fd variational floor (2026-12-15), 42a734d853 LN fixed point (2026-12-26)"
+ },
+ "arm_4": {
+  "qalpha_1051_median_pct": "18.43607227400387568391007843347260045121454285699097966243119269487870132700480563777",
+  "binding_2548_median_pct": "0.5560637525828773549656704162409014299324816520164682924979481029675260579064664048794",
+  "qalpha_midheavy_150_to_209_median_pct": "24.16938133641985781659539108893229355988217775128577548692953104270577995778120478436"
+ }
+}

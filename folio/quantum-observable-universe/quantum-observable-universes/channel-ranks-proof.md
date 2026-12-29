@@ -1,24 +1,24 @@
-We write $\epsilon$ for $\tau(\epsilon)$ and $w$ for $\tau(\eta)(1)$. The idea is that a nondegenerate form looks like a trace: in a suitable basis it is the sum of the diagonal coordinates. The kernel of such a functional has an obvious basis, and the ranks can be read off.
+We write $\epsilon$ for $\tau(\epsilon)$ and $w$ for $\tau(\eta)(1)$. A nondegenerate form looks like a trace: in a suitable basis it is the sum of the diagonal coordinates. The kernel of such a functional has an explicit basis, and the ranks can be read off.
 
 **Item 1.** Let $b_1, \dots, b_n$ be a basis of $V$, put $\epsilon_{ij} = \epsilon(b_i \otimes b_j)$, and let $w = \sum w_{ij}\, b_i \otimes b_j$. The snake identity, applied to $b_i$, says that $\sum_l w_{ml}\,\epsilon_{li}$ is $1$ for $m = i$ and $0$ otherwise. So the matrices $(w_{ij})$ and $(\epsilon_{ij})$ are inverse to each other. Hence the vectors $b'_j = \sum_k w_{kj}\, b_k$ form a basis of $V$, and
 $$
   \epsilon(b_i \otimes b'_j) = \begin{cases} 1 & i = j, \\ 0 & i \neq j . \end{cases}
 $$
-The $n^2$ vectors $b_i \otimes b'_j$ form a basis of $V \otimes V$. We subtract from each of them its value under $\epsilon$ times $b_1 \otimes b'_1$. The vectors
+The $n^2$ vectors $b_i \otimes b'_j$ form a basis of $V \otimes V$. One subtracts from each of them its value under $\epsilon$ times $b_1 \otimes b'_1$. The vectors
 $$
   b_i \otimes b'_j \ (i \neq j), \qquad b_i \otimes b'_i - b_1 \otimes b'_1 \ (i \neq 1)
 $$
-lie in $P_+$. They are linearly independent, because the vector $b_i \otimes b'_j$ occurs only in the member that belongs to $(i,j)$. They span $P_+$: if we subtract the matching combination from an element of $P_+$, a multiple $c\, b_1 \otimes b'_1$ remains, it lies in $P_+$, and $c = \epsilon(c\, b_1 \otimes b'_1) = 0$. So $P_+$ is free of rank $n^2 - 1$.
+lie in $P_+$. They are linearly independent, because the vector $b_i \otimes b'_j$ occurs only in the member that belongs to $(i,j)$. They span $P_+$: if one subtracts the matching combination from an element of $P_+$, a multiple $c\, b_1 \otimes b'_1$ remains, it lies in $P_+$, and $c = \epsilon(c\, b_1 \otimes b'_1) = 0$. So $P_+$ is free of rank $n^2 - 1$.
 
 For $P_-$ let $u$ be the functional on $V \otimes V$ that sends $\sum x_{ij}\, b_i \otimes b_j$ to $\sum_l x_{1l}\,\epsilon_{l1}$. Then $u(w) = 1$. So $rw = 0$ implies $r = u(rw) = 0$, and $w$ is a basis of $P_- = Rw$.
 
-**Item 2.** Write $B$ for the transcribed crossing. Since $\tau(\eta \circ \epsilon)(x) = \epsilon(x)\,w$, we have
+**Item 2.** Write $B$ for the transcribed crossing. Since $\tau(\eta \circ \epsilon)(x) = \epsilon(x)\,w$, one has
 $$
   B x = a x + a^{-1} \epsilon(x)\, w , \qquad \epsilon(w) = \delta .
 $$
 First, $Bx = ax$ means $a^{-1}\epsilon(x)\,w = 0$. As $w$ is a basis of $P_-$, this holds exactly if $\epsilon(x) = 0$.
 
-Next, $Bw = (a + a^{-1}\delta)\,w$. Conversely, let $Bx = (a + a^{-1}\delta)\,x$. Then $\epsilon(x)\,w = \delta x$. Apply $u$: we get $\epsilon(x) = \delta\, u(x)$. So $\delta\,(u(x)\,w - x) = 0$. If $\delta$ is not a zero divisor in $R$, then it is not one on the free module $V \otimes V$, and $x = u(x)\,w$ lies in $P_-$.
+Next, $Bw = (a + a^{-1}\delta)\,w$. Conversely, let $Bx = (a + a^{-1}\delta)\,x$. Then $\epsilon(x)\,w = \delta x$. Apply $u$: one gets $\epsilon(x) = \delta\, u(x)$. So $\delta\,(u(x)\,w - x) = 0$. If $\delta$ is not a zero divisor in $R$, then it is not one on the free module $V \otimes V$, and $x = u(x)\,w$ lies in $P_-$.
 
 If $rw \in P_+$, then $r\delta = \epsilon(rw) = 0$. So $P_+ \cap P_- = 0$ if $\delta$ is not a zero divisor. If $\delta$ is a unit, then every $x$ is the sum of $x - \delta^{-1}\epsilon(x)\,w \in P_+$ and $\delta^{-1}\epsilon(x)\,w \in P_-$. Conversely, let $P_+ + P_- = V \otimes V$. Then $b_1 \otimes b'_1 = y + rw$ with $y \in P_+$, and $\epsilon$ gives $1 = r\delta$. So $\delta$ is a unit.
 

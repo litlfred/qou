@@ -24,7 +24,7 @@ lemma deriv_change {k l : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) (hl
     (hs' : a s ∈ l.source) : deriv (fun t => l (a t)) s =
       fderiv ℝ (fun z => l (k.symm z)) (k (a s)) (deriv (fun t => k (a t)) s) := by
   have h1 : DifferentiableAt ℝ (fun z => l (k.symm z)) (k (a s)) :=
-    (contDiffAt_change hl hk (by rwa [k.left_inv hs])).differentiableAt le_rfl
+    (contDiffAt_change hl hk (by rwa [k.left_inv hs])).differentiableAt one_ne_zero
   have h2 : DifferentiableAt ℝ (fun t => k (a t)) s :=
     mdifferentiableAt_iff_differentiableAt.1 ((hk.mdiff hs).comp s ha)
   have h3 := (h1.hasFDerivAt.comp_hasDerivAt s h2.hasDerivAt).deriv

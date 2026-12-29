@@ -8,7 +8,7 @@ For each irreducible representation $V_\lambda$ of $U_q(\mathfrak{sl}_n)$ (and h
   T_1 = [[1,2],[3]]  --(\tilde{f}_1)-->  T_2 = [[1,3],[2]]
 ```
 
-This single edge has weight $b_\lambda = b$. The $N=1$ eigenphase shift $-b\,\hbar_q^2/2$ equals this matrix element multiplied by $\hbar_q^2/2$. The same coupling enters the second-rung factor $(1 - b^2\hbar_q^4)$, which is taken as given here rather than derived. This construction fixes the data used downstream.
+This single edge has weight $b_\lambda = b$. The $N=1$ eigenphase shift $-b\,\hbar_q^2/2$ equals this matrix element multiplied by $\hbar_q^2/2$. The same coupling enters the second-rung factor $(1 - b^2\hbar_q^4)$, which is taken as given here rather than derived.
 
 **2. Jucys–Murphy elements (diagonal eigenphase envelope)**
 

@@ -83,7 +83,7 @@ theorem exp_mul_oneSubExpNeg {a : A} (ha : a ∈ I) : hI.exp a * oneSubExpNeg hI
 theorem mul_oneSubExpNeg_sq_eq_iff {a : A} (ha : a ∈ I) (V M : A) :
     C M * oneSubExpNeg hI a ^ 2 = C V ↔ C M * (hI.exp a - 1) ^ 2 = C V * hI.exp a ^ 2 := by
   have hu : IsUnit (hI.exp a ^ 2) :=
-    (isUnit_of_mul_eq_one _ _ (exp_mul_exp_neg hI ha)).pow 2
+    (IsUnit.of_mul_eq_one _ (exp_mul_exp_neg hI ha)).pow 2
   have key : (hI.exp a - 1) ^ 2 = hI.exp a ^ 2 * oneSubExpNeg hI a ^ 2 := by
     rw [← exp_mul_oneSubExpNeg hI ha]; ring
   rw [key]
@@ -100,7 +100,7 @@ constant term 1, resp. 0) determine them as `exp(aX)` and `−log(1 − hX)`. -/
 open scoped PowerSeries
 
 /-- `d/dX exp(aX) = a · exp(aX)`. -/
-theorem derivative_exp {a : A} (ha : a ∈ I) : d⁄dX A (hI.exp a) = C a * hI.exp a := by
+theorem derivative_exp {a : A} (ha : a ∈ I) : d⁄dX (hI.exp a) = C a * hI.exp a := by
   ext n
   have h := hI.mul_dpow (m := 1) (n := n) ha
   rw [hI.dpow_one ha, Nat.choose_one_right, add_comm 1 n] at h
@@ -116,7 +116,7 @@ noncomputable def pdLog (h : A) : PowerSeries A :=
 
 /-- `d/dX pdLog(h) = Σ h^{m+1} Xᵐ`. -/
 theorem derivative_pdLog {h : A} (hh : h ∈ I) :
-    d⁄dX A (pdLog hI h) = PowerSeries.mk fun m => h ^ (m + 1) := by
+    d⁄dX (pdLog hI h) = PowerSeries.mk fun m => h ^ (m + 1) := by
   ext m
   rw [coeff_derivative, coeff_mk, ← hI.factorial_mul_dpow_eq_pow hh]
   simp only [pdLog, coeff_mk, Nat.factorial_succ]
@@ -133,7 +133,7 @@ theorem one_sub_mul_geom (h : A) :
 
 /-- The ODE of `−log(1 − hX)`: `(1 − hX) · d/dX pdLog(h) = h`, over any commutative ring. -/
 theorem pdLog_ode {h : A} (hh : h ∈ I) :
-    (1 - C h * X) * d⁄dX A (pdLog hI h) = C h := by
+    (1 - C h * X) * d⁄dX (pdLog hI h) = C h := by
   rw [derivative_pdLog hI hh, one_sub_mul_geom]
 
 /-! ## Divided-power series and binomial convolution
@@ -163,7 +163,7 @@ theorem dpSeries_mul {a : A} (ha : a ∈ I) (b c : ℕ → A) :
 
 /-- The derivative of a divided-power series: `d/dX Σ bₙ γₙ(a) Xⁿ = a · Σ bₙ₊₁ γₙ(a) Xⁿ`. -/
 theorem derivative_dpSeries {a : A} (ha : a ∈ I) (b : ℕ → A) :
-    d⁄dX A (dpSeries hI b a) = C a * dpSeries hI (fun n => b (n + 1)) a := by
+    d⁄dX (dpSeries hI b a) = C a * dpSeries hI (fun n => b (n + 1)) a := by
   ext n
   have h := hI.mul_dpow (m := n) (n := 1) ha
   rw [hI.dpow_one ha, Nat.choose_succ_self_right] at h
@@ -202,7 +202,7 @@ In divided powers this is the integer moment–cumulant recursion
 divided-power series `M = Σ μₙ γₙ(a)Xⁿ`, `K = Σ κₙ γₙ(a)Xⁿ`. -/
 theorem moment_cumulant_ode {a : A} (ha : a ∈ I) (μ κ : ℕ → A)
     (hrec : ∀ n, μ (n + 1) = binConv (fun i => κ (i + 1)) μ n) :
-    d⁄dX A (dpSeries hI μ a) = d⁄dX A (dpSeries hI κ a) * dpSeries hI μ a := by
+    d⁄dX (dpSeries hI μ a) = d⁄dX (dpSeries hI κ a) * dpSeries hI μ a := by
   rw [derivative_dpSeries hI ha, derivative_dpSeries hI ha, mul_assoc, dpSeries_mul hI ha]
   congr 2
   funext n
@@ -222,7 +222,7 @@ def involution : ℕ → ℕ
 /-- The divided-power involution series `Σ I(n) γₙ(a) Xⁿ` satisfies
 `d/dX F = (a + a²X) F`, the differential equation of `exp(aX + a²X²/2)`. -/
 theorem involution_ode {a : A} (ha : a ∈ I) :
-    d⁄dX A (dpSeries hI (fun n => (involution n : A)) a) =
+    d⁄dX (dpSeries hI (fun n => (involution n : A)) a) =
       (C a + C (a ^ 2) * X) * dpSeries hI (fun n => (involution n : A)) a := by
   rw [derivative_dpSeries hI ha]
   ext n
@@ -294,10 +294,10 @@ shift; (2) the moment–cumulant recursion gives `M' = K' M`; (3) the involution
 No factorial is inverted. -/
 theorem divided_power_generating_functions {a : A} (ha : a ∈ I) :
     (∀ b c : ℕ → A, dpSeries hI b a * dpSeries hI c a = dpSeries hI (binConv b c) a) ∧
-    (∀ b : ℕ → A, d⁄dX A (dpSeries hI b a) = C a * dpSeries hI (fun n => b (n + 1)) a) ∧
+    (∀ b : ℕ → A, d⁄dX (dpSeries hI b a) = C a * dpSeries hI (fun n => b (n + 1)) a) ∧
     (∀ μ κ : ℕ → A, (∀ n, μ (n + 1) = binConv (fun i => κ (i + 1)) μ n) →
-      d⁄dX A (dpSeries hI μ a) = d⁄dX A (dpSeries hI κ a) * dpSeries hI μ a) ∧
-    (d⁄dX A (dpSeries hI (fun n => (involution n : A)) a) =
+      d⁄dX (dpSeries hI μ a) = d⁄dX (dpSeries hI κ a) * dpSeries hI μ a) ∧
+    (d⁄dX (dpSeries hI (fun n => (involution n : A)) a) =
       (C a + C (a ^ 2) * X) * dpSeries hI (fun n => (involution n : A)) a) ∧
     (∀ b : ℕ → A, (∀ n, binConv b (fun j => if j = 0 then 0 else (-1) ^ (j + 1)) n =
         if n = 1 then 1 else 0) →

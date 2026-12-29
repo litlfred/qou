@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.TLGluedTensor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Associativity of the tensor in the glued Temperley–Lieb category
 
@@ -172,7 +175,7 @@ theorem tensLvl_cup {A c n : ℕ} (hn : n = A + 2) (x : TLFin K δ n) :
       ((tens δ x (1 : TLFin K δ c) * (Ring.inverse δ • zig δ (n + c + 1) (A + 1) (c + 2)) : TLFin K δ _) :
         Q T (n + c + 1)) := by
   unfold tensLvl sUQ sVQ
-  rw [P_self, slideV_base, tens_one, slideU_one' (isUnit_of_mul_eq_one δ ε hε) hn,
+  rw [P_self, slideV_base, tens_one, slideU_one' (IsUnit.of_mul_eq_one (a := δ) ε hε) hn,
     ← RingCon.coe_one, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, one_mul]
 
 include hε in
@@ -182,7 +185,7 @@ theorem tensLvl_cap {A c n : ℕ} (hn : n = A + 2) (x : TLFin K δ n) :
       (((Ring.inverse δ • zag δ (n + c + 1) (A + 1) (c + 2)) * tens δ x (1 : TLFin K δ c) : TLFin K δ _) :
         Q T (n + c + 1)) := by
   unfold tensLvl sUQ sVQ
-  rw [P_self, slideU_base, tens_one, slideV_one' (isUnit_of_mul_eq_one δ ε hε) hn,
+  rw [P_self, slideU_base, tens_one, slideV_one' (IsUnit.of_mul_eq_one (a := δ) ε hε) hn,
     ← RingCon.coe_one, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, mul_one]
 
 include hε in
@@ -225,7 +228,7 @@ theorem assoc_cup_second (a b c : ℕ) :
     smul_mul_smul_comm, gen_mul_zig (by omega), smul_smul, tensLvl_cup T hε rfl, cup_mul_zig,
     tensQ_one_coe, tens_one_left, map_smul, pl_zig _ (c + 2) (by omega), recastQ_coe, map_smul,
     recast_zig]
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   rw [show Ring.inverse δ * Ring.inverse δ * δ = Ring.inverse δ by linear_combination (Ring.inverse δ) * (Ring.inverse_mul_cancel δ hδ)]
 
 include hε in
@@ -242,7 +245,7 @@ theorem assoc_cap_second (a b c : ℕ) :
     smul_mul_smul_comm, zag_mul_gen (by omega), smul_smul, tensLvl_cap T hε rfl, zag_mul_cap,
     tensQ_one_coe, tens_one_left, map_smul, pl_zag _ (c + 2) (by omega), recastQ_coe, map_smul,
     recast_zag]
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   rw [show Ring.inverse δ * Ring.inverse δ * δ = Ring.inverse δ by linear_combination (Ring.inverse δ) * (Ring.inverse_mul_cancel δ hδ)]
 
 theorem one_mem_HomSp (c : ℕ) : (1 : Q T c) ∈ HomSp T c c c := by
@@ -288,13 +291,13 @@ noncomputable def gl (N : ℕ) {a b : ℕ} (ha : a ≤ N) (pa : a % 2 = N % 2) (
     (GObj.mk a : GObj T hε) ⟶ GObj.mk b :=
   (leg T hε N).map (X := ⟨a, ha, pa⟩) (Y := ⟨b, hb, pb⟩) (lmk φ hφ)
 
+set_option maxHeartbeats 1000000 in
 theorem pre_gl (N : ℕ) {a b : ℕ} (ha : a ≤ N) (pa : a % 2 = N % 2) (hb : b ≤ N)
     (pb : b % 2 = N % 2) (φ : Q T N) (hφ : φ ∈ HomSp T N a b) :
     pre (X := GObj.mk a) (Y := GObj.mk b) N ha pa hb pb (gl T hε N ha pa hb pb φ hφ) =
-      lmk φ hφ := by
-  apply (leg T hε N).map_injective
-  rw [leg_pre]
-  rfl
+      lmk φ hφ :=
+  (leg_faithful (T := T) (hε := hε) N).map_injective (X := ⟨a, ha, pa⟩) (Y := ⟨b, hb, pb⟩)
+    (leg_pre (X := GObj.mk a) (Y := GObj.mk b) N ha pa hb pb (gl T hε N ha pa hb pb φ hφ))
 
 theorem gl_pre (N : ℕ) {X Y : GObj T hε} (hX : X.a ≤ N) (pX : X.a % 2 = N % 2) (hY : Y.a ≤ N)
     (pY : Y.a % 2 = N % 2) (f : X ⟶ Y) :

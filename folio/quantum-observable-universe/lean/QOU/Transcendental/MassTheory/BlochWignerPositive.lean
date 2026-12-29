@@ -19,7 +19,7 @@ With `γ = π − α − β` and `Λ(π − x) = −Λ(x)`, the sum is
 `φ(α) = Λ(α) + Λ(β) − Λ(α + β)` on `[0, π − β]`. It vanishes at both ends, and
 `φ'(α) = log(sin(α + β)/sin α)`, whose sign is that of
 `sin(α + β) − sin α = 2 sin(β/2) cos(α + β/2)`: positive before the midpoint
-`(π − β)/2` and negative after. So `φ > 0` in the interior (`lob_sum_pos`).
+`(π − β)/2` and negative after. So `φ > 0` in the interior (`lob_add_sub_pos`).
 
 Consequences:
 * `regulator_nahmClass_pos`: a Nahm class with every shape in the upper half plane

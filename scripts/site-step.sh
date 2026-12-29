@@ -28,7 +28,9 @@
 #   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /en/accuracy/
 #              (no redirect from /accuracy/: owner, 2026-11-28, a clean break).
 #   beans      (site) the work plan, /en/beans/ (no redirect from /beans/: owner,
-#              2026-12-01, clean break; cat-harness-tools beans-board.ts).
+#              2026-12-01, clean break; cat-harness-tools beans-board.ts), and
+#              assets/work-items/blocks.json, the open work items per content
+#              block that the block panel's 🐞 Bugs pane reads (owner, 2026-12-27).
 #   qa         (site) the integrated QA panel, /en/qa/ (no redirect from /qa/:
 #              owner, 2026-12-01, clean break; qa-page-standalone.ts).
 #   lean       (site) the Lean library render, one sub-KG per Lake package
@@ -66,6 +68,7 @@
 #   relink     (site) the papers' own links the page cannot serve: a block's
 #              .md -> its anchor, an image or simulator copied in, any other
 #              repository file -> GitHub at this commit (site-extras.py --relink).
+#              Then the figure pictures and the simulators' side panel (--figures).
 #   simulations (site) the double-slit simulation, /en/simulations/double-slit/:
 #              a page plus facts.json, the values it needs read from the
 #              library entry's tables (scripts/build-double-slit-sim.py); and
@@ -297,7 +300,11 @@ beans)
     exit 0
   fi
   [ -d beans/defs ] || bun "$TOOLS/branch-store.ts" mount --id beans >/dev/null 2>&1 || bun "$TOOLS/state-mount.ts" >/dev/null || true
-  set +e; bun run "$BOARD" --repo . --out "$DIR/en/beans" --title "Work plan"; rc=$?; set -e
+  # --blocks-out: the open work items about each content block, for the block
+  # panel's 🐞 Bugs pane and badge (owner, 2026-12-27; cat-harness-tools#2747).
+  # The site chrome names this path in <meta name="fa-block-work-src">.
+  set +e; bun run "$BOARD" --repo . --out "$DIR/en/beans" --title "Work plan" \
+    --blocks-out "$DIR/assets/work-items/blocks.json"; rc=$?; set -e
   [ "$rc" = 3 ] && { echo "== site-step beans SKIPPED: no bean store is mounted."; exit 0; }
   exit "$rc"
   ;;
@@ -376,6 +383,9 @@ papers)
   ;;
 relink)
   python3 -I scripts/site-extras.py --relink "$DIR"
+  # The pictures of the figure blocks, and the simulators in a side panel
+  # (owner, 2026-12-27, issue #20815).
+  python3 -I scripts/site-extras.py --figures "$DIR"
   ;;
 rust-api)
   # Owner, 2026-12-03: the Rust library's API rendered and linked from the

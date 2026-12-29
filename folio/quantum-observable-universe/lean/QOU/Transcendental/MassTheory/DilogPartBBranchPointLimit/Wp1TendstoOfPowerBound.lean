@@ -28,7 +28,9 @@ theorem wp1_tendsto_of_powerBound {x c : ℝ} (hx0 : 0 < x) (hc : 0 < c) (K : �
       atTop (𝓝 (Real.pi ^ 2 / 6 - LiTwo x)) := by
   have hqq : Tendsto (fun j => (q j - 1) / q j) atTop (𝓝 0) := by
     have hn : Tendsto (fun j => q j - 1) atTop (𝓝 0) := by simpa using hqlim.sub_const 1
-    simpa using hn.div hqlim (by norm_num : (1 : ℝ) ≠ 0)
+    have h := hn.div hqlim (by norm_num : (1 : ℝ) ≠ 0)
+    rw [zero_div] at h
+    exact h
   have h1sub : Tendsto (fun j => 1 - x * (q j) ^ (n j)) atTop (𝓝 0) :=
     squeeze_zero (fun j => by linarith [hbelow j]) (fun j => hub j) hqq
   have hxqn : Tendsto (fun j => x * (q j) ^ (n j)) atTop (𝓝 1) := by
