@@ -175,3 +175,38 @@ producer's weight `w_tet` and isospin factor `uc²`; an alpha cell with its own 
 energy (Hafstad–Teller style, 2p2n labels placed explicitly) is not tested here, and the
 placement at non-closure A is the producer's ordering only. The heavy band (0.39 % without
 recoil) still has no term.
+
+## Step 4: the shape of the heavy error with no recoil (owner choice "Find the missing heavy term")
+
+Diagnostic only: `computations/nuclear/heavy_residual_shape_diagnostic.py`, witness
+`heavy-residual-shape-diagnostic.witness.json`. Signed residual `B_model − B_AME` of the
+recoil-free arm L1 (positive = over-bound), mean per band in MeV:
+
+| A | 5–8 | 9–12 | 13–16 | 17–24 | 25–39 | 40–56 | 57–99 | 100–149 | 150–199 | 200–239 | 240–299 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| mean | −6.65 | −6.15 | −2.50 | −1.08 | +1.37 | +4.73 | +5.89 | +6.07 | +5.63 | +5.35 | +3.47 |
+
+At A ≥ 150, by neutron excess I = (N−Z)/A: +6.16 (I < 0.12), +6.33, +4.34, +4.85 (I ≥ 0.22).
+
+**What the heavy error is.** Above A ≈ 50 the recoil-free model over-binds by a nearly
+constant 5.4–6.1 MeV, flat in A up to 240 and weakly dependent on neutron excess. That is
+the size and sign the recoil supplied at heavy A (−(3/4)ħω ≈ −6.7 at A = 100, −5.3 at
+A = 200), which is why arm 2 scored well there. Light nuclei have the opposite sign
+(−6.6 MeV, under-bound), which no single constant can fix; the light side is the one the
+exact cluster counts (E2, L3) already repair.
+
+**Literature.** A constant total-energy term is the A^0 order of the leptodermous
+expansion (volume A, surface A^{2/3}, curvature A^{1/3}, constant A^0). In the droplet
+model of Myers and Swiatecki the A^0 term is the Gaussian-curvature term; by Gauss–Bonnet
+the integral of the Gaussian curvature over a closed surface is 2π times its Euler
+characteristic, so for any ball-shaped nucleus it is the same number at every A. Mass
+models such as the FRDM (Möller, Nix, Myers, Swiatecki, ADNDT 59, 185, 1995) carry such a
+constant term as a fitted parameter. The producer's projection A(c0 − c1 A^{-1/3}) stops
+at the surface order, so it has no A^0 term by construction.
+
+**The model's own closure energies cannot fix it.** Fitting the exact closure energies
+(A = 68 … 340, uniform isospin) with 2, 3 and 4 leptodermous terms leaves closure
+residuals of 58, 54 and 50 MeV, and the four-term constant comes out at −1015 MeV: the
+lattice-shell scatter of the closures is ten times larger than the 6 MeV being sought, so
+a fit cannot separate it. A derived A^0 term would have to come from topology (the Euler
+characteristic of the ball's cell complex), not from fitting the closures.
