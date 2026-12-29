@@ -48,7 +48,7 @@ theorem right_inv_of_left_inv (E C : ι → ι → R)
     simp only [mapOf, LinearMap.coe_mk, AddHom.coe_mk, Finset.mul_sum]
     rw [Finset.sum_comm]
     simp only [← mul_assoc, ← Finset.sum_mul, h, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
   have hs : Function.Surjective (mapOf C) := fun v => ⟨mapOf E v, hCE v⟩
   have hi : Function.Injective (mapOf C) :=
     OrzechProperty.injective_of_surjective_endomorphism _ hs
@@ -64,7 +64,7 @@ theorem coform_smul_eq_zero (E C : ι → ι → R)
   intro r hr
   have h1 : ∀ l, r * C a l = 0 := fun l => by simpa [coform] using congrFun hr (a, l)
   have h2 := h a a
-  rw [if_pos rfl] at h2
+  simp only [ite_true] at h2
   calc r = r * ∑ l, C a l * E l a := by rw [h2, mul_one]
     _ = ∑ l, (r * C a l) * E l a := by rw [Finset.mul_sum]; simp [mul_assoc]
     _ = 0 := by simp [h1]
