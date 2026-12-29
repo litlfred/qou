@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T18:23:06.103640+00:00",
-  "commitSha": "840f7c6da953f94945605404474d6fd221c26915",
+  "computedAt": "2026-12-29T18:43:20.111707+00:00",
+  "commitSha": "f38442af8207ac72d418cc2ec1e63a8ad2729f72",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_polynomial_defects_zero",
@@ -141,12 +141,20 @@
       "source": "ProtonDecayAndSeesawScaleBridge.davidson_ibarra_floor_clearance"
     },
     {
-      "name": "davidson_ibarra_cp_asymmetry_1110_exceeds_floor_46x",
-      "computed": "0",
+      "name": "davidson_ibarra_floor_cleared_positive_cp_asymmetry_1110",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "ProtonDecayAndSeesawScaleBridge.davidson_ibarra_floor_clearance"
+    },
+    {
+      "name": "davidson_ibarra_headroom_46x_fails_at_pdg2024_scope_a_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Scope-(a) negative: M_R(1110)/M_DI > 46 held only at the superseded sin^2 theta_W = 0.23122 (46.22x); at PDG 2024 it is 44.9264x < 46 (threshold not retuned)"
     },
     {
       "name": "davidson_ibarra_cp_ratio_equals_MR_over_MDI_exact",
@@ -165,11 +173,11 @@
       "source": "ProtonDecayAndSeesawScaleBridge.custodial_lr_joint_window_consistency"
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "durationMs": 10,
   "computation": "proton-decay-and-seesaw-scale-bridge",
   "scriptFile": "proton_decay_and_seesaw_scale_bridge_probe.py",
-  "scriptHash": "996244c6622f",
+  "scriptHash": "36455359e140",
   "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -265,6 +273,17 @@
       "davidson_ibarra_eps_at_MR1110": "2.189336706002493031039072919930151068385507518431840333406101861327021931206223412031e-6",
       "davidson_ibarra_headroom_ratio": "44.92637282275825688236551545414682046938141194024324926867002856513702766642571808405"
     },
+    "scope_a_negatives_pdg2024": [
+      {
+        "check": "davidson_ibarra_cp_asymmetry_1110_exceeds_floor_46x",
+        "measured": "44.9263728228",
+        "threshold": "> 46",
+        "held_at_superseded_input": "sin2_theta_W = 0.23122: 46.22x",
+        "holds_at_pdg2024": false,
+        "verdict": "fails at PDG 2024 (held only at superseded 0.23122)",
+        "ruling": "owner 2026-12-29, keep PDG 2024 and record as scope-(a) negative; threshold not retuned"
+      }
+    ],
     "comparison_boundary_experimental": {
       "role": "experimental_comparison_target_only",
       "note": "Experimental bounds recorded for zero-fit comparison ONLY; never asserted.",
