@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T20:30:22Z",
- "generatedBy": "preview-index.yml run 52607237499",
+ "generatedAt": "2026-12-29T20:37:35Z",
+ "generatedBy": "preview-index.yml run 52608577584",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,19 +110,16 @@
  },
  "prs": [
   {
-   "number": 21598,
-   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
-   "stage": "ready",
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
    "labels": [],
-   "head": "963784bfad6d5127368e64ce9a4e023c61378491",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T20:29:21Z",
-   "createdAt": "2026-12-29T19:26:41Z",
+   "head": "867f98a6fa7194e076f973fb595e65bb212933d7",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T20:30:05Z",
+   "createdAt": "2026-12-29T09:51:03Z",
    "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
-   }
+   "thread": {}
   },
   {
    "number": 21604,
@@ -138,18 +135,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXTWsFp8iPtA6M7vUMsxkhQ"
    }
-  },
-  {
-   "number": 21524,
-   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
-   "stage": "draft",
-   "labels": [],
-   "head": "cdec7e80fb381b8d8eb794ded0aaee9cff95c802",
-   "branch": "claude/citation-audit-1798537797",
-   "updatedAt": "2026-12-29T20:20:41Z",
-   "createdAt": "2026-12-29T09:51:03Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21602,
