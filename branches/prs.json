@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T19:04:46Z",
- "generatedBy": "preview-index.yml run 52592162642",
+ "generatedAt": "2026-12-29T19:10:05Z",
+ "generatedBy": "preview-index.yml run 52593101726",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,48 @@
  },
  "prs": [
   {
-   "number": 21589,
-   "title": "Lean split: 12 new general files of Dec 29 move to MathlibContrib",
+   "number": 21587,
+   "title": "audit(beta-em): inventory and bound EM/radiative corrections to free-neutron beta decay",
    "stage": "ready",
    "labels": [],
-   "head": "54fbc860c814900556d2d29e5261f3ecc72da3af",
-   "branch": "claude/mathlibcontrib-dec29-shims",
-   "updatedAt": "2026-12-29T19:02:27Z",
-   "createdAt": "2026-12-29T19:02:07Z",
+   "head": "a6e5a80fd944d04b728521d233328ea9407904ba",
+   "branch": "claude/project-thread-eaxvrq",
+   "updatedAt": "2026-12-29T19:09:21Z",
+   "createdAt": "2026-12-29T18:59:22Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMQFvwZWJJkRV9J8JuCF4FS4"
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXNGbmHHpX3jrgdM3BCQ6xE"
+   }
+  },
+  {
+   "number": 21593,
+   "title": "Pairing staggering from back-scatter and coframe action (results, scope a)",
+   "stage": "ready",
+   "labels": [],
+   "head": "e4da18d30e7cfcad3dc69fe0acc3ac59bd2de0f6",
+   "branch": "claude/project-thread-v5ngsy",
+   "updatedAt": "2026-12-29T19:08:06Z",
+   "createdAt": "2026-12-29T19:07:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXTWsFp8iPtA6M7vUMsxkhQ"
+   }
+  },
+  {
+   "number": 21590,
+   "title": "Volume I move, step 1: cut unused links, state two bundle definitions for localized knots",
+   "stage": "ready",
+   "labels": [],
+   "head": "e7956508182569588cac0af1aecaafeb09552472",
+   "branch": "claude/five-chapters-cut-links-2026-12-29",
+   "updatedAt": "2026-12-29T19:05:59Z",
+   "createdAt": "2026-12-29T19:05:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMC7pjtPu4BsHyxGdBJ8FDgh"
    }
   },
   {
@@ -129,29 +159,14 @@
    "title": "Three Noether axioms and strands of degree k",
    "stage": "draft",
    "labels": [],
-   "head": "dcef6063c73dded16b25c9eecdf828620afffafd",
+   "head": "4b39f6f368562b0cb583cc70ded46082fc2793b8",
    "branch": "claude/strands-of-degree-k-2026-12-29",
-   "updatedAt": "2026-12-29T18:59:53Z",
+   "updatedAt": "2026-12-29T19:05:35Z",
    "createdAt": "2026-12-29T18:10:39Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
-   }
-  },
-  {
-   "number": 21587,
-   "title": "audit(beta-em): inventory and bound EM/radiative corrections to free-neutron beta decay",
-   "stage": "ready",
-   "labels": [],
-   "head": "70a157dc8431d48cb7ee31a437bb43c976c61307",
-   "branch": "claude/project-thread-eaxvrq",
-   "updatedAt": "2026-12-29T18:59:24Z",
-   "createdAt": "2026-12-29T18:59:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXNGbmHHpX3jrgdM3BCQ6xE"
    }
   },
   {
@@ -167,21 +182,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
-   }
-  },
-  {
-   "number": 21584,
-   "title": "ACCURACY.md: restate \u00a71b and \u00a75.1 on the production arm",
-   "stage": "ready",
-   "labels": [],
-   "head": "6d7d07379680faa8d82dd3591f04f5487dcbc366",
-   "branch": "claude/project-thread-rap0if",
-   "updatedAt": "2026-12-29T18:54:07Z",
-   "createdAt": "2026-12-29T18:54:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWVVctRyQ186mBj669KMSmh"
    }
   },
   {
