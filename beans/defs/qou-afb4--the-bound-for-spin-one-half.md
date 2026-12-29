@@ -22,3 +22,5 @@ Result: a finite ceiling X1(m, d) holds for the Wilson form in every order and e
 Open: whether the averaged response stays below the one-loop value. It fails field by field on a ring (ring_exceeds_one_loop), and held in 80 exact cases after averaging. Also open: the lower side (reflection positivity), and A4*.
 
 The spin 1/2 work is on branch claude/fine-structure-spin-half-2026-12-29, on top of the branch of PR 21611. Another session opened that PR 32 seconds after the tap above; this thread did not.
+
+Owner tap 2026-12-29 21:32Z: "Add spin 1/2 to it". Pushed to PR 21611 (head cb5b62aee30); no merge go-ahead in this thread. Another session is watching that PR.
