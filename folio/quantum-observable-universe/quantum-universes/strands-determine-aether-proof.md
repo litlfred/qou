@@ -6,7 +6,11 @@ Two maps out of $A$ are equal as soon as they agree on every strand. So each ite
 
 *Item 2.* The families $(\mathrm{id}_A \otimes \delta_X) \circ \delta_X$ and $\mathrm{id}_X$ are natural, and $\Delta$ and $\varepsilon$ are their maps. Both sides of the coassociative law, read on $X$, are the triple look $X \to A \otimes A \otimes A \otimes X$. Both counit laws, read on $X$, are $\delta_X$. So the laws hold.
 
-*Item 3.* Fix $X$. The family $\delta_{X \otimes Y}$ is natural in $Y$, so by universality with $B = X$ it comes from one map $k_X \colon X \otimes A \to A \otimes X$. These maps are natural in $X$, again because a map is known from its strands. Put the crossing $\beta_{X,A}^{-1}$ in front of $k_X$. The result $A \otimes X \to A \otimes X$ is natural in $X$, so by universality with $B = A$ it comes from one map $A \otimes A \to A$. That map, composed with $\beta_{A,A}$, is $\mu$, and each step was forced. The unit is the map $\delta_{\mathbf{1}} \colon \mathbf{1} \to A \otimes \mathbf{1} = A$.
+*Item 3.* For every object $D$, families $\varphi_{X,Y} \colon X \otimes Y \to D \otimes X \otimes Y$ that are natural in $X$ and $Y$ are the same as maps $m \colon A \otimes A \to D$, through
+$$
+  \varphi_{X,Y} = (m \otimes \mathrm{id}_{X \otimes Y}) \circ (\mathrm{id}_A \otimes \beta_{X,A} \otimes \mathrm{id}_Y) \circ (\delta_X \otimes \delta_Y) .
+$$
+To see this, fix $X$. The family $\varphi_{X,Y}$ is natural in $Y$, so by universality with $B = X$ it comes from one map $k_X \colon X \otimes A \to D \otimes X$. These maps are natural in $X$, again because a map is known from its strands. Put the crossing $\beta_{X,A}^{-1}$ in front of $k_X$. The result $k_X \circ \beta_{X,A}^{-1} \colon A \otimes X \to D \otimes X$ is natural in $X$, so by universality with $B = A$ it comes from one map $g \colon A \otimes A \to D$. Then $m = g \circ \beta_{A,A}$: pulling $\delta_X$ through $\beta_{X,A}$ makes the two copies of $A$ cross. Each step can be reversed, so $m$ has the stated property and is the only map that does. The product $\mu$ is the case $D = A$, $\varphi_{X,Y} = \delta_{X \otimes Y}$. The unit is the map $\delta_{\mathbf{1}} \colon \mathbf{1} \to A \otimes \mathbf{1} = A$.
 
 *Item 4.* Let $T$ be a time operator and $M_{A,X} = \beta_{X,A} \circ \beta_{A,X}$. Naturality of $T$ on the map $\delta_X$ says $T_{A \otimes X} \circ \delta_X = \delta_X \circ T_X$. By the rule for a pair the left side is $M_{A,X} \circ (T_A \otimes T_X) \circ \delta_X$, and naturality of $\delta$ on the map $T_X$ says $\delta_X \circ T_X = (\mathrm{id}_A \otimes T_X) \circ \delta_X$. Cancel $T_X$, which commutes with the rest:
 $$
@@ -20,7 +24,7 @@ The right side does not mention $T$. So $T_A^{-1}$, and with it $T_A$, is fixed 
 $$
   c^f_{X \otimes Y} \;=\; f(ab), \qquad \text{where } b \text{ has crossed the strand } X \text{ by } \beta_{X,A}. \tag{1}
 $$
-Now exchange the strands. Naturality of $c^f$ on the crossing $\beta_{X,Y}$ says $c^f_{X \otimes Y} = \beta_{X,Y}^{-1} \circ c^f_{Y \otimes X} \circ \beta_{X,Y}$. Apply (1) to $Y \otimes X$ and pull the crossing of the strands through:
+Now exchange the strands. Naturality of $c^f$ on the crossing $\beta_{Y,X}^{-1} \colon X \otimes Y \to Y \otimes X$ says $c^f_{X \otimes Y} = \beta_{Y,X} \circ c^f_{Y \otimes X} \circ \beta_{Y,X}^{-1}$. Apply (1) to $Y \otimes X$ and pull $\beta_{Y,X}^{-1}$ through the two frames. Then $a$ crosses $Y$ by $\beta_{Y,A}^{-1}$ and back by $\beta_{Y,A}$, which cancel, and $b$ crosses $X$ once:
 $$
   c^f_{X \otimes Y} \;=\; f(ba), \qquad \text{where } b \text{ has crossed the strand } X \text{ by } \beta_{A,X}^{-1}. \tag{2}
 $$
@@ -28,7 +32,7 @@ In (1) and (2) the aether $b$ passes $X$ on different sides. The two ways differ
 $$
   \mathrm{act}_X \circ M_{A,X} \circ (T_A \otimes \mathrm{id}_X) \;=\; \mathrm{act}_X . \tag{3}
 $$
-So the circle of $b$ around $X$, followed by the action, is one turn back in the time of $b$. Comparing (1) and (2) with (3), and using that a map $A \otimes A \to \mathbf{1}$ is known from its values on all pairs of strands (item 3 with $D = \mathbf{1}$), we get
+So the circle of $b$ around $X$, followed by the action, is one turn back in the time of $b$. Now read the map $f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A)$ on the pair $X \otimes Y$, as in item 3 with $D = \mathbf{1}$. The aether $b$ crosses $X$ by $\beta_{X,A} = M_{A,X} \circ \beta_{A,X}^{-1}$, turns once by $T_A$, and acts by $\mathrm{act}_X$. By (3) the circle and the turn cancel. What is left is $\mathrm{act}_X$ after $\beta_{A,X}^{-1}$, which is (2), and (2) equals (1), the reading of $f \circ \mu$. Two maps $A \otimes A \to \mathbf{1}$ with the same readings are equal, so
 $$
   f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A) \;=\; f \circ \mu .
 $$

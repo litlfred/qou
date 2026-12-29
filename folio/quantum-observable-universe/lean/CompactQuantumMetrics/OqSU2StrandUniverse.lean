@@ -8,7 +8,7 @@ import QOU.Core.UniverseFromStrands
 * `time_moves`: the time operator can be moved across every pairing of comodules.
 * `strandUniverse`: over every commutative ring, a Haar functional makes the comodules of `O_q(SU(2))` a quantum
   universe whose aether is the universal frame.
-* `every_functional_exchange`: for every invariant functional `f` on `O_q(SU(2))`, not only the integral, exchanging
+* `every_functional_exchange`: for every map of comodules `f : A ⟶ R` on `O_q(SU(2))`, not only the integral, exchanging
   the two factors of `f(ab)` costs one turn of time.
 -/
 
@@ -156,6 +156,14 @@ theorem time_moves (s : Rˣ) : QOU.Core.FunctorialModels.TimeMoves (Cat s) := fu
     (act_left e (thetaF s).lin y (X.coaction.ρ x)).symm.trans ((congrArg (thetaF s).lin (coact_shift e x y)).trans
       ((thetaF_antipode s _).trans (act_right e (thetaF s).lin x (Y.coaction.ρ y)))))
 
+theorem frame_comul (s : Rˣ) (X : Cat s) : (frameU s).app X ≫ aObj s ◁ (frameU s).app X =
+    (frameU s).app X ≫ ComonObj.comul (X := aObj s) ▷ X ≫ (α_ (aObj s) (aObj s) X).hom :=
+  MathlibExt.BraidedComodule.flipCoaction_coassoc _ (rightCoaction_coassoc s X)
+
+theorem frame_counit (s : Rˣ) (X : Cat s) :
+    (frameU s).app X ≫ ComonObj.counit (X := aObj s) ▷ X ≫ (λ_ X).hom = 𝟙 X :=
+  MathlibExt.BraidedComodule.flipCoaction_counit _ (rightCoaction_counit s X)
+
 /-- **The comodules of `O_q(SU(2))` are a quantum universe from its strands.** -/
 noncomputable def strandUniverse {h : SU2 s →ₗ[R] R} (hh : IsHaar s h) :
     QOU.Core.FunctorialModels.StrandUniverse.{u + 1, u} where
@@ -164,8 +172,8 @@ noncomputable def strandUniverse {h : SU2 s →ₗ[R] R} (hh : IsHaar s h) :
   «A» := aObj s
   frame := frameU s
   frame_universal := frame_universal s
-  frame_comul := (ringFree hh).coaction_coassoc
-  frame_counit := (ringFree hh).coaction_counit
+  frame_comul := frame_comul s
+  frame_counit := frame_counit s
   frame_mul := frame_tensor
   integral := haarC hh
   integral_left := haarC_left hh
@@ -182,17 +190,20 @@ theorem every_functional_exchange (s : Rˣ) (f : aObj s ⟶ 𝟙_ (Cat s)) :
   MathlibExt.UniversalFrame.exchange (frame_universal s) frame_tensor (time_moves s _)
 
 /-- **`O_q(SU(2))` is the aether of its comodules.** Over every commutative ring and for every unit `s`: the frame is
-universal and compatible with the braided product; time can be moved across every pairing; exchanging the factors of
+universal and compatible with the coproduct, the counit and the braided product; time can be moved across every pairing; exchanging the factors of
 `f(ab)` costs one turn of time for every functional; and a Haar functional completes the comodules to a quantum
 universe from its strands, over the pair `(C, A)` of the model `quModel`. -/
 theorem strand_facts (s : Rˣ) :
     MathlibExt.UniversalFrame.Universal (frameU s) ∧
+    ((∀ X : Cat s, (frameU s).app X ≫ aObj s ◁ (frameU s).app X =
+      (frameU s).app X ≫ ComonObj.comul (X := aObj s) ▷ X ≫ (α_ (aObj s) (aObj s) X).hom) ∧
+      ∀ X : Cat s, (frameU s).app X ≫ ComonObj.counit (X := aObj s) ▷ X ≫ (λ_ X).hom = 𝟙 X) ∧
     (∀ X Y : Cat s, (frameU s).app (X ⊗ Y) = ((frameU s).app X ⊗ₘ (frameU s).app Y) ≫
       tensorμ (aObj s) X (aObj s) Y ≫ MonObj.mul (X := aObj s) ▷ (X ⊗ Y)) ∧
     QOU.Core.FunctorialModels.TimeMoves (Cat s) ∧
     (∀ f : aObj s ⟶ 𝟙_ (Cat s), MathlibExt.TimeSymmetric.Exchange (MonObj.mul (X := aObj s) ≫ f)) ∧
     ∀ {h : SU2 s →ₗ[R] R} (hh : IsHaar s h), ∃ U : QOU.Core.FunctorialModels.StrandUniverse.{u + 1, u},
       U.toThreeAxiom.toRingFree = (quModel hh).base :=
-  ⟨frame_universal s, frame_tensor, time_moves s, every_functional_exchange s, strand_model⟩
+  ⟨frame_universal s, ⟨frame_comul s, frame_counit s⟩, frame_tensor, time_moves s, every_functional_exchange s, strand_model⟩
 
 end QOU.AlgebraicSubstrate.OqSU2.Transmutation
