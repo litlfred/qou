@@ -11,4 +11,4 @@ For example, $R = \mathbb{Q}$ and $s = 2$ satisfy the hypotheses of item 2.
 
 **Remark.** The other conditions on a [quantum universe](#def:quantum-universe) are met as follows. The [order on braid words](#prop:braiding-induced-ordering) is well-founded for every braiding. The vacuum rings on causal prefixes are [one copy of $R$ for each connected component](#prop:component-vacuum-sheaf), and with this choice chirality descent holds. The finite truncations are the [levels of $A$](#thm:aether-filtration), on which the Haar pairing is perfect; the left and right traces for this pairing differ by the square of the Nakayama automorphism, as the definition states for a braided Haar state.
 
-**Remark.** Measurability, the condition $c_1 = c_2 = 0$, refers to a realisation of the adjoint object as a bundle and is not part of the statement ([axiom W4](#lem:qou-exists-axiom-3)).
+**Remark.** Measurability, the condition $c_1 = c_2 = 0$, refers to a realisation of the adjoint object as a bundle and is not part of the statement ([measurability condition](#lem:qou-exists-axiom-3)).

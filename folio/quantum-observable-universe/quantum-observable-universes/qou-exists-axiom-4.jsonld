@@ -12,7 +12,7 @@
   ],
   "label": "lem:qou-exists-axiom-4",
   "kind": "lemma",
-  "title": "Volume constraint (axiom W5) via the determinant form",
+  "title": "Volume constraint (axiom W3) via the determinant form",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],

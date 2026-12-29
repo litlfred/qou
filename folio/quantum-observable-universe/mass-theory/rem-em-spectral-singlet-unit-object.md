@@ -1,7 +1,7 @@
 In [two-strand spectral completeness](#thm:em-spectral-completeness) the summand
 $V_-$, the image of $e_-$, has endomorphism ring $R$. It is a copy of the unit object,
 $V_- \cong \mathbf{1}$, and so $\mathrm{tr}_q(e_-) = 1$, once the self-duality pairing of
-$A$ is the volume pairing of axiom W5 of the
+$A$ is the volume pairing of axiom W3 of the
 [quantum observable universe](#def:quantum-observable-universe). The reason is that the
 singlet idempotent is then the cup–cap divided by the loop.
 
@@ -9,7 +9,7 @@ Write $P = \mathrm{coev}_A \circ \mathrm{ev}_A \in E$ for the cup–cap, and $\l
 $\lambda_-$ for the symmetric and antisymmetric eigenvalues of $c_{A,A}$ in item 3, so that
 $(\lambda_+ - \lambda_-)\, e_- = \lambda_+\,\mathrm{id} - c_{A,A}$. One loop closes in
 $P^2$, so $P^2 = [2]_q P$, and the categorical trace gives $\mathrm{tr}_q(P) =
-\mathrm{ev}_A \circ \mathrm{coev}_A = [2]_q$. Axiom W5 says that the braiding acts on the
+\mathrm{ev}_A \circ \mathrm{coev}_A = [2]_q$. Axiom W3 says that the braiding acts on the
 antisymmetric quotient $\Lambda^2 V \cong \mathbf{1}$ by the antisymmetric eigenvalue; with
 $\mathrm{ev}_A$ that quotient map, the cap and the cup lie in the antisymmetric channel,
 $c_{A,A} P = P\, c_{A,A} = \lambda_- P$. Then
@@ -25,7 +25,7 @@ $\mathbf{1}$, and $\mathrm{tr}_q(e_-) = [2]_q / [2]_q = 1$. By item 4,
 $\mathrm{tr}_q(e_+) = [3]_q$, $w_+ = [3]_q/[2]_q^{\,2}$ and $w_- = 1/[2]_q^{\,2}$. The channel
 of the cup is the one input that decides this: a cup in the symmetric channel,
 $c_{A,A} P = \lambda_+ P$, would give $e_- P = 0$ and $V_+ \cong \mathbf{1}$ instead, and it is
-axiom W5 that names the volume quotient antisymmetric.
+axiom W3 that names the volume quotient antisymmetric.
 
 The integer-power Iwahori–Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$ has
 eigenvalues $q$ and $-q^{-1}$ and the same idempotents built from them. It comes from

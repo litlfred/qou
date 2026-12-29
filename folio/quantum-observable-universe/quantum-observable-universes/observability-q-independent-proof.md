@@ -24,8 +24,8 @@ differential — it is a morphism space in the underlying
 
 The observability axiom of [a QOU](#def:quantum-observable-universe) is the vanishing $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ and nothing else. The two Hom-spaces in the statement are the same space, so if one vanishes so does the other, for any pair of sections, $q = 1$ included.
 
-**Corollary.**  The QOU axioms (observability, measurability,
-volume constraint) are properties of the
+**Corollary.**  The QOU axioms (no hidden vacuum,
+volume form) are properties of the
 [aether line bundle](#def:aether-line-bundle) base
 $(\mathbf{C}, A, \tau)$, not of any particular fibre
 $q \in \mathbb{G}_m$.  They hold uniformly over

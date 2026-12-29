@@ -22,4 +22,4 @@ The crossing in $\mathcal{T}$ is the one of the Kauffman bracket \cite{kauffman1
 
 **Example.** Let $R = \mathbb{Q}$, let $Q$ be the model of the existence proposition for $q = 2$, and let $a = 2$. Then $Q_a$ has two different crossings, the loop value $\delta = -\frac{17}{4}$ and $\delta^2 - 4 = \frac{225}{16}$.
 
-**Remark.** The following is not part of the proved statement. The measurability condition $c_1 = c_2 = 0$ is a condition on the reduced adjoint object. By item 5 this object and its morphisms are the same in $Q$ and in $Q_a$.
+**Remark.** The following is not part of the proved statement. The measurability condition $c_1 = c_2 = 0$ is a condition on a bundle realisation of the reduced adjoint object, not an axiom. By item 5 this object and its morphisms are the same in $Q$ and in $Q_a$.
