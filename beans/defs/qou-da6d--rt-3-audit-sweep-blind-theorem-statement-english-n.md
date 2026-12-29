@@ -171,3 +171,7 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 
 ## 2026-12-29 17:08Z — rank 3 merged
 PR 21550 merged: 12 rank-3 overclaims fixed (5 trivial marks, 4 narrowed, 1 conditional banner, Klein–Bring split into 6 propositions, Higgs retitled to ring identities). 15 agreement reviews recorded on owner card 16:15Z. Left: rank-3 W-block table (passes 4–9), rank 5, 6B, 6C, leftover rank-4 skein and geometric [n]_q blocks.
+
+
+## 2026-12-29 18:52Z — ranks 5 and 6A merged
+PR 21569 merged: 5 trivial marks (flavour-colour-object-gates-blind, qou-exists-axiom-3, frobenius-form-scale-free, markov-block-measure, gm-formal-group-law), twisted-centre wrapper note (ref kept: proved-result audit needs a theorem), N68 history wording removed, Ocneanu sentence corrected at z_D, Lean qInt2Sq -> qInt2AtSq. Not marked (real Lean): primitive-braid-rep-conductor-seven, twisted-induction-coinduction, markov-theorem. Rest of 6A was fixed on main (e20d384274). Left: rank-3 W table (passes 4-9) and 5 single rank-3 items, 6B, 6C, leftover rank-4 skein / geometric [n]_q.
