@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/triangle-surface-one-dimensional-representations",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/triangle-surface-one-dimensional-representations"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7ed966cd52db",
+          "ts": "b4f44363cc7f",
+          "lean": "a2dce8502a96",
+          "lean_statement": "301d887f7fe6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "53c2aff39eea53cf092f756d94418e32187c78d4",
+        "evidence": "oneDimensionalRep_of_courant: item 1 = first conjunct (area D <= 4 pi r (1-1/p-1/q-1/r) for a fundamental set D), item 2 = NoOneDimensionalRep; hypothesis CourantTwoDomains = prop:courant-two-nodal-domains",
+        "notes": "The proof follows the Lean steps: IsEvenPart.exists_symmetric, Tits smul_eq_and_mem_closure, dist_le, exists_of_mem_component, joinedIn_of_touch and component_eq, exists_cover, hypArea_le, hypArea_triangle_le. The condition 1/p+1/q+1/r<1 is in the narrative because the triangle exists; in Lean it is IsTriangleGroup.angle_sum. Axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

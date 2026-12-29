@@ -1,0 +1,106 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/garside-amphichirality-and-strong-cp-vanishing",
+    "path": "folio/meqou-standard-model/eightfold-way/garside-amphichirality-and-strong-cp-vanishing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a1e3ac20db2",
+          "ts": "519b9582e379"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:33:01.203251Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Items 1-3 and the T0^9 part of item 4 agree with QOU/EightfoldWay/GarsideAmphichiralityAndTreeLevelStrongCpVanishing.lean (amphichiralConjW_mirrorHom_and_anti_zpow :304, ocneanuTraceLevelNCleared_gluonZPow_bar_even :913, level2_and_level3_gluonZPow_bar_odd_zero :939, gluonUnit_and_inv_cubic_annihilator :1012, level2_and_level3_gluonZPow_chebyshev_closed_form :1141, single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero :1352). Mismatch in item 4 trailing clause: md says 'every balanced chiral/anti-chiral flux-tube configuration [has] zero total writhe and zero bar-odd Ocneanu trace at every level N'; Lean BalancedSingletTubeConfig (:1324) is three integers and only proves totalWrithe = 0 (true by the definition :1330, sum + its negation) and q^0 - qi^0 = 0; the zero bar-odd trace is proved only for the single pair T0^9 + mirror(T0^9). Unproved trailing claim (owner rule 2026-12-11 (3)). Minor: item 4 states the explicit bar-odd formulas as equalities, Lean main statement gives only positivity (formulas are internal haves); item 3 level-2 formula is the Lean one multiplied by [2]_q on both sides."
+      },
+      {
+        "field_hash": {
+          "md": "d5e0afff7725",
+          "ts": "9043b1656bd2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:29.803070Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Re-review at b0733af8223. Items 1-4 agree with folio/quantum-observable-universe/lean/QOU/EightfoldWay/GarsideAmphichiralityAndTreeLevelStrongCpVanishing.lean: amphichiralConjW_mirrorHom_and_anti_zpow :304, braid3Eq_amphichiral_gluonWordZPow :440, ocneanuTraceCleared_conj/_mirrorIso :846/:856, ocneanuTraceLevelNCleared_gluonZPow_bar_even :913, level2_and_level3_gluonZPow_bar_odd_zero :939 (lean.ref), gluonUnit_and_inv_cubic_annihilator :1012, level2_and_level3_gluonZPow_chebyshev_closed_form :1141 (level-2 formula now matches conjunct 1 exactly; level-3 [3]_q form = conjunct 3), single_chiral_t29_bar_odd_closed_forms :1481 (checked by hand: difference of :1343/:1359 closed forms gives the md sums), single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero :1389 (q>1 positivity), balanced_mirror_pair_bar_odd_zero :1501 (arbitrary x,y, every N; md item 4 tail now states exactly this; the former flux-tube-configuration claim is gone). Compiled lean-direct exit 0; #print axioms propext/Classical.choice/Quot.sound (braid parts propext only), no sorryAx. No measured values. Minor (not blocking): proof md item 3 handles k<0 via 'conjugated by sigma_1 Delta_3' (should read Delta_3, and the Lean htr2_neg/htr3_neg :1199/:1258 instead runs the same cubic recurrence on g^-1)."
+      },
+      {
+        "field_hash": {
+          "md": "5109c79520c0",
+          "ts": "9043b1656bd2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "f146d905a0d0",
+          "ts": "9043b1656bd2",
+          "lean": "b0477d355db1",
+          "lean_statement": "52668dfd8b30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e0b83e2e9e1ee51d718428912d93cd5a7c22e76",
+        "evidence": "Rename-only re-review, 2026-12-27. The statement differs from the version reviewed before only by the names that replace the word gluon (owner card tap 2026-12-27 14:00Z); undoing the renames gives the earlier text byte for byte. The Lean file is unchanged. Each new name denotes the same braid word as before. The mathematics was not reviewed again."
+      },
+      {
+        "field_hash": {
+          "md": "f146d905a0d0",
+          "ts": "5e62f19ffc74",
+          "lean": "0d35eb59fa66",
+          "lean_statement": "e6e933408884"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e8a87bc2422d8a7244585d79d4971e7f83f855a7",
+        "evidence": "The theorem in lean.ref states every item of the page as one conjunction, and the proof page names the same theorem. I compared each item with its conjunct (quantifiers, hypotheses, ranges, finiteness of the sums) and each step of the narrative proof with the lemmas used. Compiled with lean-direct; axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "f146d905a0d0",
+          "ts": "5e62f19ffc74",
+          "lean": "7b4e32642b1d",
+          "lean_statement": "145965ab62e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2fbe2b2ea49ceb3325dfb9b5772fd37cbb304118",
+        "evidence": "The theorem in lean.ref states every item of the page as one conjunction, including the statements the second reader asked for; the proof page names the same theorem. I compared each item with its conjunct (quantifiers, hypotheses, ranges, finiteness of the sums) and each step of the narrative proof with the lemmas used. Compiled with lean-direct; axioms propext, Classical.choice, Quot.sound only."
+      }
+    ]
+  }
+}

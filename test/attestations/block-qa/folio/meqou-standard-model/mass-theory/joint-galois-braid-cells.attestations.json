@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-theory/joint-galois-braid-cells",
+    "path": "folio/meqou-standard-model/mass-theory/joint-galois-braid-cells"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6daa0178c6ad",
+          "ts": "b1f6d6c0f67e",
+          "lean": "653aa53f96b9",
+          "lean_statement": "7c7f00eef716"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "139738675b125c4a5a64872d95d3b0ba3aee3711",
+        "notes": "Statement and Lean agree on all six items and hypotheses; closing paragraph follows from items 1, 2 and 4."
+      },
+      {
+        "field_hash": {
+          "md": "ac7c07ad1e36",
+          "ts": "bcd7762ab0ad",
+          "lean": "fc95015f1ad4",
+          "lean_statement": "a0ab2b7c5025"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "b32a1e9a80aa9544255a9e702483fc2c33025ab0",
+        "notes": "Hypotheses over a commutative ring and all seven parts match the Lean; the field reading is correct. Reviewer wording for e_lambda and for the parts that need no condition applied."
+      }
+    ]
+  }
+}

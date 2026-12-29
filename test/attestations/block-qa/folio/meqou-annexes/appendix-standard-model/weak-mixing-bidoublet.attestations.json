@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/weak-mixing-bidoublet",
+    "path": "folio/meqou-annexes/appendix-standard-model/weak-mixing-bidoublet"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ec027a5ca26b",
+          "ts": "e0d71594ccc3",
+          "lean": "ec1abda83aaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:octet-gluon-thread-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T13:12:50.000Z",
+        "reviewed_sha": "d2764cd49873282102a9619e1fa3bae6d48df450",
+        "evidence": "Read at d2764cd498. Items 1 to 6 agree with the conjuncts of weak_mixing_bidoublet, with the hypotheses of the statement (q^2-1 not a zero divisor in item 3; g^2+g'^2 a unit and q^2+1 not a zero divisor in item 5). The weights g^2, g^2+g'^2, 0 are concluded, not assumed, and the invariance of B is proved. The relation of the letter to the vertex is the separate lemma leftLetter_eq_vertex in the same file. Compiled; axioms propext, Classical.choice, Quot.sound. The reviewer supplied the stronger conclusion of mass_relation; the rest was read independently."
+      }
+    ]
+  }
+}

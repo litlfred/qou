@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/sign-of-q-from-lepton-relation",
+    "path": "folio/meqou-empirics/observations/sign-of-q-from-lepton-relation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a97d66255bcc",
+          "ts": "b506ad8ae35d",
+          "lean": "71bd58d22752"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-28T04:13:20Z",
+        "reviewed_tree": "984f86818c61b435d8c9097e89707de51a467eec",
+        "evidence": "Item 1 is the first three conjuncts of sign_of_q (quadratic relation, braid relation, words); far commutation, in the narrative only, is the case of two letters. Item 2 is the fourth and fifth, items 3 and 4 the sixth and seventh. p is the inverse of q. The proof uses the same steps as the Lean. The sections on the sign of q0 and on what stays open stand outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
+      }
+    ]
+  }
+}

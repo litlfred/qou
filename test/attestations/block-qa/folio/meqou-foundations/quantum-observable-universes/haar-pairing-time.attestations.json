@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/haar-pairing-time",
+    "path": "folio/meqou-foundations/quantum-observable-universes/haar-pairing-time"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "afed323b7e6a",
+          "ts": "4ec353c7607a",
+          "lean": "fc567a98816f",
+          "lean_statement": "ec3fa9a45c2f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
+        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): equations (1)-(5), the three rules (4) and both invariance forms redone by hand; statement matches three_axioms; the values of t on generators and r∘(S⊗S)=r were taken from Lean."
+      },
+      {
+        "field_hash": {
+          "md": "b84a324d342e",
+          "ts": "c705f7803554",
+          "lean": "76b9a91d704c",
+          "lean_statement": "ec3fa9a45c2f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. three_axioms contains Exchange (item 2) and SelfAdjoint (item 1) for haarPairing, for any two-sided normalised h, any R and any unit s; the chosen-frame clause is disclosed."
+      }
+    ]
+  }
+}

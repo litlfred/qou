@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-not-holonomy-plus-dilogarithm",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-not-holonomy-plus-dilogarithm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8469e74aa317",
+          "ts": "8fd79dd73160"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: reversal_not_split, m additive, 0 <= h x + h(-x), N > 0 at x, coordinates in (0,1], positivity from IsQuantumDilog.pos. Item 2: trefoil_not_split, for a ring homomorphism to an ordered ring with positive q not 1 and hol = mass of the closure of sigma; both trefoils, any N including 0. Masses: mass_unknot = 1, mass_trefoil and mass_mirror_trefoil give 1-m = (1-t)(1-t^3) with t = q^-2, q^2, from the quadratic relation and tr 1 = 1, tr sigma = z, z(q^2+1) = q^3. massPos and massNeg are the braid-class mass of def:mass-identity for n = 2, c = 1. The two displayed polynomials were also expanded by computer algebra. The narrative states the same hypotheses (q>1 is a case of positive q not 1). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T13:14:49.000Z",
+        "reviewed_sha": "70b61e5fa4e0e500446e9e07cf41fcb8fc638a08",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8469e74aa317",
+          "ts": "8fd79dd73160"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: reversal_not_split, m additive, 0 <= h x + h(-x), N > 0 at x, coordinates in (0,1], positivity from IsQuantumDilog.pos. Item 2: trefoil_not_split, for a ring homomorphism to an ordered ring with positive q not 1 and hol = mass of the closure of sigma; both trefoils, any N including 0. Masses: mass_unknot = 1, mass_trefoil and mass_mirror_trefoil give 1-m = (1-t)(1-t^3) with t = q^-2, q^2, from the quadratic relation and tr 1 = 1, tr sigma = z, z(q^2+1) = q^3. massPos and massNeg are the braid-class mass of def:mass-identity for n = 2, c = 1. The two displayed polynomials were also expanded by computer algebra. The narrative states the same hypotheses (q>1 is a case of positive q not 1). No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T13:14:49.000Z",
+        "reviewed_sha": "70b61e5fa4e0e500446e9e07cf41fcb8fc638a08",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

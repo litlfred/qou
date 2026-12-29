@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/proton-residual-not-partition-sum",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/proton-residual-not-partition-sum"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2c93c3d75dc4",
+          "ts": "34ae2bc2b0fb"
+        },
+        "result": "pass",
+        "evidence": "Statement checked against residual_add_le_partitionSum: q > 1 real, any real v in place of Vol(4_1), any m > 0, any finite set S of partitions; conclusion m*residual + 12 m <= m * sum 1/dim_q. residual_ne_partitionSum and residual_ne_three give the two consequences. The residual step is towerResidual_eq over any commutative ring, from massProton_eq_affine; protonSlope*v is the tower term 2 (v/hbar^2) F_Bor. F_Bor in MassInRing is written without the absolute value of the narrative definition; the residual does not depend on F_Bor, so the statement is the same. qDim is the hook-length quotient of the text. The Lean encodes partitions as lists without an order condition, which is more general, and shows dim_q >= 0, which is all the inequality needs; the narrative proves > 0. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T21:03:24.000Z",
+        "reviewed_sha": "a997ad3d65cb3be99a0a9abf39f9ff0b1ca75c33",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "2c93c3d75dc4",
+          "ts": "34ae2bc2b0fb"
+        },
+        "result": "pass",
+        "evidence": "Statement checked against residual_add_le_partitionSum: q > 1 real, any real v in place of Vol(4_1), any m > 0, any finite set S of partitions; conclusion m*residual + 12 m <= m * sum 1/dim_q. residual_ne_partitionSum and residual_ne_three give the two consequences. The residual step is towerResidual_eq over any commutative ring, from massProton_eq_affine; protonSlope*v is the tower term 2 (v/hbar^2) F_Bor. F_Bor in MassInRing is written without the absolute value of the narrative definition; the residual does not depend on F_Bor, so the statement is the same. qDim is the hook-length quotient of the text. The Lean encodes partitions as lists without an order condition, which is more general, and shows dim_q >= 0, which is all the inequality needs; the narrative proves > 0. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T21:03:24.000Z",
+        "reviewed_sha": "a997ad3d65cb3be99a0a9abf39f9ff0b1ca75c33",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

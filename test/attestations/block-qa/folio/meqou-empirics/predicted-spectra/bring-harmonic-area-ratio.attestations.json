@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/predicted-spectra/bring-harmonic-area-ratio",
+    "path": "folio/meqou-empirics/predicted-spectra/bring-harmonic-area-ratio"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bf149225fd9c",
+          "ts": "2f454b21f207",
+          "lean": "bfc682517747",
+          "lean_statement": "1bef23d0c26b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0cf0518d0f466db7f141d23185ee3c800fb30e65",
+        "severity": "major",
+        "evidence": "photonZeroModeShiftP_eq unfolds betti1 g := 2*g and areaP p g := 4*p*(g-1) and closes by rfl. The statement is about the harmonic 1-forms and area of a hyperbolic surface; Hodge and Gauss-Bonnet, which carry it, are not in Lean. Same finding as agent:independent-review-2026-12-07 on this Lean declaration. The g = 4 value is a separate declaration, photonZeroModeShiftP_at_g4, not the referenced one. The mathematics is classical and correct."
+      }
+    ]
+  }
+}

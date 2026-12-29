@@ -1,0 +1,80 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass-jet-level",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass-jet-level"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ab4228df53a",
+          "ts": "924bd2a60410",
+          "lean": "4d48b041d9de",
+          "lean_statement": "370a278a66d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "47e0355d9486ea36e12db0d114d695aecf826c33",
+        "evidence": "Lean jet_level_mass has both items, for the explicit square-zero product mulJet on A + sum of A^{d i}, which is the general case because the differentials are free. The components are shown to add up to alpha - tau alpha and to be killed by tau (sum_localPart, descent_localPart). The narrative computes the same diagonal blocks.",
+        "notes": "Review by the authoring agent, 2026-12-27, not an independent one."
+      },
+      {
+        "field_hash": {
+          "md": "ebe9f4e35990",
+          "ts": "924bd2a60410"
+        },
+        "result": "pass",
+        "evidence": "Lean jet_level_mass has both items, for the square-zero product mulJet on A plus copies of A, the general case because the differentials are free. sum_localPart and descent_localPart show that the components add up to alpha - tau alpha and are killed by tau. The narrative computes the same diagonal blocks. The remark after the statement now links the proved statement that a transient trace is not a quantum dilogarithm.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:58:44.000Z",
+        "reviewed_sha": "b24008582990bfc892b2bfb3d019f61613fa04b3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "a8ffc51f53b6",
+          "ts": "924bd2a60410",
+          "lean": "d9d77b8e89e0",
+          "lean_statement": "cb5b10d0893e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "81bf583e6731f8f9396874bd2c8624abbca80f35",
+        "notes": "Reviewed with the replacement of conj:topological-mass by prop:topological-mass: statement, narrative proof and Lean agree, and the edited sentences hold."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "ebe9f4e35990",
+          "ts": "924bd2a60410"
+        },
+        "result": "pass",
+        "evidence": "Lean jet_level_mass has both items, for the square-zero product mulJet on A plus copies of A, the general case because the differentials are free. sum_localPart and descent_localPart show that the components add up to alpha - tau alpha and are killed by tau. The narrative computes the same diagonal blocks. The remark after the statement now links the proved statement that a transient trace is not a quantum dilogarithm.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:58:44.000Z",
+        "reviewed_sha": "b24008582990bfc892b2bfb3d019f61613fa04b3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

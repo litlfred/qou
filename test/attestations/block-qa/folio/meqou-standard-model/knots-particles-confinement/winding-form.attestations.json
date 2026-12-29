@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/knots-particles-confinement/winding-form",
+    "path": "folio/meqou-standard-model/knots-particles-confinement/winding-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9ecd62a8bfe0",
+          "ts": "be8ee55f7100",
+          "lean": "0b3698f8ad2e",
+          "lean_statement": "f14c5f893ab1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf91f61b10ed891a5b6c5367383919bc91c5f101",
+        "notes": "Each clause matches a conjunct of the Lean theorem; the narrative proof follows the same steps (row and weight confinement, spectral theorem, positivity, Cartan formula)."
+      },
+      {
+        "field_hash": {
+          "md": "60b60de4ae58",
+          "ts": "60849610a46e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:time-cleanup-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-28T07:10:42.864811Z",
+        "reviewed_sha": "b68813026dd846d3a210d2620ba032884530f6cc",
+        "notes": "Re-read after the time-loop rewording. The Lean statement is unchanged and the numbered claims are the text of the previous passing review; the diff touches only the names of the circle ('time loop' for 'charge circle', weights (0,1) unchanged, in the closing remark)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/strands-determine-aether",
+    "path": "folio/meqou-foundations/quantum-universes/strands-determine-aether"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4bf487c353a7",
+          "ts": "0ed4751919b2",
+          "lean": "9a6957bb47d0",
+          "lean_statement": "9193dd0aa9ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6978aa842cfa4430e67a11ad9ce9ecc4810659cd",
+        "evidence": "Two independent reviews on 2026-12-29 against strands_determine. The first found a wrong crossing in item 6 and overclaims in items 2, 5 and the closing paragraph; all corrected, and the Lean item 2 strengthened. The second recomputed every braid and found agreement. Afterwards only three clarifying sentences were added, two of them in this proof."
+      },
+      {
+        "field_hash": {
+          "md": "01e56816f44a",
+          "ts": "d19b01a16f0e",
+          "lean": "c4767c9968ed",
+          "lean_statement": "2b2f7f1fd13f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. strands_determine has all six items in the page's form; Majid's remaining Hopf laws are cited."
+      }
+    ]
+  }
+}

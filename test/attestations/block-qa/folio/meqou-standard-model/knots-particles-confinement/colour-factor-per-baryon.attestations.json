@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/knots-particles-confinement/colour-factor-per-baryon",
+    "path": "folio/meqou-standard-model/knots-particles-confinement/colour-factor-per-baryon"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "da3234d3a638",
+          "ts": "37f3f4e8fc99",
+          "lean": "e8f1bdb22d5e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T18:06:03Z",
+        "reviewed_tree": "a0b0c219be8defba3891d30d02017fa2b9f086f3",
+        "evidence": "Items 1-4 are the conjuncts of baryon_factor, in the order 1, 2, 3, 4. A word is a list of letters, x(beta) is the product of the scalars, the empty word acts by 1. kappa is u * t S, and non-zero-divisor is IsLeftRegular over a commutative ring. Linearity is an additive map with t(r a) = r t(a). The proof uses the same induction and the same empty words. The paragraph on the two scalings in the paper stands outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
+      }
+    ]
+  }
+}

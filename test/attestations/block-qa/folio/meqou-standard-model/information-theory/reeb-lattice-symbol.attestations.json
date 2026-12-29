@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/information-theory/reeb-lattice-symbol",
+    "path": "folio/meqou-standard-model/information-theory/reeb-lattice-symbol"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "70205f1e1618",
+          "ts": "75a0fd9caaf3",
+          "lean": "02af84e8ce51",
+          "lean_statement": "e52fd93e5b7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `ReebSpectralTransform` (`symbol_eq`, `symbol_one`, `symbol_dual`, `double_pole_response`, `one_sided_response`), `ValenceShellCapacity` (`qint_three`, `shellCap_two`, `qint_one_point`, `shellCap_classical`). The bond-length readings are classes with no instance: `QSpiralLengthRule` (`QSpiralBondLength`), `BackscatterLengthIsUnitLength`, `ForwardHitResponse`, `QFrameUnitReading`, `StepRatioRule`, `TwoCausalLaws`; what is proved from them says nothing about whether they hold."
+      },
+      {
+        "field_hash": {
+          "md": "70205f1e1618",
+          "ts": "398388f4275c",
+          "lean": "e3484c598b3d",
+          "lean_statement": "ad44ad666037"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

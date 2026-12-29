@@ -1,0 +1,79 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/kashaev-standard-part",
+    "path": "folio/meqou-annexes/appendix-surreals/kashaev-standard-part"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d6d85c456534",
+          "ts": "868bdf257195"
+        },
+        "result": "pass",
+        "evidence": "Against kashaev_infinite_index, five parts in the page's order: the equivalence for every real sequence J and real V, with g ranging over all maps tending to infinity along the hyperfilter; the sequence J >= 1 with standard part 0 at omega and no limit; eventual domination of C N^d when V > 0 and J is eventually nonnegative; the figure-eight identity at every infinite index, the infinite product H times difference, and N^2 r_N -> 11 sqrt3 pi^2/54; the Borromean identity. J_N is an absolute value on the page, so nonnegativity holds. The narrative proof is the Lean one: a subsequence missing a neighbourhood of V, the parity class in the ultrafilter, comparison with exp(V N/4 pi), and the lower band log J_N >= NV/2pi + (3/2) log N - 3 for N >= 36. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T03:22:01.000Z",
+        "reviewed_sha": "bcdbd5348a55c379c21171e0fedcfa3c20727fa0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "d6d85c456534",
+          "ts": "d7ce70fb0c0c"
+        },
+        "result": "pass",
+        "evidence": "Against kashaev_infinite_index, five parts in the page's order: the equivalence for every real sequence J and real V, with g ranging over all maps tending to infinity along the hyperfilter; the sequence J >= 1 with standard part 0 at omega and no limit; eventual domination of C N^d when V > 0 and J is eventually nonnegative; the figure-eight identity at every infinite index, the infinite product H times difference, and N^2 r_N -> 11 sqrt3 pi^2/54; the Borromean identity. J_N is an absolute value on the page, so nonnegativity holds. The narrative proof is the Lean one: a subsequence missing a neighbourhood of V, the parity class in the ultrafilter, comparison with exp(V N/4 pi), and the lower band log J_N >= NV/2pi + (3/2) log N - 3 for N >= 36. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T03:31:46.000Z",
+        "reviewed_sha": "6f4eb465cc764bb48ce0b9576363cbb4e775a6c6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "d6d85c456534",
+          "ts": "868bdf257195"
+        },
+        "result": "pass",
+        "evidence": "Against kashaev_infinite_index, five parts in the page's order: the equivalence for every real sequence J and real V, with g ranging over all maps tending to infinity along the hyperfilter; the sequence J >= 1 with standard part 0 at omega and no limit; eventual domination of C N^d when V > 0 and J is eventually nonnegative; the figure-eight identity at every infinite index, the infinite product H times difference, and N^2 r_N -> 11 sqrt3 pi^2/54; the Borromean identity. J_N is an absolute value on the page, so nonnegativity holds. The narrative proof is the Lean one: a subsequence missing a neighbourhood of V, the parity class in the ultrafilter, comparison with exp(V N/4 pi), and the lower band log J_N >= NV/2pi + (3/2) log N - 3 for N >= 36. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T03:22:01.000Z",
+        "reviewed_sha": "bcdbd5348a55c379c21171e0fedcfa3c20727fa0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "d6d85c456534",
+          "ts": "d7ce70fb0c0c"
+        },
+        "result": "pass",
+        "evidence": "Against kashaev_infinite_index, five parts in the page's order: the equivalence for every real sequence J and real V, with g ranging over all maps tending to infinity along the hyperfilter; the sequence J >= 1 with standard part 0 at omega and no limit; eventual domination of C N^d when V > 0 and J is eventually nonnegative; the figure-eight identity at every infinite index, the infinite product H times difference, and N^2 r_N -> 11 sqrt3 pi^2/54; the Borromean identity. J_N is an absolute value on the page, so nonnegativity holds. The narrative proof is the Lean one: a subsequence missing a neighbourhood of V, the parity class in the ultrafilter, comparison with exp(V N/4 pi), and the lower band log J_N >= NV/2pi + (3/2) log N - 3 for N >= 36. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T03:31:46.000Z",
+        "reviewed_sha": "6f4eb465cc764bb48ce0b9576363cbb4e775a6c6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

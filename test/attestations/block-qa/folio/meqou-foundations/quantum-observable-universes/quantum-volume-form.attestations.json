@@ -1,0 +1,62 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/quantum-volume-form",
+    "path": "folio/meqou-foundations/quantum-observable-universes/quantum-volume-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "270c196d47ce",
+          "ts": "c78e624158bc",
+          "lean": "4f583a7ac7d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T07:34:09.000Z",
+        "reviewed_sha": "da38ad52336499754acae69ba6bcec0b48578393",
+        "evidence": "Read statement, narrative proof, QuantumVolumeForm.lean, QuantumExterior.lean, OqMatDefs.lean, OqMatBialgebra.lean, OqMatMinors.lean, OqMatCofactor.lean, OqMatLeibniz.lean and OqSL.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. quantum_volume_form: conjunct 1 is item 1 (sum formula, comul, central); conjunct 2 is item 2 (antipode is the cofactor (-q)^(i-j) minor of the complements, coassociativity, counit; the Hopf algebra is the instance instHopfAlgebraSL, delta on generators is slCoaction_gen); conjunct 3 is item 3 (freeness is QExterior.basis, for all maps f); conjunct 4 is item 4. No hypothesis beyond CommRing and a unit q, so nothing can be vacuous: the algebras are constructed. The proof paragraphs follow the modules: exterior algebra by its cocycle, relations as one braiding equation (isFRT_iff, IsFRT.mul), minors as coefficients (coact), coproduct of a minor (minor_tmul), Laplace and minor_transpose, det_mul_comm, isFRT_op_of_inverse and HopfAlgebra.ofAdjoin."
+      },
+      {
+        "field_hash": {
+          "md": "13b450454eb0",
+          "ts": "c78e624158bc",
+          "lean": "a16b7b056609",
+          "lean_statement": "6364240fba78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. The only change is the name of a cited axiom of def:quantum-observable-universe. (condition (5) is now axiom W3, in commentary). Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "57b725ca7b13",
+          "ts": "c78e624158bc",
+          "lean": "a16b7b056609",
+          "lean_statement": "6364240fba78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The label of the cited axiom of def:quantum-observable-universe changed (N1, W2, W3). Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/markov-prefactor-resummation",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/markov-prefactor-resummation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d12e36a66619",
+          "ts": "f2c3aa590c4a"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: remove the last generator, which occurs once, by cyclicity and the Markov property, and induct (tr_prod_distinct, same split into a, last, b). Item 2: coefficient recursion (prefactorSeries_mul). Item 3: first coefficient and z(q^2+1)=q^3 (prefactorSeries_eq_geometric_iff, param_eq_one_iff). Item 4: first coefficient gives z=1, second gives 2[2]=-1, and q-2 = 4(q^2+1-q^3)+(2q-3)(2q^2+q+2) leads to 12=0 (prefactorSeries_ne_dilog; Ring.inverse is 0 on non-units, as the statement says). Hypotheses agree: Q-algebra, nonzero, q and q^2+1 units. No sorry; axioms propext, Classical.choice, Quot.sound. The paragraph on the prefactors is a consequence of item 1 for the cycle-type words and says what is not proved.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:27:51.000Z",
+        "reviewed_sha": "b96197560c14532f6a7fc84b8ee9047cf22f751d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "d0ac4060144f",
+          "ts": "f2c3aa590c4a",
+          "lean": "845c101964fe",
+          "lean_statement": "d6cb0c4fa657"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a80f84d7672cc39490461f721337238fe96904a5",
+        "evidence": "markov_prefactor_resummation",
+        "notes": "Items 1 to 4 are the four parts of the Lean theorem. Only the remark on the prefactors changed."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "d12e36a66619",
+          "ts": "f2c3aa590c4a"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: remove the last generator, which occurs once, by cyclicity and the Markov property, and induct (tr_prod_distinct, same split into a, last, b). Item 2: coefficient recursion (prefactorSeries_mul). Item 3: first coefficient and z(q^2+1)=q^3 (prefactorSeries_eq_geometric_iff, param_eq_one_iff). Item 4: first coefficient gives z=1, second gives 2[2]=-1, and q-2 = 4(q^2+1-q^3)+(2q-3)(2q^2+q+2) leads to 12=0 (prefactorSeries_ne_dilog; Ring.inverse is 0 on non-units, as the statement says). Hypotheses agree: Q-algebra, nonzero, q and q^2+1 units. No sorry; axioms propext, Classical.choice, Quot.sound. The paragraph on the prefactors is a consequence of item 1 for the cycle-type words and says what is not proved.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:27:51.000Z",
+        "reviewed_sha": "b96197560c14532f6a7fc84b8ee9047cf22f751d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

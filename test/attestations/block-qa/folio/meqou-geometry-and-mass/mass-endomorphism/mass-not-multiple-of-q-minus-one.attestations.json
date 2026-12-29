@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-not-multiple-of-q-minus-one",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-not-multiple-of-q-minus-one"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "91165c309ba6",
+          "ts": "6b5fc07749a0"
+        },
+        "result": "pass",
+        "evidence": "Checked against massClass_ne_sub_one_mul. The Lean takes a commutative ring R with q*qi = 1 and inverse wi of 1 + q^2, a ring hom ev to a commutative ring of characteristic zero with ev q = 1, and any x in R; it proves massClass is not (q-1)*x. The Lean massClass carries one more unit factor [2] per component than the mass in def:mass-identity; if the mass were a multiple of q-1, so would its product with that factor be, so the statement follows. The square case is massClass_ne_sub_one_sq_mul. The narrative proof follows the Lean: evaluation at q = 1, then massClass_one_ne_zero by reduction modulo 3. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T19:09:25.000Z",
+        "reviewed_sha": "5fc7bfff2b0f355f24c277198b1226263aeb2ad4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "91165c309ba6",
+          "ts": "6b5fc07749a0"
+        },
+        "result": "pass",
+        "evidence": "Checked against massClass_ne_sub_one_mul. The Lean takes a commutative ring R with q*qi = 1 and inverse wi of 1 + q^2, a ring hom ev to a commutative ring of characteristic zero with ev q = 1, and any x in R; it proves massClass is not (q-1)*x. The Lean massClass carries one more unit factor [2] per component than the mass in def:mass-identity; if the mass were a multiple of q-1, so would its product with that factor be, so the statement follows. The square case is massClass_ne_sub_one_sq_mul. The narrative proof follows the Lean: evaluation at q = 1, then massClass_one_ne_zero by reduction modulo 3. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T19:09:25.000Z",
+        "reviewed_sha": "5fc7bfff2b0f355f24c277198b1226263aeb2ad4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

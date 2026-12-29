@@ -1,0 +1,75 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/fundamental-strand-degree",
+    "path": "folio/meqou-foundations/quantum-observable-universes/fundamental-strand-degree"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8a0a672a50bb",
+          "ts": "10699865e1a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: statement, narrative proof and the Lean theorem in lean.ref have the same items."
+      },
+      {
+        "field_hash": {
+          "md": "66f382e5e6b4",
+          "ts": "09f8fd2eb960",
+          "lean": "e29375438ddf",
+          "lean_statement": "2343389eeb3e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Compared item by item with MathlibExt.Noether.fundamental_strand_degree: item 1 is the antistrand bound; item 2 is n <= degree, equality iff the partials of length j have rank choose(k,j) at every residue field, and the size of the ring; item 3 is degree two and three; item 4 is the coform with two mixed terms, N0 and N2. Fundamental strand is the structure with N0, N1, N2, W2, W3. The proof follows the Lean route (growth, recursion of the exact chain, roots)."
+      },
+      {
+        "field_hash": {
+          "md": "66f382e5e6b4",
+          "ts": "09f8fd2eb960",
+          "lean": "2aeaea6383aa",
+          "lean_statement": "54dfbc6a08e3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Items 1 to 4 match MathlibExt.Noether.fundamental_strand_degree. The proof of item 2 follows pow_eq_sum and norm_root_le_one: powers of an inverse root are combinations of the sizes."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8a0a672a50bb",
+          "ts": "10699865e1a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: the proof was recomputed step by step; no gap."
+      }
+    ]
+  }
+}

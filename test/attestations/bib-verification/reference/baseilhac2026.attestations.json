@@ -26,7 +26,7 @@
               "useForFolio": "The nearest published theorem to the corpus's axiomatised volume conjecture, on the exact manifold the CAL-2 anchor uses; it also supplies a rigidity statement (no dependence on the holonomy choice) that the corpus's anchor implicitly assumes.",
               "targets": [
                 "conj:kashaev-volume-conjecture",
-                "folio/quantum-observable-universe/braids-and-knots/figure-eight-reeb-rotation.lean"
+                "folio/meqou-foundations/braids-and-knots/figure-eight-reeb-rotation.lean"
               ]
             }
           ],

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/canonical-closure-nucleon-chain",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/canonical-closure-nucleon-chain"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbf6b22d4c81",
+          "ts": "b6721c7adc6f",
+          "lean": "bd69c22e7ab1",
+          "lean_statement": "717ba9d663db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d51f31737043029e3b68f43c9f8c6e641b037c16",
+        "notes": "Read against canonical_closure_chain: part 1 = isChain (iterated IsConnectedSum of the block closures, both branches, all flavour sequences) with letters_canonicalWord identifying the word; part 2 = nonempty_fundamentalGroup_equiv with LinkGroup, one generator per strand; part 3 = IsLeast (2A+1) of the sizes of generating sets of conjugates of the strand generators, sigma branch or all neutrons. The narrative proof uses the same reflections over Z/11, the same tables (proton, neutron, neutronInv), the same joining step (rank + 2) and the same span bound."
+      }
+    ]
+  }
+}
