@@ -114,6 +114,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
     ("computations/probes/beta_error_floor/beta-error-floor.witness.json", "§1b (error floors and what to expect for beta-decay Q)"),
+    ("computations/nuclear/atomic-electron-binding-qbeta-ablation.witness.json", "§1b (electron-binding term in the production beta-decay Q, ablation)"),
     ("computations/pauli-ladder-conditional.witness.json", "§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json", "§2, §3.4b (production-binding beta row)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json", "§3.4b (SU(4) Casimir column beta row, comparison only)"),
@@ -1033,6 +1034,12 @@ def _e(x: Any, sig: int = 2) -> str:
 def _error_floor_block(ef: dict[str, Any], prod_arm: dict[str, Any]) -> str:
     """Section 1b: what accuracy to expect, from the beta-error-floor witness."""
     b = ef["bands"]
+    _aw = json.loads((REPO_ROOT / "computations/nuclear/atomic-electron-binding-qbeta-ablation.witness.json").read_text(encoding="utf-8"))["data"]
+    _k = "qbeta_1009_two_mass_subtraction_median_pct"
+    _ael = {
+        "off_minus_tfsd": {"tfsd": _m(_aw["arms"]["tfsd"][_k]), "off": _m(_aw["arms"]["off"][_k])},
+        "lpt_minus_tfsd": _m(_aw["median_deltas_percentage_points"][_k]["lpt_minus_tfsd_pp"]),
+    }
     fn = b["A=1 free n"]
     names = ["2-16", "17-56", "57-150", ">=151"]
     lab = {"2-16": "Very low-$A$ ($2\\text{--}16$)", "17-56": "Low/mid-$A$ ($17\\text{--}56$)",
@@ -1072,7 +1079,7 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 1. **Theory-limited spread of the beta-decay table: about `{_g(_m(al['F1_med'])*HUNDRED, 2)}%` median, and `{_ipct(al['F1_below_1pct'])}%` of transitions can be tested to better than `1%`.** If every derived $Q$ were exactly right, the median scatter against AME2020 would be this, rising from `{_g(_m(b['2-16']['F1_med'])*HUNDRED, 2)}%` for light nuclei to `{_g(_m(b['>=151']['F1_med'])*HUNDRED, 2)}%` for the heaviest bands, whose $Q$ values are measured least well.
 2. **The calibration inputs are not the limit.** The $q_0$ floor is $10^{{5}}$ to $10^{{7}}$ times smaller than the experimental floor in every band, and the $m_e$ floor cancels in $Q$. The beta-decay error the framework shows today is therefore model error, not calibration error: the share of the squared error that is irreducible is below `1e-5` in every band.
 3. **The price of the amplification is binding accuracy.** To reach the floor a derivation must get $B$ right to `{_g(_m(b['57-150']['req_binding_for_1pct_med'])*HUNDRED, 1)}%` (high-$A$ median) or better, against a present median binding error of `{_fmt_fixed(_m(prod_arm['binding_2548_median_pct']), 3)}%` on the production arm, which uses constants the paper lists as selected or fitted, and a mean of about `16%` on the zero-fit tetrahedral arm (Table 3.2b). Each factor of ten in $B/Q$ costs a factor of ten in required binding accuracy, so heavier bands are harder, not easier.
-4. **One modelling choice sits near the floor.** $Q$ is a difference of atomic masses, so the change in electron binding energy between parent and daughter enters at about $34.3\,Z^{{1.39}}\;\mathrm{{eV}}$ (Thomas–Fermi estimate, comparison context only): median `{_g(_m(b['57-150']['F3_e_binding_med'])*HUNDRED, 2)}%` of $Q$ at high $A$ and `{_g(_m(b['>=151']['F3_e_binding_med'])*HUNDRED, 2)}%` at very high $A$. A model of nuclear masses that omits it cannot beat that level; it is a modelling term that can be added, not an irreducible floor.
+4. **One modelling choice sits near the floor.** $Q$ is a difference of atomic masses, so the change in electron binding energy between parent and daughter enters at about $34.3\,Z^{{1.39}}\;\mathrm{{eV}}$ (Thomas–Fermi estimate, comparison context only): median `{_g(_m(b['57-150']['F3_e_binding_med'])*HUNDRED, 2)}%` of $Q$ at high $A$ and `{_g(_m(b['>=151']['F3_e_binding_med'])*HUNDRED, 2)}%` at very high $A$. A model of nuclear masses that omits it cannot beat that level; it is a modelling term that can be added, not an irreducible floor. The production $\beta^-$ row already adds it (Thomas–Fermi–Scott–Dirac–Schwinger total electron binding on the model Hartree energy $m_e\alpha^2$): removing it raises that row's median from `{_g(_ael['off_minus_tfsd']['tfsd'], 4)}%` to `{_g(_ael['off_minus_tfsd']['off'], 4)}%`, and replacing it with the AME formula of Lunney, Pearson and Thibault (an empirical fit, comparison only) moves it by `{_g(_ael['lpt_minus_tfsd'], 2)}` percentage points ([witness](computations/nuclear/atomic-electron-binding-qbeta-ablation.witness.json)). The term is real but small against today's `{_g(_ael['off_minus_tfsd']['tfsd'], 3)}%` model error.
 
 *Method and limits.* Witness: [`computations/probes/beta_error_floor/beta-error-floor.witness.json`](computations/probes/beta_error_floor/beta-error-floor.witness.json), preregistration beside it. The $q_0$ sensitivity bound $s$ is an assumption (not derived), stated in the table. The calibration era used is CODATA 2022 for $m_e$ and $m_p/m_e$ and AME2020 for the comparison values; a later evaluation lowers the floors above, the amplification factors do not change. The "Model error today" column uses the measured free-neutron $Q_n$ to isolate the binding part, so it differs from the composite rows of Table 3.4b, which use the model's own $Q_n$.
 """
