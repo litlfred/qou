@@ -3,6 +3,7 @@ import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Tactic
+import Mathlib.RingTheory.PowerSeries.Exp
 
 /-!
 # Formal Gaussian integration
@@ -84,14 +85,14 @@ theorem IsAverage.monomial_mem (hE : IsAverage H E) (hG : IsInverse H G) (P : Su
     rw [show (monomial (0 : ι →₀ ℕ)) (1 : K) = 1 from rfl, hE.one]
     simp
   obtain ⟨j, t, rfl⟩ := exists_add_single h0
-  rw [Finsupp.degree_add, Finsupp.degree_single] at hs
+  rw [map_add, Finsupp.degree_single] at hs
   rw [hE.wick_monomial hG]
   have key : ∀ i, t i ≠ 0 → (t - Finsupp.single i 1).degree = n - 2 ∧ 2 ≤ n := by
     intro i hi
     have h1 : t - Finsupp.single i 1 + Finsupp.single i 1 = t := tsub_add_cancel_of_le
       (Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 hi))
     have h2 := congrArg Finsupp.degree h1
-    rw [Finsupp.degree_add, Finsupp.degree_single] at h2
+    rw [map_add, Finsupp.degree_single] at h2
     omega
   constructor
   · intro hn
@@ -121,14 +122,14 @@ theorem IsAverage.unique (hE : IsAverage H E) (hE' : IsAverage H E') (hG : IsInv
     rcases eq_or_ne s 0 with rfl | h0
     · exact hE.one.trans hE'.one.symm
     obtain ⟨j, t, rfl⟩ := exists_add_single h0
-    rw [Finsupp.degree_add, Finsupp.degree_single] at hs
+    rw [map_add, Finsupp.degree_single] at hs
     rw [hE.wick_monomial hG, hE'.wick_monomial hG]
     refine sum_congr rfl fun i _ => ?_
     have : (t - Finsupp.single i 1).degree < n := by
       have h1 : (t - Finsupp.single i 1).degree ≤ t.degree := by
         obtain ⟨u, hu⟩ := exists_add_of_le (tsub_le_self : t - Finsupp.single i 1 ≤ t)
         have h3 := congrArg Finsupp.degree hu
-        rw [Finsupp.degree_add] at h3
+        rw [map_add] at h3
         omega
       omega
     rw [ih _ this _ rfl]

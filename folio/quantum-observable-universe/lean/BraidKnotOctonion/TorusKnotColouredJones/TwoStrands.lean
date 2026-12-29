@@ -97,7 +97,7 @@ theorem colouredJones_trefoil {A : Type*} [CommRing A] (d : ℕ) (u : Aˣ) :
     have h3 := cleared_universal (N := d + 1) d.succ_pos
     rw [h0, h2, ← h1, rhs, bal_tU] at h3
     have h6 : (T (2 * ((d + 1 : ℕ) : ℤ)) : ℤ[T;T⁻¹]) - T (-(2 * ((d + 1 : ℕ) : ℤ))) ≠ 0 := fun h => by
-      have := Finsupp.single_left_injective (one_ne_zero (α := ℤ)) (sub_eq_zero.1 h)
+      have := Finsupp.single_left_injective (one_ne_zero (α := ℤ)) (congrArg AddMonoidAlgebra.coeff (sub_eq_zero.1 h))
       omega
     exact mul_right_cancel₀ h6 (h3.trans (mul_comm _ _))
   have h4 : colouredJones (d + 1) u ⟨1, torusBraid 1 3⟩ = habiroSum u (d + 1) := by

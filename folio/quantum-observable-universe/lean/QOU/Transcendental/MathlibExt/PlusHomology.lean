@@ -37,9 +37,14 @@ theorem homologyIso_naturality (f : P →* P') (n : ℕ) :
     groupHomology.map f (groupHomology.trivialMap k f) n ≫ (homologyIso k P' n).hom =
       (homologyIso k P n).hom ≫
         HomologicalComplex.homologyMap ((TopCat.chains k).map (map f)) n := by
-  simp only [homologyIso, isoOfQuasiIsoAt_hom, groupHomology.map,
-    ← HomologicalComplex.homologyMap_comp]
-  rw [← Category.assoc, classifyingSpace.compare_naturality, Category.assoc, Category.assoc,
-    ← Functor.map_comp, ← Functor.map_comp, incl_map]
+  have e : classifyingSpace.compare k P ≫ (TopCat.chains k).map (incl P) ≫
+      (TopCat.chains k).map (map f) =
+        groupHomology.chainsMap f (groupHomology.trivialMap k f) ≫
+          classifyingSpace.compare k P' ≫ (TopCat.chains k).map (incl P') := by
+    rw [← Category.assoc (groupHomology.chainsMap _ _), classifyingSpace.compare_naturality,
+      Category.assoc, ← Functor.map_comp, ← Functor.map_comp, incl_map]
+  exact (HomologicalComplex.homologyMap_comp _ _ n).symm.trans <|
+    (congrArg (fun φ => HomologicalComplex.homologyMap φ n)
+      (e.symm.trans (Category.assoc _ _ _).symm)).trans (HomologicalComplex.homologyMap_comp _ _ n)
 
 end plusSpace

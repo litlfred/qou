@@ -11,6 +11,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import MathlibExt.CombinatorialMapEuler
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Cellular Hodge Decomposition, Exact Rational Half-Turn Gauss–Bonnet, and `ℚ[i]` Dolbeault Split

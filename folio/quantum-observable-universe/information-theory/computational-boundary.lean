@@ -50,7 +50,7 @@ theorem computationalBoundary_empty_iff
     computationalBoundary rCirc cl = ∅ ↔ cl ⊆ rCirc := by
   -- Ref: [leitner2026] §9/p-vs-np-boundary
   unfold computationalBoundary
-  rw [Set.eq_empty_iff_forall_not_mem]
+  rw [Set.eq_empty_iff_forall_notMem]
   constructor
   · intro h a ha
     by_contra hb

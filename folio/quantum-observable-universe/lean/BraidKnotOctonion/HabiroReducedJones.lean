@@ -53,7 +53,7 @@ theorem br_one_mul_qdim (m : ℕ) : br 1 * qdim m = br m := by
 theorem br_ne_zero {a : ℤ} (ha : a ≠ 0) : br a ≠ 0 := by
   intro h
   have h1 : (T (2 * a) : 𝔸) = T (-(2 * a)) := sub_eq_zero.1 h
-  have h2 := Finsupp.single_left_injective (one_ne_zero (α := ℤ)) h1
+  have h2 := Finsupp.single_left_injective (one_ne_zero (α := ℤ)) (congrArg AddMonoidAlgebra.coeff h1)
   omega
 
 theorem fall_ne_zero {a : ℤ} {k : ℕ} (h : (k : ℤ) ≤ a) : fall a k ≠ 0 :=

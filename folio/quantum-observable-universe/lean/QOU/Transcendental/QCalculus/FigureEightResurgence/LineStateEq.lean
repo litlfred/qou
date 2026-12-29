@@ -54,7 +54,7 @@ theorem lineState_eq {b ζ : ℂ} (hb : 0 < b.re) {h₁ h : ℝ} (l1 : 0 < h₁)
     rw [inv_re] at h3
     linarith
   have dK : ∀ w : ℂ, 0 < w.re → DifferentiableAt ℂ (Complex.Faddeev.stateKernel b ζ) w := fun w hw =>
-    (AnalyticAt.comp' (g := fun p : ℂ × ℂ × ℂ => Complex.Faddeev.stateKernel p.2.1 p.1 p.2.2)
+    (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ × ℂ => Complex.Faddeev.stateKernel p.2.1 p.1 p.2.2)
       (f := fun w : ℂ => (ζ, b, w)) (Complex.Faddeev.stateKernel_analyticAt hb (np w hw))
       (analyticAt_const.prod (analyticAt_const.prod analyticAt_id))).differentiableAt
   obtain ⟨u1, u2, u3⟩ := Complex.HalfStrip.integral_halfStrip (f := Complex.Faddeev.stateKernel b ζ) (v := 0)

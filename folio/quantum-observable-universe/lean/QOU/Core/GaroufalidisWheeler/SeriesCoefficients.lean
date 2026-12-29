@@ -68,7 +68,7 @@ theorem antitriangular_ker {n : ℕ} {N : Fin (n + 1) → Fin (n + 1) → R} (h0
     rw [Finset.sum_eq_single 0 (fun l _ hl => ?_) (by simp)] at h3
     · exact (h0.mul_right_eq_zero).1 h3
     · have : (l : ℕ) ≠ 0 := fun h => hl (Fin.ext h)
-      rw [h1 0 l (by simp) (by simpa using this), zero_mul]
+      rw [h1 0 l (by have := l.isLt; simp; omega) (by simpa using this), zero_mul]
   have key : ∀ k : ℕ, ∀ l : Fin (n + 1), (l : ℕ) + k = n → v l = 0 := fun k => by
     induction k using Nat.strong_induction_on with
     | _ k ih =>
@@ -156,10 +156,10 @@ theorem ratValue_ker (h : ∀ i, b i ≠ 0) (hq : q ≠ 0) (ht : ArgOff a b q t)
     rw [ratValue, dif_pos hm]
   have n1 : ∀ l : ℕ, 1 - (q ^ l)⁻¹ * t ≠ 0 := fun l => sub_ne_zero.2 fun h2 => (ht.nat hq l).1 0 (by rw [← h2]; ring)
   refine antitriangular_ker (N := fun i l => ratValue (n + 1) (diffCoef a b q) q ((q ^ (l : ℕ))⁻¹ * t) (i + l)) ?_ (fun i l h1 h2 => ?_) (fun i l h1 => ?_) hv
-  · simp only; rw [small _ _ (by simp), if_pos (by simp)]
+  · (try simp only); rw [small _ _ (by simp), if_pos (by simp)]
     exact isUnit_iff_ne_zero.2 (inv_ne_zero (n1 _))
-  · simp only; rw [small _ _ h1, if_neg h2]
-  · simp only; rw [h1]
+  · (try simp only); rw [small _ _ h1, if_neg h2]
+  · (try simp only); rw [h1]
     have h3 := ht.PP_ne hq h l 0
     rw [pow_zero, one_mul] at h3
     rw [ratValue, dif_neg (lt_irrefl _), Nat.sub_self, pow_zero, one_mul, Fin.sum_univ_succ, Finset.sum_eq_zero fun s _ => ?_]

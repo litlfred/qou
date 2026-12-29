@@ -33,7 +33,7 @@ theorem tsum_poissonWeight_le {α : ℝ} (hα : 0 ≤ α) {N : ℕ} (hN : 0 < N)
   have hN' : (0 : ℝ) < N := Nat.cast_pos.mpr hN
   have hexp : HasSum (fun n : ℕ => (N : ℝ) ^ n / n.factorial) (Real.exp N) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ (N : ℝ)
+    exact NormedSpace.expSeries_div_hasSum_exp (N : ℝ)
   have hbig := hexp.mul_left (Real.exp (-α) * (α / N) ^ N)
   have hle : ∀ n, s.indicator (poissonWeight α) n
       ≤ Real.exp (-α) * (α / N) ^ N * ((N : ℝ) ^ n / n.factorial) := fun n => by

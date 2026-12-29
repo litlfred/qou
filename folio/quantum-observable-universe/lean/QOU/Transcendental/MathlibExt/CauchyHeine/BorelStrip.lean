@@ -24,13 +24,13 @@ namespace Complex.CauchyHeine
 open MeasureTheory Set Filter Topology
 
 /-- **The sum of the six pieces is the sum of two Laplace integrals near `0`**, over `iℝ₊` and `ℝ₊`, up to a function
-that is holomorphic for `Im ζ > −A`. -/
-theorem borel_strip {r A a : ℝ} {κ : ℂ} {L U D : ℂ → ℂ} (S : Sectors r A a L U D) (haA : a ≤ A)
-    (hκ : ∀ t ∈ Ioc 0 r, U t - D t = κ * exp (-(a / t)) * L (-(t : ℂ))) :
+that is holomorphic for `Im ζ > −A`. The jump on `ℝ₊` may involve any function `G`, not only `L`. -/
+theorem borel_strip {r A a : ℝ} {κ : ℂ} {L U D G : ℂ → ℂ} (S : Sectors r A a L U D) (haA : a ≤ A)
+    (hκ : ∀ t ∈ Ioc 0 r, U t - D t = κ * exp (-(a / t)) * G (-(t : ℂ))) :
     ∃ H : ℂ → ℂ, DifferentiableOn ℂ H {ζ | -A < ζ.im} ∧ ∀ ζ ∈ Metric.ball (0 : ℂ) a,
       ∑ i, ∫ x in dom r i, wt r L U D i x * ((node r i x)⁻¹ ^ 2 * exp (ζ * (node r i x)⁻¹)) =
         -I * (∫ t in Ioc 0 (r / 2), (L (t * I) - U (t * I)) * (exp (-(I * ζ * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2)) +
-          κ * (∫ t in Ioc 0 (r / 2), L (-(t : ℂ)) * (exp (-((a - ζ) * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2)) + H ζ := by
+          κ * (∫ t in Ioc 0 (r / 2), G (-(t : ℂ)) * (exp (-((a - ζ) * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2)) + H ζ := by
   have hr := S.r_pos
   have ha := S.a_pos
   have hA := S.A_pos
@@ -116,7 +116,7 @@ theorem borel_strip {r A a : ℝ} {κ : ℂ} {L U D : ℂ → ℂ} (S : Sectors 
       have := (abs_re_le_norm ζ).trans_lt (mem_ball_zero_iff.1 hζ)
       rw [neg_re]; linarith [le_abs_self ζ.re]
     have near : ∫ t in Ioc 0 (r / 2), wt r L U D 5 t * (exp (-(-ζ * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2) =
-        κ * ∫ t in Ioc 0 (r / 2), L (-(t : ℂ)) * (exp (-((a - ζ) * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2) := by
+        κ * ∫ t in Ioc 0 (r / 2), G (-(t : ℂ)) * (exp (-((a - ζ) * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2) := by
       rw [← integral_const_mul]
       refine setIntegral_congr_fun measurableSet_Ioc fun t ht => ?_
       change (U t - D t) * _ = _
@@ -124,7 +124,7 @@ theorem borel_strip {r A a : ℝ} {κ : ℂ} {L U D : ℂ → ℂ} (S : Sectors 
         rw [div_eq_mul_inv]; ring, Complex.exp_add]
       ring
     have split : ∫ t in Ioc 0 r, wt r L U D 5 t * (exp (-(-ζ * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2) =
-        κ * (∫ t in Ioc 0 (r / 2), L (-(t : ℂ)) * (exp (-((a - ζ) * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2)) + F5 (-ζ) := by
+        κ * (∫ t in Ioc 0 (r / 2), G (-(t : ℂ)) * (exp (-((a - ζ) * (t : ℂ)⁻¹)) * (t : ℂ)⁻¹ ^ 2)) + F5 (-ζ) := by
       rw [← near, hF5, ← Ioc_union_Ioc_eq_Ioc (by linarith : (0 : ℝ) ≤ r / 2) (by linarith : r / 2 ≤ r)]
       have w := r5 (-ζ) zr
       exact setIntegral_union (Ioc_disjoint_Ioc_of_le le_rfl) measurableSet_Ioc

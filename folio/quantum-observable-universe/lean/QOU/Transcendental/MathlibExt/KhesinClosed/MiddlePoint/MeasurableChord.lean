@@ -20,8 +20,8 @@ lemma measurable_chord {Z : Type*} [MeasurableSpace Z] {u m v : Z → R3} (hu : 
     Measurable fun z => chord (u z) (m z) (v z) t := by
   unfold chord jn sg
   split_ifs
-  · exact hu.add (measurable_const.smul (hm.sub hu))
-  · exact hm.add (measurable_const.smul (hv.sub hm))
+  · exact hu.add ((hm.sub hu).const_smul (2 * t))
+  · exact hm.add ((hv.sub hm).const_smul (2 * t - 1))
 
 end
 

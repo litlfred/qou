@@ -69,7 +69,7 @@ theorem genusDim_level_one [CharZero K] (hU : ∀ j ≤ 1, IsUnit (qint δ (j + 
   have h2 : IsUnit (2 : K) := isUnit_of_mul_isUnit_left (y := 3) (by norm_num; exact hℓ)
   have hx : δ ^ 2 = 1 := by simp only [qint] at h0; linear_combination h0
   have hi : Ring.inverse δ ^ 2 = 1 := by
-    have := Ring.mul_inverse_cancel δ (isUnit_of_mul_eq_one δ ε hε)
+    have := Ring.mul_inverse_cancel δ (IsUnit.of_mul_eq_one (a := δ) ε hε)
     linear_combination (-(Ring.inverse δ) ^ 2) * hx + (δ * Ring.inverse δ + 1) * this
   simp only [Fin.sum_univ_two, Fin.val_zero, Fin.val_one, zero_add, qint_one, qint_two,
     Nat.reduceAdd, Ring.inverse_one, one_pow, hx, hi, mul_one, one_mul] at h
@@ -87,7 +87,7 @@ theorem genusDim_level_two [CharZero K] (hU : ∀ j ≤ 2, IsUnit (qint δ (j + 
   haveI : Nontrivial K := ⟨0, 1, zero_ne_one' K⟩
   have h := genusDim_formula T hε hA hδ hι hU h0 hz
     (by norm_num; rw [show (8 : K) = 2 ^ 3 by norm_num]; exact hℓ.pow 3) g
-  have hδu := isUnit_of_mul_eq_one δ ε hε
+  have hδu := IsUnit.of_mul_eq_one (a := δ) ε hε
   have hx : δ ^ 2 = 2 := by
     apply hδu.mul_left_cancel
     simp only [qint] at h0; linear_combination h0

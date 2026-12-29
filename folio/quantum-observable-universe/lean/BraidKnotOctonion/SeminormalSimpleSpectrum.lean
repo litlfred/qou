@@ -84,7 +84,7 @@ theorem seminormalRepOf_qJM_spectrum_injective (q qi : R) (hqi : q * qi = 1)
     congrFun h ⟨k, by omega⟩
   rw [seminormalRepOf_qJM_diag q qi hqi hq2 n hN k hk T,
     seminormalRepOf_qJM_diag q qi hqi hq2 n hN k hk T'] at hentry
-  have := rzpow_injective_of_genericUnits (isUnit_of_mul_eq_one q qi hqi) hq2 hentry
+  have := rzpow_injective_of_genericUnits (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 hentry
   omega
 
 /-- **Content-exponent separation** over a nontrivial commutative ring. -/

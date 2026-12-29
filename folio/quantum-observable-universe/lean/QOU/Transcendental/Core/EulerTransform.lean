@@ -67,7 +67,7 @@ theorem hasSum_euler {a : ℕ → ℂ} (ha : Summable fun i => ‖a i‖) :
   have h1 := hsum.prod_fiberwise hfib
   -- antidiagonals `i + m = n`
   have hanti : HasSum (fun n : ℕ => ∑ p ∈ antidiagonal n, F p) (∑' p, F p) := by
-    have hs := (Finset.sigmaAntidiagonalEquivProd (A := ℕ)).hasSum_iff.2 hsum
+    have hs := (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).hasSum_iff.2 hsum
     refine hs.sigma fun n => ?_
     rw [← Finset.sum_coe_sort]
     exact hasSum_fintype _

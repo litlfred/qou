@@ -32,6 +32,7 @@ export default remark({
     ],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "First paragraph corrected (owner card 2026-12-28 17:26Z, \"Correct it, merge when green\"; bean qou-d8mv): it said that the existence proof sets q = exp(pi i/(k + h)). The existence proposition allows every unit q with q^2 != 1, so the value of q is a choice made by the Chern-Simons reading." },
     {
       kind: "note",
       date: "2026-11-24",

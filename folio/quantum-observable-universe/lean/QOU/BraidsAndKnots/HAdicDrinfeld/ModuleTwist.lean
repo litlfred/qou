@@ -5,6 +5,9 @@ import QOU.BraidsAndKnots.RationalAssociator.ExpHalfTrunc
 import MathlibExt.Ribbon
 import Mathlib.Tactic.Positivity
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The twist from the Casimir: the h-adic Drinfeld category is balanced
 
@@ -298,7 +301,7 @@ noncomputable def balanced :
           (P.c • D.t) 0 P.E
         simp only [AlgHom.restrictScalars_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
           map_smul, map_zero, D.symm] at h
-        exact h
+        (try erw [D.symm] at h); exact h
       have hflip := comm_pairAction Y X (D.rMatrix P.E P.c)
       rw [hsymm] at hflip
       have hσσ : (TensorProduct.comm k Y.V X.V).toLinearMap ∘ₗ
@@ -336,11 +339,11 @@ theorem centralHom_tensor (T : TwistData D U) (X Y : Plain D U) :
 
 /-- The twist of the h-adic Drinfeld category as the value of `E` on `c C`. -/
 theorem twist_of_plain {P : BraidData D} (M : ℕ) (hEM : P.E = expHalfTrunc M)
-    (T : TwistData D P.U) (X : Rep.{u, w, u} D) (φ : End X) (ha : φ = P.c • centralHom T X) :
-    eval φ 0 P.E = twistHom P M T X := by
+    (T : TwistData D P.U) (X : Rep.{u, w, u} D) (φ : End X) (ha : φ = End.of (P.c • centralHom T X)) :
+    (eval φ 0 P.E).asHom = twistHom P M T X := by
   refine hom_ext ?_
-  have ha' : Hom.f φ = X.ρ (P.c • T.C) := by rw [ha, map_smul]; rfl
-  have hb : Hom.f (0 : End X) = X.ρ 0 := (map_zero X.ρ).symm
+  have ha' : Hom.f φ.asHom = X.ρ (P.c • T.C) := by subst ha; rw [map_smul]; rfl
+  have hb : Hom.f (0 : End X).asHom = X.ρ 0 := (map_zero X.ρ).symm
   refine (eval_f X X.ρ.toRingHom _ _ _ _ ha' hb P.E).trans ?_
   rw [hEM]; rfl
 

@@ -39,7 +39,7 @@ theorem slashNorm_bounded {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f upperHa
       have := (coe_specialLinearGroup_apply σ (show ℍ from ⟨z, hz0⟩)).symm
       rw [show moebius σ z = _ from this]; exact (σ • (show ℍ from ⟨z, hz0⟩)).im_pos
     have h3 : ContinuousAt f (moebius σ z) := (hf.differentiableAt
-      ((isOpen_lt continuous_const continuous_im).mem_nhds h2)).continuousAt
+      ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds h2)).continuousAt
     have h4 : ContinuousAt (autNorm σ) z := by unfold autNorm; fun_prop
     exact ((h4.rpow_const (.inl (norm_pos_iff.2 hne).ne')).mul
       (h3.comp (f := moebius σ) h1).norm).continuousWithinAt

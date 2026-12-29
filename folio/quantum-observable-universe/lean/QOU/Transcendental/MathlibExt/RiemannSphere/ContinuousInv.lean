@@ -53,7 +53,7 @@ theorem continuous_inv : Continuous (inversion (K := ℂ)) := by
       rw [h1]
       have h2 := tendsto_coe_infty (X := ℂ)
       rw [coclosedCompact_eq_cocompact, ← Metric.cobounded_eq_cocompact] at h2
-      refine (h2.comp (tendsto_inv₀_nhdsWithin_ne_zero (α := ℂ))).congr' ?_
+      refine (h2.comp (tendsto_inv₀_nhdsNE_zero (α := ℂ))).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with v hv
       exact (inversion_coe hv).symm
     · refine (OnePoint.continuous_coe.continuousAt.comp (continuousAt_inv₀ hw)).congr ?_

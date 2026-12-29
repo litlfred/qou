@@ -86,7 +86,7 @@ theorem crosses_or_overlap (hab : a ≠ b) (hcd : c ≠ d) (h1 : q ∈ segment �
       have : (u - v) • (b - a) = 0 := by
         have h' := sub_eq_zero.2 h
         rw [← h']; module
-      exact sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_right hbc)
+      exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_right hbc)
     have hst : s = (1 - t) * x + t * y := by
       apply inj
       rw [← e]; nth_rw 1 [hx, hy]; module

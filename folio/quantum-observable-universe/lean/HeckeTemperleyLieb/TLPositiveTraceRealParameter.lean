@@ -105,7 +105,7 @@ private theorem nonneg_mul {a b : K} (ha : 0 ≤ a) (hb : 0 ≤ b) :
   induction hb using AddSubmonoid.closure_induction with
   | mem y hy =>
     obtain ⟨s, rfl⟩ := hy
-    convert conjugate_nonneg ha s using 1; dsimp only; ring
+    convert star_left_conjugate_nonneg ha s using 1; dsimp only; ring
   | zero => rw [mul_zero]
   | add y z _ _ hy hz => rw [mul_add]; exact add_nonneg hy hz
 
@@ -131,7 +131,7 @@ theorem positive_spin (hq : q * qi = 1) (hs : star q = q) (hsi : star qi = qi) (
   rw [end_mul_entry, ← mul_assoc, Finset.mul_sum]
   refine Finset.sum_nonneg fun ρ _ => ?_
   rw [spinRepQ_rev hq hs hsi hd hδ]
-  convert conjugate_nonneg (hw τ) (spinRepQ hq hd n x (Pi.single τ 1) ρ) using 1
+  convert star_left_conjugate_nonneg (hw τ) (spinRepQ hq hd n x (Pi.single τ 1) ρ) using 1
   ring
 
 end Positivity

@@ -28,7 +28,8 @@ most `4πr(1 - 1/p - 1/q - 1/r)`. -/
 theorem area_le_of_courant (hC : CourantTwoDomains) {p q r : ℕ} (hp : 2 ≤ p) (hpq : p ≤ q)
     (hqr : q ≤ r) {Λ : Subgroup SL(2, ℝ)} (hΛ : IsTriangleSurface p q r Λ) {D : Set ℍ}
     (hD : IsFundamentalSet Λ D) {l : ℝ} (hl : IsFirstEigenvalue Λ l) {f : ℍ → ℝ}
-    (hf : IsEigenfunction Λ l f) (hchar : ∀ g ∈ Λ.normalizer, ∃ c : ℝ, ∀ z, f (g • z) = c * f z) :
+    (hf : IsEigenfunction Λ l f)
+    (hchar : ∀ g ∈ Subgroup.normalizer (Λ : Set SL(2, ℝ)), ∃ c : ℝ, ∀ z, f (g • z) = c * f z) :
     area D ≤ ENNReal.ofReal (4 * Real.pi * r * (1 - 1 / p - 1 / q - 1 / r)) := by
   obtain ⟨hneg, hfree, Γ, hΓ, hle, hnormal, hfin⟩ := hΛ
   obtain ⟨hf0, hfinv, hfe⟩ := hf
@@ -39,7 +40,8 @@ theorem area_le_of_courant (hC : CourantTwoDomains) {p q r : ℕ} (hp : 2 ≤ p)
   have hA := h.isReflectionAction
   obtain ⟨o, ε, hε, hball⟩ := hT.exists_ball
   have ho := hball (Metric.mem_ball_self hε)
-  have hnorm : Γ ≤ Λ.normalizer := (Subgroup.normal_subgroupOf_iff_le_normalizer hle).1 hnormal
+  have hnorm : Γ ≤ Subgroup.normalizer (Λ : Set SL(2, ℝ)) :=
+    (Subgroup.normal_subgroupOf_iff_le_normalizer hle).1 hnormal
   have hcΓ : ∀ g ∈ Γ, ∃ c : ℝ, ∀ z, f (g • z) = c * f z := fun g hg => hchar g (hnorm hg)
   obtain ⟨F, hF0, hFe, hFinv, hFW⟩ := hE.exists_symmetric hf0 hfe hcΓ hle hfinv
   have hact : ∀ g ∈ Λ, ∃ w : (triangleMatrix p q r hp hq hr).Group, ∀ z : ℍ, w • z = g • z := by
@@ -65,7 +67,7 @@ theorem area_le_of_courant (hC : CourantTwoDomains) {p q r : ℕ} (hp : 2 ≤ p)
       refine (Set.toFinite {g, -g}).subset ?_
       rintro k ⟨⟨hk, -⟩, hk'⟩
       have h1 : (g⁻¹ * k) • o = o := by
-        rw [MulAction.mul_smul, ← hφ k hk, show φ k = φ g from hk', hφ g hg, inv_smul_smul]
+        rw [mul_smul, ← hφ k hk, show φ k = φ g from hk', hφ g hg, inv_smul_smul]
       rcases hfree _ (mul_mem (inv_mem hg) hk) o h1 with h2 | h2
       · left; exact (inv_mul_eq_one.1 h2).symm
       · right; rw [Set.mem_singleton_iff, ← mul_neg_one, ← h2, mul_inv_cancel_left]
@@ -95,7 +97,7 @@ theorem area_le_of_courant (hC : CourantTwoDomains) {p q r : ℕ} (hp : 2 ≤ p)
         mul_mem' := by
           rintro u v ⟨g, hg, h1⟩ ⟨k, hk, h2⟩
           exact ⟨g * k, mul_mem hg hk, fun z => by
-            rw [MulAction.mul_smul, MulAction.mul_smul, h2, h1]⟩
+            rw [mul_smul, mul_smul, h2, h1]⟩
         inv_mem' := by
           rintro u ⟨g, hg, h1⟩
           exact ⟨g⁻¹, inv_mem hg, fun z => by rw [inv_smul_eq_iff, h1, smul_inv_smul]⟩ }

@@ -53,7 +53,7 @@ variable {D D' : Type*} (p : D → D') {π : Perm D} {π' : Perm D'}
 theorem map_zpow (h : ∀ x, p (π x) = π' (p x)) (k : ℤ) (x : D) :
     p ((π ^ k) x) = (π' ^ k) (p x) := by
   have h' : ∀ x, p (π⁻¹ x) = π'⁻¹ (p x) := fun x => by
-    rw [Perm.eq_inv_iff_eq, ← h, Perm.apply_inv_self]
+    rw [Perm.eq_inv_iff_eq, ← h, Perm.inv_def, Equiv.apply_symm_apply]
   induction k using Int.induction_on generalizing x with
   | zero => simp
   | succ n ih => rw [zpow_add_one, zpow_add_one, Perm.mul_apply, Perm.mul_apply, ih, h]
@@ -75,8 +75,8 @@ theorem card_sheet_congr (h : ∀ x, p (π x) = π' (p x)) {x z : D} (hxz : π.S
       rw [map_zpow p h, map_zpow p h, hy.2]⟩
   · intro y hy
     simp only [sheet, mem_filter, mem_univ, true_and] at hy
-    refine ⟨(π ^ k)⁻¹ y, ?_, Perm.apply_inv_self _ _⟩
-    have hy' : (π ^ k) ((π ^ k)⁻¹ y) = y := Perm.apply_inv_self _ _
+    refine ⟨(π ^ k)⁻¹ y, ?_, Equiv.apply_symm_apply _ _⟩
+    have hy' : (π ^ k) ((π ^ k)⁻¹ y) = y := Equiv.apply_symm_apply _ _
     simp only [sheet, mem_filter, mem_univ, true_and]
     refine ⟨?_, (π' ^ k).injective ?_⟩
     · rw [← hy'] at hy
@@ -210,9 +210,9 @@ theorem card_fibre_eq
       rw [h, hy]
     · intro y hy
       simp only [mem_filter, mem_univ, true_and] at hy
-      refine ⟨π⁻¹ y, ?_, Perm.apply_inv_self _ _⟩
+      refine ⟨π⁻¹ y, ?_, Equiv.apply_symm_apply _ _⟩
       simp only [mem_filter, mem_univ, true_and]
-      exact π'.injective (by rw [← h, Perm.apply_inv_self, hy])
+      exact π'.injective (by rw [← h, Perm.inv_def, Equiv.apply_symm_apply, hy])
   obtain ⟨g, hg, rfl⟩ := hconn e e'
   suffices H : ∀ e, #{y | c.p y = g e} = #{y | c.p y = e} from (H e).symm
   induction hg using Subgroup.closure_induction with
@@ -222,7 +222,7 @@ theorem card_fibre_eq
     · exact step τ _ c.map_edge
   | one => exact fun _ => rfl
   | mul a b _ _ ha hb => exact fun e => (ha (b e)).trans (hb e)
-  | inv a _ ha => exact fun e => by rw [← ha, Perm.apply_inv_self]
+  | inv a _ ha => exact fun e => by rw [← ha, Perm.inv_def, Equiv.apply_symm_apply]
 
 /-- The total branching `Σ (mult − 1)` over the vertices, edges and faces of the cover. -/
 def ramification : ℤ :=

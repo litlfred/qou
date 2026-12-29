@@ -98,7 +98,7 @@ set_option synthInstance.maxHeartbeats 200000 in
 theorem cupL_coev (Y : ModuleCat.{u} R) :
     cupL (η_ (X R n) (X R n)) Y = ∑ c : Fin n, ins2 (c, c) Y := by
   ext y
-  rw [ModuleCat.hom_sum, LinearMap.coeFn_sum, Finset.sum_apply]
+  rw [ModuleCat.hom_sum, LinearMap.sum_apply]
   change (α_ (X R n) (X R n) Y).hom.hom ((coev (R := R) (n := n) ▷ Y).hom
     ((λ_ Y).inv.hom y)) = _
   rw [hom_lu_inv_apply, TensorProduct.lid_symm_apply, coev_whiskerRight_apply',
@@ -144,7 +144,7 @@ theorem capL_capT (Y : ModuleCat.{u} R) :
     capL (Tm q qi ≫ ev) Y = ∑ a : Fin n, colsum q qi a • rem2 (a, a) Y := by
   apply hom_ext_left2
   intro a b y
-  rw [ModuleCat.hom_sum, LinearMap.coeFn_sum, Finset.sum_apply]
+  rw [ModuleCat.hom_sum, LinearMap.sum_apply]
   simp only [ModuleCat.hom_smul, LinearMap.smul_apply, rem2_apply]
   change (λ_ Y).hom.hom (((Tm q qi ≫ ev) ▷ Y).hom ((α_ (X R n) (X R n) Y).inv.hom
     (e a ⊗ₜ (e b ⊗ₜ y : TensorProduct R (X R n) Y) :

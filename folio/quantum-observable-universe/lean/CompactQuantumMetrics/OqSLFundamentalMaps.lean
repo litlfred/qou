@@ -50,7 +50,7 @@ theorem exists_descent {σ : Equiv.Perm (Fin n)} (h : σ ≠ 1) :
     have hm : StrictMono σ := Fin.strictMono_iff_lt_succ.mpr fun i =>
       lt_of_le_of_ne (hc i.castSucc i.succ (by simp)) fun e => by
         have := σ.injective e
-        exact absurd this (Fin.castSucc_lt_succ i).ne
+        exact absurd this (Fin.castSucc_lt_succ (i := i)).ne
     have := congrArg (fun e : Fin (m + 1) ≃o Fin (m + 1) => e i)
       (Subsingleton.elim (hm.orderIsoOfSurjective σ σ.surjective) (OrderIso.refl _))
     simpa using this

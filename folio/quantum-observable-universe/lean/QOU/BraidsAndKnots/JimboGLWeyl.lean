@@ -81,10 +81,14 @@ theorem qtr_jimbo_blockIdempotent (q : K) (hq : q ≠ 0) (hq2 : GenericParameter
           = heckeProduct q hq hq2 m E mu := fun _ => rfl
     simp only [hρ, hE] at htr
     rw [Finset.sum_eq_single_of_mem lam (Finset.mem_univ lam)
-      (fun mu _ hmu => by simp [Function.update_of_ne hmu])] at htr
+      (fun mu _ hmu => by
+        rw [Function.update_of_ne hmu]
+        exact mul_eq_zero_of_right _ (Finset.sum_eq_zero fun _ _ => rfl))] at htr
     have h1 : wenzlWeight d (q ^ 2) (partitionShapeEquiv (m + 1) lam).1
         = wenzlWeight d (q ^ 2) (partitionShape lam) := rfl
-    rw [h1, Function.update_self, Matrix.trace_single_eq_same, mul_one] at htr
+    rw [h1, Function.update_self] at htr
+    erw [Matrix.trace_single_eq_same] at htr
+    rw [mul_one] at htr
     rw [wenzlWeight, partitionShape_card_succ] at htr
     have hp : levelBracket d (q ^ 2) ^ (m + 1) ≠ 0 := pow_ne_zero _ hL
     rw [div_eq_inv_mul] at htr

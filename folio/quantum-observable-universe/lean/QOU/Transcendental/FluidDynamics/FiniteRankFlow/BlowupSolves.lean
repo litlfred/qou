@@ -23,6 +23,7 @@ theorem blowup_solves : Solves scalarModel (fun t => (1 - t)⁻¹) (Ico 0 1) := 
   have h1 : (1 : ℝ) - t ≠ 0 := by linarith [ht.2]
   have := (((hasDerivAt_id t).const_sub 1).inv h1).hasDerivWithinAt (s := Ico 0 1)
   convert this using 1
+  · first | rfl | (funext x; simp)
   simp [scalarModel, qNS]
   field_simp
 

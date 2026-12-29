@@ -108,7 +108,7 @@ theorem exists_design (h3 : Module.finrank ℂ V = 3) :
     have h := hl i
     have h1 : ((star (H i) : V →L[ℂ] V) : V →ₗ[ℂ] V) * (H i : V →ₗ[ℂ] V) = 1 :=
       congrArg (fun f : V →L[ℂ] V => (f : V →ₗ[ℂ] V)) h
-    have h2 := LinearMap.mul_eq_one_comm.1 h1
+    have h2 := mul_eq_one_comm.1 h1
     exact ContinuousLinearMap.coe_injective h2
   have hdet : ∀ i, (H i).det = 1 := by
     intro i
@@ -131,7 +131,8 @@ theorem exists_design (h3 : Module.finrank ℂ V = 3) :
         E 0 0 * E 1 1 * E 2 2 - E 0 0 * E 1 2 * E 2 1 - E 0 1 * E 1 0 * E 2 2 +
           E 0 1 * E 1 2 * E 2 0 + E 0 2 * E 1 0 * E 2 1 - E 0 2 * E 1 1 * E 2 0 := by
       refine ((LinearMap.toMatrix b.toBasis b.toBasis (H i : V →ₗ[ℂ] V)).det_fin_three).trans ?_
-      simp only [he]; rfl
+      repeat erw [he]
+      rfl
     rw [hD]
     have ha : ∀ a : ZMod 3, a = 0 ∨ a = 1 ∨ a = 2 := by decide
     simp only [E]
@@ -186,7 +187,7 @@ theorem exists_design (h3 : Module.finrank ℂ V = 3) :
     refine sum_congr rfl fun j _ => ?_
     rw [← inner_conj_symm (N (b k)) (b j), ← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re]
   refine ⟨Design.mk H hl hr (fun N => ?_) (fun N => ?_) (fun N => ?_) (fun N => ?_),
-    fun i => ⟨⟨⟨H i, unitary.mem_iff.2 ⟨hl i, hr i⟩⟩, hdet i⟩, rfl⟩⟩
+    fun i => ⟨⟨⟨H i, Unitary.mem_iff.2 ⟨hl i, hr i⟩⟩, hdet i⟩, rfl⟩⟩
   · simp only [tr, Fintype.sum_prod_type, ← sum_mul, ψsum, zero_mul, sum_const_zero]
   · simp only [tr, Fintype.sum_prod_type, mul_pow, ← sum_mul]
     simp only [sq (ψ _), ψsum2, zero_mul, sum_const_zero]

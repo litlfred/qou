@@ -1,4 +1,5 @@
 {
+ "scriptFile": "surface_quartet_shape.py",
  "bands": {
   "21-40": {
    "n": 155,

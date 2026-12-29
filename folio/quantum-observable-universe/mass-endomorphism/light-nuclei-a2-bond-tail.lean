@@ -216,15 +216,28 @@ theorem tail_eq_trWord (L : List (K × ℕ)) :
   congr 1; apply List.map_congr_left; intro p _
   simp [trWord, tsum, mulGens, List.map_map, Function.comp_def, List.range, List.range.loop]
 
-/-- Expand a tail trace to a rational function of `z, h`: run the merging evaluator on the
-concrete word, then the recursive trace on each concrete basis permutation. -/
-macro "tail_eval" : tactic => `(tactic| (
-  simp only [tail, ME, protonW, neutronW, V3w, lS, lI, lA, List.cons_append, List.nil_append,
-    List.foldl_cons, List.foldl_nil]
+/-- Run the merging evaluator on the letters that are written out, then expand each coefficient, so
+that the terms stay small. -/
+macro "tail_step" : tactic => `(tactic| (
   simp (config := {decide := true}) only [stepL, collect, addTerm, mulGen, swapAt, List.flatMap_cons,
     List.flatMap_nil, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.foldr_cons,
     List.foldr_nil, List.getD_cons_zero, List.getD_cons_succ, List.set_cons_zero, List.set_cons_succ,
     List.append_nil, ite_true, ite_false, mul_zero, zero_mul, add_zero, zero_add, mul_one, one_mul]
+  conv in (occs := *) ((_, _) : _ × List ℕ) => all_goals (arg 1; try ring_nf)))
+
+/-- Expand a tail trace to a polynomial of `z, k`, where `h = k * 2`: run the merging evaluator on
+the concrete word (the shifted letters first, then `V3w h 0` if it is there), then the recursive
+trace on each concrete basis permutation. -/
+macro "tail_eval" h:ident h2:ident : tactic => `(tactic| (
+  obtain ⟨k, hk'⟩ : ∃ k, $h = k * 2 := ⟨$h / 2, (div_mul_cancel₀ $h $h2).symm⟩
+  subst hk'
+  have hk : -(k * 2) / 2 = -k := by rw [← neg_mul, mul_div_cancel_right₀ _ $h2]
+  have hV : V3w (k * 2) 1 =
+    [(0, 1), (-(k * 2), 2), (0, 1), (-(k * 2), 2), (0, 1), (-(k * 2), 2)] := rfl
+  simp only [tail, ME, protonW, neutronW, hV, hk, lS, lI, lA, List.cons_append, List.nil_append,
+    List.foldl_cons, List.foldl_nil, Nat.reduceAdd]
+  tail_step
+  try (simp only [V3w, lS, lI, List.foldl_cons, List.foldl_nil, Nat.reduceAdd]; tail_step)
   simp only [tsum, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, mul_zero, zero_mul, add_zero, zero_add, mul_one, one_mul]
   simp (config := {decide := true}) only [trB_zero, trB_cons, mulGens, mulGen, swapAt, List.range', List.idxOf,
     List.take, List.foldl_cons, List.foldl_nil, List.flatMap_cons, List.flatMap_nil, List.map_cons,
@@ -232,7 +245,6 @@ macro "tail_eval" : tactic => `(tactic| (
     List.set_cons_zero, List.set_cons_succ, List.reverse_cons, List.reverse_nil, List.cons_append,
     List.nil_append, List.append_nil, ite_true, ite_false, List.findIdx_cons, List.findIdx_nil,
     List.take_succ_cons, List.take_zero, cond_true, cond_false, Nat.reduceBEq, beq_self_eq_true, Nat.reduceSub, Nat.reduceAdd]
-  field_simp
   ring))
 
 set_option maxRecDepth 100000 in
@@ -240,28 +252,28 @@ set_option maxHeartbeats 0 in
 theorem proton_free (h2 : (2 : K) ≠ 0) : 4 * tail z h (protonW h 1) =
     -(-h^10*z + h^9*z^2 - h^9 - 5*h^8*z + 5*h^7*z^2 - 5*h^7 - 9*h^6*z + 9*h^5*z^2 - 9*h^5
       - 5*h^4*z + 4*h^3*z^2 - 5*h^3 + h^2*z - 6*h*z^2 + 2*h - 4*z) := by
-  tail_eval
+  tail_eval h h2
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem neutron_free (h2 : (2 : K) ≠ 0) : 4 * tail z h (neutronW h 1) =
     -(h^2+4)*(-h^8*z + h^7*z^2 - h^7 - 3*h^6*z + 3*h^5*z^2 - 3*h^5 - 2*h^4*z + 2*h^3*z^2
       - 2*h^3 + h^2*z - h*z^2 + h - z) := by
-  tail_eval
+  tail_eval h h2
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem bond_into_proton (h2 : (2 : K) ≠ 0) :
     4 * (tail z h (protonW h 1 ++ V3w h 0) - tail z h (protonW h 1)) =
       h^4*(z^2-h*z-1)*(-h^7+h^6*z-4*h^5+3*h^4*z-6*h^3+2*h^2*z-3*h-2*z) := by
-  tail_eval
+  tail_eval h h2
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem bond_into_neutron (h2 : (2 : K) ≠ 0) :
     4 * (tail z h (neutronW h 1 ++ V3w h 0) - tail z h (neutronW h 1)) =
       h^5*(h^2+1)*(h^2+4)*(h*z-h^2-1)*(z^2-h*z-1) := by
-  tail_eval
+  tail_eval h h2
 
 
 theorem four_ne_zero_of_two (h2 : (2 : K) ≠ 0) : (4 : K) ≠ 0 := by

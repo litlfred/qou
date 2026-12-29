@@ -16,7 +16,6 @@ export default identification({
     "def:spin-involution",
     "prop:force-carrier-bring-uniqueness",
     "prop:torus-knot-genus-four-unique",
-    "conj:n-v-bring-action",
     "def:hecke-normal-form",
     "rem:hecke-algebra-from-braiding",
     "def:coulomb-charge",

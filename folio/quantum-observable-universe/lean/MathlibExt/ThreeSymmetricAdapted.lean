@@ -43,7 +43,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {g : LinearMap.BilinForm �
 theorem exists_unit_smul (hB : ∀ x y, g x y = g y x) (hpos : ∀ x, x ≠ 0 → 0 < g x x) {x : V}
     (hx : x ≠ 0) : ∃ c : ℝ, 0 < c ∧ c * (c * g x x) = 1 := by
   letI := (coreOfForm g hB hpos).toNormedAddCommGroup
-  letI := InnerProductSpace.ofCore (coreOfForm g hB hpos)
+  letI := InnerProductSpace.ofCore (coreOfForm g hB hpos).toCore
   have h1 : ‖x‖ ≠ 0 := norm_ne_zero_iff.2 hx
   refine ⟨‖x‖⁻¹, inv_pos.2 (norm_pos_iff.2 hx), ?_⟩
   have h2 : g x x = ‖x‖ ^ 2 := real_inner_self_eq_norm_sq x
@@ -173,7 +173,10 @@ theorem exists_isAdapted [FiniteDimensional ℝ V] (h6 : finrank ℝ V = 6)
     refine (hP0 ?_).elim
     have hP' : ∀ u v, P u v = 0 := fun u v => by
       by_contra hne
-      have k := cross_cross hb hJ hgJ hP (fun w => (self_eq_neg ℝ V).1 (hP w w)) hPJ u u v
+      have k := cross_cross hb hJ hgJ hP (fun w => by
+        have h2 : (2 : ℝ) • P w w = 0 := by
+          rw [two_smul]; exact add_eq_zero_iff_eq_neg.2 (hP w w)
+        exact (smul_eq_zero.1 h2).resolve_left two_ne_zero) hPJ u u v
       rw [show g (P (![x, y, z] 0) (![x, y, z] 1)) (![x, y, z] 2) = 0 by
         change g (P x y) z = 0; rw [h0]; simp, sq, zero_mul, zero_smul] at k
       have k2 := hPg u (P u v) v

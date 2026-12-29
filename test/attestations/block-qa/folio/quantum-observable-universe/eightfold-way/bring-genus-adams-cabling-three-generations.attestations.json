@@ -54,6 +54,22 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "d1d11887cf0e",
+          "ts": "eca111afa4a2",
+          "lean": "e08957835bde",
+          "lean_statement": "52cf402ab5bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank2-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "4fd1ec1dfa92023e1f014c066f262e036fc80f76",
+        "evidence": "Re-review after the 2026-12-29 edit: '{3,5,7}' is now called the three cabling-indecomposable indices, and a sentence scopes their reading as generations to the retired odd ladder N39. The mathematical content (genus-4 window, Adams semigroup, partition {3,5,7} u {9} with |{3,5,7}| = 3) is unchanged and matches bring_seifert_adams_primitive_generations_eq_three."
       }
     ]
   }

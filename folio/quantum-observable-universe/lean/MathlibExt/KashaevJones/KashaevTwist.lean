@@ -53,7 +53,6 @@ theorem kashaev_twist : kashaevOp r N * (ampL (fourU hr).1 * ampR (fourU hr * di
       (ampL (fourU hr).1 * ampR (fourU hr * diagU r N : (Op R (Fin N))ˣ).1 * jonesOp r N) := by
   refine twist_of_mixed _ _ _ _ _ ?_
   have h2 := congrArg (⅟(N : R) • ·) (mixed_op hr)
-  dsimp only at h2
   have hP : (ampL (fourU hr).1 : Op R (Fin N × Fin N)) = ⅟(N : R) • ampL (four r N (-1)) := map_smul ampL _ _
   have hD : ((diagU r N)⁻¹).1 = wt r N (N - 1) := by change wt r N (-(1 - N)) = _; rw [neg_sub]
   have hD' : (diagU r N).1 = wt r N (1 - N) := rfl

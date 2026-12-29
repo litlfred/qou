@@ -72,7 +72,7 @@ theorem whitehead_vc_innerSum_half :
   have hgrid : Filter.Tendsto (fun N : ℕ => 2 * (((N / 2 : ℕ) : ℝ) * (π / N)))
       Filter.atTop (nhds π) := by
     have h := gridpt_tendsto (a := 1) (b := 2) (c := 1) (by norm_num) (fun N => N / 2)
-      (fun N => by simp only []; omega) (fun N => by simp only []; omega)
+      (fun N => by (try simp only []); omega) (fun N => by (try simp only []); omega)
     have heq : 2 * (((1 : ℕ) : ℝ) / ((2 : ℕ) : ℝ)) * π = π := by push_cast; ring
     rwa [heq] at h
   -- `clausen(2·⌊N/2⌋·π/N) → clausen π`

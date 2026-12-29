@@ -59,7 +59,7 @@ theorem card_quotient_eq_card {β : Type*} (r : Setoid α)
 theorem cycleCount_conj (f g : Perm α) : cycleCount (g * f * g⁻¹) = cycleCount f := by
   unfold cycleCount
   refine card_quotient_eq_of _ _ (fun x => g⁻¹ x) (fun x y => sameCycle_conj) fun b =>
-    ⟨g b, by simp only [Perm.inv_apply_self]; exact SameCycle.refl _ _⟩
+    ⟨g b, by simp only [Perm.inv_def, Equiv.symm_apply_apply]; exact SameCycle.refl _ _⟩
 
 omit [DecidableEq α] [Fintype α] in
 theorem optionCongr_pow_apply (σ : Perm α) (n : ℕ) (o : Option α) :
@@ -227,7 +227,7 @@ theorem cycleCount_permCongr {β : Type*} (e : α ≃ β) (f : Perm α) :
   have : Finite β := Finite.of_equiv α e
   unfold cycleCount
   symm
-  refine card_quotient_eq_of _ _ e (fun x y => ?_) fun b => ⟨e.symm b, by simp; rfl⟩
+  refine card_quotient_eq_of _ _ e (fun x y => ?_) fun b => ⟨e.symm b, by simp; (try rfl)⟩
   show SameCycle f x y ↔ SameCycle (e.permCongr f) (e x) (e y)
   constructor
   · intro h
@@ -249,7 +249,7 @@ omit [DecidableEq α] in
 theorem cycleCount_le (f : Perm α) : cycleCount f ≤ Fintype.card α := by
   unfold cycleCount
   rw [← Nat.card_eq_fintype_card]
-  exact Finite.card_le_of_surjective _ Quotient.mk_surjective
+  exact Nat.card_le_card_of_surjective _ Quotient.mk_surjective
 
 omit [DecidableEq α] in
 theorem cycleCount_pos [Nonempty α] (f : Perm α) : 0 < cycleCount f := by

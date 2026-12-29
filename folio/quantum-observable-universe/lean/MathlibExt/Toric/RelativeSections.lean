@@ -41,7 +41,7 @@ def IsSectionOnRay (u : ι → M →+ ℤ) (ρ : ι) (n : ℤ) (f : AddMonoidAlg
 least `-n` on the ray, whichever local equation of the divisor is taken. -/
 theorem isSectionOnRay_iff (u : ι → M →+ ℤ) {ρ : ι} (h : ∃ e, u ρ e = 1) (n : ℤ)
     (f : AddMonoidAlgebra R M) :
-    IsSectionOnRay u ρ n f ↔ ∀ m ∈ f.support, -n ≤ u ρ m := by
+    IsSectionOnRay u ρ n f ↔ ∀ m ∈ f.coeff.support, -n ≤ u ρ m := by
   constructor
   · rintro ⟨e, he, hf⟩ m hm
     have h1 := hf _ (mem_support_mul_character (n := n • e) hm) ρ (mem_singleton_self ρ)
@@ -69,14 +69,14 @@ def relativeSections (R : Type*) [CommRing R] (Δ : Fan M ι) (a : ι → ℤ) :
   add_mem' := fun {f g} hf hg ρ => by
     have h := isSectionOnRay_iff (R := R) Δ.u (Δ.exists_eq_one ρ) (a ρ)
     refine (h _).2 fun m hm => ?_
-    rcases Finset.mem_union.1 (Finsupp.support_add hm) with h1 | h1
+    rcases Finset.mem_union.1 (Finsupp.support_add (g₁ := f.coeff) (g₂ := g.coeff) hm) with h1 | h1
     exacts [(h f).1 (hf ρ) m h1, (h g).1 (hg ρ) m h1]
   smul_mem' := fun c f hf ρ => by
     have h := isSectionOnRay_iff (R := R) Δ.u (Δ.exists_eq_one ρ) (a ρ)
-    exact (h _).2 fun m hm => (h f).1 (hf ρ) m (Finsupp.support_smul hm)
+    exact (h _).2 fun m hm => (h f).1 (hf ρ) m (Finsupp.support_smul (g := f.coeff) hm)
 
 theorem mem_relativeSections {Δ : Fan M ι} {a : ι → ℤ} {f : AddMonoidAlgebra R M} :
-    f ∈ relativeSections R Δ a ↔ ∀ m ∈ f.support, m ∈ latticePoints Δ a := by
+    f ∈ relativeSections R Δ a ↔ ∀ m ∈ f.coeff.support, m ∈ latticePoints Δ a := by
   have h : ∀ ρ, IsSectionOnRay Δ.u ρ (a ρ) f ↔ _ := fun ρ =>
     isSectionOnRay_iff Δ.u (Δ.exists_eq_one ρ) (a ρ) f
   exact (forall_congr' h).trans ⟨fun k m hm ρ => k ρ m hm, fun k ρ m hm => k m hm ρ⟩
@@ -85,12 +85,16 @@ theorem mem_relativeSections {Δ : Fan M ι} {a : ι → ℤ} {f : AddMonoidAlge
 polyhedron of the divisor are a basis of the global sections. -/
 noncomputable def relativeSectionsBasis (R : Type*) [CommRing R] (Δ : Fan M ι) (a : ι → ℤ) :
     Module.Basis (latticePoints Δ a) R (relativeSections R Δ a) :=
-  have h : relativeSections R Δ a = Finsupp.supported R R (latticePoints Δ a) :=
-    Submodule.ext fun _ => mem_relativeSections
-  ⟨(LinearEquiv.ofEq _ _ h).trans (Finsupp.supportedEquivFinsupp (latticePoints Δ a))⟩
+  have h : (relativeSections R Δ a).map (coeffLinearEquiv R).toLinearMap = Finsupp.supported R R (latticePoints Δ a) :=
+    Submodule.ext fun f => by
+      rw [Submodule.mem_map_equiv]
+      exact mem_relativeSections
+  ⟨((coeffLinearEquiv R).submoduleMap _).trans
+    ((LinearEquiv.ofEq _ _ h).trans (Finsupp.supportedEquivFinsupp (latticePoints Δ a)))⟩
 
 theorem relativeSectionsBasis_apply (Δ : Fan M ι) (a : ι → ℤ) (m : latticePoints Δ a) :
     (relativeSectionsBasis R Δ a m : AddMonoidAlgebra R M) = character R (m : M) := by
+  apply coeff_injective
   change (((Finsupp.supportedEquivFinsupp (M := R) (R := R) (latticePoints Δ a)).symm
     (Finsupp.single m 1) : Finsupp.supported R R (latticePoints Δ a)) : M →₀ R) = _
   rw [Finsupp.supportedEquivFinsupp_symm_single]

@@ -53,19 +53,18 @@ lemma smooth_translate (v : GroupLieAlgebra J G) :
       (tangentMap (J.prod J) J (fun p : G × G => p.1 * p.2)) := hm.contMDiff_tangentMap (by simp)
   have hd : ∀ p : G × G, MDifferentiableAt (J.prod J) J (fun p : G × G => p.1 * p.2) p :=
     fun p => hm.mdifferentiableAt (by simp)
+  have he : ∀ {a b : G} {x y : E}, a = b → x = y →
+      (⟨a, x⟩ : TangentBundle J G) = ⟨b, y⟩ := by
+    rintro a _ x _ rfl rfl; rfl
   constructor
   · convert (S₃.comp S₂).comp (sfg.prodMk sfv) with g
-    · simp
-    · simp only [Function.comp_apply, tangentMap]
-      rw [mfderiv_prod_eq_add_apply (hd _)]
-      simp [dL]
-      rfl
+    refine he (mul_one g).symm ?_
+    refine ((mfderiv_prod_eq_add_apply (hd (g, 1)) (v := ((0, v) : E × E))).trans ?_).symm
+    exact (congrArg (· + (dL J g 1 v : E)) (map_zero (dR J 1 g))).trans (zero_add _)
   · convert (S₃.comp S₂).comp (sfv.prodMk sfg) with g
-    · simp
-    · simp only [Function.comp_apply, tangentMap]
-      rw [mfderiv_prod_eq_add_apply (hd _)]
-      simp [dR]
-      rfl
+    refine he (one_mul g).symm ?_
+    refine ((mfderiv_prod_eq_add_apply (hd (1, g)) (v := ((v, 0) : E × E))).trans ?_).symm
+    exact (congrArg ((dR J g 1 v : E) + ·) (map_zero (dL J 1 g))).trans (add_zero _)
 
 /-- The left-invariant field of a vector. -/
 noncomputable def leftField : GroupLieAlgebra J G →ₗ[ℝ] VF J G where
@@ -156,7 +155,10 @@ lemma mpullback_leftField (v : GroupLieAlgebra J G) :
   have h2 := dInv_dInv (J := J) g⁻¹
   rw [inv_inv] at h2
   have h3 : (dInv J g).inverse = dInv J g⁻¹ := ContinuousLinearMap.inverse_eq h2 h1
-  have h4 : dL J g⁻¹ 1 v = dInv J g (dR J g 1 (-v)) := by rw [map_neg, map_neg, dInv_dR, neg_neg]
+  have h4 : dL J g⁻¹ 1 v = dInv J g (dR J g 1 (-v)) := by
+    have key : ∀ w : E, dL J g⁻¹ 1 w = dInv J g (dR J g 1 (-w)) := fun w => by
+      rw [map_neg, map_neg, dInv_dR, neg_neg]
+    exact key v
   change (dInv J g).inverse (dL J g⁻¹ 1 v) = dR J g 1 (-v)
   rw [h3, h4]
   exact congrArg (fun T : E →L[ℝ] E => T (dR J g 1 (-v))) h1
@@ -198,7 +200,7 @@ lemma exists_param : ∃ (ψ : E → G) (u₀ : E), ψ u₀ = 1 ∧ ContMDiffAt 
   have hf : MDifferentiableAt J 𝓘(ℝ, E) (extChartAt J (1 : G)) 1 :=
     mdifferentiableAt_extChartAt (mem_chart_source HG 1)
   have h1 := mfderiv_comp (I := J) (I' := 𝓘(ℝ, E)) (I'' := J) (1 : G)
-    (hs.mdifferentiableAt one_le_two) hf
+    (hs.mdifferentiableAt two_ne_zero) hf
   have h2 : (extChartAt J (1 : G)).symm ∘ extChartAt J (1 : G) =ᶠ[𝓝 1] id := by
     filter_upwards [extChartAt_source_mem_nhds (I := J) (1 : G)] with y hy
     exact (extChartAt J (1 : G)).left_inv hy
@@ -214,7 +216,7 @@ lemma mlie_right_left (v w : GroupLieAlgebra J G) (g : G) :
   obtain ⟨b, hb⟩ := hsurj w
   have hψ' : ∀ᶠ u in 𝓝 u₀, MDifferentiableAt 𝓘(ℝ, E) J ψ u :=
     ((contMDiffAt_iff_contMDiffAt_nhds (by simp)).1 hψ).mono fun u hu =>
-      hu.mdifferentiableAt one_le_two
+      hu.mdifferentiableAt two_ne_zero
   let Φ : E × E → G := fun z => ψ z.1 * g * ψ z.2
   have hΦd : ∀ u v', MDifferentiableAt 𝓘(ℝ, E) J ψ u → MDifferentiableAt 𝓘(ℝ, E) J ψ v' →
       MDifferentiableAt 𝓘(ℝ, E × E) J Φ (u, v') := fun u v' hu hv => by
@@ -326,14 +328,14 @@ theorem evalAt_kappaVF (Λ : ExteriorAlgebra ℝ (GroupLieAlgebra J G)) (g : G) 
 bracket `[Λ, Λ]` is that of `⋀ 𝔤`. -/
 theorem br_kappaVF (Λ : ExteriorAlgebra ℝ (GroupLieAlgebra J G)) :
     letI := lieAlgebraLieRinehart ℝ (GroupLieAlgebra J G)
-    br ℝ (kappaVF Λ) (kappaVF Λ) = kappaVF (br ℝ Λ Λ) :=
+    br ℝ (A := Fn J G) (L := VF J G) (kappaVF Λ) (kappaVF Λ) = kappaVF (br ℝ Λ Λ) :=
   letI := lieAlgebraLieRinehart ℝ (GroupLieAlgebra J G)
   br_kappa lie_left lie_right lie_left_right Λ
 
 /-- **Proposition 4.1, the field on the group**: `[κ, κ] = 0` when `Λ` is a product of four
 vectors. -/
 theorem br_kappaVF_four [FiniteDimensional ℝ E] (x : Fin 4 → GroupLieAlgebra J G) :
-    br ℝ (kappaVF (ιMulti ℝ 4 x)) (kappaVF (ιMulti ℝ 4 x)) = 0 :=
+    br ℝ (A := Fn J G) (L := VF J G) (kappaVF (ιMulti ℝ 4 x)) (kappaVF (ιMulti ℝ 4 x)) = 0 :=
   haveI : Module.Finite ℝ (GroupLieAlgebra J G) := inferInstanceAs (Module.Finite ℝ E)
   br_kappa_four (Module.finBasis ℝ (GroupLieAlgebra J G)) lie_left lie_right lie_left_right x
 

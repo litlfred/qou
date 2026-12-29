@@ -1,4 +1,5 @@
 {
+ "scriptFile": "n43_gamma0_grading_probe.py",
  "description": "N43 gamma0 grading: exact sympy, symbolic q; preregistered claims G1-G5",
  "G1": {
   "per_l": {

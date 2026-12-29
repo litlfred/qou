@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "computations"))
+sys.path.insert(0, str(REPO / "computations" / "substrate"))
 
 import he4_pairing_double_count_probe as h4  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402

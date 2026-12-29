@@ -6,6 +6,7 @@ import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Algebra.MvPolynomial.Division
 import QOU.MathlibExt.WeightedMonomialInvariants
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Equations of motion as a graded quotient: the ring-level part
@@ -182,7 +183,7 @@ theorem X_dvd_of_dvd_mul_X {i j : σ} (hij : i ≠ j) {p : MvPolynomial σ K}
     (h : X i ∣ p * X j) : X i ∣ p := by
   rw [X_dvd_iff_modMonomial_eq_zero] at h ⊢
   ext d
-  rw [coeff_zero]
+  rw [MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
   by_cases hd : Finsupp.single i 1 ≤ d
   · exact coeff_modMonomial_of_le _ hd
   · have hd' : ¬ Finsupp.single i 1 ≤ d + Finsupp.single j 1 := by
@@ -195,7 +196,7 @@ theorem X_dvd_of_dvd_mul_X {i j : σ} (hij : i ≠ j) {p : MvPolynomial σ K}
         simpa [Finsupp.single_apply, hij, Ne.symm hij] using this
       · simp [Ne.symm hk]
     rw [coeff_modMonomial_of_not_le _ hd, ← coeff_mul_X d j p,
-      ← coeff_modMonomial_of_not_le _ hd', h, coeff_zero]
+      ← coeff_modMonomial_of_not_le _ hd', h, MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
 
 /-- The field-strength relation map: relation components `(r₁₁, r₁₂, r₂₁, r₂₂)` to field
 components `(F₁₁, F₁₂, F₂₂)`. -/

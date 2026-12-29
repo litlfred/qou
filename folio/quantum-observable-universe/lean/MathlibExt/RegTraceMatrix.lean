@@ -1,6 +1,9 @@
 import MathlibExt.RegTraceGramNondegenerate
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.MathlibExt.RegTraceMatrix — the regular trace form of a matrix algebra
 
@@ -189,7 +192,7 @@ theorem regTraceGram_stdBasis_det_ne_zero_iff (K : Type*) [CommRing K] [IsReduce
   have hu : IsUnit ((Equiv.Perm.sign (Equiv.prodComm ι ι) : ℤ) : K) := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign (Equiv.prodComm ι ι)) with h | h <;> simp [h]
   rw [hu.mul_right_eq_zero]
-  exact IsReduced.pow_eq_zero_iff (by positivity)
+  exact pow_eq_zero_iff (by positivity)
 
 /-! ### Nondegeneracy, read off the entries -/
 
@@ -198,12 +201,16 @@ not a zero divisor of `K`**, over any commutative ring `K`: pairing `x` with the
 `E_ji` returns `d · x_ij`. -/
 theorem regTraceBilin_nondegenerate_matrix (h : (Fintype.card ι : K) ∈ nonZeroDivisors K) :
     (regTraceBilin K (Matrix ι ι K)).Nondegenerate := by
-  intro x hx
-  ext i j
-  have := hx (single j i 1)
-  rw [regTraceBilin_apply, regTraceForm_matrix, trace_mul_single, MulOpposite.op_one,
-      one_smul] at this
-  exact (mul_left_mem_nonZeroDivisors_eq_zero_iff h).mp this
+  refine ⟨fun x hx => ?_, fun x hx => ?_⟩
+  · ext i j
+    have := hx (single j i 1)
+    rw [regTraceBilin_apply, regTraceForm_matrix, trace_mul_single, MulOpposite.op_one,
+        one_smul] at this
+    exact (mul_left_mem_nonZeroDivisors_eq_zero_iff h).mp this
+  · ext i j
+    have := hx (single j i 1)
+    rw [regTraceBilin_apply, regTraceForm_matrix, trace_single_mul, one_smul] at this
+    exact (mul_left_mem_nonZeroDivisors_eq_zero_iff h).mp this
 
 variable {A : Type*} [Ring A] [Algebra K A] {J : ι → Type*} [∀ i, Fintype (J i)]
   [∀ i, DecidableEq (J i)]
@@ -228,7 +235,7 @@ theorem regTraceGram_det_ne_zero_of_algEquiv_pi_matrix [IsDomain K] [CharZero K]
   refine (BilinForm.nondegenerate_iff_det_ne_zero b).mp (regTraceBilin_nondegenerate_congr e
     (regTraceBilin_nondegenerate_pi fun i => ?_))
   rcases isEmpty_or_nonempty (J i) with hJ | hJ
-  · exact fun x _ => Subsingleton.elim x 0
+  · exact ⟨fun x _ => Subsingleton.elim x 0, fun x _ => Subsingleton.elim x 0⟩
   · exact regTraceBilin_nondegenerate_matrix
       (mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast Fintype.card_ne_zero))
 

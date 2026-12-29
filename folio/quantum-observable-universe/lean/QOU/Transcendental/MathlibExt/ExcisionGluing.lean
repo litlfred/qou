@@ -64,7 +64,7 @@ theorem relIso_excision (V₁ V₂ : Set Y) (hc : interior V₁ ∪ interior V�
   have step' := RelIso.of_quasiIso (i := (SSet.chains k).map (toSmall h₁))
     (j := (chains k).map (subι V₁)) (p := 𝟙 _) (q := smallι k {V₁, V₂})
     ((((SSet.chains k).map_comp _ _).symm.trans rfl).trans (Category.id_comp _).symm)
-    inferInstance q
+    (quasiIso_of_isIso (𝟙 _)) q
   have c := step.comp step'
   have e : (SSet.chains k).map (toSmall h₂) ≫ smallι k {V₁, V₂} = (chains k).map (subι V₂) :=
     ((SSet.chains k).map_comp _ _).symm
