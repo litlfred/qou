@@ -7,4 +7,4 @@ $$
 2. *Neutral bodies. If $E'$ is built from the vacuum alone, by tensor products, sums and direct summands, then $M(E, E')$ is the identity, whatever $E$ is.*
 3. *The charge term. If $L$ meets itself by the scalar $z$, so that $M(L, L) = z$, then $M(L^{\otimes m}, L^{\otimes n}) = z^{mn}$ for all $m, n \ge 0$.*
 
-So two bodies have at most three terms, one for each sector, and none that mixes two sectors. A body that is neutral for colour has no colour term with any other body. The exponent in item 3 is the product of the two charges, as in Coulomb's law.
+So two bodies have at most three factors that are not the identity, one for each sector. They give three terms, and no mixed one, only for a quantity that turns products into sums. A body that is neutral for colour has no colour factor with any other body. The exponent in item 3 is the product of two hypercharges of the same sign, counted in units of $L$. The electric charge is not a sector of its own, since it combines hypercharge with weak isospin, so an electric term between two bodies does not follow from item 3.

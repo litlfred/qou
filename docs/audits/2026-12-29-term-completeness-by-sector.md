@@ -5,45 +5,47 @@ mass, binding, alpha, beta etc according to the newly defined Std Model?" "This"
 `prop:sm-constituents-complete`. Alpha and beta are read as the two nuclear decays, and the
 fine-structure constant and the running of the couplings are covered as well.
 
-**Answer.** Yes for which terms can occur. No for their sizes. Binding is not covered until the status of
-the flavour strand `F` is settled.
+**Answer.** Partly. Two lists are complete, given the grid: the pairs of weak currents and the sums over
+constituents at one loop. For masses, binding, alpha decay and the fine-structure constant the theorems say what kind of
+terms to look for, and the formulas in the paper are not shown to have them all.
 
 ## Proved (Lean, no `sorry`, no axiom beyond the standard three)
 
 | Result | Lean |
 |---|---|
 | A pair of bodies has one factor for each sector and no mixed one; a neutral body has none in the sector it is neutral in; `m` and `n` copies of a line meet by `z^(mn)` | `MathlibExt/PairTerms.lean`, `TermAddresses.terms_of_a_pair` |
-| Terms sit at (sector, connected cluster), once each; the square of a charge stops at pairs | `TermAddresses.terms_of_many_bodies` |
+| If the observable is a sum over sectors and each part is separable for its own relation *apart*, terms sit at (sector, connected cluster), once each; the square of a charge stops at pairs | `TermAddresses.terms_of_many_bodies` |
 | Labels, weak currents, and the one-loop sums 123, −95, −210 over 30 | `TermAddresses.terms_from_the_grid` |
 
 ## Formula by formula
 
-| Quantity | List complete? | Missing or extra |
+| Quantity | List complete? | Missing, extra or assumed |
 |---|---|---|
-| Lepton mass | yes: one pair | the size is a separate relation |
-| Proton mass | yes: one three-strand term, all pairs trivial | the constant 12 is part of the hypothesis (`conj:proton-borromean-assembly`) |
-| Binding | no | (1) the bond is read in isospin channels, that is on `F` (N71), which is not one of the three strands; (2) the cap `min(1, 3/deg)` makes terms on larger clusters, from five sites on, not listed and not bounded; (3) octahedral and quartet cells stay open. The electric term on pairs is complete |
-| Beta decay | yes for the current: one quark and one lepton doublet | size of the coupling; along isobars the gaps of binding |
-| Alpha decay | no | inherits binding, since the energy released is a difference of three bindings; the electric term outside is one pair |
-| Fine-structure constant | no | the second-order formula has no bound on higher orders; under N64, charged matter gives a `q`-dependent term that the formula lacks (PR 21486) |
-| Running, one loop | yes for the sums | weights quoted; the number of generations is an input |
+| Charged lepton mass | not shown | in the link picture (N5, N26) one term per component and one for the pair; the muon relation is read from a different knot, not from a pair term |
+| Proton mass | not shown | in the link picture one three-component term; the constant `-12 m_e` is extra to it and is part of the hypothesis (`conj:proton-borromean-assembly`); quark pairs have a colour factor in the sector picture; additivity of this formula is not shown (`prop:proton-identity-second-mass-functional`) |
+| Binding | no | (1) the bond is read in isospin channels, on `F` (N71), and cells are sorted by spin, neither among the three strands; (2) the cap `min(1, 3/deg)` makes unlisted terms from five sites on; (3) octahedral and quartet cells are open; (4) no weak pair term is listed or excluded; (5) the electric term is assumed to be a pair sum, and then stops at pairs |
+| Beta decay | the current: yes, for one weak exchange | scale posited (`conj:decay-energy-scale`); electric and radiative corrections not listed; along isobars the gaps of binding |
+| Alpha decay | no | inherits binding; formation probability, contact radius and attempt rate are separate inputs |
+| Fine-structure constant | no | the formula is a conjecture with no bound on higher orders; PR 21486 (not on main when this was written) finds, under N64, a `q`-dependent term from charged matter that the formula lacks |
+| Running, one loop | the sums: yes | weights and the 3/5 normalisation quoted; three generations and one Higgs doublet are inputs |
 
 No production formula changes.
 
 ## What fixes the sizes, and what is assumed
 
 - Sizes: nothing here. They come from the readout and from the calibrations.
-- Assumed: the strands and their independence (`rem:sm-fc-assumptions`); additivity over sectors and over
-  bodies that are apart (N18 for masses); a body is a product of one factor per sector, or a summand of a
-  sum of such products.
+- Assumed: the strands and their independence (`rem:sm-fc-assumptions`); that the observable is a sum over
+  sectors (independence does not give this) and additive over bodies that are apart (N18 for masses); a body
+  is a product of one factor per sector. A summand of such a product need not split.
+- Electric charge is `T3 + Y`, so it is not a sector, and the electric pair term is a separate assumption.
 - Additivity matters. A trace multiplies the factors of the sectors. Its expansion around 1 has
   products of terms of different sectors, and they disappear only in an additive reading.
 
-## Open question for the owner
+## Nuclear isospin
 
 Register row N36 speaks of cup–cap bonded `V`–`V` nucleon pairs, while N71 puts nuclear isospin on `F` and
-keeps `F` apart from `V`. Either `F` is a fourth strand, and then the assumptions table needs a line for
-it and the pair theorem runs once more, or `F` has to be derived from the three strands.
+keeps `F` apart from `V`. Owner card tap, 2026-12-29 10:04Z, option "Try to derive it from the three": no
+axiom changes, and binding stays marked as not complete until a derivation is found.
 
 ## Earlier work in the repository
 
@@ -64,3 +66,9 @@ Looked up on 2026-12-29 by search and abstract; no full text was read.
   "On Multilevel Energy-Based Fragmentation Methods", <https://arxiv.org/abs/2411.12467>.
 - M. E. Machacek and M. T. Vaughn, Nucl. Phys. B 222 (1983) 83 (`machacek-vaughn1983`): the general
   formula for the running, whose weights are quoted here.
+
+## Review
+
+An independent read-only reviewer compared the pages with the Lean on 2026-12-29. It agreed with every numbered
+item and proof. It found the comments around them too strong in eight places, among them the mass and
+electric rows, and the pages and this note are corrected accordingly.

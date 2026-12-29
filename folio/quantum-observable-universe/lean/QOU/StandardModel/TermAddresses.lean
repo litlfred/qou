@@ -8,8 +8,9 @@ import Mathlib.Data.Finset.Sym
 
 A term has an address: a sector and a cluster of bodies. This file proves, for observables that are a sum
 over sectors and add over bodies that are apart, that the terms sit at exactly the addresses
-(sector, connected cluster) and are determined by the observable. Then it settles what the grid of one
-generation says about three kinds of term.
+(sector, connected cluster) and are determined by the parts of the observable, one for each sector. That
+the observable is such a sum is a hypothesis; it does not follow from the independence of the strands.
+Then it settles what the grid of one generation says about three kinds of term.
 
 * `pairSum_cellTerm`, `pairSum_no_higher`: an energy summed over ordered pairs has cell terms on
   clusters of one and two bodies only. Charge squared is the example.
@@ -107,20 +108,21 @@ end Pairs
 section Addresses
 
 variable {ι : Type*} [DecidableEq ι] {M : Type*} [AddCommGroup M] {σ : Type*} [Fintype σ]
-variable (apart : Finset ι → Finset ι → Prop)
+variable (apart : σ → Finset ι → Finset ι → Prop)
 
 /-- **The terms sit at (sector, connected cluster), and nowhere else.** Let an observable be a sum over
-sectors `s` of parts `O s`, each adding over bodies that are apart. Then it is the sum of the cell terms
+sectors `s` of parts `O s`, each adding over bodies that are apart for that sector. Then it is the sum of the cell terms
 of its parts over connected clusters, and any other family of terms, one for each sector and cluster,
 that reproduces every part on every set of bodies is the same family. -/
-theorem sector_terms (hH : Hereditary apart) [DecidablePred (Connected apart)]
-    (O : σ → Finset ι → M) (hO : ∀ s, Separable apart (O s)) :
-    (∀ X, ∑ s, O s X = ∑ s, ∑ S ∈ X.powerset.filter (Connected apart), cellTerm (O s) S) ∧
-    (∀ s S, ¬ Connected apart S → cellTerm (O s) S = 0) ∧
+theorem sector_terms (hH : ∀ s, Hereditary (apart s))
+    [∀ s, DecidablePred (Connected (apart s))]
+    (O : σ → Finset ι → M) (hO : ∀ s, Separable (apart s) (O s)) :
+    (∀ X, ∑ s, O s X = ∑ s, ∑ S ∈ X.powerset.filter (Connected (apart s)), cellTerm (O s) S) ∧
+    (∀ s S, ¬ Connected (apart s) S → cellTerm (O s) S = 0) ∧
     (∀ ψ : σ → Finset ι → M, (∀ s X, ∑ S ∈ X.powerset, ψ s S = O s X) →
       ∀ s S, ψ s S = cellTerm (O s) S) :=
-  ⟨fun X => sum_congr rfl fun s _ => (sum_connected_cellTerm hH (hO s) X).symm,
-    fun s _ hS => cellTerm_eq_zero_of_not_connected hH (hO s) hS,
+  ⟨fun X => sum_congr rfl fun s _ => (sum_connected_cellTerm (hH s) (hO s) X).symm,
+    fun s _ hS => cellTerm_eq_zero_of_not_connected (hH s) (hO s) hS,
     fun ψ h s S => (cellTerm_unique (O s) (ψ s) (h s) S).symm⟩
 
 end Addresses
@@ -129,7 +131,7 @@ section Grid
 
 /-- **Two weak currents.** The weak strand changes the state of a matter position only where `j = 1`, and
 these are the quark doublet `(1, 1)` and the lepton doublet `(3, 1)`. So a product of two such currents
-is quark-quark, quark-lepton or lepton-lepton, and beta decay is the one mixed product. -/
+is quark-quark, quark-lepton or lepton-lepton, and beta decay is of the mixed kind. -/
 theorem doublet_currents :
     (univ.filter fun p : Position => Matter p ∧ p.2 = 1) = {(1, 1), (3, 1)} ∧
     (univ.filter fun m : Sym2 (Fin 4) => ∀ i ∈ m, Matter (i, 1)) = {s(1, 1), s(1, 3), s(3, 3)} := by
@@ -206,11 +208,12 @@ theorem terms_of_a_pair {L L' V V' W W' : C} (hLV : Independent L L' V V')
 bodies that are apart sit at the addresses (sector, connected cluster), once each; and the square of a
 total charge has terms on one and two bodies only. -/
 theorem terms_of_many_bodies {ι : Type*} [DecidableEq ι] {M : Type*} [AddCommGroup M] {σ : Type*}
-    [Fintype σ] {apart : Finset ι → Finset ι → Prop} (hH : Hereditary apart)
-    [DecidablePred (Connected apart)] (O : σ → Finset ι → M) (hO : ∀ s, Separable apart (O s))
+    [Fintype σ] {apart : σ → Finset ι → Finset ι → Prop} (hH : ∀ s, Hereditary (apart s))
+    [∀ s, DecidablePred (Connected (apart s))] (O : σ → Finset ι → M)
+    (hO : ∀ s, Separable (apart s) (O s))
     (y : ι → R) :
-    ((∀ X, ∑ s, O s X = ∑ s, ∑ S ∈ X.powerset.filter (Connected apart), cellTerm (O s) S) ∧
-      (∀ s S, ¬ Connected apart S → cellTerm (O s) S = 0) ∧
+    ((∀ X, ∑ s, O s X = ∑ s, ∑ S ∈ X.powerset.filter (Connected (apart s)), cellTerm (O s) S) ∧
+      (∀ s S, ¬ Connected (apart s) S → cellTerm (O s) S = 0) ∧
       (∀ ψ : σ → Finset ι → M, (∀ s X, ∑ S ∈ X.powerset, ψ s S = O s X) →
         ∀ s S, ψ s S = cellTerm (O s) S)) ∧
     (∀ i j : ι, i ≠ j → cellTerm (fun X => (∑ k ∈ X, y k) ^ 2) {i, j} = 2 * (y i * y j)) ∧

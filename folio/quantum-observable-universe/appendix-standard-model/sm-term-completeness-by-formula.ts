@@ -11,6 +11,7 @@ export default remark({
     "rem:sm-fc-assumptions",
     "def:nuclear-isospin",
     "conj:proton-borromean-assembly",
+    "conj:muon-lepton-relation",
     "rem:alpha-decay-gamow-tunneling",
     "conj:decay-energy-scale",
     "conj:alpha-em-two-loop-bloch-schwinger",
