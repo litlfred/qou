@@ -29,6 +29,8 @@ PRE-REGISTRATION (committed before any run).
 
   H10 (registered after the H9 results, before any weight-4 run): every weight-4 block
   with x, y <= 150 is in concave order. Run: `... 150 4`.
+  RESULT: H10 PASS, smallest normalised slack 5.0e-24 at (1, 148), edge x = 1 again.
+  Negative weight for x, y >= 7 sits on 8 to 13 members in 20 different sets.
 """
 import math
 import sys
@@ -125,9 +127,9 @@ def slack(w, f):
     return worst
 
 
-def main(M=600, w=3):
-    mps, members = compile_block(w)
-    if w == 3:
+def main(M=600, wt=3):
+    mps, members = compile_block(wt)
+    if wt == 3:
         print("V3: closed form matches exact data in", check_exact(members), "weight-3 blocks", flush=True)
     first, worst, negsets = None, None, set()
     for x in range(1, M + 1):
@@ -152,7 +154,7 @@ def main(M=600, w=3):
             print(f"x={x} first fail {first} worst {float(worst[0]):.3e} at {worst[1:]}", flush=True)
     print("negative-weight member sets for x, y >= 7:",
           [[mps[i] for i in ns] for ns in sorted(negsets)])
-    print(f"H{6 + w} (weight {w})", "PASS" if first is None else f"FAIL {first}",
+    print(f"H{6 + wt} (weight {wt})", "PASS" if first is None else f"FAIL {first}",
           "min normalised slack", float(worst[0]), "at", worst[1:])
 
 
