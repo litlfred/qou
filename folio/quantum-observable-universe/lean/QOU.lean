@@ -6937,6 +6937,7 @@ import QOU.StandardModel.VacuumRingStatements
 import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
 import QOU.StandardModel.VertexInsertion
 import QOU.StandardModel.FixedStrandQILP
+import QOU.StandardModel.PositiveTransferResponse
 import QOU.StandardModel.VevDoubletLoopClosure
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevPivotalTwist
