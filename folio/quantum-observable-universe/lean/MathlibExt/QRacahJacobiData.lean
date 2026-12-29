@@ -87,7 +87,7 @@ def s1 : Fr R := Fr.of q + (Fr.of q).inv
 /-- `s₂ = (q - q⁻¹)²`. -/
 def s2 : Fr R := (Fr.of q - (Fr.of q).inv) * (Fr.of q - (Fr.of q).inv)
 
-/-- The eigenvalue `θ(S) = c₀ (q u / S + S / (q u))` of `A`, at `S = q^{2j}`, `u = t²`. -/
+/-- The eigenvalue `θ(S) = c₀ (q u / S + S / (q u))` of `A` and of `B` (they have the same spectrum), at `S = q^{2j}`, `u = t²`. -/
 def theta (Sx : Fr R) : Fr R :=
   c0 q * (Fr.of q * u * Sx.inv + Sx * (Fr.of q * u).inv)
 
@@ -315,7 +315,9 @@ cancel (`c (j+1) * r = 0 → r = 0`), two sequences with the same start that sat
 This is why the entries of an eigenvector of a tridiagonal matrix with nonzero
 off-diagonal entries are fixed by the matrix and the eigenvalue: applied to the reflected
 Jacobi data (`theta_reflect`, `diag_reflect`, `offdiag_reflect`), it gives the reflection
-of the q-Racah coefficients up to the rescaling of the basis. -/
+of the q-Racah coefficients up to the rescaling of the basis. The hypotheses are stated for
+every `j : ℕ`; a finite eigenvector of length `n + 1` is first extended past `n` (for example
+with `c = 1` and `a = b = 0` beyond `n`). -/
 theorem recurrence_unique (a b c : ℕ → R) (θ : R)
     (hc : ∀ j r, c (j + 1) * r = 0 → r = 0) (p p' : ℕ → R) (h0 : p 0 = p' 0)
     (h1 : c 1 * p 1 = (θ - a 0) * p 0) (h1' : c 1 * p' 1 = (θ - a 0) * p' 0)
