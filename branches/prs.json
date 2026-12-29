@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T08:26:58Z",
- "generatedBy": "preview-index.yml run 52481422725",
+ "generatedAt": "2026-12-29T08:29:41Z",
+ "generatedBy": "preview-index.yml run 52481643689",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,19 +110,123 @@
  },
  "prs": [
   {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "number": 21499,
+   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
    "stage": "ready",
    "labels": [],
-   "head": "6a96cf50053d173b009b1c6c21dc8e0a3414db71",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-29T08:26:41Z",
-   "createdAt": "2026-12-27T06:25:19Z",
+   "head": "870f4a77b3d156ae68796b96bab043508f5077ba",
+   "branch": "claude/verma-cube-lambda-minus-one-proof",
+   "updatedAt": "2026-12-29T08:28:20Z",
+   "createdAt": "2026-12-29T08:28:16Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
+  },
+  {
+   "number": 21410,
+   "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
+   "stage": "draft",
+   "labels": [],
+   "head": "f66ec2a6e9452b385f1e46043c574852090ec439",
+   "branch": "claude/project-thread-iep7t7",
+   "updatedAt": "2026-12-29T08:28:19Z",
+   "createdAt": "2026-12-28T20:58:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
+   }
+  },
+  {
+   "number": 21498,
+   "title": "Define lepton number as a sum over the particles present",
+   "stage": "ready",
+   "labels": [],
+   "head": "392520c97130e9a39c373ac8ee1e11384e3803a2",
+   "branch": "claude/project-thread-ajv3yr",
+   "updatedAt": "2026-12-29T08:28:17Z",
+   "createdAt": "2026-12-29T08:28:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuVBYXQHLDX9KnMgpT6eTcWu"
+   }
+  },
+  {
+   "number": 21408,
+   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3674ea0fbae2e68d30a0c28d36625e2851b9b5b9",
+   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
+   "updatedAt": "2026-12-29T08:28:15Z",
+   "createdAt": "2026-12-28T20:58:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 21403,
+   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "47229cfd8dda2650e1334d1acbf876682e51c658",
+   "branch": "claude/fifteen-pages-traces-duals-g0novz",
+   "updatedAt": "2026-12-29T08:27:55Z",
+   "createdAt": "2026-12-28T20:51:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21489,
+   "title": "Replace the fold-realises-CPT conjecture with a proof that it fails",
+   "stage": "ready",
+   "labels": [],
+   "head": "4e00a226f4a69efac85b8c553b292434a9f5aa54",
+   "branch": "claude/project-thread-5k2om0",
+   "updatedAt": "2026-12-29T08:27:44Z",
+   "createdAt": "2026-12-29T08:20:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAdDpQMWZhsmLgxJpyj3mXw"
+   }
+  },
+  {
+   "number": 21497,
+   "title": "Record the owner's ruling on the Rad\u00f3 split for the Lean 4.35 port",
+   "stage": "ready",
+   "labels": [],
+   "head": "b44f6450a9389dbba6aae05524021931609b35ab",
+   "branch": "claude/project-thread-96wqkr",
+   "updatedAt": "2026-12-29T08:27:39Z",
+   "createdAt": "2026-12-29T08:27:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuF1FSME9KgJW6KRGUn4JRD6"
+   }
+  },
+  {
+   "number": 21496,
+   "title": "Publish \u03b1_s(M_Z) at 4 loops with the corpus's own charm and bottom thresholds",
+   "stage": "ready",
+   "labels": [],
+   "head": "07fa12fb2cbc3455e5281752b15d7f665dcfe490",
+   "branch": "claude/alpha-s-corpus-thresholds-1798532773",
+   "updatedAt": "2026-12-29T08:27:09Z",
+   "createdAt": "2026-12-29T08:27:09Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 20426,
@@ -151,23 +255,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYFvJXWwBGdPcGPF5eXhAAM"
-   }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "a9d939022ebca68bbaaeb54ffec344bffe135ef8",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-29T08:24:48Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
    }
   },
   {
@@ -286,21 +373,6 @@
    }
   },
   {
-   "number": 21489,
-   "title": "Replace the fold-realises-CPT conjecture with a proof that it fails",
-   "stage": "ready",
-   "labels": [],
-   "head": "451f10c8992c2dfae9ee4251702aca21d6aaa6fe",
-   "branch": "claude/project-thread-5k2om0",
-   "updatedAt": "2026-12-29T08:20:36Z",
-   "createdAt": "2026-12-29T08:20:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAdDpQMWZhsmLgxJpyj3mXw"
-   }
-  },
-  {
    "number": 21486,
    "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
    "stage": "ready",
@@ -387,21 +459,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4LimGEftzQiY4FmVZbMGDq"
-   }
-  },
-  {
-   "number": 21408,
-   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
-   "stage": "ready",
-   "labels": [],
-   "head": "f42f6a100831f81552b184e4dfeffc9c159c6380",
-   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
-   "updatedAt": "2026-12-29T08:09:31Z",
-   "createdAt": "2026-12-28T20:58:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
    }
   },
   {
@@ -606,21 +663,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
-   }
-  },
-  {
-   "number": 21410,
-   "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
-   "stage": "draft",
-   "labels": [],
-   "head": "f66ec2a6e9452b385f1e46043c574852090ec439",
-   "branch": "claude/project-thread-iep7t7",
-   "updatedAt": "2026-12-28T22:47:48Z",
-   "createdAt": "2026-12-28T20:58:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
    }
   },
   {
@@ -893,23 +935,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
    },
    "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 21403,
-   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8ec04bb468974545082afb38829745c1ddb1e93a",
-   "branch": "claude/fifteen-pages-traces-duals-g0novz",
-   "updatedAt": "2026-12-28T21:21:50Z",
-   "createdAt": "2026-12-28T20:51:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
   },
   {
    "number": 20390,
