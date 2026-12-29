@@ -30,6 +30,17 @@ PRE-REGISTRATION (written and committed before any run).
       integers with integer weights).
   Prior expectation, stated so the result can be read against it: route 4 failed on
   the self-conjugate core (3,2,1), so a failure at small m is the likely outcome.
+  Harness notes (fixed after the first run, before any result was used; the hypothesis
+  and thresholds are unchanged): the consistency check read nu_vector's tuple as a
+  list; ln enclosures are now reduced by powers of 2 so they stay tight at large
+  ratios; a straddling enclosure is settled exactly by prime coefficients, since
+  B(mu) = sum_p c_p ln p with integer c_p and the ln p are Q-linearly independent.
+
+  H2, registered after the H result (H failed at m = 6, mu = (3,2,1)) and before any
+  H2 run: group cores by their 3-core kappa (lambda and mu share it). For every n
+  <= 40 and every 3-core kappa, S(kappa) = sum over mu |- n-3 with 3-core kappa of
+  f_mu B(mu) <= 0. PASS / FAIL / UNDECIDED as for H. No prior expectation; H2 is a
+  coarser certificate than H and finer than A2 itself (A2 = sum over kappa).
   Consistency check, required for the run to count: sum_mu f_mu B(mu) * |C3|/n!
   must agree, as an enclosure, with -A(n) computed from nu_vector at n = 6..20.
 """
@@ -38,7 +49,25 @@ from fractions import Fraction
 from math import factorial
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
-from covariance_kernel_a2_growth_exponent_probe import ln_bounds  # noqa: E402
+from covariance_kernel_a2_growth_exponent_probe import ln_bounds as _ln_raw  # noqa: E402
+
+_LN2 = _ln_raw(2)
+
+
+def ln_bounds(x):
+    """Tight rational enclosure of ln x: reduce x to [1, 2) by powers of 2 first."""
+    x = Fraction(x)
+    k = x.numerator.bit_length() - x.denominator.bit_length()
+    y = x / Fraction(2) ** k
+    while y >= 2:
+        y /= 2
+        k += 1
+    while y < 1:
+        y *= 2
+        k -= 1
+    lo, hi = _ln_raw(y)
+    a, b = (k * _LN2[0], k * _LN2[1]) if k >= 0 else (k * _LN2[1], k * _LN2[0])
+    return lo + a, hi + b
 
 
 def partitions(n, maxp=None):
@@ -80,6 +109,42 @@ def remove_3ribbons(lam):
         yield mu, ht
 
 
+def _vp(x, p):
+    k = 0
+    while x % p == 0:
+        x //= p
+        k += 1
+    return k
+
+
+def exactly_zero(mu, n, dims):
+    """B(mu) = sum_p c_p ln p with integer c_p (f | n!, so only primes <= n); ln of
+    distinct primes are Q-linearly independent, so B(mu) = 0 iff every c_p = 0."""
+    primes = [p for p in range(2, n + 1) if all(p % d for d in range(2, p))]
+    coef = {p: 0 for p in primes}
+    for lam in partitions(n):
+        for nu, ht in remove_3ribbons(lam):
+            if nu != mu:
+                continue
+            s = -1 if ht % 2 else 1
+            f = dims[lam]
+            for p in primes:
+                coef[p] += s * f * _vp(f, p)
+    return all(c == 0 for c in coef.values())
+
+
+def core3(mu):
+    L = len(mu)
+    beads = [mu[i] + (L - 1 - i) for i in range(L)]
+    runners = [sorted(b for b in beads if b % 3 == r) for r in range(3)]
+    newb = []
+    for r in range(3):
+        newb += [r + 3 * j for j in range(len(runners[r]))]
+    newb.sort(reverse=True)
+    core = tuple(x - (L - 1 - i) for i, x in enumerate(newb))
+    return tuple(p for p in core if p > 0)
+
+
 def run(nmax=40):
     dims = {}
     first_fail = None
@@ -100,34 +165,48 @@ def run(nmax=40):
                     e[0] -= f * hi
                     e[1] -= f * lo
                 e[2] += s * f
-        fails, und = [], []
+        fails, und, zeros = [], [], []
+        S = {}
         for mu, (lo, hi, z) in B.items():
             assert z == 0, (mu, z)
             if lo > 0:
                 fails.append(mu)
             elif hi > 0:
-                und.append(mu)
+                (zeros if exactly_zero(mu, n, dims) else und).append(mu)
             fm = dims[mu]
+            e2 = S.setdefault(core3(mu), [Fraction(0), Fraction(0)])
+            e2[0] += fm * lo
+            e2[1] += fm * hi
             lo_tot += fm * lo
             hi_tot += fm * hi
         c3 = n * (n - 1) * (n - 2) // 3
         scale = Fraction(c3, factorial(n))
         cov_lo, cov_hi = scale * lo_tot, scale * hi_tot
-        print(f"n={n:2d} cores={len(B):5d} fail={len(fails):4d} undecided={len(und)} "
+        print(f"n={n:2d} cores={len(B):5d} fail={len(fails):4d} undecided={len(und)} exact0={len(zeros)} "
               f"Cov(lnf,w3) in [{float(cov_lo):.6f}, {float(cov_hi):.6f}]"
-              + (f"  failing: {sorted(fails)[:6]}" if fails else ""), flush=True)
+              + (f"  failing: {sorted(fails)[:6]}" if fails else "") + (f"  undecided: {und}" if und else ""), flush=True)
+        h2 = [k for k, (lo, hi) in S.items() if lo > 0]
+        h2u = [k for k, (lo, hi) in S.items() if lo <= 0 < hi]
+        print(f"      H2: 3-cores={len(S)} fail={len(h2)} straddle={len(h2u)}"
+              + (f" failing cores: {sorted(h2)}" if h2 else ""), flush=True)
+        if h2 and H2_FIRST[0] is None:
+            H2_FIRST[0] = (n, sorted(h2))
         if fails and first_fail is None:
             first_fail = (n - 3, sorted(fails))
         if n <= 20:
             yield_check(n, cov_lo, cov_hi)
     print("FIRST FAIL (m, mus):", first_fail if first_fail else "none: PASS")
+    print("H2 FIRST FAIL (n, cores):", H2_FIRST[0] if H2_FIRST[0] else "none: PASS")
+
+
+H2_FIRST = [None]
 
 
 def yield_check(n, cov_lo, cov_hi):
     if n < 6:
         return
     from covariance_kernel_a2_concave_order_probe import nu_vector
-    nu = nu_vector(n)
+    nu = nu_vector(n)[0]
     items = nu.items() if isinstance(nu, dict) else enumerate(nu)
     alo, ahi = Fraction(0), Fraction(0)
     for v, w in items:
