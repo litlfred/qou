@@ -1,13 +1,13 @@
 import MathlibExt.VolumeFormAction
 import MathlibExt.VolumeFormChain
 import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # The exact chain of a volume form gives the laws of its action
 
 `MathlibExt.VolumeFormAction` uses the lowest-degree part of exactness, `ExactAt`, on functions on
-words. Here it is derived, over a field, from the exact chain of the form, `formChain`.
+words. Here it is derived from the exact chain of the form, `formChain`, over any commutative ring over
+which the part of degree two of the ring of the form has a basis, for example over any field.
 
 * `mem_L_two_of_law`: a quadratic form that vanishes in the ring of `ω` is a law of `ω`.
 * `exactAt_of_exact`: an exact chain gives `ExactAt` at every length.
@@ -55,7 +55,7 @@ theorem eq_zero_of_val {ι : Type*} [DecidableEq ι] (e : Basis ι R A)
 
 end Value
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The two spans of left partials are the same. -/
 theorem L_eq (ω : List X → K) (k j : ℕ) : L ω k j = RegularRank.L ω k j := by
@@ -166,10 +166,11 @@ end Rep
 
 /-! ## The bridge -/
 
-/-- With finitely many letters, a tensor over a part of a ring is zero if its values are. -/
-theorem part_eq_zero [Finite X] {A : Type*} [Ring A] [Algebra K A] (x : X → A) (t : ℕ)
-    (N : Submodule K (List X → K)) (z : part K x t ⊗[K] N) (h : ∀ s, val N s z = 0) : z = 0 :=
-  eq_zero_of_val (Module.finBasis K (part K x t)) N z h
+/-- A tensor over a part of a ring is zero if its values are, if that part has a basis. -/
+theorem part_eq_zero {ι : Type*} [DecidableEq ι] {A : Type*} [Ring A] [Algebra K A] (x : X → A)
+    (t : ℕ) (e : Basis ι K (part K x t)) {N : Submodule K (List X → K)} (z : part K x t ⊗[K] N)
+    (h : ∀ s, val N s z = 0) : z = 0 :=
+  eq_zero_of_val e N z h
 
 section Bridge
 variable [Fintype X] [DecidableEq X] {ω : List X → K} {k : ℕ}
@@ -221,8 +222,10 @@ theorem val_dL_fan (j : ℕ) (u : X → RegularRank.L ω k (j + 1)) (s : List X)
         (RegularRank.FormRing.letter ω k a * RegularRank.FormRing.letter ω k b) := by
   simp [fan, dL_tmul, one, delL, del]
 
-/-- **An exact chain gives the lowest-degree part of exactness**, at every length. -/
-theorem exactAt_of_exact (hd : Deg k ω) (hE : (formChain ω k).Exact k) {m : ℕ} (hm : 1 ≤ m) :
+/-- **An exact chain gives the lowest-degree part of exactness**, at every length, if the part of
+degree two of the ring has a basis. -/
+theorem exactAt_of_exact {ι : Type*} [DecidableEq ι]
+    (e₂ : Basis ι K (part K (RegularRank.FormRing.letter ω k) 2)) (hd : Deg k ω) (hE : (formChain ω k).Exact k) {m : ℕ} (hm : 1 ≤ m) :
     ExactAt (L ω k) m := by
   obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
   have ex : ∀ z, dL (RegularRank.FormRing.letter ω k) ω k 1 j z = 0 ↔
@@ -246,7 +249,7 @@ theorem exactAt_of_exact (hd : Deg k ω) (hE : (formChain ω k).Exact k) {m : �
     have h1' : ∀ a, del a t ∈ RegularRank.L ω k (j + 1) := fun a => by
       have := h1 a; rw [L_eq, win_left] at this; exact this
     have hz : dL (RegularRank.FormRing.letter ω k) ω k 1 j (fan fun a => ⟨del a t, h1' a⟩) = 0 := by
-      apply part_eq_zero (RegularRank.FormRing.letter ω k) (1 + 1)
+      apply part_eq_zero (RegularRank.FormRing.letter ω k) (1 + 1) e₂
       intro s
       apply Subtype.ext
       rw [val_dL_fan]
@@ -269,7 +272,7 @@ theorem exactAt_of_exact (hd : Deg k ω) (hE : (formChain ω k).Exact k) {m : �
     exact u.2
 
 /-- A form with an exact chain is not zero. -/
-theorem ne_zero_of_exact (hE : (formChain ω k).Exact k) : ω ≠ 0 := by
+theorem ne_zero_of_exact [Nontrivial K] (hE : (formChain ω k).Exact k) : ω ≠ 0 := by
   rintro rfl
   have h : finrank K (RegularRank.L (0 : List X → K) k 0) = 1 := hE.one_P
   have b : RegularRank.L (0 : List X → K) k 0 = ⊥ := by

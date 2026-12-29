@@ -7,6 +7,88 @@
     "path": "folio/quantum-observable-universe/observations/complex-chirality-rotation"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2819d0267e9a",
+          "ts": "f2aa0dc79325",
+          "lean": "dc9c6c94963a",
+          "lean_statement": "7079fe7d0680"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2a31b2359689300d34f39d314aef674f868065fd",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "606df5584084",
+          "ts": "e32c3c14c0eb",
+          "lean": "1a5bc302a87a",
+          "lean_statement": "e93b8e3ca527"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:47:02.195Z",
+        "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
+        "evidence": "Every narrative step maps to a Lean lemma. complex-chirality-rotation.md:9 discloses mirror-equals-f(q^-1) as a stated hypothesis. Lean is sorry-free with standard axioms and is non-vacuous.",
+        "notes": "Step1 -> eval2_invert (lean:25-30), checked on C_mul_T terms and extended by additivity, as the narrative says. Step2 -> map_eval2 (lean:33-40), same term-wise check. Step3 -> eval_invert_unit_circle (lean:45-54): h1 is map_eval2 with starRingEnd; h2 is RingHom.ext_int, so the involution fixes Z; h3 uses hz to give star z = z^-1; then eval2_invert. Step4 -> mirror_same_modulus (lean:58-62): star_star and mul_comm, matching 'wbar * conj(wbar) = wbar w = w wbar'. Nits, not blocking: proof md:3 heads Step 1 'the mirror is evaluation at the inverse', but the step proves only that substitution commutes with evaluation; mirror = invert is the hypothesis disclosed at statement md:9, not restated in the proof. Statement md:1 says 'an involution', but the Lean needs a ring involution (StarRing); the narrative at proof md:7 says so. Axioms: eval_invert_unit_circle, mirror_same_modulus, eval2_invert and map_eval2 all [propext, Classical.choice, Quot.sound]. EXIT 0. Numeric example md:14 (3/5) checks and is not a measured value."
+      },
+      {
+        "field_hash": {
+          "md": "2819d0267e9a",
+          "ts": "e32c3c14c0eb",
+          "lean": "1a5bc302a87a",
+          "lean_statement": "e93b8e3ca527"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:47:58.974Z",
+        "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
+        "notes": "Step1 (substitute q^-1 = evaluate at z^-1, now stated as identity not mirror claim) -> eval2_invert; Step2 (ring map commutes with evaluation) -> map_eval2; Step3 (involution fixes Z, conj value) -> eval_invert_unit_circle with RingHom.ext_int; Step4 (equal modulus) -> mirror_same_modulus. Statement now says involutive ring automorphism of a commutative ring = Lean CommRing+StarRing. Mirror f(q)->f(q^-1) is an openly stated hypothesis. delta=3/5 at q=2 is an illustrative computation, not measured. verify-lean-direct EXIT 0."
+      },
+      {
+        "field_hash": {
+          "md": "48fd9adba27c",
+          "ts": "f2aa0dc79325",
+          "lean": "85d8c6c0028c",
+          "lean_statement": "7079fe7d0680"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "425f6f518cfa48dfa74b26369ee0931f9568766d",
+        "evidence": "Independent review 2026-12-29 (separate read-only reviewing agent, own calculation, Lean statement read): mirror_conjugation_every_item gives both identities, with the mirror value as an explicit hypothesis; 3/5 checked. An unclear pronoun it reported was then fixed."
+      }
+    ],
     "voice-branch-jargon": [
       {
         "result": "pass",
@@ -594,37 +676,6 @@
           "ts": "12baa358d006",
           "lean": "f8c4c591b326"
         }
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
-        "reviewed_at": "2026-07-08T00:54:12.000Z",
-        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "2819d0267e9a",
-          "ts": "f2aa0dc79325",
-          "lean": "dc9c6c94963a",
-          "lean_statement": "7079fe7d0680"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "2a31b2359689300d34f39d314aef674f868065fd",
-        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

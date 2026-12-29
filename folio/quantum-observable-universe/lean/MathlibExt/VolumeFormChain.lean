@@ -8,7 +8,7 @@ import Mathlib.Data.Set.Finite.List
 /-!
 # The ring and the chain of a volume form
 
-A form of degree `k` on the letters `X`, over a field, is a function `ω` on words. Its partials of length
+A form of degree `k` on the letters `X`, over a ring, is a function `ω` on words. Its partials of length
 `j` are the span `L ω k j` of the functions `w ↦ ω (p ++ w)` for the words `p` of length `k - j`.
 
 * `FormRing ω k`: the ring on the letters whose laws are the partials of length two.
@@ -23,7 +23,7 @@ namespace MathlibExt.RegularRank
 
 open TensorProduct Module Finset
 
-variable {K : Type*} [Field K] {X : Type*}
+variable {K : Type*} [CommRing K] {X : Type*}
 
 /-- The span of the left partials of length `j` of a form `ω` of degree `k`. -/
 def L (ω : List X → K) (k j : ℕ) : Submodule K (List X → K) :=
@@ -57,8 +57,8 @@ variable [Finite X]
 
 theorem finite_words (n : ℕ) : {p : List X | p.length = n}.Finite := List.finite_length_eq X n
 
-instance (ω : List X → K) (k j : ℕ) : FiniteDimensional K (L ω k j) := by
-  refine FiniteDimensional.span_of_finite K
+instance (ω : List X → K) (k j : ℕ) : Module.Finite K (L ω k j) := by
+  refine Module.Finite.span_of_finite K
     (((finite_words (X := X) (k - j)).image fun p => fun w => ω (p ++ w)).subset ?_)
   rintro _ ⟨p, hp, rfl⟩
   exact ⟨p, by simp; omega, rfl⟩
@@ -70,7 +70,7 @@ section Ring
 variable {A : Type*} [Ring A] [Algebra K A] (x : X → A)
 
 /-- The part of degree `t`: the span of the words of length `t`. -/
-def part (K : Type*) [Field K] [Algebra K A] (x : X → A) (t : ℕ) : Submodule K A :=
+def part (K : Type*) [CommRing K] [Algebra K A] (x : X → A) (t : ℕ) : Submodule K A :=
   Submodule.span K {a | ∃ w : List X, w.length = t ∧ a = (w.map x).prod}
 
 theorem mul_letter_mem {t : ℕ} {b : A} (hb : b ∈ part K x t) (a : X) : b * x a ∈ part K x (t + 1) := by
@@ -87,8 +87,8 @@ def mulLetter (t : ℕ) (a : X) : part K x t →ₗ[K] part K x (t + 1) :=
 @[simp] theorem coe_mulLetter (t : ℕ) (a : X) (b : part K x t) :
     (mulLetter x t a b : A) = b * x a := rfl
 
-instance [Finite X] (t : ℕ) : FiniteDimensional K (part K x t) := by
-  refine FiniteDimensional.span_of_finite K
+instance [Finite X] (t : ℕ) : Module.Finite K (part K x t) := by
+  refine Module.Finite.span_of_finite K
     (((finite_words (X := X) t).image fun w => (w.map x).prod).subset ?_)
   rintro _ ⟨w, hw, rfl⟩
   exact ⟨w, hw, rfl⟩
@@ -167,7 +167,7 @@ section Two
 def pairForm (u v : K) : List (Fin 2) → K := fun w =>
   if w = [0, 1] then u else if w = [1, 0] then v else 0
 
-variable {u v : K}
+variable {K : Type*} [Field K] {u v : K}
 
 local notation "x₀" => FormRing.letter (pairForm u v) 2 0
 local notation "x₁" => FormRing.letter (pairForm u v) 2 1
@@ -238,7 +238,8 @@ noncomputable def act (hu : u ≠ 0) :
     apply MulOpposite.unop_injective
     refine Finsupp.lhom_ext fun p a => ?_
     simp [pairForm, Module.End.mul_apply, ← Finsupp.single_add]
-    rw [pow_succ]; field_simp; ring⟩
+    rw [pow_succ]
+    linear_combination (-(c * (-(v / u)) ^ p.1 * a)) * mul_div_cancel₀ v hu⟩
 
 /-- The coordinates in ordered words. -/
 noncomputable def coords (hu : u ≠ 0) : FormRing (pairForm u v) 2 →ₗ[K] (ℕ × ℕ →₀ K) where

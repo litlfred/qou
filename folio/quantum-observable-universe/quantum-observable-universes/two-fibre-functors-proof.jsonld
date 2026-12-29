@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-two-fibre-functors"
   ],
+  "cites": [
+    "references/kuratowski1922"
+  ],
   "leanRef": "qou:MathlibExt.FibreIsom.two_fibre_functors",
   "leanVerified": true,
   "text": "two-fibre-functors-proof.md",

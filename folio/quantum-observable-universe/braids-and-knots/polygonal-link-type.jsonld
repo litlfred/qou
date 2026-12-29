@@ -15,7 +15,9 @@
   "title": "Polygonal links and link types",
   "cites": [
     "references/lickorish1997",
-    "references/rolfsen"
+    "references/rolfsen",
+    "references/reidemeister1927",
+    "references/alexander-briggs1927"
   ],
   "tags": [
     "link-type",

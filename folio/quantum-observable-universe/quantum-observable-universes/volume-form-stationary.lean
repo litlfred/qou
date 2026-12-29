@@ -49,10 +49,15 @@ theorem volume_form_stationary {R X : Type*} [CommRing R] [Fintype X] [Decidable
     (∀ {K : Type*} [Field K] (η : List X → K), Deg k η →
       (MathlibExt.RegularRank.formChain η k).Exact k →
       η ≠ 0 ∧ ∀ m, 2 ≤ m → m ≤ k → ExactAt (L η k) m) := by
+  have basis : ∀ {K A : Type _} [Field K] [Ring A] [Algebra K A] (x : X → A),
+      Nonempty (Module.Basis (Fin _) K (MathlibExt.RegularRank.part K x 2)) :=
+    fun x => ⟨Module.finBasis _ _⟩
   refine ⟨fun x => ⟨fun m hm => holds_iff_stationary ω hm x, ?_, ?_, noether_identity x⟩,
     fun u m => P_smul_unit ω u k m, fun g h e e' m => P_chart e e' ω k m, ?_,
     ⟨cubes_same_laws, cubes_not_multiple, cubes_not_multiple'⟩,
-    fun η hd hE => ⟨ne_zero_of_exact hE, fun m h _ => exactAt_of_exact hd hE (by omega)⟩⟩
+    fun η hd hE => ⟨ne_zero_of_exact hE, fun m h _ =>
+      let ⟨e⟩ := basis (MathlibExt.RegularRank.FormRing.letter η k)
+      exactAt_of_exact e hd hE (by omega)⟩⟩
   · rw [tower_iff_holds ω x _ (by omega), show k - (k - 2) = 2 by omega]
   · exact (existsUnique_hom_iff_tower ω hk x).symm
   · intro hd h0 hE

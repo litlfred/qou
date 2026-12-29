@@ -17,6 +17,10 @@
     "papers/quantum-observable-universe/blocks/conj-helicity-conservation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-geodesic-vortices",
+  "cites": [
+    "references/berry1984",
+    "references/pancharatnam1956"
+  ],
   "tags": [
     "berry-phase",
     "geometric-phase",

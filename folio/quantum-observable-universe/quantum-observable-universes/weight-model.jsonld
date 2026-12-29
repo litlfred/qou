@@ -42,7 +42,7 @@
     "reshetikhin-turaev",
     "woronowicz"
   ],
-  "leanRef": "qou:QOU.GroupAlgebraObservableUniverse.exists_qouModel_timeMoves",
+  "leanRef": "qou:QOU.GroupAlgebraObservableUniverse.exists_weight_model",
   "text": "weight-model.md",
   "leanSource": "weight-model.lean",
   "provenance": "authored"

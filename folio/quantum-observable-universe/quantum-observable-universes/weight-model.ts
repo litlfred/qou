@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:weight-model",
   title: "A weight model of every axiom except N1",
-  lean: { ref: "qou:QOU.GroupAlgebraObservableUniverse.exists_qouModel_timeMoves",
+  lean: { ref: "qou:QOU.GroupAlgebraObservableUniverse.exists_weight_model",
     validation: "not_checked",
   },
   uses: [
@@ -34,7 +34,7 @@ export default proposition({
     "majid1995",
   ],
   authorNotes: [
-    { kind: "status", date: "2026-12-29", body: "Until 2026-12-29 this was prop:quantum-observable-universe-exists. Axiom N1 now speaks of each fundamental strand (owner card tap 18:17:00Z, \"Each fundamental strand\"), and this model fails it; owner card tap 18:18:45Z, \"Keep it\": the existence proof rests on quantum SU(2), and the weight model stays as the example of what N1 rules out (owner message 18:19:32Z). The Lean theorem is about QOUModel, whose adjoint fields state the older N1, no invariant state in a reduced part K of the aether; that is the point 'The aether hides nothing' of the proof. PROVED BY HAND ONLY: item 4, that N1 fails for V. Lean has the equivalence it uses, noHiddenCharge_iff in MathlibExt/HiddenCharge.lean." },
+    { kind: "status", date: "2026-12-29", body: "Until 2026-12-29 this was prop:quantum-observable-universe-exists. Axiom N1 now speaks of each fundamental strand (owner card tap 18:17:00Z, \"Each fundamental strand\"), and this model fails it; owner card tap 18:18:45Z, \"Keep it\": the existence proof rests on quantum SU(2), and the weight model stays as the example of what N1 rules out (owner message 18:19:32Z). The Lean theorem is about QOUModel, whose adjoint fields state the older N1, no invariant state in a reduced part K of the aether; that is the point 'The aether hides nothing' of the proof. Item 4, that N1 fails for V, and N0 and N2 for V are proved in CompactQuantumMetrics/WeightModelNoether.lean (not_hiddenFree_doublet, noetherAxioms_doublet, exists_weight_model), after the owner card tap 18:37:41Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMWV9ZfUDJHbxMfV2XuX3VNX), \"Finish the Lean first\"." },
     { kind: "status", date: "2026-12-29", body: "The time clause of W0 (an antiparticle keeps the time of its particle) is proved in Lean for the finite model: exists_qouModel_timeMoves, from timeMoves_cartan." },
     { kind: "status", date: "2026-12-29", body: "The frame x ↦ 1 ⊗ x of the finite model is not universal, so under the definition of def:quantum-universe adopted on 2026-12-29 (card cmsg_01CLiYvjTLE97k3bqmy2GDQMRh9EuXcigY4j4TRsEvuGeR) it is a model with a chosen frame. The Lean structure QOUModel does not ask for universality. A quantum observable universe in the full sense is thm:comodule-universe with prop:oq-su2-universal-frame. Expected but not proved: if 2p is a unit of R, the same weights and the functions on the dihedral group give a universal frame." },
     { kind: "status", date: "2026-12-28", body: "The remark on SU_q(2) now points to thm:comodule-universe, which proves in Lean that the comodules of O_q(SU(2)) with the braided form as Hopf–Haar object satisfy the conditions (bean qou-z3rb). The condition-by-condition comparison in the proof block was removed, since that theorem replaces it." },

@@ -2,7 +2,7 @@ Current global oscillation fits leave the atmospheric mixing angle $\theta_{23}$
 
 ### The Binary Commitment
 
-Within the Bring-surface $A_4 \subset S_5$ lepton mixing structure, the framing sign is fixed algebraically and the opposite orientation sheet is excluded at $+6.4\sigma$ by the sign of the Jarlskog invariant $J_{\mathrm{PMNS}} < 0$ (locking $\sin\delta_{\mathrm{CP}} < 0$ across every allowed configuration). With zero continuous parameters remaining in the leptonic mixing matrix, the model reduces to a single anti-correlated binary pair, Branch A (upper octant) and Branch B (lower octant), related by the approximate $\mu$–$\tau$ reflection exchange that flips the sign of $\Delta_{23} = \sin^2\theta_{23} - \tfrac{1}{2}$ while preserving the sign of $\sin\delta_{\mathrm{CP}}$:
+Within the Bring-surface $A_4 \subset S_5$ lepton mixing structure, the framing sign follows from :refterm[N32]{#named-choice-n32}, which gives $J_{\mathrm{PMNS}} < 0$ and $\sin\delta_{\mathrm{CP}} < 0$; the opposite orientation sheet misses the measured solar angle by $6.4\sigma$, which is a check and not the selection. The four real parameters of the mixing matrix are named assignments (row F10 of [the named choices](#sec:introduction-named-choices)), and the discrete pair $(k_e, \varepsilon_{23})$ was reduced to two cases by matching the measured reactor angle. What remains is a single anti-correlated binary pair, Branch A (upper octant) and Branch B (lower octant), related by the approximate $\mu$–$\tau$ reflection exchange that flips the sign of $\Delta_{23} = \sin^2\theta_{23} - \tfrac{1}{2}$ while preserving the sign of $\sin\delta_{\mathrm{CP}}$:
 
 | Observable | Branch A (Upper Octant) | Branch B (Lower Octant) | Discriminator / Sign Lock |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Within the Bring-surface $A_4 \subset S_5$ lepton mixing structure, the framing 
 
 ### Quantitative Falsification Criteria
 
-Because no continuous dial remains in this sector, the joint DUNE and Hyper-Kamiokande datasets provide a binary falsifier:
+With those assignments fixed, the joint DUNE and Hyper-Kamiokande datasets provide a binary falsifier:
 
 1. **CP-phase sign falsifier.** Any measurement establishing $\sin\delta_{\mathrm{CP}} > 0$ (first or second quadrant, $\delta_{\mathrm{CP}} \in (0^\circ, 180^\circ)$) or CP conservation ($\sin\delta_{\mathrm{CP}} = 0$) at $> 5\sigma$ falsifies both surviving branches.
 2. **Octant-magnitude falsifier.** Neither branch permits maximal atmospheric mixing ($\sin^2\theta_{23} = 0.500$). Measuring $\sin^2\theta_{23}$ inside $(0.475, 0.535)$ or outside $[0.430, 0.585]$ at $> 5\sigma$ excludes the entire binary pair.

@@ -16,7 +16,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 One statement for the block, each conjunct discharged by the library lemma that proves it: the
 dihedral cosines from the vertex-figure formulas (`tet_dihedral_cos_eq`, `oct_dihedral_cos_eq`,
 over any commutative ring), `[2]_{q²} = [3]_q − 1` and `[3]_q − 3 = h²`
-(`qInt2Sq_eq_qInt3_sub_one`, `qInt3_sub_three`), the polynomial identity (`key_identity`), the
+(`qInt2AtSq_eq_qInt3_sub_one`, `qInt3_sub_three`), the polynomial identity (`key_identity`), the
 half-deficit as `π − θ_T − θ_O` (`halfDeficit_eq_pi_sub_dihedrals`, below), the deficit identity
 (`one_sub_cos_half_deficit`, `one_sub_cos_half_deficit_q`), `D(3) = 32`
 (`D_three`), positivity of the deficit (`halfDeficit_q_pos`) and its arcsine form
@@ -47,7 +47,7 @@ theorem halfDeficit_eq_pi_sub_dihedrals (q : ℝ) (hq : q ≠ 0) :
   have hq1 : IsUnit (q ^ 2 + 1) := (by positivity : q ^ 2 + 1 ≠ 0).isUnit
   have h3 : IsUnit (q ^ 4 + q ^ 2 + 1) := (by positivity : q ^ 4 + q ^ 2 + 1 ≠ 0).isUnit
   rw [tet_dihedral_cos_eq q hu h2 hq1 h3, oct_dihedral_cos_eq q hu h2 hq1 h3,
-    qInt2Sq_eq_qInt3_sub_one, Ring.inverse_eq_inv']
+    qInt2AtSq_eq_qInt3_sub_one, Ring.inverse_eq_inv']
   have hneg : -1 * (qInt3 q)⁻¹ = -(1 / qInt3 q) := by ring
   have htet : (qInt3 q - 1) * (2 * qInt3 q)⁻¹ = (qInt3 q - 1) / (2 * qInt3 q) := by ring
   rw [hneg, htet, Real.arccos_neg, halfDeficit]
@@ -135,7 +135,7 @@ theorem cells_dihedral {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ
     {i j k l : Fin 4} (hij : i ≠ j) (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k)
     (hjl : j ≠ l) (hkl : k ≠ l) {i' j' k' : Fin 3} (hij' : i' ≠ j') (hik' : i' ≠ k')
     (hjk' : j' ≠ k') (ε δ : Bool) :
-    cos (dihedralAngle lor (T i) (T j) (T k) (T l)) = qInt2Sq q / (2 * qInt3 q) ∧
+    cos (dihedralAngle lor (T i) (T j) (T k) (T l)) = qInt2AtSq q / (2 * qInt3 q) ∧
       cos (dihedralAngle lor (V i' ε) (V j' δ) (V k' true) (V k' false)) = -1 / qInt3 q ∧
       halfDeficit (qInt3 q) = π - dihedralAngle lor (T i) (T j) (T k) (T l)
         - dihedralAngle lor (V i' ε) (V j' δ) (V k' true) (V k' false) := by
@@ -144,11 +144,11 @@ theorem cells_dihedral {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ
     have : |q| = 1 := by
       rw [← Real.exp_log (abs_pos.2 hq), h, Real.exp_zero]
     rw [← sq_abs, this, one_pow]
-  have h2 : qInt2Sq q = 2 * coshEdge q := by
-    rw [coshEdge, qInt2Sq, Ring.inverse_eq_inv']; ring
+  have h2 : qInt2AtSq q = 2 * coshEdge q := by
+    rw [coshEdge, qInt2AtSq, Ring.inverse_eq_inv']; ring
   have hpos : 0 < qInt3 q := by unfold qInt3; positivity
   have hC : 1 < Real.cosh (2 * Real.log |q|) := Real.one_lt_cosh.2 hℓ
-  have eT : dihedralAngle lor (T i) (T j) (T k) (T l) = arccos (qInt2Sq q / (2 * qInt3 q)) := by
+  have eT : dihedralAngle lor (T i) (T j) (T k) (T l) = arccos (qInt2AtSq q / (2 * qInt3 q)) := by
     refine (ang_eq_arccos (hT.dihedral hC hij hik hil hjk hjl hkl) (norm_pos hC)).trans ?_
     rw [cosh_edge hq, two_coshEdge_add_one, h2, mul_div_mul_left _ _ (two_ne_zero' ℝ)]
   have eO : dihedralAngle lor (V i' ε) (V j' δ) (V k' true) (V k' false)
@@ -158,7 +158,7 @@ theorem cells_dihedral {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ
   have hx : 3 ≤ qInt3 q := by
     have := qInt3_sub_three q hq.isUnit
     nlinarith [sq_nonneg (q - Ring.inverse q)]
-  have h4 : qInt2Sq q = qInt3 q - 1 := qInt2Sq_eq_qInt3_sub_one q
+  have h4 : qInt2AtSq q = qInt3 q - 1 := qInt2AtSq_eq_qInt3_sub_one q
   refine ⟨?_, ?_, ?_⟩
   · rw [eT, cos_arccos]
     · rw [le_div_iff₀ (by linarith)]; linarith
@@ -191,17 +191,17 @@ theorem q_cell_fcc_deficit_closed_form_full :
         IsOctahedron V (Real.cosh (2 * Real.log |q|)) →
         ∀ {i j k l : Fin 4}, i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l →
         ∀ {i' j' k' : Fin 3}, i' ≠ j' → i' ≠ k' → j' ≠ k' → ∀ ε δ : Bool,
-          cos (dihedralAngle lor (T i) (T j) (T k) (T l)) = qInt2Sq q / (2 * qInt3 q) ∧
+          cos (dihedralAngle lor (T i) (T j) (T k) (T l)) = qInt2AtSq q / (2 * qInt3 q) ∧
           cos (dihedralAngle lor (V i' ε) (V j' δ) (V k' true) (V k' false)) = -1 / qInt3 q ∧
           halfDeficit (qInt3 q) = π - dihedralAngle lor (T i) (T j) (T k) (T l)
             - dihedralAngle lor (V i' ε) (V j' δ) (V k' true) (V k' false)) ∧
     -- The dihedral cosines from the vertex-figure formulas, over any commutative ring.
     (∀ {R : Type*} [CommRing R] (q : R), IsUnit q → IsUnit (2 : R) → IsUnit (q ^ 2 + 1) →
       IsUnit (q ^ 4 + q ^ 2 + 1) →
-        tetDihedralCos (faceCos (coshEdge q)) = qInt2Sq q * Ring.inverse (2 * qInt3 q) ∧
+        tetDihedralCos (faceCos (coshEdge q)) = qInt2AtSq q * Ring.inverse (2 * qInt3 q) ∧
         octDihedralCos (faceCos (coshEdge q)) = -1 * Ring.inverse (qInt3 q)) ∧
     (∀ {R : Type*} [CommRing R] (q : R), IsUnit q →
-      qInt2Sq q = qInt3 q - 1 ∧ qInt3 q - 3 = (q - Ring.inverse q) ^ 2) ∧
+      qInt2AtSq q = qInt3 q - 1 ∧ qInt3 q - 3 = (q - Ring.inverse q) ^ 2) ∧
     (∀ {R : Type*} [CommRing R] (x : R),
       (2 * x ^ 2 - x + 1) ^ 2 - (x + 1) ^ 2 * ((x - 1) * (3 * x - 1)) = x ^ 2 * (x - 3) ^ 2) ∧
     -- The half-deficit is `π − θ_T − θ_O`, with `θ_T`, `θ_O` the arccosines of the
@@ -223,7 +223,7 @@ theorem q_cell_fcc_deficit_closed_form_full :
       fun _ _ hT hV _ _ _ _ a b c d e f _ _ _ a' b' c' ε δ =>
         cells_dihedral finrank_euclideanSpace_fin hq hq1 hT hV a b c d e f a' b' c' ε δ⟩,
     fun q hq h2 hq1 h3 => ⟨tet_dihedral_cos_eq q hq h2 hq1 h3, oct_dihedral_cos_eq q hq h2 hq1 h3⟩,
-    fun q hq => ⟨qInt2Sq_eq_qInt3_sub_one q, qInt3_sub_three q hq⟩,
+    fun q hq => ⟨qInt2AtSq_eq_qInt3_sub_one q, qInt3_sub_three q hq⟩,
     fun x => key_identity x,
     fun q hq => halfDeficit_eq_pi_sub_dihedrals q hq,
     fun x hx => one_sub_cos_half_deficit x hx,

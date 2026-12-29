@@ -35,7 +35,7 @@ $$
 $$
 The number $\delta^{-n} w(\tau)$ is a product of factors $\delta^{-1} q = q^2/(q^2 + 1)$ and $\delta^{-1} q^{-1} = 1/(q^2 + 1)$. Both are positive for real $q$ of either sign. So the trace is positive.
 
-It remains to exclude $\mathrm{tr}(x^* x) = 0$ for $x \neq 0$. By the Cauchy–Schwarz inequality such an $x$ satisfies $\mathrm{tr}(x y) = 0$ for all $y$. The trace form has no such $x \neq 0$ if all quantum integers $[k]$ are units. To see that they are, note that $\delta^2 - 4 = (q - q^{-1})^2 \geq 0$. If $t_k \leq 2\,t_{k+1}$ and $t_k > 0$, then
+It remains to exclude $\mathrm{tr}(x^* x) = 0$ for $x \neq 0$. By the Cauchy–Schwarz inequality, also named after Bunyakovsky, who proved it for integrals in 1859 \cite{bunyakovsky1859}, such an $x$ satisfies $\mathrm{tr}(x y) = 0$ for all $y$. The trace form has no such $x \neq 0$ if all quantum integers $[k]$ are units. To see that they are, note that $\delta^2 - 4 = (q - q^{-1})^2 \geq 0$. If $t_k \leq 2\,t_{k+1}$ and $t_k > 0$, then
 $$
   t_{k+2} = t_{k+1} - \delta^{-2}\, t_k \geq t_{k+1} - \tfrac14\, t_k \geq \tfrac12\, t_{k+1} .
 $$

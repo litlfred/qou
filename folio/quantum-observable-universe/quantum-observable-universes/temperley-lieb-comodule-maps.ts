@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.HeckeTemperleyLieb.TLRectFibre.temperley_lieb_comodule_maps_every_item",
     validation: "leanok",
   },
-  cites: ["du-parshall-scott1998"],
+  cites: ["du-parshall-scott1998", "pak2014-catalan"],
   uses: [],
   tags: ["temperley-lieb", "schur-weyl", "quantum-group", "invariant-theory", "root-of-unity"],
   authorNotes: [
