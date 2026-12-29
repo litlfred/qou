@@ -31,3 +31,5 @@ Proved by hand for a very heavy Wilson strand (m >= 20921 in four dimensions, cr
 ## 2026-12-29 (afb4 thread, A₄*)
 
 PR 21623 (stacked on 21611). One-loop spin-1/2 C at q0 on A₄*, Wilson r=1, equal physical gap: 0.443 (spinless 0.1009; grid 96). Walk-by-walk sizes ceiling diverges at q0 (corner row sum 6.6118 > δ_f = 5.17; Lean SpinorLoopCeiling.lean), finite only for q ≥ 2.66. Lower side: BFS 1979 Thm 2.3 on hypercubic RP lattices; open on A₄*. Still open: finite spin-1/2 ceiling on A₄* (group walks by phase / centred gauge); RP of the projector hop on A₄*; is dressed_ceiling (PR 21622) near one loop for spin 1/2. Keep open.
+
+Small mass (PR 21618, docs/audits/2026-12-29-fine-structure-spin-half-small-mass.md): for every bare mass m > 0 the response stays close to the loops damped by their own photon, uniformly in the volume, once t G < 1, G the supremum of the second derivative over all fields. By hand, checked by an independent agent. No usable constant at q0 (crude G about 8e11). Obstruction at m <= 0: the determinant can vanish and change sign. The ceiling P <= X for a light strand stays open.
