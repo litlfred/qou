@@ -3,4 +3,4 @@ Let $R$, $s$, $q = s^2$, $\mathbf{C}$ and $A$ be as in the [theorem on the comod
 1. $\int (Ta)\, b = \int a\, (Tb)$;
 2. exchanging $a$ and $b$ by the braiding, after one turn of $a$, leaves $\int ab$ unchanged.
 
-So $(\mathbf{C}, A)$ with the integral $h$ is a [quantum universe](#def:quantum-universe), and by [one loop, one value](#prop:left-trace-equals-right-trace) the left and right traces of an endomorphism in $\mathbf{C}$ of a finite truncation of $A$ agree.
+These are the two rules that tie the integral of a [quantum universe](#def:quantum-universe) to time. The frame of $A$ is [universal](#prop:oq-su2-universal-frame), so $(\mathbf{C}, A)$ with the integral $h$ is a quantum universe, and by [one loop, one value](#prop:left-trace-equals-right-trace) the left and right traces of an endomorphism in $\mathbf{C}$ of a finite truncation of $A$ agree.

@@ -17,10 +17,11 @@ export default theorem({
     "prop:component-vacuum-sheaf",
   ],
   cites: ["majid1995"],
-  foreshadows: ["prop:haar-pairing-time"],
+  foreshadows: ["prop:oq-su2-universal-frame"],
   proofs: ["prf:comodule-universe"],
   tags: ["existence", "quantum-observable-universe", "braided-group", "transmutation", "comodule", "haar-state"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Lean: qouModel does not record that the frame is universal; that is OqSU2.Transmutation.strandUniverse (prop:oq-su2-universal-frame), on the same category and Hopf object." },
     {
       kind: "status",
       date: "2026-12-28",

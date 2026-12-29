@@ -5,7 +5,7 @@ export default remark({
   label: "rem:axiom-independence",
   title: "Independence of the QU axioms",
   uses: ["def:quantum-universe", "prop:categorical-time-calculus", "rem:haar-integral-hypotheses"],
-  foreshadows: ["thm:comodule-universe", "prop:haar-pairing-time"],
+  foreshadows: ["prop:strands-determine-aether", "prop:quantum-universe-exists", "prop:oq-su2-universal-frame"],
   cites: ["woronowicz1988"],
   tags: ["axiom-independence", "pedagogy"],
   authorNotes: [

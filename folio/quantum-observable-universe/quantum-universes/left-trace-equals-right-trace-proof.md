@@ -1,6 +1,6 @@
 Swapping the two strands of a loop costs one turn of time when they are joined at the top and gives it back when they are joined at the bottom. The two turns cancel, because $f$ commutes with time. Write $T = T_B$ and $\beta = \beta_{B,B}$.
 
-*The conditions pass to $B$.* The braiding and $T$ are natural, so $j$ moves through them, and the two time conditions on $\int ab$ give
+*The rules pass to $B$.* Exchanging the factors of $\int ab$ costs one turn of time, and time may be moved from one factor to the other ([item 6](#prop:strands-determine-aether)). The braiding and $T$ are natural, so $j$ moves through them, and the two rules give
 $$
   k \circ \beta \circ (T \otimes \mathrm{id}) = k, \qquad k \circ (T \otimes \mathrm{id}) = k \circ (\mathrm{id} \otimes T). \tag{1}
 $$

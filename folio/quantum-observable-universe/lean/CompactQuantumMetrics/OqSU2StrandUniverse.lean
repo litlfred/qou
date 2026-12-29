@@ -2,7 +2,7 @@ import CompactQuantumMetrics.OqSU2UniversalFrame
 import QOU.Core.UniverseFromStrands
 
 /-!
-# The comodules of `O_q(SU(2))` as a quantum universe from its strands
+# The comodules of `O_q(SU(2))` are a quantum universe
 
 * `coact_shift`: for an invariant pairing `e` of two comodules, `e(x₀, y) x₁ = e(x, y₀) S(y₁)`.
 * `time_moves`: the time operator can be moved across every pairing of comodules.
@@ -164,7 +164,7 @@ theorem frame_counit (s : Rˣ) (X : Cat s) :
     (frameU s).app X ≫ ComonObj.counit (X := aObj s) ▷ X ≫ (λ_ X).hom = 𝟙 X :=
   MathlibExt.BraidedComodule.flipCoaction_counit _ (rightCoaction_counit s X)
 
-/-- **The comodules of `O_q(SU(2))` are a quantum universe from its strands.** -/
+/-- **The comodules of `O_q(SU(2))` are a quantum universe.** -/
 noncomputable def strandUniverse {h : SU2 s →ₗ[R] R} (hh : IsHaar s h) :
     QOU.Core.FunctorialModels.StrandUniverse.{u + 1, u} where
   C := Cat s

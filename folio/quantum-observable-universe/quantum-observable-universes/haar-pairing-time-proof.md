@@ -49,4 +49,4 @@ $$
   = \int ab .
 $$
 
-**The axioms.** Time is the balanced structure of $\mathbf{C}$. The frame and the Hopf object are those of the theorem on the comodule universe, $h$ is invariant for the coproduct of $A$, which is the coproduct of $\mathcal{O}_q(\mathrm{SU}(2))$, and $h(1) = 1$ is invertible. Items 1 and 2 are the two time conditions. $\square$
+**The axioms.** Time is the balanced structure of $\mathbf{C}$. The frame and the Hopf object are those of the theorem on the comodule universe, $h$ is invariant for the coproduct of $A$, which is the coproduct of $\mathcal{O}_q(\mathrm{SU}(2))$, and $h(1) = 1$ is invertible. With items 1 and 2 this is a :refterm[quantum universe with a chosen frame]{#chosen-frame}, and one loop, one value needs no more than this. The two remaining conditions, that time moves across every pairing and that the frame is universal and determines the operations of $A$, are [items 1 to 3 of a later proposition](#prop:oq-su2-universal-frame). $\square$
