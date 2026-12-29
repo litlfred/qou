@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-term-completeness-by-sector-2026-12-29",
+  "branch": "claude/term-completeness-by-sector-2026-12-29",
+  "pr": 21525,
+  "prClosedAt": "2026-12-29T18:23:37Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T16:51:37Z",
+    "commit": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
+    "base": "9cf74087d7a2290096370a0f1cfb739761e6183e",
+    "builder": "agent"
+  }
+}

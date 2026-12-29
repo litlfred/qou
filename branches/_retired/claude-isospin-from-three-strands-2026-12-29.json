@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-isospin-from-three-strands-2026-12-29",
+  "branch": "claude/isospin-from-three-strands-2026-12-29",
+  "pr": 21541,
+  "prClosedAt": "2026-12-29T18:23:48Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T15:05:06Z",
+    "commit": "809406bd736f356920bda7d7707547b34d1f3b62",
+    "base": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
+    "builder": "agent"
+  }
+}

@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T18:21:44Z",
- "generatedBy": "preview-index.yml run 52584435677",
+ "generatedAt": "2026-12-29T18:25:17Z",
+ "generatedBy": "preview-index.yml run 52584533592",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,11 +12,6 @@
  },
  "mergeTrain": null,
  "previews": {
-  "claude-independent-strands-split-2026-12-29": {
-   "commit": "b1365fbaa509efc0ec5bc38c70b09260d16c84f9",
-   "builtAt": "2026-12-29T18:05:43Z",
-   "newPages": 66
-  },
   "claude-one-noether-axiom-2026-12-29": {
    "commit": "cc965f9900324b518dd581d7c36449ffa2381953",
    "builtAt": "2026-12-29T17:57:09Z",
@@ -37,25 +32,10 @@
    "builtAt": "2026-12-29T17:23:46Z",
    "newPages": 133
   },
-  "claude-term-completeness-by-sector-2026-12-29": {
-   "commit": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
-   "builtAt": "2026-12-29T16:51:37Z",
-   "newPages": 44
-  },
-  "claude-isospin-from-colour-2026-12-29": {
-   "commit": "cd4c88da4afbbfa08e244535abc4ab6764c9b88d",
-   "builtAt": "2026-12-29T16:27:24Z",
-   "newPages": 56
-  },
   "claude-time-difference-related-work-2026-12-29": {
    "commit": "ef50d6de4d7bd6b491fa79a8dd1828ba0f958086",
    "builtAt": "2026-12-29T16:26:37Z",
    "newPages": 35
-  },
-  "claude-isospin-from-three-strands-2026-12-29": {
-   "commit": "809406bd736f356920bda7d7707547b34d1f3b62",
-   "builtAt": "2026-12-29T15:05:06Z",
-   "newPages": 52
   },
   "claude-project-thread-4gtp9r": {
    "commit": "e2441b845437c5390907ba267d62237b7bab3aac",
@@ -155,6 +135,80 @@
  },
  "prs": [
   {
+   "number": 21566,
+   "title": "beans: qou-f32q, narrow the q^-3 power in F32",
+   "stage": "ready",
+   "labels": [],
+   "head": "9110d92b4a0f100ca70b6dca2b5ab23a45fc3101",
+   "branch": "claude/bean-f32-normaliser-2026-12-29",
+   "updatedAt": "2026-12-29T18:24:40Z",
+   "createdAt": "2026-12-29T17:49:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJDd9as1dav4EUuY5siw9tV"
+   }
+  },
+  {
+   "number": 21576,
+   "title": "Lean: hidden charges of a strand, and the charge that a line counts",
+   "stage": "ready",
+   "labels": [],
+   "head": "49041aa5d3d3a9387aa3bfca7722ba09f0825e1a",
+   "branch": "claude/model-v-w-l-2026-12-29",
+   "updatedAt": "2026-12-29T18:24:13Z",
+   "createdAt": "2026-12-29T18:24:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM15DETXEGtKU1a7w2276SpY"
+   }
+  },
+  {
+   "number": 21562,
+   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
+   "stage": "ready",
+   "labels": [],
+   "head": "17bb967cf0f9e66233a0b0b89716966e19cf13da",
+   "branch": "claude/recast-fn-tables-2026-12-29",
+   "updatedAt": "2026-12-29T18:23:58Z",
+   "createdAt": "2026-12-29T17:07:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
+   }
+  },
+  {
+   "number": 21515,
+   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7a919dbde395e7ef196ba3969b1298b9db61b994",
+   "branch": "claude/forces-and-sectors-2026-12-29",
+   "updatedAt": "2026-12-29T18:23:38Z",
+   "createdAt": "2026-12-29T09:31:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
+   }
+  },
+  {
+   "number": 21575,
+   "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
+   "stage": "draft",
+   "labels": [],
+   "head": "840f7c6da953f94945605404474d6fd221c26915",
+   "branch": "claude/ew-pdg2024-sweep-2026-12-29",
+   "updatedAt": "2026-12-29T18:22:52Z",
+   "createdAt": "2026-12-29T18:22:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21346,
    "title": "QA: per-Lean-block Mathlib reuse / contribute audit",
    "stage": "merge",
@@ -187,36 +241,6 @@
    }
   },
   {
-   "number": 21573,
-   "title": "F32: the proton's colour weight is a sum over orderings, with proof and Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "9aefa8e37ef577074edb040c86bbaf2eb74a0261",
-   "branch": "claude/f32-sum-over-orderings-2026-12-29",
-   "updatedAt": "2026-12-29T18:19:36Z",
-   "createdAt": "2026-12-29T18:14:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJDd9as1dav4EUuY5siw9tV"
-   }
-  },
-  {
-   "number": 21562,
-   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "4cc20930a0f32d065e99cfa67e34f97b0d9a3743",
-   "branch": "claude/recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T18:19:14Z",
-   "createdAt": "2026-12-29T17:07:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
-   }
-  },
-  {
    "number": 20814,
    "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
    "stage": "merge",
@@ -246,21 +270,6 @@
    "thread": {}
   },
   {
-   "number": 21566,
-   "title": "beans: qou-f32q, narrow the q^-3 power in F32",
-   "stage": "ready",
-   "labels": [],
-   "head": "3f19fecd9ddd64f8db7a8f82a1fa86747684a702",
-   "branch": "claude/bean-f32-normaliser-2026-12-29",
-   "updatedAt": "2026-12-29T18:14:30Z",
-   "createdAt": "2026-12-29T17:49:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJDd9as1dav4EUuY5siw9tV"
-   }
-  },
-  {
    "number": 21568,
    "title": "N20: one choice, a slot level has a finite degree (Lean HeckeLineDegree)",
    "stage": "ready",
@@ -273,21 +282,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
-   "number": 21567,
-   "title": "A volume form of degree k gives a k-th root of q; colour gives a cube root",
-   "stage": "ready",
-   "labels": [],
-   "head": "00d91fbec00e39fec21dd5ff7aa88b2432bffb98",
-   "branch": "claude/cube-root-of-q-2026-12-29",
-   "updatedAt": "2026-12-29T18:12:54Z",
-   "createdAt": "2026-12-29T17:55:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJBEiW7tohKDd5t2eDTAb2q"
    }
   },
   {
@@ -418,24 +412,6 @@
    "preview": "claude-widen-credits-2026-12-29"
   },
   {
-   "number": 21559,
-   "title": "Independent strands: the definition and the splitting theorem",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "b1365fbaa509efc0ec5bc38c70b09260d16c84f9",
-   "branch": "claude/independent-strands-split-2026-12-29",
-   "updatedAt": "2026-12-29T16:35:55Z",
-   "createdAt": "2026-12-29T16:35:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPZm4WB5xGWPDtEnyZvRNip"
-   },
-   "preview": "claude-independent-strands-split-2026-12-29"
-  },
-  {
    "number": 21558,
    "title": "What a new observation would change, given the three strands",
    "stage": "merge",
@@ -474,23 +450,6 @@
    "preview": "claude-one-noether-axiom-2026-12-29"
   },
   {
-   "number": 21515,
-   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9cf74087d7a2290096370a0f1cfb739761e6183e",
-   "branch": "claude/forces-and-sectors-2026-12-29",
-   "updatedAt": "2026-12-29T16:00:16Z",
-   "createdAt": "2026-12-29T09:31:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
-   }
-  },
-  {
    "number": 21546,
    "title": "A volume form's first derivatives bound its degree by three",
    "stage": "merge",
@@ -508,39 +467,6 @@
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
    },
    "preview": "claude-degree-at-most-three-2026-12-29"
-  },
-  {
-   "number": 21525,
-   "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
-   "branch": "claude/term-completeness-by-sector-2026-12-29",
-   "updatedAt": "2026-12-29T15:45:59Z",
-   "createdAt": "2026-12-29T10:05:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
-   },
-   "preview": "claude-term-completeness-by-sector-2026-12-29"
-  },
-  {
-   "number": 21549,
-   "title": "Antiparticle is the dual strand; N32 becomes a convention, N71 loses its weight clause",
-   "stage": "ready",
-   "labels": [],
-   "head": "b15ec8a5567daba213367e832cd290607ff3977a",
-   "branch": "claude/antiparticle-is-the-dual-2026-12-29",
-   "updatedAt": "2026-12-29T15:21:53Z",
-   "createdAt": "2026-12-29T15:21:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTURxouGr3V5nuBoWnDLV6p"
-   }
   },
   {
    "number": 21547,
@@ -561,24 +487,6 @@
    "preview": "claude-time-difference-related-work-2026-12-29"
   },
   {
-   "number": 21544,
-   "title": "Isospin from colour, and the q of the nuclear bond",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "cd4c88da4afbbfa08e244535abc4ab6764c9b88d",
-   "branch": "claude/isospin-from-colour-2026-12-29",
-   "updatedAt": "2026-12-29T14:49:39Z",
-   "createdAt": "2026-12-29T14:49:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
-   },
-   "preview": "claude-isospin-from-colour-2026-12-29"
-  },
-  {
    "number": 21543,
    "title": "Time as a Dehn twist, and the lantern relation for any number of strands",
    "stage": "ready",
@@ -591,23 +499,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMM4HWoDJC3oMRa7hF2AoksK"
-   }
-  },
-  {
-   "number": 21542,
-   "title": "Quantum universe has two axioms, Time and Frame; the integral moves to W1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4e3ba77eee42f636f9f5a1a14166079ad7f0611a",
-   "branch": "claude/aether-from-strands-2026-12-29",
-   "updatedAt": "2026-12-29T14:26:30Z",
-   "createdAt": "2026-12-29T14:26:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYXcy5aFCRrc6RyuCxYRYL9"
    }
   },
   {
@@ -658,24 +549,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
    }
-  },
-  {
-   "number": 21541,
-   "title": "What the three strands give of nuclear isospin",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "809406bd736f356920bda7d7707547b34d1f3b62",
-   "branch": "claude/isospin-from-three-strands-2026-12-29",
-   "updatedAt": "2026-12-29T13:37:02Z",
-   "createdAt": "2026-12-29T13:37:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
-   },
-   "preview": "claude-isospin-from-three-strands-2026-12-29"
   },
   {
    "number": 21540,

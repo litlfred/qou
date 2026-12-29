@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-29T18:21:44Z",
+  "prov:generatedAtTime": "2026-12-29T18:25:17Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,23 +36,6 @@
     }
   },
   "@graph": [
-    {
-      "@id": "./claude-independent-strands-split-2026-12-29/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-independent-strands-split-2026-12-29/_build-record.json"
-      },
-      "slug": "claude-independent-strands-split-2026-12-29",
-      "branch": "claude/independent-strands-split-2026-12-29",
-      "commit": "b1365fbaa509efc0ec5bc38c70b09260d16c84f9",
-      "builtAt": "2026-12-29T18:05:43Z",
-      "newPages": 66,
-      "pr": 21559,
-      "title": "Independent strands: the definition and the splitting theorem"
-    },
     {
       "@id": "./claude-one-noether-axiom-2026-12-29/",
       "@type": [
@@ -122,40 +105,6 @@
       "title": "Credit people who did the same work: 40 names and notes, all volumes"
     },
     {
-      "@id": "./claude-term-completeness-by-sector-2026-12-29/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-term-completeness-by-sector-2026-12-29/_build-record.json"
-      },
-      "slug": "claude-term-completeness-by-sector-2026-12-29",
-      "branch": "claude/term-completeness-by-sector-2026-12-29",
-      "commit": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
-      "builtAt": "2026-12-29T16:51:37Z",
-      "newPages": 44,
-      "pr": 21525,
-      "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid"
-    },
-    {
-      "@id": "./claude-isospin-from-colour-2026-12-29/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-isospin-from-colour-2026-12-29/_build-record.json"
-      },
-      "slug": "claude-isospin-from-colour-2026-12-29",
-      "branch": "claude/isospin-from-colour-2026-12-29",
-      "commit": "cd4c88da4afbbfa08e244535abc4ab6764c9b88d",
-      "builtAt": "2026-12-29T16:27:24Z",
-      "newPages": 56,
-      "pr": 21544,
-      "title": "Isospin from colour, and the q of the nuclear bond"
-    },
-    {
       "@id": "./claude-time-difference-related-work-2026-12-29/",
       "@type": [
         "prov:Entity",
@@ -171,23 +120,6 @@
       "newPages": 35,
       "pr": 21547,
       "title": "Time difference: a product rule with the commutator, and related work"
-    },
-    {
-      "@id": "./claude-isospin-from-three-strands-2026-12-29/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-isospin-from-three-strands-2026-12-29/_build-record.json"
-      },
-      "slug": "claude-isospin-from-three-strands-2026-12-29",
-      "branch": "claude/isospin-from-three-strands-2026-12-29",
-      "commit": "809406bd736f356920bda7d7707547b34d1f3b62",
-      "builtAt": "2026-12-29T15:05:06Z",
-      "newPages": 52,
-      "pr": 21541,
-      "title": "What the three strands give of nuclear isospin"
     },
     {
       "@id": "./claude-project-thread-4gtp9r/",

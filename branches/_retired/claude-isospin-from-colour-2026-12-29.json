@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-isospin-from-colour-2026-12-29",
+  "branch": "claude/isospin-from-colour-2026-12-29",
+  "pr": 21544,
+  "prClosedAt": "2026-12-29T18:23:52Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T16:27:24Z",
+    "commit": "cd4c88da4afbbfa08e244535abc4ab6764c9b88d",
+    "base": "809406bd736f356920bda7d7707547b34d1f3b62",
+    "builder": "agent"
+  }
+}
