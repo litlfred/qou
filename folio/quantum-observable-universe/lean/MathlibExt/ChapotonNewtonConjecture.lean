@@ -70,7 +70,7 @@ end Map
 /-! ### The numerator with denominator `[m]!` -/
 
 /-- The value of a polynomial in `q` at a Laurent exponent. -/
-theorem sub_apply (P : ℤ[X]) (n : ℕ) : (sub 1 P : LaurentPolynomial ℤ) (n : ℤ) = P.coeff n := by
+theorem sub_apply (P : ℤ[X]) (n : ℕ) : (sub 1 P : LaurentPolynomial ℤ).coeff (n : ℤ) = P.coeff n := by
   have h := apply_T_mul_sub 1 0 P n
   rw [LaurentPolynomial.T_zero, one_mul] at h
   rw [h]

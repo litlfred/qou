@@ -87,7 +87,7 @@ theorem IsMove.eventually_crosses [T2Space M] {G : ℂ → M} {Γ : R3 → ℂ �
       fderiv ℝ (fun q : R3 × ℂ => k (Γ q.1 q.2)) q (0, v) := fun q hq v => by
     have h1 : HasFDerivAt (fun q : R3 × ℂ => k (Γ q.1 q.2))
         (fderiv ℝ (fun q : R3 × ℂ => k (Γ q.1 q.2)) q) (q.1, q.2) :=
-      ((hf.contDiffAt (hO.mem_nhds hq)).differentiableAt le_rfl).hasFDerivAt
+      ((hf.contDiffAt (hO.mem_nhds hq)).differentiableAt one_ne_zero).hasFDerivAt
     have h2 := HasFDerivAt.comp q.2 h1 (hasFDerivAt_prodMk_right q.1 q.2)
     have h3 := congrArg (fun T => T v) h2.fderiv
     exact h3

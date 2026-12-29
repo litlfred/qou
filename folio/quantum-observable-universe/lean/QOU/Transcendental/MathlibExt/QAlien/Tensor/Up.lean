@@ -27,7 +27,7 @@ theorem up {k l : ℤ} {X : A.E →L[ℂ] A.E} {Y : B.E →L[ℂ] B.E} {Z : C.E 
     (h : ∀ x y, Z (b x y) = b (X x) (Y y)) (hX : Up A.σ A.σ k X) (hY : Up B.σ B.σ l Y) :
     Up C.σ C.σ (k + l) Z := by
   intro μ ν hν c
-  refine hb.isTensor.inductionOn c (by simp) (fun x y => ?_) fun x y hx hy => by
+  refine hb.isTensor.inductionOn c (fun x y => ?_) fun x y hx hy => by
     rw [map_add, map_add, map_add, hx, hy, add_zero]
   have hP : ∀ (κ α β : ℤ) (x : A.E) (y : B.E), C.σ.P κ (b (A.σ.P α x) (B.σ.P β y)) =
       if κ = α + β then b (A.σ.P α x) (B.σ.P β y) else 0 := fun κ α β x y => by

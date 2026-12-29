@@ -1,5 +1,8 @@
 import MathlibExt.QMat.GlRelations
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `U_q(𝔤𝔩)` acts on the functions on a quantum matrix
 

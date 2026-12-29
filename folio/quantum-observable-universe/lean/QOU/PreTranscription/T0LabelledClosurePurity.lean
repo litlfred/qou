@@ -2,6 +2,7 @@ import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Algebra.Group.Nat.Even
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fintype.Basic
 
 /-!
 # Stage `T0`: closing a labelled braid forces purity on unlike strands

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
-import Mathlib.Algebra.Lie.Derivation.AdjointAction
+import Mathlib.Algebra.Lie.Derivation.Basic
 import MathlibExt.CartanCriterion
 
 /-!
@@ -28,6 +28,8 @@ open LieAlgebra LieModule Module TensorProduct
 
 namespace LieAlgebra.CartanCriterion
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- **Cartan's criterion for solvability**, over every domain of characteristic zero: a Lie algebra with a faithful
 representation on a finite free module whose trace form is zero is solvable. No assumption on the size of `L` is needed. -/
 theorem isSolvable_of_traceForm_eq_zero {R L M : Type*} [CommRing R] [IsDomain R] [CharZero R] [LieRing L] [LieAlgebra R L]
@@ -43,7 +45,7 @@ theorem isSolvable_of_traceForm_eq_zero {R L M : Type*} [CommRing R] [IsDomain R
     rw [LieHom.map_lie, Ring.lie_def, Ring.lie_def, LinearMap.baseChange_sub, LinearMap.baseChange_mul, LinearMap.baseChange_mul]
   have hadd : ∀ x y, φ (x + y) = φ x + φ y := fun x y => by
     change (toEnd R L M (x + y)).baseChange K = _
-    rw [LieHom.map_add, LinearMap.baseChange_add]
+    rw [map_add, LinearMap.baseChange_add]
   let S : LieSubalgebra K (End K V) :=
     { Submodule.span K (Set.range φ) with
       lie_mem' := fun {a b} ha hb => by

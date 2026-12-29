@@ -36,7 +36,7 @@ noncomputable def bracket (z : K) : K := z + Ring.inverse z
 
 /-- `[2]_z = z + w` for any inverse `w` of `z`. -/
 theorem bracket_eq {z w : K} (h : z * w = 1) : bracket z = z + w := by
-  have hi := Ring.inverse_mul_cancel z (isUnit_of_mul_eq_one z w h)
+  have hi := Ring.inverse_mul_cancel z (IsUnit.of_mul_eq_one (a := z) w h)
   unfold bracket
   linear_combination w * hi - Ring.inverse z * h
 

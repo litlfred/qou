@@ -29,7 +29,7 @@ theorem length_rows (μ : YoungDiagram) (K : ℕ) : (rows μ K).length = K := by
 theorem getD_rows (μ : YoungDiagram) {K i : ℕ} (h : i < K) : (rows μ K).getD i 0 = μ.rowLen i := by
   simp [rows, List.getD_eq_getElem?_getD, h]
 
-theorem sorted_rows (μ : YoungDiagram) (K : ℕ) : (rows μ K).Sorted (· ≥ ·) := by
+theorem sorted_rows (μ : YoungDiagram) (K : ℕ) : (rows μ K).Pairwise (· ≥ ·) := by
   refine List.pairwise_map.2 (List.pairwise_lt_range.imp fun h => ?_)
   exact μ.rowLen_anti _ _ h.le
 

@@ -51,6 +51,8 @@ lemma commute_weylOp {A : Type*} [Ring A] [Algebra R A] (ρ : Alg.RepIn q qi A) 
 
 /-! ### The space of functions -/
 
+noncomputable instance instAddCommGroupNatFinsupp : AddCommGroup (ℕ →₀ R) := Finsupp.instAddCommGroup
+
 /-- Functions of one column `(x, y)`: polynomials in `x` tensor polynomials in `y`. -/
 abbrev Col (R : Type*) [CommRing R] : Type _ := (ℕ →₀ R) ⊗[R] (ℕ →₀ R)
 
@@ -61,7 +63,8 @@ noncomputable def Y (R : Type*) [CommRing R] (a b : ℕ) : Col R :=
 /-- Functions of a quantum `2 × 2` matrix: polynomials in `x₁₁, x₂₁` tensor those in `x₁₂, x₂₂`. -/
 abbrev V (R : Type*) [CommRing R] : Type _ := ((ℕ →₀ R) ⊗[R] (ℕ →₀ R)) ⊗[R] ((ℕ →₀ R) ⊗[R] (ℕ →₀ R))
 
-noncomputable instance : AddCommGroup (V R) := TensorProduct.addCommGroup
+noncomputable instance : AddCommGroup (V R) :=
+  inferInstanceAs (AddCommGroup (((ℕ →₀ R) ⊗[R] (ℕ →₀ R)) ⊗[R] ((ℕ →₀ R) ⊗[R] (ℕ →₀ R))))
 
 /-- The monomial `x₁₁^a x₂₁^b x₁₂^c x₂₂^d`. -/
 noncomputable def X (R : Type*) [CommRing R] (a b c d : ℕ) : V R :=

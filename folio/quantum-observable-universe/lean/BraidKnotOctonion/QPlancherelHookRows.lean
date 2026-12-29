@@ -25,7 +25,7 @@ theorem hookLength_lt_of_lt {μ : YoungDiagram} {i j k : ℕ} (hjk : j < k) (hk 
   have h1 : (μ.cells.filter fun d => d.1 = i ∧ k ≤ d.2).card <
       (μ.cells.filter fun d => d.1 = i ∧ j ≤ d.2).card := by
     refine card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨?_, fun h => ?_⟩)
-    · exact monotone_filter_right _ fun _ hd => ⟨hd.1, hjk.le.trans hd.2⟩
+    · exact monotone_filter_right _ fun _ _ hd => ⟨hd.1, hjk.le.trans hd.2⟩
     · have hj : (i, j) ∈ μ.cells.filter fun d => d.1 = i ∧ j ≤ d.2 :=
         mem_filter.mpr
           ⟨(YoungDiagram.mem_cells _).mpr (μ.up_left_mem le_rfl hjk.le hk), rfl, le_rfl⟩

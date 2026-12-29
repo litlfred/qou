@@ -33,7 +33,7 @@ theorem norm_iteratedDeriv_le {f : ℂ → ℂ} (hf : Differentiable ℂ f) {S :
     rw [e, norm_mul, mul_comm]
     refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
     rw [norm_prod, pow_mul, ← prod_const]
-    exact prod_le_prod (fun _ _ => by positivity) fun b hb => by rw [norm_pow]; exact pow_le_pow_left₀ hT.le (h1 z hz b hb) r
+    exact prod_le_prod₀ (fun _ _ => by positivity) fun b hb => by rw [norm_pow]; exact pow_le_pow_left₀ hT.le (h1 z hz b hb) r
   rw [le_div_iff₀ (by positivity)] at h4
   rw [h3, norm_mul, norm_mul, norm_prod, Complex.norm_natCast]
   simp only [norm_pow]

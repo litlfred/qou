@@ -201,7 +201,7 @@ theorem exists_split.{v} (r : ℕ) : ∀ (R : Type v) [CommRing R] (f : R[X]), f
   | zero =>
     intro R _ f hf hr
     refine ⟨R, inferInstance, RingHom.id R, fun _ _ h => h, Fin.elim0, ?_⟩
-    rw [Polynomial.map_id, hf.natDegree_eq_zero_iff_eq_one.1 hr]; rfl
+    rw [Polynomial.map_id, hf.natDegree_eq_zero.1 hr]; rfl
   | succ r ih =>
     intro R _ f hf hr
     rcases subsingleton_or_nontrivial R with hs | hs

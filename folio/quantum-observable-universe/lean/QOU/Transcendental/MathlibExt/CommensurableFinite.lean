@@ -31,7 +31,7 @@ theorem finite_norm_realEmbedding_le {Γ : Subgroup (GLK K (Fin N))}
     rintro _ ⟨g, ⟨hg, hB⟩, rfl⟩
     exact ⟨((Submonoid.mem_units_iff _ _).1 hg).1, fun w =>
       (norm_le_pi_norm (realEmbedding K N g : PlacePoints K (Fin N)) w).trans hB⟩
-  obtain ⟨D, hD⟩ := CommensurableReduction.exists_finset_mul hΓ.2
+  obtain ⟨D, hD⟩ := CommensurableReduction.exists_finset_mul hΓ.2.relIndex_ne_zero
   refine Set.Finite.of_finite_image (((D.finite_toSet.biUnion fun d _ =>
     (h₀ (B * ‖(realEmbedding K N d⁻¹ : PlacePoints K (Fin N))‖)).image (· * d))).subset ?_)
     Subtype.val_injective.injOn

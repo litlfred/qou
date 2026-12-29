@@ -63,7 +63,7 @@ theorem inv_add_inv {I J : Finset (Fin n)} (h : Disjoint I J) : inv I J + inv J 
       exact lt_of_le_of_ne (not_lt.mp hp.2) hne
     · intro p _; rfl
     · intro p _; rfl
-  rw [hswap]; unfold inv; rw [filter_card_add_filter_neg_card_eq_card, card_product]
+  rw [hswap]; unfold inv; rw [card_filter_add_card_filter_not, card_product]
 
 /-! ### The pairing into the top degree -/
 

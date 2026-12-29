@@ -135,7 +135,6 @@ theorem exists_compositum : ∃ (L : Type (max w v)) (_ : Field L) (_ : Algebra 
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
   change π y ∈ S
   induction y with
-  | zero => rw [map_zero]; exact zero_mem S
   | add a b ha hb => rw [map_add]; exact add_mem ha hb
   | tmul a b =>
     have : a ⊗ₜ[k] b = (a ⊗ₜ[k] (1 : F)) * ((1 : K) ⊗ₜ[k] b) := by
@@ -219,7 +218,7 @@ theorem IsBring.exists_equiv' (h : IsBring k z) {F₂ : Type*} [Field F₂] [Alg
   let e₂ := AlgEquiv.ofInjectiveField φ₂
   refine ⟨(e₁.trans (IntermediateField.equivOfEq hr)).trans e₂.symm, fun i j => ?_⟩
   change e₂.symm _ = _
-  rw [AlgEquiv.symm_apply_eq]
+  erw [AlgEquiv.symm_apply_eq]
   exact Subtype.ext (hφ i j)
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
@@ -240,7 +239,6 @@ theorem IsBring.genus_eq [Algebra k[X] F] [Algebra (RatFunc k) F] [IsScalarTower
       rw [eq_top_iff]
       rintro y -
       induction y with
-      | zero => exact zero_mem S
       | add a b ha hb => exact add_mem ha hb
       | tmul a b =>
         have : a ⊗ₜ[k] b = (a ⊗ₜ[k] (1 : F)) * ((1 : K) ⊗ₜ[k] b) := by

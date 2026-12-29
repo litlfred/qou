@@ -22,9 +22,9 @@ theorem radial_boundary (s : I) (t : {t : simplex.{u} m // t ≠ bary m}) (h : �
     radial s t = t.1 := by
   refine hom_ext_coord fun i => (radial_apply s t i).trans ?_
   have e : scale t.1 = 1 := by
-    rw [scale, minCoord_eq_zero h]; simp only [tsub_zero]; exact sum_eq_one t.1
-  rw [minCoord_eq_zero h, e, tsub_zero, inv_one, mul_one, ← add_mul]
-  have : toNNReal (σ s) + toNNReal s = 1 := by ext; simp
+    rw [scale, minCoord_eq_zero h]; simp only [sub_zero]; exact sum_eq_one t.1
+  rw [minCoord_eq_zero h, e, sub_zero, inv_one, mul_one, ← add_mul]
+  have : (σ s : ℝ) + s = 1 := by simp
   rw [this, one_mul]
 
 end SSet

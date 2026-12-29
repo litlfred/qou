@@ -28,6 +28,6 @@ variable (L) in
 /-- The sum. -/
 noncomputable def total : ℂ → ℂ := L.laplace L.mid
 
-theorem Avoids.bdd_G (H : L.Avoids) : L.Bdd L.G := by simpa using H.bdd_cay.laplace 0
+theorem Avoids.bdd_G (H : L.Avoids) : L.Bdd L.G := by simpa [G] using H.bdd_cay.laplace 0
 
 end MathlibExt.TwoLevel.LaplaceKernel

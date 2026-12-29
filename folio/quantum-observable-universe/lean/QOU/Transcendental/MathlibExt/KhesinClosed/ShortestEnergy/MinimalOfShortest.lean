@@ -29,7 +29,7 @@ theorem minimal_of_shortest (hG : IsMetric G) (h : Shortest G c x y)
     ∃ S : Set ℝ, Minimal (chartMetric G k) a b S (fun t => k (c t))
       (deriv fun t => k (c t)) := by
   obtain ⟨hw, S, hSc, hS⟩ := chart_regular hk h.path.2.2 h0 h1 hs
-  exact ⟨S, hw, hSc, fun t ht => ((hS t ht).differentiableAt le_rfl).hasDerivAt,
+  exact ⟨S, hw, hSc, fun t ht => ((hS t ht).differentiableAt one_ne_zero).hasDerivAt,
     fun t ht => cont_deriv_at (hS t ht), (measurable_deriv _).aestronglyMeasurable,
     h.bound hG hk hx h0 h1 hs, fun φ φ' hφ hφ' ha hb =>
       h.energy_le hG hk hx h0 hab h1 hs hφ hφ' ha hb⟩

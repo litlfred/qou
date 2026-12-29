@@ -2,7 +2,7 @@ import BraidKnotOctonion.SpecialUnitaryTwoCoordinates
 import MathlibExt.DotCross
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!

@@ -44,7 +44,7 @@ theorem exists_rand [IsFiniteMeasure ν] (hI : ∀ x : M, extChartAt I x x ∈ i
   refine ⟨ν[|chartCBall k 1], (ν (chartCBall k 1))⁻¹, cond_isProbabilityMeasure h0,
     ENNReal.inv_ne_top.2 h0, fun A hA => ?_, ae_cond_mem hm⟩
   rw [cond_apply hm]
-  exact mul_le_mul_left' (measure_mono inter_subset_right) _
+  exact mul_le_mul_right (measure_mono inter_subset_right) _
 
 end
 

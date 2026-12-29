@@ -27,9 +27,9 @@ theorem logDeriv_maurerCartan {κ κ' : W → 𝔸} {a : W} (hκ : ContDiffAt �
     (hκ' : DifferentiableAt ℝ κ' a) (h1 : ∀ᶠ b in 𝓝 a, κ' b * κ b = 1) (h2 : κ a * κ' a = 1)
     (h k : W) : fderiv ℝ (logDeriv κ κ') a h k - fderiv ℝ (logDeriv κ κ') a k h =
       -(logDeriv κ κ' a h * logDeriv κ κ' a k - logDeriv κ κ' a k * logDeriv κ κ' a h) := by
-  have d1 : HasFDerivAt κ (fderiv ℝ κ a) a := (hκ.differentiableAt one_le_two).hasFDerivAt
+  have d1 : HasFDerivAt κ (fderiv ℝ κ a) a := (hκ.differentiableAt two_ne_zero).hasFDerivAt
   have d2 : HasFDerivAt (fderiv ℝ κ) (fderiv ℝ (fderiv ℝ κ) a) a :=
-    ((hκ.fderiv_right (m := 1) le_rfl).differentiableAt le_rfl).hasFDerivAt
+    ((hκ.fderiv_right (m := 1) le_rfl).differentiableAt one_ne_zero).hasFDerivAt
   have e1 (h : W) : fderiv ℝ κ' a h = -(κ' a * fderiv ℝ κ a h * κ' a) := by
     have k1 := (hκ'.hasFDerivAt.mul' d1).unique
       ((hasFDerivAt_const (1 : 𝔸) a).congr_of_eventuallyEq h1)

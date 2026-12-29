@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 
+
 /-!
 # The Hecke action on `V^{⊗n}` for `U_q(sl₂)` (the module half of quantum Schur–Weyl duality)
 
@@ -202,7 +203,7 @@ def σop {m : ℕ} (i : Fin m) (f : (Fin (m + 1) → Fin 2) → R) : (Fin (m + 1
 /-- `σ_i² = (q − qi) σ_i + q·qi`. -/
 theorem σop_quadratic {m : ℕ} (i : Fin m) (f : (Fin (m + 1) → Fin 2) → R) :
     σop q qi i (σop q qi i f) = (q - qi) • σop q qi i f + (q * qi) • f :=
-  slotOp_quadratic q qi (Fin.castSucc_lt_succ i).ne f
+  slotOp_quadratic q qi (Fin.castSucc_lt_succ (i := i)).ne f
 
 /-- `σ_i σ_{i+1} σ_i = σ_{i+1} σ_i σ_{i+1}`. -/
 theorem σop_braid {m : ℕ} (i : Fin m) (hi : (i : ℕ) + 1 < m) (f : (Fin (m + 1) → Fin 2) → R) :
@@ -210,7 +211,7 @@ theorem σop_braid {m : ℕ} (i : Fin m) (hi : (i : ℕ) + 1 < m) (f : (Fin (m +
       = σop q qi ⟨(i : ℕ) + 1, hi⟩ (σop q qi i (σop q qi ⟨(i : ℕ) + 1, hi⟩ f)) := by
   have e : (⟨(i : ℕ) + 1, hi⟩ : Fin m).castSucc = i.succ := by ext; simp
   unfold σop; rw [e]
-  refine slotOp_braid q qi (Fin.castSucc_lt_succ i).ne ?_ ?_ f
+  refine slotOp_braid q qi (Fin.castSucc_lt_succ (i := i)).ne ?_ ?_ f
   all_goals
     intro h; have := congrArg Fin.val h; simp at this
   omega
@@ -220,7 +221,7 @@ theorem σop_comm {m : ℕ} (i j : Fin m) (h : (j : ℕ) + 2 ≤ (i : ℕ))
     (f : (Fin (m + 1) → Fin 2) → R) :
     σop q qi i (σop q qi j f) = σop q qi j (σop q qi i f) := by
   unfold σop
-  refine slotOp_far_comm q qi (Fin.castSucc_lt_succ i).ne (Fin.castSucc_lt_succ j).ne
+  refine slotOp_far_comm q qi (Fin.castSucc_lt_succ (i := i)).ne (Fin.castSucc_lt_succ (i := j)).ne
     ?_ ?_ ?_ ?_ f <;> intro e <;> have := congrArg Fin.val e <;> simp at this <;> omega
 
 /-- A word `σ_{i₁} ⋯ σ_{i_k}` in the generators, acting on `V^{⊗(m+1)}`. -/
@@ -616,7 +617,7 @@ theorem σop_comm_Uq {m : ℕ} (i : Fin m) (f : (Fin (m + 1) → Fin 2) → R) :
     σop q qi i (Eop q qi f) = Eop q qi (σop q qi i f) ∧
     σop q qi i (Fop q qi f) = Fop q qi (σop q qi i f) := by
   have hr : ((i.succ : Fin (m + 1)) : ℕ) = (i.castSucc : Fin (m + 1)) + 1 := by simp
-  exact ⟨slotOp_comm_Kop q qi (Fin.castSucc_lt_succ i).ne f, slotOp_comm_Eop q qi hr f,
+  exact ⟨slotOp_comm_Kop q qi (Fin.castSucc_lt_succ (i := i)).ne f, slotOp_comm_Eop q qi hr f,
     slotOp_comm_Fop q qi hr f⟩
 
 /-- **Every word in the `σ_i` commutes with `U_q(sl₂)`**: `K`, `E`, `F` commute with

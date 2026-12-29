@@ -179,14 +179,16 @@ open LaurentPolynomial
 `a T n` goes to `(n a) T n`, extended additively. It is a ring-level additive map (`→+`), not a
 module map: `R`-linearity is the special case `euler_C_mul` of the Leibniz rule. -/
 noncomputable def euler (R : Type*) [CommRing R] : R[T;T⁻¹] →+ R[T;T⁻¹] :=
-  Finsupp.liftAddHom fun n : ℤ =>
+  (Finsupp.liftAddHom fun n : ℤ =>
     (AddMonoidHom.mulRight (T n : R[T;T⁻¹])).comp
-      ((C : R →+* R[T;T⁻¹]).toAddMonoidHom.comp (AddMonoidHom.mulLeft (n : R)))
+      ((C : R →+* R[T;T⁻¹]).toAddMonoidHom.comp (AddMonoidHom.mulLeft (n : R)))).comp
+    AddMonoidAlgebra.coeffAddEquiv.toAddMonoidHom
 
 theorem euler_C_mul_T (a : R) (n : ℤ) :
     euler R (C a * T n) = (n : R) • (C a * T n) := by
-  rw [← single_eq_C_mul_T]
-  erw [euler, Finsupp.liftAddHom_apply_single]
+  rw [← single_eq_C_mul_T, euler, AddMonoidHom.comp_apply]
+  rw [show AddMonoidAlgebra.coeffAddEquiv.toAddMonoidHom (AddMonoidAlgebra.single n a) =
+    Finsupp.single n a from rfl, Finsupp.liftAddHom_apply_single]
   simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulLeft,
     RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, AddMonoidHom.coe_mulRight, map_mul]
   rw [single_eq_C_mul_T, smul_eq_C_mul, mul_assoc]

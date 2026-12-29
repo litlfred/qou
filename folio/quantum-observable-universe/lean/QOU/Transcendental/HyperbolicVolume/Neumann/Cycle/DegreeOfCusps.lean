@@ -42,7 +42,7 @@ theorem CuspSystem.exists_degree {Γ S : Type} [Group Γ] [Countable Γ] [MulAct
     refine hasSum_sum fun i _ => ?_
     have hfs : (Function.support fun γ : Γ => deg Hyperbolic.geom.ω (h.ideal.b ∘ (γ • c i)) (Hyperbolic.geom.L y)).Finite :=
       deg_support_finite Hyperbolic.geom.ω h.ideal.b (c i) fun _ =>
-        (h.finite_meets hd y y (c i)).subset fun γ hγ => ⟨1, 0, by simpa using hγ⟩
+        (h.finite_meets hd y y (c i)).subset fun γ hγ => ⟨1, 0, by simpa using! hγ⟩
     have h4 : HasSum (fun γ : Γ => (deg Hyperbolic.geom.ω (h.ideal.b ∘ (γ • c i)) (Hyperbolic.geom.L y) : ℂ))
         (orbitDeg Γ Hyperbolic.geom.ω h.ideal.b (c i) (Hyperbolic.geom.L y) : ℂ) := by
       rw [orbitDeg, finsum_eq_sum _ hfs, Int.cast_sum]

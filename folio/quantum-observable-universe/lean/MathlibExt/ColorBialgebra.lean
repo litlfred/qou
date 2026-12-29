@@ -136,7 +136,6 @@ omit [Coalgebra k H] in
 theorem top_le_of_homogeneous {S : Submodule k (H ⊗[k] H)}
     (h : ∀ i j, ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, a ⊗ₜ[k] b ∈ S) (t : H ⊗[k] H) : t ∈ S := by
   induction t with
-  | zero => exact zero_mem _
   | add x y hx hy => exact add_mem hx hy
   | tmul a b =>
     induction a using DirectSum.Decomposition.inductionOn 𝒜 with
@@ -336,14 +335,14 @@ theorem der_mul {i : ι} {l : H} (hl : l ∈ 𝒜 i) (hl' : l ∈ primitive k H)
   have e2 : mulMap (lin (h.sig i f)) (lin (der l g)) =
       mulMap (lin f) (lin g) ∘ₗ TensorProduct.map (twist χ 𝒜 i) (LinearMap.mulLeft k l) := by
     ext a b; rfl
-  rw [der_apply, mul_apply, h.comul_mul_primitive hl hl', map_add, add_apply, mul_apply, mul_apply,
+  rw [der_apply, mul_apply, h.comul_mul_primitive hl hl', map_add, Convolution.add_apply, mul_apply, mul_apply,
     e1, e2]
   rfl
 
 omit [DecidableEq ι] [GradedAlgebra 𝒜] in
 theorem der_one {l : H} (hl' : l ∈ primitive k H) : der l (1 : Convolution k H A) = 0 := by
   ext x
-  rw [der_apply, one_apply, h.counit_mul, h.counit_primitive hl', zero_mul, map_zero, zero_apply]
+  rw [der_apply, one_apply, h.counit_mul, h.counit_primitive hl', zero_mul, map_zero, Convolution.zero_apply]
 
 variable {F : ℕ → Submodule k H} (hF : IsCoalgebraFiltration F)
   (hF0 : F 0 ≤ Submodule.span k {(1 : H)})
@@ -406,7 +405,7 @@ theorem hasDegree_aug : HasDegree 𝒜 0 (aug (k := k)) := fun j x hx => by
   have := sub_mem (h.hasDegree_one j x hx) (show x ∈ 𝒜 (0 + j) by rwa [zero_add])
   rw [← neg_mem_iff] at this
   convert this using 1
-  rw [aug, sub_apply, neg_sub]; rfl
+  rw [aug, Convolution.sub_apply, neg_sub]; rfl
 
 end Structure
 
@@ -425,7 +424,7 @@ theorem exp_logId : exp hF (h.logId hF hF0) (h.logId_mem hF hF0) = ident :=
   (exp_log hF _).trans (by rw [aug]; abel)
 
 theorem logId_mem_primitive (x : H) : h.logId hF hF0 x ∈ primitive k H := by
-  rw [h.mem_primitive_iff, ← postcomp_apply, ← postcomp_apply, ← postcomp_apply, ← add_apply]
+  rw [h.mem_primitive_iff, ← postcomp_apply, ← postcomp_apply, ← postcomp_apply, ← Convolution.add_apply]
   congr 1
   simp only [logId, postcomp_log]
   have e : ∀ φ : H →ₐ[k] B, postcomp φ (aug (k := k)) = postcomp φ ident - 1 := fun φ => by
@@ -440,7 +439,7 @@ theorem hasDegree_logId : HasDegree 𝒜 0 (h.logId hF hF0) := by
   intro j x hx
   obtain ⟨n, hn⟩ := hF.exhaustive x
   have := log_sub_mem hF (h.aug_mem hF0) n n (Nat.lt_succ_self n) x hn
-  rw [sub_apply, sub_eq_zero] at this
+  rw [Convolution.sub_apply, sub_eq_zero] at this
   rw [logId, this, logSum, Convolution.sum_apply]
   exact sum_mem fun m _ => Submodule.smul_mem _ _ (h.hasDegree_pow h.hasDegree_aug _ j x hx)
 

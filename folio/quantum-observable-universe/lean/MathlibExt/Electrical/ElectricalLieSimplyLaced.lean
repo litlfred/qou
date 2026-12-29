@@ -247,9 +247,9 @@ theorem lie_mem {m n : ℕ} {x y : L} (hx : x ∈ filt R e m) (hy : y ∈ filt R
       intro n y hy
       by_cases h0 : w = []
       · subst h0
-        exact filt_mono (by simp; omega) (lie_gen_mem i hy)
+        exact filt_mono (by simp; (try omega)) (lie_gen_mem i hy)
       · rw [br_cons e i h0, lie_lie]
-        refine sub_mem (filt_mono (by simp; omega) (lie_gen_mem i (ih n y hy))) ?_
+        refine sub_mem (filt_mono (by simp; (try omega)) (lie_gen_mem i (ih n y hy))) ?_
         exact filt_mono (by simp; omega) (ih (n + 1) _ (lie_gen_mem i hy))
   induction hx using Submodule.span_induction with
   | mem x h =>

@@ -48,7 +48,7 @@ theorem mem_genCone {a : ι → E} {c : E} :
   rw [genCone, Submodule.mem_span_range_iff_exists_fun]
   constructor
   · rintro ⟨w, rfl⟩
-    exact ⟨fun i => w i, fun i => (w i).2, by simp []; rfl⟩
+    exact ⟨fun i => w i, fun i => (w i).2, by simp []⟩
   · rintro ⟨u, hu, rfl⟩
     exact ⟨fun i => ⟨u i, hu i⟩, rfl⟩
 
@@ -196,17 +196,17 @@ theorem strong_duality_of_closed [FiniteDimensional ℝ V] (c e : V) (g : ι →
     have hgz : ∀ i, 0 ≤ ⟪homVec e g n (Sum.inl i), z⟫_ℝ := fun i => hz (Sum.inl i)
     simp only [homVec, WithLp.prod_inner_apply] at h0 h1 h2 hgz ⊢
     simp at h0 h1 h2 hgz ⊢
-    have heq : ⟪e, z.1⟫_ℝ = z.2 * n := le_antisymm h2 h1
+    have heq : ⟪e, z.fst⟫_ℝ = z.snd * n := le_antisymm h2 h1
     rcases h0.eq_or_lt with ht | ht
-    · -- recession direction: `x + z.1` is feasible
+    · -- recession direction: `x + z.fst` is feasible
       rw [← ht] at heq ⊢
-      have := hopt (x + z.1) (by rw [inner_add_right, hx1, heq]; ring)
+      have := hopt (x + z.fst) (by rw [inner_add_right, hx1, heq]; ring)
         (fun i => by rw [inner_add_right]; exact add_nonneg (hxg i) (hgz i))
       rw [inner_add_right] at this
       linarith
     · -- `z.1 / t` is feasible
-      have hne : z.2 ≠ 0 := ht.ne'
-      have := hopt (z.2⁻¹ • z.1)
+      have hne : z.snd ≠ 0 := ht.ne'
+      have := hopt (z.snd⁻¹ • z.fst)
         (by rw [inner_smul_right, heq, ← mul_assoc, inv_mul_cancel₀ hne, one_mul])
         (fun i => by rw [inner_smul_right]; exact mul_nonneg (inv_nonneg.mpr ht.le) (hgz i))
       rw [inner_smul_right] at this
@@ -216,11 +216,9 @@ theorem strong_duality_of_closed [FiniteDimensional ℝ V] (c e : V) (g : ι →
   have hfst := congrArg (fun z : WithLp 2 (V × ℝ) => (WithLp.ofLp z).1) hc
   have hsnd := congrArg (fun z : WithLp 2 (V × ℝ) => (WithLp.ofLp z).2) hc
   simp [Fintype.sum_sum_type, Fin.sum_univ_three, homVec] at hfst hsnd
-  have hs1 : (∑ i, w (Sum.inl i) • WithLp.toLp 2 (g i, (0 : ℝ))).1 = ∑ i, w (Sum.inl i) • g i := by
-    change (∑ i, w (Sum.inl i) • ((g i, (0 : ℝ)) : V × ℝ)).1 = _
+  have hs1 : (∑ i, ((w (Sum.inl i) • g i, (0 : ℝ)) : V × ℝ)).1 = ∑ i, w (Sum.inl i) • g i := by
     simp [Prod.fst_sum]
-  have hs2 : (∑ i, w (Sum.inl i) • WithLp.toLp 2 (g i, (0 : ℝ))).2 = 0 := by
-    change (∑ i, w (Sum.inl i) • ((g i, (0 : ℝ)) : V × ℝ)).2 = _
+  have hs2 : (∑ i, ((w (Sum.inl i) • g i, (0 : ℝ)) : V × ℝ)).2 = 0 := by
     simp [Prod.snd_sum]
   rw [hs1] at hfst
   rw [hs2, zero_add] at hsnd
@@ -265,19 +263,19 @@ theorem dual_of_lowerBound [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n
     have hgz : ∀ i, 0 ≤ ⟪homVec e g n (Sum.inl i), z⟫_ℝ := fun i => hz (Sum.inl i)
     simp only [homVec, WithLp.prod_inner_apply] at h0 h1 h2 hgz ⊢
     simp at h0 h1 h2 hgz ⊢
-    have heq : ⟪e, z.1⟫_ℝ = z.2 * n := le_antisymm h2 h1
+    have heq : ⟪e, z.fst⟫_ℝ = z.snd * n := le_antisymm h2 h1
     rcases h0.eq_or_lt with ht | ht
-    · -- recession direction: `x + s • z.1` is feasible for every `s ≥ 0`
+    · -- recession direction: `x + s • z.fst` is feasible for every `s ≥ 0`
       rw [← ht] at heq ⊢
       rw [zero_mul]
       by_contra hneg
       push_neg at hneg
-      set d := ⟪c, z.1⟫_ℝ
+      set d := ⟪c, z.fst⟫_ℝ
       set s := (⟪c, x⟫_ℝ - β + 1) / (-d)
       have hs : 0 ≤ s := by
         have := hlow x hx1 hxg
         exact div_nonneg (by linarith) (by linarith)
-      have := hlow (x + s • z.1)
+      have := hlow (x + s • z.fst)
         (by rw [inner_add_right, inner_smul_right, hx1, heq]; ring)
         (fun i => by
           rw [inner_add_right, inner_smul_right]
@@ -287,8 +285,8 @@ theorem dual_of_lowerBound [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n
         have hd : d ≠ 0 := hneg.ne
         simp only [s]; rw [div_neg, neg_mul, div_mul_cancel₀ _ hd]
       linarith
-    · have hne : z.2 ≠ 0 := ht.ne'
-      have := hlow (z.2⁻¹ • z.1)
+    · have hne : z.snd ≠ 0 := ht.ne'
+      have := hlow (z.snd⁻¹ • z.fst)
         (by rw [inner_smul_right, heq, ← mul_assoc, inv_mul_cancel₀ hne, one_mul])
         (fun i => by rw [inner_smul_right]; exact mul_nonneg (inv_nonneg.mpr ht.le) (hgz i))
       rw [inner_smul_right] at this
@@ -299,11 +297,9 @@ theorem dual_of_lowerBound [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n
   have hfst := congrArg (fun z : WithLp 2 (V × ℝ) => (WithLp.ofLp z).1) hc
   have hsnd := congrArg (fun z : WithLp 2 (V × ℝ) => (WithLp.ofLp z).2) hc
   simp [Fintype.sum_sum_type, Fin.sum_univ_three, homVec] at hfst hsnd
-  have hs1 : (∑ i, w (Sum.inl i) • WithLp.toLp 2 (g i, (0 : ℝ))).1 = ∑ i, w (Sum.inl i) • g i := by
-    change (∑ i, w (Sum.inl i) • ((g i, (0 : ℝ)) : V × ℝ)).1 = _
+  have hs1 : (∑ i, ((w (Sum.inl i) • g i, (0 : ℝ)) : V × ℝ)).1 = ∑ i, w (Sum.inl i) • g i := by
     simp [Prod.fst_sum]
-  have hs2 : (∑ i, w (Sum.inl i) • WithLp.toLp 2 (g i, (0 : ℝ))).2 = 0 := by
-    change (∑ i, w (Sum.inl i) • ((g i, (0 : ℝ)) : V × ℝ)).2 = _
+  have hs2 : (∑ i, ((w (Sum.inl i) • g i, (0 : ℝ)) : V × ℝ)).2 = 0 := by
     simp [Prod.snd_sum]
   rw [hs1] at hfst
   rw [hs2, zero_add] at hsnd

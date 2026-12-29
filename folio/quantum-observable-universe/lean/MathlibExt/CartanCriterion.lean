@@ -41,6 +41,8 @@ open Module Polynomial
 
 namespace LieAlgebra.CartanCriterion
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section Interp
 
 variable {K : Type*} [Field K]
@@ -141,7 +143,7 @@ theorem trace_eq_sum_coord {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis
     (f : Module.End K V) : LinearMap.trace K V f = ∑ i, b.coord i (f (b i)) := by
   have hf : f = ∑ i, (b.coord i).smulRight (f (b i)) := by
     refine b.ext fun j => ?_
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smulRight_apply,
+    simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smulRight_apply,
       Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
     rw [Finset.sum_eq_single j (fun i _ hij => by simp [Ne.symm hij]) (by simp)]
     simp
@@ -242,7 +244,7 @@ theorem isNilpotent_of_trace_eq_zero (L : Submodule K (Module.End K V))
   have hadx : ∀ z : Module.End K V, Commute z x →
       Commute (LieAlgebra.ad K (Module.End K V) z) (LieAlgebra.ad K (Module.End K V) x) := by
     intro z hz
-    rw [commute_iff_lie_eq, ← LieHom.map_lie, commute_iff_lie_eq.mp hz, LieHom.map_zero]
+    rw [commute_iff_lie_eq, ← LieHom.map_lie, commute_iff_lie_eq.mp hz, map_zero]
   obtain ⟨n', hn', s', hs', hnil', hss', hxe'⟩ :=
     Module.End.exists_isNilpotent_isSemisimple (f := LieAlgebra.ad K (Module.End K V) x)
   have hsad : LieAlgebra.ad K (Module.End K V) ss = s' := by
@@ -253,12 +255,12 @@ theorem isNilpotent_of_trace_eq_zero (L : Submodule K (Module.End K V))
     have hdiff : LieAlgebra.ad K (Module.End K V) ss - s' = n' - LieAlgebra.ad K (Module.End K V) nn := by
       have : LieAlgebra.ad K (Module.End K V) x =
           LieAlgebra.ad K (Module.End K V) nn + LieAlgebra.ad K (Module.End K V) ss := by
-        rw [hxe, LieHom.map_add]
+        rw [hxe, map_add]
       rw [hxe'] at this
       rw [sub_eq_sub_iff_add_eq_add, this, add_comm]
     have hnil'' : IsNilpotent (LieAlgebra.ad K (Module.End K V) ss - s') := by
       rw [hdiff]
-      exact hcn.isNilpotent_sub hnil' (LieAlgebra.ad_nilpotent_of_nilpotent K hnil)
+      exact hcn.isNilpotent_sub hnil' (LieAlgebra.ad_nilpotent_of_nilpotent hnil)
     refine E.ext fun ij => ?_
     have hm := hadDiag ss μ hdiag ij
     exact hm.trans (Module.End.apply_eq_of_mem_of_comm_of_isFinitelySemisimple_of_isNil

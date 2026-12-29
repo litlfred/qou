@@ -24,7 +24,8 @@ theorem lin_eq {p : Fin 3 → ℝ} (h : 0 < p 2) : lin p = linearFrame (p 0) (p 
 theorem lin_mk {x y t : ℝ} (h : 0 < t) : lin ![x, y, t] = linearFrame x y t h := lin_eq (p := ![x, y, t]) h
 
 theorem lin_origin {p : Fin 3 → ℝ} (h : p ∈ upperHalfSpace) : lin p • origin = p := by
-  rw [lin_eq h, linearFrame_origin]
+  have h' : 0 < p 2 := h
+  rw [lin_eq h', linearFrame_origin]
   funext i; fin_cases i <;> rfl
 
 theorem transl_smul (σ : ℂ) {p : Fin 3 → ℝ} (h : p ∈ upperHalfSpace) : transl σ • p = ![p 0 + σ.re, p 1 + σ.im, p 2] := by

@@ -139,7 +139,7 @@ theorem exists_sum_add {M : Type*} [AddCommMonoid M] (F : ι → M →+ M) {x y 
 theorem exists_sum_chainCoef (z : ((chains k).obj K).X n) : ∃ s : Finset ι, ∀ t, s ⊆ t →
     ∑ i ∈ t, b i • chainCoef (inclHom k₀ k) K n (chainCoef (coordHom k₀ b i) K n z) = z := by
   let F (i : ι) : ((chains k).obj K).X n →+ ((chains k).obj K).X n :=
-    (DistribMulAction.toAddMonoidHom _ (b i)).comp
+    (DistribSMul.toAddMonoidHom _ (b i)).comp
       ((chainCoef (inclHom k₀ k) K n).comp (chainCoef (coordHom k₀ b i) K n))
   refine Finsupp.induction_linear (motive := fun z : K _⦋n⦌ →₀ k =>
     ∃ s : Finset ι, ∀ t, s ⊆ t → ∑ i ∈ t, F i z = z) z
@@ -171,7 +171,7 @@ theorem exists_sum_Hcoef (z : H k K n) : ∃ s : Finset ι,
 theorem exists_sum_rTensor {M : Type*} [AddCommGroup M] (z : k ⊗[ℤ] M) : ∃ s : Finset ι, ∀ t, s ⊆ t →
     ∑ i ∈ t, b i • (inclHom k₀ k).toIntLinearMap.rTensor M
       ((coordHom k₀ b i).toIntLinearMap.rTensor M z) = z := by
-  let F (i : ι) : k ⊗[ℤ] M →+ k ⊗[ℤ] M := (DistribMulAction.toAddMonoidHom _ (b i)).comp
+  let F (i : ι) : k ⊗[ℤ] M →+ k ⊗[ℤ] M := (DistribSMul.toAddMonoidHom _ (b i)).comp
     (((inclHom k₀ k).toIntLinearMap.rTensor M).toAddMonoidHom.comp
       ((coordHom k₀ b i).toIntLinearMap.rTensor M).toAddMonoidHom)
   change ∃ s : Finset ι, ∀ t, s ⊆ t → ∑ i ∈ t, F i z = z

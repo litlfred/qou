@@ -169,7 +169,9 @@ include hF hh
 theorem Real.cj {c k : Col R V} {d e : Dat R} (H : Real i F c d) (K : Real i F k e) :
     Real i F (k.1 • c) (cj h d e) := by
   have := IsRefl.conj hh H K
-  simpa only [Real, MeridianCount.cj, map_add, map_sub, map_smul, hF] using this
+  simp only [hF] at this
+  simp only [Real, MeridianCount.cj, map_add, map_sub, map_smul]
+  exact this
 
 theorem Real.cj' {c k : Col R V} {d e : Dat R} (H : Real i F c d) (K : Real i F k e) :
     Real i F (k.1⁻¹ • c) (cj' h d e) := by
@@ -328,9 +330,11 @@ theorem HasReflections.join [Nontrivial R] {h : R} (hh : 2 * h = 1) {N d : ℕ} 
   have hc2 : c' (N + 2) =
       ⟨refl hh (i (1, 1, 0)) (F p.e₁) ((hF _ _).trans p.one₁), trivial⟩ := by
     simp [c']
+    rfl
   have hc3 : c' (N + 3) =
       ⟨refl hh (i (1, 0, 1)) (F p.e₂) ((hF _ _).trans p.one₂), trivial⟩ := by
     simp [c']
+    rfl
   have r1 : IsRefl (c' (N + 1)).1 (i (1, 0, 0)) (F (1, 0, 0)) := by
     rw [hc1, hi, hFN]; exact hφ N le_rfl
   have r2 : IsRefl (c' (N + 2)).1 (i (1, 1, 0)) (F p.e₁) := by
@@ -351,8 +355,9 @@ theorem HasReflections.join [Nontrivial R] {h : R} (hh : 2 * h = 1) {N d : ℕ} 
   · intro k _
     refine congrFun (actW_join hw (valid_toWord u) (by rw [hc1, hc0 N le_rfl]) ?_ ?_) k
     · intro j hj
-      rw [actW_congr hw (c' := lft ∘ c) hc0 j hj, ← actW_val,
-        Function.comp_apply, hc j hj, hc0 j hj]
+      rw [actW_congr hw (c' := lft ∘ c) hc0 j hj]
+      refine (congrFun (actW_val (Y := full _) (Y' := full _) φ (fun _ _ => trivial) w c) j).symm.trans ?_
+      rw [Function.comp_apply, hc j hj, hc0 j hj]
     · exact p.closed (c := fun j => c' (N + 1 + j)) hF hh ⟨r1, r2, r3⟩
   · set S := Submodule.span R (v' '' Set.Iic (N + 1 + 2))
     have m : ∀ k ≤ N + 3, v' k ∈ S := fun k hk => Submodule.subset_span ⟨k, hk, rfl⟩
@@ -364,7 +369,8 @@ theorem HasReflections.join [Nontrivial R] {h : R} (hh : 2 * h = 1) {N d : ℕ} 
         rintro _ ⟨k, hk, rfl⟩
         have hk' : k ≤ N := hk
         have := m k (by omega)
-        simpa only [v', if_pos hk'] using this
+        simp only [v', if_pos hk'] at this
+        exact this
       exact this hx
     have b2 : i (1, 1, 0) ∈ S := by simpa [v'] using m (N + 2) (by omega)
     have b3 : i (1, 0, 1) ∈ S := by simpa [v'] using m (N + 3) (by omega)

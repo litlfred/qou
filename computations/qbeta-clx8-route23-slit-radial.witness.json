@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_clx8_route23_slit_radial_probe.py",
   "probe": "qbeta_clx8_route23_slit_radial",
   "bean": "qou-clx8",
   "parent_bean": "qou-0yqu",

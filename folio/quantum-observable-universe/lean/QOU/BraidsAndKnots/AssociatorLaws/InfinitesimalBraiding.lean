@@ -29,15 +29,21 @@ open CategoryTheory MonoidalCategory QOU.KZ.FuchsianFormal QOU.KZ.KZ4
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-- Conjugation of an endomorphism by an isomorphism. -/
-def conj {X Y : C} (i : X ≅ Y) (f : End Y) : End X := i.hom ≫ f ≫ i.inv
+def conj {X Y : C} (i : X ≅ Y) (f : End Y) : End X :=
+  End.of (i.hom ≫ f.asHom ≫ i.inv)
+
+omit [Preadditive C] in
+@[simp] theorem conj_asHom {X Y : C} (i : X ≅ Y) (f : End Y) :
+    (conj i f).asHom = i.hom ≫ f.asHom ≫ i.inv := rfl
 
 theorem conj_add {X Y : C} (i : X ≅ Y) (f g : End Y) : conj i (f + g) = conj i f + conj i g := by
+  refine End.ext ?_
   change i.hom ≫ (_ + _) ≫ i.inv = _ ≫ _ ≫ _ + _ ≫ _ ≫ _
-  rw [Preadditive.add_comp, Preadditive.comp_add]
+  exact (congrArg (i.hom ≫ ·) (Preadditive.add_comp _ _ _ _ _ _)).trans (Preadditive.comp_add _ _ _ _ _ _)
 
 omit [Preadditive C] in
 theorem conj_mul {X Y : C} (i : X ≅ Y) (f g : End Y) : conj i (f * g) = conj i f * conj i g := by
-  simp [conj, End.mul_def]
+  ext; simp [conj]
 
 omit [Preadditive C] in
 theorem conj_comm {X Y : C} (i : X ≅ Y) {f g : End Y} (h : Commute f g) :
@@ -48,7 +54,7 @@ theorem conj_comm {X Y : C} (i : X ≅ Y) {f g : End Y} (h : Commute f g) :
 omit [Preadditive C] in
 theorem conj_conj {X Y Z : C} (i : X ≅ Y) (j : Y ≅ Z) (f : End Z) :
     conj i (conj j f) = conj (i ≪≫ j) f := by
-  simp [conj]
+  ext; simp [conj]
 
 variable [MonoidalCategory C]
 
@@ -59,24 +65,25 @@ structure InfBraiding where
   t : ∀ X Y : C, End (X ⊗ Y)
   /-- Naturality in both arguments. -/
   natural : ∀ {X X' Y Y' : C} (f : X ⟶ X') (g : Y ⟶ Y'),
-    (f ⊗ₘ g) ≫ t X' Y' = (show X ⊗ Y ⟶ X ⊗ Y from t X Y) ≫ (f ⊗ₘ g)
+    (f ⊗ₘ g) ≫ (t X' Y').asHom = (t X Y).asHom ≫ (f ⊗ₘ g)
   /-- Invariance under the symmetry. -/
   symm : ∀ X Y : C, conj (β_ X Y) (t Y X) = t X Y
   /-- Additivity in the first argument: `t_{X⊗Y,Z} = t₁₃ + t₂₃`. -/
   tensor_left : ∀ X Y Z : C, t (X ⊗ Y) Z =
-    conj (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z) (Y ◁ t X Z) + conj (α_ X Y Z) (X ◁ t Y Z)
+    conj (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z) (End.of (Y ◁ (t X Z).asHom)) +
+      conj (α_ X Y Z) (End.of (X ◁ (t Y Z).asHom))
 
 namespace InfBraiding
 
 variable [SymmetricCategory C] (I : InfBraiding C)
 
 /-- `t` on the first two factors. -/
-def t12 (X Y Z : C) : End ((X ⊗ Y) ⊗ Z) := I.t X Y ▷ Z
+def t12 (X Y Z : C) : End ((X ⊗ Y) ⊗ Z) := End.of ((I.t X Y).asHom ▷ Z)
 /-- `t` on the last two factors. -/
-def t23 (X Y Z : C) : End ((X ⊗ Y) ⊗ Z) := conj (α_ X Y Z) (X ◁ I.t Y Z)
+def t23 (X Y Z : C) : End ((X ⊗ Y) ⊗ Z) := conj (α_ X Y Z) (End.of (X ◁ (I.t Y Z).asHom))
 /-- `t` on the outer factors, moved past `Y` by the symmetry. -/
 def t13 (X Y Z : C) : End ((X ⊗ Y) ⊗ Z) :=
-  conj (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z) (Y ◁ I.t X Z)
+  conj (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z) (End.of (Y ◁ (I.t X Z).asHom))
 
 /-- Additivity in the first argument. -/
 theorem t_left (X Y Z : C) : I.t (X ⊗ Y) Z = I.t13 X Y Z + I.t23 X Y Z := I.tensor_left X Y Z
@@ -84,7 +91,8 @@ theorem t_left (X Y Z : C) : I.t (X ⊗ Y) Z = I.t13 X Y Z + I.t23 X Y Z := I.te
 /-- `t₁₃` can also be moved past `Y` on the right. -/
 theorem t13_eq (X Y Z : C) : I.t13 X Y Z =
     conj (α_ X Y Z ≪≫ whiskerLeftIso X (β_ Y Z) ≪≫ (α_ X Z Y).symm) (I.t12 X Z Y) := by
-  have h : I.t12 X Z Y = conj (β_ (X ⊗ Z) Y) (Y ◁ I.t X Z) := by
+  have h : I.t12 X Z Y = conj (β_ (X ⊗ Z) Y) (End.of (Y ◁ (I.t X Z).asHom)) := by
+    refine End.ext ?_
     simp only [t12, conj]
     rw [← BraidedCategory.braiding_naturality_left_assoc]
     simp
@@ -96,7 +104,8 @@ theorem t13_eq (X Y Z : C) : I.t13 X Y Z =
 /-- Additivity in the second argument: `t_{X,Y⊗Z} = t₁₂ + t₁₃`. -/
 theorem t_right (X Y Z : C) : conj (α_ X Y Z) (I.t X (Y ⊗ Z)) = I.t12 X Y Z + I.t13 X Y Z := by
   have h12 : I.t12 X Y Z =
-      conj (β_ (X ⊗ Y) Z ≪≫ whiskerLeftIso Z (β_ X Y)) (Z ◁ I.t Y X) := by
+      conj (β_ (X ⊗ Y) Z ≪≫ whiskerLeftIso Z (β_ X Y)) (End.of (Z ◁ (I.t Y X).asHom)) := by
+    refine End.ext ?_
     rw [t12, ← I.symm X Y]
     simp only [conj, Iso.trans_hom, Iso.trans_inv, whiskerLeftIso_hom, whiskerLeftIso_inv,
       Category.assoc, ← MonoidalCategory.whiskerLeft_comp_assoc]
@@ -104,9 +113,9 @@ theorem t_right (X Y Z : C) : conj (α_ X Y Z) (I.t X (Y ⊗ Z)) = I.t12 X Y Z +
     simp
   have h13 : I.t13 X Y Z =
       conj (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z ≪≫ whiskerLeftIso Y (β_ X Z))
-        (Y ◁ I.t Z X) := by
+        (End.of (Y ◁ (I.t Z X).asHom)) := by
     rw [t13, ← I.symm X Z]
-    simp [conj]
+    ext; simp [conj]
   rw [← I.symm X (Y ⊗ Z), I.tensor_left Y Z X, conj_conj, conj_add, conj_conj, conj_conj, h12, h13]
   congr 2
   · ext
@@ -119,15 +128,17 @@ theorem t_right (X Y Z : C) : conj (α_ X Y Z) (I.t X (Y ⊗ Z)) = I.t12 X Y Z +
 /-- `t₁₂` commutes with `t₁₃ + t₂₃`. -/
 theorem comm12 (X Y Z : C) : Commute (I.t12 X Y Z) (I.t13 X Y Z + I.t23 X Y Z) := by
   rw [← t_left]
-  have := I.natural (I.t X Y) (𝟙 Z)
-  simpa [t12, Commute, SemiconjBy, End.mul_def, tensorHom_id] using this.symm
+  have := I.natural (I.t X Y).asHom (𝟙 Z)
+  refine End.ext ?_
+  simpa [t12, tensorHom_id] using this.symm
 
 /-- `t₂₃` commutes with `t₁₂ + t₁₃`. -/
 theorem comm23 (X Y Z : C) : Commute (I.t23 X Y Z) (I.t12 X Y Z + I.t13 X Y Z) := by
   rw [← t_right]
   apply conj_comm
-  have := I.natural (𝟙 X) (I.t Y Z)
-  simpa [Commute, SemiconjBy, End.mul_def, id_tensorHom] using this.symm
+  have := I.natural (𝟙 X) (I.t Y Z).asHom
+  refine End.ext ?_
+  simpa [id_tensorHom] using this.symm
 
 /-- `t₁₃` commutes with `t₁₂ + t₂₃`, by adding the other two relations. -/
 theorem comm13 (X Y Z : C) : Commute (I.t13 X Y Z) (I.t12 X Y Z + I.t23 X Y Z) := by
@@ -137,7 +148,6 @@ theorem comm13 (X Y Z : C) : Commute (I.t13 X Y Z) (I.t12 X Y Z + I.t23 X Y Z) :
   change _ * _ = _ * _
   simp only [mul_add, add_mul]
   have := congrArg₂ (· + ·) h1 h2
-  simp only at this
   have e : ∀ a b c d p q : End ((X ⊗ Y) ⊗ Z),
       a + b + (c + d) = p + c + (b + q) → p + q = a + d := by
     intro a b c d p q h

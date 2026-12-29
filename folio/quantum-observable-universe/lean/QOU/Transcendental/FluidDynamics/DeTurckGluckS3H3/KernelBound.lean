@@ -48,7 +48,7 @@ theorem lintegral_absDeriv_le {Ω : Set X.M} (hΩ : MeasurableSet Ω) {R : ℝ} 
           by_cases hxy : x = y
           · simp only [k]
             rw [indicator_of_notMem (by simp [hxy])]
-            exact zero_le _
+            exact zero_le
           · have h1 : R ≤ dist x y := by
               by_contra h
               exact hx ⟨Metric.mem_ball.mpr (not_le.mp h), hxy⟩

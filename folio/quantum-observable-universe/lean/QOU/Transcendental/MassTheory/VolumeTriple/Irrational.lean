@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.VolumeTriple.Transcendental
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 
 /-!
 # Algebraic independence implies the irrationality conjecture
